@@ -6,6 +6,7 @@ import { Navigate, Route, Routes, Link } from 'react-router-dom';
 import { configured } from './firebase';
 import { useLang } from './i18n';
 import Layout from './Layout';
+import RouteSeoManager from './RouteSeoManager';
 import { AuthProvider } from './authContext';
 import { EmergencyLocationProvider } from './emergencyLocation';
 const AuthModal = lazyWithRetry(() => import('./AuthModal'));
@@ -253,6 +254,7 @@ export default function App() {
         <Layout>
           <DawayaErrorBoundary>
             <Suspense fallback={<PageLoadingFallback />}>
+              <RouteSeoManager />
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/patient-dashboard" element={<PatientDashboard />} />
