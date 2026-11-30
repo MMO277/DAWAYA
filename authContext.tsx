@@ -33,6 +33,7 @@ export type Role =
   | 'regional_manager'
   | 'reviewer'
   | 'editor'
+  | 'chain_owner'
   | 'pharmacy_owner'
   | 'pharmacy_manager'
   | 'pharmacist'
@@ -49,6 +50,7 @@ export const ROLES: Role[] = [
   'regional_manager',
   'reviewer',
   'editor',
+  'chain_owner',
   'pharmacy_owner',
   'pharmacy_manager',
   'pharmacist',
@@ -65,6 +67,7 @@ export const STAFF_ADMIN_ROLES: Role[] = [
   'regional_manager',
   'reviewer',
   'editor',
+  'chain_owner',
   'pharmacy_owner',
   'pharmacy_manager',
   'pharmacist',

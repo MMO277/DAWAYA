@@ -155,6 +155,58 @@ service cloud.firestore {
           );
     }
 
+    function isChainOwner(chainId) {
+      return isSignedIn()
+          && chainId is string
+          && chainId.size() > 0
+          && (
+            isAdmin()
+            || (
+              exists(roleDocPath())
+              && get(roleDocPath()).data.role == 'chain_owner'
+              && get(roleDocPath()).data.chainId == chainId
+            )
+            || (
+              request.auth.token.role == 'chain_owner'
+              && request.auth.token.chainId == chainId
+            )
+          );
+    }
+
+    function isPharmacyOwnerOnly(pharmacyId) {
+      return isSignedIn()
+          && pharmacyId is string
+          && pharmacyId.size() > 0
+          && (
+            isAdmin()
+            || (
+              exists(roleDocPath())
+              && get(roleDocPath()).data.pharmacyId == pharmacyId
+              && get(roleDocPath()).data.role == 'pharmacy_owner'
+            )
+            || (
+              exists(/databases/$(database)/documents/pharmacies/$(pharmacyId))
+              && get(/databases/$(database)/documents/pharmacies/$(pharmacyId)).data.ownerUid == request.auth.uid
+            )
+            || (
+              exists(/databases/$(database)/documents/partners/$(pharmacyId))
+              && get(/databases/$(database)/documents/partners/$(pharmacyId)).data.ownerUid == request.auth.uid
+            )
+          );
+    }
+
+    function canAccessPharmacyTenant(data) {
+      return isAdmin()
+        || (data.pharmacyId is string && isPharmacyMember(data.pharmacyId))
+        || (data.chainId is string && isChainOwner(data.chainId));
+    }
+
+    function canAccessFinancialStatement(data) {
+      return isAdmin()
+        || (data.pharmacyId is string && isPharmacyOwnerOnly(data.pharmacyId))
+        || (data.chainId is string && isChainOwner(data.chainId));
+    }
+
     // Section 2: Strict field allowlist for pharmacy applicants updating draft/pending applications
     function validApplicantApplicationUpdate() {
       return isSignedIn()
@@ -782,7 +834,8 @@ service cloud.firestore {
         isAdmin() ||
         resource.data.patientUid == request.auth.uid ||
         resource.data.uid == request.auth.uid ||
-        userHasRoleIn(['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'courier'])
+        canAccessPharmacyTenant(resource.data) ||
+        (userHasRoleIn(['courier']) && resource.data.courierId == request.auth.uid)
       );
       allow create: if isSignedIn() && (
         request.resource.data.patientUid == request.auth.uid ||
@@ -793,7 +846,8 @@ service cloud.firestore {
         isAdmin() ||
         resource.data.patientUid == request.auth.uid ||
         resource.data.uid == request.auth.uid ||
-        userHasRoleIn(['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'courier'])
+        canAccessPharmacyTenant(resource.data) ||
+        (userHasRoleIn(['courier']) && resource.data.courierId == request.auth.uid)
       );
       allow delete: if isAdmin();
     }
@@ -803,7 +857,7 @@ service cloud.firestore {
         isAdmin() ||
         resource.data.patientUid == request.auth.uid ||
         resource.data.uid == request.auth.uid ||
-        userHasRoleIn(['pharmacy_owner', 'pharmacy_manager', 'pharmacist'])
+        canAccessPharmacyTenant(resource.data)
       );
       allow create: if isSignedIn() && (
         request.resource.data.patientUid == request.auth.uid ||
@@ -814,24 +868,35 @@ service cloud.firestore {
         isAdmin() ||
         resource.data.patientUid == request.auth.uid ||
         resource.data.uid == request.auth.uid ||
-        userHasRoleIn(['pharmacy_owner', 'pharmacy_manager', 'pharmacist'])
+        canAccessPharmacyTenant(resource.data)
       );
       allow delete: if isAdmin();
     }
 
     match /commercePromos/{code} {
       allow read: if true;
-      allow write: if isAdmin() || userHasRoleIn(['pharmacy_owner', 'pharmacy_manager']);
+      allow write: if isAdmin() || userHasRoleIn(['chain_owner', 'pharmacy_owner', 'pharmacy_manager']);
     }
 
     match /commerceInbox/{msgId} {
       allow read: if isSignedIn() && (
         isAdmin() ||
+        resource.data.targetPatientUid == request.auth.uid ||
         resource.data.recipientUid == request.auth.uid ||
         resource.data.patientUid == request.auth.uid ||
-        userHasRoleIn(['pharmacy_owner', 'pharmacy_manager'])
+        canAccessPharmacyTenant(resource.data)
       );
-      allow create, update: if isAdmin() || userHasRoleIn(['pharmacy_owner', 'pharmacy_manager']);
+      allow create, update: if isSignedIn() && (
+        isAdmin() ||
+        canAccessPharmacyTenant(request.resource.data)
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Strict financial statement isolation: ONLY pharmacy_owner of that pharmacy, chain_owner of that chain, or super_admin
+    match /commerceStatements/{statementId} {
+      allow read: if isSignedIn() && canAccessFinancialStatement(resource.data);
+      allow create, update: if isSignedIn() && canAccessFinancialStatement(request.resource.data);
       allow delete: if isAdmin();
     }
 

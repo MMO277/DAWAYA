@@ -36,6 +36,8 @@ export interface CommercePharmacy {
   city: string;
   deliveryFee: number;
   allowLooseMarkup: boolean;
+  chainId?: string;
+  chainName?: string;
 }
 
 export interface PharmacyCourier {
@@ -93,6 +95,7 @@ export interface OrderChatMessage {
   sender: 'patient' | 'pharmacist';
   text: string;
   time: string;
+  imageDataUrl?: string;
 }
 
 export interface DawayaCommerceOrder {
@@ -101,6 +104,7 @@ export interface DawayaCommerceOrder {
   patientUid?: string;
   pharmacyId: string;
   pharmacyName: string;
+  chainId?: string;
   courierId: string;
   items: OrderLineItem[];
   total: number;
@@ -113,6 +117,7 @@ export interface DawayaCommerceOrder {
   locationRevealed: boolean;
   returnNote: string;
   time: string;
+  createdAt?: number;
   updatedAt?: number;
   chat: OrderChatMessage[];
 }
@@ -126,10 +131,16 @@ export interface RxQuoteLine {
 
 export interface RxQuoteThread {
   id: string;
+  patientUid?: string;
   patientName: string;
   pharmacyId: string;
   pharmacyName: string;
+  chainId?: string;
+  prescriptionImageUrl?: string;
+  quotedTotalEgp?: number;
   status: 'waiting_pharmacist' | 'quoted' | 'approved';
+  createdAt?: number;
+  updatedAt?: number;
   messages: OrderChatMessage[];
   items: RxQuoteLine[];
 }
@@ -147,6 +158,10 @@ export interface PromoCodeRule {
 export interface CustomerInboxMessage {
   id: string;
   from: string;
+  pharmacyId?: string;
+  chainId?: string;
+  targetPatientUid?: string;
+  targetPatientName?: string;
   title: string;
   body: string;
   code?: string;
@@ -159,8 +174,10 @@ export interface PharmacyRoleBinding {
   id: string;
   name: string;
   email: string;
-  role: 'pharmacy_owner' | 'courier' | 'customer';
+  role: 'chain_owner' | 'pharmacy_owner' | 'courier' | 'customer';
   pharmacyId: string;
+  chainId?: string;
+  chainName?: string;
 }
 
 export const COMMERCE_UNIT_LABELS: Record<RetailUnit, string> = {

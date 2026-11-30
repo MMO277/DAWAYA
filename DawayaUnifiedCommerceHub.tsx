@@ -30,6 +30,30 @@ export default function DawayaUnifiedCommerceHub() {
   const [appliedCode, setAppliedCode] = useState('');
   const [orderChatDraft, setOrderChatDraft] = useState('');
   const [rxChatDraft, setRxChatDraft] = useState('');
+  const [rxUploadPreview, setRxUploadPreview] = useState<string>('');
+  const [rxTargetPharmacyId, setRxTargetPharmacyId] = useState<string>('');
+  const [rxSelectedThreadId, setRxSelectedThreadId] = useState<string>('');
+
+  const handleCompressRxPhoto = (file: File) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 960;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          setRxUploadPreview(canvas.toDataURL('image/jpeg', 0.72));
+        }
+      };
+      img.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
+  };
   const [toast, setToast] = useState<string>('');
 
   const notify = (msg: string) => {
@@ -605,53 +629,271 @@ export default function DawayaUnifiedCommerceHub() {
         </div>
       )}
 
-      {/* TAB 3: REAL RX THREADS ONLY */}
-      {activeTab === 'rx' && flags.rxChatEnabled && (
-        !rx ? (
-          <div className="card" style={{ padding: '28px', textAlign: 'center', color: '#64748B', fontWeight: 700, borderRadius: '18px' }}>
-            لا توجد روشتات مرسلة للتسعير حاليًا.
-          </div>
-        ) : (
-          <div className="card" style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '10px' }}>
-            <strong style={{ color: '#0D1F38' }}>شات الروشتة ({rx.id})</strong>
-            <div style={{ display: 'grid', gap: '6px' }}>
-              {rx.messages.map((m, idx) => (
-                <div key={idx} style={{ padding: '9px 12px', borderRadius: '10px', fontSize: '0.8rem', background: m.sender === 'patient' ? '#138866' : '#F1F5F9', color: m.sender === 'patient' ? '#FFFFFF' : '#0D1F38' }}>
-                  <strong>{m.sender === 'patient' ? 'أنت:' : 'الصيدلي:'}</strong> {m.text}
+      {/* TAB 3: DIRECT PHOTO RX CHAT WITH PHARMACY (NO WHATSAPP NEEDED) */}
+      {activeTab === 'rx' && flags.rxChatEnabled && (() => {
+        const myRxThreads = state.rxThreads.filter((t) => !user?.uid || !t.patientUid || t.patientUid === user.uid);
+        const activeThread = myRxThreads.find((t) => t.id === rxSelectedThreadId) || myRxThreads[0] || null;
+        const chosenPharmacy =
+          state.pharmacies.find((p) => p.id === (rxTargetPharmacyId || state.selectedPharmacyId)) || state.pharmacies[0];
+
+        const handleStartNewRxThread = () => {
+          const txt = rxChatDraft.trim();
+          if (!txt && !rxUploadPreview) {
+            showToast('أرفق صورة الروشتة أو اكتب سؤالك للصيدلي أولاً.');
+            return;
+          }
+          if (!chosenPharmacy) {
+            showToast('لا توجد صيدلية متاحة حالياً لاستلام الروشتة.');
+            return;
+          }
+          const newId = `RX-${Date.now().toString().slice(-6)}`;
+          const nowTs = Date.now();
+          updateState((prev) => ({
+            ...prev,
+            rxThreads: [
+              {
+                id: newId,
+                patientUid: user?.uid || 'guest_patient',
+                patientName: user?.displayName || user?.email?.split('@')[0] || 'مريض دوايا',
+                pharmacyId: chosenPharmacy.id,
+                pharmacyName: chosenPharmacy.name,
+                chainId: chosenPharmacy.chainId,
+                prescriptionImageUrl: rxUploadPreview || undefined,
+                status: 'waiting_pharmacist',
+                createdAt: nowTs,
+                updatedAt: nowTs,
+                items: [],
+                messages: [
+                  {
+                    sender: 'patient',
+                    text: txt || 'تم إرسال صورة الروشتة للتسعير والتأكد من التوفر.',
+                    time: 'الآن',
+                    imageDataUrl: rxUploadPreview || undefined,
+                  },
+                ],
+              },
+              ...prev.rxThreads,
+            ],
+          }));
+          setRxSelectedThreadId(newId);
+          setRxChatDraft('');
+          setRxUploadPreview('');
+          showToast(`تم إرسال الروشتة مباشرة إلى ${chosenPharmacy.name}`);
+        };
+
+        return (
+          <div style={{ display: 'grid', gap: '14px' }}>
+            {/* Composer: Send New Prescription Photo Directly to Pharmacy */}
+            <div className="card" style={{ padding: '18px', borderRadius: '16px', display: 'grid', gap: '10px', border: '1px solid #CBD5E1' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                <strong style={{ color: '#0D1F38', fontSize: '0.96rem' }}>إرسال روشتة أو استفسار مباشر للصيدلية (داخل دوايا)</strong>
+                <span style={{ fontSize: '0.78rem', color: '#0F7659', fontWeight: 700 }}>محادثة مباشرة بدون واتساب</span>
+              </div>
+
+              {state.pharmacies.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                  {state.pharmacies.map((p) => {
+                    const active = chosenPharmacy?.id === p.id;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setRxTargetPharmacyId(p.id)}
+                        style={{
+                          padding: '6px 12px',
+                          borderRadius: '8px',
+                          border: active ? '1.5px solid #0F7659' : '1px solid #CBD5E1',
+                          background: active ? '#ECFDF5' : '#FFFFFF',
+                          color: active ? '#065F46' : '#334155',
+                          fontWeight: 700,
+                          fontSize: '0.8rem',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {p.name}
+                      </button>
+                    );
+                  })}
                 </div>
-              ))}
+              )}
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+                <label
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '8px 14px',
+                    borderRadius: '10px',
+                    border: '1.5px dashed #0F7659',
+                    background: '#F0FDF4',
+                    color: '#065F46',
+                    fontWeight: 800,
+                    fontSize: '0.82rem',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <input
+                    type="file"
+                    accept="image/*"
+                    style={{ display: 'none' }}
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) handleCompressRxPhoto(f);
+                    }}
+                  />
+                  إرفاق صورة الروشتة / العلبة
+                </label>
+                {rxUploadPreview && (
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                    <img src={rxUploadPreview} alt="معاينة الروشتة" style={{ width: '48px', height: '48px', objectFit: 'cover', borderRadius: '8px', border: '1px solid #10B981' }} />
+                    <button type="button" onClick={() => setRxUploadPreview('')} style={{ background: '#FEE2E2', color: '#B91C1C', border: 'none', borderRadius: '6px', padding: '4px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}>
+                      حذف الصورة
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <input
+                  type="text"
+                  value={rxChatDraft}
+                  onChange={(e) => setRxChatDraft(e.target.value)}
+                  placeholder="اكتب ملاحظاتك أو اسأل عن توفر الدواء والسعر..."
+                  style={{ flex: 1, border: '1px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem' }}
+                />
+                <button
+                  type="button"
+                  onClick={handleStartNewRxThread}
+                  style={{ background: '#0F7659', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontSize: '0.84rem', fontWeight: 800, cursor: 'pointer' }}
+                >
+                  إرسال للصيدلية
+                </button>
+              </div>
             </div>
-            <div style={{ display: 'flex', gap: '6px' }}>
-              <input type="text" value={rxChatDraft} onChange={(e) => setRxChatDraft(e.target.value)} placeholder="اكتب للصيدلي..." style={{ flex: 1, border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.8rem' }} />
-              <button
-                type="button"
-                onClick={() => {
-                  const txt = rxChatDraft.trim();
-                  if (!txt) return;
-                  updateState((prev) => ({
-                    ...prev,
-                    rxThreads: prev.rxThreads.map((t, i) => (i === 0 ? { ...t, messages: [...t.messages, { sender: 'patient', text: txt, time: 'الآن' }] } : t)),
-                  }));
-                  setRxChatDraft('');
-                }}
-                style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer' }}
-              >
-                إرسال
-              </button>
-            </div>
+
+            {/* Active Rx Thread Chat */}
+            {activeThread && (
+              <div className="card" style={{ padding: '18px', borderRadius: '16px', display: 'grid', gap: '10px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', borderBottom: '1px solid #E2E8F0', paddingBottom: '8px' }}>
+                  <div>
+                    <strong style={{ color: '#0D1F38' }}>محادثة الروشتة ({activeThread.id}) — {activeThread.pharmacyName}</strong>
+                    {typeof activeThread.quotedTotalEgp === 'number' && activeThread.quotedTotalEgp > 0 && (
+                      <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#0F7659', marginTop: '2px' }}>
+                        التسعيرة المرسلة من الصيدلي: {activeThread.quotedTotalEgp.toLocaleString()} ج.م
+                      </div>
+                    )}
+                  </div>
+                  <span style={{ padding: '4px 10px', borderRadius: '999px', fontSize: '0.76rem', fontWeight: 800, background: activeThread.status === 'quoted' ? '#ECFDF5' : '#FEF3C7', color: activeThread.status === 'quoted' ? '#065F46' : '#92400E' }}>
+                    {activeThread.status === 'quoted' ? 'تم التسعير من الصيدلي' : activeThread.status === 'approved' ? 'تم التأكيد' : 'بانتظار رد الصيدلي'}
+                  </span>
+                </div>
+
+                {myRxThreads.length > 1 && (
+                  <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                    {myRxThreads.map((th) => (
+                      <button
+                        key={th.id}
+                        type="button"
+                        onClick={() => setRxSelectedThreadId(th.id)}
+                        style={{
+                          padding: '4px 10px',
+                          borderRadius: '8px',
+                          fontSize: '0.76rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          border: activeThread.id === th.id ? '1.5px solid #0D1F38' : '1px solid #CBD5E1',
+                          background: activeThread.id === th.id ? '#0D1F38' : '#F8FAFC',
+                          color: activeThread.id === th.id ? '#FFFFFF' : '#334155',
+                        }}
+                      >
+                        {th.pharmacyName} ({th.id})
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <div style={{ display: 'grid', gap: '8px', maxHeight: '340px', overflowY: 'auto', padding: '4px' }}>
+                  {activeThread.messages.map((m, idx) => (
+                    <div
+                      key={idx}
+                      style={{
+                        padding: '10px 12px',
+                        borderRadius: '12px',
+                        fontSize: '0.84rem',
+                        background: m.sender === 'patient' ? '#0F7659' : '#F1F5F9',
+                        color: m.sender === 'patient' ? '#FFFFFF' : '#0D1F38',
+                        justifySelf: m.sender === 'patient' ? 'start' : 'end',
+                        maxWidth: '88%',
+                      }}
+                    >
+                      <div style={{ fontWeight: 800, fontSize: '0.76rem', marginBottom: '3px', opacity: 0.9 }}>
+                        {m.sender === 'patient' ? 'أنت' : activeThread.pharmacyName} • {m.time}
+                      </div>
+                      {m.imageDataUrl && (
+                        <img src={m.imageDataUrl} alt="صورة مرفقة" style={{ maxWidth: '240px', width: '100%', borderRadius: '8px', marginBottom: '6px', display: 'block', border: '1px solid rgba(255,255,255,0.25)' }} />
+                      )}
+                      <div>{m.text}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div style={{ display: 'flex', gap: '6px' }}>
+                  <input
+                    type="text"
+                    value={rxChatDraft}
+                    onChange={(e) => setRxChatDraft(e.target.value)}
+                    placeholder="اكتب رداً في نفس المحادثة..."
+                    style={{ flex: 1, border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem' }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const txt = rxChatDraft.trim();
+                      if (!txt && !rxUploadPreview) return;
+                      updateState((prev) => ({
+                        ...prev,
+                        rxThreads: prev.rxThreads.map((t) =>
+                          t.id === activeThread.id
+                            ? {
+                                ...t,
+                                updatedAt: Date.now(),
+                                messages: [
+                                  ...t.messages,
+                                  {
+                                    sender: 'patient',
+                                    text: txt || 'تم إرفاق صورة إضافية.',
+                                    time: 'الآن',
+                                    imageDataUrl: rxUploadPreview || undefined,
+                                  },
+                                ],
+                              }
+                            : t
+                        ),
+                      }));
+                      setRxChatDraft('');
+                      setRxUploadPreview('');
+                    }}
+                    style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer' }}
+                  >
+                    رد
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
-        )
-      )}
+        );
+      })()}
 
       {/* TAB 4: REAL VIP INBOX ONLY */}
       {activeTab === 'inbox' && flags.promoCodesEnabled && (
-        state.customerInbox.length === 0 ? (
+        state.customerInbox.filter((m) => !m.targetPatientUid || !user?.uid || m.targetPatientUid === user.uid).length === 0 ? (
           <div className="card" style={{ padding: '28px', textAlign: 'center', color: '#64748B', fontWeight: 700, borderRadius: '18px' }}>
             لا توجد رسائل أو أكواد خصم جديدة حاليًا.
           </div>
         ) : (
           <div style={{ display: 'grid', gap: '12px' }}>
-            {state.customerInbox.map((msg) => (
+            {state.customerInbox.filter((m) => !m.targetPatientUid || !user?.uid || m.targetPatientUid === user.uid).map((msg) => (
               <div key={msg.id} className="card" style={{ padding: '16px', borderRadius: '16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px', border: '1px solid #A7F3D0' }}>
                 <div>
                   <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#138866' }}>{msg.from} — {msg.time}</div>

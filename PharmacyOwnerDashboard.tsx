@@ -1,4 +1,5 @@
 import DawayaPharmacyOpsSuite from './DawayaPharmacyOpsSuite';
+import CorporatePartnerStatementPanel from './CorporatePartnerStatementPanel';
 import { SubscriptionAndPlansPanel } from './SubscriptionAndPlansPanel';
 import { useWhoCampaignAndVisibility } from './whoHealthCampaigns';
 import React, { FormEvent, useMemo, useState } from 'react';
@@ -915,31 +916,13 @@ export default function PharmacyOwnerDashboard() {
         </div>
       )}
 
-      {/* TAB 5: SALES & ANALYTICS REPORTS */}
+      {/* TAB 5: OFFICIAL CORPORATE PARTNER STATEMENT (STRICTLY ISOLATED) */}
       {activeTab === 'reports' && (
-        <section className="card stack">
-          <h2 style={{ margin: 0 }}>{isAr ? 'تقارير أداء الصيدلية والمبيعات والنواقص' : 'Pharmacy Sales & Inventory Analytics'}</h2>
-          <div className="form-row">
-            <div className="subcard">
-              <b>{isAr ? 'إجمالي قيمة المخزون المسجل:' : 'Total Stock Value:'}</b>
-              <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#059669' }}>
-                {myInventory.reduce((acc, i) => acc + i.pharmacyPriceEgp * (i.quantityPacks || 0), 0).toLocaleString()} ج.م
-              </div>
-            </div>
-            <div className="subcard">
-              <b>{isAr ? 'الطلبات المكتملة:' : 'Delivered Orders:'}</b>
-              <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0284c7' }}>
-                {myOrders.filter((o) => o.status === 'delivered').length}
-              </div>
-            </div>
-            <div className="subcard">
-              <b>{isAr ? 'الأصناف التي تحتاج إعادة طلب فوري:' : 'Restock Needed:'}</b>
-              <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#d97706' }}>
-                {lowStockItems.length} صنف
-              </div>
-            </div>
-          </div>
-        </section>
+        <CorporatePartnerStatementPanel
+          userRole={role}
+          pharmacyId={activePharmacyId}
+          pharmacyName={activePharmacyName}
+        />
       )}
 
       {/* TAB 6: REGISTER NEW PHARMACY APPLICATION */}

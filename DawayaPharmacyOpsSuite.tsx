@@ -24,7 +24,9 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
   const activePhId = pharmacyId || state.pharmacies[0]?.id || '';
   const ph = state.pharmacies.find((p) => p.id === activePhId) || null;
 
-  const [tab, setTab] = useState<'orders' | 'couriers' | 'stock' | 'formula' | 'coupons' | 'settings'>('orders');
+  const [tab, setTab] = useState<'orders' | 'rx_chat' | 'couriers' | 'stock' | 'formula' | 'coupons' | 'settings'>('orders');
+  const [rxReplyDrafts, setRxReplyDrafts] = useState<Record<string, string>>({});
+  const [rxQuoteDrafts, setRxQuoteDrafts] = useState<Record<string, string>>({});
   const [medSearch, setMedSearch] = useState('');
   const [selectedMedId, setSelectedMedId] = useState('');
   const [selectedMedName, setSelectedMedName] = useState('');
@@ -65,6 +67,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
   }
 
   const myOrders = state.orders.filter((o) => o.pharmacyId === ph.id);
+  const myRxThreads = state.rxThreads.filter((r) => r.pharmacyId === ph.id);
   const myCouriers = state.couriers.filter((c) => c.pharmacyId === ph.id);
   const myLedger = state.stockLedger[ph.id] || [];
   const myPromos = state.promoCodes.filter((p) => p.scope === ph.id);
@@ -204,6 +207,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
           {(
             [
               { id: 'orders', label: `الطلبات (${myOrders.length})`, icon: 'filetext' },
+              { id: 'rx_chat', label: `الروشتات والرسائل (${myRxThreads.length})`, icon: 'chat' },
               { id: 'couriers', label: `المناديب (${myCouriers.length})`, icon: 'truck' },
               { id: 'stock', label: 'الجرد والنواقص', icon: 'barcode' },
               { id: 'formula', label: 'معادلة التجزئة والفرط', icon: 'calc' },
@@ -581,6 +585,103 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
               {myPromos.length > 0 ? `إرسال الكود (${myPromos[0].code}) للعميل الدائم` : 'أنشئ كود خصم أولاً للإرسال'}
             </button>
           </div>
+        </div>
+      )}
+
+            {tab === 'rx_chat' && (
+        <div style={{ display: 'grid', gap: '12px' }}>
+          {myRxThreads.length === 0 ? (
+            <div style={{ padding: '24px', textAlign: 'center', color: '#64748B', fontWeight: 700, background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E2E8F0' }}>
+              لا توجد روشتات أو رسائل واردة من العملاء لصيدليتك حالياً.
+            </div>
+          ) : (
+            myRxThreads.map((th) => {
+              const replyVal = rxReplyDrafts[th.id] || '';
+              const quoteVal = rxQuoteDrafts[th.id] || (th.quotedTotalEgp ? String(th.quotedTotalEgp) : '');
+              return (
+                <div key={th.id} style={{ background: '#FFFFFF', padding: '16px', borderRadius: '14px', border: '1px solid #CBD5E1', display: 'grid', gap: '10px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', borderBottom: '1px solid #E2E8F0', paddingBottom: '8px' }}>
+                    <div>
+                      <strong style={{ color: '#0D1F38' }}>{th.patientName} — محادثة ({th.id})</strong>
+                      {typeof th.quotedTotalEgp === 'number' && th.quotedTotalEgp > 0 && (
+                        <div style={{ fontSize: '0.82rem', color: '#0F7659', fontWeight: 800 }}>التسعيرة المرسلة: {th.quotedTotalEgp.toLocaleString()} ج.م</div>
+                      )}
+                    </div>
+                    <span style={{ padding: '4px 10px', borderRadius: '999px', fontSize: '0.76rem', fontWeight: 800, background: th.status === 'quoted' ? '#ECFDF5' : '#FEF3C7', color: th.status === 'quoted' ? '#065F46' : '#92400E' }}>
+                      {th.status === 'quoted' ? 'تم إرسال التسعيرة' : th.status === 'approved' ? 'مؤكد' : 'بانتظار رد الصيدلي'}
+                    </span>
+                  </div>
+
+                  {th.prescriptionImageUrl && (
+                    <div>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>صورة الروشتة المرفقة:</div>
+                      <a href={th.prescriptionImageUrl} target="_blank" rel="noopener noreferrer">
+                        <img src={th.prescriptionImageUrl} alt="روشتة العميل" style={{ maxWidth: '280px', width: '100%', borderRadius: '10px', border: '1px solid #CBD5E1', display: 'block' }} />
+                      </a>
+                    </div>
+                  )}
+
+                  <div style={{ display: 'grid', gap: '6px', background: '#F8FAFC', padding: '10px', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
+                    {th.messages.map((m, idx) => (
+                      <div key={idx} style={{ fontSize: '0.82rem', color: '#0D1F38' }}>
+                        <strong>{m.sender === 'patient' ? `${th.patientName}:` : 'الصيدلية:'}</strong> {m.text}
+                        {m.imageDataUrl && m.imageDataUrl !== th.prescriptionImageUrl && (
+                          <img src={m.imageDataUrl} alt="مرفق" style={{ maxWidth: '200px', borderRadius: '8px', display: 'block', marginTop: '4px' }} />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+                    <input
+                      type="text"
+                      value={replyVal}
+                      onChange={(e) => setRxReplyDrafts((prev) => ({ ...prev, [th.id]: e.target.value }))}
+                      placeholder="اكتب رد الصيدلي للعميل (التوفر / البديل / التعليمات)..."
+                      style={{ flex: 2, minWidth: '200px', border: '1px solid #CBD5E1', borderRadius: '8px', padding: '8px 10px', fontSize: '0.82rem' }}
+                    />
+                    <input
+                      type="number"
+                      min={0}
+                      value={quoteVal}
+                      onChange={(e) => setRxQuoteDrafts((prev) => ({ ...prev, [th.id]: e.target.value }))}
+                      placeholder="التسعيرة (ج.م)"
+                      style={{ width: '120px', border: '1px solid #CBD5E1', borderRadius: '8px', padding: '8px 10px', fontSize: '0.82rem', fontWeight: 700 }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const txt = replyVal.trim();
+                        const qNum = Number(quoteVal) || 0;
+                        if (!txt && qNum <= 0) return;
+                        const finalMsg =
+                          txt || `تمت مراجعة الروشتة والأصناف متوفرة بإجمالي تسعيرة ${qNum.toLocaleString()} ج.م.`;
+                        updateState((prev) => ({
+                          ...prev,
+                          rxThreads: prev.rxThreads.map((item) =>
+                            item.id === th.id
+                              ? {
+                                  ...item,
+                                  status: qNum > 0 ? 'quoted' : item.status,
+                                  quotedTotalEgp: qNum > 0 ? qNum : item.quotedTotalEgp,
+                                  updatedAt: Date.now(),
+                                  messages: [...item.messages, { sender: 'pharmacist', text: finalMsg, time: 'الآن' }],
+                                }
+                              : item
+                          ),
+                        }));
+                        setRxReplyDrafts((prev) => ({ ...prev, [th.id]: '' }));
+                        notify(`تم إرسال الرد${qNum > 0 ? ` والتسعيرة (${qNum} ج.م)` : ''} إلى ${th.patientName}`);
+                      }}
+                      style={{ background: '#0F7659', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '8px 14px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}
+                    >
+                      إرسال الرد / التسعيرة
+                    </button>
+                  </div>
+                </div>
+              );
+            })
+          )}
         </div>
       )}
 
