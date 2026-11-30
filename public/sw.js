@@ -1,9 +1,9 @@
-/* DAWAYA | دوايا — Ultra-Fast Network-First Shell & Full Offline Service Worker (v42). */
+/* DAWAYA | دوايا — Ultra-Fast Network-First Shell & Full Offline Service Worker (v43). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v42';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v42';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v42';
+const STATIC_CACHE = CACHE_PREFIX + 'static-v43';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v43';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v43';
 const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, MEDIA_FONT_CACHE];
 
 const OFFLINE_URL = './offline.html';

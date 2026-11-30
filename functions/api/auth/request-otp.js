@@ -139,16 +139,30 @@ function buildOtpEmailHtml(otp) {
 </html>`;
 }
 
-const CORS_HEADERS = {
-  'Content-Type': 'application/json; charset=utf-8',
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-  'Cache-Control': 'no-store',
-};
+const ALLOWED_ORIGINS = new Set([
+  'https://dawaya.pages.dev',
+  'https://mmo277.github.io',
+  'capacitor://localhost',
+  'http://localhost',
+  'https://localhost',
+  'http://localhost:5173',
+]);
 
-export async function onRequestOptions() {
-  return new Response(null, { status: 204, headers: CORS_HEADERS });
+function getCorsHeaders(request) {
+  const origin = request?.headers?.get('Origin') || '';
+  const allowedOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://dawaya.pages.dev';
+  return {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Access-Control-Allow-Origin': allowedOrigin,
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Cache-Control': 'no-store',
+    Vary: 'Origin',
+  };
+}
+
+export async function onRequestOptions(context) {
+  return new Response(null, { status: 204, headers: getCorsHeaders(context.request) });
 }
 
 export async function onRequestGet(context) {
@@ -168,12 +182,12 @@ export async function onRequestGet(context) {
       hasFromEmail,
       hasFirebaseJson,
     }),
-    { status: 200, headers: CORS_HEADERS }
+    { status: 200, headers: getCorsHeaders(context.request) }
   );
 }
 
 export async function onRequestPost(context) {
-  const headers = CORS_HEADERS;
+  const headers = getCorsHeaders(context.request);
   try {
     const body = await context.request.json().catch(() => ({}));
     const email = String(body.email || '').trim().toLowerCase();

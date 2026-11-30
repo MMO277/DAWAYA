@@ -774,18 +774,48 @@ service cloud.firestore {
 
     match /commercePharmacies/{pharmacyId} {
       allow read: if true;
-      allow write: if isAdmin() || userHasRoleIn(['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'courier']);
+      allow write: if isAdmin() || userHasRoleIn(['pharmacy_owner', 'pharmacy_manager']);
     }
 
     match /commerceOrders/{orderId} {
-      allow read: if isSignedIn();
-      allow create: if isSignedIn();
-      allow update: if isSignedIn();
+      allow read: if isSignedIn() && (
+        isAdmin() ||
+        resource.data.patientUid == request.auth.uid ||
+        resource.data.uid == request.auth.uid ||
+        userHasRoleIn(['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'courier'])
+      );
+      allow create: if isSignedIn() && (
+        request.resource.data.patientUid == request.auth.uid ||
+        request.resource.data.uid == request.auth.uid ||
+        isAdmin()
+      );
+      allow update: if isSignedIn() && (
+        isAdmin() ||
+        resource.data.patientUid == request.auth.uid ||
+        resource.data.uid == request.auth.uid ||
+        userHasRoleIn(['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'courier'])
+      );
       allow delete: if isAdmin();
     }
 
     match /commerceRxThreads/{rxId} {
-      allow read, create, update: if isSignedIn();
+      allow read: if isSignedIn() && (
+        isAdmin() ||
+        resource.data.patientUid == request.auth.uid ||
+        resource.data.uid == request.auth.uid ||
+        userHasRoleIn(['pharmacy_owner', 'pharmacy_manager', 'pharmacist'])
+      );
+      allow create: if isSignedIn() && (
+        request.resource.data.patientUid == request.auth.uid ||
+        request.resource.data.uid == request.auth.uid ||
+        isAdmin()
+      );
+      allow update: if isSignedIn() && (
+        isAdmin() ||
+        resource.data.patientUid == request.auth.uid ||
+        resource.data.uid == request.auth.uid ||
+        userHasRoleIn(['pharmacy_owner', 'pharmacy_manager', 'pharmacist'])
+      );
       allow delete: if isAdmin();
     }
 
@@ -795,16 +825,26 @@ service cloud.firestore {
     }
 
     match /commerceInbox/{msgId} {
-      allow read: if isSignedIn();
+      allow read: if isSignedIn() && (
+        isAdmin() ||
+        resource.data.recipientUid == request.auth.uid ||
+        resource.data.patientUid == request.auth.uid ||
+        userHasRoleIn(['pharmacy_owner', 'pharmacy_manager'])
+      );
       allow create, update: if isAdmin() || userHasRoleIn(['pharmacy_owner', 'pharmacy_manager']);
       allow delete: if isAdmin();
     }
 
-    // ── Family Care Link & Remote Medication Schedules ───────────────────────
+    // ── Family Care Link & Remote Medication Schedules (Hardened) ────────────
     match /family_link_invites/{inviteCode} {
-      allow read: if isSignedIn();
+      // Allow exact-code lookup ONLY; forbid listing all active invite codes!
+      allow get: if isSignedIn();
+      allow list: if false;
       allow create, update: if isSignedIn() && request.resource.data.patientUid == request.auth.uid;
-      allow delete: if isSignedIn();
+      allow delete: if isSignedIn() && (
+        resource.data.patientUid == request.auth.uid ||
+        exists(/databases/(default)/documents/family_links/$(request.auth.uid + '_' + resource.data.patientUid))
+      );
     }
 
     match /family_links/{linkId} {
@@ -814,7 +854,7 @@ service cloud.firestore {
         isAdmin()
       );
       allow create: if isSignedIn() && (
-        request.resource.data.caregiverUid == request.auth.uid ||
+        (request.resource.data.caregiverUid == request.auth.uid && linkId == request.auth.uid + '_' + request.resource.data.patientUid) ||
         request.resource.data.patientUid == request.auth.uid
       );
       allow update, delete: if isSignedIn() && (
@@ -831,8 +871,14 @@ service cloud.firestore {
         isAdmin()
       );
       allow create: if isSignedIn() && (
-        request.resource.data.caregiverUid == request.auth.uid ||
-        request.resource.data.patientUid == request.auth.uid
+        request.resource.data.patientUid == request.auth.uid ||
+        (
+          request.resource.data.caregiverUid == request.auth.uid &&
+          exists(/databases/(default)/documents/family_links/$(request.resource.data.linkId)) &&
+          get(/databases/(default)/documents/family_links/$(request.resource.data.linkId)).data.caregiverUid == request.auth.uid &&
+          get(/databases/(default)/documents/family_links/$(request.resource.data.linkId)).data.patientUid == request.resource.data.patientUid &&
+          get(/databases/(default)/documents/family_links/$(request.resource.data.linkId)).data.allowRemoteEdit == true
+        )
       );
       allow update, delete: if isSignedIn() && (
         resource.data.caregiverUid == request.auth.uid ||

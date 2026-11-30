@@ -97,20 +97,45 @@ async function getGoogleAdminAccessToken(serviceAccount) {
   return data.access_token;
 }
 
-const CORS_HEADERS = {
-  'Content-Type': 'application/json; charset=utf-8',
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-  'Cache-Control': 'no-store',
-};
+const ALLOWED_ORIGINS = new Set([
+  'https://dawaya.pages.dev',
+  'https://mmo277.github.io',
+  'capacitor://localhost',
+  'http://localhost',
+  'https://localhost',
+  'http://localhost:5173',
+]);
+const verifyIpHits = new Map();
+const tokenFailCounts = new Map();
+const usedChallengeTokens = new Set();
 
-export async function onRequestOptions() {
-  return new Response(null, { status: 204, headers: CORS_HEADERS });
+function getCorsHeaders(request) {
+  const origin = request?.headers?.get('Origin') || '';
+  const allowedOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://dawaya.pages.dev';
+  return {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Access-Control-Allow-Origin': allowedOrigin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Cache-Control': 'no-store',
+    Vary: 'Origin',
+  };
+}
+
+export async function onRequestOptions(context) {
+  return new Response(null, { status: 204, headers: getCorsHeaders(context.request) });
 }
 
 export async function onRequestPost(context) {
-  const headers = CORS_HEADERS;
+  const headers = getCorsHeaders(context.request);
+  const clientIp = context.request.headers.get('cf-connecting-ip') || 'unknown';
+  const now = Date.now();
+  const recentHits = (verifyIpHits.get(clientIp) || []).filter((t) => now - t < 600000);
+  if (recentHits.length >= 12) {
+    return new Response(JSON.stringify({ ok: false, error: 'TOO_MANY_ATTEMPTS' }), { status: 429, headers });
+  }
+  recentHits.push(now);
+  verifyIpHits.set(clientIp, recentHits);
   try {
     const body = await context.request.json().catch(() => ({}));
     const email = String(body.email || '').trim().toLowerCase();
@@ -132,6 +157,12 @@ export async function onRequestPost(context) {
       return new Response(JSON.stringify({ ok: false, error: 'OTP_SERVICE_NOT_CONFIGURED' }), { status: 503, headers });
     }
 
+    if (usedChallengeTokens.has(challengeToken)) {
+      return new Response(JSON.stringify({ ok: false, error: 'OTP_ALREADY_USED' }), { status: 400, headers });
+    }
+    if ((tokenFailCounts.get(challengeToken) || 0) >= 5) {
+      return new Response(JSON.stringify({ ok: false, error: 'OTP_LOCKED_TOO_MANY_TRIES' }), { status: 429, headers });
+    }
     const payload = await verifyChallenge(challengeToken, signingSecret);
     if (!payload || payload.email !== email) {
       return new Response(JSON.stringify({ ok: false, error: 'INVALID_OR_TAMPERED_TOKEN' }), { status: 400, headers });
@@ -142,8 +173,10 @@ export async function onRequestPost(context) {
 
     const expectedHash = await sha256Hex(`${email}:${otp}`);
     if (!constantTimeEqual(expectedHash, String(payload.otpHash || ''))) {
+      tokenFailCounts.set(challengeToken, (tokenFailCounts.get(challengeToken) || 0) + 1);
       return new Response(JSON.stringify({ ok: false, error: 'INVALID_OTP' }), { status: 400, headers });
     }
+    usedChallengeTokens.add(challengeToken);
 
     const serviceAccount = JSON.parse(serviceAccJson);
     const accessToken = await getGoogleAdminAccessToken(serviceAccount);
