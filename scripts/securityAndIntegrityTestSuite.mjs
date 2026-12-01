@@ -261,6 +261,15 @@ test('Section 17: Only platform owner/super_admin/admin can access /admin; pharm
   assert.ok(editorTxt.includes("!['owner', 'super_admin', 'admin'].includes(role)"), 'Editor must restrict access to platform admins only');
 });
 
+
+// Test 16 (Section 18): Explicit Nearby / User-Selected Pharmacy Checkout (Zero Auto-Send to Arbitrary Pharmacy)
+test('Section 18: Cart and Rx checkout require explicit pharmacy selection with GPS nearest & region filtering', () => {
+  const hubTxt = fs.readFileSync(path.join(ROOT, 'DawayaUnifiedCommerceHub.tsx'), 'utf8');
+  assert.ok(!hubTxt.includes('state.pharmacies[0]'), 'DawayaUnifiedCommerceHub must never silently fall back to state.pharmacies[0]');
+  assert.ok(hubTxt.includes('handleLocateNearestPharmacies'), 'DawayaUnifiedCommerceHub must support GPS nearest pharmacy sorting');
+  assert.ok(hubTxt.includes('usePartnerEcosystem'), 'DawayaUnifiedCommerceHub must include verified partner pharmacies');
+});
+
 console.log('================================================================');
 console.log(`SUMMARY: ${passed} passed, ${failed} failed`);
 console.log('================================================================');

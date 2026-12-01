@@ -2,6 +2,9 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from './authContext';
 import SmartChoiceSelect from './SmartChoiceSelect';
+import { useSyncedHealthProfile } from './allergyData';
+import { usePartnerEcosystem } from './partnerService';
+import { EGYPTIAN_GOVERNORATES } from './partnerTypes';
 import { UnslopIcon } from './UnslopIcons';
 import {
   COMMERCE_UNIT_LABELS,
@@ -20,9 +23,38 @@ const STATUS_BADGE: Record<string, { label: string; bg: string; color: string }>
   returned: { label: 'مرتجع بالكامل للرف', bg: '#FFE4E6', color: '#9F1239' },
 };
 
+function calcDistanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLon = ((lon2 - lon1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos((lat1 * Math.PI) / 180) *
+      Math.cos((lat2 * Math.PI) / 180) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
+}
+
+interface SelectablePharmacyItem {
+  id: string;
+  name: string;
+  city: string;
+  governorateId: string;
+  districts: string[];
+  deliveryFee: number;
+  chainId?: string;
+  lat: number | null;
+  lng: number | null;
+  distanceKm: number | null;
+  inUserArea: boolean;
+}
+
 export default function DawayaUnifiedCommerceHub() {
   const { user } = useAuth();
   const { state, updateState } = useDawayaCommerce();
+  const { partners: verifiedPartners, branches: partnerBranches } = usePartnerEcosystem();
+  const { profile: userHealthProfile } = useSyncedHealthProfile();
   const flags = state.featureFlags;
 
   const [activeTab, setActiveTab] = useState<'cart' | 'orders' | 'rx' | 'inbox'>('cart');
@@ -33,6 +65,10 @@ export default function DawayaUnifiedCommerceHub() {
   const [rxUploadPreview, setRxUploadPreview] = useState<string>('');
   const [rxTargetPharmacyId, setRxTargetPharmacyId] = useState<string>('');
   const [rxSelectedThreadId, setRxSelectedThreadId] = useState<string>('');
+  const [pharmacyGovFilter, setPharmacyGovFilter] = useState<string>(() => userHealthProfile.governorateId || 'all');
+  const [pharmacySearchQ, setPharmacySearchQ] = useState<string>('');
+  const [userGps, setUserGps] = useState<{ lat: number; lng: number } | null>(null);
+  const [gpsLoading, setGpsLoading] = useState<boolean>(false);
 
   const handleCompressRxPhoto = (file: File) => {
     const reader = new FileReader();
@@ -61,12 +97,135 @@ export default function DawayaUnifiedCommerceHub() {
     window.setTimeout(() => setToast(''), 3600);
   };
 
+  const handleLocateNearestPharmacies = () => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      notify('المتصفح لا يدعم تحديد الموقع الجغرافي — يمكنك التصفية بالمحافظة أو اسم المنطقة.');
+      return;
+    }
+    setGpsLoading(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setUserGps({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        setPharmacyGovFilter('all');
+        setGpsLoading(false);
+        notify('تم تحديد موقعك وترتيب الصيدليات من الأقرب إليك.');
+      },
+      () => {
+        setGpsLoading(false);
+        notify('تعذر الوصول لموقعك (GPS) — يمكنك اختيار محافظتك أو البحث باسم المنطقة.');
+      },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  };
+
+  // Merge commerce pharmacies with verified published partner pharmacies so user can pick ANY nearby/approved pharmacy
+  const availablePharmacies = useMemo<SelectablePharmacyItem[]>(() => {
+    const map = new Map<string, SelectablePharmacyItem>();
+    const userGov = (userHealthProfile.governorateId || '').toLowerCase().trim();
+    const userCity = (userHealthProfile.cityCenter || '').toLowerCase().trim();
+    const userVillage = (userHealthProfile.districtVillage || '').toLowerCase().trim();
+
+    for (const p of state.pharmacies) {
+      const cityLower = (p.city || '').toLowerCase();
+      const inUserArea = Boolean(
+        (userCity && cityLower.includes(userCity)) ||
+        (userVillage && cityLower.includes(userVillage))
+      );
+      map.set(p.id, {
+        id: p.id,
+        name: p.name,
+        city: p.city || '',
+        governorateId: '',
+        districts: [],
+        deliveryFee: p.deliveryFee ?? 0,
+        chainId: p.chainId,
+        lat: null,
+        lng: null,
+        distanceKm: null,
+        inUserArea,
+      });
+    }
+
+    for (const vp of verifiedPartners) {
+      if (vp.publicationStatus !== 'published' || vp.verificationStatus !== 'verified') continue;
+      const vpBranches = partnerBranches.filter((b) => b.partnerId === vp.id && b.branchStatus === 'active');
+      const primaryBranch = vpBranches.find((b) => b.latitude != null && b.longitude != null) || vpBranches[0];
+      const govId = primaryBranch?.governorateId || vp.supportedGovernorates?.[0] || '';
+      const cityName = primaryBranch?.city || vp.supportedCities?.[0] || '';
+      const districts = Array.from(
+        new Set([
+          ...(vp.supportedDistricts || []),
+          ...(primaryBranch?.serviceDistricts || []),
+          ...(primaryBranch?.district ? [primaryBranch.district] : []),
+        ].filter(Boolean))
+      );
+      const lat = primaryBranch?.latitude ?? null;
+      const lng = primaryBranch?.longitude ?? null;
+      const dist = userGps && lat != null && lng != null ? calcDistanceKm(userGps.lat, userGps.lng, lat, lng) : null;
+      const inUserArea = Boolean(
+        (userGov && (govId.toLowerCase() === userGov || (vp.supportedGovernorates || []).some((g) => g.toLowerCase() === userGov))) ||
+        (userCity && cityName.toLowerCase().includes(userCity)) ||
+        (userVillage && districts.some((d) => d.toLowerCase().includes(userVillage)))
+      );
+
+      const existing = map.get(vp.id);
+      if (existing) {
+        existing.governorateId = existing.governorateId || govId;
+        existing.city = existing.city || cityName;
+        existing.districts = districts.length > 0 ? districts : existing.districts;
+        existing.lat = lat;
+        existing.lng = lng;
+        existing.distanceKm = dist;
+        existing.inUserArea = existing.inUserArea || inUserArea;
+      } else {
+        map.set(vp.id, {
+          id: vp.id,
+          name: vp.nameAr || vp.name,
+          city: cityName,
+          governorateId: govId,
+          districts,
+          deliveryFee: 0,
+          lat,
+          lng,
+          distanceKm: dist,
+          inUserArea,
+        });
+      }
+    }
+
+    const list = Array.from(map.values());
+    list.sort((a, b) => {
+      if (a.distanceKm != null && b.distanceKm != null) return a.distanceKm - b.distanceKm;
+      if (a.distanceKm != null) return -1;
+      if (b.distanceKm != null) return 1;
+      if (a.inUserArea !== b.inUserArea) return a.inUserArea ? -1 : 1;
+      return a.name.localeCompare(b.name, 'ar');
+    });
+    return list;
+  }, [state.pharmacies, verifiedPartners, partnerBranches, userGps, userHealthProfile.governorateId, userHealthProfile.cityCenter, userHealthProfile.districtVillage]);
+
+  const filteredPharmacies = useMemo(() => {
+    const q = pharmacySearchQ.trim().toLowerCase();
+    return availablePharmacies.filter((p) => {
+      if (pharmacyGovFilter && pharmacyGovFilter !== 'all') {
+        const govObj = EGYPTIAN_GOVERNORATES.find((g) => g.id === pharmacyGovFilter);
+        const matchesGov =
+          p.governorateId === pharmacyGovFilter ||
+          (govObj && (p.city.toLowerCase().includes(govObj.nameAr.toLowerCase()) || p.city.toLowerCase().includes(govObj.nameEn.toLowerCase())));
+        if (!matchesGov) return false;
+      }
+      if (q) {
+        const hay = `${p.name} ${p.city} ${p.districts.join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [availablePharmacies, pharmacyGovFilter, pharmacySearchQ]);
+
+  // Strict explicit selection: NEVER silently auto-send to an arbitrary pharmacies[0]
   const selectedPh = useMemo(
-    () =>
-      state.pharmacies.find((p) => p.id === state.selectedPharmacyId) ||
-      state.pharmacies[0] ||
-      null,
-    [state.pharmacies, state.selectedPharmacyId]
+    () => availablePharmacies.find((p) => p.id === state.selectedPharmacyId) || null,
+    [availablePharmacies, state.selectedPharmacyId]
   );
 
   const cartSummary = useMemo(() => {
@@ -296,24 +455,122 @@ export default function DawayaUnifiedCommerceHub() {
       {/* TAB 1: PURE CART ONLY (ZERO SAMPLE MEDICINES) */}
       {activeTab === 'cart' && (
         <section className="card" style={{ padding: '20px', borderRadius: '20px', display: 'grid', gap: '16px' }}>
-          {/* Pharmacy Selector */}
-          <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 800, color: '#334155', marginBottom: '6px' }}>
-              الصيدلية المختارة لتنفيذ الطلب:
-            </label>
-            {state.pharmacies.length > 0 ? (
-              <SmartChoiceSelect
-                value={selectedPh?.id || ''}
-                onChange={(val) => updateState((prev) => ({ ...prev, selectedPharmacyId: val }))}
-                options={state.pharmacies.map((p) => ({
-                  value: p.id,
-                  label: `${p.name} — ${p.city} (توصيل ${p.deliveryFee === 0 ? 'مجاني' : `${p.deliveryFee} ج.م`})`,
-                }))}
-                modalTitle="اختر الصيدلية"
-              />
+          {/* Interactive Nearby & Manual Pharmacy Selector (Never auto-sends to a random pharmacy) */}
+          <div style={{ display: 'grid', gap: '10px', padding: '14px', borderRadius: '16px', background: '#F8FAFC', border: selectedPh ? '1.5px solid #138866' : '1.5px solid #F59E0B' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+              <label style={{ fontSize: '0.86rem', fontWeight: 900, color: '#0D1F38' }}>
+                🏥 اختر الصيدلية التي تريد الطلب منها (الأقرب لك أو حسب اختيارك):
+              </label>
+              <button
+                type="button"
+                onClick={handleLocateNearestPharmacies}
+                disabled={gpsLoading}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '6px 12px',
+                  borderRadius: '999px',
+                  border: '1px solid #0284C7',
+                  background: userGps ? '#0284C7' : '#E0F2FE',
+                  color: userGps ? '#FFFFFF' : '#0369A1',
+                  fontWeight: 800,
+                  fontSize: '0.78rem',
+                  cursor: 'pointer',
+                }}
+              >
+                <UnslopIcon name="map_pin" size={14} />
+                <span>{gpsLoading ? 'جارٍ تحديد موقعك...' : userGps ? '✓ مرتّب حسب الأقرب لموقعك' : '📍 الأقرب لموقعي (GPS)'}</span>
+              </button>
+            </div>
+
+            {availablePharmacies.length > 0 ? (
+              <>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '8px' }}>
+                  <SmartChoiceSelect
+                    value={pharmacyGovFilter}
+                    onChange={(val) => setPharmacyGovFilter(val)}
+                    options={[
+                      { value: 'all', label: 'كل المحافظات والمناطق' },
+                      ...EGYPTIAN_GOVERNORATES.map((g) => ({ value: g.id, label: g.nameAr })),
+                    ]}
+                    modalTitle="تصفية حسب المحافظة"
+                  />
+                  <input
+                    type="search"
+                    value={pharmacySearchQ}
+                    onChange={(e) => setPharmacySearchQ(e.target.value)}
+                    placeholder="ابحث باسم الصيدلية أو القرية / الحي..."
+                    style={{ width: '100%', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 12px', fontSize: '0.82rem', background: '#FFFFFF' }}
+                  />
+                </div>
+
+                {!selectedPh && (
+                  <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#B45309', background: '#FEF3C7', padding: '8px 12px', borderRadius: '10px' }}>
+                    ⚠️ اختر الصيدلية المطلوبة من القائمة بالأسفل أولاً — لن يتم إرسال طلبك لأي صيدلية عشوائية بدون اختيارك.
+                  </div>
+                )}
+
+                {filteredPharmacies.length === 0 ? (
+                  <div style={{ padding: '12px', borderRadius: '10px', background: '#FFFFFF', border: '1px dashed #CBD5E1', fontSize: '0.82rem', color: '#475569' }}>
+                    لا توجد صيدليات مطابقة في هذه المنطقة حالياً — جرّب اختيار «كل المحافظات والمناطق» أو مسح البحث.
+                  </div>
+                ) : (
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '8px', maxHeight: '260px', overflowY: 'auto' }}>
+                    {filteredPharmacies.map((p) => {
+                      const isPicked = selectedPh?.id === p.id;
+                      const govName = EGYPTIAN_GOVERNORATES.find((g) => g.id === p.governorateId)?.nameAr || '';
+                      return (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => updateState((prev) => ({ ...prev, selectedPharmacyId: p.id }))}
+                          style={{
+                            textAlign: 'right',
+                            padding: '10px 12px',
+                            borderRadius: '12px',
+                            border: isPicked ? '2px solid #138866' : '1px solid #CBD5E1',
+                            background: isPicked ? '#ECFDF5' : '#FFFFFF',
+                            cursor: 'pointer',
+                            display: 'grid',
+                            gap: '4px',
+                          }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                            <strong style={{ fontSize: '0.86rem', color: '#0D1F38' }}>{p.name}</strong>
+                            {isPicked && (
+                              <span style={{ fontSize: '0.72rem', fontWeight: 900, color: '#065F46', background: '#A7F3D0', padding: '2px 8px', borderRadius: '999px' }}>
+                                ✓ مختارة
+                              </span>
+                            )}
+                          </div>
+                          <div style={{ fontSize: '0.76rem', color: '#475569' }}>
+                            {[govName, p.city, p.districts.slice(0, 2).join('، ')].filter(Boolean).join(' — ') || 'صيدلية معتمدة'}
+                          </div>
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', fontSize: '0.72rem', fontWeight: 800 }}>
+                            {p.distanceKm != null && (
+                              <span style={{ color: '#0369A1', background: '#E0F2FE', padding: '2px 7px', borderRadius: '999px' }}>
+                                📍 على بُعد {p.distanceKm} كم
+                              </span>
+                            )}
+                            {p.inUserArea && p.distanceKm == null && (
+                              <span style={{ color: '#065F46', background: '#D1FAE5', padding: '2px 7px', borderRadius: '999px' }}>
+                                📍 في منطقتك
+                              </span>
+                            )}
+                            <span style={{ color: '#334155', background: '#F1F5F9', padding: '2px 7px', borderRadius: '999px' }}>
+                              التوصيل: {p.deliveryFee === 0 ? 'مجاني' : `${p.deliveryFee} ج.م`}
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </>
             ) : (
               <div style={{ padding: '12px', borderRadius: '12px', background: '#FFFBEB', border: '1px solid #FDE68A', color: '#92400E', fontSize: '0.82rem', fontWeight: 700 }}>
-                لم يتم إضافة صيدليات شريكة بعد — يمكنك تجميع أدويتك في العربة لحين تفعيل أول صيدلية من لوحة الأدمن.
+                لم يتم تفعيل صيدليات شريكة بعد — يمكنك تجميع أدويتك في العربة لحين اعتماد أول صيدلية.
               </div>
             )}
           </div>
@@ -634,16 +891,16 @@ export default function DawayaUnifiedCommerceHub() {
         const myRxThreads = state.rxThreads.filter((t) => !user?.uid || !t.patientUid || t.patientUid === user.uid);
         const activeThread = myRxThreads.find((t) => t.id === rxSelectedThreadId) || myRxThreads[0] || null;
         const chosenPharmacy =
-          state.pharmacies.find((p) => p.id === (rxTargetPharmacyId || state.selectedPharmacyId)) || state.pharmacies[0];
+          availablePharmacies.find((p) => p.id === (rxTargetPharmacyId || state.selectedPharmacyId)) || null;
 
         const handleStartNewRxThread = () => {
           const txt = rxChatDraft.trim();
           if (!txt && !rxUploadPreview) {
-            showToast('أرفق صورة الروشتة أو اكتب سؤالك للصيدلي أولاً.');
+            notify('أرفق صورة الروشتة أو اكتب سؤالك للصيدلي أولاً.');
             return;
           }
           if (!chosenPharmacy) {
-            showToast('لا توجد صيدلية متاحة حالياً لاستلام الروشتة.');
+            notify('يرجى اختيار الصيدلية التي تريد إرسال الروشتة إليها أولاً.');
             return;
           }
           const newId = `RX-${Date.now().toString().slice(-6)}`;
@@ -678,7 +935,7 @@ export default function DawayaUnifiedCommerceHub() {
           setRxSelectedThreadId(newId);
           setRxChatDraft('');
           setRxUploadPreview('');
-          showToast(`تم إرسال الروشتة مباشرة إلى ${chosenPharmacy.name}`);
+          notify(`تم إرسال الروشتة مباشرة إلى ${chosenPharmacy.name}`);
         };
 
         return (
@@ -690,30 +947,35 @@ export default function DawayaUnifiedCommerceHub() {
                 <span style={{ fontSize: '0.78rem', color: '#0F7659', fontWeight: 700 }}>محادثة مباشرة بدون واتساب</span>
               </div>
 
-              {state.pharmacies.length > 0 && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                  {state.pharmacies.map((p) => {
-                    const active = chosenPharmacy?.id === p.id;
-                    return (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => setRxTargetPharmacyId(p.id)}
-                        style={{
-                          padding: '6px 12px',
-                          borderRadius: '8px',
-                          border: active ? '1.5px solid #0F7659' : '1px solid #CBD5E1',
-                          background: active ? '#ECFDF5' : '#FFFFFF',
-                          color: active ? '#065F46' : '#334155',
-                          fontWeight: 700,
-                          fontSize: '0.8rem',
-                          cursor: 'pointer',
-                        }}
-                      >
-                        {p.name}
-                      </button>
-                    );
-                  })}
+              {availablePharmacies.length > 0 && (
+                <div style={{ display: 'grid', gap: '6px' }}>
+                  <div style={{ fontSize: '0.78rem', fontWeight: 800, color: chosenPharmacy ? '#065F46' : '#B45309' }}>
+                    {chosenPharmacy ? `✓ الصيدلية المختارة: ${chosenPharmacy.name}` : 'اختر الصيدلية التي تريد إرسال الروشتة إليها:'}
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                    {availablePharmacies.map((p) => {
+                      const active = chosenPharmacy?.id === p.id;
+                      return (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => setRxTargetPharmacyId(p.id)}
+                          style={{
+                            padding: '6px 12px',
+                            borderRadius: '8px',
+                            border: active ? '1.5px solid #0F7659' : '1px solid #CBD5E1',
+                            background: active ? '#ECFDF5' : '#FFFFFF',
+                            color: active ? '#065F46' : '#334155',
+                            fontWeight: 700,
+                            fontSize: '0.8rem',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          {p.name}{p.city ? ` (${p.city})` : ''}{p.distanceKm != null ? ` • ${p.distanceKm} كم` : ''}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
 
