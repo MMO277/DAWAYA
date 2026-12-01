@@ -34,7 +34,7 @@ export function PartnerMedicationOrderModal({
   partner,
   product,
   branches,
-  defaultGovId = 'cairo',
+  defaultGovId = '',
   onClose,
 }: {
   partner: PartnerPublicRecord;
@@ -62,8 +62,8 @@ export function PartnerMedicationOrderModal({
     if (defaultGovId && defaultGovId !== 'all') return defaultGovId;
     try {
       const saved = JSON.parse(localStorage.getItem('dawaya_user_location_v1') || 'null');
-      return saved?.governorateId || modalProfile.governorateId || publishedBranches[0]?.governorateId || 'cairo';
-    } catch { return modalProfile.governorateId || publishedBranches[0]?.governorateId || 'cairo'; }
+      return saved?.governorateId || modalProfile.governorateId || publishedBranches[0]?.governorateId || '';
+    } catch { return modalProfile.governorateId || publishedBranches[0]?.governorateId || ''; }
   });
   const [city, setCity] = useState<string>(() => {
     try {

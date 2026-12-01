@@ -15,8 +15,8 @@ import {
 
 export function SubscriptionAndPlansPanel({
   audience = 'user',
-  vodafoneCashNumber = '01098478954',
-  instaPayHandle = 'dawaya@instapay',
+  vodafoneCashNumber = '',
+  instaPayHandle = '',
   isAr = true,
   adminManage = false,
 }: {
@@ -45,7 +45,7 @@ export function SubscriptionAndPlansPanel({
   // Admin editor states
   const [showAdminEditor, setShowAdminEditor] = useState(adminManage);
   const [newPromoCode, setNewPromoCode] = useState('');
-  const [newPromoPct, setNewPromoPct] = useState('25');
+  const [newPromoPct, setNewPromoPct] = useState('');
   const [newPromoScope, setNewPromoScope] = useState<'all' | 'user' | 'pharmacy'>('all');
   const [adminSaveMsg, setAdminSaveMsg] = useState('');
 

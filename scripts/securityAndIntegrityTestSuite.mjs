@@ -199,6 +199,68 @@ test('Section 13: No exposed Google accounts on login screen and no hardcoded pe
   assert.ok(!branchModalTxt.includes('نوسا البحر'), 'PartnerBranchAndCategoryModals must not leak personal village names');
 });
 
+
+// Test 12 (Section 14): Zero Unnecessary Hardcoded Payment/Form Defaults & Real Spotlight Onboarding
+test('Section 14: No hardcoded personal payment/form defaults and interactive Spotlight onboarding is wired', () => {
+  const subTxt = fs.readFileSync(path.join(ROOT, 'SubscriptionAndPlansPanel.tsx'), 'utf8');
+  const dashTxt = fs.readFileSync(path.join(ROOT, 'Dashboard.tsx'), 'utf8');
+  const whoTxt = fs.readFileSync(path.join(ROOT, 'whoHealthCampaigns.ts'), 'utf8');
+  const tourTxt = fs.readFileSync(path.join(ROOT, 'OnboardingTour.tsx'), 'utf8');
+  const homeTxt = fs.readFileSync(path.join(ROOT, 'Home.tsx'), 'utf8');
+  const layoutTxt = fs.readFileSync(path.join(ROOT, 'Layout.tsx'), 'utf8');
+
+  assert.ok(!subTxt.includes('01098478954'), 'SubscriptionAndPlansPanel must not hardcode Vodafone Cash number');
+  assert.ok(!dashTxt.includes('01098478954'), 'Dashboard must not hardcode Vodafone Cash number');
+  assert.ok(!whoTxt.includes('01098478954'), 'whoHealthCampaigns must not hardcode Vodafone Cash number');
+  assert.ok(tourTxt.includes('dawayaSpotPulse'), 'OnboardingTour must render real spotlight cutout animation');
+  assert.ok(homeTxt.includes('data-tour="hero-search"'), 'Home must expose hero-search spotlight anchor');
+  assert.ok(layoutTxt.includes('data-tour="header-menu"'), 'Layout must expose header-menu spotlight anchor');
+});
+
+
+// Test 13 (Section 15): Startup Route Resilience (No 404 Screen) & Senior Mode Toggle Removed
+test('Section 15: Wildcard/index.html routes redirect cleanly to Home, ErrorBoundary auto-recovers, and Senior Mode toggle is removed', () => {
+  const appTxt = fs.readFileSync(path.join(ROOT, 'App.tsx'), 'utf8');
+  const mainTxt = fs.readFileSync(path.join(ROOT, 'main.tsx'), 'utf8');
+  const layoutTxt = fs.readFileSync(path.join(ROOT, 'Layout.tsx'), 'utf8');
+  const ebTxt = fs.readFileSync(path.join(ROOT, 'ErrorBoundary.tsx'), 'utf8');
+
+  assert.ok(appTxt.includes('path="*" element={<NotFoundRedirect />}'), 'App.tsx must redirect unknown paths to Home');
+  assert.ok(mainTxt.includes('detectedBasename') && mainTxt.includes('isCapacitorNative'), 'main.tsx must handle Capacitor and subpath routing');
+  assert.ok(!layoutTxt.includes('وضع كبار السن'), 'Layout.tsx must not render Senior Mode toggle');
+  assert.ok(!ebTxt.includes('تمت حماية الجلسة من خطأ عارض'), 'ErrorBoundary must silently auto-recover without showing error page');
+});
+
+
+// Test 14 (Section 16): Pharmacy Application Approval, Document Review & Fluid Device Typography
+test('Section 16: Pharmacy application approval strips undefined fields, displays documents, and CSS uses fluid device-scaled typography', () => {
+  const psTxt = fs.readFileSync(path.join(ROOT, 'partnerService.ts'), 'utf8');
+  const pmcTxt = fs.readFileSync(path.join(ROOT, 'PartnerManagementCenter.tsx'), 'utf8');
+  const cssTxt = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
+
+  assert.ok(psTxt.includes('export async function fetchAllPharmacyApplicationsForAdmin'), 'partnerService must export fetchAllPharmacyApplicationsForAdmin');
+  assert.ok(psTxt.includes('function stripUndefinedDeep'), 'partnerService must strip undefined before Firestore batch.set');
+  assert.ok(!psTxt.includes('current.syndicateRegistrationNumber'), 'partnerService must use current.ownerSyndicateNumber instead of undefined syndicateRegistrationNumber');
+  assert.ok(pmcTxt.includes('fetchAllPharmacyApplicationsForAdmin'), 'PartnerManagementCenter must fetch applications directly for admin');
+  assert.ok(pmcTxt.includes('بيانات ووثائق الترخيص للمراجعة'), 'PartnerManagementCenter must render license documents review box');
+  assert.ok(cssTxt.includes('font-size: clamp(13.5px, 0.85vw + 10.5px, 16px);'), 'styles.css must scale root font-size fluidly by viewport width');
+});
+
+
+// Test 15 (Section 17): Strict Platform-Owner/Admin-Only Lock on /admin Dashboard
+test('Section 17: Only platform owner/super_admin/admin can access /admin; pharmacy owners and other roles are blocked and redirected', () => {
+  const dashTxt = fs.readFileSync(path.join(ROOT, 'Dashboard.tsx'), 'utf8');
+  const layoutTxt = fs.readFileSync(path.join(ROOT, 'Layout.tsx'), 'utf8');
+  const editorTxt = fs.readFileSync(path.join(ROOT, 'Editor.tsx'), 'utf8');
+
+  assert.ok(authContext.includes('export function isPlatformAdminRole'), 'authContext must export isPlatformAdminRole');
+  assert.ok(dashTxt.includes('if (!role || !isPlatformAdminRole(role))'), 'Dashboard must strictly enforce isPlatformAdminRole');
+  assert.ok(!dashTxt.includes('isStaffOrAdminRole'), 'Dashboard must not use permissive isStaffOrAdminRole');
+  assert.ok(layoutTxt.includes('Boolean(user && isPlatformAdminRole(role))'), 'Layout sidebar must only show /admin to platform admins');
+  assert.ok(!layoutTxt.includes('isStaffOrAdminRole'), 'Layout must not expose /admin via isStaffOrAdminRole');
+  assert.ok(editorTxt.includes("!['owner', 'super_admin', 'admin'].includes(role)"), 'Editor must restrict access to platform admins only');
+});
+
 console.log('================================================================');
 console.log(`SUMMARY: ${passed} passed, ${failed} failed`);
 console.log('================================================================');

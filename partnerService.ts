@@ -1497,6 +1497,44 @@ export async function submitPharmacyRegistrationApplication(
   return record;
 }
 
+function stripUndefinedDeep<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map((item) => stripUndefinedDeep(item)) as unknown as T;
+  }
+  if (value && typeof value === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      if (v !== undefined) {
+        out[k] = stripUndefinedDeep(v);
+      }
+    }
+    return out as T;
+  }
+  return value;
+}
+
+export async function fetchAllPharmacyApplicationsForAdmin(): Promise<PharmacyRegistrationApplication[]> {
+  if (configured && db) {
+    try {
+      const snap = await getDocs(collection(db, COL_PHARMACY_APPLICATIONS));
+      const list: PharmacyRegistrationApplication[] = [];
+      snap.forEach((d) => {
+        const data = d.data() as PharmacyRegistrationApplication;
+        if (data && d.id) list.push({ ...data, id: d.id });
+      });
+      list.sort((a, b) => (b.createdAtIso || '').localeCompare(a.createdAtIso || ''));
+      memPharmacyApps = list;
+      safeWriteJson(CACHE_PHARM_APPS_KEY, memPharmacyApps);
+      emitPartnerUpdate();
+      return list;
+    } catch (err) {
+      lastPersistenceError = (err as Error)?.message || 'APPLICATIONS_FETCH_FAILED';
+      emitPartnerUpdate();
+    }
+  }
+  return [...memPharmacyApps];
+}
+
 export async function reviewPharmacyApplicationDecision(
   appId: string,
   newStatus: PharmacyApplicationStatus,
@@ -1507,7 +1545,11 @@ export async function reviewPharmacyApplicationDecision(
   if (!['admin', 'super_admin', 'owner', 'regional_manager'].includes(adminRole)) {
     throw new Error('UNAUTHORIZED_APPLICATION_REVIEW_ROLE');
   }
-  const idx = memPharmacyApps.findIndex((a) => a.id === appId);
+  let idx = memPharmacyApps.findIndex((a) => a.id === appId);
+  if (idx < 0) {
+    await fetchAllPharmacyApplicationsForAdmin();
+    idx = memPharmacyApps.findIndex((a) => a.id === appId);
+  }
   if (idx < 0) throw new Error('APPLICATION_NOT_FOUND');
 
   const current = memPharmacyApps[idx];
@@ -1599,30 +1641,51 @@ export async function reviewPharmacyApplicationDecision(
     ],
   };
 
+  const cleanUpdated = stripUndefinedDeep(updated);
   if (configured && db) {
     try {
       // Section 8 Fix: Atomic multi-document approval & partner provisioning via writeBatch(db)
       const batch = writeBatch(db);
-      batch.set(doc(db, COL_PHARMACY_APPLICATIONS, appId), updated);
+      batch.set(doc(db, COL_PHARMACY_APPLICATIONS, appId), cleanUpdated);
       if (provisionedPartner && approvedPharmacyId) {
-        batch.set(doc(db, COL_PARTNERS, approvedPharmacyId), {
-          ...provisionedPartner,
-          ownerUid: current.applicantUid,
-        });
-        batch.set(doc(db, 'pharmacies', approvedPharmacyId), {
-          id: approvedPharmacyId,
-          ownerUid: current.applicantUid,
-          nameAr: current.pharmacyNameAr,
-          nameEn: current.pharmacyNameEn || current.pharmacyNameAr,
-          licenseNumber: current.licenseNumber,
-          syndicateRegistrationNumber: current.syndicateRegistrationNumber,
-          governorateId: current.governorateId,
-          cityCenter: current.cityCenter,
-          districtVillage: current.districtVillage,
-          status: 'approved',
-          approvedByUid: adminUid,
-          approvedAtIso: nowIso,
-        });
+        batch.set(
+          doc(db, COL_PARTNERS, approvedPharmacyId),
+          stripUndefinedDeep({
+            ...provisionedPartner,
+            ownerUid: current.applicantUid,
+          })
+        );
+        batch.set(
+          doc(db, 'pharmacies', approvedPharmacyId),
+          stripUndefinedDeep({
+            id: approvedPharmacyId,
+            ownerUid: current.applicantUid,
+            nameAr: current.pharmacyNameAr,
+            nameEn: current.pharmacyNameEn || current.pharmacyNameAr,
+            licenseNumber: current.licenseNumber || '',
+            syndicateRegistrationNumber: current.ownerSyndicateNumber || '',
+            governorateId: current.governorateId || '',
+            cityCenter: current.cityCenter || '',
+            districtVillage: current.districtVillage || '',
+            status: 'approved',
+            approvedByUid: adminUid,
+            approvedAtIso: nowIso,
+          })
+        );
+        // Grant pharmacy_owner role & bind pharmacyId to applicant (without overwriting an admin's own role)
+        if (current.applicantUid && current.applicantUid !== adminUid) {
+          batch.set(
+            doc(db, 'roles', current.applicantUid),
+            {
+              role: 'pharmacy_owner',
+              pharmacyId: approvedPharmacyId,
+              email: current.applicantEmail || '',
+              updatedAtIso: nowIso,
+              updatedByUid: adminUid,
+            },
+            { merge: true }
+          );
+        }
       }
       await batch.commit();
       lastPersistenceError = null;

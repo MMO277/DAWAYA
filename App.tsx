@@ -227,14 +227,8 @@ function SimulatorLoadingFallback() {
   );
 }
 
-function NotFound() {
-  const { t } = useLang();
-  return (
-    <main className="wrap narrow">
-      <p>{t('notFound')}</p>
-      <Link to="/">{t('navHome')}</Link>
-    </main>
-  );
+function NotFoundRedirect() {
+  return <Navigate to="/" replace />;
 }
 
 export default function App() {
@@ -416,7 +410,8 @@ export default function App() {
                 <Route path="/smart-passport" element={<SmartPassport />} />
                 <Route path="/passport/:uid" element={<PassportView />} />
                 <Route path="/family-care" element={<FamilyCareHub />} />
-          <Route path="*" element={<NotFound />} />
+                <Route path="/index.html" element={<Navigate to="/" replace />} />
+                <Route path="*" element={<NotFoundRedirect />} />
               </Routes>
             </Suspense>
           </DawayaErrorBoundary>

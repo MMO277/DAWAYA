@@ -1588,7 +1588,7 @@ export default function Home() {
           {/* Live Autocomplete Search Bar + Voice Search + Barcode Scanner */}
           <div ref={searchWrapRef} className="hero-live-search-wrap">
             <div style={{ position: "relative", zIndex: 85 }}>
-            <form onSubmit={go} className="hero-live-search-form" role="search">
+            <form onSubmit={go} data-tour="hero-search" className="hero-live-search-form" role="search">
               <span className="hero-search-icon" aria-hidden="true" style={{ display: "inline-flex", alignItems: "center" }}><HeroSearchVectorIcon size={20} color="#138866" /></span>
               <input
                 type="search"
@@ -1859,7 +1859,7 @@ export default function Home() {
             </div>
 
             {/* Quick Access Pill Tags under Search Bar */}
-            <div className="hero-quick-tags">
+            <div className="hero-quick-tags" data-tour="hero-quick-tags">
               {siteVisibility.showVillagePharmaciesShortcut && (userProfile.governorateId || userProfile.cityCenter || userProfile.districtVillage) && (
                 <Link
                   to="/partners?tab=nearby"

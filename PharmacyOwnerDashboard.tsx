@@ -93,17 +93,17 @@ export default function PharmacyOwnerDashboard() {
   // Inventory Form State
   const [invSearchQ, setInvSearchQ] = useState('');
   const [invRadarFilter, setInvRadarFilter] = useState<'all' | 'low_stock' | 'expiring_soon'>('all');
-  const [selectedMedId, setSelectedMedId] = useState('EG-ABX-001');
-  const [tradeNameAr, setTradeNameAr] = useState('أوجمنتين 1 جرام');
-  const [tradeNameEn, setTradeNameEn] = useState('Augmentin 1g');
-  const [activeIng, setActiveIng] = useState('Amoxicillin + Clavulanic Acid');
-  const [strength, setStrength] = useState('1000 mg');
+  const [selectedMedId, setSelectedMedId] = useState('');
+  const [tradeNameAr, setTradeNameAr] = useState('');
+  const [tradeNameEn, setTradeNameEn] = useState('');
+  const [activeIng, setActiveIng] = useState('');
+  const [strength, setStrength] = useState('');
   const [dosageForm, setDosageForm] = useState('tablet');
-  const [qtyPacks, setQtyPacks] = useState<number>(15);
-  const [lowThreshold, setLowThreshold] = useState<number>(5);
-  const [priceEgp, setPriceEgp] = useState<number>(190);
-  const [batchNo, setBatchNo] = useState('B-2026-11');
-  const [expiryDate, setExpiryDate] = useState('2027-12-31');
+  const [qtyPacks, setQtyPacks] = useState<number>(0);
+  const [lowThreshold, setLowThreshold] = useState<number>(0);
+  const [priceEgp, setPriceEgp] = useState<number>(0);
+  const [batchNo, setBatchNo] = useState('');
+  const [expiryDate, setExpiryDate] = useState('');
   const [reqRx, setReqRx] = useState(true);
 
   // Registration Form State
@@ -120,7 +120,7 @@ export default function PharmacyOwnerDashboard() {
   const [regCity, setRegCity] = useState('');
   const [regDistrict, setRegDistrict] = useState('');
   const [regAddress, setRegAddress] = useState('');
-  const [regHours, setRegHours] = useState('يومياً من 9 صباحاً حتى 12 منتصف الليل');
+  const [regHours, setRegHours] = useState('');
   const [reg24h, setReg24h] = useState(false);
   const [regDelivery, setRegDelivery] = useState(true);
   const [regRadiusKm, setRegRadiusKm] = useState(10);
@@ -1064,9 +1064,26 @@ export default function PharmacyOwnerDashboard() {
               </div>
             </div>
 
+            <div className="form-row">
+              <div className="form-group">
+                <label><b>{isAr ? 'العنوان التفصيلي:' : 'Detailed Address:'} *</b></label>
+                <input value={regAddress} onChange={(e) => setRegAddress(e.target.value)} placeholder={isAr ? 'الشارع، رقم العقار، علامة مميزة...' : 'Street, building, landmark...'} required />
+              </div>
+              <div className="form-group">
+                <label><b>{isAr ? 'مواعيد العمل:' : 'Working Hours:'}</b></label>
+                <input value={regHours} onChange={(e) => setRegHours(e.target.value)} placeholder={isAr ? 'مثال: يومياً من 9 ص حتى 12 م أو 24 ساعة' : 'e.g. Daily 9 AM - 12 AM'} />
+              </div>
+            </div>
+
             <div className="form-group">
-              <label><b>{isAr ? 'العنوان التفصيلي ومواعيد العمل:' : 'Detailed Address & Working Hours:'} *</b></label>
-              <input value={regAddress} onChange={(e) => setRegAddress(e.target.value)} placeholder="الشارع، رقم العقار، علامة مميزة..." required />
+              <label><b>{isAr ? 'رابط صورة رخصة الصيدلية أو كارنيه النقابة (اختياري — رابط HTTPS):' : 'License / Syndicate Card Document Link (Optional HTTPS URL):'}</b></label>
+              <input
+                type="url"
+                dir="ltr"
+                value={regLicenseUrl}
+                onChange={(e) => setRegLicenseUrl(e.target.value)}
+                placeholder="https://drive.google.com/..."
+              />
             </div>
 
             {/* Pharmacy Delivery Coverage Scope (نطاق الصيدلية والقرى المغطاة بالتوصيل) */}

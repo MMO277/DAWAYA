@@ -586,8 +586,8 @@ const DEFAULT_VISIBILITY: DawayaSiteVisibilityConfig = {
   showVillagePharmaciesShortcut: false,
   showPharmacySubscriptions: false,
   showUserSubscriptions: false,
-  vodafoneCashNumber: '01098478954',
-  instaPayHandle: 'dawaya@instapay',
+  vodafoneCashNumber: '',
+  instaPayHandle: '',
 };
 
 export function getHijriMonthDay(now = new Date()): { month: number; day: number } | null {
@@ -623,8 +623,8 @@ export function getLocalVisibilityConfig(): DawayaSiteVisibilityConfig {
       showVillagePharmaciesShortcut: Boolean(parsed.showVillagePharmaciesShortcut),
       showPharmacySubscriptions: Boolean(parsed.showPharmacySubscriptions),
       showUserSubscriptions: Boolean(parsed.showUserSubscriptions),
-      vodafoneCashNumber: typeof parsed.vodafoneCashNumber === 'string' && parsed.vodafoneCashNumber.trim() ? parsed.vodafoneCashNumber.trim() : '01098478954',
-      instaPayHandle: typeof parsed.instaPayHandle === 'string' && parsed.instaPayHandle.trim() ? parsed.instaPayHandle.trim() : 'dawaya@instapay',
+      vodafoneCashNumber: typeof parsed.vodafoneCashNumber === 'string' ? parsed.vodafoneCashNumber.trim() : '',
+      instaPayHandle: typeof parsed.instaPayHandle === 'string' ? parsed.instaPayHandle.trim() : '',
     };
   } catch {
     return DEFAULT_VISIBILITY;
@@ -711,8 +711,8 @@ export function useWhoCampaignAndVisibility() {
             showVillagePharmaciesShortcut: Boolean(data.showVillagePharmaciesShortcut),
             showPharmacySubscriptions: Boolean(data.showPharmacySubscriptions),
             showUserSubscriptions: Boolean(data.showUserSubscriptions),
-            vodafoneCashNumber: typeof data.vodafoneCashNumber === 'string' && data.vodafoneCashNumber.trim() ? data.vodafoneCashNumber.trim() : '01098478954',
-            instaPayHandle: typeof data.instaPayHandle === 'string' && data.instaPayHandle.trim() ? data.instaPayHandle.trim() : 'dawaya@instapay',
+            vodafoneCashNumber: typeof data.vodafoneCashNumber === 'string' ? data.vodafoneCashNumber.trim() : '',
+            instaPayHandle: typeof data.instaPayHandle === 'string' ? data.instaPayHandle.trim() : '',
           };
           setConfig(merged);
           try {

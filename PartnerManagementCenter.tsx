@@ -18,6 +18,7 @@ import {
 import {
   fetchAdminAuditLogs,
   fetchAllPartnersForAdmin,
+  fetchAllPharmacyApplicationsForAdmin,
   isPartnerVisiblePublicly,
   updatePartnerOrderStatus,
   updatePartnerQuickState,
@@ -56,7 +57,7 @@ export default function PartnerManagementCenter({
   const [selectedGeoGovId, setSelectedGeoGovId] = useState('');
   const [frPharmName, setFrPharmName] = useState('');
   const [frOwnerName, setFrOwnerName] = useState('');
-  const [frContractNo, setFrContractNo] = useState('DW-FR-2026-002');
+  const [frContractNo, setFrContractNo] = useState('');
   const [frInitFee, setFrInitFee] = useState(45000);
   const [frMonthlySub, setFrMonthlySub] = useState(2500);
   const [frRoyaltyPct, setFrRoyaltyPct] = useState(3.5);
@@ -83,11 +84,15 @@ export default function PartnerManagementCenter({
   const [mappingModalPartner, setMappingModalPartner] = useState<PartnerFullAdminRecord | null>(null);
   const [showCategoryManager, setShowCategoryManager] = useState(false);
   const [actionToast, setActionToast] = useState('');
+  const [reviewingAppId, setReviewingAppId] = useState<string | null>(null);
 
   const loadAll = async () => {
     setLoading(true);
     try {
-      const list = await fetchAllPartnersForAdmin();
+      const [list] = await Promise.all([
+        fetchAllPartnersForAdmin(),
+        fetchAllPharmacyApplicationsForAdmin(),
+      ]);
       setAdminPartners(list);
       if (permissions.canViewAuditLogs) {
         await fetchAdminAuditLogs();
@@ -1218,21 +1223,39 @@ export default function PartnerManagementCenter({
       {/* ==================================================================== */}
       {subTab === 'pharmacy_applications' && (
         <div className="card stack">
-          <h3 style={{ margin: 0 }}>
-            {isAr ? 'مراجعة واعتماد طلبات انضمام الصيدليات والتراخيص الرسمية' : 'Pharmacy License Verification & Approval Workflow'}
-          </h3>
-          <p className="small muted" style={{ margin: 0 }}>
-            {isAr
-              ? 'لا تظهر أي صيدلية كشريك معتمد للجمهور إلا بعد فحص رخصة وزارة الصحة والقيد بنقابة الصيادلة واعتمادها من هنا.'
-              : 'Pharmacies remain unverified and hidden until approved here.'}
-          </p>
+          <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+            <div>
+              <h3 style={{ margin: 0 }}>
+                {isAr ? 'مراجعة واعتماد طلبات انضمام الصيدليات والتراخيص الرسمية' : 'Pharmacy License Verification & Approval Workflow'}
+              </h3>
+              <p className="small muted" style={{ margin: '4px 0 0' }}>
+                {isAr
+                  ? 'لا تظهر أي صيدلية كشريك معتمد للجمهور إلا بعد فحص رخصة وزارة الصحة والقيد بنقابة الصيادلة واعتمادها من هنا.'
+                  : 'Pharmacies remain unverified and hidden until approved here.'}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn small ghost"
+              onClick={async () => {
+                const refreshed = await fetchAllPharmacyApplicationsForAdmin();
+                showToast(isAr ? `تم تحديث الطلبات (${refreshed.length} طلب)` : `Refreshed (${refreshed.length} applications)`);
+              }}
+            >
+              🔄 {isAr ? 'تحديث الطلبات من السحابة' : 'Refresh Applications'}
+            </button>
+          </div>
 
           {pharmacyApps.length === 0 ? (
             <p className="muted">{isAr ? 'لا توجد طلبات انضمام صيدليات قيد المراجعة حالياً.' : 'No pending pharmacy applications.'}</p>
           ) : (
             <div className="stack">
               {pharmacyApps.map((app) => {
-                const st = PHARMACY_APPLICATION_STATUS_LABELS[app.status];
+                const st = PHARMACY_APPLICATION_STATUS_LABELS[app.status] || PHARMACY_APPLICATION_STATUS_LABELS.pending_review;
+                const hasRealDocUrl =
+                  typeof app.licenseDocumentUrl === 'string' &&
+                  app.licenseDocumentUrl.trim().startsWith('https://');
+                const isBusy = reviewingAppId === app.id;
                 return (
                   <div
                     key={app.id}
@@ -1241,17 +1264,17 @@ export default function PartnerManagementCenter({
                       borderRadius: '14px',
                       border: '1.5px solid var(--line)',
                       display: 'grid',
-                      gap: '10px',
+                      gap: '12px',
                     }}
                   >
-                    <div className="row wrapRow" style={{ justifyContent: 'space-between' }}>
-                      <div>
-                        <strong>{app.pharmacyNameAr} ({app.pharmacyNameEn})</strong>
-                        <div className="small muted">
-                          المالك: {app.ownerFullName} • رخصة رقم: <b>{app.licenseNumber}</b> • قيد النقابة: <b>{app.ownerSyndicateNumber}</b>
+                    <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <strong style={{ fontSize: '1.02rem' }}>{app.pharmacyNameAr} {app.pharmacyNameEn ? `(${app.pharmacyNameEn})` : ''}</strong>
+                        <div className="small muted" style={{ marginTop: '4px' }}>
+                          المالك: <b>{app.ownerFullName || '—'}</b> • البريد: <span dir="ltr">{app.applicantEmail || '—'}</span>
                         </div>
                         <div className="small muted">
-                          الموقع: {app.governorateId} — {app.cityCenter} — {app.districtVillage} ({app.detailedAddressAr}) • هاتف: {app.phone}
+                          الموقع: {app.governorateId || '—'} — {app.cityCenter || '—'} — {app.districtVillage || '—'} {app.detailedAddressAr ? `(${app.detailedAddressAr})` : ''} • هاتف: <span dir="ltr">{app.phone || '—'}</span>
                         </div>
                       </div>
                       <span
@@ -1262,37 +1285,93 @@ export default function PartnerManagementCenter({
                           fontSize: '0.8rem',
                           color: st.color,
                           background: st.bg,
+                          flexShrink: 0,
                         }}
                       >
                         {isAr ? st.ar : st.en}
                       </span>
                     </div>
 
+                    {/* Official License & Documents Review Box */}
+                    <div
+                      className="subcard"
+                      style={{
+                        background: 'rgba(15, 23, 42, 0.03)',
+                        borderStyle: 'solid',
+                        gap: '6px',
+                      }}
+                    >
+                      <strong className="small" style={{ color: 'var(--navy)' }}>
+                        📄 {isAr ? 'بيانات ووثائق الترخيص للمراجعة:' : 'License & Verification Documents:'}
+                      </strong>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '6px', fontSize: '0.84rem' }}>
+                        <div>رقم رخصة الصيدلية: <b>{app.licenseNumber || '—'}</b></div>
+                        <div>السجل التجاري: <b>{app.commercialRegNumber || '—'}</b></div>
+                        <div>قيد نقابة الصيادلة: <b>{app.ownerSyndicateNumber || '—'}</b></div>
+                        <div>آخر 4 أرقام للبطاقة: <b>{app.ownerNationalIdLast4 || '—'}</b></div>
+                        <div>واتساب: <b dir="ltr">{app.whatsapp || app.phone || '—'}</b></div>
+                        <div>مواعيد العمل: <b>{app.is24Hours ? '24 ساعة' : (app.workingHoursAr || '—')}</b></div>
+                      </div>
+                      {Array.isArray(app.deliveryCoverageAreas) && app.deliveryCoverageAreas.length > 0 && (
+                        <div className="small muted">
+                          نطاق التوصيل: <b>{app.deliveryCoverageAreas.join('، ')}</b>
+                        </div>
+                      )}
+                      <div className="row wrapRow" style={{ gap: '8px', marginTop: '4px' }}>
+                        {hasRealDocUrl ? (
+                          <a
+                            href={app.licenseDocumentUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn small"
+                          >
+                            📎 {isAr ? 'فتح ومراجعة وثيقة الترخيص ↗' : 'View License Document ↗'}
+                          </a>
+                        ) : (
+                          <span className="badge pending_review">
+                            {isAr ? 'لم يتم إرفاق رابط صورة للرخصة — يرجى مراجعة أرقام الترخيص والقيد يدوياً' : 'No document link attached — verify license & syndicate numbers manually'}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
                     <div className="row wrapRow" style={{ gap: '8px' }}>
                       {(
                         [
-                          { status: 'under_verification', label: 'بدء فحص الوثائق', reason: 'جاري التحقق من رخصة وزارة الصحة والسجل التجاري' },
-                          { status: 'approved', label: 'اعتماد وتفعيل الصيدلية بالشبكة', reason: 'تم التحقق من التراخيص واعتماد الصيدلية رسمياً' },
-                          { status: 'rejected', label: 'رفض الطلب', reason: 'بيانات الترخيص غير مكتملة أو غير مطابقة' },
-                          { status: 'suspended', label: 'إيقاف مؤقت', reason: 'تم تعليق الصيدلية مؤقتاً لحين مراجعة الجودة' },
+                          { status: 'under_verification', label: 'بدء فحص الوثائق', reason: 'جاري التحقق من رخصة وزارة الصحة والسجل التجاري', cls: 'btn small ghost' },
+                          { status: 'approved', label: '✓ اعتماد وتفعيل الصيدلية بالشبكة', reason: 'تم التحقق من التراخيص واعتماد الصيدلية رسمياً', cls: 'btn small' },
+                          { status: 'rejected', label: 'رفض الطلب', reason: 'بيانات الترخيص غير مكتملة أو غير مطابقة', cls: 'btn small danger' },
+                          { status: 'suspended', label: 'إيقاف مؤقت', reason: 'تم تعليق الصيدلية مؤقتاً لحين مراجعة الجودة', cls: 'btn small ghost' },
                         ] as const
                       ).map((act) => (
                         <button
                           key={act.status}
                           type="button"
-                          className="btn small ghost"
+                          className={act.cls}
+                          disabled={isBusy}
                           onClick={async () => {
-                            await reviewPharmacyApplicationDecision(
-                              app.id,
-                              act.status as PharmacyApplicationStatus,
-                              act.reason,
-                              adminUid,
-                              adminRole
-                            );
-                            showToast(`تم تحديث حالة طلب (${app.pharmacyNameAr}) إلى: ${act.label}`);
+                            setReviewingAppId(app.id);
+                            try {
+                              await reviewPharmacyApplicationDecision(
+                                app.id,
+                                act.status as PharmacyApplicationStatus,
+                                act.reason,
+                                adminUid,
+                                adminRole
+                              );
+                              showToast(`تم تحديث حالة طلب (${app.pharmacyNameAr}) إلى: ${act.label}`);
+                            } catch (err: unknown) {
+                              showToast(
+                                isAr
+                                  ? `تعذر تنفيذ الإجراء: ${(err as Error)?.message || 'تحقق من صلاحيات الأدمن واتصال الإنترنت'}`
+                                  : `Action failed: ${(err as Error)?.message || 'Check admin permissions'}`
+                              );
+                            } finally {
+                              setReviewingAppId(null);
+                            }
                           }}
                         >
-                          {act.label}
+                          {isBusy ? '...' : act.label}
                         </button>
                       ))}
                     </div>
@@ -1387,7 +1466,7 @@ export default function PartnerManagementCenter({
                       pharmacyId: `pharm_${Date.now().toString(36)}`,
                       pharmacyNameAr: frPharmName.trim(),
                       ownerName: frOwnerName.trim() || 'د. صيدلي معتمد',
-                      governorateId: 'cairo',
+                      governorateId: selectedGeoGovId || '',
                       cityCenter: 'القاهرة',
                       contractNumber: frContractNo,
                       legalLicenseVerified: true,

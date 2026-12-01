@@ -48,20 +48,20 @@ export function PartnerBranchManagerModal({
     nameEn: '',
     addressAr: '',
     addressEn: '',
-    governorateId: partner.supportedGovernorates[0] || 'cairo',
+    governorateId: partner.supportedGovernorates[0] || '',
     city: '',
     district: '',
     latitude: null,
     longitude: null,
     phone: partner.phone || partner.hotline || '',
     whatsapp: partner.socialLinks?.whatsapp || '',
-    workingHoursAr: partner.workingHoursAr || 'يومياً 9 ص - 11 م',
-    workingHoursEn: partner.workingHoursEn || 'Daily 9 AM - 11 PM',
+    workingHoursAr: partner.workingHoursAr || '',
+    workingHoursEn: partner.workingHoursEn || '',
     is24Hours: partner.is24Hours,
     deliveryAvailable: partner.deliveryAvailable,
     deliveryCoverageAr: 'توصيل في نطاق الحي والمدينة',
     deliveryCoverageEn: 'Local city & district delivery',
-    serviceGovernorates: [partner.supportedGovernorates[0] || 'cairo'],
+    serviceGovernorates: partner.supportedGovernorates[0] ? [partner.supportedGovernorates[0]] : [],
     serviceCities: [],
     serviceDistricts: [],
     branchStatus: 'active',
@@ -275,6 +275,7 @@ export function PartnerBranchManagerModal({
                     setEditingBranch({ ...editingBranch, governorateId: e.target.value })
                   }
                 >
+                  <option value="">{isAr ? '— اختر المحافظة —' : '— Select Governorate —'}</option>
                   {EGYPTIAN_GOVERNORATES.map((g) => (
                     <option key={g.id} value={g.id}>
                       {isAr ? g.nameAr : g.nameEn}

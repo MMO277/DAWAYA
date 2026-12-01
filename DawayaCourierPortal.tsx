@@ -11,7 +11,7 @@ export default function DawayaCourierPortal() {
   const { state, updateState } = useDawayaCommerce();
   const [returnOrder, setReturnOrder] = useState<DawayaCommerceOrder | null>(null);
   const [returnQtys, setReturnQtys] = useState<Record<string, number>>({});
-  const [returnReason, setReturnReason] = useState('العميل أرجع جزء من الطلب عند التسليم');
+  const [returnReason, setReturnReason] = useState('');
   const [toast, setToast] = useState('');
 
   const notify = (msg: string) => {

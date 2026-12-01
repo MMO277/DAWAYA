@@ -4,10 +4,10 @@ import { saveVisibilityConfig, useWhoCampaignAndVisibility, WHO_HEALTH_CAMPAIGNS
 import PartnerManagementCenter from './PartnerManagementCenter';
 import DawayaAdminControlCenter from './DawayaAdminControlCenter';
 import { FormEvent, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { db } from './firebase';
-import { Role, useAuth, isStaffOrAdminRole } from './authContext';
+import { Role, useAuth, isPlatformAdminRole } from './authContext';
 import { useLang } from './i18n';
 import { fetchAll, removeMedicine, seedStarter, setStatus, validateForApproval } from './medicinesApi';
 import { Medicine, pick, Status, STATUSES, tr } from './types';
@@ -555,8 +555,9 @@ function BillingSettingsAdminCard({ isAr }: { isAr: boolean }) {
           </label>
           <input
             className="input"
-            value={config.vodafoneCashNumber || '01098478954'}
+            value={config.vodafoneCashNumber || ''}
             onChange={(e) => void updateCfg({ vodafoneCashNumber: e.target.value })}
+            placeholder="010XXXXXXXX"
             style={{ direction: 'ltr' }}
           />
         </div>
@@ -566,8 +567,9 @@ function BillingSettingsAdminCard({ isAr }: { isAr: boolean }) {
           </label>
           <input
             className="input"
-            value={config.instaPayHandle || 'dawaya@instapay'}
+            value={config.instaPayHandle || ''}
             onChange={(e) => void updateCfg({ instaPayHandle: e.target.value })}
+            placeholder="username@instapay"
             style={{ direction: 'ltr' }}
           />
         </div>
@@ -763,20 +765,16 @@ export default function Dashboard() {
 
   if (loading) return <main className="wrap"><p>{t('loading')}</p></main>;
   if (!user) return <Login />;
-  if (!role || !isStaffOrAdminRole(role))
-    return (
-      <main className="wrap narrow stack">
-        <p className="alert">{t('noRole')}</p>
-        <div className="card">
-          <p className="small">{t('yourUid')}</p>
-          <p dir="ltr" className="uidbox">{user.uid}</p>
-          <p className="small muted" dir="ltr">{user.email}</p>
-          <p className="small"><b>{t('diagTitle')}</b> <span dir="ltr">{roleStatus}</span></p>
-          <p className="small">{diagText(roleStatus, t)}</p>
-        </div>
-        <button className="btn ghost" onClick={logout}>{t('signOut')}</button>
-      </main>
-    );
+  if (!role || !isPlatformAdminRole(role)) {
+    // Pharmacy staff are redirected straight to their isolated Pharmacy Portal; couriers to Courier Portal; everyone else to Home
+    if (role === 'pharmacy_owner' || role === 'pharmacy_manager' || role === 'pharmacist' || role === 'employee' || role === 'chain_owner') {
+      return <Navigate to="/pharmacy-portal" replace />;
+    }
+    if (role === 'courier') {
+      return <Navigate to="/courier" replace />;
+    }
+    return <Navigate to="/" replace />;
+  }
 
   return (
     <main className="wrap stack">

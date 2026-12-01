@@ -81,6 +81,14 @@ export function isStaffOrAdminRole(role: Role | null | undefined): boolean {
   return STAFF_ADMIN_ROLES.includes(role);
 }
 
+// Strict Platform Admin/Owner Guard: ONLY site owner & super_admin/admin may access /admin Dashboard
+export const PLATFORM_ADMIN_ROLES: Role[] = ['owner', 'super_admin', 'admin'];
+
+export function isPlatformAdminRole(role: Role | null | undefined): boolean {
+  if (!role) return false;
+  return PLATFORM_ADMIN_ROLES.includes(role);
+}
+
 export const GUEST_MODE_KEY = 'aa_guest_mode';
 const ROLE_CACHE_PREFIX = 'aa_cached_role_';
 export const SAVED_GOOGLE_ACCOUNTS_KEY = 'aa_saved_google_accounts_v1';
