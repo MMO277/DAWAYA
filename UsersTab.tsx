@@ -14,10 +14,26 @@ import { useLang } from './i18n';
 import { tr } from './types';
 import SmartChoiceSelect, { SmartChoiceOption } from './SmartChoiceSelect';
 import { UnslopIcon } from './UnslopIcons';
+import { useDawayaCommerce } from './dawayaCommerceStore';
+import { usePartnerEcosystem } from './partnerService';
+
+const PHARMACY_SCOPED_ROLES: Role[] = [
+  'pharmacy_owner',
+  'pharmacy_manager',
+  'pharmacist',
+  'employee',
+  'courier',
+  'chain_owner',
+];
+
+function isPharmacyScopedRole(r: Role): boolean {
+  return PHARMACY_SCOPED_ROLES.includes(r);
+}
 
 interface UserRoleRow {
   uid: string;
   role: Role;
+  pharmacyId?: string;
   email: string;
   displayName: string;
   photoURL: string;
@@ -189,8 +205,37 @@ export default function UsersTab({ myUid }: { myUid: string }) {
   const { user: currentUser, role: myCurrentRole } = useAuth();
   const [users, setUsers] = useState<UserRoleRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const { state: commerceState, updateState: updateCommerceState } = useDawayaCommerce();
+  const { partners: partnerPharmacies } = usePartnerEcosystem();
   const [newUid, setNewUid] = useState('');
   const [newRole, setNewRole] = useState<Role>('pharmacy_owner');
+  const [newPharmacyId, setNewPharmacyId] = useState<string>('');
+
+  const allPharmacies = useMemo(() => {
+    const map = new Map<string, { id: string; name: string; city: string }>();
+    for (const p of commerceState.pharmacies) {
+      map.set(p.id, { id: p.id, name: p.name, city: p.city || '' });
+    }
+    for (const vp of partnerPharmacies) {
+      if (!map.has(vp.id)) {
+        map.set(vp.id, {
+          id: vp.id,
+          name: vp.nameAr || vp.name,
+          city: vp.supportedCities?.[0] || '',
+        });
+      }
+    }
+    return Array.from(map.values());
+  }, [commerceState.pharmacies, partnerPharmacies]);
+
+  const pharmacySelectOptions: SmartChoiceOption[] = useMemo(() => [
+    { value: '', label: tr(lang, '— اختر الصيدلية المرتبطة بالحساب —', '— Select Bound Pharmacy —') },
+    ...allPharmacies.map((p) => ({
+      value: p.id,
+      label: p.city ? `${p.name} (${p.city})` : p.name,
+      badge: p.id,
+    })),
+  ], [allPharmacies, lang]);
   const [searchFilter, setSearchFilter] = useState('');
   const [tierFilter, setTierFilter] = useState<'all' | 'platform' | 'clinical' | 'pharmacy' | 'public'>('all');
   const [msg, setMsg] = useState('');
@@ -282,6 +327,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
           if (data && data.role) {
             upsertRow(d.id, {
               role: data.role as Role,
+              pharmacyId: typeof data.pharmacyId === 'string' ? data.pharmacyId : '',
               email: data.email || '',
               displayName: data.displayName || '',
               lastLoginAt: data.updatedAt || '',
@@ -309,8 +355,11 @@ export default function UsersTab({ myUid }: { myUid: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function handleSaveRole(uid: string, role: Role, targetRow?: UserRoleRow) {
+  async function handleSaveRole(uid: string, role: Role, targetRow?: UserRoleRow, chosenPharmacyId?: string) {
     if (!uid.trim()) return;
+    const boundPharmacyId = isPharmacyScopedRole(role)
+      ? (chosenPharmacyId !== undefined ? chosenPharmacyId : (targetRow?.pharmacyId || '')).trim()
+      : '';
     setBusy(true);
     setMsg('');
     try {
@@ -318,6 +367,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
         doc(db, 'roles', uid.trim()),
         {
           role,
+          pharmacyId: boundPharmacyId,
           email: targetRow?.email || '',
           displayName: targetRow?.displayName || '',
           updatedAt: new Date().toISOString(),
@@ -325,9 +375,33 @@ export default function UsersTab({ myUid }: { myUid: string }) {
         },
         { merge: true }
       );
-      setMsg(t('saved') || tr(lang, 'تم حفظ وتحديث الرتبة الوظيفية بنجاح ✓', 'Role saved and updated successfully ✓'));
+      // Sync binding into commerceConfig.roleBindings so Pharmacy Portal & Orders pick it up immediately
+      if (boundPharmacyId && targetRow?.email) {
+        const cleanEmail = targetRow.email.trim().toLowerCase();
+        const mappedRole: 'pharmacy_owner' | 'pharmacist' | 'courier' =
+          role === 'courier' ? 'courier' : role === 'pharmacist' || role === 'employee' ? 'pharmacist' : 'pharmacy_owner';
+        updateCommerceState((prev) => ({
+          ...prev,
+          roleBindings: [
+            ...prev.roleBindings.filter((rb) => rb.email.toLowerCase() !== cleanEmail),
+            {
+              id: `rb-${uid.trim()}`,
+              name: targetRow.displayName || cleanEmail,
+              email: cleanEmail,
+              role: mappedRole,
+              pharmacyId: boundPharmacyId,
+            },
+          ],
+        }));
+      }
+      setMsg(
+        boundPharmacyId
+          ? tr(lang, 'تم حفظ الصلاحية وربط الحساب بالصيدلية المختارة بنجاح ✓', 'Role & pharmacy binding saved successfully ✓')
+          : (t('saved') || tr(lang, 'تم حفظ وتحديث الرتبة الوظيفية بنجاح ✓', 'Role saved and updated successfully ✓'))
+      );
       await loadRolesAndLoggedUsers();
       setNewUid('');
+      setNewPharmacyId('');
     } catch (e: unknown) {
       const errObj = e as { message?: string };
       setMsg(errObj?.message || t('actionFailed'));
@@ -546,11 +620,20 @@ export default function UsersTab({ myUid }: { myUid: string }) {
             )}
           />
 
+          {isPharmacyScopedRole(newRole) && (
+            <SmartChoiceSelect
+              value={newPharmacyId}
+              onChange={(val) => setNewPharmacyId(val)}
+              options={pharmacySelectOptions}
+              modalTitle={tr(lang, 'اختر الصيدلية المرتبطة بهذا الحساب', 'Select Bound Pharmacy for This Account')}
+            />
+          )}
+
           <button
             type="button"
             className="btn"
-            disabled={!newUid.trim() || busy}
-            onClick={() => handleSaveRole(newUid, newRole)}
+            disabled={!newUid.trim() || busy || (isPharmacyScopedRole(newRole) && allPharmacies.length > 0 && !newPharmacyId)}
+            onClick={() => handleSaveRole(newUid, newRole, undefined, newPharmacyId)}
             style={{
               minHeight: '44px',
               borderRadius: '999px',
@@ -719,8 +802,23 @@ export default function UsersTab({ myUid }: { myUid: string }) {
                           'اختر الصلاحية الجديدة ليتم تحديثها فوراً في قاعدة البيانات',
                           'Select a new role to update immediately in Firestore'
                         )}
-                        onChange={(val) => handleSaveRole(u.uid, val as Role, u)}
+                        onChange={(val) => handleSaveRole(u.uid, val as Role, u, u.pharmacyId)}
                       />
+                      {isPharmacyScopedRole(u.role) && (
+                        <div style={{ marginTop: '6px' }}>
+                          <SmartChoiceSelect
+                            value={u.pharmacyId || ''}
+                            disabled={busy}
+                            options={pharmacySelectOptions}
+                            modalTitle={tr(
+                              lang,
+                              `ربط (${u.displayName || u.email || u.uid}) بصيدلية محددة`,
+                              `Bind (${u.displayName || u.email || u.uid}) to a Pharmacy`
+                            )}
+                            onChange={(phVal) => handleSaveRole(u.uid, u.role, u, phVal)}
+                          />
+                        </div>
+                      )}
                     </td>
                     <td className="small muted" style={{ maxWidth: '280px' }}>
                       <div>{roleMeta ? (lang === 'ar' ? roleMeta.descAr : roleMeta.descEn) : u.role}</div>

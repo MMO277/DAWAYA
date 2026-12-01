@@ -270,6 +270,46 @@ test('Section 18: Cart and Rx checkout require explicit pharmacy selection with 
   assert.ok(hubTxt.includes('usePartnerEcosystem'), 'DawayaUnifiedCommerceHub must include verified partner pharmacies');
 });
 
+
+// Test 17 (Section 19): Role-to-Pharmacy Binding & Scoped Real-Time Order Delivery to Pharmacy Accounts
+test('Section 19: UsersTab binds pharmacyId to pharmacy roles, authContext exposes pharmacyId, and orders subscribe with scoped Firestore queries', () => {
+  const usersTabTxt = fs.readFileSync(path.join(ROOT, 'UsersTab.tsx'), 'utf8');
+  const storeTxt = fs.readFileSync(path.join(ROOT, 'dawayaCommerceStore.ts'), 'utf8');
+  const phDashTxt = fs.readFileSync(path.join(ROOT, 'PharmacyOwnerDashboard.tsx'), 'utf8');
+  const opsTxt = fs.readFileSync(path.join(ROOT, 'DawayaPharmacyOpsSuite.tsx'), 'utf8');
+
+  assert.ok(authContext.includes('pharmacyId: string | null'), 'authContext must expose pharmacyId');
+  assert.ok(usersTabTxt.includes('isPharmacyScopedRole') && usersTabTxt.includes('pharmacySelectOptions'), 'UsersTab must let admin select pharmacy for pharmacy roles');
+  assert.ok(storeTxt.includes('export function subscribeScopedCommerceOrdersAndRx'), 'dawayaCommerceStore must export scoped Firestore order/Rx listener');
+  assert.ok(phDashTxt.includes('subscribeScopedCommerceOrdersAndRx'), 'PharmacyOwnerDashboard must subscribe to scoped commerce orders');
+  assert.ok(opsTxt.includes('usePartnerEcosystem'), 'DawayaPharmacyOpsSuite must resolve verified partner pharmacies');
+});
+
+
+// Test 18 (Section 20): Live Pharmacy Order/Rx Sound Alerts & Direct Storage License Upload
+test('Section 20: Pharmacy ops suite plays live chime with pending alert banner and supports direct Firebase Storage license uploads', () => {
+  const opsTxt = fs.readFileSync(path.join(ROOT, 'DawayaPharmacyOpsSuite.tsx'), 'utf8');
+  const phDashTxt = fs.readFileSync(path.join(ROOT, 'PharmacyOwnerDashboard.tsx'), 'utf8');
+  const pmcTxt = fs.readFileSync(path.join(ROOT, 'PartnerManagementCenter.tsx'), 'utf8');
+
+  assert.ok(opsTxt.includes('playNewOrderChime') && opsTxt.includes('pendingOrdersCount'), 'DawayaPharmacyOpsSuite must include live chime and pending alert banner');
+  assert.ok(phDashTxt.includes("canvas.toDataURL('image/jpeg'") && firestoreRules.includes('isSafeLicenseDocumentValue'), 'PharmacyOwnerDashboard must compress license photos for free Spark-plan Firestore storage');
+  assert.ok(pmcTxt.includes('صورة رخصة الصيدلية'), 'PartnerManagementCenter must show inline license thumbnail preview');
+});
+
+
+// Test 19 (Section 21): High-Performance Caching & Service Worker Optimization
+test('Section 21: Service Worker v46 caches drug box images (LRU), uses 24h TTL for datasets, fast nav timeout, and clean _headers', () => {
+  const swTxt = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
+  const headersTxt = fs.readFileSync(path.join(ROOT, 'public/_headers'), 'utf8');
+  const indexTxt = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+
+  assert.ok(swTxt.includes('drug-imgs-v46') && swTxt.includes('trimCache'), 'sw.js must LRU-cache drug box images');
+  assert.ok(swTxt.includes('DATA_TTL_MS') && swTxt.includes('NAV_TIMEOUT_MS'), 'sw.js must use 24h TTL for /data/*.json and fast navigation timeout');
+  assert.ok(headersTxt.includes('/sw.js') && headersTxt.includes('no-cache, no-store, must-revalidate'), '_headers must prevent stale sw.js/app-version.json');
+  assert.ok(indexTxt.includes('https://dwaprices.com'), 'index.html must preconnect to dwaprices.com');
+});
+
 console.log('================================================================');
 console.log(`SUMMARY: ${passed} passed, ${failed} failed`);
 console.log('================================================================');

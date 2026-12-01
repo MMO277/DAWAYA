@@ -3,8 +3,10 @@ import {
   collection,
   doc,
   onSnapshot,
+  query,
   setDoc,
   Unsubscribe,
+  where,
 } from 'firebase/firestore';
 import { db, configured } from './firebase';
 
@@ -339,22 +341,46 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
         prev.stockLedger[ph.id] !== next.stockLedger[ph.id] ||
         JSON.stringify(prevCouriers) !== JSON.stringify(nextCouriers);
 
+      const stripUndef = <T,>(v: T): T => {
+        if (Array.isArray(v)) return v.map((item) => stripUndef(item)) as unknown as T;
+        if (v && typeof v === 'object') {
+          const out: Record<string, unknown> = {};
+          for (const [k, val] of Object.entries(v as Record<string, unknown>)) {
+            if (val !== undefined) out[k] = stripUndef(val);
+          }
+          return out as T;
+        }
+        return v;
+      };
+
       if (dirty) {
         void setDoc(
           doc(db, COL_PHARMACIES, ph.id),
-          {
+          stripUndef({
             ...ph,
             unitRules: next.unitRules[ph.id] || {},
             inventories: next.inventories[ph.id] || {},
             stockLedger: (next.stockLedger[ph.id] || []).slice(0, 60),
             couriers: nextCouriers,
             updatedAt: now,
-          },
+          }),
           { merge: true }
         ).catch(() => {});
       }
     });
   }
+
+  const cleanDoc = <T,>(v: T): T => {
+    if (Array.isArray(v)) return v.map((item) => cleanDoc(item)) as unknown as T;
+    if (v && typeof v === 'object') {
+      const out: Record<string, unknown> = {};
+      for (const [k, val] of Object.entries(v as Record<string, unknown>)) {
+        if (val !== undefined) out[k] = cleanDoc(val);
+      }
+      return out as T;
+    }
+    return v;
+  };
 
   // 3. Orders (New order, Pharmacy approval + auto-reveal address, Courier pickup/delivered/return, Chat)
   if (prev.orders !== next.orders) {
@@ -363,7 +389,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
       if (prevOrd !== ord) {
         void setDoc(
           doc(db, COL_ORDERS, ord.id),
-          { ...ord, updatedAt: now },
+          cleanDoc({ ...ord, updatedAt: now }),
           { merge: true }
         ).catch(() => {});
       }
@@ -375,7 +401,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
     next.rxThreads.forEach((rx) => {
       const prevRx = prev.rxThreads.find((x) => x.id === rx.id);
       if (prevRx !== rx) {
-        void setDoc(doc(db, COL_RX, rx.id), { ...rx, updatedAt: now }, { merge: true }).catch(() => {});
+        void setDoc(doc(db, COL_RX, rx.id), cleanDoc({ ...rx, updatedAt: now }), { merge: true }).catch(() => {});
       }
     });
   }
@@ -385,7 +411,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
     next.promoCodes.forEach((pr) => {
       const prevPr = prev.promoCodes.find((x) => x.code === pr.code);
       if (prevPr !== pr) {
-        void setDoc(doc(db, COL_PROMOS, pr.code), { ...pr, updatedAt: now }, { merge: true }).catch(() => {});
+        void setDoc(doc(db, COL_PROMOS, pr.code), cleanDoc({ ...pr, updatedAt: now }), { merge: true }).catch(() => {});
       }
     });
   }
@@ -397,7 +423,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
       if (prevMsg !== msg) {
         void setDoc(
           doc(db, COL_INBOX, msg.id),
-          { ...msg, createdAt: msg.createdAt || now },
+          cleanDoc({ ...msg, createdAt: msg.createdAt || now }),
           { merge: true }
         ).catch(() => {});
       }
@@ -503,38 +529,7 @@ export function startCommerceRealtimeSync(): void {
       () => {}
     );
 
-    // 3. Live Orders (Customer <-> Pharmacy <-> Courier real-time status & chat)
-    const u3 = onSnapshot(
-      collection(db, COL_ORDERS),
-      (snap) => {
-        if (snap.empty) return;
-        const remoteOrders: DawayaCommerceOrder[] = [];
-        snap.forEach((dSnap) => {
-          remoteOrders.push(dSnap.data() as DawayaCommerceOrder);
-        });
-        remoteOrders.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-        applyRemotePatch((prev) => ({ ...prev, orders: remoteOrders }));
-      },
-      () => {}
-    );
-
-    // 4. Live Rx Quote Threads
-    const u4 = onSnapshot(
-      collection(db, COL_RX),
-      (snap) => {
-        if (snap.empty) return;
-        const remoteRx: RxQuoteThread[] = [];
-        snap.forEach((dSnap) => {
-          remoteRx.push(dSnap.data() as RxQuoteThread);
-        });
-        if (remoteRx.length > 0) {
-          applyRemotePatch((prev) => ({ ...prev, rxThreads: remoteRx }));
-        }
-      },
-      () => {}
-    );
-
-    // 5. Live Promo Codes
+    // 3. Live Promo Codes (Orders, Rx & Inbox are subscribed strictly on-demand via subscribeScopedCommerceOrdersAndRx to minimize Firestore reads)
     const u5 = onSnapshot(
       collection(db, COL_PROMOS),
       (snap) => {
@@ -550,24 +545,7 @@ export function startCommerceRealtimeSync(): void {
       () => {}
     );
 
-    // 6. Live Customer VIP Inbox Messages
-    const u6 = onSnapshot(
-      collection(db, COL_INBOX),
-      (snap) => {
-        if (snap.empty) return;
-        const remoteMsgs: CustomerInboxMessage[] = [];
-        snap.forEach((dSnap) => {
-          remoteMsgs.push(dSnap.data() as CustomerInboxMessage);
-        });
-        remoteMsgs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        if (remoteMsgs.length > 0) {
-          applyRemotePatch((prev) => ({ ...prev, customerInbox: remoteMsgs }));
-        }
-      },
-      () => {}
-    );
-
-    realtimeUnsubscribers = [u1, u2, u3, u4, u5, u6];
+    realtimeUnsubscribers = [u1, u2, u5];
   } catch {
     /* keep local state if Firestore is offline */
   }
@@ -683,4 +661,111 @@ export function formatShelfBreakdown(
 
 export function isValidEgyptianMobile(phone: string): boolean {
   return /^01[0125][0-9]{8}$/.test((phone || '').trim());
+}
+
+
+/**
+ * Subscribes to commerceOrders & commerceRxThreads using Firestore-rule-compliant queries
+ * so both Pharmacy Owners (filtered by pharmacyId) and Customers (filtered by patientUid)
+ * receive real-time orders and Rx threads without hitting permission-denied.
+ */
+export function subscribeScopedCommerceOrdersAndRx(opts: {
+  uid?: string | null;
+  role?: string | null;
+  pharmacyId?: string | null;
+}): () => void {
+  if (!configured || !db) return () => {};
+  const { uid, role, pharmacyId } = opts;
+  if (!uid) return () => {};
+
+  const isAdmin = role === 'owner' || role === 'super_admin' || role === 'admin';
+  const unsubs: Unsubscribe[] = [];
+
+  const mergeOrders = (incoming: DawayaCommerceOrder[]) => {
+    applyRemotePatch((prev) => {
+      const byId = new Map(prev.orders.map((o) => [o.id, o]));
+      for (const ord of incoming) {
+        if (ord && ord.id) byId.set(ord.id, ord);
+      }
+      const merged = Array.from(byId.values()).sort(
+        (a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0)
+      );
+      return { ...prev, orders: merged };
+    });
+  };
+
+  const mergeRx = (incoming: RxQuoteThread[]) => {
+    applyRemotePatch((prev) => {
+      const byId = new Map(prev.rxThreads.map((r) => [r.id, r]));
+      for (const th of incoming) {
+        if (th && th.id) byId.set(th.id, th);
+      }
+      const merged = Array.from(byId.values()).sort(
+        (a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0)
+      );
+      return { ...prev, rxThreads: merged };
+    });
+  };
+
+  const attachOrderQuery = (qRef: any) => {
+    try {
+      const u = onSnapshot(
+        qRef,
+        (snap: any) => {
+          const list: DawayaCommerceOrder[] = [];
+          snap.forEach((dSnap: any) => {
+            const d = dSnap.data() as DawayaCommerceOrder;
+            if (d) list.push({ ...d, id: d.id || dSnap.id });
+          });
+          mergeOrders(list);
+        },
+        () => {}
+      );
+      unsubs.push(u);
+    } catch {}
+  };
+
+  const attachRxQuery = (qRef: any) => {
+    try {
+      const u = onSnapshot(
+        qRef,
+        (snap: any) => {
+          const list: RxQuoteThread[] = [];
+          snap.forEach((dSnap: any) => {
+            const d = dSnap.data() as RxQuoteThread;
+            if (d) list.push({ ...d, id: d.id || dSnap.id });
+          });
+          mergeRx(list);
+        },
+        () => {}
+      );
+      unsubs.push(u);
+    } catch {}
+  };
+
+  if (isAdmin) {
+    attachOrderQuery(collection(db, COL_ORDERS));
+    attachRxQuery(collection(db, COL_RX));
+  } else {
+    // 1. Always subscribe to orders/Rx placed by this user as a patient
+    attachOrderQuery(query(collection(db, COL_ORDERS), where('patientUid', '==', uid)));
+    attachRxQuery(query(collection(db, COL_RX), where('patientUid', '==', uid)));
+
+    // 2. If bound to a pharmacy, subscribe to ALL orders/Rx directed to that pharmacyId!
+    if (pharmacyId) {
+      attachOrderQuery(query(collection(db, COL_ORDERS), where('pharmacyId', '==', pharmacyId)));
+      attachRxQuery(query(collection(db, COL_RX), where('pharmacyId', '==', pharmacyId)));
+    }
+
+    // 3. If courier, subscribe to orders assigned to this courier
+    if (role === 'courier') {
+      attachOrderQuery(query(collection(db, COL_ORDERS), where('courierId', '==', uid)));
+    }
+  }
+
+  return () => {
+    unsubs.forEach((u) => {
+      try { u(); } catch {}
+    });
+  };
 }

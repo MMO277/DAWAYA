@@ -1254,7 +1254,8 @@ export default function PartnerManagementCenter({
                 const st = PHARMACY_APPLICATION_STATUS_LABELS[app.status] || PHARMACY_APPLICATION_STATUS_LABELS.pending_review;
                 const hasRealDocUrl =
                   typeof app.licenseDocumentUrl === 'string' &&
-                  app.licenseDocumentUrl.trim().startsWith('https://');
+                  (app.licenseDocumentUrl.trim().startsWith('https://') ||
+                    app.licenseDocumentUrl.trim().startsWith('data:image/'));
                 const isBusy = reviewingAppId === app.id;
                 return (
                   <div
@@ -1319,14 +1320,29 @@ export default function PartnerManagementCenter({
                       )}
                       <div className="row wrapRow" style={{ gap: '8px', marginTop: '4px' }}>
                         {hasRealDocUrl ? (
-                          <a
-                            href={app.licenseDocumentUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn small"
-                          >
-                            📎 {isAr ? 'فتح ومراجعة وثيقة الترخيص ↗' : 'View License Document ↗'}
-                          </a>
+                          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
+                            <a
+                              href={app.licenseDocumentUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{ display: 'inline-block' }}
+                            >
+                              <img
+                                src={app.licenseDocumentUrl}
+                                alt={isAr ? 'صورة رخصة الصيدلية' : 'Pharmacy License'}
+                                onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                                style={{ width: '96px', height: '68px', objectFit: 'cover', borderRadius: '8px', border: '1.5px solid var(--line)', display: 'block' }}
+                              />
+                            </a>
+                            <a
+                              href={app.licenseDocumentUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn small"
+                            >
+                              📎 {isAr ? 'فتح ومراجعة وثيقة الترخيص ↗' : 'View License Document ↗'}
+                            </a>
+                          </div>
                         ) : (
                           <span className="badge pending_review">
                             {isAr ? 'لم يتم إرفاق رابط صورة للرخصة — يرجى مراجعة أرقام الترخيص والقيد يدوياً' : 'No document link attached — verify license & syndicate numbers manually'}

@@ -208,6 +208,7 @@ export interface NativePickedGoogleProfile {
 export interface AuthContextType {
   user: User | null;
   role: Role | null;
+  pharmacyId: string | null;
   roleStatus: string;
   loading: boolean;
   error: string | null;
@@ -239,6 +240,7 @@ export interface AuthContextType {
 const AuthContext = createContext<AuthContextType>({
   user: null,
   role: null,
+  pharmacyId: null,
   roleStatus: '',
   loading: false,
   error: null,
@@ -312,6 +314,7 @@ export function translateAuthError(errCode: string, isAr = true): string {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [role, setRole] = useState<Role | null>(null);
+  const [pharmacyId, setPharmacyId] = useState<string | null>(null);
   const [roleStatus, setRoleStatus] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -443,17 +446,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const snap = await getDoc(doc(db, 'roles', uid));
       if (!snap.exists()) {
         setRole(null);
+        setPharmacyId(null);
         setRoleStatus('missing');
         try { localStorage.removeItem(ROLE_CACHE_PREFIX + uid); } catch {}
       } else {
-        const raw = snap.data().role;
+        const roleDoc = snap.data();
+        const raw = roleDoc.role;
+        const boundPh = typeof roleDoc.pharmacyId === 'string' && roleDoc.pharmacyId.trim() ? roleDoc.pharmacyId.trim() : null;
         const r = typeof raw === 'string' ? (raw.trim().toLowerCase() as Role) : null;
         if (r && isStaffOrAdminRole(r)) {
           setRole(r);
+          setPharmacyId(boundPh);
           setRoleStatus('ok');
           try { localStorage.setItem(ROLE_CACHE_PREFIX + uid, r); } catch {}
         } else {
           setRole(null);
+          setPharmacyId(null);
           setRoleStatus(r === 'customer' || r === 'user' ? 'missing' : `invalid:${String(raw)}`);
           try { localStorage.removeItem(ROLE_CACHE_PREFIX + uid); } catch {}
         }
@@ -519,6 +527,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         try { localStorage.removeItem('dawaya_trusted_android_user_v1'); } catch {}
         setUser(null);
         setRole(null);
+        setPharmacyId(null);
         setRoleStatus('');
         setLoading(false);
         setGuestModeActive(true);
@@ -1010,6 +1019,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       value={{
         user,
         role,
+        pharmacyId,
         roleStatus,
         loading,
         error,

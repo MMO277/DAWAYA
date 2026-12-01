@@ -15,6 +15,11 @@ service cloud.firestore {
           || val.matches('^https://[^\\s<>"`]{3,500}$');
     }
 
+    function isSafeLicenseDocumentValue(val) {
+      return isSafeHttpsOrEmptyUrl(val)
+          || (val is string && val.size() <= 450000 && val.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$'));
+    }
+
     function isValidBoundedPublicWrite(maxKeys) {
       return request.resource.data.keys().size() >= 1
           && request.resource.data.keys().size() <= maxKeys;
@@ -214,7 +219,7 @@ service cloud.firestore {
           && request.resource.data.applicantUid == resource.data.applicantUid
           && resource.data.status in ['draft', 'pending_review']
           && request.resource.data.status in ['draft', 'pending_review']
-        && (!('licenseDocumentUrl' in request.resource.data) || isSafeHttpsOrEmptyUrl(request.resource.data.licenseDocumentUrl))
+        && (!('licenseDocumentUrl' in request.resource.data) || isSafeLicenseDocumentValue(request.resource.data.licenseDocumentUrl))
         && (!('logoUrl' in request.resource.data) || isSafeHttpsOrEmptyUrl(request.resource.data.logoUrl))
           && request.resource.data.pharmacyNameAr is string
           && request.resource.data.pharmacyNameAr.size() >= 2
@@ -414,7 +419,7 @@ service cloud.firestore {
         && request.resource.data.licenseNumber is string
         && request.resource.data.licenseNumber.size() >= 3
         && request.resource.data.status in ['draft', 'pending_review']
-        && (!('licenseDocumentUrl' in request.resource.data) || isSafeHttpsOrEmptyUrl(request.resource.data.licenseDocumentUrl))
+        && (!('licenseDocumentUrl' in request.resource.data) || isSafeLicenseDocumentValue(request.resource.data.licenseDocumentUrl))
         && (!('logoUrl' in request.resource.data) || isSafeHttpsOrEmptyUrl(request.resource.data.logoUrl))
         && !('approvedPharmacyId' in request.resource.data)
         && !('reviewedByUid' in request.resource.data);

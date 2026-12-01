@@ -15,5 +15,17 @@
 /brand/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
+/anatomy/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
+
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/app-version.json
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/precache-manifest.json
+  Cache-Control: no-cache, no-store, must-revalidate

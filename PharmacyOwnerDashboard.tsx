@@ -23,6 +23,7 @@ import {
   usePartnerEcosystem,
 } from './partnerService';
 import { useDawayaDrugDatabase } from './dawayaDrugDatabaseService';
+import { subscribeScopedCommerceOrdersAndRx, useDawayaCommerce } from './dawayaCommerceStore';
 
 type PortalTab =
   | 'overview'
@@ -36,7 +37,8 @@ export default function PharmacyOwnerDashboard() {
   const { lang } = useLang();
   const { config: siteVisibility } = useWhoCampaignAndVisibility();
   const isAr = lang === 'ar';
-  const { user, role, openAuthModal } = useAuth();
+  const { user, role, pharmacyId: rolePharmacyId, openAuthModal } = useAuth();
+  const { state: commerceState } = useDawayaCommerce();
   const {
     applications,
     inventory,
@@ -62,17 +64,36 @@ export default function PharmacyOwnerDashboard() {
   );
 
   const activePharmacyId = useMemo(() => {
+    if (rolePharmacyId) return rolePharmacyId;
+    const cleanEmail = (user?.email || '').trim().toLowerCase();
+    if (cleanEmail) {
+      const rbMatch = commerceState.roleBindings.find((rb) => rb.email.toLowerCase() === cleanEmail && rb.pharmacyId);
+      if (rbMatch) return rbMatch.pharmacyId;
+    }
     if (myApprovedApp?.approvedPharmacyId) return myApprovedApp.approvedPharmacyId;
-    const empMatch = employees.find((e) => e.email.toLowerCase() === (user?.email || '').toLowerCase() && e.active);
+    const empMatch = employees.find((e) => e.email.toLowerCase() === cleanEmail && e.active);
     if (empMatch) return empMatch.pharmacyId;
-    return partners[0]?.id || '';
-  }, [myApprovedApp, employees, user?.email, partners]);
+    if (role === 'owner' || role === 'super_admin' || role === 'admin') {
+      return commerceState.pharmacies[0]?.id || partners[0]?.id || '';
+    }
+    return '';
+  }, [rolePharmacyId, commerceState.roleBindings, commerceState.pharmacies, myApprovedApp, employees, user?.email, role, partners]);
+
+  useEffect(() => {
+    return subscribeScopedCommerceOrdersAndRx({
+      uid: user?.uid,
+      role,
+      pharmacyId: activePharmacyId,
+    });
+  }, [user?.uid, role, activePharmacyId]);
 
   const activePharmacyName = useMemo(() => {
+    const cp = commerceState.pharmacies.find((x) => x.id === activePharmacyId);
+    if (cp) return cp.name;
     if (myApprovedApp) return myApprovedApp.pharmacyNameAr;
     const p = partners.find((x) => x.id === activePharmacyId);
     return p ? p.nameAr : 'صيدليتك على دوايا';
-  }, [myApprovedApp, partners, activePharmacyId]);
+  }, [commerceState.pharmacies, myApprovedApp, partners, activePharmacyId]);
 
   // Isolated Data for this specific pharmacy ONLY
   const myInventory = useMemo(
@@ -127,6 +148,56 @@ export default function PharmacyOwnerDashboard() {
   const [regDeliveryAreas, setRegDeliveryAreas] = useState<string[]>([]);
   const [regExtraAreasText, setRegExtraAreasText] = useState<string>('');
   const [regLicenseUrl, setRegLicenseUrl] = useState('');
+  const [uploadingLicenseDoc, setUploadingLicenseDoc] = useState(false);
+
+  // 100% Free Firebase Spark Plan Upload: compresses license photo client-side and saves directly inside Firestore
+  const handleUploadLicenseFile = async (file: File) => {
+    if (!user) {
+      openAuthModal('login');
+      return;
+    }
+    if (!file.type.startsWith('image/')) {
+      showToast(isAr ? 'يرجى اختيار صورة (JPG/PNG/WebP) أو لصق رابط HTTPS للملف.' : 'Please pick an image (JPG/PNG/WebP) or paste an HTTPS link.');
+      return;
+    }
+    setUploadingLicenseDoc(true);
+    try {
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('READ_FAILED'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('IMAGE_DECODE_FAILED'));
+          img.onload = () => {
+            const maxDim = 960;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              reject(new Error('CANVAS_UNAVAILABLE'));
+              return;
+            }
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            let out = canvas.toDataURL('image/jpeg', 0.68);
+            if (out.length > 400_000) {
+              out = canvas.toDataURL('image/jpeg', 0.48);
+            }
+            resolve(out);
+          };
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      });
+      setRegLicenseUrl(dataUrl);
+      showToast(isAr ? '✓ تم تجهيز وضغط صورة الرخصة بنجاح وستظهر فوراً للأدمن عند إرسال الطلب.' : '✓ License photo compressed and attached.');
+    } catch {
+      showToast(isAr ? 'تعذر قراءة الصورة — جرّب صورة أخرى أو الصق رابط HTTPS.' : 'Could not process image — try another photo or paste an HTTPS link.');
+    } finally {
+      setUploadingLicenseDoc(false);
+    }
+  };
   const [regModel, setRegModel] = useState<'independent_partner' | 'dawaya_franchise'>('independent_partner');
 
   // Employee Form State
@@ -1075,15 +1146,47 @@ export default function PharmacyOwnerDashboard() {
               </div>
             </div>
 
-            <div className="form-group">
-              <label><b>{isAr ? 'رابط صورة رخصة الصيدلية أو كارنيه النقابة (اختياري — رابط HTTPS):' : 'License / Syndicate Card Document Link (Optional HTTPS URL):'}</b></label>
+            <div className="form-group stack" style={{ gap: '8px' }}>
+              <label><b>{isAr ? 'صورة رخصة الصيدلية أو كارنيه النقابة (اختر صورة من الموبايل/الكمبيوتر أو الصق رابط HTTPS):' : 'Pharmacy License / Syndicate Card (Pick Image or Paste HTTPS Link):'}</b></label>
+              <div className="row wrapRow" style={{ gap: '8px', alignItems: 'center' }}>
+                <label
+                  className="btn small"
+                  style={{ cursor: uploadingLicenseDoc ? 'wait' : 'pointer', opacity: uploadingLicenseDoc ? 0.7 : 1, margin: 0 }}
+                >
+                  📷 {uploadingLicenseDoc
+                    ? (isAr ? 'جارٍ ضغط الصورة...' : 'Compressing...')
+                    : (isAr ? 'اختيار صورة الرخصة من الجهاز' : 'Choose License Photo')}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    disabled={uploadingLicenseDoc}
+                    style={{ display: 'none' }}
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) void handleUploadLicenseFile(f);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {(regLicenseUrl.startsWith('https://') || regLicenseUrl.startsWith('data:image/')) && (
+                  <span className="badge approved">✓ {isAr ? 'تم إرفاق صورة الوثيقة بنجاح' : 'Document attached'}</span>
+                )}
+              </div>
               <input
                 type="url"
                 dir="ltr"
-                value={regLicenseUrl}
+                value={regLicenseUrl.startsWith('data:image/') ? '' : regLicenseUrl}
                 onChange={(e) => setRegLicenseUrl(e.target.value)}
-                placeholder="https://drive.google.com/..."
+                placeholder={isAr ? 'أو الصق رابط HTTPS اختياري (مثل Google Drive)...' : 'Or paste optional HTTPS link...'}
               />
+              {(regLicenseUrl.startsWith('data:image/') || (regLicenseUrl.startsWith('https://') && !regLicenseUrl.toLowerCase().includes('.pdf'))) && (
+                <img
+                  src={regLicenseUrl}
+                  alt={isAr ? 'معاينة وثيقة الترخيص' : 'License preview'}
+                  onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                  style={{ maxWidth: '220px', maxHeight: '140px', borderRadius: '10px', border: '1px solid var(--line)', objectFit: 'cover' }}
+                />
+              )}
             </div>
 
             {/* Pharmacy Delivery Coverage Scope (نطاق الصيدلية والقرى المغطاة بالتوصيل) */}

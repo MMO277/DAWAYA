@@ -1,12 +1,18 @@
-/* DAWAYA | دوايا — Ultra-Fast Network-First Shell & Full Offline Service Worker (v45). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v46). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v45';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v45';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v45';
-const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, MEDIA_FONT_CACHE];
+const STATIC_CACHE = CACHE_PREFIX + 'static-v46';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v46';
+const DATA_CACHE = CACHE_PREFIX + 'data-v46';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v46';
+const DRUG_IMG_CACHE = CACHE_PREFIX + 'drug-imgs-v46';
+const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE, DRUG_IMG_CACHE];
 
+const MAX_DRUG_IMGS = 350;
+const DATA_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours before background refresh of large /data/*.json
+const NAV_TIMEOUT_MS = 2500; // Fast fallback to cached shell on slow 3G/4G networks
 const OFFLINE_URL = './offline.html';
+
 const PRECACHE_SHELL_URLS = [
   './',
   './index.html',
@@ -16,15 +22,29 @@ const PRECACHE_SHELL_URLS = [
   './favicon-192.png',
   './favicon-48.png',
   './apple-touch-icon.png',
-  './brand/dawaya-icon.svg',
-  './brand/dawaya-logo-horizontal.svg',
-  './brand/dawaya-logo-dark.svg',
-  './brand/dawaya-logo-light.svg',
-  './data/dawaya_import_report.json',
 ];
 
-async function warmupFromPrecacheManifest() {
-  /* On-demand caching only */
+async function trimCache(cacheName, maxEntries) {
+  try {
+    const cache = await caches.open(cacheName);
+    const keys = await cache.keys();
+    if (keys.length > maxEntries) {
+      const excess = keys.length - maxEntries;
+      await Promise.all(keys.slice(0, excess).map((k) => cache.delete(k)));
+    }
+  } catch {
+    /* ignore quota errors */
+  }
+}
+
+async function fetchWithTimeout(request, timeoutMs, init) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    return await fetch(request, { ...(init || {}), signal: ctrl.signal });
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 self.addEventListener('install', (event) => {
@@ -60,8 +80,8 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'WARMUP_OFFLINE_CACHE') {
-    event.waitUntil(warmupFromPrecacheManifest());
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
   }
 });
 
@@ -71,15 +91,17 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
+  // Never cache dynamic API endpoints
+  if (url.origin === self.location.origin && url.pathname.startsWith('/api/')) return;
+
+  // 1. Google Fonts: Cache-First with background refresh
   if (url.hostname === 'fonts.gstatic.com' || url.hostname === 'fonts.googleapis.com') {
     event.respondWith(
       caches.open(MEDIA_FONT_CACHE).then((cache) =>
         cache.match(req).then((cached) => {
           const networkFetch = fetch(req)
             .then((res) => {
-              if (res && res.status === 200) {
-                cache.put(req, res.clone());
-              }
+              if (res && res.status === 200) cache.put(req, res.clone());
               return res;
             })
             .catch(() => cached);
@@ -90,20 +112,49 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('app-version.json') || url.pathname.endsWith('precache-manifest.json')) return;
+  // 2. Medicine Box Images (dwaprices.com/upload/*): Cache-First + LRU cap (0ms repeat views, saves mobile data)
+  if (url.hostname.endsWith('dwaprices.com') && url.pathname.includes('/upload/')) {
+    event.respondWith(
+      caches.open(DRUG_IMG_CACHE).then(async (cache) => {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        try {
+          const res = await fetch(req, { mode: 'no-cors' });
+          if (res && (res.status === 200 || res.type === 'opaque')) {
+            await cache.put(req, res.clone());
+            void trimCache(DRUG_IMG_CACHE, MAX_DRUG_IMGS);
+          }
+          return res;
+        } catch (err) {
+          if (cached) return cached;
+          throw err;
+        }
+      })
+    );
+    return;
+  }
 
+  if (url.origin !== self.location.origin) return;
+  if (
+    url.pathname.endsWith('app-version.json') ||
+    url.pathname.endsWith('precache-manifest.json') ||
+    url.pathname.endsWith('/sw.js')
+  ) {
+    return;
+  }
+
+  // 3. Page Navigation: Network-First with fast 2.5s timeout -> instant cached shell on slow/offline networks
   if (req.mode === 'navigate') {
     event.respondWith(
       caches.open(SHELL_CACHE).then(async (cache) => {
         try {
-          const freshRes = await fetch(req, { cache: 'no-cache' });
+          const freshRes = await fetchWithTimeout(req, NAV_TIMEOUT_MS, { cache: 'no-cache' });
           if (freshRes && freshRes.status === 200 && freshRes.type === 'basic') {
             cache.put('./index.html', freshRes.clone());
             return freshRes;
           }
         } catch {
-          /* Offline — serve cached shell immediately below */
+          /* Slow network or offline — serve cached shell immediately */
         }
         return (
           (await cache.match('./index.html')) ||
@@ -116,6 +167,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // 4. Hashed JS/CSS Build Chunks (/assets/*): Strict Cache-First (immutable)
   if (url.pathname.includes('/assets/') || /\.(js|css)$/i.test(url.pathname)) {
     event.respondWith(
       caches.open(STATIC_CACHE).then(async (cache) => {
@@ -139,6 +191,36 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // 5. Large Medicine Datasets (/data/*.json): Cache-First with 24h TTL (zero redundant MB re-downloads)
+  if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
+    event.respondWith(
+      caches.open(DATA_CACHE).then(async (cache) => {
+        const cached = await cache.match(req);
+        if (cached) {
+          const dateHeader = cached.headers.get('date');
+          const ageMs = dateHeader ? Date.now() - new Date(dateHeader).getTime() : 0;
+          if (ageMs > DATA_TTL_MS) {
+            void fetch(req)
+              .then((res) => {
+                if (res && res.status === 200 && res.type === 'basic') {
+                  cache.put(req, res.clone());
+                }
+              })
+              .catch(() => {});
+          }
+          return cached;
+        }
+        const fresh = await fetch(req);
+        if (fresh && fresh.status === 200 && fresh.type === 'basic') {
+          cache.put(req, fresh.clone());
+        }
+        return fresh;
+      })
+    );
+    return;
+  }
+
+  // 6. Local Images, Icons, Audio & Manifest: Stale-While-Revalidate
   if (/\.(png|svg|ico|jpg|jpeg|webp|wav|mp3|webmanifest|json)$/i.test(url.pathname)) {
     event.respondWith(
       caches.open(MEDIA_FONT_CACHE).then(async (cache) => {

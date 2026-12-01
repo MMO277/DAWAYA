@@ -1,10 +1,11 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import SmartChoiceSelect from './SmartChoiceSelect';
 import { UnslopIcon } from './UnslopIcons';
 import {
   getDawayaSearchSuggestions,
   useDawayaDrugDatabase,
 } from './dawayaDrugDatabaseService';
+import { usePartnerEcosystem } from './partnerService';
 import {
   COMMERCE_UNIT_LABELS,
   computeUnitPricing,
@@ -20,9 +21,25 @@ export interface DawayaPharmacyOpsSuiteProps {
 
 export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOpsSuiteProps) {
   const { state, updateState } = useDawayaCommerce();
+  const { partners: partnerPharmacies } = usePartnerEcosystem();
   const { items: allDbMeds } = useDawayaDrugDatabase();
   const activePhId = pharmacyId || state.pharmacies[0]?.id || '';
-  const ph = state.pharmacies.find((p) => p.id === activePhId) || null;
+  const ph = useMemo(() => {
+    const direct = state.pharmacies.find((p) => p.id === activePhId);
+    if (direct) return direct;
+    const partnerMatch = partnerPharmacies.find((p) => p.id === activePhId);
+    if (partnerMatch) {
+      return {
+        id: partnerMatch.id,
+        name: partnerMatch.nameAr || partnerMatch.name,
+        ownerName: '',
+        city: partnerMatch.supportedCities?.[0] || '',
+        deliveryFee: 0,
+        allowLooseMarkup: true,
+      };
+    }
+    return null;
+  }, [state.pharmacies, partnerPharmacies, activePhId]);
 
   const [tab, setTab] = useState<'orders' | 'rx_chat' | 'couriers' | 'stock' | 'formula' | 'coupons' | 'settings'>('orders');
   const [rxReplyDrafts, setRxReplyDrafts] = useState<Record<string, string>>({});
@@ -42,6 +59,53 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
   const [promoMax, setPromoMax] = useState('1');
   const [deliveryDraft, setDeliveryDraft] = useState(String(ph?.deliveryFee ?? 0));
   const [toast, setToast] = useState('');
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('dawaya_pharmacy_alert_sound_v1') !== '0';
+    } catch {
+      return true;
+    }
+  });
+  const seenOrderIdsRef = useRef<Set<string> | null>(null);
+  const seenRxIdsRef = useRef<Set<string> | null>(null);
+
+  const playNewOrderChime = () => {
+    if (!soundEnabled || typeof window === 'undefined') return;
+    try {
+      const AudioCtx = (window as any).AudioContext || (window as any).webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      const playTone = (freq: number, start: number, dur: number) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + dur);
+      };
+      playTone(880, now, 0.16);
+      playTone(1174.66, now + 0.17, 0.24);
+      window.setTimeout(() => {
+        try { void ctx.close(); } catch {}
+      }, 600);
+    } catch {
+      /* audio blocked until user interaction */
+    }
+  };
+
+  const toggleAlertSound = () => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      try { localStorage.setItem('dawaya_pharmacy_alert_sound_v1', next ? '1' : '0'); } catch {}
+      return next;
+    });
+  };
 
   const notify = (msg: string) => {
     setToast(msg);
@@ -68,6 +132,49 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
   const myOrders = state.orders.filter((o) => o.pharmacyId === ph.id);
   const myRxThreads = state.rxThreads.filter((r) => r.pharmacyId === ph.id);
+  const pendingOrdersCount = myOrders.filter((o) => o.status === 'pending').length;
+  const pendingRxCount = myRxThreads.filter((r) => r.status === 'waiting_pharmacist').length;
+
+  useEffect(() => {
+    const curOrderIds = new Set(myOrders.map((o) => o.id));
+    const curRxIds = new Set(myRxThreads.map((r) => r.id));
+
+    if (seenOrderIdsRef.current === null) {
+      seenOrderIdsRef.current = curOrderIds;
+      seenRxIdsRef.current = curRxIds;
+      return;
+    }
+
+    let hasNewOrder = false;
+    for (const o of myOrders) {
+      if (o.status === 'pending' && !seenOrderIdsRef.current.has(o.id)) {
+        hasNewOrder = true;
+        break;
+      }
+    }
+    let hasNewRx = false;
+    for (const r of myRxThreads) {
+      if (r.status === 'waiting_pharmacist' && !seenRxIdsRef.current?.has(r.id)) {
+        hasNewRx = true;
+        break;
+      }
+    }
+
+    seenOrderIdsRef.current = curOrderIds;
+    seenRxIdsRef.current = curRxIds;
+
+    if (hasNewOrder || hasNewRx) {
+      playNewOrderChime();
+      notify(
+        hasNewOrder && hasNewRx
+          ? '🔔 وصلت طلبات وروشتات جديدة لصيدليتك الآن!'
+          : hasNewOrder
+          ? '🔔 وصل طلب جديد لصيدليتك الآن — اضغط للموافقة والتجهيز!'
+          : '🔔 وصلت روشتة جديدة بانتظار تسعير الصيدلي الآن!'
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [myOrders.length, myRxThreads.length, ph.id]);
   const myCouriers = state.couriers.filter((c) => c.pharmacyId === ph.id);
   const myLedger = state.stockLedger[ph.id] || [];
   const myPromos = state.promoCodes.filter((p) => p.scope === ph.id);
@@ -186,6 +293,49 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
         marginBottom: '20px',
       }}
     >
+      {(pendingOrdersCount > 0 || pendingRxCount > 0) && (
+        <div
+          style={{
+            background: 'linear-gradient(135deg, #FEF3C7 0%, #FFEDD5 100%)',
+            border: '1.5px solid #F59E0B',
+            borderRadius: '14px',
+            padding: '10px 14px',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '8px',
+          }}
+        >
+          <strong style={{ color: '#92400E', fontSize: '0.86rem' }}>
+            🔔 لديك{' '}
+            {pendingOrdersCount > 0 ? `${pendingOrdersCount} طلب جديد بانتظار الموافقة` : ''}
+            {pendingOrdersCount > 0 && pendingRxCount > 0 ? ' و ' : ''}
+            {pendingRxCount > 0 ? `${pendingRxCount} روشتة بانتظار التسعير` : ''}
+          </strong>
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+            {pendingOrdersCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setTab('orders')}
+                style={{ background: '#D97706', color: '#FFFFFF', border: 'none', borderRadius: '999px', padding: '5px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer' }}
+              >
+                فتح الطلبات الجديدة ({pendingOrdersCount})
+              </button>
+            )}
+            {pendingRxCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setTab('rx_chat')}
+                style={{ background: '#0F7659', color: '#FFFFFF', border: 'none', borderRadius: '999px', padding: '5px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer' }}
+              >
+                فتح الروشتات ({pendingRxCount})
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {toast && (
         <div style={{ background: '#0D1F38', color: '#FFFFFF', borderRight: '4px solid #138866', padding: '10px 14px', borderRadius: '12px', fontSize: '0.82rem', fontWeight: 700 }}>
           {toast}
@@ -198,8 +348,26 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
             <UnslopIcon name="building" size={18} color="#138866" />
             <span>جناح تشغيل الصيدلية الموحد — {ph.name}</span>
           </div>
-          <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '2px' }}>
-            معزول بالكامل على صيدليتك وإشعاراتها فقط.
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
+            <span style={{ fontSize: '0.78rem', color: '#64748B' }}>
+              معزول بالكامل على صيدليتك وإشعاراتها فقط.
+            </span>
+            <button
+              type="button"
+              onClick={toggleAlertSound}
+              style={{
+                border: soundEnabled ? '1px solid #138866' : '1px solid #CBD5E1',
+                background: soundEnabled ? '#ECFDF5' : '#F1F5F9',
+                color: soundEnabled ? '#065F46' : '#475569',
+                borderRadius: '999px',
+                padding: '3px 10px',
+                fontSize: '0.74rem',
+                fontWeight: 800,
+                cursor: 'pointer',
+              }}
+            >
+              {soundEnabled ? '🔔 التنبيه الصوتي: مفعّل' : '🔕 التنبيه الصوتي: صامت'}
+            </button>
           </div>
         </div>
 

@@ -547,7 +547,7 @@ export function SubscriptionAndPlansPanel({
               }}
               onClick={() => setPaymentMethod('vodafone_cash')}
             >
-              {isAr ? `فودافون كاش: ${vodafoneCashNumber}` : `Vodafone Cash: ${vodafoneCashNumber}`}
+              {vodafoneCashNumber ? (isAr ? `فودافون كاش: ${vodafoneCashNumber}` : `Vodafone Cash: ${vodafoneCashNumber}`) : (isAr ? 'فودافون كاش (يُحدَّد من لوحة الإدارة)' : 'Vodafone Cash (Set in Admin)')}
             </button>
             <button
               type="button"
@@ -559,7 +559,7 @@ export function SubscriptionAndPlansPanel({
               }}
               onClick={() => setPaymentMethod('instapay')}
             >
-              {isAr ? `InstaPay: ${instaPayHandle}` : `InstaPay: ${instaPayHandle}`}
+              {instaPayHandle ? `InstaPay: ${instaPayHandle}` : (isAr ? 'InstaPay (يُحدَّد من لوحة الإدارة)' : 'InstaPay (Set in Admin)')}
             </button>
           </div>
 

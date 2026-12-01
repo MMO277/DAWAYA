@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from './authContext';
 import SmartChoiceSelect from './SmartChoiceSelect';
@@ -11,6 +11,7 @@ import {
   computeUnitPricing,
   isValidEgyptianMobile,
   RetailUnit,
+  subscribeScopedCommerceOrdersAndRx,
   useDawayaCommerce,
 } from './dawayaCommerceStore';
 
@@ -51,7 +52,7 @@ interface SelectablePharmacyItem {
 }
 
 export default function DawayaUnifiedCommerceHub() {
-  const { user } = useAuth();
+  const { user, role, pharmacyId: rolePharmacyId, openAuthModal } = useAuth();
   const { state, updateState } = useDawayaCommerce();
   const { partners: verifiedPartners, branches: partnerBranches } = usePartnerEcosystem();
   const { profile: userHealthProfile } = useSyncedHealthProfile();
@@ -69,6 +70,14 @@ export default function DawayaUnifiedCommerceHub() {
   const [pharmacySearchQ, setPharmacySearchQ] = useState<string>('');
   const [userGps, setUserGps] = useState<{ lat: number; lng: number } | null>(null);
   const [gpsLoading, setGpsLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    return subscribeScopedCommerceOrdersAndRx({
+      uid: user?.uid,
+      role,
+      pharmacyId: rolePharmacyId,
+    });
+  }, [user?.uid, role, rolePharmacyId]);
 
   const handleCompressRxPhoto = (file: File) => {
     const reader = new FileReader();
@@ -272,6 +281,11 @@ export default function DawayaUnifiedCommerceHub() {
   };
 
   const handleConfirmPurchase = () => {
+    if (!user) {
+      notify('يرجى تسجيل الدخول أولاً لإرسال طلبك للصيدلية ومتابعته لحظياً.');
+      openAuthModal('login');
+      return;
+    }
     if (!canCheckout || !selectedPh) return;
     const newOrderId = `DW-${9050 + state.orders.length}`;
     const defaultCourier = state.couriers.find((c) => c.pharmacyId === selectedPh.id)?.id || '';
@@ -308,6 +322,8 @@ export default function DawayaUnifiedCommerceHub() {
         locationRevealed: false,
         returnNote: '',
         time: 'الآن',
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
         chat: [
           {
             sender: 'patient' as const,
@@ -894,6 +910,11 @@ export default function DawayaUnifiedCommerceHub() {
           availablePharmacies.find((p) => p.id === (rxTargetPharmacyId || state.selectedPharmacyId)) || null;
 
         const handleStartNewRxThread = () => {
+          if (!user) {
+            notify('يرجى تسجيل الدخول أولاً لإرسال الروشتة للصيدلية ومتابعة الرد.');
+            openAuthModal('login');
+            return;
+          }
           const txt = rxChatDraft.trim();
           if (!txt && !rxUploadPreview) {
             notify('أرفق صورة الروشتة أو اكتب سؤالك للصيدلي أولاً.');

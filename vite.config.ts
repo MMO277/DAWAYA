@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 
 // Set to true whenever you want the next deployed update to be MANDATORY (إجباري) for all users
 const IS_MANDATORY_UPDATE = false;
-const APP_VERSION = '3.0.0';
+const APP_VERSION = '3.1.0';
 
 /**
  * Generates both:
