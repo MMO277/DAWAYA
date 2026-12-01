@@ -181,6 +181,24 @@ test('Section 12: All TS/TSX modules, CSS files, and scripts/sync_market_prices.
   }
 });
 
+
+// Test 11 (Section 13): Zero Publicly Exposed Google Accounts & Zero Hardcoded Personal Region Defaults
+test('Section 13: No exposed Google accounts on login screen and no hardcoded personal region/email defaults', () => {
+  const authModalTxt = fs.readFileSync(path.join(ROOT, 'AuthModal.tsx'), 'utf8');
+  const pharmacyDashTxt = fs.readFileSync(path.join(ROOT, 'PharmacyOwnerDashboard.tsx'), 'utf8');
+  const partnerMgmtTxt = fs.readFileSync(path.join(ROOT, 'PartnerManagementCenter.tsx'), 'utf8');
+  const branchModalTxt = fs.readFileSync(path.join(ROOT, 'PartnerBranchAndCategoryModals.tsx'), 'utf8');
+
+  assert.ok(firestoreRules.includes("docId != 'verified_accounts_index'"), 'firestore.rules must block verified_accounts_index');
+  assert.ok(!authContext.includes("doc(db, 'systemSettings', 'verified_accounts_index')"), 'authContext must not read/write verified_accounts_index');
+  assert.ok(!authContext.includes('albrnsmstfy277@gmail.com'), 'authContext must not hardcode personal admin email');
+  assert.ok(!authModalTxt.includes('savedGoogleAccounts.map'), 'AuthModal must not list saved Google accounts publicly on login');
+  assert.ok(!pharmacyDashTxt.includes("useState('dakahlia')"), 'PharmacyOwnerDashboard must not default to dakahlia');
+  assert.ok(!pharmacyDashTxt.includes("useState('المنصورة')"), 'PharmacyOwnerDashboard must not default to Mansoura');
+  assert.ok(!partnerMgmtTxt.includes("useState('dakahlia')"), 'PartnerManagementCenter must not default to dakahlia');
+  assert.ok(!branchModalTxt.includes('نوسا البحر'), 'PartnerBranchAndCategoryModals must not leak personal village names');
+});
+
 console.log('================================================================');
 console.log(`SUMMARY: ${passed} passed, ${failed} failed`);
 console.log('================================================================');

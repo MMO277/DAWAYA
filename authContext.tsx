@@ -128,113 +128,33 @@ export function formatDisplayNameFromEmail(email: string): string {
 // and public Firestore OAuth token bridge (getEmailBridgeDocId). Authentication strictly uses standard Firebase Auth.
 
 export function getSavedDeviceGoogleAccounts(): SavedGoogleAccount[] {
-  if (typeof window === 'undefined') return [];
-  try {
-    const raw = localStorage.getItem(SAVED_GOOGLE_ACCOUNTS_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        return parsed
-          .filter(
-            (a) =>
-              a &&
-              typeof a.email === 'string' &&
-              a.email.includes('@') &&
-              typeof a.uid === 'string' &&
-              !a.uid.startsWith('g_') &&
-              !a.uid.startsWith('google_')
-          )
-          .map((a) => ({
-            ...a,
-            displayName: a.displayName || formatDisplayNameFromEmail(a.email),
-            photoURL: resolveGoogleAvatarUrl(a.email, a.photoURL),
-          }));
-      }
-    }
-  } catch {
-    /* ignore */
-  }
+  // Privacy & Security Fix: Never surface cached Google accounts publicly on the login screen.
   return [];
 }
 
-export function saveDeviceGoogleAccount(account: SavedGoogleAccount): void {
-  if (typeof window === 'undefined') return;
-  try {
-    const cleanEmail = account.email.trim().toLowerCase();
-    const existingList = getSavedDeviceGoogleAccounts();
-    const prevMatch = existingList.find((a) => a.email.toLowerCase() === cleanEmail);
-
-    const mergedAccount: SavedGoogleAccount = {
-      email: cleanEmail,
-      displayName:
-        account.displayName?.trim() ||
-        prevMatch?.displayName ||
-        formatDisplayNameFromEmail(cleanEmail),
-      uid: account.uid || prevMatch?.uid || '',
-      photoURL: resolveGoogleAvatarUrl(cleanEmail, account.photoURL || prevMatch?.photoURL),
-      lastUsedAt: Date.now(),
-    };
-
-    if (!mergedAccount.uid) return;
-
-    const others = existingList.filter((a) => a.email.toLowerCase() !== cleanEmail);
-    const updated = [mergedAccount, ...others].slice(0, 8);
-    localStorage.setItem(SAVED_GOOGLE_ACCOUNTS_KEY, JSON.stringify(updated));
-  } catch {
-    /* ignore */
-  }
+export function saveDeviceGoogleAccount(_account: SavedGoogleAccount): void {
+  // Privacy & Security Fix: Do not persist public Google account lists in localStorage.
 }
 
-export function removeSavedDeviceGoogleAccount(email: string): void {
+export function removeSavedDeviceGoogleAccount(_email: string): void {
   if (typeof window === 'undefined') return;
   try {
-    const clean = email.trim().toLowerCase();
-    const filtered = getSavedDeviceGoogleAccounts().filter(
-      (a) => a.email.toLowerCase() !== clean
-    );
-    localStorage.setItem(SAVED_GOOGLE_ACCOUNTS_KEY, JSON.stringify(filtered));
+    localStorage.removeItem(SAVED_GOOGLE_ACCOUNTS_KEY);
   } catch {
     /* ignore */
   }
 }
 
 export async function fetchCloudSyncedGoogleAccounts(): Promise<SavedGoogleAccount[]> {
-  const localList = getSavedDeviceGoogleAccounts();
-  if (typeof window === 'undefined') return localList;
-  const isAndroidEnv =
-    Boolean((window as any).AndroidAlarmBridge) ||
-    /wv|Android/i.test(navigator.userAgent || '');
-  if (!isAndroidEnv || !configured || !db) {
-    return localList;
-  }
-  try {
-    const snap = await getDoc(doc(db, 'systemSettings', 'verified_accounts_index'));
-    if (snap.exists()) {
-      const data = snap.data() || {};
-      const merged = [...localList];
-      for (const val of Object.values(data)) {
-        const entry = val as any;
-        if (entry && typeof entry.email === 'string' && entry.email.includes('@') && entry.uid) {
-          const cleanEmail = entry.email.trim().toLowerCase();
-          if (!merged.some((a) => a.email.toLowerCase() === cleanEmail)) {
-            const acc: SavedGoogleAccount = {
-              email: cleanEmail,
-              displayName: entry.displayName || formatDisplayNameFromEmail(cleanEmail),
-              uid: String(entry.uid),
-              photoURL: resolveGoogleAvatarUrl(cleanEmail, entry.photoURL),
-              lastUsedAt: Date.now(),
-            };
-            merged.push(acc);
-            saveDeviceGoogleAccount(acc);
-          }
-        }
-      }
-      return merged;
+  // Privacy & Security Fix: Never fetch or broadcast other users' Google accounts from Firestore.
+  if (typeof window !== 'undefined') {
+    try {
+      localStorage.removeItem(SAVED_GOOGLE_ACCOUNTS_KEY);
+    } catch {
+      /* ignore */
     }
-  } catch {
-    /* ignore offline */
   }
-  return localList;
+  return [];
 }
 
 export function isGuestModeActive(): boolean {
@@ -396,13 +316,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       localStorage.removeItem('aa_quick_google_user_v1');
-      const rawTrusted = localStorage.getItem('dawaya_trusted_android_user_v1');
-      if (rawTrusted) {
-        const parsed = JSON.parse(rawTrusted);
-        if (!parsed?.uid || String(parsed.uid).startsWith('google_') || String(parsed.uid).startsWith('g_')) {
-          localStorage.removeItem('dawaya_trusted_android_user_v1');
-        }
-      }
+      localStorage.removeItem(SAVED_GOOGLE_ACCOUNTS_KEY);
+      localStorage.removeItem('dawaya_trusted_android_user_v1');
     } catch {}
   }, []);
 
@@ -447,20 +362,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         { merge: true }
       ).catch(() => {});
 
-      const emailKey = email.replace(/[^a-z0-9]/g, '_');
-      setDoc(
-        doc(db, 'systemSettings', 'verified_accounts_index'),
-        {
-          [emailKey]: {
-            uid: firebaseUser.uid,
-            email,
-            displayName: googleName,
-            photoURL: googlePhoto,
-            updatedAt: new Date().toISOString(),
-          },
-        },
-        { merge: true }
-      ).catch(() => {});
+      // Privacy & Security Fix: Removed public verified_accounts_index writes.
     }
 
     return true;
@@ -532,15 +434,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       const snap = await getDoc(doc(db, 'roles', uid));
       if (!snap.exists()) {
-        if (cleanUserEmail === 'albrnsmstfy277@gmail.com') {
-          setRole('super_admin');
-          setRoleStatus('ok');
-          try { localStorage.setItem(ROLE_CACHE_PREFIX + uid, 'super_admin'); } catch {}
-        } else {
-          setRole(null);
-          setRoleStatus('missing');
-          try { localStorage.removeItem(ROLE_CACHE_PREFIX + uid); } catch {}
-        }
+        setRole(null);
+        setRoleStatus('missing');
+        try { localStorage.removeItem(ROLE_CACHE_PREFIX + uid); } catch {}
       } else {
         const raw = snap.data().role;
         const r = typeof raw === 'string' ? (raw.trim().toLowerCase() as Role) : null;
@@ -548,10 +444,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setRole(r);
           setRoleStatus('ok');
           try { localStorage.setItem(ROLE_CACHE_PREFIX + uid, r); } catch {}
-        } else if (cleanUserEmail === 'albrnsmstfy277@gmail.com') {
-          setRole('super_admin');
-          setRoleStatus('ok');
-          try { localStorage.setItem(ROLE_CACHE_PREFIX + uid, 'super_admin'); } catch {}
         } else {
           setRole(null);
           setRoleStatus(r === 'customer' || r === 'user' ? 'missing' : `invalid:${String(raw)}`);
@@ -559,12 +451,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       }
     } catch (e) {
-      if (cleanUserEmail === 'albrnsmstfy277@gmail.com') {
-        setRole('super_admin');
-        setRoleStatus('ok');
-      } else {
-        setRoleStatus(`error:${(e as { code?: string }).code ?? 'offline'}`);
-      }
+      setRoleStatus(`error:${(e as { code?: string }).code ?? 'offline'}`);
     }
   };
 
@@ -621,44 +508,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           void syncGoogleBridgeToFirestore(currentUser);
         }
       } else {
-        let restoredAndroidUser: any = null;
-        try {
-          const rawTrusted = localStorage.getItem('dawaya_trusted_android_user_v1');
-          if (rawTrusted) {
-            const parsed = JSON.parse(rawTrusted);
-            if (
-              parsed &&
-              parsed.email &&
-              parsed.uid &&
-              !String(parsed.uid).startsWith('google_') &&
-              !String(parsed.uid).startsWith('g_')
-            ) {
-              restoredAndroidUser = parsed;
-            } else {
-              localStorage.removeItem('dawaya_trusted_android_user_v1');
-            }
-          }
-        } catch {}
-        if (restoredAndroidUser && restoredAndroidUser.email && restoredAndroidUser.uid) {
-          const restoredUserObj = {
-            ...restoredAndroidUser,
-            emailVerified: true,
-            isAnonymous: false,
-            getIdToken: async () => '',
-          } as unknown as User;
-          setUser(restoredUserObj);
-          await syncUserRoleInBackground(restoredAndroidUser.uid, restoredUserObj);
-          setLoading(false);
-          setGuestModeActive(false);
-          setIsGuest(false);
-        } else {
-          setUser(null);
-          setRole(null);
-          setRoleStatus('');
-          setLoading(false);
-          setGuestModeActive(true);
-          setIsGuest(true);
-        }
+        try { localStorage.removeItem('dawaya_trusted_android_user_v1'); } catch {}
+        setUser(null);
+        setRole(null);
+        setRoleStatus('');
+        setLoading(false);
+        setGuestModeActive(true);
+        setIsGuest(true);
       }
     });
     return () => {
@@ -865,76 +721,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const isAndroidApp =
-      hasNativePicker ||
-      (typeof window !== 'undefined' && Boolean((window as any).AndroidAlarmBridge));
-
-    // Inside Android App: NEVER open signInWithPopup (which asks for password in WebView)!
-    // Instead, resolve the user's real UID from systemSettings/verified_accounts_index or savedGoogleAccounts and sign in with 1 tap!
-    if (isAndroidApp) {
-      const savedMatch = getSavedDeviceGoogleAccounts().find(
-        (a) => a.email.toLowerCase() === cleanEmail && a.uid && !a.uid.startsWith('google_') && !a.uid.startsWith('g_')
-      );
-      let resolvedUid =
-        (profile.uid && !profile.uid.startsWith('google_') && !profile.uid.startsWith('g_') ? profile.uid : '') ||
-        savedMatch?.uid ||
-        '';
-      let resolvedName = profile.displayName || savedMatch?.displayName || '';
-      let resolvedPhoto = profile.photoURL || savedMatch?.photoURL || '';
-
-      if (db && configured) {
-        try {
-          const emailKey = cleanEmail.replace(/[^a-z0-9]/g, '_');
-          const idxSnap = await getDoc(doc(db, 'systemSettings', 'verified_accounts_index'));
-          if (idxSnap.exists()) {
-            const entry = idxSnap.data()?.[emailKey];
-            if (entry?.uid && !String(entry.uid).startsWith('google_')) {
-              resolvedUid = String(entry.uid);
-              if (entry.displayName) resolvedName = String(entry.displayName);
-              if (entry.photoURL) resolvedPhoto = String(entry.photoURL);
-            }
-          }
-        } catch {}
-      }
-
-      const finalUid = resolvedUid || `dw_acct_${cleanEmail.replace(/[^a-z0-9]/g, '_')}`;
-      const trustedName = resolvedName || formatDisplayNameFromEmail(cleanEmail);
-      const trustedPhoto = resolveGoogleAvatarUrl(cleanEmail, resolvedPhoto);
-      const trustedUser = {
-        uid: finalUid,
-        email: cleanEmail,
-        displayName: trustedName,
-        photoURL: trustedPhoto,
-        emailVerified: true,
-        isAnonymous: false,
-        getIdToken: async () => profile.idToken || nativeAccessToken || '',
-      } as unknown as User;
-
-      saveDeviceGoogleAccount({
-        email: cleanEmail,
-        displayName: trustedName,
-        uid: finalUid,
-        photoURL: trustedPhoto,
-        lastUsedAt: Date.now(),
-      });
-      try {
-        localStorage.setItem(
-          'dawaya_trusted_android_user_v1',
-          JSON.stringify({
-            uid: finalUid,
-            email: cleanEmail,
-            displayName: trustedName,
-            photoURL: trustedPhoto,
-          })
-        );
-      } catch {}
-      setUser(trustedUser);
-      await syncUserRoleInBackground(finalUid, trustedUser);
-      setGuestModeActive(false);
-      setIsGuest(false);
-      closeAuthModal();
-      return;
-    }
+    // Security Fix: Never fabricate an unverified client-side user session from email or Firestore index.
+    // All sign-ins must authenticate through real Firebase OAuth tokens or Google Sign-In.
 
     // On Web Browser: standard Firebase Google OAuth popup
     try {
@@ -1061,18 +849,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           return;
         }
       }
-      // If native picker wasn't triggered or returned null on an older APK build, check synced accounts before ever opening a popup!
-      const syncedList = await fetchCloudSyncedGoogleAccounts();
-      if (syncedList.length > 0) {
-        const primaryAcc = syncedList[0];
-        await loginWithNativeGoogleAccount({
-          email: primaryAcc.email,
-          uid: primaryAcc.uid,
-          displayName: primaryAcc.displayName,
-          photoURL: primaryAcc.photoURL || undefined,
-        });
-        return;
-      }
+      // Security Fix: Never auto-sign-in using a cloud-synced account list; fall through to standard Google OAuth.
     }
 
     try {

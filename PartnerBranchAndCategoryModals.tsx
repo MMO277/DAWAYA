@@ -436,7 +436,7 @@ export function PartnerBranchManagerModal({
                 className="input"
                 value={serviceCitiesStr}
                 onChange={(e) => setServiceCitiesStr(e.target.value)}
-                placeholder={isAr ? 'مثال: نوسا البحر، نوسا الغيط، شبراويش، أجا' : 'e.g. Noussa El Bahr, Noussa El Gheit, Aga'}
+                placeholder={isAr ? 'أضف القرى أو الأحياء المخدومة مفصولة بفاصلة' : 'e.g. Enter served villages or districts separated by commas'}
               />
               {(() => {
                 const govMeta = EGYPTIAN_GOVERNORATES.find((g) => g.id === editingBranch.governorateId);

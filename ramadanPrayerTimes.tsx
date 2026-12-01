@@ -69,7 +69,7 @@ export function computeEgyptFajrAndMaghribMinutes(
   date: Date,
   manualOffsetMinutes = 0
 ): { fajrMinutes: number; maghribMinutes: number } {
-  const coords = GOVERNORATE_COORDS[govId] || GOVERNORATE_COORDS.dakahlia;
+  const coords = GOVERNORATE_COORDS[govId] || GOVERNORATE_COORDS.cairo;
   const startOfYear = new Date(date.getFullYear(), 0, 0);
   const diff = date.getTime() - startOfYear.getTime();
   const dayOfYear = Math.floor(diff / 86400000);
@@ -141,9 +141,9 @@ export function EgyptGovernorateRamadanCountdown({
   const [govId, setGovId] = useState<string>(() => {
     try {
       const saved = JSON.parse(localStorage.getItem('dawaya_user_location_v1') || 'null');
-      return saved?.governorateId || profile.governorateId || 'dakahlia';
+      return saved?.governorateId || profile.governorateId || 'cairo';
     } catch {
-      return profile.governorateId || 'dakahlia';
+      return profile.governorateId || 'cairo';
     }
   });
 

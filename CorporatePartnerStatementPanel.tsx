@@ -86,7 +86,7 @@ export default function CorporatePartnerStatementPanel({
   chainId,
   chainName,
   accessiblePharmacies,
-  cityLabel = 'الدقهلية — المنصورة',
+  cityLabel = 'مصر',
 }: CorporatePartnerStatementPanelProps) {
   const { state, updateState } = useDawayaCommerce();
 

@@ -548,11 +548,8 @@ export default function AuthModal() {
     markLampSeen();
     setInstant(true);
     setStage('lit');
-    setSavedGoogleAccounts(getSavedDeviceGoogleAccounts());
+    setSavedGoogleAccounts([]);
     setPendingBridgeEmail(null);
-    void fetchCloudSyncedGoogleAccounts().then((cloudList) => {
-      setSavedGoogleAccounts(cloudList);
-    });
   }, [modalOpen, urlBridgeTargetEmail]);
 
   // Background auto-polling in the App when waiting for 1-time Website-to-App account bridge
@@ -1153,91 +1150,7 @@ appId: "1:..."`}
             {/* Real Google Account Chooser (with Profile Photos, Full Name, Email & 1-Tap Sign-In) */}
             {modalMode !== 'forgot' && configured && (
               <>
-                {savedGoogleAccounts.length > 0 && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '10px' }}>
-                    <div style={{ fontSize: '0.78rem', color: '#5eead4', fontWeight: 800 }}>
-                      {isAr ? 'اختر حساب Google للدخول الفوري (نفس حساب الموقع بالصورة والبيانات):' : 'Select your Google account (Unified Website & App Account):'}
-                    </div>
-                    {savedGoogleAccounts.map((acc) => (
-                      <div
-                        key={acc.email}
-                        onClick={() => !googleSubmitting && handleGoogleLogin(acc.email, acc)}
-                        role="button"
-                        tabIndex={0}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            if (!googleSubmitting) handleGoogleLogin(acc.email, acc);
-                          }
-                        }}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '10px',
-                          width: '100%',
-                          background: 'rgba(30, 41, 59, 0.94)',
-                          border: '1.5px solid rgba(20, 184, 166, 0.5)',
-                          borderRadius: '14px',
-                          padding: '10px 12px',
-                          color: '#fff',
-                          cursor: 'pointer',
-                          textAlign: isAr ? 'right' : 'left',
-                        }}
-                      >
-                        <GoogleAccountAvatar
-                          email={acc.email}
-                          photoURL={acc.photoURL}
-                          displayName={acc.displayName}
-                          size={44}
-                        />
-                        <div style={{ flex: 1, overflow: 'hidden' }}>
-                          <div style={{ fontWeight: 800, fontSize: '0.9rem', color: '#f8fafc' }}>
-                            {acc.displayName}
-                          </div>
-                          <div
-                            style={{
-                              fontSize: '0.76rem',
-                              color: '#94a3b8',
-                              direction: 'ltr',
-                              textAlign: isAr ? 'right' : 'left',
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis',
-                            }}
-                          >
-                            {acc.email}
-                          </div>
-                        </div>
-                        <span
-                          style={{
-                            background: 'rgba(20, 184, 166, 0.2)',
-                            color: '#2dd4bf',
-                            padding: '5px 10px',
-                            borderRadius: '99px',
-                            fontSize: '0.76rem',
-                            fontWeight: 900,
-                          }}
-                        >
-                          {isAr ? 'دخول فوري ←' : 'Sign In →'}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={(e) => handleRemoveSavedAccount(acc.email, e)}
-                          title={isAr ? 'إزالة من القائمة' : 'Remove'}
-                          style={{
-                            background: 'transparent',
-                            border: 'none',
-                            color: '#64748b',
-                            cursor: 'pointer',
-                            padding: '4px',
-                            fontSize: '0.8rem',
-                          }}
-                        >
-                          ✕
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                {/* Privacy Fix: Publicly listed Google accounts removed from login screen */}
 
                 {/* One-Time Website-to-App Account Sync Card */}
                 {pendingBridgeEmail && (

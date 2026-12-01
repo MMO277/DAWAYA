@@ -375,8 +375,8 @@ service cloud.firestore {
     }
 
     match /systemSettings/{docId} {
-      allow read: if true;
-      allow write: if isAdmin() || (isSignedIn() && docId == 'verified_accounts_index');
+      allow read: if docId != 'verified_accounts_index';
+      allow write: if isAdmin() && docId != 'verified_accounts_index';
     }
 
     match /roles/{uid} {

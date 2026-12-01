@@ -63,18 +63,15 @@ export default function PharmacyOwnerDashboard() {
 
   const activePharmacyId = useMemo(() => {
     if (myApprovedApp?.approvedPharmacyId) return myApprovedApp.approvedPharmacyId;
-    if (role === 'owner' || role === 'super_admin' || role === 'admin') {
-      return 'partner_dawaya_flagship_mansoura';
-    }
     const empMatch = employees.find((e) => e.email.toLowerCase() === (user?.email || '').toLowerCase() && e.active);
     if (empMatch) return empMatch.pharmacyId;
-    return 'partner_dawaya_flagship_mansoura';
-  }, [myApprovedApp, role, employees, user?.email]);
+    return partners[0]?.id || '';
+  }, [myApprovedApp, employees, user?.email, partners]);
 
   const activePharmacyName = useMemo(() => {
     if (myApprovedApp) return myApprovedApp.pharmacyNameAr;
     const p = partners.find((x) => x.id === activePharmacyId);
-    return p ? p.nameAr : 'صيدلية دوايا النموذجية — المنصورة';
+    return p ? p.nameAr : 'صيدليتك على دوايا';
   }, [myApprovedApp, partners, activePharmacyId]);
 
   // Isolated Data for this specific pharmacy ONLY
@@ -119,9 +116,9 @@ export default function PharmacyOwnerDashboard() {
   const [regNationalId4, setRegNationalId4] = useState('');
   const [regPhone, setRegPhone] = useState('');
   const [regWhatsapp, setRegWhatsapp] = useState('');
-  const [regGovId, setRegGovId] = useState('dakahlia');
-  const [regCity, setRegCity] = useState('المنصورة');
-  const [regDistrict, setRegDistrict] = useState('حي الجامعة');
+  const [regGovId, setRegGovId] = useState('');
+  const [regCity, setRegCity] = useState('');
+  const [regDistrict, setRegDistrict] = useState('');
   const [regAddress, setRegAddress] = useState('');
   const [regHours, setRegHours] = useState('يومياً من 9 صباحاً حتى 12 منتصف الليل');
   const [reg24h, setReg24h] = useState(false);
@@ -990,10 +987,10 @@ export default function PharmacyOwnerDashboard() {
 
             <div className="form-row">
               {(() => {
-                const gObj = dynamicGovernorates.find((g) => g.id === regGovId) || dynamicGovernorates[0];
-                const cObj =
-                  gObj?.majorCities.find((mc) => mc.ar === regCity || mc.en === regCity) ||
-                  gObj?.majorCities[0];
+                const gObj = dynamicGovernorates.find((g) => g.id === regGovId) || null;
+                const cObj = gObj
+                  ? gObj.majorCities.find((mc) => mc.ar === regCity || mc.en === regCity) || null
+                  : null;
                 const villages = cObj ? cObj.districts : [];
                 return (
                   <>
@@ -1003,44 +1000,52 @@ export default function PharmacyOwnerDashboard() {
                         value={regGovId}
                         onChange={(v) => {
                           setRegGovId(v);
-                          const nextG = dynamicGovernorates.find((x) => x.id === v);
-                          const firstC = nextG?.majorCities[0];
-                          setRegCity(firstC ? firstC.ar : '');
-                          setRegDistrict(firstC?.districts[0] || '');
+                          setRegCity('');
+                          setRegDistrict('');
+                          setRegDeliveryAreas([]);
                         }}
                         modalTitle={isAr ? 'اختر المحافظة' : 'Select Governorate'}
-                        options={dynamicGovernorates.map((g) => ({
-                          value: g.id,
-                          label: isAr ? g.nameAr : g.nameEn,
-                        }))}
+                        options={[
+                          { value: '', label: isAr ? '— اختر المحافظة —' : '— Select Governorate —' },
+                          ...dynamicGovernorates.map((g) => ({
+                            value: g.id,
+                            label: isAr ? g.nameAr : g.nameEn,
+                          })),
+                        ]}
                       />
                     </div>
                     <div className="form-group">
                       <label><b>{isAr ? '2️⃣ المركز / القسم / المدينة:' : '2. Markaz / City:'} *</b></label>
                       <SmartChoiceSelect
-                        value={cObj ? cObj.ar : regCity}
+                        value={cObj ? cObj.ar : ''}
                         onChange={(v) => {
                           setRegCity(v);
-                          const nextC = gObj?.majorCities.find((mc) => mc.ar === v);
-                          if (nextC?.districts[0]) setRegDistrict(nextC.districts[0]);
+                          setRegDistrict('');
+                          setRegDeliveryAreas([]);
                         }}
                         modalTitle={isAr ? 'اختر المركز أو المدينة' : 'Select Markaz or City'}
-                        options={(gObj?.majorCities || []).map((mc) => ({
-                          value: mc.ar,
-                          label: isAr ? mc.ar : mc.en,
-                        }))}
+                        options={[
+                          { value: '', label: isAr ? '— اختر المركز أو المدينة —' : '— Select Markaz or City —' },
+                          ...(gObj?.majorCities || []).map((mc) => ({
+                            value: mc.ar,
+                            label: isAr ? mc.ar : mc.en,
+                          })),
+                        ]}
                       />
                     </div>
                     <div className="form-group">
                       <label><b>{isAr ? '3️⃣ القرية / الحي / الشياخة:' : '3. Village / District:'} *</b></label>
                       <SmartChoiceSelect
-                        value={villages.includes(regDistrict) ? regDistrict : villages[0] || regDistrict}
+                        value={villages.includes(regDistrict) ? regDistrict : ''}
                         onChange={(v) => setRegDistrict(v)}
                         modalTitle={isAr ? 'اختر القرية أو الحي' : 'Select Village or District'}
-                        options={villages.map((vil) => ({
-                          value: vil,
-                          label: vil,
-                        }))}
+                        options={[
+                          { value: '', label: isAr ? '— اختر القرية أو الحي —' : '— Select Village or District —' },
+                          ...villages.map((vil) => ({
+                            value: vil,
+                            label: vil,
+                          })),
+                        ]}
                       />
                       <input
                         style={{ marginTop: '6px' }}
@@ -1066,10 +1071,10 @@ export default function PharmacyOwnerDashboard() {
 
             {/* Pharmacy Delivery Coverage Scope (نطاق الصيدلية والقرى المغطاة بالتوصيل) */}
             {(() => {
-              const gObj = dynamicGovernorates.find((g) => g.id === regGovId) || dynamicGovernorates[0];
-              const cObj =
-                gObj?.majorCities.find((mc) => mc.ar === regCity || mc.en === regCity) ||
-                gObj?.majorCities[0];
+              const gObj = dynamicGovernorates.find((g) => g.id === regGovId) || null;
+              const cObj = gObj
+                ? gObj.majorCities.find((mc) => mc.ar === regCity || mc.en === regCity) || null
+                : null;
               const centerVillages = cObj ? cObj.districts : [];
               return (
                 <div
@@ -1121,7 +1126,7 @@ export default function PharmacyOwnerDashboard() {
                     onChange={(e) => setRegExtraAreasText(e.target.value)}
                     placeholder={
                       isAr
-                        ? 'أضف قرى أو مناطق أخرى توصل لها الصيدلية (مفصولة بفاصلة، مثال: نوسا الغيط، شبراويش)...'
+                        ? 'أضف قرى أو مناطق أخرى توصل لها الصيدلية (مفصولة بفاصلة)...'
                         : 'Add other villages/areas separated by commas...'
                     }
                   />

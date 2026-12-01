@@ -53,7 +53,7 @@ export default function PartnerManagementCenter({
   const [newGovNameAr, setNewGovNameAr] = useState('');
   const [newGovNameEn, setNewGovNameEn] = useState('');
   const [newCityNameAr, setNewCityNameAr] = useState('');
-  const [selectedGeoGovId, setSelectedGeoGovId] = useState('dakahlia');
+  const [selectedGeoGovId, setSelectedGeoGovId] = useState('');
   const [frPharmName, setFrPharmName] = useState('');
   const [frOwnerName, setFrOwnerName] = useState('');
   const [frContractNo, setFrContractNo] = useState('DW-FR-2026-002');
@@ -1469,6 +1469,7 @@ export default function PartnerManagementCenter({
 
           <div className="form-row" style={{ paddingTop: '10px', borderTop: '1px solid var(--line)' }}>
             <SmartNativeSelect value={selectedGeoGovId} onChange={(e) => setSelectedGeoGovId(e.target.value)}>
+              <option value="">{isAr ? '— اختر المحافظة —' : '— Select Governorate —'}</option>
               {dynamicGovernorates.map((g) => (
                 <option key={g.id} value={g.id}>{g.nameAr} ({g.nameEn})</option>
               ))}
@@ -1482,7 +1483,7 @@ export default function PartnerManagementCenter({
               type="button"
               className="btn small"
               onClick={async () => {
-                if (!newCityNameAr.trim()) return;
+                if (!selectedGeoGovId || !newCityNameAr.trim()) return;
                 const updated = dynamicGovernorates.map((g) => {
                   if (g.id !== selectedGeoGovId) return g;
                   return {
