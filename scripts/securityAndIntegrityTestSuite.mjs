@@ -226,7 +226,7 @@ test('Section 15: Wildcard/index.html routes redirect cleanly to Home, ErrorBoun
   const ebTxt = fs.readFileSync(path.join(ROOT, 'ErrorBoundary.tsx'), 'utf8');
 
   assert.ok(appTxt.includes('path="*" element={<NotFoundRedirect />}'), 'App.tsx must redirect unknown paths to Home');
-  assert.ok(mainTxt.includes('detectedBasename') && mainTxt.includes('isCapacitorNative'), 'main.tsx must handle Capacitor and subpath routing');
+  assert.ok(mainTxt.includes('isGitHubPages') && mainTxt.includes('isCapacitorNative'), 'main.tsx must handle Capacitor and GitHub Pages routing');
   assert.ok(!layoutTxt.includes('وضع كبار السن'), 'Layout.tsx must not render Senior Mode toggle');
   assert.ok(!ebTxt.includes('تمت حماية الجلسة من خطأ عارض'), 'ErrorBoundary must silently auto-recover without showing error page');
 });

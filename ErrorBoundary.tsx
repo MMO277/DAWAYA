@@ -45,7 +45,7 @@ export class DawayaErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
       const key = 'dawaya_eb_home_recover_v1';
       if (sessionStorage.getItem(key) !== '1') {
         sessionStorage.setItem(key, '1');
-        if (window.location.protocol === 'file:' || window.location.protocol === 'capacitor:' || window.location.protocol === 'ionic:') {
+        if (window.location.hostname.endsWith('.github.io') || window.location.protocol === 'file:' || window.location.protocol === 'capacitor:' || window.location.protocol === 'ionic:') {
           window.location.hash = '#/';
           this.setState({ hasError: false, retryCount: 0 });
         } else {
