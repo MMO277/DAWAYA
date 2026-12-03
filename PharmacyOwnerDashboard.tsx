@@ -2,7 +2,7 @@ import DawayaPharmacyOpsSuite from './DawayaPharmacyOpsSuite';
 import CorporatePartnerStatementPanel from './CorporatePartnerStatementPanel';
 import { SubscriptionAndPlansPanel } from './SubscriptionAndPlansPanel';
 import { useWhoCampaignAndVisibility } from './whoHealthCampaigns';
-import React, { FormEvent, useMemo, useState } from 'react';
+import React, { FormEvent, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
 import { useAuth } from './authContext';
@@ -67,11 +67,11 @@ export default function PharmacyOwnerDashboard() {
     if (rolePharmacyId) return rolePharmacyId;
     const cleanEmail = (user?.email || '').trim().toLowerCase();
     if (cleanEmail) {
-      const rbMatch = commerceState.roleBindings.find((rb) => rb.email.toLowerCase() === cleanEmail && rb.pharmacyId);
+      const rbMatch = (commerceState.roleBindings || []).find((rb) => rb?.email?.toLowerCase() === cleanEmail && rb.pharmacyId);
       if (rbMatch) return rbMatch.pharmacyId;
     }
     if (myApprovedApp?.approvedPharmacyId) return myApprovedApp.approvedPharmacyId;
-    const empMatch = employees.find((e) => e.email.toLowerCase() === cleanEmail && e.active);
+    const empMatch = (employees || []).find((e) => e?.email?.toLowerCase() === cleanEmail && e.active);
     if (empMatch) return empMatch.pharmacyId;
     if (role === 'owner' || role === 'super_admin' || role === 'admin') {
       return commerceState.pharmacies[0]?.id || partners[0]?.id || '';
@@ -535,7 +535,7 @@ export default function PharmacyOwnerDashboard() {
             <section className="card stack">
               <h3 style={{ margin: 0 }}>{isAr ? 'حالة طلبات انضمام الصيدلية الخاصة بك' : 'Your Pharmacy Application Status'}</h3>
               {myApplications.map((app) => {
-                const st = PHARMACY_APPLICATION_STATUS_LABELS[app.status];
+                const st = PHARMACY_APPLICATION_STATUS_LABELS[app.status] || PHARMACY_APPLICATION_STATUS_LABELS.pending_review;
                 return (
                   <div
                     key={app.id}

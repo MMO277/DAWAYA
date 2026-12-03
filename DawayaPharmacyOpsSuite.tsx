@@ -22,7 +22,7 @@ export interface DawayaPharmacyOpsSuiteProps {
 export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOpsSuiteProps) {
   const { state, updateState } = useDawayaCommerce();
   const { partners: partnerPharmacies } = usePartnerEcosystem();
-  const { items: allDbMeds } = useDawayaDrugDatabase();
+  const { indexItems: allDbMeds } = useDawayaDrugDatabase();
   const activePhId = pharmacyId || state.pharmacies[0]?.id || '';
   const ph = useMemo(() => {
     const direct = state.pharmacies.find((p) => p.id === activePhId);
@@ -114,13 +114,14 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
   const searchMatches = useMemo(() => {
     const q = medSearch.trim();
-    if (q.length < 2) return [];
-    return getDawayaSearchSuggestions(allDbMeds, q, 6);
+    if (q.length < 2 || !Array.isArray(allDbMeds)) return [];
+    const res = getDawayaSearchSuggestions(allDbMeds, q, 6);
+    return Array.isArray(res) ? res : (res?.items || []);
   }, [allDbMeds, medSearch]);
 
   const phIdSafe = ph?.id || '';
-  const myOrders = phIdSafe ? state.orders.filter((o) => o.pharmacyId === phIdSafe) : [];
-  const myRxThreads = phIdSafe ? state.rxThreads.filter((r) => r.pharmacyId === phIdSafe) : [];
+  const myOrders = phIdSafe ? (state.orders || []).filter((o) => o && o.pharmacyId === phIdSafe) : [];
+  const myRxThreads = phIdSafe ? (state.rxThreads || []).filter((r) => r && r.pharmacyId === phIdSafe) : [];
   const pendingOrdersCount = myOrders.filter((o) => o.status === 'pending').length;
   const pendingRxCount = myRxThreads.filter((r) => r.status === 'waiting_pharmacist').length;
 
@@ -177,10 +178,10 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
       </section>
     );
   }
-  const myCouriers = state.couriers.filter((c) => c.pharmacyId === ph.id);
-  const myLedger = state.stockLedger[ph.id] || [];
-  const myPromos = state.promoCodes.filter((p) => p.scope === ph.id);
-  const myInventoryEntries = Object.entries(state.inventories[ph.id] || {});
+  const myCouriers = (state.couriers || []).filter((c) => c && c.pharmacyId === ph.id);
+  const myLedger = (state.stockLedger && state.stockLedger[ph.id]) || [];
+  const myPromos = (state.promoCodes || []).filter((p) => p && p.scope === ph.id);
+  const myInventoryEntries = Object.entries((state.inventories && state.inventories[ph.id]) || {});
 
   const approveAndRevealOrder = (orderId: string) => {
     updateState((prev) => {
