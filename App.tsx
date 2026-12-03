@@ -2,7 +2,7 @@ import DawayaDialogHost from './DawayaDialogHost';
 import { DawayaIconMark } from './DawayaLogo';
 import DawayaErrorBoundary from './ErrorBoundary';
 import { ComponentType, lazy, Suspense, useEffect } from 'react';
-import { Navigate, Route, Routes, Link } from 'react-router-dom';
+import { Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
 import { configured } from './firebase';
 import { useLang } from './i18n';
 import Layout from './Layout';
@@ -232,6 +232,7 @@ function NotFoundRedirect() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
   useEffect(() => {
     // Lightweight startup: sync public partners after idle without downloading 8.2MB index until needed
     const timer = window.setTimeout(() => {
@@ -246,7 +247,7 @@ export default function App() {
     <AuthProvider>
       <EmergencyLocationProvider>
         <Layout>
-          <DawayaErrorBoundary>
+          <DawayaErrorBoundary resetKey={pathname}>
             <Suspense fallback={<PageLoadingFallback />}>
               <RouteSeoManager />
               <Routes>

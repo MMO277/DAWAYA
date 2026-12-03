@@ -450,3 +450,8 @@ export const pick = (b: Bi | string | undefined | null, lang: Lang): string => {
   }
   return emergencyTextTransform ? emergencyTextTransform(out, lang) : out;
 };
+
+export interface ReplyLink {
+  to: string;
+  label: string;
+}

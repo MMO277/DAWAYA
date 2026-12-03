@@ -118,24 +118,14 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
     return getDawayaSearchSuggestions(allDbMeds, q, 6);
   }, [allDbMeds, medSearch]);
 
-  if (!ph) {
-    return (
-      <section
-        dir="rtl"
-        className="card"
-        style={{ padding: '20px', borderRadius: '18px', marginBottom: '16px', textAlign: 'center', color: '#64748B', fontWeight: 700 }}
-      >
-        لم يتم ربط صيدلية بهذا الحساب بعد — أضف الصيدلية أولاً من لوحة الأدمن.
-      </section>
-    );
-  }
-
-  const myOrders = state.orders.filter((o) => o.pharmacyId === ph.id);
-  const myRxThreads = state.rxThreads.filter((r) => r.pharmacyId === ph.id);
+  const phIdSafe = ph?.id || '';
+  const myOrders = phIdSafe ? state.orders.filter((o) => o.pharmacyId === phIdSafe) : [];
+  const myRxThreads = phIdSafe ? state.rxThreads.filter((r) => r.pharmacyId === phIdSafe) : [];
   const pendingOrdersCount = myOrders.filter((o) => o.status === 'pending').length;
   const pendingRxCount = myRxThreads.filter((r) => r.status === 'waiting_pharmacist').length;
 
   useEffect(() => {
+    if (!phIdSafe) return;
     const curOrderIds = new Set(myOrders.map((o) => o.id));
     const curRxIds = new Set(myRxThreads.map((r) => r.id));
 
@@ -174,7 +164,19 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
       );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [myOrders.length, myRxThreads.length, ph.id]);
+  }, [myOrders.length, myRxThreads.length, phIdSafe]);
+
+  if (!ph) {
+    return (
+      <section
+        dir="rtl"
+        className="card"
+        style={{ padding: '20px', borderRadius: '18px', marginBottom: '16px', textAlign: 'center', color: '#64748B', fontWeight: 700 }}
+      >
+        لم يتم ربط صيدلية بهذا الحساب بعد — أضف الصيدلية أولاً من لوحة الأدمن.
+      </section>
+    );
+  }
   const myCouriers = state.couriers.filter((c) => c.pharmacyId === ph.id);
   const myLedger = state.stockLedger[ph.id] || [];
   const myPromos = state.promoCodes.filter((p) => p.scope === ph.id);
