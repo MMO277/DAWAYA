@@ -6,18 +6,26 @@ import { useSyncedHealthProfile } from './allergyData';
 import { usePartnerEcosystem } from './partnerService';
 import { EGYPTIAN_GOVERNORATES } from './partnerTypes';
 import { UnslopIcon } from './UnslopIcons';
+import { DawayaCompactIndexItem, getDawayaSearchSuggestions, useDawayaDrugDatabase } from './dawayaDrugDatabaseService';
+import { solvePrescriptionBudget } from './dawayaDecisionEngine';
 import {
   COMMERCE_UNIT_LABELS,
   computeUnitPricing,
   isValidEgyptianMobile,
   RetailUnit,
   subscribeScopedCommerceOrdersAndRx,
+  ORDER_CHAT_TTL_MS,
+  encodePrivateOrderMsg,
+  getRemainingChatHours,
+  getVisibleOrderChat,
   useDawayaCommerce,
 } from './dawayaCommerceStore';
 
 const STATUS_BADGE: Record<string, { label: string; bg: string; color: string }> = {
-  pending: { label: 'طلب جديد — بانتظار موافقة الصيدلية', bg: '#FEF3C7', color: '#92400E' },
-  ready: { label: 'تم التجهيز — ظهر العنوان تلقائيًا للمندوب', bg: '#E0F2FE', color: '#075985' },
+  pending: { label: 'طلب جديد — بانتظار رد الصيدلية', bg: '#FEF3C7', color: '#92400E' },
+  ready: { label: 'تم التأكيد والتجهيز — ظهر العنوان تلقائيًا للمندوب', bg: '#D1FAE5', color: '#065F46' },
+  partial_ready: { label: 'تم تجهيز المتوفر فقط (توجد نواقص)', bg: '#FEF3C7', color: '#92400E' },
+  rejected: { label: 'اعتذرت الصيدلية عن الطلب', bg: '#FEE2E2', color: '#991B1B' },
   picked_up: { label: 'استلمه المندوب — في الطريق إليك', bg: '#CFFAFE', color: '#155E75' },
   delivered: { label: 'تم التوصيل والاستلام بالكامل', bg: '#D1FAE5', color: '#065F46' },
   partial_return: { label: 'تم التسليم مع مرتجع للرف', bg: '#F3E8FF', color: '#6B21A8' },
@@ -53,15 +61,28 @@ interface SelectablePharmacyItem {
 
 export default function DawayaUnifiedCommerceHub() {
   const { user, role, pharmacyId: rolePharmacyId, openAuthModal } = useAuth();
-  const { state, updateState } = useDawayaCommerce();
+  const { state, updateState } = useDawayaCommerce({ syncCloud: true });
   const { partners: verifiedPartners, branches: partnerBranches } = usePartnerEcosystem();
   const { profile: userHealthProfile } = useSyncedHealthProfile();
   const flags = state.featureFlags;
 
-  const [activeTab, setActiveTab] = useState<'cart' | 'orders' | 'rx' | 'inbox'>('cart');
+  const [activeTab, setActiveTab] = useState<'cart' | 'budget' | 'orders' | 'rx' | 'inbox'>('cart');
+  const [rxBudgetEgp, setRxBudgetEgp] = useState('250');
+  const [rxBudgetSearch, setRxBudgetSearch] = useState('');
+  const [rxBudgetLines, setRxBudgetLines] = useState<Array<{ item: DawayaCompactIndexItem; qty: number }>>([]);
+  const [rxBudgetPhoto, setRxBudgetPhoto] = useState<string>('');
+  const rxBudgetMatches = useMemo(() => {
+    if (!rxBudgetSearch.trim() || !Array.isArray(budgetDbMeds)) return [];
+    return getDawayaSearchSuggestions(budgetDbMeds, rxBudgetSearch.trim(), 8).items || [];
+  }, [budgetDbMeds, rxBudgetSearch]);
+  const rxBudgetResult = useMemo(
+    () => solvePrescriptionBudget(rxBudgetLines, Math.max(0, Number(rxBudgetEgp) || 0)),
+    [rxBudgetLines, rxBudgetEgp]
+  );
+  const { indexItems: budgetDbMeds } = useDawayaDrugDatabase();
   const [promoInput, setPromoInput] = useState('');
   const [appliedCode, setAppliedCode] = useState('');
-  const [orderChatDraft, setOrderChatDraft] = useState('');
+  const [orderChatDrafts, setOrderChatDrafts] = useState<Record<string, string>>({});
   const [rxChatDraft, setRxChatDraft] = useState('');
   const [rxUploadPreview, setRxUploadPreview] = useState<string>('');
   const [rxTargetPharmacyId, setRxTargetPharmacyId] = useState<string>('');
@@ -437,10 +458,11 @@ export default function DawayaUnifiedCommerceHub() {
             {(
               [
                 { id: 'cart', label: `العربة (${state.cart.length})`, icon: 'cart' },
+                { id: 'budget', label: 'محسّن ميزانية الروشتة 💡', icon: 'sparkles' },
                 { id: 'orders', label: `طلباتي (${state.orders.length})`, icon: 'filetext' },
                 ...(flags.rxChatEnabled ? [{ id: 'rx', label: 'الروشتات', icon: 'camera' }] : []),
                 ...(flags.promoCodesEnabled ? [{ id: 'inbox', label: `رسائلي (${state.customerInbox.length})`, icon: 'bell' }] : []),
-              ] as Array<{ id: 'cart' | 'orders' | 'rx' | 'inbox'; label: string; icon: string }>
+              ] as Array<{ id: 'cart' | 'budget' | 'orders' | 'rx' | 'inbox'; label: string; icon: string }>
             ).map((tab) => (
               <button
                 key={tab.id}
@@ -830,6 +852,184 @@ export default function DawayaUnifiedCommerceHub() {
         </section>
       )}
 
+            {/* TAB 1B: DAWAYA CORE — PRESCRIPTION BUDGET OPTIMIZER (0 FIRESTORE, 0 AI) */}
+      {activeTab === 'budget' && (
+        <section className="card" style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '14px' }}>
+          <div style={{ background: 'linear-gradient(135deg, #071E2E 0%, #0F5E56 100%)', color: '#FFFFFF', borderRadius: '14px', padding: '14px', display: 'grid', gap: '6px' }}>
+            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#6EE7B7' }}>
+              ⚡ DAWAYA CORE — محسّن ميزانية الروشتة (حساب محلي 100% • 0 استهلاك إنترنت)
+            </div>
+            <strong style={{ fontSize: '1rem' }}>
+              أضف أدوية روشتتك واكتب ميزانيتك — ونطلعلك أمثل بدائل مصرية بنفس المادة الفعالة والتركيز
+            </strong>
+          </div>
+
+          {/* Budget input + optional prescription photo */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '10px', alignItems: 'end' }}>
+            <div style={{ display: 'grid', gap: '4px' }}>
+              <label style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0D1F38' }}>ميزانيتك المتاحة للروشتة (ج.م):</label>
+              <input
+                type="number"
+                min={0}
+                step={25}
+                value={rxBudgetEgp}
+                onChange={(e) => setRxBudgetEgp(e.target.value)}
+                placeholder="مثال: 250 (أو 0 لأقصى توفير)"
+                style={{ border: '1.5px solid #138866', borderRadius: '10px', padding: '9px 12px', fontSize: '0.88rem', fontWeight: 800 }}
+              />
+            </div>
+            <div style={{ display: 'grid', gap: '4px' }}>
+              <label style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0D1F38' }}>إرفاق صورة الروشتة (اختياري للمراجعة):</label>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (!f) return;
+                  const reader = new FileReader();
+                  reader.onload = () => setRxBudgetPhoto(String(reader.result || ''));
+                  reader.readAsDataURL(f);
+                }}
+                style={{ fontSize: '0.78rem' }}
+              />
+            </div>
+          </div>
+
+          {rxBudgetPhoto && (
+            <img src={rxBudgetPhoto} alt="صورة الروشتة" style={{ maxHeight: '150px', borderRadius: '12px', objectFit: 'contain', border: '1px solid #CBD5E1' }} />
+          )}
+
+          {/* Fast Local Medicine Picker */}
+          <div style={{ display: 'grid', gap: '6px' }}>
+            <input
+              type="text"
+              value={rxBudgetSearch}
+              onChange={(e) => setRxBudgetSearch(e.target.value)}
+              placeholder="ابحث وأضف أدوية الروشتة من الموسوعة (26,597 دواء)..."
+              style={{ width: '100%', border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', fontWeight: 700 }}
+            />
+            {rxBudgetMatches.length > 0 && (
+              <div style={{ background: '#F8FAFC', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '4px', display: 'grid', gap: '4px' }}>
+                {rxBudgetMatches.map((m) => (
+                  <button
+                    key={m.i}
+                    type="button"
+                    onClick={() => {
+                      setRxBudgetLines((prev) => {
+                        const existing = prev.find((l) => l.item.i === m.i);
+                        if (existing) return prev.map((l) => (l.item.i === m.i ? { ...l, qty: l.qty + 1 } : l));
+                        return [...prev, { item: m, qty: 1 }];
+                      });
+                      setRxBudgetSearch('');
+                    }}
+                    style={{ textAlign: 'right', border: 'none', background: '#FFFFFF', padding: '7px 10px', borderRadius: '8px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 700 }}
+                  >
+                    + {m.a || m.n} <span style={{ color: '#64748B', fontSize: '0.74rem' }}>({m.g})</span> —{' '}
+                    <strong style={{ color: '#0097A7' }}>{m.p || '—'} ج.م</strong>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Solved Budget Result */}
+          {rxBudgetLines.length > 0 && (
+            <div style={{ display: 'grid', gap: '10px' }}>
+              <div
+                style={{
+                  padding: '12px',
+                  borderRadius: '12px',
+                  background: rxBudgetResult.fitsBudget ? '#ECFDF5' : '#FFFBEB',
+                  border: `1.5px solid ${rxBudgetResult.fitsBudget ? '#10B981' : '#F59E0B'}`,
+                  color: rxBudgetResult.fitsBudget ? '#065F46' : '#92400E',
+                  display: 'grid',
+                  gap: '6px',
+                }}
+              >
+                <div style={{ fontWeight: 900, fontSize: '0.86rem' }}>{rxBudgetResult.summaryAr}</div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', fontSize: '0.8rem', fontWeight: 800 }}>
+                  <span>الأصلي: {rxBudgetResult.originalTotalEgp} ج.م</span>
+                  <span>بعد التحسين: {rxBudgetResult.optimizedTotalEgp} ج.م</span>
+                  <span style={{ color: '#059669' }}>التوفير: {rxBudgetResult.totalSavedEgp} ج.م ({rxBudgetResult.savedPct}%)</span>
+                </div>
+              </div>
+
+              {rxBudgetResult.hasNtiWarning && (
+                <div style={{ padding: '9px 12px', borderRadius: '10px', background: '#FEF2F2', border: '1px solid #FECACA', color: '#991B1B', fontSize: '0.78rem', fontWeight: 800 }}>
+                  ⚠️ تنبيه طبي: تحتوي الروشتة على صنف ذي نطاق علاجي دقيق — يُرجى مراجعة الطبيب أو الصيدلي قبل استبداله.
+                </div>
+              )}
+
+              <div style={{ display: 'grid', gap: '8px' }}>
+                {rxBudgetResult.lines.map((ln) => (
+                  <div key={ln.original.i} style={{ border: '1px solid #E2E8F0', borderRadius: '12px', padding: '10px', background: '#FFFFFF', display: 'grid', gap: '6px' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                      <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#0D1F38' }}>
+                        {ln.original.a || ln.original.n} ({ln.qty} علبة × {ln.originalUnitPrice} ج.م)
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setRxBudgetLines((prev) => prev.filter((x) => x.item.i !== ln.original.i))}
+                        style={{ background: '#FEF2F2', color: '#B91C1C', border: 'none', borderRadius: '8px', padding: '3px 8px', fontSize: '0.72rem', fontWeight: 800, cursor: 'pointer' }}
+                      >
+                        حذف
+                      </button>
+                    </div>
+                    {ln.switched ? (
+                      <div style={{ background: '#ECFDF5', borderRadius: '8px', padding: '7px 10px', fontSize: '0.78rem', color: '#065F46', fontWeight: 800 }}>
+                        ⇄ المثيل الاقتصادي المقترح: {ln.selected.a || ln.selected.n} ({ln.selectedUnitPrice} ج.م/علبة) — توفير {ln.savedEgp} ج.م
+                      </div>
+                    ) : (
+                      <div style={{ fontSize: '0.76rem', color: '#475569' }}>{ln.reasonAr}</div>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  updateState((prev) => {
+                    const nextCart = [...(prev.cart || [])];
+                    rxBudgetResult.lines.forEach((ln) => {
+                      const med = ln.selected;
+                      const key = `${med.i}::box`;
+                      const existing = nextCart.find((c) => c.cartKey === key);
+                      if (existing) {
+                        existing.qty += ln.qty;
+                      } else {
+                        nextCart.push({
+                          cartKey: key,
+                          medId: med.i,
+                          medName: med.a || med.n,
+                          unit: 'box',
+                          qty: ln.qty,
+                          customBoxPrice: ln.selectedUnitPrice || 50,
+                        });
+                      }
+                    });
+                    return { ...prev, cart: nextCart };
+                  });
+                  setActiveTab('cart');
+                }}
+                style={{
+                  background: '#138866',
+                  color: '#FFFFFF',
+                  border: 'none',
+                  borderRadius: '12px',
+                  padding: '11px 18px',
+                  fontWeight: 900,
+                  fontSize: '0.86rem',
+                  cursor: 'pointer',
+                }}
+              >
+                ✓ اعتماد وإضافة التوليفة الاقتصادية للسلة ({rxBudgetResult.optimizedTotalEgp} ج.م)
+              </button>
+            </div>
+          )}
+        </section>
+      )}
+
       {/* TAB 2: REAL ORDERS ONLY */}
       {activeTab === 'orders' && (
         <div style={{ display: 'grid', gap: '14px' }}>
@@ -840,6 +1040,9 @@ export default function DawayaUnifiedCommerceHub() {
           ) : (
             state.orders.map((ord) => {
               const badge = STATUS_BADGE[ord.status] || STATUS_BADGE.pending;
+              const visibleChat = getVisibleOrderChat(ord);
+              const hoursLeft = getRemainingChatHours(ord);
+              const draftVal = orderChatDrafts[ord.id] || '';
               return (
                 <div key={ord.id} className="card" style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '12px' }}>
                   <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
@@ -847,8 +1050,8 @@ export default function DawayaUnifiedCommerceHub() {
                       <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0D1F38' }}>
                         {ord.id} — {ord.pharmacyName}
                       </div>
-                      <div style={{ fontSize: '0.8rem', color: '#475569' }}>
-                        {ord.items.map((i) => `${i.medName} (${i.qty} ${COMMERCE_UNIT_LABELS[i.unit]})`).join(' + ')}
+                      <div style={{ fontSize: '0.8rem', color: '#0097A7', fontWeight: 800 }}>
+                        الإجمالي: {ord.collectedCash} ج.م
                       </div>
                     </div>
                     <span style={{ padding: '5px 12px', borderRadius: '10px', fontWeight: 800, fontSize: '0.76rem', background: badge.bg, color: badge.color }}>
@@ -856,40 +1059,161 @@ export default function DawayaUnifiedCommerceHub() {
                     </span>
                   </div>
 
+                  {/* Itemized Medicines List */}
+                  <div style={{ display: 'grid', gap: '6px' }}>
+                    {(ord.items || []).map((i, idx) => {
+                      const avail = i.availability || 'available';
+                      return (
+                        <div
+                          key={`${i.medId}-${idx}`}
+                          style={{
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            gap: '6px',
+                            padding: '8px 10px',
+                            borderRadius: '10px',
+                            background: avail === 'unavailable' ? '#FEF2F2' : avail === 'alternative' ? '#FFFBEB' : '#F8FAFC',
+                            border: `1px solid ${avail === 'unavailable' ? '#FECACA' : avail === 'alternative' ? '#FDE68A' : '#E2E8F0'}`,
+                            fontSize: '0.8rem',
+                          }}
+                        >
+                          <strong style={{ color: '#0D1F38' }}>
+                            {i.medName} ({i.qty} {COMMERCE_UNIT_LABELS[i.unit]})
+                          </strong>
+                          <span
+                            style={{
+                              fontSize: '0.72rem',
+                              fontWeight: 800,
+                              padding: '3px 8px',
+                              borderRadius: '7px',
+                              background: avail === 'unavailable' ? '#FEE2E2' : avail === 'alternative' ? '#FEF3C7' : '#D1FAE5',
+                              color: avail === 'unavailable' ? '#991B1B' : avail === 'alternative' ? '#92400E' : '#065F46',
+                            }}
+                          >
+                            {avail === 'unavailable'
+                              ? '✕ غير متوفر بالصيدلية'
+                              : avail === 'alternative'
+                              ? `⇄ بديل مقترح${i.alternativeName ? `: ${i.alternativeName}` : ''}`
+                              : ord.status === 'pending'
+                              ? 'بانتظار التأكيد'
+                              : '✓ متوفر'}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {ord.status === 'rejected' && ord.rejectionReason && (
+                    <div style={{ fontSize: '0.82rem', fontWeight: 800, padding: '10px 12px', borderRadius: '12px', background: '#FEF2F2', color: '#991B1B', border: '1px solid #FECACA' }}>
+                      سبب اعتذار الصيدلية: {ord.rejectionReason}
+                    </div>
+                  )}
+
                   <div style={{ fontSize: '0.82rem', fontWeight: 700, padding: '10px 12px', borderRadius: '12px', background: ord.locationRevealed ? '#ECFDF5' : '#FFFBEB', color: ord.locationRevealed ? '#065F46' : '#92400E' }}>
                     {ord.locationRevealed
                       ? `تم إظهار عنوانك ورقمك تلقائيًا فور موافقة الصيدلية: ${ord.savedAddress} — ${ord.savedPhone}`
                       : 'عنوانك ورقم موبايلك محفوظان بخصوصية وسيظهران تلقائيًا فور موافقة الصيدلية.'}
                   </div>
 
-                  <div style={{ background: '#F8FAFC', borderRadius: '12px', padding: '10px', border: '1px solid #E2E8F0', display: 'grid', gap: '6px' }}>
-                    {ord.chat.map((m, idx) => (
-                      <div key={idx} style={{ fontSize: '0.8rem', color: '#0D1F38' }}>
-                        <strong>{m.sender === 'patient' ? 'أنت:' : 'الصيدلية:'}</strong> {m.text}
+                  {/* Private Encrypted 24h Auto-Expiring Chat */}
+                  <div style={{ background: '#0F172A', color: '#F8FAFC', borderRadius: '12px', padding: '12px', border: '1px solid #1E293B', display: 'grid', gap: '8px' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px', borderBottom: '1px solid #1E293B', paddingBottom: '6px' }}>
+                      <div>
+                        <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#34D399' }}>
+                          🔒 محادثة خاصة ومشفّرة مع {ord.pharmacyName}
+                        </div>
+                        <div style={{ fontSize: '0.7rem', color: '#94A3B8' }}>
+                          تُحذف تلقائياً بعد 24 ساعة (متبقي ~{hoursLeft} ساعة)
+                        </div>
                       </div>
-                    ))}
-                    <div style={{ display: 'flex', gap: '6px', marginTop: '4px' }}>
+                      {visibleChat.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const now = Date.now();
+                            updateState((prev) => ({
+                              ...prev,
+                              orders: prev.orders.map((o) =>
+                                o.id === ord.id ? { ...o, chat: [], chatClearedAt: now } : o
+                              ),
+                            }));
+                          }}
+                          style={{ background: 'rgba(239,68,68,0.15)', color: '#FCA5A5', border: '1px solid rgba(239,68,68,0.4)', borderRadius: '8px', padding: '4px 10px', fontSize: '0.72rem', fontWeight: 800, cursor: 'pointer' }}
+                        >
+                          مسح 🗑
+                        </button>
+                      )}
+                    </div>
+
+                    <div style={{ display: 'grid', gap: '6px', maxHeight: '200px', overflowY: 'auto' }}>
+                      {visibleChat.length === 0 ? (
+                        <div style={{ fontSize: '0.76rem', color: '#94A3B8', textAlign: 'center', padding: '6px' }}>
+                          تواصل مباشرة مع الصيدلية بخصوص هذا الطلب — الرسائل مشفّرة وتُحذف بعد 24 ساعة.
+                        </div>
+                      ) : (
+                        visibleChat.map((m, idx) => (
+                          <div
+                            key={m.id || idx}
+                            style={{
+                              justifySelf: m.sender === 'patient' ? 'start' : 'end',
+                              maxWidth: '88%',
+                              padding: '7px 10px',
+                              borderRadius: '10px',
+                              fontSize: '0.78rem',
+                              background: m.sender === 'patient' ? '#138866' : '#1E293B',
+                              color: '#FFFFFF',
+                            }}
+                          >
+                            <div style={{ fontSize: '0.68rem', opacity: 0.8, marginBottom: '2px', fontWeight: 700 }}>
+                              {m.sender === 'patient' ? 'أنت' : ord.pharmacyName} • {m.time}
+                            </div>
+                            <div>{m.text}</div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+
+                    <div style={{ display: 'flex', gap: '6px', marginTop: '2px' }}>
                       <input
                         type="text"
-                        value={orderChatDraft}
-                        onChange={(e) => setOrderChatDraft(e.target.value)}
-                        placeholder="اكتب رسالة للصيدلية..."
-                        style={{ flex: 1, border: '1px solid #CBD5E1', borderRadius: '10px', padding: '7px 10px', fontSize: '0.8rem' }}
+                        value={draftVal}
+                        onChange={(e) => setOrderChatDrafts((prev) => ({ ...prev, [ord.id]: e.target.value }))}
+                        placeholder="اكتب رسالة خاصة للصيدلية..."
+                        style={{ flex: 1, border: '1px solid #334155', background: '#1E293B', color: '#FFFFFF', borderRadius: '10px', padding: '7px 10px', fontSize: '0.8rem' }}
                       />
                       <button
                         type="button"
                         onClick={() => {
-                          const txt = orderChatDraft.trim();
+                          const txt = draftVal.trim();
                           if (!txt) return;
+                          const now = Date.now();
                           updateState((prev) => ({
                             ...prev,
                             orders: prev.orders.map((o) =>
-                              o.id === ord.id ? { ...o, chat: [...o.chat, { sender: 'patient', text: txt, time: 'الآن' }] } : o
+                              o.id === ord.id
+                                ? {
+                                    ...o,
+                                    chatExpiresAt: now + ORDER_CHAT_TTL_MS,
+                                    chat: [
+                                      ...(o.chat || []),
+                                      {
+                                        id: `m-${now}`,
+                                        sender: 'patient',
+                                        text: encodePrivateOrderMsg(txt, o.id, o.pharmacyId),
+                                        encrypted: true,
+                                        sentAt: now,
+                                        time: 'الآن',
+                                      },
+                                    ],
+                                  }
+                                : o
                             ),
                           }));
-                          setOrderChatDraft('');
+                          setOrderChatDrafts((prev) => ({ ...prev, [ord.id]: '' }));
                         }}
-                        style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '7px 14px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer' }}
+                        style={{ background: '#10B981', color: '#052E16', border: 'none', borderRadius: '10px', padding: '7px 14px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer' }}
                       >
                         إرسال
                       </button>

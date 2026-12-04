@@ -13,7 +13,6 @@ const AuthModal = lazyWithRetry(() => import('./AuthModal'));
 const FamilyCareHub = lazyWithRetry(() => import('./FamilyCareHub'));
 import Home from './Home';
 import { startPartnerEcosystemSync } from './partnerService';
-import { hydrateCommerceFlagsFromCloud } from './dawayaCommerceStore';
 
 /**
  * Offline-safe & OTA-safe lazy loader.
@@ -117,6 +116,7 @@ const PartnersDirectoryPage = lazyWithRetry(() => import('./PartnersDirectory'))
 const PharmacyOwnerDashboard = lazyWithRetry(() => import('./PharmacyOwnerDashboard'));
 const DawayaUnifiedCommerceHub = lazyWithRetry(() => import('./DawayaUnifiedCommerceHub'));
 const DawayaCourierPortal = lazyWithRetry(() => import('./DawayaCourierPortal'));
+const DawayaWarehousePortal = lazyWithRetry(() => import('./DawayaWarehousePortal'));
 const PartnerPublicProfilePage = lazyWithRetry(() =>
   import('./PartnersDirectory').then((m) => ({ default: m.PartnerPublicProfilePage }))
 );
@@ -237,7 +237,7 @@ export default function App() {
     // Lightweight startup: sync public partners after idle without downloading 8.2MB index until needed
     const timer = window.setTimeout(() => {
       startPartnerEcosystemSync();
-      void hydrateCommerceFlagsFromCloud();
+      // Commerce Firestore sync is lazy-loaded only on Cart/Orders/Pharmacy/Admin screens to preserve Spark quota.
     }, 1500);
     return () => window.clearTimeout(timer);
   }, []);
@@ -263,6 +263,7 @@ export default function App() {
                 <Route path="/cart" element={<DawayaUnifiedCommerceHub />} />
                 <Route path="/orders" element={<DawayaUnifiedCommerceHub />} />
                 <Route path="/courier" element={<DawayaCourierPortal />} />
+                <Route path="/warehouse-portal" element={<DawayaWarehousePortal />} />
                 <Route path="/partner/:id" element={<PartnerPublicProfilePage />} />
                 <Route path="/cost-saver" element={<CostSaver />} />
                 <Route path="/cold-shot-warning" element={<ColdShotWarning />} />

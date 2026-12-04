@@ -38,7 +38,7 @@ export default function PharmacyOwnerDashboard() {
   const { config: siteVisibility } = useWhoCampaignAndVisibility();
   const isAr = lang === 'ar';
   const { user, role, pharmacyId: rolePharmacyId, openAuthModal } = useAuth();
-  const { state: commerceState } = useDawayaCommerce();
+  const { state: commerceState } = useDawayaCommerce({ syncCloud: true });
   const {
     applications,
     inventory,

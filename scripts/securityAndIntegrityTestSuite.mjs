@@ -306,7 +306,7 @@ test('Section 21: Service Worker v46 caches drug box images (LRU), uses 24h TTL 
   const headersTxt = fs.readFileSync(path.join(ROOT, 'public/_headers'), 'utf8');
   const indexTxt = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
-  assert.ok(swTxt.includes('drug-imgs-v47') && swTxt.includes('trimCache'), 'sw.js must LRU-cache drug box images');
+  assert.ok(swTxt.includes('drug-imgs-v52') && swTxt.includes('trimCache'), 'sw.js must LRU-cache drug box images');
   assert.ok(swTxt.includes('DATA_TTL_MS') && swTxt.includes('NAV_TIMEOUT_MS'), 'sw.js must use 24h TTL for /data/*.json and fast navigation timeout');
   assert.ok(headersTxt.includes('/sw.js') && headersTxt.includes('no-cache, no-store, must-revalidate'), '_headers must prevent stale sw.js/app-version.json');
   assert.ok(indexTxt.includes('https://dwaprices.com'), 'index.html must preconnect to dwaprices.com');
@@ -314,5 +314,24 @@ test('Section 21: Service Worker v46 caches drug box images (LRU), uses 24h TTL 
 
 console.log('================================================================');
 console.log(`SUMMARY: ${passed} passed, ${failed} failed`);
+
+test('Section 22: DAWAYA Core 3-tier Decision OS (Rx Budget Solver, Pharmacy Priority/FEFO/Warehouse Matcher, B2B Warehouse Portal, Courier Route Solver, Zero-Firestore Browsing)', () => {
+  const engineTxt = fs.readFileSync(path.join(ROOT, 'dawayaDecisionEngine.ts'), 'utf8');
+  const storeTxt = fs.readFileSync(path.join(ROOT, 'dawayaCommerceStore.ts'), 'utf8');
+  const opsTxt = fs.readFileSync(path.join(ROOT, 'DawayaPharmacyOpsSuite.tsx'), 'utf8');
+  const hubTxt = fs.readFileSync(path.join(ROOT, 'DawayaUnifiedCommerceHub.tsx'), 'utf8');
+  const whTxt = fs.readFileSync(path.join(ROOT, 'DawayaWarehousePortal.tsx'), 'utf8');
+  const curTxt = fs.readFileSync(path.join(ROOT, 'DawayaCourierPortal.tsx'), 'utf8');
+  const appTxt = fs.readFileSync(path.join(ROOT, 'App.tsx'), 'utf8');
+
+  assert.ok(engineTxt.includes('solvePrescriptionBudget') && engineTxt.includes('solvePharmacyOperationalDecisions') && engineTxt.includes('solveCourierOptimalRoute') && engineTxt.includes('matchBestWarehouseForMed'), 'dawayaDecisionEngine.ts must export all 4 deterministic solvers');
+  assert.ok(storeTxt.includes('syncCloud') && storeTxt.includes('commerceWarehouses') && storeTxt.includes('commerceWarehouseOrders') && storeTxt.includes('encodePrivateOrderMsg'), 'dawayaCommerceStore.ts must support zero-Firestore default, warehouses, POs, and encrypted order chat');
+  assert.ok(!appTxt.includes('hydrateCommerceFlagsFromCloud') && appTxt.includes('/warehouse-portal'), 'App.tsx must not eagerly read Firestore on boot and must route /warehouse-portal');
+  assert.ok(opsTxt.includes('solvePharmacyOperationalDecisions') && opsTxt.includes('sendWarehousePurchaseOrder') && opsTxt.includes('lostDemands'), 'DawayaPharmacyOpsSuite.tsx must include DAWAYA Core priority center, warehouse POs, and lost-demand feedback loop');
+  assert.ok(hubTxt.includes('solvePrescriptionBudget') && hubTxt.includes("id: 'budget'"), 'DawayaUnifiedCommerceHub.tsx must include Patient Prescription Budget Optimizer');
+  assert.ok(whTxt.includes('registerWarehouse') && whTxt.includes('updatePoStatus'), 'DawayaWarehousePortal.tsx must allow warehouse registration and live PO fulfillment');
+  assert.ok(curTxt.includes('solveCourierOptimalRoute'), 'DawayaCourierPortal.tsx must integrate GPS route optimization');
+});
+
 console.log('================================================================');
 if (failed > 0) process.exit(1);

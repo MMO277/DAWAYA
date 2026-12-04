@@ -35,6 +35,7 @@ export type Role =
   | 'editor'
   | 'chain_owner'
   | 'pharmacy_owner'
+  | 'warehouse_owner'
   | 'pharmacy_manager'
   | 'pharmacist'
   | 'employee'
@@ -52,6 +53,7 @@ export const ROLES: Role[] = [
   'editor',
   'chain_owner',
   'pharmacy_owner',
+  'warehouse_owner',
   'pharmacy_manager',
   'pharmacist',
   'employee',
@@ -69,6 +71,7 @@ export const STAFF_ADMIN_ROLES: Role[] = [
   'editor',
   'chain_owner',
   'pharmacy_owner',
+  'warehouse_owner',
   'pharmacy_manager',
   'pharmacist',
   'employee',
@@ -209,6 +212,7 @@ export interface AuthContextType {
   user: User | null;
   role: Role | null;
   pharmacyId: string | null;
+  warehouseId: string | null;
   roleStatus: string;
   loading: boolean;
   error: string | null;
@@ -241,6 +245,7 @@ const AuthContext = createContext<AuthContextType>({
   user: null,
   role: null,
   pharmacyId: null,
+  warehouseId: null,
   roleStatus: '',
   loading: false,
   error: null,
@@ -315,6 +320,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [role, setRole] = useState<Role | null>(null);
   const [pharmacyId, setPharmacyId] = useState<string | null>(null);
+  const [warehouseId, setWarehouseId] = useState<string | null>(null);
   const [roleStatus, setRoleStatus] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -453,6 +459,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const roleDoc = snap.data();
         const raw = roleDoc.role;
         const boundPh = typeof roleDoc.pharmacyId === 'string' && roleDoc.pharmacyId.trim() ? roleDoc.pharmacyId.trim() : null;
+        const boundWh = typeof roleDoc.warehouseId === 'string' && roleDoc.warehouseId.trim() ? roleDoc.warehouseId.trim() : null;
+        setWarehouseId(boundWh);
         const r = typeof raw === 'string' ? (raw.trim().toLowerCase() as Role) : null;
         if (r && isStaffOrAdminRole(r)) {
           setRole(r);
@@ -1020,6 +1028,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user,
         role,
         pharmacyId,
+        warehouseId,
         roleStatus,
         loading,
         error,

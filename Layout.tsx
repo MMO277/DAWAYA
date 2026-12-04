@@ -2164,6 +2164,11 @@ export default function Layout({ children }: { children: ReactNode }) {
                   <span>{isAr ? 'وضع المندوب' : 'Courier'}</span>
                 </Link>
               )}
+              {(role === 'owner' || role === 'super_admin' || role === 'admin' || role === 'pharmacy_owner' || role === 'pharmacist' || role === 'chain_owner' || role === 'warehouse_owner') && (
+                <Link to="/warehouse-portal" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(15, 118, 110, 0.22)', border: '1px solid rgba(94, 234, 212, 0.45)', color: '#CCFBF1', fontSize: '0.74rem', fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                  <span>{isAr ? 'مخازن الأدوية' : 'Warehouses'}</span>
+                </Link>
+              )}
               {isPlatformAdminRole(role) && (
                 <Link to="/admin" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.3)', color: '#FFFFFF', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none' }}>
                   <UnslopIcon name="shield" size={13} color="#CFD29D" />

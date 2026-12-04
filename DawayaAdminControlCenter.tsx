@@ -15,7 +15,7 @@ const MASTER_SWITCHES: Array<{ key: keyof DawayaFeatureFlags; title: string; des
 ];
 
 export default function DawayaAdminControlCenter() {
-  const { state, updateState } = useDawayaCommerce();
+  const { state, updateState } = useDawayaCommerce({ syncCloud: true });
   const [subTab, setSubTab] = useState<'switches' | 'roles' | 'promos'>('switches');
   const [bindEmail, setBindEmail] = useState('');
   const [bindName, setBindName] = useState('');

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { solveCourierOptimalRoute } from './dawayaDecisionEngine';
 import { UnslopIcon } from './UnslopIcons';
 import {
   COMMERCE_UNIT_LABELS,
@@ -8,7 +9,7 @@ import {
 } from './dawayaCommerceStore';
 
 export default function DawayaCourierPortal() {
-  const { state, updateState } = useDawayaCommerce();
+  const { state, updateState } = useDawayaCommerce({ syncCloud: true });
   const [returnOrder, setReturnOrder] = useState<DawayaCommerceOrder | null>(null);
   const [returnQtys, setReturnQtys] = useState<Record<string, number>>({});
   const [returnReason, setReturnReason] = useState('');
@@ -31,7 +32,14 @@ export default function DawayaCourierPortal() {
     );
   }
 
-  const deliveries = state.orders.filter((o) => o.status !== 'pending');
+  const rawDeliveries = state.orders.filter((o) => o.status !== 'pending' && o.status !== 'rejected');
+  const [useOptimalRoute, setUseOptimalRoute] = useState(true);
+  const routePlan = useMemo(() => solveCourierOptimalRoute(rawDeliveries), [rawDeliveries]);
+  const deliveries = useMemo(() => {
+    if (!useOptimalRoute || routePlan.orderedStops.length === 0) return rawDeliveries;
+    const rankMap = new Map(routePlan.orderedStops.map((s, idx) => [s.orderId, idx]));
+    return [...rawDeliveries].sort((a, b) => (rankMap.get(a.id) ?? 999) - (rankMap.get(b.id) ?? 999));
+  }, [rawDeliveries, useOptimalRoute, routePlan]);
 
   const confirmReturn = () => {
     if (!returnOrder) return;
@@ -111,6 +119,60 @@ export default function DawayaCourierPortal() {
           </p>
         </div>
       </div>
+
+      {routePlan.orderedStops.length > 0 && (
+        <section
+          style={{
+            background: 'linear-gradient(135deg, #0B1F2A 0%, #0F3D4C 100%)',
+            color: '#FFFFFF',
+            borderRadius: '16px',
+            padding: '14px 16px',
+            marginBottom: '14px',
+            display: 'grid',
+            gap: '8px',
+            border: '1px solid rgba(52, 211, 153, 0.35)',
+          }}
+        >
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+            <div>
+              <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#34D399' }}>
+                ⚡ محرك أسرع مسار للمندوب (DAWAYA Route Solver — محلي 100%)
+              </div>
+              <div style={{ fontSize: '0.84rem', fontWeight: 800 }}>
+                {routePlan.hasGpsData
+                  ? `المسافة المثلى: ${routePlan.optimizedDistanceKm} كم • توفير ${routePlan.savedDistanceKm} كم (~${routePlan.savedMinutes} دقيقة)`
+                  : `تم ترتيب ${routePlan.orderedStops.length} طلبات نشطة للتوصيل`}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setUseOptimalRoute((v) => !v)}
+              style={{
+                background: useOptimalRoute ? '#10B981' : '#334155',
+                color: useOptimalRoute ? '#052E16' : '#FFFFFF',
+                border: 'none',
+                borderRadius: '10px',
+                padding: '6px 12px',
+                fontSize: '0.76rem',
+                fontWeight: 900,
+                cursor: 'pointer',
+              }}
+            >
+              {useOptimalRoute ? '✓ الترتيب الأمثل مفعّل' : 'تفعيل الترتيب الأمثل'}
+            </button>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', fontSize: '0.76rem' }}>
+            {routePlan.orderedStops.map((st, idx) => (
+              <React.Fragment key={st.orderId}>
+                <span style={{ background: 'rgba(255,255,255,0.12)', padding: '4px 9px', borderRadius: '8px', fontWeight: 800 }}>
+                  {idx + 1}. {st.orderId}
+                </span>
+                {idx < routePlan.orderedStops.length - 1 && <span style={{ color: '#34D399', fontWeight: 900 }}>←</span>}
+              </React.Fragment>
+            ))}
+          </div>
+        </section>
+      )}
 
       {deliveries.length === 0 ? (
         <div className="card" style={{ padding: '32px', textAlign: 'center', color: '#64748B', fontWeight: 700, borderRadius: '18px' }}>

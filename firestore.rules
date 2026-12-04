@@ -834,6 +834,33 @@ service cloud.firestore {
       allow write: if isAdmin() || userHasRoleIn(['pharmacy_owner', 'pharmacy_manager']);
     }
 
+    function isWarehouseRole() {
+      return isSignedIn() && (
+        isAdmin() ||
+        (exists(/databases/$(database)/documents/userRoles/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.role == 'warehouse_owner')
+      );
+    }
+
+    function isPharmacyOrWarehouseRole() {
+      return isSignedIn() && (
+        isAdmin() ||
+        (exists(/databases/$(database)/documents/userRoles/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.role in ['pharmacy_owner', 'pharmacist', 'warehouse_owner', 'chain_owner'])
+      );
+    }
+
+    match /commerceWarehouses/{warehouseId} {
+      allow read: if isPharmacyOrWarehouseRole();
+      allow write: if isWarehouseRole();
+    }
+
+    match /commerceWarehouseOrders/{poId} {
+      allow read: if isPharmacyOrWarehouseRole();
+      allow create, update: if isPharmacyOrWarehouseRole();
+      allow delete: if isAdmin();
+    }
+
     match /commerceOrders/{orderId} {
       allow read: if isSignedIn() && (
         isAdmin() ||

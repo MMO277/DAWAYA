@@ -19,6 +19,7 @@ import { usePartnerEcosystem } from './partnerService';
 
 const PHARMACY_SCOPED_ROLES: Role[] = [
   'pharmacy_owner',
+  'warehouse_owner',
   'pharmacy_manager',
   'pharmacist',
   'employee',
@@ -120,6 +121,12 @@ const ROLE_LABELS: Record<Role, RoleMetaInfo> = {
     badge: 'EDITOR',
     tier: 'clinical',
   },
+  warehouse_owner: {
+    ar: 'صاحب مخزن أدوية (B2B)',
+    en: 'Drug Warehouse Owner',
+    badgeBg: 'rgba(15, 118, 110, 0.14)',
+    badgeText: '#0F766E',
+  },
   pharmacy_owner: {
     ar: 'مالك صيدلية معتمد (Pharmacy Owner)',
     en: 'Verified Pharmacy Owner',
@@ -205,7 +212,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
   const { user: currentUser, role: myCurrentRole } = useAuth();
   const [users, setUsers] = useState<UserRoleRow[]>([]);
   const [loading, setLoading] = useState(true);
-  const { state: commerceState, updateState: updateCommerceState } = useDawayaCommerce();
+  const { state: commerceState, updateState: updateCommerceState } = useDawayaCommerce({ syncCloud: true });
   const { partners: partnerPharmacies } = usePartnerEcosystem();
   const [newUid, setNewUid] = useState('');
   const [newRole, setNewRole] = useState<Role>('pharmacy_owner');

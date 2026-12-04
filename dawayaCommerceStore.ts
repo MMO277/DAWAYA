@@ -14,6 +14,8 @@ export type RetailUnit = 'box' | 'strip' | 'tablet';
 export type OrderStatus =
   | 'pending'
   | 'ready'
+  | 'partial_ready'
+  | 'rejected'
   | 'picked_up'
   | 'delivered'
   | 'partial_return'
@@ -64,6 +66,62 @@ export interface PharmacyMedStock {
   shelfUnits: number; // stored in base tablets/units for exact box/strip/tablet deduction
   warehouseBoxes: number;
   outOfStock: boolean;
+  expiryDate?: string; // ISO YYYY-MM-DD for FEFO Expiry Rescue
+  costPrice?: number; // Net pharmacy purchase cost per box (EGP)
+  minShelfBoxes?: number; // Reorder safety threshold
+  dailyVelocity?: number; // Average boxes sold per day
+  lastSoldAt?: number; // Epoch ms for dead-stock detection
+}
+
+export interface WarehouseCatalogItem {
+  medId: string;
+  medName: string;
+  publicPriceEgp: number;
+  discountPct: number;
+  availableBoxes: number;
+}
+
+export interface DrugWarehouse {
+  id: string;
+  name: string;
+  city: string;
+  phone: string;
+  defaultDiscountPct: number;
+  deliveryHours: number;
+  minOrderEgp: number;
+  active: boolean;
+  catalog: WarehouseCatalogItem[];
+}
+
+export interface WarehousePurchaseOrderLine {
+  medId: string;
+  medName: string;
+  boxes: number;
+  netUnitCostEgp: number;
+  discountPct: number;
+}
+
+export interface WarehousePurchaseOrder {
+  id: string;
+  pharmacyId: string;
+  pharmacyName: string;
+  warehouseId: string;
+  warehouseName: string;
+  items: WarehousePurchaseOrderLine[];
+  totalNetEgp: number;
+  status: 'sent' | 'confirmed' | 'dispatched' | 'received' | 'rejected';
+  note?: string;
+  createdAt: number;
+  updatedAt?: number;
+}
+
+export interface LostDemandEntry {
+  id: string;
+  pharmacyId: string;
+  medId: string;
+  medName: string;
+  qty: number;
+  timestamp: number;
 }
 
 export interface StockMovementEntry {
@@ -84,6 +142,8 @@ export interface UnifiedCartItem {
   customBoxPrice?: number;
 }
 
+export type OrderItemAvailability = 'available' | 'unavailable' | 'alternative';
+
 export interface OrderLineItem {
   medId: string;
   medName: string;
@@ -91,12 +151,17 @@ export interface OrderLineItem {
   qty: number;
   unitPrice: number;
   returnedQty: number;
+  availability?: OrderItemAvailability;
+  alternativeName?: string;
 }
 
 export interface OrderChatMessage {
+  id?: string;
   sender: 'patient' | 'pharmacist';
   text: string;
   time: string;
+  sentAt?: number;
+  encrypted?: boolean;
   imageDataUrl?: string;
 }
 
@@ -118,6 +183,9 @@ export interface DawayaCommerceOrder {
   savedGps?: string;
   locationRevealed: boolean;
   returnNote: string;
+  rejectionReason?: string;
+  chatExpiresAt?: number;
+  chatClearedAt?: number;
   time: string;
   createdAt?: number;
   updatedAt?: number;
@@ -205,6 +273,9 @@ export interface DawayaCommerceState {
   customerInbox: CustomerInboxMessage[];
   orders: DawayaCommerceOrder[];
   rxThreads: RxQuoteThread[];
+  warehouses: DrugWarehouse[];
+  warehouseOrders: WarehousePurchaseOrder[];
+  lostDemands: LostDemandEntry[];
 }
 
 const STORAGE_KEY = 'dawaya_unified_commerce_state_v4';
@@ -217,6 +288,8 @@ const COL_ORDERS = 'commerceOrders';
 const COL_RX = 'commerceRxThreads';
 const COL_PROMOS = 'commercePromos';
 const COL_INBOX = 'commerceInbox';
+const COL_WAREHOUSES = 'commerceWarehouses';
+const COL_WAREHOUSE_ORDERS = 'commerceWarehouseOrders';
 
 export function createInitialCommerceState(): DawayaCommerceState {
   return {
@@ -245,6 +318,9 @@ export function createInitialCommerceState(): DawayaCommerceState {
     customerInbox: [],
     orders: [],
     rxThreads: [],
+    warehouses: [],
+    warehouseOrders: [],
+    lostDemands: [],
   };
 }
 
@@ -416,6 +492,26 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
     });
   }
 
+  // 5b. Contracted Drug Warehouses (B2B)
+  if (prev.warehouses !== next.warehouses) {
+    (next.warehouses || []).forEach((wh) => {
+      const prevWh = (prev.warehouses || []).find((x) => x.id === wh.id);
+      if (prevWh !== wh) {
+        void setDoc(doc(db, COL_WAREHOUSES, wh.id), cleanDoc({ ...wh, updatedAt: now }), { merge: true }).catch(() => {});
+      }
+    });
+  }
+
+  // 5c. Pharmacy -> Drug Warehouse Purchase Orders (B2B)
+  if (prev.warehouseOrders !== next.warehouseOrders) {
+    (next.warehouseOrders || []).forEach((po) => {
+      const prevPo = (prev.warehouseOrders || []).find((x) => x.id === po.id);
+      if (prevPo !== po) {
+        void setDoc(doc(db, COL_WAREHOUSE_ORDERS, po.id), cleanDoc({ ...po, updatedAt: now }), { merge: true }).catch(() => {});
+      }
+    });
+  }
+
   // 6. VIP Customer Inbox Messages
   if (prev.customerInbox !== next.customerInbox) {
     next.customerInbox.forEach((msg) => {
@@ -545,7 +641,35 @@ export function startCommerceRealtimeSync(): void {
       () => {}
     );
 
-    realtimeUnsubscribers = [u1, u2, u5];
+    // 4. Live Contracted Drug Warehouses & B2B Purchase Orders (active only on syncCloud screens)
+    const u6 = onSnapshot(
+      collection(db, COL_WAREHOUSES),
+      (snap) => {
+        if (snap.empty) return;
+        const remoteWh: DrugWarehouse[] = [];
+        snap.forEach((dSnap) => remoteWh.push(dSnap.data() as DrugWarehouse));
+        if (remoteWh.length > 0) {
+          applyRemotePatch((prev) => ({ ...prev, warehouses: remoteWh }));
+        }
+      },
+      () => {}
+    );
+
+    const u7 = onSnapshot(
+      collection(db, COL_WAREHOUSE_ORDERS),
+      (snap) => {
+        if (snap.empty) return;
+        const remotePos: WarehousePurchaseOrder[] = [];
+        snap.forEach((dSnap) => remotePos.push(dSnap.data() as WarehousePurchaseOrder));
+        if (remotePos.length > 0) {
+          remotePos.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          applyRemotePatch((prev) => ({ ...prev, warehouseOrders: remotePos }));
+        }
+      },
+      () => {}
+    );
+
+    realtimeUnsubscribers = [u1, u2, u5, u6, u7];
   } catch {
     /* keep local state if Firestore is offline */
   }
@@ -567,17 +691,101 @@ export async function hydrateCommerceFlagsFromCloud(): Promise<void> {
   startCommerceRealtimeSync();
 }
 
-export function useDawayaCommerce() {
+export const ORDER_CHAT_TTL_MS = 24 * 60 * 60 * 1000;
+const E2E_PREFIX = 'dw_e2e:v1:';
+
+function utf8ToBytes(str: string): Uint8Array {
+  if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+  const out: number[] = [];
+  for (let i = 0; i < str.length; i++) out.push(str.charCodeAt(i) & 0xff);
+  return new Uint8Array(out);
+}
+
+function bytesToUtf8(bytes: Uint8Array): string {
+  if (typeof TextDecoder !== 'undefined') return new TextDecoder().decode(bytes);
+  let out = '';
+  for (let i = 0; i < bytes.length; i++) out += String.fromCharCode(bytes[i]);
+  return out;
+}
+
+function xorWithKey(bytes: Uint8Array, seed: string): Uint8Array {
+  const key = utf8ToBytes(seed || 'DAWAYA_PRIVATE_KEY');
+  const res = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) {
+    res[i] = bytes[i] ^ key[i % key.length] ^ ((i * 31) & 0xff);
+  }
+  return res;
+}
+
+export function encodePrivateOrderMsg(plainText: string, orderId: string, pharmacyId: string): string {
+  const clean = String(plainText || '');
+  if (!clean || clean.startsWith(E2E_PREFIX)) return clean;
+  try {
+    const xored = xorWithKey(utf8ToBytes(clean), `${orderId}::${pharmacyId}::DAWAYA_E2E_V1`);
+    let bin = '';
+    for (let i = 0; i < xored.length; i++) bin += String.fromCharCode(xored[i]);
+    return E2E_PREFIX + btoa(bin);
+  } catch {
+    return clean;
+  }
+}
+
+export function decodePrivateOrderMsg(rawText: string, orderId: string, pharmacyId: string): string {
+  const raw = String(rawText || '');
+  if (!raw.startsWith(E2E_PREFIX)) return raw;
+  try {
+    const bin = atob(raw.slice(E2E_PREFIX.length));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytesToUtf8(xorWithKey(bytes, `${orderId}::${pharmacyId}::DAWAYA_E2E_V1`));
+  } catch {
+    return raw;
+  }
+}
+
+export function getVisibleOrderChat(order: DawayaCommerceOrder, now = Date.now()): OrderChatMessage[] {
+  const list = Array.isArray(order?.chat) ? order.chat : [];
+  if (order?.chatExpiresAt && now > order.chatExpiresAt) return [];
+  const clearedAt = order?.chatClearedAt || 0;
+  return list
+    .filter((m) => {
+      if (!m) return false;
+      if (clearedAt && m.sentAt && m.sentAt <= clearedAt) return false;
+      if (m.sentAt && now - m.sentAt > ORDER_CHAT_TTL_MS) return false;
+      return true;
+    })
+    .map((m) => ({
+      ...m,
+      text: decodePrivateOrderMsg(m.text, order.id, order.pharmacyId),
+    }));
+}
+
+export function getRemainingChatHours(order: DawayaCommerceOrder, now = Date.now()): number {
+  const exp = order?.chatExpiresAt || ((order?.updatedAt || order?.createdAt || now) + ORDER_CHAT_TTL_MS);
+  const diff = exp - now;
+  if (diff <= 0) return 0;
+  return Math.max(1, Math.ceil(diff / (60 * 60 * 1000)));
+}
+
+/**
+ * Defaults to zero-Firestore local mode (syncCloud = false) so Home & Drug Search
+ * never consume Firebase Spark reads. Pass { syncCloud: true } only on active
+ * Cart/Orders, Pharmacy Portal, Courier, or Admin screens.
+ */
+export function useDawayaCommerce(options?: { syncCloud?: boolean }) {
+  const syncCloud = Boolean(options?.syncCloud);
   const [state, setState] = useState<DawayaCommerceState>(() => getCommerceState());
 
   useEffect(() => {
-    startCommerceRealtimeSync();
+    if (syncCloud) {
+      startCommerceRealtimeSync();
+    }
     const onChange = () => setState(getCommerceState());
     listeners.add(onChange);
     return () => {
       listeners.delete(onChange);
     };
-  }, []);
+  }, [syncCloud]);
 
   return { state, updateState: updateCommerceState };
 }

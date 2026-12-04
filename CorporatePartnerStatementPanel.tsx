@@ -88,7 +88,7 @@ export default function CorporatePartnerStatementPanel({
   accessiblePharmacies,
   cityLabel = '',
 }: CorporatePartnerStatementPanelProps) {
-  const { state, updateState } = useDawayaCommerce();
+  const { state, updateState } = useDawayaCommerce({ syncCloud: true });
 
   const isAdminUser = userRole === 'owner' || userRole === 'super_admin' || userRole === 'admin';
   const isChainOwner = userRole === 'chain_owner';
