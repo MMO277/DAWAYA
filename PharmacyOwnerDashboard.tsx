@@ -49,7 +49,8 @@ export default function PharmacyOwnerDashboard() {
   const { partners } = usePartnerEcosystem();
   const { indexItems } = useDawayaDrugDatabase();
 
-  const [activeTab, setActiveTab] = useState<PortalTab>('overview');
+  const [activeTab, setActiveTab] = useState<PortalTab>('register_pharmacy');
+  const [showAdvancedPortal, setShowAdvancedPortal] = useState(false);
   const [toastMsg, setToastMsg] = useState<string>('');
 
   // Identify the pharmacy owned or managed by the current user
@@ -390,6 +391,32 @@ export default function PharmacyOwnerDashboard() {
   return (
     <main className="wrap stack">
       <DawayaPharmacyOpsSuite pharmacyId={activePharmacyId || undefined} />
+
+      {/* Clean single-bar access for New Pharmacy Registration / Staff (keeps page uncluttered) */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center', paddingBlock: '6px' }}>
+        <button
+          type="button"
+          onClick={() => {
+            setActiveTab('register_pharmacy');
+            setShowAdvancedPortal((v) => (activeTab === 'register_pharmacy' ? !v : true));
+          }}
+          style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer' }}
+        >
+          {showAdvancedPortal && activeTab === 'register_pharmacy' ? 'إخفاء نموذج تسجيل صيدلية ▲' : '+ تسجيل صيدلية جديدة / رفع التراخيص'}
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setActiveTab('employees');
+            setShowAdvancedPortal((v) => (activeTab === 'employees' ? !v : true));
+          }}
+          style={{ background: '#F1F5F9', color: '#0D1F38', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '9px 14px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer' }}
+        >
+          {showAdvancedPortal && activeTab !== 'register_pharmacy' ? 'إخفاء إدارة الفريق ▲' : 'إدارة فريق الصيدلية'}
+        </button>
+      </div>
+
+      {showAdvancedPortal && (<>
       {/* Header Banner */}
       <section
         className="card"
@@ -1260,6 +1287,7 @@ export default function PharmacyOwnerDashboard() {
           </form>
         </section>
       )}
+      </>)}
     </main>
   );
 }

@@ -306,7 +306,7 @@ test('Section 21: Service Worker v46 caches drug box images (LRU), uses 24h TTL 
   const headersTxt = fs.readFileSync(path.join(ROOT, 'public/_headers'), 'utf8');
   const indexTxt = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
-  assert.ok(swTxt.includes('drug-imgs-v52') && swTxt.includes('trimCache'), 'sw.js must LRU-cache drug box images');
+  assert.ok(swTxt.includes('drug-imgs-v53') && swTxt.includes('trimCache'), 'sw.js must LRU-cache drug box images');
   assert.ok(swTxt.includes('DATA_TTL_MS') && swTxt.includes('NAV_TIMEOUT_MS'), 'sw.js must use 24h TTL for /data/*.json and fast navigation timeout');
   assert.ok(headersTxt.includes('/sw.js') && headersTxt.includes('no-cache, no-store, must-revalidate'), '_headers must prevent stale sw.js/app-version.json');
   assert.ok(indexTxt.includes('https://dwaprices.com'), 'index.html must preconnect to dwaprices.com');

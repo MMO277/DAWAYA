@@ -1384,10 +1384,19 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
         <div style={{ display: 'grid', gap: '14px' }}>
           <div style={{ background: '#FFFFFF', padding: '14px', borderRadius: '14px', border: '1px solid #A7F3D0', display: 'grid', gap: '10px' }}>
             <strong style={{ fontSize: '0.88rem', color: '#0D1F38' }}>إضافة مندوب توصيل جديد لصيدليتك</strong>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px' }}>
-              <input type="text" value={newCurName} onChange={(e) => setNewCurName(e.target.value)} placeholder="اسم المندوب" style={{ border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.8rem' }} />
-              <input type="tel" dir="ltr" value={newCurPhone} onChange={(e) => setNewCurPhone(e.target.value)} placeholder="010xxxxxxxx" style={{ border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.8rem' }} />
-              <input type="text" value={newCurArea} onChange={(e) => setNewCurArea(e.target.value)} placeholder="نطاق التغطية" style={{ border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.8rem' }} />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px' }}>
+              <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155' }}>
+                <span>اسم المندوب</span>
+                <input type="text" value={newCurName} onChange={(e) => setNewCurName(e.target.value)} placeholder="اكتب اسم المندوب" style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%' }} />
+              </label>
+              <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155' }}>
+                <span>رقم موبايل المندوب</span>
+                <input type="tel" dir="ltr" value={newCurPhone} onChange={(e) => setNewCurPhone(e.target.value)} placeholder="010xxxxxxxx" style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%' }} />
+              </label>
+              <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155' }}>
+                <span>منطقة التوصيل</span>
+                <input type="text" value={newCurArea} onChange={(e) => setNewCurArea(e.target.value)} placeholder="نطاق التغطية" style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%' }} />
+              </label>
             </div>
             <button
               type="button"
@@ -1417,10 +1426,25 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
               {myCouriers.map((c) => (
-                <div key={c.id} style={{ background: '#FFFFFF', padding: '12px', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.88rem' }}>{c.name}</div>
-                  <div style={{ fontSize: '0.8rem', color: '#0097A7', fontWeight: 700 }} dir="ltr">{c.phone}</div>
-                  <div style={{ fontSize: '0.76rem', color: '#64748B' }}>{c.area}</div>
+                <div key={c.id} style={{ background: '#FFFFFF', padding: '12px', borderRadius: '12px', border: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                  <div>
+                    <div style={{ fontWeight: 800, fontSize: '0.88rem' }}>{c.name}</div>
+                    <div style={{ fontSize: '0.8rem', color: '#0097A7', fontWeight: 700 }} dir="ltr">{c.phone}</div>
+                    <div style={{ fontSize: '0.76rem', color: '#64748B' }}>{c.area}</div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      updateState((prev) => ({
+                        ...prev,
+                        couriers: (prev.couriers || []).filter((x) => x.id !== c.id),
+                      }));
+                      notify(`تم حذف المندوب ${c.name}`);
+                    }}
+                    style={{ background: '#FEF2F2', color: '#B91C1C', border: '1px solid #FECACA', borderRadius: '8px', padding: '5px 10px', fontSize: '0.74rem', fontWeight: 800, cursor: 'pointer' }}
+                  >
+                    حذف 🗑
+                  </button>
                 </div>
               ))}
             </div>

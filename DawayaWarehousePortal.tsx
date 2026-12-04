@@ -282,13 +282,31 @@ export default function DawayaWarehousePortal() {
       {/* Register New Contracted Drug Warehouse */}
       {canManageWarehouses && <section className="card" style={{ padding: '16px', borderRadius: '16px', marginBottom: '16px', display: 'grid', gap: '10px' }}>
         <strong style={{ fontSize: '0.95rem', color: '#0D1F38' }}>➕ تسجيل مخزن أدوية متعاقد جديد</strong>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '8px' }}>
-          <input type="text" value={whName} onChange={(e) => setWhName(e.target.value)} placeholder="اسم مخزن الأدوية" style={{ border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem' }} />
-          <input type="text" value={whCity} onChange={(e) => setWhCity(e.target.value)} placeholder="المحافظة / المدينة" style={{ border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem' }} />
-          <input type="tel" dir="ltr" value={whPhone} onChange={(e) => setWhPhone(e.target.value)} placeholder="رقم تواصل المخزن" style={{ border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem' }} />
-          <input type="number" value={whDiscount} onChange={(e) => setWhDiscount(e.target.value)} placeholder="نسبة الخصم الافتراضية %" style={{ border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem' }} />
-          <input type="number" value={whHours} onChange={(e) => setWhHours(e.target.value)} placeholder="سرعة التوصيل (ساعات)" style={{ border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem' }} />
-          <input type="number" value={whMinOrder} onChange={(e) => setWhMinOrder(e.target.value)} placeholder="الحد الأدنى للطلبية (ج.م)" style={{ border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem' }} />
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '10px' }}>
+          <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155' }}>
+            <span>اسم مخزن الأدوية</span>
+            <input type="text" value={whName} onChange={(e) => setWhName(e.target.value)} placeholder="مثال: مخزن الشفاء" style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%' }} />
+          </label>
+          <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155' }}>
+            <span>المحافظة / المدينة</span>
+            <input type="text" value={whCity} onChange={(e) => setWhCity(e.target.value)} placeholder="مثال: الدقهلية" style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%' }} />
+          </label>
+          <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155' }}>
+            <span>رقم تواصل المخزن</span>
+            <input type="tel" dir="ltr" value={whPhone} onChange={(e) => setWhPhone(e.target.value)} placeholder="010xxxxxxxx" style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%' }} />
+          </label>
+          <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155' }}>
+            <span>نسبة الخصم الافتراضية (%)</span>
+            <input type="number" min={0} max={60} value={whDiscount} onChange={(e) => setWhDiscount(e.target.value)} style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%' }} />
+          </label>
+          <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155' }}>
+            <span>سرعة التوصيل (بالساعات)</span>
+            <input type="number" min={1} value={whHours} onChange={(e) => setWhHours(e.target.value)} style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%' }} />
+          </label>
+          <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155' }}>
+            <span>الحد الأدنى للطلبية (ج.م)</span>
+            <input type="number" min={0} value={whMinOrder} onChange={(e) => setWhMinOrder(e.target.value)} style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%' }} />
+          </label>
         </div>
         <button
           type="button"
@@ -308,8 +326,8 @@ export default function DawayaWarehousePortal() {
           {/* Warehouse selector pills */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             {warehouses.map((w) => (
+              <div key={w.id} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
               <button
-                key={w.id}
                 type="button"
                 onClick={() => setSelectedWhId(w.id)}
                 style={{
@@ -325,6 +343,23 @@ export default function DawayaWarehousePortal() {
               >
                 🏢 {w.name} ({w.city}) — خصم {w.defaultDiscountPct}% • توصيل {w.deliveryHours}س
               </button>
+              {canManageWarehouses && (
+                <button
+                  type="button"
+                  title="حذف المخزن"
+                  onClick={() => {
+                    updateState((prev) => ({
+                      ...prev,
+                      warehouses: (prev.warehouses || []).filter((x) => x.id !== w.id),
+                    }));
+                    notify(`تم حذف المخزن "${w.name}"`);
+                  }}
+                  style={{ background: '#FEF2F2', color: '#B91C1C', border: '1px solid #FECACA', borderRadius: '10px', padding: '6px 10px', fontSize: '0.74rem', fontWeight: 800, cursor: 'pointer' }}
+                >
+                  حذف 🗑
+                </button>
+              )}
+              </div>
             ))}
           </div>
 

@@ -278,7 +278,9 @@ export interface DawayaCommerceState {
   lostDemands: LostDemandEntry[];
 }
 
-const STORAGE_KEY = 'dawaya_unified_commerce_state_v4';
+const STORAGE_KEY = 'dawaya_unified_commerce_state_v5';
+const LEGACY_DEMO_COURIER_PHONES = new Set(['01099887766', '01122334455']);
+const LEGACY_DEMO_COURIER_NAMES = new Set(['كابتن محمد علي', 'كابتن إسلام طارق']);
 
 // Real-Time Firestore Collection Paths (cross-device live sync)
 const COL_CONFIG = 'commerceConfig';
@@ -606,7 +608,12 @@ export function startCommerceRealtimeSync(): void {
             if (d.unitRules) nextRules[id] = d.unitRules;
             if (d.inventories) nextInv[id] = d.inventories;
             if (Array.isArray(d.stockLedger)) nextLedger[id] = d.stockLedger;
-            if (Array.isArray(d.couriers)) couriersByPh.set(id, d.couriers);
+            if (Array.isArray(d.couriers)) {
+              const cleanedCouriers = d.couriers.filter(
+                (c) => c && !LEGACY_DEMO_COURIER_PHONES.has(String(c.phone || '').trim()) && !LEGACY_DEMO_COURIER_NAMES.has(String(c.name || '').trim())
+              );
+              couriersByPh.set(id, cleanedCouriers);
+            }
           });
 
           const mergedCouriers: PharmacyCourier[] = [];

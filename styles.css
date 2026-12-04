@@ -8139,3 +8139,6 @@ main, section, article, .wrap, .card, .subcard, .stack, .grid > * {
     white-space: normal;
   }
 }
+
+/* DAWAYA Clean Form Inputs */
+input[type='text'], input[type='number'], input[type='tel'], input[type='date'], input[type='email'] { border-radius: 10px !important; }
