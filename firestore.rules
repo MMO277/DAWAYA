@@ -831,7 +831,10 @@ service cloud.firestore {
 
     match /commercePharmacies/{pharmacyId} {
       allow read: if true;
-      allow write: if isAdmin() || userHasRoleIn(['pharmacy_owner', 'pharmacy_manager']);
+      // A pharmacy account may write only the pharmacy it is bound to. The binding
+      // lives on roles/{uid}.pharmacyId (or ownerUid on the pharmacy/partner record),
+      // never on the commerce document itself.
+      allow write: if isAdmin() || isPharmacyMember(pharmacyId);
     }
 
     function isWarehouseRole() {
@@ -861,6 +864,46 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // ── Order field ownership: a patient owns contact details and chat, never status ──
+    function isPatientOfOrder() {
+      return isSignedIn()
+          && (resource.data.patientUid == request.auth.uid || resource.data.uid == request.auth.uid);
+    }
+
+    function patientOrderUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['savedAddress', 'savedPhone', 'savedGps', 'chat', 'chatExpiresAt', 'chatClearedAt', 'patientNote', 'updatedAt'])
+          || (
+            // Cancel is allowed only before the pharmacy confirms the order.
+            resource.data.status == 'pending'
+            && request.resource.data.status == 'cancelled'
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['status', 'cancelledAt', 'cancelledBy', 'updatedAt'])
+          );
+    }
+
+    function pharmacyOrderUpdate() {
+      return canAccessPharmacyTenant(resource.data)
+          && (
+            request.resource.data.status == resource.data.status
+            || (
+              resource.data.status in ['pending', 'seen']
+              && request.resource.data.status in ['seen', 'ready', 'partial_ready', 'rejected']
+            )
+          );
+    }
+
+    function courierOrderUpdate() {
+      return userHasRoleIn(['courier'])
+          && (
+            request.resource.data.status == resource.data.status
+            || (
+              resource.data.status in ['ready', 'partial_ready', 'picked_up']
+              && request.resource.data.status in ['picked_up', 'delivered', 'returned', 'partial_return']
+            )
+          );
+    }
+
     match /commerceOrders/{orderId} {
       allow read: if isSignedIn() && (
         isAdmin() ||
@@ -874,13 +917,10 @@ service cloud.firestore {
         request.resource.data.uid == request.auth.uid ||
         isAdmin()
       );
-      allow update: if isSignedIn() && (
-        isAdmin() ||
-        resource.data.patientUid == request.auth.uid ||
-        resource.data.uid == request.auth.uid ||
-        canAccessPharmacyTenant(resource.data) ||
-        (userHasRoleIn(['courier']) && resource.data.courierId == request.auth.uid)
-      );
+      allow update: if isAdmin()
+        || (isPatientOfOrder() && patientOrderUpdate())
+        || pharmacyOrderUpdate()
+        || courierOrderUpdate();
       allow delete: if isAdmin();
     }
 
