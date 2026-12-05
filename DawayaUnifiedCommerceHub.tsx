@@ -71,6 +71,7 @@ export default function DawayaUnifiedCommerceHub() {
   const [rxBudgetSearch, setRxBudgetSearch] = useState('');
   const [rxBudgetLines, setRxBudgetLines] = useState<Array<{ item: DawayaCompactIndexItem; qty: number }>>([]);
   const [rxBudgetPhoto, setRxBudgetPhoto] = useState<string>('');
+  const { indexItems: budgetDbMeds } = useDawayaDrugDatabase();
   const rxBudgetMatches = useMemo(() => {
     if (!rxBudgetSearch.trim() || !Array.isArray(budgetDbMeds)) return [];
     return getDawayaSearchSuggestions(budgetDbMeds, rxBudgetSearch.trim(), 8).items || [];
@@ -79,7 +80,6 @@ export default function DawayaUnifiedCommerceHub() {
     () => solvePrescriptionBudget(rxBudgetLines, Math.max(0, Number(rxBudgetEgp) || 0)),
     [rxBudgetLines, rxBudgetEgp]
   );
-  const { indexItems: budgetDbMeds } = useDawayaDrugDatabase();
   const [promoInput, setPromoInput] = useState('');
   const [appliedCode, setAppliedCode] = useState('');
   const [orderChatDrafts, setOrderChatDrafts] = useState<Record<string, string>>({});
