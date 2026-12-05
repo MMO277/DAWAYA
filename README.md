@@ -1,3 +1,5 @@
+> ملاحظة: هذا المستودع هو منصة **DAWAYA** (React + TypeScript + Vite + Firebase + Capacitor). الوصف التالي قديم ويخص حزمة «Antibiotic Awareness» السابقة. آخر تحديث: صفحة `/account` (انظر `changes_log.md`، التحديث 57).
+
 # حزمة التحديث الشاملة للوحة قياس الأثر والتعلم
 # Antibiotic Awareness - Complete Ready-to-Upload Package
 
@@ -10,3 +12,4 @@
 5. `assessmentWorkflow.ts`: محرك منع التكرار والربط الزوجي الآمن.
 6. `PrePostAssessmentModal.tsx`: النافذة التفاعلية للتقييم على الهاتف والحاسوب.
 7. `firestore.rules`: القواعد الأمنية المحدثة.
+

@@ -25,7 +25,7 @@ const ROLE_LABELS_AR: Record<string, string> = {
 };
 
 export default function AccountPage() {
-  const { user, role, logout, openAuthModal } = useAuth();
+  const { user, role, openLogoutModal, openAuthModal } = useAuth();
   const { lang, setLang } = useLang();
   const { dark, toggle } = useTheme();
   const { state, updateState } = useDawayaCommerce();
@@ -264,6 +264,11 @@ export default function AccountPage() {
               style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%' }}
             />
           </label>
+          <p style={{ margin: 0, fontSize: '0.74rem', color: '#64748B', lineHeight: 1.6 }}>
+            🔒 {isAr
+              ? 'رقم الموبايل والعنوان بيتحفظوا على جهازك، وبيتبعتوا للصيدلية بس لما تعمل طلب. تقدر تمسحهم في أي وقت بتفضية الخانة وحفظ التعديلات.'
+              : 'Your phone number and address are stored on this device and are only sent to the pharmacy when you place an order. You can clear them any time by emptying the field and saving.'}
+          </p>
           <button
             type="button"
             disabled={savingProfile}
@@ -424,7 +429,7 @@ export default function AccountPage() {
         {user && (
           <button
             type="button"
-            onClick={() => void logout()}
+            onClick={() => openLogoutModal()}
             style={{
               background: '#FEF2F2',
               color: '#B91C1C',
@@ -444,3 +449,4 @@ export default function AccountPage() {
     </main>
   );
 }
+

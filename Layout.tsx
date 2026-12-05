@@ -1663,6 +1663,14 @@ export default function Layout({ children }: { children: ReactNode }) {
             )}
 
             {/* Language, Theme & Sign-Out moved cleanly into My Account (/account) */}
+            <Link
+              to="/account"
+              className="capsule-icon-btn"
+              aria-label={tr(lang, 'حسابي والإعدادات', 'My Account & Settings', 'Mon compte et paramètres', 'Mi cuenta y ajustes')}
+              title={tr(lang, 'حسابي والإعدادات (اللغة، الوضع الليلي، الخروج)', 'My Account & Settings (language, theme, logout)', 'Mon compte et paramètres', 'Mi cuenta y ajustes')}
+            >
+              <span aria-hidden="true">⚙️</span>
+            </Link>
             <button
               type="button"
               ref={hamburgerBtnRef}
@@ -1995,6 +2003,18 @@ export default function Layout({ children }: { children: ReactNode }) {
                   <span className="item-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
                 </NavLink>
               )}
+
+              <NavLink
+                to="/account"
+                onClick={() => closeDrawer(false)}
+                className={({ isActive }) => `drawer-item ${isActive ? 'active' : ''}`}
+              >
+                <span className="item-icon" aria-hidden="true">⚙️</span>
+                <span className="item-title">
+                  {tr(lang, 'حسابي والإعدادات (اللغة والوضع الليلي)', 'My Account & Settings (language, theme)', 'Mon compte et paramètres', 'Mi cuenta y ajustes')}
+                </span>
+                <span className="item-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
+              </NavLink>
 
               {!user && (
                 <>
@@ -2376,3 +2396,4 @@ export default function Layout({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
