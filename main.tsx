@@ -30,10 +30,19 @@ const isCapacitorNative =
 const isGitHubPages =
   typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io');
 
+// Any deployed host gets hash routing: a static host 404s a nested path before the
+// app can load, and the 404 page bounces to /#/path. With BrowserRouter the app then
+// rewrote the hash back into a real path and the next reload 404'd again (ERR_FAILED).
+// Hash routing keeps deep links and refreshes working on Pages, GitHub Pages and Capacitor.
+const isDeployedHost =
+  typeof window !== 'undefined' &&
+  !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+
 const useHashRouting =
   typeof window !== 'undefined' &&
   (isCapacitorNative ||
     isGitHubPages ||
+    isDeployedHost ||
     window.location.protocol === 'file:' ||
     window.location.protocol === 'capacitor:' ||
     window.location.protocol === 'ionic:');
