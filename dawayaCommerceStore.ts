@@ -411,6 +411,41 @@ export async function submitCommerceOrder(order: DawayaCommerceOrder): Promise<v
   );
 }
 
+/**
+ * Order-independent signature of a document's content (volatile write stamps ignored).
+ * Used to tell a document this browser actually changed from one it merely still
+ * holds in memory, so a server-side delete can never be re-created by a stale client.
+ */
+function docSignature(v: unknown): string {
+  const seen = new WeakSet<object>();
+  const walk = (val: unknown): unknown => {
+    if (val === null || typeof val !== 'object') return val;
+    if (seen.has(val as object)) return undefined;
+    seen.add(val as object);
+    if (Array.isArray(val)) return val.map(walk);
+    const src = val as Record<string, unknown>;
+    const out: Record<string, unknown> = {};
+    Object.keys(src)
+      .sort()
+      .forEach((k) => {
+        if (k === 'updatedAt') return;
+        const w = walk(src[k]);
+        if (w !== undefined) out[k] = w;
+      });
+    return out;
+  };
+  try {
+    return JSON.stringify(walk(v));
+  } catch {
+    return '';
+  }
+}
+
+// Pharmacy ids this browser wrote in the current session, with the write time, so a
+// removal event that races our own write is not applied on top of it.
+const lastLocalPharmacyWrite = new Map<string, number>();
+const LOCAL_WRITE_GRACE_MS = 120000;
+
 function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceState) {
   if (!configured || !db) return;
   const now = Date.now();
@@ -446,12 +481,24 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
       const prevPh = prev.pharmacies.find((x) => x.id === ph.id);
       const prevCouriers = prev.couriers.filter((c) => c.pharmacyId === ph.id);
       const nextCouriers = next.couriers.filter((c) => c.pharmacyId === ph.id);
-      const dirty =
-        prevPh !== ph ||
-        prev.unitRules[ph.id] !== next.unitRules[ph.id] ||
-        prev.inventories[ph.id] !== next.inventories[ph.id] ||
-        prev.stockLedger[ph.id] !== next.stockLedger[ph.id] ||
-        JSON.stringify(prevCouriers) !== JSON.stringify(nextCouriers);
+      const nextPayload = {
+        ...ph,
+        unitRules: next.unitRules[ph.id] || {},
+        inventories: next.inventories[ph.id] || {},
+        stockLedger: (next.stockLedger[ph.id] || []).slice(0, 60),
+        couriers: nextCouriers,
+      };
+      const prevPayload = prevPh
+        ? {
+            ...prevPh,
+            unitRules: prev.unitRules[ph.id] || {},
+            inventories: prev.inventories[ph.id] || {},
+            stockLedger: (prev.stockLedger[ph.id] || []).slice(0, 60),
+            couriers: prevCouriers,
+          }
+        : null;
+      // Only a document whose content this browser actually changed is pushed.
+      const dirty = !prevPayload || docSignature(prevPayload) !== docSignature(nextPayload);
 
       const stripUndef = <T,>(v: T): T => {
         if (Array.isArray(v)) return v.map((item) => stripUndef(item)) as unknown as T;
@@ -466,16 +513,10 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
       };
 
       if (dirty) {
+        lastLocalPharmacyWrite.set(ph.id, now);
         void setDoc(
           doc(db, COL_PHARMACIES, ph.id),
-          stripUndef({
-            ...ph,
-            unitRules: next.unitRules[ph.id] || {},
-            inventories: next.inventories[ph.id] || {},
-            stockLedger: (next.stockLedger[ph.id] || []).slice(0, 60),
-            couriers: nextCouriers,
-            updatedAt: now,
-          }),
+          stripUndef({ ...nextPayload, updatedAt: now }),
           { merge: true }
         ).catch(() => {});
       }
@@ -486,7 +527,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
   if (prev.orders !== next.orders) {
     next.orders.forEach((ord) => {
       const prevOrd = prev.orders.find((x) => x.id === ord.id);
-      if (prevOrd !== ord) {
+      if (!prevOrd || docSignature(cleanDoc(prevOrd)) !== docSignature(cleanDoc(ord))) {
         void setDoc(
           doc(db, COL_ORDERS, ord.id),
           cleanDoc({ ...ord, updatedAt: now }),
@@ -502,7 +543,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
   if (prev.rxThreads !== next.rxThreads) {
     next.rxThreads.forEach((rx) => {
       const prevRx = prev.rxThreads.find((x) => x.id === rx.id);
-      if (prevRx !== rx) {
+      if (!prevRx || docSignature(cleanDoc(prevRx)) !== docSignature(cleanDoc(rx))) {
         void setDoc(doc(db, COL_RX, rx.id), cleanDoc({ ...rx, updatedAt: now }), { merge: true }).catch(() => {});
       }
     });
@@ -512,7 +553,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
   if (prev.promoCodes !== next.promoCodes) {
     next.promoCodes.forEach((pr) => {
       const prevPr = prev.promoCodes.find((x) => x.code === pr.code);
-      if (prevPr !== pr) {
+      if (!prevPr || docSignature(cleanDoc(prevPr)) !== docSignature(cleanDoc(pr))) {
         void setDoc(doc(db, COL_PROMOS, pr.code), cleanDoc({ ...pr, updatedAt: now }), { merge: true }).catch(() => {});
       }
     });
@@ -522,7 +563,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
   if (prev.warehouses !== next.warehouses) {
     (next.warehouses || []).forEach((wh) => {
       const prevWh = (prev.warehouses || []).find((x) => x.id === wh.id);
-      if (prevWh !== wh) {
+      if (!prevWh || docSignature(cleanDoc(prevWh)) !== docSignature(cleanDoc(wh))) {
         void setDoc(doc(db, COL_WAREHOUSES, wh.id), cleanDoc({ ...wh, updatedAt: now }), { merge: true }).catch(() => {});
       }
     });
@@ -532,7 +573,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
   if (prev.warehouseOrders !== next.warehouseOrders) {
     (next.warehouseOrders || []).forEach((po) => {
       const prevPo = (prev.warehouseOrders || []).find((x) => x.id === po.id);
-      if (prevPo !== po) {
+      if (!prevPo || docSignature(cleanDoc(prevPo)) !== docSignature(cleanDoc(po))) {
         void setDoc(doc(db, COL_WAREHOUSE_ORDERS, po.id), cleanDoc({ ...po, updatedAt: now }), { merge: true }).catch(() => {});
       }
     });
@@ -542,7 +583,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
   if (prev.customerInbox !== next.customerInbox) {
     next.customerInbox.forEach((msg) => {
       const prevMsg = prev.customerInbox.find((x) => x.id === msg.id);
-      if (prevMsg !== msg) {
+      if (!prevMsg || docSignature(cleanDoc(prevMsg)) !== docSignature(cleanDoc(msg))) {
         void setDoc(
           doc(db, COL_INBOX, msg.id),
           cleanDoc({ ...msg, createdAt: msg.createdAt || now }),
@@ -600,7 +641,16 @@ export function startCommerceRealtimeSync(): void {
     const u2 = onSnapshot(
       collection(db, COL_PHARMACIES),
       (snap) => {
-        if (snap.empty) return;
+        // A pharmacy deleted server-side must disappear here too, unless this browser
+        // wrote it moments ago and its own write may still be in flight.
+        const removedIds = snap.metadata.fromCache
+          ? []
+          : snap
+              .docChanges()
+              .filter((c) => c.type === 'removed')
+              .map((c) => c.doc.id)
+              .filter((id) => Date.now() - (lastLocalPharmacyWrite.get(id) || 0) > LOCAL_WRITE_GRACE_MS);
+        if (snap.empty && removedIds.length === 0) return;
         applyRemotePatch((prev) => {
           const phMap = new Map(prev.pharmacies.map((p) => [p.id, p]));
           const nextRules = { ...prev.unitRules };
@@ -638,6 +688,15 @@ export function startCommerceRealtimeSync(): void {
               );
               couriersByPh.set(id, cleanedCouriers);
             }
+          });
+
+          removedIds.forEach((id) => {
+            phMap.delete(id);
+            delete nextRules[id];
+            delete nextInv[id];
+            delete nextLedger[id];
+            couriersByPh.delete(id);
+            lastLocalPharmacyWrite.delete(id);
           });
 
           const mergedCouriers: PharmacyCourier[] = [];
