@@ -1,5 +1,4 @@
 import { matchDriverDrugScreen, matchInjectionSafety } from './egyptianClinicalInnovations';
-import { ensureDawayaDatabaseLoaded } from './dawayaDrugDatabaseService';
 
 /**
  * Comprehensive Medical Input Sanitizer & Prompt Injection Shield:
@@ -2226,10 +2225,6 @@ export function generateContextualSiteReply(params: {
  * Smart open-domain fallback when all external cloud AI endpoints are unreachable (e.g. offline),
  * ensuring the assistant NEVER falls back to the old "المضادات الحيوية صممت حصرياً..." message!
  */
-if (typeof window !== 'undefined') {
-  window.setTimeout(() => { ensureDawayaDatabaseLoaded().catch(() => {}); }, 2000);
-}
-
 export function buildOpenEgyptianOfflineFallback(userText: string, lang: Lang): string {
   const clean = userText.trim();
 

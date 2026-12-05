@@ -245,7 +245,6 @@ function SmartOfflineStatusBanner({ lang }: { lang: string }) {
 }
 
 
-import { evaluateMedicationSafety } from './medicationSafetyEngine';
 import { useSyncedHealthProfile } from './allergyData';
 import { useSyncedSchedules } from './trackerData';
 
@@ -370,21 +369,37 @@ function SmartCrossClinicSafetyBanner() {
   const { profile } = useSyncedHealthProfile();
   const { schedules } = useSyncedSchedules();
 
-  const safetyResult = useMemo(() => {
-    try {
-      const rawMeds = [
-        ...(profile?.medications || []).map((m: any) => ({ id: m.id, rawName: m.drugName })),
-        ...(schedules || []).map((s: any) => ({ id: s.antibioticId || undefined, rawName: s.medicineName })),
-      ];
-      if (rawMeds.length < 2) return null;
-      return evaluateMedicationSafety({
-        medications: rawMeds,
-        healthProfile: profile,
-      });
-    } catch (err) {
-      console.warn('Cross-clinic safety check silent fallback:', err);
-      return null;
+  // The safety engine pulls the whole drug catalog behind it, so it is imported only
+  // when this banner can actually appear (two or more medicines), never on first paint.
+  const [safetyResult, setSafetyResult] = useState<any>(null);
+  useEffect(() => {
+    let alive = true;
+    const rawMeds = [
+      ...(profile?.medications || []).map((m: any) => ({ id: m.id, rawName: m.drugName })),
+      ...(schedules || []).map((s: any) => ({ id: s.antibioticId || undefined, rawName: s.medicineName })),
+    ];
+    if (rawMeds.length < 2) {
+      setSafetyResult(null);
+      return () => {
+        alive = false;
+      };
     }
+    void import('./medicationSafetyEngine')
+      .then((m) => {
+        if (!alive) return;
+        try {
+          setSafetyResult(m.evaluateMedicationSafety({ medications: rawMeds, healthProfile: profile }));
+        } catch (err) {
+          console.warn('Cross-clinic safety check silent fallback:', err);
+          setSafetyResult(null);
+        }
+      })
+      .catch(() => {
+        if (alive) setSafetyResult(null);
+      });
+    return () => {
+      alive = false;
+    };
   }, [profile, schedules]);
 
   if (!safetyResult || !Array.isArray(safetyResult.findings) || safetyResult.findings.length === 0) {

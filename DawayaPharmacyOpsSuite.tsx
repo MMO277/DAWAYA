@@ -20,6 +20,7 @@ import {
   getVisibleOrderChat,
   unitsToBaseTablets,
   useDawayaCommerce,
+  splitOrdersByArchive,
 } from './dawayaCommerceStore';
 
 export interface DawayaPharmacyOpsSuiteProps {
@@ -143,6 +144,8 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
   const phIdSafe = ph?.id || '';
   const myOrders = phIdSafe ? (state.orders || []).filter((o) => o && o.pharmacyId === phIdSafe) : [];
+  // Working list vs archive: finished orders never sit in the live queue.
+  const { active: activeOrders, archived: archivedOrders } = splitOrdersByArchive(myOrders);
   const myRxThreads = phIdSafe ? (state.rxThreads || []).filter((r) => r && r.pharmacyId === phIdSafe) : [];
   const pendingOrdersCount = myOrders.filter((o) => o.status === 'pending').length;
   const pendingRxCount = myRxThreads.filter((r) => r.status === 'waiting_pharmacist').length;
@@ -809,7 +812,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
           {(
             [
-              { id: 'orders', label: `الطلبات (${myOrders.length})`, icon: 'filetext' },
+              { id: 'orders', label: `الطلبات (${activeOrders.length})`, icon: 'filetext' },
               { id: 'core', label: `مركز القرارات الذكي (${coreReport.decisions.length})`, icon: 'sparkles' },
               { id: 'rx_chat', label: `الروشتات والرسائل (${myRxThreads.length})`, icon: 'chat' },
               { id: 'couriers', label: `المناديب (${myCouriers.length})`, icon: 'truck' },
@@ -1051,12 +1054,12 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
       {tab === 'orders' && (
         <div style={{ display: 'grid', gap: '12px' }}>
-          {myOrders.length === 0 ? (
+          {activeOrders.length === 0 ? (
             <div style={{ padding: '24px', textAlign: 'center', color: '#64748B', fontWeight: 700, background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E2E8F0' }}>
-              لا توجد طلبات أونلاين واردة لصيدليتك حاليًا.
+              لا توجد طلبات أونلاين واردة لصيدليتك حاليًا.{archivedOrders.length > 0 ? ' الطلبات المنتهية محفوظة في الأرشيف بالأسفل.' : ''}
             </div>
           ) : (
-            myOrders.map((o) => {
+            activeOrders.map((o) => {
               const visibleChat = getVisibleOrderChat(o);
               const patientMsgCount = visibleChat.filter((m) => m.sender === 'patient').length;
               const isChatOpen = openChatOrderId === o.id;
@@ -1376,6 +1379,32 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                 </div>
               );
             })
+          )}
+
+          {archivedOrders.length > 0 && (
+            <details style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '14px', padding: '10px 12px' }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 900, fontSize: '0.86rem', color: '#334155' }}>🗄️ الأرشيف ({archivedOrders.length})</summary>
+              <div style={{ display: 'grid', gap: '8px', marginTop: '10px' }}>
+                  {archivedOrders.map((o) => {
+                    const archiveLabel: Record<string, string> = {
+                      delivered: 'تم التوصيل',
+                      rejected: 'تم الاعتذار',
+                      returned: 'مرتجع',
+                      partial_return: 'مرتجع جزئي',
+                      partial_ready: 'مكتمل بنواقص',
+                    };
+                    return (
+                      <div key={o.id} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '9px 12px', fontSize: '0.78rem', color: '#475569' }}>
+                        <span style={{ fontWeight: 800, color: '#0D1F38' }}>{o.patientName}</span>
+                        <span>({o.id})</span>
+                        <span>{o.collectedCash} ج.م</span>
+                        <span>{archiveLabel[o.status] || o.status}</span>
+                        <span>{o.archivedAt ? new Date(o.archivedAt).toLocaleDateString('ar-EG') : o.time}</span>
+                      </div>
+                    );
+                  })}
+              </div>
+            </details>
           )}
         </div>
       )}

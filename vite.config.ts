@@ -113,8 +113,6 @@ export default defineConfig({
             if (id.includes('react-router')) return 'vendor-router';
             if (id.includes('react')) return 'vendor-react';
           }
-          if (id.includes('egyptianDrugDatabase') || id.includes('seedData')) return 'data-drug-catalog';
-          if (id.includes('aiConversationContext') || id.includes('medicationSafetyEngine')) return 'data-clinical-ai';
           if (id.includes('medicalMysteryData') || id.includes('nurseAcademyData') || id.includes('openWorldHospitalData')) return 'data-games';
 
 

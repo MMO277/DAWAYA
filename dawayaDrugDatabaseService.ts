@@ -680,7 +680,6 @@ export async function ensureDawayaDatabaseLoaded(): Promise<DawayaCompactIndexIt
     return globalIndexLoadingPromise;
   }
 
-  void loadDawayaImageMap();
   globalIndexLoadingPromise = (async () => {
     const applyLoadedData = (rawItems: DawayaCompactIndexItem[]) => {
       const overrides = loadAdminCustomOverrides();
@@ -2595,9 +2594,9 @@ export function clearRecentlyViewedMedicines(): void {
 
 if (typeof window !== 'undefined') {
   rebuildFastMaps(globalIndexItems);
-  window.setTimeout(() => {
-    ensureDawayaDatabaseLoaded().catch(() => {});
-  }, 60);
+  // The 26k-medicine index (8.4 MB) is loaded on demand: search focus, a medicine
+  // page, or the assistant. Warming it 60 ms after first paint made every visit
+  // download it, which is what made the app feel slow to open on a phone.
 }
 
 

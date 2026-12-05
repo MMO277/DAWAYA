@@ -20,6 +20,10 @@ export type OrderStatus =
   | 'delivered'
   | 'partial_return'
   | 'returned';
+
+/** Statuses that still belong to a pharmacy's working list. */
+export const ACTIVE_ORDER_STATUSES: OrderStatus[] = ['pending', 'ready', 'partial_ready', 'picked_up'];
+
 export type StockMovementType = 'receive' | 'online' | 'offline' | 'return';
 
 export interface DawayaFeatureFlags {
@@ -189,6 +193,8 @@ export interface DawayaCommerceOrder {
   time: string;
   createdAt?: number;
   updatedAt?: number;
+  /** Set when the order reaches a terminal status and leaves the working list. */
+  archivedAt?: number;
   chat: OrderChatMessage[];
 }
 
@@ -292,6 +298,45 @@ const COL_PROMOS = 'commercePromos';
 const COL_INBOX = 'commerceInbox';
 const COL_WAREHOUSES = 'commerceWarehouses';
 const COL_WAREHOUSE_ORDERS = 'commerceWarehouseOrders';
+
+/**
+ * An order leaves the working list as soon as it reaches a terminal status
+ * (delivered, rejected, returned) and moves to the archive.
+ */
+export function isOrderArchived(order: DawayaCommerceOrder): boolean {
+  if (!order) return false;
+  return Boolean(order.archivedAt) || !ACTIVE_ORDER_STATUSES.includes(order.status);
+}
+
+export function splitOrdersByArchive(orders: DawayaCommerceOrder[]): {
+  active: DawayaCommerceOrder[];
+  archived: DawayaCommerceOrder[];
+} {
+  const active: DawayaCommerceOrder[] = [];
+  const archived: DawayaCommerceOrder[] = [];
+  (orders || []).forEach((o) => {
+    if (!o) return;
+    if (isOrderArchived(o)) archived.push(o);
+    else active.push(o);
+  });
+  return { active, archived };
+}
+
+/** Stamps archivedAt the first time an order reaches a terminal status. */
+function stampArchivedOrders(next: DawayaCommerceState): DawayaCommerceState {
+  const orders = next.orders || [];
+  const now = Date.now();
+  let changed = false;
+  const stamped = orders.map((o) => {
+    if (!o) return o;
+    if (!ACTIVE_ORDER_STATUSES.includes(o.status) && !o.archivedAt) {
+      changed = true;
+      return { ...o, archivedAt: now };
+    }
+    return o;
+  });
+  return changed ? { ...next, orders: stamped } : next;
+}
 
 export function createInitialCommerceState(): DawayaCommerceState {
   return {
@@ -599,7 +644,7 @@ export function updateCommerceState(
   _syncFlagsToCloud = true
 ): DawayaCommerceState {
   const prev = getCommerceState();
-  const next = updater(prev);
+  const next = stampArchivedOrders(updater(prev));
   memoryState = next;
   persistLocalCache(next);
   syncDiffToFirestore(prev, next);

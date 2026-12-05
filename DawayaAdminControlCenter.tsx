@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import SmartChoiceSelect from './SmartChoiceSelect';
 import { UnslopIcon } from './UnslopIcons';
-import { DawayaFeatureFlags, useDawayaCommerce } from './dawayaCommerceStore';
+import { DawayaFeatureFlags, splitOrdersByArchive, useDawayaCommerce } from './dawayaCommerceStore';
 
 const MASTER_SWITCHES: Array<{ key: keyof DawayaFeatureFlags; title: string; desc: string }> = [
   { key: 'shoppingAndCartEnabled', title: 'العربة والشراء أونلاين بالموقع', desc: 'إغلاقه يخفي العربة وكل أزرار الشراء ويحول الموقع لدليل أدوية فقط لحين الإطلاق.' },
@@ -284,8 +284,8 @@ export default function DawayaAdminControlCenter() {
           </div>
           <div style={{ background: '#0F172A', border: '1px solid #1E293B', borderRadius: '16px', padding: '16px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', alignContent: 'center', textAlign: 'center' }}>
             <div style={{ background: '#1E293B', padding: '14px', borderRadius: '12px' }}>
-              <div style={{ fontSize: '0.74rem', color: '#94A3B8' }}>إجمالي الطلبات</div>
-              <strong style={{ fontSize: '1.3rem', color: '#6EE7B7' }}>{state.orders.length}</strong>
+              <div style={{ fontSize: '0.74rem', color: '#94A3B8' }}>الطلبات (نشط / مؤرشف)</div>
+              <strong style={{ fontSize: '1.3rem', color: '#6EE7B7' }}>{splitOrdersByArchive(state.orders || []).active.length} / {splitOrdersByArchive(state.orders || []).archived.length}</strong>
             </div>
             <div style={{ background: '#1E293B', padding: '14px', borderRadius: '12px' }}>
               <div style={{ fontSize: '0.74rem', color: '#94A3B8' }}>إجمالي المبيعات</div>

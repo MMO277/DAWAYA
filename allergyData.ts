@@ -5,7 +5,20 @@ import { useAuth } from './authContext';
 import { Bi } from './types';
 import { ACTIVE_INGREDIENTS, EGYPTIAN_COMMERCIAL_PRODUCTS } from './egyptianDrugDatabase';
 import { norm } from './search';
-import { syncProfileToPassportShare } from './passportService';
+// Passport sharing drags the QR library with it, so it is loaded on demand and never
+// sits on the first-paint path.
+async function syncProfileToPassportShareLazy(
+  uid: string,
+  profileData: any,
+  options?: { authDisplayName?: string; authEmail?: string }
+): Promise<void> {
+  try {
+    const m = await import('./passportService');
+    await m.syncProfileToPassportShare(uid, profileData, options);
+  } catch {
+    /* passport sharing is best effort */
+  }
+}
 
 export type AllergySeverity = 'mild' | 'moderate' | 'severe' | 'life_threatening';
 export type EvidenceStatus = 'patient_reported' | 'suspected' | 'clinically_verified';
@@ -791,7 +804,7 @@ export function saveProfile(profile: UserHealthProfile, uid?: string | null): vo
     ).catch((err) => {
       console.error('Failed to sync health profile to Cloud Firestore:', err);
     });
-    void syncProfileToPassportShare(effectiveUid, clean);
+    void syncProfileToPassportShareLazy(effectiveUid, clean);
   }
 }
 
@@ -913,7 +926,7 @@ export function useSyncedHealthProfile() {
             { merge: true }
           );
         }
-        void syncProfileToPassportShare(uid, resolved, {
+        void syncProfileToPassportShareLazy(uid, resolved, {
           authDisplayName: user?.displayName || '',
           authEmail: user?.email || '',
         });
@@ -1004,7 +1017,7 @@ export function useSyncedHealthProfile() {
         ).catch((err) => {
           console.error('Failed to save health profile to Firestore:', err);
         });
-        void syncProfileToPassportShare(uid, next, {
+        void syncProfileToPassportShareLazy(uid, next, {
           authDisplayName: user?.displayName || '',
           authEmail: user?.email || '',
         });

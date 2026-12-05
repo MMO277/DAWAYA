@@ -6,6 +6,7 @@ import {
   DawayaCommerceOrder,
   unitsToBaseTablets,
   useDawayaCommerce,
+  isOrderArchived,
 } from './dawayaCommerceStore';
 
 export default function DawayaCourierPortal() {
@@ -32,7 +33,9 @@ export default function DawayaCourierPortal() {
     );
   }
 
-  const rawDeliveries = (state.orders || []).filter((o) => o.status !== 'pending' && o.status !== 'rejected');
+  // Active deliveries only: finished ones move to the archive list below.
+  const rawDeliveries = (state.orders || []).filter((o) => !isOrderArchived(o));
+  const archivedDeliveries = (state.orders || []).filter((o) => isOrderArchived(o));
   const [useOptimalRoute, setUseOptimalRoute] = useState(true);
   const routePlan = useMemo(() => solveCourierOptimalRoute(rawDeliveries), [rawDeliveries]);
   const deliveries = useMemo(() => {
@@ -265,6 +268,23 @@ export default function DawayaCourierPortal() {
             </div>
           ))}
         </div>
+      )}
+
+      {archivedDeliveries.length > 0 && (
+        <details className="card" style={{ marginTop: '14px', padding: '12px 16px', borderRadius: '16px' }}>
+          <summary style={{ cursor: 'pointer', fontWeight: 900, fontSize: '0.86rem', color: '#334155' }}>🗄️ أرشيف التوصيلات ({archivedDeliveries.length})</summary>
+          <div style={{ display: 'grid', gap: '8px', marginTop: '10px' }}>
+            {archivedDeliveries.map((o) => (
+              <div key={o.id} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '9px 12px', fontSize: '0.78rem', color: '#475569' }}>
+                <span style={{ fontWeight: 800, color: '#0D1F38' }}>{o.patientName}</span>
+                <span>({o.id})</span>
+                <span>{o.collectedCash} ج.م</span>
+                <span>{o.status === 'delivered' ? 'تم التوصيل' : o.status}</span>
+                <span>{o.archivedAt ? new Date(o.archivedAt).toLocaleDateString('ar-EG') : o.time}</span>
+              </div>
+            ))}
+          </div>
+        </details>
       )}
 
       {returnOrder && (

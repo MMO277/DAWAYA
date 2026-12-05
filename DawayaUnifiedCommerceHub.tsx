@@ -21,6 +21,7 @@ import {
   getRemainingChatHours,
   getVisibleOrderChat,
   useDawayaCommerce,
+  splitOrdersByArchive,
 } from './dawayaCommerceStore';
 
 const STATUS_BADGE: Record<string, { label: string; bg: string; color: string }> = {
@@ -88,6 +89,7 @@ export default function DawayaUnifiedCommerceHub() {
   const [promoInput, setPromoInput] = useState('');
   const [appliedCode, setAppliedCode] = useState('');
   const [orderChatDrafts, setOrderChatDrafts] = useState<Record<string, string>>({});
+  const { active: activeOrders, archived: archivedOrders } = splitOrdersByArchive(state.orders || []);
   const [rxChatDraft, setRxChatDraft] = useState('');
   const [rxUploadPreview, setRxUploadPreview] = useState<string>('');
   const [rxTargetPharmacyId, setRxTargetPharmacyId] = useState<string>('');
@@ -476,7 +478,7 @@ export default function DawayaUnifiedCommerceHub() {
               [
                 { id: 'cart', label: `العربة (${state.cart.length})`, icon: 'cart' },
                 { id: 'budget', label: 'محسّن ميزانية الروشتة 💡', icon: 'sparkles' },
-                { id: 'orders', label: `طلباتي (${state.orders.length})`, icon: 'filetext' },
+                { id: 'orders', label: `طلباتي (${activeOrders.length})`, icon: 'filetext' },
                 ...(flags.rxChatEnabled ? [{ id: 'rx', label: 'الروشتات', icon: 'camera' }] : []),
                 ...(flags.promoCodesEnabled ? [{ id: 'inbox', label: `رسائلي (${state.customerInbox.length})`, icon: 'bell' }] : []),
               ] as Array<{ id: 'cart' | 'budget' | 'orders' | 'rx' | 'inbox'; label: string; icon: string }>
@@ -1085,12 +1087,12 @@ export default function DawayaUnifiedCommerceHub() {
       {/* TAB 2: REAL ORDERS ONLY */}
       {activeTab === 'orders' && (
         <div style={{ display: 'grid', gap: '14px' }}>
-          {(state.orders || []).length === 0 ? (
+          {activeOrders.length === 0 ? (
             <div className="card" style={{ padding: '28px', textAlign: 'center', color: '#64748B', fontWeight: 700, borderRadius: '18px' }}>
-              لا توجد طلبات مسجلة حتى الآن.
+              لا توجد طلبات جارية حاليًا.{archivedOrders.length > 0 ? ' طلباتك المنتهية في الأرشيف بالأسفل.' : ''}
             </div>
           ) : (
-            (state.orders || []).map((ord) => {
+            activeOrders.map((ord) => {
               const badge = STATUS_BADGE[ord.status] || STATUS_BADGE.pending;
               const visibleChat = getVisibleOrderChat(ord);
               const hoursLeft = getRemainingChatHours(ord);
@@ -1274,6 +1276,23 @@ export default function DawayaUnifiedCommerceHub() {
                 </div>
               );
             })
+          )}
+
+          {archivedOrders.length > 0 && (
+            <details className="card" style={{ padding: '12px 16px', borderRadius: '16px' }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 900, fontSize: '0.86rem', color: '#334155' }}>🗄️ أرشيف الطلبات ({archivedOrders.length})</summary>
+              <div style={{ display: 'grid', gap: '8px', marginTop: '10px' }}>
+                {archivedOrders.map((ord) => (
+                  <div key={ord.id} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '9px 12px', fontSize: '0.78rem', color: '#475569' }}>
+                    <span style={{ fontWeight: 800, color: '#0D1F38' }}>{ord.pharmacyName}</span>
+                    <span>({ord.id})</span>
+                    <span>{ord.collectedCash} ج.م</span>
+                    <span>{(STATUS_BADGE[ord.status] || STATUS_BADGE.pending).label}</span>
+                    <span>{ord.archivedAt ? new Date(ord.archivedAt).toLocaleDateString('ar-EG') : ord.time}</span>
+                  </div>
+                ))}
+              </div>
+            </details>
           )}
         </div>
       )}
