@@ -469,7 +469,9 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
           doc(db, COL_ORDERS, ord.id),
           cleanDoc({ ...ord, updatedAt: now }),
           { merge: true }
-        ).catch(() => {});
+        ).catch((e: unknown) => {
+          console.error('DAWAYA: order sync failed for', ord.id, e);
+        });
       }
     });
   }

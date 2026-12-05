@@ -308,7 +308,7 @@ export default function DawayaUnifiedCommerceHub() {
       return;
     }
     if (!canCheckout || !selectedPh) return;
-    const newOrderId = `DW-${9050 + state.orders.length}`;
+    const newOrderId = `DW-${Date.now().toString(36).toUpperCase()}-${(user?.uid || '').slice(0, 5)}`;
     const defaultCourier = state.couriers.find((c) => c.pharmacyId === selectedPh.id)?.id || '';
     const patientName = user?.displayName || user?.email?.split('@')[0] || 'عميل دوايا';
 
