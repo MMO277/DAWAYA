@@ -32,7 +32,7 @@ export default function DawayaCourierPortal() {
     );
   }
 
-  const rawDeliveries = state.orders.filter((o) => o.status !== 'pending' && o.status !== 'rejected');
+  const rawDeliveries = (state.orders || []).filter((o) => o.status !== 'pending' && o.status !== 'rejected');
   const [useOptimalRoute, setUseOptimalRoute] = useState(true);
   const routePlan = useMemo(() => solveCourierOptimalRoute(rawDeliveries), [rawDeliveries]);
   const deliveries = useMemo(() => {

@@ -278,7 +278,7 @@ export interface DawayaCommerceState {
   lostDemands: LostDemandEntry[];
 }
 
-const STORAGE_KEY = 'dawaya_unified_commerce_state_v5';
+const STORAGE_KEY = 'dawaya_unified_commerce_state_v6';
 const LEGACY_DEMO_COURIER_PHONES = new Set(['01099887766', '01122334455']);
 const LEGACY_DEMO_COURIER_NAMES = new Set(['كابتن محمد علي', 'كابتن إسلام طارق']);
 
@@ -362,6 +362,15 @@ export function getCommerceState(): DawayaCommerceState {
           ...parsed,
           featureFlags: { ...base.featureFlags, ...(parsed.featureFlags || {}) },
         };
+        // An empty or missing collection is a valid state: never leave a list as
+        // undefined/null, or the screens that render it throw on .map/.length.
+        const listKeys = [
+          'orders', 'pharmacies', 'couriers', 'roleBindings', 'cart', 'rxThreads',
+          'warehouses', 'promos', 'employees', 'applications', 'vipInbox', 'notifications',
+        ] as const;
+        for (const key of listKeys) {
+          if (!Array.isArray((memoryState as any)[key])) (memoryState as any)[key] = [];
+        }
         return memoryState;
       }
     } catch {
@@ -911,9 +920,15 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
   const isAdmin = role === 'owner' || role === 'super_admin' || role === 'admin';
   const unsubs: Unsubscribe[] = [];
 
-  const mergeOrders = (incoming: DawayaCommerceOrder[]) => {
+  const mergeOrders = (incoming: DawayaCommerceOrder[], removedIds: string[] = []) => {
     applyRemotePatch((prev) => {
       const byId = new Map(prev.orders.map((o) => [o.id, o]));
+      // A document deleted on the server must disappear locally too. Only ids that
+      // Firestore itself reported as removed in a non-cached snapshot are dropped,
+      // so a partial or failed read can never wipe the cache.
+      for (const rid of removedIds) {
+        if (rid) byId.delete(rid);
+      }
       for (const ord of incoming) {
         if (ord && ord.id) byId.set(ord.id, ord);
       }
@@ -947,7 +962,18 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
             const d = dSnap.data() as DawayaCommerceOrder;
             if (d) list.push({ ...d, id: d.id || dSnap.id });
           });
-          mergeOrders(list);
+          const removedIds: string[] = [];
+          try {
+            const fromCache = Boolean(snap?.metadata?.fromCache);
+            if (!fromCache && typeof snap.docChanges === 'function') {
+              for (const ch of snap.docChanges()) {
+                if (ch && ch.type === 'removed' && ch.doc?.id) removedIds.push(ch.doc.id);
+              }
+            }
+          } catch {
+            /* ignore change metadata errors */
+          }
+          mergeOrders(list, removedIds);
         },
         () => {}
       );

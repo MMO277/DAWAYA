@@ -1085,12 +1085,12 @@ export default function DawayaUnifiedCommerceHub() {
       {/* TAB 2: REAL ORDERS ONLY */}
       {activeTab === 'orders' && (
         <div style={{ display: 'grid', gap: '14px' }}>
-          {state.orders.length === 0 ? (
+          {(state.orders || []).length === 0 ? (
             <div className="card" style={{ padding: '28px', textAlign: 'center', color: '#64748B', fontWeight: 700, borderRadius: '18px' }}>
               لا توجد طلبات مسجلة حتى الآن.
             </div>
           ) : (
-            state.orders.map((ord) => {
+            (state.orders || []).map((ord) => {
               const badge = STATUS_BADGE[ord.status] || STATUS_BADGE.pending;
               const visibleChat = getVisibleOrderChat(ord);
               const hoursLeft = getRemainingChatHours(ord);
