@@ -377,31 +377,6 @@ export function getCommerceState(): DawayaCommerceState {
  * Orders + Status + Chat, Rx Quotes, Promo Codes, VIP Inbox) to Firestore in real time
  * so every connected Customer, Pharmacy PC, Courier, and Admin sees updates immediately.
  */
-function cleanDoc<T>(v: T): T {
-  if (Array.isArray(v)) return v.map((item) => cleanDoc(item)) as unknown as T;
-  if (v && typeof v === 'object') {
-    const out: Record<string, unknown> = {};
-    for (const [k, val] of Object.entries(v as Record<string, unknown>)) {
-      if (val !== undefined) out[k] = cleanDoc(val);
-    }
-    return out as T;
-  }
-  return v;
-}
-
-/**
- * Writes one order to Firestore and resolves only when the write is acknowledged.
- * Throws on any failure so the caller can tell the patient instead of showing a false success.
- */
-export async function submitCommerceOrder(order: DawayaCommerceOrder): Promise<void> {
-  if (!configured || !db) throw new Error('commerce store is not configured');
-  await setDoc(
-    doc(db, COL_ORDERS, order.id),
-    cleanDoc({ ...order, updatedAt: Date.now() }),
-    { merge: true }
-  );
-}
-
 function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceState) {
   if (!configured || !db) return;
   const now = Date.now();
@@ -472,6 +447,18 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
       }
     });
   }
+
+  const cleanDoc = <T,>(v: T): T => {
+    if (Array.isArray(v)) return v.map((item) => cleanDoc(item)) as unknown as T;
+    if (v && typeof v === 'object') {
+      const out: Record<string, unknown> = {};
+      for (const [k, val] of Object.entries(v as Record<string, unknown>)) {
+        if (val !== undefined) out[k] = cleanDoc(val);
+      }
+      return out as T;
+    }
+    return v;
+  };
 
   // 3. Orders (New order, Pharmacy approval + auto-reveal address, Courier pickup/delivered/return, Chat)
   if (prev.orders !== next.orders) {
