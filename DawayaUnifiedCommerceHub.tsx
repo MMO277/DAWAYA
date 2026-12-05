@@ -70,6 +70,7 @@ export default function DawayaUnifiedCommerceHub() {
 
   const [activeTab, setActiveTab] = useState<'cart' | 'budget' | 'orders' | 'rx' | 'inbox'>('cart');
   const [submittingOrder, setSubmittingOrder] = useState(false);
+  const [checkoutHint, setCheckoutHint] = useState('');
   const [orderError, setOrderError] = useState('');
   const [rxBudgetEgp, setRxBudgetEgp] = useState('250');
   const [rxBudgetSearch, setRxBudgetSearch] = useState('');
@@ -847,8 +848,28 @@ export default function DawayaUnifiedCommerceHub() {
               )}
               <button
                 type="button"
-                disabled={!canCheckout || submittingOrder}
-                onClick={handleConfirmPurchase}
+                disabled={submittingOrder}
+                onClick={() => {
+                  if (submittingOrder) return;
+                  if (!selectedPh) {
+                    setCheckoutHint('اختر الصيدلية اللي عايز تطلب منها الأول.');
+                    return;
+                  }
+                  if (cartSummary.rows.length === 0) {
+                    setCheckoutHint('العربة فاضية — أضف دواء من موسوعة الأدوية الأول.');
+                    return;
+                  }
+                  if (!addrValid) {
+                    setCheckoutHint('اكتب عنوان التوصيل بالتفصيل (المنطقة والشارع ورقم العمارة) الأول.');
+                    return;
+                  }
+                  if (!phoneValid) {
+                    setCheckoutHint('اكتب رقم موبايل مصري صحيح (11 رقم يبدأ بـ 01) الأول.');
+                    return;
+                  }
+                  setCheckoutHint('');
+                  handleConfirmPurchase();
+                }}
                 style={{
                   marginTop: '8px',
                   width: '100%',
@@ -862,14 +883,22 @@ export default function DawayaUnifiedCommerceHub() {
                   color: canCheckout && !submittingOrder ? '#FFFFFF' : '#64748B',
                 }}
               >
-                {!selectedPh
-                  ? 'لا توجد صيدلية شريكة مفعّلة بعد'
-                  : !canCheckout
-                    ? 'أكمل العنوان ورقم الموبايل لتأكيد الشراء'
-                    : submittingOrder
-                      ? 'جاري إرسال الطلب...'
+                {submittingOrder
+                  ? 'جاري إرسال الطلب...'
+                  : !selectedPh
+                    ? 'اختر الصيدلية الأول'
+                    : !canCheckout
+                      ? 'أكمل العنوان ورقم الموبايل لتأكيد الشراء'
                       : `تأكيد الشراء وإرسال الطلب (${cartSummary.grandTotal} ج.م كاش)`}
               </button>
+              {checkoutHint && (
+                <div
+                  role="alert"
+                  style={{ marginTop: '8px', padding: '10px 12px', borderRadius: '10px', background: '#FEF2F2', border: '1px solid #FECACA', color: '#9F1239', fontWeight: 800, fontSize: '0.78rem', lineHeight: 1.6 }}
+                >
+                  ⚠️ {checkoutHint}
+                </div>
+              )}
             </div>
           )}
         </section>

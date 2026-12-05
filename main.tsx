@@ -6,6 +6,20 @@ import { LangProvider } from './i18n';
 import InstallPrompt from './InstallPrompt';
 import './styles.css';
 
+// Nested routes (e.g. /medicine/eg-2) used to resolve relative asset and data-chunk
+// URLs against the page path, so every fetch 404'd under /medicine/. Pin a <base>
+// element to the site root (or the repo path on GitHub Pages) before anything loads.
+if (typeof document !== 'undefined' && !document.querySelector('base')) {
+  try {
+    const baseEl = document.createElement('base');
+    const seg = window.location.pathname.split('/').filter(Boolean)[0];
+    baseEl.href = window.location.hostname.endsWith('.github.io') && seg ? `/${seg}/` : '/';
+    document.head.prepend(baseEl);
+  } catch {
+    /* ignore base injection errors */
+  }
+}
+
 // Detect native Android/Capacitor, file://, or GitHub Pages (*.github.io) where HashRouter guarantees zero 404s on sub-routes & refreshes
 const isCapacitorNative =
   typeof window !== 'undefined' &&

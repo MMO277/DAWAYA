@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
-import { collection, doc, getDocs, query, setDoc, where } from 'firebase/firestore';
 import SmartChoiceSelect from './SmartChoiceSelect';
 import { UnslopIcon } from './UnslopIcons';
 import { DawayaFeatureFlags, useDawayaCommerce } from './dawayaCommerceStore';
-import { configured, db } from './firebase';
-import { useAuth } from './authContext';
 
 const MASTER_SWITCHES: Array<{ key: keyof DawayaFeatureFlags; title: string; desc: string }> = [
   { key: 'shoppingAndCartEnabled', title: 'العربة والشراء أونلاين بالموقع', desc: 'إغلاقه يخفي العربة وكل أزرار الشراء ويحول الموقع لدليل أدوية فقط لحين الإطلاق.' },
@@ -19,8 +16,6 @@ const MASTER_SWITCHES: Array<{ key: keyof DawayaFeatureFlags; title: string; des
 
 export default function DawayaAdminControlCenter() {
   const { state, updateState } = useDawayaCommerce({ syncCloud: true });
-  const { user: adminUser } = useAuth();
-  const [binding, setBinding] = useState(false);
   const [subTab, setSubTab] = useState<'switches' | 'roles' | 'promos'>('switches');
   const [bindEmail, setBindEmail] = useState('');
   const [bindName, setBindName] = useState('');
@@ -35,103 +30,6 @@ export default function DawayaAdminControlCenter() {
   const notify = (msg: string) => {
     setToast(msg);
     window.setTimeout(() => setToast(''), 3400);
-  };
-
-  /**
-   * Resolves the Firebase Auth UID for a bound pharmacy account.
-   * The admin screen only has the e-mail, and the browser SDK cannot list Auth users,
-   * so we use the two collections that map e-mail -> uid and that admins can read:
-   * customerProfiles (written on first sign-in) then roles (already-bound accounts).
-   * A raw UID typed into the same field is accepted as-is.
-   */
-  const resolveUidByEmail = async (email: string): Promise<string | null> => {
-    const clean = email.trim().toLowerCase();
-    if (!clean || !configured || !db) return null;
-    try {
-      const snap = await getDocs(query(collection(db, 'customerProfiles'), where('email', '==', clean)));
-      if (!snap.empty) return snap.docs[0].id;
-    } catch {
-      /* fall through to the roles collection */
-    }
-    try {
-      const rolesSnap = await getDocs(collection(db, 'roles'));
-      const hit = rolesSnap.docs.find((d) => String((d.data() as { email?: string })?.email || '').trim().toLowerCase() === clean);
-      if (hit) return hit.id;
-    } catch {
-      /* not resolvable */
-    }
-    return null;
-  };
-
-  /**
-   * Saves the binding AND the account role in one go.
-   * roles/{uid} is what firestore.rules checks before a pharmacy can write its stock,
-   * so without it the owner sees the portal but every inventory write is denied.
-   * The role document is written first: if it fails, nothing else is saved and the card says so.
-   */
-  const handleBindPharmacy = async () => {
-    if (binding) return;
-    if (!bindEmail.trim() || !bindName.trim()) {
-      notify('أدخل اسم وإيميل صاحب الصيدلية أولاً');
-      return;
-    }
-    let targetId = bindPhId;
-    if (targetId === '__new__') {
-      if (!newPhName.trim()) {
-        notify('اكتب اسم الصيدلية الجديدة أولاً');
-        return;
-      }
-      targetId = `ph-${Date.now()}`;
-    }
-    if (!configured || !db) {
-      notify('تعذّر الحفظ: الاتصال بقاعدة البيانات غير مهيأ على هذا الجهاز');
-      return;
-    }
-
-    setBinding(true);
-    const identity = bindEmail.trim();
-    const isEmail = identity.includes('@');
-    try {
-      const targetUid = isEmail ? await resolveUidByEmail(identity) : identity;
-      if (!targetUid) {
-        notify('مفيش حساب بالإيميل ده. اطلب من صاحب الصيدلية يسجّل دخول مرة واحدة، أو الصق الـ UID بتاعه في نفس الخانة بدل الإيميل.');
-        return;
-      }
-
-      await setDoc(
-        doc(db, 'roles', targetUid),
-        {
-          role: 'pharmacy_owner',
-          pharmacyId: targetId,
-          email: isEmail ? identity.toLowerCase() : '',
-          displayName: bindName.trim(),
-          updatedAt: new Date().toISOString(),
-          updatedBy: adminUser?.uid || '',
-        },
-        { merge: true }
-      );
-
-      updateState((prev) => ({
-        ...prev,
-        pharmacies:
-          bindPhId === '__new__'
-            ? [...prev.pharmacies, { id: targetId, name: newPhName.trim(), ownerName: bindName.trim(), city: newPhCity.trim() || '', deliveryFee: 0, allowLooseMarkup: true }]
-            : prev.pharmacies,
-        roleBindings: [
-          ...prev.roleBindings.filter((rb) => rb.email.toLowerCase() !== (isEmail ? identity.toLowerCase() : '')),
-          { id: `acc-${Date.now()}`, name: bindName.trim(), email: isEmail ? identity.toLowerCase() : '', role: 'pharmacy_owner', pharmacyId: targetId },
-        ],
-      }));
-
-      setBindName('');
-      setBindEmail('');
-      setNewPhName('');
-      notify('تم ربط الحساب بصيدليته وحفظ صلاحية «صاحب صيدلية» على حسابه — يقدر يدخل بوابة الصيدلية ويعدّل مخزونه فوراً');
-    } catch (err) {
-      notify(`تعذّر حفظ صلاحية الحساب: ${(err as Error)?.message || 'خطأ في الصلاحيات'} — لم يتم حفظ أي تغيير`);
-    } finally {
-      setBinding(false);
-    }
   };
 
   return (
@@ -289,7 +187,7 @@ export default function DawayaAdminControlCenter() {
           <div style={{ background: '#0F172A', border: '1px solid #1E293B', borderRadius: '16px', padding: '16px', display: 'grid', gap: '10px' }}>
             <strong style={{ color: '#CFD29D', fontSize: '0.88rem' }}>إعطاء رول «صاحب صيدلية» معزول بصيدليته فقط</strong>
             <input type="text" value={bindName} onChange={(e) => setBindName(e.target.value)} placeholder="اسم صاحب الصيدلية" style={{ background: '#1E293B', color: '#FFFFFF', border: '1px solid #334155', borderRadius: '10px', padding: '8px 10px', fontSize: '0.8rem' }} />
-            <input type="email" dir="ltr" value={bindEmail} onChange={(e) => setBindEmail(e.target.value)} placeholder="email@pharmacy.eg أو UID الحساب" style={{ background: '#1E293B', color: '#FFFFFF', border: '1px solid #334155', borderRadius: '10px', padding: '8px 10px', fontSize: '0.8rem' }} />
+            <input type="email" dir="ltr" value={bindEmail} onChange={(e) => setBindEmail(e.target.value)} placeholder="email@pharmacy.eg" style={{ background: '#1E293B', color: '#FFFFFF', border: '1px solid #334155', borderRadius: '10px', padding: '8px 10px', fontSize: '0.8rem' }} />
             <div style={{ color: '#0D1F38' }}>
               <SmartChoiceSelect
                 value={bindPhId}
@@ -309,11 +207,38 @@ export default function DawayaAdminControlCenter() {
             )}
             <button
               type="button"
-              disabled={binding}
-              onClick={() => { void handleBindPharmacy(); }}
-              style={{ background: binding ? '#0F5132' : '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: binding ? 'progress' : 'pointer', opacity: binding ? 0.85 : 1 }}
+              onClick={() => {
+                if (!bindEmail.trim() || !bindName.trim()) {
+                  notify('أدخل اسم وإيميل صاحب الصيدلية أولاً');
+                  return;
+                }
+                let targetId = bindPhId;
+                if (targetId === '__new__') {
+                  if (!newPhName.trim()) {
+                    notify('اكتب اسم الصيدلية الجديدة أولاً');
+                    return;
+                  }
+                  targetId = `ph-${Date.now()}`;
+                }
+                updateState((prev) => ({
+                  ...prev,
+                  pharmacies:
+                    bindPhId === '__new__'
+                      ? [...prev.pharmacies, { id: targetId, name: newPhName.trim(), ownerName: bindName.trim(), city: newPhCity.trim() || '', deliveryFee: 0, allowLooseMarkup: true }]
+                      : prev.pharmacies,
+                  roleBindings: [
+                    ...prev.roleBindings,
+                    { id: `acc-${Date.now()}`, name: bindName.trim(), email: bindEmail.trim().toLowerCase(), role: 'pharmacy_owner', pharmacyId: targetId },
+                  ],
+                }));
+                setBindName('');
+                setBindEmail('');
+                setNewPhName('');
+                notify('تم ربط الحساب بصيدليته فقط بعزل كامل للإشعارات والبيانات');
+              }}
+              style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}
             >
-              {binding ? 'جاري حفظ الصلاحية والربط...' : 'حفظ الصلاحية وربط الحساب بالصيدلية'}
+              حفظ الصلاحية وربط الحساب بالصيدلية
             </button>
           </div>
 

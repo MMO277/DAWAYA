@@ -1,3 +1,4 @@
+import { BUILD_MARKER } from './buildMarker';
 import React, { useState } from 'react';
 import {
   EmailAuthProvider,
@@ -446,7 +447,8 @@ export default function AccountPage() {
           </button>
         )}
       </section>
-    </main>
+    <div style={{ textAlign: 'center', fontSize: '0.62rem', color: '#94A3B8', padding: '14px 0' }}>{BUILD_MARKER}</div>
+      </main>
   );
 }
 

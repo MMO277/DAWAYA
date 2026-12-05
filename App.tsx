@@ -113,6 +113,7 @@ const Research = lazyWithRetry(() => import('./Research'));
 const Dashboard = lazyWithRetry(() => import('./Dashboard'));
 const Editor = lazyWithRetry(() => import('./Editor'));
 const PartnersDirectoryPage = lazyWithRetry(() => import('./PartnersDirectory'));
+import RoleGate from './RoleGate';
 const PharmacyOwnerDashboard = lazyWithRetry(() => import('./PharmacyOwnerDashboard'));
 const DawayaUnifiedCommerceHub = lazyWithRetry(() => import('./DawayaUnifiedCommerceHub'));
 const DawayaCourierPortal = lazyWithRetry(() => import('./DawayaCourierPortal'));
@@ -258,12 +259,12 @@ export default function App() {
                 <Route path="/medicines" element={<Medicines />} />
                 <Route path="/partners" element={<PartnersDirectoryPage />} />
                 <Route path="/pharmacies" element={<PartnersDirectoryPage />} />
-                <Route path="/pharmacy-portal" element={<PharmacyOwnerDashboard />} />
-                <Route path="/pharmacy-dashboard" element={<PharmacyOwnerDashboard />} />
+                <Route path="/pharmacy-portal" element={<RoleGate kind="pharmacy"><PharmacyOwnerDashboard /></RoleGate>} />
+                <Route path="/pharmacy-dashboard" element={<RoleGate kind="pharmacy"><PharmacyOwnerDashboard /></RoleGate>} />
                 <Route path="/shop" element={<DawayaUnifiedCommerceHub />} />
                 <Route path="/cart" element={<DawayaUnifiedCommerceHub />} />
                 <Route path="/orders" element={<DawayaUnifiedCommerceHub />} />
-                <Route path="/courier" element={<DawayaCourierPortal />} />
+                <Route path="/courier" element={<RoleGate kind="courier"><DawayaCourierPortal /></RoleGate>} />
                 <Route path="/warehouse-portal" element={<DawayaWarehousePortal />} />
                 <Route path="/account" element={<AccountPage />} />
                 <Route path="/partner/:id" element={<PartnerPublicProfilePage />} />
