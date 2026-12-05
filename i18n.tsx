@@ -590,6 +590,7 @@ const LangCtx = createContext<Ctx>({ lang: 'ar', setLang: () => {}, t: (k) => k 
 export const useLang = () => useContext(LangCtx);
 
 export { SUPPORTED_LANGS };
+export type { Lang };
 
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {

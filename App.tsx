@@ -117,6 +117,7 @@ const PharmacyOwnerDashboard = lazyWithRetry(() => import('./PharmacyOwnerDashbo
 const DawayaUnifiedCommerceHub = lazyWithRetry(() => import('./DawayaUnifiedCommerceHub'));
 const DawayaCourierPortal = lazyWithRetry(() => import('./DawayaCourierPortal'));
 const DawayaWarehousePortal = lazyWithRetry(() => import('./DawayaWarehousePortal'));
+const AccountPage = lazyWithRetry(() => import('./AccountPage'));
 const PartnerPublicProfilePage = lazyWithRetry(() =>
   import('./PartnersDirectory').then((m) => ({ default: m.PartnerPublicProfilePage }))
 );
@@ -264,6 +265,7 @@ export default function App() {
                 <Route path="/orders" element={<DawayaUnifiedCommerceHub />} />
                 <Route path="/courier" element={<DawayaCourierPortal />} />
                 <Route path="/warehouse-portal" element={<DawayaWarehousePortal />} />
+                <Route path="/account" element={<AccountPage />} />
                 <Route path="/partner/:id" element={<PartnerPublicProfilePage />} />
                 <Route path="/cost-saver" element={<CostSaver />} />
                 <Route path="/cold-shot-warning" element={<ColdShotWarning />} />

@@ -285,15 +285,15 @@ export default function DawayaWarehousePortal() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '10px' }}>
           <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155' }}>
             <span>اسم مخزن الأدوية</span>
-            <input type="text" value={whName} onChange={(e) => setWhName(e.target.value)} placeholder="مثال: مخزن الشفاء" style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%' }} />
+            <input type="text" value={whName} onChange={(e) => setWhName(e.target.value)} placeholder="أدخل اسم مخزن الأدوية" style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%' }} />
           </label>
           <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155' }}>
             <span>المحافظة / المدينة</span>
-            <input type="text" value={whCity} onChange={(e) => setWhCity(e.target.value)} placeholder="مثال: الدقهلية" style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%' }} />
+            <input type="text" value={whCity} onChange={(e) => setWhCity(e.target.value)} placeholder="أدخل المحافظة أو المدينة" style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%' }} />
           </label>
           <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155' }}>
             <span>رقم تواصل المخزن</span>
-            <input type="tel" dir="ltr" value={whPhone} onChange={(e) => setWhPhone(e.target.value)} placeholder="010xxxxxxxx" style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%' }} />
+            <input type="tel" dir="ltr" value={whPhone} onChange={(e) => setWhPhone(e.target.value)} placeholder="أدخل رقم التواصل" style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%' }} />
           </label>
           <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155' }}>
             <span>نسبة الخصم الافتراضية (%)</span>

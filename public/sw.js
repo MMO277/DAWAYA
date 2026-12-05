@@ -1,11 +1,11 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v53). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v56). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v53';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v53';
-const DATA_CACHE = CACHE_PREFIX + 'data-v53';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v53';
-const DRUG_IMG_CACHE = CACHE_PREFIX + 'drug-imgs-v53';
+const STATIC_CACHE = CACHE_PREFIX + 'static-v56';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v56';
+const DATA_CACHE = CACHE_PREFIX + 'data-v56';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v56';
+const DRUG_IMG_CACHE = CACHE_PREFIX + 'drug-imgs-v56';
 const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE, DRUG_IMG_CACHE];
 
 const MAX_DRUG_IMGS = 350;

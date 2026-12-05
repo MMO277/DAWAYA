@@ -3,8 +3,12 @@ import { ensureDawayaDatabaseLoaded, findDawayaIndexItemSync, getDawayaClassifie
 import VoiceDoctorCallModal from './VoiceDoctorCallModal';
 import { pick } from './types';
 import { ChangeEvent, FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { useLang } from './i18n';
+import { useTheme } from './theme';
+import { tryExecuteAssistantCommand } from './assistantCommandRouter';
+import { createEmptyChatMemory, tryAnswerLocallyWithMemory } from './localClinicalChatEngine';
+import { useDawayaDrugDatabase } from './dawayaDrugDatabaseService';
 import { useAuth } from './authContext';
 import { useApproved } from './medicinesApi';
 import { useSyncedHealthProfile } from './allergyData';
@@ -219,7 +223,11 @@ function FormattedClinicalText({ text }: { text: string }) {
 }
 
 export default function Assistant() {
-  const { t, lang } = useLang();
+  const { t, lang, setLang } = useLang();
+  const { dark, toggle: toggleTheme } = useTheme();
+  const navigate = useNavigate();
+  const { indexItems: localDbMeds } = useDawayaDrugDatabase();
+  const chatMemoryRef = useRef(createEmptyChatMemory());
   const isAr = lang === 'ar';
   const { user } = useAuth();
   const { profile, setProfile } = useSyncedHealthProfile();
@@ -377,6 +385,29 @@ export default function Assistant() {
     setMsgs((m) => [...m, { id: `msg-${Date.now()}-u`, who: 'me', text, date }]);
     setQ('');
     setLoading(true);
+
+    // 0) Instant local smart command & navigation router (0 AI cost, 0 Firestore reads)
+    const cmdRes = tryExecuteAssistantCommand(text, {
+      lang,
+      setLang,
+      dark,
+      toggleTheme,
+      navigate,
+    });
+    if (cmdRes.handled) {
+      setMsgs((m) => [...m, { id: `msg-${Date.now()}-cmd`, who: 'bot', text: cmdRes.replyText, date }]);
+      setLoading(false);
+      return;
+    }
+
+    // 0b) 100% Free Local Clinical Symptom Triage, Drug DB & In-Chat Memory (0 AI cost, 0 Firestore)
+    const inChatLocalReply = tryAnswerLocallyWithMemory(text, localDbMeds, chatMemoryRef.current);
+    if (inChatLocalReply.handled) {
+      chatMemoryRef.current = inChatLocalReply.updatedMemory;
+      setMsgs((m) => [...m, { id: `msg-${Date.now()}-local`, who: 'bot', text: inChatLocalReply.replyText, date }]);
+      setLoading(false);
+      return;
+    }
 
     // 1) Check Fast Local Egyptian Colloquial + English Action Engine FIRST
     const lastMedContext =

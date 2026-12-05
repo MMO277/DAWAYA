@@ -874,7 +874,7 @@ export default function DawayaUnifiedCommerceHub() {
                 step={25}
                 value={rxBudgetEgp}
                 onChange={(e) => setRxBudgetEgp(e.target.value)}
-                placeholder="مثال: 250 (أو 0 لأقصى توفير)"
+                placeholder="أدخل الميزانية بالجنيه"
                 style={{ border: '1.5px solid #138866', borderRadius: '10px', padding: '9px 12px', fontSize: '0.88rem', fontWeight: 800 }}
               />
             </div>
