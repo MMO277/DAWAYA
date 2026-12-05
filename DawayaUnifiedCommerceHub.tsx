@@ -11,8 +11,10 @@ import { solvePrescriptionBudget } from './dawayaDecisionEngine';
 import {
   COMMERCE_UNIT_LABELS,
   computeUnitPricing,
+  DawayaCommerceOrder,
   isValidEgyptianMobile,
   RetailUnit,
+  submitCommerceOrder,
   subscribeScopedCommerceOrdersAndRx,
   ORDER_CHAT_TTL_MS,
   encodePrivateOrderMsg,
@@ -67,6 +69,8 @@ export default function DawayaUnifiedCommerceHub() {
   const flags = state.featureFlags;
 
   const [activeTab, setActiveTab] = useState<'cart' | 'budget' | 'orders' | 'rx' | 'inbox'>('cart');
+  const [submittingOrder, setSubmittingOrder] = useState(false);
+  const [orderError, setOrderError] = useState('');
   const [rxBudgetEgp, setRxBudgetEgp] = useState('250');
   const [rxBudgetSearch, setRxBudgetSearch] = useState('');
   const [rxBudgetLines, setRxBudgetLines] = useState<Array<{ item: DawayaCompactIndexItem; qty: number }>>([]);
@@ -301,7 +305,8 @@ export default function DawayaUnifiedCommerceHub() {
     }));
   };
 
-  const handleConfirmPurchase = () => {
+  const handleConfirmPurchase = async () => {
+    if (submittingOrder) return;
     if (!user) {
       notify('يرجى تسجيل الدخول أولاً لإرسال طلبك للصيدلية ومتابعته لحظياً.');
       openAuthModal('login');
@@ -312,47 +317,57 @@ export default function DawayaUnifiedCommerceHub() {
     const defaultCourier = state.couriers.find((c) => c.pharmacyId === selectedPh.id)?.id || '';
     const patientName = user?.displayName || user?.email?.split('@')[0] || 'عميل دوايا';
 
+    const newOrder: DawayaCommerceOrder = {
+      id: newOrderId,
+      patientName,
+      patientUid: user?.uid,
+      pharmacyId: selectedPh.id,
+      pharmacyName: selectedPh.name,
+      courierId: defaultCourier,
+      items: cartSummary.rows.map((r) => ({
+        medId: r.medId,
+        medName: r.medName,
+        unit: r.unit,
+        qty: r.qty,
+        unitPrice: r.unitPrice,
+        returnedQty: 0,
+      })),
+      total: cartSummary.grandTotal,
+      collectedCash: cartSummary.grandTotal,
+      status: 'pending',
+      deducted: false,
+      savedAddress: state.customerAddress.trim(),
+      savedPhone: state.customerPhone.trim(),
+      locationRevealed: false,
+      returnNote: '',
+      time: 'الآن',
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      chat: [
+        {
+          sender: 'patient',
+          text: `تم إرسال الطلب من العربة بإجمالي ${cartSummary.grandTotal} ج.م كاش. سيظهر العنوان ورقم الموبايل تلقائيًا عند موافقة الصيدلية.`,
+          time: 'الآن',
+        },
+      ],
+    };
+
+    setOrderError('');
+    setSubmittingOrder(true);
+    try {
+      await submitCommerceOrder(newOrder);
+    } catch {
+      setSubmittingOrder(false);
+      setOrderError('تعذر إرسال الطلب، حاول تاني');
+      return;
+    }
+
     updateState((prev) => {
       const updatedPromos = cartSummary.promo
         ? prev.promoCodes.map((p) =>
             p.code === cartSummary.promo!.code ? { ...p, usedCount: p.usedCount + 1 } : p
           )
         : prev.promoCodes;
-
-      const newOrder = {
-        id: newOrderId,
-        patientName,
-        patientUid: user?.uid,
-        pharmacyId: selectedPh.id,
-        pharmacyName: selectedPh.name,
-        courierId: defaultCourier,
-        items: cartSummary.rows.map((r) => ({
-          medId: r.medId,
-          medName: r.medName,
-          unit: r.unit,
-          qty: r.qty,
-          unitPrice: r.unitPrice,
-          returnedQty: 0,
-        })),
-        total: cartSummary.grandTotal,
-        collectedCash: cartSummary.grandTotal,
-        status: 'pending' as const,
-        deducted: false,
-        savedAddress: prev.customerAddress.trim(),
-        savedPhone: prev.customerPhone.trim(),
-        locationRevealed: false,
-        returnNote: '',
-        time: 'الآن',
-        createdAt: Date.now(),
-        updatedAt: Date.now(),
-        chat: [
-          {
-            sender: 'patient' as const,
-            text: `تم إرسال الطلب من العربة بإجمالي ${cartSummary.grandTotal} ج.م كاش. سيظهر العنوان ورقم الموبايل تلقائيًا عند موافقة الصيدلية.`,
-            time: 'الآن',
-          },
-        ],
-      };
 
       return {
         ...prev,
@@ -361,6 +376,7 @@ export default function DawayaUnifiedCommerceHub() {
         orders: [newOrder, ...prev.orders],
       };
     });
+    setSubmittingOrder(false);
     setAppliedCode('');
     setPromoInput('');
     setActiveTab('orders');
@@ -824,9 +840,14 @@ export default function DawayaUnifiedCommerceHub() {
                 <span>الصافي كاش</span>
                 <span style={{ color: '#0097A7' }}>{cartSummary.grandTotal} ج.م</span>
               </div>
+              {orderError && (
+                <div style={{ padding: '10px 12px', borderRadius: '10px', background: '#FEF2F2', border: '1px solid #FECACA', color: '#991B1B', fontSize: '0.82rem', fontWeight: 800 }}>
+                  ⚠️ {orderError}
+                </div>
+              )}
               <button
                 type="button"
-                disabled={!canCheckout}
+                disabled={!canCheckout || submittingOrder}
                 onClick={handleConfirmPurchase}
                 style={{
                   marginTop: '8px',
@@ -836,16 +857,18 @@ export default function DawayaUnifiedCommerceHub() {
                   border: 'none',
                   fontWeight: 800,
                   fontSize: '0.88rem',
-                  cursor: canCheckout ? 'pointer' : 'not-allowed',
-                  background: canCheckout ? '#138866' : '#E2E8F0',
-                  color: canCheckout ? '#FFFFFF' : '#64748B',
+                  cursor: canCheckout && !submittingOrder ? 'pointer' : 'not-allowed',
+                  background: canCheckout && !submittingOrder ? '#138866' : '#E2E8F0',
+                  color: canCheckout && !submittingOrder ? '#FFFFFF' : '#64748B',
                 }}
               >
                 {!selectedPh
                   ? 'لا توجد صيدلية شريكة مفعّلة بعد'
                   : !canCheckout
                     ? 'أكمل العنوان ورقم الموبايل لتأكيد الشراء'
-                    : `تأكيد الشراء وإرسال الطلب (${cartSummary.grandTotal} ج.م كاش)`}
+                    : submittingOrder
+                      ? 'جاري إرسال الطلب...'
+                      : `تأكيد الشراء وإرسال الطلب (${cartSummary.grandTotal} ج.م كاش)`}
               </button>
             </div>
           )}
