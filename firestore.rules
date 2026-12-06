@@ -879,6 +879,14 @@ service cloud.firestore {
             && request.resource.data.status == 'cancelled'
             && request.resource.data.diff(resource.data).affectedKeys()
                  .hasOnly(['status', 'cancelledAt', 'cancelledBy', 'updatedAt'])
+          )
+          || (
+            // Answering the pharmacy's partial-availability offer: approve or decline.
+            // Declining closes the order, so the client also stamps archivedAt.
+            resource.data.status == 'awaiting_customer'
+            && request.resource.data.status in ['partial_ready', 'customer_declined']
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['status', 'customerApproval', 'customerDecidedAt', 'updatedAt', 'archivedAt'])
           );
     }
 
@@ -887,8 +895,15 @@ service cloud.firestore {
           && (
             request.resource.data.status == resource.data.status
             || (
+              // awaiting_customer is the partial confirm: some lines are unavailable and
+              // the patient has to accept the reduced order.
               resource.data.status in ['pending', 'seen']
-              && request.resource.data.status in ['seen', 'ready', 'partial_ready', 'rejected']
+              && request.resource.data.status in ['seen', 'ready', 'partial_ready', 'rejected', 'awaiting_customer']
+            )
+            || (
+              // The pharmacy can still cancel an offer the patient has not answered.
+              resource.data.status == 'awaiting_customer'
+              && request.resource.data.status in ['rejected', 'cancelled']
             )
           );
     }

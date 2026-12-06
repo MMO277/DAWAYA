@@ -22,12 +22,15 @@ import {
   getVisibleOrderChat,
   useDawayaCommerce,
   splitOrdersByArchive,
+  summarizeOrderLines,
 } from './dawayaCommerceStore';
 
 const STATUS_BADGE: Record<string, { label: string; bg: string; color: string }> = {
   pending: { label: 'طلب جديد — بانتظار رد الصيدلية', bg: '#FEF3C7', color: '#92400E' },
   ready: { label: 'تم التأكيد والتجهيز — ظهر العنوان تلقائيًا للمندوب', bg: '#D1FAE5', color: '#065F46' },
+  awaiting_customer: { label: 'بانتظار موافقتك على المتوفر', bg: '#FEF3C7', color: '#92400E' },
   partial_ready: { label: 'تم تجهيز المتوفر فقط (توجد نواقص)', bg: '#FEF3C7', color: '#92400E' },
+  customer_declined: { label: 'رفضت الطلب — رجع المخزون للصيدلية', bg: '#FEE2E2', color: '#991B1B' },
   rejected: { label: 'اعتذرت الصيدلية عن الطلب', bg: '#FEE2E2', color: '#991B1B' },
   picked_up: { label: 'استلمه المندوب — في الطريق إليك', bg: '#CFFAFE', color: '#155E75' },
   delivered: { label: 'تم التوصيل والاستلام بالكامل', bg: '#D1FAE5', color: '#065F46' },
@@ -1093,7 +1096,10 @@ export default function DawayaUnifiedCommerceHub() {
             </div>
           ) : (
             activeOrders.map((ord) => {
-              const badge = STATUS_BADGE[ord.status] || STATUS_BADGE.pending;
+              const badge =
+                ord.status === 'partial_ready' && ord.customerApproval === 'approved'
+                  ? { label: 'وافقت على الطلب — تم تجهيز المتوفر', bg: '#D1FAE5', color: '#065F46' }
+                  : STATUS_BADGE[ord.status] || STATUS_BADGE.pending;
               const visibleChat = getVisibleOrderChat(ord);
               const hoursLeft = getRemainingChatHours(ord);
               const draftVal = orderChatDrafts[ord.id] || '';
@@ -1158,6 +1164,60 @@ export default function DawayaUnifiedCommerceHub() {
                       );
                     })}
                   </div>
+
+                  {ord.status === 'awaiting_customer' && (() => {
+                    const sum = summarizeOrderLines(ord.items || []);
+                    return (
+                      <div style={{ border: '1.5px solid #F59E0B', background: '#FFFBEB', borderRadius: '12px', padding: '12px', display: 'grid', gap: '8px' }}>
+                        <div style={{ fontSize: '0.88rem', fontWeight: 900, color: '#92400E' }}>
+                          الصيدلية جهّزت المتوفر — محتاجين موافقتك
+                        </div>
+                        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#92400E' }}>
+                          الإجمالي بعد خصم النواقص: {ord.collectedCash} ج.م
+                          {sum.deduction > 0 ? ` — اتخصم ${sum.deduction} ج.م من ${sum.gross} ج.م` : ''}
+                        </div>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const now = Date.now();
+                              updateState((prev) => ({
+                                ...prev,
+                                orders: prev.orders.map((o) =>
+                                  o.id === ord.id
+                                    ? { ...o, status: 'partial_ready', customerApproval: 'approved', customerDecidedAt: now, updatedAt: now }
+                                    : o
+                                ),
+                              }));
+                            }}
+                            style={{ flex: 1, minWidth: '140px', background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}
+                          >
+                            ✓ موافق على الطلب
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const now = Date.now();
+                              updateState((prev) => ({
+                                ...prev,
+                                orders: prev.orders.map((o) =>
+                                  o.id === ord.id
+                                    ? { ...o, status: 'customer_declined', customerApproval: 'declined', customerDecidedAt: now, updatedAt: now }
+                                    : o
+                                ),
+                              }));
+                            }}
+                            style={{ flex: 1, minWidth: '140px', background: '#FEF2F2', color: '#B91C1C', border: '1.5px solid #FCA5A5', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}
+                          >
+                            ✕ رفض الطلب
+                          </button>
+                        </div>
+                        <div style={{ fontSize: '0.74rem', color: '#92400E', fontWeight: 700 }}>
+                          لو رفضت، الطلب بيتقفل والمخزون بيرجع للصيدلية تلقائيًا.
+                        </div>
+                      </div>
+                    );
+                  })()}
 
                   {ord.status === 'rejected' && ord.rejectionReason && (
                     <div style={{ fontSize: '0.82rem', fontWeight: 800, padding: '10px 12px', borderRadius: '12px', background: '#FEF2F2', color: '#991B1B', border: '1px solid #FECACA' }}>

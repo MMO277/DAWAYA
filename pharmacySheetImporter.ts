@@ -44,12 +44,23 @@ function mapColumns(headers: string[]): Partial<Record<keyof ParsedSheetRow, num
   headers.forEach((raw, idx) => {
     const h = normalizeHeader(raw);
     if (!h) return;
+    // Pick the field whose alias matches this header most specifically, so "سعر الشراء"
+    // maps to the cost column and "سعر البيع" to the retail column instead of both
+    // landing on whichever field happens to be checked first.
+    const best: { field: keyof ParsedSheetRow | null; weight: number } = { field: null, weight: 0 };
     (Object.keys(HEADER_ALIASES) as Array<keyof ParsedSheetRow>).forEach((field) => {
       if (map[field] !== undefined) return;
-      if (HEADER_ALIASES[field].some((alias) => h === alias || h.includes(alias))) {
-        map[field] = idx;
-      }
+      HEADER_ALIASES[field].forEach((alias) => {
+        const a = normalizeHeader(alias);
+        if (!a) return;
+        const weight = h === a ? 1000 + a.length : h.includes(a) ? a.length : 0;
+        if (weight > best.weight) {
+          best.weight = weight;
+          best.field = field;
+        }
+      });
     });
+    if (best.field) map[best.field] = idx;
   });
   // Fallback: if no name column matched, assume column 0 is medName
   if (map.medName === undefined && headers.length > 0) map.medName = 0;
@@ -285,34 +296,56 @@ async function parseXlsxFile(file: File): Promise<string[][]> {
   return matrix;
 }
 
-export async function parseSpreadsheetFile(file: File): Promise<ParsedSheetRow[]> {
+export interface ParsedSheetFile {
+  rows: ParsedSheetRow[];
+  /** Header cells found in the first non-empty line, for diagnostics in the review screen. */
+  headers: string[];
+  /** True when the sheet carries a discount column, which this importer does not apply. */
+  hasDiscountColumn: boolean;
+}
+
+/** Reads a sheet and also reports what the header row looked like. */
+export async function parseSpreadsheetFileDetailed(file: File): Promise<ParsedSheetFile> {
   const lower = (file.name || '').toLowerCase();
+  let matrix: string[][];
   if (lower.endsWith('.xlsx')) {
-    const matrix = await parseXlsxFile(file);
-    return rowsToParsed(matrix);
-  }
-  const buf = await file.arrayBuffer();
-  let text = new TextDecoder('utf-8').decode(buf);
-  // Auto-fallback to Arabic Windows-1256 if replacement char appears (Excel Arabic CSV)
-  if (text.includes('\uFFFD')) {
-    try {
-      text = new TextDecoder('windows-1256').decode(buf);
-    } catch {
-      /* keep utf-8 */
+    matrix = await parseXlsxFile(file);
+  } else {
+    const buf = await file.arrayBuffer();
+    let text = new TextDecoder('utf-8').decode(buf);
+    // Auto-fallback to Arabic Windows-1256 if replacement char appears (Excel Arabic CSV)
+    if (text.includes('\uFFFD')) {
+      try {
+        text = new TextDecoder('windows-1256').decode(buf);
+      } catch {
+        /* keep utf-8 */
+      }
     }
+    matrix = parseDelimitedText(text);
   }
-  const matrix = parseDelimitedText(text);
-  return rowsToParsed(matrix);
+  const firstFilled = matrix.find((r) => r.some((cell) => String(cell || '').trim().length > 0)) || [];
+  const headers = firstFilled.map((h) => String(h || '').trim()).filter(Boolean);
+  const hasDiscountColumn = headers.some((h) =>
+    HEADER_ALIASES.discountPct.some((alias) => normalizeHeader(h) === alias || normalizeHeader(h).includes(alias))
+  );
+  return { rows: rowsToParsed(matrix), headers, hasDiscountColumn };
+}
+
+export async function parseSpreadsheetFile(file: File): Promise<ParsedSheetRow[]> {
+  const parsed = await parseSpreadsheetFileDetailed(file);
+  return parsed.rows;
 }
 
 export function downloadPharmacyStockTemplateCsv(mode: 'pharmacy' | 'warehouse' = 'pharmacy'): void {
+  // The header matches exactly what the importer reads: no discount column, because the
+  // importer does not apply a sheet discount to the shelf price.
   const header =
     mode === 'warehouse'
-      ? 'اسم الدواء,الباركود,سعر الجمهور,نسبة الخصم,الكمية المتاحة'
+      ? 'اسم الدواء,الباركود,سعر الجمهور,الكمية المتاحة'
       : 'اسم الدواء,الباركود,الكمية,تاريخ الصلاحية,سعر الشراء,سعر البيع,الحد الأدنى,السحب اليومي';
   const sample =
     mode === 'warehouse'
-      ? '\nAugmentin 1g,622100000001,115,24,120\nPanadol Extra,622100000002,48,20,250'
+      ? '\nAugmentin 1g,622100000001,115,120\nPanadol Extra,622100000002,48,250'
       : '\nAugmentin 1g,622100000001,15,2027-06-30,88,115,5,2\nPanadol Extra,622100000002,30,2027-02-15,38,48,8,3';
   const blob = new Blob(['\uFEFF' + header + sample], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);

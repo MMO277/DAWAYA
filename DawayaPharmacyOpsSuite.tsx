@@ -3,7 +3,9 @@ import SmartChoiceSelect from './SmartChoiceSelect';
 import { Link } from 'react-router-dom';
 import { UnslopIcon } from './UnslopIcons';
 import { PharmacyDecisionCard, solvePharmacyOperationalDecisions } from './dawayaDecisionEngine';
-import { downloadPharmacyStockTemplateCsv, exportCoreDecisionPlanCsv, exportPharmacyStockCsv, parseSpreadsheetFile } from './pharmacySheetImporter';
+import { downloadPharmacyStockTemplateCsv, exportCoreDecisionPlanCsv, exportPharmacyStockCsv, parseSpreadsheetFileDetailed } from './pharmacySheetImporter';
+import PharmacySheetImportReview from './PharmacySheetImportReview';
+import { SheetMedRef, SheetRowPlan, planSheetImport, sheetRowKey } from './pharmacySheetImportPlan';
 import {
   getDawayaSearchSuggestions,
   useDawayaDrugDatabase,
@@ -21,6 +23,7 @@ import {
   unitsToBaseTablets,
   useDawayaCommerce,
   splitOrdersByArchive,
+  summarizeOrderLines,
 } from './dawayaCommerceStore';
 
 export interface DawayaPharmacyOpsSuiteProps {
@@ -66,6 +69,8 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
   const [openChatOrderId, setOpenChatOrderId] = useState<string | null>(null);
   const [orderChatInputs, setOrderChatInputs] = useState<Record<string, string>>({});
   const [rejectingOrderId, setRejectingOrderId] = useState<string | null>(null);
+  const [courierPick, setCourierPick] = useState<Record<string, string>>({});
+  const [courierEditingId, setCourierEditingId] = useState<string | null>(null);
   const [rejectReasonDraft, setRejectReasonDraft] = useState('الدواء غير متوفر حالياً بالصيدلية');
   const [medSearch, setMedSearch] = useState('');
   const [selectedMedId, setSelectedMedId] = useState('');
@@ -82,6 +87,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
   const [promoMax, setPromoMax] = useState('1');
   const [deliveryDraft, setDeliveryDraft] = useState(String(ph?.deliveryFee ?? 0));
   const [toast, setToast] = useState('');
+  const [sheetImport, setSheetImport] = useState<{ fileName: string; plan: SheetRowPlan[]; hasDiscountColumn: boolean } | null>(null);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
     try {
       return localStorage.getItem('dawaya_pharmacy_alert_sound_v1') !== '0';
@@ -191,6 +197,87 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [myOrders.length, myRxThreads.length, phIdSafe]);
+
+  /**
+   * Stock moves that only the pharmacy is allowed to write.
+   * The customer's decline and the courier's return are recorded on the order by
+   * those accounts; commercePharmacies belongs to the pharmacy tenant, so the
+   * pharmacy client is what writes the units back into shelf stock, once per order.
+   */
+  useEffect(() => {
+    if (!ph) return;
+    const now = Date.now();
+    const needsReturnStock = (o: (typeof myOrders)[number]) =>
+      !o.stockReturnAppliedAt && (o.items || []).some((it) => (it.returnedQty || 0) > 0);
+    const needsDeclineStock = (o: (typeof myOrders)[number]) =>
+      Boolean(o.deducted) && o.status === 'customer_declined' && !o.stockRestoreAppliedAt;
+
+    const returns = myOrders.filter(needsReturnStock);
+    const declines = myOrders.filter(needsDeclineStock);
+    if (returns.length === 0 && declines.length === 0) return;
+
+    updateState((prev) => {
+      const nextInvs = { ...prev.inventories };
+      const phInv = { ...(nextInvs[ph.id] || {}) };
+      const nextLedger = [...(prev.stockLedger[ph.id] || [])];
+
+      let seq = 0;
+      const addUnits = (
+        medId: string,
+        medName: string,
+        unit: 'box' | 'strip' | 'tablet',
+        qty: number,
+        note: string,
+        label = 'مرتجع'
+      ) => {
+        if (qty <= 0) return;
+        seq += 1;
+        const existing = phInv[medId] || { shelfUnits: 0, warehouseBoxes: 0, outOfStock: false };
+        const tabs = unitsToBaseTablets(prev, ph.id, medId, unit, qty);
+        phInv[medId] = { ...existing, shelfUnits: existing.shelfUnits + tabs, outOfStock: false };
+        nextLedger.unshift({
+          id: `mv-auto-${now}-${seq}-${medId}`,
+          type: 'return',
+          medName,
+          delta: `+${qty} ${COMMERCE_UNIT_LABELS[unit]} (${label})`,
+          note,
+          time: 'الآن',
+        });
+      };
+
+      returns.forEach((o) => {
+        (o.items || []).forEach((it) => {
+          if ((it.returnedQty || 0) > 0) {
+            addUnits(it.medId, it.medName, it.unit, Number(it.returnedQty), `مرتجع طلب ${o.id}: ${o.returnNote || 'تسليم بمرتجع'}`);
+          }
+        });
+      });
+
+      declines.forEach((o) => {
+        (o.items || []).forEach((it) => {
+          if (it.availability !== 'unavailable' && Number(it.qty) > 0) {
+            addUnits(it.medId, it.medName, it.unit, Number(it.qty), `العميل رفض الطلب ${o.id} — رجع للمخزون`, 'رفض عميل');
+          }
+        });
+      });
+
+      nextInvs[ph.id] = phInv;
+      const touchedReturns = new Set(returns.map((o) => o.id));
+      const touchedDeclines = new Set(declines.map((o) => o.id));
+
+      return {
+        ...prev,
+        inventories: nextInvs,
+        stockLedger: { ...prev.stockLedger, [ph.id]: nextLedger },
+        orders: prev.orders.map((o) => {
+          if (touchedReturns.has(o.id)) return { ...o, stockReturnAppliedAt: now };
+          if (touchedDeclines.has(o.id)) return { ...o, stockRestoreAppliedAt: now };
+          return o;
+        }),
+      };
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [myOrders, ph]);
 
   if (!ph) {
     return (
@@ -322,21 +409,19 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
       nextInvs[ph.id] = phInv;
 
       const isPartial = mode === 'partial' && (unavailableItems.length > 0 || altItems.length > 0);
-      const recalculatedCash = isPartial
-        ? Math.max(
-            0,
-            Math.round(
-              availableItems.reduce((sum, it) => sum + Number(it.unitPrice || 0) * Number(it.qty || 1), 0) * 100
-            ) / 100
-          )
-        : target.collectedCash;
+      // Charge every line that is still being handed over: available + substitute.
+      // Only `unavailable` lines are dropped, and the dropped amount is reported.
+      const partialSummary = summarizeOrderLines(updatedItems);
+      const recalculatedCash = isPartial ? Math.max(0, partialSummary.chargeable) : target.collectedCash;
 
       const parts: string[] = [];
       if (isPartial) {
         parts.push('تم تجهيز الأصناف المتوفرة من طلبك.');
         if (unavailableItems.length > 0) {
           parts.push(`غير متوفر حالياً: ${unavailableItems.map((i) => i.medName).join('، ')}.`);
+          parts.push(`تم خصم ${partialSummary.deduction} ج.م من الإجمالي، والمطلوب من المندوب ${recalculatedCash} ج.م.`);
         }
+        parts.push('الطلب محتاج موافقتك من شاشة طلباتك: وافق عليه أو ارفضه ونرجّع المخزون.');
         if (altItems.length > 0) {
           parts.push(
             `بدائل مقترحة: ${altItems
@@ -371,7 +456,9 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                 ...o,
                 items: updatedItems,
                 collectedCash: recalculatedCash,
-                status: isPartial ? 'partial_ready' : 'ready',
+                status: isPartial ? 'awaiting_customer' : 'ready',
+                customerApproval: isPartial ? 'pending' : undefined,
+                customerDecidedAt: undefined,
                 deducted: true,
                 locationRevealed: true,
                 chatExpiresAt: now + ORDER_CHAT_TTL_MS,
@@ -391,7 +478,37 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
         ),
       };
     });
-    notify(mode === 'partial' ? `تم تجهيز الأصناف المتوفرة وإبلاغ المريض بالنواقص للطلب ${orderId}` : `تمت الموافقة على ${orderId} وخصم المخزون وإظهار العنوان والرقم تلقائيًا`);
+    notify(
+      mode === 'partial'
+        ? `تم تجهيز الأصناف المتوفرة وإرسال الطلب ${orderId} لموافقة العميل`
+        : `تمت الموافقة على ${orderId} وخصم المخزون وإظهار العنوان والرقم تلقائيًا`
+    );
+  };
+
+  /**
+   * Picks the courier for one order. `courierUid` is written from the courier's
+   * linked login so the courier rules can scope the order to that account.
+   */
+  const assignCourierToOrder = (orderId: string, courierRecordId: string) => {
+    const courier = myCouriers.find((c) => c.id === courierRecordId) || null;
+    if (!courier) return;
+    const now = Date.now();
+    updateState((prev) => ({
+      ...prev,
+      orders: prev.orders.map((o) =>
+        o.id === orderId
+          ? {
+              ...o,
+              courierId: courier.id,
+              courierUid: courier.uid || '',
+              courierAssignedAt: now,
+              updatedAt: now,
+            }
+          : o
+      ),
+    }));
+    setCourierEditingId(null);
+    notify(`تم تعيين ${courier.name} لتوصيل الطلب ${orderId}`);
   };
 
   const rejectOrder = (orderId: string, reason: string) => {
@@ -580,90 +697,208 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
     }, 120);
   };
 
+  const sheetImportSuggest = (query: string, limit: number): SheetMedRef[] => {
+    const dbList = Array.isArray(allDbMeds) ? allDbMeds : [];
+    if (!dbList.length) return [];
+    return getDawayaSearchSuggestions(dbList, query, limit).items as unknown as SheetMedRef[];
+  };
+
+  /**
+   * Reads the sheet and builds a review plan. Nothing is written here: the pharmacist
+   * confirms the bindings first, so a wrong match can never silently change stock.
+   */
   const handleBulkStockSheetImport = async (file: File) => {
     try {
-      const rows = await parseSpreadsheetFile(file);
-      if (rows.length === 0) {
-        notify('الملف فارغ أو لم يتم التعرف على الأعمدة — جرّب تحميل النموذج الجاهز.');
+      const parsed = await parseSpreadsheetFileDetailed(file);
+      if (parsed.rows.length === 0) {
+        notify('الملف فاضي أو الأعمدة مش مفهومة — نزّل النموذج الجاهز من نفس الشاشة وجرّب تاني.');
         return;
       }
-      let matchedCount = 0;
-      const now = Date.now();
       const dbList = Array.isArray(allDbMeds) ? allDbMeds : [];
-      const byBarcode = new Map<string, (typeof dbList)[number]>();
-      const byName = new Map<string, (typeof dbList)[number]>();
-      for (const m of dbList) {
-        if (m.b) byBarcode.set(String(m.b).trim(), m);
-        if (m.n) byName.set(m.n.toLowerCase().trim(), m);
-        if (m.a) byName.set(m.a.toLowerCase().trim(), m);
-      }
-
-      updateState((prev) => {
-        const nextInvs = { ...prev.inventories };
-        const phInv = { ...(nextInvs[ph.id] || {}) };
-        const nextRules = { ...prev.unitRules };
-        const phRules = { ...(nextRules[ph.id] || {}) };
-        const nextLedger = [...(prev.stockLedger[ph.id] || [])];
-
-        rows.forEach((r, idx) => {
-          const hit =
-            (r.barcode && byBarcode.get(r.barcode)) ||
-            (r.medName && byName.get(r.medName.toLowerCase())) ||
-            (r.medName ? getDawayaSearchSuggestions(dbList, r.medName, 1).items[0] : undefined);
-          const medId = hit?.i || `custom-${now}-${idx}`;
-          const medName = hit ? hit.a || hit.n : r.medName || r.barcode;
-          if (hit) matchedCount++;
-
-          const retailPrice = r.publicPrice > 0 ? r.publicPrice : Number(hit?.p) || 50;
-          if (!phRules[medId]) {
-            phRules[medId] = {
-              boxPrice: retailPrice,
-              looseBoxBase: retailPrice,
-              stripsPerBox: 2,
-              tabsPerStrip: 10,
-              allowStrip: true,
-              allowTablet: false,
-            };
-          } else if (r.publicPrice > 0) {
-            phRules[medId] = { ...phRules[medId], boxPrice: retailPrice };
-          }
-
-          const cur = phInv[medId] || { shelfUnits: 0, warehouseBoxes: 0, outOfStock: false };
-          const addTabs = unitsToBaseTablets(prev, ph.id, medId, 'box', Math.max(0, r.qty));
-          phInv[medId] = {
-            ...cur,
-            shelfUnits: addTabs,
-            outOfStock: r.qty <= 0,
-            expiryDate: r.expiryDate || cur.expiryDate,
-            costPrice: r.costPrice > 0 ? r.costPrice : cur.costPrice,
-            minShelfBoxes: r.minShelfBoxes || cur.minShelfBoxes || 5,
-            dailyVelocity: r.dailyVelocity || cur.dailyVelocity || 1,
-          };
-          if (idx < 25) {
-            nextLedger.unshift({
-              id: `mv-imp-${now}-${idx}`,
-              type: 'receive',
-              medName,
-              delta: `+${r.qty} علبة (استيراد شيت)`,
-              note: `استيراد تلقائي من ${file.name}`,
-              time: 'الآن',
-            });
-          }
-        });
-
-        nextInvs[ph.id] = phInv;
-        nextRules[ph.id] = phRules;
-        return {
-          ...prev,
-          inventories: nextInvs,
-          unitRules: nextRules,
-          stockLedger: { ...prev.stockLedger, [ph.id]: nextLedger.slice(0, 120) },
-        };
+      const inv = state.inventories[ph.id] || {};
+      const rules = state.unitRules[ph.id] || {};
+      const existingBoxes: Record<string, number> = {};
+      const existingPrices: Record<string, number> = {};
+      Object.keys(inv).forEach((medId) => {
+        const st = inv[medId];
+        const rule = rules[medId];
+        const tabsPerBox = Math.max(1, (rule?.stripsPerBox || 2) * (rule?.tabsPerStrip || 10));
+        existingBoxes[medId] = Math.round(((st?.shelfUnits || 0) / tabsPerBox) * 10) / 10;
+        existingPrices[medId] = Number(rule?.boxPrice || 0);
       });
-      notify(`تم فك الملف واستيراد ${rows.length} صنف بنجاح (تمت مطابقة ${matchedCount} مع موسوعة دوايا) وتغذية مركز القرارات!`);
+      const plan = planSheetImport({
+        rows: parsed.rows,
+        meds: dbList as unknown as SheetMedRef[],
+        savedMappings: (state.sheetMappings || {})[ph.id] || {},
+        existingBoxes,
+        existingPrices,
+        suggest: sheetImportSuggest,
+      });
+      setSheetImport({ fileName: file.name, plan, hasDiscountColumn: parsed.hasDiscountColumn });
     } catch (err) {
       notify((err as Error)?.message || 'تعذر قراءة الملف — تأكد أنه بصيغة .xlsx أو .csv');
     }
+  };
+
+  /** Binds one sheet line to a catalogue item the pharmacist picked (or accepted). */
+  const resolveSheetRow = (line: number, med: SheetMedRef) => {
+    const rule = state.unitRules[ph.id]?.[med.i];
+    const st = state.inventories[ph.id]?.[med.i];
+    const tabsPerBox = Math.max(1, (rule?.stripsPerBox || 2) * (rule?.tabsPerStrip || 10));
+    const oldBoxes = Math.round(((st?.shelfUnits || 0) / tabsPerBox) * 10) / 10;
+    const oldPrice = Number(rule?.boxPrice || 0);
+    setSheetImport((prev) =>
+      prev
+        ? {
+            ...prev,
+            plan: prev.plan.map((p) =>
+              p.line === line
+                ? {
+                    ...p,
+                    kind: 'mapped' as const,
+                    medId: med.i,
+                    medName: med.a || med.n || med.i,
+                    score: 1,
+                    suggestionId: undefined,
+                    suggestionName: undefined,
+                    note: 'اختيار يدوي من موسوعة دوايا',
+                    oldBoxes,
+                    oldPrice,
+                  }
+                : p
+            ),
+          }
+        : prev
+    );
+  };
+
+  /** Leaves a sheet line out of the import entirely. */
+  const skipSheetRow = (line: number) => {
+    setSheetImport((prev) =>
+      prev
+        ? {
+            ...prev,
+            plan: prev.plan.map((p) =>
+              p.line === line
+                ? { ...p, kind: 'ignored' as const, medId: undefined, medName: undefined, note: 'تجاهلته بنفسك' }
+                : p
+            ),
+          }
+        : prev
+    );
+  };
+
+  /**
+   * Writes only the confirmed rows, in one state update, so the new prices and shelf
+   * quantities are live for customers straight away (the same path as a manual stock edit).
+   * The sheet quantity is the shelf truth, so re-importing the same sheet writes the same
+   * numbers and produces no new ledger rows.
+   */
+  const confirmSheetImport = () => {
+    if (!sheetImport) return;
+    const fileName = sheetImport.fileName;
+    const ready = sheetImport.plan.filter(
+      (p) => p.medId && p.kind !== 'ignored' && p.kind !== 'unmatched' && p.kind !== 'review'
+    );
+    if (ready.length === 0) return;
+    const dbList = Array.isArray(allDbMeds) ? allDbMeds : [];
+    const metaById = new Map<string, { name: string; price: number }>();
+    dbList.forEach((m) => metaById.set(m.i, { name: m.a || m.n || m.i, price: Number(m.p) || 0 }));
+    const now = Date.now();
+    let wrote = 0;
+    let changedRows = 0;
+
+    updateState((prev) => {
+      const nextInvs = { ...prev.inventories };
+      const phInv = { ...(nextInvs[ph.id] || {}) };
+      const nextRules = { ...prev.unitRules };
+      const phRules = { ...(nextRules[ph.id] || {}) };
+      const nextLedger = [...(prev.stockLedger[ph.id] || [])];
+      const nextMappings = { ...(prev.sheetMappings || {}) };
+      const phMappings = { ...(nextMappings[ph.id] || {}) };
+      const seenMedIds = new Set<string>();
+
+      ready.forEach((p, idx) => {
+        const medId = p.medId as string;
+        // Two sheet lines bound to the same item: the first line wins, like the duplicate rule.
+        if (seenMedIds.has(medId)) return;
+        seenMedIds.add(medId);
+        const meta = metaById.get(medId);
+        const medName = p.medName || meta?.name || medId;
+        const cur = phInv[medId] || { shelfUnits: 0, warehouseBoxes: 0, outOfStock: false };
+        const existingRule = phRules[medId];
+        const tabsPerBox = Math.max(1, (existingRule?.stripsPerBox || 2) * (existingRule?.tabsPerStrip || 10));
+        const oldBoxes = Math.round(((cur.shelfUnits || 0) / tabsPerBox) * 10) / 10;
+        const oldPrice = Number(existingRule?.boxPrice || 0);
+        const newBoxes = Math.max(0, p.newBoxes);
+
+        if (!existingRule) {
+          const basePrice = p.newPrice > 0 ? p.newPrice : meta?.price || 50;
+          phRules[medId] = {
+            boxPrice: basePrice,
+            looseBoxBase: basePrice,
+            stripsPerBox: 2,
+            tabsPerStrip: 10,
+            allowStrip: true,
+            allowTablet: false,
+          };
+        } else if (p.newPrice > 0) {
+          phRules[medId] = { ...existingRule, boxPrice: p.newPrice };
+        }
+
+        phInv[medId] = {
+          ...cur,
+          shelfUnits: newBoxes * tabsPerBox,
+          outOfStock: newBoxes <= 0,
+          expiryDate: p.row.expiryDate || cur.expiryDate,
+          costPrice: p.row.costPrice > 0 ? p.row.costPrice : cur.costPrice,
+          minShelfBoxes: p.row.minShelfBoxes || cur.minShelfBoxes || 5,
+          dailyVelocity: p.row.dailyVelocity || cur.dailyVelocity || 1,
+        };
+        phMappings[sheetRowKey(p.row)] = medId;
+        wrote += 1;
+
+        const delta = Math.round((newBoxes - oldBoxes) * 10) / 10;
+        const priceNote =
+          p.newPrice <= 0 || p.newPrice === oldPrice
+            ? ''
+            : oldPrice > 0
+              ? ` — السعر من ${oldPrice} لـ ${p.newPrice} ج.م`
+              : ` — السعر ${p.newPrice} ج.م`;
+        if (delta !== 0 || priceNote) {
+          changedRows += 1;
+          nextLedger.unshift({
+            id: `mv-imp-${now}-${idx}`,
+            type: 'receive',
+            medName,
+            delta:
+              delta === 0
+                ? 'بدون تغيير في الرصيد'
+                : delta > 0
+                  ? `+${delta} علبة (استيراد شيت)`
+                  : `ناقص ${Math.abs(delta)} علبة (استيراد شيت)`,
+            note: `الشيت قال ${newBoxes} علبة، كان في الرف ${oldBoxes} — استبدال من ${fileName}${priceNote}`,
+            time: 'الآن',
+          });
+        }
+      });
+
+      nextInvs[ph.id] = phInv;
+      nextRules[ph.id] = phRules;
+      nextMappings[ph.id] = phMappings;
+      return {
+        ...prev,
+        inventories: nextInvs,
+        unitRules: nextRules,
+        sheetMappings: nextMappings,
+        stockLedger: { ...prev.stockLedger, [ph.id]: nextLedger.slice(0, 200) },
+      };
+    });
+
+    setSheetImport(null);
+    notify(
+      `تم حفظ ${wrote} صنف من الشيت — ${changedRows} صنف اتغير رصيده أو سعره، والباقي كان مطابق. الأسعار والأرصدة ظاهرة للعملاء دلوقتي.`
+    );
   };
 
   const calc = selectedMedId ? computeUnitPricing(state, ph.id, selectedMedId, selectedMedPrice) : null;
@@ -778,6 +1013,23 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
         <div style={{ background: '#0D1F38', color: '#FFFFFF', borderRight: '4px solid #138866', padding: '10px 14px', borderRadius: '12px', fontSize: '0.82rem', fontWeight: 700 }}>
           {toast}
         </div>
+      )}
+
+      {sheetImport && (
+        <PharmacySheetImportReview
+          fileName={sheetImport.fileName}
+          plan={sheetImport.plan}
+          suggest={sheetImportSuggest}
+          onResolve={resolveSheetRow}
+          onSkip={skipSheetRow}
+          onConfirm={confirmSheetImport}
+          onCancel={() => setSheetImport(null)}
+          notice={
+            sheetImport.hasDiscountColumn
+              ? 'الشيت فيه عمود خصم — الاستيراد مش بيطبّق الخصم، سعر البيع اللي في الشيت هو اللي هيتسجل زي ما هو.'
+              : undefined
+          }
+        />
       )}
 
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', borderBottom: '1px solid #E2E8F0', paddingBottom: '12px' }}>
@@ -1068,8 +1320,31 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                 const st = getItemAvail(o.id, `${it.medId}-${idx}`, it.availability);
                 return st === 'unavailable' || st === 'alternative';
               });
+              const liveSummary = summarizeOrderLines(
+                (o.items || []).map((it, idx) => ({
+                  ...it,
+                  availability: getItemAvail(o.id, `${it.medId}-${idx}`, it.availability),
+                }))
+              );
+              const confirmedSummary = summarizeOrderLines(o.items || []);
+              const assignedCourier = myCouriers.find((c) => c.id === o.courierId) || null;
+              const courierStateLabel = !assignedCourier
+                ? 'غير معيّن'
+                : o.status === 'picked_up'
+                ? 'مع المندوب في الطريق'
+                : o.status === 'delivered'
+                ? 'تم التسليم'
+                : o.status === 'partial_return' || o.status === 'returned'
+                ? 'تسليم بمرتجع'
+                : o.status === 'ready' || o.status === 'partial_ready'
+                ? 'جاهز للاستلام من الصيدلية'
+                : o.status === 'awaiting_customer'
+                ? 'بانتظار موافقة العميل'
+                : 'بانتظار تأكيد الصيدلية';
               const statusLabelMap: Record<string, { label: string; bg: string; color: string }> = {
                 pending: { label: 'طلب جديد', bg: '#FEF3C7', color: '#92400E' },
+                awaiting_customer: { label: 'بانتظار موافقة العميل', bg: '#FEF3C7', color: '#92400E' },
+                customer_declined: { label: 'العميل رفض — رجع للمخزون', bg: '#FEE2E2', color: '#991B1B' },
                 ready: { label: 'تم التأكيد والتجهيز', bg: '#D1FAE5', color: '#065F46' },
                 partial_ready: { label: 'تجهيز المتوفر (نواقص)', bg: '#FEF3C7', color: '#92400E' },
                 rejected: { label: 'تم الاعتذار / مرفوض', bg: '#FEE2E2', color: '#991B1B' },
@@ -1089,8 +1364,20 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                         <strong style={{ color: '#0D1F38', fontSize: '0.92rem' }}>{o.patientName}</strong>
                         <span style={{ fontSize: '0.74rem', color: '#64748B', marginInlineStart: '6px' }}>({o.id})</span>
                         <div style={{ fontSize: '0.78rem', color: '#0097A7', fontWeight: 800 }}>
-                          الإجمالي: {o.collectedCash} ج.م
+                          {o.status === 'pending'
+                            ? `الإجمالي المتوقع بعد التأكيد: ${liveSummary.chargeable} ج.م`
+                            : `الإجمالي: ${o.collectedCash} ج.م`}
                         </div>
+                        {o.status === 'pending' && liveSummary.deduction > 0 && (
+                          <div style={{ fontSize: '0.74rem', color: '#B91C1C', fontWeight: 800 }}>
+                            يتخصم {liveSummary.deduction} ج.م ({liveSummary.unavailableCount} صنف غير متوفر) — الأصلي {liveSummary.gross} ج.م
+                          </div>
+                        )}
+                        {o.status !== 'pending' && confirmedSummary.deduction > 0 && (
+                          <div style={{ fontSize: '0.74rem', color: '#B91C1C', fontWeight: 800 }}>
+                            اتخصم {confirmedSummary.deduction} ج.م (صنف غير متوفر) — الأصلي {confirmedSummary.gross} ج.م
+                          </div>
+                        )}
                       </div>
                       <button
                         type="button"
@@ -1214,6 +1501,104 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                       ? `العنوان والرقم: ${o.savedAddress} — موبايل: ${o.savedPhone}`
                       : `موبايل العميل: ${o.savedPhone || 'يظهر بعد التأكيد'} — العنوان الكامل يظهر تلقائيًا فور تأكيد الطلب.`}
                   </div>
+
+                  {o.status === 'awaiting_customer' && (
+                    <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#FFFBEB', color: '#92400E', border: '1px solid #FDE68A' }}>
+                      الطلب اتبعت للعميل عشان يوافق على المتوفر — لو رفض، الطلب بيتقفل والمخزون بيرجع تلقائيًا للرف.
+                    </div>
+                  )}
+
+                  {o.customerApproval === 'approved' && o.status !== 'awaiting_customer' && (
+                    <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#ECFDF5', color: '#065F46', border: '1px solid #A7F3D0' }}>
+                      العميل وافق على المتوفر — جاهز للتسليم للمندوب.
+                    </div>
+                  )}
+
+                  {/* Courier assignment + live delivery state */}
+                  <div style={{ border: '1px solid #E2E8F0', borderRadius: '10px', padding: '10px', display: 'grid', gap: '8px', background: '#F8FAFC' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                      <span style={{ fontSize: '0.78rem', fontWeight: 900, color: '#0D1F38' }}>المندوب المسؤول عن التوصيل</span>
+                      <span
+                        style={{
+                          fontSize: '0.72rem',
+                          fontWeight: 800,
+                          padding: '3px 8px',
+                          borderRadius: '7px',
+                          background: !assignedCourier
+                            ? '#FEF3C7'
+                            : o.status === 'picked_up'
+                            ? '#E0F2FE'
+                            : o.status === 'delivered' || o.status === 'partial_return' || o.status === 'returned'
+                            ? '#D1FAE5'
+                            : '#E6F4EF',
+                          color: !assignedCourier
+                            ? '#92400E'
+                            : o.status === 'picked_up'
+                            ? '#075985'
+                            : o.status === 'delivered' || o.status === 'partial_return' || o.status === 'returned'
+                            ? '#065F46'
+                            : '#0F6E52',
+                        }}
+                      >
+                        {courierStateLabel}
+                      </span>
+                    </div>
+
+                    {assignedCourier ? (
+                      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                        <div>
+                          <div style={{ fontWeight: 800, fontSize: '0.84rem', color: '#0D1F38' }}>{assignedCourier.name}</div>
+                          <div style={{ fontSize: '0.76rem', color: '#0097A7', fontWeight: 700 }} dir="ltr">
+                            {assignedCourier.phone}
+                          </div>
+                          <div style={{ fontSize: '0.74rem', color: '#64748B' }}>{assignedCourier.area}</div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setCourierEditingId(courierEditingId === o.id ? null : o.id)}
+                          style={{ background: '#FFFFFF', color: '#0D1F38', border: '1px solid #CBD5E1', borderRadius: '9px', padding: '6px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer' }}
+                        >
+                          {courierEditingId === o.id ? 'إلغاء' : 'تغيير المندوب'}
+                        </button>
+                      </div>
+                    ) : (
+                      <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#B45309' }}>
+                        مفيش مندوب معيّن للطلب ده — عيّن مندوب قبل التسليم عشان يظهر في شاشته.
+                      </div>
+                    )}
+
+                    {(!assignedCourier || courierEditingId === o.id) &&
+                      (myCouriers.length === 0 ? (
+                        <span style={{ fontSize: '0.76rem', color: '#64748B' }}>أضف مندوب من تاب «المناديب» الأول.</span>
+                      ) : (
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+                          <select
+                            value={courierPick[o.id] || assignedCourier?.id || myCouriers[0].id}
+                            onChange={(e) => setCourierPick((prev) => ({ ...prev, [o.id]: e.target.value }))}
+                            style={{ flex: '0 1 240px', maxWidth: '240px', border: '1.5px solid #CBD5E1', borderRadius: '9px', padding: '7px 10px', fontSize: '0.78rem', fontWeight: 700, background: '#FFFFFF' }}
+                          >
+                            {myCouriers.map((c) => (
+                              <option key={c.id} value={c.id}>
+                                {c.name} — {c.area}
+                              </option>
+                            ))}
+                          </select>
+                          <button
+                            type="button"
+                            onClick={() => assignCourierToOrder(o.id, courierPick[o.id] || assignedCourier?.id || myCouriers[0].id)}
+                            style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '9px', padding: '7px 16px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer' }}
+                          >
+                            تعيين
+                          </button>
+                        </div>
+                      ))}
+                  </div>
+
+                  {o.returnNote && (
+                    <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#F3E8FF', color: '#6B21A8', border: '1px solid #E9D5FF' }}>
+                      مرتجع ورجع للمخزون: {o.returnNote}
+                    </div>
+                  )}
 
                   {o.status === 'rejected' && o.rejectionReason && (
                     <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#FEF2F2', color: '#991B1B', border: '1px solid #FECACA' }}>
@@ -1392,6 +1777,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                       returned: 'مرتجع',
                       partial_return: 'مرتجع جزئي',
                       partial_ready: 'مكتمل بنواقص',
+                      customer_declined: 'رفض العميل',
                     };
                     return (
                       <div key={o.id} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '9px 12px', fontSize: '0.78rem', color: '#475569' }}>
@@ -1400,6 +1786,11 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                         <span>{o.collectedCash} ج.م</span>
                         <span>{archiveLabel[o.status] || o.status}</span>
                         <span>{o.archivedAt ? new Date(o.archivedAt).toLocaleDateString('ar-EG') : o.time}</span>
+                        {o.returnNote && (
+                          <span style={{ flexBasis: '100%', color: '#6B21A8', fontWeight: 700 }}>
+                            مرتجع رجع للمخزون: {o.returnNote}
+                          </span>
+                        )}
                       </div>
                     );
                   })}
@@ -1680,7 +2071,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem', textAlign: 'right' }}>
                 <thead>
                   <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0' }}>
-                    <th style={{ padding: '10px' }}>كود الدواء</th>
+                    <th style={{ padding: '10px' }}>الدواء</th>
                     <th style={{ padding: '10px' }}>رصيد الرف الدقيق</th>
                     <th style={{ padding: '10px' }}>الحالة للعملاء</th>
                   </tr>
@@ -1688,7 +2079,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                 <tbody>
                   {myInventoryEntries.map(([medId, inv]) => (
                     <tr key={medId} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                      <td style={{ padding: '10px', fontWeight: 800 }}>{medId}</td>
+                      <td style={{ padding: '10px', fontWeight: 800 }}>{medNameById[medId]?.name || medId}</td>
                       <td style={{ padding: '10px', fontWeight: 700, color: '#138866' }}>{formatShelfBreakdown(state, ph.id, medId)}</td>
                       <td style={{ padding: '10px' }}>
                         <button

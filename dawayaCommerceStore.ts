@@ -13,16 +13,31 @@ import { db, configured } from './firebase';
 export type RetailUnit = 'box' | 'strip' | 'tablet';
 export type OrderStatus =
   | 'pending'
+  | 'awaiting_customer'
   | 'ready'
   | 'partial_ready'
   | 'rejected'
   | 'picked_up'
   | 'delivered'
   | 'partial_return'
-  | 'returned';
+  | 'returned'
+  | 'customer_declined';
 
-/** Statuses that still belong to a pharmacy's working list. */
-export const ACTIVE_ORDER_STATUSES: OrderStatus[] = ['pending', 'ready', 'partial_ready', 'picked_up'];
+/**
+ * Statuses that still belong to a pharmacy's working list.
+ * `awaiting_customer` stays here: the pharmacy still has stock set aside for it
+ * until the customer answers.
+ */
+export const ACTIVE_ORDER_STATUSES: OrderStatus[] = [
+  'pending',
+  'awaiting_customer',
+  'ready',
+  'partial_ready',
+  'picked_up',
+];
+
+/** The customer's answer to a reduced order (missing lines or a substitute). */
+export type CustomerApproval = 'pending' | 'approved' | 'declined';
 
 export type StockMovementType = 'receive' | 'online' | 'offline' | 'return';
 
@@ -55,6 +70,9 @@ export interface PharmacyCourier {
   phone: string;
   area: string;
   active: boolean;
+  /** Auth uid of the courier's own login, when the pharmacy linked one. */
+  uid?: string;
+  email?: string;
 }
 
 export interface UnitPricingRule {
@@ -159,6 +177,48 @@ export interface OrderLineItem {
   alternativeName?: string;
 }
 
+export interface OrderLineSummary {
+  /** Value of every line at its full requested quantity. */
+  gross: number;
+  /** What the customer is actually charged: everything except unavailable lines. */
+  chargeable: number;
+  /** gross - chargeable, i.e. the amount dropped for unavailable lines. */
+  deduction: number;
+  unavailableCount: number;
+  alternativeCount: number;
+}
+
+/**
+ * One place that turns order lines into money, so the pharmacy screen, the
+ * confirm action and the courier screen can never disagree about the total.
+ * Alternative lines are still sold (the substitute is handed over), so only
+ * `unavailable` lines are dropped from the charge.
+ */
+export function summarizeOrderLines(items: OrderLineItem[]): OrderLineSummary {
+  let gross = 0;
+  let chargeable = 0;
+  let unavailableCount = 0;
+  let alternativeCount = 0;
+  (items || []).forEach((it) => {
+    const lineTotal = Number(it.unitPrice || 0) * Number(it.qty || 0);
+    gross += lineTotal;
+    if (it.availability === 'unavailable') {
+      unavailableCount += 1;
+    } else {
+      chargeable += lineTotal;
+      if (it.availability === 'alternative') alternativeCount += 1;
+    }
+  });
+  const round = (n: number) => Math.round(n * 100) / 100;
+  return {
+    gross: round(gross),
+    chargeable: round(chargeable),
+    deduction: round(gross - chargeable),
+    unavailableCount,
+    alternativeCount,
+  };
+}
+
 export interface OrderChatMessage {
   id?: string;
   sender: 'patient' | 'pharmacist';
@@ -177,6 +237,17 @@ export interface DawayaCommerceOrder {
   pharmacyName: string;
   chainId?: string;
   courierId: string;
+  /** Auth uid of the assigned courier's login (used by the courier rules). */
+  courierUid?: string;
+  /** Set when a pharmacist explicitly picked the courier for this order. */
+  courierAssignedAt?: number;
+  /** The customer's answer to a reduced order: بانتظار / وافق / رفض. */
+  customerApproval?: CustomerApproval;
+  customerDecidedAt?: number;
+  /** Set by the pharmacy client once a courier return has been written to its stock. */
+  stockReturnAppliedAt?: number;
+  /** Set by the pharmacy client once a customer decline has been written to its stock. */
+  stockRestoreAppliedAt?: number;
   items: OrderLineItem[];
   total: number;
   collectedCash: number;
@@ -271,6 +342,12 @@ export interface DawayaCommerceState {
   unitRules: Record<string, Record<string, UnitPricingRule>>;
   inventories: Record<string, Record<string, PharmacyMedStock>>;
   stockLedger: Record<string, StockMovementEntry[]>;
+  /**
+   * Pharmacist decisions made while reviewing a stock-sheet import, kept per pharmacy:
+   * sheet row key (barcode:<code> or name:<normalised name>) -> medicine id.
+   * Saved so re-importing the same sheet binds the same item instead of creating duplicates.
+   */
+  sheetMappings: Record<string, Record<string, string>>;
   cart: UnifiedCartItem[];
   selectedPharmacyId: string;
   customerAddress: string;
@@ -357,6 +434,7 @@ export function createInitialCommerceState(): DawayaCommerceState {
     unitRules: {},
     inventories: {},
     stockLedger: {},
+    sheetMappings: {},
     cart: [],
     selectedPharmacyId: '',
     customerAddress: '',
@@ -415,6 +493,11 @@ export function getCommerceState(): DawayaCommerceState {
         ] as const;
         for (const key of listKeys) {
           if (!Array.isArray((memoryState as any)[key])) (memoryState as any)[key] = [];
+        }
+        const objectKeys = ['unitRules', 'inventories', 'stockLedger', 'sheetMappings'] as const;
+        for (const key of objectKeys) {
+          const val = (memoryState as any)[key];
+          if (!val || typeof val !== 'object' || Array.isArray(val)) (memoryState as any)[key] = {};
         }
         return memoryState;
       }
@@ -519,6 +602,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
     prev.unitRules !== next.unitRules ||
     prev.inventories !== next.inventories ||
     prev.stockLedger !== next.stockLedger ||
+    prev.sheetMappings !== next.sheetMappings ||
     prev.couriers !== next.couriers;
 
   if (phChanged) {
@@ -531,6 +615,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
         unitRules: next.unitRules[ph.id] || {},
         inventories: next.inventories[ph.id] || {},
         stockLedger: (next.stockLedger[ph.id] || []).slice(0, 60),
+        sheetMappings: next.sheetMappings[ph.id] || {},
         couriers: nextCouriers,
       };
       const prevPayload = prevPh
@@ -539,6 +624,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
             unitRules: prev.unitRules[ph.id] || {},
             inventories: prev.inventories[ph.id] || {},
             stockLedger: (prev.stockLedger[ph.id] || []).slice(0, 60),
+            sheetMappings: prev.sheetMappings[ph.id] || {},
             couriers: prevCouriers,
           }
         : null;
@@ -701,6 +787,7 @@ export function startCommerceRealtimeSync(): void {
           const nextRules = { ...prev.unitRules };
           const nextInv = { ...prev.inventories };
           const nextLedger = { ...prev.stockLedger };
+          const nextMappings = { ...prev.sheetMappings };
           const couriersByPh = new Map<string, PharmacyCourier[]>();
           prev.couriers.forEach((c) => {
             const arr = couriersByPh.get(c.pharmacyId) || [];
@@ -713,6 +800,7 @@ export function startCommerceRealtimeSync(): void {
               unitRules?: Record<string, UnitPricingRule>;
               inventories?: Record<string, PharmacyMedStock>;
               stockLedger?: StockMovementEntry[];
+              sheetMappings?: Record<string, string>;
               couriers?: PharmacyCourier[];
             };
             const id = d.id || dSnap.id;
@@ -727,6 +815,7 @@ export function startCommerceRealtimeSync(): void {
             if (d.unitRules) nextRules[id] = d.unitRules;
             if (d.inventories) nextInv[id] = d.inventories;
             if (Array.isArray(d.stockLedger)) nextLedger[id] = d.stockLedger;
+            if (d.sheetMappings && typeof d.sheetMappings === 'object') nextMappings[id] = d.sheetMappings;
             if (Array.isArray(d.couriers)) {
               const cleanedCouriers = d.couriers.filter(
                 (c) => c && !LEGACY_DEMO_COURIER_PHONES.has(String(c.phone || '').trim()) && !LEGACY_DEMO_COURIER_NAMES.has(String(c.name || '').trim())
@@ -740,6 +829,7 @@ export function startCommerceRealtimeSync(): void {
             delete nextRules[id];
             delete nextInv[id];
             delete nextLedger[id];
+            delete nextMappings[id];
             couriersByPh.delete(id);
             lastLocalPharmacyWrite.delete(id);
           });
@@ -753,6 +843,7 @@ export function startCommerceRealtimeSync(): void {
             unitRules: nextRules,
             inventories: nextInv,
             stockLedger: nextLedger,
+            sheetMappings: nextMappings,
             couriers: mergedCouriers,
           };
         });
