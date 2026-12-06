@@ -7,6 +7,7 @@ import {
   ensureOrderContacts,
   useDawayaCommerce,
   isOrderArchived,
+  requestServerStockReturn,
 } from './dawayaCommerceStore';
 
 export default function DawayaCourierPortal() {
@@ -104,7 +105,9 @@ export default function DawayaCourierPortal() {
                 collectedCash: netCash,
                 status: nextStatus,
                 returnNote: `${labels.join(' + ')} — ${returnReason}`,
-                stockReturnAppliedAt: undefined,
+                // 0 rather than undefined: a merge write would otherwise keep an older
+                // stamp and the return would never be applied again.
+                stockReturnAppliedAt: 0,
                 updatedAt: Date.now(),
               }
             : o
@@ -112,6 +115,7 @@ export default function DawayaCourierPortal() {
       };
     });
 
+    void requestServerStockReturn(returnOrder.id, 'return');
     setReturnOrder(null);
     notify('تم تسجيل المرتجع على الطلب — الكمية بترجع لرصيد رف الصيدلية تلقائيًا');
   };

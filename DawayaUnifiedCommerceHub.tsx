@@ -25,6 +25,7 @@ import {
   useDawayaCommerce,
   splitOrdersByArchive,
   summarizeOrderLines,
+  requestServerStockReturn,
 } from './dawayaCommerceStore';
 import { requestNotificationPermission } from './dawayaNotifications';
 import DawayaCommerceAlerts from './DawayaCommerceAlerts';
@@ -1373,6 +1374,8 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                                     : o
                                 ),
                               }));
+                              // The pharmacy may be shut: ask the server to put the units back.
+                              void requestServerStockReturn(ord.id, 'cancel');
                             }}
                             style={{ flex: 1, minWidth: '140px', background: '#FEF2F2', color: '#B91C1C', border: '1.5px solid #FCA5A5', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}
                           >

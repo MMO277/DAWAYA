@@ -11,7 +11,7 @@ import {
   Unsubscribe,
   where,
 } from 'firebase/firestore';
-import { db, configured } from './firebase';
+import { auth, db, configured } from './firebase';
 
 export type RetailUnit = 'box' | 'strip' | 'tablet';
 export type OrderStatus =
@@ -1264,6 +1264,31 @@ export function computeUnitPricing(
     stripPrice: round(effectiveLooseBase / strips),
     tabletPrice: round(effectiveLooseBase / totalTabs),
   };
+}
+
+/**
+ * Asks the server to put returned or cancelled units back on the pharmacy's shelf.
+ * Used where the pharmacy app may not be open at all: the courier after a return, and
+ * the customer after declining. Best effort on purpose: if the endpoint is down or not
+ * configured yet, the on-open catch-up hook still applies the same movement.
+ */
+export async function requestServerStockReturn(
+  orderId: string,
+  kind: 'return' | 'cancel'
+): Promise<boolean> {
+  try {
+    const user = auth?.currentUser;
+    if (!user) return false;
+    const token = await user.getIdToken();
+    const resp = await fetch('/api/stock-return', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ orderId, kind }),
+    });
+    return resp.ok;
+  } catch {
+    return false;
+  }
 }
 
 export function unitsToBaseTablets(
