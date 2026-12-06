@@ -404,12 +404,13 @@ function getRealDosageFormPhotoUrl(form?: string): string {
     return 'https://dkud4u09qff41.cloudfront.net/Products/42462444-f6f2-401b-9c40-8b358158e632.jpeg';
   }
   if (/syrup|susp|sol|شراب|معلق/.test(f)) {
-    return 'https://upload.wikimedia.org/wikipedia/commons/e/e5/Cough_medicine.jpg';
+    // No remote image: the vector fallback below draws the form itself, so nothing 404s.
+    return '';
   }
   if (/cap|softgel|كبسول/.test(f)) {
-    return 'https://upload.wikimedia.org/wikipedia/commons/2/2f/Fish_Oil_Capsules.jpg';
+    return '';
   }
-  return 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Biogesic_branded_paracetamol_500mg_%28500_side%29.jpg/320px-Biogesic_branded_paracetamol_500mg_%28500_side%29.jpg';
+  return '';
 }
 
 function OfflineMedicineVectorFallback({ form, size }: { form?: string; size: number }) {
