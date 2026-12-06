@@ -262,14 +262,15 @@ export async function onRequestGet(context) {
       // the answer separates "allowed to write" (409) from "not allowed" (403) without
       // changing a single document.
       const writeProbe = await fetch(
-        `${FIRESTORE_BASE}/commerceConfig/global?updateMask.fieldPaths=updatedAt&currentDocument.updateTime=1970-01-01T00%3A00%3A00Z`,
+        `${FIRESTORE_BASE}/commerceConfig/global?updateMask.fieldPaths=updatedAt&currentDocument.updateTime=2000-01-01T00%3A00%3A00.000000Z`,
         {
           method: 'PATCH',
           headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({ fields: { updatedAt: { integerValue: '1' } } }),
         }
       );
-      const writeState = `http_${writeProbe.status}`;
+      const writeState =
+        writeProbe.status === 409 ? 'allowed' : writeProbe.status === 403 ? 'denied' : `http_${writeProbe.status}`;
       return reply(
         { ok: true, configured, datastore: probe.ok ? 'ok' : `http_${probe.status}`, datastoreWrite: writeState },
         200,
