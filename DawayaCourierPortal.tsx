@@ -1,9 +1,10 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { solveCourierOptimalRoute } from './dawayaDecisionEngine';
 import { UnslopIcon } from './UnslopIcons';
 import {
   COMMERCE_UNIT_LABELS,
   DawayaCommerceOrder,
+  ensureOrderContacts,
   useDawayaCommerce,
   isOrderArchived,
 } from './dawayaCommerceStore';
@@ -21,6 +22,14 @@ export default function DawayaCourierPortal() {
     setToast(msg);
     window.setTimeout(() => setToast(''), 3400);
   };
+
+  // The customer's phone and address are in their own document now; the server only
+  // returns it once the pharmacy has accepted the order and the courier is assigned.
+  const activeOrderIds = (state.orders || []).filter((o) => !isOrderArchived(o)).map((o) => o.id);
+  useEffect(() => {
+    void ensureOrderContacts(activeOrderIds);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeOrderIds.join('|')]);
 
   if (!state.featureFlags.deliveryAndCourierEnabled) {
     return (
@@ -211,15 +220,15 @@ export default function DawayaCourierPortal() {
 
               <div style={{ background: '#ECFDF5', border: '1px solid #A7F3D0', borderRadius: '12px', padding: '12px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
                 <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#065F46' }}>
-                  العنوان: {o.savedAddress || 'غير متوفر'}
+                  العنوان: {state.orderContacts?.[o.id]?.address || o.savedAddress || 'غير متوفر'}
                 </div>
-                {o.savedPhone && (
+                {(state.orderContacts?.[o.id]?.phone || o.savedPhone) && (
                   <a
-                    href={`tel:${o.savedPhone}`}
+                    href={`tel:${state.orderContacts?.[o.id]?.phone || o.savedPhone}`}
                     style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#0D1F38', color: '#FFFFFF', padding: '8px 14px', borderRadius: '10px', textDecoration: 'none', fontWeight: 800, fontSize: '0.8rem' }}
                   >
                     <UnslopIcon name="phone" size={14} />
-                    <span dir="ltr">{o.savedPhone}</span>
+                    <span dir="ltr">{state.orderContacts?.[o.id]?.phone || o.savedPhone}</span>
                   </a>
                 )}
               </div>

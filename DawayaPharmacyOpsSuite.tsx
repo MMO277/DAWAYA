@@ -18,6 +18,7 @@ import {
   OrderItemAvailability,
   computeUnitPricing,
   encodePrivateOrderMsg,
+  ensureOrderContacts,
   formatShelfBreakdown,
   getRemainingChatHours,
   getVisibleOrderChat,
@@ -282,6 +283,21 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [myOrders, ph]);
 
+  /**
+   * The customer's phone and address live in their own document now, and the server only
+   * hands it over once the order is accepted. Ask for it as soon as an order reaches an
+   * accepted status instead of reading it off the order.
+   */
+  useEffect(() => {
+    const ids = myOrders
+      .filter((o) =>
+        ['ready', 'partial_ready', 'awaiting_customer', 'picked_up', 'delivered', 'partial_return', 'returned'].includes(o.status)
+      )
+      .map((o) => o.id);
+    void ensureOrderContacts(ids);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [myOrders.map((o) => `${o.id}:${o.status}`).join('|')]);
+
   if (!ph) {
     return (
       <section
@@ -394,6 +410,22 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
       const unavailableItems = updatedItems.filter((it) => it.availability === 'unavailable');
       const altItems = updatedItems.filter((it) => it.availability === 'alternative');
 
+      // The pharmacy's own prices win: what the patient submitted is only a quote.
+      const pricedItems = updatedItems.map((it) => {
+        const calc = computeUnitPricing(prev, ph.id, it.medId, Number(it.unitPrice) || 50);
+        const nextPrice =
+          it.unit === 'box' ? calc.boxPrice : it.unit === 'strip' ? calc.stripPrice : calc.tabletPrice;
+        return {
+          ...it,
+          unitPrice: Number.isFinite(nextPrice) && nextPrice > 0 ? nextPrice : Number(it.unitPrice) || 0,
+        };
+      });
+      // Orders created before the price breakdown existed keep the old cash behaviour.
+      const hasPriceShape =
+        typeof target.subtotal === 'number' &&
+        typeof target.discount === 'number' &&
+        typeof target.deliveryFee === 'number';
+
       if (!target.deducted) {
         availableItems.forEach((it) => {
           const cur = phInv[it.medId] || { shelfUnits: 0, warehouseBoxes: 0, outOfStock: false };
@@ -414,8 +446,21 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
       const isPartial = mode === 'partial' && (unavailableItems.length > 0 || altItems.length > 0);
       // Charge every line that is still being handed over: available + substitute.
       // Only `unavailable` lines are dropped, and the dropped amount is reported.
-      const partialSummary = summarizeOrderLines(updatedItems);
-      const recalculatedCash = isPartial ? Math.max(0, partialSummary.chargeable) : target.collectedCash;
+      const partialSummary = summarizeOrderLines(pricedItems);
+      const pricedSubtotal = Math.round(partialSummary.chargeable * 100) / 100;
+      const pricedDiscount = hasPriceShape
+        ? Math.min(Math.max(0, Number(target.discount) || 0), pricedSubtotal)
+        : 0;
+      const pricedDeliveryFee = hasPriceShape ? Math.max(0, Number(target.deliveryFee) || 0) : 0;
+      const pricedTotal = Math.max(
+        0,
+        Math.round((pricedSubtotal - pricedDiscount + pricedDeliveryFee) * 100) / 100
+      );
+      const recalculatedCash = hasPriceShape
+        ? pricedTotal
+        : isPartial
+        ? Math.max(0, partialSummary.chargeable)
+        : target.collectedCash;
 
       const parts: string[] = [];
       if (isPartial) {
@@ -457,7 +502,15 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
           o.id === orderId
             ? {
                 ...o,
-                items: updatedItems,
+                items: pricedItems,
+                ...(hasPriceShape
+                  ? {
+                      subtotal: pricedSubtotal,
+                      discount: pricedDiscount,
+                      deliveryFee: pricedDeliveryFee,
+                      total: pricedTotal,
+                    }
+                  : {}),
                 collectedCash: recalculatedCash,
                 status: isPartial ? 'awaiting_customer' : 'ready',
                 customerApproval: isPartial ? 'pending' : undefined,
@@ -1518,9 +1571,18 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
                   {/* Contact & Privacy Box */}
                   <div style={{ fontSize: '0.78rem', fontWeight: 700, padding: '8px 12px', borderRadius: '10px', background: o.locationRevealed ? '#ECFDF5' : '#F8FAFC', color: o.locationRevealed ? '#065F46' : '#475569', border: '1px solid #E2E8F0' }}>
-                    {o.locationRevealed
-                      ? `العنوان والرقم: ${o.savedAddress} — موبايل: ${o.savedPhone}`
-                      : 'بيانات العميل (الموبايل والعنوان) بتظهر هنا أوتوماتيك أول ما تأكد الطلب — لحد ساعتها مخفية زي ما وعدناه.'}
+                    {(() => {
+                      const oc = state.orderContacts?.[o.id];
+                      const phone = oc?.phone || o.savedPhone || '';
+                      const address = oc?.address || o.savedAddress || '';
+                      if (!o.locationRevealed) {
+                        return 'بيانات العميل (الموبايل والعنوان) بتظهر هنا أوتوماتيك أول ما تأكد الطلب — لحد ساعتها مخفية على السيرفر نفسه، مش على الشاشة بس.';
+                      }
+                      if (!phone && !address) {
+                        return 'الطلب قديم وبيانات العميل متسجلة على مستند الطلب القديم — لو مش ظاهرة، اطلبها من العميل في المحادثة.';
+                      }
+                      return `العنوان والرقم: ${address} — موبايل: ${phone}`;
+                    })()}
                   </div>
 
                   {o.status === 'awaiting_customer' && (

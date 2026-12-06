@@ -375,12 +375,16 @@ service cloud.firestore {
     }
 
     match /system_config/{docId} {
-      allow read: if docId != 'ai_secrets';
+      // ai_settings holds provider API keys: a signed-in session only, never anonymous
+      // reads. Every other document here (app_update) stays public on purpose.
+      allow read: if docId != 'ai_secrets' && (docId != 'ai_settings' || isSignedIn());
       allow write: if isAdmin();
     }
 
     match /systemSettings/{docId} {
-      allow read: if docId != 'verified_accounts_index';
+      // ai_runtime holds provider API keys: a signed-in session only, never anonymous
+      // reads. drug_images_overrides and the rest stay public on purpose.
+      allow read: if docId != 'verified_accounts_index' && (docId != 'ai_runtime' || isSignedIn());
       allow write: if isAdmin() && docId != 'verified_accounts_index';
     }
 
@@ -804,7 +808,8 @@ service cloud.firestore {
 
     match /quizResults/{resultId} {
       allow create: if isValidBoundedPublicWrite(20);
-      allow read: if isSignedIn();
+      // Own results only: a quiz score is not a public directory.
+      allow read: if isAdmin() || resource.data.uid == request.auth.uid;
       allow update, delete: if false;
     }
 
@@ -824,13 +829,65 @@ service cloud.firestore {
     }
 
     // ── 9. DAWAYA Unified Real-Time Commerce Sync ──
+
+    function commerceConfigDoc() {
+      return /databases/$(database)/documents/commerceConfig/global;
+    }
+
+    function commerceConfigData() {
+      return exists(commerceConfigDoc()) ? get(commerceConfigDoc()).data : {};
+    }
+
+    function salesSettings() {
+      return commerceConfigData().get('salesSettings', {});
+    }
+
+    function pharmacyCommerceDoc(pharmacyId) {
+      return exists(/databases/$(database)/documents/commercePharmacies/$(pharmacyId))
+        ? get(/databases/$(database)/documents/commercePharmacies/$(pharmacyId)).data
+        : {};
+    }
+
+    // The delivery fee the patient is allowed to be charged: the admin's platform-wide
+    // override when it is set, otherwise the pharmacy's own saved fee. `null` means the
+    // platform has no record of this pharmacy (a partner listing), so the order is only
+    // sanity-checked instead of matched exactly.
+    function expectedDeliveryFee(pharmacyId) {
+      let override = salesSettings().get('deliveryFeeOverrideEgp', null);
+      return override is number
+        ? override
+        : (exists(/databases/$(database)/documents/commercePharmacies/$(pharmacyId))
+            ? get(/databases/$(database)/documents/commercePharmacies/$(pharmacyId)).data.get('deliveryFee', 0)
+            : null);
+    }
+
+    function minimumOrderEgp() {
+      return salesSettings().get('minimumOrderEgp', 0);
+    }
+
+    function salesFlagEnabled(name) {
+      return salesSettings().get(name, true) == true;
+    }
+
+    // total = subtotal - discount + deliveryFee, to the piaster.
+    function orderMoneyIsConsistent(d) {
+      return d.subtotal is number && d.subtotal >= 0
+          && d.discount is number && d.discount >= 0 && d.discount <= d.subtotal
+          && d.deliveryFee is number && d.deliveryFee >= 0
+          && d.total is number && d.total >= 0
+          && math.abs(d.total - (d.subtotal - d.discount + d.deliveryFee)) <= 0.01;
+    }
+
     match /commerceConfig/{docId} {
-      allow read: if true;
+      // Carries staff bindings (names, emails, pharmacy ids): signed-in sessions only.
+      allow read: if isSignedIn();
       allow write: if isAdmin();
     }
 
     match /commercePharmacies/{pharmacyId} {
-      allow read: if true;
+      // Signed-in only: the document carries cost prices, courier phone numbers and the
+      // full stock ledger, none of which belong on the open web.
+      allow read: if isSignedIn();
       // A pharmacy account may write only the pharmacy it is bound to. The binding
       // lives on roles/{uid}.pharmacyId (or ownerUid on the pharmacy/partner record),
       // never on the commerce document itself.
@@ -858,9 +915,22 @@ service cloud.firestore {
       allow write: if isWarehouseRole();
     }
 
+    // A purchase order belongs to one pharmacy: never to every pharmacy on the platform.
     match /commerceWarehouseOrders/{poId} {
-      allow read: if isPharmacyOrWarehouseRole();
-      allow create, update: if isPharmacyOrWarehouseRole();
+      allow read: if isSignedIn() && (
+        isAdmin()
+        || (resource.data.pharmacyId is string && isPharmacyMember(resource.data.pharmacyId))
+        || isWarehouseRole()
+      );
+      allow create: if isSignedIn() && (
+        isAdmin()
+        || (request.resource.data.pharmacyId is string && isPharmacyMember(request.resource.data.pharmacyId))
+      );
+      allow update: if isSignedIn() && (
+        isAdmin()
+        || (resource.data.pharmacyId is string && isPharmacyMember(resource.data.pharmacyId))
+        || isWarehouseRole()
+      );
       allow delete: if isAdmin();
     }
 
@@ -868,6 +938,21 @@ service cloud.firestore {
     function isPatientOfOrder() {
       return isSignedIn()
           && (resource.data.patientUid == request.auth.uid || resource.data.uid == request.auth.uid);
+    }
+
+    // Fields that decide whose order it is. No pharmacy member and no courier may touch
+    // them, so an accepted order can never be re-pointed at another patient or pharmacy.
+    function orderIdentityFieldsTouched() {
+      return request.resource.data.diff(resource.data).affectedKeys()
+               .hasAny(['patientUid', 'uid', 'patientName', 'pharmacyId', 'chainId', 'createdAt',
+                        'savedPhone', 'savedAddress', 'savedGps']);
+    }
+
+    // Money fields move only on the step where the pharmacy accepts the order, because
+    // that is when its own prices replace the patient's quote.
+    function orderMoneyFieldsTouched() {
+      return request.resource.data.diff(resource.data).affectedKeys()
+               .hasAny(['items', 'subtotal', 'discount', 'deliveryFee', 'total', 'collectedCash']);
     }
 
     function patientOrderUpdate() {
@@ -892,6 +977,12 @@ service cloud.firestore {
 
     function pharmacyOrderUpdate() {
       return canAccessPharmacyTenant(resource.data)
+          && !orderIdentityFieldsTouched()
+          && (
+            !orderMoneyFieldsTouched()
+            || (resource.data.status in ['pending', 'seen']
+                && request.resource.data.status in ['ready', 'partial_ready', 'awaiting_customer'])
+          )
           && (
             request.resource.data.status == resource.data.status
             || (
@@ -918,6 +1009,7 @@ service cloud.firestore {
       return userHasRoleIn(['courier'])
           && (resource.data.get('courierUid', '') == request.auth.uid
               || resource.data.get('courierId', '') == request.auth.uid)
+          && !orderIdentityFieldsTouched()
           && request.resource.data.diff(resource.data).affectedKeys()
                .hasOnly(['status', 'items', 'collectedCash', 'returnNote', 'stockReturnAppliedAt', 'updatedAt', 'archivedAt'])
           && (
@@ -937,15 +1029,83 @@ service cloud.firestore {
         canAccessPharmacyTenant(resource.data) ||
         (userHasRoleIn(['courier']) && (resource.data.get('courierUid', '') == request.auth.uid || resource.data.get('courierId', '') == request.auth.uid))
       );
-      allow create: if isSignedIn() && (
-        request.resource.data.patientUid == request.auth.uid ||
-        request.resource.data.uid == request.auth.uid ||
-        isAdmin()
-      );
+      // A new order is checked against the platform's own sales settings, so turning
+      // orders off, a minimum order value or a delivery fee is enforced by the server
+      // and not only by the checkout screen.
+      allow create: if isSignedIn()
+        && (request.resource.data.patientUid == request.auth.uid
+            || request.resource.data.uid == request.auth.uid
+            || isAdmin())
+        && request.resource.data.pharmacyId is string
+        && request.resource.data.pharmacyId.size() > 0
+        && request.resource.data.status == 'pending'
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 60
+        && orderMoneyIsConsistent(request.resource.data)
+        && request.resource.data.get('collectedCash', request.resource.data.total) == request.resource.data.total
+        && request.resource.data.subtotal - request.resource.data.discount >= minimumOrderEgp()
+        && (
+          (expectedDeliveryFee(request.resource.data.pharmacyId) is number
+            && request.resource.data.deliveryFee == expectedDeliveryFee(request.resource.data.pharmacyId))
+          || (expectedDeliveryFee(request.resource.data.pharmacyId) == null
+            && request.resource.data.deliveryFee <= 200)
+        )
+        && salesFlagEnabled('acceptingOrders')
+        && salesFlagEnabled('cashOnDeliveryEnabled')
+        // The customer's phone, address and GPS belong in commerceOrderContacts, never here.
+        && !('savedPhone' in request.resource.data)
+        && !('savedAddress' in request.resource.data)
+        && !('savedGps' in request.resource.data);
       allow update: if isAdmin()
         || (isPatientOfOrder() && patientOrderUpdate())
         || pharmacyOrderUpdate()
         || courierOrderUpdate();
+      allow delete: if isAdmin();
+    }
+
+    // ── Customer contact details: their own document, revealed by the server ──
+    // The order document the pharmacy reads never carries the phone or the address.
+    // A pharmacy or courier may read this document only once the order is accepted
+    // (and, for a courier, only when the order is assigned to that login).
+    function orderDocForContact(orderId) {
+      return exists(/databases/$(database)/documents/commerceOrders/$(orderId))
+        ? get(/databases/$(database)/documents/commerceOrders/$(orderId)).data
+        : {};
+    }
+
+    function orderAcceptedForContact(orderId) {
+      return orderDocForContact(orderId).get('status', 'pending') in [
+        'ready', 'partial_ready', 'awaiting_customer', 'picked_up',
+        'delivered', 'partial_return', 'returned', 'customer_declined'
+      ];
+    }
+
+    match /commerceOrderContacts/{orderId} {
+      allow get: if isSignedIn() && (
+        isAdmin()
+        || resource.data.patientUid == request.auth.uid
+        || (
+          orderAcceptedForContact(orderId)
+          && (
+            canAccessPharmacyTenant(resource.data)
+            || (userHasRoleIn(['courier']) && orderDocForContact(orderId).get('courierUid', '') == request.auth.uid)
+          )
+        )
+      );
+      // Nobody lists other people's contact details: the working screens ask for the
+      // order they are handling, one document at a time.
+      allow list: if isSignedIn() && (isAdmin() || resource.data.patientUid == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.patientUid == request.auth.uid
+        && request.resource.data.orderId == orderId
+        && request.resource.data.pharmacyId is string
+        && request.resource.data.phone is string
+        && request.resource.data.address is string;
+      allow update: if isSignedIn()
+        && resource.data.patientUid == request.auth.uid
+        && request.resource.data.patientUid == resource.data.patientUid
+        && request.resource.data.pharmacyId == resource.data.pharmacyId;
       allow delete: if isAdmin();
     }
 
@@ -961,18 +1121,56 @@ service cloud.firestore {
         request.resource.data.uid == request.auth.uid ||
         isAdmin()
       );
+      // The patient may reply and accept a quote, but never re-price it; the pharmacy
+      // may quote, but never re-point the thread at another patient or pharmacy.
       allow update: if isSignedIn() && (
-        isAdmin() ||
-        resource.data.patientUid == request.auth.uid ||
-        resource.data.uid == request.auth.uid ||
-        canAccessPharmacyTenant(resource.data)
+        isAdmin()
+        || (
+          (resource.data.patientUid == request.auth.uid || resource.data.uid == request.auth.uid)
+          && request.resource.data.pharmacyId == resource.data.pharmacyId
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['quotedTotalEgp', 'items'])
+        )
+        || (
+          canAccessPharmacyTenant(resource.data)
+          && request.resource.data.patientUid == resource.data.patientUid
+          && request.resource.data.pharmacyId == resource.data.pharmacyId
+        )
       );
       allow delete: if isAdmin();
     }
 
     match /commercePromos/{code} {
-      allow read: if true;
-      allow write: if isAdmin() || userHasRoleIn(['chain_owner', 'pharmacy_owner', 'pharmacy_manager']);
+      allow read: if isSignedIn();
+      // A pharmacy may only publish a discount for its own pharmacy, and never a
+      // platform-wide code: a code with scope 'all' is the admin's to create.
+      allow create: if isAdmin()
+        || (isSignedIn()
+            && request.resource.data.scope is string
+            && request.resource.data.scope.size() > 0
+            && request.resource.data.scope != 'all'
+            && request.resource.data.discountPct is number
+            && request.resource.data.discountPct > 0
+            && request.resource.data.discountPct <= 30
+            && canAccessPharmacyTenant({'pharmacyId': request.resource.data.scope}));
+      allow update: if isAdmin()
+        || (isSignedIn()
+            && resource.data.scope is string
+            && resource.data.scope != 'all'
+            && request.resource.data.scope == resource.data.scope
+            && request.resource.data.discountPct is number
+            && request.resource.data.discountPct > 0
+            && request.resource.data.discountPct <= 30
+            && canAccessPharmacyTenant(resource.data));
+      // Redeeming a code only ever moves the use counter by one.
+      allow update: if isSignedIn()
+        && resource.data.get('active', false) == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedCount', 'updatedAt'])
+        && request.resource.data.usedCount == resource.data.get('usedCount', 0) + 1;
+      allow delete: if isAdmin()
+        || (isSignedIn()
+            && resource.data.scope is string
+            && resource.data.scope != 'all'
+            && canAccessPharmacyTenant(resource.data));
     }
 
     match /commerceInbox/{msgId} {
@@ -983,9 +1181,19 @@ service cloud.firestore {
         resource.data.patientUid == request.auth.uid ||
         canAccessPharmacyTenant(resource.data)
       );
-      allow create, update: if isSignedIn() && (
-        isAdmin() ||
-        canAccessPharmacyTenant(request.resource.data)
+      // A message is always addressed to one patient: no untargeted blasts.
+      allow create: if isSignedIn() && (
+        isAdmin()
+        || (canAccessPharmacyTenant(request.resource.data)
+            && request.resource.data.targetPatientUid is string
+            && request.resource.data.targetPatientUid.size() > 0
+            && request.resource.data.title is string)
+      );
+      allow update: if isSignedIn() && (
+        isAdmin()
+        || (canAccessPharmacyTenant(request.resource.data)
+            && resource.data.pharmacyId == request.resource.data.pharmacyId
+            && resource.data.targetPatientUid == request.resource.data.targetPatientUid)
       );
       allow delete: if isAdmin();
     }
@@ -993,7 +1201,12 @@ service cloud.firestore {
     // Strict financial statement isolation: ONLY pharmacy_owner of that pharmacy, chain_owner of that chain, or super_admin
     match /commerceStatements/{statementId} {
       allow read: if isSignedIn() && canAccessFinancialStatement(resource.data);
-      allow create, update: if isSignedIn() && canAccessFinancialStatement(request.resource.data);
+      allow create: if isSignedIn()
+        && canAccessFinancialStatement(request.resource.data)
+        && (request.resource.data.pharmacyId is string || request.resource.data.chainId is string);
+      allow update: if isSignedIn()
+        && canAccessFinancialStatement(request.resource.data)
+        && resource.data.pharmacyId == request.resource.data.pharmacyId;
       allow delete: if isAdmin();
     }
 

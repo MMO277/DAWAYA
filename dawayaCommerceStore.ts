@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import {
   collection,
   doc,
+  getDoc,
   onSnapshot,
   query,
   setDoc,
@@ -251,12 +252,23 @@ export interface DawayaCommerceOrder {
   /** Set by the pharmacy client once a customer decline has been written to its stock. */
   stockRestoreAppliedAt?: number;
   items: OrderLineItem[];
+  /** Sum of the lines before discount. New orders always carry it; older ones may not. */
+  subtotal?: number;
+  /** Promo discount applied at checkout. */
+  discount?: number;
+  /** Delivery fee charged on this order (the server checks it against the pharmacy/config). */
+  deliveryFee?: number;
   total: number;
   collectedCash: number;
   status: OrderStatus;
   deducted: boolean;
-  savedAddress: string;
-  savedPhone: string;
+  /**
+   * Legacy contact fields. New orders never carry them: phone, address and GPS live in
+   * commerceOrderContacts/{orderId}, which the server reveals to the pharmacy only after
+   * it accepts the order. Optional so orders created before this change still render.
+   */
+  savedAddress?: string;
+  savedPhone?: string;
   savedGps?: string;
   locationRevealed: boolean;
   returnNote: string;
@@ -346,6 +358,13 @@ export const DEFAULT_SALES_SETTINGS: CommerceSalesSettings = {
   acceptingOrders: true, cashOnDeliveryEnabled: true,
   minimumOrderEgp: 0, deliveryFeeOverrideEgp: null, checkoutNotice: '',
 };
+/** The customer's phone/address for one order, as far as this device is allowed to see it. */
+export interface OrderContact {
+  phone: string;
+  address: string;
+  gps?: string;
+}
+
 export interface DawayaCommerceState {
   salesSettings: CommerceSalesSettings;
   featureFlags: DawayaFeatureFlags;
@@ -369,6 +388,8 @@ export interface DawayaCommerceState {
   promoCodes: PromoCodeRule[];
   customerInbox: CustomerInboxMessage[];
   orders: DawayaCommerceOrder[];
+  /** Contact details this device was allowed to read, keyed by order id. */
+  orderContacts: Record<string, OrderContact>;
   rxThreads: RxQuoteThread[];
   warehouses: DrugWarehouse[];
   warehouseOrders: WarehousePurchaseOrder[];
@@ -384,6 +405,7 @@ const COL_CONFIG = 'commerceConfig';
 const DOC_CONFIG_GLOBAL = 'global';
 const COL_PHARMACIES = 'commercePharmacies';
 const COL_ORDERS = 'commerceOrders';
+const COL_ORDER_CONTACTS = 'commerceOrderContacts';
 const COL_RX = 'commerceRxThreads';
 const COL_PROMOS = 'commercePromos';
 const COL_INBOX = 'commerceInbox';
@@ -458,6 +480,7 @@ export function createInitialCommerceState(): DawayaCommerceState {
     promoCodes: [],
     customerInbox: [],
     orders: [],
+    orderContacts: {},
     rxThreads: [],
     warehouses: [],
     warehouseOrders: [],
@@ -511,7 +534,7 @@ export function getCommerceState(): DawayaCommerceState {
         for (const key of listKeys) {
           if (!Array.isArray((memoryState as any)[key])) (memoryState as any)[key] = [];
         }
-        const objectKeys = ['unitRules', 'inventories', 'stockLedger', 'sheetMappings'] as const;
+        const objectKeys = ['unitRules', 'inventories', 'stockLedger', 'sheetMappings', 'orderContacts'] as const;
         for (const key of objectKeys) {
           const val = (memoryState as any)[key];
           if (!val || typeof val !== 'object' || Array.isArray(val)) (memoryState as any)[key] = {};
@@ -544,16 +567,164 @@ function cleanDoc<T>(v: T): T {
 }
 
 /**
+ * The order document never carries the customer's phone, address or GPS: those live in
+ * commerceOrderContacts/{orderId}, which the server only reveals once the order is
+ * accepted. Stripping happens at this single write choke point, so no screen can leak
+ * them back onto the order document by accident.
+ */
+export function orderDocPayload(order: DawayaCommerceOrder, now = Date.now()): Record<string, unknown> {
+  const payload: Record<string, unknown> = { ...(order as unknown as Record<string, unknown>) };
+  delete payload.savedAddress;
+  delete payload.savedPhone;
+  delete payload.savedGps;
+  payload.updatedAt = now;
+  return cleanDoc(payload);
+}
+
+/**
  * Writes one order to Firestore and resolves only when the write is acknowledged.
  * Throws on any failure so the caller can tell the patient instead of showing a false success.
  */
 export async function submitCommerceOrder(order: DawayaCommerceOrder): Promise<void> {
   if (!configured || !db) throw new Error('commerce store is not configured');
+  await setDoc(doc(db, COL_ORDERS, order.id), orderDocPayload(order), { merge: true });
+}
+
+/**
+ * Saves the customer's contact details for one order in their own document. The order
+ * document the pharmacy can read never carries them, and the server refuses this
+ * document to the pharmacy until it accepts the order.
+ */
+export async function saveOrderContact(
+  orderId: string,
+  contact: { patientUid?: string; pharmacyId: string; phone: string; address: string; gps?: string }
+): Promise<void> {
+  if (!configured || !db) throw new Error('commerce store is not configured');
+  const now = Date.now();
   await setDoc(
-    doc(db, COL_ORDERS, order.id),
-    cleanDoc({ ...order, updatedAt: Date.now() }),
+    doc(db, COL_ORDER_CONTACTS, orderId),
+    cleanDoc({
+      orderId,
+      patientUid: contact.patientUid || '',
+      pharmacyId: contact.pharmacyId,
+      phone: contact.phone,
+      address: contact.address,
+      gps: contact.gps || '',
+      createdAt: now,
+      updatedAt: now,
+    }),
     { merge: true }
   );
+}
+
+/** The contact details this device is allowed to see for one order, or null. */
+export function getOrderContact(state: DawayaCommerceState, orderId: string): OrderContact | null {
+  const c = state.orderContacts ? state.orderContacts[orderId] : undefined;
+  if (!c || (!c.phone && !c.address)) return null;
+  return c;
+}
+
+const contactFetchInFlight = new Set<string>();
+
+/**
+ * Loads the contact document for each order this device has not seen yet. A refusal is
+ * the normal answer before the pharmacy accepts the order, so it stays silent here and
+ * is retried the next time the screen asks.
+ */
+export async function ensureOrderContacts(orderIds: string[]): Promise<void> {
+  if (!configured || !db) return;
+  const known = getCommerceState().orderContacts || {};
+  const wanted = Array.from(
+    new Set((orderIds || []).filter((id) => id && !known[id] && !contactFetchInFlight.has(id)))
+  );
+  if (wanted.length === 0) return;
+  await Promise.all(
+    wanted.map(async (id) => {
+      contactFetchInFlight.add(id);
+      try {
+        const snap = await getDoc(doc(db, COL_ORDER_CONTACTS, id));
+        const d = snap.exists() ? (snap.data() as Record<string, unknown>) : null;
+        applyRemotePatch((prev) => ({
+          ...prev,
+          orderContacts: {
+            ...(prev.orderContacts || {}),
+            [id]: d
+              ? {
+                  phone: String(d.phone || ''),
+                  address: String(d.address || ''),
+                  gps: d.gps ? String(d.gps) : undefined,
+                }
+              : { phone: '', address: '' },
+          },
+        }));
+      } catch {
+        /* not revealed yet (the order is not accepted) or offline: retry later */
+      } finally {
+        contactFetchInFlight.delete(id);
+      }
+    })
+  );
+}
+
+export interface CommerceWriteFailure {
+  id: string;
+  at: number;
+  scope: string;
+  target: string;
+  message: string;
+}
+
+const writeFailures: CommerceWriteFailure[] = [];
+const writeFailureListeners = new Set<() => void>();
+const MAX_WRITE_FAILURES = 6;
+
+/** Turns a Firestore rejection into something a pharmacist or patient can act on. */
+export function describeCommerceWriteError(error: unknown): string {
+  const code = String((error as { code?: string })?.code || '');
+  const raw = String((error as { message?: string })?.message || error || '');
+  if (code.includes('permission-denied') || raw.includes('permission-denied') || raw.includes('Missing or insufficient permissions')) {
+    return 'السيرفر رفض التغيير (صلاحيات). لازم قواعد Firebase المنشورة تتحدّث، أو الحساب مش مربوط بالصيدلية.';
+  }
+  if (code.includes('unavailable') || raw.includes('unavailable') || raw.includes('offline')) {
+    return 'مفيش اتصال بالسيرفر — التغيير محفوظ على الجهاز وهيتزامن أول ما النت يرجع.';
+  }
+  if (code.includes('failed-precondition')) {
+    return 'السيرفر رفض التغيير لأن شرط من شروط الطلب مش متحقق.';
+  }
+  if (code.includes('invalid-argument')) {
+    return 'بيانات التغيير غير صحيحة والسيرفر رفضها.';
+  }
+  return `تعذر حفظ التغيير على السيرفر: ${raw || 'خطأ غير معروف'}`;
+}
+
+/** Records a rejected write so a screen can show it instead of a false success. */
+export function reportCommerceWriteFailure(scope: string, target: string, error: unknown): void {
+  console.error('DAWAYA: write rejected', scope, target, error);
+  writeFailures.unshift({
+    id: `wf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    at: Date.now(),
+    scope,
+    target: String(target || ''),
+    message: describeCommerceWriteError(error),
+  });
+  if (writeFailures.length > MAX_WRITE_FAILURES) writeFailures.length = MAX_WRITE_FAILURES;
+  writeFailureListeners.forEach((fn) => fn());
+}
+
+export function getCommerceWriteFailures(): CommerceWriteFailure[] {
+  return [...writeFailures];
+}
+
+export function subscribeCommerceWriteFailures(fn: () => void): () => void {
+  writeFailureListeners.add(fn);
+  return () => {
+    writeFailureListeners.delete(fn);
+  };
+}
+
+export function clearCommerceWriteFailures(): void {
+  writeFailures.length = 0;
+  writeFailureListeners.forEach((fn) => fn());
 }
 
 /**
@@ -612,7 +783,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
         updatedAt: now,
       },
       { merge: true }
-    ).catch(() => {});
+    ).catch((e: unknown) => reportCommerceWriteFailure('config', DOC_CONFIG_GLOBAL, e));
   }
 
   // 2. Per-Pharmacy Prices (unitRules), Stock (inventories + ledger), Delivery Fee, Couriers
@@ -668,7 +839,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
           doc(db, COL_PHARMACIES, ph.id),
           stripUndef({ ...nextPayload, updatedAt: now }),
           { merge: true }
-        ).catch(() => {});
+        ).catch((e: unknown) => reportCommerceWriteFailure('pharmacy', ph.id, e));
       }
     });
   }
@@ -678,13 +849,9 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
     next.orders.forEach((ord) => {
       const prevOrd = prev.orders.find((x) => x.id === ord.id);
       if (!prevOrd || docSignature(cleanDoc(prevOrd)) !== docSignature(cleanDoc(ord))) {
-        void setDoc(
-          doc(db, COL_ORDERS, ord.id),
-          cleanDoc({ ...ord, updatedAt: now }),
-          { merge: true }
-        ).catch((e: unknown) => {
-          console.error('DAWAYA: order sync failed for', ord.id, e);
-        });
+        void setDoc(doc(db, COL_ORDERS, ord.id), orderDocPayload(ord, now), { merge: true }).catch(
+          (e: unknown) => reportCommerceWriteFailure('order', ord.id, e)
+        );
       }
     });
   }
@@ -694,7 +861,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
     next.rxThreads.forEach((rx) => {
       const prevRx = prev.rxThreads.find((x) => x.id === rx.id);
       if (!prevRx || docSignature(cleanDoc(prevRx)) !== docSignature(cleanDoc(rx))) {
-        void setDoc(doc(db, COL_RX, rx.id), cleanDoc({ ...rx, updatedAt: now }), { merge: true }).catch(() => {});
+        void setDoc(doc(db, COL_RX, rx.id), cleanDoc({ ...rx, updatedAt: now }), { merge: true }).catch((e: unknown) => reportCommerceWriteFailure('rx', rx.id, e));
       }
     });
   }
@@ -704,7 +871,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
     next.promoCodes.forEach((pr) => {
       const prevPr = prev.promoCodes.find((x) => x.code === pr.code);
       if (!prevPr || docSignature(cleanDoc(prevPr)) !== docSignature(cleanDoc(pr))) {
-        void setDoc(doc(db, COL_PROMOS, pr.code), cleanDoc({ ...pr, updatedAt: now }), { merge: true }).catch(() => {});
+        void setDoc(doc(db, COL_PROMOS, pr.code), cleanDoc({ ...pr, updatedAt: now }), { merge: true }).catch((e: unknown) => reportCommerceWriteFailure('promo', pr.code, e));
       }
     });
   }
@@ -714,7 +881,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
     (next.warehouses || []).forEach((wh) => {
       const prevWh = (prev.warehouses || []).find((x) => x.id === wh.id);
       if (!prevWh || docSignature(cleanDoc(prevWh)) !== docSignature(cleanDoc(wh))) {
-        void setDoc(doc(db, COL_WAREHOUSES, wh.id), cleanDoc({ ...wh, updatedAt: now }), { merge: true }).catch(() => {});
+        void setDoc(doc(db, COL_WAREHOUSES, wh.id), cleanDoc({ ...wh, updatedAt: now }), { merge: true }).catch((e: unknown) => reportCommerceWriteFailure('warehouse', wh.id, e));
       }
     });
   }
@@ -724,7 +891,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
     (next.warehouseOrders || []).forEach((po) => {
       const prevPo = (prev.warehouseOrders || []).find((x) => x.id === po.id);
       if (!prevPo || docSignature(cleanDoc(prevPo)) !== docSignature(cleanDoc(po))) {
-        void setDoc(doc(db, COL_WAREHOUSE_ORDERS, po.id), cleanDoc({ ...po, updatedAt: now }), { merge: true }).catch(() => {});
+        void setDoc(doc(db, COL_WAREHOUSE_ORDERS, po.id), cleanDoc({ ...po, updatedAt: now }), { merge: true }).catch((e: unknown) => reportCommerceWriteFailure('warehouse-order', po.id, e));
       }
     });
   }
@@ -738,7 +905,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
           doc(db, COL_INBOX, msg.id),
           cleanDoc({ ...msg, createdAt: msg.createdAt || now }),
           { merge: true }
-        ).catch(() => {});
+        ).catch((e: unknown) => reportCommerceWriteFailure('inbox', msg.id, e));
       }
     });
   }
@@ -1234,9 +1401,11 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
       attachRxQuery(query(collection(db, COL_RX), where('pharmacyId', '==', pharmacyId)));
     }
 
-    // 3. If courier, subscribe to orders assigned to this courier
+    // 3. If courier, subscribe to orders assigned to this courier. The rules scope a
+    // courier to `courierUid` (the courier's own login), while `courierId` is the
+    // pharmacy's internal record id, so filtering on it returned nothing.
     if (role === 'courier') {
-      attachOrderQuery(query(collection(db, COL_ORDERS), where('courierId', '==', uid)));
+      attachOrderQuery(query(collection(db, COL_ORDERS), where('courierUid', '==', uid)));
     }
   }
 

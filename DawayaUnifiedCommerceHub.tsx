@@ -15,6 +15,8 @@ import {
   isValidEgyptianMobile,
   RetailUnit,
   submitCommerceOrder,
+  saveOrderContact,
+  getOrderContact,
   subscribeScopedCommerceOrdersAndRx,
   ORDER_CHAT_TTL_MS,
   encodePrivateOrderMsg,
@@ -332,6 +334,13 @@ export default function DawayaUnifiedCommerceHub() {
     const newOrderId = `DW-${Date.now().toString(36).toUpperCase()}-${(user?.uid || '').slice(0, 5)}`;
     const patientName = user?.displayName || user?.email?.split('@')[0] || 'عميل دوايا';
 
+    const contact = {
+      patientUid: user?.uid || '',
+      pharmacyId: selectedPh.id,
+      phone: state.customerPhone.trim(),
+      address: state.customerAddress.trim(),
+    };
+
     const newOrder: DawayaCommerceOrder = {
       id: newOrderId,
       patientName,
@@ -347,12 +356,13 @@ export default function DawayaUnifiedCommerceHub() {
         unitPrice: r.unitPrice,
         returnedQty: 0,
       })),
+      subtotal: cartSummary.subtotal,
+      discount: cartSummary.discount,
+      deliveryFee: cartSummary.deliveryFee,
       total: cartSummary.grandTotal,
       collectedCash: cartSummary.grandTotal,
       status: 'pending',
       deducted: false,
-      savedAddress: state.customerAddress.trim(),
-      savedPhone: state.customerPhone.trim(),
       locationRevealed: false,
       returnNote: '',
       time: 'الآن',
@@ -369,8 +379,29 @@ export default function DawayaUnifiedCommerceHub() {
 
     setOrderError('');
     setSubmittingOrder(true);
+
+    // The phone and address go into their own document: the order document the pharmacy
+    // can read never carries them, so the server can keep them hidden until acceptance.
+    let contactSaved = false;
     try {
-      await submitCommerceOrder(newOrder);
+      await saveOrderContact(newOrderId, contact);
+      contactSaved = true;
+    } catch {
+      contactSaved = false;
+    }
+    // Until the contact collection is allowed by the published rules, fall back to the old
+    // fields on the order so the pharmacy can still deliver, and say so on screen.
+    const orderForServer: DawayaCommerceOrder = contactSaved
+      ? newOrder
+      : { ...newOrder, savedPhone: contact.phone, savedAddress: contact.address };
+    const localOrder: DawayaCommerceOrder = {
+      ...newOrder,
+      savedPhone: contact.phone,
+      savedAddress: contact.address,
+    };
+
+    try {
+      await submitCommerceOrder(orderForServer);
     } catch {
       setSubmittingOrder(false);
       setOrderError('تعذر إرسال الطلب، حاول تاني');
@@ -388,7 +419,8 @@ export default function DawayaUnifiedCommerceHub() {
         ...prev,
         cart: [],
         promoCodes: updatedPromos,
-        orders: [newOrder, ...prev.orders],
+        orders: [localOrder, ...prev.orders],
+        orderContacts: { ...(prev.orderContacts || {}), [newOrderId]: contact },
       };
     });
     setSubmittingOrder(false);
@@ -396,6 +428,9 @@ export default function DawayaUnifiedCommerceHub() {
     setPromoInput('');
     setActiveTab('orders');
     notify(`تم تأكيد الشراء وإرسال الطلب ${newOrderId} بنجاح`);
+    if (!contactSaved) {
+      notify('الطلب اتحفظ، لكن بيانات التواصل لسه على مستند الطلب — نشر قواعد Firebase الجديدة هو اللي يخفيها عن الصيدلية لحد الموافقة.');
+    }
   };
 
   if (!flags.shoppingAndCartEnabled) {
@@ -1239,7 +1274,11 @@ export default function DawayaUnifiedCommerceHub() {
 
                   <div style={{ fontSize: '0.82rem', fontWeight: 700, padding: '10px 12px', borderRadius: '12px', background: ord.locationRevealed ? '#ECFDF5' : '#FFFBEB', color: ord.locationRevealed ? '#065F46' : '#92400E' }}>
                     {ord.locationRevealed
-                      ? `تم إظهار عنوانك ورقمك تلقائيًا فور موافقة الصيدلية: ${ord.savedAddress} — ${ord.savedPhone}`
+                      ? `تم إظهار عنوانك ورقمك تلقائيًا فور موافقة الصيدلية: ${
+                          getOrderContact(state, ord.id)?.address || ord.savedAddress || state.customerAddress
+                        } — ${
+                          getOrderContact(state, ord.id)?.phone || ord.savedPhone || state.customerPhone
+                        }`
                       : 'عنوانك ورقم موبايلك محفوظان بخصوصية وسيظهران تلقائيًا فور موافقة الصيدلية.'}
                   </div>
 
