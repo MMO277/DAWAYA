@@ -385,14 +385,18 @@ export async function onRequestPost(context) {
     if (lines.length === 0) return reply({ ok: true, applied: false, reason: 'NO_LINES' }, 200, headers);
 
     let pharmacy;
+    let pharmacyPrivate;
     try {
+      // The retail rules stay on the public document; the stock itself moved to the
+      // pharmacy's private document, which is the only place the shelf is written.
       pharmacy = await fsGet(`commercePharmacies/${encodeURIComponent(pharmacyId)}`, accessToken);
+      pharmacyPrivate = await fsGet(`commercePharmacyPrivate/${encodeURIComponent(pharmacyId)}`, accessToken);
     } catch {
       return reply({ ok: false, error: 'STOCK_RETURN_UNAVAILABLE' }, 503, headers);
     }
-    if (!pharmacy) return reply({ ok: true, applied: false, reason: 'NO_PHARMACY' }, 200, headers);
+    if (!pharmacyPrivate) return reply({ ok: true, applied: false, reason: 'NO_PHARMACY' }, 200, headers);
 
-    const pharmacyFields = fieldsOf(pharmacy);
+    const pharmacyFields = { ...fieldsOf(pharmacy), ...fieldsOf(pharmacyPrivate) };
     const invMap = { ...(pharmacyFields.inventories?.mapValue?.fields || {}) };
     const existingLedger = pharmacyFields.stockLedger?.arrayValue?.values || [];
     const freshEntries = [];
@@ -428,7 +432,7 @@ export async function onRequestPost(context) {
     const writes = [
       {
         update: {
-          name: pharmacy.name,
+          name: pharmacyPrivate.name,
           fields: {
             inventories: { mapValue: { fields: invMap } },
             stockLedger: { arrayValue: { values: [...freshEntries, ...existingLedger].slice(0, LEDGER_CAP) } },
@@ -436,7 +440,7 @@ export async function onRequestPost(context) {
           },
         },
         updateMask: { fieldPaths: ['inventories', 'stockLedger', 'updatedAt'] },
-        currentDocument: { updateTime: pharmacy.updateTime },
+        currentDocument: { updateTime: pharmacyPrivate.updateTime },
       },
       {
         update: { name: order.name, fields: { [stampField]: { integerValue: String(nowMs) } } },

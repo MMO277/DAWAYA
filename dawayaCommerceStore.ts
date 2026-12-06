@@ -419,6 +419,10 @@ const LEGACY_DEMO_COURIER_NAMES = new Set(['كابتن محمد علي', 'كاب
 const COL_CONFIG = 'commerceConfig';
 const DOC_CONFIG_GLOBAL = 'global';
 const COL_PHARMACIES = 'commercePharmacies';
+// Cost prices, courier phone numbers, the stock ledger and the sheet mappings live here,
+// readable only by that pharmacy's own people. The public pharmacy document keeps the
+// profile and the retail price rules a customer needs to buy.
+const COL_PHARMACY_PRIVATE = 'commercePharmacyPrivate';
 const COL_ORDERS = 'commerceOrders';
 const COL_ORDER_CONTACTS = 'commerceOrderContacts';
 const COL_RX = 'commerceRxThreads';
@@ -850,11 +854,32 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
 
       if (dirty) {
         lastLocalPharmacyWrite.set(ph.id, now);
-        void setDoc(
-          doc(db, COL_PHARMACIES, ph.id),
-          stripUndef({ ...nextPayload, updatedAt: now }),
-          { merge: true }
-        ).catch((e: unknown) => reportCommerceWriteFailure('pharmacy', ph.id, e));
+        const publicPayload: Record<string, unknown> = { ...nextPayload, updatedAt: now };
+        delete publicPayload.inventories;
+        delete publicPayload.stockLedger;
+        delete publicPayload.sheetMappings;
+        delete publicPayload.couriers;
+        void setDoc(doc(db, COL_PHARMACIES, ph.id), stripUndef(publicPayload), { merge: true }).catch(
+          (e: unknown) => reportCommerceWriteFailure('pharmacy', ph.id, e)
+        );
+        // Only a browser that actually loaded this pharmacy's private document may write
+        // it back, so a customer's empty maps can never wipe a pharmacy's stock.
+        if (privateLoadedPharmacyIds.has(ph.id)) {
+          void setDoc(
+            doc(db, COL_PHARMACY_PRIVATE, ph.id),
+            stripUndef({
+              pharmacyId: ph.id,
+              inventories: nextPayload.inventories,
+              stockLedger: nextPayload.stockLedger,
+              sheetMappings: nextPayload.sheetMappings,
+              couriers: nextPayload.couriers,
+              courierEmails: nextCouriers.map((c) => String(c.email || '').trim().toLowerCase()).filter(Boolean),
+              courierUids: nextCouriers.map((c) => String(c.uid || '')).filter(Boolean),
+              updatedAt: now,
+            }),
+            { merge: true }
+          ).catch((e: unknown) => reportCommerceWriteFailure('pharmacy-private', ph.id, e));
+        }
       }
     });
   }
@@ -1272,6 +1297,44 @@ export function computeUnitPricing(
  * the customer after declining. Best effort on purpose: if the endpoint is down or not
  * configured yet, the on-open catch-up hook still applies the same movement.
  */
+/** Pharmacy ids whose private document this browser has loaded (and may write back). */
+const privateLoadedPharmacyIds = new Set<string>();
+
+/**
+ * Live subscription to one pharmacy's private document: cost prices, couriers with
+ * their phones, the stock ledger and the sheet mappings. Only a member of that
+ * pharmacy can read it, so only the screens that work for that pharmacy call this.
+ */
+export function subscribePharmacyPrivate(pharmacyId: string): Unsubscribe {
+  if (!pharmacyId || !configured || !db) return () => {};
+  privateLoadedPharmacyIds.add(pharmacyId);
+  return onSnapshot(
+    doc(db, COL_PHARMACY_PRIVATE, pharmacyId),
+    (snap) => {
+      if (!snap.exists()) return;
+      const d = snap.data() as {
+        inventories?: Record<string, PharmacyMedStock>;
+        stockLedger?: StockMovementEntry[];
+        sheetMappings?: Record<string, string>;
+        couriers?: PharmacyCourier[];
+      };
+      applyRemotePatch((prev) => {
+        const nextCouriers = Array.isArray(d.couriers) ? d.couriers : null;
+        return {
+          ...prev,
+          inventories: d.inventories ? { ...prev.inventories, [pharmacyId]: d.inventories } : prev.inventories,
+          stockLedger: Array.isArray(d.stockLedger) ? { ...prev.stockLedger, [pharmacyId]: d.stockLedger } : prev.stockLedger,
+          sheetMappings: d.sheetMappings ? { ...prev.sheetMappings, [pharmacyId]: d.sheetMappings } : prev.sheetMappings,
+          couriers: nextCouriers
+            ? [...prev.couriers.filter((c) => c.pharmacyId !== pharmacyId), ...nextCouriers]
+            : prev.couriers,
+        };
+      });
+    },
+    () => {}
+  );
+}
+
 export async function requestServerStockReturn(
   orderId: string,
   kind: 'return' | 'cancel'

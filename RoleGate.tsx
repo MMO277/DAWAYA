@@ -28,7 +28,11 @@ export default function RoleGate({ kind, children }: Props) {
   const boundByRecord =
     Boolean(pharmacyId) ||
     (state.roleBindings || []).some((rb: any) => (rb?.email || '').toLowerCase() === email && rb?.pharmacyId) ||
-    (state.couriers || []).some((c: any) => (c?.email || '').toLowerCase() === email && c?.active !== false);
+    (state.couriers || []).some(
+      (c: any) =>
+        c?.active !== false &&
+        ((c?.uid && c.uid === user?.uid) || (email && (c?.email || '').toLowerCase() === email))
+    );
 
   const allowed =
     isAdmin ||

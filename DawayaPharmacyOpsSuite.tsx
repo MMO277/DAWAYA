@@ -26,6 +26,7 @@ import {
   useDawayaCommerce,
   splitOrdersByArchive,
   summarizeOrderLines,
+  subscribePharmacyPrivate,
 } from './dawayaCommerceStore';
 import { usePharmacyStockCatchUp } from './usePharmacyStockCatchUp';
 
@@ -42,6 +43,8 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
   // Applies courier returns and cancellations to the shelf as soon as this pharmacy has
   // the app open anywhere, so a courier's return never waits for the operations tab.
   usePharmacyStockCatchUp(activePhId);
+  // Cost prices, courier phones and the ledger live in the pharmacy's private document.
+  useEffect(() => subscribePharmacyPrivate(activePhId), [activePhId]);
   const ph = useMemo(() => {
     const direct = state.pharmacies.find((p) => p.id === activePhId);
     if (direct) return direct;

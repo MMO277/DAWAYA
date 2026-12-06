@@ -885,12 +885,30 @@ service cloud.firestore {
     }
 
     match /commercePharmacies/{pharmacyId} {
-      // Signed-in only: the document carries cost prices, courier phone numbers and the
-      // full stock ledger, none of which belong on the open web.
+      // Signed-in only. This document now carries the public profile and the retail
+      // price rules a customer needs to buy: no cost prices, no courier phone numbers,
+      // no stock ledger. Those live in commercePharmacyPrivate below.
       allow read: if isSignedIn();
       // A pharmacy account may write only the pharmacy it is bound to. The binding
       // lives on roles/{uid}.pharmacyId (or ownerUid on the pharmacy/partner record),
       // never on the commerce document itself.
+      allow write: if isAdmin() || isPharmacyMember(pharmacyId);
+    }
+
+    // ── The pharmacy's own business data ──
+    // Cost price per box, courier phone numbers and emails, the stock ledger and the
+    // sheet mappings. A signed-in customer must never read any of it, and no screen
+    // lists the collection: the pharmacy's own screens ask for the pharmacy they work
+    // for, and a courier may read the document of the pharmacy that employs them.
+    match /commercePharmacyPrivate/{pharmacyId} {
+      allow get: if isSignedIn() && (
+        isAdmin()
+        || isPharmacyMember(pharmacyId)
+        || (request.auth.token.email is string
+            && request.auth.token.email.lower() in resource.data.get('courierEmails', []))
+        || request.auth.uid in resource.data.get('courierUids', [])
+      );
+      allow list: if isAdmin();
       allow write: if isAdmin() || isPharmacyMember(pharmacyId);
     }
 
