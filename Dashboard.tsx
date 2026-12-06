@@ -4,7 +4,7 @@ import { saveVisibilityConfig, useWhoCampaignAndVisibility, WHO_HEALTH_CAMPAIGNS
 import PartnerManagementCenter from './PartnerManagementCenter';
 import DawayaAdminControlCenter from './DawayaAdminControlCenter';
 import { useMemo,  FormEvent, useEffect, useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { db } from './firebase';
 import { Role, useAuth, isPlatformAdminRole } from './authContext';
@@ -760,7 +760,9 @@ function AdminDrugImagesPanel() {
 export default function Dashboard() {
   const { t, lang } = useLang();
   const { user, role, roleStatus, loading, logout } = useAuth();
-  const [tab, setTab] = useState<AdminTab>('dawaya_db');
+  const [searchParams] = useSearchParams();
+  const requestedTab = searchParams.get('tab') as AdminTab | null;
+  const [tab, setTab] = useState<AdminTab>(requestedTab || 'dawaya_db');
   const isSuperOrAdmin = role === 'super_admin' || role === 'owner' || role === 'admin';
 
   if (loading) return <main className="wrap"><p>{t('loading')}</p></main>;

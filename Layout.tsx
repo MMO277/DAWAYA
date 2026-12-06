@@ -2138,6 +2138,12 @@ export default function Layout({ children }: { children: ReactNode }) {
                   <span>{isAr ? 'لوحة الأدمن' : 'Admin'}</span>
                 </Link>
               )}
+              {isPlatformAdminRole(role) && (
+                <Link to="/admin?tab=commerce_control" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: '#138866', border: '1px solid #6EE7B7', color: '#FFFFFF', fontWeight: 900, fontSize: '0.76rem', textDecoration: 'none' }}>
+                  <UnslopIcon name="settings" size={13} color="#FFFFFF" />
+                  <span>{isAr ? 'التحكم في البيع والشراء' : 'Commerce control'}</span>
+                </Link>
+              )}
             </>
           )}
         </div>

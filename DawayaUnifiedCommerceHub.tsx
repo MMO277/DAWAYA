@@ -330,7 +330,6 @@ export default function DawayaUnifiedCommerceHub() {
     if (cartSummary.rows.some((r) => r.calc.priceUnavailable)) { setOrderError('فيه صنف سعره مش متاح في الموسوعة. مش هنرسل طلب بسعر تخميني.'); return; }
     if (!canCheckout || !selectedPh) return;
     const newOrderId = `DW-${Date.now().toString(36).toUpperCase()}-${(user?.uid || '').slice(0, 5)}`;
-    const defaultCourier = state.couriers.find((c) => c.pharmacyId === selectedPh.id)?.id || '';
     const patientName = user?.displayName || user?.email?.split('@')[0] || 'عميل دوايا';
 
     const newOrder: DawayaCommerceOrder = {
@@ -339,7 +338,7 @@ export default function DawayaUnifiedCommerceHub() {
       patientUid: user?.uid,
       pharmacyId: selectedPh.id,
       pharmacyName: selectedPh.name,
-      courierId: defaultCourier,
+      courierId: '',
       items: cartSummary.rows.map((r) => ({
         medId: r.medId,
         medName: r.medName,

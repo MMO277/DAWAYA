@@ -1506,7 +1506,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                   <div style={{ fontSize: '0.78rem', fontWeight: 700, padding: '8px 12px', borderRadius: '10px', background: o.locationRevealed ? '#ECFDF5' : '#F8FAFC', color: o.locationRevealed ? '#065F46' : '#475569', border: '1px solid #E2E8F0' }}>
                     {o.locationRevealed
                       ? `العنوان والرقم: ${o.savedAddress} — موبايل: ${o.savedPhone}`
-                      : `موبايل العميل: ${o.savedPhone || 'يظهر بعد التأكيد'} — العنوان الكامل يظهر تلقائيًا فور تأكيد الطلب.`}
+                      : 'بيانات العميل (الموبايل والعنوان) بتظهر هنا أوتوماتيك أول ما تأكد الطلب — لحد ساعتها مخفية زي ما وعدناه.'}
                   </div>
 
                   {o.status === 'awaiting_customer' && (
@@ -1518,6 +1518,56 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                   {o.customerApproval === 'approved' && o.status !== 'awaiting_customer' && (
                     <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#ECFDF5', color: '#065F46', border: '1px solid #A7F3D0' }}>
                       العميل وافق على المتوفر — جاهز للتسليم للمندوب.
+                    </div>
+                  )}
+
+                  {/* Delivery without a courier: any pharmacy member can hand the order over. */}
+                  {(o.status === 'ready' || o.status === 'partial_ready' || o.status === 'picked_up') && (
+                    <div style={{ border: '1px solid #A7F3D0', background: '#F0FDF9', borderRadius: '10px', padding: '10px', display: 'grid', gap: '8px' }}>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#065F46' }}>
+                        تسليم من الصيدلية نفسها — مش لازم مندوب
+                      </div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                        {o.status !== 'picked_up' && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const now = Date.now();
+                              updateState((prev) => ({
+                                ...prev,
+                                orders: prev.orders.map((x) =>
+                                  x.id === o.id ? { ...x, status: 'picked_up', pickedUpAt: now, updatedAt: now } : x
+                                ),
+                              }));
+                              notify('الطلب اتسجل «مع موظف الصيدلية» — في الطريق للعميل');
+                            }}
+                            style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 14px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer' }}
+                          >
+                            استلمه موظف الصيدلية
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const now = Date.now();
+                            updateState((prev) => ({
+                              ...prev,
+                              orders: prev.orders.map((x) =>
+                                x.id === o.id
+                                  ? { ...x, status: 'delivered', deliveredAt: now, deliveredBy: 'pharmacy', updatedAt: now }
+                                  : x
+                              ),
+                            }));
+                            notify('تم تسجيل التسليم للعميل — الطلب راح للأرشيف');
+                          }}
+                          style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 14px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer' }}
+                        >
+                          تم التسليم للعميل
+                        </button>
+                      </div>
+                      <div style={{ fontSize: '0.72rem', color: '#475569', fontWeight: 700 }}>
+                        التسليم بيتسجل باسم الصيدلية، ومش بيحتاج حساب مندوب ولا ربط uid.
+                      </div>
                     </div>
                   )}
 
@@ -1570,7 +1620,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                       </div>
                     ) : (
                       <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#B45309' }}>
-                        مفيش مندوب معيّن للطلب ده — عيّن مندوب قبل التسليم عشان يظهر في شاشته.
+                        المندوب اختياري: لو التوصيل بمناديب عيّن واحد، أو سلّم الطلب من الصيدلية نفسها.
                       </div>
                     )}
 
