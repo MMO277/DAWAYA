@@ -5,6 +5,7 @@ import { UnslopIcon } from './UnslopIcons';
 import { PharmacyDecisionCard, solvePharmacyOperationalDecisions } from './dawayaDecisionEngine';
 import { downloadPharmacyStockTemplateCsv, exportCoreDecisionPlanCsv, exportPharmacyStockCsv, parseSpreadsheetFileDetailed } from './pharmacySheetImporter';
 import PharmacySheetImportReview from './PharmacySheetImportReview';
+import PharmacyReports, { ReportRange, buildPharmacyReport, buildReportCsv, downloadReportCsv } from './PharmacyReports';
 import { SheetMedRef, SheetRowPlan, planSheetImport, sheetRowKey } from './pharmacySheetImportPlan';
 import {
   getDawayaSearchSuggestions,
@@ -54,8 +55,9 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
   }, [state.pharmacies, partnerPharmacies, activePhId]);
 
   const unifiedPrices = Boolean(state.featureFlags.unifiedPharmacyPrices);
-  const [tab, setTab] = useState<'orders' | 'core' | 'rx_chat' | 'couriers' | 'stock' | 'formula' | 'coupons' | 'settings'>('orders');
+  const [tab, setTab] = useState<'orders' | 'core' | 'rx_chat' | 'couriers' | 'stock' | 'formula' | 'coupons' | 'reports' | 'settings'>('orders');
   const [coreBudgetDraft, setCoreBudgetDraft] = useState('25000');
+  const [reportRange, setReportRange] = useState<ReportRange>('7d');
   const [receiveExpiry, setReceiveExpiry] = useState('');
   const [receiveMinShelf, setReceiveMinShelf] = useState('5');
   const [receiveVelocity, setReceiveVelocity] = useState('1.5');
@@ -698,6 +700,17 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
     }, 120);
   };
 
+  const salesReport = useMemo(
+    () =>
+      buildPharmacyReport({
+        orders: myOrders,
+        lostDemands: state.lostDemands || [],
+        pharmacyId: ph.id,
+        range: reportRange,
+      }),
+    [myOrders, state.lostDemands, ph.id, reportRange]
+  );
+
   const sheetImportSuggest = (query: string, limit: number): SheetMedRef[] => {
     const dbList = Array.isArray(allDbMeds) ? allDbMeds : [];
     if (!dbList.length) return [];
@@ -1075,6 +1088,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
               { id: 'core', label: `مركز القرارات الذكي (${coreReport.decisions.length})`, icon: 'sparkles' },
               { id: 'rx_chat', label: `الروشتات والرسائل (${myRxThreads.length})`, icon: 'chat' },
               { id: 'couriers', label: `المناديب (${myCouriers.length})`, icon: 'truck' },
+              { id: 'reports', label: 'التقارير', icon: 'filetext' },
               { id: 'stock', label: 'الجرد والنواقص', icon: 'barcode' },
               { id: 'formula', label: 'معادلة التجزئة والفرط', icon: 'calc' },
               { id: 'coupons', label: 'الأكواد و VIP', icon: 'tag' },
@@ -1927,6 +1941,23 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
             </div>
           )}
         </div>
+      )}
+
+      {tab === 'reports' && (
+        <PharmacyReports
+          report={salesReport}
+          range={reportRange}
+          onRange={setReportRange}
+          onExport={() => {
+            downloadReportCsv(
+              ph.name,
+              buildReportCsv(myOrders, ph.id, reportRange, {
+                courierNames: Object.fromEntries((myCouriers || []).map((c) => [c.id, c.name])),
+              })
+            );
+            notify(`تم تصدير تقرير ${salesReport.rangeLabel} — ${salesReport.deliveredOrders} طلب اتسلم`);
+          }}
+        />
       )}
 
       {tab === 'stock' && (
