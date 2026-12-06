@@ -895,6 +895,17 @@ service cloud.firestore {
       allow write: if isAdmin() || isPharmacyMember(pharmacyId);
     }
 
+    // ── Staff bindings ──
+    // Which pharmacy an employee belongs to, one document per person keyed by their
+    // email. Only that person and an admin may read it, so the staff list is no longer
+    // an array inside a document every signed-in user can read.
+    match /commerceStaffRoles/{emailKey} {
+      allow get: if isAdmin()
+        || (request.auth.token.email is string && request.auth.token.email.lower() == emailKey);
+      allow list: if isAdmin();
+      allow write: if isAdmin();
+    }
+
     // ── The pharmacy's own business data ──
     // Cost price per box, courier phone numbers and emails, the stock ledger and the
     // sheet mappings. A signed-in customer must never read any of it, and no screen

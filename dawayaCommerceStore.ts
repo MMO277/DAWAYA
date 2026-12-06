@@ -423,6 +423,8 @@ const COL_PHARMACIES = 'commercePharmacies';
 // readable only by that pharmacy's own people. The public pharmacy document keeps the
 // profile and the retail price rules a customer needs to buy.
 const COL_PHARMACY_PRIVATE = 'commercePharmacyPrivate';
+// One staff binding per person, readable only by that person and an admin.
+const COL_STAFF_ROLES = 'commerceStaffRoles';
 const COL_ORDERS = 'commerceOrders';
 const COL_ORDER_CONTACTS = 'commerceOrderContacts';
 const COL_RX = 'commerceRxThreads';
@@ -798,11 +800,23 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
         featureFlags: next.featureFlags,
         salesSettings: next.salesSettings,
         maxMarkupCapPct: next.maxMarkupCapPct,
-        roleBindings: next.roleBindings,
         updatedAt: now,
       },
       { merge: true }
     ).catch((e: unknown) => reportCommerceWriteFailure('config', DOC_CONFIG_GLOBAL, e));
+
+    // Staff bindings are written per person, never back into the readable config.
+    if (prev.roleBindings !== next.roleBindings) {
+      next.roleBindings.forEach((rb) => {
+        const emailKey = String(rb.email || '').trim().toLowerCase();
+        if (!emailKey) return;
+        void setDoc(
+          doc(db, COL_STAFF_ROLES, emailKey),
+          { email: emailKey, pharmacyId: rb.pharmacyId || '', role: rb.role || '', updatedAt: now },
+          { merge: true }
+        ).catch((e: unknown) => reportCommerceWriteFailure('staff-role', emailKey, e));
+      });
+    }
   }
 
   // 2. Per-Pharmacy Prices (unitRules), Stock (inventories + ledger), Delivery Fee, Couriers
@@ -972,6 +986,34 @@ export function updateCommerceState(
 export function startCommerceRealtimeSync(): void {
   if (realtimeStarted || !configured || !db) return;
   realtimeStarted = true;
+
+  // Staff bindings: one document per person, readable only by that person and an admin.
+  // The old array inside the global config is still read as a fallback, but never written.
+  try {
+    let unsubMine: Unsubscribe | null = null;
+    auth?.onAuthStateChanged?.((user) => {
+      unsubMine?.();
+      unsubMine = null;
+      const emailKey = String(user?.email || '').trim().toLowerCase();
+      if (!emailKey) return;
+      unsubMine = onSnapshot(
+        doc(db, COL_STAFF_ROLES, emailKey),
+        (snap) => {
+          if (!snap.exists()) return;
+          const b = snap.data() as { pharmacyId?: string; role?: string };
+          if (!b?.pharmacyId) return;
+          applyRemotePatch((prev) => ({
+            ...prev,
+            roleBindings: [
+              ...prev.roleBindings.filter((r) => String(r.email || '').toLowerCase() !== emailKey),
+              { email: emailKey, pharmacyId: b.pharmacyId, role: b.role },
+            ] as PharmacyRoleBinding[],
+          }));
+        },
+        () => {}
+      );
+    });
+  } catch {}
 
   try {
     // 1. Live Admin Flags & Role Bindings
