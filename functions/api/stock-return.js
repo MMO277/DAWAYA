@@ -258,7 +258,28 @@ export async function onRequestGet(context) {
       const probe = await fetch(`${FIRESTORE_BASE}/commerceConfig/global`, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      return reply({ ok: true, configured, datastore: probe.ok ? 'ok' : `http_${probe.status}` }, 200, headers);
+      // A write attempt that cannot land: the precondition timestamp can never match, so
+      // the answer separates "allowed to write" (409) from "not allowed" (403) without
+      // changing a single document.
+      const writeProbe = await fetch(
+        `${FIRESTORE_BASE}/commerceConfig/global?updateMask.fieldPaths=updatedAt&currentDocument.updateTime=1970-01-01T00%3A00%3A00Z`,
+        {
+          method: 'PATCH',
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: { updatedAt: { integerValue: '1' } } }),
+        }
+      );
+      const writeState =
+        writeProbe.status === 409 || writeProbe.status === 400
+          ? 'allowed'
+          : writeProbe.status === 403
+            ? 'denied'
+            : `http_${writeProbe.status}`;
+      return reply(
+        { ok: true, configured, datastore: probe.ok ? 'ok' : `http_${probe.status}`, datastoreWrite: writeState },
+        200,
+        headers
+      );
     } catch {
       return reply({ ok: true, configured, datastore: 'error' }, 200, headers);
     }
