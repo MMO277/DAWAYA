@@ -269,12 +269,7 @@ export async function onRequestGet(context) {
           body: JSON.stringify({ fields: { updatedAt: { integerValue: '1' } } }),
         }
       );
-      const writeState =
-        writeProbe.status === 409 || writeProbe.status === 400
-          ? 'allowed'
-          : writeProbe.status === 403
-            ? 'denied'
-            : `http_${writeProbe.status}`;
+      const writeState = `http_${writeProbe.status}`;
       return reply(
         { ok: true, configured, datastore: probe.ok ? 'ok' : `http_${probe.status}`, datastoreWrite: writeState },
         200,
