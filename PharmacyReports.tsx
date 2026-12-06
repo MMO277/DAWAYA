@@ -32,6 +32,9 @@ export interface PharmacyReport {
   shortageQty: number;
   topMedicines: ReportLine[];
   shortages: ReportLine[];
+  /** What customers said after delivery: one tap, straight from the order. */
+  ratedOrders: number;
+  ratingAverage: number;
 }
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -105,6 +108,12 @@ export function buildPharmacyReport(params: {
     shortagesMap.set(l.medName, line);
   });
 
+  const rated = inRange.filter((o) => o.rating && Number(o.rating.stars) > 0);
+  const ratingAverage =
+    rated.length === 0
+      ? 0
+      : Math.round((rated.reduce((sum, o) => sum + Number(o.rating!.stars), 0) / rated.length) * 10) / 10;
+
   const topMedicines = Array.from(byMed.values()).sort((a, b) => b.value - a.value).slice(0, 10);
   const shortages = Array.from(shortagesMap.values()).sort((a, b) => b.qty - a.qty).slice(0, 10);
 
@@ -122,6 +131,8 @@ export function buildPharmacyReport(params: {
     shortageQty,
     topMedicines,
     shortages,
+    ratedOrders: rated.length,
+    ratingAverage,
   };
 }
 
@@ -253,6 +264,11 @@ export default function PharmacyReports({
         {box('رفض العميل', String(report.declined))}
         {box('اعتذار الصيدلية', String(report.rejected))}
         {box('نواقص مسجّلة', `${report.shortageLines} سطر / ${report.shortageQty} علبة`, report.shortageLines > 0 ? 'warn' : 'plain')}
+        {box(
+          'تقييم العملاء',
+          report.ratedOrders > 0 ? `${report.ratingAverage} / ٥ (${report.ratedOrders} طلب)` : 'لسه محدش قيّم',
+          report.ratedOrders > 0 && report.ratingAverage >= 4 ? 'good' : report.ratedOrders > 0 ? 'warn' : 'plain'
+        )}
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '10px' }}>

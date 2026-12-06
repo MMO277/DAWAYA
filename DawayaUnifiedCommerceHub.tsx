@@ -26,6 +26,8 @@ import {
   splitOrdersByArchive,
   summarizeOrderLines,
 } from './dawayaCommerceStore';
+import { requestNotificationPermission } from './dawayaNotifications';
+import DawayaCommerceAlerts from './DawayaCommerceAlerts';
 
 const STATUS_BADGE: Record<string, { label: string; bg: string; color: string }> = {
   pending: { label: 'طلب جديد — بانتظار رد الصيدلية', bg: '#FEF3C7', color: '#92400E' },
@@ -38,6 +40,7 @@ const STATUS_BADGE: Record<string, { label: string; bg: string; color: string }>
   delivered: { label: 'تم التوصيل والاستلام بالكامل', bg: '#D1FAE5', color: '#065F46' },
   partial_return: { label: 'تم التسليم مع مرتجع للرف', bg: '#F3E8FF', color: '#6B21A8' },
   returned: { label: 'مرتجع بالكامل للرف', bg: '#FFE4E6', color: '#9F1239' },
+  cancelled: { label: 'ملغي', bg: '#E2E8F0', color: '#334155' },
 };
 
 function calcDistanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -428,9 +431,99 @@ export default function DawayaUnifiedCommerceHub() {
     setPromoInput('');
     setActiveTab('orders');
     notify(`تم تأكيد الشراء وإرسال الطلب ${newOrderId} بنجاح`);
+    // The one moment the permission request makes sense: the customer just placed an
+    // order and wants to hear when the pharmacy answers. Never on first load.
+    void requestNotificationPermission();
     if (!contactSaved) {
       notify('الطلب اتحفظ، لكن بيانات التواصل لسه على مستند الطلب — نشر قواعد Firebase الجديدة هو اللي يخفيها عن الصيدلية لحد الموافقة.');
     }
+  };
+
+  /** Rebuilds the cart from a past order, priced at what the pharmacy charges today. */
+  const reorderPastOrder = (ord: DawayaCommerceOrder) => {
+    const lines = (ord.items || []).filter(
+      (it) => it.availability !== 'unavailable' && Number(it.qty) > 0
+    );
+    if (lines.length === 0) {
+      notify('الطلب ده مكنش فيه أصناف متوفرة تعيدها');
+      return;
+    }
+    updateState((prev) => {
+      const nextCart = [...(prev.cart || [])];
+      lines.forEach((it) => {
+        const pricing = computeUnitPricing(prev, ord.pharmacyId, it.medId);
+        const unitPrice =
+          it.unit === 'box' ? pricing.boxPrice : it.unit === 'strip' ? pricing.stripPrice : pricing.tabletPrice;
+        const key = `${it.medId}::${it.unit}`;
+        const existing = nextCart.find((c) => c.cartKey === key);
+        if (existing) existing.qty += Number(it.qty);
+        else
+          nextCart.push({
+            cartKey: key,
+            medId: it.medId,
+            medName: it.medName,
+            unit: it.unit,
+            qty: Number(it.qty),
+            customBoxPrice: unitPrice,
+          });
+      });
+      return { ...prev, cart: nextCart, selectedPharmacyId: ord.pharmacyId };
+    });
+    setActiveTab('cart');
+    notify('رجّعنا أصناف الطلب للسلة بأسعار النهاردة — راجعها وأكّد الطلب');
+  };
+
+  /** A printable receipt for one delivered order, built on the device: no dependency. */
+  const downloadOrderReceipt = (ord: DawayaCommerceOrder) => {
+    const esc = (v: unknown) =>
+      String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    const rows = (ord.items || [])
+      .map((it) => {
+        const lineTotal = Math.round(Number(it.unitPrice || 0) * Number(it.qty || 0) * 100) / 100;
+        return `<tr><td>${esc(it.medName)}</td><td>${esc(it.qty)} ${esc(COMMERCE_UNIT_LABELS[it.unit])}</td><td>${esc(it.unitPrice || 0)}</td><td>${esc(lineTotal)}</td></tr>`;
+      })
+      .join('');
+    const delivered = ord.archivedAt || ord.updatedAt || ord.createdAt;
+    const html = `<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<title>فاتورة ${esc(ord.id)}</title>
+<style>body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;padding:28px;color:#0D1F38}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:0 0 18px;color:#475569;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #CBD5E1;padding:7px 9px;text-align:right}
+th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
+.total{margin-top:14px;font-size:15px;font-weight:800}
+.muted{font-size:12px;color:#64748B;margin-top:18px;line-height:1.7}</style></head><body>
+<h1>دوايا — فاتورة طلب</h1>
+<h2>${esc(ord.pharmacyName)} • رقم الطلب ${esc(ord.id)} • ${esc(new Date(delivered || Date.now()).toLocaleString('ar-EG'))}</h2>
+<table><thead><tr><th>الصنف</th><th>الكمية</th><th>سعر الوحدة (ج.م)</th><th>الإجمالي (ج.م)</th></tr></thead>
+<tbody>${rows}</tbody></table>
+<div class="total">الإجمالي المدفوع كاش: ${esc(ord.collectedCash)} ج.م</div>
+<div class="muted">الدفع عند الاستلام. الفاتورة دي صادرة من حسابك على دوايا بعد استلام الطلب، وبتخصم أي مرتجع اتسجل على الطلب.</div>
+</body></html>`;
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `dawaya-receipt-${ord.id}.html`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+    notify('نزّلنا الفاتورة على جهازك');
+  };
+
+  /** One tap, written on the order the pharmacy already reads in its reports. */
+  const rateDeliveredOrder = (ord: DawayaCommerceOrder, stars: number) => {
+    const now = Date.now();
+    updateState((prev) => ({
+      ...prev,
+      orders: prev.orders.map((o) =>
+        o.id === ord.id ? { ...o, rating: { stars, at: now }, updatedAt: now } : o
+      ),
+    }));
+    notify('شكرًا — تقييمك ظهر في تقارير الصيدلية');
   };
 
   if (!flags.shoppingAndCartEnabled) {
@@ -1212,6 +1305,33 @@ export default function DawayaUnifiedCommerceHub() {
                     })}
                   </div>
 
+                  {ord.status === 'pending' && (
+                    <div style={{ border: '1.5px solid #CBD5E1', background: '#F8FAFC', borderRadius: '12px', padding: '12px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+                      <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>
+                        الطلب لسه بانتظار رد الصيدلية — تقدر تلغيه دلوقتي من غير أي التزام.
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!window.confirm('متأكد إنك عايز تلغي الطلب؟')) return;
+                          const now = Date.now();
+                          updateState((prev) => ({
+                            ...prev,
+                            orders: prev.orders.map((o) =>
+                              o.id === ord.id && o.status === 'pending'
+                                ? { ...o, status: 'cancelled', cancelledAt: now, cancelledBy: 'patient', updatedAt: now }
+                                : o
+                            ),
+                          }));
+                          notify('تم إلغاء الطلب');
+                        }}
+                        style={{ background: '#FFFFFF', color: '#B91C1C', border: '1.5px solid #FCA5A5', borderRadius: '10px', padding: '9px 16px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
+                      >
+                        إلغاء الطلب
+                      </button>
+                    </div>
+                  )}
+
                   {ord.status === 'awaiting_customer' && (() => {
                     const sum = summarizeOrderLines(ord.items || []);
                     return (
@@ -1281,6 +1401,84 @@ export default function DawayaUnifiedCommerceHub() {
                         }`
                       : 'عنوانك ورقم موبايلك محفوظان بخصوصية وسيظهران تلقائيًا فور موافقة الصيدلية.'}
                   </div>
+
+                  {(ord.courierName || ord.deliveredBy === 'pharmacy' || ord.status === 'picked_up' || ord.status === 'delivered' || ord.status === 'partial_return') && (
+                    <div style={{ border: '1px solid #CFFAFE', background: '#ECFEFF', borderRadius: '12px', padding: '12px', display: 'grid', gap: '6px' }}>
+                      <div style={{ fontSize: '0.8rem', fontWeight: 900, color: '#155E75' }}>
+                        {ord.status === 'picked_up'
+                          ? 'طلبك خرج من الصيدلية'
+                          : ord.status === 'delivered' || ord.status === 'partial_return'
+                          ? 'تم تسليم طلبك'
+                          : 'بيانات التوصيل'}
+                      </div>
+                      {ord.courierName ? (
+                        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#155E75' }}>
+                          المندوب: <strong>{ord.courierName}</strong>
+                          {ord.courierPhone ? (
+                            <>
+                              {' — '}
+                              <a href={`tel:${ord.courierPhone}`} dir="ltr" style={{ color: '#0E7490', fontWeight: 900 }}>
+                                {ord.courierPhone}
+                              </a>
+                            </>
+                          ) : null}
+                        </div>
+                      ) : (
+                        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#155E75' }}>
+                          التوصيل: <strong>الصيدلية</strong> — من غير مندوب.
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {(ord.status === 'delivered' || ord.status === 'partial_return') && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                      <button
+                        type="button"
+                        onClick={() => reorderPastOrder(ord)}
+                        style={{ flex: 1, minWidth: '130px', background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
+                      >
+                        اطلب تاني
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => downloadOrderReceipt(ord)}
+                        style={{ flex: 1, minWidth: '130px', background: '#FFFFFF', color: '#0F6E52', border: '1.5px solid #138866', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
+                      >
+                        تحميل الفاتورة
+                      </button>
+                    </div>
+                  )}
+
+                  {ord.status === 'delivered' && (
+                    <div style={{ border: '1px solid #E2E8F0', background: '#FFFBEB', borderRadius: '12px', padding: '12px', display: 'grid', gap: '6px' }}>
+                      {ord.rating ? (
+                        <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#92400E' }}>
+                          تقييمك: {'★'.repeat(ord.rating.stars)}
+                          {'☆'.repeat(Math.max(0, 5 - ord.rating.stars))} — شكرًا، ظهر في تقارير الصيدلية.
+                        </div>
+                      ) : (
+                        <>
+                          <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#92400E' }}>
+                            الطلب وصلك تمام؟ قيّمه بضغطة:
+                          </div>
+                          <div style={{ display: 'flex', gap: '4px' }}>
+                            {[1, 2, 3, 4, 5].map((n) => (
+                              <button
+                                key={n}
+                                type="button"
+                                onClick={() => rateDeliveredOrder(ord, n)}
+                                aria-label={`${n} نجوم`}
+                                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.5rem', lineHeight: 1, color: '#F59E0B' }}
+                              >
+                                ☆
+                              </button>
+                            ))}
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  )}
 
                   {/* Private Encrypted 24h Auto-Expiring Chat */}
                   <div style={{ background: '#0F172A', color: '#F8FAFC', borderRadius: '12px', padding: '12px', border: '1px solid #1E293B', display: 'grid', gap: '8px' }}>

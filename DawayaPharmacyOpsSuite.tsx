@@ -27,6 +27,7 @@ import {
   splitOrdersByArchive,
   summarizeOrderLines,
 } from './dawayaCommerceStore';
+import { usePharmacyStockCatchUp } from './usePharmacyStockCatchUp';
 
 export interface DawayaPharmacyOpsSuiteProps {
   /** Strictly isolated pharmacy ID for this tenant (owners see only their bound pharmacy). */
@@ -38,6 +39,9 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
   const { partners: partnerPharmacies } = usePartnerEcosystem();
   const { indexItems: allDbMeds } = useDawayaDrugDatabase();
   const activePhId = pharmacyId || state.pharmacies[0]?.id || '';
+  // Applies courier returns and cancellations to the shelf as soon as this pharmacy has
+  // the app open anywhere, so a courier's return never waits for the operations tab.
+  usePharmacyStockCatchUp(activePhId);
   const ph = useMemo(() => {
     const direct = state.pharmacies.find((p) => p.id === activePhId);
     if (direct) return direct;
@@ -557,6 +561,8 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
               ...o,
               courierId: courier.id,
               courierUid: courier.uid || '',
+              courierName: courier.name || '',
+              courierPhone: courier.phone || '',
               courierAssignedAt: now,
               updatedAt: now,
             }
@@ -1584,6 +1590,22 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                       return `العنوان والرقم: ${address} — موبايل: ${phone}`;
                     })()}
                   </div>
+
+                  {(() => {
+                    const c = (state.couriers || []).find((x) => x.id === o.courierId);
+                    const cName = o.courierName || c?.name || '';
+                    const cPhone = o.courierPhone || c?.phone || '';
+                    if (!cName && o.status !== 'picked_up' && o.status !== 'delivered' && o.status !== 'partial_return') return null;
+                    return (
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, padding: '8px 12px', borderRadius: '10px', background: '#ECFEFF', color: '#155E75', border: '1px solid #CFFAFE' }}>
+                        {cName
+                          ? `المندوب: ${cName}${cPhone ? ` — ${cPhone}` : ''}`
+                          : o.deliveredBy === 'pharmacy'
+                          ? 'التسليم: الصيدلية — من غير مندوب.'
+                          : 'التوصيل: الصيدلية — من غير مندوب.'}
+                      </div>
+                    );
+                  })()}
 
                   {o.status === 'awaiting_customer' && (
                     <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#FFFBEB', color: '#92400E', border: '1px solid #FDE68A' }}>

@@ -1,5 +1,6 @@
 import DawayaDialogHost from './DawayaDialogHost';
 import DawayaWriteFailureBanner from './DawayaWriteFailureBanner';
+import DawayaCommerceAlerts from './DawayaCommerceAlerts';
 import { DawayaIconMark } from './DawayaLogo';
 import DawayaErrorBoundary from './ErrorBoundary';
 import { ComponentType, lazy, Suspense, useEffect } from 'react';
@@ -428,6 +429,7 @@ export default function App() {
       </EmergencyLocationProvider>
           <DawayaDialogHost />
           <DawayaWriteFailureBanner />
+          <DawayaCommerceAlerts />
     </AuthProvider>
     </DawayaErrorBoundary>
   );

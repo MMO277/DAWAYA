@@ -1,4 +1,5 @@
 import { getCataloguePrice } from './commerceCataloguePrices';
+import { detectOrderStatusAlerts } from './dawayaNotifications';
 import { useEffect, useState } from 'react';
 import {
   collection,
@@ -23,7 +24,8 @@ export type OrderStatus =
   | 'delivered'
   | 'partial_return'
   | 'returned'
-  | 'customer_declined';
+  | 'customer_declined'
+  | 'cancelled';
 
 /**
  * Statuses that still belong to a pharmacy's working list.
@@ -242,6 +244,10 @@ export interface DawayaCommerceOrder {
   courierId: string;
   /** Auth uid of the assigned courier's login (used by the courier rules). */
   courierUid?: string;
+  /** Copied from the pharmacy's courier record when it assigns the order, so the
+   *  customer sees who is coming without reading the pharmacy's courier list. */
+  courierName?: string;
+  courierPhone?: string;
   /** Set when a pharmacist explicitly picked the courier for this order. */
   courierAssignedAt?: number;
   /** The customer's answer to a reduced order: بانتظار / وافق / رفض. */
@@ -251,6 +257,15 @@ export interface DawayaCommerceOrder {
   stockReturnAppliedAt?: number;
   /** Set by the pharmacy client once a customer decline has been written to its stock. */
   stockRestoreAppliedAt?: number;
+  /** Order lifecycle stamps the screens already write. */
+  seenAt?: number;
+  pickedUpAt?: number;
+  deliveredAt?: number;
+  deliveredBy?: 'pharmacy' | 'courier' | string;
+  cancelledAt?: number;
+  cancelledBy?: 'patient' | 'pharmacy' | string;
+  /** The customer's one-tap rating after delivery, shown in the pharmacy's report. */
+  rating?: { stars: number; note?: string; at: number };
   items: OrderLineItem[];
   /** Sum of the lines before discount. New orders always carry it; older ones may not. */
   subtotal?: number;
@@ -1325,6 +1340,8 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
       );
       return { ...prev, orders: merged };
     });
+    // Raise the customer's alert for every status change this device just received.
+    detectOrderStatusAlerts(getCommerceState().orders, uid);
   };
 
   const mergeRx = (incoming: RxQuoteThread[]) => {

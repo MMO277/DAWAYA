@@ -972,6 +972,14 @@ service cloud.firestore {
             && request.resource.data.status in ['partial_ready', 'customer_declined']
             && request.resource.data.diff(resource.data).affectedKeys()
                  .hasOnly(['status', 'customerApproval', 'customerDecidedAt', 'updatedAt', 'archivedAt'])
+          )
+          || (
+            // The customer's one-tap rating after a delivery. Stars only: the money and
+            // the identity fields on the order stay exactly as the pharmacy left them.
+            resource.data.status in ['delivered', 'partial_return']
+            && request.resource.data.status == resource.data.status
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['rating', 'updatedAt'])
           );
     }
 
