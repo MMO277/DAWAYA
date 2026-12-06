@@ -248,6 +248,21 @@ export async function onRequestOptions(context) {
 export async function onRequestGet(context) {
   const headers = getCorsHeaders(context.request);
   const configured = Boolean(String(context.env?.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim());
+  const url = new URL(context.request.url);
+  // Deployment probe: reports whether the key can reach Firestore at all. Boolean only,
+  // never any document content. Removed once the deploy is confirmed.
+  if (url.searchParams.get('probe') === '1') {
+    if (!configured) return reply({ ok: true, configured, datastore: 'no-secret' }, 200, headers);
+    try {
+      const token = await getGoogleAccessToken(JSON.parse(String(context.env.FIREBASE_SERVICE_ACCOUNT_JSON)));
+      const probe = await fetch(`${FIRESTORE_BASE}/commerceConfig/global`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      return reply({ ok: true, configured, datastore: probe.ok ? 'ok' : `http_${probe.status}` }, 200, headers);
+    } catch {
+      return reply({ ok: true, configured, datastore: 'error' }, 200, headers);
+    }
+  }
   return reply({ ok: true, configured }, 200, headers);
 }
 
