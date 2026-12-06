@@ -910,6 +910,10 @@ service cloud.firestore {
 
     function courierOrderUpdate() {
       return userHasRoleIn(['courier'])
+          && (resource.data.get('courierUid', '') == request.auth.uid
+              || resource.data.get('courierId', '') == request.auth.uid)
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['status', 'items', 'collectedCash', 'returnNote', 'stockReturnAppliedAt', 'updatedAt', 'archivedAt'])
           && (
             request.resource.data.status == resource.data.status
             || (
@@ -925,7 +929,7 @@ service cloud.firestore {
         resource.data.patientUid == request.auth.uid ||
         resource.data.uid == request.auth.uid ||
         canAccessPharmacyTenant(resource.data) ||
-        (userHasRoleIn(['courier']) && resource.data.courierId == request.auth.uid)
+        (userHasRoleIn(['courier']) && (resource.data.get('courierUid', '') == request.auth.uid || resource.data.get('courierId', '') == request.auth.uid))
       );
       allow create: if isSignedIn() && (
         request.resource.data.patientUid == request.auth.uid ||
