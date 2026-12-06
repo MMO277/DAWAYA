@@ -1,3 +1,4 @@
+import { getCataloguePrice } from './commerceCataloguePrices';
 import { useEffect, useState } from 'react';
 import {
   collection,
@@ -42,6 +43,7 @@ export type CustomerApproval = 'pending' | 'approved' | 'declined';
 export type StockMovementType = 'receive' | 'online' | 'offline' | 'return';
 
 export interface DawayaFeatureFlags {
+  unifiedPharmacyPrices: boolean;
   shoppingAndCartEnabled: boolean;
   mandatoryContactAutoReveal: boolean;
   unitRetailEnabled: boolean;
@@ -333,7 +335,19 @@ export const COMMERCE_UNIT_LABELS: Record<RetailUnit, string> = {
   tablet: 'حباية',
 };
 
+export interface CommerceSalesSettings {
+  acceptingOrders: boolean;
+  cashOnDeliveryEnabled: boolean;
+  minimumOrderEgp: number;
+  deliveryFeeOverrideEgp: number | null;
+  checkoutNotice: string;
+}
+export const DEFAULT_SALES_SETTINGS: CommerceSalesSettings = {
+  acceptingOrders: true, cashOnDeliveryEnabled: true,
+  minimumOrderEgp: 0, deliveryFeeOverrideEgp: null, checkoutNotice: '',
+};
 export interface DawayaCommerceState {
+  salesSettings: CommerceSalesSettings;
   featureFlags: DawayaFeatureFlags;
   maxMarkupCapPct: number;
   pharmacies: CommercePharmacy[];
@@ -418,6 +432,7 @@ function stampArchivedOrders(next: DawayaCommerceState): DawayaCommerceState {
 export function createInitialCommerceState(): DawayaCommerceState {
   return {
     featureFlags: {
+      unifiedPharmacyPrices: false,
       shoppingAndCartEnabled: true,
       mandatoryContactAutoReveal: true,
       unitRetailEnabled: true,
@@ -427,6 +442,7 @@ export function createInitialCommerceState(): DawayaCommerceState {
       rxChatEnabled: true,
       promoCodesEnabled: true,
     },
+    salesSettings: { ...DEFAULT_SALES_SETTINGS },
     maxMarkupCapPct: 15,
     pharmacies: [],
     roleBindings: [],
@@ -484,6 +500,7 @@ export function getCommerceState(): DawayaCommerceState {
           ...base,
           ...parsed,
           featureFlags: { ...base.featureFlags, ...(parsed.featureFlags || {}) },
+          salesSettings: { ...DEFAULT_SALES_SETTINGS, ...(parsed.salesSettings || {}) },
         };
         // An empty or missing collection is a valid state: never leave a list as
         // undefined/null, or the screens that render it throw on .map/.length.
@@ -580,6 +597,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
 
   // 1. Global Admin Feature Flags, Markup Cap & Role Bindings
   if (
+    prev.salesSettings !== next.salesSettings ||
     prev.featureFlags !== next.featureFlags ||
     prev.maxMarkupCapPct !== next.maxMarkupCapPct ||
     prev.roleBindings !== next.roleBindings
@@ -588,6 +606,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
       doc(db, COL_CONFIG, DOC_CONFIG_GLOBAL),
       {
         featureFlags: next.featureFlags,
+        salesSettings: next.salesSettings,
         maxMarkupCapPct: next.maxMarkupCapPct,
         roleBindings: next.roleBindings,
         updatedAt: now,
@@ -755,12 +774,14 @@ export function startCommerceRealtimeSync(): void {
         if (!snap.exists()) return;
         const d = snap.data() as {
           featureFlags?: Partial<DawayaFeatureFlags>;
+          salesSettings?: Partial<CommerceSalesSettings>;
           maxMarkupCapPct?: number;
           roleBindings?: PharmacyRoleBinding[];
         };
         applyRemotePatch((prev) => ({
           ...prev,
           featureFlags: d.featureFlags ? { ...prev.featureFlags, ...d.featureFlags } : prev.featureFlags,
+          salesSettings: d.salesSettings ? { ...DEFAULT_SALES_SETTINGS, ...d.salesSettings } : prev.salesSettings,
           maxMarkupCapPct: typeof d.maxMarkupCapPct === 'number' ? d.maxMarkupCapPct : prev.maxMarkupCapPct,
           roleBindings: Array.isArray(d.roleBindings) && d.roleBindings.length > 0 ? d.roleBindings : prev.roleBindings,
         }));
@@ -1034,8 +1055,11 @@ export function computeUnitPricing(
   const strips = Math.max(1, Number(rule.stripsPerBox) || 1);
   const tabsPerStrip = Math.max(1, Number(rule.tabsPerStrip) || 1);
   const totalTabs = strips * tabsPerStrip;
-  const boxPrice = Math.max(1, Number(rule.boxPrice) || 1);
-  const markupActive = Boolean(state.featureFlags.retailMarkupEnabled && ph?.allowLooseMarkup);
+  const unified = Boolean(state.featureFlags.unifiedPharmacyPrices);
+  const cataloguePrice = getCataloguePrice(medId);
+  const priceUnavailable = unified && !cataloguePrice;
+  const boxPrice = unified ? (cataloguePrice || 0) : Math.max(1, Number(rule.boxPrice) || 1);
+  const markupActive = Boolean(!unified && state.featureFlags.retailMarkupEnabled && ph?.allowLooseMarkup);
   const maxAllowedBase = Math.round(boxPrice * (1 + state.maxMarkupCapPct / 100));
   const effectiveLooseBase = markupActive
     ? Math.min(maxAllowedBase, Math.max(boxPrice, Number(rule.looseBoxBase) || boxPrice))
@@ -1046,6 +1070,8 @@ export function computeUnitPricing(
 
   return {
     ...rule,
+    unified,
+    priceUnavailable,
     stripsPerBox: strips,
     tabsPerStrip,
     totalTabs,

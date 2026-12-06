@@ -1,9 +1,11 @@
+import CommerceSalesControls from './CommerceSalesControls';
 import React, { useState } from 'react';
 import SmartChoiceSelect from './SmartChoiceSelect';
 import { UnslopIcon } from './UnslopIcons';
 import { DawayaFeatureFlags, splitOrdersByArchive, useDawayaCommerce } from './dawayaCommerceStore';
 
 const MASTER_SWITCHES: Array<{ key: keyof DawayaFeatureFlags; title: string; desc: string }> = [
+  { key: 'unifiedPharmacyPrices', title: 'سعر موحّد لكل الصيدليات', desc: 'سعر الموسوعة لكل العملاء. تعديل الأسعار من الصيدلية مقفول وسعر البيع في الشيت بيتجاهل. أسعار كل صيدلية محفوظة وترجع لما تقفل السويتش.' },
   { key: 'shoppingAndCartEnabled', title: 'العربة والشراء أونلاين بالموقع', desc: 'إغلاقه يخفي العربة وكل أزرار الشراء ويحول الموقع لدليل أدوية فقط لحين الإطلاق.' },
   { key: 'mandatoryContactAutoReveal', title: 'إلزام العنوان والرقم + الإظهار التلقائي عند الموافقة', desc: 'يمنع الطلب بدون عنوان وموبايل مصري، ويكشفهما للصيدلية والمندوب فور الموافقة.' },
   { key: 'unitRetailEnabled', title: 'البيع بالتجزئة (علبة / شريط / حباية)', desc: 'إظهار أو إخفاء خيارات الشريط والحباية للعملاء.' },
@@ -16,7 +18,7 @@ const MASTER_SWITCHES: Array<{ key: keyof DawayaFeatureFlags; title: string; des
 
 export default function DawayaAdminControlCenter() {
   const { state, updateState } = useDawayaCommerce({ syncCloud: true });
-  const [subTab, setSubTab] = useState<'switches' | 'roles' | 'promos'>('switches');
+  const [subTab, setSubTab] = useState<'switches' | 'roles' | 'promos' | 'sales'>('switches');
   const [bindEmail, setBindEmail] = useState('');
   const [bindName, setBindName] = useState('');
   const [bindPhId, setBindPhId] = useState(state.pharmacies[0]?.id || '__new__');
@@ -67,7 +69,8 @@ export default function DawayaAdminControlCenter() {
         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
           {(
             [
-              { id: 'switches', label: 'مفاتيح الميزات (8)' },
+              { id: 'switches', label: 'مفاتيح الميزات (9)' },
+              { id: 'sales', label: 'البيع والشراء' },
               { id: 'roles', label: 'ربط صلاحيات الصيدليات' },
               { id: 'promos', label: 'أكواد الأدمن العامة' },
             ] as Array<{ id: typeof subTab; label: string }>
@@ -92,6 +95,8 @@ export default function DawayaAdminControlCenter() {
           ))}
         </div>
       </div>
+
+      {subTab === 'sales' && <CommerceSalesControls value={state.salesSettings} onChange={salesSettings => updateState(prev => ({ ...prev, salesSettings }))} />}
 
       {subTab === 'switches' && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '14px' }}>

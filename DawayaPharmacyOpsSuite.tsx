@@ -53,6 +53,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
     return null;
   }, [state.pharmacies, partnerPharmacies, activePhId]);
 
+  const unifiedPrices = Boolean(state.featureFlags.unifiedPharmacyPrices);
   const [tab, setTab] = useState<'orders' | 'core' | 'rx_chat' | 'couriers' | 'stock' | 'formula' | 'coupons' | 'settings'>('orders');
   const [coreBudgetDraft, setCoreBudgetDraft] = useState('25000');
   const [receiveExpiry, setReceiveExpiry] = useState('');
@@ -832,7 +833,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
         const oldPrice = Number(existingRule?.boxPrice || 0);
         const newBoxes = Math.max(0, p.newBoxes);
 
-        if (!existingRule) {
+        if (!existingRule && !prev.featureFlags.unifiedPharmacyPrices) {
           const basePrice = p.newPrice > 0 ? p.newPrice : meta?.price || 50;
           phRules[medId] = {
             boxPrice: basePrice,
@@ -842,7 +843,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
             allowStrip: true,
             allowTablet: false,
           };
-        } else if (p.newPrice > 0) {
+        } else if (!prev.featureFlags.unifiedPharmacyPrices && p.newPrice > 0) {
           phRules[medId] = { ...existingRule, boxPrice: p.newPrice };
         }
 
@@ -860,7 +861,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
         const delta = Math.round((newBoxes - oldBoxes) * 10) / 10;
         const priceNote =
-          p.newPrice <= 0 || p.newPrice === oldPrice
+          prev.featureFlags.unifiedPharmacyPrices || p.newPrice <= 0 || p.newPrice === oldPrice
             ? ''
             : oldPrice > 0
               ? ` — السعر من ${oldPrice} لـ ${p.newPrice} ج.م`
@@ -1018,14 +1019,20 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
       {sheetImport && (
         <PharmacySheetImportReview
           fileName={sheetImport.fileName}
-          plan={sheetImport.plan}
+          plan={sheetImport.plan.map((p) => {
+            if (!unifiedPrices || !p.medId) return p;
+            const price = computeUnitPricing(state, ph.id, p.medId).boxPrice;
+            return { ...p, oldPrice: price, newPrice: price, note: `${p.note || ''} • سعر الشيت متجاهَل` };
+          })}
           suggest={sheetImportSuggest}
           onResolve={resolveSheetRow}
           onSkip={skipSheetRow}
           onConfirm={confirmSheetImport}
           onCancel={() => setSheetImport(null)}
           notice={
-            sheetImport.hasDiscountColumn
+            unifiedPrices
+              ? 'السعر الموحّد شغال: سعر البيع في الشيت متجاهَل. سعر الموسوعة هو اللي العميل بيشوفه، وأسعار الصيدلية المحفوظة مش هتتغير.'
+              : sheetImport.hasDiscountColumn
               ? 'الشيت فيه عمود خصم — الاستيراد مش بيطبّق الخصم، سعر البيع اللي في الشيت هو اللي هيتسجل زي ما هو.'
               : undefined
           }
@@ -2073,6 +2080,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                   <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0' }}>
                     <th style={{ padding: '10px' }}>الدواء</th>
                     <th style={{ padding: '10px' }}>رصيد الرف الدقيق</th>
+                    <th style={{ padding: '10px' }}>سعر العلبة للعميل</th>
                     <th style={{ padding: '10px' }}>الحالة للعملاء</th>
                   </tr>
                 </thead>
@@ -2081,6 +2089,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                     <tr key={medId} style={{ borderBottom: '1px solid #F1F5F9' }}>
                       <td style={{ padding: '10px', fontWeight: 800 }}>{medNameById[medId]?.name || medId}</td>
                       <td style={{ padding: '10px', fontWeight: 700, color: '#138866' }}>{formatShelfBreakdown(state, ph.id, medId)}</td>
+                      <td style={{ padding: '10px', fontWeight: 800 }}>{computeUnitPricing(state, ph.id, medId, medNameById[medId]?.price).boxPrice || 'غير متاح'} ج.م{unifiedPrices && <small style={{ display: 'block', color: '#047857' }}>موحّد من الموسوعة</small>}</td>
                       <td style={{ padding: '10px' }}>
                         <button
                           type="button"
@@ -2121,6 +2130,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
       {tab === 'formula' && (
         <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #A7F3D0', padding: '16px', display: 'grid', gap: '12px' }}>
+          {unifiedPrices && <div style={{ padding: '12px', background: '#ECFDF5', color: '#065F46', borderRadius: '10px', fontWeight: 800 }}>السعر الموحّد شغال: الأسعار من الموسوعة ومقفولة هنا. أسعار صيدليتك القديمة محفوظة.</div>}
           <strong style={{ fontSize: '0.9rem' }}>معادلة التجزئة وزيادة الفرط (الحد الأقصى من الأدمن +{state.maxMarkupCapPct}%)</strong>
           {renderRealMedPicker()}
           {calc && (
@@ -2131,7 +2141,9 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                   <input
                     type="number"
                     value={calc.boxPrice}
+                    disabled={unifiedPrices}
                     onChange={(e) => {
+                      if (unifiedPrices) return;
                       const val = Math.max(1, Number(e.target.value) || 1);
                       updateState((prev) => ({
                         ...prev,

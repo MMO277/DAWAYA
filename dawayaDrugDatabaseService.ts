@@ -1,3 +1,4 @@
+import { registerCataloguePrices } from './commerceCataloguePrices';
 /**
  * DAWAYA | دوايا — Unified Comprehensive Medicine Database Service (`dawayaDrugDatabaseService.ts`)
  *
@@ -319,6 +320,7 @@ function buildInitialSeedCompactItems(): DawayaCompactIndexItem[] {
 }
 
 let globalIndexItems: DawayaCompactIndexItem[] = buildInitialSeedCompactItems();
+registerCataloguePrices(globalIndexItems);
 let globalIndexLoaded = false;
 
 const IDB_NAME = 'dawaya_fast_idb_v1';
@@ -699,6 +701,7 @@ export async function ensureDawayaDatabaseLoaded(): Promise<DawayaCompactIndexIt
       fastPreSortVerifiedFirst(merged);
       globalIndexItems = merged;
       globalIndexLoaded = true;
+      registerCataloguePrices(globalIndexItems);
       rebuildFastMaps(globalIndexItems);
       const cachedDeltas = loadCachedPriceDeltas();
       if (Object.keys(cachedDeltas).length > 0) {
@@ -2222,6 +2225,7 @@ export async function fetchDrugImageFromWikipedia(
 }
 
 export function useDawayaDrugDatabase(eagerLoad = true) {
+  registerCataloguePrices(globalIndexItems);
   const [indexItems, setIndexItems] = useState<DawayaCompactIndexItem[]>(() => globalIndexItems);
   const [loaded, setLoaded] = useState<boolean>(() => globalIndexLoaded);
   const [importReport, setImportReport] = useState<DawayaImportReport | null>(() => globalImportReport);

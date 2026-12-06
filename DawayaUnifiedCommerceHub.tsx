@@ -285,16 +285,24 @@ export default function DawayaUnifiedCommerceHub() {
           )
         : null;
     const discount = promo ? Math.round(((subtotal * promo.discountPct) / 100) * 100) / 100 : 0;
-    const deliveryFee = rows.length > 0 && selectedPh ? selectedPh.deliveryFee : 0;
+    const deliveryFee = rows.length > 0 && selectedPh ? (state.salesSettings.deliveryFeeOverrideEgp ?? selectedPh.deliveryFee) : 0;
     const grandTotal = Math.max(0, Math.round((subtotal - discount + deliveryFee) * 100) / 100);
     return { rows, subtotal, discount, deliveryFee, grandTotal, promo };
-  }, [state, selectedPh, appliedCode, flags.promoCodesEnabled]);
+  }, [state, selectedPh, appliedCode, flags.promoCodesEnabled, budgetDbMeds]);
+
+  const sales = state.salesSettings;
+  const checkoutBlock = !sales.acceptingOrders ? 'استقبال الطلبات متوقف مؤقتًا'
+    : !sales.cashOnDeliveryEnabled ? 'الدفع كاش متوقف حاليًا، لا توجد وسيلة دفع أخرى مفعّلة'
+    : cartSummary.subtotal - cartSummary.discount < sales.minimumOrderEgp ? `الحد الأدنى للأدوية بعد الخصم ${sales.minimumOrderEgp} ج.م`
+    : '';
 
   const addrValid = state.customerAddress.trim().length >= 6;
   const phoneValid = isValidEgyptianMobile(state.customerPhone);
   const canCheckout =
+    !checkoutBlock &&
     Boolean(selectedPh) &&
     cartSummary.rows.length > 0 &&
+    !cartSummary.rows.some((r) => r.calc.priceUnavailable) &&
     (!flags.mandatoryContactAutoReveal || (addrValid && phoneValid));
 
   const updateCartItem = (cartKey: string, patch: { qty?: number; unit?: RetailUnit }) => {
@@ -313,11 +321,13 @@ export default function DawayaUnifiedCommerceHub() {
 
   const handleConfirmPurchase = async () => {
     if (submittingOrder) return;
+    if (checkoutBlock) { setOrderError(checkoutBlock); return; }
     if (!user) {
       notify('يرجى تسجيل الدخول أولاً لإرسال طلبك للصيدلية ومتابعته لحظياً.');
       openAuthModal('login');
       return;
     }
+    if (cartSummary.rows.some((r) => r.calc.priceUnavailable)) { setOrderError('فيه صنف سعره مش متاح في الموسوعة. مش هنرسل طلب بسعر تخميني.'); return; }
     if (!canCheckout || !selectedPh) return;
     const newOrderId = `DW-${Date.now().toString(36).toUpperCase()}-${(user?.uid || '').slice(0, 5)}`;
     const defaultCourier = state.couriers.find((c) => c.pharmacyId === selectedPh.id)?.id || '';
@@ -619,7 +629,7 @@ export default function DawayaUnifiedCommerceHub() {
                               </span>
                             )}
                             <span style={{ color: '#334155', background: '#F1F5F9', padding: '2px 7px', borderRadius: '999px' }}>
-                              التوصيل: {p.deliveryFee === 0 ? 'مجاني' : `${p.deliveryFee} ج.م`}
+                              التوصيل: {(state.salesSettings.deliveryFeeOverrideEgp ?? p.deliveryFee) === 0 ? 'مجاني' : `${state.salesSettings.deliveryFeeOverrideEgp ?? p.deliveryFee} ج.م`}
                             </span>
                           </div>
                         </button>
@@ -679,6 +689,7 @@ export default function DawayaUnifiedCommerceHub() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
                     <div>
                       <div style={{ fontWeight: 800, fontSize: '0.9rem', color: '#0D1F38' }}>{r.medName}</div>
+                      {flags.unifiedPharmacyPrices && <div style={{ color: r.calc.priceUnavailable ? '#B91C1C' : '#047857', fontSize: '0.78rem' }}>{r.calc.priceUnavailable ? 'السعر غير متاح، الطلب متوقف لهذا الصنف' : 'سعر موحّد من الموسوعة'}</div>}
                       <div style={{ fontSize: '0.78rem', color: '#475569' }}>
                         {r.qty} {COMMERCE_UNIT_LABELS[r.unit]} × {r.unitPrice} ج.م ={' '}
                         <strong style={{ color: '#0097A7' }}>{r.lineTotal} ج.م</strong>
@@ -846,6 +857,8 @@ export default function DawayaUnifiedCommerceHub() {
                 <span>الصافي كاش</span>
                 <span style={{ color: '#0097A7' }}>{cartSummary.grandTotal} ج.م</span>
               </div>
+              {sales.checkoutNotice && <div style={{ padding: '12px', background: '#EFF6FF', color: '#1E40AF', borderRadius: '10px' }}>{sales.checkoutNotice}</div>}
+              {checkoutBlock && <div style={{ padding: '12px', background: '#FFFBEB', color: '#92400E', borderRadius: '10px', fontWeight: 800 }}>{checkoutBlock}</div>}
               {orderError && (
                 <div style={{ padding: '10px 12px', borderRadius: '10px', background: '#FEF2F2', border: '1px solid #FECACA', color: '#991B1B', fontSize: '0.82rem', fontWeight: 800 }}>
                   ⚠️ {orderError}
