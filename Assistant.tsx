@@ -21,6 +21,8 @@ import {
   isDirectVerifiedMatch,
 } from './assistantLogic';
 import { askGemini, askGeminiWithAudio, ChatMessage, cleanAssistantMarkdown, isCustomApiKey } from './geminiApi';
+import { answerFromSiteData } from './dawayaLocalAnswers';
+import { getCommerceState } from './dawayaCommerceStore';
 import {
   isVoiceRecognitionSupported,
   speakText,
@@ -502,7 +504,26 @@ export default function Assistant() {
         : '';
       const enrichedQuestion = [text, dbDrugContext, patientContext].filter(Boolean).join('\n\n');
 
-      const rawAiResponse = await askGemini(enrichedQuestion, history, text);
+      // Answer from the site's own data when it can: an order status, a price the site
+      // already shows, or how to do something in the app. Anything else goes to the AI
+      // exactly as before. The local answer reuses the same reply pipeline.
+      let localAnswerText = '';
+      try {
+        const commerce = getCommerceState();
+        const local = answerFromSiteData(text, {
+          orders: commerce.orders || [],
+          pharmacies: commerce.pharmacies || [],
+          cataloguePrice: (q) => {
+            const hit = findDawayaIndexItemSync(q.replace(/سعر|بكام|كم|\?|؟/g, '').trim());
+            if (!hit) return null;
+            return { name: hit.a || hit.n || '', price: hit.p ? Number(hit.p) : null };
+          },
+        });
+        if (local) localAnswerText = local.text;
+      } catch {
+        localAnswerText = '';
+      }
+      const rawAiResponse = localAnswerText || (await askGemini(enrichedQuestion, history, text));
       const { cleanReplyText, detectedIntent } = extractAiToolCallFromResponse(rawAiResponse);
 
       if (
