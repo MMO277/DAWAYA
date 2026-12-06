@@ -133,22 +133,8 @@ async function resolveAdminVisionKey(): Promise<string> {
       }
     } catch {}
   }
-  if (firebaseConfigured && db) {
-    try {
-      const pubSnap = await getDoc(doc(db, 'systemSettings', 'ai_runtime'));
-      if (pubSnap.exists() && pubSnap.data()?.visionApiKey) {
-        cachedAdminVisionKey = String(pubSnap.data().visionApiKey).trim();
-        return cachedAdminVisionKey;
-      }
-    } catch {}
-    try {
-      const snap = await getDoc(doc(db, 'system_config', 'ai_settings'));
-      if (snap.exists() && snap.data()?.visionApiKey) {
-        cachedAdminVisionKey = String(snap.data().visionApiKey).trim();
-        return cachedAdminVisionKey;
-      }
-    } catch {}
-  }
+  // A provider key never reaches a browser: every AI call goes through the
+  // authenticated proxy at /api/ai/generate, which holds the key server-side.
   return '';
 }
 

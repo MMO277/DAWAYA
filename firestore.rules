@@ -375,16 +375,16 @@ service cloud.firestore {
     }
 
     match /system_config/{docId} {
-      // ai_settings holds provider API keys: a signed-in session only, never anonymous
-      // reads. Every other document here (app_update) stays public on purpose.
-      allow read: if docId != 'ai_secrets' && (docId != 'ai_settings' || isSignedIn());
+      // ai_settings holds provider API keys. Not even a signed-in customer may read it:
+      // the app calls the AI through /api/ai/generate, which keeps the key server-side.
+      allow read: if docId != 'ai_secrets' && (docId != 'ai_settings' || isAdmin());
       allow write: if isAdmin();
     }
 
     match /systemSettings/{docId} {
-      // ai_runtime holds provider API keys: a signed-in session only, never anonymous
-      // reads. drug_images_overrides and the rest stay public on purpose.
-      allow read: if docId != 'verified_accounts_index' && (docId != 'ai_runtime' || isSignedIn());
+      // ai_runtime holds provider API keys: admin only, same reason as ai_settings.
+      // drug_images_overrides and the rest stay public on purpose.
+      allow read: if docId != 'verified_accounts_index' && (docId != 'ai_runtime' || isAdmin());
       allow write: if isAdmin() && docId != 'verified_accounts_index';
     }
 
