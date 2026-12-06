@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react';
 import {
   collection,
   doc,
+  documentId,
   getDoc,
+  getDocs,
   onSnapshot,
   query,
   setDoc,
@@ -659,32 +661,51 @@ export async function ensureOrderContacts(orderIds: string[]): Promise<void> {
     new Set((orderIds || []).filter((id) => id && !known[id] && !contactFetchInFlight.has(id)))
   );
   if (wanted.length === 0) return;
-  await Promise.all(
-    wanted.map(async (id) => {
-      contactFetchInFlight.add(id);
-      try {
-        const snap = await getDoc(doc(db, COL_ORDER_CONTACTS, id));
-        const d = snap.exists() ? (snap.data() as Record<string, unknown>) : null;
-        applyRemotePatch((prev) => ({
-          ...prev,
-          orderContacts: {
-            ...(prev.orderContacts || {}),
-            [id]: d
-              ? {
-                  phone: String(d.phone || ''),
-                  address: String(d.address || ''),
-                  gps: d.gps ? String(d.gps) : undefined,
-                }
-              : { phone: '', address: '' },
-          },
-        }));
-      } catch {
-        /* not revealed yet (the order is not accepted) or offline: retry later */
-      } finally {
-        contactFetchInFlight.delete(id);
-      }
-    })
-  );
+
+  const remember = (id: string, d: Record<string, unknown>) => {
+    applyRemotePatch((prev) => ({
+      ...prev,
+      orderContacts: {
+        ...(prev.orderContacts || {}),
+        [id]: {
+          phone: String(d.phone || ''),
+          address: String(d.address || ''),
+          gps: d.gps ? String(d.gps) : undefined,
+        },
+      },
+    }));
+  };
+
+  // One query per ten orders instead of one read per order. Firestore answers a
+  // documentId `in` query in a single round trip and bills one read per document
+  // returned, not per order asked about.
+  const CHUNK = 10;
+  for (let i = 0; i < wanted.length; i += CHUNK) {
+    const chunk = wanted.slice(i, i + CHUNK);
+    chunk.forEach((id) => contactFetchInFlight.add(id));
+    try {
+      const snap = await getDocs(
+        query(collection(db, COL_ORDER_CONTACTS), where(documentId(), 'in', chunk))
+      );
+      snap.forEach((d) => remember(d.id, d.data() as Record<string, unknown>));
+    } catch {
+      // Either the account's rules still require a per-document read (a pharmacy or a
+      // courier before the new rules are published) or we are offline: fall back to the
+      // old one-read-per-order path so nothing regresses.
+      await Promise.all(
+        chunk.map(async (id) => {
+          try {
+            const snap = await getDoc(doc(db, COL_ORDER_CONTACTS, id));
+            if (snap.exists()) remember(id, snap.data() as Record<string, unknown>);
+          } catch {
+            /* not revealed yet (the order is not accepted) or offline: retry later */
+          }
+        })
+      );
+    } finally {
+      chunk.forEach((id) => contactFetchInFlight.delete(id));
+    }
+  }
 }
 
 export interface CommerceWriteFailure {
