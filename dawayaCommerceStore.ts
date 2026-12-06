@@ -14,6 +14,7 @@ import {
   where,
 } from 'firebase/firestore';
 import { auth, db, configured } from './firebase';
+import { DeltaDoc, pullCommerceDeltas } from './commerceDeltaSync';
 
 export type RetailUnit = 'box' | 'strip' | 'tablet';
 export type OrderStatus =
@@ -1004,6 +1005,184 @@ export function updateCommerceState(
  * Any price update, stock/out-of-stock change, new order, courier delivery/return,
  * chat message, or Admin switch propagates in real time to every connected device.
  */
+// ── Delta sync ───────────────────────────────────────────────────────────────
+// Each device keeps the moment it last synced. A pull asks only for documents whose
+// updatedAt is newer, merges them by id, and costs zero reads when nothing changed.
+const DELTA_LAST_SYNC_KEY = 'dawaya_commerce_delta_v1';
+const DELTA_INTERVAL_MS = 90 * 1000;
+let deltaTimer: ReturnType<typeof setInterval> | null = null;
+let deltaInFlight = false;
+
+function readDeltaLastSync(): number {
+  try {
+    return Number(localStorage.getItem(DELTA_LAST_SYNC_KEY) || 0) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+function writeDeltaLastSync(at: number): void {
+  try {
+    localStorage.setItem(DELTA_LAST_SYNC_KEY, String(at));
+  } catch {
+    /* private mode: the pull still works, it just re-reads more next time */
+  }
+}
+
+function mergePharmacyRows(rows: DeltaDoc[]): void {
+  if (rows.length === 0) return;
+  applyRemotePatch((prev) => {
+    const phMap = new Map(prev.pharmacies.map((p) => [p.id, p]));
+    const nextRules = { ...prev.unitRules };
+    const nextInv = { ...prev.inventories };
+    const nextLedger = { ...prev.stockLedger };
+    const nextMappings = { ...prev.sheetMappings };
+    const couriersByPh = new Map<string, PharmacyCourier[]>();
+    prev.couriers.forEach((c) => {
+      const arr = couriersByPh.get(c.pharmacyId) || [];
+      arr.push(c);
+      couriersByPh.set(c.pharmacyId, arr);
+    });
+
+    rows.forEach((row) => {
+      const d = row.data as unknown as CommercePharmacy & {
+        unitRules?: Record<string, UnitPricingRule>;
+        inventories?: Record<string, PharmacyMedStock>;
+        stockLedger?: StockMovementEntry[];
+        sheetMappings?: Record<string, string>;
+        couriers?: PharmacyCourier[];
+      };
+      const id = d.id || row.id;
+      phMap.set(id, {
+        id,
+        name: d.name || id,
+        ownerName: d.ownerName || '',
+        city: d.city || '',
+        deliveryFee: typeof d.deliveryFee === 'number' ? d.deliveryFee : 0,
+        allowLooseMarkup: Boolean(d.allowLooseMarkup),
+      });
+      if (d.unitRules) nextRules[id] = d.unitRules;
+      if (d.inventories) nextInv[id] = d.inventories;
+      if (Array.isArray(d.stockLedger)) nextLedger[id] = d.stockLedger;
+      if (d.sheetMappings && typeof d.sheetMappings === 'object') nextMappings[id] = d.sheetMappings;
+      if (Array.isArray(d.couriers)) {
+        const cleanedCouriers = d.couriers.filter(
+          (c) =>
+            c &&
+            !LEGACY_DEMO_COURIER_PHONES.has(String(c.phone || '').trim()) &&
+            !LEGACY_DEMO_COURIER_NAMES.has(String(c.name || '').trim())
+        );
+        couriersByPh.set(id, cleanedCouriers);
+      }
+    });
+
+    const mergedCouriers: PharmacyCourier[] = [];
+    couriersByPh.forEach((list) => mergedCouriers.push(...list));
+
+    return {
+      ...prev,
+      pharmacies: Array.from(phMap.values()),
+      unitRules: nextRules,
+      inventories: nextInv,
+      stockLedger: nextLedger,
+      sheetMappings: nextMappings,
+      couriers: mergedCouriers,
+    };
+  });
+}
+
+function applyCommerceDelta(collectionName: string, docs: DeltaDoc[]): void {
+  if (docs.length === 0) return;
+  if (collectionName === COL_PHARMACIES) {
+    mergePharmacyRows(docs);
+    return;
+  }
+  if (collectionName === COL_PROMOS) {
+    applyRemotePatch((prev) => {
+      const byCode = new Map(prev.promoCodes.map((p) => [String(p.code), p]));
+      docs.forEach((d) => {
+        const rule = d.data as unknown as PromoCodeRule;
+        byCode.set(String(rule.code || d.id), rule);
+      });
+      return { ...prev, promoCodes: Array.from(byCode.values()) };
+    });
+    return;
+  }
+  if (collectionName === COL_WAREHOUSES) {
+    applyRemotePatch((prev) => {
+      const byId = new Map(prev.warehouses.map((w) => [String(w.id), w]));
+      docs.forEach((d) => {
+        const wh = d.data as unknown as DrugWarehouse;
+        byId.set(String(wh.id || d.id), wh);
+      });
+      return { ...prev, warehouses: Array.from(byId.values()) };
+    });
+    return;
+  }
+  if (collectionName === COL_WAREHOUSE_ORDERS) {
+    applyRemotePatch((prev) => {
+      const byId = new Map(prev.warehouseOrders.map((o) => [String(o.id), o]));
+      docs.forEach((d) => {
+        const po = d.data as unknown as WarehousePurchaseOrder;
+        byId.set(String(po.id || d.id), po);
+      });
+      return {
+        ...prev,
+        warehouseOrders: Array.from(byId.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)),
+      };
+    });
+  }
+}
+
+async function fetchDeltaSince(collectionName: string, sinceMs: number): Promise<DeltaDoc[]> {
+  const ref =
+    sinceMs > 0
+      ? query(collection(db, collectionName), where('updatedAt', '>', sinceMs))
+      : collection(db, collectionName);
+  const snap = await getDocs(ref);
+  const rows: DeltaDoc[] = [];
+  snap.forEach((d) => rows.push({ id: d.id, data: d.data() as Record<string, unknown> }));
+  return rows;
+}
+
+/** Pulls everything that changed since this device last synced. */
+export async function pullCommerceDeltaNow(): Promise<void> {
+  if (!configured || !db || deltaInFlight) return;
+  deltaInFlight = true;
+  try {
+    await pullCommerceDeltas([COL_PHARMACIES, COL_PROMOS, COL_WAREHOUSES, COL_WAREHOUSE_ORDERS], {
+      fetchSince: fetchDeltaSince,
+      apply: applyCommerceDelta,
+      getLastSync: readDeltaLastSync,
+      setLastSync: writeDeltaLastSync,
+      now: () => Date.now(),
+    });
+  } catch {
+    /* offline: the cached state stays on screen and the next pull retries */
+  } finally {
+    deltaInFlight = false;
+  }
+}
+
+function scheduleCommerceDeltaPull(delayMs: number): void {
+  if (typeof window === 'undefined') return;
+  window.setTimeout(() => {
+    void pullCommerceDeltaNow();
+  }, delayMs);
+  if (!deltaTimer) {
+    deltaTimer = setInterval(() => {
+      void pullCommerceDeltaNow();
+    }, DELTA_INTERVAL_MS);
+    try {
+      window.addEventListener('focus', () => {
+        void pullCommerceDeltaNow();
+      });
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
 export function startCommerceRealtimeSync(): void {
   if (realtimeStarted || !configured || !db) return;
   realtimeStarted = true;
@@ -1059,134 +1238,11 @@ export function startCommerceRealtimeSync(): void {
       () => {}
     );
 
-    // 2. Live Pharmacies, Prices, Inventories, Stock Ledger & Couriers
-    const u2 = onSnapshot(
-      collection(db, COL_PHARMACIES),
-      (snap) => {
-        // A pharmacy deleted server-side must disappear here too, unless this browser
-        // wrote it moments ago and its own write may still be in flight.
-        const removedIds = snap.metadata.fromCache
-          ? []
-          : snap
-              .docChanges()
-              .filter((c) => c.type === 'removed')
-              .map((c) => c.doc.id)
-              .filter((id) => Date.now() - (lastLocalPharmacyWrite.get(id) || 0) > LOCAL_WRITE_GRACE_MS);
-        if (snap.empty && removedIds.length === 0) return;
-        applyRemotePatch((prev) => {
-          const phMap = new Map(prev.pharmacies.map((p) => [p.id, p]));
-          const nextRules = { ...prev.unitRules };
-          const nextInv = { ...prev.inventories };
-          const nextLedger = { ...prev.stockLedger };
-          const nextMappings = { ...prev.sheetMappings };
-          const couriersByPh = new Map<string, PharmacyCourier[]>();
-          prev.couriers.forEach((c) => {
-            const arr = couriersByPh.get(c.pharmacyId) || [];
-            arr.push(c);
-            couriersByPh.set(c.pharmacyId, arr);
-          });
+    // 2. Commerce data, pulled as deltas instead of listening to whole collections.
+    // Firestore bills per document returned, so a pull that finds nothing is free.
+    scheduleCommerceDeltaPull(0);
 
-          snap.forEach((dSnap) => {
-            const d = dSnap.data() as CommercePharmacy & {
-              unitRules?: Record<string, UnitPricingRule>;
-              inventories?: Record<string, PharmacyMedStock>;
-              stockLedger?: StockMovementEntry[];
-              sheetMappings?: Record<string, string>;
-              couriers?: PharmacyCourier[];
-            };
-            const id = d.id || dSnap.id;
-            phMap.set(id, {
-              id,
-              name: d.name || id,
-              ownerName: d.ownerName || '',
-              city: d.city || '',
-              deliveryFee: typeof d.deliveryFee === 'number' ? d.deliveryFee : 0,
-              allowLooseMarkup: Boolean(d.allowLooseMarkup),
-            });
-            if (d.unitRules) nextRules[id] = d.unitRules;
-            if (d.inventories) nextInv[id] = d.inventories;
-            if (Array.isArray(d.stockLedger)) nextLedger[id] = d.stockLedger;
-            if (d.sheetMappings && typeof d.sheetMappings === 'object') nextMappings[id] = d.sheetMappings;
-            if (Array.isArray(d.couriers)) {
-              const cleanedCouriers = d.couriers.filter(
-                (c) => c && !LEGACY_DEMO_COURIER_PHONES.has(String(c.phone || '').trim()) && !LEGACY_DEMO_COURIER_NAMES.has(String(c.name || '').trim())
-              );
-              couriersByPh.set(id, cleanedCouriers);
-            }
-          });
-
-          removedIds.forEach((id) => {
-            phMap.delete(id);
-            delete nextRules[id];
-            delete nextInv[id];
-            delete nextLedger[id];
-            delete nextMappings[id];
-            couriersByPh.delete(id);
-            lastLocalPharmacyWrite.delete(id);
-          });
-
-          const mergedCouriers: PharmacyCourier[] = [];
-          couriersByPh.forEach((list) => mergedCouriers.push(...list));
-
-          return {
-            ...prev,
-            pharmacies: Array.from(phMap.values()),
-            unitRules: nextRules,
-            inventories: nextInv,
-            stockLedger: nextLedger,
-            sheetMappings: nextMappings,
-            couriers: mergedCouriers,
-          };
-        });
-      },
-      () => {}
-    );
-
-    // 3. Live Promo Codes (Orders, Rx & Inbox are subscribed strictly on-demand via subscribeScopedCommerceOrdersAndRx to minimize Firestore reads)
-    const u5 = onSnapshot(
-      collection(db, COL_PROMOS),
-      (snap) => {
-        if (snap.empty) return;
-        const remotePromos: PromoCodeRule[] = [];
-        snap.forEach((dSnap) => {
-          remotePromos.push(dSnap.data() as PromoCodeRule);
-        });
-        if (remotePromos.length > 0) {
-          applyRemotePatch((prev) => ({ ...prev, promoCodes: remotePromos }));
-        }
-      },
-      () => {}
-    );
-
-    // 4. Live Contracted Drug Warehouses & B2B Purchase Orders (active only on syncCloud screens)
-    const u6 = onSnapshot(
-      collection(db, COL_WAREHOUSES),
-      (snap) => {
-        if (snap.empty) return;
-        const remoteWh: DrugWarehouse[] = [];
-        snap.forEach((dSnap) => remoteWh.push(dSnap.data() as DrugWarehouse));
-        if (remoteWh.length > 0) {
-          applyRemotePatch((prev) => ({ ...prev, warehouses: remoteWh }));
-        }
-      },
-      () => {}
-    );
-
-    const u7 = onSnapshot(
-      collection(db, COL_WAREHOUSE_ORDERS),
-      (snap) => {
-        if (snap.empty) return;
-        const remotePos: WarehousePurchaseOrder[] = [];
-        snap.forEach((dSnap) => remotePos.push(dSnap.data() as WarehousePurchaseOrder));
-        if (remotePos.length > 0) {
-          remotePos.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          applyRemotePatch((prev) => ({ ...prev, warehouseOrders: remotePos }));
-        }
-      },
-      () => {}
-    );
-
-    realtimeUnsubscribers = [u1, u2, u5, u6, u7];
+    realtimeUnsubscribers = [u1];
   } catch {
     /* keep local state if Firestore is offline */
   }
