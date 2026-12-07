@@ -120,44 +120,6 @@ async function getGoogleAccessToken(serviceAccount) {
   return data.access_token;
 }
 
-let iamTokenCache = { token: '', expiresAt: 0 };
-
-/** A token for Google's own IAM check APIs (cloud-platform scope, read-only call). */
-async function getCloudPlatformToken(serviceAccount) {
-  const nowSec = Math.floor(Date.now() / 1000);
-  if (iamTokenCache.token && iamTokenCache.expiresAt - 60 > nowSec) return iamTokenCache.token;
-  const headerB64 = toBase64Url(new TextEncoder().encode(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
-  const claimB64 = toBase64Url(
-    new TextEncoder().encode(
-      JSON.stringify({
-        iss: serviceAccount.client_email,
-        scope: 'https://www.googleapis.com/auth/cloud-platform.read-only',
-        aud: 'https://oauth2.googleapis.com/token',
-        iat: nowSec,
-        exp: nowSec + 3600,
-      })
-    )
-  );
-  const signingInput = `${headerB64}.${claimB64}`;
-  const key = await crypto.subtle.importKey(
-    'pkcs8',
-    pemToArrayBuffer(serviceAccount.private_key),
-    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
-    false,
-    ['sign']
-  );
-  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(signingInput));
-  const assertion = `${signingInput}.${toBase64Url(new Uint8Array(sig))}`;
-  const resp = await fetch('https://oauth2.googleapis.com/token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${encodeURIComponent(assertion)}`,
-  });
-  const data = await resp.json();
-  iamTokenCache = { token: data.access_token || '', expiresAt: nowSec + Number(data.expires_in || 3600) };
-  return iamTokenCache.token;
-}
-
 async function loadJwks() {
   const now = Date.now();
   if (jwksCache.keys && now - jwksCache.at < 3600 * 1000) return jwksCache.keys;
@@ -286,45 +248,6 @@ export async function onRequestOptions(context) {
 export async function onRequestGet(context) {
   const headers = getCorsHeaders(context.request);
   const configured = Boolean(String(context.env?.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim());
-  const url = new URL(context.request.url);
-  // Temporary: asks Google which Firestore permissions this identity holds. A read only,
-  // it touches no document. Removed once the answer is recorded.
-  if (url.searchParams.get('iam') === '1') {
-    if (!configured) return reply({ ok: true, configured, iam: 'no-secret' }, 200, headers);
-    try {
-      const token = await getCloudPlatformToken(JSON.parse(String(context.env.FIREBASE_SERVICE_ACCOUNT_JSON)));
-      const resp = await fetch(
-        `https://cloudresourcemanager.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}:testIamPermissions`,
-        {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            permissions: [
-              'datastore.entities.get',
-              'datastore.entities.list',
-              'datastore.entities.create',
-              'datastore.entities.update',
-              'datastore.entities.delete',
-            ],
-          }),
-        }
-      );
-      const data = await resp.json().catch(() => ({}));
-      return reply(
-        {
-          ok: true,
-          configured,
-          iamStatus: resp.status,
-          granted: Array.isArray(data.permissions) ? data.permissions : [],
-          iamError: data?.error?.status || null,
-        },
-        200,
-        headers
-      );
-    } catch {
-      return reply({ ok: true, configured, iam: 'error' }, 200, headers);
-    }
-  }
   return reply({ ok: true, configured }, 200, headers);
 }
 
