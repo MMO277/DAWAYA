@@ -1190,9 +1190,12 @@ export default function Layout({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    // Seed bottom airbag sentinel at index 0 once on launch so Android WebView.canGoBack() is always true
+    // Seed bottom airbag sentinel at index 0 once on launch so Android WebView.canGoBack() is always true.
+    // Only inside the native shell: in a browser this pushes a '#/' URL over the real path, which would
+    // rewrite /medicine/eg-1 to /#/ in the address bar and hand crawlers the wrong URL.
+    const isNativeShell = Boolean((window as any)?.Capacitor?.isNativePlatform?.());
     const initHash = window.location.hash || '#/';
-    if (!window.history.state?.dawayaAirbagSeeded) {
+    if (isNativeShell && !window.history.state?.dawayaAirbagSeeded) {
       try {
         window.history.replaceState({ dawayaBottomSentinel: true, dawayaAirbagSeeded: true }, '', '#/?_root=1');
         window.history.pushState({ dawayaAirbagSeeded: true }, '', initHash === '#/?_root=1' ? '#/' : initHash);
