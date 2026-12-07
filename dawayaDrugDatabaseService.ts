@@ -3152,21 +3152,11 @@ const HAIR =
 const SKIN =
   /sunscreen|sun block|sunblock|sun care|spf|facial wash|face wash|cleanser|micellar|moisturi|serum|hyaluronic|whitening|anti-acne|acne|scrub|soap|toner|peel|غسول|صن بلوك|واقي شمس|مرطب|سيروم|تفتيح|حب الشباب|بشرة|صابون/i;
 
-// The loaded search index stores a category descriptor in `g` for records whose
-// catalogue entry carries no ingredient: "Pharmaceutical / Medical Care
-// Formulation", "Dermatological Hair & Scalp Care Complex" and so on. A
-// descriptor is not an ingredient, so it must not decide a section, and it does
-// not turn a syringe into a medicine.
-const INDEX_DESCRIPTOR_GENERIC =
-  /Formulation|Complex|Supportive|Care Formulation|Care Complex|^Skin Care|^sun protection/i;
-
 const sectionText = (item: DawayaCompactIndexItem) =>
-  `${item.n || ''} ${item.a || ''} ${INDEX_DESCRIPTOR_GENERIC.test(item.g || '') ? '' : item.g || ''} ${item.d || ''}`.toLowerCase();
+  `${item.n || ''} ${item.a || ''} ${item.g || ''} ${item.d || ''}`.toLowerCase();
 
-const hasNoActiveIngredient = (item: DawayaCompactIndexItem) => {
-  const g = item.g || '';
-  return !g || g.startsWith('غير متوفر') || INDEX_DESCRIPTOR_GENERIC.test(g);
-};
+const hasNoActiveIngredient = (item: DawayaCompactIndexItem) =>
+  !item.g || item.g.startsWith('غير متوفر');
 
 export function classifyDawayaDepartment(item: DawayaCompactIndexItem): DawayaPharmacyDepartment {
   const text = sectionText(item);
