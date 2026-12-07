@@ -268,7 +268,7 @@ function PreLaunchStressAndHostingPanel({ isAr }: { isAr: boolean }) {
         totalGovs,
         totalMarakiz,
         totalVillages,
-        totalMedsIndexed: indexItems.length || 26572,
+        totalMedsIndexed: countCatalogueRecords(indexItems || []) || 26572,
         verdict: isAr
           ? '✅ جاهز للانطلاق الرسمي 100% — سرعة صاروخية وتحمل ضغط عالي بدون أخطاء!'
           : '✅ 100% Launch Ready — High concurrency & sub-millisecond response!',

@@ -297,8 +297,14 @@ export default function Medicines() {
       },
       isAr
     );
-    if (selectedDept === 'all') return base;
-    return base.filter((item) => {
+    // Browsing with no query shows the catalogue itself: the 26,572 medicine
+    // records. Hand-added skincare rows and pharmacy devices still turn up when
+    // someone searches for them, but they must not inflate the catalogue count
+    // the page prints next to its own total.
+    const scoped =
+      deferredQ.trim().length >= 2 ? base : base.filter((item) => /^eg-\d+$/.test(item.i));
+    if (selectedDept === 'all') return scoped;
+    return scoped.filter((item) => {
       if (classifyDawayaDepartment(item) !== selectedDept) return false;
       return matchesDawayaSubcategory(item, selectedDept, selectedSub);
     });
@@ -1194,7 +1200,7 @@ export default function Medicines() {
                 }}
                 modalTitle={isAr ? '🏥 اختر التخصص أو الفئة العلاجية' : 'Select Therapeutic Category'}
                 options={[
-                  { value: 'all', icon: '✨', label: isAr ? `كل التخصصات والفئات (${indexItems.length.toLocaleString()})` : `All Categories (${indexItems.length.toLocaleString()})` },
+                  { value: 'all', icon: '✨', label: isAr ? `كل التخصصات والفئات (${totalCount.toLocaleString()})` : `All Categories (${totalCount.toLocaleString()})` },
                   ...(Object.keys(DAWAYA_CATEGORY_LABELS) as DawayaTherapeuticCategory[]).map((catKey) => ({
                     value: catKey,
                     icon: DAWAYA_CATEGORY_LABELS[catKey].icon,

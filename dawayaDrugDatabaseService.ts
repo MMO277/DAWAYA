@@ -15,7 +15,7 @@ import { registerCataloguePrices } from './commerceCataloguePrices';
  * 6. Seamless conversion to `Medicine` and `EgyptianCommercialProduct` so all 16 DAWAYA modules share one unified source of truth.
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { doc, getDoc, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db, configured } from './firebase';
 import {
@@ -2224,11 +2224,28 @@ export async function fetchDrugImageFromWikipedia(
   return null;
 }
 
+/**
+ * Counts the real catalogue records in a loaded index.
+ *
+ * The search index also carries hand-added skincare rows (`eg-skin-*`) and rows
+ * added by price syncs, so `indexItems.length` is not the catalogue size. Only
+ * the `eg-<number>` records come from the 27 chunk files, and those are the
+ * 26,572 medicines the rest of the site quotes.
+ */
+export function countCatalogueRecords(items: DawayaCompactIndexItem[]): number {
+  let count = 0;
+  for (const item of items) {
+    if (/^eg-\d+$/.test(String(item?.i || ''))) count += 1;
+  }
+  return count;
+}
+
 export function useDawayaDrugDatabase(eagerLoad = true) {
   registerCataloguePrices(globalIndexItems);
   const [indexItems, setIndexItems] = useState<DawayaCompactIndexItem[]>(() => globalIndexItems);
   const [loaded, setLoaded] = useState<boolean>(() => globalIndexLoaded);
   const [importReport, setImportReport] = useState<DawayaImportReport | null>(() => globalImportReport);
+  const catalogueRecords = useMemo(() => countCatalogueRecords(indexItems), [indexItems]);
 
   useEffect(() => {
     let active = true;
@@ -2258,7 +2275,7 @@ export function useDawayaDrugDatabase(eagerLoad = true) {
   return {
     indexItems,
     loaded,
-    totalCount: indexItems.length > 0 ? indexItems.length : 26572,
+    totalCount: catalogueRecords || importReport?.totalRecordsFound || 26572,
     antibioticPackagesCount: EGYPTIAN_COMMERCIAL_PRODUCTS.length,
     antibioticMonographsCount: ACTIVE_INGREDIENTS.length,
     importReport,
