@@ -754,7 +754,7 @@ export default function Assistant() {
   }
 
   async function handleDirectAudioMessage(audioBase64: string, audioMimeType: string) {
-    setBusy(true);
+    setLoading(true);
     setVoiceNote(isAr ? '⏳ الذكاء الاصطناعي بيسمع الريكورد ويترجمه ويرد عليك...' : '⏳ Processing your voice message...');
     setMsgs((prev) => [
       ...prev,
@@ -791,7 +791,7 @@ export default function Assistant() {
         },
       ]);
     } finally {
-      setBusy(false);
+      setLoading(false);
     }
   }
 
