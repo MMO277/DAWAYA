@@ -22,6 +22,7 @@ import {
   formatShelfBreakdown,
   getRemainingChatHours,
   getVisibleOrderChat,
+  requestServerStockReturnDetailed,
   unitsToBaseTablets,
   useDawayaCommerce,
   splitOrdersByArchive,
@@ -80,6 +81,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
   const [openChatOrderId, setOpenChatOrderId] = useState<string | null>(null);
   const [orderChatInputs, setOrderChatInputs] = useState<Record<string, string>>({});
   const [rejectingOrderId, setRejectingOrderId] = useState<string | null>(null);
+  const [cancellingOrderId, setCancellingOrderId] = useState<string | null>(null);
   const [courierPick, setCourierPick] = useState<Record<string, string>>({});
   const [courierEditingId, setCourierEditingId] = useState<string | null>(null);
   const [rejectReasonDraft, setRejectReasonDraft] = useState('الدواء غير متوفر حالياً بالصيدلية');
@@ -631,6 +633,46 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
     });
     setRejectingOrderId(null);
     notify(`تم الاعتذار عن الطلب ${orderId} وإبلاغ المريض بالسبب`);
+  };
+
+  /**
+   * Cancels an offer the patient has not answered yet. The rules allow exactly one pharmacy
+   * transition out of awaiting_customer that closes the order: to cancelled. The units the
+   * approval deducted go back on the shelf through the server endpoint, so they land even if
+   * no pharmacy device opens the app afterwards. The on-open catch-up hook stays as it is and
+   * covers the case where the endpoint is unreachable.
+   */
+  const cancelAwaitingCustomerOrder = async (orderId: string) => {
+    const now = Date.now();
+    updateState((prev) => ({
+      ...prev,
+      orders: prev.orders.map((o) =>
+        o.id === orderId && o.status === 'awaiting_customer'
+          ? { ...o, status: 'cancelled', cancelledAt: now, cancelledBy: 'pharmacy', updatedAt: now }
+          : o
+      ),
+    }));
+    setCancellingOrderId(null);
+    // The endpoint reads the order from Firestore, so the status write has to land before it
+    // looks. Retry while it still answers NOT_CANCELLED, and stop at any other answer.
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      const result = await requestServerStockReturnDetailed(orderId, 'cancel');
+      if (result.applied) {
+        notify(`تم إلغاء الطلب ${orderId} ورجع المخزون للرف على السيرفر`);
+        return;
+      }
+      if (result.already) {
+        notify(`تم إلغاء الطلب ${orderId} — المخزون كان رجع للرف بالفعل`);
+        return;
+      }
+      if (result.reason && result.reason !== 'NOT_CANCELLED') {
+        notify(`تم إلغاء الطلب ${orderId} — مفيش مخزون اتخصم محتاج يرجع`);
+        return;
+      }
+      if (!result.ok) break;
+      await new Promise((resolve) => setTimeout(resolve, 800));
+    }
+    notify(`تم إلغاء الطلب ${orderId} — رجوع المخزون هيتطبق أول ما تفتح شاشة الصيدلية`);
   };
 
   const sendPrivateOrderMessage = (orderId: string) => {
@@ -1427,6 +1469,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
               const statusLabelMap: Record<string, { label: string; bg: string; color: string }> = {
                 pending: { label: 'طلب جديد', bg: '#FEF3C7', color: '#92400E' },
                 awaiting_customer: { label: 'بانتظار موافقة العميل', bg: '#FEF3C7', color: '#92400E' },
+                cancelled: { label: 'ملغي — رجع للمخزون', bg: '#E2E8F0', color: '#334155' },
                 customer_declined: { label: 'العميل رفض — رجع للمخزون', bg: '#FEE2E2', color: '#991B1B' },
                 ready: { label: 'تم التأكيد والتجهيز', bg: '#D1FAE5', color: '#065F46' },
                 partial_ready: { label: 'تجهيز المتوفر (نواقص)', bg: '#FEF3C7', color: '#92400E' },
@@ -1613,6 +1656,44 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                   {o.status === 'awaiting_customer' && (
                     <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#FFFBEB', color: '#92400E', border: '1px solid #FDE68A' }}>
                       الطلب اتبعت للعميل عشان يوافق على المتوفر — لو رفض، الطلب بيتقفل والمخزون بيرجع تلقائيًا للرف.
+                    </div>
+                  )}
+
+                  {/* The one pharmacy cancel the rules allow: an offer the patient has not answered yet. */}
+                  {o.status === 'awaiting_customer' && (
+                    <div style={{ border: '1px solid #FCA5A5', background: '#FFF7F7', borderRadius: '10px', padding: '10px', display: 'grid', gap: '8px' }}>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#991B1B' }}>
+                        إلغاء الطلب قبل ما العميل يرد
+                      </div>
+                      <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#7F1D1D' }}>
+                        المخزون اللي اتخصم وقت التجهيز بيرجع للرف على السيرفر، حتى لو محدش فاتح التطبيق بعد كده.
+                      </div>
+                      {cancellingOrderId === o.id ? (
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+                          <button
+                            type="button"
+                            onClick={() => void cancelAwaitingCustomerOrder(o.id)}
+                            style={{ background: '#DC2626', color: '#FFFFFF', border: 'none', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer' }}
+                          >
+                            تأكيد إلغاء الطلب
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setCancellingOrderId(null)}
+                            style={{ background: '#FFFFFF', color: '#334155', border: '1px solid #CBD5E1', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer' }}
+                          >
+                            رجوع
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setCancellingOrderId(o.id)}
+                          style={{ justifySelf: 'start', background: '#FEF2F2', color: '#B91C1C', border: '1.5px solid #FCA5A5', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer' }}
+                        >
+                          إلغاء الطلب
+                        </button>
+                      )}
                     </div>
                   )}
 
@@ -1936,6 +2017,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                       partial_return: 'مرتجع جزئي',
                       partial_ready: 'مكتمل بنواقص',
                       customer_declined: 'رفض العميل',
+                      cancelled: 'ملغي — رجع للمخزون',
                     };
                     return (
                       <div key={o.id} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '9px 12px', fontSize: '0.78rem', color: '#475569' }}>

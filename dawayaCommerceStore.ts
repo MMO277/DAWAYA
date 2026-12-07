@@ -1454,23 +1454,58 @@ export function subscribePharmacyPrivate(pharmacyId: string): Unsubscribe {
   );
 }
 
-export async function requestServerStockReturn(
+export interface ServerStockReturnResult {
+  /** The endpoint answered 2xx. */
+  ok: boolean;
+  /** Units actually went back on the shelf in this call. */
+  applied: boolean;
+  /** Another caller had already applied this order's restore. */
+  already: boolean;
+  /** Why nothing was applied: NOT_CANCELLED, NOT_DEDUCTED, NO_LINES, NO_PHARMACY. */
+  reason?: string;
+}
+
+/**
+ * Same call as requestServerStockReturn, but keeps the endpoint's answer so the caller can
+ * tell "the shelf was restored" from "the order was not cancelled yet when the server looked".
+ */
+export async function requestServerStockReturnDetailed(
   orderId: string,
   kind: 'return' | 'cancel'
-): Promise<boolean> {
+): Promise<ServerStockReturnResult> {
+  const failed: ServerStockReturnResult = { ok: false, applied: false, already: false };
   try {
     const user = auth?.currentUser;
-    if (!user) return false;
+    if (!user) return failed;
     const token = await user.getIdToken();
     const resp = await fetch('/api/stock-return', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       body: JSON.stringify({ orderId, kind }),
     });
-    return resp.ok;
+    let body: { applied?: unknown; already?: unknown; reason?: unknown } | null = null;
+    try {
+      body = (await resp.json()) as { applied?: unknown; already?: unknown; reason?: unknown };
+    } catch {
+      body = null;
+    }
+    return {
+      ok: resp.ok,
+      applied: body?.applied === true,
+      already: body?.already === true,
+      reason: typeof body?.reason === 'string' ? body.reason : undefined,
+    };
   } catch {
-    return false;
+    return failed;
   }
+}
+
+export async function requestServerStockReturn(
+  orderId: string,
+  kind: 'return' | 'cancel'
+): Promise<boolean> {
+  const result = await requestServerStockReturnDetailed(orderId, kind);
+  return result.ok;
 }
 
 export function unitsToBaseTablets(
