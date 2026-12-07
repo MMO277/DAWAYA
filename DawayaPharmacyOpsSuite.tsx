@@ -672,6 +672,15 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
       if (!result.ok) break;
       await new Promise((resolve) => setTimeout(resolve, 800));
     }
+    // The endpoint could not run, so this order is now the on-open hook's job. The marker
+    // is what lets the hook touch a cancelled order at all; without it the hook would race
+    // the server call and could add the units twice.
+    updateState((prev) => ({
+      ...prev,
+      orders: prev.orders.map((o) =>
+        o.id === orderId && !o.stockRestoreAppliedAt ? { ...o, stockRestoreFailedAt: Date.now() } : o
+      ),
+    }));
     notify(`تم إلغاء الطلب ${orderId} — رجوع المخزون هيتطبق أول ما تفتح شاشة الصيدلية`);
   };
 

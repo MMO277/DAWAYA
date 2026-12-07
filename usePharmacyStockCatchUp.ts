@@ -7,6 +7,25 @@ import {
 } from './dawayaCommerceStore';
 
 /**
+ * Orders this device is already putting back, and when. The order's own stamp is the
+ * permanent guard, but it only arrives through the listener a moment after the write, so
+ * two renders inside that window would both add the units. This set closes that window,
+ * and expires so a failed write can never leave an order stuck unrestored.
+ */
+const restoreInFlight = new Map<string, number>();
+const RESTORE_IN_FLIGHT_MS = 15000;
+
+function isRestoreInFlight(orderId: string): boolean {
+  const at = restoreInFlight.get(orderId);
+  if (!at) return false;
+  if (Date.now() - at > RESTORE_IN_FLIGHT_MS) {
+    restoreInFlight.delete(orderId);
+    return false;
+  }
+  return true;
+}
+
+/**
  * Applies the stock movements that other accounts recorded on an order but that only the
  * pharmacy may write into its own document: a courier return and a customer decline (or a
  * cancellation of an order that had already been deducted).
@@ -26,14 +45,18 @@ export function usePharmacyStockCatchUp(pharmacyId: string): void {
     const needsReturnStock = (o: DawayaCommerceOrder) =>
       !o.stockReturnAppliedAt && (o.items || []).some((it) => (it.returnedQty || 0) > 0);
 
+    // A cancelled order belongs to the server endpoint. The hook only touches one when the
+    // cancel handler stamped stockRestoreFailedAt after the endpoint said it could not run,
+    // so the two writers can never race and the units are never lost when it is down.
     const needsRestoreStock = (o: DawayaCommerceOrder) =>
       Boolean(o.deducted) &&
-      (o.status === 'customer_declined' || o.status === 'cancelled') &&
+      (o.status === 'customer_declined' || (o.status === 'cancelled' && Boolean(o.stockRestoreFailedAt))) &&
       !o.stockRestoreAppliedAt;
 
-    const returns = mine.filter(needsReturnStock);
-    const restores = mine.filter(needsRestoreStock);
+    const returns = mine.filter(needsReturnStock).filter((o) => !isRestoreInFlight(o.id));
+    const restores = mine.filter(needsRestoreStock).filter((o) => !isRestoreInFlight(o.id));
     if (returns.length === 0 && restores.length === 0) return;
+    [...returns, ...restores].forEach((o) => restoreInFlight.set(o.id, now));
 
     updateState((prev) => {
       const nextInvs = { ...prev.inventories };

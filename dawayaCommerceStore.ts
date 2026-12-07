@@ -260,6 +260,11 @@ export interface DawayaCommerceOrder {
   stockReturnAppliedAt?: number;
   /** Set by the pharmacy client once a customer decline has been written to its stock. */
   stockRestoreAppliedAt?: number;
+  /**
+   * Set by the pharmacy client when the server restore could not run, so the on-open hook
+   * may apply it. Absent means the server owns the restore and the hook must not touch it.
+   */
+  stockRestoreFailedAt?: number;
   /** Order lifecycle stamps the screens already write. */
   seenAt?: number;
   pickedUpAt?: number;
