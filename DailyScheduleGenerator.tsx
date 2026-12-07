@@ -545,7 +545,7 @@ export default function DailyScheduleGenerator() {
         <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
           <div>
             <span className="badge" style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700, marginBottom: '8px' }}>
-              📅 {tr(lang, 'تنظيم مواعيد جميع الأدوية المزمنة واليومية (26,562+ دواء)', 'Printable & WhatsApp Daily Schedule Generator (26,562+ Drugs)')}
+              📅 {tr(lang, 'تنظيم مواعيد جميع الأدوية المزمنة واليومية (26,572+ دواء)', 'Printable & WhatsApp Daily Schedule Generator (26,572+ Drugs)')}
             </span>
             <h1 style={{ margin: '4px 0 8px' }}>
               {tr(
@@ -557,8 +557,8 @@ export default function DailyScheduleGenerator() {
             <p className="muted" style={{ maxWidth: '74ch', margin: 0 }}>
               {tr(
                 lang,
-                'ابحث وأضف أي دواء من قاعدة أدوية السوق المصري (26,562+ مستحضر) ليضبط الموقع عدد مراته اليومية ومواعيد ساعاته تلقائياً حسب مادته الفعالة، أو استورد أدويتك المسجلة بضغطة واحدة.',
-                'Search and add any medication from the 26,562 Egyptian drug database to auto-calculate exact clock intervals, or import your saved medications in one click.'
+                'ابحث وأضف أي دواء من قاعدة أدوية السوق المصري (26,572+ مستحضر) ليضبط الموقع عدد مراته اليومية ومواعيد ساعاته تلقائياً حسب مادته الفعالة، أو استورد أدويتك المسجلة بضغطة واحدة.',
+                'Search and add any medication from the 26,572 Egyptian drug database to auto-calculate exact clock intervals, or import your saved medications in one click.'
               )}
             </p>
           </div>
@@ -617,10 +617,10 @@ export default function DailyScheduleGenerator() {
           </div>
         </div>
 
-        {/* Live 26,562 DAWAYA Medicine Search to Add Directly with Auto Clinical Calibration */}
+        {/* Live 26,572 DAWAYA Medicine Search to Add Directly with Auto Clinical Calibration */}
         <div style={{ marginTop: '14px' }}>
           <label className="small" style={{ fontWeight: 800, display: 'block', marginBottom: '6px' }}>
-            🔍 {tr(lang, 'ابحث وأضف أي دواء من قاعدة بيانات دوايا (26,562+ دواء — يضبط عدد المرات والأكل تلقائياً):', 'Search & Add Any Medicine from DAWAYA Database (26,562+ — Auto-calibrates frequency & meal rule):')}
+            🔍 {tr(lang, 'ابحث وأضف أي دواء من قاعدة بيانات دوايا (26,572+ دواء — يضبط عدد المرات والأكل تلقائياً):', 'Search & Add Any Medicine from DAWAYA Database (26,572+ — Auto-calibrates frequency & meal rule):')}
           </label>
           <input
             type="search"

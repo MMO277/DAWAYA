@@ -1,123 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Deployable today: every URL below returned HTTP 200 on 2026-12-07. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dawaya.pages.dev/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://dawaya.pages.dev/seo/read-prescription/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
   </url>
   <url>
     <loc>https://dawaya.pages.dev/seo/drug-alternatives-egypt/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.98</priority>
   </url>
   <url>
     <loc>https://dawaya.pages.dev/seo/order-medicine-pharmacy/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.98</priority>
   </url>
   <url>
     <loc>https://dawaya.pages.dev/seo/drug-interactions-checker/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://dawaya.pages.dev/seo/pediatric-dose-calculator/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://dawaya.pages.dev/seo/medication-reminder-family/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://dawaya.pages.dev/scan</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
+    <loc>https://dawaya.pages.dev/seo/download-apk/</loc>
   </url>
   <url>
-    <loc>https://dawaya.pages.dev/medicines</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
+    <loc>https://dawaya.pages.dev/seo/toothache-emergency/</loc>
   </url>
   <url>
-    <loc>https://dawaya.pages.dev/shop</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
+    <loc>https://dawaya.pages.dev/seo/missed-birth-control-pill/</loc>
   </url>
   <url>
-    <loc>https://dawaya.pages.dev/pharmacies</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.92</priority>
+    <loc>https://dawaya.pages.dev/seo/kidney-triple-whammy/</loc>
   </url>
   <url>
-    <loc>https://dawaya.pages.dev/interactions</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <loc>https://dawaya.pages.dev/seo/chronic-disease-meals/</loc>
   </url>
   <url>
-    <loc>https://dawaya.pages.dev/cost-saver</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <loc>https://dawaya.pages.dev/seo/ar/antibiotic-resistance/</loc>
   </url>
   <url>
-    <loc>https://dawaya.pages.dev/pediatric-helper</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <loc>https://dawaya.pages.dev/seo/ar/avoid-self-medication/</loc>
   </url>
   <url>
-    <loc>https://dawaya.pages.dev/family-care</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <loc>https://dawaya.pages.dev/seo/en/antibiotic-resistance/</loc>
   </url>
   <url>
-    <loc>https://dawaya.pages.dev/symptom-triage</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
+    <loc>https://dawaya.pages.dev/seo/en/avoid-self-medication/</loc>
   </url>
   <url>
-    <loc>https://dawaya.pages.dev/body-map</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
+    <loc>https://dawaya.pages.dev/seo/de/antibiotic-resistance/</loc>
   </url>
   <url>
-    <loc>https://dawaya.pages.dev/clinics</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://dawaya.pages.dev/seo/de/avoid-self-medication/</loc>
   </url>
   <url>
-    <loc>https://dawaya.pages.dev/articles</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://dawaya.pages.dev/seo/fr/antibiotic-resistance/</loc>
   </url>
   <url>
-    <loc>https://dawaya.pages.dev/pharmacy-portal</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <loc>https://dawaya.pages.dev/seo/fr/avoid-self-medication/</loc>
+  </url>
+  <url>
+    <loc>https://dawaya.pages.dev/seo/es/antibiotic-resistance/</loc>
+  </url>
+  <url>
+    <loc>https://dawaya.pages.dev/seo/es/avoid-self-medication/</loc>
   </url>
 </urlset>

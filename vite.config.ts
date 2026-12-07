@@ -67,13 +67,13 @@ function offlineAndInAppUpdatePlugin(): Plugin {
               ? `⚠️ Critical Mandatory DAWAYA Update (v${APP_VERSION})`
               : `🚀 Comprehensive New DAWAYA Update (v${APP_VERSION})`,
             notesAr: [
-              '💊 دمج موسوعة الأدوية المصرية الشاملة (26,562+ مستحضر دوائي) مع البدائل والأسعار والتحذيرات السريرية الـ 7.',
+              '💊 دمج موسوعة الأدوية المصرية الشاملة (26,572+ مستحضر دوائي) مع البدائل والأسعار والتحذيرات السريرية الـ 7.',
               '🛡️ محرك الأمان الدوائي المركزي لفحص الحساسية وتكرار المادة الفعالة والتداخلات الدوائية.',
               '📊 لوحة المريض الموحدة (Patient Dashboard) ورادار الروشتات الذكي والروشتة الخضراء.',
               '⏰ منبه جرعات ذكي ومزامنة سحابية آمنة لحسابك الصحي.',
             ],
             notesEn: [
-              '💊 Full Egyptian medicine database (26,562+ medicines) with equivalents, official prices, and 7-condition warnings.',
+              '💊 Full Egyptian medicine database (26,572+ medicines) with equivalents, official prices, and 7-condition warnings.',
               '🛡️ Central Medication Safety Engine for allergy, duplicate ingredient, and interaction screening.',
               '📊 Unified Patient Dashboard, Smart Prescription Radar, and expanded Green Prescription.',
               '⏰ Smart dose alarm clock and secure cloud health profile sync.',
@@ -90,7 +90,9 @@ function offlineAndInAppUpdatePlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), offlineAndInAppUpdatePlugin()],
-  base: './',
+  // Cloudflare Pages serves from the domain root; GitHub Pages serves from /DAWAYA/.
+  // A relative base breaks deep links (e.g. /medicine/eg-1 would request /medicine/assets/...).
+  base: process.env.CF_PAGES ? '/' : './',
   esbuild: {
     drop: ['debugger', 'console'],
     legalComments: 'none',

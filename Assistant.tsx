@@ -489,7 +489,7 @@ export default function Assistant() {
           const altStr = alts.length > 0 ? ` | بدائل مطابقة أرخص: ${alts.map((a) => `${a.a || a.n} (${a.p || ''} ج.م)`).join('، ')}` : '';
           return `- الدواء المسجل بقاعدة دوايا: ${it.a || it.n} (${it.n}) | المادة الفعالة: ${it.g || 'راجع العبوة'} | التركيز: ${it.s || ''} | الشكل: ${it.f || ''} | السعر الرسمي: ${it.p ? it.p + ' ج.م' : 'غير مسعر'} | الفئة: ${it.d || ''}${altStr}`;
         });
-        dbDrugContext = `\n[بيانات الدواء الرسمية من قاعدة بيانات دوايا (26,562 دواء):\n${linesDb.join('\n')}]`;
+        dbDrugContext = `\n[بيانات الدواء الرسمية من قاعدة بيانات دوايا (26,572 دواء):\n${linesDb.join('\n')}]`;
       }
 
       const patientContext = isMedicalQuestion || matchedDbItems.length > 0
@@ -552,7 +552,7 @@ export default function Assistant() {
       console.warn('AI fallback to local reply:', err);
     }
 
-    // 4) Offline Fallback (uses 26,562 database match or contextualResult if available)
+    // 4) Offline Fallback (uses 26,572 database match or contextualResult if available)
     const directDbHit = findDawayaIndexItemSync(text) || text.split(/[\s،,.؟?+\-/]+/).filter((w) => w.length >= 4).map((w) => findDawayaIndexItemSync(w)).find(Boolean) || null;
     const dbFallbackText = directDbHit
       ? (isAr

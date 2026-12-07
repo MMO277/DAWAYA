@@ -377,13 +377,13 @@ export default function MissedDoseRescueSolver() {
         <p style={{ margin: 0, opacity: 0.94, lineHeight: 1.65, maxWidth: '880px' }}>
           {tr(
             lang,
-            'اختر دواءك من جدولك الحالي أو ابحث باسمه من 26,562 دواء مصري، ليحسب لك الموقع كم ساعة متبقية على جرعتك القادمة ويحدد لك فوراً: هل تبلعها الآن أم تتخطاها بأمان.',
-            'Select your medication from your active schedule or search 26,562 Egyptian drugs to calculate hours remaining to your next dose and get instant clinical guidance.'
+            'اختر دواءك من جدولك الحالي أو ابحث باسمه من 26,572 دواء مصري، ليحسب لك الموقع كم ساعة متبقية على جرعتك القادمة ويحدد لك فوراً: هل تبلعها الآن أم تتخطاها بأمان.',
+            'Select your medication from your active schedule or search 26,572 Egyptian drugs to calculate hours remaining to your next dose and get instant clinical guidance.'
           )}
         </p>
       </section>
 
-      {/* Personal Active Medications & 26,562 Medicine Search Bar */}
+      {/* Personal Active Medications & 26,572 Medicine Search Bar */}
       <section
         className="card"
         style={{
@@ -431,7 +431,7 @@ export default function MissedDoseRescueSolver() {
 
         <div>
           <label style={{ display: 'block', fontSize: '0.86rem', fontWeight: 900, color: '#0D1F38', marginBottom: '6px' }}>
-            🔍 {isAr ? 'أو ابحث باسم أي دواء في مصر (26,562+ دواء) لمعرفة قاعدة نسيان جرعته:' : 'Or search any medicine in Egypt (26,562+ drugs) to check its missed-dose rule:'}
+            🔍 {isAr ? 'أو ابحث باسم أي دواء في مصر (26,572+ دواء) لمعرفة قاعدة نسيان جرعته:' : 'Or search any medicine in Egypt (26,572+ drugs) to check its missed-dose rule:'}
           </label>
           <input
             type="search"

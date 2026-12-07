@@ -234,7 +234,7 @@ function smartMerge(remote: Medicine, local?: Medicine): Medicine {
 
 /**
  * O(1) instant resolution of any medicine ID, commercial productId, barcode, trade name,
- * OR any of the 26,562 DAWAYA national medicine records (`eg-1` .. `eg-26562`).
+ * OR any of the 26,572 DAWAYA national medicine records (`eg-1` .. `eg-26562`).
  */
 export function findLocalMedicine(id: string): Medicine | null {
   const clean = decodeURIComponent(id || '').toLowerCase().trim();
@@ -252,7 +252,7 @@ export function findLocalMedicine(id: string): Medicine | null {
   const byBc = localByBarcodeMap.get(clean);
   if (byBc) return byBc;
 
-  // 4. O(1) Match in the 26,562 DAWAYA medicine database index
+  // 4. O(1) Match in the 26,572 DAWAYA medicine database index
   const dawayaIdx = findDawayaIndexItemSync(clean);
   if (dawayaIdx) {
     return dawayaRecordToMedicineMonograph(compactItemToFullRecord(dawayaIdx));
@@ -323,7 +323,7 @@ export async function fetchOne(id: string): Promise<Medicine | null> {
   const clean = decodeURIComponent(id || '').toLowerCase().trim();
   if (!clean || clean === CATALOG_DOC_ID) return null;
 
-  // Check if this is one of the 26,562 DAWAYA medicines (e.g., "eg-1" .. "eg-26562" or a barcode/name in the 26,562 DB)
+  // Check if this is one of the 26,572 DAWAYA medicines (e.g., "eg-1" .. "eg-26562" or a barcode/name in the 26,572 DB)
   let local = findLocalMedicine(clean);
   if (!local || clean.startsWith('eg-') || /^\d+$/.test(clean)) {
     const fullDawaya = await fetchFullDawayaMedicineById(clean);

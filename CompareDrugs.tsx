@@ -40,7 +40,7 @@ export default function CompareDrugs() {
 
   const [mode, setMode] = useState<CompareMode>('dawaya_all');
 
-  // DAWAYA 26,562+ Medicine Database comparison state
+  // DAWAYA 26,572+ Medicine Database comparison state
   const [dwQueryA, setDwQueryA] = useState('');
   const [dwQueryB, setDwQueryB] = useState('');
   const [dwMedA, setDwMedA] = useState<DawayaMedicineRecord | null>(null);
@@ -181,7 +181,7 @@ export default function CompareDrugs() {
       <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <Link to="/">← {isAr ? 'الرئيسية' : 'Home'}</Link>
         <Link to="/medicines" className="btn ghost small">
-          💊 {isAr ? 'تصفح موسوعة دوايا الشاملة (26,562+ دواء)' : 'Browse Full DAWAYA DB (26,562+)'}
+          💊 {isAr ? 'تصفح موسوعة دوايا الشاملة (26,572+ دواء)' : 'Browse Full DAWAYA DB (26,572+)'}
         </Link>
       </div>
 
@@ -189,13 +189,13 @@ export default function CompareDrugs() {
         <h1>
           ⚖️{' '}
           {isAr
-            ? 'المقارنة السريرية والدوائية الشاملة جنباً إلى جنب (DAWAYA 26,562+)'
-            : 'Side-by-Side Clinical & Package Drug Comparison (DAWAYA 26,562+)'}
+            ? 'المقارنة السريرية والدوائية الشاملة جنباً إلى جنب (DAWAYA 26,572+)'
+            : 'Side-by-Side Clinical & Package Drug Comparison (DAWAYA 26,572+)'}
         </h1>
         <p className="muted">
           {isAr
-            ? 'قارن بين أي دواءين من قاعدة بيانات السوق المصري الشاملة (26,562 مستحضر) أو بين العبوات التجارية والمواد الفعالة المرجعية من حيث التكافؤ وفارق السعر والتحذيرات السريرية الـ 7.'
-            : 'Compare any 2 medicines from the 26,562 Egyptian drug database or reference commercial packages and active ingredients across equivalence, price, and the 7 clinical condition flags.'}
+            ? 'قارن بين أي دواءين من قاعدة بيانات السوق المصري الشاملة (26,572 مستحضر) أو بين العبوات التجارية والمواد الفعالة المرجعية من حيث التكافؤ وفارق السعر والتحذيرات السريرية الـ 7.'
+            : 'Compare any 2 medicines from the 26,572 Egyptian drug database or reference commercial packages and active ingredients across equivalence, price, and the 7 clinical condition flags.'}
         </p>
       </header>
 
@@ -205,7 +205,7 @@ export default function CompareDrugs() {
           className={`btn ${mode === 'dawaya_all' ? '' : 'ghost'}`}
           onClick={() => setMode('dawaya_all')}
         >
-          🌐 {isAr ? 'مقارنة أي دواءين في السوق المصري (26,562 مستحضر)' : 'Compare Any 2 Egyptian Medicines (26,562 DB)'}
+          🌐 {isAr ? 'مقارنة أي دواءين في السوق المصري (26,572 مستحضر)' : 'Compare Any 2 Egyptian Medicines (26,572 DB)'}
         </button>
         <button
           className={`btn ${mode === 'packages' ? '' : 'ghost'}`}
@@ -221,13 +221,13 @@ export default function CompareDrugs() {
         </button>
       </div>
 
-      {/* MODE 0: DAWAYA 26,562+ ALL MEDICINES SIDE-BY-SIDE COMPARISON */}
+      {/* MODE 0: DAWAYA 26,572+ ALL MEDICINES SIDE-BY-SIDE COMPARISON */}
       {mode === 'dawaya_all' && (
         <section className="stack">
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))' }}>
             <div className="card" style={{ borderTop: '4px solid #138866' }}>
               <label style={{ fontWeight: 800, display: 'block', marginBottom: '8px', color: '#008B99' }}>
-                1️⃣ {isAr ? 'ابحث واختر الدواء الأول (من 26,562 دواء):' : 'Search & Select First Medicine (from 26,562):'}
+                1️⃣ {isAr ? 'ابحث واختر الدواء الأول (من 26,572 دواء):' : 'Search & Select First Medicine (from 26,572):'}
               </label>
               <input
                 type="search"
@@ -265,7 +265,7 @@ export default function CompareDrugs() {
 
             <div className="card" style={{ borderTop: '4px solid #24C8B8' }}>
               <label style={{ fontWeight: 800, display: 'block', marginBottom: '8px', color: '#0d9488' }}>
-                2️⃣ {isAr ? 'ابحث واختر الدواء الثاني (من 26,562 دواء):' : 'Search & Select Second Medicine (from 26,562):'}
+                2️⃣ {isAr ? 'ابحث واختر الدواء الثاني (من 26,572 دواء):' : 'Search & Select Second Medicine (from 26,572):'}
               </label>
               <input
                 type="search"

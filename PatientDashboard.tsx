@@ -598,7 +598,7 @@ export default function PatientDashboard() {
           </div>
         </div>
 
-        {/* 2. Quick Access to Medicine Search (All 26,562+ Medicines) */}
+        {/* 2. Quick Access to Medicine Search (All 26,572+ Medicines) */}
         <div
           style={{
             marginTop: '22px',
@@ -915,8 +915,8 @@ export default function PatientDashboard() {
               <p className="small muted" style={{ maxWidth: '680px', margin: '0 auto 14px' }}>
                 {activeHubTab === 'upload_rx'
                   ? isAr
-                    ? 'يقوم النظام باستخراج أسماء الأدوية، التركيز، الجرعة، التكرار، طريقة الاستخدام، والمدة مع مطابقتها بقاعدة أدوية دوايا (26,562+ دواء) دون تخمين أي حقل غير واضح.'
-                    : 'Extracts medication names, strengths, dosage instructions, frequency, route, and duration, matching against the 26,562+ DAWAYA database without ever guessing unclear fields.'
+                    ? 'يقوم النظام باستخراج أسماء الأدوية، التركيز، الجرعة، التكرار، طريقة الاستخدام، والمدة مع مطابقتها بقاعدة أدوية دوايا (26,572+ دواء) دون تخمين أي حقل غير واضح.'
+                    : 'Extracts medication names, strengths, dosage instructions, frequency, route, and duration, matching against the 26,572+ DAWAYA database without ever guessing unclear fields.'
                   : isAr
                   ? 'يستخرج دواعي الاستعمال، الجرعة الرسمية، موانع الاستعمال، التحذيرات، الآثار الجانبية، التداخلات، طريقة الحفظ، وتعليمات نسيان الجرعة مع التفرقة الواضحة بين نص النشرة والشرح التثقيفي العام.'
                   : 'Extracts indications, dosage, contraindications, warnings, side effects, interactions, storage, and missed-dose rules while distinguishing official leaflet text from general educational notes.'}
@@ -2325,8 +2325,8 @@ export default function PatientDashboard() {
           </h2>
           <p className="small" style={{ color: '#9AE8E8', margin: 0 }}>
             {isAr
-              ? 'متصل بملفك الصحي المصرّح به وقاعدة بيانات الأدوية الكاملة (26,562+ دواء). يطلب تأكيدك دائماً قبل إضافة أي دواء أو منبه.'
-              : 'Connected to your authorized Health Profile and the 26,562+ medicine database. Always asks for confirmation before changes.'}
+              ? 'متصل بملفك الصحي المصرّح به وقاعدة بيانات الأدوية الكاملة (26,572+ دواء). يطلب تأكيدك دائماً قبل إضافة أي دواء أو منبه.'
+              : 'Connected to your authorized Health Profile and the 26,572+ medicine database. Always asks for confirmation before changes.'}
           </p>
           <div className="stack" style={{ gap: '6px' }}>
             <Link

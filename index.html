@@ -1,118 +1,163 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
-    <meta charset="UTF-8" />
+<meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta http-equiv="X-Frame-Options" content="DENY" />
-    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-    <meta name="theme-color" content="#0D1F38" />
-    <title>DAWAYA | دوايا — صحتك.. بذكاء أكتر | Your Health. Smarter.</title>
-    <meta name="description" content="منصة دوايا (DAWAYA) الرقمية الشاملة للرعاية الصحية والأمان الدوائي: قاعدة بيانات 26,572 دواء في مصر، محرك فحص التداخلات والحساسية، رادار الروشتة، والمساعد الطبي الذكي." />
+    <title>DAWAYA | دوايا — صحتك.. بذكاء أكتر | أسعار وبدائل الأدوية في مصر</title>
+    <meta name="description" content="منصة دوايا (DAWAYA) للرعاية الصحية في مصر: أسعار 26,572 دواء وبدائلها بنفس المادة الفعالة، قراءة الروشتة بالذكاء الاصطناعي، فحص التداخلات الدوائية، ودليل العيادات التخصصية." />
     <link rel="canonical" href="https://dawaya.pages.dev/" />
+
+    <!-- [ADD] explicit crawl permission + large image/snippet previews -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- [FIX] hreflang: the live page declared ar, en, de, fr, es all pointing at the
+         same URL, which is an invalid cluster (each language must have its own URL).
+         The Arabic site is the only real version, so declare ar + x-default only.
+         Re-add en/de/fr/es when those versions get their own URLs (/en/... etc). -->
     <link rel="alternate" hreflang="ar" href="https://dawaya.pages.dev/" />
-    <link rel="alternate" hreflang="en" href="https://dawaya.pages.dev/" />
-    <link rel="alternate" hreflang="de" href="https://dawaya.pages.dev/" />
-    <link rel="alternate" hreflang="fr" href="https://dawaya.pages.dev/" />
-    <link rel="alternate" hreflang="es" href="https://dawaya.pages.dev/" />
+    <link rel="alternate" hreflang="x-default" href="https://dawaya.pages.dev/" />
+
+    <!-- [ADD] points AI agents at the machine-readable site summary -->
+    <link rel="describedby" type="text/plain" href="https://dawaya.pages.dev/llms.txt" />
 
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="%BASE_URL%favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="icon" href="%BASE_URL%favicon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
-    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
-    <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin />
-    <link rel="preconnect" href="https://dwaprices.com" crossorigin />
-    <link rel="dns-prefetch" href="https://www.googleapis.com" />
-    <link rel="dns-prefetch" href="https://dwaprices.com" />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+
+    <meta name="theme-color" content="#0D1F38" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="DAWAYA | دوايا" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:locale" content="ar_EG" />
     <meta property="og:site_name" content="DAWAYA | دوايا" />
-    <meta property="og:title" content="DAWAYA | دوايا — صحتك.. بذكاء أكتر | Your Health. Smarter." />
-    <meta property="og:description" content="المنصة الرقمية الشاملة للرعاية الصحية والأمان الدوائي وقاعدة بيانات الأدوية المصرية الكاملة (26,572+ مستحضر دوائي)." />
+    <meta property="og:title" content="DAWAYA | دوايا — صحتك.. بذكاء أكتر" />
+    <meta property="og:description" content="أسعار 26,572 دواء في مصر وبدائلها بنفس المادة الفعالة، قراءة الروشتة بالذكاء الاصطناعي، وفحص التداخلات الدوائية مجاناً." />
     <meta property="og:url" content="https://dawaya.pages.dev/" />
     <meta property="og:image" content="https://dawaya.pages.dev/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DAWAYA | دوايا — منصة الأدوية والرعاية الصحية في مصر" />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="DAWAYA | دوايا — Your Health. Smarter." />
-    <meta name="twitter:description" content="Comprehensive digital healthcare & medication safety platform with 26,572+ Egyptian medicines, Prescription Radar, Health Profile & AI Assistant." />
+    <meta name="twitter:description" content="Egyptian medicine prices, cheaper alternatives with the same active ingredient, prescription reading and drug interaction checks." />
     <meta name="twitter:image" content="https://dawaya.pages.dev/og-image.png" />
-        <script type="application/ld+json">
+
+    <!-- [FIX] JSON-LD graph. Same three entities as before, with:
+         - logo pointing at a 512x512 file that exists (/pwa-512.png)
+         - areaServed as a Country node, not the bare string "EG"
+         - WebSite inLanguage narrowed to "ar" (the site serves one language per URL)
+         - the SearchAction REMOVED. It pointed at /#/medicines?q=... (a fragment,
+           not a URL a crawler can fetch) and Google retired the sitelinks search
+           box feature outright - the documentation is gone from the gallery.
+         - breadcrumb-free: a home page does not need a BreadcrumbList.
+         Paste the block from jsonld/graph-home.json verbatim. -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "MedicalOrganization",
-          "@id": "https://dawaya.pages.dev/#organization",
-          "name": "DAWAYA | منصة دوايا للرعاية الصحية والأمان الدوائي في مصر",
-          "alternateName": ["دوايا", "DAWAYA", "DAWAYA Health"],
-          "url": "https://dawaya.pages.dev/",
-          "logo": "https://dawaya.pages.dev/favicon-192.png",
-          "description": "المنصة الطبية الرقمية المتكاملة في مصر: قاعدة بيانات 26,562 دواء، مجمع 20 عيادة تخصصية، مشخص الأعراض باللمس، فاحص التداخلات، ومولد وجبات الأمراض المزمنة.",
-          "areaServed": "EG",
-          "knowsAbout": [
-            "Medication Safety",
-            "Drug Interactions",
-            "Egyptian Pharmaceuticals",
-            "Specialty Medical Clinics",
-            "Symptom Triage",
-            "Chronic Disease Nutrition"
-          ],
-          "medicalSpecialty": [
-            "PharmacySpecialty",
-            "CommunityHealth",
-            "Emergency",
-            "Pediatric",
-            "Obstetric",
-            "Cardiovascular"
-          ]
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://dawaya.pages.dev/#website",
-          "url": "https://dawaya.pages.dev/",
-          "name": "دوايا | DAWAYA",
-          "publisher": { "@id": "https://dawaya.pages.dev/#organization" },
-          "inLanguage": ["ar", "en", "de", "fr", "es"],
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": {
-              "@type": "EntryPoint",
-              "urlTemplate": "https://dawaya.pages.dev/#/medicines?q={search_term_string}"
-            },
-            "query-input": "required name=search_term_string"
-          }
-        },
-        {
-          "@type": "MedicalWebPage",
-          "@id": "https://dawaya.pages.dev/#webpage",
-          "url": "https://dawaya.pages.dev/",
-          "name": "دوايا | دليل الأدوية والعيادات التخصصية ومشخص الأعراض في مصر",
-          "isPartOf": { "@id": "https://dawaya.pages.dev/#website" },
-          "about": { "@id": "https://dawaya.pages.dev/#organization" },
-          "description": "ابحث عن أسعار وبدائل الأدوية في مصر، تواصل مع الطبيب الذكي بالصوت، وشخّص أعراضك عبر خريطة الجسم التفاعلية.",
-          "inLanguage": "ar"
-        }
+      "@type": "MedicalOrganization",
+      "@id": "https://dawaya.pages.dev/#organization",
+      "name": "DAWAYA | دوايا",
+      "alternateName": [
+        "دوايا",
+        "DAWAYA",
+        "DAWAYA Health"
+      ],
+      "url": "https://dawaya.pages.dev/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://dawaya.pages.dev/pwa-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://dawaya.pages.dev/og-image.png",
+      "description": "منصة دوايا الرقمية للرعاية الصحية والأمان الدوائي في مصر: قاعدة بيانات 26,572 مستحضراً دوائياً بأسعارها، البدائل بنفس المادة الفعالة، فحص التداخلات الدوائية، وقراءة الروشتة بالذكاء الاصطناعي.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Egypt",
+        "identifier": "EG"
+      },
+      "knowsLanguage": [
+        "ar",
+        "en"
+      ],
+      "knowsAbout": [
+        "Medication safety",
+        "Drug interactions",
+        "Egyptian pharmaceutical prices",
+        "Drug alternatives and therapeutic substitution",
+        "Prescription reading",
+        "Chronic disease nutrition"
+      ],
+      "medicalSpecialty": [
+        "PharmacySpecialty",
+        "CommunityHealth",
+        "Emergency",
+        "Pediatric",
+        "Obstetric",
+        "Cardiovascular"
       ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dawaya.pages.dev/#website",
+      "url": "https://dawaya.pages.dev/",
+      "name": "دوايا | DAWAYA",
+      "alternateName": "DAWAYA",
+      "inLanguage": "ar",
+      "publisher": {
+        "@id": "https://dawaya.pages.dev/#organization"
+      }
+    },
+    {
+      "@type": "MedicalWebPage",
+      "@id": "https://dawaya.pages.dev/#webpage",
+      "url": "https://dawaya.pages.dev/",
+      "name": "دوايا | أسعار وبدائل الأدوية في مصر والعيادات التخصصية",
+      "isPartOf": {
+        "@id": "https://dawaya.pages.dev/#website"
+      },
+      "about": {
+        "@id": "https://dawaya.pages.dev/#organization"
+      },
+      "inLanguage": "ar",
+      "description": "ابحث عن سعر أي دواء في مصر وبديله الأرخص بنفس المادة الفعالة، افحص روشتتك وتداخلات أدويتك، وتعرّف على العيادات التخصصية.",
+      "audience": {
+        "@type": "PeopleAudience",
+        "geographicArea": {
+          "@type": "Country",
+          "name": "Egypt"
+        }
+      }
     }
+  ]
+}
     </script>
+
+    <!-- [FIX] Fonts: loaded as a normal stylesheet instead of the media="print"
+         onload swap. The swap was part of the layout shift measured on 2026-12-07
+         (CLS 0.248 at 390x844, Google's "poor" line is 0.25). A blocking stylesheet
+         costs a little FCP and removes the shift. display=swap stays, so text is
+         never invisible while the font loads. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="https://dwaprices.com" />
-    <link rel="dns-prefetch" href="https://cdn-med-images.vezeeta.com" />
-    <link rel="dns-prefetch" href="https://www.rosheta.com" />
-    <link rel="dns-prefetch" href="https://api.pharmaemarket.com" />
-    <link rel="dns-prefetch" href="https://dkud4u09qff41.cloudfront.net" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" />
+
+    <!-- Data + API origins the app talks to -->
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin />
+    <link rel="dns-prefetch" href="https://www.googleapis.com" />
+    <link rel="dns-prefetch" href="https://dwaprices.com" />
   </head>
   <body>
     <div id="root">

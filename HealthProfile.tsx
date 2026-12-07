@@ -1907,7 +1907,7 @@ export default function HealthProfile() {
         {/* الأمراض المزمنة */}
         <div className="no-print" style={{ borderTop: '1px solid var(--line, #e2e8f0)', paddingTop: 14 }}>
           <div style={{ fontWeight: 800, color: 'var(--text, #101E36)', marginBottom: 8 }}>
-            🏥 {isAr ? 'الأمراض المزمنة والحالات الصحية (تظهر على الكارت وتُفحص مع 26,562 دواء)' : 'Chronic Conditions (Displayed on ID & Screened Across 26,562 Drugs)'}
+            🏥 {isAr ? 'الأمراض المزمنة والحالات الصحية (تظهر على الكارت وتُفحص مع 26,572 دواء)' : 'Chronic Conditions (Displayed on ID & Screened Across 26,572 Drugs)'}
           </div>
           <p className="small muted" style={{ marginBottom: 10 }}>
             {isAr ? 'مهمة لتحديد تعارض الأدوية وتحذيرات الضغط والسكر والكلى والكبد والقلب (يمكن إضافتها من هنا أو بأمر مباشر للمساعد الذكي)' : 'Important for drug interaction checks across hypertension, diabetes, renal, hepatic, and cardiac conditions'}

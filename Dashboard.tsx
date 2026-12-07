@@ -268,7 +268,7 @@ function PreLaunchStressAndHostingPanel({ isAr }: { isAr: boolean }) {
         totalGovs,
         totalMarakiz,
         totalVillages,
-        totalMedsIndexed: indexItems.length || 26562,
+        totalMedsIndexed: indexItems.length || 26572,
         verdict: isAr
           ? '✅ جاهز للانطلاق الرسمي 100% — سرعة صاروخية وتحمل ضغط عالي بدون أخطاء!'
           : '✅ 100% Launch Ready — High concurrency & sub-millisecond response!',
@@ -294,7 +294,7 @@ function PreLaunchStressAndHostingPanel({ isAr }: { isAr: boolean }) {
           <p className="small muted" style={{ margin: '4px 0 0' }}>
             {isAr
               ? 'اختبر قدرة تحمل الموقع لآلاف عمليات البحث والتشخيص المتزامنة في الثانية وتأكد من تغطية الـ 27 محافظة والمراكز والقرى.'
-              : 'Run live stress benchmarks across 26,562 medicines, AI triage, and 27 governorates.'}
+              : 'Run live stress benchmarks across 26,572 medicines, AI triage, and 27 governorates.'}
           </p>
         </div>
         <button
@@ -786,8 +786,8 @@ export default function Dashboard() {
           <div className="small muted">
             {tr(
               lang,
-              'منصة دوايا | DAWAYA — مركز الإدارة الموحد لقاعدة الأدوية (26,562+) والشركاء والفرنشايز والصلاحيات',
-              'DAWAYA Admin Control Center — Unified Medicine DB (26,562+), Partners, Franchise & RBAC',
+              'منصة دوايا | DAWAYA — مركز الإدارة الموحد لقاعدة الأدوية (26,572+) والشركاء والفرنشايز والصلاحيات',
+              'DAWAYA Admin Control Center — Unified Medicine DB (26,572+), Partners, Franchise & RBAC',
               'Centre d’administration DAWAYA',
               'Centro de administración DAWAYA',
               'DAWAYA Admin-Kontrollzentrum'

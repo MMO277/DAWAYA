@@ -5,7 +5,7 @@ import { SmartNativeSelect } from './SmartChoiceSelect';
  * - يعمل للزوار (محلياً مع QR ذكي مشفر للطوارئ) وللمسجلين (مزامنة سحابية عبر Firebase مع PIN)
  * - يعرض الكارت الطبي بتصميم DAWAYA الفاخر مع QR يعمل أوفلاين وأونلاين
  * - يدعم طباعة الكارت الطبي مباشرة (`window.print()`) وتنزيله كصورة PNG عالية الدقة ومشاركته
- * - يدمج جميع الأدوية الحالية (من قاعدة 26,562+ دواء)، الحساسية الدوائية، الأمراض المزمنة، وفصيلة الدم
+ * - يدمج جميع الأدوية الحالية (من قاعدة 26,572+ دواء)، الحساسية الدوائية، الأمراض المزمنة، وفصيلة الدم
  */
 
 import { useState, useEffect, useRef, useCallback } from 'react';
@@ -586,7 +586,7 @@ export default function SmartPassport() {
           <span>🪪</span>
           <span>
             {isAr
-              ? 'منصة دوايا الشاملة (26,562+ دواء) • الكارت الطبي الذكي'
+              ? 'منصة دوايا الشاملة (26,572+ دواء) • الكارت الطبي الذكي'
               : 'DAWAYA Comprehensive Platform • Smart Medical ID'}
           </span>
         </span>
@@ -850,8 +850,8 @@ export default function SmartPassport() {
             </h3>
             <p className="small muted" style={{ marginBottom: 12 }}>
               {isAr
-                ? 'تظهر في الكارت الطبي وتُستخدم لفحص تعارضات جميع الأدوية الـ 26,562 مع حالتك الصحية'
-                : 'Displayed on your Medical ID and used to check drug warnings across all 26,562 medicines'}
+                ? 'تظهر في الكارت الطبي وتُستخدم لفحص تعارضات جميع الأدوية الـ 26,572 مع حالتك الصحية'
+                : 'Displayed on your Medical ID and used to check drug warnings across all 26,572 medicines'}
             </p>
             <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
               <input

@@ -114,7 +114,7 @@ export default function PediatricHelper() {
   const selectedMed: PediatricSuspension =
     PEDIATRIC_SUSPENSIONS.find((m) => m.id === selectedId) || PEDIATRIC_SUSPENSIONS[0];
 
-  // Live search across all 26,562 DAWAYA pediatric syrups/suspensions/drops
+  // Live search across all 26,572 DAWAYA pediatric syrups/suspensions/drops
   const [pedQuery, setPedQuery] = useState('');
   const pedDawayaMatches = useMemo(() => {
     const q = pedQuery.trim();
@@ -168,8 +168,8 @@ export default function PediatricHelper() {
         </h1>
         <p className="muted">
           {isAr
-            ? 'أداة سريرية وتوعوية للأمهات والصيادلة لحساب جرعات شراب الأطفال بالسيرنجة (مل) حسب الوزن، مع البحث المباشر في كل أدوية الشراب والنقط للأطفال في مصر (26,562+ دواء).'
-            : 'Clinical pediatric tool for calculating weight-based oral syringe doses in mL across antipyretics, allergy syrups, and suspensions, connected to the 26,562 Egyptian medicine database.'}
+            ? 'أداة سريرية وتوعوية للأمهات والصيادلة لحساب جرعات شراب الأطفال بالسيرنجة (مل) حسب الوزن، مع البحث المباشر في كل أدوية الشراب والنقط للأطفال في مصر (26,572+ دواء).'
+            : 'Clinical pediatric tool for calculating weight-based oral syringe doses in mL across antipyretics, allergy syrups, and suspensions, connected to the 26,572 Egyptian medicine database.'}
         </p>
       </header>
 
@@ -191,10 +191,10 @@ export default function PediatricHelper() {
           </SmartNativeSelect>
         </div>
 
-        {/* Live 26,562 DAWAYA Pediatric Syrup Lookup */}
+        {/* Live 26,572 DAWAYA Pediatric Syrup Lookup */}
         <div style={{ marginTop: '10px', paddingTop: '12px', borderTop: '1px solid var(--line)' }}>
           <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '6px' }}>
-            🔍 {isAr ? 'أو ابحث في جميع أدوية الشراب والنقط للأطفال في قاعدة دوايا (26,562+ دواء):' : 'Or search all pediatric syrups & drops in DAWAYA (26,562+ DB):'}
+            🔍 {isAr ? 'أو ابحث في جميع أدوية الشراب والنقط للأطفال في قاعدة دوايا (26,572+ دواء):' : 'Or search all pediatric syrups & drops in DAWAYA (26,572+ DB):'}
           </label>
           <input
             type="search"

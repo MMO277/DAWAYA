@@ -46,13 +46,13 @@ export default function SideEffectsGuide() {
         <h1>
           🚨{' '}
           {isAr
-            ? 'دليل الآثار الجانبية والتحذيرات والطوارئ لجميع الأدوية (26,562+ دواء)'
-            : 'Medication Side Effects, Warnings & Emergency Guide (26,562+ Drugs)'}
+            ? 'دليل الآثار الجانبية والتحذيرات والطوارئ لجميع الأدوية (26,572+ دواء)'
+            : 'Medication Side Effects, Warnings & Emergency Guide (26,572+ Drugs)'}
         </h1>
         <p className="muted">
           {isAr
             ? 'ابحث عن أي دواء في السوق المصري للاطلاع على تحذيراته السريرية الـ 7 وموانع استعماله، وتعرّف على كيفية التصرف السليم مع الأعراض الجانبية الخفيفة أو الطارئة.'
-            : 'Search any of the 26,562 Egyptian medications to inspect its 7 clinical condition warnings and contraindications, and learn how to respond to mild or emergency side effects.'}
+            : 'Search any of the 26,572 Egyptian medications to inspect its 7 clinical condition warnings and contraindications, and learn how to respond to mild or emergency side effects.'}
         </p>
       </header>
 
@@ -109,9 +109,9 @@ export default function SideEffectsGuide() {
         </div>
       </section>
 
-      {/* NEW: 26,562-Medicine Side Effects & 7-Warning Inspector */}
+      {/* NEW: 26,572-Medicine Side Effects & 7-Warning Inspector */}
       <section className="card stack highlight-card">
-        <h2>💊 {isAr ? 'افحص الآثار الجانبية والتحذيرات السريرية لأي دواء (26,562+ دواء):' : 'Inspect Side Effects & Clinical Warnings for Any Medicine (26,562+ DB):'}</h2>
+        <h2>💊 {isAr ? 'افحص الآثار الجانبية والتحذيرات السريرية لأي دواء (26,572+ دواء):' : 'Inspect Side Effects & Clinical Warnings for Any Medicine (26,572+ DB):'}</h2>
         <input
           type="search"
           value={drugQuery}

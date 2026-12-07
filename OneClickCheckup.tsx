@@ -29,7 +29,7 @@ export default function OneClickCheckup() {
   const { indexItems } = useDawayaDrugDatabase();
   const { addSchedule } = useSyncedSchedules();
 
-  // Universal 26,562 DAWAYA Medicine Search state
+  // Universal 26,572 DAWAYA Medicine Search state
   const [dawayaQuery, setDawayaQuery] = useState('');
   const [selectedDawayaItem, setSelectedDawayaItem] = useState<DawayaCompactIndexItem | null>(null);
   const [scheduleSavedToast, setScheduleSavedToast] = useState<string>('');
@@ -95,7 +95,7 @@ export default function OneClickCheckup() {
     }
   }, [selectedDawayaItem, activePkg?.productId, selectedIngredientId]);
 
-  // Compute cheaper bioequivalent generic from either selectedDawayaItem (26,562 DB) or activePkg
+  // Compute cheaper bioequivalent generic from either selectedDawayaItem (26,572 DB) or activePkg
   const { cheapestGeneric, savingsEgp, savingsPct } = useMemo(() => {
     if (selectedDawayaItem && dawayaEquivalents.length > 0) {
       const withPrice = dawayaEquivalents.filter((eq) => eq.p && eq.p > 0);
@@ -309,7 +309,7 @@ export default function OneClickCheckup() {
                   fontWeight: 900,
                 }}
               >
-                ⚡ {tr(lang, 'الفحص الشامل لأي دواء في خطوة واحدة (26,562+ دواء)', 'ONE-CLICK COMPLETE MEDICATION CHECKUP (26,562+ DB)')}
+                ⚡ {tr(lang, 'الفحص الشامل لأي دواء في خطوة واحدة (26,572+ دواء)', 'ONE-CLICK COMPLETE MEDICATION CHECKUP (26,572+ DB)')}
               </span>
               <h1 style={{ margin: '8px 0 4px', color: '#fff', fontSize: '1.65rem' }}>
                 {tr(
@@ -321,8 +321,8 @@ export default function OneClickCheckup() {
               <p className="small" style={{ margin: 0, color: '#cbd5e1' }}>
                 {tr(
                   lang,
-                  'ابحث عن أي دواء من 26,562 مستحضر لفحص التحذيرات والتداخلات، مقارنة المثيل الأرخص، وضبط ساعة الجرعات الـ 24 ساعة في شاشة واحدة.',
-                  'Search any of 26,562 medicines to check interactions & warnings, compare bioequivalent generic savings, and generate a 24-hour clock schedule.'
+                  'ابحث عن أي دواء من 26,572 مستحضر لفحص التحذيرات والتداخلات، مقارنة المثيل الأرخص، وضبط ساعة الجرعات الـ 24 ساعة في شاشة واحدة.',
+                  'Search any of 26,572 medicines to check interactions & warnings, compare bioequivalent generic savings, and generate a 24-hour clock schedule.'
                 )}
               </p>
             </div>
@@ -341,10 +341,10 @@ export default function OneClickCheckup() {
             </Link>
           </div>
 
-          {/* Universal 26,562 DAWAYA Search Bar */}
+          {/* Universal 26,572 DAWAYA Search Bar */}
           <div style={{ marginTop: '16px' }}>
             <label className="small" style={{ color: '#9AE8E8', fontWeight: 800, display: 'block', marginBottom: '6px' }}>
-              🔍 {tr(lang, 'ابحث في جميع أدوية السوق المصري (26,562+ دواء):', 'Search All 26,562+ Egyptian Medicines:')}
+              🔍 {tr(lang, 'ابحث في جميع أدوية السوق المصري (26,572+ دواء):', 'Search All 26,572+ Egyptian Medicines:')}
             </label>
             <input
               type="search"

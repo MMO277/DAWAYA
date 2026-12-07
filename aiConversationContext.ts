@@ -2152,7 +2152,7 @@ export function generateContextualSiteReply(params: {
     };
   }
 
-  // ── CASE E2: Direct Lookup in the 26,562 DAWAYA Medicine Database ──
+  // ── CASE E2: Direct Lookup in the 26,572 DAWAYA Medicine Database ──
   const cleanedUserQuery = userText
     .replace(/^(كلمني عن|معلومات عن|سعر|بديل|إيه هو|ايه هو|ما هو|دواء|برشام|شراب|حقنة|كريم|tell me about|what is|price of)\s+/i, '')
     .trim();
@@ -2163,7 +2163,7 @@ export function generateContextualSiteReply(params: {
     const mono = dawayaRecordToMedicineMonograph(fullRec);
     const replyText =
       lang === 'ar'
-        ? `💊 **${fullRec.brandNameAr} (${fullRec.brandNameEn})** — من موسوعة دوايا الشاملة (26,562+ دواء):\n` +
+        ? `💊 **${fullRec.brandNameAr} (${fullRec.brandNameEn})** — من موسوعة دوايا الشاملة (26,572+ دواء):\n` +
           `• **المادة الفعالة:** ${fullRec.genericName}\n` +
           `• **التركيز والشكل الصيدلي:** ${fullRec.strength} (${fullRec.dosageForm})\n` +
           `• **الفئة العلاجية:** ${fullRec.pharmaceuticalCategory}\n` +
@@ -2290,7 +2290,7 @@ export function buildOpenEgyptianOfflineFallback(userText: string, lang: Lang): 
     return `💉 **Safe Injection (${injMatch.titleEn}):** ${injMatch.routeRuleEn} ${injMatch.neverMixWithEn}`;
   }
 
-  // 3) Instant lookup across all 26,562 DAWAYA medicines
+  // 3) Instant lookup across all 26,572 DAWAYA medicines
   const stopwords = /(ما هو|ماهو|ايه هو|إيه هو|سعر|بديل|مثيل|دواء|دوا|برشام|كبسول|شراب|حقنة|حقن|قطرة|كريم|مرهم|بيستخدم|استخدام|فوائد|اضرار|أضرار|تأثير|جرعة|عايز|اعرف|معلومات|عن|لو سمحت|يا دكتور|في مصر)/gi;
   const searchCandidate = clean.replace(stopwords, ' ').replace(/\s+/g, ' ').trim();
   const lookupToken = searchCandidate.length >= 2 ? searchCandidate : clean;

@@ -28,7 +28,7 @@ export default function Interactions() {
   const [selectedMed, setSelectedMed] = useState('ciprofloxacin');
   const [selectedTarget, setSelectedTarget] = useState('dairy');
 
-  // Multi-Drug Duplicate Ingredient & Safety Analyzer across all 26,562 DAWAYA medicines
+  // Multi-Drug Duplicate Ingredient & Safety Analyzer across all 26,572 DAWAYA medicines
   const [multiList, setMultiList] = useState<string[]>(['eg-1', 'eg-2']);
   const [multiSearchQ, setMultiSearchQ] = useState('');
 
@@ -97,7 +97,7 @@ export default function Interactions() {
 
       <SafeInjectionSyringeGuardCard isAr={isAr} />
 
-      {/* NEW: Multi-Medicine Duplicate Ingredient & Interaction Analyzer (All 26,562+ Medicines) */}
+      {/* NEW: Multi-Medicine Duplicate Ingredient & Interaction Analyzer (All 26,572+ Medicines) */}
       <section className="card highlight-card stack">
         <h2>
           🧬{' '}

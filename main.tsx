@@ -34,15 +34,14 @@ const isGitHubPages =
 // app can load, and the 404 page bounces to /#/path. With BrowserRouter the app then
 // rewrote the hash back into a real path and the next reload 404'd again (ERR_FAILED).
 // Hash routing keeps deep links and refreshes working on Pages, GitHub Pages and Capacitor.
-const isDeployedHost =
-  typeof window !== 'undefined' &&
-  !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
-
+// Real URLs everywhere the host can answer a deep link with the app shell (Cloudflare
+// Pages does, once _routes.json keeps the Functions router out of static paths and
+// _redirects serves index.html with a 200). Hash routing stays only where a static host
+// cannot do that: Capacitor native, file://, and GitHub Pages.
 const useHashRouting =
   typeof window !== 'undefined' &&
   (isCapacitorNative ||
     isGitHubPages ||
-    isDeployedHost ||
     window.location.protocol === 'file:' ||
     window.location.protocol === 'capacitor:' ||
     window.location.protocol === 'ionic:');
@@ -51,8 +50,13 @@ const useHashRouting =
 if (!useHashRouting && typeof window !== 'undefined') {
   try {
     if (window.location.hash && window.location.hash.startsWith('#/')) {
+      // Legacy #/route link: move to the real path once per tab. The guard stops a host
+      // without a 200 fallback from bouncing between its 404 page and the app forever.
       const cleanHashPath = window.location.hash.slice(1);
-      window.history.replaceState(null, '', cleanHashPath);
+      if (!sessionStorage.getItem('dw_hash_to_path')) {
+        sessionStorage.setItem('dw_hash_to_path', '1');
+        window.location.replace(`${cleanHashPath}${window.location.search}`);
+      }
     } else if (/\/index\.html$/i.test(window.location.pathname)) {
       const stripped = window.location.pathname.replace(/\/index\.html$/i, '') || '/';
       window.history.replaceState(null, '', `${stripped}${window.location.search}`);

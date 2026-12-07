@@ -2,12 +2,12 @@ import { registerCataloguePrices } from './commerceCataloguePrices';
 /**
  * DAWAYA | دوايا — Unified Comprehensive Medicine Database Service (`dawayaDrugDatabaseService.ts`)
  *
- * Integrates all 26,562 medicine records from `eg_drugs.csv` alongside the 206 verified
+ * Integrates all 26,572 medicine records from `eg_drugs.csv` alongside the 206 verified
  * antibiotic commercial packages and 32 clinical monographs into one unified, high-performance
  * medicine architecture without bloating frontend components.
  *
  * Key Capabilities:
- * 1. Asynchronous loading + IndexedDB caching of the 26,562-record search index (`public/data/dawaya_medicines_search_index.json`).
+ * 1. Asynchronous loading + IndexedDB caching of the 26,572-record search index (`public/data/dawaya_medicines_search_index.json`).
  * 2. On-demand chunk loading (`public/data/chunks/meds_chunk_<0..26>.json`) for full medicine detail pages.
  * 3. O(1) resolution by ID (`eg-1`..`eg-26562`, `EG-ABX-001`..`206`), barcode, trade name, or active ingredient.
  * 4. Multi-ingredient decomposition (`Chlorpheniramine+paracetamol+pseudoephedrine` -> individual canonical ingredients).
@@ -276,7 +276,7 @@ export function parseActiveIngredientList(raw: string): string[] {
     .filter(Boolean);
 }
 
-// ── Global In-Memory & IndexedDB State for the 26,562 Medicine Index ──
+// ── Global In-Memory & IndexedDB State for the 26,572 Medicine Index ──
 const ADMIN_CUSTOM_MEDS_KEY = 'dawaya_admin_custom_meds_v1';
 const LIVE_PRICE_DELTAS_KEY = 'dawaya_live_price_deltas_v1';
 const LIVE_PRICE_FEED_URL_KEY = 'dawaya_live_price_feed_url_v1';
@@ -672,7 +672,7 @@ function rebuildFastMaps(items: DawayaCompactIndexItem[]): void {
 }
 
 /**
- * Loads the full 26,562-record search index from `public/data/dawaya_medicines_search_index.json`
+ * Loads the full 26,572-record search index from `public/data/dawaya_medicines_search_index.json`
  */
 export async function ensureDawayaDatabaseLoaded(): Promise<DawayaCompactIndexItem[]> {
   if (globalIndexLoaded && globalIndexItems.length > 0) {
@@ -731,7 +731,7 @@ export async function ensureDawayaDatabaseLoaded(): Promise<DawayaCompactIndexIt
       writeIndexToIndexedDB(data);
       return finalItems;
     } catch (err) {
-      console.warn('Could not load full 26,562 index JSON, falling back to core catalog:', err);
+      console.warn('Could not load full 26,572 index JSON, falling back to core catalog:', err);
       globalIndexLoadingPromise = null;
       return globalIndexItems;
     }
@@ -918,7 +918,7 @@ export async function fetchFullDawayaMedicineById(
 }
 
 /**
- * Finds synchronous match in the loaded 26,562 index by ID, barcode, or exact brand name
+ * Finds synchronous match in the loaded 26,572 index by ID, barcode, or exact brand name
  */
 
 const ARABIC_TO_ENGLISH_INGREDIENT_MAP: Record<string, string> = {
@@ -1697,7 +1697,7 @@ export function getDawayaIngredientEquivalents(
 /**
  * Converts a `DawayaCompactIndexItem` into `EgyptianCommercialProduct` so existing components
  * (`Medicines.tsx`, `CostSaver.tsx`, `CompareDrugs.tsx`, `Scan.tsx`, `PrescriptionRadar.tsx`)
- * can seamlessly operate on all 26,562 records.
+ * can seamlessly operate on all 26,572 records.
  */
 export function dawayaIndexItemToCommercialProduct(
   item: DawayaCompactIndexItem
@@ -1978,7 +1978,7 @@ export interface DawayaSearchFilters {
 }
 
 /**
- * High-speed search across all 26,562 medicine records in `globalIndexItems`
+ * High-speed search across all 26,572 medicine records in `globalIndexItems`
  */
 function arabicConsonantSkeleton(s: string): string {
   // Strips inner weak vowels (ا, و, ي) from Arabic words >= 4 chars so spelling variants like كتفلام/كتافلام match
@@ -2169,7 +2169,7 @@ export function searchDawayaIndex(
 }
 
 /**
- * React Hook for accessing the full 26,562 DAWAYA medicine database anywhere in the platform
+ * React Hook for accessing the full 26,572 DAWAYA medicine database anywhere in the platform
  */
 
 const WIKI_IMAGE_CACHE_KEY = 'dawaya_wiki_image_cache_v1';
@@ -2258,7 +2258,7 @@ export function useDawayaDrugDatabase(eagerLoad = true) {
   return {
     indexItems,
     loaded,
-    totalCount: indexItems.length > 0 ? indexItems.length : 26562,
+    totalCount: indexItems.length > 0 ? indexItems.length : 26572,
     antibioticPackagesCount: EGYPTIAN_COMMERCIAL_PRODUCTS.length,
     antibioticMonographsCount: ACTIVE_INGREDIENTS.length,
     importReport,
@@ -2606,7 +2606,7 @@ if (typeof window !== 'undefined') {
 
 /**
  * Medication Database Ambiguity & Multi-Candidate Matcher (Section 4 Upgrade):
- * Searches the 26,562+ DAWAYA medication index + 206 commercial packages by:
+ * Searches the 26,572+ DAWAYA medication index + 206 commercial packages by:
  * 1) Brand name (Arabic & English)
  * 2) Active ingredient
  * 3) Strength and dosage form verification

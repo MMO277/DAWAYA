@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { ensureDawayaDatabaseLoaded, findDawayaIndexItemSync } from './dawayaDrugDatabaseService';
 
 interface SeoMetaEntry {
   title: string;
@@ -106,7 +107,11 @@ export default function RouteSeoManager() {
     }
 
     document.title = entry.title;
-    const canonicalUrl = `${BASE_ORIGIN}${pathname === '/' ? '/' : pathname}`;
+    // The canonical has to be the live URL of the page it is on. window.location.origin is
+    // whichever host actually served it (production, a preview deployment, or a custom
+    // domain later), so it can never point at a URL that 404s.
+    const origin = typeof window !== 'undefined' ? window.location.origin : BASE_ORIGIN;
+    const canonicalUrl = `${origin}${pathname === '/' ? '/' : pathname}`;
 
     upsertMeta('meta[name="description"]', 'name', 'description', entry.description);
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', entry.title);
@@ -122,6 +127,33 @@ export default function RouteSeoManager() {
       document.head.appendChild(canonicalEl);
     }
     canonicalEl.setAttribute('href', canonicalUrl);
+
+    // Medicine pages: the title and description must carry the drug name, not the id.
+    if (pathname.startsWith('/medicine/')) {
+      const medicineId = decodeURIComponent(pathname.slice('/medicine/'.length));
+      let alive = true;
+      ensureDawayaDatabaseLoaded()
+        .then(() => {
+          if (!alive) return;
+          const item = findDawayaIndexItemSync(medicineId);
+          const name = (item && (item.a || item.n)) || '';
+          if (!name) return;
+          const medTitle = `سعر وبدائل ${name} في مصر | دوايا`;
+          const medDesc = `سعر ${name} في مصر، المادة الفعالة، البدائل المتوفرة بنفس التركيز، دواعي الاستعمال والتحذيرات. أسعار الأدوية في مصر محدثة على منصة دوايا.`;
+          document.title = medTitle;
+          upsertMeta('meta[property="og:title"]', 'property', 'og:title', medTitle);
+          upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', medTitle);
+          upsertMeta('meta[name="description"]', 'name', 'description', medDesc);
+          upsertMeta('meta[property="og:description"]', 'property', 'og:description', medDesc);
+          upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', medDesc);
+        })
+        .catch(() => {
+          /* the slug-based title from ROUTE_SEO_MAP stays as the fallback */
+        });
+      return () => {
+        alive = false;
+      };
+    }
   }, [location.pathname]);
 
   return null;

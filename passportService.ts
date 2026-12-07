@@ -900,8 +900,8 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
   ctx.font = '600 15px "IBM Plex Sans Arabic", system-ui, sans-serif';
   ctx.fillText(
     isAr
-      ? 'منصة دوايا الشاملة (26,562+ دواء) • DAWAYA Healthcare Platform'
-      : 'DAWAYA Comprehensive Healthcare Platform (26,562+ Medicines)',
+      ? 'منصة دوايا الشاملة (26,572+ دواء) • DAWAYA Healthcare Platform'
+      : 'DAWAYA Comprehensive Healthcare Platform (26,572+ Medicines)',
     W - 52,
     H - 38
   );

@@ -34,8 +34,8 @@ export default function SafeDisposal() {
           <div>
             <h1>
               {isAr
-                ? 'دليل الحفظ الصحيح والتخلص الآمن من جميع الأدوية المنزلية (26,562+ دواء)'
-                : 'Safe Medication Storage & Household Drug Disposal Guide (26,562+ DB)'}
+                ? 'دليل الحفظ الصحيح والتخلص الآمن من جميع الأدوية المنزلية (26,572+ دواء)'
+                : 'Safe Medication Storage & Household Drug Disposal Guide (26,572+ DB)'}
             </h1>
             <p className="muted">
               {isAr
@@ -46,9 +46,9 @@ export default function SafeDisposal() {
         </div>
       </header>
 
-      {/* Live 26,562-Medicine Storage Finder */}
+      {/* Live 26,572-Medicine Storage Finder */}
       <section className="card stack highlight-card">
-        <h2>🧊 {isAr ? 'ابحث عن درجة وطريقة الحفظ الصحيحة لأي دواء (26,562+ دواء):' : 'Check Storage Conditions for Any Medicine (26,562+ DB):'}</h2>
+        <h2>🧊 {isAr ? 'ابحث عن درجة وطريقة الحفظ الصحيحة لأي دواء (26,572+ دواء):' : 'Check Storage Conditions for Any Medicine (26,572+ DB):'}</h2>
         <input
           type="search"
           value={storageQuery}

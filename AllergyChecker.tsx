@@ -156,7 +156,7 @@ export default function AllergyChecker() {
         </div>
       </section>
 
-      {/* Drug Selection Input (Active Ingredient OR Brand/Free-Text across 26,562+ medicines) */}
+      {/* Drug Selection Input (Active Ingredient OR Brand/Free-Text across 26,572+ medicines) */}
       <section className="card stack">
         <h2>
           💊{' '}

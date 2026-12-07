@@ -627,7 +627,7 @@ export default function Home() {
     }
   };
 
-  // Concise Bento Grid Clinical Tools (Exact original icon & card structure, upgraded for all 26,562 medicines)
+  // Concise Bento Grid Clinical Tools (Exact original icon & card structure, upgraded for all 26,572 medicines)
   const clinicalTools = [
     {
       to: '/missed-dose-rescue',
@@ -865,7 +865,7 @@ export default function Home() {
       desc: tr(
         lang,
         'احسب وفر روشتتك كاملة بالبدائل المصرية المتطابقة 100% في المادة والتركيز وشاركها على واتساب',
-        '100% bioequivalent licensed generics with EGP savings across 26,562 drugs'
+        '100% bioequivalent licensed generics with EGP savings across 26,572 drugs'
       ),
       color: '#16a34a',
     },
@@ -912,7 +912,7 @@ export default function Home() {
       title: tr(lang, 'فاحص الحساسية وتكرار المادة', 'Allergy & Duplicate Checker', 'Vérificateur d’Allergies', 'Chequeo de Alergias'),
       desc: tr(
         lang,
-        'تأكد من أمان أي دواء من 26,562 مستحضر مع حساسيتك وحالاتك الصحية الـ 7',
+        'تأكد من أمان أي دواء من 26,572 مستحضر مع حساسيتك وحالاتك الصحية الـ 7',
         'Check cross-reactivity, duplicate ingredients, and 7 clinical flags'
       ),
       color: '#7c3aed',
@@ -956,7 +956,7 @@ export default function Home() {
     {
       to: '/compare',
       icon: '🔬',
-      badge: tr(lang, 'مقارنة 26,562 دواء', 'Compare 2 Drugs', 'Comparer', 'Comparar'),
+      badge: tr(lang, 'مقارنة 26,572 دواء', 'Compare 2 Drugs', 'Comparer', 'Comparar'),
       title: tr(lang, 'مقارنة دواءين جنباً لجنب', 'Compare Two Medicines', 'Comparer Deux Médicaments', 'Comparar Medicamentos'),
       desc: tr(
         lang,
@@ -1962,7 +1962,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Compact Trust Metrics Strip (Updated for 26,562 DAWAYA DB) */}
+          {/* Compact Trust Metrics Strip (Updated for 26,572 DAWAYA DB) */}
           <div className="pro-metrics-strip" style={{ marginTop: '14px' }}>
             <div className="pro-metric-item">
               <strong>{totalCount.toLocaleString()}+</strong>
@@ -2203,8 +2203,8 @@ export default function Home() {
               <p className="small muted" style={{ margin: '4px 0 0' }}>
                 {tr(
                   lang,
-                  'إلى جانب تغطية أكثر من 26,562 دواء في كافة التخصصات، تدمج منصة دوايا معايير منظمة الصحة العالمية لحماية فعالية المضادات الحيوية المنقذة للحياة:',
-                  'Alongside 26,562+ medicines across all specialties, DAWAYA integrates WHO AWaRe standards to preserve life-saving antibiotics:'
+                  'إلى جانب تغطية أكثر من 26,572 دواء في كافة التخصصات، تدمج منصة دوايا معايير منظمة الصحة العالمية لحماية فعالية المضادات الحيوية المنقذة للحياة:',
+                  'Alongside 26,572+ medicines across all specialties, DAWAYA integrates WHO AWaRe standards to preserve life-saving antibiotics:'
                 )}
               </p>
             </div>

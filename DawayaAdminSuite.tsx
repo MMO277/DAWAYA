@@ -308,8 +308,8 @@ export function DawayaMedicineAdminManager({
     if (!configured || !db) {
       setStatusMsg(
         isAr
-          ? 'ℹ️ قاعدة بيانات Firebase غير متصلة حالياً؛ جميع السجلات الـ 26,562 محفوظة ومفهرسة محلياً في chunks جاهزة للعمل.'
-          : 'ℹ️ Firestore is offline; all 26,562 records are indexed and active via local chunked storage.'
+          ? 'ℹ️ قاعدة بيانات Firebase غير متصلة حالياً؛ جميع السجلات الـ 26,572 محفوظة ومفهرسة محلياً في chunks جاهزة للعمل.'
+          : 'ℹ️ Firestore is offline; all 26,572 records are indexed and active via local chunked storage.'
       );
       return;
     }
@@ -359,7 +359,7 @@ export function DawayaMedicineAdminManager({
             <p className="small muted" style={{ margin: '4px 0 0' }}>
               {isAr
                 ? 'بحث، تعديل، استيراد جماعي (Bulk Import)، كشف التكرارات، ومراجعة حالة التوثيق لجميع الأدوية.'
-                : 'Search, edit, bulk import, detect duplicates, and manage verification status across all 26,562+ medicines.'}
+                : 'Search, edit, bulk import, detect duplicates, and manage verification status across all 26,572+ medicines.'}
             </p>
           </div>
           <div className="row wrapRow" style={{ gap: '6px' }}>

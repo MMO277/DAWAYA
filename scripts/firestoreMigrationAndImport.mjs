@@ -3,7 +3,7 @@
  * DAWAYA | دوايا — Controlled, Idempotent Database Migration & Batch Import Script (Phase 11)
  *
  * Capabilities:
- * 1. Dry-run verification (`--dry-run`) of all 26,562 medicine records in `public/data/chunks/meds_chunk_*.json`
+ * 1. Dry-run verification (`--dry-run`) of all 26,572 medicine records in `public/data/chunks/meds_chunk_*.json`
  *    and `public/data/dawaya_import_report.json`.
  * 2. Pre-migration backup snapshot (`--backup-only` or automatic before `--apply`) of existing Firestore
  *    `medicines`, `medicines_catalog`, `roles`, and `partners` collections to local JSON backup files
@@ -80,7 +80,7 @@ async function runVerificationAndMigration() {
     return;
   }
 
-  log('Note: To push all 26,562 records to remote Firestore in addition to the built-in chunked CDN dataset, set FIREBASE_SERVICE_ACCOUNT_PATH and re-run with --apply.');
+  log('Note: To push all 26,572 records to remote Firestore in addition to the built-in chunked CDN dataset, set FIREBASE_SERVICE_ACCOUNT_PATH and re-run with --apply.');
 }
 
 runVerificationAndMigration().catch((err) => {

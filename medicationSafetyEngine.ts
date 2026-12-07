@@ -804,7 +804,7 @@ export function resolveMedicationIdentity(
     }
   }
 
-  // 4b. Match in the 26,562 DAWAYA National Egyptian Medicine Database (`eg_drugs.csv`)
+  // 4b. Match in the 26,572 DAWAYA National Egyptian Medicine Database (`eg_drugs.csv`)
   const dawayaMatch =
     (structured.id && findDawayaIndexItemSync(structured.id)) ||
     (structured.barcode && findDawayaIndexItemSync(structured.barcode)) ||

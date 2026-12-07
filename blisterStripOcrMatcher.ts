@@ -39,7 +39,7 @@ function normalizeStripToken(str: string): string {
 /**
  * Matches even partial/cut-off 3+ letter fragments printed on a cut blister strip
  * (e.g., "AUGM", "CONC 5", "CATAF", "PANAD", "GLUCOP", "كونكو", "أوجمن")
- * against all 26,562 Egyptian medicines.
+ * against all 26,572 Egyptian medicines.
  */
 export function findCutBlisterStripCandidates(
   rawText: string,

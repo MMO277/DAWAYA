@@ -687,7 +687,7 @@ export default function Scan() {
 
 // Generic active ingredient substitution disabled so commercial brand names are never overwritten
 
-    // 3) Check Cut Blister Strip Partial Fragments & the 26,562 DAWAYA National Medicine Database
+    // 3) Check Cut Blister Strip Partial Fragments & the 26,572 DAWAYA National Medicine Database
     const cutStripMatches = findCutBlisterStripCandidates(rawText, indexItems, 6);
     if (cutStripMatches.length > 0) {
       setStripCandidates(cutStripMatches);
@@ -1286,8 +1286,8 @@ export default function Scan() {
             </h2>
             <p className="small" style={{ margin: '4px 0 0', color: '#e2e8f0' }}>
               {isAr
-                ? 'يعمل بفلتر إزالة لمعة الألومنيوم ومطابقة أجزاء الكلمات (حتى لو فاضل 3 أو 4 حروف بس على الشريط مع رقم التركيز) وسط 26,562 دواء.'
-                : 'Uses anti-glare foil filtering and partial-word matching across 26,562 medicines even if only 3-4 letters remain.'}
+                ? 'يعمل بفلتر إزالة لمعة الألومنيوم ومطابقة أجزاء الكلمات (حتى لو فاضل 3 أو 4 حروف بس على الشريط مع رقم التركيز) وسط 26,572 دواء.'
+                : 'Uses anti-glare foil filtering and partial-word matching across 26,572 medicines even if only 3-4 letters remain.'}
             </p>
           </div>
 
@@ -1418,8 +1418,8 @@ export default function Scan() {
       >
         <p style={{ margin: '0 0 6px', fontSize: '0.96rem', color: '#0369a1', fontWeight: 700 }}>
           {isAr
-            ? '🛡️ قراءة ذكية تلقائية لجميع الأدوية والروشتات (26,562+ دواء بالعربية أو الإنجليزية):'
-            : '🛡️ Universal Smart Scanner for All 26,562+ Medicines & Prescriptions (Arabic or English):'}
+            ? '🛡️ قراءة ذكية تلقائية لجميع الأدوية والروشتات (26,572+ دواء بالعربية أو الإنجليزية):'
+            : '🛡️ Universal Smart Scanner for All 26,572+ Medicines & Prescriptions (Arabic or English):'}
         </p>
         <p style={{ margin: 0, fontSize: '0.88rem', color: '#0c4a6e', lineHeight: 1.65 }}>
           {isAr

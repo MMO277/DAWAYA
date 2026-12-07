@@ -250,7 +250,7 @@ export default function PharmacyOwnerDashboard() {
     setTimeout(() => setToastMsg(''), 4500);
   };
 
-  // Search matching medicines from 26,562 database to autofill inventory form
+  // Search matching medicines from 26,572 database to autofill inventory form
   const matchingCatalogMeds = useMemo(() => {
     const q = invSearchQ.trim().toLowerCase();
     if (!q || q.length < 2) return [];
@@ -621,10 +621,10 @@ export default function PharmacyOwnerDashboard() {
                 : 'Listing in DAWAYA catalog does not imply stock; customers only see availability verified here.'}
             </p>
 
-            {/* Quick Autofill from 26,562 Catalog + 1-Tap Barcode Camera Scanner */}
+            {/* Quick Autofill from 26,572 Catalog + 1-Tap Barcode Camera Scanner */}
             <div className="form-group">
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
-                <label style={{ margin: 0 }}><b>{isAr ? 'ابحث في موسوعة دوايا (26,562 دواء) أو امسح باركود العلبة:' : 'Search DAWAYA Catalog or Scan Carton Barcode:'}</b></label>
+                <label style={{ margin: 0 }}><b>{isAr ? 'ابحث في موسوعة دوايا (26,572 دواء) أو امسح باركود العلبة:' : 'Search DAWAYA Catalog or Scan Carton Barcode:'}</b></label>
                 <label
                   className="btn small ghost"
                   style={{ cursor: 'pointer', borderRadius: '999px', margin: 0 }}

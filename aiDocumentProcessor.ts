@@ -605,7 +605,7 @@ export function extractAndExplainMedicationLeaflet(
   const text = (rawText || '').trim();
   const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
 
-  // Match medication in DAWAYA 26,562 database
+  // Match medication in DAWAYA 26,572 database
   let matchedCompact: DawayaCompactIndexItem | null = null;
   if (detectedDrugNameHint) {
     matchedCompact = findDawayaIndexItemSync(detectedDrugNameHint);

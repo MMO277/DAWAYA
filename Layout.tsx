@@ -237,7 +237,7 @@ function SmartOfflineStatusBanner({ lang }: { lang: string }) {
         </span>
       ) : (
         <span>
-          ⚡ {isAr ? 'وضع الأوفلاين الفوري نشط في دوايا (DAWAYA) — قاعدة بيانات الأدوية (26,562+) والأدوات السريرية والمنبهات تعمل بكامل سرعتها' : 'DAWAYA Instant Offline Mode Active — 26,562+ medicines, clinical safety tools & alarms work offline'}
+          ⚡ {isAr ? 'وضع الأوفلاين الفوري نشط في دوايا (DAWAYA) — قاعدة بيانات الأدوية (26,572+) والأدوات السريرية والمنبهات تعمل بكامل سرعتها' : 'DAWAYA Instant Offline Mode Active — 26,572+ medicines, clinical safety tools & alarms work offline'}
         </span>
       )}
     </div>
@@ -543,8 +543,8 @@ export default function Layout({ children }: { children: ReactNode }) {
       shortTitle: tr(lang, 'دليل الأدوية', 'Drug Directory', 'Médicaments', 'Medicamentos', 'Medikamente'),
       subtitle: tr(
         lang,
-        'موسوعة دوايا الشاملة (26,562+ دواء)، فحص الباركود، والبدائل، والصيدليات',
-        '26,562+ medicines database, barcode scanner, generics & pharmacies',
+        'موسوعة دوايا الشاملة (26,572+ دواء)، فحص الباركود، والبدائل، والصيدليات',
+        '26,572+ medicines database, barcode scanner, generics & pharmacies',
         'Base de 26 562+ médicaments, scanner & génériques',
         'Base de 26.562+ medicamentos, escáner y genéricos'
       ),
@@ -553,7 +553,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           to: '/medicines',
           key: 'navMedicines',
           icon: '💊',
-          shortLabel: tr(lang, 'موسوعة الأدوية (26,562+)', 'Medicines (26,562+)', 'Médicaments (26 562+)', 'Medicamentos (26.562+)'),
+          shortLabel: tr(lang, 'موسوعة الأدوية (26,572+)', 'Medicines (26,572+)', 'Médicaments (26 562+)', 'Medicamentos (26.562+)'),
         },
         {
           to: '/scan',
@@ -2346,8 +2346,8 @@ export default function Layout({ children }: { children: ReactNode }) {
             <p className="small" style={{ color: '#cbd5e1', lineHeight: 1.6 }}>
               {tr(
                 lang,
-                'منصة دوايا (DAWAYA | دوايا — صحتك.. بذكاء أكتر): المنصة الرقمية الشاملة للرعاية الصحية والأمان الدوائي وقاعدة بيانات الأدوية المصرية (26,562+ مستحضر دوائي) والتوعية بالاستخدام الرشيد للمضادات الحيوية.',
-                'DAWAYA | Your Health. Smarter. Comprehensive digital healthcare & medication safety platform featuring 26,562+ Egyptian medicines, Prescription Radar, Health Profile, and AI assistance.',
+                'منصة دوايا (DAWAYA | دوايا — صحتك.. بذكاء أكتر): المنصة الرقمية الشاملة للرعاية الصحية والأمان الدوائي وقاعدة بيانات الأدوية المصرية (26,572+ مستحضر دوائي) والتوعية بالاستخدام الرشيد للمضادات الحيوية.',
+                'DAWAYA | Your Health. Smarter. Comprehensive digital healthcare & medication safety platform featuring 26,572+ Egyptian medicines, Prescription Radar, Health Profile, and AI assistance.',
                 'Portail numérique de santé pour le bon usage des antibiotiques et la lutte contre l’antibiorésistance (AMR), aligné sur les directives de l’OMS et de l’EDA.',
                 'Portal digital de salud para el uso racional de antibióticos y la educación sobre resistencia antimicrobiana (RAM), aligné con las guías de la OMS y la EDA.'
               )}
@@ -2359,7 +2359,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               {tr(lang, 'الأدوات السريرية السريعة', 'Quick Clinical Tools', 'Outils Cliniques Rapides', 'Herramientas Clínicas Rápidas')}
             </h4>
             <ul className="pro-footer-links">
-              <li><Link to="/medicines">{tr(lang, 'قاعدة بيانات أدوية دوايا الشاملة (26,562+ دواء)', 'DAWAYA Medicine Database (26,562+)', 'Base de Médicaments (26 572+)', 'Base de Medicamentos (26.572+)')}</Link></li>
+              <li><Link to="/medicines">{tr(lang, 'قاعدة بيانات أدوية دوايا الشاملة (26,572+ دواء)', 'DAWAYA Medicine Database (26,572+)', 'Base de Médicaments (26 572+)', 'Base de Medicamentos (26.572+)')}</Link></li>
               <li><Link to="/games">{tr(lang, 'مركز الألعاب والمحاكاة الطبية 3D', 'Game Center & 3D Medical Simulator', 'Centre de Jeux & Simulateur 3D', 'Centro de Juegos y Simulador 3D')}</Link></li>
               <li><Link to="/scan">{tr(lang, 'ماسح الباركود الخطي ورموز QR', 'Barcode & QR Scanner', 'Scanner Code-Barres & QR', 'Escáner de Código de Barras y QR')}</Link></li>
               <li><Link to="/allergy-checker">{tr(lang, 'فاحص الحساسية الدوائية المتقاطعة', 'Drug Allergy Safety Checker', 'Vérificateur d’Allergies Croisées', 'Verificador de Alergias Medicamentosas')}</Link></li>

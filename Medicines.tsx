@@ -159,7 +159,7 @@ export default function Medicines() {
 
   async function handleAiMedicineImageFile(file: File) {
     setAiBoxScanLoading(true);
-    setProfileToast(isAr ? '📷 جاري قراءة بيانات علبة الدواء ومطابقتها مع 26,562 مستحضر...' : '🤖 Analyzing medicine image with AI Vision...');
+    setProfileToast(isAr ? '📷 جاري قراءة بيانات علبة الدواء ومطابقتها مع 26,572 مستحضر...' : '🤖 Analyzing medicine image with AI Vision...');
     try {
       const res = await extractTextFromBlisterOrBoxImage(file, lang);
       let matchedItem: DawayaCompactIndexItem | null = null;
@@ -277,7 +277,7 @@ export default function Medicines() {
     [allCommercialProducts, activeTab]
   );
 
-  // 1. Filter & sort the 26,562+ DAWAYA comprehensive medicine & pharmacy database
+  // 1. Filter & sort the 26,572+ DAWAYA comprehensive medicine & pharmacy database
   const filteredDawayaItems = useMemo(() => {
     const base = searchDawayaIndex(
       indexItems,
@@ -518,13 +518,13 @@ export default function Medicines() {
       <header className="med-head">
         <h1>
           {isAr
-            ? 'موسوعة أدوية دوايا الشاملة للسوق المصري (26,562+ مستحضر دوائي)'
-            : 'DAWAYA Comprehensive Egyptian Medicine Database (26,562+ Records)'}
+            ? 'موسوعة أدوية دوايا الشاملة للسوق المصري (26,572+ مستحضر دوائي)'
+            : 'DAWAYA Comprehensive Egyptian Medicine Database (26,572+ Records)'}
         </h1>
         <p className="muted">
           {isAr
-            ? 'محرك بحث دوائي موحد يضم كافة الأدوية المسجلة في ملف قاعدة بيانات الأدوية المصرية (26,562 مستحضر) بجميع الفئات العلاجية، مع الحفاظ الكامل على موسوعة المضادات الحيوية الموثقة (267 عبوة و32 مرجعاً سريرياً).'
-            : 'Unified pharmaceutical database integrating all 26,562 Egyptian medicine records across all therapeutic classes alongside the 267 verified antibiotic packages and 32 clinical monographs.'}
+            ? 'محرك بحث دوائي موحد يضم كافة الأدوية المسجلة في ملف قاعدة بيانات الأدوية المصرية (26,572 مستحضر) بجميع الفئات العلاجية، مع الحفاظ الكامل على موسوعة المضادات الحيوية الموثقة (267 عبوة و32 مرجعاً سريرياً).'
+            : 'Unified pharmaceutical database integrating all 26,572 Egyptian medicine records across all therapeutic classes alongside the 267 verified antibiotic packages and 32 clinical monographs.'}
         </p>
 
         <div
@@ -651,7 +651,7 @@ export default function Medicines() {
           className={`btn ${activeTab === 'audit_importer' ? '' : 'ghost'}`}
           onClick={() => setActiveTab('audit_importer')}
         >
-          📊 {isAr ? 'تقرير الاستيراد الشامل (26,562) والتدقيق' : 'Full Import Report (26,562) & Audit'}
+          📊 {isAr ? 'تقرير الاستيراد الشامل (26,572) والتدقيق' : 'Full Import Report (26,572) & Audit'}
         </button>
         <Link to="/cost-saver" className="btn ghost" style={{ borderColor: '#16a34a', color: '#15803d', fontWeight: 700 }}>
           💰 {isAr ? 'حاسبة البديل الأرخص' : 'Generic Cost Saver'}
@@ -702,8 +702,8 @@ export default function Medicines() {
                 }}
                 placeholder={tr(
                   lang,
-                  'ابحث في 26,562+ دواء بالاسم، المادة الفعالة، الباركود، أو الحروف الباقية على شريط مقطوع...',
-                  'Search 26,562+ medicines by brand, active ingredient, barcode, or partial strip letters...'
+                  'ابحث في 26,572+ دواء بالاسم، المادة الفعالة، الباركود، أو الحروف الباقية على شريط مقطوع...',
+                  'Search 26,572+ medicines by brand, active ingredient, barcode, or partial strip letters...'
                 )}
                 aria-label={t('search')}
                 aria-autocomplete="list"
@@ -1173,7 +1173,7 @@ export default function Medicines() {
           </div>
         )}
 
-        {/* Filters for Tab 1 (All 26,562 DAWAYA Medicines) */}
+        {/* Filters for Tab 1 (All 26,572 DAWAYA Medicines) */}
         {activeTab === 'dawaya_full_db' && (
           <div
             style={{
@@ -1260,7 +1260,7 @@ export default function Medicines() {
                 }}
                 modalTitle={isAr ? '🏷️ حالة توثيق الباركود' : 'Barcode Verification Status'}
                 options={[
-                  { value: 'all', icon: '📋', label: isAr ? 'الكل (26,562 دواء)' : 'All Records (26,562)' },
+                  { value: 'all', icon: '📋', label: isAr ? 'الكل (26,572 دواء)' : 'All Records (26,572)' },
                   { value: 'verified', icon: '✅', label: isAr ? 'باركود متوفر وموثق (10,525)' : 'With Barcode (10,525)' },
                   { value: 'pending', icon: '⏳', label: isAr ? 'بدون باركود مسجل (16,037)' : 'Missing Barcode (16,037)' },
                 ]}
@@ -1373,7 +1373,7 @@ export default function Medicines() {
         )}
       </div>
 
-      {/* TAB 1: FULL 26,562 DAWAYA MEDICINE DATABASE */}
+      {/* TAB 1: FULL 26,572 DAWAYA MEDICINE DATABASE */}
       {activeTab === 'dawaya_full_db' && (
         <section className="stack">
           <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
@@ -1383,8 +1383,8 @@ export default function Medicines() {
                   ? `إجمالي الأدوية المطابقة: ${filteredDawayaItems.length.toLocaleString()} دواء من أصل ${totalCount.toLocaleString()} (صفحة ${page} من ${dawayaTotalPages.toLocaleString()})`
                   : `Matching medicines: ${filteredDawayaItems.length.toLocaleString()} of ${totalCount.toLocaleString()} (Page ${page} of ${dawayaTotalPages.toLocaleString()})`
                 : isAr
-                ? 'جارٍ تحميل فهرس موسوعة دوايا الشامل (26,562 دواء)...'
-                : 'Loading DAWAYA 26,562 medicine index...'}
+                ? 'جارٍ تحميل فهرس موسوعة دوايا الشامل (26,572 دواء)...'
+                : 'Loading DAWAYA 26,572 medicine index...'}
             </p>
             {(selectedDawayaCat !== 'all' ||
               selectedFormFilter !== 'all' ||
@@ -2017,20 +2017,20 @@ export default function Medicines() {
         </section>
       )}
 
-      {/* TAB 4: FULL 26,562-RECORD IMPORT REPORT & QUALITY AUDIT */}
+      {/* TAB 4: FULL 26,572-RECORD IMPORT REPORT & QUALITY AUDIT */}
       {activeTab === 'audit_importer' && (
         <section className="stack">
           <div className="card highlight-card">
             <h2>
               📊{' '}
               {isAr
-                ? 'تقرير استيراد وتكامل قاعدة بيانات الأدوية المصرية الشاملة (eg_drugs.csv — 26,562 سجل)'
-                : 'DAWAYA Full Medicine Database Import & Audit Report (eg_drugs.csv — 26,562 Records)'}
+                ? 'تقرير استيراد وتكامل قاعدة بيانات الأدوية المصرية الشاملة (eg_drugs.csv — 26,572 سجل)'
+                : 'DAWAYA Full Medicine Database Import & Audit Report (eg_drugs.csv — 26,572 Records)'}
             </h2>
             <p className="small muted">
               {isAr
-                ? 'تم فحص ومعالجة واستيراد ملف قاعدة البيانات المرفق بالكامل (26,562 سجل دوائي) دون تجاهل أو حذف أي دواء صالح، مع ربطه بجميع أدوات المنصة بشفافية تامة ودون اختلاق أي بيانات غير موجودة في المصدر.'
-                : 'All 26,562 valid medicine records from the supplied eg_drugs.csv file have been analyzed, imported, and integrated across DAWAYA with zero data fabrication.'}
+                ? 'تم فحص ومعالجة واستيراد ملف قاعدة البيانات المرفق بالكامل (26,572 سجل دوائي) دون تجاهل أو حذف أي دواء صالح، مع ربطه بجميع أدوات المنصة بشفافية تامة ودون اختلاق أي بيانات غير موجودة في المصدر.'
+                : 'All 26,572 valid medicine records from the supplied eg_drugs.csv file have been analyzed, imported, and integrated across DAWAYA with zero data fabrication.'}
             </p>
 
             <div className="tablewrap" style={{ marginTop: '12px' }}>
@@ -2045,12 +2045,12 @@ export default function Medicines() {
                 <tbody>
                   <tr>
                     <td><b>{isAr ? 'إجمالي السجلات الموجودة في الملف المرفق (eg_drugs.csv)' : 'Total Records Found in Supplied File (eg_drugs.csv)'}</b></td>
-                    <td><b>{(importReport?.totalRecordsFound ?? 26562).toLocaleString()}</b></td>
+                    <td><b>{(importReport?.totalRecordsFound ?? 26572).toLocaleString()}</b></td>
                     <td><span className="badge approved">{isAr ? 'تم فحص الملف بالكامل 100%' : '100% Inspected'}</span></td>
                   </tr>
                   <tr>
                     <td><b>{isAr ? 'السجلات التي تم استيرادها ودمجها بنجاح في دوايا' : 'Successfully Imported & Integrated Records'}</b></td>
-                    <td><b>{(importReport?.successfullyImportedRecords ?? 26562).toLocaleString()}</b></td>
+                    <td><b>{(importReport?.successfullyImportedRecords ?? 26572).toLocaleString()}</b></td>
                     <td><span className="badge approved">{isAr ? 'نشطة في البحث وصفحات الأدوية ومحرك الأمان' : 'Active Across All Platform Modules'}</span></td>
                   </tr>
                   <tr>
