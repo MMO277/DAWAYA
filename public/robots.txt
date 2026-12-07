@@ -1,6 +1,6 @@
 # robots.txt - dawaya.pages.dev
-# Everything public is crawlable. The app is a React SPA, so /assets/* and
-# /data/* must stay open: without them a renderer sees an empty page.
+# Everything public is crawlable. The app is a React SPA with real URLs, so
+# /assets/* and /data/* must stay open: without them a renderer sees an empty page.
 
 User-agent: *
 Allow: /
@@ -35,10 +35,12 @@ User-agent: meta-externalagent
 Allow: /
 
 Sitemap: https://dawaya.pages.dev/sitemap.xml
+Sitemap: https://dawaya.pages.dev/sitemap-medicines.xml
 
-# Not blocked today, on purpose:
-#  - /admin, /patient-dashboard, /pharmacy-portal are HASH routes (/#/admin).
-#    A fragment never reaches the server, so a Disallow line for them would do
-#    nothing. They need <meta name="robots" content="noindex"> on the route
-#    itself, once the app serves real paths.
-#  - /assets/* and /data/* must stay crawlable for Google's renderer.
+# Staff and account areas are NOT disallowed here on purpose.
+# /admin, /patient-dashboard, /pharmacy-portal, /courier, /warehouse-portal,
+# /account, /orders, /cart, /health-profile and /tracker are served with
+# <meta name="robots" content="noindex, nofollow"> in the HTML the server
+# returns, plus an X-Robots-Tag header. A Disallow line would stop Google from
+# fetching them at all, which means it would never see that noindex and could
+# still index the URL from a link. Crawlable + noindex is the correct pair.
