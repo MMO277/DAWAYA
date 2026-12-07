@@ -9,9 +9,10 @@
  * Static files keep being served straight from the asset server (Pages excludes
  * them from Functions automatically), so this only runs for routes the app owns.
  *
- * Staff and account routes get their noindex written here, into the HTML the
- * server returns, because Google only honours a robots meta tag it can read in
- * the response. A tag added later by React never counts.
+ * Two things are written into the HTML the server returns, because Google only
+ * honours what it can read in the response:
+ *  - staff and account shells get noindex (a tag React adds later never counts)
+ *  - duplicate routes get a canonical pointing at the page that should rank
  */
 
 /** Authenticated app shells and staff workflows: never search results. */
@@ -30,17 +31,28 @@ const PRIVATE_PREFIXES = [
   '/courier',
 ];
 
+/** Duplicate routes -> the one URL that should collect the signals. */
+const CANONICAL_OVERRIDES = {
+  '/partners': '/pharmacies',
+};
+
 const NOINDEX_META = '<meta name="robots" content="noindex, nofollow" />';
 const BASE_ROBOTS_META = /<meta\s+name="robots"[^>]*>/i;
+const BASE_CANONICAL = /<link\s+rel="canonical"[^>]*>/i;
+
+function cleanPath(pathname) {
+  return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+}
 
 function isPrivateRoute(pathname) {
-  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-  return PRIVATE_PREFIXES.some((prefix) => clean === prefix || clean.startsWith(`${prefix}/`));
+  const path = cleanPath(pathname);
+  return PRIVATE_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 }
 
 export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
+  const path = cleanPath(url.pathname);
 
   if (url.pathname.startsWith('/api/')) {
     return new Response(JSON.stringify({ ok: false, error: 'NOT_FOUND' }), {
@@ -58,21 +70,33 @@ export async function onRequest(context) {
 
   const shell = await env.ASSETS.fetch(new URL('/index.html', url.origin));
   const privateRoute = isPrivateRoute(url.pathname);
+  const canonicalOverride = CANONICAL_OVERRIDES[path];
+
   const headers = {
     'content-type': 'text/html; charset=utf-8',
     'cache-control': 'public, max-age=0, must-revalidate',
   };
+  if (privateRoute) headers['x-robots-tag'] = 'noindex, nofollow';
 
-  if (!privateRoute) {
+  if (!privateRoute && !canonicalOverride) {
     return new Response(request.method === 'HEAD' ? null : shell.body, { status: 200, headers });
   }
-
-  headers['x-robots-tag'] = 'noindex, nofollow';
   if (request.method === 'HEAD') return new Response(null, { status: 200, headers });
 
   let html = await shell.text();
-  html = BASE_ROBOTS_META.test(html)
-    ? html.replace(BASE_ROBOTS_META, NOINDEX_META)
-    : html.replace(/<head[^>]*>/i, (head) => `${head}\n    ${NOINDEX_META}`);
+
+  if (privateRoute) {
+    html = BASE_ROBOTS_META.test(html)
+      ? html.replace(BASE_ROBOTS_META, NOINDEX_META)
+      : html.replace(/<head[^>]*>/i, (head) => `${head}\n    ${NOINDEX_META}`);
+  }
+
+  if (canonicalOverride) {
+    const href = `${url.origin}${canonicalOverride}`;
+    html = BASE_CANONICAL.test(html)
+      ? html.replace(BASE_CANONICAL, `<link rel="canonical" href="${href}" />`)
+      : html.replace(/<\/head>/i, `    <link rel="canonical" href="${href}" />\n  </head>`);
+  }
+
   return new Response(html, { status: 200, headers });
 }

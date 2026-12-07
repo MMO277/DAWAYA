@@ -2,6 +2,10 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ensureDawayaDatabaseLoaded, findDawayaIndexItemSync } from './dawayaDrugDatabaseService';
 
+const CANONICAL_OVERRIDES: Record<string, string> = {
+  '/partners': '/pharmacies',
+};
+
 interface SeoMetaEntry {
   title: string;
   description: string;
@@ -111,7 +115,10 @@ export default function RouteSeoManager() {
     // whichever host actually served it (production, a preview deployment, or a custom
     // domain later), so it can never point at a URL that 404s.
     const origin = typeof window !== 'undefined' ? window.location.origin : BASE_ORIGIN;
-    const canonicalUrl = `${origin}${pathname === '/' ? '/' : pathname}`;
+    // /partners and /pharmacies render the same directory; the canonical keeps the
+    // duplicate route from competing with the one in the sitemap.
+    const canonicalPath = CANONICAL_OVERRIDES[pathname] || (pathname === '/' ? '/' : pathname);
+    const canonicalUrl = `${origin}${canonicalPath}`;
 
     upsertMeta('meta[name="description"]', 'name', 'description', entry.description);
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', entry.title);
