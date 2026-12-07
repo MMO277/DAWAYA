@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Deployable today: every URL below returned HTTP 200 on 2026-12-07. -->
+<!-- Public, content-bearing pages only. Staff and account shells (/admin, /pharmacy-portal, /patient-dashboard, /courier, /warehouse-portal, /account, /orders, /cart, /health-profile, /tracker) are deliberately absent and carry noindex. Every URL below returns HTTP 200 with its own content. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dawaya.pages.dev/</loc>
     <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://dawaya.pages.dev/pharmacies</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://dawaya.pages.dev/seo/read-prescription/</loc>
