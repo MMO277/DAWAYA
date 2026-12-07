@@ -3111,12 +3111,7 @@ export const DAWAYA_PHARMACY_DEPARTMENTS: DawayaDepartmentMeta[] = [
     icon: '🩺',
     descAr: 'أجهزة قياس الضغط والسكر والشرائط، أجهزة البخار (نيبولايزر)، الترمومترات، والإسعافات الأولية.',
     descEn: 'BP monitors, glucometers, strips, nebulizers & first aid kits.',
-    subs: [
-      { id: 'all', ar: 'كل الأجهزة والمستلزمات', en: 'All Devices & Supplies' },
-      { id: 'bp_glucose', ar: 'أجهزة الضغط والسكر والشرائط', en: 'BP & Glucose Monitors' },
-      { id: 'nebulizer_therm', ar: 'أجهزة البخار والترمومترات', en: 'Nebulizers & Thermometers' },
-      { id: 'firstaid', ar: 'الإسعافات الأولية والسرنجات', en: 'First Aid & Syringes' },
-    ],
+    subs: [{ id: 'all', ar: 'كل الأجهزة والمستلزمات', en: 'All Devices & Supplies' }],
   },
 ];
 
@@ -3141,36 +3136,78 @@ export const DAWAYA_MISSING_PHARMACY_DEVICES: DawayaCompactIndexItem[] = [
   { i: 'aid-koolfever-kids', n: 'Cooling Fever Gel Patches for Kids (4 Patches)', a: 'كمادات جل خافضة للحرارة للأطفال (4 لزقات)', g: 'Hydrogel Cooling Fever Patch', c: 'Pharmaplast / ByeBye-Fever', p: 65, op: 55, b: '6221099003303', f: 'Gel Patch', r: 'Topical', s: '8 Hours Cooling', k: 'general_medicine', d: 'لزقات جل فورية آمنة لخفض حرارة الأطفال وتخفيف الصداع لمدة 8 ساعات', w: 0, u: '4 Patches', ch: 0, v: 1 },
 ];
 
+// Section classification, field-first. The record's own therapeuticClass and
+// pharmaceuticalCategory decide; keywords are only a fallback. The previous
+// version ran one keyword regex over name+category+form, so "oral" filed an
+// antipsychotic and a contraceptive under baby & oral care, and "strip" filed a
+// contraceptive under medical devices.
+const SUPPLY =
+  /syringe|gauze|bandage|cannula|needle|thermometer|monitor|glucometer|جهاز|سرنج|شاش|كانيولا|ترمومتر|كمادات|رباط|إبرة|ابرة/i;
+const COSMETIC =
+  /skin care|skin|wash|deodorant|shampoo|soap|cream|lotion|serum|مزيل|غسول|كريم|لوشن/i;
+const BABY =
+  /infant formula|baby milk|baby|diaper|pampers|cerelac|رضع|بيبي|حفاض|لبن اطفال|حليب للرضع|toothpaste|tooth paste|mouthwash|mouth wash|dental|oral care|oral gel|oral rinse|مضمض|معجون اسنان|غسول فم|لثة|اسنان/i;
+const HAIR =
+  /shampoo|hair|scalp|dandruff|alopecia|minoxidil|شامبو|شعر|فروة|قشرة|تساقط/i;
+const SKIN =
+  /sunscreen|sun block|sunblock|sun care|spf|facial wash|face wash|cleanser|micellar|moisturi|serum|hyaluronic|whitening|anti-acne|acne|scrub|soap|toner|peel|غسول|صن بلوك|واقي شمس|مرطب|سيروم|تفتيح|حب الشباب|بشرة|صابون/i;
+
+// The loaded search index stores a category descriptor in `g` for records whose
+// catalogue entry carries no ingredient: "Pharmaceutical / Medical Care
+// Formulation", "Dermatological Hair & Scalp Care Complex" and so on. A
+// descriptor is not an ingredient, so it must not decide a section, and it does
+// not turn a syringe into a medicine.
+const INDEX_DESCRIPTOR_GENERIC =
+  /Formulation|Complex|Supportive|Care Formulation|Care Complex|^Skin Care|^sun protection/i;
+
+const sectionText = (item: DawayaCompactIndexItem) =>
+  `${item.n || ''} ${item.a || ''} ${INDEX_DESCRIPTOR_GENERIC.test(item.g || '') ? '' : item.g || ''} ${item.d || ''}`.toLowerCase();
+
+const hasNoActiveIngredient = (item: DawayaCompactIndexItem) => {
+  const g = item.g || '';
+  return !g || g.startsWith('غير متوفر') || INDEX_DESCRIPTOR_GENERIC.test(g);
+};
+
 export function classifyDawayaDepartment(item: DawayaCompactIndexItem): DawayaPharmacyDepartment {
-  const txt = `${item.n} ${item.a} ${item.g} ${item.d} ${item.f}`.toLowerCase();
-  if (
-    item.i.startsWith('dev-') ||
-    item.i.startsWith('aid-') ||
-    /device|monitor|glucometer|nebulizer|thermometer|oximeter|strip|syringe|gauze|bandage|cotton|plaster|catheter|cannula|first aid|جهاز|شرائط|سرنج|شاش|قطن|رباط ضاغط|ترمومتر|نيبولايزر|كمادات|بيتادين|محلول عدسات/i.test(txt)
-  ) {
+  const text = sectionText(item);
+  const category = (item.d || '').toLowerCase();
+  const form = (item.f || '').toLowerCase();
+  // The catalogue holds no monitors, meters or thermometers, so a record only
+  // reaches devices if it has no active ingredient and names a physical supply.
+  if (hasNoActiveIngredient(item) && SUPPLY.test(`${text} ${form}`) && !COSMETIC.test(category)) {
     return 'devices';
   }
-  if (
-    /infant formula|baby milk|diaper|pampers|cerelac|mouthwash|toothpaste|dental gel|oral|لبن اطفال|حليب للرضع|حفاض|معجون اسنان|غسول فم|مضمضه|بيبي|رضع/i.test(txt)
-  ) {
-    return 'baby_oral';
-  }
-  if (
-    /shampoo|hair|scalp|alopecia|dandruff|minoxidil|hairloss|شامبو|شعر|فروة|قشرة|تساقط/i.test(txt)
-  ) {
-    return 'haircare';
-  }
-  if (
-    /facial wash|face wash|cleanser|foaming|micellar|sunscreen|sunblock|sun care|spf|moisturiz|serum|hyaluronic|panthenol|whitening|acne|غسول|منظف وجه|صن بلوك|واقي شمس|مرطب|سيروم|تفتيح|حب الشباب|بشرة/i.test(txt) ||
-    (item.k === 'dermatology_personal_care' && /wash|lotion|cream|gel|scrub|soap|صابون|لوشن/i.test(txt))
-  ) {
-    return 'skincare';
-  }
-  if (item.k === 'vitamins_supplements') {
-    return 'vitamins';
-  }
+  if (BABY.test(text)) return 'baby_oral';
+  if (HAIR.test(text)) return 'haircare';
+  if (item.k === 'dermatology_personal_care') return 'skincare';
+  if (SKIN.test(text) && item.r === 'topical') return 'skincare';
+  if (item.k === 'vitamins_supplements') return 'vitamins';
   return 'medicines';
 }
+
+/** Tightened sub-section tests. Devices sub-sections are gone: the section holds 12 records. */
+const SECTION_SUB_TESTS: Record<string, Record<string, RegExp>> = {
+  skincare: {
+    facewash: /wash|cleanser|foam|micellar|soap|غسول|منظف|فوم|صابون/i,
+    sunscreen: /sun|spf|uv|صن|شمس/i,
+    moisturizer_serum: /serum|moistur|hyaluronic|سيروم|مرطب/i,
+  },
+  haircare: {
+    shampoo: /shampoo|dandruff|شامبو|قشرة/i,
+    hairloss: /minoxidil|hairloss|تساقط|انبات|امبول/i,
+    oils_serum: /\boil\b|serum|زيت|سيروم/i,
+  },
+  vitamins: {
+    omega: /omega|fish oil|\bdha\b|\bepa\b|اوميجا/i,
+    iron: /\biron\b|ferr|folic|anemia|حديد|انيميا|فوليك/i,
+    vitd_bones: /vitamin d|cholecalciferol|calcium|فيتامين د|كالسيوم/i,
+  },
+  baby_oral: {
+    milk: /milk|formula|لبن|حليب/i,
+    baby_care: /diaper|baby|حفاض|بيبي|رضع/i,
+    oral: /mouth|tooth|dental|gum|فم|اسنان|مضمض|لثة/i,
+  },
+};
 
 export function matchesDawayaSubcategory(
   item: DawayaCompactIndexItem,
@@ -3178,7 +3215,6 @@ export function matchesDawayaSubcategory(
   subId: string
 ): boolean {
   if (!subId || subId === 'all') return true;
-  const txt = `${item.n} ${item.a} ${item.g} ${item.d} ${item.f}`.toLowerCase();
 
   if (dept === 'medicines') {
     if (subId === 'antibiotics') return item.k === 'antibiotics' || item.k === 'anti_infectives';
@@ -3186,32 +3222,10 @@ export function matchesDawayaSubcategory(
     if (subId === 'gastro') return item.k === 'gastrointestinal';
     if (subId === 'pain_cold') return item.k === 'analgesics_antipyretics' || item.k === 'respiratory_cold_allergy';
   }
-  if (dept === 'skincare') {
-    if (subId === 'facewash') return /wash|cleanser|foam|micellar|soap|غسول|منظف|فوم|صابون/i.test(txt);
-    if (subId === 'sunscreen') return /sun|spf|uv|صن|شمس/i.test(txt);
-    if (subId === 'moisturizer_serum') return /serum|moistur|hyaluronic|panthenol|cream|lotion|gel|سيروم|مرطب|تفتيح|كريم/i.test(txt);
-  }
-  if (dept === 'haircare') {
-    if (subId === 'shampoo') return /shampoo|dandruff|شامبو|قشرة/i.test(txt);
-    if (subId === 'hairloss') return /ampoule|spray|lotion|minoxidil|fall|loss|تساقط|انبات|بخاخ|امبول/i.test(txt);
-    if (subId === 'oils_serum') return /oil|serum|mask|cream|زيت|سيروم|حمام كريم/i.test(txt);
-  }
-  if (dept === 'vitamins') {
-    if (subId === 'omega') return /omega|fish oil|dha|epa|ginkgo|memory|اوميجا|ذاكرة/i.test(txt);
-    if (subId === 'iron') return /iron|ferr|folic|anemia|حديد|انيميا|فوليك/i.test(txt);
-    if (subId === 'vitd_bones') return /vitamin d|cholecalciferol|calcium|zinc|vit c|immun|فيتامين د|كالسيوم|مناعة|زنك/i.test(txt);
-  }
-  if (dept === 'baby_oral') {
-    if (subId === 'milk') return /milk|formula|stage|لبن|حليب|مرحلة/i.test(txt);
-    if (subId === 'baby_care') return /diaper|baby|zinc|rash|حفاض|اطفال|التهاب/i.test(txt);
-    if (subId === 'oral') return /mouth|tooth|dental|oral|gum|فم|اسنان|مضمض|لثة/i.test(txt);
-  }
-  if (dept === 'devices') {
-    if (subId === 'bp_glucose') return /pressure|bp|glucose|strip|contour|accu|omron|beurer|ضغط|سكر|شرائط/i.test(txt);
-    if (subId === 'nebulizer_therm') return /nebulizer|thermometer|oximeter|بخار|نيبولايزر|ترمومتر|اكسجين/i.test(txt);
-    if (subId === 'firstaid') return /first aid|gauze|cotton|betadine|syringe|bandage|plaster|fever|اسعاف|شاش|قطن|بيتادين|سرنج|كمادات/i.test(txt);
-  }
-  return true;
+
+  const test = SECTION_SUB_TESTS[dept]?.[subId];
+  if (!test) return true;
+  return test.test(`${sectionText(item)} ${(item.f || '').toLowerCase()}`);
 }
 
 export interface ApproximateBatchPriceInfo {

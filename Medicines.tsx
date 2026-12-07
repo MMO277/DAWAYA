@@ -110,6 +110,14 @@ export default function Medicines() {
     [indexItems, deferredQ]
   );
 
+  // Barcode counts come from the loaded catalogue, not from a hardcoded label:
+  // the filter options said 10,525 / 16,037 and were stale by 2 and 8.
+  const barcodeCounts = useMemo(() => {
+    const catalog = indexItems.filter((i) => /^eg-\d+$/.test(i.i));
+    const withBarcode = catalog.filter((i) => !!i.b).length;
+    return { withBarcode, withoutBarcode: catalog.length - withBarcode };
+  }, [indexItems]);
+
   const highlightQueryMatch = (text: string, queryText: string): ReactNode => {
     const cleanQ = queryText.trim();
     if (cleanQ.length < 2 || !text) return text;
@@ -1267,8 +1275,8 @@ export default function Medicines() {
                 modalTitle={isAr ? '🏷️ حالة توثيق الباركود' : 'Barcode Verification Status'}
                 options={[
                   { value: 'all', icon: '📋', label: isAr ? 'الكل (26,572 دواء)' : 'All Records (26,572)' },
-                  { value: 'verified', icon: '✅', label: isAr ? 'باركود متوفر وموثق (10,525)' : 'With Barcode (10,525)' },
-                  { value: 'pending', icon: '⏳', label: isAr ? 'بدون باركود مسجل (16,037)' : 'Missing Barcode (16,037)' },
+                  { value: 'verified', icon: '✅', label: isAr ? `باركود متوفر وموثق (${barcodeCounts.withBarcode.toLocaleString()})` : `With Barcode (${barcodeCounts.withBarcode.toLocaleString()})` },
+                  { value: 'pending', icon: '⏳', label: isAr ? `بدون باركود مسجل (${barcodeCounts.withoutBarcode.toLocaleString()})` : `Missing Barcode (${barcodeCounts.withoutBarcode.toLocaleString()})` },
                 ]}
               />
             </div>

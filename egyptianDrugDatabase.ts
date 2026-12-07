@@ -26,9 +26,10 @@ export type DosageFormType =
   | 'eye_ear_drops'
   | 'topical_cream_ointment'
   | 'oral_drops'
-  | 'sachet';
+  | 'sachet'
+  | 'suppository';
 
-export type AdministrationRoute = 'oral' | 'parenteral_iv_im' | 'topical' | 'ophthalmic_otic';
+export type AdministrationRoute = 'oral' | 'parenteral_iv_im' | 'topical' | 'ophthalmic_otic' | 'rectal_vaginal';
 
 export interface ActiveIngredientRecord {
   id: string;
@@ -82,6 +83,7 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   topical_cream_ointment: { ar: 'كريم / مرهم موضعي للجلد', en: 'Topical Cream / Ointment', fr: 'Crème / Pommade topique', es: 'Crema / Pomada tópica' },
   oral_drops: { ar: 'نقط فموية للرضع', en: 'Oral Drops for Infants', fr: 'Gouttes buvables (nourrissons)', es: 'Gotas orales (lactantes)' },
   sachet: { ar: 'أكياس فوارة / حبيبات فموية', en: 'Oral Granules / Sachets', fr: 'Granulés buvables / Sachets', es: 'Gránulos orales / Sobres' },
+  suppository: { ar: 'لبوس / تحاميل', en: 'Suppositories', fr: 'Suppositoires', es: 'Supositorios' },
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
@@ -89,6 +91,7 @@ export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
   parenteral_iv_im: { ar: 'حقن وريدي أو عضلي (IV / IM)', en: 'Parenteral (IV / IM)', fr: 'Parentérale (IV / IM)', es: 'Parenteral (IV / IM)' },
   topical: { ar: 'دهان موضعي جلدي (Topical)', en: 'Topical Cutaneous', fr: 'Voie cutanée / topique', es: 'Vía tópica / cutánea' },
   ophthalmic_otic: { ar: 'موضعي للعين أو الأذن (Ophthalmic / Otic)', en: 'Ophthalmic / Otic', fr: 'Ophtalmique / Auriculaire', es: 'Oftálmica / Ótica' },
+  rectal_vaginal: { ar: 'لبوس شرجي / مهبلي', en: 'Rectal / Vaginal', fr: 'Rectal / Vaginal', es: 'Rectal / Vaginal' },
 };
 
 export const ACTIVE_INGREDIENTS: ActiveIngredientRecord[] = [
