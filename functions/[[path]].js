@@ -68,6 +68,18 @@ export async function onRequest(context) {
   const asset = await env.ASSETS.fetch(request);
   if (asset.status !== 404) return asset;
 
+  // A path that looks like a file (.xml, .txt, .json, .png ...) is not an app
+  // route. Answering it with the shell and a 200 is how a sitemap that is
+  // momentarily missing during a deploy gets read as HTML - Google then records
+  // "sitemap could not be read" instead of retrying. Say 404 and let it retry.
+  const lastSegment = path.slice(path.lastIndexOf('/') + 1);
+  if (lastSegment.includes('.')) {
+    return new Response('Not Found', {
+      status: 404,
+      headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
+    });
+  }
+
   const shell = await env.ASSETS.fetch(new URL('/index.html', url.origin));
   const privateRoute = isPrivateRoute(url.pathname);
   const canonicalOverride = CANONICAL_OVERRIDES[path];
