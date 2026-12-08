@@ -883,8 +883,8 @@ export default function SpecialtyClinicsHub() {
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder={tr(
               lang,
- 'ابحث عن عيادة أو حالة طبية (مثال: حمل، رضيع، عظام، نقرس، قولون، جرثومة، حروق، أسنان، أنيميا الفول، سكر، ضغط)...',
-              'Search any clinic or condition (e.g. pregnancy, newborn, gout, sciatica, H. pylori, burns, dental, G6PD, diabetes)...'
+ 'ابحث عن عيادة أو حالة طبية...',
+              'Search a clinic or condition...'
             )}
             style={{
  width: '100%',

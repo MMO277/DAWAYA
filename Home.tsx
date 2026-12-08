@@ -1220,23 +1220,24 @@ export default function Home() {
           display: flex;
           align-items: center;
           gap: 8px;
-          background: #ffffff;
-          border: 1px solid #e3e8ef;
-          border-radius: 12px;
+          background: rgba(255, 255, 255, 0.09);
+          border: 1px solid rgba(255, 255, 255, 0.24);
+          border-radius: 14px;
           padding: 6px 8px 6px 14px;
-          box-shadow: 0 6px 18px rgba(16, 30, 54, 0.18);
-          transition: box-shadow 0.2s ease, border-color 0.2s ease;
+          box-shadow: none;
+          transition: border-color 0.2s ease, background 0.2s ease;
         }
         [dir="rtl"] .hero-live-search-form {
           padding: 6px 14px 6px 8px;
         }
         .hero-live-search-form:focus-within {
-          border-color: #c7d0dc;
-          box-shadow: 0 6px 18px rgba(16, 30, 54, 0.22);
+          border-color: rgba(255, 255, 255, 0.48);
+          background: rgba(255, 255, 255, 0.13);
+          box-shadow: none;
         }
         .hero-search-icon {
           font-size: 1.15rem;
-          color: #138866;
+          color: #8fe0c8;
           flex-shrink: 0;
         }
         .hero-search-input {
@@ -1245,22 +1246,24 @@ export default function Home() {
           border: none !important;
           outline: none !important;
           background: transparent !important;
-          color: #101E36 !important;
-          font-size: 0.96rem;
-          font-weight: 700;
-          padding: 8px 4px;
+          color: #ffffff !important;
+          font-size: 0.88rem;
+          font-weight: 600;
+          padding: 9px 4px;
           box-shadow: none !important;
+          text-overflow: ellipsis;
         }
         .hero-search-input::placeholder {
-          color: #64748b;
+          color: rgba(255, 255, 255, 0.75);
           font-weight: 600;
+          font-size: 0.85rem;
         }
         .hero-action-icon-btn {
           width: 38px;
           height: 38px;
           border-radius: 50%;
-          border: 1.5px solid #9AE8E8;
-          background: #F3F7FC;
+          border: 1px solid rgba(255, 255, 255, 0.28);
+          background: rgba(255, 255, 255, 0.10);
           color: #101E36;
           display: inline-flex;
           align-items: center;
@@ -1272,7 +1275,7 @@ export default function Home() {
           font-size: 1.05rem;
         }
         .hero-action-icon-btn:hover {
-          background: #9AE8E8;
+          background: rgba(255, 255, 255, 0.18);
           transform: scale(1.05);
         }
         .hero-action-icon-btn.listening {
@@ -1582,7 +1585,7 @@ export default function Home() {
           <div ref={searchWrapRef} className="hero-live-search-wrap">
             <div style={{ position: "relative", zIndex: 85 }}>
             <form onSubmit={go} data-tour="hero-search" className="hero-live-search-form" role="search">
-              <span className="hero-search-icon" aria-hidden="true" style={{ display: "inline-flex", alignItems: "center" }}><HeroSearchVectorIcon size={20} color="#138866" /></span>
+              <span className="hero-search-icon" aria-hidden="true" style={{ display: "inline-flex", alignItems: "center" }}><HeroSearchVectorIcon size={20} color="#8fe0c8" /></span>
               <input
                 type="search"
                 className="hero-search-input"
@@ -1613,8 +1616,8 @@ export default function Home() {
                 }}
                 placeholder={tr(
                   lang,
-                  'ابحث باسم الدواء أو المادة الفعالة أو الباركود (مثال: كونكور، بنادول، أوجمنتين)...',
-                  'Search by drug name, active ingredient, or barcode (e.g. Concor, Panadol)...'
+                  'ابحث عن دواء أو مادة فعالة أو باركود...',
+                  'Search a drug, ingredient, or barcode...'
                 )}
                 aria-label={tr(lang, 'ابحث باسم الدواء أو الباركود', 'Search by drug name or barcode')}
               />
@@ -1645,7 +1648,7 @@ export default function Home() {
                 title={tr(lang, 'ابحث بصوتك', 'Voice search')}
                 aria-label={tr(lang, 'ابحث بصوتك', 'Voice search')}
               >
-                <HeroMicVectorIcon size={19} color="#0D1F38" />
+                <HeroMicVectorIcon size={19} color="#ffffff" />
               </button>
 
               {/* Direct Barcode Scanner Camera Link */}

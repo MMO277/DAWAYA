@@ -583,7 +583,7 @@ export default function PatientDashboard() {
               onChange={(e) => setQuickSearch(e.target.value)}
               placeholder={
                 isAr
-                  ? `ابحث فوراً في ${totalCount.toLocaleString()} دواء مصري بالاسم التجاري، المادة الفعالة، أو الباركود...`: `Instant search across ${totalCount.toLocaleString()} Egyptian medicines by brand, active ingredient, or barcode...`}
+                  ? 'ابحث عن دواء أو مادة فعالة...': 'Search a drug or ingredient...'}
               style={{
                 flex: 1,
                 minWidth: '240px',
@@ -1621,7 +1621,7 @@ export default function PatientDashboard() {
                 onChange={(e) => setAiQuickQuery(e.target.value)}
                 placeholder={
                   isAr
-                    ? 'اكتب سؤالك عن أي دواء أو روشتة أو تداخل دوائي...': 'Ask a question about your medications, prescriptions, or interactions...'}
+                    ? 'اكتب سؤالك عن دواء أو روشتة...': 'Ask about a drug or prescription...'}
               />
               <button type="submit" className="btn">
                  {isAr ? 'اسأل المساعد الآن' : 'Ask AI Assistant'}

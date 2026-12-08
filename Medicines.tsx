@@ -716,8 +716,8 @@ export default function Medicines() {
                 }}
                 placeholder={tr(
                   lang,
-                  'ابحث في 26,572+ دواء بالاسم، المادة الفعالة، الباركود، أو الحروف الباقية على شريط مقطوع...',
-                  'Search 26,572+ medicines by brand, active ingredient, barcode, or partial strip letters...'
+                  'ابحث بالاسم أو المادة الفعالة...',
+                  'Search by name or ingredient...'
                 )}
                 aria-label={t('search')}
                 aria-autocomplete="list"

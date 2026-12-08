@@ -626,7 +626,7 @@ export default function DailyScheduleGenerator() {
             type="search"
             value={dawayaSearchQ}
             onChange={(e) => setDawayaSearchQ(e.target.value)}
-            placeholder={tr(lang, 'اكتب اسم الدواء بالعربية أو الإنجليزية أو المادة الفعالة لإضافته للجدول...', 'Type medicine brand or active ingredient to add to schedule...')}
+            placeholder={tr(lang, 'اكتب اسم الدواء أو المادة الفعالة...', 'Type a medicine or ingredient...')}
           />
           {dawayaMatches.length > 0 && (
             <div className="row wrapRow" style={{ gap: '8px', marginTop: '8px' }}>

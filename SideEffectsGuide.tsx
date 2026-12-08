@@ -116,7 +116,7 @@ export default function SideEffectsGuide() {
           type="search"
           value={drugQuery}
           onChange={(e) => setDrugQuery(e.target.value)}
-          placeholder={isAr ? 'اكتب اسم الدواء أو المادة الفعالة (مثال: كونكور، بروفين، بنادول، جلوكوفاج، أوجمنتين)...' : 'Type medicine brand or active ingredient...'}
+          placeholder={isAr ? 'اكتب اسم الدواء أو المادة الفعالة...' : 'Type medicine brand or active ingredient...'}
         />
         {matchingMeds.length > 0 && (
           <div className="row wrapRow" style={{ gap: '8px' }}>

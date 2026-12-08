@@ -1244,8 +1244,8 @@ export default function Assistant() {
               onChange={(e) => setQ(e.target.value)}
               placeholder={
                 isAr
-                  ? 'اسألني في أي سؤال طبي أو عام أو اطلب أمر بالمصري (سجل حساسية، ظبط منبه، اقرأ تحليل أو روشتة)...'
-                  : 'Ask a question or give a command (e.g., Add penicillin allergy, Remind me at 8 AM)...'
+                  ? 'اسألني أي سؤال أو اطلب أمر...'
+                  : 'Ask a question or give a command...'
               }
               aria-label={t('asstPlaceholder')}
               disabled={loading}

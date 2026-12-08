@@ -118,7 +118,7 @@ export default function Interactions() {
             onChange={(e) => setMultiSearchQ(e.target.value)}
             placeholder={
               isAr
-                ? 'ابحث عن دواء لإضافته لقائمة الفحص (مثال: ون تو ثري، أوجمنتين، أبيليفاي)...'
+                ? 'ابحث عن دواء لإضافته للفحص...'
                 : 'Search a medicine to add to check list (e.g. 1 2 3, Augmentin, Abilify)...'
             }
             style={{ flex: 1, minWidth: '240px' }}

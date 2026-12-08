@@ -577,3 +577,37 @@ footer .muted, footer .small, footer p { color: rgba(255, 255, 255, 0.72) !impor
 input[type="checkbox"], input[type="radio"], progress {
   accent-color: #0a6b4e;
 }
+
+/* Floating assistant + emergency stack: compact, and clear of the bottom dock */
+.floating-fab-stack {
+  bottom: calc(84px + env(safe-area-inset-bottom)) !important;
+  left: 10px !important;
+  right: auto !important;
+  gap: 6px !important;
+  flex-direction: row !important;
+  align-items: center !important;
+}
+.floating-fab-stack .chat-fab {
+  width: 46px !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  justify-content: center !important;
+  gap: 0 !important;
+}
+.floating-fab-stack .chat-fab .fab-label {
+  display: none !important;
+}
+.floating-fab-stack .chat-fab .fab-badge {
+  display: none !important;
+}
+.floating-fab-stack .emergency-fab {
+  min-height: 34px !important;
+  padding: 6px 11px !important;
+  font-size: 0.76rem !important;
+}
+/* Keep page content clear of the fixed chrome */
+.app main {
+  padding-bottom: 168px;
+}

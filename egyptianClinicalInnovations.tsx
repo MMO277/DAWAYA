@@ -354,7 +354,7 @@ export function DriverDrugTestShieldCard({ isAr }: { isAr: boolean }) {
         type="search"
         value={customQuery}
         onChange={(e) => setCustomQuery(e.target.value)}
-        placeholder={isAr ? 'أو اكتب اسم الدواء هنا (مثل: كونجستال، توسكان، ميولجين، تلفاست)...' : 'Or type medicine name (e.g., Congestal, Tusskan, Myolgin)...'}
+        placeholder={isAr ? 'أو اكتب اسم الدواء هنا...' : 'Or type medicine name (e.g., Congestal, Tusskan, Myolgin)...'}
         style={{ maxWidth: '460px' }}
       />
 
@@ -611,14 +611,14 @@ export function SmartPharmacyBillOptimizerCard({ isAr }: { isAr: boolean }) {
           type="number"
           value={customPrice}
           onChange={(e) => setCustomPrice(e.target.value)}
-          placeholder={isAr ? 'سعر العلبه (ج.م)' : 'Price (EGP)'}
+          placeholder={isAr ? 'ج.م' : 'Price (EGP)'}
           style={{ width: '130px' }}
         />
         <input
           type="number"
           value={customAltPrice}
           onChange={(e) => setCustomAltPrice(e.target.value)}
-          placeholder={isAr ? 'سعر المثيل (اختياري)' : 'Alt price'}
+          placeholder={isAr ? 'اختياري' : 'Alt price'}
           style={{ width: '140px' }}
         />
         <SmartNativeSelect
