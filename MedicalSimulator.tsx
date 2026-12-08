@@ -575,11 +575,12 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
       }
     } catch (err) {
       if (mounted) {
+        console.error('[DAWAYA 3D] WebGL init failed:', err);
         setSceneStatus('error');
         setWebglErrorMsg(
-          err instanceof Error
-            ? err.message
-            : 'WebGL renderer could not be initialized on this device.'
+          isAr
+            ? 'جهازك مش قادر يشغّل الرسوميات ثلاثية الأبعاد. جرّب وضع الرسوميات المنخفضة من الزرار تحت.'
+            : 'This device could not start the 3D renderer. Try low-graphics mode below.'
         );
       }
       return;
