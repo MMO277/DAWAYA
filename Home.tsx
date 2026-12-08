@@ -165,7 +165,7 @@ export default function Home() {
       // Symptoms: Headache (Triage vs Treatment + Clinic)
       {
         to: '/assistant?q=' + encodeURIComponent('عندي صداع عايز اشخص السبب والعيادة'),
-        icon: '🩺',
+        icon: '',
         badgeAr: 'تشخيص أولي',
         badgeEn: 'Triage',
         titleAr: 'أنا عندي صداع — تشخيص السبب وتحديد العيادة',
@@ -177,7 +177,7 @@ export default function Home() {
       },
       {
         to: '/assistant?q=' + encodeURIComponent('عندي صداع وعايز علاج آمن'),
-        icon: '💊',
+        icon: '',
         badgeAr: 'طلب علاج',
         badgeEn: 'Treatment',
         titleAr: 'أنا عندي صداع وعايز علاج آمن',
@@ -189,7 +189,7 @@ export default function Home() {
       },
       {
         to: '/neuro-clinic',
-        icon: '🧠',
+        icon: '',
         badgeAr: 'عيادة تخصصية',
         badgeEn: 'Clinic',
         titleAr: 'عيادة المخ والأعصاب والصداع والأرق',
@@ -202,7 +202,7 @@ export default function Home() {
       // Symptoms: Flank / Kidney Pain
       {
         to: '/assistant?q=' + encodeURIComponent('جنبي بيوجعني عايز اعرف السبب والعيادة'),
-        icon: '🩺',
+        icon: '',
         badgeAr: 'تشخيص وعيادة',
         badgeEn: 'Triage',
         titleAr: 'جنبي بيوجعني (شمال أو يمين) — تشخيص السبب',
@@ -214,7 +214,7 @@ export default function Home() {
       },
       {
         to: '/urology-clinic',
-        icon: '🧪',
+        icon: '',
         badgeAr: 'عيادة تخصصية',
         badgeEn: 'Clinic',
         titleAr: 'عيادة الكلى والمسالك البولية والحصوات',
@@ -227,7 +227,7 @@ export default function Home() {
       // Symptoms: Stomach / Colon / Acidity
       {
         to: '/assistant?q=' + encodeURIComponent('بطني بتوجعني عايز اشخص السبب والعيادة'),
-        icon: '🩺',
+        icon: '',
         badgeAr: 'تشخيص أولي',
         badgeEn: 'Triage',
         titleAr: 'بطني ومعدتي بتوجعني — تشخيص السبب',
@@ -239,7 +239,7 @@ export default function Home() {
       },
       {
         to: '/gastro-clinic',
-        icon: '🦠',
+        icon: '',
         badgeAr: 'عيادة تخصصية',
         badgeEn: 'Clinic',
         titleAr: 'عيادة الجهاز الهضمي والقولون والجرثومة',
@@ -252,7 +252,7 @@ export default function Home() {
       // Symptoms: Chest / Heart / Breathing
       {
         to: '/chest-clinic',
-        icon: '🫁',
+        icon: '',
         badgeAr: 'عيادة تخصصية',
         badgeEn: 'Clinic',
         titleAr: 'عيادة الصدر والكحة والربو وجلسات البخار',
@@ -264,7 +264,7 @@ export default function Home() {
       },
       {
         to: '/chronic-clinic',
-        icon: '🫀',
+        icon: '',
         badgeAr: 'عيادة تخصصية',
         badgeEn: 'Clinic',
         titleAr: 'عيادة الباطنة والقلب والضغط والسكر والغدة',
@@ -277,7 +277,7 @@ export default function Home() {
       // Symptoms: Bones / Back / Joints / Gout
       {
         to: '/ortho-clinic',
-        icon: '🦴',
+        icon: '',
         badgeAr: 'عيادة تخصصية',
         badgeEn: 'Clinic',
         titleAr: 'عيادة العظام والعمود الفقري والركبة والنقرس',
@@ -290,7 +290,7 @@ export default function Home() {
       // Symptoms: Dental, Eye, ENT, Derma, Women, Baby
       {
         to: '/dental-clinic',
-        icon: '🦷',
+        icon: '',
         badgeAr: 'عيادة تخصصية',
         badgeEn: 'Clinic',
         titleAr: 'عيادة طوارئ الأسنان واللثة وعصب الضرس',
@@ -302,7 +302,7 @@ export default function Home() {
       },
       {
         to: '/eye-clinic',
-        icon: '👁️',
+        icon: '',
         badgeAr: 'عيادة تخصصية',
         badgeEn: 'Clinic',
         titleAr: 'عيادة العيون والرمد وجفاف العين',
@@ -314,7 +314,7 @@ export default function Home() {
       },
       {
         to: '/ent-clinic',
-        icon: '👂',
+        icon: '',
         badgeAr: 'عيادة تخصصية',
         badgeEn: 'Clinic',
         titleAr: 'عيادة الأنف والأذن والحنجرة والدوخة',
@@ -326,7 +326,7 @@ export default function Home() {
       },
       {
         to: '/derma-clinic',
-        icon: '🩹',
+        icon: '',
         badgeAr: 'عيادة تخصصية',
         badgeEn: 'Clinic',
         titleAr: 'عيادة الجلدية والحروق والجروح والحساسية',
@@ -338,7 +338,7 @@ export default function Home() {
       },
       {
         to: '/women-clinic',
-        icon: '🌸',
+        icon: '',
         badgeAr: 'عيادة تخصصية',
         badgeEn: 'Clinic',
         titleAr: 'عيادة صحة المرأة والحمل والرضاعة ومنع الحمل',
@@ -350,7 +350,7 @@ export default function Home() {
       },
       {
         to: '/baby-first-year',
-        icon: '👶',
+        icon: '',
         badgeAr: 'عيادة الأطفال',
         badgeEn: 'Pediatrics',
         titleAr: 'عيادة الأطفال وأول سنة + حاسبة الجرعات بالوزن',
@@ -375,7 +375,7 @@ export default function Home() {
       },
       {
         to: '/partners',
-        icon: '🏥',
+        icon: '',
         badgeAr: 'صيدليات قريتك',
         badgeEn: 'Pharmacies',
         titleAr: 'دليل الصيدليات القريبة والتوصيل لمحافظتك وقريتك',
@@ -387,7 +387,7 @@ export default function Home() {
       },
       {
         to: '/cost-saver',
-        icon: '💰',
+        icon: '',
         badgeAr: 'توفير الفاتورة',
         badgeEn: 'Cost Saver',
         titleAr: 'مُخفّض فاتورة الصيدلية والبديل المصري الأرخص',
@@ -399,7 +399,7 @@ export default function Home() {
       },
       {
         to: '/prescription-radar',
-        icon: '📸',
+        icon: '',
         badgeAr: 'كاميرا وروشتة',
         badgeEn: 'Rx Scanner',
         titleAr: 'قارئ الروشتات والشرائط المقطوعة + تسعير الروشتة',
@@ -411,7 +411,7 @@ export default function Home() {
       },
       {
         to: '/lab-photo-scanner',
-        icon: '🔬',
+        icon: '',
         badgeAr: 'قراءة التحاليل',
         badgeEn: 'Lab Scanner',
         titleAr: 'الماسح الذكي لورق التحاليل الطبية والمزارع',
@@ -423,7 +423,7 @@ export default function Home() {
       },
       {
         to: '/passport',
-        icon: '🪪',
+        icon: '',
         badgeAr: 'كارت الطوارئ',
         badgeEn: 'Medical ID',
         titleAr: 'الكارت الطبي الذكي (QR) والملف الصحي',
@@ -435,7 +435,7 @@ export default function Home() {
       },
       {
         to: '/food-drug-checker',
-        icon: '☕',
+        icon: '',
         badgeAr: 'تداخلات الأكل',
         badgeEn: 'Food & Meds',
         titleAr: 'فاحص الشاي والقهوة واللبن والأكل مع الأدوية',
@@ -447,7 +447,7 @@ export default function Home() {
       },
       {
         to: '/airport-banned-meds',
-        icon: '✈️',
+        icon: '',
         badgeAr: 'السفر والمطار',
         badgeEn: 'Travel',
         titleAr: 'كاشف الأدوية الممنوعة في المطارات والجمارك',
@@ -459,7 +459,7 @@ export default function Home() {
       },
       {
         to: '/#body-map-section',
-        icon: '🧍‍♂️',
+        icon: '',
         badgeAr: 'خريطة الجسم',
         badgeEn: 'Body Map',
         titleAr: 'خريطة جسم الإنسان التفاعلية لتحديد مكان الوجع',
@@ -471,7 +471,7 @@ export default function Home() {
       },
       {
         to: '/symptom-triage',
-        icon: '🩺',
+        icon: '',
         badgeAr: 'مشخص الأعراض',
         badgeEn: 'Symptom Triage',
         titleAr: 'مشخص الأعراض الذكي (اكشف عند أنهي دكتور؟)',
@@ -533,8 +533,8 @@ export default function Home() {
           (key === 'fluoroquinolone' && /floxacin|cipro|tavanic|سيبرو|تافانيك/.test(low))
         ) {
           return {
-            textAr: '🚨 تحذير حساسية مسجلة بملفك!',
-            textEn: '🚨 Allergy Alert!',
+            textAr: ' تحذير حساسية مسجلة بملفك!',
+            textEn: ' Allergy Alert!',
             color: '#991b1b',
             bg: '#fee2e2',
           };
@@ -546,8 +546,8 @@ export default function Home() {
         /chlorpheniramine|cetirizine|levocetirizine|diphenhydramine|dimethindene|muscle relaxant|tizanidine|chlorzoxazone|كلورفينيرامين|سيتريزين|حساسية|باسط/.test(low)
       ) {
         return {
-          textAr: '🚗 يسبب نعاس (حذر للسائقين)',
-          textEn: '🚗 Drowsiness Warning',
+          textAr: ' يسبب نعاس (حذر للسائقين)',
+          textEn: ' Drowsiness Warning',
           color: '#92400e',
           bg: '#fef3c7',
         };
@@ -558,16 +558,16 @@ export default function Home() {
         /diclofenac|ketoprofen|ibuprofen|piroxicam|meloxicam|cataflam|voltaren|brufen|كتافلام|فولتارين|بروفين/.test(low)
       ) {
         return {
-          textAr: '⚠️ حذر لمرضى الضغط والكلى',
-          textEn: '⚠️ BP / Renal Caution',
+          textAr: ' حذر لمرضى الضغط والكلى',
+          textEn: ' BP / Renal Caution',
           color: '#b45309',
           bg: '#ffedd5',
         };
       }
       if (userProfile. hepaticStatus === 'impaired' && /paracetamol|acetaminophen|panadol|بنادول|باراسيتامول/.test(low)) {
         return {
-          textAr: '⚠️ التزم بجرعة الكبد الآمنة',
-          textEn: '⚠️ Hepatic Dose Limit',
+          textAr: ' التزم بجرعة الكبد الآمنة',
+          textEn: ' Hepatic Dose Limit',
           color: '#b45309',
           bg: '#ffedd5',
         };
@@ -631,7 +631,7 @@ export default function Home() {
   const clinicalTools = [
     {
       to: '/missed-dose-rescue',
-      icon: '🚨',
+      icon: '',
       badge: tr(lang, 'إنقاذ الجرعة', 'Missed Dose'),
       title: tr(lang, 'دليل وموجه إنقاذ الجرعة المنسية السريري (Missed Dose)', 'Clinical Missed Dose Emergency Protocol'),
       desc: tr(
@@ -643,7 +643,7 @@ export default function Home() {
     },
     {
       to: '/doctor-visit-prep',
-      icon: '📋',
+      icon: '',
       badge: tr(lang, 'كشف العيادة', 'Doctor Visit'),
       title: tr(lang, 'مُحضّر كشف العيادة وزيارة الطبيب الذكي (Doctor Visit)', 'Smart Doctor Visit & Clinical Brief Prep'),
       desc: tr(
@@ -655,7 +655,7 @@ export default function Home() {
     },
     {
       to: '/vaccine-tracker',
-      icon: '💉',
+      icon: '',
       badge: tr(lang, 'التطعيمات', 'Vaccines'),
       title: tr(lang, 'رادار وحاسبة مواعيد تطعيمات الأطفال والكبار (Vaccines)', 'Ministry of Health Mandatory Vaccine Tracker'),
       desc: tr(
@@ -667,7 +667,7 @@ export default function Home() {
     },
     {
       to: '/assistant',
-      icon: '📞',
+      icon: '',
       badge: tr(lang, 'مكالمة فورية', 'Voice Call'),
       title: tr(lang, 'مكالمة الطبيب الصيدلاني الصوتية المباشرة (Voice Call)', 'Live Voice Consultation with Dr. DAWAYA'),
       desc: tr(
@@ -679,7 +679,7 @@ export default function Home() {
     },
     {
       to: '/medical-report',
-      icon: '📄',
+      icon: '',
       badge: tr(lang, 'تقرير طبي', 'Medical PDF'),
       title: tr(lang, 'التقرير الطبي الشامل المعتمد للمريض (Medical Report)', 'Official Comprehensive Patient Medical Report'),
       desc: tr(
@@ -691,7 +691,7 @@ export default function Home() {
     },
     {
       to: '/meal-planner',
-      icon: '🥗',
+      icon: '',
       badge: tr(lang, 'جدول الوجبات', 'Meal Plans'),
       title: tr(lang, 'مُولّد وجبات الأمراض المزمنة الذكي بأكلات مصرية', 'Egyptian Chronic Disease Smart Meal Planner'),
       desc: tr(
@@ -703,7 +703,7 @@ export default function Home() {
     },
     {
       to: '/food-drug-checker',
-      icon: '☕',
+      icon: '',
       badge: tr(lang, 'أكلك ودوائك', 'Food & Meds'),
       title: tr(lang, 'فاحص «الأكل والشرب مع دوائك» والفاصل الزمني بالساعة', 'Egyptian Food, Drink & Timing Interaction Checker'),
       desc: tr(
@@ -715,7 +715,7 @@ export default function Home() {
     },
     {
       to: '/lab-photo-scanner',
-      icon: '📸',
+      icon: '',
       badge: tr(lang, 'فحص التحاليل', 'Lab Scanner'),
       title: tr(lang, 'الماسح الذكي لورق التحاليل والروشتات بالمؤشرات الملونة', 'Smart AI Lab Report & Prescription Photo Scanner'),
       desc: tr(
@@ -727,7 +727,7 @@ export default function Home() {
     },
     {
       to: '/organ-simulator',
-      icon: '🫀',
+      icon: '',
       badge: tr(lang, 'محاكي الأعضاء', 'Organ Sim'),
       title: tr(lang, 'محاكي الأثر البصري للدواء والتفاعلات داخل أعضاء الجسم', 'Interactive Visual Organ & Drug Reaction Simulator'),
       desc: tr(
@@ -739,7 +739,7 @@ export default function Home() {
     },
     {
       to: '/symptom-triage',
-      icon: '🩺',
+      icon: '',
       badge: tr(lang, 'تحديد التخصص', 'Specialty'),
       title: tr(lang, 'مشخص الأعراض الذكي وتوجيه المريض للتخصص الصحيح', 'Smart Symptom Triage & Doctor Specialty Finder', 'Triage Intelligent des Symptômes', 'Triaje Inteligente de Síntomas'),
       desc: tr(
@@ -751,7 +751,7 @@ export default function Home() {
     },
     {
       to: '/clinics',
-      icon: '🏥',
+      icon: '',
       badge: tr(lang, 'مجمع العيادات', 'Clinics'),
       title: tr(lang, 'مجمع العيادات التخصصية المتكاملة (العيادات)', 'DAWAYA Specialty Medical Clinics Hub', 'Pôle de Cliniques Médicales Spécialisées', 'Centro de Clínicas Médicas Especializadas'),
       desc: tr(
@@ -763,7 +763,7 @@ export default function Home() {
     },
     {
       to: '/baby-first-year',
-      icon: '👶',
+      icon: '',
       badge: tr(lang, 'عيادة الرضيع وأول سنة', 'Newborn & 1st Year Hub', 'Clinique Bébé 1 An', 'Clínica del Bebé 1er Año'),
       title: tr(lang, 'موسوعة وعيادة «أول سنة مع طفلك»', 'First-Year Baby & Newborn Complete Clinic', 'Guide Complet Première Année Bébé', 'Guía Completa del Primer Año del Bebé'),
       desc: tr(
@@ -775,7 +775,7 @@ export default function Home() {
     },
     {
       to: '/pregnancy-guide',
-      icon: '🤰',
+      icon: '',
       badge: tr(lang, 'استشاري 40 سنة خبرة', 'Senior Ob-Gyn 40y', 'Gynécologie 40 Ans', 'Ginecología 40 Años'),
       title: tr(lang, 'دليل وموسوعة سلامة الحامل والرضاعة', 'Pregnancy & Nursing Safety Hub', 'Guide Sécurité Grossesse & Allaitement', 'Guía de Seguridad en Embarazo y Lactancia'),
       desc: tr(
@@ -787,7 +787,7 @@ export default function Home() {
     },
     {
       to: '/home-cabinet',
-      icon: '🗄️',
+      icon: '',
       badge: tr(lang, 'فرز الدرج والأشرطة', 'Drawer Audit', 'Pharmacie Maison', 'Botiquín'),
       title: tr(lang, 'كاشف وفرز صيدلية البيت', 'Home Medicine Cabinet Auditor', 'Audit Pharmacie Maison', 'Auditor de Botiquín'),
       desc: tr(
@@ -799,7 +799,7 @@ export default function Home() {
     },
     {
       to: '/ramadan-clock',
-      icon: '🕌',
+      icon: '',
       badge: tr(lang, 'إفطار وسحور', 'Iftar & Suhur', 'Ramadan', 'Ramadán'),
       title: tr(lang, 'رادار أمان صيام رمضان والنوافل', 'Ramadan & Fasting Medication Clock', 'Horloge Médicale Ramadan', 'Reloj de Ayuno Ramadán'),
       desc: tr(
@@ -811,7 +811,7 @@ export default function Home() {
     },
     {
       to: '/travel-kit',
-      icon: '🧳',
+      icon: '',
       badge: tr(lang, 'طوارئ المصيف والعمرة', 'Travel Meds', 'Kit Voyage', 'Kit de Viaje'),
       title: tr(lang, 'حقيبة أدوية السفر والمصيف والعمرة', 'Travel & Vacation Med Kit', 'Trousse Médicale Voyage', 'Botiquín de Viaje'),
       desc: tr(
@@ -823,7 +823,7 @@ export default function Home() {
     },
     {
       to: '/passport',
-      icon: '🪪',
+      icon: '',
       badge: tr(lang, 'كارت الطوارئ و QR', 'Medical ID & QR', 'Carte Médicale', 'Tarjeta Médica'),
       title: tr(lang, 'الكارت الطبي الذكي (ID Card)', 'Smart Medical ID & Passport', 'Carte Médicale Intelligente', 'Tarjeta Médica Inteligente'),
       desc: tr(
@@ -835,7 +835,7 @@ export default function Home() {
     },
     {
       to: '/patient-dashboard',
-      icon: '📊',
+      icon: '',
       badge: tr(lang, 'لوحة موحدة', 'Patient Hub', 'Tableau Patient', 'Panel'),
       title: tr(lang, 'لوحة المريض الموحدة', 'Unified Patient Dashboard', 'Tableau de Bord Patient', 'Panel del Paciente'),
       desc: tr(
@@ -847,7 +847,7 @@ export default function Home() {
     },
     {
       to: '/complete-checkup',
-      icon: '⚡',
+      icon: '',
       badge: tr(lang, 'شامل 4×1', 'All-in-One', 'Bilan 4-en-1', '4 en 1'),
       title: tr(lang, 'فحص الدواء والروشتة الشامل', 'Complete Drug Checkup', 'Bilan Ordonnance', 'Chequeo de Receta'),
       desc: tr(
@@ -859,8 +859,8 @@ export default function Home() {
     },
     {
       to: '/cost-saver',
-      icon: '🏷️',
-      badge: tr(lang, 'وفّر 60% في روشتتك 🛒', 'Save 60% on Rx 🛒', 'Économies 60%', 'Ahorro 60%'),
+      icon: '',
+      badge: tr(lang, 'وفّر 60% في روشتتك ', 'Save 60% on Rx ', 'Économies 60%', 'Ahorro 60%'),
       title: tr(lang, 'حاسبة وفر الروشتة والبديل الأرخص', 'Rx Basket & Generic Cost Saver', 'Économiseur d’Ordonnance', 'Ahorro de Receta'),
       desc: tr(
         lang,
@@ -871,7 +871,7 @@ export default function Home() {
     },
     {
       to: '/pediatric-helper',
-      icon: '👶',
+      icon: '',
       badge: tr(lang, 'بالوزن والسنتي', 'By Weight (mL)', 'Pédiatrie', 'Pediatría'),
       title: tr(lang, 'حاسبة جرعات الأطفال', 'Pediatric Dose Helper', 'Calculateur Pédiatrique', 'Dosis Pediátrica'),
       desc: tr(
@@ -883,7 +883,7 @@ export default function Home() {
     },
     {
       to: '/green-prescription',
-      icon: '🌿',
+      icon: '',
       badge: tr(lang, 'رعاية منزلية', 'Home Care', 'Ordonnance Verte', 'Receta Verde'),
       title: tr(lang, 'الروشتة الخضراء وتمارين التنفس', 'Green Prescription & Care', 'Ordonnance Verte', 'Receta Verde'),
       desc: tr(
@@ -895,7 +895,7 @@ export default function Home() {
     },
     {
       to: '/prescription-radar',
-      icon: '📡',
+      icon: '',
       badge: tr(lang, 'رادار 24س', '24h Radar', 'Radar 24h', 'Radar 24h'),
       title: tr(lang, 'رادار الروشتة الكاملة', 'Full Prescription Radar', 'Radar d’Ordonnance', 'Radar de Receta'),
       desc: tr(
@@ -907,7 +907,7 @@ export default function Home() {
     },
     {
       to: '/allergy-checker',
-      icon: '🛡️',
+      icon: '',
       badge: tr(lang, 'فحص الأمان الـ 7', 'Safety Engine', 'Allergies', 'Alergias'),
       title: tr(lang, 'فاحص الحساسية وتكرار المادة', 'Allergy & Duplicate Checker', 'Vérificateur d’Allergies', 'Chequeo de Alergias'),
       desc: tr(
@@ -919,7 +919,7 @@ export default function Home() {
     },
     {
       to: '/daily-schedule',
-      icon: '📅',
+      icon: '',
       badge: tr(lang, 'صورة وواتساب', 'PNG & WhatsApp', 'Planning PNG', 'Horario PNG'),
       title: tr(lang, 'مولّد جدول الجرعات', 'Dose Schedule Card', 'Planning Quotidien', 'Horario Diario'),
       desc: tr(
@@ -943,7 +943,7 @@ export default function Home() {
     },
     {
       to: '/interactions',
-      icon: '⚖️',
+      icon: '',
       badge: tr(lang, 'فحص التداخلات', 'Interactions', 'Interactions', 'Interacciones'),
       title: tr(lang, 'فاحص التداخلات الدوائية والغذائية', 'Drug & Food Interactions', 'Interactions', 'Interacciones'),
       desc: tr(
@@ -955,7 +955,7 @@ export default function Home() {
     },
     {
       to: '/compare',
-      icon: '🔬',
+      icon: '',
       badge: tr(lang, 'مقارنة 26,572 دواء', 'Compare 2 Drugs', 'Comparer', 'Comparar'),
       title: tr(lang, 'مقارنة دواءين جنباً لجنب', 'Compare Two Medicines', 'Comparer Deux Médicaments', 'Comparar Medicamentos'),
       desc: tr(
@@ -967,7 +967,7 @@ export default function Home() {
     },
     {
       to: '/safe-disposal',
-      icon: '♻️',
+      icon: '',
       badge: tr(lang, 'الحفظ والتخزين', 'Storage & Eco', 'Conservation', 'Conservación'),
       title: tr(lang, 'الحفظ الصحيح والتخلص الآمن', 'Safe Storage & Disposal', 'Conservation & Élimination', 'Almacenamiento Seguro'),
       desc: tr(
@@ -979,7 +979,7 @@ export default function Home() {
     },
     {
       to: '/cold-shot-warning',
-      icon: '💉',
+      icon: '',
       badge: tr(lang, 'تحذير قاتل 3×1', '3-in-1 Danger', 'Danger 3-en-1', 'Peligro 3 en 1'),
       title: tr(lang, 'تحذير «حقنة البرد / الخلطة 3×1»', 'Cold Shot 3-in-1 Cocktail Warning', 'Alerte Injection 3-en-1', 'Alerta Inyección 3 en 1'),
       desc: tr(
@@ -991,7 +991,7 @@ export default function Home() {
     },
     {
       to: '/airport-banned-meds',
-      icon: '✈️',
+      icon: '',
       badge: tr(lang, 'تجنب الاحتجاز والغرامة', 'Airport & Customs Check', 'Douane & Aéroports', 'Aduana y Aeropuertos'),
       title: tr(lang, 'كاشف الأدوية الممنوعة في المطارات', 'Airport & Customs Banned Meds Scanner', 'Scanner Médicaments Interdits Voyage', 'Escáner de Fármacos Prohibidos en Viajes'),
       desc: tr(
@@ -1003,7 +1003,7 @@ export default function Home() {
     },
     {
       to: '/baby-milk',
-      icon: '🍼',
+      icon: '',
       badge: tr(lang, 'دليل وبدائل الرضع', 'Baby Milk Formulas', 'Laits Infantiles', 'Fórmulas Infantiles'),
       title: tr(lang, 'دليل وبدائل حليب الأطفال والألبان العلاجية', 'Baby Milk Formula & Therapeutic Navigator', 'Navigateur Laits Bébé Thérapeutiques', 'Guía de Fórmulas Infantiles'),
       desc: tr(
@@ -1015,7 +1015,7 @@ export default function Home() {
     },
     {
       to: '/senior-pills',
-      icon: '👵',
+      icon: '',
       badge: tr(lang, 'فاحص باللون والصوت', 'Senior Pill ID & Voice', 'Identification Pilules Senior', 'Identificador Visual y Voz'),
       title: tr(lang, 'مساعد كبار السن بالصوت وفاحص شكل الحبة', 'Senior Pill Visual Identifier & Voice Assistant', 'Assistant Visuel & Vocal Seniors', 'Asistente Visual y de Voz para Adultos Mayores'),
       desc: tr(
@@ -1027,7 +1027,7 @@ export default function Home() {
     },
     {
       to: '/steroid-taper',
-      icon: '📉',
+      icon: '',
       badge: tr(lang, 'سحب آمن ومنع صدمة', 'Steroid Tapering Plan', 'Sevrage Corticoïdes', 'Desescalada de Corticoides'),
       title: tr(lang, 'حاسبة إيقاف الكورتيزون التدريجي', 'Safe Steroid Tapering Schedule Calculator', 'Calculateur de Sevrage Dégressif Corticoïdes', 'Calculadora de Reducción Progresiva de Cortisona'),
       desc: tr(
@@ -1039,7 +1039,7 @@ export default function Home() {
     },
     {
       to: '/hypo-rescue',
-      icon: '🚨',
+      icon: '',
       badge: tr(lang, 'طوارئ السكر وقاعدة 15', 'Hypoglycemia Rescue', 'Urgence Hypoglycémie', 'Rescate de Hipoglucemia'),
       title: tr(lang, 'خطة إنقاذ هبوط السكر الحاد وقاعدة 15 الذهبية', 'Hypoglycemia Emergency Rescue & Rule of 15', 'Protocole Sauvetage Hypoglycémie Règle 15', 'Plan de Rescate de Hipoglucemia Regla de 15'),
       desc: tr(
@@ -1051,7 +1051,7 @@ export default function Home() {
     },
     {
       to: '/inhaler-counter',
-      icon: '🫁',
+      icon: '',
       badge: tr(lang, 'رصيد الجرعات والأزمة', 'Inhaler Dose Tracker', 'Compteur Doses Inhalateur', 'Contador de Dosis de Inhalador'),
       title: tr(lang, 'عداد رصيد بخاخات الصدر والربو', 'Asthma & COPD Inhaler Dose Counter', 'Compteur de Doses pour Inhalateurs Asthme', 'Contador de Dosis de Inhaladores Asma y EPOC'),
       desc: tr(
@@ -1063,7 +1063,7 @@ export default function Home() {
     },
     {
       to: '/games',
-      icon: '🎮',
+      icon: '',
       badge: tr(lang, 'محاكاة 3D', '3D Simulators', 'Simulateurs 3D', 'Simuladores 3D'),
       title: tr(lang, 'مركز الألعاب ومحاكي المستشفى 3D', '3D Medical Game & Hospital Center', 'Centre de Jeux Médicaux 3D', 'Centro de Juegos Médicos 3D'),
       desc: tr(
@@ -1157,10 +1157,10 @@ export default function Home() {
   ];
 
   const personaTabs: { id: PersonaType; icon: string; ar: string; en: string }[] = [
-    { id: 'all', icon: '✨', ar: 'الكل', en: 'All Tools' },
-    { id: 'patient', icon: '🛡️', ar: 'للمريض', en: 'For Patients' },
-    { id: 'mother', icon: '👶', ar: 'للأم والطفل', en: 'Mother & Child' },
-    { id: 'doctor', icon: '🩺', ar: 'للطبيب والصيدلي', en: 'Doctor & Pharmacist' },
+    { id: 'all', icon: '', ar: 'الكل', en: 'All Tools' },
+    { id: 'patient', icon: '', ar: 'للمريض', en: 'For Patients' },
+    { id: 'mother', icon: '', ar: 'للأم والطفل', en: 'Mother & Child' },
+    { id: 'doctor', icon: '', ar: 'للطبيب والصيدلي', en: 'Doctor & Pharmacist' },
   ];
 
   return (
@@ -1560,7 +1560,7 @@ export default function Home() {
               </div>
             )}
             <div className="modern-hero-kicker">
-            <span>💊</span>
+            <span></span>
             <span>
               {tr(
                 lang,
@@ -1682,7 +1682,7 @@ export default function Home() {
                         gap: '6px',
                       }}
                     >
-                      <span>⚡</span>
+                      <span></span>
                       <span>{isAr ? 'توجيه فوري للأعراض والعيادات وأدوات الموقع:' : 'Instant Symptom, Clinic & Tool Matches:'}</span>
                     </div>
                     {universalSiteMatches.map((sm) => (
@@ -1726,7 +1726,7 @@ export default function Home() {
                   <>
                     {universalSiteMatches.length > 0 && (
                       <div style={{ fontSize: '0.74rem', fontWeight: 900, color: '#0369a1', padding: '4px 6px 4px', borderTop: '1px solid #e2e8f0' }}>
-                        💊 {isAr ? 'أدوية مطابقة من الموسوعة (26,572+ دواء):' : 'Matching Medicines:'}
+                         {isAr ? 'أدوية مطابقة من الموسوعة (26,572+ دواء):' : 'Matching Medicines:'}
                       </div>
                     )}
                     {quickMatches.map((pkg, idx) => (
@@ -1807,7 +1807,7 @@ export default function Home() {
                         style={{ fontWeight: 800, color: '#008B99', textDecoration: 'none' }}
                         onClick={() => setFocused(false)}
                       >
-                        {tr(lang, 'عرض كل النتائج في موسوعة دوايا ←', 'See all matching drugs →')}
+                        {tr(lang, 'عرض كل النتائج في موسوعة دوايا ', 'See all matching drugs ')}
                       </Link>
                       <button
                         type="button"
@@ -1874,7 +1874,7 @@ export default function Home() {
                     fontWeight: 900,
                   }}
                 >
-                  <span>📍</span>
+                  <span></span>
                   <span>
                     {(() => {
                       const g = EGYPTIAN_GOVERNORATES.find((x) => x.id === userProfile.governorateId);
@@ -1939,7 +1939,7 @@ export default function Home() {
                 className="hero-quick-tag"
                 style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
               >
-                <span>👋</span>
+                <span></span>
                 <span>{tr(lang, 'دليل البداية السريع', 'Quick Guide')}</span>
               </button>
               <button
@@ -1956,7 +1956,7 @@ export default function Home() {
                   cursor: 'pointer',
                 }}
               >
-                <span>🧭</span>
+                <span></span>
                 <span>{tr(lang, 'دليلك حسب موقفك (مسافر • صيدلية • طوارئ)', 'Situation Compass (Travel • Pharmacy • Urgent)')}</span>
               </button>
             </div>
@@ -1998,19 +1998,19 @@ export default function Home() {
               {tr(lang, 'ابحث سريعاً حسب العرض أو التخصص الطبي:', 'Quick Browse by Symptom or Specialty:')}
             </b>
             <Link to="/medicines" className="small" style={{ fontWeight: 700, textDecoration: 'none', color: '#138866' }}>
-              {tr(lang, 'تصفح كل الفئات (22 فئة) ←', 'Browse All Categories →')}
+              {tr(lang, 'تصفح كل الفئات (22 فئة) ', 'Browse All Categories ')}
             </Link>
           </div>
           <div className="row wrapRow" style={{ gap: '8px' }}>
             {[
-              { q: 'باراسيتامول', cat: 'analgesics_antipyretics', ar: 'صداع وحرارة', en: '🤕 Fever & Pain' },
-              { q: 'حساسية', cat: 'respiratory_cold_allergy', ar: 'برد وحساسية', en: '🤧 Cold & Allergy' },
-              { q: 'بانتوبرازول', cat: 'gastrointestinal', ar: 'حموضة والجهاز الهضمي', en: '🔥 Stomach & GERD' },
-              { q: 'بيسوبرولول', cat: 'cardiovascular', ar: 'الضغط والقلب', en: '💓 Blood Pressure & Heart' },
-              { q: 'ميتفورمين', cat: 'endocrine_diabetes', ar: 'تنظيم السكري', en: '🩸 Diabetes Care' },
-              { q: 'ديكلوفيناك', cat: 'analgesics_antipyretics', ar: 'مسكنات العظام والمفاصل', en: '🦴 Joint & Muscle Pain' },
-              { q: 'فيتامين', cat: 'vitamins_supplements', ar: 'فيتامينات ومناعة', en: '⚡ Vitamins & Immunity' },
-              { q: 'شراب', cat: 'all', ar: 'أدوية وأشربة الأطفال', en: '👶 Pediatric Syrups & Drops' },
+              { q: 'باراسيتامول', cat: 'analgesics_antipyretics', ar: 'صداع وحرارة', en: ' Fever & Pain' },
+              { q: 'حساسية', cat: 'respiratory_cold_allergy', ar: 'برد وحساسية', en: ' Cold & Allergy' },
+              { q: 'بانتوبرازول', cat: 'gastrointestinal', ar: 'حموضة والجهاز الهضمي', en: ' Stomach & GERD' },
+              { q: 'بيسوبرولول', cat: 'cardiovascular', ar: 'الضغط والقلب', en: ' Blood Pressure & Heart' },
+              { q: 'ميتفورمين', cat: 'endocrine_diabetes', ar: 'تنظيم السكري', en: ' Diabetes Care' },
+              { q: 'ديكلوفيناك', cat: 'analgesics_antipyretics', ar: 'مسكنات العظام والمفاصل', en: ' Joint & Muscle Pain' },
+              { q: 'فيتامين', cat: 'vitamins_supplements', ar: 'فيتامينات ومناعة', en: ' Vitamins & Immunity' },
+              { q: 'شراب', cat: 'all', ar: 'أدوية وأشربة الأطفال', en: ' Pediatric Syrups & Drops' },
             ].map((sym) => (
               <Link
                 key={sym.ar}
@@ -2042,7 +2042,7 @@ export default function Home() {
           <section className="card" style={{ padding: '14px 16px', background: 'rgba(207, 210, 157, 0.12)', border: '1px solid rgba(207, 210, 157, 0.5)' }}>
             <div className="row wrapRow" style={{ justifyContent: 'space-between', marginBottom: '8px', gap: '8px' }}>
               <b style={{ fontSize: '0.92rem', color: 'var(--navy)' }}>
-                🕒 {tr(lang, 'أدوية تصفحتها مؤخراً:', 'Recently Viewed Medicines:')}
+                 {tr(lang, 'أدوية تصفحتها مؤخراً:', 'Recently Viewed Medicines:')}
               </b>
               <button
                 type="button"
@@ -2073,7 +2073,7 @@ export default function Home() {
                     fontSize: '0.8rem',
                   }}
                 >
-                  💊 {isAr ? rm.nameAr : rm.nameEn}
+                   {isAr ? rm.nameAr : rm.nameEn}
                   {rm.priceEgp ? (
                     <span style={{ color: '#138866', marginInlineStart: '6px' }}>
                       ({rm.priceEgp.toFixed(0)} {isAr ? 'ج.م' : 'EGP'})
@@ -2164,8 +2164,8 @@ export default function Home() {
               aria-expanded={showAllClinicalTools}
             >
               {showAllClinicalTools
-                ? tr(lang, 'عرض الأدوات الأساسية فقط ↑', 'Show Core Tools ↑')
-                : tr(lang, `عرض كل الأدوات (${clinicalTools.length}) ↓`, `Show All Tools (${clinicalTools.length}) ↓`)}
+                ? tr(lang, 'عرض الأدوات الأساسية فقط ', 'Show Core Tools ')
+                : tr(lang, `عرض كل الأدوات (${clinicalTools.length}) `, `Show All Tools (${clinicalTools.length}) `)}
             </button>
           </div>
         </section>
@@ -2184,7 +2184,7 @@ export default function Home() {
           <div className="head" style={{ flexWrap: 'wrap', gap: '10px' }}>
             <div>
               <span className="dawaya-pill-badge" style={{ marginBottom: '6px' }}>
-                <span>🌍</span>
+                <span></span>
                 <span>
                   {tr(
                     lang,
@@ -2210,10 +2210,10 @@ export default function Home() {
             </div>
             <div className="row wrapRow" style={{ gap: '8px' }}>
               <Link to="/awareness-week" className="btn small ghost">
-                🌍 {tr(lang, 'حملة نوفمبر العالمية', 'WAAW Campaign')}
+                 {tr(lang, 'حملة نوفمبر العالمية', 'WAAW Campaign')}
               </Link>
               <Link to="/cold-shot-warning" className="btn small ghost" style={{ borderColor: '#dc2626', color: '#dc2626' }}>
-                💉 {tr(lang, 'تحذير حقنة البرد 3×1', 'Cold Shot 3×1 Danger')}
+                 {tr(lang, 'تحذير حقنة البرد 3×1', 'Cold Shot 3×1 Danger')}
               </Link>
             </div>
           </div>
@@ -2221,7 +2221,7 @@ export default function Home() {
           <div className="grid">
             <div className="subcard" style={{ borderInlineStart: '4px solid #16a34a', background: 'rgba(22, 163, 74, 0.06)' }}>
               <strong style={{ color: '#15803d', fontSize: '0.98rem' }}>
-                🟢 {tr(lang, 'Access (فئة الإتاحة الأساسية — خط أول)', 'Access (First-Line Essential)')}
+                 {tr(lang, 'Access (فئة الإتاحة الأساسية — خط أول)', 'Access (First-Line Essential)')}
               </strong>
               <p className="small" style={{ margin: '6px 0 0' }}>
                 {tr(
@@ -2234,7 +2234,7 @@ export default function Home() {
 
             <div className="subcard" style={{ borderInlineStart: '4px solid #d97706', background: 'rgba(217, 119, 6, 0.06)' }}>
               <strong style={{ color: '#b45309', fontSize: '0.98rem' }}>
-                🟡 {tr(lang, 'Watch (فئة المراقبة والحذر)', 'Watch (High Resistance Potential)')}
+                 {tr(lang, 'Watch (فئة المراقبة والحذر)', 'Watch (High Resistance Potential)')}
               </strong>
               <p className="small" style={{ margin: '6px 0 0' }}>
                 {tr(
@@ -2247,7 +2247,7 @@ export default function Home() {
 
             <div className="subcard" style={{ borderInlineStart: '4px solid #dc2626', background: 'rgba(220, 38, 38, 0.06)' }}>
               <strong style={{ color: '#b91c1c', fontSize: '0.98rem' }}>
-                🔴 {tr(lang, 'Reserve (فئة الملاذ الأخير بالمستشفيات)', 'Reserve (Last-Resort Hospital Only)')}
+                 {tr(lang, 'Reserve (فئة الملاذ الأخير بالمستشفيات)', 'Reserve (Last-Resort Hospital Only)')}
               </strong>
               <p className="small" style={{ margin: '6px 0 0' }}>
                 {tr(
@@ -2274,7 +2274,7 @@ export default function Home() {
           <section className="card stack" style={{ justifyContent: 'space-between' }}>
             <div>
               <h3 style={{ margin: '0 0 6px' }}>
-                📝 {tr(lang, 'اختبر معلوماتك واحصل على شهادة سفير الوعي الدوائي', 'Take the Quiz & Earn Your Ambassador Certificate')}
+                 {tr(lang, 'اختبر معلوماتك واحصل على شهادة سفير الوعي الدوائي', 'Take the Quiz & Earn Your Ambassador Certificate')}
               </h3>
               <p className="small muted" style={{ margin: 0 }}>
                 {tr(
@@ -2286,10 +2286,10 @@ export default function Home() {
             </div>
             <div className="row wrapRow" style={{ gap: '8px', marginTop: '10px' }}>
               <Link to="/quiz" className="btn small">
-                🏅 {tr(lang, 'ابدأ الاختبار واستلم شهادتك', 'Start Quiz & Get Certificate')}
+                 {tr(lang, 'ابدأ الاختبار واستلم شهادتك', 'Start Quiz & Get Certificate')}
               </Link>
               <Link to="/games" className="btn small ghost">
-                🎮 {tr(lang, 'محاكي المستشفى 3D', '3D Hospital Sim')}
+                 {tr(lang, 'محاكي المستشفى 3D', '3D Hospital Sim')}
               </Link>
             </div>
           </section>
@@ -2298,7 +2298,7 @@ export default function Home() {
           <section className="card stack" style={{ justifyContent: 'space-between' }}>
             <div>
               <h3 style={{ margin: '0 0 6px' }}>
-                🎧 {tr(lang, 'استمع وتعلّم (التثقيف الدوائي الصوتي بالعامية والفصحى)', 'Listen & Learn (Audio Medication Guides)')}
+                 {tr(lang, 'استمع وتعلّم (التثقيف الدوائي الصوتي بالعامية والفصحى)', 'Listen & Learn (Audio Medication Guides)')}
               </h3>
               <p className="small muted" style={{ margin: 0 }}>
                 {tr(
@@ -2310,10 +2310,10 @@ export default function Home() {
             </div>
             <div className="row wrapRow" style={{ gap: '8px', marginTop: '10px' }}>
               <Link to="/listen" className="btn small">
-                🔊 {tr(lang, 'استمع الآن', 'Listen Now')}
+                 {tr(lang, 'استمع الآن', 'Listen Now')}
               </Link>
               <Link to="/myth" className="btn small ghost">
-                💡 {tr(lang, 'خرافة أم حقيقة', 'Myth vs. Fact')}
+                 {tr(lang, 'خرافة أم حقيقة', 'Myth vs. Fact')}
               </Link>
             </div>
           </section>
@@ -2322,9 +2322,9 @@ export default function Home() {
         {/* Articles & Quick Audio / Quiz Strip */}
         <section>
           <div className="head">
-            <h2>📰 {t('articlesTitle')}</h2>
+            <h2> {t('articlesTitle')}</h2>
             <Link to="/articles" className="btn ghost small">
-              {t('seeAll')} {isAr ? '←' : '→'}
+              {t('seeAll')} {isAr ? '' : ''}
             </Link>
           </div>
           <div className="grid">
@@ -2333,7 +2333,7 @@ export default function Home() {
                 <h3>{pick(a.title, lang)}</h3>
                 <p className="small muted">{pick(a.summary, lang)}</p>
                 <span className="more">
-                  {t('read')} {isAr ? '←' : '→'}
+                  {t('read')} {isAr ? '' : ''}
                 </span>
               </Link>
             ))}
@@ -2385,10 +2385,10 @@ export default function Home() {
             <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '10px', marginBottom: '12px' }}>
               <div>
                 <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#059669', marginBottom: '2px' }}>
-                  ✨ {isAr ? 'رسالة ترحيبية — دليل دوايا السريع' : 'Welcome to DAWAYA Quick Guide'}
+                   {isAr ? 'رسالة ترحيبية — دليل دوايا السريع' : 'Welcome to DAWAYA Quick Guide'}
                 </div>
                 <h2 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 900, color: '#0f172a' }}>
-                  👋 {isAr ? 'أهلاً بيك! داخل تعمل إيه النهاردة؟' : 'What would you like to do today?'}
+                   {isAr ? 'أهلاً بيك! داخل تعمل إيه النهاردة؟' : 'What would you like to do today?'}
                 </h2>
               </div>
               <button
@@ -2419,7 +2419,7 @@ export default function Home() {
               {[
                 {
                   to: '/assistant',
-                  icon: '📸',
+                  icon: '',
                   title: isAr ? 'أصوّر روشتة أو شريط مقطوع وأسعّره' : 'Scan & Price Prescription / Strip',
                   sub: isAr ? 'قراءة وتسعير الروشتة + أرخص بديل مصري' : 'OCR pricing & cheaper generics',
                   bg: '#ecfdf5',
@@ -2427,7 +2427,7 @@ export default function Home() {
                 },
                 {
                   to: '/cost-saver',
-                  icon: '💊',
+                  icon: '',
                   title: isAr ? 'أعرف سعر دواء أو بديله الأرخص' : 'Check Drug Price & Cheaper Generic',
                   sub: isAr ? 'مقارنة 26,572+ دواء بالسعر الرسمي' : 'Compare 26,572+ official EGP prices',
                   bg: '#eff6ff',
@@ -2435,7 +2435,7 @@ export default function Home() {
                 },
                 {
                   to: '/symptom-triage',
-                  icon: '🩺',
+                  icon: '',
                   title: isAr ? 'حاسس بوجع وعايز تشخيص والعيادة المناسبة' : 'I Have Pain — Diagnose & Pick Clinic',
                   sub: isAr ? 'تشخيص مبدئي وتحويل للعيادة المختصة' : 'Guided triage & 20 specialty clinics',
                   bg: '#fef2f2',
@@ -2443,7 +2443,7 @@ export default function Home() {
                 },
                 {
                   to: '/partners',
-                  icon: '🏥',
+                  icon: '',
                   title: isAr ? 'ألاقي صيدلية بتوصل لقريتي' : 'Find Pharmacy Delivering to My Village',
                   sub: isAr ? 'بحث بالمحافظة والمركز والقرية' : 'Search by Governorate, Markaz & Village',
                   bg: '#f5f3ff',

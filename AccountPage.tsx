@@ -266,7 +266,7 @@ export default function AccountPage() {
             />
           </label>
           <p style={{ margin: 0, fontSize: '0.74rem', color: '#64748B', lineHeight: 1.6 }}>
-            🔒 {isAr
+             {isAr
               ? 'رقم الموبايل والعنوان بيتحفظوا على جهازك، وبيتبعتوا للصيدلية بس لما تعمل طلب. تقدر تمسحهم في أي وقت بتفضية الخانة وحفظ التعديلات.'
               : 'Your phone number and address are stored on this device and are only sent to the pharmacy when you place an order. You can clear them any time by emptying the field and saving.'}
           </p>
@@ -285,7 +285,7 @@ export default function AccountPage() {
       {user && (
         <section className="card" style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '12px' }}>
           <strong style={{ fontSize: '0.96rem', color: '#0D1F38' }}>
-            🔒 {isAr ? 'الأمان وكلمة المرور' : 'Security & Password'}
+             {isAr ? 'الأمان وكلمة المرور' : 'Security & Password'}
           </strong>
           {isPasswordProvider ? (
             <>
@@ -353,7 +353,7 @@ export default function AccountPage() {
       {/* Card 3: Quick Settings (Language, Theme, Logout) */}
       <section className="card" style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '14px' }}>
         <strong style={{ fontSize: '0.96rem', color: '#0D1F38' }}>
-          ⚙️ {isAr ? 'الإعدادات السريعة' : 'Quick Settings'}
+           {isAr ? 'الإعدادات السريعة' : 'Quick Settings'}
         </strong>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
@@ -404,7 +404,7 @@ export default function AccountPage() {
                 cursor: 'pointer',
               }}
             >
-              🌙 {isAr ? 'داكن' : 'Dark'}
+               {isAr ? 'داكن' : 'Dark'}
             </button>
             <button
               type="button"
@@ -422,7 +422,7 @@ export default function AccountPage() {
                 cursor: 'pointer',
               }}
             >
-              ☀️ {isAr ? 'فاتح' : 'Light'}
+               {isAr ? 'فاتح' : 'Light'}
             </button>
           </div>
         </div>

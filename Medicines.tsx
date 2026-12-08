@@ -167,7 +167,7 @@ export default function Medicines() {
 
   async function handleAiMedicineImageFile(file: File) {
     setAiBoxScanLoading(true);
-    setProfileToast(isAr ? '📷 جاري قراءة بيانات علبة الدواء ومطابقتها مع 26,572 مستحضر...' : '🤖 Analyzing medicine image with AI Vision...');
+    setProfileToast(isAr ? ' جاري قراءة بيانات علبة الدواء ومطابقتها مع 26,572 مستحضر...' : ' Analyzing medicine image with AI Vision...');
     try {
       const res = await extractTextFromBlisterOrBoxImage(file, lang);
       let matchedItem: DawayaCompactIndexItem | null = null;
@@ -221,14 +221,14 @@ export default function Medicines() {
       if (matchedItem || res.aiDetectedDrugName) {
         setProfileToast(
           isAr
-            ? `✅ تم التعرف على الدواء من الصورة: ${matchedItem ? matchedItem.a || matchedItem.n : res.aiDetectedDrugName}`
-            : `✅ AI recognized: ${matchedItem ? matchedItem.n : res.aiDetectedDrugName}`
+            ? ` تم التعرف على الدواء من الصورة: ${matchedItem ? matchedItem.a || matchedItem.n : res.aiDetectedDrugName}`
+            : ` AI recognized: ${matchedItem ? matchedItem.n : res.aiDetectedDrugName}`
         );
       } else {
         setProfileToast(
           isAr
-            ? '⚠️ لم تتضح الحروف في الصورة، جرب صورة أوضح لوش العلبة أو اكتب أول 3 حروف في البحث.'
-            : '⚠️ Could not read clear text from the image. Try a clearer photo or type the first 3 letters.'
+            ? ' لم تتضح الحروف في الصورة، جرب صورة أوضح لوش العلبة أو اكتب أول 3 حروف في البحث.'
+            : ' Could not read clear text from the image. Try a clearer photo or type the first 3 letters.'
         );
       }
       window.setTimeout(() => setProfileToast(''), 4500);
@@ -474,8 +474,8 @@ export default function Medicines() {
     });
     setProfileToast(
       isAr
-        ? `✅ تمت إضافة (${label}) إلى قائمة أدويتك الحالية في ملفك الصحي وتم تفعيل فحص الأمان التلقائي.`
-        : `✅ Added (${label}) to your active medications in Health Profile.`
+        ? ` تمت إضافة (${label}) إلى قائمة أدويتك الحالية في ملفك الصحي وتم تفعيل فحص الأمان التلقائي.`
+        : ` Added (${label}) to your active medications in Health Profile.`
     );
     window.setTimeout(() => setProfileToast(''), 4000);
   }
@@ -492,14 +492,14 @@ export default function Medicines() {
         setImportedProducts((prev) => [...prev, ...imported]);
         setImportMsg(
           isAr
-            ? `✅ تم استيراد ودمج ${imported.length} مستحضر بنجاح من ملف (${file.name}).`
-            : `✅ Successfully imported ${imported.length} products from ${file.name} (${skippedCount} skipped).`
+            ? ` تم استيراد ودمج ${imported.length} مستحضر بنجاح من ملف (${file.name}).`
+            : ` Successfully imported ${imported.length} products from ${file.name} (${skippedCount} skipped).`
         );
       } else {
         setImportMsg(
           isAr
-            ? '⚠️ لم يتم العثور على سجلات مطابقة في الملف المرفوع.'
-            : '⚠️ No matching records found in the uploaded file.'
+            ? ' لم يتم العثور على سجلات مطابقة في الملف المرفوع.'
+            : ' No matching records found in the uploaded file.'
         );
       }
     };
@@ -523,7 +523,7 @@ export default function Medicines() {
         >
           {profileToast}{' '}
           <Link to="/health-profile" style={{ color: '#138866', marginInlineStart: '8px' }}>
-            {isAr ? 'فتح ملفي الصحي ←' : 'View Profile →'}
+            {isAr ? 'فتح ملفي الصحي ' : 'View Profile '}
           </Link>
         </div>
       )}
@@ -588,7 +588,7 @@ export default function Medicines() {
       <section className="pro-mode-toggle-banner">
         <div className="pro-mode-toggle-info">
           <span className="pro-mode-badge-icon" aria-hidden="true">
-            {isProMode ? '🩺' : '👤'}
+            {isProMode ? '' : ''}
           </span>
           <div>
             <b className="pro-mode-title">
@@ -609,7 +609,7 @@ export default function Medicines() {
             className={`pro-mode-switch-btn${!isProMode ? ' active-patient' : ''}`}
             onClick={() => setProMode(false)}
           >
-            <span aria-hidden="true">👤</span>
+            <span aria-hidden="true"></span>
             <span>{tr(lang, 'وضع المريض', 'Patient Mode')}</span>
           </button>
           <button
@@ -617,7 +617,7 @@ export default function Medicines() {
             className={`pro-mode-switch-btn${isProMode ? ' active-doctor' : ''}`}
             onClick={() => setProMode(true)}
           >
-            <span aria-hidden="true">🩺</span>
+            <span aria-hidden="true"></span>
             <span>{tr(lang, 'الوضع الإكلينيكي للطبيب', 'Clinical Pro Mode')}</span>
           </button>
         </div>
@@ -632,7 +632,7 @@ export default function Medicines() {
             setPage(1);
           }}
         >
-          🌐{' '}
+          {' '}
           {isAr
             ? `موسوعة أدوية دوايا الشاملة (${totalCount.toLocaleString()})`
             : `All DAWAYA Medicines (${totalCount.toLocaleString()})`}
@@ -644,7 +644,7 @@ export default function Medicines() {
             setPage(1);
           }}
         >
-          🦠{' '}
+          {' '}
           {isAr
             ? `سجل العبوات الدوائية المرجعية الموثقة (${allCommercialProducts.length})`
             : `Verified Reference Packages (${allCommercialProducts.length})`}
@@ -656,7 +656,7 @@ export default function Medicines() {
             setPage(1);
           }}
         >
-          📚{' '}
+          {' '}
           {isAr
             ? `المونوجرافات السريرية المرجعية (${items?.length || 32})`
             : `Clinical Reference Monographs (${items?.length || 32})`}
@@ -665,13 +665,13 @@ export default function Medicines() {
           className={`btn ${activeTab === 'audit_importer' ? '' : 'ghost'}`}
           onClick={() => setActiveTab('audit_importer')}
         >
-          📊 {isAr ? 'تقرير الاستيراد الشامل (26,572) والتدقيق' : 'Full Import Report (26,572) & Audit'}
+           {isAr ? 'تقرير الاستيراد الشامل (26,572) والتدقيق' : 'Full Import Report (26,572) & Audit'}
         </button>
         <Link to="/cost-saver" className="btn ghost" style={{ borderColor: '#16a34a', color: '#15803d', fontWeight: 700 }}>
-          💰 {isAr ? 'حاسبة البديل الأرخص' : 'Generic Cost Saver'}
+           {isAr ? 'حاسبة البديل الأرخص' : 'Generic Cost Saver'}
         </Link>
         <Link to="/compare" className="btn ghost">
-          ⚖️ {isAr ? 'مقارنة دواءين' : 'Compare 2 Drugs'}
+           {isAr ? 'مقارنة دواءين' : 'Compare 2 Drugs'}
         </Link>
       </div>
 
@@ -728,7 +728,7 @@ export default function Medicines() {
                 <div className="dawaya-search-suggestions-dropdown" role="listbox">
                   <div className="dawaya-suggestions-header">
                     <span>
-                      💊 {isAr
+                       {isAr
                         ? `مقترحات الأدوية المطابقة لـ «${q.trim()}» (${medSearchSuggestions.totalMatches.toLocaleString()} دواء)`
                         : `Matching suggestions for "${q.trim()}" (${medSearchSuggestions.totalMatches.toLocaleString()} medicines)`}
                     </span>
@@ -812,8 +812,8 @@ export default function Medicines() {
                       }}
                     >
                       {isAr
-                        ? `عرض كل الـ ${medSearchSuggestions.totalMatches.toLocaleString()} دواء المطابق لـ «${q.trim()}» ↓`
-                        : `View all ${medSearchSuggestions.totalMatches.toLocaleString()} matching medicines ↓`}
+                        ? `عرض كل الـ ${medSearchSuggestions.totalMatches.toLocaleString()} دواء المطابق لـ «${q.trim()}» `
+                        : `View all ${medSearchSuggestions.totalMatches.toLocaleString()} matching medicines `}
                     </button>
                   )}
                 </div>
@@ -833,7 +833,7 @@ export default function Medicines() {
               }}
               title={isAr ? 'ارفع صورة علبة الدواء أو الشريط من موبايلك أو جهازك ليقرأها الذكاء الاصطناعي فوراً' : 'Upload a photo of a medicine box or strip from your device for instant AI recognition'}
             >
-              📁 {aiBoxScanLoading ? (isAr ? 'جاري التحليل...' : 'Analyzing...') : isAr ? 'ارفع صورة العلبة / الدواء (AI)' : 'Upload Box / Drug Image (AI)'}
+               {aiBoxScanLoading ? (isAr ? 'جاري التحليل...' : 'Analyzing...') : isAr ? 'ارفع صورة العلبة / الدواء (AI)' : 'Upload Box / Drug Image (AI)'}
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/*"
@@ -861,7 +861,7 @@ export default function Medicines() {
               }}
               title={isAr ? 'صوّر شريط الدواء المقطوع أو العلبة بالكاميرا مباشرة' : 'Snap a cut blister strip or box with camera'}
             >
-              📷 {isAr ? 'صوّر بالكاميرا' : 'Snap Camera'}
+               {isAr ? 'صوّر بالكاميرا' : 'Snap Camera'}
               <input
                 type="file"
                 accept="image/*"
@@ -912,16 +912,16 @@ export default function Medicines() {
                 )}
                 <div style={{ flex: 1 }}>
                   <span className="badge approved" style={{ fontSize: '0.74rem', marginBottom: '4px', display: 'inline-block' }}>
-                    🤖 {isAr ? 'نتيجة قراءة الذكاء الاصطناعي لصورة الدواء' : 'AI Vision Medicine Recognition'}
+                     {isAr ? 'نتيجة قراءة الذكاء الاصطناعي لصورة الدواء' : 'AI Vision Medicine Recognition'}
                   </span>
                   <h3 style={{ margin: '0 0 4px', color: '#0f172a', fontSize: '1.08rem' }}>
                     {aiBoxScanResult.detectedName}
                   </h3>
                   {aiBoxScanResult.matchedItem && (
                     <div className="small" style={{ color: '#0369a1', fontWeight: 700 }}>
-                      🧪 {isAr ? 'المادة الفعالة: ' : 'Active Ingredient: '}
+                       {isAr ? 'المادة الفعالة: ' : 'Active Ingredient: '}
                       {aiBoxScanResult.matchedItem.g || (isAr ? 'راجع العبوة' : 'See package')}
-                      {aiBoxScanResult.matchedItem.p ? ` • 💰 السعر الرسمي: ${aiBoxScanResult.matchedItem.p} ج.م` : ''}
+                      {aiBoxScanResult.matchedItem.p ? ` •  السعر الرسمي: ${aiBoxScanResult.matchedItem.p} ج.م` : ''}
                     </div>
                   )}
                   {aiBoxScanResult.aiSummary && (
@@ -943,7 +943,7 @@ export default function Medicines() {
 
             {aiBoxScanResult.alternatives.length > 0 && (
               <div style={{ fontSize: '0.82rem', color: '#065f46', background: '#ffffff', padding: '8px 12px', borderRadius: '10px', border: '1px solid #a7f3d0' }}>
-                💡 <b>{isAr ? 'بدائل مصرية مطابقة 100% في المادة الفعالة والتركيز:' : '100% Bioequivalent Egyptian Alternatives:'}</b>{' '}
+                 <b>{isAr ? 'بدائل مصرية مطابقة 100% في المادة الفعالة والتركيز:' : '100% Bioequivalent Egyptian Alternatives:'}</b>{' '}
                 {aiBoxScanResult.alternatives.map((alt) => `${alt.a || alt.n} (${alt.p ? alt.p + ' ج.م' : ''})`).join(' ، ')}
               </div>
             )}
@@ -956,7 +956,7 @@ export default function Medicines() {
                     className="btn small"
                     style={{ background: '#0284c7', borderColor: '#0284c7', color: '#fff', fontWeight: 800, textDecoration: 'none' }}
                   >
-                    📖 {isAr ? 'فتح صفحة الدواء الكاملة' : 'Open Drug Page'}
+                     {isAr ? 'فتح صفحة الدواء الكاملة' : 'Open Drug Page'}
                   </Link>
                   <button
                     type="button"
@@ -971,14 +971,14 @@ export default function Medicines() {
                       )
                     }
                   >
-                    ➕ {isAr ? 'أضف لأدويتي في ملفي الصحي' : 'Add to My Medications'}
+                     {isAr ? 'أضف لأدويتي في ملفي الصحي' : 'Add to My Medications'}
                   </button>
                   <Link
                     to={`/cost-saver?prod=${encodeURIComponent(aiBoxScanResult.matchedItem.i)}`}
                     className="btn small ghost"
                     style={{ fontWeight: 800, textDecoration: 'none' }}
                   >
-                    💰 {isAr ? 'حاسبة البديل الأرخص' : 'Cost Saver'}
+                     {isAr ? 'حاسبة البديل الأرخص' : 'Cost Saver'}
                   </Link>
                 </>
               )}
@@ -991,7 +991,7 @@ export default function Medicines() {
                 className="btn small ghost"
                 style={{ fontWeight: 800, textDecoration: 'none', borderColor: '#0d9488', color: '#0f766e' }}
               >
-                🤖 {isAr ? 'اسأل المساعد الذكي عن هذا الدواء' : 'Ask AI Assistant'}
+                 {isAr ? 'اسأل المساعد الذكي عن هذا الدواء' : 'Ask AI Assistant'}
               </Link>
             </div>
           </div>
@@ -1024,7 +1024,7 @@ export default function Medicines() {
               >
                 {selectedDept === 'all'
                   ? (isAr ? '✓ معروض الكل' : '✓ Showing All')
-                  : (isAr ? 'عرض الكل ↺' : 'Show All ↺')}
+                  : (isAr ? 'عرض الكل ' : 'Show All ')}
               </button>
             </div>
 
@@ -1206,9 +1206,9 @@ export default function Medicines() {
                   setSelectedDawayaCat(val as DawayaTherapeuticCategory | 'all');
                   setPage(1);
                 }}
-                modalTitle={isAr ? '🏥 اختر التخصص أو الفئة العلاجية' : 'Select Therapeutic Category'}
+                modalTitle={isAr ? ' اختر التخصص أو الفئة العلاجية' : 'Select Therapeutic Category'}
                 options={[
-                  { value: 'all', icon: '✨', label: isAr ? `كل التخصصات والفئات (${totalCount.toLocaleString()})` : `All Categories (${totalCount.toLocaleString()})` },
+                  { value: 'all', icon: '', label: isAr ? `كل التخصصات والفئات (${totalCount.toLocaleString()})` : `All Categories (${totalCount.toLocaleString()})` },
                   ...(Object.keys(DAWAYA_CATEGORY_LABELS) as DawayaTherapeuticCategory[]).map((catKey) => ({
                     value: catKey,
                     icon: DAWAYA_CATEGORY_LABELS[catKey].icon,
@@ -1228,12 +1228,12 @@ export default function Medicines() {
                   setSelectedFormFilter(val);
                   setPage(1);
                 }}
-                modalTitle={isAr ? '💊 اختر الشكل الصيدلاني للدواء' : 'Select Dosage Form'}
+                modalTitle={isAr ? ' اختر الشكل الصيدلاني للدواء' : 'Select Dosage Form'}
                 options={[
-                  { value: 'all', icon: '📦', label: isAr ? 'جميع الأشكال الدوائية' : 'All Dosage Forms' },
+                  { value: 'all', icon: '', label: isAr ? 'جميع الأشكال الدوائية' : 'All Dosage Forms' },
                   ...(Object.keys(DOSAGE_FORM_LABELS) as DosageFormType[]).map((k) => ({
                     value: k,
-                    icon: '💊',
+                    icon: '',
                     label: pick(DOSAGE_FORM_LABELS[k], lang),
                   })),
                 ]}
@@ -1250,12 +1250,12 @@ export default function Medicines() {
                   setSelectedRouteFilter(val);
                   setPage(1);
                 }}
-                modalTitle={isAr ? '💉 اختر طريق إعطاء الدواء' : 'Select Administration Route'}
+                modalTitle={isAr ? ' اختر طريق إعطاء الدواء' : 'Select Administration Route'}
                 options={[
-                  { value: 'all', icon: '✨', label: isAr ? 'كل طرق الإعطاء' : 'All Routes' },
+                  { value: 'all', icon: '', label: isAr ? 'كل طرق الإعطاء' : 'All Routes' },
                   ...(Object.keys(ROUTE_LABELS) as AdministrationRoute[]).map((r) => ({
                     value: r,
-                    icon: '🩺',
+                    icon: '',
                     label: pick(ROUTE_LABELS[r], lang),
                   })),
                 ]}
@@ -1272,10 +1272,10 @@ export default function Medicines() {
                   setSelectedBarcodeFilter(val as 'all' | 'verified' | 'pending');
                   setPage(1);
                 }}
-                modalTitle={isAr ? '🏷️ حالة توثيق الباركود' : 'Barcode Verification Status'}
+                modalTitle={isAr ? ' حالة توثيق الباركود' : 'Barcode Verification Status'}
                 options={[
-                  { value: 'all', icon: '📋', label: isAr ? 'الكل (26,572 دواء)' : 'All Records (26,572)' },
-                  { value: 'verified', icon: '✅', label: isAr ? `باركود متوفر وموثق (${barcodeCounts.withBarcode.toLocaleString()})` : `With Barcode (${barcodeCounts.withBarcode.toLocaleString()})` },
+                  { value: 'all', icon: '', label: isAr ? 'الكل (26,572 دواء)' : 'All Records (26,572)' },
+                  { value: 'verified', icon: '', label: isAr ? `باركود متوفر وموثق (${barcodeCounts.withBarcode.toLocaleString()})` : `With Barcode (${barcodeCounts.withBarcode.toLocaleString()})` },
                   { value: 'pending', icon: '⏳', label: isAr ? `بدون باركود مسجل (${barcodeCounts.withoutBarcode.toLocaleString()})` : `Missing Barcode (${barcodeCounts.withoutBarcode.toLocaleString()})` },
                 ]}
               />
@@ -1291,11 +1291,11 @@ export default function Medicines() {
                   setSelectedComboFilter(val as 'all' | 'single' | 'combo');
                   setPage(1);
                 }}
-                modalTitle={isAr ? '🧪 تركيب المواد الفعالة' : 'Active Ingredient Composition'}
+                modalTitle={isAr ? ' تركيب المواد الفعالة' : 'Active Ingredient Composition'}
                 options={[
-                  { value: 'all', icon: '✨', label: isAr ? 'الكل (منفرد + مركب)' : 'All (Single + Combo)' },
-                  { value: 'single', icon: '1️⃣', label: isAr ? 'مادة فعالة منفردة' : 'Single Active Ingredient' },
-                  { value: 'combo', icon: '➕', label: isAr ? 'دواء مركب (أكثر من مادة فعالة)' : 'Multi-Ingredient Combo' },
+                  { value: 'all', icon: '', label: isAr ? 'الكل (منفرد + مركب)' : 'All (Single + Combo)' },
+                  { value: 'single', icon: '1', label: isAr ? 'مادة فعالة منفردة' : 'Single Active Ingredient' },
+                  { value: 'combo', icon: '', label: isAr ? 'دواء مركب (أكثر من مادة فعالة)' : 'Multi-Ingredient Combo' },
                 ]}
               />
             </div>
@@ -1307,13 +1307,13 @@ export default function Medicines() {
               <SmartChoiceSelect
                 value={sortBy}
                 onChange={(val) => setSortBy(val as SortOption)}
-                modalTitle={isAr ? '⇅ ترتيب عرض الأدوية' : 'Sort Medicines By'}
+                modalTitle={isAr ? ' ترتيب عرض الأدوية' : 'Sort Medicines By'}
                 options={[
-                  { value: 'verified_first', icon: '✅', label: isAr ? 'المكتملة والموثقة أولاً' : 'Verified Records First' },
-                  { value: 'relevance', icon: '🎯', label: isAr ? 'الأكثر تطابقاً مع البحث' : 'Best Match' },
-                  { value: 'name', icon: '🔤', label: isAr ? 'الاسم التجاري (أبجدياً)' : 'Brand Name (A-Z)' },
-                  { value: 'price_asc', icon: '📉', label: isAr ? 'السعر: من الأقل للأعلى' : 'Price: Low to High' },
-                  { value: 'price_desc', icon: '📈', label: isAr ? 'السعر: من الأعلى للأقل' : 'Price: High to Low' },
+                  { value: 'verified_first', icon: '', label: isAr ? 'المكتملة والموثقة أولاً' : 'Verified Records First' },
+                  { value: 'relevance', icon: '', label: isAr ? 'الأكثر تطابقاً مع البحث' : 'Best Match' },
+                  { value: 'name', icon: '', label: isAr ? 'الاسم التجاري (أبجدياً)' : 'Brand Name (A-Z)' },
+                  { value: 'price_asc', icon: '', label: isAr ? 'السعر: من الأقل للأعلى' : 'Price: Low to High' },
+                  { value: 'price_desc', icon: '', label: isAr ? 'السعر: من الأعلى للأقل' : 'Price: High to Low' },
                 ]}
               />
             </div>
@@ -1420,7 +1420,7 @@ export default function Medicines() {
                   setPage(1);
                 }}
               >
-                ↺ {isAr ? 'إعادة ضبط الفلاتر' : 'Reset Filters'}
+                 {isAr ? 'إعادة ضبط الفلاتر' : 'Reset Filters'}
               </button>
             )}
           </div>
@@ -1487,18 +1487,18 @@ export default function Medicines() {
                 safetyState = 'danger';
                 safetyText = isAr
                   ? 'تعارض دوائي: يتعارض مع سجل الحساسية'
-                  : '🚨 Critical: Conflicts with your recorded allergy!';
+                  : ' Critical: Conflicts with your recorded allergy!';
               } else if (occAlerts.length > 0) {
                 safetyState = 'danger';
                 const isResp = occAlerts[0].warningAr.includes('الصدر');
                 safetyText = isResp
-                  ? (isAr ? 'تنبيه مهني: يحذر مع التعرض لأتربة المصنع' : '⚠️ Lung Alert — Caution with factory dust')
-                  : (isAr ? 'تنبيه يقظة: يسبب النعاس ويحظر أثناء القيادة' : '⚠️ Causes Drowsiness — Do not drive');
+                  ? (isAr ? 'تنبيه مهني: يحذر مع التعرض لأتربة المصنع' : ' Lung Alert — Caution with factory dust')
+                  : (isAr ? 'تنبيه يقظة: يسبب النعاس ويحظر أثناء القيادة' : ' Causes Drowsiness — Do not drive');
               } else if (hasOrganConflict) {
                 safetyState = 'caution';
                 safetyText = isAr
                   ? 'تنبيه كلوي/كبدي: يتطلب مراجعة الجرعة'
-                  : '⚠️ Requires renal/hepatic dose adjustment';
+                  : ' Requires renal/hepatic dose adjustment';
               }
 
               return (
@@ -1538,8 +1538,8 @@ export default function Medicines() {
                       <a
                         href={`https://wa.me/?text=${encodeURIComponent(
                           isAr
-                            ? `💊 دواء: ${item.a || item.n} (${item.n})\n🧪 المادة الفعالة: ${item.g || 'راجع النشرة'}\n💰 السعر الرسمي: ${item.p ? item.p.toFixed(2) + ' ج.م' : 'غير محدد'}\n🔗 التفاصيل والبدائل على منصة دوايا: https://dawaya.pages.dev/#/medicine/${item.i}`
-                            : `💊 Medicine: ${item.n} (${item.a})\n🧪 Active Ingredient: ${item.g || 'See leaflet'}\n💰 Official Price: ${item.p ? item.p.toFixed(2) + ' EGP' : 'N/A'}\n🔗 Details & Generics on DAWAYA: https://dawaya.pages.dev/#/medicine/${item.i}`
+                            ? ` دواء: ${item.a || item.n} (${item.n})\n المادة الفعالة: ${item.g || 'راجع النشرة'}\n السعر الرسمي: ${item.p ? item.p.toFixed(2) + ' ج.م' : 'غير محدد'}\n التفاصيل والبدائل على منصة دوايا: https://dawaya.pages.dev/#/medicine/${item.i}`
+                            : ` Medicine: ${item.n} (${item.a})\n Active Ingredient: ${item.g || 'See leaflet'}\n Official Price: ${item.p ? item.p.toFixed(2) + ' EGP' : 'N/A'}\n Details & Generics on DAWAYA: https://dawaya.pages.dev/#/medicine/${item.i}`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -1737,7 +1737,7 @@ export default function Medicines() {
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
               >
-                {isAr ? '→ السابق' : '← Previous'}
+                {isAr ? ' السابق' : ' Previous'}
               </button>
               <span style={{ alignSelf: 'center', fontWeight: 700 }}>
                 {isAr
@@ -1749,7 +1749,7 @@ export default function Medicines() {
                 disabled={page >= dawayaTotalPages}
                 onClick={() => setPage((p) => Math.min(dawayaTotalPages, p + 1))}
               >
-                {isAr ? 'التالي ←' : 'Next →'}
+                {isAr ? 'التالي ' : 'Next '}
               </button>
             </div>
           )}
@@ -1774,7 +1774,7 @@ export default function Medicines() {
                   setAddingCatalogProd(true);
                 }}
               >
-                ➕ {tr(lang, 'إضافة دواء تجاري جديد', 'Add Commercial Drug')}
+                 {tr(lang, 'إضافة دواء تجاري جديد', 'Add Commercial Drug')}
               </button>
             )}
           </div>
@@ -1809,7 +1809,7 @@ export default function Medicines() {
               const safetyState: 'safe' | 'danger' = occAlerts.length > 0 ? 'danger' : 'safe';
               const safetyText =
                 occAlerts.length > 0
-                  ? (isAr ? 'تنبيه يقظة: يسبب النعاس ويحظر أثناء القيادة' : '⚠️ Causes Drowsiness — Do not drive')
+                  ? (isAr ? 'تنبيه يقظة: يسبب النعاس ويحظر أثناء القيادة' : ' Causes Drowsiness — Do not drive')
                   : (isAr ? `✓ آمن مع ملفك ومهنتك (${occupationLabel})` : `✓ Safe with your profile (${occupationLabel})`);
 
               return (
@@ -1966,7 +1966,7 @@ export default function Medicines() {
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
               >
-                {isAr ? '→ السابق' : '← Previous'}
+                {isAr ? ' السابق' : ' Previous'}
               </button>
               <span style={{ alignSelf: 'center', fontWeight: 600 }}>
                 {isAr ? `صفحة ${page} من ${totalPages}` : `Page ${page} of ${totalPages}`}
@@ -1976,7 +1976,7 @@ export default function Medicines() {
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               >
-                {isAr ? 'التالي ←' : 'Next →'}
+                {isAr ? 'التالي ' : 'Next '}
               </button>
             </div>
           )}
@@ -2024,14 +2024,14 @@ export default function Medicines() {
                     const pro = getClinicalProProfile(m.id, ingMeta?.whoAccessGroup || 'Access', m.drugClass.ar, m.drugClass.en);
                     return (
                       <div style={{ margin: '6px 0', padding: '8px 10px', borderRadius: '8px', background: 'rgba(0, 191, 208, 0.08)', border: '1px solid rgba(0, 191, 208, 0.28)', fontSize: '0.78rem' }}>
-                        <div><b>🩺 PK/PD:</b> <span dir="ltr">{pro.pkpd.halfLife}</span> · <span dir="ltr">{pro.pkpd.bioavailability}</span></div>
-                        <div style={{ marginTop: '2px' }}><b>🎯 Driver:</b> {pick(pro.pkpd.pkpdDriver, lang)}</div>
+                        <div><b> PK/PD:</b> <span dir="ltr">{pro.pkpd.halfLife}</span> · <span dir="ltr">{pro.pkpd.bioavailability}</span></div>
+                        <div style={{ marginTop: '2px' }}><b> Driver:</b> {pick(pro.pkpd.pkpdDriver, lang)}</div>
                       </div>
                     );
                   })()}
                   {m.priceEgypt?.ar && (
                     <p className="small" style={{ color: '#15803d', fontWeight: 600, margin: '4px 0' }}>
-                      💰 {pick(m.priceEgypt, lang).split('\n')[0]}
+                       {pick(m.priceEgypt, lang).split('\n')[0]}
                     </p>
                   )}
                 </Link>
@@ -2046,7 +2046,7 @@ export default function Medicines() {
         <section className="stack">
           <div className="card highlight-card">
             <h2>
-              📊{' '}
+              {' '}
               {isAr
                 ? 'تقرير استيراد وتكامل قاعدة بيانات الأدوية المصرية الشاملة (eg_drugs.csv — 26,572 سجل)'
                 : 'DAWAYA Full Medicine Database Import & Audit Report (eg_drugs.csv — 26,572 Records)'}
@@ -2119,10 +2119,10 @@ export default function Medicines() {
           </div>
 
           <div className="card">
-            <h2>📥 {isAr ? 'استيراد ملفات أدوية إضافية (CSV / JSON)' : 'Import Additional Drug Datasets (CSV / JSON)'}</h2>
+            <h2> {isAr ? 'استيراد ملفات أدوية إضافية (CSV / JSON)' : 'Import Additional Drug Datasets (CSV / JSON)'}</h2>
             <div className="row wrapRow" style={{ gap: '12px', alignItems: 'center', marginTop: '10px' }}>
               <label className="btn" style={{ cursor: 'pointer' }}>
-                📂 {isAr ? 'اختر ملف CSV أو JSON للاستيراد' : 'Upload CSV or JSON Dataset'}
+                 {isAr ? 'اختر ملف CSV أو JSON للاستيراد' : 'Upload CSV or JSON Dataset'}
                 <input
                   type="file"
                   accept=".csv,.json"
@@ -2180,14 +2180,14 @@ export default function Medicines() {
                 className="btn"
                 onClick={() => setSelectedProduct(null)}
               >
-                📖 {isAr ? 'فتح المرجع السريري الكامل' : 'Open Full Clinical Monograph'}
+                 {isAr ? 'فتح المرجع السريري الكامل' : 'Open Full Clinical Monograph'}
               </Link>
               <Link
                 to="/allergy-checker"
                 className="btn ghost"
                 onClick={() => setSelectedProduct(null)}
               >
-                🛡️ {isAr ? 'فحص الحساسية الدوائية' : 'Check Drug Allergy Safety'}
+                 {isAr ? 'فحص الحساسية الدوائية' : 'Check Drug Allergy Safety'}
               </Link>
             </div>
           </div>

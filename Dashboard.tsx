@@ -55,7 +55,7 @@ function WhoCampaignAndVisibilityAdminCard({ isAr }: { isAr: boolean }) {
       <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '1.08rem', color: '#0f172a' }}>
-            🌍 {isAr ? 'حملات منظمة الصحة العالمية التلقائية + إظهار وإخفاء الأقسام القديمة' : 'WHO Global Campaigns Theme & Legacy Section Controls'}
+             {isAr ? 'حملات منظمة الصحة العالمية التلقائية + إظهار وإخفاء الأقسام القديمة' : 'WHO Global Campaigns Theme & Legacy Section Controls'}
           </h2>
           <p className="small muted" style={{ margin: '2px 0 0' }}>
             {isAr
@@ -69,7 +69,7 @@ function WhoCampaignAndVisibilityAdminCard({ isAr }: { isAr: boolean }) {
       <div style={{ display: 'grid', gap: '12px' }}>
         <div>
           <label className="small" style={{ fontWeight: 800, display: 'block', marginBottom: '8px' }}>
-            🎨 {isAr ? 'ثيم والمناسبة الحالية (اختر بالضغط على البطاقة):' : 'Active Campaign Theme (Tap to select):'}
+             {isAr ? 'ثيم والمناسبة الحالية (اختر بالضغط على البطاقة):' : 'Active Campaign Theme (Tap to select):'}
           </label>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
             <button
@@ -88,8 +88,8 @@ function WhoCampaignAndVisibilityAdminCard({ isAr }: { isAr: boolean }) {
                 textAlign: 'start',
               }}
             >
-              🔄 {isAr ? 'تلقائي حسب التاريخ (هجري + WHO)' : 'Auto (Hijri + WHO)'}
-              {config.campaignMode === 'auto' ? ' ✅' : ''}
+               {isAr ? 'تلقائي حسب التاريخ (هجري + WHO)' : 'Auto (Hijri + WHO)'}
+              {config.campaignMode === 'auto' ? ' ' : ''}
             </button>
             <button
               type="button"
@@ -107,8 +107,8 @@ function WhoCampaignAndVisibilityAdminCard({ isAr }: { isAr: boolean }) {
                 textAlign: 'start',
               }}
             >
-              ⬜ {isAr ? 'إيقاف الزينة (ألوان دوايا الافتراضية)' : 'Disable Theme'}
-              {config.campaignMode === 'none' ? ' ✅' : ''}
+               {isAr ? 'إيقاف الزينة (ألوان دوايا الافتراضية)' : 'Disable Theme'}
+              {config.campaignMode === 'none' ? ' ' : ''}
             </button>
           </div>
 
@@ -149,29 +149,29 @@ function WhoCampaignAndVisibilityAdminCard({ isAr }: { isAr: boolean }) {
                     </span>
                     <span style={{ fontSize: "0.68rem", color: c.accentColor, fontWeight: 800, display: "block", marginTop: "2px" }}>
                       {c.visualKind === "ramadan"
-                        ? (isAr ? "🎏 زينة وفوانيس رمضان وهلال" : "🎏 Lanterns & Crescent")
+                        ? (isAr ? " زينة وفوانيس رمضان وهلال" : " Lanterns & Crescent")
                         : c.visualKind === "eid_adha"
-                        ? (isAr ? "🐑 خرفان العيد المتحركة وفوانيس" : "🐑 Animated Sheep & Lanterns")
+                        ? (isAr ? " خرفان العيد المتحركة وفوانيس" : " Animated Sheep & Lanterns")
                         : c.visualKind === "eid_fitr"
-                        ? (isAr ? "🎈 بلالين ملونة وألعاب نارية" : "🎈 Balloons & Fireworks")
+                        ? (isAr ? " بلالين ملونة وألعاب نارية" : " Balloons & Fireworks")
                         : c.visualKind === "pink_ribbon"
-                        ? (isAr ? "🎀 شرائط وردية مجسمة وزهور" : "🎀 3D Pink Ribbons & Blossoms")
+                        ? (isAr ? " شرائط وردية مجسمة وزهور" : " 3D Pink Ribbons & Blossoms")
                         : c.visualKind === "heart_ecg"
-                        ? (isAr ? "💓 قلب نابض ثلاثي الأبعاد وتخطيط ECG" : "💓 3D Beating Heart & ECG")
+                        ? (isAr ? " قلب نابض ثلاثي الأبعاد وتخطيط ECG" : " 3D Beating Heart & ECG")
                         : c.visualKind === "diabetes_ring"
-                        ? (isAr ? "🔵 حلقة السكري الزرقاء وقطرة الحماية" : "🔵 Blue Diabetes Ring & Drop")
+                        ? (isAr ? " حلقة السكري الزرقاء وقطرة الحماية" : " Blue Diabetes Ring & Drop")
                         : c.visualKind === "kidney_care"
-                        ? (isAr ? "💧 مجسم الكلى وقطرات المياه النقية" : "💧 3D Kidneys & Water Drops")
+                        ? (isAr ? " مجسم الكلى وقطرات المياه النقية" : " 3D Kidneys & Water Drops")
                         : c.visualKind === "lungs_breath"
-                        ? (isAr ? "🫁 رئتان مضيئتان ونسمات أكسجين" : "🫁 3D Healthy Lungs & Breeze")
+                        ? (isAr ? " رئتان مضيئتان ونسمات أكسجين" : " 3D Healthy Lungs & Breeze")
                         : c.visualKind === "baby_mom"
-                        ? (isAr ? "🍼 ببرونة وبلالين أطفال وزينة" : "🍼 Baby Bottle & Pastel Balloons")
+                        ? (isAr ? " ببرونة وبلالين أطفال وزينة" : " Baby Bottle & Pastel Balloons")
                         : c.visualKind === "brain_mental"
-                        ? (isAr ? "🧠 مجسم المخ العصبي المضيء ونجوم" : "🧠 3D Neural Brain & Stars")
-                        : (isAr ? "🛡️ درع الحماية الطبي المضيء وزينة" : "🛡️ 3D Medical Shield & Garland")}
+                        ? (isAr ? " مجسم المخ العصبي المضيء ونجوم" : " 3D Neural Brain & Stars")
+                        : (isAr ? " درع الحماية الطبي المضيء وزينة" : " 3D Medical Shield & Garland")}
                     </span>
                   </div>
-                  {active && <span style={{ fontSize: "0.85rem" }}>✅</span>}
+                  {active && <span style={{ fontSize: "0.85rem" }}></span>}
                 </button>
               );
             })}
@@ -185,7 +185,7 @@ function WhoCampaignAndVisibilityAdminCard({ isAr }: { isAr: boolean }) {
               checked={config.showAntibioticLegacySections}
               onChange={(e) => void updateCfg({ showAntibioticLegacySections: e.target.checked })}
             />
-            🦠 {isAr ? 'إظهار أقسام المضادات القديمة في الرئيسية (الأرقام + تصنيف WHO)' : 'Show Legacy Antibiotic Sections on Home'}
+             {isAr ? 'إظهار أقسام المضادات القديمة في الرئيسية (الأرقام + تصنيف WHO)' : 'Show Legacy Antibiotic Sections on Home'}
           </label>
           <label className="check" style={{ fontWeight: 700 }}>
             <input
@@ -193,7 +193,7 @@ function WhoCampaignAndVisibilityAdminCard({ isAr }: { isAr: boolean }) {
               checked={config.showSurveySection}
               onChange={(e) => void updateCfg({ showSurveySection: e.target.checked })}
             />
-            📋 {isAr ? 'إظهار رابط الاستبيان والكويز في القائمة العامة' : 'Show Public Survey/Quiz Link in Menu'}
+             {isAr ? 'إظهار رابط الاستبيان والكويز في القائمة العامة' : 'Show Public Survey/Quiz Link in Menu'}
           </label>
           <label className="check" style={{ fontWeight: 700 }}>
             <input
@@ -201,7 +201,7 @@ function WhoCampaignAndVisibilityAdminCard({ isAr }: { isAr: boolean }) {
               checked={Boolean(config.showVillagePharmaciesShortcut)}
               onChange={(e) => void updateCfg({ showVillagePharmaciesShortcut: e.target.checked })}
             />
-            📍 {isAr ? 'إظهار زر «صيدليات قريتي / مركزي» السريع في الرئيسية (فعّله بعد إضافة الصيدليات)' : 'Show "My Village/Markaz Pharmacies" Quick Button on Home'}
+             {isAr ? 'إظهار زر «صيدليات قريتي / مركزي» السريع في الرئيسية (فعّله بعد إضافة الصيدليات)' : 'Show "My Village/Markaz Pharmacies" Quick Button on Home'}
           </label>
 
         </div>
@@ -270,8 +270,8 @@ function PreLaunchStressAndHostingPanel({ isAr }: { isAr: boolean }) {
         totalVillages,
         totalMedsIndexed: countCatalogueRecords(indexItems || []) || 26572,
         verdict: isAr
-          ? '✅ جاهز للانطلاق الرسمي 100% — سرعة صاروخية وتحمل ضغط عالي بدون أخطاء!'
-          : '✅ 100% Launch Ready — High concurrency & sub-millisecond response!',
+          ? ' جاهز للانطلاق الرسمي 100% — سرعة صاروخية وتحمل ضغط عالي بدون أخطاء!'
+          : ' 100% Launch Ready — High concurrency & sub-millisecond response!',
       });
       setRunning(false);
     }, 60);
@@ -289,7 +289,7 @@ function PreLaunchStressAndHostingPanel({ isAr }: { isAr: boolean }) {
       <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
         <div>
           <h2 style={{ margin: 0, color: '#065f46' }}>
-            🚀 {isAr ? 'مركز اختبار الضغط والسرعة وجاهزية الإطلاق والدومين (Pre-Launch Stress Benchmark)' : 'Pre-Launch Stress Test & Hosting Readiness'}
+             {isAr ? 'مركز اختبار الضغط والسرعة وجاهزية الإطلاق والدومين (Pre-Launch Stress Benchmark)' : 'Pre-Launch Stress Test & Hosting Readiness'}
           </h2>
           <p className="small muted" style={{ margin: '4px 0 0' }}>
             {isAr
@@ -309,8 +309,8 @@ function PreLaunchStressAndHostingPanel({ isAr }: { isAr: boolean }) {
               ? '⏳ جاري اختبار الضغط...'
               : '⏳ Running Stress Test...'
             : isAr
-            ? '⚡ تشغيل اختبار الضغط والسرعة الحي الآن'
-            : '⚡ Run Live Stress Test Now'}
+            ? ' تشغيل اختبار الضغط والسرعة الحي الآن'
+            : ' Run Live Stress Test Now'}
         </button>
       </div>
 
@@ -639,7 +639,7 @@ function AdminDrugImagesPanel() {
     <section className="card stack" style={{ padding: '18px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
         <div>
-          <h2 style={{ margin: '0 0 4px' }}>🖼️ {isAr ? 'إدارة صور الأدوية والعلب الأصلية' : 'Medicine Package Images Manager'}</h2>
+          <h2 style={{ margin: '0 0 4px' }}> {isAr ? 'إدارة صور الأدوية والعلب الأصلية' : 'Medicine Package Images Manager'}</h2>
           <p className="small muted" style={{ margin: 0 }}>
             {isAr
               ? 'ارفع صورة العلبة أو الصق رابطها المباشر ليتم حفظها سحابياً وظهورها لجميع المستخدمين فوراً.'
@@ -648,13 +648,13 @@ function AdminDrugImagesPanel() {
         </div>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           <span className="badge" style={{ background: '#ecfdf5', color: '#065f46', fontWeight: 800 }}>
-            ✅ {isAr ? `متوفر: ${stats.withImage.toLocaleString()}` : `Covered: ${stats.withImage.toLocaleString()}`}
+             {isAr ? `متوفر: ${stats.withImage.toLocaleString()}` : `Covered: ${stats.withImage.toLocaleString()}`}
           </span>
           <span className="badge" style={{ background: '#fef3c7', color: '#92400e', fontWeight: 800 }}>
             ⏳ {isAr ? `ناقص: ${stats.missing.toLocaleString()}` : `Missing: ${stats.missing.toLocaleString()}`}
           </span>
           <span className="badge" style={{ background: '#eff6ff', color: '#1e40af', fontWeight: 800 }}>
-            ☁️ {isAr ? `مرفوع سحابياً: ${stats.cloudOverrides}` : `Cloud: ${stats.cloudOverrides}`}
+             {isAr ? `مرفوع سحابياً: ${stats.cloudOverrides}` : `Cloud: ${stats.cloudOverrides}`}
           </span>
         </div>
       </div>
@@ -684,8 +684,8 @@ function AdminDrugImagesPanel() {
           }}
         >
           {onlyMissing
-            ? (isAr ? '🔍 عرض الأدوية بدون صورة فقط' : 'Missing Images Only')
-            : (isAr ? '📋 عرض جميع الأدوية' : 'All Medicines')}
+            ? (isAr ? ' عرض الأدوية بدون صورة فقط' : 'Missing Images Only')
+            : (isAr ? ' عرض جميع الأدوية' : 'All Medicines')}
         </button>
       </div>
 
@@ -718,7 +718,7 @@ function AdminDrugImagesPanel() {
                   const u = (urlInputs[item.i] || '').trim();
                   if (!u.startsWith('http')) return;
                   saveCustomDrugImage(item.i, u, true);
-                  setToast(isAr ? `✅ تم حفظ صورة ${item.a || item.n} سحابياً` : `✅ Saved ${item.n}`);
+                  setToast(isAr ? ` تم حفظ صورة ${item.a || item.n} سحابياً` : ` Saved ${item.n}`);
                   window.setTimeout(() => setToast(''), 3000);
                 }}
               >
@@ -728,7 +728,7 @@ function AdminDrugImagesPanel() {
                 className="btn outline"
                 style={{ padding: '6px 12px', fontSize: '0.82rem', cursor: 'pointer', margin: 0 }}
               >
-                📷 {isAr ? 'رفع صورة' : 'Upload'}
+                 {isAr ? 'رفع صورة' : 'Upload'}
                 <input
                   type="file"
                   accept="image/*"
@@ -740,7 +740,7 @@ function AdminDrugImagesPanel() {
                     const dataUrl = await compressDrugPhotoToDataUrl(file, 420);
                     if (dataUrl) {
                       saveCustomDrugImage(item.i, dataUrl, true);
-                      setToast(isAr ? `✅ تم ضغط وحفظ صورة ${item.a || item.n} سحابياً` : `✅ Uploaded ${item.n}`);
+                      setToast(isAr ? ` تم ضغط وحفظ صورة ${item.a || item.n} سحابياً` : ` Uploaded ${item.n}`);
                       window.setTimeout(() => setToast(''), 3000);
                     }
                   }}
