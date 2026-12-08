@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useLang } from './i18n';
 import { isNativePlatform } from './nativeAlarmService';
 import { BUILD_MARKER } from './buildMarker';
-import { APK_DIRECT_DOWNLOAD_URL } from './InstallPrompt';
 
 /**
  * In-app update banner for the installed Android app.
@@ -13,6 +12,8 @@ import { APK_DIRECT_DOWNLOAD_URL } from './InstallPrompt';
  * reading is already the newest build, so a banner there would be noise.
  */
 const MANIFEST_URL = 'https://dawaya.pages.dev/app-version.json';
+// Our own domain, not GitHub: this is the link a pharmacy owner can be given as-is.
+const APK_URL = 'https://dawaya.pages.dev/apk';
 const DISMISS_KEY = 'aa_update_dismissed_marker_v1';
 const CHECK_DELAY_MS = 3000;
 
@@ -67,9 +68,20 @@ export default function UpdateBanner() {
   };
 
   const download = () => {
+    // Inside the app the download and the installer are handed to Android, so one tap is enough.
+    // Anywhere else the file opens in the browser and the phone installs it from there.
+    const bridge = (window as any)?.AndroidAlarmBridge;
+    if (bridge && typeof bridge.installUpdate === 'function') {
+      try {
+        bridge.installUpdate(APK_URL);
+        return;
+      } catch {
+        /* fall through to the browser */
+      }
+    }
     try {
-      const opened = window.open(APK_DIRECT_DOWNLOAD_URL, '_blank');
-      if (!opened) window.location.href = APK_DIRECT_DOWNLOAD_URL;
+      const opened = window.open(APK_URL, '_blank');
+      if (!opened) window.location.href = APK_URL;
     } catch {
       /* ignore */
     }
