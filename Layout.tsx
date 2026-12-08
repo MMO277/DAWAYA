@@ -1284,6 +1284,9 @@ export default function Layout({ children }: { children: ReactNode }) {
     try {
       const capApp = (window as any)?.Capacitor?.Plugins?.App;
       if (capApp && typeof capApp.addListener === 'function') {
+        // Capacitor fires the JS listener AND a DOM 'backbutton' event for the same press, so the
+        // DOM listener stands down here: keeping both would run this handler twice and skip a page.
+        document.removeEventListener('backbutton', onHardwareBack, false);
         const sub = capApp.addListener('backButton', () => {
           onHardwareBack(new CustomEvent('backbutton'));
         });
