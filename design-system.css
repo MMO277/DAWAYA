@@ -501,3 +501,38 @@ header.top .dawaya-v2-tab-icon svg { width: 20px; height: 20px; opacity: 0.9; }
 
 .ds-ul { margin: 0; padding-inline-start: 1.15rem; display: grid; gap: 6px; }
 .ds-ul li { line-height: 1.75; }
+
+/* ------------------------------------------- home: the remaining chrome ---- */
+.modern-hero {
+  background: var(--ds-navy) !important;
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  box-shadow: none !important;
+}
+.symptom-quick-chip {
+  background: var(--ds-surface) !important;
+  border: 1px solid var(--ds-line-2) !important;
+  color: var(--ds-ink) !important;
+  font-weight: 500 !important;
+  border-radius: var(--ds-r-sm) !important;
+}
+.dawaya-mobile-role-strip {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding-block: var(--ds-s2) !important;
+}
+.dawaya-mobile-role-strip a,
+.dawaya-mobile-role-strip button {
+  border-radius: var(--ds-r-sm) !important;
+  font-weight: 600 !important;
+}
+
+/* cyan tints used by the older quick-link chips read as "generated"; take the
+   tint and the cyan text off them without touching the markup. */
+[style*="rgba(56, 189, 248"], [style*="rgba(56,189,248"] {
+  background: var(--ds-surface) !important;
+  border-color: var(--ds-line-2) !important;
+  color: var(--ds-ink) !important;
+}
+[style*="color: #7dd3fc"], [style*="color: rgb(125, 211, 252)"] { color: var(--ds-ink) !important; }
