@@ -200,7 +200,7 @@ export default function PediatricHelper() {
             type="search"
             value={pedQuery}
             onChange={(e) => setPedQuery(e.target.value)}
-            placeholder={isAr ? 'اكتب اسم الشراب أو النقط (مثال: سيتال، بروفين، تلفاست، فنتولين، أوجمنتين)...' : 'Type syrup or drops name (e.g. Cetal, Brufen, Telfast, Ventolin)...'}
+            placeholder={isAr ? 'اكتب اسم الشراب أو النقط...' : 'Type syrup or drops name (e.g. Cetal, Brufen, Telfast, Ventolin)...'}
           />
           {pedDawayaMatches.length > 0 && (
             <div className="grid" style={{ marginTop: '10px' }}>

@@ -1159,7 +1159,7 @@ export default function PregnancySafetyNavigator() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={tr(
                   lang,
-                  'ابحثي عن أي أكلة، مشروب، أو دواء (مثال: كبده، بنادول، تونة، قرفة، قطط، بروفين، رنجة، صبغة)...',
+                  'ابحثي عن أكلة أو دواء...',
                   'Search any food, medicine, or drink (e.g. liver, panadol, tuna, cinnamon, cats, brufen, hair dye)...'
                 )}
                 style={{

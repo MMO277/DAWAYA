@@ -1330,7 +1330,7 @@ export default function Scan() {
             }}
             placeholder={
               isAr
-                ? 'أو اكتب الحروف الباقية على الشريط المقطوع (مثال: AUGM أو CONC 5 أو كاتاف)...'
+                ? 'أو اكتب الحروف الباقية على الشريط...'
                 : 'Or type remaining letters on the cut strip (e.g. AUGM, CONC 5, CATAF)...'
             }
             style={{
@@ -1786,7 +1786,7 @@ export default function Scan() {
               id="bc"
               placeholder={
                 isAr
-                  ? 'مثال: Zithromax, Augmentin, زيثروماكس، أوجمنتين، 6221054003411...'
+                  ? 'مثال: Zithromax...'
                   : 'e.g. Zithromax, Augmentin, Ciprofar, 6221054003411...'
               }
               value={manual}

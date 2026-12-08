@@ -668,3 +668,11 @@ input[type="checkbox"], input[type="radio"], progress {
   display: block;
   height: calc(96px + env(safe-area-inset-bottom));
 }
+
+/* Lift the game HUD above the fixed dock */
+.ms-objective-bar {
+  bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+}
+.ms-scenario-grid {
+  padding-bottom: calc(110px + env(safe-area-inset-bottom)) !important;
+}
