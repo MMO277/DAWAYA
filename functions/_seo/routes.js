@@ -231,6 +231,7 @@ export const PRIVATE_PREFIXES = [
   '/orders',
   '/cart',
   '/tracker',
+  '/saved',
   '/pharmacy-portal',
   '/pharmacy-dashboard',
   '/warehouse-portal',

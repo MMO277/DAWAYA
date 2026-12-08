@@ -14,6 +14,7 @@ import FindMedicationPanel from './FindMedicationPanel';
 import Mechanism3DViewer from './Mechanism3DViewer';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { isSaved, removeMedicine, saveMedicine, subscribeSaved } from './savedMedicines';
 import { useLang } from './i18n';
 import { fetchOne, findLocalMedicine } from './medicinesApi';
 import { FIELD_LABELS, Medicine, pick, TextField, tr } from './types';
@@ -493,6 +494,21 @@ export default function MedicinePage() {
   const displayOrder = isProMode ? PRO_ORDER : PATIENT_ORDER;
   const idxItemSync = findDawayaIndexItemSync(id);
   const currentPriceEgp = dawayaRecord?.priceEgp ?? idxItemSync?.p ?? (commercialPackages[0]?.priceEgp || null);
+
+  const [savedToMine, setSavedToMine] = useState<boolean>(() => isSaved(id));
+  useEffect(() => {
+    setSavedToMine(isSaved(id));
+    return subscribeSaved(() => setSavedToMine(isSaved(id)));
+  }, [id]);
+  const handleToggleSaved = () => {
+    if (savedToMine) {
+      removeMedicine(id);
+      return;
+    }
+    saveMedicine(id, dawayaRecord ? (isAr ? dawayaRecord.brandNameAr : dawayaRecord.brandNameEn) || name : name);
+    setActionToast(isAr ? '⭐ اتحفظ في أدويتي. تقدر تضبط تذكير يومي من هناك.' : '⭐ Saved. Set a daily reminder from My medicines.');
+    window.setTimeout(() => setActionToast(''), 4500);
+  };
 
   const handleToggleWatchlist = () => {
     const medTitle = dawayaRecord
@@ -1122,6 +1138,15 @@ export default function MedicinePage() {
             }}
           >
             🛵 {isAr ? 'اطلب من صيدلية قريبة' : 'Find Nearby Pharmacy'}
+          </button>
+
+          <button
+            type="button"
+            className="btn small ghost"
+            onClick={handleToggleSaved}
+            style={savedToMine ? { background: '#138866', color: '#fff', borderColor: '#138866' } : undefined}
+          >
+            {savedToMine ? '⭐ ' + (isAr ? 'محفوظ في أدويتي ✓' : 'Saved ✓') : '⭐ ' + (isAr ? 'احفظ دوائي' : 'Save to my medicines')}
           </button>
 
           <button

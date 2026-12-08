@@ -5,6 +5,7 @@ import App from './App';
 import { LangProvider } from './i18n';
 import InstallPrompt from './InstallPrompt';
 import UpdateBanner from './UpdateBanner';
+import NativeRouteListener from './NativeRouteListener';
 import './styles.css';
 
 // Nested routes (e.g. /medicine/eg-2) used to resolve relative asset and data-chunk
@@ -73,6 +74,7 @@ const RouterTree = useHashRouting ? (
       <App />
       <InstallPrompt />
       <UpdateBanner />
+      <NativeRouteListener />
     </LangProvider>
   </HashRouter>
 ) : (

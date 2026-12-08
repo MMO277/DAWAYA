@@ -42,6 +42,7 @@ function lazyWithRetry<T extends ComponentType<any>>(
 
 // Lazy-loaded clinical tools, directories & pages
 const HomeMedicineCabinet = lazyWithRetry(() => import('./HomeMedicineCabinet'));
+const SavedMedicines = lazyWithRetry(() => import('./SavedMedicines'));
 const RamadanFastingClock = lazyWithRetry(() => import('./RamadanFastingClock'));
 const TravelMedKit = lazyWithRetry(() => import('./TravelMedKit'));
 const PatientDashboard = lazyWithRetry(() => import('./PatientDashboard'));
@@ -293,6 +294,7 @@ export default function App() {
                 <Route path="/allergy-checker" element={<AllergyChecker />} />
                 <Route path="/pediatric-helper" element={<PediatricHelper />} />
                 <Route path="/medicine/:id" element={<MedicinePage />} />
+                <Route path="/saved" element={<SavedMedicines />} />
                 <Route path="/articles" element={<Articles />} />
                 <Route path="/articles/:id" element={<ArticlePage />} />
                 <Route path="/quiz" element={<Quiz />} />
