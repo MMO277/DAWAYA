@@ -86,6 +86,18 @@ export default function UpdateBanner() {
     };
   }, []);
 
+  // The app can also sit on "installing" if the person cancels the Android installer: offer the button again.
+  useEffect(() => {
+    const back = () => {
+      if (document.visibilityState === 'visible') setPhase((p) => (p === 'installing' ? '' : p));
+    };
+    document.addEventListener('visibilitychange', back);
+    return () => document.removeEventListener('visibilitychange', back);
+  }, []);
+
+  const pct = phase.startsWith('progress:') ? Math.max(0, Math.min(100, Number(phase.slice(9)) || 0)) : -1;
+  const busy = pct >= 0 || phase === 'downloading' || phase === 'installing';
+
   if (!latest) return null;
 
   const dismiss = () => {
@@ -101,8 +113,10 @@ export default function UpdateBanner() {
     // Inside the app the download and the installer are handed to Android, so one tap is enough.
     // Anywhere else the file opens in the browser and the phone installs it from there.
     const bridge = (window as any)?.AndroidAlarmBridge;
+    if (busy) return;
     if (bridge && typeof bridge.installUpdate === 'function') {
       try {
+        setPhase('');
         bridge.installUpdate(APK_URL);
         return;
       } catch {
@@ -163,7 +177,11 @@ export default function UpdateBanner() {
             whiteSpace: 'nowrap',
           }}
         >
-          {phase === 'downloading'
+          {pct >= 0
+            ? ar ? `⏳ بيتحمّل ${pct}%` : `⏳ Downloading ${pct}%`
+            : phase === 'failed'
+              ? ar ? '⚠️ فشل التحميل، حاول تاني' : '⚠️ Download failed, tap to retry'
+            : phase === 'downloading'
             ? ar ? '⏳ بيتحمّل...' : '⏳ Downloading...'
             : phase === 'permission'
               ? ar ? '⚙️ اسمح بالتثبيت' : '⚙️ Allow installs'
@@ -189,6 +207,17 @@ export default function UpdateBanner() {
           ✕
         </button>
       </div>
+      {pct >= 0 && (
+        <div
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={pct}
+          style={{ flex: '1 1 100%', height: 6, borderRadius: 3, background: 'rgba(255,255,255,0.18)', overflow: 'hidden' }}
+        >
+          <div style={{ width: `${pct}%`, height: '100%', background: '#00BFD0', transition: 'width .2s linear' }} />
+        </div>
+      )}
     </div>
   );
 }

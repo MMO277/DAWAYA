@@ -285,6 +285,16 @@ jobs:
           receiver_tag = "        <receiver android:name=\".DoseAlarmReceiver\" android:enabled=\"true\" android:exported=\"true\" />\n    </application>"
           if ".DoseAlarmReceiver" not in xml and "</application>" in xml:
               xml = xml.replace("</application>", receiver_tag)
+          # FileProvider used only to hand the downloaded update APK (private cache folder) to the installer.
+          if ".UpdateFileProvider" not in xml and "</application>" in xml:
+              prov = '        <provider android:name=".UpdateFileProvider" android:authorities="${applicationId}.updates" android:exported="false" android:grantUriPermissions="true">\n            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/update_paths" />\n        </provider>\n    </application>'
+              xml = xml.replace("</application>", prov, 1)
+          import os
+          os.makedirs("android/app/src/main/res/xml", exist_ok=True)
+          with open("android/app/src/main/res/xml/update_paths.xml", "w") as f:
+              f.write('<?xml version="1.0" encoding="utf-8"?>\n<paths>\n    <cache-path name="updates" path="updates/" />\n</paths>\n')
+          with open("android/app/src/main/java/com/dawaya/health/UpdateFileProvider.java", "w") as f:
+              f.write("package com.dawaya.health;\n\npublic class UpdateFileProvider extends androidx.core.content.FileProvider {}\n")
           with open(p, "w") as f:
               f.write(xml)
           PYMANIFEST
@@ -742,9 +752,14 @@ jobs:
                   // whenever native code changes in a way the web code depends on.
                   @JavascriptInterface
                   public int nativeLevel() {
-                      return 1;
+                      return 2;
                   }
 
+                  private final java.util.concurrent.atomic.AtomicBoolean updateBusy = new java.util.concurrent.atomic.AtomicBoolean(false);
+
+                  // Downloads the APK into the app's private cache folder (no DownloadManager, nothing in the
+                  // public Downloads folder), reports progress to the page, then opens the system installer
+                  // on a FileProvider content URI.
                   @JavascriptInterface
                   public void installUpdate(final String url) {
                       runOnUiThread(() -> {
@@ -756,37 +771,64 @@ jobs:
                                   notifyJsUpdate("permission");
                                   return;
                               }
-                              final android.app.DownloadManager dm = (android.app.DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
-                              android.app.DownloadManager.Request req = new android.app.DownloadManager.Request(Uri.parse(url));
-                              req.setTitle("DAWAYA update");
-                              req.setMimeType("application/vnd.android.package-archive");
-                              req.setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-                              req.setDestinationInExternalFilesDir(MainActivity.this, android.os.Environment.DIRECTORY_DOWNLOADS, "DAWAYA-update.apk");
-                              final long id = dm.enqueue(req);
-                              notifyJsUpdate("downloading");
+                              if (!updateBusy.compareAndSet(false, true)) return;
+                              notifyJsUpdate("progress:0");
                               new Thread(() -> {
-                                  for (int i = 0; i < 600; i++) {
-                                      try { Thread.sleep(500); } catch (InterruptedException ignored) {}
-                                      android.database.Cursor c = dm.query(new android.app.DownloadManager.Query().setFilterById(id));
-                                      if (c == null) continue;
-                                      boolean has = c.moveToFirst();
-                                      int status = has ? c.getInt(c.getColumnIndexOrThrow(android.app.DownloadManager.COLUMN_STATUS)) : -1;
-                                      c.close();
-                                      if (status == android.app.DownloadManager.STATUS_SUCCESSFUL) {
-                                          Uri apk = dm.getUriForDownloadedFile(id);
-                                          if (apk != null) {
+                                  java.net.HttpURLConnection conn = null;
+                                  try {
+                                      java.io.File dir = new java.io.File(getCacheDir(), "updates");
+                                      if (!dir.exists()) dir.mkdirs();
+                                      final java.io.File out = new java.io.File(dir, "DAWAYA-update.apk");
+                                      if (out.exists()) out.delete();
+                                      conn = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                                      conn.setInstanceFollowRedirects(true);
+                                      conn.setConnectTimeout(15000);
+                                      conn.setReadTimeout(30000);
+                                      int code = conn.getResponseCode();
+                                      if (code != 200) throw new java.io.IOException("HTTP " + code);
+                                      final long total = conn.getContentLengthLong();
+                                      long done = 0;
+                                      int lastPct = -1;
+                                      byte[] buf = new byte[65536];
+                                      try (java.io.InputStream in = conn.getInputStream();
+                                           java.io.FileOutputStream fos = new java.io.FileOutputStream(out)) {
+                                          int n;
+                                          while ((n = in.read(buf)) != -1) {
+                                              fos.write(buf, 0, n);
+                                              done += n;
+                                              if (total > 0) {
+                                                  int pct = (int) (done * 100 / total);
+                                                  if (pct != lastPct) { lastPct = pct; notifyJsUpdate("progress:" + pct); }
+                                              }
+                                          }
+                                      }
+                                      if (out.length() < 1000000L || (total > 0 && out.length() != total)) {
+                                          throw new java.io.IOException("incomplete download: " + out.length() + " of " + total);
+                                      }
+                                      runOnUiThread(() -> {
+                                          try {
+                                              Uri apk = androidx.core.content.FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".updates", out);
                                               Intent open = new Intent(Intent.ACTION_VIEW);
                                               open.setDataAndType(apk, "application/vnd.android.package-archive");
                                               open.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
                                               startActivity(open);
                                               notifyJsUpdate("installing");
+                                          } catch (Throwable t) {
+                                              android.util.Log.e("DAWAYA-Update", "install launch failed", t);
+                                              notifyJsUpdate("failed");
                                           }
-                                          return;
-                                      }
-                                      if (status == android.app.DownloadManager.STATUS_FAILED) { notifyJsUpdate("failed"); return; }
+                                      });
+                                  } catch (Throwable t) {
+                                      android.util.Log.e("DAWAYA-Update", "download failed", t);
+                                      notifyJsUpdate("failed");
+                                  } finally {
+                                      try { if (conn != null) conn.disconnect(); } catch (Throwable ignored) {}
+                                      updateBusy.set(false);
                                   }
                               }).start();
                           } catch (Throwable t) {
+                              android.util.Log.e("DAWAYA-Update", "update start failed", t);
+                              updateBusy.set(false);
                               notifyJsUpdate("failed");
                           }
                       });
