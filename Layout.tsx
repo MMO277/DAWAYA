@@ -2089,7 +2089,8 @@ export default function Layout({ children }: { children: ReactNode }) {
                 </>
               )}
             </div>
-          </nav>
+    
+      </nav>
         </div>
       )}
 
@@ -2311,6 +2312,16 @@ export default function Layout({ children }: { children: ReactNode }) {
           <span>{tr(lang, 'الأدوية', 'Drugs', 'Médicaments', 'Fármacos')}</span>
         </NavLink>
 
+        <button
+          type="button"
+          className="dawaya-dock-item"
+          onClick={() => window.dispatchEvent(new CustomEvent('dawaya:open-assistant'))}
+          aria-label={tr(lang, 'افتح المساعد الصحي الذكي', 'Open the AI health assistant')}
+        >
+          <Icon name="sparkles" size={20} />
+          <span>{tr(lang, 'المساعد', 'Assistant', 'Assistant', 'Asistente')}</span>
+        </button>
+
         <NavLink
           to="/scan"
           className={({ isActive }) => `dawaya-dock-center-scan${isActive ? ' active' : ''}`}
@@ -2341,6 +2352,15 @@ export default function Layout({ children }: { children: ReactNode }) {
           </svg>
           <span>{tr(lang, 'العيادات', 'Clinics', 'Cliniques', 'Clínicas')}</span>
         </NavLink>
+        <button
+          type="button"
+          className="dawaya-dock-item dawaya-dock-item-sos"
+          onClick={() => window.dispatchEvent(new CustomEvent('dawaya:open-sos'))}
+          aria-label={tr(lang, 'طوارئ الإسعاف', 'Emergency SOS', 'Urgence', 'Emergencia')}
+        >
+          <Icon name="phoneCall" size={20} />
+          <span>{tr(lang, 'طوارئ', 'SOS', 'Urgence', 'SOS')}</span>
+        </button>
       </nav>
 
       <footer className="pro-footer">

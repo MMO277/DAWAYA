@@ -630,3 +630,20 @@ input[type="checkbox"], input[type="radio"], progress {
 .home-main .tag {
   border-radius: 999px !important;
 }
+
+/* Variant for approval: the assistant and the emergency action live in the dock */
+.floating-fab-stack {
+  display: none !important;
+}
+.dawaya-floating-bottom-dock {
+  grid-template-columns: 1fr 1fr 1fr 1.15fr 1fr 1fr 1fr !important;
+  padding: 0 6px !important;
+}
+.dawaya-floating-bottom-dock .dawaya-dock-item {
+  font-size: 0.66rem !important;
+  padding: 6px 2px !important;
+  gap: 3px !important;
+}
+.dawaya-dock-item-sos {
+  color: #fca5a5 !important;
+}

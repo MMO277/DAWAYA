@@ -121,6 +121,18 @@ export default function ChatWidget() {
 
   const [isOpen, setIsOpen] = useState(false);
   const [sosOpen, setSosOpen] = useState(false);
+  // The bottom dock can open the assistant or the emergency sheet
+  useEffect(() => {
+    const openAssistant = () => { setIsOpen(true); setSosOpen(false); };
+    const openSos = () => { setSosOpen(true); setIsOpen(false); };
+    window.addEventListener('dawaya:open-assistant', openAssistant);
+    window.addEventListener('dawaya:open-sos', openSos);
+    return () => {
+      window.removeEventListener('dawaya:open-assistant', openAssistant);
+      window.removeEventListener('dawaya:open-sos', openSos);
+    };
+  }, []);
+
   const [fabCollapsed, setFabCollapsed] = useState<boolean>(() => {
     try {
       return localStorage.getItem('dawaya_fab_collapsed_v1') === '1';
