@@ -553,7 +553,7 @@ jobs:
                                   try {
                                       androidx.credentials.Credential cred = result.getCredential();
                                       if (cred instanceof androidx.credentials.CustomCredential
-                                          && "com.google.android.libraries.identity.googleid.type.GOOGLE_ID_TOKEN_CREDENTIAL".equals(cred.getType())) {
+                                          && "com.google.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL".equals(cred.getType())) {
                                           com.google.android.libraries.identity.googleid.GoogleIdTokenCredential g =
                                               com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.createFrom(((androidx.credentials.CustomCredential) cred).getData());
                                           org.json.JSONObject o = new org.json.JSONObject();
@@ -562,7 +562,7 @@ jobs:
                                           o.put("email", g.getId());
                                           notifyJsGoogleCredential(o.toString());
                                       } else {
-                                          notifyJsGoogleCredentialError("unexpected-credential-type", String.valueOf(cred.getType()));
+                                          notifyJsGoogleCredentialError("unexpected-credential-type:" + String.valueOf(cred.getType()), String.valueOf(cred.getType()));
                                       }
                                   } catch (Throwable t) {
                                       notifyJsGoogleCredentialError("parse-failed", t.getClass().getSimpleName() + ": " + t.getMessage());
