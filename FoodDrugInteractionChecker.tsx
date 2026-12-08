@@ -277,7 +277,7 @@ export default function FoodDrugInteractionChecker() {
           type="search"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="🔍 ابحث باسم الأكلة أو المشروب أو الدواء (مثال: شاي، قهوة، لبن، عرقسوس، التروكسين، حديد، ماريفان، كتافلام)..."
+          placeholder="ابحث عن دواء أو أكلة..."
           style={{
             width: '100%',
             padding: '13px 16px',

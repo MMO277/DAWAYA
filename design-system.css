@@ -647,3 +647,14 @@ input[type="checkbox"], input[type="radio"], progress {
 .dawaya-dock-item-sos {
   color: #fca5a5 !important;
 }
+
+/* Site-wide button shape: actions are rounded rectangles, pills stay for inline chips, tags and persona tabs */
+.btn {
+  border-radius: 12px !important;
+}
+.dawaya-smart-select-trigger {
+  border-radius: 12px !important;
+}
+.ms-cam-reset-btn {
+  border-radius: 12px !important;
+}

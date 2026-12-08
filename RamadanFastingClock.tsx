@@ -186,7 +186,7 @@ export default function RamadanFastingClock() {
           type="search"
           value={searchQ}
           onChange={(e) => setSearchQ(e.target.value)}
-          placeholder={tr(lang, 'ابحث بالاسم (مثال: كونكور، جلوكوفاج، كونترولوك، لازيكس، أوجمنتين)...', 'Search medicine name...')}
+          placeholder={tr(lang, 'ابحث بالاسم (مثال: كونكور)...', 'Search medicine name...')}
         />
         {searchResults.length > 0 && (
           <div

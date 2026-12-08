@@ -221,7 +221,7 @@ export default function AirportBannedMedsScanner() {
           type="search"
           value={searchQ}
           onChange={(e) => setSearchQ(e.target.value)}
-          placeholder={isAr ? 'مثال: باور كابس، كونجستال، ليريكا، ترامادول، سولبادين، زولام، بنادول...' : 'e.g., Power Caps, Congestal, Lyrica, Tramadol, Panadol...'}
+          placeholder={isAr ? 'مثال: باور كابس، كونجستال...' : 'e.g., Power Caps, Congestal, Lyrica, Tramadol, Panadol...'}
         />
       </section>
 

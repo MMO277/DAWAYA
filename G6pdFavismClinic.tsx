@@ -145,7 +145,7 @@ export default function G6pdFavismClinic() {
               type="text"
               value={searchQ}
               onChange={(e) => setSearchQ(e.target.value)}
-              placeholder="ابحث عن أي دواء (مثال: سبترين، سيتال، بروفين، ماكروفيوران، أوجمنتين، نوفالجين)..."
+              placeholder="ابحث عن أي دواء (مثال: سبترين، سيتال...)"
               style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '2px solid #dc2626', fontWeight: 600, background: '#fff' }}
             />
           </div>

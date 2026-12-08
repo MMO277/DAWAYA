@@ -505,7 +505,7 @@ export default function Methodology() {
           onChange={(e) => setSearchQ(e.target.value)}
           placeholder={tr(
             lang,
-            'ابحث داخل المراجع (مثال: Perry, Brunner, WHO AWaRe, هيئة الدواء، الكلى، الأطفال، الكمادات)...',
+            'ابحث داخل المراجع (مثال: Perry, WHO...)',
             'Search references (e.g., Perry, Brunner, WHO AWaRe, EDA, renal, pediatric, chest physiotherapy)...'
           )}
           style={{

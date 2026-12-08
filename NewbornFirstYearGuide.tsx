@@ -824,7 +824,7 @@ export default function NewbornFirstYearGuide() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={tr(
                 lang,
-                'ابحثي عن أي طعام أو دواء للرضيع (مثال: عسل، لبن بقري، ينسون، مية، بروفين، أسبرين، مشاية، فيدروب)...',
+                'ابحثي عن طعام أو دواء للرضيع...',
                 'Search baby foods, meds, or habits (e.g. honey, cow milk, water, brufen, aspirin, walker)...'
               )}
               style={{

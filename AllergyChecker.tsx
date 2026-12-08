@@ -202,7 +202,7 @@ export default function AllergyChecker() {
                 onChange={(e) => setCustomDrugQuery(e.target.value)}
                 placeholder={
                   isAr
-                    ? 'اكتب اسم أي دواء (مثل: ون تو ثري، هاي بيوتك، أبيليفاي، دانسيترون)...'
+                    ? 'اكتب اسم أي دواء (مثل: ون تو ثري)'
                     : 'Type any medicine name (e.g. 1 2 3, Hibiotic, Abilify, Dansetron)...'
                 }
               />

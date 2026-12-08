@@ -341,7 +341,7 @@ export default function HomeMedicineCabinet() {
           onChange={(e) => setSearchQ(e.target.value)}
           placeholder={tr(
             lang,
-            'اكتب اسم الدواء المكتوب على ظهر الشريط (مثال: بنادول، كتافلام، واكسول، انتينال، كونكور، اوجمنتين)...',
+            'اكتب اسم الدواء على ظهر الشريط...',
             'Type medicine name printed on the blister pack...'
           )}
         />

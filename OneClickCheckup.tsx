@@ -350,7 +350,7 @@ export default function OneClickCheckup() {
               type="search"
               value={dawayaQuery}
               onChange={(e) => setDawayaQuery(e.target.value)}
-              placeholder={tr(lang, 'اكتب اسم أي دواء (مثال: كونكور، بنادول، جلوكوفاج، كونترولوك، أوجمنتين)...', 'Type any medicine brand or active ingredient...')}
+              placeholder={tr(lang, 'اكتب اسم أي دواء (مثال: كونكور)...', 'Type any medicine brand or active ingredient...')}
               style={{
                 width: '100%',
                 padding: '11px 14px',

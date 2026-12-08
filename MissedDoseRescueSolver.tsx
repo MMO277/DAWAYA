@@ -437,7 +437,7 @@ export default function MissedDoseRescueSolver() {
             type="search"
             value={medSearchQuery}
             onChange={(e) => setMedSearchQuery(e.target.value)}
-            placeholder={isAr ? 'مثال: فلاجيل، أوجمنتين، كونكور، إلتروكسين، جلوكوفاج، ماريفان، ياسمين...' : 'e.g., Flagyl, Augmentin, Concor, Eltroxin, Glucophage...'}
+            placeholder={isAr ? 'مثال: فلاجيل، أوجمنتين، كونكور...' : 'e.g., Flagyl, Augmentin, Concor, Eltroxin, Glucophage...'}
             style={{
               width: '100%',
               padding: '11px 14px',

@@ -381,7 +381,7 @@ export default function DoctorVisitPrep() {
               type="text"
               value={patientChiefComplaint}
               onChange={(e) => setPatientChiefComplaint(e.target.value)}
-              placeholder="مثال: وجع في الجنب اليمين، صداع نصفي، حموضة شديدة بعد الأكل..."
+              placeholder="مثال: وجع في الجنب اليمين"
               style={{ width: '100%', padding: '10px 14px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '0.92rem' }}
             />
           </div>
@@ -407,7 +407,7 @@ export default function DoctorVisitPrep() {
             type="text"
             value={userCustomQuestion}
             onChange={(e) => setUserCustomQuestion(e.target.value)}
-            placeholder="مثال: هل أقدر أصوم مع العلاج ده؟ هل الدواء ده بيتعارض مع الفيتامين؟"
+            placeholder="مثال: هل أقدر أصوم مع العلاج؟"
             style={{ width: '100%', padding: '10px 14px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '0.92rem' }}
           />
         </div>
