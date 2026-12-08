@@ -106,7 +106,6 @@ export default function ChatWidget() {
   const { indexItems: localDbMeds } = useDawayaDrugDatabase();
   const chatMemoryRef = useRef(createEmptyChatMemory());
   const location = useLocation();
-  const isOnAssistantPage = location.pathname.startsWith('/assistant');
   const isAr = lang === 'ar';
   const { user } = useAuth();
   const { profile, setProfile } = useSyncedHealthProfile();
@@ -131,42 +130,6 @@ export default function ChatWidget() {
       window.removeEventListener('dawaya:open-assistant', openAssistant);
       window.removeEventListener('dawaya:open-sos', openSos);
     };
-  }, []);
-
-  // Preview switch: ?dockVariant=1|2|3 picks which assistant/emergency treatment is shown
-  const [dockVariant] = useState<string>(() => {
-    try {
-      const v = new URLSearchParams(window.location.search).get('dockVariant');
-      return v === '2' || v === '3' ? v : '1';
-    } catch {
-      return '1';
-    }
-  });
-  useEffect(() => {
-    try {
-      document.body.setAttribute('data-dock-variant', dockVariant);
-    } catch {}
-  }, [dockVariant]);
-  const [fabHidden, setFabHidden] = useState(false);
-  // The floating assistant steps aside while the page scrolls down, and comes back on scroll up
-  useEffect(() => {
-    let lastY = window.scrollY;
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const y = window.scrollY;
-        const delta = y - lastY;
-        if (y < 120) setFabHidden(false);
-        else if (delta > 8) setFabHidden(true);
-        else if (delta < -8) setFabHidden(false);
-        lastY = y;
-        ticking = false;
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const [q, setQ] = useState('');
@@ -753,32 +716,7 @@ export default function ChatWidget() {
   };
 
   return (
-    <aside className={`chat-widget-root v${dockVariant}`} aria-label="Smart Assistant & Emergency Widget">
-      {!isOpen && !sosOpen && !isOnAssistantPage && (
-        <div className={`floating-fab-stack${fabHidden ? ' fab-stack-hidden' : ''}`} style={{ gap: '6px' }}>
-          <button
-            type="button"
-            className="chat-fab"
-            onClick={() => { setIsOpen(true); setSosOpen(false); }}
-            aria-label={isAr ? 'افتح المساعد الصحي الذكي' : 'Open Personal Health Assistant'}
-            title={isAr ? 'المساعد الصحي الذكي' : 'AI Health Assistant'}
-          >
-            <span className="fab-icon" style={{ display: 'inline-flex' }}><Icon name="sparkles" size={20} /></span>
-            <span className="fab-label">{isAr ? 'المساعد الصحي الذكي' : 'AI Health Assistant'}</span>
-            <span className="fab-badge"></span>
-          </button>
-          <button
-            type="button"
-            className="fab-sos-mini"
-            onClick={() => { setSosOpen(true); setIsOpen(false); }}
-            aria-label={tr(lang, `طوارئ الإسعاف (${emergency.number})`, `Emergency SOS (${emergency.number})`)}
-            title={tr(lang, `طوارئ ${emergency.number}`, `SOS ${emergency.number}`)}
-          >
-            {emergency.number}
-          </button>
-        </div>
-      )}
-
+    <aside className="chat-widget-root" aria-label="Smart Assistant & Emergency Widget">
       {sosOpen && (
         <div className="chat-popup sos-popup" role="dialog" aria-modal="true">
           <div className="popup-head sos-head">
