@@ -8170,3 +8170,9 @@ input[type='text'], input[type='number'], input[type='tel'], input[type='date'],
 @media (max-width: 768px) {
   .pro-hero { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
 }
+
+/* Ribbon edges fade instead of chopping a glyph in half */
+.quick-ribbon.dawaya-v2-ribbon {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+}
