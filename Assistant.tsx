@@ -203,7 +203,7 @@ function Inline({ text }: { text: string }) {
   return (
     <>
       {parts.map((part, i) =>
-        part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
+        part.startsWith('') && part.endsWith('') && part.length > 4 ? (
           <strong key={i}>{part.slice(2, -2)}</strong>
         ) : (
           <span key={i}>{part}</span>
