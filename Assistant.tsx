@@ -1050,7 +1050,7 @@ export default function Assistant() {
                         marginTop: '12px',
                         padding: '12px 14px',
                         borderRadius: '14px',
-                        background: 'linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%)',
+                        background: 'var(--ai-triage-bg)',
                         border: '1.5px solid #138866',
                       }}
                     >
@@ -1075,7 +1075,7 @@ export default function Assistant() {
                               padding: '7px 12px',
                               borderRadius: '12px',
                               border: '1.5px solid #0f766e',
-                              background: '#ffffff',
+                              background: 'var(--ai-triage-chip-bg)',
                               color: '#0D1F38',
                               fontWeight: 800,
                               fontSize: '0.8rem',

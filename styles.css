@@ -17,6 +17,8 @@
   --ai-text-strong: #0b3c5d;
   --ai-card-bg: #ffffff;
   --ai-card-line: #d3e4ea;
+  --ai-triage-bg: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+  --ai-triage-chip-bg: #ffffff;
 }
 * { box-sizing: border-box; }
 html {
@@ -251,6 +253,8 @@ legend { font-weight: 600; padding-inline: 6px; }
   --ai-text-strong: #bfe3d6;
   --ai-card-bg: #0f2438;
   --ai-card-line: #243b5e;
+  --ai-triage-bg: linear-gradient(135deg, #0f2b22 0%, #0d2438 100%);
+  --ai-triage-chip-bg: #12283f;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
