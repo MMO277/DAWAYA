@@ -139,7 +139,7 @@ export function applyGate<T extends Record<string, unknown>>(question: string, m
 
   const condLabels = conditions.map((c) => c.labelAr).join(' و');
   const leadAr = excludedNamesAr.length
-    ? `قبل أي دواء: إنت ذكرت ${condLabels}، ومعناها إن ${excludedNamesAr.join(' و ')} مش مناسبة ليك، فشيلتها من اللي تحت خالص.`
+    ? `قبل أي دواء: إنت ذكرت ${condLabels}، ومعناها إن ${excludedNamesAr.join(' و ')} مش مناسبة في الحالة دي، فشيلتها من اللي تحت خالص.`
     : warningRemovals > 0
     ? `قبل أي دواء: إنت ذكرت ${condLabels}، وفيه ${warningRemovals} دواء عليهم تحذير مسجّل في قاعدة البيانات مع الحالة دي، فشيلتهم من اللي تحت.`
     : `قبل أي دواء: إنت ذكرت ${condLabels}، فخد بالك إن ده بيغيّر الاختيار، وأي دواء تحت لازم يتأكد مع الصيدلي.`;
