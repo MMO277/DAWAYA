@@ -2144,7 +2144,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 </Link>
               )}
               {commerceState.featureFlags.deliveryAndCourierEnabled && (role === 'owner' || role === 'super_admin' || role === 'admin' || role === 'courier') && (
-                <Link to="/courier" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: '#0097A7', color: '#FFFFFF', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none' }}>
+                <Link to="/courier" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: '#00707D', color: '#FFFFFF', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none' }}>
                   <UnslopIcon name="truck" size={13} color="#FFFFFF" />
                   <span>{isAr ? 'وضع المندوب' : 'Courier'}</span>
                 </Link>
@@ -2155,13 +2155,13 @@ export default function Layout({ children }: { children: ReactNode }) {
                 </Link>
               )}
               {isPlatformAdminRole(role) && (
-                <Link to="/admin" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.3)', color: '#FFFFFF', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none' }}>
-                  <UnslopIcon name="shield" size={13} color="#CFD29D" />
+                <Link to="/admin" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(255,255,255,0.72)', border: '1px solid #B9C2CF', color: '#16233A', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none' }}>
+                  <UnslopIcon name="shield" size={13} color="#16233A" />
                   <span>{isAr ? 'لوحة الأدمن' : 'Admin'}</span>
                 </Link>
               )}
               {isPlatformAdminRole(role) && (
-                <Link to="/admin?tab=commerce_control" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: '#138866', border: '1px solid #6EE7B7', color: '#FFFFFF', fontWeight: 900, fontSize: '0.76rem', textDecoration: 'none' }}>
+                <Link to="/admin?tab=commerce_control" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: '#0E6E55', border: '1px solid #6EE7B7', color: '#FFFFFF', fontWeight: 900, fontSize: '0.76rem', textDecoration: 'none' }}>
                   <UnslopIcon name="settings" size={13} color="#FFFFFF" />
                   <span>{isAr ? 'التحكم في البيع والشراء' : 'Commerce control'}</span>
                 </Link>

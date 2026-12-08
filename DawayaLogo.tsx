@@ -119,7 +119,7 @@ export function DawayaFullWordmark({
 }) {
   const uid = useId().replace(/:/g, '');
   const clipId = `dawayaAwayaClip_${uid}`;
-  const height = Math.round((width * 200) / 600);
+  const height = Math.round((width * 200) / 640);
 
   const isDark = theme === 'dark' || theme === 'transparent-dark';
   const bgFill = theme === 'sage' ? '#D2D1A3' : theme === 'dark' ? '#101E36' : 'transparent';
@@ -131,7 +131,7 @@ export function DawayaFullWordmark({
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 600 200"
+      viewBox="0 0 640 200"
       width={width}
       height={height}
       fill="none"
@@ -151,25 +151,24 @@ export function DawayaFullWordmark({
       }}
     >
       {bgFill !== 'transparent' && (
-        <rect width="600" height="200" rx="22" fill={bgFill} />
+        <rect width="640" height="200" rx="22" fill={bgFill} />
       )}
       <defs>
         <clipPath id={clipId}>
-          <rect x="0" y="58" width="600" height="70" />
+          <rect x="0" y="58" width="640" height="70" />
         </clipPath>
       </defs>
 
       {/* Typography: AWAYA */}
       <g
         clipPath={`url(#${clipId})`}
-        transform="translate(96,0)"
+        transform="translate(130,0)"
         stroke={lettersColor}
         strokeWidth="8.2"
         strokeLinecap="square"
         strokeLinejoin="miter"
       >
-        <path d="M 140 58 V 130" />
-        <path d="M 140 58 H 158 A 36 36 0 0 1 158 130 H 140" />
+        <path d="M 60 130 V 58 H 113 L 131 94 L 113 130 H 60" />
         <path d="M 143 130 L 174 58 L 205 130" />
         <path d="M 153 106 H 195" strokeLinecap="butt" />
         <path d="M 208 56 L 231 128 L 256 59 L 281 128 L 304 56" />
@@ -243,7 +242,7 @@ export function DawayaFullWordmark({
 
       {/* Subtitle Underneath WAYA (Separate text nodes to prevent RTL bidi collision) */}
       <text
-        x="290"
+        x="350"
         y="156"
         fill={subColor}
         direction="ltr"

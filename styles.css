@@ -8176,3 +8176,13 @@ input[type='text'], input[type='number'], input[type='tel'], input[type='date'],
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
   mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
 }
+
+/* Header must fit at 360px: tighten the action cluster before anything can collide */
+@media (max-width: 400px) {
+  .header-actions { gap: 3px !important; flex-shrink: 1 !important; min-width: 0 !important; }
+  .header-actions .capsule-icon-btn {
+    min-width: 32px !important; width: 32px !important; height: 32px !important; padding: 0 !important;
+  }
+  .header-actions a, .header-actions button { font-size: 0.72rem !important; }
+  .dawaya-v2-title-text { font-size: 0.86rem !important; }
+}
