@@ -755,6 +755,7 @@ export default function Assistant() {
 
   async function handleDirectAudioMessage(audioBase64: string, audioMimeType: string) {
     setLoading(true);
+    const date = new Date().toLocaleDateString(isAr ? 'ar-EG' : 'en-GB');
     setVoiceNote(isAr ? '⏳ الذكاء الاصطناعي بيسمع الريكورد ويترجمه ويرد عليك...' : '⏳ Processing your voice message...');
     setMsgs((prev) => [
       ...prev,
@@ -772,7 +773,7 @@ export default function Assistant() {
             break;
           }
         }
-        return [...updated, { id: `${Date.now()}-b`, who: 'bot', text: cleanedReply }];
+        return [...updated, { id: `${Date.now()}-b`, who: 'bot', text: cleanedReply, date, isAi: true }];
       });
       setVoiceNote('');
       if (autoSpeak) {
@@ -788,6 +789,8 @@ export default function Assistant() {
           text: isAr
             ? 'معلش معرفتش أسمع الريكورد بوضوح أو الاتصال بالإنترنت ضعيف. ممكن تسجل تاني أو تكتب سؤالك؟'
             : 'Could not process the voice recording clearly. Please try again or type your question.',
+          date,
+          isAi: true,
         },
       ]);
     } finally {
