@@ -17,7 +17,7 @@ import {
   NavShieldSafetyVectorIcon,
 } from './DawayaVectorIcons';
 import { lazy, Suspense, ReactNode, useRef, useEffect, useState, useMemo } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { useLang, SUPPORTED_LANGS } from './i18n';
 import { Lang, localizeFallbackText, tr } from './types';
 import { useAuth, isPlatformAdminRole } from './authContext';
@@ -1126,9 +1126,12 @@ export default function Layout({ children }: { children: ReactNode }) {
   };
 
   const pageRef = useRef<HTMLDivElement>(null);
+  const navigationType = useNavigationType();
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    // Coming back to a page must land where the user left it: on a back/forward
+    // (POP) the browser restores the scroll itself, so forcing the top undoes it.
+    if (navigationType !== 'POP') window.scrollTo(0, 0);
+  }, [pathname, navigationType]);
 
   // Global Native App Toast Interceptor (converts raw browser alert() into sleek in-app toast)
   useEffect(() => {
