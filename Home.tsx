@@ -1360,35 +1360,35 @@ export default function Home() {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          padding: 8px 16px;
-          border-radius: 999px;
-          border: 1.5px solid rgba(255, 255, 255, 0.22);
-          background: rgba(255, 255, 255, 0.08);
+          padding: 7px 14px;
+          border-radius: 6px;
+          border: 1px solid rgba(255, 255, 255, 0.22);
+          background: transparent;
           color: #f8fafc !important;
           font-size: 0.84rem;
-          font-weight: 800;
+          font-weight: 500;
           cursor: pointer;
           transition: all 0.18s ease;
         }
         :root:not([data-theme="dark"]) .bento-persona-pill {
-          border-color: #cbd5e1;
-          background: #ffffff;
-          color: #0D1F38 !important;
+          border-color: #e3e8ef;
+          background: transparent;
+          color: #5b6b80 !important;
         }
         .bento-persona-pill:hover {
-          border-color: #10b981;
-          color: #10b981 !important;
+          border-color: #c7d0dc;
+          color: #16233a !important;
         }
         .bento-persona-pill.active {
-          background: #10b981 !important;
+          background: #0d1f38 !important;
           color: #ffffff !important;
-          border-color: #10b981 !important;
-          box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);
+          border-color: #0d1f38 !important;
+          box-shadow: none;
         }
         :root:not([data-theme="dark"]) .bento-persona-pill.active {
-          background: #059669 !important;
+          background: #0d1f38 !important;
           color: #ffffff !important;
-          border-color: #059669 !important;
+          border-color: #0d1f38 !important;
         }
         .bento-grid {
           display: grid;
@@ -1514,14 +1514,7 @@ export default function Home() {
         {activeCampaign && <SeasonalHeroDecorLayer visualKind={activeCampaign.visualKind} />}
         <div className="wrap modern-hero-inner">
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
-            <DawayaFullWordmark
-              width={255}
-              theme="sage"
-              style={{
-                border: '1.5px solid rgba(255, 255, 255, 0.35)',
-                boxShadow: '0 10px 28px rgba(16, 30, 54, 0.32)',
-              }}
-            />
+            <DawayaFullWordmark width={230} theme="transparent-dark" />
           </div>
           {activeCampaign && (
               <div

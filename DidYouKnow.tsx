@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLang } from './i18n';
+import Icon, { type IconName } from './Icon';
 import { Bi, pick, tr } from './types';
 
 type TipTheme =
@@ -301,78 +302,20 @@ const HEALTH_TIPS: IllustratedHealthTip[] = [
 ];
 
 function TipThemeIllustration({ theme }: { theme: TipTheme }) {
-  switch (theme) {
-    case 'cold_flu':
-      return (
-        <svg viewBox="0 0 80 80" width="52" height="52" aria-hidden="true">
-          <rect x="4" y="4" width="72" height="72" rx="18" fill="#e0f2fe" />
-          <path d="M40 16c-6 0-9 5-9 12v10c0 4-4 7-4 11 0 4 4 6 8 6h10c4 0 8-2 8-6 0-4-4-7-4-11V28c0-7-3-12-9-12z" fill="#0284c7" opacity="0.22" stroke="#0284c7" strokeWidth="2.5" />
-          <circle cx="54" cy="24" r="9" fill="#10b981" />
-          <path d="M50 24l3 3 5-5" stroke="#fff" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-        </svg>
-      );
-    case 'tea_iron':
-      return (
-        <svg viewBox="0 0 80 80" width="52" height="52" aria-hidden="true">
-          <rect x="4" y="4" width="72" height="72" rx="18" fill="#fef3c7" />
-          <path d="M20 34h26v16a10 10 0 01-10 10H30a10 10 0 01-10-10V34z" fill="#b45309" opacity="0.22" stroke="#b45309" strokeWidth="2.5" />
-          <path d="M46 38h5a5 5 0 010 10h-5" stroke="#b45309" strokeWidth="2.5" fill="none" />
-          <circle cx="56" cy="24" r="10" fill="#0D1F38" />
-          <path d="M56 19v6l4 2" stroke="#24C8B8" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-        </svg>
-      );
-    case 'stomach_nsaid':
-      return (
-        <svg viewBox="0 0 80 80" width="52" height="52" aria-hidden="true">
-          <rect x="4" y="4" width="72" height="72" rx="18" fill="#dcfce7" />
-          <path d="M35 16v12c0 5-12 6-12 18 0 10 8 16 18 16 11 0 18-7 18-17 0-9-7-15-15-15" fill="#138866" opacity="0.22" stroke="#138866" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M25 46l8 8 15-15" stroke="#059669" strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case 'heart_bp':
-      return (
-        <svg viewBox="0 0 80 80" width="52" height="52" aria-hidden="true">
-          <rect x="4" y="4" width="72" height="72" rx="18" fill="#fee2e2" />
-          <path d="M40 60S18 46 18 31a12 12 0 0122-7 12 12 0 0122 7c0 15-22 29-22 29z" fill="#dc2626" opacity="0.22" stroke="#dc2626" strokeWidth="2.5" />
-          <polyline points="22,38 32,38 36,28 42,46 47,35 58,35" fill="none" stroke="#dc2626" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case 'diabetes':
-      return (
-        <svg viewBox="0 0 80 80" width="52" height="52" aria-hidden="true">
-          <rect x="4" y="4" width="72" height="72" rx="18" fill="#ede9fe" />
-          <path d="M40 16s16 18 16 30a16 16 0 11-32 0c0-12 16-30 16-30z" fill="#6d28d9" opacity="0.22" stroke="#6d28d9" strokeWidth="2.5" />
-          <text x="40" y="52" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#5b21b6">15:15</text>
-        </svg>
-      );
-    case 'pediatric_fever':
-      return (
-        <svg viewBox="0 0 80 80" width="52" height="52" aria-hidden="true">
-          <rect x="4" y="4" width="72" height="72" rx="18" fill="#ffedd5" />
-          <circle cx="34" cy="30" r="11" fill="#ea580c" opacity="0.22" stroke="#ea580c" strokeWidth="2.5" />
-          <path d="M22 58c2-9 22-9 24 0" fill="#ea580c" opacity="0.2" stroke="#ea580c" strokeWidth="2.5" strokeLinecap="round" />
-          <rect x="52" y="20" width="8" height="32" rx="4" fill="#fff" stroke="#dc2626" strokeWidth="2.2" />
-          <circle cx="56" cy="52" r="6" fill="#dc2626" />
-        </svg>
-      );
-    case 'eye_drops':
-      return (
-        <svg viewBox="0 0 80 80" width="52" height="52" aria-hidden="true">
-          <rect x="4" y="4" width="72" height="72" rx="18" fill="#cffafe" />
-          <path d="M16 40s10-14 24-14 24 14 24 14-10 14-24 14-24-14-24-14z" fill="#0891b2" opacity="0.18" stroke="#0891b2" strokeWidth="2.5" />
-          <circle cx="40" cy="40" r="7" fill="#0891b2" />
-          <path d="M56 16l4 7a4 4 0 11-8 0l4-7z" fill="#0284c7" />
-        </svg>
-      );
-    default:
-      return (
-        <svg viewBox="0 0 80 80" width="52" height="52" aria-hidden="true">
-          <rect x="4" y="4" width="72" height="72" rx="18" fill="#d1fae5" />
-          <rect x="23" y="30" width="34" height="20" rx="10" transform="rotate(-35 40 40)" fill="#138866" opacity="0.24" stroke="#138866" strokeWidth="2.5" />
-          <line x1="34" y1="32" x2="46" y2="48" stroke="#138866" strokeWidth="2.5" />
-        </svg>
-      );
-  }
+  const icon: IconName =
+    theme === 'cold_flu' ? 'thermometer'
+    : theme === 'stomach_nsaid' ? 'pill'
+    : theme === 'heart_bp' ? 'heartPulse'
+    : theme === 'diabetes' ? 'activity'
+    : theme === 'pediatric_fever' ? 'baby'
+    : theme === 'eye_drops' ? 'eye'
+    : theme === 'antibiotic_course' ? 'pill'
+    : 'lightbulb';
+  return (
+    <span className="ds-tip-disc" aria-hidden="true">
+      <Icon name={icon} size={20} />
+    </span>
+  );
 }
 
 export default function DidYouKnow() {
@@ -396,16 +339,17 @@ export default function DidYouKnow() {
         alignItems: 'center',
         gap: '14px',
         padding: '13px 16px',
-        borderInlineStart: '5px solid #138866',
-        background: 'linear-gradient(135deg, rgba(19, 136, 102, 0.08) 0%, rgba(207, 210, 157, 0.14) 100%)',
+        border: '1px solid var(--ds-line)',
+        borderRadius: 'var(--ds-r-md)',
+        background: 'var(--ds-surface)',
       }}
     >
       <div style={{ flexShrink: 0 }}>
         <TipThemeIllustration theme={currentTip.theme} />
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#138866', marginBottom: '3px' }}>
-          💡 {tr(lang, 'نصيحة صحية يومية', 'Daily Health Tip')}
+        <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--ds-muted)', marginBottom: '4px' }}>
+          {tr(lang, 'نصيحة صحية يومية', 'Daily Health Tip')}
         </div>
         <p style={{ margin: 0, fontWeight: 700, fontSize: '0.92rem', lineHeight: 1.55 }}>
           {pick(currentTip.text, lang)}

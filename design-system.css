@@ -536,3 +536,19 @@ header.top .dawaya-v2-tab-icon svg { width: 20px; height: 20px; opacity: 0.9; }
   color: var(--ds-ink) !important;
 }
 [style*="color: #7dd3fc"], [style*="color: rgb(125, 211, 252)"] { color: var(--ds-ink) !important; }
+
+/* home: stats numerals and tip disc */
+.pro-metric-item strong { color: var(--ds-ink) !important; font-weight: 600 !important; }
+.ds-tip-disc {
+  width: 40px; height: 40px; border-radius: var(--ds-r-sm);
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ds-tint); color: var(--ds-ink);
+}
+
+/* home: metrics strip sits inside the navy hero */
+.pro-metrics-strip {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: var(--ds-r-md) !important;
+}
+.pro-metric-item strong { color: #ffffff !important; }

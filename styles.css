@@ -7149,21 +7149,19 @@ html[data-theme="dark"],
   --hero-bg: #07101c !important;
 }
 
-:root:not([data-theme="dark"]) .symptom-quick-chip {
-  color: #0369a1 !important;
-  background: #e0f2fe !important;
-  border-color: #7dd3fc !important;
+:root:not([data-theme="dark"]) .symptom-quick-chip,
+[data-theme="dark"] .symptom-quick-chip {
+  color: #16233a !important;
+  background: #ffffff !important;
+  border-color: #e3e8ef !important;
+  font-weight: 500 !important;
 }
 
-:root:not([data-theme="dark"]) .symptom-quick-chip:hover {
-  background: #bae6fd !important;
-  color: #075985 !important;
-}
-
+:root:not([data-theme="dark"]) .symptom-quick-chip:hover,
 [data-theme="dark"] .symptom-quick-chip:hover {
-  background: rgba(56, 189, 248, 0.28) !important;
-  color: #bae6fd !important;
-  border-color: #38bdf8 !important;
+  background: #f5f7fa !important;
+  color: #16233a !important;
+  border-color: #c7d0dc !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
