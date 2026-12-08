@@ -137,11 +137,23 @@ export function applyGate<T extends Record<string, unknown>>(question: string, m
 
   if (!conditions.length) return { conditions, kept: meds, removed: [], leadAr: null, leadEn: null };
 
+
+const AR_DIGITS = ['\u0660','\u0661','\u0662','\u0663','\u0664','\u0665','\u0666','\u0667','\u0668','\u0669'];
+function arNum(n: number): string {
+  return String(n).split('').map((d) => AR_DIGITS[Number(d)] ?? d).join('');
+}
+/** Arabic counted noun for 1 / 2 / 3-10 / 11+, with Arabic-Indic digits. */
+function countAr(n: number, one: string, two: string, few: string, many: string): string {
+  if (n === 1) return one;
+  if (n === 2) return two;
+  if (n >= 3 && n <= 10) return `${arNum(n)} ${few}`;
+  return `${arNum(n)} ${many}`;
+}
   const condLabels = conditions.map((c) => c.labelAr).join(' و');
   const leadAr = excludedNamesAr.length
     ? `قبل أي دواء: إنت ذكرت ${condLabels}، ومعناها إن ${excludedNamesAr.join(' و ')} مش مناسبة في الحالة دي، فشيلتها من اللي تحت خالص.`
     : warningRemovals > 0
-    ? `قبل أي دواء: إنت ذكرت ${condLabels}، وفيه ${warningRemovals} دواء عليهم تحذير مسجّل في قاعدة البيانات مع الحالة دي، فشيلتهم من اللي تحت.`
+    ? `قبل أي دواء: إنت ذكرت ${condLabels}، وفيه ${countAr(warningRemovals, 'دواء واحد عليه', 'دواءين عليهم', 'أدوية عليهم', 'دواء عليهم')} تحذير مسجّل في قاعدة البيانات مع الحالة دي، فشيلتهم من اللي تحت.`
     : `قبل أي دواء: إنت ذكرت ${condLabels}، فخد بالك إن ده بيغيّر الاختيار، وأي دواء تحت لازم يتأكد مع الصيدلي.`;
 
   const condLabelsEn = conditions.map((c) => c.labelEn).join(' and ');

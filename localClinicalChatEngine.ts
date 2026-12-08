@@ -125,6 +125,23 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  },
 ];
 
+
+/**
+ * A search hit is only usable if it actually relates to the keyword. The failure this guards
+ * against: the cold brand keyword "123" fuzzy-matched "اوميجراند 1230 مجم" (fish oil), which then
+ * survived the safety gate and became the only product offered for a blood-pressure cold question.
+ * Pure-number keywords must appear as a standalone number, never inside a longer one.
+ */
+function isRelevantPick(m: DawayaCompactIndexItem, kw: string): boolean {
+ const name = `${m.a || ''} ${m.n || ''} ${m.g || ''}`.toLowerCase();
+ const k = String(kw || '').trim().toLowerCase();
+ if (!k) return false;
+ if (/^[0-9]+$/.test(k)) {
+ return new RegExp(`(^|[^0-9])${k}([^0-9]|$)`).test(name);
+ }
+ return name.includes(k) || name.includes(k.replace(/\s+/g, ''));
+}
+
 function pickRealMedsForKeywords(
  allMeds: DawayaCompactIndexItem[],
  keywords: string[]
@@ -133,7 +150,7 @@ function pickRealMedsForKeywords(
  const seen = new Set<string>();
  for (const kw of keywords) {
  const res = getDawayaSearchSuggestions(allMeds, kw, 4).items || [];
- const best = res.find((m) => m && !seen.has(m.i) && Number(m.p) > 0) || res[0];
+ const best = res.find((m) => m && !seen.has(m.i) && Number(m.p) > 0 && isRelevantPick(m, kw)) || res.find((m) => m && !seen.has(m.i) && isRelevantPick(m, kw));
  if (best && !seen.has(best.i)) {
  seen.add(best.i);
  picked.push(best);
