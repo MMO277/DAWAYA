@@ -21,6 +21,7 @@ export default function UpdateBanner() {
   const { lang } = useLang();
   const ar = lang === 'ar';
   const [latest, setLatest] = useState<{ marker: string } | null>(null);
+  const [phase, setPhase] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -53,6 +54,14 @@ export default function UpdateBanner() {
       cancelled = true;
       window.clearTimeout(timer);
       document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, []);
+
+  // The app reports back while it downloads and while the installer opens.
+  useEffect(() => {
+    (window as any).__onAndroidUpdate = (state: string) => setPhase(state);
+    return () => {
+      delete (window as any).__onAndroidUpdate;
     };
   }, []);
 
@@ -133,7 +142,13 @@ export default function UpdateBanner() {
             whiteSpace: 'nowrap',
           }}
         >
-          {ar ? '⬇️ تحديث الآن' : '⬇️ Update now'}
+          {phase === 'downloading'
+            ? ar ? '⏳ بيتحمّل...' : '⏳ Downloading...'
+            : phase === 'permission'
+              ? ar ? '⚙️ اسمح بالتثبيت' : '⚙️ Allow installs'
+              : phase === 'installing'
+                ? ar ? '📦 جاري التثبيت' : '📦 Installing'
+                : ar ? '⬇️ تحديث الآن' : '⬇️ Update now'}
         </button>
         <button
           type="button"
