@@ -2407,7 +2407,6 @@ export default function Layout({ children }: { children: ReactNode }) {
                   href={`tel:${emergency.number}`}
                   style={{ color: '#fca5a5', fontWeight: 700, textDecoration: 'none' }}
                 >
-                  🚑{' '}
                   {tr(
                     lang,
                     `طوارئ الإسعاف (${emergency.flag} ${countryName}): ${emergency.number}`,
@@ -2423,7 +2422,19 @@ export default function Layout({ children }: { children: ReactNode }) {
 
         <div className="wrap" style={{ marginTop: '18px', paddingTop: '14px', borderTop: '1px solid rgba(255,255,255,0.12)' }}>
           <Disclaimer compact />
-          <div className="small" style={{ textAlign: 'center', color: '#94a3b8', marginTop: '8px' }}>
+          <div className="small" style={{ textAlign: 'center', color: 'rgba(255,255,255,0.75)', marginTop: '8px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px', justifyContent: 'center', alignItems: 'center', marginBottom: '8px' }}>
+              <strong style={{ color: '#ffffff', fontWeight: 600 }}>دوايا | DAWAYA</strong>
+              <a href="mailto:albrnsmstfy279@gmail.com" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>
+                albrnsmstfy279@gmail.com
+              </a>
+              <Link to="/terms" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>
+                {tr(lang, 'شروط الاستخدام', 'Terms of Use', 'Conditions', 'Términos')}
+              </Link>
+              <Link to="/privacy" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>
+                {tr(lang, 'سياسة الخصوصية', 'Privacy Policy', 'Confidentialité', 'Privacidad')}
+              </Link>
+            </div>
             © {new Date().getFullYear()} {t('appName')}
           </div>
         </div>
