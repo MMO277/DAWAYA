@@ -17,6 +17,7 @@ import {
   NavShieldSafetyVectorIcon,
 } from './DawayaVectorIcons';
 import { lazy, Suspense, ReactNode, useRef, useEffect, useState, useMemo } from 'react';
+import Icon from './Icon';
 import { Link, NavLink, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { useLang, SUPPORTED_LANGS } from './i18n';
 import { Lang, localizeFallbackText, tr } from './types';
@@ -427,7 +428,7 @@ function SmartCrossClinicSafetyBanner() {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <span style={{ fontSize: '1.4rem' }}>🚨</span>
+        <Icon name="circleAlert" size={22} />
         <div style={{ fontSize: '0.88rem', fontWeight: 800 }}>
           {isAr
             ? `تنبيه تعارض دوائي ذكي بين أدويتك الحالية: ${topFinding?.title?.ar || topFinding?.title?.en || 'يرجى مراجعة الصيدلي'}`
@@ -1690,12 +1691,20 @@ export default function Layout({ children }: { children: ReactNode }) {
 
             {/* Language, Theme & Sign-Out moved cleanly into My Account (/account) */}
             <Link
+              to="/family-care"
+              className="capsule-icon-btn"
+              aria-label={tr(lang, 'الرعاية العائلية', 'Family Care', 'Soins familiaux', 'Cuidado familiar')}
+              title={tr(lang, 'الرعاية العائلية', 'Family Care', 'Soins familiaux', 'Cuidado familiar')}
+            >
+              <Icon name="users" size={18} />
+            </Link>
+            <Link
               to="/account"
               className="capsule-icon-btn"
               aria-label={tr(lang, 'حسابي والإعدادات', 'My Account & Settings', 'Mon compte et paramètres', 'Mi cuenta y ajustes')}
               title={tr(lang, 'حسابي والإعدادات (اللغة، الوضع الليلي، الخروج)', 'My Account & Settings (language, theme, logout)', 'Mon compte et paramètres', 'Mi cuenta y ajustes')}
             >
-              <span aria-hidden="true">⚙️</span>
+              <Icon name="settings" size={18} />
             </Link>
             <button
               type="button"
@@ -1907,7 +1916,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 onClick={() => closeDrawer(false)}
                 className={({ isActive }) => `drawer-item ${isActive ? 'active' : ''}`}
               >
-                <span className="item-icon" aria-hidden="true">🏠</span>
+                <span className="item-icon" aria-hidden="true"><Icon name="house" size={18} /></span>
                 <span className="item-title">{t('navHome')}</span>
                 <span className="item-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
               </NavLink>
@@ -1919,7 +1928,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 className={({ isActive }) => `drawer-item ${isActive ? 'active' : ''}`}
                 style={{ border: '1px solid rgba(20, 184, 166, 0.4)', background: 'rgba(20, 184, 166, 0.12)' }}
               >
-                <span className="item-icon" aria-hidden="true">📚</span>
+                <span className="item-icon" aria-hidden="true"><Icon name="bookOpen" size={18} /></span>
                 <span className="item-title">
                   {tr(lang, 'موسوعة المصادر والمراجع العلمية للموقع', 'Complete Website Scientific References', 'Sources & Références Scientifiques', 'Fuentes y Referencias Científicas')}
                 </span>
@@ -1998,7 +2007,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                   void import("./OnboardingTour").then((m) => m.triggerOnboardingTourManually());
                 }}
               >
-                <span className="item-icon" aria-hidden="true">🧭</span>
+                <span className="item-icon" aria-hidden="true"><Icon name="compass" size={18} /></span>
                 <span className="item-title">
                   {tr(lang, 'جولة تعريفية سريعة بالتطبيق', 'Quick App Walkthrough Tour')}
                 </span>
@@ -2012,7 +2021,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                   void import("./AppUpdateManager").then((m) => m.triggerUpdateCheckerManually());
                 }}
               >
-                <span className="item-icon" aria-hidden="true">🔄</span>
+                <span className="item-icon" aria-hidden="true"><Icon name="refreshCw" size={18} /></span>
                 <span className="item-title">
                   {tr(lang, 'فحص وتثبيت تحديثات التطبيق', 'Check for In-App Updates')}
                 </span>
@@ -2024,7 +2033,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                   onClick={() => closeDrawer(false)}
                   className={({ isActive }) => `drawer-item admin ${isActive ? 'active' : ''}`}
                 >
-                  <span className="item-icon" aria-hidden="true">⚙️</span>
+                  <span className="item-icon" aria-hidden="true"><Icon name="settings" size={18} /></span>
                   <span className="item-title">{t('navAdmin')}</span>
                   <span className="item-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
                 </NavLink>
@@ -2035,7 +2044,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 onClick={() => closeDrawer(false)}
                 className={({ isActive }) => `drawer-item ${isActive ? 'active' : ''}`}
               >
-                <span className="item-icon" aria-hidden="true">⚙️</span>
+                <span className="item-icon" aria-hidden="true"><Icon name="settings" size={18} /></span>
                 <span className="item-title">
                   {tr(lang, 'حسابي والإعدادات (اللغة والوضع الليلي)', 'My Account & Settings (language, theme)', 'Mon compte et paramètres', 'Mi cuenta y ajustes')}
                 </span>
@@ -2053,7 +2062,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                       handleExitGuestMode();
                     }}
                   >
-                    <span className="item-icon" aria-hidden="true">👤</span>
+                    <span className="item-icon" aria-hidden="true"><Icon name="user" size={18} /></span>
                     <span className="item-title">
                       {tr(lang, 'تسجيل الدخول وحفظ البيانات', 'Sign In & Save Records', 'Connexion', 'Iniciar sesión')}
                     </span>
@@ -2073,7 +2082,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                       setShowLogoutModal(true);
                     }}
                   >
-                    <span className="item-icon" aria-hidden="true">🚪</span>
+                    <span className="item-icon" aria-hidden="true"><Icon name="logOut" size={18} /></span>
                     <span className="item-title">{tr(lang, 'تسجيل الخروج', 'Logout', 'Déconnexion', 'Cerrar sesión')}</span>
                     <span className="item-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
                   </button>
@@ -2276,13 +2285,6 @@ export default function Layout({ children }: { children: ReactNode }) {
 
       {/* Professional Academic & Medical Footer on All Pages */}
       
-      {/* Quick Family Care Floating Shortcut */}
-      <div className="dawaya-quick-access-strip no-print" dir={isAr ? 'rtl' : 'ltr'}>
-        <NavLink to="/family-care" className="dawaya-qa-pill">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span>{tr(lang, 'الرعاية العائلية', 'Family Care', 'Famille', 'Familia')}</span>
-        </NavLink>
-      </div>
 
       {/* Floating Glass Bottom Navigation Dock for Mobile & Desktop */}
       <nav
