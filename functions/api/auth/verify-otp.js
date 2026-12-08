@@ -54,6 +54,18 @@ async function verifyChallenge(token, secret) {
   return JSON.parse(jsonStr);
 }
 
+async function hmacSha256Hex(secret, text) {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 function pemToArrayBuffer(pem) {
   const cleaned = pem.replace(/-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\s+/g, '');
   const bin = atob(cleaned);
@@ -171,7 +183,7 @@ export async function onRequestPost(context) {
       return new Response(JSON.stringify({ ok: false, error: 'OTP_EXPIRED' }), { status: 400, headers });
     }
 
-    const expectedHash = await sha256Hex(`${email}:${otp}`);
+    const expectedHash = await hmacSha256Hex(signingSecret, `${email}:${otp}`);
     if (!constantTimeEqual(expectedHash, String(payload.otpHash || ''))) {
       tokenFailCounts.set(challengeToken, (tokenFailCounts.get(challengeToken) || 0) + 1);
       return new Response(JSON.stringify({ ok: false, error: 'INVALID_OTP' }), { status: 400, headers });

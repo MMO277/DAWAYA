@@ -48,6 +48,18 @@ async function signChallenge(payloadObj, secret) {
   return `${payloadB64}.${sigB64}`;
 }
 
+async function hmacSha256Hex(secret, text) {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 function generateSixDigitOtp() {
   const arr = new Uint32Array(1);
   crypto.getRandomValues(arr);
@@ -217,7 +229,9 @@ export async function onRequestPost(context) {
     }
 
     const otp = generateSixDigitOtp();
-    const otpHash = await sha256Hex(`${email}:${otp}`);
+    // Keyed hash: without the server secret the challenge token cannot be brute-forced
+  // back to the 6-digit code (900k plain SHA-256 takes well under a second).
+  const otpHash = await hmacSha256Hex(signingSecret, `${email}:${otp}`);
     const exp = Date.now() + 10 * 60 * 1000;
     const challengeToken = await signChallenge({ email, otpHash, exp }, signingSecret);
 
