@@ -265,7 +265,7 @@ export default function AccountPage() {
               style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%' }}
             />
           </label>
-          <p style={{ margin: 0, fontSize: '0.74rem', color: '#64748B', lineHeight: 1.6 }}>
+          <p style={{ margin: 0, fontSize: '0.74rem', color: '#5b6b80', lineHeight: 1.6 }}>
              {isAr
               ? 'رقم الموبايل والعنوان بيتحفظوا على جهازك، وبيتبعتوا للصيدلية بس لما تعمل طلب. تقدر تمسحهم في أي وقت بتفضية الخانة وحفظ التعديلات.'
               : 'Your phone number and address are stored on this device and are only sent to the pharmacy when you place an order. You can clear them any time by emptying the field and saving.'}
@@ -274,7 +274,7 @@ export default function AccountPage() {
             type="button"
             disabled={savingProfile}
             onClick={() => void handleSaveProfile()}
-            style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 16px', fontWeight: 900, fontSize: '0.86rem', cursor: 'pointer' }}
+            style={{ background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 16px', fontWeight: 900, fontSize: '0.86rem', cursor: 'pointer' }}
           >
             {savingProfile ? (isAr ? 'جاري الحفظ...' : 'Saving...') : isAr ? 'حفظ التعديلات ✓' : 'Save Changes ✓'}
           </button>
@@ -318,7 +318,7 @@ export default function AccountPage() {
                   type="button"
                   disabled={savingPass}
                   onClick={() => void handleUpdatePassword()}
-                  style={{ flex: 1, minWidth: '160px', background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 14px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}
+                  style={{ flex: 1, minWidth: '160px', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 14px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}
                 >
                   {savingPass ? (isAr ? 'جاري التحديث...' : 'Updating...') : isAr ? 'تحديث كلمة المرور' : 'Update Password'}
                 </button>
@@ -370,7 +370,7 @@ export default function AccountPage() {
                   padding: '6px 12px',
                   borderRadius: '10px',
                   border: lang === item.code ? 'none' : '1px solid #CBD5E1',
-                  background: lang === item.code ? '#138866' : '#F8FAFC',
+                  background: lang === item.code ? '#0a6b4e' : '#F8FAFC',
                   color: lang === item.code ? '#FFFFFF' : '#334155',
                   fontSize: '0.78rem',
                   fontWeight: 800,
@@ -397,7 +397,7 @@ export default function AccountPage() {
                 padding: '6px 14px',
                 borderRadius: '10px',
                 border: dark ? 'none' : '1px solid #CBD5E1',
-                background: dark ? '#138866' : '#F8FAFC',
+                background: dark ? '#0a6b4e' : '#F8FAFC',
                 color: dark ? '#FFFFFF' : '#334155',
                 fontSize: '0.78rem',
                 fontWeight: 800,
@@ -415,7 +415,7 @@ export default function AccountPage() {
                 padding: '6px 14px',
                 borderRadius: '10px',
                 border: !dark ? 'none' : '1px solid #CBD5E1',
-                background: !dark ? '#138866' : '#F8FAFC',
+                background: !dark ? '#0a6b4e' : '#F8FAFC',
                 color: !dark ? '#FFFFFF' : '#334155',
                 fontSize: '0.78rem',
                 fontWeight: 800,
@@ -447,7 +447,7 @@ export default function AccountPage() {
           </button>
         )}
       </section>
-    <div style={{ textAlign: 'center', fontSize: '0.62rem', color: '#94A3B8', padding: '14px 0' }}>{BUILD_MARKER}</div>
+    <div style={{ textAlign: 'center', fontSize: '0.62rem', color: '#5b6b80', padding: '14px 0' }}>{BUILD_MARKER}</div>
       </main>
   );
 }

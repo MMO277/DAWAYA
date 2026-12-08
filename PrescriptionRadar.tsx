@@ -1499,7 +1499,7 @@ export default function PrescriptionRadar() {
                     key={i}
                     className="badge"
                     style={{
-                      background: '#0284c7',
+                      background: '#0369a1',
                       color: '#fff',
                       padding: '6px 12px',
                       fontSize: '0.88rem',
@@ -1573,7 +1573,7 @@ export default function PrescriptionRadar() {
                 className="card"
                 style={{
                   cursor: 'pointer',
-                  border: active ? '2px solid #0284c7' : '1px solid var(--line)',
+                  border: active ? '2px solid #0369a1' : '1px solid var(--line)',
                   background: active ? 'rgba(2, 132, 199, 0.06)' : undefined,
                   transition: 'all 0.15s ease',
                 }}
@@ -1670,7 +1670,7 @@ export default function PrescriptionRadar() {
                 flexWrap: 'wrap',
                 gap: '14px',
                 alignItems: 'flex-start',
-                borderInlineStart: '4px solid #0284c7',
+                borderInlineStart: '4px solid #0369a1',
                 background: 'var(--bg-subtle, #f8fafc)',
               }}
             >
@@ -1678,7 +1678,7 @@ export default function PrescriptionRadar() {
                 style={{
                   minWidth: '115px',
                   padding: '8px 10px',
-                  background: '#0284c7',
+                  background: '#0369a1',
                   color: '#fff',
                   borderRadius: '10px',
                   textAlign: 'center',
@@ -1713,7 +1713,7 @@ export default function PrescriptionRadar() {
       </section>
 
       {/* Step 5: Integrated Cross-Device Saved Prescriptions & Treatment Journey */}
-      <section className="card stack no-print" style={{ borderTop: '4px solid #0284c7' }}>
+      <section className="card stack no-print" style={{ borderTop: '4px solid #0369a1' }}>
         <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px' }}>
           <div>
             <h2 style={{ margin: 0 }}>
