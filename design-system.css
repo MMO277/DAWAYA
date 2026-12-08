@@ -649,7 +649,13 @@ input[type="checkbox"], input[type="radio"], progress {
 }
 
 /* Site-wide button shape: actions are rounded rectangles, pills stay for inline chips, tags and persona tabs */
-.btn {
+body .btn,
+body .btn.btn,
+body button.btn,
+body a.btn,
+body .btn-secondary,
+body .btn-listen-all,
+body .btn-resume {
   border-radius: 12px !important;
 }
 .dawaya-smart-select-trigger {
