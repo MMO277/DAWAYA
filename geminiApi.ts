@@ -1,4 +1,5 @@
 import { dawayaIndexItemToCommercialProduct, ensureDawayaDatabaseLoaded, findDawayaIndexItemSync, isPureGenericIngredientQuery } from './dawayaDrugDatabaseService';
+import { stripInternalAiArtifacts } from './aiReplySanitizer';
 
 // ── Rate Limiting & Anti-Flood Security Guard ──
 const AI_CALL_HISTORY: number[] = [];
@@ -357,7 +358,7 @@ export function isCustomApiKey(): boolean {
 export function cleanAssistantMarkdown(raw: string): string {
   if (!raw) return '';
   let preservedActionTag = '';
-  let workingRaw = raw
+  let workingRaw = stripInternalAiArtifacts(raw)
     .replace(/<think>[\s\S]*?<\/think>/gi, '')
     .replace(/<\/?think>/gi, '')
     .trim();
