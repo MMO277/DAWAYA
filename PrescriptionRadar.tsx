@@ -1237,7 +1237,7 @@ export default function PrescriptionRadar() {
       return (
         <div className="radar-sync-bar saving">
           <strong>
-            ⏳{' '}
+            {' '}
             {isAr
               ? 'جارٍ حفظ التعديلات في السحابة (Cloud Firestore)...'
               : 'Saving changes to Cloud Firestore...'}
@@ -1707,7 +1707,7 @@ export default function PrescriptionRadar() {
              {isAr ? 'فتح النشرة السريرية الكاملة للمضاد الحيوي ' : 'Open Full Antibiotic Monograph '}
           </Link>
           <Link to="/tracker" className="btn ghost">
-            ⏱ {isAr ? 'فتح صفحة متابع الكورس المستقلة' : 'Open Standalone Course Tracker'}
+             {isAr ? 'فتح صفحة متابع الكورس المستقلة' : 'Open Standalone Course Tracker'}
           </Link>
         </div>
       </section>
@@ -2049,7 +2049,7 @@ export default function PrescriptionRadar() {
                     </div>
                     <div className="kpi-item upcoming">
                       <span className="kpi-num">{upcomingCount}</span>
-                      <span className="kpi-label">{isAr ? 'قادمة ⏳' : 'Upcoming ⏳'}</span>
+                      <span className="kpi-label">{isAr ? 'قادمة ' : 'Upcoming '}</span>
                     </div>
                     <div className="kpi-item unconfirmed">
                       <span className="kpi-num">{unconfirmedCount}</span>
@@ -2115,10 +2115,10 @@ export default function PrescriptionRadar() {
                               return (
                                 <div key={dose.id} className={`dose-item ${status}`}>
                                   <div className="dose-left">
-                                    <span className="dose-time">⏰ {formatTime12Hour(timeDisplay, isAr)}</span>
+                                    <span className="dose-time"> {formatTime12Hour(timeDisplay, isAr)}</span>
                                     <span className={`status-pill ${status}`}>
                                       {status === 'taken' && (isAr ? 'تم أخذها ' : 'Taken ')}
-                                      {status === 'upcoming' && (isAr ? 'قادمة ⏳' : 'Upcoming ⏳')}
+                                      {status === 'upcoming' && (isAr ? 'قادمة ' : 'Upcoming ')}
                                       {status === 'unconfirmed' &&
                                         (isAr ? 'لم تُسجّل (متأخرة غير مؤكدة) ' : 'Missing Record (Unconfirmed) ')}
                                       {status === 'missed' &&
@@ -2472,7 +2472,7 @@ export default function PrescriptionRadar() {
                                   (isAr
                                     ? 'سجل مفقود — متأخرة غير مؤكدة '
                                     : 'Missing Record — Overdue Unconfirmed ')}
-                                {st === 'upcoming' && (isAr ? 'قادمة في الجدول ⏳' : 'Upcoming Scheduled ⏳')}
+                                {st === 'upcoming' && (isAr ? 'قادمة في الجدول ' : 'Upcoming Scheduled ')}
                               </td>
                               <td>
                                 {st === 'taken'
@@ -2578,7 +2578,7 @@ export default function PrescriptionRadar() {
 
                 {ocrLoading && (
                   <div className="ocr-status-banner loading" style={{ marginTop: '10px' }}>
-                    ⏳{' '}
+                    {' '}
                     {isAr
                       ? 'جارٍ قراءة صورة الروشتة واستخراج التفاصيل المقروءة فقط دون تخمين...'
                       : 'Analyzing prescription image and extracting readable details without guessing...'}

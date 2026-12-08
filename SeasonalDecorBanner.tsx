@@ -409,8 +409,8 @@ export function SeasonalHeroDecorLayer({ visualKind }: { visualKind: CampaignVis
           <div className="dawaya-swing-slow dawaya-pos-right" style={{ top: '4px' }}>
             <HangingFanousSvg className="dawaya-fanous-svg" />
           </div>
-          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ fontSize: '1.35rem' }}>✨</div>
-          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ fontSize: '1.35rem' }}>🌙</div>
+          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ fontSize: '1.35rem' }}></div>
+          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ fontSize: '1.35rem' }}></div>
         </>
       )}
 
@@ -441,8 +441,8 @@ export function SeasonalHeroDecorLayer({ visualKind }: { visualKind: CampaignVis
           <div className="dawaya-float-slow dawaya-pos-right" style={{ top: '20px' }}>
             <BalloonClusterSvg colors={['#a855f7', '#38bdf8', '#10b981']} className="dawaya-balloon-svg" />
           </div>
-          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '125px', fontSize: '1.4rem' }}>🎆</div>
-          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '125px', fontSize: '1.4rem' }}>🎉</div>
+          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '125px', fontSize: '1.4rem' }}></div>
+          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '125px', fontSize: '1.4rem' }}></div>
         </>
       )}
 
@@ -455,8 +455,8 @@ export function SeasonalHeroDecorLayer({ visualKind }: { visualKind: CampaignVis
           <div className="dawaya-float-slow dawaya-pos-right" style={{ top: '26px' }}>
             <PinkRibbonDecorSvg flip={true} className="dawaya-decor-svg" />
           </div>
-          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>🌸</div>
-          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>🎀</div>
+          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
+          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
         </>
       )}
 
@@ -469,8 +469,8 @@ export function SeasonalHeroDecorLayer({ visualKind }: { visualKind: CampaignVis
           <div className="dawaya-float-slow dawaya-pos-right" style={{ top: '26px' }}>
             <DiabetesRingDecorSvg flip={true} className="dawaya-decor-svg" />
           </div>
-          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>🩸</div>
-          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>💙</div>
+          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
+          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
         </>
       )}
 
@@ -483,8 +483,8 @@ export function SeasonalHeroDecorLayer({ visualKind }: { visualKind: CampaignVis
           <div className="dawaya-hop dawaya-pos-right" style={{ top: '26px', animationDelay: '0.5s' }}>
             <HeartEcgDecorSvg flip={true} className="dawaya-decor-svg" />
           </div>
-          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>💓</div>
-          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>🩺</div>
+          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
+          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
         </>
       )}
 
@@ -497,8 +497,8 @@ export function SeasonalHeroDecorLayer({ visualKind }: { visualKind: CampaignVis
           <div className="dawaya-float-slow dawaya-pos-right" style={{ top: '26px' }}>
             <KidneyCareDecorSvg flip={true} className="dawaya-decor-svg" />
           </div>
-          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>💧</div>
-          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>🫘</div>
+          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
+          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
         </>
       )}
 
@@ -511,8 +511,8 @@ export function SeasonalHeroDecorLayer({ visualKind }: { visualKind: CampaignVis
           <div className="dawaya-float-slow dawaya-pos-right" style={{ top: '26px' }}>
             <LungsBreathDecorSvg flip={true} className="dawaya-decor-svg" />
           </div>
-          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>🌬️</div>
-          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>🫁</div>
+          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
+          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
         </>
       )}
 
@@ -525,8 +525,8 @@ export function SeasonalHeroDecorLayer({ visualKind }: { visualKind: CampaignVis
           <div className="dawaya-float-slow dawaya-pos-right" style={{ top: '22px' }}>
             <BabyMomDecorSvg flip={true} className="dawaya-decor-svg" />
           </div>
-          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>👶</div>
-          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>🍼</div>
+          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
+          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
         </>
       )}
 
@@ -539,8 +539,8 @@ export function SeasonalHeroDecorLayer({ visualKind }: { visualKind: CampaignVis
           <div className="dawaya-float-slow dawaya-pos-right" style={{ top: '26px' }}>
             <BrainCareDecorSvg flip={true} className="dawaya-decor-svg" />
           </div>
-          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>🧠</div>
-          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>✨</div>
+          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
+          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
         </>
       )}
 
@@ -553,8 +553,8 @@ export function SeasonalHeroDecorLayer({ visualKind }: { visualKind: CampaignVis
           <div className="dawaya-float-slow dawaya-pos-right" style={{ top: '26px' }}>
             <ShieldHealthDecorSvg flip={true} className="dawaya-decor-svg" />
           </div>
-          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>🛡️</div>
-          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}>💊</div>
+          <div className="dawaya-twinkle dawaya-pos-left-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
+          <div className="dawaya-twinkle dawaya-pos-right-secondary" style={{ top: '115px', fontSize: '1.3rem' }}></div>
         </>
       )}
     </div>
@@ -637,8 +637,8 @@ export function SeasonalAwarenessBasketCard({
         <a
           href={`https://wa.me/?text=${encodeURIComponent(
             isAr
-              ? `${campaign.icon} *${campaign.titleAr}*\n\n💡 *${campaign.basketTitleAr}:*\n${campaign.tipsAr.map((t) => `• ${t}`).join('\n')}\n\n💊 فحص الأدوية والبدائل الأرخص وتوقيت الصيام على منصة دوايا:\nhttps://dawaya.pages.dev`
-              : `${campaign.icon} *${campaign.titleEn}*\n\n💡 *${campaign.basketTitleEn}:*\n${campaign.tipsEn.map((t) => `• ${t}`).join('\n')}\n\n💊 DAWAYA Platform:\nhttps://dawaya.pages.dev`
+              ? `${campaign.icon} *${campaign.titleAr}*\n\n *${campaign.basketTitleAr}:*\n${campaign.tipsAr.map((t) => `• ${t}`).join('\n')}\n\n فحص الأدوية والبدائل الأرخص وتوقيت الصيام على منصة دوايا:\nhttps://dawaya.pages.dev`
+              : `${campaign.icon} *${campaign.titleEn}*\n\n *${campaign.basketTitleEn}:*\n${campaign.tipsEn.map((t) => `• ${t}`).join('\n')}\n\n DAWAYA Platform:\nhttps://dawaya.pages.dev`
           )}`}
           target="_blank"
           rel="noopener noreferrer"
@@ -650,7 +650,7 @@ export function SeasonalAwarenessBasketCard({
             fontWeight: 800,
           }}
         >
-          📲 {isAr ? 'مشاركة التهنئة والنصيحة عبر واتساب' : 'Share Greeting & Tip on WhatsApp'}
+           {isAr ? 'مشاركة التهنئة والنصيحة عبر واتساب' : 'Share Greeting & Tip on WhatsApp'}
         </a>
       </div>
     </section>

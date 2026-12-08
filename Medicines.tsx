@@ -1276,7 +1276,7 @@ export default function Medicines() {
                 options={[
                   { value: 'all', icon: '', label: isAr ? 'الكل (26,572 دواء)' : 'All Records (26,572)' },
                   { value: 'verified', icon: '', label: isAr ? `باركود متوفر وموثق (${barcodeCounts.withBarcode.toLocaleString()})` : `With Barcode (${barcodeCounts.withBarcode.toLocaleString()})` },
-                  { value: 'pending', icon: '⏳', label: isAr ? `بدون باركود مسجل (${barcodeCounts.withoutBarcode.toLocaleString()})` : `Missing Barcode (${barcodeCounts.withoutBarcode.toLocaleString()})` },
+                  { value: 'pending', icon: '', label: isAr ? `بدون باركود مسجل (${barcodeCounts.withoutBarcode.toLocaleString()})` : `Missing Barcode (${barcodeCounts.withoutBarcode.toLocaleString()})` },
                 ]}
               />
             </div>

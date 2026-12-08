@@ -34,7 +34,7 @@ export function SmartPersonaSwitcher({
   const tabs: { id: PersonaType; icon: string; ar: string; en: string; descAr: string; descEn: string }[] = [
     {
       id: 'all',
-      icon: '✨',
+      icon: '',
       ar: 'كل الأدوات',
       en: 'All Tools',
       descAr: 'عرض أهم الأدوات الإكلينيكية والتمريضية والتوعوية في المنصة',
@@ -42,7 +42,7 @@ export function SmartPersonaSwitcher({
     },
     {
       id: 'patient',
-      icon: '🛡️',
+      icon: '',
       ar: 'وضع المريض',
       en: 'Patient Mode',
       descAr: 'أدوات المريض: الفحص الشامل للروشتة، المثيل الأرخص، الروشتة الخضراء، ومنبه الجرعات',
@@ -50,7 +50,7 @@ export function SmartPersonaSwitcher({
     },
     {
       id: 'mother',
-      icon: '👶',
+      icon: '',
       ar: 'الأم والطفل',
       en: 'Mother & Child',
       descAr: 'أدوات الأم والطفل: حاسبة شراب الأطفال بالسرنجة، فاحص الحساسية، الروشتة الخضراء، والألعاب',
@@ -58,7 +58,7 @@ export function SmartPersonaSwitcher({
     },
     {
       id: 'doctor',
-      icon: '🩺',
+      icon: '',
       ar: 'الطبيب والصيدلي (PK/PD)',
       en: 'Doctor & Pharmacist',
       descAr: 'تم تفعيل وضع الممارس الصحي (PK/PD & CrCl): السجل الدوائي، رادار الروشتة 24س، والمحاكي 3D',
@@ -159,56 +159,56 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
     () => [
       {
         to: '/complete-checkup',
-        icon: '⚡',
+        icon: '',
         titleAr: 'الفحص الشامل للروشتة في خطوة واحدة (One-Click Checkup)',
         titleEn: 'One-Click Complete Prescription Checkup',
         keywords: 'فحص روشتة شامل تداخل توفير مواعيد checkup prescription all in one',
       },
       {
         to: '/pediatric-helper',
-        icon: '💉',
+        icon: '',
         titleAr: 'حاسبة جرعات شراب الأطفال ومحاكي السرنجة البصري',
         titleEn: 'Pediatric Suspension Dosage & Syringe Simulator',
         keywords: 'طفل اطفال شراب سرنجة وزن كيلو pediatric syringe child dose',
       },
       {
         to: '/prescription-radar',
-        icon: '🩺',
+        icon: '',
         titleAr: 'رادار الروشتة الكامل 24 ساعة وفحص التداخلات',
         titleEn: 'Full 24-Hour Prescription Interaction Radar',
         keywords: 'تداخل كالسيوم حديد لبن سيولة وارفارين radar interaction',
       },
       {
         to: '/cost-saver',
-        icon: '💰',
+        icon: '',
         titleAr: 'موفر التكلفة الذكي للمثائل المصرية المتكافئة حيوياً',
         titleEn: 'Smart Bioequivalent Generic Cost Saver',
         keywords: 'بديل مثيل ارخص سعر توفير جنيه cost saver generic price',
       },
       {
         to: '/cold-shot-warning',
-        icon: '🚨',
+        icon: '',
         titleAr: 'مختبر مخاطر «حقنة البرد الثلاثية 3×1»',
         titleEn: '3-in-1 Cold Shot Cocktail Hazard Lab',
         keywords: 'حقنة البرد برد كورتيزون مسكن ثلاثية cold shot',
       },
       {
         to: '/allergy-checker',
-        icon: '🛡️',
+        icon: '',
         titleAr: 'فاحص الحساسية الدوائية والتفاعلات المتصالبة (R1 Matrix)',
         titleEn: 'Beta-Lactam Allergy & Cross-Reactivity Matrix',
         keywords: 'حساسية بنسلين سيفالوسبورين طفح allergy penicillin',
       },
       {
         to: '/tracker',
-        icon: '🔔',
+        icon: '',
         titleAr: 'منبه الجرعات الصوتي الحي ومتتبع إتمام الكورس (7 أيام)',
         titleEn: 'Live Smart Voice Dose Alarm & 7-Day Course Tracker',
         keywords: 'منبه جرس صوت مواعيد كورس التزام alarm voice tracker',
       },
       {
         to: '/partners',
-        icon: '🏥',
+        icon: '',
         titleAr: 'دليل الصيدليات المعتمدة وشركاء الرعاية في 27 محافظة',
         titleEn: 'Verified Pharmacy Network & Healthcare Partners',
         keywords: 'صيدلية صيدليات فروع توصيل محافظة pharmacy partners',
@@ -273,7 +273,7 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
             background: '#f8fafc',
           }}
         >
-          <span style={{ fontSize: '1.35rem' }}>🔍</span>
+          <span style={{ fontSize: '1.35rem' }}></span>
           <input
             type="text"
             autoFocus
@@ -315,7 +315,7 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
           {/* Clinical Tools Matches */}
           <div style={{ marginBottom: '16px' }}>
             <div className="small muted" style={{ fontWeight: 800, marginBottom: '8px' }}>
-              ⚡ {tr(lang, 'الأدوات الإكلينيكية والذكية السريعة:', 'Quick Clinical & Smart Tools:')}
+               {tr(lang, 'الأدوات الإكلينيكية والذكية السريعة:', 'Quick Clinical & Smart Tools:')}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               {filteredTools.map((tool) => (
@@ -350,7 +350,7 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
           {/* Medications Matches */}
           <div>
             <div className="small muted" style={{ fontWeight: 800, marginBottom: '8px' }}>
-              💊 {tr(lang, 'المستحضرات الدوائية المصرية المطابقة (267 عبوة مرجعية):', 'Matching Egyptian Medications (267 Packages):')}
+               {tr(lang, 'المستحضرات الدوائية المصرية المطابقة (267 عبوة مرجعية):', 'Matching Egyptian Medications (267 Packages):')}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {filteredMeds.map((pkg) => (
@@ -394,7 +394,7 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
                         cursor: 'pointer',
                       }}
                     >
-                      ⚡ {tr(lang, 'فحص شامل', '1-Click Checkup')}
+                       {tr(lang, 'فحص شامل', '1-Click Checkup')}
                     </button>
                     <button
                       type="button"
@@ -413,7 +413,7 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
                         cursor: 'pointer',
                       }}
                     >
-                      📘 {tr(lang, 'البطاقة', 'Monograph')}
+                       {tr(lang, 'البطاقة', 'Monograph')}
                     </button>
                   </div>
                 </div>

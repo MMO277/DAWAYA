@@ -61,19 +61,19 @@ export default function Interactions() {
       case 'severe':
         return (
           <span className="sev-badge severe">
-            🔴 {isAr ? 'مراجعة مهنية عاجلة (Urgent Professional Review)' : 'Urgent Professional Review'}
+             {isAr ? 'مراجعة مهنية عاجلة (Urgent Professional Review)' : 'Urgent Professional Review'}
           </span>
         );
       case 'moderate':
         return (
           <span className="sev-badge moderate">
-            🟡 {isAr ? 'مراجعة عالية الأولوية / حذر (High-Priority / Caution)' : 'High-Priority Review / Caution'}
+             {isAr ? 'مراجعة عالية الأولوية / حذر (High-Priority / Caution)' : 'High-Priority Review / Caution'}
           </span>
         );
       case 'safe':
         return (
           <span className="sev-badge safe">
-            🟢 {isAr ? 'معلوماتي / آمن وفق المراجع (Informational)' : 'Informational / Safe per Reference'}
+             {isAr ? 'معلوماتي / آمن وفق المراجع (Informational)' : 'Informational / Safe per Reference'}
           </span>
         );
     }
@@ -83,7 +83,7 @@ export default function Interactions() {
     <main className="wrap stack">
       <header className="page-head">
         <h1>
-          ⚡{' '}
+          {' '}
           {isAr
             ? 'فاحص التداخلات الدوائية وتكرار المادة الفعالة — دوايا'
             : 'DAWAYA Drug Interactions & Duplicate Ingredient Checker'}
@@ -100,7 +100,7 @@ export default function Interactions() {
       {/* NEW: Multi-Medicine Duplicate Ingredient & Interaction Analyzer (All 26,572+ Medicines) */}
       <section className="card highlight-card stack">
         <h2>
-          🧬{' '}
+          {' '}
           {isAr
             ? `فاحص تكرار المادة الفعالة والتعارضات بين عدة أدوية (${totalCount.toLocaleString()}+ دواء)`
             : `Multi-Medicine Duplicate Ingredient & Safety Analyzer (${totalCount.toLocaleString()}+ Medicines)`}
@@ -132,7 +132,7 @@ export default function Interactions() {
                 setMultiSearchQ('');
               }}
             >
-              ➕ {isAr ? 'إضافة للفحص' : 'Add'}
+               {isAr ? 'إضافة للفحص' : 'Add'}
             </button>
           )}
         </div>
@@ -151,7 +151,7 @@ export default function Interactions() {
                   setMultiSearchQ('');
                 }}
               >
-                ➕ {isAr ? s.a : s.n} ({s.g || s.i})
+                 {isAr ? s.a : s.n} ({s.g || s.i})
               </button>
             ))}
           </div>
@@ -173,7 +173,7 @@ export default function Interactions() {
               }}
             >
               <span>
-                💊 <b>{pick(rm.displayName, lang)}</b> ({rm.componentsDisplayText.join(' + ') || rm.rawInput})
+                 <b>{pick(rm.displayName, lang)}</b> ({rm.componentsDisplayText.join(' + ') || rm.rawInput})
               </span>
               <button
                 type="button"
@@ -245,7 +245,7 @@ export default function Interactions() {
 
       {/* Quick check chips */}
       <section className="card stack">
-        <h2>⚡ {isAr ? 'فحص سريع لأشهر التداخلات الشائعة:' : 'Common Quick Checks:'}</h2>
+        <h2> {isAr ? 'فحص سريع لأشهر التداخلات الشائعة:' : 'Common Quick Checks:'}</h2>
         <div className="chips">
           {COMMON_QUICK_CHECKS.map((c, i) => (
             <button
@@ -262,7 +262,7 @@ export default function Interactions() {
 
       {/* Selection card */}
       <section className="card stack">
-        <h2>🔍 {isAr ? 'فاحص التداخلات الثنائية مع الأطعمة والمكملات والأدوية:' : 'Pairwise Drug & Food Interaction Checker:'}</h2>
+        <h2> {isAr ? 'فاحص التداخلات الثنائية مع الأطعمة والمكملات والأدوية:' : 'Pairwise Drug & Food Interaction Checker:'}</h2>
         <div className="check-grid">
           <div className="field-group">
             <label>
@@ -328,19 +328,19 @@ export default function Interactions() {
 
           <div className="result-body stack">
             <div className="result-section">
-              <h4>🔬 {isAr ? 'الآلية والتأثير العلمي:' : 'Mechanism of Interaction:'}</h4>
+              <h4> {isAr ? 'الآلية والتأثير العلمي:' : 'Mechanism of Interaction:'}</h4>
               <p>{pick(matchedRule.mechanism, lang)}</p>
             </div>
 
             <div className="result-section">
-              <h4>⏱️ {isAr ? 'التصرف الطبي الموصى به وكيفية الفصل:' : 'Clinical Management & Spacing:'}</h4>
+              <h4> {isAr ? 'التصرف الطبي الموصى به وكيفية الفصل:' : 'Clinical Management & Spacing:'}</h4>
               <p>
                 <b>{pick(matchedRule.management, lang)}</b>
               </p>
             </div>
 
             <div className="nursing-box">
-              <h4>🩺 {isAr ? 'توجيه وتمريض سريري (Nursing Stewardship Note):' : 'Nursing Clinical Stewardship Note:'}</h4>
+              <h4> {isAr ? 'توجيه وتمريض سريري (Nursing Stewardship Note):' : 'Nursing Clinical Stewardship Note:'}</h4>
               <p>{pick(matchedRule.nursingTip, lang)}</p>
             </div>
 
@@ -357,11 +357,11 @@ export default function Interactions() {
             <div className="med-link-row row wrapRow" style={{ gap: '8px' }}>
               {currentMedObj && (
                 <Link to={`/medicine/${currentMedObj.id}`} className="btn-secondary">
-                  📖 {isAr ? `فتح صفحة دواء ${pick(currentMedObj.genericName, lang)}` : `View ${pick(currentMedObj.genericName, lang)} details`}
+                   {isAr ? `فتح صفحة دواء ${pick(currentMedObj.genericName, lang)}` : `View ${pick(currentMedObj.genericName, lang)} details`}
                 </Link>
               )}
               <Link to="/prescription-radar" className="btn ghost">
-                📡 {isAr ? 'فحص الروشتة الكاملة في الرادار' : 'Check Full Prescription in Radar'}
+                 {isAr ? 'فحص الروشتة الكاملة في الرادار' : 'Check Full Prescription in Radar'}
               </Link>
             </div>
           </div>
@@ -370,7 +370,7 @@ export default function Interactions() {
         <section className="card result-card moderate">
           <div className="result-header">
             <span className="sev-badge moderate">
-              ℹ️ {isAr ? 'لا يوجد تداخل مباشر مسجل في قاعدة البيانات لهذه الثنائية' : 'No Direct Interaction Rule Recorded for This Pair'}
+              ℹ {isAr ? 'لا يوجد تداخل مباشر مسجل في قاعدة البيانات لهذه الثنائية' : 'No Direct Interaction Rule Recorded for This Pair'}
             </span>
             <h3>
               {isAr
@@ -399,7 +399,7 @@ export default function Interactions() {
         <div className="head" style={{ flexWrap: 'wrap', gap: '8px' }}>
           <div>
             <h2 style={{ margin: 0 }}>
-              🍽️ {isAr ? 'دليل تعارض الأدوية مع أطعمة ومشروبات المائدة المصرية والعادات الشائعة' : 'Egyptian Table Food & Beverage Drug Interaction Guide'}
+               {isAr ? 'دليل تعارض الأدوية مع أطعمة ومشروبات المائدة المصرية والعادات الشائعة' : 'Egyptian Table Food & Beverage Drug Interaction Guide'}
             </h2>
             <p className="small muted" style={{ margin: '4px 0 0' }}>
               {isAr
@@ -412,67 +412,67 @@ export default function Interactions() {
         <div className="grid">
           <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)' }}>
             <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              ☕ {isAr ? 'الشاي بالنعناع والقهوة vs الحديد والكالسيوم' : 'Black Tea & Coffee vs. Iron & Calcium'}
+               {isAr ? 'الشاي بالنعناع والقهوة vs الحديد والكالسيوم' : 'Black Tea & Coffee vs. Iron & Calcium'}
             </b>
             <p className="small" style={{ margin: '6px 0 0' }}>
               {isAr
-                ? '⚠️ التانينات والكافيين ترتبط بالحديد (فيروترون، فيروجلوبين) وتمنع امتصاصه بالأمعاء بنسبة 80%، كما تزيد حموضة المعدة مع المسكنات. الحل: افصل ساعتين على الأقل بين الشاي وحبوب الحديد.'
-                : '⚠️ Tannins bind dietary iron reducing absorption up to 80%. Space tea and iron supplements by at least 2 hours.'}
+                ? ' التانينات والكافيين ترتبط بالحديد (فيروترون، فيروجلوبين) وتمنع امتصاصه بالأمعاء بنسبة 80%، كما تزيد حموضة المعدة مع المسكنات. الحل: افصل ساعتين على الأقل بين الشاي وحبوب الحديد.'
+                : ' Tannins bind dietary iron reducing absorption up to 80%. Space tea and iron supplements by at least 2 hours.'}
             </p>
           </div>
 
           <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)' }}>
             <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              🥛 {isAr ? 'الحليب ومنتجات الألبان vs السيبروفلوكساسين والدوكسيسيكلين' : 'Milk & Dairy vs. Ciprofloxacin & Doxycycline'}
+               {isAr ? 'الحليب ومنتجات الألبان vs السيبروفلوكساسين والدوكسيسيكلين' : 'Milk & Dairy vs. Ciprofloxacin & Doxycycline'}
             </b>
             <p className="small" style={{ margin: '6px 0 0' }}>
               {isAr
-                ? '⚠️ الكالسيوم يخلب المضادات الحيوية الفلوروكينولونات والتتراسيكلين، مما يبطل مفعول المضاد في علاج الصديد والمسالك. الحل: تناول المضاد قبل الحليب بساعتين أو بعده بـ 3 ساعات.'
-                : '⚠️ Calcium chelates quinolones & tetracyclines, blocking absorption. Space dairy and antibiotic doses by 2-3 hours.'}
+                ? ' الكالسيوم يخلب المضادات الحيوية الفلوروكينولونات والتتراسيكلين، مما يبطل مفعول المضاد في علاج الصديد والمسالك. الحل: تناول المضاد قبل الحليب بساعتين أو بعده بـ 3 ساعات.'
+                : ' Calcium chelates quinolones & tetracyclines, blocking absorption. Space dairy and antibiotic doses by 2-3 hours.'}
             </p>
           </div>
 
           <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)' }}>
             <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              🍊 {isAr ? 'عصير الجريب فروت والبرتقال المر vs أدوية الضغط والدهون' : 'Grapefruit vs. Statins & Blood Pressure Drugs'}
+               {isAr ? 'عصير الجريب فروت والبرتقال المر vs أدوية الضغط والدهون' : 'Grapefruit vs. Statins & Blood Pressure Drugs'}
             </b>
             <p className="small" style={{ margin: '6px 0 0' }}>
               {isAr
-                ? '⛔ يثبط إنزيم الكبد (CYP3A4) فيضاعف تركيز أدوية الدهون (أتور، كريستور) وأدوية الضغط (أملوديبين) بالدم مما يسبب سمية عضلية أو هبوطاً مفاجئاً. ممنوع تناوله مع هذه الأدوية.'
-                : '⛔ Potently inhibits intestinal CYP3A4, multiplying systemic levels of statins and CCBs, risking rhabdomyolysis or severe hypotension.'}
+                ? ' يثبط إنزيم الكبد (CYP3A4) فيضاعف تركيز أدوية الدهون (أتور، كريستور) وأدوية الضغط (أملوديبين) بالدم مما يسبب سمية عضلية أو هبوطاً مفاجئاً. ممنوع تناوله مع هذه الأدوية.'
+                : ' Potently inhibits intestinal CYP3A4, multiplying systemic levels of statins and CCBs, risking rhabdomyolysis or severe hypotension.'}
             </p>
           </div>
 
           <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)' }}>
             <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              🥤 {isAr ? 'عرقسوس رمضان vs أدوية الضغط ومدرات البول' : 'Licorice vs. Antihypertensives & Diuretics'}
+               {isAr ? 'عرقسوس رمضان vs أدوية الضغط ومدرات البول' : 'Licorice vs. Antihypertensives & Diuretics'}
             </b>
             <p className="small" style={{ margin: '6px 0 0' }}>
               {isAr
-                ? '⛔ يحتوي على حمض الجليسريزيك الذي يحبس الصوديوم ويطرد البوتاسيوم، فيرفع ضغط الدم بشدة ويبطل مفعول مدرات البول (لازيكس) وأدوية الضغط (كونكور وكابوتن).'
-                : '⛔ Glycyrrhizin causes pseudoaldosteronism, retaining sodium and wasting potassium, triggering hypertensive crisis in cardiac patients.'}
+                ? ' يحتوي على حمض الجليسريزيك الذي يحبس الصوديوم ويطرد البوتاسيوم، فيرفع ضغط الدم بشدة ويبطل مفعول مدرات البول (لازيكس) وأدوية الضغط (كونكور وكابوتن).'
+                : ' Glycyrrhizin causes pseudoaldosteronism, retaining sodium and wasting potassium, triggering hypertensive crisis in cardiac patients.'}
             </p>
           </div>
 
           <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)' }}>
             <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              🍌 {isAr ? 'الموز والتمر vs سبيرونولاكتون وأدوية الضغط (ACEI/ARBs)' : 'Bananas & Dates vs. Potassium-Sparing Drugs'}
+               {isAr ? 'الموز والتمر vs سبيرونولاكتون وأدوية الضغط (ACEI/ARBs)' : 'Bananas & Dates vs. Potassium-Sparing Drugs'}
             </b>
             <p className="small" style={{ margin: '6px 0 0' }}>
               {isAr
-                ? '⚠️ الإفراط في الأطعمة الغنية بالبوتاسيوم مع أدوية (ألداكتون، زستريل، إكسفورج) قد يسبب تراكم البوتاسيوم بالدم واضطراب كهربية القلب. احرص على الفحص المعملي الدوري.'
-                : '⚠️ Hyperkalemia risk when combined with spironolactone or ACEI/ARBs. Moderate dietary potassium intake and monitor electrolytes.'}
+                ? ' الإفراط في الأطعمة الغنية بالبوتاسيوم مع أدوية (ألداكتون، زستريل، إكسفورج) قد يسبب تراكم البوتاسيوم بالدم واضطراب كهربية القلب. احرص على الفحص المعملي الدوري.'
+                : ' Hyperkalemia risk when combined with spironolactone or ACEI/ARBs. Moderate dietary potassium intake and monitor electrolytes.'}
             </p>
           </div>
 
           <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)' }}>
             <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              🧄 {isAr ? 'الثوم والزنجبيل المركز vs مسيلات الدم (وارفارين، بلافيكس، أسبرين)' : 'Concentrated Garlic & Ginger vs. Anticoagulants'}
+               {isAr ? 'الثوم والزنجبيل المركز vs مسيلات الدم (وارفارين، بلافيكس، أسبرين)' : 'Concentrated Garlic & Ginger vs. Anticoagulants'}
             </b>
             <p className="small" style={{ margin: '6px 0 0' }}>
               {isAr
-                ? '⚠️ كبسولات ومشروبات الثوم والزنجبيل والجنكة المركزة تزيد سيولة الدم وخطر النزيف مع مميعات التجلط والأسبرين. اعتدل في الطهي وتجنب المكملات المركزة.'
-                : '⚠️ High-dose garlic, ginger, and ginkgo extracts inhibit platelet aggregation and potentiate warfarin/clopidogrel bleeding risks.'}
+                ? ' كبسولات ومشروبات الثوم والزنجبيل والجنكة المركزة تزيد سيولة الدم وخطر النزيف مع مميعات التجلط والأسبرين. اعتدل في الطهي وتجنب المكملات المركزة.'
+                : ' High-dose garlic, ginger, and ginkgo extracts inhibit platelet aggregation and potentiate warfarin/clopidogrel bleeding risks.'}
             </p>
           </div>
         </div>

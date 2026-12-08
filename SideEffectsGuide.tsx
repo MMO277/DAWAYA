@@ -32,11 +32,11 @@ export default function SideEffectsGuide() {
   const renderBadge = (sev: SymptomSeverity) => {
     switch (sev) {
       case 'emergency':
-        return <span className="sev-badge severe">🚨 {isAr ? 'طوارئ فورية (إسعاف)' : 'Immediate Emergency (ER)'}</span>;
+        return <span className="sev-badge severe"> {isAr ? 'طوارئ فورية (إسعاف)' : 'Immediate Emergency (ER)'}</span>;
       case 'prompt':
-        return <span className="sev-badge moderate">⚠️ {isAr ? 'استشارة طبية عاجلة خلال ساعات' : 'Prompt Medical Attention'}</span>;
+        return <span className="sev-badge moderate"> {isAr ? 'استشارة طبية عاجلة خلال ساعات' : 'Prompt Medical Attention'}</span>;
       case 'mild':
-        return <span className="sev-badge safe">🟢 {isAr ? 'عرض خفيف — رعاية منزلية' : 'Common / Mild — Home Care'}</span>;
+        return <span className="sev-badge safe"> {isAr ? 'عرض خفيف — رعاية منزلية' : 'Common / Mild — Home Care'}</span>;
     }
   };
 
@@ -44,7 +44,7 @@ export default function SideEffectsGuide() {
     <main className="wrap stack">
       <header className="page-head">
         <h1>
-          🚨{' '}
+          {' '}
           {isAr
             ? 'دليل الآثار الجانبية والتحذيرات والطوارئ لجميع الأدوية (26,572+ دواء)'
             : 'Medication Side Effects, Warnings & Emergency Guide (26,572+ Drugs)'}
@@ -59,7 +59,7 @@ export default function SideEffectsGuide() {
       {/* Immediate Emergency Action Box */}
       <section className="alert urgent emergency-top-box" role="alert">
         <div className="emerg-header">
-          <span className="emerg-icon">🚨</span>
+          <span className="emerg-icon"></span>
           <div>
             <h2>{isAr ? 'علامات الطوارئ الخطيرة لأي دواء (طلب الإسعاف فوراً):' : 'Emergency Drug Reaction Warning Signs (Seek Help Immediately):'}</h2>
             <p className="emerg-text">{formatEmergencyText(pick(EMERGENCY_WARNINGS, lang), emergency, lang)}</p>
@@ -71,7 +71,7 @@ export default function SideEffectsGuide() {
             className="emerg-call"
             style={{ textDecoration: 'none', color: 'inherit' }}
           >
-            📞{' '}
+            {' '}
             <b>
               {tr(
                 lang,
@@ -98,7 +98,7 @@ export default function SideEffectsGuide() {
             }}
           >
             <option value="AUTO">
-              📍 {tr(lang, `تحديد تلقائي (${countryName}: ${emergency.number})`, `Auto-detect (${countryName}: ${emergency.number})`, `Auto-détection (${countryName} : ${emergency.number})`, `Detección automática (${countryName}: ${emergency.number})`)}
+               {tr(lang, `تحديد تلقائي (${countryName}: ${emergency.number})`, `Auto-detect (${countryName}: ${emergency.number})`, `Auto-détection (${countryName} : ${emergency.number})`, `Detección automática (${countryName}: ${emergency.number})`)}
             </option>
             {countriesList.map((c) => (
               <option key={c.code} value={c.code}>
@@ -111,7 +111,7 @@ export default function SideEffectsGuide() {
 
       {/* NEW: 26,572-Medicine Side Effects & 7-Warning Inspector */}
       <section className="card stack highlight-card">
-        <h2>💊 {isAr ? 'افحص الآثار الجانبية والتحذيرات السريرية لأي دواء (26,572+ دواء):' : 'Inspect Side Effects & Clinical Warnings for Any Medicine (26,572+ DB):'}</h2>
+        <h2> {isAr ? 'افحص الآثار الجانبية والتحذيرات السريرية لأي دواء (26,572+ دواء):' : 'Inspect Side Effects & Clinical Warnings for Any Medicine (26,572+ DB):'}</h2>
         <input
           type="search"
           value={drugQuery}
@@ -145,28 +145,28 @@ export default function SideEffectsGuide() {
                 <div className="small muted">{inspectedMed.genericName} · {inspectedMed.pharmaceuticalCategory}</div>
               </div>
               <Link to={`/medicine/${inspectedMed.id}`} className="btn small">
-                📖 {isAr ? 'صفحة الدواء الكاملة' : 'Full Drug Profile'}
+                 {isAr ? 'صفحة الدواء الكاملة' : 'Full Drug Profile'}
               </Link>
             </div>
 
             <div className="row wrapRow" style={{ gap: '6px' }}>
-              {inspectedMed.warningsFlags.pregnancy && <span className="badge danger">🤰 {isAr ? 'تحذير الحمل' : 'Pregnancy Warning'}</span>}
-              {inspectedMed.warningsFlags.lactation && <span className="badge warn">🍼 {isAr ? 'تحذير الرضاعة' : 'Lactation Warning'}</span>}
-              {inspectedMed.warningsFlags.kidney && <span className="badge danger">🫘 {isAr ? 'تحذير الكلى' : 'Kidney Warning'}</span>}
-              {inspectedMed.warningsFlags.liver && <span className="badge danger">🫀 {isAr ? 'تحذير الكبد' : 'Liver Warning'}</span>}
-              {inspectedMed.warningsFlags.heart && <span className="badge danger">❤️ {isAr ? 'تحذير القلب' : 'Heart Warning'}</span>}
-              {inspectedMed.warningsFlags.highBloodPressure && <span className="badge warn">🩸 {isAr ? 'تحذير الضغط' : 'Blood Pressure Warning'}</span>}
-              {inspectedMed.warningsFlags.diabetes && <span className="badge warn">🍬 {isAr ? 'تحذير السكري' : 'Diabetes Warning'}</span>}
+              {inspectedMed.warningsFlags.pregnancy && <span className="badge danger"> {isAr ? 'تحذير الحمل' : 'Pregnancy Warning'}</span>}
+              {inspectedMed.warningsFlags.lactation && <span className="badge warn"> {isAr ? 'تحذير الرضاعة' : 'Lactation Warning'}</span>}
+              {inspectedMed.warningsFlags.kidney && <span className="badge danger"> {isAr ? 'تحذير الكلى' : 'Kidney Warning'}</span>}
+              {inspectedMed.warningsFlags.liver && <span className="badge danger"> {isAr ? 'تحذير الكبد' : 'Liver Warning'}</span>}
+              {inspectedMed.warningsFlags.heart && <span className="badge danger">❤ {isAr ? 'تحذير القلب' : 'Heart Warning'}</span>}
+              {inspectedMed.warningsFlags.highBloodPressure && <span className="badge warn"> {isAr ? 'تحذير الضغط' : 'Blood Pressure Warning'}</span>}
+              {inspectedMed.warningsFlags.diabetes && <span className="badge warn"> {isAr ? 'تحذير السكري' : 'Diabetes Warning'}</span>}
             </div>
 
             <div>
-              <b>⚠️ {isAr ? 'التحذيرات والآثار الجانبية:' : 'Warnings & Side Effects:'}</b>
+              <b> {isAr ? 'التحذيرات والآثار الجانبية:' : 'Warnings & Side Effects:'}</b>
               <p className="small" style={{ margin: '4px 0 0' }}>
                 {isAr ? inspectedMed.warningsSummaryAr : inspectedMed.warningsSummaryEn}
               </p>
             </div>
             <div>
-              <b>🚫 {isAr ? 'موانع الاستعمال:' : 'Contraindications:'}</b>
+              <b> {isAr ? 'موانع الاستعمال:' : 'Contraindications:'}</b>
               <p className="small" style={{ margin: '4px 0 0' }}>
                 {isAr ? inspectedMed.contraindicationsAr : inspectedMed.contraindicationsEn}
               </p>
@@ -177,11 +177,11 @@ export default function SideEffectsGuide() {
 
       {/* The 3 Core Categories Overview */}
       <section className="card stack">
-        <h2>📑 {isAr ? 'فئات الأعراض الجانبية الثلاث وكيفية التصرف:' : 'The 3 Side Effect Categories & What To Do:'}</h2>
+        <h2> {isAr ? 'فئات الأعراض الجانبية الثلاث وكيفية التصرف:' : 'The 3 Side Effect Categories & What To Do:'}</h2>
         <div className="categories-grid">
           <div className="cat-card mild-card">
             <div className="cat-header">
-              <span className="cat-pill safe">🟢 {isAr ? 'الفئة 1: شائعة وخفيفة عادة' : 'Category 1: Common / Mild'}</span>
+              <span className="cat-pill safe"> {isAr ? 'الفئة 1: شائعة وخفيفة عادة' : 'Category 1: Common / Mild'}</span>
             </div>
             <h3>{isAr ? 'أعراض هضمية أو صداع خفيف' : 'Mild Digestive or Headache Symptoms'}</h3>
             <p className="small">
@@ -193,7 +193,7 @@ export default function SideEffectsGuide() {
 
           <div className="cat-card prompt-card">
             <div className="cat-header">
-              <span className="cat-pill moderate">🟡 {isAr ? 'الفئة 2: تستدعي استشارة الطبيب' : 'Category 2: Prompt Medical Advice'}</span>
+              <span className="cat-pill moderate"> {isAr ? 'الفئة 2: تستدعي استشارة الطبيب' : 'Category 2: Prompt Medical Advice'}</span>
             </div>
             <h3>{isAr ? 'أعراض تتطلب تقييم وتعديل الدواء' : 'Symptoms Needing Prompt Assessment'}</h3>
             <p className="small">
@@ -205,7 +205,7 @@ export default function SideEffectsGuide() {
 
           <div className="cat-card severe-card">
             <div className="cat-header">
-              <span className="cat-pill severe">🔴 {isAr ? 'الفئة 3: علامات طوارئ فورية' : 'Category 3: Emergency Signs'}</span>
+              <span className="cat-pill severe"> {isAr ? 'الفئة 3: علامات طوارئ فورية' : 'Category 3: Emergency Signs'}</span>
             </div>
             <h3>{isAr ? 'صدمة تحسسية أو ضيق تنفس أو نزيف' : 'Severe Anaphylaxis, Airway or Bleeding'}</h3>
             <p className="small">
@@ -219,7 +219,7 @@ export default function SideEffectsGuide() {
 
       {/* Interactive Symptom Explorer */}
       <section className="card stack">
-        <h2>🔍 {isAr ? 'المستكشف التفاعلي للأعراض الجانبية والتصرف السريري:' : 'Interactive Symptom Response Explorer:'}</h2>
+        <h2> {isAr ? 'المستكشف التفاعلي للأعراض الجانبية والتصرف السريري:' : 'Interactive Symptom Response Explorer:'}</h2>
         <div className="row wrapRow" style={{ gap: '8px' }}>
           {SYMPTOMS_LIST.map((sym) => (
             <button
@@ -241,7 +241,7 @@ export default function SideEffectsGuide() {
             </div>
             <p>{pick(selectedSymptom.description, lang)}</p>
             <div className="notice">
-              <b>🩺 {isAr ? 'التصرف الطبي الموصى به:' : 'Recommended Action:'}</b>{' '}
+              <b> {isAr ? 'التصرف الطبي الموصى به:' : 'Recommended Action:'}</b>{' '}
               {pick(selectedSymptom.whatToDo, lang)}
             </div>
           </div>

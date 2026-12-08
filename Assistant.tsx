@@ -129,7 +129,7 @@ function stripEmoji(value: string): string {
 }
 
 function isWarnLine(value: string): boolean {
-  return /^\s*(⚠|🚨|⛔)/u.test(String(value));
+  return /^\s*(||)/u.test(String(value));
 }
 
 type ProseBlock = { kind: 'p' | 'h' | 'lead' | 'ol' | 'ul' | 'warn'; lines: string[] };
@@ -605,8 +605,8 @@ export default function Assistant() {
     const directDbHit = findDawayaIndexItemSync(text) || text.split(/[\s،,.؟?+\-/]+/).filter((w) => w.length >= 4).map((w) => findDawayaIndexItemSync(w)).find(Boolean) || null;
     const dbFallbackText = directDbHit
       ? (isAr
-          ? `💊 بيانات الدواء من موسوعة دوايا الرسمية:\n• الاسم التجاري: ${directDbHit.a || directDbHit.n} (${directDbHit.n})\n• المادة الفعالة: ${directDbHit.g || 'راجع النشرة الداخلية'}\n• التركيز والشكل: ${directDbHit.s || ''} (${directDbHit.f || ''})\n• الاستخدام والفئة: ${directDbHit.d || 'مستحضر دوائي معتمد'}\n• السعر الرسمي في مصر: ${directDbHit.p ? directDbHit.p + ' ج.م' : 'غير مسعّر'}`
-          : `💊 Official DAWAYA Drug Record:\n• Brand Name: ${directDbHit.n} (${directDbHit.a || ''})\n• Active Ingredient: ${directDbHit.g || 'See leaflet'}\n• Strength & Form: ${directDbHit.s || ''} (${directDbHit.f || ''})\n• Official Price: ${directDbHit.p ? directDbHit.p + ' EGP' : 'N/A'}`)
+          ? ` بيانات الدواء من موسوعة دوايا الرسمية:\n• الاسم التجاري: ${directDbHit.a || directDbHit.n} (${directDbHit.n})\n• المادة الفعالة: ${directDbHit.g || 'راجع النشرة الداخلية'}\n• التركيز والشكل: ${directDbHit.s || ''} (${directDbHit.f || ''})\n• الاستخدام والفئة: ${directDbHit.d || 'مستحضر دوائي معتمد'}\n• السعر الرسمي في مصر: ${directDbHit.p ? directDbHit.p + ' ج.م' : 'غير مسعّر'}`
+          : ` Official DAWAYA Drug Record:\n• Brand Name: ${directDbHit.n} (${directDbHit.a || ''})\n• Active Ingredient: ${directDbHit.g || 'See leaflet'}\n• Strength & Form: ${directDbHit.s || ''} (${directDbHit.f || ''})\n• Official Price: ${directDbHit.p ? directDbHit.p + ' EGP' : 'N/A'}`)
       : '';
     const colloquialFallback = contextualResult.handledFast
       ? contextualResult.replyText
@@ -662,8 +662,8 @@ export default function Assistant() {
           id: `msg-${Date.now()}-file-user`,
           who: 'me',
           text: isAr
-            ? `📎 رفعت مستند (${multiCompressed.pageCount} صفحة): ${multiCompressed.combinedFileName}`
-            : `📎 Attached medical document (${multiCompressed.pageCount} page(s)): ${multiCompressed.combinedFileName}`,
+            ? ` رفعت مستند (${multiCompressed.pageCount} صفحة): ${multiCompressed.combinedFileName}`
+            : ` Attached medical document (${multiCompressed.pageCount} page(s)): ${multiCompressed.combinedFileName}`,
           attachmentPreviewUrl: multiCompressed.previewDataUrl,
           attachmentFileName: multiCompressed.combinedFileName,
           date,
@@ -728,8 +728,8 @@ export default function Assistant() {
           id: `msg-${Date.now()}-doc-fail`,
           who: 'bot',
           text: isAr
-            ? '⚠️ معلش، معرفتش أقرأ الصورة دي كويس. جرب تصورها تاني في إضاءة أوضح.'
-            : '⚠️ Could not analyze the attached image. Please try again with a clearer image.',
+            ? ' معلش، معرفتش أقرأ الصورة دي كويس. جرب تصورها تاني في إضاءة أوضح.'
+            : ' Could not analyze the attached image. Please try again with a clearer image.',
           date,
           isAi: true,
         },
@@ -805,10 +805,10 @@ export default function Assistant() {
   async function handleDirectAudioMessage(audioBase64: string, audioMimeType: string) {
     setLoading(true);
     const date = new Date().toLocaleDateString(isAr ? 'ar-EG' : 'en-GB');
-    setVoiceNote(isAr ? '⏳ الذكاء الاصطناعي بيسمع الريكورد ويترجمه ويرد عليك...' : '⏳ Processing your voice message...');
+    setVoiceNote(isAr ? ' الذكاء الاصطناعي بيسمع الريكورد ويترجمه ويرد عليك...' : ' Processing your voice message...');
     setMsgs((prev) => [
       ...prev,
-      { id: `${Date.now()}-u`, who: 'me', text: isAr ? '🎙️ رسالة صوتية مسجلة...' : '🎙️ Voice message...' },
+      { id: `${Date.now()}-u`, who: 'me', text: isAr ? ' رسالة صوتية مسجلة...' : ' Voice message...' },
     ]);
     try {
       const history: ChatMessage[] = msgs.slice(-6).map((m) => ({ who: m.who, text: m.text }));
@@ -817,8 +817,8 @@ export default function Assistant() {
       setMsgs((prev) => {
         const updated = [...prev];
         for (let i = updated.length - 1; i >= 0; i--) {
-          if (updated[i].who === 'me' && updated[i].text.startsWith('🎙️')) {
-            if (transcript) updated[i] = { ...updated[i], text: `🎙️ ${transcript}` };
+          if (updated[i].who === 'me' && updated[i].text.startsWith('')) {
+            if (transcript) updated[i] = { ...updated[i], text: ` ${transcript}` };
             break;
           }
         }
@@ -876,8 +876,8 @@ export default function Assistant() {
     directRecRef.current?.cancel();
     setVoiceNote(
       isAr
-        ? '🎙️ جاري تسجيل الريكورد مباشرة... اتكلم براحتك ولما تخلص اضغط على زر المايك تاني للإرسال'
-        : '🎙️ Recording directly... Speak naturally and tap the mic button again to send'
+        ? ' جاري تسجيل الريكورد مباشرة... اتكلم براحتك ولما تخلص اضغط على زر المايك تاني للإرسال'
+        : ' Recording directly... Speak naturally and tap the mic button again to send'
     );
     setListening(true);
 
@@ -1004,8 +1004,8 @@ export default function Assistant() {
               </span>
               <p className="ds-empty-body">
                 {isAr
-                  ? 'منورني يا فندم! أنا مساعدك الصحي الشخصي. قولي عايز تعمل إيه في ملفك الصحي أو اسألني أي سؤال يخطر في بالك بالمصري، أو دوس على زرار 📎 لو معاك صورة روشتة أو تحليل عايزني أقرأهولك.'
-                  : 'Welcome to your AI Personal Health Assistant! Choose a quick action below, type a command, or attach a prescription/lab image using 📎.'}
+                  ? 'منورني يا فندم! أنا مساعدك الصحي الشخصي. قولي عايز تعمل إيه في ملفك الصحي أو اسألني أي سؤال يخطر في بالك بالمصري، أو ارفع صورة روشتة أو تحليل لو عايزني أقرأهولك.'
+                  : 'Welcome to your AI Personal Health Assistant! Choose a quick action below, type a command, or attach a prescription or lab image.'}
               </p>
             </div>
           )}

@@ -1083,7 +1083,7 @@ export default function MedicinePage() {
               if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }}
           >
-            ⏰ {isAr ? 'ضبط مواعيد الجرعات والمنبه' : 'Calibrate Dose Schedule'}
+             {isAr ? 'ضبط مواعيد الجرعات والمنبه' : 'Calibrate Dose Schedule'}
           </button>
 
           {dawayaEquivalents.length > 0 && (
@@ -1486,7 +1486,7 @@ export default function MedicinePage() {
 
           <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint, #f8fafc)', border: '1px solid var(--line, #e2e8f0)', borderInlineStart: '4px solid #0284c7' }}>
             <b style={{ color: 'var(--ink, #0D1F38)', fontSize: '0.94rem', display: 'block', marginBottom: '4px' }}>
-              ⏱ 2. {isAr ? 'آخده إمتى وإزاي؟ (قبل ولا بعد الأكل؟)' : '2. When and how should I take it?'}
+               2. {isAr ? 'آخده إمتى وإزاي؟ (قبل ولا بعد الأكل؟)' : '2. When and how should I take it?'}
             </b>
             <p className="small" style={{ margin: 0, lineHeight: 1.6 }}>
               {isAr ? splitMeal.mealTitleAr : splitMeal.mealTitleEn} — {isAr ? m.dosingReference.ar : m.dosingReference.en}
@@ -1651,7 +1651,7 @@ export default function MedicinePage() {
         <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
           <div>
             <strong style={{ color: '#0D1F38', fontSize: '1.05rem', display: 'block' }}>
-              ⏰ {isAr ? `معايرة مواعيد جرعات (${name}) وتفعيل المنبه اليومي` : `Calibrate Dose Schedule & Alarms for (${name})`}
+               {isAr ? `معايرة مواعيد جرعات (${name}) وتفعيل المنبه اليومي` : `Calibrate Dose Schedule & Alarms for (${name})`}
             </strong>
             <span className="small muted">
               {isAr

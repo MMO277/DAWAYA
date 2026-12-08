@@ -33,16 +33,16 @@ const DEFAULT_MANIFEST: AppVersionManifest = {
   titleAr: 'تحديث شامل لمنصة دوايا | DAWAYA الطبية (v3.0)',
   titleEn: 'DAWAYA Comprehensive Platform Update (v3.0)',
   notesAr: [
-    '⚡ تشغيل فوري وأوفلاين لقاعدة بيانات الأدوية المصرية الشاملة (26,572+ مستحضر دوائي) ومزامنة الأسعار المباشرة.',
-    '🔐 تسجيل دخول سريع بحساب Google بضغطة واحدة بدون الحاجة لكتابة كلمة مرور.',
-    '⏰ منبه جرعات ذكي يرن بصوت عالي في مواعيد الأدوية حتى والتطبيق مغلق.',
-    '🤖 تطوير المساعد الصيدلي الذكي بـ Gemini 1.5 Flash للرد الفوري بالعامية المصرية.',
+    ' تشغيل فوري وأوفلاين لقاعدة بيانات الأدوية المصرية الشاملة (26,572+ مستحضر دوائي) ومزامنة الأسعار المباشرة.',
+    ' تسجيل دخول سريع بحساب Google بضغطة واحدة بدون الحاجة لكتابة كلمة مرور.',
+    ' منبه جرعات ذكي يرن بصوت عالي في مواعيد الأدوية حتى والتطبيق مغلق.',
+    ' تطوير المساعد الصيدلي الذكي بـ Gemini 1.5 Flash للرد الفوري بالعامية المصرية.',
   ],
   notesEn: [
-    '⚡ Instant execution across all clinical tools and 26,572+ Egyptian medicines with live market price sync.',
-    '🔐 1-Tap Google Account sign-in without typing passwords.',
-    '⏰ Hardware phone alarm clock that rings even when the app is closed.',
-    '🤖 Upgraded Gemini 1.5 Flash AI Pharmacist with natural Egyptian Arabic conversation.',
+    ' Instant execution across all clinical tools and 26,572+ Egyptian medicines with live market price sync.',
+    ' 1-Tap Google Account sign-in without typing passwords.',
+    ' Hardware phone alarm clock that rings even when the app is closed.',
+    ' Upgraded Gemini 1.5 Flash AI Pharmacist with natural Egyptian Arabic conversation.',
   ],
   publishedAt: '2026-11-05',
 };
@@ -245,7 +245,7 @@ export default function AppUpdateManager() {
     await new Promise((r) => setTimeout(r, 450));
     setUpdateProgress(100);
     setUpdateStepText(
-      isAr ? '✅ اكتمل التحديث بنجاح! جاري إعادة تشغيل التطبيق...' : '✅ Update complete! Restarting app...'
+      isAr ? ' اكتمل التحديث بنجاح! جاري إعادة تشغيل التطبيق...' : ' Update complete! Restarting app...'
     );
 
     try {
@@ -273,11 +273,11 @@ export default function AppUpdateManager() {
       version: '2.6.0',
       mandatory,
       titleAr: mandatory
-        ? '⚠️ تحديث هام وإجباري لمنصة المضادات الحيوية (v2.6.0)'
-        : '🚀 تحديث جديد متاح للتطبيق (v2.6.0)',
+        ? ' تحديث هام وإجباري لمنصة المضادات الحيوية (v2.6.0)'
+        : ' تحديث جديد متاح للتطبيق (v2.6.0)',
       titleEn: mandatory
-        ? '⚠️ Critical Mandatory App Update (v2.6.0)'
-        : '🚀 New App Update Available (v2.6.0)',
+        ? ' Critical Mandatory App Update (v2.6.0)'
+        : ' New App Update Available (v2.6.0)',
     };
     setRemoteManifest(simulated);
     try {
@@ -336,7 +336,7 @@ export default function AppUpdateManager() {
           }}
         >
           <span>
-            🎉{' '}
+            {' '}
             {isAr
               ? `تم تحديث التطبيق بنجاح إلى الإصدار v${justUpdatedToast} بكامل المميزات الجديدة!`
               : `App successfully updated to v${justUpdatedToast}!`}
@@ -424,12 +424,12 @@ export default function AppUpdateManager() {
               >
                 {activeManifest.mandatory
                   ? isAr
-                    ? '⚠️ تحديث إجباري هام'
-                    : '⚠️ Critical Mandatory Update'
+                    ? ' تحديث إجباري هام'
+                    : ' Critical Mandatory Update'
                   : hasPendingUpdate
                   ? isAr
-                    ? '🚀 تحديث جديد متاح'
-                    : '🚀 New Update Available'
+                    ? ' تحديث جديد متاح'
+                    : ' New Update Available'
                   : isAr
                   ? `✓ أحدث إصدار (v${activeManifest.version})`
                   : `✓ Latest Version (v${activeManifest.version})`}
@@ -475,7 +475,7 @@ export default function AppUpdateManager() {
                   fontSize: '2.1rem',
                 }}
               >
-                {activeManifest.mandatory ? '🛡️' : '🔄'}
+                {activeManifest.mandatory ? '' : ''}
               </div>
               <h2 style={{ margin: '0 0 6px', fontSize: '1.22rem', fontWeight: 900, color: '#fff' }}>
                 {isAr ? activeManifest.titleAr : activeManifest.titleEn}
@@ -509,7 +509,7 @@ export default function AppUpdateManager() {
                   marginBottom: '8px',
                 }}
               >
-                ✨ {isAr ? 'إيه الجديد في التحديث ده؟' : "What's new in this update:"}
+                 {isAr ? 'إيه الجديد في التحديث ده؟' : "What's new in this update:"}
               </div>
               <ul
                 style={{
@@ -604,7 +604,7 @@ export default function AppUpdateManager() {
                     boxShadow: '0 8px 22px rgba(20, 184, 166, 0.35)',
                   }}
                 >
-                  {isAr ? '🚀 تحديث التطبيق الآن' : '🚀 Update App Now'}
+                  {isAr ? ' تحديث التطبيق الآن' : ' Update App Now'}
                 </button>
               </div>
             )}
@@ -631,7 +631,7 @@ export default function AppUpdateManager() {
                     fontWeight: 700,
                   }}
                 >
-                  ⚙️{' '}
+                  {' '}
                   {isAr
                     ? 'خيارات معاينة نوع التحديث (اختياري / إجباري)'
                     : 'Preview Update Mode (Optional / Mandatory)'}
@@ -661,7 +661,7 @@ export default function AppUpdateManager() {
                         cursor: 'pointer',
                       }}
                     >
-                      🔔 {isAr ? 'معاينة كتحديث اختياري' : 'Preview Optional'}
+                       {isAr ? 'معاينة كتحديث اختياري' : 'Preview Optional'}
                     </button>
                     <button
                       type="button"
@@ -677,7 +677,7 @@ export default function AppUpdateManager() {
                         cursor: 'pointer',
                       }}
                     >
-                      ⚠️ {isAr ? 'معاينة كتحديث إجباري' : 'Preview Mandatory'}
+                       {isAr ? 'معاينة كتحديث إجباري' : 'Preview Mandatory'}
                     </button>
                     {isAdmin && configured && (
                       <button
@@ -694,7 +694,7 @@ export default function AppUpdateManager() {
                           cursor: 'pointer',
                         }}
                       >
-                        📡 {isAr ? 'إرسال تحديث إجباري لكل المستخدمين' : 'Push Mandatory to All Users'}
+                         {isAr ? 'إرسال تحديث إجباري لكل المستخدمين' : 'Push Mandatory to All Users'}
                       </button>
                     )}
                   </div>

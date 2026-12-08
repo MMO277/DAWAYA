@@ -1022,7 +1022,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           to: '/learn',
           key: 'navLearn',
           icon: '',
-          shortLabel: tr(lang, 'تعلّم (الدليل التوعوي)', 'Learn Guide', 'Apprendre', 'Aprender'),
+          shortLabel: tr(lang, 'تعلّم', 'Learn', 'Apprendre', 'Aprender'),
         },
         {
           to: '/myth',
@@ -1702,7 +1702,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               to="/account"
               className="capsule-icon-btn"
               aria-label={tr(lang, 'حسابي والإعدادات', 'My Account & Settings', 'Mon compte et paramètres', 'Mi cuenta y ajustes')}
-              title={tr(lang, 'حسابي والإعدادات (اللغة، الوضع الليلي، الخروج)', 'My Account & Settings (language, theme, logout)', 'Mon compte et paramètres', 'Mi cuenta y ajustes')}
+              title={tr(lang, 'حسابي والإعدادات', 'My Account & Settings', 'Mon compte et paramètres', 'Mi cuenta y ajustes')}
             >
               <Icon name="settings" size={18} />
             </Link>
@@ -2046,7 +2046,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               >
                 <span className="item-icon" aria-hidden="true"><Icon name="settings" size={18} /></span>
                 <span className="item-title">
-                  {tr(lang, 'حسابي والإعدادات (اللغة والوضع الليلي)', 'My Account & Settings (language, theme)', 'Mon compte et paramètres', 'Mi cuenta y ajustes')}
+                  {tr(lang, 'حسابي والإعدادات', 'My Account & Settings', 'Mon compte et paramètres', 'Mi cuenta y ajustes')}
                 </span>
                 <span className="item-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
               </NavLink>
@@ -2360,8 +2360,8 @@ export default function Layout({ children }: { children: ReactNode }) {
             <p className="small" style={{ color: '#cbd5e1', lineHeight: 1.6 }}>
               {tr(
                 lang,
-                'منصة دوايا (DAWAYA | دوايا — صحتك.. بذكاء أكتر): المنصة الرقمية الشاملة للرعاية الصحية والأمان الدوائي وقاعدة بيانات الأدوية المصرية (26,572+ مستحضر دوائي) والتوعية بالاستخدام الرشيد للمضادات الحيوية.',
-                'DAWAYA | Your Health. Smarter. Comprehensive digital healthcare & medication safety platform featuring 26,572+ Egyptian medicines, Prescription Radar, Health Profile, and AI assistance.',
+                'دوايا | DAWAYA — صحتك.. بذكاء أكتر: منصة رقمية شاملة للرعاية الصحية والأمان الدوائي، وقاعدة بيانات للأدوية المصرية (26,572+ مستحضر دوائي)، وتوعية بالاستخدام الرشيد للمضادات الحيوية.',
+                'DAWAYA — Your Health. Smarter. A digital healthcare and medication safety platform with 26,572+ Egyptian medicines, Prescription Radar, Health Profile, and AI assistance.',
                 'Portail numérique de santé pour le bon usage des antibiotiques et la lutte contre l’antibiorésistance (AMR), aligné sur les directives de l’OMS et de l’EDA.',
                 'Portal digital de salud para el uso racional de antibióticos y la educación sobre resistencia antimicrobiana (RAM), aligné con las guías de la OMS y la EDA.'
               )}
@@ -2409,10 +2409,10 @@ export default function Layout({ children }: { children: ReactNode }) {
                 >
                   {tr(
                     lang,
-                    `طوارئ الإسعاف (${emergency.flag} ${countryName}): ${emergency.number}`,
-                    `Emergency Services (${emergency.flag} ${countryName}): ${emergency.number}`,
-                    `Urgences Médicales (${emergency.flag} ${countryName}) : ${emergency.number}`,
-                    `Emergencias Médicas (${emergency.flag} ${countryName}): ${emergency.number}`
+                    `طوارئ الإسعاف (${countryName}): ${emergency.number}`,
+                    `Emergency Services (${countryName}): ${emergency.number}`,
+                    `Urgences Médicales (${countryName}) : ${emergency.number}`,
+                    `Emergencias Médicas (${countryName}): ${emergency.number}`
                   )}
                 </a>
               </li>

@@ -237,8 +237,8 @@ export default function HealthProfile() {
     setPinSaving(false);
     setShareSuccess(
       isAr
-        ? '✅ تم حفظ الـ PIN وتفعيل الكارت الطبي ومزامنة جميع بياناتك الصحية للـ QR!'
-        : '✅ PIN saved, Medical ID activated, and all health records synced to QR!'
+        ? ' تم حفظ الـ PIN وتفعيل الكارت الطبي ومزامنة جميع بياناتك الصحية للـ QR!'
+        : ' PIN saved, Medical ID activated, and all health records synced to QR!'
     );
     setTimeout(() => setShareSuccess(''), 4000);
   };
@@ -273,7 +273,7 @@ export default function HealthProfile() {
       });
     } else {
       navigator.clipboard.writeText(passportUrl);
-      setShareSuccess(isAr ? '✅ تم نسخ الرابط الطبي!' : '✅ Medical ID link copied!');
+      setShareSuccess(isAr ? ' تم نسخ الرابط الطبي!' : ' Medical ID link copied!');
       setTimeout(() => setShareSuccess(''), 3000);
     }
   };
@@ -303,11 +303,11 @@ export default function HealthProfile() {
         a.download = `DAWAYA-Medical-ID-${(profile.displayName || effectiveUid).slice(0, 12)}.png`;
         a.click();
         URL.revokeObjectURL(url);
-        setShareSuccess(isAr ? '✅ تم تنزيل الكارت الطبي كصورة PNG!' : '✅ Medical ID downloaded as PNG!');
+        setShareSuccess(isAr ? ' تم تنزيل الكارت الطبي كصورة PNG!' : ' Medical ID downloaded as PNG!');
         setTimeout(() => setShareSuccess(''), 3000);
       }
     } catch {
-      setShareSuccess(isAr ? '⚠️ يمكنك طباعة الكارت أو التقاط صورة للشاشة' : '⚠️ Print the card or take a screenshot');
+      setShareSuccess(isAr ? ' يمكنك طباعة الكارت أو التقاط صورة للشاشة' : ' Print the card or take a screenshot');
       setTimeout(() => setShareSuccess(''), 4000);
     }
   };
@@ -531,13 +531,13 @@ export default function HealthProfile() {
   const renderSeverityBadge = (s: AllergySeverity) => {
     switch (s) {
       case 'life_threatening':
-        return <span className="sev-badge severe">🚨 {isAr ? 'مهددة للحياة (صدمة تحسسية)' : 'Life Threatening'}</span>;
+        return <span className="sev-badge severe"> {isAr ? 'مهددة للحياة (صدمة تحسسية)' : 'Life Threatening'}</span>;
       case 'severe':
-        return <span className="sev-badge severe">🔴 {isAr ? 'شديدة (تورم/ضيق تنفس)' : 'Severe'}</span>;
+        return <span className="sev-badge severe"> {isAr ? 'شديدة (تورم/ضيق تنفس)' : 'Severe'}</span>;
       case 'moderate':
-        return <span className="sev-badge moderate">🟡 {isAr ? 'متوسطة (طفح جلدي واسع)' : 'Moderate'}</span>;
+        return <span className="sev-badge moderate"> {isAr ? 'متوسطة (طفح جلدي واسع)' : 'Moderate'}</span>;
       case 'mild':
-        return <span className="sev-badge safe">🟢 {isAr ? 'خفيفة (حكة موضعية)' : 'Mild'}</span>;
+        return <span className="sev-badge safe"> {isAr ? 'خفيفة (حكة موضعية)' : 'Mild'}</span>;
     }
   };
 
@@ -545,7 +545,7 @@ export default function HealthProfile() {
     <HealthProfilePrivacyGate isAr={isAr}>
     <main className="wrap stack">
       <header className="page-head">
-        <h1>👤 {isAr ? 'ملف صحتي وحساسيتي ورحلة علاجي' : 'My Health Profile, Allergy Passport & Treatment Journey'}</h1>
+        <h1> {isAr ? 'ملف صحتي وحساسيتي ورحلة علاجي' : 'My Health Profile, Allergy Passport & Treatment Journey'}</h1>
         <p className="muted">
           {isAr
             ? 'سجل شخصي متكامل لتوثيق حساسيتك الدوائية، روشتاتك الموثّقة، وجداول جرعاتك المحفوظة في حسابك عبر جميع أجهزتك.'
@@ -562,7 +562,7 @@ export default function HealthProfile() {
       <section className="card highlight-card profile-banner">
         <div className="banner-content">
           <div>
-            <h2>🛡️ {isAr ? 'فاحص الحساسية والأمان الدوائي والمساعد الذكي' : 'Smart Allergy Safety Check & AI Health Assistant'}</h2>
+            <h2> {isAr ? 'فاحص الحساسية والأمان الدوائي والمساعد الذكي' : 'Smart Allergy Safety Check & AI Health Assistant'}</h2>
             <p className="small">
               {isAr
                 ? 'تحقق فوراً مما إذا كان أي مضاد حيوي يحتوي على مواد فعالة تطابق حساسيتك المسجلة، أو استخدم المساعد الذكي لإدارة سجلك الصحي بالأوامر المباشرة.'
@@ -571,13 +571,13 @@ export default function HealthProfile() {
           </div>
           <div className="row wrapRow" style={{ gap: '8px' }}>
             <Link to="/allergy-checker" className="btn btn-listen-all">
-              ⚡ {isAr ? 'افحص أمان دواء الآن' : 'Check a Medicine'}
+               {isAr ? 'افحص أمان دواء الآن' : 'Check a Medicine'}
             </Link>
             <Link to="/prescription-radar" className="btn-secondary">
-              📡 {isAr ? 'رادار الروشتة ورحلة العلاج' : 'Prescription Radar & Journey'}
+               {isAr ? 'رادار الروشتة ورحلة العلاج' : 'Prescription Radar & Journey'}
             </Link>
             <Link to="/assistant" className="btn-secondary">
-              🤖 {isAr ? 'المساعد الصحي الذكي' : 'AI Health Assistant'}
+               {isAr ? 'المساعد الصحي الذكي' : 'AI Health Assistant'}
             </Link>
           </div>
         </div>
@@ -589,10 +589,10 @@ export default function HealthProfile() {
       <section className="card stack" style={{ borderInlineStart: '5px solid #138866' }}>
         <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
           <h2 style={{ margin: 0 }}>
-            🛡️ {isAr ? 'تقييم محرك الأمان الدوائي المركزي لملفك الصحي' : 'Central Medication Safety Engine Profile Assessment'}
+             {isAr ? 'تقييم محرك الأمان الدوائي المركزي لملفك الصحي' : 'Central Medication Safety Engine Profile Assessment'}
           </h2>
           <Link to="/patient-dashboard" className="btn small">
-            📊 {isAr ? 'فتح لوحة المريض الموحدة' : 'Open Unified Patient Dashboard'}
+             {isAr ? 'فتح لوحة المريض الموحدة' : 'Open Unified Patient Dashboard'}
           </Link>
         </div>
         <p className="small" style={{ margin: 0 }}>
@@ -614,19 +614,19 @@ export default function HealthProfile() {
       <div className="kpi-grid">
         <div className="kpi-item unconfirmed">
           <span className="kpi-num">{profile.allergies.length}</span>
-          <span className="kpi-label">{isAr ? 'أدوية تسبب حساسية ⚠️' : 'Documented Allergies'}</span>
+          <span className="kpi-label">{isAr ? 'أدوية تسبب حساسية ' : 'Documented Allergies'}</span>
         </div>
         <div className="kpi-item taken">
           <span className="kpi-num">{schedules.length}</span>
-          <span className="kpi-label">{isAr ? 'جداول علاجية مفعّلة 🗓️' : 'Active Treatment Schedules'}</span>
+          <span className="kpi-label">{isAr ? 'جداول علاجية مفعّلة ' : 'Active Treatment Schedules'}</span>
         </div>
         <div className="kpi-item upcoming">
           <span className="kpi-num">{prescriptions.length}</span>
-          <span className="kpi-label">{isAr ? 'روشتات محفوظة بالحساب 📋' : 'Saved Prescriptions'}</span>
+          <span className="kpi-label">{isAr ? 'روشتات محفوظة بالحساب ' : 'Saved Prescriptions'}</span>
         </div>
         <div className="kpi-item">
           <span className="kpi-num">{profile.medications.filter((m) => m.status === 'active').length}</span>
-          <span className="kpi-label">{isAr ? 'أدوية بسجل الملف 💊' : 'Profile Medications'}</span>
+          <span className="kpi-label">{isAr ? 'أدوية بسجل الملف ' : 'Profile Medications'}</span>
         </div>
       </div>
 
@@ -675,10 +675,10 @@ export default function HealthProfile() {
                   value={genderInput}
                   onChange={(val) => setGenderInput(val)}
                   placeholder={isAr ? '— اختر النوع —' : '— Select Gender —'}
-                  modalTitle={isAr ? '👤 اختر النوع (الجنس)' : 'Select Gender'}
+                  modalTitle={isAr ? ' اختر النوع (الجنس)' : 'Select Gender'}
                   options={[
-                    { value: 'male', icon: '👨', label: isAr ? 'ذكر' : 'Male', description: isAr ? 'حساب الجرعات القياسية للرجال' : 'Standard male clinical dosing' },
-                    { value: 'female', icon: '👩', label: isAr ? 'أنثى' : 'Female', description: isAr ? 'تفعيل فحص أمان الأدوية مع الحمل والرضاعة' : 'Enables pregnancy & lactation safety checks' },
+                    { value: 'male', icon: '', label: isAr ? 'ذكر' : 'Male', description: isAr ? 'حساب الجرعات القياسية للرجال' : 'Standard male clinical dosing' },
+                    { value: 'female', icon: '', label: isAr ? 'أنثى' : 'Female', description: isAr ? 'تفعيل فحص أمان الأدوية مع الحمل والرضاعة' : 'Enables pregnancy & lactation safety checks' },
                   ]}
                 />
               </div>
@@ -693,11 +693,11 @@ export default function HealthProfile() {
                       renalStatus: val as 'normal' | 'impaired' | 'unknown',
                     }))
                   }
-                  modalTitle={isAr ? '🫘 حالة كفاءة وظائف الكلى' : 'Renal Function Status'}
+                  modalTitle={isAr ? ' حالة كفاءة وظائف الكلى' : 'Renal Function Status'}
                   modalSubtitle={isAr ? 'يستخدمها الذكاء الاصطناعي لتعديل جرعات الأدوية التي تفرز عبر الكلى' : 'Used to adjust renally cleared medications'}
                   options={[
-                    { value: 'normal', icon: '✅', label: isAr ? 'طبيعية (Normal)' : 'Normal', description: isAr ? 'وظائف الكلى سليمة ولا تحتاج لتخفيض الجرعات' : 'Normal kidney clearance', badge: isAr ? 'جرعة قياسية آمنة' : 'Standard dose' },
-                    { value: 'impaired', icon: '⚠️', label: isAr ? 'قصور كلوي يحتاج تعديل جرعة' : 'Impaired (Dose Adjustment)', description: isAr ? 'تنبيه إلزامي لتقليل جرعات المضادات الحيوية والمسكنات الكلوية' : 'Requires renal dose adjustment', badge: isAr ? '🚨 حماية الكلى مفعلة' : 'Renal guard active' },
+                    { value: 'normal', icon: '', label: isAr ? 'طبيعية (Normal)' : 'Normal', description: isAr ? 'وظائف الكلى سليمة ولا تحتاج لتخفيض الجرعات' : 'Normal kidney clearance', badge: isAr ? 'جرعة قياسية آمنة' : 'Standard dose' },
+                    { value: 'impaired', icon: '', label: isAr ? 'قصور كلوي يحتاج تعديل جرعة' : 'Impaired (Dose Adjustment)', description: isAr ? 'تنبيه إلزامي لتقليل جرعات المضادات الحيوية والمسكنات الكلوية' : 'Requires renal dose adjustment', badge: isAr ? ' حماية الكلى مفعلة' : 'Renal guard active' },
                     { value: 'unknown', icon: '❓', label: isAr ? 'غير محدد' : 'Unknown', description: isAr ? 'لم يتم إجراء تحليل كرياتينين مؤخراً' : 'No recent lab test' },
                   ]}
                 />
@@ -713,11 +713,11 @@ export default function HealthProfile() {
                       hepaticStatus: val as 'normal' | 'impaired' | 'unknown',
                     }))
                   }
-                  modalTitle={isAr ? '🛡️ حالة كفاءة وظائف الكبد' : 'Hepatic Function Status'}
+                  modalTitle={isAr ? ' حالة كفاءة وظائف الكبد' : 'Hepatic Function Status'}
                   modalSubtitle={isAr ? 'لحمايتك من الأدوية التي تسبب إجهاداً أو سمية لخلايا الكبد' : 'Screens for hepatotoxic medications'}
                   options={[
-                    { value: 'normal', icon: '✅', label: isAr ? 'طبيعية (Normal)' : 'Normal', description: isAr ? 'إنزيمات ووظائف الكبد طبيعية' : 'Normal liver enzymes', badge: isAr ? 'تمثيل دوائي سليم' : 'Normal metabolism' },
-                    { value: 'impaired', icon: '⚠️', label: isAr ? 'قصور كبدي' : 'Impaired Hepatic Function', description: isAr ? 'تحذير فوري من الجرعات العالية للباراسيتامول والأدوية الكبدية' : 'Alerts on hepatotoxic drugs', badge: isAr ? '🚨 حماية الكبد مفعلة' : 'Liver guard active' },
+                    { value: 'normal', icon: '', label: isAr ? 'طبيعية (Normal)' : 'Normal', description: isAr ? 'إنزيمات ووظائف الكبد طبيعية' : 'Normal liver enzymes', badge: isAr ? 'تمثيل دوائي سليم' : 'Normal metabolism' },
+                    { value: 'impaired', icon: '', label: isAr ? 'قصور كبدي' : 'Impaired Hepatic Function', description: isAr ? 'تحذير فوري من الجرعات العالية للباراسيتامول والأدوية الكبدية' : 'Alerts on hepatotoxic drugs', badge: isAr ? ' حماية الكبد مفعلة' : 'Liver guard active' },
                     { value: 'unknown', icon: '❓', label: isAr ? 'غير محدد' : 'Unknown', description: isAr ? 'لم يتم إجراء فحص وظائف كبد مؤخراً' : 'Not tested recently' },
                   ]}
                 />
@@ -740,7 +740,7 @@ export default function HealthProfile() {
                 }}
               >
                 <label style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px', color: '#0369a1' }}>
-                  <span style={{ fontSize: '1.25rem' }}>📍</span>
+                  <span style={{ fontSize: '1.25rem' }}></span>
                   <strong style={{ fontSize: '0.96rem' }}>
                     {isAr
                       ? 'عنوان الإقامة التفصيلي (المحافظة ← المركز / المدينة ← القرية / الحي):'
@@ -763,7 +763,7 @@ export default function HealthProfile() {
                     >
                       <div>
                         <label className="small muted" style={{ display: 'block', marginBottom: '4px', fontWeight: 700 }}>
-                          1️⃣ {isAr ? 'المحافظة (27 محافظة):' : '1. Governorate:'}
+                          1 {isAr ? 'المحافظة (27 محافظة):' : '1. Governorate:'}
                         </label>
                         <SmartNativeSelect
                           className="input"
@@ -787,7 +787,7 @@ export default function HealthProfile() {
 
                       <div>
                         <label className="small muted" style={{ display: 'block', marginBottom: '4px', fontWeight: 700 }}>
-                          2️⃣ {isAr ? 'المركز / القسم / المدينة:' : '2. Markaz / City:'}
+                          2 {isAr ? 'المركز / القسم / المدينة:' : '2. Markaz / City:'}
                         </label>
                         <SmartNativeSelect
                           className="input"
@@ -811,7 +811,7 @@ export default function HealthProfile() {
 
                       <div>
                         <label className="small muted" style={{ display: 'block', marginBottom: '4px', fontWeight: 700 }}>
-                          3️⃣ {isAr ? 'القرية / الحي / العزبة:' : '3. Village / District:'}
+                          3 {isAr ? 'القرية / الحي / العزبة:' : '3. Village / District:'}
                         </label>
                         {!customVillageMode ? (
                           <SmartNativeSelect
@@ -834,7 +834,7 @@ export default function HealthProfile() {
                               </option>
                             ))}
                             <option value="__CUSTOM_VILLAGE__">
-                              ✍️ {isAr ? 'قريتي أو عزبتي غير موجودة بالقائمة (اكتبها يدوياً)' : 'Type custom village/area...'}
+                              ✍ {isAr ? 'قريتي أو عزبتي غير موجودة بالقائمة (اكتبها يدوياً)' : 'Type custom village/area...'}
                             </option>
                           </SmartNativeSelect>
                         ) : (
@@ -853,7 +853,7 @@ export default function HealthProfile() {
                                 setVillageInput(villagesList[0] || '');
                               }}
                             >
-                              ↩️
+                              ↩
                             </button>
                           </div>
                         )}
@@ -874,7 +874,7 @@ export default function HealthProfile() {
                 }}
               >
                 <label style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', color: '#059669' }}>
-                  <span style={{ fontSize: '1.3rem' }}>🚗⚙️</span>
+                  <span style={{ fontSize: '1.3rem' }}></span>
                   <strong style={{ fontSize: '0.98rem' }}>
                     {isAr
                       ? 'المهنة وبيئة العمل:'
@@ -890,49 +890,49 @@ export default function HealthProfile() {
                   options={[
                     {
                       value: 'driver_transport',
-                      icon: '🚗',
+                      icon: '',
                       label: isAr ? 'سائق طريق ومواصلات' : 'Driver & Transport',
                       description: isAr ? 'سيارة، تاكسي، نقل ثقيل، سفر دائم — تحذير إلزامي من النعاس والدوخة' : 'Alert for drowsiness and blurred vision',
-                      badge: isAr ? '🚨 فحص حرج للنعاس والدوخة' : 'Critical Drowsiness Check',
+                      badge: isAr ? ' فحص حرج للنعاس والدوخة' : 'Critical Drowsiness Check',
                     },
                     {
                       value: 'machinery_factory',
-                      icon: '⚙️',
+                      icon: '',
                       label: isAr ? 'عامل مصنع وماكينات' : 'Factory & Machinery Operator',
                       description: isAr ? 'تشغيل آلات حادة، غبار، بودرة، كيماويات — فحص سرعة الاستجابة وحماية الصدر' : 'Alert for reaction speed and respiratory dust hazards',
                       badge: isAr ? 'فحص أمان الصدر والماكينات' : 'Lung & Machinery Guard',
                     },
                     {
                       value: 'office_desk',
-                      icon: '💻',
+                      icon: '',
                       label: isAr ? 'عمل مكتبي أو إداري' : 'Office & Desk Job',
                       description: isAr ? 'كمبيوتر، شاشات، أعمال إدارية وهندسية ومحاسبية' : 'Computer and administrative work',
-                      badge: isAr ? '🧠 فحص الإجهاد الذهني' : 'Mental Focus Check',
+                      badge: isAr ? ' فحص الإجهاد الذهني' : 'Mental Focus Check',
                     },
                     {
                       value: 'student',
-                      icon: '🎓',
+                      icon: '',
                       label: isAr ? 'طالب / دراسة وامتحانات' : 'Student & Academics',
                       description: isAr ? 'مذاكرة، مدرسة، جامعة — فحص تأثير الدواء على التركيز والذاكرة والاستيعاب' : 'Alert for memory and cognitive focus',
-                      badge: isAr ? '📚 فحص التركيز والذاكرة' : 'Cognitive Alertness',
+                      badge: isAr ? ' فحص التركيز والذاكرة' : 'Cognitive Alertness',
                     },
                     {
                       value: 'homemaker',
-                      icon: '🏡',
+                      icon: '',
                       label: isAr ? 'ربت منزل / رعاية أسرية' : 'Homemaker & Caregiver',
                       description: isAr ? 'رعاية أطفال وأعمال منزلية ومجهود يومي مستمر' : 'Child care and daily household tasks',
-                      badge: isAr ? '🛡️ أمان التفاعل الأسري' : 'Family Care Safety',
+                      badge: isAr ? ' أمان التفاعل الأسري' : 'Family Care Safety',
                     },
                     {
                       value: 'general',
-                      icon: '🩺',
+                      icon: '',
                       label: isAr ? 'فحص عام اعتيادي' : 'General Health',
                       description: isAr ? 'رعاية صحية دورية دون متطلبات مهنية خاصة' : 'Standard clinical safety checks',
-                      badge: isAr ? '✅ فحص سريري قياسي' : 'Standard Check',
+                      badge: isAr ? ' فحص سريري قياسي' : 'Standard Check',
                     },
                     {
                       value: 'other',
-                      icon: '✍️',
+                      icon: '✍',
                       label: isAr ? 'غير ذلك (مهنة خاصة)' : 'Other Occupation',
                       description: isAr ? 'اكتب اسم وظيفتك وطبيعة عملك بنفسك لتخصيص الفحص' : 'Type your custom occupation title',
                       badge: isAr ? '✨ تخصيص مهني كامل' : 'Custom Occupation',
@@ -952,7 +952,7 @@ export default function HealthProfile() {
                     }}
                   >
                     <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#0284c7', fontWeight: 800, fontSize: '0.9rem', marginBottom: '6px' }}>
-                      <span style={{ fontSize: '1.2rem' }}>🏭</span>
+                      <span style={{ fontSize: '1.2rem' }}></span>
                       <span>
                         {isAr
                           ? 'طبيعة بيئة المصنع والمواد التي تتعرض لها (لحماية الصدر والرئتين):'
@@ -961,11 +961,11 @@ export default function HealthProfile() {
                     </label>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
                       {[
-                        { id: 'dust_powder', icon: '💨', labelAr: 'أتربة وغبار وبودرة (أسمنت، جبس، سيراميك)' },
-                        { id: 'chemicals_fumes', icon: '🧪', labelAr: 'كيماويات وأبخرة ومذيبات' },
-                        { id: 'textile_cotton', icon: '🧵', labelAr: 'غزل ونسيج وألياف قطن' },
-                        { id: 'paints_solvents', icon: '🎨', labelAr: 'دهانات ورش دوكو وصبغات' },
-                        { id: 'sharp_machinery', icon: '🔨', labelAr: 'ماكينات حادة وضوضاء ثقيلة' },
+                        { id: 'dust_powder', icon: '', labelAr: 'أتربة وغبار وبودرة (أسمنت، جبس، سيراميك)' },
+                        { id: 'chemicals_fumes', icon: '', labelAr: 'كيماويات وأبخرة ومذيبات' },
+                        { id: 'textile_cotton', icon: '', labelAr: 'غزل ونسيج وألياف قطن' },
+                        { id: 'paints_solvents', icon: '', labelAr: 'دهانات ورش دوكو وصبغات' },
+                        { id: 'sharp_machinery', icon: '', labelAr: 'ماكينات حادة وضوضاء ثقيلة' },
                       ].map((item) => {
                         const isChecked = factoryHazardsInput.includes(item.id);
                         return (
@@ -1031,7 +1031,7 @@ export default function HealthProfile() {
                     }}
                   >
                     <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#7c3aed', fontWeight: 800, fontSize: '0.9rem', marginBottom: '6px' }}>
-                      <span style={{ fontSize: '1.2rem' }}>✍️</span>
+                      <span style={{ fontSize: '1.2rem' }}>✍</span>
                       <span>
                         {isAr ? 'اكتب اسم وظيفتك وطبيعة عملك بالتفصيل:' : 'Type Your Custom Occupation Title:'}
                       </span>
@@ -1085,7 +1085,7 @@ export default function HealthProfile() {
             >
               <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                 <div>
-                  <b style={{ color: '#0369a1' }}>📍 {isAr ? 'المحافظة والمركز والقرية:' : 'Location (Governorate / Markaz / Village):'}</b>{' '}
+                  <b style={{ color: '#0369a1' }}> {isAr ? 'المحافظة والمركز والقرية:' : 'Location (Governorate / Markaz / Village):'}</b>{' '}
                   <strong style={{ color: '#0f172a' }}>
                     {(() => {
                       let gId = profile.governorateId || '';
@@ -1121,7 +1121,7 @@ export default function HealthProfile() {
                     setEditingPersonal(true);
                   }}
                 >
-                  📍 {isAr ? 'تحديد / تغيير المنطقة' : 'Set Location'}
+                   {isAr ? 'تحديد / تغيير المنطقة' : 'Set Location'}
                 </button>
               </div>
             </div>
@@ -1163,7 +1163,7 @@ export default function HealthProfile() {
                   ))}
                   {profile.workEnvironmentNotes && (
                     <div style={{ color: '#065f46', marginTop: '4px', fontStyle: 'italic' }}>
-                      📝 {profile.workEnvironmentNotes}
+                       {profile.workEnvironmentNotes}
                     </div>
                   )}
                 </div>
@@ -1178,7 +1178,7 @@ export default function HealthProfile() {
         <div className="card-head-row" style={{ flexWrap: 'wrap', gap: '10px' }}>
           <div>
             <h2>
-              🗓️{' '}
+              {' '}
               {isAr
                 ? 'رحلتي العلاجية وروشتاتي المحفوظة بحسابي (Complete Treatment Journey):'
                 : 'My Saved Treatment Journey & Verified Prescriptions:'}
@@ -1191,14 +1191,14 @@ export default function HealthProfile() {
           </div>
           <div className="row wrapRow" style={{ gap: '8px' }}>
             <Link to="/prescription-radar" className="btn small">
-              📡 {isAr ? 'التقاط/فحص روشتة في الرادار' : 'Open Prescription Radar'}
+               {isAr ? 'التقاط/فحص روشتة في الرادار' : 'Open Prescription Radar'}
             </Link>
             <Link to="/tracker" className="btn-secondary small">
-              ⏱️ {isAr ? 'متابع الجرعات والتقرير' : 'Open Dose Tracker'}
+               {isAr ? 'متابع الجرعات والتقرير' : 'Open Dose Tracker'}
             </Link>
             {(schedules.length > 0 || prescriptions.length > 0) && (
               <button type="button" className="btn-secondary small" onClick={exportFullTreatmentJourney}>
-                📥 {isAr ? 'تصدير تقرير الرحلة العلاجية (JSON)' : 'Export Journey Report (JSON)'}
+                 {isAr ? 'تصدير تقرير الرحلة العلاجية (JSON)' : 'Export Journey Report (JSON)'}
               </button>
             )}
           </div>
@@ -1206,7 +1206,7 @@ export default function HealthProfile() {
 
         {schedules.length === 0 && prescriptions.length === 0 ? (
           <div className="empty-state-box">
-            <span>📡</span>
+            <span></span>
             <p>
               {isAr
                 ? 'لا توجد روشتات أو جداول علاجية محفوظة بعد. يمكنك تصوير الروشتة أو إدخالها في رادار الروشتة أو عبر المساعد الذكي لبدء رحلة العلاج.'
@@ -1222,7 +1222,7 @@ export default function HealthProfile() {
                   <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px' }}>
                     <div>
                       <div className="row wrapRow" style={{ gap: '8px', alignItems: 'center' }}>
-                        <h4 style={{ margin: 0 }}>💊 {sch.medicineName}</h4>
+                        <h4 style={{ margin: 0 }}> {sch.medicineName}</h4>
                         <span className="verification-badge verified">
                           {formatVerificationStatusLabel(sch.verificationStatus, isAr)}
                         </span>
@@ -1253,10 +1253,10 @@ export default function HealthProfile() {
                         className="btn-secondary small"
                         onClick={() => downloadScheduleIcs(sch, isAr)}
                       >
-                        📅 {isAr ? 'منبهات (.ics)' : 'Alarms (.ics)'}
+                         {isAr ? 'منبهات (.ics)' : 'Alarms (.ics)'}
                       </button>
                       <Link to="/tracker" className="btn small">
-                        ⏱️ {isAr ? 'تسجيل الجرعات' : 'Log Doses'}
+                         {isAr ? 'تسجيل الجرعات' : 'Log Doses'}
                       </Link>
                     </div>
                   </div>
@@ -1285,7 +1285,7 @@ export default function HealthProfile() {
                       </small>
                     </div>
                     <Link to="/prescription-radar" className="btn-secondary small">
-                      🔍 {isAr ? 'مراجعة وتوثيق في الرادار' : 'Review & Verify in Radar'}
+                       {isAr ? 'مراجعة وتوثيق في الرادار' : 'Review & Verify in Radar'}
                     </Link>
                   </div>
                 </div>
@@ -1298,7 +1298,7 @@ export default function HealthProfile() {
       <section className="card stack">
         <div className="card-head-row">
           <div>
-            <h2>🚨 {isAr ? 'سجل الحساسية الدوائية (My Allergies):' : 'Documented Drug Allergies:'}</h2>
+            <h2> {isAr ? 'سجل الحساسية الدوائية (My Allergies):' : 'Documented Drug Allergies:'}</h2>
             <p className="small muted">
               {isAr
                 ? 'الأدوية التي تعرضت منها سابقاً لأي تفاعل تحسسي أو طفح جلدي أو ضيق تنفس.'
@@ -1306,13 +1306,13 @@ export default function HealthProfile() {
             </p>
           </div>
           <button type="button" className="btn" onClick={() => setShowAllergyModal(true)}>
-            ➕ {isAr ? 'تسجيل دواء يسبب حساسية' : 'Add Allergy Record'}
+             {isAr ? 'تسجيل دواء يسبب حساسية' : 'Add Allergy Record'}
           </button>
         </div>
 
         {profile.allergies.length === 0 ? (
           <div className="empty-state-box">
-            <span>🛡️</span>
+            <span></span>
             <p>{isAr ? 'لا توجد أدوية مسببة للحساسية مسجلة حالياً في ملفك.' : 'No drug allergies documented yet.'}</p>
           </div>
         ) : (
@@ -1323,7 +1323,7 @@ export default function HealthProfile() {
                 <div key={all.id} className="allergy-item-card">
                   <div className="allergy-item-head">
                     <div>
-                      <h3 className="allergy-drug-name">⚠️ {all.drugName}</h3>
+                      <h3 className="allergy-drug-name"> {all.drugName}</h3>
                       <span className="small muted">
                         <b>{isAr ? 'العائلة الدوائية:' : 'Family:'}</b> {cat ? pick(cat.name, lang) : all.allergenKey}
                       </span>
@@ -1331,7 +1331,7 @@ export default function HealthProfile() {
                     <div className="allergy-badges">
                       {renderSeverityBadge(all.severity)}
                       <button type="button" className="btn-secondary danger" onClick={() => deleteAllergy(all.id)}>
-                        🗑️
+                        
                       </button>
                     </div>
                   </div>
@@ -1342,11 +1342,11 @@ export default function HealthProfile() {
                         <b>{isAr ? 'الأعراض التي حدثت:' : 'Symptoms:'}</b> {all.reportedSymptoms}
                       </p>
                     )}
-                    {all.notes && <p className="notes-line">📝 {all.notes}</p>}
+                    {all.notes && <p className="notes-line"> {all.notes}</p>}
                     <small className="muted evidence-tag">
                       {isAr ? 'حالة التوثيق:' : 'Evidence:'}{' '}
                       {all.evidenceStatus === 'clinically_verified'
-                        ? (isAr ? 'مؤكدة طبياً بفحص الحساسية ✅' : 'Clinically Verified')
+                        ? (isAr ? 'مؤكدة طبياً بفحص الحساسية ' : 'Clinically Verified')
                         : (isAr ? 'أبلغ عنها المريض' : 'Patient-Reported')}
                     </small>
                   </div>
@@ -1361,7 +1361,7 @@ export default function HealthProfile() {
       <section className="card stack">
         <div className="card-head-row">
           <div>
-            <h2>💊 {isAr ? 'قائمة أدويتي الحالية والسابقة:' : 'My Medications:'}</h2>
+            <h2> {isAr ? 'قائمة أدويتي الحالية والسابقة:' : 'My Medications:'}</h2>
             <p className="small muted">
               {isAr
                 ? 'سجل للأدوية التي تتناولها حالياً للرجوع إليها وفحص تداخلاتها.'
@@ -1369,7 +1369,7 @@ export default function HealthProfile() {
             </p>
           </div>
           <button type="button" className="btn-secondary" onClick={() => setShowMedModal(true)}>
-            ➕ {isAr ? 'إضافة دواء' : 'Add Medication'}
+             {isAr ? 'إضافة دواء' : 'Add Medication'}
           </button>
         </div>
 
@@ -1394,7 +1394,7 @@ export default function HealthProfile() {
           if (combinedList.length === 0) {
             return (
               <div className="empty-state-box">
-                <span>💊</span>
+                <span></span>
                 <p>{isAr ? "لا توجد أدوية مسجلة حالياً." : "No medications recorded."}</p>
               </div>
             );
@@ -1437,7 +1437,7 @@ export default function HealthProfile() {
       <section className="card stack">
         <div className="card-head-row">
           <div>
-            <h2>📂 {isAr ? 'التقارير والتحاليل والمستندات الطبية المرفوعة:' : 'Uploaded Medical Documents & Lab Reports:'}</h2>
+            <h2> {isAr ? 'التقارير والتحاليل والمستندات الطبية المرفوعة:' : 'Uploaded Medical Documents & Lab Reports:'}</h2>
             <p className="small muted">
               {isAr
                 ? 'المستندات وصور الروشتات والتحاليل المحفوظة عبر المساعد الصحي الذكي.'
@@ -1445,17 +1445,17 @@ export default function HealthProfile() {
             </p>
           </div>
           <Link to="/assistant" className="btn-secondary small">
-            📎 {isAr ? 'رفع مستند جديد عبر المساعد' : 'Upload via Assistant'}
+             {isAr ? 'رفع مستند جديد عبر المساعد' : 'Upload via Assistant'}
           </Link>
         </div>
 
         {(!profile.medicalDocuments || profile.medicalDocuments.length === 0) ? (
           <div className="empty-state-box">
-            <span>📂</span>
+            <span></span>
             <p>
               {isAr
-                ? 'لا توجد تقارير أو تحاليل مرفوعة بعد. يمكنك إرفاق أي صورة روشتة أو تحليل عبر زر 📎 في المساعد الذكي.'
-                : 'No medical documents uploaded yet. Attach a prescription or lab report using 📎 in the AI Assistant.'}
+                ? 'لا توجد تقارير أو تحاليل مرفوعة بعد. يمكنك إرفاق أي صورة روشتة أو تحليل عبر زر  في المساعد الذكي.'
+                : 'No medical documents uploaded yet. Attach a prescription or lab report using  in the AI Assistant.'}
             </p>
           </div>
         ) : (
@@ -1477,8 +1477,8 @@ export default function HealthProfile() {
                       <small className="muted">
                         {docItem.createdAt.slice(0, 10)} ·{' '}
                         {docItem.verificationStatus === 'patient_confirmed'
-                          ? (isAr ? 'مؤكد من المريض ✅' : 'Patient Confirmed ✅')
-                          : (isAr ? 'يحتاج مراجعة ⚠️' : 'Needs Review ⚠️')}
+                          ? (isAr ? 'مؤكد من المريض ' : 'Patient Confirmed ')
+                          : (isAr ? 'يحتاج مراجعة ' : 'Needs Review ')}
                       </small>
                     </div>
                   </div>
@@ -1493,13 +1493,13 @@ export default function HealthProfile() {
       {/* Footer Management Controls */}
       <div className="profile-footer-actions">
         <button type="button" className="btn-secondary" onClick={exportProfileData}>
-          📥 {isAr ? 'تصدير وحفظ الملف الصحي (JSON)' : 'Export Health Profile (JSON)'}
+           {isAr ? 'تصدير وحفظ الملف الصحي (JSON)' : 'Export Health Profile (JSON)'}
         </button>
         <button type="button" className="btn-secondary" onClick={exportFullTreatmentJourney}>
-          📄 {isAr ? 'تصدير تقرير رحلة العلاج الكامل (JSON)' : 'Export Complete Treatment Journey (JSON)'}
+           {isAr ? 'تصدير تقرير رحلة العلاج الكامل (JSON)' : 'Export Complete Treatment Journey (JSON)'}
         </button>
         <button type="button" className="btn-secondary danger" onClick={clearAllData}>
-          🗑️ {isAr ? 'مسح بيانات الملف' : 'Reset Profile'}
+           {isAr ? 'مسح بيانات الملف' : 'Reset Profile'}
         </button>
       </div>
 
@@ -1528,10 +1528,10 @@ export default function HealthProfile() {
                 <SmartChoiceSelect
                   value={allergenKey}
                   onChange={(val) => setAllergenKey(val)}
-                  modalTitle={isAr ? '🛡️ اختر العائلة الدوائية المسببة للحساسية' : 'Select Allergen Family'}
+                  modalTitle={isAr ? ' اختر العائلة الدوائية المسببة للحساسية' : 'Select Allergen Family'}
                   options={ALLERGEN_CATEGORIES.map((c) => ({
                     value: c.id,
-                    icon: '💊',
+                    icon: '',
                     label: pick(c.name, lang),
                     description: pick(c.examples, lang),
                   }))}
@@ -1553,10 +1553,10 @@ export default function HealthProfile() {
                   <label><b>{isAr ? 'درجة الخطورة:' : 'Severity:'}</b></label>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '6px' }}>
                     {[
-                      { id: 'life_threatening', icon: '🚨', labelAr: 'مهددة للحياة', descAr: 'صدمة تحسسية' },
-                      { id: 'severe', icon: '🔴', labelAr: 'شديدة', descAr: 'تورم وضيق تنفس' },
-                      { id: 'moderate', icon: '🟠', labelAr: 'متوسطة', descAr: 'طفح جلدي واسع' },
-                      { id: 'mild', icon: '🟢', labelAr: 'خفيفة', descAr: 'حكة طفيفة' },
+                      { id: 'life_threatening', icon: '', labelAr: 'مهددة للحياة', descAr: 'صدمة تحسسية' },
+                      { id: 'severe', icon: '', labelAr: 'شديدة', descAr: 'تورم وضيق تنفس' },
+                      { id: 'moderate', icon: '', labelAr: 'متوسطة', descAr: 'طفح جلدي واسع' },
+                      { id: 'mild', icon: '', labelAr: 'خفيفة', descAr: 'حكة طفيفة' },
                     ].map((s) => {
                       const active = severity === s.id;
                       return (
@@ -1596,8 +1596,8 @@ export default function HealthProfile() {
                     onChange={(val) => setEvidence(val as EvidenceStatus)}
                     modalTitle={isAr ? 'حالة توثيق الحساسية' : 'Evidence Status'}
                     options={[
-                      { value: 'patient_reported', icon: '🗣️', label: isAr ? 'أبلغ عنها المريض' : 'Patient-Reported', description: isAr ? 'ظهرت أعراض سابقة عند تناول الدواء' : 'Previous reaction reported' },
-                      { value: 'clinically_verified', icon: '🔬', label: isAr ? 'مؤكدة سريرياً باختبار جلد' : 'Clinically Verified', description: isAr ? 'مثبتة باختبار حساسية أو تقرير طبي' : 'Verified by skin test' },
+                      { value: 'patient_reported', icon: '', label: isAr ? 'أبلغ عنها المريض' : 'Patient-Reported', description: isAr ? 'ظهرت أعراض سابقة عند تناول الدواء' : 'Previous reaction reported' },
+                      { value: 'clinically_verified', icon: '', label: isAr ? 'مؤكدة سريرياً باختبار جلد' : 'Clinically Verified', description: isAr ? 'مثبتة باختبار حساسية أو تقرير طبي' : 'Verified by skin test' },
                       { value: 'suspected', icon: '❓', label: isAr ? 'مشتبه بها فقط' : 'Suspected', description: isAr ? 'أعراض غير مؤكدة وتحتاج حذر' : 'Uncertain reaction' },
                     ]}
                   />
@@ -1673,7 +1673,7 @@ export default function HealthProfile() {
                     onChange={(e) => setMedActivateAlarm(e.target.checked)}
                   />
                   <span>
-                    🔔 {isAr ? "تفعيل منبه يومي بمواعيد الساعات لهذا الدواء في جدولي" : "Also activate daily alarm schedule for this medicine"}
+                     {isAr ? "تفعيل منبه يومي بمواعيد الساعات لهذا الدواء في جدولي" : "Also activate daily alarm schedule for this medicine"}
                   </span>
                 </label>
               )}
@@ -1710,17 +1710,17 @@ export default function HealthProfile() {
               className="btn-secondary small"
               onClick={() => setShowAllergyModal(true)}
             >
-              ➕ {isAr ? 'إضافة حساسية' : 'Add Allergy'}
+               {isAr ? 'إضافة حساسية' : 'Add Allergy'}
             </button>
             <button
               type="button"
               className="btn-secondary small"
               onClick={() => window.print()}
             >
-              🖨️ {isAr ? 'طباعة الكارت الطبي' : 'Print Medical ID'}
+               {isAr ? 'طباعة الكارت الطبي' : 'Print Medical ID'}
             </button>
             <Link to="/passport" className="btn small ghost">
-              🔎 {isAr ? 'فتح الكارت في شاشة كاملة' : 'Full Screen Card'}
+               {isAr ? 'فتح الكارت في شاشة كاملة' : 'Full Screen Card'}
             </Link>
           </div>
         </div>
@@ -1762,14 +1762,14 @@ export default function HealthProfile() {
             className="btn-secondary small"
             onClick={() => photoFileRef.current?.click()}
           >
-            📷 {isAr ? 'تغيير صورة الكارت' : 'Change Photo'}
+             {isAr ? 'تغيير صورة الكارت' : 'Change Photo'}
           </button>
           <button
             type="button"
             className="btn-secondary small"
             onClick={handleShareLink}
           >
-            🔗 {isAr ? 'نسخ / مشاركة رابط الـ QR' : 'Copy / Share QR Link'}
+             {isAr ? 'نسخ / مشاركة رابط الـ QR' : 'Copy / Share QR Link'}
           </button>
         </div>
 
@@ -1780,7 +1780,7 @@ export default function HealthProfile() {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--tint, #f8fafc)', borderRadius: 10, padding: '10px 14px', border: '1px solid var(--line, #e2e8f0)' }}>
               <div>
                 <div style={{ fontWeight: 800, color: 'var(--text, #101E36)', fontSize: '0.88rem' }}>
-                  🔑 {isAr ? 'كود حماية البطاقة (PIN للطوارئ والعيادات)' : 'Medical ID PIN Code'}
+                   {isAr ? 'كود حماية البطاقة (PIN للطوارئ والعيادات)' : 'Medical ID PIN Code'}
                 </div>
                 <div className="small muted" style={{ marginTop: 2 }}>
                   {savedPin
@@ -1823,7 +1823,7 @@ export default function HealthProfile() {
                     onClick={handleSavePin}
                     style={{ background: '#101E36', color: '#fff' }}
                   >
-                    {pinSaving ? '⏳' : (isAr ? 'حفظ وتفعيل' : 'Save')}
+                    {pinSaving ? '' : (isAr ? 'حفظ وتفعيل' : 'Save')}
                   </button>
                   <button
                     type="button"
@@ -1839,10 +1839,10 @@ export default function HealthProfile() {
             {passportIsActive ? (
               <div style={{ background: '#d1fae5', borderRadius: 10, padding: '12px 14px', border: '1.5px solid #6ee7b7' }}>
                 <div style={{ fontWeight: 800, color: '#065f46', marginBottom: 4 }}>
-                  ✅ {isAr ? 'المشاركة السحابية للبطاقة مفعّلة الآن' : 'Cloud Passport Sharing is Active'}
+                   {isAr ? 'المشاركة السحابية للبطاقة مفعّلة الآن' : 'Cloud Passport Sharing is Active'}
                 </div>
                 <div className="small" style={{ color: '#047857', marginBottom: 10 }}>
-                  ⏰ {isAr ? `تنتهي بعد ${passportRemaining} دقيقة` : `Expires in ${passportRemaining} min`}
+                   {isAr ? `تنتهي بعد ${passportRemaining} دقيقة` : `Expires in ${passportRemaining} min`}
                 </div>
                 <button
                   type="button"
@@ -1850,7 +1850,7 @@ export default function HealthProfile() {
                   style={{ background: '#ef4444', color: '#fff', border: 'none', width: '100%' }}
                   onClick={handlePassportRevoke}
                 >
-                  🚫 {isAr ? 'إيقاف المشاركة المؤقتة' : 'Stop Sharing'}
+                   {isAr ? 'إيقاف المشاركة المؤقتة' : 'Stop Sharing'}
                 </button>
               </div>
             ) : (
@@ -1887,17 +1887,17 @@ export default function HealthProfile() {
                     await handlePassportShare();
                     setShareSuccess(
                       isAr
-                        ? '✅ تم تفعيل الـ QR وتحديث جميع بياناتك الصحية للطبيب والممرض!'
-                        : '✅ QR activated and all health records synced for clinicians!'
+                        ? ' تم تفعيل الـ QR وتحديث جميع بياناتك الصحية للطبيب والممرض!'
+                        : ' QR activated and all health records synced for clinicians!'
                     );
                     setTimeout(() => setShareSuccess(''), 4000);
                   }}
                 >
                   {passportSharing
-                    ? '⏳'
+                    ? ''
                     : passportIsActive
-                      ? (isAr ? '🔄 تحديث بيانات الـ QR وتمديد الصلاحية' : '🔄 Refresh QR Data & Extend')
-                      : (isAr ? '🔓 تفعيل مشاركة البطاقة والـ QR الآن' : '🔓 Activate Passport QR Now')}
+                      ? (isAr ? ' تحديث بيانات الـ QR وتمديد الصلاحية' : ' Refresh QR Data & Extend')
+                      : (isAr ? ' تفعيل مشاركة البطاقة والـ QR الآن' : ' Activate Passport QR Now')}
                 </button>
               </div>
             )}
@@ -1907,7 +1907,7 @@ export default function HealthProfile() {
         {/* الأمراض المزمنة */}
         <div className="no-print" style={{ borderTop: '1px solid var(--line, #e2e8f0)', paddingTop: 14 }}>
           <div style={{ fontWeight: 800, color: 'var(--text, #101E36)', marginBottom: 8 }}>
-            🏥 {isAr ? 'الأمراض المزمنة والحالات الصحية (تظهر على الكارت وتُفحص مع 26,572 دواء)' : 'Chronic Conditions (Displayed on ID & Screened Across 26,572 Drugs)'}
+             {isAr ? 'الأمراض المزمنة والحالات الصحية (تظهر على الكارت وتُفحص مع 26,572 دواء)' : 'Chronic Conditions (Displayed on ID & Screened Across 26,572 Drugs)'}
           </div>
           <p className="small muted" style={{ marginBottom: 10 }}>
             {isAr ? 'مهمة لتحديد تعارض الأدوية وتحذيرات الضغط والسكر والكلى والكبد والقلب (يمكن إضافتها من هنا أو بأمر مباشر للمساعد الذكي)' : 'Important for drug interaction checks across hypertension, diabetes, renal, hepatic, and cardiac conditions'}
@@ -1942,7 +1942,7 @@ export default function HealthProfile() {
                     gap: 6,
                   }}
                 >
-                  🔸 {c}
+                   {c}
                   <button
                     type="button"
                     onClick={() => removeChronic(i)}

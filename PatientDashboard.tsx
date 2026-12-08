@@ -538,7 +538,7 @@ export default function PatientDashboard() {
                 ? syncStatus === 'synced' || !syncing
                   ? isAr
                     ? ' متصل ومتزامن عبر Firebase': ' Connected & Cloud Synced': isAr
-                  ? '⏳ جارٍ المزامنة السحابية...': '⏳ Syncing with cloud...': isAr
+                  ? ' جارٍ المزامنة السحابية...': ' Syncing with cloud...': isAr
                 ? ' محفوظ محلياً (سجل دخولك للمزامنة)': ' Saved Locally (Sign in to sync)'}
             </div>
             {lastSyncedAt && (
@@ -717,7 +717,7 @@ export default function PatientDashboard() {
             },
             {
               key: 'med_schedule' as HubTabKey,
-              icon: '⏰',
+              icon: '',
               labelAr: `جدول الجرعات (${schedules.length})`,
               labelEn: `Medication Schedule (${schedules.length})`,
             },
@@ -792,7 +792,7 @@ export default function PatientDashboard() {
             }}
           >
             <div style={{ fontWeight: 800, color: '#1e40af', marginBottom: '6px' }}>
-              ⏳{' '}
+              {' '}
               {isAr
                 ? `جارٍ قراءة وتحليل المستند (PDF.js / Gemini Vision / Tesseract OCR) — ${uploadProgressPct}%...`: `Processing document (PDF.js / Gemini Vision / Tesseract OCR) — ${uploadProgressPct}%...`}
             </div>
@@ -1287,7 +1287,7 @@ export default function PatientDashboard() {
                       <button
                         type="button"className="btn small ghost"onClick={() => updateProfileMedicationStatus(med.id, 'discontinued')}
                       >
-                        ⏹ {isAr ? 'إيقاف' : 'Discontinue'}
+                         {isAr ? 'إيقاف' : 'Discontinue'}
                       </button>
                     </div>
                   </div>
@@ -1333,7 +1333,7 @@ export default function PatientDashboard() {
           <div className="stack" style={{ gap: '14px' }}>
             <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ margin: 0 }}>
-                ⏰ {isAr ? 'جداول الجرعات والتنبيهات اليومية' : 'Medication Schedules & Dose Reminders'}
+                 {isAr ? 'جداول الجرعات والتنبيهات اليومية' : 'Medication Schedules & Dose Reminders'}
               </h3>
               <Link to="/tracker" className="btn small">
                  {isAr ? 'فتح متابع الجرعات الكامل' : 'Open Full Dose Tracker'}
@@ -1367,8 +1367,8 @@ export default function PatientDashboard() {
                           }}
                         >
                           {sch.trackingStatus === 'paused'? isAr
-                              ? '⏸ متوقف مؤقتاً': '⏸ Paused': sch.trackingStatus === 'discontinued'? isAr
-                              ? '⏹ متوقف': '⏹ Discontinued': isAr
+                              ? ' متوقف مؤقتاً': ' Paused': sch.trackingStatus === 'discontinued'? isAr
+                              ? ' متوقف': ' Discontinued': isAr
                             ? ' نشط': ' Active'}
                         </span>
                         <div className="small muted">
@@ -1407,14 +1407,14 @@ export default function PatientDashboard() {
                           <button
                             type="button"className="btn small ghost"onClick={() => setScheduleTrackingStatus(sch.id, 'paused')}
                           >
-                            ⏸ {isAr ? 'إيقاف مؤقت' : 'Pause'}
+                             {isAr ? 'إيقاف مؤقت' : 'Pause'}
                           </button>
                         ) : null}
                         {sch.trackingStatus !== 'discontinued' && (
                           <button
                             type="button"className="btn small ghost"onClick={() => setScheduleTrackingStatus(sch.id, 'discontinued')}
                           >
-                            ⏹ {isAr ? 'إيقاف المتابعة' : 'Discontinue'}
+                             {isAr ? 'إيقاف المتابعة' : 'Discontinue'}
                           </button>
                         )}
                       </div>
@@ -1501,7 +1501,7 @@ export default function PatientDashboard() {
                         }}
                       >
                         <span className="small">
-                          ⏰ <b>{isAr ? 'الجرعة القادمة:' : 'Next Dose:'}</b>{' '}
+                           <b>{isAr ? 'الجرعة القادمة:' : 'Next Dose:'}</b>{' '}
                           {nextDose.scheduledTime.replace('T', ' — ')}
                         </span>
                         <div className="row wrapRow" style={{ gap: '6px' }}>
@@ -1514,7 +1514,7 @@ export default function PatientDashboard() {
                           <button
                             type="button"className="btn small ghost"onClick={() => updateDoseStatus(sch.id, nextDose.id, 'skipped')}
                           >
-                            ⏭ {isAr ? 'تخطي' : 'Skipped'}
+                             {isAr ? 'تخطي' : 'Skipped'}
                           </button>
                           <button
                             type="button"className="btn small ghost"onClick={() => updateDoseStatus(sch.id, nextDose.id, 'missed')}
@@ -1962,7 +1962,7 @@ export default function PatientDashboard() {
         <section className="dawaya-section-card stack">
           <div className="head">
             <h2 style={{ margin: 0 }}>
-              ⏰ {isAr ? 'منبهات الجرعات القادمة والكورسات' : 'Upcoming Medication Reminders'}
+               {isAr ? 'منبهات الجرعات القادمة والكورسات' : 'Upcoming Medication Reminders'}
             </h2>
             <Link to="/tracker" className="btn small">
               {isAr ? 'إضافة منبه دواء' : 'Add Reminder'}

@@ -125,8 +125,8 @@ export function HealthProfilePrivacyGate({
       setSetupModalOpen(false);
       setStatusNotice(
         isAr
-          ? '🔒 تم تفعيل قفل الخصوصية وتشفير بيانات ملفك الصحي محلياً بنجاح ✓'
-          : '🔒 Privacy PIN Lock & local encryption enabled ✓'
+          ? ' تم تفعيل قفل الخصوصية وتشفير بيانات ملفك الصحي محلياً بنجاح ✓'
+          : ' Privacy PIN Lock & local encryption enabled ✓'
       );
       window.setTimeout(() => setStatusNotice(''), 4000);
     } catch {
@@ -166,8 +166,8 @@ export function HealthProfilePrivacyGate({
         localStorage.setItem(WEBAUTHN_CRED_ID_KEY, b64);
         setStatusNotice(
           isAr
-            ? '👆 تم ربط بصمة الهاتف / الوجه بقفل ملفك الصحي بنجاح ✓'
-            : '👆 Device fingerprint / FaceID linked to your Health Profile ✓'
+            ? ' تم ربط بصمة الهاتف / الوجه بقفل ملفك الصحي بنجاح ✓'
+            : ' Device fingerprint / FaceID linked to your Health Profile ✓'
         );
         window.setTimeout(() => setStatusNotice(''), 4000);
       }
@@ -221,7 +221,7 @@ export function HealthProfilePrivacyGate({
               margin: '0 auto',
             }}
           >
-            🔒
+            
           </div>
           <h1 style={{ margin: 0, color: '#ffffff', fontSize: '1.4rem' }}>
             {isAr ? 'ملفك الصحي محمي بقفل الخصوصية' : 'Health Profile Protected by Privacy Lock'}
@@ -272,13 +272,13 @@ export function HealthProfilePrivacyGate({
               onClick={handleBiometricUnlock}
               style={{ color: '#CFD29D', borderColor: 'rgba(207, 210, 157, 0.45)' }}
             >
-              👆 {isAr ? 'فتح ببصمة الموبايل (Fingerprint / FaceID)' : 'Unlock with Biometrics'}
+               {isAr ? 'فتح ببصمة الموبايل (Fingerprint / FaceID)' : 'Unlock with Biometrics'}
             </button>
           </form>
 
           <div style={{ marginTop: '6px' }}>
             <Link to="/passport" style={{ color: '#CFD29D', fontSize: '0.82rem', fontWeight: 700 }}>
-              🚑 {isAr ? 'فتح كارت الطوارئ السريع (Emergency ID)' : 'Open Emergency Medical ID'}
+               {isAr ? 'فتح كارت الطوارئ السريع (Emergency ID)' : 'Open Emergency Medical ID'}
             </Link>
           </div>
         </section>
@@ -303,7 +303,7 @@ export function HealthProfilePrivacyGate({
           }}
         >
           <div className="small" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span>🔐</span>
+            <span></span>
             <b>
               {pinEnabled
                 ? isAr
@@ -327,7 +327,7 @@ export function HealthProfilePrivacyGate({
                   setUnlocked(false);
                 }}
               >
-                🔒 {isAr ? 'قفل الشاشة الآن' : 'Lock Now'}
+                 {isAr ? 'قفل الشاشة الآن' : 'Lock Now'}
               </button>
             )}
             <button
@@ -335,7 +335,7 @@ export function HealthProfilePrivacyGate({
               className="btn small ghost"
               onClick={() => setSetupModalOpen((prev) => !prev)}
             >
-              ⚙️ {pinEnabled ? (isAr ? 'إدارة رمز القفل / البصمة' : 'Manage PIN / Biometrics') : (isAr ? 'تفعيل قفل الخصوصية (PIN)' : 'Enable PIN Lock')}
+               {pinEnabled ? (isAr ? 'إدارة رمز القفل / البصمة' : 'Manage PIN / Biometrics') : (isAr ? 'تفعيل قفل الخصوصية (PIN)' : 'Enable PIN Lock')}
             </button>
           </div>
         </div>
@@ -388,7 +388,7 @@ export function HealthProfilePrivacyGate({
               {pinEnabled && (
                 <>
                   <button type="button" className="btn small ghost" onClick={handleRegisterBiometric}>
-                    👆 {isAr ? 'ربط بصمة الموبايل' : 'Link Phone Biometrics'}
+                     {isAr ? 'ربط بصمة الموبايل' : 'Link Phone Biometrics'}
                   </button>
                   <button type="button" className="btn small danger" onClick={handleDisablePin}>
                     {isAr ? 'إلغاء القفل' : 'Disable Lock'}

@@ -22,7 +22,7 @@ export interface TravelKitCategory {
 const TRAVEL_CATEGORIES: TravelKitCategory[] = [
   {
     id: 'fever_pain',
-    icon: '🤕',
+    icon: '',
     titleAr: 'مسكنات الصداع والحرارة وآلام العظام',
     titleEn: 'Pain Relief & Fever Reducers',
     items: [
@@ -46,7 +46,7 @@ const TRAVEL_CATEGORIES: TravelKitCategory[] = [
   },
   {
     id: 'stomach_travel',
-    icon: '🔥',
+    icon: '',
     titleAr: 'طوارئ المعدة والمغص والإسهال (إسهال المسافرين)',
     titleEn: 'GI, Diarrhea & Traveler’s Stomach',
     items: [
@@ -86,7 +86,7 @@ const TRAVEL_CATEGORIES: TravelKitCategory[] = [
   },
   {
     id: 'motion_allergy',
-    icon: '✈️',
+    icon: '',
     titleAr: 'دوار السفر والطريق والحساسية ولدغات الحشرات',
     titleEn: 'Motion Sickness, Allergies & Bites',
     items: [
@@ -118,7 +118,7 @@ const TRAVEL_CATEGORIES: TravelKitCategory[] = [
   },
   {
     id: 'first_aid',
-    icon: '🩹',
+    icon: '',
     titleAr: 'الإسعافات الأولية وتطهير الجروح',
     titleEn: 'First Aid & Wound Disinfection',
     items: [
@@ -177,10 +177,10 @@ export default function TravelMedKit() {
               className="badge"
               style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px' }}
             >
-              ✈️ {tr(lang, 'حقيبة الطوارئ الدوائية للمسافرين', 'Travel Medication Kit Planner')}
+               {tr(lang, 'حقيبة الطوارئ الدوائية للمسافرين', 'Travel Medication Kit Planner')}
             </span>
             <h1 style={{ color: '#ffffff', margin: 0, fontSize: '1.38rem' }}>
-              🧳 {tr(lang, 'مخطط حقيبة أدوية السفر والمصيف والعمرة (Travel Kit)', 'Travel & Vacation Medication Kit')}
+               {tr(lang, 'مخطط حقيبة أدوية السفر والمصيف والعمرة (Travel Kit)', 'Travel & Vacation Medication Kit')}
             </h1>
           </div>
           <div className="row wrapRow" style={{ gap: '6px' }}>
@@ -190,7 +190,7 @@ export default function TravelMedKit() {
               style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800 }}
               onClick={() => window.print()}
             >
-              🖨️ {isAr ? 'طباعة القائمة (Checklist)' : 'Print Checklist'}
+               {isAr ? 'طباعة القائمة (Checklist)' : 'Print Checklist'}
             </button>
           </div>
         </div>
@@ -211,7 +211,7 @@ export default function TravelMedKit() {
             style={destinationType === 'beach' ? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D' }}
             onClick={() => setDestinationType('beach')}
           >
-            🏖️ {isAr ? 'مصيف وشاطئ (الساحل / مطروح / شرم)' : 'Beach / Vacation'}
+             {isAr ? 'مصيف وشاطئ (الساحل / مطروح / شرم)' : 'Beach / Vacation'}
           </button>
           <button
             type="button"
@@ -219,7 +219,7 @@ export default function TravelMedKit() {
             style={destinationType === 'hajj_umrah' ? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D' }}
             onClick={() => setDestinationType('hajj_umrah')}
           >
-            🕋 {isAr ? 'رحلة عمرة أو حج' : 'Umrah / Hajj'}
+             {isAr ? 'رحلة عمرة أو حج' : 'Umrah / Hajj'}
           </button>
           <button
             type="button"
@@ -227,7 +227,7 @@ export default function TravelMedKit() {
             style={destinationType === 'work_flight' ? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D' }}
             onClick={() => setDestinationType('work_flight')}
           >
-            ✈️ {isAr ? 'سفر عمل أو طيران خارجي' : 'Flight / Business'}
+             {isAr ? 'سفر عمل أو طيران خارجي' : 'Flight / Business'}
           </button>
         </div>
       </section>
@@ -236,23 +236,23 @@ export default function TravelMedKit() {
       <div className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
         <div>
           <b style={{ color: 'var(--navy)' }}>
-            📋 {isAr ? `الأدوية التي تم تجهيزها في الحقيبة: (${packedCount} من أصل ${allItemsCount})` : `Packed: (${packedCount} of ${allItemsCount})`}
+             {isAr ? `الأدوية التي تم تجهيزها في الحقيبة: (${packedCount} من أصل ${allItemsCount})` : `Packed: (${packedCount} of ${allItemsCount})`}
           </b>
         </div>
         <a
           href={`https://wa.me/?text=${encodeURIComponent(
             isAr
-              ? `🧳 قائمة حقيبة أدوية السفر والمصيف من منصة دوايا:\n` +
-                TRAVEL_CATEGORIES.map((c) => `• ${c.titleAr}:\n  ${c.items.map((it) => `${checkedItems[it.nameAr] ? '✅' : '☐'} ${it.nameAr} (${it.exampleDrugs})`).join('\n  ')}`).join('\n\n') +
-                `\n🔗 جهز حقيبتك على دوايا: https://dawaya.pages.dev/#/travel-kit`
-              : `🧳 Travel Med Kit Checklist via DAWAYA`
+              ? ` قائمة حقيبة أدوية السفر والمصيف من منصة دوايا:\n` +
+                TRAVEL_CATEGORIES.map((c) => `• ${c.titleAr}:\n  ${c.items.map((it) => `${checkedItems[it.nameAr] ? '' : ''} ${it.nameAr} (${it.exampleDrugs})`).join('\n  ')}`).join('\n\n') +
+                `\n جهز حقيبتك على دوايا: https://dawaya.pages.dev/#/travel-kit`
+              : ` Travel Med Kit Checklist via DAWAYA`
           )}`}
           target="_blank"
           rel="noopener noreferrer"
           className="btn small ghost"
           style={{ color: '#138866', borderColor: 'rgba(19, 136, 102, 0.4)' }}
         >
-          📲 {isAr ? 'إرسال القائمة على واتساب' : 'WhatsApp Checklist'}
+           {isAr ? 'إرسال القائمة على واتساب' : 'WhatsApp Checklist'}
         </a>
       </div>
 
@@ -286,7 +286,7 @@ export default function TravelMedKit() {
                     <div>
                       <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
                         <b style={{ color: checked ? '#138866' : 'var(--navy)', fontSize: '0.96rem' }}>
-                          {checked ? '✅ ' : '☐ '}
+                          {checked ? ' ' : ' '}
                           {isAr ? item.nameAr : item.nameEn}
                         </b>
                         {item.isEssential && (

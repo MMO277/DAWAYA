@@ -2377,7 +2377,7 @@ export default function Home() {
             <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '10px', marginBottom: '12px' }}>
               <div>
                 <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#059669', marginBottom: '2px' }}>
-                   {isAr ? 'رسالة ترحيبية — دليل دوايا السريع' : 'Welcome to DAWAYA Quick Guide'}
+                   {isAr ? 'دليل دوايا السريع' : 'DAWAYA quick guide'}
                 </div>
                 <h2 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 900, color: '#0f172a' }}>
                    {isAr ? 'أهلاً بيك! داخل تعمل إيه النهاردة؟' : 'What would you like to do today?'}
@@ -2411,7 +2411,7 @@ export default function Home() {
               {[
                 {
                   to: '/assistant',
-                  icon: '',
+                  icon: 'scanLine',
                   title: isAr ? 'أصوّر روشتة أو شريط مقطوع وأسعّره' : 'Scan & Price Prescription / Strip',
                   sub: isAr ? 'قراءة وتسعير الروشتة + أرخص بديل مصري' : 'OCR pricing & cheaper generics',
                   bg: '#ecfdf5',
@@ -2419,7 +2419,7 @@ export default function Home() {
                 },
                 {
                   to: '/cost-saver',
-                  icon: '',
+                  icon: 'receiptText',
                   title: isAr ? 'أعرف سعر دواء أو بديله الأرخص' : 'Check Drug Price & Cheaper Generic',
                   sub: isAr ? 'مقارنة 26,572+ دواء بالسعر الرسمي' : 'Compare 26,572+ official EGP prices',
                   bg: '#eff6ff',
@@ -2427,7 +2427,7 @@ export default function Home() {
                 },
                 {
                   to: '/symptom-triage',
-                  icon: '',
+                  icon: 'stethoscope',
                   title: isAr ? 'حاسس بوجع وعايز تشخيص والعيادة المناسبة' : 'I Have Pain — Diagnose & Pick Clinic',
                   sub: isAr ? 'تشخيص مبدئي وتحويل للعيادة المختصة' : 'Guided triage & 20 specialty clinics',
                   bg: '#fef2f2',
@@ -2435,7 +2435,7 @@ export default function Home() {
                 },
                 {
                   to: '/partners',
-                  icon: '',
+                  icon: 'mapPin',
                   title: isAr ? 'ألاقي صيدلية بتوصل لقريتي' : 'Find Pharmacy Delivering to My Village',
                   sub: isAr ? 'بحث بالمحافظة والمركز والقرية' : 'Search by Governorate, Markaz & Village',
                   bg: '#f5f3ff',
@@ -2443,7 +2443,7 @@ export default function Home() {
                 },
                 {
                   to: '/tracker',
-                  icon: '',
+                  icon: 'bell',
                   title: isAr ? 'أظبط منبه جرعاتي وكارتي الطبي' : 'Set Pill Alarms & Medical ID',
                   sub: isAr ? 'تنبيهات يومية + كارت الطوارئ QR' : 'Daily reminders & QR Medical ID',
                   bg: '#fffbeb',
@@ -2466,7 +2466,7 @@ export default function Home() {
                     color: '#0f172a',
                   }}
                 >
-                  <span style={{ fontSize: '1.45rem', flexShrink: 0 }}>{item.icon}</span>
+                  <span style={{ display: 'inline-flex', flexShrink: 0, color: '#0a6b4e' }}><Icon name={item.icon as any} size={22} /></span>
                   <div style={{ minWidth: 0 }}>
                     <div style={{ fontWeight: 900, fontSize: '0.88rem', lineHeight: 1.3 }}>{item.title}</div>
                     <div style={{ fontSize: '0.75rem', color: '#475569' }}>{item.sub}</div>

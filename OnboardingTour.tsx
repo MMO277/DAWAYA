@@ -31,7 +31,7 @@ interface SpotlightStep {
 const SPOTLIGHT_STEPS: SpotlightStep[] = [
   {
     selector: '[data-tour="hero-search"]',
-    icon: '🔍',
+    icon: '',
     badgeAr: 'ابدأ من هنا',
     badgeEn: 'Start Here',
     titleAr: 'ابحث عن أي دواء أو امسح الباركود فوراً',
@@ -40,8 +40,8 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
       'اكتب اسم الدواء أو المادة الفعالة أو استخدم المايك أو الكاميرا للبحث في أكثر من 26,572 دواء مصري ومعرفة السعر والبدائل الأرخص.',
     descEn:
       'Type a drug name, active ingredient, use voice, or scan the box barcode across 26,572+ Egyptian medicines with prices and cheaper generics.',
-    tipAr: '💡 شغال معاك كمان أوفلاين حتى لو مفيش إنترنت.',
-    tipEn: '💡 Works offline too even without internet.',
+    tipAr: ' شغال معاك كمان أوفلاين حتى لو مفيش إنترنت.',
+    tipEn: ' Works offline too even without internet.',
     targetPath: '/medicines',
     targetLabelAr: 'افتح موسوعة الأدوية',
     targetLabelEn: 'Open Medicines',
@@ -49,7 +49,7 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
   },
   {
     selector: '[data-tour="hero-quick-tags"]',
-    icon: '⚡',
+    icon: '',
     badgeAr: 'أدوات سريعة بضغطة واحدة',
     badgeEn: '1-Tap Clinical Tools',
     titleAr: 'فحص الروشتة، خريطة الألم، وحاسبة الأطفال',
@@ -58,8 +58,8 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
       'من هنا توصل بسرعة لأهم الأدوات اليومية: فحص تعارضات الروشتة، تحديد مكان الألم على الجسم، الكارت الطبي، والبديل الأرخص.',
     descEn:
       'Jump straight to daily essentials: prescription interaction checkup, interactive body pain map, Smart Medical ID, and pediatric syrup calculator.',
-    tipAr: '💡 تقدر تفحص روشتتك بالكاميرا وتكتشف أي تعارض في ثواني.',
-    tipEn: '💡 Snap a prescription photo to catch interactions in seconds.',
+    tipAr: ' تقدر تفحص روشتتك بالكاميرا وتكتشف أي تعارض في ثواني.',
+    tipEn: ' Snap a prescription photo to catch interactions in seconds.',
     targetPath: '/complete-checkup',
     targetLabelAr: 'جرّب فحص الروشتة',
     targetLabelEn: 'Try Rx Checkup',
@@ -67,7 +67,7 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
   },
   {
     selector: '[data-tour="nav-ribbon"]',
-    icon: '🧭',
+    icon: '',
     badgeAr: 'التنقل السريع',
     badgeEn: 'Quick Navigation',
     titleAr: 'أقسام دوايا والعيادات والمنبهات',
@@ -76,8 +76,8 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
       'تنقّل بسهولة بين موسوعة الأدوية، منبه الجرعات الذكي، التفاعلات الدوائية، العيادات التخصصية، والمساعد الطبي الذكي.',
     descEn:
       'Switch effortlessly between the medicines encyclopedia, smart dose alarms, drug interactions, specialty clinics, and the AI pharmacist.',
-    tipAr: '💡 منبه الجرعات بيرن بصوت عالي في ميعاد الدواء حتى لو التطبيق مقفول.',
-    tipEn: '💡 Dose alarms ring on time even when the app is closed.',
+    tipAr: ' منبه الجرعات بيرن بصوت عالي في ميعاد الدواء حتى لو التطبيق مقفول.',
+    tipEn: ' Dose alarms ring on time even when the app is closed.',
     targetPath: '/tracker',
     targetLabelAr: 'افتح منبه الجرعات',
     targetLabelEn: 'Open Dose Alarm',
@@ -85,7 +85,7 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
   },
   {
     selector: '[data-tour="header-account"]',
-    icon: '🛡️',
+    icon: '',
     badgeAr: 'ملفك الصحي وحسابك',
     badgeEn: 'Your Health Profile',
     titleAr: 'سجّل دخولك واحفظ حساسيتك وأدويتك',
@@ -94,8 +94,8 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
       'لما تسجّل دخولك وتحدد حساسيتك أو أدويتك المزمنة ومنطقتك، كل فحص في الموقع بيتخصص لحالتك الشخصية تلقائياً وبخصوصية كاملة.',
     descEn:
       'Sign in to save your allergies, chronic conditions, and region so every checkup is tailored privately to you.',
-    tipAr: '💡 تقدر تستخدم الموقع كزائر أو تسجّل بحسابك في أي وقت.',
-    tipEn: '💡 Browse as a guest or sign in anytime to sync across devices.',
+    tipAr: ' تقدر تستخدم الموقع كزائر أو تسجّل بحسابك في أي وقت.',
+    tipEn: ' Browse as a guest or sign in anytime to sync across devices.',
     targetPath: '/health-profile',
     targetLabelAr: 'افتح ملف صحتي',
     targetLabelEn: 'Open Health Profile',
@@ -103,7 +103,7 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
   },
   {
     selector: '[data-tour="header-menu"]',
-    icon: '☰',
+    icon: '',
     badgeAr: 'القائمة الشاملة',
     badgeEn: 'Full Menu',
     titleAr: 'كل الأقسام والعيادات وإعادة الجولة',
@@ -112,8 +112,8 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
       'اضغط هنا لفتح القائمة الجانبية الكاملة لكل الأدوات والعيادات والمحاكيات، وكمان تقدر تعيد تشغيل الإرشاد السريع ده في أي وقت.',
     descEn:
       'Tap here for the full side drawer with all tools, clinics, and simulators—and you can replay this spotlight guide anytime.',
-    tipAr: '✨ جاهز تبدأ رحلتك الآمنة مع دوايا!',
-    tipEn: '✨ You are all set to explore DAWAYA safely!',
+    tipAr: ' جاهز تبدأ رحلتك الآمنة مع دوايا!',
+    tipEn: ' You are all set to explore DAWAYA safely!',
     accentColor: '#10b981',
   },
 ];

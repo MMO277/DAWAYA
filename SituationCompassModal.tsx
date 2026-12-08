@@ -25,13 +25,13 @@ interface SituationGroup {
 const SITUATIONS: SituationGroup[] = [
   {
     id: 'travel',
-    icon: '✈️',
+    icon: '',
     labelAr: 'أنا مسافر',
     labelEn: 'Traveling',
     items: [
       {
         to: '/airport-banned-meds',
-        icon: '🛂',
+        icon: '',
         titleAr: 'كاشف الأدوية الممنوعة في المطارات والجمارك',
         titleEn: 'Airport & Customs Banned Meds Scanner',
         subAr: 'السعودية والخليج وأوروبا + البدائل المسموحة',
@@ -39,7 +39,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/travel-kit',
-        icon: '🧳',
+        icon: '',
         titleAr: 'شنطة إسعافات وأدوية السفر والعمرة',
         titleEn: 'Travel & Umrah Medical Kit',
         subAr: 'قائمة جاهزة بأهم أدوية السفر والحفظ في الحر',
@@ -47,7 +47,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/patient-dashboard',
-        icon: '🚓',
+        icon: '',
         titleAr: 'درع السائقين وتحليل المخدرات والنعاس',
         titleEn: 'Driver & Drug-Test Shield',
         subAr: 'اعرف الأدوية التي تسبب نعاساً أو إيجابي كاذب',
@@ -55,7 +55,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/passport',
-        icon: '🪪',
+        icon: '',
         titleAr: 'الكارت الطبي الذكي للطوارئ QR',
         titleEn: 'Smart Emergency Medical ID (QR)',
         subAr: 'فصيلة دمك وحساسيتك وأدويتك للمطارات والطوارئ',
@@ -65,13 +65,13 @@ const SITUATIONS: SituationGroup[] = [
   },
   {
     id: 'pharmacy',
-    icon: '🧾',
+    icon: '',
     labelAr: 'في الصيدلية',
     labelEn: 'At Pharmacy',
     items: [
       {
         to: '/cost-saver',
-        icon: '💰',
+        icon: '',
         titleAr: 'مخفض فاتورة الصيدلية والبدائل الأرخص',
         titleEn: 'Smart Pharmacy Bill Optimizer',
         subAr: 'احسب توفير الروشتة بالمثائل المصرية المطابقة',
@@ -79,7 +79,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/prescription-radar',
-        icon: '📡',
+        icon: '',
         titleAr: 'رادار الروشتة وفحص التداخلات',
         titleEn: 'Prescription Radar & Safety Check',
         subAr: 'اكشف تكرار المادة الفعالة والتعارض قبل الدفع',
@@ -87,7 +87,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/scan',
-        icon: '📷',
+        icon: '',
         titleAr: 'فاحص العلبة الأصلية وقارئ الشريط المقصوص',
         titleEn: 'Barcode, EDA Radar & Cut Strip Reader',
         subAr: 'صوّر العلبة أو الشريط المقصوص وتأكد من الباركود',
@@ -95,7 +95,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/interactions',
-        icon: '💉',
+        icon: '',
         titleAr: 'كاشف أمان الحقن ومنع الخلط بالسرنجة',
         titleEn: 'Safe Injection & Syringe Mix Guard',
         subAr: 'تحقق من المذيب (ليدوكايين vs ماء مقطر) ومنع الخلط',
@@ -105,13 +105,13 @@ const SITUATIONS: SituationGroup[] = [
   },
   {
     id: 'emergency',
-    icon: '🚨',
+    icon: '',
     labelAr: 'طوارئ البيت',
     labelEn: 'Home Urgent',
     items: [
       {
         to: '/missed-dose-rescue',
-        icon: '⏰',
+        icon: '',
         titleAr: 'منقذ الجرعة المنسية بالساعة',
         titleEn: 'Missed Dose Rescue Protocol',
         subAr: 'تصرّف فوراً عند نسيان حبة الضغط أو الأنسولين أو المضاد',
@@ -119,7 +119,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/poison-clinic',
-        icon: '☠️',
+        icon: '',
         titleAr: 'عيادة السموم والإسعافات الأولية',
         titleEn: 'Poisoning & First-Aid Clinic',
         subAr: 'بروتوكول الإسعاف السريع لابتلاع دواء أو منظف بالخطأ',
@@ -127,7 +127,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/hypo-rescue',
-        icon: '🍬',
+        icon: '',
         titleAr: 'خطة إنقاذ هبوط السكر المفاجئ',
         titleEn: 'Hypoglycemia Rescue Plan',
         subAr: 'قاعدة الـ 15-15 لرفع السكر بأمان في دقائق',
@@ -135,7 +135,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/home-cabinet',
-        icon: '⏳',
+        icon: '',
         titleAr: 'عداد صلاحية الدواء بعد الفتح',
         titleEn: 'Post-Opening Expiry Counter',
         subAr: 'تأكد من صلاحية القطرة وشراب المضاد بعد الفتح',
@@ -145,13 +145,13 @@ const SITUATIONS: SituationGroup[] = [
   },
   {
     id: 'mother',
-    icon: '👶',
+    icon: '',
     labelAr: 'الأم والطفل',
     labelEn: 'Mom & Kids',
     items: [
       {
         to: '/pediatric-helper',
-        icon: '⚖️',
+        icon: '',
         titleAr: 'حاسبة جرعات الأطفال بالوزن (سم)',
         titleEn: 'Pediatric Weight-Based Dose Calculator',
         subAr: 'احسب جرعة خافض الحرارة والمضاد بالملليلتر بدقة',
@@ -159,7 +159,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/pregnancy-guide',
-        icon: '🤰',
+        icon: '',
         titleAr: 'أمان الأدوية في الحمل والرضاعة',
         titleEn: 'Pregnancy & Lactation Safety Guide',
         subAr: 'اعرف المسموح والممنوع في كل شهور الحمل والرضاعة',
@@ -167,7 +167,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/vaccine-tracker',
-        icon: '💉',
+        icon: '',
         titleAr: 'جدول التطعيمات وعلاج سخونية التطعيم',
         titleEn: 'Mandatory Vaccine & Fever Tracker',
         subAr: 'مواعيد التطعيمات باليوم ورعاية الطفل بعدها',
@@ -175,7 +175,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/baby-milk',
-        icon: '🍼',
+        icon: '',
         titleAr: 'دليل ألبان الأطفال وحساسية الألبان',
         titleEn: 'Baby Milk Formula Navigator',
         subAr: 'مقارنة التركيبات ومشاكل الارتجاع والمغص',
@@ -185,13 +185,13 @@ const SITUATIONS: SituationGroup[] = [
   },
   {
     id: 'chronic',
-    icon: '👴',
+    icon: '',
     labelAr: 'أمراض مزمنة',
     labelEn: 'Chronic Care',
     items: [
       {
         to: '/food-interactions',
-        icon: '☕',
+        icon: '',
         titleAr: 'مُنسّق مواعيد الشاي والقهوة مع الأدوية',
         titleEn: 'Tea, Coffee & Meals Timing Matrix',
         subAr: 'افصل الغدة والحديد والكالسيوم عن الفطار والشاي',
@@ -199,7 +199,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/senior-pills',
-        icon: '💊',
+        icon: '',
         titleAr: 'التعرف على الحباية الفرط بالشكل واللون',
         titleEn: 'Senior Visual Pill Identifier',
         subAr: 'اعرف اسم القرص المجهول لو خرج من الشريط',
@@ -207,7 +207,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/meal-planner',
-        icon: '🥗',
+        icon: '',
         titleAr: 'مولّد وجبات الضغط والسكر والكلى',
         titleEn: 'Egyptian Chronic Meal Planner',
         subAr: 'أكلات مصرية يومية مناسبة لحالتك الصحية',
@@ -215,7 +215,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/tracker',
-        icon: '⏰',
+        icon: '',
         titleAr: 'منبه الجرعات اليومي الذكي',
         titleEn: 'Smart Medication Dose Alarm',
         subAr: 'تذكير بالصوت والاهتزاز لمواعيد أدويتك',
@@ -225,13 +225,13 @@ const SITUATIONS: SituationGroup[] = [
   },
   {
     id: 'doctor',
-    icon: '🩺',
+    icon: '',
     labelAr: 'رايح للدكتور',
     labelEn: 'Doctor Visit',
     items: [
       {
         to: '/doctor-visit-prep',
-        icon: '📋',
+        icon: '',
         titleAr: 'مُحضّر كشف العيادة وأهم 5 أسئلة',
         titleEn: 'Smart Doctor Visit Prep',
         subAr: 'رتب شكوتك وأدويتك قبل دخول العيادة',
@@ -239,7 +239,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/lab-photo-scanner',
-        icon: '🔬',
+        icon: '',
         titleAr: 'قارئ صور التحاليل والروشتات بالذكاء الاصطناعي',
         titleEn: 'Lab Report & Rx Photo Scanner',
         subAr: 'ارفع صورة التحليل أو الروشتة لشرحها ببساطة',
@@ -247,7 +247,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/medical-report',
-        icon: '📄',
+        icon: '',
         titleAr: 'التقرير الطبي الشامل PDF للطبيب',
         titleEn: 'Official Medical Summary Report (PDF)',
         subAr: 'ملف جاهز للطباعة بحساسيتك وأمراضك وأدويتك',
@@ -255,7 +255,7 @@ const SITUATIONS: SituationGroup[] = [
       },
       {
         to: '/#body-map-section',
-        icon: '🧍',
+        icon: '',
         titleAr: 'خريطة الجسم التفاعلية لتشخيص الأعراض',
         titleEn: 'Interactive Body Map Symptom Triage',
         subAr: 'اضغط على موضع الألم لمعرفة التخصص والنصيحة',
@@ -319,7 +319,7 @@ export default function SituationCompassModal({
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
           <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#ffffff' }}>
-            🧭 {tr(lang, 'بوصلة المواقف السريعة — اختار موقفك', 'Quick Situation Compass — Choose Your Situation')}
+             {tr(lang, 'بوصلة المواقف السريعة — اختار موقفك', 'Quick Situation Compass — Choose Your Situation')}
           </h2>
           <button
             type="button"

@@ -124,25 +124,25 @@ export default function CompareDrugs() {
 
   const quickPackagePresets = [
     {
-      labelAr: 'أوجمنتين 1 جم 🆚 هاي بيوتك 1 جم',
+      labelAr: 'أوجمنتين 1 جم  هاي بيوتك 1 جم',
       labelEn: 'Augmentin 1g vs Hibiotic 1g',
       a: 'EG-ABX-001',
       b: 'EG-ABX-008',
     },
     {
-      labelAr: 'زيثروماكس 500 🆚 زيثرون 500',
+      labelAr: 'زيثروماكس 500  زيثرون 500',
       labelEn: 'Zithromax 500 vs Xithrone 500',
       a: 'EG-ABX-031',
       b: 'EG-ABX-034',
     },
     {
-      labelAr: 'فلاجيل 500 🆚 أمريزول 500',
+      labelAr: 'فلاجيل 500  أمريزول 500',
       labelEn: 'Flagyl 500 vs Amrizole 500',
       a: 'EG-ABX-021',
       b: 'EG-ABX-026',
     },
     {
-      labelAr: 'سوبراكس 400 🆚 ماجناسيف 400',
+      labelAr: 'سوبراكس 400  ماجناسيف 400',
       labelEn: 'Suprax 400 vs Magnacef 400',
       a: 'EG-ABX-113',
       b: 'EG-ABX-116',
@@ -151,25 +151,25 @@ export default function CompareDrugs() {
 
   const quickClinicalPresets = [
     {
-      labelAr: 'أوجمنتين (بنسلين) 🆚 زيثروماكس (ماكروليد)',
+      labelAr: 'أوجمنتين (بنسلين)  زيثروماكس (ماكروليد)',
       labelEn: 'Amoxicillin/Clavulanate vs Azithromycin',
       a: 'amoxicillin-clavulanic-acid',
       b: 'azithromycin',
     },
     {
-      labelAr: 'سيفترياكسون 🆚 سيفوتاكسيم',
+      labelAr: 'سيفترياكسون  سيفوتاكسيم',
       labelEn: 'Ceftriaxone vs Cefotaxime',
       a: 'ceftriaxone',
       b: 'cefotaxime',
     },
     {
-      labelAr: 'سيبروفلوكساسين 🆚 ليفوفلوكساسين',
+      labelAr: 'سيبروفلوكساسين  ليفوفلوكساسين',
       labelEn: 'Ciprofloxacin vs Levofloxacin',
       a: 'ciprofloxacin',
       b: 'levofloxacin',
     },
     {
-      labelAr: 'فانكومايسين 🆚 لينيزوليد (مضادات MRSA)',
+      labelAr: 'فانكومايسين  لينيزوليد (مضادات MRSA)',
       labelEn: 'Vancomycin vs Linezolid (Anti-MRSA)',
       a: 'vancomycin',
       b: 'linezolid',
