@@ -2407,7 +2407,7 @@ export default function Home() {
                   justifyContent: 'center',
                 }}
               >
-                
+                <Icon name="x" size={16} />
               </button>
             </div>
 

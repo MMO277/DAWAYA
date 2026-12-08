@@ -890,8 +890,9 @@ export default function ChatWidget() {
                 onClick={() => setVoiceCallOpen(true)}
                 style={{ background: '#10b981', color: '#ffffff', borderColor: '#059669' }}
                 title={isAr ? 'مكالمة صوتية مع الطبيب' : 'Voice Call'}
+                aria-label={isAr ? 'مكالمة صوتية مع الطبيب' : 'Voice Call'}
               >
-                
+                <Icon name="phone" size={15} />
               </button>
               {msgs.length > 0 && (
                 <button
@@ -902,8 +903,9 @@ export default function ChatWidget() {
                     setMsgs([]);
                   }}
                   title={isAr ? 'مسح المحادثة' : 'Clear Chat'}
+                  aria-label={isAr ? 'مسح المحادثة' : 'Clear Chat'}
                 >
-                  
+                  <Icon name="refreshCw" size={15} />
                 </button>
               )}
               <Link
@@ -926,7 +928,7 @@ export default function ChatWidget() {
                 }}
                 aria-label="Close chat"
               >
-                
+                <Icon name="x" size={16} />
               </button>
             </div>
           </div>
@@ -1240,7 +1242,7 @@ export default function ChatWidget() {
                 color: listening ? '#dc2626' : undefined,
               }}
             >
-              {listening ? '' : ''}
+              {listening ? <Icon name="square" size={15} /> : <Icon name="mic" size={15} />}
             </button>
             <input
               value={q}

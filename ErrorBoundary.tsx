@@ -8,6 +8,7 @@ interface ErrorBoundaryProps {
 interface ErrorBoundaryState {
   hasError: boolean;
   retryCount: number;
+  showDebug?: boolean;
   lastErrorText: string;
 }
 
@@ -25,6 +26,18 @@ export class DawayaErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
       hasError: false,
       retryCount: 0,
       lastErrorText: '',
+      showDebug:
+        typeof window !== 'undefined' &&
+        (() => {
+          try {
+            return (
+              new URLSearchParams(window.location.search).has('debug') ||
+              localStorage.getItem('dw_debug') === '1'
+            );
+          } catch {
+            return false;
+          }
+        })(),
     };
   }
 
@@ -86,7 +99,7 @@ export class DawayaErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
         <main className="wrap narrow" dir="rtl" style={{ paddingBlock: '28px', textAlign: 'center' }}>
           <div className="card stack" style={{ alignItems: 'center', gap: '10px', padding: '20px' }}>
             <strong style={{ color: '#0D1F38' }}>تعذّر تحميل هذا القسم</strong>
-            {this.state.lastErrorText ? (
+            {this.state.lastErrorText && this.state.showDebug ? (
               <code
                 dir="ltr"
                 style={{

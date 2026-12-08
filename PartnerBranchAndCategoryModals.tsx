@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { dawayaConfirm } from './DawayaDialogHost';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { FormEvent, useState } from 'react';
@@ -208,8 +209,8 @@ export function PartnerBranchManagerModal({
             <button type="button" className="btn small" onClick={startNew}>
                {isAr ?'إضافة فرع جديد':'Add Branch'}
             </button>
-            <button type="button" className="btn ghost small" onClick={onClose}>
-              
+            <button type="button" className="btn ghost small" onClick={onClose} aria-label="إغلاق">
+              <Icon name="x" size={16} />
             </button>
           </div>
         </div>
@@ -748,8 +749,8 @@ export function PartnerCategoryManagerModal({
             >
                {isAr ?'إضافة فئة جديدة':'New Category'}
             </button>
-            <button type="button" className="btn ghost small" onClick={onClose}>
-              
+            <button type="button" className="btn ghost small" onClick={onClose} aria-label="إغلاق">
+              <Icon name="x" size={16} />
             </button>
           </div>
         </div>
@@ -1048,9 +1049,9 @@ export function PartnerMedicationMappingModal({
               {isAr ? partner.nameAr : partner.nameEn}
             </h2>
           </div>
-          <button type="button" className="btn ghost small" onClick={onClose}>
-            
-          </button>
+          <button type="button" className="btn ghost small" onClick={onClose} aria-label="إغلاق">
+              <Icon name="x" size={16} />
+            </button>
         </div>
 
         <div className="notice small">

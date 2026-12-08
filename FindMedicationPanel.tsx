@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { findDawayaIndexItemSync } from './dawayaDrugDatabaseService';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from 'react';
@@ -210,9 +211,9 @@ export function PartnerMedicationOrderModal({
               {isAr ? partner.nameAr : partner.nameEn}
             </h2>
           </div>
-          <button type="button" className="btn ghost small" onClick={onClose}>
-            
-          </button>
+          <button type="button" className="btn ghost small" onClick={onClose} aria-label="إغلاق">
+              <Icon name="x" size={16} />
+            </button>
         </div>
 
         {submittedOrderNum ? (

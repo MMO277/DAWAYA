@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { useEffect, useState } from 'react';
 import { useLang } from './i18n';
 import { isNativePlatform } from './nativeAlarmService';
@@ -189,8 +190,8 @@ export default function InstallPrompt() {
               paddingInline: 4,
             }}
           >
-            
-          </button>
+                <Icon name="x" size={16} />
+              </button>
         </div>
       </div>
 

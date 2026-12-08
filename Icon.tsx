@@ -5,6 +5,8 @@ import type { CSSProperties } from 'react';
 
 export type IconName =
   | 'activity'
+  | 'x'
+  | 'square'
   | 'arrowLeft'
   | 'arrowUp'
   | 'baby'
@@ -126,6 +128,8 @@ const PATHS: Record<IconName, string> = {
   pill: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/> <path d="m8.5 8.5 7 7"/>',
   plus: '<path d="M5 12h14"/> <path d="M12 5v14"/>',
   receiptText: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/> <path d="M14 8H8"/> <path d="M16 12H8"/> <path d="M13 16H8"/>',
+  x: '<path d="M18 6 6 18"/> <path d="m6 6 12 12"/>',
+  square: '<rect width="14" height="14" x="5" y="5" rx="2"/>',
   refreshCw: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/> <path d="M21 3v5h-5"/> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/> <path d="M8 16H3v5"/>',
   scanLine: '<path d="M3 7V5a2 2 0 0 1 2-2h2"/> <path d="M17 3h2a2 2 0 0 1 2 2v2"/> <path d="M21 17v2a2 2 0 0 1-2 2h-2"/> <path d="M7 21H5a2 2 0 0 1-2-2v-2"/> <path d="M7 12h10"/>',
   search: '<circle cx="11" cy="11" r="8"/> <path d="m21 21-4.3-4.3"/>',

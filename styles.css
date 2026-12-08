@@ -8152,3 +8152,21 @@ main, section, article, .wrap, .card, .subcard, .stack, .grid > * {
 
 /* DAWAYA Clean Form Inputs */
 input[type='text'], input[type='number'], input[type='tel'], input[type='date'], input[type='email'] { border-radius: 10px !important; }
+
+
+/* ── Ribbon: nothing may sit half-cut at an edge; snap tab to tab ── */
+.quick-ribbon.dawaya-v2-ribbon {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 12px;
+  padding-inline: 12px !important;
+  -webkit-overflow-scrolling: touch;
+}
+.quick-ribbon.dawaya-v2-ribbon > * {
+  scroll-snap-align: start;
+  scroll-margin-inline: 2px;
+}
+
+/* ── Hero must clear the fixed bottom dock on phones ── */
+@media (max-width: 768px) {
+  .pro-hero { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
+}

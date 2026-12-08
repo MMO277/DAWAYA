@@ -2138,8 +2138,8 @@ export default function Layout({ children }: { children: ReactNode }) {
           {Boolean(user && role && role !== 'customer' && role !== 'user') && (
             <>
               {(role === 'owner' || role === 'super_admin' || role === 'admin' || role === 'pharmacy_owner' || role === 'pharmacy_manager' || role === 'pharmacist') && (
-                <Link to="/pharmacy-portal" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(207,210,157,0.16)', border: '1px solid #CFD29D', color: '#CFD29D', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none' }}>
-                  <UnslopIcon name="building" size={13} color="#CFD29D" />
+                <Link to="/pharmacy-portal" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(207,210,157,0.42)', border: '1px solid #9C9C3E', color: '#3F3F0E', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none' }}>
+                  <UnslopIcon name="building" size={13} color="#3F3F0E" />
                   <span>{isAr ? 'وضع الصيدلية' : 'Pharmacy'}</span>
                 </Link>
               )}
@@ -2150,7 +2150,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 </Link>
               )}
               {(role === 'owner' || role === 'super_admin' || role === 'admin' || role === 'pharmacy_owner' || role === 'pharmacist' || role === 'chain_owner' || role === 'warehouse_owner') && (
-                <Link to="/warehouse-portal" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(15, 118, 110, 0.22)', border: '1px solid rgba(94, 234, 212, 0.45)', color: '#CCFBF1', fontSize: '0.74rem', fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                <Link to="/warehouse-portal" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(15, 118, 110, 0.16)', border: '1px solid #0F766E', color: '#0B3B33', fontSize: '0.74rem', fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap' }}>
                   <span>{isAr ? 'مخازن الأدوية' : 'Warehouses'}</span>
                 </Link>
               )}

@@ -155,7 +155,7 @@ export function DawayaFullWordmark({
       )}
       <defs>
         <clipPath id={clipId}>
-          <rect x="130" y="58" width="365" height="70" />
+          <rect x="0" y="58" width="500" height="70" />
         </clipPath>
       </defs>
 
