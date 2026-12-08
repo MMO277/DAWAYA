@@ -1,0 +1,252 @@
+import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { useLang } from './i18n';
+import { tr } from './types';
+import Icon from './Icon';
+
+type Section = { h: [string, string]; p: [string, string][] };
+
+const SUPPORT = 'albrnsmstfy279@gmail.com';
+
+const TERMS: Section[] = [
+  {
+    h: ['ما هي دوايا', 'What DAWAYA is'],
+    p: [
+      [
+        'دوايا منصة معلومات صحية ودوائية عن السوق المصري: أسعار الأدوية، البدائل، التداخلات، الحساسية، جرعات الأطفال، والروشتات. دوايا ليست عيادة ولا صيدلية ولا مقدّم رعاية صحية، ولا تصدر تشخيصًا أو وصفة، ولا تُغني عن الطبيب أو الصيدلي.',
+        'DAWAYA is a health and medicine information platform for the Egyptian market: medicine prices, alternatives, interactions, allergies, children\'s doses and prescriptions. DAWAYA is not a clinic, a pharmacy or a healthcare provider. It does not give a diagnosis or a prescription, and it does not replace your doctor or pharmacist.',
+      ],
+    ],
+  },
+  {
+    h: ['الأسعار والمعلومات', 'Prices and information'],
+    p: [
+      [
+        'الأسعار المذكورة تقديرية ومجمّعة من مصادر متاحة للجمهور، وقد تختلف عن السعر الفعلي في الصيدلية. ما يظهر في دوايا للاسترشاد فقط وليس عرضًا للبيع، والمرجع النهائي هو الصيدلية والسعر الرسمي على العلبة.',
+        'Prices shown are estimates collected from publicly available sources and may differ from the actual price at the pharmacy. What appears in DAWAYA is guidance only, not an offer for sale; the reference is the pharmacy and the official price on the pack.',
+      ],
+    ],
+  },
+  {
+    h: ['الحساب', 'Your account'],
+    p: [
+      [
+        'استخدام دوايا لا يحتاج حسابًا في معظم الشاشات؛ البيانات تُخزَّن على جهازك. لو أنشأت حسابًا فأنت مسؤول عن سرية بيانات الدخول وعن صحة ما تدخله. روابط العائلة تتطلب موافقة الشخص الذي تضيفه.',
+        'Most of DAWAYA works without an account, and data stays on your device. If you create an account you are responsible for keeping your sign-in details private and for the accuracy of what you enter. Family links need the agreement of the person you add.',
+      ],
+    ],
+  },
+  {
+    h: ['المحتوى الذي ترفعه', 'Content you upload'],
+    p: [
+      [
+        'الملفات والصور والروشتات التي ترفعها ملكك. أنت تمنح دوايا إذنًا بتخزينها ومعالجتها فقط لتشغيل الميزات التي استخدمتها (قراءة الروشتة، التذكيرات، الملف الصحي). لا ترفع ما لا تملك حق رفعه.',
+        'The files, images and prescriptions you upload are yours. You give DAWAYA permission to store and process them only to run the features you used: reading a prescription, reminders, your health profile. Do not upload anything you have no right to upload.',
+      ],
+    ],
+  },
+  {
+    h: ['الاستخدام المقبول', 'Acceptable use'],
+    p: [
+      [
+        'ممنوع استخدام دوايا في أي غرض غير قانوني، أو محاولة الوصول لبيانات مستخدم آخر، أو تعطيل الخدمة، أو سحب البيانات آليًا بشكل مكثف.',
+        'You may not use DAWAYA for any unlawful purpose, to try to reach another user\'s data, to disrupt the service, or to pull data automatically at scale.',
+      ],
+    ],
+  },
+  {
+    h: ['الخدمات الخارجية', 'Third-party services'],
+    p: [
+      [
+        'دوايا تعمل على خدمات Google Firebase (قاعدة بيانات، تخزين ملفات، تسجيل دخول) وعلى واجهة Google Gemini لتوليد إجابات المساعد. تعطُّل هذه الخدمات قد يوقف جزءًا من المنصة.',
+        'DAWAYA runs on Google Firebase services (database, file storage, sign-in) and on the Google Gemini API to generate assistant answers. An outage of those services can stop part of the platform.',
+      ],
+    ],
+  },
+  {
+    h: ['حدود المسؤولية', 'Limits of responsibility'],
+    p: [
+      [
+        'المنصة مقدَّمة كما هي. لا نضمن دقة كل سعر أو معلومة دوائية، ولا نتحمل مسؤولية قرار علاجي اتُّخذ دون استشارة مختص. في الطوارئ اتصل بالإسعاف 123 أو توجه لأقرب طوارئ.',
+        'The platform is provided as it is. We do not guarantee the accuracy of every price or medicine detail, and we are not responsible for a treatment decision taken without a professional consultation. In an emergency call 123 or go to the nearest emergency department.',
+      ],
+    ],
+  },
+  {
+    h: ['تغييرات الشروط', 'Changes to these terms'],
+    p: [
+      [
+        'قد تتغير هذه الشروط مع تطور المنصة، وسيظهر تاريخ آخر تحديث في أعلى الصفحة. استمرار استخدامك بعد التحديث يعني قبولك له.',
+        'These terms may change as the platform develops, and the date of the last update appears at the top of the page. Continuing to use DAWAYA after an update means you accept it.',
+      ],
+    ],
+  },
+  {
+    h: ['القانون الواجب التطبيق', 'Governing law'],
+    p: [['قوانين جمهورية مصر العربية.', 'The laws of the Arab Republic of Egypt.']],
+  },
+];
+
+const PRIVACY: Section[] = [
+  {
+    h: ['ما نجمعه', 'What we collect'],
+    p: [
+      [
+        'بيانات الحساب: البريد الإلكتروني والاسم وصورة الحساب لو سجّلت الدخول بحساب Google. بيانات الملف الصحي التي تدخلها بنفسك: المحافظة والمدينة، السن أو الوزن إن أدخلتهما، أدويتك، حساسيتك، تذكيرات الجرعات، وأفراد العائلة الذين تربطهم. الملفات التي ترفعها: صور الروشتات وتقارير التحاليل والنشرات الطبية. بيانات الطلبات والسلة لو استخدمت المتجر. تقدّمك في الألعاب والاختبارات داخل المنصة. رمز الإشعارات على الجهاز لو فعّلت التنبيهات.',
+        'Account details: your email, name and profile picture if you sign in with Google. The health profile you enter yourself: governorate and city, age or weight if you enter them, your medicines, your allergies, dose reminders and the family members you link. The files you upload: prescription photos, lab reports and medicine leaflets. Cart and order details if you use the shop. Your progress in the games and quizzes inside the platform. A device notification token if you turn alerts on.',
+      ],
+    ],
+  },
+  {
+    h: ['ما لا نجمعه', 'What we do not collect'],
+    p: [
+      [
+        'لا نستخدم أدوات تحليل سلوك أو تتبّع إعلاني داخل التطبيق، ولا نبيع بياناتك، ولا نشاركها مع معلنين. مزوّدو الاستضافة (Google Firebase، وCloudflare لصفحات الويب) يحتفظون بسجلات طلبات تقنية اعتيادية.',
+        'We use no behavioural analytics or advertising trackers inside the app, we do not sell your data and we do not share it with advertisers. Our hosting providers (Google Firebase, and Cloudflare for the web pages) keep ordinary technical request logs.',
+      ],
+    ],
+  },
+  {
+    h: ['أين تُخزَّن', 'Where it is stored'],
+    p: [
+      [
+        'على Google Firebase: قاعدة بيانات Firestore ومساحة تخزين الملفات Storage، وسيرفراتها خارج مصر (مناطق Google). بعض البيانات تبقى على جهازك فقط لو استخدمت المنصة بدون حساب.',
+        'In Google Firebase: the Firestore database and Storage file space, on servers outside Egypt (Google regions). Some data stays only on your device if you use the platform without an account.',
+      ],
+    ],
+  },
+  {
+    h: ['من يستطيع قراءتها', 'Who can read it'],
+    p: [
+      [
+        'قواعد الوصول في قاعدة البيانات تمنع أي مستخدم من قراءة بيانات مستخدم آخر: ملفك الصحي وملفاتك الطبية وتذكيراتك لا تُفتح إلا بحسابك. لا توجد أي شاشة في المنصة ولا قاعدة تسمح لفريق العمل بفتح ملفات مستخدم آخر. البيانات نفسها محفوظة داخل مشروع Google Firebase الخاص بالمنصة، ومن يملك صلاحية إدارة هذا المشروع يستطيع الوصول إليها من لوحة تحكم Google.',
+        'The database access rules stop any user from reading another user\'s data: your health profile, medical files and reminders open only with your own account. No screen in the app and no rule lets staff open another user\'s files. The data itself lives in the app\'s own Google Firebase project, and whoever administers that project can reach it from the Google console.',
+      ],
+      [
+        'موظفو الصيدلية أو الشريك قد يروا بيانات الطلب الذي قدّمته لهم بنفسك، ولا يروا ملفك الصحي.',
+        'Pharmacy or partner staff may see the details of an order you placed with them; they do not see your health profile.',
+      ],
+    ],
+  },
+  {
+    h: ['المساعد الذكي', 'The assistant'],
+    p: [
+      [
+        'عندما تكتب سؤالًا للمساعد، يُرسَل نص سؤالك إلى Google Gemini لتوليد الإجابة. لا ترسل بيانات لا تريد معالجتها خارجيًا.',
+        'When you write a question to the assistant, the text of your question is sent to Google Gemini to generate the answer. Do not send data you do not want processed outside.',
+      ],
+    ],
+  },
+  {
+    h: ['الإشعارات', 'Notifications'],
+    p: [
+      [
+        'تُستخدم فقط لتنبيهات الجرعات والمواعيد التي تفعّلها، ويمكن إيقافها من إعدادات الجهاز أو من المنصة.',
+        'They are used only for the dose and appointment alerts you turn on, and you can stop them from your device settings or from the platform.',
+      ],
+    ],
+  },
+  {
+    h: ['مدة الاحتفاظ', 'How long we keep it'],
+    p: [
+      [
+        'تبقى بياناتك ما دام حسابك. حذف ملف طبي أو تذكير من داخل المنصة يزيله من قاعدة البيانات ومن مساحة التخزين، وقد تبقى منه نسخة في نسخ Google الاحتياطية لفترة محدودة قبل أن تُستبدل.',
+        'Your data stays while your account exists. Deleting a medical file or a reminder in the app removes it from the database and from file storage; a copy may remain in Google\'s backups for a limited period before it is replaced.',
+      ],
+    ],
+  },
+  {
+    h: ['حقوقك', 'Your rights'],
+    p: [
+      [
+        'طبقًا لقانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020، لك حق الوصول إلى بياناتك وتصحيحها وحذفها وسحب موافقتك. اطلب أي منها على ' + SUPPORT + ' وسيُنفَّذ على الحساب المرتبط بالطلب.',
+        'Under the Egyptian Personal Data Protection Law No. 151 of 2020 you have the right to reach your data, correct it, delete it and withdraw your consent. Ask for any of these at ' + SUPPORT + ' and it will be carried out on the account the request comes from.',
+      ],
+    ],
+  },
+  {
+    h: ['الأطفال', 'Children'],
+    p: [
+      [
+        'المنصة غير موجهة لمن هم دون 16 عامًا إلا بإشراف ولي أمر، وميزات العائلة مخصصة للولي أمر يدير أدوية أسرته.',
+        'The platform is not aimed at anyone under 16 except under a guardian\'s supervision, and the family features are for a guardian managing their household\'s medicines.',
+      ],
+    ],
+  },
+  {
+    h: ['التغييرات', 'Changes'],
+    p: [
+      [
+        'قد تتحدث هذه السياسة، وسيظهر تاريخ آخر تحديث في أعلى الصفحة.',
+        'This policy may be updated, and the date of the last update appears at the top of the page.',
+      ],
+    ],
+  },
+];
+
+function LegalPage({ kind }: { kind: 'terms' | 'privacy' }) {
+  const { lang } = useLang();
+  const sections = kind === 'terms' ? TERMS : PRIVACY;
+  const title =
+    kind === 'terms'
+      ? tr(lang, 'شروط الاستخدام', 'Terms of Use')
+      : tr(lang, 'سياسة الخصوصية', 'Privacy Policy');
+  const other =
+    kind === 'terms'
+      ? { to: '/privacy', label: tr(lang, 'سياسة الخصوصية', 'Privacy Policy') }
+      : { to: '/terms', label: tr(lang, 'شروط الاستخدام', 'Terms of Use') };
+  const updated = tr(lang, 'آخر تحديث: 8 ديسمبر 2026', 'Last updated: 8 December 2026');
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [kind]);
+
+  return (
+    <main className="wrap" style={{ maxWidth: '760px', margin: '0 auto', padding: '20px 16px 60px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '6px' }}>
+        <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none', color: 'var(--ds-ink)', fontSize: '0.86rem' }}>
+          <Icon name="arrowLeft" size={16} />
+          {tr(lang, 'رجوع للرئيسية', 'Back to home')}
+        </Link>
+        <Link to={other.to} style={{ textDecoration: 'none', color: 'var(--ds-muted)', fontSize: '0.84rem' }}>
+          {other.label}
+        </Link>
+      </div>
+
+      <h1 style={{ fontSize: '1.35rem', fontWeight: 600, color: 'var(--ds-ink)', margin: '14px 0 4px' }}>
+        {title}
+      </h1>
+      <p style={{ margin: '0 0 18px', color: 'var(--ds-muted)', fontSize: '0.82rem' }}>
+        {tr(lang, 'دوايا | DAWAYA', 'DAWAYA')} · {updated}
+      </p>
+
+      <div style={{ display: 'grid', gap: '12px' }}>
+        {sections.map((s, i) => (
+          <section key={i} className="card" style={{ padding: '16px 18px', borderRadius: 'var(--ds-r-md)' }}>
+            <h2 style={{ fontSize: '0.98rem', fontWeight: 600, color: 'var(--ds-ink)', margin: '0 0 8px' }}>
+              {lang === 'ar' ? s.h[0] : s.h[1]}
+            </h2>
+            {s.p.map((para, j) => (
+              <p key={j} style={{ margin: j === 0 ? 0 : '10px 0 0', color: 'var(--ds-ink)', fontSize: '0.9rem', lineHeight: 1.75 }}>
+                {lang === 'ar' ? para[0] : para[1]}
+              </p>
+            ))}
+          </section>
+        ))}
+      </div>
+
+      <p style={{ marginTop: '18px', color: 'var(--ds-muted)', fontSize: '0.84rem' }}>
+        {tr(lang, 'للتواصل:', 'Contact:')}{' '}
+        <a href={'mailto:' + SUPPORT} style={{ color: 'var(--ds-ink)' }}>{SUPPORT}</a>
+      </p>
+    </main>
+  );
+}
+
+export function TermsPage() {
+  return <LegalPage kind="terms" />;
+}
+
+export function PrivacyPage() {
+  return <LegalPage kind="privacy" />;
+}
