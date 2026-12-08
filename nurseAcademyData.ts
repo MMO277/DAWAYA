@@ -4,7 +4,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
   "gameId": "nurseAcademy",
   "route": "/nurse-academy",
   "worldPreset": "nurse_academy",
-  "gameIcon": "🎓",
+  "gameIcon": "",
   "gameTitle": {
     "ar": "أكاديمية التمريض 3D: محاكاة المهارات السريرية وسلامة المرضى",
     "en": "Nurse Academy 3D: Clinical Nursing & Patient Safety Simulator"
@@ -55,7 +55,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       "accentColor": 3718648,
       "skinColor": 15976096,
       "hatType": "nurse_cap",
-      "avatarEmoji": "👩‍⚕️",
+      "avatarEmoji": "‍",
       "defaultGreeting": {
         "ar": "أهلاً بك في أكاديمية التمريض ثلاثية الأبعاد! افحص محطة التدريب المضيئة في الجناح وطبّق خطوات سلامة المرضى بدقة.",
         "en": "Welcome to Nurse Academy 3D! Inspect the glowing training station in the ward and apply patient safety standards."
@@ -85,7 +85,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       "accentColor": 3003583,
       "skinColor": 15119498,
       "hatType": "nurse_cap",
-      "avatarEmoji": "🧑‍⚕️",
+      "avatarEmoji": "‍",
       "defaultGreeting": {
         "ar": "مرحباً! الالتزام باللحظات الخمس لنظافة اليدين وقوائم الفحص السريري يحمي المرضى والطاقم الطبي معاً.",
         "en": "Hello! Upholding the WHO 5 Moments for Hand Hygiene and clinical safety checklists protects patients and staff alike."
@@ -115,7 +115,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       "accentColor": 12616956,
       "skinColor": 16041893,
       "hatType": "patient_band",
-      "avatarEmoji": "🧑",
+      "avatarEmoji": "",
       "defaultGreeting": {
         "ar": "أهلاً بك يا ممرض/ة. شكراً لحرصك على التحقق من هويتي وسلامة أدويتي قبل أي إجراء.",
         "en": "Hello nurse! Thank you for verifying my identity and medication safety before any care."
@@ -145,7 +145,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       "accentColor": 2450411,
       "skinColor": 14724226,
       "hatType": "doctor_hair",
-      "avatarEmoji": "👨‍⚕️",
+      "avatarEmoji": "‍",
       "defaultGreeting": {
         "ar": "مرحباً! التواصل المنظم بين التمريض والأطباء عبر نموذج SBAR يضمن التدخل السريع وترشيد المضادات الحيوية.",
         "en": "Welcome! Structured nurse-physician communication via SBAR ensures timely escalation and rational antibiotic stewardship."
@@ -174,10 +174,10 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
         "ar": "سيناريو تدريب تمريضي #1",
         "en": "Nursing Safety Scenario #1"
       },
-      "badgeIcon": "🪪",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "🪪 حارس الهوية والتواصل العلاجي",
-        "en": "🪪 Patient ID & Rapport Guardian"
+        "ar": " حارس الهوية والتواصل العلاجي",
+        "en": " Patient ID & Rapport Guardian"
       },
       "primaryNpc": "patientSamira",
       "briefing": {
@@ -204,11 +204,11 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 165063,
           "accentColor": 3718648,
-          "iconEmoji": "🪪",
+          "iconEmoji": "",
           "shape": "nursing_id_scanner",
           "rewardItem": {
             "id": "reward-prop-wristband-scanner",
-            "icon": "🪪",
+            "icon": "",
             "label": {
               "ar": "محطة التحقق من سوار المعصم",
               "en": "Wristband & ID Verification Station"
@@ -226,36 +226,36 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
             },
             "checklistItems": [
               {
-                "icon": "1️⃣",
+                "icon": "1⃣",
                 "label": {
                   "ar": "الخطوة القياسية 1",
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": "1️⃣ سؤال المريض بـسؤال مفتوح: \"من فضلك أخبرني باسمك الكامل وتاريخ ميلادك؟\"",
-                  "en": "1️⃣ Ask an open-ended question: \"Please tell me your full name and date of birth.\""
+                  "ar": "1⃣ سؤال المريض بـسؤال مفتوح: \"من فضلك أخبرني باسمك الكامل وتاريخ ميلادك؟\"",
+                  "en": "1⃣ Ask an open-ended question: \"Please tell me your full name and date of birth.\""
                 }
               },
               {
-                "icon": "2️⃣",
+                "icon": "2⃣",
                 "label": {
                   "ar": "الخطوة القياسية 2",
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": "2️⃣ مطابقة إجابة المريض مع سوار المعصم المطبوع والسجل الطبي الإلكتروني.",
-                  "en": "2️⃣ Match the patient response against the printed wristband and electronic record."
+                  "ar": "2⃣ مطابقة إجابة المريض مع سوار المعصم المطبوع والسجل الطبي الإلكتروني.",
+                  "en": "2⃣ Match the patient response against the printed wristband and electronic record."
                 }
               },
               {
-                "icon": "3️⃣",
+                "icon": "3⃣",
                 "label": {
                   "ar": "الخطوة القياسية 3",
                   "en": "Standard Step 3"
                 },
                 "detail": {
-                  "ar": "3️⃣ عدم استخدام رقم السرير أو الغرفة كمعرّف للهوية تحت أي ظرف.",
-                  "en": "3️⃣ Never use bed or room number as a patient identifier under any circumstance."
+                  "ar": "3⃣ عدم استخدام رقم السرير أو الغرفة كمعرّف للهوية تحت أي ظرف.",
+                  "en": "3⃣ Never use bed or room number as a patient identifier under any circumstance."
                 }
               }
             ],
@@ -487,10 +487,10 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
         "ar": "سيناريو تدريب تمريضي #2",
         "en": "Nursing Safety Scenario #2"
       },
-      "badgeIcon": "🧼",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "🧼 بطل اللحظات الخمس لنظافة اليدين",
-        "en": "🧼 WHO 5 Moments Champion"
+        "ar": " بطل اللحظات الخمس لنظافة اليدين",
+        "en": " WHO 5 Moments Champion"
       },
       "primaryNpc": "preceptorKareem",
       "briefing": {
@@ -517,11 +517,11 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 889992,
           "accentColor": 3003583,
-          "iconEmoji": "🧼",
+          "iconEmoji": "",
           "shape": "hand_sink",
           "rewardItem": {
             "id": "reward-prop-hand-hygiene-sink",
-            "icon": "🧼",
+            "icon": "",
             "label": {
               "ar": "محطة نظافة اليدين (اللحظات الـ 5)",
               "en": "WHO 5 Moments Hand Hygiene Station"
@@ -539,36 +539,36 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
             },
             "checklistItems": [
               {
-                "icon": "1️⃣",
+                "icon": "1⃣",
                 "label": {
                   "ar": "الخطوة القياسية 1",
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": "🧴 الفرك الكحولي (20–30 ثانية): الخيار المفضل روتينياً طالما اليدان غير متسختين ظاهرياً.",
-                  "en": "🧴 Alcohol Handrub (20–30 sec): Preferred routine method when hands are not visibly soiled."
+                  "ar": " الفرك الكحولي (20–30 ثانية): الخيار المفضل روتينياً طالما اليدان غير متسختين ظاهرياً.",
+                  "en": " Alcohol Handrub (20–30 sec): Preferred routine method when hands are not visibly soiled."
                 }
               },
               {
-                "icon": "2️⃣",
+                "icon": "2⃣",
                 "label": {
                   "ar": "الخطوة القياسية 2",
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": "🚰 الماء والصابون (40–60 ثانية): إلزامي عند اتساخ اليدين ظاهرياً، أو بعد التعرض لسوائل الجسم، أو مع الميكروبات المكونة للأبواغ (مثل C. difficile).",
-                  "en": "🚰 Soap & Water (40–60 sec): Mandatory when hands are visibly soiled, after body fluid exposure, or when caring for spore-forming organisms (e.g., C. difficile)."
+                  "ar": " الماء والصابون (40–60 ثانية): إلزامي عند اتساخ اليدين ظاهرياً، أو بعد التعرض لسوائل الجسم، أو مع الميكروبات المكونة للأبواغ (مثل C. difficile).",
+                  "en": " Soap & Water (40–60 sec): Mandatory when hands are visibly soiled, after body fluid exposure, or when caring for spore-forming organisms (e.g., C. difficile)."
                 }
               },
               {
-                "icon": "3️⃣",
+                "icon": "3⃣",
                 "label": {
                   "ar": "الخطوة القياسية 3",
                   "en": "Standard Step 3"
                 },
                 "detail": {
-                  "ar": "🧤 نزع القفازات يتبعه دائماً تطهير فوري لليدين لأن القفازات قد تحتوي ثقوباً مجهرية.",
-                  "en": "🧤 Always perform hand hygiene immediately after removing gloves."
+                  "ar": " نزع القفازات يتبعه دائماً تطهير فوري لليدين لأن القفازات قد تحتوي ثقوباً مجهرية.",
+                  "en": " Always perform hand hygiene immediately after removing gloves."
                 }
               }
             ],
@@ -768,10 +768,10 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
         "ar": "سيناريو تدريب تمريضي #3",
         "en": "Nursing Safety Scenario #3"
       },
-      "badgeIcon": "🛡️",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "🛡️ خبير الوقاية والعزل الآمن",
-        "en": "🛡️ Safe PPE & Isolation Specialist"
+        "ar": " خبير الوقاية والعزل الآمن",
+        "en": " Safe PPE & Isolation Specialist"
       },
       "primaryNpc": "preceptorKareem",
       "briefing": {
@@ -798,11 +798,11 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 165063,
           "accentColor": 2278750,
-          "iconEmoji": "🧤",
+          "iconEmoji": "",
           "shape": "ppe_rack",
           "rewardItem": {
             "id": "reward-prop-ppe-station",
-            "icon": "🧤",
+            "icon": "",
             "label": {
               "ar": "عربة معدات الوقاية الشخصية (PPE)",
               "en": "Isolation PPE Station"
@@ -820,25 +820,25 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
             },
             "checklistItems": [
               {
-                "icon": "1️⃣",
+                "icon": "1⃣",
                 "label": {
                   "ar": "الخطوة القياسية 1",
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": "🟢 ترتيب الارتداء (Donning): تطهير اليدين ⬅️ المريول (Gown) ⬅️ القناع (Mask) ⬅️ واقي العينين ⬅️ القفازات (تغطي أساور المريول).",
-                  "en": "🟢 Donning Order: Hand Hygiene ⬅️ Gown ⬅️ Mask ⬅️ Eye Protection ⬅️ Gloves (cuffs over gown sleeves)."
+                  "ar": " ترتيب الارتداء (Donning): تطهير اليدين المريول (Gown) القناع (Mask) واقي العينين القفازات (تغطي أساور المريول).",
+                  "en": " Donning Order: Hand Hygiene Gown Mask Eye Protection Gloves (cuffs over gown sleeves)."
                 }
               },
               {
-                "icon": "2️⃣",
+                "icon": "2⃣",
                 "label": {
                   "ar": "الخطوة القياسية 2",
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": "🟠 ترتيب الخلع (Doffing): القفازات أولاً ⬅️ واقي العينين ⬅️ المريول (بطيه للداخل) ⬅️ القناع أخيراً ⬅️ تطهير اليدين فوراً.",
-                  "en": "🟠 Doffing Order: Gloves first ⬅️ Eye Protection ⬅️ Gown (rolled inside-out) ⬅️ Mask last ⬅️ Immediate Hand Hygiene."
+                  "ar": " ترتيب الخلع (Doffing): القفازات أولاً واقي العينين المريول (بطيه للداخل) القناع أخيراً تطهير اليدين فوراً.",
+                  "en": " Doffing Order: Gloves first Eye Protection Gown (rolled inside-out) Mask last Immediate Hand Hygiene."
                 }
               }
             ],
@@ -1038,10 +1038,10 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
         "ar": "سيناريو تدريب تمريضي #4",
         "en": "Nursing Safety Scenario #4"
       },
-      "badgeIcon": "⚠️",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "⚠️ درع الوقاية من الحساسية الدوائية",
-        "en": "⚠️ Allergy Safety Shield"
+        "ar": " درع الوقاية من الحساسية الدوائية",
+        "en": " Allergy Safety Shield"
       },
       "primaryNpc": "patientSamira",
       "briefing": {
@@ -1068,11 +1068,11 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 14427686,
           "accentColor": 16281969,
-          "iconEmoji": "💊",
+          "iconEmoji": "",
           "shape": "med_safety_cart",
           "rewardItem": {
             "id": "reward-prop-allergy-cart",
-            "icon": "💊",
+            "icon": "",
             "label": {
               "ar": "محطة التحقق من الحساسية الدوائية",
               "en": "Allergy & Cross-Reactivity Check Station"
@@ -1090,36 +1090,36 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
             },
             "checklistItems": [
               {
-                "icon": "1️⃣",
+                "icon": "1⃣",
                 "label": {
                   "ar": "الخطوة القياسية 1",
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": "🔴 فحص سوار الحساسية وتوثيق اسم المادة المسببة للحساسية في السجل الطبي.",
-                  "en": "🔴 Check the allergy wristband and documented allergen list in the electronic chart."
+                  "ar": " فحص سوار الحساسية وتوثيق اسم المادة المسببة للحساسية في السجل الطبي.",
+                  "en": " Check the allergy wristband and documented allergen list in the electronic chart."
                 }
               },
               {
-                "icon": "2️⃣",
+                "icon": "2⃣",
                 "label": {
                   "ar": "الخطوة القياسية 2",
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": "🗣️ سؤال المريض عن طبيعة التفاعل السابق (طفح بسيط؟ أم تورم بالحلق/ضيق تنفس/تأق؟).",
-                  "en": "🗣️ Ask the patient to describe the exact prior reaction (mild GI upset vs. hives, swelling, or breathing difficulty)."
+                  "ar": " سؤال المريض عن طبيعة التفاعل السابق (طفح بسيط؟ أم تورم بالحلق/ضيق تنفس/تأق؟).",
+                  "en": " Ask the patient to describe the exact prior reaction (mild GI upset vs. hives, swelling, or breathing difficulty)."
                 }
               },
               {
-                "icon": "3️⃣",
+                "icon": "3⃣",
                 "label": {
                   "ar": "الخطوة القياسية 3",
                   "en": "Standard Step 3"
                 },
                 "detail": {
-                  "ar": "🛑 إيقاف الإعطاء فوراً (Hold) والتصعيد للطبيب والصيدلي الإكلينيكي عند وجود تعارض أو حساسية شديدة.",
-                  "en": "🛑 Hold administration immediately and escalate to the prescriber and pharmacist if severe allergy or cross-reactivity exists."
+                  "ar": " إيقاف الإعطاء فوراً (Hold) والتصعيد للطبيب والصيدلي الإكلينيكي عند وجود تعارض أو حساسية شديدة.",
+                  "en": " Hold administration immediately and escalate to the prescriber and pharmacist if severe allergy or cross-reactivity exists."
                 }
               }
             ],
@@ -1319,10 +1319,10 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
         "ar": "سيناريو تدريب تمريضي #5",
         "en": "Nursing Safety Scenario #5"
       },
-      "badgeIcon": "💊",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "💊 محقق الحقوق الستة لسلامة الدواء",
-        "en": "💊 Six Rights Safety Champion"
+        "ar": " محقق الحقوق الستة لسلامة الدواء",
+        "en": " Six Rights Safety Champion"
       },
       "primaryNpc": "educatorMona",
       "briefing": {
@@ -1349,11 +1349,11 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 2450411,
           "accentColor": 6333946,
-          "iconEmoji": "💊",
+          "iconEmoji": "",
           "shape": "med_safety_cart",
           "rewardItem": {
             "id": "reward-prop-mar-station",
-            "icon": "💊",
+            "icon": "",
             "label": {
               "ar": "محطة سجل إعطاء الأدوية (MAR)",
               "en": "Bedside MAR & Barcode Station"
@@ -1371,36 +1371,36 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
             },
             "checklistItems": [
               {
-                "icon": "1️⃣",
+                "icon": "1⃣",
                 "label": {
                   "ar": "الخطوة القياسية 1",
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": "✅ المريض الصحيح (Right Patient) والدواء الصحيح (Right Medication) عبر قراءة الاسم العلمي والباركود.",
-                  "en": "✅ Right Patient & Right Medication verified via generic name and barcode scan."
+                  "ar": " المريض الصحيح (Right Patient) والدواء الصحيح (Right Medication) عبر قراءة الاسم العلمي والباركود.",
+                  "en": " Right Patient & Right Medication verified via generic name and barcode scan."
                 }
               },
               {
-                "icon": "2️⃣",
+                "icon": "2⃣",
                 "label": {
                   "ar": "الخطوة القياسية 2",
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": "✅ الطريق الصحيح للإعطاء (Right Route) والتوقيت الصحيح (Right Time) وفق السجل المعتمد.",
-                  "en": "✅ Right Route & Right Time matched strictly to the verified chart order."
+                  "ar": " الطريق الصحيح للإعطاء (Right Route) والتوقيت الصحيح (Right Time) وفق السجل المعتمد.",
+                  "en": " Right Route & Right Time matched strictly to the verified chart order."
                 }
               },
               {
-                "icon": "3️⃣",
+                "icon": "3⃣",
                 "label": {
                   "ar": "الخطوة القياسية 3",
                   "en": "Standard Step 3"
                 },
                 "detail": {
-                  "ar": "✅ التوثيق الصحيح (Right Documentation): يتم التوثيق فور الإعطاء الفعلي وليس قبله أبداً.",
-                  "en": "✅ Right Documentation: Record administration immediately AFTER giving the medication, never beforehand."
+                  "ar": " التوثيق الصحيح (Right Documentation): يتم التوثيق فور الإعطاء الفعلي وليس قبله أبداً.",
+                  "en": " Right Documentation: Record administration immediately AFTER giving the medication, never beforehand."
                 }
               }
             ],
@@ -1600,10 +1600,10 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
         "ar": "سيناريو تدريب تمريضي #6",
         "en": "Nursing Safety Scenario #6"
       },
-      "badgeIcon": "📟",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "📟 راصد العلامات التحذيرية المبكرة",
-        "en": "📟 Early Warning & Red-Flag Responder"
+        "ar": " راصد العلامات التحذيرية المبكرة",
+        "en": " Early Warning & Red-Flag Responder"
       },
       "primaryNpc": "patientSamira",
       "briefing": {
@@ -1630,11 +1630,11 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 15357964,
           "accentColor": 16486972,
-          "iconEmoji": "📟",
+          "iconEmoji": "",
           "shape": "vitals_monitor",
           "rewardItem": {
             "id": "reward-prop-vitals-monitor",
-            "icon": "📟",
+            "icon": "",
             "label": {
               "ar": "شاشة العلامات الحيوية (مؤشرات تحذيرية)",
               "en": "Bedside Vital Signs Monitor"
@@ -1859,10 +1859,10 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
         "ar": "سيناريو تدريب تمريضي #7",
         "en": "Nursing Safety Scenario #7"
       },
-      "badgeIcon": "🛏️",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "🛏️ حامي سلامة البيئة ومنع السقوط",
-        "en": "🛏️ Fall Prevention & Safety Champion"
+        "ar": " حامي سلامة البيئة ومنع السقوط",
+        "en": " Fall Prevention & Safety Champion"
       },
       "primaryNpc": "patientSamira",
       "briefing": {
@@ -1889,11 +1889,11 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 14251782,
           "accentColor": 16498468,
-          "iconEmoji": "🛏️",
+          "iconEmoji": "",
           "shape": "fall_safety_bed",
           "rewardItem": {
             "id": "reward-prop-fall-bed",
-            "icon": "🛏️",
+            "icon": "",
             "label": {
               "ar": "محطة سرير الوقاية من السقوط",
               "en": "Fall Prevention Bedside Station"
@@ -1911,36 +1911,36 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
             },
             "checklistItems": [
               {
-                "icon": "1️⃣",
+                "icon": "1⃣",
                 "label": {
                   "ar": "الخطوة القياسية 1",
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": "🛏️ السرير في أدنى وضع آمن (Lowest Position) مع قفل مكابح العجلات (Brakes Locked).",
-                  "en": "🛏️ Bed in lowest safe position with wheel brakes locked."
+                  "ar": " السرير في أدنى وضع آمن (Lowest Position) مع قفل مكابح العجلات (Brakes Locked).",
+                  "en": " Bed in lowest safe position with wheel brakes locked."
                 }
               },
               {
-                "icon": "2️⃣",
+                "icon": "2⃣",
                 "label": {
                   "ar": "الخطوة القياسية 2",
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": "🔔 جرس النداء (Call Light) والمقتنيات الشخصية في متناول يد المريض مباشرة.",
-                  "en": "🔔 Call bell and personal items placed within easy reach of the patient."
+                  "ar": " جرس النداء (Call Light) والمقتنيات الشخصية في متناول يد المريض مباشرة.",
+                  "en": " Call bell and personal items placed within easy reach of the patient."
                 }
               },
               {
-                "icon": "3️⃣",
+                "icon": "3⃣",
                 "label": {
                   "ar": "الخطوة القياسية 3",
                   "en": "Standard Step 3"
                 },
                 "detail": {
-                  "ar": "🧦 ارتداء جوارب مانعة للانزلاق، وإضاءة ليلية كافية، وإخلاء الممر من الأسلاك والعوائق.",
-                  "en": "🧦 Non-slip footwear available, nightlight on, and floor pathways free of cords or spills."
+                  "ar": " ارتداء جوارب مانعة للانزلاق، وإضاءة ليلية كافية، وإخلاء الممر من الأسلاك والعوائق.",
+                  "en": " Non-slip footwear available, nightlight on, and floor pathways free of cords or spills."
                 }
               }
             ],
@@ -2140,10 +2140,10 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
         "ar": "سيناريو تدريب تمريضي #8",
         "en": "Nursing Safety Scenario #8"
       },
-      "badgeIcon": "🧪",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "🧪 أمين دقة العينات المخبرية",
-        "en": "🧪 Bedside Specimen Integrity Pro"
+        "ar": " أمين دقة العينات المخبرية",
+        "en": " Bedside Specimen Integrity Pro"
       },
       "primaryNpc": "educatorMona",
       "briefing": {
@@ -2170,11 +2170,11 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 561586,
           "accentColor": 2282478,
-          "iconEmoji": "🧪",
+          "iconEmoji": "",
           "shape": "specimen_cooler",
           "rewardItem": {
             "id": "reward-prop-specimen-station",
-            "icon": "🧪",
+            "icon": "",
             "label": {
               "ar": "محطة ترميز وحفظ العينات",
               "en": "Bedside Specimen Labeling Station"
@@ -2192,36 +2192,36 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
             },
             "checklistItems": [
               {
-                "icon": "1️⃣",
+                "icon": "1⃣",
                 "label": {
                   "ar": "الخطوة القياسية 1",
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": "🏷️ وضع الملصق بجانب سرير المريض مباشرة وفور جمع العينة (Never leave bedside unlabeled).",
-                  "en": "🏷️ Label the container at the bedside immediately after collection—never in the hallway or nurses station."
+                  "ar": " وضع الملصق بجانب سرير المريض مباشرة وفور جمع العينة (Never leave bedside unlabeled).",
+                  "en": " Label the container at the bedside immediately after collection—never in the hallway or nurses station."
                 }
               },
               {
-                "icon": "2️⃣",
+                "icon": "2⃣",
                 "label": {
                   "ar": "الخطوة القياسية 2",
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": "🕒 تدوين اسم المريض الكامل، الرقم الطبي، تاريخ ووقت السحب الدقيق، وموقع/نوع العينة.",
-                  "en": "🕒 Include full patient name, MRN, exact collection date/time, specimen source, and collector ID."
+                  "ar": " تدوين اسم المريض الكامل، الرقم الطبي، تاريخ ووقت السحب الدقيق، وموقع/نوع العينة.",
+                  "en": " Include full patient name, MRN, exact collection date/time, specimen source, and collector ID."
                 }
               },
               {
-                "icon": "3️⃣",
+                "icon": "3⃣",
                 "label": {
                   "ar": "الخطوة القياسية 3",
                   "en": "Standard Step 3"
                 },
                 "detail": {
-                  "ar": "🚫 عدم إحضار ملصقات تخص أكثر من مريض واحد في الجيب أو على العربة.",
-                  "en": "🚫 Never carry labels for more than one patient at a time."
+                  "ar": " عدم إحضار ملصقات تخص أكثر من مريض واحد في الجيب أو على العربة.",
+                  "en": " Never carry labels for more than one patient at a time."
                 }
               }
             ],
@@ -2421,10 +2421,10 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
         "ar": "سيناريو تدريب تمريضي #9",
         "en": "Nursing Safety Scenario #9"
       },
-      "badgeIcon": "🌱",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "🌱 سفير التوعية بالمضادات الحيوية",
-        "en": "🌱 Antibiotic Stewardship Educator"
+        "ar": " سفير التوعية بالمضادات الحيوية",
+        "en": " Antibiotic Stewardship Educator"
       },
       "primaryNpc": "patientSamira",
       "briefing": {
@@ -2451,11 +2451,11 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 366185,
           "accentColor": 3462041,
-          "iconEmoji": "🛡️",
+          "iconEmoji": "",
           "shape": "stewardship_kiosk",
           "rewardItem": {
             "id": "reward-prop-abx-education-kiosk",
-            "icon": "🛡️",
+            "icon": "",
             "label": {
               "ar": "منصة التثقيف بالمضادات الحيوية",
               "en": "Antibiotic Stewardship Education Kiosk"
@@ -2473,36 +2473,36 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
             },
             "checklistItems": [
               {
-                "icon": "1️⃣",
+                "icon": "1⃣",
                 "label": {
                   "ar": "الخطوة القياسية 1",
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": "🦠 المضادات الحيوية لا تعالج الفيروسات (مثل الزكام والإنفلونزا معظم التهابات الحلق البسيطة).",
-                  "en": "🦠 Antibiotics do not treat viruses (such as common colds, flu, or most viral sore throats)."
+                  "ar": " المضادات الحيوية لا تعالج الفيروسات (مثل الزكام والإنفلونزا معظم التهابات الحلق البسيطة).",
+                  "en": " Antibiotics do not treat viruses (such as common colds, flu, or most viral sore throats)."
                 }
               },
               {
-                "icon": "2️⃣",
+                "icon": "2⃣",
                 "label": {
                   "ar": "الخطوة القياسية 2",
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": "🚫 عدم مشاركة المضادات الحيوية مع الآخرين أو الاحتفاظ ببقايا الدواء لاستخدامها لاحقاً بدون تقييم طبي.",
-                  "en": "🚫 Never share antibiotics with family members or save leftover doses for future illnesses."
+                  "ar": " عدم مشاركة المضادات الحيوية مع الآخرين أو الاحتفاظ ببقايا الدواء لاستخدامها لاحقاً بدون تقييم طبي.",
+                  "en": " Never share antibiotics with family members or save leftover doses for future illnesses."
                 }
               },
               {
-                "icon": "3️⃣",
+                "icon": "3⃣",
                 "label": {
                   "ar": "الخطوة القياسية 3",
                   "en": "Standard Step 3"
                 },
                 "detail": {
-                  "ar": "📞 إبلاغ الفريق الطبي فوراً إذا ظهر طفح جلدي، إسهال شديد مستمر، أو ضيق تنفس.",
-                  "en": "📞 Contact a healthcare provider promptly if rash, severe watery diarrhea, or breathing difficulty occurs."
+                  "ar": " إبلاغ الفريق الطبي فوراً إذا ظهر طفح جلدي، إسهال شديد مستمر، أو ضيق تنفس.",
+                  "en": " Contact a healthcare provider promptly if rash, severe watery diarrhea, or breathing difficulty occurs."
                 }
               }
             ],
@@ -2702,10 +2702,10 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
         "ar": "سيناريو تدريب تمريضي #10",
         "en": "Nursing Safety Scenario #10"
       },
-      "badgeIcon": "🏆",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "🏆 خريج أكاديمية التمريض المعتمد (SBAR Master)",
-        "en": "🏆 Certified Nurse Academy Graduate (SBAR Master)"
+        "ar": " خريج أكاديمية التمريض المعتمد (SBAR Master)",
+        "en": " Certified Nurse Academy Graduate (SBAR Master)"
       },
       "primaryNpc": "preceptorKareem",
       "briefing": {
@@ -2732,11 +2732,11 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 165063,
           "accentColor": 3718648,
-          "iconEmoji": "📋",
+          "iconEmoji": "",
           "shape": "sbar_podium",
           "rewardItem": {
             "id": "reward-prop-sbar-podium",
-            "icon": "📋",
+            "icon": "",
             "label": {
               "ar": "منصة التسليم السريري (SBAR)",
               "en": "SBAR Shift Handover Station"
@@ -2754,47 +2754,47 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
             },
             "checklistItems": [
               {
-                "icon": "1️⃣",
+                "icon": "1⃣",
                 "label": {
                   "ar": "الخطوة القياسية 1",
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": "📌 S — Situation: اسم المريض الكامل، الرقم الطبي، الغرفة، وسبب التنويم الحالي.",
-                  "en": "📌 S — Situation: Full patient name, MRN, room, and primary reason for admission."
+                  "ar": " S — Situation: اسم المريض الكامل، الرقم الطبي، الغرفة، وسبب التنويم الحالي.",
+                  "en": " S — Situation: Full patient name, MRN, room, and primary reason for admission."
                 }
               },
               {
-                "icon": "2️⃣",
+                "icon": "2⃣",
                 "label": {
                   "ar": "الخطوة القياسية 2",
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": "📋 B — Background: التاريخ المرضي، الحساسية الدوائية المسجلة (ومدى خطورتها)، وحالة العزل.",
-                  "en": "📋 B — Background: Relevant history, verified allergies/reaction type, and isolation status."
+                  "ar": " B — Background: التاريخ المرضي، الحساسية الدوائية المسجلة (ومدى خطورتها)، وحالة العزل.",
+                  "en": " B — Background: Relevant history, verified allergies/reaction type, and isolation status."
                 }
               },
               {
-                "icon": "3️⃣",
+                "icon": "3⃣",
                 "label": {
                   "ar": "الخطوة القياسية 3",
                   "en": "Standard Step 3"
                 },
                 "detail": {
-                  "ar": "🩺 A — Assessment: أحدث العلامات الحيوية، اتجاه التحسن أو التدهور، وحالة خطر السقوط.",
-                  "en": "🩺 A — Assessment: Latest vital signs trend, line/catheter status, and fall-risk precautions."
+                  "ar": " A — Assessment: أحدث العلامات الحيوية، اتجاه التحسن أو التدهور، وحالة خطر السقوط.",
+                  "en": " A — Assessment: Latest vital signs trend, line/catheter status, and fall-risk precautions."
                 }
               },
               {
-                "icon": "4️⃣",
+                "icon": "4⃣",
                 "label": {
                   "ar": "الخطوة القياسية 4",
                   "en": "Standard Step 4"
                 },
                 "detail": {
-                  "ar": "🎯 R — Recommendation: نتائج المزارع المعلقة التي تحتاج متابعة، وموعد التقييم القادم.",
-                  "en": "🎯 R — Recommendation: Pending culture results to follow up and scheduled reassessments."
+                  "ar": " R — Recommendation: نتائج المزارع المعلقة التي تحتاج متابعة، وموعد التقييم القادم.",
+                  "en": " R — Recommendation: Pending culture results to follow up and scheduled reassessments."
                 }
               }
             ],

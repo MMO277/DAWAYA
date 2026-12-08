@@ -8186,3 +8186,18 @@ input[type='text'], input[type='number'], input[type='tel'], input[type='date'],
   .header-actions a, .header-actions button { font-size: 0.72rem !important; }
   .dawaya-v2-title-text { font-size: 0.86rem !important; }
 }
+
+/* Date fields: no English mm/dd/yyyy inside Arabic cards */
+input[type="date"].dw-date-empty::-webkit-datetime-edit { color: transparent; }
+input[type="date"].dw-date-empty:focus::-webkit-datetime-edit { color: inherit; }
+input[type="date"].dw-date-empty::-webkit-datetime-edit-fields-wrapper { opacity: 0; }
+.dw-date-ph {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7b8794;
+  font-size: 0.9rem;
+  pointer-events: none;
+  z-index: 2;
+}

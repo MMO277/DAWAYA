@@ -454,6 +454,40 @@ function SmartCrossClinicSafetyBanner() {
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
+  // Arabic placeholder for native date inputs (Chrome has no custom date placeholder)
+  useEffect(() => {
+    const PH_TEXT = 'يوم / شهر / سنة';
+    const decorate = (input: HTMLInputElement) => {
+      if (input.dataset.dwDate === '1') return;
+      input.dataset.dwDate = '1';
+      input.style.textAlign = 'right';
+      const parent = input.parentElement;
+      if (!parent) return;
+      if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+      let ph = parent.querySelector<HTMLSpanElement>(':scope > .dw-date-ph');
+      if (!ph) {
+        ph = document.createElement('span');
+        ph.className = 'dw-date-ph';
+        ph.textContent = PH_TEXT;
+        parent.appendChild(ph);
+      }
+      const sync = () => {
+        const empty = !input.value;
+        input.classList.toggle('dw-date-empty', empty);
+        if (ph) ph.style.display = empty ? 'block' : 'none';
+      };
+      input.addEventListener('input', sync);
+      input.addEventListener('change', sync);
+      input.addEventListener('focus', sync);
+      sync();
+    };
+    const run = () => document.querySelectorAll<HTMLInputElement>('input[type="date"]').forEach(decorate);
+    run();
+    const mo = new MutationObserver(() => run());
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, []);
+
   useEffect(() => {
     try {
       document.body.classList.remove('dawaya-senior-mode');

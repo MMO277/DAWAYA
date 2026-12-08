@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { pick } from './types';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
