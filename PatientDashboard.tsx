@@ -48,12 +48,7 @@ import Disclaimer from './Disclaimer';
 import { tr } from './types';
 
 type HubTabKey =
-  | 'upload_rx'
-  | 'upload_leaflet'
-  | 'my_meds'
-  | 'med_schedule'
-  | 'med_history'
-  | 'ai_assistant';
+  | 'upload_rx'| 'upload_leaflet'| 'my_meds'| 'med_schedule'| 'med_history'| 'ai_assistant';
 
 export default function PatientDashboard() {
   const { lang } = useLang();
@@ -217,8 +212,7 @@ export default function PatientDashboard() {
     return out
       .sort((a, b) =>
         `${a.scheduledDate}T${a.scheduledTime}`.localeCompare(
-          `${b.scheduledDate}T${b.scheduledTime}`
-        )
+          `${b.scheduledDate}T${b.scheduledTime}`)
       )
       .slice(0, 8);
   }, [schedules]);
@@ -287,8 +281,7 @@ export default function PatientDashboard() {
         firstJsonMed?.activeIngredient ||
           analysis.leafletDetails?.activeIngredient ||
           firstRx?.antibioticId ||
-          ''
-      );
+          '');
       const smartReg = detectedName ? getSmartClinicalRegimenForMedicine(detectedName) : null;
       const effFreq = firstRx?.frequency || smartReg?.frequencyKey || 'twice_daily';
       const effStart = effFreq === 'thrice_daily' || effFreq === 'four_times_daily' ? '06:00' : smartReg?.firstDoseTime || '08:00';
@@ -316,9 +309,7 @@ export default function PatientDashboard() {
     } catch {
       setUploadErrorMsg(
         isAr
-          ? '⚠️ تعذر قراءة المستند تلقائياً. يمكنك إعادة المحاولة بصورة أوضح أو إدخال البيانات يدوياً.'
-          : '⚠️ Could not automatically analyze the document. Please try a clearer image/PDF or enter details manually.'
-      );
+          ? ' تعذر قراءة المستند تلقائياً. يمكنك إعادة المحاولة بصورة أوضح أو إدخال البيانات يدوياً.': ' Could not automatically analyze the document. Please try a clearer image/PDF or enter details manually.');
     } finally {
       setUploadingDoc(false);
       setUploadProgressPct(null);
@@ -331,9 +322,7 @@ export default function PatientDashboard() {
     if (!reviewConfirmedByPatient) {
       setUploadErrorMsg(
         isAr
-          ? '⚠️ يرجى وضع علامة التأكيد أولاً بأنك راجعت البيانات المستخرجة ومطابقتها للروشتة أو النشرة الأصلية.'
-          : '⚠️ Please check the confirmation box verifying that you reviewed the extracted details.'
-      );
+          ? ' يرجى وضع علامة التأكيد أولاً بأنك راجعت البيانات المستخرجة ومطابقتها للروشتة أو النشرة الأصلية.': ' Please check the confirmation box verifying that you reviewed the extracted details.');
       return;
     }
 
@@ -472,13 +461,8 @@ export default function PatientDashboard() {
 
       setUploadSuccessMsg(
         isAr
-          ? `✅ تم تأكيد وحفظ «${reviewMedName || pendingAnalysis.title}» بنجاح في حسابك${
-              createScheduleOnConfirm && pendingAnalysis.category === 'prescription'
-                ? ' وتفعيل جدول الجرعات والمنبهات!'
-                : '!'
-            }`
-          : `✅ Confirmed and saved "${reviewMedName || pendingAnalysis.title}" to your account!`
-      );
+          ? ` تم تأكيد وحفظ «${reviewMedName || pendingAnalysis.title}» بنجاح في حسابك${
+              createScheduleOnConfirm && pendingAnalysis.category === 'prescription'? ' وتفعيل جدول الجرعات والمنبهات!': '!'}`: ` Confirmed and saved "${reviewMedName || pendingAnalysis.title}" to your account!`);
       setPendingAnalysis(null);
       setPendingRawFile(undefined);
     } finally {
@@ -488,8 +472,7 @@ export default function PatientDashboard() {
 
   const updateProfileMedicationStatus = (
     medId: string,
-    newStatus: 'active' | 'completed' | 'discontinued'
-  ) => {
+    newStatus: 'active' | 'completed' | 'discontinued') => {
     setProfile((prev) => ({
       ...prev,
       medications: (prev.medications || []).map((m) =>
@@ -506,40 +489,35 @@ export default function PatientDashboard() {
   const activeProfileMeds = (profile.medications || []).filter((m) => m.status === 'active');
   const previousProfileMeds = (profile.medications || []).filter((m) => m.status !== 'active');
   const uploadedLeaflets = (profile.medicalDocuments || []).filter(
-    (d) => d.category === 'leaflet'
-  );
+    (d) => d.category === 'leaflet');
 
   return (
     <main className="wrap stack" dir={isAr ? 'rtl' : 'ltr'}>
       {/* 1. Luxury Welcome Section */}
       <section className="dawaya-luxury-hero">
         <div
-          className="row wrapRow"
-          style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '18px' }}
+          className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '18px' }}
         >
           <div style={{ maxWidth: '680px' }}>
             <div style={{ marginBottom: '12px' }}>
               <DawayaLogo variant="horizontal" size={38} />
             </div>
             <span className="dawaya-pill-badge" style={{ marginBottom: '10px' }}>
-              <span>✨</span>
+              <span></span>
               <span>
                 {tr(
                   lang,
                   'لوحة التحكم الصحية الموحدة للمريض | Unified Patient Dashboard',
-                  'Unified Patient Health & Medication Dashboard'
-                )}
+                  'Unified Patient Health & Medication Dashboard')}
               </span>
             </span>
             <h1 style={{ color: '#FFFFFF', margin: '6px 0 8px', fontSize: 'clamp(1.5rem, 3.5vw, 2.1rem)' }}>
               {isAr
-                ? `أهلاً بك، ${patientDisplayName} 👋`
-                : `Welcome back, ${patientDisplayName} 👋`}
+                ? `أهلاً بك، ${patientDisplayName} `: `Welcome back, ${patientDisplayName} `}
             </h1>
-            <p style={{ color: '#9AE8E8', margin: 0, fontSize: '0.98rem', lineHeight: 1.7 }}>
+            <p style={{ color: 'rgba(255,255,255,0.85)', margin: 0, fontSize: '0.98rem', lineHeight: 1.7 }}>
               {isAr
-                ? 'تابع ملفك الصحي، ارفع الروشتات والنشرات الدوائية (صور أو PDF)، راجع أدويتك الحالية والسابقة، وتحكم في منبهات وسجل الجرعات في مكان واحد آمن ومتزامن.'
-                : 'Monitor your health profile, upload prescriptions & medication leaflets (images or PDF), review current & past medications, and track dose adherence in one secure hub.'}
+                ? 'تابع ملفك الصحي، ارفع الروشتات والنشرات الدوائية (صور أو PDF)، راجع أدويتك الحالية والسابقة، وتحكم في منبهات وسجل الجرعات في مكان واحد آمن ومتزامن.': 'Monitor your health profile, upload prescriptions & medication leaflets (images or PDF), review current & past medications, and track dose adherence in one secure hub.'}
             </p>
           </div>
 
@@ -552,21 +530,16 @@ export default function PatientDashboard() {
               minWidth: '240px',
             }}
           >
-            <div style={{ fontSize: '0.82rem', color: '#9AE8E8', fontWeight: 700 }}>
+            <div style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.85)', fontWeight: 700 }}>
               {isAr ? 'حالة المزامنة السحابية والأمان' : 'Cloud Sync & Security Status'}
             </div>
             <div style={{ fontWeight: 800, fontSize: '1rem', color: '#FFFFFF', marginTop: '4px' }}>
               {user
                 ? syncStatus === 'synced' || !syncing
                   ? isAr
-                    ? '🟢 متصل ومتزامن عبر Firebase'
-                    : '🟢 Connected & Cloud Synced'
-                  : isAr
-                  ? '⏳ جارٍ المزامنة السحابية...'
-                  : '⏳ Syncing with cloud...'
-                : isAr
-                ? '🔒 محفوظ محلياً (سجل دخولك للمزامنة)'
-                : '🔒 Saved Locally (Sign in to sync)'}
+                    ? ' متصل ومتزامن عبر Firebase': ' Connected & Cloud Synced': isAr
+                  ? '⏳ جارٍ المزامنة السحابية...': '⏳ Syncing with cloud...': isAr
+                ? ' محفوظ محلياً (سجل دخولك للمزامنة)': ' Saved Locally (Sign in to sync)'}
             </div>
             {lastSyncedAt && (
               <div style={{ fontSize: '0.76rem', color: '#cbd5e1', marginTop: '4px' }}>
@@ -576,23 +549,19 @@ export default function PatientDashboard() {
             )}
             <div className="row wrapRow" style={{ gap: '8px', marginTop: '12px' }}>
               <Link
-                to="/passport"
-                className="btn small"
-                style={{ background: '#138866', borderColor: '#138866', color: '#101E36', fontWeight: 800 }}
+                to="/passport"className="btn small"style={{ background: '#138866', borderColor: '#138866', color: '#101E36', fontWeight: 800 }}
               >
-                🪪 {isAr ? 'الكارت الطبي الذكي و QR' : 'Smart Medical ID & QR'}
+                 {isAr ? 'الكارت الطبي الذكي و QR' : 'Smart Medical ID & QR'}
               </Link>
               {!user && (
                 <button
-                  type="button"
-                  className="btn small light"
-                  onClick={() => openAuthModal('login')}
+                  type="button"className="btn small light"onClick={() => openAuthModal('login')}
                 >
-                  👤 {isAr ? 'تسجيل الدخول للمزامنة' : 'Sign In to Sync'}
+                   {isAr ? 'تسجيل الدخول للمزامنة' : 'Sign In to Sync'}
                 </button>
               )}
               <Link to="/assistant" className="btn small light">
-                🤖 {isAr ? 'مساعد دوايا الذكي' : 'DAWAYA AI'}
+                 {isAr ? 'مساعد دوايا الذكي' : 'DAWAYA AI'}
               </Link>
             </div>
           </div>
@@ -610,14 +579,11 @@ export default function PatientDashboard() {
         >
           <form onSubmit={handleSearchSubmit} className="row wrapRow" style={{ gap: '10px' }}>
             <input
-              type="search"
-              value={quickSearch}
+              type="search"value={quickSearch}
               onChange={(e) => setQuickSearch(e.target.value)}
               placeholder={
                 isAr
-                  ? `ابحث فوراً في ${totalCount.toLocaleString()} دواء مصري بالاسم التجاري، المادة الفعالة، أو الباركود...`
-                  : `Instant search across ${totalCount.toLocaleString()} Egyptian medicines by brand, active ingredient, or barcode...`
-              }
+                  ? `ابحث فوراً في ${totalCount.toLocaleString()} دواء مصري بالاسم التجاري، المادة الفعالة، أو الباركود...`: `Instant search across ${totalCount.toLocaleString()} Egyptian medicines by brand, active ingredient, or barcode...`}
               style={{
                 flex: 1,
                 minWidth: '240px',
@@ -630,20 +596,18 @@ export default function PatientDashboard() {
               }}
             />
             <button
-              type="submit"
-              className="btn"
-              style={{
-                background: 'linear-gradient(135deg, #138866 0%, #24C8B8 100%)',
+              type="submit"className="btn"style={{
+                background: '#0a6b4e',
                 borderColor: '#138866',
                 color: '#101E36',
                 fontWeight: 800,
                 padding: '12px 22px',
               }}
             >
-              🔍 {isAr ? 'بحث في الموسوعة' : 'Search Medicines'}
+               {isAr ? 'بحث في الموسوعة' : 'Search Medicines'}
             </button>
             <Link to="/scan" className="btn light">
-              📷 {isAr ? 'مسح باركود الدواء' : 'Scan Barcode'}
+               {isAr ? 'مسح باركود الدواء' : 'Scan Barcode'}
             </Link>
           </form>
 
@@ -682,8 +646,7 @@ export default function PatientDashboard() {
                     </div>
                   </div>
                   <span
-                    className="badge"
-                    style={{ background: '#E0F7FA', color: '#008B99', fontWeight: 800 }}
+                    className="badge"style={{ background: '#E0F7FA', color: '#008B99', fontWeight: 800 }}
                   >
                     {item.p ? `${item.p} EGP` : isAr ? 'تفاصيل' : 'View'}
                   </span>
@@ -696,8 +659,7 @@ export default function PatientDashboard() {
 
       {/* ══════════════ NEW: 6-Tab Personal Medication & Prescription Hub (Sections 2, 3, 4, 5, 6, 8, 9) ══════════════ */}
       <section
-        className="card stack"
-        style={{
+        className="card stack"style={{
           borderRadius: '20px',
           border: '2px solid #138866',
           padding: '20px',
@@ -705,27 +667,23 @@ export default function PatientDashboard() {
         }}
       >
         <div
-          className="row wrapRow"
-          style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
+          className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
         >
           <div>
             <h2 style={{ margin: 0, color: '#0D1F38', fontSize: '1.3rem' }}>
-              💊{' '}
+              {' '}
               {isAr
-                ? 'مركز إدارة الأدوية وقارئ الروشتات والنشرات الذكي'
-                : 'Personal Medication Management & Smart Prescription/Leaflet Hub'}
+                ? 'مركز إدارة الأدوية وقارئ الروشتات والنشرات الذكي': 'Personal Medication Management & Smart Prescription/Leaflet Hub'}
             </h2>
             <p className="small muted" style={{ margin: '4px 0 0' }}>
               {isAr
-                ? 'ارفع صور أو ملفات PDF للروشتات والنشرات الدوائية، راجع البيانات المستخرجة وأكدها قبل الحفظ، وتابع جدول والتزام جرعاتك.'
-                : 'Upload JPG, PNG, or multi-page PDF prescriptions & leaflets, review and confirm extracted data before saving, and manage your treatment schedule.'}
+                ? 'ارفع صور أو ملفات PDF للروشتات والنشرات الدوائية، راجع البيانات المستخرجة وأكدها قبل الحفظ، وتابع جدول والتزام جرعاتك.': 'Upload JPG, PNG, or multi-page PDF prescriptions & leaflets, review and confirm extracted data before saving, and manage your treatment schedule.'}
             </p>
           </div>
           <span
-            className="badge"
-            style={{ background: '#dcfce7', color: '#166534', fontWeight: 800 }}
+            className="badge"style={{ background: '#dcfce7', color: '#166534', fontWeight: 800 }}
           >
-            🛡️ {isAr ? 'لا يتم حفظ أو تعديل أي جرعة إلا بتأكيدك' : 'Patient Confirmation Required'}
+             {isAr ? 'لا يتم حفظ أو تعديل أي جرعة إلا بتأكيدك' : 'Patient Confirmation Required'}
           </span>
         </div>
 
@@ -741,19 +699,19 @@ export default function PatientDashboard() {
           {[
             {
               key: 'upload_rx' as HubTabKey,
-              icon: '📋',
+              icon: '',
               labelAr: 'رفع روشتة طبية',
               labelEn: 'Upload Prescription',
             },
             {
               key: 'upload_leaflet' as HubTabKey,
-              icon: '📖',
+              icon: '',
               labelAr: 'رفع نشرة دواء',
               labelEn: 'Upload Medication Leaflet',
             },
             {
               key: 'my_meds' as HubTabKey,
-              icon: '💊',
+              icon: '',
               labelAr: `أدويتي (${activeProfileMeds.length + schedules.length})`,
               labelEn: `My Medications (${activeProfileMeds.length + schedules.length})`,
             },
@@ -765,13 +723,13 @@ export default function PatientDashboard() {
             },
             {
               key: 'med_history' as HubTabKey,
-              icon: '📜',
+              icon: '',
               labelAr: `سجل الالتزام (${treatmentEvents.length})`,
               labelEn: `Medication History (${treatmentEvents.length})`,
             },
             {
               key: 'ai_assistant' as HubTabKey,
-              icon: '🤖',
+              icon: '',
               labelAr: 'المساعد الدوائي الذكي',
               labelEn: 'AI Medication Assistant',
             },
@@ -780,8 +738,7 @@ export default function PatientDashboard() {
             return (
               <button
                 key={tab.key}
-                type="button"
-                onClick={() => {
+                type="button"onClick={() => {
                   setActiveHubTab(tab.key);
                   setUploadErrorMsg(null);
                   setUploadSuccessMsg(null);
@@ -791,8 +748,7 @@ export default function PatientDashboard() {
                   borderRadius: '12px',
                   border: active ? '2px solid #0D1F38' : '1px solid #cbd5e1',
                   background: active
-                    ? 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)'
-                    : '#ffffff',
+                    ? '#0d1f38': '#ffffff',
                   color: active ? '#ffffff' : '#0D1F38',
                   fontWeight: 800,
                   fontSize: '0.86rem',
@@ -814,18 +770,14 @@ export default function PatientDashboard() {
         {/* Hidden Multi-File Inputs for Prescription & Leaflet */}
         <input
           ref={rxFileInputRef}
-          type="file"
-          multiple
-          accept="image/jpeg,image/png,image/webp,application/pdf"
-          style={{ display: 'none' }}
+          type="file"multiple
+          accept="image/jpeg,image/png,image/webp,application/pdf"style={{ display: 'none' }}
           onChange={(e) => handleDocumentUpload(e, 'prescription')}
         />
         <input
           ref={leafletFileInputRef}
-          type="file"
-          multiple
-          accept="image/jpeg,image/png,image/webp,application/pdf"
-          style={{ display: 'none' }}
+          type="file"multiple
+          accept="image/jpeg,image/png,image/webp,application/pdf"style={{ display: 'none' }}
           onChange={(e) => handleDocumentUpload(e, 'leaflet')}
         />
 
@@ -842,8 +794,7 @@ export default function PatientDashboard() {
             <div style={{ fontWeight: 800, color: '#1e40af', marginBottom: '6px' }}>
               ⏳{' '}
               {isAr
-                ? `جارٍ قراءة وتحليل المستند (PDF.js / Gemini Vision / Tesseract OCR) — ${uploadProgressPct}%...`
-                : `Processing document (PDF.js / Gemini Vision / Tesseract OCR) — ${uploadProgressPct}%...`}
+                ? `جارٍ قراءة وتحليل المستند (PDF.js / Gemini Vision / Tesseract OCR) — ${uploadProgressPct}%...`: `Processing document (PDF.js / Gemini Vision / Tesseract OCR) — ${uploadProgressPct}%...`}
             </div>
             <div style={{ height: '8px', background: '#dbeafe', borderRadius: '999px', overflow: 'hidden' }}>
               <div
@@ -901,54 +852,39 @@ export default function PatientDashboard() {
               }}
             >
               <div style={{ fontSize: '2.4rem', marginBottom: '6px' }}>
-                {activeHubTab === 'upload_rx' ? '📋📷' : '📖💊'}
+                {activeHubTab === 'upload_rx' ? '' : ''}
               </div>
               <h3 style={{ margin: '0 0 6px', color: '#0D1F38' }}>
-                {activeHubTab === 'upload_rx'
-                  ? isAr
-                    ? 'ارفع صورة الروشتة أو ملف PDF (يدعم الروشتات متعددة الصفحات بالعربي والإنجليزي)'
-                    : 'Upload Prescription Photo or Multi-Page PDF (Arabic & English)'
-                  : isAr
-                  ? 'ارفع النشرة الدوائية (PDF أو صورة) لاستخراج وشرح الـ 12 قسماً رسمياً'
-                  : 'Upload Medication Package Leaflet (PDF or Image) for 12-Section Analysis'}
+                {activeHubTab === 'upload_rx'? isAr
+                    ? 'ارفع صورة الروشتة أو ملف PDF (يدعم الروشتات متعددة الصفحات بالعربي والإنجليزي)': 'Upload Prescription Photo or Multi-Page PDF (Arabic & English)': isAr
+                  ? 'ارفع النشرة الدوائية (PDF أو صورة) لاستخراج وشرح الـ 12 قسماً رسمياً': 'Upload Medication Package Leaflet (PDF or Image) for 12-Section Analysis'}
               </h3>
               <p className="small muted" style={{ maxWidth: '680px', margin: '0 auto 14px' }}>
-                {activeHubTab === 'upload_rx'
-                  ? isAr
-                    ? 'يقوم النظام باستخراج أسماء الأدوية، التركيز، الجرعة، التكرار، طريقة الاستخدام، والمدة مع مطابقتها بقاعدة أدوية دوايا (26,572+ دواء) دون تخمين أي حقل غير واضح.'
-                    : 'Extracts medication names, strengths, dosage instructions, frequency, route, and duration, matching against the 26,572+ DAWAYA database without ever guessing unclear fields.'
-                  : isAr
-                  ? 'يستخرج دواعي الاستعمال، الجرعة الرسمية، موانع الاستعمال، التحذيرات، الآثار الجانبية، التداخلات، طريقة الحفظ، وتعليمات نسيان الجرعة مع التفرقة الواضحة بين نص النشرة والشرح التثقيفي العام.'
-                  : 'Extracts indications, dosage, contraindications, warnings, side effects, interactions, storage, and missed-dose rules while distinguishing official leaflet text from general educational notes.'}
+                {activeHubTab === 'upload_rx'? isAr
+                    ? 'يقوم النظام باستخراج أسماء الأدوية، التركيز، الجرعة، التكرار، طريقة الاستخدام، والمدة مع مطابقتها بقاعدة أدوية دوايا (26,572+ دواء) دون تخمين أي حقل غير واضح.': 'Extracts medication names, strengths, dosage instructions, frequency, route, and duration, matching against the 26,572+ DAWAYA database without ever guessing unclear fields.': isAr
+                  ? 'يستخرج دواعي الاستعمال، الجرعة الرسمية، موانع الاستعمال، التحذيرات، الآثار الجانبية، التداخلات، طريقة الحفظ، وتعليمات نسيان الجرعة مع التفرقة الواضحة بين نص النشرة والشرح التثقيفي العام.': 'Extracts indications, dosage, contraindications, warnings, side effects, interactions, storage, and missed-dose rules while distinguishing official leaflet text from general educational notes.'}
               </p>
               <div className="row wrapRow" style={{ justifyContent: 'center', gap: '10px' }}>
                 <button
-                  type="button"
-                  className="btn"
-                  disabled={uploadingDoc}
+                  type="button"className="btn"disabled={uploadingDoc}
                   onClick={() =>
-                    activeHubTab === 'upload_rx'
-                      ? rxFileInputRef.current?.click()
+                    activeHubTab === 'upload_rx'? rxFileInputRef.current?.click()
                       : leafletFileInputRef.current?.click()
                   }
                   style={{
-                    background: 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)',
+                    background: '#0d1f38',
                     color: '#ffffff',
                     fontWeight: 900,
                     padding: '12px 24px',
                     borderRadius: '12px',
                   }}
                 >
-                  {activeHubTab === 'upload_rx'
-                    ? isAr
-                      ? '📎 اختر صورة روشتة (JPG/PNG) أو ملف PDF'
-                      : '📎 Select Prescription (JPG, PNG, or PDF)'
-                    : isAr
-                    ? '📖 اختر ملف النشرة الدوائية (PDF أو صورة)'
-                    : '📖 Select Medication Leaflet (PDF or Image)'}
+                  {activeHubTab === 'upload_rx'? isAr
+                      ? ' اختر صورة روشتة (JPG/PNG) أو ملف PDF': ' Select Prescription (JPG, PNG, or PDF)': isAr
+                    ? ' اختر ملف النشرة الدوائية (PDF أو صورة)': ' Select Medication Leaflet (PDF or Image)'}
                 </button>
                 <Link to="/assistant" className="btn ghost">
-                  💬 {isAr ? 'أو افتح المحادثة الذكية الكاملة' : 'Or Open Full AI Chat'}
+                   {isAr ? 'أو افتح المحادثة الذكية الكاملة' : 'Or Open Full AI Chat'}
                 </Link>
               </div>
             </div>
@@ -957,8 +893,7 @@ export default function PatientDashboard() {
             {pendingAnalysis && (
               <form
                 onSubmit={handleConfirmAndSaveExtractedData}
-                className="card stack"
-                style={{
+                className="card stack"style={{
                   border: '2px solid #0284c7',
                   borderRadius: '16px',
                   padding: '18px',
@@ -966,27 +901,20 @@ export default function PatientDashboard() {
                 }}
               >
                 <div
-                  className="row wrapRow"
-                  style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
+                  className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
                 >
                   <h3 style={{ margin: 0, color: '#0369a1' }}>
-                    🔍{' '}
+                    {' '}
                     {isAr
-                      ? `مراجعة وتأكيد البيانات المستخرجة (${pendingAnalysis.fileName})`
-                      : `Review & Confirm Extracted Information (${pendingAnalysis.fileName})`}
+                      ? `مراجعة وتأكيد البيانات المستخرجة (${pendingAnalysis.fileName})`: `Review & Confirm Extracted Information (${pendingAnalysis.fileName})`}
                   </h3>
                   <button
-                    type="button"
-                    className="btn small ghost"
-                    onClick={() => setShowRawJsonPreview((v) => !v)}
+                    type="button"className="btn small ghost"onClick={() => setShowRawJsonPreview((v) => !v)}
                   >
                     {showRawJsonPreview
                       ? isAr
-                        ? 'إخفاء JSON المهيكل'
-                        : 'Hide Structured JSON'
-                      : isAr
-                      ? 'عرض JSON المهيكل (Section 8)'
-                      : 'View Structured JSON'}
+                        ? 'إخفاء JSON المهيكل': 'Hide Structured JSON': isAr
+                      ? 'عرض JSON المهيكل (Section 8)': 'View Structured JSON'}
                   </button>
                 </div>
 
@@ -994,8 +922,7 @@ export default function PatientDashboard() {
                   <div style={{ display: 'flex', gap: '14px', alignItems: 'center', flexWrap: 'wrap' }}>
                     <img
                       src={pendingAnalysis.previewDataUrl}
-                      alt="Document preview"
-                      style={{
+                      alt="Document preview"style={{
                         width: '96px',
                         height: '96px',
                         objectFit: 'cover',
@@ -1013,8 +940,7 @@ export default function PatientDashboard() {
 
                 {showRawJsonPreview && pendingAnalysis.structuredJson && (
                   <pre
-                    dir="ltr"
-                    style={{
+                    dir="ltr"style={{
                       background: '#0f172a',
                       color: '#e2e8f0',
                       padding: '12px',
@@ -1041,10 +967,9 @@ export default function PatientDashboard() {
                     }}
                   >
                     <strong style={{ color: '#0D1F38' }}>
-                      📖{' '}
+                      {' '}
                       {isAr
-                        ? 'تفاصيل النشرة الدوائية المستخرجة (مع الفصل بين نص النشرة والشرح العام):'
-                        : 'Extracted Leaflet Details (Official Leaflet vs. General Education):'}
+                        ? 'تفاصيل النشرة الدوائية المستخرجة (مع الفصل بين نص النشرة والشرح العام):': 'Extracted Leaflet Details (Official Leaflet vs. General Education):'}
                     </strong>
                     <div className="small">
                       <b>{isAr ? '• الاسم والمادة الفعالة:' : '• Name & Active Ingredient:'}</b>{' '}
@@ -1094,23 +1019,18 @@ export default function PatientDashboard() {
                     }}
                   >
                     <strong style={{ color: '#92400e', display: 'block', marginBottom: '6px' }}>
-                      🔎{' '}
+                      {' '}
                       {isAr
-                        ? 'وُجد أكثر من تركيز/شكل محتمل في قاعدة بيانات دوايا — اختر الصنف المطابق لروشتتك (لا يتم الاختيار تلقائياً):'
-                        : 'Multiple possible products found in DAWAYA database — click to select the exact match on your prescription:'}
+                        ? 'وُجد أكثر من تركيز/شكل محتمل في قاعدة بيانات دوايا — اختر الصنف المطابق لروشتتك (لا يتم الاختيار تلقائياً):': 'Multiple possible products found in DAWAYA database — click to select the exact match on your prescription:'}
                     </strong>
                     <div className="row wrapRow" style={{ gap: '8px' }}>
                       {dbCandidates.map((cand) => (
                         <button
                           key={cand.id}
-                          type="button"
-                          className="chip"
-                          onClick={() => {
+                          type="button"className="chip"onClick={() => {
                             setReviewMedName(
                               isAr
-                                ? `${cand.brandNameAr} (${cand.brandNameEn})`
-                                : `${cand.brandNameEn} (${cand.brandNameAr})`
-                            );
+                                ? `${cand.brandNameAr} (${cand.brandNameEn})`: `${cand.brandNameEn} (${cand.brandNameAr})`);
                             setReviewActiveIng(cand.activeIngredient);
                             if (cand.strength) setReviewStrength(cand.strength);
                             if (cand.route) setReviewRoute(cand.route);
@@ -1122,7 +1042,7 @@ export default function PatientDashboard() {
                             fontWeight: 800,
                           }}
                         >
-                          💊 {isAr ? cand.brandNameAr : cand.brandNameEn} ({cand.strength}) —{' '}
+                           {isAr ? cand.brandNameAr : cand.brandNameEn} ({cand.strength}) —{' '}
                           {cand.dosageForm}
                         </button>
                       ))}
@@ -1143,8 +1063,7 @@ export default function PatientDashboard() {
                       <b>{isAr ? 'اسم الدواء:' : 'Medication Name:'}</b>
                     </label>
                     <input
-                      className="input"
-                      value={reviewMedName}
+                      className="input"value={reviewMedName}
                       onChange={(e) => setReviewMedName(e.target.value)}
                       placeholder={isAr ? 'اكتب أو عدل اسم الدواء...' : 'Enter medication name...'}
                     />
@@ -1154,8 +1073,7 @@ export default function PatientDashboard() {
                       <b>{isAr ? 'المادة الفعالة:' : 'Active Ingredient:'}</b>
                     </label>
                     <input
-                      className="input"
-                      value={reviewActiveIng}
+                      className="input"value={reviewActiveIng}
                       onChange={(e) => setReviewActiveIng(e.target.value)}
                       placeholder={isAr ? 'المادة الفعالة...' : 'Active ingredient...'}
                     />
@@ -1165,8 +1083,7 @@ export default function PatientDashboard() {
                       <b>{isAr ? 'الجرعة والتركيز:' : 'Dose & Strength:'}</b>
                     </label>
                     <input
-                      className="input"
-                      value={reviewDose}
+                      className="input"value={reviewDose}
                       onChange={(e) => setReviewDose(e.target.value)}
                       placeholder={isAr ? 'مثال: 500 مجم / قرص واحد' : 'e.g., 500 mg / 1 tablet'}
                     />
@@ -1176,8 +1093,7 @@ export default function PatientDashboard() {
                       <b>{isAr ? 'التكرار اليومي:' : 'Frequency:'}</b>
                     </label>
                     <SmartNativeSelect
-                      className="input"
-                      value={reviewFreq}
+                      className="input"value={reviewFreq}
                       onChange={(e) => setReviewFreq(e.target.value)}
                     >
                       <option value="once_daily">{formatFrequencyLabel('once_daily', isAr)}</option>
@@ -1193,9 +1109,7 @@ export default function PatientDashboard() {
                       <b>{isAr ? 'تاريخ البداية:' : 'Start Date:'}</b>
                     </label>
                     <input
-                      type="date"
-                      className="input"
-                      value={reviewStartDate}
+                      type="date"className="input"value={reviewStartDate}
                       onChange={(e) => setReviewStartDate(e.target.value)}
                     />
                   </div>
@@ -1204,11 +1118,9 @@ export default function PatientDashboard() {
                       <b>{isAr ? 'مدة العلاج (بالأيام):' : 'Duration (Days):'}</b>
                     </label>
                     <input
-                      type="number"
-                      min={1}
+                      type="number"min={1}
                       max={60}
-                      className="input"
-                      value={reviewDurationDays}
+                      className="input"value={reviewDurationDays}
                       onChange={(e) => setReviewDurationDays(Number(e.target.value) || 7)}
                     />
                   </div>
@@ -1217,9 +1129,7 @@ export default function PatientDashboard() {
                       <b>{isAr ? 'موعد أول جرعة:' : 'First Dose Time:'}</b>
                     </label>
                     <input
-                      type="time"
-                      className="input"
-                      value={reviewFirstDoseTime}
+                      type="time"className="input"value={reviewFirstDoseTime}
                       onChange={(e) => setReviewFirstDoseTime(e.target.value)}
                     />
                   </div>
@@ -1228,8 +1138,7 @@ export default function PatientDashboard() {
                       <b>{isAr ? 'تعليمات الطبيب:' : 'Doctor Instructions:'}</b>
                     </label>
                     <input
-                      className="input"
-                      value={reviewNotes}
+                      className="input"value={reviewNotes}
                       onChange={(e) => setReviewNotes(e.target.value)}
                       placeholder={isAr ? 'مثال: بعد الأكل بساعة...' : 'e.g., After meals...'}
                     />
@@ -1254,14 +1163,12 @@ export default function PatientDashboard() {
                   {pendingAnalysis.category === 'prescription' && (
                     <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
                       <input
-                        type="checkbox"
-                        checked={createScheduleOnConfirm}
+                        type="checkbox"checked={createScheduleOnConfirm}
                         onChange={(e) => setCreateScheduleOnConfirm(e.target.checked)}
                       />
                       <span className="small" style={{ fontWeight: 700 }}>
                         {isAr
-                          ? 'تفعيل جدول مواعيد الجرعات والمنبهات تلقائياً لهذا الدواء بعد التأكيد'
-                          : 'Also create an active medication reminder schedule upon confirmation'}
+                          ? 'تفعيل جدول مواعيد الجرعات والمنبهات تلقائياً لهذا الدواء بعد التأكيد': 'Also create an active medication reminder schedule upon confirmation'}
                       </span>
                     </label>
                   )}
@@ -1279,31 +1186,25 @@ export default function PatientDashboard() {
                     }}
                   >
                     <input
-                      type="checkbox"
-                      checked={reviewConfirmedByPatient}
+                      type="checkbox"checked={reviewConfirmedByPatient}
                       onChange={(e) => setReviewConfirmedByPatient(e.target.checked)}
                     />
                     <span className="small" style={{ fontWeight: 800, color: '#1e3a8a' }}>
                       {isAr
-                        ? 'أؤكد أنني راجعت اسم الدواء والتركيز والجرعة المذكورة أعلاه ومطابقتها للروشتة الورقية / النشرة الأصلية.'
-                        : 'I confirm that I have reviewed the extracted medication name, strength, and dosage instructions against my original document.'}
+                        ? 'أؤكد أنني راجعت اسم الدواء والتركيز والجرعة المذكورة أعلاه ومطابقتها للروشتة الورقية / النشرة الأصلية.': 'I confirm that I have reviewed the extracted medication name, strength, and dosage instructions against my original document.'}
                     </span>
                   </label>
                 </div>
 
                 <div className="row wrapRow" style={{ gap: '10px' }}>
                   <button
-                    type="submit"
-                    className="btn"
-                    disabled={uploadingDoc}
+                    type="submit"className="btn"disabled={uploadingDoc}
                     style={{ background: '#138866', borderColor: '#138866', color: '#101E36', fontWeight: 900 }}
                   >
-                    ✅ {isAr ? 'تأكيد وحفظ في حسابي' : 'Confirm & Save to My Account'}
+                     {isAr ? 'تأكيد وحفظ في حسابي' : 'Confirm & Save to My Account'}
                   </button>
                   <button
-                    type="button"
-                    className="btn ghost"
-                    onClick={() => {
+                    type="button"className="btn ghost"onClick={() => {
                       setPendingAnalysis(null);
                       setPendingRawFile(undefined);
                     }}
@@ -1318,11 +1219,11 @@ export default function PatientDashboard() {
             {activeHubTab === 'upload_leaflet' && uploadedLeaflets.length > 0 && (
               <div className="stack" style={{ gap: '8px' }}>
                 <h4 style={{ margin: 0 }}>
-                  📚 {isAr ? 'النشرات الدوائية المحفوظة في حسابك:' : 'Saved Medication Leaflets:'}
+                   {isAr ? 'النشرات الدوائية المحفوظة في حسابك:' : 'Saved Medication Leaflets:'}
                 </h4>
                 {uploadedLeaflets.map((lf) => (
                   <div key={lf.id} className="subcard">
-                    <b>📖 {lf.title}</b>
+                    <b> {lf.title}</b>
                     <p className="small" style={{ whiteSpace: 'pre-line', margin: '6px 0 0' }}>
                       {lf.extractedSummary}
                     </p>
@@ -1338,18 +1239,16 @@ export default function PatientDashboard() {
           <div className="stack" style={{ gap: '14px' }}>
             <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ margin: 0 }}>
-                💊 {isAr ? 'أدويتي الحالية والسابقة' : 'My Current & Previous Medications'}
+                 {isAr ? 'أدويتي الحالية والسابقة' : 'My Current & Previous Medications'}
               </h3>
               <div className="row wrapRow" style={{ gap: '8px' }}>
                 <button
-                  type="button"
-                  className="btn small"
-                  onClick={() => setActiveHubTab('upload_rx')}
+                  type="button"className="btn small"onClick={() => setActiveHubTab('upload_rx')}
                 >
-                  ➕ {isAr ? 'إضافة من روشتة جديدة' : 'Add from Prescription'}
+                   {isAr ? 'إضافة من روشتة جديدة' : 'Add from Prescription'}
                 </button>
                 <Link to="/health-profile" className="btn small ghost">
-                  ✏️ {isAr ? 'إدارة الملف الصحي الكامل' : 'Full Health Profile'}
+                   {isAr ? 'إدارة الملف الصحي الكامل' : 'Full Health Profile'}
                 </Link>
               </div>
             </div>
@@ -1358,8 +1257,7 @@ export default function PatientDashboard() {
               <div className="subcard">
                 <p className="small muted" style={{ margin: 0 }}>
                   {isAr
-                    ? 'لا توجد أدوية حالية مسجلة. ارفع روشتة من تبويب «رفع روشتة طبية» أو أضف دواءً من ملفك الصحي.'
-                    : 'No current medications recorded. Upload a prescription or add a medication in your Health Profile.'}
+                    ? 'لا توجد أدوية حالية مسجلة. ارفع روشتة من تبويب «رفع روشتة طبية» أو أضف دواءً من ملفك الصحي.': 'No current medications recorded. Upload a prescription or add a medication in your Health Profile.'}
                 </p>
               </div>
             ) : (
@@ -1367,11 +1265,10 @@ export default function PatientDashboard() {
                 {activeProfileMeds.map((med) => (
                   <div
                     key={med.id}
-                    className="subcard row wrapRow"
-                    style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
+                    className="subcard row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
                   >
                     <div>
-                      <b>💊 {med.drugName}</b>{' '}
+                      <b> {med.drugName}</b>{' '}
                       <span className="badge" style={{ background: '#dcfce7', color: '#166534' }}>
                         {isAr ? 'نشط حالياً' : 'Active'}
                       </span>
@@ -1383,18 +1280,14 @@ export default function PatientDashboard() {
                     </div>
                     <div className="row wrapRow" style={{ gap: '6px' }}>
                       <button
-                        type="button"
-                        className="btn small ghost"
-                        onClick={() => updateProfileMedicationStatus(med.id, 'completed')}
+                        type="button"className="btn small ghost"onClick={() => updateProfileMedicationStatus(med.id, 'completed')}
                       >
-                        ✅ {isAr ? 'مكتمل' : 'Mark Completed'}
+                         {isAr ? 'مكتمل' : 'Mark Completed'}
                       </button>
                       <button
-                        type="button"
-                        className="btn small ghost"
-                        onClick={() => updateProfileMedicationStatus(med.id, 'discontinued')}
+                        type="button"className="btn small ghost"onClick={() => updateProfileMedicationStatus(med.id, 'discontinued')}
                       >
-                        ⏹️ {isAr ? 'إيقاف' : 'Discontinue'}
+                        ⏹ {isAr ? 'إيقاف' : 'Discontinue'}
                       </button>
                     </div>
                   </div>
@@ -1405,35 +1298,28 @@ export default function PatientDashboard() {
             {previousProfileMeds.length > 0 && (
               <div className="stack" style={{ gap: '8px', marginTop: '8px' }}>
                 <h4 style={{ margin: 0, color: '#475569' }}>
-                  🕓 {isAr ? 'الأدوية السابقة (مكتملة أو متوقفة):' : 'Previous Medications (Completed / Discontinued):'}
+                   {isAr ? 'الأدوية السابقة (مكتملة أو متوقفة):' : 'Previous Medications (Completed / Discontinued):'}
                 </h4>
                 {previousProfileMeds.map((med) => (
                   <div
                     key={med.id}
-                    className="subcard row wrapRow"
-                    style={{ justifyContent: 'space-between', alignItems: 'center', opacity: 0.85 }}
+                    className="subcard row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', opacity: 0.85 }}
                   >
                     <div>
                       <b>{med.drugName}</b>{' '}
                       <span className="badge">
-                        {med.status === 'completed'
-                          ? isAr
-                            ? 'مكتمل'
-                            : 'Completed'
-                          : isAr
-                          ? 'متوقف'
-                          : 'Discontinued'}
+                        {med.status === 'completed'? isAr
+                            ? 'مكتمل': 'Completed': isAr
+                          ? 'متوقف': 'Discontinued'}
                       </span>
                       <div className="small muted">
                         {med.prescribedDose} • {med.startDate}
                       </div>
                     </div>
                     <button
-                      type="button"
-                      className="btn small ghost"
-                      onClick={() => updateProfileMedicationStatus(med.id, 'active')}
+                      type="button"className="btn small ghost"onClick={() => updateProfileMedicationStatus(med.id, 'active')}
                     >
-                      🔄 {isAr ? 'إعادة للنشط' : 'Reactivate'}
+                       {isAr ? 'إعادة للنشط' : 'Reactivate'}
                     </button>
                   </div>
                 ))}
@@ -1450,7 +1336,7 @@ export default function PatientDashboard() {
                 ⏰ {isAr ? 'جداول الجرعات والتنبيهات اليومية' : 'Medication Schedules & Dose Reminders'}
               </h3>
               <Link to="/tracker" className="btn small">
-                🗓️ {isAr ? 'فتح متابع الجرعات الكامل' : 'Open Full Dose Tracker'}
+                 {isAr ? 'فتح متابع الجرعات الكامل' : 'Open Full Dose Tracker'}
               </Link>
             </div>
 
@@ -1458,8 +1344,7 @@ export default function PatientDashboard() {
               <div className="subcard">
                 <p className="small muted" style={{ margin: 0 }}>
                   {isAr
-                    ? 'لا توجد جداول جرعات مفعّلة حالياً. ارفع روشتة أو افتح متابع الجرعات لإضافة جدول جديد.'
-                    : 'No active medication schedules. Upload a prescription or open the Dose Tracker to create one.'}
+                    ? 'لا توجد جداول جرعات مفعّلة حالياً. ارفع روشتة أو افتح متابع الجرعات لإضافة جدول جديد.': 'No active medication schedules. Upload a prescription or open the Dose Tracker to create one.'}
                 </p>
               </div>
             ) : (
@@ -1469,39 +1354,22 @@ export default function PatientDashboard() {
                 return (
                   <div key={sch.id} className="subcard stack" style={{ gap: '8px' }}>
                     <div
-                      className="row wrapRow"
-                      style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}
+                      className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}
                     >
                       <div>
-                        <b>💊 {sch.medicineName}</b> ({sch.prescribedDose}){' '}
+                        <b> {sch.medicineName}</b> ({sch.prescribedDose}){' '}
                         <span
-                          className="badge"
-                          style={{
+                          className="badge"style={{
                             background:
-                              sch.trackingStatus === 'paused'
-                                ? '#fef3c7'
-                                : sch.trackingStatus === 'discontinued'
-                                ? '#fee2e2'
-                                : '#dcfce7',
+                              sch.trackingStatus === 'paused'? '#fef3c7': sch.trackingStatus === 'discontinued'? '#fee2e2': '#dcfce7',
                             color:
-                              sch.trackingStatus === 'paused'
-                                ? '#92400e'
-                                : sch.trackingStatus === 'discontinued'
-                                ? '#991b1b'
-                                : '#166534',
+                              sch.trackingStatus === 'paused'? '#92400e': sch.trackingStatus === 'discontinued'? '#991b1b': '#166534',
                           }}
                         >
-                          {sch.trackingStatus === 'paused'
-                            ? isAr
-                              ? '⏸️ متوقف مؤقتاً'
-                              : '⏸️ Paused'
-                            : sch.trackingStatus === 'discontinued'
-                            ? isAr
-                              ? '⏹️ متوقف'
-                              : '⏹️ Discontinued'
-                            : isAr
-                            ? '🟢 نشط'
-                            : '🟢 Active'}
+                          {sch.trackingStatus === 'paused'? isAr
+                              ? '⏸ متوقف مؤقتاً': '⏸ Paused': sch.trackingStatus === 'discontinued'? isAr
+                              ? '⏹ متوقف': '⏹ Discontinued': isAr
+                            ? ' نشط': ' Active'}
                         </span>
                         <div className="small muted">
                           {formatFrequencyLabel(sch.frequency, isAr)} • {sch.startDate} → {sch.endDate} •{' '}
@@ -1512,9 +1380,7 @@ export default function PatientDashboard() {
 
                       <div className="row wrapRow" style={{ gap: '6px' }}>
                         <button
-                          type="button"
-                          className="btn small"
-                          style={{
+                          type="button"className="btn small"style={{
                             background: calibratingScheduleId === sch.id ? '#0D1F38' : '#138866',
                             borderColor: '#138866',
                             color: '#ffffff',
@@ -1524,39 +1390,31 @@ export default function PatientDashboard() {
                             setCalibratingScheduleId((prev) => (prev === sch.id ? null : sch.id))
                           }
                         >
-                          ⚙️ {isAr ? 'معايرة المرات والساعات' : 'Calibrate Doses & Times'}
+                           {isAr ? 'معايرة المرات والساعات' : 'Calibrate Doses & Times'}
                         </button>
                         <button
-                          type="button"
-                          className="btn small ghost"
-                          onClick={() => downloadScheduleIcs(sch, isAr)}
+                          type="button"className="btn small ghost"onClick={() => downloadScheduleIcs(sch, isAr)}
                         >
-                          📅 {isAr ? 'منبه (.ics)' : 'Alarm (.ics)'}
+                           {isAr ? 'منبه (.ics)' : 'Alarm (.ics)'}
                         </button>
                         {sch.trackingStatus === 'paused' ? (
                           <button
-                            type="button"
-                            className="btn small"
-                            onClick={() => setScheduleTrackingStatus(sch.id, 'active')}
+                            type="button"className="btn small"onClick={() => setScheduleTrackingStatus(sch.id, 'active')}
                           >
-                            ▶️ {isAr ? 'استئناف' : 'Resume'}
+                            ▶ {isAr ? 'استئناف' : 'Resume'}
                           </button>
                         ) : sch.trackingStatus !== 'discontinued' ? (
                           <button
-                            type="button"
-                            className="btn small ghost"
-                            onClick={() => setScheduleTrackingStatus(sch.id, 'paused')}
+                            type="button"className="btn small ghost"onClick={() => setScheduleTrackingStatus(sch.id, 'paused')}
                           >
-                            ⏸️ {isAr ? 'إيقاف مؤقت' : 'Pause'}
+                            ⏸ {isAr ? 'إيقاف مؤقت' : 'Pause'}
                           </button>
                         ) : null}
                         {sch.trackingStatus !== 'discontinued' && (
                           <button
-                            type="button"
-                            className="btn small ghost"
-                            onClick={() => setScheduleTrackingStatus(sch.id, 'discontinued')}
+                            type="button"className="btn small ghost"onClick={() => setScheduleTrackingStatus(sch.id, 'discontinued')}
                           >
-                            ⏹️ {isAr ? 'إيقاف المتابعة' : 'Discontinue'}
+                            ⏹ {isAr ? 'إيقاف المتابعة' : 'Discontinue'}
                           </button>
                         )}
                       </div>
@@ -1577,13 +1435,13 @@ export default function PatientDashboard() {
                         }}
                       >
                         <span className="small" style={{ fontWeight: 800, color: '#0D1F38' }}>
-                          🕒 {isAr ? 'مواعيد الجرعات في اليوم:' : 'Daily Dose Times:'}
+                           {isAr ? 'مواعيد الجرعات في اليوم:' : 'Daily Dose Times:'}
                         </span>
                         {sch.doseTimes.map((tStr, tIdx) => (
                           <span
                             key={tIdx}
                             style={{
-                              background: 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)',
+                              background: '#0d1f38',
                               color: '#ffffff',
                               padding: '3px 10px',
                               borderRadius: '999px',
@@ -1633,8 +1491,7 @@ export default function PatientDashboard() {
 
                     {nextDose && sch.trackingStatus !== 'paused' && sch.trackingStatus !== 'discontinued' && (
                       <div
-                        className="row wrapRow"
-                        style={{
+                        className="row wrapRow"style={{
                           justifyContent: 'space-between',
                           alignItems: 'center',
                           background: '#f0fdf4',
@@ -1649,24 +1506,18 @@ export default function PatientDashboard() {
                         </span>
                         <div className="row wrapRow" style={{ gap: '6px' }}>
                           <button
-                            type="button"
-                            className="btn small"
-                            style={{ background: '#16a34a', borderColor: '#16a34a', color: '#fff' }}
+                            type="button"className="btn small"style={{ background: '#16a34a', borderColor: '#16a34a', color: '#fff' }}
                             onClick={() => updateDoseStatus(sch.id, nextDose.id, 'taken')}
                           >
                             ✓ {isAr ? 'تم أخذها' : 'Taken'}
                           </button>
                           <button
-                            type="button"
-                            className="btn small ghost"
-                            onClick={() => updateDoseStatus(sch.id, nextDose.id, 'skipped')}
+                            type="button"className="btn small ghost"onClick={() => updateDoseStatus(sch.id, nextDose.id, 'skipped')}
                           >
-                            ⏭️ {isAr ? 'تخطي' : 'Skipped'}
+                            ⏭ {isAr ? 'تخطي' : 'Skipped'}
                           </button>
                           <button
-                            type="button"
-                            className="btn small ghost"
-                            onClick={() => updateDoseStatus(sch.id, nextDose.id, 'missed')}
+                            type="button"className="btn small ghost"onClick={() => updateDoseStatus(sch.id, nextDose.id, 'missed')}
                           >
                             ✕ {isAr ? 'فائتة' : 'Missed'}
                           </button>
@@ -1685,18 +1536,17 @@ export default function PatientDashboard() {
           <div className="stack" style={{ gap: '12px' }}>
             <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ margin: 0 }}>
-                📜 {isAr ? 'سجل تاريخ الجرعات والمتابعة الزمني' : 'Chronological Medication & Dose History'}
+                 {isAr ? 'سجل تاريخ الجرعات والمتابعة الزمني' : 'Chronological Medication & Dose History'}
               </h3>
               <Link to="/tracker" className="btn small ghost">
-                📥 {isAr ? 'تصدير التقرير الكامل' : 'Export Full Report'}
+                 {isAr ? 'تصدير التقرير الكامل' : 'Export Full Report'}
               </Link>
             </div>
             {treatmentEvents.length === 0 ? (
               <div className="subcard">
                 <p className="small muted" style={{ margin: 0 }}>
                   {isAr
-                    ? 'لم يتم تسجيل أحداث جرعات بعد. عند تسجيل أخذ أو تخطي أو فوات أي جرعة ستظهر هنا بالتاريخ والساعة.'
-                    : 'No dose events logged yet. Recorded taken, skipped, and missed doses will appear here chronologically.'}
+                    ? 'لم يتم تسجيل أحداث جرعات بعد. عند تسجيل أخذ أو تخطي أو فوات أي جرعة ستظهر هنا بالتاريخ والساعة.': 'No dose events logged yet. Recorded taken, skipped, and missed doses will appear here chronologically.'}
                 </p>
               </div>
             ) : (
@@ -1724,15 +1574,13 @@ export default function PatientDashboard() {
           <div className="stack" style={{ gap: '14px' }}>
             <div>
               <h3 style={{ margin: 0 }}>
-                🤖{' '}
+                {' '}
                 {isAr
-                  ? 'المساعد الدوائي الذكي (متصل بأدويتك وروشتاتك المصرّح بها)'
-                  : 'Context-Aware AI Medication Assistant'}
+                  ? 'المساعد الدوائي الذكي (متصل بأدويتك وروشتاتك المصرّح بها)': 'Context-Aware AI Medication Assistant'}
               </h3>
               <p className="small muted" style={{ margin: '4px 0 0' }}>
                 {isAr
-                  ? 'اسأل بالعربية أو الإنجليزية عن دواعي الاستعمال، شرح تعليمات الروشتة، الآثار الجانبية، التصرف عند نسيان الجرعة، أو التداخلات بين أدويتك.'
-                  : 'Ask in Arabic or English about medication uses, prescription instructions, side effects, missed doses, interactions, or your next reminder.'}
+                  ? 'اسأل بالعربية أو الإنجليزية عن دواعي الاستعمال، شرح تعليمات الروشتة، الآثار الجانبية، التصرف عند نسيان الجرعة، أو التداخلات بين أدويتك.': 'Ask in Arabic or English about medication uses, prescription instructions, side effects, missed doses, interactions, or your next reminder.'}
               </p>
             </div>
 
@@ -1740,25 +1588,21 @@ export default function PatientDashboard() {
               {[
                 isAr ? 'فيما يُستخدم هذا الدواء؟' : 'What is this medication used for?',
                 isAr
-                  ? 'اشرح لي تعليمات الجرعة في روشتتي ببساطة'
-                  : 'How should I understand the instructions on my prescription?',
+                  ? 'اشرح لي تعليمات الجرعة في روشتتي ببساطة': 'How should I understand the instructions on my prescription?',
                 isAr ? 'ما هي الآثار الجانبية الشائعة؟' : 'What are the common side effects?',
                 isAr ? 'أعمل إيه لو نسيت جرعة الدواء؟' : 'What should I do if I miss a dose?',
                 isAr
-                  ? 'هل يوجد تعارض بين أدويتي الحالية؟'
-                  : 'Can these two medications interact?',
+                  ? 'هل يوجد تعارض بين أدويتي الحالية؟': 'Can these two medications interact?',
                 isAr ? 'ما هي الاحتياطات والتحذيرات الهامة؟' : 'What precautions should I know?',
                 isAr ? 'ما هي الأدوية التي أتابعها حالياً؟' : 'What medications am I currently tracking?',
                 isAr ? 'متى موعد منبه الجرعة القادم؟' : 'When is my next medication reminder?',
               ].map((qText) => (
                 <button
                   key={qText}
-                  type="button"
-                  className="chip"
-                  onClick={() => nav(`/assistant?q=${encodeURIComponent(qText)}`)}
+                  type="button"className="chip"onClick={() => nav(`/assistant?q=${encodeURIComponent(qText)}`)}
                   style={{ fontWeight: 700 }}
                 >
-                  💬 {qText}
+                   {qText}
                 </button>
               ))}
             </div>
@@ -1769,22 +1613,18 @@ export default function PatientDashboard() {
                 if (!aiQuickQuery.trim()) return;
                 nav(`/assistant?q=${encodeURIComponent(aiQuickQuery.trim())}`);
               }}
-              className="row wrapRow"
-              style={{ gap: '8px' }}
+              className="row wrapRow"style={{ gap: '8px' }}
             >
               <input
-                className="input"
-                style={{ flex: 1, minWidth: '220px' }}
+                className="input"style={{ flex: 1, minWidth: '220px' }}
                 value={aiQuickQuery}
                 onChange={(e) => setAiQuickQuery(e.target.value)}
                 placeholder={
                   isAr
-                    ? 'اكتب سؤالك عن أي دواء أو روشتة أو تداخل دوائي...'
-                    : 'Ask a question about your medications, prescriptions, or interactions...'
-                }
+                    ? 'اكتب سؤالك عن أي دواء أو روشتة أو تداخل دوائي...': 'Ask a question about your medications, prescriptions, or interactions...'}
               />
               <button type="submit" className="btn">
-                🚀 {isAr ? 'اسأل المساعد الآن' : 'Ask AI Assistant'}
+                 {isAr ? 'اسأل المساعد الآن' : 'Ask AI Assistant'}
               </button>
             </form>
           </div>
@@ -1795,8 +1635,7 @@ export default function PatientDashboard() {
 
       {/* 2.5 Daily Medication Hydration Guard Strip */}
       <section
-        className="card"
-        style={{
+        className="card"style={{
           background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.08) 0%, rgba(14, 165, 233, 0.14) 100%)',
           border: '1.5px solid #0284c7',
           borderRadius: '18px',
@@ -1805,7 +1644,7 @@ export default function PatientDashboard() {
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '10px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ fontSize: '1.5rem' }}>💧</span>
+            <span style={{ fontSize: '1.5rem' }}></span>
             <div>
               <strong style={{ fontSize: '0.96rem', display: 'block', color: '#0369a1' }}>
                 {isAr ? 'متابعة شرب الماء اليومي (8 أكواب / 2 لتر)' : 'Daily Medication Hydration Guard (8 Glasses)'}
@@ -1836,8 +1675,7 @@ export default function PatientDashboard() {
             return (
               <button
                 key={num}
-                type="button"
-                onClick={() => handleToggleWaterCup(num)}
+                type="button"onClick={() => handleToggleWaterCup(num)}
                 style={{
                   padding: '8px 4px',
                   borderRadius: '12px',
@@ -1905,11 +1743,9 @@ export default function PatientDashboard() {
         </div>
 
         <div
-          className="dawaya-kpi-card"
-          style={{
+          className="dawaya-kpi-card"style={{
             borderTop: `4px solid ${
-              safetyReport.findings.length > 0 ? '#DC2626' : '#059669'
-            }`,
+              safetyReport.findings.length > 0 ? '#DC2626' : '#059669'}`,
           }}
         >
           <div className="small muted">{isAr ? 'إشعارات محرك الأمان الدوائي' : 'Safety Engine Alerts'}</div>
@@ -1933,23 +1769,21 @@ export default function PatientDashboard() {
         <div className="head" style={{ marginBottom: '12px' }}>
           <div>
             <h2 style={{ margin: 0 }}>
-              🛡️{' '}
+              {' '}
               {isAr
-                ? 'تنبيهات الأمان الدوائي والحساسية (Central Medication Safety Engine)'
-                : 'Important Safety Notifications & Allergy Alerts'}
+                ? 'تنبيهات الأمان الدوائي والحساسية (Central Medication Safety Engine)': 'Important Safety Notifications & Allergy Alerts'}
             </h2>
             <p className="small muted" style={{ margin: '4px 0 0' }}>
               {isAr
-                ? 'فحص تلقائي مستمر لأدويتك الحالية وجداولك مقابل حساسيتك الدوائية وحالاتك الصحية المزمنة وتكرار المواد الفعالة.'
-                : 'Continuous automated screening of your active medications and schedules against allergies, duplicate ingredients, interactions, and chronic conditions.'}
+                ? 'فحص تلقائي مستمر لأدويتك الحالية وجداولك مقابل حساسيتك الدوائية وحالاتك الصحية المزمنة وتكرار المواد الفعالة.': 'Continuous automated screening of your active medications and schedules against allergies, duplicate ingredients, interactions, and chronic conditions.'}
             </p>
           </div>
           <div className="row wrapRow" style={{ gap: '8px' }}>
             <Link to="/allergy-checker" className="btn small ghost">
-              🛡️ {isAr ? 'فاحص الحساسية' : 'Allergy Checker'}
+               {isAr ? 'فاحص الحساسية' : 'Allergy Checker'}
             </Link>
             <Link to="/interactions" className="btn small ghost">
-              ⚡ {isAr ? 'فاحص التفاعلات' : 'Interactions'}
+               {isAr ? 'فاحص التفاعلات' : 'Interactions'}
             </Link>
           </div>
         </div>
@@ -1961,12 +1795,10 @@ export default function PatientDashboard() {
             borderRadius: '12px',
             background:
               (profile.allergies?.length || 0) > 0
-                ? 'rgba(220, 38, 38, 0.08)'
-                : 'var(--tint)',
+                ? 'rgba(220, 38, 38, 0.08)': 'var(--tint)',
             border:
               (profile.allergies?.length || 0) > 0
-                ? '1px solid rgba(220, 38, 38, 0.35)'
-                : '1px solid var(--line)',
+                ? '1px solid rgba(220, 38, 38, 0.35)': '1px solid var(--line)',
             marginBottom: '14px',
           }}
         >
@@ -1982,8 +1814,7 @@ export default function PatientDashboard() {
           ) : (
             <span className="muted">
               {isAr
-                ? 'لا توجد حساسية دوائية مسجلة حالياً. أضف أي حساسية معروفة (مثل البنسلين أو السلفا) في ملفك الصحي لتفعيل الحماية التلقائية.'
-                : 'No drug allergies recorded yet. Add any known allergies in your Health Profile to enable automatic screening.'}
+                ? 'لا توجد حساسية دوائية مسجلة حالياً. أضف أي حساسية معروفة (مثل البنسلين أو السلفا) في ملفك الصحي لتفعيل الحماية التلقائية.': 'No drug allergies recorded yet. Add any known allergies in your Health Profile to enable automatic screening.'}
             </span>
           )}
         </div>
@@ -1993,15 +1824,9 @@ export default function PatientDashboard() {
             {safetyReport.findings.slice(0, 5).map((f) => (
               <div
                 key={f.id}
-                className="card"
-                style={{
+                className="card"style={{
                   borderInlineStart: `5px solid ${
-                    f.severity === 'urgent'
-                      ? '#DC2626'
-                      : f.severity === 'warning'
-                      ? '#D97706'
-                      : '#0284C7'
-                  }`,
+                    f.severity === 'urgent'? '#DC2626': f.severity === 'warning'? '#D97706': '#0284C7'}`,
                   padding: '12px 16px',
                 }}
               >
@@ -2022,8 +1847,7 @@ export default function PatientDashboard() {
         ) : (
           <div className="notice">
             {isAr
-              ? '✅ لا توجد تنبيهات تعارض أو تكرار مادة فعالة حرجة بين الأدوية المسجلة حالياً في ملفك الصحي. تذكر دائماً أن عدم وجود تنبيه آلي لا يغني عن مراجعة الطبيب أو الصيدلي.'
-              : '✅ No active duplicate-ingredient or interaction alerts detected among your currently listed medications. Always verify new prescriptions with your doctor or pharmacist.'}
+              ? ' لا توجد تنبيهات تعارض أو تكرار مادة فعالة حرجة بين الأدوية المسجلة حالياً في ملفك الصحي. تذكر دائماً أن عدم وجود تنبيه آلي لا يغني عن مراجعة الطبيب أو الصيدلي.': ' No active duplicate-ingredient or interaction alerts detected among your currently listed medications. Always verify new prescriptions with your doctor or pharmacist.'}
           </div>
         )}
       </section>
@@ -2040,7 +1864,7 @@ export default function PatientDashboard() {
         <section className="dawaya-section-card stack">
           <div className="head">
             <h2 style={{ margin: 0 }}>
-              👤 {isAr ? 'ملخص الملف الصحي الشخصي' : 'Health Profile Overview'}
+               {isAr ? 'ملخص الملف الصحي الشخصي' : 'Health Profile Overview'}
             </h2>
             <Link to="/health-profile" className="btn small">
               {isAr ? 'تعديل الملف الصحي' : 'Edit Profile'}
@@ -2059,50 +1883,35 @@ export default function PatientDashboard() {
               <b>
                 {profile.displayName || profile.fullName || patientDisplayName} •{' '}
                 {profile.age || profile.ageYears
-                  ? `${profile.age || profile.ageYears} ${isAr ? 'سنة' : 'yrs'}`
-                  : isAr
-                  ? 'غير محدد'
-                  : 'Unset'}
+                  ? `${profile.age || profile.ageYears} ${isAr ? 'سنة' : 'yrs'}`: isAr
+                  ? 'غير محدد': 'Unset'}
               </b>
             </div>
             <div className="subcard">
               <span className="small muted">{isAr ? 'الوزن وفصيلة الدم' : 'Weight & Blood Type'}</span>
               <b>
                 {profile.weightKg ? `${profile.weightKg} kg` : '—'} •{' '}
-                {profile.bloodType && profile.bloodType !== 'unknown'
-                  ? profile.bloodType
+                {profile.bloodType && profile.bloodType !== 'unknown'? profile.bloodType
                   : isAr
-                  ? 'غير محدد'
-                  : 'Unset'}
+                  ? 'غير محدد': 'Unset'}
               </b>
             </div>
             <div className="subcard">
               <span className="small muted">{isAr ? 'وظائف الكلى والكبد' : 'Renal & Hepatic Status'}</span>
               <b>
-                {profile.renalStatus === 'impaired' || profile.hepaticStatus === 'impaired'
-                  ? isAr
-                    ? '⚠️ يوجد قصور مسجل (يتطلب ضبط الجرعات)'
-                    : '⚠️ Impairment noted'
-                  : isAr
-                  ? 'طبيعي / غير مسجل قصور'
-                  : 'Normal / Unspecified'}
+                {profile.renalStatus === 'impaired' || profile.hepaticStatus === 'impaired'? isAr
+                    ? ' يوجد قصور مسجل (يتطلب ضبط الجرعات)': ' Impairment noted': isAr
+                  ? 'طبيعي / غير مسجل قصور': 'Normal / Unspecified'}
               </b>
             </div>
             <div className="subcard">
               <span className="small muted">{isAr ? 'الحمل والرضاعة' : 'Pregnancy & Lactation'}</span>
               <b>
-                {profile.pregnancyStatus === 'pregnant'
-                  ? isAr
-                    ? '🤰 حامل (حماية الحمل نشطة)'
-                    : '🤰 Pregnant'
-                  : profile.pregnancyStatus === 'breastfeeding' ||
-                    profile.breastfeedingStatus === 'breastfeeding'
-                  ? isAr
-                    ? '🤱 مرضعة (حماية الرضاعة نشطة)'
-                    : '🤱 Breastfeeding'
-                  : isAr
-                  ? 'غير منطبق'
-                  : 'Not applicable'}
+                {profile.pregnancyStatus === 'pregnant'? isAr
+                    ? ' حامل (حماية الحمل نشطة)': ' Pregnant': profile.pregnancyStatus === 'breastfeeding' ||
+                    profile.breastfeedingStatus === 'breastfeeding'? isAr
+                    ? ' مرضعة (حماية الرضاعة نشطة)': ' Breastfeeding': isAr
+                  ? 'غير منطبق': 'Not applicable'}
               </b>
             </div>
           </div>
@@ -2113,7 +1922,7 @@ export default function PatientDashboard() {
               {(profile.chronicConditions || []).length > 0 ? (
                 profile.chronicConditions!.map((c) => (
                   <span key={c.id} className="badge" style={{ padding: '4px 12px' }}>
-                    🩺 {c.conditionName}
+                     {c.conditionName}
                   </span>
                 ))
               ) : (
@@ -2131,7 +1940,7 @@ export default function PatientDashboard() {
                 {activeProfileMeds.map((med) => (
                   <div key={med.id} className="card rowcard" style={{ padding: '10px 12px' }}>
                     <div>
-                      <b>💊 {med.drugName}</b>
+                      <b> {med.drugName}</b>
                       {med.prescribedDose && (
                         <span className="small muted"> — {med.prescribedDose}</span>
                       )}
@@ -2143,8 +1952,7 @@ export default function PatientDashboard() {
             ) : (
               <p className="small muted" style={{ margin: '6px 0 0' }}>
                 {isAr
-                  ? 'لا توجد أدوية حالية مضافة في الملف الصحي.'
-                  : 'No current medications added to your profile yet.'}
+                  ? 'لا توجد أدوية حالية مضافة في الملف الصحي.': 'No current medications added to your profile yet.'}
               </p>
             )}
           </div>
@@ -2166,27 +1974,22 @@ export default function PatientDashboard() {
               {upcomingDoses.map((d) => (
                 <div
                   key={d.doseId}
-                  className="card rowcard"
-                  style={{
+                  className="card rowcard"style={{
                     padding: '10px 14px',
                     borderInlineStart:
-                      d.status === 'unconfirmed'
-                        ? '4px solid #D97706'
-                        : '4px solid #24C8B8',
+                      d.status === 'unconfirmed'? '4px solid #D97706': '4px solid #24C8B8',
                   }}
                 >
                   <div>
-                    <b>💊 {d.medicineName}</b>{' '}
+                    <b> {d.medicineName}</b>{' '}
                     <span className="small muted">({d.prescribedDose})</span>
                     <div className="small muted">
-                      📅 {d.scheduledDate} • 🕒 {formatTime12Hour(d.scheduledTime, isAr)}
+                       {d.scheduledDate} •  {formatTime12Hour(d.scheduledTime, isAr)}
                     </div>
                   </div>
                   <div className="row wrapRow" style={{ gap: '6px' }}>
                     <button
-                      type="button"
-                      className="btn small"
-                      onClick={() => updateDoseStatus(d.scheduleId, d.doseId, 'taken')}
+                      type="button"className="btn small"onClick={() => updateDoseStatus(d.scheduleId, d.doseId, 'taken')}
                     >
                       ✓ {isAr ? 'تم أخذها' : 'Taken'}
                     </button>
@@ -2201,8 +2004,7 @@ export default function PatientDashboard() {
             <div className="subcard">
               <p className="small muted" style={{ margin: 0 }}>
                 {isAr
-                  ? 'لا توجد جرعات مجدولة قادمة حالياً. يمكنك إنشاء جدول جرعات ذكي مع منبهات من رادار الروشتة أو متابع الجرعات.'
-                  : 'No upcoming scheduled doses right now. Create a medication schedule from Prescription Radar or Dose Tracker.'}
+                  ? 'لا توجد جرعات مجدولة قادمة حالياً. يمكنك إنشاء جدول جرعات ذكي مع منبهات من رادار الروشتة أو متابع الجرعات.': 'No upcoming scheduled doses right now. Create a medication schedule from Prescription Radar or Dose Tracker.'}
               </p>
             </div>
           )}
@@ -2245,7 +2047,7 @@ export default function PatientDashboard() {
         <section className="dawaya-section-card stack">
           <div className="head">
             <h2 style={{ margin: 0 }}>
-              📡 {isAr ? 'نظرة عامة على الروشتات' : 'Prescription Overview'}
+               {isAr ? 'نظرة عامة على الروشتات' : 'Prescription Overview'}
             </h2>
             <Link to="/prescription-radar" className="btn small ghost">
               {isAr ? 'رادار الروشتة' : 'Rx Radar'}
@@ -2256,15 +2058,12 @@ export default function PatientDashboard() {
               {prescriptions.slice(0, 4).map((rx) => (
                 <div key={rx.id} className="subcard">
                   <div className="row wrapRow" style={{ justifyContent: 'space-between' }}>
-                    <b>📄 {rx.medicineName}</b>
+                    <b> {rx.medicineName}</b>
                     <span className="badge">
                       {rx.verifiedByPatient
                         ? isAr
-                          ? '✅ موثقة'
-                          : '✅ Verified'
-                        : isAr
-                        ? '⚠️ قيد المراجعة'
-                        : '⚠️ Pending Review'}
+                          ? ' موثقة': ' Verified': isAr
+                        ? ' قيد المراجعة': ' Pending Review'}
                     </span>
                   </div>
                   <div className="small muted">
@@ -2276,8 +2075,7 @@ export default function PatientDashboard() {
           ) : (
             <p className="small muted">
               {isAr
-                ? 'لا توجد روشتات محفوظة بعد. ارفع صورة روشتتك في الأعلى أو في رادار الروشتة لاستخراج الأدوية ومواعيدها ومراجعتها قبل الحفظ.'
-                : 'No saved prescriptions yet. Upload a prescription image above or in Prescription Radar to extract and review medications.'}
+                ? 'لا توجد روشتات محفوظة بعد. ارفع صورة روشتتك في الأعلى أو في رادار الروشتة لاستخراج الأدوية ومواعيدها ومراجعتها قبل الحفظ.': 'No saved prescriptions yet. Upload a prescription image above or in Prescription Radar to extract and review medications.'}
             </p>
           )}
         </section>
@@ -2286,7 +2084,7 @@ export default function PatientDashboard() {
         <section className="dawaya-section-card stack">
           <div className="head">
             <h2 style={{ margin: 0 }}>
-              📋 {isAr ? 'النشاط الصحي الأخير' : 'Recent Health Activity'}
+               {isAr ? 'النشاط الصحي الأخير' : 'Recent Health Activity'}
             </h2>
             <Link to="/tracker" className="btn small ghost">
               {isAr ? 'السجل الكامل' : 'Full Log'}
@@ -2306,46 +2104,41 @@ export default function PatientDashboard() {
           ) : (
             <p className="small muted">
               {isAr
-                ? 'سيظهر هنا سجل الجرعات المأخوذة والتعديلات الموثقة زمنياً.'
-                : 'Your chronological dose logs and treatment events will appear here.'}
+                ? 'سيظهر هنا سجل الجرعات المأخوذة والتعديلات الموثقة زمنياً.': 'Your chronological dose logs and treatment events will appear here.'}
             </p>
           )}
         </section>
 
         {/* AI Assistant Quick Access Card */}
         <section
-          className="dawaya-section-card stack"
-          style={{
+          className="dawaya-section-card stack"style={{
             background: 'linear-gradient(135deg, #101E36 0%, #162A4A 100%)',
             color: '#FFFFFF',
           }}
         >
           <h2 style={{ color: '#FFFFFF', margin: 0 }}>
-            🤖 {isAr ? 'مساعد دوايا الذكي (DAWAYA AI)' : 'DAWAYA AI Assistant'}
+             {isAr ? 'مساعد دوايا الذكي (DAWAYA AI)' : 'DAWAYA AI Assistant'}
           </h2>
-          <p className="small" style={{ color: '#9AE8E8', margin: 0 }}>
+          <p className="small" style={{ color: 'rgba(255,255,255,0.85)', margin: 0 }}>
             {isAr
-              ? 'متصل بملفك الصحي المصرّح به وقاعدة بيانات الأدوية الكاملة (26,572+ دواء). يطلب تأكيدك دائماً قبل إضافة أي دواء أو منبه.'
-              : 'Connected to your authorized Health Profile and the 26,572+ medicine database. Always asks for confirmation before changes.'}
+              ? 'متصل بملفك الصحي المصرّح به وقاعدة بيانات الأدوية الكاملة (26,572+ دواء). يطلب تأكيدك دائماً قبل إضافة أي دواء أو منبه.': 'Connected to your authorized Health Profile and the 26,572+ medicine database. Always asks for confirmation before changes.'}
           </p>
           <div className="stack" style={{ gap: '6px' }}>
             <Link
-              to="/assistant"
-              className="btn"
-              style={{
-                background: 'linear-gradient(135deg, #138866 0%, #24C8B8 100%)',
+              to="/assistant"className="btn"style={{
+                background: '#0a6b4e',
                 borderColor: '#138866',
                 color: '#101E36',
                 fontWeight: 800,
               }}
             >
-              💬 {isAr ? 'فتح المحادثة الذكية ورفع الروشتة' : 'Open AI Assistant & Rx Vision'}
+               {isAr ? 'فتح المحادثة الذكية ورفع الروشتة' : 'Open AI Assistant & Rx Vision'}
             </Link>
             <Link to="/pharmacies" className="btn light small">
-              🏥 {isAr ? 'البحث عن أقرب صيدلية معتمدة' : 'Find Nearby Participating Pharmacies'}
+               {isAr ? 'البحث عن أقرب صيدلية معتمدة' : 'Find Nearby Participating Pharmacies'}
             </Link>
             <Link to="/green-prescription" className="btn light small">
-              🌿 {isAr ? 'الروشتة الخضراء والرعاية غير الدوائية' : 'Green Prescription & Non-Drug Care'}
+               {isAr ? 'الروشتة الخضراء والرعاية غير الدوائية' : 'Green Prescription & Non-Drug Care'}
             </Link>
           </div>
         </section>
@@ -2354,8 +2147,7 @@ export default function PatientDashboard() {
       {!loaded && (
         <div className="small muted center">
           {isAr
-            ? 'جارٍ مزامنة فهرس الأدوية الشامل في الخلفية...'
-            : 'Synchronizing full medicine index in background...'}
+            ? 'جارٍ مزامنة فهرس الأدوية الشامل في الخلفية...': 'Synchronizing full medicine index in background...'}
         </div>
       )}
 

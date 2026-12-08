@@ -568,3 +568,4 @@ footer .muted, footer .small, footer p { color: rgba(255, 255, 255, 0.72) !impor
 .pro-mode-sub { color: #5b6b80 !important; }
 .pro-mode-sub { color: #4a5768 !important; }
 .btn.small:not(.ghost):not(.light) { color: #ffffff !important; }
+.btn:not(.ghost):not(.light) { color: #ffffff !important; }
