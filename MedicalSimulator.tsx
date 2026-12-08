@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import * as THREE from 'three';
@@ -947,7 +948,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 
             <div className="ms-title-block">
               <h1 className="ms-title">
-                🏥 {isAr ? 'محاكي الحياة الطبية 3D' : 'Medical Life Simulator 3D'}
+                <Icon name="hospital" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'محاكي الحياة الطبية 3D' : 'Medical Life Simulator 3D'}
               </h1>
               <span className="ms-scenario-pill">
                 {pick(activeScenario.title, lang)}
@@ -1108,7 +1109,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                   className={`ms-tab-btn ${drawerTab === 'campaign10' ? 'active' : ''}`}
                   onClick={() => setDrawerTab('campaign10')}
                 >
-                  🏆{' '}
+                  <Icon name="star" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
                   {isAr
                     ? `حملة المستويات العشرة المتدرجة (${completedCampaignCount}/10)`
                     : `10 Progressive Campaign Levels (${completedCampaignCount}/10)`}
@@ -1120,7 +1121,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                   className={`ms-tab-btn ${drawerTab === 'original5' ? 'active' : ''}`}
                   onClick={() => setDrawerTab('original5')}
                 >
-                  🩺{' '}
+                  <Icon name="stethoscope" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
                   {isAr
                     ? `السيناريوهات الأساسية الخمسة (${completedOriginalCount}/5)`
                     : `5 Core Clinical Scenarios (${completedOriginalCount}/5)`}
@@ -1229,7 +1230,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
         <div className="ms-objective-bar">
           <div className="ms-objective-text">
             <span className="ms-objective-label">
-              🎯 {isAr ? 'المهمة الحالية:' : 'Current Objective:'}
+              <Icon name="star" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'المهمة الحالية:' : 'Current Objective:'}
             </span>
             <span>
               {scenarioFinished
@@ -1302,7 +1303,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
           {sceneStatus === 'loading' && (
             <div className="ms-status-overlay">
               <div className="ms-status-card">
-                <div className="ms-spinner" aria-hidden="true">🏥</div>
+                <div className="ms-spinner" aria-hidden="true"></div>
                 <h2>
                   {isAr
                     ? 'جارٍ بناء مشهد المستشفى ثلاثي الأبعاد (WebGL)...'
@@ -1353,7 +1354,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
           {showControlsHint && sceneStatus === 'ready' && !modalOpen && !scenarioFinished && !nearestPropDef && !nearestNpc && (
             <div className="ms-controls-hint-banner">
               <div>
-                <strong>🎮 {isAr ? 'طريقة التحرك وحل الأدلة 3D:' : 'How to Explore, Solve 3D Clues & Interact:'}</strong>
+                <strong> {isAr ? 'طريقة التحرك وحل الأدلة 3D:' : 'How to Explore, Solve 3D Clues & Interact:'}</strong>
                 <span>
                   {isAr
                     ? 'تحرك بعصا التحكم (أو WASD/الأسهم) نحو الشخصيات أو نحو «منصات الأدلة والألغاز ثلاثية الأبعاد المضيئة»، واسحب الشاشة لتدوير الكاميرا، ثم اضغط زر «تفاعل / E» عند الاقتراب.'
@@ -1384,8 +1385,8 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                           ? '✓ تم فحص هذا الدليل (اضغط للمراجعة)'
                           : '✓ Clue Solved (Tap to review)'
                         : isAr
-                        ? '✨ محطة دليل/لغز 3D — افحصها الآن!'
-                        : '✨ 3D Clue / Puzzle Station — Inspect Now!'}
+                        ? ' محطة دليل/لغز 3D — افحصها الآن!'
+                        : ' 3D Clue / Puzzle Station — Inspect Now!'}
                     </small>
                   </div>
                   <button
@@ -1437,7 +1438,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                     className="btn ghost"
                     onClick={restartCurrentScenario}
                   >
-                    🔄 {isAr ? 'إعادة المستوى من البداية' : 'Restart Level'}
+                    <Icon name="refreshCw" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إعادة المستوى من البداية' : 'Restart Level'}
                   </button>
                 </div>
               </div>
@@ -1511,8 +1512,8 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                                 ? '✅ تحليل صحيح للدليل!'
                                 : '✅ Correct Clue Analysis!'
                               : isAr
-                              ? '💡 راجع الدليل مرة أخرى بهدوء'
-                              : '💡 Let’s Review That Clue Together'}
+                              ? ' راجع الدليل مرة أخرى بهدوء'
+                              : ' Let’s Review That Clue Together'}
                           </div>
                           <p className="ms-feedback-text">{propFeedback.text}</p>
                           <button
@@ -1669,7 +1670,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                     </p>
                     {currentNode && (
                       <div className="ms-redirect-hint">
-                        <strong>🎯 {isAr ? 'توجيه المهمة الحالية:' : 'Current Step Guidance:'}</strong>
+                        <strong> {isAr ? 'توجيه المهمة الحالية:' : 'Current Step Guidance:'}</strong>
                         <p>{pick(currentNode.objectiveHint, lang)}</p>
                         <p className="small">
                           {isAr ? 'توجه في الغرفة ثلاثية الأبعاد إلى: ' : 'Walk in the 3D ward to: '}
@@ -1722,21 +1723,21 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 
                   <div className="ms-summary-section safe-action">
                     <strong>
-                      🛡️ {isAr ? 'الممارسة الآمنة التي تم تطبيقها:' : 'Safe Clinical Action Demonstrated:'}
+                      <Icon name="shieldCheck" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'الممارسة الآمنة التي تم تطبيقها:' : 'Safe Clinical Action Demonstrated:'}
                     </strong>
                     <p>{pick(activeScenario.safeActionDemonstrated, lang)}</p>
                   </div>
 
                   <div className="ms-summary-section takeaway">
                     <strong>
-                      💡 {isAr ? 'الرسالة التثقيفية الأساسية:' : 'Key Educational Takeaway:'}
+                      <Icon name="lightbulb" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'الرسالة التثقيفية الأساسية:' : 'Key Educational Takeaway:'}
                     </strong>
                     <p>{pick(activeScenario.educationalTakeaway, lang)}</p>
                   </div>
 
                   <div className="ms-summary-section escalation">
                     <strong>
-                      🚑 {isAr ? 'إرشادات التصعيد الطبي والطوارئ:' : 'Escalation & Safety Guidance:'}
+                      <Icon name="hospital" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إرشادات التصعيد الطبي والطوارئ:' : 'Escalation & Safety Guidance:'}
                     </strong>
                     <p>{pick(activeScenario.escalationGuidance, lang)}</p>
                   </div>
@@ -1744,7 +1745,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                   {/* Review of Choices Made */}
                   <div className="ms-decisions-review">
                     <strong>
-                      📋 {isAr ? 'مراجعة قراراتك في هذا المستوى:' : 'Review of Your Decisions & Why They Mattered:'}
+                      <Icon name="clipboardList" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'مراجعة قراراتك في هذا المستوى:' : 'Review of Your Decisions & Why They Mattered:'}
                     </strong>
                     <ul className="ms-decision-list">
                       {decisionLog.map((item, idx) => (
@@ -1768,7 +1769,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 
                   {/* Verified Clinical Sources */}
                   <div className="ms-sources-box">
-                    <strong>📚 {isAr ? 'المصادر الطبية المعتمدة:' : 'Evidence-Based Clinical Sources:'}</strong>
+                    <strong> {isAr ? 'المصادر الطبية المعتمدة:' : 'Evidence-Based Clinical Sources:'}</strong>
                     <ul>
                       {activeScenario.sources.map((src, i) => (
                         <li key={i}>
@@ -1787,7 +1788,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                     className="btn ghost"
                     onClick={restartCurrentScenario}
                   >
-                    🔄 {isAr ? 'إعادة لعب هذا المستوى' : 'Replay This Level'}
+                    <Icon name="refreshCw" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إعادة لعب هذا المستوى' : 'Replay This Level'}
                   </button>
 
                   {(() => {
@@ -2040,7 +2041,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
         <section className="ms-session-bar">
           <div className="ms-badges-row">
             <strong>
-              🏅{' '}
+              <Icon name="star" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
               {isAr
                 ? `أوسمة الحملة التعليمية (${completedCampaignCount}/10 مستويات + ${completedOriginalCount}/5 سيناريوهات):`
                 : `Educational Badges (${completedCampaignCount}/10 Campaign Levels + ${completedOriginalCount}/5 Core Scenarios):`}
@@ -2193,7 +2194,7 @@ export default function MedicalSimulator() {
       <div className="card ms-wrapper ms-gate">
         {gate.status === 'loading' ? (
           <div className="ms-gate-card" role="status">
-            <div className="ms-spinner" aria-hidden="true">🏥</div>
+            <div className="ms-spinner" aria-hidden="true"></div>
             <h2>{isAr ? 'جارٍ تحميل تقدمك...' : 'Loading your progress...'}</h2>
           </div>
         ) : (

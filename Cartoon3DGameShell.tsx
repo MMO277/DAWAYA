@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import * as THREE from 'three';
@@ -212,7 +213,7 @@ function MicroscopeMiniGameWidget({
   return (
     <div className="c3d-microscope-box" role="region" aria-label={isAr ? 'لعبة المجهر التفاعلي' : 'Interactive Microscope Mini-Game'}>
       <div className="c3d-micro-header">
-        <strong>🔬 {pick(config.specimenTitle, lang)}</strong>
+        <strong> {pick(config.specimenTitle, lang)}</strong>
         <span className="c3d-fictional-ribbon">
           {isAr ? 'عينة تعليمية خيالية' : 'Fictional Educational Sample'} ({config.specimenId})
         </span>
@@ -307,7 +308,7 @@ function MicroscopeMiniGameWidget({
               <span>✅ {pick(config.findingSummary, lang)}</span>
             ) : (
               <span>
-                💡{' '}
+                <Icon name="lightbulb" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
                 {isAr
                   ? `اختر العدسة (${config.targetMagnification} أو 100x) وحرّك شريط البؤرة بين ${minF}% و ${maxF}% لتوضيح الرؤية المجهرية.`
                   : `Select lens (${config.targetMagnification} or 100x) and adjust focus between ${minF}%–${maxF}% to sharpen the slide.`}
@@ -332,7 +333,7 @@ function AstReportWidget({
   return (
     <div className="c3d-ast-card" role="region" aria-label={isAr ? 'تقرير المزرعة والحساسية الخيالي' : 'Fictional Culture and Susceptibility Report'}>
       <div className="c3d-micro-header">
-        <strong>📊 {isAr ? 'تقرير المزرعة والحساسية الدوائية (AST)' : 'Culture & Susceptibility Report (AST)'}</strong>
+        <strong> {isAr ? 'تقرير المزرعة والحساسية الدوائية (AST)' : 'Culture & Susceptibility Report (AST)'}</strong>
         <span className="c3d-fictional-ribbon">
           ⚠️ {isAr ? 'حالة خيالية للتعلم فقط — ليست للاستخدام السريري' : 'FICTIONAL CASE — EDUCATIONAL USE ONLY'}
         </span>
@@ -390,7 +391,7 @@ function AstReportWidget({
       </div>
 
       <div className="small" style={{ color: '#a7f3d0' }}>
-        🛡️ <strong>{isAr ? 'مبدأ ترشيد المضادات (Stewardship):' : 'Stewardship Principle:'}</strong>{' '}
+        <Icon name="shieldCheck" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> <strong>{isAr ? 'مبدأ ترشيد المضادات (Stewardship):' : 'Stewardship Principle:'}</strong>{' '}
         {pick(config.stewardshipNote, lang)}
       </div>
     </div>
@@ -409,7 +410,7 @@ function TriageCardWidget({
   return (
     <div className="c3d-triage-card" role="region" aria-label={isAr ? 'بطاقة الفرز والعلامات الحيوية' : 'Triage and Vitals Monitor'}>
       <div className="c3d-micro-header">
-        <strong>📟 {pick(config.fictionalCaseName, lang)} ({config.patientCode})</strong>
+        <strong> {pick(config.fictionalCaseName, lang)} ({config.patientCode})</strong>
         <span className="c3d-fictional-ribbon">
           {pick(config.ageGroup, lang)} • {isAr ? 'حالة تدريبية خيالية' : 'Fictional Training Case'}
         </span>
@@ -471,7 +472,7 @@ function NursingChecklistWidget({
   return (
     <div className="c3d-nursing-card" role="region" aria-label={isAr ? 'قائمة الفحص التمريضي القياسي' : 'Standard Nursing Protocol Checklist'}>
       <div className="c3d-micro-header">
-        <strong>📋 {pick(config.protocolTitle, lang)} ({config.protocolCode})</strong>
+        <strong> {pick(config.protocolTitle, lang)} ({config.protocolCode})</strong>
         <span className="c3d-fictional-ribbon">
           {isAr ? 'تدريب تمريضي خيالي آمن' : 'Fictional Nursing Simulation'}
         </span>
@@ -495,7 +496,7 @@ function NursingChecklistWidget({
       </div>
 
       <div className="small" style={{ color: '#a7f3d0' }}>
-        🛡️ <strong>{isAr ? 'القاعدة المهنية:' : 'Safety Standard:'}</strong>{' '}
+        <Icon name="shieldCheck" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> <strong>{isAr ? 'القاعدة المهنية:' : 'Safety Standard:'}</strong>{' '}
         {pick(config.safetyPrinciple, lang)}
       </div>
     </div>
@@ -514,15 +515,15 @@ function MysteryClueCardWidget({
   return (
     <div className="c3d-mystery-clue-card" role="region" aria-label={isAr ? 'بطاقة دليل التحقيق الطبي' : 'Medical Investigation Clue Card'}>
       <div className="c3d-micro-header">
-        <strong>🕵️ {pick(config.clueTitle, lang)} ({config.clueCode})</strong>
+        <strong> {pick(config.clueTitle, lang)} ({config.clueCode})</strong>
         <span className="c3d-fictional-ribbon">
           {isAr ? 'دليل تحقيق خيالي' : 'Fictional Case Evidence'}
         </span>
       </div>
 
       <div className="c3d-mystery-meta">
-        <span>📍 <strong>{isAr ? 'المصدر:' : 'Location:'}</strong> {pick(config.sourceLocation, lang)}</span>
-        <span>🕒 <strong>{isAr ? 'التوقيت:' : 'Timestamp:'}</strong> {pick(config.timestampLabel, lang)}</span>
+        <span> <strong>{isAr ? 'المصدر:' : 'Location:'}</strong> {pick(config.sourceLocation, lang)}</span>
+        <span> <strong>{isAr ? 'التوقيت:' : 'Timestamp:'}</strong> {pick(config.timestampLabel, lang)}</span>
       </div>
 
       <div className="c3d-mystery-evidence">
@@ -530,7 +531,7 @@ function MysteryClueCardWidget({
       </div>
 
       <div className="small" style={{ color: '#fde68a' }}>
-        💡 <strong>{isAr ? 'مفتاح الاستنتاج:' : 'Deduction Key:'}</strong>{' '}
+        <Icon name="lightbulb" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> <strong>{isAr ? 'مفتاح الاستنتاج:' : 'Deduction Key:'}</strong>{' '}
         {pick(config.deductionNote, lang)}
       </div>
     </div>
@@ -1435,7 +1436,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                 {pick(activeMission.title, lang)}
               </span>
               <span className="c3d-fictional-ribbon">
-                🛡️ {pick(config.fictionalNoticeBadge, lang)}
+                <Icon name="shieldCheck" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {pick(config.fictionalNoticeBadge, lang)}
               </span>
             </div>
           </div>
@@ -1479,7 +1480,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                 title={isAr ? 'فتح سجل الأدلة وسلسلة الاستنتاج' : 'Open Evidence Journal & Clue Chain'}
                 aria-label={isAr ? 'سجل الأدلة' : 'Evidence Journal'}
               >
-                📓{' '}
+                <Icon name="bookOpen" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
                 <span className="ms-btn-label">
                   {isAr
                     ? `سجل الأدلة (${solvedPropIds.length}/${levelInteractiveProps.length})`
@@ -1697,7 +1698,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
         <div className="ms-objective-bar">
           <div className="ms-objective-text">
             <span className="ms-objective-label">
-              🎯 {isAr ? 'المهمة الحالية:' : 'Current Objective:'}
+              <Icon name="star" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'المهمة الحالية:' : 'Current Objective:'}
             </span>
             <span>
               {missionFinished
@@ -1766,11 +1767,11 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
             <span className="c3d-inv-label">
               {config.enableEvidenceJournal
                 ? isAr
-                  ? '🕵️ سلسلة الأدلة المكتشفة:'
-                  : '🕵️ Evidence Chain:'
+                  ? ' سلسلة الأدلة المكتشفة:'
+                  : ' Evidence Chain:'
                 : isAr
-                ? '🗝️ المقتنيات وبطاقات الأمان:'
-                : '🗝️ Keycards & Safety Seals:'}
+                ? ' المقتنيات وبطاقات الأمان:'
+                : ' Keycards & Safety Seals:'}
             </span>
             {levelInteractiveProps.map((p) => {
               if (!p.rewardItem) return null;
@@ -1791,7 +1792,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                 className="c3d-journal-btn"
                 onClick={() => setShowEvidenceJournal(true)}
               >
-                📓 {isAr ? 'لوحة الأدلة' : 'Evidence Board'}
+                <Icon name="bookOpen" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'لوحة الأدلة' : 'Evidence Board'}
               </button>
             )}
           </div>
@@ -1879,7 +1880,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
             !nearestNpc && (
               <div className="ms-controls-hint-banner">
                 <div>
-                  <strong>🎮 {pick(config.controlsHintTitle, lang)}</strong>
+                  <strong> {pick(config.controlsHintTitle, lang)}</strong>
                   <span>{pick(config.controlsHintBody, lang)}</span>
                 </div>
                 <button
@@ -1909,8 +1910,8 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                             ? '✓ تم حل هذه المحطة (اضغط للمراجعة)'
                             : '✓ Station Solved (Tap to review)'
                           : isAr
-                          ? '✨ محطة تفاعلية 3D — افحصها الآن!'
-                          : '✨ Interactive 3D Station — Inspect Now!'}
+                          ? ' محطة تفاعلية 3D — افحصها الآن!'
+                          : ' Interactive 3D Station — Inspect Now!'}
                       </small>
                     </div>
                     <button
@@ -1962,7 +1963,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                     className="btn ghost"
                     onClick={restartCurrentMission}
                   >
-                    🔄 {isAr ? 'إعادة المهمة من البداية' : 'Restart Mission'}
+                    <Icon name="refreshCw" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إعادة المهمة من البداية' : 'Restart Mission'}
                   </button>
                 </div>
               </div>
@@ -1975,7 +1976,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
               <div className="ms-dialogue-modal">
                 <div className="ms-dialogue-header">
                   <div className="ms-speaker-badge">
-                    <span className="ms-speaker-avatar" aria-hidden="true">📓</span>
+                    <span className="ms-speaker-avatar" aria-hidden="true"></span>
                     <div>
                       <strong>
                         {isAr ? 'سجل الأدلة ولوحة التحقيق السريري' : 'Clinical Evidence Journal & Clue Board'}
@@ -2120,7 +2121,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                             className="c3d-hint-btn"
                             onClick={() => setShowStepHint((h) => !h)}
                           >
-                            💡{' '}
+                            <Icon name="lightbulb" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
                             {showStepHint
                               ? isAr
                                 ? 'إخفاء التلميح'
@@ -2168,8 +2169,8 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                                 ? '✅ استنتاج علمي سليم!'
                                 : '✅ Correct Evidence Analysis!'
                               : isAr
-                              ? '💡 إجابة غير دقيقة — راجع الدليل وحاول مجدداً'
-                              : '💡 Not Quite — Review the Clue & Try Again'}
+                              ? ' إجابة غير دقيقة — راجع الدليل وحاول مجدداً'
+                              : ' Not Quite — Review the Clue & Try Again'}
                           </div>
                           <p className="ms-feedback-text">{propFeedback.text}</p>
                           <button
@@ -2327,7 +2328,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                     </p>
                     {currentNode && config.npcs[currentNode.targetNpc] && (
                       <div className="ms-redirect-hint">
-                        <strong>🎯 {isAr ? 'توجيه المهمة الحالية:' : 'Current Step Guidance:'}</strong>
+                        <strong> {isAr ? 'توجيه المهمة الحالية:' : 'Current Step Guidance:'}</strong>
                         <p>{pick(currentNode.objectiveHint, lang)}</p>
                         <p className="small">
                           {isAr ? 'توجه في الغرفة ثلاثية الأبعاد إلى: ' : 'Walk in the 3D scene to: '}
@@ -2382,28 +2383,28 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
 
                   <div className="ms-summary-section safe-action">
                     <strong>
-                      🛡️ {isAr ? 'الممارسة الآمنة المطبقة:' : 'Safe Practice Demonstrated:'}
+                      <Icon name="shieldCheck" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'الممارسة الآمنة المطبقة:' : 'Safe Practice Demonstrated:'}
                     </strong>
                     <p>{pick(activeMission.safeActionDemonstrated, lang)}</p>
                   </div>
 
                   <div className="ms-summary-section takeaway">
                     <strong>
-                      💡 {isAr ? 'الخلاصة التثقيفية:' : 'Key Educational Takeaway:'}
+                      <Icon name="lightbulb" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'الخلاصة التثقيفية:' : 'Key Educational Takeaway:'}
                     </strong>
                     <p>{pick(activeMission.educationalTakeaway, lang)}</p>
                   </div>
 
                   <div className="ms-summary-section escalation">
                     <strong>
-                      🚑 {isAr ? 'حدود الأمان والتصعيد الطبي:' : 'Safety & Clinical Escalation:'}
+                      <Icon name="hospital" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'حدود الأمان والتصعيد الطبي:' : 'Safety & Clinical Escalation:'}
                     </strong>
                     <p>{pick(activeMission.escalationGuidance, lang)}</p>
                   </div>
 
                   <div className="ms-decisions-review">
                     <strong>
-                      📋 {isAr ? 'مراجعة قراراتك:' : 'Decision Debrief:'}
+                      <Icon name="clipboardList" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'مراجعة قراراتك:' : 'Decision Debrief:'}
                     </strong>
                     <ul className="ms-decision-list">
                       {decisionLog.map((item, idx) => (
@@ -2431,7 +2432,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                   </div>
 
                   <div className="ms-sources-box">
-                    <strong>📚 {isAr ? 'المصادر المرجعية:' : 'Evidence-Based References:'}</strong>
+                    <strong> {isAr ? 'المصادر المرجعية:' : 'Evidence-Based References:'}</strong>
                     <ul>
                       {activeMission.sources.map((src, i) => (
                         <li key={i}>
@@ -2450,7 +2451,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                     className="btn ghost"
                     onClick={restartCurrentMission}
                   >
-                    🔄 {isAr ? 'إعادة لعب هذه المهمة' : 'Replay Mission'}
+                    <Icon name="refreshCw" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إعادة لعب هذه المهمة' : 'Replay Mission'}
                   </button>
 
                   {(() => {
@@ -2702,7 +2703,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
         <section className="ms-session-bar">
           <div className="ms-badges-row">
             <strong>
-              🏅{' '}
+              <Icon name="star" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
               {isAr
                 ? `أوسمة المهام (${completedCount}/${totalMissions}):`
                 : `Mission Badges (${completedCount}/${totalMissions}):`}
