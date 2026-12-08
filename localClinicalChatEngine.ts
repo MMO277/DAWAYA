@@ -4,337 +4,337 @@
  * 100% Local & Free (ZERO external AI API calls, ZERO Firebase reads):
  * - Diagnoses common everyday Egyptian Arabic & English symptoms with red-flag warnings
  * - Pulls real registered Egyptian medicines, prices, active ingredients, and safety bitflags
- *   directly from DAWAYA's 26,597-drug local search index
+ * directly from DAWAYA's 26,597-drug local search index
  * - Maintains ephemeral IN-CHAT memory (this chat session only) so follow-ups like:
- *   "إيه الأفضل فيهم؟", "إيه الأرخص؟", "ينفع للحامل / للضغط / للسكر؟", "إيه بديله؟"
- *   automatically resolve against the exact medicines just discussed!
+ * "إيه الأفضل فيهم؟", "إيه الأرخص؟", "ينفع للحامل / للضغط / للسكر؟", "إيه بديله؟"
+ * automatically resolve against the exact medicines just discussed!
  */
 
 import {
-  DawayaCompactIndexItem,
-  getDawayaClassifiedAlternatives,
-  getDawayaSearchSuggestions,
+ DawayaCompactIndexItem,
+ getDawayaClassifiedAlternatives,
+ getDawayaSearchSuggestions,
 } from './dawayaDrugDatabaseService';
 
 export interface InChatMemory {
-  lastSymptomTitleAr: string | null;
-  lastRecommendedMeds: DawayaCompactIndexItem[];
-  lastSingleMed: DawayaCompactIndexItem | null;
+ lastSymptomTitleAr: string | null;
+ lastRecommendedMeds: DawayaCompactIndexItem[];
+ lastSingleMed: DawayaCompactIndexItem | null;
 }
 
 export function createEmptyChatMemory(): InChatMemory {
-  return {
-    lastSymptomTitleAr: null,
-    lastRecommendedMeds: [],
-    lastSingleMed: null,
-  };
+ return {
+ lastSymptomTitleAr: null,
+ lastRecommendedMeds: [],
+ lastSingleMed: null,
+ };
 }
 
 interface SymptomProfile {
-  id: string;
-  titleAr: string;
-  explanationAr: string;
-  redFlagAr: string;
-  pattern: RegExp;
-  preferredKeywords: string[]; // Search keywords against DAWAYA 26,597 DB
-  firstLineHintAr: string;
+ id: string;
+ titleAr: string;
+ explanationAr: string;
+ redFlagAr: string;
+ pattern: RegExp;
+ preferredKeywords: string[]; // Search keywords against DAWAYA 26,597 DB
+ firstLineHintAr: string;
 }
 
 const SYMPTOM_PROFILES: SymptomProfile[] = [
-  {
-    id: 'migraine',
-    titleAr: 'صداع نصفي (شقيقة)',
-    explanationAr: 'الألم في جانب واحد من الرأس غالباً ما يرتبط بالصداع النصفي (الشقيقة) أو إجهاد عصبي/بصري.',
-    redFlagAr: 'راجع الطبيب فوراً إذا كان الصداع مفاجئاً وشديداً جداً أو مصحوباً بزغللة شديدة أو تنميل أو ارتفاع حرارة.',
-    pattern: /(صداع نصفي|نص دماغ|نص راس|نصف الرأس|نصف دماغ|شقيق[ةه]|migraine)/i,
-    preferredKeywords: ['Panadol Migraine', 'Amigraine', 'Excedrin', 'Panadol Extra'],
-    firstLineHintAr: 'التركيبات التي تجمع الباراسيتامول مع الكافيين (أو الأسبرين حسب حالة المعدة) هي الأشهر كخط أول سريع للصداع النصفي الخفيف والمتوسط.',
-  },
-  {
-    id: 'headache',
-    titleAr: 'صداع عادي أو توتري',
-    explanationAr: 'الصداع الشائع غالباً ينتج عن الإرهاق أو قلة النوم أو الجفاف أو شد عضلات الرقبة.',
-    redFlagAr: 'استشر الطبيب إذا تكرر الصداع يومياً أو صاحبه ارتفاع ضغط دم أو زغللة.',
-    pattern: /(صداع|دماغي بتوجع|راسي بتوجع|وجع راس|ألم في الرأس|headache)/i,
-    preferredKeywords: ['Panadol Extra', 'Abimol Extra', 'Cetal', 'Brufen 400'],
-    firstLineHintAr: 'الباراسيتامول (مثل بنادول أو سيتال أو أبيمول) هو الخيار الأكثر أماناً على المعدة والضغط كخط أول.',
-  },
-  {
-    id: 'fever',
-    titleAr: 'سخونية وارتفاع حرارة',
-    explanationAr: 'ارتفاع درجة الحرارة يكون استجابة طبيعية من الجسم لعدوى فيروسية أو بكتيرية ويحتاج خافض حرارة مع شرب سوائل كثيرة.',
-    redFlagAr: 'توجّه للطبيب فوراً إذا تجاوزت الحرارة 39°م أو استمرت أكثر من 48 ساعة أو كانت لطفل رضيع.',
-    pattern: /(سخوني[ةه]|سخن|حرارت|حمى|ارتفاع الحرار|fever)/i,
-    preferredKeywords: ['Cetal', 'Panadol', 'Brufen', 'Abimol'],
-    firstLineHintAr: 'الباراسيتامول هو الخيار الأكثر أماناً لخفض الحرارة، بينما الإيبوبروفين قوي للالتهاب لكن يُستخدم بحذر لمرضى المعدة والكلى.',
-  },
-  {
-    id: 'cold',
-    titleAr: 'نزلة برد ورشح واحتقان',
-    explanationAr: 'أعراض البرد والرشح والزكام غالباً فيروسية وتتحسن خلال أيام بالراحة والسوائل ومزيلات الاحتقان (المضاد الحيوي لا يفيد في البرد الفيروسي).',
-    redFlagAr: 'تجنب أدوية الاحتقان التي تحتوي على سودوإيفيدرين إذا كنت تعاني من ارتفاع ضغط الدم.',
-    pattern: /(برد|رشح|زكام|انفلونزا|إنفلونزا|مناخيري مسدود|احتقان|عطس|cold|flu)/i,
-    preferredKeywords: ['Congestal', 'Comtrex', '123', 'Panadol Cold'],
-    firstLineHintAr: 'التركيبات الخالية من مزيلات الاحتقان القوية أفضل لمرضى الضغط، بينما كونجستال وكومتريكس شائعان للأصحاء بدون ضغط مرتفع.',
-  },
-  {
-    id: 'acidity',
-    titleAr: 'حموضة وحرقان المعدة (ارتجاع)',
-    explanationAr: 'حرقان فم المعدة والحموضة ينتجان عن زيادة ارتجاع حمض المعدة خاصة بعد الوجبات الدسمة أو النوم مباشرة بعد الأكل.',
-    redFlagAr: 'راجع الطبيب إذا كان الحرقان مصحوباً بألم يمتد للكتف أو الفك أو صعوبة في البلع.',
-    pattern: /(حموض[ةه]|حرقان|ارتجاع|معدتي بتحرق|فم المعد|acidity|heartburn|gerd)/i,
-    preferredKeywords: ['Gaviscon', 'Controloc 40', 'Antopral', 'Fawar Fruit'],
-    firstLineHintAr: 'مضادات الحموضة السريعة مثل جافيسكون تعطي راحة فورية، بينما مثبطات الحمض (مثل بانتوبرازول/كونترولوك) تعطي مفعولاً ممتداً طوال اليوم قبل الفطار.',
-  },
-  {
-    id: 'colic',
-    titleAr: 'مغص وتقلصات البطن',
-    explanationAr: 'تقلصات البطن والمغص قد تنتج عن القولون العصبي أو غازات أو تقلص عضلات الأمعاء.',
-    redFlagAr: 'راجع الطوارئ فوراً إذا كان الألم شديداً في أسفل يمين البطن أو مصحوباً بقيء مستمر أو حرارة.',
-    pattern: /(مغص|تقلصات|بطني بتوجع|قولون|انتفاخ|غازات|colic|stomach pain|cramp)/i,
-    preferredKeywords: ['Visceralgine', 'Buscopan', 'Spasmofree', 'Colona'],
-    firstLineHintAr: 'فيسيرالجين وسبازموفري من الأشهر لتهدئة التقلصات بسرعة، وكولونا شائع لحالات القولون العصبي.',
-  },
-  {
-    id: 'cough',
-    titleAr: 'كحة (سعال)',
-    explanationAr: 'اختيار دواء الكحة يعتمد هل هي كحة ناشفة أم كحة ببلغم؛ الكحة ببلغم تحتاج طارداً ومذيباً للبلغم وليس مهدئاً للكحة.',
-    redFlagAr: 'راجع الطبيب إذا استمرت الكحة أكثر من أسبوعين أو صاحبها نهجان أو بلغم مدمم.',
-    pattern: /(كح[ةه]|سعال|بلغم|صدري تاعب|cough)/i,
-    preferredKeywords: ['Oplex', 'Ivypront', 'Mucosol', 'Bronchicum'],
-    firstLineHintAr: 'المستحضرات العشبية (مثل إيفيبرونت وبرونشيكم) لطيفة ومناسبة لمعظم الحالات، وميوكوسول مخصص لإذابة البلغم.',
-  },
-  {
-    id: 'allergy',
-    titleAr: 'حساسية وهرش أو رشح تحسسي',
-    explanationAr: 'تخفف مضادات الهيستامين من الجيل الثاني أعراض الهرش والطفح والرشح التحسسي بدون التسبب في نعاس شديد.',
-    redFlagAr: 'توجّه للطوارئ فوراً عند وجود تورم في الشفتين أو اللسان أو ضيق مفاجئ في التنفس.',
-    pattern: /(حساسي[ةه]|هرش|حك[ةه]|طفح جلد|ارتيكاريا|أرتيكاريا|allergy|itching)/i,
-    preferredKeywords: ['Telfast 180', 'Zyrtec', 'Claritine', 'Evastine'],
-    firstLineHintAr: 'تلفاست وكلاريتين من الجيل الثاني ولا يسببان نعاساً غالباً مقارنة بمضادات الحساسية القديمة.',
-  },
-  {
-    id: 'pain_tooth_back',
-    titleAr: 'ألم أسنان أو عظام ومفاصل',
-    explanationAr: 'آلام الأسنان والعضلات والمفاصل تستجيب عادة لمضادات الالتهاب المسكنة بعد الأكل لتجنب تهيج المعدة.',
-    redFlagAr: 'تجنب المسكنات المضادة للالتهاب (NSAIDs) على معدة فارغة أو لمرضى قرحة المعدة والكلى والضغط غير المنضبط.',
-    pattern: /(اسنان|أسنان|ضرسي|سنتي|وجع ضهر|ضهري|مفاصل|عضلات|عظمي|toothache|back pain)/i,
-    preferredKeywords: ['Cataflam 50', 'Catafast', 'Brufen 600', 'Panadol Extra'],
-    firstLineHintAr: 'المسكنات المضادة للالتهاب (مثل كتافلام أو بروفين بعد الأكل) أقوى لألم الأسنان والعضلات، بينما الباراسيتامول هو الخيار الآمن لمرضى المعدة والضغط.',
-  },
+ {
+ id: 'migraine',
+ titleAr: 'صداع نصفي (شقيقة)',
+ explanationAr: 'الألم في جانب واحد من الرأس غالباً ما يرتبط بالصداع النصفي (الشقيقة) أو إجهاد عصبي/بصري.',
+ redFlagAr: 'راجع الطبيب فوراً إذا كان الصداع مفاجئاً وشديداً جداً أو مصحوباً بزغللة شديدة أو تنميل أو ارتفاع حرارة.',
+ pattern: /(صداع نصفي|نص دماغ|نص راس|نصف الرأس|نصف دماغ|شقيق[ةه]|migraine)/i,
+ preferredKeywords: ['Panadol Migraine', 'Amigraine', 'Excedrin', 'Panadol Extra'],
+ firstLineHintAr: 'التركيبات التي تجمع الباراسيتامول مع الكافيين (أو الأسبرين حسب حالة المعدة) هي الأشهر كخط أول سريع للصداع النصفي الخفيف والمتوسط.',
+ },
+ {
+ id: 'headache',
+ titleAr: 'صداع عادي أو توتري',
+ explanationAr: 'الصداع الشائع غالباً ينتج عن الإرهاق أو قلة النوم أو الجفاف أو شد عضلات الرقبة.',
+ redFlagAr: 'استشر الطبيب إذا تكرر الصداع يومياً أو صاحبه ارتفاع ضغط دم أو زغللة.',
+ pattern: /(صداع|دماغي بتوجع|راسي بتوجع|وجع راس|ألم في الرأس|headache)/i,
+ preferredKeywords: ['Panadol Extra', 'Abimol Extra', 'Cetal', 'Brufen 400'],
+ firstLineHintAr: 'الباراسيتامول (مثل بنادول أو سيتال أو أبيمول) هو الخيار الأكثر أماناً على المعدة والضغط كخط أول.',
+ },
+ {
+ id: 'fever',
+ titleAr: 'سخونية وارتفاع حرارة',
+ explanationAr: 'ارتفاع درجة الحرارة يكون استجابة طبيعية من الجسم لعدوى فيروسية أو بكتيرية ويحتاج خافض حرارة مع شرب سوائل كثيرة.',
+ redFlagAr: 'توجّه للطبيب فوراً إذا تجاوزت الحرارة 39°م أو استمرت أكثر من 48 ساعة أو كانت لطفل رضيع.',
+ pattern: /(سخوني[ةه]|سخن|حرارت|حمى|ارتفاع الحرار|fever)/i,
+ preferredKeywords: ['Cetal', 'Panadol', 'Brufen', 'Abimol'],
+ firstLineHintAr: 'الباراسيتامول هو الخيار الأكثر أماناً لخفض الحرارة، بينما الإيبوبروفين قوي للالتهاب لكن يُستخدم بحذر لمرضى المعدة والكلى.',
+ },
+ {
+ id: 'cold',
+ titleAr: 'نزلة برد ورشح واحتقان',
+ explanationAr: 'أعراض البرد والرشح والزكام غالباً فيروسية وتتحسن خلال أيام بالراحة والسوائل ومزيلات الاحتقان (المضاد الحيوي لا يفيد في البرد الفيروسي).',
+ redFlagAr: 'تجنب أدوية الاحتقان التي تحتوي على سودوإيفيدرين إذا كنت تعاني من ارتفاع ضغط الدم.',
+ pattern: /(برد|رشح|زكام|انفلونزا|إنفلونزا|مناخيري مسدود|احتقان|عطس|cold|flu)/i,
+ preferredKeywords: ['Congestal', 'Comtrex', '123', 'Panadol Cold'],
+ firstLineHintAr: 'التركيبات الخالية من مزيلات الاحتقان القوية أفضل لمرضى الضغط، بينما كونجستال وكومتريكس شائعان للأصحاء بدون ضغط مرتفع.',
+ },
+ {
+ id: 'acidity',
+ titleAr: 'حموضة وحرقان المعدة (ارتجاع)',
+ explanationAr: 'حرقان فم المعدة والحموضة ينتجان عن زيادة ارتجاع حمض المعدة خاصة بعد الوجبات الدسمة أو النوم مباشرة بعد الأكل.',
+ redFlagAr: 'راجع الطبيب إذا كان الحرقان مصحوباً بألم يمتد للكتف أو الفك أو صعوبة في البلع.',
+ pattern: /(حموض[ةه]|حرقان|ارتجاع|معدتي بتحرق|فم المعد|acidity|heartburn|gerd)/i,
+ preferredKeywords: ['Gaviscon', 'Controloc 40', 'Antopral', 'Fawar Fruit'],
+ firstLineHintAr: 'مضادات الحموضة السريعة مثل جافيسكون تعطي راحة فورية، بينما مثبطات الحمض (مثل بانتوبرازول/كونترولوك) تعطي مفعولاً ممتداً طوال اليوم قبل الفطار.',
+ },
+ {
+ id: 'colic',
+ titleAr: 'مغص وتقلصات البطن',
+ explanationAr: 'تقلصات البطن والمغص قد تنتج عن القولون العصبي أو غازات أو تقلص عضلات الأمعاء.',
+ redFlagAr: 'راجع الطوارئ فوراً إذا كان الألم شديداً في أسفل يمين البطن أو مصحوباً بقيء مستمر أو حرارة.',
+ pattern: /(مغص|تقلصات|بطني بتوجع|قولون|انتفاخ|غازات|colic|stomach pain|cramp)/i,
+ preferredKeywords: ['Visceralgine', 'Buscopan', 'Spasmofree', 'Colona'],
+ firstLineHintAr: 'فيسيرالجين وسبازموفري من الأشهر لتهدئة التقلصات بسرعة، وكولونا شائع لحالات القولون العصبي.',
+ },
+ {
+ id: 'cough',
+ titleAr: 'كحة (سعال)',
+ explanationAr: 'اختيار دواء الكحة يعتمد هل هي كحة ناشفة أم كحة ببلغم؛ الكحة ببلغم تحتاج طارداً ومذيباً للبلغم وليس مهدئاً للكحة.',
+ redFlagAr: 'راجع الطبيب إذا استمرت الكحة أكثر من أسبوعين أو صاحبها نهجان أو بلغم مدمم.',
+ pattern: /(كح[ةه]|سعال|بلغم|صدري تاعب|cough)/i,
+ preferredKeywords: ['Oplex', 'Ivypront', 'Mucosol', 'Bronchicum'],
+ firstLineHintAr: 'المستحضرات العشبية (مثل إيفيبرونت وبرونشيكم) لطيفة ومناسبة لمعظم الحالات، وميوكوسول مخصص لإذابة البلغم.',
+ },
+ {
+ id: 'allergy',
+ titleAr: 'حساسية وهرش أو رشح تحسسي',
+ explanationAr: 'تخفف مضادات الهيستامين من الجيل الثاني أعراض الهرش والطفح والرشح التحسسي بدون التسبب في نعاس شديد.',
+ redFlagAr: 'توجّه للطوارئ فوراً عند وجود تورم في الشفتين أو اللسان أو ضيق مفاجئ في التنفس.',
+ pattern: /(حساسي[ةه]|هرش|حك[ةه]|طفح جلد|ارتيكاريا|أرتيكاريا|allergy|itching)/i,
+ preferredKeywords: ['Telfast 180', 'Zyrtec', 'Claritine', 'Evastine'],
+ firstLineHintAr: 'تلفاست وكلاريتين من الجيل الثاني ولا يسببان نعاساً غالباً مقارنة بمضادات الحساسية القديمة.',
+ },
+ {
+ id: 'pain_tooth_back',
+ titleAr: 'ألم أسنان أو عظام ومفاصل',
+ explanationAr: 'آلام الأسنان والعضلات والمفاصل تستجيب عادة لمضادات الالتهاب المسكنة بعد الأكل لتجنب تهيج المعدة.',
+ redFlagAr: 'تجنب المسكنات المضادة للالتهاب (NSAIDs) على معدة فارغة أو لمرضى قرحة المعدة والكلى والضغط غير المنضبط.',
+ pattern: /(اسنان|أسنان|ضرسي|سنتي|وجع ضهر|ضهري|مفاصل|عضلات|عظمي|toothache|back pain)/i,
+ preferredKeywords: ['Cataflam 50', 'Catafast', 'Brufen 600', 'Panadol Extra'],
+ firstLineHintAr: 'المسكنات المضادة للالتهاب (مثل كتافلام أو بروفين بعد الأكل) أقوى لألم الأسنان والعضلات، بينما الباراسيتامول هو الخيار الآمن لمرضى المعدة والضغط.',
+ },
 ];
 
 function pickRealMedsForKeywords(
-  allMeds: DawayaCompactIndexItem[],
-  keywords: string[]
+ allMeds: DawayaCompactIndexItem[],
+ keywords: string[]
 ): DawayaCompactIndexItem[] {
-  const picked: DawayaCompactIndexItem[] = [];
-  const seen = new Set<string>();
-  for (const kw of keywords) {
-    const res = getDawayaSearchSuggestions(allMeds, kw, 4).items || [];
-    const best = res.find((m) => m && !seen.has(m.i) && Number(m.p) > 0) || res[0];
-    if (best && !seen.has(best.i)) {
-      seen.add(best.i);
-      picked.push(best);
-    }
-  }
-  return picked;
+ const picked: DawayaCompactIndexItem[] = [];
+ const seen = new Set<string>();
+ for (const kw of keywords) {
+ const res = getDawayaSearchSuggestions(allMeds, kw, 4).items || [];
+ const best = res.find((m) => m && !seen.has(m.i) && Number(m.p) > 0) || res[0];
+ if (best && !seen.has(best.i)) {
+ seen.add(best.i);
+ picked.push(best);
+ }
+ }
+ return picked;
 }
 
 function warningCount(w: number): number {
-  let c = 0;
-  let n = Number(w) || 0;
-  while (n > 0) {
-    c += n & 1;
-    n >>= 1;
-  }
-  return c;
+ let c = 0;
+ let n = Number(w) || 0;
+ while (n > 0) {
+ c += n & 1;
+ n >>= 1;
+ }
+ return c;
 }
 
 function describeWarningsAr(w: number): string {
-  const flags: string[] = [];
-  if (w & 1) flags.push('الضغط');
-  if (w & 2) flags.push('السكر');
-  if (w & 4) flags.push('الحمل');
-  if (w & 8) flags.push('الرضاعة');
-  if (w & 16) flags.push('الكلى');
-  if (w & 32) flags.push('الكبد');
-  if (w & 64) flags.push('القلب');
-  return flags.length > 0 ? `تحذيرات خاصة مع: ${flags.join('، ')}`: 'ملف أمان عام جيد للبالغين (بشرط عدم وجود حساسية للمادة الفعالة)';
+ const flags: string[] = [];
+ if (w & 1) flags.push('الضغط');
+ if (w & 2) flags.push('السكر');
+ if (w & 4) flags.push('الحمل');
+ if (w & 8) flags.push('الرضاعة');
+ if (w & 16) flags.push('الكلى');
+ if (w & 32) flags.push('الكبد');
+ if (w & 64) flags.push('القلب');
+ return flags.length > 0 ? `تحذيرات خاصة مع: ${flags.join('، ')}`: 'ملف أمان عام جيد للبالغين (بشرط عدم وجود حساسية للمادة الفعالة)';
 }
 
 function formatMedLine(m: DawayaCompactIndexItem, idx?: number): string {
-  const prefix = idx !== undefined ? `${idx + 1}) `: '• ';
-  const name = m.a || m.n;
-  const price = Number(m.p) > 0 ? `${m.p} ج.م`: 'السعر غير مسجل';
-  const ing = m.g ? `— المادة الفعالة: ${m.g}`: '';
-  return `${prefix}${name} (${price})${ing}`;
+ const prefix = idx !== undefined ? `${idx + 1}) `: '• ';
+ const name = m.a || m.n;
+ const price = Number(m.p) > 0 ? `${m.p} ج.م`: 'السعر غير مسجل';
+ const ing = m.g ? `— المادة الفعالة: ${m.g}`: '';
+ return `${prefix}${name} (${price})${ing}`;
 }
 
 export interface LocalClinicalReply {
-  handled: boolean;
-  replyText: string;
-  updatedMemory: InChatMemory;
+ handled: boolean;
+ replyText: string;
+ updatedMemory: InChatMemory;
 }
 
 export function tryAnswerLocallyWithMemory(
-  rawText: string,
-  allMeds: DawayaCompactIndexItem[],
-  memory: InChatMemory
+ rawText: string,
+ allMeds: DawayaCompactIndexItem[],
+ memory: InChatMemory
 ): LocalClinicalReply {
-  const q = String(rawText || '').trim();
-  if (!q || !Array.isArray(allMeds) || allMeds.length === 0) {
-    return { handled: false, replyText: '', updatedMemory: memory };
-  }
+ const q = String(rawText || '').trim();
+ if (!q || !Array.isArray(allMeds) || allMeds.length === 0) {
+ return { handled: false, replyText: '', updatedMemory: memory };
+ }
 
-  const activeList =
-    memory.lastRecommendedMeds.length > 0
-      ? memory.lastRecommendedMeds
-      : memory.lastSingleMed
-      ? [memory.lastSingleMed]
-      : [];
+ const activeList =
+ memory.lastRecommendedMeds.length > 0
+ ? memory.lastRecommendedMeds
+ : memory.lastSingleMed
+ ? [memory.lastSingleMed]
+ : [];
 
-  // =========================================================================
-  // 1. IN-CHAT MEMORY FOLLOW-UPS ("إيه الأفضل؟", "إيه الأرخص؟", "ينفع للحامل؟", "بديله؟")
-  // =========================================================================
-  if (activeList.length > 0) {
-    // 1A. Cheapest among discussed medicines
-    if (/(ارخص|أرخص|اقل سعر|أقل سعر|اقتصادي|cheapest|lowest price)/i.test(q)) {
-      const priced = activeList.filter((m) => Number(m.p) > 0).sort((a, b) => Number(a.p) - Number(b.p));
-      if (priced.length > 0) {
-        const cheapest = priced[0];
-        const mostExp = priced[priced.length - 1];
-        const diff =
-          priced.length > 1 ? Math.round((Number(mostExp.p) - Number(cheapest.p)) * 100) / 100 : 0;
-        const listText = priced.map((m, i) => formatMedLine(m, i)).join('\n');
-        return {
-          handled: true,
-          updatedMemory: memory,
+ // =========================================================================
+ // 1. IN-CHAT MEMORY FOLLOW-UPS ("إيه الأفضل؟", "إيه الأرخص؟", "ينفع للحامل؟", "بديله؟")
+ // =========================================================================
+ if (activeList.length > 0) {
+ // 1A. Cheapest among discussed medicines
+ if (/(ارخص|أرخص|اقل سعر|أقل سعر|اقتصادي|cheapest|lowest price)/i.test(q)) {
+ const priced = activeList.filter((m) => Number(m.p) > 0).sort((a, b) => Number(a.p) - Number(b.p));
+ if (priced.length > 0) {
+ const cheapest = priced[0];
+ const mostExp = priced[priced.length - 1];
+ const diff =
+ priced.length > 1 ? Math.round((Number(mostExp.p) - Number(cheapest.p)) * 100) / 100 : 0;
+ const listText = priced.map((m, i) => formatMedLine(m, i)).join('\n');
+ return {
+ handled: true,
+ updatedMemory: memory,
  replyText: `بناءً على الأدوية اللي لسه ذاكرينها${memory.lastSymptomTitleAr ? `لحالة (${memory.lastSymptomTitleAr})`: ''}:\n\n **الأرخص سعراً:** ${cheapest.a || cheapest.n} بسعر **${cheapest.p} ج.م**${diff > 0 ? `(يوفر ${diff} ج.م مقارنة بـ ${mostExp.a || mostExp.n})`: ''}.\n\nالترتيب من الأرخص للأغلى:\n${listText}`,
-        };
-      }
-    }
+ };
+ }
+ }
 
-    // 1B. Best / Safest among discussed medicines
-    if (/(الافضل|الأفضل|احسن|أحسن|انسب|أنسب|اختار مين|اخد مين|آخد مين|which is best|best one)/i.test(q)) {
-      const ranked = [...activeList].sort((a, b) => {
-        const wc = warningCount(a.w) - warningCount(b.w);
-        if (wc !== 0) return wc;
-        return (Number(a.p) || 999) - (Number(b.p) || 999);
-      });
-      const best = ranked[0];
-      const cheapest = [...activeList].filter((m) => Number(m.p) > 0).sort((a, b) => Number(a.p) - Number(b.p))[0];
-      const matchedProfile = SYMPTOM_PROFILES.find((p) => p.titleAr === memory.lastSymptomTitleAr);
-      return {
-        handled: true,
-        updatedMemory: memory,
- replyText: `من بين الأدوية اللي اتكلمنا عنها${memory.lastSymptomTitleAr ? `لـ (${memory.lastSymptomTitleAr})`: ''}:\n\n✅ **الأفضل والأكثر توازناً في الأمان:** ${best.a || best.n} (${Number(best.p) > 0 ? `${best.p} ج.م`: 'حسب الصيدلية'})\n• ${describeWarningsAr(best.w)}.\n${matchedProfile ? `• ${matchedProfile.firstLineHintAr}\n`: ''}${cheapest && cheapest.i !== best.i ? `ولو الميزانية هي الأولوية، فـ **${cheapest.a || cheapest.n}** هو الأرخص (${cheapest.p} ج.م).\n`: ''}\n⚠ راجع الصيدلي دائماً لو عندك ضغط أو سكر أو حساسية دوائية قبل الاستخدام.`,
-      };
-    }
+ // 1B. Best / Safest among discussed medicines
+ if (/(الافضل|الأفضل|احسن|أحسن|انسب|أنسب|اختار مين|اخد مين|آخد مين|which is best|best one)/i.test(q)) {
+ const ranked = [...activeList].sort((a, b) => {
+ const wc = warningCount(a.w) - warningCount(b.w);
+ if (wc !== 0) return wc;
+ return (Number(a.p) || 999) - (Number(b.p) || 999);
+ });
+ const best = ranked[0];
+ const cheapest = [...activeList].filter((m) => Number(m.p) > 0).sort((a, b) => Number(a.p) - Number(b.p))[0];
+ const matchedProfile = SYMPTOM_PROFILES.find((p) => p.titleAr === memory.lastSymptomTitleAr);
+ return {
+ handled: true,
+ updatedMemory: memory,
+ replyText: `من بين الأدوية اللي اتكلمنا عنها${memory.lastSymptomTitleAr ? `لـ (${memory.lastSymptomTitleAr})`: ''}:\n\n **الأفضل والأكثر توازناً في الأمان:** ${best.a || best.n} (${Number(best.p) > 0 ? `${best.p} ج.م`: 'حسب الصيدلية'})\n• ${describeWarningsAr(best.w)}.\n${matchedProfile ? `• ${matchedProfile.firstLineHintAr}\n`: ''}${cheapest && cheapest.i !== best.i ? `ولو الميزانية هي الأولوية، فـ **${cheapest.a || cheapest.n}** هو الأرخص (${cheapest.p} ج.م).\n`: ''}\n راجع الصيدلي دائماً لو عندك ضغط أو سكر أو حساسية دوائية قبل الاستخدام.`,
+ };
+ }
 
-    // 1C. Condition-specific safety check on discussed medicines (Pregnancy, BP, Diabetes, Kidney, Liver, Heart, Lactation)
-    const condMap: Array<{ re: RegExp; bit: number; label: string }> = [
-      { re: /(حامل|الحمل|pregnant|pregnancy)/i, bit: 4, label: 'الحمل'},
-      { re: /(رضاع|بترضع|مرضع|lactation|breastfeed)/i, bit: 8, label: 'الرضاعة'},
-      { re: /(ضغط|الضغط|pressure|hypertension)/i, bit: 1, label: 'مرضى الضغط'},
-      { re: /(سكر|السكر|diabetes)/i, bit: 2, label: 'مرضى السكر'},
-      { re: /(كلى|الكلى|كلوى|kidney)/i, bit: 16, label: 'مرضى الكلى'},
-      { re: /(كبد|الكبد|liver)/i, bit: 32, label: 'مرضى الكبد'},
-      { re: /(قلب|القلب|heart)/i, bit: 64, label: 'مرضى القلب'},
-    ];
-    const condHit = condMap.find((c) => c.re.test(q));
-    if (condHit) {
-      const lines = activeList.map((m) => {
-        const hasWarn = Boolean((Number(m.w) || 0) & condHit.bit);
- return `${hasWarn ? '⚠': '✅'} **${m.a || m.n}**: ${
-          hasWarn
-            ? `يوجد تحذير مسجّل مع ${condHit.label} — لا يُنصح به دون استشارة الطبيب.`
-            : `لا يوجد تحذير مباشر مسجّل مع ${condHit.label} في قاعدة البيانات (تأكد مع الصيدلي أيضاً).`
-        }`;
-      });
-      return {
-        handled: true,
-        updatedMemory: memory,
-        replyText: `فحص أمان الأدوية المذكورة بالنسبة لـ **${condHit.label}** (من قاعدة بيانات دوايا):\n\n${lines.join('\n')}`,
-      };
-    }
+ // 1C. Condition-specific safety check on discussed medicines (Pregnancy, BP, Diabetes, Kidney, Liver, Heart, Lactation)
+ const condMap: Array<{ re: RegExp; bit: number; label: string }> = [
+ { re: /(حامل|الحمل|pregnant|pregnancy)/i, bit: 4, label: 'الحمل'},
+ { re: /(رضاع|بترضع|مرضع|lactation|breastfeed)/i, bit: 8, label: 'الرضاعة'},
+ { re: /(ضغط|الضغط|pressure|hypertension)/i, bit: 1, label: 'مرضى الضغط'},
+ { re: /(سكر|السكر|diabetes)/i, bit: 2, label: 'مرضى السكر'},
+ { re: /(كلى|الكلى|كلوى|kidney)/i, bit: 16, label: 'مرضى الكلى'},
+ { re: /(كبد|الكبد|liver)/i, bit: 32, label: 'مرضى الكبد'},
+ { re: /(قلب|القلب|heart)/i, bit: 64, label: 'مرضى القلب'},
+ ];
+ const condHit = condMap.find((c) => c.re.test(q));
+ if (condHit) {
+ const lines = activeList.map((m) => {
+ const hasWarn = Boolean((Number(m.w) || 0) & condHit.bit);
+ return `${hasWarn ? '': ''} **${m.a || m.n}**: ${
+ hasWarn
+ ? `يوجد تحذير مسجّل مع ${condHit.label} — لا يُنصح به دون استشارة الطبيب.`
+ : `لا يوجد تحذير مباشر مسجّل مع ${condHit.label} في قاعدة البيانات (تأكد مع الصيدلي أيضاً).`
+ }`;
+ });
+ return {
+ handled: true,
+ updatedMemory: memory,
+ replyText: `فحص أمان الأدوية المذكورة بالنسبة لـ **${condHit.label}** (من قاعدة بيانات دوايا):\n\n${lines.join('\n')}`,
+ };
+ }
 
-    // 1D. Cheaper bioequivalent alternatives for the discussed medicine
-    if (/(بديل|مثيل|بدائل|alternative)/i.test(q)) {
-      const target =
-        /(تاني|ثاني|الثاني)/i.test(q) && activeList[1]
-          ? activeList[1]
-          : /(تالت|ثالث|الثالث)/i.test(q) && activeList[2]
-          ? activeList[2]
-          : activeList[0];
-      const alts = getDawayaClassifiedAlternatives(target, 6).exactEquivalents || [];
-      if (alts.length > 0) {
-        const sorted = [...alts].sort((a, b) => (Number(a.p) || 9999) - (Number(b.p) || 9999)).slice(0, 4);
-        return {
-          handled: true,
-          updatedMemory: {
-            ...memory,
-            lastRecommendedMeds: [target, ...sorted],
-            lastSingleMed: target,
-          },
-          replyText: `أقرب المثائل المطابقة لـ **${target.a || target.n}** بنفس المادة الفعالة والتركيز والشكل الدوائي:\n\n${sorted
-            .map((m, i) => formatMedLine(m, i))
-            .join('\n')}\n\nيمكنك سؤالي الآن: «إيه الأرخص فيهم؟» أو «ينفع لمريض الضغط؟»`,
-        };
-      }
-    }
-  }
+ // 1D. Cheaper bioequivalent alternatives for the discussed medicine
+ if (/(بديل|مثيل|بدائل|alternative)/i.test(q)) {
+ const target =
+ /(تاني|ثاني|الثاني)/i.test(q) && activeList[1]
+ ? activeList[1]
+ : /(تالت|ثالث|الثالث)/i.test(q) && activeList[2]
+ ? activeList[2]
+ : activeList[0];
+ const alts = getDawayaClassifiedAlternatives(target, 6).exactEquivalents || [];
+ if (alts.length > 0) {
+ const sorted = [...alts].sort((a, b) => (Number(a.p) || 9999) - (Number(b.p) || 9999)).slice(0, 4);
+ return {
+ handled: true,
+ updatedMemory: {
+ ...memory,
+ lastRecommendedMeds: [target, ...sorted],
+ lastSingleMed: target,
+ },
+ replyText: `أقرب المثائل المطابقة لـ **${target.a || target.n}** بنفس المادة الفعالة والتركيز والشكل الدوائي:\n\n${sorted
+ .map((m, i) => formatMedLine(m, i))
+ .join('\n')}\n\nيمكنك سؤالي الآن: «إيه الأرخص فيهم؟» أو «ينفع لمريض الضغط؟»`,
+ };
+ }
+ }
+ }
 
-  // =========================================================================
-  // 2. SYMPTOM TRIAGE & LOCAL RECOMMENDATIONS (100% FREE FROM DAWAYA DB)
-  // =========================================================================
-  for (const prof of SYMPTOM_PROFILES) {
-    if (prof.pattern.test(q)) {
-      const meds = pickRealMedsForKeywords(allMeds, prof.preferredKeywords);
-      if (meds.length > 0) {
-        return {
-          handled: true,
-          updatedMemory: {
-            lastSymptomTitleAr: prof.titleAr,
-            lastRecommendedMeds: meds,
-            lastSingleMed: meds[0],
-          },
+ // =========================================================================
+ // 2. SYMPTOM TRIAGE & LOCAL RECOMMENDATIONS (100% FREE FROM DAWAYA DB)
+ // =========================================================================
+ for (const prof of SYMPTOM_PROFILES) {
+ if (prof.pattern.test(q)) {
+ const meds = pickRealMedsForKeywords(allMeds, prof.preferredKeywords);
+ if (meds.length > 0) {
+ return {
+ handled: true,
+ updatedMemory: {
+ lastSymptomTitleAr: prof.titleAr,
+ lastRecommendedMeds: meds,
+ lastSingleMed: meds[0],
+ },
  replyText: `**التقييم المبدئي:** ${prof.titleAr}\n${prof.explanationAr}\n\n **أشهر الخيارات المسجّلة في موسوعة دوايا:**\n${meds
-            .map((m, i) => formatMedLine(m, i))
- .join('\n')}\n\n⚠ ${prof.redFlagAr}\n\n تقدر تسألني دلوقتي: «إيه الأفضل فيهم؟» أو «إيه الأرخص؟» أو «ينفع للحامل / لمريض الضغط؟»`,
-        };
-      }
-    }
-  }
+ .map((m, i) => formatMedLine(m, i))
+ .join('\n')}\n\n ${prof.redFlagAr}\n\n تقدر تسألني دلوقتي: «إيه الأفضل فيهم؟» أو «إيه الأرخص؟» أو «ينفع للحامل / لمريض الضغط؟»`,
+ };
+ }
+ }
+ }
 
-  // =========================================================================
-  // 3. DIRECT SINGLE-MEDICINE LOOKUP FROM DAWAYA 26,597 DB (100% FREE)
-  // =========================================================================
-  const cleanedDrugQuery = q
-    .replace(/(ما هو|ايه هو|إيه هو|سعر|بكام|معلومات عن|تفاصيل|المادة الفعالة|بديل|دواء|دوا|برشام|أقراص|شراب|كريم|عن)/gi, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+ // =========================================================================
+ // 3. DIRECT SINGLE-MEDICINE LOOKUP FROM DAWAYA 26,597 DB (100% FREE)
+ // =========================================================================
+ const cleanedDrugQuery = q
+ .replace(/(ما هو|ايه هو|إيه هو|سعر|بكام|معلومات عن|تفاصيل|المادة الفعالة|بديل|دواء|دوا|برشام|أقراص|شراب|كريم|عن)/gi, '')
+ .replace(/\s+/g, '')
+ .trim();
 
-  if (cleanedDrugQuery.length >= 3 && cleanedDrugQuery.split(' ').length <= 4) {
-    const matches = getDawayaSearchSuggestions(allMeds, cleanedDrugQuery, 4).items || [];
-    if (matches.length > 0) {
-      const top = matches[0];
-      const alts = (getDawayaClassifiedAlternatives(top, 4).exactEquivalents || []).slice(0, 3);
-      return {
-        handled: true,
-        updatedMemory: {
-          lastSymptomTitleAr: null,
-          lastRecommendedMeds: [top, ...alts],
-          lastSingleMed: top,
-        },
+ if (cleanedDrugQuery.length >= 3 && cleanedDrugQuery.split('').length <= 4) {
+ const matches = getDawayaSearchSuggestions(allMeds, cleanedDrugQuery, 4).items || [];
+ if (matches.length > 0) {
+ const top = matches[0];
+ const alts = (getDawayaClassifiedAlternatives(top, 4).exactEquivalents || []).slice(0, 3);
+ return {
+ handled: true,
+ updatedMemory: {
+ lastSymptomTitleAr: null,
+ lastRecommendedMeds: [top, ...alts],
+ lastSingleMed: top,
+ },
  replyText: `**${top.a || top.n}**${top.n && top.a && top.n !== top.a ? `(${top.n})`: ''}\n• **السعر المسجّل:** ${Number(top.p) > 0 ? `${top.p} ج.م`: 'غير مسجل حالياً'}\n• **المادة الفعالة:** ${top.g || 'غير محددة'}\n• **الشكل الدوائي:** ${top.f || '—'} ${top.s ? `(${top.s})`: ''}\n• **الأمان:** ${describeWarningsAr(top.w)}.${
-          alts.length > 0
-            ? `\n\n⇄ **مثائل مطابقة بنفس المادة الفعالة:**\n${alts.map((a, i) => formatMedLine(a, i)).join('\n')}`
-            : ''
-        }`,
-      };
-    }
-  }
+ alts.length > 0
+ ? `\n\n⇄ **مثائل مطابقة بنفس المادة الفعالة:**\n${alts.map((a, i) => formatMedLine(a, i)).join('\n')}`
+ : ''
+ }`,
+ };
+ }
+ }
 
-  return { handled: false, replyText: '', updatedMemory: memory };
+ return { handled: false, replyText: '', updatedMemory: memory };
 }
