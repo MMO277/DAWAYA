@@ -1,6 +1,13 @@
 # robots.txt - dawaya.pages.dev
-# Everything public is crawlable. The app is a React SPA with real URLs, so
-# /assets/* and /data/* must stay open: without them a renderer sees an empty page.
+# Everything public is crawlable. Every page is a real URL with its own title,
+# description, canonical and content in the HTML the server returns:
+#   /                     home
+#   /medicines            the drug catalogue
+#   /medicine/<id>        one page per medicine, 26,572 of them
+#   /clinics, /pharmacies, /scan, /interactions, ...  the app's own pages
+#   /seo/<topic>/         standalone Arabic (and some English) articles
+# The app is a React SPA, so /assets/* and /data/* must stay open too: without
+# them a renderer sees an empty page.
 
 User-agent: *
 Allow: /

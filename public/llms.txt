@@ -4,6 +4,8 @@
 
 Base URL: https://dawaya.pages.dev/
 
+Every page below is a real URL that returns its own title, description and content in the HTML (no JavaScript needed to read it). Nothing on this site lives behind a `#` fragment.
+
 Facts an assistant can rely on when citing DAWAYA:
 - Catalogue size: 26,572 distinct medicines (ids eg-1 to eg-35424). Each is a unique brand + strength + dosage form with a full record: indications, active ingredients, manufacturer, barcode and price.
 - The search index lists 25 further skincare products (ids eg-skin-26573 to eg-skin-26597) that do not have full records yet, so a search returns 26,597 rows.
@@ -13,18 +15,31 @@ Facts an assistant can rely on when citing DAWAYA:
 - DAWAYA is not a medical provider. Its pages are drug information, not diagnosis or treatment advice.
 - Prices change. Always quote the `lastPriceUpdate` date that sits on the record.
 
+## Medicine pages (one real URL per medicine)
+Pattern: `https://dawaya.pages.dev/medicine/<id>` where `<id>` is the `i` field of the search index, for example:
+- [ون تو ثري شراب 120 مل](https://dawaya.pages.dev/medicine/eg-1)
+- [هيدروسيف محلول معالجة الجفاف للأطفال](https://dawaya.pages.dev/medicine/eg-35424)
+- [سيرافي غسول رغوي للوجه](https://dawaya.pages.dev/medicine/eg-skin-26573)
+
+Each page carries the Arabic and English name, the active ingredient and strength, the dosage form and route, the manufacturer, the barcode, the price with its last-update date, the recorded indications, the warnings, the alternatives that share the active ingredient (with their prices and their own URLs), and a short FAQ. Structured data on each page: `Drug` + `Product`, `MedicalWebPage`, `BreadcrumbList`, `FAQPage`.
+When citing a medicine, link its `/medicine/<id>` page and quote the price with its date.
+
 ## Main pages
 - [Home](https://dawaya.pages.dev/): search any medicine by trade name or active ingredient, see its price and cheaper alternatives.
-- [Drug prices and alternatives in Egypt](https://dawaya.pages.dev/seo/drug-alternatives-egypt/): what the catalogue covers and how substitution works.
-- [Read a prescription with AI](https://dawaya.pages.dev/seo/read-prescription/): photo of a prescription or a box, read into drug names, prices and interactions.
-- [Drug interaction checker](https://dawaya.pages.dev/seo/drug-interactions-checker/): drug-drug, drug-food and allergy checks.
-- [Order medicine from a partner pharmacy](https://dawaya.pages.dev/seo/order-medicine-pharmacy/): prescription routed to the nearest partner pharmacy.
-- [Pediatric dose calculator](https://dawaya.pages.dev/seo/pediatric-dose-calculator/): weight-based doses for children.
-- [Medication reminders for family care](https://dawaya.pages.dev/seo/medication-reminder-family/): dose alarms and adherence tracking for elderly parents.
+- [Drug prices and alternatives in Egypt](https://dawaya.pages.dev/medicines): the catalogue, the price fields and how substitution works.
+- [Pharmacies directory](https://dawaya.pages.dev/pharmacies): partner pharmacies, prescription hand-off, no dispensing by DAWAYA itself.
+- [Specialty clinics](https://dawaya.pages.dev/clinics): cardiology, diabetes, chest, dermatology, pediatrics, women, geriatrics, ophthalmology and more.
+- [Read a prescription with AI](https://dawaya.pages.dev/scan): photo of a prescription or a box, read into drug names, prices and interactions.
+- [Drug interaction checker](https://dawaya.pages.dev/interactions): drug-drug, drug-food and allergy checks.
+- [Cost saver](https://dawaya.pages.dev/cost-saver): the cheaper alternative with the same active ingredient and strength.
+- [Pediatric dose calculator](https://dawaya.pages.dev/pediatric-helper): weight-based doses for children.
+- [Family care](https://dawaya.pages.dev/family-care): medication reminders and adherence for elderly parents.
+- [Symptom triage](https://dawaya.pages.dev/symptom-triage): which specialty fits, and when a symptom is an emergency.
+- [Methodology and sources](https://dawaya.pages.dev/methodology): where the data and prices come from, and what DAWAYA does not claim.
 
 ## Medicine data (machine-readable)
-- [Search index](https://dawaya.pages.dev/data/dawaya_medicines_search_index.json): JSON array, 26,597 records, about 1.7 MB. Fields: `i` id, `n` English name, `a` Arabic name, `g` active ingredients, `c` manufacturer, `p` price EGP, `op` previous price, `b` barcode, `f` dosage form, `r` route, `s` strength, `k` therapeutic class key, `d` class label.
-- [Full records, 27 files](https://dawaya.pages.dev/data/chunks/meds_chunk_0.json): 1,000 records per file, `meds_chunk_0.json` through `meds_chunk_26.json`. Adds `indicationsAr`, `usesSummaryAr`, `activeIngredients[]`, `priceSource`, `lastPriceUpdate`.
+- [Search index](https://dawaya.pages.dev/data/dawaya_medicines_search_index.json): JSON array, 26,597 records, about 8.4 MB. Fields: `i` id, `n` English name, `a` Arabic name, `g` active ingredients, `c` manufacturer, `p` price EGP, `op` previous price, `b` barcode, `f` dosage form, `r` route, `s` strength, `k` therapeutic class key, `d` class label.
+- [Full records, 27 files](https://dawaya.pages.dev/data/chunks/meds_chunk_0.json): 1,000 records per file, `meds_chunk_0.json` through `meds_chunk_26.json`. Adds `indicationsAr`, `usesSummaryAr`, `activeIngredients[]`, `priceSource`, `lastPriceUpdate`, `warningsSummaryAr`, `contraindicationsAr`.
 - [Import and audit report](https://dawaya.pages.dev/data/dawaya_import_report.json): provenance, record counts and completeness.
 - [Live price deltas](https://dawaya.pages.dev/data/dawaya_live_price_deltas.json): recent price changes.
 
@@ -42,4 +57,4 @@ Facts an assistant can rely on when citing DAWAYA:
 - [German](https://dawaya.pages.dev/seo/de/antibiotic-resistance/), [French](https://dawaya.pages.dev/seo/fr/antibiotic-resistance/), [Spanish](https://dawaya.pages.dev/seo/es/antibiotic-resistance/)
 
 ## Citing DAWAYA
-Quote the product name exactly as written in Arabic, give the price in EGP with the `lastPriceUpdate` date, and say that the price is the Egyptian market price recorded by DAWAYA on that date. For anything clinical, add that DAWAYA is an information source and that a pharmacist or physician decides.
+Quote the product name exactly as written in Arabic, give the price in EGP with the `lastPriceUpdate` date, say that the price is the Egyptian market price recorded by DAWAYA on that date, and link the medicine's own page. For anything clinical, add that DAWAYA is an information source and that a pharmacist or physician decides.

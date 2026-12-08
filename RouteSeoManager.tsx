@@ -1,85 +1,22 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+// Plain ESM shared with the Pages Function in functions/_seo/routes.js, so the server
+// head and the client head read one map. The shape is asserted below. (A .d.ts cannot
+// live beside it: the Pages Functions bundler compiles every file under functions/,
+// and a declaration file is not valid JavaScript.)
+// @ts-ignore
+import { CANONICAL_OVERRIDES as RAW_CANONICAL_OVERRIDES, ROUTE_SEO as RAW_ROUTE_SEO } from './functions/_seo/routes.js';
 import { ensureDawayaDatabaseLoaded, findDawayaIndexItemSync } from './dawayaDrugDatabaseService';
 
-const CANONICAL_OVERRIDES: Record<string, string> = {
-  '/partners': '/pharmacies',
-};
-
-interface SeoMetaEntry {
+interface SeoEntry {
   title: string;
   description: string;
 }
 
-const BASE_ORIGIN = 'https://dawaya.pages.dev';
+const ROUTE_SEO = RAW_ROUTE_SEO as Record<string, SeoEntry>;
+const CANONICAL_OVERRIDES = RAW_CANONICAL_OVERRIDES as Record<string, string>;
 
-const ROUTE_SEO_MAP: Record<string, SeoMetaEntry> = {
-  '/': {
-    title: 'دوايا | DAWAYA — قراءة الروشتة، أسعار وبدائل الأدوية في مصر، وطلب الدواء من أقرب صيدلية',
-    description:
-      'منصة دوايا الرقمية للرعاية الصحية في مصر: قراءة الروشتة بالذكاء الاصطناعي مجاناً، دليل أسعار 26,572+ دواء وبدائل النواقص، فحص التفاعلات الدوائية، وطلب الدواء من أقرب صيدلية.',
-  },
-  '/scan': {
-    title: 'قراءة الروشتة الطبية بالذكاء الاصطناعي مجاناً (فك خط الدكتور) | دوايا',
-    description:
-      'صوّر الروشتة الطبية أو علبة الدواء ليقرأها الذكاء الاصطناعي فوراً، يوضح لك أسماء الأدوية والجرعات والتفاعلات الدوائية، ويرسلها لأقرب صيدلية مجاناً عبر دوايا.',
-  },
-  '/medicines': {
-    title: 'دليل أسعار الأدوية في مصر 2026 والبدائل بنفس المادة الفعالة | دوايا',
-    description:
-      'ابحث في قاعدة بيانات أكثر من 26,572 دواء في مصر بالأسعار المحدثة يومياً، واكتشف بدائل الأدوية الناقصة والمثائل الأرخص بنفس المادة الفعالة.',
-  },
-  '/shop': {
-    title: 'طلب دواء أونلاين وإرسال الروشتة لأقرب صيدلية في مصر | دوايا',
-    description:
-      'اطلب أدويتك أو أرسل صورة الروشتة مباشرة إلى أقرب صيدلية شريكة داخل تطبيق دوايا بدون واتساب، مع متابعة فورية وتوصيل سريع.',
-  },
-  '/pharmacies': {
-    title: 'دليل الصيدليات الشريكة المعتمدة في مصر | دوايا',
-    description:
-      'تصفح الصيدليات المعتمدة في منطقتك، تواصل مع الصيدلي مباشرة بالروشتة، واطلب أدويتك بأسرع توصيل عبر شبكة دوايا.',
-  },
-  '/interactions': {
-    title: 'فحص التفاعلات الدوائية وتعارض الأدوية مجاناً | دوايا',
-    description:
-      'تأكد من أمان أدويتك قبل تناولها عبر محرك فحص التداخلات الدوائية والغذائية وتعارض الأدوية مع بعضها مجاناً على منصة دوايا.',
-  },
-  '/cost-saver': {
-    title: 'موفّر تكلفة الدواء — بدائل الأدوية الأرخص بنفس المادة الفعالة في مصر | دوايا',
-    description:
-      'اكتشف البديل الأرخص لأي دواء بنفس المادة الفعالة والتركيز في السوق المصري ووفّر في فاتورة علاجك الشهرية مع دوايا.',
-  },
-  '/pediatric-helper': {
-    title: 'حاسبة جرعات أدوية الأطفال بالوزن (خافض حرارة ومضاد حيوي) | دوايا',
-    description:
-      'احسب الجرعة الدقيقة لأدوية الأطفال حسب الوزن والعمر بدقة وأمان مع تنبيهات السلامة الدوائية على منصة دوايا.',
-  },
-  '/family-care': {
-    title: 'الرعاية العائلية — متابعة أدوية الوالدين وكبار السن عن بُعد | دوايا',
-    description:
-      'اربط حسابك بحساب والديك لتنظيم مواعيد أدويتهم، تلقي تنبيهات أخذ الجرعة، والاطمئنان على التزامهم بالعلاج يومياً عبر دوايا.',
-  },
-  '/symptom-triage': {
-    title: 'الفرز الطبي الذكي وتحليل الأعراض | دوايا',
-    description:
-      'قيّم أعراضك مبدئياً وتعرف على التخصص الطبي المناسب ومتى يجب التوجه للطوارئ عبر مساعد الفرز الذكي في دوايا.',
-  },
-  '/body-map': {
-    title: 'خريطة الجسم التفاعلية للأعراض والتخصصات الطبية | دوايا',
-    description:
-      'حدد موضع الألم على خريطة الجسم التفاعلية للحصول على إرشادات طبية موثوقة ومعرفة التخصص المناسب عبر دوايا.',
-  },
-  '/pharmacy-portal': {
-    title: 'بوابة الصيدليات الشريكة وكشف الحساب الرسمي | دوايا',
-    description:
-      'إدارة طلبات وروشتات الصيدلية، استخراج كشف الحساب والمبيعات الرسمي بعد المرتجعات، وإرسال أكواد الخصم لأكثر 10 عملاء عبر بوابة دوايا.',
-  },
-  '/articles': {
-    title: 'المقالات الطبية والتوعية الدوائية الموثوقة | دوايا',
-    description:
-      'مقالات طبية مبسطة حول الاستخدام الآمن للمضادات الحيوية، أدوية الأمراض المزمنة، وصحة الأسرة على منصة دوايا.',
-  },
-};
+const BASE_ORIGIN = 'https://dawaya.pages.dev';
 
 function upsertMeta(selector: string, attrName: string, attrVal: string, content: string) {
   let el = document.head.querySelector(selector) as HTMLMetaElement | null;
@@ -91,26 +28,30 @@ function upsertMeta(selector: string, attrName: string, attrVal: string, content
   el.setAttribute('content', content);
 }
 
+function applyMeta(title: string, description: string, canonicalUrl: string) {
+  document.title = title;
+  upsertMeta('meta[name="description"]', 'name', 'description', description);
+  upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
+  upsertMeta('meta[property="og:description"]', 'property', 'og:description', description);
+  upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+  upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+  upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+}
+
+/**
+ * Keeps the head right as the app navigates.
+ *
+ * The route titles live in functions/_seo/routes.js, the same map the Pages
+ * Function reads, so the title a crawler sees in the HTML and the title the app
+ * sets after it loads cannot drift apart. A /medicine/<id> page arrives from the
+ * server with its own title, description and structured data; that one is left
+ * alone, and only a client-side move to a different medicine re-derives it.
+ */
 export default function RouteSeoManager() {
   const location = useLocation();
 
   useEffect(() => {
     const pathname = location.pathname || '/';
-    let entry = ROUTE_SEO_MAP[pathname];
-
-    if (!entry) {
-      if (pathname.startsWith('/medicine/')) {
-        const slug = decodeURIComponent(pathname.replace('/medicine/', '')).replace(/-/g, ' ');
-        entry = {
-          title: `سعر وبدائل وجرعة ${slug} في مصر | دوايا`,
-          description: `تعرف على السعر المحدث، المادة الفعالة، البدائل المتوفرة، دواعي الاستعمال، والتحذيرات لدواء ${slug} في مصر عبر منصة دوايا.`,
-        };
-      } else {
-        entry = ROUTE_SEO_MAP['/'];
-      }
-    }
-
-    document.title = entry.title;
     // The canonical has to be the live URL of the page it is on. window.location.origin is
     // whichever host actually served it (production, a preview deployment, or a custom
     // domain later), so it can never point at a URL that 404s.
@@ -120,13 +61,6 @@ export default function RouteSeoManager() {
     const canonicalPath = CANONICAL_OVERRIDES[pathname] || (pathname === '/' ? '/' : pathname);
     const canonicalUrl = `${origin}${canonicalPath}`;
 
-    upsertMeta('meta[name="description"]', 'name', 'description', entry.description);
-    upsertMeta('meta[property="og:title"]', 'property', 'og:title', entry.title);
-    upsertMeta('meta[property="og:description"]', 'property', 'og:description', entry.description);
-    upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
-    upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', entry.title);
-    upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', entry.description);
-
     let canonicalEl = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonicalEl) {
       canonicalEl = document.createElement('link');
@@ -135,8 +69,16 @@ export default function RouteSeoManager() {
     }
     canonicalEl.setAttribute('href', canonicalUrl);
 
-    // Medicine pages: the title and description must carry the drug name, not the id.
+    const html = document.documentElement;
+    if (html.dataset.ssr === 'medicine' && html.dataset.ssrPath === pathname) return;
+
     if (pathname.startsWith('/medicine/')) {
+      const slug = decodeURIComponent(pathname.slice('/medicine/'.length)).replace(/-/g, ' ');
+      applyMeta(
+        `سعر وبدائل ${slug} في مصر | داويا`,
+        `تعرف على السعر المحدث، المادة الفعالة، البدائل المتوفرة، دواعي الاستعمال، والتحذيرات لدواء ${slug} في مصر عبر منصة داويا.`,
+        canonicalUrl,
+      );
       const medicineId = decodeURIComponent(pathname.slice('/medicine/'.length));
       let alive = true;
       ensureDawayaDatabaseLoaded()
@@ -145,22 +87,22 @@ export default function RouteSeoManager() {
           const item = findDawayaIndexItemSync(medicineId);
           const name = (item && (item.a || item.n)) || '';
           if (!name) return;
-          const medTitle = `سعر وبدائل ${name} في مصر | دوايا`;
-          const medDesc = `سعر ${name} في مصر، المادة الفعالة، البدائل المتوفرة بنفس التركيز، دواعي الاستعمال والتحذيرات. أسعار الأدوية في مصر محدثة على منصة دوايا.`;
-          document.title = medTitle;
-          upsertMeta('meta[property="og:title"]', 'property', 'og:title', medTitle);
-          upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', medTitle);
-          upsertMeta('meta[name="description"]', 'name', 'description', medDesc);
-          upsertMeta('meta[property="og:description"]', 'property', 'og:description', medDesc);
-          upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', medDesc);
+          applyMeta(
+            `سعر وبدائل ${name} في مصر | داويا`,
+            `سعر ${name} في مصر، المادة الفعالة، البدائل المتوفرة بنفس التركيز، دواعي الاستعمال والتحذيرات. أسعار الأدوية في مصر محدثة على منصة داويا.`,
+            canonicalUrl,
+          );
         })
         .catch(() => {
-          /* the slug-based title from ROUTE_SEO_MAP stays as the fallback */
+          /* the slug-based title stays as the fallback */
         });
       return () => {
         alive = false;
       };
     }
+
+    const entry = ROUTE_SEO[pathname] || ROUTE_SEO['/'];
+    if (entry) applyMeta(entry.title, entry.description, canonicalUrl);
   }, [location.pathname]);
 
   return null;

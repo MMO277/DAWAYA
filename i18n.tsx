@@ -606,10 +606,16 @@ export function LangProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.title =
-      lang === 'ar'
-        ? 'دوايا | DAWAYA — صحتك.. بذكاء أكتر'
-        : 'DAWAYA | دوايا — Your Health. Smarter.';
+    // A page the server rendered already carries its own title (a medicine, a
+    // route with copy of its own). This effect runs after RouteSeoManager, so
+    // setting the app name here overwrote every page's title with the app name
+    // once React mounted - which is what a crawler that renders JavaScript saw.
+    if (!document.documentElement.dataset.ssr) {
+      document.title =
+        lang === 'ar'
+          ? 'دوايا | DAWAYA — صحتك.. بذكاء أكتر'
+          : 'DAWAYA | دوايا — Your Health. Smarter.';
+    }
   }, [lang]);
 
   const setLang = (l: Lang) => {

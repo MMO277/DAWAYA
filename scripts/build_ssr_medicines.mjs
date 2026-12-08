@@ -1,0 +1,215 @@
+/**
+ * Build the per-medicine data the Pages Function needs to answer /medicine/<id>
+ * with a real <head> and real content before any JavaScript runs.
+ *
+ * Source of truth is the same 27 full-record chunk files the app loads
+ * (public/data/chunks/meds_chunk_0..26.json), plus the search index for the 25
+ * skincare ids that have no full record yet. Output is one small file per id
+ * bucket so a request fetches ~400 KB instead of 86 MB:
+ *
+ *   public/data/ssr/med-<bucket>.json
+ *
+ * Bucket = floor(numeric part of the id / 1000), so the Function can work out
+ * which file it needs from the id alone, with no map file to fetch.
+ *
+ * Run: node scripts/build_ssr_medicines.mjs
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const CHUNKS = path.join(ROOT, 'public/data/chunks');
+const INDEX = path.join(ROOT, 'public/data/dawaya_medicines_search_index.json');
+const OUT = path.join(ROOT, 'public/data/ssr');
+const BUCKET_SIZE = 250;
+const INDICATIONS_MAX = 420;
+const ALTERNATIVES_MAX = 4;
+
+const FORM_AR = {
+  tablet: 'أقراص',
+  capsule: 'كبسولات',
+  suspension: 'شراب / معلق',
+  sachet: 'أكياس فموية',
+  topical_cream_ointment: 'كريم أو مرهم موضعي',
+  oral_drops: 'نقط فموية',
+  ampoule: 'أمبولات',
+  vial_iv_im: 'فيال للحقن',
+  suppository: 'لبوس',
+  infusion: 'محلول وريدي',
+  eye_ear_drops: 'نقط للعين والأذن',
+};
+
+const ROUTE_AR = {
+  oral: 'عن طريق الفم',
+  parenteral_iv_im: 'حقن (وريد / عضل)',
+  topical: 'استخدام موضعي',
+  rectal_vaginal: 'لبوس / مهبلي',
+  ophthalmic_otic: 'للعين والأذن',
+};
+
+function trim(value, max) {
+  const text = String(value || '').replace(/\s+/g, ' ').trim();
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const stop = Math.max(cut.lastIndexOf('.'), cut.lastIndexOf('،'), cut.lastIndexOf(' '));
+  return `${cut.slice(0, stop > max * 0.6 ? stop : max).trim()}…`;
+}
+
+// Strings the import left behind when it could not match a real active
+// ingredient. Printing them as "المادة الفعالة" would state something false.
+const PLACEHOLDER_INGREDIENT =
+  /Formulation|Complex|formula$|Supportive|Care (Complex|Formulation)|^Skin Care|^sun protection|غير متوفر|Unavailable/i;
+
+function realIngredient(value) {
+  const text = String(value || '').trim();
+  if (!text || PLACEHOLDER_INGREDIENT.test(text)) return '';
+  return text;
+}
+
+function bucketOf(id) {
+  const numeric = /^eg-(\d+)$/.exec(id);
+  if (numeric) return String(Math.floor(Number(numeric[1]) / BUCKET_SIZE));
+  return 'skin';
+}
+
+const chunkFiles = fs
+  .readdirSync(CHUNKS)
+  .filter((file) => file.endsWith('.json'))
+  .sort();
+
+const records = [];
+for (const file of chunkFiles) {
+  records.push(...JSON.parse(fs.readFileSync(path.join(CHUNKS, file), 'utf8')));
+}
+
+const byId = new Map();
+for (const record of records) {
+  if (record && record.id) byId.set(record.id, record);
+}
+
+// The search index carries 25 skincare ids that have no full record yet. They are
+// real pages in the app, so they must not 404 for a crawler.
+const searchIndex = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
+let indexOnly = 0;
+for (const item of searchIndex) {
+  if (!item || !item.i || byId.has(item.i)) continue;
+  indexOnly += 1;
+  byId.set(item.i, {
+    id: item.i,
+    brandNameAr: item.a || '',
+    brandNameEn: item.n || '',
+    genericName: item.g || '',
+    activeIngredients: item.g ? String(item.g).split('+') : [],
+    strength: item.s || '',
+    dosageForm: item.f || '',
+    route: item.r || '',
+    manufacturer: item.c || '',
+    priceEgp: item.p || 0,
+    oldPriceEgp: item.op || 0,
+    barcode: item.b || '',
+    pharmaceuticalCategory: item.d || '',
+    usesSummaryAr: '',
+    indicationsAr: '',
+    warningsSummaryAr: '',
+    contraindicationsAr: '',
+    lastPriceUpdate: '',
+    partial: true,
+  });
+}
+
+// Alternatives: other products with the same first active ingredient, cheapest first.
+const byIngredient = new Map();
+for (const record of byId.values()) {
+  const first = (record.activeIngredients || [])[0];
+  if (!first) continue;
+  const key = String(first).trim().toLowerCase();
+  if (!byIngredient.has(key)) byIngredient.set(key, []);
+  byIngredient.get(key).push(record);
+}
+for (const list of byIngredient.values()) {
+  list.sort((a, b) => (a.priceEgp || Infinity) - (b.priceEgp || Infinity));
+}
+
+const buckets = new Map();
+let droppedNoName = 0;
+
+for (const record of byId.values()) {
+  const nameAr = String(record.brandNameAr || '').trim();
+  const nameEn = String(record.brandNameEn || '').trim();
+  if (!nameAr && !nameEn) {
+    droppedNoName += 1;
+    continue;
+  }
+
+  const first = (record.activeIngredients || [])[0];
+  const ingredientKey = first ? String(first).trim().toLowerCase() : '';
+  const alternatives = (byIngredient.get(ingredientKey) || [])
+    .filter((other) => other.id !== record.id && other.priceEgp > 0)
+    .slice(0, ALTERNATIVES_MAX)
+    .map((other) => ({
+      i: other.id,
+      n: String(other.brandNameAr || other.brandNameEn || '').trim(),
+      s: String(other.strength || '').trim(),
+      p: other.priceEgp,
+    }));
+
+  const entry = {
+    i: record.id,
+    ar: nameAr,
+    en: nameEn,
+    ing: realIngredient(record.genericName),
+    act: (record.activeIngredients || []).filter((item) => realIngredient(item)).slice(0, 8),
+    st: String(record.strength || '').trim(),
+    fm: record.dosageForm || '',
+    fmAr: FORM_AR[record.dosageForm] || '',
+    rt: record.route || '',
+    rtAr: ROUTE_AR[record.route] || '',
+    mf: String(record.manufacturer || '').trim(),
+    pr: Number(record.priceEgp) || 0,
+    op: Number(record.oldPriceEgp) || 0,
+    upd: String(record.lastPriceUpdate || '').slice(0, 10),
+    bc: String(record.barcode || '').trim(),
+    cat: String(record.pharmaceuticalCategory || '').trim(),
+    ind: trim(record.usesSummaryAr || record.indicationsAr, INDICATIONS_MAX),
+    warn: trim(record.warningsSummaryAr, 220),
+    alt: alternatives,
+  };
+  if (record.partial) entry.p = 1;
+
+  const bucket = bucketOf(record.id);
+  if (!buckets.has(bucket)) buckets.set(bucket, []);
+  buckets.get(bucket).push(entry);
+}
+
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+
+let totalBytes = 0;
+let totalRecords = 0;
+let biggest = 0;
+for (const [bucket, entries] of [...buckets.entries()].sort()) {
+  entries.sort((a, b) => a.i.localeCompare(b.i, 'en', { numeric: true }));
+  const json = JSON.stringify(entries);
+  const bytes = Buffer.byteLength(json);
+  totalBytes += bytes;
+  totalRecords += entries.length;
+  biggest = Math.max(biggest, bytes);
+  fs.writeFileSync(path.join(OUT, `med-${bucket}.json`), json);
+}
+
+console.log(
+  JSON.stringify(
+    {
+      fullRecords: records.length,
+      indexOnly,
+      droppedNoName,
+      files: buckets.size,
+      records: totalRecords,
+      totalMB: +(totalBytes / 1024 / 1024).toFixed(2),
+      biggestFileKB: Math.round(biggest / 1024),
+      averageBytesPerRecord: Math.round(totalBytes / totalRecords),
+    },
+    null,
+    2,
+  ),
+);

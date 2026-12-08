@@ -1,44 +1,55 @@
 /**
- * SPA shell for client-side routes.
+ * The app shell for client-side routes, with a real page inside it.
  *
  * This project has Pages Functions, and Cloudflare does not apply `_redirects`
- * rewrites to requests the Functions router serves. So the app shell for deep
- * links (/medicine/eg-1, /medicines, ...) is served here instead: anything that
- * is not an existing static file and not an API call gets index.html with a 200.
+ * rewrites to requests the Functions router serves. So the shell for deep links
+ * (/medicine/eg-1, /medicines, ...) is served here instead: anything that is not
+ * an existing static file and not an API call gets index.html with a 200.
  *
  * Static files keep being served straight from the asset server (Pages excludes
  * them from Functions automatically), so this only runs for routes the app owns.
  *
- * Two things are written into the HTML the server returns, because Google only
+ * What the server writes into the HTML it returns, because a crawler only
  * honours what it can read in the response:
  *  - staff and account shells get noindex (a tag React adds later never counts)
+ *  - a route with its own copy gets its own title, description, canonical,
+ *    hreflang, Open Graph, Twitter card and JSON-LD, plus the content itself
+ *  - /medicine/<id> gets the medicine's real page: price, active ingredient,
+ *    alternatives and warnings, so 26,572 sitemap URLs stop being 26,572 copies
+ *    of the home page
  *  - duplicate routes get a canonical pointing at the page that should rank
  */
-
-/** Authenticated app shells and staff workflows: never search results. */
-const PRIVATE_PREFIXES = [
-  '/admin',
-  '/patient-dashboard',
-  '/dashboard',
-  '/account',
-  '/health-profile',
-  '/orders',
-  '/cart',
-  '/tracker',
-  '/pharmacy-portal',
-  '/pharmacy-dashboard',
-  '/warehouse-portal',
-  '/courier',
-];
-
-/** Duplicate routes -> the one URL that should collect the signals. */
-const CANONICAL_OVERRIDES = {
-  '/partners': '/pharmacies',
-};
+import { CANONICAL_OVERRIDES, PRIVATE_PREFIXES, ROUTE_SEO } from './_seo/routes.js';
+import { breadcrumb, escapeHtml, renderPage, siteGraph } from './_seo/shell.js';
+import {
+  findMedicine,
+  isMedicineId,
+  medicineArticle,
+  medicineDescription,
+  medicineGraph,
+  medicineTitle,
+} from './_seo/medicine.js';
+import { routeArticle } from './_seo/routeArticle.js';
 
 const NOINDEX_META = '<meta name="robots" content="noindex, nofollow" />';
 const BASE_ROBOTS_META = /<meta\s+name="robots"[^>]*>/i;
 const BASE_CANONICAL = /<link\s+rel="canonical"[^>]*>/i;
+
+/** Routes whose page is a normal web page rather than a medical one. */
+const NON_MEDICAL = new Set([
+  '/methodology',
+  '/articles',
+  '/shop',
+  '/pharmacies',
+  '/travel-kit',
+  '/home-cabinet',
+  '/safe-disposal',
+]);
+
+const HTML_HEADERS = {
+  'content-type': 'text/html; charset=utf-8',
+  'cache-control': 'public, max-age=0, must-revalidate',
+};
 
 function cleanPath(pathname) {
   return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
@@ -49,10 +60,38 @@ function isPrivateRoute(pathname) {
   return PRIVATE_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 }
 
+/**
+ * A medicine URL that does not resolve: 404 for a crawler (so it drops the URL
+ * instead of indexing a duplicate of the home page), the app for a visitor, who
+ * then sees the app's own not-found state.
+ */
+async function notFoundMedicine(request, env, origin, path, message, headers) {
+  const canonical = `${origin}${path}`;
+  const shell = await (await env.ASSETS.fetch(new URL('/index.html', origin))).text();
+  const html = renderPage(shell, {
+    title: 'لم نجد هذا الدواء | داويا',
+    description: message,
+    canonical,
+    origin,
+    robots: 'noindex, follow',
+    graph: siteGraph(origin),
+    ssr: 'notfound',
+    ssrPath: path,
+    body: `<div class="dw-ssr" lang="ar" dir="rtl"><h1>لم نجد هذا الدواء</h1><p>${escapeHtml(
+      message,
+    )}</p><p><a href="/medicines">دليل الأدوية والأسعار</a> · <a href="/">الصفحة الرئيسية</a></p></div>`,
+  });
+  return new Response(request.method === 'HEAD' ? null : html, {
+    status: 404,
+    headers: { ...headers, 'cache-control': 'no-store' },
+  });
+}
+
 export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
   const path = cleanPath(url.pathname);
+  const origin = url.origin;
 
   if (url.pathname.startsWith('/api/')) {
     return new Response(JSON.stringify({ ok: false, error: 'NOT_FOUND' }), {
@@ -80,35 +119,106 @@ export async function onRequest(context) {
     });
   }
 
-  const shell = await env.ASSETS.fetch(new URL('/index.html', url.origin));
   const privateRoute = isPrivateRoute(url.pathname);
   const canonicalOverride = CANONICAL_OVERRIDES[path];
-
-  const headers = {
-    'content-type': 'text/html; charset=utf-8',
-    'cache-control': 'public, max-age=0, must-revalidate',
-  };
+  const headers = { ...HTML_HEADERS };
   if (privateRoute) headers['x-robots-tag'] = 'noindex, nofollow';
+  const isHead = request.method === 'HEAD';
 
-  if (!privateRoute && !canonicalOverride) {
-    return new Response(request.method === 'HEAD' ? null : shell.body, { status: 200, headers });
+  const loadShell = () => env.ASSETS.fetch(new URL('/index.html', url.origin));
+
+  // ---- /medicine/<id>: the page every medicine URL in the sitemap needs ----
+  const medicineMatch = /^\/medicine\/([^/]+)$/.exec(path);
+  if (medicineMatch && !privateRoute) {
+    const id = decodeURIComponent(medicineMatch[1]);
+    const canonical = `${origin}${path}`;
+    if (!isMedicineId(id)) {
+      return notFoundMedicine(
+        request,
+        env,
+        origin,
+        path,
+        'هذا الرابط لا يطابق أي دواء في قاعدة بيانات داويا.',
+        headers,
+      );
+    }
+    const record = await findMedicine(env, origin, id);
+    if (!record) {
+      return notFoundMedicine(
+        request,
+        env,
+        origin,
+        path,
+        'لم نجد هذا الدواء في قاعدة بيانات داويا. جرّب البحث بالاسم التجاري أو بالمادة الفعالة من دليل الأدوية.',
+        headers,
+      );
+    }
+    const shell = await (await loadShell()).text();
+    const html = renderPage(shell, {
+      title: medicineTitle(record),
+      description: medicineDescription(record),
+      canonical,
+      origin,
+      graph: [...siteGraph(origin), ...medicineGraph(record, canonical)],
+      ssr: 'medicine',
+      ssrPath: path,
+      body: isHead ? '' : medicineArticle(record, canonical),
+    });
+    return new Response(isHead ? null : html, { status: 200, headers });
   }
-  if (request.method === 'HEAD') return new Response(null, { status: 200, headers });
+
+  // ---- app routes with copy of their own (or a duplicate of one that has) ----
+  const entry = ROUTE_SEO[path] || (canonicalOverride ? ROUTE_SEO[canonicalOverride] : null);
+  if (entry && !privateRoute) {
+    const canonicalPath = canonicalOverride || path;
+    const canonical = `${origin}${canonicalPath}`;
+    const webPageId = `${canonical}#webpage`;
+    const webPage = {
+      '@type': NON_MEDICAL.has(canonicalPath) ? 'WebPage' : 'MedicalWebPage',
+      '@id': webPageId,
+      url: canonical,
+      name: entry.title,
+      description: entry.description,
+      inLanguage: 'ar-EG',
+      isPartOf: { '@id': `${origin}/#website` },
+      publisher: { '@id': `${origin}/#organization` },
+      audience: {
+        '@type': 'PeopleAudience',
+        geographicArea: { '@type': 'Country', name: 'Egypt' },
+      },
+    };
+    if (!NON_MEDICAL.has(canonicalPath)) webPage.specialty = 'PharmacySpecialty';
+
+    const crumbs = breadcrumb([
+      { name: 'الرئيسية', url: `${origin}/` },
+      { name: entry.h1, url: canonical },
+    ]);
+
+    const shell = await (await loadShell()).text();
+    const html = renderPage(shell, {
+      title: entry.title,
+      description: entry.description,
+      canonical,
+      origin,
+      graph: [...siteGraph(origin), webPage, crumbs],
+      ssr: 'route',
+      ssrPath: path,
+      body: isHead ? '' : routeArticle(path, entry),
+    });
+    return new Response(isHead ? null : html, { status: 200, headers });
+  }
+
+  const shell = await loadShell();
+
+  if (!privateRoute) {
+    // Unmapped app route: served exactly as before (the shell, home head).
+    return new Response(isHead ? null : shell.body, { status: 200, headers });
+  }
+  if (isHead) return new Response(null, { status: 200, headers });
 
   let html = await shell.text();
-
-  if (privateRoute) {
-    html = BASE_ROBOTS_META.test(html)
-      ? html.replace(BASE_ROBOTS_META, NOINDEX_META)
-      : html.replace(/<head[^>]*>/i, (head) => `${head}\n    ${NOINDEX_META}`);
-  }
-
-  if (canonicalOverride) {
-    const href = `${url.origin}${canonicalOverride}`;
-    html = BASE_CANONICAL.test(html)
-      ? html.replace(BASE_CANONICAL, `<link rel="canonical" href="${href}" />`)
-      : html.replace(/<\/head>/i, `    <link rel="canonical" href="${href}" />\n  </head>`);
-  }
-
+  html = BASE_ROBOTS_META.test(html)
+    ? html.replace(BASE_ROBOTS_META, NOINDEX_META)
+    : html.replace(/<head[^>]*>/i, (head) => `${head}\n    ${NOINDEX_META}`);
   return new Response(html, { status: 200, headers });
 }

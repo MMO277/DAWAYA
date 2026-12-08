@@ -15,7 +15,7 @@
          same URL, which is an invalid cluster (each language must have its own URL).
          The Arabic site is the only real version, so declare ar + x-default only.
          Re-add en/de/fr/es when those versions get their own URLs (/en/... etc). -->
-    <link rel="alternate" hreflang="ar" href="https://dawaya.pages.dev/" />
+    <link rel="alternate" hreflang="ar-EG" href="https://dawaya.pages.dev/" />
     <link rel="alternate" hreflang="x-default" href="https://dawaya.pages.dev/" />
 
     <!-- [ADD] points AI agents at the machine-readable site summary -->
@@ -117,6 +117,14 @@
       "inLanguage": "ar",
       "publisher": {
         "@id": "https://dawaya.pages.dev/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://dawaya.pages.dev/medicines?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
       }
     },
     {

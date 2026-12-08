@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 26572 medicine URLs, generated from the 27 full-record chunk files -->
+<!-- 26572 medicine URLs, generated from the 27 full-record chunk files
+     (data/chunks/meds_chunk_0..26.json), not from the search index: every URL
+     here has a complete product record. Each one is served by the Pages Function
+     with its own title, description, canonical, Drug/MedicalWebPage/BreadcrumbList/
+     FAQPage JSON-LD and an Arabic content block, so it is a real page and not a
+     copy of the home shell. -->
 <!-- (data/chunks/meds_chunk_0..26.json), not from the search index: every URL -->
 <!-- here has a complete product record. DO NOT DEPLOY until /medicine/<id> -->
 <!-- returns HTTP 200 with its own head. Today those paths 404. -->

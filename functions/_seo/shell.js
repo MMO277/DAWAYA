@@ -1,0 +1,225 @@
+/**
+ * Writes a real page into the app shell the asset server already holds.
+ *
+ * The shell (index.html) is the home page: one title, one description, one
+ * canonical pointing at "/", and the home page's JSON-LD. A crawler that asks
+ * for /medicine/eg-1 today gets that shell byte for byte, which is why 26,572
+ * sitemap URLs all look like copies of the home page. These helpers swap the
+ * head for the page's own and put the page's content inside #root, where React
+ * replaces it on mount.
+ */
+
+export const SITE_ORIGIN = 'https://dawaya.pages.dev';
+export const ORG_ID = `${SITE_ORIGIN}/#organization`;
+export const SITE_ID = `${SITE_ORIGIN}/#website`;
+
+const RE = {
+  title: /<title>[\s\S]*?<\/title>/i,
+  description: /<meta\s+name="description"[^>]*>/i,
+  canonical: /<link\s+rel="canonical"[^>]*>/i,
+  robots: /<meta\s+name="robots"[^>]*>/i,
+  ogType: /<meta\s+property="og:type"[^>]*>/i,
+  ogTitle: /<meta\s+property="og:title"[^>]*>/i,
+  ogDescription: /<meta\s+property="og:description"[^>]*>/i,
+  ogUrl: /<meta\s+property="og:url"[^>]*>/i,
+  twitterTitle: /<meta\s+name="twitter:title"[^>]*>/i,
+  twitterDescription: /<meta\s+name="twitter:description"[^>]*>/i,
+  hreflangAr: /<link\s+rel="alternate"\s+hreflang="ar(?:-[A-Za-z]{2})?"[^>]*>/i,
+  hreflangDefault: /<link\s+rel="alternate"\s+hreflang="x-default"[^>]*>/i,
+  jsonLd: /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
+  rootOpen: /<div\s+id="root">/i,
+  htmlTag: /<html\b[^>]*>/i,
+};
+
+export function escapeHtml(value) {
+  return String(value === undefined || value === null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** JSON-LD must not be able to close the script element it sits in. */
+export function jsonLdScript(data) {
+  const json = JSON.stringify(data).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
+  return `<script type="application/ld+json">${json}</script>`;
+}
+
+/** The publisher and site nodes every page carries, identical to index.html's. */
+export function siteGraph(origin = SITE_ORIGIN) {
+  const ORG_ID = `${origin}/#organization`;
+  const SITE_ID = `${origin}/#website`;
+  return [
+    {
+      '@type': 'MedicalOrganization',
+      '@id': ORG_ID,
+      name: 'DAWAYA | دوايا',
+      alternateName: ['دوايا', 'DAWAYA', 'DAWAYA Health'],
+      url: `${origin}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${origin}/pwa-512.png`,
+        width: 512,
+        height: 512,
+      },
+      image: `${origin}/og-image.png`,
+      description:
+        'منصة دوايا الرقمية للرعاية الصحية والأمان الدوائي في مصر: قاعدة بيانات 26,572 مستحضراً دوائياً بأسعارها، البدائل بنفس المادة الفعالة، فحص التداخلات الدوائية، وقراءة الروشتة بالذكاء الاصطناعي.',
+      areaServed: { '@type': 'Country', name: 'Egypt', identifier: 'EG' },
+      knowsLanguage: ['ar', 'en'],
+      knowsAbout: [
+        'Medication safety',
+        'Drug interactions',
+        'Egyptian pharmaceutical prices',
+        'Drug alternatives and therapeutic substitution',
+        'Prescription reading',
+        'Chronic disease nutrition',
+      ],
+      medicalSpecialty: [
+        'PharmacySpecialty',
+        'CommunityHealth',
+        'Emergency',
+        'Pediatric',
+        'Obstetric',
+        'Cardiovascular',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': SITE_ID,
+      url: `${origin}/`,
+      name: 'دوايا | DAWAYA',
+      alternateName: 'DAWAYA',
+      inLanguage: 'ar',
+      publisher: { '@id': ORG_ID },
+      // The app's medicine search reads ?q=, so this is a URL that actually works.
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${origin}/medicines?q={search_term_string}`,
+        },
+        'query-input': 'required name=search_term_string',
+      },
+    },
+  ];
+}
+
+export function breadcrumb(items) {
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${items[items.length - 1].url}#breadcrumb`,
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+function put(html, pattern, replacement) {
+  if (pattern.test(html)) return html.replace(pattern, replacement);
+  return html.replace(/<\/head>/i, `    ${replacement}\n  </head>`);
+}
+
+/**
+ * @param {string} html the shell as served from /index.html
+ * @param {object} page {title, description, canonical, origin, image, type, robots, graph, ssr, body}
+ */
+export function renderPage(html, page) {
+  const origin = page.origin || SITE_ORIGIN;
+  const canonical = page.canonical.startsWith('http') ? page.canonical : `${origin}${page.canonical}`;
+  const image = page.image || `${origin}/og-image.png`;
+  const description = String(page.description || '').replace(/\s+/g, ' ').trim();
+  const title = String(page.title || '').replace(/\s+/g, ' ').trim();
+
+  let out = html;
+
+  out = put(out, RE.title, `<title>${escapeHtml(title)}</title>`);
+  out = put(out, RE.description, `<meta name="description" content="${escapeHtml(description)}" />`);
+  out = put(out, RE.canonical, `<link rel="canonical" href="${escapeHtml(canonical)}" />`);
+  out = put(out, RE.ogType, `<meta property="og:type" content="${page.type || 'website'}" />`);
+  out = put(out, RE.ogTitle, `<meta property="og:title" content="${escapeHtml(title)}" />`);
+  out = put(
+    out,
+    RE.ogDescription,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`,
+  );
+  out = put(out, RE.ogUrl, `<meta property="og:url" content="${escapeHtml(canonical)}" />`);
+  out = put(out, RE.twitterTitle, `<meta name="twitter:title" content="${escapeHtml(title)}" />`);
+  out = put(
+    out,
+    RE.twitterDescription,
+    `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
+  );
+  out = put(
+    out,
+    RE.hreflangAr,
+    `<link rel="alternate" hreflang="ar-EG" href="${escapeHtml(canonical)}" />`,
+  );
+  out = put(
+    out,
+    RE.hreflangDefault,
+    `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonical)}" />`,
+  );
+  if (image !== `${origin}/og-image.png`) {
+    out = put(
+      out,
+      /<meta\s+property="og:image"[^>]*>/i,
+      `<meta property="og:image" content="${escapeHtml(image)}" />`,
+    );
+  }
+  if (page.robots) {
+    out = put(out, RE.robots, `<meta name="robots" content="${escapeHtml(page.robots)}" />`);
+  }
+
+  if (page.graph) {
+    const graph = { '@context': 'https://schema.org', '@graph': page.graph };
+    out = put(out, RE.jsonLd, jsonLdScript(graph));
+  }
+
+  if (page.ssr) {
+    out = out.replace(RE.htmlTag, (tag) => {
+      const clean = tag
+        .replace(/\sdata-ssr="[^"]*"/, '')
+        .replace(/\sdata-ssr-path="[^"]*"/, '');
+      return clean.replace(
+        />$/,
+        ` data-ssr="${escapeHtml(page.ssr)}" data-ssr-path="${escapeHtml(page.ssrPath || '')}">`,
+      );
+    });
+  }
+
+  if (page.body) {
+    out = out.replace(RE.rootOpen, (match) => `${match}${page.body}`);
+  }
+
+  return out;
+}
+
+/** Shared inline styling so the server-rendered block is readable before any CSS loads. */
+export const SSR_STYLE = `
+<style>
+  .dw-ssr{max-width:820px;margin:0 auto;padding:20px 18px 40px;font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#0F172A;background:#F8FAFC;line-height:1.85;direction:rtl;text-align:right}
+  .dw-ssr a{color:#0F7659;text-decoration:none}
+  .dw-ssr a:hover{text-decoration:underline}
+  .dw-ssr h1{font-size:1.6rem;line-height:1.4;margin:6px 0 12px;color:#0B2535}
+  .dw-ssr h2{font-size:1.15rem;margin:26px 0 10px;color:#0B2535}
+  .dw-ssr .dw-ssr-lead{font-size:1.02rem;color:#334155;margin:0 0 18px}
+  .dw-ssr .dw-ssr-crumbs{font-size:.85rem;color:#64748B;margin-bottom:8px}
+  .dw-ssr table{width:100%;border-collapse:collapse;margin:14px 0;background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden}
+  .dw-ssr th,.dw-ssr td{padding:9px 12px;border-bottom:1px solid #E2E8F0;font-size:.95rem;text-align:right;vertical-align:top}
+  .dw-ssr th{background:#F1F5F9;font-weight:700;width:38%;color:#0B2535}
+  .dw-ssr ul{padding-inline-start:20px;margin:10px 0}
+  .dw-ssr li{margin-bottom:7px}
+  .dw-ssr .dw-ssr-price{font-size:1.15rem;font-weight:800;color:#0F7659}
+  .dw-ssr .dw-ssr-note{font-size:.88rem;color:#475569;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:12px 14px;margin:20px 0}
+  .dw-ssr .dw-ssr-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .dw-ssr .dw-ssr-links a{border:1px solid #CBD5E1;border-radius:999px;padding:6px 14px;font-size:.9rem;background:#fff}
+</style>`;
+
+export function articleWrap(inner) {
+  return `<div class="dw-ssr" lang="ar" dir="rtl">${SSR_STYLE}${inner}</div>`;
+}
