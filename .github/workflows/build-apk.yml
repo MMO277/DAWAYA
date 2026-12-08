@@ -738,6 +738,13 @@ jobs:
                       return true;
                   }
 
+                  // Native build level. Bump together with REQUIRED_NATIVE_LEVEL in buildMarker.ts
+                  // whenever native code changes in a way the web code depends on.
+                  @JavascriptInterface
+                  public int nativeLevel() {
+                      return 1;
+                  }
+
                   @JavascriptInterface
                   public void installUpdate(final String url) {
                       runOnUiThread(() -> {

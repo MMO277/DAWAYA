@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLang } from './i18n';
 import { isNativePlatform } from './nativeAlarmService';
-import { BUILD_MARKER } from './buildMarker';
+import { BUILD_MARKER, REQUIRED_NATIVE_LEVEL } from './buildMarker';
 
 /**
  * In-app update banner for the installed Android app.
@@ -28,6 +28,27 @@ export default function UpdateBanner() {
     const check = async () => {
       // Not the installed app: nothing to say, and nothing is fetched.
       if (!isNativePlatform()) return;
+      // The installed APK reports its own native level. The web code arrives over the air, so the
+      // marker below cannot tell that the APK is behind; this can. No method at all counts as level 0.
+      try {
+        const nb = (window as any)?.AndroidAlarmBridge;
+        if (nb) {
+          const lvl = typeof nb.nativeLevel === 'function' ? Number(nb.nativeLevel()) || 0 : 0;
+          if (lvl < REQUIRED_NATIVE_LEVEL) {
+            const key = `native-level-${REQUIRED_NATIVE_LEVEL}`;
+            let dismissed = false;
+            try {
+              dismissed = localStorage.getItem(DISMISS_KEY) === key;
+            } catch {
+              /* storage blocked: still worth telling them once */
+            }
+            if (!dismissed && !cancelled) setLatest({ marker: key });
+            return;
+          }
+        }
+      } catch {
+        /* ignore and fall through to the marker check */
+      }
       try {
         const res = await fetch(`${MANIFEST_URL}?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) return;
