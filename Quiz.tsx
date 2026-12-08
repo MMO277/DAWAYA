@@ -756,7 +756,7 @@ export default function Quiz() {
                         {pick(w.question.options[w.chosen], lang)}
                       </p>
                       <p style={{ margin: '0 0 8px', color: '#16a34a', fontSize: '0.88rem'}}>
- ✓ {tr(lang, 'الصواب:', 'Correct:', 'Correct :', 'Correcto:')}{' '}
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> {tr(lang, 'الصواب:', 'Correct:', 'Correct :', 'Correcto:')}{' '}
                         {pick(w.question.options[w.question.answer], lang)}
                       </p>
                       <div
@@ -865,7 +865,7 @@ export default function Quiz() {
             )}
           </span>
           <span className="small muted">
- ✅ {tr(lang, `النتيجة: ${score}`, `Score: ${score}`, `Score : ${score}`, `Puntuación: ${score}`)}
+ <Icon name="circleCheck" size={15} style={{ verticalAlign: "-0.15em" }} /> {tr(lang, `النتيجة: ${score}`, `Score: ${score}`, `Score : ${score}`, `Puntuación: ${score}`)}
           </span>
         </div>
 
@@ -906,7 +906,7 @@ export default function Quiz() {
               if (optIdx === q.answer) {
                 bg = '#dcfce7';
                 borderColor = '#22c55e';
- icon = '✓ ';
+ icon = '';
               } else if (optIdx === selectedOpt) {
                 bg = '#fee2e2';
                 borderColor = '#ef4444';

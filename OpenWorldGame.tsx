@@ -1616,7 +1616,7 @@ export default function OpenWorldGame() {
                     setShowGameMenu(false);
                   }}
                 >
- <span>{isDone ? '✅': m.icon}</span>
+ <span>{isDone ? '': m.icon}</span>
                   <div>
                     <b>{pick(m.title, lang)}</b>
                     <small>{pick(m.shortScenario, lang)}</small>
@@ -1643,7 +1643,7 @@ export default function OpenWorldGame() {
                   <b>{isAr ? p.ar : p.en}</b>
                   <small>{isAr ? p.subtitleAr : p.subtitleEn}</small>
                 </span>
- <span>{gameState.visited.includes(p.name) ? '✓': '›'}</span>
+ <span>{gameState.visited.includes(p.name) ? '': '›'}</span>
               </button>
             ))}
           </div>
@@ -1672,8 +1672,8 @@ export default function OpenWorldGame() {
 
       <footer className="ow-footer">
         {isAr
- ? '⚠ محاكاة تدريبية وتوعوية خيالية بالكامل — جميع بيانات المرضى والأشعة والتحاليل والأدوية افتراضية للتعلم فقط ولا تُستخدم للتشخيص أو العلاج الواقعي.'
- : '⚠ Fictional educational simulation — all patient data, X-rays, lab reports, and medication orders are simulated training data and not for real clinical diagnosis.'}
+ ? 'محاكاة تدريبية وتوعوية خيالية بالكامل — جميع بيانات المرضى والأشعة والتحاليل والأدوية افتراضية للتعلم فقط ولا تُستخدم للتشخيص أو العلاج الواقعي.'
+ : 'Fictional educational simulation — all patient data, X-rays, lab reports, and medication orders are simulated training data and not for real clinical diagnosis.'}
       </footer>
     </main>
   );

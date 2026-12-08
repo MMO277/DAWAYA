@@ -125,7 +125,7 @@ export default function ListenLearn() {
       {/* Browser Support / Voice Fallback Warning */}
       {!supported ? (
         <section className="notice alert">
- ⚠ {lang === 'ar'
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> {lang === 'ar'
             ? 'ملاحظة: متصفحك الحالي لا يدعم محرك قراءة الصوت التلقائي (Web Speech API). يمكنك قراءة كافة النصوص المكتوبة بالكامل بالأسفل.'
             : 'Notice: Your browser does not support the Web Speech API. All written content remains fully available below.'}
         </section>
@@ -272,7 +272,7 @@ export default function ListenLearn() {
                     onClick={() => playParagraph(idx)}
                     title={lang === 'ar'? 'استمع لهذه الفقرة': 'Listen to this paragraph'}
                   >
- 🔊 {isCurrent ? (lang === 'ar'? 'جارٍ النطق...': 'Playing...') : (lang === 'ar'? 'استمع': 'Listen')}
+ <Icon name="volume2" size={15} style={{ verticalAlign: "-0.15em" }} /> {isCurrent ? (lang === 'ar'? 'جارٍ النطق...': 'Playing...') : (lang === 'ar'? 'استمع': 'Listen')}
                   </button>
                 </div>
               </div>

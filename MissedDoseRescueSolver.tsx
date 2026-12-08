@@ -433,7 +433,7 @@ export default function MissedDoseRescueSolver() {
 
         <div>
           <label style={{ display: 'block', fontSize: '0.86rem', fontWeight: 900, color: '#0D1F38', marginBottom: '6px'}}>
- 🔍 {isAr ? 'أو ابحث باسم أي دواء في مصر (26,572+ دواء) لمعرفة قاعدة نسيان جرعته:': 'Or search any medicine in Egypt (26,572+ drugs) to check its missed-dose rule:'}
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'أو ابحث باسم أي دواء في مصر (26,572+ دواء) لمعرفة قاعدة نسيان جرعته:': 'Or search any medicine in Egypt (26,572+ drugs) to check its missed-dose rule:'}
           </label>
           <input
             type="search"
@@ -592,7 +592,7 @@ export default function MissedDoseRescueSolver() {
             }
             style={{ background: '#0D1F38', color: '#ffffff', borderRadius: '14px', fontWeight: 800 }}
           >
- 🔊 استمع للتوجيه الصوتي
+ <Icon name="volume2" size={15} style={{ verticalAlign: "-0.15em" }} /> استمع للتوجيه الصوتي
           </button>
         </div>
 
@@ -633,7 +633,7 @@ export default function MissedDoseRescueSolver() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px'}}>
                 <div style={{ background: '#f0fdf4', borderRight: '4px solid #16a34a', padding: '12px 14px', borderRadius: '12px'}}>
                   <strong style={{ color: '#166534', display: 'block', marginBottom: '4px'}}>
- ✅ التصرف السريري الفوري المطلوب:
+ <Icon name="circleCheck" size={15} style={{ verticalAlign: "-0.15em" }} /> التصرف السريري الفوري المطلوب:
                   </strong>
                   <span style={{ color: '#1e293b', fontSize: '0.92rem', lineHeight: 1.65 }}>
                     {sc.immediateStepAr}
@@ -651,7 +651,7 @@ export default function MissedDoseRescueSolver() {
               </div>
 
               <div style={{ marginTop: '12px', padding: '10px 14px', borderRadius: '10px', background: '#eff6ff', border: '1px solid #bfdbfe', fontSize: '0.86rem', color: '#1e40af'}}>
- ⚠ <b>متى يجب القلق أو استشارة الطبيب؟</b> {sc.whenToWorryAr}
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> <b>متى يجب القلق أو استشارة الطبيب؟</b> {sc.whenToWorryAr}
               </div>
             </div>
           ))}

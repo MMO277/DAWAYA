@@ -646,7 +646,7 @@ export default function SymptomNursingCareSystem() {
               className="btn small ghost"
               onClick={() => setSelectedSymptoms(SYMPTOM_OPTIONS.map((s) => s.id))}
             >
- ✓ {tr(lang, 'تحديد كل الأعراض', 'Select All')}
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> {tr(lang, 'تحديد كل الأعراض', 'Select All')}
             </button>
             <button
               type="button"
@@ -899,7 +899,7 @@ export default function SymptomNursingCareSystem() {
                 }}
               >
                 <b style={{ color: '#166534', fontSize: '0.95rem', display: 'block', marginBottom: '6px'}}>
- ✅ {tr(lang, '1. دواعي الاستخدام (Indications):', '1. Clinical Indications:')}
+ <Icon name="circleCheck" size={15} style={{ verticalAlign: "-0.15em" }} /> {tr(lang, '1. دواعي الاستخدام (Indications):', '1. Clinical Indications:')}
                 </b>
                 <ul style={{ margin: 0, paddingInlineStart: '18px', fontSize: '0.86rem', color: '#14532d', lineHeight: 1.6 }}>
                   {proc.indications.map((item, i) => (

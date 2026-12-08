@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -265,7 +266,7 @@ export default function AllergyChecker() {
             ) : (
               <div>
                 <strong>
- ⚠ {isAr ? 'حالة التحقق من الهوية الدوائية:': 'Medication Identity Status:'}{' '}
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'حالة التحقق من الهوية الدوائية:': 'Medication Identity Status:'}{' '}
                 </strong>
                 <span>
                   {pick(primaryResolved.uncertaintyReasons[0], lang) ||

@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { EgyptGovernorateRamadanCountdown } from './ramadanPrayerTimes';
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -55,8 +56,8 @@ const DEFAULT_RAMADAN_MEDS: FastingMedRow[] = [
     name: 'لازيكس 40 مجم (فوروسيميد - مدر للبول)',
     standardFrequency: 'once_daily',
     ramadanTiming: 'iftar',
- ramadanInstructionsAr: '⚠ تحذير حاسم: ممنوع نهائياً في وجبة السحور لتفادي الجفاف الشديد وهبوط الدورة الدموية نهاراً! يُؤخذ بعد الإفطار بساعتين مع شرب ماء كافٍ.',
- ramadanInstructionsEn: '⚠ NEVER take at Suhur to prevent severe daytime dehydration! Take 2 hours after Iftar with adequate fluids.',
+ ramadanInstructionsAr: 'تحذير حاسم: ممنوع نهائياً في وجبة السحور لتفادي الجفاف الشديد وهبوط الدورة الدموية نهاراً! يُؤخذ بعد الإفطار بساعتين مع شرب ماء كافٍ.',
+ ramadanInstructionsEn: 'NEVER take at Suhur to prevent severe daytime dehydration! Take 2 hours after Iftar with adequate fluids.',
     fastingSafety: 'caution',
   },
 ];

@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -29,7 +30,7 @@ export const AIRPORT_BANNED_MEDS: BannedMedRule[] = [
     commonBrandsEn: 'Power Caps, Congestal, Comtrex, Panadol Cold & Flu, 123, Clarinase',
     status: 'prescription_strictly_required',
     category: 'cold_flu',
- restrictionNoticeAr: '⚠ مادة منشطة ومراقبة جمركياً في مطارات الخليج (السعودية والإمارات والكويت). مسموح فقط بعبوة واحدة شخصية بروشتة طبية وتقف في الجمارك لو كانت كميات متعددة!',
+ restrictionNoticeAr: 'مادة منشطة ومراقبة جمركياً في مطارات الخليج (السعودية والإمارات والكويت). مسموح فقط بعبوة واحدة شخصية بروشتة طبية وتقف في الجمارك لو كانت كميات متعددة!',
     restrictionNoticeEn: 'Controlled substance in Saudi Arabia & UAE. Strictly limit to 1 personal box with physician prescription.',
     destinationsAffected: ['saudi', 'uae', 'kuwait', 'qatar'],
   },
@@ -55,7 +56,7 @@ export const AIRPORT_BANNED_MEDS: BannedMedRule[] = [
     commonBrandsEn: 'Conventin, Gabamash, Neurontin',
     status: 'prescription_strictly_required',
     category: 'nerve_pain',
- restrictionNoticeAr: '⚠ دواء خاضع للرقابة المشددة. لا تسافر به إلا بوجود روشتة رسمية معتمدة تحدد الجرعة ومدة العلاج ولا تحمل كميات تفوق فترة رحلتك.',
+ restrictionNoticeAr: 'دواء خاضع للرقابة المشددة. لا تسافر به إلا بوجود روشتة رسمية معتمدة تحدد الجرعة ومدة العلاج ولا تحمل كميات تفوق فترة رحلتك.',
     restrictionNoticeEn: 'Controlled substance. Carry only personal supply accompanied by official prescription and diagnosis.',
     destinationsAffected: ['saudi', 'uae', 'kuwait'],
   },
@@ -214,7 +215,7 @@ export default function AirportBannedMedsScanner() {
       {/* Search Input */}
       <section className="card">
         <label htmlFor="banned-search"className="small"style={{ fontWeight: 800, display: 'block', marginBottom: '6px'}}>
- 🔍 {isAr ? 'ابحث باسم الدواء المصري للتأكد من موقفه الجمركي في المطار:': 'Search medicine name to check airport customs legality:'}
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'ابحث باسم الدواء المصري للتأكد من موقفه الجمركي في المطار:': 'Search medicine name to check airport customs legality:'}
         </label>
         <input
           id="banned-search"
@@ -261,7 +262,7 @@ export default function AirportBannedMedsScanner() {
                     {isBanned
  ? 'محظور وممنوع دخوله المطار'
                       : isCaution
- ? '⚠ بروشتة معتمدة فقط'
+ ? 'بروشتة معتمدة فقط'
  : 'مسموح للاستخدام الشخصي'}
                   </span>
                 </div>
@@ -298,7 +299,7 @@ export default function AirportBannedMedsScanner() {
                 <a
                   href={`https://wa.me/?text=${encodeURIComponent(
                     isAr
- ? `⚠ تنبيه للمسافرين لمطار (${selectedDestination === 'saudi'? 'السعودية': 'الخليج'}):\n• الدواء: ${r.nameAr}\n• المستحضرات: ${r.commonBrandsAr}\n• الموقف الجمركي: ${r.restrictionNoticeAr}\n فحص أدوية السفر على منصة دوايا: https://dawaya.pages.dev/#/airport-banned-meds`
+ ? `تنبيه للمسافرين لمطار (${selectedDestination === 'saudi'? 'السعودية': 'الخليج'}):\n• الدواء: ${r.nameAr}\n• المستحضرات: ${r.commonBrandsAr}\n• الموقف الجمركي: ${r.restrictionNoticeAr}\n فحص أدوية السفر على منصة دوايا: https://dawaya.pages.dev/#/airport-banned-meds`
                       : `Airport customs alert: ${r.nameEn}`
                   )}`}
                   target="_blank"

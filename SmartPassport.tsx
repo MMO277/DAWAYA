@@ -270,7 +270,7 @@ export function DawayaPassportCardUI({
               }}
             >
               {allergiesCount > 0
- ? `⚠ ${allergiesCount} ${isAr ? 'حساسية': 'Allerg.'}`
+ ? `${allergiesCount} ${isAr ? 'حساسية': 'Allerg.'}`
                 : `${isAr ? 'آمن': 'No Allerg.'}`}
             </span>
             {chronicCount > 0 && (
@@ -417,11 +417,11 @@ export default function SmartPassport() {
         await savePassportPhotoUrl(effectiveUid, url);
         setPhotoUrl(url);
         setStatusToast(
- isAr ? '✅ تم تحديث صورتك على الكارت الطبي!': '✅ Photo updated on your Medical ID!'
+ isAr ? 'تم تحديث صورتك على الكارت الطبي!': 'Photo updated on your Medical ID!'
         );
         setTimeout(() => setStatusToast(''), 3500);
       } catch {
- setStatusToast(isAr ? '⚠ تعذر قراءة الصورة، جرب صورة أخرى.': '⚠ Failed to process photo.');
+ setStatusToast(isAr ? 'تعذر قراءة الصورة، جرب صورة أخرى.': 'Failed to process photo.');
         setTimeout(() => setStatusToast(''), 3500);
       } finally {
         setPhotoLoading(false);
@@ -485,8 +485,8 @@ export default function SmartPassport() {
     setSharing(false);
     setStatusToast(
       isAr
- ? '✅ تم تفعيل مشاركة الكارت الطبي والـ QR بنجاح!'
- : '✅ Medical ID & QR sharing activated!'
+ ? 'تم تفعيل مشاركة الكارت الطبي والـ QR بنجاح!'
+ : 'Medical ID & QR sharing activated!'
     );
     setTimeout(() => setStatusToast(''), 3500);
   };
@@ -517,7 +517,7 @@ export default function SmartPassport() {
         a.click();
         URL.revokeObjectURL(url);
         setStatusToast(
- isAr ? '✅ تم تنزيل الكارت الطبي كصورة PNG عالية الدقة!': '✅ Medical ID downloaded as HD PNG!'
+ isAr ? 'تم تنزيل الكارت الطبي كصورة PNG عالية الدقة!': 'Medical ID downloaded as HD PNG!'
         );
         setTimeout(() => setStatusToast(''), 3500);
       }
@@ -543,7 +543,7 @@ export default function SmartPassport() {
     }
     try {
       await navigator.clipboard.writeText(passportUrl);
- setStatusToast(isAr ? '✅ تم نسخ رابط الكارت الطبي!': '✅ Medical ID link copied!');
+ setStatusToast(isAr ? 'تم نسخ رابط الكارت الطبي!': 'Medical ID link copied!');
       setTimeout(() => setStatusToast(''), 3000);
     } catch {
       /* ignore */
@@ -778,8 +778,8 @@ export default function SmartPassport() {
               >
                 {isActive
                   ? isAr
- ? `✅ المشاركة السحابية مفعّلة — تنتهي بعد ${remaining} دقيقة`
- : `✅ Cloud Share Active — expires in ${remaining} min`
+ ? `المشاركة السحابية مفعّلة — تنتهي بعد ${remaining} دقيقة`
+ : `Cloud Share Active — expires in ${remaining} min`
                   : isAr
  ? '⚡ كود الطوارئ السريع جاهز للمسح'
  : '⚡ Emergency Snapshot QR Ready'}
@@ -912,7 +912,7 @@ export default function SmartPassport() {
           <div className="card">
             <div className="row wrapRow"style={{ justifyContent: 'space-between', marginBottom: 10 }}>
               <h3 style={{ margin: 0 }}>
- ⚠ {isAr ? 'الحساسية الدوائية المسجلة': 'Recorded Drug Allergies'}
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'الحساسية الدوائية المسجلة': 'Recorded Drug Allergies'}
               </h3>
               <Link to="/health-profile"className="btn small ghost">
                 {isAr ? 'إدارة الحساسية': 'Manage Allergies'}
@@ -935,7 +935,7 @@ export default function SmartPassport() {
                 >
                   <strong>{a.drugName}</strong>
                   <span className="small muted"style={{ marginInlineStart: 8 }}>
- {a.severity === 'life_threatening'? '': '⚠'} {a.severity}
+ {a.severity === 'life_threatening'? '': ''} {a.severity}
                   </span>
                 </div>
               ))
@@ -1032,7 +1032,7 @@ export default function SmartPassport() {
               }}
             >
               <div style={{ fontWeight: 800, color: '#065f46', marginBottom: 6 }}>
- ✅ {isAr ? 'المشاركة المحمية بـ PIN مفعّلة الآن': 'PIN-Protected Sharing is Active'}
+ <Icon name="circleCheck" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'المشاركة المحمية بـ PIN مفعّلة الآن': 'PIN-Protected Sharing is Active'}
               </div>
               <div className="small"style={{ color: '#047857', marginBottom: 12 }}>
                 {isAr ? `تنتهي الصلاحية بعد: ${remaining} دقيقة`: `Expires in: ${remaining} minutes`}

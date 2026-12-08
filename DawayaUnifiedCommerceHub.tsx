@@ -680,7 +680,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                 }}
               >
                 <UnslopIcon name="map_pin"size={14} />
- <span>{gpsLoading ? 'جارٍ تحديد موقعك...': userGps ? '✓ مرتّب حسب الأقرب لموقعك': 'الأقرب لموقعي (GPS)'}</span>
+ <span>{gpsLoading ? 'جارٍ تحديد موقعك...': userGps ? 'مرتّب حسب الأقرب لموقعك': 'الأقرب لموقعي (GPS)'}</span>
               </button>
             </div>
 
@@ -740,7 +740,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                             <strong style={{ fontSize: '0.86rem', color: '#0D1F38'}}>{p.name}</strong>
                             {isPicked && (
                               <span style={{ fontSize: '0.72rem', fontWeight: 900, color: '#065F46', background: '#A7F3D0', padding: '2px 8px', borderRadius: '999px'}}>
- ✓ مختارة
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> مختارة
                               </span>
                             )}
                           </div>
@@ -1223,7 +1223,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                   cursor: 'pointer',
                 }}
               >
- ✓ اعتماد وإضافة التوليفة الاقتصادية للسلة ({rxBudgetResult.optimizedTotalEgp} ج.م)
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> اعتماد وإضافة التوليفة الاقتصادية للسلة ({rxBudgetResult.optimizedTotalEgp} ج.م)
               </button>
             </div>
           )}
@@ -1301,7 +1301,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                               ? `⇄ بديل مقترح${i.alternativeName ? `: ${i.alternativeName}`: ''}`
                               : ord.status === 'pending'
                               ? 'بانتظار التأكيد'
- : '✓ متوفر'}
+ : 'متوفر'}
                           </span>
                         </div>
                       );
@@ -1362,7 +1362,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                             }}
                             style={{ flex: 1, minWidth: '140px', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer'}}
                           >
- ✓ موافق على الطلب
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> موافق على الطلب
                           </button>
                           <button
                             type="button"
@@ -1680,7 +1680,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
               {availablePharmacies.length > 0 && (
                 <div style={{ display: 'grid', gap: '6px'}}>
                   <div style={{ fontSize: '0.78rem', fontWeight: 800, color: chosenPharmacy ? '#065F46': '#B45309'}}>
- {chosenPharmacy ? `✓ الصيدلية المختارة: ${chosenPharmacy.name}`: 'اختر الصيدلية التي تريد إرسال الروشتة إليها:'}
+ {chosenPharmacy ? `الصيدلية المختارة: ${chosenPharmacy.name}`: 'اختر الصيدلية التي تريد إرسال الروشتة إليها:'}
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
                     {availablePharmacies.map((p) => {

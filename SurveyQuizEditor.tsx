@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { dawayaConfirm } from './DawayaDialogHost';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { FormEvent, useState } from 'react';
@@ -157,7 +158,7 @@ export function QuestionEditorModal({
                 />
                 <b>
                   {tr(lang, `الخيار ${idx + 1}`, `Option ${idx + 1}`)}{' '}
- {answer === idx ? `✅ (${tr(lang, 'الإجابة الصحيحة', 'Correct Answer')})`: ''}
+ {answer === idx ? `(${tr(lang, 'الإجابة الصحيحة', 'Correct Answer')})`: ''}
                 </b>
               </label>
               <input
@@ -265,7 +266,7 @@ export default function SurveyQuizManagerTab({ uid }: { uid: string }) {
             <ul className="small"style={{ margin: '0 0 6px', paddingInlineStart: '20px'}}>
               {q.options.map((o, oIdx) => (
                 <li key={oIdx} style={{ fontWeight: oIdx === q.answer ? 700 : 400, color: oIdx === q.answer ? '#15803d': undefined }}>
- {pick(o, lang)} {oIdx === q.answer ? '✓': ''}
+ {pick(o, lang)} {oIdx === q.answer ? '': ''}
                 </li>
               ))}
             </ul>

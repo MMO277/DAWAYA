@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -277,8 +278,8 @@ export default function OneClickCheckup() {
 
     setScheduleSavedToast(
       isAr
- ? `✅ تم حفظ وتفعيل مواعيد (${medTitle}) في جدولك اليومي ومنبه الموبايل (${doseTimes.join('• ')})!`
- : `✅ Activated daily schedule & alarms for (${medTitle}) at (${doseTimes.join('• ')})!`
+ ? `تم حفظ وتفعيل مواعيد (${medTitle}) في جدولك اليومي ومنبه الموبايل (${doseTimes.join('• ')})!`
+ : `Activated daily schedule & alarms for (${medTitle}) at (${doseTimes.join('• ')})!`
     );
     window.setTimeout(() => setScheduleSavedToast(''), 4500);
   };
@@ -344,7 +345,7 @@ export default function OneClickCheckup() {
           {/* Universal 26,572 DAWAYA Search Bar */}
           <div style={{ marginTop: '16px'}}>
             <label className="small"style={{ color: '#9AE8E8', fontWeight: 800, display: 'block', marginBottom: '6px'}}>
- 🔍 {tr(lang, 'ابحث في جميع أدوية السوق المصري (26,572+ دواء):', 'Search All 26,572+ Egyptian Medicines:')}
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> {tr(lang, 'ابحث في جميع أدوية السوق المصري (26,572+ دواء):', 'Search All 26,572+ Egyptian Medicines:')}
             </label>
             <input
               type="search"
@@ -486,7 +487,7 @@ export default function OneClickCheckup() {
                     cursor: 'pointer',
                   }}
                 >
- ⚠ {tr(lang, 'حساسية دوائية', 'Drug Allergy')}
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> {tr(lang, 'حساسية دوائية', 'Drug Allergy')}
                 </button>
                 <button
                   type="button"

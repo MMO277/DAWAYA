@@ -283,7 +283,7 @@ export default function SmartSymptomTriage() {
 
       {/* Step 2: Matching Scenarios & Direct Clinic Routing */}
       <h2 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0D1F38', margin: '0 0 12px'}}>
- 🔍 الخطوة ٢: قارن وصف حالتك بالسيناريوهات الطبية التالية:
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> الخطوة ٢: قارن وصف حالتك بالسيناريوهات الطبية التالية:
       </h2>
       <div style={{ display: 'grid', gap: '18px', marginBottom: '28px'}}>
         {zoneScenarios.map((sc) => {
@@ -295,7 +295,7 @@ export default function SmartSymptomTriage() {
           const badgeLabel = isEr
  ? 'طوارئ مستشفى فورية الآن!'
             : isUrgent
- ? '⚠ كشف عاجل خلال 24 ساعة'
+ ? 'كشف عاجل خلال 24 ساعة'
  : 'كشف عيادة روتيني ورعاية منزلية';
 
           return (

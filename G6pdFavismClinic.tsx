@@ -43,19 +43,19 @@ export const G6PD_DRUGS_LIST = [
     nameAr: 'الباراسيتامول بالجرعة العلاجية المحددة بالوزن (سيتال، بنادول، أبيمول)',
     categoryAr: 'خافض حرارة ومسكن',
     status: 'safe',
- noteAr: '✅ آمن تماماً بشرط الالتزام بالجرعة المقررة حسب الوزن وعدم تجاوزها.',
+ noteAr: 'آمن تماماً بشرط الالتزام بالجرعة المقررة حسب الوزن وعدم تجاوزها.',
   },
   {
     nameAr: 'الإيبوبروفين (بروفين شراب، كونتافيفر) بعد عمر 6 أشهر',
     categoryAr: 'خافض حرارة ومضاد التهاب',
     status: 'safe',
- noteAr: '✅ آمن لمرضى أنيميا الفول بالجرعات العلاجية المعتادة.',
+ noteAr: 'آمن لمرضى أنيميا الفول بالجرعات العلاجية المعتادة.',
   },
   {
     nameAr: 'مضادات البنسلين والسيفالوسبورين والماكروليد (أوجمنتين، هايبوتك، زيثروماكس، سيبازول)',
     categoryAr: 'مضاد حيوي',
     status: 'safe',
- noteAr: '✅ آمنة ومصرح بها لعلاج اللوز، الأذن، والنزلات الشعبية لدى مريض أنيميا الفول.',
+ noteAr: 'آمنة ومصرح بها لعلاج اللوز، الأذن، والنزلات الشعبية لدى مريض أنيميا الفول.',
   },
 ];
 
@@ -181,7 +181,7 @@ export default function G6pdFavismClinic() {
       {activeTab === 'safe_alternatives'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
           <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#166534'}}>
- ✅ قائمة أدوية الطوارئ المنزلية الآمنة 100% لطفل أنيميا الفول
+ <Icon name="circleCheck" size={15} style={{ verticalAlign: "-0.15em" }} /> قائمة أدوية الطوارئ المنزلية الآمنة 100% لطفل أنيميا الفول
           </h2>
           <ul className="small"style={{ margin: 0, paddingRight: '20px', lineHeight: 1.8, fontWeight: 700, color: '#14532d'}}>
             <li>للحرارة والألم: باراسيتامول (سيتال، أبيمول، بانادول) أو إيبوبروفين (بروفين، كونتافيفر) بالجرعة المحسوبة بالوزن.</li>
@@ -265,7 +265,7 @@ export default function G6pdFavismClinic() {
           </div>
           <a
             href={`https://wa.me/?text=${encodeURIComponent(
- `⚠ كارت تنبيه طبي للمدرسة والحضانة:\nالطفل (${childName}) مصاب بأنيميا الفول (G6PD Deficiency).\n• ممنوع تقديم الفول أو الطعمية أو البقوليات أو الفول السوداني.\n• ممنوع إعطاؤه أي أدوية بدون الرجوع لولي الأمر.\n دليل أنيميا الفول على منصة دوايا: https://dawaya.pages.dev/#/g6pd-clinic`
+ `كارت تنبيه طبي للمدرسة والحضانة:\nالطفل (${childName}) مصاب بأنيميا الفول (G6PD Deficiency).\n• ممنوع تقديم الفول أو الطعمية أو البقوليات أو الفول السوداني.\n• ممنوع إعطاؤه أي أدوية بدون الرجوع لولي الأمر.\n دليل أنيميا الفول على منصة دوايا: https://dawaya.pages.dev/#/g6pd-clinic`
             )}`}
             target="_blank"
             rel="noopener noreferrer"

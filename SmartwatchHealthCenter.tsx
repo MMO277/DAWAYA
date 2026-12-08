@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { UserHealthProfile } from './allergyData';
 import { TreatmentSchedule } from './trackerData';
@@ -141,8 +142,8 @@ export default function SmartwatchHealthCenter({
           ? '⌚ تم إرسال تنبيه تجريبي الآن! تأكد من تفعيل إشعارات DAWAYA داخل تطبيق ساعتك (مثل oraimo Health).'
           : '⌚ Test alert sent! Make sure DAWAYA notifications are enabled inside your watch app (e.g., oraimo Health).'
         : isAr
- ? '⚠ يرجى السماح بإشعارات التطبيق من إعدادات الهاتف لتصل التنبيهات للساعة.'
- : '⚠ Please allow app notifications in phone settings so alerts reach your watch.'
+ ? 'يرجى السماح بإشعارات التطبيق من إعدادات الهاتف لتصل التنبيهات للساعة.'
+ : 'Please allow app notifications in phone settings so alerts reach your watch.'
     );
   };
 

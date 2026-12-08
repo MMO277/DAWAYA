@@ -473,7 +473,7 @@ export function PartnerBranchManagerModal({
                             setServiceCitiesStr(Array.from(next).join('، '));
                           }}
                         >
- {isSel ? '✓ ': '+ '}
+ {isSel ? '': '+ '}
                           {vil}
                         </button>
                       );

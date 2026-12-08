@@ -2186,7 +2186,7 @@ export default function PrescriptionRadar() {
                                           onClick={() => handleDoseAction(sch.id, dose.id, 'taken')}
                                           title={isAr ? 'تصحيح إلى تم أخذها': 'Correct to Taken'}
                                         >
- ✓ {isAr ? 'أخذتها': 'Taken'}
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'أخذتها': 'Taken'}
                                         </button>
                                         <button
                                           type="button"
@@ -2211,7 +2211,7 @@ export default function PrescriptionRadar() {
                                           className="btn-take"
                                           onClick={() => handleDoseAction(sch.id, dose.id, 'taken')}
                                         >
- ✓ {isAr ? 'أخذت الجرعة': 'Mark Taken'}
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'أخذت الجرعة': 'Mark Taken'}
                                         </button>
                                         <button
                                           type="button"

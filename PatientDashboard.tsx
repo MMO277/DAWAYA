@@ -1511,7 +1511,7 @@ export default function PatientDashboard() {
                             type="button"className="btn small"style={{ background: '#16a34a', borderColor: '#16a34a', color: '#fff'}}
                             onClick={() => updateDoseStatus(sch.id, nextDose.id, 'taken')}
                           >
- ✓ {isAr ? 'تم أخذها': 'Taken'}
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'تم أخذها': 'Taken'}
                           </button>
                           <button
                             type="button"className="btn small ghost"onClick={() => updateDoseStatus(sch.id, nextDose.id, 'skipped')}
@@ -1993,7 +1993,7 @@ export default function PatientDashboard() {
                     <button
                       type="button"className="btn small"onClick={() => updateDoseStatus(d.scheduleId, d.doseId, 'taken')}
                     >
- ✓ {isAr ? 'تم أخذها': 'Taken'}
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'تم أخذها': 'Taken'}
                     </button>
                     <Link to="/tracker"className="btn small ghost">
                       {isAr ? 'الجدول': 'Tracker'}

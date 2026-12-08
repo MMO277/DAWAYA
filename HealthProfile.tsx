@@ -997,7 +997,7 @@ export default function HealthProfile() {
                           >
                             <span><Icon name={glyphName(item.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                             <span>{item.labelAr}</span>
- {isChecked && <span>✓</span>}
+ {isChecked && <span><Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /></span>}
                           </button>
                         );
                       })}

@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useEffect, useState } from 'react';
 import { useLang } from './i18n';
 import { tr } from './types';
@@ -62,8 +63,8 @@ export default function SmartMedDoseReminderBadge({
 
       setIsScheduled(true);
       const msg = isAr
- ? `✅ تم تفعيل التذكير اليومي لـ «${medicineName}» بنجاح! هيفكرك يومياً الساعة ${reminderTime}.`
- : `✅ Daily reminder scheduled for "${medicineName}"at ${reminderTime}.`;
+ ? `تم تفعيل التذكير اليومي لـ «${medicineName}» بنجاح! هيفكرك يومياً الساعة ${reminderTime}.`
+ : `Daily reminder scheduled for "${medicineName}"at ${reminderTime}.`;
       setSuccessMsg(msg);
       speakText(msg, lang);
 
@@ -82,8 +83,8 @@ export default function SmartMedDoseReminderBadge({
     } catch {
       setSuccessMsg(
         isAr
- ? '⚠ تعذر تفعيل الإشعار التلقائي، تأكد من السماح بالإشعارات في المتصفح.'
- : '⚠ Could not schedule notification. Please allow permissions.'
+ ? 'تعذر تفعيل الإشعار التلقائي، تأكد من السماح بالإشعارات في المتصفح.'
+ : 'Could not schedule notification. Please allow permissions.'
       );
     } finally {
       setIsSetting(false);

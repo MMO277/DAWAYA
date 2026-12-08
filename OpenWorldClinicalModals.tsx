@@ -90,8 +90,8 @@ export function OpenWorldPatientModal({
           <div>
             <span className="ow-sim-badge">
               {isAr
- ? '⚠ بيانات تدريبية محاكاة — ليست للتشخيص الحقيقي'
- : '⚠ SIMULATED TRAINING RECORD — NOT REAL PATIENT DATA'}
+ ? 'بيانات تدريبية محاكاة — ليست للتشخيص الحقيقي'
+ : 'SIMULATED TRAINING RECORD — NOT REAL PATIENT DATA'}
             </span>
             <h2>
               <Icon name="hospital"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{pick(patient.name, lang)}{' '}
@@ -180,12 +180,12 @@ export function OpenWorldPatientModal({
                   onPatientAction(patient.id, 'confirm_id');
                   setFeedbackMsg(
                     isAr
- ? '✓ تم تقديم نفسك والتأكد من اسم المريض ورقم السوار الطبي.'
- : '✓ Introduced yourself and verified patient name & wristband ID.',
+ ? 'تم تقديم نفسك والتأكد من اسم المريض ورقم السوار الطبي.'
+ : 'Introduced yourself and verified patient name & wristband ID.',
                   );
                 }}
               >
- {patientState.identityConfirmed ? '✅ ': '1⃣ '}
+ {patientState.identityConfirmed ? '': '1⃣ '}
                 {isAr ? 'تقديم النفس وتأكيد هوية المريض': 'Introduce & Confirm Identity'}
               </button>
 
@@ -196,12 +196,12 @@ export function OpenWorldPatientModal({
                   onPatientAction(patient.id, 'ask_symptoms');
                   setFeedbackMsg(
                     isAr
- ? '✓ تم سؤال المريض عن الأعراض وتفاصيل الشكوى.'
- : '✓ Asked patient about symptoms and clinical history.',
+ ? 'تم سؤال المريض عن الأعراض وتفاصيل الشكوى.'
+ : 'Asked patient about symptoms and clinical history.',
                   );
                 }}
               >
- {patientState.symptomsAsked ? '✅ ': '2⃣ '}
+ {patientState.symptomsAsked ? '': '2⃣ '}
                 {isAr ? 'سؤال المريض عن الأعراض': 'Ask About Symptoms'}
               </button>
 
@@ -212,28 +212,28 @@ export function OpenWorldPatientModal({
                   if (!patientState.identityConfirmed) {
                     setFeedbackMsg(
                       isAr
- ? '⚠ يرجى تأكيد هوية المريض أولاً قبل قياس العلامات الحيوية!'
- : '⚠ Please confirm patient identity first before measuring vitals!',
+ ? 'يرجى تأكيد هوية المريض أولاً قبل قياس العلامات الحيوية!'
+ : 'Please confirm patient identity first before measuring vitals!',
                     );
                     return;
                   }
                   if (!hasVitalsTool && patient.id === 'patient-triage') {
                     setFeedbackMsg(
                       isAr
- ? '⚠ التقط حقيبة العلامات الحيوية من مكتب الفرز أولاً لقياس علامات هذا المريض!'
- : '⚠ Pick up the Vital Signs Kit from the Triage Desk first!',
+ ? 'التقط حقيبة العلامات الحيوية من مكتب الفرز أولاً لقياس علامات هذا المريض!'
+ : 'Pick up the Vital Signs Kit from the Triage Desk first!',
                     );
                     return;
                   }
                   onPatientAction(patient.id, 'measure_vitals');
                   setFeedbackMsg(
                     isAr
- ? '✓ تم قياس الحرارة والنبض والتنفس والضغط وتشبع الأكسجين SpO2.'
- : '✓ Measured Temperature, Pulse, Respiratory Rate, BP, and SpO2.',
+ ? 'تم قياس الحرارة والنبض والتنفس والضغط وتشبع الأكسجين SpO2.'
+ : 'Measured Temperature, Pulse, Respiratory Rate, BP, and SpO2.',
                   );
                 }}
               >
- {patientState.vitalsMeasured ? '✅ ': '3⃣ '}
+ {patientState.vitalsMeasured ? '': '3⃣ '}
                 {isAr ? 'قياس العلامات الحيوية الخمس': 'Measure 5 Vital Signs'}
               </button>
 
@@ -244,20 +244,20 @@ export function OpenWorldPatientModal({
                   if (!patientState.vitalsMeasured) {
                     setFeedbackMsg(
                       isAr
- ? '⚠ قِس العلامات الحيوية أولاً قبل توثيق السجل التمريضي!'
- : '⚠ Measure vital signs first before recording in the nursing chart!',
+ ? 'قِس العلامات الحيوية أولاً قبل توثيق السجل التمريضي!'
+ : 'Measure vital signs first before recording in the nursing chart!',
                     );
                     return;
                   }
                   onPatientAction(patient.id, 'record_chart');
                   setFeedbackMsg(
                     isAr
- ? '✓ تم توثيق نتائج التقييم في السجل التمريضي للمريض.'
- : '✓ Assessment results documented in the patient nursing record.',
+ ? 'تم توثيق نتائج التقييم في السجل التمريضي للمريض.'
+ : 'Assessment results documented in the patient nursing record.',
                   );
                 }}
               >
- {patientState.chartRecorded ? '✅ ': '4⃣ '}
+ {patientState.chartRecorded ? '': '4⃣ '}
                 {isAr ? 'توثيق نتائج التقييم بالسجل': 'Record Assessment in Chart'}
               </button>
 
@@ -268,12 +268,12 @@ export function OpenWorldPatientModal({
                   onPatientAction(patient.id, 'provide_comfort');
                   setFeedbackMsg(
                     isAr
- ? '✓ تم تقديم الرعاية التمريضية المساندة وطمأنة المريض.'
- : '✓ Provided supportive nursing comfort and positioning.',
+ ? 'تم تقديم الرعاية التمريضية المساندة وطمأنة المريض.'
+ : 'Provided supportive nursing comfort and positioning.',
                   );
                 }}
               >
- {patientState.comfortProvided ? '✅ ': '5⃣ '}
+ {patientState.comfortProvided ? '': '5⃣ '}
                 {isAr
                   ? patient.id === 'patient-deterioration'
                     ? 'تقديم الأكسجين المساند والوضعية الآمنة'
@@ -290,8 +290,8 @@ export function OpenWorldPatientModal({
                   if (!patientState.vitalsMeasured) {
                     setFeedbackMsg(
                       isAr
- ? '⚠ قِس العلامات الحيوية أولاً لتقديم بلاغ سريري دقيق للفريق الطبي!'
- : '⚠ Measure vital signs first to provide an accurate escalation report!',
+ ? 'قِس العلامات الحيوية أولاً لتقديم بلاغ سريري دقيق للفريق الطبي!'
+ : 'Measure vital signs first to provide an accurate escalation report!',
                     );
                     return;
                   }
@@ -303,7 +303,7 @@ export function OpenWorldPatientModal({
                   );
                 }}
               >
- {patientState.escalatedToTeam ? '✅ ': ' '}
+ {patientState.escalatedToTeam ? '': ' '}
                 {isAr ? 'إبلاغ الفريق الطبي / تصعيد الحالة': 'Notify Clinical Team / Escalate'}
               </button>
             </div>
@@ -355,16 +355,16 @@ export function OpenWorldPatientModal({
                 if (!patientState.identityConfirmed) {
                   setFeedbackMsg(
                     isAr
- ? '⚠ أكد هوية المريضة سلمى أولاً قبل سحب العينة!'
- : '⚠ Confirm patient Salma’s identity before collecting the specimen!',
+ ? 'أكد هوية المريضة سلمى أولاً قبل سحب العينة!'
+ : 'Confirm patient Salma’s identity before collecting the specimen!',
                   );
                   return;
                 }
                 if (!hasSterileContainer && !patientState.specimenCollected) {
                   setFeedbackMsg(
                     isAr
- ? '⚠ يجب إحضار عبوة العينة المعقمة (#LB-309) من المعمل المركزي أولاً!'
- : '⚠ You must bring Labeled Sterile Container #LB-309 from the Central Lab first!',
+ ? 'يجب إحضار عبوة العينة المعقمة (#LB-309) من المعمل المركزي أولاً!'
+ : 'You must bring Labeled Sterile Container #LB-309 from the Central Lab first!',
                   );
                   return;
                 }
@@ -378,8 +378,8 @@ export function OpenWorldPatientModal({
             >
               {patientState.specimenCollected
                 ? isAr
- ? '✅ تم سحب العينة (#LB-309)'
- : '✅ Specimen Collected (#LB-309)'
+ ? 'تم سحب العينة (#LB-309)'
+ : 'Specimen Collected (#LB-309)'
                 : isAr
                   ? 'سحب وتأكيد العينة المعقمة #LB-309'
                   : 'Collect Sterile Specimen #LB-309'}
@@ -488,31 +488,31 @@ export function OpenWorldPatientModal({
                     if (!hasSafeMed) {
                       setFeedbackMsg(
                         isAr
- ? '⚠ توجه إلى الصيدلية أولاً واستلم عبوة الأزيثروميسين الآمنة!'
- : '⚠ Visit the Hospital Pharmacy first and pick up the safe Azithromycin package!',
+ ? 'توجه إلى الصيدلية أولاً واستلم عبوة الأزيثروميسين الآمنة!'
+ : 'Visit the Hospital Pharmacy first and pick up the safe Azithromycin package!',
                       );
                       return;
                     }
                     if (!allFiveRightsVerified) {
                       setFeedbackMsg(
                         isAr
- ? '⚠ يرجى التأشير على جميع بنود الحقوق الخمسة (5 Rights) قبل تسجيل الإعطاء!'
- : '⚠ Please check all 5 Rights verification boxes before recording administration!',
+ ? 'يرجى التأشير على جميع بنود الحقوق الخمسة (5 Rights) قبل تسجيل الإعطاء!'
+ : 'Please check all 5 Rights verification boxes before recording administration!',
                       );
                       return;
                     }
                     onPatientAction(patient.id, 'administer_safe_med');
                     setFeedbackMsg(
                       isAr
- ? '✅ تم إعطاء الدواء البديل الآمن وتوثيقه في ملف المريض بنجاح!'
- : '✅ Safe alternative medication administered and documented in patient chart!',
+ ? 'تم إعطاء الدواء البديل الآمن وتوثيقه في ملف المريض بنجاح!'
+ : 'Safe alternative medication administered and documented in patient chart!',
                     );
                   }}
                 >
                   {patientState.medicationAdministered
                     ? isAr
- ? '✅ تم إعطاء وتوثيق الدواء الآمن'
- : '✅ Safe Medication Administered & Logged'
+ ? 'تم إعطاء وتوثيق الدواء الآمن'
+ : 'Safe Medication Administered & Logged'
                     : isAr
                       ? 'تأكيد الحقوق الخمسة وتسجيل إعطاء الأزيثروميسين'
                       : 'Confirm 5 Rights & Record Safe Administration'}
@@ -586,8 +586,8 @@ export function OpenWorldWorkstationModal({
           <div>
             <span className="ow-sim-badge">
               {isAr
- ? '⚠ محطة عمل تدريبية محاكاة — لأغراض التعلم فقط'
- : '⚠ SIMULATED CLINICAL WORKSTATION — EDUCATIONAL USE ONLY'}
+ ? 'محطة عمل تدريبية محاكاة — لأغراض التعلم فقط'
+ : 'SIMULATED CLINICAL WORKSTATION — EDUCATIONAL USE ONLY'}
             </span>
             <h2>
               <Icon name={glyphName(workstation.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(workstation.name, lang)}
@@ -627,8 +627,8 @@ export function OpenWorldWorkstationModal({
                   >
                     {isCarried
                       ? isAr
- ? '✓ في يدك الآن'
- : '✓ Carrying Now'
+ ? 'في يدك الآن'
+ : 'Carrying Now'
                       : isAr
                         ? 'التقاط وحمل'
                         : 'Pick Up & Carry'}
@@ -697,23 +697,23 @@ export function OpenWorldWorkstationModal({
                 if (!hasOrder && !workflowFlags.xrayStudyReady) {
                   setWsNotice(
                     isAr
- ? '⚠ خطأ في التحقق: يجب استلام وإحضار ملف طلب الأشعة (#XR-204) الخاص بالمريض طارق المنصور أولاً!'
- : '⚠ Validation Error: You must bring Patient Tariq’s X-Ray Requisition Chart (#XR-204) first!',
+ ? 'خطأ في التحقق: يجب استلام وإحضار ملف طلب الأشعة (#XR-204) الخاص بالمريض طارق المنصور أولاً!'
+ : 'Validation Error: You must bring Patient Tariq’s X-Ray Requisition Chart (#XR-204) first!',
                   );
                   return;
                 }
                 onCompleteWorkstationAction('run_xray_study');
                 setWsNotice(
                   isAr
- ? '✅ اكتملت دراسة أشعة الصدر المحاكاة! راجع الصورة التشخيصية بالأسفل ثم أبلغ الفريق الطبي في محطة التمريض.'
- : '✅ Simulated Chest X-Ray study completed! Review the mock image below, then report findings at the Nursing Station.',
+ ? 'اكتملت دراسة أشعة الصدر المحاكاة! راجع الصورة التشخيصية بالأسفل ثم أبلغ الفريق الطبي في محطة التمريض.'
+ : 'Simulated Chest X-Ray study completed! Review the mock image below, then report findings at the Nursing Station.',
                 );
               }}
             >
               {workflowFlags.xrayStudyReady
                 ? isAr
- ? '✅ تم إجراء أشعة الصدر (#XR-204)'
- : '✅ Chest X-Ray Study Ready (#XR-204)'
+ ? 'تم إجراء أشعة الصدر (#XR-204)'
+ : 'Chest X-Ray Study Ready (#XR-204)'
                 : isAr
                   ? 'التحقق من الطلب #XR-204 وتشغيل أشعة الصدر'
                   : 'Verify Order #XR-204 & Run Chest X-Ray'}
@@ -771,23 +771,23 @@ export function OpenWorldWorkstationModal({
                 if (!hasCollectedSample) {
                   setWsNotice(
                     isAr
- ? '⚠ رفض استلام: يجب سحب العينة المعقمة (#LB-309) من المريضة سلمى الكيلاني (PT-309) أولاً قبل تسليمها للمعمل!'
- : '⚠ Validation Rejected: You must collect Specimen #LB-309 from patient Salma Al-Kilani (PT-309) first!',
+ ? 'رفض استلام: يجب سحب العينة المعقمة (#LB-309) من المريضة سلمى الكيلاني (PT-309) أولاً قبل تسليمها للمعمل!'
+ : 'Validation Rejected: You must collect Specimen #LB-309 from patient Salma Al-Kilani (PT-309) first!',
                   );
                   return;
                 }
                 onCompleteWorkstationAction('submit_lab_specimen');
                 setWsNotice(
                   isAr
- ? '✅ تم التحقق من تطابق العينة #LB-309 وإصدار نتيجة اختبار الحساسية للمضادات (AST)!'
- : '✅ Verified Specimen #LB-309 match and generated Antibiotic Susceptibility (AST) report!',
+ ? 'تم التحقق من تطابق العينة #LB-309 وإصدار نتيجة اختبار الحساسية للمضادات (AST)!'
+ : 'Verified Specimen #LB-309 match and generated Antibiotic Susceptibility (AST) report!',
                 );
               }}
             >
               {workflowFlags.labResultReviewed
                 ? isAr
- ? '✅ تم تسليم العينة (#LB-309) وإصدار نتيجة المزرعة'
- : '✅ Specimen #LB-309 Verified & AST Result Ready'
+ ? 'تم تسليم العينة (#LB-309) وإصدار نتيجة المزرعة'
+ : 'Specimen #LB-309 Verified & AST Result Ready'
                 : isAr
                   ? 'تسليم العينة المسحوبة #LB-309 وتشغيل المزرعة'
                   : 'Submit Collected Specimen #LB-309 & Run AST'}
@@ -825,23 +825,23 @@ export function OpenWorldWorkstationModal({
                 if (!hasTray && !workflowFlags.treatmentAreaDisinfected) {
                   setWsNotice(
                     isAr
- ? '⚠ أحضر صينية التعقيم والضماد من غرفة المستلزمات الطبية أولاً!'
- : '⚠ Bring the Sterile Antiseptic & Dressing Tray from the Medical Supply Room first!',
+ ? 'أحضر صينية التعقيم والضماد من غرفة المستلزمات الطبية أولاً!'
+ : 'Bring the Sterile Antiseptic & Dressing Tray from the Medical Supply Room first!',
                   );
                   return;
                 }
                 onCompleteWorkstationAction('prep_treatment_area');
                 setWsNotice(
                   isAr
- ? '✅ تم تطهير وتعقيم طاولة الفحص! يمكنك الآن تضميد ورعاية المريضة نورا حسن (PT-518).'
- : '✅ Treatment area disinfected and prepared! You can now care for patient Noura Hassan (PT-518).',
+ ? 'تم تطهير وتعقيم طاولة الفحص! يمكنك الآن تضميد ورعاية المريضة نورا حسن (PT-518).'
+ : 'Treatment area disinfected and prepared! You can now care for patient Noura Hassan (PT-518).',
                 );
               }}
             >
               {workflowFlags.treatmentAreaDisinfected
                 ? isAr
- ? '✅ منطقة العلاج معقمة وجاهزة'
- : '✅ Treatment Area Sterilized & Ready'
+ ? 'منطقة العلاج معقمة وجاهزة'
+ : 'Treatment Area Sterilized & Ready'
                 : isAr
                   ? 'تعقيم وتجهيز سرير الفحص بصينية الضماد'
                   : 'Disinfect & Prepare Treatment Table'}
@@ -863,23 +863,23 @@ export function OpenWorldWorkstationModal({
                 if (!hasBox && !workflowFlags.erSuppliesRestocked) {
                   setWsNotice(
                     isAr
- ? '⚠ التقط صندوق المستلزمات التمريضية من غرفة الإمدادات أولاً!'
- : '⚠ Pick up the Nursing Medical Supply Box from the Supply Room first!',
+ ? 'التقط صندوق المستلزمات التمريضية من غرفة الإمدادات أولاً!'
+ : 'Pick up the Nursing Medical Supply Box from the Supply Room first!',
                   );
                   return;
                 }
                 onCompleteWorkstationAction('restock_er_supplies');
                 setWsNotice(
                   isAr
- ? '✅ تم تفريغ صندوق المستلزمات وتزويد قسم الطوارئ بالقفازات والمحاليل والشاش المعقم!'
- : '✅ Restocked ER Supply Cart with sterile gloves, saline, and gauze!',
+ ? 'تم تفريغ صندوق المستلزمات وتزويد قسم الطوارئ بالقفازات والمحاليل والشاش المعقم!'
+ : 'Restocked ER Supply Cart with sterile gloves, saline, and gauze!',
                 );
               }}
             >
               {workflowFlags.erSuppliesRestocked
                 ? isAr
- ? '✅ تم تموين عربة الطوارئ بالكامل'
- : '✅ ER Supply Cart Fully Restocked'
+ ? 'تم تموين عربة الطوارئ بالكامل'
+ : 'ER Supply Cart Fully Restocked'
                 : isAr
                   ? 'تسليم وتفريغ صندوق المستلزمات التمريضية'
                   : 'Deliver & Restock Nursing Supply Box'}
@@ -898,23 +898,23 @@ export function OpenWorldWorkstationModal({
                 if (!ptCrit?.vitalsMeasured || !ptCrit?.escalatedToTeam) {
                   setWsNotice(
                     isAr
- ? '⚠ افحص المريض الحرج كريم عبد الله (PT-602) وقس علاماته وصعّد الحالة من سريره أولاً!'
- : '⚠ Assess critical patient Karim Abdullah (PT-602) and escalate from his bedside first!',
+ ? 'افحص المريض الحرج كريم عبد الله (PT-602) وقس علاماته وصعّد الحالة من سريره أولاً!'
+ : 'Assess critical patient Karim Abdullah (PT-602) and escalate from his bedside first!',
                   );
                   return;
                 }
                 onCompleteWorkstationAction('alert_deterioration_er');
                 setWsNotice(
                   isAr
- ? '✅ تم توثيق استلام فريق الاستجابة السريعة لحالة المريض كريم عبد الله (PT-602)!'
- : '✅ Confirmed Rapid Response Team intervention for critical patient Karim Abdullah (PT-602)!',
+ ? 'تم توثيق استلام فريق الاستجابة السريعة لحالة المريض كريم عبد الله (PT-602)!'
+ : 'Confirmed Rapid Response Team intervention for critical patient Karim Abdullah (PT-602)!',
                 );
               }}
             >
               {workflowFlags.deteriorationAlertedAtStation
                 ? isAr
- ? '✅ تم توثيق استجابة الطوارئ للحالة الحرجة'
- : '✅ Rapid Response Escalation Logged'
+ ? 'تم توثيق استجابة الطوارئ للحالة الحرجة'
+ : 'Rapid Response Escalation Logged'
                 : isAr
                   ? 'تأكيد بلاغ التدهور الحرج (PT-602) لفريق الطوارئ'
                   : 'Confirm Critical Deterioration Alert (PT-602)'}
@@ -933,20 +933,20 @@ export function OpenWorldWorkstationModal({
                   if (!workflowFlags.xrayStudyReady) {
                     setWsNotice(
                       isAr
- ? '⚠ يجب إتمام تصوير أشعة الصدر (#XR-204) في قسم الأشعة أولاً قبل إبلاغ الطبيب!'
- : '⚠ Complete the Chest X-Ray study (#XR-204) in Radiology first!',
+ ? 'يجب إتمام تصوير أشعة الصدر (#XR-204) في قسم الأشعة أولاً قبل إبلاغ الطبيب!'
+ : 'Complete the Chest X-Ray study (#XR-204) in Radiology first!',
                     );
                     return;
                   }
                   onCompleteWorkstationAction('report_xray_at_station');
                   setWsNotice(
                     isAr
- ? '✓ تم إبلاغ الطبيب المعالج بنتيجة أشعة الصدر للمريض طارق المنصور (PT-204).'
- : '✓ Reported Chest X-Ray findings for patient Tariq Al-Mansour (PT-204) to clinician.',
+ ? 'تم إبلاغ الطبيب المعالج بنتيجة أشعة الصدر للمريض طارق المنصور (PT-204).'
+ : 'Reported Chest X-Ray findings for patient Tariq Al-Mansour (PT-204) to clinician.',
                   );
                 }}
               >
- {workflowFlags.xrayReportedToClinician ? '✅ ': ' '}
+ {workflowFlags.xrayReportedToClinician ? '': ' '}
                 {isAr ? 'إبلاغ الطبيب بنتيجة أشعة الصدر (#XR-204)': 'Report Chest X-Ray Result (#XR-204) to Clinician'}
               </button>
 
@@ -957,20 +957,20 @@ export function OpenWorldWorkstationModal({
                   if (!workflowFlags.erSuppliesRestocked) {
                     setWsNotice(
                       isAr
- ? '⚠ سلّم صندوق المستلزمات إلى عربة الطوارئ أولاً قبل التوثيق!'
- : '⚠ Deliver the Supply Box to the ER Supply Cart first before logging!',
+ ? 'سلّم صندوق المستلزمات إلى عربة الطوارئ أولاً قبل التوثيق!'
+ : 'Deliver the Supply Box to the ER Supply Cart first before logging!',
                     );
                     return;
                   }
                   onCompleteWorkstationAction('log_restock_at_station');
                   setWsNotice(
                     isAr
- ? '✓ تم تسجيل إتمام تموين المستلزمات التمريضية في سجل المحطة.'
- : '✓ Logged completed ER supply restock in the central station register.',
+ ? 'تم تسجيل إتمام تموين المستلزمات التمريضية في سجل المحطة.'
+ : 'Logged completed ER supply restock in the central station register.',
                   );
                 }}
               >
- {workflowFlags.restockLoggedAtStation ? '✅ ': ' '}
+ {workflowFlags.restockLoggedAtStation ? '': ' '}
                 {isAr ? 'توثيق إعادة تموين المستلزمات التمريضية': 'Log Nursing Supply Restock Completion'}
               </button>
 
@@ -982,20 +982,20 @@ export function OpenWorldWorkstationModal({
                   if (!ptCrit?.vitalsMeasured || !ptCrit?.escalatedToTeam) {
                     setWsNotice(
                       isAr
- ? '⚠ قيّم المريض كريم عبد الله (PT-602) وصعّد حالته من سريره أولاً!'
- : '⚠ Assess patient Karim Abdullah (PT-602) and escalate at bedside first!',
+ ? 'قيّم المريض كريم عبد الله (PT-602) وصعّد حالته من سريره أولاً!'
+ : 'Assess patient Karim Abdullah (PT-602) and escalate at bedside first!',
                     );
                     return;
                   }
                   onCompleteWorkstationAction('alert_deterioration_er');
                   setWsNotice(
                     isAr
- ? '✓ تم تسجيل بلاغ التدهور الحرج واستجابة الفريق الطبي.'
- : '✓ Logged critical deterioration alert and rapid clinical team response.',
+ ? 'تم تسجيل بلاغ التدهور الحرج واستجابة الفريق الطبي.'
+ : 'Logged critical deterioration alert and rapid clinical team response.',
                   );
                 }}
               >
- {workflowFlags.deteriorationAlertedAtStation ? '✅ ': ' '}
+ {workflowFlags.deteriorationAlertedAtStation ? '': ' '}
                 {isAr ? 'توثيق تصعيد الحالة الحرجة (PT-602)': 'Document Critical Escalation (PT-602)'}
               </button>
 
@@ -1009,8 +1009,8 @@ export function OpenWorldWorkstationModal({
                   if (!hasBinder) {
                     setWsNotice(
                       isAr
- ? '⚠ التقط سجل تسليم المناوبة التمريضية (SBAR Binder) من المحطة أولاً!'
- : '⚠ Pick up the SBAR Shift Handover Binder at the station first!',
+ ? 'التقط سجل تسليم المناوبة التمريضية (SBAR Binder) من المحطة أولاً!'
+ : 'Pick up the SBAR Shift Handover Binder at the station first!',
                     );
                     return;
                   }
@@ -1022,7 +1022,7 @@ export function OpenWorldWorkstationModal({
                   );
                 }}
               >
- {workflowFlags.sbarHandoverCompleted ? '✅ ': ' '}
+ {workflowFlags.sbarHandoverCompleted ? '': ' '}
                 {isAr ? 'إتمام تسليم المناوبة التمريضية الشامل (SBAR)': 'Complete Full SBAR Nursing Shift Handover'}
               </button>
             </div>

@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { useEffect, useState } from 'react';
 import { collection, query, orderBy, limit, getDocs } from 'firebase/firestore';
 import { db } from './firebase';
@@ -74,7 +75,7 @@ export default function QuizResultsTab() {
         {[
  { label: tr(lang, 'إجمالي المحاولات', 'Total Attempts', 'Total tentatives', 'Total intentos'), value: total, color: '#0284c7', emoji: ''},
  { label: tr(lang, 'مستخدمون مختلفون', 'Unique Users', 'Utilisateurs uniques', 'Usuarios únicos'), value: uniqueUsers, color: '#7c3aed', emoji: ''},
- { label: tr(lang, 'نجحوا', 'Passed', 'Réussis', 'Aprobaron'), value: passed, color: '#16a34a', emoji: '✅'},
+ { label: tr(lang, 'نجحوا', 'Passed', 'Réussis', 'Aprobaron'), value: passed, color: '#16a34a', emoji: ''},
  { label: tr(lang, 'متوسط النتيجة', 'Avg Score', 'Score moyen', 'Puntuación media'), value: `${avgPct}%`, color: '#d97706', emoji: ''},
         ].map((s, i) => (
           <div key={i} style={{ padding: '16px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', textAlign: 'center'}}>

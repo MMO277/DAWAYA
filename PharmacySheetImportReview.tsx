@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useMemo, useState } from 'react';
 import { SheetMedRef, SheetRowPlan, countSheetPlan } from './pharmacySheetImportPlan';
 
@@ -112,7 +113,7 @@ export default function PharmacySheetImportReview({
                       onClick={() => onResolve(p.line, { i: p.suggestionId as string, a: p.suggestionName })}
                       style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '6px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
                     >
- ✓ اعتمد الاقتراح
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> اعتمد الاقتراح
                     </button>
                   )}
                   <button
@@ -123,7 +124,7 @@ export default function PharmacySheetImportReview({
                     }}
                     style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '6px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
                   >
- 🔍 اختار الصنف من الموسوعة
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> اختار الصنف من الموسوعة
                   </button>
                   <button
                     type="button"

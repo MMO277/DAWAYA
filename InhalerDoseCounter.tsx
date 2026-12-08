@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -204,8 +205,8 @@ export default function InhalerDoseCounter() {
               {stats.isEmpty
  ? (isAr ? 'البخاخة فارغة من المادة الفعالة تماماً!': 'Canister is completely empty!')
                 : stats.isCriticalLow
- ? (isAr ? '⚠ تنبيه: رصيد البخاخ منخفض جداً — اشترِ عبوة جديدة الآن!': 'Critical low doses remaining!')
- : (isAr ? '✅ رصيد البخاخ متاح ويكفي علاجك': 'Inhaler has sufficient doses')}
+ ? (isAr ? 'تنبيه: رصيد البخاخ منخفض جداً — اشترِ عبوة جديدة الآن!': 'Critical low doses remaining!')
+ : (isAr ? 'رصيد البخاخ متاح ويكفي علاجك': 'Inhaler has sufficient doses')}
             </h2>
             <span className="small muted">
               {selectedInhaler.genericName} · {selectedInhaler.totalPuffs} {isAr ? 'بخة إجمالية': 'total puffs'}

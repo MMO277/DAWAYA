@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { dawayaConfirm, dawayaAlert } from './DawayaDialogHost';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { FormEvent, useMemo, useState } from 'react';
@@ -354,7 +355,7 @@ export function QuickProductEditorModal({
             />
             <span className="small muted"style={{ display: 'block', marginTop: '6px'}}>
               {barcodeStr.trim()
- ? `✓ ${tr(lang, 'سيتم اعتماده كباركود موثق وقابل للمسح بالكاميرا فوراً', 'Will be marked as Verified & scannable via camera')}`
+ ? `${tr(lang, 'سيتم اعتماده كباركود موثق وقابل للمسح بالكاميرا فوراً', 'Will be marked as Verified & scannable via camera')}`
                 : tr(lang, 'اتركه فارغاً إذا كان الباركود قيد التحقق الميداني', 'Leave blank if barcode is pending physical check')}
             </span>
           </div>
@@ -559,8 +560,8 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
       setToastMsg(
         tr(
           lang,
- `✅ تم تحديث (${isAr ? p.tradeNameAr : p.tradeNameEn}) ونشره فوراً لجميع المستخدمين!`,
- `✅ Updated (${p.tradeNameEn}) and published live to all users!`
+ `تم تحديث (${isAr ? p.tradeNameAr : p.tradeNameEn}) ونشره فوراً لجميع المستخدمين!`,
+ `Updated (${p.tradeNameEn}) and published live to all users!`
         )
       );
       window.setTimeout(() => setToastMsg(''), 3500);
@@ -641,7 +642,7 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
         <div className="grid"style={{ gap: '10px'}}>
           <div>
             <label className="small muted"style={{ fontWeight: 700 }}>
- 🔍 {tr(lang, 'بحث سريع بالاسم أو الباركود أو الكود:', 'Quick Search:')}
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> {tr(lang, 'بحث سريع بالاسم أو الباركود أو الكود:', 'Quick Search:')}
             </label>
             <input
               type="search"
@@ -815,8 +816,8 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
             setToastMsg(
               tr(
                 lang,
- `✅ تم حفظ ونشر (${isAr ? saved.tradeNameAr : saved.tradeNameEn}) لجميع المستخدمين بنجاح!`,
- `✅ Saved & published (${saved.tradeNameEn}) live to all users!`
+ `تم حفظ ونشر (${isAr ? saved.tradeNameAr : saved.tradeNameEn}) لجميع المستخدمين بنجاح!`,
+ `Saved & published (${saved.tradeNameEn}) live to all users!`
               )
             );
             window.setTimeout(() => setToastMsg(''), 4000);

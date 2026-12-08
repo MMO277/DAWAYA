@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useMemo, useState } from 'react';
 
 export interface EdaSpecificCounterfeitAlert {
@@ -233,7 +234,7 @@ export function EdaCounterfeitRadarCard({
           }}
         >
           <b className="small"style={{ color: '#047857', display: 'block', marginBottom: '6px'}}>
- ✅ {isAr ? 'علامات العبوة الأصلية المعتمدة:': 'Signs of an Authentic Package:'}
+ <Icon name="circleCheck" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'علامات العبوة الأصلية المعتمدة:': 'Signs of an Authentic Package:'}
           </b>
           <ul className="small"style={{ margin: 0, paddingInlineStart: '18px', lineHeight: 1.6 }}>
             {(matchedSpecificAlert
@@ -303,7 +304,7 @@ export function EdaCounterfeitRadarCard({
         }}
       >
         <b className="small"style={{ color: 'var(--text)'}}>
- 🔍 {isAr ? 'اختبار فحص العبوة التفاعلي في 30 ثانية (قارن العلبة بالشريط الداخلي):': '30-Second Interactive Box vs. Blister Strip Check:'}
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'اختبار فحص العبوة التفاعلي في 30 ثانية (قارن العلبة بالشريط الداخلي):': '30-Second Interactive Box vs. Blister Strip Check:'}
         </b>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '8px'}}>
@@ -330,7 +331,7 @@ export function EdaCounterfeitRadarCard({
             onClick={() => setInkPassed(true)}
             style={{ borderRadius: '999px', fontSize: '0.78rem'}}
           >
- ✓ {isAr ? 'التاريخ محفور بالليزر ولا يُمسح': 'Laser date does not smudge'}
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'التاريخ محفور بالليزر ولا يُمسح': 'Laser date does not smudge'}
           </button>
           <button
             type="button"
@@ -346,7 +347,7 @@ export function EdaCounterfeitRadarCard({
             onClick={() => setSealPassed(true)}
             style={{ borderRadius: '999px', fontSize: '0.78rem'}}
           >
- ✓ {isAr ? 'الشريط والأقراص سليمة': 'Blister & pills intact'}
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'الشريط والأقراص سليمة': 'Blister & pills intact'}
           </button>
           <button
             type="button"

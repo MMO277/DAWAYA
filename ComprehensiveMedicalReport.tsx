@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -321,8 +322,8 @@ export default function ComprehensiveMedicalReport() {
             <span style={{ fontSize: '0.8rem', fontWeight: 800, color: (profile.allergies || []).length > 0 ? '#dc2626': '#16a34a'}}>
               {(profile.allergies || []).length > 0
                 ? isAr
- ? '⚠ تحذير طبي مشدد للطبيب والصيدلي'
- : '⚠ Strict Clinical Allergy Alert'
+ ? 'تحذير طبي مشدد للطبيب والصيدلي'
+ : 'Strict Clinical Allergy Alert'
                 : isAr
  ? 'لا توجد حساسية دوائية مسجلة'
  : 'No Documented Allergies'}
@@ -467,8 +468,8 @@ export default function ComprehensiveMedicalReport() {
             <span style={{ fontSize: '0.82rem', color: safetyReport.findings.length > 0 ? '#b91c1c': '#166534', fontWeight: 700 }}>
               {safetyReport.findings.length > 0
                 ? isAr
- ? `⚠ تم رصد ${safetyReport.findings.length} تنبيهات تداخل أو تكرار؛ يرجى مراجعة الطبيب أو الصيدلي`
- : `⚠ ${safetyReport.findings.length} interaction/safety alerts detected; please review with your pharmacist`
+ ? `تم رصد ${safetyReport.findings.length} تنبيهات تداخل أو تكرار؛ يرجى مراجعة الطبيب أو الصيدلي`
+ : `${safetyReport.findings.length} interaction/safety alerts detected; please review with your pharmacist`
                 : isAr
  ? 'تم التحقق: لا توجد تداخلات دوائية خطيرة مسجلة بين هذه الأدوية'
  : 'Verified: No major drug-drug interactions detected among listed medications'}

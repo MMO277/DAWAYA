@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import DawayaPharmacyOpsSuite from './DawayaPharmacyOpsSuite';
 import CorporatePartnerStatementPanel from './CorporatePartnerStatementPanel';
 import { SubscriptionAndPlansPanel } from './SubscriptionAndPlansPanel';
@@ -192,7 +193,7 @@ export default function PharmacyOwnerDashboard() {
         reader.readAsDataURL(file);
       });
       setRegLicenseUrl(dataUrl);
- showToast(isAr ? '✓ تم تجهيز وضغط صورة الرخصة بنجاح وستظهر فوراً للأدمن عند إرسال الطلب.': '✓ License photo compressed and attached.');
+ showToast(isAr ? 'تم تجهيز وضغط صورة الرخصة بنجاح وستظهر فوراً للأدمن عند إرسال الطلب.': 'License photo compressed and attached.');
     } catch {
       showToast(isAr ? 'تعذر قراءة الصورة — جرّب صورة أخرى أو الصق رابط HTTPS.': 'Could not process image — try another photo or paste an HTTPS link.');
     } finally {
@@ -513,7 +514,7 @@ export default function PharmacyOwnerDashboard() {
             fontWeight: 800,
           }}
         >
- ✓ {toastMsg}
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> {toastMsg}
         </div>
       )}
 
@@ -1266,7 +1267,7 @@ export default function PharmacyOwnerDashboard() {
                             cursor: 'pointer',
                           }}
                         >
- {active ? '✓ ': '+ '}
+ {active ? '': '+ '}
                           {vil}
                         </button>
                       );

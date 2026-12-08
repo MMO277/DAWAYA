@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { useDawayaCommerce } from './dawayaCommerceStore';
 import { UnslopIcon } from './UnslopIcons';
 import { extractTextFromBlisterOrBoxImage, findCutBlisterStripCandidates } from './blisterStripOcrMatcher';
@@ -1023,7 +1024,7 @@ export default function Medicines() {
                 }}
               >
                 {selectedDept === 'all'
- ? (isAr ? '✓ معروض الكل': '✓ Showing All')
+ ? (isAr ? 'معروض الكل': 'Showing All')
                   : (isAr ? 'عرض الكل ': 'Show All ')}
               </button>
             </div>
@@ -1480,8 +1481,8 @@ export default function Medicines() {
 
               let safetyState: 'safe'| 'danger'| 'caution'= 'safe';
               let safetyText = isAr
- ? `✓ آمن مع ملفك ومهنتك (${occupationLabel})`
- : `✓ Safe with your profile (${occupationLabel})`;
+ ? `آمن مع ملفك ومهنتك (${occupationLabel})`
+ : `Safe with your profile (${occupationLabel})`;
 
               if (hasAllergyConflict) {
                 safetyState = 'danger';
@@ -1810,7 +1811,7 @@ export default function Medicines() {
               const safetyText =
                 occAlerts.length > 0
                   ? (isAr ? 'تنبيه يقظة: يسبب النعاس ويحظر أثناء القيادة': 'Causes Drowsiness — Do not drive')
- : (isAr ? `✓ آمن مع ملفك ومهنتك (${occupationLabel})`: `✓ Safe with your profile (${occupationLabel})`);
+ : (isAr ? `آمن مع ملفك ومهنتك (${occupationLabel})`: `Safe with your profile (${occupationLabel})`);
 
               return (
                 <div

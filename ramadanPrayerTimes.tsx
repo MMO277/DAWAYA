@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { useEffect, useMemo, useState } from 'react';
 import { EGYPTIAN_GOVERNORATES } from './partnerTypes';
 import { SmartNativeSelect } from './SmartChoiceSelect';
@@ -543,7 +544,7 @@ export function EgyptGovernorateRamadanCountdown({
               cursor: 'pointer',
             }}
           >
- 🔊 {isAr ? 'تجربة أذان المغرب (الله أكبر)': 'Test Maghrib Adhan'}
+ <Icon name="volume2" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'تجربة أذان المغرب (الله أكبر)': 'Test Maghrib Adhan'}
           </button>
           <button
             type="button"

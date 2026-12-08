@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useEffect, useState } from 'react';
 import { useLang } from './i18n';
 import { tr } from './types';
@@ -254,7 +255,7 @@ export default function Mechanism3DViewer({
               cursor: 'pointer',
             }}
           >
- 🔍 {zoomLevel === 1 ? tr(lang, 'تكبير الجزيئات 1.25x', 'Zoom 1.25x') : tr(lang, 'الحجم القياسي 1x', 'Reset 1x')}
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> {zoomLevel === 1 ? tr(lang, 'تكبير الجزيئات 1.25x', 'Zoom 1.25x') : tr(lang, 'الحجم القياسي 1x', 'Reset 1x')}
           </button>
           <button
             type="button"
@@ -518,8 +519,8 @@ export default function Mechanism3DViewer({
                 <rect x="175"y="272"width="330"height="30"rx="8"fill="rgba(127,29,29,0.9)"stroke="#f87171"/>
                 <text x="340"y="292"textAnchor="middle"fill="#fef2f2"fontSize="12.5"fontWeight="bold">
                   {isAr
- ? '⚠ لا يوجد جدار بكتيري أو ريبوسوم — فاعلية المضاد الحيوي = 0%'
- : '⚠ No Peptidoglycan Wall or Ribosome — Antibiotic Efficacy = 0%'}
+ ? 'لا يوجد جدار بكتيري أو ريبوسوم — فاعلية المضاد الحيوي = 0%'
+ : 'No Peptidoglycan Wall or Ribosome — Antibiotic Efficacy = 0%'}
                 </text>
               </g>
             )}

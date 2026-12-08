@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { dawayaAlert } from './DawayaDialogHost';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import React, { useState, useEffect, useMemo } from 'react';
@@ -309,7 +310,7 @@ export function LearningImpactDashboard() {
               </div>
               {analytics.isSuppressed ? (
                 <div style={{ fontSize: '0.8rem', color: '#d32f2f', margin: '0.7rem 0', fontWeight: 600 }}>
- ⚠ {isAr ? 'محجوب (عينة < 5 لحماية الخصوصية)': 'Suppressed (N < 5 for privacy)'}
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'محجوب (عينة < 5 لحماية الخصوصية)': 'Suppressed (N < 5 for privacy)'}
                 </div>
               ) : (
                 <div style={{ fontSize: '1.6rem', fontWeight: 'bold', margin: '0.3rem 0'}}>
@@ -329,7 +330,7 @@ export function LearningImpactDashboard() {
               </div>
               {analytics.isSuppressed ? (
                 <div style={{ fontSize: '0.8rem', color: '#d32f2f', margin: '0.7rem 0', fontWeight: 600 }}>
- ⚠ {isAr ? 'محجوب (عينة < 5)': 'Suppressed (N < 5)'}
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'محجوب (عينة < 5)': 'Suppressed (N < 5)'}
                 </div>
               ) : (
                 <div

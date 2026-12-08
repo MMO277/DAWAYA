@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -1739,7 +1740,7 @@ export default function EgyptResistanceMap() {
           >
             <div style={{ padding: '9px 11px', borderRadius: '12px', background: 'rgba(245, 158, 11, 0.12)', border: '1px solid rgba(245, 158, 11, 0.35)'}}>
               <b style={{ display: 'block', fontSize: '0.76rem', color: '#fcd34d', marginBottom: '2px'}}>
- ⚠ {tr(lang, 'أهم مسبب سلوكي مرصود:', 'Primary Behavioral Driver:', 'Facteur Comportemental :', 'Factor Conductual:')}
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> {tr(lang, 'أهم مسبب سلوكي مرصود:', 'Primary Behavioral Driver:', 'Facteur Comportemental :', 'Factor Conductual:')}
               </b>
               <p style={{ margin: 0, fontSize: '0.76rem', color: '#fef3c7', lineHeight: 1.5 }}>
                 {pick(activeRegion.driver, lang)}

@@ -441,7 +441,7 @@ export default function Methodology() {
             }}
           >
             {copiedApa
- ? tr(lang, '✓ تم نسخ جميع المراجع بصيغة APA!', '✓ Copied All APA Citations!')
+ ? tr(lang, 'تم نسخ جميع المراجع بصيغة APA!', 'Copied All APA Citations!')
  : tr(lang, 'نسخ قائمة المراجع الكاملة (APA)', 'Copy Full APA Bibliography')}
           </button>
         </div>

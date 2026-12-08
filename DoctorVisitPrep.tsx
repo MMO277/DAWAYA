@@ -505,7 +505,7 @@ export default function DoctorVisitPrep() {
               className="chip no-print"
               onClick={() => speakText(template.essentialQuestionsToAskAr.join('. '), lang)}
             >
- 🔊 اسمع الأسئلة
+ <Icon name="volume2" size={15} style={{ verticalAlign: "-0.15em" }} /> اسمع الأسئلة
             </button>
           </div>
           <ol style={{ margin: 0, paddingRight: '22px', color: '#1e293b', lineHeight: 1.8, fontSize: '0.94rem', fontWeight: 700 }}>

@@ -84,7 +84,7 @@ export default function OphthalmologyClinic() {
       {activeTab === 'steroid_drops'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px', border: '2px solid #dc2626'}}>
           <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#991b1b'}}>
- ⚠ أخطر كارثة في الصيدليات: صرف قطرات الكورتيزون والمخدر الموضعي بدون فحص قاع وقرنية العين!
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> أخطر كارثة في الصيدليات: صرف قطرات الكورتيزون والمخدر الموضعي بدون فحص قاع وقرنية العين!
           </h2>
           <div style={{ display: 'grid', gap: '12px'}}>
             <div style={{ background: '#fef2f2', padding: '14px', borderRadius: '12px', border: '1px solid #fecaca'}}>

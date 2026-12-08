@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { ReactNode, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from './authContext';
@@ -244,7 +245,7 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
                         className={active ? 'btn small': 'btn small ghost'}
                         style={{ borderRadius: '999px', fontSize: '0.78rem'}}
                       >
- {isAr ? def.nameAr : def.nameEn} {active ? '✓': ''}
+ {isAr ? def.nameAr : def.nameEn} {active ? '': ''}
                       </button>
                     );
                   })}

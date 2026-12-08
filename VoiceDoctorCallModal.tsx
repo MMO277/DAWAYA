@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -596,8 +597,8 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
               : 'Analyzing clinical context...'
             : callState === 'speaking'
             ? isAr
- ? '🔊 الطبيب يتحدث معك الآن...'
- : '🔊 Doctor is speaking...'
+ ? 'الطبيب يتحدث معك الآن...'
+ : 'Doctor is speaking...'
             : isAr
  ? '⏸ المكالمة جاهزة.. اضغط على الزر للتحدث'
  : '⏸ Ready.. Tap button to speak'}

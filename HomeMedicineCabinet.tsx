@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { PostOpeningExpiryTrackerCard } from './egyptianClinicalInnovations';
 import React, { ChangeEvent, useMemo, useState, useEffect } from 'react';
 import { extractTextFromBlisterOrBoxImage } from './blisterStripOcrMatcher';
@@ -50,8 +51,8 @@ const STARTER_CABINET_ITEMS: CabinetMedItem[] = [
     shelfLifeDaysAfterOpen: 730,
     useCaseAr: 'مسكن قوي لآلام الأسنان والمفاصل والالتهابات الحادة',
     useCaseEn: 'Potent NSAID for toothache, cramps, and acute pain',
- warningsAr: '⚠ بعد الأكل فقط! ممنوع لمرضى قرحة المعدة والضغط المرتفع ومشاكل الكلى.',
- warningsEn: '⚠ Always with meals. Contraindicated in ulcers, hypertension, and renal impairment.',
+ warningsAr: 'بعد الأكل فقط! ممنوع لمرضى قرحة المعدة والضغط المرتفع ومشاكل الكلى.',
+ warningsEn: 'Always with meals. Contraindicated in ulcers, hypertension, and renal impairment.',
   },
   {
     id: 'eg-waxsol',
@@ -143,12 +144,12 @@ export default function HomeMedicineCabinet() {
         (res.extractedText && findDawayaIndexItemSync(res.extractedText));
       if (hit) {
         handleAddFromSearch(hit);
- setScanFeedback(isAr ? `✅ تمت إضافة «${hit.a || hit.n}» إلى دولاب أدوية البيت بنجاح!`: `✅ Added "${hit.n}"to your Home Medicine Cabinet!`);
+ setScanFeedback(isAr ? `تمت إضافة «${hit.a || hit.n}» إلى دولاب أدوية البيت بنجاح!`: `Added "${hit.n}"to your Home Medicine Cabinet!`);
       } else {
- setScanFeedback(isAr ? '⚠ تعذر التعرف التلقائي على العلبة — جرب صورة أوضح أو ابحث بالاسم.': '⚠ Could not identify medicine from image.');
+ setScanFeedback(isAr ? 'تعذر التعرف التلقائي على العلبة — جرب صورة أوضح أو ابحث بالاسم.': 'Could not identify medicine from image.');
       }
     } catch {
- setScanFeedback(isAr ? '⚠ حدث خطأ أثناء قراءة الصورة.': '⚠ Failed to read image.');
+ setScanFeedback(isAr ? 'حدث خطأ أثناء قراءة الصورة.': 'Failed to read image.');
     } finally {
       setScanningBox(false);
     }
@@ -168,7 +169,7 @@ export default function HomeMedicineCabinet() {
       useCaseAr: `مستحضر دوائي مصنف ضمن فئة (${med.d || 'الأدوية المعتمدة'}).`,
       useCaseEn: `Medication indicated for registered conditions.`,
       warningsAr: isLiquid
- ? '⚠ هذا الشكل الصيدلي سائل/قطرة ويفسد غالباً بعد 28 يوماً من الفتح (راجع النشرة).'
+ ? 'هذا الشكل الصيدلي سائل/قطرة ويفسد غالباً بعد 28 يوماً من الفتح (راجع النشرة).'
         : 'احفظ الشريط بعيداً عن الحرارة المباشرة والرطوبة وبعيداً عن متناول الأطفال.',
       warningsEn: isLiquid
         ? 'Liquids and drops typically expire 28-30 days after opening.'
@@ -284,7 +285,7 @@ export default function HomeMedicineCabinet() {
           <div style={{ padding: '10px', borderRadius: '12px', background: expiredCount > 0 ? 'rgba(239, 68, 68, 0.35)': 'rgba(255, 255, 255, 0.08)'}}>
             <span className="small"style={{ color: expiredCount > 0 ? '#fecaca': 'inherit'}}>{tr(lang, 'أدوية فاسدة بعد الفتح:', 'Expired After Open:')}</span>
             <div style={{ fontSize: '1.35rem', fontWeight: 900, color: expiredCount > 0 ? '#fca5a5': '#CFD29D'}}>
- {expiredCount > 0 ? `${expiredCount} أصناف للخطر`: `✅ 0 (آمن)`}
+ {expiredCount > 0 ? `${expiredCount} أصناف للخطر`: `0 (آمن)`}
             </div>
           </div>
           <div style={{ padding: '10px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.08)'}}>
@@ -298,7 +299,7 @@ export default function HomeMedicineCabinet() {
       <section className="card"style={{ position: 'relative'}}>
         <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '8px'}}>
           <b style={{ fontSize: '0.96rem', color: 'var(--navy)'}}>
- 🔍 {tr(lang, 'فرز شريط أو علبة دواء: ابحث بالاسم أو ارفع صورته بالـ AI لإضافته وفحص صلاحيته:', 'Search or upload a photo of any medicine box/strip to inspect use & expiry:')}
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> {tr(lang, 'فرز شريط أو علبة دواء: ابحث بالاسم أو ارفع صورته بالـ AI لإضافته وفحص صلاحيته:', 'Search or upload a photo of any medicine box/strip to inspect use & expiry:')}
           </b>
           <label
             className="btn small"
@@ -325,7 +326,7 @@ export default function HomeMedicineCabinet() {
               marginBottom: '8px',
               padding: '7px 11px',
               borderRadius: '9px',
- background: scanFeedback.startsWith('✅') ? '#ecfdf5': '#eff6ff',
+ background: scanFeedback.startsWith('') ? '#ecfdf5': '#eff6ff',
               border: '1px solid #138866',
               color: '#0D1F38',
               fontSize: '0.82rem',
@@ -458,11 +459,11 @@ export default function HomeMedicineCabinet() {
                     </span>
                   ) : med.daysRemaining !== null && med.daysRemaining <= 7 ? (
                     <span className="badge"style={{ background: '#fef3c7', color: '#b45309', fontWeight: 800 }}>
- ⚠ يفسد خلال {med.daysRemaining} أيام!
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> يفسد خلال {med.daysRemaining} أيام!
                     </span>
                   ) : (
                     <span className="badge approved">
- ✓ ساري للاستخدام
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> ساري للاستخدام
                     </span>
                   )}
                 </div>
@@ -480,7 +481,7 @@ export default function HomeMedicineCabinet() {
                 {/* Safety Warning */}
                 <div style={{ marginTop: '8px'}}>
                   <b style={{ color: '#b45309', fontSize: '0.84rem'}}>
- ⚠ {isAr ? 'تحذير السلامة والاستخدام:': 'Safety Warning:'}
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'تحذير السلامة والاستخدام:': 'Safety Warning:'}
                   </b>
                   <p className="small"style={{ margin: '2px 0 0', color: '#64748b'}}>
                     {isAr ? med.warningsAr : med.warningsEn}

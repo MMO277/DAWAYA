@@ -196,7 +196,7 @@ export default function PediatricHelper() {
         {/* Live 26,572 DAWAYA Pediatric Syrup Lookup */}
         <div style={{ marginTop: '10px', paddingTop: '12px', borderTop: '1px solid var(--line)'}}>
           <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '6px'}}>
- 🔍 {isAr ? 'أو ابحث في جميع أدوية الشراب والنقط للأطفال في قاعدة دوايا (26,572+ دواء):': 'Or search all pediatric syrups & drops in DAWAYA (26,572+ DB):'}
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'أو ابحث في جميع أدوية الشراب والنقط للأطفال في قاعدة دوايا (26,572+ دواء):': 'Or search all pediatric syrups & drops in DAWAYA (26,572+ DB):'}
           </label>
           <input
             type="search"
@@ -353,8 +353,8 @@ export default function PediatricHelper() {
             </strong>
             <p className="small"style={{ margin: 0 }}>
               {isAr
- ? '✅ مسموح من عمر يوم (حديثي الولادة) بأمان تام. الجرعة: 10–15 مجم/كجم كل 4–6 ساعات عند اللزوم (بحد أقصى 4 مرات يومياً).'
- : '✅ Safe from day 1 (neonates). Dose: 10-15 mg/kg every 4-6h as needed (max 4 times/day).'}
+ ? 'مسموح من عمر يوم (حديثي الولادة) بأمان تام. الجرعة: 10–15 مجم/كجم كل 4–6 ساعات عند اللزوم (بحد أقصى 4 مرات يومياً).'
+ : 'Safe from day 1 (neonates). Dose: 10-15 mg/kg every 4-6h as needed (max 4 times/day).'}
             </p>
           </div>
 
@@ -364,8 +364,8 @@ export default function PediatricHelper() {
             </strong>
             <p className="small"style={{ margin: 0 }}>
               {isAr
- ? '⚠ ممنوع تماماً قبل عمر 6 أشهر. مسموح بعد 6 أشهر والوزن فوق 5 كجم. يُفضل بعد الرضاعة أو الأكل لحماية المعدة وتجنب استخدامه مع الجفاف.'
- : '⚠ Strictly prohibited under 6 months. Safe after 6 months (weight > 5kg) with food/milk. Avoid in dehydration.'}
+ ? 'ممنوع تماماً قبل عمر 6 أشهر. مسموح بعد 6 أشهر والوزن فوق 5 كجم. يُفضل بعد الرضاعة أو الأكل لحماية المعدة وتجنب استخدامه مع الجفاف.'
+ : 'Strictly prohibited under 6 months. Safe after 6 months (weight > 5kg) with food/milk. Avoid in dehydration.'}
             </p>
           </div>
 
@@ -423,7 +423,7 @@ export default function PediatricHelper() {
               </div>
               <p className="small"style={{ margin: 0 }}>{pick(st.instruction, lang)}</p>
               <div className="small"style={{ color: '#b45309', fontWeight: 700 }}>
- ⚠ {pick(st.nursingWarning, lang)}
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> {pick(st.nursingWarning, lang)}
               </div>
             </div>
           ))}

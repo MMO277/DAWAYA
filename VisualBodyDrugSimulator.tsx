@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -492,7 +493,7 @@ export default function VisualBodyDrugSimulator() {
                   className="chip"
                   onClick={() => speakText(`${currentStage.titleAr}. ${currentStage.descriptionAr}`, lang)}
                 >
- 🔊 اسمع الشرح
+ <Icon name="volume2" size={15} style={{ verticalAlign: "-0.15em" }} /> اسمع الشرح
                 </button>
               </div>
               <p style={{ margin: 0, color: '#1e293b', lineHeight: 1.7, fontSize: '0.94rem'}}>
@@ -511,7 +512,7 @@ export default function VisualBodyDrugSimulator() {
               }}
             >
               <strong style={{ color: '#166534', display: 'block', marginBottom: '4px', fontSize: '0.9rem'}}>
- ✅ البديل والقرار الطبي الآمن لحماية أعضائك:
+ <Icon name="circleCheck" size={15} style={{ verticalAlign: "-0.15em" }} /> البديل والقرار الطبي الآمن لحماية أعضائك:
               </strong>
               <span style={{ color: '#1e293b', fontSize: '0.9rem', lineHeight: 1.6 }}>
                 {scenario.safeAlternativeAr}

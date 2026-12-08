@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useState } from 'react';
 import { useLang } from './i18n';
 import { AssessmentQuestion } from './assessmentData';
@@ -164,7 +165,7 @@ export function PrePostAssessmentModal({ mode, topicTitle, questions, onComplete
           >
             <strong>
               {selectedOpt === q.correctAnswer
- ? isAr ? '✓ إجابة صحيحة:': '✓ Correct:'
+ ? isAr ? 'إجابة صحيحة:': 'Correct:'
  : isAr ? 'التوضيح السريري السليم:': 'Clinical Explanation:'}
             </strong>{' '}
             {isAr ? q.explanation.ar : q.explanation.en}

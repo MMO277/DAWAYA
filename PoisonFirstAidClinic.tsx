@@ -135,7 +135,7 @@ export default function PoisonFirstAidClinic() {
  <b style={{ color: '#166534'}}>✅ الخطوة الأولى التي تنقذ الحياة بنسبة 80% قبل الذهاب للمستشفى:</b>
             <p className="small"style={{ margin: '4px 0 0', color: '#14532d', fontWeight: 700 }}>
               اغسل جرح العضة أو الخربشة فوراً تحت ماء جاري غزير وصابون لمدة 15 دقيقة متواصلة بالساعة! الصابون يذيب الغلاف الدهني لفيروس السعار (Rabies Virus) ويقتله في الجرح، ثم طهره ببيتادين.<br />
- ⚠ ممنوع خياطة جرح عضة الكلب أو تغطيته بإحكام! يُترك مفتوحاً للتهوية مع أخذ مضاد حيوي (أوجمنتين) وحقنة التيتانوس.
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> ممنوع خياطة جرح عضة الكلب أو تغطيته بإحكام! يُترك مفتوحاً للتهوية مع أخذ مضاد حيوي (أوجمنتين) وحقنة التيتانوس.
             </p>
           </div>
           <div style={{ background: 'var(--tint)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)'}}>

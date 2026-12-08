@@ -1357,7 +1357,7 @@ export default function PartnerManagementCenter({
                       {(
                         [
                           { status: 'under_verification', label: 'بدء فحص الوثائق', reason: 'جاري التحقق من رخصة وزارة الصحة والسجل التجاري', cls: 'btn small ghost'},
- { status: 'approved', label: '✓ اعتماد وتفعيل الصيدلية بالشبكة', reason: 'تم التحقق من التراخيص واعتماد الصيدلية رسمياً', cls: 'btn small'},
+ { status: 'approved', label: 'اعتماد وتفعيل الصيدلية بالشبكة', reason: 'تم التحقق من التراخيص واعتماد الصيدلية رسمياً', cls: 'btn small'},
                           { status: 'rejected', label: 'رفض الطلب', reason: 'بيانات الترخيص غير مكتملة أو غير مطابقة', cls: 'btn small danger'},
                           { status: 'suspended', label: 'إيقاف مؤقت', reason: 'تم تعليق الصيدلية مؤقتاً لحين مراجعة الجودة', cls: 'btn small ghost'},
                         ] as const

@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useLang } from './i18n';
 import { Lang, tr } from './types';
@@ -725,7 +726,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
       ctx.fillText(`${tr(lang, 'الموجة', 'Wave', 'Vague', 'Ola', 'Welle')} ${S.wave}`, W / 2, 18);
       if (S.bossActive) {
         ctx.fillStyle = '#E74C3C'; ctx.font = 'bold 13px sans-serif';
- ctx.fillText(tr(lang, '⚠ موجة البوس!', '⚠ BOSS WAVE!', '⚠ VAGUE BOSS !', '⚠ ¡OLA DE JEFE!', '⚠ BOSS-WELLE!'), W / 2, 34);
+ ctx.fillText(tr(lang, 'موجة البوس!', 'BOSS WAVE!', 'VAGUE BOSS !', '¡OLA DE JEFE!', 'BOSS-WELLE!'), W / 2, 34);
       }
 
       // Active power-up indicators
@@ -785,7 +786,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
         ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
         ctx.globalAlpha = 1;
         ctx.fillStyle = '#E74C3C'; ctx.font = `bold ${Math.min(W * 0.08, 36)}px sans-serif`; ctx.textAlign = 'center';
- ctx.fillText(tr(lang, '⚠ تحذير: المقاومة تقترب!', '⚠ WARNING: RESISTANCE INCOMING!', '⚠ ALERTE : RÉSISTANCE EN APPROCHE !', '⚠ ¡ALERTA: RESISTENCIA EN CAMINO!', '⚠ WARNUNG: RESISTENZ IM ANMARSCH!'), W / 2, H / 2 - 20);
+ ctx.fillText(tr(lang, 'تحذير: المقاومة تقترب!', 'WARNING: RESISTANCE INCOMING!', 'ALERTE : RÉSISTANCE EN APPROCHE !', '¡ALERTA: RESISTENCIA EN CAMINO!', 'WARNUNG: RESISTENZ IM ANMARSCH!'), W / 2, H / 2 - 20);
         ctx.fillStyle = '#BDC3C7'; ctx.font = `${Math.min(W * 0.035, 15)}px sans-serif`;
         ctx.fillText(tr(lang, 'بكتيريا مقاومة للمضادات الحيوية — الأصعب!', 'Antibiotic-Resistant Bacteria — Toughest foe!', 'Bactérie multirésistante — L’ennemi le plus coriace !', '¡Bacteria resistente — El enemigo más difícil!', 'Multiresistente Bakterien — Der härteste Gegner!'), W / 2, H / 2 + 20);
         ctx.restore();
@@ -1241,8 +1242,8 @@ export default function BacteriaHunter() {
 
         <p className="bh-disclaimer">
           {isAr
- ? '⚠ هذه لعبة تعليمية خيالية. لا تستشير اللعبة في الأمور الطبية. راجع طبيبك أو الصيدلاني دائمًا.'
- : '⚠ This is a fictional educational game. Do not use it for medical decisions. Always consult a qualified healthcare professional.'}
+ ? 'هذه لعبة تعليمية خيالية. لا تستشير اللعبة في الأمور الطبية. راجع طبيبك أو الصيدلاني دائمًا.'
+ : 'This is a fictional educational game. Do not use it for medical decisions. Always consult a qualified healthcare professional.'}
         </p>
       </div>
     </main>

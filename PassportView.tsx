@@ -165,8 +165,8 @@ function HealthView({
   const renalLabel =
     profile.renalStatus === 'impaired'
       ? isAr
- ? '⚠ قصور كلوي (يلزم تعديل جرعات الأدوية الكلوية)'
- : '⚠ Impaired Renal Function (Dose adjustment required)'
+ ? 'قصور كلوي (يلزم تعديل جرعات الأدوية الكلوية)'
+ : 'Impaired Renal Function (Dose adjustment required)'
       : profile.renalStatus === 'normal'
         ? isAr
           ? 'طبيعية (Normal)'
@@ -178,8 +178,8 @@ function HealthView({
   const hepaticLabel =
     profile.hepaticStatus === 'impaired'
       ? isAr
- ? '⚠ قصور كبدي'
- : '⚠ Impaired Hepatic Function'
+ ? 'قصور كبدي'
+ : 'Impaired Hepatic Function'
       : profile.hepaticStatus === 'normal'
         ? isAr
           ? 'طبيعية (Normal)'
@@ -1105,7 +1105,7 @@ export default function PassportView() {
             }}
           >
             <span style={{ color: '#065f46', fontWeight: 800 }}>
- ✅ {isAr ? 'تم التحقق من الـ PIN — سجل المريض الطبي المعتمد للطوارئ والعيادات': 'PIN Verified — Patient Clinical Passport'}
+ <Icon name="circleCheck" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'تم التحقق من الـ PIN — سجل المريض الطبي المعتمد للطوارئ والعيادات': 'PIN Verified — Patient Clinical Passport'}
             </span>
           </div>
           <HealthView

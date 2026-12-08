@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useEffect, useMemo, useState } from 'react';
 import { solveCourierOptimalRoute } from './dawayaDecisionEngine';
 import { UnslopIcon } from './UnslopIcons';
@@ -176,7 +177,7 @@ export default function DawayaCourierPortal() {
                 cursor: 'pointer',
               }}
             >
- {useOptimalRoute ? '✓ الترتيب الأمثل مفعّل': 'تفعيل الترتيب الأمثل'}
+ {useOptimalRoute ? 'الترتيب الأمثل مفعّل': 'تفعيل الترتيب الأمثل'}
             </button>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', fontSize: '0.76rem'}}>

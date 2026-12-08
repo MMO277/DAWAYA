@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { collection, getDocs } from 'firebase/firestore';
@@ -918,7 +919,7 @@ export default function OwnerVisionHub({
           >
             <div className="small">
               <b style={{ color: '#b45309'}}>
- ⚠ {isAr ? 'أبرز نواقص الأدوية المبلّغ عنها بالصيدليات:': 'Reported Pharmacy Shortages:'}
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'أبرز نواقص الأدوية المبلّغ عنها بالصيدليات:': 'Reported Pharmacy Shortages:'}
               </b>{' '}
               <span>
                 {kpiStats.shortageItems

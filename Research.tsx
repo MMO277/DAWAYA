@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { dawayaConfirm, dawayaAlert } from './DawayaDialogHost';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { FormEvent, useEffect, useState } from 'react';
@@ -183,7 +184,7 @@ export default function Research() {
     return (
       <main className="wrap narrow stack">
         <div className="card center stack"style={{ padding: '32px 20px', border: '2px solid var(--ok)'}}>
- <div style={{ fontSize: '3rem'}}>✅</div>
+ <div style={{ fontSize: '3rem'}}><Icon name="circleCheck" size={15} style={{ verticalAlign: "-0.15em" }} /></div>
           <h2 style={{ color: 'var(--ok)', margin: 0 }}>{t('resThanks')}</h2>
         </div>
       </main>

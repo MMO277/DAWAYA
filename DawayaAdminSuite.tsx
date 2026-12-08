@@ -171,14 +171,14 @@ export function DawayaMedicineAdminManager({
       });
       setStatusMsg(
         isAr
- ? `✅ تمت مزامنة أسعار السوق مباشرة! تم فحص ${res.matchedCount} دواء وتحديث سعر ${res.priceChangedCount} دواء فوراً لدى جميع المستخدمين.`
- : `✅ Live market prices synced! Matched ${res.matchedCount} drugs and updated ${res.priceChangedCount} prices across all users.`
+ ? `تمت مزامنة أسعار السوق مباشرة! تم فحص ${res.matchedCount} دواء وتحديث سعر ${res.priceChangedCount} دواء فوراً لدى جميع المستخدمين.`
+ : `Live market prices synced! Matched ${res.matchedCount} drugs and updated ${res.priceChangedCount} prices across all users.`
       );
     } catch (err) {
       setStatusMsg(
         isAr
- ? `⚠ تعذر سحب الأسعار من الرابط (تأكد أن الرابط مباشر لملف CSV أو JSON ومتاح للوصول العام): ${String(err)}`
- : `⚠ Failed to fetch price feed URL: ${String(err)}`
+ ? `تعذر سحب الأسعار من الرابط (تأكد أن الرابط مباشر لملف CSV أو JSON ومتاح للوصول العام): ${String(err)}`
+ : `Failed to fetch price feed URL: ${String(err)}`
       );
     } finally {
       setPriceSyncing(false);
@@ -204,8 +204,8 @@ export function DawayaMedicineAdminManager({
         });
         setStatusMsg(
           isAr
- ? `✅ تم تطبيق شيت أسعار السوق (${file.name}): تطابق ${res.matchedCount.toLocaleString()} دواء، وتم تحديث سعر ${res.priceChangedCount.toLocaleString()} دواء فوراً مع حفظ السعر السابق!`
- : `✅ Applied market price sheet (${file.name}): matched ${res.matchedCount.toLocaleString()} drugs, updated ${res.priceChangedCount.toLocaleString()} prices!`
+ ? `تم تطبيق شيت أسعار السوق (${file.name}): تطابق ${res.matchedCount.toLocaleString()} دواء، وتم تحديث سعر ${res.priceChangedCount.toLocaleString()} دواء فوراً مع حفظ السعر السابق!`
+ : `Applied market price sheet (${file.name}): matched ${res.matchedCount.toLocaleString()} drugs, updated ${res.priceChangedCount.toLocaleString()} prices!`
         );
       } finally {
         setPriceSyncing(false);
@@ -253,8 +253,8 @@ export function DawayaMedicineAdminManager({
     });
     setStatusMsg(
       isAr
- ? `✅ تم حفظ وتحديث بيانات الدواء (${editingItem.a}) وتوثيق العملية في سجل التدقيق.`
- : `✅ Saved medicine (${editingItem.n}) and logged to audit trail.`
+ ? `تم حفظ وتحديث بيانات الدواء (${editingItem.a}) وتوثيق العملية في سجل التدقيق.`
+ : `Saved medicine (${editingItem.n}) and logged to audit trail.`
     );
     setEditingItem(null);
   };
@@ -297,8 +297,8 @@ export function DawayaMedicineAdminManager({
       });
       setStatusMsg(
         isAr
- ? `✅ تم استيراد ${imported.length} سجل دوائي بنجاح من (${file.name}) وتحديث الفهرس.`
- : `✅ Bulk imported ${imported.length} records from (${file.name}).`
+ ? `تم استيراد ${imported.length} سجل دوائي بنجاح من (${file.name}) وتحديث الفهرس.`
+ : `Bulk imported ${imported.length} records from (${file.name}).`
       );
     };
     reader.readAsText(file);
@@ -332,14 +332,14 @@ export function DawayaMedicineAdminManager({
       });
       setBatchProgress(
         isAr
- ? `✅ تمت المزامنة الدفعية الآمنة (Idempotent Batch Write) لعدد ${sampleBatch.length} سجل إلى Firestore بدون تكرار.`
- : `✅ Committed idempotent batch of ${sampleBatch.length} records to Firestore.`
+ ? `تمت المزامنة الدفعية الآمنة (Idempotent Batch Write) لعدد ${sampleBatch.length} سجل إلى Firestore بدون تكرار.`
+ : `Committed idempotent batch of ${sampleBatch.length} records to Firestore.`
       );
     } catch (err) {
       setBatchProgress(
         isAr
- ? `⚠ تعذر الكتابة الدفعية في Firestore (تحقق من الصلاحيات): ${String(err)}`
- : `⚠ Firestore batch sync failed: ${String(err)}`
+ ? `تعذر الكتابة الدفعية في Firestore (تحقق من الصلاحيات): ${String(err)}`
+ : `Firestore batch sync failed: ${String(err)}`
       );
     } finally {
       setBatchSyncing(false);
@@ -369,7 +369,7 @@ export function DawayaMedicineAdminManager({
               className={`btn small ${subView === 'browse_edit'? '': 'ghost'}`}
               onClick={() => setSubView('browse_edit')}
             >
- 🔍 {isAr ? 'البحث والتعديل': 'Browse & Edit'}
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'البحث والتعديل': 'Browse & Edit'}
             </button>
             <button
               type="button"
@@ -435,9 +435,9 @@ export function DawayaMedicineAdminManager({
               style={{ width: 'auto'}}
             >
               <option value="all">{isAr ? 'كل حالات التوثيق': 'All Statuses'}</option>
- <option value="verified">{isAr ? '✅ موثق ومكتمل': '✅ Verified'}</option>
+ <option value="verified">{isAr ? 'موثق ومكتمل': 'Verified'}</option>
               <option value="requires_verification">
- {isAr ? '⚠ يتطلب مراجعة يدوية': '⚠ Requires Review'}
+ {isAr ? 'يتطلب مراجعة يدوية': 'Requires Review'}
               </option>
             </SmartNativeSelect>
           </div>
@@ -754,7 +754,7 @@ export function DawayaContentAndArticlesAdmin({
     setNewTitleEn('');
     setNewSumAr('');
     setNewSumEn('');
- setMsg(isAr ? '✅ تمت إضافة المقال التوعوي بنجاح.': '✅ Educational article added.');
+ setMsg(isAr ? 'تمت إضافة المقال التوعوي بنجاح.': 'Educational article added.');
   };
 
   return (
@@ -908,8 +908,8 @@ export function DawayaSystemAiDataSourcesAndAuditAdmin({
     });
     setConfigSavedMsg(
       isAr
- ? '✅ تم حفظ إعدادات المساعد الذكي (DAWAYA AI) وتوثيقها في سجل التدقيق.'
- : '✅ Saved DAWAYA AI configuration and logged to audit trail.'
+ ? 'تم حفظ إعدادات المساعد الذكي (DAWAYA AI) وتوثيقها في سجل التدقيق.'
+ : 'Saved DAWAYA AI configuration and logged to audit trail.'
     );
   };
 

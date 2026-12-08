@@ -287,7 +287,7 @@ function MicroscopeMiniGameWidget({
                 className={`c3d-mag-btn ${mag === m ? 'active': ''}`}
                 onClick={() => setMag(m)}
               >
- 🔍 {m} {m === '100x'? (isAr ? '(عدسة زيتية)': '(Oil)') : ''}
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> {m} {m === '100x'? (isAr ? '(عدسة زيتية)': '(Oil)') : ''}
               </button>
             ))}
           </div>
@@ -336,7 +336,7 @@ function AstReportWidget({
       <div className="c3d-micro-header">
         <strong> {isAr ? 'تقرير المزرعة والحساسية الدوائية (AST)': 'Culture & Susceptibility Report (AST)'}</strong>
         <span className="c3d-fictional-ribbon">
- ⚠ {isAr ? 'حالة خيالية للتعلم فقط — ليست للاستخدام السريري': 'FICTIONAL CASE — EDUCATIONAL USE ONLY'}
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'حالة خيالية للتعلم فقط — ليست للاستخدام السريري': 'FICTIONAL CASE — EDUCATIONAL USE ONLY'}
         </span>
       </div>
 
@@ -445,7 +445,7 @@ function TriageCardWidget({
       </div>
 
       <div className="small"style={{ color: '#fde68a'}}>
- ⚠ <strong>{isAr ? 'سجل الحساسية الدوائية:': 'Allergy Record:'}</strong> {pick(config.allergyAlert, lang)}
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> <strong>{isAr ? 'سجل الحساسية الدوائية:': 'Allergy Record:'}</strong> {pick(config.allergyAlert, lang)}
       </div>
 
       {config.redFlags.length > 0 && (
@@ -1469,7 +1469,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                 : syncState === 'saving'
  ? '☁…'
                 : syncState === 'error'
- ? '⚠'
+ ? ''
  : '☁✓'}
             </span>
 
@@ -1517,7 +1517,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
               aria-label={soundMuted ? (isAr ? 'تفعيل الصوت': 'Unmute audio') : isAr ? 'كتم الصوت': 'Mute audio'}
               title={soundMuted ? (isAr ? 'الصوت مكتوم': 'Audio muted') : isAr ? 'المؤثرات الصوتية مفعلة': 'Audio effects on'}
             >
- {soundMuted ? '🔇': '🔊'}
+ {soundMuted ? '🔇': ''}
             </button>
 
             <button
@@ -1603,8 +1603,8 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
           <div className="ms-sync-banner error"role="alert">
             <span>
               {isAr
- ? '⚠ تعذّر حفظ تقدمك في الحساب الآن. تقدمك محفوظ على هذا الجهاز وسنعيد المحاولة تلقائياً.'
- : '⚠ Could not save to your account right now. Progress is kept locally and will retry automatically.'}
+ ? 'تعذّر حفظ تقدمك في الحساب الآن. تقدمك محفوظ على هذا الجهاز وسنعيد المحاولة تلقائياً.'
+ : 'Could not save to your account right now. Progress is kept locally and will retry automatically.'}
             </span>
             <button type="button"className="ms-cam-reset-btn"onClick={flushProgress}>
               {isAr ? 'إعادة المحاولة': 'Retry now'}
@@ -1737,7 +1737,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                   <span>{pick(prop.stationLabel, lang)}</span>
                   <b>
                     {solved
- ? '✓'
+ ? ''
                       : lockedByChain
                       ? isAr
                         ? 'مرتبط بدليل سابق'
@@ -1908,8 +1908,8 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                       <small>
                         {solvedPropIds.includes(nearestPropDef.id)
                           ? isAr
- ? '✓ تم حل هذه المحطة (اضغط للمراجعة)'
- : '✓ Station Solved (Tap to review)'
+ ? 'تم حل هذه المحطة (اضغط للمراجعة)'
+ : 'Station Solved (Tap to review)'
                           : isAr
                           ? 'محطة تفاعلية 3D — افحصها الآن!'
                           : 'Interactive 3D Station — Inspect Now!'}
@@ -1920,7 +1920,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                       className="ms-prox-btn prop"
                       onClick={() => openPropModal(nearestPropDef.id)}
                     >
- 🔍 {isAr ? 'افحص المحطة (E)': 'Inspect Station (E)'}
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'افحص المحطة (E)': 'Inspect Station (E)'}
                     </button>
                   </>
                 ) : nearestNpc && config.npcs[nearestNpc] ? (
@@ -2008,7 +2008,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                         >
                           <div className="c3d-micro-header">
                             <strong>
- {solved ? '✅': '🔒'} {isAr ? `الدليل #${idx + 1}:`: `Clue #${idx + 1}:`}{' '}
+ {solved ? '': '🔒'} {isAr ? `الدليل #${idx + 1}:`: `Clue #${idx + 1}:`}{' '}
                               {pick(prop.name, lang)}
                             </strong>
                             <button
@@ -2167,8 +2167,8 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                           <div className="ms-feedback-title">
                             {propFeedback.isCorrect
                               ? isAr
- ? '✅ استنتاج علمي سليم!'
- : '✅ Correct Evidence Analysis!'
+ ? 'استنتاج علمي سليم!'
+ : 'Correct Evidence Analysis!'
                               : isAr
                               ? 'إجابة غير دقيقة — راجع الدليل وحاول مجدداً'
                               : 'Not Quite — Review the Clue & Try Again'}
@@ -2289,12 +2289,12 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                         <div className="ms-feedback-title">
                           {pendingFeedback.choice.quality === 'optimal'
                             ? isAr
- ? '✅ قرار سليم ومبني على الدليل'
- : '✅ Optimal Evidence-Based Decision'
+ ? 'قرار سليم ومبني على الدليل'
+ : 'Optimal Evidence-Based Decision'
                             : pendingFeedback.choice.quality === 'caution'
                             ? isAr
- ? '⚠ تنبيه — يحتاج لمراجعة أدق'
- : '⚠ Caution — Needs Refinement'
+ ? 'تنبيه — يحتاج لمراجعة أدق'
+ : 'Caution — Needs Refinement'
                             : isAr
  ? 'إجراء غير آمن — راجع السبب العلمي!'
  : 'Unsafe Action — Review Rationale Carefully'}
@@ -2413,9 +2413,9 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                           <div className="ms-decision-top">
                             <span>
                               {item.choice.quality === 'optimal'
- ? '✅'
+ ? ''
                                 : item.choice.quality === 'caution'
- ? '⚠'
+ ? ''
  : ''}{' '}
                               <b>
                                 {config.npcs[item.speaker]
@@ -2679,7 +2679,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
               >
                 <span className="ms-interact-icon">
                   {nearestPropDef && (!nearestNpc || !solvedPropIds.includes(nearestPropDef.id))
- ? '🔍'
+ ? ''
  : '💬'}
                 </span>
                 <span>
@@ -2728,10 +2728,10 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
 
           <p className="ms-medical-disclaimer">
             {isAr
- ? `⚠ تنبيه تعليمي وطبي هام: جميع الحالات والمرضى ونتائج المزارع في هذه اللعبة خيالية تماماً ومصممة للتوعية فقط. لا تُستخدم هذه اللعبة للتشخيص أو وصف المضادات الحيوية أو تحديد الجرعات أو تأخير الرعاية الطبية الطارئة. ${
+ ? `تنبيه تعليمي وطبي هام: جميع الحالات والمرضى ونتائج المزارع في هذه اللعبة خيالية تماماً ومصممة للتوعية فقط. لا تُستخدم هذه اللعبة للتشخيص أو وصف المضادات الحيوية أو تحديد الجرعات أو تأخير الرعاية الطبية الطارئة. ${
                   uid ? 'يُحفظ تقدمك سحابياً في حسابك': 'يُحفظ تقدمك محلياً على هذا الجهاز'
                 } دون أي بيانات صحية شخصية.`
- : `⚠ Important Educational & Safety Notice: All patients, organisms, and laboratory reports in this 3D game are 100% fictional and for educational awareness only. Never use this game to diagnose, prescribe antibiotics, determine dosages, or delay emergency medical care. Progress is ${
+ : `Important Educational & Safety Notice: All patients, organisms, and laboratory reports in this 3D game are 100% fictional and for educational awareness only. Never use this game to diagnose, prescribe antibiotics, determine dosages, or delay emergency medical care. Progress is ${
                   uid ? 'synced to your cloud account': 'stored locally on this device'
                 } with zero personal health data.`}
           </p>

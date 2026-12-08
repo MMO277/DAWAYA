@@ -196,16 +196,16 @@ export default function AiActionConfirmationCard({
         >
           {proposal.status === 'confirmed_saved'
             ? isAr
- ? '✅ اتحفظ في حسابك خلاص'
- : '✅ Saved to Account'
+ ? 'اتحفظ في حسابك خلاص'
+ : 'Saved to Account'
             : proposal.status === 'cancelled'
               ? isAr
  ? '✕ اتلغى'
  : '✕ Cancelled'
               : proposal.status === 'failed'
                 ? isAr
- ? '⚠ متحفظش'
- : '⚠ Save Failed'
+ ? 'متحفظش'
+ : 'Save Failed'
                 : isAr
                   ? '⏳ مستني تأكيدك'
                   : '⏳ Awaiting Confirmation'}
@@ -325,7 +325,7 @@ export default function AiActionConfirmationCard({
                 <span>{isAr ? field.labelAr : field.labelEn}:</span>
                 {isUncertain && (
                   <span style={{ color: '#d97706', fontSize: '0.72rem'}}>
- ⚠ {isAr ? 'خانة ناقصة / مش واضحة': 'Unclear / Required'}
+ <Icon name="triangleAlert" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'خانة ناقصة / مش واضحة': 'Unclear / Required'}
                   </span>
                 )}
               </div>
@@ -540,8 +540,8 @@ export default function AiActionConfirmationCard({
                 ? '⏳ بحفظهولك...'
                 : '⏳ Saving...'
               : isAr
- ? '✅ أيوه، أكد واحفظ بالمواعيد دي'
- : '✅ Confirm and Save Schedule'}
+ ? 'أيوه، أكد واحفظ بالمواعيد دي'
+ : 'Confirm and Save Schedule'}
           </button>
 
           <button

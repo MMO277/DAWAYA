@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { EdaCounterfeitRadarCard } from './edaCounterfeitRadar';
 import { ChangeEvent, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -1034,8 +1035,8 @@ export default function Scan() {
 
     setStatusStep(
       isAr
- ? '🔍 جاري قراءة اسم الدواء (عربي / إنجليزي) من الصورة تلقائياً...'
- : '🔍 Automatically reading medicine name (Arabic / English) from image...'
+ ? 'جاري قراءة اسم الدواء (عربي / إنجليزي) من الصورة تلقائياً...'
+ : 'Automatically reading medicine name (Arabic / English) from image...'
     );
 
     // 1) Normalize image & check native barcode
@@ -1646,7 +1647,7 @@ export default function Scan() {
                             color: isWarning ? '#92400e': '#0b3c5d',
                           }}
                         >
- {isWarning ? '⚠ ': ' '}
+ {isWarning ? '': ' '}
                           {label}
                         </h4>
                         <p

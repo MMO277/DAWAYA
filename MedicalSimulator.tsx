@@ -978,7 +978,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                   : 'Progress saved to your account'
               }
             >
- {syncState === 'local'? '💾': syncState === 'saving'? '☁…': syncState === 'error'? '⚠': '☁✓'}
+ {syncState === 'local'? '💾': syncState === 'saving'? '☁…': syncState === 'error'? '': '☁✓'}
             </span>
 
             <button
@@ -1078,8 +1078,8 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
           <div className="ms-sync-banner error"role="alert">
             <span>
               {isAr
- ? '⚠ تعذّر حفظ تقدمك في الحساب الآن. تقدمك محفوظ على هذا الجهاز وسنعيد المحاولة تلقائياً.'
- : '⚠ Could not save to your account right now. Your progress is kept on this device and will retry automatically.'}
+ ? 'تعذّر حفظ تقدمك في الحساب الآن. تقدمك محفوظ على هذا الجهاز وسنعيد المحاولة تلقائياً.'
+ : 'Could not save to your account right now. Your progress is kept on this device and will retry automatically.'}
             </span>
             <button type="button"className="ms-cam-reset-btn"onClick={flushProgress}>
               {isAr ? 'إعادة المحاولة': 'Retry now'}
@@ -1271,7 +1271,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                 >
                   <span>{prop.iconEmoji}</span>
                   <span>{pick(prop.stationLabel, lang)}</span>
- <b>{solved ? '✓': isAr ? 'افحص الدليل': 'Inspect'}</b>
+ <b>{solved ? '': isAr ? 'افحص الدليل': 'Inspect'}</b>
                 </button>
               );
             })}
@@ -1382,8 +1382,8 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                     <small>
                       {solvedPropIds.includes(nearestPropDef.id)
                         ? isAr
- ? '✓ تم فحص هذا الدليل (اضغط للمراجعة)'
- : '✓ Clue Solved (Tap to review)'
+ ? 'تم فحص هذا الدليل (اضغط للمراجعة)'
+ : 'Clue Solved (Tap to review)'
                         : isAr
                         ? 'محطة دليل/لغز 3D — افحصها الآن!'
                         : '3D Clue / Puzzle Station — Inspect Now!'}
@@ -1394,7 +1394,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                     className="ms-prox-btn prop"
                     onClick={() => openPropModal(nearestPropDef.id)}
                   >
- 🔍 {isAr ? 'افحص الدليل (E)': 'Inspect Clue (E)'}
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'افحص الدليل (E)': 'Inspect Clue (E)'}
                   </button>
                 </>
               ) : nearestNpc ? (
@@ -1509,8 +1509,8 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                           <div className="ms-feedback-title">
                             {propFeedback.isCorrect
                               ? isAr
- ? '✅ تحليل صحيح للدليل!'
- : '✅ Correct Clue Analysis!'
+ ? 'تحليل صحيح للدليل!'
+ : 'Correct Clue Analysis!'
                               : isAr
                               ? 'راجع الدليل مرة أخرى بهدوء'
                               : 'Let’s Review That Clue Together'}
@@ -1630,12 +1630,12 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                         <div className="ms-feedback-title">
                           {pendingFeedback.choice.quality === 'optimal'
                             ? isAr
- ? '✅ قرار سريري آمن وسليم'
- : '✅ Optimal Safe Clinical Decision'
+ ? 'قرار سريري آمن وسليم'
+ : 'Optimal Safe Clinical Decision'
                             : pendingFeedback.choice.quality === 'caution'
                             ? isAr
- ? '⚠ تنبيه سريري يحتاج لمراجعة'
- : '⚠ Clinical Caution — Needs Improvement'
+ ? 'تنبيه سريري يحتاج لمراجعة'
+ : 'Clinical Caution — Needs Improvement'
                             : isAr
  ? 'ممارسة غير آمنة — انتبه!'
  : 'Unsafe Clinical Action — Review Carefully'}
@@ -1711,7 +1711,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                   {levelInteractiveProps.length > 0 && (
                     <div className="ms-summary-section safe-action">
                       <strong>
- 🔍 {isAr ? 'الأدلة والألغاز ثلاثية الأبعاد التي تم حلها:': '3D Clues & Puzzles Solved:'}
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'الأدلة والألغاز ثلاثية الأبعاد التي تم حلها:': '3D Clues & Puzzles Solved:'}
                       </strong>
                       {levelInteractiveProps.map((p) => (
                         <p key={p.id} style={{ marginTop: '4px'}}>
@@ -1753,9 +1753,9 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                           <div className="ms-decision-top">
                             <span>
                               {item.choice.quality === 'optimal'
- ? '✅'
+ ? ''
                                 : item.choice.quality === 'caution'
- ? '⚠'
+ ? ''
  : ''}{' '}
                               <b>{pick(SIMULATOR_NPCS[item.speaker].name, lang)}:</b>
                             </span>
@@ -2016,7 +2016,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
               >
                 <span className="ms-interact-icon">
                   {nearestPropDef && (!nearestNpc || !solvedPropIds.includes(nearestPropDef.id))
- ? '🔍'
+ ? ''
  : '💬'}
                 </span>
                 <span>
@@ -2063,8 +2063,8 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 
           <p className="ms-medical-disclaimer">
             {isAr
- ? `⚠ تنبيه طبي وتعليمي: هذه المحاكاة ثلاثية الأبعاد تستخدم حالات خيالية للتدريب والتوعية فقط، ولا تقدم تشخيصاً طبياً أو وصفات علاجية أو جرعات دوائية، ولا تغني عن مراجعة الطبيب أو الصيدلي المؤهل، ولا تُعد شهادة كفاءة سريرية. ${uid ? 'يُحفظ تقدم المراحل في حسابك': 'يُحفظ تقدم المراحل محلياً على هذا الجهاز'} دون أي بيانات صحية.`
- : `⚠ Educational Medical Notice: This 3D simulation uses fictional cases for educational stewardship training only. It does not diagnose, prescribe, provide dosages, certify clinical competence, or replace a licensed clinician. Level progression is ${uid ? 'saved to your account': 'stored locally on this device'} with zero personal health data.`}
+ ? `تنبيه طبي وتعليمي: هذه المحاكاة ثلاثية الأبعاد تستخدم حالات خيالية للتدريب والتوعية فقط، ولا تقدم تشخيصاً طبياً أو وصفات علاجية أو جرعات دوائية، ولا تغني عن مراجعة الطبيب أو الصيدلي المؤهل، ولا تُعد شهادة كفاءة سريرية. ${uid ? 'يُحفظ تقدم المراحل في حسابك': 'يُحفظ تقدم المراحل محلياً على هذا الجهاز'} دون أي بيانات صحية.`
+ : `Educational Medical Notice: This 3D simulation uses fictional cases for educational stewardship training only. It does not diagnose, prescribe, provide dosages, certify clinical competence, or replace a licensed clinician. Level progression is ${uid ? 'saved to your account': 'stored locally on this device'} with zero personal health data.`}
           </p>
         </section>
 

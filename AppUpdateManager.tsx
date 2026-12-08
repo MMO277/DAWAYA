@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useEffect, useState } from 'react';
 import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db, configured } from './firebase';
@@ -431,8 +432,8 @@ export default function AppUpdateManager() {
                     ? 'تحديث جديد متاح'
                     : 'New Update Available'
                   : isAr
- ? `✓ أحدث إصدار (v${activeManifest.version})`
- : `✓ Latest Version (v${activeManifest.version})`}
+ ? `أحدث إصدار (v${activeManifest.version})`
+ : `Latest Version (v${activeManifest.version})`}
               </span>
 
               {!activeManifest.mandatory && !isUpdating && (

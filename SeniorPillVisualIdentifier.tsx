@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -251,7 +252,7 @@ export default function SeniorPillVisualIdentifier() {
                     onClick={() => handleSpeak(p)}
                     title={isAr ? 'استماع للشرح بالصوت العالي': 'Listen audio'}
                   >
- {isSpeaking ? '⏹ إيقاف': '🔊 اسمع بالصوت'}
+ {isSpeaking ? '⏹ إيقاف': 'اسمع بالصوت'}
                   </button>
                 </div>
 
@@ -266,7 +267,7 @@ export default function SeniorPillVisualIdentifier() {
 
                 <div style={{ marginTop: '8px'}}>
                   <span className="badge"style={{ background: 'rgba(13, 31, 56, 0.08)', color: '#0D1F38', fontWeight: 700 }}>
- 🔍 {isAr ? p.shapeLabelAr : p.shapeLabelEn}
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? p.shapeLabelAr : p.shapeLabelEn}
                   </span>
                 </div>
               </div>

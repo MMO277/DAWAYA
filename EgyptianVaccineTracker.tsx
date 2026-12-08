@@ -318,7 +318,7 @@ export default function EgyptianVaccineTracker() {
                     className="chip"
                     onClick={() => speakText(`${dose.ageLabelAr}. ${dose.vaccineNameAr}. ${dose.expectedFeverCareAr}`, lang)}
                   >
- 🔊 استمع
+ <Icon name="volume2" size={15} style={{ verticalAlign: "-0.15em" }} /> استمع
                   </button>
                 </div>
               </div>

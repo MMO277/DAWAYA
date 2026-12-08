@@ -776,7 +776,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
       nextInvs[ph.id] = phInv;
       return { ...prev, inventories: nextInvs, stockLedger: { ...prev.stockLedger, [ph.id]: nextLedger.slice(0, 120) } };
     });
- notify(barcodeMode === 'receive'? `✓ تمت إضافة 1 علبة من ${medName} بالباركود`: `✓ تم خصم 1 علبة (بيع كاشير) من ${medName}`);
+ notify(barcodeMode === 'receive'? `تمت إضافة 1 علبة من ${medName} بالباركود`: `تم خصم 1 علبة (بيع كاشير) من ${medName}`);
     setBarcodeInput('');
   };
 
@@ -1576,7 +1576,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px'}}>
                                 {(
                                   [
- { id: 'available', label: '✓ متوفر', activeBg: '#138866', activeColor: '#FFFFFF'},
+ { id: 'available', label: 'متوفر', activeBg: '#138866', activeColor: '#FFFFFF'},
  { id: 'unavailable', label: '✕ غير متوفر', activeBg: '#DC2626', activeColor: '#FFFFFF'},
                                     { id: 'alternative', label: '⇄ بديل', activeBg: '#D97706', activeColor: '#FFFFFF'},
                                   ] as const
@@ -1615,7 +1615,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  ? '✕ غير متوفر'
                                   : curAvail === 'alternative'
                                   ? `⇄ بديل${it.alternativeName ? `: ${it.alternativeName}`: ''}`
- : '✓ متوفر'}
+ : 'متوفر'}
                               </span>
                             )}
                           </div>
@@ -1866,7 +1866,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                           onClick={() => approveAndRevealOrder(o.id, 'full')}
                           style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer'}}
                         >
- ✓ تأكيد وتجهيز الطلب بالكامل
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> تأكيد وتجهيز الطلب بالكامل
                         </button>
                         <button
                           type="button"

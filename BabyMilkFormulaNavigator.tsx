@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -240,7 +241,7 @@ export default function BabyMilkFormulaNavigator() {
       {/* Search Input */}
       <section className="card">
         <label htmlFor="milk-search"className="small"style={{ fontWeight: 800, display: 'block', marginBottom: '6px'}}>
- 🔍 {isAr ? 'ابحثي باسم حليب طفلك لإيجاد بديله المتطابق وسعره:': 'Search baby formula brand to find exact generic equivalents:'}
+ <Icon name="search" size={15} style={{ verticalAlign: "-0.15em" }} /> {isAr ? 'ابحثي باسم حليب طفلك لإيجاد بديله المتطابق وسعره:': 'Search baby formula brand to find exact generic equivalents:'}
         </label>
         <input
           id="milk-search"
@@ -301,7 +302,7 @@ export default function BabyMilkFormulaNavigator() {
                   <div className="row wrapRow"style={{ gap: '6px', marginTop: '6px'}}>
                     {f.exactEquivalents.map((eq) => (
                       <span key={eq} className="badge"style={{ background: '#FFFFFF', border: '1px solid var(--line)', color: '#138866', fontWeight: 700 }}>
- ✓ {eq}
+ <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> {eq}
                       </span>
                     ))}
                   </div>

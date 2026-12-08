@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import './logoutAnimation.css';
 import { useEffect, useRef, useState } from 'react';
 import { useAuth, translateAuthError } from './authContext';
@@ -305,7 +306,7 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
               : 'Enable cartoon sound'
           }
         >
- <span aria-hidden="true">{soundOn ? '🔊': '🔇'}</span>
+ <span aria-hidden="true">{soundOn ? '': '🔇'}</span>
         </button>
         <button
           type="button"
