@@ -63,11 +63,11 @@ import AiActionConfirmationCard from './AiActionConfirmationCard';
 
 const WIDGET_CHIPS: Record<string, string[]> = {
   ar: [
-    'هو المضاد الحيوي بيعالج البرد؟',
-    'إيه خطورة حقنة البرد الشعبية؟',
-    'إيه أحسن مضاد حيوي لوجع الضرس؟',
-    'أعمل إيه لو نسيت ميعاد الجرعة؟',
-    'هو اللبن بيبطل مفعول المضاد الحيوي؟',
+    'هل يعالج المضاد الحيوي نزلات البرد؟',
+    'ما خطورة حقنة البرد الشعبية؟',
+    'ما أفضل مضاد حيوي لألم الضرس؟',
+    'ماذا أفعل إذا نسيت موعد الجرعة؟',
+    'هل يبطل اللبن مفعول المضاد الحيوي؟',
   ],
   en: [
     'Do antibiotics treat colds?',
@@ -202,7 +202,7 @@ export default function ChatWidget() {
 
     if (actionIntent.needsClarification) {
       const clarifyText = isAr
-        ? actionIntent.clarificationQuestionAr || 'قولي بس التفاصيل الناقصة وأنا أعملهالك فوراً.'
+        ? actionIntent.clarificationQuestionAr || 'يُرجى إكمال التفاصيل الناقصة وسأتمّها فورًا.'
         : actionIntent.clarificationQuestionEn || 'Please clarify the required details.';
       setMsgs((m) => [
         ...m,
@@ -258,7 +258,7 @@ export default function ChatWidget() {
         customLeadText ||
         (isAr
           ? actionIntent.conversationalLeadAr ||
-            'من عنيا ليك! جهزتلك الطلب ده عشان تراجعه، بص عليه ودوس «أيوه، أكد واحفظ» عشان يتسجل في ملفك:'
+            'تم تجهيز الطلب للمراجعة. راجعه ثم اضغط «تأكيد وحفظ» ليُسجَّل في ملفك:'
           : actionIntent.conversationalLeadEn ||
             'I have prepared this action for your review. Please verify the details below and click "Confirm and Save":');
       setMsgs((m) => [
@@ -562,7 +562,7 @@ export default function ChatWidget() {
           id: `msg-${Date.now()}-doc-fail`,
           who: 'bot',
           text: isAr
-            ? ' معلش، معرفتش أقرأ الصورة دي كويس. جرب تصورها تاني في إضاءة أوضح.'
+            ? ' تعذّر قراءة الصورة بوضوح. يُرجى إعادة تصويرها في إضاءة أفضل.'
             : ' Could not analyze the attached image. Please try again with a clearer image.',
           date,
           isAi: true,
@@ -628,7 +628,7 @@ export default function ChatWidget() {
           actionProposal: {
             ...m.actionProposal,
             status: 'cancelled',
-            resultMessageAr: 'خلاص تمام، لغيت العملية ومتحفظش أي تغيير.',
+            resultMessageAr: 'تم إلغاء العملية، ولم يُحفظ أي تغيير.',
             resultMessageEn: 'Action cancelled. No changes were saved to your account.',
           },
         };
@@ -664,7 +664,7 @@ export default function ChatWidget() {
           id: `${Date.now()}-b`,
           who: 'bot',
           text: isAr
-            ? 'معلش معرفتش أسمع الريكورد بوضوح أو الاتصال بالإنترنت ضعيف. ممكن تسجل تاني أو تكتب سؤالك؟'
+            ? 'تعذّر تحويل التسجيل الصوتي، أو أن الاتصال بالإنترنت ضعيف. يمكنك إعادة التسجيل أو كتابة سؤالك.'
             : 'Could not process the voice recording clearly. Please try again or type your question.',
           date,
           isAi: true,
@@ -873,12 +873,12 @@ export default function ChatWidget() {
               <span className="head-avatar" style={{ width: '32px', height: '32px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icon name="sparkles" size={18} /></span>
               <div style={{ minWidth: 0 }}>
                 <b style={{ fontSize: '0.9rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {isAr ? 'مساعد دوايا الذكي' : 'DAWAYA AI Assistant'}
+                  {isAr ? 'مساعد دوايا' : 'DAWAYA AI Assistant'}
                 </b>
                 <div className="online-status">
                   <span className="status-dot"></span>
                   <small style={{ fontSize: '0.72rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    {isAr ? 'قارئ الروشتات والاستشارات ' : 'Rx Reader & Medical AI'}
+                    {isAr ? 'قارئ الروشتات والاستشارات الدوائية' : 'Rx Reader & Medical AI'}
                   </small>
                 </div>
               </div>
@@ -889,8 +889,8 @@ export default function ChatWidget() {
                 className="expand-btn"
                 onClick={() => setVoiceCallOpen(true)}
                 style={{ background: '#10b981', color: '#ffffff', borderColor: '#059669' }}
-                title={isAr ? 'مكالمة صوتية مع الطبيب' : 'Voice Call'}
-                aria-label={isAr ? 'مكالمة صوتية مع الطبيب' : 'Voice Call'}
+                title={isAr ? 'مكالمة صوتية' : 'Voice Call'}
+                aria-label={isAr ? 'مكالمة صوتية' : 'Voice Call'}
               >
                 <Icon name="phone" size={15} />
               </button>
@@ -937,7 +937,7 @@ export default function ChatWidget() {
             {msgs.length === 0 && (
               <div className="msg bot">
                 {isAr
-                  ? 'يا هلا بيك! أنا مساعدك الصحي الشخصي. كلمني بالمصري براحتك خالص؛ قولي مثلاً: «عندي حساسية من البنسلين»، «عندي سكر ضيفه في ملفي»، «وزني 75 كيلو»، «فكرني آخد أوجمنتين الساعة 8»، أو ارفع صورة روشتتك من زرار  وأنا هظبطلك كل حاجة!'
+                  ? 'مرحبًا بك. أنا المساعد الصيدلاني في دوايا. يمكنك سؤالي عن دواء أو جرعة أو تداخل دوائي، أو إضافة معلومة إلى ملفك الصحي، أو ضبط تذكير بالجرعة. أمثلة: «أعاني من حساسية من البنسلين»، «أضف إلى ملفي أنني مصاب بالسكري»، «وزني 75 كيلوغرامًا»، «ذكّرني بجرعة أوجمنتين الساعة 8»، ويمكنك أيضًا إرفاق صورة روشتة من زر المرفقات.'
                   : 'Hello! I am your Personal Health Assistant. Ask me about any antibiotic, upload a prescription/lab image via , or give commands like "Add my penicillin allergy", "Add diabetes to my health profile", or "Remind me to take Augmentin at 8 AM".'}
               </div>
             )}
@@ -989,7 +989,7 @@ export default function ChatWidget() {
                               ? ' من ملفك الصحي'
                               : ' Saved Patient Record'
                             : isAr
-                              ? 'مساعدك الصيدلاني الذكي'
+                              ? 'المساعد الصيدلاني'
                               : 'AI Health Assistant'}
                       </div>
                       {plainText && (
@@ -1167,7 +1167,7 @@ export default function ChatWidget() {
             {loading && uploadProgress === null && (
               <div className="msg bot loading-msg">
                 <span className="dot-pulse">  </span>{' '}
-                {isAr ? 'ثانية واحدة بجهزلك الرد...' : 'Processing...'}
+                {isAr ? 'جارٍ تجهيز الرد…' : 'Processing...'}
               </div>
             )}
             <div ref={endRef} />
@@ -1223,12 +1223,12 @@ export default function ChatWidget() {
               onClick={() => fileInputRef.current?.click()}
               title={
                 isAr
-                  ? 'ارفع صورة روشتة أو تحليل أو تقرير طبي'
+                  ? 'إرفاق صورة روشتة أو تحليل أو تقرير طبي'
                   : 'Attach prescription, lab result, or medical report'
               }
               disabled={loading}
               style={{ padding: '6px 10px' }}
-              aria-label={isAr ? 'ارفع صورة أو ملف' : 'Attach a file'}
+              aria-label={isAr ? 'إرفاق صورة أو ملف' : 'Attach a file'}
             >
               <Icon name="paperclip" size={16} />
             </button>
@@ -1236,7 +1236,7 @@ export default function ChatWidget() {
               type="button"
               className="btn ghost"
               onClick={toggleVoiceMic}
-              title={isAr ? 'اتكلم بالمايك' : 'Speak'}
+              title={isAr ? 'التسجيل الصوتي' : 'Speak'}
               style={{
                 padding: '6px 10px',
                 background: listening ? '#fee2e2' : undefined,
@@ -1252,10 +1252,10 @@ export default function ChatWidget() {
               placeholder={
                 listening
                   ? isAr
-                    ? 'سامعك... اتكلم دلوقتي'
+                    ? 'جارٍ الاستماع… تحدّث الآن'
                     : 'Listening...'
                   : isAr
-                    ? 'اسألني في أي حاجة أو اطلب أي أمر بالمصري (أدوية، تحاليل، صحة عامة، منبه، حساسية)...'
+                    ? 'اكتب سؤالك أو طلبك: دواء، تحليل، حساسية، أو موعد جرعة…'
                     : 'Ask or command (e.g., Add penicillin allergy)...'
               }
               aria-label="Ask assistant"

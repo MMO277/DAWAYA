@@ -65,15 +65,15 @@ import AiActionConfirmationCard from './AiActionConfirmationCard';
 
 const CHIPS: Record<string, string[]> = {
   ar: [
-    'هو المضاد الحيوي بيعالج البرد والأنفلونزا؟',
-    'إيه خطورة حقنة البرد (مجموعة البرد)؟',
-    'ينفع أوقف المضاد أول ما أحس إني خفيت؟',
-    'أعمل إيه لو نسيت جرعة المضاد الحيوي؟',
-    'شرب اللبن بيبطل مفعول المضاد الحيوي؟',
-    'إزاي أحفظ المضاد الحيوي الشراب بتاع الأطفال؟',
-    'المضاد الحيوي بيعمل إسهال؟ وإيه فايدة الزبادي؟',
-    'هل المضاد الحيوي بيأثر على حبوب منع الحمل؟',
-    'إيه أحسن مضاد حيوي لوجع الضرس والأسنان؟',
+    'هل يعالج المضاد الحيوي نزلات البرد والأنفلونزا؟',
+    'ما خطورة حقنة البرد (مجموعة البرد)؟',
+    'هل يمكن إيقاف المضاد الحيوي بمجرد الشعور بالتحسن؟',
+    'ماذا أفعل إذا نسيت جرعة المضاد الحيوي؟',
+    'هل يبطل شرب اللبن مفعول المضاد الحيوي؟',
+    'كيف أحفظ المضاد الحيوي الشراب المخصص للأطفال؟',
+    'هل يسبب المضاد الحيوي إسهالًا؟ وما فائدة الزبادي؟',
+    'هل يؤثر المضاد الحيوي على حبوب منع الحمل؟',
+    'ما أفضل مضاد حيوي لألم الضرس والأسنان؟',
   ],
   en: [
     'Do antibiotics treat colds or flu?',
@@ -401,7 +401,7 @@ export default function Assistant() {
         customLeadText ||
         (isAr
           ? actionIntent.conversationalLeadAr ||
-            'من عنيا ليك! جهزتلك الطلب ده عشان تراجعه، بص عليه ودوس «أيوه، أكد واحفظ» عشان يتسجل في ملفك:'
+            'تم تجهيز الطلب للمراجعة. راجعه ثم اضغط «تأكيد وحفظ» ليُسجَّل في ملفك:'
           : actionIntent.conversationalLeadEn ||
             'I have prepared this action for your review. Please verify the details below and click "Confirm and Save":');
       setMsgs((m) => [
@@ -728,7 +728,7 @@ export default function Assistant() {
           id: `msg-${Date.now()}-doc-fail`,
           who: 'bot',
           text: isAr
-            ? ' معلش، معرفتش أقرأ الصورة دي كويس. جرب تصورها تاني في إضاءة أوضح.'
+            ? ' تعذّر قراءة الصورة بوضوح. يُرجى إعادة تصويرها في إضاءة أفضل.'
             : ' Could not analyze the attached image. Please try again with a clearer image.',
           date,
           isAi: true,
@@ -794,7 +794,7 @@ export default function Assistant() {
           actionProposal: {
             ...m.actionProposal,
             status: 'cancelled',
-            resultMessageAr: 'خلاص تمام، لغيت العملية ومتحفظش أي تغيير.',
+            resultMessageAr: 'تم إلغاء العملية، ولم يُحفظ أي تغيير.',
             resultMessageEn: 'Action cancelled. No changes were saved to your account.',
           },
         };
@@ -836,7 +836,7 @@ export default function Assistant() {
           id: `${Date.now()}-b`,
           who: 'bot',
           text: isAr
-            ? 'معلش معرفتش أسمع الريكورد بوضوح أو الاتصال بالإنترنت ضعيف. ممكن تسجل تاني أو تكتب سؤالك؟'
+            ? 'تعذّر تحويل التسجيل الصوتي، أو أن الاتصال بالإنترنت ضعيف. يمكنك إعادة التسجيل أو كتابة سؤالك.'
             : 'Could not process the voice recording clearly. Please try again or type your question.',
           date,
           isAi: true,
@@ -1004,7 +1004,7 @@ export default function Assistant() {
               </span>
               <p className="ds-empty-body">
                 {isAr
-                  ? 'منورني يا فندم! أنا مساعدك الصحي الشخصي. قولي عايز تعمل إيه في ملفك الصحي أو اسألني أي سؤال يخطر في بالك بالمصري، أو ارفع صورة روشتة أو تحليل لو عايزني أقرأهولك.'
+                  ? 'مرحبًا بك. أنا المساعد الصيدلاني في دوايا. يمكنك سؤالي عن ملفك الصحي أو عن أي استفسار دوائي، أو إرفاق صورة روشتة أو تحليل لقراءتها.'
                   : 'Welcome to your AI Personal Health Assistant! Choose a quick action below, type a command, or attach a prescription or lab image.'}
               </p>
             </div>
