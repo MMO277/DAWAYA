@@ -269,7 +269,8 @@ jobs:
               "android.permission.USE_FULL_SCREEN_INTENT",
               "android.permission.VIBRATE",
               "android.permission.WAKE_LOCK",
-              "android.permission.RECEIVE_BOOT_COMPLETED"
+              "android.permission.RECEIVE_BOOT_COMPLETED",
+              "android.permission.REQUEST_INSTALL_PACKAGES"
           ]
           inject_perms = "\n".join([f"    <uses-permission android:name=\"{perm}\" />" for perm in perms if perm not in xml])
           features = [
@@ -652,6 +653,63 @@ jobs:
                   @JavascriptInterface
                   public boolean isAvailable() {
                       return true;
+                  }
+
+                  @JavascriptInterface
+                  public void installUpdate(final String url) {
+                      runOnUiThread(() -> {
+                          try {
+                              if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+                                  Intent s = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()));
+                                  s.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                  startActivity(s);
+                                  notifyJsUpdate("permission");
+                                  return;
+                              }
+                              final android.app.DownloadManager dm = (android.app.DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+                              android.app.DownloadManager.Request req = new android.app.DownloadManager.Request(Uri.parse(url));
+                              req.setTitle("DAWAYA update");
+                              req.setMimeType("application/vnd.android.package-archive");
+                              req.setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                              req.setDestinationInExternalFilesDir(MainActivity.this, android.os.Environment.DIRECTORY_DOWNLOADS, "DAWAYA-update.apk");
+                              final long id = dm.enqueue(req);
+                              notifyJsUpdate("downloading");
+                              new Thread(() -> {
+                                  for (int i = 0; i < 600; i++) {
+                                      try { Thread.sleep(500); } catch (InterruptedException ignored) {}
+                                      android.database.Cursor c = dm.query(new android.app.DownloadManager.Query().setFilterById(id));
+                                      if (c == null) continue;
+                                      boolean has = c.moveToFirst();
+                                      int status = has ? c.getInt(c.getColumnIndexOrThrow(android.app.DownloadManager.COLUMN_STATUS)) : -1;
+                                      c.close();
+                                      if (status == android.app.DownloadManager.STATUS_SUCCESSFUL) {
+                                          Uri apk = dm.getUriForDownloadedFile(id);
+                                          if (apk != null) {
+                                              Intent open = new Intent(Intent.ACTION_VIEW);
+                                              open.setDataAndType(apk, "application/vnd.android.package-archive");
+                                              open.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                              startActivity(open);
+                                              notifyJsUpdate("installing");
+                                          }
+                                          return;
+                                      }
+                                      if (status == android.app.DownloadManager.STATUS_FAILED) { notifyJsUpdate("failed"); return; }
+                                  }
+                              }).start();
+                          } catch (Throwable t) {
+                              notifyJsUpdate("failed");
+                          }
+                      });
+                  }
+
+                  private void notifyJsUpdate(final String state) {
+                      try {
+                          runOnUiThread(() -> {
+                              if (this.bridge != null && this.bridge.getWebView() != null) {
+                                  this.bridge.getWebView().evaluateJavascript("if(window.__onAndroidUpdate){window.__onAndroidUpdate('" + state + "');}", null);
+                              }
+                          });
+                      } catch (Throwable ignored) {}
                   }
 
                   @JavascriptInterface

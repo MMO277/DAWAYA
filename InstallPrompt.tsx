@@ -22,10 +22,11 @@ export function resolveApkDownloadUrl(): string {
       return 'https://github.com/MMO277/antibiotic-awareness/releases/latest/download/DAWAYA.apk';
     }
     if (repoName.toLowerCase() === 'dawaya') {
-      return 'https://github.com/MMO277/DAWAYA/releases/latest/download/DAWAYA.apk';
+      return 'https://dawaya.pages.dev/apk';
     }
   }
-  return 'https://github.com/MMO277/DAWAYA/releases/latest/download/DAWAYA.apk';
+  // Our own domain serves the current build; the CI still publishes to GitHub behind it.
+  return 'https://dawaya.pages.dev/apk';
 }
 
 export const APK_DIRECT_DOWNLOAD_URL = resolveApkDownloadUrl();
