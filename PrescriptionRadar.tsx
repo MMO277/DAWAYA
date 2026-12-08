@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { dawayaConfirm } from './DawayaDialogHost';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { useDawayaDrugDatabase } from './dawayaDrugDatabaseService';
@@ -1579,7 +1581,7 @@ export default function PrescriptionRadar() {
                 }}
               >
                 <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
-                  <span style={{ fontSize: '1.5rem'}}>{cm.icon}</span>
+                  <span style={{ fontSize: '1.5rem'}}><Icon name={glyphName(cm.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                   <input
                     type="checkbox"
                     checked={active}

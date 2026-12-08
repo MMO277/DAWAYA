@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useEffect } from 'react';
 import { getSmartClinicalRegimenForMedicine } from './dawayaDrugDatabaseService';
 import { calculateAutoDoseTimes, formatTime12Hour } from './trackerData';
@@ -249,7 +251,7 @@ export default function SmartDoseTimeCalibrator({
                 boxShadow: isSelected ? '0 4px 12px rgba(19, 136, 102, 0.28)': 'none',
               }}
             >
-              <span style={{ fontSize: '0.95rem'}}>{opt.icon}</span>
+              <span style={{ fontSize: '0.95rem'}}><Icon name={glyphName(opt.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
               <span style={{ fontWeight: 900, fontSize: compact ? '0.78rem': '0.83rem'}}>
                 {isAr ? opt.titleAr : opt.titleEn}
               </span>

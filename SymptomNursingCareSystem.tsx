@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useMemo, useState } from 'react';
 import { useLang } from './i18n';
 import { Bi, pick, tr } from './types';
@@ -43,7 +45,7 @@ export interface NursingProcedureRecord {
 export const SYMPTOM_OPTIONS: SymptomOption[] = [
   {
     id: 'cough',
-    icon: '🗣',
+    icon: 'messageCircle',
     label: {
       ar: 'الكحة وتهيج الحلق',
       en: 'Cough & Throat Irritation',
@@ -65,7 +67,7 @@ export const SYMPTOM_OPTIONS: SymptomOption[] = [
   },
   {
     id: 'sputum',
-    icon: '🫁',
+    icon: 'lungs',
     label: {
       ar: 'البلغم وتراكم الإفرازات',
       en: 'Sputum & Mucus Accumulation',
@@ -87,7 +89,7 @@ export const SYMPTOM_OPTIONS: SymptomOption[] = [
   },
   {
     id: 'chest_congestion',
-    icon: '🌬',
+    icon: 'lungs',
     label: {
       ar: 'احتقان الصدر وصعوبة طرد البلغم',
       en: 'Chest Congestion & Airway Clearance',
@@ -109,7 +111,7 @@ export const SYMPTOM_OPTIONS: SymptomOption[] = [
   },
   {
     id: 'fever',
-    icon: '🌡',
+    icon: 'thermometer',
     label: {
       ar: 'ارتفاع درجة الحرارة (الحمى)',
       en: 'Fever & Elevated Temperature',
@@ -131,7 +133,7 @@ export const SYMPTOM_OPTIONS: SymptomOption[] = [
   },
   {
     id: 'body_pain',
-    icon: '⚡',
+    icon: 'activity',
     label: {
       ar: 'الألم العضلي والتهاب الحلق',
       en: 'Body Aches, Myalgia & Sore Throat',
@@ -153,7 +155,7 @@ export const SYMPTOM_OPTIONS: SymptomOption[] = [
   },
   {
     id: 'headache_sinus',
-    icon: '🧠',
+    icon: 'brain',
     label: {
       ar: 'الصداع واحتقان الجيوب الأنفية',
       en: 'Headache & Sinus Pressure',
@@ -184,7 +186,7 @@ export const NURSING_PROCEDURES: NursingProcedureRecord[] = [
       en: 'Therapeutic Breathing & Airway Expansion Exercises',
     },
     domainColor: '#008B99',
-    icon: '🌬',
+    icon: 'lungs',
     title: {
       ar: 'تمارين التنفس الحجابي العميق والتنفس بشفاه مضمومة (Diaphragmatic & Pursed-Lip Breathing)',
       en: 'Diaphragmatic Deep Breathing & Pursed-Lip Breathing Protocol',
@@ -411,7 +413,7 @@ export const NURSING_PROCEDURES: NursingProcedureRecord[] = [
       en: 'Chest Physiotherapy (CPT) & Airway Clearance',
     },
     domainColor: '#0d9488',
-    icon: '🫁',
+    icon: 'lungs',
     title: {
       ar: 'العلاج الطبيعي للصدر: الأوضاع التصريفية والتربيت الكفي والسعال الموجّه (CPT & Huff Coughing)',
       en: 'Chest Physiotherapy: Postural Drainage, Cupped Percussion & Huff Coughing',
@@ -699,7 +701,7 @@ export default function SymptomNursingCareSystem() {
                     flexShrink: 0,
                   }}
                 >
-                  {sym.icon}
+                  <Icon name={glyphName(sym.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} />
                 </span>
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px'}}>
@@ -763,7 +765,7 @@ export default function SymptomNursingCareSystem() {
                 }}
               >
                 <div style={{ fontWeight: 900, color: '#0f766e', fontSize: '0.96rem', marginBottom: '8px'}}>
-                  {sym.icon} {pick(sym.label, lang)}
+                  <Icon name={glyphName(sym.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(sym.label, lang)}
                 </div>
                 <ul style={{ margin: 0, paddingInlineStart: '18px', fontSize: '0.86rem', color: '#334155', lineHeight: 1.65 }}>
                   {sym.nonPharmQuickTips.map((tip, i) => (
@@ -861,7 +863,7 @@ export default function SymptomNursingCareSystem() {
                     fontWeight: 800,
                   }}
                 >
-                  {proc.icon} {pick(proc.domainBadge, lang)}
+                  <Icon name={glyphName(proc.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(proc.domainBadge, lang)}
                 </span>
                 <h3 style={{ margin: '8px 0 4px', fontSize: '1.28rem', color: '#0f172a'}}>
                   {pick(proc.title, lang)}

@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { dawayaConfirm, dawayaAlert } from './DawayaDialogHost';
 import { SubscriptionAndPlansPanel } from './SubscriptionAndPlansPanel';
 import { saveVisibilityConfig, useWhoCampaignAndVisibility, WHO_HEALTH_CAMPAIGNS } from './whoHealthCampaigns';
@@ -142,7 +144,7 @@ function WhoCampaignAndVisibilityAdminCard({ isAr }: { isAr: boolean }) {
                     textAlign: 'start',
                   }}
                 >
-                  <span style={{ fontSize: "1.35rem", flexShrink: 0 }}>{c.icon}</span>
+                  <span style={{ fontSize: "1.35rem", flexShrink: 0 }}><Icon name={glyphName(c.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ fontSize: "0.78rem", fontWeight: active ? 900 : 700, lineHeight: 1.3, display: "block"}}>
                       {isAr ? c.titleAr : c.titleEn}
@@ -909,7 +911,7 @@ export default function Dashboard() {
                       transition: 'all 0.2s ease',
                     }}
                   >
-                    <UnslopIcon name={cat.icon} size={17} color={isCatActive ? '#24C8B8': '#0F7659'} />
+                    <Icon name={glyphName(cat.icon)} size={17} color={isCatActive ? '#24C8B8': '#0F7659'} />
                     <span>{cat.label}</span>
                   </button>
                 );

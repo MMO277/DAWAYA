@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -261,7 +263,7 @@ export default function TravelMedKit() {
         {TRAVEL_CATEGORIES.map((cat) => (
           <section key={cat.id} className="card stack">
             <h2 style={{ margin: 0, fontSize: '1.12rem', color: 'var(--navy)', display: 'flex', alignItems: 'center', gap: '6px'}}>
-              <span>{cat.icon}</span>
+              <span><Icon name={glyphName(cat.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
               <span>{isAr ? cat.titleAr : cat.titleEn}</span>
             </h2>
 

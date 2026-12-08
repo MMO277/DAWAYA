@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -35,7 +37,7 @@ export interface DoctorPrepTemplate {
 export const SPECIALTY_PREP_TEMPLATES: Record<MedicalSpecialtyClinic, DoctorPrepTemplate> = {
   internal_medicine: {
     id: 'internal_medicine',
-    icon: '🫀',
+    icon: 'heart',
     nameAr: 'عيادة الباطنة والسكر والضغط العامة',
     nameEn: 'Internal Medicine & Chronic Care',
     essentialQuestionsToAskAr: [
@@ -53,7 +55,7 @@ export const SPECIALTY_PREP_TEMPLATES: Record<MedicalSpecialtyClinic, DoctorPrep
 
   cardiology: {
     id: 'cardiology',
-    icon: '💓',
+    icon: 'heart',
     nameAr: 'عيادة القلب والأوعية الدموية',
     nameEn: 'Cardiology',
     essentialQuestionsToAskAr: [
@@ -71,7 +73,7 @@ export const SPECIALTY_PREP_TEMPLATES: Record<MedicalSpecialtyClinic, DoctorPrep
 
   orthopedics: {
     id: 'orthopedics',
-    icon: '🦴',
+    icon: 'bone',
     nameAr: 'عيادة العظام والعمود الفقري والمفاصل',
     nameEn: 'Orthopedics & Spine',
     essentialQuestionsToAskAr: [
@@ -89,7 +91,7 @@ export const SPECIALTY_PREP_TEMPLATES: Record<MedicalSpecialtyClinic, DoctorPrep
 
   gastroenterology: {
     id: 'gastroenterology',
-    icon: '🦠',
+    icon: 'bacteria',
     nameAr: 'عيادة الجهاز الهضمي والكبد والمناظير',
     nameEn: 'Gastroenterology & Hepatology',
     essentialQuestionsToAskAr: [
@@ -107,7 +109,7 @@ export const SPECIALTY_PREP_TEMPLATES: Record<MedicalSpecialtyClinic, DoctorPrep
 
   urology_nephrology: {
     id: 'urology_nephrology',
-    icon: '🧪',
+    icon: 'flaskConical',
     nameAr: 'عيادة الكلى والمسالك البولية والحصوات',
     nameEn: 'Urology & Nephrology',
     essentialQuestionsToAskAr: [
@@ -125,7 +127,7 @@ export const SPECIALTY_PREP_TEMPLATES: Record<MedicalSpecialtyClinic, DoctorPrep
 
   neurology: {
     id: 'neurology',
-    icon: '🧠',
+    icon: 'brain',
     nameAr: 'عيادة المخ والأعصاب والصداع والصرع',
     nameEn: 'Neurology & Headache',
     essentialQuestionsToAskAr: [
@@ -143,7 +145,7 @@ export const SPECIALTY_PREP_TEMPLATES: Record<MedicalSpecialtyClinic, DoctorPrep
 
   obstetrics_gynecology: {
     id: 'obstetrics_gynecology',
-    icon: '🌸',
+    icon: 'heartPulse',
     nameAr: 'عيادة النساء والتوليد وتأخر الحمل',
     nameEn: 'Obstetrics & Gynecology',
     essentialQuestionsToAskAr: [
@@ -161,7 +163,7 @@ export const SPECIALTY_PREP_TEMPLATES: Record<MedicalSpecialtyClinic, DoctorPrep
 
   ent: {
     id: 'ent',
-    icon: '👂',
+    icon: 'ear',
     nameAr: 'عيادة الأنف والأذن والحنجرة والاتزان',
     nameEn: 'ENT & Vertigo',
     essentialQuestionsToAskAr: [
@@ -178,7 +180,7 @@ export const SPECIALTY_PREP_TEMPLATES: Record<MedicalSpecialtyClinic, DoctorPrep
 
   ophthalmology: {
     id: 'ophthalmology',
-    icon: '👁',
+    icon: 'eye',
     nameAr: 'عيادة العيون والرمد والقرنية',
     nameEn: 'Ophthalmology',
     essentialQuestionsToAskAr: [
@@ -195,7 +197,7 @@ export const SPECIALTY_PREP_TEMPLATES: Record<MedicalSpecialtyClinic, DoctorPrep
 
   pediatrics: {
     id: 'pediatrics',
-    icon: '👶',
+    icon: 'baby',
     nameAr: 'عيادة طب الأطفال وحديثي الولادة',
     nameEn: 'Pediatrics & Newborns',
     essentialQuestionsToAskAr: [
@@ -359,7 +361,7 @@ export default function DoctorVisitPrep() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
-                <span style={{ fontSize: '1.4rem'}}>{item.icon}</span>
+                <span style={{ fontSize: '1.4rem'}}><Icon name={glyphName(item.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                 <span style={{ fontWeight: 900, fontSize: '0.88rem'}}>{item.nameAr}</span>
               </div>
             </button>
@@ -428,7 +430,7 @@ export default function DoctorVisitPrep() {
           <div>
             <div style={{ fontSize: '0.78rem', color: '#0f766e', fontWeight: 800 }}>منصة دوايا الرقمية • بطاقة تحضير كشف العيادة</div>
             <h2 style={{ margin: '2px 0 0', color: '#0D1F38', fontSize: '1.35rem', fontWeight: 900 }}>
-              {template.icon} تقرير مُحضّر زيارة: {template.nameAr}
+              <Icon name={glyphName(template.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> تقرير مُحضّر زيارة: {template.nameAr}
             </h2>
           </div>
           <div className="no-print"style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>

@@ -97,7 +97,7 @@ export const TARGETS: InteractingItem[] = [
     keywordsEn: ['iron', 'zinc', 'ferrotron', 'feroglobin', 'zinctron', 'ferrous'],
     name: { ar: 'مكملات الحديد والزنك وعلاج فقر الدم', en: 'Iron & Zinc Supplements'},
     category: 'supplement',
-    icon: '💊',
+    icon: 'pill',
   },
   {
     id: 'calcium_antacids',
@@ -106,7 +106,7 @@ export const TARGETS: InteractingItem[] = [
     keywordsEn: ['antacid', 'antacids', 'maalox', 'gaviscon', 'calcium', 'magnesium', 'aluminum', 'osteocare', 'calcitron', 'omeprazole'],
     name: { ar: 'مكملات الكالسيوم ومضادات الحموضة (الألومنيوم/المغنيسيوم)', en: 'Calcium Supplements & Aluminum/Magnesium Antacids'},
     category: 'supplement',
-    icon: '🧪',
+    icon: 'flaskConical',
   },
   {
     id: 'probiotics',
@@ -115,7 +115,7 @@ export const TARGETS: InteractingItem[] = [
     keywordsEn: ['probiotic', 'probiotics', 'lacteol', 'linex', 'yogurt', 'lactobacillus'],
     name: { ar: 'مكملات البروبيوتيك والزبادي (البكتيريا النافعة)', en: 'Probiotics & Yogurt (Beneficial Flora)'},
     category: 'supplement',
-    icon: '🥣',
+    icon: 'pill',
   },
 
   // Drugs
@@ -126,7 +126,7 @@ export const TARGETS: InteractingItem[] = [
     keywordsEn: ['contraceptive', 'contraceptives', 'birth control', 'yasmin', 'gynera', 'microgynon', 'oral contraceptive'],
     name: { ar: 'حبوب منع الحمل الهرمونية', en: 'Oral Contraceptive Pills'},
     category: 'drug',
-    icon: '🌸',
+    icon: 'heartPulse',
   },
   {
     id: 'warfarin',
@@ -135,7 +135,7 @@ export const TARGETS: InteractingItem[] = [
     keywordsEn: ['warfarin', 'marevan', 'coumadin', 'blood thinner', 'anticoagulant'],
     name: { ar: 'أدوية السيولة ومميعات الدم (الوارفارين/ماريفان)', en: 'Blood Thinners (Warfarin / Marevan)'},
     category: 'drug',
-    icon: '🩸',
+    icon: 'activity',
   },
   {
     id: 'nsaids',
@@ -144,7 +144,7 @@ export const TARGETS: InteractingItem[] = [
     keywordsEn: ['nsaid', 'nsaids', 'ibuprofen', 'brufen', 'cataflam', 'voltaren', 'diclofenac', 'ketofan', 'ketoprofen', 'naproxen'],
     name: { ar: 'المسكنات ومضادات الالتهاب (بروفين، كتافلام، فولتارين)', en: 'NSAIDs (Ibuprofen, Diclofenac, Ketoprofen)'},
     category: 'drug',
-    icon: '⚡',
+    icon: 'activity',
   },
   {
     id: 'statins',
@@ -153,7 +153,7 @@ export const TARGETS: InteractingItem[] = [
     keywordsEn: ['statin', 'statins', 'simvastatin', 'atorvastatin', 'ator', 'lipitor', 'zocor', 'rosuvastatin', 'crestor'],
     name: { ar: 'أدوية الكوليسترول والدهون (سيمفاستاتين، أتورفاستاتين)', en: 'Statins (Simvastatin, Atorvastatin)'},
     category: 'drug',
-    icon: '🫀',
+    icon: 'heart',
   },
   {
     id: 'allopurinol',
@@ -171,7 +171,7 @@ export const TARGETS: InteractingItem[] = [
     keywordsEn: ['paracetamol', 'acetaminophen', 'panadol', 'cetal', 'abimol', 'adol', 'tylenol'],
     name: { ar: 'باراسيتامول (خافض حرارة ومسكن آمن)', en: 'Paracetamol / Acetaminophen'},
     category: 'drug',
-    icon: '🌡',
+    icon: 'thermometer',
   },
 ];
 

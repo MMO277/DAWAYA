@@ -133,7 +133,7 @@ export default function SteroidTaperingCalendar() {
  modalTitle="الجرعة الابتدائية الحالية (مجم/يوم)"
               options={[60, 40, 30, 20, 15, 10].map((d) => ({
                 value: String(d),
-                icon: '💊',
+                icon: 'pill',
                 label: `${d} مجم يومياً`,
                 description: `بدء جدول السحب التدريجي من جرعة ${d} مجم`,
               }))}

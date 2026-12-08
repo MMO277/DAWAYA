@@ -257,7 +257,7 @@ export const RECONSTITUTION_STEPS: ReconstitutionStep[] = [
       ar: 'خطأ شائع: عدم رج الشراب المعلق قبل السحب بالسيرنجة يجعل الجرعة الأولى خفيفة والأخيرة مركزة جداً.',
       en: 'Common Error: Failing to shake suspensions leads to uneven concentration.',
     },
-    icon: '🌪',
+    icon: 'activity',
   },
   {
     stepNumber: 2,
@@ -270,7 +270,7 @@ export const RECONSTITUTION_STEPS: ReconstitutionStep[] = [
       ar: 'تحذير تمريضي: الماء الساخن يفسد المادة الفعالة للدواء تماماً!',
       en: 'Critical Alert: Hot water chemically degrades active medication molecules!',
     },
-    icon: '💧',
+    icon: 'activity',
   },
   {
     stepNumber: 3,
@@ -283,7 +283,7 @@ export const RECONSTITUTION_STEPS: ReconstitutionStep[] = [
       ar: 'ممنوع استخدام ملاعق الطعام أو الشاي المنزلية لأن حجمها يختلف من 2 مل إلى 7 مل وقد يسبب جرعة زائدة.',
       en: 'Never use household teaspoons as their volume varies widely and causes dosing errors.',
     },
-    icon: '📏',
+    icon: 'fileText',
   },
   {
     stepNumber: 4,

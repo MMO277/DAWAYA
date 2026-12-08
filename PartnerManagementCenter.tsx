@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { dawayaConfirm } from './DawayaDialogHost';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { useEffect, useMemo, useState } from 'react';
@@ -480,7 +482,7 @@ export default function PartnerManagementCenter({
             labelEn: 'Active Partners',
             val: kpis.active,
             color: '#16a34a',
-            icon: '✅',
+            icon: 'circleCheck',
           },
           {
             labelAr: 'غير النشطين',
@@ -501,14 +503,14 @@ export default function PartnerManagementCenter({
             labelEn: 'Verified Partners',
             val: kpis.verified,
             color: '#0d9488',
-            icon: '🛡',
+            icon: 'shieldCheck',
           },
           {
             labelAr: 'موقوفون مؤقتاً',
             labelEn: 'Suspended Partners',
             val: kpis.suspended,
             color: '#dc2626',
-            icon: '🚫',
+            icon: 'ban',
           },
           {
             labelAr: 'تكامل / روابط طلب نشطة',
@@ -535,7 +537,7 @@ export default function PartnerManagementCenter({
             }}
           >
             <div style={{ fontSize: '1.45rem', fontWeight: 800, color: item.color }}>
-              {item.icon} {item.val}
+              <Icon name={glyphName(item.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {item.val}
             </div>
             <div className="small muted"style={{ marginTop: '2px', fontWeight: 600 }}>
               {isAr ? item.labelAr : item.labelEn}
@@ -683,7 +685,7 @@ export default function PartnerManagementCenter({
                   <option value="all">{isAr ? 'كل الفئات': 'All Categories'}</option>
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
-                      {c.icon} {isAr ? c.nameAr : c.nameEn}
+                      <Icon name={glyphName(c.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? c.nameAr : c.nameEn}
                     </option>
                   ))}
                 </SmartNativeSelect>

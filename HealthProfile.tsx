@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { dawayaConfirm, dawayaAlert } from './DawayaDialogHost';
 import SmartDoseTimeCalibrator from "./SmartDoseTimeCalibrator";
 import { getSmartClinicalRegimenForMedicine } from "./dawayaDrugDatabaseService";
@@ -993,7 +995,7 @@ export default function HealthProfile() {
                               gap: '6px',
                             }}
                           >
-                            <span>{item.icon}</span>
+                            <span><Icon name={glyphName(item.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                             <span>{item.labelAr}</span>
  {isChecked && <span>✓</span>}
                           </button>
@@ -1578,7 +1580,7 @@ export default function HealthProfile() {
                             boxShadow: active ? '0 0 10px rgba(239, 68, 68, 0.35)': 'none',
                           }}
                         >
-                          <span style={{ fontSize: '1rem'}}>{s.icon}</span>
+                          <span style={{ fontSize: '1rem'}}><Icon name={glyphName(s.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                           <div>
                             <b style={{ fontSize: '0.8rem', display: 'block', color: active ? '#fca5a5': '#f8fafc'}}>{s.labelAr}</b>
                             <span style={{ fontSize: '0.68rem', color: '#94a3b8'}}>{s.descAr}</span>

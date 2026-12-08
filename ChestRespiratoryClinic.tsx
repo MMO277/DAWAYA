@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import SmartMedDoseReminderBadge from './SmartMedDoseReminderBadge';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -78,7 +80,7 @@ export default function ChestRespiratoryClinic() {
                 cursor: 'pointer',
               }}
             >
-              <div style={{ fontSize: '1.4rem', marginBottom: '4px'}}>{t.icon}</div>
+              <div style={{ fontSize: '1.4rem', marginBottom: '4px'}}><Icon name={glyphName(t.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></div>
               <div style={{ fontWeight: 900, fontSize: '0.92rem'}}>{t.titleAr}</div>
               <div style={{ fontSize: '0.75rem', opacity: sel ? 0.9 : 0.65 }}>{t.subAr}</div>
             </button>

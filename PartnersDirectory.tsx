@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { useEffect, useMemo, useState } from 'react';
 import { useSyncedHealthProfile } from './allergyData';
@@ -366,7 +368,7 @@ export default function PartnersDirectoryPage() {
                 <option value="all">{isAr ? 'جميع الفئات الصحية': 'All Healthcare Categories'}</option>
                 {activeCategories.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.icon} {isAr ? c.nameAr : c.nameEn}
+                    <Icon name={glyphName(c.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? c.nameAr : c.nameEn}
                   </option>
                 ))}
               </SmartNativeSelect>

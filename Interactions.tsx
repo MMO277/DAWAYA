@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { SafeInjectionSyringeGuardCard } from './egyptianClinicalInnovations';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { useMemo, useState } from 'react';
@@ -295,21 +297,21 @@ export default function Interactions() {
               <optgroup label={isAr ? 'الأطعمة والمشروبات': 'Foods & Beverages'}>
                 {TARGETS.filter((t) => t.category === 'food').map((t) => (
                   <option key={t.id} value={t.id}>
-                    {t.icon} {pick(t.name, lang)}
+                    <Icon name={glyphName(t.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(t.name, lang)}
                   </option>
                 ))}
               </optgroup>
               <optgroup label={isAr ? 'المعادن والمكملات': 'Minerals & Supplements'}>
                 {TARGETS.filter((t) => t.category === 'supplement').map((t) => (
                   <option key={t.id} value={t.id}>
-                    {t.icon} {pick(t.name, lang)}
+                    <Icon name={glyphName(t.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(t.name, lang)}
                   </option>
                 ))}
               </optgroup>
               <optgroup label={isAr ? 'الأدوية الشائعة': 'Common Medications'}>
                 {TARGETS.filter((t) => t.category === 'drug').map((t) => (
                   <option key={t.id} value={t.id}>
-                    {t.icon} {pick(t.name, lang)}
+                    <Icon name={glyphName(t.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(t.name, lang)}
                   </option>
                 ))}
               </optgroup>

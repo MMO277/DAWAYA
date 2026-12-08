@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import SmartChoiceSelect from './SmartChoiceSelect';
 import { Link } from 'react-router-dom';
@@ -1227,7 +1229,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
                 cursor: 'pointer',
               }}
             >
-              <UnslopIcon name={t.icon} size={14} />
+              <Icon name={glyphName(t.icon)} size={14} />
               <span>{t.label}</span>
             </button>
           ))}

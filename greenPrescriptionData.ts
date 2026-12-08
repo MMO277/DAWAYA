@@ -266,7 +266,7 @@ export const GREEN_CARE_PLANS: Record<SymptomPathwayId, GreenCarePlan> = {
 
   cough: {
     id: 'cough',
-    icon: '🫁',
+    icon: 'lungs',
     title: {
       ar: 'كحة (سعال) حادة بسيطة',
       en: 'Mild Acute Cough',
@@ -342,7 +342,7 @@ export const GREEN_CARE_PLANS: Record<SymptomPathwayId, GreenCarePlan> = {
 
   diarrhea: {
     id: 'diarrhea',
-    icon: '💧',
+    icon: 'activity',
     title: {
       ar: 'إسهال حاد بسيط (بدون جفاف أو دم)',
       en: 'Mild Acute Diarrhea (Without Dehydration or Blood)',

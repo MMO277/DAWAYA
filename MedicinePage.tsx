@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { Realistic3DMedicineThumb } from './DawayaVectorIcons';
 import SmartDoseTimeCalibrator from './SmartDoseTimeCalibrator';
 import { scheduleMultipleNativeDoseAlarms } from './nativeAlarmService';
@@ -1620,7 +1622,7 @@ export default function MedicinePage() {
                     gap: '6px',
                   }}
                 >
-                  <span style={{ fontSize: '1.15rem'}}>{w.icon}</span>
+                  <span style={{ fontSize: '1.15rem'}}><Icon name={glyphName(w.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                   <div>
                     <div style={{ fontWeight: 800, fontSize: '0.78rem'}}>{isAr ? w.ar : w.en}</div>
                     <div style={{ fontSize: '0.7rem', fontWeight: 800, color: w.flag ? '#b91c1c': '#047857'}}>

@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { pick, tr } from './types';
 import { useEmergencyLocation, formatEmergencyText, pickCountryName } from './emergencyLocation';
@@ -228,7 +230,7 @@ export default function SideEffectsGuide() {
               className={`chip ${selectedSymptomId === sym.id ? 'on': ''}`}
               onClick={() => setSelectedSymptomId(sym.id)}
             >
-              {sym.icon} {pick(sym.name, lang)}
+              <Icon name={glyphName(sym.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(sym.name, lang)}
             </button>
           ))}
         </div>
@@ -236,7 +238,7 @@ export default function SideEffectsGuide() {
         {selectedSymptom && (
           <div className="subcard stack"style={{ marginTop: '10px'}}>
             <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
-              <h3 style={{ margin: 0 }}>{selectedSymptom.icon} {pick(selectedSymptom.name, lang)}</h3>
+              <h3 style={{ margin: 0 }}><Icon name={glyphName(selectedSymptom.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(selectedSymptom.name, lang)}</h3>
               {renderBadge(selectedSymptom.severity)}
             </div>
             <p>{pick(selectedSymptom.description, lang)}</p>

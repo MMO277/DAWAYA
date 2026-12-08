@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -48,7 +50,7 @@ export default function OphthalmologyClinic() {
       {/* 6 Navigation Tabs */}
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px', marginBottom: '22px'}}>
         {[
- { id: 'steroid_drops', icon: '⚠', titleAr: '١. فخ قطرات الكورتيزون', subAr: 'توبرادكس وقطرات التبييض'},
+ { id: 'steroid_drops', icon: 'triangleAlert', titleAr: '١. فخ قطرات الكورتيزون', subAr: 'توبرادكس وقطرات التبييض'},
  { id: 'chemical_burn', icon: '', titleAr: '٢. طوارئ كلور أو رايش بالعين', subAr: 'الغسيل الفوري ومنع الدعك'},
  { id: 'contact_lenses', icon: '', titleAr: '٣. دستور العدسات اللاصقة', subAr: 'منع قرحة الأكانثاميبا'},
  { id: 'dry_eye_20', icon: '', titleAr: '٤. جفاف العين والشاشات', subAr: 'قاعدة 20-20-20 والدموع'},
@@ -71,7 +73,7 @@ export default function OphthalmologyClinic() {
                 cursor: 'pointer',
               }}
             >
-              <div style={{ fontSize: '1.4rem', marginBottom: '4px'}}>{t.icon}</div>
+              <div style={{ fontSize: '1.4rem', marginBottom: '4px'}}><Icon name={glyphName(t.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></div>
               <div style={{ fontWeight: 900, fontSize: '0.92rem'}}>{t.titleAr}</div>
               <div style={{ fontSize: '0.75rem', opacity: sel ? 0.9 : 0.65 }}>{t.subAr}</div>
             </button>

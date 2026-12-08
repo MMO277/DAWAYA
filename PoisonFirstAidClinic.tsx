@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -63,7 +65,7 @@ export default function PoisonFirstAidClinic() {
  { id: 'dog_bite_rabies', icon: '', titleAr: '٣. عضة الكلب أو خربشة القطة', subAr: 'جدول الـ 5 حقن لمصل السعار'},
  { id: 'scorpion_jellyfish', icon: '', titleAr: '٤. لسعة قنديل البحر والعقرب', subAr: 'الخل للبحر وربط العضو للعقرب'},
  { id: 'co_gas_heater', icon: '', titleAr: '٥. غاز السخان وتسمم الكلور', subAr: 'أول أكسيد الكربون وخلط الفلاش'},
- { id: 'heatstroke_electric', icon: '⚡', titleAr: '٦. ضربة الشمس والصعق الكهربائي', subAr: 'الإسعاف الفوري في الثواني الأولى'},
+ { id: 'heatstroke_electric', icon: 'activity', titleAr: '٦. ضربة الشمس والصعق الكهربائي', subAr: 'الإسعاف الفوري في الثواني الأولى'},
         ].map((t) => {
           const sel = activeTab === t.id;
           return (
@@ -81,7 +83,7 @@ export default function PoisonFirstAidClinic() {
                 cursor: 'pointer',
               }}
             >
-              <div style={{ fontSize: '1.4rem', marginBottom: '4px'}}>{t.icon}</div>
+              <div style={{ fontSize: '1.4rem', marginBottom: '4px'}}><Icon name={glyphName(t.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></div>
               <div style={{ fontWeight: 900, fontSize: '0.92rem'}}>{t.titleAr}</div>
               <div style={{ fontSize: '0.75rem', opacity: sel ? 0.9 : 0.65 }}>{t.subAr}</div>
             </button>

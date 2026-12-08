@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
 import { tr } from './types';
@@ -141,7 +143,7 @@ export function PublicPartnerCard({
                   fontSize: '0.75rem',
                 }}
               >
-                {category.icon} {isAr ? category.nameAr : category.nameEn}
+                <Icon name={glyphName(category.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? category.nameAr : category.nameEn}
               </span>
             )}
             {showVerifiedBadge && (

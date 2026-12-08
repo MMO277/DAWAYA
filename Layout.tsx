@@ -1,3 +1,4 @@
+import { glyphName } from './medicalGlyph';
 import { useWhoCampaignAndVisibility } from './whoHealthCampaigns';
 import { DawayaIconMark } from './DawayaLogo';
 import {
@@ -2020,7 +2021,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                               `drawer-item drawer-sub-item ${isActive || isRouteMatchingItem(item.to, pathname) ? 'active': ''}`
                             }
                           >
-                            <span className="item-icon sub-icon"aria-hidden="true">{item.icon}</span>
+                            <span className="item-icon sub-icon"aria-hidden="true"><Icon name={glyphName(item.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                             <span className="item-title">{item.key ? t(item.key) : item.shortLabel}</span>
                             <span className="item-arrow"aria-hidden="true">{pageDir === 'rtl'? '←': '→'}</span>
                           </NavLink>

@@ -1,3 +1,4 @@
+import { glyphName } from './medicalGlyph';
 import Icon from './Icon';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -1232,7 +1233,7 @@ export default function OpenWorldGame() {
               <div className="ow-progress">
                 <div className="ow-progress-top">
                   <b>
-                    {activeMission.icon} {pick(activeMission.title, lang)}
+                    <Icon name={glyphName(activeMission.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(activeMission.title, lang)}
                   </b>
                   <span className="ow-mission-step-pill">
                     {isAr
@@ -1289,7 +1290,7 @@ export default function OpenWorldGame() {
               {carriedEquipmentDef ? (
                 <>
                   <b>
-                    {carriedEquipmentDef.icon} {pick(carriedEquipmentDef.shortLabel, lang)}
+                    <Icon name={glyphName(carriedEquipmentDef.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(carriedEquipmentDef.shortLabel, lang)}
                   </b>
                   <button
                     type="button"
@@ -1318,7 +1319,7 @@ export default function OpenWorldGame() {
                       onClick={() => handlePickUpEquipment(eqId)}
                       title={pick(def.name, lang)}
                     >
-                      <span>{def.icon}</span>
+                      <span><Icon name={glyphName(def.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                       <span>{pick(def.shortLabel, lang)}</span>
                     </button>
                   );
@@ -1353,7 +1354,7 @@ export default function OpenWorldGame() {
                   {nearby.kind === 'workstation'&& (
                     <>
                       <b>
-                        {nearby.item.icon} {pick(nearby.item.name, lang)}
+                        <Icon name={glyphName(nearby.item.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(nearby.item.name, lang)}
                       </b>
                       <small>{pick(nearby.item.promptLabel, lang)}</small>
                     </>
@@ -1361,7 +1362,7 @@ export default function OpenWorldGame() {
                   {nearby.kind === 'equipment'&& (
                     <>
                       <b>
-                        {nearby.item.icon} {pick(nearby.item.name, lang)}
+                        <Icon name={glyphName(nearby.item.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(nearby.item.name, lang)}
                       </b>
                       <small>{isAr ? 'معدة طبية قابلة للالتقاط والحمل': 'Pickable medical equipment'}</small>
                     </>
@@ -1369,7 +1370,7 @@ export default function OpenWorldGame() {
                   {nearby.kind === 'staff'&& (
                     <>
                       <b>
-                        {nearby.item.icon} {pick(nearby.item.name, lang)}
+                        <Icon name={glyphName(nearby.item.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(nearby.item.name, lang)}
                       </b>
                       <small>{pick(nearby.item.roleTitle, lang)}</small>
                     </>
@@ -1377,7 +1378,7 @@ export default function OpenWorldGame() {
                   {nearby.kind === 'department'&& (
                     <>
                       <b>
-                        {nearby.item.icon} {isAr ? nearby.item.ar : nearby.item.en}
+                        <Icon name={glyphName(nearby.item.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? nearby.item.ar : nearby.item.en}
                       </b>
                       <small>{isAr ? nearby.item.subtitleAr : nearby.item.subtitleEn}</small>
                     </>
@@ -1417,7 +1418,7 @@ export default function OpenWorldGame() {
                 ×
               </button>
               <b>
-                {activeDeptDialog.icon} {isAr ? activeDeptDialog.ar : activeDeptDialog.en}
+                <Icon name={glyphName(activeDeptDialog.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? activeDeptDialog.ar : activeDeptDialog.en}
               </b>
               <p>{isAr ? activeDeptDialog.fact : activeDeptDialog.factEn}</p>
               <button className="ow-primary"onClick={() => setActiveDeptDialog(null)}>
@@ -1637,7 +1638,7 @@ export default function OpenWorldGame() {
           <div className="ow-place-list">
             {HOSPITAL_DEPARTMENTS.filter((d) => d.isBuildingShell).map((p) => (
               <button key={p.id} type="button"onClick={() => handleDiscoverDepartment(p)}>
-                <span className="ow-place-icon">{p.icon}</span>
+                <span className="ow-place-icon"><Icon name={glyphName(p.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                 <span>
                   <b>{isAr ? p.ar : p.en}</b>
                   <small>{isAr ? p.subtitleAr : p.subtitleEn}</small>

@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { TeaCoffeeTimingMatrixCard } from './egyptianClinicalInnovations';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { useEffect, useMemo, useState } from 'react';
@@ -881,7 +883,7 @@ export default function DailyScheduleGenerator() {
                     const badge = getTimeOfDayBadge(h, isAr);
                     return (
                       <div key={hIdx} className="schedule-clock-pill">
-                        <span className="clock-period-icon"aria-hidden="true">{badge.icon}</span>
+                        <span className="clock-period-icon"aria-hidden="true"><Icon name={glyphName(badge.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                         <div>
                           <span className="clock-period-lbl">{badge.label}</span>
                           <strong className="clock-time-val">{formatHour12(h, isAr)}</strong>
@@ -948,7 +950,7 @@ export default function DailyScheduleGenerator() {
                 >
                   <div>
                     <b style={{ color: '#0D1F38', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
-                      {period.icon} {isAr ? period.labelAr : period.labelEn}
+                      <Icon name={glyphName(period.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? period.labelAr : period.labelEn}
                     </b>
                     <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '6px'}}>
                       {periodMeds.length > 0 ? (

@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { EgyptGovernorateRamadanCountdown } from './ramadanPrayerTimes';
 import { Link } from 'react-router-dom';
 import type { CampaignVisualKind, WhoHealthCampaign } from './whoHealthCampaigns';
@@ -637,8 +639,8 @@ export function SeasonalAwarenessBasketCard({
         <a
           href={`https://wa.me/?text=${encodeURIComponent(
             isAr
-              ? `${campaign.icon} *${campaign.titleAr}*\n\n *${campaign.basketTitleAr}:*\n${campaign.tipsAr.map((t) => `• ${t}`).join('\n')}\n\n فحص الأدوية والبدائل الأرخص وتوقيت الصيام على منصة دوايا:\nhttps://dawaya.pages.dev`
-              : `${campaign.icon} *${campaign.titleEn}*\n\n *${campaign.basketTitleEn}:*\n${campaign.tipsEn.map((t) => `• ${t}`).join('\n')}\n\n DAWAYA Platform:\nhttps://dawaya.pages.dev`
+              ? `$<Icon name={glyphName(campaign.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> *${campaign.titleAr}*\n\n *${campaign.basketTitleAr}:*\n${campaign.tipsAr.map((t) => `• ${t}`).join('\n')}\n\n فحص الأدوية والبدائل الأرخص وتوقيت الصيام على منصة دوايا:\nhttps://dawaya.pages.dev`
+              : `$<Icon name={glyphName(campaign.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> *${campaign.titleEn}*\n\n *${campaign.basketTitleEn}:*\n${campaign.tipsEn.map((t) => `• ${t}`).join('\n')}\n\n DAWAYA Platform:\nhttps://dawaya.pages.dev`
           )}`}
           target="_blank"
           rel="noopener noreferrer"

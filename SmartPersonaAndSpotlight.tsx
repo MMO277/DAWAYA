@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -113,7 +115,7 @@ export function SmartPersonaSwitcher({
                 transition: 'all 0.2s ease',
               }}
             >
-              <span>{tab.icon}</span>
+              <span><Icon name={glyphName(tab.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
               <span>{isAr ? tab.ar : tab.en}</span>
             </button>
           );
@@ -339,7 +341,7 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
                   }}
                 >
                   <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.92rem'}}>
-                    {tool.icon} {isAr ? tool.titleAr : tool.titleEn}
+                    <Icon name={glyphName(tool.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? tool.titleAr : tool.titleEn}
                   </span>
                   <span style={{ color: '#0d9488', fontWeight: 800 }}>{isAr ? 'فتح ←': 'Open →'}</span>
                 </button>

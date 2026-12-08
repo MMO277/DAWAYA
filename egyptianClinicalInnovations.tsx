@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -1043,7 +1045,7 @@ export function TeaCoffeeTimingMatrixCard({ isAr }: { isAr: boolean }) {
           >
             <div>
               <strong>
-                {slot.icon} {isAr ? slot.titleAr : slot.titleEn}
+                <Icon name={glyphName(slot.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? slot.titleAr : slot.titleEn}
               </strong>
               <div className="small muted">{isAr ? slot.noteAr : slot.noteEn}</div>
             </div>

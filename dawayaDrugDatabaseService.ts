@@ -52,32 +52,32 @@ export const DAWAYA_CATEGORY_LABELS: Record<
   antibiotics: {
     ar: 'المضادات الحيوية ومضادات البكتيريا',
     en: 'Antibiotics & Antibacterials',
-    icon: '🦠',
+    icon: 'bacteria',
   },
   anti_infectives: {
     ar: 'مضادات الفيروسات والفطريات والطفيليات',
     en: 'Antivirals, Antifungals & Antiparasitics',
-    icon: '🛡',
+    icon: 'shieldCheck',
   },
   analgesics_antipyretics: {
     ar: 'المسكنات ومضادات الالتهاب وخافضات الحرارة',
     en: 'Analgesics, NSAIDs & Antipyretics',
-    icon: '🌡',
+    icon: 'thermometer',
   },
   respiratory_cold_allergy: {
     ar: 'أدوية البرد والكحة والجهاز التنفسي والحساسية',
     en: 'Cold, Cough, Respiratory & Allergy',
-    icon: '🫁',
+    icon: 'lungs',
   },
   cardiovascular: {
     ar: 'أدوية القلب والضغط والكوليسترول والسيولة',
     en: 'Cardiovascular, Blood Pressure & Statins',
-    icon: '❤',
+    icon: 'heart',
   },
   endocrine_diabetes: {
     ar: 'أدوية السكري والغدد الصماء',
     en: 'Diabetes & Endocrine Medications',
-    icon: '🩸',
+    icon: 'activity',
   },
   gastrointestinal: {
     ar: 'أدوية الجهاز الهضمي والمعدة والقولون',
@@ -87,7 +87,7 @@ export const DAWAYA_CATEGORY_LABELS: Record<
   neurology_psychiatry: {
     ar: 'أدوية الأعصاب والطب النفسي والمخ',
     en: 'Neurology & Psychiatry',
-    icon: '🧠',
+    icon: 'brain',
   },
   vitamins_supplements: {
     ar: 'الفيتامينات والمكملات الغذائية والمعادن',
@@ -102,17 +102,17 @@ export const DAWAYA_CATEGORY_LABELS: Record<
   oncology_immunology: {
     ar: 'أدوية الأورام والمناعة',
     en: 'Oncology & Immunology',
-    icon: '🔬',
+    icon: 'flaskConical',
   },
   ophthalmology_ent: {
     ar: 'أدوية العيون والأنف والأذن',
     en: 'Ophthalmology & ENT',
-    icon: '👁',
+    icon: 'eye',
   },
   general_medicine: {
     ar: 'تخصصات دوائية وطبية أخرى',
     en: 'Other Pharmaceutical Categories',
-    icon: '💊',
+    icon: 'pill',
   },
 };
 
@@ -3037,7 +3037,7 @@ export const DAWAYA_PHARMACY_DEPARTMENTS: DawayaDepartmentMeta[] = [
     id: 'medicines',
     ar: 'الأدوية العلاجية والروشتات',
     en: 'Therapeutic Medicines & Rx',
-    icon: '💊',
+    icon: 'pill',
     descAr: 'الأدوية المسجلة والخاضعة للتسعيرة الجبرية لهيئة الدواء المصرية مقسمة بالتخصص.',
     descEn: 'Registered prescription & OTC medicines grouped by specialty.',
     subs: [
@@ -3094,7 +3094,7 @@ export const DAWAYA_PHARMACY_DEPARTMENTS: DawayaDepartmentMeta[] = [
     id: 'baby_oral',
     ar: 'الأم والطفل والفم والأسنان',
     en: 'Baby Care & Oral Health',
-    icon: '👶',
+    icon: 'baby',
     descAr: 'ألبان الأطفال، كريمات الحفاضات والعناية بالبيبي، وغسولات ومعاجين الفم والأسنان.',
     descEn: 'Infant formulas, baby care, mouthwashes & medical toothpastes.',
     subs: [
@@ -3108,7 +3108,7 @@ export const DAWAYA_PHARMACY_DEPARTMENTS: DawayaDepartmentMeta[] = [
     id: 'devices',
     ar: 'الأجهزة والمستلزمات والإسعافات',
     en: 'Devices & First Aid Supplies',
-    icon: '🩺',
+    icon: 'stethoscope',
     descAr: 'أجهزة قياس الضغط والسكر والشرائط، أجهزة البخار (نيبولايزر)، الترمومترات، والإسعافات الأولية.',
     descEn: 'BP monitors, glucometers, strips, nebulizers & first aid kits.',
     subs: [{ id: 'all', ar: 'كل الأجهزة والمستلزمات', en: 'All Devices & Supplies'}],

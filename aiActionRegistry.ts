@@ -53,7 +53,7 @@ export const AI_ACTION_REGISTRY: Record<AiActionType, AiActionDefinition> = {
     descriptionAr: 'بيسجل الحالة الصحية في ملفك الشخصي بعد ما تأكد عليها.',
     descriptionEn: 'Records a patient-reported medical condition in the Health Profile after confirmation.',
     riskLevel: 'confirmation_required',
-    icon: '🏥',
+    icon: 'hospital',
   },
   remove_chronic_condition: {
     type: 'remove_chronic_condition',
@@ -98,7 +98,7 @@ export const AI_ACTION_REGISTRY: Record<AiActionType, AiActionDefinition> = {
     descriptionAr: 'بيضيف الدوا لأدويتك اللي ماشي عليها دلوقتي مع فحص الحساسية والتداخلات.',
     descriptionEn: 'Adds a medication to the active medication list with allergy and interaction checks.',
     riskLevel: 'confirmation_required',
-    icon: '💊',
+    icon: 'pill',
   },
   remove_medication: {
     type: 'remove_medication',
@@ -116,7 +116,7 @@ export const AI_ACTION_REGISTRY: Record<AiActionType, AiActionDefinition> = {
     descriptionAr: 'بيحفظ الروشتة وأدويتها في رادار الروشتة مع فحص الأمان الدوائي.',
     descriptionEn: 'Saves a prescription and its medications into Prescription Radar with safety verification.',
     riskLevel: 'confirmation_required',
-    icon: '📋',
+    icon: 'clipboardList',
   },
   update_prescription_status: {
     type: 'update_prescription_status',
@@ -125,7 +125,7 @@ export const AI_ACTION_REGISTRY: Record<AiActionType, AiActionDefinition> = {
     descriptionAr: 'بيحدث حالة توثيق الروشتة في حسابك.',
     descriptionEn: 'Updates the verification status of a saved prescription.',
     riskLevel: 'confirmation_required',
-    icon: '✅',
+    icon: 'circleCheck',
   },
   create_reminder: {
     type: 'create_reminder',
@@ -170,7 +170,7 @@ export const AI_ACTION_REGISTRY: Record<AiActionType, AiActionDefinition> = {
     descriptionAr: 'بيعرض كل الحساسيات المتسجلة في ملفك.',
     descriptionEn: 'Displays the patient’s documented drug allergies.',
     riskLevel: 'read_only',
-    icon: '🛡',
+    icon: 'shieldCheck',
   },
   show_medications: {
     type: 'show_medications',
@@ -179,7 +179,7 @@ export const AI_ACTION_REGISTRY: Record<AiActionType, AiActionDefinition> = {
     descriptionAr: 'بيعرض الأدوية اللي بتاخدها ومتسجلة في ملفك الصحي.',
     descriptionEn: 'Displays active and past medications in the patient’s Health Profile.',
     riskLevel: 'read_only',
-    icon: '💊',
+    icon: 'pill',
   },
   show_reminders: {
     type: 'show_reminders',
@@ -197,7 +197,7 @@ export const AI_ACTION_REGISTRY: Record<AiActionType, AiActionDefinition> = {
     descriptionAr: 'بيعرض الروشتات المتسجلة وحالتها في رادار الروشتة.',
     descriptionEn: 'Displays saved prescriptions and their verification status.',
     riskLevel: 'read_only',
-    icon: '📋',
+    icon: 'clipboardList',
   },
   show_medical_documents: {
     type: 'show_medical_documents',

@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -48,7 +50,7 @@ export default function NeurologyClinic() {
       {/* 6 Navigation Tabs */}
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px', marginBottom: '22px'}}>
         {[
- { id: 'headache_diff', icon: '⚡', titleAr: '١. مفرّق أنواع الصداع', subAr: 'النصفي، التوتري، والجيوب'},
+ { id: 'headache_diff', icon: 'activity', titleAr: '١. مفرّق أنواع الصداع', subAr: 'النصفي، التوتري، والجيوب'},
  { id: 'stroke_fast', icon: '', titleAr: '٢. رادار جلطة المخ (FAST)', subAr: 'الساعة الذهبية لحقنة الإذابة'},
  { id: 'seizure_aid', icon: '', titleAr: '٣. إسعاف نوبة التشنج والصرع', subAr: 'كارثة الملعقة ووضع الإفاقة'},
  { id: 'bell_palsy', icon: '', titleAr: '٤. التهاب العصب السابع', subAr: 'حماية العين وأول 72 ساعة'},
@@ -71,7 +73,7 @@ export default function NeurologyClinic() {
                 cursor: 'pointer',
               }}
             >
-              <div style={{ fontSize: '1.4rem', marginBottom: '4px'}}>{t.icon}</div>
+              <div style={{ fontSize: '1.4rem', marginBottom: '4px'}}><Icon name={glyphName(t.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></div>
               <div style={{ fontWeight: 900, fontSize: '0.92rem'}}>{t.titleAr}</div>
               <div style={{ fontSize: '0.75rem', opacity: sel ? 0.9 : 0.65 }}>{t.subAr}</div>
             </button>

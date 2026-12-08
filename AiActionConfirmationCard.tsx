@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import SmartDoseTimeCalibrator from './SmartDoseTimeCalibrator';
 import { calculateAutoDoseTimes, formatTime12Hour } from './trackerData';
@@ -157,7 +159,7 @@ export default function AiActionConfirmationCard({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
-          <span style={{ fontSize: '1.25rem'}}>{proposal.icon}</span>
+          <span style={{ fontSize: '1.25rem'}}><Icon name={glyphName(proposal.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
           <div>
             <strong style={{ color: '#0D1F38', fontSize: '0.93rem', display: 'block'}}>
               {isAr ? proposal.titleAr : proposal.titleEn}

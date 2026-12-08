@@ -48,7 +48,7 @@ export const LISTEN_TOPICS: ListenTopic[] = [
       en: 'What Are Antibiotics & How Do They Work?',
       de: 'Was sind Antibiotika und wie wirken sie?',
     },
-    icon: '💊',
+    icon: 'pill',
     durationEst: { ar: 'دقيقتان', en: '2 mins', de: '2 Min.'},
     summary: {
       ar: 'المضادات الحيوية أدوية قوية تقتل البكتيريا الضارة أو توقف تكاثرها، ولا تؤثر إطلاقاً على الفيروسات.',
@@ -90,7 +90,7 @@ export const LISTEN_TOPICS: ListenTopic[] = [
       en: 'When Antibiotics Work & When They Do Not (Bacteria vs Viruses)',
       de: 'Wann Antibiotika helfen und wann nicht (Bakterien vs. Viren)',
     },
-    icon: '🦠',
+    icon: 'bacteria',
     durationEst: { ar: 'دقيقتان ونصف', en: '2.5 mins', de: '2,5 Min.'},
     summary: {
       ar: 'الفرق الحاسم بين العدوى البكتيرية والفيروسية ولماذا لا يعالج المضاد نزلات البرد والسعال.',
@@ -132,7 +132,7 @@ export const LISTEN_TOPICS: ListenTopic[] = [
       en: 'What Is Antibiotic Resistance & Why Does It Matter?',
       de: 'Was ist Antibiotikaresistenz und warum ist sie gefährlich?',
     },
-    icon: '🛡',
+    icon: 'shieldCheck',
     durationEst: { ar: 'دقيقتان', en: '2 mins', de: '2 Min.'},
     summary: {
       ar: 'المقاومة تعني أن البكتيريا تكتسب القدرة على هزيمة الدواء، مما يجعل الأمراض البسيطة مستعصية على العلاج.',
@@ -174,7 +174,7 @@ export const LISTEN_TOPICS: ListenTopic[] = [
       en: 'Safe Antibiotic Use & Finishing Your Course',
       de: 'Sichere Anwendung & vollständiger Abschluss der Therapie',
     },
-    icon: '✅',
+    icon: 'circleCheck',
     durationEst: { ar: 'دقيقتان ونصف', en: '2.5 mins', de: '2,5 Min.'},
     summary: {
       ar: 'لماذا يجب ألا تتوقف عن تناول الدواء عند الشعور بالتحسن، وكيف تلتزم بمواعيد الجرعات بدقة.',
@@ -216,7 +216,7 @@ export const LISTEN_TOPICS: ListenTopic[] = [
       en: 'Dangers of the "Cold Shot"Mixture',
       de: 'Gefahren der sogenannten „3-in-1-Erkältungsspritze“',
     },
-    icon: '⚠',
+    icon: 'triangleAlert',
     durationEst: { ar: 'دقيقتان', en: '2 mins', de: '2 Min.'},
     summary: {
       ar: 'تحذير طبي عاجل من خلطة البرد الشعبية وأضرارها البالغة على الكلى والمناعة.',
@@ -258,7 +258,7 @@ export const LISTEN_TOPICS: ListenTopic[] = [
       en: 'Common Side Effects & What To Do',
       de: 'Häufige Nebenwirkungen & richtiges Verhalten',
     },
-    icon: '🥣',
+    icon: 'pill',
     durationEst: { ar: 'دقيقتان ونصف', en: '2.5 mins', de: '2,5 Min.'},
     summary: {
       ar: 'كيف تتعامل مع اضطراب المعدة والإسهال الخفيف ودور الزبادي والبروبيوتيك.',

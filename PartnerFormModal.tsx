@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { ChangeEvent, FormEvent, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -230,7 +232,7 @@ export function PartnerFormModal({
  { id: 'visibility', icon: '', ar: '4. التحكم في الظهور والمواضع', en: '4. Visibility & Placement'},
  { id: 'display', icon: '', ar: '5. تخصيص العرض للجمهور', en: '5. Public Card Display'},
  { id: 'integration', icon: '', ar: '6. الربط البرمجي والطلب', en: '6. Integration & Ordering'},
- { id: 'preview', icon: '🔍', ar: '7. معاينة حية قبل النشر', en: '7. Live Public Preview'},
+ { id: 'preview', icon: 'search', ar: '7. معاينة حية قبل النشر', en: '7. Live Public Preview'},
   ];
 
   return createPortal(
@@ -318,7 +320,7 @@ export function PartnerFormModal({
                 cursor: 'pointer',
               }}
             >
-              {tb.icon} {isAr ? tb.ar : tb.en}
+              <Icon name={glyphName(tb.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? tb.ar : tb.en}
             </button>
           ))}
         </div>
@@ -378,7 +380,7 @@ export function PartnerFormModal({
                 >
                   {categories.map((cat) => (
                     <option key={cat.id} value={cat.id}>
-                      {cat.icon} {isAr ? cat.nameAr : cat.nameEn} {!cat.active ? '(غير نشط)': ''}
+                      <Icon name={glyphName(cat.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? cat.nameAr : cat.nameEn} {!cat.active ? '(غير نشط)': ''}
                     </option>
                   ))}
                 </SmartNativeSelect>

@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { pick } from './types';
 import { useMemo, useState } from 'react';
@@ -417,7 +419,7 @@ export default function PediatricHelper() {
           {RECONSTITUTION_STEPS.map((st) => (
             <div key={st.stepNumber} className="subcard stack">
               <div style={{ fontWeight: 800, fontSize: '1.02rem'}}>
-                {st.icon} {st.stepNumber}. {pick(st.title, lang)}
+                <Icon name={glyphName(st.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {st.stepNumber}. {pick(st.title, lang)}
               </div>
               <p className="small"style={{ margin: 0 }}>{pick(st.instruction, lang)}</p>
               <div className="small"style={{ color: '#b45309', fontWeight: 700 }}>

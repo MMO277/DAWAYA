@@ -1,3 +1,4 @@
+import { glyphName } from './medicalGlyph';
 import Icon from './Icon';
 import { dawayaConfirm } from './DawayaDialogHost';
 import { SmartNativeSelect } from './SmartChoiceSelect';
@@ -636,7 +637,7 @@ export function PartnerCategoryManagerModal({
     nameEn: '',
     descriptionAr: '',
     descriptionEn: '',
-    icon: '🏥',
+    icon: 'hospital',
     color: '#0d9488',
     displayOrder: categories.length + 1,
     active: true,
@@ -796,7 +797,7 @@ export function PartnerCategoryManagerModal({
                 <input
                   type="text"
                   className="input"
-                  value={editingCat.icon}
+                  value=<Icon name={glyphName(editingCat.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} />
                   onChange={(e) => setEditingCat({ ...editingCat, icon: e.target.value })}
                 />
               </div>
@@ -865,7 +866,7 @@ export function PartnerCategoryManagerModal({
               style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}
             >
               <div className="row"style={{ gap: '10px', alignItems: 'center'}}>
-                <span style={{ fontSize: '1.4rem'}}>{cat.icon}</span>
+                <span style={{ fontSize: '1.4rem'}}><Icon name={glyphName(cat.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                 <div>
                   <b>
                     {cat.displayOrder}. {isAr ? cat.nameAr : cat.nameEn}

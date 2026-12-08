@@ -191,7 +191,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
           shape: 'microscope_station',
           rewardItem: {
             id: 'clue-m1-slide',
-            icon: '🔬',
+            icon: 'flaskConical',
             label: {
               ar: 'نتيجة المجهر: لا توجد بكتيريا ممرضة',
               en: 'Microscope Clue: No Pathogenic Bacteria',
@@ -272,7 +272,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
           shape: 'agar_incubator',
           rewardItem: {
             id: 'clue-m1-radt',
-            icon: '🧫',
+            icon: 'bacteria',
             label: {
               ar: 'نتيجة المزرعة: سلبية للمكورات العقدية (Strep A Negative)',
               en: 'Culture Clue: Group A Strep Negative',
@@ -499,7 +499,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
           shape: 'microscope_station',
           rewardItem: {
             id: 'clue-m2-gram',
-            icon: '🔬',
+            icon: 'flaskConical',
             label: {
               ar: 'صبغة جرام: عصيات سالبة الجرام (Gram-Negative Rods)',
               en: 'Gram Stain: Gram-Negative Rods',
@@ -864,7 +864,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
           shape: 'biosafety_hood',
           rewardItem: {
             id: 'clue-m3-log',
-            icon: '📋',
+            icon: 'clipboardList',
             label: {
               ar: 'دليل السحب: زجاجة واحدة فقط (1/2) دون تعقيم كافٍ للجلد',
               en: 'Collection Clue: Single bottle (1/2) with skin prep lapse',
@@ -927,7 +927,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
           shape: 'microscope_station',
           rewardItem: {
             id: 'clue-m3-skin',
-            icon: '🔬',
+            icon: 'flaskConical',
             label: {
               ar: 'فحص الشريحة: مكورات جلدية متعايشة (CoNS)',
               en: 'Slide Clue: Commensal Skin Flora (CoNS)',
@@ -1151,7 +1151,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
           shape: 'ast_analyzer',
           rewardItem: {
             id: 'clue-m4-esbl',
-            icon: '🛡',
+            icon: 'shieldCheck',
             label: {
               ar: 'تقرير #BL-104: نمط إنزيم ESBL يتطلب إشراف استشاري',
               en: 'Report #BL-104: ESBL Pattern Requiring Specialist Consult',

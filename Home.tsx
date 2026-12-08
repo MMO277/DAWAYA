@@ -1,3 +1,4 @@
+import { glyphName } from './medicalGlyph';
 import Icon from './Icon';
 import { useSyncedHealthProfile } from './allergyData';
 import { EGYPTIAN_GOVERNORATES } from './partnerTypes';
@@ -1691,7 +1692,7 @@ export default function Home() {
                         style={{ borderInlineStart: `4px solid ${sm.color}`}}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-                          <span style={{ fontSize: '1.25rem', flexShrink: 0 }}>{sm.icon}</span>
+                          <span style={{ fontSize: '1.25rem', flexShrink: 0 }}><Icon name={glyphName(sm.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                           <div style={{ minWidth: 0 }}>
                             <div style={{ fontWeight: 900, fontSize: '0.9rem', color: '#101E36'}}>
                               {isAr ? sm.titleAr : sm.titleEn}

@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -493,7 +495,7 @@ export default function Methodology() {
                   cursor: 'pointer',
                 }}
               >
-                {cat.icon} {isAr ? cat.ar : cat.en}
+                <Icon name={glyphName(cat.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? cat.ar : cat.en}
               </button>
             );
           })}

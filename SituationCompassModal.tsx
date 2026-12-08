@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { tr } from './types';
@@ -374,7 +376,7 @@ export default function SituationCompassModal({
                   boxShadow: active ? '0 0 18px rgba(36, 200, 184, 0.4)': 'none',
                 }}
               >
-                <span>{s.icon}</span>
+                <span><Icon name={glyphName(s.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                 <span>{isAr ? s.labelAr : s.labelEn}</span>
               </button>
             );
@@ -416,7 +418,7 @@ export default function SituationCompassModal({
                     flexShrink: 0,
                   }}
                 >
-                  {item.icon}
+                  <Icon name={glyphName(item.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} />
                 </span>
                 <div>
                   <div style={{ fontWeight: 800, fontSize: '0.94rem', color: '#ffffff'}}>

@@ -1,3 +1,4 @@
+import { glyphName } from './medicalGlyph';
 import Icon from './Icon';
 import React, { useState } from 'react';
 import { Lang, pick } from './types';
@@ -589,7 +590,7 @@ export function OpenWorldWorkstationModal({
  : '⚠ SIMULATED CLINICAL WORKSTATION — EDUCATIONAL USE ONLY'}
             </span>
             <h2>
-              {workstation.icon} {pick(workstation.name, lang)}
+              <Icon name={glyphName(workstation.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(workstation.name, lang)}
             </h2>
             <p className="ow-room-sub">{pick(workstation.promptLabel, lang)}</p>
           </div>
@@ -608,7 +609,7 @@ export function OpenWorldWorkstationModal({
                 <div key={eq.id} className="ow-eq-row">
                   <div>
                     <b>
-                      {eq.icon} {pick(eq.name, lang)}
+                      <Icon name={glyphName(eq.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(eq.name, lang)}
                     </b>
                     <small>{pick(eq.description, lang)}</small>
                   </div>
@@ -642,7 +643,7 @@ export function OpenWorldWorkstationModal({
               <span>
                 {isAr ? 'المعدة المحمولة حالياً:': 'Currently carrying:'}{' '}
                 <b>
-                  {carriedDef.icon} {pick(carriedDef.shortLabel, lang)}
+                  <Icon name={glyphName(carriedDef.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(carriedDef.shortLabel, lang)}
                 </b>
               </span>
               <button
@@ -668,7 +669,7 @@ export function OpenWorldWorkstationModal({
               {placedHere.map((eq) =>
                 eq ? (
                   <span key={eq.id} className="ow-tag-pill">
-                    {eq.icon} {pick(eq.shortLabel, lang)}
+                    <Icon name={glyphName(eq.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(eq.shortLabel, lang)}
                   </span>
                 ) : null,
               )}
@@ -1068,7 +1069,7 @@ export function OpenWorldStaffModal({
           <div>
             <span className="ow-sim-badge">{pick(staff.roleTitle, lang)}</span>
             <h2>
-              {staff.icon} {pick(staff.name, lang)}
+              <Icon name={glyphName(staff.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(staff.name, lang)}
             </h2>
           </div>
           <button type="button"className="ow-close"onClick={onClose} aria-label="Close">

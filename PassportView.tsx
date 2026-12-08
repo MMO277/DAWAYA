@@ -1,3 +1,4 @@
+import { glyphName } from './medicalGlyph';
 import Icon from './Icon';
 import { EGYPTIAN_GOVERNORATES } from './partnerTypes';
 /**
@@ -54,7 +55,7 @@ function SeverityBadge({ s, isAr }: { s: string; isAr: boolean }) {
     severe: {
       bg: '#ffedd5',
       color: '#9a3412',
-      icon: '⚠',
+      icon: 'triangleAlert',
       ar: 'شديدة (تورم / ضيق تنفس)',
       en: 'Severe Reaction',
     },
@@ -88,7 +89,7 @@ function SeverityBadge({ s, isAr }: { s: string; isAr: boolean }) {
         gap: 4,
       }}
     >
-      {c.icon} {isAr ? c.ar : c.en}
+      <Icon name={glyphName(c.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? c.ar : c.en}
     </span>
   );
 }

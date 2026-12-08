@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -108,7 +110,7 @@ export default function G6pdFavismClinic() {
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px', marginBottom: '22px'}}>
         {[
  { id: 'meds_scanner', icon: '', titleAr: '١. كاشف الأدوية', subAr: 'الممنوع والآمن في الصيدلية'},
- { id: 'safe_alternatives', icon: '✅', titleAr: '٢. روشتة البدائل الآمنة', subAr: 'خافض الحرارة والمضاد الآمن'},
+ { id: 'safe_alternatives', icon: 'circleCheck', titleAr: '٢. روشتة البدائل الآمنة', subAr: 'خافض الحرارة والمضاد الآمن'},
  { id: 'foods_legumes', icon: '', titleAr: '٣. الأكلات والبقوليات', subAr: 'الفول، الصويا والمصادر الخفية'},
  { id: 'chemicals_henna', icon: '', titleAr: '٤. الحنة والنفتالين', subAr: 'مؤكسدات غير غذائية قاتلة'},
  { id: 'hemolysis_crisis', icon: '', titleAr: '٥. رادار نوبة تكسير الدم', subAr: 'لون البول والشحوب والطوارئ'},
@@ -130,7 +132,7 @@ export default function G6pdFavismClinic() {
                 cursor: 'pointer',
               }}
             >
-              <div style={{ fontSize: '1.4rem', marginBottom: '4px'}}>{t.icon}</div>
+              <div style={{ fontSize: '1.4rem', marginBottom: '4px'}}><Icon name={glyphName(t.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></div>
               <div style={{ fontWeight: 900, fontSize: '0.92rem'}}>{t.titleAr}</div>
               <div style={{ fontSize: '0.75rem', opacity: sel ? 0.9 : 0.65 }}>{t.subAr}</div>
             </button>

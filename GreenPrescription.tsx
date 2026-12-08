@@ -1,3 +1,4 @@
+import { glyphName } from './medicalGlyph';
 import SymptomNursingCareSystem from './SymptomNursingCareSystem';
 import { pick, tr } from './types';
 import { useEmergencyLocation } from './emergencyLocation';
@@ -284,7 +285,7 @@ export default function GreenPrescription() {
                         gap: '8px',
                       }}
                     >
-                      <div style={{ fontSize: '2rem'}}>{p.icon}</div>
+                      <div style={{ fontSize: '2rem'}}><Icon name={glyphName(p.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></div>
                       <h3 style={{ margin: 0, color: '#14532d', fontSize: '1.1rem'}}>
                         {pick(p.title, lang)}
                       </h3>
@@ -307,7 +308,7 @@ export default function GreenPrescription() {
               <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
                 <div>
                   <span className="badge approved"style={{ marginBottom: '4px'}}>
-                    {currentPlan.icon} {pick(currentPlan.title, lang)}
+                    <Icon name={glyphName(currentPlan.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(currentPlan.title, lang)}
                   </span>
                   <h2 id="step2-heading"style={{ margin: 0, color: '#166534'}}>
                     2{isAr ? 'أسئلة فرز السلامة وعلامات الخطر (إلزامية قبل عرض الخطة)': 'Step 2: Mandatory Safety & Red-Flag Screening'}

@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -90,9 +92,9 @@ export default function DermatologyClinic() {
       {/* 6 Navigation Tabs */}
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px', marginBottom: '22px'}}>
         {[
- { id: 'steroid_trap', icon: '⚠', titleAr: '١. فخ مراهم الكورتيزون', subAr: 'الخلطات الشعبية ودرجات القوة'},
+ { id: 'steroid_trap', icon: 'triangleAlert', titleAr: '١. فخ مراهم الكورتيزون', subAr: 'الخلطات الشعبية ودرجات القوة'},
  { id: 'burns_scald', icon: '', titleAr: '٢. طوارئ الحروق والسمط', subAr: 'أول 10 دقائق وكارثة المعجون'},
- { id: 'rash_diff', icon: '🔍', titleAr: '٣. التينيا مقابل الإكزيما', subAr: 'التفرقة بين الفطريات والحساسية'},
+ { id: 'rash_diff', icon: 'search', titleAr: '٣. التينيا مقابل الإكزيما', subAr: 'التفرقة بين الفطريات والحساسية'},
  { id: 'diaper_rash', icon: '', titleAr: '٤. تسلخات الحفاضة العنيدة', subAr: 'التسلخ العادي مقابل الفطري'},
  { id: 'wound_dressing', icon: '', titleAr: '٥. الغيار على الجروح', subAr: 'محلول الملح، البيتادين والكحول'},
  { id: 'acne_roaccutane', icon: '', titleAr: '٦. حب الشباب والنت لوك', subAr: 'روشتة آمنة وشروط الإيزوتريتينوين'},
@@ -113,7 +115,7 @@ export default function DermatologyClinic() {
                 cursor: 'pointer',
               }}
             >
-              <div style={{ fontSize: '1.4rem', marginBottom: '4px'}}>{t.icon}</div>
+              <div style={{ fontSize: '1.4rem', marginBottom: '4px'}}><Icon name={glyphName(t.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></div>
               <div style={{ fontWeight: 900, fontSize: '0.92rem'}}>{t.titleAr}</div>
               <div style={{ fontSize: '0.75rem', opacity: sel ? 0.9 : 0.65 }}>{t.subAr}</div>
             </button>

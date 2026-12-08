@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -44,7 +46,7 @@ export interface DrugFamilyData {
 export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
   birth_control: {
     id: 'birth_control',
-    icon: '🌸',
+    icon: 'heartPulse',
     nameAr: 'حبوب منع الحمل (المركبة وأحادية الرضاعة)',
     nameEn: 'Birth Control Pills',
     badgeAr: 'حساسة جداً للموعد لمنع حدوث حمل غير مخطط له',
@@ -76,7 +78,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
 
   antibiotic: {
     id: 'antibiotic',
-    icon: '💊',
+    icon: 'pill',
     nameAr: 'المضادات الحيوية والمطهرات المعوية (أقراص وشراب وكبسول)',
     nameEn: 'Antibiotics & Antimicrobials',
     badgeAr: 'الحفاظ على تركيز الدواء في الدم لقتل البكتيريا ومنع المناعة',
@@ -108,7 +110,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
 
   blood_pressure: {
     id: 'blood_pressure',
-    icon: '🫀',
+    icon: 'heart',
     nameAr: 'أدوية ضغط الدم والقلب والكوليسترول والمعدة',
     nameEn: 'Blood Pressure, Heart & Daily Chronic Medications',
     badgeAr: 'منع الارتداد المفاجئ لضغط الدم أو ضربات القلب',
@@ -130,7 +132,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
 
   thyroid_eltroxin: {
     id: 'thyroid_eltroxin',
-    icon: '🦋',
+    icon: 'cell',
     nameAr: 'هرمون الغدة الدرقية (ليفوثيروكسين / إلتروكسين)',
     nameEn: 'Levothyroxine (Eltroxin)',
     badgeAr: 'يُؤخذ على معدة فارغة تماماً بالماء فقط',
@@ -152,7 +154,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
 
   insulin_diabetes: {
     id: 'insulin_diabetes',
-    icon: '🩸',
+    icon: 'activity',
     nameAr: 'الأنسولين وأدوية السكري (أقراص وحقن)',
     nameEn: 'Insulin & Diabetes Medications',
     badgeAr: 'خطر هبوط السكر الحاد — الحذر التام مع مواعيد الوجبات',
@@ -184,7 +186,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
 
   anticoagulant_blood_thinner: {
     id: 'anticoagulant_blood_thinner',
-    icon: '🩸',
+    icon: 'activity',
     nameAr: 'أدوية السيولة ومميعات الدم (NOACs وماريفان)',
     nameEn: 'Blood Thinners & Anticoagulants',
     badgeAr: 'التوازن الدقيق بين منع الجلطات وتجنب النزيف',
@@ -206,7 +208,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
 
   steroid_cortisone: {
     id: 'steroid_cortisone',
-    icon: '🛡',
+    icon: 'shieldCheck',
     nameAr: 'أقراص الكورتيزون (بريدسولون / ديكساميثازون)',
     nameEn: 'Oral Corticosteroids',
     badgeAr: 'ممنوع إيقافه فجأة لتجنب كسل الغدة الكظرية',
@@ -544,7 +546,7 @@ export default function MissedDoseRescueSolver() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px'}}>
-                <span style={{ fontSize: '1.6rem'}}>{item.icon}</span>
+                <span style={{ fontSize: '1.6rem'}}><Icon name={glyphName(item.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                 <span style={{ fontWeight: 900, fontSize: '0.94rem'}}>{item.nameAr}</span>
               </div>
               <div style={{ fontSize: '0.74rem', opacity: isSel ? 0.92 : 0.7, color: isSel ? '#fca5a5': '#64748b', fontWeight: 700 }}>
@@ -572,7 +574,7 @@ export default function MissedDoseRescueSolver() {
  {family.badgeAr}
             </span>
             <h2 style={{ margin: '4px 0 6px', color: '#0D1F38', fontSize: '1.45rem', fontWeight: 900 }}>
-              {family.icon} بروتوكول إنقاذ جرعة: {family.nameAr}
+              <Icon name={glyphName(family.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> بروتوكول إنقاذ جرعة: {family.nameAr}
             </h2>
             <div style={{ fontSize: '0.88rem', color: '#475569', fontWeight: 700 }}>
  أشهر الأدوية والأسماء التجارية في مصر: <span style={{ color: '#0f766e'}}>{family.commonBrandsAr}</span>

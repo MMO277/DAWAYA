@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLang } from './i18n';
@@ -151,7 +153,7 @@ export default function ListenLearn() {
                 style={{ padding: '8px 14px', fontSize: '0.92rem'}}
                 onClick={() => setSelectedTopicId(topic.id)}
               >
-                {topic.icon} {pick(topic.title, lang)}
+                <Icon name={glyphName(topic.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(topic.title, lang)}
               </button>
             );
           })}
@@ -162,7 +164,7 @@ export default function ListenLearn() {
       <section className="card stack highlight-card"style={{ padding: '20px'}}>
         <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
           <div>
-            <span className="badge"style={{ marginBottom: '6px'}}>{selectedTopic.icon} {pick(selectedTopic.title, lang)}</span>
+            <span className="badge"style={{ marginBottom: '6px'}}><Icon name={glyphName(selectedTopic.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(selectedTopic.title, lang)}</span>
             <h2 style={{ margin: 0 }}>{pick(selectedTopic.title, lang)}</h2>
             <p className="small muted"style={{ margin: '4px 0 0'}}>{pick(selectedTopic.summary, lang)}</p>
           </div>

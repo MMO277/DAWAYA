@@ -1,0 +1,29 @@
+// Maps a decorative medical glyph to a name in the app icon set.
+// Data files may still carry an emoji in an `icon` field; render sites pass it through here.
+const MAP: Record<string, string> = {
+  '🫀': 'heart', '❤': 'heart', '❤️': 'heart', '💓': 'heart', '💗': 'heart', '🩷': 'heart',
+  '🫁': 'lungs', '🌬': 'lungs', '💨': 'lungs',
+  '🦴': 'bone', '🫘': 'kidney', '🩺': 'stethoscope', '🧠': 'brain', '🦷': 'tooth',
+  '👁': 'eye', '👀': 'eye', '👂': 'ear', '👃': 'ear', '🦠': 'bacteria', '🧫': 'bacteria',
+  '🦋': 'cell', '🧬': 'cell', '⚗': 'flaskConical', '🧪': 'flaskConical', '🔬': 'flaskConical',
+  '💊': 'pill', '💉': 'syringe', '🩸': 'activity', '🌡': 'thermometer', '🥣': 'pill',
+  '🌸': 'heartPulse', '🌱': 'heartPulse', '💧': 'activity', '🔥': 'activity', '🌪': 'activity',
+  '⚡': 'activity', '🚫': 'ban', '🛡': 'shieldCheck', '🔍': 'search', '📏': 'fileText',
+  '🗣': 'messageCircle', '🦺': 'shieldCheck', '⚕': 'stethoscope', '🏥': 'hospital',
+  '💬': 'messageCircle', '📋': 'clipboardList', '⚠': 'triangleAlert', '✅': 'circleCheck',
+  '✓': 'check', '🍼': 'baby', '👶': 'baby', '✈': 'activity', '🧳': 'package',
+};
+const VALID = new Set(['heart','lungs','bone','kidney','stomach','brain','liver','intestine','tooth','ear',
+'skin','bacteria','virus','cell','eye','pill','syringe','stethoscope','thermometer','activity','baby',
+'hospital','shieldCheck','flaskConical','ban','search','fileText','messageCircle','clipboardList',
+'triangleAlert','circleCheck','check','package','clock','calendar','users','star','sparkles']);
+
+export function glyphName(value?: string | null): string {
+  if (!value) return 'sparkles';
+  const v = value.trim();
+  if (VALID.has(v)) return v;
+  const first = Array.from(v)[0] || '';
+  if (MAP[first]) return MAP[first];
+  const hit = Object.keys(MAP).find((k) => v.startsWith(k));
+  return hit ? MAP[hit] : 'sparkles';
+}

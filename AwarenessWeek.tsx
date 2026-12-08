@@ -1,3 +1,4 @@
+import { glyphName } from './medicalGlyph';
 import Icon from './Icon';
 import { pick } from './types';
 import { useEffect, useMemo, useState } from 'react';
@@ -278,7 +279,7 @@ export default function AwarenessWeek() {
                 >
                   <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
                     <div className="row"style={{ gap: '10px'}}>
-                      <span style={{ fontSize: '2rem'}}>{reel.icon}</span>
+                      <span style={{ fontSize: '2rem'}}><Icon name={glyphName(reel.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                       <div>
                         <h3 style={{ margin: 0, fontSize: '1.15rem'}}>{pick(reel.title, lang)}</h3>
                         <small className="muted">{pick(reel.summary, lang)}</small>
@@ -382,7 +383,7 @@ export default function AwarenessWeek() {
                             transition: 'transform 0.4s ease',
                           }}
                         >
-                          {activeScene.icon}
+                          <Icon name={glyphName(activeScene.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} />
                         </div>
                         <p
                           style={{
@@ -552,7 +553,7 @@ export default function AwarenessWeek() {
                       >
                         {pick(poster.badge, lang)}
                       </span>
-                      <span style={{ fontSize: '2.2rem'}}>{poster.icon}</span>
+                      <span style={{ fontSize: '2.2rem'}}><Icon name={glyphName(poster.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                     </div>
                     <h3 style={{ color: '#fff', margin: 0, fontSize: '1.15rem', lineHeight: 1.45 }}>
                       {pick(poster.title, lang)}
@@ -654,7 +655,7 @@ export default function AwarenessWeek() {
                 <div key={post.id} className="card stack"style={{ justifyContent: 'space-between'}}>
                   <div>
                     <div className="row"style={{ justifyContent: 'space-between', marginBottom: '8px'}}>
-                      <span className="badge approved">{post.icon} {pick(post.platform, lang)}</span>
+                      <span className="badge approved"><Icon name={glyphName(post.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(post.platform, lang)}</span>
                     </div>
                     <h3 style={{ margin: '0 0 8px'}}>{pick(post.title, lang)}</h3>
                     <pre

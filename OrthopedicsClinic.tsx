@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import SmartMedDoseReminderBadge from './SmartMedDoseReminderBadge';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -131,7 +133,7 @@ export default function OrthopedicsClinic() {
       {/* 6 Navigation Tabs */}
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px', marginBottom: '22px'}}>
         {[
- { id: 'spine_sciatica', icon: '⚡', titleAr: '١. الظهر وعرق النسا', subAr: 'الشد العضلي مقابل الغضروف'},
+ { id: 'spine_sciatica', icon: 'activity', titleAr: '١. الظهر وعرق النسا', subAr: 'الشد العضلي مقابل الغضروف'},
  { id: 'gout_crystals', icon: '', titleAr: '٢. النقرس والأملاح', subAr: 'اليورات، الأوكسالات والفوارات'},
  { id: 'knee_oa', icon: '', titleAr: '٣. خشونة الركبة', subAr: 'تمارين التقوية وحماية المفصل'},
  { id: 'nsaids_safety', icon: '', titleAr: '٤. أمان مسكنات العظام', subAr: 'حماية الكلى والمعدة والضغط'},
@@ -154,7 +156,7 @@ export default function OrthopedicsClinic() {
                 cursor: 'pointer',
               }}
             >
-              <div style={{ fontSize: '1.4rem', marginBottom: '4px'}}>{t.icon}</div>
+              <div style={{ fontSize: '1.4rem', marginBottom: '4px'}}><Icon name={glyphName(t.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></div>
               <div style={{ fontWeight: 900, fontSize: '0.92rem'}}>{t.titleAr}</div>
               <div style={{ fontSize: '0.75rem', opacity: sel ? 0.9 : 0.65 }}>{t.subAr}</div>
             </button>

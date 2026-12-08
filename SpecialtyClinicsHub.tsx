@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -1017,7 +1019,7 @@ export default function SpecialtyClinicsHub() {
  border: '1px solid #cbd5e1',
                           }}
                         >
- {st.icon} {isAr ? st.labelAr : st.labelEn}
+ <Icon name={glyphName(st.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? st.labelAr : st.labelEn}
                         </Link>
                       ))}
                     </div>

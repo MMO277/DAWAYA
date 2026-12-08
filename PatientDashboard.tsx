@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { DriverDrugTestShieldCard } from './egyptianClinicalInnovations';
 import { ChangeEvent, FormEvent, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -760,7 +762,7 @@ export default function PatientDashboard() {
                   transition: 'all 0.15s ease',
                 }}
               >
-                <span>{tab.icon}</span>
+                <span><Icon name={glyphName(tab.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                 <span>{isAr ? tab.labelAr : tab.labelEn}</span>
               </button>
             );

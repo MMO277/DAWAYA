@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from './authContext';
@@ -642,7 +644,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                   cursor: 'pointer',
                 }}
               >
-                <UnslopIcon name={tab.icon} size={14} />
+                <Icon name={glyphName(tab.icon)} size={14} />
                 <span>{tab.label}</span>
               </button>
             ))}

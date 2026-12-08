@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -722,7 +724,7 @@ export default function CompareDrugs() {
                 {CLINICAL_ROWS.map((row) => (
                   <tr key={row.field}>
                     <td style={{ verticalAlign: 'top', fontWeight: 700, background: 'var(--bg-subtle, #f8fafc)'}}>
-                      {row.icon} {isAr ? row.labelAr : row.labelEn}
+                      <Icon name={glyphName(row.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? row.labelAr : row.labelEn}
                     </td>
                     <td style={{ verticalAlign: 'top', whiteSpace: 'pre-wrap', lineHeight: 1.65 }}>
                       {pick(medA[row.field], lang) || '—'}

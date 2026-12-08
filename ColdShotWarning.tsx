@@ -1,3 +1,4 @@
+import { glyphName } from './medicalGlyph';
 import Icon from './Icon';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -20,7 +21,7 @@ interface ComponentBreakdown {
 const COLD_SHOT_COMPONENTS: ComponentBreakdown[] = [
   {
     id: 'antibiotic',
-    icon: '💉',
+    icon: 'syringe',
     badgeColor: '#991b1b',
     badgeBg: '#fee2e2',
     title: {
@@ -41,7 +42,7 @@ const COLD_SHOT_COMPONENTS: ComponentBreakdown[] = [
     },
     organRisks: [
       {
-        icon: '🫀',
+        icon: 'heart',
         organ: { ar: 'القلب والجهاز التنفسي (صدمة تحسسية قاتلة)', en: 'Heart & Airway (Fatal Anaphylaxis)'},
         impact: {
           ar: 'انخفاض حاد ومفاجئ في ضغط الدم، اختناق وتورم الحنجرة، وقد يؤدي للوفاة الفورية حتى لو سبق للمريض أخذ الحقنة من قبل!',
@@ -49,7 +50,7 @@ const COLD_SHOT_COMPONENTS: ComponentBreakdown[] = [
         },
       },
       {
-        icon: '🦠',
+        icon: 'bacteria',
         organ: { ar: 'مناعة الجسم والبكتيريا المقاومة', en: 'Microbiome & Superbug Resistance'},
         impact: {
           ar: 'يقتل البكتيريا النافعة في الأمعاء ويخلق سلالات بكتيرية شرسة لا يستجيب لها المضاد الحيوي عندما يحتاجه المريض فعلاً في عدوى حقيقية.',
@@ -60,7 +61,7 @@ const COLD_SHOT_COMPONENTS: ComponentBreakdown[] = [
   },
   {
     id: 'cortisone',
-    icon: '⚠',
+    icon: 'triangleAlert',
     badgeColor: '#92400e',
     badgeBg: '#fef3c7',
     title: {
@@ -81,7 +82,7 @@ const COLD_SHOT_COMPONENTS: ComponentBreakdown[] = [
     },
     organRisks: [
       {
-        icon: '🩸',
+        icon: 'activity',
         organ: { ar: 'ارتفاع خطير في سكر الدم وضغط الدم', en: 'Severe Blood Sugar & Blood Pressure Spike'},
         impact: {
           ar: 'يرفع مستوى السكر في الدم بشكل حاد (قد يدخل مريض السكري في غيبوبة كيتونية) ويحبس الصوديوم والسوائل فيرفع ضغط الدم.',
@@ -89,7 +90,7 @@ const COLD_SHOT_COMPONENTS: ComponentBreakdown[] = [
         },
       },
       {
-        icon: '🛡',
+        icon: 'shieldCheck',
         organ: { ar: 'إضعاف خط الدفاع المناعي', en: 'Immune System Suppression'},
         impact: {
           ar: 'يخفي أعراض الالتهاب مؤقتاً بينما ينتشر الفيروس أو الميكروب دون مقاومة طبيعية من الجسم.',
@@ -100,7 +101,7 @@ const COLD_SHOT_COMPONENTS: ComponentBreakdown[] = [
   },
   {
     id: 'nsaid',
-    icon: '🔥',
+    icon: 'activity',
     badgeColor: '#7c2d12',
     badgeBg: '#ffedd5',
     title: {
@@ -121,7 +122,7 @@ const COLD_SHOT_COMPONENTS: ComponentBreakdown[] = [
     },
     organRisks: [
       {
-        icon: '🫘',
+        icon: 'kidney',
         organ: { ar: 'الكلى (قصور وفشل كلوي حاد)', en: 'Kidneys (Acute Kidney Injury - AKI)'},
         impact: {
           ar: 'يغلق الشريان المغذي لكبيبات الكلى خاصة مع الجفاف والسخونة، وقد يسبب فشلاً كلوياً حاداً.',
@@ -129,7 +130,7 @@ const COLD_SHOT_COMPONENTS: ComponentBreakdown[] = [
         },
       },
       {
-        icon: '🫁',
+        icon: 'lungs',
         organ: { ar: 'المعدة والشعب الهوائية', en: 'Stomach & Bronchi (Ulcers & Asthma Attack)'},
         impact: {
           ar: 'الجمع بين المسكن والكورتيزون يدمر جدار المعدة ويسبب نزيفاً هضمياً، كما قد يسبب أزمة ربو حادة لمرضى حساسية الصدر.',
@@ -213,7 +214,7 @@ export default function ColdShotWarning() {
                 onClick={() => setActiveCompId(comp.id)}
               >
                 <span className="cold-tab-num">{idx + 1}</span>
-                <span className="cold-tab-icon"aria-hidden="true">{comp.icon}</span>
+                <span className="cold-tab-icon"aria-hidden="true"><Icon name={glyphName(comp.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                 <span className="cold-tab-text">{pick(comp.title, lang)}</span>
               </button>
             );
@@ -224,7 +225,7 @@ export default function ColdShotWarning() {
         <div className="cold-shot-detail-panel"role="tabpanel">
           <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '10px'}}>
             <h3 style={{ margin: 0, color: activeComp.badgeColor }}>
-              {activeComp.icon} {pick(activeComp.title, lang)}
+              <Icon name={glyphName(activeComp.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(activeComp.title, lang)}
             </h3>
             <span
               className="badge"
@@ -251,7 +252,7 @@ export default function ColdShotWarning() {
           <div className="grid"style={{ gap: '10px'}}>
             {activeComp.organRisks.map((risk, rIdx) => (
               <div key={rIdx} className="cold-organ-card">
-                <span className="cold-organ-icon"aria-hidden="true">{risk.icon}</span>
+                <span className="cold-organ-icon"aria-hidden="true"><Icon name={glyphName(risk.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
                 <div>
                   <b>{pick(risk.organ, lang)}</b>
                   <p className="small muted"style={{ margin: '4px 0 0'}}>{pick(risk.impact, lang)}</p>

@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -271,7 +273,7 @@ export default function SmartSymptomTriage() {
                 cursor: 'pointer',
               }}
             >
-              <div style={{ fontSize: '1.5rem', marginBottom: '4px'}}>{z.icon}</div>
+              <div style={{ fontSize: '1.5rem', marginBottom: '4px'}}><Icon name={glyphName(z.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></div>
               <div style={{ fontWeight: 900, fontSize: '0.92rem'}}>{z.titleAr}</div>
               <div style={{ fontSize: '0.75rem', opacity: sel ? 0.9 : 0.65 }}>{z.subAr}</div>
             </button>

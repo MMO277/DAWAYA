@@ -962,7 +962,7 @@ export const EMERGENCY_SHIFT_CONFIG: Cartoon3DGameConfig = {
           shape: 'hand_hygiene_station',
           rewardItem: {
             id: 'clue-er4-ipc',
-            icon: '🛡',
+            icon: 'shieldCheck',
             label: {
               ar: 'بروتوكول IPC: غسل اليدين بالماء والصابون + خلع القفازات قبل مغادرة الغرفة',
               en: 'IPC Protocol: Soap & Water Wash + Safe PPE Doffing Verified',

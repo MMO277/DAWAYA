@@ -1,3 +1,5 @@
+import { glyphName } from './medicalGlyph';
+import Icon from './Icon';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -424,7 +426,7 @@ export default function OnboardingTour() {
               fontWeight: 800,
             }}
           >
-            <span>{currentStep.icon}</span>
+            <span><Icon name={glyphName(currentStep.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
             <span>{isAr ? currentStep.badgeAr : currentStep.badgeEn}</span>
           </span>
 

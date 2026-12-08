@@ -1,3 +1,4 @@
+import { glyphName } from './medicalGlyph';
 import Icon from './Icon';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -486,7 +487,7 @@ function NursingChecklistWidget({
       <div className="c3d-nursing-list">
         {config.checklistItems.map((item, idx) => (
           <div key={idx} className="c3d-nursing-item">
-            <span className="c3d-nursing-item-icon"aria-hidden="true">{item.icon}</span>
+            <span className="c3d-nursing-item-icon"aria-hidden="true"><Icon name={glyphName(item.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
             <div>
               <strong>{pick(item.label, lang)}</strong>
               <span>{pick(item.detail, lang)}</span>
