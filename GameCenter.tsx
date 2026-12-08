@@ -515,7 +515,7 @@ export default function GameCenter() {
                     </g>
                     <g transform="translate(226, 46)">
                       <rect x="0" y="6" width="48" height="34" rx="6" fill="#0f172a" stroke="#0a6b4e" strokeWidth="1.5" />
-                      <text x="24" y="27" textAnchor="middle" fill="#0a6b4e" fontSize="12" fontWeight="bold">S / I / R</text>
+                      <text x="24" y="27" textAnchor="middle" fill="#9fd8c6" fontSize="12" fontWeight="bold">S / I / R</text>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
