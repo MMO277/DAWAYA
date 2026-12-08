@@ -537,7 +537,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
             color: '#FFFFFF',
             borderRadius: '20px',
             padding: '28px',
-            borderBottom: '4px solid #138866',
+            borderBottom: '4px solid #0a6b4e',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
@@ -553,7 +553,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              background: '#138866',
+              background: '#0a6b4e',
               color: '#FFFFFF',
               padding: '9px 16px',
               borderRadius: '12px',
@@ -584,7 +584,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
             zIndex: 90,
             background: '#0D1F38',
             color: '#FFFFFF',
-            borderRight: '4px solid #138866',
+            borderRight: '4px solid #0a6b4e',
             padding: '12px 18px',
             borderRadius: '14px',
             fontWeight: 700,
@@ -601,15 +601,15 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
         style={{
           background: '#0D1F38',
           color: '#FFFFFF',
-          borderRadius: '22px',
-          padding: '20px',
-          borderBottom: '4px solid #138866',
+          borderRadius: '12px',
+          padding: '18px',
+          borderBottom: '1px solid rgba(255,255,255,0.14)',
           marginBottom: '18px',
         }}
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
           <div>
-            <h1 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800 }}>عربة التسوق وطلباتي</h1>
+            <h1 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 600, color: '#ffffff' }}>عربة التسوق وطلباتي</h1>
             <p style={{ margin: '4px 0 0', color: '#CBD5E1', fontSize: '0.82rem' }}>
               تظهر هنا فقط الأدوية التي أضفتها من موسوعة الأدوية — الدفع كاش عند الاستلام.
             </p>
@@ -618,7 +618,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
             {(
               [
                 { id: 'cart', label: `العربة (${state.cart.length})`, icon: 'cart' },
-                { id: 'budget', label: 'محسّن ميزانية الروشتة 💡', icon: 'sparkles' },
+                { id: 'budget', label: 'محسّن ميزانية الروشتة ', icon: 'sparkles' },
                 { id: 'orders', label: `طلباتي (${activeOrders.length})`, icon: 'filetext' },
                 ...(flags.rxChatEnabled ? [{ id: 'rx', label: 'الروشتات', icon: 'camera' }] : []),
                 ...(flags.promoCodesEnabled ? [{ id: 'inbox', label: `رسائلي (${state.customerInbox.length})`, icon: 'bell' }] : []),
@@ -635,7 +635,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                   padding: '8px 13px',
                   borderRadius: '12px',
                   border: activeTab === tab.id ? '1.5px solid #CFD29D' : '1px solid rgba(255,255,255,0.18)',
-                  background: activeTab === tab.id ? '#138866' : 'rgba(255,255,255,0.08)',
+                  background: activeTab === tab.id ? '#0a6b4e' : 'rgba(255,255,255,0.08)',
                   color: '#FFFFFF',
                   fontWeight: 700,
                   fontSize: '0.8rem',
@@ -654,10 +654,10 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
       {activeTab === 'cart' && (
         <section className="card" style={{ padding: '20px', borderRadius: '20px', display: 'grid', gap: '16px' }}>
           {/* Interactive Nearby & Manual Pharmacy Selector (Never auto-sends to a random pharmacy) */}
-          <div style={{ display: 'grid', gap: '10px', padding: '14px', borderRadius: '16px', background: '#F8FAFC', border: selectedPh ? '1.5px solid #138866' : '1.5px solid #F59E0B' }}>
+          <div style={{ display: 'grid', gap: '10px', padding: '14px', borderRadius: '16px', background: '#F8FAFC', border: selectedPh ? '1.5px solid #0a6b4e' : '1.5px solid #F59E0B' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
               <label style={{ fontSize: '0.86rem', fontWeight: 900, color: '#0D1F38' }}>
-                🏥 اختر الصيدلية التي تريد الطلب منها (الأقرب لك أو حسب اختيارك):
+                 اختر الصيدلية التي تريد الطلب منها (الأقرب لك أو حسب اختيارك):
               </label>
               <button
                 type="button"
@@ -678,7 +678,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                 }}
               >
                 <UnslopIcon name="map_pin" size={14} />
-                <span>{gpsLoading ? 'جارٍ تحديد موقعك...' : userGps ? '✓ مرتّب حسب الأقرب لموقعك' : '📍 الأقرب لموقعي (GPS)'}</span>
+                <span>{gpsLoading ? 'جارٍ تحديد موقعك...' : userGps ? '✓ مرتّب حسب الأقرب لموقعك' : ' الأقرب لموقعي (GPS)'}</span>
               </button>
             </div>
 
@@ -705,7 +705,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
 
                 {!selectedPh && (
                   <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#B45309', background: '#FEF3C7', padding: '8px 12px', borderRadius: '10px' }}>
-                    ⚠️ اختر الصيدلية المطلوبة من القائمة بالأسفل أولاً — لن يتم إرسال طلبك لأي صيدلية عشوائية بدون اختيارك.
+                     اختر الصيدلية المطلوبة من القائمة بالأسفل أولاً — لن يتم إرسال طلبك لأي صيدلية عشوائية بدون اختيارك.
                   </div>
                 )}
 
@@ -727,7 +727,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                             textAlign: 'right',
                             padding: '10px 12px',
                             borderRadius: '12px',
-                            border: isPicked ? '2px solid #138866' : '1px solid #CBD5E1',
+                            border: isPicked ? '2px solid #0a6b4e' : '1px solid #CBD5E1',
                             background: isPicked ? '#ECFDF5' : '#FFFFFF',
                             cursor: 'pointer',
                             display: 'grid',
@@ -748,12 +748,12 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', fontSize: '0.72rem', fontWeight: 800 }}>
                             {p.distanceKm != null && (
                               <span style={{ color: '#0369A1', background: '#E0F2FE', padding: '2px 7px', borderRadius: '999px' }}>
-                                📍 على بُعد {p.distanceKm} كم
+                                 على بُعد {p.distanceKm} كم
                               </span>
                             )}
                             {p.inUserArea && p.distanceKm == null && (
                               <span style={{ color: '#065F46', background: '#D1FAE5', padding: '2px 7px', borderRadius: '999px' }}>
-                                📍 في منطقتك
+                                 في منطقتك
                               </span>
                             )}
                             <span style={{ color: '#334155', background: '#F1F5F9', padding: '2px 7px', borderRadius: '999px' }}>
@@ -787,7 +787,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '7px',
-                  background: '#138866',
+                  background: '#0a6b4e',
                   color: '#FFFFFF',
                   padding: '10px 18px',
                   borderRadius: '12px',
@@ -854,8 +854,8 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                               fontSize: '0.74rem',
                               fontWeight: 800,
                               cursor: 'pointer',
-                              border: r.unit === u.id ? '1.5px solid #138866' : '1px solid #CBD5E1',
-                              background: r.unit === u.id ? '#138866' : '#FFFFFF',
+                              border: r.unit === u.id ? '1.5px solid #0a6b4e' : '1px solid #CBD5E1',
+                              background: r.unit === u.id ? '#0a6b4e' : '#FFFFFF',
                               color: r.unit === u.id ? '#FFFFFF' : '#0D1F38',
                             }}
                           >
@@ -935,7 +935,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, fontSize: '0.82rem', color: '#0D1F38' }}>
-                <UnslopIcon name="map_pin" size={15} color="#138866" />
+                <UnslopIcon name="map_pin" size={15} color="#0a6b4e" />
                 <span>العنوان ورقم الموبايل (إلزامي لإتمام الشراء)</span>
               </div>
               <input
@@ -972,7 +972,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                 <span>{cartSummary.subtotal} ج.م</span>
               </div>
               {cartSummary.discount > 0 && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', color: '#138866', fontWeight: 800 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', color: '#0a6b4e', fontWeight: 800 }}>
                   <span>خصم الكوبون ({cartSummary.promo?.code})</span>
                   <span>-{cartSummary.discount} ج.م</span>
                 </div>
@@ -989,7 +989,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
               {checkoutBlock && <div style={{ padding: '12px', background: '#FFFBEB', color: '#92400E', borderRadius: '10px', fontWeight: 800 }}>{checkoutBlock}</div>}
               {orderError && (
                 <div style={{ padding: '10px 12px', borderRadius: '10px', background: '#FEF2F2', border: '1px solid #FECACA', color: '#991B1B', fontSize: '0.82rem', fontWeight: 800 }}>
-                  ⚠️ {orderError}
+                   {orderError}
                 </div>
               )}
               <button
@@ -1025,7 +1025,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                   fontWeight: 800,
                   fontSize: '0.88rem',
                   cursor: canCheckout && !submittingOrder ? 'pointer' : 'not-allowed',
-                  background: canCheckout && !submittingOrder ? '#138866' : '#E2E8F0',
+                  background: canCheckout && !submittingOrder ? '#0a6b4e' : '#E2E8F0',
                   color: canCheckout && !submittingOrder ? '#FFFFFF' : '#64748B',
                 }}
               >
@@ -1042,7 +1042,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                   role="alert"
                   style={{ marginTop: '8px', padding: '10px 12px', borderRadius: '10px', background: '#FEF2F2', border: '1px solid #FECACA', color: '#9F1239', fontWeight: 800, fontSize: '0.78rem', lineHeight: 1.6 }}
                 >
-                  ⚠️ {checkoutHint}
+                   {checkoutHint}
                 </div>
               )}
             </div>
@@ -1055,7 +1055,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
         <section className="card" style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '14px' }}>
           <div style={{ background: 'linear-gradient(135deg, #071E2E 0%, #0F5E56 100%)', color: '#FFFFFF', borderRadius: '14px', padding: '14px', display: 'grid', gap: '6px' }}>
             <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#6EE7B7' }}>
-              ⚡ DAWAYA CORE — محسّن ميزانية الروشتة (حساب محلي 100% • 0 استهلاك إنترنت)
+               DAWAYA CORE — محسّن ميزانية الروشتة (حساب محلي 100% • 0 استهلاك إنترنت)
             </div>
             <strong style={{ fontSize: '1rem' }}>
               أضف أدوية روشتتك واكتب ميزانيتك — ونطلعلك أمثل بدائل مصرية بنفس المادة الفعالة والتركيز
@@ -1073,7 +1073,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                 value={rxBudgetEgp}
                 onChange={(e) => setRxBudgetEgp(e.target.value)}
                 placeholder="أدخل الميزانية بالجنيه"
-                style={{ border: '1.5px solid #138866', borderRadius: '10px', padding: '9px 12px', fontSize: '0.88rem', fontWeight: 800 }}
+                style={{ border: '1.5px solid #0a6b4e', borderRadius: '10px', padding: '9px 12px', fontSize: '0.88rem', fontWeight: 800 }}
               />
             </div>
             <div style={{ display: 'grid', gap: '4px' }}>
@@ -1154,7 +1154,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
 
               {rxBudgetResult.hasNtiWarning && (
                 <div style={{ padding: '9px 12px', borderRadius: '10px', background: '#FEF2F2', border: '1px solid #FECACA', color: '#991B1B', fontSize: '0.78rem', fontWeight: 800 }}>
-                  ⚠️ تنبيه طبي: تحتوي الروشتة على صنف ذي نطاق علاجي دقيق — يُرجى مراجعة الطبيب أو الصيدلي قبل استبداله.
+                   تنبيه طبي: تحتوي الروشتة على صنف ذي نطاق علاجي دقيق — يُرجى مراجعة الطبيب أو الصيدلي قبل استبداله.
                 </div>
               )}
 
@@ -1211,7 +1211,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                   setActiveTab('cart');
                 }}
                 style={{
-                  background: '#138866',
+                  background: '#0a6b4e',
                   color: '#FFFFFF',
                   border: 'none',
                   borderRadius: '12px',
@@ -1358,7 +1358,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                                 ),
                               }));
                             }}
-                            style={{ flex: 1, minWidth: '140px', background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}
+                            style={{ flex: 1, minWidth: '140px', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}
                           >
                             ✓ موافق على الطلب
                           </button>
@@ -1439,14 +1439,14 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                       <button
                         type="button"
                         onClick={() => reorderPastOrder(ord)}
-                        style={{ flex: 1, minWidth: '130px', background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
+                        style={{ flex: 1, minWidth: '130px', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
                       >
                         اطلب تاني
                       </button>
                       <button
                         type="button"
                         onClick={() => downloadOrderReceipt(ord)}
-                        style={{ flex: 1, minWidth: '130px', background: '#FFFFFF', color: '#0F6E52', border: '1.5px solid #138866', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
+                        style={{ flex: 1, minWidth: '130px', background: '#FFFFFF', color: '#0F6E52', border: '1.5px solid #0a6b4e', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
                       >
                         تحميل الفاتورة
                       </button>
@@ -1457,8 +1457,8 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                     <div style={{ border: '1px solid #E2E8F0', background: '#FFFBEB', borderRadius: '12px', padding: '12px', display: 'grid', gap: '6px' }}>
                       {ord.rating ? (
                         <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#92400E' }}>
-                          تقييمك: {'★'.repeat(ord.rating.stars)}
-                          {'☆'.repeat(Math.max(0, 5 - ord.rating.stars))} — شكرًا، ظهر في تقارير الصيدلية.
+                          تقييمك: {''.repeat(ord.rating.stars)}
+                          {''.repeat(Math.max(0, 5 - ord.rating.stars))} — شكرًا، ظهر في تقارير الصيدلية.
                         </div>
                       ) : (
                         <>
@@ -1474,7 +1474,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                                 aria-label={`${n} نجوم`}
                                 style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.5rem', lineHeight: 1, color: '#F59E0B' }}
                               >
-                                ☆
+                                
                               </button>
                             ))}
                           </div>
@@ -1488,7 +1488,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                     <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px', borderBottom: '1px solid #1E293B', paddingBottom: '6px' }}>
                       <div>
                         <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#34D399' }}>
-                          🔒 محادثة خاصة ومشفّرة مع {ord.pharmacyName}
+                           محادثة خاصة ومشفّرة مع {ord.pharmacyName}
                         </div>
                         <div style={{ fontSize: '0.7rem', color: '#94A3B8' }}>
                           تُحذف تلقائياً بعد 24 ساعة (متبقي ~{hoursLeft} ساعة)
@@ -1508,7 +1508,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                           }}
                           style={{ background: 'rgba(239,68,68,0.15)', color: '#FCA5A5', border: '1px solid rgba(239,68,68,0.4)', borderRadius: '8px', padding: '4px 10px', fontSize: '0.72rem', fontWeight: 800, cursor: 'pointer' }}
                         >
-                          مسح 🗑
+                          مسح 
                         </button>
                       )}
                     </div>
@@ -1528,7 +1528,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
                               padding: '7px 10px',
                               borderRadius: '10px',
                               fontSize: '0.78rem',
-                              background: m.sender === 'patient' ? '#138866' : '#1E293B',
+                              background: m.sender === 'patient' ? '#0a6b4e' : '#1E293B',
                               color: '#FFFFFF',
                             }}
                           >
@@ -1592,7 +1592,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
 
           {archivedOrders.length > 0 && (
             <details className="card" style={{ padding: '12px 16px', borderRadius: '16px' }}>
-              <summary style={{ cursor: 'pointer', fontWeight: 900, fontSize: '0.86rem', color: '#334155' }}>🗄️ أرشيف الطلبات ({archivedOrders.length})</summary>
+              <summary style={{ cursor: 'pointer', fontWeight: 900, fontSize: '0.86rem', color: '#334155' }}> أرشيف الطلبات ({archivedOrders.length})</summary>
               <div style={{ display: 'grid', gap: '8px', marginTop: '10px' }}>
                 {archivedOrders.map((ord) => (
                   <div key={ord.id} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '9px 12px', fontSize: '0.78rem', color: '#475569' }}>
@@ -1886,7 +1886,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
             {state.customerInbox.filter((m) => !m.targetPatientUid || !user?.uid || m.targetPatientUid === user.uid).map((msg) => (
               <div key={msg.id} className="card" style={{ padding: '16px', borderRadius: '16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px', border: '1px solid #A7F3D0' }}>
                 <div>
-                  <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#138866' }}>{msg.from} — {msg.time}</div>
+                  <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#0a6b4e' }}>{msg.from} — {msg.time}</div>
                   <div style={{ fontWeight: 800, fontSize: '0.94rem', color: '#0D1F38' }}>{msg.title}</div>
                   <div style={{ fontSize: '0.82rem', color: '#475569' }}>{msg.body}</div>
                 </div>

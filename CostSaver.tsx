@@ -104,7 +104,7 @@ export default function CostSaver() {
     e.target.value = '';
     if (!file || rxUploadBusy) return;
     setRxUploadBusy(true);
-    setRxUploadMsg(isAr ? '🤖 جاري قراءة صورة الدواء/الروشتة بالذكاء الاصطناعي وحساب البدائل الأرخص...' : '🤖 Analyzing image with AI...');
+    setRxUploadMsg(isAr ? ' جاري قراءة صورة الدواء/الروشتة بالذكاء الاصطناعي وحساب البدائل الأرخص...' : ' Analyzing image with AI...');
     try {
       const res = await extractTextFromBlisterOrBoxImage(file, lang);
       const rawCandidates = [res.detectedBarcode, res.aiMatchedId, res.aiDetectedDrugName, res.extractedText]
@@ -143,14 +143,14 @@ export default function CostSaver() {
         }
         setRxUploadMsg(
           isAr
-            ? `✅ تم التعرف على (${matchedProds.map((m) => m.tradeNameAr).join(' + ')}) وحساب البدائل المصرية الأرخص!`
-            : `✅ Identified (${matchedProds.map((m) => m.tradeNameEn).join(' + ')}) and calculated cheaper equivalents!`
+            ? ` تم التعرف على (${matchedProds.map((m) => m.tradeNameAr).join(' + ')}) وحساب البدائل المصرية الأرخص!`
+            : ` Identified (${matchedProds.map((m) => m.tradeNameEn).join(' + ')}) and calculated cheaper equivalents!`
         );
       } else {
-        setRxUploadMsg(isAr ? '⚠️ لم نتمكن من قراءة اسم دواء واضح من الصورة — جرب صورة أوضح أو ابحث بالاسم.' : '⚠️ Could not identify a clear medicine name from image.');
+        setRxUploadMsg(isAr ? ' لم نتمكن من قراءة اسم دواء واضح من الصورة — جرب صورة أوضح أو ابحث بالاسم.' : ' Could not identify a clear medicine name from image.');
       }
     } catch {
-      setRxUploadMsg(isAr ? '⚠️ تعذر تحليل الصورة، يرجى المحاولة مرة أخرى.' : '⚠️ Image analysis failed.');
+      setRxUploadMsg(isAr ? ' تعذر تحليل الصورة، يرجى المحاولة مرة أخرى.' : ' Image analysis failed.');
     } finally {
       setRxUploadBusy(false);
     }
@@ -259,11 +259,11 @@ export default function CostSaver() {
     <main className="wrap stack cost-saver-main">
       <SmartPharmacyBillOptimizerCard isAr={isAr} />
       {/* Hero Banner with Mode Switcher */}
-      <section className="card cost-saver-hero" style={{ borderTop: '4px solid #138866' }}>
+      <section className="card cost-saver-hero" style={{ borderTop: '4px solid #0a6b4e' }}>
         <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '14px' }}>
           <div>
             <span className="badge" style={{ background: '#dcfce7', color: '#166534', fontWeight: 700, marginBottom: '8px' }}>
-              💰 {tr(lang, 'مبادرة التوفير الدوائي وتجاوز النواقص • مرخصة من هيئة الدواء المصرية', 'Smart Generic Cost Saver & Shortage Solver • EDA Licensed')}
+               {tr(lang, 'مبادرة التوفير الدوائي وتجاوز النواقص • مرخصة من هيئة الدواء المصرية', 'Smart Generic Cost Saver & Shortage Solver • EDA Licensed')}
             </span>
             <h1 style={{ margin: '4px 0 8px' }}>
               {tr(
@@ -287,26 +287,26 @@ export default function CostSaver() {
               className={`btn small ${viewMode === 'single' ? '' : 'ghost'}`}
               onClick={() => setViewMode('single')}
             >
-              🔍 {tr(lang, 'مقارنة بديل دواء واحد', 'Single Drug Finder')}
+               {tr(lang, 'مقارنة بديل دواء واحد', 'Single Drug Finder')}
             </button>
             <button
               type="button"
               className={`btn small ${viewMode === 'basket' ? '' : 'ghost'}`}
               onClick={() => setViewMode('basket')}
-              style={viewMode === 'basket' ? { background: '#138866', color: '#fff' } : { borderColor: '#138866', color: '#138866' }}
+              style={viewMode === 'basket' ? { background: '#0a6b4e', color: '#fff' } : { borderColor: '#0a6b4e', color: '#0a6b4e' }}
             >
-              🛒 {tr(lang, `حاسبة وفر روشتة كاملة (${basket.length})`, `Rx Basket Optimizer (${basket.length})`)}
+               {tr(lang, `حاسبة وفر روشتة كاملة (${basket.length})`, `Rx Basket Optimizer (${basket.length})`)}
             </button>
             <label
               className="btn small"
               style={{
-                background: 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)',
+                background: 'linear-gradient(135deg, #0D1F38 0%, #0a6b4e 100%)',
                 color: '#fff',
                 fontWeight: 800,
                 cursor: rxUploadBusy ? 'wait' : 'pointer',
               }}
             >
-              📷 {rxUploadBusy ? tr(lang, 'جاري القراءة...', 'Scanning...') : tr(lang, 'ارفع صورة علبة / روشتة بالـ AI', 'Upload Box / Rx Photo (AI)')}
+               {rxUploadBusy ? tr(lang, 'جاري القراءة...', 'Scanning...') : tr(lang, 'ارفع صورة علبة / روشتة بالـ AI', 'Upload Box / Rx Photo (AI)')}
               <input
                 type="file"
                 accept="image/*"
@@ -316,7 +316,7 @@ export default function CostSaver() {
               />
             </label>
             <Link to="/medicines" className="btn ghost small">
-              💊 {tr(lang, 'السجل الدوائي الكامل', 'Full Drug Registry')}
+               {tr(lang, 'السجل الدوائي الكامل', 'Full Drug Registry')}
             </Link>
           </div>
         </div>
@@ -326,8 +326,8 @@ export default function CostSaver() {
               marginTop: '10px',
               padding: '8px 12px',
               borderRadius: '10px',
-              background: rxUploadMsg.startsWith('✅') ? '#ecfdf5' : '#eff6ff',
-              border: '1px solid #138866',
+              background: rxUploadMsg.startsWith('') ? '#ecfdf5' : '#eff6ff',
+              border: '1px solid #0a6b4e',
               color: '#0D1F38',
               fontSize: '0.84rem',
               fontWeight: 800,
@@ -342,7 +342,7 @@ export default function CostSaver() {
           <div style={{ marginTop: '16px' }}>
             <div style={{ position: 'relative' }}>
               <label htmlFor="basket-add-input" className="small" style={{ fontWeight: 800, display: 'block', marginBottom: '6px' }}>
-                ➕ {tr(lang, 'أضف دواء آخر إلى روشتتك لحساب توفيره (ابحث في 26,572 دواء):', 'Add another medicine to prescription basket:')}
+                 {tr(lang, 'أضف دواء آخر إلى روشتتك لحساب توفيره (ابحث في 26,572 دواء):', 'Add another medicine to prescription basket:')}
               </label>
               <input
                 id="basket-add-input"
@@ -384,7 +384,7 @@ export default function CostSaver() {
             <div className="cost-saver-controls" style={{ marginTop: '14px' }}>
               <div className="cost-search-col" style={{ position: 'relative' }}>
                 <label htmlFor="cost-saver-search-input" className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '6px' }}>
-                  🔍 {tr(lang, 'ابحث بالاسم التجاري أو المادة الفعالة أو الباركود:', 'Search by trade name, active ingredient, or barcode:')}
+                   {tr(lang, 'ابحث بالاسم التجاري أو المادة الفعالة أو الباركود:', 'Search by trade name, active ingredient, or barcode:')}
                 </label>
                 <input
                   id="cost-saver-search-input"
@@ -428,7 +428,7 @@ export default function CostSaver() {
 
               <div className="cost-pack-col">
                 <label htmlFor="cost-pack-select" className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '6px' }}>
-                  📦 {tr(lang, 'عدد العبوات المطلوبة للكورس:', 'Number of packs needed:')}
+                   {tr(lang, 'عدد العبوات المطلوبة للكورس:', 'Number of packs needed:')}
                 </label>
                 <SmartNativeSelect
                   id="cost-pack-select"
@@ -447,7 +447,7 @@ export default function CostSaver() {
             {/* Quick Picks Bar */}
             <div style={{ marginTop: '12px' }}>
               <span className="small muted" style={{ fontWeight: 700, display: 'block', marginBottom: '6px' }}>
-                ⚡ {tr(lang, 'اختر سريعاً من أشهر الأدوية المرتفعة السعر لمقارنة بدائلها:', 'Quick-pick popular high-cost brand medications:')}
+                 {tr(lang, 'اختر سريعاً من أشهر الأدوية المرتفعة السعر لمقارنة بدائلها:', 'Quick-pick popular high-cost brand medications:')}
               </span>
               <div className="row wrapRow" style={{ gap: '6px' }}>
                 {popularShortcuts.map((item) => {
@@ -459,7 +459,7 @@ export default function CostSaver() {
                       onClick={() => setSelectedProduct(item)}
                       className={`chip cost-quick-chip${active ? ' active' : ''}`}
                     >
-                      <span>💊 {isAr ? item.tradeNameAr : item.tradeNameEn}</span>
+                      <span> {isAr ? item.tradeNameAr : item.tradeNameEn}</span>
                       {item.priceEgp && (
                         <small style={{ opacity: 0.85 }}>({item.priceEgp} {isAr ? 'ج.م' : 'EGP'})</small>
                       )}
@@ -493,7 +493,7 @@ export default function CostSaver() {
                   className="badge"
                   style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px' }}
                 >
-                  🛒 {tr(lang, 'حاسبة وفر الروشتة الذكية من دوايا (DAWAYA)', 'DAWAYA Smart Prescription Basket Optimizer')}
+                   {tr(lang, 'حاسبة وفر الروشتة الذكية من دوايا (DAWAYA)', 'DAWAYA Smart Prescription Basket Optimizer')}
                 </span>
                 <h2 style={{ color: '#fff', margin: 0, fontSize: '1.35rem' }}>
                   {tr(lang, 'إجمالي وفر روشتتك بالبدائل المصرية المتطابقة 100%', 'Total Prescription Savings with 100% Bioequivalent Generics')}
@@ -503,21 +503,21 @@ export default function CostSaver() {
                 <a
                   href={`https://wa.me/?text=${encodeURIComponent(
                     isAr
-                      ? `🛒 روشتة التوفير الذكية من منصة دوايا (DAWAYA):\n` +
+                      ? ` روشتة التوفير الذكية من منصة دوايا (DAWAYA):\n` +
                         basketResults
                           .map(
                             (r, i) =>
-                              `${i + 1}. ${r.item.tradeNameAr} (${r.itemPrice.toFixed(2)} ج.م) ⬅️ البديل: ${
+                              `${i + 1}. ${r.item.tradeNameAr} (${r.itemPrice.toFixed(2)} ج.م) ⬅ البديل: ${
                                 r.cheapest ? `${r.cheapest.tradeNameAr} (${r.genericPrice.toFixed(2)} ج.م — وفر: ${r.saved.toFixed(2)} ج.م)` : 'نفس الصنف متوفر'
                               }`
                           )
                           .join('\n') +
                         `\n--------------------------\n` +
-                        `💰 سعر الروشتة الأصلي: ${basketTotalOriginal.toFixed(2)} ج.م\n` +
-                        `🟢 سعر البدائل المتطابقة: ${basketTotalGeneric.toFixed(2)} ج.م\n` +
-                        `🎉 إجمالي التوفير: ${basketTotalSaved.toFixed(2)} ج.م (${basketSavedPercent}%)\n` +
-                        `🔗 فحص بدائل الأدوية: https://dawaya.pages.dev/#/cost-saver`
-                      : `🛒 Smart Prescription Savings via DAWAYA:\n` +
+                        ` سعر الروشتة الأصلي: ${basketTotalOriginal.toFixed(2)} ج.م\n` +
+                        ` سعر البدائل المتطابقة: ${basketTotalGeneric.toFixed(2)} ج.م\n` +
+                        ` إجمالي التوفير: ${basketTotalSaved.toFixed(2)} ج.م (${basketSavedPercent}%)\n` +
+                        ` فحص بدائل الأدوية: https://dawaya.pages.dev/#/cost-saver`
+                      : ` Smart Prescription Savings via DAWAYA:\n` +
                         basketResults
                           .map(
                             (r, i) =>
@@ -527,17 +527,17 @@ export default function CostSaver() {
                           )
                           .join('\n') +
                         `\n--------------------------\n` +
-                        `💰 Original Rx Total: ${basketTotalOriginal.toFixed(2)} EGP\n` +
-                        `🟢 Bioequivalent Generics Total: ${basketTotalGeneric.toFixed(2)} EGP\n` +
-                        `🎉 Total Savings: ${basketTotalSaved.toFixed(2)} EGP (${basketSavedPercent}%)\n` +
-                        `🔗 Compare drugs on DAWAYA: https://dawaya.pages.dev/#/cost-saver`
+                        ` Original Rx Total: ${basketTotalOriginal.toFixed(2)} EGP\n` +
+                        ` Bioequivalent Generics Total: ${basketTotalGeneric.toFixed(2)} EGP\n` +
+                        ` Total Savings: ${basketTotalSaved.toFixed(2)} EGP (${basketSavedPercent}%)\n` +
+                        ` Compare drugs on DAWAYA: https://dawaya.pages.dev/#/cost-saver`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn"
                   style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, whiteSpace: 'nowrap' }}
                 >
-                  📤 {tr(lang, 'إرسال روشتة التوفير للصيدلي على واتساب', 'Send Savings Rx to WhatsApp')}
+                   {tr(lang, 'إرسال روشتة التوفير للصيدلي على واتساب', 'Send Savings Rx to WhatsApp')}
                 </a>
               )}
             </div>
@@ -600,7 +600,7 @@ export default function CostSaver() {
                       <td>
                         {r.cheapest ? (
                           <div>
-                            <b style={{ color: '#138866' }}>{isAr ? r.cheapest.tradeNameAr : r.cheapest.tradeNameEn}</b>
+                            <b style={{ color: '#0a6b4e' }}>{isAr ? r.cheapest.tradeNameAr : r.cheapest.tradeNameEn}</b>
                             <div className="small muted">{r.cheapest.manufacturer}</div>
                           </div>
                         ) : (
@@ -608,7 +608,7 @@ export default function CostSaver() {
                         )}
                       </td>
                       <td>
-                        <b style={{ color: '#138866' }}>{r.genericPrice > 0 ? `${r.genericPrice.toFixed(2)} ج.م` : '—'}</b>
+                        <b style={{ color: '#0a6b4e' }}>{r.genericPrice > 0 ? `${r.genericPrice.toFixed(2)} ج.م` : '—'}</b>
                       </td>
                       <td>
                         {r.saved > 0 ? (
@@ -647,7 +647,7 @@ export default function CostSaver() {
             <section className="card cost-card-prescribed">
               <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
                 <span className="badge" style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
-                  📋 {tr(lang, 'الدواء المختار / الموصوف', 'Selected / Prescribed Brand')}
+                   {tr(lang, 'الدواء المختار / الموصوف', 'Selected / Prescribed Brand')}
                 </span>
                 <span className="small muted">{selectedProduct.manufacturer} ({selectedProduct.countryOfOrigin})</span>
               </div>
@@ -676,7 +676,7 @@ export default function CostSaver() {
                 )}
               </div>
               <div className="small muted" style={{ marginTop: '8px' }}>
-                📦 {pick(selectedProduct.packDetails, lang)} · {pick(selectedProduct.unitPriceNote, lang)}
+                 {pick(selectedProduct.packDetails, lang)} · {pick(selectedProduct.unitPriceNote, lang)}
               </div>
             </section>
 
@@ -686,7 +686,7 @@ export default function CostSaver() {
                 <>
                   <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
                     <span className="badge" style={{ background: '#dcfce7', color: '#15803d', fontWeight: 800 }}>
-                      ✅ {tr(lang, `المثيل المتطابق الأوفر (توفير ${savingPercent}%)`, `Cheapest Exact Equivalent (Save ${savingPercent}%)`)}
+                       {tr(lang, `المثيل المتطابق الأوفر (توفير ${savingPercent}%)`, `Cheapest Exact Equivalent (Save ${savingPercent}%)`)}
                     </span>
                     <span className="small muted">{cheapestIdentical.manufacturer} ({cheapestIdentical.countryOfOrigin})</span>
                   </div>
@@ -706,20 +706,20 @@ export default function CostSaver() {
                       </strong>
                     </div>
                     <div className="cost-saving-pill">
-                      <span>🎉 {tr(lang, 'إجمالي التوفير المباشر:', 'Total Direct Savings:')}</span>
+                      <span> {tr(lang, 'إجمالي التوفير المباشر:', 'Total Direct Savings:')}</span>
                       <strong>
                         {totalSavings.toFixed(2)} {isAr ? 'ج.م' : 'EGP'} ({savingPercent}%)
                       </strong>
                     </div>
                   </div>
                   <div className="small muted" style={{ marginTop: '8px' }}>
-                    📦 {pick(cheapestIdentical.packDetails, lang)} · {pick(cheapestIdentical.unitPriceNote, lang)}
+                     {pick(cheapestIdentical.packDetails, lang)} · {pick(cheapestIdentical.unitPriceNote, lang)}
                   </div>
                 </>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100%', gap: '8px' }}>
                   <span className="badge" style={{ background: '#dcfce7', color: '#15803d', fontWeight: 800, alignSelf: 'flex-start' }}>
-                    🏆 {tr(lang, 'أنت بالفعل على الاختيار الأوفر سعراً!', 'Already the Most Cost-Effective Option!')}
+                     {tr(lang, 'أنت بالفعل على الاختيار الأوفر سعراً!', 'Already the Most Cost-Effective Option!')}
                   </span>
                   <h3 style={{ margin: '4px 0', color: '#15803d' }}>
                     {tr(
@@ -745,7 +745,7 @@ export default function CostSaver() {
             <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
               <div>
                 <h2 style={{ margin: 0 }}>
-                  🎯{' '}
+                  {' '}
                   {tr(
                     lang,
                     `جميع المثائل المتطابقة 100% في المادة الفعالة والتركيز (${equivalenceGroupAll.length} مستحضرات)`,
@@ -813,16 +813,16 @@ export default function CostSaver() {
                               <a
                                 href={`https://wa.me/?text=${encodeURIComponent(
                                   isAr
-                                    ? `💊 بديل متطابق في المادة الفعالة والتركيز على منصة دوايا:\n• الدواء البديل: ${pkg.tradeNameAr} (${pkg.tradeNameEn}) — السعر: ${price.toFixed(2)} ج.م (توفير ${diffTotal.toFixed(2)} ج.م)\n• المادة الفعالة: ${pkg.scientificComposition}`
-                                    : `💊 100% Bioequivalent Generic on DAWAYA:\n• Generic: ${pkg.tradeNameEn} (${pkg.tradeNameAr}) — Price: ${price.toFixed(2)} EGP (Save ${diffTotal.toFixed(2)} EGP)\n• Active Ingredient: ${pkg.scientificComposition}`
+                                    ? ` بديل متطابق في المادة الفعالة والتركيز على منصة دوايا:\n• الدواء البديل: ${pkg.tradeNameAr} (${pkg.tradeNameEn}) — السعر: ${price.toFixed(2)} ج.م (توفير ${diffTotal.toFixed(2)} ج.م)\n• المادة الفعالة: ${pkg.scientificComposition}`
+                                    : ` 100% Bioequivalent Generic on DAWAYA:\n• Generic: ${pkg.tradeNameEn} (${pkg.tradeNameAr}) — Price: ${price.toFixed(2)} EGP (Save ${diffTotal.toFixed(2)} EGP)\n• Active Ingredient: ${pkg.scientificComposition}`
                                 )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="badge"
-                                style={{ background: 'rgba(19, 136, 102, 0.14)', color: '#138866', textDecoration: 'none', fontWeight: 700 }}
+                                style={{ background: 'rgba(19, 136, 102, 0.14)', color: '#0a6b4e', textDecoration: 'none', fontWeight: 700 }}
                                 title={isAr ? 'إرسال هذا البديل عبر واتساب' : 'Share this generic on WhatsApp'}
                               >
-                                📤 {isAr ? 'واتساب' : 'Share'}
+                                 {isAr ? 'واتساب' : 'Share'}
                               </a>
                             </div>
                           ) : diffTotal < 0 ? (
@@ -845,7 +845,7 @@ export default function CostSaver() {
           {alternatives.sameIngredientDifferentFormOrStrength.length > 0 && (
             <section className="card">
               <h2 style={{ margin: '0 0 6px' }}>
-                🔄{' '}
+                {' '}
                 {tr(
                   lang,
                   `نفس المادة الفعالة بتركيزات أو أشكال صيدلانية أخرى (${alternatives.sameIngredientDifferentFormOrStrength.length} عبوة - لحل مشكلة النواقص)`,
@@ -855,8 +855,8 @@ export default function CostSaver() {
               <p className="small muted" style={{ margin: '0 0 10px' }}>
                 {tr(
                   lang,
-                  '⚠️ تنبيه صيدلاني: هذه العبوات تحتوي على نفس المادة الفعالة ولكن بتركيز أو شكل دوائي مختلف؛ استشر الطبيب أو الصيدلي لضبط الجرعة قبل الاستبدال:',
-                  '⚠️ Pharmacist Note: These packages contain the exact same active ingredient but differ in strength or dosage form; verify dose conversion with your pharmacist:'
+                  ' تنبيه صيدلاني: هذه العبوات تحتوي على نفس المادة الفعالة ولكن بتركيز أو شكل دوائي مختلف؛ استشر الطبيب أو الصيدلي لضبط الجرعة قبل الاستبدال:',
+                  ' Pharmacist Note: These packages contain the exact same active ingredient but differ in strength or dosage form; verify dose conversion with your pharmacist:'
                 )}
               </p>
               <div className="tablewrap">
@@ -910,13 +910,13 @@ export default function CostSaver() {
       )}
 
       {/* Educational Card: Difference between Exact Generic vs Therapeutic Alternative */}
-      <section className="card" style={{ borderInlineStart: '4px solid #138866' }}>
+      <section className="card" style={{ borderInlineStart: '4px solid #0a6b4e' }}>
         <h3 style={{ margin: '0 0 8px' }}>
-          💡 {tr(lang, 'كيف تفرق بين «المثيل المتطابق» و«البديل العلاجي» في الصيدلية المصرية؟', 'Understanding Exact Generics vs. Therapeutic Alternatives')}
+           {tr(lang, 'كيف تفرق بين «المثيل المتطابق» و«البديل العلاجي» في الصيدلية المصرية؟', 'Understanding Exact Generics vs. Therapeutic Alternatives')}
         </h3>
         <div className="grid" style={{ gap: '12px' }}>
           <div style={{ padding: '12px', borderRadius: '10px', background: 'var(--tint)' }}>
-            <b>✅ {tr(lang, '1. المثيل الدوائي المتطابق (Generic Equivalent):', '1. Exact Generic Equivalent:')}</b>
+            <b> {tr(lang, '1. المثيل الدوائي المتطابق (Generic Equivalent):', '1. Exact Generic Equivalent:')}</b>
             <p className="small" style={{ margin: '6px 0 0' }}>
               {tr(
                 lang,
@@ -926,7 +926,7 @@ export default function CostSaver() {
             </p>
           </div>
           <div style={{ padding: '12px', borderRadius: '10px', background: 'var(--tint)' }}>
-            <b>⚠️ {tr(lang, '2. البديل العلاجي (Therapeutic Alternative):', '2. Therapeutic Alternative:')}</b>
+            <b> {tr(lang, '2. البديل العلاجي (Therapeutic Alternative):', '2. Therapeutic Alternative:')}</b>
             <p className="small" style={{ margin: '6px 0 0' }}>
               {tr(
                 lang,
@@ -941,9 +941,9 @@ export default function CostSaver() {
       {canEditLive && (
         <div className="card" style={{ border: '2px dashed #0284c7', background: 'var(--tint)' }}>
           <div className="head" style={{ flexWrap: 'wrap', gap: '8px' }}>
-            <b>🛠️ {tr(lang, 'وضع المحرر/الأدمن: تعديل بيانات وسعر الدواء المختار حالياً', 'Editor Mode: Edit Selected Commercial Product')}</b>
+            <b> {tr(lang, 'وضع المحرر/الأدمن: تعديل بيانات وسعر الدواء المختار حالياً', 'Editor Mode: Edit Selected Commercial Product')}</b>
             <button type="button" className="btn small" onClick={() => setEditingProd(selectedProduct)}>
-              ✏️ {tr(lang, `تعديل ${selectedProduct.tradeNameAr}`, `Edit ${selectedProduct.tradeNameEn}`)}
+               {tr(lang, `تعديل ${selectedProduct.tradeNameAr}`, `Edit ${selectedProduct.tradeNameEn}`)}
             </button>
           </div>
         </div>

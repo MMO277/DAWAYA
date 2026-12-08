@@ -19,18 +19,18 @@ import {
 type CompareMode = 'dawaya_all' | 'packages' | 'ingredients';
 
 const CLINICAL_ROWS: { field: TextField; icon: string; labelAr: string; labelEn: string }[] = [
-  { field: 'drugClass', icon: '🏷️', labelAr: 'الفئة الدوائية', labelEn: 'Pharmacological Class' },
-  { field: 'activeIngredients', icon: '🧪', labelAr: 'المادة الفعالة', labelEn: 'Active Ingredient' },
-  { field: 'priceEgypt', icon: '💰', labelAr: 'الأسعار في مصر', labelEn: 'Prices in Egypt (EGP)' },
-  { field: 'substitutes', icon: '🔄', labelAr: 'البدائل المتاحة', labelEn: 'Available Substitutes' },
-  { field: 'approvedUses', icon: '✅', labelAr: 'دواعي الاستعمال المعتمدة', labelEn: 'Approved Indications' },
-  { field: 'strengths', icon: '💊', labelAr: 'التراكيز والأشكال الصيدلانية', labelEn: 'Strengths & Forms' },
-  { field: 'dosingReference', icon: '📏', labelAr: 'مرجع الجرعات', labelEn: 'Dosing Reference' },
-  { field: 'pregnancyBreastfeeding', icon: '🤰', labelAr: 'الحمل والرضاعة', labelEn: 'Pregnancy & Lactation' },
-  { field: 'renalHepatic', icon: '🫘', labelAr: 'تعديل الكلى والكبد', labelEn: 'Renal & Hepatic Adjustment' },
-  { field: 'contraindications', icon: '🚫', labelAr: 'موانع الاستعمال', labelEn: 'Contraindications' },
-  { field: 'sideEffects', icon: '⚠️', labelAr: 'الآثار الجانبية', labelEn: 'Side Effects' },
-  { field: 'interactions', icon: '⚡', labelAr: 'التداخلات الدوائية والغذائية', labelEn: 'Interactions' },
+  { field: 'drugClass', icon: '', labelAr: 'الفئة الدوائية', labelEn: 'Pharmacological Class' },
+  { field: 'activeIngredients', icon: '', labelAr: 'المادة الفعالة', labelEn: 'Active Ingredient' },
+  { field: 'priceEgypt', icon: '', labelAr: 'الأسعار في مصر', labelEn: 'Prices in Egypt (EGP)' },
+  { field: 'substitutes', icon: '', labelAr: 'البدائل المتاحة', labelEn: 'Available Substitutes' },
+  { field: 'approvedUses', icon: '', labelAr: 'دواعي الاستعمال المعتمدة', labelEn: 'Approved Indications' },
+  { field: 'strengths', icon: '', labelAr: 'التراكيز والأشكال الصيدلانية', labelEn: 'Strengths & Forms' },
+  { field: 'dosingReference', icon: '', labelAr: 'مرجع الجرعات', labelEn: 'Dosing Reference' },
+  { field: 'pregnancyBreastfeeding', icon: '', labelAr: 'الحمل والرضاعة', labelEn: 'Pregnancy & Lactation' },
+  { field: 'renalHepatic', icon: '', labelAr: 'تعديل الكلى والكبد', labelEn: 'Renal & Hepatic Adjustment' },
+  { field: 'contraindications', icon: '', labelAr: 'موانع الاستعمال', labelEn: 'Contraindications' },
+  { field: 'sideEffects', icon: '', labelAr: 'الآثار الجانبية', labelEn: 'Side Effects' },
+  { field: 'interactions', icon: '', labelAr: 'التداخلات الدوائية والغذائية', labelEn: 'Interactions' },
 ];
 
 export default function CompareDrugs() {
@@ -181,13 +181,13 @@ export default function CompareDrugs() {
       <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <Link to="/">← {isAr ? 'الرئيسية' : 'Home'}</Link>
         <Link to="/medicines" className="btn ghost small">
-          💊 {isAr ? 'تصفح موسوعة دوايا الشاملة (26,572+ دواء)' : 'Browse Full DAWAYA DB (26,572+)'}
+           {isAr ? 'تصفح موسوعة دوايا الشاملة (26,572+ دواء)' : 'Browse Full DAWAYA DB (26,572+)'}
         </Link>
       </div>
 
       <header className="med-head">
         <h1>
-          ⚖️{' '}
+          {' '}
           {isAr
             ? 'المقارنة السريرية والدوائية الشاملة جنباً إلى جنب (DAWAYA 26,572+)'
             : 'Side-by-Side Clinical & Package Drug Comparison (DAWAYA 26,572+)'}
@@ -205,19 +205,19 @@ export default function CompareDrugs() {
           className={`btn ${mode === 'dawaya_all' ? '' : 'ghost'}`}
           onClick={() => setMode('dawaya_all')}
         >
-          🌐 {isAr ? 'مقارنة أي دواءين في السوق المصري (26,572 مستحضر)' : 'Compare Any 2 Egyptian Medicines (26,572 DB)'}
+           {isAr ? 'مقارنة أي دواءين في السوق المصري (26,572 مستحضر)' : 'Compare Any 2 Egyptian Medicines (26,572 DB)'}
         </button>
         <button
           className={`btn ${mode === 'packages' ? '' : 'ghost'}`}
           onClick={() => setMode('packages')}
         >
-          📦 {isAr ? 'مقارنة العبوات المرجعية الموثقة (267 عبوة)' : 'Compare Verified Reference Packages (267)'}
+           {isAr ? 'مقارنة العبوات المرجعية الموثقة (267 عبوة)' : 'Compare Verified Reference Packages (267)'}
         </button>
         <button
           className={`btn ${mode === 'ingredients' ? '' : 'ghost'}`}
           onClick={() => setMode('ingredients')}
         >
-          🧬 {isAr ? 'مقارنة المواد الفعالة سريرياً (74 مادة)' : 'Compare Active Ingredients Clinically (74)'}
+           {isAr ? 'مقارنة المواد الفعالة سريرياً (74 مادة)' : 'Compare Active Ingredients Clinically (74)'}
         </button>
       </div>
 
@@ -225,9 +225,9 @@ export default function CompareDrugs() {
       {mode === 'dawaya_all' && (
         <section className="stack">
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))' }}>
-            <div className="card" style={{ borderTop: '4px solid #138866' }}>
-              <label style={{ fontWeight: 800, display: 'block', marginBottom: '8px', color: '#008B99' }}>
-                1️⃣ {isAr ? 'ابحث واختر الدواء الأول (من 26,572 دواء):' : 'Search & Select First Medicine (from 26,572):'}
+            <div className="card" style={{ borderTop: '4px solid #0a6b4e' }}>
+              <label style={{ fontWeight: 800, display: 'block', marginBottom: '8px', color: '#0a6b4e' }}>
+                1 {isAr ? 'ابحث واختر الدواء الأول (من 26,572 دواء):' : 'Search & Select First Medicine (from 26,572):'}
               </label>
               <input
                 type="search"
@@ -264,8 +264,8 @@ export default function CompareDrugs() {
             </div>
 
             <div className="card" style={{ borderTop: '4px solid #24C8B8' }}>
-              <label style={{ fontWeight: 800, display: 'block', marginBottom: '8px', color: '#0d9488' }}>
-                2️⃣ {isAr ? 'ابحث واختر الدواء الثاني (من 26,572 دواء):' : 'Search & Select Second Medicine (from 26,572):'}
+              <label style={{ fontWeight: 800, display: 'block', marginBottom: '8px', color: '#0a6b4e' }}>
+                2 {isAr ? 'ابحث واختر الدواء الثاني (من 26,572 دواء):' : 'Search & Select Second Medicine (from 26,572):'}
               </label>
               <input
                 type="search"
@@ -316,15 +316,15 @@ export default function CompareDrugs() {
                 <h3 style={{ margin: '0 0 6px' }}>
                   {dwMedA.genericName.toLowerCase() === dwMedB.genericName.toLowerCase()
                     ? isAr
-                      ? '✅ حكم التكافؤ الدوائي: المستحضران يشتركان في نفس المادة الفعالة!'
-                      : '✅ Equivalence Verdict: Both medicines share the exact same active ingredient!'
+                      ? ' حكم التكافؤ الدوائي: المستحضران يشتركان في نفس المادة الفعالة!'
+                      : ' Equivalence Verdict: Both medicines share the exact same active ingredient!'
                     : isAr
-                    ? '⚠️ تنبيه سريري: المستحضران يحتويان على مادتين فعالتين مختلفتين — راجع الطبيب أو الصيدلي قبل الاستبدال'
-                    : '⚠️ Clinical Alert: Different Active Ingredients — Consult a physician or pharmacist before substituting'}
+                    ? ' تنبيه سريري: المستحضران يحتويان على مادتين فعالتين مختلفتين — راجع الطبيب أو الصيدلي قبل الاستبدال'
+                    : ' Clinical Alert: Different Active Ingredients — Consult a physician or pharmacist before substituting'}
                 </h3>
                 {dwMedA.priceEgp !== null && dwMedB.priceEgp !== null && dwMedA.priceEgp !== dwMedB.priceEgp && (
                   <p style={{ margin: 0, color: '#15803d', fontWeight: 800 }}>
-                    💰{' '}
+                    {' '}
                     {isAr
                       ? `فارق السعر الرسمي: ${Math.abs(dwMedA.priceEgp - dwMedB.priceEgp).toFixed(2)} ج.م لصالح «${
                           dwMedA.priceEgp < dwMedB.priceEgp ? dwMedA.brandNameAr : dwMedB.brandNameAr
@@ -341,10 +341,10 @@ export default function CompareDrugs() {
                   <thead>
                     <tr>
                       <th style={{ width: '22%' }}>{isAr ? 'وجه المقارنة' : 'Attribute'}</th>
-                      <th style={{ width: '39%', color: '#008B99' }}>
+                      <th style={{ width: '39%', color: '#0a6b4e' }}>
                         {dwMedA.brandNameAr} ({dwMedA.brandNameEn})
                       </th>
-                      <th style={{ width: '39%', color: '#0d9488' }}>
+                      <th style={{ width: '39%', color: '#0a6b4e' }}>
                         {dwMedB.brandNameAr} ({dwMedB.brandNameEn})
                       </th>
                     </tr>
@@ -400,24 +400,24 @@ export default function CompareDrugs() {
                       <td><b>{isAr ? 'مصفوفة التحذيرات السريرية الـ 7' : '7-Condition Warning Matrix'}</b></td>
                       <td>
                         <div className="row wrapRow" style={{ gap: '4px' }}>
-                          {dwMedA.warningsFlags.pregnancy && <span className="badge danger">🤰 {isAr ? 'الحمل' : 'Pregnancy'}</span>}
-                          {dwMedA.warningsFlags.lactation && <span className="badge warn">🍼 {isAr ? 'الرضاعة' : 'Lactation'}</span>}
-                          {dwMedA.warningsFlags.kidney && <span className="badge danger">🫘 {isAr ? 'الكلى' : 'Kidney'}</span>}
-                          {dwMedA.warningsFlags.liver && <span className="badge danger">🫀 {isAr ? 'الكبد' : 'Liver'}</span>}
-                          {dwMedA.warningsFlags.heart && <span className="badge danger">❤️ {isAr ? 'القلب' : 'Heart'}</span>}
-                          {dwMedA.warningsFlags.highBloodPressure && <span className="badge warn">🩸 {isAr ? 'الضغط' : 'BP'}</span>}
-                          {dwMedA.warningsFlags.diabetes && <span className="badge warn">🍬 {isAr ? 'السكري' : 'Diabetes'}</span>}
+                          {dwMedA.warningsFlags.pregnancy && <span className="badge danger"> {isAr ? 'الحمل' : 'Pregnancy'}</span>}
+                          {dwMedA.warningsFlags.lactation && <span className="badge warn"> {isAr ? 'الرضاعة' : 'Lactation'}</span>}
+                          {dwMedA.warningsFlags.kidney && <span className="badge danger"> {isAr ? 'الكلى' : 'Kidney'}</span>}
+                          {dwMedA.warningsFlags.liver && <span className="badge danger"> {isAr ? 'الكبد' : 'Liver'}</span>}
+                          {dwMedA.warningsFlags.heart && <span className="badge danger"> {isAr ? 'القلب' : 'Heart'}</span>}
+                          {dwMedA.warningsFlags.highBloodPressure && <span className="badge warn"> {isAr ? 'الضغط' : 'BP'}</span>}
+                          {dwMedA.warningsFlags.diabetes && <span className="badge warn"> {isAr ? 'السكري' : 'Diabetes'}</span>}
                         </div>
                       </td>
                       <td>
                         <div className="row wrapRow" style={{ gap: '4px' }}>
-                          {dwMedB.warningsFlags.pregnancy && <span className="badge danger">🤰 {isAr ? 'الحمل' : 'Pregnancy'}</span>}
-                          {dwMedB.warningsFlags.lactation && <span className="badge warn">🍼 {isAr ? 'الرضاعة' : 'Lactation'}</span>}
-                          {dwMedB.warningsFlags.kidney && <span className="badge danger">🫘 {isAr ? 'الكلى' : 'Kidney'}</span>}
-                          {dwMedB.warningsFlags.liver && <span className="badge danger">🫀 {isAr ? 'الكبد' : 'Liver'}</span>}
-                          {dwMedB.warningsFlags.heart && <span className="badge danger">❤️ {isAr ? 'القلب' : 'Heart'}</span>}
-                          {dwMedB.warningsFlags.highBloodPressure && <span className="badge warn">🩸 {isAr ? 'الضغط' : 'BP'}</span>}
-                          {dwMedB.warningsFlags.diabetes && <span className="badge warn">🍬 {isAr ? 'السكري' : 'Diabetes'}</span>}
+                          {dwMedB.warningsFlags.pregnancy && <span className="badge danger"> {isAr ? 'الحمل' : 'Pregnancy'}</span>}
+                          {dwMedB.warningsFlags.lactation && <span className="badge warn"> {isAr ? 'الرضاعة' : 'Lactation'}</span>}
+                          {dwMedB.warningsFlags.kidney && <span className="badge danger"> {isAr ? 'الكلى' : 'Kidney'}</span>}
+                          {dwMedB.warningsFlags.liver && <span className="badge danger"> {isAr ? 'الكبد' : 'Liver'}</span>}
+                          {dwMedB.warningsFlags.heart && <span className="badge danger"> {isAr ? 'القلب' : 'Heart'}</span>}
+                          {dwMedB.warningsFlags.highBloodPressure && <span className="badge warn"> {isAr ? 'الضغط' : 'BP'}</span>}
+                          {dwMedB.warningsFlags.diabetes && <span className="badge warn"> {isAr ? 'السكري' : 'Diabetes'}</span>}
                         </div>
                       </td>
                     </tr>
@@ -425,12 +425,12 @@ export default function CompareDrugs() {
                       <td><b>{isAr ? 'ملف الدواء الكامل' : 'Full Drug Profile'}</b></td>
                       <td>
                         <Link to={`/medicine/${dwMedA.id}`} className="btn small">
-                          📖 {isAr ? 'فتح الصفحة التفصيلية' : 'Open Detail Page'}
+                           {isAr ? 'فتح الصفحة التفصيلية' : 'Open Detail Page'}
                         </Link>
                       </td>
                       <td>
                         <Link to={`/medicine/${dwMedB.id}`} className="btn small">
-                          📖 {isAr ? 'فتح الصفحة التفصيلية' : 'Open Detail Page'}
+                           {isAr ? 'فتح الصفحة التفصيلية' : 'Open Detail Page'}
                         </Link>
                       </td>
                     </tr>
@@ -448,7 +448,7 @@ export default function CompareDrugs() {
           {/* Quick Presets */}
           <div className="card">
             <div className="small muted" style={{ marginBottom: '8px', fontWeight: 600 }}>
-              ⚡ {isAr ? 'مقارنات سريعة شائعة بضغطة واحدة:' : 'Quick Popular Comparisons:'}
+               {isAr ? 'مقارنات سريعة شائعة بضغطة واحدة:' : 'Quick Popular Comparisons:'}
             </div>
             <div className="row wrapRow" style={{ gap: '8px' }}>
               {quickPackagePresets.map((pr, idx) => (
@@ -470,7 +470,7 @@ export default function CompareDrugs() {
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))' }}>
             <div className="card" style={{ borderTop: '4px solid #0284c7' }}>
               <label style={{ fontWeight: 700, display: 'block', marginBottom: '8px', color: '#0284c7' }}>
-                1️⃣ {isAr ? 'المستحضر التجاري الأول:' : 'First Commercial Package:'}
+                1 {isAr ? 'المستحضر التجاري الأول:' : 'First Commercial Package:'}
               </label>
               <SmartNativeSelect value={pkgIdA} onChange={(e) => setPkgIdA(e.target.value)}>
                 {EGYPTIAN_COMMERCIAL_PRODUCTS.map((p) => (
@@ -483,9 +483,9 @@ export default function CompareDrugs() {
               </SmartNativeSelect>
             </div>
 
-            <div className="card" style={{ borderTop: '4px solid #0d9488' }}>
-              <label style={{ fontWeight: 700, display: 'block', marginBottom: '8px', color: '#0d9488' }}>
-                2️⃣ {isAr ? 'المستحضر التجاري الثاني:' : 'Second Commercial Package:'}
+            <div className="card" style={{ borderTop: '4px solid #0a6b4e' }}>
+              <label style={{ fontWeight: 700, display: 'block', marginBottom: '8px', color: '#0a6b4e' }}>
+                2 {isAr ? 'المستحضر التجاري الثاني:' : 'Second Commercial Package:'}
               </label>
               <SmartNativeSelect value={pkgIdB} onChange={(e) => setPkgIdB(e.target.value)}>
                 {EGYPTIAN_COMMERCIAL_PRODUCTS.map((p) => (
@@ -513,19 +513,19 @@ export default function CompareDrugs() {
             <h3 style={{ margin: '0 0 6px' }}>
               {packageVerdict.exactMatch
                 ? isAr
-                  ? '✅ حكم التكافؤ الصيدلاني: مثيلان متطابقان تماماً (نفس المادة الفعالة والتركيز والشكل الصيدلاني)'
-                  : '✅ Equivalence Verdict: Exact Generic Equivalents (Identical Ingredient, Strength & Dosage Form)'
+                  ? ' حكم التكافؤ الصيدلاني: مثيلان متطابقان تماماً (نفس المادة الفعالة والتركيز والشكل الصيدلاني)'
+                  : ' Equivalence Verdict: Exact Generic Equivalents (Identical Ingredient, Strength & Dosage Form)'
                 : packageVerdict.sameIng
                 ? isAr
-                  ? 'ℹ️ حكم التكافؤ: نفس المادة الفعالة ولكن يختلفان في التركيز أو الشكل الصيدلاني'
-                  : 'ℹ️ Equivalence Verdict: Same Active Ingredient, Different Strength or Dosage Form'
+                  ? 'ℹ حكم التكافؤ: نفس المادة الفعالة ولكن يختلفان في التركيز أو الشكل الصيدلاني'
+                  : 'ℹ Equivalence Verdict: Same Active Ingredient, Different Strength or Dosage Form'
                 : isAr
-                ? '⚠️ تنبيه سريري: هذان المستحضران يحتويان على مادتين فعالتين مختلفتين — لا يُستبدل أحدهما بالآخر إلا بقرار الطبيب'
-                : '⚠️ Clinical Alert: Different Active Ingredients — Do Not Substitute Without Physician Approval'}
+                ? ' تنبيه سريري: هذان المستحضران يحتويان على مادتين فعالتين مختلفتين — لا يُستبدل أحدهما بالآخر إلا بقرار الطبيب'
+                : ' Clinical Alert: Different Active Ingredients — Do Not Substitute Without Physician Approval'}
             </h3>
             {packageVerdict.priceDiff !== null && packageVerdict.priceDiff > 0 && packageVerdict.cheaperPkg && (
               <p style={{ margin: 0, color: '#15803d', fontWeight: 700 }}>
-                💰{' '}
+                {' '}
                 {isAr
                   ? `فارق السعر: اختيار «${packageVerdict.cheaperPkg.tradeNameAr}» يوفر ${packageVerdict.priceDiff.toFixed(2)} جنيه مصري في العبوة الواحدة.`
                   : `Cost Difference: Choosing "${packageVerdict.cheaperPkg.tradeNameEn}" saves ${packageVerdict.priceDiff.toFixed(2)} EGP per pack.`}
@@ -542,7 +542,7 @@ export default function CompareDrugs() {
                   <th style={{ width: '38%', color: '#0284c7' }}>
                     {isAr ? pkgA.tradeNameAr : pkgA.tradeNameEn}
                   </th>
-                  <th style={{ width: '38%', color: '#0d9488' }}>
+                  <th style={{ width: '38%', color: '#0a6b4e' }}>
                     {isAr ? pkgB.tradeNameAr : pkgB.tradeNameEn}
                   </th>
                 </tr>
@@ -626,12 +626,12 @@ export default function CompareDrugs() {
                   <td><b>{isAr ? 'المرجع السريري الكامل' : 'Clinical Monograph'}</b></td>
                   <td>
                     <Link to={`/medicine/${pkgA.activeIngredientId}`} className="btn ghost small">
-                      📖 {isAr ? 'فتح النشرة السريرية' : 'Open Monograph'}
+                       {isAr ? 'فتح النشرة السريرية' : 'Open Monograph'}
                     </Link>
                   </td>
                   <td>
                     <Link to={`/medicine/${pkgB.activeIngredientId}`} className="btn ghost small">
-                      📖 {isAr ? 'فتح النشرة السريرية' : 'Open Monograph'}
+                       {isAr ? 'فتح النشرة السريرية' : 'Open Monograph'}
                     </Link>
                   </td>
                 </tr>
@@ -647,7 +647,7 @@ export default function CompareDrugs() {
           {/* Quick Clinical Presets */}
           <div className="card">
             <div className="small muted" style={{ marginBottom: '8px', fontWeight: 600 }}>
-              ⚡ {isAr ? 'مقارنات سريرية سريعة:' : 'Quick Clinical Comparisons:'}
+               {isAr ? 'مقارنات سريرية سريعة:' : 'Quick Clinical Comparisons:'}
             </div>
             <div className="row wrapRow" style={{ gap: '8px' }}>
               {quickClinicalPresets.map((pr, idx) => (
@@ -669,7 +669,7 @@ export default function CompareDrugs() {
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))' }}>
             <div className="card" style={{ borderTop: '4px solid #0284c7' }}>
               <label style={{ fontWeight: 700, display: 'block', marginBottom: '8px', color: '#0284c7' }}>
-                1️⃣ {isAr ? 'المادة الفعالة الأولى:' : 'First Active Ingredient:'}
+                1 {isAr ? 'المادة الفعالة الأولى:' : 'First Active Ingredient:'}
               </label>
               <SmartNativeSelect value={medIdA} onChange={(e) => setMedIdA(e.target.value)}>
                 {ALL_LOCAL_MEDICINES.map((m) => (
@@ -680,9 +680,9 @@ export default function CompareDrugs() {
               </SmartNativeSelect>
             </div>
 
-            <div className="card" style={{ borderTop: '4px solid #0d9488' }}>
-              <label style={{ fontWeight: 700, display: 'block', marginBottom: '8px', color: '#0d9488' }}>
-                2️⃣ {isAr ? 'المادة الفعالة الثانية:' : 'Second Active Ingredient:'}
+            <div className="card" style={{ borderTop: '4px solid #0a6b4e' }}>
+              <label style={{ fontWeight: 700, display: 'block', marginBottom: '8px', color: '#0a6b4e' }}>
+                2 {isAr ? 'المادة الفعالة الثانية:' : 'Second Active Ingredient:'}
               </label>
               <SmartNativeSelect value={medIdB} onChange={(e) => setMedIdB(e.target.value)}>
                 {ALL_LOCAL_MEDICINES.map((m) => (
@@ -708,7 +708,7 @@ export default function CompareDrugs() {
                       </span>
                     )}
                   </th>
-                  <th style={{ width: '40%', minWidth: '240px', color: '#0d9488' }}>
+                  <th style={{ width: '40%', minWidth: '240px', color: '#0a6b4e' }}>
                     <div style={{ fontSize: '1.05rem' }}>{pick(medB.genericName, lang)}</div>
                     {ingMetaB && (
                       <span className="badge" style={{ marginTop: '4px' }}>
