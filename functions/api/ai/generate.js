@@ -8,15 +8,116 @@
  * 3. Groq API Key (gsk_... -> Llama 4 Scout Vision / Whisper Audio / Llama 3.3).
  */
 const ipWindowMap = new Map();
-const MAX_REQ_PER_IP_PER_MIN = 35;
+const MAX_REQ_PER_IP_PER_MIN = 35; // signed-in caller
+const MAX_ANON_REQ_PER_IP_PER_MIN = 8; // signed-out visitor
+const MAX_ANON_REQ_PER_IP_PER_DAY = 60;
+const FIREBASE_PROJECT_ID = 'dawaya-343f8';
+const JWK_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+const ALLOWED_APP_HOSTS = new Set(['dawaya.pages.dev', 'mmo277.github.io', 'localhost', '127.0.0.1']);
+let jwksCache = { at: 0, keys: null };
+
+// Signed-out visitors get a small daily budget per IP, so a script cannot farm the key.
+const anonDayMap = new Map();
+function checkAnonDailyBudget(ip) {
+  const today = new Date().toISOString().slice(0, 10);
+  const rec = anonDayMap.get(ip);
+  if (!rec || rec.day !== today) {
+    anonDayMap.set(ip, { day: today, count: 1 });
+    return true;
+  }
+  if (rec.count >= MAX_ANON_REQ_PER_IP_PER_DAY) return false;
+  rec.count += 1;
+  return true;
+}
+
+function hostAllowed(value) {
+  try {
+    const u = new URL(String(value));
+    if (u.protocol === 'capacitor:' || u.protocol === 'ionic:') return true;
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') return false;
+    return ALLOWED_APP_HOSTS.has(u.hostname) || u.hostname.endsWith('.dawaya.pages.dev');
+  } catch {
+    return false;
+  }
+}
+
+function isAppRequest(request) {
+  const origin = request.headers.get('Origin');
+  if (origin && hostAllowed(origin)) return true;
+  const referer = request.headers.get('Referer');
+  if (referer && hostAllowed(referer)) return true;
+  return false;
+}
+
+function base64UrlToBytes(b64u) {
+  const b64 = String(b64u).replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((String(b64u).length + 3) % 4);
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+async function loadJwks() {
+  const now = Date.now();
+  if (jwksCache.keys && now - jwksCache.at < 3600 * 1000) return jwksCache.keys;
+  const resp = await fetch(JWK_URL);
+  if (!resp.ok) throw new Error('JWKS_UNAVAILABLE');
+  const data = await resp.json();
+  const keys = Array.isArray(data?.keys) ? data.keys : [];
+  jwksCache = { at: now, keys };
+  return keys;
+}
+
+/** Verifies a Firebase ID token against Google's public keys. Returns the uid, or null. */
+async function verifyFirebaseIdToken(idToken) {
+  try {
+    const parts = String(idToken || '').split('.');
+    if (parts.length !== 3) return null;
+    const [headerB64, payloadB64, sigB64] = parts;
+    const header = JSON.parse(new TextDecoder().decode(base64UrlToBytes(headerB64)));
+    const payload = JSON.parse(new TextDecoder().decode(base64UrlToBytes(payloadB64)));
+    if (header?.alg !== 'RS256') return null;
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (!payload?.sub || typeof payload.sub !== 'string') return null;
+    if (payload.aud !== FIREBASE_PROJECT_ID) return null;
+    if (payload.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`) return null;
+    if (!payload.exp || Number(payload.exp) < nowSec) return null;
+    if (payload.iat && Number(payload.iat) > nowSec + 120) return null;
+    const keys = await loadJwks();
+    const candidates = keys.filter((k) => !header.kid || k.kid === header.kid);
+    for (const jwk of candidates) {
+      try {
+        const key = await crypto.subtle.importKey(
+          'jwk',
+          { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: 'RS256', ext: true },
+          { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
+          false,
+          ['verify']
+        );
+        const ok = await crypto.subtle.verify(
+          'RSASSA-PKCS1-v1_5',
+          key,
+          base64UrlToBytes(sigB64),
+          new TextEncoder().encode(`${headerB64}.${payloadB64}`)
+        );
+        if (ok) return payload.sub;
+      } catch {
+        /* try the next key */
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
 let cachedDiscoveredModels = null;
 let cachedModelsTimestamp = 0;
 
-function checkEdgeRateLimit(ip) {
+function checkEdgeRateLimit(ip, maxPerMinute = MAX_REQ_PER_IP_PER_MIN) {
   const now = Date.now();
   const prev = ipWindowMap.get(ip) || [];
   const recent = prev.filter((t) => now - t < 60000);
-  if (recent.length >= MAX_REQ_PER_IP_PER_MIN) return false;
+  if (recent.length >= maxPerMinute) return false;
   recent.push(now);
   ipWindowMap.set(ip, recent);
   return true;
@@ -277,7 +378,29 @@ export async function onRequestPost(context) {
     context.request.headers.get('x-forwarded-for') ||
     'unknown';
 
-  if (!checkEdgeRateLimit(clientIp)) {
+  // A signed-in caller (valid Firebase ID token) keeps the normal budget. Anyone else
+  // must at least be the app itself calling from a browser, and gets a small daily
+  // budget, so a bare script cannot spend the model key.
+  const authHeader = context.request.headers.get('Authorization') || '';
+  const idToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  const signedInUid = idToken ? await verifyFirebaseIdToken(idToken) : null;
+
+  if (!signedInUid) {
+    if (!isAppRequest(context.request)) {
+      return new Response(JSON.stringify({ error: 'BROWSER_ONLY' }), {
+        status: 403,
+        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+      });
+    }
+    if (!checkAnonDailyBudget(clientIp)) {
+      return new Response(JSON.stringify({ error: 'ANONYMOUS_DAILY_LIMIT' }), {
+        status: 429,
+        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+      });
+    }
+  }
+
+  if (!checkEdgeRateLimit(clientIp, signedInUid ? MAX_REQ_PER_IP_PER_MIN : MAX_ANON_REQ_PER_IP_PER_MIN)) {
     return new Response(JSON.stringify({ error: 'RATE_LIMIT_EXCEEDED' }), {
       status: 429,
       headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
