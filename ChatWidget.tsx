@@ -310,7 +310,7 @@ export default function ChatWidget() {
       closeWidget: () => setIsOpen(false),
     });
     if (cmdRes.handled) {
-      setMsgs((m) => [...m, { id: `msg-${Date.now()}-cmd`, who: 'bot', text: cmdRes.replyText, date }]);
+      setMsgs((m) => [...m, { id: `msg-${Date.now()}-cmd`, who: 'bot', text: cmdRes.replyText, date, isAi: true }]);
       setLoading(false);
       return;
     }
@@ -319,7 +319,7 @@ export default function ChatWidget() {
     const inChatLocalReply = tryAnswerLocallyWithMemory(text, localDbMeds, chatMemoryRef.current);
     if (inChatLocalReply.handled) {
       chatMemoryRef.current = inChatLocalReply.updatedMemory;
-      setMsgs((m) => [...m, { id: `msg-${Date.now()}-local`, who: 'bot', text: inChatLocalReply.replyText, date }]);
+      setMsgs((m) => [...m, { id: `msg-${Date.now()}-local`, who: 'bot', text: inChatLocalReply.replyText, date, isAi: true }]);
       setLoading(false);
       return;
     }
