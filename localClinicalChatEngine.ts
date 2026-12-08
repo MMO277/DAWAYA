@@ -10,6 +10,7 @@
  * automatically resolve against the exact medicines just discussed!
  */
 
+import { applyGate, emergencyLine, isUnanswerableQuestion, CLOSE_AR, UNKNOWN_REPLY_AR } from './clinicalGate';
 import {
  DawayaCompactIndexItem,
  getDawayaClassifiedAlternatives,
@@ -187,6 +188,11 @@ export function tryAnswerLocallyWithMemory(
  return { handled: false, replyText: '', updatedMemory: memory };
  }
 
+ // 0) Fixed answer for questions about the live world: never guess a score, a price or the weather.
+ if (isUnanswerableQuestion(q)) {
+ return { handled: true, updatedMemory: memory, replyText: UNKNOWN_REPLY_AR };
+ }
+
  const activeList =
  memory.lastRecommendedMeds.length > 0
  ? memory.lastRecommendedMeds
@@ -291,6 +297,26 @@ export function tryAnswerLocallyWithMemory(
  for (const prof of SYMPTOM_PROFILES) {
  if (prof.pattern.test(q)) {
  const meds = pickRealMedsForKeywords(allMeds, prof.preferredKeywords);
+ const emergency = emergencyLine(q);
+ const gate = applyGate(q, meds as unknown as Record<string, unknown>[]);
+ const gatedMeds = gate.kept as unknown as typeof meds;
+ const safeMeds = gatedMeds.slice(0, 3);
+ const gateBlocks: string[] = [];
+ if (emergency) gateBlocks.push(emergency);
+ if (gate.leadAr && !emergency) gateBlocks.push(gate.leadAr);
+ if (!emergency) {
+ gateBlocks.push(`**التقييم المبدئي:** ${prof.titleAr}\n${prof.explanationAr}`);
+ gateBlocks.push(
+ safeMeds.length
+ ? `**الأنسب في حالتك:**\n${safeMeds.map((m, i) => formatMedLine(m, i)).join('\n')}`
+ : 'مفيش دواء مناسب في القائمة اللي عندي بعد استبعاد اللي مش مناسب لحالتك — اسأل الصيدلي قبل أي حاجة.'
+ );
+ gateBlocks.push(prof.redFlagAr);
+ } else {
+ gateBlocks.push('متديلهوش أي دوا دلوقتي قبل ما حد يشوفه.');
+ gateBlocks.push('ولو التشنج وقف، لسه لازم طبيب يشوفه النهاردة.');
+ }
+ if (!emergency) gateBlocks.push(CLOSE_AR);
  if (meds.length > 0) {
  return {
  handled: true,
@@ -299,9 +325,7 @@ export function tryAnswerLocallyWithMemory(
  lastRecommendedMeds: meds,
  lastSingleMed: meds[0],
  },
- replyText: `**التقييم المبدئي:** ${prof.titleAr}\n${prof.explanationAr}\n\n **أشهر الخيارات المسجّلة في موسوعة دوايا:**\n${meds
- .map((m, i) => formatMedLine(m, i))
- .join('\n')}\n\n ${prof.redFlagAr}\n\n تقدر تسألني دلوقتي: «إيه الأفضل فيهم؟» أو «إيه الأرخص؟» أو «ينفع للحامل / لمريض الضغط؟»`,
+ replyText: gateBlocks.join('\n\n'),
  };
  }
  }
