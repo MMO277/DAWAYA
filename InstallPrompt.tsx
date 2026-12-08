@@ -132,8 +132,8 @@ export default function InstallPrompt() {
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
         <div style={{ flex: '1 1 200px', fontWeight: 700 }}>
           {ios
-            ? (ar ? '📲 على iPhone: اضغط زر المشاركة (Share) ثم «إضافة إلى الشاشة الرئيسية».' : '📲 On iPhone: tap Share, then “Add to Home Screen”.')
-            : (ar ? '📱 ثبّت تطبيق «دوايا | DAWAYA» على هاتفك للتشغيل بدون إنترنت ومنبه الجرعات:' : '📱 Install the DAWAYA App for full offline access & exact dose alarms:')}
+            ? (ar ? ' على iPhone: اضغط زر المشاركة (Share) ثم «إضافة إلى الشاشة الرئيسية».' : ' On iPhone: tap Share, then “Add to Home Screen”.')
+            : (ar ? ' ثبّت تطبيق «دوايا | DAWAYA» على هاتفك للتشغيل بدون إنترنت ومنبه الجرعات:' : ' Install the DAWAYA App for full offline access & exact dose alarms:')}
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           {!ios && (
@@ -152,7 +152,7 @@ export default function InstallPrompt() {
                 whiteSpace: 'nowrap',
               }}
             >
-              {ar ? '⚡ تثبيت فوري على الموبايل' : '⚡ Instant Install'}
+              {ar ? ' تثبيت فوري على الموبايل' : ' Instant Install'}
             </button>
           )}
           {!ios && (
@@ -173,7 +173,7 @@ export default function InstallPrompt() {
                 whiteSpace: 'nowrap',
               }}
             >
-              {ar ? '📥 تحميل APK' : '📥 Download APK'}
+              {ar ? ' تحميل APK' : ' Download APK'}
             </a>
           )}
           <button
@@ -189,7 +189,7 @@ export default function InstallPrompt() {
               paddingInline: 4,
             }}
           >
-            ✕
+            
           </button>
         </div>
       </div>
@@ -207,13 +207,13 @@ export default function InstallPrompt() {
         >
           {ar ? (
             <>
-              <div>✅ <b>الطريقة الأسرع (تثبيت مباشر بدون أخطاء الحماية):</b> من قائمة متصفح Chrome العلوية <b>(⋮)</b> اختر <b>«تثبيت التطبيق / Install app»</b> أو <b>«الإضافة إلى الشاشة الرئيسية»</b>.</div>
-              <div style={{ marginTop: 4 }}>💡 <b>عند تثبيت ملف الـ APK:</b> إذا ظهرت رسالة <i>«التطبيق غير مثبت»</i> احذف أي نسخة قديمة من التطبيق أولاً، أو اضغط <b>«مزيد من التفاصيل ← التثبيت على أي حال»</b> في نافذة Play Protect.</div>
+              <div> <b>الطريقة الأسرع (تثبيت مباشر بدون أخطاء الحماية):</b> من قائمة متصفح Chrome العلوية <b>(⋮)</b> اختر <b>«تثبيت التطبيق / Install app»</b> أو <b>«الإضافة إلى الشاشة الرئيسية»</b>.</div>
+              <div style={{ marginTop: 4 }}> <b>عند تثبيت ملف الـ APK:</b> إذا ظهرت رسالة <i>«التطبيق غير مثبت»</i> احذف أي نسخة قديمة من التطبيق أولاً، أو اضغط <b>«مزيد من التفاصيل ← التثبيت على أي حال»</b> في نافذة Play Protect.</div>
             </>
           ) : (
             <>
-              <div>✅ <b>Fastest Install:</b> Open browser menu <b>(⋮)</b> and tap <b>“Install app”</b> or <b>“Add to Home screen”</b>.</div>
-              <div style={{ marginTop: 4 }}>💡 <b>If installing APK:</b> Uninstall any older version first, or tap <b>“More details → Install anyway”</b> if Play Protect prompts.</div>
+              <div> <b>Fastest Install:</b> Open browser menu <b>(⋮)</b> and tap <b>“Install app”</b> or <b>“Add to Home screen”</b>.</div>
+              <div style={{ marginTop: 4 }}> <b>If installing APK:</b> Uninstall any older version first, or tap <b>“More details → Install anyway”</b> if Play Protect prompts.</div>
             </>
           )}
         </div>

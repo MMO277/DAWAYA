@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import VoiceDoctorCallModal from './VoiceDoctorCallModal';
 import { pick, tr } from './types';
@@ -499,8 +500,8 @@ export default function ChatWidget() {
           id: `msg-${Date.now()}-file-user`,
           who: 'me',
           text: isAr
-            ? `📎 رفعت مستند (${multiCompressed.pageCount} صفحة): ${multiCompressed.combinedFileName}`
-            : `📎 Attached medical document (${multiCompressed.pageCount} page(s)): ${multiCompressed.combinedFileName}`,
+            ? ` رفعت مستند (${multiCompressed.pageCount} صفحة): ${multiCompressed.combinedFileName}`
+            : ` Attached medical document (${multiCompressed.pageCount} page(s)): ${multiCompressed.combinedFileName}`,
           attachmentPreviewUrl: multiCompressed.previewDataUrl,
           attachmentFileName: multiCompressed.combinedFileName,
           date,
@@ -566,8 +567,8 @@ export default function ChatWidget() {
           id: `msg-${Date.now()}-doc-fail`,
           who: 'bot',
           text: isAr
-            ? '⚠️ معلش، معرفتش أقرأ الصورة دي كويس. جرب تصورها تاني في إضاءة أوضح.'
-            : '⚠️ Could not analyze the attached image. Please try again with a clearer image.',
+            ? ' معلش، معرفتش أقرأ الصورة دي كويس. جرب تصورها تاني في إضاءة أوضح.'
+            : ' Could not analyze the attached image. Please try again with a clearer image.',
           date,
           isAi: true,
         },
@@ -645,7 +646,7 @@ export default function ChatWidget() {
     const date = new Date().toLocaleDateString(isAr ? 'ar-EG' : 'en-GB');
     setMsgs((prev) => [
       ...prev,
-      { id: `${Date.now()}-u`, who: 'me', text: isAr ? '🎙️ رسالة صوتية مسجلة...' : '🎙️ Voice message...' },
+      { id: `${Date.now()}-u`, who: 'me', text: isAr ? ' رسالة صوتية مسجلة...' : ' Voice message...' },
     ]);
     try {
       const history: ChatMessage[] = msgs.slice(-6).map((m) => ({ who: m.who, text: m.text }));
@@ -654,8 +655,8 @@ export default function ChatWidget() {
       setMsgs((prev) => {
         const updated = [...prev];
         for (let i = updated.length - 1; i >= 0; i--) {
-          if (updated[i].who === 'me' && updated[i].text.startsWith('🎙️')) {
-            if (transcript) updated[i] = { ...updated[i], text: `🎙️ ${transcript}` };
+          if (updated[i].who === 'me' && updated[i].text.startsWith('')) {
+            if (transcript) updated[i] = { ...updated[i], text: ` ${transcript}` };
             break;
           }
         }
@@ -760,7 +761,7 @@ export default function ChatWidget() {
                   boxShadow: '0 4px 14px rgba(11,60,93,0.4)',
                 }}
               >
-                🤖
+                <Icon name="sparkles" size={20} />
               </button>
               <button
                 type="button"
@@ -831,7 +832,7 @@ export default function ChatWidget() {
                 }}
                 aria-label={isAr ? 'افتح المساعد الصحي الذكي' : 'Open Personal Health Assistant'}
               >
-                <span className="fab-icon" style={{ fontSize: '1.1rem' }}>🤖</span>
+                <span className="fab-icon" style={{ display: 'inline-flex' }}><Icon name="sparkles" size={20} /></span>
                 <span className="fab-label">
                   {isAr ? 'المساعد الصحي الذكي' : 'AI Health Assistant'}
                 </span>
@@ -860,14 +861,14 @@ export default function ChatWidget() {
               onClick={() => setSosOpen(false)}
               aria-label="Close SOS"
             >
-              ✕
+              
             </button>
           </div>
 
           <div className="popup-body stack" style={{ padding: '16px' }}>
             <div className="alert urgent" style={{ margin: 0 }}>
               <strong>
-                ⚠️ {isAr ? 'أعراض الصدمة التحسسية الطارئة (Anaphylaxis):' : 'Emergency Anaphylaxis Signs:'}
+                 {isAr ? 'أعراض الصدمة التحسسية الطارئة (Anaphylaxis):' : 'Emergency Anaphylaxis Signs:'}
               </strong>
               <ul style={{ margin: '6px 0 0', paddingInlineStart: '18px', fontSize: '0.9rem' }}>
                 <li>
@@ -937,7 +938,7 @@ export default function ChatWidget() {
                 }}
               >
                 <option value="AUTO">
-                  📍{' '}
+                  {' '}
                   {tr(
                     lang,
                     'تحديد تلقائي للموقع',
@@ -966,7 +967,7 @@ export default function ChatWidget() {
                 padding: '12px',
               }}
             >
-              📞{' '}
+              {' '}
               {tr(
                 lang,
                 `كلم الإسعاف فوراً — ${countryName} (${emergency.number})`,
@@ -982,7 +983,7 @@ export default function ChatWidget() {
               onClick={() => setSosOpen(false)}
               style={{ textAlign: 'center' }}
             >
-              📋{' '}
+              {' '}
               {isAr
                 ? 'افتح دليل الآثار الجانبية وخطوات الإسعاف الكاملة'
                 : 'Open Full Side Effects & First-Aid Guide'}
@@ -995,7 +996,7 @@ export default function ChatWidget() {
         <div className="chat-popup" role="dialog" aria-modal="true">
           <div className="popup-head" style={{ padding: '10px 12px', gap: '8px', flexShrink: 0 }}>
             <div className="popup-title" style={{ minWidth: 0, flex: 1, gap: '8px' }}>
-              <span className="head-avatar" style={{ width: '32px', height: '32px', fontSize: '1.2rem', flexShrink: 0 }}>🤖</span>
+              <span className="head-avatar" style={{ width: '32px', height: '32px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icon name="sparkles" size={18} /></span>
               <div style={{ minWidth: 0 }}>
                 <b style={{ fontSize: '0.9rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {isAr ? 'مساعد دوايا الذكي' : 'DAWAYA AI Assistant'}
@@ -1003,7 +1004,7 @@ export default function ChatWidget() {
                 <div className="online-status">
                   <span className="status-dot"></span>
                   <small style={{ fontSize: '0.72rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    {isAr ? 'قارئ الروشتات والاستشارات 📎' : 'Rx Reader & Medical AI'}
+                    {isAr ? 'قارئ الروشتات والاستشارات ' : 'Rx Reader & Medical AI'}
                   </small>
                 </div>
               </div>
@@ -1016,7 +1017,7 @@ export default function ChatWidget() {
                 style={{ background: '#10b981', color: '#ffffff', borderColor: '#059669' }}
                 title={isAr ? 'مكالمة صوتية مع الطبيب' : 'Voice Call'}
               >
-                📞
+                
               </button>
               {msgs.length > 0 && (
                 <button
@@ -1028,7 +1029,7 @@ export default function ChatWidget() {
                   }}
                   title={isAr ? 'مسح المحادثة' : 'Clear Chat'}
                 >
-                  🗑️
+                  
                 </button>
               )}
               <Link
@@ -1051,7 +1052,7 @@ export default function ChatWidget() {
                 }}
                 aria-label="Close chat"
               >
-                ✕
+                
               </button>
             </div>
           </div>
@@ -1060,8 +1061,8 @@ export default function ChatWidget() {
             {msgs.length === 0 && (
               <div className="msg bot">
                 {isAr
-                  ? 'يا هلا بيك! أنا مساعدك الصحي الشخصي. كلمني بالمصري براحتك خالص؛ قولي مثلاً: «عندي حساسية من البنسلين»، «عندي سكر ضيفه في ملفي»، «وزني 75 كيلو»، «فكرني آخد أوجمنتين الساعة 8»، أو ارفع صورة روشتتك من زرار 📎 وأنا هظبطلك كل حاجة!'
-                  : 'Hello! I am your Personal Health Assistant. Ask me about any antibiotic, upload a prescription/lab image via 📎, or give commands like "Add my penicillin allergy", "Add diabetes to my health profile", or "Remind me to take Augmentin at 8 AM".'}
+                  ? 'يا هلا بيك! أنا مساعدك الصحي الشخصي. كلمني بالمصري براحتك خالص؛ قولي مثلاً: «عندي حساسية من البنسلين»، «عندي سكر ضيفه في ملفي»، «وزني 75 كيلو»، «فكرني آخد أوجمنتين الساعة 8»، أو ارفع صورة روشتتك من زرار  وأنا هظبطلك كل حاجة!'
+                  : 'Hello! I am your Personal Health Assistant. Ask me about any antibiotic, upload a prescription/lab image via , or give commands like "Add my penicillin allergy", "Add diabetes to my health profile", or "Remind me to take Augmentin at 8 AM".'}
               </div>
             )}
 
@@ -1109,8 +1110,8 @@ export default function ChatWidget() {
                             : 'Proposed Health Action'
                           : m.isSystemActionResult
                             ? isAr
-                              ? '📋 من ملفك الصحي'
-                              : '📋 Saved Patient Record'
+                              ? ' من ملفك الصحي'
+                              : ' Saved Patient Record'
                             : isAr
                               ? 'مساعدك الصيدلاني الذكي'
                               : 'AI Health Assistant'}
@@ -1121,7 +1122,7 @@ export default function ChatWidget() {
                           className="chip"
                           onClick={() => speakText(plainText, lang)}
                         >
-                          🔊
+                          
                         </button>
                       )}
                     </div>
@@ -1157,7 +1158,7 @@ export default function ChatWidget() {
                           marginBottom: '8px',
                         }}
                       >
-                        🩺 {isAr ? 'أسئلة الطبيب الذكي التفاعلية لتحديد السبب بدقة (اضغط على حالتك):' : 'Interactive AI Doctor Triage Questions (Tap your case):'}
+                         {isAr ? 'أسئلة الطبيب الذكي التفاعلية لتحديد السبب بدقة (اضغط على حالتك):' : 'Interactive AI Doctor Triage Questions (Tap your case):'}
                       </div>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                         {m.followUpPrompts.map((fp, idx) => (
@@ -1217,7 +1218,7 @@ export default function ChatWidget() {
                                 boxShadow: '0 2px 6px rgba(13, 31, 56, 0.15)',
                               }}
                             >
-                              {hasEmoji ? lbl : `💊 ${lbl}`}
+                              {hasEmoji ? lbl : ` ${lbl}`}
                             </Link>
                           );
                         })}
@@ -1252,7 +1253,7 @@ export default function ChatWidget() {
                       className="chip"
                       onClick={() => speakText(plainText, lang)}
                     >
-                      🔊
+                      
                     </button>
                   </div>
                 </div>
@@ -1262,7 +1263,7 @@ export default function ChatWidget() {
             {uploadProgress !== null && (
               <div className="msg bot loading-msg">
                 <div style={{ fontWeight: 700, marginBottom: '4px' }}>
-                  🔍{' '}
+                  {' '}
                   {isAr
                     ? `بقرألك الصورة وبجهز البيانات (${uploadProgress}%)...`
                     : `Analyzing medical document (${uploadProgress}%)...`}
@@ -1289,7 +1290,7 @@ export default function ChatWidget() {
 
             {loading && uploadProgress === null && (
               <div className="msg bot loading-msg">
-                <span className="dot-pulse">● ● ●</span>{' '}
+                <span className="dot-pulse">  </span>{' '}
                 {isAr ? 'ثانية واحدة بجهزلك الرد...' : 'Processing...'}
               </div>
             )}
@@ -1352,7 +1353,7 @@ export default function ChatWidget() {
               disabled={loading}
               style={{ padding: '6px 10px' }}
             >
-              📎
+              
             </button>
             <button
               type="button"
@@ -1365,7 +1366,7 @@ export default function ChatWidget() {
                 color: listening ? '#dc2626' : undefined,
               }}
             >
-              {listening ? '⏹️' : '🎤'}
+              {listening ? '' : ''}
             </button>
             <input
               value={q}

@@ -40,8 +40,8 @@ const MEAL_RULE_LABELS: Record<MealInstructionKey, Bi> = {
     en: ' Immediately after a meal (reduces stomach upset)',
   },
   empty_stomach: {
-    ar: '⏳ على معدة فارغة (قبل الأكل بنصف ساعة أو ساعة)',
-    en: '⏳ Empty stomach (30-60 min before food)',
+    ar: ' على معدة فارغة (قبل الأكل بنصف ساعة أو ساعة)',
+    en: ' Empty stomach (30-60 min before food)',
   },
   with_water_upright: {
     ar: ' مع كوب ماء كامل وعدم الاستلقاء لمدة 30 دقيقة',
@@ -399,8 +399,8 @@ export default function DailyScheduleGenerator() {
   // Build WhatsApp share text
   const whatsappShareText = useMemo(() => {
     const header = isAr
-      ? ` *جدول مواعيد الأدوية اليومي (دوايا | DAWAYA)*${patientName.trim() ? ` — ${patientName.trim()}` : ''}\n━━━━━━━━━━━━━━`
-      : ` *Daily Medication Schedule (DAWAYA)*${patientName.trim() ? ` — ${patientName.trim()}` : ''}\n━━━━━━━━━━━━━━`;
+      ? ` *جدول مواعيد الأدوية اليومي (دوايا | DAWAYA)*${patientName.trim() ? ` — ${patientName.trim()}` : ''}\n`
+      : ` *Daily Medication Schedule (DAWAYA)*${patientName.trim() ? ` — ${patientName.trim()}` : ''}\n`;
 
     const lines = validRows.map((r, idx) => {
       const hours = computeDoseHours(wakeHour, r.intervalHours)
@@ -408,8 +408,8 @@ export default function DailyScheduleGenerator() {
         .join('  |  ');
       const mealText = pick(MEAL_RULE_LABELS[r.mealRule], lang);
       return isAr
-        ? `${idx + 1}.  *${r.name}* (${r.doseText} — كل ${r.intervalHours} ساعة لمدة ${r.durationDays} أيام)\n   ⏰ المواعيد: ${hours}\n    التعليمات: ${mealText}`
-        : `${idx + 1}.  *${r.name}* (${r.doseText} — q${r.intervalHours}h for ${r.durationDays} days)\n   ⏰ Times: ${hours}\n    Note: ${mealText}`;
+        ? `${idx + 1}.  *${r.name}* (${r.doseText} — كل ${r.intervalHours} ساعة لمدة ${r.durationDays} أيام)\n    المواعيد: ${hours}\n    التعليمات: ${mealText}`
+        : `${idx + 1}.  *${r.name}* (${r.doseText} — q${r.intervalHours}h for ${r.durationDays} days)\n    Times: ${hours}\n    Note: ${mealText}`;
     });
 
     const footer = isAr
@@ -427,7 +427,7 @@ export default function DailyScheduleGenerator() {
   const handleCopyText = async () => {
     try {
       await navigator.clipboard.writeText(whatsappShareText);
-      setCopiedMsg(tr(lang, 'تم نسخ الجدول بنجاح! ✓', 'Schedule copied! ✓'));
+      setCopiedMsg(tr(lang, 'تم نسخ الجدول بنجاح! ', 'Schedule copied! '));
       window.setTimeout(() => setCopiedMsg(''), 3000);
     } catch {
       setCopiedMsg(tr(lang, 'اضغط مشاركة واتساب للإرسال مباشرة', 'Use WhatsApp button to share'));
@@ -509,7 +509,7 @@ export default function DailyScheduleGenerator() {
         .join('   |   ');
       ctx.fillStyle = r.color;
       ctx.font = 'bold 22px system-ui, -apple-system, sans-serif';
-      ctx.fillText(`⏰ ${isAr ? 'المواعيد:' : 'Times:'}  ${hoursStr}`, textX, y + 80);
+      ctx.fillText(` ${isAr ? 'المواعيد:' : 'Times:'}  ${hoursStr}`, textX, y + 80);
 
       ctx.fillStyle = '#475569';
       ctx.font = '19px system-ui, -apple-system, sans-serif';
@@ -577,7 +577,7 @@ export default function DailyScheduleGenerator() {
                {tr(lang, 'رادار الروشتة 24س', 'Rx Radar 24h')}
             </Link>
             <Link to="/tracker" className="btn ghost small">
-              ⏱ {tr(lang, 'متابع الجرعات التفاعلي', 'Dose Tracker')}
+               {tr(lang, 'متابع الجرعات التفاعلي', 'Dose Tracker')}
             </Link>
           </div>
         </div>
@@ -766,7 +766,7 @@ export default function DailyScheduleGenerator() {
                   onClick={() => removeRow(row.id)}
                   title={tr(lang, 'حذف هذا الدواء', 'Remove medication')}
                 >
-                  ✕
+                  
                 </button>
               )}
             </div>
@@ -842,13 +842,13 @@ export default function DailyScheduleGenerator() {
             <p className="small muted" style={{ margin: '4px 0 0' }}>
               {tr(
                 lang,
-                'علّق هذا الجدول في مكان واضح بالمنزل أو احفظه على هاتفك وضع علامة (✓) أمام كل يوم بعد إتمام الجرعات:',
+                'علّق هذا الجدول في مكان واضح بالمنزل أو احفظه على هاتفك وضع علامة () أمام كل يوم بعد إتمام الجرعات:',
                 'Keep this chart visible on your phone or fridge and check off each completed day:'
               )}
             </p>
           </div>
           <span className="badge" style={{ background: '#f0fdf4', color: '#166534', fontWeight: 700 }}>
-            ⏰ {tr(lang, `يبدأ من ${formatHour12(wakeHour, isAr)}`, `Starts at ${formatHour12(wakeHour, isAr)}`)}
+             {tr(lang, `يبدأ من ${formatHour12(wakeHour, isAr)}`, `Starts at ${formatHour12(wakeHour, isAr)}`)}
           </span>
         </div>
 

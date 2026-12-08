@@ -38,7 +38,7 @@ const LogoutModal = lazy(() => import('./LogoutModal'));
 
 let hasEverUsedSecondaryDomTranslation = false;
 
-// ── Safe, Zero-DOM-Mutation Universal Page TextNode & Attribute Localizer (FR / ES) ──
+//  Safe, Zero-DOM-Mutation Universal Page TextNode & Attribute Localizer (FR / ES) 
 const textNodeState = new WeakMap<Text, { baseEn: string; lastOut: string }>();
 const attrState = new WeakMap<Element, Record<string, { baseEn: string; lastOut: string }>>();
 const translationMemoryCache = new Map<string, string>();
@@ -234,11 +234,11 @@ function SmartOfflineStatusBanner({ lang }: { lang: string }) {
     >
       {isOnline ? (
         <span>
-          🌐 {isAr ? 'عاد الاتصال بالإنترنت — تمت المزامنة السحابية تلقائياً ✓' : 'Back online — Cloud sync restored automatically ✓'}
+           {isAr ? 'عاد الاتصال بالإنترنت — تمت المزامنة السحابية تلقائياً ' : 'Back online — Cloud sync restored automatically '}
         </span>
       ) : (
         <span>
-          ⚡ {isAr ? 'وضع الأوفلاين الفوري نشط في دوايا (DAWAYA) — قاعدة بيانات الأدوية (26,572+) والأدوات السريرية والمنبهات تعمل بكامل سرعتها' : 'DAWAYA Instant Offline Mode Active — 26,572+ medicines, clinical safety tools & alarms work offline'}
+           {isAr ? 'وضع الأوفلاين الفوري نشط في دوايا (DAWAYA) — قاعدة بيانات الأدوية (26,572+) والأدوات السريرية والمنبهات تعمل بكامل سرعتها' : 'DAWAYA Instant Offline Mode Active — 26,572+ medicines, clinical safety tools & alarms work offline'}
         </span>
       )}
     </div>
@@ -356,7 +356,7 @@ function SmartWelcomeOnboardingBanner() {
             }}
             title={isAr ? 'إغلاق' : 'Dismiss'}
           >
-            ✕
+            
           </button>
         </div>
       </div>
@@ -539,7 +539,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const navCategories: NavCategory[] = [
     {
       id: 'drug-directory',
-      icon: '💊',
+      icon: '',
       title: tr(lang, 'الدليل والبحث الدوائي', 'Drug Directory & Scanner', 'Répertoire & Scanner', 'Directorio y Escáner', 'Arzneimittelverzeichnis & Scanner'),
       shortTitle: tr(lang, 'دليل الأدوية', 'Drug Directory', 'Médicaments', 'Medicamentos', 'Medikamente'),
       subtitle: tr(
@@ -553,38 +553,38 @@ export default function Layout({ children }: { children: ReactNode }) {
         {
           to: '/medicines',
           key: 'navMedicines',
-          icon: '💊',
+          icon: '',
           shortLabel: tr(lang, 'موسوعة الأدوية (26,572+)', 'Medicines (26,572+)', 'Médicaments (26 562+)', 'Medicamentos (26.562+)'),
         },
         {
           to: '/scan',
           key: 'navScan',
-          icon: '📷',
+          icon: '',
           shortLabel: tr(lang, 'مسح الباركود و QR', 'Scan Barcode', 'Scanner Code', 'Escanear Código'),
         },
         {
           to: '/cost-saver',
           key: '',
-          icon: '💰',
+          icon: '',
           shortLabel: tr(lang, 'حاسبة البديل الأرخص بنفس الكفاءة', 'Generic Cost Saver', 'Économiseur Générique', 'Ahorro en Genéricos', 'Generika-Kostenrechner'),
         },
         {
           to: '/partners',
           key: '',
-          icon: '🏥',
+          icon: '',
           shortLabel: tr(lang, 'شبكة الصيدليات والشركاء', 'Pharmacies & Partners', 'Pharmacies & Partenaires', 'Farmacias y Socios', 'Apotheken & Partner'),
         },
         {
           to: '/compare',
           key: 'navCompare',
-          icon: '⚖️',
+          icon: '',
           shortLabel: tr(lang, 'مقارنة دواءين', 'Compare Drugs', 'Comparer', 'Comparar'),
         },
       ],
     },
     {
       id: 'specialty-clinics',
-      icon: '🏥',
+      icon: '',
       title: tr(lang, 'مجمع العيادات التخصصية (20 عيادة)', 'Specialty Medical Clinics (20 Clinics)', 'Cliniques Spécialisées', 'Clínicas Especializadas'),
       shortTitle: tr(lang, 'العيادات', 'Clinics', 'Cliniques', 'Clínicas'),
       subtitle: tr(
@@ -596,181 +596,181 @@ export default function Layout({ children }: { children: ReactNode }) {
         {
           to: '/clinics',
           key: '',
-          icon: '🏥',
+          icon: '',
           shortLabel: tr(lang, 'بوابة جميع العيادات (20 عيادة)', 'All Specialty Clinics Hub', 'Toutes les Cliniques', 'Todas las Clínicas'),
         },
         {
           to: '/pregnancy-guide',
           key: '',
-          icon: '🤰',
+          icon: '',
           shortLabel: tr(lang, 'عيادة النساء والحمل والرضاعة', 'Ob-Gyn & Pregnancy Clinic', 'Clinique Grossesse', 'Clínica Embarazo'),
         },
         {
           to: '/baby-first-year',
           key: '',
-          icon: '👶',
+          icon: '',
           shortLabel: tr(lang, 'عيادة الأطفال وحديثي الولادة', 'Pediatrics & Newborn Clinic', 'Clinique Pédiatrique', 'Clínica Pediátrica'),
         },
         {
           to: '/ortho-clinic',
           key: '',
-          icon: '🦴',
+          icon: '',
           shortLabel: tr(lang, 'عيادة العظام والغضروف والنقرس', 'Orthopedics, Spine & Gout', 'Clinique Orthopédique', 'Clínica Ortopédica'),
         },
         {
           to: '/gastro-clinic',
           key: '',
-          icon: '🦠',
+          icon: '',
           shortLabel: tr(lang, 'عيادة الجهاز الهضمي والقولون', 'Gastro, H. Pylori & IBS', 'Clinique Gastro', 'Clínica Digestiva'),
         },
         {
           to: '/derma-clinic',
           key: '',
-          icon: '🩹',
+          icon: '',
           shortLabel: tr(lang, 'عيادة الجلدية والحروق والجروح', 'Dermatology, Burns & Wounds', 'Clinique Dermatologie', 'Clínica Dermatología'),
         },
         {
           to: '/dental-clinic',
           key: '',
-          icon: '🦷',
+          icon: '',
           shortLabel: tr(lang, 'عيادة طوارئ الأسنان واللثة', 'Dental Emergency Clinic', 'Urgences Dentaires', 'Urgencias Dentales'),
         },
         {
           to: '/g6pd-clinic',
           key: '',
-          icon: '🫘',
+          icon: '',
           shortLabel: tr(lang, 'عيادة أنيميا الفول (G6PD)', 'G6PD Favism Clinic', 'Clinique G6PD', 'Clínica G6PD'),
         },
         {
           to: '/chronic-clinic',
           key: '',
-          icon: '🫀',
+          icon: '',
           shortLabel: tr(lang, 'عيادة الباطنة والسكر والضغط', 'Diabetes, BP & Anticoagulants', 'Médecine Interne', 'Medicina Interna'),
         },
         {
           to: '/eye-clinic',
           key: '',
-          icon: '👁️',
+          icon: '',
           shortLabel: tr(lang, 'عيادة العيون وطوارئ القرنية', 'Ophthalmology & Eye Clinic', 'Clinique Ophtalmologique', 'Clínica Oftalmológica'),
         },
         {
           to: '/ent-clinic',
           key: '',
-          icon: '👂',
+          icon: '',
           shortLabel: tr(lang, 'عيادة الأنف والأذن والدوار', 'ENT, Sinus & Vertigo Clinic', 'Clinique ORL', 'Clínica ORL'),
         },
         {
           to: '/lab-clinic',
           key: '',
-          icon: '🔬',
+          icon: '',
           shortLabel: tr(lang, 'عيادة ترجمة التحاليل الطبية', 'Smart Lab Test Decoder', 'Analyses Médicales', 'Análisis Clínicos'),
         },
         {
           to: '/urology-clinic',
           key: '',
-          icon: '🧪',
+          icon: '',
           shortLabel: tr(lang, 'عيادة الكلى والمسالك والبروستاتا', 'Urology, Stones & Renal Clinic', 'Urologie & Reins', 'Urología y Riñón'),
         },
         {
           to: '/neuro-clinic',
           key: '',
-          icon: '🧠',
+          icon: '',
           shortLabel: tr(lang, 'عيادة المخ والأعصاب والصداع', 'Neurology, Migraine & Stroke', 'Neurologie & Migraine', 'Neurología y Migraña'),
         },
         {
           to: '/poison-clinic',
           key: '',
-          icon: '🚑',
+          icon: '',
           shortLabel: tr(lang, 'عيادة السموم والإسعافات الأولية', 'Poison Control & First-Aid ER', 'Centre Antipoison', 'Toxicología y Urgencias'),
         },
         {
           to: '/#body-map-section',
           key: '',
-          icon: '🧍‍♂️',
+          icon: '',
           shortLabel: tr(lang, 'خريطة الجسم التفاعلية (اضغط مكان الوجع)', 'Interactive Body Symptom Map', 'Carte du Corps', 'Mapa Corporal'),
         },
         {
           to: '/food-drug-checker',
           key: '',
-          icon: '☕',
+          icon: '',
           shortLabel: tr(lang, 'فاحص الأكل والشرب مع الأدوية', 'Food & Drink vs. Meds Checker', 'Aliments & Médicaments', 'Alimentos y Medicamentos'),
         },
         {
           to: '/lab-photo-scanner',
           key: '',
-          icon: '📸',
+          icon: '',
           shortLabel: tr(lang, 'قارئ صور التحاليل والروشتات الذكي', 'AI Lab & Rx Photo Scanner', 'Scanner Analyses', 'Escáner de Análisis'),
         },
         {
           to: '/organ-simulator',
           key: '',
-          icon: '🫀',
+          icon: '',
           shortLabel: tr(lang, 'محاكي أثر الدواء داخل أعضاء الجسم', 'Visual Organ Drug Simulator', 'Simulateur d’Organes', 'Simulador de Órganos'),
         },
         {
           to: '/symptom-triage',
           key: '',
-          icon: '🩺',
+          icon: '',
           shortLabel: tr(lang, 'مشخص الأعراض الذكي (اكشف فين؟)', 'Smart Symptom Triage', 'Triage Symptômes', 'Triaje de Síntomas'),
         },
         {
           to: '/missed-dose-rescue',
           key: '',
-          icon: '🚨',
+          icon: '',
           shortLabel: tr(lang, 'إنقاذ الجرعة المنسية', 'Missed Dose Rescue', 'Dose Oubliée', 'Dosis Olvidada'),
         },
         {
           to: '/doctor-visit-prep',
           key: '',
-          icon: '📋',
+          icon: '',
           shortLabel: tr(lang, 'مُحضّر كشف الدكتور', 'Doctor Visit Prep', 'Prépa Consultation', 'Prep Consulta'),
         },
         {
           to: '/vaccine-tracker',
           key: '',
-          icon: '💉',
+          icon: '',
           shortLabel: tr(lang, 'رادار تطعيمات الأطفال', 'Vaccine Tracker', 'Vaccins Enfants', 'Vacunas Infantiles'),
         },
         {
           to: '/medical-report',
           key: '',
-          icon: '📄',
+          icon: '',
           shortLabel: tr(lang, 'التقرير الطبي الشامل (PDF)', 'Medical Report (PDF)', 'Rapport Médical', 'Informe Médico'),
         },
         {
           to: '/meal-planner',
           key: '',
-          icon: '🥗',
+          icon: '',
           shortLabel: tr(lang, 'مُولّد وجبات السكر والضغط والكلى', 'Chronic Disease Meal Planner', 'Générateur Repas', 'Planificador Comidas'),
         },
         {
           to: '/nutrition-clinic',
           key: '',
-          icon: '🥗',
+          icon: '',
           shortLabel: tr(lang, 'عيادة التغذية وحقن التخسيس', 'Clinical Nutrition & GLP-1', 'Nutrition & GLP-1', 'Nutrición y GLP-1'),
         },
         {
           to: '/women-clinic',
           key: '',
-          icon: '🌸',
+          icon: '',
           shortLabel: tr(lang, 'عيادة صحة المرأة وتكيس المبايض', 'Women’s Health & PCOS', 'Santé des Femmes', 'Salud Femenina'),
         },
         {
           to: '/geriatric-clinic',
           key: '',
-          icon: '👴',
+          icon: '',
           shortLabel: tr(lang, 'عيادة المسنين وقرح الفراش', 'Geriatric & Bedsore Care', 'Gériatrie & Escarres', 'Geriatría y Úlceras'),
         },
         {
           to: '/hair-clinic',
           key: '',
-          icon: '💇‍♀️',
+          icon: '',
           shortLabel: tr(lang, 'عيادة الشعر والصلع والبشرة', 'Hair Loss & Skincare Clinic', 'Cheveux & Peau', 'Cabello y Piel'),
         },
         {
           to: '/chest-clinic',
           key: '',
-          icon: '🫁',
+          icon: '',
           shortLabel: tr(lang, 'عيادة الصدر والربو وجلسات البخار', 'Chest, Asthma & Nebulizer', 'Pneumologie & Asthme', 'Neumología y Asma'),
         },
 
@@ -779,7 +779,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     },
     {
       id: 'clinical-safety',
-      icon: '🏥',
+      icon: '',
       title: tr(lang, 'أدوات الأمان والفحص السريري', 'Clinical Safety & Checkers', 'Sécurité Clinique & Contrôles', 'Seguridad Clínica y Chequeo', 'Klinische Sicherheit & Prüfungen'),
       shortTitle: tr(lang, 'الأمان السريري', 'Safety', 'Sécurité Clinique', 'Seguridad Clínica', 'Klinische Sicherheit'),
       subtitle: tr(
@@ -793,80 +793,80 @@ export default function Layout({ children }: { children: ReactNode }) {
         {
           to: '/pregnancy-guide',
           key: '',
-          icon: '🤰',
+          icon: '',
           shortLabel: tr(lang, 'دليل سلامة الحامل', 'Pregnancy Safety Hub', 'Sécurité Grossesse', 'Seguridad Embarazo'),
         },
         {
           to: '/baby-first-year',
           key: '',
-          icon: '👶',
+          icon: '',
           shortLabel: tr(lang, 'عيادة أول سنة مع طفلك', 'Newborn & 1st Year Hub', 'Clinique Bébé 1 An', 'Clínica del Bebé'),
         },
 
         {
           to: '/allergy-checker',
           key: 'navAllergyChecker',
-          icon: '🛡️',
+          icon: '',
           shortLabel: tr(lang, 'فاحص الحساسية', 'Allergy Check', 'Allergies', 'Alergias'),
         },
         {
           to: '/interactions',
           key: 'navInteractions',
-          icon: '⚡',
+          icon: '',
           shortLabel: tr(lang, 'فاحص التداخلات', 'Interactions', 'Interactions', 'Interacciones'),
         },
         {
           to: '/complete-checkup',
           key: 'navOneClickCheckup',
-          icon: '⚡',
+          icon: '',
           shortLabel: tr(lang, 'الفحص الشامل 1-Click', '1-Click Checkup', 'Bilan 1-Clic', 'Chequeo 1-Clic'),
         },
         {
           to: '/prescription-radar',
           key: 'navRadar',
-          icon: '📡',
+          icon: '',
           shortLabel: tr(lang, 'رادار الروشتة 24س', 'Rx Radar 24h', 'Radar Rx 24h', 'Radar Rx 24h'),
         },
         {
           to: '/pediatric-helper',
           key: 'navPediatric',
-          icon: '👶',
+          icon: '',
           shortLabel: tr(lang, 'حاسبة الأطفال', 'Pediatrics', 'Pédiatrie', 'Pediatría'),
         },
         {
           to: '/cold-shot-warning',
           key: 'navColdShot',
-          icon: '💉',
+          icon: '',
           shortLabel: tr(lang, 'تحذير «حقنة البرد / الخلطة 3×1»', 'Cold Shot 3-in-1 Warning', 'Alerte Injection Rhume 3-en-1', 'Alerta Inyección 3 en 1'),
         },
         {
           to: '/side-effects',
           key: 'navSideEffects',
-          icon: '🚨',
+          icon: '',
           shortLabel: tr(lang, 'الأعراض الجانبية والطوارئ', 'Side Effects', 'Effets Secondaires', 'Efectos Secundarios'),
         },
         {
           to: '/airport-banned-meds',
           key: '',
-          icon: '✈️',
+          icon: '',
           shortLabel: tr(lang, 'أدوية المطارات والجمارك', 'Airport Banned Meds', 'Aéroports & Douane', 'Fármacos Prohibidos Viajes'),
         },
         {
           to: '/baby-milk',
           key: '',
-          icon: '🍼',
+          icon: '',
           shortLabel: tr(lang, 'دليل وبدائل حليب الأطفال', 'Baby Milk Formulas', 'Laits Bébé & Substituts', 'Fórmulas Infantiles'),
         },
         {
           to: '/steroid-taper',
           key: '',
-          icon: '📉',
+          icon: '',
           shortLabel: tr(lang, 'سحب الكورتيزون الآمن', 'Steroid Tapering Plan', 'Sevrage Corticoïdes', 'Reducción Cortisona'),
         },
         {
           to: '/hypo-rescue',
           key: '',
-          icon: '🚨',
+          icon: '',
           shortLabel: tr(lang, 'إنقاذ هبوط السكر (قاعدة 15)', 'Hypo Rescue Plan (Rule 15)', 'Sauvetage Hypoglycémie', 'Rescate Hipoglucemia'),
         },
 
@@ -874,7 +874,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     },
     {
       id: 'treatment-care',
-      icon: '🌿',
+      icon: '',
       title: tr(lang, 'متابعة العلاج والروشتة الخضراء', 'Treatment & Green Care', 'Suivi & Ordonnance Verte', 'Seguimiento y Receta Verde', 'Therapie & Grünes Rezept'),
       shortTitle: tr(lang, 'متابعة العلاج', 'Treatment', 'Suivi & Soins', 'Cuidado y Dosis', 'Therapie & Pflege'),
       subtitle: tr(
@@ -888,81 +888,81 @@ export default function Layout({ children }: { children: ReactNode }) {
         {
           to: '/green-prescription',
           key: 'navGreenRx',
-          icon: '🌿',
+          icon: '',
           shortLabel: tr(lang, 'الروشتة الخضرا', 'Green Rx', 'Ordonnance Verte', 'Receta Verde'),
         },
         {
           to: '/daily-schedule',
           key: '',
-          icon: '📅',
+          icon: '',
           shortLabel: tr(lang, 'مولّد جدول الجرعات للطباعة وواتساب', 'Printable & WhatsApp Schedule', 'Planning Imprimable & WhatsApp', 'Horario para Imprimir y WhatsApp', 'Dosierungs-Tagesplaner (Druck & WhatsApp)'),
         },
         {
           to: '/tracker',
           key: 'navTracker',
-          icon: '⏱️',
+          icon: '',
           shortLabel: tr(lang, 'متابع الجرعات', 'Dose Tracker', 'Suivi Doses', 'Seguimiento'),
         },
         {
           to: '/patient-dashboard',
           key: 'navPatientDashboard',
-          icon: '📊',
+          icon: '',
           shortLabel: tr(lang, 'لوحة المريض الموحدة', 'Patient Dashboard', 'Tableau Patient', 'Panel del Paciente'),
         },
         {
           to: '/passport',
           key: 'navPassport',
-          icon: '🪪',
+          icon: '',
           shortLabel: tr(lang, 'الكارت الطبي الذكي (Medical ID & QR)', 'Smart Medical ID & QR', 'Carte Médicale Intelligente', 'Tarjeta Médica Inteligente'),
         },
         {
           to: '/health-profile',
           key: 'navHealthProfile',
-          icon: '👤',
+          icon: '',
           shortLabel: tr(lang, 'ملف صحتي وحساسيتي والكارت الطبي', 'Health Profile & Medical ID', 'Profil Santé', 'Perfil de Salud'),
         },
         {
           to: '/home-cabinet',
           key: '',
-          icon: '🗄️',
+          icon: '',
           shortLabel: tr(lang, 'كاشف صيدلية البيت', 'Cabinet Auditor', 'Pharmacie Maison', 'Botiquín'),
         },
         {
           to: '/ramadan-clock',
           key: '',
-          icon: '🕌',
+          icon: '',
           shortLabel: tr(lang, 'أمان صيام رمضان', 'Ramadan Clock', 'Horloge Ramadan', 'Reloj Ramadán'),
         },
         {
           to: '/travel-kit',
           key: '',
-          icon: '🧳',
+          icon: '',
           shortLabel: tr(lang, 'حقيبة أدوية السفر', 'Travel Kit', 'Kit Voyage', 'Kit Viaje'),
         },
         {
           to: '/senior-pills',
           key: '',
-          icon: '👵',
+          icon: '',
           shortLabel: tr(lang, 'مساعد كبار السن بالصوت', 'Senior Pill ID & Voice', 'Aide Visuelle Seniors', 'Identificador Píldoras'),
         },
         {
           to: '/inhaler-counter',
           key: '',
-          icon: '🫁',
+          icon: '',
           shortLabel: tr(lang, 'عداد بخاخات الصدر', 'Inhaler Dose Counter', 'Compteur Inhalateurs', 'Contador Inhaladores'),
         },
 
         {
           to: '/safe-disposal',
           key: 'navSafeDisposal',
-          icon: '♻️',
+          icon: '',
           shortLabel: tr(lang, 'التخلص الآمن', 'Safe Disposal', 'Élimination', 'Eliminación'),
         },
       ],
     },
     {
       id: 'interactive-sim',
-      icon: '🎮',
+      icon: '',
       title: tr(lang, 'الألعاب والمحاكاة والذكاء الاصطناعي', '3D Sim, Games & AI', 'Jeux 3D, Sim & IA', 'Juegos 3D, Sim e IA', '3D-Sim, Spiele & KI'),
       shortTitle: tr(lang, 'الألعاب والـ AI', 'Games & AI', 'Jeux & IA', 'Juegos e IA', 'Spiele & KI'),
       subtitle: tr(
@@ -976,32 +976,32 @@ export default function Layout({ children }: { children: ReactNode }) {
         {
           to: '/games',
           key: 'navGames',
-          icon: '🎮',
+          icon: '',
           shortLabel: tr(lang, 'الألعاب والمحاكاة 3D', 'Games & 3D Sim', 'Jeux & Sim 3D', 'Juegos y Sim 3D'),
         },
         {
           to: '/assistant',
           key: 'navAssistant',
-          icon: '🤖',
+          icon: '',
           shortLabel: tr(lang, 'المساعد الذكي', 'AI Assistant', 'Assistant IA', 'Asistente IA'),
         },
         ...(siteVisibility.showSurveySection ? [{
           to: '/quiz',
           key: 'navQuiz',
-          icon: '📝',
+          icon: '',
           shortLabel: tr(lang, 'اختبر معلوماتك', 'Quizzes', 'Quiz', 'Cuestionarios'),
         }] : []),
         {
           to: '/listen',
           key: 'navListen',
-          icon: '🎧',
+          icon: '',
           shortLabel: tr(lang, 'استمع وتعلّم', 'Listen & Learn', 'Écouter', 'Escuchar'),
         },
       ],
     },
     {
       id: 'awareness-research',
-      icon: '📚',
+      icon: '',
       title: tr(lang, 'التوعية والأبحاث والمصادر', 'Awareness & Research', 'Sensibilisation & Recherche', 'Concientización e Investigación', 'Aufklärung & Forschung'),
       shortTitle: tr(lang, 'التوعية والأبحاث', 'Awareness & Research', 'Sensibilisation', 'Concientización', 'Aufklärung'),
       subtitle: tr(
@@ -1015,37 +1015,37 @@ export default function Layout({ children }: { children: ReactNode }) {
         ...(siteVisibility.showAntibioticLegacySections ? [{
           to: '/awareness-week',
           key: 'navWAAW',
-          icon: '🌍',
+          icon: '',
           shortLabel: tr(lang, 'الأسبوع العالمي للوعي الدوائي (نوفمبر)', 'World Awareness Week (Nov)', 'Semaine Mondiale (Nov)', 'Semana Mundial (Nov)'),
         }] : []),
         {
           to: '/learn',
           key: 'navLearn',
-          icon: '📚',
+          icon: '',
           shortLabel: tr(lang, 'تعلّم (الدليل التوعوي)', 'Learn Guide', 'Apprendre', 'Aprender'),
         },
         {
           to: '/myth',
           key: 'navMyth',
-          icon: '💡',
+          icon: '',
           shortLabel: tr(lang, 'خرافة أم حقيقة', 'Myth or Fact', 'Mythe ou Réalité', 'Mito o Realidad'),
         },
         {
           to: '/articles',
           key: 'navArticles',
-          icon: '📰',
+          icon: '',
           shortLabel: tr(lang, 'المقالات العلمية', 'Articles', 'Articles', 'Artículos'),
         },
         ...(siteVisibility.showSurveySection ? [{
           to: '/research',
           key: 'navResearch',
-          icon: '📊',
+          icon: '',
           shortLabel: tr(lang, 'استبيان البحث', 'Research Survey', 'Recherche', 'Investigación'),
         }] : []),
         {
           to: '/methodology',
           key: 'navMethod',
-          icon: '🔬',
+          icon: '',
           shortLabel: tr(lang, 'المنهجية والمصادر', 'Methodology', 'Méthodologie', 'Metodología'),
         },
       ],
@@ -1319,7 +1319,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     }
   }, [lang, t]);
 
-  // ── Automatic Full-Page TextNode & Attribute Localizer for ALL sub-pages when lang is FR, ES, or DE ──
+  //  Automatic Full-Page TextNode & Attribute Localizer for ALL sub-pages when lang is FR, ES, or DE 
   useEffect(() => {
     if (typeof document === 'undefined') return;
     // Fast-path: completely skip DOM TreeWalker & MutationObserver overhead for AR/EN unless restoring from FR/ES/DE
@@ -1785,7 +1785,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                   <span className="dawaya-v2-tab-icon">{renderCatVectorIcon(cat.id)}</span>
                   <span className="dawaya-v2-tab-label">
                     {cat.shortTitle}
-                    <span className={`ribbon-group-caret${isOpen ? ' open' : ''}`} aria-hidden="true" style={{ marginInlineStart: '4px' }}>▾</span>
+                    <span className={`ribbon-group-caret${isOpen ? ' open' : ''}`} aria-hidden="true" style={{ marginInlineStart: '4px' }}></span>
                   </span>
                   <span className="dawaya-v2-tab-bar" aria-hidden="true" />
                 </button>
@@ -1823,7 +1823,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                     onClick={() => setOpenRibbonCatId(null)}
                     aria-label={tr(lang, 'إغلاق القسم', 'Close category', 'Fermer', 'Cerrar')}
                   >
-                    ✕
+                    
                   </button>
                 </div>
 
@@ -1889,7 +1889,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 aria-label={tr(lang, 'إغلاق القائمة', 'Close menu', 'Fermer le menu', 'Cerrar menú')}
                 title={tr(lang, 'إغلاق (Esc)', 'Close (Esc)', 'Fermer (Esc)', 'Cerrar (Esc)')}
               >
-                ✕
+                
               </button>
             </div>
 
@@ -1946,8 +1946,8 @@ export default function Layout({ children }: { children: ReactNode }) {
                   onClick={toggleAllDrawerGroups}
                 >
                   {areAllDrawerGroupsOpen
-                    ? tr(lang, 'طي الكل ▴', 'Collapse All ▴', 'Tout réduire ▴', 'Contraer todo ▴')
-                    : tr(lang, 'فتح الكل ▾', 'Expand All ▾', 'Tout ouvrir ▾', 'Expandir todo ▾')}
+                    ? tr(lang, 'طي الكل ', 'Collapse All ', 'Tout réduire ', 'Contraer todo ')
+                    : tr(lang, 'فتح الكل ', 'Expand All ', 'Tout ouvrir ', 'Expandir todo ')}
                 </button>
               </div>
 
@@ -1972,7 +1972,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                         <small className="drawer-group-sub">{cat.subtitle}</small>
                       </div>
                       <span className="drawer-group-badge" aria-hidden="true">{cat.items.length}</span>
-                      <span className={`drawer-group-chevron${isOpen ? ' open' : ''}`} aria-hidden="true">▾</span>
+                      <span className={`drawer-group-chevron${isOpen ? ' open' : ''}`} aria-hidden="true"></span>
                     </button>
 
                     {isOpen && (
@@ -2213,7 +2213,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               flexShrink: 0,
             }}
           >
-            ✕
+            
           </button>
         </div>
       )}

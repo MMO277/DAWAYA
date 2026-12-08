@@ -154,7 +154,7 @@ function SmartHydrationGuardTrackerWidget({
               setTimeout(() => setAlarmToast(''), 4000);
             }}
           >
-            ⏰ {isAr ? 'ضبط منبه شرب الماء بالموبايل' : 'Set Phone Water Alarm'}
+             {isAr ? 'ضبط منبه شرب الماء بالموبايل' : 'Set Phone Water Alarm'}
           </button>
           <span
             style={{
@@ -208,7 +208,7 @@ function SmartHydrationGuardTrackerWidget({
                 transform: filled ? 'scale(1.03)' : 'scale(1)',
               }}
             >
-              <span style={{ fontSize: '1.35rem' }}>{filled ? '●' : '○'}</span>
+              <span style={{ fontSize: '1.35rem' }}>{filled ? '' : ''}</span>
               <span>{isAr ? `كوب ${cupNum}` : `Cup ${cupNum}`}</span>
               <span style={{ fontSize: '0.68rem', opacity: 0.85 }}>250 ml</span>
             </button>
@@ -919,7 +919,7 @@ export default function Tracker() {
         ) : syncStatus === 'saving' ? (
           <div className="radar-sync-bar saving">
             <strong>
-              ⏳{' '}
+              {' '}
               {isAr
                 ? 'جارٍ حفظ التعديلات في السحابة...'
                 : 'Saving changes to Cloud Firestore...'}
@@ -959,8 +959,8 @@ export default function Tracker() {
             <strong>
               {' '}
               {isAr
-                ? 'تم تأكيد المزامنة السحابية عبر أجهزتك ✓'
-                : 'Confirmed Synced Across Your Devices ✓'}
+                ? 'تم تأكيد المزامنة السحابية عبر أجهزتك '
+                : 'Confirmed Synced Across Your Devices '}
             </strong>
             <span className="small" style={{ marginInlineStart: '10px' }}>
               ({user?.email || user?.displayName || (isAr ? 'حساب موثق' : 'Authenticated')}
@@ -1282,7 +1282,7 @@ export default function Tracker() {
                     }}
                     title={isAr ? 'ضبط في تطبيق الساعة/المنبه الأصلي للموبايل' : 'Set in native Phone Clock app'}
                   >
-                    ⏰ {isAr ? 'ضبط في منبه الموبايل' : 'Set Phone Clock'}
+                     {isAr ? 'ضبط في منبه الموبايل' : 'Set Phone Clock'}
                   </button>
                   <button
                     type="button"
@@ -1309,7 +1309,7 @@ export default function Tracker() {
                       style={{ background: '#dcfce7', borderColor: '#0a6b4e', color: '#166534', fontWeight: 700 }}
                       onClick={() => setScheduleTrackingStatus(sch.id, 'active')}
                     >
-                      ▶ {isAr ? 'استئناف المتابعة' : 'Resume Tracking'}
+                       {isAr ? 'استئناف المتابعة' : 'Resume Tracking'}
                     </button>
                   ) : sch.trackingStatus !== 'discontinued' ? (
                     <button
@@ -1318,7 +1318,7 @@ export default function Tracker() {
                       style={{ background: '#fef3c7', borderColor: '#f59e0b', color: '#92400e', fontWeight: 700 }}
                       onClick={() => setScheduleTrackingStatus(sch.id, 'paused')}
                     >
-                      ⏸ {isAr ? 'إيقاف مؤقت' : 'Pause Tracking'}
+                       {isAr ? 'إيقاف مؤقت' : 'Pause Tracking'}
                     </button>
                   ) : null}
                   {sch.trackingStatus !== 'discontinued' && (
@@ -1332,7 +1332,7 @@ export default function Tracker() {
                         }
                       }}
                     >
-                      ⏹ {isAr ? 'إيقاف المتابعة' : 'Discontinue'}
+                       {isAr ? 'إيقاف المتابعة' : 'Discontinue'}
                     </button>
                   )}
                   <button type="button" className="btn-secondary" onClick={() => openEdit(sch)}>
@@ -1360,7 +1360,7 @@ export default function Tracker() {
                 </div>
                 <div className="kpi-item upcoming">
                   <span className="kpi-num">{upcomingCount}</span>
-                  <span className="kpi-label">{isAr ? 'جرعات قادمة ⏳' : 'Upcoming ⏳'}</span>
+                  <span className="kpi-label">{isAr ? 'جرعات قادمة ' : 'Upcoming '}</span>
                 </div>
                 <div className="kpi-item unconfirmed">
                   <span className="kpi-num">{unconfirmedCount}</span>
@@ -1424,16 +1424,16 @@ export default function Tracker() {
                           return (
                             <div key={dose.id} className={`dose-item ${status}`}>
                               <div className="dose-left">
-                                <span className="dose-time">⏰ {formatTime12Hour(timeDisplay, isAr)}</span>
+                                <span className="dose-time"> {formatTime12Hour(timeDisplay, isAr)}</span>
                                 <span className={`status-pill ${status}`}>
                                   {status === 'taken' && (isAr ? 'تم أخذها ' : 'Taken ')}
-                                  {status === 'upcoming' && (isAr ? 'قادمة ⏳' : 'Upcoming ⏳')}
+                                  {status === 'upcoming' && (isAr ? 'قادمة ' : 'Upcoming ')}
                                   {status === 'unconfirmed' &&
                                     (isAr ? 'لم تُسجّل (متأخرة غير مؤكدة) ' : 'Missing Record (Unconfirmed) ')}
                                   {status === 'missed' &&
                                     (isAr ? 'فائتة مؤكدة ' : 'Confirmed Missed ')}
                                   {status === 'skipped' &&
-                                    (isAr ? 'تم تخطيها ⏭' : 'Skipped ⏭')}
+                                    (isAr ? 'تم تخطيها ' : 'Skipped ')}
                                 </span>
                                 {dose.documentedOutcome && (
                                   <small className="muted" style={{ display: 'block', width: '100%', fontSize: '0.74rem' }}>
@@ -1482,7 +1482,7 @@ export default function Tracker() {
                                       onClick={() => handleDoseAction(sch.id, dose.id, 'missed')}
                                       title={isAr ? 'تصحيح إلى فائتة' : 'Change to Missed'}
                                     >
-                                      ✕ {isAr ? 'فائتة' : 'Missed'}
+                                       {isAr ? 'فائتة' : 'Missed'}
                                     </button>
                                   </>
                                 ) : status === 'missed' ? (
@@ -1492,7 +1492,7 @@ export default function Tracker() {
                                       className="btn-take"
                                       onClick={() => handleDoseAction(sch.id, dose.id, 'taken')}
                                     >
-                                      ✓ {isAr ? 'أخذتها' : 'Taken'}
+                                       {isAr ? 'أخذتها' : 'Taken'}
                                     </button>
                                     <button
                                       type="button"
@@ -1516,21 +1516,21 @@ export default function Tracker() {
                                       className="btn-take"
                                       onClick={() => handleDoseAction(sch.id, dose.id, 'taken')}
                                     >
-                                      ✓ {isAr ? 'أخذت الجرعة' : 'Mark Taken'}
+                                       {isAr ? 'أخذت الجرعة' : 'Mark Taken'}
                                     </button>
                                     <button
                                       type="button"
                                       className="btn-missed"
                                       onClick={() => handleDoseAction(sch.id, dose.id, 'missed')}
                                     >
-                                      ✕ {isAr ? 'فائتة' : 'Mark Missed'}
+                                       {isAr ? 'فائتة' : 'Mark Missed'}
                                     </button>
                                     <button
                                       type="button"
                                       className="undo-btn"
                                       onClick={() => handleDoseAction(sch.id, dose.id, 'skipped')}
                                     >
-                                      ⏭ {isAr ? 'تخطي' : 'Mark Skipped'}
+                                       {isAr ? 'تخطي' : 'Mark Skipped'}
                                     </button>
                                     <button
                                       type="button"
@@ -1634,7 +1634,7 @@ export default function Tracker() {
                               {st === 'missed' && (isAr ? 'فائتة مؤكدة صراحةً ' : 'Confirmed Missed ')}
                               {st === 'unconfirmed' &&
                                 (isAr ? 'سجل مفقود — متأخرة غير مؤكدة ' : 'Missing Record — Overdue Unconfirmed ')}
-                              {st === 'upcoming' && (isAr ? 'قادمة ⏳' : 'Upcoming ⏳')}
+                              {st === 'upcoming' && (isAr ? 'قادمة ' : 'Upcoming ')}
                             </td>
                             <td>
                               {st === 'taken'
@@ -1681,7 +1681,7 @@ export default function Tracker() {
                       : 'Capture & Verify New Treatment Schedule'}
                 </h3>
                 <button type="button" className="close-btn" onClick={() => setShowAddModal(false)}>
-                  ✕
+                  
                 </button>
               </div>
 
@@ -1726,7 +1726,7 @@ export default function Tracker() {
 
                 {ocrLoading && (
                   <div className="ocr-status-banner loading" style={{ marginTop: '10px' }}>
-                    ⏳{' '}
+                    {' '}
                     {isAr
                       ? 'جارٍ قراءة صورة الروشتة واستخراج التفاصيل المقروءة فقط دون تخمين...'
                       : 'Analyzing prescription image and extracting readable details without guessing...'}
@@ -1990,7 +1990,7 @@ export default function Tracker() {
                     : `Document Dose Details — ${docModalTarget.medicineName}`}
                 </h3>
                 <button type="button" className="close-btn" onClick={() => setDocModalTarget(null)}>
-                  ✕
+                  
                 </button>
               </div>
               <form onSubmit={handleSaveDocumentedDose} className="stack modal-form">

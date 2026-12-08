@@ -363,7 +363,7 @@ export default function Home() {
       // Every Key Platform Feature / Tool by Everyday Keywords
       {
         to: '/tracker',
-        icon: '⏰',
+        icon: '',
         badgeAr: 'أداة ذكية',
         badgeEn: 'Tool',
         titleAr: 'منبه الجرعات ومواعيد الدواء اليومية',
@@ -931,7 +931,7 @@ export default function Home() {
     },
     {
       to: '/tracker',
-      icon: '⏰',
+      icon: '',
       badge: tr(lang, 'منبه الموبايل', 'Phone Alarm', 'Rappel Doses', 'Alarma Dosis'),
       title: tr(lang, 'منبه ومتابع الجرعات', 'Dose Alarm & Tracker', 'Suivi des Doses', 'Alarma de Dosis'),
       desc: tr(
@@ -1633,7 +1633,7 @@ export default function Home() {
                   }}
                   aria-label={tr(lang, 'مسح البحث', 'Clear search')}
                 >
-                  ✕
+                  
                 </button>
               )}
 
@@ -2403,7 +2403,7 @@ export default function Home() {
                   justifyContent: 'center',
                 }}
               >
-                ✕
+                
               </button>
             </div>
 
@@ -2443,7 +2443,7 @@ export default function Home() {
                 },
                 {
                   to: '/tracker',
-                  icon: '⏰',
+                  icon: '',
                   title: isAr ? 'أظبط منبه جرعاتي وكارتي الطبي' : 'Set Pill Alarms & Medical ID',
                   sub: isAr ? 'تنبيهات يومية + كارت الطوارئ QR' : 'Daily reminders & QR Medical ID',
                   bg: '#fffbeb',
@@ -2491,7 +2491,7 @@ export default function Home() {
                 cursor: 'pointer',
               }}
             >
-              {isAr ? 'تصفح الموقع بالكامل بنفسي ✕' : 'Browse Full Platform Myself ✕'}
+              {isAr ? 'تصفح الموقع بالكامل بنفسي ' : 'Browse Full Platform Myself '}
             </button>
           </div>
         </div>
@@ -2555,7 +2555,7 @@ export default function Home() {
                   cursor: 'pointer',
                 }}
               >
-                {tr(lang, 'إغلاق ✕', 'Close ✕')}
+                {tr(lang, 'إغلاق ', 'Close ')}
               </button>
             </div>
             <Suspense

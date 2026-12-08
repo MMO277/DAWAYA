@@ -217,8 +217,8 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
     controlsEn: 'Mobile: 3D Touch Joystick + Interact Button | Desktop: WASD / Arrows + E Key',
     ctaAr: 'ابدأ مناوبة الطوارئ 3D ',
     ctaEn: 'Start Emergency Shift 3D ',
-    accentColor: '#dc2626',
-    secondaryColor: '#d97706',
+    accentColor: '#b91c1c',
+    secondaryColor: '#9a3412',
     visualType: 'er3d',
     category: '3d-simulation',
   },
@@ -407,7 +407,7 @@ export default function GameCenter() {
                     </g>
                     <g transform="translate(228, 44)">
                       <rect x="0" y="8" width="52" height="36" rx="6" fill="#0f172a" stroke="#0a6b4e" strokeWidth="1.6" />
-                      <text x="26" y="30" textAnchor="middle" fill="#5eead4" fontSize="11" fontWeight="bold">SBAR ✓</text>
+                      <text x="26" y="30" textAnchor="middle" fill="#5eead4" fontSize="11" fontWeight="bold">SBAR </text>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
@@ -616,7 +616,7 @@ export default function GameCenter() {
               <ul className="gc-feature-list">
                 {(isAr ? game.featuresAr : game.featuresEn).map((feat, idx) => (
                   <li key={idx}>
-                    <span className="gc-check-icon" aria-hidden="true">✓</span>
+                    <span className="gc-check-icon" aria-hidden="true"></span>
                     <span>{feat}</span>
                   </li>
                 ))}
@@ -655,13 +655,13 @@ export default function GameCenter() {
             </p>
             <div className="gc-pill-row">
               <span className="badge approved">
-                {isAr ? '✓ حالات تعليمية خيالية آمنة' : '✓ Safe Fictional Educational Cases'}
+                {isAr ? ' حالات تعليمية خيالية آمنة' : ' Safe Fictional Educational Cases'}
               </span>
               <span className="badge approved">
-                {isAr ? '✓ حفظ سحابي لتقدم كل لعبة عبر أجهزتك' : '✓ Cloud Progress Sync Across Devices'}
+                {isAr ? ' حفظ سحابي لتقدم كل لعبة عبر أجهزتك' : ' Cloud Progress Sync Across Devices'}
               </span>
               <span className="badge approved">
-                {isAr ? '✓ متوافق مع الهواتف والكمبيوتر' : '✓ Mobile & Desktop Ready'}
+                {isAr ? ' متوافق مع الهواتف والكمبيوتر' : ' Mobile & Desktop Ready'}
               </span>
             </div>
           </div>

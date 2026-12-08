@@ -137,8 +137,8 @@ export const INJECTION_SAFETY_CATALOG: InjectionSafetyProfile[] = [
     titleAr: 'حقن سيفترياكسون (روسيفين / زوراكسون / سيفاكسون 1 جم)',
     titleEn: 'Ceftriaxone Vial (Rocephin / Xoraxon / Cefaxone 1g)',
     keywords: ['ceftriaxone', 'rocephin', 'xoraxon', 'cefaxone', 'triaxone', 'سيفترياكسون', 'روسيفين', 'زوراكسون', 'سيفاكسون'],
-    routeRuleAr: '⛔ تحذير قاتل: العبوة التي تحتوي على مذيب «ليدوكايين مخدر» تُعطى (عضل فقط IM) ويُمنع منعاً باتاً إعطاؤها بالوريد!',
-    routeRuleEn: '⛔ Fatal Warning: Vials reconstituted with Lidocaine solvent are strictly IM ONLY — NEVER inject IV!',
+    routeRuleAr: ' تحذير قاتل: العبوة التي تحتوي على مذيب «ليدوكايين مخدر» تُعطى (عضل فقط IM) ويُمنع منعاً باتاً إعطاؤها بالوريد!',
+    routeRuleEn: ' Fatal Warning: Vials reconstituted with Lidocaine solvent are strictly IM ONLY — NEVER inject IV!',
     solventRuleAr: 'للعضل: تُحل بمذيب الليدوكايين المرفق. للوريد: تُحل بماء مقطر للوريد فقط (بدون ليدوكايين نهائياً) وتُعطى ببطء على مدى 3-5 دقائق.',
     solventRuleEn: 'For IM: use Lidocaine solvent. For IV: use sterile water for injection ONLY (never Lidocaine) over 3–5 minutes.',
     neverMixWithAr: 'ممنوع خلطها أو إعطاؤها بالتزامن مع أي محاليل تحتوي على الكالسيوم (مثل محلول رينجر لاكتات أو حقن الكالسيوم) لأنها تكوّن بلورات قاتلة في الرئة والكلى.',
@@ -155,8 +155,8 @@ export const INJECTION_SAFETY_CATALOG: InjectionSafetyProfile[] = [
     routeRuleEn: 'Deep intragluteal IM injection only; never administer as a direct IV bolus.',
     solventRuleAr: 'أمبول سائل جاهز للحقن العضلي بدون تخفيف.',
     solventRuleEn: 'Ready-to-use ampoule for deep IM injection.',
-    neverMixWithAr: '⛔ ممنوع خلطها في نفس السرنجة مع حقن الكورتيزون (ديكساميثازون) أو فيتامين ب12 (بيكوزيم / ديبوفيت) لأنها تتعكر وتترسب وتسبب خراجاً كيميائياً وتلفاً بالأنسجة!',
-    neverMixWithEn: '⛔ Never mix in the same syringe with Dexamethasone or Vitamin B12 — causes chemical precipitation and sterile abscess.',
+    neverMixWithAr: ' ممنوع خلطها في نفس السرنجة مع حقن الكورتيزون (ديكساميثازون) أو فيتامين ب12 (بيكوزيم / ديبوفيت) لأنها تتعكر وتترسب وتسبب خراجاً كيميائياً وتلفاً بالأنسجة!',
+    neverMixWithEn: ' Never mix in the same syringe with Dexamethasone or Vitamin B12 — causes chemical precipitation and sterile abscess.',
     allergyTestNoteAr: 'تجنبها لمرضى الربو التحسسي من المسكنات، قرحة المعدة، قصور الكلى، والضغط غير المنضبط.',
     allergyTestNoteEn: 'Avoid in NSAID-induced asthma, peptic ulcer, renal impairment, or uncontrolled hypertension.',
   },
@@ -171,8 +171,8 @@ export const INJECTION_SAFETY_CATALOG: InjectionSafetyProfile[] = [
     solventRuleEn: 'Reconstitute with sterile water and swirl gently immediately before drawing.',
     neverMixWithAr: 'ممنوع خلطه في نفس السرنجة مع الأمينوجليكوزيدات (مثل جنتاميسين / جاراميسين / أميكين) لأن البنسلين يبطل مفعولها كيميائياً.',
     neverMixWithEn: 'Never mix in the same syringe with aminoglycosides (Gentamicin/Amikacin) due to chemical inactivation.',
-    allergyTestNoteAr: '🚨 اختبار الحساسية الطبي والتاريخ المرضي إلزامي قبل الحقن داخل المستشفى أو العيادة.',
-    allergyTestNoteEn: '🚨 Clinical allergy evaluation inside a medical facility is mandatory before administration.',
+    allergyTestNoteAr: ' اختبار الحساسية الطبي والتاريخ المرضي إلزامي قبل الحقن داخل المستشفى أو العيادة.',
+    allergyTestNoteEn: ' Clinical allergy evaluation inside a medical facility is mandatory before administration.',
   },
 ];
 
@@ -229,7 +229,7 @@ export function MedicineDriverAndInjectionBanner({
         >
           <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
             <strong style={{ fontSize: '1.02rem' }}>
-              🚓 {isAr ? 'درع السائقين وتحليل المخدرات والنعاس على الطريق' : 'Driver & Workplace Drug-Test Shield'}
+               {isAr ? 'درع السائقين وتحليل المخدرات والنعاس على الطريق' : 'Driver & Workplace Drug-Test Shield'}
             </strong>
             <span className="badge" style={{ background: '#b45309', color: '#ffffff', fontWeight: 800 }}>
               {isAr ? 'تنبيه للسائقين والعمل' : 'Driver & Drug-Test Alert'}
@@ -255,7 +255,7 @@ export function MedicineDriverAndInjectionBanner({
               border: '1px solid rgba(217,119,6,0.35)',
             }}
           >
-            <strong>✅ {isAr ? 'البديل الآمن للسائقين وللتحليل: ' : 'Safe Driver Alternative: '}</strong>
+            <strong> {isAr ? 'البديل الآمن للسائقين وللتحليل: ' : 'Safe Driver Alternative: '}</strong>
             {isAr ? driverMatch.safeAlternativeAr : driverMatch.safeAlternativeEn}
           </div>
         </section>
@@ -274,7 +274,7 @@ export function MedicineDriverAndInjectionBanner({
         >
           <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
             <strong style={{ fontSize: '1.02rem' }}>
-              💉 {isAr ? 'دليل أمان الحقن ومنع الخلط الخطير في السرنجة' : 'Safe Injection & Syringe Mix Guard'}
+               {isAr ? 'دليل أمان الحقن ومنع الخلط الخطير في السرنجة' : 'Safe Injection & Syringe Mix Guard'}
             </strong>
             <span className="badge" style={{ background: '#dc2626', color: '#ffffff', fontWeight: 800 }}>
               {isAr ? 'قواعد الحقن الآمن' : 'Injection Safety'}
@@ -321,7 +321,7 @@ export function DriverDrugTestShieldCard({ isAr }: { isAr: boolean }) {
       <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '1.18rem' }}>
-            🚓 {isAr ? 'درع السائقين وتحليل المخدرات والنعاس على الطريق' : 'Driver & Workplace Drug-Test Shield'}
+             {isAr ? 'درع السائقين وتحليل المخدرات والنعاس على الطريق' : 'Driver & Workplace Drug-Test Shield'}
           </h2>
           <p className="small muted" style={{ margin: '4px 0 0' }}>
             {isAr
@@ -372,15 +372,15 @@ export function DriverDrugTestShieldCard({ isAr }: { isAr: boolean }) {
           <strong>
             {activeItem.drugTestStatus === 'false_positive_risk'
               ? isAr
-                ? `⚠️ ${activeItem.falsePositiveClassAr}`
-                : `⚠️ ${activeItem.falsePositiveClassEn}`
+                ? ` ${activeItem.falsePositiveClassAr}`
+                : ` ${activeItem.falsePositiveClassEn}`
               : isAr
-                ? '✅ آمن تماماً في تحاليل المرور والعمل ولا يسبب نعاساً'
-                : '✅ 100% Safe on Drug Tests & Non-Drowsy'}
+                ? ' آمن تماماً في تحاليل المرور والعمل ولا يسبب نعاساً'
+                : ' 100% Safe on Drug Tests & Non-Drowsy'}
           </strong>
           {activeItem.urineDetectionWindowAr && (
             <span className="badge" style={{ background: '#fde68a', color: '#78350f', fontWeight: 700 }}>
-              ⏱️ {isAr ? activeItem.urineDetectionWindowAr : activeItem.urineDetectionWindowEn}
+               {isAr ? activeItem.urineDetectionWindowAr : activeItem.urineDetectionWindowEn}
             </span>
           )}
         </div>
@@ -393,7 +393,7 @@ export function DriverDrugTestShieldCard({ isAr }: { isAr: boolean }) {
           {isAr ? activeItem.drivingAdviceAr : activeItem.drivingAdviceEn}
         </div>
         <div className="small" style={{ background: 'rgba(255,255,255,0.8)', padding: '8px 12px', borderRadius: '10px' }}>
-          <strong>💡 {isAr ? 'البديل المصري الآمن 100%: ' : '100% Safe Alternative: '}</strong>
+          <strong> {isAr ? 'البديل المصري الآمن 100%: ' : '100% Safe Alternative: '}</strong>
           {isAr ? activeItem.safeAlternativeAr : activeItem.safeAlternativeEn}
         </div>
       </div>
@@ -485,7 +485,7 @@ export function SmartPharmacyBillOptimizerCard({ isAr }: { isAr: boolean }) {
       <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '1.22rem' }}>
-            🧾 {isAr ? 'مُفكّك ومُخفّض فاتورة الصيدلية الذكي قبل الدفع' : 'Smart Pharmacy Bill Deconstructor & Optimizer'}
+             {isAr ? 'مُفكّك ومُخفّض فاتورة الصيدلية الذكي قبل الدفع' : 'Smart Pharmacy Bill Deconstructor & Optimizer'}
           </h2>
           <p className="small muted" style={{ margin: '4px 0 0' }}>
             {isAr
@@ -494,7 +494,7 @@ export function SmartPharmacyBillOptimizerCard({ isAr }: { isAr: boolean }) {
           </p>
         </div>
         <span className="badge" style={{ background: '#dcfce7', color: '#166534', fontWeight: 800, fontSize: '0.95rem' }}>
-          💰 {isAr ? `توفر ${totals.savedTotal} ج.م` : `Save ${totals.savedTotal} EGP`}
+           {isAr ? `توفر ${totals.savedTotal} ج.م` : `Save ${totals.savedTotal} EGP`}
         </span>
       </div>
 
@@ -540,11 +540,11 @@ export function SmartPharmacyBillOptimizerCard({ isAr }: { isAr: boolean }) {
                 >
                   {r.tier === 'essential_core'
                     ? isAr
-                      ? '🔴 علاج أساسي لا يؤجل'
-                      : '🔴 Essential Core'
+                      ? ' علاج أساسي لا يؤجل'
+                      : ' Essential Core'
                     : isAr
-                      ? '🟡 مكمل إضافي (اسأل طبيبك)'
-                      : '🟡 Optional Supplement'}
+                      ? ' مكمل إضافي (اسأل طبيبك)'
+                      : ' Optional Supplement'}
                 </span>
                 <strong>{isAr ? r.prescribedNameAr : r.prescribedNameEn}</strong>
               </div>
@@ -565,7 +565,7 @@ export function SmartPharmacyBillOptimizerCard({ isAr }: { isAr: boolean }) {
                 className="btn-secondary small"
                 onClick={() => setRows((prev) => prev.filter((x) => x.id !== r.id))}
               >
-                ✕
+                
               </button>
             </div>
           </div>
@@ -657,8 +657,8 @@ const OPENED_MED_RULES: OpenedMedTypeRule[] = [
     labelAr: 'شراب مضاد حيوي بودرة تم حلّه بالماء (مثل أوجمنتين / هاي بيوتك / كلاسيد)',
     labelEn: 'Reconstituted Antibiotic Suspension (Augmentin / Hibiotic)',
     validDaysAfterOpen: 10,
-    storageRuleAr: '❄️ يُحفظ في رف باب الثلاجة (2–8°م) ولا يوضع في الفريزر أبداً. يُرمى بعد 7 إلى 10 أيام من حلّه بالماء حتى لو تبقى نصف الزجاجة!',
-    storageRuleEn: '❄️ Store in fridge door (2–8°C). Discard 7–10 days after reconstitution even if half full!',
+    storageRuleAr: ' يُحفظ في رف باب الثلاجة (2–8°م) ولا يوضع في الفريزر أبداً. يُرمى بعد 7 إلى 10 أيام من حلّه بالماء حتى لو تبقى نصف الزجاجة!',
+    storageRuleEn: ' Store in fridge door (2–8°C). Discard 7–10 days after reconstitution even if half full!',
     spoilageSignsAr: 'تغير لون المعلق للأصفر الغامق أو البني، أو تكتل البودرة في القاع مع رائحة حمضية نفاذة.',
   },
   {
@@ -666,8 +666,8 @@ const OPENED_MED_RULES: OpenedMedTypeRule[] = [
     labelAr: 'قطرة عين أو أذن أو مرهم عين بعد فتح الغطاء (مثل توبرادكس / واكسول)',
     labelEn: 'Opened Eye / Ear Drops or Ophthalmic Ointment',
     validDaysAfterOpen: 28,
-    storageRuleAr: '🌡️ صالحة لمدة 28 يوماً فقط من لحظة فتح الغطاء (اكتب تاريخ الفتح بالقلم على الزجاجة)، وتُحفظ بعيداً عن شمس الصيف وحرارة السيارة.',
-    storageRuleEn: '🌡️ Valid for strictly 28 days after opening cap; keep away from direct summer heat.',
+    storageRuleAr: ' صالحة لمدة 28 يوماً فقط من لحظة فتح الغطاء (اكتب تاريخ الفتح بالقلم على الزجاجة)، وتُحفظ بعيداً عن شمس الصيف وحرارة السيارة.',
+    storageRuleEn: ' Valid for strictly 28 days after opening cap; keep away from direct summer heat.',
     spoilageSignsAr: 'أي عكارة في سائل القطرة أو تلامس فوهة القطرة مع الرموش أو الصديد.',
   },
   {
@@ -675,8 +675,8 @@ const OPENED_MED_RULES: OpenedMedTypeRule[] = [
     labelAr: 'قلم أو فيال أنسولين قيد الاستخدام اليومي (مثل لانتوس / نوفورابيد / ميكستارد)',
     labelEn: 'In-Use Insulin Pen or Vial (Lantus / NovoRapid / Mixtard)',
     validDaysAfterOpen: 28,
-    storageRuleAr: '🌡️ القلم المفتوح صالح لـ 28 يوماً؛ في حر صيف مصر (أعلى من 30°م) احفظه في جراب تبريد أو باب الثلاجة وأخرجه قبل الحقن بـ 10 دقائق.',
-    storageRuleEn: '🌡️ Valid 28 days after first use; protect from Egyptian summer heat (>30°C).',
+    storageRuleAr: ' القلم المفتوح صالح لـ 28 يوماً؛ في حر صيف مصر (أعلى من 30°م) احفظه في جراب تبريد أو باب الثلاجة وأخرجه قبل الحقن بـ 10 دقائق.',
+    storageRuleEn: ' Valid 28 days after first use; protect from Egyptian summer heat (>30°C).',
     spoilageSignsAr: 'ظهور حبيبات بيضاء أو خيوط عالقة في الأنسولين الصافي، أو عدم استجابة سكر الدم للجرعة المعتادة.',
   },
   {
@@ -684,8 +684,8 @@ const OPENED_MED_RULES: OpenedMedTypeRule[] = [
     labelAr: 'شراب كحة أو خافض حرارة للأطفال بعد الفتح (مثل سيتال / بروفين / برونشيكم)',
     labelEn: 'Opened Pediatric Fever or Cough Syrup',
     validDaysAfterOpen: 90,
-    storageRuleAr: '🏠 يُحفظ محكم الغلق في غرفة باردة بعيداً عن رطوبة المطبخ والحمام، ويُتخلص منه بعد 3 إلى 6 أشهر من الفتح.',
-    storageRuleEn: '🏠 Keep tightly closed in a cool room away from kitchen/bathroom steam; discard after 3–6 months.',
+    storageRuleAr: ' يُحفظ محكم الغلق في غرفة باردة بعيداً عن رطوبة المطبخ والحمام، ويُتخلص منه بعد 3 إلى 6 أشهر من الفتح.',
+    storageRuleEn: ' Keep tightly closed in a cool room away from kitchen/bathroom steam; discard after 3–6 months.',
     spoilageSignsAr: 'تبلور السكر حول عنق الزجاجة أو تغير قوام ورائحة الشراب.',
   },
 ];
@@ -749,7 +749,7 @@ export function PostOpeningExpiryTrackerCard({ isAr }: { isAr: boolean }) {
       <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '1.18rem' }}>
-            ⏳ {isAr ? 'عداد صلاحية الدواء بعد الفتح وحرارة الصيف في مصر' : 'Post-Opening Expiry & Summer Heat Counter'}
+             {isAr ? 'عداد صلاحية الدواء بعد الفتح وحرارة الصيف في مصر' : 'Post-Opening Expiry & Summer Heat Counter'}
           </h2>
           <p className="small muted" style={{ margin: '4px 0 0' }}>
             {isAr
@@ -799,7 +799,7 @@ export function PostOpeningExpiryTrackerCard({ isAr }: { isAr: boolean }) {
             setMedName('');
           }}
         >
-          📌 {isAr ? 'تثبيت عداد الفتح' : 'Pin Opened Bottle'}
+           {isAr ? 'تثبيت عداد الفتح' : 'Pin Opened Bottle'}
         </button>
       </div>
 
@@ -818,11 +818,11 @@ export function PostOpeningExpiryTrackerCard({ isAr }: { isAr: boolean }) {
             <strong>
               {previewCalc.isExpired
                 ? isAr
-                  ? `⛔ انتهت صلاحية العبوة بعد الفتح! يجب التخلص منها فوراً (تاريخ الإعدام كان ${previewCalc.discardDateStr})`
-                  : `⛔ Expired after opening! Discard immediately (Discard date was ${previewCalc.discardDateStr})`
+                  ? ` انتهت صلاحية العبوة بعد الفتح! يجب التخلص منها فوراً (تاريخ الإعدام كان ${previewCalc.discardDateStr})`
+                  : ` Expired after opening! Discard immediately (Discard date was ${previewCalc.discardDateStr})`
                 : isAr
-                  ? `✅ صالحة لمدة ${previewCalc.daysLeft} يوم متبقي — تاريخ الرمي الفعلي: ${previewCalc.discardDateStr}`
-                  : `✅ Valid for ${previewCalc.daysLeft} more days — Discard on: ${previewCalc.discardDateStr}`}
+                  ? ` صالحة لمدة ${previewCalc.daysLeft} يوم متبقي — تاريخ الرمي الفعلي: ${previewCalc.discardDateStr}`
+                  : ` Valid for ${previewCalc.daysLeft} more days — Discard on: ${previewCalc.discardDateStr}`}
             </strong>
             <span className="badge" style={{ background: '#ffffff', color: '#0369a1', fontWeight: 800 }}>
               {currentRule.validDaysAfterOpen} {isAr ? 'يوم فقط بعد الفتح' : 'days after opening'}
@@ -831,7 +831,7 @@ export function PostOpeningExpiryTrackerCard({ isAr }: { isAr: boolean }) {
           <div className="small">{isAr ? currentRule.storageRuleAr : currentRule.storageRuleEn}</div>
           {isAr && (
             <div className="small">
-              <strong>🔍 علامات تلف العبوة فوراً: </strong>
+              <strong> علامات تلف العبوة فوراً: </strong>
               {currentRule.spoilageSignsAr}
             </div>
           )}
@@ -871,7 +871,7 @@ export function PostOpeningExpiryTrackerCard({ isAr }: { isAr: boolean }) {
                     className="btn-secondary small"
                     onClick={() => setTracked((prev) => prev.filter((x) => x.id !== item.id))}
                   >
-                    ✕
+                    
                   </button>
                 </div>
               </div>
@@ -910,7 +910,7 @@ export function TeaCoffeeTimingMatrixCard({ isAr }: { isAr: boolean }) {
     if (hasThyroid) {
       slots.push({
         time: addHoursHHMM(wakeTime, 0),
-        icon: '🦋',
+        icon: '',
         titleAr: 'قرص الغدة الدرقية (إلتروكسين / إيثيروكس) على الريق',
         titleEn: 'Thyroid Pill (Eltroxin / Euthyrox) on Empty Stomach',
         noteAr: 'بكوب ماء عادي فقط فور الاستيقاظ — ممنوع الفطار أو القهوة أو الشاي بلبن لمدة 60 دقيقة كاملة.',
@@ -921,9 +921,9 @@ export function TeaCoffeeTimingMatrixCard({ isAr }: { isAr: boolean }) {
 
     slots.push({
       time: addHoursHHMM(wakeTime, 1),
-      icon: '🍳',
-      titleAr: 'وجبة الفطار + كوباية الشاي أو القهوة الصباحية ☕',
-      titleEn: 'Breakfast + Morning Tea or Coffee ☕',
+      icon: '',
+      titleAr: 'وجبة الفطار + كوباية الشاي أو القهوة الصباحية ',
+      titleEn: 'Breakfast + Morning Tea or Coffee ',
       noteAr: 'الآن يمكنك تناول الفول/الجبنة وشرب الشاي أو القهوة بأمان بعد مرور ساعة كاملة على قرص الغدة.',
       noteEn: 'Safe window for breakfast, dairy, and morning tea/coffee (1 hour after thyroid dose).',
       color: '#d97706',
@@ -932,9 +932,9 @@ export function TeaCoffeeTimingMatrixCard({ isAr }: { isAr: boolean }) {
     if (hasIron) {
       slots.push({
         time: addHoursHHMM(wakeTime, 4.5),
-        icon: '🩸',
-        titleAr: 'قرص الحديد (فيروجلوبين / فرافيرو) + عصير برتقال 🍊',
-        titleEn: 'Iron Supplement + Orange Juice (Vitamin C) 🍊',
+        icon: '',
+        titleAr: 'قرص الحديد (فيروجلوبين / فرافيرو) + عصير برتقال ',
+        titleEn: 'Iron Supplement + Orange Juice (Vitamin C) ',
         noteAr: 'بعد الشاي والقهوة واللبن بـ 3 ساعات ونصف، وبعيد عن قرص الغدة بـ 4 ساعات ونصف لضمان امتصاص الحديد 100%.',
         noteEn: 'Separated by 3.5h from tea/coffee/dairy and 4.5h from thyroid hormone for maximum absorption.',
         color: '#dc2626',
@@ -943,7 +943,7 @@ export function TeaCoffeeTimingMatrixCard({ isAr }: { isAr: boolean }) {
 
     slots.push({
       time: addHoursHHMM(wakeTime, 7.5),
-      icon: '🍲',
+      icon: '',
       titleAr: 'وجبة الغداء + شاي بعد الغداء (بعد الحديد بساعتين على الأقل)',
       titleEn: 'Lunch + Afternoon Tea (2+ hours after Iron)',
       noteAr: 'تجنب شرب الشاي مع الحديد في نفس الساعة لأن التانين يرسب 70% من الحديد في المعدة.',
@@ -954,7 +954,7 @@ export function TeaCoffeeTimingMatrixCard({ isAr }: { isAr: boolean }) {
     if (hasCalciumOrDairy) {
       slots.push({
         time: addHoursHHMM(wakeTime, 11),
-        icon: '🦴',
+        icon: '',
         titleAr: 'قرص الكالسيوم / فيتامين د3 أو كوب اللبن المسائي',
         titleEn: 'Calcium / Vitamin D3 or Evening Milk',
         noteAr: 'مفصول تماماً عن قرص الحديد بـ 6 ساعات وعن قرص الغدة الصباحي بـ 11 ساعة لعدم تعارض المعادن.',
@@ -966,7 +966,7 @@ export function TeaCoffeeTimingMatrixCard({ isAr }: { isAr: boolean }) {
     if (hasAntibiotic) {
       slots.push({
         time: addHoursHHMM(wakeTime, 13.5),
-        icon: '💊',
+        icon: '',
         titleAr: 'جرعة المضاد الحيوي المسائية بكوب ماء كبير',
         titleEn: 'Evening Antibiotic Dose with Full Glass of Water',
         noteAr: 'بعد منتجات الألبان والكالسيوم بساعتين ونصف لضمان عدم ضعف مفعول المضاد الحيوي.',
@@ -989,7 +989,7 @@ export function TeaCoffeeTimingMatrixCard({ isAr }: { isAr: boolean }) {
       <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '1.18rem' }}>
-            ☕ {isAr ? 'مُنسّق مواعيد الشاي والقهوة والفطار مع الأدوية بالساعة' : 'Tea, Coffee & Meals Drug-Timing Matrix'}
+             {isAr ? 'مُنسّق مواعيد الشاي والقهوة والفطار مع الأدوية بالساعة' : 'Tea, Coffee & Meals Drug-Timing Matrix'}
           </h2>
           <p className="small muted" style={{ margin: '4px 0 0' }}>
             {isAr
@@ -1004,7 +1004,7 @@ export function TeaCoffeeTimingMatrixCard({ isAr }: { isAr: boolean }) {
 
       <div className="row wrapRow" style={{ gap: '12px', alignItems: 'center' }}>
         <label className="small" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <strong>⏰ {isAr ? 'ميعاد الصحيان:' : 'Wake-up Time:'}</strong>
+          <strong> {isAr ? 'ميعاد الصحيان:' : 'Wake-up Time:'}</strong>
           <input type="time" value={wakeTime} onChange={(e) => setWakeTime(e.target.value)} style={{ width: '125px' }} />
         </label>
         <label className="small" style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
@@ -1047,8 +1047,8 @@ export function TeaCoffeeTimingMatrixCard({ isAr }: { isAr: boolean }) {
               </strong>
               <div className="small muted">{isAr ? slot.noteAr : slot.noteEn}</div>
             </div>
-            <span className="badge" style={{ background: slot.color, color: '#ffffff', fontWeight: 800, fontSize: '0.92rem' }}>
-              🕒 {slot.time}
+            <span className="badge" style={{ background: `${slot.color}14`, color: '#0f2b3d', border: `1px solid ${slot.color}33`, fontWeight: 800, fontSize: '0.9rem' }}>
+              {slot.time}
             </span>
           </div>
         ))}
@@ -1077,7 +1077,7 @@ const SYRINGE_MIX_RULES: SyringeMixRule[] = [
     id: 'mix-voltaren-dexa',
     pairTitleAr: 'خلط حقنة مسكن (فولتارين / أولفن) + حقنة كورتيزون (ديكساميثازون) في سرنجة واحدة',
     pairTitleEn: 'Mixing Diclofenac (Voltaren) + Dexamethasone in One Syringe',
-    dangerLevelAr: '⛔ خطأ شائع وخطير جداً في الصيدليات والمنازل',
+    dangerLevelAr: ' خطأ شائع وخطير جداً في الصيدليات والمنازل',
     whatHappensAr: 'اختلاف درجة الحموضة (pH) والمواد الحافظة يسبب ترسيباً كيميائياً وتفاعلاً غير مرئي جوه السرنجة، بالإضافة لزيادة خطر قرحة ونزيف المعدة الحاد ورفع الضغط والسكر.',
     whatHappensEn: 'pH incompatibility causes micro-precipitation inside the syringe barrel and compounds GI bleeding risk.',
     correctActionAr: 'لا تخلطهما في سرنجة واحدة أبداً؛ لا تأخذ الكورتيزون كمسكن للبرد أو العظام إلا بوصفة طبيب، وتُعطى كل حقنة منفصلة.',
@@ -1087,7 +1087,7 @@ const SYRINGE_MIX_RULES: SyringeMixRule[] = [
     id: 'mix-ceftriaxone-lidocaine-iv',
     pairTitleAr: 'إعطاء حقنة مضاد حيوي (سيفترياكسون / روسيفين) محلولة بمذيب «ليدوكايين» في الوريد (IV)',
     pairTitleEn: 'Injecting Ceftriaxone Reconstituted with Lidocaine Solvent into a Vein (IV)',
-    dangerLevelAr: '🚨 خطر قاتل (توقف عضلة القلب واضطراب كهرباء القلب)',
+    dangerLevelAr: ' خطر قاتل (توقف عضلة القلب واضطراب كهرباء القلب)',
     whatHappensAr: 'أمبول المذيب المرفق مع حقن العضل يحتوي على مخدر موضعي (Lidocaine 1%) لتقليل ألم العضل؛ دخوله في الوريد المباشر يسبب تسمماً قلبياً وعصبياً فورياً!',
     whatHappensEn: 'Lidocaine 1% solvent is strictly for IM pain relief; direct IV injection causes acute cardiac arrhythmia and neurotoxicity.',
     correctActionAr: 'إذا كتب الطبيب الحقنة «وريد IV»، ارمِ أمبول الليدوكايين واستخدم أمبول «ماء مقطر معقم للوريد فقط»، أو مع الكالسيوم يمنع خلط السيفترياكسون نهائياً.',
@@ -1097,7 +1097,7 @@ const SYRINGE_MIX_RULES: SyringeMixRule[] = [
     id: 'mix-b12-nsaid',
     pairTitleAr: 'خلط حقنة فيتامين ب المركب (بيكوزيم / نيوروتون / ديبوفيت) مع حقنة مسكن في سرنجة واحدة',
     pairTitleEn: 'Mixing Vitamin B-Complex / B12 with an NSAID Analgesic in One Syringe',
-    dangerLevelAr: '🟠 تفاعل كيميائي يبطل مفعول الفيتامين ويسبب خراجاً عضلياً',
+    dangerLevelAr: ' تفاعل كيميائي يبطل مفعول الفيتامين ويسبب خراجاً عضلياً',
     whatHappensAr: 'فيتامين ب حساس جداً لتغير الوسط الكيميائي، وخلطه مع ديكلوفيناك أو كيتورولاك يفسد الفيتامين ويزيد التهاب الأنسجة العضلية.',
     whatHappensEn: 'B-vitamins degrade when mixed with alkaline/acidic NSAID solutions and increase local tissue irritation.',
     correctActionAr: 'استخدم سرنجة مستقلة لكل أمبول في موضعين مختلفين.',
@@ -1120,7 +1120,7 @@ export function SafeInjectionSyringeGuardCard({ isAr }: { isAr: boolean }) {
       <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '1.18rem' }}>
-            💉 {isAr ? 'كاشف أمان الحقن ومنع الخلط الخطير في سرنجة واحدة' : 'Safe Injection & Syringe Mixing Guard'}
+             {isAr ? 'كاشف أمان الحقن ومنع الخلط الخطير في سرنجة واحدة' : 'Safe Injection & Syringe Mixing Guard'}
           </h2>
           <p className="small muted" style={{ margin: '4px 0 0' }}>
             {isAr
@@ -1167,7 +1167,7 @@ export function SafeInjectionSyringeGuardCard({ isAr }: { isAr: boolean }) {
           {isAr ? currentMix.whatHappensAr : currentMix.whatHappensEn}
         </div>
         <div className="small" style={{ background: 'rgba(255,255,255,0.85)', padding: '8px 12px', borderRadius: '10px' }}>
-          <strong>✅ {isAr ? 'التصرف الطبي الصحيح: ' : 'Safe Clinical Protocol: '}</strong>
+          <strong> {isAr ? 'التصرف الطبي الصحيح: ' : 'Safe Clinical Protocol: '}</strong>
           {isAr ? currentMix.correctActionAr : currentMix.correctActionEn}
         </div>
       </div>
