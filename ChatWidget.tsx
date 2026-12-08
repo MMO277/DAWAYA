@@ -1228,8 +1228,9 @@ export default function ChatWidget() {
               }
               disabled={loading}
               style={{ padding: '6px 10px' }}
+              aria-label={isAr ? 'ارفع صورة أو ملف' : 'Attach a file'}
             >
-              
+              <Icon name="paperclip" size={16} />
             </button>
             <button
               type="button"
