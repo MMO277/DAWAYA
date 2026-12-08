@@ -1180,7 +1180,7 @@ export default function PregnancySafetyNavigator() {
             {/* Trimester Buttons */}
             <div style={{ marginBottom: '12px' }}>
               <span className="small muted" style={{ display: 'block', marginBottom: '6px', fontWeight: 700 }}>
-                ⏳ {tr(lang, 'المرحلة الزمنية للحمل:', 'Pregnancy Stage / Trimester:')}
+                <Icon name="clock" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {tr(lang, 'المرحلة الزمنية للحمل:', 'Pregnancy Stage / Trimester:')}
               </span>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 {[
