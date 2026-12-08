@@ -13,7 +13,7 @@ import {
 import FindMedicationPanel from './FindMedicationPanel';
 import Mechanism3DViewer from './Mechanism3DViewer';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useLang } from './i18n';
 import { fetchOne, findLocalMedicine } from './medicinesApi';
 import { FIELD_LABELS, Medicine, pick, TextField, tr } from './types';
@@ -270,6 +270,7 @@ function MedicinePackageStudioCard({
 
 export default function MedicinePage() {
   const { id = '' } = useParams();
+  const navigate = useNavigate();
   const medId = id;
   const { t, lang } = useLang();
   const isAr = lang === 'ar';
@@ -723,6 +724,16 @@ export default function MedicinePage() {
       >
         <Link
           to="/medicines"
+          onClick={(e) => {
+            // Return to the list the user actually came from (query, filters, scroll),
+            // not to a fresh one. A direct or shared link has nothing behind it, so the
+            // href still takes them to the list.
+            const idx = typeof window !== 'undefined' ? window.history.state?.idx ?? 0 : 0;
+            if (idx > 0) {
+              e.preventDefault();
+              navigate(-1);
+            }
+          }}
           className="btn small ghost"
           style={{ fontWeight: 800, borderRadius: '999px' }}
         >

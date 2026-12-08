@@ -1508,7 +1508,12 @@ export default function Medicines() {
                   role="button"
                   tabIndex={0}
                   style={{ cursor: 'pointer' }}
-                  onClick={() => navigate(`/medicine/${item.i}`)}
+                  onClick={(e) => {
+                    // A link inside the card already navigates; navigating here too
+                    // would put the same page in history twice, so one back looks dead.
+                    if ((e.target as HTMLElement).closest('a')) return;
+                    navigate(`/medicine/${item.i}`);
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
@@ -1814,7 +1819,12 @@ export default function Medicines() {
                   role="button"
                   tabIndex={0}
                   style={{ cursor: 'pointer' }}
-                  onClick={() => navigate(`/medicine/${p.activeIngredientId}`)}
+                  onClick={(e) => {
+                    // A link inside the card already navigates; navigating here too
+                    // would put the same page in history twice, so one back looks dead.
+                    if ((e.target as HTMLElement).closest('a')) return;
+                    navigate(`/medicine/${p.activeIngredientId}`);
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
