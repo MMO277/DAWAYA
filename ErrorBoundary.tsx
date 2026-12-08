@@ -80,11 +80,6 @@ export class DawayaErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
             >
               تحديث الصفحة الآن ↻
             </button>
-            {this.state.lastErrorText && (
-              <code dir="ltr" style={{ fontSize: '0.72rem', opacity: 0.7, maxWidth: '100%', overflowWrap: 'anywhere' }}>
-                {this.state.lastErrorText}
-              </code>
-            )}
           </div>
         </main>
       );
