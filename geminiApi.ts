@@ -235,7 +235,7 @@ async function callDirectAdminKeyFallback(params: {
  headers: { 'Content-Type': 'application/json', 'x-goog-api-key': visionKey },
  body: JSON.stringify({
  contents: [{ parts }],
- generationConfig: { temperature: 0.15, maxOutputTokens: 2500 },
+ generationConfig: { temperature: 0.15, maxOutputTokens: 4096 },
  }),
  });
  if (!gRes.ok) continue;
