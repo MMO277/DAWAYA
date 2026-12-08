@@ -410,8 +410,8 @@ export default function UsersTab({ myUid }: { myUid: string }) {
       setNewUid('');
       setNewPharmacyId('');
     } catch (e: unknown) {
-      const errObj = e as { message?: string };
-      setMsg(errObj?.message || t('actionFailed'));
+      console.error('[DAWAYA] role save failed:', e);
+      setMsg(t('actionFailed'));
     } finally {
       setBusy(false);
     }
@@ -428,8 +428,8 @@ export default function UsersTab({ myUid }: { myUid: string }) {
       await deleteDoc(doc(db, 'roles', uid));
       await loadRolesAndLoggedUsers();
     } catch (e: unknown) {
-      const errObj = e as { message?: string };
-      void dawayaAlert(errObj?.message || t('actionFailed'));
+      console.error('[DAWAYA] role delete failed:', e);
+      void dawayaAlert(t('actionFailed'));
     } finally {
       setBusy(false);
     }

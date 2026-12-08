@@ -292,10 +292,11 @@ export default function PharmacyOwnerDashboard() {
       });
       showToast(isAr ? 'تم تأكيد حفظ وتحديث مخزون الدواء وسعره سحابياً بنجاح.' : 'Medication stock and price confirmed in cloud.');
     } catch (err: unknown) {
+      console.error('[DAWAYA] cloud inventory save failed:', err);
       showToast(
         isAr
-          ? `تعذر الحفظ السحابي للمخزون: ${(err as Error)?.message || 'خطأ في الصلاحيات أو الشبكة'}`
-          : `Cloud inventory save failed: ${(err as Error)?.message || 'Permission or network error'}`
+          ? 'تعذر الحفظ السحابي للمخزون. تحقق من الصلاحيات أو الشبكة وجرّب تاني.'
+          : 'Cloud inventory save failed. Check permissions or your connection, then try again.'
       );
     }
   };
@@ -350,10 +351,11 @@ export default function PharmacyOwnerDashboard() {
       );
       setActiveTab('overview');
     } catch (err: unknown) {
+      console.error('[DAWAYA] application submit failed:', err);
       showToast(
         isAr
-          ? `تعذر إرسال الطلب سحابياً: ${(err as Error)?.message || 'يرجى التحقق من الاتصال والصلاحيات'}`
-          : `Failed to submit application: ${(err as Error)?.message || 'Network or permission error'}`
+          ? 'تعذر إرسال الطلب سحابياً. تحقق من الاتصال والصلاحيات وجرّب تاني.'
+          : 'Could not submit the application. Check your connection and permissions, then try again.'
       );
     }
   };
@@ -380,10 +382,11 @@ export default function PharmacyOwnerDashboard() {
       setEmpSyndicate('');
       showToast(isAr ? 'تمت إضافة الصيدلي/الموظف بصلاحيات معزولة لهذه الصيدلية فقط.' : 'Employee added to pharmacy.');
     } catch (err: unknown) {
+      console.error('[DAWAYA] employee save failed:', err);
       showToast(
         isAr
-          ? `تعذر حفظ بيانات الموظف سحابياً: ${(err as Error)?.message || 'خطأ في الصلاحيات'}`
-          : `Failed to save employee: ${(err as Error)?.message || 'Permission denied'}`
+          ? 'تعذر حفظ بيانات الموظف سحابياً. تحقق من الصلاحيات وجرّب تاني.'
+          : 'Could not save the employee. Check permissions and try again.'
       );
     }
   };
@@ -950,10 +953,11 @@ export default function PharmacyOwnerDashboard() {
                             );
                             showToast(isAr ? `تم تحديث حالة الطلب إلى: ${stBtn.ar}` : `Order status updated to ${stBtn.id}`);
                           } catch (err: unknown) {
+                            console.error('[DAWAYA] status transition rejected:', err);
                             showToast(
                               isAr
-                                ? `الانتقال غير مسموح في تسلسل المراحل: ${(err as Error)?.message || ''}`
-                                : `Invalid status transition: ${(err as Error)?.message || ''}`
+                                ? 'الانتقال غير مسموح في تسلسل المراحل. راجع حالة الطلب وجرّب تاني.'
+                                : 'That status transition is not allowed. Check the order state and try again.'
                             );
                           }
                         }}

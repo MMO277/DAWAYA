@@ -742,7 +742,7 @@ export function describeCommerceWriteError(error: unknown): string {
   if (code.includes('invalid-argument')) {
     return 'بيانات التغيير غير صحيحة والسيرفر رفضها.';
   }
-  return `تعذر حفظ التغيير على السيرفر: ${raw || 'خطأ غير معروف'}`;
+  return 'تعذر حفظ التغيير على السيرفر. جرّب تاني، ولو المشكلة فضلت اتصل بالدعم.';
 }
 
 /** Records a rejected write so a screen can show it instead of a false success. */

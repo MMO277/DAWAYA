@@ -212,11 +212,11 @@ export function PartnerFormModal({
       onSaved(saved);
       onClose();
     } catch (err: unknown) {
-      const msg = (err as { message?: string })?.message || '';
+      console.error('[DAWAYA] partner save failed:', err);
       setErrMsg(
         isAr
-          ? `تعذر حفظ بيانات الشريك: ${msg || 'تحقق من صلاحيات الحساب.'}`
-          : `Failed to save partner: ${msg || 'Check your account permissions.'}`
+          ? 'تعذر حفظ بيانات الشريك. جرّب تاني، ولو المشكلة فضلت اتصل بالدعم.'
+          : 'Could not save the partner. Try again, and contact support if it keeps failing.'
       );
     } finally {
       setSaving(false);

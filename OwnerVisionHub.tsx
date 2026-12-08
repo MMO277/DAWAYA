@@ -352,7 +352,8 @@ export default function OwnerVisionHub({
         await refreshPermissions();
       }
     } catch (err: unknown) {
-      setStatusBanner((err as Error)?.message || 'تعذر حفظ الصلاحية');
+      console.error('[DAWAYA] role save failed:', err);
+      setStatusBanner('تعذر حفظ الصلاحية. جرّب تاني.');
     } finally {
       setSavingRole(false);
     }

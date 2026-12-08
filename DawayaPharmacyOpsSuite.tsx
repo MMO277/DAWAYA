@@ -863,7 +863,8 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
       });
       setSheetImport({ fileName: file.name, plan, hasDiscountColumn: parsed.hasDiscountColumn });
     } catch (err) {
-      notify((err as Error)?.message || 'تعذر قراءة الملف — تأكد أنه بصيغة .xlsx أو .csv');
+      console.error('[DAWAYA] sheet read failed:', err);
+      notify('تعذر قراءة الملف — تأكد أنه بصيغة .xlsx أو .csv');
     }
   };
 
