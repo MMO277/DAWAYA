@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLang } from './i18n';
 import { tr } from './types';
@@ -555,7 +556,7 @@ export const PREGNANCY_CHECKUP_ROADMAP = [
 export const COMMON_DISCOMFORTS = [
   {
     id: 'leg-cramps',
-    icon: '🦵',
+    icon: 'activity',
     titleAr: 'الشد العضلي المؤلم في السمانة أثناء النوم ليلاً',
     titleEn: 'Nocturnal Calf Muscle Cramps',
     causeAr: 'نقص الماغنسيوم والكالسيوم، مع ضغط الرحم على أوعية وأعصاب الساقين.',
@@ -567,31 +568,31 @@ export const COMMON_DISCOMFORTS = [
   },
   {
     id: 'constipation-hemorrhoids',
-    icon: '🚽',
+    icon: 'info',
     titleAr: 'الإمساك المزمن والبواسير في الحمل',
     titleEn: 'Pregnancy Constipation & Hemorrhoids',
     causeAr: 'هرمون البروجستيرون يبطئ حركة الأمعاء، بالإضافة إلى أن أقراص الحديد تزيد صلابة البراز.',
     causeEn: 'Progesterone slows gastrointestinal transit time, compounded by oral iron supplementation.',
     solutionAr: 'تناول الخيار والخس والشوفان والبرقوق المجفف (القراصيا) يومياً، وشرب كوب ماء دافئ صباحاً، وعدم الحزق الشديد.',
     solutionEn: 'High-fiber diet (oats, prunes, leafy greens), warm morning water, and avoiding straining.',
-    safeMedsAr: 'شراب لاكتيلوز (Lactulose / Duphalac) آمن تماماً لأنه لا يُمتص للدم. ⚠️ ممنوع منعاً باتاً أخذ السنامكي أو زيت الخروع لأنها تسبب انقباضات رحمية وولادة مبكرة!',
+    safeMedsAr: 'شراب لاكتيلوز (Lactulose / Duphalac) آمن تماماً لأنه لا يُمتص للدم. ممنوع منعاً باتاً أخذ السنامكي أو زيت الخروع لأنها تسبب انقباضات رحمية وولادة مبكرة!',
     safeMedsEn: 'Lactulose syrup is completely safe. Strictly avoid castor oil and senna stimulant laxatives as they trigger uterine contractions.',
   },
   {
     id: 'edema-swelling',
-    icon: '🦶',
+    icon: 'activity',
     titleAr: 'تورم القدمين والكاحلين في الشهور الأخيرة',
     titleEn: 'Ankle & Foot Edema',
     causeAr: 'احتباس السوائل الفسيولوجي وضغط الرحم على أوردة الحوض.',
     causeEn: 'Physiological fluid retention and gravid uterine pressure on pelvic veins.',
     solutionAr: 'ارفعي قدميكِ على مخدة عالية عند الجلوس، قللي المخللات، نامي على جنبك الأيسر، وارتدي حذاءً مريحاً.',
     solutionEn: 'Elevate legs above heart level when resting, sleep on your left side, and avoid tight footwear.',
-    safeMedsAr: '⚠️ تنبيه خطير: التورم التدريجي الخفيف في القدمين طبيعي، لكن إذا حدث تورم مفاجئ في الوجه وحول العينين واليدين مع صداع، قيسي ضغطك فوراً لاستبعاد تسمم الحمل!',
+    safeMedsAr: ' تنبيه خطير: التورم التدريجي الخفيف في القدمين طبيعي، لكن إذا حدث تورم مفاجئ في الوجه وحول العينين واليدين مع صداع، قيسي ضغطك فوراً لاستبعاد تسمم الحمل!',
     safeMedsEn: 'Warning: Sudden swelling of the face, eyelids, and hands accompanied by headache warrants immediate blood pressure check for preeclampsia.',
   },
   {
     id: 'vaginal-uti',
-    icon: '🦠',
+    icon: 'flaskConical',
     titleAr: 'الإفرازات المهبلية وحرقان البول',
     titleEn: 'Vaginal Discharge & Urinary Tract Infections',
     causeAr: 'تغير حموضة المهبل وركود البول نتيجة ارتخاء الحالبين.',
@@ -603,19 +604,19 @@ export const COMMON_DISCOMFORTS = [
   },
   {
     id: 'stretch-marks',
-    icon: '🧴',
+    icon: 'pill',
     titleAr: 'علامات تمدد البطن والحكة الجلدية (Stretch Marks)',
     titleEn: 'Abdominal Stretch Marks & Pruritus',
     causeAr: 'تمدد ألياف الكولاجين والإيلاستين السريع مع كبر حجم البطن.',
     causeEn: 'Rapid dermal collagen and elastin stretching alongside cortisol elevation.',
     solutionAr: 'الترطيب العميق مرتين يومياً بعد الاستحمام بداية من الشهر الرابع.',
     solutionEn: 'Consistent twice-daily emollient application starting early in the second trimester.',
-    safeMedsAr: 'زيت اللوز الحلو، زبدة الشيا النقية، البانثينول، وزيت جوز الهند. ⚠️ ممنوع تماماً كريمات التفتيح المحتوية على الريتينول (الأكرتين، الديفرين) أو الهيدروكينون!',
+    safeMedsAr: 'زيت اللوز الحلو، زبدة الشيا النقية، البانثينول، وزيت جوز الهند. ممنوع تماماً كريمات التفتيح المحتوية على الريتينول (الأكرتين، الديفرين) أو الهيدروكينون!',
     safeMedsEn: 'Sweet almond oil, pure shea butter, panthenol, and hyaluronic acid. Strictly avoid topical retinoids (Acretin, Differin) and hydroquinone.',
   },
   {
     id: 'back-pelvic-pain',
-    icon: '🦴',
+    icon: 'activity',
     titleAr: 'آلام أسفل الظهر وعرق النسا والحوض',
     titleEn: 'Lower Backache & Pelvic Girdle Pain',
     causeAr: 'إفراز هرمون الريلاكسين (Relaxin) الذي يرخي أربطة الحوض وتغير مركز ثقل الجسم للأمام.',
@@ -942,7 +943,7 @@ export default function PregnancySafetyNavigator() {
                 border: '1px solid rgba(207, 210, 157, 0.4)',
               }}
             >
-              🩺 {tr(lang, 'عيادة واستشاري النساء والتوليد المتكاملة (خبرة 40 عاماً)', 'Complete Ob-Gyn Clinical Suite (40y Experience)')}
+               {tr(lang, 'عيادة واستشاري النساء والتوليد المتكاملة (خبرة 40 عاماً)', 'Complete Ob-Gyn Clinical Suite (40y Experience)')}
             </span>
             <span
               style={{
@@ -954,12 +955,12 @@ export default function PregnancySafetyNavigator() {
                 color: '#fecdd3',
               }}
             >
-              🛡️ {tr(lang, 'الأدلة الإكلينيكية المعتمدة ACOG & RCOG & FDA', 'Clinical Guidelines ACOG & FDA')}
+               {tr(lang, 'الأدلة الإكلينيكية المعتمدة ACOG & RCOG & FDA', 'Clinical Guidelines ACOG & FDA')}
             </span>
           </div>
 
           <h1 style={{ fontSize: '1.95rem', fontWeight: 900, margin: '6px 0 10px', color: '#ffffff', lineHeight: 1.3 }}>
-            🤰 {tr(lang, 'موسوعة وعيادة متابعة الحامل الشاملة: من اليوم الأول حتى الولادة', 'Complete Pregnancy Safety & Maternal Care Clinic')}
+             {tr(lang, 'موسوعة وعيادة متابعة الحامل الشاملة: من اليوم الأول حتى الولادة', 'Complete Pregnancy Safety & Maternal Care Clinic')}
           </h1>
           <p style={{ fontSize: '1rem', opacity: 0.94, margin: '0 0 18px', maxWidth: '880px', lineHeight: 1.6 }}>
             {tr(
@@ -984,7 +985,7 @@ export default function PregnancySafetyNavigator() {
           >
             <div style={{ flex: '1 1 240px' }}>
               <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '4px', color: '#f8fafc' }}>
-                📅 {tr(lang, 'احسبي أسبوع حملكِ وموعد ولادتكِ المتوقع (أول يوم في آخر دورة):', 'Calculate Gestational Age & Due Date (First day of LMP):')}
+                 {tr(lang, 'احسبي أسبوع حملكِ وموعد ولادتكِ المتوقع (أول يوم في آخر دورة):', 'Calculate Gestational Age & Due Date (First day of LMP):')}
               </label>
               <input
                 type="date"
@@ -1016,7 +1017,7 @@ export default function PregnancySafetyNavigator() {
                 alignSelf: 'flex-end',
               }}
             >
-              ✨ {tr(lang, 'احسبي أسبوع الحمل وموعد الولادة', 'Calculate Week & Due Date')}
+               {tr(lang, 'احسبي أسبوع الحمل وموعد الولادة', 'Calculate Week & Due Date')}
             </button>
 
             {calculatedWeek !== null && (
@@ -1032,13 +1033,13 @@ export default function PregnancySafetyNavigator() {
                 }}
               >
                 <div>
-                  👶 {tr(lang, `أنتِ في الأسبوع ${calculatedWeek} (${
+                   {tr(lang, `أنتِ في الأسبوع ${calculatedWeek} (${
                     calculatedWeek <= 12 ? 'الثلث الأول: تكوّن الأعضاء' : calculatedWeek <= 27 ? 'الثلث الثاني: النمو والاستقرار' : 'الثلث الثالث: الاستعداد للولادة'
                   })`, `Week ${calculatedWeek}`)}
                 </div>
                 {dueDateStr && (
                   <div style={{ fontSize: '0.82rem', color: '#CFD29D', marginTop: '2px' }}>
-                    🎉 {tr(lang, `موعد الولادة المتوقع بإذن الله: ${dueDateStr}`, `Estimated Due Date: ${dueDateStr}`)}
+                     {tr(lang, `موعد الولادة المتوقع بإذن الله: ${dueDateStr}`, `Estimated Due Date: ${dueDateStr}`)}
                   </div>
                 )}
               </div>
@@ -1059,7 +1060,7 @@ export default function PregnancySafetyNavigator() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
-          <span style={{ fontSize: '1.35rem' }}>🚨</span>
+          <span style={{ fontSize: '1.35rem' }}></span>
           <h2 style={{ fontSize: '1.1rem', fontWeight: 900, color: '#991b1b', margin: 0 }}>
             {tr(lang, 'علامات الخطر الطارئة: توجهي للمستشفى فوراً دون انتظار!', 'Obstetric Red Flags: Seek Immediate Emergency Care')}
           </h2>
@@ -1078,7 +1079,7 @@ export default function PregnancySafetyNavigator() {
               }}
             >
               <b style={{ color: '#991b1b', fontSize: '0.85rem', display: 'block', marginBottom: '3px' }}>
-                ⚠️ {isAr ? rf.signAr : rf.signEn}
+                 {isAr ? rf.signAr : rf.signEn}
               </b>
               <span className="small" style={{ color: '#4b5563', lineHeight: 1.4, display: 'block', fontSize: '0.8rem' }}>
                 {isAr ? rf.actionAr : rf.actionEn}
@@ -1098,12 +1099,12 @@ export default function PregnancySafetyNavigator() {
         }}
       >
         {[
-          { id: 'encyclopedia', icon: '🛑', titleAr: '١. الممنوع والمسموح', subAr: 'أكلات، أدوية، أعشاب وعادات', titleEn: '1. Safe vs Forbidden', subEn: 'Foods, Meds & Habits' },
-          { id: 'roadmap', icon: '🗓️', titleAr: '٢. التحاليل والسونار', subAr: 'خريطة المتابعة والتطعيمات', titleEn: '2. Labs & Scans', subEn: 'Checkups & Vaccines' },
-          { id: 'kicks', icon: '👣', titleAr: '٣. عداد حركات الجنين', subAr: 'قاعدة الـ 10 ركلات للاطمئنان', titleEn: '3. Kick Counter', subEn: 'Rule of 10 Fetal Monitor' },
-          { id: 'weight', icon: '⚖️', titleAr: '٤. حاسبة وزن الحامل', subAr: 'الزيادة المثالية حسب أسبوعك', titleEn: '4. Weight Tracker', subEn: 'Ideal BMI Gain Calculator' },
-          { id: 'discomforts', icon: '🩺', titleAr: '٥. روشتة متاعب الحمل', subAr: 'الشد العضلي، الإمساك، التورم', titleEn: '5. Symptom Solver', subEn: 'Cramps, Reflux & Edema' },
-          { id: 'labor_bag', icon: '🎒', titleAr: '٦. شنطة الولادة والطلق', subAr: 'قائمة المستشفى ومؤقت الطلق', titleEn: '6. Labor & Bag', subEn: 'Checklist & Contractions' },
+          { id: 'encyclopedia', icon: 'ban', titleAr: '١. الممنوع والمسموح', subAr: 'أكلات، أدوية، أعشاب وعادات', titleEn: '1. Safe vs Forbidden', subEn: 'Foods, Meds & Habits' },
+          { id: 'roadmap', icon: 'calendar', titleAr: '٢. التحاليل والسونار', subAr: 'خريطة المتابعة والتطعيمات', titleEn: '2. Labs & Scans', subEn: 'Checkups & Vaccines' },
+          { id: 'kicks', icon: 'activity', titleAr: '٣. عداد حركات الجنين', subAr: 'قاعدة الـ 10 ركلات للاطمئنان', titleEn: '3. Kick Counter', subEn: 'Rule of 10 Fetal Monitor' },
+          { id: 'weight', icon: 'clipboardList', titleAr: '٤. حاسبة وزن الحامل', subAr: 'الزيادة المثالية حسب أسبوعك', titleEn: '4. Weight Tracker', subEn: 'Ideal BMI Gain Calculator' },
+          { id: 'discomforts', icon: 'stethoscope', titleAr: '٥. روشتة متاعب الحمل', subAr: 'الشد العضلي، الإمساك، التورم', titleEn: '5. Symptom Solver', subEn: 'Cramps, Reflux & Edema' },
+          { id: 'labor_bag', icon: 'package', titleAr: '٦. شنطة الولادة والطلق', subAr: 'قائمة المستشفى ومؤقت الطلق', titleEn: '6. Labor & Bag', subEn: 'Checklist & Contractions' },
         ].map((tab) => {
           const isSelected = activeTab === tab.id;
           return (
@@ -1123,7 +1124,7 @@ export default function PregnancySafetyNavigator() {
                 transition: 'all 0.2s ease',
               }}
             >
-              <div style={{ fontSize: '1.4rem', marginBottom: '4px' }}>{tab.icon}</div>
+              <div style={{ marginBottom: '6px' }}><Icon name={tab.icon as any} size={24} /></div>
               <div style={{ fontWeight: 900, fontSize: '0.92rem' }}>{isAr ? tab.titleAr : tab.titleEn}</div>
               <div style={{ fontSize: '0.75rem', opacity: isSelected ? 0.9 : 0.65, marginTop: '2px' }}>
                 {isAr ? tab.subAr : tab.subEn}
@@ -1134,7 +1135,7 @@ export default function PregnancySafetyNavigator() {
       </section>
 
       {/* ===================================================================== */}
-      {/* TAB 1: ENCYCLOPEDIA OF SAFE VS FORBIDDEN FOODS, MEDS & HABITS        */}
+      {/* TAB 1: ENCYCLOPEDIA OF SAFE VS FORBIDDEN FOODS, MEDS & HABITS */}
       {/* ===================================================================== */}
       {activeTab === 'encyclopedia' && (
         <>
@@ -1151,7 +1152,7 @@ export default function PregnancySafetyNavigator() {
             {/* Search Bar */}
             <div style={{ position: 'relative', marginBottom: '14px' }}>
               <span style={{ position: 'absolute', right: isAr ? '14px' : 'auto', left: !isAr ? '14px' : 'auto', top: '12px', fontSize: '1.2rem' }}>
-                🔍
+                
               </span>
               <input
                 type="text"
@@ -1212,16 +1213,16 @@ export default function PregnancySafetyNavigator() {
             {/* Category Tabs */}
             <div style={{ marginBottom: '12px' }}>
               <span className="small muted" style={{ display: 'block', marginBottom: '6px', fontWeight: 700 }}>
-                📂 {tr(lang, 'التصنيف والمجال:', 'Category Filter:')}
+                 {tr(lang, 'التصنيف والمجال:', 'Category Filter:')}
               </span>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 {[
-                  { id: 'all', icon: '🌟', ar: 'كل المجالات', en: 'All' },
-                  { id: 'food', icon: '🥗', ar: 'الأطعمة والأكلات', en: 'Foods & Diet' },
-                  { id: 'medication', icon: '💊', ar: 'الأدوية والمسكنات', en: 'Medications' },
-                  { id: 'supplement', icon: '🍊', ar: 'الفيتامينات والمكملات', en: 'Supplements' },
-                  { id: 'beverage', icon: '☕', ar: 'المشروبات والأعشاب', en: 'Herbs & Drinks' },
-                  { id: 'lifestyle', icon: '🏡', ar: 'العادات والأنشطة والجمال', en: 'Lifestyle & Habits' },
+                  { id: 'all', icon: 'star', ar: 'كل المجالات', en: 'All' },
+                  { id: 'food', icon: 'clipboardList', ar: 'الأطعمة والأكلات', en: 'Foods & Diet' },
+                  { id: 'medication', icon: 'pill', ar: 'الأدوية والمسكنات', en: 'Medications' },
+                  { id: 'supplement', icon: 'pill', ar: 'الفيتامينات والمكملات', en: 'Supplements' },
+                  { id: 'beverage', icon: 'info', ar: 'المشروبات والأعشاب', en: 'Herbs & Drinks' },
+                  { id: 'lifestyle', icon: 'house', ar: 'العادات والأنشطة والجمال', en: 'Lifestyle & Habits' },
                 ].map((cat) => (
                   <button
                     key={cat.id}
@@ -1237,7 +1238,7 @@ export default function PregnancySafetyNavigator() {
                       padding: '6px 14px',
                     }}
                   >
-                    {cat.icon} {isAr ? cat.ar : cat.en}
+                    <Icon name={cat.icon as any} size={16} /> {isAr ? cat.ar : cat.en}
                   </button>
                 ))}
               </div>
@@ -1246,14 +1247,14 @@ export default function PregnancySafetyNavigator() {
             {/* Safety Level Radio Filter */}
             <div>
               <span className="small muted" style={{ display: 'block', marginBottom: '6px', fontWeight: 700 }}>
-                🚦 {tr(lang, 'درجة الأمان والموقف الطبي:', 'Clinical Safety Rating:')}
+                 {tr(lang, 'درجة الأمان والموقف الطبي:', 'Clinical Safety Rating:')}
               </span>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 {[
                   { id: 'all', ar: 'الكل', en: 'All Ratings', bg: '#ffffff', color: '#334155' },
-                  { id: 'forbidden', ar: '🔴 ممنوع تماماً وخطير', en: 'Forbidden / High Risk', bg: '#fee2e2', color: '#991b1b' },
-                  { id: 'caution', ar: '🟡 بحذر وشروط مقننة', en: 'Caution / Limited', bg: '#fef3c7', color: '#92400e' },
-                  { id: 'safe', ar: '🟢 آمن وموصى به', en: 'Safe & Recommended', bg: '#dcfce7', color: '#166534' },
+                  { id: 'forbidden', ar: ' ممنوع تماماً وخطير', en: 'Forbidden / High Risk', bg: '#fee2e2', color: '#991b1b' },
+                  { id: 'caution', ar: ' بحذر وشروط مقننة', en: 'Caution / Limited', bg: '#fef3c7', color: '#92400e' },
+                  { id: 'safe', ar: ' آمن وموصى به', en: 'Safe & Recommended', bg: '#dcfce7', color: '#166534' },
                 ].map((lvl) => (
                   <button
                     key={lvl.id}
@@ -1287,10 +1288,10 @@ export default function PregnancySafetyNavigator() {
               const statusBg = isForbidden ? '#fee2e2' : isCaution ? '#fef3c7' : '#dcfce7';
               const statusTextColor = isForbidden ? '#991b1b' : isCaution ? '#92400e' : '#166534';
               const statusBadgeText = isForbidden
-                ? tr(lang, '⛔ ممنوع ومحظور طبياً', 'Forbidden')
+                ? tr(lang, ' ممنوع ومحظور طبياً', 'Forbidden')
                 : isCaution
-                ? tr(lang, '⚠️ مسموح بحذر وشروط صارمة', 'Caution Required')
-                : tr(lang, '✅ آمن وموصى به طبياً', 'Safe & Recommended');
+                ? tr(lang, ' مسموح بحذر وشروط صارمة', 'Caution Required')
+                : tr(lang, ' آمن وموصى به طبياً', 'Safe & Recommended');
 
               return (
                 <article
@@ -1353,7 +1354,7 @@ export default function PregnancySafetyNavigator() {
                         fontWeight: 700,
                       }}
                     >
-                      {speakingId === item.id ? '⏹️ إيقاف الصوت' : '🔊 استمع للشرح'}
+                      {speakingId === item.id ? '⏹ إيقاف الصوت' : ' استمع للشرح'}
                     </button>
                   </div>
 
@@ -1376,7 +1377,7 @@ export default function PregnancySafetyNavigator() {
                       { labelAr: 'الرضاعة الطبيعية', labelEn: 'Lactation', status: item.trimesterImpact.lactation },
                     ].map((stg, i) => {
                       const sColor = stg.status === 'forbidden' ? '#dc2626' : stg.status === 'caution' ? '#d97706' : '#16a34a';
-                      const sIcon = stg.status === 'forbidden' ? '⛔' : stg.status === 'caution' ? '⚠️' : '✅';
+                      const sIcon = stg.status === 'forbidden' ? '' : stg.status === 'caution' ? '' : '';
                       return (
                         <div
                           key={i}
@@ -1413,7 +1414,7 @@ export default function PregnancySafetyNavigator() {
                     }}
                   >
                     <b style={{ color: isForbidden ? '#991b1b' : isCaution ? '#854d0e' : '#14532d', fontSize: '0.88rem' }}>
-                      🔬 {tr(lang, 'الآلية العلمية والتأثير الفسيولوجي على المشيمة والجنين:', 'Physiological Mechanism & Placental Impact:')}
+                       {tr(lang, 'الآلية العلمية والتأثير الفسيولوجي على المشيمة والجنين:', 'Physiological Mechanism & Placental Impact:')}
                     </b>
                     <p style={{ margin: '4px 0 0', fontSize: '0.92rem', color: '#1e293b', lineHeight: 1.55 }}>
                       {isAr ? item.riskPhysiologyAr : item.riskPhysiologyEn}
@@ -1422,7 +1423,7 @@ export default function PregnancySafetyNavigator() {
 
                   <div style={{ marginBottom: '8px' }}>
                     <span className="small muted" style={{ fontWeight: 800, color: '#0D1F38' }}>
-                      ⚖️ {tr(lang, 'الشرط الطبي أو الحد الأقصى المسموح به:', 'Safe Condition / Daily Limit:')}
+                       {tr(lang, 'الشرط الطبي أو الحد الأقصى المسموح به:', 'Safe Condition / Daily Limit:')}
                     </span>
                     <div style={{ fontSize: '0.88rem', color: '#334155', fontWeight: 600, marginTop: '2px' }}>
                       {isAr ? item.safeConditionOrDoseAr : item.safeConditionOrDoseEn}
@@ -1431,7 +1432,7 @@ export default function PregnancySafetyNavigator() {
 
                   <div style={{ marginBottom: '10px' }}>
                     <span className="small muted" style={{ fontWeight: 800, color: '#138866' }}>
-                      🔄 {tr(lang, 'البديل الطبي الآمن الموصى به:', 'Recommended Safe Alternative:')}
+                       {tr(lang, 'البديل الطبي الآمن الموصى به:', 'Recommended Safe Alternative:')}
                     </span>
                     <div style={{ fontSize: '0.88rem', color: '#0f766e', fontWeight: 700, marginTop: '2px' }}>
                       {isAr ? item.recommendedAlternativeAr : item.recommendedAlternativeEn}
@@ -1450,7 +1451,7 @@ export default function PregnancySafetyNavigator() {
                     }}
                   >
                     <b style={{ color: '#0D1F38', fontSize: '0.86rem', display: 'block', marginBottom: '3px' }}>
-                      💬 {tr(lang, 'رأي وخبرة الاستشاري (٤٠ عاماً في طب النساء):', 'Senior Ob-Gyn 40y Clinical Pearl:')}
+                       {tr(lang, 'رأي وخبرة الاستشاري (٤٠ عاماً في طب النساء):', 'Senior Ob-Gyn 40y Clinical Pearl:')}
                     </b>
                     <p style={{ margin: 0, fontSize: '0.88rem', color: '#334155', fontStyle: 'italic', lineHeight: 1.5 }}>
                       «{isAr ? item.specialistTipAr : item.specialistTipEn}»
@@ -1473,16 +1474,16 @@ export default function PregnancySafetyNavigator() {
             }}
           >
             <h2 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#166534', margin: '0 0 12px' }}>
-              💡 {tr(lang, 'خرافات شائعة في البيوت المصرية تحت المجهر الطبي', 'Common Pregnancy Myths vs Clinical Evidence')}
+               {tr(lang, 'خرافات شائعة في البيوت المصرية تحت المجهر الطبي', 'Common Pregnancy Myths vs Clinical Evidence')}
             </h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
               {PREGNANCY_MYTHS.map((m, idx) => (
                 <div key={idx} style={{ background: '#ffffff', padding: '14px', borderRadius: '12px', border: '1px solid #dcfce7' }}>
                   <div style={{ color: '#dc2626', fontWeight: 800, fontSize: '0.88rem', marginBottom: '6px' }}>
-                    ❌ {tr(lang, 'الخرافة: ', 'Myth: ')}{isAr ? m.mythAr : m.mythEn}
+                     {tr(lang, 'الخرافة: ', 'Myth: ')}{isAr ? m.mythAr : m.mythEn}
                   </div>
                   <div style={{ color: '#166534', fontWeight: 600, fontSize: '0.85rem', lineHeight: 1.45 }}>
-                    ✅ {isAr ? m.factAr : m.factEn}
+                     {isAr ? m.factAr : m.factEn}
                   </div>
                 </div>
               ))}
@@ -1492,13 +1493,13 @@ export default function PregnancySafetyNavigator() {
       )}
 
       {/* ===================================================================== */}
-      {/* TAB 2: CHECKUPS, LABS, ULTRASOUND & VACCINES ROADMAP                  */}
+      {/* TAB 2: CHECKUPS, LABS, ULTRASOUND & VACCINES ROADMAP */}
       {/* ===================================================================== */}
       {activeTab === 'roadmap' && (
         <section style={{ marginBottom: '28px' }}>
           <div className="card" style={{ marginBottom: '18px', background: '#f8fafc', border: '1px solid var(--line)' }}>
             <h2 style={{ margin: '0 0 6px', color: '#0D1F38', fontSize: '1.35rem', fontWeight: 900 }}>
-              🗓️ {tr(lang, 'خريطة التحاليل والسونار والتطعيمات الإلزامية شهر بشهر', 'Month-by-Month Prenatal Checkups, Scans & Vaccines Roadmap')}
+               {tr(lang, 'خريطة التحاليل والسونار والتطعيمات الإلزامية شهر بشهر', 'Month-by-Month Prenatal Checkups, Scans & Vaccines Roadmap')}
             </h2>
             <p className="small muted" style={{ margin: 0 }}>
               {tr(
@@ -1550,7 +1551,7 @@ export default function PregnancySafetyNavigator() {
                       }}
                     >
                       <b style={{ color: '#0D1F38', fontSize: '0.92rem', display: 'block', marginBottom: '6px' }}>
-                        ✔️ {isAr ? it.titleAr : it.titleEn}
+                         {isAr ? it.titleAr : it.titleEn}
                       </b>
                       <p className="small" style={{ margin: 0, color: '#334155', lineHeight: 1.5 }}>
                         {isAr ? it.descAr : it.descEn}
@@ -1565,7 +1566,7 @@ export default function PregnancySafetyNavigator() {
       )}
 
       {/* ===================================================================== */}
-      {/* TAB 3: FETAL KICK COUNTER (RULE OF 10)                                */}
+      {/* TAB 3: FETAL KICK COUNTER (RULE OF 10) */}
       {/* ===================================================================== */}
       {activeTab === 'kicks' && (
         <section className="card" style={{ borderRadius: '18px', padding: '24px', marginBottom: '28px' }}>
@@ -1580,7 +1581,7 @@ export default function PregnancySafetyNavigator() {
                 fontSize: '0.85rem',
               }}
             >
-              👣 {tr(lang, 'قاعدة الـ 10 حركات الذهبية (من الأسبوع 28 حتى الولادة)', 'Cardiff Count-to-10 Fetal Kick Protocol (Week 28+)')}
+               {tr(lang, 'قاعدة الـ 10 حركات الذهبية (من الأسبوع 28 حتى الولادة)', 'Cardiff Count-to-10 Fetal Kick Protocol (Week 28+)')}
             </span>
             <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0D1F38', margin: '10px 0 8px' }}>
               {tr(lang, 'عداد حركات وركلات الجنين اليومي التفاعلي', 'Interactive Daily Fetal Kick Counter')}
@@ -1616,7 +1617,7 @@ export default function PregnancySafetyNavigator() {
                   transition: 'transform 0.1s ease',
                 }}
               >
-                <span style={{ fontSize: '2.8rem' }}>👶</span>
+                <span style={{ fontSize: '2.8rem' }}></span>
                 <span style={{ fontSize: '2.2rem', fontWeight: 900, lineHeight: 1.1 }}>{kickCount} / 10</span>
                 <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#CFD29D', marginTop: '4px' }}>
                   {tr(lang, 'اضغطي عند كل حركة', 'Tap on Every Kick')}
@@ -1626,7 +1627,7 @@ export default function PregnancySafetyNavigator() {
 
             {kickStartTime && (
               <div style={{ marginBottom: '16px', fontWeight: 700, color: '#334155' }}>
-                ⏱️ {tr(lang, `بدأتِ جلسة العد الساعة: ${kickStartTime}`, `Session started at: ${kickStartTime}`)}
+                ⏱ {tr(lang, `بدأتِ جلسة العد الساعة: ${kickStartTime}`, `Session started at: ${kickStartTime}`)}
               </div>
             )}
 
@@ -1642,7 +1643,7 @@ export default function PregnancySafetyNavigator() {
                   marginBottom: '18px',
                 }}
               >
-                🎉 {tr(
+                 {tr(
                   lang,
                   'ممتاز ومطمئن جداً! أكمل جنينكِ 10 حركات نشطة، مما يدل على تدفق الأكسجين والدم عبر المشيمة بكفاءة ممتازة.',
                   'Reassuring result! Your baby completed 10 active movements, indicating healthy uteroplacental oxygenation.'
@@ -1653,7 +1654,7 @@ export default function PregnancySafetyNavigator() {
             {kickCount > 0 && (
               <div style={{ marginBottom: '18px' }}>
                 <button type="button" onClick={handleResetKicks} className="btn small ghost">
-                  🔄 {tr(lang, 'تصفير العداد وبدء جلسة جديدة', 'Reset Counter')}
+                   {tr(lang, 'تصفير العداد وبدء جلسة جديدة', 'Reset Counter')}
                 </button>
               </div>
             )}
@@ -1670,7 +1671,7 @@ export default function PregnancySafetyNavigator() {
                 }}
               >
                 <b style={{ display: 'block', marginBottom: '8px', color: '#0D1F38', fontSize: '0.88rem' }}>
-                  📝 {tr(lang, 'سجل توقيت الحركات المسجلة اليوم:', 'Recorded Movement Timestamps:')}
+                   {tr(lang, 'سجل توقيت الحركات المسجلة اليوم:', 'Recorded Movement Timestamps:')}
                 </b>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                   {kickLogs.map((t, idx) => (
@@ -1703,7 +1704,7 @@ export default function PregnancySafetyNavigator() {
               }}
             >
               <b style={{ color: '#92400e', fontSize: '0.9rem', display: 'block', marginBottom: '4px' }}>
-                💡 {tr(lang, 'ماذا تفعلين إذا كان الجنين نائماً ولم يتحرك؟', 'What if the baby is sleeping and quiet?')}
+                 {tr(lang, 'ماذا تفعلين إذا كان الجنين نائماً ولم يتحرك؟', 'What if the baby is sleeping and quiet?')}
               </b>
               <p className="small" style={{ margin: 0, color: '#78350f', lineHeight: 1.5 }}>
                 {tr(
@@ -1718,12 +1719,12 @@ export default function PregnancySafetyNavigator() {
       )}
 
       {/* ===================================================================== */}
-      {/* TAB 4: PREGNANCY WEIGHT GAIN CALCULATOR (IOM GUIDELINES)              */}
+      {/* TAB 4: PREGNANCY WEIGHT GAIN CALCULATOR (IOM GUIDELINES) */}
       {/* ===================================================================== */}
       {activeTab === 'weight' && (
         <section className="card" style={{ borderRadius: '18px', padding: '24px', marginBottom: '28px' }}>
           <h2 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0D1F38', margin: '0 0 8px' }}>
-            ⚖️ {tr(lang, 'حاسبة زيادة الوزن المثالية أثناء الحمل (بروتوكول IOM العالمي)', 'Pregnancy Weight Gain Calculator (IOM Clinical Guidelines)')}
+             {tr(lang, 'حاسبة زيادة الوزن المثالية أثناء الحمل (بروتوكول IOM العالمي)', 'Pregnancy Weight Gain Calculator (IOM Clinical Guidelines)')}
           </h2>
           <p className="small muted" style={{ marginBottom: '20px' }}>
             {tr(
@@ -1837,24 +1838,24 @@ export default function PregnancySafetyNavigator() {
             }}
           >
             <b style={{ display: 'block', marginBottom: '4px', fontSize: '0.95rem' }}>
-              🩺 {tr(lang, 'التقييم الطبي لوزنكِ:', 'Clinical Weight Assessment:')}
+               {tr(lang, 'التقييم الطبي لوزنكِ:', 'Clinical Weight Assessment:')}
             </b>
             <p className="small" style={{ margin: 0, lineHeight: 1.55, fontWeight: 600 }}>
               {weightEvaluation.status === 'ideal'
                 ? tr(
                     lang,
-                    '✅ وزنكِ في النطاق المثالي والصحي تماماً لأسبوع حملكِ الحالي! استمري على البروتينات الصحية، الخضروات، وشرب 3 لتر ماء يومياً.',
+                    ' وزنكِ في النطاق المثالي والصحي تماماً لأسبوع حملكِ الحالي! استمري على البروتينات الصحية، الخضروات، وشرب 3 لتر ماء يومياً.',
                     'Your weight gain is right within the healthy target zone for your gestational week! Maintain balanced protein and hydration.'
                   )
                 : weightEvaluation.status === 'high'
                 ? tr(
                     lang,
-                    '⚠️ زيادتكِ أعلى من المعدل الموصى به لهذا الأسبوع. لا تتبعي رجيم قاسي أثناء الحمل، ولكن أوقفي الحلويات والمخبوزات البيضاء والمشروبات الغازية، وافحصي سكر الحمل وضغط الدم.',
+                    ' زيادتكِ أعلى من المعدل الموصى به لهذا الأسبوع. لا تتبعي رجيم قاسي أثناء الحمل، ولكن أوقفي الحلويات والمخبوزات البيضاء والمشروبات الغازية، وافحصي سكر الحمل وضغط الدم.',
                     'Your weight gain is above the target range for this week. Do not crash-diet, but cut out refined sugars and pastries and screen for gestational diabetes.'
                   )
                 : tr(
                     lang,
-                    'ℹ️ زيادتكِ أقل قليلاً من المتوقع لهذا الأسبوع (شائع مع غثيان الشهور الأولى). ركزي على وجبات صغيرة عالية القيمة الغذائية مثل البيض المسلوق، المكسرات، الأفوكادو، والزبادي.',
+                    'ℹ زيادتكِ أقل قليلاً من المتوقع لهذا الأسبوع (شائع مع غثيان الشهور الأولى). ركزي على وجبات صغيرة عالية القيمة الغذائية مثل البيض المسلوق، المكسرات، الأفوكادو، والزبادي.',
                     'Your weight gain is slightly below the expected range. Focus on nutrient-dense small meals like boiled eggs, nuts, yogurt, and lean meats.'
                   )}
             </p>
@@ -1863,13 +1864,13 @@ export default function PregnancySafetyNavigator() {
       )}
 
       {/* ===================================================================== */}
-      {/* TAB 5: COMMON PREGNANCY DISCOMFORTS SOLVER                            */}
+      {/* TAB 5: COMMON PREGNANCY DISCOMFORTS SOLVER */}
       {/* ===================================================================== */}
       {activeTab === 'discomforts' && (
         <section style={{ marginBottom: '28px' }}>
           <div className="card" style={{ marginBottom: '18px', background: '#f8fafc', border: '1px solid var(--line)' }}>
             <h2 style={{ margin: '0 0 6px', color: '#0D1F38', fontSize: '1.35rem', fontWeight: 900 }}>
-              🩺 {tr(lang, 'روشتة المتاعب اليومية الشائعة في الحمل والحلول الدوائية والمنزلية الآمنة', 'Safe Clinical Solutions for Common Pregnancy Discomforts')}
+               {tr(lang, 'روشتة المتاعب اليومية الشائعة في الحمل والحلول الدوائية والمنزلية الآمنة', 'Safe Clinical Solutions for Common Pregnancy Discomforts')}
             </h2>
             <p className="small muted" style={{ margin: 0 }}>
               {tr(
@@ -1884,20 +1885,20 @@ export default function PregnancySafetyNavigator() {
             {COMMON_DISCOMFORTS.map((disc) => (
               <div key={disc.id} className="card" style={{ borderRadius: '16px', padding: '18px', border: '1px solid var(--line)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                  <span style={{ fontSize: '1.8rem' }}>{disc.icon}</span>
+                  <span><Icon name={disc.icon as any} size={26} /></span>
                   <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 900, color: '#0D1F38' }}>
                     {isAr ? disc.titleAr : disc.titleEn}
                   </h3>
                 </div>
 
                 <div className="small muted" style={{ marginBottom: '8px', fontWeight: 600 }}>
-                  <b>🔬 {isAr ? 'السبب الفسيولوجي: ' : 'Cause: '}</b>
+                  <b> {isAr ? 'السبب الفسيولوجي: ' : 'Cause: '}</b>
                   {isAr ? disc.causeAr : disc.causeEn}
                 </div>
 
                 <div style={{ background: '#f0fdf4', padding: '10px', borderRadius: '10px', border: '1px solid #bbf7d0', marginBottom: '8px' }}>
                   <b style={{ color: '#166534', fontSize: '0.84rem', display: 'block', marginBottom: '2px' }}>
-                    🏡 {isAr ? 'التصرف المنزلي الفوري:' : 'Immediate Home Relief:'}
+                     {isAr ? 'التصرف المنزلي الفوري:' : 'Immediate Home Relief:'}
                   </b>
                   <span className="small" style={{ color: '#14532d', lineHeight: 1.45, display: 'block' }}>
                     {isAr ? disc.solutionAr : disc.solutionEn}
@@ -1906,7 +1907,7 @@ export default function PregnancySafetyNavigator() {
 
                 <div style={{ background: 'var(--tint)', padding: '10px', borderRadius: '10px', border: '1px solid var(--line)' }}>
                   <b style={{ color: '#0D1F38', fontSize: '0.84rem', display: 'block', marginBottom: '2px' }}>
-                    💊 {isAr ? 'العلاج الدوائي الآمن والتحذيرات:' : 'Safe Medication & Warnings:'}
+                     {isAr ? 'العلاج الدوائي الآمن والتحذيرات:' : 'Safe Medication & Warnings:'}
                   </b>
                   <span className="small" style={{ color: '#334155', lineHeight: 1.45, display: 'block', fontWeight: 600 }}>
                     {isAr ? disc.safeMedsAr : disc.safeMedsEn}
@@ -1919,21 +1920,21 @@ export default function PregnancySafetyNavigator() {
       )}
 
       {/* ===================================================================== */}
-      {/* TAB 6: HOSPITAL BAG CHECKLIST & CONTRACTION TIMER                     */}
+      {/* TAB 6: HOSPITAL BAG CHECKLIST & CONTRACTION TIMER */}
       {/* ===================================================================== */}
       {activeTab === 'labor_bag' && (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '24px', marginBottom: '28px' }}>
           {/* True Labor vs Braxton Hicks & Contraction Timer */}
           <section className="card" style={{ borderRadius: '18px', padding: '22px', border: '2px solid #0D1F38' }}>
             <h2 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38', margin: '0 0 10px' }}>
-              ⏱️ {tr(lang, 'مؤقت حساب الطلق والتفرقة بين الطلق الحقيقي والكاذب', 'Contraction Timer & True vs. False Labor Guide')}
+              ⏱ {tr(lang, 'مؤقت حساب الطلق والتفرقة بين الطلق الحقيقي والكاذب', 'Contraction Timer & True vs. False Labor Guide')}
             </h2>
 
             {/* Comparison Table */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px', marginBottom: '20px' }}>
               <div style={{ background: '#fffbeb', padding: '14px', borderRadius: '12px', border: '1px solid #fde68a' }}>
                 <b style={{ color: '#92400e', display: 'block', marginBottom: '6px' }}>
-                  🟡 {tr(lang, 'الطلق الكاذب (تقلصات براكستون هيكس):', 'False Labor (Braxton Hicks):')}
+                   {tr(lang, 'الطلق الكاذب (تقلصات براكستون هيكس):', 'False Labor (Braxton Hicks):')}
                 </b>
                 <ul className="small" style={{ margin: 0, paddingRight: isAr ? '18px' : 0, paddingLeft: !isAr ? '18px' : 0, color: '#78350f', lineHeight: 1.6 }}>
                   <li>{tr(lang, 'تقلصات غير منتظمة ومتباعدة ولا تزيد قوتها مع الوقت.', 'Irregular intervals; does not get progressively stronger.')}</li>
@@ -1943,7 +1944,7 @@ export default function PregnancySafetyNavigator() {
 
               <div style={{ background: '#fef2f2', padding: '14px', borderRadius: '12px', border: '1px solid #fecaca' }}>
                 <b style={{ color: '#991b1b', display: 'block', marginBottom: '6px' }}>
-                  🔴 {tr(lang, 'الطلق الحقيقي (ولادة فعلية - قاعدة 5-1-1):', 'True Active Labor (5-1-1 Rule):')}
+                   {tr(lang, 'الطلق الحقيقي (ولادة فعلية - قاعدة 5-1-1):', 'True Active Labor (5-1-1 Rule):')}
                 </b>
                 <ul className="small" style={{ margin: 0, paddingRight: isAr ? '18px' : 0, paddingLeft: !isAr ? '18px' : 0, color: '#7f1d1d', lineHeight: 1.6 }}>
                   <li>{tr(lang, 'منتظم جداً: يأتي كل 5 دقائق، وتستمر الطلقة الواحدة لمدة دقيقة كاملة (60 ثانية).', 'Regular: comes every 5 minutes, lasting 1 full minute each.')}</li>
@@ -1970,14 +1971,14 @@ export default function PregnancySafetyNavigator() {
                 }}
               >
                 {contractionActive
-                  ? tr(lang, '⏹️ انتهت الطلقة الآن (اضغطي لإيقاف وحساب المدة)', 'Stop Contraction (Calculate Duration)')
-                  : tr(lang, '▶️ بدأت الطلقة الآن (اضغطي لبدء الحساب)', 'Start Contraction Timer')}
+                  ? tr(lang, '⏹ انتهت الطلقة الآن (اضغطي لإيقاف وحساب المدة)', 'Stop Contraction (Calculate Duration)')
+                  : tr(lang, '▶ بدأت الطلقة الآن (اضغطي لبدء الحساب)', 'Start Contraction Timer')}
               </button>
 
               {contractionHistory.length > 0 && (
                 <div style={{ marginTop: '16px', textAlign: isAr ? 'right' : 'left' }}>
                   <b className="small" style={{ display: 'block', marginBottom: '8px', color: '#0D1F38' }}>
-                    📊 {tr(lang, 'سجل التقلصات المسجلة:', 'Recorded Contractions:')}
+                     {tr(lang, 'سجل التقلصات المسجلة:', 'Recorded Contractions:')}
                   </b>
                   <div style={{ display: 'grid', gap: '6px' }}>
                     {contractionHistory.map((ch, idx) => (
@@ -1994,7 +1995,7 @@ export default function PregnancySafetyNavigator() {
                           fontWeight: 700,
                         }}
                       >
-                        <span>🕒 {ch.startTime}</span>
+                        <span> {ch.startTime}</span>
                         <span style={{ color: '#138866' }}>
                           {tr(lang, `مدة الطلقة: ${ch.durationSec} ثانية`, `Duration: ${ch.durationSec}s`)}
                         </span>
@@ -2016,14 +2017,14 @@ export default function PregnancySafetyNavigator() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '14px' }}>
               <div>
                 <h2 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38', margin: '0 0 4px' }}>
-                  🎒 {tr(lang, 'قائمة تحضير «شنطة الولادة» الذكية للأم والمولود', 'Interactive Hospital Delivery Bag Checklist')}
+                   {tr(lang, 'قائمة تحضير «شنطة الولادة» الذكية للأم والمولود', 'Interactive Hospital Delivery Bag Checklist')}
                 </h2>
                 <p className="small muted" style={{ margin: 0 }}>
                   {tr(lang, 'يُفضل تجهيز الشنطة بداية من الأسبوع 35 (الشهر الثامن). يتم حفظ علاماتكِ تلقائياً على جهازك:', 'Prepare by week 35. Your checkmarks are saved automatically:')}
                 </p>
               </div>
               <span className="badge" style={{ background: '#dcfce7', color: '#166534', fontWeight: 800, fontSize: '0.9rem', padding: '6px 14px' }}>
-                ✅ {Object.values(checkedBagItems).filter(Boolean).length} / {HOSPITAL_BAG_ITEMS.length} {tr(lang, 'مكتمل', 'Packed')}
+                 {Object.values(checkedBagItems).filter(Boolean).length} / {HOSPITAL_BAG_ITEMS.length} {tr(lang, 'مكتمل', 'Packed')}
               </span>
             </div>
 

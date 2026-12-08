@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -232,7 +233,7 @@ export const EGYPT_VACCINE_SCHEDULE = [
         siteEn: 'IM thigh injection + 2 oral Polio drops.',
       },
       {
-        nameAr: '🌟 تطعيمات إضافية هامة جداً (المصل واللقاح / العيادات): تطعيم الروتا (Rota) + المكورات الرئوية (Prevenar 13)',
+        nameAr: ' تطعيمات إضافية هامة جداً (المصل واللقاح / العيادات): تطعيم الروتا (Rota) + المكورات الرئوية (Prevenar 13)',
         nameEn: 'Crucial Extra Vaccines: Rotavirus (Oral) + Pneumococcal Conjugate (PCV13)',
         siteAr: 'الروتا نقط بالفم تحمي من النزلات المعوية والجفاف القاتل، والمكورات الرئوية حقنة بالعضل تحمي من الالتهاب الرئوي والتهاب الأذن الوسطى والحمى الشوكية.',
         siteEn: 'Oral Rotavirus vaccine prevents severe dehydrating gastroenteritis; PCV13 prevents pneumonia and meningitis.',
@@ -253,7 +254,7 @@ export const EGYPT_VACCINE_SCHEDULE = [
         siteEn: 'Two thigh injections (Pentavalent + IPV) + 2 oral drops.',
       },
       {
-        nameAr: '🌟 الجرعة الثانية من تطعيم الروتا والمكورات الرئوية',
+        nameAr: ' الجرعة الثانية من تطعيم الروتا والمكورات الرئوية',
         nameEn: 'Dose 2 of Rotavirus & Pneumococcal (PCV13)',
         siteAr: 'يُؤخذ في المصل واللقاح أو عيادة طبيب الأطفال.',
         siteEn: 'Administered at Vacsera or pediatric clinic.',
@@ -274,7 +275,7 @@ export const EGYPT_VACCINE_SCHEDULE = [
         siteEn: 'IM thigh injection + 2 oral drops.',
       },
       {
-        nameAr: '🌟 الجرعة الثالثة من الروتا (Rotateq) والمكورات الرئوية + تطعيم الإنفلونزا الموسمية',
+        nameAr: ' الجرعة الثالثة من الروتا (Rotateq) والمكورات الرئوية + تطعيم الإنفلونزا الموسمية',
         nameEn: 'Dose 3 Rotavirus & PCV13 + Seasonal Influenza Vaccine',
         siteAr: 'من عمر 6 أشهر يُسمح بإعطاء تطعيم الإنفلونزا الموسمية لحماية صدر الطفل في الشتاء.',
         siteEn: 'Seasonal flu vaccine becomes eligible starting at 6 months of age.',
@@ -310,7 +311,7 @@ export const EGYPT_VACCINE_SCHEDULE = [
         siteEn: 'Subcutaneous injection in right upper arm + oral drops.',
       },
       {
-        nameAr: '🌟 تطعيم الجديري المائي (Varicella) + الكبدي أ (Hepatitis A)',
+        nameAr: ' تطعيم الجديري المائي (Varicella) + الكبدي أ (Hepatitis A)',
         nameEn: 'Extra Vaccines: Varicella (Chickenpox) & Hepatitis A',
         siteAr: 'متوفرة في المصل واللقاح لحماية الطفل قبل دخول الحضانة والاختلاط.',
         siteEn: 'Highly recommended at 1 year to protect against chickenpox and foodborne Hepatitis A.',
@@ -376,7 +377,7 @@ export const STOOL_COLORS_DECODER = [
     bgHex: '#fefce8',
     titleAr: 'أصفر خردلي بحبيبات صغيرة (شبه المستردة وبذر التين)',
     titleEn: 'Mustard Yellow & Seedy',
-    statusBadgeAr: '✅ طبيعي ومثالي 100%',
+    statusBadgeAr: ' طبيعي ومثالي 100%',
     statusBadgeEn: '100% Normal (Breastfed)',
     meaningAr: 'البراز المثالي للرضيع الذي يعتمد على الرضاعة الطبيعية. الحبيبات البيضاء الصغيرة هي دهون الحليب الطبيعية غير المهضومة بالكامل وهذا صحي تماماً.',
     meaningEn: 'Gold-standard stool for breastfed babies. Tiny white curds are harmless milk fat globules.',
@@ -389,7 +390,7 @@ export const STOOL_COLORS_DECODER = [
     bgHex: '#f0fdf4',
     titleAr: 'أخضر عشبي أو أخضر برغوة / أو غامق مع الحديد',
     titleEn: 'Greenish / Frothy or Dark Green',
-    statusBadgeAr: '🟡 غالباً طبيعي (يحتاج ضبط رضاعة)',
+    statusBadgeAr: ' غالباً طبيعي (يحتاج ضبط رضاعة)',
     statusBadgeEn: 'Usually Benign / Foremilk Imbalance',
     meaningAr: 'له 3 أسباب شائعة غير مقلقة: (1) الطفل يشرب لبن أول الرضعة المائي الخفيف (Foremilk) وينقل للثدي الآخر قبل أن يصل للبن آخر الرضعة الدسم، (2) تناول حليب صناعي مدعم بالحديد أو نقط حديد، (3) نزلة برد خفيفة.',
     meaningEn: 'Commonly caused by foremilk/hindmilk imbalance (switching breasts too quickly), iron-fortified formula, or mild viral colds.',
@@ -402,7 +403,7 @@ export const STOOL_COLORS_DECODER = [
     bgHex: '#fef2f2',
     titleAr: 'براز مدمم (خيوط دم حمراء مع مخاط) أو أحمر هلامي كالجلي',
     titleEn: 'Blood-Streaked Mucus or Red Currant Jelly Stool',
-    statusBadgeAr: '🔴 تحذير طبي (استشيري الطبيب)',
+    statusBadgeAr: ' تحذير طبي (استشيري الطبيب)',
     statusBadgeEn: 'Medical Evaluation Required',
     meaningAr: 'وجود خيوط دم ومخاط في رضيع بصحة جيدة غالباً علامة على «حساسية بروتين لبن الأبقار CMPA» أو شرخ شرجي بسيط من الإمساك. أما البراز الأحمر الهلامي (شبه جيلي الفراولة) المصحوب بصراخ متقطع وضم الرجلين للبطن فهو طوارئ جراحية (تداخل أمعاء Intussusception)!',
     meaningEn: 'Blood streaks with mucus often indicate Cow’s Milk Protein Allergy (CMPA) or anal fissure. Currant-jelly stool with episodic screaming indicates emergency intussusception!',
@@ -415,7 +416,7 @@ export const STOOL_COLORS_DECODER = [
     bgHex: '#f8fafc',
     titleAr: 'أبيض طباشيري أو رمادي باهت جداً (شبه الطحينة الفاتحة)',
     titleEn: 'Chalky White or Pale Clay-Colored Stool',
-    statusBadgeAr: '🚨 طوارئ كبد وقنوات مرارية فوراً!',
+    statusBadgeAr: ' طوارئ كبد وقنوات مرارية فوراً!',
     statusBadgeEn: 'Urgent Hepatobiliary Alert!',
     meaningAr: 'اللون البني أو الأصفر للبراز يأتي من العصارة الصفراوية التي يفرزها الكبد. البراز الأبيض الطباشيري في أول شهرين من العمر مع استمرار صفراء العين يعني انسداد القنوات المرارية الخلقي (Biliary Atresia).',
     meaningEn: 'Pale/acholic stool indicates absence of bile pigment reaching the intestine, a classic warning sign of neonatal biliary atresia.',
@@ -428,7 +429,7 @@ export const STOOL_COLORS_DECODER = [
     bgHex: '#f1f5f9',
     titleAr: 'أسود قاتم (كالقطران)',
     titleEn: 'Black Tarry Stool',
-    statusBadgeAr: '⚠️ طبيعي أول 3 أيام فقط / بعدها يحتاج فحص',
+    statusBadgeAr: ' طبيعي أول 3 أيام فقط / بعدها يحتاج فحص',
     statusBadgeEn: 'Normal Days 1-3 Only (Meconium)',
     meaningAr: 'في أول 3 أيام بعد الولادة هو «العقي - Meconium» وهو طبيعي تماماً. بعد الأسبوع الأول: اللون الأسود قد ينتج عن نقط الحديد، أو بلع الطفل لدم من تشققات حلمة ثدي الأم، أو نزيف بالجهاز الهضمي العلوي.',
     meaningEn: 'Normal meconium in the first 72 hours of life. Later on, caused by iron drops, swallowed maternal nipple blood, or upper GI bleeding.',
@@ -483,50 +484,50 @@ export const GROWTH_MILESTONES_YEAR1 = [
 export const NEWBORN_EMERGENCIES_PROTOCOLS = [
   {
     id: 'neonatal-jaundice',
-    icon: '🟡',
+    icon: 'circleAlert',
     titleAr: 'صفراء حديثي الولادة (متى تكون طبيعية ومتى تكون خطراً؟)',
     titleEn: 'Neonatal Jaundice (Physiological vs. Pathological)',
-    dangerSignsAr: '🚨 علامات الخطر الفورية: (1) ظهور الصفراء في أول 24 ساعة من الولادة، (2) وصول اللون الأصفر للبطن والفخذين وباطن القدمين، (3) خمول الطفل وصعوبة إيقاظه للرضاعة أو بكاء حاد، (4) براز أبيض طباشيري.',
+    dangerSignsAr: ' علامات الخطر الفورية: (1) ظهور الصفراء في أول 24 ساعة من الولادة، (2) وصول اللون الأصفر للبطن والفخذين وباطن القدمين، (3) خمول الطفل وصعوبة إيقاظه للرضاعة أو بكاء حاد، (4) براز أبيض طباشيري.',
     dangerSignsEn: 'Red Flags: Jaundice appearing in the first 24 hours of life, yellow tint reaching palms/soles, lethargy/poor feeding, or chalky white stools.',
     correctProtocolAr: 'الحل الطبي الصحيح: قياس نسبة الصفراء بالجهاز الجلدي أو تحليل الدم ومقارنتها بعمر الطفل بالساعات. العلاج الوحيد الفعال لصفراء التكسير أو الصفراء العالية هو حضّانة العلاج الضوئي الطبية (Phototherapy) مع تكثيف الرضاعة كل ساعتين لطرد الصفراء في البراز.',
     correctProtocolEn: 'Plot transcutaneous/serum bilirubin against hour-specific nomograms. Frequent breastfeeding every 2 hours + medical phototherapy when indicated.',
-    wrongMythAr: '❌ خرافة خطيرة جداً: «حطي البيبي تحت لمبة نيون بيضا في الصالة واديله مية بسكر أو جلوكوز!» — لمبة النيون المنزلية لا تعالج الصفراء بل تخدع عين الأم وتسبب برداً للطفل وتأخيراً قد يرفع الصفراء للمخ (Kernicterus)!',
+    wrongMythAr: ' خرافة خطيرة جداً: «حطي البيبي تحت لمبة نيون بيضا في الصالة واديله مية بسكر أو جلوكوز!» — لمبة النيون المنزلية لا تعالج الصفراء بل تخدع عين الأم وتسبب برداً للطفل وتأخيراً قد يرفع الصفراء للمخ (Kernicterus)!',
     wrongMythEn: 'Myth: Household fluorescent bulbs and sugar water cure jaundice. Reality: Home bulbs lack the 460nm blue wavelength and delay life-saving hospital phototherapy!',
   },
   {
     id: 'infant-fever-rules',
-    icon: '🌡️',
+    icon: 'thermometer',
     titleAr: 'بروتوكول السخونة والحرارة عند الرضع والأطفال',
     titleEn: 'Infant Fever Clinical Triage & Sponging Protocol',
-    dangerSignsAr: '🚨 قاعدة ذهبية صارمة: أي رضيع عمره أقل من 3 أشهر (90 يوماً) ترتفع حرارته إلى 38.0° مئوية أو أكثر بالترمومتر يجب فحصه في المستشفى فوراً في نفس اليوم حتى لو يرضع جيداً!',
+    dangerSignsAr: ' قاعدة ذهبية صارمة: أي رضيع عمره أقل من 3 أشهر (90 يوماً) ترتفع حرارته إلى 38.0° مئوية أو أكثر بالترمومتر يجب فحصه في المستشفى فوراً في نفس اليوم حتى لو يرضع جيداً!',
     dangerSignsEn: 'Strict Rule: Any infant under 90 days old with a rectal temperature ≥38.0°C (100.4°F) requires immediate medical evaluation to rule out occult sepsis.',
     correctProtocolAr: 'لخفض الحرارة بأمان: (1) خففي ملابس الطفل لطبقة قطنية واحدة في غرفة معتدلة، (2) أعطي جرعة الباراسيتامول المحسوبة بالوزن، (3) ضعي كمادات مياه فاترة من الحنفية على أماكن مرور الأوعية الدموية الكبرى: جبهة الرأس، جانبي الرقبة، تحت الإبطين، وبين الفخذين، أو حمام ماء فاتر لنصف الجسم السفلي.',
     correctProtocolEn: 'Undress to a single light layer, administer weight-calculated paracetamol, and apply lukewarm water compresses to neck, axillae, and groin.',
-    wrongMythAr: '❌ كوارث ممنوعة في السخونة: ممنوع تماماً وضع كحول أو سبرتو أو خل على جلد الطفل (يُمتص عبر الجلد ويسبب تسمماً وهبوطاً حاداً)، وممنوع الماء المثلج لأنه يسبب رعشة ترفع حرارة الأعضاء الداخلية أكثر!',
+    wrongMythAr: ' كوارث ممنوعة في السخونة: ممنوع تماماً وضع كحول أو سبرتو أو خل على جلد الطفل (يُمتص عبر الجلد ويسبب تسمماً وهبوطاً حاداً)، وممنوع الماء المثلج لأنه يسبب رعشة ترفع حرارة الأعضاء الداخلية أكثر!',
     wrongMythEn: 'Never rub alcohol, vinegar, or ice-cold water on a feverish baby; cold water induces shivering which spikes core temperature further.',
   },
   {
     id: 'umbilical-cord-care',
-    icon: '🩹',
+    icon: 'shieldCheck',
     titleAr: 'العناية بالسرة للرضيع وموعد سقوطها',
     titleEn: 'Umbilical Cord Stump Care & Infection Signs',
-    dangerSignsAr: '🚨 علامات التهاب السرة (Omphalitis): احمرار وتورم الجلد المحيط بالسرة، خروج صديد أصفر ذو رائحة كريهة، أو نزيف مستمر لا يتوقف بالضغط الخفيف.',
+    dangerSignsAr: ' علامات التهاب السرة (Omphalitis): احمرار وتورم الجلد المحيط بالسرة، خروج صديد أصفر ذو رائحة كريهة، أو نزيف مستمر لا يتوقف بالضغط الخفيف.',
     dangerSignsEn: 'Danger signs: Spreading redness/warmth on abdominal skin around the base, foul-smelling purulent discharge, or active bleeding.',
     correctProtocolAr: 'تسقط السرة طبيعياً بين اليوم 5 إلى اليوم 15 (وقد تتأخر لأسبوعين). اثني طرف الحفاضة لأسفل بعيداً عن السرة لتبقى معرضة للهواء وجافة تماماً، ونظفي قاعدتها وحول المشبك بمسحة كحول طبي 70% عند كل غيار.',
     correctProtocolEn: 'Fold diaper below the stump to keep it dry and exposed to air. Clean the base gently with 70% alcohol swabs.',
-    wrongMythAr: '❌ ممنوع شد السرة باليد حتى لو متعلقة بطرف خيط رفيع! وممنوع وضع كحل أو بن أو بودرة أو عملة معدنية عليها.',
+    wrongMythAr: ' ممنوع شد السرة باليد حتى لو متعلقة بطرف خيط رفيع! وممنوع وضع كحل أو بن أو بودرة أو عملة معدنية عليها.',
     wrongMythEn: 'Never pull a hanging stump off manually, and never apply powders, kohl, or coins over the umbilicus.',
   },
   {
     id: 'infant-choking-rescue',
-    icon: '🫁',
+    icon: 'heartPulse',
     titleAr: 'إسعاف شرقة واختناق الرضيع (أقل من سنة) في 30 ثانية',
     titleEn: 'Infant Choking Emergency Rescue (5 Back Blows + 5 Chest Thrusts)',
-    dangerSignsAr: '🚨 متى تتدخلين فوراً؟ إذا شرق الطفل وكان يسعل بصوت عالٍ ويبكي، اتركيه يسعل ولا تضربيه على ظهره وهو جالس. أما إذا ازرقّ لونه، فتح فمه بدون صوت، ولم يستطع البكاء أو التنفس، ابدئي الإنقاذ فوراً!',
+    dangerSignsAr: ' متى تتدخلين فوراً؟ إذا شرق الطفل وكان يسعل بصوت عالٍ ويبكي، اتركيه يسعل ولا تضربيه على ظهره وهو جالس. أما إذا ازرقّ لونه، فتح فمه بدون صوت، ولم يستطع البكاء أو التنفس، ابدئي الإنقاذ فوراً!',
     dangerSignsEn: 'If the baby is coughing loudly, let them cough. If silent, turning blue, or unable to cry/breathe, act immediately!',
     correctProtocolAr: 'خطوات الإنقاذ القياسية (5 × 5): (1) اقلبي الرضيع على بطنه فوق ساعدكِ بحيث يكون رأسه منخفضاً عن صدره مع تثبيت فكه بأصابعك، (2) وجهي 5 ضربات حاسمة بكعب يدكِ بين لوحي الكتف، (3) اقلبيه على ظهره ورأسه منخفض، واضغطي بإصبعين في منتصف عظمة الصدر (تحت خط الحلمتين) 5 ضغطات، وكرري حتى يخرج الجسم الغريب.',
     correctProtocolEn: '5-and-5 Protocol: Lay infant face-down along your forearm with head lower than chest; deliver 5 firm back blows between shoulder blades, then turn face-up and deliver 5 two-finger chest thrusts.',
-    wrongMythAr: '❌ خطأ قاتل: أوعي تدخلي صباعك جوه زور الطفل وهو مش باين قدامك (Blind Finger Sweep) لأنك هتزقي الحاجة اللي واقفة لتحت وتقفلي القصبة الهوائية بالكامل!',
+    wrongMythAr: ' خطأ قاتل: أوعي تدخلي صباعك جوه زور الطفل وهو مش باين قدامك (Blind Finger Sweep) لأنك هتزقي الحاجة اللي واقفة لتحت وتقفلي القصبة الهوائية بالكامل!',
     wrongMythEn: 'Never perform a blind finger sweep in an infant’s mouth—you will push the foreign object deeper into the larynx!',
   },
 ];
@@ -650,7 +651,7 @@ export default function NewbornFirstYearGuide() {
               border: '1px solid rgba(207, 210, 157, 0.4)',
             }}
           >
-            👶 {tr(lang, 'عيادة واستشاري طب الأطفال وحديثي الولادة (خبرة 40 عاماً)', 'Senior Neonatology & Pediatrics Clinic (40y Experience)')}
+             {tr(lang, 'عيادة واستشاري طب الأطفال وحديثي الولادة (خبرة 40 عاماً)', 'Senior Neonatology & Pediatrics Clinic (40y Experience)')}
           </span>
           <span
             style={{
@@ -662,12 +663,12 @@ export default function NewbornFirstYearGuide() {
               color: '#dcfce7',
             }}
           >
-            🛡️ {tr(lang, 'بروتوكولات الأكاديمية الأمريكية لطب الأطفال AAP & WHO', 'AAP & WHO Pediatric Guidelines')}
+             {tr(lang, 'بروتوكولات الأكاديمية الأمريكية لطب الأطفال AAP & WHO', 'AAP & WHO Pediatric Guidelines')}
           </span>
         </div>
 
         <h1 style={{ fontSize: '1.95rem', fontWeight: 900, margin: '6px 0 10px', color: '#ffffff', lineHeight: 1.3 }}>
-          🍼 {tr(lang, 'موسوعة وعيادة «أول سنة مع طفلك»: الدليل الشامل للأم من يوم الولادة', 'First-Year Baby & Newborn Complete Clinical Guide')}
+           {tr(lang, 'موسوعة وعيادة «أول سنة مع طفلك»: الدليل الشامل للأم من يوم الولادة', 'First-Year Baby & Newborn Complete Clinical Guide')}
         </h1>
         <p style={{ fontSize: '1rem', opacity: 0.94, margin: '0 0 18px', maxWidth: '880px', lineHeight: 1.6 }}>
           {tr(
@@ -694,7 +695,7 @@ export default function NewbornFirstYearGuide() {
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', flex: '1 1 380px' }}>
             <div>
               <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, marginBottom: '4px', color: '#f8fafc' }}>
-                🎂 {tr(lang, 'تاريخ ميلاد طفلكِ لحساب عمره وتوصياته:', 'Baby Birth Date:')}
+                 {tr(lang, 'تاريخ ميلاد طفلكِ لحساب عمره وتوصياته:', 'Baby Birth Date:')}
               </label>
               <input
                 type="date"
@@ -725,7 +726,7 @@ export default function NewbornFirstYearGuide() {
                 cursor: 'pointer',
               }}
             >
-              ✨ {tr(lang, 'احسبي عمر الطفل', 'Calculate Age')}
+               {tr(lang, 'احسبي عمر الطفل', 'Calculate Age')}
             </button>
           </div>
 
@@ -735,14 +736,14 @@ export default function NewbornFirstYearGuide() {
               className="btn small"
               style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '10px' }}
             >
-              💉 {tr(lang, 'حاسبة جرعات أشربة الأطفال بالوزن', 'Pediatric Dose Calculator')}
+               {tr(lang, 'حاسبة جرعات أشربة الأطفال بالوزن', 'Pediatric Dose Calculator')}
             </Link>
             <Link
               to="/baby-milk"
               className="btn small"
               style={{ background: '#138866', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.4)' }}
             >
-              🍼 {tr(lang, 'دليل وبدائل حليب الأطفال', 'Baby Formula Guide')}
+               {tr(lang, 'دليل وبدائل حليب الأطفال', 'Baby Formula Guide')}
             </Link>
           </div>
 
@@ -758,10 +759,10 @@ export default function NewbornFirstYearGuide() {
               }}
             >
               <b style={{ color: '#CFD29D' }}>
-                👶 {tr(lang, `عمر طفلكِ الآن: ${babyAgeResult.months} شهر و ${babyAgeResult.days} يوم`, `Age: ${babyAgeResult.months}m ${babyAgeResult.days}d`)}
+                 {tr(lang, `عمر طفلكِ الآن: ${babyAgeResult.months} شهر و ${babyAgeResult.days} يوم`, `Age: ${babyAgeResult.months}m ${babyAgeResult.days}d`)}
               </b>
               <div className="small" style={{ color: '#ffffff', marginTop: '3px' }}>
-                📌 {babyAgeResult.adviceAr}
+                 {babyAgeResult.adviceAr}
               </div>
             </div>
           )}
@@ -778,12 +779,12 @@ export default function NewbornFirstYearGuide() {
         }}
       >
         {[
-          { id: 'forbidden_safe', icon: '⛔', titleAr: '١. ممنوعات قبل سنة', subAr: 'العسل، اللبن، الأدوية، المشاية', titleEn: '1. Under-1 Forbidden', subEn: 'Honey, Cow Milk & Meds' },
-          { id: 'vaccines', icon: '💉', titleAr: '٢. جدول التطعيمات', subAr: 'الصحة + الروتا والمكورات', titleEn: '2. Vaccine Schedule', subEn: 'MOH + Extra Vaccines' },
-          { id: 'weaning', icon: '🥣', titleAr: '٣. إدخال الطعام', subAr: 'جدول الأكل من 4 لـ 12 شهر', titleEn: '3. Weaning Guide', subEn: 'Solids Month by Month' },
-          { id: 'stool_decoder', icon: '🧷', titleAr: '٤. ألوان براز الرضيع', subAr: 'الطبيعي مقابل علامات الخطر', titleEn: '4. Stool Decoder', subEn: 'Color & Texture Guide' },
-          { id: 'growth_milestones', icon: '📈', titleAr: '٥. النمو والتطور والتسنين', subAr: 'الوزن، الحبو، الجلوس والنطق', titleEn: '5. Growth & Milestones', subEn: 'Weight & Motor Skills' },
-          { id: 'emergencies_fever', icon: '🚑', titleAr: '٦. الصفراء والسخونة والشرقة', subAr: 'طوارئ الرضيع والكمادات والسرة', titleEn: '6. Infant Emergencies', subEn: 'Jaundice, Fever & Choking' },
+          { id: 'forbidden_safe', icon: 'ban', titleAr: '١. ممنوعات قبل سنة', subAr: 'العسل، اللبن، الأدوية، المشاية', titleEn: '1. Under-1 Forbidden', subEn: 'Honey, Cow Milk & Meds' },
+          { id: 'vaccines', icon: 'syringe', titleAr: '٢. جدول التطعيمات', subAr: 'الصحة + الروتا والمكورات', titleEn: '2. Vaccine Schedule', subEn: 'MOH + Extra Vaccines' },
+          { id: 'weaning', icon: 'info', titleAr: '٣. إدخال الطعام', subAr: 'جدول الأكل من 4 لـ 12 شهر', titleEn: '3. Weaning Guide', subEn: 'Solids Month by Month' },
+          { id: 'stool_decoder', icon: 'shieldCheck', titleAr: '٤. ألوان براز الرضيع', subAr: 'الطبيعي مقابل علامات الخطر', titleEn: '4. Stool Decoder', subEn: 'Color & Texture Guide' },
+          { id: 'growth_milestones', icon: 'activity', titleAr: '٥. النمو والتطور والتسنين', subAr: 'الوزن، الحبو، الجلوس والنطق', titleEn: '5. Growth & Milestones', subEn: 'Weight & Motor Skills' },
+          { id: 'emergencies_fever', icon: 'hospital', titleAr: '٦. الصفراء والسخونة والشرقة', subAr: 'طوارئ الرضيع والكمادات والسرة', titleEn: '6. Infant Emergencies', subEn: 'Jaundice, Fever & Choking' },
         ].map((tab) => {
           const isSelected = activeTab === tab.id;
           return (
@@ -802,7 +803,7 @@ export default function NewbornFirstYearGuide() {
                 boxShadow: isSelected ? '0 8px 20px rgba(2, 132, 199, 0.22)' : '0 2px 6px rgba(0,0,0,0.03)',
               }}
             >
-              <div style={{ fontSize: '1.4rem', marginBottom: '4px' }}>{tab.icon}</div>
+              <div style={{ marginBottom: '6px' }}><Icon name={tab.icon as any} size={24} /></div>
               <div style={{ fontWeight: 900, fontSize: '0.92rem' }}>{isAr ? tab.titleAr : tab.titleEn}</div>
               <div style={{ fontSize: '0.75rem', opacity: isSelected ? 0.9 : 0.65, marginTop: '2px' }}>
                 {isAr ? tab.subAr : tab.subEn}
@@ -813,7 +814,7 @@ export default function NewbornFirstYearGuide() {
       </section>
 
       {/* ===================================================================== */}
-      {/* TAB 1: FORBIDDEN VS SAFE UNDER 1 YEAR                                 */}
+      {/* TAB 1: FORBIDDEN VS SAFE UNDER 1 YEAR */}
       {/* ===================================================================== */}
       {activeTab === 'forbidden_safe' && (
         <section style={{ marginBottom: '28px' }}>
@@ -841,10 +842,10 @@ export default function NewbornFirstYearGuide() {
 
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               {[
-                { id: 'all', labelAr: '🌟 كل العناصر', labelEn: 'All Items' },
-                { id: 'food_drink', labelAr: '🍼 أطعمة ومشروبات', labelEn: 'Foods & Drinks' },
-                { id: 'medication', labelAr: '💊 أدوية وفيتامينات', labelEn: 'Medications' },
-                { id: 'habit_care', labelAr: '🏡 عادات وممارسات', labelEn: 'Habits & Gear' },
+                { id: 'all', labelAr: ' كل العناصر', labelEn: 'All Items' },
+                { id: 'food_drink', labelAr: ' أطعمة ومشروبات', labelEn: 'Foods & Drinks' },
+                { id: 'medication', labelAr: ' أدوية وفيتامينات', labelEn: 'Medications' },
+                { id: 'habit_care', labelAr: ' عادات وممارسات', labelEn: 'Habits & Gear' },
               ].map((c) => (
                 <button
                   key={c.id}
@@ -892,13 +893,13 @@ export default function NewbornFirstYearGuide() {
                           marginBottom: '6px',
                         }}
                       >
-                        {isForbidden ? tr(lang, '⛔ ممنوع وخطير قبل عمر سنة', 'Forbidden Under 1 Year') : tr(lang, '✅ إلزامي وآمن للرضيع', 'Safe & Essential')}
+                        {isForbidden ? tr(lang, ' ممنوع وخطير قبل عمر سنة', 'Forbidden Under 1 Year') : tr(lang, ' إلزامي وآمن للرضيع', 'Safe & Essential')}
                       </span>
                       <h3 style={{ margin: '2px 0', fontSize: '1.25rem', fontWeight: 900, color: '#0D1F38' }}>
                         {isAr ? it.nameAr : it.nameEn}
                       </h3>
                       <div className="small" style={{ color: '#0284c7', fontWeight: 800 }}>
-                        🗓️ {tr(lang, 'السن المسموح طبياً: ', 'Allowed Age: ')}{isAr ? it.allowedAgeAr : it.allowedAgeEn}
+                         {tr(lang, 'السن المسموح طبياً: ', 'Allowed Age: ')}{isAr ? it.allowedAgeAr : it.allowedAgeEn}
                       </div>
                     </div>
 
@@ -908,7 +909,7 @@ export default function NewbornFirstYearGuide() {
                       className="btn small ghost"
                       style={{ fontWeight: 700, color: '#138866' }}
                     >
-                      {speakingId === it.id ? '⏹️ إيقاف' : '🔊 نطق الشرح'}
+                      {speakingId === it.id ? '⏹ إيقاف' : ' نطق الشرح'}
                     </button>
                   </div>
 
@@ -922,7 +923,7 @@ export default function NewbornFirstYearGuide() {
                     }}
                   >
                     <b style={{ color: isForbidden ? '#991b1b' : '#14532d', fontSize: '0.88rem' }}>
-                      🔬 {tr(lang, 'التفسير العلمي وتأثيره على أعضاء الرضيع:', 'Clinical Mechanism in Infants:')}
+                       {tr(lang, 'التفسير العلمي وتأثيره على أعضاء الرضيع:', 'Clinical Mechanism in Infants:')}
                     </b>
                     <p className="small" style={{ margin: '4px 0 0', color: '#1e293b', lineHeight: 1.55, fontSize: '0.9rem' }}>
                       {isAr ? it.dangerMechanismAr : it.dangerMechanismEn}
@@ -931,7 +932,7 @@ export default function NewbornFirstYearGuide() {
 
                   <div style={{ marginBottom: '10px' }}>
                     <b className="small" style={{ color: '#138866' }}>
-                      🔄 {tr(lang, 'البديل الآمن والتصرف السليم: ', 'Safe Alternative: ')}
+                       {tr(lang, 'البديل الآمن والتصرف السليم: ', 'Safe Alternative: ')}
                     </b>
                     <span className="small" style={{ fontWeight: 700, color: '#0f172a' }}>
                       {isAr ? it.safeAlternativeAr : it.safeAlternativeEn}
@@ -948,7 +949,7 @@ export default function NewbornFirstYearGuide() {
                     }}
                   >
                     <b style={{ fontSize: '0.84rem', color: '#0D1F38', display: 'block' }}>
-                      💬 {tr(lang, 'نصيحة استشاري طب الأطفال:', 'Pediatric Consultant Pearl:')}
+                       {tr(lang, 'نصيحة استشاري طب الأطفال:', 'Pediatric Consultant Pearl:')}
                     </b>
                     <span className="small" style={{ fontStyle: 'italic', color: '#334155' }}>
                       «{isAr ? it.consultantPearlAr : it.consultantPearlEn}»
@@ -962,13 +963,13 @@ export default function NewbornFirstYearGuide() {
       )}
 
       {/* ===================================================================== */}
-      {/* TAB 2: EGYPT VACCINATION SCHEDULE + EXTRA VACCINES                    */}
+      {/* TAB 2: EGYPT VACCINATION SCHEDULE + EXTRA VACCINES */}
       {/* ===================================================================== */}
       {activeTab === 'vaccines' && (
         <section style={{ marginBottom: '28px' }}>
           <div className="card" style={{ marginBottom: '18px', background: '#f8fafc' }}>
             <h2 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38' }}>
-              💉 {tr(lang, 'جدول تطعيمات الطفل في مصر (الإجبارية بمكتب الصحة + الإضافية بالمصل واللقاح)', 'Egypt Pediatric Immunization Schedule (Mandatory MOH + Extra Vaccines)')}
+               {tr(lang, 'جدول تطعيمات الطفل في مصر (الإجبارية بمكتب الصحة + الإضافية بالمصل واللقاح)', 'Egypt Pediatric Immunization Schedule (Mandatory MOH + Extra Vaccines)')}
             </h2>
             <p className="small muted" style={{ margin: 0 }}>
               {tr(
@@ -996,7 +997,7 @@ export default function NewbornFirstYearGuide() {
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '12px' }}>
                     <h3 style={{ margin: 0, fontSize: '1.22rem', fontWeight: 900, color: '#0D1F38' }}>
-                      🗓️ {isAr ? st.ageAr : st.ageEn}
+                       {isAr ? st.ageAr : st.ageEn}
                     </h3>
                     <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 800, color: '#138866' }}>
                       <input
@@ -1005,7 +1006,7 @@ export default function NewbornFirstYearGuide() {
                         onChange={() => toggleVaccineDone(vKey)}
                         style={{ width: '18px', height: '18px', accentColor: '#138866' }}
                       />
-                      <span>{isDone ? tr(lang, '✅ تم التطعيم', 'Completed') : tr(lang, 'تحديد كمكتمل', 'Mark Done')}</span>
+                      <span>{isDone ? tr(lang, ' تم التطعيم', 'Completed') : tr(lang, 'تحديد كمكتمل', 'Mark Done')}</span>
                     </label>
                   </div>
 
@@ -1016,7 +1017,7 @@ export default function NewbornFirstYearGuide() {
                           {isAr ? v.nameAr : v.nameEn}
                         </b>
                         <span className="small" style={{ color: '#475569' }}>
-                          📍 {isAr ? v.siteAr : v.siteEn}
+                           {isAr ? v.siteAr : v.siteEn}
                         </span>
                       </div>
                     ))}
@@ -1024,7 +1025,7 @@ export default function NewbornFirstYearGuide() {
 
                   <div style={{ background: '#fffbeb', border: '1px solid #fde68a', padding: '10px 14px', borderRadius: '10px' }}>
                     <b style={{ color: '#92400e', fontSize: '0.85rem' }}>
-                      💡 {tr(lang, 'إرشادات ما بعد التطعيم للأم: ', 'Post-Vaccine Care: ')}
+                       {tr(lang, 'إرشادات ما بعد التطعيم للأم: ', 'Post-Vaccine Care: ')}
                     </b>
                     <span className="small" style={{ color: '#78350f', fontWeight: 600 }}>
                       {isAr ? st.careTipAr : st.careTipEn}
@@ -1038,13 +1039,13 @@ export default function NewbornFirstYearGuide() {
       )}
 
       {/* ===================================================================== */}
-      {/* TAB 3: MONTH-BY-MONTH WEANING & SOLID FOOD INTRODUCTION               */}
+      {/* TAB 3: MONTH-BY-MONTH WEANING & SOLID FOOD INTRODUCTION */}
       {/* ===================================================================== */}
       {activeTab === 'weaning' && (
         <section style={{ marginBottom: '28px' }}>
           <div className="card" style={{ marginBottom: '18px', background: '#f8fafc' }}>
             <h2 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38' }}>
-              🥣 {tr(lang, 'خريطة إدخال الطعام الصلب للرضيع خطوة بخطوة (من الشهر الرابع حتى السنة)', 'Step-by-Step Solid Food Introduction & Weaning Protocol')}
+               {tr(lang, 'خريطة إدخال الطعام الصلب للرضيع خطوة بخطوة (من الشهر الرابع حتى السنة)', 'Step-by-Step Solid Food Introduction & Weaning Protocol')}
             </h2>
             <p className="small muted" style={{ margin: 0 }}>
               {tr(
@@ -1059,12 +1060,12 @@ export default function NewbornFirstYearGuide() {
             {WEANING_GUIDE_STAGES.map((wg, idx) => (
               <div key={idx} className="card" style={{ borderRadius: '16px', padding: '20px', borderLeft: !isAr ? '5px solid #138866' : undefined, borderRight: isAr ? '5px solid #138866' : undefined }}>
                 <h3 style={{ margin: '0 0 10px', fontSize: '1.2rem', fontWeight: 900, color: '#0D1F38' }}>
-                  🥄 {isAr ? wg.stageAr : wg.stageEn}
+                   {isAr ? wg.stageAr : wg.stageEn}
                 </h3>
 
                 <div style={{ background: 'var(--tint)', padding: '12px', borderRadius: '10px', marginBottom: '10px' }}>
                   <b style={{ color: '#0284c7', fontSize: '0.88rem', display: 'block', marginBottom: '3px' }}>
-                    👶 {tr(lang, 'علامات استعداد الطفل في هذه المرحلة:', 'Developmental Readiness Signs:')}
+                     {tr(lang, 'علامات استعداد الطفل في هذه المرحلة:', 'Developmental Readiness Signs:')}
                   </b>
                   <span className="small" style={{ color: '#334155', fontWeight: 600 }}>
                     {isAr ? wg.signsAr : wg.signsEn}
@@ -1073,7 +1074,7 @@ export default function NewbornFirstYearGuide() {
 
                 <div style={{ background: '#f0fdf4', padding: '12px', borderRadius: '10px', border: '1px solid #bbf7d0', marginBottom: '10px' }}>
                   <b style={{ color: '#166534', fontSize: '0.88rem', display: 'block', marginBottom: '3px' }}>
-                    🥦 {tr(lang, 'الأطعمة المسموحة والموصى بها:', 'Recommended Foods & Textures:')}
+                     {tr(lang, 'الأطعمة المسموحة والموصى بها:', 'Recommended Foods & Textures:')}
                   </b>
                   <span className="small" style={{ color: '#14532d', fontWeight: 700, lineHeight: 1.5 }}>
                     {isAr ? wg.foodsAr : wg.foodsEn}
@@ -1082,7 +1083,7 @@ export default function NewbornFirstYearGuide() {
 
                 <div style={{ background: '#fffbeb', padding: '10px 12px', borderRadius: '10px', border: '1px solid #fde68a' }}>
                   <b style={{ color: '#92400e', fontSize: '0.86rem' }}>
-                    ⭐ {tr(lang, 'القاعدة الذهبية: ', 'Golden Rule: ')}
+                     {tr(lang, 'القاعدة الذهبية: ', 'Golden Rule: ')}
                   </b>
                   <span className="small" style={{ color: '#78350f', fontWeight: 600 }}>
                     {isAr ? wg.goldenRuleAr : wg.goldenRuleEn}
@@ -1095,13 +1096,13 @@ export default function NewbornFirstYearGuide() {
       )}
 
       {/* ===================================================================== */}
-      {/* TAB 4: BABY STOOL COLOR DECODER                                       */}
+      {/* TAB 4: BABY STOOL COLOR DECODER */}
       {/* ===================================================================== */}
       {activeTab === 'stool_decoder' && (
         <section style={{ marginBottom: '28px' }}>
           <div className="card" style={{ marginBottom: '18px', background: '#f8fafc' }}>
             <h2 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38' }}>
-              🧷 {tr(lang, 'كاشف ومترجم ألوان وقوام براز الرضيع (دليل الحفاضة الطبي)', 'Baby Stool Color & Consistency Clinical Decoder')}
+               {tr(lang, 'كاشف ومترجم ألوان وقوام براز الرضيع (دليل الحفاضة الطبي)', 'Baby Stool Color & Consistency Clinical Decoder')}
             </h2>
             <p className="small muted" style={{ margin: 0 }}>
               {tr(
@@ -1159,13 +1160,13 @@ export default function NewbornFirstYearGuide() {
                 </span>
 
                 <p className="small" style={{ margin: '0 0 10px', color: '#1e293b', lineHeight: 1.5, fontWeight: 600 }}>
-                  <b>🔬 {isAr ? 'التفسير الطبي: ' : 'Meaning: '}</b>
+                  <b> {isAr ? 'التفسير الطبي: ' : 'Meaning: '}</b>
                   {isAr ? sc.meaningAr : sc.meaningEn}
                 </p>
 
                 <div style={{ background: '#ffffff', padding: '10px', borderRadius: '10px', border: '1px solid rgba(0,0,0,0.08)' }}>
                   <b style={{ color: '#0D1F38', fontSize: '0.82rem', display: 'block', marginBottom: '2px' }}>
-                    🩺 {isAr ? 'ماذا تفعلين؟' : 'Recommended Action:'}
+                     {isAr ? 'ماذا تفعلين؟' : 'Recommended Action:'}
                   </b>
                   <span className="small" style={{ color: '#334155', lineHeight: 1.45 }}>
                     {isAr ? sc.actionAr : sc.actionEn}
@@ -1178,13 +1179,13 @@ export default function NewbornFirstYearGuide() {
       )}
 
       {/* ===================================================================== */}
-      {/* TAB 5: GROWTH, WEIGHT & MOTOR MILESTONES                              */}
+      {/* TAB 5: GROWTH, WEIGHT & MOTOR MILESTONES */}
       {/* ===================================================================== */}
       {activeTab === 'growth_milestones' && (
         <section style={{ marginBottom: '28px' }}>
           <div className="card" style={{ marginBottom: '18px', background: '#f8fafc' }}>
             <h2 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38' }}>
-              📈 {tr(lang, 'معدلات زيادة الوزن والتطور الحركي والذهني في السنة الأولى', 'First-Year Weight Gain & Neurodevelopmental Milestones')}
+               {tr(lang, 'معدلات زيادة الوزن والتطور الحركي والذهني في السنة الأولى', 'First-Year Weight Gain & Neurodevelopmental Milestones')}
             </h2>
             <p className="small muted" style={{ margin: 0 }}>
               {tr(
@@ -1199,13 +1200,13 @@ export default function NewbornFirstYearGuide() {
             {GROWTH_MILESTONES_YEAR1.map((gm, idx) => (
               <div key={idx} className="card" style={{ borderRadius: '16px', padding: '20px', border: '1px solid var(--line)' }}>
                 <h3 style={{ margin: '0 0 10px', fontSize: '1.22rem', fontWeight: 900, color: '#0284c7' }}>
-                  👶 {isAr ? gm.monthAr : gm.monthEn}
+                   {isAr ? gm.monthAr : gm.monthEn}
                 </h3>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
                   <div style={{ background: '#f0fdf4', padding: '12px', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
                     <b style={{ color: '#166534', fontSize: '0.86rem', display: 'block', marginBottom: '4px' }}>
-                      ⚖️ {isAr ? 'معدل الوزن الطبيعي:' : 'Expected Weight Gain:'}
+                       {isAr ? 'معدل الوزن الطبيعي:' : 'Expected Weight Gain:'}
                     </b>
                     <span className="small" style={{ color: '#14532d', fontWeight: 700 }}>
                       {isAr ? gm.weightRuleAr : gm.weightRuleEn}
@@ -1214,7 +1215,7 @@ export default function NewbornFirstYearGuide() {
 
                   <div style={{ background: 'var(--tint)', padding: '12px', borderRadius: '10px', border: '1px solid var(--line)' }}>
                     <b style={{ color: '#0D1F38', fontSize: '0.86rem', display: 'block', marginBottom: '4px' }}>
-                      🤸 {isAr ? 'المهارات الحركية والحسية:' : 'Motor & Social Skills:'}
+                       {isAr ? 'المهارات الحركية والحسية:' : 'Motor & Social Skills:'}
                     </b>
                     <span className="small" style={{ color: '#334155', fontWeight: 600 }}>
                       {isAr ? gm.motorSocialAr : gm.motorSocialEn}
@@ -1223,7 +1224,7 @@ export default function NewbornFirstYearGuide() {
 
                   <div style={{ background: '#fef2f2', padding: '12px', borderRadius: '10px', border: '1px solid #fecaca' }}>
                     <b style={{ color: '#991b1b', fontSize: '0.86rem', display: 'block', marginBottom: '4px' }}>
-                      🚨 {isAr ? 'علامة خطر تستوجب الفحص:' : 'Developmental Red Flag:'}
+                       {isAr ? 'علامة خطر تستوجب الفحص:' : 'Developmental Red Flag:'}
                     </b>
                     <span className="small" style={{ color: '#7f1d1d', fontWeight: 600 }}>
                       {isAr ? gm.redFlagAr : gm.redFlagEn}
@@ -1237,13 +1238,13 @@ export default function NewbornFirstYearGuide() {
       )}
 
       {/* ===================================================================== */}
-      {/* TAB 6: NEWBORN EMERGENCIES (JAUNDICE, FEVER, CORD & CHOKING)          */}
+      {/* TAB 6: NEWBORN EMERGENCIES (JAUNDICE, FEVER, CORD & CHOKING) */}
       {/* ===================================================================== */}
       {activeTab === 'emergencies_fever' && (
         <section style={{ marginBottom: '28px' }}>
           <div className="card" style={{ marginBottom: '18px', background: '#fef2f2', border: '1px solid #fecaca' }}>
             <h2 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 900, color: '#991b1b' }}>
-              🚑 {tr(lang, 'طوارئ الرضيع الحرجة: الصفراء، السخونة، السرة، وإسعاف الشرقة', 'Critical Infant Protocols: Jaundice, Fever, Umbilicus & Choking Rescue')}
+               {tr(lang, 'طوارئ الرضيع الحرجة: الصفراء، السخونة، السرة، وإسعاف الشرقة', 'Critical Infant Protocols: Jaundice, Fever, Umbilicus & Choking Rescue')}
             </h2>
             <p className="small" style={{ margin: 0, color: '#7f1d1d' }}>
               {tr(
@@ -1258,7 +1259,7 @@ export default function NewbornFirstYearGuide() {
             {NEWBORN_EMERGENCIES_PROTOCOLS.map((em) => (
               <div key={em.id} className="card" style={{ borderRadius: '16px', padding: '20px', border: '2px solid #0D1F38' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-                  <span style={{ fontSize: '2rem' }}>{em.icon}</span>
+                  <span><Icon name={em.icon as any} size={26} /></span>
                   <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 900, color: '#0D1F38' }}>
                     {isAr ? em.titleAr : em.titleEn}
                   </h3>
@@ -1272,7 +1273,7 @@ export default function NewbornFirstYearGuide() {
 
                 <div style={{ background: '#f0fdf4', padding: '12px', borderRadius: '10px', border: '1px solid #bbf7d0', marginBottom: '10px' }}>
                   <span className="small" style={{ color: '#14532d', fontWeight: 700, lineHeight: 1.55, display: 'block' }}>
-                    ✅ {isAr ? em.correctProtocolAr : em.correctProtocolEn}
+                     {isAr ? em.correctProtocolAr : em.correctProtocolEn}
                   </span>
                 </div>
 

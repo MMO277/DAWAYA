@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 
 // ── Egyptian Carb & Rapid Insulin Calculator (Embedded inside Meal Planner) ──
@@ -34,7 +35,7 @@ function EgyptianCarbCalculatorView() {
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '14px' }}>
         <h3 style={{ margin: 0, color: '#0D1F38', fontSize: '1.25rem', fontWeight: 900 }}>
-          🍞 حاسبة النشويات ومعامل السكر للأكلات المصرية المدمجة
+           حاسبة النشويات ومعامل السكر للأكلات المصرية المدمجة
         </h3>
         <span style={{ background: '#0f766e', color: '#ffffff', padding: '4px 12px', borderRadius: '16px', fontSize: '0.8rem', fontWeight: 800 }}>
           لحساب جرعة الأنسولين السريع بدقة
@@ -163,7 +164,7 @@ export interface ConditionMealProfile {
 export const CHRONIC_MEAL_PROFILES: Record<ChronicConditionKey, ConditionMealProfile> = {
   diabetes: {
     id: 'diabetes',
-    icon: '🩸',
+    icon: 'heartPulse',
     titleAr: 'مرضى السكري (النوع 1 والنوع 2 ومقاومة الأنسولين)',
     titleEn: 'Diabetes & Insulin Resistance',
     badgeAr: 'ضبط المؤشر السكري ومنع ارتفاع السكر بعد الأكل',
@@ -236,7 +237,7 @@ export const CHRONIC_MEAL_PROFILES: Record<ChronicConditionKey, ConditionMealPro
 
   hypertension: {
     id: 'hypertension',
-    icon: '🫀',
+    icon: 'heartPulse',
     titleAr: 'مرضى ضغط الدم المرتفع وأمراض القلب',
     titleEn: 'Hypertension & Heart Care',
     badgeAr: 'نظام DASH المصري وخفض الصوديوم وحماية الشرايين',
@@ -308,7 +309,7 @@ export const CHRONIC_MEAL_PROFILES: Record<ChronicConditionKey, ConditionMealPro
 
   kidney_disease: {
     id: 'kidney_disease',
-    icon: '🧪',
+    icon: 'flaskConical',
     titleAr: 'مرضى القصور الكلوي وضعف فلترة الكلى (eGFR)',
     titleEn: 'Chronic Kidney Disease (CKD)',
     badgeAr: 'حماية فلتر الكلى وضبط البروتين والبوتاسيوم والفوسفور',
@@ -379,7 +380,7 @@ export const CHRONIC_MEAL_PROFILES: Record<ChronicConditionKey, ConditionMealPro
 
   cholesterol_heart: {
     id: 'cholesterol_heart',
-    icon: '🥑',
+    icon: 'info',
     titleAr: 'مرضى الكوليسترول والدهون الثلاثية والكبد الدهني',
     titleEn: 'Cholesterol, Triglycerides & Fatty Liver',
     badgeAr: 'تطهير الشرايين وخفض LDL والدهون الثلاثية',
@@ -450,7 +451,7 @@ export const CHRONIC_MEAL_PROFILES: Record<ChronicConditionKey, ConditionMealPro
 
   gout_uric: {
     id: 'gout_uric',
-    icon: '🦶',
+    icon: 'activity',
     titleAr: 'مرضى النقرس وارتفاع حمض اليوريك وأملاح اليورات',
     titleEn: 'Gout & High Uric Acid',
     badgeAr: 'خفض البيورينات وإذابة البلورات من المفاصل والكلى',
@@ -549,12 +550,12 @@ export default function ChronicMealPlanner() {
 
   const handleShareWhatsApp = () => {
     const text = encodeURIComponent(
-      `🥗 خطة وجبات يومية لـ ${profile.titleAr} من منصة دوايا:\n` +
+      ` خطة وجبات يومية لـ ${profile.titleAr} من منصة دوايا:\n` +
         `• الفطار: ${plan.breakfast.nameAr}\n` +
         `• الغداء: ${plan.lunch.nameAr}\n` +
         `• العشاء: ${plan.dinner.nameAr}\n` +
         `• السناك: ${plan.snack.nameAr}\n` +
-        `💡 القاعدة الذهبية: ${plan.goldenRuleAr}\n` +
+        ` القاعدة الذهبية: ${plan.goldenRuleAr}\n` +
         `تصفح التفاصيل عبر: https://dawaya.pages.dev/#/meal-planner`
     );
     window.open(`https://wa.me/?text=${text}`, '_blank');
@@ -576,14 +577,14 @@ export default function ChronicMealPlanner() {
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px' }}>
           <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 800, color: '#d1fae5' }}>
-            🥗 {tr(lang, 'مُولّد وجبات الأمراض المزمنة المصري الذكي', 'Egyptian Chronic Disease Smart Meal Planner')}
+             {tr(lang, 'مُولّد وجبات الأمراض المزمنة المصري الذكي', 'Egyptian Chronic Disease Smart Meal Planner')}
           </span>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             <Link to="/nutrition-clinic" className="btn small" style={{ background: 'rgba(255,255,255,0.18)', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '20px' }}>
-              🥑 {tr(lang, 'عيادة التغذية وحقن التخسيس', 'Clinical Nutrition Clinic')}
+               {tr(lang, 'عيادة التغذية وحقن التخسيس', 'Clinical Nutrition Clinic')}
             </Link>
             <Link to="/food-drug-checker" className="btn small" style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 900, textDecoration: 'none', borderRadius: '20px' }}>
-              ☕ {tr(lang, 'فاحص الأكل والشرب مع الأدوية', 'Food-Drug Checker')}
+               {tr(lang, 'فاحص الأكل والشرب مع الأدوية', 'Food-Drug Checker')}
             </Link>
           </div>
         </div>
@@ -625,7 +626,7 @@ export default function ChronicMealPlanner() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                <span style={{ fontSize: '1.6rem' }}>{item.icon}</span>
+                <span><Icon name={item.icon as any} size={24} /></span>
                 <span style={{ fontWeight: 900, fontSize: '0.94rem' }}>{item.titleAr}</span>
               </div>
               <div style={{ fontSize: '0.74rem', opacity: isSel ? 0.92 : 0.7, color: isSel ? '#CFD29D' : '#64748b', fontWeight: 700 }}>
@@ -665,10 +666,10 @@ export default function ChronicMealPlanner() {
                 marginBottom: '6px',
               }}
             >
-              🎯 {profile.badgeAr}
+               {profile.badgeAr}
             </span>
             <h2 style={{ margin: '2px 0 6px', color: '#0D1F38', fontSize: '1.45rem', fontWeight: 900 }}>
-              {profile.icon} خطة وجبات اليوم لـ: {profile.titleAr}
+              <Icon name={profile.icon as any} size={18} /> خطة وجبات اليوم لـ: {profile.titleAr}
             </h2>
             <p style={{ margin: 0, color: '#334155', lineHeight: 1.6, maxWidth: '820px', fontSize: '0.95rem' }}>
               {profile.summaryAr}
@@ -688,7 +689,7 @@ export default function ChronicMealPlanner() {
               }
               style={{ background: '#0D1F38', color: '#ffffff', borderRadius: '14px', fontWeight: 800 }}
             >
-              🔊 استمع للخطة صوتياً
+               استمع للخطة صوتياً
             </button>
             <button
               type="button"
@@ -696,7 +697,7 @@ export default function ChronicMealPlanner() {
               onClick={handleShareWhatsApp}
               style={{ background: '#16a34a', color: '#ffffff', borderRadius: '14px', fontWeight: 900 }}
             >
-              📲 واتساب
+               واتساب
             </button>
             <button
               type="button"
@@ -704,7 +705,7 @@ export default function ChronicMealPlanner() {
               onClick={handlePrint}
               style={{ background: '#f1f5f9', color: '#0D1F38', border: '1px solid #cbd5e1', borderRadius: '14px', fontWeight: 800 }}
             >
-              🖨️ طباعة الوجبات
+               طباعة الوجبات
             </button>
           </div>
         </div>
@@ -726,13 +727,13 @@ export default function ChronicMealPlanner() {
           <div style={{ background: '#f8fafc', padding: '12px 14px', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
             <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 800 }}>مستوى الصوديوم / الأملاح:</div>
             <div style={{ fontSize: '1.1rem', fontWeight: 900, color: '#16a34a', marginTop: '4px' }}>
-              🟢 قليل ومضبوط
+               قليل ومضبوط
             </div>
           </div>
           <div style={{ background: '#f8fafc', padding: '12px 14px', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
             <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 800 }}>توصية السوائل والمشروبات:</div>
             <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#1e40af', marginTop: '4px', lineHeight: 1.4 }}>
-              💧 {plan.drinkAdviceAr.slice(0, 48)}...
+               {plan.drinkAdviceAr.slice(0, 48)}...
             </div>
           </div>
         </div>
@@ -741,10 +742,10 @@ export default function ChronicMealPlanner() {
       {/* The 4 Meals of the Day */}
       <section style={{ display: 'grid', gap: '16px', marginBottom: '22px' }}>
         {[
-          { key: 'breakfast', tagAr: '🍳 ١. وجبة الإفطار الصحية', item: plan.breakfast, icon: '🌅' },
-          { key: 'lunch', tagAr: '🍲 ٢. وجبة الغداء المتكاملة', item: plan.lunch, icon: '☀️' },
-          { key: 'dinner', tagAr: '🌙 ٣. وجبة العشاء الخفيفة', item: plan.dinner, icon: '🌜' },
-          { key: 'snack', tagAr: '🍎 ٤. السناك الصحي بين الوجبات', item: plan.snack, icon: '🥗' },
+          { key: 'breakfast', tagAr: ' ١. وجبة الإفطار الصحية', item: plan.breakfast, icon: 'clock' },
+          { key: 'lunch', tagAr: ' ٢. وجبة الغداء المتكاملة', item: plan.lunch, icon: 'clock' },
+          { key: 'dinner', tagAr: ' ٣. وجبة العشاء الخفيفة', item: plan.dinner, icon: 'clock' },
+          { key: 'snack', tagAr: ' ٤. السناك الصحي بين الوجبات', item: plan.snack, icon: 'clipboardList' },
         ].map(({ key, tagAr, item, icon }) => (
           <article
             key={key}
@@ -764,13 +765,13 @@ export default function ChronicMealPlanner() {
               </div>
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                 <span style={{ background: '#f1f5f9', padding: '4px 10px', borderRadius: '12px', fontSize: '0.78rem', fontWeight: 800, color: '#334155' }}>
-                  🔥 ~{item.caloriesApprox} سعر
+                   ~{item.caloriesApprox} سعر
                 </span>
                 <span style={{ background: '#ecfdf5', padding: '4px 10px', borderRadius: '12px', fontSize: '0.78rem', fontWeight: 800, color: '#065f46' }}>
-                  🍞 {item.carbsGrams} جم نشويات
+                   {item.carbsGrams} جم نشويات
                 </span>
                 <span style={{ background: '#f0fdf4', padding: '4px 10px', borderRadius: '12px', fontSize: '0.78rem', fontWeight: 800, color: '#166534' }}>
-                  🧂 ملح خفيف
+                   ملح خفيف
                 </span>
               </div>
             </div>
@@ -782,7 +783,7 @@ export default function ChronicMealPlanner() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '10px', marginTop: '10px' }}>
               <div style={{ background: '#f0fdf4', borderRight: '4px solid #10b981', padding: '10px 14px', borderRadius: '10px' }}>
                 <strong style={{ color: '#065f46', fontSize: '0.86rem', display: 'block', marginBottom: '3px' }}>
-                  💡 الفائدة الصحية المباشرة:
+                   الفائدة الصحية المباشرة:
                 </strong>
                 <span style={{ color: '#1e293b', fontSize: '0.88rem', lineHeight: 1.55 }}>
                   {item.benefitNoteAr}
@@ -790,7 +791,7 @@ export default function ChronicMealPlanner() {
               </div>
               <div style={{ background: '#eff6ff', borderRight: '4px solid #3b82f6', padding: '10px 14px', borderRadius: '10px' }}>
                 <strong style={{ color: '#1e40af', fontSize: '0.86rem', display: 'block', marginBottom: '3px' }}>
-                  🛡️ سر الأمان لحالتك:
+                   سر الأمان لحالتك:
                 </strong>
                 <span style={{ color: '#1e293b', fontSize: '0.88rem', lineHeight: 1.55 }}>
                   {item.whySafeAr}
@@ -799,7 +800,7 @@ export default function ChronicMealPlanner() {
             </div>
 
             <div style={{ marginTop: '10px', fontSize: '0.82rem', color: '#64748b', fontWeight: 700 }}>
-              📏 الكمية الموصى بها: <span style={{ color: '#0D1F38' }}>{item.portionAr}</span>
+               الكمية الموصى بها: <span style={{ color: '#0D1F38' }}>{item.portionAr}</span>
             </div>
           </article>
         ))}
@@ -817,14 +818,14 @@ export default function ChronicMealPlanner() {
         }}
       >
         <h2 style={{ margin: '0 0 14px', color: '#0D1F38', fontSize: '1.28rem', fontWeight: 900 }}>
-          ⚖️ جدول «المسموح اللذيذ» مقابل «الممنوع الخطير» لـ {profile.titleAr}:
+           جدول «المسموح اللذيذ» مقابل «الممنوع الخطير» لـ {profile.titleAr}:
         </h2>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '16px' }}>
           {/* Allowed */}
           <div style={{ background: '#f0fdf4', border: '1.5px solid #86efac', borderRadius: '16px', padding: '18px' }}>
             <h3 style={{ margin: '0 0 10px', color: '#166534', fontSize: '1.05rem', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span>✅</span> الأكلات الصديقة المفضلة (احرص عليها):
+              <span></span> الأكلات الصديقة المفضلة (احرص عليها):
             </h3>
             <ul style={{ margin: 0, paddingRight: '20px', color: '#1e293b', lineHeight: 1.8, fontSize: '0.92rem', fontWeight: 700 }}>
               {profile.allowedHeroFoodsAr.map((f, i) => (
@@ -836,7 +837,7 @@ export default function ChronicMealPlanner() {
           {/* Forbidden */}
           <div style={{ background: '#fef2f2', border: '1.5px solid #fca5a5', borderRadius: '16px', padding: '18px' }}>
             <h3 style={{ margin: '0 0 10px', color: '#991b1b', fontSize: '1.05rem', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span>⛔</span> الممنوعات التي ترفع الأرقام فجأة (تجنبها):
+              <span></span> الممنوعات التي ترفع الأرقام فجأة (تجنبها):
             </h3>
             <ul style={{ margin: 0, paddingRight: '20px', color: '#7f1d1d', lineHeight: 1.8, fontSize: '0.92rem', fontWeight: 700 }}>
               {profile.forbiddenFoodsAr.map((f, i) => (
@@ -860,7 +861,7 @@ export default function ChronicMealPlanner() {
             lineHeight: 1.6,
           }}
         >
-          🌟 <b>القاعدة الذهبية لأطباء التغذية:</b> {plan.goldenRuleAr}
+           <b>القاعدة الذهبية لأطباء التغذية:</b> {plan.goldenRuleAr}
         </div>
       </section>
 
@@ -878,7 +879,7 @@ export default function ChronicMealPlanner() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
           <div>
             <h3 style={{ margin: '0 0 4px', fontSize: '1.15rem', fontWeight: 900, color: '#ffffff' }}>
-              🤖 عايز تضبط وجبة معينة حسب أكلك النهاردة؟
+               عايز تضبط وجبة معينة حسب أكلك النهاردة؟
             </h3>
             <p style={{ margin: 0, color: '#cbd5e1', fontSize: '0.9rem' }}>
               اسأل المساعد الذكي الصيدلاني فوراً عن أي وجبة مصرية (كشري، طعمية، محشي، سمك) وهيقولك إزاي تاكلها بأمان بدون ما تضر سكرك أو ضغطك!
@@ -897,7 +898,7 @@ export default function ChronicMealPlanner() {
                 padding: '10px 18px',
               }}
             >
-              💬 اسأل المساعد عن وجبتك الآن ←
+               اسأل المساعد عن وجبتك الآن ←
             </Link>
             <Link
               to="/food-drug-checker"
@@ -911,7 +912,7 @@ export default function ChronicMealPlanner() {
                 padding: '10px 16px',
               }}
             >
-              ☕ فاحص الشاي والأكل مع الدواء
+               فاحص الشاي والأكل مع الدواء
             </Link>
           </div>
         </div>
