@@ -296,7 +296,8 @@ export async function onRequestPost(context) {
     }
 
     if (!sent) {
-      return new Response(JSON.stringify({ ok: false, error: 'EMAIL_DELIVERY_FAILED', providerStatus, providerError }), { status: 502, headers });
+      console.error('[DAWAYA OTP] email delivery failed', { providerStatus, providerError });
+      return new Response(JSON.stringify({ ok: false, error: 'EMAIL_DELIVERY_FAILED' }), { status: 502, headers });
     }
 
     return new Response(JSON.stringify({ ok: true, challengeToken, expiresInSec: 600 }), { status: 200, headers });
