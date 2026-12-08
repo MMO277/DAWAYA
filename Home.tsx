@@ -1164,7 +1164,7 @@ export default function Home() {
   ];
 
   return (
-    <main style={{ paddingTop: 0 }}>
+    <main className="home-main" style={{ paddingTop: 0 }}>
       <style>{`
         .modern-hero {
           background: linear-gradient(145deg, #101E36 0%, #162B4D 52%, #138866 100%);

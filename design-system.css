@@ -611,3 +611,22 @@ input[type="checkbox"], input[type="radio"], progress {
 .app main {
   padding-bottom: 168px;
 }
+
+/* Home: action buttons are rounded rectangles, not pills.
+   Small inline tags, filters and status chips keep their pill shape. */
+.home-main .btn,
+.home-main button.btn,
+.home-main a.btn,
+.home-main .btn.small,
+.home-main .btn.ghost {
+  border-radius: 12px !important;
+  padding: 10px 18px;
+  min-height: 40px;
+}
+.home-main .hero-quick-tag,
+.home-main .bento-persona-pill,
+.home-main .badge,
+.home-main .chip,
+.home-main .tag {
+  border-radius: 999px !important;
+}
