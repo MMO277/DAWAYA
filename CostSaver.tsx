@@ -507,7 +507,7 @@ export default function CostSaver() {
                         basketResults
                           .map(
                             (r, i) =>
-                              `${i + 1}. ${r.item.tradeNameAr} (${r.itemPrice.toFixed(2)} ج.م) ⬅ البديل: ${
+                              `${i + 1}. ${r.item.tradeNameAr} (${r.itemPrice.toFixed(2)} ج.م) ← البديل: ${
                                 r.cheapest ? `${r.cheapest.tradeNameAr} (${r.genericPrice.toFixed(2)} ج.م — وفر: ${r.saved.toFixed(2)} ج.م)` : 'نفس الصنف متوفر'
                               }`
                           )
@@ -613,7 +613,7 @@ export default function CostSaver() {
                       <td>
                         {r.saved > 0 ? (
                           <span className="badge" style={{ background: '#dcfce7', color: '#15803d', fontWeight: 800 }}>
-                            ⬇ وفّر {r.saved.toFixed(2)} ج.م
+                            ↓ وفّر {r.saved.toFixed(2)} ج.م
                           </span>
                         ) : (
                           <span className="small muted">—</span>
@@ -808,7 +808,7 @@ export default function CostSaver() {
                           ) : diffTotal > 0 ? (
                             <div className="row wrapRow" style={{ gap: '6px' }}>
                               <span className="badge" style={{ background: '#dcfce7', color: '#15803d', fontWeight: 700 }}>
-                                ⬇ {tr(lang, `وفّر ${diffTotal.toFixed(2)} ج.م`, `Save ${diffTotal.toFixed(2)} EGP`)}
+                                ↓ {tr(lang, `وفّر ${diffTotal.toFixed(2)} ج.م`, `Save ${diffTotal.toFixed(2)} EGP`)}
                               </span>
                               <a
                                 href={`https://wa.me/?text=${encodeURIComponent(
