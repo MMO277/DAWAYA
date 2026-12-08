@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { useSyncedHealthProfile } from './allergyData';
 import { EGYPTIAN_GOVERNORATES } from './partnerTypes';
 import { SeasonalAwarenessBasketCard, SeasonalHeroDecorLayer } from './SeasonalDecorBanner';
