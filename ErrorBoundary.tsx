@@ -52,9 +52,30 @@ export class DawayaErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
     }
   }
 
+  private onGlobalError = (event: ErrorEvent): void => {
+    const msg = event && event.message ? event.message : 'window.onerror';
+    this.setState({ lastErrorText: String(msg).slice(0, 180) });
+  };
+
+  private onUnhandledRejection = (event: PromiseRejectionEvent): void => {
+    const reason: any = event && (event as any).reason;
+    const msg = reason && (reason.message || reason.name) ? `${reason.name || 'Error'}: ${reason.message || ''}` : String(reason);
+    this.setState({ lastErrorText: msg.slice(0, 180) });
+  };
+
+  componentDidMount(): void {
+    if (typeof window === 'undefined') return;
+    window.addEventListener('error', this.onGlobalError);
+    window.addEventListener('unhandledrejection', this.onUnhandledRejection);
+  }
+
   componentWillUnmount(): void {
     if (this.recoverTimer !== null && typeof window !== 'undefined') {
       window.clearTimeout(this.recoverTimer);
+    }
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('error', this.onGlobalError);
+      window.removeEventListener('unhandledrejection', this.onUnhandledRejection);
     }
   }
 
@@ -64,22 +85,49 @@ export class DawayaErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
       return (
         <main className="wrap narrow" dir="rtl" style={{ paddingBlock: '28px', textAlign: 'center' }}>
           <div className="card stack" style={{ alignItems: 'center', gap: '10px', padding: '20px' }}>
-            <strong style={{ color: '#0D1F38' }}>جارٍ تحديث هذا القسم…</strong>
-            <button
-              type="button"
-              className="btn small"
-              onClick={() => {
-                if (typeof window !== 'undefined') {
-                  if ('caches' in window) {
-                    caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))).finally(() => window.location.reload());
-                  } else {
-                    window.location.reload();
+            <strong style={{ color: '#0D1F38' }}>تعذّر تحميل هذا القسم</strong>
+            {this.state.lastErrorText ? (
+              <code
+                dir="ltr"
+                style={{
+                  display: 'block',
+                  maxWidth: '100%',
+                  overflowWrap: 'anywhere',
+                  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+                  fontSize: '11px',
+                  lineHeight: 1.5,
+                  color: '#5A6B80',
+                  textAlign: 'left',
+                  opacity: 0.85,
+                }}
+              >
+                {this.state.lastErrorText}
+              </code>
+            ) : null}
+            <div className="stack" style={{ flexDirection: 'row', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
+              <button
+                type="button"
+                className="btn small"
+                onClick={() => this.setState({ hasError: false, retryCount: 0, lastErrorText: '' })}
+              >
+                إعادة المحاولة
+              </button>
+              <button
+                type="button"
+                className="btn small secondary"
+                onClick={() => {
+                  if (typeof window !== 'undefined') {
+                    if ('caches' in window) {
+                      caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))).finally(() => window.location.reload());
+                    } else {
+                      window.location.reload();
+                    }
                   }
-                }
-              }}
-            >
-              تحديث الصفحة الآن ↻
-            </button>
+                }}
+              >
+                إعادة تحميل الصفحة
+              </button>
+            </div>
           </div>
         </main>
       );
