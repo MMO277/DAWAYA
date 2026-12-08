@@ -2117,18 +2117,19 @@ export default function Layout({ children }: { children: ReactNode }) {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                padding: '5px 12px',
-                borderRadius: '999px',
-                background: '#138866',
-                color: '#FFFFFF',
-                fontWeight: 800,
+                padding: '5px 11px',
+                borderRadius: '8px',
+                background: '#FFFFFF',
+                border: '1px solid #E3E8EF',
+                color: '#16233A',
+                fontWeight: 500,
                 fontSize: '0.78rem',
                 textDecoration: 'none',
               }}
             >
-              <UnslopIcon name="cart" size={14} color="#FFFFFF" />
+              <UnslopIcon name="cart" size={14} color="#16233A" />
               <span>{isAr ? 'العربة والطلبات' : 'Cart & Orders'}</span>
-              <span style={{ background: '#0D1F38', color: '#CFD29D', borderRadius: '999px', padding: '1px 7px', fontSize: '0.72rem' }}>
+              <span style={{ background: '#F1F4F8', color: '#16233A', borderRadius: '6px', padding: '1px 7px', fontSize: '0.72rem' }}>
                 {commerceState.cart.reduce((sum, item) => sum + item.qty, 0)}
               </span>
             </Link>

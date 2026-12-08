@@ -552,3 +552,12 @@ header.top .dawaya-v2-tab-icon svg { width: 20px; height: 20px; opacity: 0.9; }
   border-radius: var(--ds-r-md) !important;
 }
 .pro-metric-item strong { color: #ffffff !important; }
+
+/* contrast pass: measured on the built app at 390px against WCAG AA */
+.pro-metric-item span { color: rgba(255, 255, 255, 0.75) !important; }
+footer .muted, footer .small, footer p { color: rgba(255, 255, 255, 0.72) !important; }
+.bento-badge { color: #16233a !important; background: #f1f4f8 !important; border-color: #e3e8ef !important; }
+.btn:not(.ghost):not(.light):not(.danger) { background: #0a6b4e !important; border-color: #0a6b4e !important; }
+.btn:not(.ghost):not(.light):not(.danger):hover { background: #085a41 !important; border-color: #085a41 !important; }
+.dawaya-dock-item span { color: #16233a !important; }
+.dawaya-dock-item.active span { color: #0a6b4e !important; }

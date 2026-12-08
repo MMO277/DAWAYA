@@ -1221,18 +1221,18 @@ export default function Home() {
           align-items: center;
           gap: 8px;
           background: #ffffff;
-          border: 2.5px solid #138866;
-          border-radius: 999px;
+          border: 1px solid #e3e8ef;
+          border-radius: 12px;
           padding: 6px 8px 6px 14px;
-          box-shadow: 0 14px 34px rgba(16, 30, 54, 0.28);
+          box-shadow: 0 6px 18px rgba(16, 30, 54, 0.18);
           transition: box-shadow 0.2s ease, border-color 0.2s ease;
         }
         [dir="rtl"] .hero-live-search-form {
           padding: 6px 14px 6px 8px;
         }
         .hero-live-search-form:focus-within {
-          border-color: #24C8B8;
-          box-shadow: 0 16px 40px rgba(0, 191, 208, 0.35);
+          border-color: #c7d0dc;
+          box-shadow: 0 6px 18px rgba(16, 30, 54, 0.22);
         }
         .hero-search-icon {
           font-size: 1.15rem;
@@ -1329,18 +1329,18 @@ export default function Home() {
           display: inline-flex;
           align-items: center;
           gap: 5px;
-          background: rgba(255, 255, 255, 0.14);
-          border: 1px solid rgba(154, 232, 232, 0.32);
+          background: rgba(255, 255, 255, 0.06);
+          border: 1px solid rgba(255, 255, 255, 0.18);
           color: #ffffff;
-          border-radius: 999px;
-          padding: 6px 13px;
+          border-radius: 8px;
+          padding: 6px 12px;
           font-size: 0.8rem;
-          font-weight: 800;
+          font-weight: 500;
           text-decoration: none;
           transition: all 0.2s ease;
         }
         .hero-quick-tag:hover {
-          background: rgba(0, 191, 208, 0.28);
+          background: rgba(255, 255, 255, 0.12);
           transform: translateY(-1px);
         }
         .bento-persona-bar {
@@ -1882,14 +1882,14 @@ export default function Home() {
                 onClick={() => setShowBodyMapModal(true)}
                 className="hero-quick-tag"
                 style={{
-                  background: 'rgba(19, 136, 102, 0.42)',
-                  borderColor: '#24C8B8',
+                  background: 'transparent',
+                  borderColor: 'rgba(255, 255, 255, 0.18)',
                   color: '#FFFFFF',
                   cursor: 'pointer',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  fontWeight: 800,
+                  fontWeight: 500,
                 }}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#CFD29D" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1902,7 +1902,7 @@ export default function Home() {
                 </svg>
                 <span>{tr(lang, 'حدد مكان الألم على الجسم', 'Body Pain Map')}</span>
               </button>
-              <Link to="/passport" className="hero-quick-tag" style={{ background: 'rgba(19, 136, 102, 0.32)', borderColor: '#CFD29D', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <Link to="/passport" className="hero-quick-tag" style={{ background: 'transparent', borderColor: 'rgba(255, 255, 255, 0.18)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                 <DawayaRouteVectorIcon route="/passport" size={16} color="#CFD29D" />
                 <span>{tr(lang, 'الكارت الطبي الذكي (ID)', 'Smart Medical ID')}</span>
               </Link>
@@ -1940,9 +1940,8 @@ export default function Home() {
                 onClick={() => setSituationCompassOpen(true)}
                 className="hero-quick-tag"
                 style={{
-                  background: 'linear-gradient(135deg, rgba(19, 136, 102, 0.42), rgba(207, 210, 157, 0.28))',
-                  borderColor: '#CFD29D',
-                  borderWidth: '1.5px',
+                  background: 'transparent',
+                  borderColor: 'rgba(255, 255, 255, 0.18)',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
@@ -1985,12 +1984,12 @@ export default function Home() {
 
 
         {/* Quick Symptom & Condition Finder Strip */}
-        <section className="card" style={{ padding: '14px 16px', borderTop: '3px solid #138866' }}>
+        <section className="card" style={{ padding: '14px 16px', borderTop: '1px solid #e3e8ef' }}>
           <div className="row wrapRow" style={{ justifyContent: 'space-between', marginBottom: '10px', gap: '8px' }}>
             <b style={{ fontSize: '0.96rem', color: 'var(--navy)' }}>
               {tr(lang, 'ابحث سريعاً حسب العرض أو التخصص الطبي:', 'Quick Browse by Symptom or Specialty:')}
             </b>
-            <Link to="/medicines" className="small" style={{ fontWeight: 700, textDecoration: 'none', color: '#138866' }}>
+            <Link to="/medicines" className="small" style={{ fontWeight: 700, textDecoration: 'none', color: '#0a6b4e' }}>
               {tr(lang, 'تصفح كل الفئات (22 فئة) ', 'Browse All Categories ')}
             </Link>
           </div>
