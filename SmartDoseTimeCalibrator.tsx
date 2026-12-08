@@ -12,7 +12,7 @@ export interface SmartDoseTimeCalibratorProps {
 }
 
 const FREQ_OPTIONS: Array<{
-  key: 'once_daily' | 'twice_daily' | 'thrice_daily' | 'four_times_daily';
+  key: 'once_daily'| 'twice_daily'| 'thrice_daily'| 'four_times_daily';
   count: 1 | 2 | 3 | 4;
   icon: string;
   titleAr: string;
@@ -24,7 +24,7 @@ const FREQ_OPTIONS: Array<{
   {
     key: 'once_daily',
     count: 1,
-    icon: '1️⃣',
+    icon: '1⃣',
     titleAr: 'مرة يومياً',
     titleEn: 'Once Daily',
     subAr: 'كل 24 ساعة',
@@ -34,7 +34,7 @@ const FREQ_OPTIONS: Array<{
   {
     key: 'twice_daily',
     count: 2,
-    icon: '2️⃣',
+    icon: '2⃣',
     titleAr: 'مرتين يومياً',
     titleEn: 'Twice Daily',
     subAr: 'كل 12 ساعة',
@@ -44,7 +44,7 @@ const FREQ_OPTIONS: Array<{
   {
     key: 'thrice_daily',
     count: 3,
-    icon: '3️⃣',
+    icon: '3⃣',
     titleAr: '3 مرات يومياً',
     titleEn: '3 Times Daily',
     subAr: 'كل 8 ساعات',
@@ -54,7 +54,7 @@ const FREQ_OPTIONS: Array<{
   {
     key: 'four_times_daily',
     count: 4,
-    icon: '4️⃣',
+    icon: '4⃣',
     titleAr: '4 مرات يومياً',
     titleEn: '4 Times Daily',
     subAr: 'كل 6 ساعات',
@@ -68,23 +68,23 @@ const QUICK_TIME_PRESETS: Record<
   Array<{ labelAr: string; labelEn: string; times: string[] }>
 > = {
   once_daily: [
-    { labelAr: '🌅 8:00 صباحاً', labelEn: '🌅 08:00 AM', times: ['08:00'] },
-    { labelAr: '☀️ 2:00 عصراً (بعد الغداء)', labelEn: '☀️ 02:00 PM', times: ['14:00'] },
-    { labelAr: '🌙 9:00 مساءً', labelEn: '🌙 09:00 PM', times: ['21:00'] },
+    { labelAr: '8:00 صباحاً', labelEn: '08:00 AM', times: ['08:00'] },
+    { labelAr: '2:00 عصراً (بعد الغداء)', labelEn: '02:00 PM', times: ['14:00'] },
+    { labelAr: '9:00 مساءً', labelEn: '09:00 PM', times: ['21:00'] },
   ],
   twice_daily: [
-    { labelAr: '🌅 8 ص • 8 م (كل 12 ساعة)', labelEn: '🌅 8 AM • 8 PM', times: ['08:00', '20:00'] },
-    { labelAr: '☀️ 9 ص • 9 م', labelEn: '☀️ 9 AM • 9 PM', times: ['09:00', '21:00'] },
-    { labelAr: '🕙 10 ص • 10 م', labelEn: '🕙 10 AM • 10 PM', times: ['10:00', '22:00'] },
+    { labelAr: '8 ص • 8 م (كل 12 ساعة)', labelEn: '8 AM • 8 PM', times: ['08:00', '20:00'] },
+    { labelAr: '9 ص • 9 م', labelEn: '9 AM • 9 PM', times: ['09:00', '21:00'] },
+    { labelAr: '10 ص • 10 م', labelEn: '10 AM • 10 PM', times: ['10:00', '22:00'] },
   ],
   thrice_daily: [
-    { labelAr: '🌅 6 ص • 2 م • 10 م (كل 8 ساعات)', labelEn: '🌅 6 AM • 2 PM • 10 PM', times: ['06:00', '14:00', '22:00'] },
-    { labelAr: '☀️ 7 ص • 3 م • 11 م', labelEn: '☀️ 7 AM • 3 PM • 11 PM', times: ['07:00', '15:00', '23:00'] },
-    { labelAr: '🕗 8 ص • 4 م • 12 ص', labelEn: '🕗 8 AM • 4 PM • 12 AM', times: ['08:00', '16:00', '00:00'] },
+    { labelAr: '6 ص • 2 م • 10 م (كل 8 ساعات)', labelEn: '6 AM • 2 PM • 10 PM', times: ['06:00', '14:00', '22:00'] },
+    { labelAr: '7 ص • 3 م • 11 م', labelEn: '7 AM • 3 PM • 11 PM', times: ['07:00', '15:00', '23:00'] },
+    { labelAr: '8 ص • 4 م • 12 ص', labelEn: '8 AM • 4 PM • 12 AM', times: ['08:00', '16:00', '00:00'] },
   ],
   four_times_daily: [
-    { labelAr: '🌅 6 ص • 12 ظ • 6 م • 12 ص', labelEn: '🌅 6 AM • 12 PM • 6 PM • 12 AM', times: ['06:00', '12:00', '18:00', '00:00'] },
-    { labelAr: '☀️ 8 ص • 2 م • 8 م • 2 ص', labelEn: '☀️ 8 AM • 2 PM • 8 PM • 2 AM', times: ['08:00', '14:00', '20:00', '02:00'] },
+    { labelAr: '6 ص • 12 ظ • 6 م • 12 ص', labelEn: '6 AM • 12 PM • 6 PM • 12 AM', times: ['06:00', '12:00', '18:00', '00:00'] },
+    { labelAr: '8 ص • 2 م • 8 م • 2 ص', labelEn: '8 AM • 2 PM • 8 PM • 2 AM', times: ['08:00', '14:00', '20:00', '02:00'] },
   ],
 };
 
@@ -98,36 +98,23 @@ export default function SmartDoseTimeCalibrator({
 }: SmartDoseTimeCalibratorProps) {
   const clinicalRegimen = medicineName ? getSmartClinicalRegimenForMedicine(medicineName) : null;
 
-  const normalizedFreq: 'once_daily' | 'twice_daily' | 'thrice_daily' | 'four_times_daily' =
-    frequency === 'once_daily' || frequency === 'q24h'
-      ? 'once_daily'
-      : frequency === 'thrice_daily' || frequency === 'q8h'
-        ? 'thrice_daily'
-        : frequency === 'four_times_daily' || frequency === 'q6h'
-          ? 'four_times_daily'
-          : frequency === 'twice_daily' || frequency === 'q12h'
-            ? 'twice_daily'
-            : clinicalRegimen?.frequencyKey || 'twice_daily';
+  const normalizedFreq: 'once_daily'| 'twice_daily'| 'thrice_daily'| 'four_times_daily'=
+    frequency === 'once_daily'|| frequency === 'q24h'? 'once_daily': frequency === 'thrice_daily'|| frequency === 'q8h'? 'thrice_daily': frequency === 'four_times_daily'|| frequency === 'q6h'? 'four_times_daily': frequency === 'twice_daily'|| frequency === 'q12h'? 'twice_daily': clinicalRegimen?.frequencyKey || 'twice_daily';
 
   const expectedCount =
-    normalizedFreq === 'once_daily'
-      ? 1
-      : normalizedFreq === 'thrice_daily'
-        ? 3
-        : normalizedFreq === 'four_times_daily'
-          ? 4
+    normalizedFreq === 'once_daily'? 1
+      : normalizedFreq === 'thrice_daily'? 3
+        : normalizedFreq === 'four_times_daily'? 4
           : 2;
 
   const defaultStartForFreq =
-    normalizedFreq === 'thrice_daily' || normalizedFreq === 'four_times_daily'
-      ? '06:00'
-      : clinicalRegimen?.firstDoseTime || '08:00';
+    normalizedFreq === 'thrice_daily'|| normalizedFreq === 'four_times_daily'? '06:00': clinicalRegimen?.firstDoseTime || '08:00';
 
   const effectiveTimes =
     Array.isArray(doseTimes) && doseTimes.length === expectedCount
       ? doseTimes
       : calculateAutoDoseTimes(
-          doseTimes?.[0] && normalizedFreq !== 'thrice_daily' ? doseTimes[0] : defaultStartForFreq,
+          doseTimes?.[0] && normalizedFreq !== 'thrice_daily'? doseTimes[0] : defaultStartForFreq,
           normalizedFreq
         );
 
@@ -144,7 +131,7 @@ export default function SmartDoseTimeCalibrator({
   }, [medicineName]);
 
   const handleSelectFrequency = (
-    targetKey: 'once_daily' | 'twice_daily' | 'thrice_daily' | 'four_times_daily',
+    targetKey: 'once_daily'| 'twice_daily'| 'thrice_daily'| 'four_times_daily',
     defaultStart: string
   ) => {
     const nextTimes = calculateAutoDoseTimes(defaultStart, targetKey);
@@ -165,20 +152,20 @@ export default function SmartDoseTimeCalibrator({
 
   const presets = QUICK_TIME_PRESETS[normalizedFreq] || [];
   const cleanReasonAr = clinicalRegimen?.aiReasonAr
-    ? clinicalRegimen.aiReasonAr.replace(/🤖\s*اقتراح الذكاء الدوائي:/g, '🩺 التوصية الصيدلانية القياسية:')
+    ? clinicalRegimen.aiReasonAr.replace(/\s*اقتراح الذكاء الدوائي:/g, 'التوصية الصيدلانية القياسية:')
     : '';
   const cleanReasonEn = clinicalRegimen?.aiReasonEn
-    ? clinicalRegimen.aiReasonEn.replace(/🤖\s*AI Clinical Suggestion:/g, '🩺 Standard Clinical Regimen:')
+    ? clinicalRegimen.aiReasonEn.replace(/\s*AI Clinical Suggestion:/g, 'Standard Clinical Regimen:')
     : '';
 
   return (
     <div
-      dir={isAr ? 'rtl' : 'ltr'}
+      dir={isAr ? 'rtl': 'ltr'}
       style={{
         background: 'linear-gradient(180deg, #f8fafc 0%, #f0fdf4 100%)',
-        border: '1.5px solid #138866',
-        borderRadius: compact ? '12px' : '16px',
-        padding: compact ? '10px 12px' : '14px 16px',
+        border: '1px solid #e3e8ef',
+        borderRadius: compact ? '12px': '16px',
+        padding: compact ? '10px 12px': '14px 16px',
         marginTop: '6px',
         marginBottom: '8px',
         boxShadow: '0 4px 14px rgba(13, 31, 56, 0.05)',
@@ -195,19 +182,17 @@ export default function SmartDoseTimeCalibrator({
           marginBottom: '8px',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <span style={{ fontSize: '1.1rem' }}>⏰</span>
-          <strong style={{ color: '#0D1F38', fontSize: compact ? '0.84rem' : '0.92rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px'}}>
+          <span style={{ fontSize: '1.1rem'}}>⏰</span>
+          <strong style={{ color: '#0D1F38', fontSize: compact ? '0.84rem': '0.92rem'}}>
             {isAr
-              ? 'معايرة عدد الجرعات ومواعيد الساعات اليومية:'
-              : 'Calibrate Daily Doses & Clock Schedule:'}
+              ? 'معايرة عدد الجرعات ومواعيد الساعات اليومية:': 'Calibrate Daily Doses & Clock Schedule:'}
           </strong>
         </div>
 
         {clinicalRegimen && (
           <button
-            type="button"
-            onClick={() =>
+            type="button"onClick={() =>
               onChange(
                 clinicalRegimen.frequencyKey,
                 clinicalRegimen.defaultDoseTimes,
@@ -217,9 +202,9 @@ export default function SmartDoseTimeCalibrator({
             }
             style={{
               background:
-                normalizedFreq === clinicalRegimen.frequencyKey ? '#dcfce7' : 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)',
-              color: normalizedFreq === clinicalRegimen.frequencyKey ? '#166534' : '#ffffff',
-              border: '1px solid #138866',
+                normalizedFreq === clinicalRegimen.frequencyKey ? '#dcfce7': '#0d1f38',
+              color: normalizedFreq === clinicalRegimen.frequencyKey ? '#166534': '#ffffff',
+              border: '1px solid #e3e8ef',
               borderRadius: '999px',
               padding: '3px 10px',
               fontSize: '0.73rem',
@@ -246,35 +231,33 @@ export default function SmartDoseTimeCalibrator({
           return (
             <button
               key={opt.key}
-              type="button"
-              onClick={() => handleSelectFrequency(opt.key, opt.defaultStart)}
+              type="button"onClick={() => handleSelectFrequency(opt.key, opt.defaultStart)}
               style={{
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '2px',
-                padding: compact ? '7px 6px' : '9px 8px',
+                padding: compact ? '7px 6px': '9px 8px',
                 borderRadius: '11px',
-                border: isSelected ? '2px solid #0D1F38' : '1.5px solid #cbd5e1',
+                border: isSelected ? '2px solid #0D1F38': '1.5px solid #cbd5e1',
                 background: isSelected
-                  ? 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)'
-                  : '#ffffff',
-                color: isSelected ? '#ffffff' : '#0D1F38',
+                  ? '#0d1f38': '#ffffff',
+                color: isSelected ? '#ffffff': '#0D1F38',
                 cursor: 'pointer',
                 transition: 'all 0.16s ease',
-                boxShadow: isSelected ? '0 4px 12px rgba(19, 136, 102, 0.28)' : 'none',
+                boxShadow: isSelected ? '0 4px 12px rgba(19, 136, 102, 0.28)': 'none',
               }}
             >
-              <span style={{ fontSize: '0.95rem' }}>{opt.icon}</span>
-              <span style={{ fontWeight: 900, fontSize: compact ? '0.78rem' : '0.83rem' }}>
+              <span style={{ fontSize: '0.95rem'}}>{opt.icon}</span>
+              <span style={{ fontWeight: 900, fontSize: compact ? '0.78rem': '0.83rem'}}>
                 {isAr ? opt.titleAr : opt.titleEn}
               </span>
               <span
                 style={{
                   fontSize: '0.68rem',
                   fontWeight: 700,
-                  color: isSelected ? '#CFD29D' : '#64748b',
+                  color: isSelected ? '#CFD29D': '#64748b',
                 }}
               >
                 {isAr ? opt.subAr : opt.subEn}
@@ -295,22 +278,21 @@ export default function SmartDoseTimeCalibrator({
             marginBottom: '10px',
           }}
         >
-          <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#475569' }}>
-            {isAr ? '⚡ مواعيد قياسية جاهزة:' : '⚡ Standard Times:'}
+          <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#475569'}}>
+            {isAr ? 'مواعيد قياسية جاهزة:': 'Standard Times:'}
           </span>
           {presets.map((pr, idx) => {
             const isActivePreset = JSON.stringify(effectiveTimes) === JSON.stringify(pr.times);
             return (
               <button
                 key={idx}
-                type="button"
-                onClick={() => onChange(normalizedFreq, pr.times)}
+                type="button"onClick={() => onChange(normalizedFreq, pr.times)}
                 style={{
                   padding: '4px 10px',
                   borderRadius: '999px',
-                  border: isActivePreset ? '1.5px solid #138866' : '1px solid #cbd5e1',
-                  background: isActivePreset ? '#138866' : '#ffffff',
-                  color: isActivePreset ? '#ffffff' : '#0D1F38',
+                  border: isActivePreset ? '1px solid #0d1f38': '1px solid #e3e8ef',
+                  background: isActivePreset ? '#0a6b4e' : '#ffffff',
+                  color: isActivePreset ? '#ffffff': '#0D1F38',
                   fontSize: '0.73rem',
                   fontWeight: 800,
                   cursor: 'pointer',
@@ -336,7 +318,7 @@ export default function SmartDoseTimeCalibrator({
             key={idx}
             style={{
               background: '#ffffff',
-              border: idx === 0 ? '1.5px solid #0284c7' : '1.5px solid #cbd5e1',
+              border: idx === 0 ? '1.5px solid #0284c7': '1.5px solid #cbd5e1',
               borderRadius: '10px',
               padding: '7px 9px',
               display: 'flex',
@@ -356,7 +338,7 @@ export default function SmartDoseTimeCalibrator({
                 style={{
                   fontSize: '0.73rem',
                   fontWeight: 900,
-                  color: idx === 0 ? '#0369a1' : '#0D1F38',
+                  color: idx === 0 ? '#0369a1': '#0D1F38',
                 }}
               >
                 {isAr ? `الجرعة ${idx + 1}` : `Dose ${idx + 1}`}
@@ -376,8 +358,7 @@ export default function SmartDoseTimeCalibrator({
               </span>
             </div>
             <input
-              type="time"
-              value={tVal}
+              type="time"value={tVal}
               onChange={(e) => handleSlotTimeChange(idx, e.target.value)}
               style={{
                 width: '100%',
@@ -392,7 +373,7 @@ export default function SmartDoseTimeCalibrator({
             />
             {idx === 0 && effectiveTimes.length > 1 && (
               <span style={{ fontSize: '0.66rem', color: '#0369a1', fontWeight: 700 }}>
-                {isAr ? '🔄 تغييرها يضبط باقي الساعات تلقائياً' : '🔄 Auto-aligns remaining doses'}
+                {isAr ? 'تغييرها يضبط باقي الساعات تلقائياً': 'Auto-aligns remaining doses'}
               </span>
             )}
           </div>

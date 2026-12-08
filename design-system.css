@@ -566,3 +566,5 @@ footer .muted, footer .small, footer p { color: rgba(255, 255, 255, 0.72) !impor
 .pro-mode-switch-btn { color: #16233a !important; background: #ffffff !important; border: 1px solid #e3e8ef !important; border-radius: 8px !important; font-weight: 500 !important; }
 .pro-mode-switch-btn.active-patient, .pro-mode-switch-btn.active-doctor { background: #0d1f38 !important; color: #ffffff !important; border-color: #0d1f38 !important; }
 .pro-mode-sub { color: #5b6b80 !important; }
+.pro-mode-sub { color: #4a5768 !important; }
+.btn.small:not(.ghost):not(.light) { color: #ffffff !important; }

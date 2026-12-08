@@ -82,7 +82,7 @@ function MedicinePackageStudioCard({
   strength,
   dosageForm,
   manufacturer,
-  accentColor = '#138866',
+  accentColor = '#0a6b4e',
 }: {
   brandEn: string;
   brandAr: string;
@@ -113,7 +113,7 @@ function MedicinePackageStudioCard({
         width: '158px',
         minHeight: '142px',
         borderRadius: '18px',
-        background: 'linear-gradient(145deg, #f8fafc 0%, #ecfdf5 100%)',
+        background: '#f8fafc',
         border: '1.5px solid #cbd5e1',
         padding: '12px 10px',
         display: 'flex',
@@ -701,7 +701,7 @@ export default function MedicinePage() {
           style={{
             background: '#101E36',
             color: '#9AE8E8',
-            borderColor: '#138866',
+            borderColor: '#0a6b4e',
             fontWeight: 800,
             borderRadius: '14px',
           }}
@@ -748,7 +748,7 @@ export default function MedicinePage() {
               padding: '6px 14px',
               borderRadius: '999px',
               border: 'none',
-              background: !isProMode ? '#138866' : 'transparent',
+              background: !isProMode ? '#0d1f38' : 'transparent',
               color: !isProMode ? '#ffffff' : 'var(--ink, #0D1F38)',
               fontWeight: 800,
               fontSize: '0.8rem',
@@ -783,7 +783,7 @@ export default function MedicinePage() {
         className="card"
         style={{
           borderRadius: '24px',
-          border: '2px solid #138866',
+          border: '1px solid #e3e8ef',
           background: 'var(--card-bg, #ffffff)',
           padding: '22px',
           boxShadow: '0 12px 32px rgba(13, 31, 56, 0.08)',
@@ -819,7 +819,7 @@ export default function MedicinePage() {
                     borderRadius: '999px',
                     background: '#eefaf6',
                     border: '1px solid #99f6e4',
-                    color: '#0f766e',
+                    color: '#0a6b4e',
                     fontSize: '0.74rem',
                     fontWeight: 800,
                     cursor: 'pointer',
@@ -875,7 +875,7 @@ export default function MedicinePage() {
                 {name}
               </h1>
               {dawayaRecord?.brandNameEn && isAr && (
-                <div dir="ltr" style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f766e', textAlign: 'right', marginBottom: '6px' }}>
+                <div dir="ltr" style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0a6b4e', textAlign: 'right', marginBottom: '6px' }}>
                   {dawayaRecord.brandNameEn}
                 </div>
               )}
@@ -924,7 +924,7 @@ export default function MedicinePage() {
           {/* Right/End: Prominent Official Price & Quick Savings Callout */}
           <div
             style={{
-              background: 'linear-gradient(145deg, #0D1F38 0%, #138866 100%)',
+              background: '#0d1f38',
               color: '#ffffff',
               borderRadius: '18px',
               padding: '16px 20px',
@@ -1077,7 +1077,7 @@ export default function MedicinePage() {
           <button
             type="button"
             className="btn small"
-            style={{ background: '#138866', borderColor: '#138866', color: '#ffffff', fontWeight: 900 }}
+            style={{ background: '#0a6b4e', borderColor: '#0a6b4e', color: '#ffffff', fontWeight: 900 }}
             onClick={() => {
               const el = document.getElementById('dawaya-dose-calibrator-box');
               if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1090,7 +1090,7 @@ export default function MedicinePage() {
             <button
               type="button"
               className="btn small ghost"
-              style={{ borderColor: '#138866', color: '#0f766e', fontWeight: 900 }}
+              style={{ borderColor: '#0a6b4e', color: '#0a6b4e', fontWeight: 900 }}
               onClick={() => {
                 const el = document.getElementById('dawaya-alternatives-box');
                 if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1128,7 +1128,7 @@ export default function MedicinePage() {
             type="button"
             className="btn small ghost"
             onClick={handleToggleWatchlist}
-            style={inWatchlist ? { background: '#138866', color: '#fff', borderColor: '#138866' } : { borderColor: '#d97706', color: '#b45309' }}
+            style={inWatchlist ? { background: '#0a6b4e', color: '#fff', borderColor: '#0a6b4e' } : { borderColor: '#d97706', color: '#b45309' }}
           >
             {inWatchlist ? ' ' + (isAr ? 'قيد المتابعة ✓' : 'Watching ✓') : ' ' + (isAr ? 'أبلغني عند التوفر' : 'Notify If Available')}
           </button>
@@ -1146,7 +1146,7 @@ export default function MedicinePage() {
             scrollMarginTop: '80px',
             borderRadius: '24px',
             border: '2px solid #0d9488',
-            background: 'linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%)',
+            background: '#ffffff',
             padding: '22px',
             boxShadow: '0 10px 28px rgba(13, 148, 136, 0.1)',
           }}
@@ -1167,7 +1167,7 @@ export default function MedicinePage() {
                 style={{
                   display: 'inline-block',
                   background: '#ccfbf1',
-                  color: '#0f766e',
+                  color: '#0a6b4e',
                   border: '1px solid #5eead4',
                   padding: '4px 12px',
                   borderRadius: '999px',
@@ -1209,7 +1209,7 @@ export default function MedicinePage() {
           {cheapestBioequivalent && (
             <div
               style={{
-                background: 'linear-gradient(135deg, #0D1F38 0%, #065f46 100%)',
+                background: '#0d1f38',
                 color: '#ffffff',
                 borderRadius: '18px',
                 padding: '14px 18px',
@@ -1344,7 +1344,7 @@ export default function MedicinePage() {
                       <strong style={{ fontSize: '1rem', color: '#0D1F38', display: 'block', lineHeight: 1.35 }}>
                         {isAr ? eq.a || eq.n : eq.n}
                       </strong>
-                      <div dir="ltr" style={{ fontSize: '0.78rem', color: '#0f766e', fontWeight: 700, textAlign: isAr ? 'right' : 'left' }}>
+                      <div dir="ltr" style={{ fontSize: '0.78rem', color: '#0a6b4e', fontWeight: 700, textAlign: isAr ? 'right' : 'left' }}>
                         {eq.n}
                       </div>
 
@@ -1373,8 +1373,8 @@ export default function MedicinePage() {
                         className="btn small"
                         style={{
                           flex: 1,
-                          background: '#138866',
-                          borderColor: '#138866',
+                          background: '#0a6b4e',
+                          borderColor: '#0a6b4e',
                           color: '#ffffff',
                           fontWeight: 800,
                           textAlign: 'center',
@@ -1465,7 +1465,7 @@ export default function MedicinePage() {
         }}
       >
         <div>
-          <span className="badge" style={{ background: '#138866', color: '#fff', fontWeight: 800, marginBottom: '6px' }}>
+          <span className="badge" style={{ background: '#0a6b4e', color: '#fff', fontWeight: 800, marginBottom: '6px' }}>
              {isAr ? 'الخلاصة الطبية المبسطة للمريض' : 'Simplified Patient Guide'}
           </span>
           <h2 style={{ margin: 0, fontSize: '1.22rem', color: 'var(--ink, #0D1F38)' }}>
@@ -1475,7 +1475,7 @@ export default function MedicinePage() {
 
         {/* 4 Simple Answers Grid */}
         <div className="grid">
-          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint, #f8fafc)', border: '1px solid var(--line, #e2e8f0)', borderInlineStart: '4px solid #138866' }}>
+          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint, #f8fafc)', border: '1px solid var(--line, #e2e8f0)', borderInlineStart: '1px solid #e3e8ef' }}>
             <b style={{ color: 'var(--ink, #0D1F38)', fontSize: '0.94rem', display: 'block', marginBottom: '4px' }}>
                1. {isAr ? 'الدواء ده بيعالج إيه بالظبط؟' : '1. What is this medicine used for?'}
             </b>
@@ -1504,7 +1504,7 @@ export default function MedicinePage() {
             </p>
           </div>
 
-          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint, #f8fafc)', border: '1px solid var(--line, #e2e8f0)', borderInlineStart: '4px solid #dc2626' }}>
+          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint, #f8fafc)', border: '1px solid var(--line, #e2e8f0)', borderInlineStart: '1px solid #e3e8ef' }}>
             <b style={{ color: '#991b1b', fontSize: '0.94rem', display: 'block', marginBottom: '4px' }}>
                4. {isAr ? 'موانع الاستخدام والتحذيرات الهامة:' : '4. Who should avoid this medicine?'}
             </b>
@@ -1530,7 +1530,7 @@ export default function MedicinePage() {
               border: splitMeal.splittingStatus === 'forbidden_sr_ec' || splitMeal.splittingStatus === 'capsule_no_open' ? '1px solid #fca5a5' : '1px solid #86efac',
             }}
           >
-            <div style={{ fontSize: '0.74rem', fontWeight: 900, color: '#0f766e', marginBottom: '2px' }}>
+            <div style={{ fontSize: '0.74rem', fontWeight: 900, color: '#0a6b4e', marginBottom: '2px' }}>
                {splitMeal.splittingBadgeAr}
             </div>
             <strong style={{ fontSize: '0.88rem', color: '#0D1F38', display: 'block' }}>
@@ -1623,7 +1623,7 @@ export default function MedicinePage() {
                   <span style={{ fontSize: '1.15rem' }}>{w.icon}</span>
                   <div>
                     <div style={{ fontWeight: 800, fontSize: '0.78rem' }}>{isAr ? w.ar : w.en}</div>
-                    <div style={{ fontSize: '0.7rem', fontWeight: 800, color: w.flag ? '#dc2626' : '#059669' }}>
+                    <div style={{ fontSize: '0.7rem', fontWeight: 800, color: w.flag ? '#b91c1c' : '#047857' }}>
                       {w.flag ? (isAr ? ' بحذر طبي' : ' Caution') : isAr ? 'آمن قياسياً' : 'Standard'}
                     </div>
                   </div>
@@ -1643,8 +1643,8 @@ export default function MedicinePage() {
         style={{
           scrollMarginTop: '80px',
           borderRadius: '20px',
-          border: '1.5px solid #138866',
-          background: 'linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%)',
+          border: '1px solid #e3e8ef',
+          background: '#ffffff',
           padding: '18px 20px',
         }}
       >
@@ -1663,7 +1663,7 @@ export default function MedicinePage() {
             type="button"
             className="btn small"
             style={{
-              background: 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)',
+              background: '#0d1f38',
               color: '#ffffff',
               fontWeight: 900,
               borderRadius: '12px',

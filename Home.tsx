@@ -478,7 +478,7 @@ export default function Home() {
         titleEn: 'Smart Symptom Triage (Which Specialist?)',
         subAr: 'يجاوبك تروح طوارئ ولا عيادة وأي تخصص طبي يناسب شكوتك',
         subEn: 'Determines urgency and right medical specialty',
-        color: '#138866',
+        color: '#0a6b4e',
         keywords: ['اعراض', 'تعب', 'اكشف', 'تخصص', 'دكتور', 'عياده', 'عيادات', 'وجع', 'symptom'],
       },
     ];
@@ -747,7 +747,7 @@ export default function Home() {
         'اختر مكان الوجع ليحدد لك النظام التشخيص المبدئي، هل الحالة طوارئ مستشفى أم عيادة، وأي دكتور تكشف عنده مع تحويل مباشر للعيادة المختصة',
         'Select your body pain zone to get urgency triage (ER vs clinic), exact specialist recommendation, and 1-click clinic routing'
       ),
-      color: '#138866',
+      color: '#0a6b4e',
     },
     {
       to: '/clinics',
@@ -795,7 +795,7 @@ export default function Home() {
         'فرز أدوية الدرج المجهولة واكتشاف الأدوية الفاسدة بعد فتحها (كالقطرات بعد 28 يوماً) وحماية العائلة',
         'Audit mystery strips in your drawer, detect post-opening expiration & purge toxic meds'
       ),
-      color: '#138866',
+      color: '#0a6b4e',
     },
     {
       to: '/ramadan-clock',
@@ -831,7 +831,7 @@ export default function Home() {
         'بطاقتك الصحية الذكية مع فصيلة الدم، الحساسية، الأمراض المزمنة، وأدويتك الحالية بـ QR للطوارئ والطباعة',
         'Personal emergency ID card with blood type, allergies, chronic conditions, active meds & printable QR'
       ),
-      color: '#138866',
+      color: '#0a6b4e',
     },
     {
       to: '/patient-dashboard',
@@ -843,7 +843,7 @@ export default function Home() {
         'ملفك الصحي، أدويتك الحالية، منبهات الجرعات، وتنبيهات الأمان في شاشة واحدة',
         'Health profile, current meds, dose reminders & safety alerts in one screen'
       ),
-      color: '#138866',
+      color: '#0a6b4e',
     },
     {
       to: '/complete-checkup',
@@ -2067,7 +2067,7 @@ export default function Home() {
                 >
                    {isAr ? rm.nameAr : rm.nameEn}
                   {rm.priceEgp ? (
-                    <span style={{ color: '#138866', marginInlineStart: '6px' }}>
+                    <span style={{ color: '#0a6b4e', marginInlineStart: '6px' }}>
                       ({rm.priceEgp.toFixed(0)} {isAr ? 'ج.م' : 'EGP'})
                     </span>
                   ) : null}

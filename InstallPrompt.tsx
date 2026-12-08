@@ -141,7 +141,7 @@ export default function InstallPrompt() {
               type="button"
               onClick={installPwa}
               style={{
-                background: '#138866',
+                background: '#0a6b4e',
                 color: '#FFFFFF',
                 border: '1px solid #CFD29D',
                 borderRadius: 10,
