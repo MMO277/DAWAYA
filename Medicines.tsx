@@ -549,32 +549,32 @@ export default function Medicines() {
             marginTop: '14px',
           }}
         >
-          <div className="card" style={{ padding: '12px', textAlign: 'center', borderTop: '3px solid #138866' }}>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#008B99' }}>
+          <div className="card" style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef' }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a' }}>
               {(importReport?.totalRecordsFound || totalCount).toLocaleString()}
             </div>
             <div className="small muted">
               {isAr ? 'إجمالي أدوية موسوعة دوايا' : 'Imported Egyptian Medicines'}
             </div>
           </div>
-          <div className="card" style={{ padding: '12px', textAlign: 'center', borderTop: '3px solid #24C8B8' }}>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#0d9488' }}>
+          <div className="card" style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef' }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a' }}>
               {(importReport?.uniqueActiveIngredientCombinations || 8991).toLocaleString()}
             </div>
             <div className="small muted">
               {isAr ? 'مادة وتركيبة فعالة' : 'Active Ingredient Combinations'}
             </div>
           </div>
-          <div className="card" style={{ padding: '12px', textAlign: 'center', borderTop: '3px solid #16a34a' }}>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#16a34a' }}>
+          <div className="card" style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef' }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a' }}>
               {(importReport?.verifiedBarcodesCount || 10525).toLocaleString()}
             </div>
             <div className="small muted">
               {isAr ? 'باركود دوائي موثق' : 'Verified Barcodes'}
             </div>
           </div>
-          <div className="card" style={{ padding: '12px', textAlign: 'center', borderTop: '3px solid #7c3aed' }}>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#7c3aed' }}>
+          <div className="card" style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef' }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a' }}>
               {(importReport?.uniqueManufacturersCount || 5303).toLocaleString()}
             </div>
             <div className="small muted">

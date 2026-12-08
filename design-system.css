@@ -561,3 +561,8 @@ footer .muted, footer .small, footer p { color: rgba(255, 255, 255, 0.72) !impor
 .btn:not(.ghost):not(.light):not(.danger):hover { background: #085a41 !important; border-color: #085a41 !important; }
 .dawaya-dock-item span { color: #16233a !important; }
 .dawaya-dock-item.active span { color: #0a6b4e !important; }
+
+/* medicines: mode switch */
+.pro-mode-switch-btn { color: #16233a !important; background: #ffffff !important; border: 1px solid #e3e8ef !important; border-radius: 8px !important; font-weight: 500 !important; }
+.pro-mode-switch-btn.active-patient, .pro-mode-switch-btn.active-doctor { background: #0d1f38 !important; color: #ffffff !important; border-color: #0d1f38 !important; }
+.pro-mode-sub { color: #5b6b80 !important; }
