@@ -26,6 +26,7 @@
 
 /app-version.json
   Cache-Control: no-cache, no-store, must-revalidate
+  Access-Control-Allow-Origin: *
 
 /precache-manifest.json
   Cache-Control: no-cache, no-store, must-revalidate

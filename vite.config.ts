@@ -1,5 +1,6 @@
 import { defineConfig, Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { BUILD_MARKER } from './buildMarker';
 
 // Set to true whenever you want the next deployed update to be MANDATORY (إجباري) for all users
 const IS_MANDATORY_UPDATE = false;
@@ -57,6 +58,7 @@ function offlineAndInAppUpdatePlugin(): Plugin {
         source: JSON.stringify(
           {
             buildId: `build-${APP_VERSION}-${nowTs}`,
+            marker: BUILD_MARKER,
             version: APP_VERSION,
             mandatory: IS_MANDATORY_UPDATE,
             requiresNewApk: false,

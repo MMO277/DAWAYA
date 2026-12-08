@@ -4,6 +4,7 @@ import { BrowserRouter, HashRouter } from 'react-router-dom';
 import App from './App';
 import { LangProvider } from './i18n';
 import InstallPrompt from './InstallPrompt';
+import UpdateBanner from './UpdateBanner';
 import './styles.css';
 
 // Nested routes (e.g. /medicine/eg-2) used to resolve relative asset and data-chunk
@@ -71,6 +72,7 @@ const RouterTree = useHashRouting ? (
     <LangProvider>
       <App />
       <InstallPrompt />
+      <UpdateBanner />
     </LangProvider>
   </HashRouter>
 ) : (
@@ -78,6 +80,7 @@ const RouterTree = useHashRouting ? (
     <LangProvider>
       <App />
       <InstallPrompt />
+      <UpdateBanner />
     </LangProvider>
   </BrowserRouter>
 );
