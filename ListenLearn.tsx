@@ -112,7 +112,7 @@ export default function ListenLearn() {
   return (
     <main className="wrap stack">
       <header className="page-head">
-        <h1>🎧 {lang === 'ar' ? 'استمع وتعلّم: التثقيف الصحي الصوتي' : 'Listen & Learn: Audio Patient Education'}</h1>
+ <h1> {lang === 'ar'? 'استمع وتعلّم: التثقيف الصحي الصوتي': 'Listen & Learn: Audio Patient Education'}</h1>
         <p className="muted">
           {lang === 'ar'
             ? 'ميزة تمريضية مخصصة للاستماع إلى المحتوى التوعوي بصوت واضح باللغة العربية والإنجليزية، لخدمة كبار السن وجميع فئات المجتمع بسهولة.'
@@ -123,32 +123,32 @@ export default function ListenLearn() {
       {/* Browser Support / Voice Fallback Warning */}
       {!supported ? (
         <section className="notice alert">
-          ⚠️ {lang === 'ar'
+ ⚠ {lang === 'ar'
             ? 'ملاحظة: متصفحك الحالي لا يدعم محرك قراءة الصوت التلقائي (Web Speech API). يمكنك قراءة كافة النصوص المكتوبة بالكامل بالأسفل.'
             : 'Notice: Your browser does not support the Web Speech API. All written content remains fully available below.'}
         </section>
       ) : !hasVoice ? (
         <section className="notice quick">
-          ℹ️ {lang === 'ar'
-            ? `تنبيه: جهازك لا يحتوي حالياً على حزمة صوت ناطق باللغة (${lang === 'ar' ? 'العربية' : 'الإنجليزية'}). يمكنك قراءة النص المكتوب أو تجربة متصفح آخر كـ Chrome.`
+ ℹ {lang === 'ar'
+            ? `تنبيه: جهازك لا يحتوي حالياً على حزمة صوت ناطق باللغة (${lang === 'ar'? 'العربية': 'الإنجليزية'}). يمكنك قراءة النص المكتوب أو تجربة متصفح آخر كـ Chrome.`
             : 'Notice: Your device currently lacks a voice for this language. You can read the full text below or try Google Chrome.'}
         </section>
       ) : null}
 
       {/* Topic Selector Tabs */}
       <section className="card stack">
-        <label style={{ fontWeight: 700, fontSize: '0.95rem' }}>
-          {lang === 'ar' ? 'اختر الموضوع التوعوي للاستماع:' : 'Select an educational topic to listen to:'}
+        <label style={{ fontWeight: 700, fontSize: '0.95rem'}}>
+          {lang === 'ar'? 'اختر الموضوع التوعوي للاستماع:': 'Select an educational topic to listen to:'}
         </label>
-        <div className="row wrapRow" style={{ gap: '8px' }}>
+        <div className="row wrapRow"style={{ gap: '8px'}}>
           {AUDIO_TOPICS.map((topic) => {
             const active = topic.id === selectedTopic.id;
             return (
               <button
                 key={topic.id}
                 type="button"
-                className={`btn ${active ? '' : 'ghost'}`}
-                style={{ padding: '8px 14px', fontSize: '0.92rem' }}
+                className={`btn ${active ? '': 'ghost'}`}
+                style={{ padding: '8px 14px', fontSize: '0.92rem'}}
                 onClick={() => setSelectedTopicId(topic.id)}
               >
                 {topic.icon} {pick(topic.title, lang)}
@@ -159,16 +159,16 @@ export default function ListenLearn() {
       </section>
 
       {/* Main Audio Player Controller */}
-      <section className="card stack highlight-card" style={{ padding: '20px' }}>
-        <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+      <section className="card stack highlight-card"style={{ padding: '20px'}}>
+        <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
           <div>
-            <span className="badge" style={{ marginBottom: '6px' }}>{selectedTopic.icon} {pick(selectedTopic.title, lang)}</span>
+            <span className="badge"style={{ marginBottom: '6px'}}>{selectedTopic.icon} {pick(selectedTopic.title, lang)}</span>
             <h2 style={{ margin: 0 }}>{pick(selectedTopic.title, lang)}</h2>
-            <p className="small muted" style={{ margin: '4px 0 0' }}>{pick(selectedTopic.summary, lang)}</p>
+            <p className="small muted"style={{ margin: '4px 0 0'}}>{pick(selectedTopic.summary, lang)}</p>
           </div>
 
           {/* Master Playback Controls */}
-          <div className="row wrapRow" style={{ gap: '8px', alignItems: 'center' }}>
+          <div className="row wrapRow"style={{ gap: '8px', alignItems: 'center'}}>
             {!playing ? (
               <button
                 type="button"
@@ -177,25 +177,25 @@ export default function ListenLearn() {
                 disabled={!supported}
                 onClick={playEntireTopic}
               >
-                ▶ {lang === 'ar' ? 'تشغيل الموضوع كاملاً' : 'Play Entire Topic'}
+                ▶ {lang === 'ar'? 'تشغيل الموضوع كاملاً': 'Play Entire Topic'}
               </button>
             ) : paused ? (
               <button
                 type="button"
                 className="btn"
-                style={{ background: '#0284c7', borderColor: '#0284c7', color: '#fff' }}
+                style={{ background: '#0284c7', borderColor: '#0284c7', color: '#fff'}}
                 onClick={resumePlayback}
               >
-                ▶ {lang === 'ar' ? 'استئناف' : 'Resume'}
+                ▶ {lang === 'ar'? 'استئناف': 'Resume'}
               </button>
             ) : (
               <button
                 type="button"
                 className="btn"
-                style={{ background: '#d97706', borderColor: '#d97706', color: '#fff' }}
+                style={{ background: '#d97706', borderColor: '#d97706', color: '#fff'}}
                 onClick={pausePlayback}
               >
-                ⏸ {lang === 'ar' ? 'إيقاف مؤقت' : 'Pause'}
+                ⏸ {lang === 'ar'? 'إيقاف مؤقت': 'Pause'}
               </button>
             )}
 
@@ -205,22 +205,22 @@ export default function ListenLearn() {
                 className="btn ghost danger"
                 onClick={stopPlayback}
               >
-                ⏹ {lang === 'ar' ? 'إيقاف تام' : 'Stop'}
+                ⏹ {lang === 'ar'? 'إيقاف تام': 'Stop'}
               </button>
             )}
 
             {/* Reading Speed Selector */}
-            <div className="row" style={{ alignItems: 'center', gap: '4px', marginInlineStart: '6px' }}>
-              <span className="small muted">{lang === 'ar' ? 'السرعة:' : 'Speed:'}</span>
+            <div className="row"style={{ alignItems: 'center', gap: '4px', marginInlineStart: '6px'}}>
+              <span className="small muted">{lang === 'ar'? 'السرعة:': 'Speed:'}</span>
               <SmartNativeSelect
                 className="input"
-                style={{ width: 'auto', padding: '4px 8px', fontSize: '0.85rem' }}
+                style={{ width: 'auto', padding: '4px 8px', fontSize: '0.85rem'}}
                 value={rate}
                 onChange={(e) => setRate(parseFloat(e.target.value))}
               >
-                <option value="0.8">0.8x ({lang === 'ar' ? 'هادئ' : 'Slow'})</option>
-                <option value="1.0">1.0x ({lang === 'ar' ? 'طبيعي' : 'Normal'})</option>
-                <option value="1.2">1.2x ({lang === 'ar' ? 'سريع' : 'Fast'})</option>
+                <option value="0.8">0.8x ({lang === 'ar'? 'هادئ': 'Slow'})</option>
+                <option value="1.0">1.0x ({lang === 'ar'? 'طبيعي': 'Normal'})</option>
+                <option value="1.2">1.2x ({lang === 'ar'? 'سريع': 'Fast'})</option>
               </SmartNativeSelect>
             </div>
           </div>
@@ -229,16 +229,16 @@ export default function ListenLearn() {
 
       {/* Paragraph-by-Paragraph Interactive Reader Card */}
       <section className="card stack">
-        <h3 style={{ margin: '0 0 4px' }}>
-          📖 {lang === 'ar' ? 'النص التوعوي المقروء مع زر نطق لكل فقرة:' : 'Written script with individual paragraph playback:'}
+        <h3 style={{ margin: '0 0 4px'}}>
+ {lang === 'ar'? 'النص التوعوي المقروء مع زر نطق لكل فقرة:': 'Written script with individual paragraph playback:'}
         </h3>
-        <p className="small muted" style={{ margin: '0 0 12px' }}>
+        <p className="small muted"style={{ margin: '0 0 12px'}}>
           {lang === 'ar'
-            ? 'يمكنك الضغط على زر 🔊 بجوار أي فقرة للاستماع إليها بمفردها أو تكرارها:'
+ ? 'يمكنك الضغط على زر 🔊 بجوار أي فقرة للاستماع إليها بمفردها أو تكرارها:'
             : 'Click the speaker icon next to any paragraph to listen to it individually:'}
         </p>
 
-        <div className="stack" style={{ gap: '12px' }}>
+        <div className="stack"style={{ gap: '12px'}}>
           {selectedTopic.paragraphs.map((para, idx) => {
             const isCurrent = currentParagraphIdx === idx;
             return (
@@ -247,13 +247,13 @@ export default function ListenLearn() {
                 className="card"
                 style={{
                   padding: '16px',
-                  background: isCurrent ? 'var(--tint)' : 'var(--card-bg)',
-                  borderColor: isCurrent ? 'var(--teal)' : 'var(--line)',
-                  borderWidth: isCurrent ? '2px' : '1px',
+                  background: isCurrent ? 'var(--tint)': 'var(--card-bg)',
+                  borderColor: isCurrent ? 'var(--teal)': 'var(--line)',
+                  borderWidth: isCurrent ? '2px': '1px',
                   transition: 'background 0.2s, border-color 0.2s',
                 }}
               >
-                <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
+                <div className="row"style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px'}}>
                   <p style={{ margin: 0, fontSize: '1.02rem', lineHeight: 1.75, flex: 1 }}>
                     {formatEmergencyText(pick(para.text, lang), emergency, lang)}
                   </p>
@@ -263,14 +263,14 @@ export default function ListenLearn() {
                     style={{
                       flexShrink: 0,
                       padding: '6px 10px',
-                      background: isCurrent ? 'var(--teal)' : undefined,
-                      color: isCurrent ? '#fff' : undefined,
+                      background: isCurrent ? 'var(--teal)': undefined,
+                      color: isCurrent ? '#fff': undefined,
                     }}
                     disabled={!supported}
                     onClick={() => playParagraph(idx)}
-                    title={lang === 'ar' ? 'استمع لهذه الفقرة' : 'Listen to this paragraph'}
+                    title={lang === 'ar'? 'استمع لهذه الفقرة': 'Listen to this paragraph'}
                   >
-                    🔊 {isCurrent ? (lang === 'ar' ? 'جارٍ النطق...' : 'Playing...') : (lang === 'ar' ? 'استمع' : 'Listen')}
+ 🔊 {isCurrent ? (lang === 'ar'? 'جارٍ النطق...': 'Playing...') : (lang === 'ar'? 'استمع': 'Listen')}
                   </button>
                 </div>
               </div>

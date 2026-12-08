@@ -20,7 +20,7 @@ export function QuestionEditorModal({
 }: {
   question: Question | null;
   questionIndex: number | null;
-  defaultLevel?: 'easy' | 'medium' | 'hard';
+  defaultLevel?: 'easy'| 'medium'| 'hard';
   uid: string;
   onClose: () => void;
 }) {
@@ -28,16 +28,16 @@ export function QuestionEditorModal({
   const { questions } = useLiveQuizQuestions();
   const isNew = question === null || questionIndex === null;
 
-  const [level, setLevel] = useState<'easy' | 'medium' | 'hard'>(question?.level || defaultLevel);
+  const [level, setLevel] = useState<'easy'| 'medium'| 'hard'>(question?.level || defaultLevel);
   const [qAr, setQAr] = useState(question?.q.ar || '');
   const [qEn, setQEn] = useState(question?.q.en || '');
   const [opts, setOpts] = useState<{ ar: string; en: string }[]>(() =>
     question?.options?.length
       ? question.options.map((o) => ({ ar: o.ar, en: o.en }))
       : [
-          { ar: '', en: '' },
-          { ar: '', en: '' },
-          { ar: '', en: '' },
+          { ar: '', en: ''},
+          { ar: '', en: ''},
+          { ar: '', en: ''},
         ]
   );
   const [answer, setAnswer] = useState<number>(question?.answer ?? 0);
@@ -115,39 +115,39 @@ export function QuestionEditorModal({
       >
         <div className="head">
           <h3 style={{ margin: 0 }}>
-            📋{' '}
+ {' '}
             {isNew
               ? tr(lang, 'إضافة سؤال جديد للاختبار والاستبيان', 'Add New Quiz / Survey Question')
               : tr(lang, `تعديل السؤال رقم ${(questionIndex ?? 0) + 1}`, `Edit Question #${(questionIndex ?? 0) + 1}`)}
           </h3>
-          <button type="button" className="btn ghost small" onClick={onClose}>
-            ✕
+          <button type="button"className="btn ghost small"onClick={onClose}>
+ ✕
           </button>
         </div>
 
         <div>
           <label>{tr(lang, 'مستوى الصعوبة', 'Difficulty Level')}</label>
-          <SmartNativeSelect value={level} onChange={(e) => setLevel(e.target.value as 'easy' | 'medium' | 'hard')}>
-            <option value="easy">{tr(lang, '🌱 مبتدئ (Easy)', '🌱 Beginner (Easy)')}</option>
-            <option value="medium">{tr(lang, '⚗️ متوسط (Medium)', '⚗️ Intermediate (Medium)')}</option>
-            <option value="hard">{tr(lang, '🔬 متقدم (Hard)', '🔬 Advanced (Hard)')}</option>
+          <SmartNativeSelect value={level} onChange={(e) => setLevel(e.target.value as 'easy'| 'medium'| 'hard')}>
+ <option value="easy">{tr(lang, 'مبتدئ (Easy)', 'Beginner (Easy)')}</option>
+ <option value="medium">{tr(lang, 'متوسط (Medium)', 'Intermediate (Medium)')}</option>
+ <option value="hard">{tr(lang, 'متقدم (Hard)', 'Advanced (Hard)')}</option>
           </SmartNativeSelect>
         </div>
 
         <div>
           <label>{tr(lang, 'نص السؤال (بالعربية) *', 'Question Text (Arabic) *')}</label>
-          <textarea dir="rtl" rows={2} required value={qAr} onChange={(e) => setQAr(e.target.value)} />
+          <textarea dir="rtl"rows={2} required value={qAr} onChange={(e) => setQAr(e.target.value)} />
         </div>
 
         <div>
           <label>{tr(lang, 'نص السؤال (بالإنجليزية) *', 'Question Text (English) *')}</label>
-          <textarea dir="ltr" rows={2} required value={qEn} onChange={(e) => setQEn(e.target.value)} />
+          <textarea dir="ltr"rows={2} required value={qEn} onChange={(e) => setQEn(e.target.value)} />
         </div>
 
         <div className="stack">
           <b>{tr(lang, 'الخيارات المتاحة (حدد الإجابة الصحيحة):', 'Options (Select the correct answer):')}</b>
           {opts.map((opt, idx) => (
-            <div key={idx} className="subcard" style={{ display: 'grid', gap: '8px' }}>
+            <div key={idx} className="subcard"style={{ display: 'grid', gap: '8px'}}>
               <label className="check">
                 <input
                   type="radio"
@@ -157,7 +157,7 @@ export function QuestionEditorModal({
                 />
                 <b>
                   {tr(lang, `الخيار ${idx + 1}`, `Option ${idx + 1}`)}{' '}
-                  {answer === idx ? `✅ (${tr(lang, 'الإجابة الصحيحة', 'Correct Answer')})` : ''}
+ {answer === idx ? `✅ (${tr(lang, 'الإجابة الصحيحة', 'Correct Answer')})`: ''}
                 </b>
               </label>
               <input
@@ -178,20 +178,20 @@ export function QuestionEditorModal({
 
         <div>
           <label>{tr(lang, 'التفسير العلمي للإجابة (بالعربية)', 'Clinical Explanation (Arabic)')}</label>
-          <textarea dir="rtl" rows={2} value={whyAr} onChange={(e) => setWhyAr(e.target.value)} />
+          <textarea dir="rtl"rows={2} value={whyAr} onChange={(e) => setWhyAr(e.target.value)} />
         </div>
 
         <div>
           <label>{tr(lang, 'التفسير العلمي للإجابة (بالإنجليزية)', 'Clinical Explanation (English)')}</label>
-          <textarea dir="ltr" rows={2} value={whyEn} onChange={(e) => setWhyEn(e.target.value)} />
+          <textarea dir="ltr"rows={2} value={whyEn} onChange={(e) => setWhyEn(e.target.value)} />
         </div>
 
-        <div className="row wrapRow" style={{ justifyContent: 'flex-end', gap: '8px' }}>
-          <button type="button" className="btn ghost" onClick={onClose}>
+        <div className="row wrapRow"style={{ justifyContent: 'flex-end', gap: '8px'}}>
+          <button type="button"className="btn ghost"onClick={onClose}>
             {tr(lang, 'إلغاء', 'Cancel')}
           </button>
-          <button type="submit" className="btn" disabled={saving}>
-            {saving ? tr(lang, 'جارٍ الحفظ...', 'Saving...') : tr(lang, '💾 حفظ السؤال', '💾 Save Question')}
+          <button type="submit"className="btn"disabled={saving}>
+ {saving ? tr(lang, 'جارٍ الحفظ...', 'Saving...') : tr(lang, '💾 حفظ السؤال', '💾 Save Question')}
           </button>
         </div>
       </form>
@@ -221,12 +221,12 @@ export default function SurveyQuizManagerTab({ uid }: { uid: string }) {
   return (
     <div className="stack">
       <div className="card">
-        <div className="head" style={{ flexWrap: 'wrap', gap: '10px' }}>
+        <div className="head"style={{ flexWrap: 'wrap', gap: '10px'}}>
           <div>
             <h2 style={{ margin: 0 }}>
-              📋 {tr(lang, `بنك أسئلة الاستبيان والاختبار التفاعلي (${questions.length} سؤالاً)`, `Survey & Quiz Question Bank (${questions.length} questions)`)}
+ {tr(lang, `بنك أسئلة الاستبيان والاختبار التفاعلي (${questions.length} سؤالاً)`, `Survey & Quiz Question Bank (${questions.length} questions)`)}
             </h2>
-            <p className="small muted" style={{ margin: '4px 0 0' }}>
+            <p className="small muted"style={{ margin: '4px 0 0'}}>
               {tr(
                 lang,
                 'يمكنك تعديل الأسئلة أو إضافة أسئلة جديدة لتنعكس فوراً في صفحة الاختبارات واستبيان البحث.',
@@ -234,12 +234,12 @@ export default function SurveyQuizManagerTab({ uid }: { uid: string }) {
               )}
             </p>
           </div>
-          <div className="row wrapRow" style={{ gap: '8px' }}>
-            <button type="button" className="btn" onClick={() => setAdding(true)}>
-              ➕ {tr(lang, 'إضافة سؤال جديد', 'Add Question')}
+          <div className="row wrapRow"style={{ gap: '8px'}}>
+            <button type="button"className="btn"onClick={() => setAdding(true)}>
+ {tr(lang, 'إضافة سؤال جديد', 'Add Question')}
             </button>
-            <button type="button" className="btn ghost small" onClick={handleReset}>
-              🔄 {tr(lang, 'استعادة الافتراضي', 'Reset Default')}
+            <button type="button"className="btn ghost small"onClick={handleReset}>
+ {tr(lang, 'استعادة الافتراضي', 'Reset Default')}
             </button>
           </div>
         </div>
@@ -248,29 +248,29 @@ export default function SurveyQuizManagerTab({ uid }: { uid: string }) {
       <div className="stack">
         {questions.map((q, idx) => (
           <div key={idx} className="card">
-            <div className="head" style={{ marginBottom: '6px' }}>
+            <div className="head"style={{ marginBottom: '6px'}}>
               <span className="badge approved">
                 #{idx + 1} · {q.level.toUpperCase()}
               </span>
-              <div className="row" style={{ gap: '6px' }}>
-                <button type="button" className="btn small ghost" onClick={() => setEditingIdx(idx)}>
-                  ✏️ {tr(lang, 'تعديل', 'Edit')}
+              <div className="row"style={{ gap: '6px'}}>
+                <button type="button"className="btn small ghost"onClick={() => setEditingIdx(idx)}>
+  {tr(lang, 'تعديل', 'Edit')}
                 </button>
-                <button type="button" className="btn small danger" onClick={() => handleDelete(idx)}>
-                  🗑️ {tr(lang, 'حذف', 'Delete')}
+                <button type="button"className="btn small danger"onClick={() => handleDelete(idx)}>
+  {tr(lang, 'حذف', 'Delete')}
                 </button>
               </div>
             </div>
-            <b style={{ display: 'block', marginBottom: '6px' }}>{pick(q.q, lang)}</b>
-            <ul className="small" style={{ margin: '0 0 6px', paddingInlineStart: '20px' }}>
+            <b style={{ display: 'block', marginBottom: '6px'}}>{pick(q.q, lang)}</b>
+            <ul className="small"style={{ margin: '0 0 6px', paddingInlineStart: '20px'}}>
               {q.options.map((o, oIdx) => (
-                <li key={oIdx} style={{ fontWeight: oIdx === q.answer ? 700 : 400, color: oIdx === q.answer ? '#15803d' : undefined }}>
-                  {pick(o, lang)} {oIdx === q.answer ? '✓' : ''}
+                <li key={oIdx} style={{ fontWeight: oIdx === q.answer ? 700 : 400, color: oIdx === q.answer ? '#15803d': undefined }}>
+ {pick(o, lang)} {oIdx === q.answer ? '✓': ''}
                 </li>
               ))}
             </ul>
-            <p className="small muted" style={{ margin: 0 }}>
-              💡 {pick(q.why, lang)}
+            <p className="small muted"style={{ margin: 0 }}>
+ {pick(q.why, lang)}
             </p>
           </div>
         ))}

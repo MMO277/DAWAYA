@@ -51,7 +51,7 @@ interface RoleMetaInfo {
   descAr: string;
   descEn: string;
   badge: string;
-  tier: 'platform' | 'clinical' | 'pharmacy' | 'public';
+  tier: 'platform'| 'clinical'| 'pharmacy'| 'public';
 }
 
 const ROLE_LABELS: Record<Role, RoleMetaInfo> = {
@@ -221,7 +221,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
   const allPharmacies = useMemo(() => {
     const map = new Map<string, { id: string; name: string; city: string }>();
     for (const p of commerceState.pharmacies) {
-      map.set(p.id, { id: p.id, name: p.name, city: p.city || '' });
+      map.set(p.id, { id: p.id, name: p.name, city: p.city || ''});
     }
     for (const vp of partnerPharmacies) {
       if (!map.has(vp.id)) {
@@ -239,12 +239,12 @@ export default function UsersTab({ myUid }: { myUid: string }) {
     { value: '', label: tr(lang, '— اختر الصيدلية المرتبطة بالحساب —', '— Select Bound Pharmacy —') },
     ...allPharmacies.map((p) => ({
       value: p.id,
-      label: p.city ? `${p.name} (${p.city})` : p.name,
+      label: p.city ? `${p.name} (${p.city})`: p.name,
       badge: p.id,
     })),
   ], [allPharmacies, lang]);
   const [searchFilter, setSearchFilter] = useState('');
-  const [tierFilter, setTierFilter] = useState<'all' | 'platform' | 'clinical' | 'pharmacy' | 'public'>('all');
+  const [tierFilter, setTierFilter] = useState<'all'| 'platform'| 'clinical'| 'pharmacy'| 'public'>('all');
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -256,7 +256,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
       if (!uid) return;
       const prev = map.get(uid) || {
         uid,
-        role: 'customer' as Role,
+        role: 'customer'as Role,
         email: '',
         displayName: '',
         photoURL: '',
@@ -334,7 +334,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
           if (data && data.role) {
             upsertRow(d.id, {
               role: data.role as Role,
-              pharmacyId: typeof data.pharmacyId === 'string' ? data.pharmacyId : '',
+              pharmacyId: typeof data.pharmacyId === 'string'? data.pharmacyId : '',
               email: data.email || '',
               displayName: data.displayName || '',
               lastLoginAt: data.updatedAt || '',
@@ -385,8 +385,8 @@ export default function UsersTab({ myUid }: { myUid: string }) {
       // Sync binding into commerceConfig.roleBindings so Pharmacy Portal & Orders pick it up immediately
       if (boundPharmacyId && targetRow?.email) {
         const cleanEmail = targetRow.email.trim().toLowerCase();
-        const mappedRole: 'pharmacy_owner' | 'pharmacist' | 'courier' =
-          role === 'courier' ? 'courier' : role === 'pharmacist' || role === 'employee' ? 'pharmacist' : 'pharmacy_owner';
+        const mappedRole: 'pharmacy_owner'| 'pharmacist'| 'courier'=
+          role === 'courier'? 'courier': role === 'pharmacist'|| role === 'employee'? 'pharmacist': 'pharmacy_owner';
         updateCommerceState((prev) => ({
           ...prev,
           roleBindings: [
@@ -403,8 +403,8 @@ export default function UsersTab({ myUid }: { myUid: string }) {
       }
       setMsg(
         boundPharmacyId
-          ? tr(lang, 'تم حفظ الصلاحية وربط الحساب بالصيدلية المختارة بنجاح ✓', 'Role & pharmacy binding saved successfully ✓')
-          : (t('saved') || tr(lang, 'تم حفظ وتحديث الرتبة الوظيفية بنجاح ✓', 'Role saved and updated successfully ✓'))
+ ? tr(lang, 'تم حفظ الصلاحية وربط الحساب بالصيدلية المختارة بنجاح ✓', 'Role & pharmacy binding saved successfully ✓')
+ : (t('saved') || tr(lang, 'تم حفظ وتحديث الرتبة الوظيفية بنجاح ✓', 'Role saved and updated successfully ✓'))
       );
       await loadRolesAndLoggedUsers();
       setNewUid('');
@@ -448,7 +448,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
   const getRoleDescription = (r: Role) => {
     const info = ROLE_LABELS[r];
     if (!info) return '';
-    return lang === 'ar' ? info.descAr : info.descEn;
+    return lang === 'ar'? info.descAr : info.descEn;
   };
 
   const roleSelectOptions: SmartChoiceOption[] = useMemo(() => {
@@ -467,7 +467,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
   const filteredUsers = useMemo(() => {
     return users.filter((u) => {
       const meta = ROLE_LABELS[u.role] || ROLE_LABELS.customer;
-      if (tierFilter !== 'all' && meta?.tier !== tierFilter) return false;
+      if (tierFilter !== 'all'&& meta?.tier !== tierFilter) return false;
       const q = searchFilter.trim().toLowerCase();
       if (!q) return true;
       return (
@@ -484,18 +484,18 @@ export default function UsersTab({ myUid }: { myUid: string }) {
   const selectedNewRoleMeta = ROLE_LABELS[newRole] || ROLE_LABELS.user;
 
   return (
-    <div className="card stack" style={{ marginTop: '0.5rem', gap: '1.1rem' }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+    <div className="card stack"style={{ marginTop: '0.5rem', gap: '1.1rem'}}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px'}}>
         <div>
-          <h2 style={{ margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <UnslopIcon name="shield" size={22} color="#059669" />
+          <h2 style={{ margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: '8px'}}>
+            <UnslopIcon name="shield"size={22} color="#059669"/>
             {tr(
               lang,
               'إدارة المستخدمين المسجلين والرتب الوظيفية (RBAC)',
               'Registered Users & Roles Management (RBAC)'
             )}
           </h2>
-          <p className="small muted" style={{ margin: 0 }}>
+          <p className="small muted"style={{ margin: 0 }}>
             {tr(
               lang,
               'يظهر هنا تلقائياً كل شخص سجل دخول في الموقع أو التطبيق بصورته واسمه وإيميله، ويمكنك تغيير صلاحيته مباشرة من القائمة بدون نسخ الـ UID.',
@@ -504,8 +504,8 @@ export default function UsersTab({ myUid }: { myUid: string }) {
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          <span className="badge approved" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
+          <span className="badge approved"style={{ padding: '6px 12px', fontSize: '0.8rem'}}>
             {tr(lang, `إجمالي الحسابات المسجلة: ${users.length}`, `Registered Accounts: ${users.length}`)}
           </span>
         </div>
@@ -524,8 +524,8 @@ export default function UsersTab({ myUid }: { myUid: string }) {
           border: '1px solid rgba(16, 185, 129, 0.25)',
         }}
       >
-        <div className="small" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <UnslopIcon name="user" size={17} color="#059669" />
+        <div className="small"style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap'}}>
+          <UnslopIcon name="user"size={17} color="#059669"/>
           <b>{tr(lang, 'معرّف حسابك الحالي (Your UID):', 'Your Account UID:')}</b>
           <code
             dir="ltr"
@@ -569,14 +569,14 @@ export default function UsersTab({ myUid }: { myUid: string }) {
             gap: '8px',
           }}
         >
-          <UnslopIcon name="check" size={18} color="#059669" />
+          <UnslopIcon name="check"size={18} color="#059669"/>
           <span>{msg}</span>
         </div>
       )}
 
       {/* Grant / Update Role Form with SmartChoiceSelect Popup */}
-      <div className="subcard stack" style={{ gap: '0.85rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+      <div className="subcard stack"style={{ gap: '0.85rem'}}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px'}}>
           <b>
             {tr(
               lang,
@@ -598,7 +598,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
           </span>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.75rem', alignItems: 'center' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.75rem', alignItems: 'center'}}>
           <input
             type="text"
             dir="ltr"
@@ -651,7 +651,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
               fontWeight: 800,
             }}
           >
-            <UnslopIcon name="check" size={18} color="#ffffff" />
+            <UnslopIcon name="check"size={18} color="#ffffff"/>
             <span>{t('grant') || tr(lang, 'حفظ وتعيين الصلاحية', 'Assign Role')}</span>
           </button>
         </div>
@@ -672,15 +672,15 @@ export default function UsersTab({ myUid }: { myUid: string }) {
           }}
         >
           <div>
-            <b style={{ color: '#059669' }}>{getRoleLabel(newRole)}: </b>
+            <b style={{ color: '#059669'}}>{getRoleLabel(newRole)}: </b>
             <span className="muted">{getRoleDescription(newRole)}</span>
           </div>
         </div>
       </div>
 
       {/* Search & Tier Filter Bar */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'space-between'}}>
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap'}}>
           {[
             { id: 'all', label: tr(lang, 'الكل', 'All Users') },
             { id: 'platform', label: tr(lang, 'إدارة المنصة والأقاليم', 'Platform & Regional') },
@@ -692,8 +692,8 @@ export default function UsersTab({ myUid }: { myUid: string }) {
               key={tabItem.id}
               type="button"
               onClick={() => setTierFilter(tabItem.id as any)}
-              className={tierFilter === tabItem.id ? 'btn small' : 'btn small ghost'}
-              style={{ borderRadius: '999px' }}
+              className={tierFilter === tabItem.id ? 'btn small': 'btn small ghost'}
+              style={{ borderRadius: '999px'}}
             >
               {tabItem.label}
             </button>
@@ -727,7 +727,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
         </p>
       ) : (
         <div className="tablewrap">
-          <table className="tbl" style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <table className="tbl"style={{ width: '100%', borderCollapse: 'collapse'}}>
             <thead>
               <tr>
                 <th>{tr(lang, 'المستخدم (الصورة / الاسم / الإيميل)', 'User (Photo / Name / Email)')}</th>
@@ -743,7 +743,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
                 return (
                   <tr key={u.uid}>
                     <td>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px'}}>
                         <div
                           style={{
                             width: '38px',
@@ -768,33 +768,33 @@ export default function UsersTab({ myUid }: { myUid: string }) {
                               onError={(e) => {
                                 (e.currentTarget as HTMLImageElement).style.display = 'none';
                               }}
-                              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                              style={{ width: '100%', height: '100%', objectFit: 'cover'}}
                             />
                           ) : (
                             <span>{(u.displayName || u.email || u.uid || 'U').slice(0, 1).toUpperCase()}</span>
                           )}
                         </div>
                         <div>
-                          <div style={{ fontWeight: 800, fontSize: '0.9rem' }}>
-                            {u.displayName || (isAr ? 'مستخدم مسجل' : 'Registered User')}{' '}
+                          <div style={{ fontWeight: 800, fontSize: '0.9rem'}}>
+                            {u.displayName || (isAr ? 'مستخدم مسجل': 'Registered User')}{' '}
                             {u.uid === myUid && (
-                              <span className="badge approved" style={{ marginInlineStart: 6 }}>
+                              <span className="badge approved"style={{ marginInlineStart: 6 }}>
                                 {tr(lang, 'أنت (You)', 'You')}
                               </span>
                             )}
                           </div>
                           {u.email && (
-                            <div className="small muted" dir="ltr" style={{ fontSize: '0.78rem' }}>
+                            <div className="small muted"dir="ltr"style={{ fontSize: '0.78rem'}}>
                               {u.email}
                             </div>
                           )}
                         </div>
                       </div>
                     </td>
-                    <td dir="ltr" style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '0.8rem' }}>
+                    <td dir="ltr"style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '0.8rem'}}>
                       {u.uid}
                     </td>
-                    <td style={{ minWidth: '250px' }}>
+                    <td style={{ minWidth: '250px'}}>
                       <SmartChoiceSelect
                         value={u.role}
                         disabled={busy || u.uid === myUid}
@@ -812,7 +812,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
                         onChange={(val) => handleSaveRole(u.uid, val as Role, u, u.pharmacyId)}
                       />
                       {isPharmacyScopedRole(u.role) && (
-                        <div style={{ marginTop: '6px' }}>
+                        <div style={{ marginTop: '6px'}}>
                           <SmartChoiceSelect
                             value={u.pharmacyId || ''}
                             disabled={busy}
@@ -827,11 +827,11 @@ export default function UsersTab({ myUid }: { myUid: string }) {
                         </div>
                       )}
                     </td>
-                    <td className="small muted" style={{ maxWidth: '280px' }}>
-                      <div>{roleMeta ? (lang === 'ar' ? roleMeta.descAr : roleMeta.descEn) : u.role}</div>
+                    <td className="small muted"style={{ maxWidth: '280px'}}>
+                      <div>{roleMeta ? (lang === 'ar'? roleMeta.descAr : roleMeta.descEn) : u.role}</div>
                       {u.lastLoginAt && (
-                        <div dir="ltr" style={{ fontSize: '0.73rem', color: '#059669', marginTop: '3px', fontWeight: 700 }}>
-                          {isAr ? 'آخر ظهور: ' : 'Last seen: '}
+                        <div dir="ltr"style={{ fontSize: '0.73rem', color: '#059669', marginTop: '3px', fontWeight: 700 }}>
+                          {isAr ? 'آخر ظهور: ': 'Last seen: '}
                           {u.lastLoginAt.slice(0, 16).replace('T', ' ')}
                         </div>
                       )}
@@ -843,9 +843,9 @@ export default function UsersTab({ myUid }: { myUid: string }) {
                           className="btn small danger"
                           disabled={busy}
                           onClick={() => handleDeleteRole(u.uid)}
-                          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px'}}
                         >
-                          <UnslopIcon name="trash" size={14} color="currentColor" />
+                          <UnslopIcon name="trash"size={14} color="currentColor"/>
                           <span>{t('remove') || tr(lang, 'إلغاء الصلاحية', 'Remove Role')}</span>
                         </button>
                       )}

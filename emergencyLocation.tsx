@@ -20,76 +20,76 @@ const SESSION_IP_KEY = 'aa_emergency_country_ip';
 
 export const FEATURED_EMERGENCY_COUNTRIES: EmergencyCountryInfo[] = [
   // Arab Countries
-  { code: 'EG', number: '123', flag: '🇪🇬', name: { ar: 'مصر', en: 'Egypt', fr: 'Égypte', es: 'Egipto' } },
-  { code: 'SA', number: '911', flag: '🇸🇦', name: { ar: 'السعودية', en: 'Saudi Arabia', fr: 'Arabie saoudite', es: 'Arabia Saudita' } },
-  { code: 'AE', number: '999', flag: '🇦🇪', name: { ar: 'الإمارات', en: 'UAE', fr: 'Émirats arabes unis', es: 'Emiratos Árabes Unidos' } },
-  { code: 'KW', number: '112', flag: '🇰🇼', name: { ar: 'الكويت', en: 'Kuwait', fr: 'Koweït', es: 'Kuwait' } },
-  { code: 'QA', number: '999', flag: '🇶🇦', name: { ar: 'قطر', en: 'Qatar', fr: 'Qatar', es: 'Catar' } },
-  { code: 'BH', number: '999', flag: '🇧🇭', name: { ar: 'البحرين', en: 'Bahrain', fr: 'Bahreïn', es: 'Baréin' } },
-  { code: 'OM', number: '9999', flag: '🇴🇲', name: { ar: 'سلطنة عُمان', en: 'Oman', fr: 'Oman', es: 'Omán' } },
-  { code: 'JO', number: '911', flag: '🇯🇴', name: { ar: 'الأردن', en: 'Jordan', fr: 'Jordanie', es: 'Jordania' } },
-  { code: 'IQ', number: '911', flag: '🇮🇶', name: { ar: 'العراق', en: 'Iraq', fr: 'Irak', es: 'Irak' } },
-  { code: 'LB', number: '112', flag: '🇱🇧', name: { ar: 'لبنان', en: 'Lebanon', fr: 'Liban', es: 'Líbano' } },
-  { code: 'PS', number: '101', flag: '🇵🇸', name: { ar: 'فلسطين', en: 'Palestine', fr: 'Palestine', es: 'Palestina' } },
-  { code: 'SY', number: '110', flag: '🇸🇾', name: { ar: 'سوريا', en: 'Syria', fr: 'Syrie', es: 'Siria' } },
-  { code: 'YE', number: '199', flag: '🇾🇪', name: { ar: 'اليمن', en: 'Yemen', fr: 'Yémen', es: 'Yemen' } },
-  { code: 'SD', number: '999', flag: '🇸🇩', name: { ar: 'السودان', en: 'Sudan', fr: 'Soudan', es: 'Sudán' } },
-  { code: 'LY', number: '1515', flag: '🇱🇾', name: { ar: 'ليبيا', en: 'Libya', fr: 'Libye', es: 'Libia' } },
-  { code: 'TN', number: '190', flag: '🇹🇳', name: { ar: 'تونس', en: 'Tunisia', fr: 'Tunisie', es: 'Túnez' } },
-  { code: 'DZ', number: '14', flag: '🇩🇿', name: { ar: 'الجزائر', en: 'Algeria', fr: 'Algérie', es: 'Argelia' } },
-  { code: 'MA', number: '15', flag: '🇲🇦', name: { ar: 'المغرب', en: 'Morocco', fr: 'Maroc', es: 'Marruecos' } },
-  { code: 'MR', number: '101', flag: '🇲🇷', name: { ar: 'موريتانيا', en: 'Mauritania', fr: 'Mauritanie', es: 'Mauritania' } },
-  { code: 'SO', number: '888', flag: '🇸🇴', name: { ar: 'الصومال', en: 'Somalia', fr: 'Somalie', es: 'Somalia' } },
-  { code: 'DJ', number: '19', flag: '🇩🇯', name: { ar: 'جيبوتي', en: 'Djibouti', fr: 'Djibouti', es: 'Yibuti' } },
-  { code: 'KM', number: '17', flag: '🇰🇲', name: { ar: 'جزر القمر', en: 'Comoros', fr: 'Comores', es: 'Comoras' } },
+  { code: 'EG', number: '123', flag: '🇪🇬', name: { ar: 'مصر', en: 'Egypt', fr: 'Égypte', es: 'Egipto'} },
+  { code: 'SA', number: '911', flag: '🇸🇦', name: { ar: 'السعودية', en: 'Saudi Arabia', fr: 'Arabie saoudite', es: 'Arabia Saudita'} },
+  { code: 'AE', number: '999', flag: '🇦🇪', name: { ar: 'الإمارات', en: 'UAE', fr: 'Émirats arabes unis', es: 'Emiratos Árabes Unidos'} },
+  { code: 'KW', number: '112', flag: '🇰🇼', name: { ar: 'الكويت', en: 'Kuwait', fr: 'Koweït', es: 'Kuwait'} },
+  { code: 'QA', number: '999', flag: '🇶🇦', name: { ar: 'قطر', en: 'Qatar', fr: 'Qatar', es: 'Catar'} },
+  { code: 'BH', number: '999', flag: '🇧🇭', name: { ar: 'البحرين', en: 'Bahrain', fr: 'Bahreïn', es: 'Baréin'} },
+  { code: 'OM', number: '9999', flag: '🇴🇲', name: { ar: 'سلطنة عُمان', en: 'Oman', fr: 'Oman', es: 'Omán'} },
+  { code: 'JO', number: '911', flag: '🇯🇴', name: { ar: 'الأردن', en: 'Jordan', fr: 'Jordanie', es: 'Jordania'} },
+  { code: 'IQ', number: '911', flag: '🇮🇶', name: { ar: 'العراق', en: 'Iraq', fr: 'Irak', es: 'Irak'} },
+  { code: 'LB', number: '112', flag: '🇱🇧', name: { ar: 'لبنان', en: 'Lebanon', fr: 'Liban', es: 'Líbano'} },
+  { code: 'PS', number: '101', flag: '🇵🇸', name: { ar: 'فلسطين', en: 'Palestine', fr: 'Palestine', es: 'Palestina'} },
+  { code: 'SY', number: '110', flag: '🇸🇾', name: { ar: 'سوريا', en: 'Syria', fr: 'Syrie', es: 'Siria'} },
+  { code: 'YE', number: '199', flag: '🇾🇪', name: { ar: 'اليمن', en: 'Yemen', fr: 'Yémen', es: 'Yemen'} },
+  { code: 'SD', number: '999', flag: '🇸🇩', name: { ar: 'السودان', en: 'Sudan', fr: 'Soudan', es: 'Sudán'} },
+  { code: 'LY', number: '1515', flag: '🇱🇾', name: { ar: 'ليبيا', en: 'Libya', fr: 'Libye', es: 'Libia'} },
+  { code: 'TN', number: '190', flag: '🇹🇳', name: { ar: 'تونس', en: 'Tunisia', fr: 'Tunisie', es: 'Túnez'} },
+  { code: 'DZ', number: '14', flag: '🇩🇿', name: { ar: 'الجزائر', en: 'Algeria', fr: 'Algérie', es: 'Argelia'} },
+  { code: 'MA', number: '15', flag: '🇲🇦', name: { ar: 'المغرب', en: 'Morocco', fr: 'Maroc', es: 'Marruecos'} },
+  { code: 'MR', number: '101', flag: '🇲🇷', name: { ar: 'موريتانيا', en: 'Mauritania', fr: 'Mauritanie', es: 'Mauritania'} },
+  { code: 'SO', number: '888', flag: '🇸🇴', name: { ar: 'الصومال', en: 'Somalia', fr: 'Somalie', es: 'Somalia'} },
+  { code: 'DJ', number: '19', flag: '🇩🇯', name: { ar: 'جيبوتي', en: 'Djibouti', fr: 'Djibouti', es: 'Yibuti'} },
+  { code: 'KM', number: '17', flag: '🇰🇲', name: { ar: 'جزر القمر', en: 'Comoros', fr: 'Comores', es: 'Comoras'} },
 
   // Major Global Countries
-  { code: 'US', number: '911', flag: '🇺🇸', name: { ar: 'الولايات المتحدة', en: 'United States', fr: 'États-Unis', es: 'Estados Unidos' } },
-  { code: 'CA', number: '911', flag: '🇨🇦', name: { ar: 'كندا', en: 'Canada', fr: 'Canada', es: 'Canadá' } },
-  { code: 'GB', number: '999', flag: '🇬🇧', name: { ar: 'المملكة المتحدة', en: 'United Kingdom', fr: 'Royaume-Uni', es: 'Reino Unido' } },
-  { code: 'IE', number: '112', flag: '🇮🇪', name: { ar: 'أيرلندا', en: 'Ireland', fr: 'Irlande', es: 'Irlanda' } },
-  { code: 'FR', number: '112', flag: '🇫🇷', name: { ar: 'فرنسا', en: 'France', fr: 'France', es: 'Francia' } },
-  { code: 'DE', number: '112', flag: '🇩🇪', name: { ar: 'ألمانيا', en: 'Germany', fr: 'Allemagne', es: 'Alemania' } },
-  { code: 'ES', number: '112', flag: '🇪🇸', name: { ar: 'إسبانيا', en: 'Spain', fr: 'Espagne', es: 'España' } },
-  { code: 'IT', number: '112', flag: '🇮🇹', name: { ar: 'إيطاليا', en: 'Italy', fr: 'Italie', es: 'Italia' } },
-  { code: 'NL', number: '112', flag: '🇳🇱', name: { ar: 'هولندا', en: 'Netherlands', fr: 'Pays-Bas', es: 'Países Bajos' } },
-  { code: 'BE', number: '112', flag: '🇧🇪', name: { ar: 'بلجيكا', en: 'Belgium', fr: 'Belgique', es: 'Bélgica' } },
-  { code: 'CH', number: '112', flag: '🇨🇭', name: { ar: 'سويسرا', en: 'Switzerland', fr: 'Suisse', es: 'Suiza' } },
-  { code: 'AT', number: '112', flag: '🇦🇹', name: { ar: 'النمسا', en: 'Austria', fr: 'Autriche', es: 'Austria' } },
-  { code: 'SE', number: '112', flag: '🇸🇪', name: { ar: 'السويد', en: 'Sweden', fr: 'Suède', es: 'Suecia' } },
-  { code: 'NO', number: '113', flag: '🇳🇴', name: { ar: 'النرويج', en: 'Norway', fr: 'Norvège', es: 'Noruega' } },
-  { code: 'DK', number: '112', flag: '🇩🇰', name: { ar: 'الدنمارك', en: 'Denmark', fr: 'Danemark', es: 'Dinamarca' } },
-  { code: 'FI', number: '112', flag: '🇫🇮', name: { ar: 'فنلندا', en: 'Finland', fr: 'Finlande', es: 'Finlandia' } },
-  { code: 'PL', number: '112', flag: '🇵🇱', name: { ar: 'بولندا', en: 'Poland', fr: 'Pologne', es: 'Polonia' } },
-  { code: 'PT', number: '112', flag: '🇵🇹', name: { ar: 'البرتغال', en: 'Portugal', fr: 'Portugal', es: 'Portugal' } },
-  { code: 'GR', number: '112', flag: '🇬🇷', name: { ar: 'اليونان', en: 'Greece', fr: 'Grèce', es: 'Grecia' } },
-  { code: 'TR', number: '112', flag: '🇹🇷', name: { ar: 'تركيا', en: 'Turkey', fr: 'Turquie', es: 'Turquía' } },
-  { code: 'RU', number: '112', flag: '🇷🇺', name: { ar: 'روسيا', en: 'Russia', fr: 'Russie', es: 'Rusia' } },
-  { code: 'UA', number: '112', flag: '🇺🇦', name: { ar: 'أوكرانيا', en: 'Ukraine', fr: 'Ukraine', es: 'Ucrania' } },
-  { code: 'IN', number: '112', flag: '🇮🇳', name: { ar: 'الهند', en: 'India', fr: 'Inde', es: 'India' } },
-  { code: 'PK', number: '1122', flag: '🇵🇰', name: { ar: 'باكستان', en: 'Pakistan', fr: 'Pakistan', es: 'Pakistán' } },
-  { code: 'BD', number: '999', flag: '🇧🇩', name: { ar: 'بنغلاديش', en: 'Bangladesh', fr: 'Bangladesh', es: 'Bangladés' } },
-  { code: 'ID', number: '112', flag: '🇮🇩', name: { ar: 'إندونيسيا', en: 'Indonesia', fr: 'Indonésie', es: 'Indonesia' } },
-  { code: 'MY', number: '999', flag: '🇲🇾', name: { ar: 'ماليزيا', en: 'Malaysia', fr: 'Malaisie', es: 'Malasia' } },
-  { code: 'SG', number: '995', flag: '🇸🇬', name: { ar: 'سنغافورة', en: 'Singapore', fr: 'Singapour', es: 'Singapur' } },
-  { code: 'TH', number: '1669', flag: '🇹🇭', name: { ar: 'تايلاند', en: 'Thailand', fr: 'Thaïlande', es: 'Tailandia' } },
-  { code: 'PH', number: '911', flag: '🇵🇭', name: { ar: 'الفلبين', en: 'Philippines', fr: 'Philippines', es: 'Filipinas' } },
-  { code: 'CN', number: '120', flag: '🇨🇳', name: { ar: 'الصين', en: 'China', fr: 'Chine', es: 'China' } },
-  { code: 'JP', number: '119', flag: '🇯🇵', name: { ar: 'اليابان', en: 'Japan', fr: 'Japon', es: 'Japón' } },
-  { code: 'KR', number: '119', flag: '🇰🇷', name: { ar: 'كوريا الجنوبية', en: 'South Korea', fr: 'Corée du Sud', es: 'Corea del Sur' } },
-  { code: 'AU', number: '000', flag: '🇦🇺', name: { ar: 'أستراليا', en: 'Australia', fr: 'Australie', es: 'Australia' } },
-  { code: 'NZ', number: '111', flag: '🇳🇿', name: { ar: 'نيوزيلندا', en: 'New Zealand', fr: 'Nouvelle-Zélande', es: 'Nueva Zelanda' } },
-  { code: 'ZA', number: '112', flag: '🇿🇦', name: { ar: 'جنوب أفريقيا', en: 'South Africa', fr: 'Afrique du Sud', es: 'Sudáfrica' } },
-  { code: 'NG', number: '112', flag: '🇳🇬', name: { ar: 'نيجيريا', en: 'Nigeria', fr: 'Nigéria', es: 'Nigeria' } },
-  { code: 'KE', number: '999', flag: '🇰🇪', name: { ar: 'كينيا', en: 'Kenya', fr: 'Kenya', es: 'Kenia' } },
-  { code: 'ET', number: '907', flag: '🇪🇹', name: { ar: 'إثيوبيا', en: 'Ethiopia', fr: 'Éthiopie', es: 'Etiopía' } },
-  { code: 'GH', number: '112', flag: '🇬🇭', name: { ar: 'غانا', en: 'Ghana', fr: 'Ghana', es: 'Ghana' } },
-  { code: 'BR', number: '192', flag: '🇧🇷', name: { ar: 'البرازيل', en: 'Brazil', fr: 'Brésil', es: 'Brasil' } },
-  { code: 'MX', number: '911', flag: '🇲🇽', name: { ar: 'المكسيك', en: 'Mexico', fr: 'Mexique', es: 'México' } },
-  { code: 'AR', number: '911', flag: '🇦🇷', name: { ar: 'الأرجنتين', en: 'Argentina', fr: 'Argentine', es: 'Argentina' } },
-  { code: 'CO', number: '123', flag: '🇨🇴', name: { ar: 'كولومبيا', en: 'Colombia', fr: 'Colombie', es: 'Colombia' } },
-  { code: 'CL', number: '131', flag: '🇨🇱', name: { ar: 'تشيلي', en: 'Chile', fr: 'Chili', es: 'Chile' } },
-  { code: 'GLOBAL', number: '112', flag: '🌍', name: { ar: 'الطوارئ الدولي الموحد', en: 'International Emergency', fr: 'Urgences Internationales', es: 'Emergencia Internacional' } },
+  { code: 'US', number: '911', flag: '🇺🇸', name: { ar: 'الولايات المتحدة', en: 'United States', fr: 'États-Unis', es: 'Estados Unidos'} },
+  { code: 'CA', number: '911', flag: '🇨🇦', name: { ar: 'كندا', en: 'Canada', fr: 'Canada', es: 'Canadá'} },
+  { code: 'GB', number: '999', flag: '🇬🇧', name: { ar: 'المملكة المتحدة', en: 'United Kingdom', fr: 'Royaume-Uni', es: 'Reino Unido'} },
+  { code: 'IE', number: '112', flag: '🇮🇪', name: { ar: 'أيرلندا', en: 'Ireland', fr: 'Irlande', es: 'Irlanda'} },
+  { code: 'FR', number: '112', flag: '🇫🇷', name: { ar: 'فرنسا', en: 'France', fr: 'France', es: 'Francia'} },
+  { code: 'DE', number: '112', flag: '🇩🇪', name: { ar: 'ألمانيا', en: 'Germany', fr: 'Allemagne', es: 'Alemania'} },
+  { code: 'ES', number: '112', flag: '🇪🇸', name: { ar: 'إسبانيا', en: 'Spain', fr: 'Espagne', es: 'España'} },
+  { code: 'IT', number: '112', flag: '🇮🇹', name: { ar: 'إيطاليا', en: 'Italy', fr: 'Italie', es: 'Italia'} },
+  { code: 'NL', number: '112', flag: '🇳🇱', name: { ar: 'هولندا', en: 'Netherlands', fr: 'Pays-Bas', es: 'Países Bajos'} },
+  { code: 'BE', number: '112', flag: '🇧🇪', name: { ar: 'بلجيكا', en: 'Belgium', fr: 'Belgique', es: 'Bélgica'} },
+  { code: 'CH', number: '112', flag: '🇨🇭', name: { ar: 'سويسرا', en: 'Switzerland', fr: 'Suisse', es: 'Suiza'} },
+  { code: 'AT', number: '112', flag: '🇦🇹', name: { ar: 'النمسا', en: 'Austria', fr: 'Autriche', es: 'Austria'} },
+  { code: 'SE', number: '112', flag: '🇸🇪', name: { ar: 'السويد', en: 'Sweden', fr: 'Suède', es: 'Suecia'} },
+  { code: 'NO', number: '113', flag: '🇳🇴', name: { ar: 'النرويج', en: 'Norway', fr: 'Norvège', es: 'Noruega'} },
+  { code: 'DK', number: '112', flag: '🇩🇰', name: { ar: 'الدنمارك', en: 'Denmark', fr: 'Danemark', es: 'Dinamarca'} },
+  { code: 'FI', number: '112', flag: '🇫🇮', name: { ar: 'فنلندا', en: 'Finland', fr: 'Finlande', es: 'Finlandia'} },
+  { code: 'PL', number: '112', flag: '🇵🇱', name: { ar: 'بولندا', en: 'Poland', fr: 'Pologne', es: 'Polonia'} },
+  { code: 'PT', number: '112', flag: '🇵🇹', name: { ar: 'البرتغال', en: 'Portugal', fr: 'Portugal', es: 'Portugal'} },
+  { code: 'GR', number: '112', flag: '🇬🇷', name: { ar: 'اليونان', en: 'Greece', fr: 'Grèce', es: 'Grecia'} },
+  { code: 'TR', number: '112', flag: '🇹🇷', name: { ar: 'تركيا', en: 'Turkey', fr: 'Turquie', es: 'Turquía'} },
+  { code: 'RU', number: '112', flag: '🇷🇺', name: { ar: 'روسيا', en: 'Russia', fr: 'Russie', es: 'Rusia'} },
+  { code: 'UA', number: '112', flag: '🇺🇦', name: { ar: 'أوكرانيا', en: 'Ukraine', fr: 'Ukraine', es: 'Ucrania'} },
+  { code: 'IN', number: '112', flag: '🇮🇳', name: { ar: 'الهند', en: 'India', fr: 'Inde', es: 'India'} },
+  { code: 'PK', number: '1122', flag: '🇵🇰', name: { ar: 'باكستان', en: 'Pakistan', fr: 'Pakistan', es: 'Pakistán'} },
+  { code: 'BD', number: '999', flag: '🇧🇩', name: { ar: 'بنغلاديش', en: 'Bangladesh', fr: 'Bangladesh', es: 'Bangladés'} },
+  { code: 'ID', number: '112', flag: '🇮🇩', name: { ar: 'إندونيسيا', en: 'Indonesia', fr: 'Indonésie', es: 'Indonesia'} },
+  { code: 'MY', number: '999', flag: '🇲🇾', name: { ar: 'ماليزيا', en: 'Malaysia', fr: 'Malaisie', es: 'Malasia'} },
+  { code: 'SG', number: '995', flag: '🇸🇬', name: { ar: 'سنغافورة', en: 'Singapore', fr: 'Singapour', es: 'Singapur'} },
+  { code: 'TH', number: '1669', flag: '🇹🇭', name: { ar: 'تايلاند', en: 'Thailand', fr: 'Thaïlande', es: 'Tailandia'} },
+  { code: 'PH', number: '911', flag: '🇵🇭', name: { ar: 'الفلبين', en: 'Philippines', fr: 'Philippines', es: 'Filipinas'} },
+  { code: 'CN', number: '120', flag: '🇨🇳', name: { ar: 'الصين', en: 'China', fr: 'Chine', es: 'China'} },
+  { code: 'JP', number: '119', flag: '🇯🇵', name: { ar: 'اليابان', en: 'Japan', fr: 'Japon', es: 'Japón'} },
+  { code: 'KR', number: '119', flag: '🇰🇷', name: { ar: 'كوريا الجنوبية', en: 'South Korea', fr: 'Corée du Sud', es: 'Corea del Sur'} },
+  { code: 'AU', number: '000', flag: '🇦🇺', name: { ar: 'أستراليا', en: 'Australia', fr: 'Australie', es: 'Australia'} },
+  { code: 'NZ', number: '111', flag: '🇳🇿', name: { ar: 'نيوزيلندا', en: 'New Zealand', fr: 'Nouvelle-Zélande', es: 'Nueva Zelanda'} },
+  { code: 'ZA', number: '112', flag: '🇿🇦', name: { ar: 'جنوب أفريقيا', en: 'South Africa', fr: 'Afrique du Sud', es: 'Sudáfrica'} },
+  { code: 'NG', number: '112', flag: '🇳🇬', name: { ar: 'نيجيريا', en: 'Nigeria', fr: 'Nigéria', es: 'Nigeria'} },
+  { code: 'KE', number: '999', flag: '🇰🇪', name: { ar: 'كينيا', en: 'Kenya', fr: 'Kenya', es: 'Kenia'} },
+  { code: 'ET', number: '907', flag: '🇪🇹', name: { ar: 'إثيوبيا', en: 'Ethiopia', fr: 'Éthiopie', es: 'Etiopía'} },
+  { code: 'GH', number: '112', flag: '🇬🇭', name: { ar: 'غانا', en: 'Ghana', fr: 'Ghana', es: 'Ghana'} },
+  { code: 'BR', number: '192', flag: '🇧🇷', name: { ar: 'البرازيل', en: 'Brazil', fr: 'Brésil', es: 'Brasil'} },
+  { code: 'MX', number: '911', flag: '🇲🇽', name: { ar: 'المكسيك', en: 'Mexico', fr: 'Mexique', es: 'México'} },
+  { code: 'AR', number: '911', flag: '🇦🇷', name: { ar: 'الأرجنتين', en: 'Argentina', fr: 'Argentine', es: 'Argentina'} },
+  { code: 'CO', number: '123', flag: '🇨🇴', name: { ar: 'كولومبيا', en: 'Colombia', fr: 'Colombie', es: 'Colombia'} },
+  { code: 'CL', number: '131', flag: '🇨🇱', name: { ar: 'تشيلي', en: 'Chile', fr: 'Chili', es: 'Chile'} },
+ { code: 'GLOBAL', number: '112', flag: '', name: { ar: 'الطوارئ الدولي الموحد', en: 'International Emergency', fr: 'Urgences Internationales', es: 'Emergencia Internacional'} },
 ];
 
 const FEATURED_BY_CODE = new Map<string, EmergencyCountryInfo>(
@@ -247,7 +247,7 @@ const TIMEZONE_TO_COUNTRY: Record<string, string> = {
 
 function getFlagEmoji(countryCode: string): string {
   const clean = countryCode.trim().toUpperCase();
-  if (clean.length !== 2 || !/^[A-Z]{2}$/.test(clean)) return '🌍';
+ if (clean.length !== 2 || !/^[A-Z]{2}$/.test(clean)) return '';
   return String.fromCodePoint(
     127397 + clean.charCodeAt(0),
     127397 + clean.charCodeAt(1)
@@ -256,8 +256,8 @@ function getFlagEmoji(countryCode: string): string {
 
 function getDynamicCountryName(code: string, lang: Lang): string {
   try {
-    if (typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function') {
-      const dn = new Intl.DisplayNames([lang], { type: 'region' });
+    if (typeof Intl !== 'undefined'&& typeof Intl.DisplayNames === 'function') {
+      const dn = new Intl.DisplayNames([lang], { type: 'region'});
       const resolved = dn.of(code.toUpperCase());
       if (resolved) return resolved;
     }
@@ -337,12 +337,12 @@ function detectSyncCountryCode(): string {
 }
 
 async function fetchCountryWithTimeout(url: string, extractor: (data: any) => string | null, timeoutMs = 3500): Promise<string | null> {
-  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const controller = typeof AbortController !== 'undefined'? new AbortController() : null;
   const timer = controller ? window.setTimeout(() => controller.abort(), timeoutMs) : null;
   try {
     const res = await fetch(url, {
       signal: controller?.signal,
-      headers: { Accept: 'application/json' },
+      headers: { Accept: 'application/json'},
     });
     if (!res.ok) return null;
     const json = await res.json();
@@ -375,7 +375,7 @@ async function detectCountryViaIp(): Promise<string | null> {
 }
 
 let latestActiveEmergencyInfo: EmergencyCountryInfo = resolveEmergencyCountryInfo(
-  typeof window !== 'undefined' ? detectSyncCountryCode() : 'EG'
+  typeof window !== 'undefined'? detectSyncCountryCode() : 'EG'
 );
 
 export function getCurrentEmergencyInfo(): EmergencyCountryInfo {
@@ -489,7 +489,7 @@ export function EmergencyLocationProvider({ children }: { children: ReactNode })
     }
   };
 
-  const activeCode = selectedOverride === 'AUTO' ? autoCode : selectedOverride;
+  const activeCode = selectedOverride === 'AUTO'? autoCode : selectedOverride;
   const emergency = useMemo(() => resolveEmergencyCountryInfo(activeCode), [activeCode]);
   const countryName = useMemo(() => pickCountryName(emergency, lang), [emergency, lang]);
 

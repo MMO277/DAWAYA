@@ -30,7 +30,7 @@ export interface EquipmentVisualRig {
   mesh: THREE.Group;
   homePos: THREE.Vector3;
   worldPos: THREE.Vector3;
-  holder: 'world' | 'player' | 'placed';
+  holder: 'world'| 'player'| 'placed';
 }
 
 export interface WalkingPedestrian {
@@ -310,12 +310,12 @@ export function buildOpenWorldHospitalScene(
     // Translucent glass sliding door wings (pushed open to sides so player walks right in)
     const doorPane1 = new THREE.Mesh(new THREE.BoxGeometry(1.4, doorHeight - 0.2, 0.12), glassMat);
     const doorPane2 = new THREE.Mesh(new THREE.BoxGeometry(1.4, doorHeight - 0.2, 0.12), glassMat);
-    if (dept.doorSide === 'south' || dept.doorSide === 'north') {
-      const dz = dept.doorSide === 'south' ? halfD : -halfD;
+    if (dept.doorSide === 'south'|| dept.doorSide === 'north') {
+      const dz = dept.doorSide === 'south'? halfD : -halfD;
       doorPane1.position.set(-doorWidth / 2 - 0.5, doorHeight / 2, dz + 0.18);
       doorPane2.position.set(doorWidth / 2 + 0.5, doorHeight / 2, dz + 0.18);
     } else {
-      const dx = dept.doorSide === 'east' ? halfW : -halfW;
+      const dx = dept.doorSide === 'east'? halfW : -halfW;
       doorPane1.rotation.y = Math.PI / 2;
       doorPane2.rotation.y = Math.PI / 2;
       doorPane1.position.set(dx + 0.18, doorHeight / 2, -doorWidth / 2 - 0.5);
@@ -324,7 +324,7 @@ export function buildOpenWorldHospitalScene(
     bGroup.add(doorPane1, doorPane2);
 
     // Illuminated Overhead Bilingual Hospital Signboard above entrance
-    const hexStr = '#' + dept.roofColor.toString(16).padStart(6, '0');
+    const hexStr = '#'+ dept.roofColor.toString(16).padStart(6, '0');
     const signTex = createSignCanvasTexture(dept.ar, dept.en, dept.icon, hexStr);
     texturesToDispose.push(signTex);
     const signBoard = new THREE.Mesh(
@@ -532,8 +532,8 @@ export function buildOpenWorldHospitalScene(
     head.castShadow = true;
 
     const markerMat = new THREE.MeshStandardMaterial({
-      color: pt.initialVisualState === 'distress' ? 0xef4444 : 0xf59e0b,
-      emissive: pt.initialVisualState === 'distress' ? 0xef4444 : 0xd97706,
+      color: pt.initialVisualState === 'distress'? 0xef4444 : 0xf59e0b,
+      emissive: pt.initialVisualState === 'distress'? 0xef4444 : 0xd97706,
       emissiveIntensity: 0.95,
     });
     const marker = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 14), markerMat);
@@ -853,7 +853,7 @@ export function buildOpenWorldHospitalScene(
     for (const [ptId, rig] of Object.entries(patientRigs)) {
       const st = patientStates[ptId];
       if (!st) continue;
-      if (st.visualState === 'stabilized' || st.chartRecorded || st.medicationAdministered) {
+      if (st.visualState === 'stabilized'|| st.chartRecorded || st.medicationAdministered) {
         rig.marker.material.color.setHex(0x10b981);
         rig.marker.material.emissive.setHex(0x059669);
       } else if (st.visualState === 'distress') {

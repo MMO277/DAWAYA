@@ -4,14 +4,14 @@ import { useLang } from './i18n';
 import { tr } from './types';
 import Disclaimer from './Disclaimer';
 
-export type BodyZone = 'head_neck' | 'chest_breath' | 'abdomen_gi' | 'pelvis_urinary' | 'back_joints' | 'skin_general';
+export type BodyZone = 'head_neck'| 'chest_breath'| 'abdomen_gi'| 'pelvis_urinary'| 'back_joints'| 'skin_general';
 
 export interface TriageScenario {
   id: string;
   zone: BodyZone;
   symptomTitleAr: string;
   companionSignsAr: string;
-  urgency: 'emergency_er' | 'urgent_24h' | 'routine_clinic';
+  urgency: 'emergency_er'| 'urgent_24h'| 'routine_clinic';
   possibleConditionAr: string;
   firstActionAr: string;
   recommendedSpecialtyAr: string;
@@ -28,7 +28,7 @@ export const TRIAGE_SCENARIOS: TriageScenario[] = [
     companionSignsAr: 'ظهر فجأة منذ دقائق أو ساعات مع عدم اتزان أو زغللة',
     urgency: 'emergency_er',
     possibleConditionAr: 'اشتباه سكتة أو جلطة دماغية حادة (Acute Stroke / TIA)',
-    firstActionAr: '🚨 طوارئ فورية! لا تعطه أسبرين في المنزل، سجل وقت بداية العرض وتوجه لأقرب مستشفى لعمل أشعة مقطعية على المخ خلال الساعة الذهبية.',
+ firstActionAr: 'طوارئ فورية! لا تعطه أسبرين في المنزل، سجل وقت بداية العرض وتوجه لأقرب مستشفى لعمل أشعة مقطعية على المخ خلال الساعة الذهبية.',
     recommendedSpecialtyAr: 'طوارئ المخ والأعصاب والعناية المركزة',
     targetClinicLink: '/neuro-clinic',
     targetClinicNameAr: 'عيادة المخ والأعصاب والجلطات',
@@ -66,7 +66,7 @@ export const TRIAGE_SCENARIOS: TriageScenario[] = [
     companionSignsAr: 'يصاحبه عرق بارد غزير، نهجان، أو غثيان ويزداد مع أقل مجهود',
     urgency: 'emergency_er',
     possibleConditionAr: 'اشتباه ذبحة صدرية غير مستقرة أو جلطة بالشريان التاجي (Acute Coronary Syndrome)',
-    firstActionAr: '🚨 طوارئ قلب فورية! استرح تماماً في وضع نصف جالس، فك الملابس الضيقة، وتوجه لأقرب طوارئ قلب لعمل رسم قلب (ECG) وإنزيمات قلب (Troponin).',
+ firstActionAr: 'طوارئ قلب فورية! استرح تماماً في وضع نصف جالس، فك الملابس الضيقة، وتوجه لأقرب طوارئ قلب لعمل رسم قلب (ECG) وإنزيمات قلب (Troponin).',
     recommendedSpecialtyAr: 'طوارئ القلب والأوعية الدموية',
     targetClinicLink: '/chronic-clinic',
     targetClinicNameAr: 'عيادة الباطنة والقلب والضغط',
@@ -104,7 +104,7 @@ export const TRIAGE_SCENARIOS: TriageScenario[] = [
     companionSignsAr: 'يزداد بشدة عند الكحة أو المشي أو الضغط عليه، مع فقدان شهية وغثيان وسخونة خفيفة',
     urgency: 'emergency_er',
     possibleConditionAr: 'اشتباه التهاب الزائدة الدودية الحاد (Acute Appendicitis)',
-    firstActionAr: '🚨 طوارئ جراحة! لا تأخذ مسكنات قوية تخفي الألم ولا تأكل أو تشرب شيئاً، وتوجه للمستشفى لفحص الجراحة وعمل سونار وصورة دم.',
+ firstActionAr: 'طوارئ جراحة! لا تأخذ مسكنات قوية تخفي الألم ولا تأكل أو تشرب شيئاً، وتوجه للمستشفى لفحص الجراحة وعمل سونار وصورة دم.',
     recommendedSpecialtyAr: 'طبيب الجراحة العامة والطوارئ',
     targetClinicLink: '/gastro-clinic',
     targetClinicNameAr: 'عيادة الجهاز الهضمي والطوارئ',
@@ -154,7 +154,7 @@ export const TRIAGE_SCENARIOS: TriageScenario[] = [
     companionSignsAr: 'حدث بعد أكل فول أو طعمية أو أخذ مضاد حيوي/مسكن بـ 24 ساعة',
     urgency: 'emergency_er',
     possibleConditionAr: 'نوبة تكسير دم حادة (أنيميا الفول G6PD Hemolytic Crisis)',
-    firstActionAr: '🚨 طوارئ أطفال فورية! أوقف أي دواء أو طعام وتوجه للمستشفى فوراً لقياس الهيموجلوبين ونقل الدم إذا لزم الأمر.',
+ firstActionAr: 'طوارئ أطفال فورية! أوقف أي دواء أو طعام وتوجه للمستشفى فوراً لقياس الهيموجلوبين ونقل الدم إذا لزم الأمر.',
     recommendedSpecialtyAr: 'طوارئ الأطفال وأمراض الدم',
     targetClinicLink: '/g6pd-clinic',
     targetClinicNameAr: 'عيادة أنيميا الفول وأمراض الدم',
@@ -209,7 +209,7 @@ export default function SmartSymptomTriage() {
   const zoneScenarios = TRIAGE_SCENARIOS.filter((s) => s.zone === selectedZone);
 
   return (
-    <main className="wrap" style={{ maxWidth: '1160px', margin: '0 auto', padding: '16px' }}>
+    <main className="wrap"style={{ maxWidth: '1160px', margin: '0 auto', padding: '16px'}}>
       {/* Header */}
       <section
         className="card"
@@ -221,19 +221,19 @@ export default function SmartSymptomTriage() {
           marginBottom: '20px',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px' }}>
-          <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#CFD29D' }}>
-            🩺 {tr(lang, 'الفرز الإكلينيكي الذكي وتوجيه المريض للتخصص الصحيح', 'Smart Clinical Symptom Triage & Specialty Finder')}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
+          <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#CFD29D'}}>
+ {tr(lang, 'الفرز الإكلينيكي الذكي وتوجيه المريض للتخصص الصحيح', 'Smart Clinical Symptom Triage & Specialty Finder')}
           </span>
-          <Link to="/clinics" className="btn small" style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px' }}>
-            🏥 {tr(lang, 'العودة لمجمع العيادات (20 عيادة)', 'Back to Clinics Hub')}
+          <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ {tr(lang, 'العودة لمجمع العيادات (20 عيادة)', 'Back to Clinics Hub')}
           </Link>
         </div>
 
-        <h1 style={{ fontSize: '1.95rem', fontWeight: 900, margin: '6px 0 10px', color: '#ffffff' }}>
+        <h1 style={{ fontSize: '1.95rem', fontWeight: 900, margin: '6px 0 10px', color: '#ffffff'}}>
           {tr(lang, 'مشخص الأعراض التفاعلي الذكي: اكشف عند أنهي دكتور؟ وهل الحالة طوارئ؟', 'Interactive Symptom Triage: Which Doctor Should I See & Is It an Emergency?')}
         </h1>
-        <p style={{ margin: 0, opacity: 0.94, lineHeight: 1.6, maxWidth: '860px' }}>
+        <p style={{ margin: 0, opacity: 0.94, lineHeight: 1.6, maxWidth: '860px'}}>
           {tr(
             lang,
             'اختر منطقة الجسم التي تشتكي منها بالأسفل، ليقوم النظام بتحليل طبيعة الألم والأعراض المصاحبة، وتحديد درجة الخطورة، والتخصص الطبي الدقيق، وتحويلك للعيادة المختصة فوراً.',
@@ -243,17 +243,17 @@ export default function SmartSymptomTriage() {
       </section>
 
       {/* Step 1: Select Body Region */}
-      <h2 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0D1F38', margin: '0 0 12px' }}>
-        📍 الخطوة ١: اختر مكان العرض أو الألم في الجسم:
+      <h2 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0D1F38', margin: '0 0 12px'}}>
+ الخطوة ١: اختر مكان العرض أو الألم في الجسم:
       </h2>
-      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px', marginBottom: '24px' }}>
+      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px', marginBottom: '24px'}}>
         {[
-          { id: 'head_neck', icon: '🧠', titleAr: 'الرأس، العين، والاتزان', subAr: 'صداع، دوخة، ثقل لسان' },
-          { id: 'chest_breath', icon: '🫀', titleAr: 'الصدر، القلب، والتنفس', subAr: 'ألم صدر، نهجان، كحة' },
-          { id: 'abdomen_gi', icon: '🦠', titleAr: 'البطن، المعدة، والقولون', subAr: 'مغص، جنب، حموضة' },
-          { id: 'pelvis_urinary', icon: '🧪', titleAr: 'الكلى، البول، والحوض', subAr: 'مغص كلوي، لون البول' },
-          { id: 'back_joints', icon: '🦴', titleAr: 'الظهر، المفاصل، والأطراف', subAr: 'غضروف، نقرس، ركبة' },
-          { id: 'skin_general', icon: '🩹', titleAr: 'الجلد والطفح العام', subAr: 'فقاقيع، حزام ناري، حكة' },
+ { id: 'head_neck', icon: '', titleAr: 'الرأس، العين، والاتزان', subAr: 'صداع، دوخة، ثقل لسان'},
+ { id: 'chest_breath', icon: '', titleAr: 'الصدر، القلب، والتنفس', subAr: 'ألم صدر، نهجان، كحة'},
+ { id: 'abdomen_gi', icon: '', titleAr: 'البطن، المعدة، والقولون', subAr: 'مغص، جنب، حموضة'},
+ { id: 'pelvis_urinary', icon: '', titleAr: 'الكلى، البول، والحوض', subAr: 'مغص كلوي، لون البول'},
+ { id: 'back_joints', icon: '', titleAr: 'الظهر، المفاصل، والأطراف', subAr: 'غضروف، نقرس، ركبة'},
+ { id: 'skin_general', icon: '', titleAr: 'الجلد والطفح العام', subAr: 'فقاقيع، حزام ناري، حكة'},
         ].map((z) => {
           const sel = selectedZone === z.id;
           return (
@@ -262,17 +262,17 @@ export default function SmartSymptomTriage() {
               type="button"
               onClick={() => setSelectedZone(z.id as BodyZone)}
               style={{
-                textAlign: isAr ? 'right' : 'left',
+                textAlign: isAr ? 'right': 'left',
                 padding: '14px',
                 borderRadius: '14px',
-                border: sel ? '2px solid #138866' : '1px solid var(--line)',
-                background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)' : '#ffffff',
-                color: sel ? '#ffffff' : '#0f172a',
+                border: sel ? '2px solid #138866': '1px solid var(--line)',
+                background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)': '#ffffff',
+                color: sel ? '#ffffff': '#0f172a',
                 cursor: 'pointer',
               }}
             >
-              <div style={{ fontSize: '1.5rem', marginBottom: '4px' }}>{z.icon}</div>
-              <div style={{ fontWeight: 900, fontSize: '0.92rem' }}>{z.titleAr}</div>
+              <div style={{ fontSize: '1.5rem', marginBottom: '4px'}}>{z.icon}</div>
+              <div style={{ fontWeight: 900, fontSize: '0.92rem'}}>{z.titleAr}</div>
               <div style={{ fontSize: '0.75rem', opacity: sel ? 0.9 : 0.65 }}>{z.subAr}</div>
             </button>
           );
@@ -280,50 +280,50 @@ export default function SmartSymptomTriage() {
       </section>
 
       {/* Step 2: Matching Scenarios & Direct Clinic Routing */}
-      <h2 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0D1F38', margin: '0 0 12px' }}>
-        🔍 الخطوة ٢: قارن وصف حالتك بالسيناريوهات الطبية التالية:
+      <h2 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0D1F38', margin: '0 0 12px'}}>
+ 🔍 الخطوة ٢: قارن وصف حالتك بالسيناريوهات الطبية التالية:
       </h2>
-      <div style={{ display: 'grid', gap: '18px', marginBottom: '28px' }}>
+      <div style={{ display: 'grid', gap: '18px', marginBottom: '28px'}}>
         {zoneScenarios.map((sc) => {
           const isEr = sc.urgency === 'emergency_er';
           const isUrgent = sc.urgency === 'urgent_24h';
-          const borderColor = isEr ? '#dc2626' : isUrgent ? '#d97706' : '#16a34a';
-          const badgeBg = isEr ? '#fee2e2' : isUrgent ? '#fef3c7' : '#dcfce7';
-          const badgeColor = isEr ? '#991b1b' : isUrgent ? '#92400e' : '#166534';
+          const borderColor = isEr ? '#dc2626': isUrgent ? '#d97706': '#16a34a';
+          const badgeBg = isEr ? '#fee2e2': isUrgent ? '#fef3c7': '#dcfce7';
+          const badgeColor = isEr ? '#991b1b': isUrgent ? '#92400e': '#166534';
           const badgeLabel = isEr
-            ? '🚨 طوارئ مستشفى فورية الآن!'
+ ? 'طوارئ مستشفى فورية الآن!'
             : isUrgent
-            ? '⚠️ كشف عاجل خلال 24 ساعة'
-            : '🟢 كشف عيادة روتيني ورعاية منزلية';
+ ? '⚠ كشف عاجل خلال 24 ساعة'
+ : 'كشف عيادة روتيني ورعاية منزلية';
 
           return (
-            <article key={sc.id} className="card" style={{ borderRadius: '16px', padding: '20px', border: `2px solid ${borderColor}` }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
-                <span style={{ background: badgeBg, color: badgeColor, fontWeight: 900, fontSize: '0.84rem', padding: '5px 14px', borderRadius: '20px' }}>
+            <article key={sc.id} className="card"style={{ borderRadius: '16px', padding: '20px', border: `2px solid ${borderColor}`}}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '10px'}}>
+                <span style={{ background: badgeBg, color: badgeColor, fontWeight: 900, fontSize: '0.84rem', padding: '5px 14px', borderRadius: '20px'}}>
                   {badgeLabel}
                 </span>
-                <span style={{ background: '#f1f5f9', color: '#0D1F38', fontWeight: 800, fontSize: '0.82rem', padding: '4px 12px', borderRadius: '8px' }}>
-                  👨‍⚕️ التخصص المطلوب: {sc.recommendedSpecialtyAr}
+                <span style={{ background: '#f1f5f9', color: '#0D1F38', fontWeight: 800, fontSize: '0.82rem', padding: '4px 12px', borderRadius: '8px'}}>
+ ‍ التخصص المطلوب: {sc.recommendedSpecialtyAr}
                 </span>
               </div>
 
-              <h3 style={{ margin: '0 0 6px', fontSize: '1.22rem', fontWeight: 900, color: '#0D1F38' }}>
+              <h3 style={{ margin: '0 0 6px', fontSize: '1.22rem', fontWeight: 900, color: '#0D1F38'}}>
                 «{sc.symptomTitleAr}»
               </h3>
-              <p className="small muted" style={{ margin: '0 0 12px', fontWeight: 700 }}>
-                ➕ الأعراض المصاحبة: {sc.companionSignsAr}
+              <p className="small muted"style={{ margin: '0 0 12px', fontWeight: 700 }}>
+ الأعراض المصاحبة: {sc.companionSignsAr}
               </p>
 
-              <div style={{ background: 'var(--tint)', padding: '12px', borderRadius: '10px', marginBottom: '10px' }}>
-                <b style={{ color: '#0D1F38', fontSize: '0.9rem' }}>🔬 الاحتمال الطبي الأقرب: </b>
-                <span style={{ fontWeight: 800, color: borderColor, fontSize: '0.92rem' }}>{sc.possibleConditionAr}</span>
+              <div style={{ background: 'var(--tint)', padding: '12px', borderRadius: '10px', marginBottom: '10px'}}>
+ <b style={{ color: '#0D1F38', fontSize: '0.9rem'}}> الاحتمال الطبي الأقرب: </b>
+                <span style={{ fontWeight: 800, color: borderColor, fontSize: '0.92rem'}}>{sc.possibleConditionAr}</span>
               </div>
 
-              <div style={{ background: isEr ? '#fef2f2' : '#f0fdf4', padding: '12px', borderRadius: '10px', marginBottom: '14px', border: isEr ? '1px solid #fecaca' : '1px solid #bbf7d0' }}>
-                <b style={{ color: isEr ? '#991b1b' : '#166534', fontSize: '0.88rem', display: 'block', marginBottom: '2px' }}>
-                  ⚡ التصرف السليم الآن:
+              <div style={{ background: isEr ? '#fef2f2': '#f0fdf4', padding: '12px', borderRadius: '10px', marginBottom: '14px', border: isEr ? '1px solid #fecaca': '1px solid #bbf7d0'}}>
+                <b style={{ color: isEr ? '#991b1b': '#166534', fontSize: '0.88rem', display: 'block', marginBottom: '2px'}}>
+ ⚡ التصرف السليم الآن:
                 </b>
-                <span className="small" style={{ color: '#1e293b', fontWeight: 700, lineHeight: 1.55 }}>{sc.firstActionAr}</span>
+                <span className="small"style={{ color: '#1e293b', fontWeight: 700, lineHeight: 1.55 }}>{sc.firstActionAr}</span>
               </div>
 
               <Link
@@ -340,8 +340,8 @@ export default function SmartSymptomTriage() {
                   gap: '6px',
                 }}
               >
-                <span>🏥 انتقل مباشرة إلى: {sc.targetClinicNameAr}</span>
-                <span>{isAr ? '←' : '→'}</span>
+ <span> انتقل مباشرة إلى: {sc.targetClinicNameAr}</span>
+                <span>{isAr ? '←': '→'}</span>
               </Link>
             </article>
           );

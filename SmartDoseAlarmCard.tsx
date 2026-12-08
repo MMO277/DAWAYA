@@ -41,23 +41,23 @@ interface StoredAlarmState {
 const RINGTONE_OPTIONS: { id: AlarmRingtoneId; labelAr: string; labelEn: string }[] = [
   {
     id: 'classic_phone',
-    labelAr: ' منبه الموبايل الكلاسيكي العالي (Classic Phone Alarm)',
-    labelEn: ' Classic Loud Smartphone Alarm',
+    labelAr: 'منبه الموبايل الكلاسيكي العالي (Classic Phone Alarm)',
+    labelEn: 'Classic Loud Smartphone Alarm',
   },
   {
     id: 'medical_intensive',
-    labelAr: ' جرس الطوارئ الطبي المكثف (Medical ICU Beep)',
-    labelEn: ' Intensive Medical ICU Alarm',
+    labelAr: 'جرس الطوارئ الطبي المكثف (Medical ICU Beep)',
+    labelEn: 'Intensive Medical ICU Alarm',
   },
   {
     id: 'bell_chime',
-    labelAr: ' رنين جرس الساعة الرنان (Twin-Bell Clock)',
-    labelEn: ' Resonant Twin-Bell Alarm Clock',
+    labelAr: 'رنين جرس الساعة الرنان (Twin-Bell Clock)',
+    labelEn: 'Resonant Twin-Bell Alarm Clock',
   },
   {
     id: 'crescendo_melody',
-    labelAr: ' نغمة تصاعدية ذكية (Crescendo Melody)',
-    labelEn: ' Escalating Crescendo Melody',
+    labelAr: 'نغمة تصاعدية ذكية (Crescendo Melody)',
+    labelEn: 'Escalating Crescendo Melody',
   },
 ];
 
@@ -98,7 +98,7 @@ export function GlobalPhoneAlarmOverlay() {
   const mStr = String(nowClock.getMinutes()).padStart(2, '0');
   const sStr = String(nowClock.getSeconds()).padStart(2, '0');
   const h12 = String(h24 % 12 === 0 ? 12 : h24 % 12).padStart(2, '0');
-  const periodLabel = isAr ? (h24 < 12 ? 'صباحاً' : 'مساءً') : h24 < 12 ? 'AM' : 'PM';
+  const periodLabel = isAr ? (h24 < 12 ? 'صباحاً': 'مساءً') : h24 < 12 ? 'AM': 'PM';
 
   const handleConfirmDoseAndStop = () => {
     // Also mark scheduled dose as taken in localStorage if linked to a schedule
@@ -163,7 +163,7 @@ export function GlobalPhoneAlarmOverlay() {
       role="alertdialog"
       aria-modal="true"
       aria-label={activeAlarm.title}
-      dir={isAr ? 'rtl' : 'ltr'}
+      dir={isAr ? 'rtl': 'ltr'}
       style={{
         position: 'fixed',
         inset: 0,
@@ -182,7 +182,7 @@ export function GlobalPhoneAlarmOverlay() {
       }}
     >
       {/* Top Status Pill */}
-      <div style={{ textAlign: 'center', width: '100%', maxWidth: '480px' }}>
+      <div style={{ textAlign: 'center', width: '100%', maxWidth: '480px'}}>
         <div
           style={{
             display: 'inline-flex',
@@ -238,7 +238,7 @@ export function GlobalPhoneAlarmOverlay() {
             alignItems: 'center',
             justifyContent: 'center',
             fontSize: '3.4rem',
-            transform: pulseTick % 2 === 0 ? 'rotate(-10deg) scale(1.06)' : 'rotate(10deg) scale(0.98)',
+            transform: pulseTick % 2 === 0 ? 'rotate(-10deg) scale(1.06)': 'rotate(10deg) scale(0.98)',
             transition: 'all 0.28s ease-in-out',
           }}
         >
@@ -246,7 +246,7 @@ export function GlobalPhoneAlarmOverlay() {
         </div>
 
         {/* Big Phone Clock Display */}
-        <div style={{ textAlign: 'center', direction: 'ltr' }}>
+        <div style={{ textAlign: 'center', direction: 'ltr'}}>
           <div
             style={{
               fontSize: 'clamp(3.2rem, 11vw, 4.6rem)',
@@ -262,7 +262,7 @@ export function GlobalPhoneAlarmOverlay() {
               :{sStr}
             </span>
           </div>
-          <div style={{ fontSize: '1.05rem', color: '#94a3b8', fontWeight: 700, marginTop: '6px' }}>
+          <div style={{ fontSize: '1.05rem', color: '#94a3b8', fontWeight: 700, marginTop: '6px'}}>
             {periodLabel} • {tr(lang, `موعد الجرعة المجدول: ${activeAlarm.timeHHMM}`, `Scheduled Dose: ${activeAlarm.timeHHMM}`)}
           </div>
         </div>
@@ -279,7 +279,7 @@ export function GlobalPhoneAlarmOverlay() {
             boxShadow: '0 18px 40px rgba(0, 0, 0, 0.45)',
           }}
         >
-          <div style={{ fontSize: '0.85rem', color: '#5eead4', fontWeight: 800, marginBottom: '6px' }}>
+          <div style={{ fontSize: '0.85rem', color: '#5eead4', fontWeight: 800, marginBottom: '6px'}}>
              {tr(lang, 'حان الآن موعد جرعة المضاد الحيوي:', 'TIME FOR YOUR ANTIBIOTIC DOSE:')}
           </div>
           <h2 style={{ margin: '0 0 8px', fontSize: '1.55rem', color: '#ffffff', fontWeight: 900 }}>
@@ -317,7 +317,7 @@ export function GlobalPhoneAlarmOverlay() {
                   style={{
                     width: '5px',
                     height: `${dynamicH}px`,
-                    background: idx % 2 === 0 ? '#2dd4bf' : '#f59e0b',
+                    background: idx % 2 === 0 ? '#2dd4bf': '#f59e0b',
                     borderRadius: '99px',
                     transition: 'height 0.2s ease',
                   }}
@@ -338,7 +338,7 @@ export function GlobalPhoneAlarmOverlay() {
           gap: '12px',
         }}
       >
-        {/* Big Green "Dose Taken & Stop Alarm" Button */}
+        {/* Big Green "Dose Taken & Stop Alarm"Button */}
         <button
           type="button"
           onClick={handleConfirmDoseAndStop}
@@ -370,7 +370,7 @@ export function GlobalPhoneAlarmOverlay() {
         </button>
 
         {/* Snooze Options Row (5m / 10m / 15m) */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px'}}>
           {[5, 10, 15].map((mins) => (
             <button
               key={mins}
@@ -436,7 +436,7 @@ export default function SmartDoseAlarmCard({
       /* ignore */
     }
     return {
-      medicineName: propMedName || (isAr ? 'أوجمنتين 1 جم (Augmentin 1g)' : 'Augmentin 1g (Amoxiclav)'),
+      medicineName: propMedName || (isAr ? 'أوجمنتين 1 جم (Augmentin 1g)': 'Augmentin 1g (Amoxiclav)'),
       doseInstruction:
         propInstruction ||
         (isAr
@@ -481,8 +481,8 @@ export default function SmartDoseAlarmCard({
       setStatusBanner(
         tr(
           lang,
-          ' تم إيقاف المنبه وتسجيل أخذ الجرعة بنجاح في شريط الالتزام!',
-          ' Alarm stopped and dose logged in your completion streak!'
+          'تم إيقاف المنبه وتسجيل أخذ الجرعة بنجاح في شريط الالتزام!',
+          'Alarm stopped and dose logged in your completion streak!'
         )
       );
     });
@@ -527,7 +527,7 @@ export default function SmartDoseAlarmCard({
   const playChimeAndSpeak = () => {
     previewAlarmRingtone(prefs.ringtoneId);
 
-    if ('speechSynthesis' in window) {
+    if ('speechSynthesis'in window) {
       try {
         window.speechSynthesis.cancel();
         const msg = new SpeechSynthesisUtterance(
@@ -535,7 +535,7 @@ export default function SmartDoseAlarmCard({
             ? `تنبيه من منصة دوايا (DAWAYA): حان الآن موعد جرعة ${state.medicineName}. ${state.doseInstruction}. إكمال الكورس يحميك من البكتيريا المقاومة.`
             : `DAWAYA Medication Alarm: It is time for your ${state.medicineName} dose. ${state.doseInstruction}. Completing your full course prevents bacterial resistance.`
         );
-        msg.lang = isAr ? 'ar-EG' : 'en-US';
+        msg.lang = isAr ? 'ar-EG': 'en-US';
         msg.rate = 0.95;
         msg.onstart = () => setIsSpeaking(true);
         msg.onend = () => setIsSpeaking(false);
@@ -578,7 +578,7 @@ export default function SmartDoseAlarmCard({
     previewAlarmRingtone(newTone);
   };
 
-  const handleTogglePref = (key: 'voiceReadoutEnabled' | 'vibrationEnabled') => {
+  const handleTogglePref = (key: 'voiceReadoutEnabled'| 'vibrationEnabled') => {
     const updated = saveAlarmPreferences({ [key]: !prefs[key] });
     setPrefs(updated);
   };
@@ -629,8 +629,8 @@ export default function SmartDoseAlarmCard({
     setStatusBanner(
       tr(
         lang,
-        ' أحسنت! تم تسجيل الجرعة وتحديث شريط الالتزام بالكورس العلاجي.',
-        ' Great job! Dose logged and your 7-day completion streak is updated.'
+        'أحسنت! تم تسجيل الجرعة وتحديث شريط الالتزام بالكورس العلاجي.',
+        'Great job! Dose logged and your 7-day completion streak is updated.'
       )
     );
   };
@@ -647,8 +647,8 @@ export default function SmartDoseAlarmCard({
     setStatusBanner(
       tr(
         lang,
-        ` تم تأجيل المنبه (غفوة 15 دقيقة) وضبطه ليرن في تمام ${newTime} حتى لو الشاشة مقفولة`,
-        ` Alarm snoozed by 15 minutes and scheduled to ring at ${newTime}`
+        `تم تأجيل المنبه (غفوة 15 دقيقة) وضبطه ليرن في تمام ${newTime} حتى لو الشاشة مقفولة`,
+        `Alarm snoozed by 15 minutes and scheduled to ring at ${newTime}`
       )
     );
   };
@@ -670,7 +670,7 @@ export default function SmartDoseAlarmCard({
   return (
     <section
       className="card"
-      dir={isAr ? 'rtl' : 'ltr'}
+      dir={isAr ? 'rtl': 'ltr'}
       style={{
         background: 'linear-gradient(135deg, #0b192c 0%, #0f293a 55%, #0f172a 100%)',
         color: '#f8fafc',
@@ -715,7 +715,7 @@ export default function SmartDoseAlarmCard({
               >
                  {tr(lang, 'منبه موبايل حقيقي بشاشة رنين كاملة وغفوة', 'FULL-SCREEN PHONE ALARM CLOCK')}
               </span>
-              <h3 style={{ margin: '6px 0 0', color: '#fff', fontSize: '1.25rem' }}>
+              <h3 style={{ margin: '6px 0 0', color: '#fff', fontSize: '1.25rem'}}>
                 {tr(lang, 'منبه الجرعة القادم (مثل منبه الهاتف)', 'Next Dose Phone Alarm')}
               </h3>
             </div>
@@ -724,7 +724,7 @@ export default function SmartDoseAlarmCard({
               onClick={enablePhoneAlarmNow}
               title={tr(lang, 'تفعيل منبه الموبايل المستمر', 'Arm Continuous Phone Alarm')}
               style={{
-                background: state.notificationsEnabled ? '#0a6b4e' : '#1e293b',
+                background: state.notificationsEnabled ? '#0a6b4e': '#1e293b',
                 color: '#fff',
                 border: '1px solid rgba(255, 255, 255, 0.18)',
                 borderRadius: '12px',
@@ -735,8 +735,8 @@ export default function SmartDoseAlarmCard({
               }}
             >
               {state.notificationsEnabled
-                ? tr(lang, ' المنبه مفعّل', ' Phone Alarm ON')
-                : tr(lang, ' تفعيل المنبه الآن', ' Arm Alarm')}
+                ? tr(lang, 'المنبه مفعّل', 'Phone Alarm ON')
+                : tr(lang, 'تفعيل المنبه الآن', 'Arm Alarm')}
             </button>
           </div>
 
@@ -768,16 +768,16 @@ export default function SmartDoseAlarmCard({
                 flexShrink: 0,
               }}
             >
-              <div style={{ fontSize: '1.35rem', fontWeight: 900, color: '#fff', direction: 'ltr' }}>
+              <div style={{ fontSize: '1.35rem', fontWeight: 900, color: '#fff', direction: 'ltr'}}>
                 {state.nextDoseTime}
               </div>
-              <div style={{ fontSize: '0.72rem', color: '#9fd8c6', fontWeight: 800, direction: 'ltr' }}>
+              <div style={{ fontSize: '0.72rem', color: '#9fd8c6', fontWeight: 800, direction: 'ltr'}}>
                 -{countdownText}
               </div>
             </div>
 
-            <div style={{ flex: 1, minWidth: '160px' }}>
-              <label className="small" style={{ color: '#94a3b8', display: 'block', marginBottom: '4px' }}>
+            <div style={{ flex: 1, minWidth: '160px'}}>
+              <label className="small"style={{ color: '#94a3b8', display: 'block', marginBottom: '4px'}}>
                 {tr(lang, 'الدواء وموعد رنين المنبه:', 'Medication & Alarm Time:')}
               </label>
               <input
@@ -796,8 +796,8 @@ export default function SmartDoseAlarmCard({
                   marginBottom: '6px',
                 }}
               />
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <span className="small" style={{ color: '#cbd5e1' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap'}}>
+                <span className="small"style={{ color: '#cbd5e1'}}>
                   {tr(lang, 'ضبط الساعة:', 'Alarm Time:')}
                 </span>
                 <input
@@ -850,12 +850,12 @@ export default function SmartDoseAlarmCard({
               gap: '10px',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-              <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#e2e8f0' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}>
+              <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#e2e8f0'}}>
                  {tr(lang, 'نغمة رنين المنبه وإعدادات الصوت:', 'Phone Alarm Ringtone & Sound:')}
               </span>
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', fontSize: '0.76rem' }}>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer', color: '#cbd5e1' }}>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', fontSize: '0.76rem'}}>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer', color: '#cbd5e1'}}>
                   <input
                     type="checkbox"
                     checked={prefs.voiceReadoutEnabled}
@@ -863,7 +863,7 @@ export default function SmartDoseAlarmCard({
                   />
                   {tr(lang, 'نطق اسم الدواء', 'Voice Readout')}
                 </label>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer', color: '#cbd5e1' }}>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer', color: '#cbd5e1'}}>
                   <input
                     type="checkbox"
                     checked={prefs.vibrationEnabled}
@@ -874,7 +874,7 @@ export default function SmartDoseAlarmCard({
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap'}}>
               <SmartNativeSelect
                 value={prefs.ringtoneId}
                 onChange={(e) => handleRingtoneChange(e.target.value as AlarmRingtoneId)}
@@ -901,7 +901,7 @@ export default function SmartDoseAlarmCard({
                 type="button"
                 onClick={playChimeAndSpeak}
                 style={{
-                  background: isSpeaking ? '#f59e0b' : '#14b8a6',
+                  background: isSpeaking ? '#f59e0b': '#14b8a6',
                   color: '#0f172a',
                   border: 'none',
                   borderRadius: '8px',
@@ -912,13 +912,13 @@ export default function SmartDoseAlarmCard({
                 }}
               >
                 {isSpeaking
-                  ? tr(lang, ' يتحدث...', ' Speaking...')
-                  : tr(lang, ' سماع النغمة والصوت', ' Preview Tone')}
+                  ? tr(lang, 'يتحدث...', 'Speaking...')
+                  : tr(lang, 'سماع النغمة والصوت', 'Preview Tone')}
               </button>
             </div>
 
             {/* Test Full-Screen Phone Alarm Now vs In 5 Seconds */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px'}}>
               <button
                 type="button"
                 onClick={handleLaunchImmediatePhoneAlarm}
@@ -954,13 +954,13 @@ export default function SmartDoseAlarmCard({
               </button>
             </div>
 
-            <div className="small" style={{ color: '#94a3b8' }}>
+            <div className="small"style={{ color: '#94a3b8'}}>
               “{state.doseInstruction}”
             </div>
           </div>
 
           {/* Action Buttons: Dose Taken & Snooze 15 min */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: '10px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: '10px'}}>
             <button
               type="button"
               onClick={handleDoseTaken}
@@ -1011,7 +1011,7 @@ export default function SmartDoseAlarmCard({
           }}
         >
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
               <span
                 style={{
                   background: '#f1f4f8',
@@ -1024,14 +1024,14 @@ export default function SmartDoseAlarmCard({
               >
                  {tr(lang, 'حماية من انتكاس العدوى', '7-DAY COURSE STREAK')}
               </span>
-              <span style={{ color: '#0a6b4e', fontWeight: 600, fontSize: '0.85rem' }}>
+              <span style={{ color: '#0a6b4e', fontWeight: 600, fontSize: '0.85rem'}}>
                  {tr(lang, 'كورس نشط', 'Active Course')}
               </span>
             </div>
             <h3 style={{ margin: '8px 0 4px', color: '#16233a', fontSize: '1.15rem', fontWeight: 600 }}>
               {tr(lang, 'مؤشر إتمام كورس المضاد الحيوي (7 أيام)', '7-Day Antibiotic Course Progress')}
             </h3>
-            <p className="small" style={{ margin: 0, color: '#5b6b80' }}>
+            <p className="small"style={{ margin: 0, color: '#5b6b80'}}>
               {tr(
                 lang,
                 'اضغط على أيام الكورس لتسجيل تقدمك؛ التوقف عند اليوم الثالث يترك البكتيريا الأقوى حية لتتحور!',
@@ -1049,11 +1049,11 @@ export default function SmartDoseAlarmCard({
               padding: '18px',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '10px' }}>
-              <span style={{ fontWeight: 600, fontSize: '0.95rem', color: '#16233a' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '10px'}}>
+              <span style={{ fontWeight: 600, fontSize: '0.95rem', color: '#16233a'}}>
                 {tr(lang, 'نسبة الالتزام بالكورس العلاجي', 'Antibiotic Course Completion Streak')}
               </span>
-              <span style={{ fontSize: '2rem', fontWeight: 600, color: '#0a6b4e' }}>{pct}%</span>
+              <span style={{ fontSize: '2rem', fontWeight: 600, color: '#0a6b4e'}}>{pct}%</span>
             </div>
             <div
               style={{
@@ -1086,24 +1086,24 @@ export default function SmartDoseAlarmCard({
               border: '1px solid #e3e8ef',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '0.82rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '0.82rem'}}>
               <b style={{ color: '#16233a', fontWeight: 600 }}>
                  {tr(lang, `الأيام المكتملة (${completedCount} من 7 أيام)`, `Completed (${completedCount} of 7 days)`)}
               </b>
-              <span style={{ color: '#5b6b80' }}>
+              <span style={{ color: '#5b6b80'}}>
                 {tr(lang, `متبقي ${7 - completedCount} أيام`, `${7 - completedCount} days remaining`)}
               </span>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '8px', textAlign: 'center' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '8px', textAlign: 'center'}}>
               {state.completedDays.slice(0, 7).map((done, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => toggleDay(idx)}
                   style={{
-                    background: done ? '#0a6b4e' : '#f1f4f8',
-                    color: done ? '#ffffff' : '#5b6b80',
-                    border: done ? '1px solid #0a6b4e' : '1px solid #e3e8ef',
+                    background: done ? '#0a6b4e': '#f1f4f8',
+                    color: done ? '#ffffff': '#5b6b80',
+                    border: done ? '1px solid #0a6b4e': '1px solid #e3e8ef',
                     borderRadius: '12px',
                     padding: '10px 4px',
                     cursor: 'pointer',
@@ -1113,10 +1113,10 @@ export default function SmartDoseAlarmCard({
                     gap: '4px',
                   }}
                 >
-                  <span style={{ fontSize: '0.7rem', fontWeight: 600, color: done ? '#ffffff' : '#5b6b80' }}>
+                  <span style={{ fontSize: '0.7rem', fontWeight: 600, color: done ? '#ffffff': '#5b6b80'}}>
                     {isAr ? dayLabelsAr[idx] : dayLabelsEn[idx]}
                   </span>
-                  <span style={{ fontSize: '1.05rem', fontWeight: 900 }}>{done ? '' : ''}</span>
+                  <span style={{ fontSize: '1.05rem', fontWeight: 900 }}>{done ? '': ''}</span>
                 </button>
               ))}
             </div>

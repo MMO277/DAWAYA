@@ -1,6 +1,6 @@
 import { Bilingual } from './types';
 
-export type NpcRole = 'nurse' | 'doctor' | 'patient' | 'pharmacist';
+export type NpcRole = 'nurse'| 'doctor'| 'patient'| 'pharmacist';
 
 export interface NpcDefinition {
   id: NpcRole;
@@ -26,10 +26,10 @@ export interface NpcDefinition {
 export interface ScenarioChoice {
   id: string;
   label: Bilingual;
-  /** Next node ID, or 'END' if this choice concludes the scenario */
+  /** Next node ID, or 'END'if this choice concludes the scenario */
   nextNodeId: string;
   /** Educational safety classification of this decision */
-  quality: 'optimal' | 'caution' | 'unsafe';
+  quality: 'optimal'| 'caution'| 'unsafe';
   /** Immediate feedback shown right after selecting this option */
   immediateFeedback: Bilingual;
   /** Summary of why this decision mattered (displayed in end-of-scenario review) */
@@ -91,7 +91,7 @@ export const SIMULATOR_NPCS: Record<NpcRole, NpcDefinition> = {
     outfitColor: 0x0e9aa7, // Clinical teal scrubs
     accentColor: 0xffffff,
     skinColor: 0xf6d0b1,
-    avatarEmoji: '👩‍⚕️',
+    avatarEmoji: '👩‍⚕',
     defaultGreeting: {
       ar: 'مرحباً بك في محطة التمريض! يمكنك اختيار سيناريو تدريبي أو مراجعة قائمة فحص سلامة الدواء.',
       en: 'Welcome to the Nursing Station! Select a training scenario or review our medication safety checklist.',
@@ -141,7 +141,7 @@ export const SIMULATOR_NPCS: Record<NpcRole, NpcDefinition> = {
     outfitColor: 0xf8fafc, // White lab coat
     accentColor: 0x1d4ed8, // Royal blue tie/scrubs
     skinColor: 0xebbd9b,
-    avatarEmoji: '👨‍⚕️',
+    avatarEmoji: '👨‍⚕',
     defaultGreeting: {
       ar: 'أهلاً بك يا زميلي. تذكر دائماً أن التشخيص السريري الدقيق يسبق أي قرار بصرف مضاد حيوي.',
       en: 'Welcome, colleague. Always remember that thorough clinical evaluation comes before any antibiotic decision.',
@@ -166,7 +166,7 @@ export const SIMULATOR_NPCS: Record<NpcRole, NpcDefinition> = {
     outfitColor: 0x10b981, // Emerald clinical coat
     accentColor: 0xffffff,
     skinColor: 0xf4ccb0,
-    avatarEmoji: '🧑‍⚕️',
+    avatarEmoji: '🧑‍⚕',
     defaultGreeting: {
       ar: 'مرحباً بك في صيدلية المستشفى! نحن هنا للتحقق من المادة الفعالة، الحساسية المتصالبة، وعدم صرف المضادات بدون وصفة.',
       en: 'Welcome to the Hospital Pharmacy! We verify active ingredients, cross-reactivity, and prescription compliance.',
@@ -587,7 +587,7 @@ export const MEDICAL_SIMULATOR_SCENARIOS: MedicalScenario[] = [
       ar: 'خبير أمان الحساسية الدوائية',
       en: 'Allergy Safety Advocate',
     },
-    badgeIcon: '🛡️',
+    badgeIcon: '🛡',
     sources: [
       {
         title: 'Drug Allergies — Diagnosis & Management',
@@ -624,7 +624,7 @@ export const MEDICAL_SIMULATOR_SCENARIOS: MedicalScenario[] = [
     involvedNpcs: ['pharmacist', 'doctor'],
     briefing: {
       ar: 'مراجع في ركن الصيدلية يطلب شراء «حقنة برد» أو مضاد حيوي قوي بدون روشتة طبية بحجة ضيق الوقت. تعاون مع د. مريم لتقديم تثقيف محترم وتوجيهه للمسار الطبي الآمن.',
-      en: 'A visitor at the pharmacy counter requests a "cold injection mix" or strong antibiotic without a prescription to save time. Work with Pharmacist Dr. Mariam to provide respectful education and safe referral.',
+      en: 'A visitor at the pharmacy counter requests a "cold injection mix"or strong antibiotic without a prescription to save time. Work with Pharmacist Dr. Mariam to provide respectful education and safe referral.',
     },
     initialNodeId: 's3_start',
     nodes: {
@@ -638,7 +638,7 @@ export const MEDICAL_SIMULATOR_SCENARIOS: MedicalScenario[] = [
         },
         dialogue: {
           ar: 'يوجد مراجع يطلب صرف مضاد حيوي واسع المجال أو ما يُعرف شعبياً بـ «خلطة/حقنة البرد» بدون وصفة طبية لأنه يريد التعافي سريعاً للعمل. كيف نتعامل مع طلبه بمهنية واحترام؟',
-          en: 'A visitor is asking us to dispense a broad-spectrum antibiotic or a "cold injection cocktail" without a prescription so he can return to work quickly. How should we respond respectfully and safely?',
+          en: 'A visitor is asking us to dispense a broad-spectrum antibiotic or a "cold injection cocktail"without a prescription so he can return to work quickly. How should we respond respectfully and safely?',
         },
         choices: [
           {
@@ -750,7 +750,7 @@ export const MEDICAL_SIMULATOR_SCENARIOS: MedicalScenario[] = [
     },
     educationalTakeaway: {
       ar: 'لا ينبغي أبداً طلب أو صرف المضادات الحيوية (أو ما يُسمى بحقن البرد) من الصيدلية بدون وصفة طبية معتمدة. التثقيف المحترم وتوجيه المريض للفحص الطبي يحميان من التسمم الدوائي والحساسية ومقاومة البكتيريا.',
-      en: 'Antibiotics and unapproved "cold injection mixes" should never be requested or dispensed without a valid prescription. Respectful education and referral to a qualified clinician prevent adverse reactions and antimicrobial resistance.',
+      en: 'Antibiotics and unapproved "cold injection mixes"should never be requested or dispensed without a valid prescription. Respectful education and referral to a qualified clinician prevent adverse reactions and antimicrobial resistance.',
     },
     escalationGuidance: {
       ar: 'استشر الطبيب المختص دائماً قبل البدء بأي مضاد حيوي، والتزم بالقواعد التنظيمية لهيئة الدواء المصرية بعدم صرف المضادات إلا بوصفة طبية.',
@@ -797,7 +797,7 @@ export const MEDICAL_SIMULATOR_SCENARIOS: MedicalScenario[] = [
     involvedNpcs: ['patient', 'nurse', 'pharmacist'],
     briefing: {
       ar: 'يخبرك الأستاذ أحمد أن أحد أفراد أسرته في المنزل يريد تناول بقايا شراب أو كبسولات مضاد حيوي متبقية من كورس علاجي سابق لأن الأعراض تبدو متشابهة. ساعده على اتخاذ القرار الصحيح.',
-      en: 'Mr. Ahmed tells you a family member at home wants to take leftover antibiotic capsules/syrup from a previous illness because the symptoms "look similar." Guide him toward safe practices.',
+      en: 'Mr. Ahmed tells you a family member at home wants to take leftover antibiotic capsules/syrup from a previous illness because the symptoms "look similar."Guide him toward safe practices.',
     },
     initialNodeId: 's4_start',
     nodes: {
@@ -965,7 +965,7 @@ export const MEDICAL_SIMULATOR_SCENARIOS: MedicalScenario[] = [
       ar: 'حامي الأسرة والبيئة',
       en: 'Home & Eco Safety Champion',
     },
-    badgeIcon: '♻️',
+    badgeIcon: '♻',
     sources: [
       {
         title: 'Where and How to Dispose of Unused Medicines',
@@ -1065,7 +1065,7 @@ export const MEDICAL_SIMULATOR_SCENARIOS: MedicalScenario[] = [
         },
         dialogue: {
           ar: 'اسمي أحمد محمود، وهذا سواري الطبي.. وبالمناسبة أنا أرتدي أيضاً سوار تنبيه أحمر مكتوب عليه «حساسية موثقة من البنسلين»، بينما تذكرة الدواء التي بيدك مكتوب فيها مضاد حيوي من فئة البنسلين عن طريق الخطأ! ماذا ستفعل؟',
-          en: 'My name is Ahmed Mahmoud, here is my ID wristband... and notice I am wearing a red allergy band stating "Documented Penicillin Allergy," while the chart order shows a penicillin-class antibiotic! What will you do?',
+          en: 'My name is Ahmed Mahmoud, here is my ID wristband... and notice I am wearing a red allergy band stating "Documented Penicillin Allergy,"while the chart order shows a penicillin-class antibiotic! What will you do?',
         },
         choices: [
           {

@@ -55,10 +55,10 @@ export default function RouteSeoManager() {
     // The canonical has to be the live URL of the page it is on. window.location.origin is
     // whichever host actually served it (production, a preview deployment, or a custom
     // domain later), so it can never point at a URL that 404s.
-    const origin = typeof window !== 'undefined' ? window.location.origin : BASE_ORIGIN;
+    const origin = typeof window !== 'undefined'? window.location.origin : BASE_ORIGIN;
     // /partners and /pharmacies render the same directory; the canonical keeps the
     // duplicate route from competing with the one in the sitemap.
-    const canonicalPath = CANONICAL_OVERRIDES[pathname] || (pathname === '/' ? '/' : pathname);
+    const canonicalPath = CANONICAL_OVERRIDES[pathname] || (pathname === '/'? '/': pathname);
     const canonicalUrl = `${origin}${canonicalPath}`;
 
     let canonicalEl = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
@@ -70,7 +70,7 @@ export default function RouteSeoManager() {
     canonicalEl.setAttribute('href', canonicalUrl);
 
     const html = document.documentElement;
-    if (html.dataset.ssr === 'medicine' && html.dataset.ssrPath === pathname) return;
+    if (html.dataset.ssr === 'medicine'&& html.dataset.ssrPath === pathname) return;
 
     if (pathname.startsWith('/medicine/')) {
       const slug = decodeURIComponent(pathname.slice('/medicine/'.length)).replace(/-/g, ' ');

@@ -16,7 +16,7 @@ import {
 import { auth, db, configured } from './firebase';
 import { DeltaDoc, pullCommerceDeltas } from './commerceDeltaSync';
 
-export type RetailUnit = 'box' | 'strip' | 'tablet';
+export type RetailUnit = 'box'| 'strip'| 'tablet';
 export type OrderStatus =
   | 'pending'
   | 'awaiting_customer'
@@ -32,7 +32,7 @@ export type OrderStatus =
 
 /**
  * Statuses that still belong to a pharmacy's working list.
- * `awaiting_customer` stays here: the pharmacy still has stock set aside for it
+ * `awaiting_customer`stays here: the pharmacy still has stock set aside for it
  * until the customer answers.
  */
 export const ACTIVE_ORDER_STATUSES: OrderStatus[] = [
@@ -44,9 +44,9 @@ export const ACTIVE_ORDER_STATUSES: OrderStatus[] = [
 ];
 
 /** The customer's answer to a reduced order (missing lines or a substitute). */
-export type CustomerApproval = 'pending' | 'approved' | 'declined';
+export type CustomerApproval = 'pending'| 'approved'| 'declined';
 
-export type StockMovementType = 'receive' | 'online' | 'offline' | 'return';
+export type StockMovementType = 'receive'| 'online'| 'offline'| 'return';
 
 export interface DawayaFeatureFlags {
   unifiedPharmacyPrices: boolean;
@@ -139,7 +139,7 @@ export interface WarehousePurchaseOrder {
   warehouseName: string;
   items: WarehousePurchaseOrderLine[];
   totalNetEgp: number;
-  status: 'sent' | 'confirmed' | 'dispatched' | 'received' | 'rejected';
+  status: 'sent'| 'confirmed'| 'dispatched'| 'received'| 'rejected';
   note?: string;
   createdAt: number;
   updatedAt?: number;
@@ -172,7 +172,7 @@ export interface UnifiedCartItem {
   customBoxPrice?: number;
 }
 
-export type OrderItemAvailability = 'available' | 'unavailable' | 'alternative';
+export type OrderItemAvailability = 'available'| 'unavailable'| 'alternative';
 
 export interface OrderLineItem {
   medId: string;
@@ -200,7 +200,7 @@ export interface OrderLineSummary {
  * One place that turns order lines into money, so the pharmacy screen, the
  * confirm action and the courier screen can never disagree about the total.
  * Alternative lines are still sold (the substitute is handed over), so only
- * `unavailable` lines are dropped from the charge.
+ * `unavailable`lines are dropped from the charge.
  */
 export function summarizeOrderLines(items: OrderLineItem[]): OrderLineSummary {
   let gross = 0;
@@ -229,7 +229,7 @@ export function summarizeOrderLines(items: OrderLineItem[]): OrderLineSummary {
 
 export interface OrderChatMessage {
   id?: string;
-  sender: 'patient' | 'pharmacist';
+  sender: 'patient'| 'pharmacist';
   text: string;
   time: string;
   sentAt?: number;
@@ -269,9 +269,9 @@ export interface DawayaCommerceOrder {
   seenAt?: number;
   pickedUpAt?: number;
   deliveredAt?: number;
-  deliveredBy?: 'pharmacy' | 'courier' | string;
+  deliveredBy?: 'pharmacy'| 'courier'| string;
   cancelledAt?: number;
-  cancelledBy?: 'patient' | 'pharmacy' | string;
+  cancelledBy?: 'patient'| 'pharmacy'| string;
   /** The customer's one-tap rating after delivery, shown in the pharmacy's report. */
   rating?: { stars: number; note?: string; at: number };
   items: OrderLineItem[];
@@ -322,7 +322,7 @@ export interface RxQuoteThread {
   chainId?: string;
   prescriptionImageUrl?: string;
   quotedTotalEgp?: number;
-  status: 'waiting_pharmacist' | 'quoted' | 'approved';
+  status: 'waiting_pharmacist'| 'quoted'| 'approved';
   createdAt?: number;
   updatedAt?: number;
   messages: OrderChatMessage[];
@@ -331,7 +331,7 @@ export interface RxQuoteThread {
 
 export interface PromoCodeRule {
   code: string;
-  scope: 'all' | string;
+  scope: 'all'| string;
   ownerLabel: string;
   discountPct: number;
   maxUsesPerUser: number;
@@ -358,7 +358,7 @@ export interface PharmacyRoleBinding {
   id: string;
   name: string;
   email: string;
-  role: 'chain_owner' | 'pharmacy_owner' | 'courier' | 'customer';
+  role: 'chain_owner'| 'pharmacy_owner'| 'courier'| 'customer';
   pharmacyId: string;
   chainId?: string;
   chainName?: string;
@@ -566,7 +566,7 @@ export function getCommerceState(): DawayaCommerceState {
         const objectKeys = ['unitRules', 'inventories', 'stockLedger', 'sheetMappings', 'orderContacts'] as const;
         for (const key of objectKeys) {
           const val = (memoryState as any)[key];
-          if (!val || typeof val !== 'object' || Array.isArray(val)) (memoryState as any)[key] = {};
+          if (!val || typeof val !== 'object'|| Array.isArray(val)) (memoryState as any)[key] = {};
         }
         return memoryState;
       }
@@ -683,7 +683,7 @@ export async function ensureOrderContacts(orderIds: string[]): Promise<void> {
   };
 
   // One query per ten orders instead of one read per order. Firestore answers a
-  // documentId `in` query in a single round trip and bills one read per document
+  // documentId `in`query in a single round trip and bills one read per document
   // returned, not per order asked about.
   const CHUNK = 10;
   for (let i = 0; i < wanted.length; i += CHUNK) {
@@ -1063,7 +1063,7 @@ function mergePharmacyRows(rows: DeltaDoc[]): void {
         name: d.name || id,
         ownerName: d.ownerName || '',
         city: d.city || '',
-        deliveryFee: typeof d.deliveryFee === 'number' ? d.deliveryFee : 0,
+        deliveryFee: typeof d.deliveryFee === 'number'? d.deliveryFee : 0,
         allowLooseMarkup: Boolean(d.allowLooseMarkup),
       });
       if (d.unitRules) nextRules[id] = d.unitRules;
@@ -1236,7 +1236,7 @@ export function startCommerceRealtimeSync(): void {
           ...prev,
           featureFlags: d.featureFlags ? { ...prev.featureFlags, ...d.featureFlags } : prev.featureFlags,
           salesSettings: d.salesSettings ? { ...DEFAULT_SALES_SETTINGS, ...d.salesSettings } : prev.salesSettings,
-          maxMarkupCapPct: typeof d.maxMarkupCapPct === 'number' ? d.maxMarkupCapPct : prev.maxMarkupCapPct,
+          maxMarkupCapPct: typeof d.maxMarkupCapPct === 'number'? d.maxMarkupCapPct : prev.maxMarkupCapPct,
           roleBindings: Array.isArray(d.roleBindings) && d.roleBindings.length > 0 ? d.roleBindings : prev.roleBindings,
         }));
       },
@@ -1472,11 +1472,11 @@ export interface ServerStockReturnResult {
 
 /**
  * Same call as requestServerStockReturn, but keeps the endpoint's answer so the caller can
- * tell "the shelf was restored" from "the order was not cancelled yet when the server looked".
+ * tell "the shelf was restored"from "the order was not cancelled yet when the server looked".
  */
 export async function requestServerStockReturnDetailed(
   orderId: string,
-  kind: 'return' | 'cancel'
+  kind: 'return'| 'cancel'
 ): Promise<ServerStockReturnResult> {
   const failed: ServerStockReturnResult = { ok: false, applied: false, already: false };
   try {
@@ -1485,7 +1485,7 @@ export async function requestServerStockReturnDetailed(
     const token = await user.getIdToken();
     const resp = await fetch('/api/stock-return', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`},
       body: JSON.stringify({ orderId, kind }),
     });
     let body: { applied?: unknown; already?: unknown; reason?: unknown } | null = null;
@@ -1498,7 +1498,7 @@ export async function requestServerStockReturnDetailed(
       ok: resp.ok,
       applied: body?.applied === true,
       already: body?.already === true,
-      reason: typeof body?.reason === 'string' ? body.reason : undefined,
+      reason: typeof body?.reason === 'string'? body.reason : undefined,
     };
   } catch {
     return failed;
@@ -1507,7 +1507,7 @@ export async function requestServerStockReturnDetailed(
 
 export async function requestServerStockReturn(
   orderId: string,
-  kind: 'return' | 'cancel'
+  kind: 'return'| 'cancel'
 ): Promise<boolean> {
   const result = await requestServerStockReturnDetailed(orderId, kind);
   return result.ok;
@@ -1541,11 +1541,11 @@ export function formatShelfBreakdown(
   const tabs = rem % c.tabsPerStrip;
   return [
     `${boxes} علبة`,
-    strips > 0 ? `${strips} شريط` : '',
-    tabs > 0 ? `${tabs} حباية` : '',
+    strips > 0 ? `${strips} شريط`: '',
+    tabs > 0 ? `${tabs} حباية`: '',
   ]
     .filter(Boolean)
-    .join(' + ');
+    .join('+ ');
 }
 
 export function isValidEgyptianMobile(phone: string): boolean {
@@ -1567,7 +1567,7 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
   const { uid, role, pharmacyId } = opts;
   if (!uid) return () => {};
 
-  const isAdmin = role === 'owner' || role === 'super_admin' || role === 'admin';
+  const isAdmin = role === 'owner'|| role === 'super_admin'|| role === 'admin';
   const unsubs: Unsubscribe[] = [];
 
   const mergeOrders = (incoming: DawayaCommerceOrder[], removedIds: string[] = []) => {
@@ -1619,7 +1619,7 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
             const fromCache = Boolean(snap?.metadata?.fromCache);
             if (!fromCache && typeof snap.docChanges === 'function') {
               for (const ch of snap.docChanges()) {
-                if (ch && ch.type === 'removed' && ch.doc?.id) removedIds.push(ch.doc.id);
+                if (ch && ch.type === 'removed'&& ch.doc?.id) removedIds.push(ch.doc.id);
               }
             }
           } catch {
@@ -1666,7 +1666,7 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
     }
 
     // 3. If courier, subscribe to orders assigned to this courier. The rules scope a
-    // courier to `courierUid` (the courier's own login), while `courierId` is the
+    // courier to `courierUid`(the courier's own login), while `courierId`is the
     // pharmacy's internal record id, so filtering on it returned nothing.
     if (role === 'courier') {
       attachOrderQuery(query(collection(db, COL_ORDERS), where('courierUid', '==', uid)));

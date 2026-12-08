@@ -53,8 +53,8 @@ export default function DawayaWriteFailureBanner() {
         boxShadow: '0 12px 34px rgba(15, 23, 42, 0.35)',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
-        <div style={{ fontWeight: 900, fontSize: '0.86rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px'}}>
+        <div style={{ fontWeight: 900, fontSize: '0.86rem'}}>
           تغيير ما اتحفظش على السيرفر — العملية اترفضت
         </div>
         <button
@@ -80,7 +80,7 @@ export default function DawayaWriteFailureBanner() {
             {f.message}{' '}
             <span style={{ opacity: 0.8, fontWeight: 700 }}>
               ({SCOPE_LABELS[f.scope] || f.scope}
-              {f.target ? `: ${f.target}` : ''})
+              {f.target ? `: ${f.target}`: ''})
             </span>
           </li>
         ))}

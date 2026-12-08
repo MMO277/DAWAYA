@@ -27,7 +27,7 @@ export class DawayaErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
       retryCount: 0,
       lastErrorText: '',
       showDebug:
-        typeof window !== 'undefined' &&
+        typeof window !== 'undefined'&&
         (() => {
           try {
             return (
@@ -50,7 +50,7 @@ export class DawayaErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
 
   componentDidUpdate(prevProps: ErrorBoundaryProps): void {
     if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
-      this.setState({ hasError: false, retryCount: 0, lastErrorText: '' });
+      this.setState({ hasError: false, retryCount: 0, lastErrorText: ''});
     }
   }
 
@@ -72,7 +72,7 @@ export class DawayaErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
 
   private onUnhandledRejection = (event: PromiseRejectionEvent): void => {
     const reason: any = event && (event as any).reason;
-    const msg = reason && (reason.message || reason.name) ? `${reason.name || 'Error'}: ${reason.message || ''}` : String(reason);
+    const msg = reason && (reason.message || reason.name) ? `${reason.name || 'Error'}: ${reason.message || ''}`: String(reason);
     this.setState({ lastErrorText: msg.slice(0, 180) });
   };
 
@@ -96,9 +96,9 @@ export class DawayaErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
     if (this.state.hasError) {
       if (this.state.retryCount < 1) return null;
       return (
-        <main className="wrap narrow" dir="rtl" style={{ paddingBlock: '28px', textAlign: 'center' }}>
-          <div className="card stack" style={{ alignItems: 'center', gap: '10px', padding: '20px' }}>
-            <strong style={{ color: '#0D1F38' }}>تعذّر تحميل هذا القسم</strong>
+        <main className="wrap narrow"dir="rtl"style={{ paddingBlock: '28px', textAlign: 'center'}}>
+          <div className="card stack"style={{ alignItems: 'center', gap: '10px', padding: '20px'}}>
+            <strong style={{ color: '#0D1F38'}}>تعذّر تحميل هذا القسم</strong>
             {this.state.lastErrorText && this.state.showDebug ? (
               <code
                 dir="ltr"
@@ -117,11 +117,11 @@ export class DawayaErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
                 {this.state.lastErrorText}
               </code>
             ) : null}
-            <div className="stack" style={{ flexDirection: 'row', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <div className="stack"style={{ flexDirection: 'row', gap: '8px', flexWrap: 'wrap', justifyContent: 'center'}}>
               <button
                 type="button"
                 className="btn small"
-                onClick={() => this.setState({ hasError: false, retryCount: 0, lastErrorText: '' })}
+                onClick={() => this.setState({ hasError: false, retryCount: 0, lastErrorText: ''})}
               >
                 إعادة المحاولة
               </button>
@@ -130,7 +130,7 @@ export class DawayaErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
                 className="btn small secondary"
                 onClick={() => {
                   if (typeof window !== 'undefined') {
-                    if ('caches' in window) {
+                    if ('caches'in window) {
                       caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))).finally(() => window.location.reload());
                     } else {
                       window.location.reload();

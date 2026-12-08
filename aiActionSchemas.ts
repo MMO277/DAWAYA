@@ -39,12 +39,12 @@ export type AiActionType =
   | 'show_medical_documents'
   | 'summarize_health_records';
 
-export type AiActionRiskLevel = 'read_only' | 'confirmation_required';
+export type AiActionRiskLevel = 'read_only'| 'confirmation_required';
 
 export interface AddChronicConditionArgs {
   conditionName: string;
   evidenceStatus: EvidenceStatus;
-  source: 'patient_chat' | 'manual_entry' | 'medical_document' | 'clinician_verified';
+  source: 'patient_chat'| 'manual_entry'| 'medical_document'| 'clinician_verified';
   diagnosedDate?: string;
   notes?: string;
 }
@@ -70,7 +70,7 @@ export interface UpdateVitalsArgs {
   displayName?: string;
   age?: string;
   weightKg?: string;
-  gender?: 'male' | 'female' | '';
+  gender?: 'male'| 'female'| '';
   bloodType?: string;
   emergencyContact?: string;
   pregnancyStatus?: PregnancyLactationStatus;
@@ -82,26 +82,26 @@ export interface AddMedicationArgs {
   drugName: string;
   activeIngredients?: string;
   prescribedDose: string;
-  route: 'oral' | 'suspension' | 'injection' | 'topical' | '';
-  frequency: 'once_daily' | 'twice_daily' | 'thrice_daily' | 'four_times_daily' | '';
+  route: 'oral'| 'suspension'| 'injection'| 'topical'| '';
+  frequency: 'once_daily'| 'twice_daily'| 'thrice_daily'| 'four_times_daily'| '';
   durationDays?: number | null;
-  status: 'active' | 'completed' | 'discontinued';
+  status: 'active'| 'completed'| 'discontinued';
   evidenceStatus: EvidenceStatus;
-  source: 'patient_chat' | 'manual_entry' | 'prescription_ocr' | 'clinician_verified';
+  source: 'patient_chat'| 'manual_entry'| 'prescription_ocr'| 'clinician_verified';
   notes?: string;
 }
 
 export interface RemoveMedicationArgs {
   drugName: string;
-  mode?: 'delete' | 'discontinue';
+  mode?: 'delete'| 'discontinue';
 }
 
 export interface AddPrescriptionItemArgs {
   antibioticId?: string;
   medicineName: string;
   prescribedDose: string;
-  route: 'oral' | 'suspension' | 'injection' | 'topical' | '';
-  frequency: 'once_daily' | 'twice_daily' | 'thrice_daily' | 'four_times_daily' | '';
+  route: 'oral'| 'suspension'| 'injection'| 'topical'| '';
+  frequency: 'once_daily'| 'twice_daily'| 'thrice_daily'| 'four_times_daily'| '';
   durationDays: number | null;
   firstDoseTime?: string;
   doseTimes?: string[];
@@ -123,15 +123,15 @@ export interface AddPrescriptionArgs {
 export interface UpdatePrescriptionStatusArgs {
   prescriptionId?: string;
   medicineName?: string;
-  newStatus: 'verified_by_patient' | 'needs_clarification' | 'completed' | 'discontinued';
+  newStatus: 'verified_by_patient'| 'needs_clarification'| 'completed'| 'discontinued';
   notes?: string;
 }
 
 export interface CreateReminderArgs {
   medicineName: string;
   prescribedDose: string;
-  route: 'oral' | 'suspension' | 'injection' | 'topical';
-  frequency: 'once_daily' | 'twice_daily' | 'thrice_daily' | 'four_times_daily';
+  route: 'oral'| 'suspension'| 'injection'| 'topical';
+  frequency: 'once_daily'| 'twice_daily'| 'thrice_daily'| 'four_times_daily';
   doseTimes: string[]; // HH:mm 24-hour strings
   durationDays: number;
   startDate: string; // YYYY-MM-DD
@@ -142,7 +142,7 @@ export interface UpdateReminderArgs {
   scheduleId?: string;
   medicineName?: string;
   newDoseTimes?: string[];
-  newFrequency?: 'once_daily' | 'twice_daily' | 'thrice_daily' | 'four_times_daily';
+  newFrequency?: 'once_daily'| 'twice_daily'| 'thrice_daily'| 'four_times_daily';
   newDurationDays?: number;
   notes?: string;
 }
@@ -254,12 +254,12 @@ export function normalizeHHMM(raw: unknown): string | null {
     const m = matchAmPm[2] ? parseInt(matchAmPm[2], 10) : 0;
     const period = matchAmPm[3].toLowerCase();
     const isPm =
-      period === 'pm' ||
+      period === 'pm'||
       period.startsWith('م') ||
       period.includes('ليل') ||
       period.includes('عصر') ||
       period.includes('ظهر');
-    const isAm = period === 'am' || period.startsWith('ص') || period.includes('صبح');
+    const isAm = period === 'am'|| period.startsWith('ص') || period.includes('صبح');
     if (h >= 1 && h <= 12 && m >= 0 && m <= 59) {
       if (isPm && h < 12) h += 12;
       if (isAm && h === 12) h = 0;
@@ -277,7 +277,7 @@ export function validateActionArguments<K extends AiActionType>(
   const errorsEn: string[] = [];
   const missingFields: string[] = [];
 
-  if (!rawArgs || typeof rawArgs !== 'object' || Array.isArray(rawArgs)) {
+  if (!rawArgs || typeof rawArgs !== 'object'|| Array.isArray(rawArgs)) {
     return {
       valid: false,
       errorsAr: ['معلش، بيانات الطلب مش واضحة أو ناقصة.'],
@@ -475,7 +475,7 @@ export function validateActionArguments<K extends AiActionType>(
       const route = VALID_ROUTES.has(a.route) ? a.route : '';
       const frequency = VALID_FREQS.has(a.frequency) ? a.frequency : '';
       const durationDays =
-        typeof a.durationDays === 'number' && a.durationDays >= 1 && a.durationDays <= 60
+        typeof a.durationDays === 'number'&& a.durationDays >= 1 && a.durationDays <= 60
           ? Math.round(a.durationDays)
           : null;
 
@@ -515,7 +515,7 @@ export function validateActionArguments<K extends AiActionType>(
       }
       const sanitized: RemoveMedicationArgs = {
         drugName,
-        mode: a.mode === 'discontinue' ? 'discontinue' : 'delete',
+        mode: a.mode === 'discontinue'? 'discontinue': 'delete',
       };
       return {
         valid: errorsAr.length === 0,
@@ -540,7 +540,7 @@ export function validateActionArguments<K extends AiActionType>(
         const route = VALID_ROUTES.has(item?.route) ? item.route : '';
         const frequency = VALID_FREQS.has(item?.frequency) ? item.frequency : '';
         const durationDays =
-          typeof item?.durationDays === 'number' &&
+          typeof item?.durationDays === 'number'&&
           !isNaN(item.durationDays) &&
           item.durationDays >= 1 &&
           item.durationDays <= 60
@@ -670,11 +670,11 @@ export function validateActionArguments<K extends AiActionType>(
         ? a.route
         : 'oral';
       const durationDays =
-        typeof a.durationDays === 'number' && a.durationDays >= 1 && a.durationDays <= 60
+        typeof a.durationDays === 'number'&& a.durationDays >= 1 && a.durationDays <= 60
           ? Math.round(a.durationDays)
           : 5;
       const startDate =
-        typeof a.startDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(a.startDate)
+        typeof a.startDate === 'string'&& /^\d{4}-\d{2}-\d{2}$/.test(a.startDate)
           ? a.startDate
           : new Date().toISOString().split('T')[0];
 
@@ -718,7 +718,7 @@ export function validateActionArguments<K extends AiActionType>(
         ['once_daily', 'twice_daily', 'thrice_daily', 'four_times_daily'].includes(a.newFrequency)
           ? { newFrequency: a.newFrequency }
           : {}),
-        ...(typeof a.newDurationDays === 'number' &&
+        ...(typeof a.newDurationDays === 'number'&&
         a.newDurationDays >= 1 &&
         a.newDurationDays <= 60
           ? { newDurationDays: Math.round(a.newDurationDays) }
@@ -763,7 +763,7 @@ export function validateActionArguments<K extends AiActionType>(
         : 'other';
       const fileName = sanitizeText(a.fileName, 120) || 'document.jpg';
       const mimeType = sanitizeText(a.mimeType, 60) || 'image/jpeg';
-      const fileSize = typeof a.fileSize === 'number' && a.fileSize >= 0 ? a.fileSize : 0;
+      const fileSize = typeof a.fileSize === 'number'&& a.fileSize >= 0 ? a.fileSize : 0;
       const extractedSummary = sanitizeText(a.extractedSummary, 1000);
       const extractedFields: Record<string, string> = {};
       if (a.extractedFields && typeof a.extractedFields === 'object') {
@@ -780,9 +780,9 @@ export function validateActionArguments<K extends AiActionType>(
         fileName,
         mimeType,
         fileSize,
-        ...(typeof a.previewDataUrl === 'string' ? { previewDataUrl: a.previewDataUrl } : {}),
-        ...(typeof a.storagePath === 'string' ? { storagePath: sanitizeText(a.storagePath, 250) } : {}),
-        ...(typeof a.downloadUrl === 'string' ? { downloadUrl: a.downloadUrl } : {}),
+        ...(typeof a.previewDataUrl === 'string'? { previewDataUrl: a.previewDataUrl } : {}),
+        ...(typeof a.storagePath === 'string'? { storagePath: sanitizeText(a.storagePath, 250) } : {}),
+        ...(typeof a.downloadUrl === 'string'? { downloadUrl: a.downloadUrl } : {}),
         extractedSummary,
         extractedFields,
         unreadableFields,
@@ -809,7 +809,7 @@ export function validateActionArguments<K extends AiActionType>(
     default: {
       const sanitized: ReadQueryArgs = {
         ...(a.filterText ? { filterText: sanitizeText(a.filterText, 100) } : {}),
-        ...(typeof a.limit === 'number' && a.limit >= 1 && a.limit <= 50
+        ...(typeof a.limit === 'number'&& a.limit >= 1 && a.limit <= 50
           ? { limit: Math.round(a.limit) }
           : {}),
       };

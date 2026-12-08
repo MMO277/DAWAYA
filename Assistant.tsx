@@ -132,7 +132,7 @@ function isWarnLine(value: string): boolean {
   return /^\s*(||)/u.test(String(value));
 }
 
-type ProseBlock = { kind: 'p' | 'h' | 'lead' | 'ol' | 'ul' | 'warn'; lines: string[] };
+type ProseBlock = { kind: 'p'| 'h'| 'lead'| 'ol'| 'ul'| 'warn'; lines: string[] };
 
 /** Splits model text into blocks a reader can scan: headings, lead lines,
  *  lists and paragraphs. Presentation only, the words are untouched. */
@@ -219,8 +219,8 @@ function FormattedClinicalText({ text }: { text: string }) {
       {splitProse(text).map((b, i) => {
         if (b.kind === 'warn') {
           return (
-            <div className="ds-note ds-note--warn" key={i}>
-              <Icon name="triangleAlert" size={16} />
+            <div className="ds-note ds-note--warn"key={i}>
+              <Icon name="triangleAlert"size={16} />
               <p>
                 <Inline text={b.lines.join(' ')} />
               </p>
@@ -229,21 +229,21 @@ function FormattedClinicalText({ text }: { text: string }) {
         }
         if (b.kind === 'h') {
           return (
-            <h3 className="ds-prose-h" key={i}>
+            <h3 className="ds-prose-h"key={i}>
               <Inline text={b.lines[0]} />
             </h3>
           );
         }
         if (b.kind === 'lead') {
           return (
-            <p className="ds-prose-p" key={i}>
+            <p className="ds-prose-p"key={i}>
               <strong>{b.lines[0]}:</strong> <Inline text={b.lines[1]} />
             </p>
           );
         }
         if (b.kind === 'ol') {
           return (
-            <ol className="ds-ol" key={i}>
+            <ol className="ds-ol"key={i}>
               {b.lines.map((l, j) => (
                 <li key={j}>
                   <Inline text={l} />
@@ -254,7 +254,7 @@ function FormattedClinicalText({ text }: { text: string }) {
         }
         if (b.kind === 'ul') {
           return (
-            <ul className="ds-ul" key={i}>
+            <ul className="ds-ul"key={i}>
               {b.lines.map((l, j) => (
                 <li key={j}>
                   <Inline text={l} />
@@ -264,7 +264,7 @@ function FormattedClinicalText({ text }: { text: string }) {
           );
         }
         return (
-          <p className="ds-prose-p" key={i}>
+          <p className="ds-prose-p"key={i}>
             <Inline text={b.lines.join(' ')} />
           </p>
         );
@@ -317,7 +317,7 @@ export default function Assistant() {
   const smartActionChips = useMemo(() => getSmartAssistantActionChips(lang), [lang]);
 
   useEffect(() => {
-    end.current?.scrollIntoView({ block: 'nearest' });
+    end.current?.scrollIntoView({ block: 'nearest'});
   }, [msgs, loading, uploadProgress]);
 
   useEffect(() => {
@@ -432,7 +432,7 @@ export default function Assistant() {
       return;
     }
 
-    const date = new Date().toLocaleDateString(isAr ? 'ar-EG' : 'en-GB');
+    const date = new Date().toLocaleDateString(isAr ? 'ar-EG': 'en-GB');
     setMsgs((m) => [...m, { id: `msg-${Date.now()}-u`, who: 'me', text, date }]);
     setQ('');
     setLoading(true);
@@ -535,8 +535,8 @@ export default function Assistant() {
       if (matchedDbItems.length > 0) {
         const linesDb = matchedDbItems.map((it) => {
           const alts = getDawayaClassifiedAlternatives(it, 3).exactEquivalents;
-          const altStr = alts.length > 0 ? ` | بدائل مطابقة أرخص: ${alts.map((a) => `${a.a || a.n} (${a.p || ''} ج.م)`).join('، ')}` : '';
-          return `- الدواء المسجل بقاعدة دوايا: ${it.a || it.n} (${it.n}) | المادة الفعالة: ${it.g || 'راجع العبوة'} | التركيز: ${it.s || ''} | الشكل: ${it.f || ''} | السعر الرسمي: ${it.p ? it.p + ' ج.م' : 'غير مسعر'} | الفئة: ${it.d || ''}${altStr}`;
+          const altStr = alts.length > 0 ? `| بدائل مطابقة أرخص: ${alts.map((a) => `${a.a || a.n} (${a.p || ''} ج.م)`).join('، ')}`: '';
+          return `- الدواء المسجل بقاعدة دوايا: ${it.a || it.n} (${it.n}) | المادة الفعالة: ${it.g || 'راجع العبوة'} | التركيز: ${it.s || ''} | الشكل: ${it.f || ''} | السعر الرسمي: ${it.p ? it.p + 'ج.م': 'غير مسعر'} | الفئة: ${it.d || ''}${altStr}`;
         });
         dbDrugContext = `\n[بيانات الدواء الرسمية من قاعدة بيانات دوايا (26,572 دواء):\n${linesDb.join('\n')}]`;
       }
@@ -605,8 +605,8 @@ export default function Assistant() {
     const directDbHit = findDawayaIndexItemSync(text) || text.split(/[\s،,.؟?+\-/]+/).filter((w) => w.length >= 4).map((w) => findDawayaIndexItemSync(w)).find(Boolean) || null;
     const dbFallbackText = directDbHit
       ? (isAr
-          ? ` بيانات الدواء من موسوعة دوايا الرسمية:\n• الاسم التجاري: ${directDbHit.a || directDbHit.n} (${directDbHit.n})\n• المادة الفعالة: ${directDbHit.g || 'راجع النشرة الداخلية'}\n• التركيز والشكل: ${directDbHit.s || ''} (${directDbHit.f || ''})\n• الاستخدام والفئة: ${directDbHit.d || 'مستحضر دوائي معتمد'}\n• السعر الرسمي في مصر: ${directDbHit.p ? directDbHit.p + ' ج.م' : 'غير مسعّر'}`
-          : ` Official DAWAYA Drug Record:\n• Brand Name: ${directDbHit.n} (${directDbHit.a || ''})\n• Active Ingredient: ${directDbHit.g || 'See leaflet'}\n• Strength & Form: ${directDbHit.s || ''} (${directDbHit.f || ''})\n• Official Price: ${directDbHit.p ? directDbHit.p + ' EGP' : 'N/A'}`)
+          ? `بيانات الدواء من موسوعة دوايا الرسمية:\n• الاسم التجاري: ${directDbHit.a || directDbHit.n} (${directDbHit.n})\n• المادة الفعالة: ${directDbHit.g || 'راجع النشرة الداخلية'}\n• التركيز والشكل: ${directDbHit.s || ''} (${directDbHit.f || ''})\n• الاستخدام والفئة: ${directDbHit.d || 'مستحضر دوائي معتمد'}\n• السعر الرسمي في مصر: ${directDbHit.p ? directDbHit.p + 'ج.م': 'غير مسعّر'}`
+          : `Official DAWAYA Drug Record:\n• Brand Name: ${directDbHit.n} (${directDbHit.a || ''})\n• Active Ingredient: ${directDbHit.g || 'See leaflet'}\n• Strength & Form: ${directDbHit.s || ''} (${directDbHit.f || ''})\n• Official Price: ${directDbHit.p ? directDbHit.p + 'EGP': 'N/A'}`)
       : '';
     const colloquialFallback = contextualResult.handledFast
       ? contextualResult.replyText
@@ -633,7 +633,7 @@ export default function Assistant() {
     if (fileList.length === 0 || loading) return;
 
     const file = fileList[0];
-    const date = new Date().toLocaleDateString(isAr ? 'ar-EG' : 'en-GB');
+    const date = new Date().toLocaleDateString(isAr ? 'ar-EG': 'en-GB');
     const validation = validateMedicalUploadFile(file);
     if (!validation.valid) {
       setMsgs((m) => [
@@ -662,8 +662,8 @@ export default function Assistant() {
           id: `msg-${Date.now()}-file-user`,
           who: 'me',
           text: isAr
-            ? ` رفعت مستند (${multiCompressed.pageCount} صفحة): ${multiCompressed.combinedFileName}`
-            : ` Attached medical document (${multiCompressed.pageCount} page(s)): ${multiCompressed.combinedFileName}`,
+            ? `رفعت مستند (${multiCompressed.pageCount} صفحة): ${multiCompressed.combinedFileName}`
+            : `Attached medical document (${multiCompressed.pageCount} page(s)): ${multiCompressed.combinedFileName}`,
           attachmentPreviewUrl: multiCompressed.previewDataUrl,
           attachmentFileName: multiCompressed.combinedFileName,
           date,
@@ -728,8 +728,8 @@ export default function Assistant() {
           id: `msg-${Date.now()}-doc-fail`,
           who: 'bot',
           text: isAr
-            ? ' تعذّر قراءة الصورة بوضوح. يُرجى إعادة تصويرها في إضاءة أفضل.'
-            : ' Could not analyze the attached image. Please try again with a clearer image.',
+            ? 'تعذّر قراءة الصورة بوضوح. يُرجى إعادة تصويرها في إضاءة أفضل.'
+            : 'Could not analyze the attached image. Please try again with a clearer image.',
           date,
           isAi: true,
         },
@@ -776,7 +776,7 @@ export default function Assistant() {
           ...m,
           actionProposal: {
             ...effectiveProposal,
-            status: execResult.success ? 'confirmed_saved' : 'failed',
+            status: execResult.success ? 'confirmed_saved': 'failed',
             resultMessageAr: execResult.messageAr,
             resultMessageEn: execResult.messageEn,
           },
@@ -804,11 +804,11 @@ export default function Assistant() {
 
   async function handleDirectAudioMessage(audioBase64: string, audioMimeType: string) {
     setLoading(true);
-    const date = new Date().toLocaleDateString(isAr ? 'ar-EG' : 'en-GB');
-    setVoiceNote(isAr ? ' الذكاء الاصطناعي بيسمع الريكورد ويترجمه ويرد عليك...' : ' Processing your voice message...');
+    const date = new Date().toLocaleDateString(isAr ? 'ar-EG': 'en-GB');
+    setVoiceNote(isAr ? 'الذكاء الاصطناعي بيسمع الريكورد ويترجمه ويرد عليك...': 'Processing your voice message...');
     setMsgs((prev) => [
       ...prev,
-      { id: `${Date.now()}-u`, who: 'me', text: isAr ? ' رسالة صوتية مسجلة...' : ' Voice message...' },
+      { id: `${Date.now()}-u`, who: 'me', text: isAr ? 'رسالة صوتية مسجلة...': 'Voice message...'},
     ]);
     try {
       const history: ChatMessage[] = msgs.slice(-6).map((m) => ({ who: m.who, text: m.text }));
@@ -817,8 +817,8 @@ export default function Assistant() {
       setMsgs((prev) => {
         const updated = [...prev];
         for (let i = updated.length - 1; i >= 0; i--) {
-          if (updated[i].who === 'me' && updated[i].text.startsWith('')) {
-            if (transcript) updated[i] = { ...updated[i], text: ` ${transcript}` };
+          if (updated[i].who === 'me'&& updated[i].text.startsWith('')) {
+            if (transcript) updated[i] = { ...updated[i], text: `${transcript}`};
             break;
           }
         }
@@ -876,8 +876,8 @@ export default function Assistant() {
     directRecRef.current?.cancel();
     setVoiceNote(
       isAr
-        ? ' جاري تسجيل الريكورد مباشرة... اتكلم براحتك ولما تخلص اضغط على زر المايك تاني للإرسال'
-        : ' Recording directly... Speak naturally and tap the mic button again to send'
+        ? 'جاري تسجيل الريكورد مباشرة... اتكلم براحتك ولما تخلص اضغط على زر المايك تاني للإرسال'
+        : 'Recording directly... Speak naturally and tap the mic button again to send'
     );
     setListening(true);
 
@@ -895,8 +895,8 @@ export default function Assistant() {
         setListening(false);
         setVoiceNote(
           errMsg === 'no-speech'
-            ? (isAr ? 'التسجيل قصير جداً أو مفيش صوت واضح، جرب تسجل تاني.' : 'Recording too short.')
-            : (isAr ? 'يرجى السماح بصلاحية المايكروفون لتسجيل الريكورد.' : errMsg)
+            ? (isAr ? 'التسجيل قصير جداً أو مفيش صوت واضح، جرب تسجل تاني.': 'Recording too short.')
+            : (isAr ? 'يرجى السماح بصلاحية المايكروفون لتسجيل الريكورد.': errMsg)
         );
       },
     });
@@ -915,9 +915,9 @@ export default function Assistant() {
       <section className="card ds-screen">
         <div>
           <h1 className="ds-h1">
-            {isAr ? 'المساعد الدوائي الذكي وقارئ الروشتات' : t('asstTitle')}
+            {isAr ? 'المساعد الدوائي الذكي وقارئ الروشتات': t('asstTitle')}
           </h1>
-          <p className="ds-sub" style={{ marginTop: 4 }}>
+          <p className="ds-sub"style={{ marginTop: 4 }}>
             {isAr
               ? 'ارفع صورة روشتتك أو نشرة الدواء، أو اسألني عن أي دواء وجرعته وبدائله في مصر.'
               : 'Upload a prescription or medication leaflet, or ask about any medication and schedule.'}
@@ -934,8 +934,8 @@ export default function Assistant() {
             }}
             disabled={loading}
           >
-            <Icon name="paperclip" size={17} />
-            {isAr ? 'ارفع روشتة' : 'Upload Rx'}
+            <Icon name="paperclip"size={17} />
+            {isAr ? 'ارفع روشتة': 'Upload Rx'}
           </button>
           <button
             type="button"
@@ -946,22 +946,22 @@ export default function Assistant() {
             }}
             disabled={loading}
           >
-            <Icon name="bookOpen" size={17} />
-            {isAr ? 'نشرة دواء' : 'Leaflet'}
+            <Icon name="bookOpen"size={17} />
+            {isAr ? 'نشرة دواء': 'Leaflet'}
           </button>
-          <span className="spacer" />
+          <span className="spacer"/>
           <button
             type="button"
             className="iconbtn bordered"
             onClick={() => setVoiceCallOpen(true)}
-            aria-label={isAr ? 'مكالمة الطبيب' : 'Voice Call'}
-            title={isAr ? 'مكالمة الطبيب' : 'Voice Call'}
+            aria-label={isAr ? 'مكالمة الطبيب': 'Voice Call'}
+            title={isAr ? 'مكالمة الطبيب': 'Voice Call'}
           >
-            <Icon name="phoneCall" size={18} />
+            <Icon name="phoneCall"size={18} />
           </button>
           <details className="ds-menu">
-            <summary aria-label={isAr ? 'المزيد' : 'More'}>
-              <Icon name="ellipsisVertical" size={18} />
+            <summary aria-label={isAr ? 'المزيد': 'More'}>
+              <Icon name="ellipsisVertical"size={18} />
             </summary>
             <div className="ds-menu-pop">
               <button
@@ -971,9 +971,9 @@ export default function Assistant() {
                   setAutoSpeak((v) => !v);
                 }}
               >
-                <Icon name="volume2" size={16} />
-                {isAr ? (autoSpeak ? 'نطق الرد: شغال' : 'نطق الرد') : autoSpeak ? 'Voice: on' : 'Voice'}
-                {autoSpeak && <Icon name="check" size={15} style={{ marginInlineStart: 'auto' }} />}
+                <Icon name="volume2"size={16} />
+                {isAr ? (autoSpeak ? 'نطق الرد: شغال': 'نطق الرد') : autoSpeak ? 'Voice: on': 'Voice'}
+                {autoSpeak && <Icon name="check"size={15} style={{ marginInlineStart: 'auto'}} />}
               </button>
               {msgs.length > 0 && (
                 <button
@@ -984,8 +984,8 @@ export default function Assistant() {
                     setMsgs([]);
                   }}
                 >
-                  <Icon name="trash2" size={16} />
-                  {isAr ? 'مسح المحادثة' : 'Clear Chat'}
+                  <Icon name="trash2"size={16} />
+                  {isAr ? 'مسح المحادثة': 'Clear Chat'}
                 </button>
               )}
             </div>
@@ -995,12 +995,12 @@ export default function Assistant() {
 
       {voiceNote && <div className="notice tip">{voiceNote}</div>}
 
-      <section className="card ds-screen" aria-label={t('asstTitle')}>
-        <div className="chat" aria-live="polite">
+      <section className="card ds-screen"aria-label={t('asstTitle')}>
+        <div className="chat"aria-live="polite">
           {msgs.length === 0 && (
             <div className="ds-empty">
               <span className="ds-empty-icon">
-                <Icon name="messageCircle" size={22} />
+                <Icon name="messageCircle"size={22} />
               </span>
               <p className="ds-empty-body">
                 {isAr
@@ -1041,7 +1041,7 @@ export default function Assistant() {
                 <article key={m.id || i} className="ds-answer">
                   <header className="ds-answer-head">
                     <span className="ds-avatar">
-                      <Icon name="sparkles" size={15} />
+                      <Icon name="sparkles"size={15} />
                     </span>
                     <div className="ds-who">
                       <span className="ds-who-name">
@@ -1066,10 +1066,10 @@ export default function Assistant() {
                         type="button"
                         className="ds-linkbtn"
                         onClick={() => speakText(plainForSpeech, lang)}
-                        title={isAr ? 'اسمع الإجابة بالصوت' : 'Listen to answer'}
+                        title={isAr ? 'اسمع الإجابة بالصوت': 'Listen to answer'}
                       >
-                        <Icon name="volume2" size={14} />
-                        {isAr ? 'اسمع الإجابة' : 'Listen'}
+                        <Icon name="volume2"size={14} />
+                        {isAr ? 'اسمع الإجابة': 'Listen'}
                       </button>
                     )}
                   </header>
@@ -1112,7 +1112,7 @@ export default function Assistant() {
                     <div className="chips">
                       {m.links.map((l, k) => (
                         <Link key={l.to + k} to={l.to} className="chip">
-                          <Icon name="chevronLeft" size={14} />
+                          <Icon name="chevronLeft"size={14} />
                           {pick(l.label, lang)}
                         </Link>
                       ))}
@@ -1127,24 +1127,24 @@ export default function Assistant() {
             return (
               <article
                 key={m.id || i}
-                className={`ds-answer${r.kind === 'text' && (r.tone === 'warn' || r.tone === 'alert') ? ' ds-answer--warn' : ''}`}
-                role={r.kind === 'text' && r.tone === 'alert' ? 'alert' : undefined}
+                className={`ds-answer${r.kind === 'text'&& (r.tone === 'warn'|| r.tone === 'alert') ? 'ds-answer--warn': ''}`}
+                role={r.kind === 'text'&& r.tone === 'alert'? 'alert': undefined}
               >
                 <header className="ds-answer-head">
                   <span className="ds-avatar">
-                    <Icon name="shieldCheck" size={15} />
+                    <Icon name="shieldCheck"size={15} />
                   </span>
                   <div className="ds-who">
                     <span className="ds-who-name">
-                      {isAr ? 'إرشادات الطوارئ والسلامة' : 'Verified Safety Protocol'}
+                      {isAr ? 'إرشادات الطوارئ والسلامة': 'Verified Safety Protocol'}
                     </span>
                     <span className="ds-meta">
                       {t('asstChecked')} {m.date}
                     </span>
                   </div>
-                  <button type="button" className="ds-linkbtn" onClick={() => speakText(plainForSpeech, lang)}>
-                    <Icon name="volume2" size={14} />
-                    {isAr ? 'اسمع الإجابة' : 'Listen'}
+                  <button type="button"className="ds-linkbtn"onClick={() => speakText(plainForSpeech, lang)}>
+                    <Icon name="volume2"size={14} />
+                    {isAr ? 'اسمع الإجابة': 'Listen'}
                   </button>
                 </header>
                 <FormattedClinicalText text={plainForSpeech} />
@@ -1154,7 +1154,7 @@ export default function Assistant() {
 
           {uploadProgress !== null && (
             <div className="ds-loading">
-              <span className="ds-spinner" />
+              <span className="ds-spinner"/>
               <span>
                 {isAr
                   ? `بقرألك الصورة وبجهز البيانات (${uploadProgress}%)...`
@@ -1165,8 +1165,8 @@ export default function Assistant() {
 
           {loading && uploadProgress === null && (
             <div className="ds-loading">
-              <span className="ds-spinner" />
-              <span>{isAr ? 'ثانية واحدة بجهزلك الرد...' : 'Preparing response...'}</span>
+              <span className="ds-spinner"/>
+              <span>{isAr ? 'ثانية واحدة بجهزلك الرد...': 'Preparing response...'}</span>
             </div>
           )}
           <div ref={end} />
@@ -1187,7 +1187,7 @@ export default function Assistant() {
               }}
               disabled={loading}
             >
-              <Icon name={sc.isUploadTrigger ? 'camera' : 'clipboardList'} size={15} />
+              <Icon name={sc.isUploadTrigger ? 'camera': 'clipboardList'} size={15} />
               {stripEmoji(sc.label)}
             </button>
           ))}
@@ -1195,18 +1195,18 @@ export default function Assistant() {
 
         <details>
           <summary className="ds-disclosure">
-            <Icon name="lightbulb" size={15} />
-            {isAr ? 'اقتراحات وأسئلة سريعة (اضغط للفتح)' : 'Quick Suggestions & FAQs'}
-            <Icon name="chevronDown" size={15} className="chev" />
+            <Icon name="lightbulb"size={15} />
+            {isAr ? 'اقتراحات وأسئلة سريعة (اضغط للفتح)': 'Quick Suggestions & FAQs'}
+            <Icon name="chevronDown"size={15} className="chev"/>
           </summary>
-          <div className="chips" style={{ marginTop: 8 }}>
+          <div className="chips"style={{ marginTop: 8 }}>
             {smartActionChips.slice(2).map((sc) => (
-              <button key={sc.label} type="button" className="chip" onClick={() => ask(sc.prompt)} disabled={loading}>
+              <button key={sc.label} type="button"className="chip"onClick={() => ask(sc.prompt)} disabled={loading}>
                 {stripEmoji(sc.label)}
               </button>
             ))}
             {(CHIPS[lang] || CHIPS.en).slice(0, 4).map((c) => (
-              <button key={c} type="button" className="chip" onClick={() => ask(c)} disabled={loading}>
+              <button key={c} type="button"className="chip"onClick={() => ask(c)} disabled={loading}>
                 {c}
               </button>
             ))}
@@ -1218,11 +1218,11 @@ export default function Assistant() {
           type="file"
           multiple
           accept="image/jpeg,image/png,image/webp,application/pdf"
-          style={{ display: 'none' }}
+          style={{ display: 'none'}}
           onChange={handleFileAttachment}
         />
 
-        <form className="chatform" onSubmit={submit}>
+        <form className="chatform"onSubmit={submit}>
           <button
             type="button"
             className="iconbtn bordered"
@@ -1232,10 +1232,10 @@ export default function Assistant() {
                 ? 'ارفع صورة روشتة أو تحليل أو تقرير طبي'
                 : 'Attach prescription, lab result, or medical report'
             }
-            aria-label={isAr ? 'أرفق صورة' : 'Attach'}
+            aria-label={isAr ? 'أرفق صورة': 'Attach'}
             disabled={loading}
           >
-            <Icon name="paperclip" size={18} />
+            <Icon name="paperclip"size={18} />
           </button>
           <div className="ds-field">
             <input
@@ -1254,15 +1254,15 @@ export default function Assistant() {
               type="button"
               className="iconbtn"
               onClick={toggleVoiceMic}
-              title={isAr ? 'اتكلم بالمايك' : 'Speak with microphone'}
-              aria-label={isAr ? 'اتكلم بالمايك' : 'Speak'}
-              style={listening ? { color: 'var(--ds-danger)' } : undefined}
+              title={isAr ? 'اتكلم بالمايك': 'Speak with microphone'}
+              aria-label={isAr ? 'اتكلم بالمايك': 'Speak'}
+              style={listening ? { color: 'var(--ds-danger)'} : undefined}
             >
-              <Icon name={listening ? 'square' : 'mic'} size={18} />
+              <Icon name={listening ? 'square': 'mic'} size={18} />
             </button>
           </div>
-          <button className="btn" disabled={loading || !q.trim()}>
-            {loading ? '...' : isAr ? 'ابعت' : t('asstSend')}
+          <button className="btn"disabled={loading || !q.trim()}>
+            {loading ? '...': isAr ? 'ابعت': t('asstSend')}
           </button>
         </form>
       </section>

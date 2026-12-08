@@ -146,7 +146,7 @@ export default function TravelMedKit() {
   const { lang } = useLang();
   const isAr = lang === 'ar';
 
-  const [destinationType, setDestinationType] = useState<'beach' | 'hajj_umrah' | 'work_flight' | 'safari'>('beach');
+  const [destinationType, setDestinationType] = useState<'beach'| 'hajj_umrah'| 'work_flight'| 'safari'>('beach');
   const [withKids, setWithKids] = useState(true);
   const [withSeniors, setWithSeniors] = useState(false);
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
@@ -159,7 +159,7 @@ export default function TravelMedKit() {
   const packedCount = Object.values(checkedItems).filter(Boolean).length;
 
   return (
-    <main className="wrap stack" style={{ paddingTop: '10px' }}>
+    <main className="wrap stack"style={{ paddingTop: '10px'}}>
       {/* Hero Header */}
       <section
         className="card"
@@ -171,31 +171,31 @@ export default function TravelMedKit() {
           boxShadow: '0 12px 34px rgba(13, 31, 56, 0.35)',
         }}
       >
-        <div className="head" style={{ marginBottom: '8px' }}>
+        <div className="head"style={{ marginBottom: '8px'}}>
           <div>
             <span
               className="badge"
-              style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px' }}
+              style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px'}}
             >
                {tr(lang, 'حقيبة الطوارئ الدوائية للمسافرين', 'Travel Medication Kit Planner')}
             </span>
-            <h1 style={{ color: '#ffffff', margin: 0, fontSize: '1.38rem' }}>
+            <h1 style={{ color: '#ffffff', margin: 0, fontSize: '1.38rem'}}>
                {tr(lang, 'مخطط حقيبة أدوية السفر والمصيف والعمرة (Travel Kit)', 'Travel & Vacation Medication Kit')}
             </h1>
           </div>
-          <div className="row wrapRow" style={{ gap: '6px' }}>
+          <div className="row wrapRow"style={{ gap: '6px'}}>
             <button
               type="button"
               className="btn small"
               style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800 }}
               onClick={() => window.print()}
             >
-               {isAr ? 'طباعة القائمة (Checklist)' : 'Print Checklist'}
+               {isAr ? 'طباعة القائمة (Checklist)': 'Print Checklist'}
             </button>
           </div>
         </div>
 
-        <p className="small" style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px' }}>
+        <p className="small"style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px'}}>
           {tr(
             lang,
             'جهز حقيبة أدوية طوارئ السفر بذكاء حتى لا تعلق في مصيف أو عمرة أو رحلة طيران بدون دواء؛ قائمة مفصلة بحالات المغص، دوار البحر والطريق، النزلات المعوية، وحروق الشمس.',
@@ -204,63 +204,63 @@ export default function TravelMedKit() {
         </p>
 
         {/* Travel Type Selectors */}
-        <div className="row wrapRow" style={{ gap: '8px', paddingTop: '10px', borderTop: '1px solid rgba(207, 210, 157, 0.25)' }}>
+        <div className="row wrapRow"style={{ gap: '8px', paddingTop: '10px', borderTop: '1px solid rgba(207, 210, 157, 0.25)'}}>
           <button
             type="button"
-            className={`btn small ${destinationType === 'beach' ? '' : 'ghost'}`}
-            style={destinationType === 'beach' ? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D' }}
+            className={`btn small ${destinationType === 'beach'? '': 'ghost'}`}
+            style={destinationType === 'beach'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setDestinationType('beach')}
           >
-             {isAr ? 'مصيف وشاطئ (الساحل / مطروح / شرم)' : 'Beach / Vacation'}
+             {isAr ? 'مصيف وشاطئ (الساحل / مطروح / شرم)': 'Beach / Vacation'}
           </button>
           <button
             type="button"
-            className={`btn small ${destinationType === 'hajj_umrah' ? '' : 'ghost'}`}
-            style={destinationType === 'hajj_umrah' ? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D' }}
+            className={`btn small ${destinationType === 'hajj_umrah'? '': 'ghost'}`}
+            style={destinationType === 'hajj_umrah'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setDestinationType('hajj_umrah')}
           >
-             {isAr ? 'رحلة عمرة أو حج' : 'Umrah / Hajj'}
+             {isAr ? 'رحلة عمرة أو حج': 'Umrah / Hajj'}
           </button>
           <button
             type="button"
-            className={`btn small ${destinationType === 'work_flight' ? '' : 'ghost'}`}
-            style={destinationType === 'work_flight' ? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D' }}
+            className={`btn small ${destinationType === 'work_flight'? '': 'ghost'}`}
+            style={destinationType === 'work_flight'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setDestinationType('work_flight')}
           >
-             {isAr ? 'سفر عمل أو طيران خارجي' : 'Flight / Business'}
+             {isAr ? 'سفر عمل أو طيران خارجي': 'Flight / Business'}
           </button>
         </div>
       </section>
 
       {/* Progress Strip */}
-      <div className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+      <div className="card"style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}>
         <div>
-          <b style={{ color: 'var(--navy)' }}>
-             {isAr ? `الأدوية التي تم تجهيزها في الحقيبة: (${packedCount} من أصل ${allItemsCount})` : `Packed: (${packedCount} of ${allItemsCount})`}
+          <b style={{ color: 'var(--navy)'}}>
+             {isAr ? `الأدوية التي تم تجهيزها في الحقيبة: (${packedCount} من أصل ${allItemsCount})`: `Packed: (${packedCount} of ${allItemsCount})`}
           </b>
         </div>
         <a
           href={`https://wa.me/?text=${encodeURIComponent(
             isAr
-              ? ` قائمة حقيبة أدوية السفر والمصيف من منصة دوايا:\n` +
-                TRAVEL_CATEGORIES.map((c) => `• ${c.titleAr}:\n  ${c.items.map((it) => `${checkedItems[it.nameAr] ? '' : ''} ${it.nameAr} (${it.exampleDrugs})`).join('\n  ')}`).join('\n\n') +
+              ? `قائمة حقيبة أدوية السفر والمصيف من منصة دوايا:\n`+
+                TRAVEL_CATEGORIES.map((c) => `• ${c.titleAr}:\n  ${c.items.map((it) => `${checkedItems[it.nameAr] ? '': ''} ${it.nameAr} (${it.exampleDrugs})`).join('\n  ')}`).join('\n\n') +
                 `\n جهز حقيبتك على دوايا: https://dawaya.pages.dev/#/travel-kit`
-              : ` Travel Med Kit Checklist via DAWAYA`
+              : `Travel Med Kit Checklist via DAWAYA`
           )}`}
           target="_blank"
           rel="noopener noreferrer"
           className="btn small ghost"
-          style={{ color: '#138866', borderColor: 'rgba(19, 136, 102, 0.4)' }}
+          style={{ color: '#138866', borderColor: 'rgba(19, 136, 102, 0.4)'}}
         >
-           {isAr ? 'إرسال القائمة على واتساب' : 'WhatsApp Checklist'}
+           {isAr ? 'إرسال القائمة على واتساب': 'WhatsApp Checklist'}
         </a>
       </div>
 
       {/* Categories Checklist */}
-      <div className="stack" style={{ gap: '14px' }}>
+      <div className="stack"style={{ gap: '14px'}}>
         {TRAVEL_CATEGORIES.map((cat) => (
           <section key={cat.id} className="card stack">
-            <h2 style={{ margin: 0, fontSize: '1.12rem', color: 'var(--navy)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <h2 style={{ margin: 0, fontSize: '1.12rem', color: 'var(--navy)', display: 'flex', alignItems: 'center', gap: '6px'}}>
               <span>{cat.icon}</span>
               <span>{isAr ? cat.titleAr : cat.titleEn}</span>
             </h2>
@@ -274,8 +274,8 @@ export default function TravelMedKit() {
                     style={{
                       padding: '12px 14px',
                       borderRadius: '12px',
-                      background: checked ? 'rgba(19, 136, 102, 0.08)' : 'var(--tint)',
-                      border: checked ? '1.5px solid #138866' : '1px solid var(--line)',
+                      background: checked ? 'rgba(19, 136, 102, 0.08)': 'var(--tint)',
+                      border: checked ? '1.5px solid #138866': '1px solid var(--line)',
                       display: 'flex',
                       flexDirection: 'column',
                       justifyContent: 'space-between',
@@ -284,26 +284,26 @@ export default function TravelMedKit() {
                     onClick={() => toggleCheck(item.nameAr)}
                   >
                     <div>
-                      <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                        <b style={{ color: checked ? '#138866' : 'var(--navy)', fontSize: '0.96rem' }}>
-                          {checked ? ' ' : ' '}
+                      <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '6px'}}>
+                        <b style={{ color: checked ? '#138866': 'var(--navy)', fontSize: '0.96rem'}}>
+                          {checked ? ' ': ' '}
                           {isAr ? item.nameAr : item.nameEn}
                         </b>
                         {item.isEssential && (
-                          <span className="badge" style={{ background: '#fee2e2', color: '#991b1b', fontWeight: 800 }}>
-                            {isAr ? 'ضروري' : 'Essential'}
+                          <span className="badge"style={{ background: '#fee2e2', color: '#991b1b', fontWeight: 800 }}>
+                            {isAr ? 'ضروري': 'Essential'}
                           </span>
                         )}
                       </div>
 
-                      <p className="small muted" style={{ margin: '6px 0 0' }}>
+                      <p className="small muted"style={{ margin: '6px 0 0'}}>
                         {isAr ? item.useAr : item.useEn}
                       </p>
                     </div>
 
-                    <div style={{ marginTop: '8px', paddingTop: '8px', borderTop: '1px solid var(--line)' }}>
-                      <span className="small" style={{ color: '#0D1F38', fontWeight: 700 }}>
-                        {isAr ? 'أمثلة شهيرة بمصر:' : 'Examples in Egypt:'}{' '}
+                    <div style={{ marginTop: '8px', paddingTop: '8px', borderTop: '1px solid var(--line)'}}>
+                      <span className="small"style={{ color: '#0D1F38', fontWeight: 700 }}>
+                        {isAr ? 'أمثلة شهيرة بمصر:': 'Examples in Egypt:'}{' '}
                       </span>
                       <span className="small muted">{item.exampleDrugs}</span>
                     </div>

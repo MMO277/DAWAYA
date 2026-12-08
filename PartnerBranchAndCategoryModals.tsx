@@ -140,7 +140,7 @@ export function PartnerBranchManagerModal({
         {
           ...b,
           published: !b.published,
-          branchStatus: !b.published ? 'active' : b.branchStatus,
+          branchStatus: !b.published ? 'active': b.branchStatus,
         },
         adminUid,
         adminRole,
@@ -184,7 +184,7 @@ export function PartnerBranchManagerModal({
     >
       <div
         className="card stack"
-        dir={isAr ? 'rtl' : 'ltr'}
+        dir={isAr ? 'rtl': 'ltr'}
         style={{
           maxWidth: '880px',
           width: '100%',
@@ -195,38 +195,38 @@ export function PartnerBranchManagerModal({
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
           <div>
-            <span className="badge" style={{ background: '#ccfbf1', color: '#0f766e', fontWeight: 700 }}>
+            <span className="badge"style={{ background: '#ccfbf1', color: '#0f766e', fontWeight: 700 }}>
                {isAr ?'إدارة الفروع والتغطية الجغرافية':'Branch & Geographic Coverage Manager'}
             </span>
-            <h2 style={{ margin: '4px 0 0' }}>
+            <h2 style={{ margin: '4px 0 0'}}>
               {isAr ? partner.nameAr : partner.nameEn} ({partnerBranches.length}{' '}
-              {isAr ? 'فرع' : 'branches'})
+              {isAr ? 'فرع': 'branches'})
             </h2>
           </div>
-          <div className="row" style={{ gap: '8px' }}>
-            <button type="button" className="btn small" onClick={startNew}>
+          <div className="row"style={{ gap: '8px'}}>
+            <button type="button"className="btn small"onClick={startNew}>
                {isAr ?'إضافة فرع جديد':'Add Branch'}
             </button>
-            <button type="button" className="btn ghost small" onClick={onClose} aria-label="إغلاق">
-              <Icon name="x" size={16} />
+            <button type="button"className="btn ghost small"onClick={onClose} aria-label="إغلاق">
+              <Icon name="x"size={16} />
             </button>
           </div>
         </div>
 
         {/* Add/Edit Branch Form */}
         {editingBranch && (
-          <form className="subcard stack" onSubmit={handleSaveBranch} style={{ border: '2px solid #0d9488' }}>
-            <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+          <form className="subcard stack"onSubmit={handleSaveBranch} style={{ border: '2px solid #0d9488'}}>
+            <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
               <b>
                 {isNewBranch
                   ? isAr
-                    ?'بيانات الفرع الجديد:'                    :'New Branch Details:'                  : isAr
-                  ?`تعديل الفرع (${editingBranch.nameAr}):`                  :`Edit Branch (${editingBranch.nameEn}):`}
+                    ?'بيانات الفرع الجديد:':'New Branch Details:': isAr
+                  ?`تعديل الفرع (${editingBranch.nameAr}):`:`Edit Branch (${editingBranch.nameEn}):`}
               </b>
-              <button type="button" className="btn ghost small" onClick={() => setEditingBranch(null)}>
-                {isAr ? 'إلغاء' : 'Cancel'}
+              <button type="button"className="btn ghost small"onClick={() => setEditingBranch(null)}>
+                {isAr ? 'إلغاء': 'Cancel'}
               </button>
             </div>
 
@@ -238,22 +238,22 @@ export function PartnerBranchManagerModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'اسم الفرع (عربي) *' : 'Branch Name (Arabic) *'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'اسم الفرع (عربي) *': 'Branch Name (Arabic) *'}
                 </label>
                 <input
                   type="text"
                   className="input"
                   value={editingBranch.nameAr}
                   onChange={(e) => setEditingBranch({ ...editingBranch, nameAr: e.target.value })}
-                  placeholder={isAr ? 'فرع مدينة نصر - عباس العقاد' : ''}
+                  placeholder={isAr ? 'فرع مدينة نصر - عباس العقاد': ''}
                   required
                 />
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'اسم الفرع (إنجليزي)' : 'Branch Name (English)'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'اسم الفرع (إنجليزي)': 'Branch Name (English)'}
                 </label>
                 <input
                   type="text"
@@ -266,8 +266,8 @@ export function PartnerBranchManagerModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'المحافظة *' : 'Governorate *'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'المحافظة *': 'Governorate *'}
                 </label>
                 <SmartNativeSelect
                   className="input"
@@ -276,7 +276,7 @@ export function PartnerBranchManagerModal({
                     setEditingBranch({ ...editingBranch, governorateId: e.target.value })
                   }
                 >
-                  <option value="">{isAr ? '— اختر المحافظة —' : '— Select Governorate —'}</option>
+                  <option value="">{isAr ? '— اختر المحافظة —': '— Select Governorate —'}</option>
                   {EGYPTIAN_GOVERNORATES.map((g) => (
                     <option key={g.id} value={g.id}>
                       {isAr ? g.nameAr : g.nameEn}
@@ -286,35 +286,35 @@ export function PartnerBranchManagerModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'المدينة / المركز *' : 'City *'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'المدينة / المركز *': 'City *'}
                 </label>
                 <input
                   type="text"
                   className="input"
                   value={editingBranch.city}
                   onChange={(e) => setEditingBranch({ ...editingBranch, city: e.target.value })}
-                  placeholder={isAr ? 'مثال: المنصورة / مدينة نصر / طنطا' : 'e.g. Mansoura / Nasr City'}
+                  placeholder={isAr ? 'مثال: المنصورة / مدينة نصر / طنطا': 'e.g. Mansoura / Nasr City'}
                   required
                 />
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'الحي / المنطقة' : 'District'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'الحي / المنطقة': 'District'}
                 </label>
                 <input
                   type="text"
                   className="input"
                   value={editingBranch.district}
                   onChange={(e) => setEditingBranch({ ...editingBranch, district: e.target.value })}
-                  placeholder={isAr ? 'مثال: حي الجامعة / الدقي' : 'e.g. University District'}
+                  placeholder={isAr ? 'مثال: حي الجامعة / الدقي': 'e.g. University District'}
                 />
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'هاتف الفرع المباشر' : 'Branch Phone'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'هاتف الفرع المباشر': 'Branch Phone'}
                 </label>
                 <input
                   type="tel"
@@ -334,7 +334,7 @@ export function PartnerBranchManagerModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'العنوان التفصيلي (عربي)':'Detailed Address (Arabic)'}
                 </label>
                 <input
@@ -342,11 +342,11 @@ export function PartnerBranchManagerModal({
                   className="input"
                   value={editingBranch.addressAr}
                   onChange={(e) => setEditingBranch({ ...editingBranch, addressAr: e.target.value })}
-                  placeholder={isAr ? '45 شارع الجمهورية بجوار مستشفى الجامعة' : ''}
+                  placeholder={isAr ? '45 شارع الجمهورية بجوار مستشفى الجامعة': ''}
                 />
               </div>
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'العنوان التفصيلي (إنجليزي)':'Detailed Address (English)'}
                 </label>
                 <input
@@ -367,7 +367,7 @@ export function PartnerBranchManagerModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    Latitude (خط العرض - اختياري)
                 </label>
                 <input
@@ -380,7 +380,7 @@ export function PartnerBranchManagerModal({
                 />
               </div>
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    Longitude (خط الطول - اختياري)
                 </label>
                 <input
@@ -393,8 +393,8 @@ export function PartnerBranchManagerModal({
                 />
               </div>
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'حالة الفرع' : 'Branch Status'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'حالة الفرع': 'Branch Status'}
                 </label>
                 <SmartNativeSelect
                   className="input"
@@ -406,14 +406,14 @@ export function PartnerBranchManagerModal({
                     })
                   }
                 >
-                  <option value="active">{isAr ? 'نشط (Active)' : 'Active'}</option>
-                  <option value="inactive">{isAr ? 'غير نشط (Inactive)' : 'Inactive'}</option>
-                  <option value="temporarily_closed">{isAr ? 'مغلق مؤقتاً' : 'Temporarily Closed'}</option>
-                  <option value="draft">{isAr ? 'مسودة (Draft)' : 'Draft'}</option>
+                  <option value="active">{isAr ? 'نشط (Active)': 'Active'}</option>
+                  <option value="inactive">{isAr ? 'غير نشط (Inactive)': 'Inactive'}</option>
+                  <option value="temporarily_closed">{isAr ? 'مغلق مؤقتاً': 'Temporarily Closed'}</option>
+                  <option value="draft">{isAr ? 'مسودة (Draft)': 'Draft'}</option>
                 </SmartNativeSelect>
               </div>
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'رابط طلب خاص بالفرع (اختياري)':'Branch Ordering URL'}
                 </label>
                 <input
@@ -430,7 +430,7 @@ export function PartnerBranchManagerModal({
             </div>
 
             <div>
-              <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+              <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                  {isAr ?'نطاق التوصيل الإضافي للفرع (مدن/أحياء يخدمها هذا الفرع - مفصولة بفاصلة)':'Additional Cities/Districts Served by this Branch'}
               </label>
               <input
@@ -438,7 +438,7 @@ export function PartnerBranchManagerModal({
                 className="input"
                 value={serviceCitiesStr}
                 onChange={(e) => setServiceCitiesStr(e.target.value)}
-                placeholder={isAr ? 'أضف القرى أو الأحياء المخدومة مفصولة بفاصلة' : 'e.g. Enter served villages or districts separated by commas'}
+                placeholder={isAr ? 'أضف القرى أو الأحياء المخدومة مفصولة بفاصلة': 'e.g. Enter served villages or districts separated by commas'}
               />
               {(() => {
                 const govMeta = EGYPTIAN_GOVERNORATES.find((g) => g.id === editingBranch.governorateId);
@@ -451,7 +451,7 @@ export function PartnerBranchManagerModal({
                     .filter(Boolean)
                 );
                 return (
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', marginTop: '6px' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', marginTop: '6px'}}>
                     {allGovVillages.map((vil) => {
                       const isSel = currentSet.has(vil);
                       return (
@@ -460,9 +460,9 @@ export function PartnerBranchManagerModal({
                           type="button"
                           className="chip"
                           style={{
-                            background: isSel ? '#059669' : undefined,
-                            color: isSel ? '#ffffff' : undefined,
-                            borderColor: isSel ? '#059669' : undefined,
+                            background: isSel ? '#059669': undefined,
+                            color: isSel ? '#ffffff': undefined,
+                            borderColor: isSel ? '#059669': undefined,
                             fontSize: '0.74rem',
                           }}
                           onClick={() => {
@@ -472,7 +472,7 @@ export function PartnerBranchManagerModal({
                             setServiceCitiesStr(Array.from(next).join('، '));
                           }}
                         >
-                          {isSel ? '✓ ' : '+ '}
+ {isSel ? '✓ ': '+ '}
                           {vil}
                         </button>
                       );
@@ -482,7 +482,7 @@ export function PartnerBranchManagerModal({
               })()}
             </div>
 
-            <div className="row wrapRow" style={{ gap: '16px' }}>
+            <div className="row wrapRow"style={{ gap: '16px'}}>
               <label className="check">
                 <input
                   type="checkbox"
@@ -517,8 +517,8 @@ export function PartnerBranchManagerModal({
               </label>
             </div>
 
-            <div className="row" style={{ justifyContent: 'flex-end', gap: '8px' }}>
-              <button type="submit" className="btn small" disabled={busy}>
+            <div className="row"style={{ justifyContent: 'flex-end', gap: '8px'}}>
+              <button type="submit"className="btn small"disabled={busy}>
                  {isAr ?'حفظ بيانات الفرع':'Save Branch'}
               </button>
             </div>
@@ -527,13 +527,13 @@ export function PartnerBranchManagerModal({
 
         {/* Branches List */}
         {partnerBranches.length === 0 ? (
-          <p className="muted center" style={{ padding: '20px' }}>
+          <p className="muted center"style={{ padding: '20px'}}>
             {isAr
               ? 'لا توجد فروع مضافة لهذا الشريك حتى الآن. اضغط «إضافة فرع جديد» لإضافة الفروع وتحديد تغطيتها الجغرافية.'
-              : 'No branches added for this partner yet. Click "Add Branch" to configure branch locations.'}
+              : 'No branches added for this partner yet. Click "Add Branch"to configure branch locations.'}
           </p>
         ) : (
-          <div className="stack" style={{ gap: '8px' }}>
+          <div className="stack"style={{ gap: '8px'}}>
             {partnerBranches.map((b) => {
               const govInfo = EGYPTIAN_GOVERNORATES.find((g) => g.id === b.governorateId);
               return (
@@ -544,44 +544,44 @@ export function PartnerBranchManagerModal({
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     gap: '10px',
-                    borderInlineStart: b.published ? '4px solid #16a34a' : '4px solid #94a3b8',
+                    borderInlineStart: b.published ? '4px solid #16a34a': '4px solid #94a3b8',
                   }}
                 >
                   <div>
-                    <div className="row wrapRow" style={{ gap: '6px', alignItems: 'center' }}>
+                    <div className="row wrapRow"style={{ gap: '6px', alignItems: 'center'}}>
                       <b>{isAr ? b.nameAr : b.nameEn}</b>
                       <span
                         className="badge"
                         style={{
-                          background: b.published ? '#dcfce7' : '#f1f5f9',
-                          color: b.published ? '#166534' : '#475569',
+                          background: b.published ? '#dcfce7': '#f1f5f9',
+                          color: b.published ? '#166534': '#475569',
                           fontSize: '0.72rem',
                         }}
                       >
                         {b.published
                           ? isAr
-                            ?'منشور للجمهور'                            :'Published'                          : isAr
+                            ?'منشور للجمهور':'Published': isAr
                           ? 'مخفي / مسودة'
                           : 'Unpublished'}
                       </span>
                       {b.is24Hours && (
-                        <span className="badge" style={{ background: '#e0f2fe', color: '#0369a1', fontSize: '0.72rem' }}>
+                        <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontSize: '0.72rem'}}>
                           24/7
                         </span>
                       )}
                     </div>
                     <div className="small muted">
                        {govInfo ? (isAr ? govInfo.nameAr : govInfo.nameEn) : b.governorateId} — 
-                      {b.city} {b.district ? `(${b.district})` : ''} · {isAr ? b.addressAr : b.addressEn}
+                      {b.city} {b.district ? `(${b.district})`: ''} · {isAr ? b.addressAr : b.addressEn}
                     </div>
                     {b.phone && (
-                      <div className="small" dir="ltr">
+                      <div className="small"dir="ltr">
                          {b.phone}
                       </div>
                     )}
                   </div>
 
-                  <div className="row wrapRow" style={{ gap: '6px' }}>
+                  <div className="row wrapRow"style={{ gap: '6px'}}>
                     <button
                       type="button"
                       className="btn small ghost"
@@ -590,14 +590,14 @@ export function PartnerBranchManagerModal({
                     >
                       {b.published
                         ? isAr
-                          ?'إخفاء الفرع'                          : 'Hide'
+                          ?'إخفاء الفرع': 'Hide'
                         : isAr
-                        ?'نشر الفرع'                        : 'Publish'}
+                        ?'نشر الفرع': 'Publish'}
                     </button>
-                    <button type="button" className="btn small ghost" onClick={() => startEdit(b)}>
+                    <button type="button"className="btn small ghost"onClick={() => startEdit(b)}>
                        {isAr ?'تعديل':'Edit'}
                     </button>
-                    <button type="button" className="btn small danger" onClick={() => handleDelete(b)}>
+                    <button type="button"className="btn small danger"onClick={() => handleDelete(b)}>
                       
                     </button>
                   </div>
@@ -718,7 +718,7 @@ export function PartnerCategoryManagerModal({
     >
       <div
         className="card stack"
-        dir={isAr ? 'rtl' : 'ltr'}
+        dir={isAr ? 'rtl': 'ltr'}
         style={{
           maxWidth: '820px',
           width: '100%',
@@ -729,16 +729,16 @@ export function PartnerCategoryManagerModal({
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
           <div>
             <h2> {isAr ?'إدارة فئات الشركاء الديناميكية (Partner Categories)':'Dynamic Partner Categories Manager'}</h2>
-            <p className="small muted" style={{ margin: 0 }}>
+            <p className="small muted"style={{ margin: 0 }}>
               {isAr
                 ? 'أضف أو عدّل أو أعد ترتيب أو فعّل أي فئة شركاء صحية جديدة (صيدليات، معامل، مراكز أشعة، مستشفيات، إلخ) بدون تعديل الكود.'
                 : 'Create, rename, reorder, activate, or deactivate healthcare partner categories dynamically.'}
             </p>
           </div>
-          <div className="row" style={{ gap: '8px' }}>
+          <div className="row"style={{ gap: '8px'}}>
             <button
               type="button"
               className="btn small"
@@ -749,14 +749,14 @@ export function PartnerCategoryManagerModal({
             >
                {isAr ?'إضافة فئة جديدة':'New Category'}
             </button>
-            <button type="button" className="btn ghost small" onClick={onClose} aria-label="إغلاق">
-              <Icon name="x" size={16} />
+            <button type="button"className="btn ghost small"onClick={onClose} aria-label="إغلاق">
+              <Icon name="x"size={16} />
             </button>
           </div>
         </div>
 
         {editingCat && (
-          <form className="subcard stack" onSubmit={handleSave} style={{ border: '2px solid #0d9488' }}>
+          <form className="subcard stack"onSubmit={handleSave} style={{ border: '2px solid #0d9488'}}>
             <div
               style={{
                 display: 'grid',
@@ -765,8 +765,8 @@ export function PartnerCategoryManagerModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'اسم الفئة (عربي) *' : 'Category Name (Arabic) *'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'اسم الفئة (عربي) *': 'Category Name (Arabic) *'}
                 </label>
                 <input
                   type="text"
@@ -777,8 +777,8 @@ export function PartnerCategoryManagerModal({
                 />
               </div>
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'اسم الفئة (إنجليزي) *' : 'Category Name (English) *'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'اسم الفئة (إنجليزي) *': 'Category Name (English) *'}
                 </label>
                 <input
                   type="text"
@@ -790,8 +790,8 @@ export function PartnerCategoryManagerModal({
                 />
               </div>
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'الأيقونة (Emoji)' : 'Icon (Emoji)'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'الأيقونة (Emoji)': 'Icon (Emoji)'}
                 </label>
                 <input
                   type="text"
@@ -801,8 +801,8 @@ export function PartnerCategoryManagerModal({
                 />
               </div>
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'الترتيب الرقمي' : 'Display Order'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'الترتيب الرقمي': 'Display Order'}
                 </label>
                 <input
                   type="number"
@@ -815,14 +815,14 @@ export function PartnerCategoryManagerModal({
               </div>
             </div>
 
-            <div className="row wrapRow" style={{ gap: '14px' }}>
+            <div className="row wrapRow"style={{ gap: '14px'}}>
               <label className="check">
                 <input
                   type="checkbox"
                   checked={editingCat.active}
                   onChange={(e) => setEditingCat({ ...editingCat, active: e.target.checked })}
                 />
-                {isAr ? 'فئة نشطة' : 'Active Category'}
+                {isAr ? 'فئة نشطة': 'Active Category'}
               </label>
               <label className="check">
                 <input
@@ -832,7 +832,7 @@ export function PartnerCategoryManagerModal({
                     setEditingCat({ ...editingCat, isPharmacyType: e.target.checked })
                   }
                 />
-                {isAr ? 'تُصنف ضمن شبكة الصيدليات' : 'Is Pharmacy Network Category'}
+                {isAr ? 'تُصنف ضمن شبكة الصيدليات': 'Is Pharmacy Network Category'}
               </label>
               <label className="check">
                 <input
@@ -842,30 +842,30 @@ export function PartnerCategoryManagerModal({
                     setEditingCat({ ...editingCat, supportsMedicationMapping: e.target.checked })
                   }
                 />
-                {isAr ? 'تدعم ربط الأدوية («اعثر على دوائك»)' : 'Supports Medication Mapping'}
+                {isAr ? 'تدعم ربط الأدوية («اعثر على دوائك»)': 'Supports Medication Mapping'}
               </label>
             </div>
 
-            <div className="row" style={{ justifyContent: 'flex-end', gap: '8px' }}>
-              <button type="button" className="btn ghost small" onClick={() => setEditingCat(null)}>
-                {isAr ? 'إلغاء' : 'Cancel'}
+            <div className="row"style={{ justifyContent: 'flex-end', gap: '8px'}}>
+              <button type="button"className="btn ghost small"onClick={() => setEditingCat(null)}>
+                {isAr ? 'إلغاء': 'Cancel'}
               </button>
-              <button type="submit" className="btn small" disabled={busy}>
+              <button type="submit"className="btn small"disabled={busy}>
                  {isAr ?'حفظ الفئة':'Save Category'}
               </button>
             </div>
           </form>
         )}
 
-        <div className="stack" style={{ gap: '8px' }}>
+        <div className="stack"style={{ gap: '8px'}}>
           {categories.map((cat) => (
             <div
               key={cat.id}
               className="subcard row wrapRow"
-              style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
+              style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}
             >
-              <div className="row" style={{ gap: '10px', alignItems: 'center' }}>
-                <span style={{ fontSize: '1.4rem' }}>{cat.icon}</span>
+              <div className="row"style={{ gap: '10px', alignItems: 'center'}}>
+                <span style={{ fontSize: '1.4rem'}}>{cat.icon}</span>
                 <div>
                   <b>
                     {cat.displayOrder}. {isAr ? cat.nameAr : cat.nameEn}
@@ -873,23 +873,23 @@ export function PartnerCategoryManagerModal({
                   <span
                     className="badge"
                     style={{
-                      background: cat.active ? '#dcfce7' : '#f1f5f9',
-                      color: cat.active ? '#166534' : '#64748b',
+                      background: cat.active ? '#dcfce7': '#f1f5f9',
+                      color: cat.active ? '#166534': '#64748b',
                       fontSize: '0.72rem',
                     }}
                   >
-                    {cat.active ? (isAr ? 'نشط' : 'Active') : isAr ? 'معطل' : 'Inactive'}
+                    {cat.active ? (isAr ? 'نشط': 'Active') : isAr ? 'معطل': 'Inactive'}
                   </span>
                   <div className="small muted">{isAr ? cat.nameEn : cat.nameAr}</div>
                 </div>
               </div>
 
-              <div className="row wrapRow" style={{ gap: '6px' }}>
+              <div className="row wrapRow"style={{ gap: '6px'}}>
                 <button
                   type="button"
                   className="btn ghost small"
                   onClick={() => handleMoveOrder(cat, -1)}
-                  title={isAr ? 'تحريك لأعلى' : 'Move Up'}
+                  title={isAr ? 'تحريك لأعلى': 'Move Up'}
                 >
                   ↑
                 </button>
@@ -897,7 +897,7 @@ export function PartnerCategoryManagerModal({
                   type="button"
                   className="btn ghost small"
                   onClick={() => handleMoveOrder(cat, 1)}
-                  title={isAr ? 'تحريك لأسفل' : 'Move Down'}
+                  title={isAr ? 'تحريك لأسفل': 'Move Down'}
                 >
                   ↓
                 </button>
@@ -906,7 +906,7 @@ export function PartnerCategoryManagerModal({
                   className="btn ghost small"
                   onClick={() => handleQuickToggle(cat)}
                 >
-                  {cat.active ? (isAr ? 'تعطيل' : 'Deactivate') : isAr ? 'تفعيل' : 'Activate'}
+                  {cat.active ? (isAr ? 'تعطيل': 'Deactivate') : isAr ? 'تفعيل': 'Activate'}
                 </button>
                 <button
                   type="button"
@@ -971,7 +971,7 @@ export function PartnerMedicationMappingModal({
     setBusy(true);
     try {
       const parsedPrice =
-        verifiedPriceStr.trim() !== '' && !Number.isNaN(Number(verifiedPriceStr))
+        verifiedPriceStr.trim() !== ''&& !Number.isNaN(Number(verifiedPriceStr))
           ? Number(verifiedPriceStr)
           : null;
 
@@ -990,7 +990,7 @@ export function PartnerMedicationMappingModal({
         priceSourceAr: priceSourceAr.trim() || 'التوفر والسعر يتطلبان تأكيد الصيدلية',
         priceSourceEn: 'Verified price / requires pharmacy confirmation',
         lastVerifiedAtIso:
-          stockStatus !== 'requires_confirmation' || parsedPrice !== null
+          stockStatus !== 'requires_confirmation'|| parsedPrice !== null
             ? new Date().toISOString()
             : null,
         directProductOrderingUrl: directOrderUrl.trim(),
@@ -1029,7 +1029,7 @@ export function PartnerMedicationMappingModal({
     >
       <div
         className="card stack"
-        dir={isAr ? 'rtl' : 'ltr'}
+        dir={isAr ? 'rtl': 'ltr'}
         style={{
           maxWidth: '860px',
           width: '100%',
@@ -1040,17 +1040,17 @@ export function PartnerMedicationMappingModal({
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
           <div>
-            <span className="badge" style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
+            <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
                {isAr ?'ربط الأدوية بالشريك («اعثر على دوائك»)':'Medication-to-Partner Mapping'}
             </span>
-            <h2 style={{ margin: '4px 0 0' }}>
+            <h2 style={{ margin: '4px 0 0'}}>
               {isAr ? partner.nameAr : partner.nameEn}
             </h2>
           </div>
-          <button type="button" className="btn ghost small" onClick={onClose} aria-label="إغلاق">
-              <Icon name="x" size={16} />
+          <button type="button"className="btn ghost small"onClick={onClose} aria-label="إغلاق">
+              <Icon name="x"size={16} />
             </button>
         </div>
 
@@ -1061,7 +1061,7 @@ export function PartnerMedicationMappingModal({
             : 'Strict Clinical Matching: Matches by Active Ingredient + Strength + Dosage Form. Never fabricates stock or pricing.'}
         </div>
 
-        <form className="subcard stack" onSubmit={handleAddMapping}>
+        <form className="subcard stack"onSubmit={handleAddMapping}>
           <b> {isAr ?'ربط مستحضر دوائي بهذا الشريك:':'Map a Medication Package to this Partner:'}</b>
           <div
             style={{
@@ -1071,8 +1071,8 @@ export function PartnerMedicationMappingModal({
             }}
           >
             <div>
-              <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                {isAr ? 'اختر المستحضر من قاعدة البيانات المصرية (26,572+)' : 'Select Medication Package'}
+              <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                {isAr ? 'اختر المستحضر من قاعدة البيانات المصرية (26,572+)': 'Select Medication Package'}
               </label>
               <SmartNativeSelect
                 className="input"
@@ -1092,8 +1092,8 @@ export function PartnerMedicationMappingModal({
             </div>
 
             <div>
-              <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                {isAr ? 'حالة التوفر الموثقة' : 'Verified Stock Status'}
+              <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                {isAr ? 'حالة التوفر الموثقة': 'Verified Stock Status'}
               </label>
               <SmartNativeSelect
                 className="input"
@@ -1106,20 +1106,20 @@ export function PartnerMedicationMappingModal({
                     : 'Availability requires confirmation'}
                 </option>
                 <option value="in_stock_verified">
-                  {isAr ? 'متوفر حالياً (تم التحقق الفعلي)' : 'In Stock (Verified)'}
+                  {isAr ? 'متوفر حالياً (تم التحقق الفعلي)': 'In Stock (Verified)'}
                 </option>
                 <option value="low_stock_verified">
-                  {isAr ? 'كمية محدودة (تم التحقق الفعلي)' : 'Low Stock (Verified)'}
+                  {isAr ? 'كمية محدودة (تم التحقق الفعلي)': 'Low Stock (Verified)'}
                 </option>
                 <option value="out_of_stock_verified">
-                  {isAr ? 'غير متوفر حالياً (مؤكد)' : 'Out of Stock (Verified)'}
+                  {isAr ? 'غير متوفر حالياً (مؤكد)': 'Out of Stock (Verified)'}
                 </option>
               </SmartNativeSelect>
             </div>
 
             <div>
-              <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                {isAr ? 'السعر الموثق بالجنيه (اتركه فارغاً إذا كان يتطلب تأكيد)' : 'Verified Price EGP (Optional)'}
+              <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                {isAr ? 'السعر الموثق بالجنيه (اتركه فارغاً إذا كان يتطلب تأكيد)': 'Verified Price EGP (Optional)'}
               </label>
               <input
                 type="number"
@@ -1137,8 +1137,8 @@ export function PartnerMedicationMappingModal({
             </div>
 
             <div>
-              <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                {isAr ? 'رابط طلب مباشر لهذا الدواء لدى الشريك (اختياري)' : 'Direct Product Ordering URL'}
+              <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                {isAr ? 'رابط طلب مباشر لهذا الدواء لدى الشريك (اختياري)': 'Direct Product Ordering URL'}
               </label>
               <input
                 type="url"
@@ -1151,8 +1151,8 @@ export function PartnerMedicationMappingModal({
             </div>
           </div>
 
-          <div className="row" style={{ justifyContent: 'flex-end' }}>
-            <button type="submit" className="btn small" disabled={busy}>
+          <div className="row"style={{ justifyContent: 'flex-end'}}>
+            <button type="submit"className="btn small"disabled={busy}>
                {isAr ?'حفظ ربط الدواء بالشريك':'Save Medication Mapping'}
             </button>
           </div>
@@ -1160,7 +1160,7 @@ export function PartnerMedicationMappingModal({
 
         {/* Mapped Medications List */}
         {partnerMappings.length === 0 ? (
-          <p className="muted center" style={{ padding: '16px' }}>
+          <p className="muted center"style={{ padding: '16px'}}>
             {isAr
               ? 'لم يتم تخصيص أدوية بعينها بعد. عند تفعيل ظهور الشريك في صفحات الأدوية، سيظهر كمنفذ صرف عام مع عبارة «التوفر يتطلب تأكيد الصيدلية».'
               : 'No specific medication mappings added yet.'}
@@ -1170,11 +1170,11 @@ export function PartnerMedicationMappingModal({
             <table className="tbl small">
               <thead>
                 <tr>
-                  <th>{isAr ? 'الدواء والتركيز والشكل' : 'Medication, Strength & Form'}</th>
-                  <th>{isAr ? 'المادة الفعالة' : 'Active Ingredient'}</th>
-                  <th>{isAr ? 'حالة التوفر' : 'Stock Status'}</th>
-                  <th>{isAr ? 'السعر الموثق' : 'Verified Price'}</th>
-                  <th>{isAr ? 'إجراء' : 'Action'}</th>
+                  <th>{isAr ? 'الدواء والتركيز والشكل': 'Medication, Strength & Form'}</th>
+                  <th>{isAr ? 'المادة الفعالة': 'Active Ingredient'}</th>
+                  <th>{isAr ? 'حالة التوفر': 'Stock Status'}</th>
+                  <th>{isAr ? 'السعر الموثق': 'Verified Price'}</th>
+                  <th>{isAr ? 'إجراء': 'Action'}</th>
                 </tr>
               </thead>
               <tbody>
@@ -1182,7 +1182,7 @@ export function PartnerMedicationMappingModal({
                   <tr key={m.id}>
                     <td>
                       <b>{isAr ? m.tradeNameAr : m.tradeNameEn}</b>
-                      <div className="small muted" dir="ltr">
+                      <div className="small muted"dir="ltr">
                         {m.strength} · {m.dosageForm}
                       </div>
                     </td>
@@ -1192,7 +1192,7 @@ export function PartnerMedicationMappingModal({
                     </td>
                     <td>
                       {m.verifiedPriceEgp
-                        ? `${m.verifiedPriceEgp.toFixed(2)} ${isAr ? 'ج.م' : 'EGP'}`
+                        ? `${m.verifiedPriceEgp.toFixed(2)} ${isAr ? 'ج.م': 'EGP'}`
                         : isAr
                         ? 'يتطلب تأكيد'
                         : 'Requires confirmation'}

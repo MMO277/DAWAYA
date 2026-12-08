@@ -5,8 +5,8 @@ import { useGamingMode } from './useGamingMode';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
-type GameState = 'menu' | 'difficulty' | 'playing' | 'paused' | 'gameover' | 'victory' | 'boss_intro';
-type Difficulty = 'easy' | 'medium' | 'hard';
+type GameState = 'menu'| 'difficulty'| 'playing'| 'paused'| 'gameover'| 'victory'| 'boss_intro';
+type Difficulty = 'easy'| 'medium'| 'hard';
 
 interface Vec2 { x: number; y: number; }
 
@@ -34,7 +34,7 @@ interface Enemy {
   vx: number; vy: number;
   radius: number;
   hp: number; maxHp: number;
-  type: 'small' | 'medium' | 'large' | 'zigzag' | 'boss';
+  type: 'small'| 'medium'| 'large'| 'zigzag'| 'boss';
   color: string;
   shootCd: number;
   id: number;
@@ -51,7 +51,7 @@ interface EnemyBullet {
 
 interface PowerUp {
   x: number; y: number;
-  type: 'shield' | 'rapid' | 'speed' | 'burst';
+  type: 'shield'| 'rapid'| 'speed'| 'burst';
   id: number;
   life: number; // frames remaining
 }
@@ -101,11 +101,11 @@ const EDU_MESSAGES_DE = [
 ];
 
 const ACHIEVEMENTS_INIT: Achievement[] = [
- { id: 'first_kill', labelAr: 'الصياد الأول', labelEn: ' First Hunter', earned: false },
- { id: 'wave1', labelAr: 'ناجي الموجة', labelEn: ' Wave Survivor', earned: false },
- { id: 'boss', labelAr: 'قاهر البوس', labelEn: ' Boss Slayer', earned: false },
- { id: 'no_damage', labelAr: 'لا أذى', labelEn: '️ Untouched', earned: false },
- { id: 'resistance', labelAr: 'الوعي بالمقاومة', labelEn: ' Resistance Awareness', earned: false },
+ { id: 'first_kill', labelAr: 'الصياد الأول', labelEn: 'First Hunter', earned: false },
+ { id: 'wave1', labelAr: 'ناجي الموجة', labelEn: 'Wave Survivor', earned: false },
+ { id: 'boss', labelAr: 'قاهر البوس', labelEn: 'Boss Slayer', earned: false },
+ { id: 'no_damage', labelAr: 'لا أذى', labelEn: 'Untouched', earned: false },
+ { id: 'resistance', labelAr: 'الوعي بالمقاومة', labelEn: 'Resistance Awareness', earned: false },
 ];
 
 let idCounter = 0;
@@ -138,7 +138,7 @@ function spawnEdge(W: number, H: number): Vec2 {
 
 function makeEnemy(type: Enemy['type'], W: number, H: number, wave: number, diff: Difficulty): Enemy {
   const pos = spawnEdge(W, H);
-  const scale = 1 + wave * 0.08 + (diff === 'hard' ? 0.3 : diff === 'medium' ? 0.15 : 0);
+  const scale = 1 + wave * 0.08 + (diff === 'hard'? 0.3 : diff === 'medium'? 0.15 : 0);
   // Always point toward center initially so enemies enter the screen
   const cx = W / 2 + randRange(-60, 60);
   const cy = H / 2 + randRange(-60, 60);
@@ -159,7 +159,7 @@ function makeEnemy(type: Enemy['type'], W: number, H: number, wave: number, diff
     radius: cfg.radius ?? 16,
     hp: cfg.hp ?? 3, maxHp: cfg.maxHp ?? 3,
     type, color: cfg.color,
-    shootCd: type === 'large' || type === 'boss' ? 120 : 999,
+    shootCd: type === 'large'|| type === 'boss'? 120 : 999,
     id: nextId(),
     angle: 0, phase: Math.random() * Math.PI * 2,
   };
@@ -171,8 +171,8 @@ type CanvasMetrics = { w: number; h: number; dpr: number };
 
 function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: boolean, lang: Lang, sizeRef: React.MutableRefObject<CanvasMetrics>) {
   const stateRef = useRef({
-    gameState: 'menu' as GameState,
-    difficulty: 'easy' as Difficulty,
+    gameState: 'menu'as GameState,
+    difficulty: 'easy'as Difficulty,
     player: null as Player | null,
     bullets: [] as Bullet[],
     enemies: [] as Enemy[],
@@ -217,9 +217,9 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
     S.player = {
       x: W / 2, y: H / 2,
       radius: 18,
-      hp: diff === 'easy' ? 5 : diff === 'medium' ? 4 : 3,
-      maxHp: diff === 'easy' ? 5 : diff === 'medium' ? 4 : 3,
-      speed: diff === 'hard' ? 3.5 : 4,
+      hp: diff === 'easy'? 5 : diff === 'medium'? 4 : 3,
+      maxHp: diff === 'easy'? 5 : diff === 'medium'? 4 : 3,
+      speed: diff === 'hard'? 3.5 : 4,
       invincible: 0, shield: 0, rapidFire: 0, speedBoost: 0,
       lastShot: 0,
     };
@@ -250,7 +250,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
       setTimeout(() => { if (S.gameState === 'boss_intro') S.gameState = 'playing'; tick(); }, 2500);
     } else {
       S.bossActive = false;
-      const count = 2 + wave * 2 + (S.difficulty === 'hard' ? 3 : S.difficulty === 'medium' ? 1 : 0);
+      const count = 2 + wave * 2 + (S.difficulty === 'hard'? 3 : S.difficulty === 'medium'? 1 : 0);
       for (let i = 0; i < count; i++) {
         const r = Math.random();
         let type: Enemy['type'] = 'small';
@@ -263,7 +263,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
     }
     // Show edu message sometimes
     if (wave > 0 && wave % 2 === 0) {
-      const msgs = isAr ? EDU_MESSAGES_AR : lang === 'de' ? EDU_MESSAGES_DE : EDU_MESSAGES_EN;
+      const msgs = isAr ? EDU_MESSAGES_AR : lang === 'de'? EDU_MESSAGES_DE : EDU_MESSAGES_EN;
       S.eduMsg = msgs[Math.floor(Math.random() * msgs.length)];
       S.showEdu = true;
       S.eduTimer = 240;
@@ -370,7 +370,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
               const angle = (Math.PI * 2 * a) / 6;
               S.enemyBullets.push({ x: e.x, y: e.y, vx: Math.cos(angle) * 2.5, vy: Math.sin(angle) * 2.5, radius: 6, id: nextId() });
             }
-            e.shootCd = S.difficulty === 'easy' ? 90 : S.difficulty === 'medium' ? 70 : 55;
+            e.shootCd = S.difficulty === 'easy'? 90 : S.difficulty === 'medium'? 70 : 55;
           }
         } else if (e.type === 'large') {
           // large shoots at player
@@ -381,13 +381,13 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
           e.shootCd--;
           if (e.shootCd <= 0) {
             S.enemyBullets.push({ x: e.x, y: e.y, vx: (tx2 / tl) * 2, vy: (ty2 / tl) * 2, radius: 5, id: nextId() });
-            e.shootCd = S.difficulty === 'easy' ? 100 : 70;
+            e.shootCd = S.difficulty === 'easy'? 100 : 70;
           }
         } else {
           // small/medium home on player
           const tx2 = p.x - e.x, ty2 = p.y - e.y;
           const tl = Math.sqrt(tx2 * tx2 + ty2 * ty2) || 1;
-          const spd = e.type === 'small' ? (1.5 + S.wave * 0.06) : 1.1;
+          const spd = e.type === 'small'? (1.5 + S.wave * 0.06) : 1.1;
           e.vx += ((tx2 / tl) * spd - e.vx) * 0.08;
           e.vy += ((ty2 / tl) * spd - e.vy) * 0.08;
         }
@@ -417,14 +417,14 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
             toRemoveBullets.add(b.id);
             burst(b.x, b.y, e.color, 5);
             if (e.hp <= 0) {
-              S.score += e.type === 'boss' ? 500 : e.type === 'large' ? 30 : e.type === 'medium' ? 15 : 10;
+              S.score += e.type === 'boss'? 500 : e.type === 'large'? 30 : e.type === 'medium'? 15 : 10;
               S.totalKills++;
               S.waveEnemiesLeft--;
               burst(e.x, e.y, e.color, 14);
- if (S.totalKills === 1) earn('first_kill', tr(lang, 'الصياد الأول', ' First Hunter', ' Premier Chasseur', ' Primer Cazador', ' Erster Jäger'));
+ if (S.totalKills === 1) earn('first_kill', tr(lang, 'الصياد الأول', 'First Hunter', 'Premier Chasseur', 'Primer Cazador', 'Erster Jäger'));
               if (e.type === 'boss') {
- earn('boss', tr(lang, 'قاهر البوس', ' Boss Slayer', ' Tueur de Boss', ' Cazador de Jefes', ' Boss-Bezwinger'));
- earn('resistance', tr(lang, 'الوعي بالمقاومة', ' Resistance Awareness', ' Conscience AMR', ' Conciencia RAM', ' Resistenz-Bewusstsein'));
+ earn('boss', tr(lang, 'قاهر البوس', 'Boss Slayer', 'Tueur de Boss', 'Cazador de Jefes', 'Boss-Bezwinger'));
+ earn('resistance', tr(lang, 'الوعي بالمقاومة', 'Resistance Awareness', 'Conscience AMR', 'Conciencia RAM', 'Resistenz-Bewusstsein'));
               }
               // Maybe drop power-up
               if (Math.random() < 0.2) {
@@ -507,13 +507,13 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
           S.bossActive = false;
           if (S.wave >= 12) {
             S.gameState = 'victory';
- if (!S.damageTaken) earn('no_damage', tr(lang, 'لا أذى', '️ Untouched', '️ Intouchable', '️ Intacto', '️ Unversehrt'));
+ if (!S.damageTaken) earn('no_damage', tr(lang, 'لا أذى', 'Untouched', 'Intouchable', 'Intacto', 'Unversehrt'));
             tick();
             return;
           }
         }
         S.wavesCompleted++;
- earn('wave1', tr(lang, 'ناجي الموجة', ' Wave Survivor', ' Survivant de Vague', ' Superviviente de Ola', ' Wellen-Überlebender'));
+ earn('wave1', tr(lang, 'ناجي الموجة', 'Wave Survivor', 'Survivant de Vague', 'Superviviente de Ola', 'Wellen-Überlebender'));
         S.wave++;
         S.waveTimer = 150;
         S.waveEnemiesLeft = -1;
@@ -553,13 +553,13 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
     for (let gx = 0; gx < W; gx += gridSize) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
     for (let gy = 0; gy < H; gy += gridSize) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
 
-    if (gs === 'playing' || gs === 'paused' || gs === 'boss_intro') {
+    if (gs === 'playing'|| gs === 'paused'|| gs === 'boss_intro') {
       const p = S.player!;
 
       // ─ Draw power-ups ─
       for (const pu of S.powerUps) {
-        const colors: Record<string, string> = { shield: '#00D2FF', rapid: '#FF6B6B', speed: '#FFD700', burst: '#A29BFE' };
- const icons: Record<string, string> = { shield: '', rapid: '⚡', speed: '', burst: '' };
+        const colors: Record<string, string> = { shield: '#00D2FF', rapid: '#FF6B6B', speed: '#FFD700', burst: '#A29BFE'};
+ const icons: Record<string, string> = { shield: '', rapid: '⚡', speed: '', burst: ''};
         const pulse = 0.8 + 0.2 * Math.sin(S.frameCount * 0.1);
         ctx.save();
         ctx.globalAlpha = pulse;
@@ -601,9 +601,9 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
         eg.addColorStop(1, e.color + '66');
         ctx.fillStyle = eg;
         ctx.beginPath();
-        if (e.type === 'large' || e.type === 'boss') {
+        if (e.type === 'large'|| e.type === 'boss') {
           // Hexagon-ish for large/boss
-          const sides = e.type === 'boss' ? 8 : 6;
+          const sides = e.type === 'boss'? 8 : 6;
           for (let i = 0; i < sides; i++) {
             const a = (Math.PI * 2 * i) / sides + S.frameCount * 0.01;
             const r2 = e.radius * (1 + 0.1 * Math.sin(S.frameCount * 0.05 + i));
@@ -620,7 +620,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
         ctx.stroke();
 
         // Eyes
-        const eyeX = e.type === 'zigzag' ? 4 : 5;
+        const eyeX = e.type === 'zigzag'? 4 : 5;
         ctx.fillStyle = '#fff';
         ctx.beginPath(); ctx.arc(-eyeX, -3, 3.5, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.arc(eyeX, -3, 3.5, 0, Math.PI * 2); ctx.fill();
@@ -629,10 +629,10 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
         ctx.beginPath(); ctx.arc(eyeX + 0.5, -2.5, 2, 0, Math.PI * 2); ctx.fill();
 
         // HP bar for boss/large
-        if (e.type === 'boss' || e.type === 'large') {
+        if (e.type === 'boss'|| e.type === 'large') {
           const bw = e.radius * 2;
           ctx.fillStyle = '#333'; ctx.fillRect(-e.radius, e.radius + 6, bw, 5);
-          ctx.fillStyle = e.hp / e.maxHp > 0.4 ? '#2ECC71' : '#E74C3C';
+          ctx.fillStyle = e.hp / e.maxHp > 0.4 ? '#2ECC71': '#E74C3C';
           ctx.fillRect(-e.radius, e.radius + 6, bw * (e.hp / e.maxHp), 5);
         }
         ctx.restore();
@@ -709,7 +709,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
       ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(hpX - 1, hpY - 1, hpW + 2, hpH + 2);
       ctx.fillStyle = '#333'; ctx.fillRect(hpX, hpY, hpW, hpH);
       const hpRatio = p.hp / p.maxHp;
-      ctx.fillStyle = hpRatio > 0.5 ? '#2ECC71' : hpRatio > 0.25 ? '#F39C12' : '#E74C3C';
+      ctx.fillStyle = hpRatio > 0.5 ? '#2ECC71': hpRatio > 0.25 ? '#F39C12': '#E74C3C';
       ctx.fillRect(hpX, hpY, hpW * hpRatio, hpH);
       ctx.fillStyle = '#aaa'; ctx.font = '11px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText(`${p.hp}/${p.maxHp}`, hpX, hpY + hpH + 13);
@@ -725,7 +725,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
       ctx.fillText(`${tr(lang, 'الموجة', 'Wave', 'Vague', 'Ola', 'Welle')} ${S.wave}`, W / 2, 18);
       if (S.bossActive) {
         ctx.fillStyle = '#E74C3C'; ctx.font = 'bold 13px sans-serif';
- ctx.fillText(tr(lang, '⚠️ موجة البوس!', '⚠️ BOSS WAVE!', '⚠️ VAGUE BOSS !', '⚠️ ¡OLA DE JEFE!', '⚠️ BOSS-WELLE!'), W / 2, 34);
+ ctx.fillText(tr(lang, '⚠ موجة البوس!', '⚠ BOSS WAVE!', '⚠ VAGUE BOSS !', '⚠ ¡OLA DE JEFE!', '⚠ BOSS-WELLE!'), W / 2, 34);
       }
 
       // Active power-up indicators
@@ -750,13 +750,13 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
         ctx.strokeStyle = 'rgba(0,200,255,0.4)'; ctx.lineWidth = 1;
         ctx.stroke();
         ctx.fillStyle = '#00D2FF'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
- ctx.fillText(tr(lang, 'هل تعلم؟', ' Did you know?', ' Le saviez-vous ?', ' ¿Sabías que?', ' Wussten Sie schon?'), W / 2, msgY + 16);
+ ctx.fillText(tr(lang, 'هل تعلم؟', 'Did you know?', 'Le saviez-vous ?', '¿Sabías que?', 'Wussten Sie schon?'), W / 2, msgY + 16);
         ctx.fillStyle = '#ECF0F1'; ctx.font = '11px sans-serif';
         // Word wrap
         const words = S.eduMsg.split(' ');
         let line = '', lineY = msgY + 32;
         for (const word of words) {
-          const test = line ? line + ' ' + word : word;
+          const test = line ? line + ' '+ word : word;
           if (ctx.measureText(test).width > msgW - 16) {
             ctx.fillText(line, W / 2, lineY); line = word; lineY += 14;
           } else { line = test; }
@@ -774,7 +774,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
         ctx.beginPath(); ctx.roundRect(W / 2 - 120, 50, 240, 38, 8); ctx.fill();
         ctx.strokeStyle = '#2ECC71'; ctx.lineWidth = 1.5; ctx.stroke();
         ctx.fillStyle = '#2ECC71'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
- ctx.fillText(isAr ? `إنجاز: ${S.lastAchievement}` : lang === 'de' ? ` Erfolg: ${S.lastAchievement}` : ` Achievement: ${S.lastAchievement}`, W / 2, 74);
+ ctx.fillText(isAr ? `إنجاز: ${S.lastAchievement}`: lang === 'de'? `Erfolg: ${S.lastAchievement}`: `Achievement: ${S.lastAchievement}`, W / 2, 74);
         ctx.restore();
       }
 
@@ -785,7 +785,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
         ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
         ctx.globalAlpha = 1;
         ctx.fillStyle = '#E74C3C'; ctx.font = `bold ${Math.min(W * 0.08, 36)}px sans-serif`; ctx.textAlign = 'center';
- ctx.fillText(tr(lang, '⚠️ تحذير: المقاومة تقترب!', '⚠️ WARNING: RESISTANCE INCOMING!', '⚠️ ALERTE : RÉSISTANCE EN APPROCHE !', '⚠️ ¡ALERTA: RESISTENCIA EN CAMINO!', '⚠️ WARNUNG: RESISTENZ IM ANMARSCH!'), W / 2, H / 2 - 20);
+ ctx.fillText(tr(lang, '⚠ تحذير: المقاومة تقترب!', '⚠ WARNING: RESISTANCE INCOMING!', '⚠ ALERTE : RÉSISTANCE EN APPROCHE !', '⚠ ¡ALERTA: RESISTENCIA EN CAMINO!', '⚠ WARNUNG: RESISTENZ IM ANMARSCH!'), W / 2, H / 2 - 20);
         ctx.fillStyle = '#BDC3C7'; ctx.font = `${Math.min(W * 0.035, 15)}px sans-serif`;
         ctx.fillText(tr(lang, 'بكتيريا مقاومة للمضادات الحيوية — الأصعب!', 'Antibiotic-Resistant Bacteria — Toughest foe!', 'Bactérie multirésistante — L’ennemi le plus coriace !', '¡Bacteria resistente — El enemigo más difícil!', 'Multiresistente Bakterien — Der härteste Gegner!'), W / 2, H / 2 + 20);
         ctx.restore();
@@ -818,7 +818,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
   useEffect(() => {
     const onDown = (e: KeyboardEvent) => {
       keysRef.current.add(e.key.toLowerCase());
-      if (e.key === 'Escape' || e.key === 'p') {
+      if (e.key === 'Escape'|| e.key === 'p') {
         if (S.gameState === 'playing') S.gameState = 'paused';
         else if (S.gameState === 'paused') S.gameState = 'playing';
         tick();
@@ -915,7 +915,7 @@ function Joystick({ joyRef, size = 90 }: { joyRef: React.MutableRefObject<{ acti
     <div ref={baseRef} className="bh-joystick-base"
       style={{ width: size, height: size, position: 'relative', borderRadius: '50%', background: 'rgba(0,200,255,0.12)', border: '2px solid rgba(0,200,255,0.3)', touchAction: 'none', flexShrink: 0 }}
       onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd} onTouchCancel={onEnd}>
-      <div style={{ position: 'absolute', left: size / 2 - 18 + knobX, top: size / 2 - 18 + knobY, width: 36, height: 36, borderRadius: '50%', background: 'rgba(0,210,255,0.65)', border: '2px solid rgba(0,230,255,0.9)', pointerEvents: 'none' }} />
+      <div style={{ position: 'absolute', left: size / 2 - 18 + knobX, top: size / 2 - 18 + knobY, width: 36, height: 36, borderRadius: '50%', background: 'rgba(0,210,255,0.65)', border: '2px solid rgba(0,230,255,0.9)', pointerEvents: 'none'}} />
     </div>
   );
 }
@@ -964,7 +964,7 @@ export default function BacteriaHunter() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         if (w < 50 || h < 50) return; // layout not ready yet; ResizeObserver will call again
       } else if (vw <= 700 && window.innerHeight > vw) {
-        // Mobile portrait menu screens: explicit height instead of collapsing to the canvas' default 360:560.
+        // Mobile portrait menu screens: explicit height instead of collapsing to the canvas'default 360:560.
         const topBar = document.querySelector('header.top')?.getBoundingClientRect().height ?? 64;
         const avail = Math.floor(vh - topBar - BH_CONTROLS_RESERVE - BH_CHROME_RESERVE);
         el.style.height = `${Math.max(320, avail)}px`;
@@ -1026,16 +1026,16 @@ export default function BacteriaHunter() {
         <div className="bh-overlay">
           <div className="bh-card">
             <div className="bh-logo"></div>
-            <h1 className="bh-title">{isAr ? 'صائد البكتيريا' : 'Bacteria Hunter'}</h1>
-            <p className="bh-subtitle">{isAr ? 'دافع عن المجهر ضد غزو البكتيريا!' : 'Defend the microscope against bacterial invasion!'}</p>
+            <h1 className="bh-title">{isAr ? 'صائد البكتيريا': 'Bacteria Hunter'}</h1>
+            <p className="bh-subtitle">{isAr ? 'دافع عن المجهر ضد غزو البكتيريا!': 'Defend the microscope against bacterial invasion!'}</p>
             <div className="bh-controls-hint">
- <p>{isAr ? 'كيبورد: WASD للحركة • مسافة/فأرة للتصوير • Esc للإيقاف' : ' Desktop: WASD move • Space/Mouse shoot • Esc pause'}</p>
- <p>{isAr ? 'موبايل: ستيك للحركة • زر للتصوير' : ' Mobile: Stick to move • button to shoot'}</p>
+ <p>{isAr ? 'كيبورد: WASD للحركة • مسافة/فأرة للتصوير • Esc للإيقاف': 'Desktop: WASD move • Space/Mouse shoot • Esc pause'}</p>
+ <p>{isAr ? 'موبايل: ستيك للحركة • زر للتصوير': 'Mobile: Stick to move • button to shoot'}</p>
             </div>
-            <button className="bh-btn bh-btn-primary" onClick={() => { S.gameState = 'difficulty'; tick(); }}>
-              {isAr ? '▶ ابدأ اللعبة' : '▶ Start Game'}
+            <button className="bh-btn bh-btn-primary"onClick={() => { S.gameState = 'difficulty'; tick(); }}>
+              {isAr ? '▶ ابدأ اللعبة': '▶ Start Game'}
             </button>
- <div className="bh-highscore">{isAr ? `أعلى نتيجة: ${S.highScore}` : ` High Score: ${S.highScore}`}</div>
+ <div className="bh-highscore">{isAr ? `أعلى نتيجة: ${S.highScore}`: `High Score: ${S.highScore}`}</div>
           </div>
         </div>
       );
@@ -1046,13 +1046,13 @@ export default function BacteriaHunter() {
       return (
         <div className="bh-overlay">
           <div className="bh-card">
-            <h2 className="bh-title" style={{ fontSize: '1.3rem' }}>{isAr ? 'اختر مستوى الصعوبة' : 'Select Difficulty'}</h2>
+            <h2 className="bh-title"style={{ fontSize: '1.3rem'}}>{isAr ? 'اختر مستوى الصعوبة': 'Select Difficulty'}</h2>
             {(['easy', 'medium', 'hard'] as Difficulty[]).map(d => (
               <button key={d} className={`bh-btn bh-diff-btn bh-diff-${d}`} onClick={() => startGame(d)}>
- {d === 'easy' ? (isAr ? 'سهل' : ' Easy') : d === 'medium' ? (isAr ? ' متوسط' : ' Medium') : (isAr ? ' صعب' : ' Hard')}
+ {d === 'easy'? (isAr ? 'سهل': 'Easy') : d === 'medium'? (isAr ? 'متوسط': 'Medium') : (isAr ? 'صعب': 'Hard')}
               </button>
             ))}
-            <button className="bh-btn bh-btn-ghost" onClick={() => { S.gameState = 'menu'; tick(); }}>{isAr ? '← رجوع' : '← Back'}</button>
+            <button className="bh-btn bh-btn-ghost"onClick={() => { S.gameState = 'menu'; tick(); }}>{isAr ? '← رجوع': '← Back'}</button>
           </div>
         </div>
       );
@@ -1064,23 +1064,23 @@ export default function BacteriaHunter() {
         <div className="bh-overlay">
           <div className="bh-card">
             <div className="bh-logo"></div>
-            <h2 className="bh-title">{isAr ? 'انتهت اللعبة!' : 'Game Over!'}</h2>
+            <h2 className="bh-title">{isAr ? 'انتهت اللعبة!': 'Game Over!'}</h2>
             <div className="bh-result-stats">
-              <div>{isAr ? 'النقاط' : 'Score'}: <b>{S.score}</b></div>
-              <div>{isAr ? 'الموجات' : 'Waves'}: <b>{S.wavesCompleted}</b></div>
-              <div>{isAr ? 'القتلى' : 'Kills'}: <b>{S.totalKills}</b></div>
+              <div>{isAr ? 'النقاط': 'Score'}: <b>{S.score}</b></div>
+              <div>{isAr ? 'الموجات': 'Waves'}: <b>{S.wavesCompleted}</b></div>
+              <div>{isAr ? 'القتلى': 'Kills'}: <b>{S.totalKills}</b></div>
             </div>
- {S.score >= S.highScore && S.score > 0 && <div className="bh-new-best">{isAr ? 'نتيجة جديدة!' : ' New High Score!'}</div>}
+ {S.score >= S.highScore && S.score > 0 && <div className="bh-new-best">{isAr ? 'نتيجة جديدة!': 'New High Score!'}</div>}
             <div className="bh-achievements-earned">
               {S.achievements.filter(a => a.earned).map(a => (
                 <span key={a.id} className="bh-badge">{isAr ? a.labelAr : a.labelEn}</span>
               ))}
             </div>
             <div className="bh-edu-end">
-              <p>{isAr ? EDU_MESSAGES_AR[Math.floor(Math.random() * EDU_MESSAGES_AR.length)] : lang === 'de' ? EDU_MESSAGES_DE[Math.floor(Math.random() * EDU_MESSAGES_DE.length)] : EDU_MESSAGES_EN[Math.floor(Math.random() * EDU_MESSAGES_EN.length)]}</p>
+              <p>{isAr ? EDU_MESSAGES_AR[Math.floor(Math.random() * EDU_MESSAGES_AR.length)] : lang === 'de'? EDU_MESSAGES_DE[Math.floor(Math.random() * EDU_MESSAGES_DE.length)] : EDU_MESSAGES_EN[Math.floor(Math.random() * EDU_MESSAGES_EN.length)]}</p>
             </div>
- <button className="bh-btn bh-btn-primary" onClick={() => startGame(S.difficulty)}>{isAr ? 'العب مجددًا' : ' Play Again'}</button>
- <button className="bh-btn bh-btn-ghost" onClick={doExit}>{isAr ? 'القائمة' : ' Menu'}</button>
+ <button className="bh-btn bh-btn-primary"onClick={() => startGame(S.difficulty)}>{isAr ? 'العب مجددًا': 'Play Again'}</button>
+ <button className="bh-btn bh-btn-ghost"onClick={doExit}>{isAr ? 'القائمة': 'Menu'}</button>
           </div>
         </div>
       );
@@ -1092,12 +1092,12 @@ export default function BacteriaHunter() {
         <div className="bh-overlay">
           <div className="bh-card">
             <div className="bh-logo"></div>
-            <h2 className="bh-title" style={{ color: '#2ECC71' }}>{isAr ? 'انتصرت!' : 'Victory!'}</h2>
-            <p style={{ color: '#aaa', marginBottom: '0.5rem' }}>{isAr ? 'أنهيت جميع الموجات!' : 'You completed all waves!'}</p>
+            <h2 className="bh-title"style={{ color: '#2ECC71'}}>{isAr ? 'انتصرت!': 'Victory!'}</h2>
+            <p style={{ color: '#aaa', marginBottom: '0.5rem'}}>{isAr ? 'أنهيت جميع الموجات!': 'You completed all waves!'}</p>
             <div className="bh-result-stats">
-              <div>{isAr ? 'النقاط النهائية' : 'Final Score'}: <b style={{ color: '#FFD700' }}>{S.score}</b></div>
-              <div>{isAr ? 'الموجات' : 'Waves'}: <b>{S.wavesCompleted}</b></div>
-              <div>{isAr ? 'القتلى' : 'Kills'}: <b>{S.totalKills}</b></div>
+              <div>{isAr ? 'النقاط النهائية': 'Final Score'}: <b style={{ color: '#FFD700'}}>{S.score}</b></div>
+              <div>{isAr ? 'الموجات': 'Waves'}: <b>{S.wavesCompleted}</b></div>
+              <div>{isAr ? 'القتلى': 'Kills'}: <b>{S.totalKills}</b></div>
             </div>
             <div className="bh-achievements-earned">
               {S.achievements.filter(a => a.earned).map(a => (
@@ -1105,10 +1105,10 @@ export default function BacteriaHunter() {
               ))}
             </div>
             <div className="bh-edu-end">
-              <p>{isAr ? 'بكتيريا المقاومة تحدٍّ حقيقي يواجه الطب الحديث. الاستخدام الرشيد للمضادات الحيوية هو خط دفاعنا الأول.' : 'Antibiotic resistance is a real modern challenge. Responsible use is our first line of defense.'}</p>
+              <p>{isAr ? 'بكتيريا المقاومة تحدٍّ حقيقي يواجه الطب الحديث. الاستخدام الرشيد للمضادات الحيوية هو خط دفاعنا الأول.': 'Antibiotic resistance is a real modern challenge. Responsible use is our first line of defense.'}</p>
             </div>
- <button className="bh-btn bh-btn-primary" onClick={() => startGame(S.difficulty)}>{isAr ? 'العب مجددًا' : ' Play Again'}</button>
- <button className="bh-btn bh-btn-ghost" onClick={doExit}>{isAr ? 'القائمة' : ' Menu'}</button>
+ <button className="bh-btn bh-btn-primary"onClick={() => startGame(S.difficulty)}>{isAr ? 'العب مجددًا': 'Play Again'}</button>
+ <button className="bh-btn bh-btn-ghost"onClick={doExit}>{isAr ? 'القائمة': 'Menu'}</button>
           </div>
         </div>
       );
@@ -1116,7 +1116,7 @@ export default function BacteriaHunter() {
     return null;
   };
 
-  const isInGame = gs === 'playing' || gs === 'paused' || gs === 'boss_intro';
+  const isInGame = gs === 'playing'|| gs === 'paused'|| gs === 'boss_intro';
 
   // ─── Start / exit helpers ──────────────────────────────────────────────────
   const startGame = (diff: Difficulty) => {
@@ -1136,7 +1136,7 @@ export default function BacteriaHunter() {
 
   // Exit button: confirm only when an active (unpaused) run would be thrown away.
   const requestExit = () => {
-    if (S.gameState === 'playing' || S.gameState === 'boss_intro') {
+    if (S.gameState === 'playing'|| S.gameState === 'boss_intro') {
       S.gameState = 'paused';
       setConfirmExit(true);
       tick();
@@ -1157,26 +1157,26 @@ export default function BacteriaHunter() {
   }, [confirmExit, gs]);
 
   return (
-    <main className="wrap narrow bh-page" dir={isAr ? 'rtl' : 'ltr'}>
+    <main className="wrap narrow bh-page"dir={isAr ? 'rtl': 'ltr'}>
       <div
         ref={wrapperRef}
-        dir={isAr ? 'rtl' : 'ltr'}
-        className={`card bh-wrapper${isInGame ? ' bh-playing' : ''}${gamingActive ? ' bh-immersive' : ''}`}
+        dir={isAr ? 'rtl': 'ltr'}
+        className={`card bh-wrapper${isInGame ? 'bh-playing': ''}${gamingActive ? 'bh-immersive': ''}`}
       >
         {gamingActive && (
           <div className="bh-gamebar">
-            <button type="button" className="bh-exit-btn" onClick={requestExit}>
- <span aria-hidden="true">✕</span> {isAr ? 'الخروج من اللعبة' : 'Exit Game'}
+            <button type="button"className="bh-exit-btn"onClick={requestExit}>
+ <span aria-hidden="true">✕</span> {isAr ? 'الخروج من اللعبة': 'Exit Game'}
             </button>
-            <span className="bh-gamebar-title" aria-hidden="true">{isAr ? 'صائد البكتيريا' : 'Bacteria Hunter'}</span>
+            <span className="bh-gamebar-title"aria-hidden="true">{isAr ? 'صائد البكتيريا': 'Bacteria Hunter'}</span>
           </div>
         )}
         <div className="bh-header">
-          <h1 className="bh-page-title">{isAr ? 'صائد البكتيريا' : 'Bacteria Hunter'}</h1>
-          <p className="bh-page-sub">{isAr ? 'لعبة أركيد تعليمية للوعي بالمضادات الحيوية' : 'Educational arcade game for antibiotic awareness'}</p>
+          <h1 className="bh-page-title">{isAr ? 'صائد البكتيريا': 'Bacteria Hunter'}</h1>
+          <p className="bh-page-sub">{isAr ? 'لعبة أركيد تعليمية للوعي بالمضادات الحيوية': 'Educational arcade game for antibiotic awareness'}</p>
         </div>
 
-        <div ref={containerRef} className="bh-canvas-container" style={{ position: 'relative' }}>
+        <div ref={containerRef} className="bh-canvas-container"style={{ position: 'relative'}}>
           <canvas
             ref={canvasRef}
             width={Math.round(canvasSize.w * canvasSize.dpr)}
@@ -1188,7 +1188,7 @@ export default function BacteriaHunter() {
 
         {/* Mobile controls */}
         {isInGame && (
-          <div className="bh-mobile-controls" dir="ltr">
+          <div className="bh-mobile-controls"dir="ltr">
             <Joystick joyRef={joyRef} size={100} />
             <div className="bh-mobile-right">
               <button
@@ -1205,18 +1205,18 @@ export default function BacteriaHunter() {
                   else if (gs === 'paused') S.gameState = 'playing';
                   tick();
                 }}
-              >{gs === 'paused' ? '▶' : '⏸'}</button>
+              >{gs === 'paused'? '▶': '⏸'}</button>
             </div>
           </div>
         )}
 
         {/* Achievements list below game */}
-        {!isInGame && gs !== 'menu' && gs !== 'difficulty' && (
+        {!isInGame && gs !== 'menu'&& gs !== 'difficulty'&& (
           <div className="bh-all-achievements">
-            <h3>{isAr ? 'الإنجازات' : 'Achievements'}</h3>
+            <h3>{isAr ? 'الإنجازات': 'Achievements'}</h3>
             <div className="bh-ach-grid">
               {ACHIEVEMENTS_INIT.map(a => (
-                <div key={a.id} className={`bh-ach-item ${S.achievements.find(x => x.id === a.id)?.earned ? 'earned' : ''}`}>
+                <div key={a.id} className={`bh-ach-item ${S.achievements.find(x => x.id === a.id)?.earned ? 'earned': ''}`}>
                   {isAr ? a.labelAr : a.labelEn}
                 </div>
               ))}
@@ -1225,15 +1225,15 @@ export default function BacteriaHunter() {
         )}
 
         {gamingActive && confirmExit && (
-          <div className="bh-confirm" role="alertdialog" aria-modal="true" aria-labelledby="bh-confirm-title">
+          <div className="bh-confirm"role="alertdialog"aria-modal="true"aria-labelledby="bh-confirm-title">
             <div className="bh-confirm-card">
-              <h2 id="bh-confirm-title" className="bh-confirm-title">{isAr ? 'الخروج من اللعبة؟' : 'Exit the game?'}</h2>
-              <p>{isAr ? 'سيتم فقدان تقدّمك في هذه الجولة.' : 'Your progress in this run will be lost.'}</p>
-              <button type="button" className="bh-btn bh-btn-primary" onClick={resumeFromConfirm} autoFocus>
-                {isAr ? 'متابعة اللعب' : 'Continue Playing'}
+              <h2 id="bh-confirm-title"className="bh-confirm-title">{isAr ? 'الخروج من اللعبة؟': 'Exit the game?'}</h2>
+              <p>{isAr ? 'سيتم فقدان تقدّمك في هذه الجولة.': 'Your progress in this run will be lost.'}</p>
+              <button type="button"className="bh-btn bh-btn-primary"onClick={resumeFromConfirm} autoFocus>
+                {isAr ? 'متابعة اللعب': 'Continue Playing'}
               </button>
-              <button type="button" className="bh-btn bh-btn-danger" onClick={doExit}>
-                {isAr ? 'الخروج من اللعبة' : 'Exit Game'}
+              <button type="button"className="bh-btn bh-btn-danger"onClick={doExit}>
+                {isAr ? 'الخروج من اللعبة': 'Exit Game'}
               </button>
             </div>
           </div>
@@ -1241,8 +1241,8 @@ export default function BacteriaHunter() {
 
         <p className="bh-disclaimer">
           {isAr
- ? '⚠️ هذه لعبة تعليمية خيالية. لا تستشير اللعبة في الأمور الطبية. راجع طبيبك أو الصيدلاني دائمًا.'
- : '⚠️ This is a fictional educational game. Do not use it for medical decisions. Always consult a qualified healthcare professional.'}
+ ? '⚠ هذه لعبة تعليمية خيالية. لا تستشير اللعبة في الأمور الطبية. راجع طبيبك أو الصيدلاني دائمًا.'
+ : '⚠ This is a fictional educational game. Do not use it for medical decisions. Always consult a qualified healthcare professional.'}
         </p>
       </div>
     </main>

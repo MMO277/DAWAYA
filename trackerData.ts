@@ -5,7 +5,7 @@ import { useAuth } from './authContext';
 import { AllergyRecord, checkDrugAllergySafety } from './allergyData';
 import { syncNativeAlarmsWithSchedules, fireLoudBackgroundAlarmNow, triggerTestAlarm } from './nativeAlarmService';
 
-export type DoseStatus = 'upcoming' | 'taken' | 'missed' | 'skipped' | 'unconfirmed';
+export type DoseStatus = 'upcoming'| 'taken'| 'missed'| 'skipped'| 'unconfirmed';
 
 export type DoseDocumentedOutcome =
   | 'taken_on_time'
@@ -42,7 +42,7 @@ export type ClarificationFlagCode =
 
 export interface ClarificationFlag {
   code: ClarificationFlagCode;
-  severity: 'blocking' | 'warning';
+  severity: 'blocking'| 'warning';
   messageAr: string;
   messageEn: string;
 }
@@ -55,7 +55,7 @@ export type CloudSyncStatus =
   | 'local_only'
   | 'error';
 
-export type RadarFrequency = 'q24h' | 'q12h' | 'q8h' | 'q6h';
+export type RadarFrequency = 'q24h'| 'q12h'| 'q8h'| 'q6h';
 
 export interface ScheduledDose {
   id: string;
@@ -76,8 +76,8 @@ export interface SavedPrescription {
   antibioticId?: string;
   medicineName: string;
   prescribedDose: string;
-  route: string; // '' when unverified/missing from OCR
-  frequency: string; // '' when unverified/missing from OCR
+  route: string; // ''when unverified/missing from OCR
+  frequency: string; // ''when unverified/missing from OCR
   firstDoseTime?: string;
   doseTimes?: string[];
   startDate?: string;
@@ -151,7 +151,7 @@ export interface TreatmentSchedule {
   verifiedByPatient?: boolean;
   clarificationFlags?: ClarificationFlag[];
   rawExtractedText?: string;
-  trackingStatus?: 'active' | 'paused' | 'discontinued' | 'completed';
+  trackingStatus?: 'active'| 'paused'| 'discontinued'| 'completed';
   pausedAt?: string;
   discontinuedAt?: string;
   discontinueReason?: string;
@@ -171,7 +171,7 @@ export interface RadarWorkspaceState {
 
 export interface DoseUpdateResult {
   updated: boolean;
-  reason?: 'already_recorded' | 'rapid_duplicate_taken_warning' | 'not_found';
+  reason?: 'already_recorded'| 'rapid_duplicate_taken_warning'| 'not_found';
   messageAr?: string;
   messageEn?: string;
 }
@@ -201,7 +201,7 @@ export function formatTimestampReadable(iso?: string, isAr = true): string {
   const d = new Date(iso);
   if (isNaN(d.getTime())) return iso;
   try {
-    return d.toLocaleString(isAr ? 'ar-EG' : 'en-US', {
+    return d.toLocaleString(isAr ? 'ar-EG': 'en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -216,15 +216,15 @@ export function formatTimestampReadable(iso?: string, isAr = true): string {
 export function formatRouteLabel(route: string, isAr = true): string {
   switch (route) {
     case 'oral':
-      return isAr ? 'أقراص / كبسول فموي' : 'Oral Tablet/Capsule';
+      return isAr ? 'أقراص / كبسول فموي': 'Oral Tablet/Capsule';
     case 'suspension':
-      return isAr ? 'شراب معلق' : 'Oral Suspension';
+      return isAr ? 'شراب معلق': 'Oral Suspension';
     case 'injection':
-      return isAr ? 'حقن (وريد/عضل)' : 'Injection';
+      return isAr ? 'حقن (وريد/عضل)': 'Injection';
     case 'topical':
-      return isAr ? 'موضعي (كريم/مرهم)' : 'Topical';
+      return isAr ? 'موضعي (كريم/مرهم)': 'Topical';
     case '':
-      return isAr ? 'غير محدد (يحتاج توضيح)' : 'Unspecified (Needs Clarification)';
+      return isAr ? 'غير محدد (يحتاج توضيح)': 'Unspecified (Needs Clarification)';
     default:
       return route;
   }
@@ -234,18 +234,18 @@ export function formatFrequencyLabel(freq: string, isAr = true): string {
   switch (freq) {
     case 'once_daily':
     case 'q24h':
-      return isAr ? 'مرة واحدة يومياً (كل 24 ساعة)' : 'Once daily (every 24h)';
+      return isAr ? 'مرة واحدة يومياً (كل 24 ساعة)': 'Once daily (every 24h)';
     case 'twice_daily':
     case 'q12h':
-      return isAr ? 'مرتين يومياً (كل 12 ساعة)' : 'Twice daily (every 12h)';
+      return isAr ? 'مرتين يومياً (كل 12 ساعة)': 'Twice daily (every 12h)';
     case 'thrice_daily':
     case 'q8h':
-      return isAr ? '3 مرات يومياً (كل 8 ساعات)' : '3 times daily (every 8h)';
+      return isAr ? '3 مرات يومياً (كل 8 ساعات)': '3 times daily (every 8h)';
     case 'four_times_daily':
     case 'q6h':
-      return isAr ? '4 مرات يومياً (كل 6 ساعات)' : '4 times daily (every 6h)';
+      return isAr ? '4 مرات يومياً (كل 6 ساعات)': '4 times daily (every 6h)';
     case '':
-      return isAr ? 'غير محدد (يحتاج توضيح)' : 'Unspecified (Needs Clarification)';
+      return isAr ? 'غير محدد (يحتاج توضيح)': 'Unspecified (Needs Clarification)';
     default:
       return freq;
   }
@@ -258,20 +258,20 @@ export function formatVerificationStatusLabel(
   switch (status) {
     case 'verified_by_patient':
       return isAr
-        ? '✅ موثّقة ومؤكدة من الروشتة الورقية'
-        : '✅ Verified Against Physical Prescription';
+ ? '✅ موثّقة ومؤكدة من الروشتة الورقية'
+ : '✅ Verified Against Physical Prescription';
     case 'unverified_ocr':
       return isAr
-        ? '⚠️ مستخرجة بالـ OCR — غير موثّقة (تتطلب المراجعة)'
-        : '⚠️ Unverified OCR Extraction — Requires Review';
+ ? '⚠ مستخرجة بالـ OCR — غير موثّقة (تتطلب المراجعة)'
+ : '⚠ Unverified OCR Extraction — Requires Review';
     case 'needs_clarification':
       return isAr
-        ? '🚨 تحتاج توضيحاً مهنياً من الطبيب أو الصيدلي'
-        : '🚨 Flagged for Doctor / Pharmacist Clarification';
+ ? 'تحتاج توضيحاً مهنياً من الطبيب أو الصيدلي'
+ : 'Flagged for Doctor / Pharmacist Clarification';
     default:
       return isAr
-        ? '✅ مدخلة ومؤكدة بواسطة المريض'
-        : '✅ Patient-Entered & Confirmed';
+ ? '✅ مدخلة ومؤكدة بواسطة المريض'
+ : '✅ Patient-Entered & Confirmed';
   }
 }
 
@@ -281,14 +281,14 @@ export function formatCaptureMethodLabel(
 ): string {
   switch (method) {
     case 'ocr_upload':
-      return isAr ? 'رفع صورة روشتة (OCR)' : 'Prescription Image Upload (OCR)';
+      return isAr ? 'رفع صورة روشتة (OCR)': 'Prescription Image Upload (OCR)';
     case 'camera_capture':
-      return isAr ? 'التقاط بالكاميرا (OCR)' : 'Camera Capture (OCR)';
+      return isAr ? 'التقاط بالكاميرا (OCR)': 'Camera Capture (OCR)';
     case 'scanner_import':
-      return isAr ? 'استيراد من الماسح الذكي' : 'Imported from Smart Scanner';
+      return isAr ? 'استيراد من الماسح الذكي': 'Imported from Smart Scanner';
     case 'manual_entry':
     default:
-      return isAr ? 'إدخال يدوي مباشر' : 'Direct Manual Entry';
+      return isAr ? 'إدخال يدوي مباشر': 'Direct Manual Entry';
   }
 }
 
@@ -298,22 +298,22 @@ export function formatDocumentedOutcomeLabel(
 ): string {
   switch (outcome) {
     case 'taken_on_time':
-      return isAr ? 'أُخذت في موعدها' : 'Taken on schedule';
+      return isAr ? 'أُخذت في موعدها': 'Taken on schedule';
     case 'taken_late':
-      return isAr ? 'أُخذت متأخرة' : 'Taken late';
+      return isAr ? 'أُخذت متأخرة': 'Taken late';
     case 'missed_confirmed':
-      return isAr ? 'جرعة فائتة مؤكدة' : 'Confirmed missed dose';
+      return isAr ? 'جرعة فائتة مؤكدة': 'Confirmed missed dose';
     case 'held_for_clarification':
-      return isAr ? 'مؤجلة لحين استشارة الطبيب/الصيدلي' : 'Held pending clinician clarification';
+      return isAr ? 'مؤجلة لحين استشارة الطبيب/الصيدلي': 'Held pending clinician clarification';
     case 'skipped_clinician_advice':
-      return isAr ? 'تم إيقافها/تخطيها بتوجيه الطبيب' : 'Skipped per clinician advice';
+      return isAr ? 'تم إيقافها/تخطيها بتوجيه الطبيب': 'Skipped per clinician advice';
     default:
       return '';
   }
 }
 
 /**
- * Adds minutes to an "HH:mm" time string and wraps around 24 hours.
+ * Adds minutes to an "HH:mm"time string and wraps around 24 hours.
  */
 export function addMinutesToTime(hhmm: string, minutesToAdd: number): string {
   const parts = (hhmm || '08:00').split(':').map(Number);
@@ -346,7 +346,7 @@ export function getExpectedDosesPerDay(freq: string): number | null {
 
 /**
  * Automatically calculates all daily dose times starting from `firstDoseTime`
- * divided evenly across 24 hours based on `dosesPerDay` (1, 2, 3, or 4) or frequency key.
+ * divided evenly across 24 hours based on `dosesPerDay`(1, 2, 3, or 4) or frequency key.
  */
 export function calculateAutoDoseTimes(
   firstDoseTime: string,
@@ -357,10 +357,10 @@ export function calculateAutoDoseTimes(
   if (typeof dosesCountOrFreq === 'number') {
     count = Math.max(1, Math.min(6, Math.round(dosesCountOrFreq)));
   } else {
-    if (dosesCountOrFreq === 'once_daily' || dosesCountOrFreq === 'q24h') count = 1;
-    else if (dosesCountOrFreq === 'twice_daily' || dosesCountOrFreq === 'q12h') count = 2;
-    else if (dosesCountOrFreq === 'thrice_daily' || dosesCountOrFreq === 'q8h') count = 3;
-    else if (dosesCountOrFreq === 'four_times_daily' || dosesCountOrFreq === 'q6h') count = 4;
+    if (dosesCountOrFreq === 'once_daily'|| dosesCountOrFreq === 'q24h') count = 1;
+    else if (dosesCountOrFreq === 'twice_daily'|| dosesCountOrFreq === 'q12h') count = 2;
+    else if (dosesCountOrFreq === 'thrice_daily'|| dosesCountOrFreq === 'q8h') count = 3;
+    else if (dosesCountOrFreq === 'four_times_daily'|| dosesCountOrFreq === 'q6h') count = 4;
   }
 
   const intervalMinutes = Math.round((24 * 60) / count);
@@ -372,7 +372,7 @@ export function calculateAutoDoseTimes(
 }
 
 /**
- * Formats an "HH:mm" 24-hour string into a friendly 12-hour Arabic or English time string.
+ * Formats an "HH:mm"24-hour string into a friendly 12-hour Arabic or English time string.
  */
 export function formatTime12Hour(hhmm: string, isAr = true): string {
   const parts = (hhmm || '08:00').split(':').map(Number);
@@ -390,7 +390,7 @@ export function formatTime12Hour(hhmm: string, isAr = true): string {
     else if (h24 >= 17) periodAr = 'مساءً';
     return `${hStr}:${m} ${periodAr}`;
   } else {
-    const periodEn = h24 >= 12 ? 'PM' : 'AM';
+    const periodEn = h24 >= 12 ? 'PM': 'AM';
     return `${hStr}:${m} ${periodEn}`;
   }
 }
@@ -441,16 +441,16 @@ function isPlaceholderOrUnreadable(value?: string | null): boolean {
   const v = (value || '').trim().toLowerCase();
   if (!v) return true;
   return (
-    v === '?' ||
-    v === '??' ||
-    v === 'unknown' ||
-    v === 'unreadable' ||
-    v === 'missing' ||
-    v === 'n/a' ||
-    v === 'none' ||
-    v === 'غير واضح' ||
-    v === 'غير مقروء' ||
-    v === 'غير محدد' ||
+    v === '?'||
+    v === '??'||
+    v === 'unknown'||
+    v === 'unreadable'||
+    v === 'missing'||
+    v === 'n/a'||
+    v === 'none'||
+    v === 'غير واضح'||
+    v === 'غير مقروء'||
+    v === 'غير محدد'||
     v === 'غير مذكور'
   );
 }
@@ -547,7 +547,7 @@ export function validatePrescriptionInstructions(
         messageAr:
           'تعارض في التعليمات: تم اختيار طريقة الاستعمال «أقراص/كبسول فموي» بينما تذكر الجرعة أو الملاحظات «حقن/فيال/أمبول». يرجى مراجعة الطبيب أو الصيدلي.',
         messageEn:
-          'Contradictory instructions: Route is set to "Oral Tablet/Capsule" while the dose/notes specify an injection/vial/ampoule. Please clarify with a professional.',
+          'Contradictory instructions: Route is set to "Oral Tablet/Capsule"while the dose/notes specify an injection/vial/ampoule. Please clarify with a professional.',
       });
     } else if (/(\bcream\b|ointment|topical|كريم|مرهم|دهان)/i.test(doseAndNotes)) {
       flags.push({
@@ -556,7 +556,7 @@ export function validatePrescriptionInstructions(
         messageAr:
           'تعارض في التعليمات: تم اختيار «فموي» بينما تذكر الجرعة أو الملاحظات «كريم/مرهم موضعي».',
         messageEn:
-          'Contradictory instructions: Route is set to "Oral" while dose/notes specify a topical cream/ointment.',
+          'Contradictory instructions: Route is set to "Oral"while dose/notes specify a topical cream/ointment.',
       });
     }
   } else if (route === 'injection') {
@@ -567,7 +567,7 @@ export function validatePrescriptionInstructions(
         messageAr:
           'تعارض في التعليمات: تم اختيار طريقة الاستعمال «حقن» بينما تذكر الجرعة أو الملاحظات «أقراص/كبسول/شراب فموي».',
         messageEn:
-          'Contradictory instructions: Route is set to "Injection" while dose/notes specify oral tablets, capsules, or syrup.',
+          'Contradictory instructions: Route is set to "Injection"while dose/notes specify oral tablets, capsules, or syrup.',
       });
     }
   } else if (route === 'topical') {
@@ -578,7 +578,7 @@ export function validatePrescriptionInstructions(
         messageAr:
           'تعارض في التعليمات: تم اختيار طريقة الاستعمال «موضعي» بينما تذكر الجرعة أو الملاحظات «أقراص/كبسول/حقن».',
         messageEn:
-          'Contradictory instructions: Route is set to "Topical" while dose/notes specify tablets, capsules, or injections.',
+          'Contradictory instructions: Route is set to "Topical"while dose/notes specify tablets, capsules, or injections.',
       });
     }
   } else if (route === 'suspension') {
@@ -589,7 +589,7 @@ export function validatePrescriptionInstructions(
         messageAr:
           'تعارض في التعليمات: تم اختيار «شراب معلق» بينما تذكر الجرعة أو الملاحظات شكلاً دوائياً مختلفاً (أقراص/حقن/مرهم).',
         messageEn:
-          'Contradictory instructions: Route is set to "Oral Suspension" while dose/notes specify tablets, injections, or ointment.',
+          'Contradictory instructions: Route is set to "Oral Suspension"while dose/notes specify tablets, injections, or ointment.',
       });
     }
   }
@@ -640,7 +640,7 @@ export function validatePrescriptionInstructions(
   }
 
   // 4. Contradictory Duration in written notes vs durationDays field
-  if (typeof dur === 'number' && dur >= 1 && dur <= 60) {
+  if (typeof dur === 'number'&& dur >= 1 && dur <= 60) {
     const durMatch = combinedText.match(/(?:for|لمدة|لمده)\s*(\d{1,2})\s*(?:days?|أيام|ايام|يوم)/i);
     if (durMatch) {
       const writtenDays = parseInt(durMatch[1], 10);
@@ -662,15 +662,15 @@ export function validatePrescriptionInstructions(
       flags.push({
         code: 'allergy_conflict',
         severity: 'blocking',
-        messageAr: `🚨 خطر حساسية دوائية مسجلة: هذا الدواء يتطابق مع سجل حساسيتك (${allergyRes.matchedAllergy?.drugName || ''}). لا تبدأ الجدول العلاجي وراجع الطبيب فوراً!`,
-        messageEn: `🚨 Documented Allergy Conflict: This antibiotic matches your recorded allergy (${allergyRes.matchedAllergy?.drugName || ''}). Do not start this schedule; contact your physician immediately!`,
+ messageAr: `خطر حساسية دوائية مسجلة: هذا الدواء يتطابق مع سجل حساسيتك (${allergyRes.matchedAllergy?.drugName || ''}). لا تبدأ الجدول العلاجي وراجع الطبيب فوراً!`,
+ messageEn: `Documented Allergy Conflict: This antibiotic matches your recorded allergy (${allergyRes.matchedAllergy?.drugName || ''}). Do not start this schedule; contact your physician immediately!`,
       });
     } else if (allergyRes.matchLevel === 'cross_reactivity') {
       flags.push({
         code: 'cross_allergy_risk',
         severity: 'warning',
-        messageAr: `⚠️ تنبيه حساسية متصالبة (بيتا-لاكتام): لديك حساسية مسجلة من (${allergyRes.matchedAllergy?.drugName || ''}). تأكد من موافقة الطبيب قبل الاستخدام.`,
-        messageEn: `⚠️ Beta-Lactam Cross-Reactivity Warning: You have a recorded allergy to (${allergyRes.matchedAllergy?.drugName || ''}). Verify safety with your physician.`,
+ messageAr: `⚠ تنبيه حساسية متصالبة (بيتا-لاكتام): لديك حساسية مسجلة من (${allergyRes.matchedAllergy?.drugName || ''}). تأكد من موافقة الطبيب قبل الاستخدام.`,
+ messageEn: `⚠ Beta-Lactam Cross-Reactivity Warning: You have a recorded allergy to (${allergyRes.matchedAllergy?.drugName || ''}). Verify safety with your physician.`,
       });
     }
   }
@@ -685,24 +685,24 @@ export function validatePrescriptionInstructions(
     flags.push({
       code: 'severe_drug_interaction',
       severity: 'warning',
-      messageAr: '🚨 تداخل دوائي عالي الخطورة مع الوارفارين (أدوية السيولة): يرفع خطر النزيف ويتطلب مراجعة الطبيب لمتابعة تحليل INR.',
-      messageEn: '🚨 High-risk interaction with Warfarin: Increases bleeding risk and requires physician INR monitoring.',
+ messageAr: 'تداخل دوائي عالي الخطورة مع الوارفارين (أدوية السيولة): يرفع خطر النزيف ويتطلب مراجعة الطبيب لمتابعة تحليل INR.',
+ messageEn: 'High-risk interaction with Warfarin: Increases bleeding risk and requires physician INR monitoring.',
     });
   }
   if (coMeds.includes('statins') && ['clarithromycin', 'erythromycin'].includes(abxId)) {
     flags.push({
       code: 'severe_drug_interaction',
       severity: 'warning',
-      messageAr: '🚨 تداخل خطير مع أدوية الكوليسترول (Statins): كلاريثرومايسين/إريثرومايسين يثبطان تكسير الدواء ويرفعان خطر انحلال العضلات — استشر الطبيب أو الصيدلي.',
-      messageEn: '🚨 Severe CYP3A4 interaction with Statins: Clarithromycin/Erythromycin increase myopathy risk — consult your doctor or pharmacist.',
+ messageAr: 'تداخل خطير مع أدوية الكوليسترول (Statins): كلاريثرومايسين/إريثرومايسين يثبطان تكسير الدواء ويرفعان خطر انحلال العضلات — استشر الطبيب أو الصيدلي.',
+ messageEn: 'Severe CYP3A4 interaction with Statins: Clarithromycin/Erythromycin increase myopathy risk — consult your doctor or pharmacist.',
     });
   }
   if (coMeds.includes('nsaids') && ['ciprofloxacin', 'levofloxacin', 'moxifloxacin'].includes(abxId)) {
     flags.push({
       code: 'severe_drug_interaction',
       severity: 'warning',
-      messageAr: '⚠️ تحذير تداخل: الجمع بين الفلوروكينولونات والمسكنات القوية (NSAIDs) يزيد إجهاد الكلى والجهاز العصبي — استشر الطبيب.',
-      messageEn: '⚠️ Interaction warning: Combining fluoroquinolones with NSAIDs increases renal and CNS risk — consult your doctor.',
+ messageAr: '⚠ تحذير تداخل: الجمع بين الفلوروكينولونات والمسكنات القوية (NSAIDs) يزيد إجهاد الكلى والجهاز العصبي — استشر الطبيب.',
+ messageEn: '⚠ Interaction warning: Combining fluoroquinolones with NSAIDs increases renal and CNS risk — consult your doctor.',
     });
   }
 
@@ -720,8 +720,8 @@ export function validatePrescriptionInstructions(
       flags.push({
         code: 'duplicate_active_course',
         severity: 'warning',
-        messageAr: `⚠️ يوجد جدول علاجي آخر محفوظ لنفس الدواء (${duplicateCourse.medicineName}) — تأكد من عدم تكرار نفس المضاد الحيوي لتجنب الجرعة الزائدة.`,
-        messageEn: `⚠️ Another schedule is already saved for (${duplicateCourse.medicineName}) — verify you are not duplicating therapy.`,
+ messageAr: `⚠ يوجد جدول علاجي آخر محفوظ لنفس الدواء (${duplicateCourse.medicineName}) — تأكد من عدم تكرار نفس المضاد الحيوي لتجنب الجرعة الزائدة.`,
+ messageEn: `⚠ Another schedule is already saved for (${duplicateCourse.medicineName}) — verify you are not duplicating therapy.`,
       });
     }
   }
@@ -751,27 +751,27 @@ export function validatePrescriptionInstructions(
 }
 
 export function getSchedulesStorageKey(uid?: string | null): string {
-  return uid ? `${STORAGE_KEY}_${uid}` : STORAGE_KEY;
+  return uid ? `${STORAGE_KEY}_${uid}`: STORAGE_KEY;
 }
 
 export function getDeletedSchedulesStorageKey(uid?: string | null): string {
-  return uid ? `${DELETED_SCHEDULES_KEY}_${uid}` : DELETED_SCHEDULES_KEY;
+  return uid ? `${DELETED_SCHEDULES_KEY}_${uid}`: DELETED_SCHEDULES_KEY;
 }
 
 export function getPrescriptionsStorageKey(uid?: string | null): string {
-  return uid ? `${PRESCRIPTIONS_STORAGE_KEY}_${uid}` : PRESCRIPTIONS_STORAGE_KEY;
+  return uid ? `${PRESCRIPTIONS_STORAGE_KEY}_${uid}`: PRESCRIPTIONS_STORAGE_KEY;
 }
 
 export function getDeletedPrescriptionsStorageKey(uid?: string | null): string {
-  return uid ? `${DELETED_PRESCRIPTIONS_KEY}_${uid}` : DELETED_PRESCRIPTIONS_KEY;
+  return uid ? `${DELETED_PRESCRIPTIONS_KEY}_${uid}`: DELETED_PRESCRIPTIONS_KEY;
 }
 
 export function getTreatmentEventsStorageKey(uid?: string | null): string {
-  return uid ? `${TREATMENT_EVENTS_STORAGE_KEY}_${uid}` : TREATMENT_EVENTS_STORAGE_KEY;
+  return uid ? `${TREATMENT_EVENTS_STORAGE_KEY}_${uid}`: TREATMENT_EVENTS_STORAGE_KEY;
 }
 
 export function getRadarWorkspaceStorageKey(uid?: string | null): string {
-  return uid ? `${RADAR_WORKSPACE_KEY}_${uid}` : RADAR_WORKSPACE_KEY;
+  return uid ? `${RADAR_WORKSPACE_KEY}_${uid}`: RADAR_WORKSPACE_KEY;
 }
 
 /** Strips undefined properties recursively so Firestore setDoc never throws on optional fields */
@@ -799,14 +799,14 @@ export function normalizeRadarWorkspace(raw: any): RadarWorkspaceState {
     return { ...DEFAULT_RADAR_WORKSPACE };
   }
   const selectedAbx =
-    typeof raw.selectedAbx === 'string' && raw.selectedAbx.trim()
+    typeof raw.selectedAbx === 'string'&& raw.selectedAbx.trim()
       ? raw.selectedAbx.trim()
       : DEFAULT_RADAR_WORKSPACE.selectedAbx;
   const frequency: RadarFrequency = ['q24h', 'q12h', 'q8h', 'q6h'].includes(raw.frequency)
     ? raw.frequency
     : DEFAULT_RADAR_WORKSPACE.frequency;
   const firstDoseTime =
-    typeof raw.firstDoseTime === 'string' && /^\d{2}:\d{2}$/.test(raw.firstDoseTime)
+    typeof raw.firstDoseTime === 'string'&& /^\d{2}:\d{2}$/.test(raw.firstDoseTime)
       ? raw.firstDoseTime
       : DEFAULT_RADAR_WORKSPACE.firstDoseTime;
   const selectedCoMeds = Array.isArray(raw.selectedCoMeds)
@@ -816,7 +816,7 @@ export function normalizeRadarWorkspace(raw: any): RadarWorkspaceState {
     ? raw.additionalMeds.filter((x: unknown): x is string => typeof x === 'string')
     : [];
   const updatedAt =
-    typeof raw.updatedAt === 'string' && raw.updatedAt
+    typeof raw.updatedAt === 'string'&& raw.updatedAt
       ? raw.updatedAt
       : DEFAULT_RADAR_WORKSPACE.updatedAt;
   return { selectedAbx, frequency, firstDoseTime, selectedCoMeds, additionalMeds, updatedAt };
@@ -824,10 +824,10 @@ export function normalizeRadarWorkspace(raw: any): RadarWorkspaceState {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function normalizeDeletedMap(raw: any): Record<string, string> {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  if (!raw || typeof raw !== 'object'|| Array.isArray(raw)) return {};
   const out: Record<string, string> = {};
   for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
-    if (k && typeof v === 'string' && v) {
+    if (k && typeof v === 'string'&& v) {
       out[k] = v;
     }
   }
@@ -841,10 +841,10 @@ export function normalizeClarificationFlags(raw: any): ClarificationFlag[] {
     .filter((f) => f !== null && typeof f === 'object')
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .map((f: any) => ({
-      code: (typeof f.code === 'string' ? f.code : 'missing_dose') as ClarificationFlagCode,
-      severity: (f.severity === 'blocking' ? 'blocking' : 'warning') as 'blocking' | 'warning',
-      messageAr: typeof f.messageAr === 'string' ? f.messageAr : '',
-      messageEn: typeof f.messageEn === 'string' ? f.messageEn : '',
+      code: (typeof f.code === 'string'? f.code : 'missing_dose') as ClarificationFlagCode,
+      severity: (f.severity === 'blocking'? 'blocking': 'warning') as 'blocking'| 'warning',
+      messageAr: typeof f.messageAr === 'string'? f.messageAr : '',
+      messageEn: typeof f.messageEn === 'string'? f.messageEn : '',
     }))
     .filter((f) => Boolean(f.messageAr || f.messageEn));
 }
@@ -857,11 +857,11 @@ export function normalizePrescriptions(raw: any): SavedPrescription[] {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .map((p: any, idx: number) => {
       const createdAt =
-        typeof p.createdAt === 'string' && p.createdAt ? p.createdAt : new Date().toISOString();
+        typeof p.createdAt === 'string'&& p.createdAt ? p.createdAt : new Date().toISOString();
       const updatedAt =
-        typeof p.updatedAt === 'string' && p.updatedAt ? p.updatedAt : createdAt;
+        typeof p.updatedAt === 'string'&& p.updatedAt ? p.updatedAt : createdAt;
       const id =
-        typeof p.id === 'string' && p.id.trim()
+        typeof p.id === 'string'&& p.id.trim()
           ? p.id.trim()
           : `rx-${Date.parse(createdAt) || Date.now()}-${idx}`;
       const captureMethod: PrescriptionCaptureMethod = [
@@ -875,7 +875,7 @@ export function normalizePrescriptions(raw: any): SavedPrescription[] {
       const isOcrUnverified =
         typeof p.isOcrUnverified === 'boolean'
           ? p.isOcrUnverified
-          : captureMethod === 'ocr_upload' || captureMethod === 'camera_capture';
+          : captureMethod === 'ocr_upload'|| captureMethod === 'camera_capture';
       const verificationStatus: PrescriptionVerificationStatus = [
         'unverified_ocr',
         'needs_clarification',
@@ -886,48 +886,48 @@ export function normalizePrescriptions(raw: any): SavedPrescription[] {
           ? 'unverified_ocr'
           : 'verified_by_patient';
       const durationDays =
-        typeof p.durationDays === 'number' && !isNaN(p.durationDays) && p.durationDays >= 1
+        typeof p.durationDays === 'number'&& !isNaN(p.durationDays) && p.durationDays >= 1
           ? Math.round(p.durationDays)
           : null;
 
       return {
         id,
-        ...(typeof p.antibioticId === 'string' && p.antibioticId.trim()
+        ...(typeof p.antibioticId === 'string'&& p.antibioticId.trim()
           ? { antibioticId: p.antibioticId.trim() }
           : {}),
-        medicineName: typeof p.medicineName === 'string' ? p.medicineName.trim() : '',
-        prescribedDose: typeof p.prescribedDose === 'string' ? p.prescribedDose.trim() : '',
-        route: typeof p.route === 'string' ? p.route : '',
-        frequency: typeof p.frequency === 'string' ? p.frequency : '',
-        ...(typeof p.firstDoseTime === 'string' && p.firstDoseTime
+        medicineName: typeof p.medicineName === 'string'? p.medicineName.trim() : '',
+        prescribedDose: typeof p.prescribedDose === 'string'? p.prescribedDose.trim() : '',
+        route: typeof p.route === 'string'? p.route : '',
+        frequency: typeof p.frequency === 'string'? p.frequency : '',
+        ...(typeof p.firstDoseTime === 'string'&& p.firstDoseTime
           ? { firstDoseTime: p.firstDoseTime }
           : {}),
         ...(Array.isArray(p.doseTimes) ? { doseTimes: p.doseTimes.map(String) } : {}),
-        ...(typeof p.startDate === 'string' && p.startDate ? { startDate: p.startDate } : {}),
+        ...(typeof p.startDate === 'string'&& p.startDate ? { startDate: p.startDate } : {}),
         durationDays,
-        ...(typeof p.notes === 'string' && p.notes.trim() ? { notes: p.notes.trim() } : {}),
+        ...(typeof p.notes === 'string'&& p.notes.trim() ? { notes: p.notes.trim() } : {}),
         ...(Array.isArray(p.coMedications)
           ? {
               coMedications: p.coMedications.filter(
-                (c: unknown): c is string => typeof c === 'string' && Boolean(c)
+                (c: unknown): c is string => typeof c === 'string'&& Boolean(c)
               ),
             }
           : {}),
         captureMethod,
-        ...(typeof p.rawExtractedText === 'string' && p.rawExtractedText.trim()
+        ...(typeof p.rawExtractedText === 'string'&& p.rawExtractedText.trim()
           ? { rawExtractedText: p.rawExtractedText.trim() }
           : {}),
-        ...(typeof p.imageFileName === 'string' && p.imageFileName.trim()
+        ...(typeof p.imageFileName === 'string'&& p.imageFileName.trim()
           ? { imageFileName: p.imageFileName.trim() }
           : {}),
         isOcrUnverified,
         verificationStatus,
-        ...(typeof p.verifiedAt === 'string' && p.verifiedAt ? { verifiedAt: p.verifiedAt } : {}),
+        ...(typeof p.verifiedAt === 'string'&& p.verifiedAt ? { verifiedAt: p.verifiedAt } : {}),
         ...(typeof p.verifiedByPatient === 'boolean'
           ? { verifiedByPatient: p.verifiedByPatient }
           : {}),
         clarificationFlags: normalizeClarificationFlags(p.clarificationFlags),
-        ...(typeof p.linkedScheduleId === 'string' && p.linkedScheduleId
+        ...(typeof p.linkedScheduleId === 'string'&& p.linkedScheduleId
           ? { linkedScheduleId: p.linkedScheduleId }
           : {}),
         createdAt,
@@ -944,11 +944,11 @@ export function normalizeTreatmentEvents(raw: any): TreatmentJourneyEvent[] {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .map((ev: any, idx: number) => {
       const timestamp =
-        typeof ev.timestamp === 'string' && ev.timestamp
+        typeof ev.timestamp === 'string'&& ev.timestamp
           ? ev.timestamp
           : new Date().toISOString();
       const id =
-        typeof ev.id === 'string' && ev.id.trim()
+        typeof ev.id === 'string'&& ev.id.trim()
           ? ev.id.trim()
           : `ev-${Date.parse(timestamp) || Date.now()}-${idx}`;
       return {
@@ -957,24 +957,24 @@ export function normalizeTreatmentEvents(raw: any): TreatmentJourneyEvent[] {
           ? ev.type
           : 'prescription_captured') as TreatmentJourneyEventType,
         timestamp,
-        ...(typeof ev.prescriptionId === 'string' && ev.prescriptionId
+        ...(typeof ev.prescriptionId === 'string'&& ev.prescriptionId
           ? { prescriptionId: ev.prescriptionId }
           : {}),
-        ...(typeof ev.scheduleId === 'string' && ev.scheduleId
+        ...(typeof ev.scheduleId === 'string'&& ev.scheduleId
           ? { scheduleId: ev.scheduleId }
           : {}),
-        ...(typeof ev.doseId === 'string' && ev.doseId ? { doseId: ev.doseId } : {}),
-        ...(typeof ev.medicineName === 'string' && ev.medicineName
+        ...(typeof ev.doseId === 'string'&& ev.doseId ? { doseId: ev.doseId } : {}),
+        ...(typeof ev.medicineName === 'string'&& ev.medicineName
           ? { medicineName: ev.medicineName }
           : {}),
-        ...(typeof ev.scheduledTime === 'string' && ev.scheduledTime
+        ...(typeof ev.scheduledTime === 'string'&& ev.scheduledTime
           ? { scheduledTime: ev.scheduledTime }
           : {}),
-        ...(typeof ev.actualTime === 'string' && ev.actualTime
+        ...(typeof ev.actualTime === 'string'&& ev.actualTime
           ? { actualTime: ev.actualTime }
           : {}),
-        summaryAr: typeof ev.summaryAr === 'string' ? ev.summaryAr : '',
-        summaryEn: typeof ev.summaryEn === 'string' ? ev.summaryEn : '',
+        summaryAr: typeof ev.summaryAr === 'string'? ev.summaryAr : '',
+        summaryEn: typeof ev.summaryEn === 'string'? ev.summaryEn : '',
       };
     })
     .sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''))
@@ -990,23 +990,23 @@ export function normalizeSchedules(raw: any): TreatmentSchedule[] {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .map((s: any, idx: number) => {
       const createdAt =
-        typeof s.createdAt === 'string' && s.createdAt ? s.createdAt : new Date().toISOString();
+        typeof s.createdAt === 'string'&& s.createdAt ? s.createdAt : new Date().toISOString();
       const updatedAt =
-        typeof s.updatedAt === 'string' && s.updatedAt ? s.updatedAt : createdAt;
+        typeof s.updatedAt === 'string'&& s.updatedAt ? s.updatedAt : createdAt;
       const id =
-        typeof s.id === 'string' && s.id.trim()
+        typeof s.id === 'string'&& s.id.trim()
           ? s.id.trim()
           : `sch-${Date.parse(createdAt) || Date.now()}-${idx}`;
       const startDate =
-        typeof s.startDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.startDate)
+        typeof s.startDate === 'string'&& /^\d{4}-\d{2}-\d{2}$/.test(s.startDate)
           ? s.startDate
           : todayStr;
       const durationDays =
-        typeof s.durationDays === 'number' && s.durationDays >= 1 && s.durationDays <= 60
+        typeof s.durationDays === 'number'&& s.durationDays >= 1 && s.durationDays <= 60
           ? Math.round(s.durationDays)
           : 7;
       const endDate =
-        typeof s.endDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.endDate)
+        typeof s.endDate === 'string'&& /^\d{4}-\d{2}-\d{2}$/.test(s.endDate)
           ? s.endDate
           : computeEndDate(startDate, durationDays);
       const doseTimes =
@@ -1014,7 +1014,7 @@ export function normalizeSchedules(raw: any): TreatmentSchedule[] {
           ? s.doseTimes.map(String)
           : ['08:00', '20:00'];
       const firstDoseTime =
-        typeof s.firstDoseTime === 'string' && /^\d{2}:\d{2}$/.test(s.firstDoseTime)
+        typeof s.firstDoseTime === 'string'&& /^\d{2}:\d{2}$/.test(s.firstDoseTime)
           ? s.firstDoseTime
           : doseTimes[0] || '08:00';
 
@@ -1023,22 +1023,22 @@ export function normalizeSchedules(raw: any): TreatmentSchedule[] {
             .filter((d: unknown) => d !== null && typeof d === 'object')
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             .map((d: any, dIdx: number) => {
-              const dayNumber = typeof d.dayNumber === 'number' && d.dayNumber >= 1 ? d.dayNumber : 1;
+              const dayNumber = typeof d.dayNumber === 'number'&& d.dayNumber >= 1 ? d.dayNumber : 1;
               const doseNumberInDay =
-                typeof d.doseNumberInDay === 'number' && d.doseNumberInDay >= 1
+                typeof d.doseNumberInDay === 'number'&& d.doseNumberInDay >= 1
                   ? d.doseNumberInDay
                   : dIdx + 1;
               const doseId =
-                typeof d.id === 'string' && d.id.trim()
+                typeof d.id === 'string'&& d.id.trim()
                   ? d.id.trim()
                   : `${id}-d${dayNumber}-${doseNumberInDay}`;
               const status: DoseStatus = ['upcoming', 'taken', 'missed', 'skipped', 'unconfirmed'].includes(d.status)
                 ? d.status
                 : 'upcoming';
-              const takenAt = typeof d.takenAt === 'string' && d.takenAt ? d.takenAt : undefined;
-              const missedAt = typeof d.missedAt === 'string' && d.missedAt ? d.missedAt : undefined;
+              const takenAt = typeof d.takenAt === 'string'&& d.takenAt ? d.takenAt : undefined;
+              const missedAt = typeof d.missedAt === 'string'&& d.missedAt ? d.missedAt : undefined;
               const statusUpdatedAt =
-                typeof d.statusUpdatedAt === 'string' && d.statusUpdatedAt
+                typeof d.statusUpdatedAt === 'string'&& d.statusUpdatedAt
                   ? d.statusUpdatedAt
                   : takenAt || missedAt || undefined;
               const documentedOutcome: DoseDocumentedOutcome | undefined = [
@@ -1056,13 +1056,13 @@ export function normalizeSchedules(raw: any): TreatmentSchedule[] {
                 scheduleId: id,
                 dayNumber,
                 doseNumberInDay,
-                scheduledTime: typeof d.scheduledTime === 'string' ? d.scheduledTime : '',
+                scheduledTime: typeof d.scheduledTime === 'string'? d.scheduledTime : '',
                 status,
                 ...(takenAt ? { takenAt } : {}),
                 ...(missedAt ? { missedAt } : {}),
                 ...(statusUpdatedAt ? { statusUpdatedAt } : {}),
                 ...(documentedOutcome ? { documentedOutcome } : {}),
-                ...(typeof d.note === 'string' && d.note.trim() ? { note: d.note.trim() } : {}),
+                ...(typeof d.note === 'string'&& d.note.trim() ? { note: d.note.trim() } : {}),
               };
             })
         : generateScheduleDoses(id, startDate, doseTimes, durationDays);
@@ -1085,50 +1085,50 @@ export function normalizeSchedules(raw: any): TreatmentSchedule[] {
 
       return {
         id,
-        ...(typeof s.prescriptionId === 'string' && s.prescriptionId.trim()
+        ...(typeof s.prescriptionId === 'string'&& s.prescriptionId.trim()
           ? { prescriptionId: s.prescriptionId.trim() }
           : {}),
-        ...(typeof s.antibioticId === 'string' && s.antibioticId.trim()
+        ...(typeof s.antibioticId === 'string'&& s.antibioticId.trim()
           ? { antibioticId: s.antibioticId.trim() }
           : {}),
-        medicineName: typeof s.medicineName === 'string' ? s.medicineName.trim() : '',
-        prescribedDose: typeof s.prescribedDose === 'string' ? s.prescribedDose.trim() : '',
-        route: typeof s.route === 'string' && s.route ? s.route : 'oral',
-        frequency: typeof s.frequency === 'string' && s.frequency ? s.frequency : 'twice_daily',
+        medicineName: typeof s.medicineName === 'string'? s.medicineName.trim() : '',
+        prescribedDose: typeof s.prescribedDose === 'string'? s.prescribedDose.trim() : '',
+        route: typeof s.route === 'string'&& s.route ? s.route : 'oral',
+        frequency: typeof s.frequency === 'string'&& s.frequency ? s.frequency : 'twice_daily',
         firstDoseTime,
         doseTimes,
         startDate,
         durationDays,
         endDate,
-        ...(typeof s.notes === 'string' && s.notes.trim() ? { notes: s.notes.trim() } : {}),
+        ...(typeof s.notes === 'string'&& s.notes.trim() ? { notes: s.notes.trim() } : {}),
         ...(Array.isArray(s.coMedications)
           ? {
               coMedications: s.coMedications.filter(
-                (c: unknown): c is string => typeof c === 'string' && Boolean(c)
+                (c: unknown): c is string => typeof c === 'string'&& Boolean(c)
               ),
             }
           : {}),
-        ...(typeof s.coMedNotes === 'string' && s.coMedNotes.trim()
+        ...(typeof s.coMedNotes === 'string'&& s.coMedNotes.trim()
           ? { coMedNotes: s.coMedNotes.trim() }
           : {}),
         ...(captureMethod ? { captureMethod } : {}),
         verificationStatus,
-        ...(typeof s.verifiedAt === 'string' && s.verifiedAt ? { verifiedAt: s.verifiedAt } : {}),
+        ...(typeof s.verifiedAt === 'string'&& s.verifiedAt ? { verifiedAt: s.verifiedAt } : {}),
         ...(typeof s.verifiedByPatient === 'boolean'
           ? { verifiedByPatient: s.verifiedByPatient }
           : {}),
         ...(Array.isArray(s.clarificationFlags)
           ? { clarificationFlags: normalizeClarificationFlags(s.clarificationFlags) }
           : {}),
-        ...(typeof s.rawExtractedText === 'string' && s.rawExtractedText.trim()
+        ...(typeof s.rawExtractedText === 'string'&& s.rawExtractedText.trim()
           ? { rawExtractedText: s.rawExtractedText.trim() }
           : {}),
         trackingStatus: ['active', 'paused', 'discontinued', 'completed'].includes(s.trackingStatus)
           ? s.trackingStatus
           : 'active',
-        ...(typeof s.pausedAt === 'string' && s.pausedAt ? { pausedAt: s.pausedAt } : {}),
-        ...(typeof s.discontinuedAt === 'string' && s.discontinuedAt ? { discontinuedAt: s.discontinuedAt } : {}),
-        ...(typeof s.discontinueReason === 'string' && s.discontinueReason ? { discontinueReason: s.discontinueReason } : {}),
+        ...(typeof s.pausedAt === 'string'&& s.pausedAt ? { pausedAt: s.pausedAt } : {}),
+        ...(typeof s.discontinuedAt === 'string'&& s.discontinuedAt ? { discontinuedAt: s.discontinuedAt } : {}),
+        ...(typeof s.discontinueReason === 'string'&& s.discontinueReason ? { discontinueReason: s.discontinueReason } : {}),
         createdAt,
         updatedAt,
         doses,
@@ -1141,7 +1141,7 @@ export function normalizeSchedules(raw: any): TreatmentSchedule[] {
  * created during guest-to-account migration.
  */
 export function getScheduleSignature(
-  s: Pick<TreatmentSchedule, 'medicineName' | 'prescribedDose' | 'startDate' | 'frequency'>
+  s: Pick<TreatmentSchedule, 'medicineName'| 'prescribedDose'| 'startDate'| 'frequency'>
 ): string {
   return [
     (s.medicineName || '').trim().toLowerCase(),
@@ -1152,7 +1152,7 @@ export function getScheduleSignature(
 }
 
 /**
- * Conflict-safe dose merge using `statusUpdatedAt` (and `takenAt`/`missedAt` fallback).
+ * Conflict-safe dose merge using `statusUpdatedAt`(and `takenAt`/`missedAt`fallback).
  */
 export function mergeDoseRecords(primary: ScheduledDose, secondary: ScheduledDose): ScheduledDose {
   const pTime = primary.statusUpdatedAt || primary.takenAt || primary.missedAt || '';
@@ -1168,7 +1168,7 @@ export function mergeDoseRecords(primary: ScheduledDose, secondary: ScheduledDos
     return primary;
   }
 
-  const isExplicit = (st: DoseStatus) => st === 'taken' || st === 'missed' || st === 'skipped';
+  const isExplicit = (st: DoseStatus) => st === 'taken'|| st === 'missed'|| st === 'skipped';
   if (!isExplicit(primary.status) && isExplicit(secondary.status)) {
     return { ...secondary, id: primary.id, scheduleId: primary.scheduleId };
   }
@@ -1337,7 +1337,7 @@ export function safeMergeGuestIntoCloud(
             (d.dayNumber === cd.dayNumber && d.doseNumberInDay === cd.doseNumberInDay)
         );
         if (!gd) return cd;
-        if (cd.status === 'upcoming' && (gd.status === 'taken' || gd.status === 'missed' || gd.status === 'skipped')) {
+        if (cd.status === 'upcoming'&& (gd.status === 'taken'|| gd.status === 'missed'|| gd.status === 'skipped')) {
           doseChanged = true;
           return {
             ...cd,
@@ -1485,10 +1485,10 @@ export function buildScheduleIcsContent(sch: TreatmentSchedule, isAr = true): st
 
   sch.doses.forEach((d) => {
     const cleanIso = d.scheduledTime.replace(/[-:]/g, '');
-    const dtStart = cleanIso.length === 13 ? `${cleanIso}00` : cleanIso.slice(0, 15);
+    const dtStart = cleanIso.length === 13 ? `${cleanIso}00`: cleanIso.slice(0, 15);
     const summary = isAr
-      ? `💊 موعد جرعة: ${sch.medicineName} (${sch.prescribedDose})`
-      : `💊 Dose Reminder: ${sch.medicineName} (${sch.prescribedDose})`;
+ ? `موعد جرعة: ${sch.medicineName} (${sch.prescribedDose})`
+ : `Dose Reminder: ${sch.medicineName} (${sch.prescribedDose})`;
     const desc = isAr
       ? `اليوم ${d.dayNumber} - الجرعة ${d.doseNumberInDay}. ${sch.notes || ''}`
       : `Day ${d.dayNumber} - Dose ${d.doseNumberInDay}. ${sch.notes || ''}`;
@@ -1514,7 +1514,7 @@ export function buildScheduleIcsContent(sch: TreatmentSchedule, isAr = true): st
 
 export function downloadScheduleIcs(sch: TreatmentSchedule, isAr = true): void {
   const icsContent = buildScheduleIcsContent(sch, isAr);
-  const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+  const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -1527,18 +1527,18 @@ export function downloadScheduleIcs(sch: TreatmentSchedule, isAr = true): void {
 
 /**
  * Fires a browser/system notification safely on both desktop and mobile Android browsers.
- * On mobile Android Chrome, `new Notification()` on the window thread throws `Illegal constructor`
+ * On mobile Android Chrome, `new Notification()`on the window thread throws `Illegal constructor`
  * and requires `ServiceWorkerRegistration.showNotification()`.
  */
 export async function fireSystemNotificationSafely(
   title: string,
   body: string
 ): Promise<{ delivered: boolean; error?: string }> {
-  if (typeof window === 'undefined' || !('Notification' in window)) {
-    return { delivered: false, error: 'Notifications API not supported in this browser.' };
+  if (typeof window === 'undefined'|| !('Notification'in window)) {
+    return { delivered: false, error: 'Notifications API not supported in this browser.'};
   }
   if (Notification.permission !== 'granted') {
-    return { delivered: false, error: 'Notification permission is not granted.' };
+    return { delivered: false, error: 'Notification permission is not granted.'};
   }
 
   try {
@@ -1546,7 +1546,7 @@ export async function fireSystemNotificationSafely(
     return { delivered: true };
   } catch (directErr) {
     try {
-      if ('serviceWorker' in navigator) {
+      if ('serviceWorker'in navigator) {
         const reg = await navigator.serviceWorker.getRegistration();
         if (reg && typeof reg.showNotification === 'function') {
           await reg.showNotification(title, { body });
@@ -1578,7 +1578,7 @@ export function useDoseReminderNotifications(schedules: TreatmentSchedule[], isA
   const [activeDueBanner, setActiveDueBanner] = useState<string | null>(null);
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && 'Notification' in window) {
+    if (typeof window !== 'undefined'&& 'Notification'in window) {
       setNotifSupported(true);
       setNotifPermission(Notification.permission);
     } else {
@@ -1614,14 +1614,14 @@ export function useDoseReminderNotifications(schedules: TreatmentSchedule[], isA
               : `⏰ Time for your dose: ${sch.medicineName} (${sch.prescribedDose}) — ${formatTime12Hour(dHHMM, false)}`;
             setActiveDueBanner(alertText);
             fireLoudBackgroundAlarmNow(
-              isAr ? `⏰ موعد جرعة الدواء: ${sch.medicineName}` : `⏰ Dose Alarm: ${sch.medicineName}`,
+              isAr ? `⏰ موعد جرعة الدواء: ${sch.medicineName}`: `⏰ Dose Alarm: ${sch.medicineName}`,
               isAr
                 ? `الجرعة الموصوفة: ${sch.prescribedDose} (${formatTime12Hour(dHHMM, true)}). يرجى تأكيد الجرعة.`
                 : `Prescribed dose: ${sch.prescribedDose} (${formatTime12Hour(dHHMM, false)}). Please confirm your dose.`,
               isAr,
               {
                 medicineName: sch.medicineName,
-                doseInstruction: `${sch.prescribedDose}${sch.notes ? ` — ${sch.notes}` : ''}`,
+                doseInstruction: `${sch.prescribedDose}${sch.notes ? `— ${sch.notes}`: ''}`,
                 timeHHMM: dHHMM,
                 scheduleId: sch.id,
                 doseId: d.id,
@@ -1645,11 +1645,11 @@ export function useDoseReminderNotifications(schedules: TreatmentSchedule[], isA
 
   const requestNotifPermission = useCallback(async () => {
     setNotifError(null);
-    if (!notifSupported || typeof window === 'undefined' || !('Notification' in window)) {
+    if (!notifSupported || typeof window === 'undefined'|| !('Notification'in window)) {
       setNotifError(
         isAr
           ? 'هذا المتصفح لا يدعم إشعارات الويب. استخدم زر «منبهات الموبايل (.ics)» لإضافة مواعيد الجرعات لتقويم الهاتف.'
-          : 'This browser does not support Web Notifications. Please use the "Phone Alarms (.ics)" button to add dose alarms to your phone calendar.'
+          : 'This browser does not support Web Notifications. Please use the "Phone Alarms (.ics)"button to add dose alarms to your phone calendar.'
       );
       return;
     }
@@ -1669,7 +1669,7 @@ export function useDoseReminderNotifications(schedules: TreatmentSchedule[], isA
       setNotifPermission(perm);
       if (perm === 'granted') {
         const res = await fireSystemNotificationSafely(
-          isAr ? 'تم تفعيل تنبيهات المتصفح 🔔' : 'Browser Reminders Enabled 🔔',
+ isAr ? 'تم تفعيل تنبيهات المتصفح ': 'Browser Reminders Enabled ',
           isAr
             ? 'سيظهر لك إشعار منبثق على الشاشة عند حلول موعد الجرعة طالما أن الموقع أو المتصفح مفتوح.'
             : 'A system notification will pop up at scheduled dose times while this browser remains open.'
@@ -1677,8 +1677,8 @@ export function useDoseReminderNotifications(schedules: TreatmentSchedule[], isA
         if (!res.delivered) {
           setActiveDueBanner(
             isAr
-              ? '🔔 تم تفعيل التنبيهات داخل الصفحة بنجاح (إشعارات النظام مقيدة على هذا الجهاز، لذا ستظهر التنبيهات داخل الصفحة أو عبر ملف .ics).'
-              : '🔔 In-app reminders enabled (system popups are restricted on this device; use .ics alarms for native phone alerts).'
+ ? 'تم تفعيل التنبيهات داخل الصفحة بنجاح (إشعارات النظام مقيدة على هذا الجهاز، لذا ستظهر التنبيهات داخل الصفحة أو عبر ملف .ics).'
+ : 'In-app reminders enabled (system popups are restricted on this device; use .ics alarms for native phone alerts).'
           );
         }
       } else if (perm === 'denied') {
@@ -1771,7 +1771,7 @@ export function useSyncedSchedules() {
         return false;
       }
 
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      if (typeof navigator !== 'undefined'&& navigator.onLine === false) {
         hasPendingLocalWriteRef.current = true;
         setSyncStatus('offline_pending');
         return false;
@@ -1857,7 +1857,7 @@ export function useSyncedSchedules() {
             },
             { merge: true }
           );
-          if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          if (typeof navigator !== 'undefined'&& navigator.onLine === false) {
             throw txErr;
           }
         }
@@ -1907,7 +1907,7 @@ export function useSyncedSchedules() {
           JSON.stringify(prev) === JSON.stringify(resolvedEvents) ? prev : resolvedEvents
         );
 
-        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        if (typeof navigator !== 'undefined'&& navigator.onLine === false) {
           hasPendingLocalWriteRef.current = true;
           setSyncStatus('offline_pending');
           return false;
@@ -1921,8 +1921,8 @@ export function useSyncedSchedules() {
       } catch (err: unknown) {
         console.error('Failed to synchronize treatment journey to Cloud Firestore:', err);
         hasPendingLocalWriteRef.current = true;
-        const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
-        setSyncStatus(isOffline ? 'offline_pending' : 'error');
+        const isOffline = typeof navigator !== 'undefined'&& navigator.onLine === false;
+        setSyncStatus(isOffline ? 'offline_pending': 'error');
         setSyncError(
           err instanceof Error ? err.message : 'Cloud synchronization failed'
         );
@@ -2150,7 +2150,7 @@ export function useSyncedSchedules() {
         setRadarWorkspaceState(resolvedRadar);
         setInitialLoading(false);
 
-        const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+        const isOffline = typeof navigator !== 'undefined'&& navigator.onLine === false;
         if (shouldWriteToCloud) {
           await pushStateToCloud(
             uid,
@@ -2162,7 +2162,7 @@ export function useSyncedSchedules() {
             resolvedEvents
           );
         } else if (isOffline || snap.metadata.fromCache) {
-          setSyncStatus(isOffline ? 'offline_pending' : 'synced');
+          setSyncStatus(isOffline ? 'offline_pending': 'synced');
           if (!isOffline) setLastSyncedAt(new Date().toISOString());
         } else {
           setSyncStatus('synced');
@@ -2174,8 +2174,8 @@ export function useSyncedSchedules() {
         if (!cancelled) {
           hydratedUidRef.current = uid;
           setInitialLoading(false);
-          const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
-          setSyncStatus(isOffline ? 'offline_pending' : 'error');
+          const isOffline = typeof navigator !== 'undefined'&& navigator.onLine === false;
+          setSyncStatus(isOffline ? 'offline_pending': 'error');
           setSyncError(
             err instanceof Error ? err.message : 'Unable to load cloud records'
           );
@@ -2273,9 +2273,9 @@ export function useSyncedSchedules() {
           }
         }
 
-        const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+        const isOffline = typeof navigator !== 'undefined'&& navigator.onLine === false;
         if (snap.metadata.hasPendingWrites || isOffline) {
-          setSyncStatus(isOffline ? 'offline_pending' : 'saving');
+          setSyncStatus(isOffline ? 'offline_pending': 'saving');
         } else if (!hasPendingLocalWriteRef.current) {
           setSyncStatus('synced');
           setSyncError(null);
@@ -2285,8 +2285,8 @@ export function useSyncedSchedules() {
       (err) => {
         console.warn('Firestore schedules listener warning:', err);
         if (!cancelled) {
-          const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
-          setSyncStatus(isOffline ? 'offline_pending' : 'error');
+          const isOffline = typeof navigator !== 'undefined'&& navigator.onLine === false;
+          setSyncStatus(isOffline ? 'offline_pending': 'error');
           setSyncError(err.message);
         }
       }
@@ -2299,7 +2299,7 @@ export function useSyncedSchedules() {
   }, [uid, authLoading, pushStateToCloud]);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !uid) return;
+    if (typeof window === 'undefined'|| !uid) return;
     const handleOnline = () => {
       if (hasPendingLocalWriteRef.current) {
         void pushStateToCloud(
@@ -2366,7 +2366,7 @@ export function useSyncedSchedules() {
   }, [uid]);
 
   const appendTreatmentEvents = useCallback(
-    (newEvents: Omit<TreatmentJourneyEvent, 'id' | 'timestamp'>[], customNowIso?: string) => {
+    (newEvents: Omit<TreatmentJourneyEvent, 'id'| 'timestamp'>[], customNowIso?: string) => {
       if (newEvents.length === 0) return treatmentEventsRef.current;
       const nowIso = customNowIso || new Date().toISOString();
       const stamped: TreatmentJourneyEvent[] = newEvents.map((ev, idx) => ({
@@ -2393,10 +2393,10 @@ export function useSyncedSchedules() {
   const updatePrescriptions = useCallback(
     (
       updater: SavedPrescription[] | ((prev: SavedPrescription[]) => SavedPrescription[]),
-      eventToRecord?: Omit<TreatmentJourneyEvent, 'id' | 'timestamp'>
+      eventToRecord?: Omit<TreatmentJourneyEvent, 'id'| 'timestamp'>
     ) => {
       const prev = prescriptionsRef.current;
-      const nextRaw = typeof updater === 'function' ? updater(prev) : updater;
+      const nextRaw = typeof updater === 'function'? updater(prev) : updater;
       const nowIso = new Date().toISOString();
 
       const nextIds = new Set(nextRaw.map((p) => p.id));
@@ -2466,10 +2466,10 @@ export function useSyncedSchedules() {
   const updateSchedules = useCallback(
     (
       updater: TreatmentSchedule[] | ((prev: TreatmentSchedule[]) => TreatmentSchedule[]),
-      eventsToRecord?: Omit<TreatmentJourneyEvent, 'id' | 'timestamp'>[]
+      eventsToRecord?: Omit<TreatmentJourneyEvent, 'id'| 'timestamp'>[]
     ) => {
       const prev = schedulesRef.current;
-      const nextRaw = typeof updater === 'function' ? updater(prev) : updater;
+      const nextRaw = typeof updater === 'function'? updater(prev) : updater;
       const nowIso = new Date().toISOString();
 
       const nextIds = new Set(nextRaw.map((s) => s.id));
@@ -2557,10 +2557,10 @@ export function useSyncedSchedules() {
   );
 
   /**
-   * Records a dose status transition ('taken', 'missed', or 'upcoming' undo) with:
+   * Records a dose status transition ('taken', 'missed', or 'upcoming'undo) with:
    * - Strict duplicate dose event prevention (blocks recording the same status twice on the same dose)
    * - Safety warning if another dose of the same medication was just marked taken within 30 minutes
-   * - Recording of both scheduledTime and actual timestamp (`takenAt` / `missedAt`)
+   * - Recording of both scheduledTime and actual timestamp (`takenAt`/ `missedAt`)
    * - Optional patient documentation note & outcome (`documentedOutcome`)
    */
   const updateDoseStatus = useCallback(
@@ -2578,11 +2578,11 @@ export function useSyncedSchedules() {
       const nowIso = options?.actualTimeIso || new Date().toISOString();
       const targetSch = schedulesRef.current.find((s) => s.id === scheduleId);
       if (!targetSch) {
-        return { updated: false, reason: 'not_found' };
+        return { updated: false, reason: 'not_found'};
       }
       const targetDose = targetSch.doses.find((d) => d.id === doseId);
       if (!targetDose) {
-        return { updated: false, reason: 'not_found' };
+        return { updated: false, reason: 'not_found'};
       }
 
       const nextNote = options?.note !== undefined ? options.note.trim() : targetDose.note || '';
@@ -2618,10 +2618,10 @@ export function useSyncedSchedules() {
       }
 
       // 2. Warn/prevent accidental double dose within 30 minutes on the same schedule
-      if (newStatus === 'taken' && !options?.allowRapidConsecutiveTaken) {
+      if (newStatus === 'taken'&& !options?.allowRapidConsecutiveTaken) {
         const nowMs = Date.parse(nowIso) || Date.now();
         const recentOtherTaken = targetSch.doses.find((d) => {
-          if (d.id === doseId || d.status !== 'taken' || !d.takenAt) return false;
+          if (d.id === doseId || d.status !== 'taken'|| !d.takenAt) return false;
           const takenMs = Date.parse(d.takenAt);
           return !isNaN(takenMs) && Math.abs(nowMs - takenMs) < 30 * 60 * 1000;
         });
@@ -2654,16 +2654,16 @@ export function useSyncedSchedules() {
                 updated: false,
                 reason: 'rapid_duplicate_taken_warning',
                 messageAr:
-                  '⚠️ تنبيه سلامة دوائية: لقد سجلت جرعة أخرى من نفس المضاد الحيوي منذ لحظات! لا تضاعف الجرعة أبداً ولا تأخذ جرعة تعويضية. إذا كنت توثق جرعة سابقة أخذتها في موعدها الفعلي، استخدم خيار «توثيق متقدم للجرعة».',
+ '⚠ تنبيه سلامة دوائية: لقد سجلت جرعة أخرى من نفس المضاد الحيوي منذ لحظات! لا تضاعف الجرعة أبداً ولا تأخذ جرعة تعويضية. إذا كنت توثق جرعة سابقة أخذتها في موعدها الفعلي، استخدم خيار «توثيق متقدم للجرعة».',
                 messageEn:
-                  '⚠️ Medication Safety Alert: You just logged another dose of this antibiotic moments ago! Never double a dose or take a replacement dose. To log a past dose retrospectively, use "Document Dose Details".',
+ '⚠ Medication Safety Alert: You just logged another dose of this antibiotic moments ago! Never double a dose or take a replacement dose. To log a past dose retrospectively, use "Document Dose Details".',
               };
             }
           }
         }
       }
 
-      let eventItem: Omit<TreatmentJourneyEvent, 'id' | 'timestamp'>;
+      let eventItem: Omit<TreatmentJourneyEvent, 'id'| 'timestamp'>;
       if (newStatus === 'taken') {
         const outcome: DoseDocumentedOutcome =
           options?.documentedOutcome ||
@@ -2677,8 +2677,8 @@ export function useSyncedSchedules() {
           medicineName: targetSch.medicineName,
           scheduledTime: targetDose.scheduledTime,
           actualTime: nowIso,
-          summaryAr: `✅ تم تسجيل أخذ الجرعة ${targetDose.doseNumberInDay} (اليوم ${targetDose.dayNumber}) من ${targetSch.medicineName} (${formatDocumentedOutcomeLabel(outcome, true)})${nextNote ? ` — ملاحظة: ${nextNote}` : ''}`,
-          summaryEn: `✅ Recorded Dose #${targetDose.doseNumberInDay} (Day ${targetDose.dayNumber}) of ${targetSch.medicineName} as Taken (${formatDocumentedOutcomeLabel(outcome, false)})${nextNote ? ` — Note: ${nextNote}` : ''}`,
+ summaryAr: `✅ تم تسجيل أخذ الجرعة ${targetDose.doseNumberInDay} (اليوم ${targetDose.dayNumber}) من ${targetSch.medicineName} (${formatDocumentedOutcomeLabel(outcome, true)})${nextNote ? `— ملاحظة: ${nextNote}`: ''}`,
+ summaryEn: `✅ Recorded Dose #${targetDose.doseNumberInDay} (Day ${targetDose.dayNumber}) of ${targetSch.medicineName} as Taken (${formatDocumentedOutcomeLabel(outcome, false)})${nextNote ? `— Note: ${nextNote}`: ''}`,
         };
       } else if (newStatus === 'skipped') {
         const outcome: DoseDocumentedOutcome =
@@ -2690,15 +2690,15 @@ export function useSyncedSchedules() {
           medicineName: targetSch.medicineName,
           scheduledTime: targetDose.scheduledTime,
           actualTime: nowIso,
-          summaryAr: `⏭️ تم تسجيل تخطي الجرعة ${targetDose.doseNumberInDay} (اليوم ${targetDose.dayNumber}) من ${targetSch.medicineName} (${formatDocumentedOutcomeLabel(outcome, true)})${nextNote ? ` — ملاحظة: ${nextNote}` : ''}`,
-          summaryEn: `⏭️ Recorded Dose #${targetDose.doseNumberInDay} (Day ${targetDose.dayNumber}) of ${targetSch.medicineName} as Skipped (${formatDocumentedOutcomeLabel(outcome, false)})${nextNote ? ` — Note: ${nextNote}` : ''}`,
+ summaryAr: `⏭ تم تسجيل تخطي الجرعة ${targetDose.doseNumberInDay} (اليوم ${targetDose.dayNumber}) من ${targetSch.medicineName} (${formatDocumentedOutcomeLabel(outcome, true)})${nextNote ? `— ملاحظة: ${nextNote}`: ''}`,
+ summaryEn: `⏭ Recorded Dose #${targetDose.doseNumberInDay} (Day ${targetDose.dayNumber}) of ${targetSch.medicineName} as Skipped (${formatDocumentedOutcomeLabel(outcome, false)})${nextNote ? `— Note: ${nextNote}`: ''}`,
         };
       } else if (newStatus === 'missed') {
         const outcome: DoseDocumentedOutcome =
           options?.documentedOutcome || 'missed_confirmed';
         eventItem = {
           type:
-            outcome === 'held_for_clarification' || outcome === 'skipped_clinician_advice'
+            outcome === 'held_for_clarification'|| outcome === 'skipped_clinician_advice'
               ? 'dose_documented'
               : 'dose_missed',
           scheduleId,
@@ -2706,8 +2706,8 @@ export function useSyncedSchedules() {
           medicineName: targetSch.medicineName,
           scheduledTime: targetDose.scheduledTime,
           actualTime: nowIso,
-          summaryAr: `❌ تم توثيق الجرعة ${targetDose.doseNumberInDay} (اليوم ${targetDose.dayNumber}) من ${targetSch.medicineName}: ${formatDocumentedOutcomeLabel(outcome, true)}${nextNote ? ` — ملاحظة: ${nextNote}` : ''}`,
-          summaryEn: `❌ Documented Dose #${targetDose.doseNumberInDay} (Day ${targetDose.dayNumber}) of ${targetSch.medicineName}: ${formatDocumentedOutcomeLabel(outcome, false)}${nextNote ? ` — Note: ${nextNote}` : ''}`,
+ summaryAr: `تم توثيق الجرعة ${targetDose.doseNumberInDay} (اليوم ${targetDose.dayNumber}) من ${targetSch.medicineName}: ${formatDocumentedOutcomeLabel(outcome, true)}${nextNote ? `— ملاحظة: ${nextNote}`: ''}`,
+ summaryEn: `Documented Dose #${targetDose.doseNumberInDay} (Day ${targetDose.dayNumber}) of ${targetSch.medicineName}: ${formatDocumentedOutcomeLabel(outcome, false)}${nextNote ? `— Note: ${nextNote}`: ''}`,
         };
       } else {
         eventItem = {
@@ -2744,7 +2744,7 @@ export function useSyncedSchedules() {
                     : 'taken_on_time');
                 return {
                   ...rest,
-                  status: 'taken' as const,
+                  status: 'taken'as const,
                   takenAt: nowIso,
                   statusUpdatedAt: nowIso,
                   documentedOutcome: outcome,
@@ -2756,7 +2756,7 @@ export function useSyncedSchedules() {
                   options?.documentedOutcome || 'skipped_clinician_advice';
                 return {
                   ...rest,
-                  status: 'skipped' as const,
+                  status: 'skipped'as const,
                   missedAt: nowIso,
                   statusUpdatedAt: nowIso,
                   documentedOutcome: outcome,
@@ -2768,7 +2768,7 @@ export function useSyncedSchedules() {
                   options?.documentedOutcome || 'missed_confirmed';
                 return {
                   ...rest,
-                  status: 'missed' as const,
+                  status: 'missed'as const,
                   missedAt: nowIso,
                   statusUpdatedAt: nowIso,
                   documentedOutcome: outcome,
@@ -2777,7 +2777,7 @@ export function useSyncedSchedules() {
               }
               return {
                 ...rest,
-                status: 'upcoming' as const,
+                status: 'upcoming'as const,
                 statusUpdatedAt: nowIso,
               };
             });
@@ -2841,12 +2841,12 @@ export function useSyncedSchedules() {
     );
   }, [uid, pushStateToCloud]);
 
-  const syncing = syncStatus === 'loading' || syncStatus === 'saving';
+  const syncing = syncStatus === 'loading'|| syncStatus === 'saving';
 
   const setScheduleTrackingStatus = useCallback(
     (
       scheduleId: string,
-      newTrackingStatus: 'active' | 'paused' | 'discontinued' | 'completed',
+      newTrackingStatus: 'active'| 'paused'| 'discontinued'| 'completed',
       reason?: string
     ) => {
       const nowIso = new Date().toISOString();
@@ -2876,7 +2876,7 @@ export function useSyncedSchedules() {
               ? {
                   ...s,
                   trackingStatus: newTrackingStatus,
-                  ...(newTrackingStatus === 'paused' ? { pausedAt: nowIso } : {}),
+                  ...(newTrackingStatus === 'paused'? { pausedAt: nowIso } : {}),
                   ...(newTrackingStatus === 'discontinued'
                     ? { discontinuedAt: nowIso, ...(reason ? { discontinueReason: reason } : {}) }
                     : {}),
@@ -2889,8 +2889,8 @@ export function useSyncedSchedules() {
             type: evType,
             scheduleId,
             medicineName: target.medicineName,
-            summaryAr: `🔔 ${statusAr} للدواء: ${target.medicineName}${reason ? ` (${reason})` : ''}`,
-            summaryEn: `🔔 Schedule status changed to "${newTrackingStatus}" for: ${target.medicineName}${reason ? ` (${reason})` : ''}`,
+ summaryAr: `${statusAr} للدواء: ${target.medicineName}${reason ? `(${reason})`: ''}`,
+ summaryEn: `Schedule status changed to "${newTrackingStatus}"for: ${target.medicineName}${reason ? `(${reason})`: ''}`,
           },
         ]
       );
@@ -2997,7 +2997,7 @@ export function generateScheduleDoses(
           (ed.dayNumber === dayNum && ed.doseNumberInDay === doseNum)
       );
 
-      if (prevMatch && (prevMatch.status === 'taken' || prevMatch.status === 'missed')) {
+      if (prevMatch && (prevMatch.status === 'taken'|| prevMatch.status === 'missed')) {
         doses.push({
           ...prevMatch,
           id: doseId,
@@ -3082,7 +3082,7 @@ export function buildPatientTreatmentReportPayload(params: {
                   ? 'MISSING_RECORD_OVERDUE_UNCONFIRMED'
                   : 'UPCOMING_SCHEDULED',
           actualRecordedTimestamp:
-            d.status === 'taken' ? d.takenAt || null : d.status === 'missed' ? d.missedAt || null : null,
+            d.status === 'taken'? d.takenAt || null : d.status === 'missed'? d.missedAt || null : null,
           documentedOutcome: d.documentedOutcome || null,
           patientNote: d.note || null,
         };

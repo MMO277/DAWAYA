@@ -4,7 +4,7 @@ export const ESCAPE_THE_LAB_CONFIG: Cartoon3DGameConfig = {
   gameId: 'escapeTheLab',
   route: '/escape-the-lab',
   worldPreset: 'escape_lab',
-  gameIcon: '🔐',
+ gameIcon: '',
   gameTitle: {
     ar: 'الهروب من المختبر 3D (Escape the Lab)',
     en: 'Escape the Lab 3D',
@@ -26,8 +26,8 @@ export const ESCAPE_THE_LAB_CONFIG: Cartoon3DGameConfig = {
     en: 'How to Escape in Escape the Lab 3D:',
   },
   controlsHintBody: {
-    ar: 'استكشف الغرف الثلاث المتصلة بعصا التحكم (أو WASD/الأسهم)، افحص محطات الألغاز المضيئة لجمع بطاقات المرور (Keycards) وفتح الحواجز الليزرية، واستخدم زر «💡 تلميح» عند الحاجة حتى تفتح بوابة الخروج النهائية!',
-    en: 'Explore the 3 connected rooms with the joystick (or WASD/Arrows), solve glowing 3D puzzle stations to collect Keycards and open the laser gates, and use the "💡 Hint" button anytime to unlock the final exit!',
+ ar: 'استكشف الغرف الثلاث المتصلة بعصا التحكم (أو WASD/الأسهم)، افحص محطات الألغاز المضيئة لجمع بطاقات المرور (Keycards) وفتح الحواجز الليزرية، واستخدم زر « تلميح» عند الحاجة حتى تفتح بوابة الخروج النهائية!',
+ en: 'Explore the 3 connected rooms with the joystick (or WASD/Arrows), solve glowing 3D puzzle stations to collect Keycards and open the laser gates, and use the "Hint"button anytime to unlock the final exit!',
   },
   showInventoryBar: true,
   npcs: {
@@ -161,7 +161,7 @@ export const ESCAPE_THE_LAB_CONFIG: Cartoon3DGameConfig = {
           position: [-2.4, 0, 4.6],
           color: 0x0284c7,
           accentColor: 0x38bdf8,
-          iconEmoji: '🧴',
+ iconEmoji: '',
           shape: 'uv_hand_scanner',
           rewardItem: {
             id: 'keycard-alpha-1',
@@ -228,7 +228,7 @@ export const ESCAPE_THE_LAB_CONFIG: Cartoon3DGameConfig = {
           position: [2.6, 0, 4.6],
           color: 0x0d9488,
           accentColor: 0x2dd4bf,
-          iconEmoji: '🦺',
+ iconEmoji: '',
           shape: 'ppe_locker',
           rewardItem: {
             id: 'keycard-alpha-2',
@@ -442,7 +442,7 @@ export const ESCAPE_THE_LAB_CONFIG: Cartoon3DGameConfig = {
           position: [-3.4, 0, 0.2],
           color: 0x4f46e5,
           accentColor: 0x818cf8,
-          iconEmoji: '🧪',
+ iconEmoji: '',
           shape: 'specimen_capsule',
           rewardItem: {
             id: 'keycard-beta-1',
@@ -509,7 +509,7 @@ export const ESCAPE_THE_LAB_CONFIG: Cartoon3DGameConfig = {
           position: [0.0, 0, -0.2],
           color: 0x0d9488,
           accentColor: 0x5eead4,
-          iconEmoji: '🧼',
+ iconEmoji: '',
           shape: 'spill_kit',
           rewardItem: {
             id: 'keycard-beta-2',
@@ -680,7 +680,7 @@ export const ESCAPE_THE_LAB_CONFIG: Cartoon3DGameConfig = {
         ar: 'غرفة هروب ٣ • فرز النفايات والبيئة',
         en: 'Escape Room 3 • Waste & Safe Disposal',
       },
-      badgeIcon: '♻️',
+      badgeIcon: '♻',
       badgeTitle: {
         ar: 'وسام خبير الفرز الآمن وحماية البيئة',
         en: 'Safe Waste & Eco-Stewardship Expert',
@@ -706,7 +706,7 @@ export const ESCAPE_THE_LAB_CONFIG: Cartoon3DGameConfig = {
           position: [-2.8, 0, -4.4],
           color: 0xeab308,
           accentColor: 0xef4444,
-          iconEmoji: '🗑️',
+ iconEmoji: '',
           shape: 'waste_sorter',
           rewardItem: {
             id: 'keycard-gamma-1',
@@ -773,7 +773,7 @@ export const ESCAPE_THE_LAB_CONFIG: Cartoon3DGameConfig = {
           position: [2.8, 0, -4.4],
           color: 0x10b981,
           accentColor: 0x34d399,
-          iconEmoji: '🌿',
+ iconEmoji: '',
           shape: 'keypad_lock',
           rewardItem: {
             id: 'keycard-gamma-2',
@@ -970,7 +970,7 @@ export const ESCAPE_THE_LAB_CONFIG: Cartoon3DGameConfig = {
           position: [0.0, 0, -5.8],
           color: 0x10b981,
           accentColor: 0xfacc15,
-          iconEmoji: '🔐',
+ iconEmoji: '',
           shape: 'exit_vault_console',
           rewardItem: {
             id: 'keycard-master-escape',
@@ -1033,8 +1033,8 @@ export const ESCAPE_THE_LAB_CONFIG: Cartoon3DGameConfig = {
                   },
                   isCorrect: true,
                   feedback: {
-                    ar: '🔓 فُتحت بوابة الخروج الكبرى! «الوقاية من العدوى هي خط الدفاع الأول لترشيد المضادات الحيوية».',
-                    en: '🔓 Master Exit Vault UNLOCKED! "Every infection prevented is an antibiotic treatment avoided."',
+ ar: '🔓 فُتحت بوابة الخروج الكبرى! «الوقاية من العدوى هي خط الدفاع الأول لترشيد المضادات الحيوية».',
+ en: '🔓 Master Exit Vault UNLOCKED! "Every infection prevented is an antibiotic treatment avoided."',
                   },
                 },
                 {
@@ -1100,8 +1100,8 @@ export const ESCAPE_THE_LAB_CONFIG: Cartoon3DGameConfig = {
             en: 'Speak with Eng. Salma to complete Escape the Lab 3D and claim your Master Badge!',
           },
           dialogue: {
-            ar: '🎉 مبارك عليك! لقد فُتحت بوابة الخروج الكبرى وأتممت جميع غرف «الهروب من المختبر 3D» بنجاح! ما الشعار الذي ستحمله معك بعد هذه التجربة؟',
-            en: '🎉 Congratulations! The Master Exit Vault is wide open and you have conquered all rooms of Escape the Lab 3D! What motto will you carry forward from this experience?',
+ ar: 'مبارك عليك! لقد فُتحت بوابة الخروج الكبرى وأتممت جميع غرف «الهروب من المختبر 3D» بنجاح! ما الشعار الذي ستحمله معك بعد هذه التجربة؟',
+ en: 'Congratulations! The Master Exit Vault is wide open and you have conquered all rooms of Escape the Lab 3D! What motto will you carry forward from this experience?',
           },
           choices: [
             {
@@ -1113,8 +1113,8 @@ export const ESCAPE_THE_LAB_CONFIG: Cartoon3DGameConfig = {
               nextNodeId: 'END',
               quality: 'optimal',
               immediateFeedback: {
-                ar: '🏆 هروب ناجح ١٠٠٪! لقد حصلت على وسام بطل الهروب الآمن من المختبر 3D!',
-                en: '🏆 100% Successful Escape! You earned the Master Lab Escape Safety Champion Badge!',
+ ar: 'هروب ناجح ١٠٠٪! لقد حصلت على وسام بطل الهروب الآمن من المختبر 3D!',
+ en: '100% Successful Escape! You earned the Master Lab Escape Safety Champion Badge!',
               },
               rationale: {
                 ar: 'دمج الوقاية من العدوى مع الاستخدام الرشيد للمضادات الحيوية هو الطريق الآمن للمستقبل.',

@@ -25,8 +25,8 @@ export interface GameRegistryItem {
   ctaEn: string;
   accentColor: string;
   secondaryColor: string;
-  visualType: 'simulator3d' | 'nurse3d' | 'mystery3d' | 'lab3d' | 'er3d' | 'escape3d' | 'arcade2d';
-  category: 'all' | '3d-simulation' | '2d-arcade';
+  visualType: 'simulator3d'| 'nurse3d'| 'mystery3d'| 'lab3d'| 'er3d'| 'escape3d'| 'arcade2d';
+  category: 'all'| '3d-simulation'| '2d-arcade';
 }
 
 export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
@@ -245,7 +245,7 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
     ],
     featuresEn: [
       '4 progressive stages across 3 connected 3D rooms with animated laser security barriers',
-      'Built-in Keycard & Safety Seal inventory bar + on-demand " Need a Hint?" system on puzzle steps',
+      'Built-in Keycard & Safety Seal inventory bar + on-demand "Need a Hint?"system on puzzle steps',
       '100% safe high-level IPC & One Health education (hand hygiene, PPE order, waste sorting, eco-disposal)',
       'Independent cloud progress synchronization across devices under your account',
     ],
@@ -299,7 +299,7 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
 export default function GameCenter() {
   const { lang } = useLang();
   const isAr = lang === 'ar';
-  const [filter, setFilter] = useState<'all' | '3d-simulation' | '2d-arcade'>('all');
+  const [filter, setFilter] = useState<'all'| '3d-simulation'| '2d-arcade'>('all');
 
   const visibleGames = useMemo(() => {
     if (filter === 'all') return GAME_CENTER_REGISTRY;
@@ -312,7 +312,7 @@ export default function GameCenter() {
   );
 
   return (
-    <main className="wrap gc-page" dir={isAr ? 'rtl' : 'ltr'}>
+    <main className="wrap gc-page"dir={isAr ? 'rtl': 'ltr'}>
       {/* Hero Banner */}
       <section className="gc-hero">
         <div className="gc-hero-badge">
@@ -337,39 +337,39 @@ export default function GameCenter() {
         </p>
 
         {/* Filter Pills */}
-        <div className="gc-filter-bar" role="tablist" aria-label={isAr ? 'تصنيف الألعاب' : 'Game categories'}>
+        <div className="gc-filter-bar"role="tablist"aria-label={isAr ? 'تصنيف الألعاب': 'Game categories'}>
           <button
             type="button"
             role="tab"
             aria-selected={filter === 'all'}
-            className={`gc-filter-btn ${filter === 'all' ? 'active' : ''}`}
+            className={`gc-filter-btn ${filter === 'all'? 'active': ''}`}
             onClick={() => setFilter('all')}
           >
-            {isAr ? `كل الألعاب (${GAME_CENTER_REGISTRY.length})` : `All Games (${GAME_CENTER_REGISTRY.length})`}
+            {isAr ? `كل الألعاب (${GAME_CENTER_REGISTRY.length})`: `All Games (${GAME_CENTER_REGISTRY.length})`}
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={filter === '3d-simulation'}
-            className={`gc-filter-btn ${filter === '3d-simulation' ? 'active' : ''}`}
+            className={`gc-filter-btn ${filter === '3d-simulation'? 'active': ''}`}
             onClick={() => setFilter('3d-simulation')}
           >
-             {isAr ? `ألعاب المحاكاة ثلاثية الأبعاد 3D (${count3D})` : `3D Cartoon Simulations (${count3D})`}
+             {isAr ? `ألعاب المحاكاة ثلاثية الأبعاد 3D (${count3D})`: `3D Cartoon Simulations (${count3D})`}
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={filter === '2d-arcade'}
-            className={`gc-filter-btn ${filter === '2d-arcade' ? 'active' : ''}`}
+            className={`gc-filter-btn ${filter === '2d-arcade'? 'active': ''}`}
             onClick={() => setFilter('2d-arcade')}
           >
-             {isAr ? 'أركيد 2D تفاعلي (1)' : '2D Action Arcade (1)'}
+             {isAr ? 'أركيد 2D تفاعلي (1)': '2D Action Arcade (1)'}
           </button>
         </div>
       </section>
 
       {/* Game Cards Grid */}
-      <section className="gc-grid" aria-label={isAr ? 'قائمة الألعاب المتاحة' : 'Available games'}>
+      <section className="gc-grid"aria-label={isAr ? 'قائمة الألعاب المتاحة': 'Available games'}>
         {visibleGames.map((game) => (
           <article
             key={game.id}
@@ -388,220 +388,220 @@ export default function GameCenter() {
                 <span className="gc-mode-tag">{isAr ? game.modeAr : game.modeEn}</span>
               </div>
 
-              {game.visualType === 'nurse3d' && (
-                <div className="gc-art-3d" aria-hidden="true">
-                  <svg viewBox="0 0 360 150" className="gc-svg-illustration">
-                    <polygon points="180,15 330,75 180,138 30,75" fill="#0c2d48" stroke="#38bdf8" strokeWidth="1.5" strokeOpacity="0.55" />
+              {game.visualType === 'nurse3d'&& (
+                <div className="gc-art-3d"aria-hidden="true">
+                  <svg viewBox="0 0 360 150"className="gc-svg-illustration">
+                    <polygon points="180,15 330,75 180,138 30,75"fill="#0c2d48"stroke="#38bdf8"strokeWidth="1.5"strokeOpacity="0.55"/>
                     {/* 3D Nursing Station, ID Scanner, Checklist & Avatar */}
                     <g transform="translate(80, 44)">
-                      <rect x="0" y="10" width="46" height="34" rx="6" fill="#e0f2fe" stroke="#0a6b4e" strokeWidth="1.5" />
-                      <line x1="8" y1="20" x2="36" y2="20" stroke="#0a6b4e" strokeWidth="2.2" />
-                      <line x1="8" y1="28" x2="30" y2="28" stroke="#0a6b4e" strokeWidth="2.2" />
-                      <circle cx="38" cy="34" r="5" fill="#22c55e" />
+                      <rect x="0"y="10"width="46"height="34"rx="6"fill="#e0f2fe"stroke="#0a6b4e"strokeWidth="1.5"/>
+                      <line x1="8"y1="20"x2="36"y2="20"stroke="#0a6b4e"strokeWidth="2.2"/>
+                      <line x1="8"y1="28"x2="30"y2="28"stroke="#0a6b4e"strokeWidth="2.2"/>
+                      <circle cx="38"cy="34"r="5"fill="#22c55e"/>
                     </g>
                     <g transform="translate(162, 34)">
-                      <ellipse cx="18" cy="58" rx="16" ry="6" fill="rgba(56,189,248,0.35)" />
-                      <rect x="10" y="28" width="16" height="24" rx="5" fill="#0a6b4e" stroke="#ffffff" strokeWidth="1.2" />
-                      <circle cx="18" cy="16" r="10" fill="#fde68a" stroke="#ffffff" strokeWidth="1.2" />
-                      <path d="M 9 10 L 27 10 L 24 3 L 12 3 Z" fill="#ffffff" stroke="#0a6b4e" strokeWidth="1" />
+                      <ellipse cx="18"cy="58"rx="16"ry="6"fill="rgba(56,189,248,0.35)"/>
+                      <rect x="10"y="28"width="16"height="24"rx="5"fill="#0a6b4e"stroke="#ffffff"strokeWidth="1.2"/>
+                      <circle cx="18"cy="16"r="10"fill="#fde68a"stroke="#ffffff"strokeWidth="1.2"/>
+                      <path d="M 9 10 L 27 10 L 24 3 L 12 3 Z"fill="#ffffff"stroke="#0a6b4e"strokeWidth="1"/>
                     </g>
                     <g transform="translate(228, 44)">
-                      <rect x="0" y="8" width="52" height="36" rx="6" fill="#0f172a" stroke="#0a6b4e" strokeWidth="1.6" />
-                      <text x="26" y="30" textAnchor="middle" fill="#5eead4" fontSize="11" fontWeight="bold">SBAR </text>
+                      <rect x="0"y="8"width="52"height="36"rx="6"fill="#0f172a"stroke="#0a6b4e"strokeWidth="1.6"/>
+                      <text x="26"y="30"textAnchor="middle"fill="#5eead4"fontSize="11"fontWeight="bold">SBAR </text>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
-                    <span> {isAr ? 'تحقق الهوية' : 'Patient ID'}</span>
-                    <span> {isAr ? 'اللحظات الـ 5' : '5 Moments'}</span>
-                    <span> {isAr ? 'سلامة الدواء' : 'Med Safety'}</span>
-                    <span> {isAr ? 'تسليم SBAR' : 'SBAR Handover'}</span>
+                    <span> {isAr ? 'تحقق الهوية': 'Patient ID'}</span>
+                    <span> {isAr ? 'اللحظات الـ 5': '5 Moments'}</span>
+                    <span> {isAr ? 'سلامة الدواء': 'Med Safety'}</span>
+                    <span> {isAr ? 'تسليم SBAR': 'SBAR Handover'}</span>
                   </div>
                 </div>
               )}
 
-              {game.visualType === 'mystery3d' && (
-                <div className="gc-art-3d" aria-hidden="true">
-                  <svg viewBox="0 0 360 150" className="gc-svg-illustration">
-                    <polygon points="180,15 330,75 180,138 30,75" fill="#1e1338" stroke="#c084fc" strokeWidth="1.5" strokeOpacity="0.55" />
+              {game.visualType === 'mystery3d'&& (
+                <div className="gc-art-3d"aria-hidden="true">
+                  <svg viewBox="0 0 360 150"className="gc-svg-illustration">
+                    <polygon points="180,15 330,75 180,138 30,75"fill="#1e1338"stroke="#c084fc"strokeWidth="1.5"strokeOpacity="0.55"/>
                     {/* 3D Evidence Board, Red String Clue Chain & Magnifier */}
                     <g transform="translate(82, 36)">
-                      <rect x="0" y="6" width="64" height="44" rx="6" fill="#2e1065" stroke="#a855f7" strokeWidth="1.8" />
-                      <rect x="8" y="14" width="16" height="12" rx="2" fill="#fef08a" />
-                      <rect x="38" y="16" width="16" height="12" rx="2" fill="#bae6fd" />
-                      <rect x="22" y="32" width="18" height="12" rx="2" fill="#fecdd3" />
-                      <line x1="16" y1="20" x2="46" y2="22" stroke="#f43f5e" strokeWidth="1.8" />
-                      <line x1="46" y1="22" x2="31" y2="38" stroke="#f43f5e" strokeWidth="1.8" />
+                      <rect x="0"y="6"width="64"height="44"rx="6"fill="#2e1065"stroke="#a855f7"strokeWidth="1.8"/>
+                      <rect x="8"y="14"width="16"height="12"rx="2"fill="#fef08a"/>
+                      <rect x="38"y="16"width="16"height="12"rx="2"fill="#bae6fd"/>
+                      <rect x="22"y="32"width="18"height="12"rx="2"fill="#fecdd3"/>
+                      <line x1="16"y1="20"x2="46"y2="22"stroke="#f43f5e"strokeWidth="1.8"/>
+                      <line x1="46"y1="22"x2="31"y2="38"stroke="#f43f5e"strokeWidth="1.8"/>
                     </g>
                     <g transform="translate(172, 38)">
-                      <circle cx="20" cy="20" r="14" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" strokeWidth="3" />
-                      <line x1="30" y1="30" x2="44" y2="44" stroke="#facc15" strokeWidth="4.5" strokeLinecap="round" />
+                      <circle cx="20"cy="20"r="14"fill="rgba(56,189,248,0.2)"stroke="#38bdf8"strokeWidth="3"/>
+                      <line x1="30"y1="30"x2="44"y2="44"stroke="#facc15"strokeWidth="4.5"strokeLinecap="round"/>
                     </g>
                     <g transform="translate(236, 44)">
-                      <rect x="0" y="6" width="48" height="36" rx="6" fill="#0f172a" stroke="#c084fc" strokeWidth="1.6" />
-                      <text x="24" y="28" textAnchor="middle" fill="#e9d5ff" fontSize="11" fontWeight="bold">10 CASES</text>
+                      <rect x="0"y="6"width="48"height="36"rx="6"fill="#0f172a"stroke="#c084fc"strokeWidth="1.6"/>
+                      <text x="24"y="28"textAnchor="middle"fill="#e9d5ff"fontSize="11"fontWeight="bold">10 CASES</text>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
-                    <span> {isAr ? 'سجل الأدلة' : 'Evidence Journal'}</span>
-                    <span> {isAr ? 'قرائن متسلسلة' : 'Clue Chains'}</span>
-                    <span> {isAr ? 'تتبع UV' : 'UV Forensics'}</span>
-                    <span> {isAr ? '10 قضايا' : '10 Cases'}</span>
+                    <span> {isAr ? 'سجل الأدلة': 'Evidence Journal'}</span>
+                    <span> {isAr ? 'قرائن متسلسلة': 'Clue Chains'}</span>
+                    <span> {isAr ? 'تتبع UV': 'UV Forensics'}</span>
+                    <span> {isAr ? '10 قضايا': '10 Cases'}</span>
                   </div>
                 </div>
               )}
 
-              {game.visualType === 'simulator3d' && (
-                <div className="gc-art-3d" aria-hidden="true">
-                  <svg viewBox="0 0 360 150" className="gc-svg-illustration">
+              {game.visualType === 'simulator3d'&& (
+                <div className="gc-art-3d"aria-hidden="true">
+                  <svg viewBox="0 0 360 150"className="gc-svg-illustration">
                     <defs>
-                      <linearGradient id="gcFloorGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#0f2942" />
-                        <stop offset="100%" stopColor="#091929" />
+                      <linearGradient id="gcFloorGrad"x1="0"y1="0"x2="1"y2="1">
+                        <stop offset="0%"stopColor="#0f2942"/>
+                        <stop offset="100%"stopColor="#091929"/>
                       </linearGradient>
-                      <linearGradient id="gcCrossGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#22d3ee" />
-                        <stop offset="100%" stopColor="#0a6b4e" />
+                      <linearGradient id="gcCrossGrad"x1="0"y1="0"x2="0"y2="1">
+                        <stop offset="0%"stopColor="#22d3ee"/>
+                        <stop offset="100%"stopColor="#0a6b4e"/>
                       </linearGradient>
                     </defs>
-                    <polygon points="180,15 330,75 180,138 30,75" fill="url(#gcFloorGrad)" stroke="#38bdf8" strokeWidth="1.5" strokeOpacity="0.45" />
-                    <line x1="105" y1="45" x2="255" y2="106" stroke="#38bdf8" strokeOpacity="0.2" strokeWidth="1" />
-                    <line x1="255" y1="45" x2="105" y2="106" stroke="#38bdf8" strokeOpacity="0.2" strokeWidth="1" />
+                    <polygon points="180,15 330,75 180,138 30,75"fill="url(#gcFloorGrad)"stroke="#38bdf8"strokeWidth="1.5"strokeOpacity="0.45"/>
+                    <line x1="105"y1="45"x2="255"y2="106"stroke="#38bdf8"strokeOpacity="0.2"strokeWidth="1"/>
+                    <line x1="255"y1="45"x2="105"y2="106"stroke="#38bdf8"strokeOpacity="0.2"strokeWidth="1"/>
                     <g transform="translate(88, 46)">
-                      <polygon points="0,24 38,8 62,18 24,34" fill="#e0f2fe" stroke="#0a6b4e" strokeWidth="1.2" />
-                      <polygon points="0,24 24,34 24,46 0,36" fill="#0369a1" />
-                      <polygon points="24,34 62,18 62,30 24,46" fill="#0a6b4e" />
-                      <rect x="6" y="10" width="14" height="14" rx="3" fill="#ffffff" stroke="#0a6b4e" strokeWidth="1" />
+                      <polygon points="0,24 38,8 62,18 24,34"fill="#e0f2fe"stroke="#0a6b4e"strokeWidth="1.2"/>
+                      <polygon points="0,24 24,34 24,46 0,36"fill="#0369a1"/>
+                      <polygon points="24,34 62,18 62,30 24,46"fill="#0a6b4e"/>
+                      <rect x="6"y="10"width="14"height="14"rx="3"fill="#ffffff"stroke="#0a6b4e"strokeWidth="1"/>
                     </g>
                     <g transform="translate(208, 52)">
-                      <polygon points="0,18 34,4 58,14 24,28" fill="#5eead4" stroke="#0f766e" strokeWidth="1.2" />
-                      <polygon points="0,18 24,28 24,44 0,34" fill="#0f766e" />
-                      <polygon points="24,28 58,14 58,30 24,44" fill="#14b8a6" />
+                      <polygon points="0,18 34,4 58,14 24,28"fill="#5eead4"stroke="#0f766e"strokeWidth="1.2"/>
+                      <polygon points="0,18 24,28 24,44 0,34"fill="#0f766e"/>
+                      <polygon points="24,28 58,14 58,30 24,44"fill="#14b8a6"/>
                     </g>
                     <g transform="translate(166, 48)">
-                      <ellipse cx="14" cy="52" rx="14" ry="6" fill="rgba(14,165,233,0.35)" />
-                      <rect x="7" y="24" width="14" height="22" rx="5" fill="#38bdf8" stroke="#fff" strokeWidth="1.2" />
-                      <circle cx="14" cy="14" r="9" fill="#fde68a" stroke="#fff" strokeWidth="1.2" />
-                      <rect x="8" y="3" width="12" height="5" rx="2" fill="#0a6b4e" />
+                      <ellipse cx="14"cy="52"rx="14"ry="6"fill="rgba(14,165,233,0.35)"/>
+                      <rect x="7"y="24"width="14"height="22"rx="5"fill="#38bdf8"stroke="#fff"strokeWidth="1.2"/>
+                      <circle cx="14"cy="14"r="9"fill="#fde68a"stroke="#fff"strokeWidth="1.2"/>
+                      <rect x="8"y="3"width="12"height="5"rx="2"fill="#0a6b4e"/>
                     </g>
                     <g transform="translate(165, 8)">
-                      <rect x="11" y="0" width="8" height="22" rx="2" fill="url(#gcCrossGrad)" />
-                      <rect x="4" y="7" width="22" height="8" rx="2" fill="url(#gcCrossGrad)" />
+                      <rect x="11"y="0"width="8"height="22"rx="2"fill="url(#gcCrossGrad)"/>
+                      <rect x="4"y="7"width="22"height="8"rx="2"fill="url(#gcCrossGrad)"/>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
-                    <span> {isAr ? 'طوارئ ومختبر' : 'ER & Lab'}</span>
-                    <span> {isAr ? 'ألغاز وأدلة 3D' : '3D Clues'}</span>
-                    <span> {isAr ? 'تحقيق مجهري' : 'Micro-AMR'}</span>
-                    <span> {isAr ? '10 مستويات' : '10 Levels'}</span>
+                    <span> {isAr ? 'طوارئ ومختبر': 'ER & Lab'}</span>
+                    <span> {isAr ? 'ألغاز وأدلة 3D': '3D Clues'}</span>
+                    <span> {isAr ? 'تحقيق مجهري': 'Micro-AMR'}</span>
+                    <span> {isAr ? '10 مستويات': '10 Levels'}</span>
                   </div>
                 </div>
               )}
 
-              {game.visualType === 'lab3d' && (
-                <div className="gc-art-3d" aria-hidden="true">
-                  <svg viewBox="0 0 360 150" className="gc-svg-illustration">
-                    <polygon points="180,15 330,75 180,138 30,75" fill="#0b1f38" stroke="#60a5fa" strokeWidth="1.5" strokeOpacity="0.5" />
+              {game.visualType === 'lab3d'&& (
+                <div className="gc-art-3d"aria-hidden="true">
+                  <svg viewBox="0 0 360 150"className="gc-svg-illustration">
+                    <polygon points="180,15 330,75 180,138 30,75"fill="#0b1f38"stroke="#60a5fa"strokeWidth="1.5"strokeOpacity="0.5"/>
                     <g transform="translate(96, 44)">
-                      <ellipse cx="26" cy="52" rx="24" ry="10" fill="#1e3a8a" stroke="#38bdf8" strokeWidth="1.5" />
-                      <circle cx="18" cy="50" r="4" fill="#f43f5e" />
-                      <circle cx="32" cy="53" r="4" fill="#22c55e" />
-                      <circle cx="26" cy="46" r="4" fill="#facc15" />
+                      <ellipse cx="26"cy="52"rx="24"ry="10"fill="#1e3a8a"stroke="#38bdf8"strokeWidth="1.5"/>
+                      <circle cx="18"cy="50"r="4"fill="#f43f5e"/>
+                      <circle cx="32"cy="53"r="4"fill="#22c55e"/>
+                      <circle cx="26"cy="46"r="4"fill="#facc15"/>
                     </g>
                     <g transform="translate(162, 30)">
-                      <rect x="4" y="54" width="28" height="8" rx="3" fill="#e0f2fe" />
-                      <path d="M 24 54 L 24 24 L 12 24" stroke="#38bdf8" strokeWidth="5" fill="none" strokeLinecap="round" />
-                      <rect x="6" y="14" width="10" height="18" rx="3" fill="#818cf8" transform="rotate(-20 11 23)" />
-                      <rect x="6" y="38" width="18" height="4" rx="2" fill="#facc15" />
+                      <rect x="4"y="54"width="28"height="8"rx="3"fill="#e0f2fe"/>
+                      <path d="M 24 54 L 24 24 L 12 24"stroke="#38bdf8"strokeWidth="5"fill="none"strokeLinecap="round"/>
+                      <rect x="6"y="14"width="10"height="18"rx="3"fill="#818cf8"transform="rotate(-20 11 23)"/>
+                      <rect x="6"y="38"width="18"height="4"rx="2"fill="#facc15"/>
                     </g>
                     <g transform="translate(226, 46)">
-                      <rect x="0" y="6" width="48" height="34" rx="6" fill="#0f172a" stroke="#0a6b4e" strokeWidth="1.5" />
-                      <text x="24" y="27" textAnchor="middle" fill="#9fd8c6" fontSize="12" fontWeight="bold">S / I / R</text>
+                      <rect x="0"y="6"width="48"height="34"rx="6"fill="#0f172a"stroke="#0a6b4e"strokeWidth="1.5"/>
+                      <text x="24"y="27"textAnchor="middle"fill="#9fd8c6"fontSize="12"fontWeight="bold">S / I / R</text>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
-                    <span> {isAr ? 'مجهر تفاعلي' : 'Interactive Microscope'}</span>
-                    <span> {isAr ? 'مزارع بكتيرية' : 'Agar Cultures'}</span>
-                    <span> {isAr ? 'تقرير حساسية AST' : 'AST Reports'}</span>
+                    <span> {isAr ? 'مجهر تفاعلي': 'Interactive Microscope'}</span>
+                    <span> {isAr ? 'مزارع بكتيرية': 'Agar Cultures'}</span>
+                    <span> {isAr ? 'تقرير حساسية AST': 'AST Reports'}</span>
                   </div>
                 </div>
               )}
 
-              {game.visualType === 'er3d' && (
-                <div className="gc-art-3d" aria-hidden="true">
-                  <svg viewBox="0 0 360 150" className="gc-svg-illustration">
-                    <polygon points="180,15 330,75 180,138 30,75" fill="#280d15" stroke="#f87171" strokeWidth="1.5" strokeOpacity="0.5" />
+              {game.visualType === 'er3d'&& (
+                <div className="gc-art-3d"aria-hidden="true">
+                  <svg viewBox="0 0 360 150"className="gc-svg-illustration">
+                    <polygon points="180,15 330,75 180,138 30,75"fill="#280d15"stroke="#f87171"strokeWidth="1.5"strokeOpacity="0.5"/>
                     <g transform="translate(82, 48)">
-                      <polygon points="0,24 42,8 68,18 26,34" fill="#fed7aa" stroke="#ea580c" strokeWidth="1.3" />
-                      <polygon points="0,24 26,34 26,46 0,36" fill="#9a3412" />
-                      <polygon points="26,34 68,18 68,30 26,46" fill="#c2410c" />
+                      <polygon points="0,24 42,8 68,18 26,34"fill="#fed7aa"stroke="#ea580c"strokeWidth="1.3"/>
+                      <polygon points="0,24 26,34 26,46 0,36"fill="#9a3412"/>
+                      <polygon points="26,34 68,18 68,30 26,46"fill="#c2410c"/>
                     </g>
                     <g transform="translate(162, 34)">
-                      <rect x="0" y="10" width="44" height="32" rx="6" fill="#0f172a" stroke="#f87171" strokeWidth="1.8" />
-                      <polyline points="6,28 14,28 18,18 23,35 28,24 38,24" fill="none" stroke="#4ade80" strokeWidth="2.2" />
+                      <rect x="0"y="10"width="44"height="32"rx="6"fill="#0f172a"stroke="#f87171"strokeWidth="1.8"/>
+                      <polyline points="6,28 14,28 18,18 23,35 28,24 38,24"fill="none"stroke="#4ade80"strokeWidth="2.2"/>
                     </g>
                     <g transform="translate(228, 44)">
-                      <circle cx="20" cy="24" r="16" fill="rgba(239,68,68,0.28)" stroke="#ef4444" strokeWidth="1.8" />
-                      <rect x="17" y="13" width="6" height="14" rx="2" fill="#fca5a5" />
-                      <circle cx="20" cy="32" r="3" fill="#fca5a5" />
+                      <circle cx="20"cy="24"r="16"fill="rgba(239,68,68,0.28)"stroke="#ef4444"strokeWidth="1.8"/>
+                      <rect x="17"y="13"width="6"height="14"rx="2"fill="#fca5a5"/>
+                      <circle cx="20"cy="32"r="3"fill="#fca5a5"/>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
-                    <span> {isAr ? 'فرز الطوارئ' : 'ED Triage'}</span>
-                    <span> {isAr ? 'فحص الحساسية' : 'Allergy Safety'}</span>
-                    <span> {isAr ? 'قرارات متفرعة' : 'Branching ER'}</span>
+                    <span> {isAr ? 'فرز الطوارئ': 'ED Triage'}</span>
+                    <span> {isAr ? 'فحص الحساسية': 'Allergy Safety'}</span>
+                    <span> {isAr ? 'قرارات متفرعة': 'Branching ER'}</span>
                   </div>
                 </div>
               )}
 
-              {game.visualType === 'escape3d' && (
-                <div className="gc-art-3d" aria-hidden="true">
-                  <svg viewBox="0 0 360 150" className="gc-svg-illustration">
-                    <polygon points="180,15 330,75 180,138 30,75" fill="#082220" stroke="#0a6b4e" strokeWidth="1.5" strokeOpacity="0.5" />
-                    <line x1="115" y1="35" x2="245" y2="95" stroke="#22c55e" strokeWidth="2.5" strokeDasharray="6 4" />
+              {game.visualType === 'escape3d'&& (
+                <div className="gc-art-3d"aria-hidden="true">
+                  <svg viewBox="0 0 360 150"className="gc-svg-illustration">
+                    <polygon points="180,15 330,75 180,138 30,75"fill="#082220"stroke="#0a6b4e"strokeWidth="1.5"strokeOpacity="0.5"/>
+                    <line x1="115"y1="35"x2="245"y2="95"stroke="#22c55e"strokeWidth="2.5"strokeDasharray="6 4"/>
                     <g transform="translate(88, 46)">
-                      <rect x="0" y="8" width="42" height="28" rx="5" fill="#065f46" stroke="#0a6b4e" strokeWidth="1.6" />
-                      <circle cx="14" cy="22" r="5" fill="#facc15" />
-                      <rect x="23" y="19" width="12" height="6" rx="2" fill="#a7f3d0" />
+                      <rect x="0"y="8"width="42"height="28"rx="5"fill="#065f46"stroke="#0a6b4e"strokeWidth="1.6"/>
+                      <circle cx="14"cy="22"r="5"fill="#facc15"/>
+                      <rect x="23"y="19"width="12"height="6"rx="2"fill="#a7f3d0"/>
                     </g>
                     <g transform="translate(164, 34)">
-                      <rect x="2" y="6" width="34" height="44" rx="6" fill="#0f172a" stroke="#facc15" strokeWidth="1.8" />
-                      <circle cx="19" cy="26" r="9" fill="none" stroke="#0a6b4e" strokeWidth="2.2" />
-                      <circle cx="19" cy="26" r="3" fill="#facc15" />
+                      <rect x="2"y="6"width="34"height="44"rx="6"fill="#0f172a"stroke="#facc15"strokeWidth="1.8"/>
+                      <circle cx="19"cy="26"r="9"fill="none"stroke="#0a6b4e"strokeWidth="2.2"/>
+                      <circle cx="19"cy="26"r="3"fill="#facc15"/>
                     </g>
                     <g transform="translate(228, 48)">
-                      <rect x="0" y="6" width="16" height="28" rx="3" fill="#eab308" />
-                      <rect x="20" y="6" width="16" height="28" rx="3" fill="#ef4444" />
-                      <rect x="40" y="6" width="16" height="28" rx="3" fill="#38bdf8" />
+                      <rect x="0"y="6"width="16"height="28"rx="3"fill="#eab308"/>
+                      <rect x="20"y="6"width="16"height="28"rx="3"fill="#ef4444"/>
+                      <rect x="40"y="6"width="16"height="28"rx="3"fill="#38bdf8"/>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
-                    <span> {isAr ? '3 غرف متصلة' : '3 Escape Rooms'}</span>
-                    <span> {isAr ? 'بطاقات مرور' : 'Keycards'}</span>
-                    <span> {isAr ? 'وقاية ونفايات' : 'PPE & Waste'}</span>
+                    <span> {isAr ? '3 غرف متصلة': '3 Escape Rooms'}</span>
+                    <span> {isAr ? 'بطاقات مرور': 'Keycards'}</span>
+                    <span> {isAr ? 'وقاية ونفايات': 'PPE & Waste'}</span>
                   </div>
                 </div>
               )}
 
-              {game.visualType === 'arcade2d' && (
-                <div className="gc-art-2d" aria-hidden="true">
-                  <svg viewBox="0 0 360 150" className="gc-svg-illustration">
-                    <circle cx="90" cy="68" r="24" fill="rgba(239,68,68,0.22)" stroke="#ef4444" strokeWidth="2" />
-                    <circle cx="83" cy="63" r="4" fill="#fca5a5" />
-                    <circle cx="98" cy="63" r="4" fill="#fca5a5" />
-                    <path d="M 80 77 Q 90 70 100 77" stroke="#fca5a5" strokeWidth="2.5" fill="none" />
+              {game.visualType === 'arcade2d'&& (
+                <div className="gc-art-2d"aria-hidden="true">
+                  <svg viewBox="0 0 360 150"className="gc-svg-illustration">
+                    <circle cx="90"cy="68"r="24"fill="rgba(239,68,68,0.22)"stroke="#ef4444"strokeWidth="2"/>
+                    <circle cx="83"cy="63"r="4"fill="#fca5a5"/>
+                    <circle cx="98"cy="63"r="4"fill="#fca5a5"/>
+                    <path d="M 80 77 Q 90 70 100 77"stroke="#fca5a5"strokeWidth="2.5"fill="none"/>
                     <g transform="translate(155, 58)">
-                      <rect x="0" y="0" width="38" height="16" rx="8" fill="#ffffff" stroke="#22d3ee" strokeWidth="2" />
-                      <rect x="19" y="0" width="19" height="16" rx="8" fill="#06b6d4" />
-                      <line x1="-22" y1="8" x2="-6" y2="8" stroke="#22d3ee" strokeWidth="2.5" strokeDasharray="4 3" />
+                      <rect x="0"y="0"width="38"height="16"rx="8"fill="#ffffff"stroke="#22d3ee"strokeWidth="2"/>
+                      <rect x="19"y="0"width="19"height="16"rx="8"fill="#06b6d4"/>
+                      <line x1="-22"y1="8"x2="-6"y2="8"stroke="#22d3ee"strokeWidth="2.5"strokeDasharray="4 3"/>
                     </g>
                     <g transform="translate(248, 45)">
-                      <polygon points="0,22 36,6 28,22 36,38" fill="#0a6b4e" stroke="#a7f3d0" strokeWidth="1.8" />
+                      <polygon points="0,22 36,6 28,22 36,38"fill="#0a6b4e"stroke="#a7f3d0"strokeWidth="1.8"/>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
-                    <span> {isAr ? 'بكتيريا ضارة' : 'Pathogens'}</span>
-                    <span> {isAr ? 'ميكروبيوم نافع' : 'Good Flora'}</span>
-                    <span> {isAr ? 'حركة سريعة' : 'Arcade Action'}</span>
+                    <span> {isAr ? 'بكتيريا ضارة': 'Pathogens'}</span>
+                    <span> {isAr ? 'ميكروبيوم نافع': 'Good Flora'}</span>
+                    <span> {isAr ? 'حركة سريعة': 'Arcade Action'}</span>
                   </div>
                 </div>
               )}
@@ -616,21 +616,21 @@ export default function GameCenter() {
               <ul className="gc-feature-list">
                 {(isAr ? game.featuresAr : game.featuresEn).map((feat, idx) => (
                   <li key={idx}>
-                    <span className="gc-check-icon" aria-hidden="true"></span>
+                    <span className="gc-check-icon"aria-hidden="true"></span>
                     <span>{feat}</span>
                   </li>
                 ))}
               </ul>
 
               <div className="gc-controls-box">
-                <strong> {isAr ? 'طريقة التحكم:' : 'Controls:'}</strong>
+                <strong> {isAr ? 'طريقة التحكم:': 'Controls:'}</strong>
                 <span>{isAr ? game.controlsAr : game.controlsEn}</span>
               </div>
 
               <div className="gc-card-actions">
                 <Link to={game.route} className="gc-play-btn">
                   <span>{isAr ? game.ctaAr : game.ctaEn}</span>
-                  <span aria-hidden="true">{isAr ? '←' : '→'}</span>
+                  <span aria-hidden="true">{isAr ? '←': '→'}</span>
                 </Link>
               </div>
             </div>
@@ -648,38 +648,38 @@ export default function GameCenter() {
                 ? 'لماذا نتعلم الأمان الدوائي وسلامة المرضى عبر المحاكاة التفاعلية؟'
                 : 'Why Learn Antibiotic Stewardship & Patient Safety Through Simulation?'}
             </h2>
-            <p className="small muted" style={{ marginBottom: '10px' }}>
+            <p className="small muted"style={{ marginBottom: '10px'}}>
               {isAr
                 ? 'توصي منظمة الصحة العالمية (WHO) والمراكز الأمريكية لمكافحة الأمراض (CDC) وهيئة الدواء المصرية (EDA) بالتدريب التفاعلي المبني على السيناريوهات لتقليل صرف المضادات الحيوية للعدوى الفيروسية ومنع الأخطاء الدوائية وحوادث الحساسية المتصالبة.'
                 : 'WHO, CDC, and the Egyptian Drug Authority (EDA) emphasize scenario-based active learning to reduce unnecessary antibiotic use in viral infections, verify drug allergies, and uphold nursing medication safety checks.'}
             </p>
             <div className="gc-pill-row">
               <span className="badge approved">
-                {isAr ? ' حالات تعليمية خيالية آمنة' : ' Safe Fictional Educational Cases'}
+                {isAr ? 'حالات تعليمية خيالية آمنة': 'Safe Fictional Educational Cases'}
               </span>
               <span className="badge approved">
-                {isAr ? ' حفظ سحابي لتقدم كل لعبة عبر أجهزتك' : ' Cloud Progress Sync Across Devices'}
+                {isAr ? 'حفظ سحابي لتقدم كل لعبة عبر أجهزتك': 'Cloud Progress Sync Across Devices'}
               </span>
               <span className="badge approved">
-                {isAr ? ' متوافق مع الهواتف والكمبيوتر' : ' Mobile & Desktop Ready'}
+                {isAr ? 'متوافق مع الهواتف والكمبيوتر': 'Mobile & Desktop Ready'}
               </span>
             </div>
           </div>
           <div className="gc-quick-links">
-            <Link to="/allergy-checker" className="btn ghost small">
-               {isAr ? 'فاحص الحساسية الذكي' : 'Allergy Checker'}
+            <Link to="/allergy-checker"className="btn ghost small">
+               {isAr ? 'فاحص الحساسية الذكي': 'Allergy Checker'}
             </Link>
-            <Link to="/green-prescription" className="btn ghost small">
-               {isAr ? 'الروشتة الخضرا' : 'Green Prescription'}
+            <Link to="/green-prescription"className="btn ghost small">
+               {isAr ? 'الروشتة الخضرا': 'Green Prescription'}
             </Link>
-            <Link to="/quiz" className="btn ghost small">
-               {isAr ? 'الاختبار التوعوي' : 'Stewardship Quiz'}
+            <Link to="/quiz"className="btn ghost small">
+               {isAr ? 'الاختبار التوعوي': 'Stewardship Quiz'}
             </Link>
           </div>
         </div>
       </section>
 
-      <div style={{ marginTop: '20px' }}>
+      <div style={{ marginTop: '20px'}}>
         <Disclaimer />
       </div>
     </main>

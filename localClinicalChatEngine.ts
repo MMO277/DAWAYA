@@ -160,14 +160,14 @@ function describeWarningsAr(w: number): string {
   if (w & 16) flags.push('الكلى');
   if (w & 32) flags.push('الكبد');
   if (w & 64) flags.push('القلب');
-  return flags.length > 0 ? `تحذيرات خاصة مع: ${flags.join('، ')}` : 'ملف أمان عام جيد للبالغين (بشرط عدم وجود حساسية للمادة الفعالة)';
+  return flags.length > 0 ? `تحذيرات خاصة مع: ${flags.join('، ')}`: 'ملف أمان عام جيد للبالغين (بشرط عدم وجود حساسية للمادة الفعالة)';
 }
 
 function formatMedLine(m: DawayaCompactIndexItem, idx?: number): string {
-  const prefix = idx !== undefined ? `${idx + 1}) ` : '• ';
+  const prefix = idx !== undefined ? `${idx + 1}) `: '• ';
   const name = m.a || m.n;
-  const price = Number(m.p) > 0 ? `${m.p} ج.م` : 'السعر غير مسجل';
-  const ing = m.g ? ` — المادة الفعالة: ${m.g}` : '';
+  const price = Number(m.p) > 0 ? `${m.p} ج.م`: 'السعر غير مسجل';
+  const ing = m.g ? `— المادة الفعالة: ${m.g}`: '';
   return `${prefix}${name} (${price})${ing}`;
 }
 
@@ -210,7 +210,7 @@ export function tryAnswerLocallyWithMemory(
         return {
           handled: true,
           updatedMemory: memory,
-          replyText: `بناءً على الأدوية اللي لسه ذاكرينها${memory.lastSymptomTitleAr ? ` لحالة (${memory.lastSymptomTitleAr})` : ''}:\n\n💰 **الأرخص سعراً:** ${cheapest.a || cheapest.n} بسعر **${cheapest.p} ج.م**${diff > 0 ? ` (يوفر ${diff} ج.م مقارنة بـ ${mostExp.a || mostExp.n})` : ''}.\n\nالترتيب من الأرخص للأغلى:\n${listText}`,
+ replyText: `بناءً على الأدوية اللي لسه ذاكرينها${memory.lastSymptomTitleAr ? `لحالة (${memory.lastSymptomTitleAr})`: ''}:\n\n **الأرخص سعراً:** ${cheapest.a || cheapest.n} بسعر **${cheapest.p} ج.م**${diff > 0 ? `(يوفر ${diff} ج.م مقارنة بـ ${mostExp.a || mostExp.n})`: ''}.\n\nالترتيب من الأرخص للأغلى:\n${listText}`,
         };
       }
     }
@@ -228,25 +228,25 @@ export function tryAnswerLocallyWithMemory(
       return {
         handled: true,
         updatedMemory: memory,
-        replyText: `من بين الأدوية اللي اتكلمنا عنها${memory.lastSymptomTitleAr ? ` لـ (${memory.lastSymptomTitleAr})` : ''}:\n\n✅ **الأفضل والأكثر توازناً في الأمان:** ${best.a || best.n} (${Number(best.p) > 0 ? `${best.p} ج.م` : 'حسب الصيدلية'})\n• ${describeWarningsAr(best.w)}.\n${matchedProfile ? `• ${matchedProfile.firstLineHintAr}\n` : ''}${cheapest && cheapest.i !== best.i ? `💰 ولو الميزانية هي الأولوية، فـ **${cheapest.a || cheapest.n}** هو الأرخص (${cheapest.p} ج.م).\n` : ''}\n⚠️ راجع الصيدلي دائماً لو عندك ضغط أو سكر أو حساسية دوائية قبل الاستخدام.`,
+ replyText: `من بين الأدوية اللي اتكلمنا عنها${memory.lastSymptomTitleAr ? `لـ (${memory.lastSymptomTitleAr})`: ''}:\n\n✅ **الأفضل والأكثر توازناً في الأمان:** ${best.a || best.n} (${Number(best.p) > 0 ? `${best.p} ج.م`: 'حسب الصيدلية'})\n• ${describeWarningsAr(best.w)}.\n${matchedProfile ? `• ${matchedProfile.firstLineHintAr}\n`: ''}${cheapest && cheapest.i !== best.i ? `ولو الميزانية هي الأولوية، فـ **${cheapest.a || cheapest.n}** هو الأرخص (${cheapest.p} ج.م).\n`: ''}\n⚠ راجع الصيدلي دائماً لو عندك ضغط أو سكر أو حساسية دوائية قبل الاستخدام.`,
       };
     }
 
     // 1C. Condition-specific safety check on discussed medicines (Pregnancy, BP, Diabetes, Kidney, Liver, Heart, Lactation)
     const condMap: Array<{ re: RegExp; bit: number; label: string }> = [
-      { re: /(حامل|الحمل|pregnant|pregnancy)/i, bit: 4, label: 'الحمل' },
-      { re: /(رضاع|بترضع|مرضع|lactation|breastfeed)/i, bit: 8, label: 'الرضاعة' },
-      { re: /(ضغط|الضغط|pressure|hypertension)/i, bit: 1, label: 'مرضى الضغط' },
-      { re: /(سكر|السكر|diabetes)/i, bit: 2, label: 'مرضى السكر' },
-      { re: /(كلى|الكلى|كلوى|kidney)/i, bit: 16, label: 'مرضى الكلى' },
-      { re: /(كبد|الكبد|liver)/i, bit: 32, label: 'مرضى الكبد' },
-      { re: /(قلب|القلب|heart)/i, bit: 64, label: 'مرضى القلب' },
+      { re: /(حامل|الحمل|pregnant|pregnancy)/i, bit: 4, label: 'الحمل'},
+      { re: /(رضاع|بترضع|مرضع|lactation|breastfeed)/i, bit: 8, label: 'الرضاعة'},
+      { re: /(ضغط|الضغط|pressure|hypertension)/i, bit: 1, label: 'مرضى الضغط'},
+      { re: /(سكر|السكر|diabetes)/i, bit: 2, label: 'مرضى السكر'},
+      { re: /(كلى|الكلى|كلوى|kidney)/i, bit: 16, label: 'مرضى الكلى'},
+      { re: /(كبد|الكبد|liver)/i, bit: 32, label: 'مرضى الكبد'},
+      { re: /(قلب|القلب|heart)/i, bit: 64, label: 'مرضى القلب'},
     ];
     const condHit = condMap.find((c) => c.re.test(q));
     if (condHit) {
       const lines = activeList.map((m) => {
         const hasWarn = Boolean((Number(m.w) || 0) & condHit.bit);
-        return `${hasWarn ? '⚠️' : '✅'} **${m.a || m.n}**: ${
+ return `${hasWarn ? '⚠': '✅'} **${m.a || m.n}**: ${
           hasWarn
             ? `يوجد تحذير مسجّل مع ${condHit.label} — لا يُنصح به دون استشارة الطبيب.`
             : `لا يوجد تحذير مباشر مسجّل مع ${condHit.label} في قاعدة البيانات (تأكد مع الصيدلي أيضاً).`
@@ -299,9 +299,9 @@ export function tryAnswerLocallyWithMemory(
             lastRecommendedMeds: meds,
             lastSingleMed: meds[0],
           },
-          replyText: `🩺 **التقييم المبدئي:** ${prof.titleAr}\n${prof.explanationAr}\n\n💊 **أشهر الخيارات المسجّلة في موسوعة دوايا:**\n${meds
+ replyText: `**التقييم المبدئي:** ${prof.titleAr}\n${prof.explanationAr}\n\n **أشهر الخيارات المسجّلة في موسوعة دوايا:**\n${meds
             .map((m, i) => formatMedLine(m, i))
-            .join('\n')}\n\n⚠️ ${prof.redFlagAr}\n\n💡 تقدر تسألني دلوقتي: «إيه الأفضل فيهم؟» أو «إيه الأرخص؟» أو «ينفع للحامل / لمريض الضغط؟»`,
+ .join('\n')}\n\n⚠ ${prof.redFlagAr}\n\n تقدر تسألني دلوقتي: «إيه الأفضل فيهم؟» أو «إيه الأرخص؟» أو «ينفع للحامل / لمريض الضغط؟»`,
         };
       }
     }
@@ -327,7 +327,7 @@ export function tryAnswerLocallyWithMemory(
           lastRecommendedMeds: [top, ...alts],
           lastSingleMed: top,
         },
-        replyText: `💊 **${top.a || top.n}**${top.n && top.a && top.n !== top.a ? ` (${top.n})` : ''}\n• **السعر المسجّل:** ${Number(top.p) > 0 ? `${top.p} ج.م` : 'غير مسجل حالياً'}\n• **المادة الفعالة:** ${top.g || 'غير محددة'}\n• **الشكل الدوائي:** ${top.f || '—'} ${top.s ? `(${top.s})` : ''}\n• **الأمان:** ${describeWarningsAr(top.w)}.${
+ replyText: `**${top.a || top.n}**${top.n && top.a && top.n !== top.a ? `(${top.n})`: ''}\n• **السعر المسجّل:** ${Number(top.p) > 0 ? `${top.p} ج.م`: 'غير مسجل حالياً'}\n• **المادة الفعالة:** ${top.g || 'غير محددة'}\n• **الشكل الدوائي:** ${top.f || '—'} ${top.s ? `(${top.s})`: ''}\n• **الأمان:** ${describeWarningsAr(top.w)}.${
           alts.length > 0
             ? `\n\n⇄ **مثائل مطابقة بنفس المادة الفعالة:**\n${alts.map((a, i) => formatMedLine(a, i)).join('\n')}`
             : ''

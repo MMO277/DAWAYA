@@ -36,24 +36,24 @@ const ROW_COLORS = ['#0a6b4e', '#15803d', '#4f46e5', '#d97706', '#be123c'];
 
 const MEAL_RULE_LABELS: Record<MealInstructionKey, Bi> = {
   after_meal: {
-    ar: ' بعد الأكل مباشرة (لتقليل اضطرابات المعدة)',
-    en: ' Immediately after a meal (reduces stomach upset)',
+    ar: 'بعد الأكل مباشرة (لتقليل اضطرابات المعدة)',
+    en: 'Immediately after a meal (reduces stomach upset)',
   },
   empty_stomach: {
-    ar: ' على معدة فارغة (قبل الأكل بنصف ساعة أو ساعة)',
-    en: ' Empty stomach (30-60 min before food)',
+    ar: 'على معدة فارغة (قبل الأكل بنصف ساعة أو ساعة)',
+    en: 'Empty stomach (30-60 min before food)',
   },
   with_water_upright: {
-    ar: ' مع كوب ماء كامل وعدم الاستلقاء لمدة 30 دقيقة',
-    en: ' With a full glass of water; stay upright 30 min',
+    ar: 'مع كوب ماء كامل وعدم الاستلقاء لمدة 30 دقيقة',
+    en: 'With a full glass of water; stay upright 30 min',
   },
   no_dairy_iron: {
-    ar: ' افصل ساعتين عن الحليب والحديد والكالسيوم',
-    en: ' Separate by 2h from dairy, iron, calcium & antacids',
+    ar: 'افصل ساعتين عن الحليب والحديد والكالسيوم',
+    en: 'Separate by 2h from dairy, iron, calcium & antacids',
   },
   anytime: {
-    ar: ' في الموعد المحدد (مع الطعام أو بدونه)',
-    en: ' At scheduled time (with or without food)',
+    ar: 'في الموعد المحدد (مع الطعام أو بدونه)',
+    en: 'At scheduled time (with or without food)',
   },
 };
 
@@ -126,19 +126,19 @@ const PRESET_TEMPLATES: PresetMedTemplate[] = [
 
 function formatHour12(hour24: number, isAr: boolean): string {
   const normalized = ((hour24 % 24) + 24) % 24;
-  const periodAr = normalized < 12 ? 'صباحاً' : 'مساءً';
-  const periodEn = normalized < 12 ? 'AM' : 'PM';
+  const periodAr = normalized < 12 ? 'صباحاً': 'مساءً';
+  const periodEn = normalized < 12 ? 'AM': 'PM';
   const h12 = normalized % 12 === 0 ? 12 : normalized % 12;
   const padded = String(h12).padStart(2, '0') + ':00';
-  return isAr ? `${padded} ${periodAr}` : `${padded} ${periodEn}`;
+  return isAr ? `${padded} ${periodAr}`: `${padded} ${periodEn}`;
 }
 
 function getTimeOfDayBadge(hour24: number, isAr: boolean): { icon: string; label: string } {
   const h = ((hour24 % 24) + 24) % 24;
-  if (h >= 5 && h < 12) return { icon: '', label: isAr ? 'الصباح' : 'Morning' };
-  if (h >= 12 && h < 17) return { icon: '', label: isAr ? 'الظهيرة' : 'Afternoon' };
-  if (h >= 17 && h < 21) return { icon: '', label: isAr ? 'المساء' : 'Evening' };
-  return { icon: '', label: isAr ? 'الليل' : 'Night' };
+  if (h >= 5 && h < 12) return { icon: '', label: isAr ? 'الصباح': 'Morning'};
+  if (h >= 12 && h < 17) return { icon: '', label: isAr ? 'الظهيرة': 'Afternoon'};
+  if (h >= 17 && h < 21) return { icon: '', label: isAr ? 'المساء': 'Evening'};
+  return { icon: '', label: isAr ? 'الليل': 'Night'};
 }
 
 function computeDoseHours(wakeHour: number, interval: IntervalHours): number[] {
@@ -151,13 +151,13 @@ function computeDoseHours(wakeHour: number, interval: IntervalHours): number[] {
 }
 
 function mapFrequencyToInterval(freqKey: string): IntervalHours {
-  if (freqKey === 'once_daily' || freqKey === 'q24h') return 24;
-  if (freqKey === 'thrice_daily' || freqKey === 'q8h') return 8;
-  if (freqKey === 'four_times_daily' || freqKey === 'q6h') return 6;
+  if (freqKey === 'once_daily'|| freqKey === 'q24h') return 24;
+  if (freqKey === 'thrice_daily'|| freqKey === 'q8h') return 8;
+  if (freqKey === 'four_times_daily'|| freqKey === 'q6h') return 6;
   return 12;
 }
 
-function mapIntervalToFrequencyKey(interval: IntervalHours): 'once_daily' | 'twice_daily' | 'thrice_daily' | 'four_times_daily' {
+function mapIntervalToFrequencyKey(interval: IntervalHours): 'once_daily'| 'twice_daily'| 'thrice_daily'| 'four_times_daily'{
   if (interval === 24) return 'once_daily';
   if (interval === 8) return 'thrice_daily';
   if (interval === 6) return 'four_times_daily';
@@ -216,8 +216,8 @@ export default function DailyScheduleGenerator() {
     return [
       {
         id: 'row-1',
-        name: isAr ? 'كونكور 5 مجم أقراص (Concor 5mg)' : 'Concor 5mg Tablets',
-        doseText: isAr ? 'قرص واحد صباحاً' : '1 Tablet',
+        name: isAr ? 'كونكور 5 مجم أقراص (Concor 5mg)': 'Concor 5mg Tablets',
+        doseText: isAr ? 'قرص واحد صباحاً': '1 Tablet',
         intervalHours: 24,
         mealRule: 'anytime',
         durationDays: 14,
@@ -235,7 +235,7 @@ export default function DailyScheduleGenerator() {
         {
           id: `row-${Date.now()}-${nextIdx}`,
           name: preset ? (isAr ? preset.labelAr : preset.labelEn) : '',
-          doseText: preset ? (isAr ? preset.doseAr : preset.doseEn) : isAr ? 'قرص واحد' : '1 Tablet',
+          doseText: preset ? (isAr ? preset.doseAr : preset.doseEn) : isAr ? 'قرص واحد': '1 Tablet',
           intervalHours: preset ? preset.intervalHours : 12,
           mealRule: preset ? preset.mealRule : 'after_meal',
           durationDays: preset ? preset.durationDays : 7,
@@ -311,8 +311,8 @@ export default function DailyScheduleGenerator() {
     setRows(imported);
     setCopiedMsg(
       isAr
-        ? ` تم استيراد (${imported.length}) أدوية من سجلك الطبي وضبط مواعيدها تلقائياً!`
-        : ` Imported (${imported.length}) medications from your profile!`
+        ? `تم استيراد (${imported.length}) أدوية من سجلك الطبي وضبط مواعيدها تلقائياً!`
+        : `Imported (${imported.length}) medications from your profile!`
     );
     window.setTimeout(() => setCopiedMsg(''), 4000);
   };
@@ -331,7 +331,7 @@ export default function DailyScheduleGenerator() {
         {
           antibioticId: '',
           medicineName: row.name.trim(),
-          prescribedDose: row.doseText.trim() || (isAr ? 'قرص واحد' : '1 Tablet'),
+          prescribedDose: row.doseText.trim() || (isAr ? 'قرص واحد': '1 Tablet'),
           route: reg.route || 'oral',
           frequency: freqKey,
           durationDays: row.durationDays || 7,
@@ -377,8 +377,8 @@ export default function DailyScheduleGenerator() {
 
     setCopiedMsg(
       isAr
-        ? ` تم حفظ وتفعيل منبهات (${validRows.length}) أدوية في جدولك اليومي وملفك الصحي بنجاح!`
-        : ` Activated daily alarms for (${validRows.length}) medications in your schedule!`
+        ? `تم حفظ وتفعيل منبهات (${validRows.length}) أدوية في جدولك اليومي وملفك الصحي بنجاح!`
+        : `Activated daily alarms for (${validRows.length}) medications in your schedule!`
     );
     window.setTimeout(() => setCopiedMsg(''), 4500);
   };
@@ -399,13 +399,13 @@ export default function DailyScheduleGenerator() {
   // Build WhatsApp share text
   const whatsappShareText = useMemo(() => {
     const header = isAr
-      ? ` *جدول مواعيد الأدوية اليومي (دوايا | DAWAYA)*${patientName.trim() ? ` — ${patientName.trim()}` : ''}\n`
-      : ` *Daily Medication Schedule (DAWAYA)*${patientName.trim() ? ` — ${patientName.trim()}` : ''}\n`;
+      ? `*جدول مواعيد الأدوية اليومي (دوايا | DAWAYA)*${patientName.trim() ? `— ${patientName.trim()}`: ''}\n`
+      : `*Daily Medication Schedule (DAWAYA)*${patientName.trim() ? `— ${patientName.trim()}`: ''}\n`;
 
     const lines = validRows.map((r, idx) => {
       const hours = computeDoseHours(wakeHour, r.intervalHours)
         .map((h) => formatHour12(h, isAr))
-        .join('  |  ');
+        .join('|  ');
       const mealText = pick(MEAL_RULE_LABELS[r.mealRule], lang);
       return isAr
         ? `${idx + 1}.  *${r.name}* (${r.doseText} — كل ${r.intervalHours} ساعة لمدة ${r.durationDays} أيام)\n    المواعيد: ${hours}\n    التعليمات: ${mealText}`
@@ -456,14 +456,14 @@ export default function DailyScheduleGenerator() {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, headerHeight);
 
-    ctx.direction = isAr ? 'rtl' : 'ltr';
+    ctx.direction = isAr ? 'rtl': 'ltr';
     ctx.textAlign = 'center';
 
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 34px system-ui, -apple-system, sans-serif';
     const titleStr = isAr
-      ? ` جدول مواعيد الأدوية اليومي (دوايا)${patientName.trim() ? ` — ${patientName.trim()}` : ''}`
-      : ` Daily Medication Schedule (DAWAYA)${patientName.trim() ? ` — ${patientName.trim()}` : ''}`;
+      ? `جدول مواعيد الأدوية اليومي (دوايا)${patientName.trim() ? `— ${patientName.trim()}`: ''}`
+      : `Daily Medication Schedule (DAWAYA)${patientName.trim() ? `— ${patientName.trim()}`: ''}`;
     ctx.fillText(titleStr, width / 2, 68);
 
     ctx.fillStyle = '#cffafe';
@@ -494,22 +494,22 @@ export default function DailyScheduleGenerator() {
       }
       ctx.fill();
 
-      ctx.textAlign = isAr ? 'right' : 'left';
+      ctx.textAlign = isAr ? 'right': 'left';
       const textX = isAr ? width - 70 : 68;
 
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 25px system-ui, -apple-system, sans-serif';
       const medHeading = isAr
-        ? ` ${r.name}  (${r.doseText} — كل ${r.intervalHours} ساعة لمدة ${r.durationDays} أيام)`
-        : ` ${r.name}  (${r.doseText} — every ${r.intervalHours}h for ${r.durationDays} days)`;
+        ? `${r.name}  (${r.doseText} — كل ${r.intervalHours} ساعة لمدة ${r.durationDays} أيام)`
+        : `${r.name}  (${r.doseText} — every ${r.intervalHours}h for ${r.durationDays} days)`;
       ctx.fillText(medHeading, textX, y + 42);
 
       const hoursStr = computeDoseHours(wakeHour, r.intervalHours)
         .map((h) => formatHour12(h, isAr))
-        .join('   |   ');
+        .join('|   ');
       ctx.fillStyle = r.color;
       ctx.font = 'bold 22px system-ui, -apple-system, sans-serif';
-      ctx.fillText(` ${isAr ? 'المواعيد:' : 'Times:'}  ${hoursStr}`, textX, y + 80);
+      ctx.fillText(`${isAr ? 'المواعيد:': 'Times:'}  ${hoursStr}`, textX, y + 80);
 
       ctx.fillStyle = '#475569';
       ctx.font = '19px system-ui, -apple-system, sans-serif';
@@ -521,8 +521,8 @@ export default function DailyScheduleGenerator() {
     ctx.font = 'bold 19px system-ui, -apple-system, sans-serif';
     ctx.fillText(
       isAr
-        ? ' التزم بجدول أدويتك اليومي ولا تغير الجرعات إلا باستشارة الطبيب أو الصيدلي | منصة دوايا DAWAYA'
-        : ' Follow your daily medication schedule and consult your doctor or pharmacist | DAWAYA',
+        ? 'التزم بجدول أدويتك اليومي ولا تغير الجرعات إلا باستشارة الطبيب أو الصيدلي | منصة دوايا DAWAYA'
+        : 'Follow your daily medication schedule and consult your doctor or pharmacist | DAWAYA',
       width / 2,
       height - 38
     );
@@ -542,19 +542,19 @@ export default function DailyScheduleGenerator() {
     <main className="wrap stack">
       <TeaCoffeeTimingMatrixCard isAr={isAr} />
       <section className="card no-print schedule-gen-hero">
-        <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
+        <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px'}}>
           <div>
-            <span className="badge" style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700, marginBottom: '8px' }}>
+            <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700, marginBottom: '8px'}}>
                {tr(lang, 'تنظيم مواعيد جميع الأدوية المزمنة واليومية (26,572+ دواء)', 'Printable & WhatsApp Daily Schedule Generator (26,572+ Drugs)')}
             </span>
-            <h1 style={{ margin: '4px 0 8px' }}>
+            <h1 style={{ margin: '4px 0 8px'}}>
               {tr(
                 lang,
                 'مولّد جدول الجرعات اليومي لجميع الأدوية (صورة PNG، واتساب، منبهات، وطباعة A4)',
                 'Daily Medication Schedule Generator (PNG Image, WhatsApp, Alarms & A4 Print)'
               )}
             </h1>
-            <p className="muted" style={{ maxWidth: '74ch', margin: 0 }}>
+            <p className="muted"style={{ maxWidth: '74ch', margin: 0 }}>
               {tr(
                 lang,
                 'ابحث وأضف أي دواء من قاعدة أدوية السوق المصري (26,572+ مستحضر) ليضبط الموقع عدد مراته اليومية ومواعيد ساعاته تلقائياً حسب مادته الفعالة، أو استورد أدويتك المسجلة بضغطة واحدة.',
@@ -562,7 +562,7 @@ export default function DailyScheduleGenerator() {
               )}
             </p>
           </div>
-          <div className="row wrapRow" style={{ gap: '8px' }}>
+          <div className="row wrapRow"style={{ gap: '8px'}}>
             {savedMedsTotal > 0 && (
               <button
                 type="button"
@@ -570,13 +570,13 @@ export default function DailyScheduleGenerator() {
                 style={{ background: '#0a6b4e', borderColor: '#0a6b4e', color: '#ffffff', fontWeight: 900 }}
                 onClick={handleImportProfileMedications}
               >
-                 {isAr ? `استيراد أدويتي المسجلة (${savedMedsTotal})` : `Import My Meds (${savedMedsTotal})`}
+                 {isAr ? `استيراد أدويتي المسجلة (${savedMedsTotal})`: `Import My Meds (${savedMedsTotal})`}
               </button>
             )}
-            <Link to="/prescription-radar" className="btn ghost small">
+            <Link to="/prescription-radar"className="btn ghost small">
                {tr(lang, 'رادار الروشتة 24س', 'Rx Radar 24h')}
             </Link>
-            <Link to="/tracker" className="btn ghost small">
+            <Link to="/tracker"className="btn ghost small">
                {tr(lang, 'متابع الجرعات التفاعلي', 'Dose Tracker')}
             </Link>
           </div>
@@ -584,8 +584,8 @@ export default function DailyScheduleGenerator() {
 
         {/* Patient Name & Wake-up Time */}
         <div className="schedule-routine-bar">
-          <div style={{ flex: '1 1 240px' }}>
-            <label htmlFor="sched-patient-name" className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '5px' }}>
+          <div style={{ flex: '1 1 240px'}}>
+            <label htmlFor="sched-patient-name"className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '5px'}}>
                {tr(lang, 'اسم المريض (لطباعته على الجدول):', 'Patient Name (for schedule header):')}
             </label>
             <input
@@ -598,8 +598,8 @@ export default function DailyScheduleGenerator() {
             />
           </div>
 
-          <div style={{ flex: '1 1 220px' }}>
-            <label htmlFor="sched-wake-hour" className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '5px' }}>
+          <div style={{ flex: '1 1 220px'}}>
+            <label htmlFor="sched-wake-hour"className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '5px'}}>
                {tr(lang, 'موعد الاستيقاظ وأول جرعة صباحية:', 'Wake-up & First Morning Dose Time:')}
             </label>
             <SmartNativeSelect
@@ -618,8 +618,8 @@ export default function DailyScheduleGenerator() {
         </div>
 
         {/* Live 26,572 DAWAYA Medicine Search to Add Directly with Auto Clinical Calibration */}
-        <div style={{ marginTop: '14px' }}>
-          <label className="small" style={{ fontWeight: 800, display: 'block', marginBottom: '6px' }}>
+        <div style={{ marginTop: '14px'}}>
+          <label className="small"style={{ fontWeight: 800, display: 'block', marginBottom: '6px'}}>
              {tr(lang, 'ابحث وأضف أي دواء من قاعدة بيانات دوايا (26,572+ دواء — يضبط عدد المرات والأكل تلقائياً):', 'Search & Add Any Medicine from DAWAYA Database (26,572+ — Auto-calibrates frequency & meal rule):')}
           </label>
           <input
@@ -629,7 +629,7 @@ export default function DailyScheduleGenerator() {
             placeholder={tr(lang, 'اكتب اسم الدواء أو المادة الفعالة...', 'Type a medicine or ingredient...')}
           />
           {dawayaMatches.length > 0 && (
-            <div className="row wrapRow" style={{ gap: '8px', marginTop: '8px' }}>
+            <div className="row wrapRow"style={{ gap: '8px', marginTop: '8px'}}>
               {dawayaMatches.map((it) => {
                 const reg = getSmartClinicalRegimenForMedicine(it);
                 const autoInterval = mapFrequencyToInterval(reg.frequencyKey);
@@ -641,8 +641,8 @@ export default function DailyScheduleGenerator() {
                     className="chip"
                     onClick={() => {
                       addMedicationRow({
-                        labelAr: `${it.a || it.n}${it.s ? ` (${it.s})` : ''}`,
-                        labelEn: `${it.n}${it.s ? ` (${it.s})` : ''}`,
+                        labelAr: `${it.a || it.n}${it.s ? `(${it.s})`: ''}`,
+                        labelEn: `${it.n}${it.s ? `(${it.s})`: ''}`,
                         doseAr: reg.defaultDoseTextAr,
                         doseEn: reg.defaultDoseTextEn,
                         intervalHours: autoInterval,
@@ -655,9 +655,9 @@ export default function DailyScheduleGenerator() {
                       setDawayaSearchQ('');
                     }}
                   >
-                     {isAr ? it.a || it.n : it.n} {it.s ? `(${it.s})` : ''} —{' '}
+                     {isAr ? it.a || it.n : it.n} {it.s ? `(${it.s})`: ''} —{' '}
                     <span style={{ color: '#0f766e', fontWeight: 800 }}>
-                      {isAr ? `كل ${autoInterval} س` : `q${autoInterval}h`}
+                      {isAr ? `كل ${autoInterval} س`: `q${autoInterval}h`}
                     </span>
                   </button>
                 );
@@ -667,11 +667,11 @@ export default function DailyScheduleGenerator() {
         </div>
 
         {/* Quick-Add Presets */}
-        <div style={{ marginTop: '12px' }}>
-          <span className="small muted" style={{ fontWeight: 700, display: 'block', marginBottom: '6px' }}>
+        <div style={{ marginTop: '12px'}}>
+          <span className="small muted"style={{ fontWeight: 700, display: 'block', marginBottom: '6px'}}>
              {tr(lang, 'إضافة سريعة لأشهر الأدوية اليومية والمزمنة:', 'Quick-add common daily medications:')}
           </span>
-          <div className="row wrapRow" style={{ gap: '6px' }}>
+          <div className="row wrapRow"style={{ gap: '6px'}}>
             {PRESET_TEMPLATES.map((preset, idx) => (
               <button
                 key={idx}
@@ -679,19 +679,19 @@ export default function DailyScheduleGenerator() {
                 className="chip cost-quick-chip"
                 onClick={() => addMedicationRow(preset)}
               >
-                <span>＋ {isAr ? preset.labelAr.split(' (')[0] : preset.labelEn}</span>
+                <span>＋ {isAr ? preset.labelAr.split('(')[0] : preset.labelEn}</span>
               </button>
             ))}
           </div>
         </div>
 
         {/* Editable Medication Rows */}
-        <div className="stack" style={{ gap: '10px', marginTop: '14px' }}>
+        <div className="stack"style={{ gap: '10px', marginTop: '14px'}}>
           {rows.map((row, idx) => (
             <div
               key={row.id}
               className="schedule-edit-row"
-              style={{ borderInlineStart: `4px solid ${row.color}` }}
+              style={{ borderInlineStart: `4px solid ${row.color}`}}
             >
               <div className="schedule-row-field name-col">
                 <label className="small muted">{tr(lang, `اسم الدواء #${idx + 1}`, `Medication #${idx + 1}`)}</label>
@@ -773,7 +773,7 @@ export default function DailyScheduleGenerator() {
           ))}
         </div>
 
-        <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', marginTop: '12px', gap: '10px' }}>
+        <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', marginTop: '12px', gap: '10px'}}>
           <button
             type="button"
             className="btn ghost small"
@@ -782,7 +782,7 @@ export default function DailyScheduleGenerator() {
              {tr(lang, 'إضافة دواء آخر للجدول', 'Add Another Medication')}
           </button>
 
-          <div className="row wrapRow" style={{ gap: '8px' }}>
+          <div className="row wrapRow"style={{ gap: '8px'}}>
             <button
               type="button"
               className="btn small"
@@ -794,7 +794,7 @@ export default function DailyScheduleGenerator() {
             <button
               type="button"
               className="btn small"
-              style={{ background: '#0a6b4e' }}
+              style={{ background: '#0a6b4e'}}
               onClick={handleDownloadPngImage}
             >
                {tr(lang, 'تحميل الجدول كصورة (PNG)', 'Download Image (PNG)')}
@@ -802,7 +802,7 @@ export default function DailyScheduleGenerator() {
             <button
               type="button"
               className="btn small"
-              style={{ background: '#0a6b4e' }}
+              style={{ background: '#0a6b4e'}}
               onClick={handleShareWhatsApp}
             >
                {tr(lang, 'مشاركة عبر واتساب', 'Share on WhatsApp')}
@@ -817,7 +817,7 @@ export default function DailyScheduleGenerator() {
             <button
               type="button"
               className="btn small"
-              style={{ background: '#101E36' }}
+              style={{ background: '#101E36'}}
               onClick={() => window.print()}
             >
                {tr(lang, 'طباعة الجدول (A4)', 'Print Schedule')}
@@ -825,7 +825,7 @@ export default function DailyScheduleGenerator() {
           </div>
         </div>
         {copiedMsg && (
-          <p className="small" style={{ color: '#15803d', fontWeight: 800, margin: '8px 0 0', background: '#dcfce7', padding: '8px 12px', borderRadius: '10px' }}>
+          <p className="small"style={{ color: '#15803d', fontWeight: 800, margin: '8px 0 0', background: '#dcfce7', padding: '8px 12px', borderRadius: '10px'}}>
             {copiedMsg}
           </p>
         )}
@@ -837,9 +837,9 @@ export default function DailyScheduleGenerator() {
           <div>
             <h2 style={{ margin: 0 }}>
                {tr(lang, 'جدول مواعيد الأدوية اليومي المنسق (دوايا | DAWAYA)', 'Personalized Daily Medication Schedule (DAWAYA)')}
-              {patientName.trim() ? ` — ${patientName.trim()}` : ''}
+              {patientName.trim() ? `— ${patientName.trim()}`: ''}
             </h2>
-            <p className="small muted" style={{ margin: '4px 0 0' }}>
+            <p className="small muted"style={{ margin: '4px 0 0'}}>
               {tr(
                 lang,
                 'علّق هذا الجدول في مكان واضح بالمنزل أو احفظه على هاتفك وضع علامة () أمام كل يوم بعد إتمام الجرعات:',
@@ -847,21 +847,21 @@ export default function DailyScheduleGenerator() {
               )}
             </p>
           </div>
-          <span className="badge" style={{ background: '#f0fdf4', color: '#166534', fontWeight: 700 }}>
+          <span className="badge"style={{ background: '#f0fdf4', color: '#166534', fontWeight: 700 }}>
              {tr(lang, `يبدأ من ${formatHour12(wakeHour, isAr)}`, `Starts at ${formatHour12(wakeHour, isAr)}`)}
           </span>
         </div>
 
-        <div className="stack" style={{ gap: '12px', marginTop: '14px' }}>
+        <div className="stack"style={{ gap: '12px', marginTop: '14px'}}>
           {validRows.map((row) => {
             const hours = computeDoseHours(wakeHour, row.intervalHours);
             return (
               <div
                 key={row.id}
                 className="schedule-poster-card"
-                style={{ borderInlineStart: `5px solid ${row.color}` }}
+                style={{ borderInlineStart: `5px solid ${row.color}`}}
               >
-                <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
                   <div>
                     <h3 style={{ margin: 0, color: row.color }}>
                        {row.name}
@@ -871,7 +871,7 @@ export default function DailyScheduleGenerator() {
                       {tr(lang, `لمدة ${row.durationDays} أيام`, `For ${row.durationDays} days`)}
                     </span>
                   </div>
-                  <span className="badge" style={{ background: `${row.color}18`, color: row.color, fontWeight: 700 }}>
+                  <span className="badge"style={{ background: `${row.color}18`, color: row.color, fontWeight: 700 }}>
                     {pick(MEAL_RULE_LABELS[row.mealRule], lang)}
                   </span>
                 </div>
@@ -881,7 +881,7 @@ export default function DailyScheduleGenerator() {
                     const badge = getTimeOfDayBadge(h, isAr);
                     return (
                       <div key={hIdx} className="schedule-clock-pill">
-                        <span className="clock-period-icon" aria-hidden="true">{badge.icon}</span>
+                        <span className="clock-period-icon"aria-hidden="true">{badge.icon}</span>
                         <div>
                           <span className="clock-period-lbl">{badge.label}</span>
                           <strong className="clock-time-val">{formatHour12(h, isAr)}</strong>
@@ -892,10 +892,10 @@ export default function DailyScheduleGenerator() {
                 </div>
 
                 <div className="schedule-days-checkstrip">
-                  <span className="small muted" style={{ fontWeight: 700 }}>
+                  <span className="small muted"style={{ fontWeight: 700 }}>
                      {tr(lang, 'متابعة أيام العلاج:', 'Day Check-off:')}
                   </span>
-                  <div className="row wrapRow" style={{ gap: '6px' }}>
+                  <div className="row wrapRow"style={{ gap: '6px'}}>
                     {Array.from({ length: Math.min(row.durationDays, 14) }).map((_, dIdx) => (
                       <span key={dIdx} className="schedule-day-box">
                          {tr(lang, `يوم ${dIdx + 1}`, `Day ${dIdx + 1}`)}
@@ -909,13 +909,13 @@ export default function DailyScheduleGenerator() {
         </div>
 
         {/* Family Fridge Schedule Poster (Grouped by Day Time for Elderly Parents) */}
-        <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '2px dashed var(--line)' }}>
-          <div className="head" style={{ marginBottom: '10px' }}>
+        <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '2px dashed var(--line)'}}>
+          <div className="head"style={{ marginBottom: '10px'}}>
             <div>
-              <h3 style={{ margin: 0, color: '#0D1F38', fontSize: '1.15rem' }}>
+              <h3 style={{ margin: 0, color: '#0D1F38', fontSize: '1.15rem'}}>
                  {tr(lang, 'ملصق الثلاجة المنزلي المقسم حسب فترات اليوم (لكبار السن والأسرة)', 'Family Fridge Daily Dose Poster (By Time of Day)')}
               </h3>
-              <p className="small muted" style={{ margin: '2px 0 0' }}>
+              <p className="small muted"style={{ margin: '2px 0 0'}}>
                 {tr(lang, 'تقسيم مرئي كبير وسهل القراءة يلخص كل ما يؤخذ في كل فترة من اليوم:', 'Easy-to-read chart grouping all meds into 4 daily time periods:')}
               </p>
             </div>
@@ -947,10 +947,10 @@ export default function DailyScheduleGenerator() {
                   }}
                 >
                   <div>
-                    <b style={{ color: '#0D1F38', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <b style={{ color: '#0D1F38', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
                       {period.icon} {isAr ? period.labelAr : period.labelEn}
                     </b>
-                    <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '6px'}}>
                       {periodMeds.length > 0 ? (
                         periodMeds.map((pm) => (
                           <div
@@ -970,8 +970,8 @@ export default function DailyScheduleGenerator() {
                           </div>
                         ))
                       ) : (
-                        <span className="small muted" style={{ fontStyle: 'italic' }}>
-                          {isAr ? 'لا توجد أدوية مجدولة في هذه الفترة.' : 'No medications scheduled.'}
+                        <span className="small muted"style={{ fontStyle: 'italic'}}>
+                          {isAr ? 'لا توجد أدوية مجدولة في هذه الفترة.': 'No medications scheduled.'}
                         </span>
                       )}
                     </div>
@@ -982,7 +982,7 @@ export default function DailyScheduleGenerator() {
           </div>
         </div>
 
-        <div className="report-disclaimer-box" style={{ marginTop: '14px' }}>
+        <div className="report-disclaimer-box"style={{ marginTop: '14px'}}>
           <strong>
              {tr(lang, 'قاعدة ذهبية للأمان الدوائي:', 'Golden Rule of Medication Safety:')}
           </strong>{' '}

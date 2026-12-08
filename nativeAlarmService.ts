@@ -7,10 +7,10 @@
  * AND in mobile/desktop browsers:
  * - Transforms medication reminders from a simple notification into a real Phone Alarm Clock:
  *   1. Continuous looping 16-bit PCM WAV + WebAudio alarm ringtone (never stops after 6s — rings
- *      continuously for up to 5 minutes until the patient taps "Stop / Dose Taken" or "Snooze").
+ *      continuously for up to 5 minutes until the patient taps "Stop / Dose Taken"or "Snooze").
  *   2. Continuous repeating phone vibration pattern + periodic Arabic/English voice readout.
  *   3. Full-Screen Incoming Phone Alarm Screen (wakes screen, displays large digital clock,
- *      medication name, dose instructions, Snooze 5/10/15m, and "Dose Taken" action).
+ *      medication name, dose instructions, Snooze 5/10/15m, and "Dose Taken"action).
  *   4. MediaSession lock-screen controls + Screen WakeLock + persistent ServiceWorker notification.
  *   5. Direct integration with Android's built-in Clock app (AlarmClock.ACTION_SET_ALARM) and
  *      hardware AlarmManager.setAlarmClock via window.AndroidAlarmBridge.
@@ -129,9 +129,9 @@ export function saveAlarmPreferences(prefs: Partial<AlarmPreferences>): AlarmPre
  * - mode 'alarm': 4 seconds of loud phone alarm clock ringing tailored to the chosen ringtone style,
  *   designed for seamless continuous looping (`audio.loop = true`).
  */
-function buildWavDataUri(mode: 'keepalive' | 'alarm', ringtoneId: AlarmRingtoneId = 'classic_phone'): string {
+function buildWavDataUri(mode: 'keepalive'| 'alarm', ringtoneId: AlarmRingtoneId = 'classic_phone'): string {
   const sampleRate = 8000;
-  const durationSeconds = mode === 'keepalive' ? 1 : 4;
+  const durationSeconds = mode === 'keepalive'? 1 : 4;
   const numSamples = sampleRate * durationSeconds;
   const buffer = new ArrayBuffer(44 + numSamples * 2);
   const view = new DataView(buffer);
@@ -225,7 +225,7 @@ function buildWavDataUri(mode: 'keepalive' | 'alarm', ringtoneId: AlarmRingtoneI
   for (let i = 0; i < bytes.length; i += chunkSize) {
     binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
   }
-  return 'data:audio/wav;base64,' + (typeof btoa === 'function' ? btoa(binary) : '');
+  return 'data:audio/wav;base64,'+ (typeof btoa === 'function'? btoa(binary) : '');
 }
 
 let sharedKeepAliveAudio: HTMLAudioElement | null = null;
@@ -292,7 +292,7 @@ export function getActivePhoneAlarm(): ActivePhoneAlarmPayload | null {
  * so timers continue running even when the user presses Home or locks the screen.
  */
 export function armBackgroundAudioKeepAlive(): void {
-  if (typeof window === 'undefined' || typeof Audio === 'undefined') return;
+  if (typeof window === 'undefined'|| typeof Audio === 'undefined') return;
   try {
     if (!keepAliveUriCache) keepAliveUriCache = buildWavDataUri('keepalive');
     const prefs = loadAlarmPreferences();
@@ -360,8 +360,8 @@ function playWebAudioAlarmBurst(ringtoneId: AlarmRingtoneId): void {
       });
     } else {
       const pulses = [0, 0.18, 0.36, 0.54, 0.95, 1.13, 1.31, 1.49];
-      const f1 = ringtoneId === 'medical_intensive' ? 1046.5 : 880.0;
-      const f2 = ringtoneId === 'medical_intensive' ? 1396.91 : 1174.66;
+      const f1 = ringtoneId === 'medical_intensive'? 1046.5 : 880.0;
+      const f2 = ringtoneId === 'medical_intensive'? 1396.91 : 1174.66;
       pulses.forEach((startOffset, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -390,7 +390,7 @@ function playWebAudioAlarmBurst(ringtoneId: AlarmRingtoneId): void {
 export function previewAlarmRingtone(ringtoneId: AlarmRingtoneId): void {
   playWebAudioAlarmBurst(ringtoneId);
   try {
-    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+    if (typeof navigator !== 'undefined'&& typeof navigator.vibrate === 'function') {
       navigator.vibrate([250, 120, 250]);
     }
   } catch {
@@ -429,7 +429,7 @@ export function stopContinuousPhoneAlarm(): void {
   }
 
   try {
-    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+    if (typeof navigator !== 'undefined'&& typeof navigator.vibrate === 'function') {
       navigator.vibrate(0);
     }
   } catch {
@@ -437,7 +437,7 @@ export function stopContinuousPhoneAlarm(): void {
   }
 
   try {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (typeof window !== 'undefined'&& 'speechSynthesis'in window) {
       window.speechSynthesis.cancel();
     }
   } catch {
@@ -483,7 +483,7 @@ export function confirmDoseTakenFromAlarm(): void {
 }
 
 /**
- * Snoozes the currently ringing phone alarm for `minutes` (default 10m), stopping current sound
+ * Snoozes the currently ringing phone alarm for `minutes`(default 10m), stopping current sound
  * and scheduling it to ring again like a real phone alarm clock.
  */
 export async function snoozeActivePhoneAlarm(minutes = 10): Promise<string> {
@@ -496,10 +496,10 @@ export async function snoozeActivePhoneAlarm(minutes = 10): Promise<string> {
   const mm = String(targetDate.getMinutes()).padStart(2, '0');
   const newTimeHHMM = `${hh}:${mm}`;
 
-  const medName = active?.medicineName || (active?.isAr !== false ? 'المضاد الحيوي' : 'Antibiotic Dose');
+  const medName = active?.medicineName || (active?.isAr !== false ? 'المضاد الحيوي': 'Antibiotic Dose');
   const instruction =
     active?.doseInstruction ||
-    (active?.isAr !== false ? 'يرجى أخذ الجرعة في موعدها' : 'Please take your scheduled dose');
+    (active?.isAr !== false ? 'يرجى أخذ الجرعة في موعدها': 'Please take your scheduled dose');
   const isAr = active?.isAr !== false;
 
   await scheduleSingleNativeDoseAlarm(medName, instruction, newTimeHHMM, isAr);
@@ -541,8 +541,8 @@ export function fireLoudBackgroundAlarmNow(
     body,
     medicineName:
       options?.medicineName ||
-      title.replace(/^(?:💊|🔔|⏰)\s*(?:موعد جرعة:|ميعاد جرعة:|Dose Time:|Dose Reminder:)?\s*/i, '').trim() ||
-      (isAr ? 'جرعة المضاد الحيوي' : 'Antibiotic Dose'),
+ title.replace(/^(?:||⏰)\s*(?:موعد جرعة:|ميعاد جرعة:|Dose Time:|Dose Reminder:)?\s*/i, '').trim() ||
+      (isAr ? 'جرعة المضاد الحيوي': 'Antibiotic Dose'),
     doseInstruction: options?.doseInstruction || body,
     timeHHMM: options?.timeHHMM || fallbackHHMM,
     scheduleId: options?.scheduleId,
@@ -603,7 +603,7 @@ export function fireLoudBackgroundAlarmNow(
   if (prefs.vibrationEnabled) {
     const vibratePulse = () => {
       try {
-        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        if (typeof navigator !== 'undefined'&& typeof navigator.vibrate === 'function') {
           navigator.vibrate([700, 250, 700, 250, 500]);
         }
       } catch {
@@ -616,10 +616,10 @@ export function fireLoudBackgroundAlarmNow(
 
   // 6. Configure Lock-Screen MediaSession Controls (so user can stop/snooze from lock screen)
   try {
-    if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+    if ('mediaSession'in navigator && typeof MediaMetadata !== 'undefined') {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: payload.medicineName,
-        artist: isAr ? '⏰ منبه مواعيد المضادات الحيوية' : '⏰ Antibiotic Dose Alarm Clock',
+        artist: isAr ? '⏰ منبه مواعيد المضادات الحيوية': '⏰ Antibiotic Dose Alarm Clock',
         album: payload.doseInstruction,
       });
       navigator.mediaSession.setActionHandler('pause', () => {
@@ -638,7 +638,7 @@ export function fireLoudBackgroundAlarmNow(
 
   // 7. Show Persistent High-Importance System Notification (requireInteraction: true)
   try {
-    if ('Notification' in window && Notification.permission === 'granted') {
+    if ('Notification'in window && Notification.permission === 'granted') {
       const notifOpts = {
         body,
         icon: '/favicon-192.png',
@@ -649,7 +649,7 @@ export function fireLoudBackgroundAlarmNow(
         vibrate: [800, 250, 800, 250, 800],
       } as NotificationOptions;
 
-      if ('serviceWorker' in navigator) {
+      if ('serviceWorker'in navigator) {
         navigator.serviceWorker.ready
           .then((reg) => {
             reg.showNotification(title, notifOpts);
@@ -669,13 +669,13 @@ export function fireLoudBackgroundAlarmNow(
   if (prefs.voiceReadoutEnabled) {
     const speakNow = () => {
       try {
-        if ('speechSynthesis' in window) {
+        if ('speechSynthesis'in window) {
           window.speechSynthesis.cancel();
           const speechText = isAr
             ? `تنبيه منبه الدواء. حان الآن موعد جرعة ${payload.medicineName}. ${payload.doseInstruction}. اضغط تم أخذ الجرعة لإيقاف المنبه.`
             : `Medication alarm clock. It is time for your ${payload.medicineName} dose. ${payload.doseInstruction}. Tap dose taken to stop the alarm.`;
           const utter = new SpeechSynthesisUtterance(speechText);
-          utter.lang = isAr ? 'ar-EG' : 'en-US';
+          utter.lang = isAr ? 'ar-EG': 'en-US';
           utter.rate = 0.95;
           utter.volume = 1.0;
           window.speechSynthesis.speak(utter);
@@ -696,8 +696,8 @@ export function fireLoudBackgroundAlarmNow(
 
 /**
  * Opens the phone's built-in Android Clock App (تطبيق الساعة/المنبه الأصلي في الهاتف)
- * to set a hardware system alarm at `timeHHMM` for `medicineName`.
- * Works via `window.AndroidAlarmBridge.openSystemClockAlarm` or Android `intent://` URI!
+ * to set a hardware system alarm at `timeHHMM`for `medicineName`.
+ * Works via `window.AndroidAlarmBridge.openSystemClockAlarm`or Android `intent://`URI!
  */
 export function openNativeSystemClockAlarm(
   medicineName: string,
@@ -707,8 +707,8 @@ export function openNativeSystemClockAlarm(
 ): { launched: boolean; message: string } {
   const [hh, mm] = (timeHHMM || '08:00').split(':').map((n) => parseInt(n, 10) || 0);
   const label = isAr
-    ? `💊 جرعة ${medicineName} (${doseInstruction})`
-    : `💊 Dose: ${medicineName} (${doseInstruction})`;
+ ? `جرعة ${medicineName} (${doseInstruction})`
+ : `Dose: ${medicineName} (${doseInstruction})`;
 
   // Always arm the continuous full-screen alarm & native hardware AlarmManager.setAlarmClock first
   void scheduleSingleNativeDoseAlarm(medicineName, doseInstruction, timeHHMM, isAr);
@@ -733,10 +733,10 @@ export function openNativeSystemClockAlarm(
   }
 
   // 2. If running inside the Android APK WebView without openSystemClockAlarm on the older APK binary:
-  //    CRITICAL: Do NOT click an `intent:#Intent...` link on the main frame because older WebViewClient
+  //    CRITICAL: Do NOT click an `intent:#Intent...`link on the main frame because older WebViewClient
   //    treats unknown schemes as a main-frame error and redirects to the old bundled `https://localhost`!
-  //    Instead, `bridge.scheduleExactAlarm` above ALREADY registered the alarm in Android's hardware
-  //    `AlarmManager.setAlarmClock` (which shows the ⏰ clock icon in the Android status bar and wakes the phone).
+  //    Instead, `bridge.scheduleExactAlarm`above ALREADY registered the alarm in Android's hardware
+  //    `AlarmManager.setAlarmClock`(which shows the ⏰ clock icon in the Android status bar and wakes the phone).
   if (bridge || isNativePlatform()) {
     if (bridge && typeof bridge.scheduleExactAlarm === 'function') {
       try {
@@ -748,7 +748,7 @@ export function openNativeSystemClockAlarm(
         bridge.scheduleExactAlarm(
           hashNotificationId(`${medicineName}_${timeHHMM}`),
           target.getTime(),
-          isAr ? `⏰ منبه الدواء: ${medicineName}` : `⏰ Med Alarm: ${medicineName}`,
+          isAr ? `⏰ منبه الدواء: ${medicineName}`: `⏰ Med Alarm: ${medicineName}`,
           label
         );
       } catch {
@@ -764,7 +764,7 @@ export function openNativeSystemClockAlarm(
   }
 
   // 3. In external Android Chrome browser (outside WebView), launch Android's native Clock SET_ALARM intent
-  if (typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent)) {
+  if (typeof navigator !== 'undefined'&& /Android/i.test(navigator.userAgent)) {
     try {
       const intentUrl = `intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR=${hh};i.android.intent.extra.alarm.MINUTES=${mm};B.android.intent.extra.alarm.SKIP_UI=false;B.android.intent.extra.alarm.VIBRATE=true;end`;
       const a = document.createElement('a');
@@ -788,8 +788,8 @@ export function openNativeSystemClockAlarm(
   return {
     launched: false,
     message: isAr
-      ? `✅ تم تفعيل منبه الموبايل الذكي على الساعة ${timeHHMM} بنغمة مستمرة وشاشة كاملة!`
-      : `✅ Activated full-screen continuous phone alarm for ${timeHHMM}!`,
+ ? `✅ تم تفعيل منبه الموبايل الذكي على الساعة ${timeHHMM} بنغمة مستمرة وشاشة كاملة!`
+ : `✅ Activated full-screen continuous phone alarm for ${timeHHMM}!`,
   };
 }
 
@@ -801,7 +801,7 @@ export function isNativePlatform(): boolean {
   if (getAndroidAlarmBridge()) return true;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const cap = (window as any).Capacitor;
-  return Boolean(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+  return Boolean(cap && typeof cap.isNativePlatform === 'function'&& cap.isNativePlatform());
 }
 
 /**
@@ -875,7 +875,7 @@ export async function requestNotificationPermission(): Promise<boolean> {
     }
   }
 
-  if (typeof window !== 'undefined' && 'Notification' in window) {
+  if (typeof window !== 'undefined'&& 'Notification'in window) {
     try {
       const res = await Notification.requestPermission();
       return res === 'granted';
@@ -921,7 +921,7 @@ export async function scheduleSingleNativeDoseAlarm(
     target.setDate(target.getDate() + 1);
   }
 
-  const title = isAr ? `⏰ منبه جرعة: ${medicineName}` : `⏰ Dose Alarm: ${medicineName}`;
+  const title = isAr ? `⏰ منبه جرعة: ${medicineName}`: `⏰ Dose Alarm: ${medicineName}`;
   const body = isAr
     ? `حان الآن موعد جرعة «${medicineName}» (${timeHHMM}) — ${doseInstruction}`
     : `It is time for your ${medicineName} dose (${timeHHMM}) — ${doseInstruction}`;
@@ -977,8 +977,8 @@ export async function scheduleSingleNativeDoseAlarm(
     isNative: true,
     targetTimeFormatted: timeHHMM,
     message: isAr
-      ? `✅ تم ضبط منبه الموبايل على الساعة ${timeHHMM}! سيرن بنغمة منبه متواصلة وشاشة رنين كاملة حتى توقفه بنفسك أو تؤجله (غفوة).`
-      : `✅ Phone alarm set for ${timeHHMM}! It will ring continuously with a full-screen alarm clock until you stop or snooze it.`,
+ ? `✅ تم ضبط منبه الموبايل على الساعة ${timeHHMM}! سيرن بنغمة منبه متواصلة وشاشة رنين كاملة حتى توقفه بنفسك أو تؤجله (غفوة).`
+ : `✅ Phone alarm set for ${timeHHMM}! It will ring continuously with a full-screen alarm clock until you stop or snooze it.`,
   };
 }
 
@@ -1031,7 +1031,7 @@ export async function syncNativeAlarmsWithSchedules(
             scheduleId: sch.id,
             doseId: d.id,
             medicineName: sch.medicineName,
-            doseInstruction: `${sch.prescribedDose}${sch.notes ? ` — ${sch.notes}` : ''}`,
+            doseInstruction: `${sch.prescribedDose}${sch.notes ? `— ${sch.notes}`: ''}`,
             timeHHMM: dHHMM,
           },
         });
@@ -1110,7 +1110,7 @@ export async function triggerTestAlarm(
   await requestNotificationPermission();
 
   const medName =
-    options?.medicineName || (isAr ? 'أوجمنتين 1 جم (Augmentin 1g)' : 'Augmentin 1g (Amoxiclav)');
+    options?.medicineName || (isAr ? 'أوجمنتين 1 جم (Augmentin 1g)': 'Augmentin 1g (Amoxiclav)');
   const instruction =
     options?.doseInstruction ||
     (isAr
@@ -1121,7 +1121,7 @@ export async function triggerTestAlarm(
     options?.timeHHMM ||
     `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
-  const title = isAr ? `⏰ موعد جرعة: ${medName}` : `⏰ Dose Alarm: ${medName}`;
+  const title = isAr ? `⏰ موعد جرعة: ${medName}`: `⏰ Dose Alarm: ${medName}`;
   const body = isAr
     ? `حان الآن موعد جرعة «${medName}» — ${instruction}`
     : `Time for your ${medName} dose — ${instruction}`;
@@ -1135,8 +1135,8 @@ export async function triggerTestAlarm(
     return {
       success: true,
       message: isAr
-        ? '🔔 شاشة منبه الموبايل ترن الآن! يمكنك تجربة زر «تم أخذ الجرعة» أو «غفوة».'
-        : '🔔 Full-screen phone alarm is ringing now! Try the "Dose Taken" or "Snooze" buttons.',
+ ? 'شاشة منبه الموبايل ترن الآن! يمكنك تجربة زر «تم أخذ الجرعة» أو «غفوة».'
+ : 'Full-screen phone alarm is ringing now! Try the "Dose Taken"or "Snooze"buttons.',
     };
   }
 
@@ -1162,8 +1162,8 @@ export async function triggerTestAlarm(
   return {
     success: true,
     message: isAr
-      ? '✅ تم تفعيل المنبه التجريبي! اخرج بره التطبيق دلوقتي أو اطفي شاشة الموبايل — هيرن كمنبه تليفون متواصل بعد 5 ثواني بالظبط!'
-      : '✅ Test phone alarm armed! Exit the app or lock your screen now — it will ring continuously like a phone alarm in 5 seconds!',
+ ? '✅ تم تفعيل المنبه التجريبي! اخرج بره التطبيق دلوقتي أو اطفي شاشة الموبايل — هيرن كمنبه تليفون متواصل بعد 5 ثواني بالظبط!'
+ : '✅ Test phone alarm armed! Exit the app or lock your screen now — it will ring continuously like a phone alarm in 5 seconds!',
   };
 }
 
@@ -1171,12 +1171,12 @@ export async function triggerTestAlarm(
  * Global background clock watcher (runs every second across the entire app).
  * Automatically triggers the Full-Screen Phone Alarm when either:
  * - The SmartDoseAlarmCard time arrives (`aa_smart_dose_alarm_v1`), or
- * - Any scheduled dose in `TreatmentSchedule` (`antibiotic_treatment_tracker_schedules*`) arrives.
+ * - Any scheduled dose in `TreatmentSchedule`(`antibiotic_treatment_tracker_schedules*`) arrives.
  */
 let globalWatcherStarted = false;
 
 export function startGlobalPhoneAlarmWatcher(getIsAr: () => boolean): void {
-  if (typeof window === 'undefined' || globalWatcherStarted) return;
+  if (typeof window === 'undefined'|| globalWatcherStarted) return;
   globalWatcherStarted = true;
 
   // Unlock background keep-alive audio on first user interaction anywhere in the app
@@ -1199,8 +1199,8 @@ export function startGlobalPhoneAlarmWatcher(getIsAr: () => boolean): void {
   window.addEventListener('native-hardware-alarm-fired', (ev: Event) => {
     const detail = (ev as CustomEvent)?.detail || {};
     const isAr = getIsAr();
-    const title = detail.title || (isAr ? '⏰ موعد جرعة المضاد الحيوي' : '⏰ Medication Dose Alarm');
-    const body = detail.body || (isAr ? 'حان الآن موعد أخذ الجرعة الموصوفة' : 'It is time for your scheduled dose');
+    const title = detail.title || (isAr ? '⏰ موعد جرعة المضاد الحيوي': '⏰ Medication Dose Alarm');
+    const body = detail.body || (isAr ? 'حان الآن موعد أخذ الجرعة الموصوفة': 'It is time for your scheduled dose');
     fireLoudBackgroundAlarmNow(title, body, isAr);
   });
 
@@ -1257,11 +1257,11 @@ export function startGlobalPhoneAlarmWatcher(getIsAr: () => boolean): void {
         const smart = JSON.parse(smartRaw);
         if (smart && smart.nextDoseTime === currentHHMM) {
           localStorage.setItem(ALARM_LAST_FIRED_MINUTE_KEY, minuteStamp);
-          const medName = smart.medicineName || (isAr ? 'جرعة المضاد الحيوي' : 'Antibiotic Dose');
+          const medName = smart.medicineName || (isAr ? 'جرعة المضاد الحيوي': 'Antibiotic Dose');
           const instr = smart.doseInstruction || '';
           fireLoudBackgroundAlarmNow(
-            isAr ? `⏰ موعد جرعة: ${medName}` : `⏰ Dose Alarm: ${medName}`,
-            isAr ? `حان الآن موعد جرعة «${medName}» (${currentHHMM}) — ${instr}` : `Time for your ${medName} dose (${currentHHMM}) — ${instr}`,
+            isAr ? `⏰ موعد جرعة: ${medName}`: `⏰ Dose Alarm: ${medName}`,
+            isAr ? `حان الآن موعد جرعة «${medName}» (${currentHHMM}) — ${instr}`: `Time for your ${medName} dose (${currentHHMM}) — ${instr}`,
             isAr,
             {
               medicineName: medName,
@@ -1294,9 +1294,9 @@ export function startGlobalPhoneAlarmWatcher(getIsAr: () => boolean): void {
             const dHHMM = (dTimeFull || '').slice(0, 5);
             if (dDate === todayStr && dHHMM === currentHHMM) {
               localStorage.setItem(ALARM_LAST_FIRED_MINUTE_KEY, minuteStamp);
-              const instr = `${sch.prescribedDose}${sch.notes ? ` — ${sch.notes}` : ''}`;
+              const instr = `${sch.prescribedDose}${sch.notes ? `— ${sch.notes}`: ''}`;
               fireLoudBackgroundAlarmNow(
-                isAr ? `⏰ موعد جرعة: ${sch.medicineName}` : `⏰ Dose Alarm: ${sch.medicineName}`,
+                isAr ? `⏰ موعد جرعة: ${sch.medicineName}`: `⏰ Dose Alarm: ${sch.medicineName}`,
                 isAr
                   ? `حان الآن موعد جرعة «${sch.medicineName}» (${sch.prescribedDose}) — اليوم ${d.dayNumber}`
                   : `Time for your ${sch.medicineName} (${sch.prescribedDose}) dose — Day ${d.dayNumber}`,
@@ -1402,7 +1402,7 @@ export function stopRamadanAdhanAudio(): void {
       activeRamadanAudio.currentTime = 0;
       activeRamadanAudio = null;
     }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (typeof window !== 'undefined'&& 'speechSynthesis'in window) {
       window.speechSynthesis.cancel();
     }
   } catch {
@@ -1410,7 +1410,7 @@ export function stopRamadanAdhanAudio(): void {
   }
 }
 
-function playFallbackAdhanOrSuhurChime(kind: 'maghrib' | 'suhur', isAr: boolean, govName: string): void {
+function playFallbackAdhanOrSuhurChime(kind: 'maghrib'| 'suhur', isAr: boolean, govName: string): void {
   try {
     const AudioCtx = (window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext }).AudioContext ||
       (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -1442,18 +1442,18 @@ function playFallbackAdhanOrSuhurChime(kind: 'maghrib' | 'suhur', isAr: boolean,
   }
 
   try {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (typeof window !== 'undefined'&& 'speechSynthesis'in window) {
       window.speechSynthesis.cancel();
       const text =
         kind === 'maghrib'
           ? isAr
-            ? `الله أكبر، الله أكبر. حان الآن موعد أذان المغرب${govName ? ` في محافظة ${govName}` : ''}. تقبل الله صيامكم.`
+            ? `الله أكبر، الله أكبر. حان الآن موعد أذان المغرب${govName ? `في محافظة ${govName}`: ''}. تقبل الله صيامكم.`
             : `Allahu Akbar, Allahu Akbar. It is time for Maghrib Adhan.`
           : isAr
-            ? `تنبيه السحور: حان الآن وقت السحور قبل أذان الفجر${govName ? ` في محافظة ${govName}` : ''}. قم وتسحر واشرب الماء ولا تنسَ أدوية السحور.`
+            ? `تنبيه السحور: حان الآن وقت السحور قبل أذان الفجر${govName ? `في محافظة ${govName}`: ''}. قم وتسحر واشرب الماء ولا تنسَ أدوية السحور.`
             : `Suhur Reminder: Time for Suhur before Fajr. Drink water and take your Suhur medications.`;
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = isAr ? 'ar-EG' : 'en-US';
+      utter.lang = isAr ? 'ar-EG': 'en-US';
       utter.rate = 0.94;
       window.setTimeout(() => {
         try {
@@ -1469,7 +1469,7 @@ function playFallbackAdhanOrSuhurChime(kind: 'maghrib' | 'suhur', isAr: boolean,
 }
 
 export function playRamadanAdhanOrSuhurSound(
-  kind: 'maghrib' | 'suhur',
+  kind: 'maghrib'| 'suhur',
   isAr = true,
   govName = '',
   reciterIdOverride?: string
@@ -1512,11 +1512,11 @@ export function playRamadanAdhanOrSuhurSound(
     const title =
       kind === 'maghrib'
         ? isAr
-          ? '🕌 الله أكبر، الله أكبر — أذان المغرب'
-          : '🕌 Allahu Akbar — Maghrib Adhan'
+ ? 'الله أكبر، الله أكبر — أذان المغرب'
+ : 'Allahu Akbar — Maghrib Adhan'
         : isAr
-          ? '🌙 حان وقت السحور قبل أذان الفجر'
-          : '🌙 Suhur Time Before Fajr';
+ ? 'حان وقت السحور قبل أذان الفجر'
+ : 'Suhur Time Before Fajr';
     const body =
       kind === 'maghrib'
         ? isAr
@@ -1525,8 +1525,8 @@ export function playRamadanAdhanOrSuhurSound(
         : isAr
           ? 'قم وتسحّر واشرب ماءً كافياً ولا تنسَ أدوية السحور.'
           : 'Time for Suhur meal, water, and your Suhur medications.';
-    if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
-      new Notification(title, { body, tag: `ramadan_${kind}` });
+    if (typeof window !== 'undefined'&& 'Notification'in window && Notification.permission === 'granted') {
+      new Notification(title, { body, tag: `ramadan_${kind}`});
     }
   } catch {
     /* ignore */
@@ -1564,14 +1564,14 @@ export async function scheduleRamadanAdhanAndSuhurAlarms(
       bridge.scheduleExactAlarm(
         91001,
         nextTriggerMillis(maghribHHMM),
-        isAr ? '🕌 الله أكبر، الله أكبر — أذان المغرب' : '🕌 Maghrib Adhan (Iftar)',
-        isAr ? `موعد الإفطار في ${govName} — تذكر أدوية الإفطار بعد التمر والماء` : `Iftar time in ${govName}`
+ isAr ? 'الله أكبر، الله أكبر — أذان المغرب': 'Maghrib Adhan (Iftar)',
+        isAr ? `موعد الإفطار في ${govName} — تذكر أدوية الإفطار بعد التمر والماء`: `Iftar time in ${govName}`
       );
       bridge.scheduleExactAlarm(
         91002,
         nextTriggerMillis(suhurHHMM),
-        isAr ? '🌙 حان وقت السحور قبل أذان الفجر' : '🌙 Suhur Reminder',
-        isAr ? `قم وتسحّر في ${govName} واشرب الماء وتناول أدوية السحور` : `Suhur time in ${govName}`
+ isAr ? 'حان وقت السحور قبل أذان الفجر': 'Suhur Reminder',
+        isAr ? `قم وتسحّر في ${govName} واشرب الماء وتناول أدوية السحور`: `Suhur time in ${govName}`
       );
     } catch {
       /* ignore */
@@ -1585,15 +1585,15 @@ export async function scheduleRamadanAdhanAndSuhurAlarms(
         notifications: [
           {
             id: 91001,
-            title: isAr ? '🕌 الله أكبر، الله أكبر — أذان المغرب' : '🕌 Maghrib Adhan (Iftar)',
-            body: isAr ? `تقبل الله صيامكم (${govName}) — تذكر أدوية الإفطار` : `Iftar time (${govName})`,
+ title: isAr ? 'الله أكبر، الله أكبر — أذان المغرب': 'Maghrib Adhan (Iftar)',
+            body: isAr ? `تقبل الله صيامكم (${govName}) — تذكر أدوية الإفطار`: `Iftar time (${govName})`,
             schedule: { at: new Date(nextTriggerMillis(maghribHHMM)), repeats: true, every: 'day', allowWhileIdle: true },
             channelId: ALARM_CHANNEL_ID,
           },
           {
             id: 91002,
-            title: isAr ? '🌙 حان وقت السحور قبل الفجر' : '🌙 Suhur Time Before Fajr',
-            body: isAr ? `قم وتسحّر واشرب الماء (${govName})` : `Suhur reminder (${govName})`,
+ title: isAr ? 'حان وقت السحور قبل الفجر': 'Suhur Time Before Fajr',
+            body: isAr ? `قم وتسحّر واشرب الماء (${govName})`: `Suhur reminder (${govName})`,
             schedule: { at: new Date(nextTriggerMillis(suhurHHMM)), repeats: true, every: 'day', allowWhileIdle: true },
             channelId: ALARM_CHANNEL_ID,
           },

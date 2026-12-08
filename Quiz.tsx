@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { useEffect, useState } from 'react';
 import { useLang } from './i18n';
 import { Question, getQuestionsByLevel } from './quizData';
@@ -16,8 +17,8 @@ import AmbassadorCertificateModal, { CertificateRecord } from './AmbassadorCerti
 import { saveQuizQuestionsLive, useLiveQuizQuestions } from './liveCatalogSync';
 import { QuestionEditorModal } from './SurveyQuizEditor';
 
-type Level = 'easy' | 'medium' | 'hard';
-type Screen = 'pick' | 'quiz' | 'result';
+type Level = 'easy'| 'medium'| 'hard';
+type Screen = 'pick'| 'quiz'| 'result';
 
 interface WrongAnswer {
   question: Question;
@@ -43,7 +44,7 @@ const LEVEL_INFO = {
     count: 8,
   },
   medium: {
-    emoji: '⚗️',
+    emoji: '⚗',
     color: '#d97706',
     bg: '#fef3c7',
     border: '#fcd34d',
@@ -84,7 +85,7 @@ function getOrCreateAnonUid(): string {
   try {
     let anonId = localStorage.getItem('aa_anon_id');
     if (!anonId) {
-      anonId = 'anon_' + Math.random().toString(36).slice(2, 10) + Date.now();
+      anonId = 'anon_'+ Math.random().toString(36).slice(2, 10) + Date.now();
       localStorage.setItem('aa_anon_id', anonId);
     }
     return anonId;
@@ -134,7 +135,7 @@ function saveBestScoreLocal(level: Level, score: number) {
 }
 
 function makeCertSerial(level: Level, uid: string): string {
-  const lvlCode = level === 'hard' ? 'ADV' : level === 'medium' ? 'INT' : 'FND';
+  const lvlCode = level === 'hard'? 'ADV': level === 'medium'? 'INT': 'FND';
   const shortUid = uid.replace(/[^a-zA-Z0-9]/g, '').slice(0, 4).toUpperCase() || 'USER';
   const timePart = Date.now().toString(36).slice(-4).toUpperCase();
   return `AMR-${lvlCode}-${shortUid}-${timePart}`;
@@ -144,7 +145,7 @@ export default function Quiz() {
   const { t, lang } = useLang();
   const isAr = lang === 'ar';
   const { user, role } = useAuth();
-  const canEditLive = role === 'owner' || role === 'admin' || role === 'reviewer' || role === 'editor';
+  const canEditLive = role === 'owner'|| role === 'admin'|| role === 'reviewer'|| role === 'editor';
   const { questions: liveAllQuestions } = useLiveQuizQuestions();
   const [editingGlobalIdx, setEditingGlobalIdx] = useState<number | null>(null);
   const [addingNewQ, setAddingNewQ] = useState(false);
@@ -178,9 +179,9 @@ export default function Quiz() {
     customRecipientName.trim() ||
     (user && user.displayName ? user.displayName : '') ||
     (user && user.email ? user.email.split('@')[0] : '') ||
-    (isAr ? 'سفير الوعي الدوائي' : 'Stewardship Ambassador');
+    (isAr ? 'سفير الوعي الدوائي': 'Stewardship Ambassador');
 
-  // Sync user's past passed certificates from Firestore `quizResults` + local cache
+  // Sync user's past passed certificates from Firestore `quizResults`+ local cache
   useEffect(() => {
     const localList = loadLocalCertificates();
     setCertificates(localList);
@@ -204,17 +205,17 @@ export default function Quiz() {
                 ? data.issuedAtIso
                 : new Date().toISOString();
             const lvl: Level =
-              data.level === 'hard' || data.level === 'medium' ? data.level : 'easy';
+              data.level === 'hard'|| data.level === 'medium'? data.level : 'easy';
             cloudCerts.push({
               id: d.id,
               certNumber:
-                typeof data.certNumber === 'string' && data.certNumber
+                typeof data.certNumber === 'string'&& data.certNumber
                   ? data.certNumber
                   : `AMR-${lvl.toUpperCase().slice(0, 3)}-${d.id.slice(0, 6).toUpperCase()}`,
               recipientName:
-                typeof data.recipientName === 'string' && data.recipientName
+                typeof data.recipientName === 'string'&& data.recipientName
                   ? data.recipientName
-                  : typeof data.displayName === 'string' && data.displayName
+                  : typeof data.displayName === 'string'&& data.displayName
                   ? data.displayName
                   : defaultRecipientName,
               level: lvl,
@@ -291,7 +292,7 @@ export default function Quiz() {
 
   // Save result & generate cloud/local certificate when result screen appears
   useEffect(() => {
-    if (screen !== 'result' || saved) return;
+    if (screen !== 'result'|| saved) return;
     const total = questions.length;
     if (total === 0) return;
 
@@ -368,7 +369,7 @@ export default function Quiz() {
   if (screen === 'pick') {
     return (
       <main className="wrap narrow stack">
-        <h1>📝 {t('navQuiz')}</h1>
+ <h1> {t('navQuiz')}</h1>
         <p className="muted">
           {tr(
             lang,
@@ -380,22 +381,22 @@ export default function Quiz() {
         </p>
 
         {canEditLive && (
-          <div className="card" style={{ border: '2px dashed #0284c7', background: 'var(--tint)' }}>
-            <div className="head" style={{ flexWrap: 'wrap', gap: '8px' }}>
+          <div className="card"style={{ border: '2px dashed #0284c7', background: 'var(--tint)'}}>
+            <div className="head"style={{ flexWrap: 'wrap', gap: '8px'}}>
               <div>
-                <b>🛠️ {tr(lang, 'وضع المحرر/الأدمن: تعديل وإضافة أسئلة الاختبار والاستبيان', 'Editor Mode: Manage Quiz & Survey Questions')}</b>
-                <p className="small muted" style={{ margin: '2px 0 0' }}>
+ <b> {tr(lang, 'وضع المحرر/الأدمن: تعديل وإضافة أسئلة الاختبار والاستبيان', 'Editor Mode: Manage Quiz & Survey Questions')}</b>
+                <p className="small muted"style={{ margin: '2px 0 0'}}>
                   {tr(lang, `إجمالي الأسئلة الحالية: ${liveAllQuestions.length} سؤالاً`, `Total live questions: ${liveAllQuestions.length}`)}
                 </p>
               </div>
-              <button type="button" className="btn small" onClick={() => setAddingNewQ(true)}>
-                ➕ {tr(lang, 'إضافة سؤال جديد', 'Add Question')}
+              <button type="button"className="btn small"onClick={() => setAddingNewQ(true)}>
+ {tr(lang, 'إضافة سؤال جديد', 'Add Question')}
               </button>
             </div>
           </div>
         )}
 
-        <div style={{ display: 'grid', gap: '14px' }}>
+        <div style={{ display: 'grid', gap: '14px'}}>
           {(['easy', 'medium', 'hard'] as Level[]).map((lvl) => {
             const d = LEVEL_INFO[lvl];
             const best = getBestScore(lvl);
@@ -413,7 +414,7 @@ export default function Quiz() {
                   border: `2px solid ${d.border}`,
                   borderRadius: '14px',
                   cursor: 'pointer',
-                  textAlign: isAr ? 'right' : 'left',
+                  textAlign: isAr ? 'right': 'left',
                   transition: 'transform 0.15s',
                 }}
                 onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.02)')}
@@ -421,24 +422,24 @@ export default function Quiz() {
               >
                 <span style={{ fontSize: '2.2rem', flexShrink: 0 }}>{d.emoji}</span>
                 <div style={{ flex: 1 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                    <strong style={{ color: d.color, fontSize: '1.1rem' }}>
-                      {lang === 'ar' ? d.labelAr : lang === 'fr' ? d.labelFr : lang === 'es' ? d.labelEs : d.labelEn}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap'}}>
+                    <strong style={{ color: d.color, fontSize: '1.1rem'}}>
+                      {lang === 'ar'? d.labelAr : lang === 'fr'? d.labelFr : lang === 'es'? d.labelEs : d.labelEn}
                     </strong>
-                    <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
+                    <span style={{ fontSize: '0.8rem', color: '#64748b'}}>
                       ({d.count} {tr(lang, 'سؤال', 'questions', 'questions', 'preguntas')})
                     </span>
                     {best > 0 && (
-                      <span style={{ fontSize: '0.75rem', background: d.color, color: '#fff', borderRadius: '20px', padding: '2px 8px' }}>
-                        🏅 {tr(lang, 'أفضل:', 'Best:', 'Meilleur :', 'Mejor:')} {best}/{d.count}
+                      <span style={{ fontSize: '0.75rem', background: d.color, color: '#fff', borderRadius: '20px', padding: '2px 8px'}}>
+ {tr(lang, 'أفضل:', 'Best:', 'Meilleur :', 'Mejor:')} {best}/{d.count}
                       </span>
                     )}
                   </div>
-                  <p style={{ margin: '4px 0 0', fontSize: '0.88rem', color: '#475569' }}>
-                    {lang === 'ar' ? d.descAr : lang === 'fr' ? d.descFr : lang === 'es' ? d.descEs : d.descEn}
+                  <p style={{ margin: '4px 0 0', fontSize: '0.88rem', color: '#475569'}}>
+                    {lang === 'ar'? d.descAr : lang === 'fr'? d.descFr : lang === 'es'? d.descEs : d.descEn}
                   </p>
                 </div>
-                <span style={{ color: d.color, fontSize: '1.4rem', flexShrink: 0 }}>{isAr ? '←' : '→'}</span>
+                <span style={{ color: d.color, fontSize: '1.4rem', flexShrink: 0 }}>{isAr ? '←': '→'}</span>
               </button>
             );
           })}
@@ -455,10 +456,10 @@ export default function Quiz() {
         >
           <div className="head">
             <div>
-              <h2 style={{ margin: 0, fontSize: '1.15rem' }}>
-                🏅 {tr(lang, 'شهاداتي المحفوظة على السحابة', 'My Cloud-Saved Certificates', 'Mes Certificats Sauvegardés', 'Mis Certificados Guardados')}
+              <h2 style={{ margin: 0, fontSize: '1.15rem'}}>
+ {tr(lang, 'شهاداتي المحفوظة على السحابة', 'My Cloud-Saved Certificates', 'Mes Certificats Sauvegardés', 'Mis Certificados Guardados')}
               </h2>
-              <p className="small muted" style={{ margin: '2px 0 0' }}>
+              <p className="small muted"style={{ margin: '2px 0 0'}}>
                 {user
                   ? tr(
                       lang,
@@ -477,25 +478,25 @@ export default function Quiz() {
               </p>
             </div>
             <span className="badge approved">
-              ☁️ {certificates.length} {tr(lang, 'شهادة', 'Certificates', 'Certificats', 'Certificados')}
+ ☁ {certificates.length} {tr(lang, 'شهادة', 'Certificates', 'Certificats', 'Certificados')}
             </span>
           </div>
 
           {loadingCloudCerts ? (
             <p className="small muted">⏳ {tr(lang, 'جارٍ مزامنة شهاداتك من السحابة...', 'Syncing certificates from cloud...', 'Synchronisation...', 'Sincronizando...')}</p>
           ) : certificates.length === 0 ? (
-            <div className="subcard center" style={{ padding: '20px' }}>
-              <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.9rem' }}>
-                🎓 {tr(lang, 'لم تحصل على شهادة بعد. ابدأ أي مستوى أعلاه واجتزه بنسبة 75%+ لإصدار شهادتك الرسمية فوراً!', 'No certificates yet. Complete any quiz level above with 75%+ to issue your official certificate!', 'Aucun certificat pour le moment. Réussissez un quiz avec 75 %+ !', '¡Aún no tienes certificados. Aprueba cualquier nivel con 75%+!')}
+            <div className="subcard center"style={{ padding: '20px'}}>
+              <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.9rem'}}>
+ {tr(lang, 'لم تحصل على شهادة بعد. ابدأ أي مستوى أعلاه واجتزه بنسبة 75%+ لإصدار شهادتك الرسمية فوراً!', 'No certificates yet. Complete any quiz level above with 75%+ to issue your official certificate!', 'Aucun certificat pour le moment. Réussissez un quiz avec 75 %+ !', '¡Aún no tienes certificados. Aprueba cualquier nivel con 75%+!')}
               </p>
             </div>
           ) : (
-            <div style={{ display: 'grid', gap: '10px' }}>
+            <div style={{ display: 'grid', gap: '10px'}}>
               {certificates.map((c) => {
                 const lvl = LEVEL_INFO[c.level] || LEVEL_INFO.easy;
                 const dateStr = new Date(c.issuedAtIso).toLocaleDateString(
-                  isAr ? 'ar-EG' : 'en-GB',
-                  { day: '2-digit', month: 'short', year: 'numeric' }
+                  isAr ? 'ar-EG': 'en-GB',
+                  { day: '2-digit', month: 'short', year: 'numeric'}
                 );
                 return (
                   <div
@@ -507,10 +508,10 @@ export default function Quiz() {
                       background: 'var(--card-bg)',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                      <span style={{ fontSize: '1.8rem' }}>🏅</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px'}}>
+                      <span style={{ fontSize: '1.8rem'}}><Icon name="star"size={18} /></span>
                       <div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap'}}>
                           <b>{c.recipientName}</b>
                           <span
                             style={{
@@ -526,7 +527,7 @@ export default function Quiz() {
                           </span>
                         </div>
                         <div className="small muted">
-                          📅 {dateStr} • <code style={{ fontSize: '0.75rem' }}>{c.certNumber}</code>
+ {dateStr} • <code style={{ fontSize: '0.75rem'}}>{c.certNumber}</code>
                         </div>
                       </div>
                     </div>
@@ -535,9 +536,9 @@ export default function Quiz() {
                       type="button"
                       className="btn small"
                       onClick={() => setActiveCertificate(c)}
-                      style={{ background: '#0b3c5d', borderColor: '#0b3c5d', color: '#fde047' }}
+                      style={{ background: '#0b3c5d', borderColor: '#0b3c5d', color: '#fde047'}}
                     >
-                      📜 {tr(lang, 'عرض وتحميل الشهادة', 'View & Download', 'Voir & Télécharger', 'Ver y Descargar')}
+ {tr(lang, 'عرض وتحميل الشهادة', 'View & Download', 'Voir & Télécharger', 'Ver y Descargar')}
                     </button>
                   </div>
                 );
@@ -581,14 +582,14 @@ export default function Quiz() {
           className="card stack center"
           style={{
             padding: '32px 20px',
-            background: passed ? '#f0fdf4' : '#fefce8',
-            border: `2px solid ${passed ? '#86efac' : '#fcd34d'}`,
+            background: passed ? '#f0fdf4': '#fefce8',
+            border: `2px solid ${passed ? '#86efac': '#fcd34d'}`,
           }}
         >
-          <div style={{ fontSize: '3.5rem', marginBottom: '8px' }}>
-            {pct === 100 ? '🏆' : passed ? '🎉' : '📚'}
+          <div style={{ fontSize: '3.5rem', marginBottom: '8px'}}>
+ {pct === 100 ? '': passed ? '': ''}
           </div>
-          <h2 style={{ margin: '0 0 8px', color: passed ? '#15803d' : '#92400e' }}>
+          <h2 style={{ margin: '0 0 8px', color: passed ? '#15803d': '#92400e'}}>
             {passed
               ? tr(lang, 'أحسنت! اجتزت الاختبار واستحققت الشهادة', 'Well done! You passed & earned a Certificate', 'Bravo ! Vous avez réussi', '¡Bien hecho! Aprobaste')
               : tr(lang, 'حاول مرة أخرى للحصول على الشهادة (75%+)', 'Try again to earn your certificate (75%+)', 'Réessayez (75 %+ requis)', 'Inténtalo de nuevo (75%+)')}
@@ -600,8 +601,8 @@ export default function Quiz() {
               width: '100px',
               height: '100px',
               borderRadius: '50%',
-              background: passed ? '#dcfce7' : '#fef3c7',
-              border: `4px solid ${passed ? '#22c55e' : '#f59e0b'}`,
+              background: passed ? '#dcfce7': '#fef3c7',
+              border: `4px solid ${passed ? '#22c55e': '#f59e0b'}`,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -609,10 +610,10 @@ export default function Quiz() {
               margin: '12px auto',
             }}
           >
-            <span style={{ fontSize: '1.6rem', fontWeight: 800, color: passed ? '#15803d' : '#92400e' }}>
+            <span style={{ fontSize: '1.6rem', fontWeight: 800, color: passed ? '#15803d': '#92400e'}}>
               {score}/{total}
             </span>
-            <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{pct}%</span>
+            <span style={{ fontSize: '0.8rem', color: '#64748b'}}>{pct}%</span>
           </div>
 
           <span
@@ -625,13 +626,13 @@ export default function Quiz() {
               marginBottom: '8px',
             }}
           >
-            {info.emoji} {lang === 'ar' ? info.labelAr : lang === 'de' ? (info as any).labelDe || info.labelEn : lang === 'fr' ? info.labelFr : lang === 'es' ? info.labelEs : info.labelEn}
+            {info.emoji} {lang === 'ar'? info.labelAr : lang === 'de'? (info as any).labelDe || info.labelEn : lang === 'fr'? info.labelFr : lang === 'es'? info.labelEs : info.labelEn}
           </span>
 
           {/* Saved indicator */}
           {saved && (
-            <p style={{ fontSize: '0.8rem', color: '#0f766e', fontWeight: 600, margin: '4px 0 8px' }}>
-              ☁️{' '}
+            <p style={{ fontSize: '0.8rem', color: '#0f766e', fontWeight: 600, margin: '4px 0 8px'}}>
+ ☁{' '}
               {tr(
                 lang,
                 'تم حفظ نتيجتك وشهادتك في السحابة للرجوع إليها في أي وقت',
@@ -639,7 +640,7 @@ export default function Quiz() {
                 'Résultat et certificat enregistrés dans le cloud',
                 'Resultado y certificado guardados en la nube'
               )}
-              {user && !user.isAnonymous && user.displayName ? ` (${user.displayName})` : ''}
+              {user && !user.isAnonymous && user.displayName ? `(${user.displayName})`: ''}
             </p>
           )}
 
@@ -658,11 +659,11 @@ export default function Quiz() {
                 boxShadow: '0 10px 25px rgba(11, 60, 93, 0.25)',
               }}
             >
-              <div style={{ fontSize: '2rem', marginBottom: '4px' }}>🏅</div>
-              <h3 style={{ margin: '0 0 6px', color: '#fde047', fontSize: '1.08rem' }}>
+              <div style={{ fontSize: '2rem', marginBottom: '4px'}}><Icon name="star"size={18} /></div>
+              <h3 style={{ margin: '0 0 6px', color: '#fde047', fontSize: '1.08rem'}}>
                 {tr(lang, 'شهادة سفير الأمان والوعي الدوائي (دوايا | DAWAYA) جاهزة!', 'Your Stewardship Ambassador Certificate is Ready!', 'Votre Certificat d’Ambassadeur est Prêt !', '¡Tu Certificado de Embajador está Listo!')}
               </h3>
-              <p style={{ margin: '0 0 12px', fontSize: '0.84rem', color: '#cbd5e1' }}>
+              <p style={{ margin: '0 0 12px', fontSize: '0.84rem', color: '#cbd5e1'}}>
                 {tr(
                   lang,
                   'افتح شهادتك الرسمية بالاسم ورمز الـ QR وحمّلها كصورة عالية الجودة أو شاركها مع أصدقائك:',
@@ -683,33 +684,33 @@ export default function Quiz() {
                   width: '100%',
                 }}
               >
-                📜 {tr(lang, 'فتح وتحميل الشهادة الآن', 'Open & Download Certificate Now', 'Ouvrir & Télécharger le Certificat', 'Abrir y Descargar Certificado')}
+ {tr(lang, 'فتح وتحميل الشهادة الآن', 'Open & Download Certificate Now', 'Ouvrir & Télécharger le Certificat', 'Abrir y Descargar Certificado')}
               </button>
             </div>
           )}
 
-          <div className="row" style={{ justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <div className="row"style={{ justifyContent: 'center', gap: '10px', flexWrap: 'wrap'}}>
             <button
               type="button"
               className="btn"
               onClick={handleRestart}
-              style={{ background: info.color, color: '#fff', border: 'none' }}
+              style={{ background: info.color, color: '#fff', border: 'none'}}
             >
-              🔄 {tr(lang, 'إعادة الاختبار', 'Retake Quiz', 'Recommencer', 'Repetir')}
+ {tr(lang, 'إعادة الاختبار', 'Retake Quiz', 'Recommencer', 'Repetir')}
             </button>
             <button
               type="button"
               className="btn"
               onClick={handleBackToPick}
-              style={{ background: '#f1f5f9', color: '#334155', border: '1px solid #cbd5e1' }}
+              style={{ background: '#f1f5f9', color: '#334155', border: '1px solid #cbd5e1'}}
             >
-              🏠 {tr(lang, 'قائمة المستويات وشهاداتي المحفوظة', 'Levels & My Saved Certificates', 'Niveaux & Mes Certificats', 'Niveles y Mis Certificados')}
+ {tr(lang, 'قائمة المستويات وشهاداتي المحفوظة', 'Levels & My Saved Certificates', 'Niveaux & Mes Certificats', 'Niveles y Mis Certificados')}
             </button>
           </div>
 
           {/* Wrong answers review */}
           {wrongAnswers.length > 0 && (
-            <div style={{ width: '100%', marginTop: '24px' }}>
+            <div style={{ width: '100%', marginTop: '24px'}}>
               <button
                 type="button"
                 onClick={() => setShowReview((v) => !v)}
@@ -725,17 +726,17 @@ export default function Quiz() {
                   fontSize: '0.95rem',
                 }}
               >
-                {showReview ? '▲' : '▼'}{' '}
+                {showReview ? '▲': '▼'}{' '}
                 {tr(
                   lang,
                   `مراجعة ${wrongAnswers.length} إجابة خاطئة`,
-                  `Review ${wrongAnswers.length} wrong answer${wrongAnswers.length > 1 ? 's' : ''}`,
-                  `Revoir ${wrongAnswers.length} mauvaise${wrongAnswers.length > 1 ? 's' : ''} réponse${wrongAnswers.length > 1 ? 's' : ''}`,
-                  `Revisar ${wrongAnswers.length} respuesta${wrongAnswers.length > 1 ? 's' : ''} incorrecta${wrongAnswers.length > 1 ? 's' : ''}`
+                  `Review ${wrongAnswers.length} wrong answer${wrongAnswers.length > 1 ? 's': ''}`,
+                  `Revoir ${wrongAnswers.length} mauvaise${wrongAnswers.length > 1 ? 's': ''} réponse${wrongAnswers.length > 1 ? 's': ''}`,
+                  `Revisar ${wrongAnswers.length} respuesta${wrongAnswers.length > 1 ? 's': ''} incorrecta${wrongAnswers.length > 1 ? 's': ''}`
                 )}
               </button>
               {showReview && (
-                <div style={{ display: 'grid', gap: '12px', marginTop: '12px' }}>
+                <div style={{ display: 'grid', gap: '12px', marginTop: '12px'}}>
                   {wrongAnswers.map((w, i) => (
                     <div
                       key={i}
@@ -744,18 +745,18 @@ export default function Quiz() {
                         background: '#fff',
                         border: '1px solid #e2e8f0',
                         borderRadius: '10px',
-                        textAlign: isAr ? 'right' : 'left',
+                        textAlign: isAr ? 'right': 'left',
                       }}
                     >
-                      <p style={{ fontWeight: 700, margin: '0 0 8px', color: '#1e293b', fontSize: '0.95rem' }}>
-                        ❓ {pick(w.question.q, lang)}
+                      <p style={{ fontWeight: 700, margin: '0 0 8px', color: '#1e293b', fontSize: '0.95rem'}}>
+ {pick(w.question.q, lang)}
                       </p>
-                      <p style={{ margin: '0 0 4px', color: '#dc2626', fontSize: '0.88rem' }}>
-                        ✗ {tr(lang, 'إجابتك:', 'Your answer:', 'Votre réponse :', 'Tu respuesta:')}{' '}
+                      <p style={{ margin: '0 0 4px', color: '#dc2626', fontSize: '0.88rem'}}>
+ {tr(lang, 'إجابتك:', 'Your answer:', 'Votre réponse :', 'Tu respuesta:')}{' '}
                         {pick(w.question.options[w.chosen], lang)}
                       </p>
-                      <p style={{ margin: '0 0 8px', color: '#16a34a', fontSize: '0.88rem' }}>
-                        ✓ {tr(lang, 'الصواب:', 'Correct:', 'Correct :', 'Correcto:')}{' '}
+                      <p style={{ margin: '0 0 8px', color: '#16a34a', fontSize: '0.88rem'}}>
+ ✓ {tr(lang, 'الصواب:', 'Correct:', 'Correct :', 'Correcto:')}{' '}
                         {pick(w.question.options[w.question.answer], lang)}
                       </p>
                       <div
@@ -766,8 +767,8 @@ export default function Quiz() {
                           border: '1px solid #bae6fd',
                         }}
                       >
-                        <b style={{ color: '#0369a1', fontSize: '0.82rem' }}>
-                          💡 {tr(lang, 'التوضيح الطبي:', 'Clinical Explanation:', 'Explication médicale :', 'Explicación clínica:')}
+                        <b style={{ color: '#0369a1', fontSize: '0.82rem'}}>
+ {tr(lang, 'التوضيح الطبي:', 'Clinical Explanation:', 'Explication médicale :', 'Explicación clínica:')}
                         </b>
                         <p style={{ margin: '4px 0 0', fontSize: '0.85rem', color: '#0c4a6e', lineHeight: 1.6 }}>
                           {pick(w.question.why, lang)}
@@ -808,7 +809,7 @@ export default function Quiz() {
   // ── QUIZ SCREEN ──
   return (
     <main className="wrap narrow stack">
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', justifyContent: 'space-between', flexWrap: 'wrap'}}>
         <button
           type="button"
           onClick={handleBackToPick}
@@ -822,7 +823,7 @@ export default function Quiz() {
             color: '#64748b',
           }}
         >
-          {isAr ? '← رجوع' : '← Back'}
+          {isAr ? '← رجوع': '← Back'}
         </button>
         <span
           style={{
@@ -835,12 +836,12 @@ export default function Quiz() {
             fontWeight: 600,
           }}
         >
-          {info.emoji} {lang === 'ar' ? info.labelAr : lang === 'de' ? (info as any).labelDe || info.labelEn : lang === 'fr' ? info.labelFr : lang === 'es' ? info.labelEs : info.labelEn}
+          {info.emoji} {lang === 'ar'? info.labelAr : lang === 'de'? (info as any).labelDe || info.labelEn : lang === 'fr'? info.labelFr : lang === 'es'? info.labelEs : info.labelEn}
         </span>
       </div>
 
       {/* Progress bar */}
-      <div style={{ background: '#e2e8f0', borderRadius: '99px', height: '8px', overflow: 'hidden' }}>
+      <div style={{ background: '#e2e8f0', borderRadius: '99px', height: '8px', overflow: 'hidden'}}>
         <div
           style={{
             height: '100%',
@@ -852,9 +853,9 @@ export default function Quiz() {
         />
       </div>
 
-      <div className="card stack" style={{ padding: '20px' }}>
-        <div className="head" style={{ marginBottom: '8px' }}>
-          <span className="badge" style={{ background: info.bg, color: info.color }}>
+      <div className="card stack"style={{ padding: '20px'}}>
+        <div className="head"style={{ marginBottom: '8px'}}>
+          <span className="badge"style={{ background: info.bg, color: info.color }}>
             {tr(
               lang,
               `السؤال ${currentIdx + 1} من ${total}`,
@@ -864,16 +865,16 @@ export default function Quiz() {
             )}
           </span>
           <span className="small muted">
-            ✅ {tr(lang, `النتيجة: ${score}`, `Score: ${score}`, `Score : ${score}`, `Puntuación: ${score}`)}
+ ✅ {tr(lang, `النتيجة: ${score}`, `Score: ${score}`, `Score : ${score}`, `Puntuación: ${score}`)}
           </span>
         </div>
 
-        <div className="head" style={{ alignItems: 'flex-start', gap: '8px', marginBottom: '12px' }}>
+        <div className="head"style={{ alignItems: 'flex-start', gap: '8px', marginBottom: '12px'}}>
           <h3 style={{ margin: 0, color: 'var(--navy)', fontSize: '1.1rem', lineHeight: 1.5, flex: 1 }}>
             {pick(q.q, lang)}
           </h3>
           {canEditLive && (
-            <div className="row" style={{ gap: '6px' }}>
+            <div className="row"style={{ gap: '6px'}}>
               <button
                 type="button"
                 className="btn small ghost"
@@ -883,20 +884,20 @@ export default function Quiz() {
                   else setAddingNewQ(true);
                 }}
               >
-                ✏️ {tr(lang, 'تعديل السؤال', 'Edit')}
+  {tr(lang, 'تعديل السؤال', 'Edit')}
               </button>
               <button
                 type="button"
                 className="btn small"
                 onClick={() => setAddingNewQ(true)}
               >
-                ➕
+ 
               </button>
             </div>
           )}
         </div>
 
-        <div style={{ display: 'grid', gap: '8px' }}>
+        <div style={{ display: 'grid', gap: '8px'}}>
           {q.options.map((opt, optIdx) => {
             let bg = '#ffffff';
             let borderColor = 'var(--line)';
@@ -905,11 +906,11 @@ export default function Quiz() {
               if (optIdx === q.answer) {
                 bg = '#dcfce7';
                 borderColor = '#22c55e';
-                icon = '✓ ';
+ icon = '✓ ';
               } else if (optIdx === selectedOpt) {
                 bg = '#fee2e2';
                 borderColor = '#ef4444';
-                icon = '✗ ';
+ icon = ' ';
               }
             }
             return (
@@ -920,11 +921,11 @@ export default function Quiz() {
                 disabled={selectedOpt !== null}
                 style={{
                   padding: '12px 16px',
-                  textAlign: isAr ? 'right' : 'left',
+                  textAlign: isAr ? 'right': 'left',
                   background: bg,
                   border: `2px solid ${borderColor}`,
                   borderRadius: '10px',
-                  cursor: selectedOpt !== null ? 'default' : 'pointer',
+                  cursor: selectedOpt !== null ? 'default': 'pointer',
                   fontSize: '0.95rem',
                   color: 'var(--ink)',
                   transition: 'all 0.15s ease',
@@ -936,7 +937,7 @@ export default function Quiz() {
                 <span
                   style={{
                     fontWeight: 700,
-                    color: borderColor === 'var(--line)' ? '#94a3b8' : borderColor,
+                    color: borderColor === 'var(--line)'? '#94a3b8': borderColor,
                     flexShrink: 0,
                   }}
                 >
@@ -958,8 +959,8 @@ export default function Quiz() {
               background: '#f0f9ff',
             }}
           >
-            <b style={{ color: '#0369a1', display: 'block', marginBottom: '6px', fontSize: '0.9rem' }}>
-              💡 {tr(lang, 'التوضيح الطبي:', 'Clinical Explanation:', 'Explication médicale :', 'Explicación clínica:')}
+            <b style={{ color: '#0369a1', display: 'block', marginBottom: '6px', fontSize: '0.9rem'}}>
+ {tr(lang, 'التوضيح الطبي:', 'Clinical Explanation:', 'Explication médicale :', 'Explicación clínica:')}
             </b>
             <p style={{ margin: 0, fontSize: '0.9rem', color: '#0c4a6e', lineHeight: 1.65 }}>
               {pick(q.why, lang)}
@@ -968,16 +969,16 @@ export default function Quiz() {
         )}
 
         {selectedOpt !== null && (
-          <div className="row" style={{ justifyContent: 'flex-end', marginTop: '12px' }}>
+          <div className="row"style={{ justifyContent: 'flex-end', marginTop: '12px'}}>
             <button
               type="button"
               onClick={handleNext}
               className="btn"
-              style={{ background: info.color, color: '#fff', border: 'none' }}
+              style={{ background: info.color, color: '#fff', border: 'none'}}
             >
               {currentIdx + 1 < total
                 ? tr(lang, 'السؤال التالي ←', 'Next Question →', 'Question suivante →', 'Siguiente →')
-                : tr(lang, 'عرض النتيجة والشهادة 🏆', 'View Result & Certificate 🏆', 'Voir le résultat 🏆', 'Ver resultado 🏆')}
+ : tr(lang, 'عرض النتيجة والشهادة ', 'View Result & Certificate ', 'Voir le résultat ', 'Ver resultado ')}
             </button>
           </div>
         )}

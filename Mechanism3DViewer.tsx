@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLang } from './i18n';
 import { tr } from './types';
 
-export type MoaCategory = 'cell-wall' | 'dna-gyrase' | 'ribosome' | 'viral-zero';
+export type MoaCategory = 'cell-wall'| 'dna-gyrase'| 'ribosome'| 'viral-zero';
 
 interface Mechanism3DViewerProps {
   medicineId?: string;
@@ -158,7 +158,7 @@ export default function Mechanism3DViewer({
   return (
     <section
       className="card"
-      dir={isAr ? 'rtl' : 'ltr'}
+      dir={isAr ? 'rtl': 'ltr'}
       style={{
         background: 'linear-gradient(145deg, #09111f 0%, #0f172a 60%, #111c33 100%)',
         color: '#f8fafc',
@@ -182,7 +182,7 @@ export default function Mechanism3DViewer({
         }}
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap'}}>
             <span
               style={{
                 background: `${current.color}22`,
@@ -195,7 +195,7 @@ export default function Mechanism3DViewer({
                 letterSpacing: '0.4px',
               }}
             >
-              🧬 {tr(lang, 'المحاكي البصري ثلاثي الأبعاد لآلية العمل (MOA 3D Viewer)', 'INTERACTIVE 3D MECHANISM OF ACTION (MOA)')}
+ {tr(lang, 'المحاكي البصري ثلاثي الأبعاد لآلية العمل (MOA 3D Viewer)', 'INTERACTIVE 3D MECHANISM OF ACTION (MOA)')}
             </span>
             {medicineTitle && (
               <span
@@ -212,22 +212,22 @@ export default function Mechanism3DViewer({
               </span>
             )}
           </div>
-          <h2 style={{ margin: '8px 0 2px', color: '#fff', fontSize: '1.35rem' }}>
+          <h2 style={{ margin: '8px 0 2px', color: '#fff', fontSize: '1.35rem'}}>
             {isAr ? current.titleAr : current.titleEn}
           </h2>
-          <p className="small" style={{ margin: 0, color: '#94a3b8' }}>
+          <p className="small"style={{ margin: 0, color: '#94a3b8'}}>
             {isAr ? current.subAr : current.subEn}
           </p>
         </div>
 
         {/* Viewport Controls */}
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
           <button
             type="button"
             onClick={() => setIsPlaying((p) => !p)}
             style={{
               background: isPlaying ? current.color : '#1e293b',
-              color: isPlaying ? '#09111f' : '#e2e8f0',
+              color: isPlaying ? '#09111f': '#e2e8f0',
               border: `1px solid ${current.color}`,
               borderRadius: '10px',
               padding: '7px 14px',
@@ -254,14 +254,14 @@ export default function Mechanism3DViewer({
               cursor: 'pointer',
             }}
           >
-            🔍 {zoomLevel === 1 ? tr(lang, 'تكبير الجزيئات 1.25x', 'Zoom 1.25x') : tr(lang, 'الحجم القياسي 1x', 'Reset 1x')}
+ 🔍 {zoomLevel === 1 ? tr(lang, 'تكبير الجزيئات 1.25x', 'Zoom 1.25x') : tr(lang, 'الحجم القياسي 1x', 'Reset 1x')}
           </button>
           <button
             type="button"
             onClick={() => setShowSlice((s) => !s)}
             style={{
-              background: showSlice ? 'rgba(56, 189, 248, 0.18)' : '#1e293b',
-              color: showSlice ? '#38bdf8' : '#cbd5e1',
+              background: showSlice ? 'rgba(56, 189, 248, 0.18)': '#1e293b',
+              color: showSlice ? '#38bdf8': '#cbd5e1',
               border: '1px solid #334155',
               borderRadius: '10px',
               padding: '7px 12px',
@@ -270,7 +270,7 @@ export default function Mechanism3DViewer({
               cursor: 'pointer',
             }}
           >
-            🔬 {tr(lang, 'مقطع عرضي للخلية', 'Cross-Section Slice')}
+ {tr(lang, 'مقطع عرضي للخلية', 'Cross-Section Slice')}
           </button>
         </div>
       </div>
@@ -313,20 +313,20 @@ export default function Mechanism3DViewer({
             }}
           >
             <defs>
-              <radialGradient id="cellGlow" cx="50%" cy="50%" r="55%">
-                <stop offset="0%" stopColor={current.color} stopOpacity="0.35" />
-                <stop offset="70%" stopColor={current.color} stopOpacity="0.08" />
-                <stop offset="100%" stopColor="#070d19" stopOpacity="0" />
+              <radialGradient id="cellGlow"cx="50%"cy="50%"r="55%">
+                <stop offset="0%"stopColor={current.color} stopOpacity="0.35"/>
+                <stop offset="70%"stopColor={current.color} stopOpacity="0.08"/>
+                <stop offset="100%"stopColor="#070d19"stopOpacity="0"/>
               </radialGradient>
-              <linearGradient id="capsuleShell" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor={current.color} stopOpacity="0.65" />
-                <stop offset="50%" stopColor="#0ea5e9" stopOpacity="0.25" />
-                <stop offset="100%" stopColor="#0f172a" stopOpacity="0.85" />
+              <linearGradient id="capsuleShell"x1="0%"y1="0%"x2="100%"y2="100%">
+                <stop offset="0%"stopColor={current.color} stopOpacity="0.65"/>
+                <stop offset="50%"stopColor="#0ea5e9"stopOpacity="0.25"/>
+                <stop offset="100%"stopColor="#0f172a"stopOpacity="0.85"/>
               </linearGradient>
             </defs>
 
             {/* Subtle HUD Grid */}
-            <g stroke="rgba(148,163,184,0.08)" strokeWidth="1">
+            <g stroke="rgba(148,163,184,0.08)"strokeWidth="1">
               {[60, 120, 180, 240, 300, 360, 420, 480, 540, 600].map((x) => (
                 <line key={`vx-${x}`} x1={x} y1={0} x2={x} y2={320} />
               ))}
@@ -336,9 +336,9 @@ export default function Mechanism3DViewer({
             </g>
 
             {/* Center Glow */}
-            <circle cx="340" cy="160" r="145" fill="url(#cellGlow)" />
+            <circle cx="340"cy="160"r="145"fill="url(#cellGlow)"/>
 
-            {activeTab !== 'viral-zero' ? (
+            {activeTab !== 'viral-zero'? (
               <g>
                 {/* Outer Peptidoglycan / Bacterial Capsule */}
                 <rect
@@ -350,8 +350,8 @@ export default function Mechanism3DViewer({
                   ry="85"
                   fill="url(#capsuleShell)"
                   stroke={current.color}
-                  strokeWidth={activeTab === 'cell-wall' ? '3.5' : '2.5'}
-                  strokeDasharray={activeTab === 'cell-wall' ? '14 8 6 8' : 'none'}
+                  strokeWidth={activeTab === 'cell-wall'? '3.5': '2.5'}
+                  strokeDasharray={activeTab === 'cell-wall'? '14 8 6 8': 'none'}
                 />
 
                 {/* Inner Cytoplasmic Membrane */}
@@ -371,10 +371,10 @@ export default function Mechanism3DViewer({
                 )}
 
                 {/* Peptidoglycan Mesh Grid (Highlighted in Cell-Wall Mode) */}
-                {activeTab === 'cell-wall' && (
-                  <g stroke="#5eead4" strokeWidth="1.2" opacity="0.65">
+                {activeTab === 'cell-wall'&& (
+                  <g stroke="#5eead4"strokeWidth="1.2"opacity="0.65">
                     {[190, 230, 270, 310, 350, 390, 430].map((x) => (
-                      <line key={`m-${x}`} x1={x} y1="82" x2={x - 18} y2="238" />
+                      <line key={`m-${x}`} x1={x} y1="82"x2={x - 18} y2="238"/>
                     ))}
                     {/* Ruptured Wall Fragments on Right Side */}
                     {[0, 1, 2, 3, 4, 5].map((i) => {
@@ -397,15 +397,15 @@ export default function Mechanism3DViewer({
                 <path
                   d="M 215 160 Q 245 115, 275 160 T 335 160 T 395 160 T 445 160"
                   fill="none"
-                  stroke={activeTab === 'dna-gyrase' ? '#38bdf8' : 'rgba(148,163,184,0.35)'}
-                  strokeWidth={activeTab === 'dna-gyrase' ? '4' : '2'}
-                  strokeDasharray={activeTab === 'dna-gyrase' ? '10 6' : 'none'}
+                  stroke={activeTab === 'dna-gyrase'? '#38bdf8': 'rgba(148,163,184,0.35)'}
+                  strokeWidth={activeTab === 'dna-gyrase'? '4': '2'}
+                  strokeDasharray={activeTab === 'dna-gyrase'? '10 6': 'none'}
                 />
                 <path
                   d="M 215 160 Q 245 205, 275 160 T 335 160 T 395 160 T 445 160"
                   fill="none"
-                  stroke={activeTab === 'dna-gyrase' ? '#f43f5e' : 'rgba(148,163,184,0.25)'}
-                  strokeWidth={activeTab === 'dna-gyrase' ? '3.5' : '1.5'}
+                  stroke={activeTab === 'dna-gyrase'? '#f43f5e': 'rgba(148,163,184,0.25)'}
+                  strokeWidth={activeTab === 'dna-gyrase'? '3.5': '1.5'}
                 />
 
                 {/* Ribosomes 50S / 30S (Highlighted in Ribosome Mode) */}
@@ -418,12 +418,12 @@ export default function Mechanism3DViewer({
                 ].map((pos, idx) => (
                   <g key={`ribo-${idx}`} transform={`translate(${pos.x}, ${pos.y})`}>
                     <circle
-                      r={activeTab === 'ribosome' ? 12 : 6}
-                      fill={activeTab === 'ribosome' ? '#a855f7' : '#475569'}
-                      opacity={activeTab === 'ribosome' ? 0.9 : 0.45}
+                      r={activeTab === 'ribosome'? 12 : 6}
+                      fill={activeTab === 'ribosome'? '#a855f7': '#475569'}
+                      opacity={activeTab === 'ribosome'? 0.9 : 0.45}
                     />
-                    {activeTab === 'ribosome' && (
-                      <circle r="17" fill="none" stroke="#e9d5ff" strokeWidth="1.5" strokeDasharray="4 3" />
+                    {activeTab === 'ribosome'&& (
+                      <circle r="17"fill="none"stroke="#e9d5ff"strokeWidth="1.5"strokeDasharray="4 3"/>
                     )}
                   </g>
                 ))}
@@ -451,22 +451,22 @@ export default function Mechanism3DViewer({
                         strokeDasharray="3 3"
                         opacity="0.5"
                       />
-                      <circle cx={cx} cy={cy} r="8" fill={current.color} stroke="#fff" strokeWidth="2" />
+                      <circle cx={cx} cy={cy} r="8"fill={current.color} stroke="#fff"strokeWidth="2"/>
                     </g>
                   );
                 })}
 
                 {/* Callout Annotations inside SVG */}
-                <g fontFamily="sans-serif" fontSize="11.5" fontWeight="bold" fill="#e2e8f0">
-                  <line x1="250" y1="82" x2="195" y2="42" stroke={current.color} strokeWidth="1.5" />
-                  <rect x="45" y="22" width="165" height="26" rx="6" fill="rgba(15,23,42,0.88)" stroke={current.color} />
-                  <text x="127" y="39" textAnchor="middle" fill="#5eead4">
-                    {isAr ? 'جزيئات المضاد الحيوي' : 'Antibiotic Molecules'}
+                <g fontFamily="sans-serif"fontSize="11.5"fontWeight="bold"fill="#e2e8f0">
+                  <line x1="250"y1="82"x2="195"y2="42"stroke={current.color} strokeWidth="1.5"/>
+                  <rect x="45"y="22"width="165"height="26"rx="6"fill="rgba(15,23,42,0.88)"stroke={current.color} />
+                  <text x="127"y="39"textAnchor="middle"fill="#5eead4">
+                    {isAr ? 'جزيئات المضاد الحيوي': 'Antibiotic Molecules'}
                   </text>
 
-                  <line x1="485" y1="155" x2="545" y2="55" stroke="#38bdf8" strokeWidth="1.5" />
-                  <rect x="465" y="25" width="190" height="26" rx="6" fill="rgba(15,23,42,0.88)" stroke="#38bdf8" />
-                  <text x="560" y="42" textAnchor="middle" fill="#bae6fd">
+                  <line x1="485"y1="155"x2="545"y2="55"stroke="#38bdf8"strokeWidth="1.5"/>
+                  <rect x="465"y="25"width="190"height="26"rx="6"fill="rgba(15,23,42,0.88)"stroke="#38bdf8"/>
+                  <text x="560"y="42"textAnchor="middle"fill="#bae6fd">
                     {activeTab === 'cell-wall'
                       ? isAr
                         ? 'تحلل وانفجار الجدار الخلوي'
@@ -501,8 +501,8 @@ export default function Mechanism3DViewer({
                   [265, 112, 238, 95],
                 ].map(([x1, y1, x2, y2], idx) => (
                   <g key={`spike-${idx}`}>
-                    <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#fbbf24" strokeWidth="3" />
-                    <circle cx={x2} cy={y2} r="6" fill="#f59e0b" />
+                    <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#fbbf24"strokeWidth="3"/>
+                    <circle cx={x2} cy={y2} r="6"fill="#f59e0b"/>
                   </g>
                 ))}
                 {/* Viral RNA inside */}
@@ -513,13 +513,13 @@ export default function Mechanism3DViewer({
                   strokeWidth="3.5"
                 />
                 {/* Antibiotic molecules bouncing off */}
-                <path d="M 120 110 L 225 130 L 145 195" fill="none" stroke="#14b8a6" strokeWidth="2" strokeDasharray="5 4" />
-                <circle cx="145" cy="195" r="8" fill="#14b8a6" stroke="#fff" strokeWidth="2" />
-                <rect x="175" y="272" width="330" height="30" rx="8" fill="rgba(127,29,29,0.9)" stroke="#f87171" />
-                <text x="340" y="292" textAnchor="middle" fill="#fef2f2" fontSize="12.5" fontWeight="bold">
+                <path d="M 120 110 L 225 130 L 145 195"fill="none"stroke="#14b8a6"strokeWidth="2"strokeDasharray="5 4"/>
+                <circle cx="145"cy="195"r="8"fill="#14b8a6"stroke="#fff"strokeWidth="2"/>
+                <rect x="175"y="272"width="330"height="30"rx="8"fill="rgba(127,29,29,0.9)"stroke="#f87171"/>
+                <text x="340"y="292"textAnchor="middle"fill="#fef2f2"fontSize="12.5"fontWeight="bold">
                   {isAr
-                    ? '⚠️ لا يوجد جدار بكتيري أو ريبوسوم — فاعلية المضاد الحيوي = 0%'
-                    : '⚠️ No Peptidoglycan Wall or Ribosome — Antibiotic Efficacy = 0%'}
+ ? '⚠ لا يوجد جدار بكتيري أو ريبوسوم — فاعلية المضاد الحيوي = 0%'
+ : '⚠ No Peptidoglycan Wall or Ribosome — Antibiotic Efficacy = 0%'}
                 </text>
               </g>
             )}
@@ -540,8 +540,8 @@ export default function Mechanism3DViewer({
           }}
         >
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="small" style={{ color: '#94a3b8', fontWeight: 700 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+              <span className="small"style={{ color: '#94a3b8', fontWeight: 700 }}>
                 {tr(lang, 'الفاعلية ضد الهدف الجزيئي', 'Target Binding Efficacy')}
               </span>
               <span style={{ fontSize: '1.6rem', fontWeight: 900, color: current.color }}>{current.efficacy}</span>
@@ -571,14 +571,14 @@ export default function Mechanism3DViewer({
               background: 'rgba(30, 41, 59, 0.7)',
               borderRadius: '12px',
               padding: '12px',
-              borderRight: isAr ? `4px solid ${current.color}` : 'none',
-              borderLeft: !isAr ? `4px solid ${current.color}` : 'none',
+              borderRight: isAr ? `4px solid ${current.color}`: 'none',
+              borderLeft: !isAr ? `4px solid ${current.color}`: 'none',
             }}
           >
-            <div className="small" style={{ color: '#94a3b8', fontWeight: 700 }}>
+            <div className="small"style={{ color: '#94a3b8', fontWeight: 700 }}>
               {tr(lang, 'الهدف الجزيئي الدقيق:', 'Molecular Target:')}
             </div>
-            <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#fff', marginTop: '4px' }}>
+            <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#fff', marginTop: '4px'}}>
               {isAr ? current.targetAr : current.targetEn}
             </div>
           </div>
@@ -590,15 +590,15 @@ export default function Mechanism3DViewer({
               padding: '12px',
             }}
           >
-            <div className="small" style={{ color: '#94a3b8', fontWeight: 700 }}>
+            <div className="small"style={{ color: '#94a3b8', fontWeight: 700 }}>
               {tr(lang, 'طبيعة التأثير الفارماكولوجي:', 'Pharmacodynamic Driver:')}
             </div>
-            <div style={{ fontSize: '0.88rem', fontWeight: 800, color: current.color, marginTop: '4px' }}>
+            <div style={{ fontSize: '0.88rem', fontWeight: 800, color: current.color, marginTop: '4px'}}>
               {isAr ? current.effectTypeAr : current.effectTypeEn}
             </div>
           </div>
 
-          <p className="small" style={{ margin: 0, color: '#cbd5e1', lineHeight: 1.6 }}>
+          <p className="small"style={{ margin: 0, color: '#cbd5e1', lineHeight: 1.6 }}>
             {isAr ? current.descAr : current.descEn}
           </p>
         </div>
@@ -624,11 +624,11 @@ export default function Mechanism3DViewer({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
-                textAlign: isAr ? 'right' : 'left',
+                textAlign: isAr ? 'right': 'left',
                 padding: '12px 14px',
                 borderRadius: '14px',
-                background: active ? `${tab.color}22` : 'rgba(30, 41, 59, 0.65)',
-                border: active ? `2px solid ${tab.color}` : '1px solid rgba(148, 163, 184, 0.2)',
+                background: active ? `${tab.color}22`: 'rgba(30, 41, 59, 0.65)',
+                border: active ? `2px solid ${tab.color}`: '1px solid rgba(148, 163, 184, 0.2)',
                 color: '#fff',
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
@@ -645,10 +645,10 @@ export default function Mechanism3DViewer({
                 }}
               />
               <div>
-                <div style={{ fontWeight: 800, fontSize: '0.86rem', color: active ? '#fff' : '#cbd5e1' }}>
+                <div style={{ fontWeight: 800, fontSize: '0.86rem', color: active ? '#fff': '#cbd5e1'}}>
                   {isAr ? tab.titleAr : tab.titleEn}
                 </div>
-                <div style={{ fontSize: '0.73rem', color: '#94a3b8', marginTop: '2px' }}>
+                <div style={{ fontSize: '0.73rem', color: '#94a3b8', marginTop: '2px'}}>
                   {tab.efficacy} {tr(lang, 'فاعلية مستهدفة', 'Target Efficacy')}
                 </div>
               </div>

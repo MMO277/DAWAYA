@@ -36,10 +36,10 @@ const D: Record<Lang, Record<string, string>> = {
     urgentText: 'عند تورّم الوجه أو الشفتين أو الحلق، أو صعوبة في التنفس أو البلع، أو طفح جلدي شديد، أو إسهال شديد أو دموي.',
     publisher: 'الناشر', updated: 'تاريخ تحديث المصدر', accessed: 'تاريخ الاطلاع',
     yourUid: 'هذا هو معرّف حسابك (UID). انسخه واستخدمه كاسم للمستند داخل مجموعة roles في Firestore.',
-    navHome: 'الرئيسية', navMedicines: 'موسوعة الأدوية (26,572+)', navGreenRx: 'الروشتة الخضراء والرعاية غير الدوائية 🌿', navWAAW: 'الأسبوع العالمي للوعي (نوفمبر) 🌍', navCompare: 'مقارنة دواءين ⚖️', navRadar: 'رادار الروشتة ومواعيد اليوم 📡', navInteractions: 'فاحص التفاعلات الدوائية ⚡', navSafeDisposal: 'التخلص الآمن والأدوية الخضراء ♻️', navTracker: 'منبه ومتابع الجرعات ⏱️', navSideEffects: 'دليل الآثار الجانبية والطوارئ 🚨', navListen: 'استمع وتعلّم 🎧', navHealthProfile: 'ملف صحتي وحساسيتي 👤', navAllergyChecker: 'فاحص الحساسية الذكي 🛡️', navPediatric: 'حاسبة أدوية الأطفال 👶', navArticles: 'المقالات الطبية', navQuiz: 'الاختبارات التوعوية',
+    navHome: 'الرئيسية', navMedicines: 'موسوعة الأدوية (26,572+)', navGreenRx: 'الروشتة الخضراء والرعاية غير الدوائية 🌿', navWAAW: 'الأسبوع العالمي للوعي (نوفمبر) 🌍', navCompare: 'مقارنة دواءين ⚖', navRadar: 'رادار الروشتة ومواعيد اليوم 📡', navInteractions: 'فاحص التفاعلات الدوائية ⚡', navSafeDisposal: 'التخلص الآمن والأدوية الخضراء ♻', navTracker: 'منبه ومتابع الجرعات ⏱', navSideEffects: 'دليل الآثار الجانبية والطوارئ 🚨', navListen: 'استمع وتعلّم 🎧', navHealthProfile: 'ملف صحتي وحساسيتي 👤', navAllergyChecker: 'فاحص الحساسية الذكي 🛡', navPediatric: 'حاسبة أدوية الأطفال 👶', navArticles: 'المقالات الطبية', navQuiz: 'الاختبارات التوعوية',
     navOneClickCheckup: 'الفحص الشامل للروشتة (4×1) ⚡', navScan: 'مسح الباركود و QR', navCostSaver: 'حاسبة البديل الأرخص والتوفير 💰', navColdShot: 'فاحص خطر حقنة البرد 3×1 💉', navDailySchedule: 'مولّد جدول الجرعات والواتساب 📅', navResearch: 'استبيان البحث', navAdmin: 'لوحة إدارة دوايا',
     rxCaptureTitle: 'التقاط صورة الروشتة (OCR) أو الإدخال اليدوي',
-    rxUnverifiedOcrBadge: '⚠️ مستخرجة بالـ OCR — غير موثّقة (تتطلب المراجعة)',
+    rxUnverifiedOcrBadge: '⚠ مستخرجة بالـ OCR — غير موثّقة (تتطلب المراجعة)',
     rxVerifiedBadge: '✅ موثّقة ومؤكدة من الروشتة الورقية',
     rxClarificationBadge: '🚨 تحتاج توضيحاً مهنياً من الطبيب أو الصيدلي',
     rxMissingRecordLabel: 'غير مسجلة (متأخرة غير مؤكدة)',
@@ -152,10 +152,10 @@ const D: Record<Lang, Record<string, string>> = {
     urgentText: 'for swelling of the face, lips, or throat, difficulty breathing or swallowing, a severe rash, or severe or bloody diarrhoea.',
     publisher: 'Publisher', updated: 'Source last updated', accessed: 'Date accessed',
     yourUid: 'This is your account ID (UID). Copy it and use it as the document name inside the roles collection in Firestore.',
-    navHome: 'Home', navMedicines: 'Medicine Database (26,572+)', navGreenRx: 'Green Prescription & Non-Drug Care 🌿', navWAAW: 'World AMR Week (Nov) 🌍', navCompare: 'Compare Drugs ⚖️', navRadar: 'Prescription Radar & 24h Schedule 📡', navInteractions: 'Interactions Checker ⚡', navSafeDisposal: 'Safe Disposal ♻️', navTracker: 'Medication Reminders & Tracker ⏱️', navSideEffects: 'Side Effects & Emergency Guide 🚨', navListen: 'Listen & Learn 🎧', navHealthProfile: 'My Health Profile 👤', navAllergyChecker: 'Allergy Checker 🛡️', navPediatric: 'Pediatric Dosing Helper 👶', navArticles: 'Medical Articles', navQuiz: 'Health Quizzes',
+    navHome: 'Home', navMedicines: 'Medicine Database (26,572+)', navGreenRx: 'Green Prescription & Non-Drug Care 🌿', navWAAW: 'World AMR Week (Nov) 🌍', navCompare: 'Compare Drugs ⚖', navRadar: 'Prescription Radar & 24h Schedule 📡', navInteractions: 'Interactions Checker ⚡', navSafeDisposal: 'Safe Disposal ♻', navTracker: 'Medication Reminders & Tracker ⏱', navSideEffects: 'Side Effects & Emergency Guide 🚨', navListen: 'Listen & Learn 🎧', navHealthProfile: 'My Health Profile 👤', navAllergyChecker: 'Allergy Checker 🛡', navPediatric: 'Pediatric Dosing Helper 👶', navArticles: 'Medical Articles', navQuiz: 'Health Quizzes',
     navOneClickCheckup: '1-Click Prescription Checkup ⚡', navScan: 'Scan Barcode / QR', navCostSaver: 'Generic Cost Saver 💰', navColdShot: 'Cold Shot 3-in-1 Warning 💉', navDailySchedule: 'Daily Schedule Generator 📅', navResearch: 'Research survey', navAdmin: 'DAWAYA Admin',
     rxCaptureTitle: 'Prescription Image Capture (OCR) or Manual Entry',
-    rxUnverifiedOcrBadge: '⚠️ Unverified OCR Extraction — Requires Review',
+    rxUnverifiedOcrBadge: '⚠ Unverified OCR Extraction — Requires Review',
     rxVerifiedBadge: '✅ Verified Against Physical Prescription',
     rxClarificationBadge: '🚨 Flagged for Doctor / Pharmacist Clarification',
     rxMissingRecordLabel: 'Missing Record (Overdue Unconfirmed)',
@@ -268,10 +268,10 @@ const D: Record<Lang, Record<string, string>> = {
     urgentText: 'Schwellungen im Gesicht, an Lippen oder Rachen, Atem- oder Schluckbeschwerden.',
     publisher: 'Herausgeber', updated: 'Quelle zuletzt aktualisiert', accessed: 'Abrufdatum',
     yourUid: 'Ihre Konto-ID (UID).',
-    navHome: 'Startseite', navMedicines: 'Medikamente (26.562+)', navGreenRx: 'Grünes Rezept 🌿', navWAAW: 'Welt-AMR-Woche (Nov) 🌍', navCompare: 'Medikamente vergleichen ⚖️', navRadar: 'Rezept-Radar & 24h-Plan 📡', navInteractions: 'Wechselwirkungen ⚡', navSafeDisposal: 'Sichere Entsorgung ♻️', navTracker: 'Therapie-Tracker ⏱️', navSideEffects: 'Nebenwirkungen & Notfallleitfaden 🚨', navListen: 'Hören & Lernen 🎧', navHealthProfile: 'Mein Gesundheitsprofil 👤', navAllergyChecker: 'Allergie-Checker 🛡️', navPediatric: 'Dosierungshilfe für Kinder 👶', navArticles: 'Artikel', navQuiz: 'Quizze',
+    navHome: 'Startseite', navMedicines: 'Medikamente (26.562+)', navGreenRx: 'Grünes Rezept 🌿', navWAAW: 'Welt-AMR-Woche (Nov) 🌍', navCompare: 'Medikamente vergleichen ⚖', navRadar: 'Rezept-Radar & 24h-Plan 📡', navInteractions: 'Wechselwirkungen ⚡', navSafeDisposal: 'Sichere Entsorgung ♻', navTracker: 'Therapie-Tracker ⏱', navSideEffects: 'Nebenwirkungen & Notfallleitfaden 🚨', navListen: 'Hören & Lernen 🎧', navHealthProfile: 'Mein Gesundheitsprofil 👤', navAllergyChecker: 'Allergie-Checker 🛡', navPediatric: 'Dosierungshilfe für Kinder 👶', navArticles: 'Artikel', navQuiz: 'Quizze',
     navOneClickCheckup: '1-Klick-Rezeptprüfung ⚡', navScan: 'QR scannen', navCostSaver: 'Generika-Kostenrechner 💰', navColdShot: 'Erkältungsspritze 3-in-1 Warnung 💉', navDailySchedule: 'Dosierungs-Tagesplaner 📅', navResearch: 'Forschungsfragebogen', navAdmin: 'DAWAYA Admin',
     rxCaptureTitle: 'Rezept-Foto (OCR) oder manuelle Eingabe',
-    rxUnverifiedOcrBadge: '⚠️ Ungeprüfte OCR-Erkennung — Überprüfung erforderlich',
+    rxUnverifiedOcrBadge: '⚠ Ungeprüfte OCR-Erkennung — Überprüfung erforderlich',
     rxVerifiedBadge: '✅ Mit Originalrezept abgeglichen',
     rxClarificationBadge: '🚨 Rücksprache mit Arzt / Apotheker erforderlich',
     rxMissingRecordLabel: 'Ausstehende Einnahme (überfällig)',
@@ -383,10 +383,10 @@ const D: Record<Lang, Record<string, string>> = {
     urgentText: 'en cas de gonflement du visage, des lèvres ou de la gorge, ou de difficulté à respirer.',
     publisher: 'Éditeur', updated: 'Mise à jour de la source', accessed: 'Date de consultation',
     yourUid: 'Voici votre identifiant de compte (UID).',
-    navHome: 'Accueil', navMedicines: 'Médicaments (26 562+)', navGreenRx: 'Ordonnance Verte 🌿', navWAAW: 'Semaine Mondiale AMR (Nov) 🌍', navCompare: 'Comparer 2 Médicaments ⚖️', navRadar: 'Radar d’Ordonnance & Horaires 24h 📡', navInteractions: 'Interactions ⚡', navSafeDisposal: 'Élimination Sûre ♻️', navTracker: 'Suivi du Traitement ⏱️', navSideEffects: 'Effets Indésirables & Urgences 🚨', navListen: 'Écouter & Apprendre 🎧', navHealthProfile: 'Mon Profil Santé 👤', navAllergyChecker: 'Vérificateur d’Allergies 🛡️', navPediatric: 'Calculateur Pédiatrique 👶', navArticles: 'Articles', navQuiz: 'Quiz',
+    navHome: 'Accueil', navMedicines: 'Médicaments (26 562+)', navGreenRx: 'Ordonnance Verte 🌿', navWAAW: 'Semaine Mondiale AMR (Nov) 🌍', navCompare: 'Comparer 2 Médicaments ⚖', navRadar: 'Radar d’Ordonnance & Horaires 24h 📡', navInteractions: 'Interactions ⚡', navSafeDisposal: 'Élimination Sûre ♻', navTracker: 'Suivi du Traitement ⏱', navSideEffects: 'Effets Indésirables & Urgences 🚨', navListen: 'Écouter & Apprendre 🎧', navHealthProfile: 'Mon Profil Santé 👤', navAllergyChecker: 'Vérificateur d’Allergies 🛡', navPediatric: 'Calculateur Pédiatrique 👶', navArticles: 'Articles', navQuiz: 'Quiz',
     navOneClickCheckup: 'Bilan Complet 1-Clic ⚡', navScan: 'Scanner QR', navCostSaver: 'Économiseur de Génériques 💰', navColdShot: 'Alerte Cocktail Rhume 3-en-1 💉', navDailySchedule: 'Générateur de Planning de Doses 📅', navResearch: 'Enquête de recherche', navAdmin: 'Administration DAWAYA',
     rxCaptureTitle: 'Capture d’Ordonnance (OCR) ou Saisie Manuelle',
-    rxUnverifiedOcrBadge: '⚠️ Extraction OCR non vérifiée — Révision requise',
+    rxUnverifiedOcrBadge: '⚠ Extraction OCR non vérifiée — Révision requise',
     rxVerifiedBadge: '✅ Vérifié par rapport à l’ordonnance papier',
     rxClarificationBadge: '🚨 À clarifier avec le médecin ou le pharmacien',
     rxMissingRecordLabel: 'Dose non enregistrée',
@@ -498,10 +498,10 @@ const D: Record<Lang, Record<string, string>> = {
     urgentText: 'si presenta hinchazón de cara, labios o garganta, o dificultad para respirar.',
     publisher: 'Editorial / Fuente', updated: 'Última actualización', accessed: 'Fecha de consulta',
     yourUid: 'Este es el ID de su cuenta (UID).',
-    navHome: 'Inicio', navMedicines: 'Medicamentos (26.562+)', navGreenRx: 'Receta Verde 🌿', navWAAW: 'Semana Mundial RAM (Nov) 🌍', navCompare: 'Comparar 2 Fármacos ⚖️', navRadar: 'Radar de Recetas y Horario 24h 📡', navInteractions: 'Interacciones ⚡', navSafeDisposal: 'Eliminación Segura ♻️', navTracker: 'Seguimiento de Dosis ⏱️', navSideEffects: 'Efectos Secundarios y Urgencias 🚨', navListen: 'Escuchar y Aprender 🎧', navHealthProfile: 'Mi Perfil de Salud 👤', navAllergyChecker: 'Verificador de Alergias 🛡️', navPediatric: 'Calculadora Pediátrica 👶', navArticles: 'Artículos', navQuiz: 'Cuestionarios',
+    navHome: 'Inicio', navMedicines: 'Medicamentos (26.562+)', navGreenRx: 'Receta Verde 🌿', navWAAW: 'Semana Mundial RAM (Nov) 🌍', navCompare: 'Comparar 2 Fármacos ⚖', navRadar: 'Radar de Recetas y Horario 24h 📡', navInteractions: 'Interacciones ⚡', navSafeDisposal: 'Eliminación Segura ♻', navTracker: 'Seguimiento de Dosis ⏱', navSideEffects: 'Efectos Secundarios y Urgencias 🚨', navListen: 'Escuchar y Aprender 🎧', navHealthProfile: 'Mi Perfil de Salud 👤', navAllergyChecker: 'Verificador de Alergias 🛡', navPediatric: 'Calculadora Pediátrica 👶', navArticles: 'Artículos', navQuiz: 'Cuestionarios',
     navOneClickCheckup: 'Chequeo Completo 1-Clic ⚡', navScan: 'Escanear QR', navCostSaver: 'Ahorro en Genéricos 💰', navColdShot: 'Alerta Cóctel Antigripal 3 en 1 💉', navDailySchedule: 'Generador de Horario de Dosis 📅', navResearch: 'Encuesta de investigación', navAdmin: 'Administración DAWAYA',
     rxCaptureTitle: 'Captura de Receta (OCR) o Ingreso Manual',
-    rxUnverifiedOcrBadge: '⚠️ Extracción OCR no verificada — Requiere revisión',
+    rxUnverifiedOcrBadge: '⚠ Extracción OCR no verificada — Requiere revisión',
     rxVerifiedBadge: '✅ Verificado con la receta física',
     rxClarificationBadge: '🚨 Requiere aclaración del médico o farmacéutico',
     rxMissingRecordLabel: 'Sin registro',
@@ -605,7 +605,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = lang === 'ar'? 'rtl': 'ltr';
     // A page the server rendered already carries its own title (a medicine, a
     // route with copy of its own). This effect runs after RouteSeoManager, so
     // setting the app name here overwrote every page's title with the app name

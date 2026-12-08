@@ -107,19 +107,19 @@ export function clearCommerceAlerts(): void {
   commit([]);
 }
 
-export type NotifyPermission = 'granted' | 'denied' | 'default' | 'unsupported';
+export type NotifyPermission = 'granted'| 'denied'| 'default'| 'unsupported';
 
 export function notificationPermission(): NotifyPermission {
-  if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported';
+  if (typeof window === 'undefined'|| !('Notification'in window)) return 'unsupported';
   const p = window.Notification.permission;
-  return p === 'granted' || p === 'denied' ? p : 'default';
+  return p === 'granted'|| p === 'denied'? p : 'default';
 }
 
 export async function requestNotificationPermission(): Promise<NotifyPermission> {
-  if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported';
+  if (typeof window === 'undefined'|| !('Notification'in window)) return 'unsupported';
   try {
     const result = await window.Notification.requestPermission();
-    return result === 'granted' || result === 'denied' ? result : 'default';
+    return result === 'granted'|| result === 'denied'? result : 'default';
   } catch {
     return 'unsupported';
   }

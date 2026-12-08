@@ -15,7 +15,7 @@ export interface VisualPillItem {
   colorNameAr: string;
   colorNameEn: string;
   colorHex: string;
-  shapeType: 'round' | 'oval_oblong' | 'capsule_two_tone' | 'scored_half';
+  shapeType: 'round'| 'oval_oblong'| 'capsule_two_tone'| 'scored_half';
   shapeLabelAr: string;
   shapeLabelEn: string;
   audioPronunciationAr: string;
@@ -110,8 +110,8 @@ export default function SeniorPillVisualIdentifier() {
 
   const filteredPills = useMemo(() => {
     return COMMON_SENIOR_PILLS.filter((p) => {
-      if (selectedColor !== 'all' && !p.colorHex.includes(selectedColor) && !p.colorNameAr.includes(selectedColor)) return false;
-      if (selectedShape !== 'all' && p.shapeType !== selectedShape) return false;
+      if (selectedColor !== 'all'&& !p.colorHex.includes(selectedColor) && !p.colorNameAr.includes(selectedColor)) return false;
+      if (selectedShape !== 'all'&& p.shapeType !== selectedShape) return false;
       return true;
     });
   }, [selectedColor, selectedShape]);
@@ -125,11 +125,11 @@ export default function SeniorPillVisualIdentifier() {
     stopSpeech();
     setSpeakingId(item.id);
     const textToSpeak = isAr ? item.audioPronunciationAr : item.audioPronunciationEn;
-    speakText(textToSpeak, isAr ? 'ar' : 'en');
+    speakText(textToSpeak, isAr ? 'ar': 'en');
   };
 
   return (
-    <main className="wrap stack" style={{ paddingTop: '10px' }}>
+    <main className="wrap stack"style={{ paddingTop: '10px'}}>
       <section
         className="card"
         style={{
@@ -140,24 +140,24 @@ export default function SeniorPillVisualIdentifier() {
           boxShadow: '0 12px 34px rgba(13, 31, 56, 0.35)',
         }}
       >
-        <div className="head" style={{ marginBottom: '8px' }}>
+        <div className="head"style={{ marginBottom: '8px'}}>
           <div>
             <span
               className="badge"
-              style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px' }}
+              style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px'}}
             >
-              👵 {tr(lang, 'مساعد كبار السن وأولياء الأمور بالصوت والألوان', 'Senior Pill Visual & Audio Identifier')}
+ {tr(lang, 'مساعد كبار السن وأولياء الأمور بالصوت والألوان', 'Senior Pill Visual & Audio Identifier')}
             </span>
-            <h1 style={{ color: '#ffffff', margin: 0, fontSize: '1.38rem' }}>
-              🎨 {tr(lang, 'فاحص شكل ولون الحبة والمساعد الصوتي لكبار السن', 'Pill Visual & Voice Identifier for Seniors')}
+            <h1 style={{ color: '#ffffff', margin: 0, fontSize: '1.38rem'}}>
+ {tr(lang, 'فاحص شكل ولون الحبة والمساعد الصوتي لكبار السن', 'Pill Visual & Voice Identifier for Seniors')}
             </h1>
           </div>
-          <Link to="/daily-schedule" className="btn small" style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800 }}>
-            📅 {isAr ? 'جدول المواعيد اليومي' : 'Daily Schedule'}
+          <Link to="/daily-schedule"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800 }}>
+ {isAr ? 'جدول المواعيد اليومي': 'Daily Schedule'}
           </Link>
         </div>
 
-        <p className="small" style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px' }}>
+        <p className="small"style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px'}}>
           {tr(
             lang,
             'حل مشكلة خلط الأدوية عند كبار السن: ابحث بلون الحبة وشكلها («الحبة الصفراء بتاعة الضغط»، «القرص الأبيض المقسوم للسكر»)، واضغط زر السماعة ليستمع الوالد أو الوالدة لشرح الجرعة بصوت عربي واضح وعالٍ.',
@@ -166,14 +166,14 @@ export default function SeniorPillVisualIdentifier() {
         </p>
 
         {/* Color Palette Filter Buttons */}
-        <div className="row wrapRow" style={{ gap: '8px', paddingTop: '10px', borderTop: '1px solid rgba(207, 210, 157, 0.25)' }}>
+        <div className="row wrapRow"style={{ gap: '8px', paddingTop: '10px', borderTop: '1px solid rgba(207, 210, 157, 0.25)'}}>
           <button
             type="button"
-            className={`btn small ${selectedColor === 'all' ? '' : 'ghost'}`}
-            style={selectedColor === 'all' ? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D' }}
+            className={`btn small ${selectedColor === 'all'? '': 'ghost'}`}
+            style={selectedColor === 'all'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setSelectedColor('all')}
           >
-            {isAr ? 'جميع الألوان' : 'All Colors'}
+            {isAr ? 'جميع الألوان': 'All Colors'}
           </button>
           <button
             type="button"
@@ -181,7 +181,7 @@ export default function SeniorPillVisualIdentifier() {
             style={{ background: '#fef08a', color: '#854d0e', fontWeight: 800 }}
             onClick={() => setSelectedColor('أصفر')}
           >
-            🟡 {isAr ? 'أصفر / بيج' : 'Yellow'}
+ {isAr ? 'أصفر / بيج': 'Yellow'}
           </button>
           <button
             type="button"
@@ -189,7 +189,7 @@ export default function SeniorPillVisualIdentifier() {
             style={{ background: '#ffffff', color: '#0f172a', fontWeight: 800 }}
             onClick={() => setSelectedColor('أبيض')}
           >
-            ⚪ {isAr ? 'أبيض' : 'White'}
+ {isAr ? 'أبيض': 'White'}
           </button>
           <button
             type="button"
@@ -197,7 +197,7 @@ export default function SeniorPillVisualIdentifier() {
             style={{ background: '#f472b6', color: '#831843', fontWeight: 800 }}
             onClick={() => setSelectedColor('وردي')}
           >
-            🌸 {isAr ? 'وردي / بمبي' : 'Pink'}
+ {isAr ? 'وردي / بمبي': 'Pink'}
           </button>
         </div>
       </section>
@@ -211,18 +211,18 @@ export default function SeniorPillVisualIdentifier() {
               key={p.id}
               className="card stack"
               style={{
-                borderInlineStart: `6px solid ${p.colorHex === '#ffffff' ? '#0D1F38' : p.colorHex}`,
+                borderInlineStart: `6px solid ${p.colorHex === '#ffffff'? '#0D1F38': p.colorHex}`,
                 justifyContent: 'space-between',
               }}
             >
               <div>
-                <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px'}}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
                     <div
                       style={{
                         width: '28px',
                         height: '28px',
-                        borderRadius: p.shapeType === 'round' ? '50%' : p.shapeType === 'capsule_two_tone' ? '8px' : '14px',
+                        borderRadius: p.shapeType === 'round'? '50%': p.shapeType === 'capsule_two_tone'? '8px': '14px',
                         background: p.colorHex,
                         border: '2px solid #0D1F38',
                         boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
@@ -230,7 +230,7 @@ export default function SeniorPillVisualIdentifier() {
                       }}
                     />
                     <div>
-                      <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--navy)' }}>
+                      <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--navy)'}}>
                         {isAr ? p.nameAr : p.nameEn}
                       </h3>
                       <div className="small muted">{isAr ? p.colorNameAr : p.colorNameEn}</div>
@@ -241,7 +241,7 @@ export default function SeniorPillVisualIdentifier() {
                     type="button"
                     className="btn small"
                     style={{
-                      background: isSpeaking ? '#dc2626' : '#138866',
+                      background: isSpeaking ? '#dc2626': '#138866',
                       color: '#ffffff',
                       fontWeight: 800,
                       display: 'inline-flex',
@@ -249,41 +249,41 @@ export default function SeniorPillVisualIdentifier() {
                       gap: '5px',
                     }}
                     onClick={() => handleSpeak(p)}
-                    title={isAr ? 'استماع للشرح بالصوت العالي' : 'Listen audio'}
+                    title={isAr ? 'استماع للشرح بالصوت العالي': 'Listen audio'}
                   >
-                    {isSpeaking ? '⏹️ إيقاف' : '🔊 اسمع بالصوت'}
+ {isSpeaking ? '⏹ إيقاف': '🔊 اسمع بالصوت'}
                   </button>
                 </div>
 
-                <div style={{ marginTop: '10px', padding: '10px', borderRadius: '10px', background: 'var(--tint)' }}>
-                  <b style={{ color: '#0D1F38', fontSize: '0.86rem', display: 'block' }}>
-                    🎯 {isAr ? 'الدواء ده بيعالج إيه؟' : 'Indication:'}
+                <div style={{ marginTop: '10px', padding: '10px', borderRadius: '10px', background: 'var(--tint)'}}>
+                  <b style={{ color: '#0D1F38', fontSize: '0.86rem', display: 'block'}}>
+ {isAr ? 'الدواء ده بيعالج إيه؟': 'Indication:'}
                   </b>
-                  <p className="small" style={{ margin: '3px 0 0', fontWeight: 600 }}>
+                  <p className="small"style={{ margin: '3px 0 0', fontWeight: 600 }}>
                     {isAr ? p.indicationAr : p.indicationEn}
                   </p>
                 </div>
 
-                <div style={{ marginTop: '8px' }}>
-                  <span className="badge" style={{ background: 'rgba(13, 31, 56, 0.08)', color: '#0D1F38', fontWeight: 700 }}>
-                    🔍 {isAr ? p.shapeLabelAr : p.shapeLabelEn}
+                <div style={{ marginTop: '8px'}}>
+                  <span className="badge"style={{ background: 'rgba(13, 31, 56, 0.08)', color: '#0D1F38', fontWeight: 700 }}>
+ 🔍 {isAr ? p.shapeLabelAr : p.shapeLabelEn}
                   </span>
                 </div>
               </div>
 
-              <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px solid var(--line)' }}>
+              <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px solid var(--line)'}}>
                 <a
                   href={`https://wa.me/?text=${encodeURIComponent(
                     isAr
-                      ? `💊 بيانات دواء (${p.nameAr}):\n• الشكل واللون: ${p.colorNameAr} - ${p.shapeLabelAr}\n• الاستخدام: ${p.indicationAr}\n🔗 منصة دوايا: https://dawaya.pages.dev/#/senior-pills`
+ ? `بيانات دواء (${p.nameAr}):\n• الشكل واللون: ${p.colorNameAr} - ${p.shapeLabelAr}\n• الاستخدام: ${p.indicationAr}\n منصة دوايا: https://dawaya.pages.dev/#/senior-pills`
                       : `Pill info: ${p.nameEn}`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn small ghost"
-                  style={{ width: '100%', textAlign: 'center', color: '#138866', borderColor: 'rgba(19, 136, 102, 0.4)' }}
+                  style={{ width: '100%', textAlign: 'center', color: '#138866', borderColor: 'rgba(19, 136, 102, 0.4)'}}
                 >
-                  📲 {isAr ? 'إرسال التوضيح للوالدين على واتساب' : 'WhatsApp Family Share'}
+ {isAr ? 'إرسال التوضيح للوالدين على واتساب': 'WhatsApp Family Share'}
                 </a>
               </div>
             </div>

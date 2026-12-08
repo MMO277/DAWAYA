@@ -43,7 +43,7 @@ export interface NursingProcedureRecord {
 export const SYMPTOM_OPTIONS: SymptomOption[] = [
   {
     id: 'cough',
-    icon: '🗣️',
+    icon: '🗣',
     label: {
       ar: 'الكحة وتهيج الحلق',
       en: 'Cough & Throat Irritation',
@@ -87,7 +87,7 @@ export const SYMPTOM_OPTIONS: SymptomOption[] = [
   },
   {
     id: 'chest_congestion',
-    icon: '🌬️',
+    icon: '🌬',
     label: {
       ar: 'احتقان الصدر وصعوبة طرد البلغم',
       en: 'Chest Congestion & Airway Clearance',
@@ -109,7 +109,7 @@ export const SYMPTOM_OPTIONS: SymptomOption[] = [
   },
   {
     id: 'fever',
-    icon: '🌡️',
+    icon: '🌡',
     label: {
       ar: 'ارتفاع درجة الحرارة (الحمى)',
       en: 'Fever & Elevated Temperature',
@@ -184,7 +184,7 @@ export const NURSING_PROCEDURES: NursingProcedureRecord[] = [
       en: 'Therapeutic Breathing & Airway Expansion Exercises',
     },
     domainColor: '#008B99',
-    icon: '🌬️',
+    icon: '🌬',
     title: {
       ar: 'تمارين التنفس الحجابي العميق والتنفس بشفاه مضمومة (Diaphragmatic & Pursed-Lip Breathing)',
       en: 'Diaphragmatic Deep Breathing & Pursed-Lip Breathing Protocol',
@@ -338,7 +338,7 @@ export const NURSING_PROCEDURES: NursingProcedureRecord[] = [
       en: 'Heat & Cold Nursing Applications',
     },
     domainColor: '#0284c7',
-    icon: '♨️',
+    icon: '♨',
     title: {
       ar: 'الكمادات الدافئة الرطبة للجيوب الأنفية والعضلات (Moist Heat Application)',
       en: 'Moist Warm Compress for Sinus Congestion & Myalgia',
@@ -545,7 +545,7 @@ export const NURSING_PROCEDURES: NursingProcedureRecord[] = [
     warningSigns: [
       {
         ar: 'عدم القدرة على بلع اللعاب أو السوائل، أو سيلان اللعاب، أو تغير الصوت ليصبح مكتوماً (Hot Potato Voice).',
-        en: 'Inability to swallow saliva, drooling, muffled "hot potato" voice, or trismus (peritonsillar abscess risk).',
+        en: 'Inability to swallow saliva, drooling, muffled "hot potato"voice, or trismus (peritonsillar abscess risk).',
       },
       {
         ar: 'تورم ظاهر في جانب واحد من الرقبة أو اللوزتين مع حمى شديدة فوق 38.5°C بدون كحة.',
@@ -589,7 +589,7 @@ export default function SymptomNursingCareSystem() {
   }, [selectedSymptoms, activeDomainFilter]);
 
   return (
-    <div className="stack" dir={isAr ? 'rtl' : 'ltr'} style={{ gap: '20px' }}>
+    <div className="stack"dir={isAr ? 'rtl': 'ltr'} style={{ gap: '20px'}}>
       {/* STEP 1: Interactive Multi-Symptom Selector Card */}
       <section
         className="card"
@@ -621,16 +621,16 @@ export default function SymptomNursingCareSystem() {
                 fontWeight: 800,
               }}
             >
-              🩺 {tr(lang, 'نظام الرعاية غير الدوائية والتدخلات التمريضية المبني على الأعراض', 'SYMPTOM-BASED NON-PHARMACOLOGICAL & NURSING CARE SYSTEM')}
+ {tr(lang, 'نظام الرعاية غير الدوائية والتدخلات التمريضية المبني على الأعراض', 'SYMPTOM-BASED NON-PHARMACOLOGICAL & NURSING CARE SYSTEM')}
             </span>
-            <h2 style={{ margin: '8px 0 4px', color: '#064e3b', fontSize: '1.38rem' }}>
+            <h2 style={{ margin: '8px 0 4px', color: '#064e3b', fontSize: '1.38rem'}}>
               {tr(
                 lang,
                 '1. اختر الأعراض التي تعاني منها لعرض خطة الرعاية غير الدوائية والإجراءات التمريضية:',
                 '1. Select Your Current Symptoms to Generate Non-Pharmacological & Nursing Care Procedures:'
               )}
             </h2>
-            <p className="small muted" style={{ margin: 0 }}>
+            <p className="small muted"style={{ margin: 0 }}>
               {tr(
                 lang,
                 'يمكنك اختيار عرض واحد أو أكثر (مثل: الكحة + البلغم + احتقان الصدر + الحرارة + الألم والصداع) ليقوم النظام بربطها بالتدخلات التمريضية الآمنة.',
@@ -638,13 +638,13 @@ export default function SymptomNursingCareSystem() {
               )}
             </p>
           </div>
-          <div style={{ display: 'flex', gap: '8px' }}>
+          <div style={{ display: 'flex', gap: '8px'}}>
             <button
               type="button"
               className="btn small ghost"
               onClick={() => setSelectedSymptoms(SYMPTOM_OPTIONS.map((s) => s.id))}
             >
-              ✓ {tr(lang, 'تحديد كل الأعراض', 'Select All')}
+ ✓ {tr(lang, 'تحديد كل الأعراض', 'Select All')}
             </button>
             <button
               type="button"
@@ -678,18 +678,18 @@ export default function SymptomNursingCareSystem() {
                   gap: '12px',
                   padding: '14px',
                   borderRadius: '16px',
-                  background: active ? '#ecfdf5' : '#ffffff',
-                  border: active ? '2.5px solid #059669' : '1.5px solid #cbd5e1',
-                  boxShadow: active ? '0 8px 20px rgba(5, 150, 105, 0.14)' : 'none',
+                  background: active ? '#ecfdf5': '#ffffff',
+                  border: active ? '2.5px solid #059669': '1.5px solid #cbd5e1',
+                  boxShadow: active ? '0 8px 20px rgba(5, 150, 105, 0.14)': 'none',
                   cursor: 'pointer',
-                  textAlign: isAr ? 'right' : 'left',
+                  textAlign: isAr ? 'right': 'left',
                   transition: 'all 0.2s ease',
                 }}
               >
                 <span
                   style={{
                     fontSize: '1.65rem',
-                    background: active ? '#d1fae5' : '#f1f5f9',
+                    background: active ? '#d1fae5': '#f1f5f9',
                     width: '44px',
                     height: '44px',
                     borderRadius: '12px',
@@ -702,15 +702,15 @@ export default function SymptomNursingCareSystem() {
                   {sym.icon}
                 </span>
                 <div style={{ flex: 1 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                    <b style={{ fontSize: '0.98rem', color: '#0f172a' }}>{pick(sym.label, lang)}</b>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px'}}>
+                    <b style={{ fontSize: '0.98rem', color: '#0f172a'}}>{pick(sym.label, lang)}</b>
                     <span
                       style={{
                         width: '20px',
                         height: '20px',
                         borderRadius: '6px',
-                        background: active ? '#059669' : '#e2e8f0',
-                        color: active ? '#fff' : 'transparent',
+                        background: active ? '#059669': '#e2e8f0',
+                        color: active ? '#fff': 'transparent',
                         display: 'inline-flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -719,10 +719,10 @@ export default function SymptomNursingCareSystem() {
                         flexShrink: 0,
                       }}
                     >
-                      ✓
+ ✓
                     </span>
                   </div>
-                  <div className="small muted" style={{ marginTop: '4px', lineHeight: 1.45 }}>
+                  <div className="small muted"style={{ marginTop: '4px', lineHeight: 1.45 }}>
                     {pick(sym.subLabel, lang)}
                   </div>
                 </div>
@@ -742,8 +742,8 @@ export default function SymptomNursingCareSystem() {
             padding: '20px',
           }}
         >
-          <h3 style={{ margin: '0 0 12px', color: '#0f172a', fontSize: '1.2rem' }}>
-            🌿 {tr(lang, '2. وسائل الرعاية غير الدوائية المباشرة للأعراض المختارة:', '2. Direct Non-Pharmacological Care Measures for Your Selected Symptoms:')}
+          <h3 style={{ margin: '0 0 12px', color: '#0f172a', fontSize: '1.2rem'}}>
+ {tr(lang, '2. وسائل الرعاية غير الدوائية المباشرة للأعراض المختارة:', '2. Direct Non-Pharmacological Care Measures for Your Selected Symptoms:')}
           </h3>
           <div
             style={{
@@ -762,12 +762,12 @@ export default function SymptomNursingCareSystem() {
                   padding: '14px',
                 }}
               >
-                <div style={{ fontWeight: 900, color: '#0f766e', fontSize: '0.96rem', marginBottom: '8px' }}>
+                <div style={{ fontWeight: 900, color: '#0f766e', fontSize: '0.96rem', marginBottom: '8px'}}>
                   {sym.icon} {pick(sym.label, lang)}
                 </div>
                 <ul style={{ margin: 0, paddingInlineStart: '18px', fontSize: '0.86rem', color: '#334155', lineHeight: 1.65 }}>
                   {sym.nonPharmQuickTips.map((tip, i) => (
-                    <li key={i} style={{ marginBottom: '4px' }}>
+                    <li key={i} style={{ marginBottom: '4px'}}>
                       {pick(tip, lang)}
                     </li>
                   ))}
@@ -779,7 +779,7 @@ export default function SymptomNursingCareSystem() {
       )}
 
       {/* STEP 3: Evidence-Based Nursing Procedures (Heat & Cold / Chest Physiotherapy / Non-Pharm Pain Relief) */}
-      <section className="stack" style={{ gap: '14px' }}>
+      <section className="stack"style={{ gap: '14px'}}>
         <div
           className="card"
           style={{
@@ -795,10 +795,10 @@ export default function SymptomNursingCareSystem() {
           }}
         >
           <div>
-            <h3 style={{ margin: 0, color: '#5eead4', fontSize: '1.25rem' }}>
-              🏥 {tr(lang, '3. الإجراءات التمريضية المرتبطة بالأعراض (Clinical Nursing Procedures)', '3. Evidence-Based Clinical Nursing Procedures')}
+            <h3 style={{ margin: 0, color: '#5eead4', fontSize: '1.25rem'}}>
+ {tr(lang, '3. الإجراءات التمريضية المرتبطة بالأعراض (Clinical Nursing Procedures)', '3. Evidence-Based Clinical Nursing Procedures')}
             </h3>
-            <p className="small" style={{ margin: '4px 0 0', color: '#cbd5e1' }}>
+            <p className="small"style={{ margin: '4px 0 0', color: '#cbd5e1'}}>
               {tr(
                 lang,
                 'يشمل كل إجراء تمريضي: دواعي الاستخدام، موانع الاستخدام، خطوات التنفيذ، الاحتياطات، والعلامات التحذيرية لمراجعة الطبيب.',
@@ -808,21 +808,21 @@ export default function SymptomNursingCareSystem() {
           </div>
 
           {/* Domain Filter Pills */}
-          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap'}}>
             {[
-              { id: 'all' as const, ar: 'كل الإجراءات', en: 'All Procedures' },
-              { id: 'heat_cold' as const, ar: '🧊 الحرارة والبرودة', en: '🧊 Heat & Cold' },
-              { id: 'chest_physiotherapy' as const, ar: '🫁 العلاج الطبيعي للصدر', en: '🫁 Chest Physiotherapy' },
-              { id: 'pain_relief' as const, ar: '🧘 تسكين الألم غير الدوائي', en: '🧘 Pain Relief' },
-              { id: 'breathing_exercises' as const, ar: '🌬️ تمارين التنفس', en: '🌬️ Breathing Exercises' },
+              { id: 'all'as const, ar: 'كل الإجراءات', en: 'All Procedures'},
+ { id: 'heat_cold'as const, ar: 'الحرارة والبرودة', en: 'Heat & Cold'},
+ { id: 'chest_physiotherapy'as const, ar: 'العلاج الطبيعي للصدر', en: 'Chest Physiotherapy'},
+ { id: 'pain_relief'as const, ar: 'تسكين الألم غير الدوائي', en: 'Pain Relief'},
+ { id: 'breathing_exercises'as const, ar: 'تمارين التنفس', en: 'Breathing Exercises'},
             ].map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveDomainFilter(tab.id)}
                 style={{
-                  background: activeDomainFilter === tab.id ? '#14b8a6' : '#1e293b',
-                  color: activeDomainFilter === tab.id ? '#0f172a' : '#e2e8f0',
+                  background: activeDomainFilter === tab.id ? '#14b8a6': '#1e293b',
+                  color: activeDomainFilter === tab.id ? '#0f172a': '#e2e8f0',
                   border: '1px solid #334155',
                   borderRadius: '99px',
                   padding: '6px 12px',
@@ -849,7 +849,7 @@ export default function SymptomNursingCareSystem() {
               boxShadow: '0 10px 28px rgba(15, 23, 42, 0.05)',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '14px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '14px'}}>
               <div>
                 <span
                   style={{
@@ -863,10 +863,10 @@ export default function SymptomNursingCareSystem() {
                 >
                   {proc.icon} {pick(proc.domainBadge, lang)}
                 </span>
-                <h3 style={{ margin: '8px 0 4px', fontSize: '1.28rem', color: '#0f172a' }}>
+                <h3 style={{ margin: '8px 0 4px', fontSize: '1.28rem', color: '#0f172a'}}>
                   {pick(proc.title, lang)}
                 </h3>
-                <p className="small muted" style={{ margin: 0 }}>
+                <p className="small muted"style={{ margin: 0 }}>
                   {pick(proc.subtitle, lang)}
                 </p>
               </div>
@@ -875,7 +875,7 @@ export default function SymptomNursingCareSystem() {
                 className="btn small ghost no-print"
                 onClick={() => window.print()}
               >
-                🖨️ {tr(lang, 'طباعة الإجراء', 'Print Procedure')}
+  {tr(lang, 'طباعة الإجراء', 'Print Procedure')}
               </button>
             </div>
 
@@ -896,12 +896,12 @@ export default function SymptomNursingCareSystem() {
                   padding: '14px',
                 }}
               >
-                <b style={{ color: '#166534', fontSize: '0.95rem', display: 'block', marginBottom: '6px' }}>
-                  ✅ {tr(lang, '1. دواعي الاستخدام (Indications):', '1. Clinical Indications:')}
+                <b style={{ color: '#166534', fontSize: '0.95rem', display: 'block', marginBottom: '6px'}}>
+ ✅ {tr(lang, '1. دواعي الاستخدام (Indications):', '1. Clinical Indications:')}
                 </b>
                 <ul style={{ margin: 0, paddingInlineStart: '18px', fontSize: '0.86rem', color: '#14532d', lineHeight: 1.6 }}>
                   {proc.indications.map((item, i) => (
-                    <li key={i} style={{ marginBottom: '4px' }}>{pick(item, lang)}</li>
+                    <li key={i} style={{ marginBottom: '4px'}}>{pick(item, lang)}</li>
                   ))}
                 </ul>
               </div>
@@ -915,12 +915,12 @@ export default function SymptomNursingCareSystem() {
                   padding: '14px',
                 }}
               >
-                <b style={{ color: '#991b1b', fontSize: '0.95rem', display: 'block', marginBottom: '6px' }}>
-                  🚫 {tr(lang, '2. موانع الاستخدام (Contraindications):', '2. Contraindications:')}
+                <b style={{ color: '#991b1b', fontSize: '0.95rem', display: 'block', marginBottom: '6px'}}>
+ {tr(lang, '2. موانع الاستخدام (Contraindications):', '2. Contraindications:')}
                 </b>
                 <ul style={{ margin: 0, paddingInlineStart: '18px', fontSize: '0.86rem', color: '#7f1d1d', lineHeight: 1.6 }}>
                   {proc.contraindications.map((item, i) => (
-                    <li key={i} style={{ marginBottom: '4px' }}>{pick(item, lang)}</li>
+                    <li key={i} style={{ marginBottom: '4px'}}>{pick(item, lang)}</li>
                   ))}
                 </ul>
               </div>
@@ -936,10 +936,10 @@ export default function SymptomNursingCareSystem() {
                 marginTop: '12px',
               }}
             >
-              <b style={{ color: '#0f172a', fontSize: '0.98rem', display: 'block', marginBottom: '8px' }}>
-                📋 {tr(lang, '3. خطوات التنفيذ التمريضية خطوة بخطوة (Step-by-Step Procedure):', '3. Step-by-Step Nursing Procedure Execution:')}
+              <b style={{ color: '#0f172a', fontSize: '0.98rem', display: 'block', marginBottom: '8px'}}>
+ {tr(lang, '3. خطوات التنفيذ التمريضية خطوة بخطوة (Step-by-Step Procedure):', '3. Step-by-Step Nursing Procedure Execution:')}
               </b>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px'}}>
                 {proc.steps.map((stepItem, i) => (
                   <div
                     key={i}
@@ -977,12 +977,12 @@ export default function SymptomNursingCareSystem() {
                   padding: '14px',
                 }}
               >
-                <b style={{ color: '#1e40af', fontSize: '0.95rem', display: 'block', marginBottom: '6px' }}>
-                  🛡️ {tr(lang, '4. الاحتياطات ومعايير الأمان (Precautions):', '4. Nursing Precautions & Safety:')}
+                <b style={{ color: '#1e40af', fontSize: '0.95rem', display: 'block', marginBottom: '6px'}}>
+  {tr(lang, '4. الاحتياطات ومعايير الأمان (Precautions):', '4. Nursing Precautions & Safety:')}
                 </b>
                 <ul style={{ margin: 0, paddingInlineStart: '18px', fontSize: '0.86rem', color: '#1e3a8a', lineHeight: 1.6 }}>
                   {proc.precautions.map((item, i) => (
-                    <li key={i} style={{ marginBottom: '4px' }}>{pick(item, lang)}</li>
+                    <li key={i} style={{ marginBottom: '4px'}}>{pick(item, lang)}</li>
                   ))}
                 </ul>
               </div>
@@ -996,12 +996,12 @@ export default function SymptomNursingCareSystem() {
                   padding: '14px',
                 }}
               >
-                <b style={{ color: '#b45309', fontSize: '0.95rem', display: 'block', marginBottom: '6px' }}>
-                  🚨 {tr(lang, '5. العلامات التحذيرية التي تستدعي مراجعة الطبيب (Red Flags):', '5. Warning Signs Requiring Physician Evaluation:')}
+                <b style={{ color: '#b45309', fontSize: '0.95rem', display: 'block', marginBottom: '6px'}}>
+ {tr(lang, '5. العلامات التحذيرية التي تستدعي مراجعة الطبيب (Red Flags):', '5. Warning Signs Requiring Physician Evaluation:')}
                 </b>
                 <ul style={{ margin: 0, paddingInlineStart: '18px', fontSize: '0.86rem', color: '#92400e', lineHeight: 1.6, fontWeight: 700 }}>
                   {proc.warningSigns.map((item, i) => (
-                    <li key={i} style={{ marginBottom: '4px' }}>{pick(item, lang)}</li>
+                    <li key={i} style={{ marginBottom: '4px'}}>{pick(item, lang)}</li>
                   ))}
                 </ul>
               </div>
@@ -1019,8 +1019,8 @@ export default function SymptomNursingCareSystem() {
           padding: '18px 20px',
         }}
       >
-        <b style={{ fontSize: '1rem', color: '#0f172a', display: 'block', marginBottom: '8px' }}>
-          📚 {tr(lang, 'المراجع العلمية والتمريضية المعتمدة لهذا النظام (Evidence-Based Nursing References):', 'Evidence-Based Nursing & Clinical References:')}
+        <b style={{ fontSize: '1rem', color: '#0f172a', display: 'block', marginBottom: '8px'}}>
+ {tr(lang, 'المراجع العلمية والتمريضية المعتمدة لهذا النظام (Evidence-Based Nursing References):', 'Evidence-Based Nursing & Clinical References:')}
         </b>
         <ul style={{ margin: 0, paddingInlineStart: '20px', fontSize: '0.85rem', color: '#334155', lineHeight: 1.7 }}>
           <li>

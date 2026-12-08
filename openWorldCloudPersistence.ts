@@ -96,7 +96,7 @@ export function sanitizeOpenWorldState(raw: unknown): OpenWorldSavedState {
   if (!raw || typeof raw !== 'object') return base;
   const obj = raw as Record<string, unknown>;
 
-  const xp = typeof obj.xp === 'number' && Number.isFinite(obj.xp) ? Math.max(0, obj.xp) : base.xp;
+  const xp = typeof obj.xp === 'number'&& Number.isFinite(obj.xp) ? Math.max(0, obj.xp) : base.xp;
   const visited = Array.isArray(obj.visited)
     ? Array.from(new Set(obj.visited.filter((v): v is string => typeof v === 'string')))
     : base.visited;
@@ -108,7 +108,7 @@ export function sanitizeOpenWorldState(raw: unknown): OpenWorldSavedState {
     : base.completedMissions;
 
   const activeMissionId =
-    typeof obj.activeMissionId === 'string' &&
+    typeof obj.activeMissionId === 'string'&&
     NURSING_SHIFT_MISSIONS.some((m) => m.id === obj.activeMissionId)
       ? obj.activeMissionId
       : base.activeMissionId;
@@ -130,7 +130,7 @@ export function sanitizeOpenWorldState(raw: unknown): OpenWorldSavedState {
     : base.inventory;
 
   const carriedItemId =
-    typeof obj.carriedItemId === 'string' ? (obj.carriedItemId as EquipmentId) : null;
+    typeof obj.carriedItemId === 'string'? (obj.carriedItemId as EquipmentId) : null;
 
   const placedItems: Record<string, EquipmentId[]> = {};
   if (obj.placedItems && typeof obj.placedItems === 'object') {
@@ -150,10 +150,10 @@ export function sanitizeOpenWorldState(raw: unknown): OpenWorldSavedState {
         patientStates[ptId] = {
           ...patientStates[ptId],
           visualState:
-            savedPt.visualState === 'resting' ||
-            savedPt.visualState === 'sitting' ||
-            savedPt.visualState === 'waiting' ||
-            savedPt.visualState === 'distress' ||
+            savedPt.visualState === 'resting'||
+            savedPt.visualState === 'sitting'||
+            savedPt.visualState === 'waiting'||
+            savedPt.visualState === 'distress'||
             savedPt.visualState === 'stabilized'
               ? savedPt.visualState
               : patientStates[ptId].visualState,
@@ -199,21 +199,21 @@ export function sanitizeOpenWorldState(raw: unknown): OpenWorldSavedState {
   let posZ = base.position.z;
   if (obj.position && typeof obj.position === 'object') {
     const p = obj.position as Record<string, unknown>;
-    if (typeof p.x === 'number' && Number.isFinite(p.x)) {
+    if (typeof p.x === 'number'&& Number.isFinite(p.x)) {
       posX = Math.max(-44, Math.min(44, p.x));
     }
-    if (typeof p.z === 'number' && Number.isFinite(p.z)) {
+    if (typeof p.z === 'number'&& Number.isFinite(p.z)) {
       posZ = Math.max(-44, Math.min(44, p.z));
     }
   }
 
   const rotationY =
-    typeof obj.rotationY === 'number' && Number.isFinite(obj.rotationY)
+    typeof obj.rotationY === 'number'&& Number.isFinite(obj.rotationY)
       ? obj.rotationY
       : base.rotationY;
 
   const updatedAt =
-    typeof obj.updatedAt === 'string' ? obj.updatedAt : new Date().toISOString();
+    typeof obj.updatedAt === 'string'? obj.updatedAt : new Date().toISOString();
 
   return {
     version: 3,
@@ -288,7 +288,7 @@ export function mergeOpenWorldStates(
         allergyFlagged: a.allergyFlagged || b.allergyFlagged,
         medicationAdministered: a.medicationAdministered || b.medicationAdministered,
         visualState:
-          a.visualState === 'stabilized' || b.visualState === 'stabilized'
+          a.visualState === 'stabilized'|| b.visualState === 'stabilized'
             ? 'stabilized'
             : a.visualState,
       };

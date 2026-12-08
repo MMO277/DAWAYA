@@ -32,7 +32,7 @@ export interface RolePermissionMatrix {
 
 export function getRolePermissions(role: string | null | undefined): RolePermissionMatrix {
   const r = (role || '').toLowerCase();
-  if (r === 'owner' || r === 'super_admin' || r === 'admin') {
+  if (r === 'owner'|| r === 'super_admin'|| r === 'admin') {
     return {
       canViewDashboard: true,
       canCreateDraft: true,
@@ -46,7 +46,7 @@ export function getRolePermissions(role: string | null | undefined): RolePermiss
       canViewAuditLogs: true,
     };
   }
-  if (r === 'reviewer' || r === 'regional_manager') {
+  if (r === 'reviewer'|| r === 'regional_manager') {
     return {
       canViewDashboard: true,
       canCreateDraft: true,
@@ -60,7 +60,7 @@ export function getRolePermissions(role: string | null | undefined): RolePermiss
       canViewAuditLogs: true,
     };
   }
-  if (r === 'editor' || r === 'pharmacy_owner' || r === 'pharmacy_manager') {
+  if (r === 'editor'|| r === 'pharmacy_owner'|| r === 'pharmacy_manager') {
     return {
       canViewDashboard: true,
       canCreateDraft: true,
@@ -105,11 +105,11 @@ export function getRolePermissions(role: string | null | undefined): RolePermiss
 // ============================================================================
 // STATUS SEPARATION (STRICTLY INDEPENDENT)
 // ============================================================================
-export type PartnershipStatus = 'draft' | 'pending' | 'active' | 'inactive' | 'suspended' | 'expired' | 'archived';
-export type VerificationStatus = 'unverified' | 'pending_verification' | 'verified' | 'revoked';
-export type PublicationStatus = 'draft' | 'scheduled' | 'published' | 'hidden' | 'archived';
-export type VisibilityStatus = 'hidden' | 'visible' | 'temporarily_suspended' | 'scheduled_campaign';
-export type ApiIntegrationStatus = 'none' | 'manual_only' | 'external_link_only' | 'configured_pending' | 'active_healthy' | 'degraded' | 'disabled';
+export type PartnershipStatus = 'draft'| 'pending'| 'active'| 'inactive'| 'suspended'| 'expired'| 'archived';
+export type VerificationStatus = 'unverified'| 'pending_verification'| 'verified'| 'revoked';
+export type PublicationStatus = 'draft'| 'scheduled'| 'published'| 'hidden'| 'archived';
+export type VisibilityStatus = 'hidden'| 'visible'| 'temporarily_suspended'| 'scheduled_campaign';
+export type ApiIntegrationStatus = 'none'| 'manual_only'| 'external_link_only'| 'configured_pending'| 'active_healthy'| 'degraded'| 'disabled';
 
 export type IntegrationMethodType =
   | 'external_website_link'
@@ -188,7 +188,7 @@ export interface PartnerVisibilitySettings {
 
   // D. Display Priority (Never overrides clinical safety)
   displayOrder: number;
-  priorityLevel: 'normal' | 'high' | 'featured' | 'top_partner';
+  priorityLevel: 'normal'| 'high'| 'featured'| 'top_partner';
   featuredPlacement: boolean;
   recommendedStatus: boolean;
   homepagePriority: number;
@@ -212,7 +212,7 @@ export interface PartnerVisibilitySettings {
 // ============================================================================
 // DISPLAY CUSTOMIZATION SETTINGS
 // ============================================================================
-export type PartnerCardTheme = 'standard_medical' | 'featured_teal' | 'compact_directory' | 'highlight_navy';
+export type PartnerCardTheme = 'standard_medical'| 'featured_teal'| 'compact_directory'| 'highlight_navy';
 
 export interface PartnerDisplayCustomization {
   cardDesign: PartnerCardTheme;
@@ -341,7 +341,7 @@ export interface PartnerFullAdminRecord extends PartnerPublicRecord {
 // ============================================================================
 // PHARMACY & PARTNER BRANCHES (`partnerBranches`)
 // ============================================================================
-export type BranchStatus = 'active' | 'inactive' | 'temporarily_closed' | 'draft';
+export type BranchStatus = 'active'| 'inactive'| 'temporarily_closed'| 'draft';
 
 export interface PartnerBranchRecord {
   id: string;
@@ -2736,7 +2736,7 @@ export const DEFAULT_PARTNER_CATEGORIES: PartnerCategoryRecord[] = [
     nameEn: 'Healthcare Organizations',
     descriptionAr: 'النقابات الطبية والصيدلانية والجمعيات العلمية ومبادرات ترشيد المضادات الحيوية.',
     descriptionEn: 'Medical syndicates, scientific societies, and AMR stewardship organizations.',
-    icon: '🏛️',
+    icon: '🏛',
     color: '#0f766e',
     displayOrder: 9,
     active: true,
@@ -2812,38 +2812,38 @@ export const PLACEMENT_LOCATION_LABELS: Record<PlacementLocationId, Bi> = {
 };
 
 export const PARTNERSHIP_STATUS_LABELS: Record<PartnershipStatus, Bi & { color: string; bg: string }> = {
-  draft: { ar: 'مسودة (Draft)', en: 'Draft', color: '#475569', bg: '#f1f5f9' },
-  pending: { ar: 'قيد المراجعة (Pending)', en: 'Pending Approval', color: '#b45309', bg: '#fef3c7' },
-  active: { ar: 'شريك نشط (Active)', en: 'Active Partner', color: '#166534', bg: '#dcfce7' },
-  inactive: { ar: 'غير نشط (Inactive)', en: 'Inactive', color: '#64748b', bg: '#e2e8f0' },
-  suspended: { ar: 'موقوف مؤقتاً (Suspended)', en: 'Suspended', color: '#991b1b', bg: '#fee2e2' },
-  expired: { ar: 'منتهي الصلاحية (Expired)', en: 'Expired', color: '#9a3412', bg: '#ffedd5' },
-  archived: { ar: 'مؤرشف (Archived)', en: 'Archived', color: '#334155', bg: '#cbd5e1' },
+  draft: { ar: 'مسودة (Draft)', en: 'Draft', color: '#475569', bg: '#f1f5f9'},
+  pending: { ar: 'قيد المراجعة (Pending)', en: 'Pending Approval', color: '#b45309', bg: '#fef3c7'},
+  active: { ar: 'شريك نشط (Active)', en: 'Active Partner', color: '#166534', bg: '#dcfce7'},
+  inactive: { ar: 'غير نشط (Inactive)', en: 'Inactive', color: '#64748b', bg: '#e2e8f0'},
+  suspended: { ar: 'موقوف مؤقتاً (Suspended)', en: 'Suspended', color: '#991b1b', bg: '#fee2e2'},
+  expired: { ar: 'منتهي الصلاحية (Expired)', en: 'Expired', color: '#9a3412', bg: '#ffedd5'},
+  archived: { ar: 'مؤرشف (Archived)', en: 'Archived', color: '#334155', bg: '#cbd5e1'},
 };
 
 export const VERIFICATION_STATUS_LABELS: Record<VerificationStatus, Bi & { color: string; bg: string }> = {
-  unverified: { ar: 'غير موثق بعد', en: 'Unverified', color: '#64748b', bg: '#f1f5f9' },
-  pending_verification: { ar: 'قيد التحقق من التراخيص', en: 'Pending Verification', color: '#b45309', bg: '#fef3c7' },
+  unverified: { ar: 'غير موثق بعد', en: 'Unverified', color: '#64748b', bg: '#f1f5f9'},
+  pending_verification: { ar: 'قيد التحقق من التراخيص', en: 'Pending Verification', color: '#b45309', bg: '#fef3c7'},
   verified: { ar:'جهة مرخصة وموثقة', en:'Verified Organization', color:'#0369a1', bg:'#e0f2fe'},
-  revoked: { ar: 'تم إلغاء التوثيق', en: 'Verification Revoked', color: '#991b1b', bg: '#fee2e2' },
+  revoked: { ar: 'تم إلغاء التوثيق', en: 'Verification Revoked', color: '#991b1b', bg: '#fee2e2'},
 };
 
 export const PUBLICATION_STATUS_LABELS: Record<PublicationStatus, Bi & { color: string; bg: string }> = {
-  draft: { ar: 'مسودة غير منشورة (Draft)', en: 'Unpublished Draft', color: '#475569', bg: '#f1f5f9' },
-  scheduled: { ar: 'مجدول للنشر (Scheduled)', en: 'Scheduled Publication', color: '#6d28d9', bg: '#ede9fe' },
-  published: { ar: 'منشور للجمهور (Published)', en: 'Published Live', color: '#15803d', bg: '#dcfce7' },
-  hidden: { ar: 'مخفي من الموقع العام (Hidden)', en: 'Hidden from Public', color: '#b45309', bg: '#fef3c7' },
-  archived: { ar: 'مؤرشف (Archived)', en: 'Archived', color: '#334155', bg: '#e2e8f0' },
+  draft: { ar: 'مسودة غير منشورة (Draft)', en: 'Unpublished Draft', color: '#475569', bg: '#f1f5f9'},
+  scheduled: { ar: 'مجدول للنشر (Scheduled)', en: 'Scheduled Publication', color: '#6d28d9', bg: '#ede9fe'},
+  published: { ar: 'منشور للجمهور (Published)', en: 'Published Live', color: '#15803d', bg: '#dcfce7'},
+  hidden: { ar: 'مخفي من الموقع العام (Hidden)', en: 'Hidden from Public', color: '#b45309', bg: '#fef3c7'},
+  archived: { ar: 'مؤرشف (Archived)', en: 'Archived', color: '#334155', bg: '#e2e8f0'},
 };
 
 export const INTEGRATION_METHOD_LABELS: Record<IntegrationMethodType, Bi> = {
-  external_website_link: { ar: 'رابط الموقع الرسمي الخارجي فقط', en: 'External Official Website Link' },
-  external_ordering_link: { ar: 'رابط طلب خارجي مباشر ومعتمد', en: 'Authorized External Ordering Link' },
-  manual_partner_info: { ar: 'إدارة يدوية لبيانات الشريك والفروع', en: 'Manual Partner & Branch Information' },
-  manual_availability: { ar: 'إدارة يدوية لحالة التوفر والأسعار الموثقة', en: 'Manually Managed Verified Availability' },
-  authorized_api: { ar: 'ربط برمجي معتمد (Authorized REST API)', en: 'Authorized API Integration' },
-  authorized_webhook: { ar: 'ربط إشعارات فوري (Authorized Webhook)', en: 'Authorized Webhook Integration' },
-  custom_adapter: { ar: 'محول برمجي مخصص (Custom Provider Adapter)', en: 'Custom Provider Integration Adapter' },
+  external_website_link: { ar: 'رابط الموقع الرسمي الخارجي فقط', en: 'External Official Website Link'},
+  external_ordering_link: { ar: 'رابط طلب خارجي مباشر ومعتمد', en: 'Authorized External Ordering Link'},
+  manual_partner_info: { ar: 'إدارة يدوية لبيانات الشريك والفروع', en: 'Manual Partner & Branch Information'},
+  manual_availability: { ar: 'إدارة يدوية لحالة التوفر والأسعار الموثقة', en: 'Manually Managed Verified Availability'},
+  authorized_api: { ar: 'ربط برمجي معتمد (Authorized REST API)', en: 'Authorized API Integration'},
+  authorized_webhook: { ar: 'ربط إشعارات فوري (Authorized Webhook)', en: 'Authorized Webhook Integration'},
+  custom_adapter: { ar: 'محول برمجي مخصص (Custom Provider Adapter)', en: 'Custom Provider Integration Adapter'},
 };
 
 // ============================================================================
@@ -3010,13 +3010,13 @@ export const PHARMACY_APPLICATION_STATUS_LABELS: Record<
   PharmacyApplicationStatus,
   { ar: string; en: string; color: string; bg: string }
 > = {
-  draft: { ar: 'مسودة', en: 'Draft', color: '#475569', bg: '#f1f5f9' },
-  pending_review: { ar: 'قيد المراجعة الأولية', en: 'Pending Review', color: '#b45309', bg: '#fef3c7' },
-  under_verification: { ar: 'جاري فحص التراخيص والوثائق', en: 'Under Verification', color: '#0369a1', bg: '#e0f2fe' },
-  approved: { ar: 'معتمدة ومفعلة بالشبكة', en: 'Approved & Active', color: '#15803d', bg: '#dcfce7' },
-  rejected: { ar: 'مرفوضة', en: 'Rejected', color: '#b91c1c', bg: '#fee2e2' },
-  suspended: { ar: 'موقوفة مؤقتاً', en: 'Suspended', color: '#9a3412', bg: '#ffedd5' },
-  archived: { ar: 'مؤرشفة', en: 'Archived', color: '#64748b', bg: '#e2e8f0' },
+  draft: { ar: 'مسودة', en: 'Draft', color: '#475569', bg: '#f1f5f9'},
+  pending_review: { ar: 'قيد المراجعة الأولية', en: 'Pending Review', color: '#b45309', bg: '#fef3c7'},
+  under_verification: { ar: 'جاري فحص التراخيص والوثائق', en: 'Under Verification', color: '#0369a1', bg: '#e0f2fe'},
+  approved: { ar: 'معتمدة ومفعلة بالشبكة', en: 'Approved & Active', color: '#15803d', bg: '#dcfce7'},
+  rejected: { ar: 'مرفوضة', en: 'Rejected', color: '#b91c1c', bg: '#fee2e2'},
+  suspended: { ar: 'موقوفة مؤقتاً', en: 'Suspended', color: '#9a3412', bg: '#ffedd5'},
+  archived: { ar: 'مؤرشفة', en: 'Archived', color: '#64748b', bg: '#e2e8f0'},
 };
 
 export interface PharmacyVerificationHistoryEntry {
@@ -3059,7 +3059,7 @@ export interface PharmacyRegistrationApplication {
   logoUrl?: string;
   licenseDocumentUrl: string;
   syndicateCardUrl?: string;
-  requestedModel: 'independent_partner' | 'dawaya_franchise';
+  requestedModel: 'independent_partner'| 'dawaya_franchise';
   status: PharmacyApplicationStatus;
   adminDecisionReasonAr?: string;
   requestedInfoNoteAr?: string;
@@ -3079,10 +3079,10 @@ export const PHARMACY_STOCK_STATUS_LABELS: Record<
   PharmacyStockStatus,
   { ar: string; en: string; color: string; bg: string }
 > = {
-  available: { ar: 'متوفر بالصيدلية', en: 'Available in Stock', color: '#15803d', bg: '#dcfce7' },
-  low_stock: { ar: 'كمية محدودة (أوشك على النفاد)', en: 'Low Stock', color: '#b45309', bg: '#fef3c7' },
-  out_of_stock: { ar: 'غير متوفر حالياً', en: 'Out of Stock', color: '#b91c1c', bg: '#fee2e2' },
-  unconfirmed: { ar: 'التوفر غير مؤكد (يتطلب استفسار)', en: 'Availability Unconfirmed', color: '#475569', bg: '#f1f5f9' },
+  available: { ar: 'متوفر بالصيدلية', en: 'Available in Stock', color: '#15803d', bg: '#dcfce7'},
+  low_stock: { ar: 'كمية محدودة (أوشك على النفاد)', en: 'Low Stock', color: '#b45309', bg: '#fef3c7'},
+  out_of_stock: { ar: 'غير متوفر حالياً', en: 'Out of Stock', color: '#b91c1c', bg: '#fee2e2'},
+  unconfirmed: { ar: 'التوفر غير مؤكد (يتطلب استفسار)', en: 'Availability Unconfirmed', color: '#475569', bg: '#f1f5f9'},
 };
 
 export interface PharmacyInventoryItem {
@@ -3115,7 +3115,7 @@ export interface PharmacyAuthorizedEmployee {
   fullName: string;
   email: string;
   phone: string;
-  role: 'pharmacy_manager' | 'pharmacist' | 'employee';
+  role: 'pharmacy_manager'| 'pharmacist'| 'employee';
   syndicateNumber?: string;
   canManageInventory: boolean;
   canConfirmOrders: boolean;
@@ -3138,14 +3138,14 @@ export const CUSTOMER_ORDER_STATUS_LABELS: Record<
   CustomerOrderLifecycleStatus,
   { ar: string; en: string; color: string; bg: string }
 > = {
-  new_order: { ar: 'طلب جديد (بانتظار قبول الصيدلية)', en: 'New Order (Awaiting Pharmacy Acceptance)', color: '#0369a1', bg: '#e0f2fe' },
-  pharmacy_confirmation: { ar: 'تم قبول وتأكيد الطلب من الصيدلية', en: 'Confirmed by Pharmacy', color: '#0d9488', bg: '#ccfbf1' },
-  preparing: { ar: 'جاري تحضير ومراجعة الدواء صيدلانياً', en: 'Preparing Medication', color: '#b45309', bg: '#fef3c7' },
-  ready_for_delivery: { ar: 'جاهز للتوصيل / الاستلام', en: 'Ready for Delivery / Pickup', color: '#4f46e5', bg: '#e0e7ff' },
-  out_for_delivery: { ar: 'مع مندوب التوصيل في الطريق إليك', en: 'Out for Delivery', color: '#7c3aed', bg: '#ede9fe' },
-  delivered: { ar: 'تم التسليم بنجاح', en: 'Delivered', color: '#15803d', bg: '#dcfce7' },
-  cancelled: { ar: 'ملغى من العميل', en: 'Cancelled', color: '#64748b', bg: '#f1f5f9' },
-  rejected: { ar: 'معتذر عنه / مرفوض من الصيدلية', en: 'Rejected by Pharmacy', color: '#b91c1c', bg: '#fee2e2' },
+  new_order: { ar: 'طلب جديد (بانتظار قبول الصيدلية)', en: 'New Order (Awaiting Pharmacy Acceptance)', color: '#0369a1', bg: '#e0f2fe'},
+  pharmacy_confirmation: { ar: 'تم قبول وتأكيد الطلب من الصيدلية', en: 'Confirmed by Pharmacy', color: '#0d9488', bg: '#ccfbf1'},
+  preparing: { ar: 'جاري تحضير ومراجعة الدواء صيدلانياً', en: 'Preparing Medication', color: '#b45309', bg: '#fef3c7'},
+  ready_for_delivery: { ar: 'جاهز للتوصيل / الاستلام', en: 'Ready for Delivery / Pickup', color: '#4f46e5', bg: '#e0e7ff'},
+  out_for_delivery: { ar: 'مع مندوب التوصيل في الطريق إليك', en: 'Out for Delivery', color: '#7c3aed', bg: '#ede9fe'},
+  delivered: { ar: 'تم التسليم بنجاح', en: 'Delivered', color: '#15803d', bg: '#dcfce7'},
+  cancelled: { ar: 'ملغى من العميل', en: 'Cancelled', color: '#64748b', bg: '#f1f5f9'},
+  rejected: { ar: 'معتذر عنه / مرفوض من الصيدلية', en: 'Rejected by Pharmacy', color: '#b91c1c', bg: '#fee2e2'},
 };
 
 export interface CustomerDeliveryAddress {
@@ -3171,16 +3171,16 @@ export interface FranchiseContractRecord {
   legalLicenseVerified: boolean;
   syndicateApprovalRef: string;
   initialFranchiseFeeEgp: number;
-  subscriptionCycle: 'monthly' | 'annual';
+  subscriptionCycle: 'monthly'| 'annual';
   subscriptionFeeEgp: number;
   royaltyPercentage: number; // Configurable %
   marketingContributionPct: number; // Configurable %
   startDateYYYYMMDD: string;
   endDateYYYYMMDD: string;
-  renewalStatus: 'active' | 'pending_renewal' | 'expired' | 'terminated';
+  renewalStatus: 'active'| 'pending_renewal'| 'expired'| 'terminated';
   totalReportedSalesEgp: number;
   totalPaidFeesEgp: number;
   outstandingBalanceEgp: number;
-  overdueStatus: 'current' | 'due_soon' | 'overdue';
+  overdueStatus: 'current'| 'due_soon'| 'overdue';
   updatedAtIso: string;
 }

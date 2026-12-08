@@ -3,13 +3,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 /**
  * Gaming Mode & Automatic Landscape Orientation Controller for 3D Simulations & Bacteria Hunter.
  *
- * - `enter()` activates the immersive viewport layout immediately and, when called from a user gesture
+ * - `enter()`activates the immersive viewport layout immediately and, when called from a user gesture
  *   (or when `opts.native !== false`), requests browser fullscreen first and then attempts
  *   `screen.orientation.lock('landscape')`.
  * - If native fullscreen or native orientation lock is rejected or unsupported (e.g. iOS Safari or
  *   restricted mobile WebViews), the CSS auto-landscape viewport fallback rotates the game interface
- *   cleanly without blocking gameplay behind a "rotate your phone" dead-end screen.
- * - While active, `html` gets the `bh-gaming` class (hides the floating assistant/SOS widget and locks
+ *   cleanly without blocking gameplay behind a "rotate your phone"dead-end screen.
+ * - While active, `html`gets the `bh-gaming`class (hides the floating assistant/SOS widget and locks
  *   page scroll). Both fullscreen, orientation lock, and DOM classes are restored on exit/unmount.
  */
 
@@ -76,12 +76,12 @@ export function unlockOrientation(): void {
  * When true, pointer/touch deltas (clientX, clientY) should be transformed into the rotated container's local axes.
  */
 export function isCssPortraitRotatedFallback(): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+  if (typeof window === 'undefined'|| typeof window.matchMedia !== 'function') return false;
   return window.matchMedia('(orientation: portrait) and (max-width: 900px) and (pointer: coarse)').matches;
 }
 
 /**
- * Maps screen-space delta `(rawDx, rawDy)` into the game container's local coordinate axes,
+ * Maps screen-space delta `(rawDx, rawDy)`into the game container's local coordinate axes,
  * accounting for the 90-degree clockwise CSS rotation fallback when the physical device is in portrait.
  */
 export function mapScreenDeltaToLandscape(rawDx: number, rawDy: number): { dx: number; dy: number } {
@@ -132,7 +132,7 @@ export function useGamingMode(
         return true;
       }
       const req = el.requestFullscreen
-        ? el.requestFullscreen({ navigationUI: 'hide' } as FullscreenOptions)
+        ? el.requestFullscreen({ navigationUI: 'hide'} as FullscreenOptions)
         : el.webkitRequestFullscreen
           ? el.webkitRequestFullscreen()
           : undefined;
@@ -182,7 +182,7 @@ export function useGamingMode(
 
   /** True when the browser exposes a usable Fullscreen API (false on e.g. iPhone Safari). */
   const nativeSupported =
-    typeof document !== 'undefined' &&
+    typeof document !== 'undefined'&&
     Boolean(
       document.fullscreenEnabled ||
         (document as Document & { webkitFullscreenEnabled?: boolean }).webkitFullscreenEnabled,

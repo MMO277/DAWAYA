@@ -20,7 +20,7 @@ export const normalizeMedToken = (s: string): string =>
     .replace(/\s+/g, ' ')
     .trim();
 
-export type SearchMode = 'all' | 'name' | 'ingredient' | 'maker' | 'barcode';
+export type SearchMode = 'all'| 'name'| 'ingredient'| 'maker'| 'barcode';
 
 /** Search in Arabic, English, or by linear Barcode/GTIN. */
 export function searchMeds(list: Medicine[], q: string, mode: SearchMode = 'all', cls = ''): Medicine[] {

@@ -49,7 +49,7 @@ export const LISTEN_TOPICS: ListenTopic[] = [
       de: 'Was sind Antibiotika und wie wirken sie?',
     },
     icon: '💊',
-    durationEst: { ar: 'دقيقتان', en: '2 mins', de: '2 Min.' },
+    durationEst: { ar: 'دقيقتان', en: '2 mins', de: '2 Min.'},
     summary: {
       ar: 'المضادات الحيوية أدوية قوية تقتل البكتيريا الضارة أو توقف تكاثرها، ولا تؤثر إطلاقاً على الفيروسات.',
       en: 'Antibiotics are powerful medications that kill harmful bacteria or inhibit their growth; they have zero effect on viruses.',
@@ -91,7 +91,7 @@ export const LISTEN_TOPICS: ListenTopic[] = [
       de: 'Wann Antibiotika helfen und wann nicht (Bakterien vs. Viren)',
     },
     icon: '🦠',
-    durationEst: { ar: 'دقيقتان ونصف', en: '2.5 mins', de: '2,5 Min.' },
+    durationEst: { ar: 'دقيقتان ونصف', en: '2.5 mins', de: '2,5 Min.'},
     summary: {
       ar: 'الفرق الحاسم بين العدوى البكتيرية والفيروسية ولماذا لا يعالج المضاد نزلات البرد والسعال.',
       en: 'The critical difference between bacterial and viral infections and why antibiotics do not cure colds or coughs.',
@@ -132,8 +132,8 @@ export const LISTEN_TOPICS: ListenTopic[] = [
       en: 'What Is Antibiotic Resistance & Why Does It Matter?',
       de: 'Was ist Antibiotikaresistenz und warum ist sie gefährlich?',
     },
-    icon: '🛡️',
-    durationEst: { ar: 'دقيقتان', en: '2 mins', de: '2 Min.' },
+    icon: '🛡',
+    durationEst: { ar: 'دقيقتان', en: '2 mins', de: '2 Min.'},
     summary: {
       ar: 'المقاومة تعني أن البكتيريا تكتسب القدرة على هزيمة الدواء، مما يجعل الأمراض البسيطة مستعصية على العلاج.',
       en: 'Resistance means bacteria develop the ability to defeat the drugs designed to kill them, making simple infections dangerous.',
@@ -175,7 +175,7 @@ export const LISTEN_TOPICS: ListenTopic[] = [
       de: 'Sichere Anwendung & vollständiger Abschluss der Therapie',
     },
     icon: '✅',
-    durationEst: { ar: 'دقيقتان ونصف', en: '2.5 mins', de: '2,5 Min.' },
+    durationEst: { ar: 'دقيقتان ونصف', en: '2.5 mins', de: '2,5 Min.'},
     summary: {
       ar: 'لماذا يجب ألا تتوقف عن تناول الدواء عند الشعور بالتحسن، وكيف تلتزم بمواعيد الجرعات بدقة.',
       en: 'Why you must not stop antibiotics when feeling better and how to adhere strictly to scheduled dosing.',
@@ -213,11 +213,11 @@ export const LISTEN_TOPICS: ListenTopic[] = [
     id: 'cold-injection',
     title: {
       ar: 'مخاطر حقنة ومجموعة البرد الشعبية',
-      en: 'Dangers of the "Cold Shot" Mixture',
+      en: 'Dangers of the "Cold Shot"Mixture',
       de: 'Gefahren der sogenannten „3-in-1-Erkältungsspritze“',
     },
-    icon: '⚠️',
-    durationEst: { ar: 'دقيقتان', en: '2 mins', de: '2 Min.' },
+    icon: '⚠',
+    durationEst: { ar: 'دقيقتان', en: '2 mins', de: '2 Min.'},
     summary: {
       ar: 'تحذير طبي عاجل من خلطة البرد الشعبية وأضرارها البالغة على الكلى والمناعة.',
       en: 'Urgent clinical warning regarding the popular OTC cold injection and its severe renal and immune risks.',
@@ -228,7 +228,7 @@ export const LISTEN_TOPICS: ListenTopic[] = [
         id: 'p1',
         text: {
           ar: 'حقنة البرد أو مجموعة البرد الشعبية المنتشرة في الصيدليات، والتي تخلط مضاداً حيوياً مع كورتيزون ومسكن قوي، هي ممارسة خاطئة وخطيرة جداً ومحرمة طبياً.',
-          en: 'The popular "cold injection" or cold pack mixing an antibiotic with a corticosteroid and high-dose NSAID is dangerous and medically irrational.',
+          en: 'The popular "cold injection"or cold pack mixing an antibiotic with a corticosteroid and high-dose NSAID is dangerous and medically irrational.',
           de: 'Die verbreitete „Erkältungsspritze“, bei der ein Antibiotikum mit Kortison und einem starken Schmerzmittel gemischt wird, ist medizinisch unbegründet und lebensgefährlich.',
         },
       },
@@ -259,7 +259,7 @@ export const LISTEN_TOPICS: ListenTopic[] = [
       de: 'Häufige Nebenwirkungen & richtiges Verhalten',
     },
     icon: '🥣',
-    durationEst: { ar: 'دقيقتان ونصف', en: '2.5 mins', de: '2,5 Min.' },
+    durationEst: { ar: 'دقيقتان ونصف', en: '2.5 mins', de: '2,5 Min.'},
     summary: {
       ar: 'كيف تتعامل مع اضطراب المعدة والإسهال الخفيف ودور الزبادي والبروبيوتيك.',
       en: 'Managing mild stomach upset, diarrhea, and the restorative role of yogurt and probiotics.',
@@ -301,7 +301,7 @@ export const LISTEN_TOPICS: ListenTopic[] = [
       de: 'Notfall-Warnzeichen: Wann Sie sofort den Notruf wählen müssen',
     },
     icon: '🚨',
-    durationEst: { ar: 'دقيقة ونصف', en: '1.5 mins', de: '1,5 Min.' },
+    durationEst: { ar: 'دقيقة ونصف', en: '1.5 mins', de: '1,5 Min.'},
     summary: {
       ar: 'أعراض الصدمة التحسسية الحادة التي تتطلب التوجه للطوارئ والاتصال بالإسعاف (123) على الفور.',
       en: 'Acute anaphylactic warning signs requiring immediate emergency medical care and ambulance call (123).',
@@ -348,7 +348,7 @@ export const LISTEN_TOPICS: ListenTopic[] = [
       de: 'Richtige Lagerung von Medikamenten & Suspensionen',
     },
     icon: '🧊',
-    durationEst: { ar: 'دقيقتان', en: '2 mins', de: '2 Min.' },
+    durationEst: { ar: 'دقيقتان', en: '2 mins', de: '2 Min.'},
     summary: {
       ar: 'كيف تحفظ المضاد الحيوي الشراب للأطفال في الثلاجة وصلاحيته المحدودة، والتخلص الآمن من البقايا.',
       en: 'Storing pediatric antibiotic oral suspensions in the refrigerator, strict shelf-life, and safe disposal.',

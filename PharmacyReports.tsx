@@ -5,12 +5,12 @@ import { DawayaCommerceOrder, LostDemandEntry } from './dawayaCommerceStore';
  * Pharmacy sales report, built only from real order data the pharmacy already has.
  *
  * Money is counted when the order was handed over (delivered / partial_return / returned),
- * because that is when the cash is collected. `collectedCash` on those orders is already
+ * because that is when the cash is collected. `collectedCash`on those orders is already
  * net of whatever the courier returned, so returns are not subtracted twice.
  */
 export const HANDED_OVER_STATUSES = ['delivered', 'partial_return', 'returned'] as const;
 
-export type ReportRange = 'today' | '7d' | '30d' | 'all';
+export type ReportRange = 'today'| '7d'| '30d'| 'all';
 
 export interface ReportLine {
   medName: string;
@@ -46,7 +46,7 @@ function rangeStart(range: ReportRange, now: number): number {
     d.setHours(0, 0, 0, 0);
     return d.getTime();
   }
-  return now - (range === '7d' ? 7 : 30) * DAY;
+  return now - (range === '7d'? 7 : 30) * DAY;
 }
 
 export function buildPharmacyReport(params: {
@@ -58,7 +58,7 @@ export function buildPharmacyReport(params: {
 }): PharmacyReport {
   const now = params.now ?? Date.now();
   const from = rangeStart(params.range, now);
-  const label = params.range === 'today' ? 'النهاردة' : params.range === '7d' ? 'آخر ٧ أيام' : params.range === '30d' ? 'آخر ٣٠ يوم' : 'كل الفترة';
+  const label = params.range === 'today'? 'النهاردة': params.range === '7d'? 'آخر ٧ أيام': params.range === '30d'? 'آخر ٣٠ يوم': 'كل الفترة';
 
   const inRange = (params.orders || []).filter((o) => {
     if (!o || o.pharmacyId !== params.pharmacyId) return false;
@@ -138,7 +138,7 @@ export function buildPharmacyReport(params: {
 
 function csvCell(v: unknown): string {
   const s = String(v ?? '');
-  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"`: s;
 }
 
 /** One row per delivered line, plus a totals row the accountant can check. */
@@ -183,11 +183,11 @@ export function buildReportCsv(
     });
   rows.push(['', '', '', '', '', '', '', '', String(Math.round(net * 100) / 100), '', '']);
   void handed;
-  return '\uFEFF' + rows.map((r) => r.map(csvCell).join(',')).join('\n');
+  return '\uFEFF'+ rows.map((r) => r.map(csvCell).join(',')).join('\n');
 }
 
 export function downloadReportCsv(pharmacyName: string, csv: string): void {
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -211,36 +211,36 @@ export default function PharmacyReports({
 }) {
   const ranges: Array<{ id: ReportRange; label: string }> = useMemo(
     () => [
-      { id: 'today', label: 'النهاردة' },
-      { id: '7d', label: '٧ أيام' },
-      { id: '30d', label: '٣٠ يوم' },
-      { id: 'all', label: 'الكل' },
+      { id: 'today', label: 'النهاردة'},
+      { id: '7d', label: '٧ أيام'},
+      { id: '30d', label: '٣٠ يوم'},
+      { id: 'all', label: 'الكل'},
     ],
     []
   );
-  const box = (label: string, value: string, tone: 'good' | 'warn' | 'plain' = 'plain') => (
-    <div style={{ background: tone === 'good' ? '#ECFDF5' : tone === 'warn' ? '#FFFBEB' : '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '12px', display: 'grid', gap: '4px' }}>
+  const box = (label: string, value: string, tone: 'good'| 'warn'| 'plain'= 'plain') => (
+    <div style={{ background: tone === 'good'? '#ECFDF5': tone === 'warn'? '#FFFBEB': '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '12px', display: 'grid', gap: '4px'}}>
       <span style={{ fontSize: '0.74rem', color: '#475569', fontWeight: 800 }}>{label}</span>
-      <strong style={{ fontSize: '1.05rem', color: tone === 'good' ? '#065F46' : tone === 'warn' ? '#92400E' : '#0D1F38' }}>{value}</strong>
+      <strong style={{ fontSize: '1.05rem', color: tone === 'good'? '#065F46': tone === 'warn'? '#92400E': '#0D1F38'}}>{value}</strong>
     </div>
   );
 
   return (
-    <div style={{ display: 'grid', gap: '12px' }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+    <div style={{ display: 'grid', gap: '12px'}}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
         <div>
-          <strong style={{ fontSize: '0.92rem', color: '#0D1F38' }}>تقرير البيع والمرتجعات والنواقص</strong>
+          <strong style={{ fontSize: '0.92rem', color: '#0D1F38'}}>تقرير البيع والمرتجعات والنواقص</strong>
           <div style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 700 }}>
             من طلبات الصيدلية الحقيقية — الفلوس بتتحسب وقت التسليم، والمرتجع متخصوم منه.
           </div>
         </div>
-        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap'}}>
           {ranges.map((r) => (
             <button
               key={r.id}
               type="button"
               onClick={() => onRange(r.id)}
-              style={{ border: 'none', borderRadius: '9px', padding: '7px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer', background: range === r.id ? '#138866' : '#F1F5F9', color: range === r.id ? '#FFFFFF' : '#334155' }}
+              style={{ border: 'none', borderRadius: '9px', padding: '7px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer', background: range === r.id ? '#138866': '#F1F5F9', color: range === r.id ? '#FFFFFF': '#334155'}}
             >
               {r.label}
             </button>
@@ -248,54 +248,54 @@ export default function PharmacyReports({
           <button
             type="button"
             onClick={onExport}
-            style={{ border: '1px solid #138866', borderRadius: '9px', padding: '7px 12px', fontSize: '0.76rem', fontWeight: 900, cursor: 'pointer', background: '#FFFFFF', color: '#0F6E52' }}
+            style={{ border: '1px solid #138866', borderRadius: '9px', padding: '7px 12px', fontSize: '0.76rem', fontWeight: 900, cursor: 'pointer', background: '#FFFFFF', color: '#0F6E52'}}
           >
             تصدير CSV
           </button>
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '8px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '8px'}}>
         {box('صافي البيع', `${report.netSales} ج.م`, 'good')}
         {box('إجمالي المحصّل', `${report.grossSales} ج.م`)}
-        {box('مرتجعات', `${report.returnsValue} ج.م`, report.returnsValue > 0 ? 'warn' : 'plain')}
+        {box('مرتجعات', `${report.returnsValue} ج.م`, report.returnsValue > 0 ? 'warn': 'plain')}
         {box('طلبات اتسلمت', String(report.deliveredOrders))}
-        {box('بانتظار موافقة العميل', String(report.awaitingCustomer), report.awaitingCustomer > 0 ? 'warn' : 'plain')}
+        {box('بانتظار موافقة العميل', String(report.awaitingCustomer), report.awaitingCustomer > 0 ? 'warn': 'plain')}
         {box('رفض العميل', String(report.declined))}
         {box('اعتذار الصيدلية', String(report.rejected))}
-        {box('نواقص مسجّلة', `${report.shortageLines} سطر / ${report.shortageQty} علبة`, report.shortageLines > 0 ? 'warn' : 'plain')}
+        {box('نواقص مسجّلة', `${report.shortageLines} سطر / ${report.shortageQty} علبة`, report.shortageLines > 0 ? 'warn': 'plain')}
         {box(
           'تقييم العملاء',
-          report.ratedOrders > 0 ? `${report.ratingAverage} / ٥ (${report.ratedOrders} طلب)` : 'لسه محدش قيّم',
-          report.ratedOrders > 0 && report.ratingAverage >= 4 ? 'good' : report.ratedOrders > 0 ? 'warn' : 'plain'
+          report.ratedOrders > 0 ? `${report.ratingAverage} / ٥ (${report.ratedOrders} طلب)`: 'لسه محدش قيّم',
+          report.ratedOrders > 0 && report.ratingAverage >= 4 ? 'good': report.ratedOrders > 0 ? 'warn': 'plain'
         )}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '10px' }}>
-        <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '12px' }}>
-          <strong style={{ fontSize: '0.84rem', color: '#0D1F38' }}>الأكثر بيعًا ({report.rangeLabel})</strong>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '10px'}}>
+        <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '12px'}}>
+          <strong style={{ fontSize: '0.84rem', color: '#0D1F38'}}>الأكثر بيعًا ({report.rangeLabel})</strong>
           {report.topMedicines.length === 0 ? (
-            <div style={{ fontSize: '0.78rem', color: '#64748B', fontWeight: 700, marginTop: '6px' }}>مفيش مبيعات في الفترة دي.</div>
+            <div style={{ fontSize: '0.78rem', color: '#64748B', fontWeight: 700, marginTop: '6px'}}>مفيش مبيعات في الفترة دي.</div>
           ) : (
-            <div style={{ display: 'grid', gap: '5px', marginTop: '8px' }}>
+            <div style={{ display: 'grid', gap: '5px', marginTop: '8px'}}>
               {report.topMedicines.map((m) => (
-                <div key={m.medName} style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', fontSize: '0.78rem', background: '#F8FAFC', borderRadius: '8px', padding: '6px 9px' }}>
-                  <span style={{ fontWeight: 800, color: '#0D1F38' }}>{m.medName}</span>
+                <div key={m.medName} style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', fontSize: '0.78rem', background: '#F8FAFC', borderRadius: '8px', padding: '6px 9px'}}>
+                  <span style={{ fontWeight: 800, color: '#0D1F38'}}>{m.medName}</span>
                   <span style={{ color: '#475569', fontWeight: 700 }}>{m.qty} × = {Math.round(m.value * 100) / 100} ج.م</span>
                 </div>
               ))}
             </div>
           )}
         </div>
-        <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '12px' }}>
-          <strong style={{ fontSize: '0.84rem', color: '#0D1F38' }}>أكتر حاجة ناقصة (طلبات اتخصم منها)</strong>
+        <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '12px'}}>
+          <strong style={{ fontSize: '0.84rem', color: '#0D1F38'}}>أكتر حاجة ناقصة (طلبات اتخصم منها)</strong>
           {report.shortages.length === 0 ? (
-            <div style={{ fontSize: '0.78rem', color: '#64748B', fontWeight: 700, marginTop: '6px' }}>مفيش نواقص مسجّلة في الفترة دي.</div>
+            <div style={{ fontSize: '0.78rem', color: '#64748B', fontWeight: 700, marginTop: '6px'}}>مفيش نواقص مسجّلة في الفترة دي.</div>
           ) : (
-            <div style={{ display: 'grid', gap: '5px', marginTop: '8px' }}>
+            <div style={{ display: 'grid', gap: '5px', marginTop: '8px'}}>
               {report.shortages.map((s) => (
-                <div key={s.medName} style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', fontSize: '0.78rem', background: '#FFFBEB', borderRadius: '8px', padding: '6px 9px' }}>
-                  <span style={{ fontWeight: 800, color: '#92400E' }}>{s.medName}</span>
+                <div key={s.medName} style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', fontSize: '0.78rem', background: '#FFFBEB', borderRadius: '8px', padding: '6px 9px'}}>
+                  <span style={{ fontWeight: 800, color: '#92400E'}}>{s.medName}</span>
                   <span style={{ color: '#92400E', fontWeight: 700 }}>{s.qty} علبة</span>
                 </div>
               ))}

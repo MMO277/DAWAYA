@@ -11,11 +11,11 @@ import './design-system.css';
 // Nested routes (e.g. /medicine/eg-2) used to resolve relative asset and data-chunk
 // URLs against the page path, so every fetch 404'd under /medicine/. Pin a <base>
 // element to the site root (or the repo path on GitHub Pages) before anything loads.
-if (typeof document !== 'undefined' && !document.querySelector('base')) {
+if (typeof document !== 'undefined'&& !document.querySelector('base')) {
   try {
     const baseEl = document.createElement('base');
     const seg = window.location.pathname.split('/').filter(Boolean)[0];
-    baseEl.href = window.location.hostname.endsWith('.github.io') && seg ? `/${seg}/` : '/';
+    baseEl.href = window.location.hostname.endsWith('.github.io') && seg ? `/${seg}/`: '/';
     document.head.prepend(baseEl);
   } catch {
     /* ignore base injection errors */
@@ -24,13 +24,13 @@ if (typeof document !== 'undefined' && !document.querySelector('base')) {
 
 // Detect native Android/Capacitor, file://, or GitHub Pages (*.github.io) where HashRouter guarantees zero 404s on sub-routes & refreshes
 const isCapacitorNative =
-  typeof window !== 'undefined' &&
+  typeof window !== 'undefined'&&
   (Boolean((window as any).Capacitor?.isNativePlatform?.()) ||
     Boolean((window as any).AndroidAlarmBridge) ||
-    (window.location.hostname === 'localhost' && /Android/i.test(navigator.userAgent || '')));
+    (window.location.hostname === 'localhost'&& /Android/i.test(navigator.userAgent || '')));
 
 const isGitHubPages =
-  typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io');
+  typeof window !== 'undefined'&& window.location.hostname.endsWith('.github.io');
 
 // Any deployed host gets hash routing: a static host 404s a nested path before the
 // app can load, and the 404 page bounces to /#/path. With BrowserRouter the app then
@@ -41,11 +41,11 @@ const isGitHubPages =
 // _redirects serves index.html with a 200). Hash routing stays only where a static host
 // cannot do that: Capacitor native, file://, and GitHub Pages.
 const useHashRouting =
-  typeof window !== 'undefined' &&
+  typeof window !== 'undefined'&&
   (isCapacitorNative ||
     isGitHubPages ||
-    window.location.protocol === 'file:' ||
-    window.location.protocol === 'capacitor:' ||
+    window.location.protocol === 'file:'||
+    window.location.protocol === 'capacitor:'||
     window.location.protocol === 'ionic:');
 
 // Normalize /index.html and legacy #/route URLs on Web BrowserRouter (Cloudflare Pages / custom domains)
@@ -91,17 +91,17 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 );
 
 // Register Service Worker at the right scope (supports both Cloudflare root & GitHub Pages subpath)
-if ('serviceWorker' in navigator && !isCapacitorNative && window.location.protocol !== 'file:') {
+if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protocol !== 'file:') {
   const registerSw = () => {
     const firstSeg = isGitHubPages ? window.location.pathname.split('/').filter(Boolean)[0] : '';
-    const basePrefix = firstSeg ? `/${firstSeg}` : '';
+    const basePrefix = firstSeg ? `/${firstSeg}`: '';
     const swUrl = `${basePrefix}/sw.js`;
     const swScope = `${basePrefix}/`;
     navigator.serviceWorker.register(swUrl, { scope: swScope }).catch(() => {
       /* PWA is optional; ignore failures */
     });
   };
-  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  if (document.readyState === 'complete'|| document.readyState === 'interactive') {
     registerSw();
   } else {
     window.addEventListener('DOMContentLoaded', registerSw);

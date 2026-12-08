@@ -18,11 +18,11 @@ export function DawayaIconMark({
   monochrome?: boolean;
   style?: CSSProperties;
 }) {
-  const badgeFill = monochrome ? '#FFFFFF' : '#D2D1A3';
+  const badgeFill = monochrome ? '#FFFFFF': '#D2D1A3';
   const inkColor = '#101E36';
-  const heartLeft = monochrome ? '#101E36' : '#128765';
-  const heartRight = monochrome ? '#101E36' : '#0A7C5A';
-  const heartCenter = monochrome ? '#101E36' : '#055A40';
+  const heartLeft = monochrome ? '#101E36': '#128765';
+  const heartRight = monochrome ? '#101E36': '#0A7C5A';
+  const heartCenter = monochrome ? '#101E36': '#055A40';
 
   return (
     <svg
@@ -40,7 +40,7 @@ export function DawayaIconMark({
         r="98"
         fill={badgeFill}
         stroke={inkColor}
-        strokeWidth={monochrome ? '5' : '3'}
+        strokeWidth={monochrome ? '5': '3'}
         strokeOpacity={monochrome ? 0.9 : 0.25}
       />
       <g transform="translate(100, 100) scale(0.82) translate(-106, -106)">
@@ -82,10 +82,10 @@ export function DawayaIconMark({
         />
 
         {/* Earpiece Tips */}
-        <circle cx="27" cy="63" r="8" fill={inkColor} />
-        <circle cx="27" cy="105" r="8" fill={inkColor} />
+        <circle cx="27"cy="63"r="8"fill={inkColor} />
+        <circle cx="27"cy="105"r="8"fill={inkColor} />
 
-        {/* Stethoscope Tube Forming the 'D' Loop */}
+        {/* Stethoscope Tube Forming the 'D'Loop */}
         <path
           d="M 125 84 H 146 C 168.5 84, 186 101.9, 186 124 C 186 146.1, 168.5 164, 146 164 H 107"
           stroke={inkColor}
@@ -114,19 +114,19 @@ export function DawayaFullWordmark({
   style,
 }: {
   width?: number;
-  theme?: 'sage' | 'dark' | 'transparent-dark';
+  theme?: 'sage'| 'dark'| 'transparent-dark';
   style?: CSSProperties;
 }) {
   const uid = useId().replace(/:/g, '');
   const clipId = `dawayaAwayaClip_${uid}`;
   const height = Math.round((width * 200) / 640);
 
-  const isDark = theme === 'dark' || theme === 'transparent-dark';
-  const bgFill = theme === 'sage' ? '#D2D1A3' : theme === 'dark' ? '#101E36' : 'transparent';
-  const stethoscopeColor = isDark ? '#D2D1A3' : '#101E36';
-  const lettersColor = isDark ? '#FFFFFF' : '#101E36';
-  const chestFill = isDark ? '#101E36' : '#D2D1A3';
-  const subColor = isDark ? '#D2D1A3' : '#101E36';
+  const isDark = theme === 'dark'|| theme === 'transparent-dark';
+  const bgFill = theme === 'sage'? '#D2D1A3': theme === 'dark'? '#101E36': 'transparent';
+  const stethoscopeColor = isDark ? '#D2D1A3': '#101E36';
+  const lettersColor = isDark ? '#FFFFFF': '#101E36';
+  const chestFill = isDark ? '#101E36': '#D2D1A3';
+  const subColor = isDark ? '#D2D1A3': '#101E36';
 
   return (
     <svg
@@ -142,7 +142,7 @@ export function DawayaFullWordmark({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        borderRadius: theme === 'transparent-dark' ? undefined : '18px',
+        borderRadius: theme === 'transparent-dark'? undefined : '18px',
         boxShadow:
           theme === 'sage'
             ? '0 8px 24px rgba(16, 30, 54, 0.22)'
@@ -150,12 +150,12 @@ export function DawayaFullWordmark({
         ...style,
       }}
     >
-      {bgFill !== 'transparent' && (
-        <rect width="640" height="200" rx="22" fill={bgFill} />
+      {bgFill !== 'transparent'&& (
+        <rect width="640"height="200"rx="22"fill={bgFill} />
       )}
       <defs>
         <clipPath id={clipId}>
-          <rect x="0" y="58" width="640" height="70" />
+          <rect x="0"y="58"width="640"height="70"/>
         </clipPath>
       </defs>
 
@@ -168,16 +168,16 @@ export function DawayaFullWordmark({
         strokeLinecap="square"
         strokeLinejoin="miter"
       >
-        <path d="M 60 130 V 58 H 113 L 131 94 L 113 130 H 60" />
-        <path d="M 143 130 L 174 58 L 205 130" />
-        <path d="M 153 106 H 195" strokeLinecap="butt" />
-        <path d="M 208 56 L 231 128 L 256 59 L 281 128 L 304 56" />
-        <path d="M 306 130 L 337 58 L 368 130" />
-        <path d="M 316 106 H 358" strokeLinecap="butt" />
-        <path d="M 371 56 L 397 97 L 423 56" />
-        <path d="M 397 95 V 130" />
-        <path d="M 421 130 L 452 58 L 483 130" />
-        <path d="M 431 106 H 473" strokeLinecap="butt" />
+        <path d="M 60 130 V 58 H 113 L 131 94 L 113 130 H 60"/>
+        <path d="M 143 130 L 174 58 L 205 130"/>
+        <path d="M 153 106 H 195"strokeLinecap="butt"/>
+        <path d="M 208 56 L 231 128 L 256 59 L 281 128 L 304 56"/>
+        <path d="M 306 130 L 337 58 L 368 130"/>
+        <path d="M 316 106 H 358"strokeLinecap="butt"/>
+        <path d="M 371 56 L 397 97 L 423 56"/>
+        <path d="M 397 95 V 130"/>
+        <path d="M 421 130 L 452 58 L 483 130"/>
+        <path d="M 431 106 H 473"strokeLinecap="butt"/>
       </g>
 
       {/* Two-Tone Geometric Emerald Heart inside Earpieces */}
@@ -218,10 +218,10 @@ export function DawayaFullWordmark({
       />
 
       {/* Earpiece Tips */}
-      <circle cx="27" cy="63" r="8" fill={stethoscopeColor} />
-      <circle cx="27" cy="105" r="8" fill={stethoscopeColor} />
+      <circle cx="27"cy="63"r="8"fill={stethoscopeColor} />
+      <circle cx="27"cy="105"r="8"fill={stethoscopeColor} />
 
-      {/* Stethoscope Tube Forming the 'D' Loop */}
+      {/* Stethoscope Tube Forming the 'D'Loop */}
       <path
         d="M 125 84 H 146 C 168.5 84, 186 101.9, 186 124 C 186 146.1, 168.5 164, 146 164 H 107"
         stroke={stethoscopeColor}
@@ -273,14 +273,14 @@ export default function DawayaLogo({
   }
 
   if (variant === 'wordmark-card') {
-    return <DawayaFullWordmark width={Math.round(size * 6.5)} theme="sage" style={style} />;
+    return <DawayaFullWordmark width={Math.round(size * 6.5)} theme="sage"style={style} />;
   }
 
   const isLight = variant === 'light';
   const isMono = variant === 'mono';
-  const primaryTextColor = isLight || isMono ? '#101E36' : '#FFFFFF';
-  const arTextColor = isMono ? '#101E36' : isLight ? '#0A7C5A' : '#D2D1A3';
-  const taglineColor = isMono ? '#101E36' : isLight ? '#0A7C5A' : '#D2D1A3';
+  const primaryTextColor = isLight || isMono ? '#101E36': '#FFFFFF';
+  const arTextColor = isMono ? '#101E36': isLight ? '#0A7C5A': '#D2D1A3';
+  const taglineColor = isMono ? '#101E36': isLight ? '#0A7C5A': '#D2D1A3';
 
   return (
     <div
@@ -288,8 +288,8 @@ export default function DawayaLogo({
         display: 'inline-flex',
         alignItems: 'center',
         gap: `${Math.round(size * 0.26)}px`,
-        padding: variant === 'dark' || variant === 'light' ? '8px 14px' : 0,
-        borderRadius: variant === 'dark' || variant === 'light' ? '14px' : undefined,
+        padding: variant === 'dark'|| variant === 'light'? '8px 14px': 0,
+        borderRadius: variant === 'dark'|| variant === 'light'? '14px': undefined,
         background:
           variant === 'dark'
             ? '#101E36'
@@ -317,7 +317,7 @@ export default function DawayaLogo({
             letterSpacing: '0.5px',
           }}
         >
-          <span style={{ color: primaryTextColor, letterSpacing: '1.2px' }}>DAWAYA</span>
+          <span style={{ color: primaryTextColor, letterSpacing: '1.2px'}}>DAWAYA</span>
           <span style={{ color: '#D2D1A3', fontWeight: 700 }}>|</span>
           <span style={{ color: arTextColor }}>دوايا</span>
         </div>

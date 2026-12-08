@@ -6,7 +6,7 @@ import { ACTIVE_INGREDIENTS, EGYPTIAN_COMMERCIAL_PRODUCTS } from './egyptianDrug
 import { useClinicalProMode } from './clinicalProData';
 import { norm } from './search';
 
-export type PersonaType = 'all' | 'patient' | 'mother' | 'doctor';
+export type PersonaType = 'all'| 'patient'| 'mother'| 'doctor';
 
 interface SmartPersonaSwitcherProps {
   selectedPersona: PersonaType;
@@ -24,9 +24,9 @@ export function SmartPersonaSwitcher({
 
   const handleChoosePersona = (p: PersonaType) => {
     onSelectPersona(p);
-    if (p === 'doctor' && !isProMode) {
+    if (p === 'doctor'&& !isProMode) {
       setProMode(true);
-    } else if ((p === 'patient' || p === 'mother') && isProMode) {
+    } else if ((p === 'patient'|| p === 'mother') && isProMode) {
       setProMode(false);
     }
   };
@@ -70,7 +70,7 @@ export function SmartPersonaSwitcher({
 
   return (
     <div
-      dir={isAr ? 'rtl' : 'ltr'}
+      dir={isAr ? 'rtl': 'ltr'}
       style={{
         background: '#ffffff',
         border: '1.5px solid #cbd5e1',
@@ -105,8 +105,8 @@ export function SmartPersonaSwitcher({
                     ? '#0f172a'
                     : '#0d9488'
                   : '#f1f5f9',
-                color: active ? '#ffffff' : '#0f172a',
-                border: active ? '1.5px solid #0d9488' : '1px solid #e2e8f0',
+                color: active ? '#ffffff': '#0f172a',
+                border: active ? '1.5px solid #0d9488': '1px solid #e2e8f0',
                 fontWeight: 800,
                 fontSize: '0.86rem',
                 cursor: 'pointer',
@@ -124,7 +124,7 @@ export function SmartPersonaSwitcher({
         style={{
           marginTop: '8px',
           textAlign: 'center',
-          color: selectedPersona === 'doctor' ? '#0f766e' : '#475569',
+          color: selectedPersona === 'doctor'? '#0f766e': '#475569',
           fontWeight: 700,
         }}
       >
@@ -147,7 +147,7 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
+      if (e.key === 'Escape'&& isOpen) {
         onClose();
       }
     };
@@ -251,7 +251,7 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
       }}
     >
       <div
-        dir={isAr ? 'rtl' : 'ltr'}
+        dir={isAr ? 'rtl': 'ltr'}
         onClick={(e) => e.stopPropagation()}
         style={{
           width: '100%',
@@ -273,7 +273,7 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
             background: '#f8fafc',
           }}
         >
-          <span style={{ fontSize: '1.35rem' }}></span>
+          <span style={{ fontSize: '1.35rem'}}></span>
           <input
             type="text"
             autoFocus
@@ -307,17 +307,17 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
               cursor: 'pointer',
             }}
           >
-            ESC ✕
+ ESC ✕
           </button>
         </div>
 
-        <div style={{ maxHeight: '68vh', overflowY: 'auto', padding: '16px 20px' }}>
+        <div style={{ maxHeight: '68vh', overflowY: 'auto', padding: '16px 20px'}}>
           {/* Clinical Tools Matches */}
-          <div style={{ marginBottom: '16px' }}>
-            <div className="small muted" style={{ fontWeight: 800, marginBottom: '8px' }}>
+          <div style={{ marginBottom: '16px'}}>
+            <div className="small muted"style={{ fontWeight: 800, marginBottom: '8px'}}>
                {tr(lang, 'الأدوات الإكلينيكية والذكية السريعة:', 'Quick Clinical & Smart Tools:')}
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px'}}>
               {filteredTools.map((tool) => (
                 <button
                   key={tool.to}
@@ -335,13 +335,13 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
                     background: '#f8fafc',
                     border: '1px solid #e2e8f0',
                     cursor: 'pointer',
-                    textAlign: isAr ? 'right' : 'left',
+                    textAlign: isAr ? 'right': 'left',
                   }}
                 >
-                  <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.92rem' }}>
+                  <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.92rem'}}>
                     {tool.icon} {isAr ? tool.titleAr : tool.titleEn}
                   </span>
-                  <span style={{ color: '#0d9488', fontWeight: 800 }}>{isAr ? 'فتح ←' : 'Open →'}</span>
+                  <span style={{ color: '#0d9488', fontWeight: 800 }}>{isAr ? 'فتح ←': 'Open →'}</span>
                 </button>
               ))}
             </div>
@@ -349,10 +349,10 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
 
           {/* Medications Matches */}
           <div>
-            <div className="small muted" style={{ fontWeight: 800, marginBottom: '8px' }}>
+            <div className="small muted"style={{ fontWeight: 800, marginBottom: '8px'}}>
                {tr(lang, 'المستحضرات الدوائية المصرية المطابقة (267 عبوة مرجعية):', 'Matching Egyptian Medications (267 Packages):')}
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px'}}>
               {filteredMeds.map((pkg) => (
                 <div
                   key={pkg.productId}
@@ -369,14 +369,14 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
                   }}
                 >
                   <div>
-                    <b style={{ color: '#0f172a', fontSize: '0.95rem' }}>
+                    <b style={{ color: '#0f172a', fontSize: '0.95rem'}}>
                       {isAr ? pkg.tradeNameAr : pkg.tradeNameEn} ({pkg.strength})
                     </b>
                     <div className="small muted">
-                      {pkg.scientificComposition} · {pkg.priceEgp ? `${pkg.priceEgp} EGP` : ''}
+                      {pkg.scientificComposition} · {pkg.priceEgp ? `${pkg.priceEgp} EGP`: ''}
                     </div>
                   </div>
-                  <div style={{ display: 'flex', gap: '6px' }}>
+                  <div style={{ display: 'flex', gap: '6px'}}>
                     <button
                       type="button"
                       onClick={() => {

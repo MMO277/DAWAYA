@@ -37,7 +37,7 @@ const HEALTH_TIPS: IllustratedHealthTip[] = [
     theme: 'cold_flu',
     text: {
       ar: 'احذر من «حقنة البرد» الشعبية (مضاد حيوي + مسكن + كورتيزون)؛ فهي ترفع الضغط والسكر وتضعف المناعة وقد تسبب صدمة تحسسية.',
-      en: 'Avoid mixed "cold shot" injections; they can spike blood pressure and blood sugar and trigger severe reactions.',
+      en: 'Avoid mixed "cold shot"injections; they can spike blood pressure and blood sugar and trigger severe reactions.',
     },
   },
   {
@@ -303,16 +303,16 @@ const HEALTH_TIPS: IllustratedHealthTip[] = [
 
 function TipThemeIllustration({ theme }: { theme: TipTheme }) {
   const icon: IconName =
-    theme === 'cold_flu' ? 'thermometer'
-    : theme === 'stomach_nsaid' ? 'pill'
-    : theme === 'heart_bp' ? 'heartPulse'
-    : theme === 'diabetes' ? 'activity'
-    : theme === 'pediatric_fever' ? 'baby'
-    : theme === 'eye_drops' ? 'eye'
-    : theme === 'antibiotic_course' ? 'pill'
+    theme === 'cold_flu'? 'thermometer'
+    : theme === 'stomach_nsaid'? 'pill'
+    : theme === 'heart_bp'? 'heartPulse'
+    : theme === 'diabetes'? 'activity'
+    : theme === 'pediatric_fever'? 'baby'
+    : theme === 'eye_drops'? 'eye'
+    : theme === 'antibiotic_course'? 'pill'
     : 'lightbulb';
   return (
-    <span className="ds-tip-disc" aria-hidden="true">
+    <span className="ds-tip-disc"aria-hidden="true">
       <Icon name={icon} size={20} />
     </span>
   );
@@ -348,7 +348,7 @@ export default function DidYouKnow() {
         <TipThemeIllustration theme={currentTip.theme} />
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--ds-muted)', marginBottom: '4px' }}>
+        <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--ds-muted)', marginBottom: '4px'}}>
           {tr(lang, 'نصيحة صحية يومية', 'Daily Health Tip')}
         </div>
         <p style={{ margin: 0, fontWeight: 700, fontSize: '0.92rem', lineHeight: 1.55 }}>

@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import DawayaDialogHost from './DawayaDialogHost';
 import DawayaWriteFailureBanner from './DawayaWriteFailureBanner';
 import DawayaCommerceAlerts from './DawayaCommerceAlerts';
@@ -26,7 +27,7 @@ function lazyWithRetry<T extends ComponentType<any>>(
 ) {
   return lazy(() =>
     factory().catch((err) => {
-      if (typeof navigator !== 'undefined' && navigator.onLine !== false) {
+      if (typeof navigator !== 'undefined'&& navigator.onLine !== false) {
         const key = 'aa_chunk_retry_reloaded';
         const hasReloaded = sessionStorage.getItem(key) === '1';
         if (!hasReloaded) {
@@ -150,8 +151,8 @@ function ConfigMissing() {
         <p dir="rtl">
           لوحة الإدارة تتطلب إعدادات Firebase. انسخ الملف <code>.env.example</code> إلى <code>.env.local</code> وأدخل القيم ثم أعد التشغيل.
         </p>
-        <p style={{ marginTop: '1rem' }}>
-          <Link to="/" className="btn">{t('navHome')}</Link>
+        <p style={{ marginTop: '1rem'}}>
+          <Link to="/"className="btn">{t('navHome')}</Link>
         </p>
       </div>
     </main>
@@ -162,7 +163,7 @@ function PageLoadingFallback() {
   const { lang } = useLang();
   const isAr = lang === 'ar';
   return (
-    <main className="wrap narrow" dir={isAr ? 'rtl' : 'ltr'}>
+    <main className="wrap narrow"dir={isAr ? 'rtl': 'ltr'}>
       <div
         className="card center stack"
         style={{
@@ -187,7 +188,7 @@ function PageLoadingFallback() {
         >
           <DawayaIconMark size={76} />
         </div>
-        <div style={{ fontWeight: 800, fontSize: '1.3rem', letterSpacing: '0.02em', direction: 'ltr' }}>
+        <div style={{ fontWeight: 800, fontSize: '1.3rem', letterSpacing: '0.02em', direction: 'ltr'}}>
           DAWAYA | دوايا
         </div>
         <div
@@ -204,8 +205,8 @@ function PageLoadingFallback() {
         >
           اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد ﷺ
         </div>
-        <span style={{ fontSize: '0.88rem', color: '#CBD5E1' }}>
-          {isAr ? 'صحتك.. بذكاء أكتر' : 'Your Health. Smarter.'}
+        <span style={{ fontSize: '0.88rem', color: '#CBD5E1'}}>
+          {isAr ? 'صحتك.. بذكاء أكتر': 'Your Health. Smarter.'}
         </span>
       </div>
     </main>
@@ -216,13 +217,13 @@ function SimulatorLoadingFallback() {
   const { lang } = useLang();
   const isAr = lang === 'ar';
   return (
-    <main className="wrap narrow" dir={isAr ? 'rtl' : 'ltr'}>
-      <div className="card center" style={{ padding: '42px 20px' }}>
-        <div style={{ fontSize: '2.4rem', marginBottom: '10px' }} aria-hidden="true">🏥</div>
-        <h2 style={{ marginBottom: '6px' }}>
-          {isAr ? 'جارٍ تجهيز المشهد التفاعلي ثلاثي الأبعاد (3D)...' : 'Loading 3D Interactive Game Scene...'}
+    <main className="wrap narrow"dir={isAr ? 'rtl': 'ltr'}>
+      <div className="card center"style={{ padding: '42px 20px'}}>
+        <div style={{ fontSize: '2.4rem', marginBottom: '10px'}} aria-hidden="true"><Icon name="hospital"size={18} /></div>
+        <h2 style={{ marginBottom: '6px'}}>
+          {isAr ? 'جارٍ تجهيز المشهد التفاعلي ثلاثي الأبعاد (3D)...': 'Loading 3D Interactive Game Scene...'}
         </h2>
-        <p className="small muted" style={{ margin: 0 }}>
+        <p className="small muted"style={{ margin: 0 }}>
           {isAr
             ? 'يتم الآن تحميل المشهد ثلاثي الأبعاد والشخصيات والمحطات التفاعلية.'
             : 'Initializing WebGL 3D scene, cartoon avatars, and interactive stations.'}
@@ -233,7 +234,7 @@ function SimulatorLoadingFallback() {
 }
 
 function NotFoundRedirect() {
-  return <Navigate to="/" replace />;
+  return <Navigate to="/"replace />;
 }
 
 export default function App() {
@@ -256,106 +257,106 @@ export default function App() {
             <Suspense fallback={<PageLoadingFallback />}>
               <RouteSeoManager />
               <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/patient-dashboard" element={<PatientDashboard />} />
-                <Route path="/dashboard" element={<PatientDashboard />} />
-                <Route path="/medicines" element={<Medicines />} />
-                <Route path="/partners" element={<PartnersDirectoryPage />} />
-                <Route path="/pharmacies" element={<PartnersDirectoryPage />} />
-                <Route path="/pharmacy-portal" element={<RoleGate kind="pharmacy"><PharmacyOwnerDashboard /></RoleGate>} />
-                <Route path="/pharmacy-dashboard" element={<RoleGate kind="pharmacy"><PharmacyOwnerDashboard /></RoleGate>} />
-                <Route path="/shop" element={<DawayaUnifiedCommerceHub />} />
-                <Route path="/cart" element={<DawayaUnifiedCommerceHub />} />
-                <Route path="/orders" element={<DawayaUnifiedCommerceHub />} />
-                <Route path="/courier" element={<RoleGate kind="courier"><DawayaCourierPortal /></RoleGate>} />
-                <Route path="/warehouse-portal" element={<DawayaWarehousePortal />} />
-                <Route path="/account" element={<AccountPage />} />
-                <Route path="/terms" element={<TermsPage />} />
-                <Route path="/privacy" element={<PrivacyPage />} />
-                <Route path="/partner/:id" element={<PartnerPublicProfilePage />} />
-                <Route path="/cost-saver" element={<CostSaver />} />
-                <Route path="/cold-shot-warning" element={<ColdShotWarning />} />
-                <Route path="/home-cabinet" element={<HomeMedicineCabinet />} />
-                <Route path="/cabinet" element={<HomeMedicineCabinet />} />
-                <Route path="/ramadan-clock" element={<RamadanFastingClock />} />
-                <Route path="/fasting-clock" element={<RamadanFastingClock />} />
-                <Route path="/travel-kit" element={<TravelMedKit />} />
-                <Route path="/travel" element={<TravelMedKit />} />
-                <Route path="/daily-schedule" element={<DailyScheduleGenerator />} />
-                <Route path="/green-prescription" element={<GreenPrescription />} />
-                <Route path="/awareness-week" element={<AwarenessWeek />} />
-                <Route path="/compare" element={<CompareDrugs />} />
-                <Route path="/complete-checkup" element={<OneClickCheckup />} />
-                <Route path="/prescription-radar" element={<PrescriptionRadar />} />
-                <Route path="/interactions" element={<Interactions />} />
-                <Route path="/safe-disposal" element={<SafeDisposal />} />
-                <Route path="/tracker" element={<Tracker />} />
-                <Route path="/side-effects" element={<SideEffectsGuide />} />
-                <Route path="/listen" element={<ListenLearn />} />
-                <Route path="/health-profile" element={<HealthProfile />} />
-                <Route path="/allergy-checker" element={<AllergyChecker />} />
-                <Route path="/pediatric-helper" element={<PediatricHelper />} />
-                <Route path="/medicine/:id" element={<MedicinePage />} />
-                <Route path="/articles" element={<Articles />} />
-                <Route path="/articles/:id" element={<ArticlePage />} />
-                <Route path="/quiz" element={<Quiz />} />
-                <Route path="/scan" element={<Scan />} />
-                <Route path="/learn" element={<Learn />} />
-                <Route path="/assistant" element={<Assistant />} />
-                <Route path="/myth" element={<MythFact />} />
-                <Route path="/methodology" element={<Methodology />} />
-                <Route path="/research" element={<Research />} />
-                <Route path="/nutrition-clinic" element={<ClinicalNutritionClinic />} />
-                <Route path="/women-clinic" element={<WomensHealthClinic />} />
-                <Route path="/geriatric-clinic" element={<GeriatricCareClinic />} />
-                <Route path="/hair-clinic" element={<HairSkincareClinic />} />
-                <Route path="/chest-clinic" element={<ChestRespiratoryClinic />} />
-                <Route path="/body-map" element={<Navigate to="/#body-map-section" replace />} />
-                <Route path="/food-drug-checker" element={<FoodDrugInteractionChecker />} />
-                <Route path="/lab-photo-scanner" element={<SmartLabAndRxPhotoScanner />} />
-                <Route path="/organ-simulator" element={<VisualBodyDrugSimulator />} />
-                <Route path="/meal-planner" element={<ChronicMealPlanner />} />
-                <Route path="/medical-report" element={<ComprehensiveMedicalReport />} />
-                <Route path="/missed-dose-rescue" element={<MissedDoseRescueSolver />} />
-                <Route path="/missed-dose" element={<MissedDoseRescueSolver />} />
-                <Route path="/doctor-visit-prep" element={<DoctorVisitPrep />} />
-                <Route path="/doctor-prep" element={<DoctorVisitPrep />} />
-                <Route path="/vaccine-tracker" element={<EgyptianVaccineTracker />} />
-                <Route path="/vaccines" element={<EgyptianVaccineTracker />} />
-                <Route path="/symptom-triage" element={<SmartSymptomTriage />} />
-                <Route path="/eye-clinic" element={<OphthalmologyClinic />} />
-                <Route path="/ent-clinic" element={<EntClinic />} />
-                <Route path="/lab-clinic" element={<LabTestDecoderClinic />} />
-                <Route path="/urology-clinic" element={<UrologyRenalClinic />} />
-                <Route path="/neuro-clinic" element={<NeurologyClinic />} />
-                <Route path="/poison-clinic" element={<PoisonFirstAidClinic />} />
-                <Route path="/clinics" element={<SpecialtyClinicsHub />} />
-                <Route path="/specialty-clinics" element={<SpecialtyClinicsHub />} />
-                <Route path="/ortho-clinic" element={<OrthopedicsClinic />} />
-                <Route path="/gastro-clinic" element={<GastroClinic />} />
-                <Route path="/derma-clinic" element={<DermatologyClinic />} />
-                <Route path="/dental-clinic" element={<DentalEmergencyClinic />} />
-                <Route path="/g6pd-clinic" element={<G6pdFavismClinic />} />
-                <Route path="/chronic-clinic" element={<ChronicCareClinic />} />
-                <Route path="/baby-first-year" element={<NewbornFirstYearGuide />} />
-                <Route path="/newborn-guide" element={<NewbornFirstYearGuide />} />
-                <Route path="/infant-care" element={<NewbornFirstYearGuide />} />
-                <Route path="/pregnancy-guide" element={<PregnancySafetyNavigator />} />
-                <Route path="/pregnancy" element={<PregnancySafetyNavigator />} />
-                <Route path="/pregnant" element={<PregnancySafetyNavigator />} />
-                <Route path="/airport-banned-meds" element={<AirportBannedMedsScanner />} />
-                <Route path="/banned-meds" element={<AirportBannedMedsScanner />} />
-                <Route path="/baby-milk" element={<BabyMilkFormulaNavigator />} />
-                <Route path="/milk-formula" element={<BabyMilkFormulaNavigator />} />
-                <Route path="/senior-pills" element={<SeniorPillVisualIdentifier />} />
-                <Route path="/pill-identifier" element={<SeniorPillVisualIdentifier />} />
-                <Route path="/steroid-taper" element={<SteroidTaperingCalendar />} />
-                <Route path="/cortisone-taper" element={<SteroidTaperingCalendar />} />
-                <Route path="/hypo-rescue" element={<HypoRescuePlan />} />
-                <Route path="/hypoglycemia-rescue" element={<HypoRescuePlan />} />
-                <Route path="/inhaler-counter" element={<InhalerDoseCounter />} />
-                <Route path="/asthma-counter" element={<InhalerDoseCounter />} />
-                <Route path="/games" element={<GameCenter />} />
+                <Route path="/"element={<Home />} />
+                <Route path="/patient-dashboard"element={<PatientDashboard />} />
+                <Route path="/dashboard"element={<PatientDashboard />} />
+                <Route path="/medicines"element={<Medicines />} />
+                <Route path="/partners"element={<PartnersDirectoryPage />} />
+                <Route path="/pharmacies"element={<PartnersDirectoryPage />} />
+                <Route path="/pharmacy-portal"element={<RoleGate kind="pharmacy"><PharmacyOwnerDashboard /></RoleGate>} />
+                <Route path="/pharmacy-dashboard"element={<RoleGate kind="pharmacy"><PharmacyOwnerDashboard /></RoleGate>} />
+                <Route path="/shop"element={<DawayaUnifiedCommerceHub />} />
+                <Route path="/cart"element={<DawayaUnifiedCommerceHub />} />
+                <Route path="/orders"element={<DawayaUnifiedCommerceHub />} />
+                <Route path="/courier"element={<RoleGate kind="courier"><DawayaCourierPortal /></RoleGate>} />
+                <Route path="/warehouse-portal"element={<DawayaWarehousePortal />} />
+                <Route path="/account"element={<AccountPage />} />
+                <Route path="/terms"element={<TermsPage />} />
+                <Route path="/privacy"element={<PrivacyPage />} />
+                <Route path="/partner/:id"element={<PartnerPublicProfilePage />} />
+                <Route path="/cost-saver"element={<CostSaver />} />
+                <Route path="/cold-shot-warning"element={<ColdShotWarning />} />
+                <Route path="/home-cabinet"element={<HomeMedicineCabinet />} />
+                <Route path="/cabinet"element={<HomeMedicineCabinet />} />
+                <Route path="/ramadan-clock"element={<RamadanFastingClock />} />
+                <Route path="/fasting-clock"element={<RamadanFastingClock />} />
+                <Route path="/travel-kit"element={<TravelMedKit />} />
+                <Route path="/travel"element={<TravelMedKit />} />
+                <Route path="/daily-schedule"element={<DailyScheduleGenerator />} />
+                <Route path="/green-prescription"element={<GreenPrescription />} />
+                <Route path="/awareness-week"element={<AwarenessWeek />} />
+                <Route path="/compare"element={<CompareDrugs />} />
+                <Route path="/complete-checkup"element={<OneClickCheckup />} />
+                <Route path="/prescription-radar"element={<PrescriptionRadar />} />
+                <Route path="/interactions"element={<Interactions />} />
+                <Route path="/safe-disposal"element={<SafeDisposal />} />
+                <Route path="/tracker"element={<Tracker />} />
+                <Route path="/side-effects"element={<SideEffectsGuide />} />
+                <Route path="/listen"element={<ListenLearn />} />
+                <Route path="/health-profile"element={<HealthProfile />} />
+                <Route path="/allergy-checker"element={<AllergyChecker />} />
+                <Route path="/pediatric-helper"element={<PediatricHelper />} />
+                <Route path="/medicine/:id"element={<MedicinePage />} />
+                <Route path="/articles"element={<Articles />} />
+                <Route path="/articles/:id"element={<ArticlePage />} />
+                <Route path="/quiz"element={<Quiz />} />
+                <Route path="/scan"element={<Scan />} />
+                <Route path="/learn"element={<Learn />} />
+                <Route path="/assistant"element={<Assistant />} />
+                <Route path="/myth"element={<MythFact />} />
+                <Route path="/methodology"element={<Methodology />} />
+                <Route path="/research"element={<Research />} />
+                <Route path="/nutrition-clinic"element={<ClinicalNutritionClinic />} />
+                <Route path="/women-clinic"element={<WomensHealthClinic />} />
+                <Route path="/geriatric-clinic"element={<GeriatricCareClinic />} />
+                <Route path="/hair-clinic"element={<HairSkincareClinic />} />
+                <Route path="/chest-clinic"element={<ChestRespiratoryClinic />} />
+                <Route path="/body-map"element={<Navigate to="/#body-map-section"replace />} />
+                <Route path="/food-drug-checker"element={<FoodDrugInteractionChecker />} />
+                <Route path="/lab-photo-scanner"element={<SmartLabAndRxPhotoScanner />} />
+                <Route path="/organ-simulator"element={<VisualBodyDrugSimulator />} />
+                <Route path="/meal-planner"element={<ChronicMealPlanner />} />
+                <Route path="/medical-report"element={<ComprehensiveMedicalReport />} />
+                <Route path="/missed-dose-rescue"element={<MissedDoseRescueSolver />} />
+                <Route path="/missed-dose"element={<MissedDoseRescueSolver />} />
+                <Route path="/doctor-visit-prep"element={<DoctorVisitPrep />} />
+                <Route path="/doctor-prep"element={<DoctorVisitPrep />} />
+                <Route path="/vaccine-tracker"element={<EgyptianVaccineTracker />} />
+                <Route path="/vaccines"element={<EgyptianVaccineTracker />} />
+                <Route path="/symptom-triage"element={<SmartSymptomTriage />} />
+                <Route path="/eye-clinic"element={<OphthalmologyClinic />} />
+                <Route path="/ent-clinic"element={<EntClinic />} />
+                <Route path="/lab-clinic"element={<LabTestDecoderClinic />} />
+                <Route path="/urology-clinic"element={<UrologyRenalClinic />} />
+                <Route path="/neuro-clinic"element={<NeurologyClinic />} />
+                <Route path="/poison-clinic"element={<PoisonFirstAidClinic />} />
+                <Route path="/clinics"element={<SpecialtyClinicsHub />} />
+                <Route path="/specialty-clinics"element={<SpecialtyClinicsHub />} />
+                <Route path="/ortho-clinic"element={<OrthopedicsClinic />} />
+                <Route path="/gastro-clinic"element={<GastroClinic />} />
+                <Route path="/derma-clinic"element={<DermatologyClinic />} />
+                <Route path="/dental-clinic"element={<DentalEmergencyClinic />} />
+                <Route path="/g6pd-clinic"element={<G6pdFavismClinic />} />
+                <Route path="/chronic-clinic"element={<ChronicCareClinic />} />
+                <Route path="/baby-first-year"element={<NewbornFirstYearGuide />} />
+                <Route path="/newborn-guide"element={<NewbornFirstYearGuide />} />
+                <Route path="/infant-care"element={<NewbornFirstYearGuide />} />
+                <Route path="/pregnancy-guide"element={<PregnancySafetyNavigator />} />
+                <Route path="/pregnancy"element={<PregnancySafetyNavigator />} />
+                <Route path="/pregnant"element={<PregnancySafetyNavigator />} />
+                <Route path="/airport-banned-meds"element={<AirportBannedMedsScanner />} />
+                <Route path="/banned-meds"element={<AirportBannedMedsScanner />} />
+                <Route path="/baby-milk"element={<BabyMilkFormulaNavigator />} />
+                <Route path="/milk-formula"element={<BabyMilkFormulaNavigator />} />
+                <Route path="/senior-pills"element={<SeniorPillVisualIdentifier />} />
+                <Route path="/pill-identifier"element={<SeniorPillVisualIdentifier />} />
+                <Route path="/steroid-taper"element={<SteroidTaperingCalendar />} />
+                <Route path="/cortisone-taper"element={<SteroidTaperingCalendar />} />
+                <Route path="/hypo-rescue"element={<HypoRescuePlan />} />
+                <Route path="/hypoglycemia-rescue"element={<HypoRescuePlan />} />
+                <Route path="/inhaler-counter"element={<InhalerDoseCounter />} />
+                <Route path="/asthma-counter"element={<InhalerDoseCounter />} />
+                <Route path="/games"element={<GameCenter />} />
                 <Route
                   path="/open-world"
                   element={
@@ -412,16 +413,16 @@ export default function App() {
                     </Suspense>
                   }
                 />
-                <Route path="/game" element={<BacteriaHunter />} />
-                <Route path="/admin" element={configured ? <Dashboard /> : <ConfigMissing />} />
-                <Route path="/admin/new" element={configured ? <Editor /> : <ConfigMissing />} />
-                <Route path="/admin/medicine/:id" element={configured ? <Editor /> : <ConfigMissing />} />
-                <Route path="/passport" element={<SmartPassport />} />
-                <Route path="/smart-passport" element={<SmartPassport />} />
-                <Route path="/passport/:uid" element={<PassportView />} />
-                <Route path="/family-care" element={<FamilyCareHub />} />
-                <Route path="/index.html" element={<Navigate to="/" replace />} />
-                <Route path="*" element={<NotFoundRedirect />} />
+                <Route path="/game"element={<BacteriaHunter />} />
+                <Route path="/admin"element={configured ? <Dashboard /> : <ConfigMissing />} />
+                <Route path="/admin/new"element={configured ? <Editor /> : <ConfigMissing />} />
+                <Route path="/admin/medicine/:id"element={configured ? <Editor /> : <ConfigMissing />} />
+                <Route path="/passport"element={<SmartPassport />} />
+                <Route path="/smart-passport"element={<SmartPassport />} />
+                <Route path="/passport/:uid"element={<PassportView />} />
+                <Route path="/family-care"element={<FamilyCareHub />} />
+                <Route path="/index.html"element={<Navigate to="/"replace />} />
+                <Route path="*"element={<NotFoundRedirect />} />
               </Routes>
             </Suspense>
           </DawayaErrorBoundary>

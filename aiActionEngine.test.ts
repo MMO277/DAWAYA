@@ -21,7 +21,7 @@
  * 14. Prevent duplicate records (both content deduplication & idempotency guard).
  * 15. Verify Arabic and English NLU interfaces & mandatory medical safety refusals.
  * 16. Verify upload file validation & security guardrails.
- * 17. Verify that existing application features (`medicationSafetyEngine`, `SmartPassport` notes sync, `firestore.rules`, `storage.rules`) still work.
+ * 17. Verify that existing application features (`medicationSafetyEngine`, `SmartPassport`notes sync, `firestore.rules`, `storage.rules`) still work.
  */
 
 import {
@@ -65,7 +65,7 @@ export async function runAllAiActionEngineTests(): Promise<TestCaseResult[]> {
   const runScenario = async (id: number, name: string, fn: () => void | Promise<void>) => {
     try {
       await fn();
-      results.push({ id, name, passed: true, details: 'OK' });
+      results.push({ id, name, passed: true, details: 'OK'});
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
       results.push({ id, name, passed: false, details: msg });
@@ -278,7 +278,7 @@ export async function runAllAiActionEngineTests(): Promise<TestCaseResult[]> {
     });
     assert(res.success, 'Reminder modification must succeed');
     assert(
-      schedules[0].doseTimes[0] === '09:00' && schedules[0].doseTimes[1] === '21:00',
+      schedules[0].doseTimes[0] === '09:00'&& schedules[0].doseTimes[1] === '21:00',
       'Updated dose times must be 09:00 and 21:00'
     );
   });
@@ -366,7 +366,7 @@ export async function runAllAiActionEngineTests(): Promise<TestCaseResult[]> {
   await runScenario(10, 'Block unconfirmed write operations', async () => {
     const proposal = createPendingActionProposal({
       actionType: 'update_vitals',
-      args: { weightKg: '80' },
+      args: { weightKg: '80'},
       profile,
       schedules,
       prescriptions,
@@ -389,7 +389,7 @@ export async function runAllAiActionEngineTests(): Promise<TestCaseResult[]> {
     const beforeWeight = profile.weightKg;
     let proposal = createPendingActionProposal({
       actionType: 'update_vitals',
-      args: { weightKg: '72' },
+      args: { weightKg: '72'},
       profile,
       schedules,
       prescriptions,
@@ -403,14 +403,14 @@ export async function runAllAiActionEngineTests(): Promise<TestCaseResult[]> {
 
     let editProposal = createPendingActionProposal({
       actionType: 'update_vitals',
-      args: { weightKg: '70' },
+      args: { weightKg: '70'},
       profile,
       schedules,
       prescriptions,
     });
     editProposal = applyEditedFieldsToProposal(
       editProposal,
-      { weightKg: '75' },
+      { weightKg: '75'},
       profile,
       schedules,
       prescriptions
@@ -656,7 +656,7 @@ Fosfomycin : Sensitive (S)`;
       prescriptions,
     });
     assert(
-      resistantCheck.safetyPreview.status === 'urgent' &&
+      resistantCheck.safetyPreview.status === 'urgent'&&
         resistantCheck.safetyPreview.detailsAr.some((d) => d.includes('Resistant - R')),
       'Must flag Urgent alert when medication is Resistant (R) in patient Culture & Sensitivity report'
     );
@@ -666,7 +666,7 @@ Fosfomycin : Sensitive (S)`;
     );
   });
 
-  // SCENARIO 19: Verify Instant Multi-Turn Conversational Memory ("ودني بتوجعني" -> "طب إيه أحسن وبكام؟" -> "طب جرعته إيه؟")
+  // SCENARIO 19: Verify Instant Multi-Turn Conversational Memory ("ودني بتوجعني"-> "طب إيه أحسن وبكام؟"-> "طب جرعته إيه؟")
   await runScenario(19, 'Verify instant multi-turn conversational continuity across site medicine data', () => {
     const seedMeds = getSeedMedicinesFallback();
     const passages = buildPassages(seedMeds);

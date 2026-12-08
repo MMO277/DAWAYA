@@ -5,7 +5,7 @@ export interface Question {
   options: Bi[];
   answer: number;
   why: Bi;
-  level: 'easy' | 'medium' | 'hard';
+  level: 'easy'| 'medium'| 'hard';
 }
 
 const o = (ar: string, en: string, fr?: string, es?: string, de?: string): Bi => ({ ar, en, fr, es, de });
@@ -202,7 +202,7 @@ export const QUESTIONS: Question[] = [
     level: 'medium',
     q: o(
       'ماذا تعني «مقاومة المضادات الحيوية» بالتحديد؟',
-      'What exactly does "antibiotic resistance" mean?',
+      'What exactly does "antibiotic resistance"mean?',
       'Que signifie exactement « l\'antibiorésistance » ?',
       '¿Qué significa exactamente «resistencia a los antibióticos»?',
       'Was genau bedeutet „Antibiotikaresistenz“?'
@@ -352,7 +352,7 @@ export const QUESTIONS: Question[] = [
     answer: 0,
     why: o(
       'مفهوم «صحة واحدة» (One Health): البكتيريا المقاومة تنتقل من الحيوان للإنسان عبر الغذاء (اللحوم غير المطبوخة جيدًا) والمياه والتربة. الاستخدام المفرط في المزارع يُسرّع المقاومة العالمية.',
-      '"One Health" concept: resistant bacteria transfer from animals to humans via food (undercooked meat), water, and soil. Overuse in farms accelerates global resistance.',
+      '"One Health"concept: resistant bacteria transfer from animals to humans via food (undercooked meat), water, and soil. Overuse in farms accelerates global resistance.',
       'Concept « One Health » : les bactéries résistantes passent des animaux à l\'homme via l\'alimentation, l\'eau et le sol. L\'abus en élevage accélère la résistance mondiale.',
       'Concepto "Una Salud": las bacterias resistentes pasan de animales a humanos a través de alimentos, agua y suelo. El abuso en ganadería acelera la resistencia global.',
       '„One Health“-Prinzip: Resistente Keime gelangen über Lebensmittel, Wasser und Umwelt vom Tier zum Menschen. Übermäßiger Einsatz im Stall beschleunigt globale Resistenzen.'
@@ -502,7 +502,7 @@ export const QUESTIONS: Question[] = [
     level: 'hard',
     q: o(
       'ما مفهوم «الرعاية الدوائية» (Antibiotic Stewardship)؟',
-      'What does "Antibiotic Stewardship" mean?',
+      'What does "Antibiotic Stewardship"mean?',
       'Que signifie le concept de « bon usage des antibiotiques » (Antibiotic Stewardship) ?',
       '¿Qué significa el concepto de «uso responsable de antibióticos» (Antibiotic Stewardship)?',
       'Was versteht man unter „Antibiotic Stewardship“ (ABS)?'
@@ -525,7 +525,7 @@ export const QUESTIONS: Question[] = [
     level: 'hard',
     q: o(
       'ما الفرق بين المضادات الحيوية «ذات الطيف الضيق» و«ذات الطيف الواسع»؟',
-      'What is the difference between "narrow-spectrum" and "broad-spectrum" antibiotics?',
+      'What is the difference between "narrow-spectrum"and "broad-spectrum"antibiotics?',
       'Quelle est la différence entre antibiotiques « à spectre étroit » et « à large spectre » ?',
       '¿Cuál es la diferencia entre antibióticos «de espectro estrecho» y «de amplio espectro»?',
       'Was ist der Unterschied zwischen „Schmalspektrum-“ und „Breitspektrum-Antibiotika“?'
@@ -548,7 +548,7 @@ export const QUESTIONS: Question[] = [
     level: 'hard',
     q: o(
       'لماذا تحتاج بعض الأمراض البكتيرية إلى «مزرعة» (culture) قبل وصف المضاد؟',
-      'Why do some bacterial infections need a "culture" test before prescribing an antibiotic?',
+      'Why do some bacterial infections need a "culture"test before prescribing an antibiotic?',
       'Pourquoi certaines infections nécessitent-elles une « culture » avant de prescrire un antibiotique ?',
       '¿Por qué algunas infecciones bacterianas necesitan un «cultivo» antes de prescribir un antibiótico?',
       'Warum ist bei manchen bakteriellen Infektionen eine mikrobiologische Kultur (Antibiogramm) vor der Antibiotikawahl wichtig?'
@@ -570,5 +570,5 @@ export const QUESTIONS: Question[] = [
 ];
 
 // Helper to get questions by level
-export const getQuestionsByLevel = (level: 'easy' | 'medium' | 'hard'): Question[] =>
+export const getQuestionsByLevel = (level: 'easy'| 'medium'| 'hard'): Question[] =>
   QUESTIONS.filter((q) => q.level === level);

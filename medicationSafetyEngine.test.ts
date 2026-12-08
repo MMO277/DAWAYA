@@ -12,7 +12,7 @@
  *  8. Duplicate input entries and alert deduplication.
  *  9. Missing/incomplete health profile & populated health profile contraindications.
  * 10. Arabic and English name normalization where supported.
- * 11. Data-source failure without UI crash (transparent `incomplete_check` / `unable_to_verify` state).
+ * 11. Data-source failure without UI crash (transparent `incomplete_check`/ `unable_to_verify`state).
  * 12. Per-user data isolation through verified Firestore security rules and local storage isolation.
  * 13. Regression behavior for Prescription Radar, Allergy Checker, Health Profile, and Medication Database.
  */
@@ -56,7 +56,7 @@ export async function runAllSafetyEngineTests(): Promise<TestCaseResult[]> {
   const runTest = async (id: number, name: string, fn: () => void | Promise<void>) => {
     try {
       await fn();
-      results.push({ id, name, passed: true, details: 'OK' });
+      results.push({ id, name, passed: true, details: 'OK'});
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
       results.push({
@@ -177,11 +177,11 @@ export async function runAllSafetyEngineTests(): Promise<TestCaseResult[]> {
       // 4a. Direct match against Augmentin (contains Amoxicillin)
       const directReport = evaluateMedicationSafety({
         medications: ['Augmentin 1g Tablets'],
-        healthProfile: { allergies, age: '35' },
+        healthProfile: { allergies, age: '35'},
       });
       assertCondition(
         directReport.groupedFindings.allergies.some(
-          (f) => f.type === 'allergy_match' && f.severity === 'urgent'
+          (f) => f.type === 'allergy_match'&& f.severity === 'urgent'
         ),
         'Direct Penicillin/Amoxicillin allergy against Augmentin must trigger an urgent allergy_match finding'
       );
@@ -193,11 +193,11 @@ export async function runAllSafetyEngineTests(): Promise<TestCaseResult[]> {
       // 4b. Cross-reactivity against Ceftriaxone (Rocephin)
       const crossReport = evaluateMedicationSafety({
         medications: ['Rocephin 1g Vial'],
-        healthProfile: { allergies, age: '35' },
+        healthProfile: { allergies, age: '35'},
       });
       assertCondition(
         crossReport.groupedFindings.allergies.some(
-          (f) => f.type === 'allergy_cross_reactivity' && f.severity === 'warning'
+          (f) => f.type === 'allergy_cross_reactivity'&& f.severity === 'warning'
         ),
         'Penicillin allergy against Ceftriaxone (Rocephin) must trigger an allergy_cross_reactivity warning'
       );
@@ -222,14 +222,14 @@ export async function runAllSafetyEngineTests(): Promise<TestCaseResult[]> {
       ];
       const report = evaluateMedicationSafety({
         medications: ['Augmenxyz Unknown Forte'],
-        healthProfile: { allergies, age: '40' },
+        healthProfile: { allergies, age: '40'},
       });
       assertCondition(
         report.completeness.status === 'unable_to_verify',
         `Uncertain medication must set completeness.status to unable_to_verify, got ${report.completeness.status}`
       );
       assertCondition(
-        report.overallStatus === 'incomplete_check' || report.overallStatus === 'caution_verify',
+        report.overallStatus === 'incomplete_check'|| report.overallStatus === 'caution_verify',
         `Uncertain medication must not report no_known_alerts, got ${report.overallStatus}`
       );
       assertCondition(
@@ -448,7 +448,7 @@ export async function runAllSafetyEngineTests(): Promise<TestCaseResult[]> {
         'getProfileStorageKey must separate authenticated user storage from guest storage'
       );
       const g = globalThis as Record<string, unknown>;
-      const nodeReq = typeof g.require === 'function' ? (g.require as (m: string) => unknown) : null;
+      const nodeReq = typeof g.require === 'function'? (g.require as (m: string) => unknown) : null;
       if (nodeReq) {
         const fsMod = nodeReq('fs') as {
           existsSync: (p: string) => boolean;
@@ -573,7 +573,7 @@ export async function runAllSafetyEngineTests(): Promise<TestCaseResult[]> {
         computeSmartDeduplicationKey(cetal500) !== computeSmartDeduplicationKey(abimol500),
         'Same active ingredient with different brand names (Cetal 500mg vs Abimol 500mg) must have distinct keys'
       );
-      const dedupRes = deduplicateCommercialCatalog([cetal500, { ...cetal500, productId: 'DUP-TEST', barcode: '6221011002310' }, cetalSusp]);
+      const dedupRes = deduplicateCommercialCatalog([cetal500, { ...cetal500, productId: 'DUP-TEST', barcode: '6221011002310'}, cetalSusp]);
       assertCondition(
         dedupRes.deduplicated.length === 2 && dedupRes.mergedDuplicateKeys.length === 1,
         'deduplicateCommercialCatalog must merge exact duplicate while preserving distinct strength/form'

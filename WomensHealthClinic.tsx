@@ -6,7 +6,7 @@ import { useLang } from './i18n';
 import { tr } from './types';
 import Disclaimer from './Disclaimer';
 
-export type WomenTab = 'missed_pill' | 'contraception_map' | 'pcos_protocol' | 'dysmenorrhea' | 'breast_exam' | 'iron_menorrhagia';
+export type WomenTab = 'missed_pill'| 'contraception_map'| 'pcos_protocol'| 'dysmenorrhea'| 'breast_exam'| 'iron_menorrhagia';
 
 export default function WomensHealthClinic() {
   const { lang } = useLang();
@@ -14,14 +14,14 @@ export default function WomensHealthClinic() {
   const [activeTab, setActiveTab] = useState<WomenTab>('missed_pill');
 
   // Missed Pill Solver states
-  const [pillType, setPillType] = useState<'combined' | 'mini_lactation'>('combined');
-  const [hoursLate, setHoursLate] = useState<'under_12' | '12_to_24' | 'over_24_two_pills'>('under_12');
+  const [pillType, setPillType] = useState<'combined'| 'mini_lactation'>('combined');
+  const [hoursLate, setHoursLate] = useState<'under_12'| '12_to_24'| 'over_24_two_pills'>('under_12');
 
   const missedPillAction = useMemo(() => {
     if (pillType === 'mini_lactation') {
       if (hoursLate === 'under_12') {
         return {
-          titleAr: '⚠️ حبوب الرضاعة الأحادية (مثل سيرازيت / ميكرولوت): حساسة جداً للوقت!',
+ titleAr: '⚠ حبوب الرضاعة الأحادية (مثل سيرازيت / ميكرولوت): حساسة جداً للوقت!',
           actionAr: 'إذا تأخرتِ أكثر من 3 ساعات (في ميكرولوت) أو 12 ساعة (في سيرازيت): خذي الحبة المنسية فوراً الآن، وخذي الحبة القادمة في ميعادها، واستخدمي وسيلة حماية إضافية (واقي ذكري) أو تجنبي العلاقة لمدة 48 ساعة كاملة حتى يعود مفعول الحماية!',
           color: '#dc2626',
           bg: '#fef2f2',
@@ -36,9 +36,9 @@ export default function WomensHealthClinic() {
     }
 
     // Combined pills (Yasmin, Gynera, Marvelon)
-    if (hoursLate === 'under_12' || hoursLate === '12_to_24') {
+    if (hoursLate === 'under_12'|| hoursLate === '12_to_24') {
       return {
-        titleAr: '🟢 نسيتِ حبة واحدة فقط (أقل من 24 ساعة) من الأقراص المركبة (ياسمين / جينيرا / مارفيلون):',
+ titleAr: 'نسيتِ حبة واحدة فقط (أقل من 24 ساعة) من الأقراص المركبة (ياسمين / جينيرا / مارفيلون):',
         actionAr: 'اطمئني، الحماية ما زالت قائمة! خذي الحبة المنسية فوراً بمجرد تذكرها (حتى لو هذا يعني أخذ حبتين معاً في نفس اليوم)، ثم أكملي باقي الشريط في ميعادكِ المعتاد ولا تحتاجين لوسيلة إضافية.',
         color: '#16a34a',
         bg: '#f0fdf4',
@@ -53,7 +53,7 @@ export default function WomensHealthClinic() {
   }, [pillType, hoursLate]);
 
   return (
-    <main className="wrap" style={{ maxWidth: '1160px', margin: '0 auto', padding: '16px' }}>
+    <main className="wrap"style={{ maxWidth: '1160px', margin: '0 auto', padding: '16px'}}>
       {/* Header */}
       <section
         className="card"
@@ -65,19 +65,19 @@ export default function WomensHealthClinic() {
           marginBottom: '20px',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px' }}>
-          <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#fce7f3' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
+          <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#fce7f3'}}>
             {tr(lang, 'عيادة واستشاري صحة المرأة والغدد التناسلية (خبرة 40 عاماً)', 'Senior Women’s Health, PCOS & Contraception Clinic')}
           </span>
-          <Link to="/clinics" className="btn small" style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px' }}>
-            🏥 {tr(lang, 'العودة لمجمع العيادات (20 عيادة)', 'Back to Clinics Hub')}
+          <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ {tr(lang, 'العودة لمجمع العيادات (20 عيادة)', 'Back to Clinics Hub')}
           </Link>
         </div>
 
-        <h1 style={{ fontSize: '1.95rem', fontWeight: 900, margin: '6px 0 10px', color: '#ffffff' }}>
+        <h1 style={{ fontSize: '1.95rem', fontWeight: 900, margin: '6px 0 10px', color: '#ffffff'}}>
           {tr(lang, 'عيادة صحة المرأة، تكيس المبايض (PCOS)، الدورة الشهرية، ووسائل منع الحمل', 'Complete Women’s Health, PCOS, Menstrual Care & Contraception Clinic')}
         </h1>
-        <p style={{ margin: 0, opacity: 0.94, lineHeight: 1.6, maxWidth: '860px' }}>
+        <p style={{ margin: 0, opacity: 0.94, lineHeight: 1.6, maxWidth: '860px'}}>
           {tr(
             lang,
             'المساعد التفاعلي عند نسيان حبة منع الحمل، مقارنة اللولب والكبسولة والأقراص، بروتوكول علاج تكيس المبايض والشعر الزائد، تسكين آلام الدورة، والفحص الذاتي للثدي.',
@@ -87,14 +87,14 @@ export default function WomensHealthClinic() {
       </section>
 
       {/* 6 Navigation Tabs */}
-      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px', marginBottom: '22px' }}>
+      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px', marginBottom: '22px'}}>
         {[
-          { id: 'missed_pill', icon: '💊', titleAr: '١. نسيت حبة منع الحمل!', subAr: 'ماذا تفعلين فوراً حسب النوع؟' },
-          { id: 'contraception_map', icon: '🛡️', titleAr: '٢. مقارنة وسائل منع الحمل', subAr: 'اللولب، الكبسولة، والحقن' },
-          { id: 'pcos_protocol', icon: '🦋', titleAr: '٣. متلازمة تكيس المبايض', subAr: 'تنظيم الدورة والإينوزيتول' },
-          { id: 'dysmenorrhea', icon: '', titleAr: '٤. آلام الدورة الشهرية الحادة', subAr: 'التسكين الآمن وعلامات البطانة' },
-          { id: 'breast_exam', icon: '🎗️', titleAr: '٥. الفحص الذاتي للثدي شهرياً', subAr: 'الموعد الصحيح والخطوات' },
-          { id: 'iron_menorrhagia', icon: '', titleAr: '٦. غزارة الدورة ونقص الحديد', subAr: 'متى تكون الدورة نزيفاً مرضياً؟' },
+ { id: 'missed_pill', icon: '', titleAr: '١. نسيت حبة منع الحمل!', subAr: 'ماذا تفعلين فوراً حسب النوع؟'},
+ { id: 'contraception_map', icon: '', titleAr: '٢. مقارنة وسائل منع الحمل', subAr: 'اللولب، الكبسولة، والحقن'},
+ { id: 'pcos_protocol', icon: '', titleAr: '٣. متلازمة تكيس المبايض', subAr: 'تنظيم الدورة والإينوزيتول'},
+          { id: 'dysmenorrhea', icon: '', titleAr: '٤. آلام الدورة الشهرية الحادة', subAr: 'التسكين الآمن وعلامات البطانة'},
+ { id: 'breast_exam', icon: '', titleAr: '٥. الفحص الذاتي للثدي شهرياً', subAr: 'الموعد الصحيح والخطوات'},
+          { id: 'iron_menorrhagia', icon: '', titleAr: '٦. غزارة الدورة ونقص الحديد', subAr: 'متى تكون الدورة نزيفاً مرضياً؟'},
         ].map((t) => {
           const sel = activeTab === t.id;
           return (
@@ -103,81 +103,81 @@ export default function WomensHealthClinic() {
               type="button"
               onClick={() => setActiveTab(t.id as WomenTab)}
               style={{
-                textAlign: isAr ? 'right' : 'left',
+                textAlign: isAr ? 'right': 'left',
                 padding: '14px',
                 borderRadius: '14px',
-                border: sel ? '2px solid #db2777' : '1px solid var(--line)',
-                background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #be185d 100%)' : '#ffffff',
-                color: sel ? '#ffffff' : '#0f172a',
+                border: sel ? '2px solid #db2777': '1px solid var(--line)',
+                background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #be185d 100%)': '#ffffff',
+                color: sel ? '#ffffff': '#0f172a',
                 cursor: 'pointer',
               }}
             >
-              <div style={{ fontSize: '1.4rem', marginBottom: '4px' }}>{t.icon}</div>
-              <div style={{ fontWeight: 900, fontSize: '0.92rem' }}>{t.titleAr}</div>
+              <div style={{ fontSize: '1.4rem', marginBottom: '4px'}}>{t.icon}</div>
+              <div style={{ fontWeight: 900, fontSize: '0.92rem'}}>{t.titleAr}</div>
               <div style={{ fontSize: '0.75rem', opacity: sel ? 0.9 : 0.65 }}>{t.subAr}</div>
             </button>
           );
         })}
       </section>
 
-      {activeTab === 'missed_pill' && (
-        <section className="card" style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px' }}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38' }}>
-            💊 المساعد التفاعلي الفوري: «نسيت آخذ حبة منع الحمل، أتصرف إزاي؟»
+      {activeTab === 'missed_pill'&& (
+        <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ المساعد التفاعلي الفوري: «نسيت آخذ حبة منع الحمل، أتصرف إزاي؟»
           </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px', marginBottom: '18px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px', marginBottom: '18px'}}>
             <div>
-              <label className="small" style={{ fontWeight: 800, display: 'block', marginBottom: '6px' }}>١. ما هو نوع شريط منع الحمل الذي تستخدمينه؟</label>
+              <label className="small"style={{ fontWeight: 800, display: 'block', marginBottom: '6px'}}>١. ما هو نوع شريط منع الحمل الذي تستخدمينه؟</label>
               <SmartChoiceSelect
                 value={pillType}
                 onChange={(val) => setPillType(val as any)}
-                modalTitle="💊 نوع شريط منع الحمل"
+ modalTitle="نوع شريط منع الحمل"
                 modalSubtitle="اختاري نوع الأقراص لتحديد بروتوكول التصرف الصحيح"
                 options={[
-                  { value: 'combined', icon: '', label: 'أقراص مركبة عادية', description: 'ياسمين، جينيرا، مارفيلون، سيلست (تحتوي على هرمونين)', badge: 'الأكثر شيوعاً' },
-                  { value: 'mini_lactation', icon: '', label: 'أقراص الرضاعة الأحادية', description: 'سيرازيت، ميكرولوت، لاكتينور (تتطلب دقة صارمة في الميعاد)', badge: 'آمنة مع الرضاعة' },
+                  { value: 'combined', icon: '', label: 'أقراص مركبة عادية', description: 'ياسمين، جينيرا، مارفيلون، سيلست (تحتوي على هرمونين)', badge: 'الأكثر شيوعاً'},
+                  { value: 'mini_lactation', icon: '', label: 'أقراص الرضاعة الأحادية', description: 'سيرازيت، ميكرولوت، لاكتينور (تتطلب دقة صارمة في الميعاد)', badge: 'آمنة مع الرضاعة'},
                 ]}
               />
             </div>
 
             <div>
-              <label className="small" style={{ fontWeight: 800, display: 'block', marginBottom: '6px' }}>٢. كم ساعة مرت على ميعاد الحبة المنسية؟</label>
+              <label className="small"style={{ fontWeight: 800, display: 'block', marginBottom: '6px'}}>٢. كم ساعة مرت على ميعاد الحبة المنسية؟</label>
               <SmartChoiceSelect
                 value={hoursLate}
                 onChange={(val) => setHoursLate(val as any)}
                 modalTitle="⏰ مدة تأخر الحبة المنسية"
                 modalSubtitle="حددي عدد الساعات التي مرت منذ الموعد المعتاد للحبة"
                 options={[
-                  { value: 'under_12', icon: '', label: 'أقل من 12 ساعة (تذكرت في نفس اليوم)', description: 'تأخير بسيط في نفس اليوم', badge: 'أمان عالٍ' },
-                  { value: '12_to_24', icon: '', label: 'بين 12 إلى 24 ساعة (حبة واحدة منسية)', description: 'مرت أكثر من 12 ساعة على حبة واحدة فقط', badge: 'انتباه مطلوب' },
-                  { value: 'over_24_two_pills', icon: '', label: 'أكثر من 24 - 48 ساعة (نسيت حبتين أو أكثر)', description: 'نسيان يومين متتاليين أو أكثر من الشريط', badge: 'تحذير هام' },
+                  { value: 'under_12', icon: '', label: 'أقل من 12 ساعة (تذكرت في نفس اليوم)', description: 'تأخير بسيط في نفس اليوم', badge: 'أمان عالٍ'},
+                  { value: '12_to_24', icon: '', label: 'بين 12 إلى 24 ساعة (حبة واحدة منسية)', description: 'مرت أكثر من 12 ساعة على حبة واحدة فقط', badge: 'انتباه مطلوب'},
+                  { value: 'over_24_two_pills', icon: '', label: 'أكثر من 24 - 48 ساعة (نسيت حبتين أو أكثر)', description: 'نسيان يومين متتاليين أو أكثر من الشريط', badge: 'تحذير هام'},
                 ]}
               />
             </div>
           </div>
-          <div style={{ background: missedPillAction.bg, border: `2px solid ${missedPillAction.color}`, padding: '18px', borderRadius: '14px' }}>
-            <b style={{ color: missedPillAction.color, fontSize: '1.08rem', display: 'block', marginBottom: '6px' }}>{missedPillAction.titleAr}</b>
-            <p className="small" style={{ margin: 0, fontWeight: 700, color: '#1e293b', lineHeight: 1.65 }}>{missedPillAction.actionAr}</p>
+          <div style={{ background: missedPillAction.bg, border: `2px solid ${missedPillAction.color}`, padding: '18px', borderRadius: '14px'}}>
+            <b style={{ color: missedPillAction.color, fontSize: '1.08rem', display: 'block', marginBottom: '6px'}}>{missedPillAction.titleAr}</b>
+            <p className="small"style={{ margin: 0, fontWeight: 700, color: '#1e293b', lineHeight: 1.65 }}>{missedPillAction.actionAr}</p>
           </div>
         </section>
       )}
 
-      {activeTab === 'contraception_map' && (
-        <section className="card" style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px' }}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38' }}>
-            🛡️ مقارنة وسائل منع الحمل في مصر: أيهما الأنسب لجسمكِ؟
+      {activeTab === 'contraception_map'&& (
+        <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+  مقارنة وسائل منع الحمل في مصر: أيهما الأنسب لجسمكِ؟
           </h2>
-          <div style={{ display: 'grid', gap: '12px' }}>
-            <div style={{ background: 'var(--tint)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)' }}>
-              <b style={{ color: '#0D1F38' }}>١. اللولب النحاسي (Copper IUD) مقابل اللولب الهرموني (ميرينا Mirena):</b>
-              <p className="small" style={{ margin: '4px 0 0', fontWeight: 600 }}>
+          <div style={{ display: 'grid', gap: '12px'}}>
+            <div style={{ background: 'var(--tint)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)'}}>
+              <b style={{ color: '#0D1F38'}}>١. اللولب النحاسي (Copper IUD) مقابل اللولب الهرموني (ميرينا Mirena):</b>
+              <p className="small"style={{ margin: '4px 0 0', fontWeight: 600 }}>
                 • اللولب النحاسي: خالٍ تماماً من الهرمونات ولا يزيد الوزن ويستمر 5-10 سنوات، لكنه قد يزيد أيام وغزارة الدورة الشهرية في أول 3-6 أشهر (لا يناسب من تعاني من أنيميا شديدة أو دورة غزيرة أصلاً).<br />
                 • اللولب الهرموني (Mirena): يفرز هرموناً موضعياً يقلل نزيف ومغص الدورة بنسبة 80%، وهو الخيار الأفضل لمن تعاني من غزارة الدورة والأنيميا.
               </p>
             </div>
-            <div style={{ background: 'var(--tint)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)' }}>
-              <b style={{ color: '#0D1F38' }}>٢. كبسولة الذراع تحت الجلد (إمبلانون Implanon - 3 سنوات):</b>
-              <p className="small" style={{ margin: '4px 0 0', fontWeight: 600 }}>
+            <div style={{ background: 'var(--tint)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)'}}>
+              <b style={{ color: '#0D1F38'}}>٢. كبسولة الذراع تحت الجلد (إمبلانون Implanon - 3 سنوات):</b>
+              <p className="small"style={{ margin: '4px 0 0', fontWeight: 600 }}>
                 أعلى وسيلة فاعلية (99.9%)، تركب تحت جلد الذراع ببنج موضعي في دقيقتين، وتناسب المرضعات ومن تنسى الحبوب اليومية.
               </p>
             </div>
@@ -185,12 +185,12 @@ export default function WomensHealthClinic() {
         </section>
       )}
 
-      {activeTab === 'pcos_protocol' && (
-        <section className="card" style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px' }}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38' }}>
-            🦋 بروتوكول علاج متلازمة تكيس المبايض (PCOS) وتأخر الدورة والشعر الزائد
+      {activeTab === 'pcos_protocol'&& (
+        <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ بروتوكول علاج متلازمة تكيس المبايض (PCOS) وتأخر الدورة والشعر الزائد
           </h2>
-          <p className="small" style={{ fontWeight: 600, lineHeight: 1.7 }}>
+          <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
             • السبب الحقيقي لتكيس المبايض: في 75% من الحالات السبب هو «مقاومة الإنسولين» التي ترفع هرمون الذكورة وتمنع البويضة من الكبر والخروج في موعدها!<br />
             • خطوات العلاج المتكامل:<br />
             ١. إنقاص 5% إلى 10% فقط من الوزن مع قطع السكريات والمخبوزات يعيد التبويض طبيعياً!<br />
@@ -200,25 +200,25 @@ export default function WomensHealthClinic() {
         </section>
       )}
 
-      {activeTab === 'dysmenorrhea' && (
-        <section className="card" style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px' }}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38' }}>
+      {activeTab === 'dysmenorrhea'&& (
+        <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
             التغلب على آلام ومغص الدورة الشهرية الشديد (Dysmenorrhea)
           </h2>
-          <p className="small" style={{ fontWeight: 600, lineHeight: 1.7 }}>
+          <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
             • الخدعة الطبية لتسكين ألم الدورة: المغص يحدث بسبب إفراز مادة (البروستاجلاندين) التي تعصر الرحم؛ تناول قرص مضاد للبروستاجلاندين (مثل بونستان فورت / نابروكسين / بروفين بعد الأكل) قبل نزول الدورة بـ 12 ساعة أو مع أول نقطة يمنع تكون المادة المسببة للألم من الأساس!<br />
             • وضع قربة ماء دافئ أسفل البطن + شرب القرفة والنعناع والزنجبيل الدافئ + مكمل الماغنسيوم قبل الدورة بأسبوع.<br />
-            • ⚠️ متى يكون ألم الدورة غير طبيعي؟ إذا كان الألم يزداد شراسة كل سنة، ويبدأ قبل الدورة بأيام ويستمر بعدها، ويمنعكِ من الحركة — يجب فحص السونار لاستبعاد بطانة الرحم المهاجرة (Endometriosis).
+ • ⚠ متى يكون ألم الدورة غير طبيعي؟ إذا كان الألم يزداد شراسة كل سنة، ويبدأ قبل الدورة بأيام ويستمر بعدها، ويمنعكِ من الحركة — يجب فحص السونار لاستبعاد بطانة الرحم المهاجرة (Endometriosis).
           </p>
         </section>
       )}
 
-      {activeTab === 'breast_exam' && (
-        <section className="card" style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px', border: '2px solid #db2777' }}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#9d174d' }}>
-            🎗️ الفحص الذاتي للثدي شهرياً (في 3 دقائق فقط للاطمئنان الكامل)
+      {activeTab === 'breast_exam'&& (
+        <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px', border: '2px solid #db2777'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#9d174d'}}>
+  الفحص الذاتي للثدي شهرياً (في 3 دقائق فقط للاطمئنان الكامل)
           </h2>
-          <p className="small" style={{ fontWeight: 700, lineHeight: 1.7, color: '#831843' }}>
+          <p className="small"style={{ fontWeight: 700, lineHeight: 1.7, color: '#831843'}}>
             • التوقيت الذهبي للفحص: لا تفحصي ثديكِ قبل الدورة لأن الثدي يكون محتقناً ومتحجراً بالهرمونات طبيعياً! افحصيه دائماً في اليوم السابع إلى العاشر من بداية الدورة الشهرية (بعد انتهاءها بيومين) حيث يكون الثدي في أهدأ وألين حالاته.<br />
             • طريقة الفحص: أثناء الاستحمام بالماء والصابون، ارفعي ذراعكِ الأيمن خلف رأسكِ، وبباطن الأصابع الثلاثة الوسطى لليد اليسرى افحصي الثدي الأيمن بحركات دائرية شاملة حتى تحت الإبط، ثم كرري للجهة الأخرى.<br />
             • العلامات التي تستوجب كشف جراحة الثدي: كتلة صلبة غير مؤلمة، تغير أو انكماش في جلد الثدي (مثل قشر البرتقال)، دخول الحلمة للداخل حديثاً، أو إفرازات مدممة من حلمة واحدة.
@@ -226,12 +226,12 @@ export default function WomensHealthClinic() {
         </section>
       )}
 
-      {activeTab === 'iron_menorrhagia' && (
-        <section className="card" style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px' }}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38' }}>
+      {activeTab === 'iron_menorrhagia'&& (
+        <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
             غزارة الطمث ونزيف الدورة: السبب الخفي لأنيميا السيدات في مصر
           </h2>
-          <p className="small" style={{ fontWeight: 600, lineHeight: 1.7 }}>
+          <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
             • متى تعتبر الدورة غزيرة مرضياً (Menorrhagia)؟ إذا استمرت أكثر من 7 أيام كاملة، أو كنتِ تضطرين لتغيير الفوطة الصحية كل ساعة إلى ساعتين، أو تنزل كتل دموية متجلطة كبيرة.<br />
             • التصرف الطبي: عمل تحليل صورة دم ومخزون حديد (Ferritin) وغدة درقية وسونار رحم، واستخدام أقراص تقليل النزيف غير الهرمونية أثناء أيام الدورة فقط بوصفة الطبيب (مثل كابرون Kapron / حمض الترانيكساميك + دافلون 500) مع تعويض الحديد.
           </p>

@@ -147,7 +147,7 @@ export default function OneClickCheckup() {
       const activeWarnCount = Object.values(flags).filter(Boolean).length;
       if (activeWarnCount >= 3) {
         return {
-          level: 'warning' as const,
+          level: 'warning'as const,
           color: '#d97706',
           bg: '#fffbeb',
           labelAr: `تنبيه سريري (${activeWarnCount} تحذيرات للحالات الخاصة)`,
@@ -175,7 +175,7 @@ export default function OneClickCheckup() {
 
     if (hasPenicillinAllergy && isBetaLactam) {
       return {
-        level: 'danger' as const,
+        level: 'danger'as const,
         color: '#dc2626',
         bg: '#fef2f2',
         labelAr: 'خطر حساسية متصالبة (ممنوع)',
@@ -189,7 +189,7 @@ export default function OneClickCheckup() {
     }
     if ((takesCalciumIron && isChelating) || takesWarfarin) {
       return {
-        level: 'warning' as const,
+        level: 'warning'as const,
         color: '#d97706',
         bg: '#fffbeb',
         labelAr: 'تنبيه تداخل دوائي / غذائي (افصل ساعتين)',
@@ -204,7 +204,7 @@ export default function OneClickCheckup() {
       };
     }
     return {
-      level: 'safe' as const,
+      level: 'safe'as const,
       color: '#0d9488',
       bg: '#f0fdfa',
       labelAr: 'آمن للاستخدام القياسي (Green / Safe)',
@@ -238,7 +238,7 @@ export default function OneClickCheckup() {
   const displayedLinkId = selectedDawayaItem ? selectedDawayaItem.i : selectedIngredientId;
 
   const handleSaveClockToSchedule = () => {
-    const medTitle = `${isAr ? displayedBrandAr : displayedBrandEn}${displayedStrength ? ` (${displayedStrength})` : ''}`;
+    const medTitle = `${isAr ? displayedBrandAr : displayedBrandEn}${displayedStrength ? `(${displayedStrength})`: ''}`;
     const freqKey =
       intervalHours === 24
         ? 'once_daily'
@@ -263,7 +263,7 @@ export default function OneClickCheckup() {
         doseTimes,
         verificationStatus: 'verified_by_patient',
         captureMethod: 'manual_entry',
-        notes: isAr ? reg.aiReasonAr.replace(/🤖\s*اقتراح الذكاء الدوائي:\s*/g, '') : reg.aiReasonEn,
+ notes: isAr ? reg.aiReasonAr.replace(/\s*اقتراح الذكاء الدوائي:\s*/g, '') : reg.aiReasonEn,
       },
       'schedule_created_from_prescription'
     );
@@ -277,15 +277,15 @@ export default function OneClickCheckup() {
 
     setScheduleSavedToast(
       isAr
-        ? `✅ تم حفظ وتفعيل مواعيد (${medTitle}) في جدولك اليومي ومنبه الموبايل (${doseTimes.join(' • ')})!`
-        : `✅ Activated daily schedule & alarms for (${medTitle}) at (${doseTimes.join(' • ')})!`
+ ? `✅ تم حفظ وتفعيل مواعيد (${medTitle}) في جدولك اليومي ومنبه الموبايل (${doseTimes.join('• ')})!`
+ : `✅ Activated daily schedule & alarms for (${medTitle}) at (${doseTimes.join('• ')})!`
     );
     window.setTimeout(() => setScheduleSavedToast(''), 4500);
   };
 
   return (
-    <main className="wrap" dir={isAr ? 'rtl' : 'ltr'} style={{ paddingBottom: '48px' }}>
-      <div className="stack" style={{ gap: '20px' }}>
+    <main className="wrap"dir={isAr ? 'rtl': 'ltr'} style={{ paddingBottom: '48px'}}>
+      <div className="stack"style={{ gap: '20px'}}>
         {/* Header Banner */}
         <section
           className="card"
@@ -297,7 +297,7 @@ export default function OneClickCheckup() {
             borderBottom: '4px solid #138866',
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px'}}>
             <div>
               <span
                 style={{
@@ -309,16 +309,16 @@ export default function OneClickCheckup() {
                   fontWeight: 900,
                 }}
               >
-                ⚡ {tr(lang, 'الفحص الشامل لأي دواء في خطوة واحدة (26,572+ دواء)', 'ONE-CLICK COMPLETE MEDICATION CHECKUP (26,572+ DB)')}
+ ⚡ {tr(lang, 'الفحص الشامل لأي دواء في خطوة واحدة (26,572+ دواء)', 'ONE-CLICK COMPLETE MEDICATION CHECKUP (26,572+ DB)')}
               </span>
-              <h1 style={{ margin: '8px 0 4px', color: '#fff', fontSize: '1.65rem' }}>
+              <h1 style={{ margin: '8px 0 4px', color: '#fff', fontSize: '1.65rem'}}>
                 {tr(
                   lang,
                   'لوحة الفحص الشامل لأي دواء في السوق المصري في شاشة واحدة',
                   'One-Click Complete Medication Checkup Dashboard'
                 )}
               </h1>
-              <p className="small" style={{ margin: 0, color: '#cbd5e1' }}>
+              <p className="small"style={{ margin: 0, color: '#cbd5e1'}}>
                 {tr(
                   lang,
                   'ابحث عن أي دواء من 26,572 مستحضر لفحص التحذيرات والتداخلات، مقارنة المثيل الأرخص، وضبط ساعة الجرعات الـ 24 ساعة في شاشة واحدة.',
@@ -337,14 +337,14 @@ export default function OneClickCheckup() {
                 borderRadius: '12px',
               }}
             >
-              📷 {tr(lang, 'مسح علبة الدواء بالكاميرا', 'Scan Medicine Box')}
+ {tr(lang, 'مسح علبة الدواء بالكاميرا', 'Scan Medicine Box')}
             </Link>
           </div>
 
           {/* Universal 26,572 DAWAYA Search Bar */}
-          <div style={{ marginTop: '16px' }}>
-            <label className="small" style={{ color: '#9AE8E8', fontWeight: 800, display: 'block', marginBottom: '6px' }}>
-              🔍 {tr(lang, 'ابحث في جميع أدوية السوق المصري (26,572+ دواء):', 'Search All 26,572+ Egyptian Medicines:')}
+          <div style={{ marginTop: '16px'}}>
+            <label className="small"style={{ color: '#9AE8E8', fontWeight: 800, display: 'block', marginBottom: '6px'}}>
+ 🔍 {tr(lang, 'ابحث في جميع أدوية السوق المصري (26,572+ دواء):', 'Search All 26,572+ Egyptian Medicines:')}
             </label>
             <input
               type="search"
@@ -362,19 +362,19 @@ export default function OneClickCheckup() {
               }}
             />
             {dawayaResults.length > 0 && (
-              <div className="row wrapRow" style={{ gap: '8px', marginTop: '8px' }}>
+              <div className="row wrapRow"style={{ gap: '8px', marginTop: '8px'}}>
                 {dawayaResults.map((it) => (
                   <button
                     key={it.i}
                     type="button"
                     className="chip"
-                    style={{ background: '#1e293b', color: '#fff', border: '1px solid #138866' }}
+                    style={{ background: '#1e293b', color: '#fff', border: '1px solid #138866'}}
                     onClick={() => {
                       setSelectedDawayaItem(it);
                       setDawayaQuery('');
                     }}
                   >
-                    💊 {isAr ? it.a || it.n : it.n} ({it.s}) — {it.p ? `${it.p} EGP` : ''}
+ {isAr ? it.a || it.n : it.n} ({it.s}) — {it.p ? `${it.p} EGP`: ''}
                   </button>
                 ))}
               </div>
@@ -395,7 +395,7 @@ export default function OneClickCheckup() {
             }}
           >
             <div>
-              <label className="small" style={{ color: '#99f6e4', fontWeight: 800, display: 'block', marginBottom: '4px' }}>
+              <label className="small"style={{ color: '#99f6e4', fontWeight: 800, display: 'block', marginBottom: '4px'}}>
                 1. {tr(lang, 'أو اختر من المواد الفعالة المرجعية:', 'Or Select Reference Active Ingredient:')}
               </label>
               <SmartNativeSelect
@@ -424,7 +424,7 @@ export default function OneClickCheckup() {
             </div>
 
             <div>
-              <label className="small" style={{ color: '#99f6e4', fontWeight: 800, display: 'block', marginBottom: '4px' }}>
+              <label className="small"style={{ color: '#99f6e4', fontWeight: 800, display: 'block', marginBottom: '4px'}}>
                 2. {tr(lang, 'اختر العبوة التجارية المصرية:', 'Select Commercial Package:')}
               </label>
               <SmartNativeSelect
@@ -445,22 +445,22 @@ export default function OneClickCheckup() {
               >
                 {matchingPackages.map((pkg) => (
                   <option key={pkg.productId} value={pkg.productId}>
-                    {isAr ? pkg.tradeNameAr : pkg.tradeNameEn} — {pkg.strength} ({pkg.priceEgp ? `${pkg.priceEgp} EGP` : ''})
+                    {isAr ? pkg.tradeNameAr : pkg.tradeNameEn} — {pkg.strength} ({pkg.priceEgp ? `${pkg.priceEgp} EGP`: ''})
                   </option>
                 ))}
               </SmartNativeSelect>
             </div>
 
             <div>
-              <label className="small" style={{ color: '#99f6e4', fontWeight: 800, display: 'block', marginBottom: '4px' }}>
+              <label className="small"style={{ color: '#99f6e4', fontWeight: 800, display: 'block', marginBottom: '4px'}}>
                 3. {tr(lang, 'فلاتر الأمان السريعة للمريض:', 'Quick Patient Safety Checks:')}
               </label>
-              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap'}}>
                 <button
                   type="button"
                   onClick={() => setTakesCalciumIron((v) => !v)}
                   style={{
-                    background: takesCalciumIron ? '#d97706' : '#1e293b',
+                    background: takesCalciumIron ? '#d97706': '#1e293b',
                     color: '#fff',
                     border: '1px solid #475569',
                     borderRadius: '8px',
@@ -470,13 +470,13 @@ export default function OneClickCheckup() {
                     cursor: 'pointer',
                   }}
                 >
-                  🥛 {tr(lang, 'ألبان/حديد/كالسيوم', 'Dairy/Iron/Ca')}
+ {tr(lang, 'ألبان/حديد/كالسيوم', 'Dairy/Iron/Ca')}
                 </button>
                 <button
                   type="button"
                   onClick={() => setHasPenicillinAllergy((v) => !v)}
                   style={{
-                    background: hasPenicillinAllergy ? '#dc2626' : '#1e293b',
+                    background: hasPenicillinAllergy ? '#dc2626': '#1e293b',
                     color: '#fff',
                     border: '1px solid #475569',
                     borderRadius: '8px',
@@ -486,13 +486,13 @@ export default function OneClickCheckup() {
                     cursor: 'pointer',
                   }}
                 >
-                  ⚠️ {tr(lang, 'حساسية دوائية', 'Drug Allergy')}
+ ⚠ {tr(lang, 'حساسية دوائية', 'Drug Allergy')}
                 </button>
                 <button
                   type="button"
                   onClick={() => setTakesWarfarin((v) => !v)}
                   style={{
-                    background: takesWarfarin ? '#7c3aed' : '#1e293b',
+                    background: takesWarfarin ? '#7c3aed': '#1e293b',
                     color: '#fff',
                     border: '1px solid #475569',
                     borderRadius: '8px',
@@ -502,7 +502,7 @@ export default function OneClickCheckup() {
                     cursor: 'pointer',
                   }}
                 >
-                  🩸 {tr(lang, 'دواء سيولة', 'Warfarin')}
+ {tr(lang, 'دواء سيولة', 'Warfarin')}
                 </button>
               </div>
             </div>
@@ -554,17 +554,17 @@ export default function OneClickCheckup() {
                   borderRadius: '14px',
                   padding: '16px 18px',
                   boxShadow: '0 14px 28px rgba(0, 191, 208, 0.16)',
-                  textAlign: isAr ? 'right' : 'left',
+                  textAlign: isAr ? 'right': 'left',
                 }}
               >
                 <div>
-                  <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#008B99', textTransform: 'uppercase' }}>
+                  <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#008B99', textTransform: 'uppercase'}}>
                     {displayedCompany || 'DAWAYA Verified'}
                   </div>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0f172a', marginTop: '2px' }}>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0f172a', marginTop: '2px'}}>
                     {isAr ? displayedBrandAr : displayedBrandEn}
                   </div>
-                  <div style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 700, marginTop: '2px' }}>
+                  <div style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 700, marginTop: '2px'}}>
                     {displayedGeneric}
                   </div>
                   {displayedBarcode && (
@@ -592,18 +592,18 @@ export default function OneClickCheckup() {
                     direction: 'ltr',
                   }}
                 >
-                  {displayedStrength || (displayedPrice ? `${displayedPrice} EGP` : 'Rx')}
+                  {displayedStrength || (displayedPrice ? `${displayedPrice} EGP`: 'Rx')}
                 </div>
               </div>
 
-              <div style={{ marginTop: '12px' }}>
-                <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>
+              <div style={{ marginTop: '12px'}}>
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '8px', flexWrap: 'wrap'}}>
                   <Link
                     to={`/medicine/${displayedLinkId}`}
                     className="btn small"
-                    style={{ background: '#101E36', color: '#fff', borderRadius: '99px' }}
+                    style={{ background: '#101E36', color: '#fff', borderRadius: '99px'}}
                   >
-                    📘 {tr(lang, 'فتح البطاقة الإكلينيكية الكاملة', 'Open Full Drug Profile')}
+ {tr(lang, 'فتح البطاقة الإكلينيكية الكاملة', 'Open Full Drug Profile')}
                   </Link>
                 </div>
               </div>
@@ -618,19 +618,19 @@ export default function OneClickCheckup() {
                 padding: '16px',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px', marginBottom: '10px' }}>
-                <b style={{ fontSize: '1rem', color: '#0f172a' }}>
-                  🕒 {tr(lang, 'ساعة مواعيد الجرعات الـ 24 ساعة', '24-Hour Dose Schedule')}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px', marginBottom: '10px'}}>
+                <b style={{ fontSize: '1rem', color: '#0f172a'}}>
+ {tr(lang, 'ساعة مواعيد الجرعات الـ 24 ساعة', '24-Hour Dose Schedule')}
                 </b>
-                <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap'}}>
                   {([6, 8, 12, 24] as const).map((h) => (
                     <button
                       key={h}
                       type="button"
                       onClick={() => setIntervalHours(h)}
                       style={{
-                        background: intervalHours === h ? '#138866' : '#e2e8f0',
-                        color: intervalHours === h ? '#ffffff' : '#334155',
+                        background: intervalHours === h ? '#138866': '#e2e8f0',
+                        color: intervalHours === h ? '#ffffff': '#334155',
                         border: 'none',
                         borderRadius: '6px',
                         padding: '4px 8px',
@@ -645,7 +645,7 @@ export default function OneClickCheckup() {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around', gap: '12px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around', gap: '12px', flexWrap: 'wrap'}}>
                 <div
                   style={{
                     width: '96px',
@@ -663,21 +663,21 @@ export default function OneClickCheckup() {
                   <span style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700 }}>
                     {tr(lang, 'أول جرعة', 'First Dose')}
                   </span>
-                  <span style={{ fontSize: '1.15rem', fontWeight: 900, color: '#0f172a', direction: 'ltr' }}>
+                  <span style={{ fontSize: '1.15rem', fontWeight: 900, color: '#0f172a', direction: 'ltr'}}>
                     {doseTimes[0]}
                   </span>
                 </div>
 
-                <div style={{ flex: 1, minWidth: '150px' }}>
-                  <div className="small muted" style={{ marginBottom: '6px' }}>
+                <div style={{ flex: 1, minWidth: '150px'}}>
+                  <div className="small muted"style={{ marginBottom: '6px'}}>
                     {tr(lang, 'مواعيدك اليومية المضبوطة تلقائياً:', 'Auto-aligned daily dose times:')}
                   </div>
-                  <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap'}}>
                     {doseTimes.map((t, idx) => (
                       <span
                         key={t}
                         style={{
-                          background: idx === 0 ? '#138866' : '#101E36',
+                          background: idx === 0 ? '#138866': '#101E36',
                           color: '#fff',
                           padding: '5px 11px',
                           borderRadius: '99px',
@@ -690,7 +690,7 @@ export default function OneClickCheckup() {
                       </span>
                     ))}
                   </div>
-                  <div style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                  <div style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap'}}>
                     <span className="small">{tr(lang, 'أول جرعة صباحاً:', 'First dose:')}</span>
                     <input
                       type="number"
@@ -705,7 +705,7 @@ export default function OneClickCheckup() {
                 </div>
               </div>
 
-              <div style={{ marginTop: '12px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <div style={{ marginTop: '12px', display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
                 <button
                   type="button"
                   onClick={handleSaveClockToSchedule}
@@ -719,7 +719,7 @@ export default function OneClickCheckup() {
                     border: 'none',
                   }}
                 >
-                  🔔 {tr(lang, 'حفظ وتفعيل هذه المواعيد في جدولي ومنبهي', 'Save & Activate Schedule Alarms')}
+ {tr(lang, 'حفظ وتفعيل هذه المواعيد في جدولي ومنبهي', 'Save & Activate Schedule Alarms')}
                 </button>
               </div>
               {scheduleSavedToast && (
@@ -731,7 +731,7 @@ export default function OneClickCheckup() {
           </div>
 
           {/* BENTO CARD 2: Interaction Safety Gauge + Bioequivalent Generic Saver */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px'}}>
             <div
               className="card"
               style={{
@@ -741,9 +741,9 @@ export default function OneClickCheckup() {
                 padding: '16px 18px',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <b style={{ fontSize: '1.02rem', color: '#0f172a' }}>
-                  🛡️ {tr(lang, 'مؤشر أمان التداخلات والتحذيرات السريرية', 'Safety & Clinical Warnings Gauge')}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                <b style={{ fontSize: '1.02rem', color: '#0f172a'}}>
+  {tr(lang, 'مؤشر أمان التداخلات والتحذيرات السريرية', 'Safety & Clinical Warnings Gauge')}
                 </b>
                 <span
                   style={{
@@ -759,8 +759,8 @@ export default function OneClickCheckup() {
                 </span>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginTop: '10px', flexWrap: 'wrap' }}>
-                <svg viewBox="0 0 160 90" style={{ width: '135px', height: '76px', flexShrink: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginTop: '10px', flexWrap: 'wrap'}}>
+                <svg viewBox="0 0 160 90"style={{ width: '135px', height: '76px', flexShrink: 0 }}>
                   <path
                     d="M 15 75 A 65 65 0 0 1 145 75"
                     fill="none"
@@ -775,9 +775,9 @@ export default function OneClickCheckup() {
                     strokeWidth="14"
                     strokeLinecap="round"
                     strokeDasharray="204"
-                    strokeDashoffset={safetyStatus.level === 'safe' ? '60' : safetyStatus.level === 'warning' ? '30' : '5'}
+                    strokeDashoffset={safetyStatus.level === 'safe'? '60': safetyStatus.level === 'warning'? '30': '5'}
                   />
-                  <circle cx="80" cy="75" r="7" fill="#0f172a" />
+                  <circle cx="80"cy="75"r="7"fill="#0f172a"/>
                   <line
                     x1="80"
                     y1="75"
@@ -841,9 +841,9 @@ export default function OneClickCheckup() {
                 padding: '16px 18px',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <b style={{ fontSize: '1.02rem', color: '#0f172a' }}>
-                  💰 {tr(lang, 'موفر التكلفة للمثيل المتكافئ في المادة الفعالة', 'Bioequivalent Generic Saver')}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                <b style={{ fontSize: '1.02rem', color: '#0f172a'}}>
+ {tr(lang, 'موفر التكلفة للمثيل المتكافئ في المادة الفعالة', 'Bioequivalent Generic Saver')}
                 </b>
                 <span
                   style={{
@@ -876,12 +876,12 @@ export default function OneClickCheckup() {
                 >
                   <div>
                     <div className="small muted">{tr(lang, 'المثيل المصري المرخص بنفس المادة الفعالة:', 'Suggested Same-Ingredient Generic:')}</div>
-                    <div style={{ fontWeight: 900, fontSize: '1.05rem', color: '#166534' }}>
+                    <div style={{ fontWeight: 900, fontSize: '1.05rem', color: '#166534'}}>
                       {isAr ? cheapestGeneric.tradeNameAr : cheapestGeneric.tradeNameEn} ({cheapestGeneric.strength})
                     </div>
-                    <div className="small" style={{ color: '#475569', marginTop: '2px' }}>
+                    <div className="small"style={{ color: '#475569', marginTop: '2px'}}>
                       {tr(lang, 'السعر المرجعي:', 'Reference:')} <s>{displayedPrice || 198} EGP</s> →{' '}
-                      <b style={{ color: '#15803d' }}>
+                      <b style={{ color: '#15803d'}}>
                         {tr(lang, 'سعر المثيل:', 'Generic:')} {cheapestGeneric.priceEgp} EGP
                       </b>
                     </div>
@@ -898,16 +898,16 @@ export default function OneClickCheckup() {
             </div>
           </div>
         </div>
-        <div className="card" style={{ padding: '14px 16px', display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'space-between' }}>
-          <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#0D1F38' }}>
-            {isAr ? 'خطوات إضافية سريعة لهذا الدواء:' : 'Quick next actions for this medication:'}
+        <div className="card"style={{ padding: '14px 16px', display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'space-between'}}>
+          <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#0D1F38'}}>
+            {isAr ? 'خطوات إضافية سريعة لهذا الدواء:': 'Quick next actions for this medication:'}
           </span>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-            <Link to="/tracker" className="btn" style={{ background: '#138866', color: '#FFFFFF', textDecoration: 'none', fontWeight: 700 }}>
-              {isAr ? 'ضبط منبه الجرعات' : 'Set Dose Alarm'}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px'}}>
+            <Link to="/tracker"className="btn"style={{ background: '#138866', color: '#FFFFFF', textDecoration: 'none', fontWeight: 700 }}>
+              {isAr ? 'ضبط منبه الجرعات': 'Set Dose Alarm'}
             </Link>
-            <Link to="/partners" className="btn" style={{ background: '#0D1F38', color: '#FFFFFF', textDecoration: 'none', fontWeight: 700 }}>
-              {isAr ? 'البحث في الصيدليات' : 'Find in Pharmacies'}
+            <Link to="/partners"className="btn"style={{ background: '#0D1F38', color: '#FFFFFF', textDecoration: 'none', fontWeight: 700 }}>
+              {isAr ? 'البحث في الصيدليات': 'Find in Pharmacies'}
             </Link>
           </div>
         </div>

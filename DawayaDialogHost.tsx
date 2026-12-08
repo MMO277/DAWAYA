@@ -5,11 +5,11 @@ export interface DawayaDialogOptions {
   confirmLabel?: string;
   cancelLabel?: string;
   danger?: boolean;
-  tone?: 'info' | 'success' | 'danger';
+  tone?: 'info'| 'success'| 'danger';
 }
 
 interface ActiveDialogState {
-  kind: 'confirm' | 'alert';
+  kind: 'confirm'| 'alert';
   message: string;
   title: string;
   confirmLabel: string;
@@ -56,9 +56,9 @@ export function dawayaConfirm(message: string, opts?: DawayaDialogOptions): Prom
     queue.push({
       kind: 'confirm',
       message,
-      title: opts?.title || (isAr ? (looksDestructive ? 'تأكيد الإجراء' : 'تأكيد من دوايا') : 'Confirm Action'),
-      confirmLabel: opts?.confirmLabel || (isAr ? (looksDestructive ? 'نعم، تأكيد' : 'موافق') : 'Confirm'),
-      cancelLabel: opts?.cancelLabel || (isAr ? 'إلغاء' : 'Cancel'),
+      title: opts?.title || (isAr ? (looksDestructive ? 'تأكيد الإجراء': 'تأكيد من دوايا') : 'Confirm Action'),
+      confirmLabel: opts?.confirmLabel || (isAr ? (looksDestructive ? 'نعم، تأكيد': 'موافق') : 'Confirm'),
+      cancelLabel: opts?.cancelLabel || (isAr ? 'إلغاء': 'Cancel'),
       danger: looksDestructive,
       resolve,
     });
@@ -68,14 +68,14 @@ export function dawayaConfirm(message: string, opts?: DawayaDialogOptions): Prom
 
 export function dawayaAlert(message: string, opts?: DawayaDialogOptions): Promise<void> {
   const isAr = detectArabic(message);
-  const isDanger = opts?.tone === 'danger' || /فشل|تعذر|خطأ|لا يمكنك|تحذير|failed|error|cannot/i.test(message);
+  const isDanger = opts?.tone === 'danger'|| /فشل|تعذر|خطأ|لا يمكنك|تحذير|failed|error|cannot/i.test(message);
 
   return new Promise<void>((resolve) => {
     queue.push({
       kind: 'alert',
       message,
-      title: opts?.title || (isAr ? (isDanger ? 'تنبيه من دوايا' : 'إشعار دوايا') : 'DAWAYA Notice'),
-      confirmLabel: opts?.confirmLabel || (isAr ? 'حسناً' : 'OK'),
+      title: opts?.title || (isAr ? (isDanger ? 'تنبيه من دوايا': 'إشعار دوايا') : 'DAWAYA Notice'),
+      confirmLabel: opts?.confirmLabel || (isAr ? 'حسناً': 'OK'),
       cancelLabel: '',
       danger: isDanger,
       resolve: () => resolve(),
@@ -100,7 +100,7 @@ export default function DawayaDialogHost() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         closeCurrent(false);
-      } else if (e.key === 'Enter' && dialog.kind === 'alert') {
+      } else if (e.key === 'Enter'&& dialog.kind === 'alert') {
         closeCurrent(true);
       }
     };
@@ -116,7 +116,7 @@ export default function DawayaDialogHost() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="dawaya-dialog-title"
-      dir={isAr ? 'rtl' : 'ltr'}
+      dir={isAr ? 'rtl': 'ltr'}
       onClick={(e) => {
         if (e.target === e.currentTarget) closeCurrent(false);
       }}
@@ -148,7 +148,7 @@ export default function DawayaDialogHost() {
           style={{
             background: '#0D1F38',
             padding: '14px 18px',
-            borderBottom: `3px solid ${dialog.danger ? '#E11D48' : '#138866'}`,
+            borderBottom: `3px solid ${dialog.danger ? '#E11D48': '#138866'}`,
             display: 'flex',
             alignItems: 'center',
             gap: '10px',
@@ -159,9 +159,9 @@ export default function DawayaDialogHost() {
               width: '32px',
               height: '32px',
               borderRadius: '10px',
-              background: dialog.danger ? 'rgba(225, 29, 72, 0.2)' : 'rgba(19, 136, 102, 0.24)',
-              border: `1px solid ${dialog.danger ? 'rgba(251, 113, 133, 0.5)' : 'rgba(36, 200, 184, 0.5)'}`,
-              color: dialog.danger ? '#FDA4AF' : '#CFD29D',
+              background: dialog.danger ? 'rgba(225, 29, 72, 0.2)': 'rgba(19, 136, 102, 0.24)',
+              border: `1px solid ${dialog.danger ? 'rgba(251, 113, 133, 0.5)': 'rgba(36, 200, 184, 0.5)'}`,
+              color: dialog.danger ? '#FDA4AF': '#CFD29D',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -169,23 +169,23 @@ export default function DawayaDialogHost() {
             }}
           >
             {dialog.danger ? (
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                <line x1="12" y1="9" x2="12" y2="13" />
-                <line x1="12" y1="17" x2="12.01" y2="17" />
+              <svg width="18"height="18"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2.2"strokeLinecap="round"strokeLinejoin="round"aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12"y1="9"x2="12"y2="13"/>
+                <line x1="12"y1="17"x2="12.01"y2="17"/>
               </svg>
             ) : (
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="M9 12l2 2 4-4" />
+              <svg width="18"height="18"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2.2"strokeLinecap="round"strokeLinejoin="round"aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
               </svg>
             )}
           </div>
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#CFD29D' }}>
-              {isAr ? 'دوايا | DAWAYA' : 'DAWAYA'}
+            <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#CFD29D'}}>
+              {isAr ? 'دوايا | DAWAYA': 'DAWAYA'}
             </div>
-            <h3 id="dawaya-dialog-title" style={{ margin: 0, fontSize: '0.96rem', fontWeight: 800, color: '#FFFFFF' }}>
+            <h3 id="dawaya-dialog-title"style={{ margin: 0, fontSize: '0.96rem', fontWeight: 800, color: '#FFFFFF'}}>
               {dialog.title}
             </h3>
           </div>
@@ -216,7 +216,7 @@ export default function DawayaDialogHost() {
             gap: '10px',
           }}
         >
-          {dialog.kind === 'confirm' && (
+          {dialog.kind === 'confirm'&& (
             <button
               type="button"
               onClick={() => closeCurrent(false)}
@@ -240,7 +240,7 @@ export default function DawayaDialogHost() {
             onClick={() => closeCurrent(true)}
             style={{
               border: 'none',
-              background: dialog.danger ? '#BE123C' : '#138866',
+              background: dialog.danger ? '#BE123C': '#138866',
               color: '#FFFFFF',
               borderRadius: '11px',
               padding: '9px 22px',

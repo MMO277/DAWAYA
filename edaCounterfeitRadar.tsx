@@ -134,18 +134,18 @@ export function EdaCounterfeitRadarCard({
     const b1 = boxBatch.trim().toUpperCase().replace(/[\s-]/g, '');
     const b2 = stripBatch.trim().toUpperCase().replace(/[\s-]/g, '');
     if (!b1 || !b2) return null;
-    return b1 === b2 ? 'match' : 'mismatch';
+    return b1 === b2 ? 'match': 'mismatch';
   }, [boxBatch, stripBatch]);
 
   const hasRedFlag =
-    batchComparisonResult === 'mismatch' || inkPassed === false || sealPassed === false;
+    batchComparisonResult === 'mismatch'|| inkPassed === false || sealPassed === false;
   const allVerifiedGreen =
-    batchComparisonResult === 'match' && inkPassed === true && sealPassed === true;
+    batchComparisonResult === 'match'&& inkPassed === true && sealPassed === true;
 
   return (
     <section
       className="card stack"
-      dir={isAr ? 'rtl' : 'ltr'}
+      dir={isAr ? 'rtl': 'ltr'}
       style={{
         borderRadius: '18px',
         border: hasRedFlag
@@ -160,8 +160,8 @@ export function EdaCounterfeitRadarCard({
         gap: '14px',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px'}}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px'}}>
           <div
             style={{
               width: '42px',
@@ -176,7 +176,7 @@ export function EdaCounterfeitRadarCard({
               flexShrink: 0,
             }}
           >
-            🛡️
+ 
           </div>
           <div>
             <span
@@ -191,7 +191,7 @@ export function EdaCounterfeitRadarCard({
                 ? 'رادار هيئة الدواء المصرية لكشف الغش التجاري وفحص العبوة'
                 : 'EDA Counterfeit & Package Authenticity Radar'}
             </span>
-            <h2 style={{ margin: 0, fontSize: '1.08rem' }}>
+            <h2 style={{ margin: 0, fontSize: '1.08rem'}}>
               {isAr
                 ? `إزاي تتأكد إن عبوة (${medicineNameAr}) أصلية 100% ومش مغشوشة؟`
                 : `How to verify (${medicineNameEn}) is 100% authentic`}
@@ -232,10 +232,10 @@ export function EdaCounterfeitRadarCard({
             border: '1px solid rgba(16, 185, 129, 0.28)',
           }}
         >
-          <b className="small" style={{ color: '#047857', display: 'block', marginBottom: '6px' }}>
-            ✅ {isAr ? 'علامات العبوة الأصلية المعتمدة:' : 'Signs of an Authentic Package:'}
+          <b className="small"style={{ color: '#047857', display: 'block', marginBottom: '6px'}}>
+ ✅ {isAr ? 'علامات العبوة الأصلية المعتمدة:': 'Signs of an Authentic Package:'}
           </b>
-          <ul className="small" style={{ margin: 0, paddingInlineStart: '18px', lineHeight: 1.6 }}>
+          <ul className="small"style={{ margin: 0, paddingInlineStart: '18px', lineHeight: 1.6 }}>
             {(matchedSpecificAlert
               ? isAr
                 ? matchedSpecificAlert.originalSignsAr
@@ -265,10 +265,10 @@ export function EdaCounterfeitRadarCard({
             border: '1px solid rgba(220, 38, 38, 0.25)',
           }}
         >
-          <b className="small" style={{ color: '#b91c1c', display: 'block', marginBottom: '6px' }}>
-            🚨 {isAr ? 'علامات الغش التجاري أو إعادة التعبئة (احذرها):' : 'Counterfeit or Repackaging Red Flags:'}
+          <b className="small"style={{ color: '#b91c1c', display: 'block', marginBottom: '6px'}}>
+ {isAr ? 'علامات الغش التجاري أو إعادة التعبئة (احذرها):': 'Counterfeit or Repackaging Red Flags:'}
           </b>
-          <ul className="small" style={{ margin: 0, paddingInlineStart: '18px', lineHeight: 1.6 }}>
+          <ul className="small"style={{ margin: 0, paddingInlineStart: '18px', lineHeight: 1.6 }}>
             {(matchedSpecificAlert
               ? isAr
                 ? matchedSpecificAlert.counterfeitRedFlagsAr
@@ -302,59 +302,59 @@ export function EdaCounterfeitRadarCard({
           gap: '10px',
         }}
       >
-        <b className="small" style={{ color: 'var(--text)' }}>
-          🔍 {isAr ? 'اختبار فحص العبوة التفاعلي في 30 ثانية (قارن العلبة بالشريط الداخلي):' : '30-Second Interactive Box vs. Blister Strip Check:'}
+        <b className="small"style={{ color: 'var(--text)'}}>
+ 🔍 {isAr ? 'اختبار فحص العبوة التفاعلي في 30 ثانية (قارن العلبة بالشريط الداخلي):': '30-Second Interactive Box vs. Blister Strip Check:'}
         </b>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '8px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '8px'}}>
           <input
             dir="ltr"
             value={boxBatch}
             onChange={(e) => setBoxBatch(e.target.value)}
-            placeholder={isAr ? 'رقم التشغيلة على العلبة (Batch)...' : 'Outer Box Batch #...'}
-            style={{ padding: '8px 12px', borderRadius: '10px', border: '1px solid var(--line)', fontSize: '0.84rem' }}
+            placeholder={isAr ? 'رقم التشغيلة على العلبة (Batch)...': 'Outer Box Batch #...'}
+            style={{ padding: '8px 12px', borderRadius: '10px', border: '1px solid var(--line)', fontSize: '0.84rem'}}
           />
           <input
             dir="ltr"
             value={stripBatch}
             onChange={(e) => setStripBatch(e.target.value)}
-            placeholder={isAr ? 'رقم التشغيلة على الشريط الداخلي...' : 'Inner Strip Batch #...'}
-            style={{ padding: '8px 12px', borderRadius: '10px', border: '1px solid var(--line)', fontSize: '0.84rem' }}
+            placeholder={isAr ? 'رقم التشغيلة على الشريط الداخلي...': 'Inner Strip Batch #...'}
+            style={{ padding: '8px 12px', borderRadius: '10px', border: '1px solid var(--line)', fontSize: '0.84rem'}}
           />
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center'}}>
           <button
             type="button"
-            className={inkPassed === true ? 'btn small' : 'btn small ghost'}
+            className={inkPassed === true ? 'btn small': 'btn small ghost'}
             onClick={() => setInkPassed(true)}
-            style={{ borderRadius: '999px', fontSize: '0.78rem' }}
+            style={{ borderRadius: '999px', fontSize: '0.78rem'}}
           >
-            ✓ {isAr ? 'التاريخ محفور بالليزر ولا يُمسح' : 'Laser date does not smudge'}
+ ✓ {isAr ? 'التاريخ محفور بالليزر ولا يُمسح': 'Laser date does not smudge'}
           </button>
           <button
             type="button"
-            className={inkPassed === false ? 'btn small danger' : 'btn small ghost'}
+            className={inkPassed === false ? 'btn small danger': 'btn small ghost'}
             onClick={() => setInkPassed(false)}
-            style={{ borderRadius: '999px', fontSize: '0.78rem' }}
+            style={{ borderRadius: '999px', fontSize: '0.78rem'}}
           >
-            ✕ {isAr ? 'الحبر يبهت أو ممسوح' : 'Ink smudges'}
+ ✕ {isAr ? 'الحبر يبهت أو ممسوح': 'Ink smudges'}
           </button>
           <button
             type="button"
-            className={sealPassed === true ? 'btn small' : 'btn small ghost'}
+            className={sealPassed === true ? 'btn small': 'btn small ghost'}
             onClick={() => setSealPassed(true)}
-            style={{ borderRadius: '999px', fontSize: '0.78rem' }}
+            style={{ borderRadius: '999px', fontSize: '0.78rem'}}
           >
-            ✓ {isAr ? 'الشريط والأقراص سليمة' : 'Blister & pills intact'}
+ ✓ {isAr ? 'الشريط والأقراص سليمة': 'Blister & pills intact'}
           </button>
           <button
             type="button"
-            className={sealPassed === false ? 'btn small danger' : 'btn small ghost'}
+            className={sealPassed === false ? 'btn small danger': 'btn small ghost'}
             onClick={() => setSealPassed(false)}
-            style={{ borderRadius: '999px', fontSize: '0.78rem' }}
+            style={{ borderRadius: '999px', fontSize: '0.78rem'}}
           >
-            ✕ {isAr ? 'الشريط منتفخ أو تالف' : 'Blister damaged'}
+ ✕ {isAr ? 'الشريط منتفخ أو تالف': 'Blister damaged'}
           </button>
         </div>
 
@@ -370,7 +370,7 @@ export function EdaCounterfeitRadarCard({
               fontSize: '0.84rem',
             }}
           >
-            🚨{' '}
+ {' '}
             {batchComparisonResult === 'mismatch'
               ? isAr
                 ? 'تحذير خطير: رقم التشغيلة على الشريط الداخلي مختلف عن العلبة الخارجية! هذه علامة قوية على إعادة التعبئة أو الغش التجاري. لا تتناول الدواء وارجع للصيدلية أو تواصل مع الخط الساخن لهيئة الدواء المصرية (15301).'
@@ -381,7 +381,7 @@ export function EdaCounterfeitRadarCard({
           </div>
         )}
 
-        {!hasRedFlag && (batchComparisonResult === 'match' || allVerifiedGreen) && (
+        {!hasRedFlag && (batchComparisonResult === 'match'|| allVerifiedGreen) && (
           <div
             style={{
               padding: '10px 14px',
@@ -393,7 +393,7 @@ export function EdaCounterfeitRadarCard({
               fontSize: '0.84rem',
             }}
           >
-            ✅{' '}
+ ✅{' '}
             {isAr
               ? 'تطابق سليم لرقم التشغيلة بين العلبة والشريط الداخلي مع سلامة علامات الفحص الظاهري.'
               : 'Batch numbers match between box and inner strip, and visual authenticity checks passed.'}

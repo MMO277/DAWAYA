@@ -11,7 +11,7 @@ export interface InhalerDeviceItem {
   tradeNameEn: string;
   genericName: string;
   totalPuffs: number;
-  type: 'reliever_quick' | 'controller_daily' | 'nasal_spray';
+  type: 'reliever_quick'| 'controller_daily'| 'nasal_spray';
   typeLabelAr: string;
   typeLabelEn: string;
   hasDoseCounterBuiltIn: boolean;
@@ -30,7 +30,7 @@ export const EGYPTIAN_INHALERS: InhalerDeviceItem[] = [
     typeLabelAr: 'موسع شعب سريع المفعول للأزمات الحادة',
     typeLabelEn: 'Short-Acting Bronchodilator (SABA)',
     hasDoseCounterBuiltIn: false,
-    warningsAr: '🚨 لا تحتوي على عداد رقمي! رجّ العلبة لا يدل على وجود الدواء؛ غاز الدفع يخرج حتى بعد نفاد المادة الفعالة بالكامل!',
+ warningsAr: 'لا تحتوي على عداد رقمي! رجّ العلبة لا يدل على وجود الدواء؛ غاز الدفع يخرج حتى بعد نفاد المادة الفعالة بالكامل!',
     warningsEn: 'No dose counter! Shaking the canister is misleading because propellant gas continues after medicine is empty.',
   },
   {
@@ -104,7 +104,7 @@ export default function InhalerDoseCounter() {
   }, [selectedInhaler, dailyPuffs, openedDaysAgo]);
 
   return (
-    <main className="wrap stack" style={{ paddingTop: '10px' }}>
+    <main className="wrap stack"style={{ paddingTop: '10px'}}>
       <section
         className="card"
         style={{
@@ -115,24 +115,24 @@ export default function InhalerDoseCounter() {
           boxShadow: '0 12px 34px rgba(13, 31, 56, 0.35)',
         }}
       >
-        <div className="head" style={{ marginBottom: '8px' }}>
+        <div className="head"style={{ marginBottom: '8px'}}>
           <div>
             <span
               className="badge"
-              style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px' }}
+              style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px'}}
             >
-              💨 {tr(lang, 'رادار أمان مرضى الحساسية والربو', 'Asthma & COPD Inhaler Dose Counter')}
+ {tr(lang, 'رادار أمان مرضى الحساسية والربو', 'Asthma & COPD Inhaler Dose Counter')}
             </span>
-            <h1 style={{ color: '#ffffff', margin: 0, fontSize: '1.38rem' }}>
-              🫁 {tr(lang, 'حاسبة الرصيد المتبقي لبخاخات الصدر والجيوب الأنفية', 'Inhaler Dose Counter & Depletion Tracker')}
+            <h1 style={{ color: '#ffffff', margin: 0, fontSize: '1.38rem'}}>
+ {tr(lang, 'حاسبة الرصيد المتبقي لبخاخات الصدر والجيوب الأنفية', 'Inhaler Dose Counter & Depletion Tracker')}
             </h1>
           </div>
-          <Link to="/green-prescription" className="btn small" style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800 }}>
-            🌿 {isAr ? 'تمارين التنفس والرعاية' : 'Breathing Care'}
+          <Link to="/green-prescription"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800 }}>
+ {isAr ? 'تمارين التنفس والرعاية': 'Breathing Care'}
           </Link>
         </div>
 
-        <p className="small" style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px' }}>
+        <p className="small"style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px'}}>
           {tr(
             lang,
             'لا تتفاجأ ببخاخ فارغ أثناء أزمة الربو: معظم البخاخات في مصر بدون عداد رقمي، ورجّ العلبة خادع لأن غاز الدفع يستمر بعد نفاد الدواء! احسب رصيد البخات المتبقي وتاريخ شراء العبوة الجديدة بدقة.',
@@ -141,19 +141,19 @@ export default function InhalerDoseCounter() {
         </p>
 
         {/* Inhaler Selector */}
-        <div className="calc-inputs-row" style={{ paddingTop: '10px', borderTop: '1px solid rgba(207, 210, 157, 0.25)' }}>
+        <div className="calc-inputs-row"style={{ paddingTop: '10px', borderTop: '1px solid rgba(207, 210, 157, 0.25)'}}>
           <div className="field-group">
-            <label className="small" style={{ color: '#CFD29D', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-              💨 {isAr ? 'اختر نوع البخاخة:' : 'Select Inhaler Device:'}
+            <label className="small"style={{ color: '#CFD29D', fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+ {isAr ? 'اختر نوع البخاخة:': 'Select Inhaler Device:'}
             </label>
             <SmartNativeSelect
               className="select-input"
               value={selectedId}
               onChange={(e) => setSelectedId(e.target.value)}
-              style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid #CFD29D' }}
+              style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid #CFD29D'}}
             >
               {EGYPTIAN_INHALERS.map((inh) => (
-                <option key={inh.id} value={inh.id} style={{ color: '#000' }}>
+                <option key={inh.id} value={inh.id} style={{ color: '#000'}}>
                   {isAr ? inh.tradeNameAr : inh.tradeNameEn} ({inh.totalPuffs} بخة)
                 </option>
               ))}
@@ -161,8 +161,8 @@ export default function InhalerDoseCounter() {
           </div>
 
           <div className="field-group">
-            <label className="small" style={{ color: '#CFD29D', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-              🔢 {isAr ? 'عدد البخات اليومية الموصوفة:' : 'Daily Puffs Taken:'}
+            <label className="small"style={{ color: '#CFD29D', fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+ {isAr ? 'عدد البخات اليومية الموصوفة:': 'Daily Puffs Taken:'}
             </label>
             <input
               type="number"
@@ -170,13 +170,13 @@ export default function InhalerDoseCounter() {
               max={16}
               value={dailyPuffs}
               onChange={(e) => setDailyPuffs(Math.max(1, Number(e.target.value)))}
-              style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid #CFD29D' }}
+              style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid #CFD29D'}}
             />
           </div>
 
           <div className="field-group">
-            <label className="small" style={{ color: '#CFD29D', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-              📅 {isAr ? 'بدأت استخدامها منذ كم يوماً؟' : 'Days in Use:'}
+            <label className="small"style={{ color: '#CFD29D', fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+ {isAr ? 'بدأت استخدامها منذ كم يوماً؟': 'Days in Use:'}
             </label>
             <input
               type="number"
@@ -184,7 +184,7 @@ export default function InhalerDoseCounter() {
               max={180}
               value={openedDaysAgo}
               onChange={(e) => setOpenedDaysAgo(Math.max(0, Number(e.target.value)))}
-              style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid #CFD29D' }}
+              style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid #CFD29D'}}
             />
           </div>
         </div>
@@ -194,35 +194,35 @@ export default function InhalerDoseCounter() {
       <section
         className="card"
         style={{
-          borderInlineStart: stats.isEmpty ? '6px solid #dc2626' : stats.isCriticalLow ? '6px solid #d97706' : '6px solid #138866',
-          background: stats.isEmpty ? '#fef2f2' : stats.isCriticalLow ? '#fffbeb' : 'var(--card-bg)',
+          borderInlineStart: stats.isEmpty ? '6px solid #dc2626': stats.isCriticalLow ? '6px solid #d97706': '6px solid #138866',
+          background: stats.isEmpty ? '#fef2f2': stats.isCriticalLow ? '#fffbeb': 'var(--card-bg)',
         }}
       >
-        <div className="head" style={{ marginBottom: '10px' }}>
+        <div className="head"style={{ marginBottom: '10px'}}>
           <div>
-            <h2 style={{ margin: 0, fontSize: '1.25rem', color: stats.isEmpty ? '#991b1b' : stats.isCriticalLow ? '#92400e' : '#138866' }}>
+            <h2 style={{ margin: 0, fontSize: '1.25rem', color: stats.isEmpty ? '#991b1b': stats.isCriticalLow ? '#92400e': '#138866'}}>
               {stats.isEmpty
-                ? (isAr ? '⛔ البخاخة فارغة من المادة الفعالة تماماً!' : 'Canister is completely empty!')
+ ? (isAr ? 'البخاخة فارغة من المادة الفعالة تماماً!': 'Canister is completely empty!')
                 : stats.isCriticalLow
-                ? (isAr ? '⚠️ تنبيه: رصيد البخاخ منخفض جداً — اشترِ عبوة جديدة الآن!' : 'Critical low doses remaining!')
-                : (isAr ? '✅ رصيد البخاخ متاح ويكفي علاجك' : 'Inhaler has sufficient doses')}
+ ? (isAr ? '⚠ تنبيه: رصيد البخاخ منخفض جداً — اشترِ عبوة جديدة الآن!': 'Critical low doses remaining!')
+ : (isAr ? '✅ رصيد البخاخ متاح ويكفي علاجك': 'Inhaler has sufficient doses')}
             </h2>
             <span className="small muted">
-              {selectedInhaler.genericName} · {selectedInhaler.totalPuffs} {isAr ? 'بخة إجمالية' : 'total puffs'}
+              {selectedInhaler.genericName} · {selectedInhaler.totalPuffs} {isAr ? 'بخة إجمالية': 'total puffs'}
             </span>
           </div>
 
           <span
             className="badge"
             style={{
-              background: stats.isEmpty ? '#dc2626' : stats.isCriticalLow ? '#d97706' : '#138866',
+              background: stats.isEmpty ? '#dc2626': stats.isCriticalLow ? '#d97706': '#138866',
               color: '#fff',
               fontSize: '1rem',
               fontWeight: 800,
               padding: '6px 14px',
             }}
           >
-            {stats.remaining} {isAr ? 'بخة متبقية' : 'puffs left'}
+            {stats.remaining} {isAr ? 'بخة متبقية': 'puffs left'}
           </span>
         </div>
 
@@ -235,20 +235,20 @@ export default function InhalerDoseCounter() {
             borderTop: '1px solid var(--line)',
           }}
         >
-          <div style={{ padding: '10px', borderRadius: '10px', background: 'var(--tint)' }}>
-            <span className="small muted">{isAr ? 'البخات المستهلكة:' : 'Puffs Used:'}</span>
-            <div style={{ fontSize: '1.2rem', fontWeight: 800 }}>{stats.usedSoFar} {isAr ? 'بخة' : 'puffs'}</div>
+          <div style={{ padding: '10px', borderRadius: '10px', background: 'var(--tint)'}}>
+            <span className="small muted">{isAr ? 'البخات المستهلكة:': 'Puffs Used:'}</span>
+            <div style={{ fontSize: '1.2rem', fontWeight: 800 }}>{stats.usedSoFar} {isAr ? 'بخة': 'puffs'}</div>
           </div>
-          <div style={{ padding: '10px', borderRadius: '10px', background: 'var(--tint)' }}>
-            <span className="small muted">{isAr ? 'الأيام المتبقية حتى النفاد:' : 'Days Remaining:'}</span>
-            <div style={{ fontSize: '1.2rem', fontWeight: 800, color: stats.daysLeft <= 5 ? '#dc2626' : '#0D1F38' }}>
-              {stats.daysLeft} {isAr ? 'يوماً تقريباً' : 'days approx'}
+          <div style={{ padding: '10px', borderRadius: '10px', background: 'var(--tint)'}}>
+            <span className="small muted">{isAr ? 'الأيام المتبقية حتى النفاد:': 'Days Remaining:'}</span>
+            <div style={{ fontSize: '1.2rem', fontWeight: 800, color: stats.daysLeft <= 5 ? '#dc2626': '#0D1F38'}}>
+              {stats.daysLeft} {isAr ? 'يوماً تقريباً': 'days approx'}
             </div>
           </div>
         </div>
 
-        <div style={{ marginTop: '12px', padding: '10px', borderRadius: '10px', background: 'rgba(217, 119, 6, 0.1)', border: '1px solid rgba(217, 119, 6, 0.25)' }}>
-          <p className="small" style={{ margin: 0, color: '#92400e', fontWeight: 600 }}>
+        <div style={{ marginTop: '12px', padding: '10px', borderRadius: '10px', background: 'rgba(217, 119, 6, 0.1)', border: '1px solid rgba(217, 119, 6, 0.25)'}}>
+          <p className="small"style={{ margin: 0, color: '#92400e', fontWeight: 600 }}>
             {isAr ? selectedInhaler.warningsAr : selectedInhaler.warningsEn}
           </p>
         </div>

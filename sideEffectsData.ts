@@ -1,12 +1,12 @@
 import { Bi } from './types';
 
-export type SymptomSeverity = 'emergency' | 'prompt' | 'mild';
+export type SymptomSeverity = 'emergency'| 'prompt'| 'mild';
 
 export interface SymptomDetail {
   id: string;
   name: Bi;
   severity: SymptomSeverity;
-  category: 'digestive' | 'allergic' | 'skin' | 'musculoskeletal' | 'general';
+  category: 'digestive'| 'allergic'| 'skin'| 'musculoskeletal'| 'general';
   description: Bi;
   immediateAction: Bi;
   nursingAdvice: Bi;
@@ -24,7 +24,7 @@ export const EMERGENCY_WARNINGS: Bi = {
 export const SYMPTOMS_LIST: SymptomDetail[] = [
   {
     id: 'anaphylaxis_breathing',
-    name: { ar: 'صعوبة التنفس، الصفير، أو ضيق الصدر الحاد', en: 'Difficulty breathing, wheezing, or chest tightness' },
+    name: { ar: 'صعوبة التنفس، الصفير، أو ضيق الصدر الحاد', en: 'Difficulty breathing, wheezing, or chest tightness'},
     severity: 'emergency',
     category: 'allergic',
     description: {
@@ -39,11 +39,11 @@ export const SYMPTOMS_LIST: SymptomDetail[] = [
       ar: 'أولوية تمريضية قصوى: تأمين مجرى التنفس، مراقبة العلامات الحيوية، وتجهيز الإبينفرين (الأدرينالين) فور وصول الطاقم الطبي.',
       en: 'Highest Nursing Priority: Maintain airway, monitor vitals, prepare IM epinephrine immediately.',
     },
-    commonOffenders: { ar: 'البنسلين، السيفالوسبورينات، وكافة المضادات الحيوية', en: 'Penicillins, cephalosporins, and any antibiotic' },
+    commonOffenders: { ar: 'البنسلين، السيفالوسبورينات، وكافة المضادات الحيوية', en: 'Penicillins, cephalosporins, and any antibiotic'},
   },
   {
     id: 'angioedema_swelling',
-    name: { ar: 'تورم اللسان، الشفتين، الحلق، أو الوجه (الوذمة الوعائية)', en: 'Swelling of the tongue, lips, throat, or face (Angioedema)' },
+    name: { ar: 'تورم اللسان، الشفتين، الحلق، أو الوجه (الوذمة الوعائية)', en: 'Swelling of the tongue, lips, throat, or face (Angioedema)'},
     severity: 'emergency',
     category: 'allergic',
     description: {
@@ -58,11 +58,11 @@ export const SYMPTOMS_LIST: SymptomDetail[] = [
       ar: 'إرشاد تمريضي: مراقبة القدرة على البلع والصوت، وتوثيق اسم الدواء المشتبه به كحساسية دوائية خطيرة في ملف المريض.',
       en: 'Nursing Note: Assess swallowing and stridor; document suspect drug as a severe allergy in chart.',
     },
-    commonOffenders: { ar: 'البنسلينات ومشتقاتها، ومضادات بيتا-لاكتام', en: 'Penicillins and beta-lactams' },
+    commonOffenders: { ar: 'البنسلينات ومشتقاتها، ومضادات بيتا-لاكتام', en: 'Penicillins and beta-lactams'},
   },
   {
     id: 'severe_diarrhea_cdiff',
-    name: { ar: 'إسهال مائي شديد ومستمر (أكثر من 4-6 مرات يومياً) أو مصحوب بدم', en: 'Severe, watery, or bloody diarrhea (>4-6 times/day)' },
+    name: { ar: 'إسهال مائي شديد ومستمر (أكثر من 4-6 مرات يومياً) أو مصحوب بدم', en: 'Severe, watery, or bloody diarrhea (>4-6 times/day)'},
     severity: 'prompt',
     category: 'digestive',
     description: {
@@ -77,11 +77,11 @@ export const SYMPTOMS_LIST: SymptomDetail[] = [
       ar: 'إرشاد تمريضي: تعويض السوائل والأملاح لمنع الجفاف، عزل المريض وغسل اليدين بالماء والصابون (الكحول لا يقتل أبواغ C. diff).',
       en: 'Nursing Stewardship: Rehydrate, isolate, and use soap and water (alcohol rubs do not kill C. difficile spores).',
     },
-    commonOffenders: { ar: 'كليندامايسين، سيبروفلوكساسين، أموكسيسيلين/كلافولانات، السيفالوسبورينات', en: 'Clindamycin, fluoroquinolones, Augmentin, cephalosporins' },
+    commonOffenders: { ar: 'كليندامايسين، سيبروفلوكساسين، أموكسيسيلين/كلافولانات، السيفالوسبورينات', en: 'Clindamycin, fluoroquinolones, Augmentin, cephalosporins'},
   },
   {
     id: 'tendon_pain',
-    name: { ar: 'ألم مفاجئ، تورم، أو التهاب في الأوتار (خاصة كعب القدم / وتر أكيلس)', en: 'Sudden tendon pain, swelling, or tenderness (Achilles tendon)' },
+    name: { ar: 'ألم مفاجئ، تورم، أو التهاب في الأوتار (خاصة كعب القدم / وتر أكيلس)', en: 'Sudden tendon pain, swelling, or tenderness (Achilles tendon)'},
     severity: 'prompt',
     category: 'musculoskeletal',
     description: {
@@ -96,11 +96,11 @@ export const SYMPTOMS_LIST: SymptomDetail[] = [
       ar: 'إرشاد تمريضي: تنبيه المرضى وخاصة كبار السن ومن يتناولون الكورتيزون بتجنب المجهود البدني والتبليغ الفوري عن أي ألم بالكاحل.',
       en: 'Nursing Note: Screen geriatric patients and those on steroids; caution against strenuous weight-bearing.',
     },
-    commonOffenders: { ar: 'سيبروفلوكساسين (سيبروفار)، ليفوفلوكساسين (تافانيك)، موكسيفلوكساسين', en: 'Ciprofloxacin, Levofloxacin, Moxifloxacin' },
+    commonOffenders: { ar: 'سيبروفلوكساسين (سيبروفار)، ليفوفلوكساسين (تافانيك)، موكسيفلوكساسين', en: 'Ciprofloxacin, Levofloxacin, Moxifloxacin'},
   },
   {
     id: 'jaundice_dark_urine',
-    name: { ar: 'اصفرار العينين والجلد (يرقان) أو بول بني داكن مع إجهاد', en: 'Yellowing of eyes/skin (Jaundice) or dark urine with fatigue' },
+    name: { ar: 'اصفرار العينين والجلد (يرقان) أو بول بني داكن مع إجهاد', en: 'Yellowing of eyes/skin (Jaundice) or dark urine with fatigue'},
     severity: 'prompt',
     category: 'general',
     description: {
@@ -115,11 +115,11 @@ export const SYMPTOMS_LIST: SymptomDetail[] = [
       ar: 'إرشاد تمريضي: مراقبة بياض العين ولون البول والبراز والتحقق من التاريخ الكبدي السابق للمريض.',
       en: 'Nursing Check: Inspect sclera for icterus, check urine color, and review liver history.',
     },
-    commonOffenders: { ar: 'أموكسيسيلين/كلافولانات (أوجمنتين)، كلاريثرومايسين، كوتريموكسازول', en: 'Augmentin, Clarithromycin, Co-trimoxazole' },
+    commonOffenders: { ar: 'أموكسيسيلين/كلافولانات (أوجمنتين)، كلاريثرومايسين، كوتريموكسازول', en: 'Augmentin, Clarithromycin, Co-trimoxazole'},
   },
   {
     id: 'severe_skin_peeling',
-    name: { ar: 'طفح جلدي واسع، تقرحات في الفم، أو تقشر في الجلد مع حمى', en: 'Spreading rash, mouth sores, or skin peeling with fever' },
+    name: { ar: 'طفح جلدي واسع، تقرحات في الفم، أو تقشر في الجلد مع حمى', en: 'Spreading rash, mouth sores, or skin peeling with fever'},
     severity: 'emergency',
     category: 'skin',
     description: {
@@ -134,11 +134,11 @@ export const SYMPTOMS_LIST: SymptomDetail[] = [
       ar: 'إرشاد تمريضي حرج: رعاية الجلد كالحروق، مراقبة توازن السوائل والأملاح والحرارة بدقة.',
       en: 'Critical Nursing Care: Treat as burn injury; monitor barrier integrity and fluid loss.',
     },
-    commonOffenders: { ar: 'كوتريموكسازول (سبتازول/السلفا)، البنسلينات، والفلوروكينولونات', en: 'Co-trimoxazole (sulfonamides), penicillins, fluoroquinolones' },
+    commonOffenders: { ar: 'كوتريموكسازول (سبتازول/السلفا)، البنسلينات، والفلوروكينولونات', en: 'Co-trimoxazole (sulfonamides), penicillins, fluoroquinolones'},
   },
   {
     id: 'mild_nausea_stomach',
-    name: { ar: 'غثيان خفيف أو ألم واضطراب بالمعدة', en: 'Mild nausea, stomach ache, or discomfort' },
+    name: { ar: 'غثيان خفيف أو ألم واضطراب بالمعدة', en: 'Mild nausea, stomach ache, or discomfort'},
     severity: 'mild',
     category: 'digestive',
     description: {
@@ -153,11 +153,11 @@ export const SYMPTOMS_LIST: SymptomDetail[] = [
       ar: 'إرشاد تمريضي: التحقق من إرشادات تناول الدواء وتناول وجبات صغيرة منتظمة وشرب الماء.',
       en: 'Nursing Tip: Verify food compatibility and suggest small frequent bland meals.',
     },
-    commonOffenders: { ar: 'أوجمنتين، إريثرومايسين، دوكسيسيكلين، ميترونيدازول', en: 'Augmentin, erythromycin, doxycycline, Flagyl' },
+    commonOffenders: { ar: 'أوجمنتين، إريثرومايسين، دوكسيسيكلين، ميترونيدازول', en: 'Augmentin, erythromycin, doxycycline, Flagyl'},
   },
   {
     id: 'mild_loose_stool',
-    name: { ar: 'إسهال خفيف أو براز لين (1-2 مرة يومياً بدون دم أو مغص حاد)', en: 'Mild loose stools (1-2 times daily without fever/blood)' },
+    name: { ar: 'إسهال خفيف أو براز لين (1-2 مرة يومياً بدون دم أو مغص حاد)', en: 'Mild loose stools (1-2 times daily without fever/blood)'},
     severity: 'mild',
     category: 'digestive',
     description: {
@@ -172,11 +172,11 @@ export const SYMPTOMS_LIST: SymptomDetail[] = [
       ar: 'إرشاد تمريضي: التأكيد على شرب السوائل ومراقبة عدد المرات؛ إذا زاد عن 4 مرات أو ظهر صديد راجع الطبيب فوراً.',
       en: 'Nursing Note: Encourage hydration and monitor frequency; escalate if stools become watery or frequent.',
     },
-    commonOffenders: { ar: 'أموكسيسيلين/كلافولانات، أموكسيسيلين، سيفيكسيم', en: 'Augmentin, amoxicillin, Suprax' },
+    commonOffenders: { ar: 'أموكسيسيلين/كلافولانات، أموكسيسيلين، سيفيكسيم', en: 'Augmentin, amoxicillin, Suprax'},
   },
   {
     id: 'mild_rash_itching',
-    name: { ar: 'طفح جلدي خفيف أو حكة موضعية بسيطة دون تورم أو ضيق تنفس', en: 'Mild skin rash or itching without swelling or wheezing' },
+    name: { ar: 'طفح جلدي خفيف أو حكة موضعية بسيطة دون تورم أو ضيق تنفس', en: 'Mild skin rash or itching without swelling or wheezing'},
     severity: 'prompt',
     category: 'allergic',
     description: {
@@ -191,11 +191,11 @@ export const SYMPTOMS_LIST: SymptomDetail[] = [
       ar: 'إرشاد تمريضي: فحص مدى انتشار الطفح، وتأكيد عدم وجود تورم بالوجه أو صعوبة بالتنفس.',
       en: 'Nursing Assessment: Check rash distribution; verify absence of facial swelling or airway symptoms.',
     },
-    commonOffenders: { ar: 'الأموكسيسيلين، البنسلينات، السلفا (سبتازول)', en: 'Amoxicillin, penicillins, co-trimoxazole' },
+    commonOffenders: { ar: 'الأموكسيسيلين، البنسلينات، السلفا (سبتازول)', en: 'Amoxicillin, penicillins, co-trimoxazole'},
   },
   {
     id: 'metallic_taste_discoloration',
-    name: { ar: 'طعم معدني بالفم أو تغير مؤقت في لون البول أو الأسنان', en: 'Metallic taste or harmless urine/teeth discoloration' },
+    name: { ar: 'طعم معدني بالفم أو تغير مؤقت في لون البول أو الأسنان', en: 'Metallic taste or harmless urine/teeth discoloration'},
     severity: 'mild',
     category: 'general',
     description: {
@@ -210,6 +210,6 @@ export const SYMPTOMS_LIST: SymptomDetail[] = [
       ar: 'إرشاد تمريضي: طمأنة المريض مسبقاً قبل بدء العلاج بأن تغير لون البول طبيعي وغير ناتج عن نزيف.',
       en: 'Nursing Reassurance: Pre-counsel patient that urine color change is expected and not hematuria.',
     },
-    commonOffenders: { ar: 'ميترونيدازول (فلاجيل)، نيتروفورانتوين (ماكروفيوران)، كلاريثرومايسين', en: 'Flagyl, Macrofuran, Klacid' },
+    commonOffenders: { ar: 'ميترونيدازول (فلاجيل)، نيتروفورانتوين (ماكروفيوران)، كلاريثرومايسين', en: 'Flagyl, Macrofuran, Klacid'},
   },
 ];

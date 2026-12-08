@@ -34,13 +34,13 @@ export function createEmptyCommercialProduct(defaultIngId = 'amoxicillin-clavula
     dosageFormLabel: DOSAGE_FORM_LABELS.tablet,
     route: 'oral',
     routeLabel: ROUTE_LABELS.oral,
-    packDetails: { ar: '10 أقراص مغلفة', en: '10 Film-coated tablets' },
+    packDetails: { ar: '10 أقراص مغلفة', en: '10 Film-coated tablets'},
     manufacturer: '',
     countryOfOrigin: 'Egypt',
     registrationStatus: 'registered_eda',
     availabilityStatus: 'available',
     priceEgp: 0,
-    unitPriceNote: { ar: '', en: '' },
+    unitPriceNote: { ar: '', en: ''},
     priceStatus: 'verified_eda',
     priceUpdatedDate: new Date().toISOString().slice(0, 10),
     priceSource: 'تحديث مباشر بواسطة محرر المنصة (Live Editor)',
@@ -99,7 +99,7 @@ export function QuickProductEditorModal({
     setDraft((prev) => ({
       ...prev,
       activeIngredientId: newIngId,
-      scientificComposition: prev.scientificComposition || (ing ? `${ing.nameEn} ${prev.strength}` : ''),
+      scientificComposition: prev.scientificComposition || (ing ? `${ing.nameEn} ${prev.strength}`: ''),
     }));
   };
 
@@ -111,7 +111,7 @@ export function QuickProductEditorModal({
       return;
     }
 
-    const parsedPrice = priceStr.trim() !== '' ? Number(priceStr) : null;
+    const parsedPrice = priceStr.trim() !== ''? Number(priceStr) : null;
     if (parsedPrice !== null && (Number.isNaN(parsedPrice) || parsedPrice < 0)) {
       setErrMsg(tr(lang, 'يرجى إدخال سعر صحيح بالأرقام.', 'Please enter a valid numeric price.'));
       return;
@@ -134,8 +134,8 @@ export function QuickProductEditorModal({
         routeLabel: ROUTE_LABELS[draft.route] || ROUTE_LABELS.oral,
         priceEgp: parsedPrice,
         barcode: cleanBarcode,
-        barcodeType: cleanBarcode ? 'EAN-13' : 'UNAVAILABLE',
-        barcodeStatus: cleanBarcode ? 'verified' : 'unverified_pending',
+        barcodeType: cleanBarcode ? 'EAN-13': 'UNAVAILABLE',
+        barcodeStatus: cleanBarcode ? 'verified': 'unverified_pending',
         equivalenceGroupKey: eqKey,
       };
 
@@ -194,7 +194,7 @@ export function QuickProductEditorModal({
     >
       <form
         className="card stack"
-        dir={isAr ? 'rtl' : 'ltr'}
+        dir={isAr ? 'rtl': 'ltr'}
         style={{
           maxWidth: '720px',
           width: '100%',
@@ -207,34 +207,34 @@ export function QuickProductEditorModal({
         onClick={(e) => e.stopPropagation()}
         onSubmit={handleSubmit}
       >
-        <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div className="row"style={{ justifyContent: 'space-between', alignItems: 'flex-start'}}>
           <div>
-            <span className="badge" style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700, marginBottom: '4px' }}>
-              {isNew ? `➕ ${tr(lang, 'إضافة دواء جديد', 'New Commercial Product')}` : `✏️ ${draft.productId}`}
+            <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700, marginBottom: '4px'}}>
+ {isNew ? `${tr(lang, 'إضافة دواء جديد', 'New Commercial Product')}`: `${draft.productId}`}
             </span>
-            <h2 style={{ margin: '4px 0 0' }}>
+            <h2 style={{ margin: '4px 0 0'}}>
               {isNew
                 ? tr(lang, 'إضافة مستحضر دوائي تجاري جديد للسوق المصري', 'Add New Commercial Medication Package')
                 : tr(lang, `تعديل بيانات وسعر وباركود: ${draft.tradeNameAr || draft.tradeNameEn}`, `Edit Price, Barcode & Details: ${draft.tradeNameEn}`)}
             </h2>
           </div>
-          <button type="button" className="btn ghost small" onClick={onClose}>✕</button>
+ <button type="button"className="btn ghost small"onClick={onClose}>✕</button>
         </div>
 
-        <p className="small muted" style={{ margin: 0 }}>
-          ⚡{' '}
+        <p className="small muted"style={{ margin: 0 }}>
+ ⚡{' '}
           {tr(
             lang,
             'بمجرد الضغط على «حفظ ونشر فوري»، يتم تحديث السعر والباركود والبيانات في قاعدة بيانات Firebase السحابية وتظهر التعديلات فوراً لجميع المستخدمين في كل صفحات الموقع.',
-            'Clicking "Save & Publish Live" updates Firebase Firestore immediately and syncs changes in real time to all users across the platform.'
+            'Clicking "Save & Publish Live"updates Firebase Firestore immediately and syncs changes in real time to all users across the platform.'
           )}
         </p>
 
         {/* Row 1: Active Ingredient & Product ID */}
-        <div className="grid" style={{ gap: '12px' }}>
+        <div className="grid"style={{ gap: '12px'}}>
           <div>
-            <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-              🧪 {tr(lang, 'المادة الفعالة التابع لها الدواء:', 'Active Ingredient:')}
+            <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+ {tr(lang, 'المادة الفعالة التابع لها الدواء:', 'Active Ingredient:')}
             </label>
             <SmartNativeSelect
               className="input"
@@ -243,14 +243,14 @@ export function QuickProductEditorModal({
             >
               {ingredients.map((ing) => (
                 <option key={ing.id} value={ing.id}>
-                  {isAr ? `${ing.nameAr} (${ing.nameEn})` : `${ing.nameEn} (${ing.nameAr})`}
+                  {isAr ? `${ing.nameAr} (${ing.nameEn})`: `${ing.nameEn} (${ing.nameAr})`}
                 </option>
               ))}
             </SmartNativeSelect>
           </div>
 
           <div>
-            <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+            <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
               🆔 {tr(lang, 'كود العبوة المرجعي (Product ID):', 'Product ID:')}
             </label>
             <input
@@ -265,9 +265,9 @@ export function QuickProductEditorModal({
         </div>
 
         {/* Row 2: Trade Name AR & EN */}
-        <div className="grid" style={{ gap: '12px' }}>
+        <div className="grid"style={{ gap: '12px'}}>
           <div>
-            <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+            <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
               🇪🇬 {tr(lang, 'الاسم التجاري بالعربية:', 'Trade Name (Arabic):')}
             </label>
             <input
@@ -282,7 +282,7 @@ export function QuickProductEditorModal({
           </div>
 
           <div>
-            <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+            <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
               🇬🇧 {tr(lang, 'الاسم التجاري بالإنجليزية:', 'Trade Name (English):')}
             </label>
             <input
@@ -309,8 +309,8 @@ export function QuickProductEditorModal({
           }}
         >
           <div>
-            <label className="small" style={{ fontWeight: 800, color: '#15803d', display: 'block', marginBottom: '4px' }}>
-              💰 {tr(lang, 'السعر الرسمي للعبوة بالجنيه المصري (EGP):', 'Official Pack Price (EGP):')}
+            <label className="small"style={{ fontWeight: 800, color: '#15803d', display: 'block', marginBottom: '4px'}}>
+ {tr(lang, 'السعر الرسمي للعبوة بالجنيه المصري (EGP):', 'Official Pack Price (EGP):')}
             </label>
             <input
               type="number"
@@ -325,7 +325,7 @@ export function QuickProductEditorModal({
             <input
               type="text"
               className="input"
-              style={{ marginTop: '6px', fontSize: '0.82rem' }}
+              style={{ marginTop: '6px', fontSize: '0.82rem'}}
               placeholder={tr(lang, 'تفصيل سعر الشريط (مثال: الشريط: 65.75 ج.م)', 'Unit/Strip note (e.g., Strip: 65.75 EGP)')}
               value={isAr ? draft.unitPriceNote.ar : draft.unitPriceNote.en}
               onChange={(e) =>
@@ -341,8 +341,8 @@ export function QuickProductEditorModal({
           </div>
 
           <div>
-            <label className="small" style={{ fontWeight: 800, color: '#0369a1', display: 'block', marginBottom: '4px' }}>
-              📷 {tr(lang, 'الباركود الخطي للعلبة (EAN-13 / 622...):', 'Linear Carton Barcode (EAN-13):')}
+            <label className="small"style={{ fontWeight: 800, color: '#0369a1', display: 'block', marginBottom: '4px'}}>
+ {tr(lang, 'الباركود الخطي للعلبة (EAN-13 / 622...):', 'Linear Carton Barcode (EAN-13):')}
             </label>
             <input
               type="text"
@@ -352,19 +352,19 @@ export function QuickProductEditorModal({
               value={barcodeStr}
               onChange={(e) => setBarcodeStr(e.target.value)}
             />
-            <span className="small muted" style={{ display: 'block', marginTop: '6px' }}>
+            <span className="small muted"style={{ display: 'block', marginTop: '6px'}}>
               {barcodeStr.trim()
-                ? `✓ ${tr(lang, 'سيتم اعتماده كباركود موثق وقابل للمسح بالكاميرا فوراً', 'Will be marked as Verified & scannable via camera')}`
+ ? `✓ ${tr(lang, 'سيتم اعتماده كباركود موثق وقابل للمسح بالكاميرا فوراً', 'Will be marked as Verified & scannable via camera')}`
                 : tr(lang, 'اتركه فارغاً إذا كان الباركود قيد التحقق الميداني', 'Leave blank if barcode is pending physical check')}
             </span>
           </div>
         </div>
 
         {/* Row 4: Strength, Dosage Form, Route */}
-        <div className="grid" style={{ gap: '12px' }}>
+        <div className="grid"style={{ gap: '12px'}}>
           <div>
-            <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-              ⚖️ {tr(lang, 'التركيز (Strength):', 'Strength:')}
+            <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+  {tr(lang, 'التركيز (Strength):', 'Strength:')}
             </label>
             <input
               type="text"
@@ -377,8 +377,8 @@ export function QuickProductEditorModal({
           </div>
 
           <div>
-            <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-              💊 {tr(lang, 'الشكل الصيدلاني:', 'Dosage Form:')}
+            <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+ {tr(lang, 'الشكل الصيدلاني:', 'Dosage Form:')}
             </label>
             <SmartNativeSelect
               className="input"
@@ -394,8 +394,8 @@ export function QuickProductEditorModal({
           </div>
 
           <div>
-            <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-              💉 {tr(lang, 'طريق الإعطاء:', 'Administration Route:')}
+            <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+ {tr(lang, 'طريق الإعطاء:', 'Administration Route:')}
             </label>
             <SmartNativeSelect
               className="input"
@@ -412,15 +412,15 @@ export function QuickProductEditorModal({
         </div>
 
         {/* Row 5: Pack Details, Manufacturer, Country */}
-        <div className="grid" style={{ gap: '12px' }}>
+        <div className="grid"style={{ gap: '12px'}}>
           <div>
-            <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-              📦 {tr(lang, 'وصف العبوة (عدد الأقراص / الحجم):', 'Package Details:')}
+            <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+ {tr(lang, 'وصف العبوة (عدد الأقراص / الحجم):', 'Package Details:')}
             </label>
             <input
               type="text"
               className="input"
-              placeholder={isAr ? '14 قرص مغلف (شريطان)' : '14 Film-coated tablets'}
+              placeholder={isAr ? '14 قرص مغلف (شريطان)': '14 Film-coated tablets'}
               value={(isAr ? draft.packDetails?.ar : draft.packDetails?.en) || ''}
               onChange={(e) =>
                 setDraft({
@@ -435,8 +435,8 @@ export function QuickProductEditorModal({
           </div>
 
           <div>
-            <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-              🏭 {tr(lang, 'الشركة المصنعة:', 'Manufacturer:')}
+            <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+ {tr(lang, 'الشركة المصنعة:', 'Manufacturer:')}
             </label>
             <input
               type="text"
@@ -451,8 +451,8 @@ export function QuickProductEditorModal({
         {errMsg && <p className="alert">{errMsg}</p>}
 
         {/* Footer Actions */}
-        <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginTop: '6px' }}>
-          <div className="row wrapRow" style={{ gap: '8px' }}>
+        <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginTop: '6px'}}>
+          <div className="row wrapRow"style={{ gap: '8px'}}>
             {!isNew && isBaseProduct(draft.productId) && isProductModified(draft.productId) && (
               <button
                 type="button"
@@ -470,19 +470,19 @@ export function QuickProductEditorModal({
                 onClick={handleDelete}
                 disabled={saving}
               >
-                🗑️ {tr(lang, 'حذف العبوة', 'Delete')}
+  {tr(lang, 'حذف العبوة', 'Delete')}
               </button>
             )}
           </div>
 
-          <div className="row wrapRow" style={{ gap: '8px' }}>
-            <button type="button" className="btn ghost" onClick={onClose} disabled={saving}>
+          <div className="row wrapRow"style={{ gap: '8px'}}>
+            <button type="button"className="btn ghost"onClick={onClose} disabled={saving}>
               {tr(lang, 'إلغاء', 'Cancel')}
             </button>
-            <button type="submit" className="btn" style={{ background: '#15803d' }} disabled={saving}>
+            <button type="submit"className="btn"style={{ background: '#15803d'}} disabled={saving}>
               {saving
                 ? tr(lang, 'جارٍ النشر الفوري...', 'Publishing Live...')
-                : `💾 ${tr(lang, 'حفظ ونشر فوري لجميع المستخدمين', 'Save & Publish Live')}`}
+ : `💾 ${tr(lang, 'حفظ ونشر فوري لجميع المستخدمين', 'Save & Publish Live')}`}
             </button>
           </div>
         </div>
@@ -499,7 +499,7 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
 
   const [q, setQ] = useState('');
   const [ingFilter, setIngFilter] = useState('all');
-  const [statusFilter, setStatusFilter] = useState<'all' | 'modified' | 'missing_barcode' | 'verified_barcode'>('all');
+  const [statusFilter, setStatusFilter] = useState<'all'| 'modified'| 'missing_barcode'| 'verified_barcode'>('all');
   const [editingProd, setEditingProd] = useState<EgyptianCommercialProduct | null>(null);
   const [isCreatingNew, setIsCreatingNew] = useState(false);
 
@@ -515,12 +515,12 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
   const filtered = useMemo(() => {
     const clean = norm(q);
     return products.filter((p) => {
-      if (ingFilter !== 'all' && p.activeIngredientId !== ingFilter) return false;
-      if (statusFilter === 'modified' && !isProductModified(p.productId) && !catalogPayload.customProducts.some((c) => c.productId === p.productId)) {
+      if (ingFilter !== 'all'&& p.activeIngredientId !== ingFilter) return false;
+      if (statusFilter === 'modified'&& !isProductModified(p.productId) && !catalogPayload.customProducts.some((c) => c.productId === p.productId)) {
         return false;
       }
-      if (statusFilter === 'missing_barcode' && p.barcode) return false;
-      if (statusFilter === 'verified_barcode' && !p.barcode) return false;
+      if (statusFilter === 'missing_barcode'&& p.barcode) return false;
+      if (statusFilter === 'verified_barcode'&& !p.barcode) return false;
 
       if (!clean) return true;
       const hay = norm(
@@ -541,7 +541,7 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
 
   const handleQuickRowSave = async (p: EgyptianCommercialProduct) => {
     const d = getInlineDraft(p);
-    const parsedPrice = d.price.trim() !== '' ? Number(d.price) : null;
+    const parsedPrice = d.price.trim() !== ''? Number(d.price) : null;
     if (parsedPrice !== null && (Number.isNaN(parsedPrice) || parsedPrice < 0)) {
       void dawayaAlert(tr(lang, 'يرجى إدخال سعر رقمي صحيح.', 'Please enter a valid numeric price.'));
       return;
@@ -559,8 +559,8 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
       setToastMsg(
         tr(
           lang,
-          `✅ تم تحديث (${isAr ? p.tradeNameAr : p.tradeNameEn}) ونشره فوراً لجميع المستخدمين!`,
-          `✅ Updated (${p.tradeNameEn}) and published live to all users!`
+ `✅ تم تحديث (${isAr ? p.tradeNameAr : p.tradeNameEn}) ونشره فوراً لجميع المستخدمين!`,
+ `✅ Updated (${p.tradeNameEn}) and published live to all users!`
         )
       );
       window.setTimeout(() => setToastMsg(''), 3500);
@@ -574,19 +574,19 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
     <div className="stack">
       {/* Live Cloud Sync Banner & KPIs */}
       <section className="card highlight-card">
-        <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+        <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '12px'}}>
           <div>
-            <span className="badge" style={{ background: '#dcfce7', color: '#166534', fontWeight: 800, marginBottom: '6px' }}>
-              ☁️ {tr(lang, 'متصل مباشرة بقاعدة بيانات Firebase للمستخدمين (Real-Time Sync)', 'Live Firestore Sync Active')}
+            <span className="badge"style={{ background: '#dcfce7', color: '#166534', fontWeight: 800, marginBottom: '6px'}}>
+ ☁ {tr(lang, 'متصل مباشرة بقاعدة بيانات Firebase للمستخدمين (Real-Time Sync)', 'Live Firestore Sync Active')}
             </span>
-            <h2 style={{ margin: '4px 0' }}>
+            <h2 style={{ margin: '4px 0'}}>
               {tr(
                 lang,
                 'إدارة الأدوية التجارية والأسعار والباركود بدون تعديل الكود',
                 'Live Commercial Drug, Price & Barcode Manager (No-Code CMS)'
               )}
             </h2>
-            <p className="small muted" style={{ margin: 0 }}>
+            <p className="small muted"style={{ margin: 0 }}>
               {tr(
                 lang,
                 'عدّل سعر أي دواء أو أضف باركود العلبة أو أضف مستحضراً جديداً، وسينعكس التحديث في نفس اللحظة عند جميع الزوار في السجل الدوائي وحاسبة التوفير وماسح الباركود.',
@@ -597,13 +597,13 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
           <button
             type="button"
             className="btn"
-            style={{ background: '#15803d' }}
+            style={{ background: '#15803d'}}
             onClick={() => {
-              setEditingProd(createEmptyCommercialProduct(ingFilter !== 'all' ? ingFilter : 'amoxicillin-clavulanic-acid'));
+              setEditingProd(createEmptyCommercialProduct(ingFilter !== 'all'? ingFilter : 'amoxicillin-clavulanic-acid'));
               setIsCreatingNew(true);
             }}
           >
-            ➕ {tr(lang, 'إضافة دواء / عبوة تجارية جديدة', 'Add New Commercial Drug')}
+ {tr(lang, 'إضافة دواء / عبوة تجارية جديدة', 'Add New Commercial Drug')}
           </button>
         </div>
 
@@ -615,33 +615,33 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
             marginTop: '14px',
           }}
         >
-          <div className="card" style={{ padding: '10px', textAlign: 'center' }}>
-            <strong style={{ fontSize: '1.35rem', color: '#0284c7' }}>{products.length}</strong>
+          <div className="card"style={{ padding: '10px', textAlign: 'center'}}>
+            <strong style={{ fontSize: '1.35rem', color: '#0284c7'}}>{products.length}</strong>
             <div className="small muted">{tr(lang, 'إجمالي الأدوية النشطة', 'Total Active Packages')}</div>
           </div>
-          <div className="card" style={{ padding: '10px', textAlign: 'center' }}>
-            <strong style={{ fontSize: '1.35rem', color: '#16a34a' }}>{modifiedCount + customAddedCount}</strong>
+          <div className="card"style={{ padding: '10px', textAlign: 'center'}}>
+            <strong style={{ fontSize: '1.35rem', color: '#16a34a'}}>{modifiedCount + customAddedCount}</strong>
             <div className="small muted">{tr(lang, 'تعديلات وإضافات سحابية حية', 'Live Cloud Edits & Additions')}</div>
           </div>
-          <div className="card" style={{ padding: '10px', textAlign: 'center' }}>
-            <strong style={{ fontSize: '1.35rem', color: '#d97706' }}>{missingBarcodeCount}</strong>
+          <div className="card"style={{ padding: '10px', textAlign: 'center'}}>
+            <strong style={{ fontSize: '1.35rem', color: '#d97706'}}>{missingBarcodeCount}</strong>
             <div className="small muted">{tr(lang, 'عبوات بانتظار إضافة باركود', 'Pending Barcode Entry')}</div>
           </div>
         </div>
       </section>
 
       {toastMsg && (
-        <div className="notice" style={{ background: '#dcfce7', borderColor: '#16a34a', color: '#166534', fontWeight: 700 }}>
+        <div className="notice"style={{ background: '#dcfce7', borderColor: '#16a34a', color: '#166534', fontWeight: 700 }}>
           {toastMsg}
         </div>
       )}
 
       {/* Search & Filters */}
       <section className="card">
-        <div className="grid" style={{ gap: '10px' }}>
+        <div className="grid"style={{ gap: '10px'}}>
           <div>
-            <label className="small muted" style={{ fontWeight: 700 }}>
-              🔍 {tr(lang, 'بحث سريع بالاسم أو الباركود أو الكود:', 'Quick Search:')}
+            <label className="small muted"style={{ fontWeight: 700 }}>
+ 🔍 {tr(lang, 'بحث سريع بالاسم أو الباركود أو الكود:', 'Quick Search:')}
             </label>
             <input
               type="search"
@@ -653,10 +653,10 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
           </div>
 
           <div>
-            <label className="small muted" style={{ fontWeight: 700 }}>
-              🧪 {tr(lang, 'تصفية حسب المادة الفعالة:', 'Filter by Active Ingredient:')}
+            <label className="small muted"style={{ fontWeight: 700 }}>
+ {tr(lang, 'تصفية حسب المادة الفعالة:', 'Filter by Active Ingredient:')}
             </label>
-            <SmartNativeSelect className="input" value={ingFilter} onChange={(e) => setIngFilter(e.target.value)}>
+            <SmartNativeSelect className="input"value={ingFilter} onChange={(e) => setIngFilter(e.target.value)}>
               <option value="all">{tr(lang, 'جميع المواد الفعالة (32)', 'All Active Ingredients (32)')}</option>
               {ingredients.map((ing) => (
                 <option key={ing.id} value={ing.id}>
@@ -667,8 +667,8 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
           </div>
 
           <div>
-            <label className="small muted" style={{ fontWeight: 700 }}>
-              🏷️ {tr(lang, 'تصفية حسب حالة الباركود والتعديل:', 'Filter by Status:')}
+            <label className="small muted"style={{ fontWeight: 700 }}>
+  {tr(lang, 'تصفية حسب حالة الباركود والتعديل:', 'Filter by Status:')}
             </label>
             <SmartNativeSelect
               className="input"
@@ -684,7 +684,7 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
         </div>
 
         {/* Inline-Editable Table of Commercial Packages */}
-        <div className="tablewrap" style={{ marginTop: '14px' }}>
+        <div className="tablewrap"style={{ marginTop: '14px'}}>
           <table className="tbl">
             <thead>
               <tr>
@@ -706,22 +706,22 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
                   <tr
                     key={p.productId}
                     style={{
-                      background: isDirty ? 'rgba(22, 163, 74, 0.08)' : isModified ? 'rgba(14, 154, 167, 0.06)' : undefined,
+                      background: isDirty ? 'rgba(22, 163, 74, 0.08)': isModified ? 'rgba(14, 154, 167, 0.06)': undefined,
                     }}
                   >
                     <td>
-                      <div className="row" style={{ gap: '6px', alignItems: 'center' }}>
+                      <div className="row"style={{ gap: '6px', alignItems: 'center'}}>
                         <b>{isAr ? p.tradeNameAr : p.tradeNameEn}</b>
                         {isModified && (
-                          <span className="badge" style={{ background: '#e0f2fe', color: '#0369a1', fontSize: '0.7rem' }}>
-                            {tr(lang, 'معدّل سحابياً ✓', 'Edited ✓')}
+                          <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontSize: '0.7rem'}}>
+ {tr(lang, 'معدّل سحابياً ✓', 'Edited ✓')}
                           </span>
                         )}
                       </div>
                       <div className="small muted">{isAr ? p.tradeNameEn : p.tradeNameAr}</div>
                       <div className="small">
                         <Link to={`/medicine/${p.activeIngredientId}`} className="muted">
-                          🔗 {p.scientificComposition}
+ {p.scientificComposition}
                         </Link>
                       </div>
                     </td>
@@ -730,14 +730,14 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
                       <div className="small muted">{pick(p.dosageFormLabel, lang)}</div>
                       <div className="small muted">{p.manufacturer}</div>
                     </td>
-                    <td style={{ minWidth: '130px' }}>
+                    <td style={{ minWidth: '130px'}}>
                       <input
                         type="number"
                         step="0.25"
                         min="0"
                         dir="ltr"
                         className="input"
-                        style={{ padding: '6px 8px', fontWeight: 700, color: '#15803d' }}
+                        style={{ padding: '6px 8px', fontWeight: 700, color: '#15803d'}}
                         value={d.price}
                         onChange={(e) =>
                           setInlineDrafts((prev) => ({
@@ -747,7 +747,7 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
                         }
                       />
                     </td>
-                    <td style={{ minWidth: '175px' }}>
+                    <td style={{ minWidth: '175px'}}>
                       <input
                         type="text"
                         dir="ltr"
@@ -764,12 +764,12 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
                       />
                     </td>
                     <td>
-                      <div className="row wrapRow" style={{ gap: '6px' }}>
+                      <div className="row wrapRow"style={{ gap: '6px'}}>
                         <button
                           type="button"
                           className="btn small"
                           style={{
-                            background: isDirty ? '#16a34a' : '#0a6b4e',
+                            background: isDirty ? '#16a34a': '#0a6b4e',
                             padding: '6px 10px',
                           }}
                           disabled={savingRowId === p.productId}
@@ -778,19 +778,19 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
                           {savingRowId === p.productId
                             ? '...'
                             : isDirty
-                              ? `💾 ${tr(lang, 'حفظ الآن', 'Save Now')}`
-                              : `💾 ${tr(lang, 'حفظ', 'Save')}`}
+ ? `💾 ${tr(lang, 'حفظ الآن', 'Save Now')}`
+ : `💾 ${tr(lang, 'حفظ', 'Save')}`}
                         </button>
                         <button
                           type="button"
                           className="btn ghost small"
-                          style={{ padding: '6px 10px' }}
+                          style={{ padding: '6px 10px'}}
                           onClick={() => {
                             setEditingProd(p);
                             setIsCreatingNew(false);
                           }}
                         >
-                          ✏️ {tr(lang, 'كامل البيانات', 'Full Edit')}
+  {tr(lang, 'كامل البيانات', 'Full Edit')}
                         </button>
                       </div>
                     </td>
@@ -815,8 +815,8 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
             setToastMsg(
               tr(
                 lang,
-                `✅ تم حفظ ونشر (${isAr ? saved.tradeNameAr : saved.tradeNameEn}) لجميع المستخدمين بنجاح!`,
-                `✅ Saved & published (${saved.tradeNameEn}) live to all users!`
+ `✅ تم حفظ ونشر (${isAr ? saved.tradeNameAr : saved.tradeNameEn}) لجميع المستخدمين بنجاح!`,
+ `✅ Saved & published (${saved.tradeNameEn}) live to all users!`
               )
             );
             window.setTimeout(() => setToastMsg(''), 4000);

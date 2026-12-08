@@ -11,7 +11,7 @@ export interface PediatricSuspension {
   dosesPerDay: number; // 1, 2, 3, or 4
   frequencyHours: number; // 24, 12, 8, or 6
   shelfLifeDays: number; // 7, 10, 14, 30, 90
-  storageCondition: 'fridge' | 'room_temp';
+  storageCondition: 'fridge'| 'room_temp';
   storageNote: Bi;
   reconstitutionWaterVolMl: number; // 0 for ready-made syrups
   specialNursingTip: Bi;
@@ -20,8 +20,8 @@ export interface PediatricSuspension {
 export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
   {
     id: 'cetal_250_syrup',
-    tradeName: { ar: 'سيتال 250 مجم/5 مل شراب خافض للحرارة ومسكن (Cetal 250 Syrup)', en: 'Cetal 250mg/5ml Suspension (Paracetamol)' },
-    genericName: { ar: 'باراسيتامول (خافض حرارة ومسكن آمن)', en: 'Paracetamol (Antipyretic & Analgesic)' },
+    tradeName: { ar: 'سيتال 250 مجم/5 مل شراب خافض للحرارة ومسكن (Cetal 250 Syrup)', en: 'Cetal 250mg/5ml Suspension (Paracetamol)'},
+    genericName: { ar: 'باراسيتامول (خافض حرارة ومسكن آمن)', en: 'Paracetamol (Antipyretic & Analgesic)'},
     concentrationMgPer5ml: 250,
     mgPerMl: 50,
     standardDoseMgPerKgPerDay: 45, // ~10-15 mg/kg per dose every 6-8h (3-4 times daily)
@@ -42,8 +42,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
   },
   {
     id: 'abimol_cetal_120',
-    tradeName: { ar: 'أبيمول / سيتال 120 مجم/5 مل شراب للأطفال (Abimol / Cetal 120)', en: 'Abimol / Cetal 120mg/5ml Pediatric Syrup' },
-    genericName: { ar: 'باراسيتامول (تركيز خفيف للرضع والأطفال)', en: 'Paracetamol 120mg/5ml' },
+    tradeName: { ar: 'أبيمول / سيتال 120 مجم/5 مل شراب للأطفال (Abimol / Cetal 120)', en: 'Abimol / Cetal 120mg/5ml Pediatric Syrup'},
+    genericName: { ar: 'باراسيتامول (تركيز خفيف للرضع والأطفال)', en: 'Paracetamol 120mg/5ml'},
     concentrationMgPer5ml: 120,
     mgPerMl: 24,
     standardDoseMgPerKgPerDay: 45,
@@ -64,8 +64,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
   },
   {
     id: 'brufen_100_syrup',
-    tradeName: { ar: 'بروفين 100 مجم/5 مل شراب خافض للحرارة ومضاد للالتهاب (Brufen Syrup)', en: 'Brufen 100mg/5ml Pediatric Syrup (Ibuprofen)' },
-    genericName: { ar: 'إيبوبروفين (خافض حرارة ومسكن ومضاد التهاب)', en: 'Ibuprofen 100mg/5ml' },
+    tradeName: { ar: 'بروفين 100 مجم/5 مل شراب خافض للحرارة ومضاد للالتهاب (Brufen Syrup)', en: 'Brufen 100mg/5ml Pediatric Syrup (Ibuprofen)'},
+    genericName: { ar: 'إيبوبروفين (خافض حرارة ومسكن ومضاد التهاب)', en: 'Ibuprofen 100mg/5ml'},
     concentrationMgPer5ml: 100,
     mgPerMl: 20,
     standardDoseMgPerKgPerDay: 24, // 8 mg/kg every 8 hours
@@ -86,8 +86,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
   },
   {
     id: 'zyrtec_syrup',
-    tradeName: { ar: 'زيرتك 5 مجم/5 مل شراب للحساسية والرشح (Zyrtec Syrup)', en: 'Zyrtec 5mg/5ml Oral Solution (Cetirizine)' },
-    genericName: { ar: 'سيتيريزين (مضاد للهستامين والحساسية)', en: 'Cetirizine 1mg/ml' },
+    tradeName: { ar: 'زيرتك 5 مجم/5 مل شراب للحساسية والرشح (Zyrtec Syrup)', en: 'Zyrtec 5mg/5ml Oral Solution (Cetirizine)'},
+    genericName: { ar: 'سيتيريزين (مضاد للهستامين والحساسية)', en: 'Cetirizine 1mg/ml'},
     concentrationMgPer5ml: 5,
     mgPerMl: 1,
     standardDoseMgPerKgPerDay: 0.25, // ~0.25 mg/kg/day (~2.5-5mg daily)
@@ -107,8 +107,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
   },
   {
     id: 'augmentin_457',
-    tradeName: { ar: 'أوجمنتين 457 مجم شراب معلق (Augmentin 457)', en: 'Augmentin 457mg/5ml Suspension' },
-    genericName: { ar: 'أموكسيسيلين + كلافولانات (مضاد حيوي)', en: 'Amoxicillin + Clavulanate' },
+    tradeName: { ar: 'أوجمنتين 457 مجم شراب معلق (Augmentin 457)', en: 'Augmentin 457mg/5ml Suspension'},
+    genericName: { ar: 'أموكسيسيلين + كلافولانات (مضاد حيوي)', en: 'Amoxicillin + Clavulanate'},
     concentrationMgPer5ml: 457,
     mgPerMl: 80,
     standardDoseMgPerKgPerDay: 45,
@@ -129,8 +129,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
   },
   {
     id: 'curam_457',
-    tradeName: { ar: 'كيورام 457 مجم شراب معلق (Curam 457)', en: 'Curam 457mg/5ml Suspension' },
-    genericName: { ar: 'أموكسيسيلين + كلافولانات (مضاد حيوي)', en: 'Amoxicillin + Clavulanate' },
+    tradeName: { ar: 'كيورام 457 مجم شراب معلق (Curam 457)', en: 'Curam 457mg/5ml Suspension'},
+    genericName: { ar: 'أموكسيسيلين + كلافولانات (مضاد حيوي)', en: 'Amoxicillin + Clavulanate'},
     concentrationMgPer5ml: 457,
     mgPerMl: 80,
     standardDoseMgPerKgPerDay: 45,
@@ -151,8 +151,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
   },
   {
     id: 'hibiotic_457',
-    tradeName: { ar: 'هاي بيوتك 457 مجم شراب معلق (Hibiotic 457)', en: 'Hibiotic 457mg/5ml Suspension' },
-    genericName: { ar: 'أموكسيسيلين + كلافولانات (مضاد حيوي)', en: 'Amoxicillin + Clavulanate' },
+    tradeName: { ar: 'هاي بيوتك 457 مجم شراب معلق (Hibiotic 457)', en: 'Hibiotic 457mg/5ml Suspension'},
+    genericName: { ar: 'أموكسيسيلين + كلافولانات (مضاد حيوي)', en: 'Amoxicillin + Clavulanate'},
     concentrationMgPer5ml: 457,
     mgPerMl: 80,
     standardDoseMgPerKgPerDay: 45,
@@ -173,8 +173,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
   },
   {
     id: 'augmentin_228',
-    tradeName: { ar: 'أوجمنتين 228 مجم شراب معلق (Augmentin 228)', en: 'Augmentin 228mg/5ml Suspension' },
-    genericName: { ar: 'أموكسيسيلين + كلافولانات', en: 'Amoxicillin + Clavulanate' },
+    tradeName: { ar: 'أوجمنتين 228 مجم شراب معلق (Augmentin 228)', en: 'Augmentin 228mg/5ml Suspension'},
+    genericName: { ar: 'أموكسيسيلين + كلافولانات', en: 'Amoxicillin + Clavulanate'},
     concentrationMgPer5ml: 228,
     mgPerMl: 40,
     standardDoseMgPerKgPerDay: 45,
@@ -195,8 +195,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
   },
   {
     id: 'zithromax_200',
-    tradeName: { ar: 'زيثروماكس / زيثرون 200 مجم/5 مل شراب (Zithromax 200)', en: 'Zithromax / Xithrone 200mg/5ml Suspension' },
-    genericName: { ar: 'أزيثرومايسين', en: 'Azithromycin' },
+    tradeName: { ar: 'زيثروماكس / زيثرون 200 مجم/5 مل شراب (Zithromax 200)', en: 'Zithromax / Xithrone 200mg/5ml Suspension'},
+    genericName: { ar: 'أزيثرومايسين', en: 'Azithromycin'},
     concentrationMgPer5ml: 200,
     mgPerMl: 40,
     standardDoseMgPerKgPerDay: 10,
@@ -216,8 +216,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
   },
   {
     id: 'suprax_100',
-    tradeName: { ar: 'سوبراكس 100 مجم/5 مل شراب معلق (Suprax 100)', en: 'Suprax 100mg/5ml Suspension' },
-    genericName: { ar: 'سيفيكسيم', en: 'Cefixime' },
+    tradeName: { ar: 'سوبراكس 100 مجم/5 مل شراب معلق (Suprax 100)', en: 'Suprax 100mg/5ml Suspension'},
+    genericName: { ar: 'سيفيكسيم', en: 'Cefixime'},
     concentrationMgPer5ml: 100,
     mgPerMl: 20,
     standardDoseMgPerKgPerDay: 8,
@@ -248,7 +248,7 @@ export interface ReconstitutionStep {
 export const RECONSTITUTION_STEPS: ReconstitutionStep[] = [
   {
     stepNumber: 1,
-    title: { ar: 'رج الزجاجة أو تفكيك البودرة الجافة أولاً', en: 'Shake Bottle or Loosen Dry Powder' },
+    title: { ar: 'رج الزجاجة أو تفكيك البودرة الجافة أولاً', en: 'Shake Bottle or Loosen Dry Powder'},
     instruction: {
       ar: 'للأدوية الجاهزة (مثل خافض الحرارة والكحة) رجي الزجاجة جيداً قبل كل جرعة. أما لبودرة الشراب الجاف، اقلبي الزجاجة ورجيها بلطف وهي جافة لتفكيك البودرة قبل إضافة الماء.',
       en: 'For ready-made syrups, shake well before each dose. For dry powder suspensions, tap the bottle to loosen powder before adding water.',
@@ -257,11 +257,11 @@ export const RECONSTITUTION_STEPS: ReconstitutionStep[] = [
       ar: 'خطأ شائع: عدم رج الشراب المعلق قبل السحب بالسيرنجة يجعل الجرعة الأولى خفيفة والأخيرة مركزة جداً.',
       en: 'Common Error: Failing to shake suspensions leads to uneven concentration.',
     },
-    icon: '🌪️',
+    icon: '🌪',
   },
   {
     stepNumber: 2,
-    title: { ar: 'استخدام الماء المقطر الفاتر فقط (للأدوية البودرة)', en: 'Use Room-Temperature Distilled Water (For Powders)' },
+    title: { ar: 'استخدام الماء المقطر الفاتر فقط (للأدوية البودرة)', en: 'Use Room-Temperature Distilled Water (For Powders)'},
     instruction: {
       ar: 'للأدوية التي تحتاج إلى حل بالماء، استخدمي فقط الماء المقطر المرفق أو ماء سبق غليه وتبريده تماماً لدرجة حرارة الغرفة على مرحلتين حتى العلامة.',
       en: 'For dry powder suspensions, use only room-temperature distilled water in two stages up to the line mark.',
@@ -274,7 +274,7 @@ export const RECONSTITUTION_STEPS: ReconstitutionStep[] = [
   },
   {
     stepNumber: 3,
-    title: { ar: 'القياس بسرنجة الفم المدرجة بالملليلتر (ml)', en: 'Measure Strictly with an Oral Syringe (ml)' },
+    title: { ar: 'القياس بسرنجة الفم المدرجة بالملليلتر (ml)', en: 'Measure Strictly with an Oral Syringe (ml)'},
     instruction: {
       ar: 'اسحبي الجرعة المحسوبة بالملليلتر (السنتي) باستخدام سرنجة الفم المدرجة، ووجهي السائل ببطء نحو باطن خد الطفل وليس مباشرة للحلق لمنع الشرقة.',
       en: 'Draw the exact volume in mL using an oral syringe and squirt gently against the inside of the child’s cheek.',
@@ -287,7 +287,7 @@ export const RECONSTITUTION_STEPS: ReconstitutionStep[] = [
   },
   {
     stepNumber: 4,
-    title: { ar: 'تدوين تاريخ الفتح ومكان الحفظ الصحيح', en: 'Record Opening Date & Proper Storage' },
+    title: { ar: 'تدوين تاريخ الفتح ومكان الحفظ الصحيح', en: 'Record Opening Date & Proper Storage'},
     instruction: {
       ar: 'اكتبي تاريخ فتح الزجاجة أو حلها بالقلم على الملصق الخارجي، وتحققي مما إذا كان الدواء يحفظ في باب الثلاجة (2-8°C) أو في درجة حرارة الغرفة.',
       en: 'Write the opening/reconstitution date on the label and verify whether it requires refrigeration or room temperature.',

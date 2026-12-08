@@ -27,10 +27,10 @@ export interface VoiceDoctorCallModalProps {
   onClose: () => void;
 }
 
-export type CallState = 'connecting' | 'listening' | 'thinking' | 'speaking' | 'paused' | 'error';
+export type CallState = 'connecting'| 'listening'| 'thinking'| 'speaking'| 'paused'| 'error';
 
 // Synthesize pleasant call sound effects via Web Audio API without external files
-function playCallAudioTone(type: 'ring' | 'listen' | 'send') {
+function playCallAudioTone(type: 'ring'| 'listen'| 'send') {
   try {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
@@ -151,7 +151,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
     // Doctor greeting after short connection simulation
     const greetingTimeout = setTimeout(() => {
       setCallState('speaking');
-      const patientName = profile.name ? `يا أستاذ ${profile.name.split(' ')[0]}` : 'يا فندم';
+      const patientName = profile.name ? `يا أستاذ ${profile.name.split(' ')[0]}`: 'يا فندم';
       const greeting = isAr
         ? `أهلاً بحضرتك ${patientName} في عيادة دوايا الطبية الذكية. أنا طبيبك الصيدلاني وسامعك بكل وضوح، اتفضل قول لي بتشتكي من إيه أو إيه استفسارك الصحي؟`
         : `Welcome ${patientName} to DAWAYA Live Clinic. I am your smart clinical doctor listening live. How can I help you today?`;
@@ -178,7 +178,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
     cleanupSpeechEngine();
     setCallState('listening');
     setMicError(null);
-    setInterimText(isAr ? '🎙️ أنا سامعك دايركت... اتكلم براحتك وأول ما تسكت هرد عليك فوراً' : '🎙️ Listening directly... Speak naturally');
+ setInterimText(isAr ? 'أنا سامعك دايركت... اتكلم براحتك وأول ما تسكت هرد عليك فوراً': 'Listening directly... Speak naturally');
     currentTranscriptRef.current = '';
 
     playCallAudioTone('listen');
@@ -202,7 +202,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
           setAudioWaveLevel(Math.max(1, Math.min(5, Math.ceil(lvl / 20))));
         },
         onSpeechDetected: () => {
-          setInterimText(isAr ? '🎙️ جاري الاستماع لصوتك مباشرة...' : '🎙️ Capturing your voice...');
+ setInterimText(isAr ? 'جاري الاستماع لصوتك مباشرة...': 'Capturing your voice...');
         },
         onAudioReady: (audioBase64, audioMimeType) => {
           directRecorderRef.current = null;
@@ -210,7 +210,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
         },
         onError: (err) => {
           directRecorderRef.current = null;
-          if (err === 'NotAllowedError' || err === 'PermissionDeniedError' || err === 'not-allowed') {
+          if (err === 'NotAllowedError'|| err === 'PermissionDeniedError'|| err === 'not-allowed') {
             setMicError(
               isAr
                 ? 'يرجى السماح بالوصول للمايكروفون من إعدادات التطبيق أو المتصفح للتحدث دايركت.'
@@ -221,13 +221,13 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
             setCallState('paused');
             setInterimText('');
           } else {
-            setMicError(isAr ? 'تعذر التقاط الصوت. اضغط على المايك للتجربة مرة أخرى.' : 'Audio capture error. Tap mic to retry.');
+            setMicError(isAr ? 'تعذر التقاط الصوت. اضغط على المايك للتجربة مرة أخرى.': 'Audio capture error. Tap mic to retry.');
             setCallState('paused');
           }
         },
       });
     } catch {
-      setMicError(isAr ? 'تعذر تشغيل المايكروفون. اضغط على الزر للتجربة مرة أخرى.' : 'Microphone error. Tap to retry.');
+      setMicError(isAr ? 'تعذر تشغيل المايكروفون. اضغط على الزر للتجربة مرة أخرى.': 'Microphone error. Tap to retry.');
       setCallState('error');
     }
   };
@@ -251,8 +251,8 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
     setCallState('thinking');
     setMicError(null);
     try {
-      const medsNotice = profile.currentMeds?.length ? `الأدوية الحالية: ${profile.currentMeds.join('، ')}.` : '';
-      const allergyNotice = profile.allergies?.length ? `الحساسيات المسجلة: ${profile.allergies.join('، ')}.` : '';
+      const medsNotice = profile.currentMeds?.length ? `الأدوية الحالية: ${profile.currentMeds.join('، ')}.`: '';
+      const allergyNotice = profile.allergies?.length ? `الحساسيات المسجلة: ${profile.allergies.join('، ')}.`: '';
       const ctx = [medsNotice, allergyNotice].filter(Boolean).join(' ');
       const { transcript: heardText, reply } = await askGeminiWithAudio(audioBase64, audioMimeType, [], ctx, lang);
       if (heardText) {
@@ -317,27 +317,27 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
 
       // 2. Fallback to Gemini with clinical consultation instruction
       if (!reply) {
-        const occTitle = profile.occupation === 'other' ? (profile.customOccupationTitle || 'مهنة خاصة')
-          : profile.occupation === 'driver_transport' ? 'سائق طريق ومواصلات'
-          : profile.occupation === 'machinery_factory' ? 'عامل مصنع وماكينات'
-          : profile.occupation === 'office_desk' ? 'عمل مكتبي'
-          : profile.occupation === 'student' ? 'طالب'
-          : profile.occupation === 'homemaker' ? 'ربت منزل'
+        const occTitle = profile.occupation === 'other'? (profile.customOccupationTitle || 'مهنة خاصة')
+          : profile.occupation === 'driver_transport'? 'سائق طريق ومواصلات'
+          : profile.occupation === 'machinery_factory'? 'عامل مصنع وماكينات'
+          : profile.occupation === 'office_desk'? 'عمل مكتبي'
+          : profile.occupation === 'student'? 'طالب'
+          : profile.occupation === 'homemaker'? 'ربت منزل'
           : 'عام';
 
-        const factoryNotice = (profile.occupation === 'machinery_factory' && (profile.factoryEnvironmentHazards?.length || profile.workEnvironmentNotes))
-          ? `بيئة عمل المريض في المصنع: يتعرض لـ (${profile.factoryEnvironmentHazards?.map((h: string) => h === 'dust_powder' ? 'أتربة وبودرة وغبار (تأثير على الصدر والربو)' : h === 'chemicals_fumes' ? 'كيماويات وأبخرة' : h === 'textile_cotton' ? 'ألياف قطن' : h).join('، ')}). تفاصيل: "${profile.workEnvironmentNotes || ''}". نبّهه صراحة إذا كان الدواء يسبب سعالاً أو ضيق تنفس أو يتعارض مع حساسية الصدر والربو.`
+        const factoryNotice = (profile.occupation === 'machinery_factory'&& (profile.factoryEnvironmentHazards?.length || profile.workEnvironmentNotes))
+          ? `بيئة عمل المريض في المصنع: يتعرض لـ (${profile.factoryEnvironmentHazards?.map((h: string) => h === 'dust_powder'? 'أتربة وبودرة وغبار (تأثير على الصدر والربو)': h === 'chemicals_fumes'? 'كيماويات وأبخرة': h === 'textile_cotton'? 'ألياف قطن': h).join('، ')}). تفاصيل: "${profile.workEnvironmentNotes || ''}". نبّهه صراحة إذا كان الدواء يسبب سعالاً أو ضيق تنفس أو يتعارض مع حساسية الصدر والربو.`
           : '';
 
         const occNotice = `وظيفة المريض: "${occTitle}". ${factoryNotice}`;
-        const medsNotice = profile.currentMeds?.length ? `الأدوية الحالية: ${profile.currentMeds.join('، ')}.` : '';
-        const allergyNotice = profile.allergies?.length ? `الحساسيات المسجلة: ${profile.allergies.join('، ')}.` : '';
+        const medsNotice = profile.currentMeds?.length ? `الأدوية الحالية: ${profile.currentMeds.join('، ')}.`: '';
+        const allergyNotice = profile.allergies?.length ? `الحساسيات المسجلة: ${profile.allergies.join('، ')}.`: '';
 
         const voicePrompt =
-          `أنت دكتور صيدلاني استشاري في مكالمة هاتفية صوتية مباشرة مع مريض مصري.\n` +
-          `${occNotice} ${medsNotice} ${allergyNotice}\n` +
-          `المريض قال لك بصوته في المكالمة: "${cleanText}".\n` +
-          `أجب عليه باللهجة المصرية الدافئة والمطمئنة والمهنية (في 2 إلى 3 جمل قصيرة وسريعة وواضحة جداً يسهل سماعها هاتفياً) ووجهه للعيادة المختصة.\n` +
+          `أنت دكتور صيدلاني استشاري في مكالمة هاتفية صوتية مباشرة مع مريض مصري.\n`+
+          `${occNotice} ${medsNotice} ${allergyNotice}\n`+
+          `المريض قال لك بصوته في المكالمة: "${cleanText}".\n`+
+          `أجب عليه باللهجة المصرية الدافئة والمطمئنة والمهنية (في 2 إلى 3 جمل قصيرة وسريعة وواضحة جداً يسهل سماعها هاتفياً) ووجهه للعيادة المختصة.\n`+
           `لو كان سؤاله عن دواء يؤثر على القيادة أو العمل (خاصة لو وظيفته سائق أو عامل)، نبهه بوضوح للأمان مع شغله.`;
 
         reply = await askGemini(voicePrompt, [], cleanText);
@@ -406,7 +406,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
   const formatSeconds = (sec: number) => {
     const m = Math.floor(sec / 60);
     const s = sec % 60;
-    return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    return `${m < 10 ? '0': ''}${m}:${s < 10 ? '0': ''}${s}`;
   };
 
   if (!isOpen) return null;
@@ -445,7 +445,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
       }}
     >
       {/* Top Bar: Live Call Status & Timer */}
-      <div style={{ textAlign: 'center', marginTop: '6px' }}>
+      <div style={{ textAlign: 'center', marginTop: '6px'}}>
         <div
           style={{
             display: 'inline-flex',
@@ -474,17 +474,17 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
                   ? '#facc15'
                   : '#f59e0b',
               display: 'inline-block',
-              boxShadow: callState === 'listening' ? '0 0 10px #10b981' : undefined,
+              boxShadow: callState === 'listening'? '0 0 10px #10b981': undefined,
             }}
           />
-          <span>{callState === 'connecting' ? (isAr ? 'جارٍ الاتصال بالدكتور...' : 'Connecting...') : formatSeconds(callDuration)}</span>
+          <span>{callState === 'connecting'? (isAr ? 'جارٍ الاتصال بالدكتور...': 'Connecting...') : formatSeconds(callDuration)}</span>
           <span style={{ opacity: 0.4 }}>•</span>
-          <span>{isAr ? 'مكالمة هاتفية مع دكتور دوايا الذكي' : 'DAWAYA Live Doctor Call'}</span>
+          <span>{isAr ? 'مكالمة هاتفية مع دكتور دوايا الذكي': 'DAWAYA Live Doctor Call'}</span>
         </div>
       </div>
 
       {/* Center Calling Area */}
-      <div style={{ textAlign: 'center', margin: 'auto 0', padding: '10px 0' }}>
+      <div style={{ textAlign: 'center', margin: 'auto 0', padding: '10px 0'}}>
         {/* Animated Avatar */}
         <div
           style={{
@@ -551,18 +551,18 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
               fontSize: '3.4rem',
             }}
           >
-            👨‍⚕️
+ ‍
           </div>
         </div>
 
         {/* Doctor Name & Occupation context */}
-        <h2 style={{ fontSize: '1.35rem', fontWeight: 900, margin: '0 0 4px', color: '#ffffff' }}>
-          {isAr ? 'د. دوايا — الاستشاري الصيدلاني الذكي' : 'Dr. DAWAYA — AI Clinical Doctor'}
+        <h2 style={{ fontSize: '1.35rem', fontWeight: 900, margin: '0 0 4px', color: '#ffffff'}}>
+          {isAr ? 'د. دوايا — الاستشاري الصيدلاني الذكي': 'Dr. DAWAYA — AI Clinical Doctor'}
         </h2>
 
         {profile.occupation && (
-          <div style={{ fontSize: '0.84rem', color: '#93c5fd', fontWeight: 700, marginBottom: '6px' }}>
-            👔 {isAr ? `بيراعي متطلبات مهنتك: (${profile.occupation})` : `Customized for: (${profile.occupation})`}
+          <div style={{ fontSize: '0.84rem', color: '#93c5fd', fontWeight: 700, marginBottom: '6px'}}>
+ {isAr ? `بيراعي متطلبات مهنتك: (${profile.occupation})`: `Customized for: (${profile.occupation})`}
           </div>
         )}
 
@@ -588,23 +588,23 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
               : 'Connecting audio line...'
             : callState === 'listening'
             ? isAr
-              ? '🎙️ الطبيب يستمع لك الآن.. اتكلم براحتك'
-              : '🎙️ Doctor is listening live... Speak freely'
+ ? 'الطبيب يستمع لك الآن.. اتكلم براحتك'
+ : 'Doctor is listening live... Speak freely'
             : callState === 'thinking'
             ? isAr
               ? 'الطبيب يدرس حالتك ويجهز الرد...'
               : 'Analyzing clinical context...'
             : callState === 'speaking'
             ? isAr
-              ? '🔊 الطبيب يتحدث معك الآن...'
-              : '🔊 Doctor is speaking...'
+ ? '🔊 الطبيب يتحدث معك الآن...'
+ : '🔊 Doctor is speaking...'
             : isAr
-              ? '⏸️ المكالمة جاهزة.. اضغط على الزر للتحدث'
-              : '⏸️ Ready.. Tap button to speak'}
+ ? '⏸ المكالمة جاهزة.. اضغط على الزر للتحدث'
+ : '⏸ Ready.. Tap button to speak'}
         </div>
 
         {/* Interactive Main Tap-to-Speak Button */}
-        <div style={{ marginBottom: '14px' }}>
+        <div style={{ marginBottom: '14px'}}>
           <button
             type="button"
             onClick={handleMicButtonTap}
@@ -629,31 +629,31 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
                 callState === 'listening'
                   ? '0 0 20px rgba(16, 185, 129, 0.7)'
                   : '0 6px 18px rgba(0,0,0,0.35)',
-              transform: callState === 'listening' ? 'scale(1.03)' : 'scale(1)',
+              transform: callState === 'listening'? 'scale(1.03)': 'scale(1)',
               transition: 'all 0.15s ease',
             }}
           >
-            {callState === 'listening' ? (
+            {callState === 'listening'? (
               <>
-                <span style={{ fontSize: '1.25rem' }}>⏹️</span>
-                <span>{isAr ? 'سامعك.. دوس هنا للإرسال' : 'Listening.. Tap to send'}</span>
+ <span style={{ fontSize: '1.25rem'}}>⏹</span>
+                <span>{isAr ? 'سامعك.. دوس هنا للإرسال': 'Listening.. Tap to send'}</span>
               </>
-            ) : callState === 'speaking' ? (
+            ) : callState === 'speaking'? (
               <>
-                <span style={{ fontSize: '1.25rem' }}>🎙️</span>
-                <span>{isAr ? 'دوس هنا لو عايز تقاطع وتتكلم' : 'Tap to interrupt and speak'}</span>
+ <span style={{ fontSize: '1.25rem'}}></span>
+                <span>{isAr ? 'دوس هنا لو عايز تقاطع وتتكلم': 'Tap to interrupt and speak'}</span>
               </>
             ) : (
               <>
-                <span style={{ fontSize: '1.25rem' }}>🎙️</span>
-                <span>{isAr ? 'اضغط هنا للتحدث مع الدكتور' : 'Tap here to speak'}</span>
+ <span style={{ fontSize: '1.25rem'}}></span>
+                <span>{isAr ? 'اضغط هنا للتحدث مع الدكتور': 'Tap here to speak'}</span>
               </>
             )}
           </button>
         </div>
 
         {/* Sound Wave Animation Bars */}
-        {(callState === 'listening' || callState === 'speaking') && (
+        {(callState === 'listening'|| callState === 'speaking') && (
           <div
             style={{
               display: 'flex',
@@ -670,7 +670,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
                 style={{
                   width: '4px',
                   borderRadius: '3px',
-                  background: callState === 'listening' ? '#34d399' : '#38bdf8',
+                  background: callState === 'listening'? '#34d399': '#38bdf8',
                   height: `${Math.max(6, Math.min(22, 14 * audioWaveLevel * multiplier))}px`,
                   transition: 'height 0.1s ease',
                 }}
@@ -709,10 +709,10 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
                 borderRadius: '10px',
               }}
             >
-              🗣️ {isAr ? 'أنت' : 'You'}: "{interimText || transcript}"
-              {callState === 'listening' && (
-                <span style={{ opacity: 0.6, fontSize: '0.8rem', marginRight: '6px' }}>
-                  {isAr ? ' (جاري الاستماع...)' : ' (listening...)'}
+  {isAr ? 'أنت': 'You'}: "{interimText || transcript}"
+              {callState === 'listening'&& (
+                <span style={{ opacity: 0.6, fontSize: '0.8rem', marginRight: '6px'}}>
+                  {isAr ? '(جاري الاستماع...)': '(listening...)'}
                 </span>
               )}
             </div>
@@ -726,13 +726,13 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
               color: '#f8fafc',
               fontWeight: 700,
               whiteSpace: 'pre-line',
-              textAlign: isAr ? 'right' : 'left',
+              textAlign: isAr ? 'right': 'left',
               maxHeight: '220px',
               overflowY: 'auto',
               padding: '4px 2px',
             }}
           >
-            {lastDoctorReply || (isAr ? 'تحدث الآن وسيجيبك الطبيب فوراً...' : 'Speak now and the doctor will reply instantly...')}
+            {lastDoctorReply || (isAr ? 'تحدث الآن وسيجيبك الطبيب فوراً...': 'Speak now and the doctor will reply instantly...')}
           </div>
 
           {/* Direct Specialty Clinic Navigation Buttons inside Voice Call */}
@@ -745,13 +745,13 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '8px',
-                textAlign: isAr ? 'right' : 'left',
+                textAlign: isAr ? 'right': 'left',
               }}
             >
               <div style={{ fontSize: '0.82rem', color: '#fde68a', fontWeight: 800 }}>
-                🏥 {isAr ? 'العيادة المختصة لحالتك (اضغط للانتقال فوراً):' : 'Recommended Specialty Clinic (Tap to open):'}
+ {isAr ? 'العيادة المختصة لحالتك (اضغط للانتقال فوراً):': 'Recommended Specialty Clinic (Tap to open):'}
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px'}}>
                 {recommendedLinks.map((lnk, idx) => (
                   <button
                     key={idx}
@@ -776,10 +776,10 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
                       fontSize: '0.84rem',
                       fontWeight: 800,
                       cursor: 'pointer',
-                      boxShadow: idx === 0 ? '0 4px 12px rgba(16, 185, 129, 0.35)' : 'none',
+                      boxShadow: idx === 0 ? '0 4px 12px rgba(16, 185, 129, 0.35)': 'none',
                     }}
                   >
-                    {isAr ? lnk.label.ar : lnk.label.en} ⬅️
+ {isAr ? lnk.label.ar : lnk.label.en} 
                   </button>
                 ))}
               </div>
@@ -796,13 +796,13 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '6px',
-                textAlign: isAr ? 'right' : 'left',
+                textAlign: isAr ? 'right': 'left',
               }}
             >
               <div style={{ fontSize: '0.78rem', color: '#93c5fd', fontWeight: 800 }}>
-                🩺 {isAr ? 'حدد وصف الوجع بدقة أكتر:' : 'Refine your symptom:'}
+ {isAr ? 'حدد وصف الوجع بدقة أكتر:': 'Refine your symptom:'}
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px'}}>
                 {followUpPrompts.map((fp, idx) => (
                   <button
                     key={idx}
@@ -816,7 +816,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
                       padding: '7px 11px',
                       fontSize: '0.8rem',
                       fontWeight: 700,
-                      textAlign: isAr ? 'right' : 'left',
+                      textAlign: isAr ? 'right': 'left',
                       cursor: 'pointer',
                     }}
                   >
@@ -847,8 +847,8 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
               gap: '8px',
             }}
           >
-            <span>⚠️ {micError}</span>
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+ <span>⚠ {micError}</span>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap'}}>
               <button
                 type="button"
                 onClick={startListeningCycle}
@@ -863,7 +863,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
                   cursor: 'pointer',
                 }}
               >
-                {isAr ? 'إعادة المحاولة 🔄' : 'Retry 🔄'}
+ {isAr ? 'إعادة المحاولة ': 'Retry '}
               </button>
               <button
                 type="button"
@@ -887,7 +887,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
                   cursor: 'pointer',
                 }}
               >
-                ⚙️ {isAr ? 'فتح أذونات التطبيق' : 'App Permissions'}
+  {isAr ? 'فتح أذونات التطبيق': 'App Permissions'}
               </button>
             </div>
           </div>
@@ -895,7 +895,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
       </div>
 
       {/* Bottom Area: Quick Fallback Inputs & Controls */}
-      <div style={{ maxWidth: '540px', width: '100%', margin: '0 auto' }}>
+      <div style={{ maxWidth: '540px', width: '100%', margin: '0 auto'}}>
         {/* Quick Suggestion Chips */}
         <div
           style={{
@@ -924,7 +924,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
                 cursor: 'pointer',
               }}
             >
-              💬 {qText}
+ 💬 {qText}
             </button>
           ))}
         </div>
@@ -965,19 +965,19 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
               padding: '10px 18px',
               borderRadius: '25px',
               border: 'none',
-              background: manualText.trim() ? '#10b981' : 'rgba(255,255,255,0.2)',
+              background: manualText.trim() ? '#10b981': 'rgba(255,255,255,0.2)',
               color: '#ffffff',
               fontWeight: 800,
               fontSize: '0.9rem',
-              cursor: manualText.trim() ? 'pointer' : 'default',
+              cursor: manualText.trim() ? 'pointer': 'default',
             }}
           >
-            {isAr ? 'إرسال' : 'Send'}
+            {isAr ? 'إرسال': 'Send'}
           </button>
         </form>
 
         {/* Bottom Call Controls: Mute + End Call */}
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '28px', marginBottom: '8px' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '28px', marginBottom: '8px'}}>
           {/* Mute Button */}
           <button
             type="button"
@@ -986,7 +986,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
               width: '60px',
               height: '60px',
               borderRadius: '50%',
-              background: isMuted ? '#f59e0b' : 'rgba(255,255,255,0.18)',
+              background: isMuted ? '#f59e0b': 'rgba(255,255,255,0.18)',
               border: '2px solid rgba(255,255,255,0.3)',
               color: '#ffffff',
               fontSize: '1.5rem',
@@ -996,9 +996,9 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
               justifyContent: 'center',
               boxShadow: '0 4px 14px rgba(0,0,0,0.3)',
             }}
-            title={isMuted ? 'إلغاء كتم الصوت' : 'كتم الميكروفون'}
+            title={isMuted ? 'إلغاء كتم الصوت': 'كتم الميكروفون'}
           >
-            {isMuted ? '🔇' : '🎙️'}
+ {isMuted ? '🔇': ''}
           </button>
 
           {/* Red End Call Button */}
@@ -1022,9 +1022,9 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
               justifyContent: 'center',
               boxShadow: '0 8px 24px rgba(220, 38, 38, 0.55)',
             }}
-            title={isAr ? 'إنهاء المكالمة' : 'End Call'}
+            title={isAr ? 'إنهاء المكالمة': 'End Call'}
           >
-            📞
+ 
           </button>
         </div>
       </div>

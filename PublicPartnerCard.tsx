@@ -88,14 +88,14 @@ export function PublicPartnerCard({
   return (
     <article
       className="card"
-      dir={isAr ? 'rtl' : 'ltr'}
+      dir={isAr ? 'rtl': 'ltr'}
       style={{
         borderTop: borderTopStyle,
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         gap: '12px',
-        padding: compact ? '14px' : '18px',
+        padding: compact ? '14px': '18px',
         background:
           disp.cardDesign === 'highlight_navy'
             ? 'linear-gradient(180deg, rgba(2,132,199,0.05) 0%, var(--card-bg, #fff) 100%)'
@@ -119,7 +119,7 @@ export function PublicPartnerCard({
             <img
               src={partner.coverImageUrl}
               alt={displayName}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              style={{ width: '100%', height: '100%', objectFit: 'cover'}}
             />
           </div>
         )}
@@ -127,9 +127,9 @@ export function PublicPartnerCard({
         {/* Top Badges Row */}
         <div
           className="row wrapRow"
-          style={{ justifyContent: 'space-between', alignItems: 'center', gap: '6px', marginBottom: '10px' }}
+          style={{ justifyContent: 'space-between', alignItems: 'center', gap: '6px', marginBottom: '10px'}}
         >
-          <div className="row wrapRow" style={{ gap: '6px', alignItems: 'center' }}>
+          <div className="row wrapRow"style={{ gap: '6px', alignItems: 'center'}}>
             {category && (
               <span
                 className="badge"
@@ -159,7 +159,7 @@ export function PublicPartnerCard({
             )}
           </div>
 
-          <div className="row wrapRow" style={{ gap: '6px' }}>
+          <div className="row wrapRow"style={{ gap: '6px'}}>
             {isSponsored && (
               <span
                 className="badge"
@@ -189,14 +189,14 @@ export function PublicPartnerCard({
                   fontWeight: 700,
                 }}
               >
-                ⭐ {isAr ? 'شريك مميز' : 'Featured Partner'}
+ {isAr ? 'شريك مميز': 'Featured Partner'}
               </span>
             )}
           </div>
         </div>
 
         {/* Header: Logo + Partner Name */}
-        <div className="row" style={{ gap: '12px', alignItems: 'center' }}>
+        <div className="row"style={{ gap: '12px', alignItems: 'center'}}>
           {disp.showLogo && (
             <div
               style={{
@@ -217,21 +217,21 @@ export function PublicPartnerCard({
                 <img
                   src={partner.logoUrl}
                   alt={displayName}
-                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                  style={{ width: '100%', height: '100%', objectFit: 'contain'}}
                 />
               ) : (
-                <span>{category?.icon || '🏥'}</span>
+ <span>{category?.icon || ''}</span>
               )}
             </div>
           )}
           <div style={{ flex: 1 }}>
-            <h3 style={{ margin: 0, fontSize: '1.12rem' }}>{displayName}</h3>
+            <h3 style={{ margin: 0, fontSize: '1.12rem'}}>{displayName}</h3>
             {tagline ? (
-              <p className="small" style={{ margin: '2px 0 0', color: '#0d9488', fontWeight: 600 }}>
+              <p className="small"style={{ margin: '2px 0 0', color: '#0d9488', fontWeight: 600 }}>
                 {tagline}
               </p>
             ) : (
-              <p className="small muted" style={{ margin: '2px 0 0' }}>
+              <p className="small muted"style={{ margin: '2px 0 0'}}>
                 {isAr ? partner.nameEn : partner.nameAr}
               </p>
             )}
@@ -240,7 +240,7 @@ export function PublicPartnerCard({
 
         {/* Description */}
         {disp.showDescription && description && !compact && (
-          <p className="small muted" style={{ margin: '10px 0 0', lineHeight: 1.6 }}>
+          <p className="small muted"style={{ margin: '10px 0 0', lineHeight: 1.6 }}>
             {description}
           </p>
         )}
@@ -276,24 +276,24 @@ export function PublicPartnerCard({
         )}
 
         {/* Operational Metadata Chips (Delivery, Hours, Coverage, Branches) */}
-        <div className="stack" style={{ gap: '6px', marginTop: '12px', fontSize: '0.83rem' }}>
+        <div className="stack"style={{ gap: '6px', marginTop: '12px', fontSize: '0.83rem'}}>
           {disp.showDeliveryIndicator && (
-            <div className="row wrapRow" style={{ gap: '8px', alignItems: 'center' }}>
+            <div className="row wrapRow"style={{ gap: '8px', alignItems: 'center'}}>
               <span
                 className="badge"
                 style={{
-                  background: partner.deliveryAvailable ? '#dcfce7' : '#f1f5f9',
-                  color: partner.deliveryAvailable ? '#166534' : '#475569',
+                  background: partner.deliveryAvailable ? '#dcfce7': '#f1f5f9',
+                  color: partner.deliveryAvailable ? '#166534': '#475569',
                   fontWeight: 600,
                 }}
               >
                 {partner.deliveryAvailable
                   ? isAr
-                    ?'متاح توصيل للمنازل'                    :'Home Delivery Available'                  : isAr
-                  ?'استلام من الفرع'                  :'In-Branch Pickup'}
+                    ?'متاح توصيل للمنازل':'Home Delivery Available': isAr
+                  ?'استلام من الفرع':'In-Branch Pickup'}
               </span>
               {partner.is24Hours && (
-                <span className="badge" style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
+                <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
                    24/7
                 </span>
               )}
@@ -302,18 +302,18 @@ export function PublicPartnerCard({
 
           {disp.showWorkingHours && (partner.workingHoursAr || partner.workingHoursEn) && !compact && (
             <div>
-              <b>{isAr ? 'مواعيد العمل:' : 'Hours:'} </b>
+              <b>{isAr ? 'مواعيد العمل:': 'Hours:'} </b>
               <span>{isAr ? partner.workingHoursAr : partner.workingHoursEn}</span>
             </div>
           )}
 
           {govLabels.length > 0 && (
             <div>
-              <b>{isAr ? 'النطاق الجغرافي:' : 'Coverage:'} </b>
+              <b>{isAr ? 'النطاق الجغرافي:': 'Coverage:'} </b>
               <span>
-                {govLabels.join(' ، ')}
+                {govLabels.join('، ')}
                 {partner.supportedGovernorates.length > 4
-                  ? ` (+${partner.supportedGovernorates.length - 4})`
+                  ? `(+${partner.supportedGovernorates.length - 4})`
                   : ''}
               </span>
             </div>
@@ -321,17 +321,17 @@ export function PublicPartnerCard({
 
           {disp.showBranchInfo && publishedBranches.length > 0 && (
             <div>
-              <b>{isAr ? 'الفروع المنشورة:' : 'Published Branches:'} </b>
+              <b>{isAr ? 'الفروع المنشورة:': 'Published Branches:'} </b>
               <span>
-                {publishedBranches.length} {isAr ? 'فرع معتمد' : 'active branches'}
+                {publishedBranches.length} {isAr ? 'فرع معتمد': 'active branches'}
               </span>
             </div>
           )}
 
           {disp.showContactInfo && (partner.hotline || partner.phone) && (
             <div>
-              <b>{isAr ? 'الخط الساخن / الهاتف:' : 'Phone / Hotline:'} </b>
-              <span dir="ltr" style={{ fontWeight: 700 }}>
+              <b>{isAr ? 'الخط الساخن / الهاتف:': 'Phone / Hotline:'} </b>
+              <span dir="ltr"style={{ fontWeight: 700 }}>
                 {partner.hotline || partner.phone}
               </span>
             </div>
@@ -353,7 +353,7 @@ export function PublicPartnerCard({
           <Link
             to={`/partner/${partner.id}`}
             className="btn ghost small"
-            style={{ flex: '1 1 auto', textAlign: 'center' }}
+            style={{ flex: '1 1 auto', textAlign: 'center'}}
           >
              {isAr ?'ملف الشريك والفروع':'Profile & Branches'}
           </Link>
@@ -365,13 +365,13 @@ export function PublicPartnerCard({
             className="btn small"
             style={{ flex: '1 1 130px', textAlign: 'center', background: '#0D1F38', borderColor: '#0D1F38', color: '#CFD29D', fontWeight: 900 }}
           >
-            📞 {isAr ? `اتصل (${partner.hotline || partner.phone})` : `Call (${partner.hotline || partner.phone})`}
+ {isAr ? `اتصل (${partner.hotline || partner.phone})`: `Call (${partner.hotline || partner.phone})`}
           </a>
         )}
 
         {(partner.socialLinks?.whatsapp || partner.phone || partner.hotline) && (() => {
           const rawWa = (partner.socialLinks?.whatsapp || partner.phone || partner.hotline || '').replace(/[^0-9]/g, '');
-          const waNum = rawWa.startsWith('01') ? `2${rawWa}` : rawWa;
+          const waNum = rawWa.startsWith('01') ? `2${rawWa}`: rawWa;
           const msg = isAr
             ? `السلام عليكم، أستفسر عن توفر دواء أو روشتة طبية من خلال منصة دوايا لدى (${displayName}).`
             : `Hello, inquiring about medication availability via DAWAYA at (${displayName}).`;
@@ -383,7 +383,7 @@ export function PublicPartnerCard({
               className="btn small"
               style={{ flex: '1 1 130px', textAlign: 'center', background: '#16a34a', borderColor: '#16a34a', color: '#ffffff', fontWeight: 900 }}
             >
-              💬 {isAr ? 'اطلب عبر واتساب' : 'WhatsApp'}
+ 💬 {isAr ? 'اطلب عبر واتساب': 'WhatsApp'}
             </a>
           );
         })()}

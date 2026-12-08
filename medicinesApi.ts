@@ -62,10 +62,10 @@ function seedToMedicine(s: any, extraProducts: typeof EGYPTIAN_COMMERCIAL_PRODUC
     brandMap.set(key, {
       name:
         p.tradeNameEn +
-        ' (' +
+        '('+
         p.tradeNameAr +
-        ')' +
-        (p.priceEgp ? ' - ' + p.priceEgp.toFixed(2) + ' ج.م' : ''),
+        ')'+
+        (p.priceEgp ? '- '+ p.priceEgp.toFixed(2) + 'ج.م': ''),
       manufacturer: p.manufacturer,
       barcode: p.barcode || '',
       verified: true,
@@ -176,7 +176,7 @@ if (typeof window !== 'undefined') {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function normalize(id: string, d: any): Medicine {
   const m = emptyMedicine(id);
-  for (const f of TEXT_FIELDS) m[f] = { ar: d?.[f]?.ar ?? '', en: d?.[f]?.en ?? '' };
+  for (const f of TEXT_FIELDS) m[f] = { ar: d?.[f]?.ar ?? '', en: d?.[f]?.en ?? ''};
   m.status = d?.status ?? 'approved';
   m.brands = Array.isArray(d?.brands) ? d.brands : [];
   m.barcodes = Array.isArray(d?.barcodes) ? d.barcodes : [];
@@ -234,7 +234,7 @@ function smartMerge(remote: Medicine, local?: Medicine): Medicine {
 
 /**
  * O(1) instant resolution of any medicine ID, commercial productId, barcode, trade name,
- * OR any of the 26,572 DAWAYA national medicine records (`eg-1` .. `eg-26562`).
+ * OR any of the 26,572 DAWAYA national medicine records (`eg-1`.. `eg-26562`).
  */
 export function findLocalMedicine(id: string): Medicine | null {
   const clean = decodeURIComponent(id || '').toLowerCase().trim();
@@ -297,7 +297,7 @@ export async function fetchApproved(): Promise<Medicine[]> {
 }
 
 const isPreviewable = (status: Status, nSources: number) =>
-  (status === 'draft' || status === 'pending_review') && nSources > 0;
+  (status === 'draft'|| status === 'pending_review') && nSources > 0;
 
 export async function fetchAll(): Promise<Medicine[]> {
   const out = new Map<string, Medicine>();
@@ -323,7 +323,7 @@ export async function fetchOne(id: string): Promise<Medicine | null> {
   const clean = decodeURIComponent(id || '').toLowerCase().trim();
   if (!clean || clean === CATALOG_DOC_ID) return null;
 
-  // Check if this is one of the 26,572 DAWAYA medicines (e.g., "eg-1" .. "eg-26562" or a barcode/name in the 26,572 DB)
+  // Check if this is one of the 26,572 DAWAYA medicines (e.g., "eg-1".. "eg-26562"or a barcode/name in the 26,572 DB)
   let local = findLocalMedicine(clean);
   if (!local || clean.startsWith('eg-') || /^\d+$/.test(clean)) {
     const fullDawaya = await fetchFullDawayaMedicineById(clean);
@@ -402,7 +402,7 @@ export const medicineUrl = (id: string) =>
   `${window.location.origin}${window.location.pathname}#/medicine/${id}`;
 
 function ensureSharedApprovedFirestoreListener(): void {
-  if (sharedFirestoreListenerStarted || typeof window === 'undefined' || !configured || !db) {
+  if (sharedFirestoreListenerStarted || typeof window === 'undefined'|| !configured || !db) {
     return;
   }
   sharedFirestoreListenerStarted = true;

@@ -178,7 +178,7 @@ export const SPECIALTY_PREP_TEMPLATES: Record<MedicalSpecialtyClinic, DoctorPrep
 
   ophthalmology: {
     id: 'ophthalmology',
-    icon: '👁️',
+    icon: '👁',
     nameAr: 'عيادة العيون والرمد والقرنية',
     nameEn: 'Ophthalmology',
     essentialQuestionsToAskAr: [
@@ -258,7 +258,7 @@ export default function DoctorVisitPrep() {
       seen.add(k);
       const times =
         Array.isArray(s.doseTimes) && s.doseTimes.length > 0
-          ? ` [${s.doseTimes.map((t) => formatTime12Hour(t, isAr)).join(' • ')}]`
+          ? `[${s.doseTimes.map((t) => formatTime12Hour(t, isAr)).join('• ')}]`
           : '';
       items.push(`${s.medicineName} (${s.prescribedDose || formatFrequencyLabel(s.frequency, isAr)})${times}`);
     }
@@ -268,14 +268,14 @@ export default function DoctorVisitPrep() {
       const k = (m.drugName || '').trim().toLowerCase();
       if (!k || seen.has(k)) continue;
       seen.add(k);
-      items.push(`${m.drugName}${m.prescribedDose ? ` (${m.prescribedDose})` : ''}`);
+      items.push(`${m.drugName}${m.prescribedDose ? `(${m.prescribedDose})`: ''}`);
     }
 
     for (const am of profile.activeMedications || []) {
       const k = (am.drugName || '').trim().toLowerCase();
       if (!k || seen.has(k)) continue;
       seen.add(k);
-      items.push(`${am.drugName}${am.doseOrStrength ? ` (${am.doseOrStrength})` : ''}`);
+      items.push(`${am.drugName}${am.doseOrStrength ? `(${am.doseOrStrength})`: ''}`);
     }
 
     return items;
@@ -293,12 +293,12 @@ export default function DoctorVisitPrep() {
       .map((q, idx) => `${idx + 1}. ${q}`)
       .join('\n');
 
-    const text = `📋 *بطاقة تحضير كشف الطبيب — ${template.nameAr}*\n👤 *المريض:* ${patientDisplayName}${profile.age ? ` (${profile.age})` : ''}\n🩺 *الشكوى الحالية:* ${patientChiefComplaint || 'فحص ومتابعة'} (${symptomDuration})\n🚨 *الحساسية الدوائية:* ${formattedAllergies}\n💊 *الأدوية الحالية:* ${formattedMedicationsList.length > 0 ? formattedMedicationsList.join(' • ') : 'لا توجد'}\n\n❓ *الأسئلة الهامة للطبيب:*\n${questionsList}`;
+ const text = `*بطاقة تحضير كشف الطبيب — ${template.nameAr}*\n *المريض:* ${patientDisplayName}${profile.age ? `(${profile.age})`: ''}\n *الشكوى الحالية:* ${patientChiefComplaint || 'فحص ومتابعة'} (${symptomDuration})\n *الحساسية الدوائية:* ${formattedAllergies}\n *الأدوية الحالية:* ${formattedMedicationsList.length > 0 ? formattedMedicationsList.join('• ') : 'لا توجد'}\n\n *الأسئلة الهامة للطبيب:*\n${questionsList}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <main className="wrap" style={{ maxWidth: '1080px', margin: '0 auto', padding: '16px' }}>
+    <main className="wrap"style={{ maxWidth: '1080px', margin: '0 auto', padding: '16px'}}>
       {/* Hero Header (no-print) */}
       <section
         className="card no-print"
@@ -311,24 +311,24 @@ export default function DoctorVisitPrep() {
           boxShadow: '0 14px 34px rgba(13, 31, 56, 0.22)',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px' }}>
-          <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 800, color: '#e0f2fe' }}>
-            📋 {tr(lang, 'مُحضّر كشف العيادة وزيارة الطبيب', 'Smart Doctor Visit & Clinical Consultation Prep')}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
+          <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 800, color: '#e0f2fe'}}>
+ {tr(lang, 'مُحضّر كشف العيادة وزيارة الطبيب', 'Smart Doctor Visit & Clinical Consultation Prep')}
           </span>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            <Link to="/clinics" className="btn small" style={{ background: 'rgba(255,255,255,0.18)', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '20px' }}>
-              🏥 {tr(lang, 'مجمع العيادات', 'Clinics Hub')}
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
+            <Link to="/clinics"className="btn small"style={{ background: 'rgba(255,255,255,0.18)', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ {tr(lang, 'مجمع العيادات', 'Clinics Hub')}
             </Link>
-            <Link to="/medical-report" className="btn small" style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 900, textDecoration: 'none', borderRadius: '20px' }}>
-              📄 {tr(lang, 'تقريرك الطبي الشامل', 'Medical Report')}
+            <Link to="/medical-report"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 900, textDecoration: 'none', borderRadius: '20px'}}>
+ {tr(lang, 'تقريرك الطبي الشامل', 'Medical Report')}
             </Link>
           </div>
         </div>
 
-        <h1 style={{ fontSize: '1.95rem', fontWeight: 900, margin: '6px 0 8px', color: '#ffffff' }}>
-          {tr(lang, 'رايح تكشف عند دكتور؟ 👈 جهز كشفك في دقيقتين عشان ما تنساش أي سؤال أو عرض!', 'Preparing for a Doctor Appointment? Smart Clinical Brief & Questions to Ask')}
+        <h1 style={{ fontSize: '1.95rem', fontWeight: 900, margin: '6px 0 8px', color: '#ffffff'}}>
+ {tr(lang, 'رايح تكشف عند دكتور؟ جهز كشفك في دقيقتين عشان ما تنساش أي سؤال أو عرض!', 'Preparing for a Doctor Appointment? Smart Clinical Brief & Questions to Ask')}
         </h1>
-        <p style={{ margin: 0, opacity: 0.94, lineHeight: 1.65, maxWidth: '880px' }}>
+        <p style={{ margin: 0, opacity: 0.94, lineHeight: 1.65, maxWidth: '880px'}}>
           {tr(
             lang,
             'اختر تخصص العيادة واكتب شكوتك، ليجهز لك الموقع ورقة كشف منظمة قابلة للطباعة أو الحفظ على واتساب فيها شكوتك، أدويتك ومواعيدها، وأهم 5 أسئلة طبية تسألها للدكتور.',
@@ -338,7 +338,7 @@ export default function DoctorVisitPrep() {
       </section>
 
       {/* Specialty Selector Tabs (no-print) */}
-      <section className="no-print" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px', marginBottom: '22px' }}>
+      <section className="no-print"style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px', marginBottom: '22px'}}>
         {(Object.keys(SPECIALTY_PREP_TEMPLATES) as MedicalSpecialtyClinic[]).map((key) => {
           const item = SPECIALTY_PREP_TEMPLATES[key];
           const isSel = item.id === selectedSpecialty;
@@ -351,16 +351,16 @@ export default function DoctorVisitPrep() {
                 textAlign: 'right',
                 padding: '12px 14px',
                 borderRadius: '16px',
-                border: isSel ? '2.5px solid #0284c7' : '1.5px solid #cbd5e1',
-                background: isSel ? 'linear-gradient(135deg, #0D1F38 0%, #0369a1 100%)' : '#ffffff',
-                color: isSel ? '#ffffff' : '#0D1F38',
+                border: isSel ? '2.5px solid #0284c7': '1.5px solid #cbd5e1',
+                background: isSel ? 'linear-gradient(135deg, #0D1F38 0%, #0369a1 100%)': '#ffffff',
+                color: isSel ? '#ffffff': '#0D1F38',
                 cursor: 'pointer',
-                boxShadow: isSel ? '0 8px 20px rgba(2, 132, 199, 0.2)' : 'none',
+                boxShadow: isSel ? '0 8px 20px rgba(2, 132, 199, 0.2)': 'none',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ fontSize: '1.4rem' }}>{item.icon}</span>
-                <span style={{ fontWeight: 900, fontSize: '0.88rem' }}>{item.nameAr}</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
+                <span style={{ fontSize: '1.4rem'}}>{item.icon}</span>
+                <span style={{ fontWeight: 900, fontSize: '0.88rem'}}>{item.nameAr}</span>
               </div>
             </button>
           );
@@ -368,13 +368,13 @@ export default function DoctorVisitPrep() {
       </section>
 
       {/* Input Complaint Form (no-print) */}
-      <section className="card no-print" style={{ borderRadius: '20px', padding: '20px', border: '1.5px solid #cbd5e1', marginBottom: '22px' }}>
+      <section className="card no-print"style={{ borderRadius: '20px', padding: '20px', border: '1.5px solid #cbd5e1', marginBottom: '22px'}}>
         <h2 style={{ margin: '0 0 12px', color: '#0D1F38', fontSize: '1.18rem', fontWeight: 900 }}>
-          ✍️ سجل شكواك الحالية لتظهر في ورقة الكشف للطبيب:
+  سجل شكواك الحالية لتظهر في ورقة الكشف للطبيب:
         </h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px', marginBottom: '14px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px', marginBottom: '14px'}}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 800, color: '#475569', marginBottom: '4px' }}>
+            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 800, color: '#475569', marginBottom: '4px'}}>
               ما هي الشكوى أو العرض الأساسي الذي تشعر به؟
             </label>
             <input
@@ -382,11 +382,11 @@ export default function DoctorVisitPrep() {
               value={patientChiefComplaint}
               onChange={(e) => setPatientChiefComplaint(e.target.value)}
               placeholder="مثال: وجع في الجنب اليمين"
-              style={{ width: '100%', padding: '10px 14px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '0.92rem' }}
+              style={{ width: '100%', padding: '10px 14px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '0.92rem'}}
             />
           </div>
           <div>
-            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 800, color: '#475569', marginBottom: '4px' }}>
+            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 800, color: '#475569', marginBottom: '4px'}}>
               منذ متى بدأ هذا العرض؟
             </label>
             <input
@@ -394,13 +394,13 @@ export default function DoctorVisitPrep() {
               value={symptomDuration}
               onChange={(e) => setSymptomDuration(e.target.value)}
               placeholder="مثال: منذ يومين، منذ أسبوع، فجأة أمس..."
-              style={{ width: '100%', padding: '10px 14px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '0.92rem' }}
+              style={{ width: '100%', padding: '10px 14px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '0.92rem'}}
             />
           </div>
         </div>
 
         <div>
-          <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 800, color: '#475569', marginBottom: '4px' }}>
+          <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 800, color: '#475569', marginBottom: '4px'}}>
             سؤال خاص تريد إضافته للطبيب بنفسك:
           </label>
           <input
@@ -408,7 +408,7 @@ export default function DoctorVisitPrep() {
             value={userCustomQuestion}
             onChange={(e) => setUserCustomQuestion(e.target.value)}
             placeholder="مثال: هل أقدر أصوم مع العلاج؟"
-            style={{ width: '100%', padding: '10px 14px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '0.92rem' }}
+            style={{ width: '100%', padding: '10px 14px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '0.92rem'}}
           />
         </div>
       </section>
@@ -424,14 +424,14 @@ export default function DoctorVisitPrep() {
           boxShadow: '0 10px 30px rgba(0,0,0,0.06)',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', borderBottom: '2px solid #0D1F38', paddingBottom: '14px', marginBottom: '18px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', borderBottom: '2px solid #0D1F38', paddingBottom: '14px', marginBottom: '18px'}}>
           <div>
             <div style={{ fontSize: '0.78rem', color: '#0f766e', fontWeight: 800 }}>منصة دوايا الرقمية • بطاقة تحضير كشف العيادة</div>
             <h2 style={{ margin: '2px 0 0', color: '#0D1F38', fontSize: '1.35rem', fontWeight: 900 }}>
               {template.icon} تقرير مُحضّر زيارة: {template.nameAr}
             </h2>
           </div>
-          <div className="no-print" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <div className="no-print"style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
             <button
               type="button"
               onClick={handleShareWhatsApp}
@@ -444,7 +444,7 @@ export default function DoctorVisitPrep() {
                 padding: '9px 16px',
               }}
             >
-              📲 إرسال عبر واتساب
+ إرسال عبر واتساب
             </button>
             <button
               type="button"
@@ -458,34 +458,34 @@ export default function DoctorVisitPrep() {
                 padding: '9px 18px',
               }}
             >
-              🖨️ طباعة ورقة الكشف
+  طباعة ورقة الكشف
             </button>
           </div>
         </div>
 
         {/* Patient Summary Header Box */}
-        <div style={{ background: '#f8fafc', padding: '14px 18px', borderRadius: '14px', border: '1px solid #e2e8f0', marginBottom: '18px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '10px', fontSize: '0.9rem' }}>
+        <div style={{ background: '#f8fafc', padding: '14px 18px', borderRadius: '14px', border: '1px solid #e2e8f0', marginBottom: '18px'}}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '10px', fontSize: '0.9rem'}}>
             <div>
-              <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block' }}>اسم المريض والبيانات:</span>
-              <strong style={{ color: '#0D1F38' }}>
+              <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block'}}>اسم المريض والبيانات:</span>
+              <strong style={{ color: '#0D1F38'}}>
                 {patientDisplayName}
-                {profile.age ? ` • ${profile.age}` : ''}
-                {profile.weightKg ? ` • ${profile.weightKg} كجم` : ''}
-                {profile.bloodType ? ` (${profile.bloodType})` : ''}
+                {profile.age ? `• ${profile.age}`: ''}
+                {profile.weightKg ? `• ${profile.weightKg} كجم`: ''}
+                {profile.bloodType ? `(${profile.bloodType})`: ''}
               </strong>
             </div>
             <div>
-              <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block' }}>الشكوى الرئيسية المسجلة:</span>
-              <strong style={{ color: '#b91c1c' }}>{patientChiefComplaint || 'فحص عام ومتابعة دورية'}</strong>
+              <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block'}}>الشكوى الرئيسية المسجلة:</span>
+              <strong style={{ color: '#b91c1c'}}>{patientChiefComplaint || 'فحص عام ومتابعة دورية'}</strong>
             </div>
             <div>
-              <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block' }}>مدة العرض:</span>
-              <strong style={{ color: '#0f766e' }}>{symptomDuration}</strong>
+              <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block'}}>مدة العرض:</span>
+              <strong style={{ color: '#0f766e'}}>{symptomDuration}</strong>
             </div>
             <div>
-              <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block' }}>الحساسية الدوائية المسجلة:</span>
-              <strong style={{ color: (profile.allergies || []).length > 0 ? '#dc2626' : '#16a34a' }}>
+              <span style={{ color: '#64748b', fontSize: '0.78rem', display: 'block'}}>الحساسية الدوائية المسجلة:</span>
+              <strong style={{ color: (profile.allergies || []).length > 0 ? '#dc2626': '#16a34a'}}>
                 {formattedAllergies}
               </strong>
             </div>
@@ -493,34 +493,34 @@ export default function DoctorVisitPrep() {
         </div>
 
         {/* Section 1: The 5 Essential Questions to Ask Doctor */}
-        <div style={{ marginBottom: '20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+        <div style={{ marginBottom: '20px'}}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px'}}>
             <h3 style={{ margin: 0, color: '#0369a1', fontSize: '1.1rem', fontWeight: 900 }}>
-              ❓ أهم 5 أسئلة طبية لازم تسألها للدكتور قبل ما تخرج من العيادة:
+ أهم 5 أسئلة طبية لازم تسألها للدكتور قبل ما تخرج من العيادة:
             </h3>
             <button
               type="button"
               className="chip no-print"
               onClick={() => speakText(template.essentialQuestionsToAskAr.join('. '), lang)}
             >
-              🔊 اسمع الأسئلة
+ 🔊 اسمع الأسئلة
             </button>
           </div>
           <ol style={{ margin: 0, paddingRight: '22px', color: '#1e293b', lineHeight: 1.8, fontSize: '0.94rem', fontWeight: 700 }}>
             {template.essentialQuestionsToAskAr.map((q, idx) => (
-              <li key={idx} style={{ marginBottom: '6px' }}>{q}</li>
+              <li key={idx} style={{ marginBottom: '6px'}}>{q}</li>
             ))}
             {userCustomQuestion && (
-              <li style={{ color: '#0f766e' }}><b>سؤالك الخاص:</b> {userCustomQuestion}</li>
+              <li style={{ color: '#0f766e'}}><b>سؤالك الخاص:</b> {userCustomQuestion}</li>
             )}
           </ol>
         </div>
 
         {/* Section 2: What to Bring & Measurements */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px', marginBottom: '18px' }}>
-          <div style={{ background: '#f0fdf4', border: '1.5px solid #86efac', padding: '14px 16px', borderRadius: '14px' }}>
-            <strong style={{ color: '#166534', display: 'block', marginBottom: '6px', fontSize: '0.92rem' }}>
-              📁 مستندات وتحاليل أحضرها معك للكشف:
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px', marginBottom: '18px'}}>
+          <div style={{ background: '#f0fdf4', border: '1.5px solid #86efac', padding: '14px 16px', borderRadius: '14px'}}>
+            <strong style={{ color: '#166534', display: 'block', marginBottom: '6px', fontSize: '0.92rem'}}>
+ مستندات وتحاليل أحضرها معك للكشف:
             </strong>
             <ul style={{ margin: 0, paddingRight: '18px', color: '#1e293b', fontSize: '0.88rem', lineHeight: 1.7 }}>
               {template.documentsToBringAr.map((d, i) => (
@@ -529,9 +529,9 @@ export default function DoctorVisitPrep() {
             </ul>
           </div>
 
-          <div style={{ background: '#eff6ff', border: '1.5px solid #93c5fd', padding: '14px 16px', borderRadius: '14px' }}>
-            <strong style={{ color: '#1e40af', display: 'block', marginBottom: '6px', fontSize: '0.92rem' }}>
-              📊 قياسات سريعة مفيدة للدكتور:
+          <div style={{ background: '#eff6ff', border: '1.5px solid #93c5fd', padding: '14px 16px', borderRadius: '14px'}}>
+            <strong style={{ color: '#1e40af', display: 'block', marginBottom: '6px', fontSize: '0.92rem'}}>
+ قياسات سريعة مفيدة للدكتور:
             </strong>
             <ul style={{ margin: 0, paddingRight: '18px', color: '#1e293b', fontSize: '0.88rem', lineHeight: 1.7 }}>
               {template.vitalMeasurementsNeededAr.map((v, i) => (
@@ -542,19 +542,19 @@ export default function DoctorVisitPrep() {
         </div>
 
         {/* Section 3: Red Flags Disclosures */}
-        <div style={{ background: '#fef2f2', border: '1.5px solid #fca5a5', padding: '12px 16px', borderRadius: '12px', fontSize: '0.88rem', color: '#991b1b' }}>
-          <strong>🚨 علامات خطورة أبلغ الطبيب عنها فوراً لو شعرت بها:</strong>{' '}
-          {template.redFlagDisclosuresAr.join(' • ')}
+        <div style={{ background: '#fef2f2', border: '1.5px solid #fca5a5', padding: '12px 16px', borderRadius: '12px', fontSize: '0.88rem', color: '#991b1b'}}>
+ <strong> علامات خطورة أبلغ الطبيب عنها فوراً لو شعرت بها:</strong>{' '}
+          {template.redFlagDisclosuresAr.join('• ')}
         </div>
 
         {/* Section 4: Current Medications Compact List */}
-        <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #e2e8f0', fontSize: '0.86rem', color: '#475569' }}>
-          <b>💊 أدويتك ومواعيد جرعاتك الحالية المسجلة في السجل الطبي:</b>{' '}
-          {formattedMedicationsList.length > 0 ? formattedMedicationsList.join(' • ') : 'لا توجد أدوية مسجلة حالياً'}
+        <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #e2e8f0', fontSize: '0.86rem', color: '#475569'}}>
+ <b> أدويتك ومواعيد جرعاتك الحالية المسجلة في السجل الطبي:</b>{' '}
+          {formattedMedicationsList.length > 0 ? formattedMedicationsList.join('• ') : 'لا توجد أدوية مسجلة حالياً'}
         </div>
       </article>
 
-      <div style={{ marginTop: '20px' }}>
+      <div style={{ marginTop: '20px'}}>
         <Disclaimer />
       </div>
     </main>

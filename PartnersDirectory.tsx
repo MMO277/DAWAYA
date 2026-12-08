@@ -41,7 +41,7 @@ export default function PartnersDirectoryPage() {
   const { lang } = useLang();
   const isAr = lang === 'ar';
   const [sp, setSp] = useSearchParams();
-  const activeTab = (sp.get('tab') as 'directory' | 'nearby' | 'orders' | 'emergency') || 'directory';
+  const activeTab = (sp.get('tab') as 'directory'| 'nearby'| 'orders'| 'emergency') || 'directory';
 
   const { categories, branches, orders, getVisiblePartners } = usePartnerEcosystem();
   const { inventory: pharmacyInventory, dynamicGovernorates } = useDawayaPharmacyNetwork();
@@ -87,7 +87,7 @@ export default function PartnersDirectoryPage() {
           'dawaya_user_location_v1',
           JSON.stringify({
             governorateId: selectedGovId,
-            cityCenter: selectedCity !== 'all' ? selectedCity : '',
+            cityCenter: selectedCity !== 'all'? selectedCity : '',
             districtVillage:
               selectedVillage === '__CUSTOM__'
                 ? customVillageFilter.trim()
@@ -121,17 +121,17 @@ export default function PartnersDirectoryPage() {
 
   const visiblePartners = useMemo(() => {
     const placement =
-      activeTab === 'nearby' ? 'nearby_pharmacy_results' : 'partner_directory';
+      activeTab === 'nearby'? 'nearby_pharmacy_results': 'partner_directory';
     const base = getVisiblePartners({
       placement,
-      governorateId: selectedGovId !== 'all' ? selectedGovId : undefined,
-      city: selectedCity !== 'all' ? selectedCity : undefined,
+      governorateId: selectedGovId !== 'all'? selectedGovId : undefined,
+      city: selectedCity !== 'all'? selectedCity : undefined,
       village: activeVillageFilter || undefined,
     });
 
     const q = searchQ.toLowerCase().trim();
     return base.filter((p) => {
-      if (selectedCatId !== 'all' && p.categoryId !== selectedCatId) return false;
+      if (selectedCatId !== 'all'&& p.categoryId !== selectedCatId) return false;
       if (onlyDelivery && !p.deliveryAvailable) return false;
       if (only24h && !p.is24Hours) return false;
       if (!q) return true;
@@ -167,11 +167,11 @@ export default function PartnersDirectoryPage() {
       (b) =>
         allowedPartnerIds.has(b.partnerId) &&
         b.published &&
-        b.branchStatus === 'active' &&
-        (selectedGovId === 'all' ||
+        b.branchStatus === 'active'&&
+        (selectedGovId === 'all'||
           b.governorateId === selectedGovId ||
           b.serviceGovernorates.includes(selectedGovId)) &&
-        (selectedCity === 'all' ||
+        (selectedCity === 'all'||
           b.city.toLowerCase().includes(selectedCity.toLowerCase()) ||
           b.serviceCities.some((c) => c.toLowerCase().includes(selectedCity.toLowerCase()))) &&
         (!activeVillageFilter ||
@@ -206,18 +206,18 @@ export default function PartnersDirectoryPage() {
       );
       return;
     }
-    setGeoStatus(isAr ? 'جارٍ تحديد موقعك الجغرافي بإذنك...' : 'Locating with your permission...');
+    setGeoStatus(isAr ? 'جارٍ تحديد موقعك الجغرافي بإذنك...': 'Locating with your permission...');
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         setUserCoords({ lat: pos.coords.latitude, lng: pos.coords.longitude });
         setGeoStatus(
           isAr
-            ?'تم تحديد موقعك وترتيب الفروع الأقرب إليك جغرافياً.'            :'Location detected. Branches are now sorted by proximity.'        );
+            ?'تم تحديد موقعك وترتيب الفروع الأقرب إليك جغرافياً.':'Location detected. Branches are now sorted by proximity.');
       },
       () => {
         setGeoStatus(
           isAr
-            ?'ℹ لم يتم منح إذن الموقع الجغرافي. يمكنك اختيار المحافظة والمدينة يدوياً بكل سهولة.'            :'ℹ Location permission declined. You can select your governorate and city manually.'        );
+            ?'ℹ لم يتم منح إذن الموقع الجغرافي. يمكنك اختيار المحافظة والمدينة يدوياً بكل سهولة.':'ℹ Location permission declined. You can select your governorate and city manually.');
       },
       { enableHighAccuracy: false, timeout: 8000 }
     );
@@ -226,7 +226,7 @@ export default function PartnersDirectoryPage() {
   const selectedGovMeta = dynamicGovernorates.find((g) => g.id === selectedGovId);
 
   return (
-    <main className="wrap stack" dir={isAr ? 'rtl' : 'ltr'}>
+    <main className="wrap stack"dir={isAr ? 'rtl': 'ltr'}>
       {/* Hero Header */}
       <header
         className="card"
@@ -237,7 +237,7 @@ export default function PartnersDirectoryPage() {
           borderRadius: '18px',
         }}
       >
-        <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+        <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '12px'}}>
           <div>
             <span
               className="badge"
@@ -250,41 +250,41 @@ export default function PartnersDirectoryPage() {
             >
                {tr(lang,'دليل الشركاء وشبكة الصيدليات ومقدمي الرعاية الصحية','Healthcare Partners & Pharmacy Network')}
             </span>
-            <h1 style={{ margin: '8px 0 6px', color: '#ffffff' }}>
+            <h1 style={{ margin: '8px 0 6px', color: '#ffffff'}}>
               {tr(
                 lang,
                 'شبكة الصيدليات المعتمدة والشركاء الصحيين',
                 'Participating Pharmacy Network & Healthcare Partners'
               )}
             </h1>
-            <p className="small" style={{ margin: 0, color: '#cbd5e1', maxWidth: '70ch' }}>
+            <p className="small"style={{ margin: 0, color: '#cbd5e1', maxWidth: '70ch'}}>
               {isAr
                 ? 'استكشف الصيدليات المعتمدة ومعامل التحاليل والمراكز الصحية المشاركة في محافظتك، وتحقق من الفروع القريبة وخدمات التوصيل المنزلي وفق معايير السلامة الدوائية.'
                 : 'Discover participating pharmacies, laboratories, and healthcare providers covering your governorate and city.'}
             </p>
           </div>
 
-          <div className="row wrapRow" style={{ gap: '8px' }}>
-            <Link to="/pharmacy-portal" className="btn" style={{ background: '#10b981', borderColor: '#10b981', color: '#ffffff', fontWeight: 800 }}>
-              {isAr ? 'بوابة الصيدليات والفرنشايز' : 'Pharmacy Owner Portal'}
+          <div className="row wrapRow"style={{ gap: '8px'}}>
+            <Link to="/pharmacy-portal"className="btn"style={{ background: '#10b981', borderColor: '#10b981', color: '#ffffff', fontWeight: 800 }}>
+              {isAr ? 'بوابة الصيدليات والفرنشايز': 'Pharmacy Owner Portal'}
             </Link>
-            <Link to="/medicines" className="btn light" style={{ fontWeight: 800 }}>
-              {isAr ? 'ابحث عن دواء (26,572+)' : 'Find Medication (26,572+)'}
+            <Link to="/medicines"className="btn light"style={{ fontWeight: 800 }}>
+              {isAr ? 'ابحث عن دواء (26,572+)': 'Find Medication (26,572+)'}
             </Link>
           </div>
         </div>
 
         {/* Navigation Sub-Tabs */}
-        <div className="row wrapRow" style={{ gap: '8px', marginTop: '18px' }}>
+        <div className="row wrapRow"style={{ gap: '8px', marginTop: '18px'}}>
           <button
             type="button"
             className="btn small"
             style={{
-              background: activeTab === 'directory' ? '#ffffff' : 'rgba(255,255,255,0.12)',
-              color: activeTab === 'directory' ? '#0f172a' : '#ffffff',
+              background: activeTab === 'directory'? '#ffffff': 'rgba(255,255,255,0.12)',
+              color: activeTab === 'directory'? '#0f172a': '#ffffff',
               fontWeight: 700,
             }}
-            onClick={() => setSp({ tab: 'directory' })}
+            onClick={() => setSp({ tab: 'directory'})}
           >
              {isAr ?'دليل الشركاء والصيدليات':'Partner Directory'}
           </button>
@@ -293,11 +293,11 @@ export default function PartnersDirectoryPage() {
             type="button"
             className="btn small"
             style={{
-              background: activeTab === 'nearby' ? '#ffffff' : 'rgba(255,255,255,0.12)',
-              color: activeTab === 'nearby' ? '#0f172a' : '#ffffff',
+              background: activeTab === 'nearby'? '#ffffff': 'rgba(255,255,255,0.12)',
+              color: activeTab === 'nearby'? '#0f172a': '#ffffff',
               fontWeight: 700,
             }}
-            onClick={() => setSp({ tab: 'nearby' })}
+            onClick={() => setSp({ tab: 'nearby'})}
           >
              {isAr ?'أقرب صيدلية / فرع في منطقتك':'Nearby Pharmacies & Branches'}
           </button>
@@ -306,11 +306,11 @@ export default function PartnersDirectoryPage() {
             type="button"
             className="btn small"
             style={{
-              background: activeTab === 'orders' ? '#ffffff' : 'rgba(255,255,255,0.12)',
-              color: activeTab === 'orders' ? '#0f172a' : '#ffffff',
+              background: activeTab === 'orders'? '#ffffff': 'rgba(255,255,255,0.12)',
+              color: activeTab === 'orders'? '#0f172a': '#ffffff',
               fontWeight: 700,
             }}
-            onClick={() => setSp({ tab: 'orders' })}
+            onClick={() => setSp({ tab: 'orders'})}
           >
              {isAr ?`متابعة طلباتي (${orders.length})`:`My Orders (${orders.length})`}
           </button>
@@ -319,21 +319,21 @@ export default function PartnersDirectoryPage() {
             type="button"
             className="btn small"
             style={{
-              background: activeTab === 'emergency' ? '#dc2626' : 'rgba(239, 68, 68, 0.22)',
+              background: activeTab === 'emergency'? '#dc2626': 'rgba(239, 68, 68, 0.22)',
               color: '#ffffff',
               fontWeight: 800,
               border: '1px solid #ef4444',
             }}
-            onClick={() => setSp({ tab: 'emergency' })}
+            onClick={() => setSp({ tab: 'emergency'})}
           >
-            🚨 {isAr ? 'أرقام الطوارئ ومراكز السموم وسلاسل الصيدليات' : 'Emergency & Poison Centers'}
+ {isAr ? 'أرقام الطوارئ ومراكز السموم وسلاسل الصيدليات': 'Emergency & Poison Centers'}
           </button>
         </div>
       </header>
 
       {/* Filters Bar (for Directory & Nearby tabs) */}
-      {(activeTab === 'directory' || activeTab === 'nearby') && (
-        <section className="card stack" style={{ gap: '12px' }}>
+      {(activeTab === 'directory'|| activeTab === 'nearby') && (
+        <section className="card stack"style={{ gap: '12px'}}>
           <div
             style={{
               display: 'grid',
@@ -342,7 +342,7 @@ export default function PartnersDirectoryPage() {
             }}
           >
             <div>
-              <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
+              <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
                  {isAr ?'بحث بالاسم أو الخدمة:':'Search Partner or Service:'}
               </label>
               <input
@@ -350,12 +350,12 @@ export default function PartnersDirectoryPage() {
                 className="input"
                 value={searchQ}
                 onChange={(e) => setSearchQ(e.target.value)}
-                placeholder={isAr ? 'ابحث عن صيدلية، معمل، أو مدينة...' : 'Search pharmacy, lab, or city...'}
+                placeholder={isAr ? 'ابحث عن صيدلية، معمل، أو مدينة...': 'Search pharmacy, lab, or city...'}
               />
             </div>
 
             <div>
-              <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
+              <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
                  {isAr ?'فئة الشريك الصحي:':'Partner Category:'}
               </label>
               <SmartNativeSelect
@@ -363,7 +363,7 @@ export default function PartnersDirectoryPage() {
                 value={selectedCatId}
                 onChange={(e) => setSelectedCatId(e.target.value)}
               >
-                <option value="all">{isAr ? 'جميع الفئات الصحية' : 'All Healthcare Categories'}</option>
+                <option value="all">{isAr ? 'جميع الفئات الصحية': 'All Healthcare Categories'}</option>
                 {activeCategories.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.icon} {isAr ? c.nameAr : c.nameEn}
@@ -373,8 +373,8 @@ export default function PartnersDirectoryPage() {
             </div>
 
             <div>
-              <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
-                 {isAr ? '1️⃣ المحافظة (27 محافظة):' : '1. Governorate:'}
+              <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
+ {isAr ? '1⃣ المحافظة (27 محافظة):': '1. Governorate:'}
               </label>
               <SmartNativeSelect
                 className="input"
@@ -386,7 +386,7 @@ export default function PartnersDirectoryPage() {
                   setCustomVillageFilter('');
                 }}
               >
-                <option value="all">{isAr ? 'كل المحافظات المصرية' : 'All Egyptian Governorates'}</option>
+                <option value="all">{isAr ? 'كل المحافظات المصرية': 'All Egyptian Governorates'}</option>
                 {dynamicGovernorates.map((g) => (
                   <option key={g.id} value={g.id}>
                     {isAr ? g.nameAr : g.nameEn}
@@ -397,8 +397,8 @@ export default function PartnersDirectoryPage() {
 
             {selectedGovMeta && (
               <div>
-                <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
-                   {isAr ? '2️⃣ المركز / القسم / المدينة:' : '2. Markaz / City:'}
+                <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
+ {isAr ? '2⃣ المركز / القسم / المدينة:': '2. Markaz / City:'}
                 </label>
                 <SmartNativeSelect
                   className="input"
@@ -409,7 +409,7 @@ export default function PartnersDirectoryPage() {
                     setCustomVillageFilter('');
                   }}
                 >
-                  <option value="all">{isAr ? 'كل مراكز ومدن المحافظة' : 'All Centers & Cities'}</option>
+                  <option value="all">{isAr ? 'كل مراكز ومدن المحافظة': 'All Centers & Cities'}</option>
                   {selectedGovMeta.majorCities.map((mc) => (
                     <option key={mc.id} value={isAr ? mc.ar : mc.en}>
                       {isAr ? mc.ar : mc.en}
@@ -419,15 +419,15 @@ export default function PartnersDirectoryPage() {
               </div>
             )}
 
-            {selectedGovMeta && selectedCity !== 'all' && (() => {
+            {selectedGovMeta && selectedCity !== 'all'&& (() => {
               const markazMeta = selectedGovMeta.majorCities.find(
                 (mc) => mc.ar === selectedCity || mc.en === selectedCity
               );
               const villages = markazMeta ? markazMeta.districts : [];
               return (
                 <div>
-                  <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
-                    {isAr ? '3️⃣ القرية / الحي / الشياخة:' : '3. Village / District:'}
+                  <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
+ {isAr ? '3⃣ القرية / الحي / الشياخة:': '3. Village / District:'}
                   </label>
                   <SmartNativeSelect
                     className="input"
@@ -437,24 +437,24 @@ export default function PartnersDirectoryPage() {
                       if (e.target.value !== '__CUSTOM__') setCustomVillageFilter('');
                     }}
                   >
-                    <option value="all">{isAr ? 'كل قرى وأحياء المركز' : 'All Villages & Districts'}</option>
+                    <option value="all">{isAr ? 'كل قرى وأحياء المركز': 'All Villages & Districts'}</option>
                     {villages.map((v) => (
                       <option key={v} value={v}>
                         {v}
                       </option>
                     ))}
                     <option value="__CUSTOM__">
-                      ✍️ {isAr ? 'قريتي أو عزبتي غير موجودة بالقائمة (اكتبها يدوياً)' : 'Type custom village...'}
+  {isAr ? 'قريتي أو عزبتي غير موجودة بالقائمة (اكتبها يدوياً)': 'Type custom village...'}
                     </option>
                   </SmartNativeSelect>
-                  {selectedVillage === '__CUSTOM__' && (
+                  {selectedVillage === '__CUSTOM__'&& (
                     <input
                       type="text"
                       className="input"
-                      style={{ marginTop: '6px' }}
+                      style={{ marginTop: '6px'}}
                       value={customVillageFilter}
                       onChange={(e) => setCustomVillageFilter(e.target.value)}
-                      placeholder={isAr ? 'اكتب اسم قريتك أو عزبتك...' : 'Enter your village name...'}
+                      placeholder={isAr ? 'اكتب اسم قريتك أو عزبتك...': 'Enter your village name...'}
                     />
                   )}
                 </div>
@@ -464,9 +464,9 @@ export default function PartnersDirectoryPage() {
 
           <div
             className="row wrapRow"
-            style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
+            style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}
           >
-            <div className="row wrapRow" style={{ gap: '14px' }}>
+            <div className="row wrapRow"style={{ gap: '14px'}}>
               <label className="check small">
                 <input
                   type="checkbox"
@@ -499,17 +499,17 @@ export default function PartnersDirectoryPage() {
       )}
 
       {/* TAB 1: PARTNER DIRECTORY */}
-      {activeTab === 'directory' && (
+      {activeTab === 'directory'&& (
         <section className="stack">
           {visiblePartners.length === 0 ? (
-            <div className="card center stack" style={{ padding: '32px 20px', alignItems: 'center' }}>
+            <div className="card center stack"style={{ padding: '32px 20px', alignItems: 'center'}}>
               <div style={{ fontSize:'2.4rem'}}></div>
               <h3 style={{ margin: 0 }}>
                 {isAr
                   ? 'لا يوجد شركاء منشورون يطابقون معايير التصفية الحالية'
                   : 'No published partners match the selected filters'}
               </h3>
-              <p className="small muted" style={{ maxWidth: '54ch', margin: 0 }}>
+              <p className="small muted"style={{ maxWidth: '54ch', margin: 0 }}>
                 {selectedGovId !== 'all'
                   ? isAr
                     ? 'يتم إظهار الشركاء فقط في المحافظات التي يغطونها فعلياً. جرّب اختيار محافظة أخرى أو عرض كل المحافظات.'
@@ -540,13 +540,13 @@ export default function PartnersDirectoryPage() {
       )}
 
       {/* TAB 2: NEARBY PHARMACY & BRANCH DISCOVERY */}
-      {activeTab === 'nearby' && (
+      {activeTab === 'nearby'&& (
         <section className="stack">
           <div className="card">
-            <h2 style={{ margin: '0 0 6px' }}>
+            <h2 style={{ margin: '0 0 6px'}}>
                {isAr ?'الفروع المعتمدة والمنشورة حسب النطاق الجغرافي':'Published Partner Branches by Area'}
             </h2>
-            <p className="small muted" style={{ margin: 0 }}>
+            <p className="small muted"style={{ margin: 0 }}>
               {isAr
                 ? 'اختر محافظتك أو اضغط «استخدم موقعي الحالي» لعرض أقرب الفروع المعتمدة وأرقام التواصل المباشر ومواعيد العمل.'
                 : 'Select your governorate or use your location to find the nearest published branches.'}
@@ -554,7 +554,7 @@ export default function PartnersDirectoryPage() {
           </div>
 
           {visiblePublishedBranches.length === 0 ? (
-            <div className="card center" style={{ padding: '24px' }}>
+            <div className="card center"style={{ padding: '24px'}}>
               <p className="muted">
                 {isAr
                   ? 'لا توجد فروع منشورة في هذا النطاق الجغرافي حالياً.'
@@ -572,29 +572,29 @@ export default function PartnersDirectoryPage() {
                     : null;
 
                 return (
-                  <div key={b.id} className="card stack" style={{ justifyContent: 'space-between', gap: '10px' }}>
+                  <div key={b.id} className="card stack"style={{ justifyContent: 'space-between', gap: '10px'}}>
                     <div>
-                      <div className="row wrapRow" style={{ justifyContent: 'space-between', gap: '6px' }}>
-                        <span className="badge" style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
+                      <div className="row wrapRow"style={{ justifyContent: 'space-between', gap: '6px'}}>
+                        <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
                           {govMeta ? (isAr ? govMeta.nameAr : govMeta.nameEn) : b.governorateId} — {b.city}
                         </span>
                         {distKm !== null && (
-                          <span className="badge" style={{ background: '#dcfce7', color: '#166534', fontWeight: 700 }}>
+                          <span className="badge"style={{ background: '#dcfce7', color: '#166534', fontWeight: 700 }}>
                              {distKm.toFixed(1)} km
                           </span>
                         )}
                       </div>
 
-                      <h3 style={{ margin: '8px 0 2px', fontSize: '1.08rem' }}>
+                      <h3 style={{ margin: '8px 0 2px', fontSize: '1.08rem'}}>
                         {isAr ? b.nameAr : b.nameEn}
                       </h3>
                       {parentPartner && (
-                        <div className="small" style={{ color: '#0d9488', fontWeight: 700 }}>
+                        <div className="small"style={{ color: '#0d9488', fontWeight: 700 }}>
                           {isAr ? parentPartner.nameAr : parentPartner.nameEn}
                         </div>
                       )}
 
-                      <div className="small muted" style={{ marginTop: '6px', lineHeight: 1.7 }}>
+                      <div className="small muted"style={{ marginTop: '6px', lineHeight: 1.7 }}>
                         <div> {isAr ? b.addressAr : b.addressEn}</div>
                         <div> {isAr ? b.workingHoursAr : b.workingHoursEn}</div>
                         {b.deliveryAvailable && (
@@ -605,19 +605,19 @@ export default function PartnersDirectoryPage() {
                       </div>
                     </div>
 
-                    <div className="row wrapRow" style={{ gap: '8px', paddingTop: '8px', borderTop: '1px solid var(--line)' }}>
+                    <div className="row wrapRow"style={{ gap: '8px', paddingTop: '8px', borderTop: '1px solid var(--line)'}}>
                       {b.phone && (
                         <a
                           href={`tel:${b.phone.replace(/\s+/g, '')}`}
                           className="btn small"
                           style={{ flex: '1 1 125px', textAlign: 'center', background: '#0D1F38', borderColor: '#0D1F38', color: '#CFD29D', fontWeight: 900 }}
                         >
-                          📞 {b.phone}
+ {b.phone}
                         </a>
                       )}
                       {(b.whatsapp || b.phone) && (() => {
                         const rawWa = (b.whatsapp || b.phone || '').replace(/[^0-9]/g, '');
-                        const waNum = rawWa.startsWith('01') ? `2${rawWa}` : rawWa;
+                        const waNum = rawWa.startsWith('01') ? `2${rawWa}`: rawWa;
                         const msg = isAr
                           ? `السلام عليكم، أستفسر عن توفر دواء أو روشتة طبية من خلال منصة دوايا لدى فرع (${b.nameAr} - ${b.city}).`
                           : `Hello, inquiring about medication availability via DAWAYA at (${b.nameEn}).`;
@@ -629,13 +629,13 @@ export default function PartnersDirectoryPage() {
                             className="btn small"
                             style={{ flex: '1 1 125px', textAlign: 'center', background: '#16a34a', borderColor: '#16a34a', color: '#ffffff', fontWeight: 900 }}
                           >
-                            💬 {isAr ? 'واتساب الفرع' : 'WhatsApp'}
+ 💬 {isAr ? 'واتساب الفرع': 'WhatsApp'}
                           </a>
                         );
                       })()}
                       {parentPartner && (
                         <Link to={`/partner/${parentPartner.id}`} className="btn ghost small">
-                          📍 {isAr ? 'ملف الصيدلية' : 'Profile'}
+ {isAr ? 'ملف الصيدلية': 'Profile'}
                         </Link>
                       )}
                     </div>
@@ -649,38 +649,38 @@ export default function PartnersDirectoryPage() {
 
       
       {/* 4. EMERGENCY & POISON CENTERS DIRECTORY */}
-      {activeTab === 'emergency' && (
+      {activeTab === 'emergency'&& (
         <div className="stack">
           {/* National Hotlines Strip */}
-          <section className="card highlight-card" style={{ borderInlineStart: '4px solid #dc2626' }}>
-            <h2>🚑 {isAr ? 'أرقام الطوارئ الرسمية والخطوط الساخنة الوطنية في مصر:' : 'National Emergency & Health Hotlines in Egypt:'}</h2>
+          <section className="card highlight-card"style={{ borderInlineStart: '4px solid #dc2626'}}>
+ <h2> {isAr ? 'أرقام الطوارئ الرسمية والخطوط الساخنة الوطنية في مصر:': 'National Emergency & Health Hotlines in Egypt:'}</h2>
             <div className="grid">
-              <div style={{ padding: '14px', borderRadius: '12px', background: '#fef2f2', border: '1px solid #fecaca' }}>
-                <b style={{ color: '#991b1b', fontSize: '1.05rem', display: 'block' }}>🚑 {isAr ? 'هيئة الإسعاف المصرية' : 'Egyptian Ambulance Authority'}</b>
-                <span className="small muted">{isAr ? 'للحالات الحرجة والحوادث ونقل الطوارئ' : 'Emergency Medical Services'}</span>
-                <div style={{ marginTop: '8px' }}>
-                  <a href="tel:123" className="btn small" style={{ background: '#dc2626', color: '#fff', fontWeight: 800 }}>
-                    📞 {isAr ? 'اتصل بالإسعاف (123)' : 'Call 123'}
+              <div style={{ padding: '14px', borderRadius: '12px', background: '#fef2f2', border: '1px solid #fecaca'}}>
+ <b style={{ color: '#991b1b', fontSize: '1.05rem', display: 'block'}}> {isAr ? 'هيئة الإسعاف المصرية': 'Egyptian Ambulance Authority'}</b>
+                <span className="small muted">{isAr ? 'للحالات الحرجة والحوادث ونقل الطوارئ': 'Emergency Medical Services'}</span>
+                <div style={{ marginTop: '8px'}}>
+                  <a href="tel:123"className="btn small"style={{ background: '#dc2626', color: '#fff', fontWeight: 800 }}>
+ {isAr ? 'اتصل بالإسعاف (123)': 'Call 123'}
                   </a>
                 </div>
               </div>
 
-              <div style={{ padding: '14px', borderRadius: '12px', background: 'var(--tint)', border: '1px solid var(--line)' }}>
-                <b style={{ color: '#0D1F38', fontSize: '1.05rem', display: 'block' }}>🏥 {isAr ? 'طوارئ وزارة الصحة وبنوك الدم' : 'MOH Emergency & Blood Bank'}</b>
-                <span className="small muted">{isAr ? 'أماكن أسرّة الرعاية المركزة وبنوك الدم' : 'ICU beds and emergency blood supply'}</span>
-                <div style={{ marginTop: '8px' }}>
-                  <a href="tel:137" className="btn small ghost" style={{ fontWeight: 800 }}>
-                    📞 {isAr ? 'اتصل بـ (137)' : 'Call 137'}
+              <div style={{ padding: '14px', borderRadius: '12px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
+ <b style={{ color: '#0D1F38', fontSize: '1.05rem', display: 'block'}}> {isAr ? 'طوارئ وزارة الصحة وبنوك الدم': 'MOH Emergency & Blood Bank'}</b>
+                <span className="small muted">{isAr ? 'أماكن أسرّة الرعاية المركزة وبنوك الدم': 'ICU beds and emergency blood supply'}</span>
+                <div style={{ marginTop: '8px'}}>
+                  <a href="tel:137"className="btn small ghost"style={{ fontWeight: 800 }}>
+ {isAr ? 'اتصل بـ (137)': 'Call 137'}
                   </a>
                 </div>
               </div>
 
-              <div style={{ padding: '14px', borderRadius: '12px', background: 'var(--tint)', border: '1px solid var(--line)' }}>
-                <b style={{ color: '#0D1F38', fontSize: '1.05rem', display: 'block' }}>💊 {isAr ? 'هيئة الدواء المصرية (EDA)' : 'Egyptian Drug Authority Hotline'}</b>
-                <span className="small muted">{isAr ? 'البلاغ عن الأدوية المغشوشة والنواقص والأعراض' : 'Report shortages & adverse drug reactions'}</span>
-                <div style={{ marginTop: '8px' }}>
-                  <a href="tel:15301" className="btn small ghost" style={{ fontWeight: 800 }}>
-                    📞 {isAr ? 'الخط الساخن (15301)' : 'Call 15301'}
+              <div style={{ padding: '14px', borderRadius: '12px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
+ <b style={{ color: '#0D1F38', fontSize: '1.05rem', display: 'block'}}> {isAr ? 'هيئة الدواء المصرية (EDA)': 'Egyptian Drug Authority Hotline'}</b>
+                <span className="small muted">{isAr ? 'البلاغ عن الأدوية المغشوشة والنواقص والأعراض': 'Report shortages & adverse drug reactions'}</span>
+                <div style={{ marginTop: '8px'}}>
+                  <a href="tel:15301"className="btn small ghost"style={{ fontWeight: 800 }}>
+ {isAr ? 'الخط الساخن (15301)': 'Call 15301'}
                   </a>
                 </div>
               </div>
@@ -689,22 +689,22 @@ export default function PartnersDirectoryPage() {
 
           {/* Poison Control Centers in Egyptian Universities */}
           <section className="card stack">
-            <h2>🧪 {isAr ? 'مراكز علاج التسمم الجامعية بمحافظات مصر (طوارئ 24 ساعة مجاناً):' : 'Egyptian University Poison Control Centers (24/7 Free Emergency):'}</h2>
+ <h2> {isAr ? 'مراكز علاج التسمم الجامعية بمحافظات مصر (طوارئ 24 ساعة مجاناً):': 'Egyptian University Poison Control Centers (24/7 Free Emergency):'}</h2>
             <div className="grid">
               {[
-                { nameAr: 'مركز سموم قصر العيني (جامعة القاهرة)', tel: '0223640123', loc: 'المنيل، القاهرة' },
-                { nameAr: 'مركز سموم مستشفى الدمرداش (جامعة عين شمس)', tel: '0226840902', loc: 'العباسية، القاهرة' },
-                { nameAr: 'مركز سموم المستشفى الرئيسي الجامعي (جامعة الإسكندرية)', tel: '034862244', loc: 'محطة الرمل، الإسكندرية' },
-                { nameAr: 'مركز سموم مستشفى الطوارئ (جامعة المنصورة)', tel: '0502202672', loc: 'المنصورة، الدقهلية' },
-                { nameAr: 'مركز سموم مستشفيات جامعة أسيوط', tel: '0882413550', loc: 'أسيوط، صعيد مصر' },
-                { nameAr: 'مركز سموم مستشفيات جامعة طنطا', tel: '0403300185', loc: 'طنطا، الغربية' },
+                { nameAr: 'مركز سموم قصر العيني (جامعة القاهرة)', tel: '0223640123', loc: 'المنيل، القاهرة'},
+                { nameAr: 'مركز سموم مستشفى الدمرداش (جامعة عين شمس)', tel: '0226840902', loc: 'العباسية، القاهرة'},
+                { nameAr: 'مركز سموم المستشفى الرئيسي الجامعي (جامعة الإسكندرية)', tel: '034862244', loc: 'محطة الرمل، الإسكندرية'},
+                { nameAr: 'مركز سموم مستشفى الطوارئ (جامعة المنصورة)', tel: '0502202672', loc: 'المنصورة، الدقهلية'},
+                { nameAr: 'مركز سموم مستشفيات جامعة أسيوط', tel: '0882413550', loc: 'أسيوط، صعيد مصر'},
+                { nameAr: 'مركز سموم مستشفيات جامعة طنطا', tel: '0403300185', loc: 'طنطا، الغربية'},
               ].map((pc) => (
-                <div key={pc.nameAr} style={{ padding: '14px', borderRadius: '12px', background: 'var(--tint)', border: '1px solid var(--line)' }}>
+                <div key={pc.nameAr} style={{ padding: '14px', borderRadius: '12px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
                   <b>{pc.nameAr}</b>
-                  <div className="small muted">📍 {pc.loc} · ⏱️ 24 ساعة مجاناً</div>
-                  <div style={{ marginTop: '8px' }}>
-                    <a href={`tel:${pc.tel}`} className="btn small" style={{ background: '#138866', color: '#fff', fontWeight: 800 }}>
-                      📞 {isAr ? `اتصال سريع (${pc.tel})` : `Call ${pc.tel}`}
+ <div className="small muted"> {pc.loc} · ⏱ 24 ساعة مجاناً</div>
+                  <div style={{ marginTop: '8px'}}>
+                    <a href={`tel:${pc.tel}`} className="btn small"style={{ background: '#138866', color: '#fff', fontWeight: 800 }}>
+ {isAr ? `اتصال سريع (${pc.tel})`: `Call ${pc.tel}`}
                     </a>
                   </div>
                 </div>
@@ -714,27 +714,27 @@ export default function PartnersDirectoryPage() {
 
           {/* Major Egyptian Pharmacy Chains Hotlines */}
           <section className="card stack">
-            <h2>🏪 {isAr ? 'الخطوط الساخنة لأشهر سلاسل الصيدليات في مصر (توصيل واستفسار عن الأدوية):' : 'Major Egyptian Pharmacy Chain Hotlines:'}</h2>
+ <h2> {isAr ? 'الخطوط الساخنة لأشهر سلاسل الصيدليات في مصر (توصيل واستفسار عن الأدوية):': 'Major Egyptian Pharmacy Chain Hotlines:'}</h2>
             <div className="grid">
               {[
-                { nameAr: 'صيدليات العزبي (El Ezaby)', tel: '19600', wa: '2019600' },
-                { nameAr: 'صيدليات رشدي (Roushdy)', tel: '19661', wa: '2019661' },
-                { nameAr: 'صيدليات مصر (Misr Pharmacies)', tel: '19110', wa: '2019110' },
-                { nameAr: 'صيدليات سيف (Seif Pharmacies)', tel: '19199', wa: '2019199' },
-                { nameAr: 'صيدليات 19011', tel: '19011', wa: '2019011' },
-                { nameAr: 'صيدليات دوائي (Dawaee)', tel: '19968', wa: '2019968' },
+                { nameAr: 'صيدليات العزبي (El Ezaby)', tel: '19600', wa: '2019600'},
+                { nameAr: 'صيدليات رشدي (Roushdy)', tel: '19661', wa: '2019661'},
+                { nameAr: 'صيدليات مصر (Misr Pharmacies)', tel: '19110', wa: '2019110'},
+                { nameAr: 'صيدليات سيف (Seif Pharmacies)', tel: '19199', wa: '2019199'},
+                { nameAr: 'صيدليات 19011', tel: '19011', wa: '2019011'},
+                { nameAr: 'صيدليات دوائي (Dawaee)', tel: '19968', wa: '2019968'},
               ].map((ph) => (
-                <div key={ph.nameAr} style={{ padding: '14px', borderRadius: '12px', background: 'var(--tint)', border: '1px solid var(--line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                <div key={ph.nameAr} style={{ padding: '14px', borderRadius: '12px', background: 'var(--tint)', border: '1px solid var(--line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}>
                   <div>
                     <b>{ph.nameAr}</b>
                     <div className="small muted">الخط الساخن الموحد: {ph.tel}</div>
                   </div>
-                  <div className="row wrapRow" style={{ gap: '6px' }}>
-                    <a href={`tel:${ph.tel}`} className="btn small" style={{ background: '#0D1F38', color: '#CFD29D', fontWeight: 800 }}>
-                      📞 {ph.tel}
+                  <div className="row wrapRow"style={{ gap: '6px'}}>
+                    <a href={`tel:${ph.tel}`} className="btn small"style={{ background: '#0D1F38', color: '#CFD29D', fontWeight: 800 }}>
+ {ph.tel}
                     </a>
-                    <a href={`https://wa.me/${ph.wa}`} target="_blank" rel="noopener noreferrer" className="btn small" style={{ background: '#138866', color: '#fff', fontWeight: 800 }}>
-                      💬 واتساب
+                    <a href={`https://wa.me/${ph.wa}`} target="_blank"rel="noopener noreferrer"className="btn small"style={{ background: '#138866', color: '#fff', fontWeight: 800 }}>
+ 💬 واتساب
                     </a>
                   </div>
                 </div>
@@ -745,13 +745,13 @@ export default function PartnersDirectoryPage() {
       )}
 
       {/* TAB 3: PATIENT 8-STAGE LIVE ORDER TRACKING & HISTORY */}
-      {activeTab === 'orders' && (
+      {activeTab === 'orders'&& (
         <section className="card stack">
           <div>
-            <h2 style={{ margin: '0 0 4px' }}>
-              {isAr ? 'متابعة حالة طلبات الأدوية والروشتات اللحظية (8 مراحل)' : 'Live 8-Stage Medication & Prescription Order Tracker'}
+            <h2 style={{ margin: '0 0 4px'}}>
+              {isAr ? 'متابعة حالة طلبات الأدوية والروشتات اللحظية (8 مراحل)': 'Live 8-Stage Medication & Prescription Order Tracker'}
             </h2>
-            <p className="small muted" style={{ margin: 0 }}>
+            <p className="small muted"style={{ margin: 0 }}>
               {isAr
                 ? 'حماية للمريض: لا يتم اعتبار الطلب مؤكداً إلا بعد مراجعة الصيدلي للوصفة وتأكيد الرصيد الفعلي بالصيدلية.'
                 : 'Patient Protection: Orders are only confirmed after pharmacist verification and real-time stock confirmation.'}
@@ -761,41 +761,41 @@ export default function PartnersDirectoryPage() {
             <p className="muted">
               {isAr
                 ? 'لا توجد طلبات مسجلة في جلستك الحالية. يمكنك فتح أي دواء من السجل الدوائي واستخدام ميزة «اعثر على دوائك» لطلب الصرف بوصفة طبية.'
-                : 'No orders found in your current session. Open any medication page and use "Find This Medication" to submit a prescription order.'}
+                : 'No orders found in your current session. Open any medication page and use "Find This Medication"to submit a prescription order.'}
             </p>
           ) : (
-            <div className="stack" style={{ gap: '14px' }}>
+            <div className="stack"style={{ gap: '14px'}}>
               {orders.map((ord) => {
                 const stages = [
-                  { key: 'new_order', ar: 'طلب جديد', en: 'New Order' },
-                  { key: 'pharmacy_confirmation', ar: 'تأكيد الصيدلية', en: 'Pharmacy Confirmed' },
-                  { key: 'preparing', ar: 'جاري التجهيز', en: 'Preparing' },
-                  { key: 'ready_for_delivery', ar: 'جاهز للتوصيل', en: 'Ready' },
-                  { key: 'out_for_delivery', ar: 'خرج للتوصيل', en: 'Out for Delivery' },
-                  { key: 'delivered', ar: 'تم التسليم', en: 'Delivered' },
+                  { key: 'new_order', ar: 'طلب جديد', en: 'New Order'},
+                  { key: 'pharmacy_confirmation', ar: 'تأكيد الصيدلية', en: 'Pharmacy Confirmed'},
+                  { key: 'preparing', ar: 'جاري التجهيز', en: 'Preparing'},
+                  { key: 'ready_for_delivery', ar: 'جاهز للتوصيل', en: 'Ready'},
+                  { key: 'out_for_delivery', ar: 'خرج للتوصيل', en: 'Out for Delivery'},
+                  { key: 'delivered', ar: 'تم التسليم', en: 'Delivered'},
                 ];
                 const normStatus =
-                  ord.status === 'pending_pharmacy_review' ? 'new_order' :
-                  ord.status === 'confirmed_available' ? 'pharmacy_confirmation' :
-                  ord.status === 'ready_for_pickup_or_delivery' ? 'ready_for_delivery' :
-                  ord.status === 'completed' ? 'delivered' : ord.status;
+                  ord.status === 'pending_pharmacy_review'? 'new_order':
+                  ord.status === 'confirmed_available'? 'pharmacy_confirmation':
+                  ord.status === 'ready_for_pickup_or_delivery'? 'ready_for_delivery':
+                  ord.status === 'completed'? 'delivered': ord.status;
                 const activeIdx = stages.findIndex((s) => s.key === normStatus);
 
                 return (
-                  <div key={ord.id} className="subcard stack" style={{ borderInlineStart: '4px solid #0d9488', gap: '12px' }}>
-                    <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div key={ord.id} className="subcard stack"style={{ borderInlineStart: '4px solid #0d9488', gap: '12px'}}>
+                    <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
                       <div>
                         <b dir="ltr">{ord.orderNumber}</b> —{' '}
                         <strong>{isAr ? ord.medicationNameAr : ord.medicationNameEn}</strong> ({ord.strength})
                       </div>
-                      <span className="badge approved" style={{ fontWeight: 800 }}>
+                      <span className="badge approved"style={{ fontWeight: 800 }}>
                         {activeIdx >= 0 ? (isAr ? stages[activeIdx].ar : stages[activeIdx].en) : ord.status}
                       </span>
                     </div>
 
                     <div className="small muted">
                       {isAr ? ord.partnerNameAr : ord.partnerNameEn}{' '}
-                      {ord.branchNameAr ? `(${isAr ? ord.branchNameAr : ord.branchNameEn})` : ''} ·{' '}
+                      {ord.branchNameAr ? `(${isAr ? ord.branchNameAr : ord.branchNameEn})`: ''} ·{' '}
                       {ord.createdAtIso.slice(0, 10)}
                     </div>
 
@@ -816,11 +816,11 @@ export default function PartnersDirectoryPage() {
                             style={{
                               padding: '8px 10px',
                               borderRadius: '10px',
-                              border: isCurrent ? '2px solid #059669' : '1px solid var(--line)',
-                              background: isDone ? 'rgba(16, 185, 129, 0.12)' : 'var(--card-bg)',
+                              border: isCurrent ? '2px solid #059669': '1px solid var(--line)',
+                              background: isDone ? 'rgba(16, 185, 129, 0.12)': 'var(--card-bg)',
                               fontSize: '0.76rem',
                               fontWeight: isDone ? 800 : 600,
-                              color: isDone ? '#047857' : '#64748b',
+                              color: isDone ? '#047857': '#64748b',
                               textAlign: 'center',
                             }}
                           >
@@ -831,8 +831,8 @@ export default function PartnersDirectoryPage() {
                     </div>
 
                     <div className="small">
-                      <b>{isAr ? 'سجل التتبع والتأكيد:' : 'Verification & Status History:'}</b>
-                      <ul style={{ margin: '4px 0 0', paddingInlineStart: '18px' }}>
+                      <b>{isAr ? 'سجل التتبع والتأكيد:': 'Verification & Status History:'}</b>
+                      <ul style={{ margin: '4px 0 0', paddingInlineStart: '18px'}}>
                         {ord.statusHistory.map((h, i) => (
                           <li key={i}>
                             <code dir="ltr">{h.timestampIso.slice(0, 16).replace('T', ' ')}</code> —{' '}
@@ -868,7 +868,7 @@ export default function PartnersDirectoryPage() {
 // 2. DEDICATED PUBLIC PARTNER PROFILE PAGE (`/partner/:id`)
 // ============================================================================
 export function PartnerPublicProfilePage() {
-  const { id = '' } = useParams();
+  const { id = ''} = useParams();
   const dynamicGovernorates = getDynamicGovernorates();
   const { lang } = useLang();
   const isAr = lang === 'ar';
@@ -883,11 +883,11 @@ export function PartnerPublicProfilePage() {
   // Enforce strict public visibility rule: never expose unpublished or hidden partner profiles
   if (
     !partner ||
-    !isPartnerVisiblePublicly(partner, { placement: 'dedicated_partner_page' }, branches)
+    !isPartnerVisiblePublicly(partner, { placement: 'dedicated_partner_page'}, branches)
   ) {
     return (
-      <main className="wrap narrow stack" dir={isAr ? 'rtl' : 'ltr'}>
-        <div className="card center stack" style={{ padding: '32px 20px', alignItems: 'center' }}>
+      <main className="wrap narrow stack"dir={isAr ? 'rtl': 'ltr'}>
+        <div className="card center stack"style={{ padding: '32px 20px', alignItems: 'center'}}>
           <div style={{ fontSize:'2.5rem'}}></div>
           <h2>
             {isAr
@@ -899,8 +899,8 @@ export function PartnerPublicProfilePage() {
               ? 'هذا الملف غير منشور للجمهور العام أو تم إيقاف ظهوره مؤقتاً بواسطة إدارة المنصة.'
               : 'This partner profile is not currently published for public access.'}
           </p>
-          <Link to="/partners" className="btn">
-            {isAr ? 'العودة لدليل الشركاء' : 'Back to Partner Directory'}
+          <Link to="/partners"className="btn">
+            {isAr ? 'العودة لدليل الشركاء': 'Back to Partner Directory'}
           </Link>
         </div>
       </main>
@@ -922,15 +922,15 @@ export function PartnerPublicProfilePage() {
   });
 
   return (
-    <main className="wrap stack" dir={isAr ? 'rtl' : 'ltr'}>
+    <main className="wrap stack"dir={isAr ? 'rtl': 'ltr'}>
       <div>
-        <Link to="/partners" className="btn ghost small">
-          {isAr ? '→ العودة إلى دليل الشركاء والصيدليات' : '← Back to Partner Directory'}
+        <Link to="/partners"className="btn ghost small">
+          {isAr ? '→ العودة إلى دليل الشركاء والصيدليات': '← Back to Partner Directory'}
         </Link>
       </div>
 
       {/* Partner Profile Hero Card */}
-      <section className="card stack" style={{ borderTop: '4px solid #0d9488', gap: '16px' }}>
+      <section className="card stack"style={{ borderTop: '4px solid #0d9488', gap: '16px'}}>
         {partner.display.showCoverImage && partner.coverImageUrl && (
           <div
             style={{
@@ -943,13 +943,13 @@ export function PartnerPublicProfilePage() {
             <img
               src={partner.coverImageUrl}
               alt={isAr ? partner.nameAr : partner.nameEn}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              style={{ width: '100%', height: '100%', objectFit: 'cover'}}
             />
           </div>
         )}
 
-        <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '14px' }}>
-          <div className="row" style={{ gap: '14px', alignItems: 'center' }}>
+        <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '14px'}}>
+          <div className="row"style={{ gap: '14px', alignItems: 'center'}}>
             {partner.display.showLogo && (
               <div
                 style={{
@@ -969,16 +969,16 @@ export function PartnerPublicProfilePage() {
                   <img
                     src={partner.logoUrl}
                     alt={partner.nameAr}
-                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                    style={{ width: '100%', height: '100%', objectFit: 'contain'}}
                   />
                 ) : (
-                  <span>{category?.icon || '🏥'}</span>
+ <span>{category?.icon || ''}</span>
                 )}
               </div>
             )}
 
             <div>
-              <div className="row wrapRow" style={{ gap: '8px', alignItems: 'center' }}>
+              <div className="row wrapRow"style={{ gap: '8px', alignItems: 'center'}}>
                 <h1 style={{ margin: 0 }}>{isAr ? partner.nameAr : partner.nameEn}</h1>
                 {showVerifiedBadge && (
                   <span
@@ -993,19 +993,19 @@ export function PartnerPublicProfilePage() {
                   </span>
                 )}
                 {partner.visibility.isSponsoredPlacement && (
-                  <span className="badge" style={{ background: '#fef3c7', color: '#92400e' }}>
+                  <span className="badge"style={{ background: '#fef3c7', color: '#92400e'}}>
                      {isAr ?'رعاية تجارية (Sponsored)':'Sponsored'}
                   </span>
                 )}
               </div>
-              <p className="muted" style={{ margin: '4px 0 0' }}>
+              <p className="muted"style={{ margin: '4px 0 0'}}>
                 {isAr ? partner.nameEn : partner.nameAr} ·{' '}
                 {category ? (isAr ? category.nameAr : category.nameEn) : ''}
               </p>
             </div>
           </div>
 
-          <div className="row wrapRow" style={{ gap: '8px' }}>
+          <div className="row wrapRow"style={{ gap: '8px'}}>
             {partner.display.showExternalOrderingButton &&
               partner.supportsOnlineOrdering &&
               partner.externalOrderingUrl &&
@@ -1015,7 +1015,7 @@ export function PartnerPublicProfilePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn"
-                  style={{ background: '#0d9488' }}
+                  style={{ background: '#0d9488'}}
                 >
                    
                   {isAr
@@ -1066,7 +1066,7 @@ export function PartnerPublicProfilePage() {
         >
           <div>
             <b> {isAr ?'الخدمات المقدمة:':'Services Offered:'}</b>
-            <div className="row wrapRow" style={{ gap: '6px', marginTop: '6px' }}>
+            <div className="row wrapRow"style={{ gap: '6px', marginTop: '6px'}}>
               {(isAr ? partner.servicesOfferedAr : partner.servicesOfferedEn).map((srv, i) => (
                 <span key={i} className="badge">
                   {srv}
@@ -1077,20 +1077,20 @@ export function PartnerPublicProfilePage() {
 
           <div>
             <b> {isAr ?'المحافظات المدعومة:':'Supported Governorates:'}</b>
-            <p className="small" style={{ margin: '4px 0 0' }}>
-              {govNames.join(' ، ')}
+            <p className="small"style={{ margin: '4px 0 0'}}>
+              {govNames.join('، ')}
             </p>
           </div>
 
           <div>
             <b> {isAr ?'مواعيد العمل والتوصيل:':'Working Hours & Delivery:'}</b>
-            <p className="small" style={{ margin: '4px 0 0' }}>
+            <p className="small"style={{ margin: '4px 0 0'}}>
               {isAr ? partner.workingHoursAr : partner.workingHoursEn}
               <br />
               {partner.deliveryAvailable
                 ? isAr
-                  ?`${partner.deliveryCoverageAr}`                  :`${partner.deliveryCoverageEn}`                : isAr
-                ?'استلام من الفرع'                :'Branch Pickup'}
+                  ?`${partner.deliveryCoverageAr}`:`${partner.deliveryCoverageEn}`: isAr
+                ?'استلام من الفرع':'Branch Pickup'}
             </p>
           </div>
         </div>
@@ -1106,22 +1106,22 @@ export function PartnerPublicProfilePage() {
             {publishedBranches.map((b) => {
               const g = dynamicGovernorates.find((x) => x.id === b.governorateId);
               return (
-                <div key={b.id} className="subcard stack" style={{ justifyContent: 'space-between' }}>
+                <div key={b.id} className="subcard stack"style={{ justifyContent: 'space-between'}}>
                   <div>
                     <b>{isAr ? b.nameAr : b.nameEn}</b>
                     <div className="small muted">
                        {g ? (isAr ? g.nameAr : g.nameEn) : b.governorateId} — {b.city} 
-                      {b.district ? `(${b.district})` : ''}
+                      {b.district ? `(${b.district})`: ''}
                     </div>
-                    <div className="small" style={{ marginTop: '4px' }}>
+                    <div className="small"style={{ marginTop: '4px'}}>
                       {isAr ? b.addressAr : b.addressEn}
                     </div>
-                    <div className="small muted" style={{ marginTop: '4px' }}>
+                    <div className="small muted"style={{ marginTop: '4px'}}>
                        {isAr ? b.workingHoursAr : b.workingHoursEn}
                     </div>
                   </div>
                   {b.phone && (
-                    <div style={{ marginTop: '8px' }}>
+                    <div style={{ marginTop: '8px'}}>
                       <a href={`tel:${b.phone.replace(/\s+/g, '')}`} className="btn ghost small">
                          {b.phone}
                       </a>
@@ -1140,7 +1140,7 @@ export function PartnerPublicProfilePage() {
           <h2>
              {isAr ?'الأدوية المربوطة وحالة التوفر الموثقة':'Mapped Medications & Verified Availability'}
           </h2>
-          <p className="small muted" style={{ margin: 0 }}>
+          <p className="small muted"style={{ margin: 0 }}>
             {isAr
               ? 'جميع المضادات الحيوية تتطلب وصفة طبية معتمدة ومراجعة الصيدلي. لا يتم استبدال الدواء الموصوف تلقائياً.'
               : 'All antibiotics require a valid prescription and pharmacist review.'}
@@ -1149,10 +1149,10 @@ export function PartnerPublicProfilePage() {
             <table className="tbl small">
               <thead>
                 <tr>
-                  <th>{isAr ? 'الاسم التجاري والتركيز' : 'Trade Name & Strength'}</th>
-                  <th>{isAr ? 'حالة التوفر' : 'Availability'}</th>
-                  <th>{isAr ? 'السعر الموثق' : 'Verified Price'}</th>
-                  <th>{isAr ? 'إجراء' : 'Action'}</th>
+                  <th>{isAr ? 'الاسم التجاري والتركيز': 'Trade Name & Strength'}</th>
+                  <th>{isAr ? 'حالة التوفر': 'Availability'}</th>
+                  <th>{isAr ? 'السعر الموثق': 'Verified Price'}</th>
+                  <th>{isAr ? 'إجراء': 'Action'}</th>
                 </tr>
               </thead>
               <tbody>
@@ -1164,7 +1164,7 @@ export function PartnerPublicProfilePage() {
                         <Link to={`/medicine/${m.activeIngredientId}`}>
                           <b>{isAr ? m.tradeNameAr : m.tradeNameEn}</b>
                         </Link>
-                        <div className="small muted" dir="ltr">
+                        <div className="small muted"dir="ltr">
                           {m.strength} · {m.dosageForm}
                         </div>
                       </td>
@@ -1181,7 +1181,7 @@ export function PartnerPublicProfilePage() {
                       </td>
                       <td>
                         {m.verifiedPriceEgp
-                          ? `${m.verifiedPriceEgp.toFixed(2)} ${isAr ? 'ج.م' : 'EGP'}`
+                          ? `${m.verifiedPriceEgp.toFixed(2)} ${isAr ? 'ج.م': 'EGP'}`
                           : isAr
                           ? 'يتطلب تأكيد'
                           : 'Requires confirmation'}
@@ -1223,12 +1223,12 @@ export function PartnerPublicProfilePage() {
 // ============================================================================
 // 3. HOMEPAGE & SERVICE PLACEMENT DYNAMIC PARTNER SHOWCASE WIDGET
 // Only renders when the owner has published at least 1 partner with
-// `showOnHomepage: true` (or `showInRelevantServiceSections: true`)
+// `showOnHomepage: true`(or `showInRelevantServiceSections: true`)
 // ============================================================================
 export function PublicPartnerPlacementSection({
   placement = 'homepage_featured',
 }: {
-  placement?: 'homepage_featured' | 'healthcare_service_pages' | 'medication_purchase_suggestions';
+  placement?: 'homepage_featured'| 'healthcare_service_pages'| 'medication_purchase_suggestions';
 }) {
   const { lang } = useLang();
   const isAr = lang === 'ar';
@@ -1243,29 +1243,29 @@ export function PublicPartnerPlacementSection({
   // linking to the Partner & Pharmacy Network Directory without any fake/hardcoded companies.
   if (matchingPartners.length === 0) {
     return (
-      <section className="card highlight-card" style={{ borderTop: '3px solid #0d9488' }}>
+      <section className="card highlight-card"style={{ borderTop: '3px solid #0d9488'}}>
         <div
           className="row wrapRow"
-          style={{ justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}
+          style={{ justifyContent: 'space-between', alignItems: 'center', gap: '12px'}}
         >
           <div>
-            <span className="badge" style={{ background: '#ccfbf1', color: '#0f766e', fontWeight: 700 }}>
+            <span className="badge"style={{ background: '#ccfbf1', color: '#0f766e', fontWeight: 700 }}>
                {tr(lang,'شبكة الصيدليات والشركاء الصحيين','Pharmacy & Healthcare Partner Network')}
             </span>
-            <h2 style={{ margin: '6px 0 4px' }}>
+            <h2 style={{ margin: '6px 0 4px'}}>
               {tr(
                 lang,
                 'دليل الصيدليات المعتمدة ومنافذ الرعاية الصحية في مصر',
                 'Participating Pharmacies & Healthcare Providers Directory'
               )}
             </h2>
-            <p className="small muted" style={{ margin: 0 }}>
+            <p className="small muted"style={{ margin: 0 }}>
               {isAr
                 ? 'استكشف الصيدليات الشريكة، الفروع القريبة منك في محافظتك، وخدمة «اعثر على دوائك» المتكاملة مع السجل الدوائي المصري.'
-                : 'Explore participating pharmacies, nearby branches in your governorate, and our "Find This Medication" network.'}
+                : 'Explore participating pharmacies, nearby branches in your governorate, and our "Find This Medication"network.'}
             </p>
           </div>
-          <Link to="/partners" className="btn" style={{ background: '#0d9488' }}>
+          <Link to="/partners"className="btn"style={{ background: '#0d9488'}}>
              {tr(lang,'افتح دليل الشركاء والصيدليات ←','Open Partner Directory →')}
           </Link>
         </div>
@@ -1274,13 +1274,13 @@ export function PublicPartnerPlacementSection({
   }
 
   return (
-    <section className="card highlight-card stack" style={{ borderTop: '4px solid #0d9488', gap: '14px' }}>
-      <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+    <section className="card highlight-card stack"style={{ borderTop: '4px solid #0d9488', gap: '14px'}}>
+      <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}>
         <div>
-          <span className="badge" style={{ background: '#ccfbf1', color: '#0f766e', fontWeight: 700 }}>
+          <span className="badge"style={{ background: '#ccfbf1', color: '#0f766e', fontWeight: 700 }}>
              {tr(lang,'الشركاء الصحيون وشبكة الصيدليات المعتمدة','Approved Healthcare Partners & Pharmacies')}
           </span>
-          <h2 style={{ margin: '4px 0 0' }}>
+          <h2 style={{ margin: '4px 0 0'}}>
             {tr(
               lang,
               'الشركاء ومنافذ الصرف المعتمدة على المنصة',
@@ -1288,7 +1288,7 @@ export function PublicPartnerPlacementSection({
             )}
           </h2>
         </div>
-        <Link to="/partners" className="btn ghost small">
+        <Link to="/partners"className="btn ghost small">
           {tr(lang, 'عرض كل الشركاء والفروع ←', 'View All Partners & Branches →')}
         </Link>
       </div>

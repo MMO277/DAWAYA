@@ -72,10 +72,10 @@ export default function AccountPage() {
         customerPhone: phone.trim(),
         customerAddress: address.trim(),
       }));
-      notify(isAr ? 'تم حفظ بياناتك الشخصية وعنوان التوصيل بنجاح ✓' : 'Profile & delivery details saved ✓');
+ notify(isAr ? 'تم حفظ بياناتك الشخصية وعنوان التوصيل بنجاح ✓': 'Profile & delivery details saved ✓');
     } catch (err) {
       console.error('[DAWAYA] profile save failed:', err);
-      notify(isAr ? 'تعذر حفظ التعديلات حالياً. جرّب تاني.' : 'Failed to save changes. Try again.', true);
+      notify(isAr ? 'تعذر حفظ التعديلات حالياً. جرّب تاني.': 'Failed to save changes. Try again.', true);
     } finally {
       setSavingProfile(false);
     }
@@ -83,7 +83,7 @@ export default function AccountPage() {
 
   const handleUpdatePassword = async () => {
     if (!auth?.currentUser || !auth.currentUser.email) {
-      notify(isAr ? 'يرجى تسجيل الدخول أولاً.' : 'Please sign in first.', true);
+      notify(isAr ? 'يرجى تسجيل الدخول أولاً.': 'Please sign in first.', true);
       return;
     }
     if (!currentPassword || newPassword.length < 6) {
@@ -102,13 +102,13 @@ export default function AccountPage() {
       await updatePassword(auth.currentUser, newPassword);
       setCurrentPassword('');
       setNewPassword('');
-      notify(isAr ? 'تم تحديث كلمة المرور بنجاح ✓' : 'Password updated successfully ✓');
+ notify(isAr ? 'تم تحديث كلمة المرور بنجاح ✓': 'Password updated successfully ✓');
     } catch (err: any) {
       const code = String(err?.code || '');
       if (code.includes('wrong-password') || code.includes('invalid-credential')) {
-        notify(isAr ? 'كلمة المرور الحالية غير صحيحة.' : 'Current password is incorrect.', true);
+        notify(isAr ? 'كلمة المرور الحالية غير صحيحة.': 'Current password is incorrect.', true);
       } else {
-        notify(err?.message || (isAr ? 'تعذر تحديث كلمة المرور — جرب إرسال رابط التعيين على الإيميل.' : 'Could not update password.'), true);
+        notify(err?.message || (isAr ? 'تعذر تحديث كلمة المرور — جرب إرسال رابط التعيين على الإيميل.': 'Could not update password.'), true);
       }
     } finally {
       setSavingPass(false);
@@ -117,19 +117,19 @@ export default function AccountPage() {
 
   const handleSendResetEmail = async () => {
     if (!auth || !user?.email) {
-      notify(isAr ? 'لا يوجد بريد إلكتروني مرتبط بهذا الحساب.' : 'No email associated with this account.', true);
+      notify(isAr ? 'لا يوجد بريد إلكتروني مرتبط بهذا الحساب.': 'No email associated with this account.', true);
       return;
     }
     try {
       await sendPasswordResetEmail(auth, user.email);
-      notify(isAr ? `تم إرسال رابط تعيين كلمة المرور إلى ${user.email} ✓` : `Password reset link sent to ${user.email} ✓`);
+ notify(isAr ? `تم إرسال رابط تعيين كلمة المرور إلى ${user.email} ✓`: `Password reset link sent to ${user.email} ✓`);
     } catch (err) {
-      notify((err as Error)?.message || (isAr ? 'تعذر إرسال رابط التعيين حالياً.' : 'Failed to send reset link.'), true);
+      notify((err as Error)?.message || (isAr ? 'تعذر إرسال رابط التعيين حالياً.': 'Failed to send reset link.'), true);
     }
   };
 
   return (
-    <main className="wrap narrow" dir={isAr ? 'rtl' : 'ltr'} style={{ paddingBlock: '20px 80px', maxWidth: '640px', marginInline: 'auto', display: 'grid', gap: '16px' }}>
+    <main className="wrap narrow"dir={isAr ? 'rtl': 'ltr'} style={{ paddingBlock: '20px 80px', maxWidth: '640px', marginInline: 'auto', display: 'grid', gap: '16px'}}>
       {(toast || errorMsg) && (
         <div
           style={{
@@ -138,7 +138,7 @@ export default function AccountPage() {
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 9999,
-            background: errorMsg ? '#991B1B' : '#065F46',
+            background: errorMsg ? '#991B1B': '#065F46',
             color: '#FFFFFF',
             padding: '10px 18px',
             borderRadius: '12px',
@@ -170,7 +170,7 @@ export default function AccountPage() {
               <img
                 src={user.photoURL}
                 alt={user.displayName || 'User'}
-                style={{ width: '74px', height: '74px', borderRadius: '50%', objectFit: 'cover', border: '3px solid #34D399' }}
+                style={{ width: '74px', height: '74px', borderRadius: '50%', objectFit: 'cover', border: '3px solid #34D399'}}
               />
             ) : (
               <div
@@ -189,10 +189,10 @@ export default function AccountPage() {
                 {(user.displayName || user.email || 'U').slice(0, 1).toUpperCase()}
               </div>
             )}
-            <h1 style={{ margin: '2px 0 0', fontSize: '1.25rem', fontWeight: 900, color: '#FFFFFF' }}>
-              {user.displayName || (isAr ? 'مستخدم دوايا' : 'DAWAYA User')}
+            <h1 style={{ margin: '2px 0 0', fontSize: '1.25rem', fontWeight: 900, color: '#FFFFFF'}}>
+              {user.displayName || (isAr ? 'مستخدم دوايا': 'DAWAYA User')}
             </h1>
-            <div style={{ fontSize: '0.82rem', color: '#CBD5E1' }} dir="ltr">
+            <div style={{ fontSize: '0.82rem', color: '#CBD5E1'}} dir="ltr">
               {user.email}
             </div>
             <span
@@ -206,24 +206,24 @@ export default function AccountPage() {
                 fontWeight: 800,
               }}
             >
-              {isAr ? `${ROLE_LABELS_AR[role || 'user'] || 'مستخدم موثّق'} ✓` : `Verified (${role || 'user'}) ✓`}
+ {isAr ? `${ROLE_LABELS_AR[role || 'user'] || 'مستخدم موثّق'} ✓`: `Verified (${role || 'user'}) ✓`}
             </span>
           </>
         ) : (
           <>
-            <UnslopIcon name="lock" size={32} color="#6EE7B7" />
-            <h1 style={{ margin: '4px 0 0', fontSize: '1.2rem', color: '#FFFFFF' }}>
-              {isAr ? 'حسابي وإعدادات دوايا' : 'My Account & Settings'}
+            <UnslopIcon name="lock"size={32} color="#6EE7B7"/>
+            <h1 style={{ margin: '4px 0 0', fontSize: '1.2rem', color: '#FFFFFF'}}>
+              {isAr ? 'حسابي وإعدادات دوايا': 'My Account & Settings'}
             </h1>
-            <p style={{ margin: 0, fontSize: '0.82rem', color: '#CBD5E1' }}>
-              {isAr ? 'سجّل دخولك لحفظ عنوانك ومتابعة طلباتك وتغيير كلمة المرور.' : 'Sign in to manage your profile, delivery address, and password.'}
+            <p style={{ margin: 0, fontSize: '0.82rem', color: '#CBD5E1'}}>
+              {isAr ? 'سجّل دخولك لحفظ عنوانك ومتابعة طلباتك وتغيير كلمة المرور.': 'Sign in to manage your profile, delivery address, and password.'}
             </p>
             <button
               type="button"
               onClick={() => openAuthModal()}
-              style={{ background: '#10B981', color: '#052E16', border: 'none', borderRadius: '10px', padding: '10px 22px', fontWeight: 900, fontSize: '0.86rem', cursor: 'pointer', marginTop: '4px' }}
+              style={{ background: '#10B981', color: '#052E16', border: 'none', borderRadius: '10px', padding: '10px 22px', fontWeight: 900, fontSize: '0.86rem', cursor: 'pointer', marginTop: '4px'}}
             >
-              {isAr ? 'تسجيل الدخول / إنشاء حساب' : 'Sign In / Create Account'}
+              {isAr ? 'تسجيل الدخول / إنشاء حساب': 'Sign In / Create Account'}
             </button>
           </>
         )}
@@ -231,39 +231,39 @@ export default function AccountPage() {
 
       {/* Card 1: Personal Info & Delivery Address */}
       {user && (
-        <section className="card" style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '12px' }}>
-          <strong style={{ fontSize: '0.96rem', color: '#0D1F38' }}>
-            {isAr ? 'البيانات الشخصية وعنوان التوصيل' : 'Personal Info & Delivery Address'}
+        <section className="card"style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '12px'}}>
+          <strong style={{ fontSize: '0.96rem', color: '#0D1F38'}}>
+            {isAr ? 'البيانات الشخصية وعنوان التوصيل': 'Personal Info & Delivery Address'}
           </strong>
-          <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155' }}>
-            <span>{isAr ? 'الاسم الكامل' : 'Full Name'}</span>
+          <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155'}}>
+            <span>{isAr ? 'الاسم الكامل': 'Full Name'}</span>
             <input
               type="text"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              placeholder={isAr ? 'اكتب اسمك الكامل' : 'Your full name'}
-              style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%' }}
+              placeholder={isAr ? 'اكتب اسمك الكامل': 'Your full name'}
+              style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
             />
           </label>
-          <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155' }}>
-            <span>{isAr ? 'رقم الموبايل' : 'Mobile Number'}</span>
+          <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155'}}>
+            <span>{isAr ? 'رقم الموبايل': 'Mobile Number'}</span>
             <input
               type="tel"
               dir="ltr"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="أدخل رقم الموبايل"
-              style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%' }}
+              style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
             />
           </label>
-          <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155' }}>
-            <span>{isAr ? 'العنوان المحفوظ للتوصيل' : 'Saved Delivery Address'}</span>
+          <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155'}}>
+            <span>{isAr ? 'العنوان المحفوظ للتوصيل': 'Saved Delivery Address'}</span>
             <input
               type="text"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              placeholder={isAr ? 'أدخل عنوان التوصيل' : 'Enter delivery address'}
-              style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%' }}
+              placeholder={isAr ? 'أدخل عنوان التوصيل': 'Enter delivery address'}
+              style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
             />
           </label>
           <p style={{ margin: 0, fontSize: '0.74rem', color: '#5b6b80', lineHeight: 1.6 }}>
@@ -275,66 +275,66 @@ export default function AccountPage() {
             type="button"
             disabled={savingProfile}
             onClick={() => void handleSaveProfile()}
-            style={{ background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 16px', fontWeight: 900, fontSize: '0.86rem', cursor: 'pointer' }}
+            style={{ background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 16px', fontWeight: 900, fontSize: '0.86rem', cursor: 'pointer'}}
           >
-            {savingProfile ? (isAr ? 'جاري الحفظ...' : 'Saving...') : isAr ? 'حفظ التعديلات ✓' : 'Save Changes ✓'}
+ {savingProfile ? (isAr ? 'جاري الحفظ...': 'Saving...') : isAr ? 'حفظ التعديلات ✓': 'Save Changes ✓'}
           </button>
         </section>
       )}
 
       {/* Card 2: Security & Password */}
       {user && (
-        <section className="card" style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '12px' }}>
-          <strong style={{ fontSize: '0.96rem', color: '#0D1F38' }}>
-             {isAr ? 'الأمان وكلمة المرور' : 'Security & Password'}
+        <section className="card"style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '12px'}}>
+          <strong style={{ fontSize: '0.96rem', color: '#0D1F38'}}>
+             {isAr ? 'الأمان وكلمة المرور': 'Security & Password'}
           </strong>
           {isPasswordProvider ? (
             <>
-              <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155' }}>
-                <span>{isAr ? 'كلمة المرور الحالية' : 'Current Password'}</span>
+              <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155'}}>
+                <span>{isAr ? 'كلمة المرور الحالية': 'Current Password'}</span>
                 <input
-                  type={showPass ? 'text' : 'password'}
+                  type={showPass ? 'text': 'password'}
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder="••••••••"
-                  style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%' }}
+                  style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
                 />
               </label>
-              <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155' }}>
-                <span>{isAr ? 'كلمة المرور الجديدة (6 أحرف على الأقل)' : 'New Password (min 6 chars)'}</span>
+              <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155'}}>
+                <span>{isAr ? 'كلمة المرور الجديدة (6 أحرف على الأقل)': 'New Password (min 6 chars)'}</span>
                 <input
-                  type={showPass ? 'text' : 'password'}
+                  type={showPass ? 'text': 'password'}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="••••••••"
-                  style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%' }}
+                  style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
                 />
               </label>
-              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.76rem', color: '#475569', cursor: 'pointer' }}>
-                <input type="checkbox" checked={showPass} onChange={(e) => setShowPass(e.target.checked)} />
-                <span>{isAr ? 'إظهار كلمات المرور' : 'Show passwords'}</span>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.76rem', color: '#475569', cursor: 'pointer'}}>
+                <input type="checkbox"checked={showPass} onChange={(e) => setShowPass(e.target.checked)} />
+                <span>{isAr ? 'إظهار كلمات المرور': 'Show passwords'}</span>
               </label>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px'}}>
                 <button
                   type="button"
                   disabled={savingPass}
                   onClick={() => void handleUpdatePassword()}
-                  style={{ flex: 1, minWidth: '160px', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 14px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}
+                  style={{ flex: 1, minWidth: '160px', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 14px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer'}}
                 >
-                  {savingPass ? (isAr ? 'جاري التحديث...' : 'Updating...') : isAr ? 'تحديث كلمة المرور' : 'Update Password'}
+                  {savingPass ? (isAr ? 'جاري التحديث...': 'Updating...') : isAr ? 'تحديث كلمة المرور': 'Update Password'}
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleSendResetEmail()}
-                  style={{ flex: 1, minWidth: '160px', background: '#F8FAFC', color: '#0D1F38', border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '10px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
+                  style={{ flex: 1, minWidth: '160px', background: '#F8FAFC', color: '#0D1F38', border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '10px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer'}}
                 >
-                  {isAr ? 'إرسال رابط تعيين للإيميل' : 'Send Reset Email'}
+                  {isAr ? 'إرسال رابط تعيين للإيميل': 'Send Reset Email'}
                 </button>
               </div>
             </>
           ) : (
-            <div style={{ display: 'grid', gap: '10px' }}>
-              <div style={{ fontSize: '0.82rem', color: '#334155', background: '#F8FAFC', padding: '10px 12px', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
+            <div style={{ display: 'grid', gap: '10px'}}>
+              <div style={{ fontSize: '0.82rem', color: '#334155', background: '#F8FAFC', padding: '10px 12px', borderRadius: '10px', border: '1px solid #E2E8F0'}}>
                 {isAr
                   ? 'حسابك مسجّل عبر Google — كلمة المرور تُدار بأمان من إعدادات حساب Google الخاص بك، ويمكنك أيضاً طلب رابط لتعيين كلمة مرور مباشرة على بريدك الإلكتروني.'
                   : 'Signed in via Google — your password is managed by Google, or you can request a password setup email below.'}
@@ -342,9 +342,9 @@ export default function AccountPage() {
               <button
                 type="button"
                 onClick={() => void handleSendResetEmail()}
-                style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer', width: 'fit-content' }}
+                style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer', width: 'fit-content'}}
               >
-                {isAr ? 'إرسال رابط تعيين كلمة مرور للإيميل' : 'Send Password Setup Email'}
+                {isAr ? 'إرسال رابط تعيين كلمة مرور للإيميل': 'Send Password Setup Email'}
               </button>
             </div>
           )}
@@ -352,16 +352,16 @@ export default function AccountPage() {
       )}
 
       {/* Card 3: Quick Settings (Language, Theme, Logout) */}
-      <section className="card" style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '14px' }}>
-        <strong style={{ fontSize: '0.96rem', color: '#0D1F38' }}>
-           {isAr ? 'الإعدادات السريعة' : 'Quick Settings'}
+      <section className="card"style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '14px'}}>
+        <strong style={{ fontSize: '0.96rem', color: '#0D1F38'}}>
+           {isAr ? 'الإعدادات السريعة': 'Quick Settings'}
         </strong>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#334155' }}>
-            {isAr ? 'اللغة' : 'Language'}
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
+          <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#334155'}}>
+            {isAr ? 'اللغة': 'Language'}
           </span>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
             {SUPPORTED_LANGS.map((item) => (
               <button
                 key={item.code}
@@ -370,9 +370,9 @@ export default function AccountPage() {
                 style={{
                   padding: '6px 12px',
                   borderRadius: '10px',
-                  border: lang === item.code ? 'none' : '1px solid #CBD5E1',
-                  background: lang === item.code ? '#0a6b4e' : '#F8FAFC',
-                  color: lang === item.code ? '#FFFFFF' : '#334155',
+                  border: lang === item.code ? 'none': '1px solid #CBD5E1',
+                  background: lang === item.code ? '#0a6b4e': '#F8FAFC',
+                  color: lang === item.code ? '#FFFFFF': '#334155',
                   fontSize: '0.78rem',
                   fontWeight: 800,
                   cursor: 'pointer',
@@ -384,11 +384,11 @@ export default function AccountPage() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#334155' }}>
-            {isAr ? 'المظهر' : 'Appearance'}
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
+          <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#334155'}}>
+            {isAr ? 'المظهر': 'Appearance'}
           </span>
-          <div style={{ display: 'flex', gap: '6px' }}>
+          <div style={{ display: 'flex', gap: '6px'}}>
             <button
               type="button"
               onClick={() => {
@@ -397,15 +397,15 @@ export default function AccountPage() {
               style={{
                 padding: '6px 14px',
                 borderRadius: '10px',
-                border: dark ? 'none' : '1px solid #CBD5E1',
-                background: dark ? '#0a6b4e' : '#F8FAFC',
-                color: dark ? '#FFFFFF' : '#334155',
+                border: dark ? 'none': '1px solid #CBD5E1',
+                background: dark ? '#0a6b4e': '#F8FAFC',
+                color: dark ? '#FFFFFF': '#334155',
                 fontSize: '0.78rem',
                 fontWeight: 800,
                 cursor: 'pointer',
               }}
             >
-               {isAr ? 'داكن' : 'Dark'}
+               {isAr ? 'داكن': 'Dark'}
             </button>
             <button
               type="button"
@@ -415,15 +415,15 @@ export default function AccountPage() {
               style={{
                 padding: '6px 14px',
                 borderRadius: '10px',
-                border: !dark ? 'none' : '1px solid #CBD5E1',
-                background: !dark ? '#0a6b4e' : '#F8FAFC',
-                color: !dark ? '#FFFFFF' : '#334155',
+                border: !dark ? 'none': '1px solid #CBD5E1',
+                background: !dark ? '#0a6b4e': '#F8FAFC',
+                color: !dark ? '#FFFFFF': '#334155',
                 fontSize: '0.78rem',
                 fontWeight: 800,
                 cursor: 'pointer',
               }}
             >
-               {isAr ? 'فاتح' : 'Light'}
+               {isAr ? 'فاتح': 'Light'}
             </button>
           </div>
         </div>
@@ -444,11 +444,11 @@ export default function AccountPage() {
               marginTop: '4px',
             }}
           >
-            {isAr ? 'تسجيل الخروج' : 'Log Out'}
+            {isAr ? 'تسجيل الخروج': 'Log Out'}
           </button>
         )}
       </section>
-    <div style={{ textAlign: 'center', fontSize: '0.62rem', color: '#5b6b80', padding: '14px 0' }}>{BUILD_MARKER}</div>
+    <div style={{ textAlign: 'center', fontSize: '0.62rem', color: '#5b6b80', padding: '14px 0'}}>{BUILD_MARKER}</div>
       </main>
   );
 }

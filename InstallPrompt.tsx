@@ -5,17 +5,17 @@ import { isNativePlatform } from './nativeAlarmService';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+  userChoice: Promise<{ outcome: 'accepted'| 'dismissed'}>;
 }
 
 const DISMISS_KEY = 'pwa-install-dismissed';
 
 /**
  * Dynamically resolves the correct GitHub Release APK URL whether the site is hosted
- * under `/DAWAYA/` or `/antibiotic-awareness/`, with a fallback to the official DAWAYA release.
+ * under `/DAWAYA/`or `/antibiotic-awareness/`, with a fallback to the official DAWAYA release.
  */
 export function resolveApkDownloadUrl(): string {
-  if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')) {
+  if (typeof window !== 'undefined'&& window.location.hostname.endsWith('github.io')) {
     const path = window.location.pathname || '';
     const match = path.match(/^\/([^/]+)(?:\/|$)/);
     const repoName = match && match[1] ? match[1] : 'DAWAYA';
@@ -52,7 +52,7 @@ function isStandalone(): boolean {
 function isIos(): boolean {
   if (typeof navigator === 'undefined') return false;
   const ua = navigator.userAgent;
-  return /iPad|iPhone|iPod/.test(ua) || (ua.includes('Mac') && 'ontouchend' in document);
+  return /iPad|iPhone|iPod/.test(ua) || (ua.includes('Mac') && 'ontouchend'in document);
 }
 
 export default function InstallPrompt() {
@@ -109,7 +109,7 @@ export default function InstallPrompt() {
   return (
     <div
       role="dialog"
-      aria-label={ar ? 'تثبيت وتحميل تطبيق دوايا' : 'Install & Download DAWAYA App'}
+      aria-label={ar ? 'تثبيت وتحميل تطبيق دوايا': 'Install & Download DAWAYA App'}
       style={{
         position: 'fixed',
         insetInline: 12,
@@ -130,13 +130,13 @@ export default function InstallPrompt() {
         lineHeight: 1.5,
       }}
     >
-      <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap'}}>
         <div style={{ flex: '1 1 200px', fontWeight: 700 }}>
           {ios
-            ? (ar ? ' على iPhone: اضغط زر المشاركة (Share) ثم «إضافة إلى الشاشة الرئيسية».' : ' On iPhone: tap Share, then “Add to Home Screen”.')
-            : (ar ? ' ثبّت تطبيق «دوايا | DAWAYA» على هاتفك للتشغيل بدون إنترنت ومنبه الجرعات:' : ' Install the DAWAYA App for full offline access & exact dose alarms:')}
+            ? (ar ? 'على iPhone: اضغط زر المشاركة (Share) ثم «إضافة إلى الشاشة الرئيسية».': 'On iPhone: tap Share, then “Add to Home Screen”.')
+            : (ar ? 'ثبّت تطبيق «دوايا | DAWAYA» على هاتفك للتشغيل بدون إنترنت ومنبه الجرعات:': 'Install the DAWAYA App for full offline access & exact dose alarms:')}
         </div>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap'}}>
           {!ios && (
             <button
               type="button"
@@ -153,7 +153,7 @@ export default function InstallPrompt() {
                 whiteSpace: 'nowrap',
               }}
             >
-              {ar ? ' تثبيت فوري على الموبايل' : ' Instant Install'}
+              {ar ? 'تثبيت فوري على الموبايل': 'Instant Install'}
             </button>
           )}
           {!ios && (
@@ -174,13 +174,13 @@ export default function InstallPrompt() {
                 whiteSpace: 'nowrap',
               }}
             >
-              {ar ? ' تحميل APK' : ' Download APK'}
+              {ar ? 'تحميل APK': 'Download APK'}
             </a>
           )}
           <button
             type="button"
             onClick={dismiss}
-            aria-label={ar ? 'إغلاق' : 'Close'}
+            aria-label={ar ? 'إغلاق': 'Close'}
             style={{
               background: 'transparent',
               color: '#cbd5e1',
@@ -190,7 +190,7 @@ export default function InstallPrompt() {
               paddingInline: 4,
             }}
           >
-                <Icon name="x" size={16} />
+                <Icon name="x"size={16} />
               </button>
         </div>
       </div>

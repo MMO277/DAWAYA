@@ -105,10 +105,10 @@ function createCartoonCharacter(
   const ringGeo = new THREE.RingGeometry(0.45, 0.62, lowGraphics ? 16 : 24);
   ringGeo.rotateX(-Math.PI / 2);
   const ringMat = new THREE.MeshBasicMaterial({
-    color: role === 'player' ? 0x38bdf8 : 0x22d3ee,
+    color: role === 'player'? 0x38bdf8 : 0x22d3ee,
     side: THREE.DoubleSide,
     transparent: true,
-    opacity: role === 'player' ? 0.55 : 0.28,
+    opacity: role === 'player'? 0.55 : 0.28,
   });
   const highlightRing = new THREE.Mesh(ringGeo, ringMat);
   highlightRing.position.y = 0.02;
@@ -293,7 +293,7 @@ function createInteractivePropRig(
   const floatingPart = new THREE.Group();
   floatingPart.position.y = 1.25;
 
-  if (propDef.shape === 'monitor' || propDef.shape === 'vitals_board') {
+  if (propDef.shape === 'monitor'|| propDef.shape === 'vitals_board') {
     const screenFrame = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.62, 0.14), primaryMat);
     const screenFace = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.5, 0.16), accentMat);
     floatingPart.add(screenFrame, screenFace);
@@ -467,11 +467,11 @@ export function buildHospitalWardScene(lowGraphics: boolean): WardSceneAssets {
     scene.add(signMesh);
   };
 
-  addStationSign(-4.2, 3.1, -7.7, 0, 'محطة التمريض', 'Nursing Station', '#0f766e', '#2dd4bf', '👩‍⚕️');
-  addStationSign(4.5, 3.1, -7.7, 0, 'مكتب الطبيب الاستشاري', 'Physician Consult', '#1e3a8a', '#60a5fa', '👨‍⚕️');
-  addStationSign(-19.7, 3.1, 3.2, Math.PI / 2, 'جناح المرضى - سرير ١', 'Patient Ward - Bed 1', '#0369a1', '#38bdf8', '🛌');
-  addStationSign(19.7, 3.1, 3.4, -Math.PI / 2, 'الصيدلية والمختبر', 'Pharmacy & Lab', '#065f46', '#34d399', '💊');
-  addStationSign(0, 3.45, -15.72, 0, 'المستشفى التعليمي العام', 'GENERAL TEACHING HOSPITAL', '#102a43', '#38bdf8', '✚');
+ addStationSign(-4.2, 3.1, -7.7, 0, 'محطة التمريض', 'Nursing Station', '#0f766e', '#2dd4bf', '‍');
+ addStationSign(4.5, 3.1, -7.7, 0, 'مكتب الطبيب الاستشاري', 'Physician Consult', '#1e3a8a', '#60a5fa', '‍');
+ addStationSign(-19.7, 3.1, 3.2, Math.PI / 2, 'جناح المرضى - سرير ١', 'Patient Ward - Bed 1', '#0369a1', '#38bdf8', '');
+ addStationSign(19.7, 3.1, 3.4, -Math.PI / 2, 'الصيدلية والمختبر', 'Pharmacy & Lab', '#065f46', '#34d399', '');
+ addStationSign(0, 3.45, -15.72, 0, 'المستشفى التعليمي العام', 'GENERAL TEACHING HOSPITAL', '#102a43', '#38bdf8', '');
 
   // Main corridor and two walk-in clinical rooms on either side. Each wall leaves a door-width opening.
   const wingWallMat = new THREE.MeshLambertMaterial({ color: 0xe2e8f0 });
@@ -499,8 +499,8 @@ export function buildHospitalWardScene(lowGraphics: boolean): WardSceneAssets {
   const xrayBed = new THREE.Mesh(new THREE.BoxGeometry(2.5,.24,.8), new THREE.MeshLambertMaterial({ color: 0xffffff })); xrayBed.position.set(-11.4,.72,-12.4); scene.add(xrayBed);
   const labBench = new THREE.Mesh(new THREE.BoxGeometry(5.2,.22,1.05), new THREE.MeshLambertMaterial({ color: 0x94a3b8 })); labBench.position.set(11.4,1.0,-12.8); scene.add(labBench);
   for(let i=0;i<6;i++){const tube=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.42,10),new THREE.MeshLambertMaterial({ color:[0x38bdf8,0x34d399,0xfbbf24,0xf87171,0xa78bfa,0x22c55e][i] }));tube.position.set(9.6+i*.72,1.32,-12.8);scene.add(tube);}
-  addStationSign(-11.4, 3.05, -9.05, 0, 'قسم الأشعة', 'RADIOLOGY', '#1e3a8a', '#60a5fa', '✳');
-  addStationSign(11.4, 3.05, -9.05, 0, 'المعمل المركزي', 'CENTRAL LAB', '#065f46', '#34d399', '⚗');
+ addStationSign(-11.4, 3.05, -9.05, 0, 'قسم الأشعة', 'RADIOLOGY', '#1e3a8a', '#60a5fa', '');
+ addStationSign(11.4, 3.05, -9.05, 0, 'المعمل المركزي', 'CENTRAL LAB', '#065f46', '#34d399', '');
 
   // 4. Station 1: Nursing Station Desk
   const nurseDesk = new THREE.Mesh(

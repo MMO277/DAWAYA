@@ -67,13 +67,13 @@ export interface ActionPreviewField {
   labelEn: string;
   value: string;
   editable: boolean;
-  inputType?: 'text' | 'number' | 'select';
+  inputType?: 'text'| 'number'| 'select';
   options?: Array<{ value: string; labelAr: string; labelEn: string }>;
   uncertainOrMissing?: boolean;
 }
 
 export interface ActionSafetyPreview {
-  status: 'safe' | 'caution' | 'warning' | 'urgent';
+  status: 'safe'| 'caution'| 'warning'| 'urgent';
   headlineAr: string;
   headlineEn: string;
   detailsAr: string[];
@@ -101,7 +101,7 @@ export interface PendingAiActionProposal<K extends AiActionType = AiActionType> 
   previewImageUrl?: string;
   rawFileForUpload?: File;
   base64DataForUpload?: string;
-  status: 'pending_confirmation' | 'confirmed_saved' | 'cancelled' | 'failed';
+  status: 'pending_confirmation'| 'confirmed_saved'| 'cancelled'| 'failed';
   resultMessageAr?: string;
   resultMessageEn?: string;
   createdAt: string;
@@ -156,7 +156,7 @@ export function evaluateActionSafetyPreview<K extends AiActionType>(
     const exists = profile.allergies.some(
       (existing) =>
         existing.drugName.trim().toLowerCase() === a.drugName.trim().toLowerCase() ||
-        (existing.allergenKey !== 'other' && existing.allergenKey === a.allergenKey)
+        (existing.allergenKey !== 'other'&& existing.allergenKey === a.allergenKey)
     );
     if (exists) {
       duplicateDetected = true;
@@ -197,11 +197,11 @@ export function evaluateActionSafetyPreview<K extends AiActionType>(
     for (const f of safetyReport.findings) {
       if (f.type === 'allergy_match') {
         status = 'urgent';
-      } else if (f.severity === 'urgent' && status !== 'urgent') {
+      } else if (f.severity === 'urgent'&& status !== 'urgent') {
         status = 'urgent';
-      } else if (f.severity === 'warning' && status === 'safe') {
+      } else if (f.severity === 'warning'&& status === 'safe') {
         status = 'warning';
-      } else if (f.severity === 'caution' && status === 'safe') {
+      } else if (f.severity === 'caution'&& status === 'safe') {
         status = 'caution';
       }
       const lineAr = `${f.title.ar} — ${f.reason.ar}`;
@@ -235,7 +235,7 @@ export function evaluateActionSafetyPreview<K extends AiActionType>(
       const val = parseFloat(doc.extractedFields?.serumCreatinine || '');
       return !isNaN(val) && val > 1.4;
     });
-    if (profile.renalStatus === 'impaired' || hasHighCreatinine) {
+    if (profile.renalStatus === 'impaired'|| hasHighCreatinine) {
       if (status === 'safe') status = 'warning';
       const renAr = `تنبيه كلى هام: بما إن وظائف الكلى متأثرة (أو الكرياتينين عالي)، لازم الدكتور أو الصيدلي يظبط جرعة (${drugName}) وفتراته حسب معدل فلترة الكلى (CrCl) ويتجنب المسكنات التقيلة على الكلى.`;
       const renEn = `Renal Dose Guard: Due to impaired renal function / elevated creatinine, verify renal dose adjustment (CrCl) for (${drugName}) with your doctor or pharmacist.`;
@@ -266,7 +266,7 @@ export function evaluateActionSafetyPreview<K extends AiActionType>(
     const a = args as AddMedicationArgs;
     const dupMed = profile.medications.some(
       (m) =>
-        m.status === 'active' &&
+        m.status === 'active'&&
         m.drugName.trim().toLowerCase() === a.drugName.trim().toLowerCase()
     );
     if (dupMed) {
@@ -278,7 +278,7 @@ export function evaluateActionSafetyPreview<K extends AiActionType>(
     checkDrugWithSafetyEngine(a.drugName, a.prescribedDose);
   }
 
-  if (actionType === 'add_prescription' || actionType === 'save_medical_document') {
+  if (actionType === 'add_prescription'|| actionType === 'save_medical_document') {
     const items =
       actionType === 'add_prescription'
         ? (args as AddPrescriptionArgs).items
@@ -439,10 +439,10 @@ export function buildActionPreviewFields<K extends AiActionType>(
           editable: true,
           inputType: 'select',
           options: [
-            { value: 'life_threatening', labelAr: 'خطيرة جداً (صدمة تحسسية / ضيق تنفس شديد)', labelEn: 'Life-Threatening (Anaphylaxis)' },
-            { value: 'severe', labelAr: 'شديدة (تورم في الوش أو الشفايف)', labelEn: 'Severe' },
-            { value: 'moderate', labelAr: 'متوسطة (طفح جلدي وهرش)', labelEn: 'Moderate' },
-            { value: 'mild', labelAr: 'خفيفة (حكة بسيطة)', labelEn: 'Mild' },
+            { value: 'life_threatening', labelAr: 'خطيرة جداً (صدمة تحسسية / ضيق تنفس شديد)', labelEn: 'Life-Threatening (Anaphylaxis)'},
+            { value: 'severe', labelAr: 'شديدة (تورم في الوش أو الشفايف)', labelEn: 'Severe'},
+            { value: 'moderate', labelAr: 'متوسطة (طفح جلدي وهرش)', labelEn: 'Moderate'},
+            { value: 'mild', labelAr: 'خفيفة (حكة بسيطة)', labelEn: 'Mild'},
           ],
         },
       ];
@@ -524,9 +524,9 @@ export function buildActionPreviewFields<K extends AiActionType>(
           editable: true,
           inputType: 'select',
           options: [
-            { value: 'none', labelAr: 'لا يوجد', labelEn: 'None' },
-            { value: 'pregnant', labelAr: 'حامل', labelEn: 'Pregnant' },
-            { value: 'breastfeeding', labelAr: 'مرضع', labelEn: 'Breastfeeding' },
+            { value: 'none', labelAr: 'لا يوجد', labelEn: 'None'},
+            { value: 'pregnant', labelAr: 'حامل', labelEn: 'Pregnant'},
+            { value: 'breastfeeding', labelAr: 'مرضع', labelEn: 'Breastfeeding'},
           ],
         });
       }
@@ -562,10 +562,10 @@ export function buildActionPreviewFields<K extends AiActionType>(
           editable: true,
           inputType: 'select',
           options: [
-            { value: 'oral', labelAr: 'أقراص / كبسول بالبق', labelEn: 'Oral Tablet/Capsule' },
-            { value: 'suspension', labelAr: 'شراب', labelEn: 'Oral Suspension' },
-            { value: 'injection', labelAr: 'حقن', labelEn: 'Injection' },
-            { value: 'topical', labelAr: 'دهان موضعي (كريم/مرهم)', labelEn: 'Topical' },
+            { value: 'oral', labelAr: 'أقراص / كبسول بالبق', labelEn: 'Oral Tablet/Capsule'},
+            { value: 'suspension', labelAr: 'شراب', labelEn: 'Oral Suspension'},
+            { value: 'injection', labelAr: 'حقن', labelEn: 'Injection'},
+            { value: 'topical', labelAr: 'دهان موضعي (كريم/مرهم)', labelEn: 'Topical'},
           ],
         },
         {
@@ -576,10 +576,10 @@ export function buildActionPreviewFields<K extends AiActionType>(
           editable: true,
           inputType: 'select',
           options: [
-            { value: 'once_daily', labelAr: 'مرة واحدة في اليوم (كل 24 ساعة)', labelEn: 'Once daily (q24h)' },
-            { value: 'twice_daily', labelAr: 'مرتين في اليوم (كل 12 ساعة)', labelEn: 'Twice daily (q12h)' },
-            { value: 'thrice_daily', labelAr: '3 مرات في اليوم (كل 8 ساعات)', labelEn: '3 times daily (q8h)' },
-            { value: 'four_times_daily', labelAr: '4 مرات في اليوم (كل 6 ساعات)', labelEn: '4 times daily (q6h)' },
+            { value: 'once_daily', labelAr: 'مرة واحدة في اليوم (كل 24 ساعة)', labelEn: 'Once daily (q24h)'},
+            { value: 'twice_daily', labelAr: 'مرتين في اليوم (كل 12 ساعة)', labelEn: 'Twice daily (q12h)'},
+            { value: 'thrice_daily', labelAr: '3 مرات في اليوم (كل 8 ساعات)', labelEn: '3 times daily (q8h)'},
+            { value: 'four_times_daily', labelAr: '4 مرات في اليوم (كل 6 ساعات)', labelEn: '4 times daily (q6h)'},
           ],
         },
       ];
@@ -638,11 +638,11 @@ export function buildActionPreviewFields<K extends AiActionType>(
           inputType: 'select',
           uncertainOrMissing: !first.route,
           options: [
-            { value: '', labelAr: '— مش متحدد (اختاره عشان نأكده) —', labelEn: '— Unspecified (Select) —' },
-            { value: 'oral', labelAr: 'أقراص / كبسول', labelEn: 'Oral Tablet/Capsule' },
-            { value: 'suspension', labelAr: 'شراب', labelEn: 'Oral Suspension' },
-            { value: 'injection', labelAr: 'حقن', labelEn: 'Injection' },
-            { value: 'topical', labelAr: 'دهان موضعي', labelEn: 'Topical' },
+            { value: '', labelAr: '— مش متحدد (اختاره عشان نأكده) —', labelEn: '— Unspecified (Select) —'},
+            { value: 'oral', labelAr: 'أقراص / كبسول', labelEn: 'Oral Tablet/Capsule'},
+            { value: 'suspension', labelAr: 'شراب', labelEn: 'Oral Suspension'},
+            { value: 'injection', labelAr: 'حقن', labelEn: 'Injection'},
+            { value: 'topical', labelAr: 'دهان موضعي', labelEn: 'Topical'},
           ],
         },
         {
@@ -654,11 +654,11 @@ export function buildActionPreviewFields<K extends AiActionType>(
           inputType: 'select',
           uncertainOrMissing: !first.frequency,
           options: [
-            { value: '', labelAr: '— مش متحدد (اختاره عشان نأكده) —', labelEn: '— Unspecified (Select) —' },
-            { value: 'once_daily', labelAr: 'مرة واحدة في اليوم (كل 24 ساعة)', labelEn: 'Once daily (q24h)' },
-            { value: 'twice_daily', labelAr: 'مرتين في اليوم (كل 12 ساعة)', labelEn: 'Twice daily (q12h)' },
-            { value: 'thrice_daily', labelAr: '3 مرات في اليوم (كل 8 ساعات)', labelEn: '3 times daily (q8h)' },
-            { value: 'four_times_daily', labelAr: '4 مرات في اليوم (كل 6 ساعات)', labelEn: '4 times daily (q6h)' },
+            { value: '', labelAr: '— مش متحدد (اختاره عشان نأكده) —', labelEn: '— Unspecified (Select) —'},
+            { value: 'once_daily', labelAr: 'مرة واحدة في اليوم (كل 24 ساعة)', labelEn: 'Once daily (q24h)'},
+            { value: 'twice_daily', labelAr: 'مرتين في اليوم (كل 12 ساعة)', labelEn: 'Twice daily (q12h)'},
+            { value: 'thrice_daily', labelAr: '3 مرات في اليوم (كل 8 ساعات)', labelEn: '3 times daily (q8h)'},
+            { value: 'four_times_daily', labelAr: '4 مرات في اليوم (كل 6 ساعات)', labelEn: '4 times daily (q6h)'},
           ],
         },
         {
@@ -766,8 +766,8 @@ export function buildActionPreviewFields<K extends AiActionType>(
           editable: true,
           inputType: 'select',
           options: [
-            { value: 'verified_by_patient', labelAr: 'متأكدة ومطابقة للروشتة الورقية ', labelEn: 'Verified by Patient ' },
-            { value: 'needs_clarification', labelAr: 'محتاجة مراجعة مع الدكتور أو الصيدلي ', labelEn: 'Needs Clinician Clarification ' },
+            { value: 'verified_by_patient', labelAr: 'متأكدة ومطابقة للروشتة الورقية ', labelEn: 'Verified by Patient '},
+            { value: 'needs_clarification', labelAr: 'محتاجة مراجعة مع الدكتور أو الصيدلي ', labelEn: 'Needs Clinician Clarification '},
           ],
         },
       ];
@@ -793,11 +793,11 @@ export function buildActionPreviewFields<K extends AiActionType>(
           editable: true,
           inputType: 'select',
           options: [
-            { value: 'prescription', labelAr: 'روشتة طبية ', labelEn: 'Prescription ' },
-            { value: 'lab_report', labelAr: 'نتيجة تحليل ', labelEn: 'Laboratory Result ' },
-            { value: 'medical_report', labelAr: 'تقرير طبي / أشعة ', labelEn: 'Medical Report ' },
-            { value: 'leaflet', labelAr: 'نشرة دوائية ', labelEn: 'Medication Leaflet ' },
-            { value: 'other', labelAr: 'مستند صحي تاني ', labelEn: 'Other Health Document ' },
+            { value: 'prescription', labelAr: 'روشتة طبية ', labelEn: 'Prescription '},
+            { value: 'lab_report', labelAr: 'نتيجة تحليل ', labelEn: 'Laboratory Result '},
+            { value: 'medical_report', labelAr: 'تقرير طبي / أشعة ', labelEn: 'Medical Report '},
+            { value: 'leaflet', labelAr: 'نشرة دوائية ', labelEn: 'Medication Leaflet '},
+            { value: 'other', labelAr: 'مستند صحي تاني ', labelEn: 'Other Health Document '},
           ],
         },
       ];
@@ -833,7 +833,7 @@ export function buildActionPreviewFields<K extends AiActionType>(
           });
         }
       }
-      if (a.category === 'leaflet' && a.extractedFields?.leafletMedicationName) {
+      if (a.category === 'leaflet'&& a.extractedFields?.leafletMedicationName) {
         fields.push(
           {
             key: 'leafletMedicationName',
@@ -898,11 +898,11 @@ export function buildActionPreviewFields<K extends AiActionType>(
             inputType: 'select',
             uncertainOrMissing: !rx.frequency,
             options: [
-              { value: '', labelAr: '— مش واضح في الصورة (اختاره بإيدك) —', labelEn: '— Unclear in Image (Select) —' },
-              { value: 'once_daily', labelAr: 'مرة واحدة في اليوم', labelEn: 'Once daily' },
-              { value: 'twice_daily', labelAr: 'مرتين في اليوم', labelEn: 'Twice daily' },
-              { value: 'thrice_daily', labelAr: '3 مرات في اليوم', labelEn: '3 times daily' },
-              { value: 'four_times_daily', labelAr: '4 مرات في اليوم', labelEn: '4 times daily' },
+              { value: '', labelAr: '— مش واضح في الصورة (اختاره بإيدك) —', labelEn: '— Unclear in Image (Select) —'},
+              { value: 'once_daily', labelAr: 'مرة واحدة في اليوم', labelEn: 'Once daily'},
+              { value: 'twice_daily', labelAr: 'مرتين في اليوم', labelEn: 'Twice daily'},
+              { value: 'thrice_daily', labelAr: '3 مرات في اليوم', labelEn: '3 times daily'},
+              { value: 'four_times_daily', labelAr: '4 مرات في اليوم', labelEn: '4 times daily'},
             ],
           },
           {
@@ -925,7 +925,7 @@ export function buildActionPreviewFields<K extends AiActionType>(
 }
 
 /**
- * Creates a `PendingAiActionProposal` ready to be rendered as an interactive Confirmation Card.
+ * Creates a `PendingAiActionProposal`ready to be rendered as an interactive Confirmation Card.
  */
 export function createPendingActionProposal<K extends AiActionType>(params: {
   actionType: K;
@@ -950,8 +950,8 @@ export function createPendingActionProposal<K extends AiActionType>(params: {
   const id = `act-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
   const isOcrAction =
-    params.actionType === 'save_medical_document' ||
-    (params.actionType === 'add_prescription' &&
+    params.actionType === 'save_medical_document'||
+    (params.actionType === 'add_prescription'&&
       (params.args as AddPrescriptionArgs).items?.some((i) => i.captureMethod !== 'manual_entry'));
 
   return {
@@ -1183,7 +1183,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
           success: false,
           actionType: 'add_chronic_condition',
           messageAr: `ℹالحالة دي «${a.conditionName}» متسجلة عندك أصلاً في ملفك الصحي — منعت التكرار.`,
-          messageEn: `ℹCondition "${a.conditionName}" is already recorded in your Health Profile — duplicate entry prevented.`,
+          messageEn: `ℹCondition "${a.conditionName}"is already recorded in your Health Profile — duplicate entry prevented.`,
           errorCode: 'duplicate_record',
         };
       }
@@ -1206,7 +1206,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
       const { withAudit, auditEntry } = await commitProfileWithAudit(
         nextProfile,
         `تمت إضافة الحالة الصحية «${a.conditionName}» للملف الصحي.`,
-        `Added patient-reported condition "${a.conditionName}" to Health Profile.`,
+        `Added patient-reported condition "${a.conditionName}"to Health Profile.`,
         null,
         newCond
       );
@@ -1214,7 +1214,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
         success: true,
         actionType: 'add_chronic_condition',
         messageAr: `تمام يا فندم! سجلتلك «${a.conditionName}» في ملفك الصحي بنجاح.`,
-        messageEn: `Saved condition "${a.conditionName}" to your Health Profile (Status: Patient-reported, not clinically verified).`,
+        messageEn: `Saved condition "${a.conditionName}"to your Health Profile (Status: Patient-reported, not clinically verified).`,
         updatedProfile: withAudit,
         auditLogId: auditEntry.id,
       };
@@ -1231,7 +1231,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
           success: false,
           actionType: 'remove_chronic_condition',
           messageAr: `ملقتش «${a.conditionName}» متسجل في الأمراض المزمنة عندك.`,
-          messageEn: `Condition "${a.conditionName}" was not found in your profile.`,
+          messageEn: `Condition "${a.conditionName}"was not found in your profile.`,
           errorCode: 'not_found',
         };
       }
@@ -1244,7 +1244,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
       const { withAudit, auditEntry } = await commitProfileWithAudit(
         nextProfile,
         `تم حذف الحالة الصحية «${a.conditionName}» من الملف الصحي.`,
-        `Removed condition "${a.conditionName}" from Health Profile.`,
+        `Removed condition "${a.conditionName}"from Health Profile.`,
         existingList,
         filtered
       );
@@ -1252,7 +1252,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
         success: true,
         actionType: 'remove_chronic_condition',
         messageAr: `تمام، شيلت «${a.conditionName}» من ملفك الصحي.`,
-        messageEn: `Removed "${a.conditionName}" from your Health Profile.`,
+        messageEn: `Removed "${a.conditionName}"from your Health Profile.`,
         updatedProfile: withAudit,
         auditLogId: auditEntry.id,
       };
@@ -1270,7 +1270,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
           success: false,
           actionType: 'add_allergy',
           messageAr: `ℹحساسيتك من «${a.drugName}» متسجلة عندك قبل كده في ملفك الصحي.`,
-          messageEn: `ℹAllergy to "${a.drugName}" is already recorded in your Health Profile — duplicate prevented.`,
+          messageEn: `ℹAllergy to "${a.drugName}"is already recorded in your Health Profile — duplicate prevented.`,
           errorCode: 'duplicate_record',
         };
       }
@@ -1292,7 +1292,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
       const { withAudit, auditEntry } = await commitProfileWithAudit(
         nextProfile,
         `تم تسجيل حساسية دوائية من «${a.drugName}» (${a.severity}) في الملف الصحي.`,
-        `Recorded drug allergy to "${a.drugName}" (${a.severity}) in Health Profile.`,
+        `Recorded drug allergy to "${a.drugName}"(${a.severity}) in Health Profile.`,
         null,
         newAllergy
       );
@@ -1300,7 +1300,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
         success: true,
         actionType: 'add_allergy',
         messageAr: `تمام، سجلتلك حساسية «${a.drugName}» في ملفك الصحي! من دلوقتي أي دوا هتسأل عليه أو تضيفه هفحصهولك أوتوماتيك ضد الحساسية دي.`,
-        messageEn: `Saved your "${a.drugName}" allergy to your Health Profile. The Medication Safety Engine will automatically screen future medications against this allergy.`,
+        messageEn: `Saved your "${a.drugName}"allergy to your Health Profile. The Medication Safety Engine will automatically screen future medications against this allergy.`,
         updatedProfile: withAudit,
         auditLogId: auditEntry.id,
       };
@@ -1316,7 +1316,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
           success: false,
           actionType: 'remove_allergy',
           messageAr: `ملقتش حساسية باسم «${a.drugName}» متسجلة في ملفك.`,
-          messageEn: `No allergy matching "${a.drugName}" was found in your profile.`,
+          messageEn: `No allergy matching "${a.drugName}"was found in your profile.`,
           errorCode: 'not_found',
         };
       }
@@ -1327,7 +1327,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
       const { withAudit, auditEntry } = await commitProfileWithAudit(
         nextProfile,
         `تم مسح حساسية «${a.drugName}» من الملف الصحي.`,
-        `Removed allergy "${a.drugName}" from Health Profile.`,
+        `Removed allergy "${a.drugName}"from Health Profile.`,
         profile.allergies,
         filtered
       );
@@ -1335,7 +1335,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
         success: true,
         actionType: 'remove_allergy',
         messageAr: `تمام، مسحت حساسية «${a.drugName}» من ملفك الصحي.`,
-        messageEn: `Removed "${a.drugName}" allergy from your Health Profile.`,
+        messageEn: `Removed "${a.drugName}"allergy from your Health Profile.`,
         updatedProfile: withAudit,
         auditLogId: auditEntry.id,
       };
@@ -1385,7 +1385,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
         changedLabelsEn.push(`Emergency: ${a.emergencyContact}`);
       }
       if (a.pregnancyStatus !== undefined) {
-        changedLabelsAr.push(`الحالة: ${a.pregnancyStatus === 'pregnant' ? 'حامل' : a.pregnancyStatus === 'breastfeeding' ? 'مرضع' : 'لا يوجد'}`);
+        changedLabelsAr.push(`الحالة: ${a.pregnancyStatus === 'pregnant'? 'حامل': a.pregnancyStatus === 'breastfeeding'? 'مرضع': 'لا يوجد'}`);
         changedLabelsEn.push(`Pregnancy/Lactation: ${a.pregnancyStatus}`);
       }
       const { withAudit, auditEntry } = await commitProfileWithAudit(
@@ -1398,8 +1398,8 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
       return {
         success: true,
         actionType: 'update_vitals',
-        messageAr: `تمام، حدثتلك بياناتك في الملف الصحي بنجاح (${changedLabelsAr.join(' · ')}).`,
-        messageEn: `Updated your Health Profile successfully (${changedLabelsEn.join(' · ')}).`,
+        messageAr: `تمام، حدثتلك بياناتك في الملف الصحي بنجاح (${changedLabelsAr.join('· ')}).`,
+        messageEn: `Updated your Health Profile successfully (${changedLabelsEn.join('· ')}).`,
         updatedProfile: withAudit,
         auditLogId: auditEntry.id,
       };
@@ -1409,7 +1409,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
       const a = validation.sanitized as AddMedicationArgs;
       const dup = profile.medications.find(
         (m) =>
-          m.status === 'active' &&
+          m.status === 'active'&&
           m.drugName.trim().toLowerCase() === a.drugName.trim().toLowerCase() &&
           m.prescribedDose.trim().toLowerCase() === a.prescribedDose.trim().toLowerCase()
       );
@@ -1418,7 +1418,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
           success: false,
           actionType: 'add_medication',
           messageAr: `ℹالدوا ده «${a.drugName}» متسجل فعلاً في قايمة أدويتك الحالية.`,
-          messageEn: `ℹMedication "${a.drugName}" is already in your active medications list — duplicate prevented.`,
+          messageEn: `ℹMedication "${a.drugName}"is already in your active medications list — duplicate prevented.`,
           errorCode: 'duplicate_record',
         };
       }
@@ -1442,7 +1442,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
       const { withAudit, auditEntry } = await commitProfileWithAudit(
         nextProfile,
         `تمت إضافة الدواء «${a.drugName}» (${newMed.prescribedDose}) لقايمة الأدوية الحالية.`,
-        `Added medication "${a.drugName}" (${newMed.prescribedDose}) to current medication list.`,
+        `Added medication "${a.drugName}"(${newMed.prescribedDose}) to current medication list.`,
         null,
         newMed
       );
@@ -1450,7 +1450,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
         success: true,
         actionType: 'add_medication',
         messageAr: `تمام، ضفتلك «${a.drugName}» (${newMed.prescribedDose}) في قايمة أدويتك الحالية بملفك الصحي.`,
-        messageEn: `Added "${a.drugName}" (${newMed.prescribedDose}) to your active medication list in your Health Profile.`,
+        messageEn: `Added "${a.drugName}"(${newMed.prescribedDose}) to your active medication list in your Health Profile.`,
         updatedProfile: withAudit,
         auditLogId: auditEntry.id,
       };
@@ -1466,7 +1466,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
           success: false,
           actionType: 'remove_medication',
           messageAr: `ملقتش دوا باسم «${a.drugName}» في قايمة أدويتك الحالية.`,
-          messageEn: `Medication "${a.drugName}" was not found in your medications list.`,
+          messageEn: `Medication "${a.drugName}"was not found in your medications list.`,
           errorCode: 'not_found',
         };
       }
@@ -1477,7 +1477,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
       const { withAudit, auditEntry } = await commitProfileWithAudit(
         nextProfile,
         `تم حذف الدواء «${a.drugName}» من قايمة الأدوية.`,
-        `Removed medication "${a.drugName}" from medications list.`,
+        `Removed medication "${a.drugName}"from medications list.`,
         profile.medications,
         filtered
       );
@@ -1485,7 +1485,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
         success: true,
         actionType: 'remove_medication',
         messageAr: `تمام، شيلت «${a.drugName}» من قايمة أدويتك الحالية.`,
-        messageEn: `Removed "${a.drugName}" from your medication list.`,
+        messageEn: `Removed "${a.drugName}"from your medication list.`,
         updatedProfile: withAudit,
         auditLogId: auditEntry.id,
       };
@@ -1529,7 +1529,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
           isOcrUnverified: item.isOcrUnverified,
           verificationStatus: valRes.verificationStatus,
           verifiedByPatient: valRes.verificationStatus === 'verified_by_patient',
-          ...(valRes.verificationStatus === 'verified_by_patient' ? { verifiedAt: nowIso } : {}),
+          ...(valRes.verificationStatus === 'verified_by_patient'? { verifiedAt: nowIso } : {}),
           clarificationFlags: valRes.flags,
           createdAt: nowIso,
           updatedAt: nowIso,
@@ -1588,10 +1588,10 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
           ...p,
           verificationStatus:
             a.newStatus === 'needs_clarification'
-              ? ('needs_clarification' as const)
-              : ('verified_by_patient' as const),
+              ? ('needs_clarification'as const)
+              : ('verified_by_patient'as const),
           verifiedByPatient: a.newStatus === 'verified_by_patient',
-          ...(a.newStatus === 'verified_by_patient' ? { verifiedAt: nowIso } : {}),
+          ...(a.newStatus === 'verified_by_patient'? { verifiedAt: nowIso } : {}),
           updatedAt: nowIso,
         };
       });
@@ -1600,7 +1600,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
       const { withAudit, auditEntry } = await commitProfileWithAudit(
         profile,
         `تم تحديث حالة روشتة «${matchedRx.medicineName}» إلى (${a.newStatus}).`,
-        `Updated prescription status for "${matchedRx.medicineName}" to (${a.newStatus}).`,
+        `Updated prescription status for "${matchedRx.medicineName}"to (${a.newStatus}).`,
         { status: matchedRx.verificationStatus },
         { status: a.newStatus }
       );
@@ -1609,7 +1609,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
         success: true,
         actionType: 'update_prescription_status',
         messageAr: `تمام، حدثتلك حالة روشتة «${matchedRx.medicineName}» بنجاح.`,
-        messageEn: `Updated status for prescription "${matchedRx.medicineName}" successfully.`,
+        messageEn: `Updated status for prescription "${matchedRx.medicineName}"successfully.`,
         updatedProfile: withAudit,
         updatedPrescriptions: nextRxList,
         auditLogId: auditEntry.id,
@@ -1628,7 +1628,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
           success: false,
           actionType: 'create_reminder',
           messageAr: `ℹفي منبه متظبط فعلاً للدوا «${a.medicineName}» في نفس المواعيد (${a.doseTimes.join('، ')}).`,
-          messageEn: `ℹAn active reminder for "${a.medicineName}" at (${a.doseTimes.join(', ')}) already exists — duplicate prevented.`,
+          messageEn: `ℹAn active reminder for "${a.medicineName}"at (${a.doseTimes.join(', ')}) already exists — duplicate prevented.`,
           errorCode: 'duplicate_record',
         };
       }
@@ -1663,7 +1663,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
       saveSchedules(nextSchedules, uid);
       params.onSchedulesUpdated?.(nextSchedules);
 
-      const notifSupported = typeof window !== 'undefined' && 'Notification' in window;
+      const notifSupported = typeof window !== 'undefined'&& 'Notification'in window;
       const notifGranted = notifSupported && Notification.permission === 'granted';
       const notifNoteAr = notifGranted
         ? 'والتنبيهات شغالة على متصفحك.'
@@ -1675,7 +1675,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
       const { withAudit, auditEntry } = await commitProfileWithAudit(
         profile,
         `تم تظبيط جدول تذكير للدواء «${a.medicineName}» في المواعيد (${a.doseTimes.join('، ')}) لمدة ${a.durationDays} أيام.`,
-        `Created medication reminder schedule for "${a.medicineName}" at (${a.doseTimes.join(', ')}) for ${a.durationDays} days.`,
+        `Created medication reminder schedule for "${a.medicineName}"at (${a.doseTimes.join(', ')}) for ${a.durationDays} days.`,
         null,
         { scheduleId, medicineName: a.medicineName, doseTimes: a.doseTimes }
       );
@@ -1685,10 +1685,10 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
         actionType: 'create_reminder',
         messageAr: `ظبطتلك منبه وجدول جرعات «${a.medicineName}» كل يوم الساعة (${a.doseTimes
           .map((t) => formatTime12Hour(t, true))
-          .join(' و ')}) لمدة ${a.durationDays} أيام! ${notifNoteAr}`,
-        messageEn: `Created dose reminder for "${a.medicineName}" at (${a.doseTimes
+          .join('و ')}) لمدة ${a.durationDays} أيام! ${notifNoteAr}`,
+        messageEn: `Created dose reminder for "${a.medicineName}"at (${a.doseTimes
           .map((t) => formatTime12Hour(t, false))
-          .join(' & ')}) for ${a.durationDays} days. ${notifNoteEn}`,
+          .join('& ')}) for ${a.durationDays} days. ${notifNoteEn}`,
         updatedProfile: withAudit,
         updatedSchedules: nextSchedules,
         auditLogId: auditEntry.id,
@@ -1745,7 +1745,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
       const { withAudit, auditEntry } = await commitProfileWithAudit(
         profile,
         `تم تعديل مواعيد تذكير الدواء «${target.medicineName}» إلى (${nextTimes.join('، ')}).`,
-        `Modified reminder schedule for "${target.medicineName}" to (${nextTimes.join(', ')}).`,
+        `Modified reminder schedule for "${target.medicineName}"to (${nextTimes.join(', ')}).`,
         { doseTimes: target.doseTimes },
         { doseTimes: nextTimes }
       );
@@ -1755,10 +1755,10 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
         actionType: 'update_reminder',
         messageAr: `تمام، عدلتلك مواعيد منبه «${target.medicineName}» وبقت الساعة (${nextTimes
           .map((t) => formatTime12Hour(t, true))
-          .join(' و ')}).`,
-        messageEn: `Updated reminder for "${target.medicineName}" to (${nextTimes
+          .join('و ')}).`,
+        messageEn: `Updated reminder for "${target.medicineName}"to (${nextTimes
           .map((t) => formatTime12Hour(t, false))
-          .join(' & ')}).`,
+          .join('& ')}).`,
         updatedProfile: withAudit,
         updatedSchedules: nextSchedules,
         auditLogId: auditEntry.id,
@@ -1825,7 +1825,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
       let nextSchedules = [...schedules];
       let createdScheduleTimesSummaryAr = '';
 
-      if (a.category === 'prescription' && rxList.length > 0 && a.saveExtractedPrescriptions !== false) {
+      if (a.category === 'prescription'&& rxList.length > 0 && a.saveExtractedPrescriptions !== false) {
         const rawFirstAny = (proposal.args as any)?.extractedPrescriptions?.[0];
         const customTimesFromCard: string[] = Array.isArray(rawFirstAny?.doseTimes) ? rawFirstAny.doseTimes : [];
 
@@ -1834,7 +1834,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
           if (!item.medicineName) continue;
           const effFreq = item.frequency || 'twice_daily';
           const effDur = item.durationDays || 7;
-          const defaultStart = effFreq === 'thrice_daily' || effFreq === 'four_times_daily' ? '06:00' : '08:00';
+          const defaultStart = effFreq === 'thrice_daily'|| effFreq === 'four_times_daily'? '06:00': '08:00';
           const effDoseTimes =
             idx === 0 && customTimesFromCard.length > 0
               ? customTimesFromCard
@@ -1913,7 +1913,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
           };
           nextSchedules = [newSchedule, ...nextSchedules];
           if (idx === 0) {
-            createdScheduleTimesSummaryAr = ` وفعّلتلك جدول مواعيد الجرعات اليومي الساعة (${effDoseTimes.map((t) => formatTime12Hour(t, true)).join(' • ')})`;
+            createdScheduleTimesSummaryAr = `وفعّلتلك جدول مواعيد الجرعات اليومي الساعة (${effDoseTimes.map((t) => formatTime12Hour(t, true)).join('• ')})`;
           }
         }
         saveSchedules(nextSchedules, uid);
@@ -1936,7 +1936,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
         unreadableFields: a.unreadableFields,
         ...(linkedRxId ? { linkedPrescriptionId: linkedRxId } : {}),
         verificationStatus:
-          a.unreadableFields.length > 0 ? 'needs_clarification' : 'patient_confirmed',
+          a.unreadableFields.length > 0 ? 'needs_clarification': 'patient_confirmed',
         source: 'patient_upload',
         createdAt: nowIso,
       };
@@ -1949,7 +1949,7 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
       const { withAudit, auditEntry } = await commitProfileWithAudit(
         nextProfile,
         `تم حفظ المستند الطبي «${a.title}» (${a.category}) في حساب المريض.`,
-        `Saved medical document "${a.title}" (${a.category}) to patient account.`,
+        `Saved medical document "${a.title}"(${a.category}) to patient account.`,
         null,
         { id: newDoc.id, title: newDoc.title, category: newDoc.category, uploadedToCloud: uploadOutcome.uploadedToCloud }
       );
@@ -1965,10 +1965,10 @@ export async function executeConfirmedAiAction<K extends AiActionType>(params: {
         success: true,
         actionType: 'save_medical_document',
         messageAr: `تمام، حفظتلك المستند الطبي «${a.title}» في ملفك الصحي${
-          linkedRxId ? ' وربطته برادار الروشتة' + createdScheduleTimesSummaryAr : ''
+          linkedRxId ? 'وربطته برادار الروشتة'+ createdScheduleTimesSummaryAr : ''
         }. ${storageNoteAr}`,
-        messageEn: `Saved medical document "${a.title}" to your Health Profile${
-          linkedRxId ? ' and linked it to Prescription Radar' : ''
+        messageEn: `Saved medical document "${a.title}"to your Health Profile${
+          linkedRxId ? 'and linked it to Prescription Radar': ''
         }. ${storageNoteEn}`,
         updatedProfile: withAudit,
         updatedPrescriptions: nextPrescriptions,
@@ -2027,7 +2027,7 @@ export function executeReadOnlyAiAction(params: {
           messageAr:
             'بص يا سيدي، مفيش أي حساسية أدوية متسجلة في ملفك الصحي لحد دلوقتي.\n\nلو عندك حساسية من أي دوا قولي بس مثلاً: «عندي حساسية من البنسلين» وأنا هسجلهالك فوراً.',
           messageEn:
-            'You currently have no drug allergies documented in your Health Profile.\n\nYou can say, for example: "Add my penicillin allergy" to record one.',
+            'You currently have no drug allergies documented in your Health Profile.\n\nYou can say, for example: "Add my penicillin allergy"to record one.',
         };
       }
       const linesAr = profile.allergies.map(
@@ -2035,7 +2035,7 @@ export function executeReadOnlyAiAction(params: {
           `${i + 1}. ${a.drugName}: الخطورة (${a.severity}) — الأعراض: ${
             a.reportedSymptoms || 'غير محددة'
           } — الحالة: ${
-            a.evidenceStatus === 'clinically_verified' ? 'متأكدة بتحليل طبي ' : 'متسجلة من كلامك'
+            a.evidenceStatus === 'clinically_verified'? 'متأكدة بتحليل طبي ': 'متسجلة من كلامك'
           }`
       );
       const linesEn = profile.allergies.map(
@@ -2043,7 +2043,7 @@ export function executeReadOnlyAiAction(params: {
           `${i + 1}. ${a.drugName}: Severity (${a.severity}) — Symptoms: ${
             a.reportedSymptoms || 'Unspecified'
           } — Status: ${
-            a.evidenceStatus === 'clinically_verified' ? 'Clinically Verified ' : 'Patient-Reported'
+            a.evidenceStatus === 'clinically_verified'? 'Clinically Verified ': 'Patient-Reported'
           }`
       );
       return {
@@ -2063,7 +2063,7 @@ export function executeReadOnlyAiAction(params: {
           messageAr:
             'مفيش أدوية متسجلة في قايمتك الحالية دلوقتي.\n\nلو ماشي على أي دوا قولي مثلاً: «باخد أوجمنتين 1 جرام مرتين في اليوم» أو ارفع صورة الروشتة من زرار وأنا أضيفهولك.',
           messageEn:
-            'You have no active medications recorded in your Health Profile or Dose Tracker.\n\nYou can add one by saying "Add Augmentin 1g to my medication list" or by uploading a prescription image via .',
+            'You have no active medications recorded in your Health Profile or Dose Tracker.\n\nYou can add one by saying "Add Augmentin 1g to my medication list"or by uploading a prescription image via .',
         };
       }
       const linesAr: string[] = [];
@@ -2086,12 +2086,12 @@ export function executeReadOnlyAiAction(params: {
         linesAr.push(
           `• منبه وجدول شغال: ${s.medicineName} (${s.prescribedDose}) — مواعيده: ${s.doseTimes
             .map((t) => formatTime12Hour(t, true))
-            .join(' و ')}`
+            .join('و ')}`
         );
         linesEn.push(
           `• Active Schedule: ${s.medicineName} (${s.prescribedDose}) — Dose times: ${s.doseTimes
             .map((t) => formatTime12Hour(t, false))
-            .join(' & ')}`
+            .join('& ')}`
         );
       });
       return {
@@ -2215,7 +2215,7 @@ export function executeReadOnlyAiAction(params: {
       const summaryAr = [
         `ده ملخص كامل لملفك الصحي المتسجل معانا يا فندم:`,
         `• البيانات الشخصية: الاسم (${profile.displayName || 'مش متسجل'}) · السن (${profile.age || '—'}) · الوزن (${
-          profile.weightKg ? `${profile.weightKg} كجم` : '—'
+          profile.weightKg ? `${profile.weightKg} كجم`: '—'
         }) · فصيلة الدم (${profile.bloodType || '—'})`,
         `• الأمراض المزمنة والحالات الصحية (${chronics.length}): ${
           chronics.length > 0 ? chronics.join('، ') : 'الحمد لله مفيش حاجة متسجلة'
@@ -2236,10 +2236,10 @@ export function executeReadOnlyAiAction(params: {
       const summaryEn = [
         `Your Complete Health Profile Summary:`,
         `• Vitals & Identity: Name (${profile.displayName || 'Not set'}) · Age (${profile.age || '—'}) · Weight (${
-          profile.weightKg ? `${profile.weightKg} kg` : '—'
+          profile.weightKg ? `${profile.weightKg} kg`: '—'
         }) · Blood Type (${profile.bloodType || '—'})`,
         `• Chronic Conditions (${chronics.length}): ${
-          chronics.length > 0 ? chronics.join(', ') + ' (Patient-reported)' : 'None recorded'
+          chronics.length > 0 ? chronics.join(', ') + '(Patient-reported)': 'None recorded'
         }`,
         `• Documented Allergies (${profile.allergies.length}): ${
           profile.allergies.length > 0

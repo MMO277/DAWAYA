@@ -120,15 +120,15 @@ export function answerFromSiteData(question: string, ctx: LocalAnswerContext): L
     }
     const lines = list
       .slice(0, 6)
-      .map((p) => `• ${p.name}${p.city ? ` — ${p.city}` : ''}: توصيل ${p.deliveryFee} ج.م`);
-    return { intent: 'pharmacy_list', text: `الصيدليات المتاحة دلوقتي:\n${lines.join('\n')}` };
+      .map((p) => `• ${p.name}${p.city ? `— ${p.city}`: ''}: توصيل ${p.deliveryFee} ج.م`);
+    return { intent: 'pharmacy_list', text: `الصيدليات المتاحة دلوقتي:\n${lines.join('\n')}`};
   }
 
   // 3. The price the site itself shows for a medicine.
   if (/(سعر|بكام|كم سعر)/.test(q) && ctx.cataloguePrice) {
     const hit = ctx.cataloguePrice(raw);
     if (hit && hit.price) {
-      return { intent: 'price', text: `السعر الرسمي المسجل في دليل دوايا لـ ${hit.name}: ${hit.price} ج.م. سعر الصيدلية ممكن يختلف لو فيه خصم أو عرض.` };
+      return { intent: 'price', text: `السعر الرسمي المسجل في دليل دوايا لـ ${hit.name}: ${hit.price} ج.م. سعر الصيدلية ممكن يختلف لو فيه خصم أو عرض.`};
     }
   }
 

@@ -12,7 +12,7 @@ interface Stat {
 const STATS: Stat[] = [
   {
     value: 1270000,
-    unit: { ar: 'حالة', en: 'deaths', de: 'Todesfälle', fr: 'décès', es: 'muertes' },
+    unit: { ar: 'حالة', en: 'deaths', de: 'Todesfälle', fr: 'décès', es: 'muertes'},
     label: {
       ar: 'وفاة سنويًا مباشرةً بسبب مقاومة المضادات الحيوية',
       en: 'deaths every year directly caused by antibiotic resistance',
@@ -30,7 +30,7 @@ const STATS: Stat[] = [
   },
   {
     value: 4950000,
-    unit: { ar: 'حالة', en: 'deaths', de: 'Todesfälle', fr: 'décès', es: 'muertes' },
+    unit: { ar: 'حالة', en: 'deaths', de: 'Todesfälle', fr: 'décès', es: 'muertes'},
     label: {
       ar: 'وفاة سنويًا مرتبطة بعدوى مقاومة للمضادات الحيوية',
       en: 'deaths per year associated with antibiotic-resistant infections',
@@ -48,7 +48,7 @@ const STATS: Stat[] = [
   },
   {
     value: 70,
-    unit: { ar: '%', en: '%', de: '%', fr: '%', es: '%' },
+    unit: { ar: '%', en: '%', de: '%', fr: '%', es: '%'},
     label: {
       ar: 'من الوفيات الناجمة عن المقاومة تحدث في البلدان المنخفضة والمتوسطة الدخل',
       en: 'of resistance-related deaths occur in low- and middle-income countries',
@@ -128,10 +128,10 @@ export default function ResistanceCounter() {
       <h2 className="rc-title">
         {tr(
           lang,
-          '🦠 مقاومة المضادات الحيوية — أرقام حقيقية',
-          '🦠 Antibiotic Resistance — Real Numbers',
-          '🦠 Antibiorésistance — Chiffres Mondiaux Réels',
-          '🦠 Resistencia a los Antibióticos — Cifras Reales'
+ 'مقاومة المضادات الحيوية — أرقام حقيقية',
+ 'Antibiotic Resistance — Real Numbers',
+ 'Antibiorésistance — Chiffres Mondiaux Réels',
+ 'Resistencia a los Antibióticos — Cifras Reales'
         )}
       </h2>
       <p className="rc-sub">

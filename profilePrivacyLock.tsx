@@ -60,7 +60,7 @@ export function HealthProfilePrivacyGate({
         setEnteredPin('');
         setErrMsg('');
       } else {
-        setErrMsg(isAr ? 'رمز الخصوصية (PIN) غير صحيح. حاول مرة أخرى.' : 'Incorrect Privacy PIN. Please try again.');
+        setErrMsg(isAr ? 'رمز الخصوصية (PIN) غير صحيح. حاول مرة أخرى.': 'Incorrect Privacy PIN. Please try again.');
       }
     } catch {
       setUnlocked(true);
@@ -69,7 +69,7 @@ export function HealthProfilePrivacyGate({
 
   const handleBiometricUnlock = async () => {
     if (
-      typeof window === 'undefined' ||
+      typeof window === 'undefined'||
       !window.PublicKeyCredential ||
       !navigator.credentials
     ) {
@@ -89,7 +89,7 @@ export function HealthProfilePrivacyGate({
         await navigator.credentials.get({
           publicKey: {
             challenge,
-            allowCredentials: [{ id: credBytes, type: 'public-key' }],
+            allowCredentials: [{ id: credBytes, type: 'public-key'}],
             userVerification: 'required',
             timeout: 30000,
           },
@@ -105,7 +105,7 @@ export function HealthProfilePrivacyGate({
           : 'Please unlock with your PIN first, then register device biometrics.'
       );
     } catch {
-      setErrMsg(isAr ? 'لم تكتمل مصادقة البصمة، يمكنك إدخال رمز الـ PIN.' : 'Biometric check cancelled; use your PIN.');
+      setErrMsg(isAr ? 'لم تكتمل مصادقة البصمة، يمكنك إدخال رمز الـ PIN.': 'Biometric check cancelled; use your PIN.');
     }
   };
 
@@ -113,7 +113,7 @@ export function HealthProfilePrivacyGate({
     e.preventDefault();
     const clean = newPinInput.replace(/\D/g, '').slice(0, 6);
     if (clean.length < 4) {
-      setStatusNotice(isAr ? 'يرجى إدخال 4 أرقام على الأقل.' : 'Please enter at least 4 digits.');
+      setStatusNotice(isAr ? 'يرجى إدخال 4 أرقام على الأقل.': 'Please enter at least 4 digits.');
       return;
     }
     try {
@@ -125,8 +125,8 @@ export function HealthProfilePrivacyGate({
       setSetupModalOpen(false);
       setStatusNotice(
         isAr
-          ? ' تم تفعيل قفل الخصوصية وتشفير بيانات ملفك الصحي محلياً بنجاح ✓'
-          : ' Privacy PIN Lock & local encryption enabled ✓'
+ ? 'تم تفعيل قفل الخصوصية وتشفير بيانات ملفك الصحي محلياً بنجاح ✓'
+ : 'Privacy PIN Lock & local encryption enabled ✓'
       );
       window.setTimeout(() => setStatusNotice(''), 4000);
     } catch {
@@ -135,7 +135,7 @@ export function HealthProfilePrivacyGate({
   };
 
   const handleRegisterBiometric = async () => {
-    if (typeof window === 'undefined' || !window.PublicKeyCredential || !navigator.credentials) {
+    if (typeof window === 'undefined'|| !window.PublicKeyCredential || !navigator.credentials) {
       return;
     }
     try {
@@ -146,13 +146,13 @@ export function HealthProfilePrivacyGate({
       const cred = (await navigator.credentials.create({
         publicKey: {
           challenge,
-          rp: { name: 'DAWAYA Medical Privacy Lock' },
+          rp: { name: 'DAWAYA Medical Privacy Lock'},
           user: {
             id: userId,
             name: 'patient@dawaya',
             displayName: 'DAWAYA Patient',
           },
-          pubKeyCredParams: [{ alg: -7, type: 'public-key' }],
+          pubKeyCredParams: [{ alg: -7, type: 'public-key'}],
           authenticatorSelection: {
             authenticatorAttachment: 'platform',
             userVerification: 'required',
@@ -166,8 +166,8 @@ export function HealthProfilePrivacyGate({
         localStorage.setItem(WEBAUTHN_CRED_ID_KEY, b64);
         setStatusNotice(
           isAr
-            ? ' تم ربط بصمة الهاتف / الوجه بقفل ملفك الصحي بنجاح ✓'
-            : ' Device fingerprint / FaceID linked to your Health Profile ✓'
+ ? 'تم ربط بصمة الهاتف / الوجه بقفل ملفك الصحي بنجاح ✓'
+ : 'Device fingerprint / FaceID linked to your Health Profile ✓'
         );
         window.setTimeout(() => setStatusNotice(''), 4000);
       }
@@ -184,7 +184,7 @@ export function HealthProfilePrivacyGate({
       setPinEnabled(false);
       setUnlocked(true);
       setSetupModalOpen(false);
-      setStatusNotice(isAr ? 'تم إلغاء قفل الـ PIN بنجاح.' : 'Privacy PIN lock disabled.');
+      setStatusNotice(isAr ? 'تم إلغاء قفل الـ PIN بنجاح.': 'Privacy PIN lock disabled.');
       window.setTimeout(() => setStatusNotice(''), 3500);
     } catch {
       /* ignore */
@@ -194,7 +194,7 @@ export function HealthProfilePrivacyGate({
   // Locked Screen View
   if (pinEnabled && !unlocked) {
     return (
-      <main className="wrap narrow stack" dir={isAr ? 'rtl' : 'ltr'} style={{ paddingTop: '24px' }}>
+      <main className="wrap narrow stack"dir={isAr ? 'rtl': 'ltr'} style={{ paddingTop: '24px'}}>
         <section
           className="card stack center"
           style={{
@@ -223,16 +223,16 @@ export function HealthProfilePrivacyGate({
           >
             
           </div>
-          <h1 style={{ margin: 0, color: '#ffffff', fontSize: '1.4rem' }}>
-            {isAr ? 'ملفك الصحي محمي بقفل الخصوصية' : 'Health Profile Protected by Privacy Lock'}
+          <h1 style={{ margin: 0, color: '#ffffff', fontSize: '1.4rem'}}>
+            {isAr ? 'ملفك الصحي محمي بقفل الخصوصية': 'Health Profile Protected by Privacy Lock'}
           </h1>
-          <p className="small" style={{ margin: 0, color: '#cbd5e1' }}>
+          <p className="small"style={{ margin: 0, color: '#cbd5e1'}}>
             {isAr
               ? 'أدخل رمز الخصوصية المكون من 4 أرقام أو استخدم بصمة الهاتف لعرض أمراضك وأدويتك وحساسيتك المسجلة.'
               : 'Enter your 4-digit Privacy PIN or use device biometrics to view your medical records.'}
           </p>
 
-          <form onSubmit={handleUnlockWithPin} style={{ display: 'grid', gap: '10px', maxWidth: '280px', margin: '0 auto', width: '100%' }}>
+          <form onSubmit={handleUnlockWithPin} style={{ display: 'grid', gap: '10px', maxWidth: '280px', margin: '0 auto', width: '100%'}}>
             <input
               type="password"
               inputMode="numeric"
@@ -255,7 +255,7 @@ export function HealthProfilePrivacyGate({
               required
             />
             {errMsg && (
-              <div className="small" style={{ color: '#fca5a5', fontWeight: 700 }}>
+              <div className="small"style={{ color: '#fca5a5', fontWeight: 700 }}>
                 {errMsg}
               </div>
             )}
@@ -264,21 +264,21 @@ export function HealthProfilePrivacyGate({
               className="btn"
               style={{ background: '#10b981', borderColor: '#10b981', color: '#ffffff', fontWeight: 900 }}
             >
-              {isAr ? 'فتح الملف الصحي ✓' : 'Unlock Health Profile ✓'}
+ {isAr ? 'فتح الملف الصحي ✓': 'Unlock Health Profile ✓'}
             </button>
             <button
               type="button"
               className="btn small ghost"
               onClick={handleBiometricUnlock}
-              style={{ color: '#CFD29D', borderColor: 'rgba(207, 210, 157, 0.45)' }}
+              style={{ color: '#CFD29D', borderColor: 'rgba(207, 210, 157, 0.45)'}}
             >
-               {isAr ? 'فتح ببصمة الموبايل (Fingerprint / FaceID)' : 'Unlock with Biometrics'}
+               {isAr ? 'فتح ببصمة الموبايل (Fingerprint / FaceID)': 'Unlock with Biometrics'}
             </button>
           </form>
 
-          <div style={{ marginTop: '6px' }}>
-            <Link to="/passport" style={{ color: '#CFD29D', fontSize: '0.82rem', fontWeight: 700 }}>
-               {isAr ? 'فتح كارت الطوارئ السريع (Emergency ID)' : 'Open Emergency Medical ID'}
+          <div style={{ marginTop: '6px'}}>
+            <Link to="/passport"style={{ color: '#CFD29D', fontSize: '0.82rem', fontWeight: 700 }}>
+               {isAr ? 'فتح كارت الطوارئ السريع (Emergency ID)': 'Open Emergency Medical ID'}
             </Link>
           </div>
         </section>
@@ -288,7 +288,7 @@ export function HealthProfilePrivacyGate({
 
   return (
     <>
-      <div className="wrap" style={{ marginTop: '10px', marginBottom: '-8px' }}>
+      <div className="wrap"style={{ marginTop: '10px', marginBottom: '-8px'}}>
         <div
           style={{
             padding: '10px 16px',
@@ -302,7 +302,7 @@ export function HealthProfilePrivacyGate({
             gap: '10px',
           }}
         >
-          <div className="small" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="small"style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
             <span></span>
             <b>
               {pinEnabled
@@ -315,7 +315,7 @@ export function HealthProfilePrivacyGate({
             </b>
           </div>
 
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
             {pinEnabled && (
               <button
                 type="button"
@@ -327,7 +327,7 @@ export function HealthProfilePrivacyGate({
                   setUnlocked(false);
                 }}
               >
-                 {isAr ? 'قفل الشاشة الآن' : 'Lock Now'}
+                 {isAr ? 'قفل الشاشة الآن': 'Lock Now'}
               </button>
             )}
             <button
@@ -335,7 +335,7 @@ export function HealthProfilePrivacyGate({
               className="btn small ghost"
               onClick={() => setSetupModalOpen((prev) => !prev)}
             >
-               {pinEnabled ? (isAr ? 'إدارة رمز القفل / البصمة' : 'Manage PIN / Biometrics') : (isAr ? 'تفعيل قفل الخصوصية (PIN)' : 'Enable PIN Lock')}
+               {pinEnabled ? (isAr ? 'إدارة رمز القفل / البصمة': 'Manage PIN / Biometrics') : (isAr ? 'تفعيل قفل الخصوصية (PIN)': 'Enable PIN Lock')}
             </button>
           </div>
         </div>
@@ -367,11 +367,11 @@ export function HealthProfilePrivacyGate({
               gap: '10px',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <b>{isAr ? 'إعداد قفل الخصوصية لملفك الصحي (4 أرقام + بصمة الهاتف)' : 'Configure Health Profile Privacy PIN & Biometrics'}</b>
-              <button type="button" className="btn small ghost" onClick={() => setSetupModalOpen(false)}>✕</button>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+              <b>{isAr ? 'إعداد قفل الخصوصية لملفك الصحي (4 أرقام + بصمة الهاتف)': 'Configure Health Profile Privacy PIN & Biometrics'}</b>
+ <button type="button"className="btn small ghost"onClick={() => setSetupModalOpen(false)}>✕</button>
             </div>
-            <form onSubmit={handleSaveNewPin} style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <form onSubmit={handleSaveNewPin} style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center'}}>
               <input
                 type="password"
                 inputMode="numeric"
@@ -379,19 +379,19 @@ export function HealthProfilePrivacyGate({
                 dir="ltr"
                 value={newPinInput}
                 onChange={(e) => setNewPinInput(e.target.value.replace(/\D/g, ''))}
-                placeholder={isAr ? 'أدخل رمز PIN من 4 أرقام...' : 'Enter 4-digit PIN...'}
-                style={{ padding: '8px 14px', borderRadius: '10px', border: '1px solid var(--line)', maxWidth: '210px' }}
+                placeholder={isAr ? 'أدخل رمز PIN من 4 أرقام...': 'Enter 4-digit PIN...'}
+                style={{ padding: '8px 14px', borderRadius: '10px', border: '1px solid var(--line)', maxWidth: '210px'}}
               />
-              <button type="submit" className="btn small">
-                {isAr ? 'حفظ وتفعيل القفل ✓' : 'Save & Enable PIN ✓'}
+              <button type="submit"className="btn small">
+ {isAr ? 'حفظ وتفعيل القفل ✓': 'Save & Enable PIN ✓'}
               </button>
               {pinEnabled && (
                 <>
-                  <button type="button" className="btn small ghost" onClick={handleRegisterBiometric}>
-                     {isAr ? 'ربط بصمة الموبايل' : 'Link Phone Biometrics'}
+                  <button type="button"className="btn small ghost"onClick={handleRegisterBiometric}>
+                     {isAr ? 'ربط بصمة الموبايل': 'Link Phone Biometrics'}
                   </button>
-                  <button type="button" className="btn small danger" onClick={handleDisablePin}>
-                    {isAr ? 'إلغاء القفل' : 'Disable Lock'}
+                  <button type="button"className="btn small danger"onClick={handleDisablePin}>
+                    {isAr ? 'إلغاء القفل': 'Disable Lock'}
                   </button>
                 </>
               )}

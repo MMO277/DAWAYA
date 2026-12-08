@@ -79,8 +79,8 @@ export default function OwnerVisionHub({
         displayName: '',
         email: '',
         photoURL: '',
-        role: 'patient' as CanonicalRole,
-        roles: ['patient' as CanonicalRole],
+        role: 'patient'as CanonicalRole,
+        roles: ['patient'as CanonicalRole],
         lastLoginAt: new Date().toISOString(),
         isOnline: true,
       };
@@ -206,7 +206,7 @@ export default function OwnerVisionHub({
     const totalSalesEgp = ordersRevenue > 0 ? ordersRevenue + Math.round(inventoryValue * 0.35) : Math.max(148500, inventoryValue);
     const activeOrdersCount = orders.length;
     const shortageItems = inventory.filter(
-      (i) => i.stockStatus === 'low_stock' || i.stockStatus === 'out_of_stock' || (i.quantityPacks !== null && i.quantityPacks <= i.lowStockThreshold)
+      (i) => i.stockStatus === 'low_stock'|| i.stockStatus === 'out_of_stock'|| (i.quantityPacks !== null && i.quantityPacks <= i.lowStockThreshold)
     );
 
     return {
@@ -288,7 +288,7 @@ export default function OwnerVisionHub({
   const handleOpenAssignModal = (targetUser?: LiveUserCardItem) => {
     if (targetUser) {
       setAssignModalUser(targetUser);
-      setSelectedRole(targetUser.role === 'patient' ? 'pharmacy_owner' : targetUser.role);
+      setSelectedRole(targetUser.role === 'patient'? 'pharmacy_owner': targetUser.role);
       if (targetUser.pharmacyId) setSelectedPharmacyId(targetUser.pharmacyId);
       setManualUidInput(targetUser.uid);
       setManualEmailInput(targetUser.email);
@@ -337,14 +337,14 @@ export default function OwnerVisionHub({
         pharmacyNameAr: isPharmRole
           ? matchedPartner?.nameAr || 'صيدلية دوايا النموذجية — المنصورة'
           : undefined,
-        regionId: selectedRole === 'regional_manager' ? selectedRegionId : undefined,
+        regionId: selectedRole === 'regional_manager'? selectedRegionId : undefined,
         reason: 'Assigned from Owner Vision Live Users Card',
       });
 
       setStatusBanner(
         isAr
-          ? `تم تعيين صلاحية (${ROLE_DEFINITIONS[selectedRole].nameAr}) للمستخدم (${manualNameInput || targetUid}) بنجاح ✓`
-          : `Assigned (${ROLE_DEFINITIONS[selectedRole].nameEn}) to (${manualNameInput || targetUid}) ✓`
+ ? `تم تعيين صلاحية (${ROLE_DEFINITIONS[selectedRole].nameAr}) للمستخدم (${manualNameInput || targetUid}) بنجاح ✓`
+ : `Assigned (${ROLE_DEFINITIONS[selectedRole].nameEn}) to (${manualNameInput || targetUid}) ✓`
       );
       setAssignModalUser(null);
       await loadLiveLoggedUsers();
@@ -361,14 +361,14 @@ export default function OwnerVisionHub({
 
   return (
     <section
-      dir={isAr ? 'rtl' : 'ltr'}
+      dir={isAr ? 'rtl': 'ltr'}
       style={{
         display: 'grid',
         gap: '18px',
         padding: '6px 0 18px',
       }}
     >
-      {/* Top Bar: Title "رؤية مالك المنصة" + Instant Mode Vision Flipper */}
+      {/* Top Bar: Title "رؤية مالك المنصة"+ Instant Mode Vision Flipper */}
       <div
         style={{
           display: 'flex',
@@ -390,7 +390,7 @@ export default function OwnerVisionHub({
           >
             {tr(lang, 'رؤية مالك المنصة', 'Platform Owner Vision')}
           </h1>
-          <p className="small muted" style={{ margin: '2px 0 0' }}>
+          <p className="small muted"style={{ margin: '2px 0 0'}}>
             {tr(
               lang,
               'متابعة لحظية للمبيعات، المستخدمين المسجلين، الطلبات النشطة، ونواقص الأدوية بالصيدليات',
@@ -421,14 +421,14 @@ export default function OwnerVisionHub({
               padding: '6px 14px',
               borderRadius: '999px',
               border: 'none',
-              background: activeMode === 'admin' ? '#CFD29D' : 'transparent',
-              color: activeMode === 'admin' ? '#0D1F38' : '#ffffff',
+              background: activeMode === 'admin'? '#CFD29D': 'transparent',
+              color: activeMode === 'admin'? '#0D1F38': '#ffffff',
               fontWeight: 800,
               fontSize: '0.8rem',
               cursor: 'pointer',
             }}
           >
-            {isAr ? 'رؤية مالك المنصة' : 'Owner Vision'}
+            {isAr ? 'رؤية مالك المنصة': 'Owner Vision'}
           </button>
           <button
             type="button"
@@ -440,14 +440,14 @@ export default function OwnerVisionHub({
               padding: '6px 14px',
               borderRadius: '999px',
               border: 'none',
-              background: activeMode === 'pharmacy' ? '#10b981' : 'transparent',
+              background: activeMode === 'pharmacy'? '#10b981': 'transparent',
               color: '#ffffff',
               fontWeight: 800,
               fontSize: '0.8rem',
               cursor: 'pointer',
             }}
           >
-            {isAr ? 'غرفة صاحب الصيدلية' : 'Pharmacy Vision'}
+            {isAr ? 'غرفة صاحب الصيدلية': 'Pharmacy Vision'}
           </button>
           <button
             type="button"
@@ -459,14 +459,14 @@ export default function OwnerVisionHub({
               padding: '6px 14px',
               borderRadius: '999px',
               border: 'none',
-              background: activeMode === 'patient' ? '#10b981' : 'transparent',
+              background: activeMode === 'patient'? '#10b981': 'transparent',
               color: '#cbd5e1',
               fontWeight: 700,
               fontSize: '0.8rem',
               cursor: 'pointer',
             }}
           >
-            {isAr ? 'وضع المريض' : 'Patient Mode'}
+            {isAr ? 'وضع المريض': 'Patient Mode'}
           </button>
         </div>
       </div>
@@ -518,17 +518,17 @@ export default function OwnerVisionHub({
               gap: '8px',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px'}}>
               <span style={{ color: '#f8fafc', fontSize: '0.92rem', fontWeight: 700 }}>
-                {isAr ? 'المستخدمون المسجلون:' : 'Registered Users:'}
+                {isAr ? 'المستخدمون المسجلون:': 'Registered Users:'}
               </span>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CFD29D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                <circle cx="8.5" cy="7" r="4" />
-                <polyline points="17 11 19 13 23 9" />
+              <svg width="22"height="22"viewBox="0 0 24 24"fill="none"stroke="#CFD29D"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="8.5"cy="7"r="4"/>
+                <polyline points="17 11 19 13 23 9"/>
               </svg>
             </div>
-            <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#CFD29D', letterSpacing: '0.02em' }}>
+            <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#CFD29D', letterSpacing: '0.02em'}}>
               {kpiStats.registeredUsersCount.toLocaleString()}
             </div>
           </div>
@@ -547,19 +547,19 @@ export default function OwnerVisionHub({
               gap: '8px',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px'}}>
               <span style={{ color: '#f8fafc', fontSize: '0.92rem', fontWeight: 700 }}>
-                {isAr ? 'إجمالي المبيعات:' : 'Total Sales:'}
+                {isAr ? 'إجمالي المبيعات:': 'Total Sales:'}
               </span>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-                <polyline points="17 6 23 6 23 12" />
+              <svg width="22"height="22"viewBox="0 0 24 24"fill="none"stroke="#10b981"strokeWidth="2.4"strokeLinecap="round"strokeLinejoin="round">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                <polyline points="17 6 23 6 23 12"/>
               </svg>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ color: '#10b981', fontSize: '1rem' }}>▲</span>
-              <span style={{ fontSize: '1.75rem', fontWeight: 900, color: '#CFD29D' }}>
-                {kpiStats.totalSalesEgp.toLocaleString()} <small style={{ fontSize: '0.95rem' }}>{isAr ? 'ج.م' : 'EGP'}</small>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
+              <span style={{ color: '#10b981', fontSize: '1rem'}}>▲</span>
+              <span style={{ fontSize: '1.75rem', fontWeight: 900, color: '#CFD29D'}}>
+                {kpiStats.totalSalesEgp.toLocaleString()} <small style={{ fontSize: '0.95rem'}}>{isAr ? 'ج.م': 'EGP'}</small>
               </span>
             </div>
           </div>
@@ -572,24 +572,24 @@ export default function OwnerVisionHub({
               border: '1.5px solid #CFD29D',
               borderRadius: '18px',
               padding: '16px 18px',
-              cursor: onOpenFullAdminTab ? 'pointer' : 'default',
+              cursor: onOpenFullAdminTab ? 'pointer': 'default',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
               gap: '8px',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px'}}>
               <span style={{ color: '#f8fafc', fontSize: '0.92rem', fontWeight: 700 }}>
-                {isAr ? 'نواقص السوق:' : 'Market Shortages:'}
+                {isAr ? 'نواقص السوق:': 'Market Shortages:'}
               </span>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CFD29D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                <line x1="12" y1="9" x2="12" y2="13" />
-                <line x1="12" y1="17" x2="12.01" y2="17" />
+              <svg width="22"height="22"viewBox="0 0 24 24"fill="none"stroke="#CFD29D"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12"y1="9"x2="12"y2="13"/>
+                <line x1="12"y1="17"x2="12.01"y2="17"/>
               </svg>
             </div>
-            <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#CFD29D' }}>
+            <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#CFD29D'}}>
               {kpiStats.shortageCount}
             </div>
           </div>
@@ -602,33 +602,33 @@ export default function OwnerVisionHub({
               border: '1.5px solid #CFD29D',
               borderRadius: '18px',
               padding: '16px 18px',
-              cursor: onOpenFullAdminTab ? 'pointer' : 'default',
+              cursor: onOpenFullAdminTab ? 'pointer': 'default',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
               gap: '8px',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px'}}>
               <span style={{ color: '#f8fafc', fontSize: '0.92rem', fontWeight: 700 }}>
-                {isAr ? 'الطلبات النشطة:' : 'Active Orders:'}
+                {isAr ? 'الطلبات النشطة:': 'Active Orders:'}
               </span>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CFD29D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
+              <svg width="22"height="22"viewBox="0 0 24 24"fill="none"stroke="#CFD29D"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16"y1="13"x2="8"y2="13"/>
+                <line x1="16"y1="17"x2="8"y2="17"/>
               </svg>
             </div>
-            <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#CFD29D' }}>
+            <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#CFD29D'}}>
               {kpiStats.activeOrdersCount}
             </div>
           </div>
         </div>
       </div>
 
-      {/* 2. EXACT DESIGN 1: "الناس اللي سجلت دخول مؤخراً (Live Users)" */}
-      <div style={{ display: 'grid', gap: '12px' }}>
+      {/* 2. EXACT DESIGN 1: "الناس اللي سجلت دخول مؤخراً (Live Users)"*/}
+      <div style={{ display: 'grid', gap: '12px'}}>
         <div
           style={{
             display: 'flex',
@@ -638,16 +638,16 @@ export default function OwnerVisionHub({
             gap: '10px',
           }}
         >
-          <h2 style={{ margin: 0, fontSize: '1.22rem', fontWeight: 900, color: 'var(--text, #0D1F38)' }}>
-            {isAr ? 'الناس اللي سجلت دخول مؤخراً (Live Users)' : 'Recently Signed-In Users (Live Users)'}
+          <h2 style={{ margin: 0, fontSize: '1.22rem', fontWeight: 900, color: 'var(--text, #0D1F38)'}}>
+            {isAr ? 'الناس اللي سجلت دخول مؤخراً (Live Users)': 'Recently Signed-In Users (Live Users)'}
           </h2>
 
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap'}}>
             <input
               type="search"
               value={searchUserQ}
               onChange={(e) => setSearchUserQ(e.target.value)}
-              placeholder={isAr ? 'ابحث بالاسم أو الإيميل...' : 'Search name or email...'}
+              placeholder={isAr ? 'ابحث بالاسم أو الإيميل...': 'Search name or email...'}
               style={{
                 padding: '7px 14px',
                 borderRadius: '999px',
@@ -670,17 +670,17 @@ export default function OwnerVisionHub({
                 cursor: 'pointer',
               }}
             >
-              + {isAr ? 'تعيين صلاحية بالـ UID' : 'Assign by UID'}
+              + {isAr ? 'تعيين صلاحية بالـ UID': 'Assign by UID'}
             </button>
           </div>
         </div>
 
         {loadingUsers ? (
-          <div className="card center" style={{ padding: '24px' }}>
-            {isAr ? 'جارٍ تحميل الحسابات المسجلة...' : 'Loading signed-in users...'}
+          <div className="card center"style={{ padding: '24px'}}>
+            {isAr ? 'جارٍ تحميل الحسابات المسجلة...': 'Loading signed-in users...'}
           </div>
         ) : (
-          <div style={{ display: 'grid', gap: '10px' }}>
+          <div style={{ display: 'grid', gap: '10px'}}>
             {filteredLiveUsers.slice(0, 12).map((u) => {
               const roleBadge = ROLE_DEFINITIONS[u.role]?.badge || 'PATIENT';
               return (
@@ -700,7 +700,7 @@ export default function OwnerVisionHub({
                   }}
                 >
                   {/* Right Side (in RTL): Circular Avatar with Emerald Ring + Name & Email */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px'}}>
                     <div
                       style={{
                         width: '48px',
@@ -739,7 +739,7 @@ export default function OwnerVisionHub({
                     </div>
 
                     <div>
-                      <div style={{ fontWeight: 900, fontSize: '0.98rem', color: 'var(--text, #0f172a)' }}>
+                      <div style={{ fontWeight: 900, fontSize: '0.98rem', color: 'var(--text, #0f172a)'}}>
                         {u.displayName}
                       </div>
                       <div
@@ -753,15 +753,15 @@ export default function OwnerVisionHub({
                         {u.email || `UID: ${u.uid.slice(0, 12)}...`}
                       </div>
                       {u.pharmacyNameAr && (
-                        <div style={{ fontSize: '0.75rem', color: '#059669', fontWeight: 700, marginTop: '2px' }}>
+                        <div style={{ fontSize: '0.75rem', color: '#059669', fontWeight: 700, marginTop: '2px'}}>
                           {u.pharmacyNameAr}
                         </div>
                       )}
                     </div>
                   </div>
 
-                  {/* Left Side (in RTL): Glowing Green "متصل الآن" Badge + Gold "تعيين صيدلية / صلاحية" Button */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                  {/* Left Side (in RTL): Glowing Green "متصل الآن"Badge + Gold "تعيين صيدلية / صلاحية"Button */}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap'}}>
                     <span
                       style={{
                         padding: '5px 12px',
@@ -777,7 +777,7 @@ export default function OwnerVisionHub({
                         ? isAr
                           ? 'متصل الآن'
                           : 'Online Now'
-                        : `${isAr ? 'متصل' : 'Online'} • ${roleBadge}`}
+                        : `${isAr ? 'متصل': 'Online'} • ${roleBadge}`}
                     </span>
 
                     <button
@@ -795,7 +795,7 @@ export default function OwnerVisionHub({
                         boxShadow: '0 3px 8px rgba(13, 31, 56, 0.12)',
                       }}
                     >
-                      {isAr ? 'تعيين صيدلية / صلاحية' : 'Assign Pharmacy / Role'}
+                      {isAr ? 'تعيين صيدلية / صلاحية': 'Assign Pharmacy / Role'}
                     </button>
                   </div>
                 </div>
@@ -805,7 +805,7 @@ export default function OwnerVisionHub({
         )}
       </div>
 
-      {/* 3. EXACT DESIGN 1: "أداء ومبيعات الصيدليات المعتمدة" with Emerald Progress Bars & Vertical Bar Chart */}
+      {/* 3. EXACT DESIGN 1: "أداء ومبيعات الصيدليات المعتمدة"with Emerald Progress Bars & Vertical Bar Chart */}
       <div
         style={{
           background: 'var(--card-bg, #ffffff)',
@@ -817,12 +817,12 @@ export default function OwnerVisionHub({
           gap: '16px',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-          <h2 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 900, color: 'var(--text, #0D1F38)' }}>
-            {isAr ? 'أداء ومبيعات الصيدليات المعتمدة' : 'Verified Pharmacies Sales & Performance'}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px'}}>
+          <h2 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 900, color: 'var(--text, #0D1F38)'}}>
+            {isAr ? 'أداء ومبيعات الصيدليات المعتمدة': 'Verified Pharmacies Sales & Performance'}
           </h2>
           {applications.filter((a) => a.status === 'pending_review').length > 0 && (
-            <span className="badge approved" style={{ background: '#fef3c7', color: '#b45309' }}>
+            <span className="badge approved"style={{ background: '#fef3c7', color: '#b45309'}}>
               {isAr
                 ? `طلبات ترخيص صيدليات بانتظار موافقتك: ${applications.filter((a) => a.status === 'pending_review').length}`
                 : `Pending Pharmacy Applications: ${applications.filter((a) => a.status === 'pending_review').length}`}
@@ -839,13 +839,13 @@ export default function OwnerVisionHub({
           }}
         >
           {/* Right Side: Pharmacy Rows with Sales EGP & Emerald Horizontal Progress Bars */}
-          <div style={{ display: 'grid', gap: '14px' }}>
+          <div style={{ display: 'grid', gap: '14px'}}>
             {pharmacyPerformanceRows.map((row) => (
-              <div key={row.id} style={{ display: 'grid', gap: '6px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.9rem' }}>
-                  <b style={{ color: 'var(--text, #0f172a)' }}>{row.nameAr}</b>
+              <div key={row.id} style={{ display: 'grid', gap: '6px'}}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.9rem'}}>
+                  <b style={{ color: 'var(--text, #0f172a)'}}>{row.nameAr}</b>
                   <strong style={{ color: '#0D1F38', fontWeight: 900 }}>
-                    {row.salesEgp.toLocaleString()} {isAr ? 'ج.م' : 'EGP'}
+                    {row.salesEgp.toLocaleString()} {isAr ? 'ج.م': 'EGP'}
                   </strong>
                 </div>
                 <div
@@ -917,21 +917,21 @@ export default function OwnerVisionHub({
             }}
           >
             <div className="small">
-              <b style={{ color: '#b45309' }}>
-                ⚠️ {isAr ? 'أبرز نواقص الأدوية المبلّغ عنها بالصيدليات:' : 'Reported Pharmacy Shortages:'}
+              <b style={{ color: '#b45309'}}>
+ ⚠ {isAr ? 'أبرز نواقص الأدوية المبلّغ عنها بالصيدليات:': 'Reported Pharmacy Shortages:'}
               </b>{' '}
               <span>
                 {kpiStats.shortageItems
                   .slice(0, 4)
                   .map((i) => `${i.tradeNameAr} (رصيد: ${i.quantityPacks ?? 0})`)
-                  .join(' • ')}
+                  .join('• ')}
               </span>
             </div>
           </div>
         )}
       </div>
 
-      {/* Instant Role & Pharmacy Assignment Modal when clicking "تعيين صيدلية / صلاحية" */}
+      {/* Instant Role & Pharmacy Assignment Modal when clicking "تعيين صيدلية / صلاحية"*/}
       {assignModalUser && (
         <div
           role="dialog"
@@ -950,7 +950,7 @@ export default function OwnerVisionHub({
           }}
         >
           <div
-            dir={isAr ? 'rtl' : 'ltr'}
+            dir={isAr ? 'rtl': 'ltr'}
             onClick={(e) => e.stopPropagation()}
             style={{
               width: '100%',
@@ -965,9 +965,9 @@ export default function OwnerVisionHub({
               gap: '14px',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ margin: 0, fontSize: '1.1rem' }}>
-                {isAr ? 'تعيين صيدلية أو صلاحية للمستخدم' : 'Assign Pharmacy or Role to User'}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+              <h3 style={{ margin: 0, fontSize: '1.1rem'}}>
+                {isAr ? 'تعيين صيدلية أو صلاحية للمستخدم': 'Assign Pharmacy or Role to User'}
               </h3>
               <button
                 type="button"
@@ -983,26 +983,26 @@ export default function OwnerVisionHub({
                   fontWeight: 800,
                 }}
               >
-                ✕
+ ✕
               </button>
             </div>
 
             {!assignModalUser.uid ? (
-              <div style={{ display: 'grid', gap: '8px' }}>
-                <label className="small"><b>{isAr ? 'معرّف المستخدم (Firebase UID):' : 'User UID:'} *</b></label>
+              <div style={{ display: 'grid', gap: '8px'}}>
+                <label className="small"><b>{isAr ? 'معرّف المستخدم (Firebase UID):': 'User UID:'} *</b></label>
                 <input
                   dir="ltr"
                   value={manualUidInput}
                   onChange={(e) => setManualUidInput(e.target.value)}
                   placeholder="Firebase UID..."
                 />
-                <label className="small"><b>{isAr ? 'الاسم:' : 'Name:'}</b></label>
+                <label className="small"><b>{isAr ? 'الاسم:': 'Name:'}</b></label>
                 <input
                   value={manualNameInput}
                   onChange={(e) => setManualNameInput(e.target.value)}
-                  placeholder={isAr ? 'اسم الدكتور / المستخدم' : 'Full Name'}
+                  placeholder={isAr ? 'اسم الدكتور / المستخدم': 'Full Name'}
                 />
-                <label className="small"><b>{isAr ? 'البريد الإلكتروني:' : 'Email:'}</b></label>
+                <label className="small"><b>{isAr ? 'البريد الإلكتروني:': 'Email:'}</b></label>
                 <input
                   dir="ltr"
                   value={manualEmailInput}
@@ -1020,19 +1020,19 @@ export default function OwnerVisionHub({
                 }}
               >
                 <div style={{ fontWeight: 800 }}>{assignModalUser.displayName}</div>
-                <div className="small muted" dir="ltr">{assignModalUser.email}</div>
-                <div className="small muted" dir="ltr">UID: {assignModalUser.uid}</div>
+                <div className="small muted"dir="ltr">{assignModalUser.email}</div>
+                <div className="small muted"dir="ltr">UID: {assignModalUser.uid}</div>
               </div>
             )}
 
             <div>
-              <label className="small" style={{ display: 'block', marginBottom: 4 }}>
-                <b>{isAr ? 'اختر الصلاحية / الدور الوظيفي:' : 'Select Role:'}</b>
+              <label className="small"style={{ display: 'block', marginBottom: 4 }}>
+                <b>{isAr ? 'اختر الصلاحية / الدور الوظيفي:': 'Select Role:'}</b>
               </label>
               <SmartChoiceSelect
                 value={selectedRole}
                 onChange={(v) => setSelectedRole(v as CanonicalRole)}
-                modalTitle={isAr ? 'اختر الدور الوظيفي' : 'Select Role'}
+                modalTitle={isAr ? 'اختر الدور الوظيفي': 'Select Role'}
                 options={CANONICAL_ROLES.map((r) => ({
                   value: r,
                   label: isAr ? ROLE_DEFINITIONS[r].nameAr : ROLE_DEFINITIONS[r].nameEn,
@@ -1044,22 +1044,22 @@ export default function OwnerVisionHub({
 
             {['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'pharmacy_employee'].includes(selectedRole) && (
               <div>
-                <label className="small" style={{ display: 'block', marginBottom: 4 }}>
-                  <b>{isAr ? 'الصيدلية المرتبطة بهذا الحساب:' : 'Linked Pharmacy:'}</b>
+                <label className="small"style={{ display: 'block', marginBottom: 4 }}>
+                  <b>{isAr ? 'الصيدلية المرتبطة بهذا الحساب:': 'Linked Pharmacy:'}</b>
                 </label>
                 <SmartChoiceSelect
                   value={selectedPharmacyId}
                   onChange={(v) => setSelectedPharmacyId(v)}
-                  modalTitle={isAr ? 'اختر الصيدلية' : 'Select Pharmacy'}
+                  modalTitle={isAr ? 'اختر الصيدلية': 'Select Pharmacy'}
                   options={[
                     {
                       value: 'partner_dawaya_flagship_mansoura',
-                      label: isAr ? 'صيدلية دوايا النموذجية — المنصورة' : 'DAWAYA Flagship Pharmacy — Mansoura',
+                      label: isAr ? 'صيدلية دوايا النموذجية — المنصورة': 'DAWAYA Flagship Pharmacy — Mansoura',
                       badge: 'FLAGSHIP',
                     },
                     ...partners.map((p) => ({
                       value: p.id,
-                      label: isAr ? `${p.nameAr} (${p.governorate})` : `${p.nameEn || p.nameAr}`,
+                      label: isAr ? `${p.nameAr} (${p.governorate})`: `${p.nameEn || p.nameAr}`,
                       badge: 'PHARMACY',
                     })),
                   ]}
@@ -1067,10 +1067,10 @@ export default function OwnerVisionHub({
               </div>
             )}
 
-            {selectedRole === 'regional_manager' && (
+            {selectedRole === 'regional_manager'&& (
               <div>
-                <label className="small" style={{ display: 'block', marginBottom: 4 }}>
-                  <b>{isAr ? 'المحافظة / النطاق الجغرافي:' : 'Governorate Scope:'}</b>
+                <label className="small"style={{ display: 'block', marginBottom: 4 }}>
+                  <b>{isAr ? 'المحافظة / النطاق الجغرافي:': 'Governorate Scope:'}</b>
                 </label>
                 <input
                   value={selectedRegionId}
@@ -1080,8 +1080,8 @@ export default function OwnerVisionHub({
               </div>
             )}
 
-            <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-              {assignModalUser.uid && assignModalUser.role !== 'patient' && assignModalUser.uid !== user?.uid && (
+            <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end', flexWrap: 'wrap'}}>
+              {assignModalUser.uid && assignModalUser.role !== 'patient'&& assignModalUser.uid !== user?.uid && (
                 <button
                   type="button"
                   className="btn small danger"
@@ -1103,7 +1103,7 @@ export default function OwnerVisionHub({
                     }
                   }}
                 >
-                  {isAr ? 'سحب الصلاحية وإرجاعه لمريض' : 'Revoke Role to Patient'}
+                  {isAr ? 'سحب الصلاحية وإرجاعه لمريض': 'Revoke Role to Patient'}
                 </button>
               )}
 
@@ -1124,8 +1124,8 @@ export default function OwnerVisionHub({
                     ? 'جارٍ الحفظ...'
                     : 'Saving...'
                   : isAr
-                  ? 'حفظ وتفعيل الصلاحية ✓'
-                  : 'Save & Activate Role ✓'}
+ ? 'حفظ وتفعيل الصلاحية ✓'
+ : 'Save & Activate Role ✓'}
               </button>
             </div>
           </div>

@@ -4,7 +4,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
   "gameId": "medicalMystery",
   "route": "/medical-mystery",
   "worldPreset": "medical_mystery",
- "gameIcon": "‍️",
+ "gameIcon": "‍",
   "gameTitle": {
     "ar": "الألغاز الطبية 3D: محقق سلامة المرضى ومكافحة العدوى",
     "en": "Medical Mystery 3D: Clinical Safety & Stewardship Detective"
@@ -56,7 +56,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       "accentColor": 12616956,
       "skinColor": 16041893,
       "hatType": "doctor_hair",
- "avatarEmoji": "‍️",
+ "avatarEmoji": "‍",
       "defaultGreeting": {
         "ar": "أهلاً بك في فريق التحقيق السريري! اجمع القرائن المتسلسلة في الغرفة ثلاثية الأبعاد قبل تقديم الاستنتاج النهائي للقضية.",
         "en": "Welcome to the Clinical Safety Investigation Team! Follow the 3D clue chain before presenting your root-cause conclusion."
@@ -86,7 +86,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       "accentColor": 3718648,
       "skinColor": 15843997,
       "hatType": "nurse_cap",
- "avatarEmoji": "‍️",
+ "avatarEmoji": "‍",
       "defaultGreeting": {
         "ar": "مرحباً! سجلات التسليم السريري ومكافحة العدوى تساعدنا على كشف الثغرات النظامية ومنع تكرارها.",
         "en": "Hello! Shift handover logs and IPC records help us uncover systemic gaps and prevent recurrence."
@@ -509,7 +509,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "mm-case-1-mislabelled-sample",
       "unlockRequirementText": {
         "ar": "أكمل «القضية 1: لغز العينة ذات الملصق الخاطئ (The Mislabelled Sample)» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Case 1: The Mislabelled Sample\" first to unlock this stage."
+        "en": "Complete \"Case 1: The Mislabelled Sample\"first to unlock this stage."
       },
       "accentHex": 8141549,
       "title": {
@@ -674,8 +674,8 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
               "en": "System Audit Trail"
             },
             "evidenceSummary": {
-              "ar": "اختيار \"بدون حساسية\" مؤقتاً لتسريع تسكين السرير أوقف عمل نظام التنبيه الآلي للصيدلية.",
-              "en": "Selecting a temporary \"NKDA\" placeholder to speed up bed assignment disabled automated allergy cross-checking."
+              "ar": "اختيار \"بدون حساسية\"مؤقتاً لتسريع تسكين السرير أوقف عمل نظام التنبيه الآلي للصيدلية.",
+              "en": "Selecting a temporary \"NKDA\"placeholder to speed up bed assignment disabled automated allergy cross-checking."
             },
             "deductionNote": {
               "ar": "تحدث مع د. ياسر الصيدلي ثم قدم التقرير النهائي لد. نور.",
@@ -686,8 +686,8 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
             {
               "id": "c2-clue-mar-terminal-step-1",
               "prompt": {
-                "ar": "يكشف السجل أن مدخل البيانات ضغط زر \"تخطي سريع / بدون حساسية معروفة\" لفتح شاشة الغرفة بسرعة أثناء زحام المساء، ولم يتم تحديث الحقل بعدها!",
-                "en": "The audit log reveals that during a busy evening transfer, the temporary \"NKDA / Bypass\" checkbox was clicked to assign a bed quickly and never updated!"
+                "ar": "يكشف السجل أن مدخل البيانات ضغط زر \"تخطي سريع / بدون حساسية معروفة\"لفتح شاشة الغرفة بسرعة أثناء زحام المساء، ولم يتم تحديث الحقل بعدها!",
+                "en": "The audit log reveals that during a busy evening transfer, the temporary \"NKDA / Bypass\"checkbox was clicked to assign a bed quickly and never updated!"
               },
               "hint": {
                 "ar": "تحدث مع د. ياسر الصيدلي ثم قدم التقرير النهائي لد. نور.",
@@ -702,8 +702,8 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
                   },
                   "isCorrect": true,
                   "feedback": {
-                    "ar": "اختيار \"بدون حساسية\" مؤقتاً لتسريع تسكين السرير أوقف عمل نظام التنبيه الآلي للصيدلية.",
-                    "en": "Selecting a temporary \"NKDA\" placeholder to speed up bed assignment disabled automated allergy cross-checking."
+                    "ar": "اختيار \"بدون حساسية\"مؤقتاً لتسريع تسكين السرير أوقف عمل نظام التنبيه الآلي للصيدلية.",
+                    "en": "Selecting a temporary \"NKDA\"placeholder to speed up bed assignment disabled automated allergy cross-checking."
                   }
                 },
                 {
@@ -722,8 +722,8 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
             }
           ],
           "completionClueSummary": {
-            "ar": "اختيار \"بدون حساسية\" مؤقتاً لتسريع تسكين السرير أوقف عمل نظام التنبيه الآلي للصيدلية.",
-            "en": "Selecting a temporary \"NKDA\" placeholder to speed up bed assignment disabled automated allergy cross-checking."
+            "ar": "اختيار \"بدون حساسية\"مؤقتاً لتسريع تسكين السرير أوقف عمل نظام التنبيه الآلي للصيدلية.",
+            "en": "Selecting a temporary \"NKDA\"placeholder to speed up bed assignment disabled automated allergy cross-checking."
           }
         }
       ],
@@ -768,7 +768,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
               "quality": "caution",
               "immediateFeedback": {
                 "ar": "الاعتماد على الذاكرة الفردية دون تصحيح السجل الإلكتروني يترك الخطر قائماً في النوبات التالية.",
-                "en": "Relying on memory while leaving \"NKDA\" in the electronic record keeps the hazard active for future shifts."
+                "en": "Relying on memory while leaving \"NKDA\"in the electronic record keeps the hazard active for future shifts."
               },
               "rationale": {
                 "ar": "كشف ممتاز! ترك حقل الحساسية على الإعداد الافتراضي أثناء التحويل من الطوارئ وعدم مطابقة السوار الأحمر بجانب السرير كاد يسبب كارثة. التوفيق الدوائي ومراجعة الحساسية إلزاميان عند كل نقل.",
@@ -794,7 +794,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
               "id": "investigatorNour_start_c1",
               "label": {
                 "ar": "تُرك حقل الحساسية الإلكتروني على خيار تخطٍ مؤقت (NKDA) أثناء تسكين السرير السريع رغم توثيق الحساسية الشديدة في استمارة الطوارئ والسوار الأحمر",
-                "en": "The electronic allergy field was left on a temporary \"NKDA\" bypass during rapid bed assignment despite severe allergy documentation on the paper ED sheet and red wristband"
+                "en": "The electronic allergy field was left on a temporary \"NKDA\"bypass during rapid bed assignment despite severe allergy documentation on the paper ED sheet and red wristband"
               },
               "nextNodeId": "END",
               "quality": "optimal",
@@ -858,7 +858,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "mm-case-2-allergy-alert",
       "unlockRequirementText": {
         "ar": "أكمل «القضية 2: لغز تنبيه الحساسية المفقود (The Allergy Alert)» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Case 2: The Allergy Alert\" first to unlock this stage."
+        "en": "Complete \"Case 2: The Allergy Alert\"first to unlock this stage."
       },
       "accentHex": 8141549,
       "title": {
@@ -941,7 +941,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
               "id": "c3-clue-sbar-step-1",
               "prompt": {
                 "ar": "في خانة \"التوصيات والمزارع المعلقة (R)\"، تُركت العبارة القديمة منسوخة كما هي (\"لا توجد تحديثات\")، بينما تم تغيير الممرض المسؤول في منتصف النوبة لتغطية طارئ!",
-                "en": "In the \"Recommendation / Pending Labs (R)\" field, an old copy-pasted line (\"No updates\") remained unchanged after a mid-shift float coverage swap!"
+                "en": "In the \"Recommendation / Pending Labs (R)\"field, an old copy-pasted line (\"No updates\") remained unchanged after a mid-shift float coverage swap!"
               },
               "hint": {
                 "ar": "افحص الآن لوحة إشعارات المختبر لمعرفة من استلم مكالمة النتيجة!",
@@ -1093,8 +1093,8 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
             {
               "id": "nurseSalma_start_c1",
               "label": {
-                "ar": "منع تدوين النتائج على قصاصات ورقية، وإدراج بند ثابت \"مراجعة المزارع المعلقة (Pending Cultures Check)\" ضمن قائمة SBAR الإلزامية عند كل تسليم",
-                "en": "Eliminate loose sticky notes and make a live \"Pending Cultures Review\" a mandatory check item in every electronic SBAR handover"
+                "ar": "منع تدوين النتائج على قصاصات ورقية، وإدراج بند ثابت \"مراجعة المزارع المعلقة (Pending Cultures Check)\"ضمن قائمة SBAR الإلزامية عند كل تسليم",
+                "en": "Eliminate loose sticky notes and make a live \"Pending Cultures Review\"a mandatory check item in every electronic SBAR handover"
               },
               "nextNodeId": "investigatorNour_start",
               "quality": "optimal",
@@ -1207,7 +1207,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "mm-case-3-missing-handover",
       "unlockRequirementText": {
         "ar": "أكمل «القضية 3: لغز المعلومة الساقطة في تسليم الشفت (The Missing Handover Detail)» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Case 3: The Missing Handover Detail\" first to unlock this stage."
+        "en": "Complete \"Case 3: The Missing Handover Detail\"first to unlock this stage."
       },
       "accentHex": 8141549,
       "title": {
@@ -1556,7 +1556,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "mm-case-4-ipc-gap",
       "unlockRequirementText": {
         "ar": "أكمل «القضية 4: لغز ثغرة مكافحة العدوى (The Infection-Control Gap)» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Case 4: The Infection-Control Gap\" first to unlock this stage."
+        "en": "Complete \"Case 4: The Infection-Control Gap\"first to unlock this stage."
       },
       "accentHex": 8141549,
       "title": {
@@ -1578,8 +1578,8 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       },
       "primaryNpc": "labOmar",
       "briefing": {
-        "ar": "مريض يعاني من التهاب واضح، وأظهرت صبغة غرام الأولية وجود خلايا صديدية وبكتيريا، لكن تقرير المزرعة النهائي عاد \"بدون نمو (No Growth)\" مما حير الفريق الطبي! ابحث في التوقيت الزمني بين إعطاء المضاد وسحب العينة.",
-        "en": "A symptomatic patient had white blood cells and bacteria visible on initial Gram stain, yet the culture plate showed \"No Growth\" at 48 hours, baffling the team. Investigate the timeline between antibiotic administration and specimen collection!"
+        "ar": "مريض يعاني من التهاب واضح، وأظهرت صبغة غرام الأولية وجود خلايا صديدية وبكتيريا، لكن تقرير المزرعة النهائي عاد \"بدون نمو (No Growth)\"مما حير الفريق الطبي! ابحث في التوقيت الزمني بين إعطاء المضاد وسحب العينة.",
+        "en": "A symptomatic patient had white blood cells and bacteria visible on initial Gram stain, yet the culture plate showed \"No Growth\"at 48 hours, baffling the team. Investigate the timeline between antibiotic administration and specimen collection!"
       },
       "initialNodeId": "labOmar_start",
       "requirePropsSolvedBeforeNodeId": "labOmar_start",
@@ -1695,12 +1695,12 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 8141549,
           "accentColor": 12616956,
- "iconEmoji": "⏱️",
+ "iconEmoji": "⏱",
           "shape": "mar_audit_terminal",
           "requiresPropId": "c5-clue-lab",
           "rewardItem": {
             "id": "item-c5-mar-timeline",
- "icon": "⏱️",
+ "icon": "⏱",
             "label": {
               "ar": "قرينة 2: إعطاء المضاد (09:15) قبل سحب المزرعة (11:30)",
               "en": "Clue 2: Antibiotic Given 2h Before Culture"
@@ -1905,7 +1905,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "mm-case-5-contradictory-lab",
       "unlockRequirementText": {
         "ar": "أكمل «القضية 5: لغز تقرير المختبر المتناقض (The Contradictory Lab Report)» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Case 5: The Contradictory Lab Report\" first to unlock this stage."
+        "en": "Complete \"Case 5: The Contradictory Lab Report\"first to unlock this stage."
       },
       "accentHex": 8141549,
       "title": {
@@ -2278,7 +2278,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "mm-case-6-resistant-organism",
       "unlockRequirementText": {
         "ar": "أكمل «القضية 6: لغز قرينة الميكروب المقاوم (The Resistant Organism Clue)» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Case 6: The Resistant Organism Clue\" first to unlock this stage."
+        "en": "Complete \"Case 6: The Resistant Organism Clue\"first to unlock this stage."
       },
       "accentHex": 8141549,
       "title": {
@@ -2348,7 +2348,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
               "en": "Active Order Entry Log"
             },
             "evidenceSummary": {
-              "ar": "أُدخل طلب التحويل الفموي كطلب مستقل بدلاً من استخدام نموذج \"التحويل المرتبط (Linked IV-to-PO)\" الذي يلغي الطلب القديم تلقائياً.",
+              "ar": "أُدخل طلب التحويل الفموي كطلب مستقل بدلاً من استخدام نموذج \"التحويل المرتبط (Linked IV-to-PO)\"الذي يلغي الطلب القديم تلقائياً.",
               "en": "The oral order was entered as a standalone item rather than a linked IV-to-PO replacement order."
             },
             "deductionNote": {
@@ -2376,7 +2376,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
                   },
                   "isCorrect": true,
                   "feedback": {
-                    "ar": "أُدخل طلب التحويل الفموي كطلب مستقل بدلاً من استخدام نموذج \"التحويل المرتبط (Linked IV-to-PO)\" الذي يلغي الطلب القديم تلقائياً.",
+                    "ar": "أُدخل طلب التحويل الفموي كطلب مستقل بدلاً من استخدام نموذج \"التحويل المرتبط (Linked IV-to-PO)\"الذي يلغي الطلب القديم تلقائياً.",
                     "en": "The oral order was entered as a standalone item rather than a linked IV-to-PO replacement order."
                   }
                 },
@@ -2396,7 +2396,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
             }
           ],
           "completionClueSummary": {
-            "ar": "أُدخل طلب التحويل الفموي كطلب مستقل بدلاً من استخدام نموذج \"التحويل المرتبط (Linked IV-to-PO)\" الذي يلغي الطلب القديم تلقائياً.",
+            "ar": "أُدخل طلب التحويل الفموي كطلب مستقل بدلاً من استخدام نموذج \"التحويل المرتبط (Linked IV-to-PO)\"الذي يلغي الطلب القديم تلقائياً.",
             "en": "The oral order was entered as a standalone item rather than a linked IV-to-PO replacement order."
           }
         },
@@ -2627,7 +2627,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "mm-case-7-confusing-med-record",
       "unlockRequirementText": {
         "ar": "أكمل «القضية 7: لغز سجل الأدوية المربك (The Confusing Medication Record)» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Case 7: The Confusing Medication Record\" first to unlock this stage."
+        "en": "Complete \"Case 7: The Confusing Medication Record\"first to unlock this stage."
       },
       "accentHex": 8141549,
       "title": {
@@ -2672,11 +2672,11 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 14251782,
           "accentColor": 16498468,
- "iconEmoji": "🗺️",
+ "iconEmoji": "🗺",
           "shape": "evidence_board",
           "rewardItem": {
             "id": "item-c8-timeline-map",
- "icon": "🗺️",
+ "icon": "🗺",
             "label": {
               "ar": "قرينة 1: تقاطع الحالات الثلاث في غرفة الإجراءات 2",
               "en": "Clue 1: Shared Visit to Procedure Bay 2"
@@ -2709,8 +2709,8 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
             {
               "id": "c8-clue-timeline-step-1",
               "prompt": {
-                "ar": "رغم أن المرضى أقاموا في غرف منفصلة (401، 403، 405)، يكشف الخط الزمني أن الثلاثة مروا جميعاً عبر \"غرفة الإجراءات الصغرى رقم 2\" في اليوم الأول بين الساعة 10:00 و11:30 صباحاً!",
-                "en": "Although housed in separate rooms (401, 403, 405), the timeline reveals all three patients passed through \"Minor Procedure Bay 2\" on Day 1 between 10:00 AM and 11:30 AM!"
+                "ar": "رغم أن المرضى أقاموا في غرف منفصلة (401، 403، 405)، يكشف الخط الزمني أن الثلاثة مروا جميعاً عبر \"غرفة الإجراءات الصغرى رقم 2\"في اليوم الأول بين الساعة 10:00 و11:30 صباحاً!",
+                "en": "Although housed in separate rooms (401, 403, 405), the timeline reveals all three patients passed through \"Minor Procedure Bay 2\"on Day 1 between 10:00 AM and 11:30 AM!"
               },
               "hint": {
                 "ar": "افحص الآن سجل التطهير البيئي لغرفة الإجراءات رقم 2 لمعرفة ماذا حدث بين المواعيد!",
@@ -2976,7 +2976,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "mm-case-8-ward-outbreak-timeline",
       "unlockRequirementText": {
         "ar": "أكمل «القضية 8: لغز التسلسل الزمني لتفشي الجناح (The Ward Outbreak Timeline)» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Case 8: The Ward Outbreak Timeline\" first to unlock this stage."
+        "en": "Complete \"Case 8: The Ward Outbreak Timeline\"first to unlock this stage."
       },
       "accentHex": 8141549,
       "title": {
@@ -2998,7 +2998,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       },
       "primaryNpc": "labOmar",
       "briefing": {
-        "ar": "رغم تطهير الغرف الثابتة، ظهرت حالتان جديدتان في طرفين متباعدين من القسم. يشتبه فريق مكافحة العدوى في \"جهاز محمول مشترك\" يتنقل من سرير لآخر. تتبع الأثر الفلوري وسجل المسحات البيئية!",
+        "ar": "رغم تطهير الغرف الثابتة، ظهرت حالتان جديدتان في طرفين متباعدين من القسم. يشتبه فريق مكافحة العدوى في \"جهاز محمول مشترك\"يتنقل من سرير لآخر. تتبع الأثر الفلوري وسجل المسحات البيئية!",
         "en": "Even after room disinfection was tightened, two new cases appeared at opposite ends of the unit. IPC suspects a shared portable device moving bed-to-bed. Follow the UV tracer and environmental culture log!"
       },
       "initialNodeId": "labOmar_start",
@@ -3325,7 +3325,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "mm-case-9-contaminated-equipment",
       "unlockRequirementText": {
         "ar": "أكمل «القضية 9: لغز أثر المعدات الملوثة (The Contaminated Equipment Trail)» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Case 9: The Contaminated Equipment Trail\" first to unlock this stage."
+        "en": "Complete \"Case 9: The Contaminated Equipment Trail\"first to unlock this stage."
       },
       "accentHex": 8141549,
       "title": {
@@ -3347,7 +3347,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       },
       "primaryNpc": "pharmacistYasser",
       "briefing": {
-        "ar": "في القضية الختامية للموسم الأول، اجتمع قادة المختبر والصيدلية والتمريض ومكافحة العدوى. مهمتك هي ربط الأدلة من جميع المحطات لصياغة \"الدرع الرباعي لسلامة المرضى وحوكمة المضادات الحيوية\" ومنع الأخطاء المتسلسلة قبل وقوعها.",
+        "ar": "في القضية الختامية للموسم الأول، اجتمع قادة المختبر والصيدلية والتمريض ومكافحة العدوى. مهمتك هي ربط الأدلة من جميع المحطات لصياغة \"الدرع الرباعي لسلامة المرضى وحوكمة المضادات الحيوية\"ومنع الأخطاء المتسلسلة قبل وقوعها.",
         "en": "In the Season 1 Grand Finale, nursing, laboratory, pharmacy, and IPC leads convene. Connect the evidence across the Master Investigation Board and Stewardship Kiosk to establish the Four-Pillar Hospital Safety & Stewardship Charter."
       },
       "initialNodeId": "pharmacistYasser_start",
@@ -3570,7 +3570,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
                 "en": "Profound interdisciplinary synthesis! That closed loop is the heart of patient safety and stewardship."
               },
               "rationale": {
-                "ar": "تهانينا الحارة! لقد حللت جميع القضايا العشر في لعبة \"الألغاز الطبية 3D\" بنجاح، وربطت بين دقة العينات، وسلامة الحساسية والسجلات الدوائية، والتسليم السريري SBAR، ومكافحة العدوى في منظومة متكاملة.",
+                "ar": "تهانينا الحارة! لقد حللت جميع القضايا العشر في لعبة \"الألغاز الطبية 3D\"بنجاح، وربطت بين دقة العينات، وسلامة الحساسية والسجلات الدوائية، والتسليم السريري SBAR، ومكافحة العدوى في منظومة متكاملة.",
                 "en": "Congratulations! You have solved all 10 cases in Medical Mystery 3D, uniting specimen integrity, allergy & MAR reconciliation, SBAR communication, and infection prevention into a complete safety shield."
               }
             },
@@ -3587,7 +3587,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
                 "en": "Siloed workflows caused the gaps in earlier cases; closed-loop collaboration is essential."
               },
               "rationale": {
-                "ar": "تهانينا الحارة! لقد حللت جميع القضايا العشر في لعبة \"الألغاز الطبية 3D\" بنجاح، وربطت بين دقة العينات، وسلامة الحساسية والسجلات الدوائية، والتسليم السريري SBAR، ومكافحة العدوى في منظومة متكاملة.",
+                "ar": "تهانينا الحارة! لقد حللت جميع القضايا العشر في لعبة \"الألغاز الطبية 3D\"بنجاح، وربطت بين دقة العينات، وسلامة الحساسية والسجلات الدوائية، والتسليم السريري SBAR، ومكافحة العدوى في منظومة متكاملة.",
                 "en": "Congratulations! You have solved all 10 cases in Medical Mystery 3D, uniting specimen integrity, allergy & MAR reconciliation, SBAR communication, and infection prevention into a complete safety shield."
               }
             }
@@ -3615,11 +3615,11 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
               "nextNodeId": "END",
               "quality": "optimal",
               "immediateFeedback": {
-                "ar": "مرافعة ختامية استثنائية! مبروك إنهاء جميع القضايا العشر في \"الألغاز الطبية 3D\" بدرجة محقق خبير.",
+                "ar": "مرافعة ختامية استثنائية! مبروك إنهاء جميع القضايا العشر في \"الألغاز الطبية 3D\"بدرجة محقق خبير.",
                 "en": "Extraordinary Grand Finale reveal! Congratulations on solving all 10 cases in Medical Mystery 3D as a Master Clinical Detective."
               },
               "rationale": {
-                "ar": "تهانينا الحارة! لقد حللت جميع القضايا العشر في لعبة \"الألغاز الطبية 3D\" بنجاح، وربطت بين دقة العينات، وسلامة الحساسية والسجلات الدوائية، والتسليم السريري SBAR، ومكافحة العدوى في منظومة متكاملة.",
+                "ar": "تهانينا الحارة! لقد حللت جميع القضايا العشر في لعبة \"الألغاز الطبية 3D\"بنجاح، وربطت بين دقة العينات، وسلامة الحساسية والسجلات الدوائية، والتسليم السريري SBAR، ومكافحة العدوى في منظومة متكاملة.",
                 "en": "Congratulations! You have solved all 10 cases in Medical Mystery 3D, uniting specimen integrity, allergy & MAR reconciliation, SBAR communication, and infection prevention into a complete safety shield."
               }
             },
@@ -3636,7 +3636,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
                 "en": "Modern patient safety culture focuses on building resilient system safeguards rather than blaming individuals without fixing workflows."
               },
               "rationale": {
-                "ar": "تهانينا الحارة! لقد حللت جميع القضايا العشر في لعبة \"الألغاز الطبية 3D\" بنجاح، وربطت بين دقة العينات، وسلامة الحساسية والسجلات الدوائية، والتسليم السريري SBAR، ومكافحة العدوى في منظومة متكاملة.",
+                "ar": "تهانينا الحارة! لقد حللت جميع القضايا العشر في لعبة \"الألغاز الطبية 3D\"بنجاح، وربطت بين دقة العينات، وسلامة الحساسية والسجلات الدوائية، والتسليم السريري SBAR، ومكافحة العدوى في منظومة متكاملة.",
                 "en": "Congratulations! You have solved all 10 cases in Medical Mystery 3D, uniting specimen integrity, allergy & MAR reconciliation, SBAR communication, and infection prevention into a complete safety shield."
               }
             }
@@ -3648,7 +3648,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
         "en": "Inspect the Master Evidence Synthesis Board (Clue 1) to unlock the Hospital Stewardship Charter Kiosk (Clue 2), then speak with Dr. Yasser and Dr. Nour."
       },
       "educationalTakeaway": {
-        "ar": "تهانينا الحارة! لقد حللت جميع القضايا العشر في لعبة \"الألغاز الطبية 3D\" بنجاح، وربطت بين دقة العينات، وسلامة الحساسية والسجلات الدوائية، والتسليم السريري SBAR، ومكافحة العدوى في منظومة متكاملة.",
+        "ar": "تهانينا الحارة! لقد حللت جميع القضايا العشر في لعبة \"الألغاز الطبية 3D\"بنجاح، وربطت بين دقة العينات، وسلامة الحساسية والسجلات الدوائية، والتسليم السريري SBAR، ومكافحة العدوى في منظومة متكاملة.",
         "en": "Congratulations! You have solved all 10 cases in Medical Mystery 3D, uniting specimen integrity, allergy & MAR reconciliation, SBAR communication, and infection prevention into a complete safety shield."
       },
       "escalationGuidance": {

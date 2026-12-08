@@ -12,7 +12,7 @@ import {
 import { UnslopIcon } from './UnslopIcons';
 
 /**
- * Drawer & Dashboard "Switch Mode / تغيير الوضع" Control (Section 5)
+ * Drawer & Dashboard "Switch Mode / تغيير الوضع"Control (Section 5)
  * Styled strictly in DAWAYA's Navy (#0D1F38), Emerald (#059669), and Sage-Gold (#CFD29D) palette.
  */
 export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean }) {
@@ -64,13 +64,13 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
           'Switch Mode between Patient, Pharmacy, and Admin interfaces without signing out'
         )}
         style={{
-          width: fullWidth ? '100%' : 'auto',
+          width: fullWidth ? '100%': 'auto',
           display: 'inline-flex',
           alignItems: 'center',
-          justifyContent: fullWidth ? 'space-between' : 'center',
+          justifyContent: fullWidth ? 'space-between': 'center',
           gap: '8px',
-          padding: fullWidth ? '10px 14px' : '7px 14px',
-          borderRadius: fullWidth ? '14px' : '999px',
+          padding: fullWidth ? '10px 14px': '7px 14px',
+          borderRadius: fullWidth ? '14px': '999px',
           border: '1.5px solid rgba(207, 210, 157, 0.5)',
           background: 'linear-gradient(135deg, #0D1F38 0%, #0f5132 100%)',
           color: '#ffffff',
@@ -80,21 +80,21 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
           boxShadow: '0 4px 14px rgba(0, 0, 0, 0.2)',
         }}
       >
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
-          <UnslopIcon name="shield" size={16} color="#CFD29D" />
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px'}}>
+          <UnslopIcon name="shield"size={16} color="#CFD29D"/>
           <span>
-            {isAr ? 'تغيير الوضع النشط:' : 'Active Mode:'}{' '}
-            <strong style={{ color: '#CFD29D' }}>{currentRoleDef.badge}</strong>
+            {isAr ? 'تغيير الوضع النشط:': 'Active Mode:'}{' '}
+            <strong style={{ color: '#CFD29D'}}>{currentRoleDef.badge}</strong>
           </span>
         </span>
-        <span aria-hidden="true" style={{ fontSize: '0.75rem', color: '#CFD29D' }}>▾</span>
+        <span aria-hidden="true"style={{ fontSize: '0.75rem', color: '#CFD29D'}}>▾</span>
       </button>
 
       {openModal && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={isAr ? 'تغيير الوضع النشط (Switch Mode)' : 'Switch Active Interface Mode'}
+          aria-label={isAr ? 'تغيير الوضع النشط (Switch Mode)': 'Switch Active Interface Mode'}
           onClick={() => setOpenModal(false)}
           style={{
             position: 'fixed',
@@ -109,7 +109,7 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
           }}
         >
           <div
-            dir={isAr ? 'rtl' : 'ltr'}
+            dir={isAr ? 'rtl': 'ltr'}
             onClick={(e) => e.stopPropagation()}
             style={{
               width: '100%',
@@ -124,12 +124,12 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
               padding: '20px',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '14px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <UnslopIcon name="shield" size={24} color="#059669" />
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '14px'}}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px'}}>
+                <UnslopIcon name="shield"size={24} color="#059669"/>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.08rem' }}>
-                    {isAr ? 'تغيير الوضع والواجهة النشطة (Switch Mode)' : 'Switch Active Interface Mode'}
+                  <h3 style={{ margin: 0, fontSize: '1.08rem'}}>
+                    {isAr ? 'تغيير الوضع والواجهة النشطة (Switch Mode)': 'Switch Active Interface Mode'}
                   </h3>
                   <small className="muted">
                     {isAr
@@ -152,12 +152,12 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
                   fontWeight: 800,
                 }}
               >
-                ✕
+ ✕
               </button>
             </div>
 
             {/* Primary Interface Mode Cards */}
-            <div style={{ display: 'grid', gap: '10px', marginBottom: '14px' }}>
+            <div style={{ display: 'grid', gap: '10px', marginBottom: '14px'}}>
               {availableModes.map((item) => {
                 const isSelected = activeMode === item.mode && activeRole === item.role;
                 return (
@@ -167,11 +167,11 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
                     onClick={() => handleSelectRole(item.role, item.targetRoute)}
                     style={{
                       width: '100%',
-                      textAlign: isAr ? 'right' : 'left',
+                      textAlign: isAr ? 'right': 'left',
                       padding: '14px 16px',
                       borderRadius: '16px',
-                      border: isSelected ? '2px solid #059669' : '1.5px solid var(--line)',
-                      background: isSelected ? 'rgba(16, 185, 129, 0.1)' : 'var(--bg)',
+                      border: isSelected ? '2px solid #059669': '1.5px solid var(--line)',
+                      background: isSelected ? 'rgba(16, 185, 129, 0.1)': 'var(--bg)',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
@@ -180,15 +180,15 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
                     }}
                   >
                     <div>
-                      <div style={{ fontWeight: 800, fontSize: '0.94rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <div style={{ fontWeight: 800, fontSize: '0.94rem', display: 'flex', alignItems: 'center', gap: '8px'}}>
                         <UnslopIcon
-                          name={item.mode === 'admin' ? 'shield' : item.mode === 'pharmacy' ? 'hospital' : 'user'}
+                          name={item.mode === 'admin'? 'shield': item.mode === 'pharmacy'? 'hospital': 'user'}
                           size={18}
                           color="#059669"
                         />
                         <span>{isAr ? item.labelAr : item.labelEn}</span>
                       </div>
-                      <div className="small muted" style={{ marginTop: '4px' }}>
+                      <div className="small muted"style={{ marginTop: '4px'}}>
                         {isAr
                           ? ROLE_DEFINITIONS[item.role]?.descriptionAr
                           : ROLE_DEFINITIONS[item.role]?.descriptionEn}
@@ -200,12 +200,12 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
                         borderRadius: '999px',
                         fontSize: '0.72rem',
                         fontWeight: 800,
-                        background: isSelected ? '#059669' : 'rgba(15, 23, 42, 0.08)',
-                        color: isSelected ? '#ffffff' : 'var(--text)',
+                        background: isSelected ? '#059669': 'rgba(15, 23, 42, 0.08)',
+                        color: isSelected ? '#ffffff': 'var(--text)',
                         flexShrink: 0,
                       }}
                     >
-                      {isSelected ? (isAr ? 'الوضع النشط ✓' : 'Active ✓') : item.badge}
+ {isSelected ? (isAr ? 'الوضع النشط ✓': 'Active ✓') : item.badge}
                     </span>
                   </button>
                 );
@@ -223,10 +223,10 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
                   marginBottom: '12px',
                 }}
               >
-                <div className="small" style={{ fontWeight: 800, marginBottom: '8px' }}>
-                  {isAr ? 'جميع الأدوار المفعلة لحسابك:' : 'All Authorized Roles on Your Account:'}
+                <div className="small"style={{ fontWeight: 800, marginBottom: '8px'}}>
+                  {isAr ? 'جميع الأدوار المفعلة لحسابك:': 'All Authorized Roles on Your Account:'}
                 </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px'}}>
                   {authorizedRoles.map((r) => {
                     const def = ROLE_DEFINITIONS[r];
                     const active = activeRole === r;
@@ -241,10 +241,10 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
                         key={r}
                         type="button"
                         onClick={() => handleSelectRole(r, targetRoute)}
-                        className={active ? 'btn small' : 'btn small ghost'}
-                        style={{ borderRadius: '999px', fontSize: '0.78rem' }}
+                        className={active ? 'btn small': 'btn small ghost'}
+                        style={{ borderRadius: '999px', fontSize: '0.78rem'}}
                       >
-                        {isAr ? def.nameAr : def.nameEn} {active ? '✓' : ''}
+ {isAr ? def.nameAr : def.nameEn} {active ? '✓': ''}
                       </button>
                     );
                   })}
@@ -263,10 +263,10 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
                   marginBottom: '12px',
                 }}
               >
-                <div className="small" style={{ fontWeight: 800, marginBottom: '6px', color: '#0f766e' }}>
-                  {isAr ? 'عضويات الصيدليات المعتمدة لحسابك:' : 'Authorized Pharmacy Memberships:'}
+                <div className="small"style={{ fontWeight: 800, marginBottom: '6px', color: '#0f766e'}}>
+                  {isAr ? 'عضويات الصيدليات المعتمدة لحسابك:': 'Authorized Pharmacy Memberships:'}
                 </div>
-                <div style={{ display: 'grid', gap: '6px' }}>
+                <div style={{ display: 'grid', gap: '6px'}}>
                   {pharmacyMemberships.map((mem) => {
                     const isCurrentPharm = activePharmacyId === mem.pharmacyId && activeMode === 'pharmacy';
                     return (
@@ -282,18 +282,18 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
                           justifyContent: 'space-between',
                           padding: '8px 12px',
                           borderRadius: '10px',
-                          border: isCurrentPharm ? '1.5px solid #0d9488' : '1px solid var(--line)',
+                          border: isCurrentPharm ? '1.5px solid #0d9488': '1px solid var(--line)',
                           background: 'var(--card-bg)',
                           cursor: 'pointer',
-                          textAlign: isAr ? 'right' : 'left',
+                          textAlign: isAr ? 'right': 'left',
                         }}
                       >
                         <span className="small">
                           <b>{mem.pharmacyNameAr || mem.pharmacyId}</b> —{' '}
                           <span className="muted">{ROLE_DEFINITIONS[mem.role]?.badge}</span>
                         </span>
-                        <span className="badge approved" style={{ fontSize: '0.7rem' }}>
-                          {isCurrentPharm ? (isAr ? 'نشط' : 'Active') : isAr ? 'فتح الصيدلية' : 'Open'}
+                        <span className="badge approved"style={{ fontSize: '0.7rem'}}>
+                          {isCurrentPharm ? (isAr ? 'نشط': 'Active') : isAr ? 'فتح الصيدلية': 'Open'}
                         </span>
                       </button>
                     );
@@ -313,10 +313,10 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
                   marginBottom: '12px',
                 }}
               >
-                <div className="small" style={{ fontWeight: 800, marginBottom: '6px', color: '#059669' }}>
-                  {isAr ? 'النطاق الجغرافي المعين (Regional Scope):' : 'Assigned Regional Scope:'}
+                <div className="small"style={{ fontWeight: 800, marginBottom: '6px', color: '#059669'}}>
+                  {isAr ? 'النطاق الجغرافي المعين (Regional Scope):': 'Assigned Regional Scope:'}
                 </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
                   {regionalMemberships.map((rm) => (
                     <button
                       key={rm.id}
@@ -324,8 +324,8 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
                       onClick={() =>
                         handleSelectRole('regional_manager', '/admin', { regionId: rm.regionId })
                       }
-                      className={activeRegionId === rm.regionId ? 'btn small' : 'btn small ghost'}
-                      style={{ borderRadius: '999px' }}
+                      className={activeRegionId === rm.regionId ? 'btn small': 'btn small ghost'}
+                      style={{ borderRadius: '999px'}}
                     >
                       {rm.regionNameAr || rm.regionId}
                     </button>
@@ -335,9 +335,9 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
             )}
 
             {/* Effective Permissions Summary */}
-            <div className="small muted" style={{ fontSize: '0.76rem', lineHeight: 1.5 }}>
-              <b>{isAr ? 'الصلاحيات المفعلة في هذا الوضع:' : 'Active Permissions in Current Mode:'}</b>{' '}
-              <span dir="ltr">{effectivePermissions.join(' • ')}</span>
+            <div className="small muted"style={{ fontSize: '0.76rem', lineHeight: 1.5 }}>
+              <b>{isAr ? 'الصلاحيات المفعلة في هذا الوضع:': 'Active Permissions in Current Mode:'}</b>{' '}
+              <span dir="ltr">{effectivePermissions.join('• ')}</span>
             </div>
           </div>
         </div>
@@ -379,8 +379,8 @@ export function ProtectedRoute({
   if (loading) {
     return (
       <main className="wrap narrow">
-        <div className="card center" style={{ padding: '32px 20px' }}>
-          <b>{isAr ? 'جارٍ التحقق من الصلاحيات والأمان...' : 'Verifying security & permissions...'}</b>
+        <div className="card center"style={{ padding: '32px 20px'}}>
+          <b>{isAr ? 'جارٍ التحقق من الصلاحيات والأمان...': 'Verifying security & permissions...'}</b>
         </div>
       </main>
     );
@@ -388,18 +388,18 @@ export function ProtectedRoute({
 
   if (accountStatus === 'suspended') {
     return (
-      <main className="wrap narrow" dir={isAr ? 'rtl' : 'ltr'}>
-        <div className="card stack" style={{ border: '2px solid #dc2626' }}>
+      <main className="wrap narrow"dir={isAr ? 'rtl': 'ltr'}>
+        <div className="card stack"style={{ border: '2px solid #dc2626'}}>
           <h2 style={{ color: '#dc2626', margin: 0 }}>
-            {isAr ? 'تم إيقاف الحساب مؤقتاً' : 'Account Suspended'}
+            {isAr ? 'تم إيقاف الحساب مؤقتاً': 'Account Suspended'}
           </h2>
           <p className="muted">
             {isAr
               ? 'تم تقييد صلاحيات هذا الحساب بواسطة الإدارة المركزية لمنصة دوايا. يرجى التواصل مع الدعم الفني لمراجعة حالة الحساب.'
               : 'This account has been suspended by DAWAYA Central Administration. Please contact support.'}
           </p>
-          <Link to="/" className="btn ghost">
-            {isAr ? 'العودة للرئيسية' : 'Back to Home'}
+          <Link to="/"className="btn ghost">
+            {isAr ? 'العودة للرئيسية': 'Back to Home'}
           </Link>
         </div>
       </main>
@@ -408,22 +408,22 @@ export function ProtectedRoute({
 
   if (!user) {
     return (
-      <main className="wrap narrow" dir={isAr ? 'rtl' : 'ltr'}>
+      <main className="wrap narrow"dir={isAr ? 'rtl': 'ltr'}>
         <div className="card stack">
           <h2 style={{ margin: 0 }}>
-            {isAr ? 'تسجيل الدخول مطلوب للوصول لهذه البوابة' : 'Sign-In Required'}
+            {isAr ? 'تسجيل الدخول مطلوب للوصول لهذه البوابة': 'Sign-In Required'}
           </h2>
           <p className="muted">
             {isAr
               ? 'هذه الصفحة مخصصة للمستخدمين المسجلين وأصحاب الصلاحيات المعتمدة في منصة دوايا.'
               : 'This portal requires an authenticated DAWAYA account with authorized permissions.'}
           </p>
-          <div className="row wrapRow" style={{ gap: '10px' }}>
-            <button type="button" className="btn" onClick={() => openAuthModal('login')}>
-              {isAr ? 'تسجيل الدخول الآن' : 'Sign In Now'}
+          <div className="row wrapRow"style={{ gap: '10px'}}>
+            <button type="button"className="btn"onClick={() => openAuthModal('login')}>
+              {isAr ? 'تسجيل الدخول الآن': 'Sign In Now'}
             </button>
-            <Link to="/" className="btn ghost">
-              {isAr ? 'العودة لواجهة المريض' : 'Return to Patient Home'}
+            <Link to="/"className="btn ghost">
+              {isAr ? 'العودة لواجهة المريض': 'Return to Patient Home'}
             </Link>
           </div>
         </div>
@@ -434,21 +434,21 @@ export function ProtectedRoute({
   if (requiredRoles && requiredRoles.length > 0) {
     const ownsAnyRequiredRole = requiredRoles.some((r) => hasRole(r));
     if (!ownsAnyRequiredRole) {
-      if (location.pathname === '/pharmacy-portal' || location.pathname === '/pharmacy-dashboard') {
+      if (location.pathname === '/pharmacy-portal'|| location.pathname === '/pharmacy-dashboard') {
         return <>{children}</>;
       }
       return (
-        <main className="wrap narrow" dir={isAr ? 'rtl' : 'ltr'}>
-          <div className="card stack" style={{ border: '1.5px solid #f59e0b' }}>
-            <h2 style={{ margin: 0, color: '#b45309' }}>
-              {isAr ? 'غير مصرح بالوصول لهذه الواجهة' : 'Access Restricted'}
+        <main className="wrap narrow"dir={isAr ? 'rtl': 'ltr'}>
+          <div className="card stack"style={{ border: '1.5px solid #f59e0b'}}>
+            <h2 style={{ margin: 0, color: '#b45309'}}>
+              {isAr ? 'غير مصرح بالوصول لهذه الواجهة': 'Access Restricted'}
             </h2>
             <p className="muted">
               {isAr
                 ? 'حسابك الحالي يعمل بصلاحية المريض الافتراضية (Patient)، ولا يمتلك الصلاحية المطلوبة لفتح هذه اللوحة الإدارية.'
                 : 'Your account currently holds the default Patient role and is not authorized to access this dashboard.'}
             </p>
-            <div className="row wrapRow" style={{ gap: '10px' }}>
+            <div className="row wrapRow"style={{ gap: '10px'}}>
               <button
                 type="button"
                 className="btn"
@@ -457,7 +457,7 @@ export function ProtectedRoute({
                   navigate('/');
                 }}
               >
-                {isAr ? 'العودة لوضع المريض (Patient Mode)' : 'Return to Patient Mode'}
+                {isAr ? 'العودة لوضع المريض (Patient Mode)': 'Return to Patient Mode'}
               </button>
             </div>
           </div>
@@ -471,17 +471,17 @@ export function ProtectedRoute({
     if (missingPerm) {
       if (requiredMode && activeMode !== requiredMode && authorizedRoles.length > 1) {
         return (
-          <main className="wrap narrow" dir={isAr ? 'rtl' : 'ltr'}>
-            <div className="card stack" style={{ border: '1.5px solid #0d9488' }}>
-              <h2 style={{ margin: 0, color: '#0f766e' }}>
-                {isAr ? 'تبديل الوضع مطلوب' : 'Mode Switch Required'}
+          <main className="wrap narrow"dir={isAr ? 'rtl': 'ltr'}>
+            <div className="card stack"style={{ border: '1.5px solid #0d9488'}}>
+              <h2 style={{ margin: 0, color: '#0f766e'}}>
+                {isAr ? 'تبديل الوضع مطلوب': 'Mode Switch Required'}
               </h2>
               <p className="muted">
                 {isAr
                   ? 'أنت تتصفح المنصة حالياً في "وضع المريض". لفتح هذه اللوحة، اضغط الزر بالأسفل للتبديل إلى وضع العمل المصرح لحسابك.'
                   : 'You are currently browsing in Patient Mode. Switch to your authorized work mode to access this dashboard.'}
               </p>
-              <div className="row wrapRow" style={{ gap: '10px' }}>
+              <div className="row wrapRow"style={{ gap: '10px'}}>
                 <button
                   type="button"
                   className="btn"
@@ -489,10 +489,10 @@ export function ProtectedRoute({
                     switchMode(requiredMode);
                   }}
                 >
-                  {isAr ? 'تفعيل الوضع المخصص الآن ✓' : 'Switch Mode Now ✓'}
+ {isAr ? 'تفعيل الوضع المخصص الآن ✓': 'Switch Mode Now ✓'}
                 </button>
-                <Link to="/" className="btn ghost">
-                  {isAr ? 'البقاء في وضع المريض' : 'Stay in Patient Mode'}
+                <Link to="/"className="btn ghost">
+                  {isAr ? 'البقاء في وضع المريض': 'Stay in Patient Mode'}
                 </Link>
               </div>
             </div>

@@ -55,14 +55,14 @@ const DEFAULT_CLOUD_AI_PROXY_URL = 'https://dawaya.pages.dev';
 
 // Ignore legacy undeployed cloudfunctions.net placeholder from old CI env vars; use same-origin on dawaya.pages.dev or https://dawaya.pages.dev
 const RAW_ENV_PROXY_URL =
-  typeof import.meta !== 'undefined' && import.meta.env?.VITE_AI_PROXY_BASE_URL
+  typeof import.meta !== 'undefined'&& import.meta.env?.VITE_AI_PROXY_BASE_URL
     ? String(import.meta.env.VITE_AI_PROXY_BASE_URL).replace(/\/+$/, '')
     : '';
 
 const AI_PROXY_BASE_URL =
   RAW_ENV_PROXY_URL && !RAW_ENV_PROXY_URL.includes('cloudfunctions.net')
     ? RAW_ENV_PROXY_URL
-    : typeof window !== 'undefined' && window.location?.hostname?.includes('dawaya.pages.dev')
+    : typeof window !== 'undefined'&& window.location?.hostname?.includes('dawaya.pages.dev')
       ? ''
       : DEFAULT_CLOUD_AI_PROXY_URL;
 
@@ -162,13 +162,13 @@ async function callDirectAdminKeyFallback(params: {
               { type: 'text', text: params.sanitizedPrompt },
               {
                 type: 'image_url',
-                image_url: { url: `data:${params.mimeType || 'image/jpeg'};base64,${params.inlineImageBase64}` },
+                image_url: { url: `data:${params.mimeType || 'image/jpeg'};base64,${params.inlineImageBase64}`},
               },
             ]
           : params.sanitizedPrompt;
         const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${visionKey}` },
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${visionKey}`},
           body: JSON.stringify({ model: m, messages: [{ role: 'user', content }], temperature: 0.15, max_completion_tokens: 1800 }),
         });
         if (r.ok) {
@@ -287,13 +287,13 @@ export async function callServerAiProxy(params: {
           mimeType: params.mimeType,
           inlineAudioBase64: params.inlineAudioBase64,
           audioMimeType: params.audioMimeType,
-          model: params.model === 'gemini-2.0-flash' ? 'gemini-2.0-flash' : 'gemini-2.5-flash',
+          model: params.model === 'gemini-2.0-flash'? 'gemini-2.0-flash': 'gemini-2.5-flash',
         }),
       });
       clearTimeout(timer);
       if (resp.ok) {
         const data = await resp.json();
-        const out = typeof data?.text === 'string' ? data.text.trim() : '';
+        const out = typeof data?.text === 'string'? data.text.trim() : '';
         if (out) {
           lastAiVisionDiagnostic = `OK:${data?.model || 'gemini'}`;
           lastAiRawOutputPreview = out.slice(0, 600);
@@ -399,16 +399,16 @@ export function cleanAssistantMarkdown(raw: string): string {
       if (
         cells.some(
           (c) =>
-            c === 'نوع العدوى' ||
-            c === 'الاسم العلمي' ||
-            c === 'طريقة العمل المختصرة' ||
+            c === 'نوع العدوى'||
+            c === 'الاسم العلمي'||
+            c === 'طريقة العمل المختصرة'||
             c.toLowerCase() === 'first-line'
         ) &&
         cells.length >= 3
       ) {
         continue;
       }
-      s = '• ' + cells.join(' — ');
+      s = '• '+ cells.join('— ');
     }
 
     if (/^#{1,6}\s+/.test(s)) {
@@ -432,7 +432,7 @@ export function cleanAssistantMarkdown(raw: string): string {
     s = s
       .replace(/\s+(?=\d+\.\s)/g, '\n')
       .replace(/\s+(?=•\s)/g, '\n')
-      .replace(/\s+(?=⚠️)/g, '\n\n');
+ .replace(/\s+(?=⚠)/g, '\n\n');
 
     for (const sub of s.split('\n')) {
       const trimmedSub = sub.trim();
@@ -443,7 +443,7 @@ export function cleanAssistantMarkdown(raw: string): string {
   }
 
   const finalClean = cleanedLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
-  return preservedActionTag ? `${finalClean}\n${preservedActionTag}` : finalClean;
+  return preservedActionTag ? `${finalClean}\n${preservedActionTag}`: finalClean;
 }
 
 export const SYSTEM_PROMPT = `أنت الطبيب والاستشاري الصيدلاني الذكي الشامل والناطق (DAWAYA Senior Clinical AI Doctor & Pharmacist) لمنصة «دوايا | DAWAYA» الرائدة في مصر والعالم العربي.
@@ -510,7 +510,7 @@ async function gtxTranslate(text: string, sl: string, tl: string): Promise<strin
     if (!res.ok) return text;
     const data = await res.json();
     if (Array.isArray(data?.[0])) {
-      return data[0].map((seg: unknown[]) => (typeof seg?.[0] === 'string' ? seg[0] : '')).join('');
+      return data[0].map((seg: unknown[]) => (typeof seg?.[0] === 'string'? seg[0] : '')).join('');
     }
   } catch {
     clearTimeout(timer);
@@ -519,7 +519,7 @@ async function gtxTranslate(text: string, sl: string, tl: string): Promise<strin
 }
 
 /**
- * Calls an OpenAI-compatible `/chat/completions` endpoint directly first,
+ * Calls an OpenAI-compatible `/chat/completions`endpoint directly first,
  * and if the browser blocks it due to CORS (`TypeError`), retries automatically via `removed-legacy-endpoint`!
  */
 async function callOpenAiCompatibleEndpoint(_params: {
@@ -659,7 +659,7 @@ const FOOTBALL_TEAMS: FootballTeamMapping[] = [
 function formatCairoDateTime(isoDateStr: string): { dateAr: string; timeAr: string; relativeAr: string } {
   const dt = new Date(isoDateStr);
   if (Number.isNaN(dt.getTime())) {
-    return { dateAr: isoDateStr, timeAr: '', relativeAr: '' };
+    return { dateAr: isoDateStr, timeAr: '', relativeAr: ''};
   }
   const dateAr = dt.toLocaleDateString('ar-EG', {
     timeZone: 'Africa/Cairo',
@@ -680,11 +680,11 @@ function formatCairoDateTime(isoDateStr: string): { dateAr: string; timeAr: stri
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
   let relativeAr = '';
   if (diffMs > 0) {
-    if (diffHours < 24) relativeAr = `(خلال ${diffHours} ساعة من الآن 🔥)`;
-    else if (diffDays === 1) relativeAr = '(غداً إن شاء الله 🔥)';
+ if (diffHours < 24) relativeAr = `(خلال ${diffHours} ساعة من الآن )`;
+ else if (diffDays === 1) relativeAr = '(غداً إن شاء الله )';
     else if (diffDays > 1 && diffDays <= 14) relativeAr = `(بعد ${diffDays} أيام)`;
   } else if (diffMs > -3 * 60 * 60 * 1000) {
-    relativeAr = '(جارية الآن / اليوم 🔴)';
+ relativeAr = '(جارية الآن / اليوم )';
   }
   return { dateAr, timeAr, relativeAr };
 }
@@ -708,19 +708,19 @@ async function fetchLiveFootballData(rawQuestion: string): Promise<string | null
 
   const infoParts: string[] = [];
 
-  // CASE A: User asks "مين هيلعب انهارده يعني" / "ماتشات النهاردة إيه" (without naming a single team)
+  // CASE A: User asks "مين هيلعب انهارده يعني"/ "ماتشات النهاردة إيه"(without naming a single team)
   if (isTodayMatchesQuery && !matchedTeam) {
     try {
       const leagues = [
-        { code: 'uefa.champions', labelAr: 'دوري أبطال أوروبا' },
-        { code: 'uefa.europa', labelAr: 'الدوري الأوروبي' },
-        { code: 'eng.1', labelAr: 'الدوري الإنجليزي' },
-        { code: 'esp.1', labelAr: 'الدوري الإسباني' },
-        { code: 'ita.1', labelAr: 'الدوري الإيطالي' },
-        { code: 'ger.1', labelAr: 'الدوري الألماني' },
-        { code: 'fra.1', labelAr: 'الدوري الفرنسي' },
-        { code: 'ksa.1', labelAr: 'الدوري السعودي' },
-        { code: 'caf.champions', labelAr: 'دوري أبطال أفريقيا' },
+        { code: 'uefa.champions', labelAr: 'دوري أبطال أوروبا'},
+        { code: 'uefa.europa', labelAr: 'الدوري الأوروبي'},
+        { code: 'eng.1', labelAr: 'الدوري الإنجليزي'},
+        { code: 'esp.1', labelAr: 'الدوري الإسباني'},
+        { code: 'ita.1', labelAr: 'الدوري الإيطالي'},
+        { code: 'ger.1', labelAr: 'الدوري الألماني'},
+        { code: 'fra.1', labelAr: 'الدوري الفرنسي'},
+        { code: 'ksa.1', labelAr: 'الدوري السعودي'},
+        { code: 'caf.champions', labelAr: 'دوري أبطال أفريقيا'},
       ];
       const resultsWithLeague = await Promise.allSettled(
         leagues.map(async (lg) => {
@@ -753,7 +753,7 @@ async function fetchLiveFootballData(rawQuestion: string): Promise<string | null
 
       const allMatchLines: string[] = [];
       for (const r of resultsWithLeague) {
-        if (r.status === 'fulfilled' && r.value.length > 0) {
+        if (r.status === 'fulfilled'&& r.value.length > 0) {
           allMatchLines.push(...r.value);
         }
       }
@@ -761,7 +761,7 @@ async function fetchLiveFootballData(rawQuestion: string): Promise<string | null
       if (allMatchLines.length > 0) {
         const translatedMatches = await gtxTranslate(allMatchLines.slice(0, 12).join('\n'), 'en', 'ar');
         infoParts.push(
-          `⚽ جدول أبرز مباريات اليوم في الملاعب العالمية (بتوقيت مصر 🇪🇬):\n${translatedMatches}`
+ `جدول أبرز مباريات اليوم في الملاعب العالمية (بتوقيت مصر 🇪🇬):\n${translatedMatches}`
         );
       }
     } catch {
@@ -800,7 +800,7 @@ async function fetchLiveFootballData(rawQuestion: string): Promise<string | null
         if (upcoming.length > 0) {
           const nxt = upcoming[0];
           const { dateAr, timeAr, relativeAr } = formatCairoDateTime(nxt.date);
-          const matchTitleAr = await gtxTranslate((nxt.name || '').replace(' at ', ' ضد '), 'en', 'ar');
+          const matchTitleAr = await gtxTranslate((nxt.name || '').replace('at ', 'ضد '), 'en', 'ar');
           infoParts.push(
             `• المباراة القادمة لـ ${matchedTeam.nameAr}: ${matchTitleAr} — يوم ${dateAr} ${relativeAr} الساعة ${timeAr} بتوقيت مصر 🇪🇬`
           );
@@ -847,7 +847,7 @@ async function gatherLiveInternetContext(rawQuestion: string): Promise<{
   webContextForAi: string;
 }> {
   const q = rawQuestion.trim();
-  if (!q) return { directFormattedReply: null, webContextForAi: '' };
+  if (!q) return { directFormattedReply: null, webContextForAi: ''};
 
   // 1) Football & Match Queries (including "مين هيلعب انهارده يعني")
   if (
@@ -883,8 +883,8 @@ async function gatherLiveInternetContext(rawQuestion: string): Promise<{
         const wind = data?.current?.wind_speed_10m;
         if (curr !== undefined) {
           const wText =
-            `حالة الطقس المباشرة الآن في مصر (القاهرة): 🌤️\n` +
-            `• درجة الحرارة الحالية: ${curr}° مئوية (العظمى: ${maxT ?? curr}° | الصغرى: ${minT ?? curr}°)\n` +
+ `حالة الطقس المباشرة الآن في مصر (القاهرة): \n`+
+            `• درجة الحرارة الحالية: ${curr}° مئوية (العظمى: ${maxT ?? curr}° | الصغرى: ${minT ?? curr}°)\n`+
             `• الرطوبة: ${hum ?? 50}% | سرعة الرياح: ${wind ?? 12} كم/ساعة`;
           return {
             directFormattedReply: wText,
@@ -913,11 +913,11 @@ async function gatherLiveInternetContext(rawQuestion: string): Promise<{
         const kwd = data?.rates?.KWD;
         if (egp) {
           const cText =
-            `أسعار صرف العملات مقابل الجنيه المصري (تحديث مباشر): 💵\n` +
-            `• الدولار الأمريكي: ${Number(egp).toFixed(2)} ج.م\n` +
-            `• اليورو: ${eur ? (egp / eur).toFixed(2) : '—'} ج.م\n` +
-            `• الريال السعودي: ${sar ? (egp / sar).toFixed(2) : '—'} ج.م\n` +
-            `• الدرهم الإماراتي: ${aed ? (egp / aed).toFixed(2) : '—'} ج.م\n` +
+ `أسعار صرف العملات مقابل الجنيه المصري (تحديث مباشر): \n`+
+            `• الدولار الأمريكي: ${Number(egp).toFixed(2)} ج.م\n`+
+            `• اليورو: ${eur ? (egp / eur).toFixed(2) : '—'} ج.م\n`+
+            `• الريال السعودي: ${sar ? (egp / sar).toFixed(2) : '—'} ج.م\n`+
+            `• الدرهم الإماراتي: ${aed ? (egp / aed).toFixed(2) : '—'} ج.م\n`+
             `• الدينار الكويتي: ${kwd ? (egp / kwd).toFixed(2) : '—'} ج.م`;
           return {
             directFormattedReply: cText,
@@ -945,7 +945,7 @@ async function gatherLiveInternetContext(rawQuestion: string): Promise<{
         const timings = json?.data?.timings;
         if (timings) {
           const pText =
-            `مواقيت الصلاة اليوم في مصر: 🕌\n` +
+ `مواقيت الصلاة اليوم في مصر: \n`+
             `• الفجر: ${timings.Fajr} | الشروق: ${timings.Sunrise} | الظهر: ${timings.Dhuhr} | العصر: ${timings.Asr} | المغرب: ${timings.Maghrib} | العشاء: ${timings.Isha}`;
           return {
             directFormattedReply: pText,
@@ -970,11 +970,11 @@ async function gatherLiveInternetContext(rawQuestion: string): Promise<{
     }
   }
 
-  return { directFormattedReply: null, webContextForAi: '' };
+  return { directFormattedReply: null, webContextForAi: ''};
 }
 
 export interface ChatMessage {
-  who: 'me' | 'bot';
+  who: 'me'| 'bot';
   text: string;
 }
 
@@ -987,9 +987,9 @@ export async function askGemini(
   const rateLimit = checkAiRateLimit();
   if (!rateLimit.allowed) {
     return (
-      '⏳ حفاظاً على أمان واستقرار المنصة وسرعة الخدمة لكل المرضى، يرجى الانتظار ' +
+      '⏳ حفاظاً على أمان واستقرار المنصة وسرعة الخدمة لكل المرضى، يرجى الانتظار '+
       rateLimit.waitSec +
-      ' ثانية قبل إرسال سؤالك التالي.'
+      'ثانية قبل إرسال سؤالك التالي.'
     );
   }
 
@@ -1024,10 +1024,10 @@ export async function askGemini(
   if (hasApiKey()) {
     const recentHistoryText = history
       .slice(-6)
-      .map((m) => `${m.who === 'me' ? 'المريض' : 'المساعد'}: ${(m.text || '').slice(0, 400)}`)
+      .map((m) => `${m.who === 'me'? 'المريض': 'المساعد'}: ${(m.text || '').slice(0, 400)}`)
       .join('\n');
     const combinedPrompt = `${dynamicSystemPrompt}\n\n${
-      recentHistoryText ? `[سياق المحادثة السابقة:\n${recentHistoryText}]\n\n` : ''
+      recentHistoryText ? `[سياق المحادثة السابقة:\n${recentHistoryText}]\n\n`: ''
     }${fullPromptForKeyedModels}`;
 
     for (const geminiModel of ['gemini-2.5-flash', 'gemini-2.0-flash']) {
@@ -1069,9 +1069,9 @@ export async function askGeminiWithAudio(
     return {
       transcript: '',
       reply:
-        '⏳ حفاظاً على أمان واستقرار المنصة، يرجى الانتظار ' +
+        '⏳ حفاظاً على أمان واستقرار المنصة، يرجى الانتظار '+
         rateLimit.waitSec +
-        ' ثانية قبل رسالتك الصوتية التالية.',
+        'ثانية قبل رسالتك الصوتية التالية.',
     };
   }
 
@@ -1088,7 +1088,7 @@ export async function askGeminiWithAudio(
 
   const recentHistoryText = history
     .slice(-5)
-    .map((m) => `${m.who === 'me' ? 'المريض' : 'المساعد'}: ${(m.text || '').slice(0, 350)}`)
+    .map((m) => `${m.who === 'me'? 'المريض': 'المساعد'}: ${(m.text || '').slice(0, 350)}`)
     .join('\n');
 
   const audioInstruction =
@@ -1105,9 +1105,9 @@ export async function askGeminiWithAudio(
 [REPLY]: <your helpful, open, respectful direct response without any profanity>`;
 
   const combinedPrompt = `${dynamicSystemPrompt}\n\n${
-    patientContextPrefix ? `${patientContextPrefix}\n\n` : ''
+    patientContextPrefix ? `${patientContextPrefix}\n\n`: ''
   }${
-    recentHistoryText ? `[سياق المحادثة السابقة:\n${recentHistoryText}]\n\n` : ''
+    recentHistoryText ? `[سياق المحادثة السابقة:\n${recentHistoryText}]\n\n`: ''
   }${audioInstruction}`;
 
   for (const geminiModel of ['gemini-2.5-flash', 'gemini-2.0-flash']) {
@@ -1124,7 +1124,7 @@ export async function askGeminiWithAudio(
       const repMatch = cleaned.match(/\[REPLY\]\s*:\s*([\s\S]*)$/i);
       const transcript = trMatch ? trMatch[1].trim() : '';
       // Strip both voice markers even when the model skipped the [REPLY] label, so a bare
-      // "[TRANSCRIPT]: ..." answer never reaches the bubble as internal text.
+      // "[TRANSCRIPT]: ..."answer never reaches the bubble as internal text.
       const reply = repMatch
         ? repMatch[1].trim()
         : cleaned
@@ -1132,7 +1132,7 @@ export async function askGeminiWithAudio(
             .replace(/\[REPLY\]\s*:/i, '')
             .trim();
       return {
-        transcript: transcript && transcript !== 'غير واضح' ? transcript : '',
+        transcript: transcript && transcript !== 'غير واضح'? transcript : '',
         reply:
           reply ||
           (lang === 'ar'
@@ -1493,38 +1493,38 @@ export const OCR_ALIASES: Array<{
 ];
 
 const DRUG_KEYWORD_TO_ID: Array<{ pattern: RegExp; id: string; label: string }> = [
-  { pattern: /(augmentin|hibiotic|\bcuram\b|megamox|klavox|emoxclav|amoxicillin\s*\+?\s*clav|اوجمنتين|أوجمنتين|اوغمنتين|هاي\s*بيوتك|كيورام|كورام|ميجاموكس|كلافوكس|ايموكسكلاف)/i, id: 'amoxicillin-clavulanic-acid', label: 'Augmentin / Amoxicillin-Clavulanate (أوجمنتين)' },
-  { pattern: /(amoxicillin|amoxil|\be-mox\b|\bemox\b|biomox|اموكسيسيلين|أموكسيسيلين|اموكسيل|ايموكس)/i, id: 'amoxicillin', label: 'Amoxicillin (أموكسيسيلين)' },
-  { pattern: /(unasyn|sigmacyn|ultracillin|ampicillin\s*\+?\s*sulbactam|يوناسين|امبيسيلين)/i, id: 'ampicillin-sulbactam', label: 'Unasyn / Ampicillin-Sulbactam (يوناسين)' },
-  { pattern: /(floxamo|flucil|flucloxacillin|فلوكسامو|فلوسيل|فلوكلوكساسيللين)/i, id: 'flucloxacillin', label: 'Flucloxacillin (فلوكسامو)' },
-  { pattern: /(\bospen\b|penicillin\s*v|اوسبن|أوسبن|اوسبين|أوسبين|بنسلين)/i, id: 'penicillin-v-potassium', label: 'Penicillin V / Ospen (أوسبن)' },
-  { pattern: /(ceporex|ospexin|keflex|ibilex|cephalexin|سيبوريكس|كيبوركس|اوسبكسين|سيفالكسين)/i, id: 'cephalexin', label: 'Cephalexin / Ceporex (كيبوركس)' },
-  { pattern: /(duricef|biodroxil|ibidroxil|cefadroxil|ديوريسيف|بيودروكسيل|سيفادروكسيل)/i, id: 'cefadroxil', label: 'Cefadroxil / Duricef (ديوريسيف)' },
-  { pattern: /(zinnat|zinacef|cefuroxime|زينات|سيفوروكسيم)/i, id: 'cefuroxime', label: 'Cefuroxime / Zinnat (زينات)' },
-  { pattern: /(suprax|magnacef|ximacef|cefixime|سوبراكس|ماجناسيف|سيفيكسيم)/i, id: 'cefixime', label: 'Cefixime / Suprax (سوبراكس)' },
-  { pattern: /(omnicef|\bdinar\b|cefdinir|اومنيسيف|أومنيسيف|دينار|سيفدينير)/i, id: 'cefdinir', label: 'Cefdinir / Omnicef (أومنيسيف)' },
-  { pattern: /(rocephin|epicephin|cefaxone|wintriaxone|ceftriaxone|روسيفين|ابيسفين|إبيسفين|سيفاكسون|وينترياكسون|سيفترياكسون)/i, id: 'ceftriaxone', label: 'Ceftriaxone / Rocephin (روسيفين)' },
-  { pattern: /(cefotax|claforan|cefotaxime|سيفوتاكس|كلافوران|سيفوتاكسيم)/i, id: 'cefotaxime', label: 'Cefotaxime / Cefotax (سيفوتاكس)' },
-  { pattern: /(sulperazon|cefozone|cefoperazone|سيلبيرازون|سيفوبيرازون)/i, id: 'cefoperazone-sulbactam', label: 'Cefoperazone-Sulbactam / Sulperazon (سيلبيرازون)' },
-  { pattern: /(maxipime|wincef|cefepime|ماكسيبيم|سيفيبيم)/i, id: 'cefepime', label: 'Cefepime / Maxipime (ماكسيبيم)' },
-  { pattern: /(zithromax|ithromax|xithrone|zithrokan|epizithro|zisrocin|azithromycin|delzosin|زيثروماكس|ريثروماكس|زيتروماكس|يثروماكس|زيثرون|زيثروكان|ايبيزيثرو|زيسروسين|ازيثرومايسين|أزيثرومايسين)/i, id: 'azithromycin', label: 'Azithromycin / Zithromax (زيثروماكس)' },
-  { pattern: /(klacid|clarikan|clarithromycin|كلاسيد|كلاريكان|كلاريثرومايسين)/i, id: 'clarithromycin', label: 'Clarithromycin / Klacid (كلاسيد)' },
-  { pattern: /(erythrocin|erythromycin|اريثروسين|إريثرومايسين)/i, id: 'erythromycin', label: 'Erythromycin (إريثرومايسين)' },
-  { pattern: /(ciprofar|ciprobay|ciprofloxacin|ciprocin|cipromay|سيبروفار|سبروفار|سيبروباي|سيبروسين|سيبروفلوكساسين)/i, id: 'ciprofloxacin', label: 'Ciprofloxacin / Ciprofar (سيبروفار)' },
-  { pattern: /(tavanic|levoxin|levodel|tarivid|levofloxacin|تافانيك|تافانك|ليفوكسين|ليفوديل|ليفوفلوكساسين)/i, id: 'levofloxacin', label: 'Levofloxacin / Tavanic (تافانيك)' },
-  { pattern: /(avelox|avalox|moxiflox|vigamox|moxifloxacin|افيلوكس|أفيلوكس|موكسيفلوكساسين)/i, id: 'moxifloxacin', label: 'Moxifloxacin / Avelox (أفيلوكس)' },
-  { pattern: /(vibramycin|tabocin|doxymycin|doxycycline|فيبراميسين|تابوسين|دوكسيسيكلين)/i, id: 'doxycycline', label: 'Doxycycline / Vibramycin (تابوسين)' },
-  { pattern: /(dalacin|clindamycin|clindam|alfaclind|دالاسين|كليندام|كليندامايسين)/i, id: 'clindamycin', label: 'Clindamycin / Dalacin C (دالاسين)' },
-  { pattern: /(flagyl|amrizole|metronidazole|فلاجيل|فلاحيل|امريزول|أمريزول|ميترونيدازول)/i, id: 'metronidazole', label: 'Metronidazole / Flagyl (فلاجيل)' },
-  { pattern: /(macrofuran|uvamin|mepafuran|nitrofurantoin|ماكروفيوران|يوفامين|نيتروفورانتوين)/i, id: 'nitrofurantoin', label: 'Nitrofurantoin / Macrofuran (ماكروفيوران)' },
-  { pattern: /(septazole|sutrim|septrin|co-trimoxazole|trimethoprim|سبتازول|سبترين|سوتريم|كوتريموكسازول)/i, id: 'co-trimoxazole', label: 'Co-trimoxazole / Septazole (سبتازول)' },
-  { pattern: /(garamycin|epigent|gentamicin|جاراميسين|جنتامايسين)/i, id: 'gentamicin', label: 'Gentamicin / Garamycin (جاراميسين)' },
-  { pattern: /(amikin|amikabiotic|mikacin|amikacin|اميكين|أميكين|أميكاسين)/i, id: 'amikacin', label: 'Amikacin / Amikin (أميكين)' },
-  { pattern: /(meronem|meropenem|ميرونيم|ميروبينيم)/i, id: 'meropenem', label: 'Meropenem / Meronem (ميرونيم)' },
-  { pattern: /(vancocin|vancomix|vancomycin|فانكوسين|فانكومايسين)/i, id: 'vancomycin', label: 'Vancomycin (فانكومايسين)' },
-  { pattern: /(\bzyvox\b|averozolid|linolid|linezolid|زيفوكس|افيروزوليد|أفيروزوليد|لينيزوليد)/i, id: 'linezolid', label: 'Linezolid / Averozolid (أفيروزوليد)' },
-  { pattern: /(fucidin|fusiderm|fusibact|fusidic|فيوسيدين|فيوسيديرم|حمض الفيوسيديك)/i, id: 'fusidic-acid', label: 'Fusidic Acid / Fucidin (فيوسيدين)' },
-  { pattern: /(\btrcid\b|gastrobiotic|endorifax|rifaximin|تراسيد|جاستروبيوتك|ريفاكسيمين)/i, id: 'rifaximin', label: 'Rifaximin / Gastrobiotic (تراسيد)' },
+  { pattern: /(augmentin|hibiotic|\bcuram\b|megamox|klavox|emoxclav|amoxicillin\s*\+?\s*clav|اوجمنتين|أوجمنتين|اوغمنتين|هاي\s*بيوتك|كيورام|كورام|ميجاموكس|كلافوكس|ايموكسكلاف)/i, id: 'amoxicillin-clavulanic-acid', label: 'Augmentin / Amoxicillin-Clavulanate (أوجمنتين)'},
+  { pattern: /(amoxicillin|amoxil|\be-mox\b|\bemox\b|biomox|اموكسيسيلين|أموكسيسيلين|اموكسيل|ايموكس)/i, id: 'amoxicillin', label: 'Amoxicillin (أموكسيسيلين)'},
+  { pattern: /(unasyn|sigmacyn|ultracillin|ampicillin\s*\+?\s*sulbactam|يوناسين|امبيسيلين)/i, id: 'ampicillin-sulbactam', label: 'Unasyn / Ampicillin-Sulbactam (يوناسين)'},
+  { pattern: /(floxamo|flucil|flucloxacillin|فلوكسامو|فلوسيل|فلوكلوكساسيللين)/i, id: 'flucloxacillin', label: 'Flucloxacillin (فلوكسامو)'},
+  { pattern: /(\bospen\b|penicillin\s*v|اوسبن|أوسبن|اوسبين|أوسبين|بنسلين)/i, id: 'penicillin-v-potassium', label: 'Penicillin V / Ospen (أوسبن)'},
+  { pattern: /(ceporex|ospexin|keflex|ibilex|cephalexin|سيبوريكس|كيبوركس|اوسبكسين|سيفالكسين)/i, id: 'cephalexin', label: 'Cephalexin / Ceporex (كيبوركس)'},
+  { pattern: /(duricef|biodroxil|ibidroxil|cefadroxil|ديوريسيف|بيودروكسيل|سيفادروكسيل)/i, id: 'cefadroxil', label: 'Cefadroxil / Duricef (ديوريسيف)'},
+  { pattern: /(zinnat|zinacef|cefuroxime|زينات|سيفوروكسيم)/i, id: 'cefuroxime', label: 'Cefuroxime / Zinnat (زينات)'},
+  { pattern: /(suprax|magnacef|ximacef|cefixime|سوبراكس|ماجناسيف|سيفيكسيم)/i, id: 'cefixime', label: 'Cefixime / Suprax (سوبراكس)'},
+  { pattern: /(omnicef|\bdinar\b|cefdinir|اومنيسيف|أومنيسيف|دينار|سيفدينير)/i, id: 'cefdinir', label: 'Cefdinir / Omnicef (أومنيسيف)'},
+  { pattern: /(rocephin|epicephin|cefaxone|wintriaxone|ceftriaxone|روسيفين|ابيسفين|إبيسفين|سيفاكسون|وينترياكسون|سيفترياكسون)/i, id: 'ceftriaxone', label: 'Ceftriaxone / Rocephin (روسيفين)'},
+  { pattern: /(cefotax|claforan|cefotaxime|سيفوتاكس|كلافوران|سيفوتاكسيم)/i, id: 'cefotaxime', label: 'Cefotaxime / Cefotax (سيفوتاكس)'},
+  { pattern: /(sulperazon|cefozone|cefoperazone|سيلبيرازون|سيفوبيرازون)/i, id: 'cefoperazone-sulbactam', label: 'Cefoperazone-Sulbactam / Sulperazon (سيلبيرازون)'},
+  { pattern: /(maxipime|wincef|cefepime|ماكسيبيم|سيفيبيم)/i, id: 'cefepime', label: 'Cefepime / Maxipime (ماكسيبيم)'},
+  { pattern: /(zithromax|ithromax|xithrone|zithrokan|epizithro|zisrocin|azithromycin|delzosin|زيثروماكس|ريثروماكس|زيتروماكس|يثروماكس|زيثرون|زيثروكان|ايبيزيثرو|زيسروسين|ازيثرومايسين|أزيثرومايسين)/i, id: 'azithromycin', label: 'Azithromycin / Zithromax (زيثروماكس)'},
+  { pattern: /(klacid|clarikan|clarithromycin|كلاسيد|كلاريكان|كلاريثرومايسين)/i, id: 'clarithromycin', label: 'Clarithromycin / Klacid (كلاسيد)'},
+  { pattern: /(erythrocin|erythromycin|اريثروسين|إريثرومايسين)/i, id: 'erythromycin', label: 'Erythromycin (إريثرومايسين)'},
+  { pattern: /(ciprofar|ciprobay|ciprofloxacin|ciprocin|cipromay|سيبروفار|سبروفار|سيبروباي|سيبروسين|سيبروفلوكساسين)/i, id: 'ciprofloxacin', label: 'Ciprofloxacin / Ciprofar (سيبروفار)'},
+  { pattern: /(tavanic|levoxin|levodel|tarivid|levofloxacin|تافانيك|تافانك|ليفوكسين|ليفوديل|ليفوفلوكساسين)/i, id: 'levofloxacin', label: 'Levofloxacin / Tavanic (تافانيك)'},
+  { pattern: /(avelox|avalox|moxiflox|vigamox|moxifloxacin|افيلوكس|أفيلوكس|موكسيفلوكساسين)/i, id: 'moxifloxacin', label: 'Moxifloxacin / Avelox (أفيلوكس)'},
+  { pattern: /(vibramycin|tabocin|doxymycin|doxycycline|فيبراميسين|تابوسين|دوكسيسيكلين)/i, id: 'doxycycline', label: 'Doxycycline / Vibramycin (تابوسين)'},
+  { pattern: /(dalacin|clindamycin|clindam|alfaclind|دالاسين|كليندام|كليندامايسين)/i, id: 'clindamycin', label: 'Clindamycin / Dalacin C (دالاسين)'},
+  { pattern: /(flagyl|amrizole|metronidazole|فلاجيل|فلاحيل|امريزول|أمريزول|ميترونيدازول)/i, id: 'metronidazole', label: 'Metronidazole / Flagyl (فلاجيل)'},
+  { pattern: /(macrofuran|uvamin|mepafuran|nitrofurantoin|ماكروفيوران|يوفامين|نيتروفورانتوين)/i, id: 'nitrofurantoin', label: 'Nitrofurantoin / Macrofuran (ماكروفيوران)'},
+  { pattern: /(septazole|sutrim|septrin|co-trimoxazole|trimethoprim|سبتازول|سبترين|سوتريم|كوتريموكسازول)/i, id: 'co-trimoxazole', label: 'Co-trimoxazole / Septazole (سبتازول)'},
+  { pattern: /(garamycin|epigent|gentamicin|جاراميسين|جنتامايسين)/i, id: 'gentamicin', label: 'Gentamicin / Garamycin (جاراميسين)'},
+  { pattern: /(amikin|amikabiotic|mikacin|amikacin|اميكين|أميكين|أميكاسين)/i, id: 'amikacin', label: 'Amikacin / Amikin (أميكين)'},
+  { pattern: /(meronem|meropenem|ميرونيم|ميروبينيم)/i, id: 'meropenem', label: 'Meropenem / Meronem (ميرونيم)'},
+  { pattern: /(vancocin|vancomix|vancomycin|فانكوسين|فانكومايسين)/i, id: 'vancomycin', label: 'Vancomycin (فانكومايسين)'},
+  { pattern: /(\bzyvox\b|averozolid|linolid|linezolid|زيفوكس|افيروزوليد|أفيروزوليد|لينيزوليد)/i, id: 'linezolid', label: 'Linezolid / Averozolid (أفيروزوليد)'},
+  { pattern: /(fucidin|fusiderm|fusibact|fusidic|فيوسيدين|فيوسيديرم|حمض الفيوسيديك)/i, id: 'fusidic-acid', label: 'Fusidic Acid / Fucidin (فيوسيدين)'},
+  { pattern: /(\btrcid\b|gastrobiotic|endorifax|rifaximin|تراسيد|جاستروبيوتك|ريفاكسيمين)/i, id: 'rifaximin', label: 'Rifaximin / Gastrobiotic (تراسيد)'},
 ];
 
 /**
@@ -1549,7 +1549,7 @@ export function matchEgyptianDrugFromText(rawText: string): {
     return {
       matchedProduct: asComm,
       matchedIngredientId: hit26k.i,
-      detectedDrugName: hit26k.a ? `${hit26k.a} (${hit26k.n})` : hit26k.n,
+      detectedDrugName: hit26k.a ? `${hit26k.a} (${hit26k.n})`: hit26k.n,
       score: 165,
     };
   }
@@ -1700,7 +1700,7 @@ export async function prepareImageForOcrAndVision(
     : `data:${mimeType || 'image/jpeg'};base64,${base64OrDataUrl}`;
   const rawBase64 = rawDataUri.includes(',') ? rawDataUri.split(',')[1] : base64OrDataUrl;
 
-  if (typeof document === 'undefined' || typeof Image === 'undefined') {
+  if (typeof document === 'undefined'|| typeof Image === 'undefined') {
     return {
       dataUri: rawDataUri,
       base64Data: rawBase64,
@@ -1748,7 +1748,7 @@ export async function prepareImageForOcrAndVision(
     const normalizedBase64 = normalizedDataUri.split(',')[1] || rawBase64;
 
     let nativeBarcode: string | null = null;
-    if (typeof window !== 'undefined' && 'BarcodeDetector' in window) {
+    if (typeof window !== 'undefined'&& 'BarcodeDetector'in window) {
       try {
         const detector = new (window as unknown as {
           BarcodeDetector: new (opts: { formats: string[] }) => {
@@ -1786,7 +1786,7 @@ export async function prepareImageForOcrAndVision(
  * Local in-browser OCR fallback via Tesseract.js (eng+ara)
  */
 export async function performBrowserTesseractOcr(imageDataUrl: string): Promise<string> {
-  if (typeof window === 'undefined' || typeof document === 'undefined') return '';
+  if (typeof window === 'undefined'|| typeof document === 'undefined') return '';
   try {
     const win = window as unknown as {
       Tesseract?: {
@@ -1860,7 +1860,7 @@ function parseVisionText(rawText: string): {
     const sumMatch = line.match(/^(?:SUMMARY|RX_NOTES|الملخص):\s*(.+)/i);
     if (idMatch) {
       const val = idMatch[1].toLowerCase().trim();
-      if (val !== 'unknown' && val !== 'unreadable' && KNOWN_INGREDIENT_SLUGS.has(val)) matchedId = val;
+      if (val !== 'unknown'&& val !== 'unreadable'&& KNOWN_INGREDIENT_SLUGS.has(val)) matchedId = val;
     } else if (nameMatch) {
       const val = nameMatch[1].replace(/^\[|\]$/g, '').trim();
       if (!/^(unreadable|unknown|none|null|n\/a|غير واضح|غير مقروء)$/i.test(val)) {
@@ -1878,7 +1878,7 @@ function parseVisionText(rawText: string): {
     }
   }
 
-  // If detectedName has "Brand (Generic)" where inside parentheses is a generic ingredient, keep the Brand part clean
+  // If detectedName has "Brand (Generic)"where inside parentheses is a generic ingredient, keep the Brand part clean
   if (detectedName) {
     const pm = detectedName.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
     if (pm && isPureGenericIngredientQuery(pm[2]) && !isPureGenericIngredientQuery(pm[1])) {
@@ -1930,7 +1930,7 @@ SUMMARY: <brief 2-line clinical summary of this medication>`;
 
   const parsedGemini = geminiText
     ? parseVisionText(geminiText)
-    : { detectedDrugName: '', genericName: '', matchedIngredientId: null, summary: '' };
+    : { detectedDrugName: '', genericName: '', matchedIngredientId: null, summary: ''};
 
   // 1) If native barcode was found on the box/strip, check full 26,597 database first
   if (prepared.nativeBarcode) {
@@ -2005,8 +2005,8 @@ export interface PrescriptionOcrExtractionResult {
   detectedDrugName: string;
   matchedIngredientId: string | null;
   extractedDoseText: string;
-  extractedRoute: 'oral' | 'suspension' | 'injection' | 'topical' | '';
-  extractedFrequencyKey: 'once_daily' | 'twice_daily' | 'thrice_daily' | 'four_times_daily' | '';
+  extractedRoute: 'oral'| 'suspension'| 'injection'| 'topical'| '';
+  extractedFrequencyKey: 'once_daily'| 'twice_daily'| 'thrice_daily'| 'four_times_daily'| '';
   extractedFrequencyRaw: string;
   extractedDurationDays: number | null;
   extractedNotes: string;
@@ -2022,16 +2022,16 @@ function isUnreadableToken(val: string): boolean {
   const clean = (val || '').trim().toLowerCase();
   if (!clean) return true;
   return (
-    clean === 'unreadable' ||
-    clean === 'unknown' ||
-    clean === 'missing' ||
-    clean === 'none' ||
-    clean === 'n/a' ||
-    clean === 'null' ||
-    clean === '?' ||
-    clean === 'غير واضح' ||
-    clean === 'غير مقروء' ||
-    clean === 'غير مذكور' ||
+    clean === 'unreadable'||
+    clean === 'unknown'||
+    clean === 'missing'||
+    clean === 'none'||
+    clean === 'n/a'||
+    clean === 'null'||
+    clean === '?'||
+    clean === 'غير واضح'||
+    clean === 'غير مقروء'||
+    clean === 'غير مذكور'||
     clean === 'غير محدد'
   );
 }
@@ -2047,8 +2047,8 @@ export function parsePrescriptionTextDeterministically(
   let matchedIngredientId: string | null = null;
   let detectedDrugName = '';
   let extractedDoseText = '';
-  let extractedRoute: 'oral' | 'suspension' | 'injection' | 'topical' | '' = '';
-  let extractedFrequencyKey: 'once_daily' | 'twice_daily' | 'thrice_daily' | 'four_times_daily' | '' = '';
+  let extractedRoute: 'oral'| 'suspension'| 'injection'| 'topical'| ''= '';
+  let extractedFrequencyKey: 'once_daily'| 'twice_daily'| 'thrice_daily'| 'four_times_daily'| ''= '';
   let extractedFrequencyRaw = '';
   let extractedDurationDays: number | null = null;
   let extractedNotes = '';
@@ -2091,7 +2091,7 @@ export function parsePrescriptionTextDeterministically(
     const routeMatch = line.match(/^RX_ROUTE:\s*(.+)$/i);
     if (routeMatch) {
       const val = routeMatch[1].trim().toLowerCase();
-      if (val === 'oral' || val === 'suspension' || val === 'injection' || val === 'topical') {
+      if (val === 'oral'|| val === 'suspension'|| val === 'injection'|| val === 'topical') {
         extractedRoute = val;
       }
       continue;
@@ -2103,10 +2103,10 @@ export function parsePrescriptionTextDeterministically(
       if (!isUnreadableToken(val)) {
         extractedFrequencyRaw = val;
         const lower = val.toLowerCase();
-        if (lower === 'once_daily' || lower === 'q24h') extractedFrequencyKey = 'once_daily';
-        else if (lower === 'twice_daily' || lower === 'q12h') extractedFrequencyKey = 'twice_daily';
-        else if (lower === 'thrice_daily' || lower === 'q8h') extractedFrequencyKey = 'thrice_daily';
-        else if (lower === 'four_times_daily' || lower === 'q6h') extractedFrequencyKey = 'four_times_daily';
+        if (lower === 'once_daily'|| lower === 'q24h') extractedFrequencyKey = 'once_daily';
+        else if (lower === 'twice_daily'|| lower === 'q12h') extractedFrequencyKey = 'twice_daily';
+        else if (lower === 'thrice_daily'|| lower === 'q8h') extractedFrequencyKey = 'thrice_daily';
+        else if (lower === 'four_times_daily'|| lower === 'q6h') extractedFrequencyKey = 'four_times_daily';
       }
       continue;
     }
@@ -2156,7 +2156,7 @@ export function parsePrescriptionTextDeterministically(
       const hit = findDawayaIndexItemSync(lookupWithContext) || findDawayaIndexItemSync(part);
       if (hit) {
         if (!matchedIngredientId) matchedIngredientId = hit.i;
-        const label = hit.a ? `${hit.a} (${hit.n})` : hit.n;
+        const label = hit.a ? `${hit.a} (${hit.n})`: hit.n;
         if (!enrichedParts.includes(label)) enrichedParts.push(label);
       } else {
         const abxHit = matchEgyptianDrugFromText(lookupWithContext);
@@ -2169,7 +2169,7 @@ export function parsePrescriptionTextDeterministically(
       }
     }
     if (enrichedParts.length > 0) {
-      detectedDrugName = enrichedParts.join(' + ');
+      detectedDrugName = enrichedParts.join('+ ');
     }
   }
 
@@ -2202,14 +2202,14 @@ export function parsePrescriptionTextDeterministically(
           if (isPureGenericIngredientQuery(cleanB) && seenGenerics.has((hit.g || '').toLowerCase())) {
             continue;
           }
-          const label = hit.a ? `${hit.a} (${hit.n})` : hit.n;
+          const label = hit.a ? `${hit.a} (${hit.n})`: hit.n;
           if (!found26k.includes(label)) found26k.push(label);
           if (hit.g) seenGenerics.add(hit.g.toLowerCase());
           if (!matchedIngredientId) matchedIngredientId = hit.i;
         }
       }
       if (found26k.length > 0) {
-        detectedDrugName = found26k.join(' + ');
+        detectedDrugName = found26k.join('+ ');
       }
     }
 
@@ -2218,7 +2218,7 @@ export function parsePrescriptionTextDeterministically(
       const combinedBoxText = nonMetaLines.join('\n');
       const boxHit = findDawayaIndexItemSync(combinedBoxText);
       if (boxHit) {
-        detectedDrugName = boxHit.a ? `${boxHit.a} (${boxHit.n})` : boxHit.n;
+        detectedDrugName = boxHit.a ? `${boxHit.a} (${boxHit.n})`: boxHit.n;
         matchedIngredientId = boxHit.i;
       } else {
         const matched = matchEgyptianDrugFromText(combinedBoxText);
@@ -2268,7 +2268,7 @@ export function parsePrescriptionTextDeterministically(
   }
 
   // Detect explicit frequency patterns and check for conflicting frequencies
-  const matchedFreqs = new Set<'once_daily' | 'twice_daily' | 'thrice_daily' | 'four_times_daily'>();
+  const matchedFreqs = new Set<'once_daily'| 'twice_daily'| 'thrice_daily'| 'four_times_daily'>();
   if (/(once\s*daily|every\s*24\s*(?:h|hr|hours)|\bq\s*24\s*h\b|\bod\b|1\s*x\s*1|مرة\s*يوميا|مره\s*يوميا|مرة\s*واحدة\s*يوميا|كل\s*24\s*ساع)/i.test(text)) {
     matchedFreqs.add('once_daily');
   }
@@ -2311,7 +2311,7 @@ export function parsePrescriptionTextDeterministically(
     }
     if (distinctDays.size > 1) {
       contradictionWarnings.push(
-        `تعارض في مدة العلاج المستخرجة (${Array.from(distinctDays).join(' مقابل ')} أيام) — يرجى التأكد من الطبيب أو الصيدلي.`
+        `تعارض في مدة العلاج المستخرجة (${Array.from(distinctDays).join('مقابل ')} أيام) — يرجى التأكد من الطبيب أو الصيدلي.`
       );
     } else if (distinctDays.size === 1) {
       extractedDurationDays = Array.from(distinctDays)[0];
@@ -2373,7 +2373,7 @@ export function parsePrescriptionTextDeterministically(
  * Extracts readable prescription details from an uploaded or camera-captured prescription/medicine image.
  * Downscales oversized images automatically for reliable Cloud & Local OCR, checks barcode,
  * strictly marks output as unverified (`isUnverifiedOcr: true`), never invents missing instructions,
- * and gracefully returns `unreadableFields` instead of throwing if OCR cannot read handwritten text.
+ * and gracefully returns `unreadableFields`instead of throwing if OCR cannot read handwritten text.
  */
 export async function analyzePrescriptionImageWithVision(
   base64Data: string,
@@ -2428,9 +2428,9 @@ RX_CONTRADICTIONS: NONE`;
     runZeroHintVisionOcr(dataUri),
   ]);
 
-  const geminiText = geminiRes.status === 'fulfilled' ? geminiRes.value : '';
-  const cloudOcrText = cloudOcrRes.status === 'fulfilled' ? cloudOcrRes.value : '';
-  const zeroHintText = zeroHintRes.status === 'fulfilled' ? zeroHintRes.value : '';
+  const geminiText = geminiRes.status === 'fulfilled'? geminiRes.value : '';
+  const cloudOcrText = cloudOcrRes.status === 'fulfilled'? cloudOcrRes.value : '';
+  const zeroHintText = zeroHintRes.status === 'fulfilled'? zeroHintRes.value : '';
 
   let combinedRaw = [
     prepared.nativeBarcode || '',
@@ -2450,7 +2450,7 @@ RX_CONTRADICTIONS: NONE`;
     if (localTesseract) {
       const boxBrandHit = findDawayaIndexItemSync(`${localTesseract}\n${parsedResult.detectedDrugName}\n${parsedResult.extractedDoseText}`);
       if (boxBrandHit) {
-        parsedResult.detectedDrugName = boxBrandHit.a ? `${boxBrandHit.a} (${boxBrandHit.n})` : boxBrandHit.n;
+        parsedResult.detectedDrugName = boxBrandHit.a ? `${boxBrandHit.a} (${boxBrandHit.n})`: boxBrandHit.n;
         parsedResult.matchedIngredientId = boxBrandHit.i;
         parsedResult.unreadableFields = parsedResult.unreadableFields.filter((f) => f !== 'medicineName');
       } else if (!parsedResult.detectedDrugName) {

@@ -126,7 +126,7 @@ export function PartnerFormModal({
 
   const handleFileUpload = async (
     e: ChangeEvent<HTMLInputElement>,
-    assetType: 'logo' | 'cover'
+    assetType: 'logo'| 'cover'
   ) => {
     const file = e.target.files?.[0];
     e.target.value = '';
@@ -140,15 +140,15 @@ export function PartnerFormModal({
       const downloadUrl = await uploadPartnerAssetToStorage(file, draft.id, assetType);
       setDraft((prev) => ({
         ...prev,
-        ...(assetType === 'logo' ? { logoUrl: downloadUrl } : { coverImageUrl: downloadUrl }),
+        ...(assetType === 'logo'? { logoUrl: downloadUrl } : { coverImageUrl: downloadUrl }),
       }));
       setUploadMsg(
         isAr
-          ?'تم رفع الصورة بنجاح إلى Firebase Storage وحفظ الرابط.'          :'Image uploaded to Firebase Storage successfully.'      );
+          ?'تم رفع الصورة بنجاح إلى Firebase Storage وحفظ الرابط.':'Image uploaded to Firebase Storage successfully.');
     } catch {
       setUploadMsg(
         isAr
-          ?'ℹ خدمة Firebase Storage غير مفعلة حالياً أو تتطلب إعداد Bucket. يمكنك لصق رابط مباشر للصورة (HTTPS URL) في الحقل أدناه.'          :'ℹ Firebase Storage bucket is not active; please paste a direct HTTPS image URL in the field below.'      );
+          ?'ℹ خدمة Firebase Storage غير مفعلة حالياً أو تتطلب إعداد Bucket. يمكنك لصق رابط مباشر للصورة (HTTPS URL) في الحقل أدناه.':'ℹ Firebase Storage bucket is not active; please paste a direct HTTPS image URL in the field below.');
     } finally {
       setUploadingLogo(false);
       setUploadingCover(false);
@@ -188,7 +188,7 @@ export function PartnerFormModal({
         .map((s) => s.trim())
         .filter(Boolean);
 
-      // If user clicked "Save as Draft" or lacks publish permissions, force draft & hidden
+      // If user clicked "Save as Draft"or lacks publish permissions, force draft & hidden
       const forceDraft = saveAsDraftOverride === true || !permissions.canPublishOrHide;
 
       const finalRecord: PartnerFullAdminRecord = {
@@ -200,8 +200,8 @@ export function PartnerFormModal({
         servicesOfferedEn: cleanServicesEn,
         supportedCities: cleanCities,
         supportedDistricts: cleanDistricts,
-        publicationStatus: forceDraft ? 'draft' : draft.publicationStatus,
-        visibilityStatus: forceDraft ? 'hidden' : draft.visibilityStatus,
+        publicationStatus: forceDraft ? 'draft': draft.publicationStatus,
+        visibilityStatus: forceDraft ? 'hidden': draft.visibilityStatus,
         visibility: {
           ...draft.visibility,
           showOnWebsite: forceDraft ? false : draft.visibility.showOnWebsite,
@@ -224,13 +224,13 @@ export function PartnerFormModal({
   };
 
   const tabs: Array<{ id: EditorTabId; icon: string; ar: string; en: string }> = [
-    { id: 'basic', icon: '🏥', ar: '1. البيانات الأساسية', en: '1. Basic Info' },
-    { id: 'business', icon: '📍', ar: '2. الخدمات والتغطية', en: '2. Services & Coverage' },
-    { id: 'partnership', icon: '🤝', ar: '3. حالة الشراكة والتوثيق', en: '3. Partnership & Verification' },
-    { id: 'visibility', icon: '👁️', ar: '4. التحكم في الظهور والمواضع', en: '4. Visibility & Placement' },
-    { id: 'display', icon: '🎨', ar: '5. تخصيص العرض للجمهور', en: '5. Public Card Display' },
-    { id: 'integration', icon: '🔌', ar: '6. الربط البرمجي والطلب', en: '6. Integration & Ordering' },
-    { id: 'preview', icon: '🔍', ar: '7. معاينة حية قبل النشر', en: '7. Live Public Preview' },
+ { id: 'basic', icon: '', ar: '1. البيانات الأساسية', en: '1. Basic Info'},
+ { id: 'business', icon: '', ar: '2. الخدمات والتغطية', en: '2. Services & Coverage'},
+ { id: 'partnership', icon: '', ar: '3. حالة الشراكة والتوثيق', en: '3. Partnership & Verification'},
+ { id: 'visibility', icon: '', ar: '4. التحكم في الظهور والمواضع', en: '4. Visibility & Placement'},
+ { id: 'display', icon: '', ar: '5. تخصيص العرض للجمهور', en: '5. Public Card Display'},
+ { id: 'integration', icon: '', ar: '6. الربط البرمجي والطلب', en: '6. Integration & Ordering'},
+ { id: 'preview', icon: '🔍', ar: '7. معاينة حية قبل النشر', en: '7. Live Public Preview'},
   ];
 
   return createPortal(
@@ -249,7 +249,7 @@ export function PartnerFormModal({
     >
       <form
         className="card stack"
-        dir={isAr ? 'rtl' : 'ltr'}
+        dir={isAr ? 'rtl': 'ltr'}
         style={{
           maxWidth: '940px',
           width: '100%',
@@ -273,12 +273,12 @@ export function PartnerFormModal({
           }}
         >
           <div>
-            <span className="badge" style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
+            <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
               {isNew
                 ? isAr
-                  ?'إضافة شريك جديد (يُحفظ افتراضياً كمسودة مخفية)'                  :'Add New Partner (Defaults to Hidden Draft)'                :`${draft.id}`}
+                  ?'إضافة شريك جديد (يُحفظ افتراضياً كمسودة مخفية)':'Add New Partner (Defaults to Hidden Draft)':`${draft.id}`}
             </span>
-            <h2 style={{ margin: '6px 0 0', fontSize: '1.25rem' }}>
+            <h2 style={{ margin: '6px 0 0', fontSize: '1.25rem'}}>
               {isNew
                 ? tr(lang, 'إضافة شريك أو صيدلية جديدة للمنصة', 'Add New Healthcare Partner or Pharmacy')
                 : `${tr(lang, 'تعديل بيانات الشريك:', 'Edit Partner:')} ${
@@ -286,7 +286,7 @@ export function PartnerFormModal({
                   }`}
             </h2>
           </div>
-          <button type="button" className="btn ghost small" onClick={onClose}>
+          <button type="button"className="btn ghost small"onClick={onClose}>
              {tr(lang,'إغلاق','Close')}
           </button>
         </div>
@@ -312,9 +312,9 @@ export function PartnerFormModal({
                 borderRadius: '10px',
                 fontWeight: activeTab === tb.id ? 700 : 500,
                 fontSize: '0.85rem',
-                border: activeTab === tb.id ? '2px solid #0d9488' : '1px solid var(--line, #cbd5e1)',
-                background: activeTab === tb.id ? 'rgba(13, 148, 136, 0.12)' : 'var(--card-bg, #fff)',
-                color: activeTab === tb.id ? '#0f766e' : 'inherit',
+                border: activeTab === tb.id ? '2px solid #0d9488': '1px solid var(--line, #cbd5e1)',
+                background: activeTab === tb.id ? 'rgba(13, 148, 136, 0.12)': 'var(--card-bg, #fff)',
+                color: activeTab === tb.id ? '#0f766e': 'inherit',
                 cursor: 'pointer',
               }}
             >
@@ -329,8 +329,8 @@ export function PartnerFormModal({
         {/* ================================================================ */}
         {/* TAB 1: BASIC INFORMATION */}
         {/* ================================================================ */}
-        {activeTab === 'basic' && (
-          <div className="stack" style={{ gap: '14px' }}>
+        {activeTab === 'basic'&& (
+          <div className="stack"style={{ gap: '14px'}}>
             <div
               style={{
                 display: 'grid',
@@ -339,22 +339,22 @@ export function PartnerFormModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'الاسم بالعربية *' : 'Arabic Name *'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'الاسم بالعربية *': 'Arabic Name *'}
                 </label>
                 <input
                   type="text"
                   className="input"
                   value={draft.nameAr}
                   onChange={(e) => setDraft({ ...draft, nameAr: e.target.value, name: e.target.value })}
-                  placeholder={isAr ? 'مثال: صيدليات الشفاء الحديثة' : 'Arabic Partner Name'}
+                  placeholder={isAr ? 'مثال: صيدليات الشفاء الحديثة': 'Arabic Partner Name'}
                   required
                 />
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'الاسم بالإنجليزية *' : 'English Name *'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'الاسم بالإنجليزية *': 'English Name *'}
                 </label>
                 <input
                   type="text"
@@ -368,8 +368,8 @@ export function PartnerFormModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'فئة الشريك (Partner Category) *' : 'Partner Category *'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'فئة الشريك (Partner Category) *': 'Partner Category *'}
                 </label>
                 <SmartNativeSelect
                   className="input"
@@ -378,22 +378,22 @@ export function PartnerFormModal({
                 >
                   {categories.map((cat) => (
                     <option key={cat.id} value={cat.id}>
-                      {cat.icon} {isAr ? cat.nameAr : cat.nameEn} {!cat.active ? '(غير نشط)' : ''}
+                      {cat.icon} {isAr ? cat.nameAr : cat.nameEn} {!cat.active ? '(غير نشط)': ''}
                     </option>
                   ))}
                 </SmartNativeSelect>
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'نوع الكيان (Partner Type)' : 'Partner Type'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'نوع الكيان (Partner Type)': 'Partner Type'}
                 </label>
                 <input
                   type="text"
                   className="input"
                   value={draft.partnerType}
                   onChange={(e) => setDraft({ ...draft, partnerType: e.target.value })}
-                  placeholder={isAr ? 'مثال: سلسلة صيدليات / صيدلية مستقلة / معمل' : 'e.g. pharmacy_chain, independent_pharmacy'}
+                  placeholder={isAr ? 'مثال: سلسلة صيدليات / صيدلية مستقلة / معمل': 'e.g. pharmacy_chain, independent_pharmacy'}
                 />
               </div>
             </div>
@@ -407,20 +407,20 @@ export function PartnerFormModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'وصف الشريك ونبذة عنه (عربي)' : 'Description (Arabic)'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'وصف الشريك ونبذة عنه (عربي)': 'Description (Arabic)'}
                 </label>
                 <textarea
                   rows={3}
                   className="input"
                   value={draft.descriptionAr}
                   onChange={(e) => setDraft({ ...draft, descriptionAr: e.target.value })}
-                  placeholder={isAr ? 'وصف مختصر للخدمات الطبية والصيدلانية المقدمة...' : 'Arabic description...'}
+                  placeholder={isAr ? 'وصف مختصر للخدمات الطبية والصيدلانية المقدمة...': 'Arabic description...'}
                 />
               </div>
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'وصف الشريك (إنجليزي)' : 'Description (English)'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'وصف الشريك (إنجليزي)': 'Description (English)'}
                 </label>
                 <textarea
                   rows={3}
@@ -443,10 +443,10 @@ export function PartnerFormModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'شعار الشريك (Partner Logo URL / Upload)':'Partner Logo (URL or Firebase Storage Upload)'}
                 </label>
-                <div className="row" style={{ gap: '8px' }}>
+                <div className="row"style={{ gap: '8px'}}>
                   <input
                     type="url"
                     dir="ltr"
@@ -456,12 +456,12 @@ export function PartnerFormModal({
                     onChange={(e) => setDraft({ ...draft, logoUrl: e.target.value })}
                     placeholder="https://example.com/logo.png"
                   />
-                  <label className="btn ghost small" style={{ cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                  <label className="btn ghost small"style={{ cursor: 'pointer', whiteSpace: 'nowrap'}}>
                     {uploadingLogo ?'⏳...': isAr ?'رفع شعار':'Upload'}
                     <input
                       type="file"
                       accept="image/*"
-                      style={{ display: 'none' }}
+                      style={{ display: 'none'}}
                       onChange={(e) => handleFileUpload(e, 'logo')}
                     />
                   </label>
@@ -469,10 +469,10 @@ export function PartnerFormModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'صورة الغلاف (Cover Image URL / Upload)':'Cover Image (URL or Upload)'}
                 </label>
-                <div className="row" style={{ gap: '8px' }}>
+                <div className="row"style={{ gap: '8px'}}>
                   <input
                     type="url"
                     dir="ltr"
@@ -482,12 +482,12 @@ export function PartnerFormModal({
                     onChange={(e) => setDraft({ ...draft, coverImageUrl: e.target.value })}
                     placeholder="https://example.com/cover.jpg"
                   />
-                  <label className="btn ghost small" style={{ cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                  <label className="btn ghost small"style={{ cursor: 'pointer', whiteSpace: 'nowrap'}}>
                     {uploadingCover ?'⏳...': isAr ?'رفع غلاف':'Upload'}
                     <input
                       type="file"
                       accept="image/*"
-                      style={{ display: 'none' }}
+                      style={{ display: 'none'}}
                       onChange={(e) => handleFileUpload(e, 'cover')}
                     />
                   </label>
@@ -504,7 +504,7 @@ export function PartnerFormModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'رقم الهاتف العام':'Public Phone Number'}
                 </label>
                 <input
@@ -518,7 +518,7 @@ export function PartnerFormModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'الخط الساخن المختصر (Hotline)':'Hotline Number'}
                 </label>
                 <input
@@ -532,7 +532,7 @@ export function PartnerFormModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'البريد الإلكتروني العام':'Public Email'}
                 </label>
                 <input
@@ -546,7 +546,7 @@ export function PartnerFormModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'الموقع الرسمي (Website)':'Official Website URL'}
                 </label>
                 <input
@@ -560,7 +560,7 @@ export function PartnerFormModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'رقم أو رابط واتساب':'WhatsApp Number / Link'}
                 </label>
                 <input
@@ -579,7 +579,7 @@ export function PartnerFormModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'صفحة فيسبوك (Facebook)':'Facebook URL'}
                 </label>
                 <input
@@ -603,8 +603,8 @@ export function PartnerFormModal({
         {/* ================================================================ */}
         {/* TAB 2: BUSINESS & GEOGRAPHIC COVERAGE */}
         {/* ================================================================ */}
-        {activeTab === 'business' && (
-          <div className="stack" style={{ gap: '14px' }}>
+        {activeTab === 'business'&& (
+          <div className="stack"style={{ gap: '14px'}}>
             <div
               style={{
                 display: 'grid',
@@ -613,8 +613,8 @@ export function PartnerFormModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'الخدمات المقدمة (بالعربية - مفصولة بفاصلة)' : 'Services Offered (Arabic, comma-separated)'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'الخدمات المقدمة (بالعربية - مفصولة بفاصلة)': 'Services Offered (Arabic, comma-separated)'}
                 </label>
                 <input
                   type="text"
@@ -625,8 +625,8 @@ export function PartnerFormModal({
                 />
               </div>
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'الخدمات المقدمة (بالإنجليزية - مفصولة بفاصلة)' : 'Services Offered (English, comma-separated)'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'الخدمات المقدمة (بالإنجليزية - مفصولة بفاصلة)': 'Services Offered (English, comma-separated)'}
                 </label>
                 <input
                   type="text"
@@ -647,7 +647,7 @@ export function PartnerFormModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'مواعيد العمل (عربي)':'Working Hours (Arabic)'}
                 </label>
                 <input
@@ -659,7 +659,7 @@ export function PartnerFormModal({
                 />
               </div>
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'مواعيد العمل (إنجليزي)':'Working Hours (English)'}
                 </label>
                 <input
@@ -673,7 +673,7 @@ export function PartnerFormModal({
               </div>
             </div>
 
-            <div className="row wrapRow" style={{ gap: '16px' }}>
+            <div className="row wrapRow"style={{ gap: '16px'}}>
               <label className="check">
                 <input
                   type="checkbox"
@@ -712,8 +712,8 @@ export function PartnerFormModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'تفاصيل تغطية التوصيل (عربي)' : 'Delivery Coverage Details (Arabic)'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'تفاصيل تغطية التوصيل (عربي)': 'Delivery Coverage Details (Arabic)'}
                 </label>
                 <input
                   type="text"
@@ -723,8 +723,8 @@ export function PartnerFormModal({
                 />
               </div>
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'تفاصيل تغطية التوصيل (إنجليزي)' : 'Delivery Coverage Details (English)'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'تفاصيل تغطية التوصيل (إنجليزي)': 'Delivery Coverage Details (English)'}
                 </label>
                 <input
                   type="text"
@@ -738,9 +738,9 @@ export function PartnerFormModal({
 
             {/* Supported Governorates Multi-Select */}
             <div className="subcard stack">
-              <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+              <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
                 <b> {isAr ?'المحافظات المدعومة (Supported Governorates):':'Supported Governorates:'}</b>
-                <div className="row" style={{ gap: '6px' }}>
+                <div className="row"style={{ gap: '6px'}}>
                   <button
                     type="button"
                     className="btn ghost small"
@@ -751,14 +751,14 @@ export function PartnerFormModal({
                       })
                     }
                   >
-                    {isAr ? 'تحديد كل المحافظات' : 'Select All Egypt'}
+                    {isAr ? 'تحديد كل المحافظات': 'Select All Egypt'}
                   </button>
                   <button
                     type="button"
                     className="btn ghost small"
                     onClick={() => setDraft({ ...draft, supportedGovernorates: [] })}
                   >
-                    {isAr ? 'إلغاء التحديد' : 'Clear'}
+                    {isAr ? 'إلغاء التحديد': 'Clear'}
                   </button>
                 </div>
               </div>
@@ -781,8 +781,8 @@ export function PartnerFormModal({
                         gap: '6px',
                         padding: '6px 8px',
                         borderRadius: '8px',
-                        border: checked ? '1.5px solid #0d9488' : '1px solid var(--line, #cbd5e1)',
-                        background: checked ? 'rgba(13, 148, 136, 0.08)' : 'transparent',
+                        border: checked ? '1.5px solid #0d9488': '1px solid var(--line, #cbd5e1)',
+                        background: checked ? 'rgba(13, 148, 136, 0.08)': 'transparent',
                         fontSize: '0.82rem',
                         cursor: 'pointer',
                       }}
@@ -807,7 +807,7 @@ export function PartnerFormModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'المدن المدعومة (اختياري - مفصولة بفاصلة)':'Supported Cities (comma-separated)'}
                 </label>
                 <input
@@ -815,11 +815,11 @@ export function PartnerFormModal({
                   className="input"
                   value={citiesInput}
                   onChange={(e) => setCitiesInput(e.target.value)}
-                  placeholder={isAr ? 'مثال: المنصورة، مدينة نصر، طنطا، المهندسين' : 'e.g. Mansoura, Nasr City, Tanta'}
+                  placeholder={isAr ? 'مثال: المنصورة، مدينة نصر، طنطا، المهندسين': 'e.g. Mansoura, Nasr City, Tanta'}
                 />
               </div>
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'الأحياء / المراكز المدعومة (اختياري)':'Supported Districts (comma-separated)'}
                 </label>
                 <input
@@ -827,7 +827,7 @@ export function PartnerFormModal({
                   className="input"
                   value={districtsInput}
                   onChange={(e) => setDistrictsInput(e.target.value)}
-                  placeholder={isAr ? 'مثال: حي الجامعة، الدقي، سموحة' : 'e.g. University District, Dokki, Smouha'}
+                  placeholder={isAr ? 'مثال: حي الجامعة، الدقي، سموحة': 'e.g. University District, Dokki, Smouha'}
                 />
               </div>
             </div>
@@ -837,8 +837,8 @@ export function PartnerFormModal({
         {/* ================================================================ */}
         {/* TAB 3: PARTNERSHIP & ADMINISTRATIVE INFO (PRIVATE ADMIN SEPARATION) */}
         {/* ================================================================ */}
-        {activeTab === 'partnership' && (
-          <div className="stack" style={{ gap: '14px' }}>
+        {activeTab === 'partnership'&& (
+          <div className="stack"style={{ gap: '14px'}}>
             <div className="notice">
                
               {isAr
@@ -854,8 +854,8 @@ export function PartnerFormModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'حالة الشراكة (Partnership Status)' : 'Partnership Status'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'حالة الشراكة (Partnership Status)': 'Partnership Status'}
                 </label>
                 <SmartNativeSelect
                   className="input"
@@ -874,8 +874,8 @@ export function PartnerFormModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'حالة التوثيق والتراخيص (Verification Status)' : 'Verification Status'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'حالة التوثيق والتراخيص (Verification Status)': 'Verification Status'}
                 </label>
                 <SmartNativeSelect
                   className="input"
@@ -894,7 +894,7 @@ export function PartnerFormModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'تاريخ بدء الشراكة':'Partnership Start Date'}
                 </label>
                 <input
@@ -912,7 +912,7 @@ export function PartnerFormModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'تاريخ انتهاء الشراكة (اختياري)':'Expiration Date (Optional)'}
                 </label>
                 <input
@@ -941,7 +941,7 @@ export function PartnerFormModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'اسم مسؤول التواصل (Contact Person)':'Contact Person Name'}
                 </label>
                 <input
@@ -954,12 +954,12 @@ export function PartnerFormModal({
                       privateAdmin: { ...draft.privateAdmin, contactPersonName: e.target.value },
                     })
                   }
-                  placeholder={isAr ? 'د. أحمد محمود (مدير التعاقدات)' : 'Dr. Ahmed Mahmoud'}
+                  placeholder={isAr ? 'د. أحمد محمود (مدير التعاقدات)': 'Dr. Ahmed Mahmoud'}
                 />
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'هاتف التواصل الإداري السري':'Administrative Phone'}
                 </label>
                 <input
@@ -977,7 +977,7 @@ export function PartnerFormModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'البريد الإداري السري':'Administrative Email'}
                 </label>
                 <input
@@ -996,7 +996,7 @@ export function PartnerFormModal({
             </div>
 
             <div>
-              <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+              <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                  {isAr ?'ملاحظات إدارية داخلية (لا تظهر للجمهور أبداً)':'Internal Administrative Notes (Private)'}
               </label>
               <textarea
@@ -1022,11 +1022,11 @@ export function PartnerFormModal({
         {/* ================================================================ */}
         {/* TAB 4: OWNER-CONTROLLED VISIBILITY & PLACEMENT MANAGEMENT */}
         {/* ================================================================ */}
-        {activeTab === 'visibility' && (
-          <div className="stack" style={{ gap: '14px' }}>
-            <div className="subcard" style={{ background: 'rgba(13, 148, 136, 0.06)', borderColor: '#0d9488' }}>
+        {activeTab === 'visibility'&& (
+          <div className="stack"style={{ gap: '14px'}}>
+            <div className="subcard"style={{ background: 'rgba(13, 148, 136, 0.06)', borderColor: '#0d9488'}}>
               <b> {isAr ?'لوحة التحكم الكاملة للمالك في النشر والظهور (Owner Visibility Control)':'Owner-Controlled Publication & Visibility Panel'}</b>
-              <p className="small muted" style={{ margin: '4px 0 0' }}>
+              <p className="small muted"style={{ margin: '4px 0 0'}}>
                 {isAr
                   ? 'تحكم بدقة في مكان وتوقيت ونطاق ظهور هذا الشريك على الموقع العام. لن يظهر الشريك للجمهور إلا إذا كانت حالة الشراكة (Active) وحالة النشر (Published) ومفتاح الظهور العام مفعلاً.'
                   : 'Control exactly where, when, and in which governorates this partner appears publicly.'}
@@ -1042,7 +1042,7 @@ export function PartnerFormModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'حالة النشر (Publication Status)':'Publication Status'}
                 </label>
                 <SmartNativeSelect
@@ -1054,7 +1054,7 @@ export function PartnerFormModal({
                     setDraft((prev) => ({
                       ...prev,
                       publicationStatus: nextPub,
-                      visibilityStatus: nextPub === 'published' ? 'visible' : 'hidden',
+                      visibilityStatus: nextPub === 'published'? 'visible': 'hidden',
                     }));
                   }}
                 >
@@ -1067,7 +1067,7 @@ export function PartnerFormModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'حالة الظهور (Visibility Status)':'Visibility Status'}
                 </label>
                 <SmartNativeSelect
@@ -1078,17 +1078,17 @@ export function PartnerFormModal({
                     setDraft({ ...draft, visibilityStatus: e.target.value as VisibilityStatus })
                   }
                 >
-                  <option value="hidden">{isAr ? 'مخفي (Hidden)' : 'Hidden'}</option>
-                  <option value="visible">{isAr ? 'مرئي للجمهور (Visible)' : 'Visible'}</option>
-                  <option value="temporarily_suspended">{isAr ? 'موقوف مؤقتاً (Temporarily Suspended)' : 'Temporarily Suspended'}</option>
-                  <option value="scheduled_campaign">{isAr ? 'مرتبط بجدول زمني (Scheduled)' : 'Scheduled Campaign'}</option>
+                  <option value="hidden">{isAr ? 'مخفي (Hidden)': 'Hidden'}</option>
+                  <option value="visible">{isAr ? 'مرئي للجمهور (Visible)': 'Visible'}</option>
+                  <option value="temporarily_suspended">{isAr ? 'موقوف مؤقتاً (Temporarily Suspended)': 'Temporarily Suspended'}</option>
+                  <option value="scheduled_campaign">{isAr ? 'مرتبط بجدول زمني (Scheduled)': 'Scheduled Campaign'}</option>
                 </SmartNativeSelect>
               </div>
             </div>
 
             {/* A. 8 Main Visibility Toggles */}
             <div className="subcard stack">
-              <b>A. {isAr ? 'مفاتيح الظهور الرئيسية (Main Visibility Switches ON/OFF):' : 'Main Visibility Switches (ON/OFF):'}</b>
+              <b>A. {isAr ? 'مفاتيح الظهور الرئيسية (Main Visibility Switches ON/OFF):': 'Main Visibility Switches (ON/OFF):'}</b>
               <div
                 style={{
                   display: 'grid',
@@ -1099,42 +1099,42 @@ export function PartnerFormModal({
               >
                 {[
                   {
-                    key: 'showOnWebsite' as const,
+                    key: 'showOnWebsite'as const,
                     ar: '1. إظهار الشريك على الموقع العام (المفتاح الرئيسي)',
                     en: '1. Show partner on website (Master ON/OFF)',
                   },
                   {
-                    key: 'publishPartnerProfile' as const,
+                    key: 'publishPartnerProfile'as const,
                     ar: '2. نشر صفحة الملف التعريفي المستقلة للشريك',
                     en: '2. Publish dedicated partner profile page',
                   },
                   {
-                    key: 'showInPartnerDirectory' as const,
+                    key: 'showInPartnerDirectory'as const,
                     ar: '3. إظهار في دليل الشركاء والصيدليات العام',
                     en: '3. Show in public partner & pharmacy directory',
                   },
                   {
-                    key: 'showOnHomepage' as const,
+                    key: 'showOnHomepage'as const,
                     ar: '4. إظهار في الصفحة الرئيسية (Homepage)',
                     en: '4. Show on Homepage',
                   },
                   {
-                    key: 'showInMedicationSearch' as const,
+                    key: 'showInMedicationSearch'as const,
                     ar: '5. إظهار في نتائج البحث عن الأدوية (Medication Search)',
                     en: '5. Show in medication search results',
                   },
                   {
-                    key: 'showInMedicationDetails' as const,
+                    key: 'showInMedicationDetails'as const,
                     ar: '6. إظهار في صفحات تفاصيل الدواء («اعثر على دوائك»)',
                     en: '6. Show in medication detail pages ("Find This Medication")',
                   },
                   {
-                    key: 'showInNearbyPharmacies' as const,
+                    key: 'showInNearbyPharmacies'as const,
                     ar: '7. إظهار في نتائج الصيدليات القريبة جغرافياً',
                     en: '7. Show in nearby pharmacies discovery',
                   },
                   {
-                    key: 'showInRelevantServiceSections' as const,
+                    key: 'showInRelevantServiceSections'as const,
                     ar: '8. إظهار في أقسام الخدمات والأدوات السريرية ذات الصلة',
                     en: '8. Show in relevant service & cost-saver sections',
                   },
@@ -1177,7 +1177,7 @@ export function PartnerFormModal({
 
             {/* B. Specific Placement Controls */}
             <div className="subcard stack">
-              <b>B. {isAr ? 'مواضع الظهور المحددة (Placement Locations):' : 'Specific Website Placements:'}</b>
+              <b>B. {isAr ? 'مواضع الظهور المحددة (Placement Locations):': 'Specific Website Placements:'}</b>
               <div
                 style={{
                   display: 'grid',
@@ -1216,8 +1216,8 @@ export function PartnerFormModal({
 
             {/* C. Geographic Visibility */}
             <div className="subcard stack">
-              <b>C. {isAr ? 'نطاق الظهور الجغرافي (Geographic Visibility Rule):' : 'Geographic Visibility Scope:'}</b>
-              <p className="small muted" style={{ margin: 0 }}>
+              <b>C. {isAr ? 'نطاق الظهور الجغرافي (Geographic Visibility Rule):': 'Geographic Visibility Scope:'}</b>
+              <p className="small muted"style={{ margin: 0 }}>
                 {isAr
                   ? 'الشريك الذي يخدم القاهرة لن يظهر كمتاح في طنطا إلا إذا كانت تغطيته الجغرافية أو فروعه تدعم تلك المنطقة.'
                   : 'A partner serving Cairo will not appear as available in Tanta unless its coverage supports that area.'}
@@ -1235,13 +1235,13 @@ export function PartnerFormModal({
                   })
                 }
               >
-                <option value="all_egypt">{isAr ? 'حسب جميع المحافظات المدعومة للشريك (أو كل مصر)' : 'All Supported Partner Governorates / All Egypt'}</option>
-                <option value="specific_governorates">{isAr ? 'تخصيص محافظات محددة فقط للظهور' : 'Specific Selected Governorates Only'}</option>
-                <option value="specific_cities">{isAr ? 'تخصيص مدن محددة فقط' : 'Specific Cities Only'}</option>
-                <option value="selected_branches_only">{isAr ? 'حسب نطاق الفروع المنشورة فقط' : 'Published Branches Coverage Only'}</option>
+                <option value="all_egypt">{isAr ? 'حسب جميع المحافظات المدعومة للشريك (أو كل مصر)': 'All Supported Partner Governorates / All Egypt'}</option>
+                <option value="specific_governorates">{isAr ? 'تخصيص محافظات محددة فقط للظهور': 'Specific Selected Governorates Only'}</option>
+                <option value="specific_cities">{isAr ? 'تخصيص مدن محددة فقط': 'Specific Cities Only'}</option>
+                <option value="selected_branches_only">{isAr ? 'حسب نطاق الفروع المنشورة فقط': 'Published Branches Coverage Only'}</option>
               </SmartNativeSelect>
 
-              {draft.visibility.geographicScope === 'specific_governorates' && (
+              {draft.visibility.geographicScope === 'specific_governorates'&& (
                 <div
                   style={{
                     display: 'grid',
@@ -1280,7 +1280,7 @@ export function PartnerFormModal({
 
             {/* D. Display Priority & Sponsored Disclosure */}
             <div className="subcard stack">
-              <b>D. {isAr ? 'أولوية الترتيب والظهور (Display Priority):' : 'Display Priority & Sorting Controls:'}</b>
+              <b>D. {isAr ? 'أولوية الترتيب والظهور (Display Priority):': 'Display Priority & Sorting Controls:'}</b>
               <div
                 style={{
                   display: 'grid',
@@ -1289,8 +1289,8 @@ export function PartnerFormModal({
                 }}
               >
                 <div>
-                  <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                    {isAr ? 'ترتيب العرض العام (الأصغر يظهر أولاً)' : 'Display Order (1 = First)'}
+                  <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                    {isAr ? 'ترتيب العرض العام (الأصغر يظهر أولاً)': 'Display Order (1 = First)'}
                   </label>
                   <input
                     type="number"
@@ -1306,8 +1306,8 @@ export function PartnerFormModal({
                 </div>
 
                 <div>
-                  <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                    {isAr ? 'أولوية الصفحة الرئيسية' : 'Homepage Priority'}
+                  <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                    {isAr ? 'أولوية الصفحة الرئيسية': 'Homepage Priority'}
                   </label>
                   <input
                     type="number"
@@ -1326,8 +1326,8 @@ export function PartnerFormModal({
                 </div>
 
                 <div>
-                  <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                    {isAr ? 'أولوية نتائج البحث الدوائي' : 'Medication Search Priority'}
+                  <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                    {isAr ? 'أولوية نتائج البحث الدوائي': 'Medication Search Priority'}
                   </label>
                   <input
                     type="number"
@@ -1346,7 +1346,7 @@ export function PartnerFormModal({
                 </div>
               </div>
 
-              <div className="row wrapRow" style={{ gap: '16px', marginTop: '6px' }}>
+              <div className="row wrapRow"style={{ gap: '16px', marginTop: '6px'}}>
                 <label className="check">
                   <input
                     type="checkbox"
@@ -1358,7 +1358,7 @@ export function PartnerFormModal({
                       })
                     }
                   />
-                  ⭐ {isAr ? 'وضع مميز (Featured Placement)' : 'Featured Placement'}
+ {isAr ? 'وضع مميز (Featured Placement)': 'Featured Placement'}
                 </label>
 
                 <label className="check">
@@ -1379,7 +1379,7 @@ export function PartnerFormModal({
 
             {/* E. Scheduled & Temporary Visibility */}
             <div className="subcard stack">
-              <b>E. {isAr ? 'الجدولة الزمنية والإيقاف المؤقت (Scheduled & Temporary Visibility):' : 'Scheduled Publication & Temporary Suspension:'}</b>
+              <b>E. {isAr ? 'الجدولة الزمنية والإيقاف المؤقت (Scheduled & Temporary Visibility):': 'Scheduled Publication & Temporary Suspension:'}</b>
               <div
                 style={{
                   display: 'grid',
@@ -1388,7 +1388,7 @@ export function PartnerFormModal({
                 }}
               >
                 <div>
-                  <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                  <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                      {isAr ?'تاريخ ووقت النشر المجدول (اختياري)':'Scheduled Publish Time (Optional)'}
                   </label>
                   <input
@@ -1413,7 +1413,7 @@ export function PartnerFormModal({
                 </div>
 
                 <div>
-                  <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                  <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                      {isAr ?'تاريخ ووقت الإخفاء التلقائي (اختياري)':'Scheduled Auto-Deactivate Time'}
                   </label>
                   <input
@@ -1440,7 +1440,7 @@ export function PartnerFormModal({
                 </div>
               </div>
 
-              <label className="check" style={{ marginTop: '6px', color: '#dc2626', fontWeight: 700 }}>
+              <label className="check"style={{ marginTop: '6px', color: '#dc2626', fontWeight: 700 }}>
                 <input
                   type="checkbox"
                   checked={draft.visibility.temporarilySuspended}
@@ -1460,8 +1460,8 @@ export function PartnerFormModal({
         {/* ================================================================ */}
         {/* TAB 5: PUBLIC DISPLAY CUSTOMIZATION */}
         {/* ================================================================ */}
-        {activeTab === 'display' && (
-          <div className="stack" style={{ gap: '14px' }}>
+        {activeTab === 'display'&& (
+          <div className="stack"style={{ gap: '14px'}}>
             <div
               style={{
                 display: 'grid',
@@ -1470,7 +1470,7 @@ export function PartnerFormModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'تصميم بطاقة الشريك (Card Theme)':'Partner Card Theme'}
                 </label>
                 <SmartNativeSelect
@@ -1483,16 +1483,16 @@ export function PartnerFormModal({
                     })
                   }
                 >
-                  <option value="standard_medical">{isAr ? 'قياسي طبي نظيف (Standard Medical)' : 'Standard Medical'}</option>
-                  <option value="featured_teal">{isAr ? 'مميز فيروزي (Featured Teal)' : 'Featured Teal'}</option>
-                  <option value="highlight_navy">{isAr ? 'كحلي بارز (Highlight Navy)' : 'Highlight Navy'}</option>
-                  <option value="compact_directory">{isAr ? 'مدمج للدليل السريع (Compact)' : 'Compact Directory'}</option>
+                  <option value="standard_medical">{isAr ? 'قياسي طبي نظيف (Standard Medical)': 'Standard Medical'}</option>
+                  <option value="featured_teal">{isAr ? 'مميز فيروزي (Featured Teal)': 'Featured Teal'}</option>
+                  <option value="highlight_navy">{isAr ? 'كحلي بارز (Highlight Navy)': 'Highlight Navy'}</option>
+                  <option value="compact_directory">{isAr ? 'مدمج للدليل السريع (Compact)': 'Compact Directory'}</option>
                 </SmartNativeSelect>
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'شعار فرعي قصير (Tagline - عربي)' : 'Custom Tagline (Arabic)'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'شعار فرعي قصير (Tagline - عربي)': 'Custom Tagline (Arabic)'}
                 </label>
                 <input
                   type="text"
@@ -1504,13 +1504,13 @@ export function PartnerFormModal({
                       display: { ...draft.display, customTaglineAr: e.target.value },
                     })
                   }
-                  placeholder={isAr ? 'مثال: خدمة صيدلانية 24 ساعة في القاهرة والجيزة' : ''}
+                  placeholder={isAr ? 'مثال: خدمة صيدلانية 24 ساعة في القاهرة والجيزة': ''}
                 />
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'شعار فرعي قصير (Tagline - إنجليزي)' : 'Custom Tagline (English)'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'شعار فرعي قصير (Tagline - إنجليزي)': 'Custom Tagline (English)'}
                 </label>
                 <input
                   type="text"
@@ -1529,7 +1529,7 @@ export function PartnerFormModal({
             </div>
 
             <div className="subcard stack">
-              <b>{isAr ? 'عناصر البطاقة المرئية للزوار:' : 'Visible Card Elements:'}</b>
+              <b>{isAr ? 'عناصر البطاقة المرئية للزوار:': 'Visible Card Elements:'}</b>
               <div
                 style={{
                   display: 'grid',
@@ -1538,21 +1538,21 @@ export function PartnerFormModal({
                 }}
               >
                 {[
-                  { k: 'showLogo' as const, ar: 'إظهار شعار الشريك (Logo)', en: 'Show Partner Logo' },
-                  { k: 'showCoverImage' as const, ar: 'إظهار صورة الغلاف (Cover)', en: 'Show Cover Image' },
-                  { k: 'showDescription' as const, ar: 'إظهار الوصف التعريفي', en: 'Show Description' },
-                  { k: 'showContactInfo' as const, ar: 'إظهار أرقام التواصل والخط الساخن', en: 'Show Contact Info' },
-                  { k: 'showPhoneButton' as const, ar: 'إظهار زر الاتصال المباشر', en: 'Show Call Button' },
-                  { k: 'showBranchInfo' as const, ar: 'إظهار عدد الفروع المنشورة', en: 'Show Branch Count' },
-                  { k: 'showWorkingHours' as const, ar: 'إظهار مواعيد العمل', en: 'Show Working Hours' },
-                  { k: 'showDeliveryIndicator' as const, ar: 'إظهار شارة التوصيل للمنازل', en: 'Show Delivery Indicator' },
-                  { k: 'showExternalOrderingButton' as const, ar: 'إظهار زر الطلب الخارجي (إن وجد)', en: 'Show Ordering Button' },
-                  { k: 'showWebsiteButton' as const, ar: 'إظهار زر الموقع الرسمي', en: 'Show Website Button' },
-                  { k: 'showFeaturedBadge' as const, ar: 'إظهار شارة «شريك مميز»', en: 'Show Featured Badge' },
-                  { k: 'showVerificationBadge' as const, ar: 'إظهار شارة التوثيق (فقط إذا كان موثقاً)', en: 'Show Verification Badge (if verified)' },
-                  { k: 'showSpecialOffers' as const, ar: 'إظهار قسم العروض/المبادرات الخاصة', en: 'Show Special Offers Box' },
+                  { k: 'showLogo'as const, ar: 'إظهار شعار الشريك (Logo)', en: 'Show Partner Logo'},
+                  { k: 'showCoverImage'as const, ar: 'إظهار صورة الغلاف (Cover)', en: 'Show Cover Image'},
+                  { k: 'showDescription'as const, ar: 'إظهار الوصف التعريفي', en: 'Show Description'},
+                  { k: 'showContactInfo'as const, ar: 'إظهار أرقام التواصل والخط الساخن', en: 'Show Contact Info'},
+                  { k: 'showPhoneButton'as const, ar: 'إظهار زر الاتصال المباشر', en: 'Show Call Button'},
+                  { k: 'showBranchInfo'as const, ar: 'إظهار عدد الفروع المنشورة', en: 'Show Branch Count'},
+                  { k: 'showWorkingHours'as const, ar: 'إظهار مواعيد العمل', en: 'Show Working Hours'},
+                  { k: 'showDeliveryIndicator'as const, ar: 'إظهار شارة التوصيل للمنازل', en: 'Show Delivery Indicator'},
+                  { k: 'showExternalOrderingButton'as const, ar: 'إظهار زر الطلب الخارجي (إن وجد)', en: 'Show Ordering Button'},
+                  { k: 'showWebsiteButton'as const, ar: 'إظهار زر الموقع الرسمي', en: 'Show Website Button'},
+                  { k: 'showFeaturedBadge'as const, ar: 'إظهار شارة «شريك مميز»', en: 'Show Featured Badge'},
+                  { k: 'showVerificationBadge'as const, ar: 'إظهار شارة التوثيق (فقط إذا كان موثقاً)', en: 'Show Verification Badge (if verified)'},
+                  { k: 'showSpecialOffers'as const, ar: 'إظهار قسم العروض/المبادرات الخاصة', en: 'Show Special Offers Box'},
                 ].map((el) => (
-                  <label key={el.k} className="check" style={{ fontSize: '0.85rem' }}>
+                  <label key={el.k} className="check"style={{ fontSize: '0.85rem'}}>
                     <input
                       type="checkbox"
                       checked={draft.display[el.k]}
@@ -1577,8 +1577,8 @@ export function PartnerFormModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'نص زر الطلب (عربي)' : 'Order CTA Button Text (Arabic)'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'نص زر الطلب (عربي)': 'Order CTA Button Text (Arabic)'}
                 </label>
                 <input
                   type="text"
@@ -1593,8 +1593,8 @@ export function PartnerFormModal({
                 />
               </div>
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'نص زر الطلب (إنجليزي)' : 'Order CTA Button Text (English)'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'نص زر الطلب (إنجليزي)': 'Order CTA Button Text (English)'}
                 </label>
                 <input
                   type="text"
@@ -1616,8 +1616,8 @@ export function PartnerFormModal({
         {/* ================================================================ */}
         {/* TAB 6: INTEGRATION & ORDERING CONFIGURATION */}
         {/* ================================================================ */}
-        {activeTab === 'integration' && (
-          <div className="stack" style={{ gap: '14px' }}>
+        {activeTab === 'integration'&& (
+          <div className="stack"style={{ gap: '14px'}}>
             <div className="notice">
                
               {isAr
@@ -1633,8 +1633,8 @@ export function PartnerFormModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'طريقة الربط والتكامل (Integration Method)' : 'Integration Method'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'طريقة الربط والتكامل (Integration Method)': 'Integration Method'}
                 </label>
                 <SmartNativeSelect
                   className="input"
@@ -1655,8 +1655,8 @@ export function PartnerFormModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  {isAr ? 'حالة الربط البرمجي (API Integration Status)' : 'API Integration Status'}
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                  {isAr ? 'حالة الربط البرمجي (API Integration Status)': 'API Integration Status'}
                 </label>
                 <SmartNativeSelect
                   className="input"
@@ -1668,18 +1668,18 @@ export function PartnerFormModal({
                     })
                   }
                 >
-                  <option value="none">{isAr ? 'بدون ربط API (None)' : 'None'}</option>
-                  <option value="manual_only">{isAr ? 'إدارة يدوية فقط (Manual Only)' : 'Manual Only'}</option>
-                  <option value="external_link_only">{isAr ? 'رابط خارجي معتمد فقط (External Link)' : 'External Link Only'}</option>
-                  <option value="configured_pending">{isAr ? 'مُعد وبانتظار التفعيل (Pending)' : 'Configured / Pending'}</option>
-                  <option value="active_healthy">{isAr ? 'ربط برمجي نشط (Active API)' : 'Active & Healthy'}</option>
-                  <option value="disabled">{isAr ? 'معطل (Disabled)' : 'Disabled'}</option>
+                  <option value="none">{isAr ? 'بدون ربط API (None)': 'None'}</option>
+                  <option value="manual_only">{isAr ? 'إدارة يدوية فقط (Manual Only)': 'Manual Only'}</option>
+                  <option value="external_link_only">{isAr ? 'رابط خارجي معتمد فقط (External Link)': 'External Link Only'}</option>
+                  <option value="configured_pending">{isAr ? 'مُعد وبانتظار التفعيل (Pending)': 'Configured / Pending'}</option>
+                  <option value="active_healthy">{isAr ? 'ربط برمجي نشط (Active API)': 'Active & Healthy'}</option>
+                  <option value="disabled">{isAr ? 'معطل (Disabled)': 'Disabled'}</option>
                 </SmartNativeSelect>
               </div>
             </div>
 
             <div>
-              <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+              <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                  {isAr ?'رابط الطلب الخارجي المعتمد (External Ordering URL)':'Authorized External Ordering URL'}
               </label>
               <input
@@ -1697,7 +1697,7 @@ export function PartnerFormModal({
               </span>
             </div>
 
-            <div className="row wrapRow" style={{ gap: '16px' }}>
+            <div className="row wrapRow"style={{ gap: '16px'}}>
               <label className="check">
                 <input
                   type="checkbox"
@@ -1753,8 +1753,8 @@ export function PartnerFormModal({
         {/* ================================================================ */}
         {/* TAB 7: LIVE PREVIEW BEFORE PUBLISHING */}
         {/* ================================================================ */}
-        {activeTab === 'preview' && (
-          <div className="stack" style={{ gap: '14px' }}>
+        {activeTab === 'preview'&& (
+          <div className="stack"style={{ gap: '14px'}}>
             <div className="notice">
                
               {isAr
@@ -1762,7 +1762,7 @@ export function PartnerFormModal({
                 : 'Live Preview: This is how the partner card will appear to public visitors once approved and published.'}
             </div>
 
-            <div style={{ maxWidth: '460px', margin: '0 auto', width: '100%' }}>
+            <div style={{ maxWidth: '460px', margin: '0 auto', width: '100%'}}>
               <PublicPartnerCard
                 partner={draft}
                 category={selectedCategory}
@@ -1770,41 +1770,41 @@ export function PartnerFormModal({
               />
             </div>
 
-            <div className="subcard small" style={{ lineHeight: 1.8 }}>
+            <div className="subcard small"style={{ lineHeight: 1.8 }}>
               <div>
-                <b>{isAr ? 'ملخص حالة الظهور الحالية:' : 'Current Visibility Summary:'}</b>
+                <b>{isAr ? 'ملخص حالة الظهور الحالية:': 'Current Visibility Summary:'}</b>
               </div>
               <div>
-                • {isAr ? 'حالة الشراكة:' : 'Partnership Status:'}{' '}
+                • {isAr ? 'حالة الشراكة:': 'Partnership Status:'}{' '}
                 <b>{draft.partnershipStatus}</b>
               </div>
               <div>
-                • {isAr ? 'حالة التوثيق:' : 'Verification Status:'}{' '}
+                • {isAr ? 'حالة التوثيق:': 'Verification Status:'}{' '}
                 <b>{draft.verificationStatus}</b>
               </div>
               <div>
-                • {isAr ? 'حالة النشر:' : 'Publication Status:'}{' '}
+                • {isAr ? 'حالة النشر:': 'Publication Status:'}{' '}
                 <b>{draft.publicationStatus}</b>
               </div>
               <div>
-                • {isAr ? 'هل يظهر حالياً للجمهور العام؟' : 'Currently Visible on Public Website?'}{' '}
+                • {isAr ? 'هل يظهر حالياً للجمهور العام؟': 'Currently Visible on Public Website?'}{' '}
                 <strong
                   style={{
                     color:
-                      draft.partnershipStatus === 'active' &&
-                      draft.publicationStatus === 'published' &&
+                      draft.partnershipStatus === 'active'&&
+                      draft.publicationStatus === 'published'&&
                       draft.visibility.showOnWebsite &&
                       !draft.visibility.temporarilySuspended
                         ? '#16a34a'
                         : '#dc2626',
                   }}
                 >
-                  {draft.partnershipStatus === 'active' &&
-                  draft.publicationStatus === 'published' &&
+                  {draft.partnershipStatus === 'active'&&
+                  draft.publicationStatus === 'published'&&
                   draft.visibility.showOnWebsite &&
                   !draft.visibility.temporarilySuspended
                     ? isAr
-                      ?'نعم — منشور ومرئي للجمهور'                      :'YES — Live & Publicly Visible'                    : isAr
+                      ?'نعم — منشور ومرئي للجمهور':'YES — Live & Publicly Visible': isAr
                     ? 'لا — محفوظ كمسودة أو مخفي عن الجمهور (آمن قبل النشر)'
                     : 'NO — Draft / Hidden from Public'}
                 </strong>
@@ -1825,11 +1825,11 @@ export function PartnerFormModal({
             gap: '10px',
           }}
         >
-          <button type="button" className="btn ghost" onClick={onClose} disabled={saving}>
-            {isAr ? 'إلغاء' : 'Cancel'}
+          <button type="button"className="btn ghost"onClick={onClose} disabled={saving}>
+            {isAr ? 'إلغاء': 'Cancel'}
           </button>
 
-          <div className="row wrapRow" style={{ gap: '8px' }}>
+          <div className="row wrapRow"style={{ gap: '8px'}}>
             <button
               type="button"
               className="btn ghost"
@@ -1839,13 +1839,13 @@ export function PartnerFormModal({
                {isAr ?'حفظ كمسودة مخفية (Save as Draft)':'Save as Hidden Draft'}
             </button>
 
-            <button type="submit" className="btn" disabled={saving} style={{ background: '#0d9488' }}>
+            <button type="submit"className="btn"disabled={saving} style={{ background: '#0d9488'}}>
               {saving
                 ? isAr
                   ? 'جارٍ الحفظ في Firestore...'
                   : 'Saving to Firestore...'
                 : isAr
-                ?'حفظ التعديلات والإعدادات الحالية'                :'Save Partner Settings'}
+                ?'حفظ التعديلات والإعدادات الحالية':'Save Partner Settings'}
             </button>
           </div>
         </div>

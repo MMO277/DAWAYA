@@ -169,7 +169,7 @@ export default function ChatWidget() {
 
   useEffect(() => {
     if (isOpen) {
-      endRef.current?.scrollIntoView({ block: 'nearest' });
+      endRef.current?.scrollIntoView({ block: 'nearest'});
     }
   }, [msgs, loading, uploadProgress, isOpen]);
 
@@ -289,7 +289,7 @@ export default function ChatWidget() {
       return;
     }
 
-    const date = new Date().toLocaleDateString(isAr ? 'ar-EG' : 'en-GB');
+    const date = new Date().toLocaleDateString(isAr ? 'ar-EG': 'en-GB');
     const userMsgId = `msg-${Date.now()}-u`;
 
     setMsgs((m) => [...m, { id: userMsgId, who: 'me', text, date }]);
@@ -395,8 +395,8 @@ export default function ChatWidget() {
       if (matchedDbItems.length > 0) {
         const linesDb = matchedDbItems.map((it) => {
           const alts = getDawayaClassifiedAlternatives(it, 3).exactEquivalents;
-          const altStr = alts.length > 0 ? ` | بدائل مطابقة أرخص: ${alts.map((a) => `${a.a || a.n} (${a.p || ''} ج.م)`).join('، ')}` : '';
-          return `- الدواء المسجل بقاعدة دوايا: ${it.a || it.n} (${it.n}) | المادة الفعالة: ${it.g || 'راجع العبوة'} | التركيز: ${it.s || ''} | الشكل: ${it.f || ''} | السعر الرسمي: ${it.p ? it.p + ' ج.م' : 'غير مسعر'} | الفئة: ${it.d || ''}${altStr}`;
+          const altStr = alts.length > 0 ? `| بدائل مطابقة أرخص: ${alts.map((a) => `${a.a || a.n} (${a.p || ''} ج.م)`).join('، ')}`: '';
+          return `- الدواء المسجل بقاعدة دوايا: ${it.a || it.n} (${it.n}) | المادة الفعالة: ${it.g || 'راجع العبوة'} | التركيز: ${it.s || ''} | الشكل: ${it.f || ''} | السعر الرسمي: ${it.p ? it.p + 'ج.م': 'غير مسعر'} | الفئة: ${it.d || ''}${altStr}`;
         });
         dbDrugContext = `\n[بيانات الدواء الرسمية من قاعدة بيانات دوايا (26,572 دواء):\n${linesDb.join('\n')}]`;
       }
@@ -466,7 +466,7 @@ export default function ChatWidget() {
     if (fileList.length === 0 || loading) return;
 
     const file = fileList[0];
-    const date = new Date().toLocaleDateString(isAr ? 'ar-EG' : 'en-GB');
+    const date = new Date().toLocaleDateString(isAr ? 'ar-EG': 'en-GB');
     const validation = validateMedicalUploadFile(file);
     if (!validation.valid) {
       setMsgs((m) => [
@@ -495,8 +495,8 @@ export default function ChatWidget() {
           id: `msg-${Date.now()}-file-user`,
           who: 'me',
           text: isAr
-            ? ` رفعت مستند (${multiCompressed.pageCount} صفحة): ${multiCompressed.combinedFileName}`
-            : ` Attached medical document (${multiCompressed.pageCount} page(s)): ${multiCompressed.combinedFileName}`,
+            ? `رفعت مستند (${multiCompressed.pageCount} صفحة): ${multiCompressed.combinedFileName}`
+            : `Attached medical document (${multiCompressed.pageCount} page(s)): ${multiCompressed.combinedFileName}`,
           attachmentPreviewUrl: multiCompressed.previewDataUrl,
           attachmentFileName: multiCompressed.combinedFileName,
           date,
@@ -562,8 +562,8 @@ export default function ChatWidget() {
           id: `msg-${Date.now()}-doc-fail`,
           who: 'bot',
           text: isAr
-            ? ' تعذّر قراءة الصورة بوضوح. يُرجى إعادة تصويرها في إضاءة أفضل.'
-            : ' Could not analyze the attached image. Please try again with a clearer image.',
+            ? 'تعذّر قراءة الصورة بوضوح. يُرجى إعادة تصويرها في إضاءة أفضل.'
+            : 'Could not analyze the attached image. Please try again with a clearer image.',
           date,
           isAi: true,
         },
@@ -610,7 +610,7 @@ export default function ChatWidget() {
           ...m,
           actionProposal: {
             ...effectiveProposal,
-            status: execResult.success ? 'confirmed_saved' : 'failed',
+            status: execResult.success ? 'confirmed_saved': 'failed',
             resultMessageAr: execResult.messageAr,
             resultMessageEn: execResult.messageEn,
           },
@@ -638,10 +638,10 @@ export default function ChatWidget() {
 
   async function handleDirectAudioMessage(audioBase64: string, audioMimeType: string) {
     setLoading(true);
-    const date = new Date().toLocaleDateString(isAr ? 'ar-EG' : 'en-GB');
+    const date = new Date().toLocaleDateString(isAr ? 'ar-EG': 'en-GB');
     setMsgs((prev) => [
       ...prev,
-      { id: `${Date.now()}-u`, who: 'me', text: isAr ? ' رسالة صوتية مسجلة...' : ' Voice message...' },
+      { id: `${Date.now()}-u`, who: 'me', text: isAr ? 'رسالة صوتية مسجلة...': 'Voice message...'},
     ]);
     try {
       const history: ChatMessage[] = msgs.slice(-6).map((m) => ({ who: m.who, text: m.text }));
@@ -650,8 +650,8 @@ export default function ChatWidget() {
       setMsgs((prev) => {
         const updated = [...prev];
         for (let i = updated.length - 1; i >= 0; i--) {
-          if (updated[i].who === 'me' && updated[i].text.startsWith('')) {
-            if (transcript) updated[i] = { ...updated[i], text: ` ${transcript}` };
+          if (updated[i].who === 'me'&& updated[i].text.startsWith('')) {
+            if (transcript) updated[i] = { ...updated[i], text: `${transcript}`};
             break;
           }
         }
@@ -716,16 +716,16 @@ export default function ChatWidget() {
   };
 
   return (
-    <aside className="chat-widget-root" aria-label="Smart Assistant & Emergency Widget">
+    <aside className="chat-widget-root"aria-label="Smart Assistant & Emergency Widget">
       {sosOpen && (
-        <div className="chat-popup sos-popup" role="dialog" aria-modal="true">
+        <div className="chat-popup sos-popup"role="dialog"aria-modal="true">
           <div className="popup-head sos-head">
             <div className="popup-title">
               <span className="head-avatar"></span>
               <div>
-                <b>{isAr ? 'طوارئ الحساسية الدوائية والإسعاف' : 'Drug Allergy & Emergency SOS'}</b>
+                <b>{isAr ? 'طوارئ الحساسية الدوائية والإسعاف': 'Drug Allergy & Emergency SOS'}</b>
                 <div className="online-status">
-                  <small>{isAr ? 'توجيهات الإسعاف العاجل' : 'Urgent Emergency Protocol'}</small>
+                  <small>{isAr ? 'توجيهات الإسعاف العاجل': 'Urgent Emergency Protocol'}</small>
                 </div>
               </div>
             </div>
@@ -739,12 +739,12 @@ export default function ChatWidget() {
             </button>
           </div>
 
-          <div className="popup-body stack" style={{ padding: '16px' }}>
-            <div className="alert urgent" style={{ margin: 0 }}>
+          <div className="popup-body stack"style={{ padding: '16px'}}>
+            <div className="alert urgent"style={{ margin: 0 }}>
               <strong>
-                 {isAr ? 'أعراض الصدمة التحسسية الطارئة (Anaphylaxis):' : 'Emergency Anaphylaxis Signs:'}
+                 {isAr ? 'أعراض الصدمة التحسسية الطارئة (Anaphylaxis):': 'Emergency Anaphylaxis Signs:'}
               </strong>
-              <ul style={{ margin: '6px 0 0', paddingInlineStart: '18px', fontSize: '0.9rem' }}>
+              <ul style={{ margin: '6px 0 0', paddingInlineStart: '18px', fontSize: '0.9rem'}}>
                 <li>
                   {isAr
                     ? 'تورم مفاجئ في الوش أو الشفايف أو اللسان أو الزور.'
@@ -855,7 +855,7 @@ export default function ChatWidget() {
               to="/side-effects"
               className="btn ghost"
               onClick={() => setSosOpen(false)}
-              style={{ textAlign: 'center' }}
+              style={{ textAlign: 'center'}}
             >
               {' '}
               {isAr
@@ -867,32 +867,32 @@ export default function ChatWidget() {
       )}
 
       {isOpen && (
-        <div className="chat-popup" role="dialog" aria-modal="true">
-          <div className="popup-head" style={{ padding: '10px 12px', gap: '8px', flexShrink: 0 }}>
-            <div className="popup-title" style={{ minWidth: 0, flex: 1, gap: '8px' }}>
-              <span className="head-avatar" style={{ width: '32px', height: '32px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icon name="sparkles" size={18} /></span>
+        <div className="chat-popup"role="dialog"aria-modal="true">
+          <div className="popup-head"style={{ padding: '10px 12px', gap: '8px', flexShrink: 0 }}>
+            <div className="popup-title"style={{ minWidth: 0, flex: 1, gap: '8px'}}>
+              <span className="head-avatar"style={{ width: '32px', height: '32px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icon name="sparkles"size={18} /></span>
               <div style={{ minWidth: 0 }}>
-                <b style={{ fontSize: '0.9rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {isAr ? 'مساعد دوايا' : 'DAWAYA AI Assistant'}
+                <b style={{ fontSize: '0.9rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>
+                  {isAr ? 'مساعد دوايا': 'DAWAYA AI Assistant'}
                 </b>
                 <div className="online-status">
                   <span className="status-dot"></span>
-                  <small style={{ fontSize: '0.72rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    {isAr ? 'قارئ الروشتات والاستشارات الدوائية' : 'Rx Reader & Medical AI'}
+                  <small style={{ fontSize: '0.72rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>
+                    {isAr ? 'قارئ الروشتات والاستشارات الدوائية': 'Rx Reader & Medical AI'}
                   </small>
                 </div>
               </div>
             </div>
-            <div className="popup-actions" style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
+            <div className="popup-actions"style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
               <button
                 type="button"
                 className="expand-btn"
                 onClick={() => setVoiceCallOpen(true)}
-                style={{ background: '#10b981', color: '#ffffff', borderColor: '#059669' }}
-                title={isAr ? 'مكالمة صوتية' : 'Voice Call'}
-                aria-label={isAr ? 'مكالمة صوتية' : 'Voice Call'}
+                style={{ background: '#10b981', color: '#ffffff', borderColor: '#059669'}}
+                title={isAr ? 'مكالمة صوتية': 'Voice Call'}
+                aria-label={isAr ? 'مكالمة صوتية': 'Voice Call'}
               >
-                <Icon name="phone" size={15} />
+                <Icon name="phone"size={15} />
               </button>
               {msgs.length > 0 && (
                 <button
@@ -902,16 +902,16 @@ export default function ChatWidget() {
                     stopSpeech();
                     setMsgs([]);
                   }}
-                  title={isAr ? 'مسح المحادثة' : 'Clear Chat'}
-                  aria-label={isAr ? 'مسح المحادثة' : 'Clear Chat'}
+                  title={isAr ? 'مسح المحادثة': 'Clear Chat'}
+                  aria-label={isAr ? 'مسح المحادثة': 'Clear Chat'}
                 >
-                  <Icon name="refreshCw" size={15} />
+                  <Icon name="refreshCw"size={15} />
                 </button>
               )}
               <Link
                 to="/assistant"
                 className="expand-btn"
-                title={isAr ? 'فتح في صفحة كاملة' : 'Full page'}
+                title={isAr ? 'فتح في صفحة كاملة': 'Full page'}
                 onClick={() => setIsOpen(false)}
               >
                 ↗
@@ -928,12 +928,12 @@ export default function ChatWidget() {
                 }}
                 aria-label="Close chat"
               >
-                <Icon name="x" size={16} />
+                <Icon name="x"size={16} />
               </button>
             </div>
           </div>
 
-          <div className="popup-body chat" aria-live="polite">
+          <div className="popup-body chat"aria-live="polite">
             {msgs.length === 0 && (
               <div className="msg bot">
                 {isAr
@@ -947,7 +947,7 @@ export default function ChatWidget() {
                 return (
                   <div key={m.id || i} className="msg me">
                     {m.attachmentPreviewUrl && (
-                      <div style={{ marginBottom: '6px' }}>
+                      <div style={{ marginBottom: '6px'}}>
                         <img
                           src={m.attachmentPreviewUrl}
                           alt={m.attachmentFileName || 'Attachment'}
@@ -986,8 +986,8 @@ export default function ChatWidget() {
                             : 'Proposed Health Action'
                           : m.isSystemActionResult
                             ? isAr
-                              ? ' من ملفك الصحي'
-                              : ' Saved Patient Record'
+                              ? 'من ملفك الصحي'
+                              : 'Saved Patient Record'
                             : isAr
                               ? 'المساعد الصيدلاني'
                               : 'AI Health Assistant'}
@@ -1003,7 +1003,7 @@ export default function ChatWidget() {
                       )}
                     </div>
                     {m.text && (
-                      <div className="ai-text" style={{ whiteSpace: 'pre-line', lineHeight: 1.7 }}>
+                      <div className="ai-text"style={{ whiteSpace: 'pre-line', lineHeight: 1.7 }}>
                         {cleanAssistantMarkdown(m.text)}
                       </div>
                     )}
@@ -1034,9 +1034,9 @@ export default function ChatWidget() {
                           marginBottom: '8px',
                         }}
                       >
-                         {isAr ? 'أسئلة الطبيب الذكي التفاعلية لتحديد السبب بدقة (اضغط على حالتك):' : 'Interactive AI Doctor Triage Questions (Tap your case):'}
+                         {isAr ? 'أسئلة الطبيب الذكي التفاعلية لتحديد السبب بدقة (اضغط على حالتك):': 'Interactive AI Doctor Triage Questions (Tap your case):'}
                       </div>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
                         {m.followUpPrompts.map((fp, idx) => (
                           <button
                             key={idx}
@@ -1051,7 +1051,7 @@ export default function ChatWidget() {
                               color: '#0D1F38',
                               fontWeight: 800,
                               fontSize: '0.8rem',
-                              cursor: loading ? 'not-allowed' : 'pointer',
+                              cursor: loading ? 'not-allowed': 'pointer',
                               textAlign: 'right',
                               boxShadow: '0 2px 5px rgba(13, 31, 56, 0.06)',
                             }}
@@ -1094,7 +1094,7 @@ export default function ChatWidget() {
                                 boxShadow: '0 2px 6px rgba(13, 31, 56, 0.15)',
                               }}
                             >
-                              {hasEmoji ? lbl : ` ${lbl}`}
+                              {hasEmoji ? lbl : `${lbl}`}
                             </Link>
                           );
                         })}
@@ -1110,8 +1110,8 @@ export default function ChatWidget() {
               return (
                 <div
                   key={m.id || i}
-                  className={`msg bot ${r.kind === 'text' && (r.tone === 'warn' || r.tone === 'alert') ? 'warn' : ''}`}
-                  role={r.kind === 'text' && r.tone === 'alert' ? 'alert' : undefined}
+                  className={`msg bot ${r.kind === 'text'&& (r.tone === 'warn'|| r.tone === 'alert') ? 'warn': ''}`}
+                  role={r.kind === 'text'&& r.tone === 'alert'? 'alert': undefined}
                 >
                   <div
                     className="row"
@@ -1138,7 +1138,7 @@ export default function ChatWidget() {
 
             {uploadProgress !== null && (
               <div className="msg bot loading-msg">
-                <div style={{ fontWeight: 700, marginBottom: '4px' }}>
+                <div style={{ fontWeight: 700, marginBottom: '4px'}}>
                   {' '}
                   {isAr
                     ? `بقرألك الصورة وبجهز البيانات (${uploadProgress}%)...`
@@ -1167,7 +1167,7 @@ export default function ChatWidget() {
             {loading && uploadProgress === null && (
               <div className="msg bot loading-msg">
                 <span className="dot-pulse">  </span>{' '}
-                {isAr ? 'جارٍ تجهيز الرد…' : 'Processing...'}
+                {isAr ? 'جارٍ تجهيز الرد…': 'Processing...'}
               </div>
             )}
             <div ref={endRef} />
@@ -1193,9 +1193,9 @@ export default function ChatWidget() {
                 onClick={() => ask(sc.prompt)}
                 disabled={loading}
                 style={{
-                  background: sc.isUploadTrigger ? '#e0f2fe' : '#f0fdf4',
-                  borderColor: sc.isUploadTrigger ? '#0284c7' : '#16a34a',
-                  color: sc.isUploadTrigger ? '#0369a1' : '#15803d',
+                  background: sc.isUploadTrigger ? '#e0f2fe': '#f0fdf4',
+                  borderColor: sc.isUploadTrigger ? '#0284c7': '#16a34a',
+                  color: sc.isUploadTrigger ? '#0369a1': '#15803d',
                   fontWeight: 700,
                   whiteSpace: 'nowrap',
                   flexShrink: 0,
@@ -1212,11 +1212,11 @@ export default function ChatWidget() {
             ref={fileInputRef}
             type="file"
             multiple accept="image/jpeg,image/png,image/webp,application/pdf"
-            style={{ display: 'none' }}
+            style={{ display: 'none'}}
             onChange={handleFileAttachment}
           />
 
-          <form className="popup-form" onSubmit={submit}>
+          <form className="popup-form"onSubmit={submit}>
             <button
               type="button"
               className="btn ghost"
@@ -1227,23 +1227,23 @@ export default function ChatWidget() {
                   : 'Attach prescription, lab result, or medical report'
               }
               disabled={loading}
-              style={{ padding: '6px 10px' }}
-              aria-label={isAr ? 'إرفاق صورة أو ملف' : 'Attach a file'}
+              style={{ padding: '6px 10px'}}
+              aria-label={isAr ? 'إرفاق صورة أو ملف': 'Attach a file'}
             >
-              <Icon name="paperclip" size={16} />
+              <Icon name="paperclip"size={16} />
             </button>
             <button
               type="button"
               className="btn ghost"
               onClick={toggleVoiceMic}
-              title={isAr ? 'التسجيل الصوتي' : 'Speak'}
+              title={isAr ? 'التسجيل الصوتي': 'Speak'}
               style={{
                 padding: '6px 10px',
-                background: listening ? '#fee2e2' : undefined,
-                color: listening ? '#dc2626' : undefined,
+                background: listening ? '#fee2e2': undefined,
+                color: listening ? '#dc2626': undefined,
               }}
             >
-              {listening ? <Icon name="square" size={15} /> : <Icon name="mic" size={15} />}
+              {listening ? <Icon name="square"size={15} /> : <Icon name="mic"size={15} />}
             </button>
             <input
               value={q}
@@ -1261,8 +1261,8 @@ export default function ChatWidget() {
               aria-label="Ask assistant"
               disabled={loading}
             />
-            <button className="btn" disabled={loading || !q.trim()}>
-              {loading ? '...' : isAr ? 'ابعت' : 'Send'}
+            <button className="btn"disabled={loading || !q.trim()}>
+              {loading ? '...': isAr ? 'ابعت': 'Send'}
             </button>
           </form>
         </div>

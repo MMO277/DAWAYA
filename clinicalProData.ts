@@ -61,7 +61,7 @@ export function useClinicalProMode(): {
   const setProMode = (val: boolean) => {
     setIsProModeState(val);
     try {
-      localStorage.setItem(PRO_STORAGE_KEY, val ? 'true' : 'false');
+      localStorage.setItem(PRO_STORAGE_KEY, val ? 'true': 'false');
     } catch {
       /* ignore */
     }
@@ -376,7 +376,7 @@ export const CLINICAL_PRO_PROFILES: Record<string, ClinicalProProfile> = {
 
 export function getClinicalProProfile(
   medId: string,
-  whoGroup: 'Access' | 'Watch' | 'Reserve' = 'Access',
+  whoGroup: 'Access'| 'Watch'| 'Reserve'= 'Access',
   drugClassAr = '',
   drugClassEn = ''
 ): ClinicalProProfile {
@@ -399,7 +399,7 @@ export function getClinicalProProfile(
   const isFluoroquinolone = medId.includes('floxacin');
   const isMacrolide = medId.includes('mycin') && !medId.includes('vanco') && !medId.includes('clinda') && !medId.includes('genta');
   const isAminoglycoside = medId.includes('genta') || medId.includes('amika');
-  const isReserveOrGlyco = whoGroup === 'Reserve' || medId === 'vancomycin' || medId === 'linezolid';
+  const isReserveOrGlyco = whoGroup === 'Reserve'|| medId === 'vancomycin'|| medId === 'linezolid';
 
   return {
     id: medId,
@@ -409,7 +409,7 @@ export function getClinicalProProfile(
           ? 'نشاط تآزري فقط مع البيتا-لاكتام ضد المكورات إيجابية الجرام؛ لا يُستخدم منفرداً للمكورات العقدية.'
           : isReserveOrGlyco
             ? 'تغطية مستهدفة وقوية للبكتيريا إيجابية الجرام المقاومة شاملة MRSA و/أو المكورات المعوية VRE.'
-            : 'تغطية فعالة للسلالات إيجابية الجرام الحساسة ضمن نطاق العائلة الدوائية (' + (drugClassAr || 'مضاد بكتيري') + ').',
+            : 'تغطية فعالة للسلالات إيجابية الجرام الحساسة ضمن نطاق العائلة الدوائية ('+ (drugClassAr || 'مضاد بكتيري') + ').',
         en: isAminoglycoside
           ? 'Synergistic activity only with beta-lactams against Gram-positive cocci; do not use as monotherapy for Streptococci.'
           : isReserveOrGlyco
@@ -430,11 +430,11 @@ export function getClinicalProProfile(
       },
       anaerobes: {
         ar:
-          medId === 'metronidazole' || medId === 'clindamycin' || medId === 'meropenem'
+          medId === 'metronidazole'|| medId === 'clindamycin'|| medId === 'meropenem'
             ? 'تغطية ممتازة ومباشرة للبكتيريا اللاهوائية (Anaerobes).'
             : 'نشاط محدود ضد اللاهوائيات ما لم يُدمج مع مضاد لاهوائيات متخصص.',
         en:
-          medId === 'metronidazole' || medId === 'clindamycin' || medId === 'meropenem'
+          medId === 'metronidazole'|| medId === 'clindamycin'|| medId === 'meropenem'
             ? 'Excellent direct coverage against obligate anaerobes.'
             : 'Limited anaerobic activity unless combined with a dedicated anti-anaerobic agent.',
       },
@@ -464,8 +464,8 @@ export function getClinicalProProfile(
       },
     },
     pkpd: {
-      halfLife: isBetaLactam ? 't½ ≈ 1.0 – 2.5 hr' : isFluoroquinolone ? 't½ ≈ 6.0 – 12.0 hr' : 't½ ≈ 3.0 – 8.0 hr',
-      bioavailability: isAminoglycoside ? 'Parenteral (IV/IM) / Topical' : 'F ≈ 60% – 90%',
+      halfLife: isBetaLactam ? 't½ ≈ 1.0 – 2.5 hr': isFluoroquinolone ? 't½ ≈ 6.0 – 12.0 hr': 't½ ≈ 3.0 – 8.0 hr',
+      bioavailability: isAminoglycoside ? 'Parenteral (IV/IM) / Topical': 'F ≈ 60% – 90%',
       proteinBinding: '20% – 60%',
       excretion: {
         ar: isBetaLactam || isAminoglycoside || isFluoroquinolone

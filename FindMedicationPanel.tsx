@@ -71,7 +71,7 @@ export function PartnerMedicationOrderModal({
       const saved = JSON.parse(localStorage.getItem('dawaya_user_location_v1') || 'null');
       const v = saved?.districtVillage || modalProfile.districtVillage || '';
       const c = saved?.cityCenter || modalProfile.cityCenter || publishedBranches[0]?.city || '';
-      return v ? `${c} — ${v}` : c;
+      return v ? `${c} — ${v}`: c;
     } catch { return publishedBranches[0]?.city || ''; }
   });
   const [deliveryAddress, setDeliveryAddress] = useState<string>(() => {
@@ -190,7 +190,7 @@ export function PartnerMedicationOrderModal({
     >
       <div
         className="card stack"
-        dir={isAr ? 'rtl' : 'ltr'}
+        dir={isAr ? 'rtl': 'ltr'}
         style={{
           maxWidth: '640px',
           width: '100%',
@@ -201,56 +201,56 @@ export function PartnerMedicationOrderModal({
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
           <div>
-            <span className="badge" style={{ background: '#dcfce7', color: '#166534', fontWeight: 700 }}>
+            <span className="badge"style={{ background: '#dcfce7', color: '#166534', fontWeight: 700 }}>
                {isAr ?'نموذج طلب صرف بوصفة طبية معتمدة':'Authorized Prescription Order Request'}
             </span>
-            <h2 style={{ margin: '4px 0 0', fontSize: '1.2rem' }}>
+            <h2 style={{ margin: '4px 0 0', fontSize: '1.2rem'}}>
               {isAr ? product.tradeNameAr : product.tradeNameEn} ({product.strength}) —{' '}
               {isAr ? partner.nameAr : partner.nameEn}
             </h2>
           </div>
-          <button type="button" className="btn ghost small" onClick={onClose} aria-label="إغلاق">
-              <Icon name="x" size={16} />
+          <button type="button"className="btn ghost small"onClick={onClose} aria-label="إغلاق">
+              <Icon name="x"size={16} />
             </button>
         </div>
 
         {submittedOrderNum ? (
-          <div className="stack center" style={{ padding: '20px', alignItems: 'center' }}>
+          <div className="stack center"style={{ padding: '20px', alignItems: 'center'}}>
             <div style={{ fontSize:'2.8rem'}}></div>
-            <h3 style={{ margin: 0, color: '#15803d' }}>
+            <h3 style={{ margin: 0, color: '#15803d'}}>
               {isAr
                 ? `تم تسجيل طلب المراجعة الصيدلانية بنجاح (${submittedOrderNum})`
                 : `Prescription Order Logged Successfully (${submittedOrderNum})`}
             </h3>
-            <p className="small muted" style={{ maxWidth: '50ch' }}>
+            <p className="small muted"style={{ maxWidth: '50ch'}}>
               {isAr
                 ? 'الحالة الحالية: «قيد مراجعة الصيدلي للروشتة (Under Pharmacy Review)». يمكنك متابعة حالة الطلب من صفحة «شبكة الصيدليات ومتابعة الطلبات».'
                 : 'Current Status: Under Pharmacy Review. You can track this order anytime on the Partners & Orders page.'}
             </p>
-            <div className="row wrapRow" style={{ gap: '8px' }}>
+            <div className="row wrapRow"style={{ gap: '8px'}}>
               {partner.externalOrderingUrl && partner.externalOrderingUrl.startsWith('http') && (
                 <a
                   href={partner.externalOrderingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn"
-                  style={{ background: '#0d9488' }}
+                  style={{ background: '#0d9488'}}
                 >
                    {isAr ?'المتابعة لبوابة الصيدلية الخارجية المعتمدة ↗':'Proceed to Partner Checkout ↗'}
                 </a>
               )}
-              <Link to="/partners?tab=orders" className="btn ghost" onClick={onClose}>
+              <Link to="/partners?tab=orders"className="btn ghost"onClick={onClose}>
                  {isAr ?'متابعة حالة الطلب':'Track Order Status'}
               </Link>
-              <button type="button" className="btn ghost" onClick={onClose}>
-                {isAr ? 'إغلاق' : 'Close'}
+              <button type="button"className="btn ghost"onClick={onClose}>
+                {isAr ? 'إغلاق': 'Close'}
               </button>
             </div>
           </div>
         ) : (
-          <form className="stack" onSubmit={handleSubmitOrder} style={{ gap: '12px' }}>
+          <form className="stack"onSubmit={handleSubmitOrder} style={{ gap: '12px'}}>
             <div className="notice small">
                
               {isAr
@@ -262,7 +262,7 @@ export function PartnerMedicationOrderModal({
 
             {publishedBranches.length > 0 && (
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'اختر الفرع الأقرب إليك:':'Select Branch:'}
                 </label>
                 <SmartNativeSelect
@@ -287,7 +287,7 @@ export function PartnerMedicationOrderModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'اسم المريض الكامل *':'Patient Name *'}
                 </label>
                 <input
@@ -300,7 +300,7 @@ export function PartnerMedicationOrderModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'رقم الهاتف للتأكيد *':'Phone Number *'}
                 </label>
                 <input
@@ -315,7 +315,7 @@ export function PartnerMedicationOrderModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'الكمية وفق الروشتة':'Pack Quantity'}
                 </label>
                 <SmartNativeSelect
@@ -323,9 +323,9 @@ export function PartnerMedicationOrderModal({
                   value={quantityPacks}
                   onChange={(e) => setQuantityPacks(Number(e.target.value) || 1)}
                 >
-                  <option value={1}>1 {isAr ? 'عبوة' : 'Pack'}</option>
-                  <option value={2}>2 {isAr ? 'عبوات' : 'Packs'}</option>
-                  <option value={3}>3 {isAr ? 'عبوات' : 'Packs'}</option>
+                  <option value={1}>1 {isAr ? 'عبوة': 'Pack'}</option>
+                  <option value={2}>2 {isAr ? 'عبوات': 'Packs'}</option>
+                  <option value={3}>3 {isAr ? 'عبوات': 'Packs'}</option>
                 </SmartNativeSelect>
               </div>
             </div>
@@ -338,7 +338,7 @@ export function PartnerMedicationOrderModal({
               }}
             >
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'المحافظة':'Governorate'}
                 </label>
                 <SmartNativeSelect
@@ -355,7 +355,7 @@ export function PartnerMedicationOrderModal({
               </div>
 
               <div>
-                <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                    {isAr ?'المدينة / الحي':'City / District'}
                 </label>
                 <input
@@ -363,13 +363,13 @@ export function PartnerMedicationOrderModal({
                   className="input"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  placeholder={isAr ? 'مثال: مدينة نصر / المنصورة' : ''}
+                  placeholder={isAr ? 'مثال: مدينة نصر / المنصورة': ''}
                 />
               </div>
             </div>
 
             <div>
-              <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+              <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
                  {isAr ?'عنوان التوصيل التفصيلي':'Delivery Address'}
               </label>
               <input
@@ -381,7 +381,7 @@ export function PartnerMedicationOrderModal({
             </div>
 
             {/* Prescription Compliance Box */}
-            <div className="subcard stack" style={{ borderColor: '#0284c7' }}>
+            <div className="subcard stack"style={{ borderColor: '#0284c7'}}>
               <b> {isAr ?'بيانات الوصفة الطبية (الروشتة) — إجباري لجميع الأدوية والروشتات:':'Prescription Verification (Mandatory for Antibiotics):'}</b>
               <div
                 style={{
@@ -391,20 +391,20 @@ export function PartnerMedicationOrderModal({
                 }}
               >
                 <div>
-                  <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                    {isAr ? 'رقم الروشتة أو تاريخ الكشف *' : 'Prescription Ref / Date *'}
+                  <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                    {isAr ? 'رقم الروشتة أو تاريخ الكشف *': 'Prescription Ref / Date *'}
                   </label>
                   <input
                     type="text"
                     className="input"
                     value={prescriptionRef}
                     onChange={(e) => setPrescriptionRef(e.target.value)}
-                    placeholder={isAr ? 'مثال: روشتة عيادة بتاريخ اليوم' : 'e.g. Clinic Rx #104'}
+                    placeholder={isAr ? 'مثال: روشتة عيادة بتاريخ اليوم': 'e.g. Clinic Rx #104'}
                   />
                 </div>
                 <div>
-                  <label className="small" style={{ fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                    {isAr ? 'اسم الطبيب المعالج' : 'Prescribing Doctor Name'}
+                  <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>
+                    {isAr ? 'اسم الطبيب المعالج': 'Prescribing Doctor Name'}
                   </label>
                   <input
                     type="text"
@@ -415,38 +415,38 @@ export function PartnerMedicationOrderModal({
                 </div>
               </div>
 
-              <div className="row wrapRow" style={{ gap: '10px', alignItems: 'center' }}>
-                <label className="btn ghost small" style={{ cursor: 'pointer' }}>
+              <div className="row wrapRow"style={{ gap: '10px', alignItems: 'center'}}>
+                <label className="btn ghost small"style={{ cursor: 'pointer'}}>
                   {uploadingRx
                     ? '⏳...'
                     : isAr
-                    ?'إرفاق صورة الروشتة الطبية'                    :'Upload Prescription Image'}
+                    ?'إرفاق صورة الروشتة الطبية':'Upload Prescription Image'}
                   <input
                     type="file"
                     accept="image/*,.pdf"
-                    style={{ display: 'none' }}
+                    style={{ display: 'none'}}
                     onChange={handleUploadRx}
                   />
                 </label>
                 {prescriptionFileUrl && (
-                  <span className="small" style={{ color: '#16a34a', fontWeight: 700 }}>
+                  <span className="small"style={{ color: '#16a34a', fontWeight: 700 }}>
                      {isAr ?'تم إرفاق الوصفة الطبية':'Prescription attached'}
                   </span>
                 )}
               </div>
             </div>
 
-            <div className="row wrapRow" style={{ justifyContent: 'flex-end', gap: '8px' }}>
-              <button type="button" className="btn ghost" onClick={onClose}>
-                {isAr ? 'إلغاء' : 'Cancel'}
+            <div className="row wrapRow"style={{ justifyContent: 'flex-end', gap: '8px'}}>
+              <button type="button"className="btn ghost"onClick={onClose}>
+                {isAr ? 'إلغاء': 'Cancel'}
               </button>
-              <button type="submit" className="btn" disabled={submitting} style={{ background: '#0d9488' }}>
+              <button type="submit"className="btn"disabled={submitting} style={{ background: '#0d9488'}}>
                 {submitting
                   ? isAr
                     ? 'جارٍ الإرسال...'
                     : 'Submitting...'
                   : isAr
-                  ?'إرسال طلب الصرف للمراجعة الصيدلانية'                  :'Submit for Pharmacist Review'}
+                  ?'إرسال طلب الصرف للمراجعة الصيدلانية':'Submit for Pharmacist Review'}
               </button>
             </div>
           </form>
@@ -458,7 +458,7 @@ export function PartnerMedicationOrderModal({
 }
 
 // ============================================================================
-// MAIN "FIND THIS MEDICATION" ("اعثر على دوائك") PANEL
+// MAIN "FIND THIS MEDICATION"("اعثر على دوائك") PANEL
 // ============================================================================
 export default function FindMedicationPanel({
   activeIngredientId,
@@ -485,7 +485,7 @@ export default function FindMedicationPanel({
       tradeNameEn: idx.n,
       scientificComposition: idx.g || 'Pharmaceutical Formulation',
       dosageForm: (idx.f as any) || 'tablet',
-      dosageFormLabel: { ar: idx.s || 'عبوة دوائية', en: idx.s || 'Pack' },
+      dosageFormLabel: { ar: idx.s || 'عبوة دوائية', en: idx.s || 'Pack'},
       strength: idx.s || '',
       packSize: idx.u || '1',
       manufacturer: idx.c || 'شركة أدوية معتمدة',
@@ -535,8 +535,8 @@ export default function FindMedicationPanel({
           'dawaya_user_location_v1',
           JSON.stringify({
             governorateId: selectedGovId,
-            cityCenter: selectedCity !== 'all' ? selectedCity : '',
-            districtVillage: selectedVillage !== 'all' ? selectedVillage : '',
+            cityCenter: selectedCity !== 'all'? selectedCity : '',
+            districtVillage: selectedVillage !== 'all'? selectedVillage : '',
           })
         );
       }
@@ -560,9 +560,9 @@ export default function FindMedicationPanel({
   const participatingPartners = useMemo(() => {
     return getVisiblePartners({
       placement: 'medication_detail_page',
-      governorateId: selectedGovId !== 'all' ? selectedGovId : undefined,
-      city: selectedCity !== 'all' ? selectedCity : undefined,
-      village: selectedVillage !== 'all' ? selectedVillage : undefined,
+      governorateId: selectedGovId !== 'all'? selectedGovId : undefined,
+      city: selectedCity !== 'all'? selectedCity : undefined,
+      village: selectedVillage !== 'all'? selectedVillage : undefined,
     });
   }, [getVisiblePartners, selectedGovId, selectedCity, selectedVillage]);
 
@@ -587,25 +587,25 @@ export default function FindMedicationPanel({
       }}
     >
       {/* Header */}
-      <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
+      <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px'}}>
         <div>
           <span
             className="badge"
-            style={{ background: '#ccfbf1', color: '#0f766e', fontWeight: 800, marginBottom: '6px' }}
+            style={{ background: '#ccfbf1', color: '#0f766e', fontWeight: 800, marginBottom: '6px'}}
           >
              {tr(lang,'اعثر على دوائك في الصيدليات المعتمدة','Find This Medication at Participating Pharmacies')}
           </span>
           <h2 style={{ margin: 0 }}>
-            {isAr ? 'اعثر على دوائك (Find This Medication)' : 'Find This Medication'}
+            {isAr ? 'اعثر على دوائك (Find This Medication)': 'Find This Medication'}
           </h2>
-          <p className="small muted" style={{ margin: '4px 0 0' }}>
+          <p className="small muted"style={{ margin: '4px 0 0'}}>
             {isAr
               ? 'تحقق من الصيدليات المشاركة في محافظتك مع مطابقة دقيقة للمادة الفعالة والتركيز والشكل الصيدلاني.'
               : 'Locate participating pharmacies in your governorate with strict matching of active ingredient, strength, and dosage form.'}
           </p>
         </div>
 
-        <Link to="/partners" className="btn ghost small">
+        <Link to="/partners"className="btn ghost small">
            {isAr ?'دليل الشركاء والصيدليات الكامل ←':'Full Pharmacy Network →'}
         </Link>
       </div>
@@ -621,7 +621,7 @@ export default function FindMedicationPanel({
         }}
       >
         <div>
-          <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
+          <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
             1⃣ {isAr ?'اختر العبوة التجارية والتركيز:':'1. Select Medication Package:'}
           </label>
           <SmartNativeSelect
@@ -638,7 +638,7 @@ export default function FindMedicationPanel({
           </SmartNativeSelect>
         </div>
 
-        <div className="small" style={{ lineHeight: 1.7 }}>
+        <div className="small"style={{ lineHeight: 1.7 }}>
           <div>
             <b>2⃣ {isAr ?'المادة الفعالة:':'Active Ingredient:'} </b>
             <span>
@@ -651,7 +651,7 @@ export default function FindMedicationPanel({
           </div>
           <div>
             <b>3⃣ {isAr ?'التركيز الدقيق:':'Strength:'} </b>
-            <span dir="ltr" style={{ fontWeight: 700, color: '#0369a1' }}>
+            <span dir="ltr"style={{ fontWeight: 700, color: '#0369a1'}}>
               {selectedProduct.strength}
             </span>
           </div>
@@ -668,10 +668,10 @@ export default function FindMedicationPanel({
 
         {/* 3-Level Geographic Filter (Governorate -> Markaz -> Village) */}
         <div>
-          <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
-            5️⃣ {isAr ? 'حدد المحافظة والمركز والقرية:' : '5. Governorate, Markaz & Village:'}
+          <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
+ 5⃣ {isAr ? 'حدد المحافظة والمركز والقرية:': '5. Governorate, Markaz & Village:'}
           </label>
-          <div className="stack" style={{ gap: '6px' }}>
+          <div className="stack"style={{ gap: '6px'}}>
             <SmartNativeSelect
               className="input"
               value={selectedGovId}
@@ -681,7 +681,7 @@ export default function FindMedicationPanel({
                 setSelectedVillage('all');
               }}
             >
-              <option value="all">{isAr ? 'جميع المحافظات المصرية (27 محافظة)' : 'All Egyptian Governorates'}</option>
+              <option value="all">{isAr ? 'جميع المحافظات المصرية (27 محافظة)': 'All Egyptian Governorates'}</option>
               {EGYPTIAN_GOVERNORATES.map((g) => (
                 <option key={g.id} value={g.id}>
                   {isAr ? g.nameAr : g.nameEn}
@@ -689,7 +689,7 @@ export default function FindMedicationPanel({
               ))}
             </SmartNativeSelect>
 
-            {selectedGovId !== 'all' && (() => {
+            {selectedGovId !== 'all'&& (() => {
               const gObj = EGYPTIAN_GOVERNORATES.find((g) => g.id === selectedGovId);
               if (!gObj) return null;
               const cObj = gObj.majorCities.find((mc) => mc.ar === selectedCity || mc.en === selectedCity);
@@ -703,7 +703,7 @@ export default function FindMedicationPanel({
                       setSelectedVillage('all');
                     }}
                   >
-                    <option value="all">{isAr ? 'كل مراكز ومدن المحافظة' : 'All Centers & Cities'}</option>
+                    <option value="all">{isAr ? 'كل مراكز ومدن المحافظة': 'All Centers & Cities'}</option>
                     {gObj.majorCities.map((mc) => (
                       <option key={mc.id} value={isAr ? mc.ar : mc.en}>
                         {isAr ? mc.ar : mc.en}
@@ -717,7 +717,7 @@ export default function FindMedicationPanel({
                       value={selectedVillage}
                       onChange={(e) => setSelectedVillage(e.target.value)}
                     >
-                      <option value="all">{isAr ? 'كل قرى وأحياء المركز' : 'All Villages & Districts'}</option>
+                      <option value="all">{isAr ? 'كل قرى وأحياء المركز': 'All Villages & Districts'}</option>
                       {cObj.districts.map((v) => (
                         <option key={v} value={v}>
                           {v}
@@ -734,8 +734,8 @@ export default function FindMedicationPanel({
 
       {/* Step 5-8: Participating Pharmacies & Verified Availability / Ordering */}
       {participatingPartners.length === 0 ? (
-        <div className="subcard center stack" style={{ padding: '18px', alignItems: 'center' }}>
-          <p className="small muted" style={{ margin: 0 }}>
+        <div className="subcard center stack"style={{ padding: '18px', alignItems: 'center'}}>
+          <p className="small muted"style={{ margin: 0 }}>
             {selectedGovId !== 'all'
               ? isAr
                 ? `لا توجد حالياً صيدليات شريكة منشورة تغطي هذه المحافظة في نتائج بحث الأدوية. يتم عرض الشركاء فقط في المحافظات التي يغطونها فعلياً.`
@@ -744,24 +744,24 @@ export default function FindMedicationPanel({
               ? 'لا توجد صيدليات شريكة منشورة في نتائج بحث الأدوية حالياً. يمكن لمالك الموقع إضافة وتفعيل الصيدليات الشريكة من لوحة التحكم (إدارة الشركاء).'
               : 'No participating pharmacies are currently published for medication search. The site owner can publish partners anytime from the Admin Dashboard.'}
           </p>
-          <div className="row wrapRow" style={{ gap: '8px', marginTop: '6px' }}>
-            {selectedGovId !== 'all' && (
+          <div className="row wrapRow"style={{ gap: '8px', marginTop: '6px'}}>
+            {selectedGovId !== 'all'&& (
               <button
                 type="button"
                 className="btn ghost small"
                 onClick={() => setSelectedGovId('all')}
               >
-                {isAr ? 'عرض جميع المحافظات' : 'Show All Governorates'}
+                {isAr ? 'عرض جميع المحافظات': 'Show All Governorates'}
               </button>
             )}
-            <Link to="/partners" className="btn ghost small">
+            <Link to="/partners"className="btn ghost small">
                {isAr ?'تصفح دليل الشركاء العام':'Browse Partner Directory'}
             </Link>
           </div>
         </div>
       ) : (
-        <div className="stack" style={{ gap: '10px' }}>
-          <div className="small" style={{ fontWeight: 700 }}>
+        <div className="stack"style={{ gap: '10px'}}>
+          <div className="small"style={{ fontWeight: 700 }}>
              
             {isAr
               ? `الصيدليات والشركاء المعتمدون المتاحون (${participatingPartners.length}):`
@@ -787,8 +787,8 @@ export default function FindMedicationPanel({
                 (b) =>
                   b.partnerId === partner.id &&
                   b.published &&
-                  b.branchStatus === 'active' &&
-                  (selectedGovId === 'all' ||
+                  b.branchStatus === 'active'&&
+                  (selectedGovId === 'all'||
                     b.governorateId === selectedGovId ||
                     b.serviceGovernorates.includes(selectedGovId))
               );
@@ -802,7 +802,7 @@ export default function FindMedicationPanel({
                   tradeNameEn: selectedProduct.tradeNameEn,
                   strength: selectedProduct.strength,
                   dosageForm: selectedProduct.dosageForm,
-                  governorateId: selectedGovId !== 'all' ? selectedGovId : undefined,
+                  governorateId: selectedGovId !== 'all'? selectedGovId : undefined,
                 },
                 exactMapping,
                 partnerBranches[0] || null
@@ -827,7 +827,7 @@ export default function FindMedicationPanel({
                   }}
                 >
                   <div>
-                    <div className="row wrapRow" style={{ justifyContent: 'space-between', gap: '6px' }}>
+                    <div className="row wrapRow"style={{ justifyContent: 'space-between', gap: '6px'}}>
                       <b>{isAr ? partner.nameAr : partner.nameEn}</b>
                       {showVerifiedBadge && (
                         <span
@@ -859,8 +859,8 @@ export default function FindMedicationPanel({
                       </span>
                     )}
 
-                    {/* Stock Status Badge (Never invented; states "Availability requires confirmation" when unverified) */}
-                    <div style={{ marginTop: '8px' }}>
+                    {/* Stock Status Badge (Never invented; states "Availability requires confirmation"when unverified) */}
+                    <div style={{ marginTop: '8px'}}>
                       <span
                         className="badge"
                         style={{
@@ -884,26 +884,26 @@ export default function FindMedicationPanel({
                     </div>
 
                     {/* Price & Sync Source */}
-                    <div className="small" style={{ marginTop: '8px', lineHeight: 1.6 }}>
+                    <div className="small"style={{ marginTop: '8px', lineHeight: 1.6 }}>
                       <div>
-                        <b>{isAr ? 'السعر الموثق:' : 'Verified Price:'} </b>
+                        <b>{isAr ? 'السعر الموثق:': 'Verified Price:'} </b>
                         {evalResult.verifiedPriceEgp !== null ? (
-                          <strong style={{ color: '#15803d' }}>
-                            {evalResult.verifiedPriceEgp.toFixed(2)} {isAr ? 'ج.م' : 'EGP'}
+                          <strong style={{ color: '#15803d'}}>
+                            {evalResult.verifiedPriceEgp.toFixed(2)} {isAr ? 'ج.م': 'EGP'}
                           </strong>
                         ) : selectedProduct.priceEgp !== null ? (
                           <span>
-                            {selectedProduct.priceEgp.toFixed(2)} {isAr ? 'ج.م (التسعيرة الرسمية الاسترشادية)' : 'EGP (Official EDA Guide Price)'}
+                            {selectedProduct.priceEgp.toFixed(2)} {isAr ? 'ج.م (التسعيرة الرسمية الاسترشادية)': 'EGP (Official EDA Guide Price)'}
                           </span>
                         ) : (
                           <span className="muted">
-                            {isAr ? 'يتطلب تأكيد الصيدلية' : 'Requires confirmation'}
+                            {isAr ? 'يتطلب تأكيد الصيدلية': 'Requires confirmation'}
                           </span>
                         )}
                       </div>
 
-                      <div className="muted" style={{ fontSize: '0.76rem' }}>
-                        {isAr ? 'المصدر:' : 'Source:'}{' '}
+                      <div className="muted"style={{ fontSize: '0.76rem'}}>
+                        {isAr ? 'المصدر:': 'Source:'}{' '}
                         {isAr ? evalResult.priceSourceAr : evalResult.priceSourceEn}
                         {evalResult.lastUpdatedIso && (
                           <span> ({evalResult.lastUpdatedIso.slice(0, 10)})</span>
@@ -911,34 +911,34 @@ export default function FindMedicationPanel({
                       </div>
 
                       {partnerBranches.length > 0 && (
-                        <div style={{ marginTop: '4px' }}>
+                        <div style={{ marginTop: '4px'}}>
                            {partnerBranches.length} 
-                          {isAr ? 'فرع متاح في نطاقك' : 'branches in selected area'}
+                          {isAr ? 'فرع متاح في نطاقك': 'branches in selected area'}
                         </div>
                       )}
                     </div>
                   </div>
 
                   {/* Direct Call & WhatsApp Primary Actions (Fast Patient-to-Pharmacy Flow) */}
-                  <div className="row wrapRow" style={{ gap: '6px', paddingTop: '8px', borderTop: '1px solid var(--line)' }}>
+                  <div className="row wrapRow"style={{ gap: '6px', paddingTop: '8px', borderTop: '1px solid var(--line)'}}>
                     {(partner.hotline || partner.phone) && (
                       <a
                         href={`tel:${(partner.hotline || partner.phone).replace(/\s+/g, '')}`}
                         className="btn small"
                         style={{ flex: '1 1 135px', textAlign: 'center', background: '#0D1F38', borderColor: '#0D1F38', color: '#CFD29D', fontWeight: 900 }}
                       >
-                        📞 {isAr ? `اتصل الآن (${partner.hotline || partner.phone})` : `Call (${partner.hotline || partner.phone})`}
+ {isAr ? `اتصل الآن (${partner.hotline || partner.phone})`: `Call (${partner.hotline || partner.phone})`}
                       </a>
                     )}
 
                     {(partner.socialLinks?.whatsapp || partner.phone || partner.hotline) && (() => {
                       const rawWa = (partner.socialLinks?.whatsapp || partner.phone || partner.hotline || '').replace(/[^0-9]/g, '');
-                      const waNum = rawWa.startsWith('01') ? `2${rawWa}` : rawWa;
-                      const areaTxt = [selectedVillage !== 'all' ? selectedVillage : '', selectedCity !== 'all' ? selectedCity : ''].filter(Boolean).join(' - ');
+                      const waNum = rawWa.startsWith('01') ? `2${rawWa}`: rawWa;
+                      const areaTxt = [selectedVillage !== 'all'? selectedVillage : '', selectedCity !== 'all'? selectedCity : ''].filter(Boolean).join('- ');
                       const formTextAr = selectedProduct.dosageFormLabel?.ar || DOSAGE_FORM_LABELS[selectedProduct.dosageForm]?.ar || 'عبوة دوائية';
                       const msg = isAr
-                        ? `السلام عليكم، أستفسر عن توفر هذا الدواء عبر منصة دوايا:\n💊 الدواء: ${selectedProduct.tradeNameAr} (${selectedProduct.tradeNameEn})\n📦 الشكل والتركيز: ${formTextAr}${selectedProduct.strength ? ` (${selectedProduct.strength})` : ''}${areaTxt ? `\n📍 المنطقة / القرية: ${areaTxt}` : ''}\nبرجاء إفادتي بتوفره، شكراً لحضرتك.`
-                        : `Hello, inquiring via DAWAYA about availability of:\n💊 Medication: ${selectedProduct.tradeNameEn}\n📦 Form & Strength: ${selectedProduct.strength}${areaTxt ? `\n📍 Area: ${areaTxt}` : ''}`;
+ ? `السلام عليكم، أستفسر عن توفر هذا الدواء عبر منصة دوايا:\n الدواء: ${selectedProduct.tradeNameAr} (${selectedProduct.tradeNameEn})\n الشكل والتركيز: ${formTextAr}${selectedProduct.strength ? `(${selectedProduct.strength})`: ''}${areaTxt ? `\n المنطقة / القرية: ${areaTxt}`: ''}\nبرجاء إفادتي بتوفره، شكراً لحضرتك.`
+ : `Hello, inquiring via DAWAYA about availability of:\n Medication: ${selectedProduct.tradeNameEn}\n Form & Strength: ${selectedProduct.strength}${areaTxt ? `\n Area: ${areaTxt}`: ''}`;
                       return (
                         <a
                           href={`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`}
@@ -947,14 +947,14 @@ export default function FindMedicationPanel({
                           className="btn small"
                           style={{ flex: '1 1 135px', textAlign: 'center', background: '#16a34a', borderColor: '#16a34a', color: '#ffffff', fontWeight: 900 }}
                         >
-                          💬 {isAr ? 'اطلب عبر واتساب' : 'WhatsApp Order'}
+ 💬 {isAr ? 'اطلب عبر واتساب': 'WhatsApp Order'}
                         </a>
                       );
                     })()}
 
                     {partner.visibility.publishPartnerProfile && (
                       <Link to={`/partner/${partner.id}`} className="btn ghost small">
-                        📍 {isAr ? 'الفروع والعنوان' : 'Branches'}
+ {isAr ? 'الفروع والعنوان': 'Branches'}
                       </Link>
                     )}
                   </div>
@@ -985,7 +985,7 @@ export default function FindMedicationPanel({
               ? 'قاعدة السلامة الإكلينيكية وعدم الاستبدال التلقائي:'
               : 'Clinical Safety & Zero Auto-Substitution Guarantee:'}
           </strong>
-          <p className="small muted" style={{ margin: '2px 0 0' }}>
+          <p className="small muted"style={{ margin: '2px 0 0'}}>
             {isAr
               ? 'لا يقوم الموقع أبداً باستبدال الدواء الموصوف في روشتتك تلقائياً. أي مثيل أو بديل يتطلب مراجعة الطبيب المعالج أو الصيدلي المرخص.'
               : 'Prescribed medications are never automatically substituted. Any generic equivalent requires appropriate pharmacist or prescriber review.'}
@@ -1012,14 +1012,14 @@ export default function FindMedicationPanel({
 
       {/* Optional Expandable Exact Generics Section (Clearly Labeled for Pharmacist Review) */}
       {showAlternativesReview && classifiedAlts && classifiedAlts.exactEquivalents.length > 0 && (
-        <div className="subcard stack" style={{ borderInlineStart: '4px solid #d97706' }}>
-          <div className="small" style={{ color: '#92400e', fontWeight: 700 }}>
+        <div className="subcard stack"style={{ borderInlineStart: '4px solid #d97706'}}>
+          <div className="small"style={{ color: '#92400e', fontWeight: 700 }}>
              
             {isAr
               ? 'مثائل مرخصة من هيئة الدواء المصرية تحتوي على نفس المادة الفعالة والتركيز والشكل الصيدلاني (تتطلب موافقة الطبيب أو الصيدلي قبل الصرف):'
               : 'EDA-licensed generic equivalents with the exact same active ingredient, strength, and dosage form (Requires pharmacist or prescriber review):'}
           </div>
-          <div className="row wrapRow" style={{ gap: '8px' }}>
+          <div className="row wrapRow"style={{ gap: '8px'}}>
             {classifiedAlts.exactEquivalents.map((alt) => (
               <button
                 key={alt.productId}
@@ -1028,7 +1028,7 @@ export default function FindMedicationPanel({
                 onClick={() => setSelectedProdId(alt.productId)}
               >
                  {isAr ? alt.tradeNameAr : alt.tradeNameEn} ({alt.strength}) — 
-                {alt.priceEgp ? `${alt.priceEgp} ${isAr ? 'ج.م' : 'EGP'}` : ''}
+                {alt.priceEgp ? `${alt.priceEgp} ${isAr ? 'ج.م': 'EGP'}`: ''}
               </button>
             ))}
           </div>

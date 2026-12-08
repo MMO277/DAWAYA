@@ -21,21 +21,21 @@ export default function Articles() {
         )}
       </p>
 
-      <div className="stack" style={{ gap: '12px', marginTop: '8px' }}>
+      <div className="stack"style={{ gap: '12px', marginTop: '8px'}}>
         {ARTICLES.map((art: Article) => (
           <Link
             key={art.id}
             to={`/articles/${art.id}`}
             className="card link"
-            style={{ textDecoration: 'none' }}
+            style={{ textDecoration: 'none'}}
           >
-            <h3 style={{ margin: '0 0 6px', color: 'var(--navy)' }}>
+            <h3 style={{ margin: '0 0 6px', color: 'var(--navy)'}}>
               {pick(art.title, lang)}
             </h3>
-            <p className="small muted" style={{ margin: 0 }}>
+            <p className="small muted"style={{ margin: 0 }}>
               {pick(art.summary, lang)}
             </p>
-            <span className="more" style={{ display: 'inline-block', marginTop: '6px' }}>
+            <span className="more"style={{ display: 'inline-block', marginTop: '6px'}}>
               {tr(lang, 'اقرأ المقال كاملاً ←', 'Read Full Article →', 'Lire l’article complet →', 'Leer el artículo completo →')}
             </span>
           </Link>
@@ -46,7 +46,7 @@ export default function Articles() {
 }
 
 export function ArticlePage() {
-  const { id = '' } = useParams();
+  const { id = ''} = useParams();
   const { t, lang } = useLang();
   const isAr = lang === 'ar';
 
@@ -56,7 +56,7 @@ export function ArticlePage() {
     return (
       <main className="wrap narrow stack">
         <p className="alert">{t('notFound')}</p>
-        <Link to="/articles" className="btn ghost">{isAr ? '→' : '←'} {t('navArticles')}</Link>
+        <Link to="/articles"className="btn ghost">{isAr ? '→': '←'} {t('navArticles')}</Link>
       </main>
     );
   }
@@ -65,18 +65,18 @@ export function ArticlePage() {
 
   return (
     <main className="wrap narrow stack">
-      <Link to="/articles" className="small muted" style={{ textDecoration: 'none', marginBottom: '6px' }}>
-        {isAr ? '→' : '←'} {t('navArticles')}
+      <Link to="/articles"className="small muted"style={{ textDecoration: 'none', marginBottom: '6px'}}>
+        {isAr ? '→': '←'} {t('navArticles')}
       </Link>
 
-      <article className="card stack" style={{ padding: '24px' }}>
-        <h1 style={{ color: 'var(--navy)', margin: '0 0 8px' }}>
+      <article className="card stack"style={{ padding: '24px'}}>
+        <h1 style={{ color: 'var(--navy)', margin: '0 0 8px'}}>
           {pick(article.title, lang)}
         </h1>
-        <p className="lead" style={{ fontSize: '1.05rem', color: 'var(--teal-dark)', fontWeight: 600, margin: '0 0 16px' }}>
+        <p className="lead"style={{ fontSize: '1.05rem', color: 'var(--teal-dark)', fontWeight: 600, margin: '0 0 16px'}}>
           {pick(article.summary, lang)}
         </p>
-        <hr style={{ border: 'none', borderTop: '1px solid var(--line)', margin: '0 0 16px' }} />
+        <hr style={{ border: 'none', borderTop: '1px solid var(--line)', margin: '0 0 16px'}} />
 
         <div style={{ display: 'grid', gap: '12px', lineHeight: 1.8 }}>
           {paragraphs.map((para, idx) => (
@@ -87,9 +87,9 @@ export function ArticlePage() {
         </div>
       </article>
 
-      <div className="row" style={{ marginTop: '12px' }}>
-        <Link to="/articles" className="btn ghost">
-          {isAr ? '→' : '←'} {tr(lang, 'العودة لجميع المقالات', 'Back to All Articles', 'Retour à tous les articles', 'Volver a todos los artículos')}
+      <div className="row"style={{ marginTop: '12px'}}>
+        <Link to="/articles"className="btn ghost">
+          {isAr ? '→': '←'} {tr(lang, 'العودة لجميع المقالات', 'Back to All Articles', 'Retour à tous les articles', 'Volver a todos los artículos')}
         </Link>
       </div>
     </main>

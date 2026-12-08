@@ -14,10 +14,10 @@ import {
   writeUidCache,
 } from './simulatorProgressCloud';
 
-export type ProgressSyncState = 'local' | 'saved' | 'saving' | 'error';
+export type ProgressSyncState = 'local'| 'saved'| 'saving'| 'error';
 
 interface Options {
-  /** Stable game identifier (defaults to 'medicalSimulator' for backward compatibility). */
+  /** Stable game identifier (defaults to 'medicalSimulator'for backward compatibility). */
   gameId?: string;
   /** Firebase UID of the signed-in user, or null for guest / unconfigured Firebase (local only). */
   uid: string | null;
@@ -42,7 +42,7 @@ export function useSimulatorProgressSync({
   remote,
   onMerged,
 }: Options) {
-  const [state, setState] = useState<ProgressSyncState>(uid ? 'saved' : 'local');
+  const [state, setState] = useState<ProgressSyncState>(uid ? 'saved': 'local');
   const lastSynced = useRef<SimulatorProgress | null>(remote);
   const latest = useRef<SimulatorProgress | null>(null);
   const timer = useRef<number | undefined>(undefined);

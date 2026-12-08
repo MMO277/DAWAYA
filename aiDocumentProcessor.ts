@@ -14,7 +14,7 @@
  *   a missing dose, strength, frequency, route, or duration.
  * - Extracts 12 structured fields from Medication Leaflets while distinguishing between
  *   explicitly stated leaflet facts and general educational explanations.
- * - Flags unreadable or ambiguous fields in `unreadableFields` for mandatory patient review.
+ * - Flags unreadable or ambiguous fields in `unreadableFields`for mandatory patient review.
  * - Uploads original/compressed files to `/patient_documents/{uid}/{docId}_{safeName}`
  *   only when authenticated and Firebase Storage is configured, reporting real upload results.
  */
@@ -77,19 +77,19 @@ export interface StructuredExtractedMedicationItem {
   duration: string;
   instructions: string;
   confidence: number;
-  verificationStatus: 'needs_review' | 'verified_by_patient' | 'uncertain_db_match';
+  verificationStatus: 'needs_review'| 'verified_by_patient'| 'uncertain_db_match';
   matchedDatabaseId?: string;
   possibleDatabaseMatches?: MedicationDatabaseMatchCandidate[];
 }
 
 export interface StructuredPrescriptionExtractionJson {
-  documentType: 'prescription' | 'leaflet' | 'lab_report' | 'medical_report' | 'other';
-  language: 'ar' | 'en' | 'mixed';
+  documentType: 'prescription'| 'leaflet'| 'lab_report'| 'medical_report'| 'other';
+  language: 'ar'| 'en'| 'mixed';
   pageCount: number;
   medications: StructuredExtractedMedicationItem[];
   unreadableFields: string[];
   requiresHumanVerification: true;
-  ocrEngineUsed: 'gemini_multimodal' | 'tesseract_local_ocr' | 'pdfjs_text_layer' | 'hybrid';
+  ocrEngineUsed: 'gemini_multimodal'| 'tesseract_local_ocr'| 'pdfjs_text_layer'| 'hybrid';
 }
 
 /**
@@ -165,9 +165,9 @@ export function validateMedicalUploadFile(file: {
       sanitizedFileName: safeName,
       mimeType: file?.type || '',
       errorAr:
-        '⛔ نوع الملف ده مش مسموح بيه عشان أمان حسابك. تقدر ترفع بس صور الروشتات والنسب والتحاليل (JPG, PNG, WEBP) أو ملفات PDF.',
+ 'نوع الملف ده مش مسموح بيه عشان أمان حسابك. تقدر ترفع بس صور الروشتات والنسب والتحاليل (JPG, PNG, WEBP) أو ملفات PDF.',
       errorEn:
-        '⛔ Unsafe file type blocked. Only medical images (JPG, PNG, WEBP) or PDF documents are allowed.',
+ 'Unsafe file type blocked. Only medical images (JPG, PNG, WEBP) or PDF documents are allowed.',
     };
   }
 
@@ -189,18 +189,18 @@ export function validateMedicalUploadFile(file: {
       valid: false,
       sanitizedFileName: safeName,
       mimeType: inferredMime,
-      errorAr: '⚠️ صيغة الملف دي مش مدعومة. يا ريت تختار صورة واضحة (JPG أو PNG أو WEBP) أو ملف PDF.',
-      errorEn: '⚠️ Unsupported file format. Please select a clear image (JPG, PNG, WEBP) or PDF document.',
+ errorAr: '⚠ صيغة الملف دي مش مدعومة. يا ريت تختار صورة واضحة (JPG أو PNG أو WEBP) أو ملف PDF.',
+ errorEn: '⚠ Unsupported file format. Please select a clear image (JPG, PNG, WEBP) or PDF document.',
     };
   }
 
-  if (typeof file.size !== 'number' || file.size <= 0) {
+  if (typeof file.size !== 'number'|| file.size <= 0) {
     return {
       valid: false,
       sanitizedFileName: safeName,
       mimeType: inferredMime,
-      errorAr: '⚠️ الملف اللي اخترته فاضي أو بايظ، جرب ترفع صورة تانية واضحة.',
-      errorEn: '⚠️ The selected file is empty or invalid.',
+ errorAr: '⚠ الملف اللي اخترته فاضي أو بايظ، جرب ترفع صورة تانية واضحة.',
+ errorEn: '⚠ The selected file is empty or invalid.',
     };
   }
 
@@ -209,15 +209,15 @@ export function validateMedicalUploadFile(file: {
       valid: false,
       sanitizedFileName: safeName,
       mimeType: inferredMime,
-      errorAr: '⚠️ حجم الملف أكبر من المسموح بيه (8 ميجابايت). يا ريت تختار صورة أصغر شوية.',
-      errorEn: '⚠️ File size exceeds the 8 MB limit. Please upload a smaller image or PDF.',
+ errorAr: '⚠ حجم الملف أكبر من المسموح بيه (8 ميجابايت). يا ريت تختار صورة أصغر شوية.',
+ errorEn: '⚠ File size exceeds the 8 MB limit. Please upload a smaller image or PDF.',
     };
   }
 
   return {
     valid: true,
     sanitizedFileName: safeName || 'medical_document.jpg',
-    mimeType: inferredMime === 'image/jpg' ? 'image/jpeg' : inferredMime,
+    mimeType: inferredMime === 'image/jpg'? 'image/jpeg': inferredMime,
   };
 }
 
@@ -235,7 +235,7 @@ export async function extractPdfTextAndRenderPagesWithPdfJs(
   firstPagePreviewDataUrl: string;
   pageImagesBase64: string[];
 }> {
-  if (typeof window === 'undefined' || typeof document === 'undefined') {
+  if (typeof window === 'undefined'|| typeof document === 'undefined') {
     return {
       pageCount: 1,
       extractedPdfText: '',
@@ -284,7 +284,7 @@ export async function extractPdfTextAndRenderPagesWithPdfJs(
         const textContent = await page.getTextContent();
         const pageStr = (textContent?.items || [])
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          .map((it: any) => (typeof it?.str === 'string' ? it.str : ''))
+          .map((it: any) => (typeof it?.str === 'string'? it.str : ''))
           .join(' ')
           .replace(/\s+/g, ' ')
           .trim();
@@ -355,7 +355,7 @@ export async function compressMedicalImageFile(
   pdfExtractedText?: string;
   pdfPageImagesBase64?: string[];
 }> {
-  if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name) || typeof document === 'undefined') {
+  if (file.type === 'application/pdf'|| /\.pdf$/i.test(file.name) || typeof document === 'undefined') {
     const arrayBuffer = await file.arrayBuffer();
     const pdfRes = await extractPdfTextAndRenderPagesWithPdfJs(arrayBuffer, 4);
     const bytes = new Uint8Array(arrayBuffer);
@@ -363,12 +363,12 @@ export async function compressMedicalImageFile(
     for (let i = 0; i < bytes.byteLength; i++) {
       binary += String.fromCharCode(bytes[i]);
     }
-    const rawPdfBase64 = typeof btoa === 'function' ? btoa(binary) : '';
+    const rawPdfBase64 = typeof btoa === 'function'? btoa(binary) : '';
     const effectiveBase64 = pdfRes.pageImagesBase64[0] || rawPdfBase64;
     return {
       base64Data: effectiveBase64,
       previewDataUrl: pdfRes.firstPagePreviewDataUrl || '',
-      mimeType: pdfRes.pageImagesBase64.length > 0 ? 'image/jpeg' : file.type || 'application/pdf',
+      mimeType: pdfRes.pageImagesBase64.length > 0 ? 'image/jpeg': file.type || 'application/pdf',
       compressedSize: file.size,
       pdfPageCount: pdfRes.pageCount,
       pdfExtractedText: pdfRes.extractedPdfText,
@@ -544,7 +544,7 @@ export function extractMultiplePrescriptionItemsFromText(
       const hit = findDawayaIndexItemSync(dName);
       return {
         ...(hit ? { antibioticId: hit.i } : primaryParsed.matchedIngredientId ? { antibioticId: primaryParsed.matchedIngredientId } : {}),
-        medicineName: hit ? (hit.a ? `${hit.a} (${hit.n})` : hit.n) : dName,
+        medicineName: hit ? (hit.a ? `${hit.a} (${hit.n})`: hit.n) : dName,
         prescribedDose: primaryParsed.extractedDoseText || (hit?.s || ''),
         route: (hit?.r as any) || primaryParsed.extractedRoute || '',
         frequency: primaryParsed.extractedFrequencyKey || '',
@@ -636,7 +636,7 @@ export function extractAndExplainMedicationLeaflet(
 
   const explicitName =
     detectedDrugNameHint ||
-    (fullRec ? `${fullRec.brandNameAr} (${fullRec.brandNameEn})` : '') ||
+    (fullRec ? `${fullRec.brandNameAr} (${fullRec.brandNameEn})`: '') ||
     extractSectionByPattern(/(?:trade name|brand name|اسم الدواء|اسم المستحضر|المستحضر)/i);
 
   const explicitActive =
@@ -681,54 +681,54 @@ export function extractAndExplainMedicationLeaflet(
   const explicitlyStatedEn: string[] = [];
 
   if (explicitIndications) {
-    explicitlyStatedAr.push(`📄 [مذكور نصاً في النشرة المرفوعة - دواعي الاستعمال]: ${explicitIndications}`);
-    explicitlyStatedEn.push(`📄 [Stated in Uploaded Leaflet - Indications]: ${explicitIndications}`);
+ explicitlyStatedAr.push(`[مذكور نصاً في النشرة المرفوعة - دواعي الاستعمال]: ${explicitIndications}`);
+ explicitlyStatedEn.push(`[Stated in Uploaded Leaflet - Indications]: ${explicitIndications}`);
   }
   if (explicitDosage) {
-    explicitlyStatedAr.push(`📄 [مذكور نصاً في النشرة المرفوعة - الجرعة]: ${explicitDosage}`);
-    explicitlyStatedEn.push(`📄 [Stated in Uploaded Leaflet - Dosage]: ${explicitDosage}`);
+ explicitlyStatedAr.push(`[مذكور نصاً في النشرة المرفوعة - الجرعة]: ${explicitDosage}`);
+ explicitlyStatedEn.push(`[Stated in Uploaded Leaflet - Dosage]: ${explicitDosage}`);
   }
   if (explicitContra) {
-    explicitlyStatedAr.push(`📄 [مذكور نصاً في النشرة المرفوعة - موانع الاستعمال]: ${explicitContra}`);
-    explicitlyStatedEn.push(`📄 [Stated in Uploaded Leaflet - Contraindications]: ${explicitContra}`);
+ explicitlyStatedAr.push(`[مذكور نصاً في النشرة المرفوعة - موانع الاستعمال]: ${explicitContra}`);
+ explicitlyStatedEn.push(`[Stated in Uploaded Leaflet - Contraindications]: ${explicitContra}`);
   }
   if (explicitWarnings) {
-    explicitlyStatedAr.push(`📄 [مذكور نصاً في النشرة المرفوعة - التحذيرات]: ${explicitWarnings}`);
-    explicitlyStatedEn.push(`📄 [Stated in Uploaded Leaflet - Warnings]: ${explicitWarnings}`);
+ explicitlyStatedAr.push(`[مذكور نصاً في النشرة المرفوعة - التحذيرات]: ${explicitWarnings}`);
+ explicitlyStatedEn.push(`[Stated in Uploaded Leaflet - Warnings]: ${explicitWarnings}`);
   }
   if (explicitSideEffects) {
-    explicitlyStatedAr.push(`📄 [مذكور نصاً في النشرة المرفوعة - الآثار الجانبية]: ${explicitSideEffects}`);
-    explicitlyStatedEn.push(`📄 [Stated in Uploaded Leaflet - Side Effects]: ${explicitSideEffects}`);
+ explicitlyStatedAr.push(`[مذكور نصاً في النشرة المرفوعة - الآثار الجانبية]: ${explicitSideEffects}`);
+ explicitlyStatedEn.push(`[Stated in Uploaded Leaflet - Side Effects]: ${explicitSideEffects}`);
   }
   if (explicitStorage) {
-    explicitlyStatedAr.push(`📄 [مذكور نصاً في النشرة المرفوعة - الحفظ]: ${explicitStorage}`);
-    explicitlyStatedEn.push(`📄 [Stated in Uploaded Leaflet - Storage]: ${explicitStorage}`);
+ explicitlyStatedAr.push(`[مذكور نصاً في النشرة المرفوعة - الحفظ]: ${explicitStorage}`);
+ explicitlyStatedEn.push(`[Stated in Uploaded Leaflet - Storage]: ${explicitStorage}`);
   }
 
   if (explicitlyStatedAr.length === 0 && text.length > 10) {
     const snippet = text.slice(0, 260).replace(/\s+/g, ' ');
-    explicitlyStatedAr.push(`📄 [النص المقروء مباشرة من وثيقة النشرة (${fileName})]: ${snippet}`);
-    explicitlyStatedEn.push(`📄 [Direct Text Extracted from Leaflet (${fileName})]: ${snippet}`);
+ explicitlyStatedAr.push(`[النص المقروء مباشرة من وثيقة النشرة (${fileName})]: ${snippet}`);
+ explicitlyStatedEn.push(`[Direct Text Extracted from Leaflet (${fileName})]: ${snippet}`);
   }
 
   const generalEducationalAr: string[] = [
-    `💡 [شرح تثقيفي عام من موسوعة دوايا]: ${
+ `[شرح تثقيفي عام من موسوعة دوايا]: ${
       fullRec
         ? `${fullRec.indicationsAr} — التحذيرات المسجلة: ${fullRec.warningsSummaryAr}`
         : 'الالتزام بالجرعة المحددة من الطبيب وعدم مضاعفة الجرعة عند النسيان يحميك من المضاعفات الدوائية.'
     }`,
-    '💡 [قاعدة الجرعة المنسية]: إذا نسيت جرعة، خذها فور تذكرها إلا إذا اقترب موعد الجرعة التالية؛ لا تضاعف الجرعة أبداً لتعويض الفائتة.',
-    '🚨 [متى تطلب الطوارئ فوراً؟]: عند ظهور طفح جلدي شديد، تورم بالوجه أو الشفتين أو اللسان، أو صعوبة في التنفس والبلع، أوقف الدواء وتوجه لأقرب طوارئ.',
+ '[قاعدة الجرعة المنسية]: إذا نسيت جرعة، خذها فور تذكرها إلا إذا اقترب موعد الجرعة التالية؛ لا تضاعف الجرعة أبداً لتعويض الفائتة.',
+ '[متى تطلب الطوارئ فوراً؟]: عند ظهور طفح جلدي شديد، تورم بالوجه أو الشفتين أو اللسان، أو صعوبة في التنفس والبلع، أوقف الدواء وتوجه لأقرب طوارئ.',
   ];
 
   const generalEducationalEn: string[] = [
-    `💡 [General Educational Explanation from DAWAYA]: ${
+ `[General Educational Explanation from DAWAYA]: ${
       fullRec
         ? `${fullRec.indicationsEn} — Registered Warnings: ${fullRec.warningsSummaryEn}`
         : 'Always follow your prescribing physician’s exact dosage instructions and never double a missed dose.'
     }`,
-    '💡 [Missed Dose Rule]: Take the missed dose as soon as you remember unless it is almost time for your next scheduled dose. Never take a double dose.',
-    '🚨 [When to Seek Urgent Care]: If you experience severe rash, swelling of the face/lips/tongue, or difficulty breathing, stop the medication and seek emergency medical care immediately.',
+ '[Missed Dose Rule]: Take the missed dose as soon as you remember unless it is almost time for your next scheduled dose. Never take a double dose.',
+ '[When to Seek Urgent Care]: If you experience severe rash, swelling of the face/lips/tongue, or difficulty breathing, stop the medication and seek emergency medical care immediately.',
   ];
 
   return {
@@ -751,7 +751,7 @@ export function extractAndExplainMedicationLeaflet(
       'اضطرابات هضمية بسيطة (غثيان خفيف أو صداع عابر) تختلف حسب المادة الفعالة واستجابة الجسم',
     seriousAdverseReactions:
       explicitSerious ||
-      '🚨 أعراض التحسس المفرط (تورم الوجه/الشفتين، ضيق تنفس، طفح جلدي منتشر) أو إسهال مدمم شديد — تتطلب طوارئ طبية فورية',
+ 'أعراض التحسس المفرط (تورم الوجه/الشفتين، ضيق تنفس، طفح جلدي منتشر) أو إسهال مدمم شديد — تتطلب طوارئ طبية فورية',
     drugInteractions:
       explicitDrugInter ||
       'أخبر طبيبك أو الصيدلي بجميع الأدوية المسجلة في ملفك الصحي (خاصة أدوية السيولة والضغط والمسكنات) لتجنب التداخلات',
@@ -767,7 +767,7 @@ export function extractAndExplainMedicationLeaflet(
     pregnancyAndBreastfeedingWarnings:
       explicitPreg ||
       (fullRec && (fullRec.warningsFlags.pregnancy || fullRec.warningsFlags.lactation)
-        ? '⚠️ تحذير مسجل في قاعدة البيانات للحمل والرضاعة — لا يُستخدم إلا بأمر الطبيب المختص'
+ ? '⚠ تحذير مسجل في قاعدة البيانات للحمل والرضاعة — لا يُستخدم إلا بأمر الطبيب المختص'
         : 'يجب استشارة الطبيب المختص قبل استخدام أي دواء أثناء الحمل أو الرضاعة الطبيعية'),
     explicitlyStatedInLeafletAr: explicitlyStatedAr,
     explicitlyStatedInLeafletEn: explicitlyStatedEn,
@@ -792,8 +792,8 @@ export function buildAndValidateStructuredPrescriptionJson(params: {
 }): StructuredPrescriptionExtractionJson {
   const hasArabic = /[\u0600-\u06FF]/.test(params.rawText || '');
   const hasLatin = /[A-Za-z]/.test(params.rawText || '');
-  const language: 'ar' | 'en' | 'mixed' =
-    hasArabic && hasLatin ? 'mixed' : hasArabic ? 'ar' : 'en';
+  const language: 'ar'| 'en'| 'mixed'=
+    hasArabic && hasLatin ? 'mixed': hasArabic ? 'ar': 'en';
 
   const medications: StructuredExtractedMedicationItem[] = params.extractedPrescriptions.map(
     (rx) => {
@@ -963,7 +963,7 @@ export function classifyAndSummarizeDocumentText(
       combined
     );
   const isLeaflet =
-    forcedCategory === 'leaflet' ||
+    forcedCategory === 'leaflet'||
     /(leaflet|package insert|composition|indications|contraindications|نشرة|النشرة الداخلية|دواعي الاستعمال|التركيب|موانع الاستعمال)/i.test(
       combined
     );
@@ -1057,24 +1057,24 @@ export function classifyAndSummarizeDocumentText(
   }
 
   const categoryTitles: Record<MedicalDocumentCategory, { ar: string; en: string }> = {
-    prescription: { ar: 'روشتة طبية', en: 'Medical Prescription' },
+    prescription: { ar: 'روشتة طبية', en: 'Medical Prescription'},
     lab_report: {
-      ar: cultureFindings.isCultureReport ? 'تحليل مزرعة وحساسية مضادات (S/R)' : 'نتيجة تحليل معملي',
-      en: cultureFindings.isCultureReport ? 'Culture & Sensitivity Report (S/R)' : 'Laboratory Result',
+      ar: cultureFindings.isCultureReport ? 'تحليل مزرعة وحساسية مضادات (S/R)': 'نتيجة تحليل معملي',
+      en: cultureFindings.isCultureReport ? 'Culture & Sensitivity Report (S/R)': 'Laboratory Result',
     },
-    medical_report: { ar: 'تقرير طبي', en: 'Medical Report' },
-    leaflet: { ar: 'نشرة دوائية رسمية', en: 'Medication Package Leaflet' },
-    other: { ar: 'مستند صحي', en: 'Health Document' },
+    medical_report: { ar: 'تقرير طبي', en: 'Medical Report'},
+    leaflet: { ar: 'نشرة دوائية رسمية', en: 'Medication Package Leaflet'},
+    other: { ar: 'مستند صحي', en: 'Health Document'},
   };
 
   const titleAr = cultureFindings.isCultureReport
-    ? `${categoryTitles.lab_report.ar}${cultureFindings.organism ? ` — ${cultureFindings.organism}` : ''}`
+    ? `${categoryTitles.lab_report.ar}${cultureFindings.organism ? `— ${cultureFindings.organism}`: ''}`
     : ocrResult?.detectedDrugName
       ? `${categoryTitles[category].ar} — ${ocrResult.detectedDrugName}`
       : `${categoryTitles[category].ar} (${sanitizeText(fileName, 40)})`;
 
   const titleEn = cultureFindings.isCultureReport
-    ? `${categoryTitles.lab_report.en}${cultureFindings.organism ? ` — ${cultureFindings.organism}` : ''}`
+    ? `${categoryTitles.lab_report.en}${cultureFindings.organism ? `— ${cultureFindings.organism}`: ''}`
     : ocrResult?.detectedDrugName
       ? `${categoryTitles[category].en} — ${ocrResult.detectedDrugName}`
       : `${categoryTitles[category].en} (${sanitizeText(fileName, 40)})`;
@@ -1085,73 +1085,73 @@ export function classifyAndSummarizeDocumentText(
   let summaryAr = '';
   let summaryEn = '';
 
-  if (category === 'leaflet' && leafletDetails) {
+  if (category === 'leaflet'&& leafletDetails) {
     summaryAr =
-      `📖 قرأتلك النشرة الدوائية لـ «${leafletDetails.medicationName}»:\n` +
-      `• المادة الفعالة: ${leafletDetails.activeIngredient}\n` +
-      `• دواعي الاستعمال: ${leafletDetails.indicationsAndUses}\n` +
-      `• موانع الاستعمال والتحذيرات: ${leafletDetails.contraindications} | ${leafletDetails.warningsAndPrecautions}\n` +
-      `• الآثار الجانبية الشائعة: ${leafletDetails.commonSideEffects}\n` +
-      `• التداخلات الدوائية والغذائية: ${leafletDetails.drugInteractions} | ${leafletDetails.foodAndDrinkInteractions}\n` +
-      `• تعليمات نسيان الجرعة والحفظ: ${leafletDetails.missedDoseInstructions} | ${leafletDetails.storageInstructions}\n` +
-      `• الحمل والرضاعة: ${leafletDetails.pregnancyAndBreastfeedingWarnings}\n\n` +
-      `${leafletDetails.explicitlyStatedInLeafletAr.join('\n')}\n` +
+ `قرأتلك النشرة الدوائية لـ «${leafletDetails.medicationName}»:\n`+
+      `• المادة الفعالة: ${leafletDetails.activeIngredient}\n`+
+      `• دواعي الاستعمال: ${leafletDetails.indicationsAndUses}\n`+
+      `• موانع الاستعمال والتحذيرات: ${leafletDetails.contraindications} | ${leafletDetails.warningsAndPrecautions}\n`+
+      `• الآثار الجانبية الشائعة: ${leafletDetails.commonSideEffects}\n`+
+      `• التداخلات الدوائية والغذائية: ${leafletDetails.drugInteractions} | ${leafletDetails.foodAndDrinkInteractions}\n`+
+      `• تعليمات نسيان الجرعة والحفظ: ${leafletDetails.missedDoseInstructions} | ${leafletDetails.storageInstructions}\n`+
+      `• الحمل والرضاعة: ${leafletDetails.pregnancyAndBreastfeedingWarnings}\n\n`+
+      `${leafletDetails.explicitlyStatedInLeafletAr.join('\n')}\n`+
       `${leafletDetails.generalEducationalExplanationAr.join('\n')}`;
 
     summaryEn =
-      `📖 Extracted Medication Leaflet for "${leafletDetails.medicationName}":\n` +
-      `• Active Ingredient: ${leafletDetails.activeIngredient}\n` +
-      `• Indications: ${leafletDetails.indicationsAndUses}\n` +
-      `• Contraindications & Warnings: ${leafletDetails.contraindications}\n` +
-      `• Side Effects & Interactions: ${leafletDetails.commonSideEffects} | ${leafletDetails.drugInteractions}\n` +
-      `• Missed Dose & Storage: ${leafletDetails.missedDoseInstructions} | ${leafletDetails.storageInstructions}\n\n` +
-      `${leafletDetails.explicitlyStatedInLeafletEn.join('\n')}\n` +
+ `Extracted Medication Leaflet for "${leafletDetails.medicationName}":\n`+
+      `• Active Ingredient: ${leafletDetails.activeIngredient}\n`+
+      `• Indications: ${leafletDetails.indicationsAndUses}\n`+
+      `• Contraindications & Warnings: ${leafletDetails.contraindications}\n`+
+      `• Side Effects & Interactions: ${leafletDetails.commonSideEffects} | ${leafletDetails.drugInteractions}\n`+
+      `• Missed Dose & Storage: ${leafletDetails.missedDoseInstructions} | ${leafletDetails.storageInstructions}\n\n`+
+      `${leafletDetails.explicitlyStatedInLeafletEn.join('\n')}\n`+
       `${leafletDetails.generalEducationalExplanationEn.join('\n')}`;
   } else if (cultureFindings.isCultureReport) {
-    const partsAr: string[] = ['🔬 ده تحليل مزرعة وحساسية للمضادات الحيوية!'];
-    const partsEn: string[] = ['🔬 Culture & Sensitivity lab report detected.'];
+ const partsAr: string[] = ['ده تحليل مزرعة وحساسية للمضادات الحيوية!'];
+ const partsEn: string[] = ['Culture & Sensitivity lab report detected.'];
     if (cultureFindings.organism) {
       partsAr.push(`الميكروب اللي طلع في المزرعة: (${cultureFindings.organism}).`);
       partsEn.push(`Isolated organism: (${cultureFindings.organism}).`);
     }
     if (cultureFindings.sensitiveAntibiotics.length > 0) {
       partsAr.push(
-        `✅ المضادات الفعالة (Sensitive - S): ${cultureFindings.sensitiveAntibiotics.join('، ')}.`
+ `✅ المضادات الفعالة (Sensitive - S): ${cultureFindings.sensitiveAntibiotics.join('، ')}.`
       );
-      partsEn.push(`✅ Sensitive (S): ${cultureFindings.sensitiveAntibiotics.join(', ')}.`);
+ partsEn.push(`✅ Sensitive (S): ${cultureFindings.sensitiveAntibiotics.join(', ')}.`);
     }
     if (cultureFindings.resistantAntibiotics.length > 0) {
       partsAr.push(
-        `⛔ المضادات المقاومة اللي مش هتجيب نتيجة (Resistant - R): ${cultureFindings.resistantAntibiotics.join('، ')}.`
+ `المضادات المقاومة اللي مش هتجيب نتيجة (Resistant - R): ${cultureFindings.resistantAntibiotics.join('، ')}.`
       );
-      partsEn.push(`⛔ Resistant (R): ${cultureFindings.resistantAntibiotics.join(', ')}.`);
+ partsEn.push(`Resistant (R): ${cultureFindings.resistantAntibiotics.join(', ')}.`);
     }
     partsAr.push('اعرض النتيجة دي على دكتورك عشان يختارلك أنسب مضاد من قايمة الـ (S).');
     summaryAr = partsAr.join(' ');
     summaryEn = partsEn.join(' ');
   } else if (hasDrug) {
     summaryAr = `طلعتلك من الروشتة دواء «${ocrResult?.detectedDrugName}»${
-      ocrResult?.extractedDoseText ? ` بجرعة/تركيز (${ocrResult.extractedDoseText})` : ' (الجرعة مش واضحة في الصورة)'
+      ocrResult?.extractedDoseText ? `بجرعة/تركيز (${ocrResult.extractedDoseText})`: '(الجرعة مش واضحة في الصورة)'
     }.${
       unreadableCount > 0
-        ? ` في ${unreadableCount} خانات مش واضحة أوي، بص عليها وكملها قبل ما تدوس حفظ.`
-        : ' كل البيانات الأساسية مقروءة وجاهزة لمراجعتك.'
+        ? `في ${unreadableCount} خانات مش واضحة أوي، بص عليها وكملها قبل ما تدوس حفظ.`
+        : 'كل البيانات الأساسية مقروءة وجاهزة لمراجعتك.'
     }`;
     summaryEn = `Detected medication "${ocrResult?.detectedDrugName}"${
-      ocrResult?.extractedDoseText ? ` (${ocrResult.extractedDoseText})` : ' (dose unclear)'
+      ocrResult?.extractedDoseText ? `(${ocrResult.extractedDoseText})`: '(dose unclear)'
     }.${
       unreadableCount > 0
-        ? ` ${unreadableCount} field(s) are missing or unclear and require your confirmation before saving.`
-        : ' All primary fields were extracted and are ready for your review.'
+        ? `${unreadableCount} field(s) are missing or unclear and require your confirmation before saving.`
+        : 'All primary fields were extracted and are ready for your review.'
     }`;
   } else if (rawText.trim()) {
     summaryAr = `قرأتلك النص اللي في المستند (${categoryTitles[category].ar}). راجع البيانات المستخرجة وأكدها قبل الحفظ.`;
     summaryEn = `Extracted text from ${categoryTitles[category].en}. Please review and confirm before saving.`;
   } else {
     const diagHint = lastAiVisionDiagnostic === 'CLOUDFLARE_KEY_MISSING'
-      ? ' (تنبيه تقني: مفتاح GEMINI_API_KEY غير ظاهر لبيئة Production في Cloudflare — تأكد من إضافته في Production + Retry deployment)'
+      ? '(تنبيه تقني: مفتاح GEMINI_API_KEY غير ظاهر لبيئة Production في Cloudflare — تأكد من إضافته في Production + Retry deployment)'
       : lastAiVisionDiagnostic
-        ? ` (تشخيص الخادم: ${lastAiVisionDiagnostic})`
+        ? `(تشخيص الخادم: ${lastAiVisionDiagnostic})`
         : '';
     summaryAr =
       `مقدرتش أقرأ نص واضح تلقائياً من الصورة دي${diagHint}. تقدر تكتب أو تعدل البيانات بإيدك في الكارت تحت قبل ما تحفظ المستند في ملفك.`;
@@ -1241,38 +1241,38 @@ export function buildPrescriptionPricingAndAlternativesReport(
 
   const arRows = lines.map(({ item, cheaperAlternative }) => {
     const nameAr = item.a || item.n;
-    const priceStr = item.p && item.p > 0 ? `${item.p.toFixed(2)} ج.م` : 'غير مسعّر رسمياً';
+    const priceStr = item.p && item.p > 0 ? `${item.p.toFixed(2)} ج.م`: 'غير مسعّر رسمياً';
     const altStr = cheaperAlternative
-      ? ` ← 💡 بديل مصري أرخص مطابق 100% في المادة الفعالة: «${cheaperAlternative.a || cheaperAlternative.n}» بسعر ${cheaperAlternative.p?.toFixed(2)} ج.م`
+ ? `← بديل مصري أرخص مطابق 100% في المادة الفعالة: «${cheaperAlternative.a || cheaperAlternative.n}» بسعر ${cheaperAlternative.p?.toFixed(2)} ج.م`
       : '';
     return `• ${nameAr} (${item.g || 'راجع النشرة'}): ${priceStr}${altStr}`;
   });
 
   const enRows = lines.map(({ item, cheaperAlternative }) => {
-    const priceStr = item.p && item.p > 0 ? `${item.p.toFixed(2)} EGP` : 'Price N/A';
+    const priceStr = item.p && item.p > 0 ? `${item.p.toFixed(2)} EGP`: 'Price N/A';
     const altStr = cheaperAlternative
-      ? ` -> Cheaper Egyptian bioequivalent: "${cheaperAlternative.n}" (${cheaperAlternative.p?.toFixed(2)} EGP)`
+      ? `-> Cheaper Egyptian bioequivalent: "${cheaperAlternative.n}"(${cheaperAlternative.p?.toFixed(2)} EGP)`
       : '';
     return `• ${item.n}: ${priceStr}${altStr}`;
   });
 
   const summaryAr =
-    `\n\n💰 تسعير الروشتة والبدائل المصرية الرسمية:` +
-    `\n${arRows.join('\n')}` +
+ `\n\n تسعير الروشتة والبدائل المصرية الرسمية:`+
+    `\n${arRows.join('\n')}`+
     (totalOriginalEgp > 0
-      ? `\n• إجمالي سعر الروشتة الأصلي: ${totalOriginalEgp.toFixed(2)} ج.م` +
+      ? `\n• إجمالي سعر الروشتة الأصلي: ${totalOriginalEgp.toFixed(2)} ج.م`+
         (totalSavingsEgp > 0
-          ? `\n• ✅ إجمالي الروشتة بالبدائل المصرية الأرخص: ${totalWithAlternativesEgp.toFixed(2)} ج.م (توفير ${totalSavingsEgp.toFixed(2)} ج.م!)`
+ ? `\n• ✅ إجمالي الروشتة بالبدائل المصرية الأرخص: ${totalWithAlternativesEgp.toFixed(2)} ج.م (توفير ${totalSavingsEgp.toFixed(2)} ج.م!)`
           : '')
       : '');
 
   const summaryEn =
-    `\n\n💰 Prescription Pricing & Egyptian Bioequivalents:` +
-    `\n${enRows.join('\n')}` +
+ `\n\n Prescription Pricing & Egyptian Bioequivalents:`+
+    `\n${enRows.join('\n')}`+
     (totalOriginalEgp > 0
-      ? `\n• Original Total: ${totalOriginalEgp.toFixed(2)} EGP` +
+      ? `\n• Original Total: ${totalOriginalEgp.toFixed(2)} EGP`+
         (totalSavingsEgp > 0
-          ? `\n• ✅ Total with Cheaper Equivalents: ${totalWithAlternativesEgp.toFixed(2)} EGP (Save ${totalSavingsEgp.toFixed(2)} EGP!)`
+ ? `\n• ✅ Total with Cheaper Equivalents: ${totalWithAlternativesEgp.toFixed(2)} EGP (Save ${totalSavingsEgp.toFixed(2)} EGP!)`
           : '')
       : '');
 
@@ -1336,10 +1336,10 @@ export async function analyzeUploadedMedicalDocument(params: {
     }
   }
 
-  // Only run secondary leaflet/freeform Vision call if forcedCategory is 'leaflet' or primary Vision didn't already extract the drug
+  // Only run secondary leaflet/freeform Vision call if forcedCategory is 'leaflet'or primary Vision didn't already extract the drug
   if (
     hasApiKey() &&
-    (params.forcedCategory === 'leaflet' || !ocrResult.detectedDrugName) &&
+    (params.forcedCategory === 'leaflet'|| !ocrResult.detectedDrugName) &&
     (params.mimeType.startsWith('image/') || params.mimeType === 'application/pdf')
   ) {
     try {
@@ -1369,14 +1369,14 @@ export async function analyzeUploadedMedicalDocument(params: {
   const effectiveCategory = params.forcedCategory || docMeta.category;
 
   const multiItems =
-    effectiveCategory === 'lab_report' && docMeta.extractedFields.cultureSensitiveS
+    effectiveCategory === 'lab_report'&& docMeta.extractedFields.cultureSensitiveS
       ? []
       : extractMultiplePrescriptionItemsFromText(multiText, params.fileName);
 
   const extractedPrescriptions: AddPrescriptionItemArgs[] =
     multiItems.length > 0
       ? multiItems
-      : effectiveCategory === 'lab_report' && !ocrResult.detectedDrugName
+      : effectiveCategory === 'lab_report'&& !ocrResult.detectedDrugName
         ? []
         : [
             {
@@ -1400,7 +1400,7 @@ export async function analyzeUploadedMedicalDocument(params: {
           ];
 
   const pricingReport =
-    effectiveCategory === 'prescription' || extractedPrescriptions.length > 0
+    effectiveCategory === 'prescription'|| extractedPrescriptions.length > 0
       ? buildPrescriptionPricingAndAlternativesReport(multiText, extractedPrescriptions)
       : null;
 
@@ -1410,7 +1410,7 @@ export async function analyzeUploadedMedicalDocument(params: {
     extractedPrescriptions,
     unreadableFields: ocrResult.unreadableFields,
     pageCount: params.pdfPageCount || 1,
-    ocrEngineUsed: params.pdfExtractedText ? 'pdfjs_text_layer' : 'hybrid',
+    ocrEngineUsed: params.pdfExtractedText ? 'pdfjs_text_layer': 'hybrid',
   });
 
   // Check if any recognized medication has multiple database matches requiring patient selection
@@ -1418,29 +1418,29 @@ export async function analyzeUploadedMedicalDocument(params: {
   const dbAmbiguityNotesEn: string[] = [];
   for (const medItem of structuredJson.medications) {
     if (
-      medItem.verificationStatus === 'uncertain_db_match' &&
+      medItem.verificationStatus === 'uncertain_db_match'&&
       medItem.possibleDatabaseMatches &&
       medItem.possibleDatabaseMatches.length > 1
     ) {
       const optsAr = medItem.possibleDatabaseMatches
         .slice(0, 3)
         .map((c) => `${c.brandNameAr} (${c.strength})`)
-        .join(' أو ');
+        .join('أو ');
       const optsEn = medItem.possibleDatabaseMatches
         .slice(0, 3)
         .map((c) => `${c.brandNameEn} (${c.strength})`)
-        .join(' or ');
+        .join('or ');
       dbAmbiguityNotesAr.push(
-        `\n🔍 تنبيه تطابق قاعدة البيانات: وُجد أكثر من تركيز/شكل لـ «${medItem.name}» (${optsAr}) — يرجى تحديد التركيز المطابق لروشتتك قبل الحفظ.`
+ `\n🔍 تنبيه تطابق قاعدة البيانات: وُجد أكثر من تركيز/شكل لـ «${medItem.name}» (${optsAr}) — يرجى تحديد التركيز المطابق لروشتتك قبل الحفظ.`
       );
       dbAmbiguityNotesEn.push(
-        `\n🔍 Database Match Notice: Multiple strengths/forms found for "${medItem.name}" (${optsEn}) — please select the exact match on your prescription.`
+ `\n🔍 Database Match Notice: Multiple strengths/forms found for "${medItem.name}"(${optsEn}) — please select the exact match on your prescription.`
       );
     }
   }
 
   return {
-    title: params.lang === 'ar' ? docMeta.titleAr : docMeta.titleEn,
+    title: params.lang === 'ar'? docMeta.titleAr : docMeta.titleEn,
     category: effectiveCategory,
     fileName: params.fileName,
     mimeType: params.mimeType,
@@ -1455,7 +1455,7 @@ export async function analyzeUploadedMedicalDocument(params: {
     contradictionWarnings: ocrResult.contradictionWarnings,
     extractedPrescriptions,
     isUnclearOrIncomplete:
-      (effectiveCategory === 'prescription' && !ocrResult.detectedDrugName) ||
+      (effectiveCategory === 'prescription'&& !ocrResult.detectedDrugName) ||
       ocrResult.unreadableFields.length > 0 ||
       ocrResult.contradictionWarnings.length > 0,
     structuredJson,

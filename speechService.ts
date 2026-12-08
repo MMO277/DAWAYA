@@ -33,14 +33,14 @@ function getAndroidVoiceBridge(): any | null {
 export function isSpeechSupported(): boolean {
   const b = getAndroidVoiceBridge();
   if (b && typeof b.speakNativeText === 'function') return true;
-  return typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  return typeof window !== 'undefined'&& 'speechSynthesis'in window && 'SpeechSynthesisUtterance'in window;
 }
 
 export function isVoiceRecognitionSupported(): boolean {
   if (typeof window === 'undefined') return false;
   const b = getAndroidVoiceBridge();
   if (b && typeof b.startNativeVoiceRecognition === 'function') return true;
-  return 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window;
+  return 'SpeechRecognition'in window || 'webkitSpeechRecognition'in window;
 }
 
 export async function requestMicrophonePermission(): Promise<boolean> {
@@ -52,7 +52,7 @@ export async function requestMicrophonePermission(): Promise<boolean> {
       /* ignore */
     }
   }
-  if (typeof navigator === 'undefined' || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+  if (typeof navigator === 'undefined'|| !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     return Boolean(b && typeof b.startNativeVoiceRecognition === 'function');
   }
   try {
@@ -88,7 +88,7 @@ export function startVoiceRecognition(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (window as any).__onAndroidVoiceResult = (resText: string) => {
       if (cancelled) return;
-      if (!resText || resText === '__CANCELLED__' || resText === '__ERROR__') {
+      if (!resText || resText === '__CANCELLED__'|| resText === '__ERROR__') {
         onEnd?.();
         return;
       }
@@ -172,11 +172,11 @@ export function startVoiceRecognition(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     recognition.onerror = (event: any) => {
       const errType = event?.error || 'voice-error';
-      if (errType === 'no-speech' && hasReceivedResult) {
+      if (errType === 'no-speech'&& hasReceivedResult) {
         return;
       }
       // If WebView blocks Web Speech API, try native Android bridge automatically
-      if ((errType === 'not-allowed' || errType === 'service-not-allowed') && bridge && typeof bridge.startNativeVoiceRecognition === 'function') {
+      if ((errType === 'not-allowed'|| errType === 'service-not-allowed') && bridge && typeof bridge.startNativeVoiceRecognition === 'function') {
         launchAndroidNativeRecognizer();
         return;
       }
@@ -218,7 +218,7 @@ export function startVoiceRecognition(
 }
 
 export function getVoices(): Promise<SpeechSynthesisVoice[]> {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return Promise.resolve([]);
+  if (typeof window === 'undefined'|| !('speechSynthesis'in window)) return Promise.resolve([]);
   return new Promise((resolve) => {
     let voices = window.speechSynthesis.getVoices();
     if (voices.length > 0) {
@@ -239,30 +239,30 @@ export function getVoices(): Promise<SpeechSynthesisVoice[]> {
 
 export function findVoiceForLang(voices: SpeechSynthesisVoice[], lang: Lang): SpeechSynthesisVoice | null {
   if (lang === 'ar') {
-    const eg = voices.find((v) => v.lang === 'ar-EG' || v.lang === 'ar_EG');
+    const eg = voices.find((v) => v.lang === 'ar-EG'|| v.lang === 'ar_EG');
     if (eg) return eg;
-    const sa = voices.find((v) => v.lang === 'ar-SA' || v.lang === 'ar_SA');
+    const sa = voices.find((v) => v.lang === 'ar-SA'|| v.lang === 'ar_SA');
     if (sa) return sa;
     return voices.find((v) => v.lang.toLowerCase().startsWith('ar')) || null;
   }
   if (lang === 'de') {
-    const de = voices.find((v) => v.lang === 'de-DE' || v.lang === 'de_DE' || v.lang === 'de-AT' || v.lang === 'de-CH');
+    const de = voices.find((v) => v.lang === 'de-DE'|| v.lang === 'de_DE'|| v.lang === 'de-AT'|| v.lang === 'de-CH');
     if (de) return de;
     return voices.find((v) => v.lang.toLowerCase().startsWith('de')) || null;
   }
   if (lang === 'fr') {
-    const fr = voices.find((v) => v.lang === 'fr-FR' || v.lang === 'fr_FR');
+    const fr = voices.find((v) => v.lang === 'fr-FR'|| v.lang === 'fr_FR');
     if (fr) return fr;
     return voices.find((v) => v.lang.toLowerCase().startsWith('fr')) || null;
   }
   if (lang === 'es') {
-    const es = voices.find((v) => v.lang === 'es-ES' || v.lang === 'es_ES' || v.lang === 'es-MX');
+    const es = voices.find((v) => v.lang === 'es-ES'|| v.lang === 'es_ES'|| v.lang === 'es-MX');
     if (es) return es;
     return voices.find((v) => v.lang.toLowerCase().startsWith('es')) || null;
   }
-  const us = voices.find((v) => v.lang === 'en-US' || v.lang === 'en_US');
+  const us = voices.find((v) => v.lang === 'en-US'|| v.lang === 'en_US');
   if (us) return us;
-  const gb = voices.find((v) => v.lang === 'en-GB' || v.lang === 'en_GB');
+  const gb = voices.find((v) => v.lang === 'en-GB'|| v.lang === 'en_GB');
   if (gb) return gb;
   return voices.find((v) => v.lang.toLowerCase().startsWith('en')) || null;
 }
@@ -277,7 +277,7 @@ export class SpeechPlayer {
   public onError?: (err: any) => void;
 
   constructor() {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (typeof window !== 'undefined'&& 'speechSynthesis'in window) {
       getVoices().then((v) => {
         this.voices = v;
       });
@@ -293,7 +293,7 @@ export class SpeechPlayer {
         /* ignore */
       }
     }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (typeof window !== 'undefined'&& 'speechSynthesis'in window) {
       try {
         window.speechSynthesis.cancel();
       } catch {
@@ -305,7 +305,7 @@ export class SpeechPlayer {
   }
 
   public pause(): void {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (typeof window !== 'undefined'&& 'speechSynthesis'in window) {
       try {
         window.speechSynthesis.pause();
       } catch {
@@ -316,7 +316,7 @@ export class SpeechPlayer {
   }
 
   public resume(): void {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (typeof window !== 'undefined'&& 'speechSynthesis'in window) {
       try {
         window.speechSynthesis.resume();
       } catch {
@@ -368,7 +368,7 @@ export class SpeechPlayer {
       }
     }
 
-    if (typeof window === 'undefined' || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+    if (typeof window === 'undefined'|| !('speechSynthesis'in window) || !('SpeechSynthesisUtterance'in window)) {
       onEnd?.();
       return false;
     }
@@ -417,7 +417,7 @@ export class SpeechPlayer {
     };
 
     u.onerror = (e) => {
-      if (e.error !== 'canceled' && e.error !== 'interrupted') {
+      if (e.error !== 'canceled'&& e.error !== 'interrupted') {
         console.warn('SpeechSynthesis error:', e);
         this.onError?.(e);
       }
@@ -457,8 +457,8 @@ export interface DirectAudioRecorderHandle {
 
 export function isDirectAudioRecordingSupported(): boolean {
   return (
-    typeof window !== 'undefined' &&
-    typeof navigator !== 'undefined' &&
+    typeof window !== 'undefined'&&
+    typeof navigator !== 'undefined'&&
     Boolean(navigator.mediaDevices?.getUserMedia) &&
     typeof MediaRecorder !== 'undefined'
   );
@@ -511,7 +511,7 @@ export async function startDirectAudioRecording(options: {
   const chosenMime =
     mimeCandidates.find((m) => {
       try {
-        return typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(m);
+        return typeof MediaRecorder.isTypeSupported === 'function'&& MediaRecorder.isTypeSupported(m);
       } catch {
         return false;
       }

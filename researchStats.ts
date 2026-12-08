@@ -1,6 +1,6 @@
 import { QUESTIONS } from './quizData';
 
-export type Level = 'know' | 'partial' | 'dont';
+export type Level = 'know'| 'partial'| 'dont';
 
 /** One saved survey response, as read from Firestore. */
 export interface Resp {
@@ -19,7 +19,7 @@ export interface Row extends Resp {
 }
 
 /** Knowledge level from the percentage of correct answers: 75%+ = know, 50-74% = partial, below 50% = don't. */
-export const levelOf = (pct: number): Level => (pct >= 75 ? 'know' : pct >= 50 ? 'partial' : 'dont');
+export const levelOf = (pct: number): Level => (pct >= 75 ? 'know': pct >= 50 ? 'partial': 'dont');
 
 export function toRow(r: Resp): Row {
   const total = QUESTIONS.length;

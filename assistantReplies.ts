@@ -30,156 +30,156 @@ const M_PENV = L('/medicine/penicillin-v-potassium', 'بنسلين فموي (Pen
 
 export const DEFAULT_LINKS: Link[] = [A_RESIST, A_VIRAL, A_SAFE, A_SELF, A_STORAGE];
 
-export type ConditionKind = 'dental' | 'throat' | 'uti' | 'skin' | 'sinus' | 'chest' | 'stomach' | 'ear';
+export type ConditionKind = 'dental'| 'throat'| 'uti'| 'skin'| 'sinus'| 'chest'| 'stomach'| 'ear';
 
 /** Rich condition guidance: names the best first-line antibiotics and emphasizes doctor consultation */
 export const CONDITIONS: Record<ConditionKind, Canned> = {
   dental: {
     text: b(
-      'أفضل وأشهر المضادات الحيوية المستخدمة علمياً كخط أول لعلاج عدوى وخراج الأسنان واللثة:\n\n' +
-      '1. أموكسيسيلين مع حمض الكلافولانيك (Augmentin أو Curam أو Megamox):\n' +
-      'يعد الخيار الأول والشائع جداً، لأن حمض الكلافولانيك يحمي المضاد من الإنزيمات المقاومة التي تفرزها بكتيريا الفم.\n\n' +
-      '2. ميترونيدازول (Flagyl):\n' +
-      'يُضاف غالباً مع الأموكسيسيلين في حالات الخراج الشديد لاستهداف البكتيريا اللاهوائية العميقة في جذور الأسنان.\n\n' +
-      '3. كليندامايسين (Dalacin C) أو أزيثرومايسين (Zithromax):\n' +
-      'يستخدمان كبديل ممتاز وفعال للأشخاص الذين يعانون من حساسية تجاه البنسلين ومشتقاته.\n\n' +
-      '⚠️ إرشاد وتنبيه طبي مهم:\n' +
-      '• المضاد الحيوي لا يعتبر مسكناً للألم، ولن يعالج ألم عصب السن أو التسوس بمفرده.\n' +
-      '• العلاج الجذري والنهائي يتطلب فحص طبيب الأسنان لإجراء حشو العصب أو تصريف وتنظيف الخراج.\n' +
+      'أفضل وأشهر المضادات الحيوية المستخدمة علمياً كخط أول لعلاج عدوى وخراج الأسنان واللثة:\n\n'+
+      '1. أموكسيسيلين مع حمض الكلافولانيك (Augmentin أو Curam أو Megamox):\n'+
+      'يعد الخيار الأول والشائع جداً، لأن حمض الكلافولانيك يحمي المضاد من الإنزيمات المقاومة التي تفرزها بكتيريا الفم.\n\n'+
+      '2. ميترونيدازول (Flagyl):\n'+
+      'يُضاف غالباً مع الأموكسيسيلين في حالات الخراج الشديد لاستهداف البكتيريا اللاهوائية العميقة في جذور الأسنان.\n\n'+
+      '3. كليندامايسين (Dalacin C) أو أزيثرومايسين (Zithromax):\n'+
+      'يستخدمان كبديل ممتاز وفعال للأشخاص الذين يعانون من حساسية تجاه البنسلين ومشتقاته.\n\n'+
+ '⚠ إرشاد وتنبيه طبي مهم:\n'+
+      '• المضاد الحيوي لا يعتبر مسكناً للألم، ولن يعالج ألم عصب السن أو التسوس بمفرده.\n'+
+      '• العلاج الجذري والنهائي يتطلب فحص طبيب الأسنان لإجراء حشو العصب أو تصريف وتنظيف الخراج.\n'+
       '• يجب استشارة طبيب الأسنان ليحدد الدواء والجرعة المناسبة بناءً على حالتك ووزنك وتاريخك التحسسي.',
-      'The standard first-line antibiotics for dental infections and abscesses:\n' +
-      '1. Amoxicillin/Clavulanate (Augmentin): First-line choice covering beta-lactamase oral bacteria.\n' +
-      '2. Metronidazole (Flagyl): Commonly combined to eradicate deep oral anaerobes.\n' +
-      '3. Clindamycin (Dalacin C) or Azithromycin: Recommended alternatives for penicillin-allergic patients.\n\n' +
+      'The standard first-line antibiotics for dental infections and abscesses:\n'+
+      '1. Amoxicillin/Clavulanate (Augmentin): First-line choice covering beta-lactamase oral bacteria.\n'+
+      '2. Metronidazole (Flagyl): Commonly combined to eradicate deep oral anaerobes.\n'+
+      '3. Clindamycin (Dalacin C) or Azithromycin: Recommended alternatives for penicillin-allergic patients.\n\n'+
       'Important Note: Antibiotics do not substitute dental intervention. Root canal treatment or drainage by a dentist is required.'
     ),
     links: [M_AMOX_CLAV, M_METRO, M_CLINDA],
   },
   throat: {
     text: b(
-      'أفضل المضادات الحيوية لعلاج التهاب الحلق واللوزتين البكتيري:\n\n' +
-      '1. بنسلين فموي (Penicillin V) أو أموكسيسيلين (Amoxicillin):\n' +
-      'الخيار الأول الموصى به عالمياً لعلاج بكتيريا الحلق العقدية (Strep Throat)، وعادة ما يستمر كورس العلاج 10 أيام.\n\n' +
-      '2. أزيثرومايسين (Zithromax) أو كلاريثرومايسين (Klacid):\n' +
-      'يستخدمان كبديل لمن لديهم حساسية من البنسلين.\n\n' +
-      '⚠️ إرشاد طبي مهم:\n' +
-      '• أكثر من 80% من حالات التهاب الحلق تسببها فيروسات (نزلات برد) ولا تحتاج لأي مضاد حيوي نهائياً.\n' +
+      'أفضل المضادات الحيوية لعلاج التهاب الحلق واللوزتين البكتيري:\n\n'+
+      '1. بنسلين فموي (Penicillin V) أو أموكسيسيلين (Amoxicillin):\n'+
+      'الخيار الأول الموصى به عالمياً لعلاج بكتيريا الحلق العقدية (Strep Throat)، وعادة ما يستمر كورس العلاج 10 أيام.\n\n'+
+      '2. أزيثرومايسين (Zithromax) أو كلاريثرومايسين (Klacid):\n'+
+      'يستخدمان كبديل لمن لديهم حساسية من البنسلين.\n\n'+
+ '⚠ إرشاد طبي مهم:\n'+
+      '• أكثر من 80% من حالات التهاب الحلق تسببها فيروسات (نزلات برد) ولا تحتاج لأي مضاد حيوي نهائياً.\n'+
       '• لا تتناول المضاد إلا إذا فحصك الطبيب وتأكد من وجود صديد بكتيري على اللوزتين أو ارتفاع شديد في الحرارة.',
-      'First-line antibiotics for confirmed bacterial streptococcal pharyngitis:\n' +
-      '1. Penicillin V or Amoxicillin: Standard 10-day first-line therapy.\n' +
-      '2. Azithromycin or Clarithromycin: For penicillin-allergic individuals.\n' +
+      'First-line antibiotics for confirmed bacterial streptococcal pharyngitis:\n'+
+      '1. Penicillin V or Amoxicillin: Standard 10-day first-line therapy.\n'+
+      '2. Azithromycin or Clarithromycin: For penicillin-allergic individuals.\n'+
       'Note: Over 80% of sore throats are viral and do not benefit from antibiotics. See a doctor for throat examination.'
     ),
     links: [M_AMOX, M_PENV, M_AZITH],
   },
   uti: {
     text: b(
-      'أفضل المضادات الحيوية المستخدمة لعلاج التهابات المسالك البولية وحرقان البول (UTI):\n\n' +
-      '1. نيتروفورانتوين (Macrofuran أو Uvamin retard):\n' +
-      'الخيار الأول لالتهابات المثانة البسيطة لأنه يتركز بقوة في البول دون التأثير على بكتيريا الجسم الأخرى.\n\n' +
-      '2. فوسفوميسين (Fosfomycin) أو كوتريموكسازول (Septazole):\n' +
-      'خيارات معتمدة كخط أول حسب البروتوكولات الطبية.\n\n' +
-      '3. سيبروفلوكساسين (Cipromay) أو ليفوفلوكساسين:\n' +
-      'تستخدم في الحالات الأكثر تعقيداً أو إذا وصلت العدوى للكلى.\n\n' +
-      '⚠️ إرشاد طبي مهم:\n' +
-      '• ينصح دائماً بعمل تحليل بول ومزرعة (Urine Culture) قبل بدء العلاج لاختيار المضاد الفعال بدقة.\n' +
+      'أفضل المضادات الحيوية المستخدمة لعلاج التهابات المسالك البولية وحرقان البول (UTI):\n\n'+
+      '1. نيتروفورانتوين (Macrofuran أو Uvamin retard):\n'+
+      'الخيار الأول لالتهابات المثانة البسيطة لأنه يتركز بقوة في البول دون التأثير على بكتيريا الجسم الأخرى.\n\n'+
+      '2. فوسفوميسين (Fosfomycin) أو كوتريموكسازول (Septazole):\n'+
+      'خيارات معتمدة كخط أول حسب البروتوكولات الطبية.\n\n'+
+      '3. سيبروفلوكساسين (Cipromay) أو ليفوفلوكساسين:\n'+
+      'تستخدم في الحالات الأكثر تعقيداً أو إذا وصلت العدوى للكلى.\n\n'+
+ '⚠ إرشاد طبي مهم:\n'+
+      '• ينصح دائماً بعمل تحليل بول ومزرعة (Urine Culture) قبل بدء العلاج لاختيار المضاد الفعال بدقة.\n'+
       '• اشرب كميات وافرة من الماء يومياً (2-3 لتر) واستشر الطبيب لتحديد مدة العلاج.',
-      'First-line antibiotics for uncomplicated urinary tract infections (UTIs):\n' +
-      '1. Nitrofurantoin (Macrofuran): Preferred first-line due to high urinary concentration.\n' +
-      '2. Fosfomycin or Co-trimoxazole: Standard first-line alternatives.\n' +
-      '3. Fluoroquinolones (Ciprofloxacin): Reserved for complicated cases.\n' +
+      'First-line antibiotics for uncomplicated urinary tract infections (UTIs):\n'+
+      '1. Nitrofurantoin (Macrofuran): Preferred first-line due to high urinary concentration.\n'+
+      '2. Fosfomycin or Co-trimoxazole: Standard first-line alternatives.\n'+
+      '3. Fluoroquinolones (Ciprofloxacin): Reserved for complicated cases.\n'+
       'Note: Perform a urine analysis and culture, stay well hydrated, and consult your physician.'
     ),
     links: [M_NITRO, M_COTRIM, M_CIPRO],
   },
   skin: {
     text: b(
-      'المضادات الحيوية الشائعة لالتهابات الجلد وحب الشباب والدمامل:\n\n' +
-      '1. لحب الشباب المتوسط والشديد:\n' +
-      'دوكسيسيكلين (Doxycycline) مثل تابوسين أو فيبراميسين، أو كبسولات كليندامايسين.\n\n' +
-      '2. للدمامل والتهابات الجلد البكتيرية (التهاب النسيج الخلوي):\n' +
-      'سيفالكسين (Cephalexin) أو أموكسيسيلين/كلافولانات لتغطية بكتيريا المكورات العنقودية الجلدية.\n\n' +
-      '⚠️ إرشاد طبي مهم:\n' +
-      '• يفضل دائماً استخدام العلاجات الموضعية (المراهم وغسول الجلد) أولاً قبل اللجوء للحبوب الفموية.\n' +
+      'المضادات الحيوية الشائعة لالتهابات الجلد وحب الشباب والدمامل:\n\n'+
+      '1. لحب الشباب المتوسط والشديد:\n'+
+      'دوكسيسيكلين (Doxycycline) مثل تابوسين أو فيبراميسين، أو كبسولات كليندامايسين.\n\n'+
+      '2. للدمامل والتهابات الجلد البكتيرية (التهاب النسيج الخلوي):\n'+
+      'سيفالكسين (Cephalexin) أو أموكسيسيلين/كلافولانات لتغطية بكتيريا المكورات العنقودية الجلدية.\n\n'+
+ '⚠ إرشاد طبي مهم:\n'+
+      '• يفضل دائماً استخدام العلاجات الموضعية (المراهم وغسول الجلد) أولاً قبل اللجوء للحبوب الفموية.\n'+
       '• استشر طبيب الأمراض الجلدية لتحديد الجرعة والفترة الآمنة (خاصة مع الدوكسيسيكلين لتجنب تحسس الشمس).',
-      'Common antibiotics for skin infections and acne:\n' +
-      '1. Acne vulgaris: Oral Doxycycline or topical Clindamycin.\n' +
-      '2. Cellulitis and furuncles: Cephalexin or Amoxicillin/Clavulanate covering Staphylococci.\n' +
+      'Common antibiotics for skin infections and acne:\n'+
+      '1. Acne vulgaris: Oral Doxycycline or topical Clindamycin.\n'+
+      '2. Cellulitis and furuncles: Cephalexin or Amoxicillin/Clavulanate covering Staphylococci.\n'+
       'Note: Consult a dermatologist to evaluate whether topical therapy is sufficient.'
     ),
     links: [M_DOXY, M_CEPH, M_CLINDA],
   },
   sinus: {
     text: b(
-      'المضادات الحيوية الشائعة لالتهاب الجيوب الأنفية البكتيري:\n\n' +
-      '1. أموكسيسيلين مع كلافولانات (Augmentin / Curam):\n' +
-      'الخيار الأول عالمياً لالتهاب الجيوب الأنفية الحاد إذا ثبت أنه بكتيري.\n\n' +
-      '2. أزيثرومايسين أو ليفوفلوكساسين:\n' +
-      'بدائل لمن يعانون من حساسية البنسلين.\n\n' +
-      '⚠️ إرشاد طبي مهم:\n' +
-      '• أكثر من 90% من التهابات الجيوب الأنفية تكون فيروسية في أول 7 إلى 10 أيام ولا تحتاج لمضاد حيوي.\n' +
+      'المضادات الحيوية الشائعة لالتهاب الجيوب الأنفية البكتيري:\n\n'+
+      '1. أموكسيسيلين مع كلافولانات (Augmentin / Curam):\n'+
+      'الخيار الأول عالمياً لالتهاب الجيوب الأنفية الحاد إذا ثبت أنه بكتيري.\n\n'+
+      '2. أزيثرومايسين أو ليفوفلوكساسين:\n'+
+      'بدائل لمن يعانون من حساسية البنسلين.\n\n'+
+ '⚠ إرشاد طبي مهم:\n'+
+      '• أكثر من 90% من التهابات الجيوب الأنفية تكون فيروسية في أول 7 إلى 10 أيام ولا تحتاج لمضاد حيوي.\n'+
       '• يوصى باستخدام بخاخات المحلول الملحي ومسكنات الألم البسيطة، واستشر الطبيب إذا استمرت الأعراض أكثر من 10 أيام.',
-      'Antibiotics for bacterial acute rhinosinusitis:\n' +
-      '1. Amoxicillin/Clavulanate: Gold standard first-line.\n' +
-      '2. Azithromycin or Levofloxacin: For penicillin allergy.\n' +
+      'Antibiotics for bacterial acute rhinosinusitis:\n'+
+      '1. Amoxicillin/Clavulanate: Gold standard first-line.\n'+
+      '2. Azithromycin or Levofloxacin: For penicillin allergy.\n'+
       'Note: Most sinusitis is viral during the first 10 days. Use saline rinses and consult a physician.'
     ),
     links: [M_AMOX_CLAV, M_AZITH],
   },
   chest: {
     text: b(
-      'المضادات الحيوية لعدوى الجهاز التنفسي السفلي والشعب الهوائية:\n\n' +
-      '1. أموكسيسيلين/كلافولانات أو أزيثرومايسين (Zithromax):\n' +
-      'من أشهر الأدوية المستخدمة لحالات الالتهاب الرئوي الشعبي البكتيري.\n\n' +
-      '2. ليفوفلوكساسين أو موكسيفلوكساسين (كينولونات تنفسية):\n' +
-      'تستخدم في الحالات الأكثر شدة أو عند كبار السن.\n\n' +
-      '⚠️ إرشاد طبي مهم:\n' +
-      '• التهاب الشعب الهوائية الحاد ونوبات السعال المصاحبة للبرد تكون فيروسية بنسبة 95%، والمضاد لا يوقف السعال.\n' +
+      'المضادات الحيوية لعدوى الجهاز التنفسي السفلي والشعب الهوائية:\n\n'+
+      '1. أموكسيسيلين/كلافولانات أو أزيثرومايسين (Zithromax):\n'+
+      'من أشهر الأدوية المستخدمة لحالات الالتهاب الرئوي الشعبي البكتيري.\n\n'+
+      '2. ليفوفلوكساسين أو موكسيفلوكساسين (كينولونات تنفسية):\n'+
+      'تستخدم في الحالات الأكثر شدة أو عند كبار السن.\n\n'+
+ '⚠ إرشاد طبي مهم:\n'+
+      '• التهاب الشعب الهوائية الحاد ونوبات السعال المصاحبة للبرد تكون فيروسية بنسبة 95%، والمضاد لا يوقف السعال.\n'+
       '• إذا صاحب السعال بلغم صديدي مائل للخضرة أو حرارة عالية مستمرة أو ضيق بالتنفس، يجب فحص الصدر بالسماعة عند الطبيب فوراً.',
-      'Common antibiotics for bacterial respiratory infections:\n' +
-      '1. Amoxicillin/Clavulanate or Azithromycin: Standard outpatient choices.\n' +
-      '2. Respiratory fluoroquinolones: For complicated community-acquired pneumonia.\n' +
+      'Common antibiotics for bacterial respiratory infections:\n'+
+      '1. Amoxicillin/Clavulanate or Azithromycin: Standard outpatient choices.\n'+
+      '2. Respiratory fluoroquinolones: For complicated community-acquired pneumonia.\n'+
       'Note: Acute bronchitis is viral in over 90% of cases. Clinical chest auscultation is mandatory.'
     ),
     links: [M_AMOX_CLAV, M_AZITH],
   },
   stomach: {
     text: b(
-      'المضادات الحيوية المستخدمة لعلاج جرثومة المعدة (Helicobacter pylori):\n\n' +
-      'تعتمد على «العلاج الثلاثي أو الرباعي» المعتمد من الجمعيات الطبية لمدة 14 يوماً:\n' +
-      '1. كلاريثرومايسين (Klacid) بجرعة 500 مجم.\n' +
-      '2. أموكسيسيلين (1000 مجم) أو ميترونيدازول (Flagyl).\n' +
-      '3. دواء مثبط لحموضة المعدة (مثل أوميبرازول أو إيسوميبرازول) لتهيئة بيئة المعدة لعمل المضادات.\n\n' +
-      '⚠️ إرشاد طبي مهم:\n' +
-      '• يجب الالتزام التام بكامل فترة العلاج (14 يوماً) دون تفويت جرعة واحدة لضمان القضاء التام على الجرثومة ومنع عودتها.\n' +
+      'المضادات الحيوية المستخدمة لعلاج جرثومة المعدة (Helicobacter pylori):\n\n'+
+      'تعتمد على «العلاج الثلاثي أو الرباعي» المعتمد من الجمعيات الطبية لمدة 14 يوماً:\n'+
+      '1. كلاريثرومايسين (Klacid) بجرعة 500 مجم.\n'+
+      '2. أموكسيسيلين (1000 مجم) أو ميترونيدازول (Flagyl).\n'+
+      '3. دواء مثبط لحموضة المعدة (مثل أوميبرازول أو إيسوميبرازول) لتهيئة بيئة المعدة لعمل المضادات.\n\n'+
+ '⚠ إرشاد طبي مهم:\n'+
+      '• يجب الالتزام التام بكامل فترة العلاج (14 يوماً) دون تفويت جرعة واحدة لضمان القضاء التام على الجرثومة ومنع عودتها.\n'+
       '• استشر طبيب الجهاز الهضمي لوصف البروتوكول المناسب لك بدقة.',
-      'Standard eradication therapy for H. pylori infection (14 days):\n' +
-      '1. Clarithromycin (500mg).\n' +
-      '2. Amoxicillin (1000mg) or Metronidazole (500mg).\n' +
-      '3. Proton pump inhibitor (PPI) twice daily.\n' +
+      'Standard eradication therapy for H. pylori infection (14 days):\n'+
+      '1. Clarithromycin (500mg).\n'+
+      '2. Amoxicillin (1000mg) or Metronidazole (500mg).\n'+
+      '3. Proton pump inhibitor (PPI) twice daily.\n'+
       'Note: Strictly complete the 14-day protocol under gastroenterologist supervision.'
     ),
     links: [M_CLARI, M_AMOX, M_METRO],
   },
   ear: {
     text: b(
-      'المضادات الحيوية لالتهاب الأذن الوسطى الحاد:\n\n' +
-      '1. أموكسيسيلين (Amoxicillin) بجرعة عالية، أو أموكسيسيلين/كلافولانات (Augmentin):\n' +
-      'الخيار الأول لعلاج بكتيريا الأذن الشائعة (المكورات الرئوية والمستدمية النزلية).\n\n' +
-      '2. أزيثرومايسين أو سيفورروكسيم:\n' +
-      'بدائل معتمدة في حال وجود حساسية من البنسلين.\n\n' +
-      '⚠️ إرشاد طبي مهم:\n' +
+      'المضادات الحيوية لالتهاب الأذن الوسطى الحاد:\n\n'+
+      '1. أموكسيسيلين (Amoxicillin) بجرعة عالية، أو أموكسيسيلين/كلافولانات (Augmentin):\n'+
+      'الخيار الأول لعلاج بكتيريا الأذن الشائعة (المكورات الرئوية والمستدمية النزلية).\n\n'+
+      '2. أزيثرومايسين أو سيفورروكسيم:\n'+
+      'بدائل معتمدة في حال وجود حساسية من البنسلين.\n\n'+
+ '⚠ إرشاد طبي مهم:\n'+
       '• يجب فحص طبلة الأذن بمنظار الأذن لدى طبيب الأنف والأذن والحنجرة لتشخيص الالتهاب بدقة، ولا تضع أي قطرات في الأذن دون فحص للتأكد من عدم وجود ثقب في طبلة الأذن.',
-      'First-line antibiotics for acute otitis media:\n' +
-      '1. High-dose Amoxicillin or Amoxicillin/Clavulanate: First-line standard.\n' +
-      '2. Azithromycin or Cefuroxime: In penicillin allergy.\n' +
+      'First-line antibiotics for acute otitis media:\n'+
+      '1. High-dose Amoxicillin or Amoxicillin/Clavulanate: First-line standard.\n'+
+      '2. Azithromycin or Cefuroxime: In penicillin allergy.\n'+
       'Note: Otoscopic examination of the tympanic membrane by an ENT specialist is essential.'
     ),
     links: [M_AMOX_CLAV, M_AMOX, M_AZITH],
   },
 };
 
-export type PKind = 'dose' | 'choose' | 'stopstart' | 'child' | 'pregnancy' | 'symptom' | 'cold_shot' | 'missed_dose' | 'milk_food' | 'birth_control' | 'probiotics' | 'general';
+export type PKind = 'dose'| 'choose'| 'stopstart'| 'child'| 'pregnancy'| 'symptom'| 'cold_shot'| 'missed_dose'| 'milk_food'| 'birth_control'| 'probiotics'| 'general';
 
 export const PERSONAL: Record<PKind, Canned> = {
   dose: {
@@ -227,7 +227,7 @@ export const PERSONAL: Record<PKind, Canned> = {
   cold_shot: {
     text: b(
       '«حقنة البرد» أو «مجموعة البرد / الخلطة الثلاثية» الشعبية (التي تخلط مضاداً حيوياً مع كورتيزون ومسكن في الصيدلية) هي ممارسة خاطئة وخطيرة جداً ومحرمة طبياً؛ فالبرد فيروسي لا يعالجه المضاد، وجرعة المضاد الواحدة تسرع نشوء بكتيريا مقاومة مميتة، بينما الكورتيزون يثبط مناعة الجسم، والمسكنات قد تسبب قصوراً كلوياً أو نزيفاً بالمعدة. وزارة الصحة تحذر منها بشدة.',
-      'The "cold injection" mixing antibiotics, steroids, and NSAIDs is dangerous and medically irrational. Colds are viral, and single doses breed superbugs.',
+      'The "cold injection"mixing antibiotics, steroids, and NSAIDs is dangerous and medically irrational. Colds are viral, and single doses breed superbugs.',
     ),
     links: [A_SELF, A_ADVERSE],
   },

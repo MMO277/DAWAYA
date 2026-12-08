@@ -7,7 +7,7 @@
  *    the assistant itself: header/title, version, role, platform, data source id, clinical
  *    protocol, language, status. Nothing in the app asks for it and nothing in the app builds it,
  *    so it is model output; the bubble used to print it verbatim above the real answer.
- * 2. A `[[ACTION_CALL: ...]]` marker the model fills with a non-JSON placeholder (for example
+ * 2. A `[[ACTION_CALL: ...]]`marker the model fills with a non-JSON placeholder (for example
  *    `NO_ACTION_REQUIRED`). The action pipeline only understands the JSON form, so the placeholder
  *    was never consumed and stayed visible at the end of the reply.
  *
@@ -62,7 +62,7 @@ function isAssistantMetadataJson(json: string): boolean {
   } catch {
     return false;
   }
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return false;
+  if (!parsed || typeof parsed !== 'object'|| Array.isArray(parsed)) return false;
   let hits = 0;
   for (const key of Object.keys(parsed as Record<string, unknown>)) {
     if (METADATA_KEYS.has(normalizeKey(key))) hits += 1;
@@ -70,7 +70,7 @@ function isAssistantMetadataJson(json: string): boolean {
   return hits >= 3;
 }
 
-/** Returns the leading `{...}` object of `text` (which must start with `{`), or null if unbalanced. */
+/** Returns the leading `{...}`object of `text`(which must start with `{`), or null if unbalanced. */
 function leadingJsonObject(text: string): string | null {
   let depth = 0;
   let inString = false;

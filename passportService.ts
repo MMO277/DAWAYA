@@ -4,7 +4,7 @@
  * يدعم:
  * - حفظ ومزامنة الكارت الطبي الذكي (ID Card) على السحابة (Firestore) للمسجلين ومحلياً (localStorage) للزوار
  * - رفع وحفظ صورة المريض محلياً وسحابياً (Base64 مضغوط + Firebase Storage / Firestore)
- * - توليد رموز QR فورية تعمل 100% أوفلاين وأونلاين عبر حزمة `qrcode` المحلية
+ * - توليد رموز QR فورية تعمل 100% أوفلاين وأونلاين عبر حزمة `qrcode`المحلية
  * - تشفير وفك تشفير بيانات الكارت السريعة للزوار أو لحالات الطوارئ أو عبر PIN للمسجلين
  */
 
@@ -102,7 +102,7 @@ export function decodeEmergencyQrSnapshot(encoded: string): {
           allergenKey: String(item.k || 'other'),
           reportedSymptoms: '',
           severity: (item.s || 'severe') as UserHealthProfile['allergies'][number]['severity'],
-          evidenceStatus: 'patient_reported' as const,
+          evidenceStatus: 'patient_reported'as const,
           notes: '',
           createdAt: new Date().toISOString(),
         }))
@@ -116,20 +116,20 @@ export function decodeEmergencyQrSnapshot(encoded: string): {
           route: 'oral',
           frequency: String(item.f || 'twice_daily'),
           startDate: '',
-          status: 'active' as const,
+          status: 'active'as const,
         }))
       : [];
     const chronicConditions = Array.isArray(d.ch)
       ? d.ch.map((name: string, idx: number) => ({
           id: `qr-cond-${idx}`,
           conditionName: String(name || ''),
-          evidenceStatus: 'patient_reported' as const,
-          source: 'manual_entry' as const,
+          evidenceStatus: 'patient_reported'as const,
+          source: 'manual_entry'as const,
           createdAt: new Date().toISOString(),
         }))
       : [];
     return {
-      pin: typeof d.p === 'string' ? d.p : '',
+      pin: typeof d.p === 'string'? d.p : '',
       profile: {
         displayName: String(d.n || ''),
         age: String(d.a || ''),
@@ -171,7 +171,7 @@ export function buildPassportUrl(
 }
 
 /**
- * Generates an offline-capable DataURL QR code image using the local `qrcode` library.
+ * Generates an offline-capable DataURL QR code image using the local `qrcode`library.
  */
 export async function generateOfflineQrDataUrl(
   url: string,
@@ -476,12 +476,12 @@ export async function getPassportShare(uid: string): Promise<PassportShare | nul
     if (rawLocal) {
       const d = JSON.parse(rawLocal);
       localFallback = {
-        pin: typeof d.pin === 'string' ? d.pin.trim() : '',
-        expiresAt: typeof d.expiresAt === 'number' ? d.expiresAt : 0,
-        createdAt: typeof d.createdAt === 'number' ? d.createdAt : 0,
-        photoUrl: typeof d.photoUrl === 'string' ? d.photoUrl : '',
-        authDisplayName: typeof d.authDisplayName === 'string' ? d.authDisplayName : '',
-        authEmail: typeof d.authEmail === 'string' ? d.authEmail : '',
+        pin: typeof d.pin === 'string'? d.pin.trim() : '',
+        expiresAt: typeof d.expiresAt === 'number'? d.expiresAt : 0,
+        createdAt: typeof d.createdAt === 'number'? d.createdAt : 0,
+        photoUrl: typeof d.photoUrl === 'string'? d.photoUrl : '',
+        authDisplayName: typeof d.authDisplayName === 'string'? d.authDisplayName : '',
+        authEmail: typeof d.authEmail === 'string'? d.authEmail : '',
         sharedProfile: d.sharedProfile || null,
         sharedSchedules: Array.isArray(d.sharedSchedules) ? (d.sharedSchedules as TreatmentSchedule[]) : [],
         sharedPrescriptions: Array.isArray(d.sharedPrescriptions)
@@ -498,16 +498,16 @@ export async function getPassportShare(uid: string): Promise<PassportShare | nul
     const snap = await getDoc(doc(db, 'passportShares', uid));
     if (!snap.exists()) return localFallback;
     const d = snap.data();
-    const cleanPin = typeof d.pin === 'string' ? d.pin.trim() : '';
-    const expiresAt = typeof d.expiresAt === 'number' ? d.expiresAt : 0;
+    const cleanPin = typeof d.pin === 'string'? d.pin.trim() : '';
+    const expiresAt = typeof d.expiresAt === 'number'? d.expiresAt : 0;
     if (!cleanPin && expiresAt <= 0 && !d.sharedProfile && !d.photoUrl) return localFallback;
     return {
       pin: cleanPin,
       expiresAt,
-      createdAt: typeof d.createdAt === 'number' ? d.createdAt : 0,
-      photoUrl: typeof d.photoUrl === 'string' ? d.photoUrl : (localFallback?.photoUrl || ''),
-      authDisplayName: typeof d.authDisplayName === 'string' ? d.authDisplayName : '',
-      authEmail: typeof d.authEmail === 'string' ? d.authEmail : '',
+      createdAt: typeof d.createdAt === 'number'? d.createdAt : 0,
+      photoUrl: typeof d.photoUrl === 'string'? d.photoUrl : (localFallback?.photoUrl || ''),
+      authDisplayName: typeof d.authDisplayName === 'string'? d.authDisplayName : '',
+      authEmail: typeof d.authEmail === 'string'? d.authEmail : '',
       sharedProfile: d.sharedProfile || localFallback?.sharedProfile || null,
       sharedSchedules: Array.isArray(d.sharedSchedules) ? (d.sharedSchedules as TreatmentSchedule[]) : [],
       sharedPrescriptions: Array.isArray(d.sharedPrescriptions)
@@ -635,7 +635,7 @@ export async function getPassportAccessLogs(uid: string): Promise<PassportAccess
 
 /**
  * Generates a high-resolution PNG image (960x540) of the DAWAYA Smart Medical ID Card
- * using pure HTML5 Canvas + offline `qrcode` data URL, with zero external network dependency.
+ * using pure HTML5 Canvas + offline `qrcode`data URL, with zero external network dependency.
  */
 export async function renderDawayaMedicalIdCardPngBlob(params: {
   uid: string;
@@ -691,7 +691,7 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
   ctx.fillStyle = '#00BFD0';
   ctx.font = 'bold 26px "IBM Plex Sans Arabic", system-ui, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('🪪 DAWAYA | دوايا — SMART MEDICAL ID & PASSPORT', 52, 62);
+ ctx.fillText('DAWAYA | دوايا — SMART MEDICAL ID & PASSPORT', 52, 62);
 
   ctx.fillStyle = '#9AE8E8';
   ctx.font = '600 15px "IBM Plex Sans Arabic", system-ui, sans-serif';
@@ -735,15 +735,15 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
   const displayName =
     profile.displayName?.trim() ||
     profile.fullName?.trim() ||
-    (isAr ? 'مريض مسجل بمنصة دوايا' : 'DAWAYA Patient');
+    (isAr ? 'مريض مسجل بمنصة دوايا': 'DAWAYA Patient');
   ctx.fillStyle = '#FFFFFF';
   ctx.font = 'bold 32px "IBM Plex Sans Arabic", system-ui, sans-serif';
   ctx.fillText(displayName.slice(0, 32), 215, 154);
 
   ctx.fillStyle = '#E2E8F0';
   ctx.font = '600 19px "IBM Plex Sans Arabic", system-ui, sans-serif';
-  const ageVal = profile.age || (profile.ageYears ? `${profile.ageYears}` : '—');
-  const weightVal = profile.weightKg ? `${profile.weightKg} kg` : '—';
+  const ageVal = profile.age || (profile.ageYears ? `${profile.ageYears}`: '—');
+  const weightVal = profile.weightKg ? `${profile.weightKg} kg`: '—';
   const genderVal =
     profile.gender === 'male'
       ? isAr
@@ -756,15 +756,15 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
         : '—';
 
   ctx.fillText(
-    `${isAr ? 'العمر' : 'Age'}: ${ageVal}   |   ${isAr ? 'الوزن' : 'Weight'}: ${weightVal}   |   ${isAr ? 'النوع' : 'Gender'}: ${genderVal}`,
+    `${isAr ? 'العمر': 'Age'}: ${ageVal}   |   ${isAr ? 'الوزن': 'Weight'}: ${weightVal}   |   ${isAr ? 'النوع': 'Gender'}: ${genderVal}`,
     215,
     190
   );
 
-  const emergPhone = profile.emergencyContact?.trim() || (isAr ? 'غير مسجل' : 'Not set');
+  const emergPhone = profile.emergencyContact?.trim() || (isAr ? 'غير مسجل': 'Not set');
   ctx.fillStyle = '#9AE8E8';
   ctx.font = 'bold 19px "IBM Plex Sans Arabic", system-ui, sans-serif';
-  ctx.fillText(`📞 ${isAr ? 'طوارئ المريض' : 'Emergency Contact'}: ${emergPhone}`, 215, 222);
+ ctx.fillText(`${isAr ? 'طوارئ المريض': 'Emergency Contact'}: ${emergPhone}`, 215, 222);
 
   // Badges Row: Blood Type, Allergies, Renal/Hepatic
   let badgeX = 215;
@@ -777,21 +777,21 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
   ctx.fill();
   ctx.fillStyle = '#FFFFFF';
   ctx.font = 'bold 20px "IBM Plex Sans Arabic", system-ui, sans-serif';
-  ctx.fillText(`🩸 ${profile.bloodType || '?'}`, badgeX + 16, badgeY + 27);
+ ctx.fillText(`${profile.bloodType || '?'}`, badgeX + 16, badgeY + 27);
   badgeX += 138;
 
   // Allergies Badge
   const allergiesCount = (profile.allergies || []).length;
-  ctx.fillStyle = allergiesCount > 0 ? '#F59E0B' : '#10B981';
+  ctx.fillStyle = allergiesCount > 0 ? '#F59E0B': '#10B981';
   ctx.beginPath();
   ctx.roundRect(badgeX, badgeY, 185, 40, 10);
   ctx.fill();
-  ctx.fillStyle = allergiesCount > 0 ? '#1C1917' : '#FFFFFF';
+  ctx.fillStyle = allergiesCount > 0 ? '#1C1917': '#FFFFFF';
   ctx.font = 'bold 18px "IBM Plex Sans Arabic", system-ui, sans-serif';
   ctx.fillText(
     allergiesCount > 0
-      ? `⚠️ ${allergiesCount} ${isAr ? 'حساسية مسجلة' : 'Allergies'}`
-      : `🛡️ ${isAr ? 'لا توجد حساسية' : 'No Allergies'}`,
+ ? `⚠ ${allergiesCount} ${isAr ? 'حساسية مسجلة': 'Allergies'}`
+ : `${isAr ? 'لا توجد حساسية': 'No Allergies'}`,
     badgeX + 14,
     badgeY + 26
   );
@@ -811,7 +811,7 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
   ctx.fillStyle = '#FFFFFF';
   ctx.font = 'bold 17px "IBM Plex Sans Arabic", system-ui, sans-serif';
   ctx.fillText(
-    `💊 ${activeMedsCount} ${isAr ? 'أدوية حالية' : 'Active Meds'}`,
+ `${activeMedsCount} ${isAr ? 'أدوية حالية': 'Active Meds'}`,
     badgeX + 14,
     badgeY + 26
   );
@@ -825,17 +825,17 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
   ctx.fill();
   ctx.stroke();
 
-  const allergyNames = (profile.allergies || []).map((a) => a.drugName).join(' ، ');
-  const chronicNames = (profile.chronicConditions || []).map((c) => c.conditionName).join(' ، ');
+  const allergyNames = (profile.allergies || []).map((a) => a.drugName).join('، ');
+  const chronicNames = (profile.chronicConditions || []).map((c) => c.conditionName).join('، ');
   const activeMedNames = [
     ...(profile.medications || []).filter((m) => m.status === 'active').map((m) => m.drugName),
     ...(profile.activeMedications || []).map((m) => m.drugName),
-  ].join(' ، ');
+  ].join('، ');
 
   ctx.fillStyle = '#FCA5A5';
   ctx.font = 'bold 17px "IBM Plex Sans Arabic", system-ui, sans-serif';
   ctx.fillText(
-    `⚠️ ${isAr ? 'الحساسية الدوائية:' : 'Drug Allergies:'} ${(allergyNames || (isAr ? 'لا يوجد مسجل' : 'None recorded')).slice(0, 58)}`,
+ `⚠ ${isAr ? 'الحساسية الدوائية:': 'Drug Allergies:'} ${(allergyNames || (isAr ? 'لا يوجد مسجل': 'None recorded')).slice(0, 58)}`,
     52,
     358
   );
@@ -843,7 +843,7 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
   ctx.fillStyle = '#FDE047';
   ctx.font = 'bold 17px "IBM Plex Sans Arabic", system-ui, sans-serif';
   ctx.fillText(
-    `🩺 ${isAr ? 'الأمراض المزمنة:' : 'Chronic Conditions:'} ${(chronicNames || (isAr ? 'لا يوجد مسجل' : 'None recorded')).slice(0, 58)}`,
+ `${isAr ? 'الأمراض المزمنة:': 'Chronic Conditions:'} ${(chronicNames || (isAr ? 'لا يوجد مسجل': 'None recorded')).slice(0, 58)}`,
     52,
     392
   );
@@ -851,7 +851,7 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
   ctx.fillStyle = '#67E8F9';
   ctx.font = 'bold 17px "IBM Plex Sans Arabic", system-ui, sans-serif';
   ctx.fillText(
-    `💊 ${isAr ? 'الأدوية الحالية:' : 'Current Medications:'} ${(activeMedNames || (isAr ? 'لا يوجد مسجل' : 'None recorded')).slice(0, 58)}`,
+ `${isAr ? 'الأدوية الحالية:': 'Current Medications:'} ${(activeMedNames || (isAr ? 'لا يوجد مسجل': 'None recorded')).slice(0, 58)}`,
     52,
     426
   );
@@ -875,7 +875,7 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
     ctx.font = 'bold 13px "IBM Plex Sans Arabic", system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(
-      isAr ? 'امسح الكود للطوارئ' : 'Scan in Emergency',
+      isAr ? 'امسح الكود للطوارئ': 'Scan in Emergency',
       W - 120,
       308
     );
@@ -927,6 +927,6 @@ function drawPlaceholderAvatar(
   ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
   ctx.font = '64px system-ui';
   ctx.textAlign = 'center';
-  ctx.fillText('👤', x + w / 2, y + h / 2 + 20);
+ ctx.fillText('', x + w / 2, y + h / 2 + 20);
   ctx.textAlign = 'left';
 }

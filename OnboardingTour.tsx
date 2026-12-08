@@ -40,8 +40,8 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
       'اكتب اسم الدواء أو المادة الفعالة أو استخدم المايك أو الكاميرا للبحث في أكثر من 26,572 دواء مصري ومعرفة السعر والبدائل الأرخص.',
     descEn:
       'Type a drug name, active ingredient, use voice, or scan the box barcode across 26,572+ Egyptian medicines with prices and cheaper generics.',
-    tipAr: ' شغال معاك كمان أوفلاين حتى لو مفيش إنترنت.',
-    tipEn: ' Works offline too even without internet.',
+    tipAr: 'شغال معاك كمان أوفلاين حتى لو مفيش إنترنت.',
+    tipEn: 'Works offline too even without internet.',
     targetPath: '/medicines',
     targetLabelAr: 'افتح موسوعة الأدوية',
     targetLabelEn: 'Open Medicines',
@@ -58,8 +58,8 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
       'من هنا توصل بسرعة لأهم الأدوات اليومية: فحص تعارضات الروشتة، تحديد مكان الألم على الجسم، الكارت الطبي، والبديل الأرخص.',
     descEn:
       'Jump straight to daily essentials: prescription interaction checkup, interactive body pain map, Smart Medical ID, and pediatric syrup calculator.',
-    tipAr: ' تقدر تفحص روشتتك بالكاميرا وتكتشف أي تعارض في ثواني.',
-    tipEn: ' Snap a prescription photo to catch interactions in seconds.',
+    tipAr: 'تقدر تفحص روشتتك بالكاميرا وتكتشف أي تعارض في ثواني.',
+    tipEn: 'Snap a prescription photo to catch interactions in seconds.',
     targetPath: '/complete-checkup',
     targetLabelAr: 'جرّب فحص الروشتة',
     targetLabelEn: 'Try Rx Checkup',
@@ -76,8 +76,8 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
       'تنقّل بسهولة بين موسوعة الأدوية، منبه الجرعات الذكي، التفاعلات الدوائية، العيادات التخصصية، والمساعد الطبي الذكي.',
     descEn:
       'Switch effortlessly between the medicines encyclopedia, smart dose alarms, drug interactions, specialty clinics, and the AI pharmacist.',
-    tipAr: ' منبه الجرعات بيرن بصوت عالي في ميعاد الدواء حتى لو التطبيق مقفول.',
-    tipEn: ' Dose alarms ring on time even when the app is closed.',
+    tipAr: 'منبه الجرعات بيرن بصوت عالي في ميعاد الدواء حتى لو التطبيق مقفول.',
+    tipEn: 'Dose alarms ring on time even when the app is closed.',
     targetPath: '/tracker',
     targetLabelAr: 'افتح منبه الجرعات',
     targetLabelEn: 'Open Dose Alarm',
@@ -94,8 +94,8 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
       'لما تسجّل دخولك وتحدد حساسيتك أو أدويتك المزمنة ومنطقتك، كل فحص في الموقع بيتخصص لحالتك الشخصية تلقائياً وبخصوصية كاملة.',
     descEn:
       'Sign in to save your allergies, chronic conditions, and region so every checkup is tailored privately to you.',
-    tipAr: ' تقدر تستخدم الموقع كزائر أو تسجّل بحسابك في أي وقت.',
-    tipEn: ' Browse as a guest or sign in anytime to sync across devices.',
+    tipAr: 'تقدر تستخدم الموقع كزائر أو تسجّل بحسابك في أي وقت.',
+    tipEn: 'Browse as a guest or sign in anytime to sync across devices.',
     targetPath: '/health-profile',
     targetLabelAr: 'افتح ملف صحتي',
     targetLabelEn: 'Open Health Profile',
@@ -112,8 +112,8 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
       'اضغط هنا لفتح القائمة الجانبية الكاملة لكل الأدوات والعيادات والمحاكيات، وكمان تقدر تعيد تشغيل الإرشاد السريع ده في أي وقت.',
     descEn:
       'Tap here for the full side drawer with all tools, clinics, and simulators—and you can replay this spotlight guide anytime.',
-    tipAr: ' جاهز تبدأ رحلتك الآمنة مع دوايا!',
-    tipEn: ' You are all set to explore DAWAYA safely!',
+    tipAr: 'جاهز تبدأ رحلتك الآمنة مع دوايا!',
+    tipEn: 'You are all set to explore DAWAYA safely!',
     accentColor: '#10b981',
   },
 ];
@@ -136,14 +136,14 @@ export default function OnboardingTour() {
   const [stepIdx, setStepIdx] = useState(0);
   const [rect, setRect] = useState<TargetRect | null>(null);
   const [viewport, setViewport] = useState(() => ({
-    w: typeof window !== 'undefined' ? window.innerWidth : 1024,
-    h: typeof window !== 'undefined' ? window.innerHeight : 768,
+    w: typeof window !== 'undefined'? window.innerWidth : 1024,
+    h: typeof window !== 'undefined'? window.innerHeight : 768,
   }));
 
   // Auto-start Spotlight Guide once for first-time visitors on the Home page
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (pathname !== '/' || modalOpen) return;
+    if (pathname !== '/'|| modalOpen) return;
     try {
       if (localStorage.getItem(ONBOARDING_COMPLETED_KEY) === '1') return;
     } catch {
@@ -180,7 +180,7 @@ export default function OnboardingTour() {
   const isLastStep = stepIdx === SPOTLIGHT_STEPS.length - 1;
 
   const measureTarget = useCallback(() => {
-    if (typeof window === 'undefined' || !isOpen) return;
+    if (typeof window === 'undefined'|| !isOpen) return;
     setViewport({ w: window.innerWidth, h: window.innerHeight });
     const el = document.querySelector(currentStep.selector) as HTMLElement | null;
     if (!el) {
@@ -208,7 +208,7 @@ export default function OnboardingTour() {
       const r = el.getBoundingClientRect();
       const outOfView = r.top < 72 || r.bottom > window.innerHeight - 160;
       if (outOfView) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+        el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest'});
       }
     }
     measureTarget();
@@ -253,10 +253,10 @@ export default function OnboardingTour() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         completeAndClose();
-      } else if (e.key === (isAr ? 'ArrowLeft' : 'ArrowRight')) {
+      } else if (e.key === (isAr ? 'ArrowLeft': 'ArrowRight')) {
         e.preventDefault();
         handleNext();
-      } else if (e.key === (isAr ? 'ArrowRight' : 'ArrowLeft')) {
+      } else if (e.key === (isAr ? 'ArrowRight': 'ArrowLeft')) {
         e.preventDefault();
         handlePrev();
       }
@@ -277,7 +277,7 @@ export default function OnboardingTour() {
   const cardWidth = Math.min(370, viewport.w - 24);
   const approxCardHeight = 285;
   let cardStyle: React.CSSProperties;
-  let arrowSide: 'top' | 'bottom' | null = null;
+  let arrowSide: 'top'| 'bottom'| null = null;
   let arrowOffsetX = cardWidth / 2;
 
   if (rect) {
@@ -291,7 +291,7 @@ export default function OnboardingTour() {
     const targetCenterX = spotLeft + spotWidth / 2;
     const clampedLeft = Math.max(12, Math.min(viewport.w - cardWidth - 12, targetCenterX - cardWidth / 2));
     arrowOffsetX = Math.max(24, Math.min(cardWidth - 24, targetCenterX - clampedLeft));
-    arrowSide = placeBelow ? 'top' : 'bottom';
+    arrowSide = placeBelow ? 'top': 'bottom';
 
     cardStyle = {
       position: 'fixed',
@@ -322,8 +322,8 @@ export default function OnboardingTour() {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={isAr ? 'إرشاد سريع بالسبوتلايت في دوايا' : 'DAWAYA Interactive Spotlight Guide'}
-      dir={isAr ? 'rtl' : 'ltr'}
+      aria-label={isAr ? 'إرشاد سريع بالسبوتلايت في دوايا': 'DAWAYA Interactive Spotlight Guide'}
+      dir={isAr ? 'rtl': 'ltr'}
       style={{
         position: 'fixed',
         inset: 0,
@@ -348,7 +348,7 @@ export default function OnboardingTour() {
         style={{
           position: 'fixed',
           inset: 0,
-          background: rect ? 'transparent' : 'rgba(6, 15, 28, 0.78)',
+          background: rect ? 'transparent': 'rgba(6, 15, 28, 0.78)',
           backdropFilter: rect ? undefined : 'blur(5px)',
           zIndex: 10056,
         }}
@@ -385,7 +385,7 @@ export default function OnboardingTour() {
           border: `1.5px solid ${currentStep.accentColor}88`,
           boxShadow: '0 22px 50px rgba(0, 0, 0, 0.55)',
           padding: '18px 18px 16px',
-          animation: rect ? 'dawayaCardPop 0.24s ease' : undefined,
+          animation: rect ? 'dawayaCardPop 0.24s ease': undefined,
         }}
       >
         {/* Directional pointer arrow */}
@@ -394,22 +394,22 @@ export default function OnboardingTour() {
             aria-hidden="true"
             style={{
               position: 'absolute',
-              [arrowSide === 'top' ? 'top' : 'bottom']: '-8px',
+              [arrowSide === 'top'? 'top': 'bottom']: '-8px',
               left: `${arrowOffsetX - 7}px`,
               width: '14px',
               height: '14px',
-              background: arrowSide === 'top' ? '#0f172a' : '#1e293b',
-              borderTop: arrowSide === 'top' ? `1.5px solid ${currentStep.accentColor}88` : 'none',
-              borderLeft: arrowSide === 'top' ? `1.5px solid ${currentStep.accentColor}88` : 'none',
-              borderBottom: arrowSide === 'bottom' ? `1.5px solid ${currentStep.accentColor}88` : 'none',
-              borderRight: arrowSide === 'bottom' ? `1.5px solid ${currentStep.accentColor}88` : 'none',
+              background: arrowSide === 'top'? '#0f172a': '#1e293b',
+              borderTop: arrowSide === 'top'? `1.5px solid ${currentStep.accentColor}88`: 'none',
+              borderLeft: arrowSide === 'top'? `1.5px solid ${currentStep.accentColor}88`: 'none',
+              borderBottom: arrowSide === 'bottom'? `1.5px solid ${currentStep.accentColor}88`: 'none',
+              borderRight: arrowSide === 'bottom'? `1.5px solid ${currentStep.accentColor}88`: 'none',
               transform: 'rotate(45deg)',
             }}
           />
         )}
 
         {/* Top row: Badge + Step Counter + Skip */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '10px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '10px'}}>
           <span
             style={{
               display: 'inline-flex',
@@ -428,7 +428,7 @@ export default function OnboardingTour() {
             <span>{isAr ? currentStep.badgeAr : currentStep.badgeEn}</span>
           </span>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
             <span style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 800 }}>
               {stepIdx + 1} / {SPOTLIGHT_STEPS.length}
             </span>
@@ -446,7 +446,7 @@ export default function OnboardingTour() {
                 cursor: 'pointer',
               }}
             >
-              {isAr ? 'تخطي' : 'Skip'}
+              {isAr ? 'تخطي': 'Skip'}
             </button>
           </div>
         </div>
@@ -476,7 +476,7 @@ export default function OnboardingTour() {
         </div>
 
         {/* Progress Dots */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginBottom: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginBottom: '12px'}}>
           {SPOTLIGHT_STEPS.map((_, idx) => (
             <button
               key={idx}
@@ -484,7 +484,7 @@ export default function OnboardingTour() {
               aria-label={`Step ${idx + 1}`}
               onClick={() => setStepIdx(idx)}
               style={{
-                width: idx === stepIdx ? '22px' : '7px',
+                width: idx === stepIdx ? '22px': '7px',
                 height: '7px',
                 borderRadius: '999px',
                 border: 'none',
@@ -498,8 +498,8 @@ export default function OnboardingTour() {
         </div>
 
         {/* Footer Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap'}}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px'}}>
             {stepIdx > 0 && (
               <button
                 type="button"
@@ -515,7 +515,7 @@ export default function OnboardingTour() {
                   cursor: 'pointer',
                 }}
               >
-                {isAr ? 'السابق' : 'Back'}
+                {isAr ? 'السابق': 'Back'}
               </button>
             )}
             {currentStep.targetPath && (
@@ -554,8 +554,8 @@ export default function OnboardingTour() {
             }}
           >
             {isLastStep
-              ? isAr ? 'ابدأ الآن ✓' : 'Get Started ✓'
-              : isAr ? 'التالي ←' : 'Next →'}
+ ? isAr ? 'ابدأ الآن ✓': 'Get Started ✓'
+              : isAr ? 'التالي ←': 'Next →'}
           </button>
         </div>
       </div>

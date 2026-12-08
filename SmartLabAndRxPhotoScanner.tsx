@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { ChangeEvent, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -41,7 +42,7 @@ export const LAB_METRICS_CATALOG: LabMetricDef[] = [
     highMeaningAr: 'ارتفاع الهيموجلوبين قد ينتج عن التدخين، الجفاف، أو نقص الأكسجين المزمن.',
     normalMeaningAr: 'نسبة الهيموجلوبين ممتازة وتنقل الأكسجين لأنسجة الجسم بكفاءة.',
     targetClinicRoute: '/lab-clinic',
-    targetClinicLabelAr: '🔬 عيادة التحاليل والأنيميا',
+ targetClinicLabelAr: 'عيادة التحاليل والأنيميا',
   },
   {
     id: 'ferritin',
@@ -56,7 +57,7 @@ export const LAB_METRICS_CATALOG: LabMetricDef[] = [
     highMeaningAr: 'ارتفاع الفيريتين قد يحدث مع الالتهابات النشطة أو تشبع الحديد.',
     normalMeaningAr: 'مخزون الحديد مثالي لبصيلات الشعر والنشاط البدني (أفضل رقم للشعر فوق 50).',
     targetClinicRoute: '/hair-clinic',
-    targetClinicLabelAr: '💇‍♀️ عيادة الشعر ومخزون الحديد',
+ targetClinicLabelAr: '‍ عيادة الشعر ومخزون الحديد',
   },
   {
     id: 'hba1c',
@@ -72,7 +73,7 @@ export const LAB_METRICS_CATALOG: LabMetricDef[] = [
     normalMeaningAr: 'مستوى السكر التراكمي طبيعي تماماً ولا يوجد سكري.',
     targetClinicRoute: '/chronic-clinic',
     targetClinicNameAr: '',
-    targetClinicLabelAr: '🫀 عيادة السكر والباطنة',
+ targetClinicLabelAr: 'عيادة السكر والباطنة',
   } as any,
   {
     id: 'tsh',
@@ -87,7 +88,7 @@ export const LAB_METRICS_CATALOG: LabMetricDef[] = [
     highMeaningAr: 'ارتفاع TSH يشير إلى «كسل وخمول الغدة الدرقية» (زيادة وزن، خمول، برودة، إمساك، سقوط شعر).',
     normalMeaningAr: 'نشاط الغدة الدرقية متوازن ومثالي.',
     targetClinicRoute: '/chronic-clinic',
-    targetClinicLabelAr: '🦋 عيادة الغدة الدرقية والباطنة',
+ targetClinicLabelAr: 'عيادة الغدة الدرقية والباطنة',
   },
   {
     id: 'creatinine',
@@ -102,7 +103,7 @@ export const LAB_METRICS_CATALOG: LabMetricDef[] = [
     highMeaningAr: 'ارتفاع الكرياتينين يدل على إجهاد أو قصور في وظائف الكلى؛ أوقف المسكنات فوراً واحسب معدل فلترة الكلى (eGFR).',
     normalMeaningAr: 'وظيفة فلترة الكلى في النطاق الطبيعي الآمن.',
     targetClinicRoute: '/urology-clinic',
-    targetClinicLabelAr: '🧪 عيادة الكلى وحاسبة eGFR',
+ targetClinicLabelAr: 'عيادة الكلى وحاسبة eGFR',
   },
   {
     id: 'uric_acid',
@@ -117,7 +118,7 @@ export const LAB_METRICS_CATALOG: LabMetricDef[] = [
     highMeaningAr: 'ارتفاع حمض اليوريك يترسب في مفصل إصبع القدم الأكبر والكعب والكلى؛ اشرب 3 لتر ماء وقلل اللحوم الحمراء والمياه الغازية.',
     normalMeaningAr: 'مستوى حمض اليوريك طبيعي ومثالي للمفاصل والكلى.',
     targetClinicRoute: '/ortho-clinic',
-    targetClinicLabelAr: '🦴 عيادة العظام والنقرس',
+ targetClinicLabelAr: 'عيادة العظام والنقرس',
   },
   {
     id: 'vit_d',
@@ -132,7 +133,7 @@ export const LAB_METRICS_CATALOG: LabMetricDef[] = [
     highMeaningAr: 'ارتفاع زائد في فيتامين د (أوقف المكملات حتى لا يرتفع الكالسيوم في الدم والكلى).',
     normalMeaningAr: 'مستوى فيتامين د ممتاز لصحة العظام والمناعة.',
     targetClinicRoute: '/ortho-clinic',
-    targetClinicLabelAr: '🦴 عيادة العظام وفيتامين د',
+ targetClinicLabelAr: 'عيادة العظام وفيتامين د',
   },
   {
     id: 'alt',
@@ -147,7 +148,7 @@ export const LAB_METRICS_CATALOG: LabMetricDef[] = [
     highMeaningAr: 'ارتفاع إنزيم الكبد يدل على إجهاد خلايا الكبد (بسبب الكبد الدهني، بعض الأدوية والمسكنات، أو التهاب فيروسي).',
     normalMeaningAr: 'خلايا الكبد سليمة وإنزيماتها في المعدل الطبيعي.',
     targetClinicRoute: '/gastro-clinic',
-    targetClinicLabelAr: '🦠 عيادة الجهاز الهضمي والكبد',
+ targetClinicLabelAr: 'عيادة الجهاز الهضمي والكبد',
   },
 ];
 
@@ -175,7 +176,7 @@ export default function SmartLabAndRxPhotoScanner() {
   const [extractedMeds, setExtractedMeds] = useState<string[]>([]);
   const [photoError, setPhotoError] = useState<string | null>(null);
 
-  const applyPreset = (preset: 'anemia_thyroid' | 'diabetes_kidney' | 'all_normal') => {
+  const applyPreset = (preset: 'anemia_thyroid'| 'diabetes_kidney'| 'all_normal') => {
     if (preset === 'anemia_thyroid') {
       setValues({
         hb: '10.2',
@@ -243,7 +244,7 @@ export default function SmartLabAndRxPhotoScanner() {
       setAiSummaryText(isAr ? analysis.extractedSummaryAr : analysis.extractedSummaryEn);
       setExtractedMeds(
         (analysis.extractedPrescriptions || []).map(
-          (rx) => `${rx.medicineName} ${rx.prescribedDose ? `(${rx.prescribedDose})` : ''}`
+          (rx) => `${rx.medicineName} ${rx.prescribedDose ? `(${rx.prescribedDose})`: ''}`
         )
       );
     } catch {
@@ -261,7 +262,7 @@ export default function SmartLabAndRxPhotoScanner() {
     return LAB_METRICS_CATALOG.map((m) => {
       const raw = parseFloat(values[m.id] || '');
       const val = isNaN(raw) ? m.minNormal : raw;
-      let status: 'normal' | 'borderline' | 'critical' = 'normal';
+      let status: 'normal'| 'borderline'| 'critical'= 'normal';
       if (val < m.criticalLow || val > m.criticalHigh) {
         status = 'critical';
       } else if (val < m.minNormal || val > m.maxNormal) {
@@ -290,7 +291,7 @@ export default function SmartLabAndRxPhotoScanner() {
   const abnormalCount = evaluatedMetrics.filter((m) => m.status !== 'normal').length;
 
   return (
-    <main className="wrap" style={{ maxWidth: '1160px', margin: '0 auto', padding: '16px' }}>
+    <main className="wrap"style={{ maxWidth: '1160px', margin: '0 auto', padding: '16px'}}>
       {/* Hero Header */}
       <section
         className="card"
@@ -303,24 +304,24 @@ export default function SmartLabAndRxPhotoScanner() {
           boxShadow: '0 14px 32px rgba(13, 31, 56, 0.2)',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px' }}>
-          <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 800, color: '#dbeafe' }}>
-            📸 {tr(lang, 'الماسح الذكي لورق التحاليل والروشتات بالمؤشرات الملونة', 'Smart AI Lab Report & Prescription Photo Scanner')}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
+          <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 800, color: '#dbeafe'}}>
+ {tr(lang, 'الماسح الذكي لورق التحاليل والروشتات بالمؤشرات الملونة', 'Smart AI Lab Report & Prescription Photo Scanner')}
           </span>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            <Link to="/lab-clinic" className="btn small" style={{ background: 'rgba(255,255,255,0.18)', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '20px' }}>
-              🔬 {tr(lang, 'عيادة التحاليل الكاملة', 'Full Lab Clinic')}
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
+            <Link to="/lab-clinic"className="btn small"style={{ background: 'rgba(255,255,255,0.18)', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ {tr(lang, 'عيادة التحاليل الكاملة', 'Full Lab Clinic')}
             </Link>
-            <Link to="/prescription-radar" className="btn small" style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 900, textDecoration: 'none', borderRadius: '20px' }}>
-              📡 {tr(lang, 'رادار الروشتات', 'Prescription Radar')}
+            <Link to="/prescription-radar"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 900, textDecoration: 'none', borderRadius: '20px'}}>
+ {tr(lang, 'رادار الروشتات', 'Prescription Radar')}
             </Link>
           </div>
         </div>
 
-        <h1 style={{ fontSize: '1.95rem', fontWeight: 900, margin: '6px 0 8px', color: '#ffffff' }}>
-          {tr(lang, 'صوّر ورقة التحليل أو الروشتة بالكاميرا 👈 أو أدخل أرقامك لقراءتها بالألوان فوراً!', 'Snap Your Lab Report or Prescription — Or Enter Values for Instant Color-Coded Gauges')}
+        <h1 style={{ fontSize: '1.95rem', fontWeight: 900, margin: '6px 0 8px', color: '#ffffff'}}>
+ {tr(lang, 'صوّر ورقة التحليل أو الروشتة بالكاميرا أو أدخل أرقامك لقراءتها بالألوان فوراً!', 'Snap Your Lab Report or Prescription — Or Enter Values for Instant Color-Coded Gauges')}
         </h1>
-        <p style={{ margin: 0, opacity: 0.94, lineHeight: 1.65, maxWidth: '880px' }}>
+        <p style={{ margin: 0, opacity: 0.94, lineHeight: 1.65, maxWidth: '880px'}}>
           {tr(
             lang,
             'يقوم المحرك الذكي بقراءة صورة ورقة التحليل أو الروشتة، ويحول الأرقام المعقدة إلى مؤشرات بصرية ملونة (أخضر طبيعي، أصفر يحتاج متابعة، أحمر يستلزم تدخلاً طبياً) مع شرح كل رقم باللغة العربية البسيطة.',
@@ -347,18 +348,18 @@ export default function SmartLabAndRxPhotoScanner() {
           multiple
           accept="image/jpeg,image/png,image/webp,application/pdf"
           onChange={handlePhotoUpload}
-          style={{ display: 'none' }}
+          style={{ display: 'none'}}
         />
 
-        <div style={{ fontSize: '2.6rem', marginBottom: '6px' }}>📷📄</div>
+        <div style={{ fontSize: '2.6rem', marginBottom: '6px'}}><Icon name="camera"size={18} /></div>
         <h2 style={{ margin: '0 0 6px', color: '#0D1F38', fontSize: '1.25rem', fontWeight: 900 }}>
           {tr(lang, 'الخطوة ١: صوّر ورقة التحليل الطبي أو الروشتة بالموبايل', 'Step 1: Snap or Upload a Lab Report / Prescription Photo')}
         </h2>
-        <p className="small muted" style={{ maxWidth: '640px', margin: '0 auto 14px' }}>
+        <p className="small muted"style={{ maxWidth: '640px', margin: '0 auto 14px'}}>
           يدعم قراءة صور تحاليل الدم (CBC, TSH, HbA1c, Ferritin, Creatinine) وصور الروشتات الطبية واستخراج الأدوية منها تلقائياً.
         </p>
 
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap'}}>
           <button
             type="button"
             disabled={scanningPhoto}
@@ -374,32 +375,32 @@ export default function SmartLabAndRxPhotoScanner() {
               cursor: 'pointer',
             }}
           >
-            {scanningPhoto ? '⏳ جارٍ قراءة وتحليل الصورة بالذكاء الاصطناعي...' : '📸 افتح الكاميرا أو ارفع صورة التحليل / الروشتة'}
+ {scanningPhoto ? '⏳ جارٍ قراءة وتحليل الصورة بالذكاء الاصطناعي...': 'افتح الكاميرا أو ارفع صورة التحليل / الروشتة'}
           </button>
         </div>
 
         {photoError && (
           <div style={{ marginTop: '12px', padding: '10px 14px', borderRadius: '12px', background: '#fef3c7', color: '#92400e', fontWeight: 700 }}>
-            ℹ️ {photoError}
+ ℹ {photoError}
           </div>
         )}
 
         {photoPreviewUrl && (
-          <div style={{ marginTop: '18px', textAlign: 'right', background: '#ffffff', padding: '18px', borderRadius: '16px', border: '1.5px solid #93c5fd' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', alignItems: 'start' }}>
+          <div style={{ marginTop: '18px', textAlign: 'right', background: '#ffffff', padding: '18px', borderRadius: '16px', border: '1.5px solid #93c5fd'}}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', alignItems: 'start'}}>
               <div>
                 <img
                   src={photoPreviewUrl}
                   alt="صورة المستند المرفوع"
-                  style={{ width: '100%', maxHeight: '260px', objectFit: 'contain', borderRadius: '12px', border: '1px solid #cbd5e1' }}
+                  style={{ width: '100%', maxHeight: '260px', objectFit: 'contain', borderRadius: '12px', border: '1px solid #cbd5e1'}}
                 />
               </div>
               <div>
                 <h3 style={{ margin: '0 0 8px', color: '#0D1F38', fontWeight: 900 }}>
-                  ✨ نتيجة القراءة الذكية للصورة:
+ نتيجة القراءة الذكية للصورة:
                 </h3>
                 {aiSummaryText ? (
-                  <p style={{ whiteSpace: 'pre-line', lineHeight: 1.7, color: '#1e293b', margin: '0 0 12px' }}>
+                  <p style={{ whiteSpace: 'pre-line', lineHeight: 1.7, color: '#1e293b', margin: '0 0 12px'}}>
                     {aiSummaryText}
                   </p>
                 ) : (
@@ -407,28 +408,28 @@ export default function SmartLabAndRxPhotoScanner() {
                 )}
 
                 {extractedMeds.length > 0 && (
-                  <div style={{ background: '#f0fdf4', padding: '12px', borderRadius: '12px', border: '1px solid #86efac' }}>
-                    <strong style={{ color: '#166534', display: 'block', marginBottom: '6px' }}>
-                      💊 الأدوية المستخرجة من الصورة:
+                  <div style={{ background: '#f0fdf4', padding: '12px', borderRadius: '12px', border: '1px solid #86efac'}}>
+                    <strong style={{ color: '#166534', display: 'block', marginBottom: '6px'}}>
+ الأدوية المستخرجة من الصورة:
                     </strong>
                     <ul style={{ margin: '0 0 10px', paddingRight: '18px', color: '#0D1F38', fontWeight: 700 }}>
                       {extractedMeds.map((med, i) => (
                         <li key={i}>{med}</li>
                       ))}
                     </ul>
-                    <div className="row wrapRow" style={{ gap: '8px' }}>
+                    <div className="row wrapRow"style={{ gap: '8px'}}>
                       <a
                         href={`https://wa.me/?text=${encodeURIComponent(
                           (() => {
                             let area = '';
                             try {
                               const loc = JSON.parse(localStorage.getItem('dawaya_user_location_v1') || 'null');
-                              if (loc) area = [loc.districtVillage, loc.cityCenter].filter((x) => x && x !== 'all').join(' - ');
+                              if (loc) area = [loc.districtVillage, loc.cityCenter].filter((x) => x && x !== 'all').join('- ');
                             } catch {}
                             const lines = extractedMeds.map((m, idx) => `${idx + 1}. ${m}`).join('\n');
                             return isAr
-                              ? `السلام عليكم، أستفسر عن توفر أدوية هذه الروشتة كاملة عبر منصة دوايا:\n${lines}${area ? `\n📍 المنطقة / القرية: ${area}` : ''}\nبرجاء تأكيد توفر الأصناف، شكراً لحضرتك.`
-                              : `Hello, inquiring via DAWAYA about availability of this full prescription:\n${lines}${area ? `\n📍 Area: ${area}` : ''}`;
+ ? `السلام عليكم، أستفسر عن توفر أدوية هذه الروشتة كاملة عبر منصة دوايا:\n${lines}${area ? `\n المنطقة / القرية: ${area}`: ''}\nبرجاء تأكيد توفر الأصناف، شكراً لحضرتك.`
+ : `Hello, inquiring via DAWAYA about availability of this full prescription:\n${lines}${area ? `\n Area: ${area}`: ''}`;
                           })()
                         )}`}
                         target="_blank"
@@ -436,10 +437,10 @@ export default function SmartLabAndRxPhotoScanner() {
                         className="btn small"
                         style={{ background: '#16a34a', borderColor: '#16a34a', color: '#ffffff', fontWeight: 900 }}
                       >
-                        💬 {isAr ? 'اطلب أدوية الروشتة كاملة عبر واتساب' : 'Order Full Rx on WhatsApp'}
+ 💬 {isAr ? 'اطلب أدوية الروشتة كاملة عبر واتساب': 'Order Full Rx on WhatsApp'}
                       </a>
-                      <Link to="/partners?tab=nearby" className="btn small ghost" style={{ fontWeight: 800 }}>
-                        🛵 {isAr ? 'اختر أقرب صيدلية في قريتك' : 'Choose Nearest Pharmacy'}
+                      <Link to="/partners?tab=nearby"className="btn small ghost"style={{ fontWeight: 800 }}>
+ {isAr ? 'اختر أقرب صيدلية في قريتك': 'Choose Nearest Pharmacy'}
                       </Link>
                     </div>
                   </div>
@@ -451,42 +452,42 @@ export default function SmartLabAndRxPhotoScanner() {
       </section>
 
       {/* Interactive Color-Coded Lab Gauges */}
-      <section className="card" style={{ borderRadius: '20px', padding: '22px', border: '1.5px solid #cbd5e1', marginBottom: '22px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '14px' }}>
+      <section className="card"style={{ borderRadius: '20px', padding: '22px', border: '1.5px solid #cbd5e1', marginBottom: '22px'}}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '14px'}}>
           <div>
             <h2 style={{ margin: '0 0 4px', color: '#0D1F38', fontSize: '1.3rem', fontWeight: 900 }}>
-              📊 المؤشرات البصرية الملونة لأهم 8 تحاليل طبية (غيّر أي رقم لترى النتيجة فوراً!)
+ المؤشرات البصرية الملونة لأهم 8 تحاليل طبية (غيّر أي رقم لترى النتيجة فوراً!)
             </h2>
-            <p className="small muted" style={{ margin: 0 }}>
+            <p className="small muted"style={{ margin: 0 }}>
               ملخص تقريرك الحالي: يوجد <b>{abnormalCount}</b> مؤشرات خارج النطاق الطبيعي تحتاج انتباهك.
             </p>
           </div>
 
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '16px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '16px'}}>
           {evaluatedMetrics.map((m) => {
             const badgeBg =
-              m.status === 'critical' ? '#fee2e2' : m.status === 'borderline' ? '#fef3c7' : '#dcfce7';
+              m.status === 'critical'? '#fee2e2': m.status === 'borderline'? '#fef3c7': '#dcfce7';
             const badgeColor =
-              m.status === 'critical' ? '#991b1b' : m.status === 'borderline' ? '#92400e' : '#166534';
+              m.status === 'critical'? '#991b1b': m.status === 'borderline'? '#92400e': '#166534';
             const barColor =
-              m.status === 'critical' ? '#dc2626' : m.status === 'borderline' ? '#f59e0b' : '#16a34a';
+              m.status === 'critical'? '#dc2626': m.status === 'borderline'? '#f59e0b': '#16a34a';
 
             return (
               <div
                 key={m.id}
                 style={{
                   borderRadius: '16px',
-                  border: `2px solid ${m.status === 'normal' ? '#bbf7d0' : m.status === 'borderline' ? '#fde68a' : '#fecaca'}`,
+                  border: `2px solid ${m.status === 'normal'? '#bbf7d0': m.status === 'borderline'? '#fde68a': '#fecaca'}`,
                   background: '#ffffff',
                   padding: '16px',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '8px'}}>
                   <div>
-                    <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#64748b' }}>{m.code}</div>
-                    <strong style={{ color: '#0D1F38', fontSize: '0.98rem' }}>{m.nameAr}</strong>
+                    <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#64748b'}}>{m.code}</div>
+                    <strong style={{ color: '#0D1F38', fontSize: '0.98rem'}}>{m.nameAr}</strong>
                   </div>
                   <span
                     style={{
@@ -499,16 +500,16 @@ export default function SmartLabAndRxPhotoScanner() {
                     }}
                   >
                     {m.status === 'normal'
-                      ? '🟢 طبيعي'
+ ? 'طبيعي'
                       : m.isLow
-                      ? '🔴 منخفض عن الطبيعي'
-                      : '🔴 مرتفع عن الطبيعي'}
+ ? 'منخفض عن الطبيعي'
+ : 'مرتفع عن الطبيعي'}
                   </span>
                 </div>
 
                 {/* Numeric Input + Normal Range */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '10px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '10px'}}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px'}}>
                     <input
                       type="number"
                       step="0.1"
@@ -525,7 +526,7 @@ export default function SmartLabAndRxPhotoScanner() {
                         textAlign: 'center',
                       }}
                     />
-                    <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#475569' }}>{m.unit}</span>
+                    <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#475569'}}>{m.unit}</span>
                   </div>
                   <div style={{ fontSize: '0.78rem', color: '#475569', fontWeight: 700 }}>
                     المعدل الطبيعي: <b>{m.minNormal} – {m.maxNormal}</b> {m.unit}
@@ -563,10 +564,10 @@ export default function SmartLabAndRxPhotoScanner() {
                   {m.meaningAr}
                 </p>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
                   <Link
                     to={m.targetClinicRoute}
-                    style={{ fontSize: '0.82rem', fontWeight: 900, color: '#138866', textDecoration: 'none' }}
+                    style={{ fontSize: '0.82rem', fontWeight: 900, color: '#138866', textDecoration: 'none'}}
                   >
                     {m.targetClinicLabelAr} ←
                   </Link>
@@ -574,9 +575,9 @@ export default function SmartLabAndRxPhotoScanner() {
                     type="button"
                     className="chip"
                     onClick={() => speakText(`${m.nameAr}: الرقم ${m.val} ${m.unit}. ${m.meaningAr}`, lang)}
-                    style={{ fontSize: '0.75rem', padding: '3px 8px' }}
+                    style={{ fontSize: '0.75rem', padding: '3px 8px'}}
                   >
-                    🔊
+ 🔊
                   </button>
                 </div>
               </div>

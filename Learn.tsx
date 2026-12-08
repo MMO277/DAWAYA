@@ -20,7 +20,7 @@ import { PrePostAssessmentModal } from './PrePostAssessmentModal';
 const KEY = 'amr-learn-done';
 
 function getStorageKey(uid?: string | null): string {
-  return uid ? `${KEY}_${uid}` : KEY;
+  return uid ? `${KEY}_${uid}`: KEY;
 }
 
 function loadDone(uid?: string | null): string[] {
@@ -193,16 +193,16 @@ export default function Learn() {
       </p>
 
       <div>
-        <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Learn progress">
-          <span style={{ width: `${pct}%` }} />
+        <div className="progress"role="progressbar"aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Learn progress">
+          <span style={{ width: `${pct}%`}} />
         </div>
         <p className="small muted">{L('المكتمل', 'Completed', 'Terminé', 'Completado', 'Abgeschlossen')} {done.length} / {STEPS.length}</p>
       </div>
 
-      <div className="chips" role="tablist">
+      <div className="chips"role="tablist">
         {STEPS.map((s, k) => (
-          <button key={s.id} className={`chip ${k === idx ? 'on' : ''}`} onClick={() => setIdx(k)} aria-current={k === idx}>
-            {done.includes(s.id) ? '✓ ' : ''}{k + 1}
+          <button key={s.id} className={`chip ${k === idx ? 'on': ''}`} onClick={() => setIdx(k)} aria-current={k === idx}>
+ {done.includes(s.id) ? '✓ ': ''}{k + 1}
           </button>
         ))}
       </div>
@@ -215,7 +215,7 @@ export default function Learn() {
         <p>{pick(step.check.q, lang)}</p>
         <div className="options">
           {step.check.options.map((o, k) => {
-            const cls = sel === null ? '' : k === step.check.answer ? 'right' : k === sel ? 'bad' : '';
+            const cls = sel === null ? '': k === step.check.answer ? 'right': k === sel ? 'bad': '';
             return (
               <button key={k} className={`opt ${cls}`} disabled={sel !== null} onClick={() => choose(k)}>
                 {pick(o, lang)}
@@ -229,15 +229,15 @@ export default function Learn() {
         <ul className="srclist small">
           {step.sources.map((s) => (
             <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>
-              {s.publisher && <span className="muted"> – {s.publisher}{s.date ? `, ${s.date}` : ''}</span>}
+              <a href={s.url} target="_blank"rel="noopener noreferrer">{s.title}</a>
+              {s.publisher && <span className="muted"> – {s.publisher}{s.date ? `, ${s.date}`: ''}</span>}
             </li>
           ))}
         </ul>
 
         <div className="row wrapRow">
-          {idx > 0 && <button className="btn ghost" onClick={() => setIdx(idx - 1)}>{L('السابق', 'Previous', 'Précédent', 'Anterior', 'Zurück')}</button>}
-          {idx < STEPS.length - 1 && <button className="btn" onClick={() => setIdx(idx + 1)}>{L('التالي', 'Next', 'Suivant', 'Siguiente', 'Weiter')}</button>}
+          {idx > 0 && <button className="btn ghost"onClick={() => setIdx(idx - 1)}>{L('السابق', 'Previous', 'Précédent', 'Anterior', 'Zurück')}</button>}
+          {idx < STEPS.length - 1 && <button className="btn"onClick={() => setIdx(idx + 1)}>{L('التالي', 'Next', 'Suivant', 'Siguiente', 'Weiter')}</button>}
         </div>
       </article>
 
@@ -257,7 +257,7 @@ export default function Learn() {
           </Link>
         </div>
       )}
-      <button className="btn ghost small" onClick={reset}>
+      <button className="btn ghost small"onClick={reset}>
         {L('إعادة الضبط', 'Reset progress', 'Réinitialiser la progression', 'Reiniciar progreso', 'Fortschritt zurücksetzen')}
       </button>
       <Disclaimer />

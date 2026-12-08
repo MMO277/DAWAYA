@@ -71,17 +71,17 @@ export interface CustomNpcDef {
 export interface MicroscopeMiniGameConfig {
   specimenId: string;
   specimenTitle: Bilingual;
-  gramStainType: 'gram_pos_cocci' | 'gram_neg_rods' | 'viral_no_bacteria' | 'skin_contaminant';
-  targetMagnification: '40x' | '100x';
+  gramStainType: 'gram_pos_cocci'| 'gram_neg_rods'| 'viral_no_bacteria'| 'skin_contaminant';
+  targetMagnification: '40x'| '100x';
   targetFocusRange: [number, number];
   findingSummary: Bilingual;
 }
 
 export interface AstSusceptibilityRow {
   antibiotic: Bilingual;
-  awareCategory: 'Access' | 'Watch' | 'Reserve';
+  awareCategory: 'Access'| 'Watch'| 'Reserve';
   mic: string;
-  result: 'S' | 'I' | 'R';
+  result: 'S'| 'I'| 'R';
   note: Bilingual;
 }
 
@@ -277,10 +277,10 @@ function createCartoonCharacter(
   const ringGeo = new THREE.RingGeometry(0.45, 0.62, lowGraphics ? 16 : 24);
   ringGeo.rotateX(-Math.PI / 2);
   const ringMat = new THREE.MeshBasicMaterial({
-    color: hatType === 'player' ? 0x38bdf8 : 0x22d3ee,
+    color: hatType === 'player'? 0x38bdf8 : 0x22d3ee,
     side: THREE.DoubleSide,
     transparent: true,
-    opacity: hatType === 'player' ? 0.55 : 0.28,
+    opacity: hatType === 'player'? 0.55 : 0.28,
   });
   const highlightRing = new THREE.Mesh(ringGeo, ringMat);
   highlightRing.position.y = 0.02;
@@ -368,7 +368,7 @@ function createCartoonCharacter(
     stetho.rotation.x = Math.PI / 2;
     stetho.position.set(0, -0.28, 0.05);
     headGroup.add(stetho);
-  } else if (hatType === 'lab_goggles' || hatType === 'pharmacist_glasses') {
+  } else if (hatType === 'lab_goggles'|| hatType === 'pharmacist_glasses') {
     const goggleFrame = new THREE.Mesh(
       new THREE.BoxGeometry(0.36, 0.1, 0.08),
       new THREE.MeshLambertMaterial({ color: 0x38bdf8 })
@@ -756,10 +756,10 @@ export function buildCustomWorldScene(
     addFloorZone(-5.2, 3.2, 5.2, 4.2, 0xe0e7ff);
     addFloorZone(5.2, 3.2, 5.2, 4.2, 0xd1fae5);
 
-    addStationSign(-4.5, 3.1, -7.7, 0, 'محطة المجهر وصبغة جرام', 'Microscope & Gram Stain', '#0369a1', '#38bdf8', '🔬');
-    addStationSign(4.5, 3.1, -7.7, 0, 'الحاضنة ومزارع البكتيريا', 'Incubator & Agar Cultures', '#0f766e', '#2dd4bf', '🧫');
-    addStationSign(-9.7, 3.1, 3.2, Math.PI / 2, 'استقبال العينات والسلامة الحيوية', 'Sample Reception & Biosafety', '#3730a3', '#818cf8', '🧪');
-    addStationSign(9.7, 3.1, 3.2, -Math.PI / 2, 'تقارير الحساسية الدوائية AST', 'AST Susceptibility & Stewardship', '#065f46', '#34d399', '📊');
+ addStationSign(-4.5, 3.1, -7.7, 0, 'محطة المجهر وصبغة جرام', 'Microscope & Gram Stain', '#0369a1', '#38bdf8', '');
+ addStationSign(4.5, 3.1, -7.7, 0, 'الحاضنة ومزارع البكتيريا', 'Incubator & Agar Cultures', '#0f766e', '#2dd4bf', '');
+ addStationSign(-9.7, 3.1, 3.2, Math.PI / 2, 'استقبال العينات والسلامة الحيوية', 'Sample Reception & Biosafety', '#3730a3', '#818cf8', '');
+ addStationSign(9.7, 3.1, 3.2, -Math.PI / 2, 'تقارير الحساسية الدوائية AST', 'AST Susceptibility & Stewardship', '#065f46', '#34d399', '');
 
     const microBench = new THREE.Mesh(
       new THREE.BoxGeometry(3.2, 0.95, 1.2),
@@ -825,10 +825,10 @@ export function buildCustomWorldScene(
     addFloorZone(-5.4, 3.2, 5.2, 4.4, 0xffedd5);
     addFloorZone(5.4, 3.2, 5.2, 4.4, 0xd1fae5);
 
-    addStationSign(-4.5, 3.1, -7.7, 0, 'فرز الطوارئ وعلامات الإنذار', 'ED Triage & Red Flags', '#991b1b', '#f87171', '🚨');
-    addStationSign(4.5, 3.1, -7.7, 0, 'استشارة أخصائي الطوارئ', 'ER Attending Consult', '#1e3a8a', '#60a5fa', '👨‍⚕️');
-    addStationSign(-9.7, 3.1, 3.2, Math.PI / 2, 'عنبر الطوارئ وأسرّة الملاحظة', 'ER Patient Bays 1 & 2', '#9a3412', '#fb923c', '🛌');
-    addStationSign(9.7, 3.1, 3.2, -Math.PI / 2, 'سلامة الحساسية ومكافحة العدوى', 'Allergy & IPC Safety Hub', '#065f46', '#34d399', '🛡️');
+ addStationSign(-4.5, 3.1, -7.7, 0, 'فرز الطوارئ وعلامات الإنذار', 'ED Triage & Red Flags', '#991b1b', '#f87171', '');
+ addStationSign(4.5, 3.1, -7.7, 0, 'استشارة أخصائي الطوارئ', 'ER Attending Consult', '#1e3a8a', '#60a5fa', '‍');
+ addStationSign(-9.7, 3.1, 3.2, Math.PI / 2, 'عنبر الطوارئ وأسرّة الملاحظة', 'ER Patient Bays 1 & 2', '#9a3412', '#fb923c', '');
+ addStationSign(9.7, 3.1, 3.2, -Math.PI / 2, 'سلامة الحساسية ومكافحة العدوى', 'Allergy & IPC Safety Hub', '#065f46', '#34d399', '');
 
     const triageDesk = new THREE.Mesh(
       new THREE.BoxGeometry(3.0, 1.05, 1.2),
@@ -894,10 +894,10 @@ export function buildCustomWorldScene(
     addFloorZone(-5.4, 3.2, 5.2, 4.4, 0xfef3c7);
     addFloorZone(5.4, 3.2, 5.2, 4.4, 0xd1fae5);
 
-    addStationSign(-4.5, 3.1, -7.7, 0, 'أكاديمية التمريض والتسليم SBAR', 'Nursing Station & SBAR Podium', '#0f766e', '#2dd4bf', '👩‍⚕️');
-    addStationSign(4.5, 3.1, -7.7, 0, 'نظافة اليدين ومعدات الوقاية PPE', 'Hand Hygiene & PPE Skills Zone', '#0369a1', '#38bdf8', '🧴');
-    addStationSign(-9.7, 3.1, 3.2, Math.PI / 2, 'سرير المحاكاة ومنع السقوط', 'Simulated Bed & Fall Safety', '#b45309', '#fbbf24', '🛌');
-    addStationSign(9.7, 3.1, 3.2, -Math.PI / 2, 'سلامة الدواء والحساسية والعينات', 'Med Safety, Allergy & Specimens', '#065f46', '#34d399', '💊');
+ addStationSign(-4.5, 3.1, -7.7, 0, 'أكاديمية التمريض والتسليم SBAR', 'Nursing Station & SBAR Podium', '#0f766e', '#2dd4bf', '‍');
+ addStationSign(4.5, 3.1, -7.7, 0, 'نظافة اليدين ومعدات الوقاية PPE', 'Hand Hygiene & PPE Skills Zone', '#0369a1', '#38bdf8', '');
+ addStationSign(-9.7, 3.1, 3.2, Math.PI / 2, 'سرير المحاكاة ومنع السقوط', 'Simulated Bed & Fall Safety', '#b45309', '#fbbf24', '');
+ addStationSign(9.7, 3.1, 3.2, -Math.PI / 2, 'سلامة الدواء والحساسية والعينات', 'Med Safety, Allergy & Specimens', '#065f46', '#34d399', '');
 
     // Nursing Reception & SBAR Podium (Top-Left)
     const naDesk = new THREE.Mesh(
@@ -956,10 +956,10 @@ export function buildCustomWorldScene(
     addFloorZone(-5.4, 3.2, 5.2, 4.4, 0xfef3c7);
     addFloorZone(5.4, 3.2, 5.2, 4.4, 0xd1fae5);
 
-    addStationSign(-4.5, 3.1, -7.7, 0, 'لوحة الأدلة الجنائية الطبية', 'Clinical Evidence & Timeline Board', '#312e81', '#818cf8', '🕵️');
-    addStationSign(4.5, 3.1, -7.7, 0, 'أرشيف المختبر والعينات', 'Microbiology & Sample Archive', '#0369a1', '#38bdf8', '🔬');
-    addStationSign(-9.7, 3.1, 3.2, Math.PI / 2, 'مسرح الفحص السريري والأدوات', 'Ward Scene & Equipment Trace', '#9a3412', '#fbbf24', '🛏️');
-    addStationSign(9.7, 3.1, 3.2, -Math.PI / 2, 'تدقيق سجلات الأدوية والحساسية', 'MAR Chart & Allergy Audit', '#065f46', '#34d399', '📋');
+ addStationSign(-4.5, 3.1, -7.7, 0, 'لوحة الأدلة الجنائية الطبية', 'Clinical Evidence & Timeline Board', '#312e81', '#818cf8', '');
+ addStationSign(4.5, 3.1, -7.7, 0, 'أرشيف المختبر والعينات', 'Microbiology & Sample Archive', '#0369a1', '#38bdf8', '');
+ addStationSign(-9.7, 3.1, 3.2, Math.PI / 2, 'مسرح الفحص السريري والأدوات', 'Ward Scene & Equipment Trace', '#9a3412', '#fbbf24', '');
+ addStationSign(9.7, 3.1, 3.2, -Math.PI / 2, 'تدقيق سجلات الأدوية والحساسية', 'MAR Chart & Allergy Audit', '#065f46', '#34d399', '');
 
     // Detective Command Desk & Evidence Board (Top-Left)
     const detDesk = new THREE.Mesh(
@@ -1012,15 +1012,15 @@ export function buildCustomWorldScene(
     addFloorZone(0, 0.0, 17.5, 4.2, 0xe0e7ff);
     addFloorZone(0, -4.6, 17.5, 4.2, 0xd1fae5);
 
-    addStationSign(-4.6, 3.1, -7.7, 0, 'غرفة ٣: فرز النفايات وبوابة الخروج', 'Room 3: Waste & Exit Vault', '#065f46', '#34d399', '🚪');
-    addStationSign(4.6, 3.1, -7.7, 0, 'بروتوكول أمان المختبر النهائي', 'Master Safety Protocol', '#0f766e', '#2dd4bf', '🔐');
-    addStationSign(-9.7, 3.1, 0.0, Math.PI / 2, 'غرفة ٢: فحص العينات والاحتواء', 'Room 2: Specimen & Containment', '#3730a3', '#818cf8', '🧪');
-    addStationSign(9.7, 3.1, 4.4, -Math.PI / 2, 'غرفة ١: غرفة التعقيم ومعدات الوقاية', 'Room 1: Hygiene & PPE Airlock', '#0369a1', '#38bdf8', '🧤');
-  addStationSign(0, 3.55, -15.0, 0, 'المستشفى الرئيسي - الممر الطبي', 'MAIN HOSPITAL • CLINICAL CORRIDOR', '#0f172a', '#67e8f9', '🏥');
-  addStationSign(-9.7, 3.0, -10.2, Math.PI / 2, 'غرفة الأشعة', 'Radiology', '#1d4ed8', '#93c5fd', '🩻');
-  addStationSign(9.7, 3.0, -10.2, -Math.PI / 2, 'غرفة الإجراءات', 'Treatment Room', '#0f766e', '#5eead4', '🩺');
-  addStationSign(-9.7, 3.0, -13.5, Math.PI / 2, 'جناح المرضى', 'Patient Wing', '#0369a1', '#7dd3fc', '🛏️');
-  addStationSign(9.7, 3.0, -13.5, -Math.PI / 2, 'المختبر المركزي', 'Central Laboratory', '#065f46', '#6ee7b7', '🧪');
+ addStationSign(-4.6, 3.1, -7.7, 0, 'غرفة ٣: فرز النفايات وبوابة الخروج', 'Room 3: Waste & Exit Vault', '#065f46', '#34d399', '');
+ addStationSign(4.6, 3.1, -7.7, 0, 'بروتوكول أمان المختبر النهائي', 'Master Safety Protocol', '#0f766e', '#2dd4bf', '');
+ addStationSign(-9.7, 3.1, 0.0, Math.PI / 2, 'غرفة ٢: فحص العينات والاحتواء', 'Room 2: Specimen & Containment', '#3730a3', '#818cf8', '');
+ addStationSign(9.7, 3.1, 4.4, -Math.PI / 2, 'غرفة ١: غرفة التعقيم ومعدات الوقاية', 'Room 1: Hygiene & PPE Airlock', '#0369a1', '#38bdf8', '');
+ addStationSign(0, 3.55, -15.0, 0, 'المستشفى الرئيسي - الممر الطبي', 'MAIN HOSPITAL • CLINICAL CORRIDOR', '#0f172a', '#67e8f9', '');
+ addStationSign(-9.7, 3.0, -10.2, Math.PI / 2, 'غرفة الأشعة', 'Radiology', '#1d4ed8', '#93c5fd', '');
+ addStationSign(9.7, 3.0, -10.2, -Math.PI / 2, 'غرفة الإجراءات', 'Treatment Room', '#0f766e', '#5eead4', '');
+ addStationSign(-9.7, 3.0, -13.5, Math.PI / 2, 'جناح المرضى', 'Patient Wing', '#0369a1', '#7dd3fc', '');
+ addStationSign(9.7, 3.0, -13.5, -Math.PI / 2, 'المختبر المركزي', 'Central Laboratory', '#065f46', '#6ee7b7', '');
 
     const buildPartitionWithLaserGate = (zCoord: number) => {
       const partMat = new THREE.MeshLambertMaterial({ color: 0x334155 });
@@ -1110,7 +1110,7 @@ export function buildCustomWorldScene(
   }
 
   const playerRig = createCartoonCharacter(0x0284c7, 0xffffff, 0xf6d0b1, 'player', Math.PI, lowGraphics);
-  playerRig.root.position.set(0, 0, preset === 'escape_lab' ? 4.8 : 1.5);
+  playerRig.root.position.set(0, 0, preset === 'escape_lab'? 4.8 : 1.5);
   playerRig.root.rotation.y = Math.PI;
   scene.add(playerRig.root);
 
@@ -1226,7 +1226,7 @@ export function updateCustomSceneAnimations(
   nearestNpcId: string | null,
   nearestPropId: string | null,
   activeSpeakerId: string | null,
-  npcReaction: 'idle' | 'optimal' | 'caution',
+  npcReaction: 'idle'| 'optimal'| 'caution',
   isPlayerMoving: boolean,
   reducedMotion: boolean,
   elapsedTime: number

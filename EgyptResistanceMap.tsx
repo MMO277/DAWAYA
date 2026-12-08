@@ -3,16 +3,16 @@ import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
 import { Bi, pick, tr } from './types';
 
-type RegionId = 'delta' | 'cairo' | 'alex' | 'canal' | 'upper';
-type MobileTab = 'radar' | 'bacteria' | 'guide';
+type RegionId = 'delta'| 'cairo'| 'alex'| 'canal'| 'upper';
+type MobileTab = 'radar'| 'bacteria'| 'guide';
 
 interface PathogenMetric {
   id: string;
   name: string;
-  shape: 'rod' | 'cocci' | 'cluster';
+  shape: 'rod'| 'cocci'| 'cluster';
   antibiotic: Bi;
   base2026: number;
-  whoClass: 'Access' | 'Watch' | 'Reserve';
+  whoClass: 'Access'| 'Watch'| 'Reserve';
 }
 
 interface RadarAxis {
@@ -66,23 +66,23 @@ const YEAR_FACTORS: Record<number, number> = {
 
 const EGYPT_UNIFIED_TERRITORY_PATH =
   // Start at Salloum (25.16E, 31.55N) -> Mediterranean Coast Eastward
-  'M 61,47 L 85,49 L 118,54 L 145,59 L 166,64 L 184,58 L 196,49 L 210,45 L 228,48 L 243,49 ' +
+  'M 61,47 L 85,49 L 118,54 L 145,59 L 166,64 L 184,58 L 196,49 L 210,45 L 228,48 L 243,49 '+
   // Port Said (32.30E, 31.26N) -> North Sinai Coast (Lake Bardawil, Arish, Rafah 34.25E, 31.30N)
-  'L 264,56 L 288,58 L 306,59 L 320,55 ' +
+  'L 264,56 L 288,58 L 306,59 L 320,55 '+
   // Eastern Border (Rafah -> Taba 34.89E, 29.49N)
-  'L 338,107 ' +
+  'L 338,107 '+
   // Gulf of Aqaba Western Shore (Taba -> Nuweiba -> Dahab -> Nabq -> Ras Mohammed 34.25E, 27.73N)
-  'L 331,128 L 327,142 L 320,158 ' +
+  'L 331,128 L 327,142 L 320,158 '+
   // Gulf of Suez Eastern Shore UP to Suez City (Ras Mohammed -> El-Tor -> Ras Sudr -> Suez 32.55E, 29.96N)
-  'L 304,136 L 286,112 L 271,94 ' +
+  'L 304,136 L 286,112 L 271,94 '+
   // Gulf of Suez Western Shore DOWN (Ain Sokhna -> Zafarana -> Ras Gharib -> Hurghada 33.81E, 27.25N)
-  'L 265,96 L 274,118 L 288,144 L 307,172 ' +
+  'L 265,96 L 274,118 L 288,144 L 307,172 '+
   // Red Sea Coast Southward (Safaga -> Quseir -> Marsa Alam -> Ras Banas 35.78E, 23.91N)
-  'L 318,192 L 336,225 L 363,269 L 355,274 ' +
+  'L 318,192 L 336,225 L 363,269 L 355,274 '+
   // SHALATEEN, ABU RAMAD & HALAYEB TRIANGLE down to Ras Hadarba (36.86E, 22.00N)
-  'L 377,298 L 394,324 ' +
+  'L 377,298 L 394,324 '+
   // Southern 22°N International Border (Ras Hadarba -> Halaib Southern Border -> Bir Tawil / 22°N Line -> Lake Nasser -> Jebel Uweinat 25.00E, 22.00N)
-  'L 334,324 L 324,332 L 311,332 L 304,324 L 235,324 L 228,330 L 221,324 L 56,324 ' +
+  'L 334,324 L 324,332 L 311,332 L 304,324 L 235,324 L 228,330 L 221,324 L 56,324 '+
   // Western 25°E Border Northward (Jebel Uweinat -> Gilf Kebir -> Great Sand Sea -> Siwa Oasis Curve -> Jaghbub -> Salloum)
   'L 56,195 L 54,158 L 46,125 L 52,102 L 58,76 Z';
 
@@ -190,12 +190,12 @@ const REGIONS: RegionSpec[] = [
       },
     ],
     radar: [
-      { key: 'ceph3', label: { ar: 'سيفالوسبورينات ج3', en: '3rd-Gen Ceph', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G' }, shortLabel: { ar: 'سيفالوسبورين', en: 'Ceph 3G', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G' }, base2026: 68 },
-      { key: 'pen', label: { ar: 'بنسلينات وأموكسيسيلين', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline' }, shortLabel: { ar: 'بنسلينات', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline' }, base2026: 74 },
-      { key: 'fq', label: { ar: 'فلوروكينولونات', en: 'Fluoroquinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone' }, shortLabel: { ar: 'كينولونات', en: 'Quinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone' }, base2026: 59 },
-      { key: 'mac', label: { ar: 'ماكروليدات (أزيثرومايسين)', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide' }, shortLabel: { ar: 'ماكروليدات', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide' }, base2026: 57 },
-      { key: 'amino', label: { ar: 'أمينوجليكوزيدات', en: 'Aminoglycosides', fr: 'Aminosides', es: 'Aminoglucósidos', de: 'Aminoglykoside' }, shortLabel: { ar: 'أمينوجليكوزيد', en: 'Aminoglyc.', fr: 'Aminosides', es: 'Aminogluc.', de: 'Aminoglyk.' }, base2026: 42 },
-      { key: 'carb', label: { ar: 'كاربابينيمات (ملاذ أخير)', en: 'Carbapenems', fr: 'Carbapénèmes', es: 'Carbapenémicos', de: 'Carbapeneme' }, shortLabel: { ar: 'كاربابينيم', en: 'Carbapenem', fr: 'Carbapénème', es: 'Carbapenem', de: 'Carbapenem' }, base2026: 29 },
+      { key: 'ceph3', label: { ar: 'سيفالوسبورينات ج3', en: '3rd-Gen Ceph', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G'}, shortLabel: { ar: 'سيفالوسبورين', en: 'Ceph 3G', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G'}, base2026: 68 },
+      { key: 'pen', label: { ar: 'بنسلينات وأموكسيسيلين', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline'}, shortLabel: { ar: 'بنسلينات', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline'}, base2026: 74 },
+      { key: 'fq', label: { ar: 'فلوروكينولونات', en: 'Fluoroquinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone'}, shortLabel: { ar: 'كينولونات', en: 'Quinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone'}, base2026: 59 },
+      { key: 'mac', label: { ar: 'ماكروليدات (أزيثرومايسين)', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide'}, shortLabel: { ar: 'ماكروليدات', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide'}, base2026: 57 },
+      { key: 'amino', label: { ar: 'أمينوجليكوزيدات', en: 'Aminoglycosides', fr: 'Aminosides', es: 'Aminoglucósidos', de: 'Aminoglykoside'}, shortLabel: { ar: 'أمينوجليكوزيد', en: 'Aminoglyc.', fr: 'Aminosides', es: 'Aminogluc.', de: 'Aminoglyk.'}, base2026: 42 },
+      { key: 'carb', label: { ar: 'كاربابينيمات (ملاذ أخير)', en: 'Carbapenems', fr: 'Carbapénèmes', es: 'Carbapenémicos', de: 'Carbapeneme'}, shortLabel: { ar: 'كاربابينيم', en: 'Carbapenem', fr: 'Carbapénème', es: 'Carbapenem', de: 'Carbapenem'}, base2026: 29 },
     ],
   },
   {
@@ -301,12 +301,12 @@ const REGIONS: RegionSpec[] = [
       },
     ],
     radar: [
-      { key: 'ceph3', label: { ar: 'سيفالوسبورينات ج3', en: '3rd-Gen Ceph', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G' }, shortLabel: { ar: 'سيفالوسبورين', en: 'Ceph 3G', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G' }, base2026: 73 },
-      { key: 'pen', label: { ar: 'بنسلينات وأموكسيسيلين', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline' }, shortLabel: { ar: 'بنسلينات', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline' }, base2026: 78 },
-      { key: 'fq', label: { ar: 'فلوروكينولونات', en: 'Fluoroquinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone' }, shortLabel: { ar: 'كينولونات', en: 'Quinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone' }, base2026: 65 },
-      { key: 'mac', label: { ar: 'ماكروليدات (أزيثرومايسين)', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide' }, shortLabel: { ar: 'ماكروليدات', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide' }, base2026: 66 },
-      { key: 'amino', label: { ar: 'أمينوجليكوزيدات', en: 'Aminoglycosides', fr: 'Aminosides', es: 'Aminoglucósidos', de: 'Aminoglykoside' }, shortLabel: { ar: 'أمينوجليكوزيد', en: 'Aminoglyc.', fr: 'Aminosides', es: 'Aminogluc.', de: 'Aminoglyk.' }, base2026: 48 },
-      { key: 'carb', label: { ar: 'كاربابينيمات (ملاذ أخير)', en: 'Carbapenems', fr: 'Carbapénèmes', es: 'Carbapenémicos', de: 'Carbapeneme' }, shortLabel: { ar: 'كاربابينيم', en: 'Carbapenem', fr: 'Carbapénème', es: 'Carbapenem', de: 'Carbapenem' }, base2026: 38 },
+      { key: 'ceph3', label: { ar: 'سيفالوسبورينات ج3', en: '3rd-Gen Ceph', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G'}, shortLabel: { ar: 'سيفالوسبورين', en: 'Ceph 3G', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G'}, base2026: 73 },
+      { key: 'pen', label: { ar: 'بنسلينات وأموكسيسيلين', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline'}, shortLabel: { ar: 'بنسلينات', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline'}, base2026: 78 },
+      { key: 'fq', label: { ar: 'فلوروكينولونات', en: 'Fluoroquinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone'}, shortLabel: { ar: 'كينولونات', en: 'Quinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone'}, base2026: 65 },
+      { key: 'mac', label: { ar: 'ماكروليدات (أزيثرومايسين)', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide'}, shortLabel: { ar: 'ماكروليدات', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide'}, base2026: 66 },
+      { key: 'amino', label: { ar: 'أمينوجليكوزيدات', en: 'Aminoglycosides', fr: 'Aminosides', es: 'Aminoglucósidos', de: 'Aminoglykoside'}, shortLabel: { ar: 'أمينوجليكوزيد', en: 'Aminoglyc.', fr: 'Aminosides', es: 'Aminogluc.', de: 'Aminoglyk.'}, base2026: 48 },
+      { key: 'carb', label: { ar: 'كاربابينيمات (ملاذ أخير)', en: 'Carbapenems', fr: 'Carbapénèmes', es: 'Carbapenémicos', de: 'Carbapeneme'}, shortLabel: { ar: 'كاربابينيم', en: 'Carbapenem', fr: 'Carbapénème', es: 'Carbapenem', de: 'Carbapenem'}, base2026: 38 },
     ],
   },
   {
@@ -412,12 +412,12 @@ const REGIONS: RegionSpec[] = [
       },
     ],
     radar: [
-      { key: 'ceph3', label: { ar: 'سيفالوسبورينات ج3', en: '3rd-Gen Ceph', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G' }, shortLabel: { ar: 'سيفالوسبورين', en: 'Ceph 3G', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G' }, base2026: 61 },
-      { key: 'pen', label: { ar: 'بنسلينات وأموكسيسيلين', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline' }, shortLabel: { ar: 'بنسلينات', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline' }, base2026: 69 },
-      { key: 'fq', label: { ar: 'فلوروكينولونات', en: 'Fluoroquinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone' }, shortLabel: { ar: 'كينولونات', en: 'Quinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone' }, base2026: 54 },
-      { key: 'mac', label: { ar: 'ماكروليدات (أزيثرومايسين)', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide' }, shortLabel: { ar: 'ماكروليدات', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide' }, base2026: 56 },
-      { key: 'amino', label: { ar: 'أمينوجليكوزيدات', en: 'Aminoglycosides', fr: 'Aminosides', es: 'Aminoglucósidos', de: 'Aminoglykoside' }, shortLabel: { ar: 'أمينوجليكوزيد', en: 'Aminoglyc.', fr: 'Aminosides', es: 'Aminogluc.', de: 'Aminoglyk.' }, base2026: 39 },
-      { key: 'carb', label: { ar: 'كاربابينيمات (ملاذ أخير)', en: 'Carbapenems', fr: 'Carbapénèmes', es: 'Carbapenémicos', de: 'Carbapeneme' }, shortLabel: { ar: 'كاربابينيم', en: 'Carbapenem', fr: 'Carbapénème', es: 'Carbapenem', de: 'Carbapenem' }, base2026: 25 },
+      { key: 'ceph3', label: { ar: 'سيفالوسبورينات ج3', en: '3rd-Gen Ceph', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G'}, shortLabel: { ar: 'سيفالوسبورين', en: 'Ceph 3G', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G'}, base2026: 61 },
+      { key: 'pen', label: { ar: 'بنسلينات وأموكسيسيلين', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline'}, shortLabel: { ar: 'بنسلينات', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline'}, base2026: 69 },
+      { key: 'fq', label: { ar: 'فلوروكينولونات', en: 'Fluoroquinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone'}, shortLabel: { ar: 'كينولونات', en: 'Quinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone'}, base2026: 54 },
+      { key: 'mac', label: { ar: 'ماكروليدات (أزيثرومايسين)', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide'}, shortLabel: { ar: 'ماكروليدات', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide'}, base2026: 56 },
+      { key: 'amino', label: { ar: 'أمينوجليكوزيدات', en: 'Aminoglycosides', fr: 'Aminosides', es: 'Aminoglucósidos', de: 'Aminoglykoside'}, shortLabel: { ar: 'أمينوجليكوزيد', en: 'Aminoglyc.', fr: 'Aminosides', es: 'Aminogluc.', de: 'Aminoglyk.'}, base2026: 39 },
+      { key: 'carb', label: { ar: 'كاربابينيمات (ملاذ أخير)', en: 'Carbapenems', fr: 'Carbapénèmes', es: 'Carbapenémicos', de: 'Carbapeneme'}, shortLabel: { ar: 'كاربابينيم', en: 'Carbapenem', fr: 'Carbapénème', es: 'Carbapenem', de: 'Carbapenem'}, base2026: 25 },
     ],
   },
   {
@@ -523,12 +523,12 @@ const REGIONS: RegionSpec[] = [
       },
     ],
     radar: [
-      { key: 'ceph3', label: { ar: 'سيفالوسبورينات ج3', en: '3rd-Gen Ceph', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G' }, shortLabel: { ar: 'سيفالوسبورين', en: 'Ceph 3G', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G' }, base2026: 55 },
-      { key: 'pen', label: { ar: 'بنسلينات وأموكسيسيلين', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline' }, shortLabel: { ar: 'بنسلينات', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline' }, base2026: 62 },
-      { key: 'fq', label: { ar: 'فلوروكينولونات', en: 'Fluoroquinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone' }, shortLabel: { ar: 'كينولونات', en: 'Quinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone' }, base2026: 48 },
-      { key: 'mac', label: { ar: 'ماكروليدات (أزيثرومايسين)', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide' }, shortLabel: { ar: 'ماكروليدات', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide' }, base2026: 47 },
-      { key: 'amino', label: { ar: 'أمينوجليكوزيدات', en: 'Aminoglycosides', fr: 'Aminosides', es: 'Aminoglucósidos', de: 'Aminoglykoside' }, shortLabel: { ar: 'أمينوجليكوزيد', en: 'Aminoglyc.', fr: 'Aminosides', es: 'Aminogluc.', de: 'Aminoglyk.' }, base2026: 34 },
-      { key: 'carb', label: { ar: 'كاربابينيمات (ملاذ أخير)', en: 'Carbapenems', fr: 'Carbapénèmes', es: 'Carbapenémicos', de: 'Carbapeneme' }, shortLabel: { ar: 'كاربابينيم', en: 'Carbapenem', fr: 'Carbapénème', es: 'Carbapenem', de: 'Carbapenem' }, base2026: 21 },
+      { key: 'ceph3', label: { ar: 'سيفالوسبورينات ج3', en: '3rd-Gen Ceph', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G'}, shortLabel: { ar: 'سيفالوسبورين', en: 'Ceph 3G', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G'}, base2026: 55 },
+      { key: 'pen', label: { ar: 'بنسلينات وأموكسيسيلين', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline'}, shortLabel: { ar: 'بنسلينات', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline'}, base2026: 62 },
+      { key: 'fq', label: { ar: 'فلوروكينولونات', en: 'Fluoroquinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone'}, shortLabel: { ar: 'كينولونات', en: 'Quinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone'}, base2026: 48 },
+      { key: 'mac', label: { ar: 'ماكروليدات (أزيثرومايسين)', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide'}, shortLabel: { ar: 'ماكروليدات', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide'}, base2026: 47 },
+      { key: 'amino', label: { ar: 'أمينوجليكوزيدات', en: 'Aminoglycosides', fr: 'Aminosides', es: 'Aminoglucósidos', de: 'Aminoglykoside'}, shortLabel: { ar: 'أمينوجليكوزيد', en: 'Aminoglyc.', fr: 'Aminosides', es: 'Aminogluc.', de: 'Aminoglyk.'}, base2026: 34 },
+      { key: 'carb', label: { ar: 'كاربابينيمات (ملاذ أخير)', en: 'Carbapenems', fr: 'Carbapénèmes', es: 'Carbapenémicos', de: 'Carbapeneme'}, shortLabel: { ar: 'كاربابينيم', en: 'Carbapenem', fr: 'Carbapénème', es: 'Carbapenem', de: 'Carbapenem'}, base2026: 21 },
     ],
   },
   {
@@ -562,28 +562,28 @@ const REGIONS: RegionSpec[] = [
     color: '#f97316',
     alertLabel: {
       ar: 'مؤشر مرتفع — خطورة «حقنة البرد» والحقن التجريبية',
-      en: 'High Alert — Empiric Injectables & "Cold Mix" Hazard',
+      en: 'High Alert — Empiric Injectables & "Cold Mix"Hazard',
       fr: 'Alerte Élevée — Injectables Empiriques & « Mélange Rhume »',
       es: 'Alerta Alta — Inyectables Empíricos y «Mezcla para Resfriado»',
       de: 'Hohe Warnstufe — Empirische Injektionen & Risiko der „Erkältungsspritze“',
     },
     summary: {
       ar: 'تبرز أبحاث مستشفيات جامعات الصعيد (أسيوط والمنيا وسوهاج وأسوان) خطورة الانتشار الشعبي لما يُعرف بـ «حقنة البرد الثلاثية» (مضاد حيوي سيفترياكسون/سيفوتاكسيم + كورتيزون + مسكن) وصرف الحقن دون اختبار حساسية.',
-      en: 'Research across Upper Egypt university hospitals (Assiut, Minya, Sohag, Aswan) warns against the unprescribed "triple cold injection" (3rd-gen cephalosporin + corticosteroid + NSAID).',
+      en: 'Research across Upper Egypt university hospitals (Assiut, Minya, Sohag, Aswan) warns against the unprescribed "triple cold injection"(3rd-gen cephalosporin + corticosteroid + NSAID).',
       fr: 'Les recherches des CHU de Haute-Égypte (Assiout, Minya, Sohag) alertent sur le danger de « l’injection triple contre le rhume ».',
       es: 'Los estudios en hospitales universitarios del Alto Egipto advierten contra la peligrosa «inyección triple para el resfriado».',
       de: 'Studien der Universitätskliniken in Oberägypten (Assiut, Minya, Sohag, Assuan) warnen eindringlich vor der gefährlichen „3-in-1-Erkältungsspritze“ (Cephalosporin + Kortison + NSAR).',
     },
     driver: {
       ar: 'الطلب المباشر على «حقنة البرد» وحقن السيفالوسبورينات السريعة لعلاج الحمى والتهاب الحلق الفيروسي.',
-      en: 'Direct demand for the hazardous "cold injection mix" and rapid injectable cephalosporins for acute viral fever.',
+      en: 'Direct demand for the hazardous "cold injection mix"and rapid injectable cephalosporins for acute viral fever.',
       fr: 'Demande directe d’injections combinées contre le rhume et de céphalosporines injectables pour des fièvres virales.',
       es: 'Demanda directa de la «inyección para el resfriado» y cefalosporinas inyectables para fiebres virales.',
       de: 'Direkte Nachfrage nach der gefährlichen „Erkältungsspritze“ und schnellen Cephalosporin-Injektionen bei viralem Fieber.',
     },
     stewardshipAction: {
       ar: 'الامتناع التام عن «حقنة البرد» لخطورتها القاتلة (الحساسية المفرطة والفشل الكلوي)، وفحص الحساسية وحساب جرعة الأطفال بالوزن.',
-      en: 'Strictly avoid the "cold injection mix" to prevent fatal anaphylaxis, and always verify allergy history and weight-based pediatric dosing.',
+      en: 'Strictly avoid the "cold injection mix"to prevent fatal anaphylaxis, and always verify allergy history and weight-based pediatric dosing.',
       fr: 'Proscrire totalement « l’injection contre le rhume » et vérifier systématiquement les allergies et doses pédiatriques.',
       es: 'Evitar por completo la «inyección para el resfriado» y verificar siempre alergias y dosis pediátricas por peso.',
       de: 'Strikt auf die „Erkältungsspritze“ verzichten, um tödliche Anaphylaxien zu verhindern, und stets Allergien sowie gewichtsbasierte Kinderdosen prüfen.',
@@ -634,12 +634,12 @@ const REGIONS: RegionSpec[] = [
       },
     ],
     radar: [
-      { key: 'ceph3', label: { ar: 'سيفالوسبورينات ج3', en: '3rd-Gen Ceph', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G' }, shortLabel: { ar: 'سيفالوسبورين', en: 'Ceph 3G', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G' }, base2026: 67 },
-      { key: 'pen', label: { ar: 'بنسلينات وأموكسيسيلين', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline' }, shortLabel: { ar: 'بنسلينات', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline' }, base2026: 72 },
-      { key: 'fq', label: { ar: 'فلوروكينولونات', en: 'Fluoroquinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone' }, shortLabel: { ar: 'كينولونات', en: 'Quinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone' }, base2026: 55 },
-      { key: 'mac', label: { ar: 'ماكروليدات (أزيثرومايسين)', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide' }, shortLabel: { ar: 'ماكروليدات', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide' }, base2026: 58 },
-      { key: 'amino', label: { ar: 'أمينوجليكوزيدات', en: 'Aminoglycosides', fr: 'Aminosides', es: 'Aminoglucósidos', de: 'Aminoglykoside' }, shortLabel: { ar: 'أمينوجليكوزيد', en: 'Aminoglyc.', fr: 'Aminosides', es: 'Aminogluc.', de: 'Aminoglyk.' }, base2026: 41 },
-      { key: 'carb', label: { ar: 'كاربابينيمات (ملاذ أخير)', en: 'Carbapenems', fr: 'Carbapénèmes', es: 'Carbapenémicos', de: 'Carbapeneme' }, shortLabel: { ar: 'كاربابينيم', en: 'Carbapenem', fr: 'Carbapénème', es: 'Carbapenem', de: 'Carbapenem' }, base2026: 27 },
+      { key: 'ceph3', label: { ar: 'سيفالوسبورينات ج3', en: '3rd-Gen Ceph', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G'}, shortLabel: { ar: 'سيفالوسبورين', en: 'Ceph 3G', fr: 'Céph 3G', es: 'Cef 3G', de: 'Ceph 3G'}, base2026: 67 },
+      { key: 'pen', label: { ar: 'بنسلينات وأموكسيسيلين', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline'}, shortLabel: { ar: 'بنسلينات', en: 'Penicillins', fr: 'Pénicillines', es: 'Penicilinas', de: 'Penicilline'}, base2026: 72 },
+      { key: 'fq', label: { ar: 'فلوروكينولونات', en: 'Fluoroquinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone'}, shortLabel: { ar: 'كينولونات', en: 'Quinolones', fr: 'Quinolones', es: 'Quinolonas', de: 'Chinolone'}, base2026: 55 },
+      { key: 'mac', label: { ar: 'ماكروليدات (أزيثرومايسين)', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide'}, shortLabel: { ar: 'ماكروليدات', en: 'Macrolides', fr: 'Macrolides', es: 'Macrólidos', de: 'Makrolide'}, base2026: 58 },
+      { key: 'amino', label: { ar: 'أمينوجليكوزيدات', en: 'Aminoglycosides', fr: 'Aminosides', es: 'Aminoglucósidos', de: 'Aminoglykoside'}, shortLabel: { ar: 'أمينوجليكوزيد', en: 'Aminoglyc.', fr: 'Aminosides', es: 'Aminogluc.', de: 'Aminoglyk.'}, base2026: 41 },
+      { key: 'carb', label: { ar: 'كاربابينيمات (ملاذ أخير)', en: 'Carbapenems', fr: 'Carbapénèmes', es: 'Carbapenémicos', de: 'Carbapeneme'}, shortLabel: { ar: 'كاربابينيم', en: 'Carbapenem', fr: 'Carbapénème', es: 'Carbapenem', de: 'Carbapenem'}, base2026: 27 },
     ],
   },
 ];
@@ -685,7 +685,7 @@ export default function EgyptResistanceMap() {
   const simMultiplier = stewardshipMode ? 0.76 : 1;
 
   const overallPct = Math.round(activeRegion.baseOverall2026 * yearFactor * simMultiplier);
-  const activeAccent = stewardshipMode ? '#10b981' : activeRegion.color;
+  const activeAccent = stewardshipMode ? '#10b981': activeRegion.color;
 
   const radarPolygonPoints = useMemo(() => {
     return activeRegion.radar
@@ -923,10 +923,10 @@ export default function EgyptResistanceMap() {
       `}</style>
 
       {/* Top Executive Header */}
-      <div style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', flexWrap: 'wrap', marginBottom: '12px' }}>
+      <div style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', flexWrap: 'wrap', marginBottom: '12px'}}>
         <div>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(34, 211, 238, 0.14)', border: '1px solid rgba(34, 211, 238, 0.35)', color: '#67e8f9', padding: '3px 10px', borderRadius: '999px', fontSize: '0.75rem', fontWeight: 700, marginBottom: '6px' }}>
-            <span>🛰️</span>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(34, 211, 238, 0.14)', border: '1px solid rgba(34, 211, 238, 0.35)', color: '#67e8f9', padding: '3px 10px', borderRadius: '999px', fontSize: '0.75rem', fontWeight: 700, marginBottom: '6px'}}>
+ <span></span>
             <span>
               {tr(
                 lang,
@@ -937,7 +937,7 @@ export default function EgyptResistanceMap() {
               )}
             </span>
           </div>
-          <h2 style={{ margin: '0 0 4px', fontSize: 'clamp(1.15rem, 2.8vw, 1.55rem)', color: '#ffffff' }}>
+          <h2 style={{ margin: '0 0 4px', fontSize: 'clamp(1.15rem, 2.8vw, 1.55rem)', color: '#ffffff'}}>
             🇪🇬{' '}
             {tr(
               lang,
@@ -965,35 +965,35 @@ export default function EgyptResistanceMap() {
           style={{
             padding: '8px 14px',
             borderRadius: '12px',
-            border: stewardshipMode ? '2px solid #10b981' : '1.5px solid rgba(245, 158, 11, 0.5)',
+            border: stewardshipMode ? '2px solid #10b981': '1.5px solid rgba(245, 158, 11, 0.5)',
             background: stewardshipMode
               ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.35))'
               : 'rgba(15, 39, 56, 0.85)',
-            color: stewardshipMode ? '#6ee7b7' : '#fde68a',
+            color: stewardshipMode ? '#6ee7b7': '#fde68a',
             fontWeight: 700,
             fontSize: '0.8rem',
             cursor: 'pointer',
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px',
-            boxShadow: stewardshipMode ? '0 0 20px rgba(16, 185, 129, 0.3)' : 'none',
+            boxShadow: stewardshipMode ? '0 0 20px rgba(16, 185, 129, 0.3)': 'none',
             transition: 'all 0.25s ease',
           }}
         >
-          <span>{stewardshipMode ? '🌿' : '⚡'}</span>
+ <span>{stewardshipMode ? '': '⚡'}</span>
           <span>
             {stewardshipMode
               ? tr(lang, 'محاكاة الروشتة الخضرا: مفعّلة (-24%)', 'Green Rx Sim: ON (-24%)', 'Sim. Verte : ACTIVE (-24%)', 'Sim. Verde: ACTIVA (-24%)')
-              : tr(lang, 'جرب محاكاة أثر «الروشتة الخضرا» 🌿', 'Simulate "Green Rx" Impact 🌿', 'Simuler l’Ordonnance Verte 🌿', 'Simular Receta Verde 🌿')}
+ : tr(lang, 'جرب محاكاة أثر «الروشتة الخضرا» ', 'Simulate "Green Rx"Impact ', 'Simuler l’Ordonnance Verte ', 'Simular Receta Verde ')}
           </span>
         </button>
       </div>
 
       {/* Horizontal Swipeable Region Selector Strip */}
-      <div className="eg-region-strip" role="tablist">
+      <div className="eg-region-strip"role="tablist">
         {REGIONS.map((r) => {
           const isSelected = r.id === selectedId;
-          const pillColor = stewardshipMode ? '#10b981' : r.color;
+          const pillColor = stewardshipMode ? '#10b981': r.color;
           return (
             <button
               key={r.id}
@@ -1001,7 +1001,7 @@ export default function EgyptResistanceMap() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => setSelectedId(r.id)}
-              className={`eg-region-tab ${isSelected ? 'active' : ''}`}
+              className={`eg-region-tab ${isSelected ? 'active': ''}`}
               style={
                 isSelected
                   ? {
@@ -1016,15 +1016,15 @@ export default function EgyptResistanceMap() {
                   width: '8px',
                   height: '8px',
                   borderRadius: '50%',
-                  background: isSelected ? '#041018' : pillColor,
-                  boxShadow: isSelected ? 'none' : `0 0 8px ${pillColor}`,
+                  background: isSelected ? '#041018': pillColor,
+                  boxShadow: isSelected ? 'none': `0 0 8px ${pillColor}`,
                 }}
               />
-              {r.id === 'delta' && tr(lang, 'الدلتا والمنصورة', 'Nile Delta', 'Delta du Nil', 'Delta del Nilo')}
-              {r.id === 'cairo' && tr(lang, 'القاهرة الكبرى', 'Greater Cairo', 'Grand Caire', 'Gran El Cairo')}
-              {r.id === 'alex' && tr(lang, 'الإسكندريةومطروح', 'Alexandria & West', 'Alexandrie', 'Alejandría')}
-              {r.id === 'canal' && tr(lang, 'القناة وسيناء', 'Canal & Sinai', 'Canal & Sinaï', 'Canal y Sinaí')}
-              {r.id === 'upper' && tr(lang, 'الصعيد وحلايب', 'Upper Egypt & Halayeb', 'Haute-Égypte', 'Alto Egipto')}
+              {r.id === 'delta'&& tr(lang, 'الدلتا والمنصورة', 'Nile Delta', 'Delta du Nil', 'Delta del Nilo')}
+              {r.id === 'cairo'&& tr(lang, 'القاهرة الكبرى', 'Greater Cairo', 'Grand Caire', 'Gran El Cairo')}
+              {r.id === 'alex'&& tr(lang, 'الإسكندريةومطروح', 'Alexandria & West', 'Alexandrie', 'Alejandría')}
+              {r.id === 'canal'&& tr(lang, 'القناة وسيناء', 'Canal & Sinai', 'Canal & Sinaï', 'Canal y Sinaí')}
+              {r.id === 'upper'&& tr(lang, 'الصعيد وحلايب', 'Upper Egypt & Halayeb', 'Haute-Égypte', 'Alto Egipto')}
             </button>
           );
         })}
@@ -1033,10 +1033,10 @@ export default function EgyptResistanceMap() {
       {/* Main 2-Column Command Deck */}
       <div className="eg-main-deck">
         {/* COLUMN 1: Complete Geographic Map of Egypt + Compact Timeline Slider */}
-        <div className="eg-glass-panel" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '10px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+        <div className="eg-glass-panel"style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '10px'}}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', flexWrap: 'wrap'}}>
             <span style={{ fontSize: '0.78rem', color: '#7dd3fc', fontWeight: 600 }}>
-              🧭 {tr(lang, 'خريطة جمهورية مصر العربية الكاملة — اضغط على الإقليم', 'Complete Map of Egypt — Tap any Region', 'Carte Complète d’Égypte', 'Mapa Completo de Egipto')}
+ {tr(lang, 'خريطة جمهورية مصر العربية الكاملة — اضغط على الإقليم', 'Complete Map of Egypt — Tap any Region', 'Carte Complète d’Égypte', 'Mapa Completo de Egipto')}
             </span>
             <span style={{ fontSize: '0.74rem', background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(56, 189, 248, 0.35)', color: '#38bdf8', padding: '2px 9px', borderRadius: '999px', fontWeight: 700 }}>
               {currentYear}
@@ -1044,59 +1044,59 @@ export default function EgyptResistanceMap() {
           </div>
 
           {/* Complete High-Precision Geographic SVG Map of Egypt */}
-          <div style={{ width: '100%', maxWidth: '410px', marginInline: 'auto' }}>
+          <div style={{ width: '100%', maxWidth: '410px', marginInline: 'auto'}}>
             <svg
               viewBox="0 0 440 365"
-              style={{ width: '100%', height: 'auto', display: 'block', filter: 'drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55))' }}
+              style={{ width: '100%', height: 'auto', display: 'block', filter: 'drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55))'}}
               role="img"
               aria-label={tr(lang, 'خريطة جمهورية مصر العربية الكاملة شاملة سيناء وتيران وصنافير وحلايب وشلاتين', 'Complete map of Egypt including Sinai, Tiran & Sanafir, and Halayeb & Shalateen', 'Carte complète de l’Égypte', 'Mapa completo de Egipto')}
             >
               <defs>
-                <linearGradient id="egBaseLand" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#102c3f" />
-                  <stop offset="55%" stopColor="#091d2b" />
-                  <stop offset="100%" stopColor="#05121c" />
+                <linearGradient id="egBaseLand"x1="0%"y1="0%"x2="100%"y2="100%">
+                  <stop offset="0%"stopColor="#102c3f"/>
+                  <stop offset="55%"stopColor="#091d2b"/>
+                  <stop offset="100%"stopColor="#05121c"/>
                 </linearGradient>
-                <linearGradient id="egDeltaGlow" x1="50%" y1="0%" x2="50%" y2="100%">
-                  <stop offset="0%" stopColor={stewardshipMode ? 'rgba(16, 185, 129, 0.5)' : 'rgba(251, 191, 36, 0.55)'} />
-                  <stop offset="100%" stopColor="rgba(34, 211, 238, 0.08)" />
+                <linearGradient id="egDeltaGlow"x1="50%"y1="0%"x2="50%"y2="100%">
+                  <stop offset="0%"stopColor={stewardshipMode ? 'rgba(16, 185, 129, 0.5)': 'rgba(251, 191, 36, 0.55)'} />
+                  <stop offset="100%"stopColor="rgba(34, 211, 238, 0.08)"/>
                 </linearGradient>
-                <linearGradient id="egNileGolden" x1="0%" y1="100%" x2="0%" y2="0%">
-                  <stop offset="0%" stopColor="#0284c7" />
-                  <stop offset="45%" stopColor="#38bdf8" />
-                  <stop offset="80%" stopColor="#fbbf24" />
-                  <stop offset="100%" stopColor="#fde047" />
+                <linearGradient id="egNileGolden"x1="0%"y1="100%"x2="0%"y2="0%">
+                  <stop offset="0%"stopColor="#0284c7"/>
+                  <stop offset="45%"stopColor="#38bdf8"/>
+                  <stop offset="80%"stopColor="#fbbf24"/>
+                  <stop offset="100%"stopColor="#fde047"/>
                 </linearGradient>
-                <filter id="egNeonGlow" x="-25%" y="-25%" width="150%" height="150%">
-                  <feGaussianBlur stdDeviation="3" result="blur" />
+                <filter id="egNeonGlow"x="-25%"y="-25%"width="150%"height="150%">
+                  <feGaussianBlur stdDeviation="3"result="blur"/>
                   <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
                   </feMerge>
                 </filter>
               </defs>
 
               {/* Lat/Long Coordinate Grid */}
-              <g stroke="rgba(56, 189, 248, 0.07)" strokeWidth="1" strokeDasharray="3 3">
-                <line x1="20" y1="55" x2="420" y2="55" />
-                <line x1="20" y1="125" x2="420" y2="125" />
-                <line x1="20" y1="195" x2="420" y2="195" />
-                <line x1="20" y1="265" x2="420" y2="265" />
-                <line x1="20" y1="324" x2="420" y2="324" />
-                <line x1="90" y1="20" x2="90" y2="350" />
-                <line x1="190" y1="20" x2="190" y2="350" />
-                <line x1="290" y1="20" x2="290" y2="350" />
-                <line x1="390" y1="20" x2="390" y2="350" />
+              <g stroke="rgba(56, 189, 248, 0.07)"strokeWidth="1"strokeDasharray="3 3">
+                <line x1="20"y1="55"x2="420"y2="55"/>
+                <line x1="20"y1="125"x2="420"y2="125"/>
+                <line x1="20"y1="195"x2="420"y2="195"/>
+                <line x1="20"y1="265"x2="420"y2="265"/>
+                <line x1="20"y1="324"x2="420"y2="324"/>
+                <line x1="90"y1="20"x2="90"y2="350"/>
+                <line x1="190"y1="20"x2="190"y2="350"/>
+                <line x1="290"y1="20"x2="290"y2="350"/>
+                <line x1="390"y1="20"x2="390"y2="350"/>
               </g>
 
               {/* Sea & Border Labels */}
-              <text x="175" y="22" fill="#64a6bd" fontSize="9.5" fontWeight="600" textAnchor="middle" opacity="0.85">
+              <text x="175"y="22"fill="#64a6bd"fontSize="9.5"fontWeight="600"textAnchor="middle"opacity="0.85">
                 {tr(lang, 'البحر الأبيض المتوسط', 'Mediterranean Sea', 'Mer Méditerranée', 'Mar Mediterráneo', 'Mittelmeer')}
               </text>
-              <text x="366" y="212" fill="#64a6bd" fontSize="9.5" fontWeight="600" textAnchor="middle" opacity="0.82" transform="rotate(55 366 212)">
+              <text x="366"y="212"fill="#64a6bd"fontSize="9.5"fontWeight="600"textAnchor="middle"opacity="0.82"transform="rotate(55 366 212)">
                 {tr(lang, 'البحر الأحمر', 'Red Sea', 'Mer Rouge', 'Mar Rojo', 'Rotes Meer')}
               </text>
-              <text x="360" y="346" fill="#7dd3fc" fontSize="8.5" fontWeight="700" textAnchor="middle" opacity="0.9">
+              <text x="360"y="346"fill="#7dd3fc"fontSize="8.5"fontWeight="700"textAnchor="middle"opacity="0.9">
                 {tr(lang, 'مثلث حلايب وشلاتين وأبو رماد (22° شمالاً)', 'Halayeb, Abu Ramad & Shalateen (22°N)', 'Halayeb, Abou Ramad & Chalateen (22°N)', 'Halayeb, Abu Ramad y Shalateen (22°N)', 'Halayeb, Abu Ramad & Schalatin (22°N)')}
               </text>
 
@@ -1120,9 +1120,9 @@ export default function EgyptResistanceMap() {
               />
 
               {/* Red Sea Egyptian Islands: Tiran, Sanafir (Strait of Tiran), and Shadwan */}
-              <ellipse cx="323" cy="160" rx="3.2" ry="2" fill="#102c3f" stroke="#22d3ee" strokeWidth="1.1" />
-              <ellipse cx="329" cy="161" rx="2.5" ry="1.6" fill="#102c3f" stroke="#22d3ee" strokeWidth="1.1" />
-              <ellipse cx="305" cy="165" rx="2.6" ry="1.5" fill="#102c3f" stroke="#22d3ee" strokeWidth="1" />
+              <ellipse cx="323"cy="160"rx="3.2"ry="2"fill="#102c3f"stroke="#22d3ee"strokeWidth="1.1"/>
+              <ellipse cx="329"cy="161"rx="2.5"ry="1.6"fill="#102c3f"stroke="#22d3ee"strokeWidth="1.1"/>
+              <ellipse cx="305"cy="165"rx="2.6"ry="1.5"fill="#102c3f"stroke="#22d3ee"strokeWidth="1"/>
 
               {/* Suez Canal Connecting Port Said (Med) to Suez (Gulf of Suez) through Bitter Lakes */}
               <path
@@ -1142,20 +1142,20 @@ export default function EgyptResistanceMap() {
                 strokeDasharray="2 2"
               />
               {/* Siwa Oasis */}
-              <ellipse cx="68" cy="118" rx="6" ry="3.2" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" strokeWidth="0.9" />
+              <ellipse cx="68"cy="118"rx="6"ry="3.2"fill="rgba(16, 185, 129, 0.25)"stroke="#10b981"strokeWidth="0.9"/>
 
               {/* Interactive Regional Territory Zones */}
               {REGIONS.map((r) => {
                 const isZoneActive = r.id === selectedId;
-                const zoneColor = stewardshipMode ? '#10b981' : r.color;
+                const zoneColor = stewardshipMode ? '#10b981': r.color;
                 return (
                   <path
                     key={`zone-${r.id}`}
                     d={r.territoryPath}
-                    className={`eg-territory ${isZoneActive ? 'active-zone' : ''}`}
-                    fill={isZoneActive ? `${zoneColor}38` : `${zoneColor}0d`}
+                    className={`eg-territory ${isZoneActive ? 'active-zone': ''}`}
+                    fill={isZoneActive ? `${zoneColor}38`: `${zoneColor}0d`}
                     stroke={isZoneActive ? zoneColor : 'rgba(148, 163, 184, 0.18)'}
-                    strokeWidth={isZoneActive ? '2.1' : '0.9'}
+                    strokeWidth={isZoneActive ? '2.1': '0.9'}
                     onClick={() => setSelectedId(r.id)}
                   />
                 );
@@ -1165,11 +1165,11 @@ export default function EgyptResistanceMap() {
               <path
                 d="M 196,49 L 224,102 L 260,56 Q 228,42 196,49 Z"
                 fill="url(#egDeltaGlow)"
-                stroke={stewardshipMode ? '#10b981' : '#fbbf24'}
+                stroke={stewardshipMode ? '#10b981': '#fbbf24'}
                 strokeWidth="1.3"
                 strokeDasharray="3 2"
                 onClick={() => setSelectedId('delta')}
-                style={{ cursor: 'pointer' }}
+                style={{ cursor: 'pointer'}}
               />
 
               {/* Complete Lake Nasser (High Dam Aswan down to Abu Simbel & Wadi Halfa across 22°N) + Toshka Lakes */}
@@ -1181,11 +1181,11 @@ export default function EgyptResistanceMap() {
                 strokeLinecap="round"
                 opacity="0.9"
               />
-              <ellipse cx="198" cy="296" rx="7" ry="3.5" fill="rgba(2, 132, 199, 0.55)" />
-              <ellipse cx="184" cy="299" rx="5" ry="2.5" fill="rgba(2, 132, 199, 0.45)" />
+              <ellipse cx="198"cy="296"rx="7"ry="3.5"fill="rgba(2, 132, 199, 0.55)"/>
+              <ellipse cx="184"cy="299"rx="5"ry="2.5"fill="rgba(2, 132, 199, 0.45)"/>
 
               {/* Faiyum Oasis & Lake Qarun */}
-              <ellipse cx="208" cy="122" rx="7.5" ry="4.5" fill="rgba(56, 189, 248, 0.38)" stroke="#38bdf8" strokeWidth="1" />
+              <ellipse cx="208"cy="122"rx="7.5"ry="4.5"fill="rgba(56, 189, 248, 0.38)"stroke="#38bdf8"strokeWidth="1"/>
 
               {/* Nile River Main Artery (Aswan -> Luxor -> Qena Bend -> Sohag -> Assiut -> Minya -> Beni Suef -> Cairo) */}
               <path
@@ -1218,28 +1218,28 @@ export default function EgyptResistanceMap() {
               />
 
               {/* Fiber-Optic Surveillance Connection Arcs */}
-              <g fill="none" stroke="rgba(103, 232, 249, 0.45)" strokeWidth="1.2">
-                <path d="M 184,62 Q 205,46 226,72" className="eg-fiber-arc" />
-                <path d="M 226,72 Q 234,88 224,102" className="eg-fiber-arc" />
-                <path d="M 226,72 Q 262,74 298,95" className="eg-fiber-arc" />
-                <path d="M 224,102 Q 204,155 230,200" className="eg-fiber-arc" />
-                <path d="M 230,200 Q 305,255 372,308" className="eg-fiber-arc" />
+              <g fill="none"stroke="rgba(103, 232, 249, 0.45)"strokeWidth="1.2">
+                <path d="M 184,62 Q 205,46 226,72"className="eg-fiber-arc"/>
+                <path d="M 226,72 Q 234,88 224,102"className="eg-fiber-arc"/>
+                <path d="M 226,72 Q 262,74 298,95"className="eg-fiber-arc"/>
+                <path d="M 224,102 Q 204,155 230,200"className="eg-fiber-arc"/>
+                <path d="M 230,200 Q 305,255 372,308"className="eg-fiber-arc"/>
               </g>
 
               {/* Key Geographic Reference Cities (Matrouh, Siwa, Arish, Sharm, Hurghada, Aswan, Halayeb & Shalateen) */}
               {[
-                { x: 118, y: 57, nameAr: 'مطروح', nameEn: 'Matrouh', target: 'alex' as RegionId },
-                { x: 68, y: 118, nameAr: 'سيوة', nameEn: 'Siwa', target: 'alex' as RegionId },
-                { x: 306, y: 61, nameAr: 'العريش', nameEn: 'Arish', target: 'canal' as RegionId },
-                { x: 320, y: 156, nameAr: 'شرم الشيخ', nameEn: 'Sharm', target: 'canal' as RegionId },
-                { x: 307, y: 172, nameAr: 'الغردقة', nameEn: 'Hurghada', target: 'upper' as RegionId },
-                { x: 254, y: 266, nameAr: 'أسوان', nameEn: 'Aswan', target: 'upper' as RegionId },
-                { x: 355, y: 274, nameAr: 'شلاتين', nameEn: 'Shalateen', target: 'upper' as RegionId },
-                { x: 377, y: 310, nameAr: 'حلايب', nameEn: 'Halayeb', target: 'upper' as RegionId },
+                { x: 118, y: 57, nameAr: 'مطروح', nameEn: 'Matrouh', target: 'alex'as RegionId },
+                { x: 68, y: 118, nameAr: 'سيوة', nameEn: 'Siwa', target: 'alex'as RegionId },
+                { x: 306, y: 61, nameAr: 'العريش', nameEn: 'Arish', target: 'canal'as RegionId },
+                { x: 320, y: 156, nameAr: 'شرم الشيخ', nameEn: 'Sharm', target: 'canal'as RegionId },
+                { x: 307, y: 172, nameAr: 'الغردقة', nameEn: 'Hurghada', target: 'upper'as RegionId },
+                { x: 254, y: 266, nameAr: 'أسوان', nameEn: 'Aswan', target: 'upper'as RegionId },
+                { x: 355, y: 274, nameAr: 'شلاتين', nameEn: 'Shalateen', target: 'upper'as RegionId },
+                { x: 377, y: 310, nameAr: 'حلايب', nameEn: 'Halayeb', target: 'upper'as RegionId },
               ].map((c, i) => (
-                <g key={i} onClick={() => setSelectedId(c.target)} style={{ cursor: 'pointer' }}>
-                  <circle cx={c.x} cy={c.y} r="3" fill="#7dd3fc" stroke="#041018" strokeWidth="0.8" />
-                  <text x={c.x} y={c.y - 5} fill="#cbd5e1" fontSize="7.8" fontWeight="600" textAnchor="middle">
+                <g key={i} onClick={() => setSelectedId(c.target)} style={{ cursor: 'pointer'}}>
+                  <circle cx={c.x} cy={c.y} r="3"fill="#7dd3fc"stroke="#041018"strokeWidth="0.8"/>
+                  <text x={c.x} y={c.y - 5} fill="#cbd5e1"fontSize="7.8"fontWeight="600"textAnchor="middle">
                     {isAr ? c.nameAr : c.nameEn}
                   </text>
                 </g>
@@ -1248,7 +1248,7 @@ export default function EgyptResistanceMap() {
               {/* Primary Interactive Regional Hotspots with Animated Radar Pulse Rings */}
               {REGIONS.map((r) => {
                 const isActive = r.id === selectedId;
-                const nodeColor = stewardshipMode ? '#10b981' : r.color;
+                const nodeColor = stewardshipMode ? '#10b981': r.color;
                 const regionPct = Math.round(r.baseOverall2026 * yearFactor * simMultiplier);
                 const shortName =
                   r.id === 'delta'
@@ -1265,11 +1265,11 @@ export default function EgyptResistanceMap() {
                   <g
                     key={r.id}
                     onClick={() => setSelectedId(r.id)}
-                    style={{ cursor: 'pointer' }}
+                    style={{ cursor: 'pointer'}}
                     role="button"
                     tabIndex={0}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
+                      if (e.key === 'Enter'|| e.key === ' ') {
                         e.preventDefault();
                         setSelectedId(r.id);
                       }
@@ -1286,7 +1286,7 @@ export default function EgyptResistanceMap() {
                           strokeWidth="2.2"
                           className="eg-pulse-circle"
                         />
-                        <circle cx={r.cx} cy={r.cy} r="12" fill={nodeColor} opacity="0.28" />
+                        <circle cx={r.cx} cy={r.cy} r="12"fill={nodeColor} opacity="0.28"/>
                       </>
                     )}
 
@@ -1296,17 +1296,17 @@ export default function EgyptResistanceMap() {
                       x2={r.labelX}
                       y2={r.labelY}
                       stroke={isActive ? nodeColor : 'rgba(148, 163, 184, 0.45)'}
-                      strokeWidth={isActive ? '1.5' : '1'}
+                      strokeWidth={isActive ? '1.5': '1'}
                       strokeDasharray={isActive ? undefined : '2 2'}
                     />
 
                     <circle
                       cx={r.cx}
                       cy={r.cy}
-                      r={isActive ? '7' : '5.2'}
+                      r={isActive ? '7': '5.2'}
                       fill={nodeColor}
                       stroke="#ffffff"
-                      strokeWidth={isActive ? '2.2' : '1.4'}
+                      strokeWidth={isActive ? '2.2': '1.4'}
                     />
 
                     <g transform={`translate(${r.labelX - 48}, ${r.labelY - 11})`}>
@@ -1315,13 +1315,13 @@ export default function EgyptResistanceMap() {
                         height="21"
                         rx="10.5"
                         fill={isActive ? nodeColor : 'rgba(6, 20, 31, 0.92)'}
-                        stroke={isActive ? '#ffffff' : nodeColor}
-                        strokeWidth={isActive ? '1.5' : '1'}
+                        stroke={isActive ? '#ffffff': nodeColor}
+                        strokeWidth={isActive ? '1.5': '1'}
                       />
                       <text
                         x="48"
                         y="14"
-                        fill={isActive ? '#041018' : '#f8fafc'}
+                        fill={isActive ? '#041018': '#f8fafc'}
                         fontSize="8.8"
                         fontWeight="800"
                         textAnchor="middle"
@@ -1344,13 +1344,13 @@ export default function EgyptResistanceMap() {
               padding: '10px 12px',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap'}}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
                 <button
                   type="button"
                   onClick={() => setIsPlaying((p) => !p)}
                   style={{
-                    background: isPlaying ? '#ef4444' : '#0e9aa7',
+                    background: isPlaying ? '#ef4444': '#0e9aa7',
                     color: '#ffffff',
                     border: 'none',
                     borderRadius: '999px',
@@ -1363,18 +1363,18 @@ export default function EgyptResistanceMap() {
                     gap: '4px',
                   }}
                 >
-                  <span>{isPlaying ? '⏸' : '▶'}</span>
+                  <span>{isPlaying ? '⏸': '▶'}</span>
                   <span>
                     {isPlaying
                       ? tr(lang, 'إيقاف', 'Pause', 'Pause', 'Pausa')
                       : tr(lang, 'تشغيل التطور الزمني', 'Play Timeline', 'Animer', 'Animar')}
                   </span>
                 </button>
-                <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                <span style={{ fontSize: '0.75rem', color: '#94a3b8'}}>
                   {tr(lang, 'تطور المقاومة (2018–2026):', 'AMR Timeline (2018–2026):', 'Évolution :', 'Evolución:')}
                 </span>
               </div>
-              <strong style={{ color: activeAccent, fontSize: '0.9rem' }}>{currentYear}</strong>
+              <strong style={{ color: activeAccent, fontSize: '0.9rem'}}>{currentYear}</strong>
             </div>
 
             <input
@@ -1397,7 +1397,7 @@ export default function EgyptResistanceMap() {
               }}
             />
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '4px', fontSize: '0.72rem', color: '#94a3b8' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '4px', fontSize: '0.72rem', color: '#94a3b8'}}>
               {YEARS.map((yr, idx) => (
                 <button
                   key={yr}
@@ -1424,17 +1424,17 @@ export default function EgyptResistanceMap() {
         </div>
 
         {/* COLUMN 2: Analytics Deck (Tabbed on Mobile so it NEVER stacks into a long page, Full on Desktop) */}
-        <div className="eg-glass-panel" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px' }}>
+        <div className="eg-glass-panel"style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px'}}>
           {/* Region Title & Hospital Network Header */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px', flexWrap: 'wrap', borderBottom: '1px solid rgba(56, 189, 248, 0.18)', paddingBottom: '8px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px', flexWrap: 'wrap', borderBottom: '1px solid rgba(56, 189, 248, 0.18)', paddingBottom: '8px'}}>
             <div>
-              <h3 style={{ margin: '0 0 2px', fontSize: '1.08rem', color: '#ffffff' }}>
-                📍 {pick(activeRegion.name, lang)}
+              <h3 style={{ margin: '0 0 2px', fontSize: '1.08rem', color: '#ffffff'}}>
+ {pick(activeRegion.name, lang)}
               </h3>
               <div style={{ fontSize: '0.76rem', color: '#7dd3fc', fontWeight: 600 }}>
-                🏥 {pick(activeRegion.hospitals, lang)}
+ {pick(activeRegion.hospitals, lang)}
               </div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '2px'}}>
                 {pick(activeRegion.cities, lang)}
               </div>
             </div>
@@ -1451,44 +1451,44 @@ export default function EgyptResistanceMap() {
               }}
             >
               {stewardshipMode
-                ? tr(lang, '🌿 مع الروشتة الخضرا', '🌿 With Green Rx', '🌿 Avec Ordonnance Verte', '🌿 Con Receta Verde')
+ ? tr(lang, 'مع الروشتة الخضرا', 'With Green Rx', 'Avec Ordonnance Verte', 'Con Receta Verde')
                 : pick(activeRegion.alertLabel, lang)}
             </span>
           </div>
 
           {/* Mobile Interactive Sub-Tabs (Hidden on Desktop, Shown on Mobile to prevent vertical clutter) */}
-          <div className="eg-mobile-subtabs" role="tablist">
+          <div className="eg-mobile-subtabs"role="tablist">
             <button
               type="button"
-              className={`eg-mobile-subtab-btn ${mobileTab === 'radar' ? 'on' : ''}`}
+              className={`eg-mobile-subtab-btn ${mobileTab === 'radar'? 'on': ''}`}
               onClick={() => setMobileTab('radar')}
             >
-              🕸️ {tr(lang, 'الرادار والمؤشر', 'Radar & Index', 'Radar & Indice', 'Radar e Índice')}
+  {tr(lang, 'الرادار والمؤشر', 'Radar & Index', 'Radar & Indice', 'Radar e Índice')}
             </button>
             <button
               type="button"
-              className={`eg-mobile-subtab-btn ${mobileTab === 'bacteria' ? 'on' : ''}`}
+              className={`eg-mobile-subtab-btn ${mobileTab === 'bacteria'? 'on': ''}`}
               onClick={() => setMobileTab('bacteria')}
             >
-              🦠 {tr(lang, 'السلالات (3)', 'Pathogens (3)', 'Bactéries (3)', 'Bacterias (3)')}
+ {tr(lang, 'السلالات (3)', 'Pathogens (3)', 'Bactéries (3)', 'Bacterias (3)')}
             </button>
             <button
               type="button"
-              className={`eg-mobile-subtab-btn ${mobileTab === 'guide' ? 'on' : ''}`}
+              className={`eg-mobile-subtab-btn ${mobileTab === 'guide'? 'on': ''}`}
               onClick={() => setMobileTab('guide')}
             >
-              🛡️ {tr(lang, 'السبب والحل', 'Cause & Action', 'Cause & Solution', 'Causa y Acción')}
+  {tr(lang, 'السبب والحل', 'Cause & Action', 'Cause & Solution', 'Causa y Acción')}
             </button>
           </div>
 
           {/* PANEL A: 6-Axis Spider Radar + Semi-Circular Speedometer (Side-by-Side on BOTH Desktop & Mobile!) */}
-          <div className={`eg-radar-gauge-row ${mobileTab !== 'radar' ? 'eg-hide-on-mobile' : ''}`}>
+          <div className={`eg-radar-gauge-row ${mobileTab !== 'radar'? 'eg-hide-on-mobile': ''}`}>
             {/* 6-Axis Antibiogram Spider Radar Chart */}
             <div style={{ textAlign: 'center', minWidth: 0 }}>
-              <div style={{ fontSize: '0.74rem', color: '#94a3b8', fontWeight: 700, marginBottom: '2px' }}>
-                🕸️ {tr(lang, 'رادار 6 عائلات مضادات', '6-Class Antibiogram Radar', 'Radar 6 Classes', 'Radar 6 Clases')}
+              <div style={{ fontSize: '0.74rem', color: '#94a3b8', fontWeight: 700, marginBottom: '2px'}}>
+  {tr(lang, 'رادار 6 عائلات مضادات', '6-Class Antibiogram Radar', 'Radar 6 Classes', 'Radar 6 Clases')}
               </div>
-              <svg viewBox="0 0 260 232" style={{ width: '100%', maxWidth: '220px', height: 'auto', marginInline: 'auto', display: 'block' }}>
+              <svg viewBox="0 0 260 232"style={{ width: '100%', maxWidth: '220px', height: 'auto', marginInline: 'auto', display: 'block'}}>
                 {[25, 50, 75, 100].map((lvl) => {
                   const pts = [0, 1, 2, 3, 4, 5]
                     .map((i) => getRadarPoint(i, lvl).join(','))
@@ -1543,7 +1543,7 @@ export default function EgyptResistanceMap() {
                   fill={`${activeAccent}38`}
                   stroke={activeAccent}
                   strokeWidth="2.4"
-                  style={{ transition: 'all 0.45s cubic-bezier(0.16, 1, 0.3, 1)' }}
+                  style={{ transition: 'all 0.45s cubic-bezier(0.16, 1, 0.3, 1)'}}
                 />
 
                 {activeRegion.radar.map((axis, idx) => {
@@ -1559,7 +1559,7 @@ export default function EgyptResistanceMap() {
                         fill="#ffffff"
                         stroke={activeAccent}
                         strokeWidth="2"
-                        style={{ transition: 'all 0.45s ease' }}
+                        style={{ transition: 'all 0.45s ease'}}
                       />
                       <text
                         x={lx}
@@ -1580,15 +1580,15 @@ export default function EgyptResistanceMap() {
             {/* Semi-Circular Risk Speedometer Gauge + Summary */}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '4px', minWidth: 0 }}>
               <div style={{ fontSize: '0.74rem', color: '#94a3b8', fontWeight: 700 }}>
-                🎯 {tr(lang, 'متوسط مؤشر المقاومة', 'Composite AMR Index', 'Indice Moyen', 'Índice Promedio')}
+ {tr(lang, 'متوسط مؤشر المقاومة', 'Composite AMR Index', 'Indice Moyen', 'Índice Promedio')}
               </div>
 
-              <svg viewBox="0 0 180 105" style={{ width: '100%', maxWidth: '155px', height: 'auto' }}>
+              <svg viewBox="0 0 180 105"style={{ width: '100%', maxWidth: '155px', height: 'auto'}}>
                 <defs>
-                  <linearGradient id="egGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#10b981" />
-                    <stop offset="50%" stopColor="#f59e0b" />
-                    <stop offset="100%" stopColor="#ef4444" />
+                  <linearGradient id="egGaugeGrad"x1="0%"y1="0%"x2="100%"y2="0%">
+                    <stop offset="0%"stopColor="#10b981"/>
+                    <stop offset="50%"stopColor="#f59e0b"/>
+                    <stop offset="100%"stopColor="#ef4444"/>
                   </linearGradient>
                 </defs>
                 <path
@@ -1606,16 +1606,16 @@ export default function EgyptResistanceMap() {
                   strokeLinecap="round"
                   strokeDasharray="220"
                   strokeDashoffset={220 - (220 * Math.min(100, overallPct)) / 100}
-                  style={{ transition: 'stroke-dashoffset 0.5s ease' }}
+                  style={{ transition: 'stroke-dashoffset 0.5s ease'}}
                 />
                 <g
                   transform={`translate(90, 88) rotate(${gaugeAngle})`}
-                  style={{ transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)' }}
+                  style={{ transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)'}}
                 >
-                  <polygon points="-3,0 0,-60 3,0" fill="#ffffff" />
-                  <circle cx="0" cy="0" r="5.5" fill={activeAccent} stroke="#ffffff" strokeWidth="2" />
+                  <polygon points="-3,0 0,-60 3,0"fill="#ffffff"/>
+                  <circle cx="0"cy="0"r="5.5"fill={activeAccent} stroke="#ffffff"strokeWidth="2"/>
                 </g>
-                <text x="90" y="74" fill="#ffffff" fontSize="19" fontWeight="800" textAnchor="middle">
+                <text x="90"y="74"fill="#ffffff"fontSize="19"fontWeight="800"textAnchor="middle">
                   {overallPct}%
                 </text>
               </svg>
@@ -1627,9 +1627,9 @@ export default function EgyptResistanceMap() {
           </div>
 
           {/* PANEL B: Microscopic Pathogen Cards with Segmented Glowing Bars */}
-          <div className={mobileTab !== 'bacteria' ? 'eg-hide-on-mobile' : ''} style={{ display: 'grid', gap: '8px' }}>
-            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#7dd3fc' }}>
-              🦠 {tr(lang, 'أهم السلالات البكتيرية المرصودة ونسب مقاومتها:', 'Key Monitored Bacterial Pathogens & Resistance:', 'Principales Souches Bactériennes Surveillées :', 'Principales Cepas Bacterianas Monitoreadas:')}
+          <div className={mobileTab !== 'bacteria'? 'eg-hide-on-mobile': ''} style={{ display: 'grid', gap: '8px'}}>
+            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#7dd3fc'}}>
+ {tr(lang, 'أهم السلالات البكتيرية المرصودة ونسب مقاومتها:', 'Key Monitored Bacterial Pathogens & Resistance:', 'Principales Souches Bactériennes Surveillées :', 'Principales Cepas Bacterianas Monitoreadas:')}
             </div>
 
             {activeRegion.pathogens.map((p) => {
@@ -1656,62 +1656,62 @@ export default function EgyptResistanceMap() {
                     gap: '5px',
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <svg width="26" height="26" viewBox="0 0 32 32" className="eg-microbe-icon" style={{ flexShrink: 0 }}>
-                        <circle cx="16" cy="16" r="14" fill={`${barColor}22`} stroke={barColor} strokeWidth="1.2" />
-                        {p.shape === 'rod' && (
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap'}}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
+                      <svg width="26"height="26"viewBox="0 0 32 32"className="eg-microbe-icon"style={{ flexShrink: 0 }}>
+                        <circle cx="16"cy="16"r="14"fill={`${barColor}22`} stroke={barColor} strokeWidth="1.2"/>
+                        {p.shape === 'rod'&& (
                           <>
-                            <rect x="8" y="11" width="11" height="5" rx="2.5" fill={barColor} transform="rotate(-18 13 13)" />
-                            <rect x="13" y="17" width="11" height="5" rx="2.5" fill={barColor} transform="rotate(14 18 19)" opacity="0.85" />
+                            <rect x="8"y="11"width="11"height="5"rx="2.5"fill={barColor} transform="rotate(-18 13 13)"/>
+                            <rect x="13"y="17"width="11"height="5"rx="2.5"fill={barColor} transform="rotate(14 18 19)"opacity="0.85"/>
                           </>
                         )}
-                        {p.shape === 'cluster' && (
+                        {p.shape === 'cluster'&& (
                           <>
-                            <circle cx="13" cy="13" r="3.5" fill={barColor} />
-                            <circle cx="19" cy="14" r="3.5" fill={barColor} opacity="0.9" />
-                            <circle cx="15" cy="19" r="3.5" fill={barColor} opacity="0.8" />
+                            <circle cx="13"cy="13"r="3.5"fill={barColor} />
+                            <circle cx="19"cy="14"r="3.5"fill={barColor} opacity="0.9"/>
+                            <circle cx="15"cy="19"r="3.5"fill={barColor} opacity="0.8"/>
                           </>
                         )}
-                        {p.shape === 'cocci' && (
+                        {p.shape === 'cocci'&& (
                           <>
-                            <circle cx="11" cy="16" r="3.2" fill={barColor} />
-                            <circle cx="17" cy="14" r="3.2" fill={barColor} />
-                            <circle cx="22" cy="18" r="3.2" fill={barColor} />
+                            <circle cx="11"cy="16"r="3.2"fill={barColor} />
+                            <circle cx="17"cy="14"r="3.2"fill={barColor} />
+                            <circle cx="22"cy="18"r="3.2"fill={barColor} />
                           </>
                         )}
                       </svg>
                       <div>
-                        <b dir="ltr" style={{ fontSize: '0.83rem', color: '#ffffff', display: 'block' }}>
+                        <b dir="ltr"style={{ fontSize: '0.83rem', color: '#ffffff', display: 'block'}}>
                           {p.name}
                         </b>
-                        <span style={{ fontSize: '0.73rem', color: '#94a3b8' }}>
+                        <span style={{ fontSize: '0.73rem', color: '#94a3b8'}}>
                           {pick(p.antibiotic, lang)}
                         </span>
                       </div>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px'}}>
                       <span
                         style={{
                           fontSize: '0.68rem',
                           padding: '1px 6px',
                           borderRadius: '999px',
-                          background: p.whoClass === 'Reserve' ? 'rgba(239,68,68,0.2)' : p.whoClass === 'Watch' ? 'rgba(245,158,11,0.2)' : 'rgba(16,185,129,0.2)',
-                          color: p.whoClass === 'Reserve' ? '#fca5a5' : p.whoClass === 'Watch' ? '#fcd34d' : '#6ee7b7',
+                          background: p.whoClass === 'Reserve'? 'rgba(239,68,68,0.2)': p.whoClass === 'Watch'? 'rgba(245,158,11,0.2)': 'rgba(16,185,129,0.2)',
+                          color: p.whoClass === 'Reserve'? '#fca5a5': p.whoClass === 'Watch'? '#fcd34d': '#6ee7b7',
                           border: '1px solid currentColor',
                           fontWeight: 700,
                         }}
                       >
                         WHO {p.whoClass}
                       </span>
-                      <strong style={{ fontSize: '0.92rem', color: barColor, minWidth: '36px', textAlign: 'end' }}>
+                      <strong style={{ fontSize: '0.92rem', color: barColor, minWidth: '36px', textAlign: 'end'}}>
                         {pct}%
                       </strong>
                     </div>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(16, 1fr)', gap: '3px', height: '6px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(16, 1fr)', gap: '3px', height: '6px'}}>
                     {Array.from({ length: 16 }).map((_, segIdx) => {
                       const activeSeg = segIdx < filledSegments;
                       return (
@@ -1720,7 +1720,7 @@ export default function EgyptResistanceMap() {
                           style={{
                             borderRadius: '2px',
                             background: activeSeg ? barColor : 'rgba(148, 163, 184, 0.16)',
-                            boxShadow: activeSeg ? `0 0 6px ${barColor}88` : 'none',
+                            boxShadow: activeSeg ? `0 0 6px ${barColor}88`: 'none',
                             transition: 'background 0.25s ease',
                           }}
                         />
@@ -1734,21 +1734,21 @@ export default function EgyptResistanceMap() {
 
           {/* PANEL C: Behavioral Driver & Stewardship Action Cards */}
           <div
-            className={mobileTab !== 'guide' ? 'eg-hide-on-mobile' : ''}
-            style={{ display: 'grid', gap: '8px', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))' }}
+            className={mobileTab !== 'guide'? 'eg-hide-on-mobile': ''}
+            style={{ display: 'grid', gap: '8px', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))'}}
           >
-            <div style={{ padding: '9px 11px', borderRadius: '12px', background: 'rgba(245, 158, 11, 0.12)', border: '1px solid rgba(245, 158, 11, 0.35)' }}>
-              <b style={{ display: 'block', fontSize: '0.76rem', color: '#fcd34d', marginBottom: '2px' }}>
-                ⚠️ {tr(lang, 'أهم مسبب سلوكي مرصود:', 'Primary Behavioral Driver:', 'Facteur Comportemental :', 'Factor Conductual:')}
+            <div style={{ padding: '9px 11px', borderRadius: '12px', background: 'rgba(245, 158, 11, 0.12)', border: '1px solid rgba(245, 158, 11, 0.35)'}}>
+              <b style={{ display: 'block', fontSize: '0.76rem', color: '#fcd34d', marginBottom: '2px'}}>
+ ⚠ {tr(lang, 'أهم مسبب سلوكي مرصود:', 'Primary Behavioral Driver:', 'Facteur Comportemental :', 'Factor Conductual:')}
               </b>
               <p style={{ margin: 0, fontSize: '0.76rem', color: '#fef3c7', lineHeight: 1.5 }}>
                 {pick(activeRegion.driver, lang)}
               </p>
             </div>
 
-            <div style={{ padding: '9px 11px', borderRadius: '12px', background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.35)' }}>
-              <b style={{ display: 'block', fontSize: '0.76rem', color: '#6ee7b7', marginBottom: '2px' }}>
-                🛡️ {tr(lang, 'الحل الإكلينيكي والتمريضي:', 'Clinical Stewardship Solution:', 'Solution Clinique :', 'Solución Clínica:')}
+            <div style={{ padding: '9px 11px', borderRadius: '12px', background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.35)'}}>
+              <b style={{ display: 'block', fontSize: '0.76rem', color: '#6ee7b7', marginBottom: '2px'}}>
+  {tr(lang, 'الحل الإكلينيكي والتمريضي:', 'Clinical Stewardship Solution:', 'Solution Clinique :', 'Solución Clínica:')}
               </b>
               <p style={{ margin: 0, fontSize: '0.76rem', color: '#d1fae5', lineHeight: 1.5 }}>
                 {pick(activeRegion.stewardshipAction, lang)}
@@ -1757,16 +1757,16 @@ export default function EgyptResistanceMap() {
           </div>
 
           {/* Footer Attribution & Quick Links */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap', borderTop: '1px solid rgba(56, 189, 248, 0.16)', paddingTop: '8px', fontSize: '0.71rem', color: '#94a3b8' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap', borderTop: '1px solid rgba(56, 189, 248, 0.16)', paddingTop: '8px', fontSize: '0.71rem', color: '#94a3b8'}}>
             <span>
-              📚 {tr(lang, 'المرجع: تقارير WHO GLASS • الخطة الوطنية المصرية NAP-AMR • دراسات الجامعات المصرية.', 'Refs: WHO GLASS • Egypt NAP-AMR • Egyptian University Hospital Studies.', 'Réf : OMS GLASS • Plan National Égyptien NAP-AMR.', 'Ref: OMS GLASS • Plan Nacional de Egipto NAP-AMR.')}
+ {tr(lang, 'المرجع: تقارير WHO GLASS • الخطة الوطنية المصرية NAP-AMR • دراسات الجامعات المصرية.', 'Refs: WHO GLASS • Egypt NAP-AMR • Egyptian University Hospital Studies.', 'Réf : OMS GLASS • Plan National Égyptien NAP-AMR.', 'Ref: OMS GLASS • Plan Nacional de Egipto NAP-AMR.')}
             </span>
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-              <Link to="/green-prescription" className="btn small" style={{ background: '#10b981', borderColor: '#10b981', color: '#041018', fontWeight: 800 }}>
-                🌿 {tr(lang, 'الروشتة الخضرا', 'Green Rx', 'Ordonnance Verte', 'Receta Verde')}
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap'}}>
+              <Link to="/green-prescription"className="btn small"style={{ background: '#10b981', borderColor: '#10b981', color: '#041018', fontWeight: 800 }}>
+ {tr(lang, 'الروشتة الخضرا', 'Green Rx', 'Ordonnance Verte', 'Receta Verde')}
               </Link>
-              <Link to="/allergy-checker" className="btn small ghost" style={{ color: '#67e8f9', borderColor: 'rgba(103,232,249,0.4)' }}>
-                🛡️ {tr(lang, 'فاحص الحساسية', 'Allergy Checker', 'Allergies', 'Alergias')}
+              <Link to="/allergy-checker"className="btn small ghost"style={{ color: '#67e8f9', borderColor: 'rgba(103,232,249,0.4)'}}>
+  {tr(lang, 'فاحص الحساسية', 'Allergy Checker', 'Allergies', 'Alergias')}
               </Link>
             </div>
           </div>

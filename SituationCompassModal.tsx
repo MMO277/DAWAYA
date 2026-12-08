@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { tr } from './types';
 import { Lang } from './types';
 
-export type SituationKey = 'travel' | 'pharmacy' | 'emergency' | 'mother' | 'chronic' | 'doctor';
+export type SituationKey = 'travel'| 'pharmacy'| 'emergency'| 'mother'| 'chronic'| 'doctor';
 
 interface SituationActionItem {
   to: string;
@@ -302,7 +302,7 @@ export default function SituationCompassModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        dir={isAr ? 'rtl' : 'ltr'}
+        dir={isAr ? 'rtl': 'ltr'}
         style={{
           width: 'min(100%, 620px)',
           maxHeight: '86vh',
@@ -315,10 +315,10 @@ export default function SituationCompassModal({
           color: '#ffffff',
         }}
       >
-        <div style={{ width: '44px', height: '4px', borderRadius: '999px', background: 'rgba(255,255,255,0.28)', margin: '0 auto 14px' }} />
+        <div style={{ width: '44px', height: '4px', borderRadius: '999px', background: 'rgba(255,255,255,0.28)', margin: '0 auto 14px'}} />
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-          <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#ffffff' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '14px'}}>
+          <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#ffffff'}}>
              {tr(lang, 'بوصلة المواقف السريعة — اختار موقفك', 'Quick Situation Compass — Choose Your Situation')}
           </h2>
           <button
@@ -337,7 +337,7 @@ export default function SituationCompassModal({
               flexShrink: 0,
             }}
           >
-            ✕
+ ✕
           </button>
         </div>
 
@@ -365,13 +365,13 @@ export default function SituationCompassModal({
                   whiteSpace: 'nowrap',
                   padding: '8px 14px',
                   borderRadius: '999px',
-                  border: active ? '1.5px solid #24C8B8' : '1px solid rgba(255,255,255,0.2)',
-                  background: active ? 'linear-gradient(135deg, #138866, #0d9488)' : 'rgba(255,255,255,0.07)',
+                  border: active ? '1.5px solid #24C8B8': '1px solid rgba(255,255,255,0.2)',
+                  background: active ? 'linear-gradient(135deg, #138866, #0d9488)': 'rgba(255,255,255,0.07)',
                   color: '#ffffff',
                   fontWeight: 800,
                   fontSize: '0.84rem',
                   cursor: 'pointer',
-                  boxShadow: active ? '0 0 18px rgba(36, 200, 184, 0.4)' : 'none',
+                  boxShadow: active ? '0 0 18px rgba(36, 200, 184, 0.4)': 'none',
                 }}
               >
                 <span>{s.icon}</span>
@@ -382,7 +382,7 @@ export default function SituationCompassModal({
         </div>
 
         {/* 4 Direct Action Rows */}
-        <div style={{ display: 'grid', gap: '10px' }}>
+        <div style={{ display: 'grid', gap: '10px'}}>
           {currentGroup.items.map((item) => (
             <Link
               key={item.to}
@@ -401,7 +401,7 @@ export default function SituationCompassModal({
                 color: '#ffffff',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px'}}>
                 <span
                   style={{
                     width: '42px',
@@ -419,16 +419,16 @@ export default function SituationCompassModal({
                   {item.icon}
                 </span>
                 <div>
-                  <div style={{ fontWeight: 800, fontSize: '0.94rem', color: '#ffffff' }}>
+                  <div style={{ fontWeight: 800, fontSize: '0.94rem', color: '#ffffff'}}>
                     {isAr ? item.titleAr : item.titleEn}
                   </div>
-                  <div style={{ fontSize: '0.78rem', color: '#CBD5E1', marginTop: '2px' }}>
+                  <div style={{ fontSize: '0.78rem', color: '#CBD5E1', marginTop: '2px'}}>
                     {isAr ? item.subAr : item.subEn}
                   </div>
                 </div>
               </div>
               <span style={{ color: '#24C8B8', fontWeight: 900, fontSize: '1.1rem', flexShrink: 0 }}>
-                {isAr ? '←' : '→'}
+                {isAr ? '←': '→'}
               </span>
             </Link>
           ))}

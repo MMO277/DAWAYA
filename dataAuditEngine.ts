@@ -12,7 +12,7 @@ export interface AuditIssue {
   productId: string;
   tradeName: string;
   field: string;
-  severity: 'warning' | 'info';
+  severity: 'warning'| 'info';
   messageAr: string;
   messageEn: string;
 }
@@ -29,7 +29,7 @@ export interface DatabaseAuditReport {
   duplicateBarcodes: string[];
   invalidBarcodeFormats: string[];
   dosageFormBreakdown: Record<string, number>;
-  whoAwAReBreakdown: Record<'Access' | 'Watch' | 'Reserve', number>;
+  whoAwAReBreakdown: Record<'Access'| 'Watch'| 'Reserve', number>;
   reviewQueue: AuditIssue[];
   passedAllIntegrityChecks: boolean;
 }
@@ -110,7 +110,7 @@ export function runDatabaseQualityAudit(
     }
   });
 
-  const whoAwAReBreakdown: Record<'Access' | 'Watch' | 'Reserve', number> = {
+  const whoAwAReBreakdown: Record<'Access'| 'Watch'| 'Reserve', number> = {
     Access: 0,
     Watch: 0,
     Reserve: 0,
@@ -248,16 +248,16 @@ export function parseExternalEgyptianDrugJsonOrCsv(
         availabilityStatus: 'registered_check_stock',
         priceEgp: validPrice,
         unitPriceNote: {
-          ar: validPrice ? `${validPrice} ج.م (مستورد من السجل)` : 'غير محدد',
-          en: validPrice ? `${validPrice} EGP` : 'Unspecified',
+          ar: validPrice ? `${validPrice} ج.م (مستورد من السجل)`: 'غير محدد',
+          en: validPrice ? `${validPrice} EGP`: 'Unspecified',
         },
-        priceStatus: validPrice ? 'market_observed' : 'unverified',
+        priceStatus: validPrice ? 'market_observed': 'unverified',
         priceUpdatedDate: '2026-10-14',
         priceSource: `Imported Dataset (${fileName})`,
         barcode: validBc,
-        barcodeType: validBc ? 'EAN-13' : 'UNAVAILABLE',
-        barcodeStatus: validBc ? 'verified' : 'unverified_pending',
-        barcodeVerifiedBy: validBc ? 'Imported Dataset' : 'غير متوفر بعد - قيد التحقق الميداني',
+        barcodeType: validBc ? 'EAN-13': 'UNAVAILABLE',
+        barcodeStatus: validBc ? 'verified': 'unverified_pending',
+        barcodeVerifiedBy: validBc ? 'Imported Dataset': 'غير متوفر بعد - قيد التحقق الميداني',
         equivalenceGroupKey: `${matchedIng.id}|${strength.toLowerCase().replace(/\s+/g, '')}|${dosageForm}|${route}`,
       });
     });
@@ -270,7 +270,7 @@ export function parseExternalEgyptianDrugJsonOrCsv(
 
 
 /**
- * Phase 5 Smart 5-Factor Deduplication Engine (`computeSmartDeduplicationKey` & `deduplicateCommercialCatalog`)
+ * Phase 5 Smart 5-Factor Deduplication Engine (`computeSmartDeduplicationKey`& `deduplicateCommercialCatalog`)
  *
  * Computes a canonical identity signature based on:
  *  1. Normalized Trade/Brand Base Name

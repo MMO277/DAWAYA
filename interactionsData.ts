@@ -1,7 +1,7 @@
 import { Bi, Source } from './types';
 import { ACTIVE_INGREDIENTS } from './egyptianDrugDatabase';
 
-export type Severity = 'severe' | 'moderate' | 'safe';
+export type Severity = 'severe'| 'moderate'| 'safe';
 
 export interface InteractingItem {
   id: string;
@@ -9,7 +9,7 @@ export interface InteractingItem {
   keywordsAr?: string[];
   keywordsEn?: string[];
   name: Bi;
-  category: 'food' | 'supplement' | 'drug';
+  category: 'food'| 'supplement'| 'drug';
   icon: string;
 }
 
@@ -27,7 +27,7 @@ export interface InteractionRule {
 export interface AntibioticPairInteractionRule {
   id: string;
    appliesTo: (abxA: string, abxB: string) => boolean;
-  severity: 'severe' | 'moderate';
+  severity: 'severe'| 'moderate';
   title: Bi;
   mechanism: Bi;
   management: Bi;
@@ -66,7 +66,7 @@ export const TARGETS: InteractingItem[] = [
     aliases: ['calcium_dairy'],
     keywordsAr: ['حليب', 'لبن', 'جبن', 'ألبان', 'البان', 'كالسيوم غذائي'],
     keywordsEn: ['milk', 'dairy', 'cheese', 'dietary calcium'],
-    name: { ar: 'الحليب ومشتقات الألبان (الكالسيوم الغذائي)', en: 'Milk & Dairy Products (Dietary Calcium)' },
+    name: { ar: 'الحليب ومشتقات الألبان (الكالسيوم الغذائي)', en: 'Milk & Dairy Products (Dietary Calcium)'},
     category: 'food',
     icon: '🥛',
   },
@@ -75,7 +75,7 @@ export const TARGETS: InteractingItem[] = [
     aliases: ['ethanol'],
     keywordsAr: ['كحول', 'مشروبات كحولية', 'إيثانول'],
     keywordsEn: ['alcohol', 'ethanol', 'alcoholic beverages'],
-    name: { ar: 'المشروبات الكحولية أو الأدوية المحتوية على كحول', en: 'Alcoholic Beverages / Alcohol-Containing Elixirs' },
+    name: { ar: 'المشروبات الكحولية أو الأدوية المحتوية على كحول', en: 'Alcoholic Beverages / Alcohol-Containing Elixirs'},
     category: 'food',
     icon: '🍷',
   },
@@ -84,9 +84,9 @@ export const TARGETS: InteractingItem[] = [
     aliases: ['food'],
     keywordsAr: ['طعام', 'وجبات', 'الأكل', 'معدة فارغة'],
     keywordsEn: ['food', 'meals', 'empty stomach'],
-    name: { ar: 'الطعام العام والوجبات', en: 'General Food & Meals' },
+    name: { ar: 'الطعام العام والوجبات', en: 'General Food & Meals'},
     category: 'food',
-    icon: '🍽️',
+    icon: '🍽',
   },
 
   // Supplements
@@ -95,7 +95,7 @@ export const TARGETS: InteractingItem[] = [
     aliases: ['iron_zinc'],
     keywordsAr: ['حديد', 'زنك', 'فيروترون', 'فيروجلوبين', 'زنكترون', 'أنيميا', 'انيميا'],
     keywordsEn: ['iron', 'zinc', 'ferrotron', 'feroglobin', 'zinctron', 'ferrous'],
-    name: { ar: 'مكملات الحديد والزنك وعلاج فقر الدم', en: 'Iron & Zinc Supplements' },
+    name: { ar: 'مكملات الحديد والزنك وعلاج فقر الدم', en: 'Iron & Zinc Supplements'},
     category: 'supplement',
     icon: '💊',
   },
@@ -104,7 +104,7 @@ export const TARGETS: InteractingItem[] = [
     aliases: ['antacids'],
     keywordsAr: ['مضادات الحموضة', 'حموضة', 'كالسيوم', 'ماغنيسيوم', 'مغنيسيوم', 'مالوكس', 'جافيسكون', 'أنتودين', 'أوميبرازول', 'أوستيوكير', 'كالسيترون'],
     keywordsEn: ['antacid', 'antacids', 'maalox', 'gaviscon', 'calcium', 'magnesium', 'aluminum', 'osteocare', 'calcitron', 'omeprazole'],
-    name: { ar: 'مكملات الكالسيوم ومضادات الحموضة (الألومنيوم/المغنيسيوم)', en: 'Calcium Supplements & Aluminum/Magnesium Antacids' },
+    name: { ar: 'مكملات الكالسيوم ومضادات الحموضة (الألومنيوم/المغنيسيوم)', en: 'Calcium Supplements & Aluminum/Magnesium Antacids'},
     category: 'supplement',
     icon: '🧪',
   },
@@ -113,7 +113,7 @@ export const TARGETS: InteractingItem[] = [
     aliases: ['yogurt_probiotics'],
     keywordsAr: ['بروبيوتيك', 'خمائر نافعة', 'لاكتيول', 'لينكس', 'زبادي'],
     keywordsEn: ['probiotic', 'probiotics', 'lacteol', 'linex', 'yogurt', 'lactobacillus'],
-    name: { ar: 'مكملات البروبيوتيك والزبادي (البكتيريا النافعة)', en: 'Probiotics & Yogurt (Beneficial Flora)' },
+    name: { ar: 'مكملات البروبيوتيك والزبادي (البكتيريا النافعة)', en: 'Probiotics & Yogurt (Beneficial Flora)'},
     category: 'supplement',
     icon: '🥣',
   },
@@ -124,7 +124,7 @@ export const TARGETS: InteractingItem[] = [
     aliases: ['contraceptives'],
     keywordsAr: ['منع الحمل', 'ياسمين', 'جينيرا', 'ميكروجينون', 'أقراص منع الحمل'],
     keywordsEn: ['contraceptive', 'contraceptives', 'birth control', 'yasmin', 'gynera', 'microgynon', 'oral contraceptive'],
-    name: { ar: 'حبوب منع الحمل الهرمونية', en: 'Oral Contraceptive Pills' },
+    name: { ar: 'حبوب منع الحمل الهرمونية', en: 'Oral Contraceptive Pills'},
     category: 'drug',
     icon: '🌸',
   },
@@ -133,7 +133,7 @@ export const TARGETS: InteractingItem[] = [
     aliases: ['anticoagulants'],
     keywordsAr: ['وارفارين', 'ماريفان', 'سيولة', 'مميعات الدم', 'كومادين'],
     keywordsEn: ['warfarin', 'marevan', 'coumadin', 'blood thinner', 'anticoagulant'],
-    name: { ar: 'أدوية السيولة ومميعات الدم (الوارفارين/ماريفان)', en: 'Blood Thinners (Warfarin / Marevan)' },
+    name: { ar: 'أدوية السيولة ومميعات الدم (الوارفارين/ماريفان)', en: 'Blood Thinners (Warfarin / Marevan)'},
     category: 'drug',
     icon: '🩸',
   },
@@ -142,7 +142,7 @@ export const TARGETS: InteractingItem[] = [
     aliases: ['painkillers_nsaid'],
     keywordsAr: ['مسكنات', 'بروفين', 'إيبوبروفين', 'ايبوبروفين', 'كتافلام', 'فولتارين', 'ديكلوفيناك', 'كيتوفان', 'كيتوبروفين', 'نابروكسين'],
     keywordsEn: ['nsaid', 'nsaids', 'ibuprofen', 'brufen', 'cataflam', 'voltaren', 'diclofenac', 'ketofan', 'ketoprofen', 'naproxen'],
-    name: { ar: 'المسكنات ومضادات الالتهاب (بروفين، كتافلام، فولتارين)', en: 'NSAIDs (Ibuprofen, Diclofenac, Ketoprofen)' },
+    name: { ar: 'المسكنات ومضادات الالتهاب (بروفين، كتافلام، فولتارين)', en: 'NSAIDs (Ibuprofen, Diclofenac, Ketoprofen)'},
     category: 'drug',
     icon: '⚡',
   },
@@ -151,7 +151,7 @@ export const TARGETS: InteractingItem[] = [
     aliases: ['cholesterol_statins'],
     keywordsAr: ['كوليسترول', 'ستاتين', 'أتور', 'اتور', 'ليبيتور', 'زوكور', 'سيمفاستاتين', 'أتورفاستاتين', 'روزوفاستاتين', 'كريستور'],
     keywordsEn: ['statin', 'statins', 'simvastatin', 'atorvastatin', 'ator', 'lipitor', 'zocor', 'rosuvastatin', 'crestor'],
-    name: { ar: 'أدوية الكوليسترول والدهون (سيمفاستاتين، أتورفاستاتين)', en: 'Statins (Simvastatin, Atorvastatin)' },
+    name: { ar: 'أدوية الكوليسترول والدهون (سيمفاستاتين، أتورفاستاتين)', en: 'Statins (Simvastatin, Atorvastatin)'},
     category: 'drug',
     icon: '🫀',
   },
@@ -160,7 +160,7 @@ export const TARGETS: InteractingItem[] = [
     aliases: ['gout_allopurinol'],
     keywordsAr: ['ألوبيورينول', 'الوبيورينول', 'زيلوريك', 'نويوريك', 'نقرس'],
     keywordsEn: ['allopurinol', 'zyloric', 'no-uric', 'gout'],
-    name: { ar: 'أدوية النقرس وحمض اليوريك (ألوبيورينول / زيلوريك)', en: 'Gout Medicine (Allopurinol / Zyloric)' },
+    name: { ar: 'أدوية النقرس وحمض اليوريك (ألوبيورينول / زيلوريك)', en: 'Gout Medicine (Allopurinol / Zyloric)'},
     category: 'drug',
     icon: '🦶',
   },
@@ -169,9 +169,9 @@ export const TARGETS: InteractingItem[] = [
     aliases: ['acetaminophen'],
     keywordsAr: ['باراسيتامول', 'بنادول', 'بانادول', 'سيتال', 'أبيمول', 'ابيمول', 'أدول', 'ادول'],
     keywordsEn: ['paracetamol', 'acetaminophen', 'panadol', 'cetal', 'abimol', 'adol', 'tylenol'],
-    name: { ar: 'باراسيتامول (خافض حرارة ومسكن آمن)', en: 'Paracetamol / Acetaminophen' },
+    name: { ar: 'باراسيتامول (خافض حرارة ومسكن آمن)', en: 'Paracetamol / Acetaminophen'},
     category: 'drug',
-    icon: '🌡️',
+    icon: '🌡',
   },
 ];
 
@@ -204,7 +204,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'ciprofloxacin',
     targetId: 'dairy',
     severity: 'moderate',
-    title: { ar: 'تفاعل متوسط: ارتباط الكالسيوم ومنع الامتصاص', en: 'Moderate: Calcium Chelation Inhibiting Absorption' },
+    title: { ar: 'تفاعل متوسط: ارتباط الكالسيوم ومنع الامتصاص', en: 'Moderate: Calcium Chelation Inhibiting Absorption'},
     mechanism: {
       ar: 'يرتبط الكالسيوم الموجود في الحليب والزبادي مع السيبروفلوكساسين في المعدة مكوناً مركباً غير قابل للذوبان، مما يقلل امتصاص المضاد في الدم بنسبة تصل إلى 60% ويفشل العلاج.',
       en: 'Calcium ions bind to ciprofloxacin, forming an insoluble chelate that decreases drug bioavailability by up to 60%.',
@@ -223,7 +223,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'ciprofloxacin',
     targetId: 'iron',
     severity: 'moderate',
-    title: { ar: 'تفاعل متوسط: ارتباط الحديد وإلغاء فاعلية المضاد', en: 'Moderate: Iron Chelation Inhibiting Absorption' },
+    title: { ar: 'تفاعل متوسط: ارتباط الحديد وإلغاء فاعلية المضاد', en: 'Moderate: Iron Chelation Inhibiting Absorption'},
     mechanism: {
       ar: 'أيونات الحديد الثنائية والزنك ترتبط بجزيئات الفلوروكينولون في الجهاز الهضمي وتمنع امتصاصها بصورة شبه تامة.',
       en: 'Iron and zinc salts chelate with ciprofloxacin in the gut, severely decreasing its clinical efficacy.',
@@ -242,7 +242,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'ciprofloxacin',
     targetId: 'nsaids',
     severity: 'severe',
-    title: { ar: 'تعارض خطير: زيادة خطر التشنجات العصبية والإجهاد الكلوي', en: 'Severe: Elevated Seizure, Neurotoxicity & Renal Risk' },
+    title: { ar: 'تعارض خطير: زيادة خطر التشنجات العصبية والإجهاد الكلوي', en: 'Severe: Elevated Seizure, Neurotoxicity & Renal Risk'},
     mechanism: {
       ar: 'الجمع بين الفلوروكينولونات ومضادات الالتهاب غير الستيرويدية (NSAIDs مثل كتافلام/بروفين) يزيد من تثبيط مستقبلات GABA في الدماغ والإجهاد الكلوي.',
       en: 'Concurrent use increases GABA antagonism in the CNS, significantly lowering the seizure threshold and increasing renal strain.',
@@ -263,7 +263,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'metronidazole',
     targetId: 'alcohol',
     severity: 'severe',
-    title: { ar: 'تعارض خطير جداً: تفاعل ديسولفيرام الحاد والتسمم الكحولي', en: 'Severe: Severe Disulfiram-like Reaction' },
+    title: { ar: 'تعارض خطير جداً: تفاعل ديسولفيرام الحاد والتسمم الكحولي', en: 'Severe: Severe Disulfiram-like Reaction'},
     mechanism: {
       ar: 'يثبط الميترونيدازول إنزيم ألديهيد ديهيدروجيناز الكبدي، مما يؤدي لتراكم مادة الأسيتالديهيد السامة في الدم مسبباً قيئاً مستمراً، تسارع ضربات القلب، وهبوط ضغط حاد.',
       en: 'Inhibits acetaldehyde dehydrogenase, causing toxic accumulation of acetaldehyde with flushing, vomiting, tachycardia and hypotension.',
@@ -282,7 +282,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'metronidazole',
     targetId: 'warfarin',
     severity: 'severe',
-    title: { ar: 'تعارض خطير: زيادة مفعول الوارفارين وخطر النزيف', en: 'Severe: Potentiation of Warfarin & Hemorrhage Risk' },
+    title: { ar: 'تعارض خطير: زيادة مفعول الوارفارين وخطر النزيف', en: 'Severe: Potentiation of Warfarin & Hemorrhage Risk'},
     mechanism: {
       ar: 'يثبط الميترونيدازول استقلاب الوارفارين في الكبد (CYP2C9)، مما يؤدي إلى تراكمه وارتفاع حاد في نسبة السيولة (INR) وحدوث نزيف.',
       en: 'Inhibits CYP2C9 metabolism of S-warfarin, dramatically increasing INR and bleeding risk.',
@@ -303,7 +303,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'doxycycline',
     targetId: 'dairy',
     severity: 'moderate',
-    title: { ar: 'تفاعل متوسط: ارتباط الكالسيوم وضعف الامتصاص', en: 'Moderate: Calcium Binding & Reduced Bioavailability' },
+    title: { ar: 'تفاعل متوسط: ارتباط الكالسيوم وضعف الامتصاص', en: 'Moderate: Calcium Binding & Reduced Bioavailability'},
     mechanism: {
       ar: 'يرتبط التتراسيكلين مع أيونات الكالسيوم في منتجات الألبان مكوناً مركباً مخلبياً يمنع امتصاص الدواء عبر جدار الأمعاء.',
       en: 'Doxycycline chelates with calcium ions in dairy, impairing intestinal absorption.',
@@ -322,7 +322,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'doxycycline',
     targetId: 'iron',
     severity: 'moderate',
-    title: { ar: 'تفاعل متوسط: ارتباط الحديد وإلغاء امتصاص الدواء', en: 'Moderate: Iron Chelation Inhibiting Efficacy' },
+    title: { ar: 'تفاعل متوسط: ارتباط الحديد وإلغاء امتصاص الدواء', en: 'Moderate: Iron Chelation Inhibiting Efficacy'},
     mechanism: {
       ar: 'مكملات الحديد والزنك ترتبط بشدة مع الدوكسيسيكلين وتقلل تركيزه في مجرى الدم بدرجة كبيرة.',
       en: 'Iron and zinc salts significantly reduce doxycycline absorption through heavy chelation.',
@@ -343,7 +343,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'amoxicillin-clavulanic-acid',
     targetId: 'birth_control',
     severity: 'moderate',
-    title: { ar: 'تفاعل متوسط: تنبيه بخصوص حبوب منع الحمل (خاصة عند القيء أو الإسهال)', en: 'Moderate: Contraceptive Efficacy Caution (Especially with GI Upset)' },
+    title: { ar: 'تفاعل متوسط: تنبيه بخصوص حبوب منع الحمل (خاصة عند القيء أو الإسهال)', en: 'Moderate: Contraceptive Efficacy Caution (Especially with GI Upset)'},
     mechanism: {
       ar: 'المضادات واسعة المجال قد تؤثر على الفلورا المعوية أو تسبب إسهالاً وقيئاً يقلل امتصاص أقراص منع الحمل الهرمونية.',
       en: 'Broad-spectrum antibiotics may alter gut flora or induce vomiting/diarrhea that impairs oral contraceptive absorption.',
@@ -362,7 +362,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'amoxicillin-clavulanic-acid',
     targetId: 'meals',
     severity: 'safe',
-    title: { ar: 'آمن وموصى به: تناوله مع بداية الطعام لتقليل اضطراب المعدة', en: 'Safe: Take with Food to Minimize GI Upset' },
+    title: { ar: 'آمن وموصى به: تناوله مع بداية الطعام لتقليل اضطراب المعدة', en: 'Safe: Take with Food to Minimize GI Upset'},
     mechanism: {
       ar: 'تناول الأوجمنتين مع بداية وجبة خفيفة يحسن امتصاص حمض الكلافولانيك ويقلل كثيراً من الغثيان والإسهال وآلام المعدة.',
       en: 'Administering at the start of a meal optimizes clavulanate absorption and minimizes GI intolerance.',
@@ -381,7 +381,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'amoxicillin-clavulanic-acid',
     targetId: 'allopurinol',
     severity: 'moderate',
-    title: { ar: 'تفاعل متوسط: زيادة في خطر الطفح الجلدي الدوائي', en: 'Moderate: Increased Incidence of Drug Rash' },
+    title: { ar: 'تفاعل متوسط: زيادة في خطر الطفح الجلدي الدوائي', en: 'Moderate: Increased Incidence of Drug Rash'},
     mechanism: {
       ar: 'الجمع بين الأموكسيسيلين وألوبيورينول يزيد من احتمالية ظهور طفح جلدي أحمر غير تحسسي أو تحسسي.',
       en: 'Concomitant administration significantly increases the frequency of erythematous skin rashes.',
@@ -402,7 +402,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'clarithromycin',
     targetId: 'statins',
     severity: 'severe',
-    title: { ar: 'تعارض خطير جداً (CYP3A4): خطر انحلال العضلات والفشل الكلوي', en: 'Severe CYP3A4 Interaction: High Risk of Rhabdomyolysis' },
+    title: { ar: 'تعارض خطير جداً (CYP3A4): خطر انحلال العضلات والفشل الكلوي', en: 'Severe CYP3A4 Interaction: High Risk of Rhabdomyolysis'},
     mechanism: {
       ar: 'الكلاريثرومايسين مثبط قوي لإنزيم CYP3A4 الكبدي، مما يؤدي لتراكم أدوية الكوليسترول (سيمفاستاتين وأتورفاستاتين) لدرجات سمية تسبب انحلال العضلات.',
       en: 'Potent CYP3A4 inhibition elevates statin plasma levels, precipitating severe myopathy and rhabdomyolysis.',
@@ -423,7 +423,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'amoxicillin-clavulanic-acid',
     targetId: 'probiotics',
     severity: 'safe',
-    title: { ar: 'آمن ومفيد جداً: تعويض البكتيريا النافعة بشرط الفصل ساعتين', en: 'Safe & Recommended: Restoring Gut Flora (Space by 2 Hours)' },
+    title: { ar: 'آمن ومفيد جداً: تعويض البكتيريا النافعة بشرط الفصل ساعتين', en: 'Safe & Recommended: Restoring Gut Flora (Space by 2 Hours)'},
     mechanism: {
       ar: 'تناول البروبيوتيك أو الزبادي يساعد على استعادة توازن ميكروبيوم الأمعاء والوقاية من الإسهال المرتبط بالمضادات، بشرط عدم تناولهما في نفس اللحظة.',
       en: 'Probiotics replenish beneficial intestinal microbiota disrupted by broad-spectrum antibiotic therapy when spaced apart.',
@@ -442,7 +442,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'doxycycline',
     targetId: 'probiotics',
     severity: 'safe',
-    title: { ar: 'آمن ومفيد: حماية الجهاز الهضمي بالفصل ساعتين', en: 'Safe: Gastrointestinal Protection (Space 2 Hours)' },
+    title: { ar: 'آمن ومفيد: حماية الجهاز الهضمي بالفصل ساعتين', en: 'Safe: Gastrointestinal Protection (Space 2 Hours)'},
     mechanism: {
       ar: 'يساعد البروبيوتيك في حماية الأمعاء؛ يفصل بساعتين لضمان بقاء البكتيريا النافعة حية وعدم تعارض الكالسيوم في الزبادي مع الدوكسيسيكلين.',
       en: 'Supports digestive health during treatment; space 2 hours away to protect flora and avoid dairy calcium chelation.',
@@ -463,7 +463,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'nitrofurantoin',
     targetId: 'calcium_antacids',
     severity: 'moderate',
-    title: { ar: 'تفاعل متوسط: مضادات الحموضة تقلل امتصاص الدواء', en: 'Moderate: Antacids Inhibit Absorption' },
+    title: { ar: 'تفاعل متوسط: مضادات الحموضة تقلل امتصاص الدواء', en: 'Moderate: Antacids Inhibit Absorption'},
     mechanism: {
       ar: 'مضادات الحموضة المحتوية على ثلاثي سيليكات المغنيسيوم ترتبط بالنيتروفورانتوين وتقلل وصوله للمسالك البولية.',
       en: 'Magnesium-containing antacids bind nitrofurantoin, impairing urinary concentration.',
@@ -482,7 +482,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'nitrofurantoin',
     targetId: 'meals',
     severity: 'safe',
-    title: { ar: 'آمن وموصى به بقوة: تناوله مع الطعام يزيد الامتصاص ويمنع الغثيان', en: 'Safe & Recommended: Take with Food' },
+    title: { ar: 'آمن وموصى به بقوة: تناوله مع الطعام يزيد الامتصاص ويمنع الغثيان', en: 'Safe & Recommended: Take with Food'},
     mechanism: {
       ar: 'تناول النيتروفورانتوين مع وجبة طعام يزيد من التوافر الحيوي للدواء بنسبة 40% ويقلل اضطراب المعدة.',
       en: 'Food significantly enhances drug absorption and substantially mitigates nausea.',
@@ -503,7 +503,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'co-trimoxazole',
     targetId: 'warfarin',
     severity: 'severe',
-    title: { ar: 'تعارض خطير: زيادة حادة في سيولة الدم وخطر النزيف', en: 'Severe: Marked Increase in Bleeding Risk' },
+    title: { ar: 'تعارض خطير: زيادة حادة في سيولة الدم وخطر النزيف', en: 'Severe: Marked Increase in Bleeding Risk'},
     mechanism: {
       ar: 'يثبط السلفاميثوكسازول استقلاب الوارفارين ويزيحه من بروتينات البلازما، مما يرفع INR لدرجات خطيرة مهددة للحياة.',
       en: 'Inhibits warfarin clearance and displaces it from albumin, risking severe hemorrhage.',
@@ -524,7 +524,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'ceftriaxone',
     targetId: 'calcium_antacids',
     severity: 'severe',
-    title: { ar: 'تعارض خطير: ترسبات بلورية غير قابلة للذوبان مع محاليل الكالسيوم الوريدية', en: 'Severe: Calcium-Ceftriaxone IV Particulate Precipitation' },
+    title: { ar: 'تعارض خطير: ترسبات بلورية غير قابلة للذوبان مع محاليل الكالسيوم الوريدية', en: 'Severe: Calcium-Ceftriaxone IV Particulate Precipitation'},
     mechanism: {
       ar: 'مزج أو إعطاء السيفترياكسون بالتزامن مع محاليل الكالسيوم الوريدية (كالرينجر لاكتات) يؤدي لتكون ترسبات صلبة خطيرة في الرئتين والكلى خاصة لدى حديثي الولادة.',
       en: 'Co-administration with IV calcium forms fatal precipitates in the pulmonary and renal vasculature, especially in neonates.',
@@ -545,7 +545,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'moxifloxacin',
     targetId: 'calcium_antacids',
     severity: 'moderate',
-    title: { ar: 'تفاعل متوسط: مضادات الحموضة تعطل امتصاص الموكسيفلوكساسين', en: 'Moderate: Antacid Chelation Impairing Moxifloxacin' },
+    title: { ar: 'تفاعل متوسط: مضادات الحموضة تعطل امتصاص الموكسيفلوكساسين', en: 'Moderate: Antacid Chelation Impairing Moxifloxacin'},
     mechanism: {
       ar: 'أيونات الكالسيوم والمغنيسيوم والألومنيوم في مضادات الحموضة ترتبط بالموكسيفلوكساسين وتمنع امتصاصه في الجهاز الهضمي بنسبة تزيد عن 60%.',
       en: 'Polyvalent cations (Mg, Al, Ca) chelate moxifloxacin, reducing bioavailability significantly.',
@@ -566,7 +566,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'vancomycin',
     targetId: 'nsaids',
     severity: 'severe',
-    title: { ar: 'تعارض حرج: سمية كلوية مضاعفة مع المسكنات القوية', en: 'Severe: Synergistic Nephrotoxicity with NSAIDs' },
+    title: { ar: 'تعارض حرج: سمية كلوية مضاعفة مع المسكنات القوية', en: 'Severe: Synergistic Nephrotoxicity with NSAIDs'},
     mechanism: {
       ar: 'مضادات الالتهاب غير الستيرويدية كالكتافلام والبروفين تقلل تدفق الدم الكلوي وتضاعف خطر القصور الكلوي الحاد الناتج عن الفانكومايسين.',
       en: 'NSAIDs constrict renal afferent arterioles and synergistically exacerbate vancomycin nephrotoxicity.',
@@ -587,7 +587,7 @@ export const RULES: InteractionRule[] = [
     antibioticId: 'flucloxacillin',
     targetId: 'meals',
     severity: 'moderate',
-    title: { ar: 'تفاعل متوسط: الطعام يقلل امتصاص الفلوكلوكساسيللين إلى النصف', en: 'Moderate: Food Significantly Reduces Absorption' },
+    title: { ar: 'تفاعل متوسط: الطعام يقلل امتصاص الفلوكلوكساسيللين إلى النصف', en: 'Moderate: Food Significantly Reduces Absorption'},
     mechanism: {
       ar: 'وجود الطعام في المعدة يعيق امتصاص فلوكلوكساسيللين (فلوكسامو/فلوسيل) بنسبة تفوق 50% مما يؤدي لفشل القضاء على العدوى.',
       en: 'Food delays gastric emptying and reduces flucloxacillin absorption by over 50%.',
@@ -620,7 +620,7 @@ const PENICILLIN_IDS = new Set([
 /**
  * Resolves an evidence-supported interaction rule for an antibiotic + target substance/co-medication.
  * First checks exact rules in `RULES`, then checks validated class-based pharmacokinetic/pharmacodynamic rules.
- * Returns `undefined` when no rule is documented for the pair (never fabricates interactions).
+ * Returns `undefined`when no rule is documented for the pair (never fabricates interactions).
  */
 export function findInteractionRule(
   antibioticId: string,
@@ -760,7 +760,7 @@ export function findInteractionRule(
   }
 
   if (targetId === 'warfarin') {
-    if (isMetro || isMacrolide || isQuinolone || abx === 'co-trimoxazole' || abx === 'cefoperazone-sulbactam') {
+    if (isMetro || isMacrolide || isQuinolone || abx === 'co-trimoxazole'|| abx === 'cefoperazone-sulbactam') {
       return {
         antibioticId: abx,
         targetId,
@@ -812,7 +812,7 @@ export function findInteractionRule(
   }
 
   if (targetId === 'statins') {
-    if (abx === 'clarithromycin' || abx === 'erythromycin') {
+    if (abx === 'clarithromycin'|| abx === 'erythromycin') {
       return {
         antibioticId: abx,
         targetId,
@@ -839,7 +839,7 @@ export function findInteractionRule(
   }
 
   if (targetId === 'allopurinol') {
-    if (isPenicillin && (abx === 'amoxicillin' || abx === 'amoxicillin-clavulanic-acid' || abx === 'ampicillin-sulbactam')) {
+    if (isPenicillin && (abx === 'amoxicillin'|| abx === 'amoxicillin-clavulanic-acid'|| abx === 'ampicillin-sulbactam')) {
       return {
         antibioticId: abx,
         targetId,
@@ -865,7 +865,7 @@ export function findInteractionRule(
     }
   }
 
-  if (targetId === 'probiotics' && ACTIVE_INGREDIENTS.some((a) => a.id === abx)) {
+  if (targetId === 'probiotics'&& ACTIVE_INGREDIENTS.some((a) => a.id === abx)) {
     return {
       antibioticId: abx,
       targetId,
@@ -890,7 +890,7 @@ export function findInteractionRule(
     };
   }
 
-  if (targetId === 'paracetamol' && ACTIVE_INGREDIENTS.some((a) => a.id === abx)) {
+  if (targetId === 'paracetamol'&& ACTIVE_INGREDIENTS.some((a) => a.id === abx)) {
     return {
       antibioticId: abx,
       targetId,
@@ -915,7 +915,7 @@ export function findInteractionRule(
     };
   }
 
-  if (targetId === 'birth_control' && ACTIVE_INGREDIENTS.some((a) => a.id === abx)) {
+  if (targetId === 'birth_control'&& ACTIVE_INGREDIENTS.some((a) => a.id === abx)) {
     return {
       antibioticId: abx,
       targetId,
@@ -974,8 +974,8 @@ export const ANTIBIOTIC_PAIR_RULES: AntibioticPairInteractionRule[] = [
   {
     id: 'abx-pair-nephro-aminoglycoside-vanco-ceph',
     appliesTo: (a, b) =>
-      (AMINOGLYCOSIDE_IDS.has(a) && (b === 'vancomycin' || b === 'cephalexin' || b === 'cefuroxime' || b === 'ceftriaxone' || b === 'cefotaxime' || b === 'cefepime')) ||
-      (AMINOGLYCOSIDE_IDS.has(b) && (a === 'vancomycin' || a === 'cephalexin' || a === 'cefuroxime' || a === 'ceftriaxone' || a === 'cefotaxime' || a === 'cefepime')),
+      (AMINOGLYCOSIDE_IDS.has(a) && (b === 'vancomycin'|| b === 'cephalexin'|| b === 'cefuroxime'|| b === 'ceftriaxone'|| b === 'cefotaxime'|| b === 'cefepime')) ||
+      (AMINOGLYCOSIDE_IDS.has(b) && (a === 'vancomycin'|| a === 'cephalexin'|| a === 'cefuroxime'|| a === 'ceftriaxone'|| a === 'cefotaxime'|| a === 'cefepime')),
     severity: 'severe',
     title: {
       ar: 'تداخل دوائي خطير: زيادة خطر السمية الكلوية والسمعية (Nephrotoxicity)',
@@ -1022,10 +1022,10 @@ export const ANTIBIOTIC_PAIR_RULES: AntibioticPairInteractionRule[] = [
 ];
 
 export const COMMON_QUICK_CHECKS = [
-  { antibioticId: 'ciprofloxacin', targetId: 'dairy', label: { ar: 'سيبروفلوكساسين + الحليب ومنتجات الألبان', en: 'Ciprofloxacin + Dairy' } },
-  { antibioticId: 'metronidazole', targetId: 'alcohol', label: { ar: 'فلاجيل (ميترونيدازول) + المشروبات الكحولية', en: 'Flagyl + Alcohol' } },
-  { antibioticId: 'amoxicillin-clavulanic-acid', targetId: 'birth_control', label: { ar: 'أوجمنتين + حبوب منع الحمل', en: 'Augmentin + Birth Control' } },
-  { antibioticId: 'doxycycline', targetId: 'iron', label: { ar: 'دوكسيسيكلين + مكملات الحديد', en: 'Doxycycline + Iron' } },
-  { antibioticId: 'clarithromycin', targetId: 'statins', label: { ar: 'كلاسيد + أدوية الكوليسترول (الستاتينات)', en: 'Klacid + Statins' } },
-  { antibioticId: 'amoxicillin-clavulanic-acid', targetId: 'probiotics', label: { ar: 'أوجمنتين + الزبادي والبروبيوتيك', en: 'Augmentin + Probiotics' } },
+  { antibioticId: 'ciprofloxacin', targetId: 'dairy', label: { ar: 'سيبروفلوكساسين + الحليب ومنتجات الألبان', en: 'Ciprofloxacin + Dairy'} },
+  { antibioticId: 'metronidazole', targetId: 'alcohol', label: { ar: 'فلاجيل (ميترونيدازول) + المشروبات الكحولية', en: 'Flagyl + Alcohol'} },
+  { antibioticId: 'amoxicillin-clavulanic-acid', targetId: 'birth_control', label: { ar: 'أوجمنتين + حبوب منع الحمل', en: 'Augmentin + Birth Control'} },
+  { antibioticId: 'doxycycline', targetId: 'iron', label: { ar: 'دوكسيسيكلين + مكملات الحديد', en: 'Doxycycline + Iron'} },
+  { antibioticId: 'clarithromycin', targetId: 'statins', label: { ar: 'كلاسيد + أدوية الكوليسترول (الستاتينات)', en: 'Klacid + Statins'} },
+  { antibioticId: 'amoxicillin-clavulanic-acid', targetId: 'probiotics', label: { ar: 'أوجمنتين + الزبادي والبروبيوتيك', en: 'Augmentin + Probiotics'} },
 ];

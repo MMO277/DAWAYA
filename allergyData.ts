@@ -20,9 +20,9 @@ async function syncProfileToPassportShareLazy(
   }
 }
 
-export type AllergySeverity = 'mild' | 'moderate' | 'severe' | 'life_threatening';
-export type EvidenceStatus = 'patient_reported' | 'suspected' | 'clinically_verified';
-export type MatchLevel = 'exact_match' | 'cross_reactivity' | 'no_match' | 'unverified';
+export type AllergySeverity = 'mild'| 'moderate'| 'severe'| 'life_threatening';
+export type EvidenceStatus = 'patient_reported'| 'suspected'| 'clinically_verified';
+export type MatchLevel = 'exact_match'| 'cross_reactivity'| 'no_match'| 'unverified';
 
 export interface AllergyRecord {
   id: string;
@@ -32,7 +32,7 @@ export interface AllergyRecord {
   severity: AllergySeverity;
   reactionDate?: string;
   evidenceStatus: EvidenceStatus;
-  source?: 'patient_chat' | 'manual_entry' | 'medical_document' | 'clinician_verified';
+  source?: 'patient_chat'| 'manual_entry'| 'medical_document'| 'clinician_verified';
   notes?: string;
   createdAt: string;
 }
@@ -46,9 +46,9 @@ export interface MedicationRecord {
   frequency: string;
   startDate: string;
   endDate?: string;
-  status: 'active' | 'completed' | 'discontinued';
+  status: 'active'| 'completed'| 'discontinued';
   evidenceStatus?: EvidenceStatus;
-  source?: 'patient_chat' | 'manual_entry' | 'prescription_ocr' | 'clinician_verified';
+  source?: 'patient_chat'| 'manual_entry'| 'prescription_ocr'| 'clinician_verified';
   linkedPrescriptionId?: string;
   linkedDocumentId?: string;
   notes?: string;
@@ -58,7 +58,7 @@ export interface ChronicConditionRecord {
   id: string;
   conditionName: string;
   evidenceStatus: EvidenceStatus;
-  source: 'patient_chat' | 'manual_entry' | 'medical_document' | 'clinician_verified';
+  source: 'patient_chat'| 'manual_entry'| 'medical_document'| 'clinician_verified';
   diagnosedDate?: string;
   notes?: string;
   createdAt: string;
@@ -87,8 +87,8 @@ export interface MedicalDocumentRecord {
   unreadableFields: string[];
   linkedPrescriptionId?: string;
   linkedMedicationIds?: string[];
-  verificationStatus: 'patient_confirmed' | 'unverified_ocr' | 'needs_clarification';
-  source: 'patient_upload' | 'camera_capture';
+  verificationStatus: 'patient_confirmed'| 'unverified_ocr'| 'needs_clarification';
+  source: 'patient_upload'| 'camera_capture';
   createdAt: string;
 }
 
@@ -96,7 +96,7 @@ export interface PatientAuditLogEntry {
   id: string;
   uid: string;
   actionType: string;
-  actor: 'patient_confirmed_ai_action' | 'patient_manual' | 'system_safety_guard';
+  actor: 'patient_confirmed_ai_action'| 'patient_manual'| 'system_safety_guard';
   summaryAr: string;
   summaryEn: string;
   beforeSnapshot?: string;
@@ -104,8 +104,8 @@ export interface PatientAuditLogEntry {
   timestamp: string;
 }
 
-export type PregnancyLactationStatus = 'none' | 'pregnant' | 'breastfeeding' | 'unknown';
-export type OrganFunctionStatus = 'normal' | 'impaired' | 'unknown';
+export type PregnancyLactationStatus = 'none'| 'pregnant'| 'breastfeeding'| 'unknown';
+export type OrganFunctionStatus = 'normal'| 'impaired'| 'unknown';
 
 export type PatientOccupationCategory =
   | 'general'
@@ -180,7 +180,7 @@ export function emptyHealthProfile(): UserHealthProfile {
 }
 
 export function getProfileStorageKey(uid?: string | null): string {
-  return uid ? `${STORAGE_KEY}_${uid}` : STORAGE_KEY;
+  return uid ? `${STORAGE_KEY}_${uid}`: STORAGE_KEY;
 }
 
 /** Strips undefined properties recursively so Firestore setDoc never rejects an object */
@@ -203,7 +203,7 @@ function stripUndefined<T>(value: T): T {
 }
 
 /**
- * Extracts legacy `CHRONIC:[...]||` list from `profile.notes` for backward compatibility
+ * Extracts legacy `CHRONIC:[...]||`list from `profile.notes`for backward compatibility
  * with SmartPassport.tsx and PassportView.tsx.
  */
 export function parseLegacyChronicFromNotes(notes: string): string[] {
@@ -222,7 +222,7 @@ export function parseLegacyChronicFromNotes(notes: string): string[] {
 }
 
 /**
- * Synchronizes structured `chronicConditions` back into `notes` (`CHRONIC:[...]||`)
+ * Synchronizes structured `chronicConditions`back into `notes`(`CHRONIC:[...]||`)
  * so existing SmartPassport and PassportView components stay 100% in sync.
  */
 export function syncNotesWithChronicConditions(
@@ -257,11 +257,11 @@ export function normalizeProfile(raw: any): UserHealthProfile {
   ].includes(raw.occupation)
     ? raw.occupation
     : 'general';
-  const customOccupationTitle = typeof raw.customOccupationTitle === 'string' ? raw.customOccupationTitle.trim() : '';
+  const customOccupationTitle = typeof raw.customOccupationTitle === 'string'? raw.customOccupationTitle.trim() : '';
   const factoryEnvironmentHazards = Array.isArray(raw.factoryEnvironmentHazards)
     ? raw.factoryEnvironmentHazards.map(String).filter(Boolean)
     : [];
-  const workEnvironmentNotes = typeof raw.workEnvironmentNotes === 'string' ? raw.workEnvironmentNotes.trim() : '';
+  const workEnvironmentNotes = typeof raw.workEnvironmentNotes === 'string'? raw.workEnvironmentNotes.trim() : '';
   const pregnancyStatus: PregnancyLactationStatus = ['none', 'pregnant', 'breastfeeding', 'unknown'].includes(
     raw.pregnancyStatus
   )
@@ -274,7 +274,7 @@ export function normalizeProfile(raw: any): UserHealthProfile {
     ? raw.hepaticStatus
     : 'unknown';
 
-  const rawNotes = typeof raw.notes === 'string' ? raw.notes : '';
+  const rawNotes = typeof raw.notes === 'string'? raw.notes : '';
   const legacyChronicNames = parseLegacyChronicFromNotes(rawNotes);
 
   const structuredChronics: ChronicConditionRecord[] = Array.isArray(raw.chronicConditions)
@@ -283,10 +283,10 @@ export function normalizeProfile(raw: any): UserHealthProfile {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         .map((c: any, idx: number) => ({
           id:
-            typeof c.id === 'string' && c.id
+            typeof c.id === 'string'&& c.id
               ? c.id
               : `cond-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
-          conditionName: typeof c.conditionName === 'string' ? c.conditionName.trim() : '',
+          conditionName: typeof c.conditionName === 'string'? c.conditionName.trim() : '',
           evidenceStatus: (['patient_reported', 'suspected', 'clinically_verified'].includes(
             c.evidenceStatus
           )
@@ -297,12 +297,12 @@ export function normalizeProfile(raw: any): UserHealthProfile {
           )
             ? c.source
             : 'patient_chat') as ChronicConditionRecord['source'],
-          ...(typeof c.diagnosedDate === 'string' && c.diagnosedDate
+          ...(typeof c.diagnosedDate === 'string'&& c.diagnosedDate
             ? { diagnosedDate: c.diagnosedDate }
             : {}),
-          ...(typeof c.notes === 'string' && c.notes ? { notes: c.notes } : {}),
-          createdAt: typeof c.createdAt === 'string' && c.createdAt ? c.createdAt : new Date().toISOString(),
-          ...(typeof c.updatedAt === 'string' && c.updatedAt ? { updatedAt: c.updatedAt } : {}),
+          ...(typeof c.notes === 'string'&& c.notes ? { notes: c.notes } : {}),
+          createdAt: typeof c.createdAt === 'string'&& c.createdAt ? c.createdAt : new Date().toISOString(),
+          ...(typeof c.updatedAt === 'string'&& c.updatedAt ? { updatedAt: c.updatedAt } : {}),
         }))
         .filter((c: ChronicConditionRecord) => Boolean(c.conditionName))
     : [];
@@ -334,26 +334,26 @@ export function normalizeProfile(raw: any): UserHealthProfile {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         .map((d: any, idx: number) => ({
           id:
-            typeof d.id === 'string' && d.id
+            typeof d.id === 'string'&& d.id
               ? d.id
               : `doc-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
-          title: typeof d.title === 'string' && d.title ? d.title : 'Medical Document',
+          title: typeof d.title === 'string'&& d.title ? d.title : 'Medical Document',
           category: (['prescription', 'lab_report', 'medical_report', 'leaflet', 'other'].includes(
             d.category
           )
             ? d.category
             : 'other') as MedicalDocumentCategory,
-          fileName: typeof d.fileName === 'string' ? d.fileName : 'document.jpg',
-          mimeType: typeof d.mimeType === 'string' ? d.mimeType : 'image/jpeg',
-          fileSize: typeof d.fileSize === 'number' && !isNaN(d.fileSize) ? d.fileSize : 0,
-          ...(typeof d.storagePath === 'string' && d.storagePath ? { storagePath: d.storagePath } : {}),
-          ...(typeof d.downloadUrl === 'string' && d.downloadUrl ? { downloadUrl: d.downloadUrl } : {}),
-          ...(typeof d.previewDataUrl === 'string' && d.previewDataUrl
+          fileName: typeof d.fileName === 'string'? d.fileName : 'document.jpg',
+          mimeType: typeof d.mimeType === 'string'? d.mimeType : 'image/jpeg',
+          fileSize: typeof d.fileSize === 'number'&& !isNaN(d.fileSize) ? d.fileSize : 0,
+          ...(typeof d.storagePath === 'string'&& d.storagePath ? { storagePath: d.storagePath } : {}),
+          ...(typeof d.downloadUrl === 'string'&& d.downloadUrl ? { downloadUrl: d.downloadUrl } : {}),
+          ...(typeof d.previewDataUrl === 'string'&& d.previewDataUrl
             ? { previewDataUrl: d.previewDataUrl }
             : {}),
-          extractedSummary: typeof d.extractedSummary === 'string' ? d.extractedSummary : '',
+          extractedSummary: typeof d.extractedSummary === 'string'? d.extractedSummary : '',
           extractedFields:
-            d.extractedFields && typeof d.extractedFields === 'object' && !Array.isArray(d.extractedFields)
+            d.extractedFields && typeof d.extractedFields === 'object'&& !Array.isArray(d.extractedFields)
               ? Object.fromEntries(
                   Object.entries(d.extractedFields).map(([k, v]) => [String(k), String(v ?? '')])
                 )
@@ -361,7 +361,7 @@ export function normalizeProfile(raw: any): UserHealthProfile {
           unreadableFields: Array.isArray(d.unreadableFields)
             ? d.unreadableFields.map(String)
             : [],
-          ...(typeof d.linkedPrescriptionId === 'string' && d.linkedPrescriptionId
+          ...(typeof d.linkedPrescriptionId === 'string'&& d.linkedPrescriptionId
             ? { linkedPrescriptionId: d.linkedPrescriptionId }
             : {}),
           ...(Array.isArray(d.linkedMedicationIds)
@@ -372,10 +372,10 @@ export function normalizeProfile(raw: any): UserHealthProfile {
           )
             ? d.verificationStatus
             : 'unverified_ocr') as MedicalDocumentRecord['verificationStatus'],
-          source: (d.source === 'camera_capture' ? 'camera_capture' : 'patient_upload') as
+          source: (d.source === 'camera_capture'? 'camera_capture': 'patient_upload') as
             | 'patient_upload'
             | 'camera_capture',
-          createdAt: typeof d.createdAt === 'string' && d.createdAt ? d.createdAt : new Date().toISOString(),
+          createdAt: typeof d.createdAt === 'string'&& d.createdAt ? d.createdAt : new Date().toISOString(),
         }))
     : [];
 
@@ -384,19 +384,19 @@ export function normalizeProfile(raw: any): UserHealthProfile {
         .filter((l: unknown) => l !== null && typeof l === 'object')
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         .map((l: any, idx: number) => ({
-          id: typeof l.id === 'string' && l.id ? l.id : `audit-${Date.now()}-${idx}`,
-          uid: typeof l.uid === 'string' ? l.uid : '',
-          actionType: typeof l.actionType === 'string' ? l.actionType : 'profile_update',
+          id: typeof l.id === 'string'&& l.id ? l.id : `audit-${Date.now()}-${idx}`,
+          uid: typeof l.uid === 'string'? l.uid : '',
+          actionType: typeof l.actionType === 'string'? l.actionType : 'profile_update',
           actor: (['patient_confirmed_ai_action', 'patient_manual', 'system_safety_guard'].includes(
             l.actor
           )
             ? l.actor
             : 'patient_confirmed_ai_action') as PatientAuditLogEntry['actor'],
-          summaryAr: typeof l.summaryAr === 'string' ? l.summaryAr : '',
-          summaryEn: typeof l.summaryEn === 'string' ? l.summaryEn : '',
-          ...(typeof l.beforeSnapshot === 'string' ? { beforeSnapshot: l.beforeSnapshot } : {}),
-          ...(typeof l.afterSnapshot === 'string' ? { afterSnapshot: l.afterSnapshot } : {}),
-          timestamp: typeof l.timestamp === 'string' && l.timestamp ? l.timestamp : new Date().toISOString(),
+          summaryAr: typeof l.summaryAr === 'string'? l.summaryAr : '',
+          summaryEn: typeof l.summaryEn === 'string'? l.summaryEn : '',
+          ...(typeof l.beforeSnapshot === 'string'? { beforeSnapshot: l.beforeSnapshot } : {}),
+          ...(typeof l.afterSnapshot === 'string'? { afterSnapshot: l.afterSnapshot } : {}),
+          timestamp: typeof l.timestamp === 'string'&& l.timestamp ? l.timestamp : new Date().toISOString(),
         }))
         .slice(0, MAX_PATIENT_AUDIT_LOGS)
     : [];
@@ -407,7 +407,7 @@ export function normalizeProfile(raw: any): UserHealthProfile {
     factoryEnvironmentHazards,
     workEnvironmentNotes,
     governorateId: (() => {
-      const direct = typeof raw.governorateId === 'string' ? raw.governorateId.trim() : '';
+      const direct = typeof raw.governorateId === 'string'? raw.governorateId.trim() : '';
       if (direct && direct !== 'all') return direct;
       if (typeof window !== 'undefined') {
         try {
@@ -418,7 +418,7 @@ export function normalizeProfile(raw: any): UserHealthProfile {
       return '';
     })(),
     cityCenter: (() => {
-      const direct = typeof raw.cityCenter === 'string' ? raw.cityCenter.trim() : '';
+      const direct = typeof raw.cityCenter === 'string'? raw.cityCenter.trim() : '';
       if (direct && direct !== 'all') return direct;
       if (typeof window !== 'undefined') {
         try {
@@ -429,7 +429,7 @@ export function normalizeProfile(raw: any): UserHealthProfile {
       return '';
     })(),
     districtVillage: (() => {
-      const direct = typeof raw.districtVillage === 'string' ? raw.districtVillage.trim() : '';
+      const direct = typeof raw.districtVillage === 'string'? raw.districtVillage.trim() : '';
       if (direct && direct !== 'all') return direct;
       if (typeof window !== 'undefined') {
         try {
@@ -439,18 +439,18 @@ export function normalizeProfile(raw: any): UserHealthProfile {
       }
       return '';
     })(),
-    updatedAtMs: typeof raw.updatedAtMs === 'number' ? raw.updatedAtMs : 0,
-    displayName: typeof raw.displayName === 'string' ? raw.displayName : '',
-    age: typeof raw.age === 'string' ? raw.age : typeof raw.age === 'number' ? String(raw.age) : '',
+    updatedAtMs: typeof raw.updatedAtMs === 'number'? raw.updatedAtMs : 0,
+    displayName: typeof raw.displayName === 'string'? raw.displayName : '',
+    age: typeof raw.age === 'string'? raw.age : typeof raw.age === 'number'? String(raw.age) : '',
     weightKg:
       typeof raw.weightKg === 'string'
         ? raw.weightKg
         : typeof raw.weightKg === 'number'
           ? String(raw.weightKg)
           : '',
-    gender: typeof raw.gender === 'string' ? raw.gender : '',
-    bloodType: typeof raw.bloodType === 'string' ? raw.bloodType : '',
-    emergencyContact: typeof raw.emergencyContact === 'string' ? raw.emergencyContact : '',
+    gender: typeof raw.gender === 'string'? raw.gender : '',
+    bloodType: typeof raw.bloodType === 'string'? raw.bloodType : '',
+    emergencyContact: typeof raw.emergencyContact === 'string'? raw.emergencyContact : '',
     notes: syncedNotes,
     pregnancyStatus,
     renalStatus,
@@ -463,34 +463,34 @@ export function normalizeProfile(raw: any): UserHealthProfile {
           .filter((a: unknown) => a !== null && typeof a === 'object')
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           .map((a: any) => ({
-            id: typeof a.id === 'string' && a.id ? a.id : `all-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            drugName: typeof a.drugName === 'string' ? a.drugName : '',
-            allergenKey: typeof a.allergenKey === 'string' ? a.allergenKey : 'other',
-            reportedSymptoms: typeof a.reportedSymptoms === 'string' ? a.reportedSymptoms : '',
+            id: typeof a.id === 'string'&& a.id ? a.id : `all-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            drugName: typeof a.drugName === 'string'? a.drugName : '',
+            allergenKey: typeof a.allergenKey === 'string'? a.allergenKey : 'other',
+            reportedSymptoms: typeof a.reportedSymptoms === 'string'? a.reportedSymptoms : '',
             severity: (['mild', 'moderate', 'severe', 'life_threatening'].includes(a.severity)
               ? a.severity
               : 'severe') as AllergySeverity,
-            ...(typeof a.reactionDate === 'string' ? { reactionDate: a.reactionDate } : {}),
+            ...(typeof a.reactionDate === 'string'? { reactionDate: a.reactionDate } : {}),
             evidenceStatus: (['patient_reported', 'suspected', 'clinically_verified'].includes(a.evidenceStatus)
               ? a.evidenceStatus
               : 'patient_reported') as EvidenceStatus,
-            ...(typeof a.source === 'string' ? { source: a.source as AllergyRecord['source'] } : {}),
-            ...(typeof a.notes === 'string' ? { notes: a.notes } : {}),
-            createdAt: typeof a.createdAt === 'string' ? a.createdAt : new Date().toISOString(),
+            ...(typeof a.source === 'string'? { source: a.source as AllergyRecord['source'] } : {}),
+            ...(typeof a.notes === 'string'? { notes: a.notes } : {}),
+            createdAt: typeof a.createdAt === 'string'? a.createdAt : new Date().toISOString(),
           }))
       : [],
     medications: (Array.isArray(raw.medications) ? raw.medications : Array.isArray(raw.activeMedications) ? raw.activeMedications : [])
           .filter((m: unknown) => m !== null && typeof m === 'object')
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           .map((m: any) => ({
-            id: typeof m.id === 'string' && m.id ? m.id : `med-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            drugName: typeof m.drugName === 'string' ? m.drugName : '',
-            activeIngredients: typeof m.activeIngredients === 'string' ? m.activeIngredients : '',
-            prescribedDose: typeof m.prescribedDose === 'string' ? m.prescribedDose : typeof m.doseOrStrength === 'string' ? m.doseOrStrength : '',
-            route: typeof m.route === 'string' ? m.route : 'oral',
-            frequency: typeof m.frequency === 'string' ? m.frequency : 'twice_daily',
-            startDate: typeof m.startDate === 'string' ? m.startDate : new Date().toISOString().split('T')[0],
-            ...(typeof m.endDate === 'string' ? { endDate: m.endDate } : {}),
+            id: typeof m.id === 'string'&& m.id ? m.id : `med-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            drugName: typeof m.drugName === 'string'? m.drugName : '',
+            activeIngredients: typeof m.activeIngredients === 'string'? m.activeIngredients : '',
+            prescribedDose: typeof m.prescribedDose === 'string'? m.prescribedDose : typeof m.doseOrStrength === 'string'? m.doseOrStrength : '',
+            route: typeof m.route === 'string'? m.route : 'oral',
+            frequency: typeof m.frequency === 'string'? m.frequency : 'twice_daily',
+            startDate: typeof m.startDate === 'string'? m.startDate : new Date().toISOString().split('T')[0],
+            ...(typeof m.endDate === 'string'? { endDate: m.endDate } : {}),
             status: (['active', 'completed', 'discontinued'].includes(m.status) ? m.status : 'active') as
               | 'active'
               | 'completed'
@@ -498,25 +498,25 @@ export function normalizeProfile(raw: any): UserHealthProfile {
             ...(typeof m.evidenceStatus === 'string'
               ? { evidenceStatus: m.evidenceStatus as EvidenceStatus }
               : {}),
-            ...(typeof m.source === 'string' ? { source: m.source as MedicationRecord['source'] } : {}),
+            ...(typeof m.source === 'string'? { source: m.source as MedicationRecord['source'] } : {}),
             ...(typeof m.linkedPrescriptionId === 'string'
               ? { linkedPrescriptionId: m.linkedPrescriptionId }
               : {}),
-            ...(typeof m.linkedDocumentId === 'string' ? { linkedDocumentId: m.linkedDocumentId } : {}),
-            ...(typeof m.notes === 'string' ? { notes: m.notes } : {}),
+            ...(typeof m.linkedDocumentId === 'string'? { linkedDocumentId: m.linkedDocumentId } : {}),
+            ...(typeof m.notes === 'string'? { notes: m.notes } : {}),
           })),
     activeMedications: (Array.isArray(raw.activeMedications) ? raw.activeMedications : Array.isArray(raw.medications) ? raw.medications : [])
           .filter((m: unknown) => m !== null && typeof m === 'object')
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           .map((m: any) => ({
-            id: typeof m.id === 'string' && m.id ? m.id : `med-${Date.now()}`,
-            drugName: typeof m.drugName === 'string' ? m.drugName : '',
-            resolvedDrugId: typeof m.resolvedDrugId === 'string' ? m.resolvedDrugId : undefined,
-            doseOrStrength: typeof m.doseOrStrength === 'string' ? m.doseOrStrength : typeof m.prescribedDose === 'string' ? m.prescribedDose : undefined,
+            id: typeof m.id === 'string'&& m.id ? m.id : `med-${Date.now()}`,
+            drugName: typeof m.drugName === 'string'? m.drugName : '',
+            resolvedDrugId: typeof m.resolvedDrugId === 'string'? m.resolvedDrugId : undefined,
+            doseOrStrength: typeof m.doseOrStrength === 'string'? m.doseOrStrength : typeof m.prescribedDose === 'string'? m.prescribedDose : undefined,
           })),
-    fullName: typeof raw.displayName === 'string' && raw.displayName ? raw.displayName : typeof raw.fullName === 'string' ? raw.fullName : '',
-    ageYears: typeof raw.age === 'string' && raw.age ? raw.age : typeof raw.ageYears === 'string' || typeof raw.ageYears === 'number' ? String(raw.ageYears) : '',
-    breastfeedingStatus: pregnancyStatus === 'breastfeeding' ? 'breastfeeding' : 'none',
+    fullName: typeof raw.displayName === 'string'&& raw.displayName ? raw.displayName : typeof raw.fullName === 'string'? raw.fullName : '',
+    ageYears: typeof raw.age === 'string'&& raw.age ? raw.age : typeof raw.ageYears === 'string'|| typeof raw.ageYears === 'number'? String(raw.ageYears) : '',
+    breastfeedingStatus: pregnancyStatus === 'breastfeeding'? 'breastfeeding': 'none',
   };
 }
 
@@ -664,63 +664,63 @@ export function mergeProfiles(primary: UserHealthProfile, secondary: UserHealthP
 export const ALLERGEN_CATEGORIES: { id: string; name: Bi; examples: Bi }[] = [
   {
     id: 'penicillin',
-    name: { ar: 'عائلة البنسلينات (Penicillins)', en: 'Penicillin Family' },
-    examples: { ar: 'أموكسيسيلين، أوجمنتين، إي-موكس، أوسبن، أمبيسيلين', en: 'Amoxicillin, Augmentin, E-Mox, Ospen, Ampicillin' },
+    name: { ar: 'عائلة البنسلينات (Penicillins)', en: 'Penicillin Family'},
+    examples: { ar: 'أموكسيسيلين، أوجمنتين، إي-موكس، أوسبن، أمبيسيلين', en: 'Amoxicillin, Augmentin, E-Mox, Ospen, Ampicillin'},
   },
   {
     id: 'cephalosporin',
-    name: { ar: 'عائلة السيفالوسبورينات (Cephalosporins)', en: 'Cephalosporin Family' },
-    examples: { ar: 'سيفالكسين (أوسبكسين)، سيفوروكسيم (زينات)، سيفترياكسون، سوبراكس', en: 'Cephalexin, Cefuroxime (Zinnat), Ceftriaxone, Suprax' },
+    name: { ar: 'عائلة السيفالوسبورينات (Cephalosporins)', en: 'Cephalosporin Family'},
+    examples: { ar: 'سيفالكسين (أوسبكسين)، سيفوروكسيم (زينات)، سيفترياكسون، سوبراكس', en: 'Cephalexin, Cefuroxime (Zinnat), Ceftriaxone, Suprax'},
   },
   {
     id: 'sulfa',
-    name: { ar: 'عائلة مركبات السلفا (Sulfonamides)', en: 'Sulfa Drugs (Sulfonamides)' },
-    examples: { ar: 'كوتريموكسازول، سبتازول، سوتريم', en: 'Co-trimoxazole, Septazole, Sutrim' },
+    name: { ar: 'عائلة مركبات السلفا (Sulfonamides)', en: 'Sulfa Drugs (Sulfonamides)'},
+    examples: { ar: 'كوتريموكسازول، سبتازول، سوتريم', en: 'Co-trimoxazole, Septazole, Sutrim'},
   },
   {
     id: 'macrolide',
-    name: { ar: 'عائلة الماكروليد (Macrolides)', en: 'Macrolide Family' },
-    examples: { ar: 'أزيثرومايسين (زيثروماكس/زيثرون)، كلاريثرومايسين (كلاسيد)', en: 'Azithromycin, Clarithromycin (Klacid)' },
+    name: { ar: 'عائلة الماكروليد (Macrolides)', en: 'Macrolide Family'},
+    examples: { ar: 'أزيثرومايسين (زيثروماكس/زيثرون)، كلاريثرومايسين (كلاسيد)', en: 'Azithromycin, Clarithromycin (Klacid)'},
   },
   {
     id: 'fluoroquinolone',
-    name: { ar: 'عائلة الفلوروكينولون (Fluoroquinolones)', en: 'Fluoroquinolones' },
-    examples: { ar: 'سيبروفلوكساسين (سيبروفار)، ليفوفلوكساسين (تافانيك)', en: 'Ciprofloxacin, Levofloxacin (Tavanic)' },
+    name: { ar: 'عائلة الفلوروكينولون (Fluoroquinolones)', en: 'Fluoroquinolones'},
+    examples: { ar: 'سيبروفلوكساسين (سيبروفار)، ليفوفلوكساسين (تافانيك)', en: 'Ciprofloxacin, Levofloxacin (Tavanic)'},
   },
   {
     id: 'tetracycline',
-    name: { ar: 'عائلة التتراسيكلين (Tetracyclines)', en: 'Tetracyclines' },
-    examples: { ar: 'دوكسيسيكلين (تابوسين، فيبراميسين)', en: 'Doxycycline (Tabocin, Vibramycin)' },
+    name: { ar: 'عائلة التتراسيكلين (Tetracyclines)', en: 'Tetracyclines'},
+    examples: { ar: 'دوكسيسيكلين (تابوسين، فيبراميسين)', en: 'Doxycycline (Tabocin, Vibramycin)'},
   },
   {
     id: 'nitroimidazole',
-    name: { ar: 'ميترونيدازول ومشتقاته (Nitroimidazoles)', en: 'Nitroimidazoles' },
-    examples: { ar: 'فلاجيل، أمريزول', en: 'Flagyl, Amrizole' },
+    name: { ar: 'ميترونيدازول ومشتقاته (Nitroimidazoles)', en: 'Nitroimidazoles'},
+    examples: { ar: 'فلاجيل، أمريزول', en: 'Flagyl, Amrizole'},
   },
   {
     id: 'carbapenem',
-    name: { ar: 'عائلة الكاربابينيم (Carbapenems)', en: 'Carbapenem Family' },
-    examples: { ar: 'ميروبينيم (ميرونيم)', en: 'Meropenem (Meronem)' },
+    name: { ar: 'عائلة الكاربابينيم (Carbapenems)', en: 'Carbapenem Family'},
+    examples: { ar: 'ميروبينيم (ميرونيم)', en: 'Meropenem (Meronem)'},
   },
   {
     id: 'lincosamide',
-    name: { ar: 'عائلة اللينكوساميد (Lincosamides)', en: 'Lincosamide Family' },
-    examples: { ar: 'كليندامايسين (دالاسين سي)', en: 'Clindamycin (Dalacin C)' },
+    name: { ar: 'عائلة اللينكوساميد (Lincosamides)', en: 'Lincosamide Family'},
+    examples: { ar: 'كليندامايسين (دالاسين سي)', en: 'Clindamycin (Dalacin C)'},
   },
   {
     id: 'aminoglycoside',
-    name: { ar: 'عائلة الأمينوجليكوزيد (Aminoglycosides)', en: 'Aminoglycoside Family' },
-    examples: { ar: 'جنتامايسين (جاراميسين)، أميكاسين (أميكين)', en: 'Gentamicin (Garamycin), Amikacin (Amikin)' },
+    name: { ar: 'عائلة الأمينوجليكوزيد (Aminoglycosides)', en: 'Aminoglycoside Family'},
+    examples: { ar: 'جنتامايسين (جاراميسين)، أميكاسين (أميكين)', en: 'Gentamicin (Garamycin), Amikacin (Amikin)'},
   },
   {
     id: 'glycopeptide',
-    name: { ar: 'عائلة الجليكوببتيد (Glycopeptides)', en: 'Glycopeptide Family' },
-    examples: { ar: 'فانكومايسين (فانكوسين)', en: 'Vancomycin (Vancocin)' },
+    name: { ar: 'عائلة الجليكوببتيد (Glycopeptides)', en: 'Glycopeptide Family'},
+    examples: { ar: 'فانكومايسين (فانكوسين)', en: 'Vancomycin (Vancocin)'},
   },
   {
     id: 'other',
-    name: { ar: 'أدوية أخرى غير مصنفة', en: 'Other Medications' },
-    examples: { ar: 'أي دواء أو مادة أخرى', en: 'Other drugs or substances' },
+    name: { ar: 'أدوية أخرى غير مصنفة', en: 'Other Medications'},
+    examples: { ar: 'أي دواء أو مادة أخرى', en: 'Other drugs or substances'},
   },
 ];
 
@@ -893,7 +893,7 @@ export function useSyncedHealthProfile() {
           // No cloud profile exists yet: seed from local candidate or Google account displayName
           resolved = isProfileNonEmpty(localCandidate)
             ? localCandidate
-            : normalizeProfile({ displayName: user?.displayName || '' });
+            : normalizeProfile({ displayName: user?.displayName || ''});
           if (isProfileNonEmpty(resolved)) {
             shouldWriteToCloud = true;
           }
@@ -986,7 +986,7 @@ export function useSyncedHealthProfile() {
   const updateProfile = useCallback(
     (updater: UserHealthProfile | ((prev: UserHealthProfile) => UserHealthProfile)) => {
       const prev = profileRef.current;
-      const nextRaw = typeof updater === 'function' ? updater(prev) : updater;
+      const nextRaw = typeof updater === 'function'? updater(prev) : updater;
       const next = stripUndefined(normalizeProfile({ ...nextRaw, updatedAtMs: Date.now() }));
       profileRef.current = next;
       setProfileState(next);
@@ -1338,7 +1338,7 @@ export function checkDrugAllergySafety(
   if (!drugInfo || !resolvedId) {
     return {
       matchLevel: 'unverified',
-      title: { ar: 'معلومات غير مكتملة عن الدواء — تعذر التحقق من الحساسية', en: 'Inconclusive Drug Identity — Unable to Verify Allergy Safety' },
+      title: { ar: 'معلومات غير مكتملة عن الدواء — تعذر التحقق من الحساسية', en: 'Inconclusive Drug Identity — Unable to Verify Allergy Safety'},
       explanation: {
         ar: 'لم نتمكن من مطابقة المادة الفعالة لهذا الدواء في قاعدة البيانات الموثقة بدقة؛ لذلك لا يمكن تأكيد خلوه من مسببات الحساسية المسجلة لديك.',
         en: 'Unable to conclusively resolve the active ingredient of this medication against the verified database; allergy safety cannot be confirmed.',
@@ -1416,7 +1416,7 @@ export function checkDrugAllergySafety(
       },
       explanation: {
         ar: `هذا الدواء (${drugInfo.nameAr}) ينتمي لنفس العائلة الدوائية أو يشترك في المادة الفعالة مع حساسيتك المسجلة تجاه «${exactMatch.drugName}» (الأعراض المسجلة: ${exactMatch.reportedSymptoms || 'تفاعل تحسسي'}). تناول هذا الدواء قد يحفز تفاعلاً تحسسياً خطيراً أو صدمة تحسسية.`,
-        en: `This medication (${drugInfo.nameEn}) matches the active ingredient or chemical family of your documented allergy to "${exactMatch.drugName}" (${exactMatch.reportedSymptoms || 'allergic reaction'}). Ingestion carries a high risk of severe allergic reaction or anaphylaxis.`,
+        en: `This medication (${drugInfo.nameEn}) matches the active ingredient or chemical family of your documented allergy to "${exactMatch.drugName}"(${exactMatch.reportedSymptoms || 'allergic reaction'}). Ingestion carries a high risk of severe allergic reaction or anaphylaxis.`,
       },
       clinicalAction: {
         ar: 'تجنب تناول هذا الدواء! راجع الطبيب المعالج أو الصيدلي فوراً لإبلاغه بسجل حساسيتك وتحديد بديل آمن من عائلة كيميائية مختلفة تماماً.',
@@ -1469,7 +1469,7 @@ export function checkDrugAllergySafety(
 
   // 3. Check if user has an unclassified ("other") allergy whose ingredient relationship cannot be verified
   const unmappedOtherAllergy = userAllergies.find(
-    (a) => a.allergenKey === 'other' && !resolveCanonicalAllergenDrugId(a.drugName)
+    (a) => a.allergenKey === 'other'&& !resolveCanonicalAllergenDrugId(a.drugName)
   );
   if (unmappedOtherAllergy) {
     return {
@@ -1482,10 +1482,10 @@ export function checkDrugAllergySafety(
       },
       explanation: {
         ar: `لم يُعثر على تطابق مباشر بين (${drugInfo.nameAr}) والحساسيات المصنفة، ولكن لديك حساسية مسجلة باسم «${unmappedOtherAllergy.drugName}» تحت بند (أدوية أخرى) لا يمكن التحقق من علاقتها الكيميائية آلياً.`,
-        en: `No match was found with classified antibiotic families for ${drugInfo.nameEn}, but you have a recorded allergy ("${unmappedOtherAllergy.drugName}") under "Other Medications" whose chemical relationship cannot be automatically verified.`,
+        en: `No match was found with classified antibiotic families for ${drugInfo.nameEn}, but you have a recorded allergy ("${unmappedOtherAllergy.drugName}") under "Other Medications"whose chemical relationship cannot be automatically verified.`,
       },
       clinicalAction: {
-        ar: 'أطلع الصيدلي أو الطبيب على حساسيتك المسجلة من «' + unmappedOtherAllergy.drugName + '» قبل تناول هذا الدواء للتأكد من عدم وجود أي تقاطع.',
+        ar: 'أطلع الصيدلي أو الطبيب على حساسيتك المسجلة من «'+ unmappedOtherAllergy.drugName + '» قبل تناول هذا الدواء للتأكد من عدم وجود أي تقاطع.',
         en: `Show your recorded allergy ("${unmappedOtherAllergy.drugName}") to your pharmacist or doctor to confirm safety before taking this medicine.`,
       },
       nursingWarning: {
@@ -1499,7 +1499,7 @@ export function checkDrugAllergySafety(
   return {
     matchLevel: 'no_match',
     resolvedDrugId: resolvedId,
-    title: { ar: 'لم يُعثر على تطابق مع سجلات الحساسية المسجلة حالياً', en: 'No Match Found with Currently Documented Allergies' },
+    title: { ar: 'لم يُعثر على تطابق مع سجلات الحساسية المسجلة حالياً', en: 'No Match Found with Currently Documented Allergies'},
     explanation: {
       ar: `هذا الدواء (${drugInfo.nameAr}) لا يتطابق مع أي من الأدوية أو العائلات المسجلة حالياً في سجل حساسيتك الشخصي.`,
       en: `This medication (${drugInfo.nameEn}) does not match any drug family or active ingredient currently documented in your allergy profile.`,

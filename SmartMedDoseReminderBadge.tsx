@@ -11,7 +11,7 @@ export interface SmartMedDoseReminderBadgeProps {
   medicineName: string;
   defaultTime?: string;
   instruction?: string;
-  pillCategory?: 'contraceptive' | 'chronic_bp' | 'diabetes' | 'stomach' | 'inhaler' | 'general';
+  pillCategory?: 'contraceptive'| 'chronic_bp'| 'diabetes'| 'stomach'| 'inhaler'| 'general';
   compact?: boolean;
 }
 
@@ -62,8 +62,8 @@ export default function SmartMedDoseReminderBadge({
 
       setIsScheduled(true);
       const msg = isAr
-        ? `✅ تم تفعيل التذكير اليومي لـ «${medicineName}» بنجاح! هيفكرك يومياً الساعة ${reminderTime}.`
-        : `✅ Daily reminder scheduled for "${medicineName}" at ${reminderTime}.`;
+ ? `✅ تم تفعيل التذكير اليومي لـ «${medicineName}» بنجاح! هيفكرك يومياً الساعة ${reminderTime}.`
+ : `✅ Daily reminder scheduled for "${medicineName}"at ${reminderTime}.`;
       setSuccessMsg(msg);
       speakText(msg, lang);
 
@@ -82,8 +82,8 @@ export default function SmartMedDoseReminderBadge({
     } catch {
       setSuccessMsg(
         isAr
-          ? '⚠️ تعذر تفعيل الإشعار التلقائي، تأكد من السماح بالإشعارات في المتصفح.'
-          : '⚠️ Could not schedule notification. Please allow permissions.'
+ ? '⚠ تعذر تفعيل الإشعار التلقائي، تأكد من السماح بالإشعارات في المتصفح.'
+ : '⚠ Could not schedule notification. Please allow permissions.'
       );
     } finally {
       setIsSetting(false);
@@ -103,40 +103,40 @@ export default function SmartMedDoseReminderBadge({
   // Specific context prompts according to category
   const categoryBadgeLabelAr =
     pillCategory === 'contraceptive'
-      ? '🌸 تذكير حبة منع الحمل اليومية (تجنبي النسيان للحماية 99%)'
+ ? 'تذكير حبة منع الحمل اليومية (تجنبي النسيان للحماية 99%)'
       : pillCategory === 'chronic_bp'
-      ? '🫀 تذكير دواء الضغط والقلب اليومي'
+ ? 'تذكير دواء الضغط والقلب اليومي'
       : pillCategory === 'stomach'
-      ? '🔥 تذكير كبسولة المعدة الصباحية على الريق'
+ ? 'تذكير كبسولة المعدة الصباحية على الريق'
       : pillCategory === 'inhaler'
-      ? '🫁 تذكير بخاخ الصدر الوقائي'
+ ? 'تذكير بخاخ الصدر الوقائي'
       : pillCategory === 'diabetes'
-      ? '🩸 تذكير علاج السكر وموعد الوجبة'
-      : '💊 تذكير مواعيد الجرعات اليومية الذكي';
+ ? 'تذكير علاج السكر وموعد الوجبة'
+ : 'تذكير مواعيد الجرعات اليومية الذكي';
 
   return (
     <div
       style={{
         borderRadius: '16px',
-        padding: compact ? '12px 14px' : '16px 18px',
+        padding: compact ? '12px 14px': '16px 18px',
         background: isScheduled
           ? 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)'
           : 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
-        border: isScheduled ? '2px solid #16a34a' : '1.5px solid #cbd5e1',
+        border: isScheduled ? '2px solid #16a34a': '1.5px solid #cbd5e1',
         margin: '12px 0',
         boxShadow: '0 4px 14px rgba(13, 31, 56, 0.05)',
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: compact ? '1.2rem' : '1.4rem' }}>
-            {pillCategory === 'contraceptive' ? '🌸' : '🔔'}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
+          <span style={{ fontSize: compact ? '1.2rem': '1.4rem'}}>
+ {pillCategory === 'contraceptive'? '': ''}
           </span>
           <div>
-            <div style={{ fontSize: '0.74rem', fontWeight: 800, color: isScheduled ? '#166534' : '#0f766e' }}>
+            <div style={{ fontSize: '0.74rem', fontWeight: 800, color: isScheduled ? '#166534': '#0f766e'}}>
               {isAr ? categoryBadgeLabelAr : 'Smart Dose Reminder'}
             </div>
-            <strong style={{ color: '#0D1F38', fontSize: compact ? '0.92rem' : '1rem' }}>
+            <strong style={{ color: '#0D1F38', fontSize: compact ? '0.92rem': '1rem'}}>
               {isAr
                 ? `بتاخد «${medicineName}» بانتظام؟ نفكرك بميعاده كل يوم؟`
                 : `Taking "${medicineName}"? Want a daily reminder?`}
@@ -144,12 +144,12 @@ export default function SmartMedDoseReminderBadge({
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap'}}>
           {!isScheduled ? (
             <>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px'}}>
                 <span style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 700 }}>
-                  {isAr ? 'الميعاد:' : 'Time:'}
+                  {isAr ? 'الميعاد:': 'Time:'}
                 </span>
                 <input
                   type="time"
@@ -179,15 +179,15 @@ export default function SmartMedDoseReminderBadge({
                   fontWeight: 900,
                   fontSize: '0.84rem',
                   border: 'none',
-                  cursor: isSetting ? 'not-allowed' : 'pointer',
+                  cursor: isSetting ? 'not-allowed': 'pointer',
                   boxShadow: '0 2px 6px rgba(19, 136, 102, 0.25)',
                 }}
               >
-                {isSetting ? '⏳ جارٍ التفعيل...' : isAr ? '🔔 فكرني كل يوم بإشعار' : '🔔 Remind Me Daily'}
+ {isSetting ? '⏳ جارٍ التفعيل...': isAr ? 'فكرني كل يوم بإشعار': 'Remind Me Daily'}
               </button>
             </>
           ) : (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
               <span
                 style={{
                   padding: '5px 12px',
@@ -198,7 +198,7 @@ export default function SmartMedDoseReminderBadge({
                   fontSize: '0.82rem',
                 }}
               >
-                {isAr ? `🟢 متفعل يومياً: ${reminderTime}` : `🟢 Active Daily: ${reminderTime}`}
+ {isAr ? `متفعل يومياً: ${reminderTime}`: `Active Daily: ${reminderTime}`}
               </span>
               <button
                 type="button"
@@ -214,7 +214,7 @@ export default function SmartMedDoseReminderBadge({
                   cursor: 'pointer',
                 }}
               >
-                {isAr ? 'إلغاء' : 'Cancel'}
+                {isAr ? 'إلغاء': 'Cancel'}
               </button>
             </div>
           )}
@@ -227,8 +227,8 @@ export default function SmartMedDoseReminderBadge({
             marginTop: '8px',
             padding: '8px 12px',
             borderRadius: '10px',
-            background: isScheduled ? '#dcfce7' : '#fee2e2',
-            color: isScheduled ? '#166534' : '#991b1b',
+            background: isScheduled ? '#dcfce7': '#fee2e2',
+            color: isScheduled ? '#166534': '#991b1b',
             fontSize: '0.82rem',
             fontWeight: 800,
           }}

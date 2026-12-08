@@ -13,7 +13,7 @@ const b = (en: string, ar: string): Bi => ({ en, ar });
 const NOTE =
   '[STARTER] Summarised in own words from the MedlinePlus patient page (read on the accessed date). Arabic is an AI translation: needs review. Milligram doses, strengths and age limits are NOT in this source and must be added from the official label. NOT yet reviewed by a clinician.';
 const NOTE_BRANDS =
-  ' Brand names listed are the US names shown on the source page; add local (Egyptian) brands, manufacturers and barcodes only from an official local source.';
+  'Brand names listed are the US names shown on the source page; add local (Egyptian) brands, manufacturers and barcodes only from an official local source.';
 const src = (name: string, id: string, updated: string): Source => ({
   title: `${name}: MedlinePlus Drug Information`,
   url: `https://medlineplus.gov/druginfo/meds/${id}.html`,
@@ -22,7 +22,7 @@ const src = (name: string, id: string, updated: string): Source => ({
   accessed: '2026-10-10',
 });
 const brands = (id: string, names: string[]): Brand[] =>
-  names.map((name) => ({ name, manufacturer: '', barcode: '', verified: true, sourceUrl: `https://medlineplus.gov/druginfo/meds/${id}.html` }));
+  names.map((name) => ({ name, manufacturer: '', barcode: '', verified: true, sourceUrl: `https://medlineplus.gov/druginfo/meds/${id}.html`}));
 
 const AZITHROMYCIN: SeedItem = {
   id: 'azithromycin',
@@ -35,7 +35,7 @@ const AZITHROMYCIN: SeedItem = {
       'الأشكال: قرص ومعلّق سائل يُؤخذ بالفم، كما يُذكر كيس مسحوق بجرعة واحدة (1 جرام) يُخلط بالماء. لا يذكر المصدر التراكيز (ملغ): تُضاف من النشرة الرسمية للدواء.',
     ),
     approvedUses: b(
-      `Treats infections caused by bacteria. It is also used to treat and to prevent disseminated Mycobacterium avium complex (MAC) infection, a lung infection in people with a weakened immune system. Sometimes it is used for H. pylori, travelers' diarrhea, Legionnaires' disease, whooping cough, Lyme disease and babesiosis, and to prevent heart infection around dental procedures or sexually transmitted infection after sexual assault. It does not work for colds, flu, or other viral infections.\n(Summary of a US patient-information page: uses approved in your country may differ.)`,
+      `Treats infections caused by bacteria. It is also used to treat and to prevent disseminated Mycobacterium avium complex (MAC) infection, a lung infection in people with a weakened immune system. Sometimes it is used for H. pylori, travelers'diarrhea, Legionnaires'disease, whooping cough, Lyme disease and babesiosis, and to prevent heart infection around dental procedures or sexually transmitted infection after sexual assault. It does not work for colds, flu, or other viral infections.\n(Summary of a US patient-information page: uses approved in your country may differ.)`,
       `يُستخدم لعلاج العدوى التي تسببها البكتيريا، ولعلاج عدوى المركّب المتفطر الطائري (MAC) والوقاية منها، وهي عدوى رئوية عند ضعاف المناعة. ويُستخدم أحيانًا لبكتيريا المعدة (H. pylori) وإسهال المسافرين ومرض الفيلق والسعال الديكي ومرض لايم والبابيزيا، وللوقاية من التهاب القلب قبل إجراءات الأسنان ومن الأمراض المنقولة جنسيًا بعد الاعتداء الجنسي. ولا يعمل ضد نزلات البرد أو الإنفلونزا أو العدوى الفيروسية الأخرى.\n(ملخص لصفحة معلومات مرضى أمريكية: قد تختلف الاستخدامات المعتمدة في بلدك.)`,
     ),
     ageRestrictions: b(
@@ -177,7 +177,7 @@ const CEPHALEXIN: SeedItem = {
   },
   brands: [],
   sources: [src('Cephalexin', 'a682733', '2026-06-15')],
-  notes: NOTE + ' The brand names on the source page are discontinued in the US, so none are listed: add local (Egyptian) brands, manufacturers and barcodes only from an official local source.',
+  notes: NOTE + 'The brand names on the source page are discontinued in the US, so none are listed: add local (Egyptian) brands, manufacturers and barcodes only from an official local source.',
 };
 
 // ---- shared wording (same facts appear on every MedlinePlus antibiotic page) ----
@@ -257,7 +257,7 @@ const CEFUROXIME: SeedItem = {
   },
   brands: brands('a601206', ['Ceftin']),
   sources: [src('Cefuroxime', 'a601206', '2026-06-15')],
-  notes: NOTE + NOTE_BRANDS + ' This record is based on the oral (tablet) page; the injection has a separate page.',
+  notes: NOTE + NOTE_BRANDS + 'This record is based on the oral (tablet) page; the injection has a separate page.',
 };
 
 const CEFTRIAXONE: SeedItem = {
@@ -303,7 +303,7 @@ const CEFTRIAXONE: SeedItem = {
   },
   brands: [],
   sources: [src('Ceftriaxone Injection', 'a685032', '2026-07-15')],
-  notes: NOTE + ' This record is based on the injection page (the only form on MedlinePlus). The US brand name on the source page is discontinued, so none is listed: add local (Egyptian) brands, manufacturers and barcodes only from an official local source.',
+  notes: NOTE + 'This record is based on the injection page (the only form on MedlinePlus). The US brand name on the source page is discontinued, so none is listed: add local (Egyptian) brands, manufacturers and barcodes only from an official local source.',
 };
 
 const METRONIDAZOLE: SeedItem = {
@@ -395,7 +395,7 @@ const NITROFURANTOIN: SeedItem = {
   },
   brands: brands('a682291', ['Furadantin oral suspension', 'Macrobid', 'Macrodantin']),
   sources: [src('Nitrofurantoin', 'a682291', '2022-01-15')],
-  notes: NOTE + NOTE_BRANDS + ' The source page was last revised in January 2022: check the official label for newer information.',
+  notes: NOTE + NOTE_BRANDS + 'The source page was last revised in January 2022: check the official label for newer information.',
 };
 
 const CIPROFLOXACIN: SeedItem = {
@@ -409,7 +409,7 @@ const CIPROFLOXACIN: SeedItem = {
       `الأشكال: قرص وقرص ممتد المفعول ومعلّق سائل يُؤخذ بالفم. لا يجوز استبدال نوع بآخر: استخدم النوع الذي وصفه الطبيب فقط. ${STR_AR}`,
     ),
     approvedUses: b(
-      `Treats or prevents certain infections caused by bacteria, including plague and inhalation anthrax. Sometimes it is used for tularemia, cat scratch disease, Legionnaires' disease, chancroid, granuloma inguinale, tuberculosis and Crohn's disease (as part of treatment), to prevent travelers' diarrhea in some people, and to prevent infection in people with fever and very few white blood cells, in some surgeries, and in close contacts of someone with meningitis.\nThe source page carries an IMPORTANT WARNING (tendon, nerve and brain side effects, and worsening of myasthenia gravis): talk to your doctor about the risks.${VIRAL_EN}`,
+      `Treats or prevents certain infections caused by bacteria, including plague and inhalation anthrax. Sometimes it is used for tularemia, cat scratch disease, Legionnaires'disease, chancroid, granuloma inguinale, tuberculosis and Crohn's disease (as part of treatment), to prevent travelers'diarrhea in some people, and to prevent infection in people with fever and very few white blood cells, in some surgeries, and in close contacts of someone with meningitis.\nThe source page carries an IMPORTANT WARNING (tendon, nerve and brain side effects, and worsening of myasthenia gravis): talk to your doctor about the risks.${VIRAL_EN}`,
       `يُستخدم لعلاج أو منع بعض العدوى التي تسببها البكتيريا ومنها الطاعون والجمرة الخبيثة الاستنشاقية. ويُستخدم أحيانًا للتولاريميا ومرض خدش القطة ومرض الفيلق والقرحة الرخوة والورم الحبيبي الأربي والسل ومرض كرون (ضمن العلاج)، وللوقاية من إسهال المسافرين عند البعض، وللوقاية من العدوى عند من لديهم حمى ونقص شديد في كريات الدم البيضاء وفي بعض الجراحات وللمخالطين لمريض التهاب السحايا.\nتحمل صفحة المصدر تحذيرًا مهمًا (آثار على الأوتار والأعصاب والدماغ وتفاقم الوهن العضلي الوبيل): ناقش المخاطر مع الطبيب.${VIRAL_AR}`,
     ),
     ageRestrictions: b(
@@ -447,7 +447,7 @@ const CIPROFLOXACIN: SeedItem = {
   },
   brands: brands('a688016', ['Cipro oral suspension', 'Cipro tablets']),
   sources: [src('Ciprofloxacin', 'a688016', '2026-08-15')],
-  notes: NOTE + NOTE_BRANDS + ' The source page opens with an IMPORTANT WARNING: reviewers should check this record against the official label before approval.',
+  notes: NOTE + NOTE_BRANDS + 'The source page opens with an IMPORTANT WARNING: reviewers should check this record against the official label before approval.',
 };
 
 const CLINDAMYCIN: SeedItem = {
@@ -484,7 +484,7 @@ const CLINDAMYCIN: SeedItem = {
   },
   brands: brands('a682399', ['Cleocin']),
   sources: [src('Clindamycin', 'a682399', '2026-04-15')],
-  notes: NOTE + NOTE_BRANDS + ' The source page opens with an IMPORTANT WARNING about colitis: reviewers should check this record against the official label before approval.',
+  notes: NOTE + NOTE_BRANDS + 'The source page opens with an IMPORTANT WARNING about colitis: reviewers should check this record against the official label before approval.',
 };
 
 const COTRIMOXAZOLE: SeedItem = {
@@ -495,7 +495,7 @@ const COTRIMOXAZOLE: SeedItem = {
     drugClass: b('Sulfonamide antibiotic combination (works by stopping bacteria from growing)', 'تركيبة مضاد حيوي من فئة السلفوناميدات (توقف نمو البكتيريا)'),
     strengths: b(`Forms: tablet (including double-strength tablets) and oral suspension (liquid) taken by mouth. ${STR_EN}`, `الأشكال: قرص (ومنه الأقراص مضاعفة التركيز) ومعلّق سائل يُؤخذ بالفم. ${STR_AR}`),
     approvedUses: b(
-      `Treats certain infections caused by bacteria and travelers' diarrhea. The source page says antibiotics will not work to kill viruses.\n(Summary of a US patient-information page: uses approved in your country may differ.)`,
+      `Treats certain infections caused by bacteria and travelers'diarrhea. The source page says antibiotics will not work to kill viruses.\n(Summary of a US patient-information page: uses approved in your country may differ.)`,
       `يُستخدم لعلاج بعض العدوى التي تسببها البكتيريا وإسهال المسافرين. وتذكر صفحة المصدر أن المضادات الحيوية لا تقتل الفيروسات.\n(ملخص لصفحة معلومات مرضى أمريكية: قد تختلف الاستخدامات المعتمدة في بلدك.)`,
     ),
     ageRestrictions: AGE_NONE,
@@ -527,7 +527,7 @@ const COTRIMOXAZOLE: SeedItem = {
   },
   brands: brands('a684026', ['Bactrim', 'Bactrim DS', 'Septra', 'Septra DS', 'Sulfatrim suspension']),
   sources: [src('Co-trimoxazole', 'a684026', '2025-05-15')],
-  notes: NOTE + NOTE_BRANDS + ' The source page was last revised in May 2025: check the official label for newer information.',
+  notes: NOTE + NOTE_BRANDS + 'The source page was last revised in May 2025: check the official label for newer information.',
 };
 
 export const MORE: SeedItem[] = [

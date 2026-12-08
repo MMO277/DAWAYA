@@ -4,7 +4,7 @@ export const EMERGENCY_SHIFT_CONFIG: Cartoon3DGameConfig = {
   gameId: 'emergencyShift',
   route: '/emergency-shift',
   worldPreset: 'emergency_shift',
-  gameIcon: '🚑',
+ gameIcon: '',
   gameTitle: {
     ar: 'مناوبة الطوارئ 3D (Emergency Shift)',
     en: 'Emergency Shift 3D',
@@ -51,7 +51,7 @@ export const EMERGENCY_SHIFT_CONFIG: Cartoon3DGameConfig = {
       accentColor: 0xffffff,
       skinColor: 0xf6d0b1,
       hatType: 'nurse_cap',
-      avatarEmoji: '👩‍⚕️',
+      avatarEmoji: '👩‍⚕',
       defaultGreeting: {
         ar: 'أهلاً بك في مناوبة الطوارئ! في قسم الطوارئ، الأولوية القصوى هي رصد علامات الإنذار الخطرة (Red Flags) وتصعيدها للطبيب المختص دون أي تأخير.',
         en: 'Welcome to Emergency Shift! In the ED, our top priority is recognizing life-threatening red flags and escalating immediately to the attending physician.',
@@ -77,7 +77,7 @@ export const EMERGENCY_SHIFT_CONFIG: Cartoon3DGameConfig = {
       accentColor: 0x93c5fd,
       skinColor: 0xe5b887,
       hatType: 'doctor_hair',
-      avatarEmoji: '👨‍⚕️',
+      avatarEmoji: '👨‍⚕',
       defaultGreeting: {
         ar: 'تذكّر: علامات مثل ضيق التنفس، انخفاض الأكسجين، هبوط الضغط، أو التشوش الذهني تتطلب تقييماً طبياً طارئاً فوراً ولا تُعالج أبداً بوصفات منزلية.',
         en: 'Remember: warning signs like respiratory distress, hypoxia, hypotension, or confusion require immediate medical evaluation—never home self-medication.',
@@ -188,7 +188,7 @@ export const EMERGENCY_SHIFT_CONFIG: Cartoon3DGameConfig = {
           position: [-3.1, 0, -2.6],
           color: 0xdc2626,
           accentColor: 0xf87171,
-          iconEmoji: '📟',
+ iconEmoji: '',
           shape: 'triage_board',
           rewardItem: {
             id: 'clue-er1-triage',
@@ -224,9 +224,9 @@ export const EMERGENCY_SHIFT_CONFIG: Cartoon3DGameConfig = {
               en: 'No known drug allergies on file (verify with family)',
             },
             redFlags: [
-              { ar: 'هبوط ضغط الدم (88/54)', en: 'Hypotension (88/54)' },
-              { ar: 'انخفاض الأكسجين (SpO2 90%)', en: 'Hypoxemia (SpO2 90%)' },
-              { ar: 'تسارع التنفس (28/دقيقة)', en: 'Tachypnea (RR 28/min)' },
+              { ar: 'هبوط ضغط الدم (88/54)', en: 'Hypotension (88/54)'},
+              { ar: 'انخفاض الأكسجين (SpO2 90%)', en: 'Hypoxemia (SpO2 90%)'},
+              { ar: 'تسارع التنفس (28/دقيقة)', en: 'Tachypnea (RR 28/min)'},
             ],
           },
           puzzleSteps: [
@@ -282,7 +282,7 @@ export const EMERGENCY_SHIFT_CONFIG: Cartoon3DGameConfig = {
           position: [2.8, 0, 2.2],
           color: 0x059669,
           accentColor: 0x34d399,
-          iconEmoji: '🧴',
+ iconEmoji: '',
           shape: 'hand_hygiene_station',
           rewardItem: {
             id: 'clue-er1-hygiene',
@@ -466,7 +466,7 @@ export const EMERGENCY_SHIFT_CONFIG: Cartoon3DGameConfig = {
         ar: 'سلامة الحساسية الدوائية',
         en: 'Drug Allergy Safety Workflow',
       },
-      badgeIcon: '🛡️',
+      badgeIcon: '🛡',
       badgeTitle: {
         ar: 'وسام حارس سلامة الحساسية الدوائية',
         en: 'Allergy Safety Shield Guardian',
@@ -492,7 +492,7 @@ export const EMERGENCY_SHIFT_CONFIG: Cartoon3DGameConfig = {
           position: [-3.4, 0, 2.2],
           color: 0xd97706,
           accentColor: 0xfacc15,
-          iconEmoji: '🛑',
+ iconEmoji: '',
           shape: 'allergy_scanner',
           rewardItem: {
             id: 'clue-er2-allergy',
@@ -528,7 +528,7 @@ export const EMERGENCY_SHIFT_CONFIG: Cartoon3DGameConfig = {
               en: 'Documented Anaphylaxis: Penicillin / Amoxicillin (prior angioedema, wheezing, hypotension)',
             },
             redFlags: [
-              { ar: 'حساسية بيتا-لاكتام مهددة للحياة (تجنب البنسلينات)', en: 'Life-Threatening Beta-Lactam Allergy' },
+              { ar: 'حساسية بيتا-لاكتام مهددة للحياة (تجنب البنسلينات)', en: 'Life-Threatening Beta-Lactam Allergy'},
             ],
           },
           puzzleSteps: [
@@ -735,7 +735,7 @@ export const EMERGENCY_SHIFT_CONFIG: Cartoon3DGameConfig = {
           position: [-3.4, 0, 4.6],
           color: 0x0284c7,
           accentColor: 0x38bdf8,
-          iconEmoji: '🧸',
+ iconEmoji: '',
           shape: 'pediatric_airway_monitor',
           rewardItem: {
             id: 'clue-er3-peds',
@@ -771,8 +771,8 @@ export const EMERGENCY_SHIFT_CONFIG: Cartoon3DGameConfig = {
               en: 'No known allergies — Alert: Parent brought a 90-day-old reconstituted antibiotic bottle',
             },
             redFlags: [
-              { ar: 'صرير تنفسي أثناء الراحة (Stridor at rest)', en: 'Stridor at Rest (Airway Red Flag)' },
-              { ar: 'انسحاب بين الضلوع وتسارع تنفس', en: 'Chest Wall Retractions & Tachypnea' },
+              { ar: 'صرير تنفسي أثناء الراحة (Stridor at rest)', en: 'Stridor at Rest (Airway Red Flag)'},
+              { ar: 'انسحاب بين الضلوع وتسارع تنفس', en: 'Chest Wall Retractions & Tachypnea'},
             ],
           },
           puzzleSteps: [
@@ -958,11 +958,11 @@ export const EMERGENCY_SHIFT_CONFIG: Cartoon3DGameConfig = {
           position: [3.8, 0, 2.6],
           color: 0x059669,
           accentColor: 0x34d399,
-          iconEmoji: '🧤',
+ iconEmoji: '',
           shape: 'hand_hygiene_station',
           rewardItem: {
             id: 'clue-er4-ipc',
-            icon: '🛡️',
+            icon: '🛡',
             label: {
               ar: 'بروتوكول IPC: غسل اليدين بالماء والصابون + خلع القفازات قبل مغادرة الغرفة',
               en: 'IPC Protocol: Soap & Water Wash + Safe PPE Doffing Verified',

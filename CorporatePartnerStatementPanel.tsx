@@ -8,7 +8,7 @@ import {
   PromoCodeRule,
 } from './dawayaCommerceStore';
 
-export type StatementCadence = 'monthly' | 'quarterly' | 'semi_annual' | 'annual';
+export type StatementCadence = 'monthly'| 'quarterly'| 'semi_annual'| 'annual';
 
 interface CorporatePartnerStatementPanelProps {
   /** Current user's role — ONLY pharmacy_owner, chain_owner, owner, super_admin, admin may view statements */
@@ -74,8 +74,8 @@ function computeOrderFinancials(order: DawayaCommerceOrder): {
 }
 
 function getOrderTimestamp(order: DawayaCommerceOrder): number {
-  if (typeof order.createdAt === 'number' && Number.isFinite(order.createdAt)) return order.createdAt;
-  if (typeof order.updatedAt === 'number' && Number.isFinite(order.updatedAt)) return order.updatedAt;
+  if (typeof order.createdAt === 'number'&& Number.isFinite(order.createdAt)) return order.createdAt;
+  if (typeof order.updatedAt === 'number'&& Number.isFinite(order.updatedAt)) return order.updatedAt;
   return Date.now();
 }
 
@@ -90,7 +90,7 @@ export default function CorporatePartnerStatementPanel({
 }: CorporatePartnerStatementPanelProps) {
   const { state, updateState } = useDawayaCommerce({ syncCloud: true });
 
-  const isAdminUser = userRole === 'owner' || userRole === 'super_admin' || userRole === 'admin';
+  const isAdminUser = userRole === 'owner'|| userRole === 'super_admin'|| userRole === 'admin';
   const isChainOwner = userRole === 'chain_owner';
   const isPharmacyOwner = userRole === 'pharmacy_owner';
   const canViewFinancialStatement = isAdminUser || isChainOwner || isPharmacyOwner;
@@ -102,7 +102,7 @@ export default function CorporatePartnerStatementPanel({
   const [selectedQuarter, setSelectedQuarter] = useState<number>(Math.floor(now.getMonth() / 3) + 1); // 1..4
   const [selectedHalf, setSelectedHalf] = useState<number>(now.getMonth() < 6 ? 1 : 2); // 1..2
 
-  // Scope selector for chain_owner / admin: 'ALL_CHAIN' or specific pharmacyId
+  // Scope selector for chain_owner / admin: 'ALL_CHAIN'or specific pharmacyId
   const scopedBranchList = useMemo<CommercePharmacy[]>(() => {
     if (accessiblePharmacies && accessiblePharmacies.length > 0) return accessiblePharmacies;
     if (isAdminUser) return state.pharmacies;
@@ -113,12 +113,12 @@ export default function CorporatePartnerStatementPanel({
   }, [accessiblePharmacies, isAdminUser, isChainOwner, chainId, state.pharmacies, pharmacyId]);
 
   const [selectedScopeId, setSelectedScopeId] = useState<string>(
-    isChainOwner && scopedBranchList.length > 1 ? 'ALL_CHAIN' : pharmacyId
+    isChainOwner && scopedBranchList.length > 1 ? 'ALL_CHAIN': pharmacyId
   );
 
   // Promo code quick-dispatch modal/drawer state
   const [promoTarget, setPromoTarget] = useState<{
-    mode: 'single' | 'all_top10';
+    mode: 'single'| 'all_top10';
     patientName: string;
     patientUid?: string;
     phone?: string;
@@ -144,7 +144,7 @@ export default function CorporatePartnerStatementPanel({
         }
       }
       // 2. Branch filter when chain_owner or admin selects a specific branch
-      if (selectedScopeId !== 'ALL_CHAIN' && selectedScopeId !== 'ALL_PLATFORM') {
+      if (selectedScopeId !== 'ALL_CHAIN'&& selectedScopeId !== 'ALL_PLATFORM') {
         if (ord.pharmacyId !== selectedScopeId) return false;
       }
 
@@ -237,7 +237,7 @@ export default function CorporatePartnerStatementPanel({
 
       (ord.items || []).forEach((it) => {
         const sold = Number(it.qty || 0);
-        const ret = ord.status === 'returned' ? sold : Math.min(sold, Number(it.returnedQty || 0));
+        const ret = ord.status === 'returned'? sold : Math.min(sold, Number(it.returnedQty || 0));
         const netQ = Math.max(0, sold - ret);
         const netV = netQ * Number(it.unitPrice || 0);
         const prevItem = itemMap.get(it.medId || it.medName) || {
@@ -284,7 +284,7 @@ export default function CorporatePartnerStatementPanel({
 
   const activeScopeTitle = useMemo(() => {
     if (selectedScopeId === 'ALL_CHAIN') {
-      return chainName ? `${chainName} — كشف مجمّع لجميع الفروع` : 'كشف مجمّع لجميع فروع السلسلة';
+      return chainName ? `${chainName} — كشف مجمّع لجميع الفروع`: 'كشف مجمّع لجميع فروع السلسلة';
     }
     if (selectedScopeId === 'ALL_PLATFORM') {
       return 'جميع الصيدليات الشريكة — كشف إداري مجمّع';
@@ -297,19 +297,19 @@ export default function CorporatePartnerStatementPanel({
     if (cadence === 'monthly') return `${ARABIC_MONTHS[selectedMonth]} ${selectedYear}`;
     if (cadence === 'quarterly') return `الربع ${selectedQuarter} — ${selectedYear}`;
     if (cadence === 'semi_annual') {
-      return selectedHalf === 1 ? `النصف الأول (يناير – يونيو) ${selectedYear}` : `النصف الثاني (يوليو – ديسمبر) ${selectedYear}`;
+      return selectedHalf === 1 ? `النصف الأول (يناير – يونيو) ${selectedYear}`: `النصف الثاني (يوليو – ديسمبر) ${selectedYear}`;
     }
     return `الحصر السنوي الختامي — عام ${selectedYear}`;
   }, [cadence, selectedMonth, selectedQuarter, selectedHalf, selectedYear]);
 
   const statementCode = useMemo(() => {
-    const pCode = cadence === 'monthly' ? `M${selectedMonth + 1}` : cadence === 'quarterly' ? `Q${selectedQuarter}` : cadence === 'semi_annual' ? `H${selectedHalf}` : 'YR';
+    const pCode = cadence === 'monthly'? `M${selectedMonth + 1}`: cadence === 'quarterly'? `Q${selectedQuarter}`: cadence === 'semi_annual'? `H${selectedHalf}`: 'YR';
     const shortId = (selectedScopeId || pharmacyId).slice(-4).toUpperCase();
     return `STMT-${selectedYear}-${pCode}-${shortId}`;
   }, [cadence, selectedMonth, selectedQuarter, selectedHalf, selectedYear, selectedScopeId, pharmacyId]);
 
   const openPromoModal = (target: {
-    mode: 'single' | 'all_top10';
+    mode: 'single'| 'all_top10';
     patientName: string;
     patientUid?: string;
     phone?: string;
@@ -328,7 +328,7 @@ export default function CorporatePartnerStatementPanel({
     if (!cleanCode) return;
 
     const targetPharmacyScope =
-      selectedScopeId === 'ALL_CHAIN' || selectedScopeId === 'ALL_PLATFORM' ? pharmacyId : selectedScopeId;
+      selectedScopeId === 'ALL_CHAIN'|| selectedScopeId === 'ALL_PLATFORM'? pharmacyId : selectedScopeId;
 
     const newRule: PromoCodeRule = {
       code: cleanCode,
@@ -398,13 +398,13 @@ export default function CorporatePartnerStatementPanel({
             <td>${idx + 1}</td>
             <td><strong>${it.medName}</strong></td>
             <td>${it.soldQty}</td>
-            <td style="color:#B91C1C;font-weight:700;">${it.returnedQty > 0 ? `(${it.returnedQty})` : '0'}</td>
+            <td style="color:#B91C1C;font-weight:700;">${it.returnedQty > 0 ? `(${it.returnedQty})`: '0'}</td>
             <td><strong>${it.netQty}</strong></td>
             <td style="text-align:left;font-weight:700;">${it.netValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
           </tr>`
             )
             .join('')
-        : '<tr><td colspan="6" style="text-align:center;color:#64748B;">لا توجد حركة مبيعات مسجلة خلال هذه الفترة</td></tr>';
+        : '<tr><td colspan="6"style="text-align:center;color:#64748B;">لا توجد حركة مبيعات مسجلة خلال هذه الفترة</td></tr>';
 
     const topCustRowsHtml =
       summary.topCustomers.length > 0
@@ -415,18 +415,18 @@ export default function CorporatePartnerStatementPanel({
             <td>${idx + 1}</td>
             <td><strong>${c.patientName}</strong></td>
             <td>${c.netOrders} فاتورة</td>
-            <td style="color:#B91C1C;">${c.returnCount > 0 ? `(${c.returnCount})` : '0'}</td>
+            <td style="color:#B91C1C;">${c.returnCount > 0 ? `(${c.returnCount})`: '0'}</td>
             <td>${new Date(c.lastOrderTs).toLocaleDateString('ar-EG')}</td>
             <td style="text-align:left;font-weight:700;">${c.netSpend.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م</td>
           </tr>`
             )
             .join('')
-        : '<tr><td colspan="6" style="text-align:center;color:#64748B;">لا توجد فواتير عملاء مسجلة خلال هذه الفترة</td></tr>';
+        : '<tr><td colspan="6"style="text-align:center;color:#64748B;">لا توجد فواتير عملاء مسجلة خلال هذه الفترة</td></tr>';
 
     const printHtml = `<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar"dir="rtl">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="utf-8"/>
   <title>كشف حساب ومبيعات شريك — ${activeScopeTitle}</title>
   <style>
     @page { size: A4 portrait; margin: 12mm 14mm; }
@@ -509,9 +509,9 @@ export default function CorporatePartnerStatementPanel({
 
   if (!canViewFinancialStatement) {
     return (
-      <section className="card" style={{ padding: '24px', borderRadius: '14px', border: '1px solid #CBD5E1', background: '#F8FAFC' }}>
-        <h3 style={{ margin: '0 0 8px 0', color: '#0B2535' }}>كشف الحساب المالي مخصص لصاحب الصيدلية فقط</h3>
-        <p style={{ margin: 0, color: '#475569', fontSize: '0.92rem' }}>
+      <section className="card"style={{ padding: '24px', borderRadius: '14px', border: '1px solid #CBD5E1', background: '#F8FAFC'}}>
+        <h3 style={{ margin: '0 0 8px 0', color: '#0B2535'}}>كشف الحساب المالي مخصص لصاحب الصيدلية فقط</h3>
+        <p style={{ margin: 0, color: '#475569', fontSize: '0.92rem'}}>
           حفاظاً على سرية البيانات المالية، يقتصر الاطلاع على كشوفات الحساب والمبيعات على صاحب الصيدلية أو المدير العام للسلسلة فقط.
         </p>
       </section>
@@ -532,15 +532,15 @@ export default function CorporatePartnerStatementPanel({
       }}
     >
       {/* Top Corporate Header & Print Action */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', borderBottom: '1.5px solid #0B2535', paddingBottom: '12px' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', borderBottom: '1.5px solid #0B2535', paddingBottom: '12px'}}>
         <div>
-          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0F7659' }}>
+          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0F7659'}}>
             منصة دوايا للرعاية الصحية • إدارة حسابات الشركاء والتسويات المالية
           </div>
-          <h2 style={{ margin: '2px 0 4px 0', fontSize: '1.3rem', fontWeight: 800, color: '#0B2535' }}>
+          <h2 style={{ margin: '2px 0 4px 0', fontSize: '1.3rem', fontWeight: 800, color: '#0B2535'}}>
             كشف حساب ومبيعات شريك
           </h2>
-          <div style={{ fontSize: '0.9rem', color: '#475569' }}>
+          <div style={{ fontSize: '0.9rem', color: '#475569'}}>
             {activeScopeTitle} • {cityLabel} • رقم الكشف: <strong dir="ltr">{statementCode}</strong>
           </div>
         </div>
@@ -562,24 +562,24 @@ export default function CorporatePartnerStatementPanel({
             gap: '8px',
           }}
         >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="6 9 6 2 18 2 18 9" />
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-            <rect x="6" y="14" width="12" height="8" />
+          <svg viewBox="0 0 24 24"width="16"height="16"fill="none"stroke="currentColor"strokeWidth="2.2"strokeLinecap="round"strokeLinejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6"y="14"width="12"height="8"/>
           </svg>
           تحميل / طباعة الكشف (PDF)
         </button>
       </div>
 
       {/* Period Cadence Selector + Multi-Branch Chain Filter */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'flex-end', background: '#F8FAFC', padding: '12px', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'flex-end', background: '#F8FAFC', padding: '12px', borderRadius: '8px', border: '1px solid #E2E8F0'}}>
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap'}}>
           {(
             [
-              { id: 'monthly', label: 'كشف شهري' },
-              { id: 'quarterly', label: 'ربع سنوي (3 شهور)' },
-              { id: 'semi_annual', label: 'نصف سنوي (6 شهور)' },
-              { id: 'annual', label: 'سنوي ختامي' },
+              { id: 'monthly', label: 'كشف شهري'},
+              { id: 'quarterly', label: 'ربع سنوي (3 شهور)'},
+              { id: 'semi_annual', label: 'نصف سنوي (6 شهور)'},
+              { id: 'annual', label: 'سنوي ختامي'},
             ] as const
           ).map((c) => (
             <button
@@ -592,9 +592,9 @@ export default function CorporatePartnerStatementPanel({
                 fontSize: '0.84rem',
                 fontWeight: 700,
                 cursor: 'pointer',
-                border: cadence === c.id ? '1.5px solid #0B2535' : '1px solid #CBD5E1',
-                background: cadence === c.id ? '#0B2535' : '#FFFFFF',
-                color: cadence === c.id ? '#FFFFFF' : '#334155',
+                border: cadence === c.id ? '1.5px solid #0B2535': '1px solid #CBD5E1',
+                background: cadence === c.id ? '#0B2535': '#FFFFFF',
+                color: cadence === c.id ? '#FFFFFF': '#334155',
               }}
             >
               {c.label}
@@ -602,9 +602,9 @@ export default function CorporatePartnerStatementPanel({
           ))}
         </div>
 
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', flex: 1, justifyContent: 'flex-end' }}>
-          {cadence === 'monthly' && (
-            <div style={{ minWidth: '130px' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', flex: 1, justifyContent: 'flex-end'}}>
+          {cadence === 'monthly'&& (
+            <div style={{ minWidth: '130px'}}>
               <SmartChoiceSelect
                 value={String(selectedMonth)}
                 onChange={(val) => setSelectedMonth(Number(val))}
@@ -612,33 +612,33 @@ export default function CorporatePartnerStatementPanel({
               />
             </div>
           )}
-          {cadence === 'quarterly' && (
-            <div style={{ minWidth: '150px' }}>
+          {cadence === 'quarterly'&& (
+            <div style={{ minWidth: '150px'}}>
               <SmartChoiceSelect
                 value={String(selectedQuarter)}
                 onChange={(val) => setSelectedQuarter(Number(val))}
                 options={[
-                  { value: '1', label: 'الربع الأول (Q1)' },
-                  { value: '2', label: 'الربع الثاني (Q2)' },
-                  { value: '3', label: 'الربع الثالث (Q3)' },
-                  { value: '4', label: 'الربع الرابع (Q4)' },
+                  { value: '1', label: 'الربع الأول (Q1)'},
+                  { value: '2', label: 'الربع الثاني (Q2)'},
+                  { value: '3', label: 'الربع الثالث (Q3)'},
+                  { value: '4', label: 'الربع الرابع (Q4)'},
                 ]}
               />
             </div>
           )}
-          {cadence === 'semi_annual' && (
-            <div style={{ minWidth: '170px' }}>
+          {cadence === 'semi_annual'&& (
+            <div style={{ minWidth: '170px'}}>
               <SmartChoiceSelect
                 value={String(selectedHalf)}
                 onChange={(val) => setSelectedHalf(Number(val))}
                 options={[
-                  { value: '1', label: 'النصف الأول (يناير – يونيو)' },
-                  { value: '2', label: 'النصف الثاني (يوليو – ديسمبر)' },
+                  { value: '1', label: 'النصف الأول (يناير – يونيو)'},
+                  { value: '2', label: 'النصف الثاني (يوليو – ديسمبر)'},
                 ]}
               />
             </div>
           )}
-          <div style={{ minWidth: '100px' }}>
+          <div style={{ minWidth: '100px'}}>
             <SmartChoiceSelect
               value={String(selectedYear)}
               onChange={(val) => setSelectedYear(Number(val))}
@@ -650,16 +650,16 @@ export default function CorporatePartnerStatementPanel({
           </div>
 
           {(isChainOwner || isAdminUser) && scopedBranchList.length > 0 && (
-            <div style={{ minWidth: '210px' }}>
+            <div style={{ minWidth: '210px'}}>
               <SmartChoiceSelect
                 value={selectedScopeId}
                 onChange={(val) => setSelectedScopeId(val)}
                 options={[
                   ...(isChainOwner
-                    ? [{ value: 'ALL_CHAIN', label: `كل فروع السلسلة (${scopedBranchList.length})` }]
+                    ? [{ value: 'ALL_CHAIN', label: `كل فروع السلسلة (${scopedBranchList.length})`}]
                     : []),
                   ...(isAdminUser
-                    ? [{ value: 'ALL_PLATFORM', label: `كل الصيدليات الشريكة (${scopedBranchList.length})` }]
+                    ? [{ value: 'ALL_PLATFORM', label: `كل الصيدليات الشريكة (${scopedBranchList.length})`}]
                     : []),
                   ...scopedBranchList.map((b) => ({
                     value: b.id,
@@ -673,40 +673,40 @@ export default function CorporatePartnerStatementPanel({
       </div>
 
       {statusBanner && (
-        <div style={{ background: '#ECFDF5', border: '1px solid #10B981', color: '#065F46', padding: '10px 14px', borderRadius: '8px', fontSize: '0.88rem', fontWeight: 700, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ background: '#ECFDF5', border: '1px solid #10B981', color: '#065F46', padding: '10px 14px', borderRadius: '8px', fontSize: '0.88rem', fontWeight: 700, display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
           <span>{statusBanner}</span>
-          <button type="button" onClick={() => setStatusBanner('')} style={{ background: 'transparent', border: 'none', color: '#065F46', fontWeight: 800, cursor: 'pointer' }}>إغلاق</button>
+          <button type="button"onClick={() => setStatusBanner('')} style={{ background: 'transparent', border: 'none', color: '#065F46', fontWeight: 800, cursor: 'pointer'}}>إغلاق</button>
         </div>
       )}
 
       {/* 1. Financial Reconciliation Ledger (Gross - Returns = Net) */}
       <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: '1.5px solid #0B2535', paddingBottom: '4px', marginBottom: '8px' }}>
-          <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 800, color: '#0B2535' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: '1.5px solid #0B2535', paddingBottom: '4px', marginBottom: '8px'}}>
+          <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 800, color: '#0B2535'}}>
             أولاً: ملخص التسوية المالية وصافي المبيعات ({periodLabel})
           </h3>
-          <span style={{ fontSize: '0.8rem', color: '#64748B' }}>تُخصم المرتجعات تلقائياً قبل احتساب الصافي</span>
+          <span style={{ fontSize: '0.8rem', color: '#64748B'}}>تُخصم المرتجعات تلقائياً قبل احتساب الصافي</span>
         </div>
 
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
+        <div style={{ overflowX: 'auto'}}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem'}}>
             <thead>
-              <tr style={{ background: '#0B2535', color: '#FFFFFF' }}>
-                <th style={{ padding: '8px 10px', textAlign: 'right', border: '1px solid #0B2535' }}>البيان</th>
-                <th style={{ padding: '8px 10px', textAlign: 'right', border: '1px solid #0B2535' }}>العدد</th>
-                <th style={{ padding: '8px 10px', textAlign: 'left', border: '1px solid #0B2535' }}>القيمة (ج.م)</th>
+              <tr style={{ background: '#0B2535', color: '#FFFFFF'}}>
+                <th style={{ padding: '8px 10px', textAlign: 'right', border: '1px solid #0B2535'}}>البيان</th>
+                <th style={{ padding: '8px 10px', textAlign: 'right', border: '1px solid #0B2535'}}>العدد</th>
+                <th style={{ padding: '8px 10px', textAlign: 'left', border: '1px solid #0B2535'}}>القيمة (ج.م)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td style={{ padding: '8px 10px', border: '1px solid #CBD5E1' }}>إجمالي قيمة الطلبات المسلمة خلال الفترة</td>
-                <td style={{ padding: '8px 10px', border: '1px solid #CBD5E1' }}>{summary.totalOrderCount} طلب</td>
+                <td style={{ padding: '8px 10px', border: '1px solid #CBD5E1'}}>إجمالي قيمة الطلبات المسلمة خلال الفترة</td>
+                <td style={{ padding: '8px 10px', border: '1px solid #CBD5E1'}}>{summary.totalOrderCount} طلب</td>
                 <td style={{ padding: '8px 10px', border: '1px solid #CBD5E1', textAlign: 'left', fontWeight: 700 }}>
                   {summary.grossTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </td>
               </tr>
-              <tr style={{ background: '#FFF5F5' }}>
-                <td style={{ padding: '8px 10px', border: '1px solid #CBD5E1' }}>يُخصم: قيمة المرتجعات والاستردادات المعتمدة</td>
+              <tr style={{ background: '#FFF5F5'}}>
+                <td style={{ padding: '8px 10px', border: '1px solid #CBD5E1'}}>يُخصم: قيمة المرتجعات والاستردادات المعتمدة</td>
                 <td style={{ padding: '8px 10px', border: '1px solid #CBD5E1', color: '#B91C1C', fontWeight: 700 }}>
                   ({summary.returnCount} مرتجع)
                 </td>
@@ -715,13 +715,13 @@ export default function CorporatePartnerStatementPanel({
                 </td>
               </tr>
               <tr style={{ background: '#ECFDF5', fontWeight: 800 }}>
-                <td style={{ padding: '9px 10px', border: '1px solid #0B2535', borderTop: '2px solid #0B2535', borderBottom: '3px double #0B2535', color: '#0B2535' }}>
+                <td style={{ padding: '9px 10px', border: '1px solid #0B2535', borderTop: '2px solid #0B2535', borderBottom: '3px double #0B2535', color: '#0B2535'}}>
                   صافي المبيعات الفعلية المحققة عبر منصة دوايا
                 </td>
-                <td style={{ padding: '9px 10px', border: '1px solid #0B2535', borderTop: '2px solid #0B2535', borderBottom: '3px double #0B2535', color: '#0B2535' }}>
+                <td style={{ padding: '9px 10px', border: '1px solid #0B2535', borderTop: '2px solid #0B2535', borderBottom: '3px double #0B2535', color: '#0B2535'}}>
                   {summary.netOrderCount} طلب صافي
                 </td>
-                <td style={{ padding: '9px 10px', border: '1px solid #0B2535', borderTop: '2px solid #0B2535', borderBottom: '3px double #0B2535', textAlign: 'left', color: '#0F7659', fontSize: '1.05rem' }}>
+                <td style={{ padding: '9px 10px', border: '1px solid #0B2535', borderTop: '2px solid #0B2535', borderBottom: '3px double #0B2535', textAlign: 'left', color: '#0F7659', fontSize: '1.05rem'}}>
                   {summary.netTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م
                 </td>
               </tr>
@@ -729,20 +729,20 @@ export default function CorporatePartnerStatementPanel({
           </table>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', border: '1px solid #CBD5E1', background: '#F8FAFC', marginTop: '10px' }}>
-          <div style={{ padding: '8px 10px', textAlign: 'center', borderInlineEnd: '1px solid #CBD5E1' }}>
-            <div style={{ fontSize: '0.78rem', color: '#64748B' }}>متوسط قيمة الفاتورة</div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0B2535' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', border: '1px solid #CBD5E1', background: '#F8FAFC', marginTop: '10px'}}>
+          <div style={{ padding: '8px 10px', textAlign: 'center', borderInlineEnd: '1px solid #CBD5E1'}}>
+            <div style={{ fontSize: '0.78rem', color: '#64748B'}}>متوسط قيمة الفاتورة</div>
+            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0B2535'}}>
               {summary.avgOrder.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م
             </div>
           </div>
-          <div style={{ padding: '8px 10px', textAlign: 'center', borderInlineEnd: '1px solid #CBD5E1' }}>
-            <div style={{ fontSize: '0.78rem', color: '#64748B' }}>إجمالي العملاء</div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0B2535' }}>{summary.uniqueCustomers} عميل</div>
+          <div style={{ padding: '8px 10px', textAlign: 'center', borderInlineEnd: '1px solid #CBD5E1'}}>
+            <div style={{ fontSize: '0.78rem', color: '#64748B'}}>إجمالي العملاء</div>
+            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0B2535'}}>{summary.uniqueCustomers} عميل</div>
           </div>
-          <div style={{ padding: '8px 10px', textAlign: 'center' }}>
-            <div style={{ fontSize: '0.78rem', color: '#64748B' }}>نسبة المرتجعات</div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: summary.returnRatePct > 10 ? '#B91C1C' : '#0B2535' }}>
+          <div style={{ padding: '8px 10px', textAlign: 'center'}}>
+            <div style={{ fontSize: '0.78rem', color: '#64748B'}}>نسبة المرتجعات</div>
+            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: summary.returnRatePct > 10 ? '#B91C1C': '#0B2535'}}>
               {summary.returnRatePct.toFixed(1)}%
             </div>
           </div>
@@ -751,38 +751,38 @@ export default function CorporatePartnerStatementPanel({
 
       {/* 2. Top Moving Items */}
       <div>
-        <div style={{ borderBottom: '1.5px solid #0B2535', paddingBottom: '4px', marginBottom: '8px' }}>
-          <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 800, color: '#0B2535' }}>
+        <div style={{ borderBottom: '1.5px solid #0B2535', paddingBottom: '4px', marginBottom: '8px'}}>
+          <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 800, color: '#0B2535'}}>
             ثانياً: بيان حركة الأصناف الأعلى مبيعاً (صافي بعد المرتجع)
           </h3>
         </div>
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
+        <div style={{ overflowX: 'auto'}}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem'}}>
             <thead>
-              <tr style={{ background: '#0B2535', color: '#FFFFFF' }}>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535' }}>م</th>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535' }}>اسم الصنف</th>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535' }}>المباع</th>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535' }}>المرتجع</th>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535' }}>الصافي</th>
-                <th style={{ padding: '7px 8px', textAlign: 'left', border: '1px solid #0B2535' }}>صافي القيمة (ج.م)</th>
+              <tr style={{ background: '#0B2535', color: '#FFFFFF'}}>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>م</th>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>اسم الصنف</th>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>المباع</th>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>المرتجع</th>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>الصافي</th>
+                <th style={{ padding: '7px 8px', textAlign: 'left', border: '1px solid #0B2535'}}>صافي القيمة (ج.م)</th>
               </tr>
             </thead>
             <tbody>
               {summary.topItems.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ padding: '14px', textAlign: 'center', color: '#64748B', border: '1px solid #CBD5E1' }}>
+                  <td colSpan={6} style={{ padding: '14px', textAlign: 'center', color: '#64748B', border: '1px solid #CBD5E1'}}>
                     لا توجد مبيعات مسجلة خلال ({periodLabel}) حتى الآن.
                   </td>
                 </tr>
               ) : (
                 summary.topItems.map((it, idx) => (
-                  <tr key={`${it.medName}-${idx}`} style={{ background: idx % 2 === 1 ? '#F8FAFC' : '#FFFFFF' }}>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1' }}>{idx + 1}</td>
+                  <tr key={`${it.medName}-${idx}`} style={{ background: idx % 2 === 1 ? '#F8FAFC': '#FFFFFF'}}>
+                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1'}}>{idx + 1}</td>
                     <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', fontWeight: 700 }}>{it.medName}</td>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1' }}>{it.soldQty}</td>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', color: it.returnedQty > 0 ? '#B91C1C' : '#64748B', fontWeight: 700 }}>
-                      {it.returnedQty > 0 ? `(${it.returnedQty})` : '0'}
+                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1'}}>{it.soldQty}</td>
+                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', color: it.returnedQty > 0 ? '#B91C1C': '#64748B', fontWeight: 700 }}>
+                      {it.returnedQty > 0 ? `(${it.returnedQty})`: '0'}
                     </td>
                     <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', fontWeight: 800 }}>{it.netQty}</td>
                     <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', textAlign: 'left', fontWeight: 700 }}>
@@ -798,14 +798,14 @@ export default function CorporatePartnerStatementPanel({
 
       {/* 3. Top 10 Customers Statement + 1-Click Promo Code Dispatch */}
       <div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', borderBottom: '1.5px solid #0B2535', paddingBottom: '6px', marginBottom: '8px' }}>
-          <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 800, color: '#0B2535' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', borderBottom: '1.5px solid #0B2535', paddingBottom: '6px', marginBottom: '8px'}}>
+          <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 800, color: '#0B2535'}}>
             ثالثاً: كشف أكثر 10 عملاء شراءً (وإرسال أكواد الخصم)
           </h3>
           {summary.topCustomers.length > 0 && (
             <button
               type="button"
-              onClick={() => openPromoModal({ mode: 'all_top10', patientName: `أعلى ${summary.topCustomers.length} عملاء` })}
+              onClick={() => openPromoModal({ mode: 'all_top10', patientName: `أعلى ${summary.topCustomers.length} عملاء`})}
               style={{
                 background: '#0F7659',
                 color: '#FFFFFF',
@@ -822,38 +822,38 @@ export default function CorporatePartnerStatementPanel({
           )}
         </div>
 
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
+        <div style={{ overflowX: 'auto'}}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem'}}>
             <thead>
-              <tr style={{ background: '#0B2535', color: '#FFFFFF' }}>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535' }}>م</th>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535' }}>اسم العميل</th>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535' }}>الفواتير الصافية</th>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535' }}>المرتجع</th>
-                <th style={{ padding: '7px 8px', textAlign: 'left', border: '1px solid #0B2535' }}>صافي المشتريات</th>
-                <th style={{ padding: '7px 8px', textAlign: 'center', border: '1px solid #0B2535' }}>كود خصم</th>
+              <tr style={{ background: '#0B2535', color: '#FFFFFF'}}>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>م</th>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>اسم العميل</th>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>الفواتير الصافية</th>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>المرتجع</th>
+                <th style={{ padding: '7px 8px', textAlign: 'left', border: '1px solid #0B2535'}}>صافي المشتريات</th>
+                <th style={{ padding: '7px 8px', textAlign: 'center', border: '1px solid #0B2535'}}>كود خصم</th>
               </tr>
             </thead>
             <tbody>
               {summary.topCustomers.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ padding: '14px', textAlign: 'center', color: '#64748B', border: '1px solid #CBD5E1' }}>
+                  <td colSpan={6} style={{ padding: '14px', textAlign: 'center', color: '#64748B', border: '1px solid #CBD5E1'}}>
                     ستظهر قائمة أكثر 10 عملاء شراءً تلقائياً بمجرد إتمام فواتير خلال هذه الفترة.
                   </td>
                 </tr>
               ) : (
                 summary.topCustomers.map((c, idx) => (
-                  <tr key={c.key} style={{ background: idx % 2 === 1 ? '#F8FAFC' : '#FFFFFF' }}>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1' }}>{idx + 1}</td>
+                  <tr key={c.key} style={{ background: idx % 2 === 1 ? '#F8FAFC': '#FFFFFF'}}>
+                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1'}}>{idx + 1}</td>
                     <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', fontWeight: 700 }}>{c.patientName}</td>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1' }}>{c.netOrders} فاتورة</td>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', color: c.returnCount > 0 ? '#B91C1C' : '#64748B' }}>
-                      {c.returnCount > 0 ? `(${c.returnCount})` : '0'}
+                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1'}}>{c.netOrders} فاتورة</td>
+                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', color: c.returnCount > 0 ? '#B91C1C': '#64748B'}}>
+                      {c.returnCount > 0 ? `(${c.returnCount})`: '0'}
                     </td>
                     <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', textAlign: 'left', fontWeight: 800 }}>
                       {c.netSpend.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م
                     </td>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', textAlign: 'center' }}>
+                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', textAlign: 'center'}}>
                       <button
                         type="button"
                         onClick={() =>
@@ -887,14 +887,14 @@ export default function CorporatePartnerStatementPanel({
 
         {/* Inline Promo Dispatch Box */}
         {promoTarget && (
-          <div style={{ marginTop: '12px', padding: '14px', borderRadius: '10px', border: '1.5px solid #0F7659', background: '#F0FDF4', display: 'grid', gap: '10px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <strong style={{ color: '#065F46' }}>إرسال كود خصم مباشر إلى: {promoTarget.patientName}</strong>
-              <button type="button" onClick={() => setPromoTarget(null)} style={{ background: 'transparent', border: 'none', color: '#475569', fontWeight: 700, cursor: 'pointer' }}>إلغاء</button>
+          <div style={{ marginTop: '12px', padding: '14px', borderRadius: '10px', border: '1.5px solid #0F7659', background: '#F0FDF4', display: 'grid', gap: '10px'}}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+              <strong style={{ color: '#065F46'}}>إرسال كود خصم مباشر إلى: {promoTarget.patientName}</strong>
+              <button type="button"onClick={() => setPromoTarget(null)} style={{ background: 'transparent', border: 'none', color: '#475569', fontWeight: 700, cursor: 'pointer'}}>إلغاء</button>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '10px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '10px'}}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '4px' }}>كود الخصم</label>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '4px'}}>كود الخصم</label>
                 <input
                   type="text"
                   dir="ltr"
@@ -904,7 +904,7 @@ export default function CorporatePartnerStatementPanel({
                 />
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '4px' }}>نسبة الخصم (%)</label>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '4px'}}>نسبة الخصم (%)</label>
                 <input
                   type="number"
                   min={1}
@@ -916,30 +916,30 @@ export default function CorporatePartnerStatementPanel({
               </div>
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '4px' }}>رسالة الصيدلية للعميل</label>
+              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '4px'}}>رسالة الصيدلية للعميل</label>
               <input
                 type="text"
                 value={promoNote}
                 onChange={(e) => setPromoNote(e.target.value)}
-                style={{ width: '100%', padding: '7px 10px', borderRadius: '6px', border: '1px solid #CBD5E1' }}
+                style={{ width: '100%', padding: '7px 10px', borderRadius: '6px', border: '1px solid #CBD5E1'}}
               />
             </div>
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
               <button
                 type="button"
                 onClick={handleDispatchPromoCode}
-                style={{ background: '#0F7659', color: '#FFFFFF', border: 'none', borderRadius: '7px', padding: '8px 16px', fontWeight: 800, cursor: 'pointer' }}
+                style={{ background: '#0F7659', color: '#FFFFFF', border: 'none', borderRadius: '7px', padding: '8px 16px', fontWeight: 800, cursor: 'pointer'}}
               >
                 تأكيد وإرسال داخل تطبيق دوايا
               </button>
-              {promoTarget.mode === 'single' && promoTarget.phone && (
+              {promoTarget.mode === 'single'&& promoTarget.phone && (
                 <a
                   href={`https://wa.me/${promoTarget.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
                     `${promoNote}\nكود الخصم: ${promoCodeInput.toUpperCase()} (خصم ${promoDiscountPct}%)`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ background: '#FFFFFF', color: '#065F46', border: '1px solid #0F7659', borderRadius: '7px', padding: '8px 14px', fontWeight: 700, textDecoration: 'none', fontSize: '0.86rem' }}
+                  style={{ background: '#FFFFFF', color: '#065F46', border: '1px solid #0F7659', borderRadius: '7px', padding: '8px 14px', fontWeight: 700, textDecoration: 'none', fontSize: '0.86rem'}}
                 >
                   فتح رسالة واتساب جاهزة
                 </a>

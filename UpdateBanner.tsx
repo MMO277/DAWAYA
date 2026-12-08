@@ -33,7 +33,7 @@ export default function UpdateBanner() {
       try {
         const nb = (window as any)?.AndroidAlarmBridge;
         if (nb) {
-          const lvl = typeof nb.nativeLevel === 'function' ? Number(nb.nativeLevel()) || 0 : 0;
+          const lvl = typeof nb.nativeLevel === 'function'? Number(nb.nativeLevel()) || 0 : 0;
           if (lvl < REQUIRED_NATIVE_LEVEL) {
             const key = `native-level-${REQUIRED_NATIVE_LEVEL}`;
             let dismissed = false;
@@ -50,10 +50,10 @@ export default function UpdateBanner() {
         /* ignore and fall through to the marker check */
       }
       try {
-        const res = await fetch(`${MANIFEST_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetch(`${MANIFEST_URL}?t=${Date.now()}`, { cache: 'no-store'});
         if (!res.ok) return;
         const data = (await res.json()) as { marker?: string };
-        const marker = typeof data?.marker === 'string' ? data.marker : '';
+        const marker = typeof data?.marker === 'string'? data.marker : '';
         if (!marker || marker === BUILD_MARKER) return;
         try {
           if (localStorage.getItem(DISMISS_KEY) === marker) return;
@@ -120,7 +120,7 @@ export default function UpdateBanner() {
   return (
     <div
       role="status"
-      aria-label={ar ? 'تحديث تطبيق دوايا متاح' : 'DAWAYA app update available'}
+      aria-label={ar ? 'تحديث تطبيق دوايا متاح': 'DAWAYA app update available'}
       style={{
         position: 'fixed',
         insetInline: 12,
@@ -144,10 +144,10 @@ export default function UpdateBanner() {
     >
       <div style={{ flex: '1 1 200px', fontWeight: 700 }}>
         {ar
-          ? '🔄 فيه نسخة أحدث من تطبيق دوايا جاهزة.'
-          : '🔄 A newer version of the DAWAYA app is ready.'}
+ ? 'فيه نسخة أحدث من تطبيق دوايا جاهزة.'
+ : 'A newer version of the DAWAYA app is ready.'}
       </div>
-      <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+      <div style={{ display: 'flex', gap: 8, alignItems: 'center'}}>
         <button
           type="button"
           onClick={download}
@@ -164,17 +164,17 @@ export default function UpdateBanner() {
           }}
         >
           {phase === 'downloading'
-            ? ar ? '⏳ بيتحمّل...' : '⏳ Downloading...'
+            ? ar ? '⏳ بيتحمّل...': '⏳ Downloading...'
             : phase === 'permission'
-              ? ar ? '⚙️ اسمح بالتثبيت' : '⚙️ Allow installs'
+ ? ar ? 'اسمح بالتثبيت': 'Allow installs'
               : phase === 'installing'
-                ? ar ? '📦 جاري التثبيت' : '📦 Installing'
-                : ar ? '⬇️ تحديث الآن' : '⬇️ Update now'}
+ ? ar ? 'جاري التثبيت': 'Installing'
+ : ar ? 'تحديث الآن': 'Update now'}
         </button>
         <button
           type="button"
           onClick={dismiss}
-          aria-label={ar ? 'إخفاء' : 'Dismiss'}
+          aria-label={ar ? 'إخفاء': 'Dismiss'}
           style={{
             background: 'rgba(255,255,255,0.14)',
             color: '#CFD29D',
@@ -186,7 +186,7 @@ export default function UpdateBanner() {
             cursor: 'pointer',
           }}
         >
-          ✕
+ ✕
         </button>
       </div>
     </div>

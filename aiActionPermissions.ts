@@ -73,7 +73,7 @@ export function verifyActionAuthorization(params: {
   if (
     targetUid !== undefined &&
     targetUid !== null &&
-    targetUid.trim() !== '' &&
+    targetUid.trim() !== ''&&
     targetUid !== realAuthUid
   ) {
     return {
@@ -82,9 +82,9 @@ export function verifyActionAuthorization(params: {
       isGuest: !realAuthUid,
       reasonCode: 'cross_user_access_denied',
       messageAr:
-        '🔒 معلش، العملية دي مرفوضة أمنياً: مينفعش خالص توصل لملف مريض تاني أو تعدل فيه.',
+ '🔒 معلش، العملية دي مرفوضة أمنياً: مينفعش خالص توصل لملف مريض تاني أو تعدل فيه.',
       messageEn:
-        '🔒 Security Violation Blocked: Cross-user medical record access or modification is strictly prohibited.',
+ '🔒 Security Violation Blocked: Cross-user medical record access or modification is strictly prohibited.',
     };
   }
 
@@ -96,8 +96,8 @@ export function verifyActionAuthorization(params: {
       verifiedUid: realAuthUid,
       isGuest: !realAuthUid,
       reasonCode: 'missing_confirmation',
-      messageAr: '⚠️ لازم تدوس على زرار «تأكيد وحفظ» الأول قبل ما أسجل أي تعديل في ملفك الصحي.',
-      messageEn: '⚠️ Explicit patient confirmation is required before saving any medical record change.',
+ messageAr: '⚠ لازم تدوس على زرار «تأكيد وحفظ» الأول قبل ما أسجل أي تعديل في ملفك الصحي.',
+ messageEn: '⚠ Explicit patient confirmation is required before saving any medical record change.',
     };
   }
 
@@ -107,8 +107,8 @@ export function verifyActionAuthorization(params: {
       verifiedUid: null,
       isGuest: true,
       reasonCode: 'unauthenticated_cloud_write',
-      messageAr: '🔒 يا ريت تسجل دخول بحسابك الأول عشان أحفظلك البيان ده بأمان في السحابة.',
-      messageEn: '🔒 Please sign in to your account first to securely save this medical record.',
+ messageAr: '🔒 يا ريت تسجل دخول بحسابك الأول عشان أحفظلك البيان ده بأمان في السحابة.',
+ messageEn: '🔒 Please sign in to your account first to securely save this medical record.',
     };
   }
 
@@ -121,8 +121,8 @@ export function verifyActionAuthorization(params: {
         verifiedUid: realAuthUid,
         isGuest: !realAuthUid,
         reasonCode: 'duplicate_request_blocked',
-        messageAr: 'ℹ️ الطلب ده اتنفذ واتحفظ خلاص من ثواني — منعت التكرار عشان ملفك يفضل مظبوط.',
-        messageEn: 'ℹ️ This action was already executed moments ago — duplicate request prevented.',
+ messageAr: 'ℹ الطلب ده اتنفذ واتحفظ خلاص من ثواني — منعت التكرار عشان ملفك يفضل مظبوط.',
+ messageEn: 'ℹ This action was already executed moments ago — duplicate request prevented.',
       };
     }
   }

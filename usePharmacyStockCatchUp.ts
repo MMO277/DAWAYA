@@ -50,7 +50,7 @@ export function usePharmacyStockCatchUp(pharmacyId: string): void {
     // so the two writers can never race and the units are never lost when it is down.
     const needsRestoreStock = (o: DawayaCommerceOrder) =>
       Boolean(o.deducted) &&
-      (o.status === 'customer_declined' || (o.status === 'cancelled' && Boolean(o.stockRestoreFailedAt))) &&
+      (o.status === 'customer_declined'|| (o.status === 'cancelled'&& Boolean(o.stockRestoreFailedAt))) &&
       !o.stockRestoreAppliedAt;
 
     const returns = mine.filter(needsReturnStock).filter((o) => !isRestoreInFlight(o.id));
@@ -67,7 +67,7 @@ export function usePharmacyStockCatchUp(pharmacyId: string): void {
       const addUnits = (
         medId: string,
         medName: string,
-        unit: 'box' | 'strip' | 'tablet',
+        unit: 'box'| 'strip'| 'tablet',
         qty: number,
         note: string,
         label: string
@@ -104,7 +104,7 @@ export function usePharmacyStockCatchUp(pharmacyId: string): void {
 
       restores.forEach((o) => {
         (o.items || []).forEach((it) => {
-          if (it.availability !== 'unavailable' && Number(it.qty) > 0) {
+          if (it.availability !== 'unavailable'&& Number(it.qty) > 0) {
             addUnits(
               it.medId,
               it.medName,
@@ -113,7 +113,7 @@ export function usePharmacyStockCatchUp(pharmacyId: string): void {
               o.status === 'cancelled'
                 ? `الطلب ${o.id} اتلغى — رجع للمخزون`
                 : `العميل رفض الطلب ${o.id} — رجع للمخزون`,
-              o.status === 'cancelled' ? 'إلغاء' : 'رفض عميل'
+              o.status === 'cancelled'? 'إلغاء': 'رفض عميل'
             );
           }
         });

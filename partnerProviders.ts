@@ -43,7 +43,7 @@ export interface ProviderEvaluationResult {
   lastUpdatedIso: string | null;
   canOrderOnline: boolean;
   orderingDestinationUrl: string | null;
-  orderingMode: 'external_redirect' | 'authorized_internal_order' | 'contact_only' | 'disabled';
+  orderingMode: 'external_redirect'| 'authorized_internal_order'| 'contact_only'| 'disabled';
   requiresPrescriptionAlert: boolean;
   disclaimerAr: string;
   disclaimerEn: string;
@@ -71,7 +71,7 @@ function sanitizeExternalUrl(rawUrl: string | undefined | null): string | null {
   if (!trimmed) return null;
   try {
     const parsed = new URL(trimmed);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+    if (parsed.protocol === 'https:'|| parsed.protocol === 'http:') {
       return parsed.toString();
     }
     return null;
@@ -132,7 +132,7 @@ export const universalDynamicPartnerAdapter: HealthcareProviderAdapter = {
     const hasReliableSync =
       partner.availabilitySyncEnabled &&
       Boolean(partner.lastSuccessfulSyncIso) &&
-      (partner.apiIntegrationStatus === 'active_healthy' || partner.integrationMethod === 'manual_availability');
+      (partner.apiIntegrationStatus === 'active_healthy'|| partner.integrationMethod === 'manual_availability');
 
     const effectiveStockStatus: StockVerificationState =
       mapping && (hasReliableSync || mapping.stockStatus !== 'requires_confirmation')
@@ -166,7 +166,7 @@ export const universalDynamicPartnerAdapter: HealthcareProviderAdapter = {
         orderingMode = 'external_redirect';
         finalDestinationUrl = bestOrderUrl;
       } else if (
-        (partner.integrationMethod === 'authorized_api' || partner.integrationMethod === 'authorized_webhook') &&
+        (partner.integrationMethod === 'authorized_api'|| partner.integrationMethod === 'authorized_webhook') &&
         partner.apiIntegrationStatus === 'active_healthy'
       ) {
         orderingMode = 'authorized_internal_order';
@@ -199,7 +199,7 @@ export const universalDynamicPartnerAdapter: HealthcareProviderAdapter = {
         'Availability and pricing require confirmation with the pharmacy',
       lastUpdatedIso: mapping?.lastVerifiedAtIso || partner.lastSuccessfulSyncIso || null,
       canOrderOnline:
-        orderingMode === 'external_redirect' || orderingMode === 'authorized_internal_order',
+        orderingMode === 'external_redirect'|| orderingMode === 'authorized_internal_order',
       orderingDestinationUrl: finalDestinationUrl,
       orderingMode,
       requiresPrescriptionAlert:

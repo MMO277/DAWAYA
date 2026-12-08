@@ -14,12 +14,12 @@ import {
  * Firestore document (one per signed-in user per gameId):
  *   users/{uid}/gameProgress/{gameId}
  *   where gameId is one of:
- *     - 'medicalSimulator' (existing Medical Life Simulator)
- *     - 'nurseAcademy'     (Nurse Academy 3D — 10 Scenarios)
- *     - 'medicalMystery'   (Medical Mystery 3D — 10 Investigation Cases)
- *     - 'bacteriaLab'      (Bacteria Lab 3D)
- *     - 'emergencyShift'   (Emergency Shift 3D)
- *     - 'escapeTheLab'     (Escape the Lab 3D)
+ *     - 'medicalSimulator'(existing Medical Life Simulator)
+ *     - 'nurseAcademy'(Nurse Academy 3D — 10 Scenarios)
+ *     - 'medicalMystery'(Medical Mystery 3D — 10 Investigation Cases)
+ *     - 'bacteriaLab'(Bacteria Lab 3D)
+ *     - 'emergencyShift'(Emergency Shift 3D)
+ *     - 'escapeTheLab'(Escape the Lab 3D)
  *
  *   Schema:
  *   {
@@ -165,7 +165,7 @@ export function writeGuestProgress(
   }
 }
 
-// ── "Merge progress saved on this device before sign-in" prompt bookkeeping ─────────────────
+// ── "Merge progress saved on this device before sign-in"prompt bookkeeping ─────────────────
 const mergeDismissKey = (uid: string, gameId: string = CLOUD_PROGRESS_DOC_ID) =>
   gameId === CLOUD_PROGRESS_DOC_ID
     ? `aa_medsim_local_merge_done:${uid}`

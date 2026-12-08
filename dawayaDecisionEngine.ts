@@ -222,7 +222,7 @@ export function solvePrescriptionBudget(
  * 2. PHARMACY PRIORITY DEFICIT, KNAPSACK REORDER, FEFO & WAREHOUSE MATCHER
  * ============================================================================ */
 
-export type DecisionSeverity = 'critical' | 'high' | 'medium' | 'expiry_risk' | 'dead_stock';
+export type DecisionSeverity = 'critical'| 'high'| 'medium'| 'expiry_risk'| 'dead_stock';
 
 export interface WarehouseOfferMatch {
   warehouseId: string;
@@ -331,7 +331,7 @@ export function solvePharmacyOperationalDecisions(params: {
   budgetEgp: number;
   medNameById?: Record<string, { name: string; price: number }>;
 }): PharmacyDecisionReport {
-  const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const t0 = typeof performance !== 'undefined'? performance.now() : Date.now();
   const { state, pharmacyId, budgetEgp, medNameById = {} } = params;
   const safeBudget = Math.max(0, Number(budgetEgp) || 0);
   const now = Date.now();
@@ -460,7 +460,7 @@ export function solvePharmacyOperationalDecisions(params: {
       } else if (currentBoxes <= minShelfBoxes || daysOfSupply <= 5 || lostDemandCount >= 1) {
         severity = 'high';
       }
-      const baseScore = severity === 'critical' ? 90 : severity === 'high' ? 75 : 58;
+      const baseScore = severity === 'critical'? 90 : severity === 'high'? 75 : 58;
       const priorityScore = Math.min(
         100,
         Math.round(baseScore + Math.min(10, lostDemandCount * 4 + dailyVelocity * 1.5))
@@ -536,7 +536,7 @@ export function solvePharmacyOperationalDecisions(params: {
       secondaryActionAr = 'اقترح تبديل الفائض مع صيدلية قريبة أو تقديم عرض ترويجي خفيف.';
       reasonBreakdownAr = `الرصيد الحالي (${c.currentBoxes} علبة) يتجاوز ضعف الحد الأدنى مع معدل سحب بطيء.`;
     } else {
-      const urgLabel = c.severity === 'critical' ? 'عجز حرج' : c.severity === 'high' ? 'نقص وشيك' : 'إعادة تعبئة متوازنة';
+      const urgLabel = c.severity === 'critical'? 'عجز حرج': c.severity === 'high'? 'نقص وشيك': 'إعادة تعبئة متوازنة';
       headlineAr = `${urgLabel}: ${c.medName} (متبقي ${c.currentBoxes} علبة)`;
       if (recBoxes > 0 && whUpdated) {
         primaryActionAr = `اطلب ${recBoxes} علبة من ${whUpdated.warehouseName} (خصم ${whUpdated.discountPct}% • توصيل خلال ${whUpdated.deliveryHours} ساعات • صافي ${whUpdated.totalNetCostEgp} ج.م).`;
@@ -549,7 +549,7 @@ export function solvePharmacyOperationalDecisions(params: {
         c.lostDemandCount > 0
           ? `تم تسجيل ${c.lostDemandCount} طلب مفقود من مرضى مؤخراً — فعّل اقتراح المثيل المتوفر بالصيدلية حتى وصول الطلبية.`
           : 'اعرض المثيل المطابق في المادة الفعالة للمرضى لحين استلام الطلبية.';
-      reasonBreakdownAr = `معدل السحب ~${c.dailyVelocity.toFixed(1)} علبة/يوم • يكفي ${c.daysOfSupply < 100 ? `${c.daysOfSupply} يوم` : 'فترة قصيرة'}${c.lostDemandCount > 0 ? ` • ${c.lostDemandCount} طلبات مفقودة` : ''}.`;
+      reasonBreakdownAr = `معدل السحب ~${c.dailyVelocity.toFixed(1)} علبة/يوم • يكفي ${c.daysOfSupply < 100 ? `${c.daysOfSupply} يوم`: 'فترة قصيرة'}${c.lostDemandCount > 0 ? `• ${c.lostDemandCount} طلبات مفقودة`: ''}.`;
     }
 
     return {
@@ -575,7 +575,7 @@ export function solvePharmacyOperationalDecisions(params: {
     };
   });
 
-  const t1 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const t1 = typeof performance !== 'undefined'? performance.now() : Date.now();
 
   return {
     pharmacyId,
@@ -583,7 +583,7 @@ export function solvePharmacyOperationalDecisions(params: {
     allocatedBudgetEgp: allocatedBudget,
     remainingBudgetEgp: safeBudget > 0 ? remainingBudget : 0,
     totalFreedCashEgp: decisions.reduce((s, d) => s + d.freedCashEgp, 0),
-    criticalDeficitsCount: decisions.filter((d) => d.severity === 'critical' || d.severity === 'high').length,
+    criticalDeficitsCount: decisions.filter((d) => d.severity === 'critical'|| d.severity === 'high').length,
     expiryRiskCount: decisions.filter((d) => d.severity === 'expiry_risk').length,
     deadStockCount: decisions.filter((d) => d.severity === 'dead_stock').length,
     decisions,
@@ -644,7 +644,7 @@ export function solveCourierOptimalRoute(
   startGps?: { lat: number; lng: number } | null
 ): CourierRouteSolution {
   const active = (orders || []).filter(
-    (o) => o && (o.status === 'ready' || o.status === 'partial_ready' || o.status === 'picked_up')
+    (o) => o && (o.status === 'ready'|| o.status === 'partial_ready'|| o.status === 'picked_up')
   );
   if (active.length === 0) {
     return {

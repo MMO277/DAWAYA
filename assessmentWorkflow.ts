@@ -6,7 +6,7 @@ const SESSION_KEY = 'amr_anonymous_learning_session_id';
 export function getOrCreateSessionId(): string {
   let sid = sessionStorage.getItem(SESSION_KEY);
   if (!sid) {
-    sid = 's_' + Math.random().toString(36).substring(2, 11) + '_' + Date.now().toString(36);
+    sid = 's_'+ Math.random().toString(36).substring(2, 11) + '_'+ Date.now().toString(36);
     sessionStorage.setItem(SESSION_KEY, sid);
   }
   return sid;
@@ -41,7 +41,7 @@ export interface PairedAssessmentRecord {
   postTotal?: number;
   scoreDelta?: number;
   improved?: boolean;
-  status: 'started' | 'completed' | 'abandoned';
+  status: 'started'| 'completed'| 'abandoned';
 }
 
 export async function recordPreAssessment(
@@ -98,7 +98,7 @@ export async function recordPostAssessment(
 }
 
 export async function logLearningEvent(
-  eventType: 'lesson_start' | 'lesson_complete' | 'quiz_start' | 'quiz_complete',
+  eventType: 'lesson_start'| 'lesson_complete'| 'quiz_start'| 'quiz_complete',
   topicId: string
 ) {
   if (!configured || !db) return;

@@ -59,29 +59,29 @@ export default function MythFact() {
               'Dies ist eine interaktive Selbstlernübung zur Gesundheitsaufklärung.'
             )}
           </p>
-          <div className="row wrapRow" style={{ justifyContent: 'center', gap: '8px', marginTop: '10px' }}>
-            <button className="btn" onClick={restart}>
+          <div className="row wrapRow"style={{ justifyContent: 'center', gap: '8px', marginTop: '10px'}}>
+            <button className="btn"onClick={restart}>
               {L('إعادة', 'Restart', 'Recommencer', 'Reiniciar', 'Neu starten')}
             </button>
-            <Link to="/cold-shot-warning" className="btn ghost" style={{ borderColor: '#ef4444', color: '#ef4444' }}>
-              💉 {L('فاحص خطر «حقنة البرد 3×1» ←', 'Cold Shot 3-in-1 Warning →')}
+            <Link to="/cold-shot-warning"className="btn ghost"style={{ borderColor: '#ef4444', color: '#ef4444'}}>
+ {L('فاحص خطر «حقنة البرد 3×1» ←', 'Cold Shot 3-in-1 Warning →')}
             </Link>
           </div>
         </div>
       ) : (
         <div className="card">
-          <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={MYTHS.length} aria-valuenow={i + (ans !== null ? 1 : 0)}>
-            <span style={{ width: `${((i + (ans !== null ? 1 : 0)) / MYTHS.length) * 100}%` }} />
+          <div className="progress"role="progressbar"aria-valuemin={0} aria-valuemax={MYTHS.length} aria-valuenow={i + (ans !== null ? 1 : 0)}>
+            <span style={{ width: `${((i + (ans !== null ? 1 : 0)) / MYTHS.length) * 100}%`}} />
           </div>
           <p className="muted small">
             {L('العبارة', 'Statement', 'Affirmation', 'Afirmación', 'Aussage')} {i + 1} / {MYTHS.length}
           </p>
           <h2>{pick(m.statement, lang)}</h2>
           <div className="row">
-            <button className={`opt ${ans === null ? '' : m.isFact ? 'right' : ans === true ? 'bad' : ''}`} disabled={ans !== null} onClick={() => answer(true)}>
+            <button className={`opt ${ans === null ? '': m.isFact ? 'right': ans === true ? 'bad': ''}`} disabled={ans !== null} onClick={() => answer(true)}>
               {L('حقيقة', 'Fact', 'Réalité', 'Realidad', 'Fakt')}
             </button>
-            <button className={`opt ${ans === null ? '' : !m.isFact ? 'right' : ans === false ? 'bad' : ''}`} disabled={ans !== null} onClick={() => answer(false)}>
+            <button className={`opt ${ans === null ? '': !m.isFact ? 'right': ans === false ? 'bad': ''}`} disabled={ans !== null} onClick={() => answer(false)}>
               {L('خرافة', 'Myth', 'Mythe', 'Mito', 'Mythos')}
             </button>
           </div>
@@ -97,10 +97,10 @@ export default function MythFact() {
               </p>
               <p className="small">
                 {L('المصدر: ', 'Source: ', 'Source : ', 'Fuente: ', 'Quelle: ')}
-                <a href={m.source.url} target="_blank" rel="noopener noreferrer">{m.source.title}</a>
-                <span className="muted"> — {m.source.publisher}{m.source.date ? `, ${m.source.date}` : ''}</span>
+                <a href={m.source.url} target="_blank"rel="noopener noreferrer">{m.source.title}</a>
+                <span className="muted"> — {m.source.publisher}{m.source.date ? `, ${m.source.date}`: ''}</span>
               </p>
-              <button className="btn" onClick={next}>
+              <button className="btn"onClick={next}>
                 {i + 1 >= MYTHS.length
                   ? L('إنهاء', 'Finish', 'Terminer', 'Finalizar', 'Beenden')
                   : L('التالي', 'Next', 'Suivant', 'Siguiente', 'Weiter')}

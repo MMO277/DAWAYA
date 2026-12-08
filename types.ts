@@ -1,7 +1,7 @@
-export type Lang = 'ar' | 'en' | 'de' | 'fr' | 'es';
+export type Lang = 'ar'| 'en'| 'de'| 'fr'| 'es';
 export type Bi = { ar: string; en: string; fr?: string; es?: string; de?: string };
 export type Bilingual = Bi;
-export type Status = 'draft' | 'pending_review' | 'approved' | 'archived';
+export type Status = 'draft'| 'pending_review'| 'approved'| 'archived';
 export const STATUSES: Status[] = ['draft', 'pending_review', 'approved', 'archived'];
 
 export interface LangMeta {
@@ -10,20 +10,20 @@ export interface LangMeta {
   nativeLabel: string;
   shortLabel: string;
   flag: string;
-  dir: 'rtl' | 'ltr';
+  dir: 'rtl'| 'ltr';
   locale: string;
 }
 
 export const SUPPORTED_LANGS: LangMeta[] = [
-  { code: 'ar', label: 'Arabic', nativeLabel: 'العربية', shortLabel: 'عربي', flag: '🇪🇬', dir: 'rtl', locale: 'ar-EG' },
-  { code: 'en', label: 'English', nativeLabel: 'English', shortLabel: 'EN', flag: '🇬🇧', dir: 'ltr', locale: 'en-US' },
-  { code: 'de', label: 'German', nativeLabel: 'Deutsch', shortLabel: 'DE', flag: '🇩🇪', dir: 'ltr', locale: 'de-DE' },
-  { code: 'fr', label: 'French', nativeLabel: 'Français', shortLabel: 'FR', flag: '🇫🇷', dir: 'ltr', locale: 'fr-FR' },
-  { code: 'es', label: 'Spanish', nativeLabel: 'Español', shortLabel: 'ES', flag: '🇪🇸', dir: 'ltr', locale: 'es-ES' },
+  { code: 'ar', label: 'Arabic', nativeLabel: 'العربية', shortLabel: 'عربي', flag: '🇪🇬', dir: 'rtl', locale: 'ar-EG'},
+  { code: 'en', label: 'English', nativeLabel: 'English', shortLabel: 'EN', flag: '🇬🇧', dir: 'ltr', locale: 'en-US'},
+  { code: 'de', label: 'German', nativeLabel: 'Deutsch', shortLabel: 'DE', flag: '🇩🇪', dir: 'ltr', locale: 'de-DE'},
+  { code: 'fr', label: 'French', nativeLabel: 'Français', shortLabel: 'FR', flag: '🇫🇷', dir: 'ltr', locale: 'fr-FR'},
+  { code: 'es', label: 'Spanish', nativeLabel: 'Español', shortLabel: 'ES', flag: '🇪🇸', dir: 'ltr', locale: 'es-ES'},
 ];
 
 export function isValidLang(val: string | null | undefined): val is Lang {
-  return val === 'ar' || val === 'en' || val === 'de' || val === 'fr' || val === 'es';
+  return val === 'ar'|| val === 'en'|| val === 'de'|| val === 'fr'|| val === 'es';
 }
 
 export const TEXT_FIELDS = [
@@ -190,7 +190,7 @@ export type Medicine = Record<TextField, Bi> & {
 
 export function emptyMedicine(id = ''): Medicine {
   const texts = Object.fromEntries(
-    TEXT_FIELDS.map((f) => [f, { ar: '', en: '', fr: '', es: '' }]),
+    TEXT_FIELDS.map((f) => [f, { ar: '', en: '', fr: '', es: ''}]),
   ) as Record<TextField, Bi>;
   return {
     id,
@@ -403,8 +403,8 @@ const ES_PHRASE_MAP: [RegExp, string][] = [
 ];
 
 export function localizeFallbackText(text: string, lang: Lang): string {
-  if (!text || (lang !== 'fr' && lang !== 'es')) return text;
-  const rules = lang === 'fr' ? FR_PHRASE_MAP : ES_PHRASE_MAP;
+  if (!text || (lang !== 'fr'&& lang !== 'es')) return text;
+  const rules = lang === 'fr'? FR_PHRASE_MAP : ES_PHRASE_MAP;
   let out = text;
   for (const [pattern, replacement] of rules) {
     out = out.replace(pattern, replacement);
@@ -444,7 +444,7 @@ export const pick = (b: Bi | string | undefined | null, lang: Lang): string => {
   } else {
     const base = b.en || b.ar || '';
     out =
-      lang === 'fr' || lang === 'es' || lang === 'de'
+      lang === 'fr'|| lang === 'es'|| lang === 'de'
         ? localizeFallbackText(base, lang)
         : base;
   }

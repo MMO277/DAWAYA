@@ -20,9 +20,9 @@ export interface DawayaFirebaseConfig {
 
 const RUNTIME_FIREBASE_CONFIG_KEY = 'dawaya_runtime_firebase_config_v1';
 
-export const appEnv: 'development' | 'staging' | 'production' =
-  (typeof import.meta !== 'undefined' &&
-    (import.meta.env?.VITE_APP_ENV as 'development' | 'staging' | 'production')) ||
+export const appEnv: 'development'| 'staging'| 'production'=
+  (typeof import.meta !== 'undefined'&&
+    (import.meta.env?.VITE_APP_ENV as 'development'| 'staging'| 'production')) ||
   'production';
 
 // Default Web SDK Public Client Identifiers for DAWAYA (Project: dawaya-343f8)
@@ -40,10 +40,10 @@ export function validateFirebaseConfigObject(
   candidate: Partial<DawayaFirebaseConfig> | null | undefined
 ): candidate is DawayaFirebaseConfig {
   if (!candidate || typeof candidate !== 'object') return false;
-  const apiKey = typeof candidate.apiKey === 'string' ? candidate.apiKey.trim() : '';
-  const authDomain = typeof candidate.authDomain === 'string' ? candidate.authDomain.trim() : '';
-  const projectId = typeof candidate.projectId === 'string' ? candidate.projectId.trim() : '';
-  const appId = typeof candidate.appId === 'string' ? candidate.appId.trim() : '';
+  const apiKey = typeof candidate.apiKey === 'string'? candidate.apiKey.trim() : '';
+  const authDomain = typeof candidate.authDomain === 'string'? candidate.authDomain.trim() : '';
+  const projectId = typeof candidate.projectId === 'string'? candidate.projectId.trim() : '';
+  const appId = typeof candidate.appId === 'string'? candidate.appId.trim() : '';
 
   if (!apiKey.startsWith('AIza') || apiKey.length < 30) return false;
   if (!authDomain.includes('.') || authDomain.length < 6) return false;
@@ -124,12 +124,12 @@ function resolveActiveFirebaseConfig(): DawayaFirebaseConfig | null {
   if (runtimeSaved) return runtimeSaved;
 
   const envConfig: Partial<DawayaFirebaseConfig> = {
-    apiKey: typeof import.meta !== 'undefined' ? import.meta.env?.VITE_FIREBASE_API_KEY : '',
-    authDomain: typeof import.meta !== 'undefined' ? import.meta.env?.VITE_FIREBASE_AUTH_DOMAIN : '',
-    projectId: typeof import.meta !== 'undefined' ? import.meta.env?.VITE_FIREBASE_PROJECT_ID : '',
-    storageBucket: typeof import.meta !== 'undefined' ? import.meta.env?.VITE_FIREBASE_STORAGE_BUCKET : '',
-    messagingSenderId: typeof import.meta !== 'undefined' ? import.meta.env?.VITE_FIREBASE_MESSAGING_SENDER_ID : '',
-    appId: typeof import.meta !== 'undefined' ? import.meta.env?.VITE_FIREBASE_APP_ID : '',
+    apiKey: typeof import.meta !== 'undefined'? import.meta.env?.VITE_FIREBASE_API_KEY : '',
+    authDomain: typeof import.meta !== 'undefined'? import.meta.env?.VITE_FIREBASE_AUTH_DOMAIN : '',
+    projectId: typeof import.meta !== 'undefined'? import.meta.env?.VITE_FIREBASE_PROJECT_ID : '',
+    storageBucket: typeof import.meta !== 'undefined'? import.meta.env?.VITE_FIREBASE_STORAGE_BUCKET : '',
+    messagingSenderId: typeof import.meta !== 'undefined'? import.meta.env?.VITE_FIREBASE_MESSAGING_SENDER_ID : '',
+    appId: typeof import.meta !== 'undefined'? import.meta.env?.VITE_FIREBASE_APP_ID : '',
   };
 
   if (validateFirebaseConfigObject(envConfig)) {
@@ -137,7 +137,7 @@ function resolveActiveFirebaseConfig(): DawayaFirebaseConfig | null {
   }
 
   const disableFallback =
-    typeof import.meta !== 'undefined' &&
+    typeof import.meta !== 'undefined'&&
     import.meta.env?.VITE_DISABLE_DEFAULT_FIREBASE_CONFIG === 'true';
 
   if (disableFallback) {

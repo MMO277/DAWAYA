@@ -13,24 +13,24 @@ function Bars({ d }: { d: Dist }) {
   const { t } = useLang();
   return (
     <div>
-      <div className="pbar" role="img" aria-label={`${t('lvlKnow')} ${d.know}%, ${t('lvlPartial')} ${d.partial}%, ${t('lvlDont')} ${d.dont}%`}>
-        <span className="know" style={{ width: `${d.know}%` }} />
-        <span className="partial" style={{ width: `${d.partial}%` }} />
-        <span className="dont" style={{ width: `${d.dont}%` }} />
+      <div className="pbar"role="img"aria-label={`${t('lvlKnow')} ${d.know}%, ${t('lvlPartial')} ${d.partial}%, ${t('lvlDont')} ${d.dont}%`}>
+        <span className="know"style={{ width: `${d.know}%`}} />
+        <span className="partial"style={{ width: `${d.partial}%`}} />
+        <span className="dont"style={{ width: `${d.dont}%`}} />
       </div>
       <div className="legend">
-        <span><i className="dot know" />{t('lvlKnow')}: <b>{d.know}%</b></span>
-        <span><i className="dot partial" />{t('lvlPartial')}: <b>{d.partial}%</b></span>
-        <span><i className="dot dont" />{t('lvlDont')}: <b>{d.dont}%</b></span>
+        <span><i className="dot know"/>{t('lvlKnow')}: <b>{d.know}%</b></span>
+        <span><i className="dot partial"/>{t('lvlPartial')}: <b>{d.partial}%</b></span>
+        <span><i className="dot dont"/>{t('lvlDont')}: <b>{d.dont}%</b></span>
       </div>
     </div>
   );
 }
 
-const safeCell = (v: string) => (/^[=+\-@\t\r]/.test(v) ? `'${v}` : v);
+const safeCell = (v: string) => (/^[=+\-@\t\r]/.test(v) ? `'${v}`: v);
 
 interface RowWithSource extends Row {
-  _col: 'surveyResponses' | 'researchResponses';
+  _col: 'surveyResponses'| 'researchResponses';
 }
 
 export default function ResearchTab() {
@@ -41,7 +41,7 @@ export default function ResearchTab() {
   const [ref, setRef] = useState(surveyConfig?.ethicsApprovalRef ?? 'AMR-EDU-2026');
   const [msg, setMsg] = useState('');
   const [rows, setRows] = useState<RowWithSource[] | null>(null);
-  const [phase, setPhase] = useState<'all' | 'pre' | 'post'>('all');
+  const [phase, setPhase] = useState<'all'| 'pre'| 'post'>('all');
 
   async function loadRows() {
     if (!db) {
@@ -54,17 +54,17 @@ export default function ResearchTab() {
         getDocs(collection(db, 'researchResponses')).catch(() => null),
       ]);
 
-      const combined: { id: string; data: Record<string, unknown>; col: 'surveyResponses' | 'researchResponses' }[] = [];
+      const combined: { id: string; data: Record<string, unknown>; col: 'surveyResponses'| 'researchResponses'}[] = [];
       const seenIds = new Set<string>();
 
       if (snapSurvey) {
         snapSurvey.docs.forEach((d) => {
           const x = d.data();
-          if (x.answers && typeof x.answers === 'object' && !Array.isArray(x.answers)) {
+          if (x.answers && typeof x.answers === 'object'&& !Array.isArray(x.answers)) {
             if ((x.answers as Record<string, unknown>)._recordType === 'learning_analytics') return;
           }
           seenIds.add(d.id);
-          combined.push({ id: d.id, data: x, col: 'surveyResponses' });
+          combined.push({ id: d.id, data: x, col: 'surveyResponses'});
         });
       }
 
@@ -72,25 +72,25 @@ export default function ResearchTab() {
         snapResearch.docs.forEach((d) => {
           if (seenIds.has(d.id)) return;
           const x = d.data();
-          if (x.answers && typeof x.answers === 'object' && !Array.isArray(x.answers)) {
+          if (x.answers && typeof x.answers === 'object'&& !Array.isArray(x.answers)) {
             if ((x.answers as Record<string, unknown>)._recordType === 'learning_analytics') return;
           }
-          combined.push({ id: d.id, data: x, col: 'researchResponses' });
+          combined.push({ id: d.id, data: x, col: 'researchResponses'});
         });
       }
 
       setRows(
         combined.map(({ id, data: x, col }) => {
-          const rawAge = typeof x.age === 'number' ? x.age : Number(x.age);
+          const rawAge = typeof x.age === 'number'? x.age : Number(x.age);
           const age = Number.isFinite(rawAge) && rawAge > 0 ? rawAge : null;
           let parsedAnswers: (number | null)[] = [];
           if (Array.isArray(x.answers)) {
-            parsedAnswers = x.answers.map((v) => (typeof v === 'number' ? v : Number.isFinite(Number(v)) && v !== null && v !== '' ? Number(v) : null));
+            parsedAnswers = x.answers.map((v) => (typeof v === 'number'? v : Number.isFinite(Number(v)) && v !== null && v !== ''? Number(v) : null));
           } else if (x.answers && typeof x.answers === 'object') {
             parsedAnswers = liveQuestions.map((_, idx) => {
               const val = (x.answers as Record<string, unknown>)[String(idx)];
               if (typeof val === 'number') return val;
-              if (typeof val === 'string' && val.trim() !== '' && Number.isFinite(Number(val))) return Number(val);
+              if (typeof val === 'string'&& val.trim() !== ''&& Number.isFinite(Number(val))) return Number(val);
               return null;
             });
           }
@@ -151,7 +151,7 @@ export default function ResearchTab() {
     }
   }
 
-  const filtered = (rows || []).filter((r) => phase === 'all' || r.phase === phase);
+  const filtered = (rows || []).filter((r) => phase === 'all'|| r.phase === phase);
   const overall = distribution(filtered);
   const ageGroups = byAge(filtered);
   const qStats = perQuestion(filtered);
@@ -168,11 +168,11 @@ export default function ResearchTab() {
         r.phase,
         r.lang,
         r.score,
-        ...r.answers.map((a) => (a === null ? '' : a)),
+        ...r.answers.map((a) => (a === null ? '': a)),
       ].map((v) => `"${String(v).replace(/"/g, '""')}"`);
       lines.push(line.join(','));
     });
-    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -210,7 +210,7 @@ export default function ResearchTab() {
         <h2>{t('tabResearch')}</h2>
         <p className="small muted">{t('resAdminNote')}</p>
 
-        <label className="check" style={{ alignItems: 'center' }}>
+        <label className="check"style={{ alignItems: 'center'}}>
           <input
             type="checkbox"
             checked={enabled}
@@ -231,12 +231,12 @@ export default function ResearchTab() {
         />
 
         <div className="row">
-          <button type="button" onClick={save} className="btn">
+          <button type="button"onClick={save} className="btn">
             {t('save')}
           </button>
         </div>
 
-        {msg && <p className="small" style={{ color: 'var(--ok)', fontWeight: 600, margin: 0 }}>{msg}</p>}
+        {msg && <p className="small"style={{ color: 'var(--ok)', fontWeight: 600, margin: 0 }}>{msg}</p>}
       </div>
 
       <div className="card stack">
@@ -245,18 +245,18 @@ export default function ResearchTab() {
           <div className="row wrapRow">
             <SmartNativeSelect
               value={phase}
-              onChange={(e) => setPhase(e.target.value as 'all' | 'pre' | 'post')}
-              style={{ width: 'auto' }}
+              onChange={(e) => setPhase(e.target.value as 'all'| 'pre'| 'post')}
+              style={{ width: 'auto'}}
             >
               <option value="all">{t('resAll')}</option>
               <option value="pre">{t('pre')}</option>
               <option value="post">{t('post')}</option>
             </SmartNativeSelect>
-            <button type="button" onClick={exportCSV} disabled={!rows || rows.length === 0} className="btn small ghost">
-              📥 {t('resExport')}
+            <button type="button"onClick={exportCSV} disabled={!rows || rows.length === 0} className="btn small ghost">
+ {t('resExport')}
             </button>
-            <button type="button" onClick={clearAll} disabled={!rows || rows.length === 0} className="btn small danger">
-              🗑️ {t('resDelete')}
+            <button type="button"onClick={clearAll} disabled={!rows || rows.length === 0} className="btn small danger">
+  {t('resDelete')}
             </button>
           </div>
         </div>
@@ -273,7 +273,7 @@ export default function ResearchTab() {
                 <span><b>{t('resAvg')}:</b> {overall.avg}%</span>
               </div>
               <Bars d={overall} />
-              <p className="small muted" style={{ margin: 0 }}>{t('resMethodNote')}</p>
+              <p className="small muted"style={{ margin: 0 }}>{t('resMethodNote')}</p>
             </div>
 
             {ageGroups.length > 0 && (
@@ -330,15 +330,15 @@ export default function ResearchTab() {
                     <tr key={`${r._col}_${r.id}`}>
                       <td>{r.name || '—'}</td>
                       <td>{r.age ?? '—'}</td>
-                      <td>{r.phase === 'pre' ? t('pre') : r.phase === 'post' ? t('post') : r.phase}</td>
+                      <td>{r.phase === 'pre'? t('pre') : r.phase === 'post'? t('post') : r.phase}</td>
                       <td><b>{r.score}/{r.total}</b> ({r.pct}%)</td>
                       <td>
-                        <span className={`badge ${r.level === 'know' ? 'approved' : r.level === 'partial' ? 'pending_review' : ''}`}>
-                          {r.level === 'know' ? t('lvlKnow') : r.level === 'partial' ? t('lvlPartial') : t('lvlDont')}
+                        <span className={`badge ${r.level === 'know'? 'approved': r.level === 'partial'? 'pending_review': ''}`}>
+                          {r.level === 'know'? t('lvlKnow') : r.level === 'partial'? t('lvlPartial') : t('lvlDont')}
                         </span>
                       </td>
                       <td>
-                        <button type="button" className="btn small danger" onClick={() => removeOne(r)}>
+                        <button type="button"className="btn small danger"onClick={() => removeOne(r)}>
                           {t('del')}
                         </button>
                       </td>

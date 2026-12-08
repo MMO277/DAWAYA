@@ -61,19 +61,19 @@ export default function Interactions() {
       case 'severe':
         return (
           <span className="sev-badge severe">
-             {isAr ? 'مراجعة مهنية عاجلة (Urgent Professional Review)' : 'Urgent Professional Review'}
+             {isAr ? 'مراجعة مهنية عاجلة (Urgent Professional Review)': 'Urgent Professional Review'}
           </span>
         );
       case 'moderate':
         return (
           <span className="sev-badge moderate">
-             {isAr ? 'مراجعة عالية الأولوية / حذر (High-Priority / Caution)' : 'High-Priority Review / Caution'}
+             {isAr ? 'مراجعة عالية الأولوية / حذر (High-Priority / Caution)': 'High-Priority Review / Caution'}
           </span>
         );
       case 'safe':
         return (
           <span className="sev-badge safe">
-             {isAr ? 'معلوماتي / آمن وفق المراجع (Informational)' : 'Informational / Safe per Reference'}
+             {isAr ? 'معلوماتي / آمن وفق المراجع (Informational)': 'Informational / Safe per Reference'}
           </span>
         );
     }
@@ -105,13 +105,13 @@ export default function Interactions() {
             ? `فاحص تكرار المادة الفعالة والتعارضات بين عدة أدوية (${totalCount.toLocaleString()}+ دواء)`
             : `Multi-Medicine Duplicate Ingredient & Safety Analyzer (${totalCount.toLocaleString()}+ Medicines)`}
         </h2>
-        <p className="small muted" style={{ margin: 0 }}>
+        <p className="small muted"style={{ margin: 0 }}>
           {isAr
             ? 'أضف دواءين أو أكثر (بأسمائها التجارية أو العلمية) ليكتشف محرك الأمان الدوائي المركزي أي تكرار في المادة الفعالة أو تداخل دوائي أو تعارض مع حالتك الصحية:'
             : 'Add two or more medicines by brand or generic name to detect duplicate active ingredients, drug interactions, and health profile warnings:'}
         </p>
 
-        <div className="row wrapRow" style={{ gap: '8px' }}>
+        <div className="row wrapRow"style={{ gap: '8px'}}>
           <input
             type="search"
             value={multiSearchQ}
@@ -121,7 +121,7 @@ export default function Interactions() {
                 ? 'ابحث عن دواء لإضافته للفحص...'
                 : 'Search a medicine to add to check list (e.g. 1 2 3, Augmentin, Abilify)...'
             }
-            style={{ flex: 1, minWidth: '240px' }}
+            style={{ flex: 1, minWidth: '240px'}}
           />
           {multiSearchQ.trim() && (
             <button
@@ -132,7 +132,7 @@ export default function Interactions() {
                 setMultiSearchQ('');
               }}
             >
-               {isAr ? 'إضافة للفحص' : 'Add'}
+               {isAr ? 'إضافة للفحص': 'Add'}
             </button>
           )}
         </div>
@@ -173,7 +173,7 @@ export default function Interactions() {
               }}
             >
               <span>
-                 <b>{pick(rm.displayName, lang)}</b> ({rm.componentsDisplayText.join(' + ') || rm.rawInput})
+                 <b>{pick(rm.displayName, lang)}</b> ({rm.componentsDisplayText.join('+ ') || rm.rawInput})
               </span>
               <button
                 type="button"
@@ -187,7 +187,7 @@ export default function Interactions() {
                 }}
                 aria-label="Remove"
               >
-                ✕
+ ✕
               </button>
             </span>
           ))}
@@ -195,7 +195,7 @@ export default function Interactions() {
 
         {/* Multi-Medicine Safety Engine Findings */}
         {multiSafetyReport.findings.length > 0 ? (
-          <div className="stack" style={{ gap: '10px' }}>
+          <div className="stack"style={{ gap: '10px'}}>
             {multiSafetyReport.findings.map((f) => (
               <div
                 key={f.id}
@@ -210,7 +210,7 @@ export default function Interactions() {
                   }`,
                 }}
               >
-                <div className="row wrapRow" style={{ justifyContent: 'space-between' }}>
+                <div className="row wrapRow"style={{ justifyContent: 'space-between'}}>
                   <b>{pick(f.title, lang)}</b>
                   <span className="badge">
                     {f.severity === 'urgent'
@@ -226,12 +226,12 @@ export default function Interactions() {
                       : 'Caution'}
                   </span>
                 </div>
-                <p className="small" style={{ margin: '6px 0' }}>{pick(f.reason, lang)}</p>
+                <p className="small"style={{ margin: '6px 0'}}>{pick(f.reason, lang)}</p>
                 <div className="small">
-                  <b>{isAr ? 'التوجيه الطبي:' : 'Next Step:'}</b> {pick(f.nextStep, lang)}
+                  <b>{isAr ? 'التوجيه الطبي:': 'Next Step:'}</b> {pick(f.nextStep, lang)}
                 </div>
-                <div className="small muted" style={{ marginTop: '4px' }}>
-                  <b>{isAr ? 'المصدر:' : 'Source:'}</b> {pick(f.source.title, lang)}
+                <div className="small muted"style={{ marginTop: '4px'}}>
+                  <b>{isAr ? 'المصدر:': 'Source:'}</b> {pick(f.source.title, lang)}
                 </div>
               </div>
             ))}
@@ -245,13 +245,13 @@ export default function Interactions() {
 
       {/* Quick check chips */}
       <section className="card stack">
-        <h2> {isAr ? 'فحص سريع لأشهر التداخلات الشائعة:' : 'Common Quick Checks:'}</h2>
+        <h2> {isAr ? 'فحص سريع لأشهر التداخلات الشائعة:': 'Common Quick Checks:'}</h2>
         <div className="chips">
           {COMMON_QUICK_CHECKS.map((c, i) => (
             <button
               key={i}
               type="button"
-              className={`chip ${selectedMed === c.antibioticId && selectedTarget === c.targetId ? 'active-chip' : ''}`}
+              className={`chip ${selectedMed === c.antibioticId && selectedTarget === c.targetId ? 'active-chip': ''}`}
               onClick={() => applyQuickCheck(c.antibioticId, c.targetId)}
             >
               {pick(c.label, lang)}
@@ -262,11 +262,11 @@ export default function Interactions() {
 
       {/* Selection card */}
       <section className="card stack">
-        <h2> {isAr ? 'فاحص التداخلات الثنائية مع الأطعمة والمكملات والأدوية:' : 'Pairwise Drug & Food Interaction Checker:'}</h2>
+        <h2> {isAr ? 'فاحص التداخلات الثنائية مع الأطعمة والمكملات والأدوية:': 'Pairwise Drug & Food Interaction Checker:'}</h2>
         <div className="check-grid">
           <div className="field-group">
             <label>
-              <b>1. {isAr ? 'الدواء الأساسي:' : 'Primary Medication:'}</b>
+              <b>1. {isAr ? 'الدواء الأساسي:': 'Primary Medication:'}</b>
             </label>
             <SmartNativeSelect
               className="select-input"
@@ -284,7 +284,7 @@ export default function Interactions() {
 
           <div className="field-group">
             <label>
-              <b>2. {isAr ? 'الطعام أو الدواء المتفاعل:' : 'Interacting Food or Medication:'}</b>
+              <b>2. {isAr ? 'الطعام أو الدواء المتفاعل:': 'Interacting Food or Medication:'}</b>
             </label>
             <SmartNativeSelect
               className="select-input"
@@ -292,21 +292,21 @@ export default function Interactions() {
               onChange={(e) => setSelectedTarget(e.target.value)}
               aria-label="Select Interacting Target"
             >
-              <optgroup label={isAr ? 'الأطعمة والمشروبات' : 'Foods & Beverages'}>
+              <optgroup label={isAr ? 'الأطعمة والمشروبات': 'Foods & Beverages'}>
                 {TARGETS.filter((t) => t.category === 'food').map((t) => (
                   <option key={t.id} value={t.id}>
                     {t.icon} {pick(t.name, lang)}
                   </option>
                 ))}
               </optgroup>
-              <optgroup label={isAr ? 'المعادن والمكملات' : 'Minerals & Supplements'}>
+              <optgroup label={isAr ? 'المعادن والمكملات': 'Minerals & Supplements'}>
                 {TARGETS.filter((t) => t.category === 'supplement').map((t) => (
                   <option key={t.id} value={t.id}>
                     {t.icon} {pick(t.name, lang)}
                   </option>
                 ))}
               </optgroup>
-              <optgroup label={isAr ? 'الأدوية الشائعة' : 'Common Medications'}>
+              <optgroup label={isAr ? 'الأدوية الشائعة': 'Common Medications'}>
                 {TARGETS.filter((t) => t.category === 'drug').map((t) => (
                   <option key={t.id} value={t.id}>
                     {t.icon} {pick(t.name, lang)}
@@ -328,40 +328,40 @@ export default function Interactions() {
 
           <div className="result-body stack">
             <div className="result-section">
-              <h4> {isAr ? 'الآلية والتأثير العلمي:' : 'Mechanism of Interaction:'}</h4>
+              <h4> {isAr ? 'الآلية والتأثير العلمي:': 'Mechanism of Interaction:'}</h4>
               <p>{pick(matchedRule.mechanism, lang)}</p>
             </div>
 
             <div className="result-section">
-              <h4> {isAr ? 'التصرف الطبي الموصى به وكيفية الفصل:' : 'Clinical Management & Spacing:'}</h4>
+              <h4> {isAr ? 'التصرف الطبي الموصى به وكيفية الفصل:': 'Clinical Management & Spacing:'}</h4>
               <p>
                 <b>{pick(matchedRule.management, lang)}</b>
               </p>
             </div>
 
             <div className="nursing-box">
-              <h4> {isAr ? 'توجيه وتمريض سريري (Nursing Stewardship Note):' : 'Nursing Clinical Stewardship Note:'}</h4>
+              <h4> {isAr ? 'توجيه وتمريض سريري (Nursing Stewardship Note):': 'Nursing Clinical Stewardship Note:'}</h4>
               <p>{pick(matchedRule.nursingTip, lang)}</p>
             </div>
 
             {matchedRule.source && (
-              <div className="small muted" style={{ borderTop: '1px solid var(--line)', paddingTop: '8px' }}>
-                <b>{isAr ? 'المصدر الموثق:' : 'Supporting Source:'}</b>{' '}
-                <a href={matchedRule.source.url} target="_blank" rel="noopener noreferrer">
+              <div className="small muted"style={{ borderTop: '1px solid var(--line)', paddingTop: '8px'}}>
+                <b>{isAr ? 'المصدر الموثق:': 'Supporting Source:'}</b>{' '}
+                <a href={matchedRule.source.url} target="_blank"rel="noopener noreferrer">
                   {matchedRule.source.title}
                 </a>
-                {matchedRule.source.updated ? ` · ${isAr ? 'تاريخ التحديث:' : 'Updated:'} ${matchedRule.source.updated}` : ''}
+                {matchedRule.source.updated ? `· ${isAr ? 'تاريخ التحديث:': 'Updated:'} ${matchedRule.source.updated}`: ''}
               </div>
             )}
 
-            <div className="med-link-row row wrapRow" style={{ gap: '8px' }}>
+            <div className="med-link-row row wrapRow"style={{ gap: '8px'}}>
               {currentMedObj && (
                 <Link to={`/medicine/${currentMedObj.id}`} className="btn-secondary">
-                   {isAr ? `فتح صفحة دواء ${pick(currentMedObj.genericName, lang)}` : `View ${pick(currentMedObj.genericName, lang)} details`}
+                   {isAr ? `فتح صفحة دواء ${pick(currentMedObj.genericName, lang)}`: `View ${pick(currentMedObj.genericName, lang)} details`}
                 </Link>
               )}
-              <Link to="/prescription-radar" className="btn ghost">
-                 {isAr ? 'فحص الروشتة الكاملة في الرادار' : 'Check Full Prescription in Radar'}
+              <Link to="/prescription-radar"className="btn ghost">
+                 {isAr ? 'فحص الروشتة الكاملة في الرادار': 'Check Full Prescription in Radar'}
               </Link>
             </div>
           </div>
@@ -370,7 +370,7 @@ export default function Interactions() {
         <section className="card result-card moderate">
           <div className="result-header">
             <span className="sev-badge moderate">
-              ℹ {isAr ? 'لا يوجد تداخل مباشر مسجل في قاعدة البيانات لهذه الثنائية' : 'No Direct Interaction Rule Recorded for This Pair'}
+              ℹ {isAr ? 'لا يوجد تداخل مباشر مسجل في قاعدة البيانات لهذه الثنائية': 'No Direct Interaction Rule Recorded for This Pair'}
             </span>
             <h3>
               {isAr
@@ -385,8 +385,8 @@ export default function Interactions() {
                 : 'Transparency Note: Absence of a recorded rule in this dataset does not guarantee complete safety for every patient context. Always consult your doctor or pharmacist.'}
             </p>
             <div className="small muted">
-              <b>{isAr ? 'المرجع:' : 'Reference:'}</b>{' '}
-              <a href={INTERACTION_SOURCES.medlineplus_fda.url} target="_blank" rel="noopener noreferrer">
+              <b>{isAr ? 'المرجع:': 'Reference:'}</b>{' '}
+              <a href={INTERACTION_SOURCES.medlineplus_fda.url} target="_blank"rel="noopener noreferrer">
                 {INTERACTION_SOURCES.medlineplus_fda.title}
               </a>
             </div>
@@ -395,13 +395,13 @@ export default function Interactions() {
       )}
 
       {/* Egyptian Table Food & Beverage Drug Interaction Guide */}
-      <section className="card stack" style={{ borderInlineStart: '4px solid #138866', marginTop: '16px' }}>
-        <div className="head" style={{ flexWrap: 'wrap', gap: '8px' }}>
+      <section className="card stack"style={{ borderInlineStart: '4px solid #138866', marginTop: '16px'}}>
+        <div className="head"style={{ flexWrap: 'wrap', gap: '8px'}}>
           <div>
             <h2 style={{ margin: 0 }}>
-               {isAr ? 'دليل تعارض الأدوية مع أطعمة ومشروبات المائدة المصرية والعادات الشائعة' : 'Egyptian Table Food & Beverage Drug Interaction Guide'}
+               {isAr ? 'دليل تعارض الأدوية مع أطعمة ومشروبات المائدة المصرية والعادات الشائعة': 'Egyptian Table Food & Beverage Drug Interaction Guide'}
             </h2>
-            <p className="small muted" style={{ margin: '4px 0 0' }}>
+            <p className="small muted"style={{ margin: '4px 0 0'}}>
               {isAr
                 ? 'أهم التداخلات الموثقة سريرياً بين الأدوية المتداولة والأطعمة والمشروبات اليومية في المطبخ والبيت المصري:'
                 : 'Clinically verified interactions between common medications and traditional Egyptian foods and beverages:'}
@@ -410,69 +410,69 @@ export default function Interactions() {
         </div>
 
         <div className="grid">
-          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)' }}>
-            <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-               {isAr ? 'الشاي بالنعناع والقهوة vs الحديد والكالسيوم' : 'Black Tea & Coffee vs. Iron & Calcium'}
+          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
+            <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
+               {isAr ? 'الشاي بالنعناع والقهوة vs الحديد والكالسيوم': 'Black Tea & Coffee vs. Iron & Calcium'}
             </b>
-            <p className="small" style={{ margin: '6px 0 0' }}>
+            <p className="small"style={{ margin: '6px 0 0'}}>
               {isAr
-                ? ' التانينات والكافيين ترتبط بالحديد (فيروترون، فيروجلوبين) وتمنع امتصاصه بالأمعاء بنسبة 80%، كما تزيد حموضة المعدة مع المسكنات. الحل: افصل ساعتين على الأقل بين الشاي وحبوب الحديد.'
-                : ' Tannins bind dietary iron reducing absorption up to 80%. Space tea and iron supplements by at least 2 hours.'}
+                ? 'التانينات والكافيين ترتبط بالحديد (فيروترون، فيروجلوبين) وتمنع امتصاصه بالأمعاء بنسبة 80%، كما تزيد حموضة المعدة مع المسكنات. الحل: افصل ساعتين على الأقل بين الشاي وحبوب الحديد.'
+                : 'Tannins bind dietary iron reducing absorption up to 80%. Space tea and iron supplements by at least 2 hours.'}
             </p>
           </div>
 
-          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)' }}>
-            <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-               {isAr ? 'الحليب ومنتجات الألبان vs السيبروفلوكساسين والدوكسيسيكلين' : 'Milk & Dairy vs. Ciprofloxacin & Doxycycline'}
+          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
+            <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
+               {isAr ? 'الحليب ومنتجات الألبان vs السيبروفلوكساسين والدوكسيسيكلين': 'Milk & Dairy vs. Ciprofloxacin & Doxycycline'}
             </b>
-            <p className="small" style={{ margin: '6px 0 0' }}>
+            <p className="small"style={{ margin: '6px 0 0'}}>
               {isAr
-                ? ' الكالسيوم يخلب المضادات الحيوية الفلوروكينولونات والتتراسيكلين، مما يبطل مفعول المضاد في علاج الصديد والمسالك. الحل: تناول المضاد قبل الحليب بساعتين أو بعده بـ 3 ساعات.'
-                : ' Calcium chelates quinolones & tetracyclines, blocking absorption. Space dairy and antibiotic doses by 2-3 hours.'}
+                ? 'الكالسيوم يخلب المضادات الحيوية الفلوروكينولونات والتتراسيكلين، مما يبطل مفعول المضاد في علاج الصديد والمسالك. الحل: تناول المضاد قبل الحليب بساعتين أو بعده بـ 3 ساعات.'
+                : 'Calcium chelates quinolones & tetracyclines, blocking absorption. Space dairy and antibiotic doses by 2-3 hours.'}
             </p>
           </div>
 
-          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)' }}>
-            <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-               {isAr ? 'عصير الجريب فروت والبرتقال المر vs أدوية الضغط والدهون' : 'Grapefruit vs. Statins & Blood Pressure Drugs'}
+          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
+            <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
+               {isAr ? 'عصير الجريب فروت والبرتقال المر vs أدوية الضغط والدهون': 'Grapefruit vs. Statins & Blood Pressure Drugs'}
             </b>
-            <p className="small" style={{ margin: '6px 0 0' }}>
+            <p className="small"style={{ margin: '6px 0 0'}}>
               {isAr
-                ? ' يثبط إنزيم الكبد (CYP3A4) فيضاعف تركيز أدوية الدهون (أتور، كريستور) وأدوية الضغط (أملوديبين) بالدم مما يسبب سمية عضلية أو هبوطاً مفاجئاً. ممنوع تناوله مع هذه الأدوية.'
-                : ' Potently inhibits intestinal CYP3A4, multiplying systemic levels of statins and CCBs, risking rhabdomyolysis or severe hypotension.'}
+                ? 'يثبط إنزيم الكبد (CYP3A4) فيضاعف تركيز أدوية الدهون (أتور، كريستور) وأدوية الضغط (أملوديبين) بالدم مما يسبب سمية عضلية أو هبوطاً مفاجئاً. ممنوع تناوله مع هذه الأدوية.'
+                : 'Potently inhibits intestinal CYP3A4, multiplying systemic levels of statins and CCBs, risking rhabdomyolysis or severe hypotension.'}
             </p>
           </div>
 
-          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)' }}>
-            <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-               {isAr ? 'عرقسوس رمضان vs أدوية الضغط ومدرات البول' : 'Licorice vs. Antihypertensives & Diuretics'}
+          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
+            <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
+               {isAr ? 'عرقسوس رمضان vs أدوية الضغط ومدرات البول': 'Licorice vs. Antihypertensives & Diuretics'}
             </b>
-            <p className="small" style={{ margin: '6px 0 0' }}>
+            <p className="small"style={{ margin: '6px 0 0'}}>
               {isAr
-                ? ' يحتوي على حمض الجليسريزيك الذي يحبس الصوديوم ويطرد البوتاسيوم، فيرفع ضغط الدم بشدة ويبطل مفعول مدرات البول (لازيكس) وأدوية الضغط (كونكور وكابوتن).'
-                : ' Glycyrrhizin causes pseudoaldosteronism, retaining sodium and wasting potassium, triggering hypertensive crisis in cardiac patients.'}
+                ? 'يحتوي على حمض الجليسريزيك الذي يحبس الصوديوم ويطرد البوتاسيوم، فيرفع ضغط الدم بشدة ويبطل مفعول مدرات البول (لازيكس) وأدوية الضغط (كونكور وكابوتن).'
+                : 'Glycyrrhizin causes pseudoaldosteronism, retaining sodium and wasting potassium, triggering hypertensive crisis in cardiac patients.'}
             </p>
           </div>
 
-          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)' }}>
-            <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-               {isAr ? 'الموز والتمر vs سبيرونولاكتون وأدوية الضغط (ACEI/ARBs)' : 'Bananas & Dates vs. Potassium-Sparing Drugs'}
+          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
+            <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
+               {isAr ? 'الموز والتمر vs سبيرونولاكتون وأدوية الضغط (ACEI/ARBs)': 'Bananas & Dates vs. Potassium-Sparing Drugs'}
             </b>
-            <p className="small" style={{ margin: '6px 0 0' }}>
+            <p className="small"style={{ margin: '6px 0 0'}}>
               {isAr
-                ? ' الإفراط في الأطعمة الغنية بالبوتاسيوم مع أدوية (ألداكتون، زستريل، إكسفورج) قد يسبب تراكم البوتاسيوم بالدم واضطراب كهربية القلب. احرص على الفحص المعملي الدوري.'
-                : ' Hyperkalemia risk when combined with spironolactone or ACEI/ARBs. Moderate dietary potassium intake and monitor electrolytes.'}
+                ? 'الإفراط في الأطعمة الغنية بالبوتاسيوم مع أدوية (ألداكتون، زستريل، إكسفورج) قد يسبب تراكم البوتاسيوم بالدم واضطراب كهربية القلب. احرص على الفحص المعملي الدوري.'
+                : 'Hyperkalemia risk when combined with spironolactone or ACEI/ARBs. Moderate dietary potassium intake and monitor electrolytes.'}
             </p>
           </div>
 
-          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)' }}>
-            <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-               {isAr ? 'الثوم والزنجبيل المركز vs مسيلات الدم (وارفارين، بلافيكس، أسبرين)' : 'Concentrated Garlic & Ginger vs. Anticoagulants'}
+          <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
+            <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
+               {isAr ? 'الثوم والزنجبيل المركز vs مسيلات الدم (وارفارين، بلافيكس، أسبرين)': 'Concentrated Garlic & Ginger vs. Anticoagulants'}
             </b>
-            <p className="small" style={{ margin: '6px 0 0' }}>
+            <p className="small"style={{ margin: '6px 0 0'}}>
               {isAr
-                ? ' كبسولات ومشروبات الثوم والزنجبيل والجنكة المركزة تزيد سيولة الدم وخطر النزيف مع مميعات التجلط والأسبرين. اعتدل في الطهي وتجنب المكملات المركزة.'
-                : ' High-dose garlic, ginger, and ginkgo extracts inhibit platelet aggregation and potentiate warfarin/clopidogrel bleeding risks.'}
+                ? 'كبسولات ومشروبات الثوم والزنجبيل والجنكة المركزة تزيد سيولة الدم وخطر النزيف مع مميعات التجلط والأسبرين. اعتدل في الطهي وتجنب المكملات المركزة.'
+                : 'High-dose garlic, ginger, and ginkgo extracts inhibit platelet aggregation and potentiate warfarin/clopidogrel bleeding risks.'}
             </p>
           </div>
         </div>

@@ -39,7 +39,7 @@ function cleanIds(value: unknown): string[] {
   return out;
 }
 
-/** Appends IDs from `extra` that `base` lacks; returns the SAME array reference when nothing is new (avoids re-render loops). */
+/** Appends IDs from `extra`that `base`lacks; returns the SAME array reference when nothing is new (avoids re-render loops). */
 export function unionIds(base: string[], extra: string[]): string[] {
   const have = new Set(base);
   const add = extra.filter((x) => !have.has(x));
@@ -51,7 +51,7 @@ export function normalizeProgress(raw: unknown): SimulatorProgress {
   if (!raw || typeof raw !== 'object') return emptyProgress();
   const r = raw as Record<string, unknown>;
   const last =
-    typeof r.lastPlayedId === 'string' && r.lastPlayedId.trim() && r.lastPlayedId.length <= MAX_ID_LENGTH
+    typeof r.lastPlayedId === 'string'&& r.lastPlayedId.trim() && r.lastPlayedId.length <= MAX_ID_LENGTH
       ? r.lastPlayedId.trim()
       : undefined;
   const out: SimulatorProgress = {
@@ -69,7 +69,7 @@ function union(a: string[], b: string[]): string[] {
 
 /**
  * Union-merge two progress objects. IDs are never removed.
- * `lastPlayedId` comes from `incoming` when it has one (the device the person is playing on),
+ * `lastPlayedId`comes from `incoming`when it has one (the device the person is playing on),
  * otherwise from `base`.
  */
 export function mergeProgress(base: SimulatorProgress, incoming: SimulatorProgress): SimulatorProgress {
@@ -99,7 +99,7 @@ export function sameProgress(a: SimulatorProgress, b: SimulatorProgress): boolea
   return sameSets(a, b) && (a.lastPlayedId ?? null) === (b.lastPlayedId ?? null);
 }
 
-/** True when `candidate` contains at least one completed/badge ID that `reference` lacks. */
+/** True when `candidate`contains at least one completed/badge ID that `reference`lacks. */
 export function hasExtraIds(candidate: SimulatorProgress, reference: SimulatorProgress): boolean {
   const c = new Set(reference.completedIds);
   const b = new Set(reference.earnedBadgeIds);

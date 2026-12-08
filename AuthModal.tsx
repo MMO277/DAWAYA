@@ -24,7 +24,7 @@ import { configured, saveRuntimeFirebaseConfigFromText } from './firebase';
 
 /* ── Lamp intro helpers (UPDATE 49) ─────────────────────────────────────── */
 const LAMP_SEEN_KEY = 'aa_lamp_seen';
-type Stage = 'dark' | 'lighting' | 'lit';
+type Stage = 'dark'| 'lighting'| 'lit';
 
 const lampSeen = (): boolean => {
   try {
@@ -41,8 +41,8 @@ const markLampSeen = () => {
   }
 };
 const prefersReducedMotion = (): boolean =>
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia === 'function' &&
+  typeof window !== 'undefined'&&
+  typeof window.matchMedia === 'function'&&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Exact logo mark copied unchanged from the header in Layout.tsx. */
@@ -72,7 +72,7 @@ function BrandMark({ size }: { size: number }) {
 
 /**
  * Renders the user's real Google Account Profile Photo with automatic fallback
- * to a Google-styled initial avatar + official Google "G" corner badge.
+ * to a Google-styled initial avatar + official Google "G"corner badge.
  */
 function GoogleAccountAvatar({
   email,
@@ -153,7 +153,7 @@ function GoogleAccountAvatar({
         }}
         aria-hidden="true"
       >
-        <svg width="11" height="11" viewBox="0 0 48 48">
+        <svg width="11"height="11"viewBox="0 0 48 48">
           <path
             fill="#FFC107"
             d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"
@@ -229,7 +229,7 @@ function Lamp({
   };
   const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (!interactive) return;
-    if (e.key === 'Enter' || e.key === ' ') {
+    if (e.key === 'Enter'|| e.key === ' ') {
       e.preventDefault();
       move(CHAIN_MAX * 0.8);
       window.setTimeout(() => move(0), 140);
@@ -238,21 +238,21 @@ function Lamp({
   };
 
   return (
-    <div className="lamp-fig" aria-hidden={interactive ? undefined : true}>
-      <div className="lamp-glow" />
-      <div className="lamp-cone" />
-      <svg className="lamp-svg" viewBox="0 0 300 260" aria-hidden="true" focusable="false">
-        <rect x="148" y="-600" width="4" height="668" fill="#2a3338" />
-        <rect x="138" y="62" width="24" height="16" rx="3" fill="#161d21" />
-        <path d="M52 142 Q52 80 150 80 Q248 80 248 142 Z" fill="#10171b" stroke="#222c31" strokeWidth="2" />
-        <path d="M70 128 Q90 92 150 90" fill="none" stroke="#2c373d" strokeWidth="3" strokeLinecap="round" />
-        <ellipse className="lamp-rim" cx="150" cy="142" rx="98" ry="7" fill="#1a2328" />
-        <circle className="lamp-bulb" cx="150" cy="150" r="16" />
+    <div className="lamp-fig"aria-hidden={interactive ? undefined : true}>
+      <div className="lamp-glow"/>
+      <div className="lamp-cone"/>
+      <svg className="lamp-svg"viewBox="0 0 300 260"aria-hidden="true"focusable="false">
+        <rect x="148"y="-600"width="4"height="668"fill="#2a3338"/>
+        <rect x="138"y="62"width="24"height="16"rx="3"fill="#161d21"/>
+        <path d="M52 142 Q52 80 150 80 Q248 80 248 142 Z"fill="#10171b"stroke="#222c31"strokeWidth="2"/>
+        <path d="M70 128 Q90 92 150 90"fill="none"stroke="#2c373d"strokeWidth="3"strokeLinecap="round"/>
+        <ellipse className="lamp-rim"cx="150"cy="142"rx="98"ry="7"fill="#1a2328"/>
+        <circle className="lamp-bulb"cx="150"cy="150"r="16"/>
       </svg>
-      <div className={'lamp-chain' + (interactive && !dragging && dy === 0 ? ' hint' : '')}>
+      <div className={'lamp-chain'+ (interactive && !dragging && dy === 0 ? 'hint': '')}>
         <div
           className="lamp-rope"
-          style={{ height: CHAIN_BASE + dy, transition: dragging ? 'none' : undefined }}
+          style={{ height: CHAIN_BASE + dy, transition: dragging ? 'none': undefined }}
         />
         <button
           type="button"
@@ -260,13 +260,13 @@ function Lamp({
           className="lamp-pull"
           tabIndex={interactive ? 0 : -1}
           disabled={!interactive}
-          aria-label={isAr ? 'اسحب السلسلة لإضاءة الشاشة' : 'Pull the chain to turn on the light'}
+          aria-label={isAr ? 'اسحب السلسلة لإضاءة الشاشة': 'Pull the chain to turn on the light'}
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerCancel={onCancel}
           onKeyDown={onKey}
-          style={{ transition: dragging ? 'none' : undefined }}
+          style={{ transition: dragging ? 'none': undefined }}
         />
       </div>
     </div>
@@ -283,7 +283,7 @@ function Vault3DLockWidget({
 }: {
   digitsCount: number;
   unlocked: boolean;
-  explodePhase: 'idle' | 'shaking' | 'destroyed';
+  explodePhase: 'idle'| 'shaking'| 'destroyed';
   isAr: boolean;
 }) {
   const progress = unlocked ? 1 : Math.min(1, digitsCount / 6);
@@ -305,10 +305,10 @@ function Vault3DLockWidget({
       <div
         dir="ltr"
         className={
-          'dawaya-cap-assembly' +
-          (unlocked ? ' is-success' : '') +
-          (explodePhase === 'shaking' ? ' is-shaking' : '') +
-          (explodePhase === 'destroyed' ? ' is-destroyed' : '')
+          'dawaya-cap-assembly'+
+          (unlocked ? 'is-success': '') +
+          (explodePhase === 'shaking'? 'is-shaking': '') +
+          (explodePhase === 'destroyed'? 'is-destroyed': '')
         }
         style={{
           position: 'relative',
@@ -324,8 +324,8 @@ function Vault3DLockWidget({
         <div
           style={{
             position: 'absolute',
-            width: unlocked ? '60px' : '40px',
-            height: unlocked ? '60px' : '40px',
+            width: unlocked ? '60px': '40px',
+            height: unlocked ? '60px': '40px',
             borderRadius: '50%',
             background: isDanger
               ? 'radial-gradient(circle, rgba(239,68,68,0.65) 0%, transparent 72%)'
@@ -346,8 +346,8 @@ function Vault3DLockWidget({
             background: isDanger
               ? 'linear-gradient(180deg, #DC2626 0%, #991B1B 100%)'
               : 'linear-gradient(180deg, #169B74 0%, #0D644B 55%, #07382B 100%)',
-            border: isDanger ? '1.5px solid rgba(254,202,202,0.75)' : '1px solid rgba(255,255,255,0.22)',
-            borderRight: isDanger ? '2px solid #FCA5A5' : '2px solid rgba(226,234,230,0.4)',
+            border: isDanger ? '1.5px solid rgba(254,202,202,0.75)': '1px solid rgba(255,255,255,0.22)',
+            borderRight: isDanger ? '2px solid #FCA5A5': '2px solid rgba(226,234,230,0.4)',
             boxShadow: '0 10px 24px rgba(0,0,0,0.45), inset 0 4px 8px rgba(255,255,255,0.22)',
             transform: `translateX(${-gap}px) rotateZ(${-tilt}deg)`,
             transition: 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease',
@@ -355,7 +355,7 @@ function Vault3DLockWidget({
             zIndex: 2,
           }}
         >
-          <div style={{ position: 'absolute', top: '6px', left: '14px', width: '32px', height: '4px', borderRadius: '99px', background: 'rgba(255,255,255,0.28)' }} />
+          <div style={{ position: 'absolute', top: '6px', left: '14px', width: '32px', height: '4px', borderRadius: '99px', background: 'rgba(255,255,255,0.28)'}} />
         </div>
 
         {/* Right Half — Brushed Pearl Titanium */}
@@ -367,8 +367,8 @@ function Vault3DLockWidget({
             background: isDanger
               ? 'linear-gradient(180deg, #DC2626 0%, #991B1B 100%)'
               : 'linear-gradient(180deg, #F1F5F3 0%, #CBD5D0 58%, #8FA099 100%)',
-            border: isDanger ? '1.5px solid rgba(254,202,202,0.75)' : '1px solid rgba(255,255,255,0.45)',
-            borderLeft: isDanger ? '2px solid #FCA5A5' : '2px solid rgba(15,118,89,0.45)',
+            border: isDanger ? '1.5px solid rgba(254,202,202,0.75)': '1px solid rgba(255,255,255,0.45)',
+            borderLeft: isDanger ? '2px solid #FCA5A5': '2px solid rgba(15,118,89,0.45)',
             boxShadow: '0 10px 24px rgba(0,0,0,0.45), inset 0 4px 8px rgba(255,255,255,0.55)',
             transform: `translateX(${gap}px) rotateZ(${tilt}deg)`,
             transition: 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease',
@@ -376,7 +376,7 @@ function Vault3DLockWidget({
             zIndex: 2,
           }}
         >
-          <div style={{ position: 'absolute', top: '6px', right: '14px', width: '32px', height: '4px', borderRadius: '99px', background: 'rgba(255,255,255,0.55)' }} />
+          <div style={{ position: 'absolute', top: '6px', right: '14px', width: '32px', height: '4px', borderRadius: '99px', background: 'rgba(255,255,255,0.55)'}} />
         </div>
 
         {/* Minimal Checkmark Seal on Success */}
@@ -396,15 +396,15 @@ function Vault3DLockWidget({
               boxShadow: '0 6px 18px rgba(0,0,0,0.55)',
             }}
           >
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="20 6 9 17 4 12" />
+            <svg width="19"height="19"viewBox="0 0 24 24"fill="none"stroke="#5EEAD4"strokeWidth="2.8"strokeLinecap="round"strokeLinejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
             </svg>
           </div>
         )}
       </div>
 
       {/* Minimal Shatter Indicator */}
-      {explodePhase === 'destroyed' && (
+      {explodePhase === 'destroyed'&& (
         <div
           style={{
             marginTop: '-58px',
@@ -421,15 +421,15 @@ function Vault3DLockWidget({
             zIndex: 6,
           }}
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
+          <svg width="20"height="20"viewBox="0 0 24 24"fill="none"stroke="#FCA5A5"strokeWidth="2.4"strokeLinecap="round"strokeLinejoin="round">
+            <line x1="18"y1="6"x2="6"y2="18"/>
+            <line x1="6"y1="6"x2="18"y2="18"/>
           </svg>
         </div>
       )}
 
       {/* Clean Minimal 6-Step Progress Bar */}
-      <div style={{ display: 'flex', gap: '5px', marginTop: '4px', marginBottom: '7px' }} dir="ltr">
+      <div style={{ display: 'flex', gap: '5px', marginTop: '4px', marginBottom: '7px'}} dir="ltr">
         {[0, 1, 2, 3, 4, 5].map((i) => {
           const lit = unlocked || i < digitsCount;
           return (
@@ -439,7 +439,7 @@ function Vault3DLockWidget({
                 width: '18px',
                 height: '3px',
                 borderRadius: '99px',
-                background: isDanger ? '#EF4444' : lit ? '#24C8B8' : 'rgba(255,255,255,0.14)',
+                background: isDanger ? '#EF4444': lit ? '#24C8B8': 'rgba(255,255,255,0.14)',
                 transition: 'background 0.25s ease',
               }}
             />
@@ -451,7 +451,7 @@ function Vault3DLockWidget({
         style={{
           fontSize: '0.78rem',
           fontWeight: 700,
-          color: isDanger ? '#FCA5A5' : unlocked ? '#5EEAD4' : '#9FB4C4',
+          color: isDanger ? '#FCA5A5': unlocked ? '#5EEAD4': '#9FB4C4',
           textAlign: 'center',
         }}
       >
@@ -512,13 +512,13 @@ export default function AuthModal() {
   const [googleSubmitting, setGoogleSubmitting] = useState(false);
   const [resetSent, setResetSent] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [forgotStep, setForgotStep] = useState<'email' | 'otp' | 'done' | 'link_sent'>('email');
+  const [forgotStep, setForgotStep] = useState<'email'| 'otp'| 'done'| 'link_sent'>('email');
   const [otpCode, setOtpCode] = useState('');
   const [otpChallengeToken, setOtpChallengeToken] = useState('');
   const [newResetPassword, setNewResetPassword] = useState('');
   const [confirmResetPassword, setConfirmResetPassword] = useState('');
   const [otpCooldown, setOtpCooldown] = useState(0);
-  const [capsuleExplodePhase, setCapsuleExplodePhase] = useState<'idle' | 'shaking' | 'destroyed'>('idle');
+  const [capsuleExplodePhase, setCapsuleExplodePhase] = useState<'idle'| 'shaking'| 'destroyed'>('idle');
   const [localValidationMsg, setLocalValidationMsg] = useState('');
   const [savedGoogleAccounts, setSavedGoogleAccounts] = useState<SavedGoogleAccount[]>([]);
   const [pendingBridgeEmail, setPendingBridgeEmail] = useState<string | null>(null);
@@ -591,7 +591,7 @@ export default function AuthModal() {
   const lightUp = () => {
     markLampSeen();
     setInstant(false);
-    setStage((s) => (s === 'dark' ? 'lighting' : 'dark'));
+    setStage((s) => (s === 'dark'? 'lighting': 'dark'));
   };
   const skipIntro = () => {
     markLampSeen();
@@ -600,9 +600,9 @@ export default function AuthModal() {
   };
 
   /**
-   * Special Overlay when Chrome opens with `?auto_bridge_email=...` OR when the user is already
+   * Special Overlay when Chrome opens with `?auto_bridge_email=...`OR when the user is already
    * logged in on the Website and needs 1-tap activation to sync their session with the Android App!
-   * Works EVEN WHEN `modalOpen` is false (because `user` is already logged in on Chrome!).
+   * Works EVEN WHEN `modalOpen`is false (because `user`is already logged in on Chrome!).
    */
   if (urlBridgeTargetEmail || (user && needsAppBridgeActivation && !hasNativeGoogleAccountPicker())) {
     const targetEmail = urlBridgeTargetEmail || user?.email || '';
@@ -631,7 +631,7 @@ export default function AuthModal() {
         <div
           role="dialog"
           aria-modal="true"
-          dir={isAr ? 'rtl' : 'ltr'}
+          dir={isAr ? 'rtl': 'ltr'}
           style={{
             position: 'fixed',
             inset: 0,
@@ -657,7 +657,7 @@ export default function AuthModal() {
               boxShadow: '0 24px 60px rgba(0,0,0,0.65)',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px'}}>
               <GoogleAccountAvatar
                 email={targetEmail}
                 photoURL={targetPhoto}
@@ -665,7 +665,7 @@ export default function AuthModal() {
                 size={64}
               />
             </div>
-            <h2 style={{ margin: '0 0 6px', fontSize: '1.25rem', color: '#fff' }}>
+            <h2 style={{ margin: '0 0 6px', fontSize: '1.25rem', color: '#fff'}}>
               {bridgeSuccessDone
                 ? isAr
                   ? 'تم ربط حسابك بالتطبيق بنجاح!'
@@ -674,7 +674,7 @@ export default function AuthModal() {
                   ? 'تأكيد تشغيل حسابك على التطبيق'
                   : 'Confirm Account for Mobile App'}
             </h2>
-            <p style={{ margin: '0 0 16px', color: '#5eead4', fontWeight: 800, direction: 'ltr' }}>
+            <p style={{ margin: '0 0 16px', color: '#5eead4', fontWeight: 800, direction: 'ltr'}}>
               {targetEmail}
             </p>
             {bridgeSuccessDone ? (
@@ -726,7 +726,7 @@ export default function AuthModal() {
                     cursor: 'pointer',
                   }}
                 >
-                  {isAr ? 'إغلاق' : 'Close'}
+                  {isAr ? 'إغلاق': 'Close'}
                 </button>
               </>
             )}
@@ -739,7 +739,7 @@ export default function AuthModal() {
     if (!modalOpen) {
       return (
         <div
-          dir={isAr ? 'rtl' : 'ltr'}
+          dir={isAr ? 'rtl': 'ltr'}
           style={{
             position: 'fixed',
             bottom: '16px',
@@ -768,10 +768,10 @@ export default function AuthModal() {
               size={38}
             />
             <div style={{ fontSize: '0.8rem', lineHeight: 1.4 }}>
-              <strong style={{ display: 'block', color: '#5eead4' }}>
-                📱 {isAr ? 'مزامنة حسابك مع تطبيق الأندرويد' : 'Sync Account with Android App'}
+              <strong style={{ display: 'block', color: '#5eead4'}}>
+ {isAr ? 'مزامنة حسابك مع تطبيق الأندرويد': 'Sync Account with Android App'}
               </strong>
-              <span style={{ color: '#cbd5e1' }}>
+              <span style={{ color: '#cbd5e1'}}>
                 {isAr
                   ? 'اضغط لتفعيل الدخول المباشر بنفس حسابك في التطبيق بدون باسورد'
                   : 'Tap once to enable 1-tap passwordless sign-in on the mobile app'}
@@ -799,8 +799,8 @@ export default function AuthModal() {
                 ? 'جاري الربط...'
                 : 'Syncing...'
               : isAr
-                ? 'تفعيل للتطبيق ✓'
-                : 'Enable for App ✓'}
+ ? 'تفعيل للتطبيق ✓'
+ : 'Enable for App ✓'}
           </button>
         </div>
       );
@@ -834,7 +834,7 @@ export default function AuthModal() {
       }
       if (password !== confirmPassword) {
         setLocalValidationMsg(
-          isAr ? 'كلمتا المرور غير متطابقتين.' : 'Passwords do not match.'
+          isAr ? 'كلمتا المرور غير متطابقتين.': 'Passwords do not match.'
         );
         return;
       }
@@ -866,21 +866,21 @@ export default function AuthModal() {
         } else if (forgotStep === 'otp') {
           if (!/^\d{6}$/.test(otpCode.trim())) {
             setLocalValidationMsg(
-              isAr ? 'يرجى إدخال كود التحقق المكون من 6 أرقام.' : 'Please enter the 6-digit verification code.'
+              isAr ? 'يرجى إدخال كود التحقق المكون من 6 أرقام.': 'Please enter the 6-digit verification code.'
             );
             setSubmitting(false);
             return;
           }
           if (newResetPassword.length < 6) {
             setLocalValidationMsg(
-              isAr ? 'كلمة المرور الجديدة يجب أن لا تقل عن 6 أحرف.' : 'New password must be at least 6 characters.'
+              isAr ? 'كلمة المرور الجديدة يجب أن لا تقل عن 6 أحرف.': 'New password must be at least 6 characters.'
             );
             setSubmitting(false);
             return;
           }
           if (newResetPassword !== confirmResetPassword) {
             setLocalValidationMsg(
-              isAr ? 'كلمتا المرور غير متطابقتين.' : 'Passwords do not match.'
+              isAr ? 'كلمتا المرور غير متطابقتين.': 'Passwords do not match.'
             );
             setSubmitting(false);
             return;
@@ -934,7 +934,7 @@ export default function AuthModal() {
       }
       await loginWithGoogle(targetHint);
     } catch (err: any) {
-      if (err?.code === 'auth/needs-one-time-web-bridge' && err?.email) {
+      if (err?.code === 'auth/needs-one-time-web-bridge'&& err?.email) {
         setPendingBridgeEmail(err.email);
         return;
       }
@@ -957,7 +957,7 @@ export default function AuthModal() {
 
   const handleOpenChromeOneTimeBridge = (targetEmail: string) => {
     const webUrl = `https://dawaya.pages.dev/?auto_bridge_email=${encodeURIComponent(targetEmail)}`;
-    if (typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent)) {
+    if (typeof navigator !== 'undefined'&& /Android/i.test(navigator.userAgent)) {
       const intentUri = `intent://dawaya.pages.dev/?auto_bridge_email=${encodeURIComponent(targetEmail)}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
       const a = document.createElement('a');
       a.href = intentUri;
@@ -977,10 +977,10 @@ export default function AuthModal() {
   };
 
   const translateOtpOrAuthError = (code: string) => {
-    if (code === 'INVALID_OTP') return isAr ? 'كود التحقق غير صحيح. تأكد من الأرقام وحاول مرة أخرى.' : 'Invalid verification code.';
-    if (code === 'OTP_EXPIRED') return isAr ? 'انتهت صلاحية الكود. اطلب كوداً جديداً.' : 'Verification code expired. Please request a new one.';
-    if (code === 'USER_NOT_FOUND') return isAr ? 'لا يوجد حساب مسجل بهذا البريد الإلكتروني.' : 'No account found with this email.';
-    if (code === 'INVALID_OR_TAMPERED_TOKEN') return isAr ? 'انتهت الجلسة، اطلب كود تحقق جديد.' : 'Session invalid, please request a new code.';
+    if (code === 'INVALID_OTP') return isAr ? 'كود التحقق غير صحيح. تأكد من الأرقام وحاول مرة أخرى.': 'Invalid verification code.';
+    if (code === 'OTP_EXPIRED') return isAr ? 'انتهت صلاحية الكود. اطلب كوداً جديداً.': 'Verification code expired. Please request a new one.';
+    if (code === 'USER_NOT_FOUND') return isAr ? 'لا يوجد حساب مسجل بهذا البريد الإلكتروني.': 'No account found with this email.';
+    if (code === 'INVALID_OR_TAMPERED_TOKEN') return isAr ? 'انتهت الجلسة، اطلب كود تحقق جديد.': 'Session invalid, please request a new code.';
     return translateAuthError(code, isAr);
   };
 
@@ -992,48 +992,48 @@ export default function AuthModal() {
 
   return (
     <div
-      className={'auth-scene' + (isOn ? ' is-on' : '') + (isLit ? ' is-lit' : '') + (instant ? ' is-instant' : '')}
+      className={'auth-scene'+ (isOn ? 'is-on': '') + (isLit ? 'is-lit': '') + (instant ? 'is-instant': '')}
       onClick={(e) => {
         if (isLit && e.target === e.currentTarget) closeAuthModal();
       }}
       role="dialog"
       aria-modal="true"
-      aria-label={isAr ? 'تسجيل الدخول' : 'Sign in'}
+      aria-label={isAr ? 'تسجيل الدخول': 'Sign in'}
     >
       <div className="auth-stage">
-        {stage !== 'lit' && (
+        {stage !== 'lit'&& (
           <div className="auth-lamp">
             <Lamp isAr={isAr} interactive={true} onPull={lightUp} handleRef={pullRef} />
           </div>
         )}
 
         {/* Stage A — dark screen prompt */}
-        {stage !== 'lit' && (
+        {stage !== 'lit'&& (
           <div className="auth-dark-ui">
             <div className="auth-badge">
               <BrandMark size={44} />
             </div>
             <div className="auth-dark-name">{t('appName')}</div>
-            <div className="auth-dark-hint">{isAr ? 'اسحب لإضاءة الشاشة' : 'Pull the chain to light the screen'}</div>
+            <div className="auth-dark-hint">{isAr ? 'اسحب لإضاءة الشاشة': 'Pull the chain to light the screen'}</div>
             <div className="auth-dark-actions">
-              <button type="button" className="auth-skip" onClick={skipIntro}>
-                {isAr ? 'تخطي الحركة' : 'Skip Animation'}
+              <button type="button"className="auth-skip"onClick={skipIntro}>
+                {isAr ? 'تخطي الحركة': 'Skip Animation'}
               </button>
-              <button type="button" className="auth-guest-btn" onClick={continueAsGuest}>
-                {isAr ? 'متابعة كزائر' : 'Continue as Guest'}
+              <button type="button"className="auth-guest-btn"onClick={continueAsGuest}>
+                {isAr ? 'متابعة كزائر': 'Continue as Guest'}
               </button>
             </div>
           </div>
         )}
 
-        {stage === 'dark' && (
+        {stage === 'dark'&& (
           <button
             type="button"
             className="auth-close"
             onClick={closeAuthModal}
-            aria-label={isAr ? 'إغلاق' : 'Close'}
+            aria-label={isAr ? 'إغلاق': 'Close'}
           >
-            ✕
+ ✕
           </button>
         )}
 
@@ -1045,9 +1045,9 @@ export default function AuthModal() {
               type="button"
               className="auth-close"
               onClick={closeAuthModal}
-              aria-label={isAr ? 'إغلاق' : 'Close'}
+              aria-label={isAr ? 'إغلاق': 'Close'}
             >
-              ✕
+ ✕
             </button>
 
             {/* Modal Header */}
@@ -1058,24 +1058,24 @@ export default function AuthModal() {
               <div className="auth-brandname">{t('appName')}</div>
               <h2>
                 {modalMode === 'login'
-                  ? isAr ? 'مرحبًا بعودتك' : 'Welcome Back'
+                  ? isAr ? 'مرحبًا بعودتك': 'Welcome Back'
                   : modalMode === 'register'
-                  ? isAr ? 'إنشاء حساب مريض جديد' : 'Create Patient Account'
-                  : isAr ? 'استعادة كلمة المرور' : 'Reset Password'}
+                  ? isAr ? 'إنشاء حساب مريض جديد': 'Create Patient Account'
+                  : isAr ? 'استعادة كلمة المرور': 'Reset Password'}
               </h2>
               <p>
                 {modalMode === 'login'
-                  ? isAr ? 'اختر حساب Google الخاص بك للدخول الفوري بنفس حساب الموقع بدون باسورد' : 'Select your Google account for instant 1-tap sign-in with your website account'
+                  ? isAr ? 'اختر حساب Google الخاص بك للدخول الفوري بنفس حساب الموقع بدون باسورد': 'Select your Google account for instant 1-tap sign-in with your website account'
                   : modalMode === 'register'
-                  ? isAr ? 'احفظ بياناتك الصحية وجداول جرعاتك بمزامنة سحابية آمنة' : 'Securely sync your health profile and doses'
-                  : isAr ? 'أدخل بريدك الإلكتروني وسنرسل لك رابط استعادة الحساب' : 'Enter your email to receive a password reset link'}
+                  ? isAr ? 'احفظ بياناتك الصحية وجداول جرعاتك بمزامنة سحابية آمنة': 'Securely sync your health profile and doses'
+                  : isAr ? 'أدخل بريدك الإلكتروني وسنرسل لك رابط استعادة الحساب': 'Enter your email to receive a password reset link'}
               </p>
             </div>
 
             {/* Instant Mobile Firebase Cloud Connector when Firebase is not configured */}
             {!configured && (
-              <div className="auth-guest" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <strong>{isAr ? '☁️ ربط سحابة Firebase مباشرة من الموبايل:' : '☁️ Instant Firebase Cloud Setup:'}</strong>
+              <div className="auth-guest"style={{ display: 'flex', flexDirection: 'column', gap: '8px'}}>
+ <strong>{isAr ? '☁ ربط سحابة Firebase مباشرة من الموبايل:': '☁ Instant Firebase Cloud Setup:'}</strong>
                 <span>
                   {isAr
                     ? 'الصق كود firebaseConfig الخاص بك من Firebase Console هنا لتفعيل تسجيل الدخول بحساب Google والمزامنة السحابية فوراً:'
@@ -1099,7 +1099,7 @@ appId: "1:..."`}
                     fontFamily: 'monospace',
                   }}
                 />
-                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
                   <button
                     type="button"
                     onClick={() => {
@@ -1107,48 +1107,48 @@ appId: "1:..."`}
                       if (el && saveRuntimeFirebaseConfigFromText(el.value)) {
                         window.location.reload();
                       } else {
-                        void dawayaAlert(isAr ? 'يرجى لصق كود firebaseConfig المحتوي على apiKey و projectId.' : 'Please paste valid firebaseConfig containing apiKey and projectId.');
+                        void dawayaAlert(isAr ? 'يرجى لصق كود firebaseConfig المحتوي على apiKey و projectId.': 'Please paste valid firebaseConfig containing apiKey and projectId.');
                       }
                     }}
                     style={{ background: '#00BFD0', color: '#101E36', fontWeight: 900 }}
                   >
-                    {isAr ? 'حفظ وتفعيل الفايربيز الآن' : 'Save & Activate Firebase'}
+                    {isAr ? 'حفظ وتفعيل الفايربيز الآن': 'Save & Activate Firebase'}
                   </button>
-                  <button type="button" onClick={closeAuthModal}>
-                    {isAr ? 'متابعة التصفح كزائر' : 'Continue as Guest'}
+                  <button type="button"onClick={closeAuthModal}>
+                    {isAr ? 'متابعة التصفح كزائر': 'Continue as Guest'}
                   </button>
                 </div>
               </div>
             )}
 
             {/* Mode switcher tabs (Login vs Register) */}
-            {modalMode !== 'forgot' && (
+            {modalMode !== 'forgot'&& (
               <div className="auth-tabs">
                 <button
                   type="button"
-                  className={modalMode === 'login' ? 'on' : ''}
+                  className={modalMode === 'login'? 'on': ''}
                   onClick={() => {
                     openAuthModal('login');
                     setResetSent(false);
                   }}
                 >
-                  {isAr ? 'تسجيل الدخول' : 'Sign In'}
+                  {isAr ? 'تسجيل الدخول': 'Sign In'}
                 </button>
                 <button
                   type="button"
-                  className={modalMode === 'register' ? 'on' : ''}
+                  className={modalMode === 'register'? 'on': ''}
                   onClick={() => {
                     openAuthModal('register');
                     setResetSent(false);
                   }}
                 >
-                  {isAr ? 'حساب جديد' : 'New Account'}
+                  {isAr ? 'حساب جديد': 'New Account'}
                 </button>
               </div>
             )}
 
             {/* Real Google Account Chooser (with Profile Photos, Full Name, Email & 1-Tap Sign-In) */}
-            {modalMode !== 'forgot' && configured && (
+            {modalMode !== 'forgot'&& configured && (
               <>
                 {/* Privacy Fix: Publicly listed Google accounts removed from login screen */}
 
@@ -1163,17 +1163,17 @@ appId: "1:..."`}
                       marginBottom: '12px',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px'}}>
                       <GoogleAccountAvatar
                         email={pendingBridgeEmail}
                         displayName={formatDisplayNameFromEmail(pendingBridgeEmail)}
                         size={44}
                       />
                       <div style={{ flex: 1 }}>
-                        <strong style={{ color: '#fff', fontSize: '0.9rem', display: 'block' }}>
+                        <strong style={{ color: '#fff', fontSize: '0.9rem', display: 'block'}}>
                           {formatDisplayNameFromEmail(pendingBridgeEmail)}
                         </strong>
-                        <span style={{ color: '#6ee7b7', fontSize: '0.77rem', direction: 'ltr', display: 'block' }}>
+                        <span style={{ color: '#6ee7b7', fontSize: '0.77rem', direction: 'ltr', display: 'block'}}>
                           {pendingBridgeEmail}
                         </span>
                       </div>
@@ -1198,7 +1198,7 @@ appId: "1:..."`}
                         cursor: 'pointer',
                       }}
                     >
-                      {isAr ? 'تأكيد وتشغيل حساب الموقع بضغطة واحدة' : '1-Tap Confirm Website Account'}
+                      {isAr ? 'تأكيد وتشغيل حساب الموقع بضغطة واحدة': '1-Tap Confirm Website Account'}
                     </button>
                   </div>
                 )}
@@ -1209,36 +1209,36 @@ appId: "1:..."`}
                   onClick={() => handleGoogleLogin()}
                   disabled={googleSubmitting}
                 >
-                  <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
-                    <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
-                    <path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
-                    <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
-                    <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+                  <svg width="20"height="20"viewBox="0 0 48 48"aria-hidden="true">
+                    <path fill="#FFC107"d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+                    <path fill="#FF3D00"d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+                    <path fill="#4CAF50"d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+                    <path fill="#1976D2"d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
                   </svg>
                   {googleSubmitting
-                    ? isAr ? 'جاري تسجيل الدخول بحسابك في Google...' : 'Signing in with Google...'
-                    : isAr ? 'المتابعة بحساب Google الرسمي (نفس حساب الموقع)' : 'Continue with Google (Unified Account)'}
+                    ? isAr ? 'جاري تسجيل الدخول بحسابك في Google...': 'Signing in with Google...'
+                    : isAr ? 'المتابعة بحساب Google الرسمي (نفس حساب الموقع)': 'Continue with Google (Unified Account)'}
                 </button>
-                <div className="auth-or" aria-hidden="true">
-                  <span>{isAr ? 'أو بالبريد الإلكتروني' : 'or with email'}</span>
+                <div className="auth-or"aria-hidden="true">
+                  <span>{isAr ? 'أو بالبريد الإلكتروني': 'or with email'}</span>
                 </div>
               </>
             )}
 
             {/* Error Alert */}
             {errorMessage && !pendingBridgeEmail && (
-              <div className="auth-error" role="alert">
+              <div className="auth-error"role="alert">
                 {errorMessage}
               </div>
             )}
 
             {/* Success / Status Alerts for Password Reset */}
-            {modalMode === 'forgot' && forgotStep === 'link_sent' && resetSent && (
-              <div className="auth-success" role="status">
-                {isAr ? 'تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.' : 'Password reset link sent to your email.'}
+            {modalMode === 'forgot'&& forgotStep === 'link_sent'&& resetSent && (
+              <div className="auth-success"role="status">
+                {isAr ? 'تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.': 'Password reset link sent to your email.'}
               </div>
             )}
-            {modalMode === 'forgot' && (forgotStep === 'otp' || forgotStep === 'done') && (
+            {modalMode === 'forgot'&& (forgotStep === 'otp'|| forgotStep === 'done') && (
               <Vault3DLockWidget
                 digitsCount={otpCode.length}
                 unlocked={forgotStep === 'done'}
@@ -1246,14 +1246,14 @@ appId: "1:..."`}
                 isAr={isAr}
               />
             )}
-            {modalMode === 'forgot' && forgotStep === 'otp' && (
-              <div className="auth-success" role="status">
-                {isAr ? `تم إرسال شفرة الكبسولة (6 أرقام) إلى ${email}` : `A 6-digit capsule code was sent to ${email}`}
+            {modalMode === 'forgot'&& forgotStep === 'otp'&& (
+              <div className="auth-success"role="status">
+                {isAr ? `تم إرسال شفرة الكبسولة (6 أرقام) إلى ${email}`: `A 6-digit capsule code was sent to ${email}`}
               </div>
             )}
-            {modalMode === 'forgot' && forgotStep === 'done' && (
-              <div className="auth-success" role="status" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <div>{isAr ? 'تم تغيير كلمة المرور بنجاح! يمكنك الآن تسجيل الدخول بكلمتك الجديدة.' : 'Password updated successfully! You can now sign in.'}</div>
+            {modalMode === 'forgot'&& forgotStep === 'done'&& (
+              <div className="auth-success"role="status"style={{ display: 'flex', flexDirection: 'column', gap: '10px'}}>
+                <div>{isAr ? 'تم تغيير كلمة المرور بنجاح! يمكنك الآن تسجيل الدخول بكلمتك الجديدة.': 'Password updated successfully! You can now sign in.'}</div>
                 <button
                   type="button"
                   className="btn auth-submit"
@@ -1263,18 +1263,18 @@ appId: "1:..."`}
                     openAuthModal('login');
                   }}
                 >
-                  {isAr ? 'تسجيل الدخول الآن ←' : 'Sign In Now →'}
+                  {isAr ? 'تسجيل الدخول الآن ←': 'Sign In Now →'}
                 </button>
               </div>
             )}
 
-            {!(modalMode === 'forgot' && forgotStep === 'done') && (
+            {!(modalMode === 'forgot'&& forgotStep === 'done') && (
             <form onSubmit={handleSubmit} className="auth-form">
-              {modalMode === 'forgot' && forgotStep === 'otp' && (
+              {modalMode === 'forgot'&& forgotStep === 'otp'&& (
                 <>
                   <div>
                     <div className="auth-label-row">
-                      <label htmlFor="auth-otp">{isAr ? 'كود التحقق (6 أرقام):' : '6-Digit OTP Code:'}</label>
+                      <label htmlFor="auth-otp">{isAr ? 'كود التحقق (6 أرقام):': '6-Digit OTP Code:'}</label>
                       <button
                         type="button"
                         className="auth-link"
@@ -1295,19 +1295,19 @@ appId: "1:..."`}
                         }}
                       >
                         {otpCooldown > 0
-                          ? (isAr ? `إعادة الإرسال (${otpCooldown}ث)` : `Resend (${otpCooldown}s)`)
-                          : (isAr ? 'إعادة إرسال الكود' : 'Resend Code')}
+                          ? (isAr ? `إعادة الإرسال (${otpCooldown}ث)`: `Resend (${otpCooldown}s)`)
+                          : (isAr ? 'إعادة إرسال الكود': 'Resend Code')}
                       </button>
                     </div>
-                    <div className="vault-otp-grid" dir="ltr">
+                    <div className="vault-otp-grid"dir="ltr">
                       {[0, 1, 2, 3, 4, 5].map((idx) => (
                         <input
                           key={idx}
-                          id={idx === 0 ? 'auth-otp' : `auth-otp-${idx}`}
+                          id={idx === 0 ? 'auth-otp': `auth-otp-${idx}`}
                           type="text"
                           inputMode="numeric"
                           maxLength={1}
-                          className={'vault-otp-cell' + (otpCode[idx] ? ' is-filled' : '')}
+                          className={'vault-otp-cell'+ (otpCode[idx] ? 'is-filled': '')}
                           value={otpCode[idx] || ''}
                           disabled={submitting}
                           aria-label={`OTP digit ${idx + 1}`}
@@ -1336,8 +1336,8 @@ appId: "1:..."`}
                             }
                           }}
                           onKeyDown={(e) => {
-                            if (e.key === 'Backspace' && !otpCode[idx] && idx > 0) {
-                              document.getElementById(idx - 1 === 0 ? 'auth-otp' : `auth-otp-${idx - 1}`)?.focus();
+                            if (e.key === 'Backspace'&& !otpCode[idx] && idx > 0) {
+                              document.getElementById(idx - 1 === 0 ? 'auth-otp': `auth-otp-${idx - 1}`)?.focus();
                             }
                           }}
                           onPaste={(e) => {
@@ -1346,7 +1346,7 @@ appId: "1:..."`}
                               e.preventDefault();
                               setOtpCode(pasted);
                               const targetIdx = Math.min(5, pasted.length - 1);
-                              document.getElementById(targetIdx === 0 ? 'auth-otp' : `auth-otp-${targetIdx}`)?.focus();
+                              document.getElementById(targetIdx === 0 ? 'auth-otp': `auth-otp-${targetIdx}`)?.focus();
                             }
                           }}
                         />
@@ -1354,40 +1354,40 @@ appId: "1:..."`}
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="auth-new-pw">{isAr ? 'كلمة المرور الجديدة:' : 'New Password:'}</label>
+                    <label htmlFor="auth-new-pw">{isAr ? 'كلمة المرور الجديدة:': 'New Password:'}</label>
                     <input
                       id="auth-new-pw"
-                      type={showPassword ? 'text' : 'password'}
+                      type={showPassword ? 'text': 'password'}
                       autoComplete="new-password"
                       value={newResetPassword}
                       disabled={submitting}
                       onChange={(e) => setNewResetPassword(e.target.value)}
                       placeholder="••••••••"
                       required
-                      style={{ direction: 'ltr' }}
+                      style={{ direction: 'ltr'}}
                     />
                   </div>
                   <div>
-                    <label htmlFor="auth-confirm-new-pw">{isAr ? 'تأكيد كلمة المرور الجديدة:' : 'Confirm New Password:'}</label>
+                    <label htmlFor="auth-confirm-new-pw">{isAr ? 'تأكيد كلمة المرور الجديدة:': 'Confirm New Password:'}</label>
                     <input
                       id="auth-confirm-new-pw"
-                      type={showPassword ? 'text' : 'password'}
+                      type={showPassword ? 'text': 'password'}
                       autoComplete="new-password"
                       value={confirmResetPassword}
                       disabled={submitting}
                       onChange={(e) => setConfirmResetPassword(e.target.value)}
                       placeholder="••••••••"
                       required
-                      style={{ direction: 'ltr' }}
+                      style={{ direction: 'ltr'}}
                     />
                   </div>
                 </>
               )}
 
-              {modalMode === 'register' && (
+              {modalMode === 'register'&& (
                 <div>
                   <label htmlFor="auth-name">
-                    {isAr ? 'الاسم بالكامل / اسم المريض:' : 'Full Name / Patient Name:'}
+                    {isAr ? 'الاسم بالكامل / اسم المريض:': 'Full Name / Patient Name:'}
                   </label>
                   <input
                     id="auth-name"
@@ -1396,14 +1396,14 @@ appId: "1:..."`}
                     value={displayName}
                     disabled={submitting || !configured}
                     onChange={(e) => setDisplayName(e.target.value)}
-                    placeholder={isAr ? 'مثال: أحمد محمد' : 'e.g. John Doe'}
+                    placeholder={isAr ? 'مثال: أحمد محمد': 'e.g. John Doe'}
                     required
                   />
                 </div>
               )}
 
               <div>
-                <label htmlFor="auth-email">{isAr ? 'البريد الإلكتروني:' : 'Email Address:'}</label>
+                <label htmlFor="auth-email">{isAr ? 'البريد الإلكتروني:': 'Email Address:'}</label>
                 <input
                   id="auth-email"
                   type="email"
@@ -1413,15 +1413,15 @@ appId: "1:..."`}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="patient@example.com"
                   required
-                  style={{ direction: 'ltr', textAlign: isAr ? 'right' : 'left' }}
+                  style={{ direction: 'ltr', textAlign: isAr ? 'right': 'left'}}
                 />
               </div>
 
-              {modalMode !== 'forgot' && (
+              {modalMode !== 'forgot'&& (
                 <div>
                   <div className="auth-label-row">
-                    <label htmlFor="auth-password">{isAr ? 'كلمة المرور:' : 'Password:'}</label>
-                    {modalMode === 'login' && (
+                    <label htmlFor="auth-password">{isAr ? 'كلمة المرور:': 'Password:'}</label>
+                    {modalMode === 'login'&& (
                       <button
                         type="button"
                         className="auth-link"
@@ -1435,21 +1435,21 @@ appId: "1:..."`}
                           setConfirmResetPassword('');
                         }}
                       >
-                        {isAr ? 'نسيت كلمة المرور؟' : 'Forgot Password?'}
+                        {isAr ? 'نسيت كلمة المرور؟': 'Forgot Password?'}
                       </button>
                     )}
                   </div>
-                  <div style={{ position: 'relative' }}>
+                  <div style={{ position: 'relative'}}>
                     <input
                       id="auth-password"
-                      type={showPassword ? 'text' : 'password'}
-                      autoComplete={modalMode === 'register' ? 'new-password' : 'current-password'}
+                      type={showPassword ? 'text': 'password'}
+                      autoComplete={modalMode === 'register'? 'new-password': 'current-password'}
                       value={password}
                       disabled={submitting || !configured}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
                       required
-                      style={{ direction: 'ltr', paddingInlineEnd: '54px' }}
+                      style={{ direction: 'ltr', paddingInlineEnd: '54px'}}
                     />
                     <button
                       type="button"
@@ -1467,15 +1467,15 @@ appId: "1:..."`}
                         cursor: 'pointer',
                       }}
                     >
-                      {showPassword ? (isAr ? 'إخفاء' : 'Hide') : (isAr ? 'إظهار' : 'Show')}
+                      {showPassword ? (isAr ? 'إخفاء': 'Hide') : (isAr ? 'إظهار': 'Show')}
                     </button>
                   </div>
                 </div>
               )}
 
-              {modalMode === 'register' && (
+              {modalMode === 'register'&& (
                 <div>
-                  <label htmlFor="auth-confirm">{isAr ? 'تأكيد كلمة المرور:' : 'Confirm Password:'}</label>
+                  <label htmlFor="auth-confirm">{isAr ? 'تأكيد كلمة المرور:': 'Confirm Password:'}</label>
                   <input
                     id="auth-confirm"
                     type="password"
@@ -1485,12 +1485,12 @@ appId: "1:..."`}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••"
                     required
-                    style={{ direction: 'ltr' }}
+                    style={{ direction: 'ltr'}}
                   />
                 </div>
               )}
 
-              {modalMode !== 'forgot' && (
+              {modalMode !== 'forgot'&& (
                 <div className="auth-remember">
                   <label>
                     <input
@@ -1499,38 +1499,38 @@ appId: "1:..."`}
                       disabled={submitting || !configured}
                       onChange={(e) => setRememberMe(e.target.checked)}
                     />
-                    <span>{isAr ? 'تذكرني على هذا الجهاز' : 'Remember me on this device'}</span>
+                    <span>{isAr ? 'تذكرني على هذا الجهاز': 'Remember me on this device'}</span>
                   </label>
                 </div>
               )}
 
-              <button type="submit" className="btn auth-submit" disabled={submitting || !configured}>
+              <button type="submit"className="btn auth-submit"disabled={submitting || !configured}>
                 {!configured
-                  ? isAr ? 'المصادقة غير متوفرة (وضع الزائر نشط)' : 'Auth unavailable (Guest mode active)'
+                  ? isAr ? 'المصادقة غير متوفرة (وضع الزائر نشط)': 'Auth unavailable (Guest mode active)'
                   : submitting
-                  ? isAr ? 'جاري التحقق...' : 'Verifying...'
+                  ? isAr ? 'جاري التحقق...': 'Verifying...'
                   : modalMode === 'login'
-                  ? isAr ? 'تسجيل الدخول' : 'Sign In'
+                  ? isAr ? 'تسجيل الدخول': 'Sign In'
                   : modalMode === 'register'
-                  ? isAr ? 'إنشاء الحساب' : 'Create Account'
+                  ? isAr ? 'إنشاء الحساب': 'Create Account'
                   : forgotStep === 'otp'
-                  ? isAr ? 'تأكيد الكود وتغيير كلمة المرور' : 'Verify OTP & Reset Password'
-                  : isAr ? 'إرسال كود التحقق (OTP)' : 'Send Verification Code (OTP)'}
+                  ? isAr ? 'تأكيد الكود وتغيير كلمة المرور': 'Verify OTP & Reset Password'
+                  : isAr ? 'إرسال كود التحقق (OTP)': 'Send Verification Code (OTP)'}
               </button>
             </form>
             )}
 
-            {modalMode === 'forgot' && (
+            {modalMode === 'forgot'&& (
               <div className="auth-back">
-                <button type="button" className="auth-link" onClick={() => openAuthModal('login')}>
-                  ← {isAr ? 'العودة لتسجيل الدخول' : 'Back to Sign In'}
+                <button type="button"className="auth-link"onClick={() => openAuthModal('login')}>
+                  ← {isAr ? 'العودة لتسجيل الدخول': 'Back to Sign In'}
                 </button>
               </div>
             )}
             {/* Continue as Guest option for all visitors */}
             <div className="auth-guest-prompt">
-              <button type="button" className="auth-guest-link" onClick={continueAsGuest}>
-                {isAr ? 'متابعة التصفح كزائر بدون حساب' : 'Continue browsing as guest'}
+              <button type="button"className="auth-guest-link"onClick={continueAsGuest}>
+                {isAr ? 'متابعة التصفح كزائر بدون حساب': 'Continue browsing as guest'}
               </button>
             </div>
           </div>

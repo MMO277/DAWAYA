@@ -7,7 +7,7 @@ export interface CertificateRecord {
   id: string;
   certNumber: string;
   recipientName: string;
-  level: 'easy' | 'medium' | 'hard';
+  level: 'easy'| 'medium'| 'hard';
   score: number;
   total: number;
   percentage: number;
@@ -21,7 +21,7 @@ interface Props {
 }
 
 const LEVEL_BADGE: Record<
-  'easy' | 'medium' | 'hard',
+  'easy'| 'medium'| 'hard',
   { ar: string; en: string; fr: string; es: string; de: string; color: string }
 > = {
   easy: {
@@ -153,7 +153,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
       ctx.font = 'bold 40px "IBM Plex Sans Arabic", system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('🛡️', 0, 2);
+ ctx.fillText('', 0, 2);
       ctx.restore();
 
       // Platform Title
@@ -261,11 +261,11 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
       ctx.fillText(
         tr(
           lang,
-          '🤝 ميثاق وتعهد سفير الوعي الدوائي:',
-          '🤝 DAWAYA Medication Safety Ambassador Pledge:',
-          '🤝 Engagement de l’Ambassadeur du Bon Usage :',
-          '🤝 Compromiso del Embajador de Uso Prudente:',
-          '🤝 Versprechen des Botschafters für Antibiotika-Bewusstsein:'
+ 'ميثاق وتعهد سفير الوعي الدوائي:',
+ 'DAWAYA Medication Safety Ambassador Pledge:',
+ 'Engagement de l’Ambassadeur du Bon Usage :',
+ 'Compromiso del Embajador de Uso Prudente:',
+ 'Versprechen des Botschafters für Antibiotika-Bewusstsein:'
         ),
         W / 2,
         642
@@ -283,7 +283,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
       );
       const pledgeLine2 = tr(
         lang,
-        'وتجنب "حقنة البرد" والمضادات في العدوى الفيروسية، والمساهمة في حماية مجتمعي من البكتيريا المقاومة.»',
+        'وتجنب "حقنة البرد"والمضادات في العدوى الفيروسية، والمساهمة في حماية مجتمعي من البكتيريا المقاومة.»',
         'to avoid antibiotics for viral colds, and to help protect my community from antimicrobial resistance.”',
         'à éviter les antibiotiques pour les rhumes viraux et à protéger ma communauté contre l’antibiorésistance. »',
         'a evitar los antibióticos en resfriados virales y a proteger a mi comunidad frente a la resistencia bacteriana.»',
@@ -295,10 +295,10 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
 
       // 7. Bottom Footer: Date + Golden Seal + Verification QR Code
       const dateLocale =
-        isAr ? 'ar-EG' : lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : lang === 'de' ? 'de-DE' : 'en-GB';
+        isAr ? 'ar-EG': lang === 'fr'? 'fr-FR': lang === 'es'? 'es-ES': lang === 'de'? 'de-DE': 'en-GB';
       const dateFormatted = new Date(cert.issuedAtIso).toLocaleDateString(
         dateLocale,
-        { day: '2-digit', month: 'long', year: 'numeric' }
+        { day: '2-digit', month: 'long', year: 'numeric'}
       );
 
       // Left Footer: Issue Date & Certificate Serial ID
@@ -345,12 +345,12 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
       ctx.fillText('AMR STEWARD', 0, 18);
       ctx.restore();
 
-      // Right Footer: Offline Generated QR Code via `qrcode` package
+      // Right Footer: Offline Generated QR Code via `qrcode`package
       try {
         const qrDataUrl = await QRCode.toDataURL(siteUrl, {
           width: 150,
           margin: 1,
-          color: { dark: '#061a29', light: '#ffffff' },
+          color: { dark: '#061a29', light: '#ffffff'},
         });
         if (!active) return;
         const qrImg = new Image();
@@ -404,7 +404,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
     try {
       const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, 'image/png'));
       if (blob && navigator.share && navigator.canShare) {
-        const file = new File([blob], `AMR-Certificate-${cert.certNumber}.png`, { type: 'image/png' });
+        const file = new File([blob], `AMR-Certificate-${cert.certNumber}.png`, { type: 'image/png'});
         if (navigator.canShare({ files: [file] })) {
           await navigator.share({
             title: tr(
@@ -466,10 +466,10 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="head" style={{ borderBottom: '1px solid rgba(148,163,184,0.2)', paddingBottom: '10px' }}>
+        <div className="head"style={{ borderBottom: '1px solid rgba(148,163,184,0.2)', paddingBottom: '10px'}}>
           <div>
-            <h3 style={{ margin: 0, color: '#fde047', fontSize: '1.15rem' }}>
-              🏅{' '}
+            <h3 style={{ margin: 0, color: '#fde047', fontSize: '1.15rem'}}>
+ {' '}
               {tr(
                 lang,
                 'شهادة سفير الأمان والوعي الدوائي — دوايا | DAWAYA',
@@ -479,8 +479,8 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
                 'Botschafter-Zertifikat für Antibiotika-Bewusstsein'
               )}
             </h3>
-            <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
-              ☁️{' '}
+            <span style={{ fontSize: '0.78rem', color: '#94a3b8'}}>
+ ☁{' '}
               {tr(
                 lang,
                 'محفوظة في سجل شهاداتك — يمكنك تعديل الاسم وتحميلها كصورة عالية الجودة',
@@ -504,14 +504,14 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
               fontWeight: 700,
             }}
           >
-            ✕
+ ✕
           </button>
         </div>
 
         {/* Name Customization Input */}
-        <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', background: 'rgba(15, 39, 56, 0.85)', padding: '10px 14px', borderRadius: '12px', border: '1px solid rgba(56, 189, 248, 0.25)' }}>
-          <label htmlFor="cert-recipient-name" style={{ fontSize: '0.85rem', fontWeight: 700, color: '#7dd3fc', whiteSpace: 'nowrap' }}>
-            ✍️ {tr(lang, 'الاسم المطبوع على الشهادة:', 'Name on Certificate:', 'Nom sur le certificat :', 'Nombre en el certificado:', 'Name auf dem Zertifikat:')}
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', background: 'rgba(15, 39, 56, 0.85)', padding: '10px 14px', borderRadius: '12px', border: '1px solid rgba(56, 189, 248, 0.25)'}}>
+          <label htmlFor="cert-recipient-name"style={{ fontSize: '0.85rem', fontWeight: 700, color: '#7dd3fc', whiteSpace: 'nowrap'}}>
+  {tr(lang, 'الاسم المطبوع على الشهادة:', 'Name on Certificate:', 'Nom sur le certificat :', 'Nombre en el certificado:', 'Name auf dem Zertifikat:')}
           </label>
           <input
             id="cert-recipient-name"
@@ -535,19 +535,19 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
         </div>
 
         {/* Live High-Resolution Canvas Preview */}
-        <div style={{ width: '100%', borderRadius: '12px', overflow: 'hidden', border: '2px solid rgba(251, 191, 36, 0.45)', background: '#041018' }}>
+        <div style={{ width: '100%', borderRadius: '12px', overflow: 'hidden', border: '2px solid rgba(251, 191, 36, 0.45)', background: '#041018'}}>
           <canvas
             ref={canvasRef}
-            style={{ width: '100%', height: 'auto', display: 'block' }}
+            style={{ width: '100%', height: 'auto', display: 'block'}}
           />
         </div>
 
         {/* Action Buttons */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.76rem', color: '#94a3b8', fontFamily: 'monospace' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap'}}>
+          <span style={{ fontSize: '0.76rem', color: '#94a3b8', fontFamily: 'monospace'}}>
             Serial: {cert.certNumber}
           </span>
-          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap'}}>
             <button
               type="button"
               onClick={handleDownloadPng}
@@ -555,15 +555,15 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
               className="btn"
               style={{ background: '#f59e0b', borderColor: '#f59e0b', color: '#041018', fontWeight: 800 }}
             >
-              📥 {tr(lang, 'تحميل الشهادة كصورة (HD PNG)', 'Download Certificate (HD PNG)', 'Télécharger (PNG HD)', 'Descargar Certificado (PNG HD)', 'Zertifikat herunterladen (HD PNG)')}
+ {tr(lang, 'تحميل الشهادة كصورة (HD PNG)', 'Download Certificate (HD PNG)', 'Télécharger (PNG HD)', 'Descargar Certificado (PNG HD)', 'Zertifikat herunterladen (HD PNG)')}
             </button>
             <button
               type="button"
               onClick={handleShare}
               className="btn"
-              style={{ background: '#0a6b4e', borderColor: '#0a6b4e', color: '#ffffff' }}
+              style={{ background: '#0a6b4e', borderColor: '#0a6b4e', color: '#ffffff'}}
             >
-              📤 {tr(lang, 'مشاركة الشهادة', 'Share Certificate', 'Partager', 'Compartir', 'Zertifikat teilen')}
+ {tr(lang, 'مشاركة الشهادة', 'Share Certificate', 'Partager', 'Compartir', 'Zertifikat teilen')}
             </button>
           </div>
         </div>

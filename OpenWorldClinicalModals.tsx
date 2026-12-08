@@ -57,18 +57,18 @@ export function OpenWorldPatientModal({
   const [feedbackMsg, setFeedbackMsg] = useState<string>('');
 
   const hasVitalsTool =
-    carriedItemId === 'eq-vitals-kit' ||
+    carriedItemId === 'eq-vitals-kit'||
     inventory.includes('eq-vitals-kit') ||
-    carriedItemId === 'eq-stethoscope' ||
-    carriedItemId === 'eq-thermometer' ||
-    carriedItemId === 'eq-bp-monitor' ||
+    carriedItemId === 'eq-stethoscope'||
+    carriedItemId === 'eq-thermometer'||
+    carriedItemId === 'eq-bp-monitor'||
     carriedItemId === 'eq-pulse-oximeter';
 
   const hasSterileContainer =
-    carriedItemId === 'eq-specimen-container' || inventory.includes('eq-specimen-container');
+    carriedItemId === 'eq-specimen-container'|| inventory.includes('eq-specimen-container');
 
   const hasSafeMed =
-    carriedItemId === 'eq-med-azithromycin-pkg' ||
+    carriedItemId === 'eq-med-azithromycin-pkg'||
     inventory.includes('eq-med-azithromycin-pkg');
 
   const allFiveRightsVerified =
@@ -83,49 +83,49 @@ export function OpenWorldPatientModal({
   };
 
   return (
-    <div className="ow-modal-backdrop" role="dialog" aria-modal="true">
-      <div className="ow-clinical-modal" dir={isAr ? 'rtl' : 'ltr'}>
+    <div className="ow-modal-backdrop"role="dialog"aria-modal="true">
+      <div className="ow-clinical-modal"dir={isAr ? 'rtl': 'ltr'}>
         <header className="ow-modal-head">
           <div>
             <span className="ow-sim-badge">
               {isAr
- ? '⚠️ بيانات تدريبية محاكاة — ليست للتشخيص الحقيقي'
- : '⚠️ SIMULATED TRAINING RECORD — NOT REAL PATIENT DATA'}
+ ? '⚠ بيانات تدريبية محاكاة — ليست للتشخيص الحقيقي'
+ : '⚠ SIMULATED TRAINING RECORD — NOT REAL PATIENT DATA'}
             </span>
             <h2>
-              <Icon name="hospital" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{pick(patient.name, lang)}{' '}
+              <Icon name="hospital"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{pick(patient.name, lang)}{' '}
               <small className="ow-code-pill">{patient.patientCode}</small>
             </h2>
             <p className="ow-room-sub">
-              {pick(patient.roomLabel, lang)} • {isAr ? `العمر: ${patient.age} سنة` : `Age: ${patient.age} yrs`}
+              {pick(patient.roomLabel, lang)} • {isAr ? `العمر: ${patient.age} سنة`: `Age: ${patient.age} yrs`}
             </p>
           </div>
-          <button type="button" className="ow-close" onClick={onClose} aria-label="Close">
+          <button type="button"className="ow-close"onClick={onClose} aria-label="Close">
             ×
           </button>
         </header>
 
         <div
           className={`ow-allergy-banner ${
-            patient.hasPenicillinAllergy ? 'ow-allergy-danger' : 'ow-allergy-safe'
+            patient.hasPenicillinAllergy ? 'ow-allergy-danger': 'ow-allergy-safe'
           }`}
         >
           <strong>{pick(patient.allergyBanner, lang)}</strong>
           <span>
-            {isAr ? `الحالة الحالية: ${patientState.statusNoteAr}` : `Status: ${patientState.statusNoteEn}`}
+            {isAr ? `الحالة الحالية: ${patientState.statusNoteAr}`: `Status: ${patientState.statusNoteEn}`}
           </span>
         </div>
 
         <div className="ow-modal-grid">
           <section className="ow-modal-card">
-            <h3>{isAr ? 'الشكوى الرئيسية والقصة المرضية' : 'Presenting Complaint & History'}</h3>
+            <h3>{isAr ? 'الشكوى الرئيسية والقصة المرضية': 'Presenting Complaint & History'}</h3>
             <p>
-              <b>{isAr ? 'الشكوى:' : 'Complaint:'}</b> {pick(patient.presentingComplaint, lang)}
+              <b>{isAr ? 'الشكوى:': 'Complaint:'}</b> {pick(patient.presentingComplaint, lang)}
             </p>
             <p className="ow-muted-text">{pick(patient.scenarioHistory, lang)}</p>
 
             <div className="ow-dialogue-box">
- <b>💬 {isAr ? 'حوار المريض:' : 'Patient Dialogue:'}</b>
+ <b>💬 {isAr ? 'حوار المريض:': 'Patient Dialogue:'}</b>
               <p>
                 {patientState.chartRecorded || patientState.medicationAdministered || patientState.escalatedToTeam
                   ? pick(patient.dialogue.afterCare, lang)
@@ -137,29 +137,29 @@ export function OpenWorldPatientModal({
           </section>
 
           <section className="ow-modal-card">
-            <h3>{isAr ? 'العلامات الحيوية الخمس (Vital Signs)' : 'Simulated Vital Signs (5 Parameters)'}</h3>
+            <h3>{isAr ? 'العلامات الحيوية الخمس (Vital Signs)': 'Simulated Vital Signs (5 Parameters)'}</h3>
             {patientState.vitalsMeasured ? (
               <div className="ow-vitals-grid">
                 <div className="ow-vital-chip">
-                  <small>{isAr ? 'الحرارة Temp' : 'Temp'}</small>
+                  <small>{isAr ? 'الحرارة Temp': 'Temp'}</small>
                   <b>{patient.vitals.tempC} °C</b>
                 </div>
                 <div className="ow-vital-chip">
-                  <small>{isAr ? 'النبض HR' : 'Heart Rate'}</small>
+                  <small>{isAr ? 'النبض HR': 'Heart Rate'}</small>
                   <b>{patient.vitals.pulseBpm} bpm</b>
                 </div>
                 <div className="ow-vital-chip">
-                  <small>{isAr ? 'التنفس RR' : 'Resp Rate'}</small>
+                  <small>{isAr ? 'التنفس RR': 'Resp Rate'}</small>
                   <b>{patient.vitals.respRate} /min</b>
                 </div>
                 <div className="ow-vital-chip">
-                  <small>{isAr ? 'الضغط BP' : 'Blood Pressure'}</small>
+                  <small>{isAr ? 'الضغط BP': 'Blood Pressure'}</small>
                   <b>
                     {patient.vitals.bpSystolic}/{patient.vitals.bpDiastolic}
                   </b>
                 </div>
                 <div className="ow-vital-chip">
-                  <small>{isAr ? 'الأكسجين SpO2' : 'SpO2'}</small>
+                  <small>{isAr ? 'الأكسجين SpO2': 'SpO2'}</small>
                   <b>{patient.vitals.spo2Pct}%</b>
                 </div>
               </div>
@@ -174,7 +174,7 @@ export function OpenWorldPatientModal({
             <div className="ow-action-btn-group">
               <button
                 type="button"
-                className={`ow-step-btn ${patientState.identityConfirmed ? 'done' : ''}`}
+                className={`ow-step-btn ${patientState.identityConfirmed ? 'done': ''}`}
                 onClick={() => {
                   onPatientAction(patient.id, 'confirm_id');
                   setFeedbackMsg(
@@ -184,13 +184,13 @@ export function OpenWorldPatientModal({
                   );
                 }}
               >
- {patientState.identityConfirmed ? '✅ ' : '1️⃣ '}
-                {isAr ? 'تقديم النفس وتأكيد هوية المريض' : 'Introduce & Confirm Identity'}
+ {patientState.identityConfirmed ? '✅ ': '1⃣ '}
+                {isAr ? 'تقديم النفس وتأكيد هوية المريض': 'Introduce & Confirm Identity'}
               </button>
 
               <button
                 type="button"
-                className={`ow-step-btn ${patientState.symptomsAsked ? 'done' : ''}`}
+                className={`ow-step-btn ${patientState.symptomsAsked ? 'done': ''}`}
                 onClick={() => {
                   onPatientAction(patient.id, 'ask_symptoms');
                   setFeedbackMsg(
@@ -200,27 +200,27 @@ export function OpenWorldPatientModal({
                   );
                 }}
               >
- {patientState.symptomsAsked ? '✅ ' : '2️⃣ '}
-                {isAr ? 'سؤال المريض عن الأعراض' : 'Ask About Symptoms'}
+ {patientState.symptomsAsked ? '✅ ': '2⃣ '}
+                {isAr ? 'سؤال المريض عن الأعراض': 'Ask About Symptoms'}
               </button>
 
               <button
                 type="button"
-                className={`ow-step-btn ${patientState.vitalsMeasured ? 'done' : ''}`}
+                className={`ow-step-btn ${patientState.vitalsMeasured ? 'done': ''}`}
                 onClick={() => {
                   if (!patientState.identityConfirmed) {
                     setFeedbackMsg(
                       isAr
- ? '⚠️ يرجى تأكيد هوية المريض أولاً قبل قياس العلامات الحيوية!'
- : '⚠️ Please confirm patient identity first before measuring vitals!',
+ ? '⚠ يرجى تأكيد هوية المريض أولاً قبل قياس العلامات الحيوية!'
+ : '⚠ Please confirm patient identity first before measuring vitals!',
                     );
                     return;
                   }
                   if (!hasVitalsTool && patient.id === 'patient-triage') {
                     setFeedbackMsg(
                       isAr
- ? '⚠️ التقط حقيبة العلامات الحيوية من مكتب الفرز أولاً لقياس علامات هذا المريض!'
- : '⚠️ Pick up the Vital Signs Kit from the Triage Desk first!',
+ ? '⚠ التقط حقيبة العلامات الحيوية من مكتب الفرز أولاً لقياس علامات هذا المريض!'
+ : '⚠ Pick up the Vital Signs Kit from the Triage Desk first!',
                     );
                     return;
                   }
@@ -232,19 +232,19 @@ export function OpenWorldPatientModal({
                   );
                 }}
               >
- {patientState.vitalsMeasured ? '✅ ' : '3️⃣ '}
-                {isAr ? 'قياس العلامات الحيوية الخمس' : 'Measure 5 Vital Signs'}
+ {patientState.vitalsMeasured ? '✅ ': '3⃣ '}
+                {isAr ? 'قياس العلامات الحيوية الخمس': 'Measure 5 Vital Signs'}
               </button>
 
               <button
                 type="button"
-                className={`ow-step-btn ${patientState.chartRecorded ? 'done' : ''}`}
+                className={`ow-step-btn ${patientState.chartRecorded ? 'done': ''}`}
                 onClick={() => {
                   if (!patientState.vitalsMeasured) {
                     setFeedbackMsg(
                       isAr
- ? '⚠️ قِس العلامات الحيوية أولاً قبل توثيق السجل التمريضي!'
- : '⚠️ Measure vital signs first before recording in the nursing chart!',
+ ? '⚠ قِس العلامات الحيوية أولاً قبل توثيق السجل التمريضي!'
+ : '⚠ Measure vital signs first before recording in the nursing chart!',
                     );
                     return;
                   }
@@ -256,13 +256,13 @@ export function OpenWorldPatientModal({
                   );
                 }}
               >
- {patientState.chartRecorded ? '✅ ' : '4️⃣ '}
-                {isAr ? 'توثيق نتائج التقييم بالسجل' : 'Record Assessment in Chart'}
+ {patientState.chartRecorded ? '✅ ': '4⃣ '}
+                {isAr ? 'توثيق نتائج التقييم بالسجل': 'Record Assessment in Chart'}
               </button>
 
               <button
                 type="button"
-                className={`ow-step-btn ${patientState.comfortProvided ? 'done' : ''}`}
+                className={`ow-step-btn ${patientState.comfortProvided ? 'done': ''}`}
                 onClick={() => {
                   onPatientAction(patient.id, 'provide_comfort');
                   setFeedbackMsg(
@@ -272,7 +272,7 @@ export function OpenWorldPatientModal({
                   );
                 }}
               >
- {patientState.comfortProvided ? '✅ ' : '5️⃣ '}
+ {patientState.comfortProvided ? '✅ ': '5⃣ '}
                 {isAr
                   ? patient.id === 'patient-deterioration'
                     ? 'تقديم الأكسجين المساند والوضعية الآمنة'
@@ -284,13 +284,13 @@ export function OpenWorldPatientModal({
 
               <button
                 type="button"
-                className={`ow-step-btn ow-escalate-btn ${patientState.escalatedToTeam ? 'done' : ''}`}
+                className={`ow-step-btn ow-escalate-btn ${patientState.escalatedToTeam ? 'done': ''}`}
                 onClick={() => {
                   if (!patientState.vitalsMeasured) {
                     setFeedbackMsg(
                       isAr
- ? '⚠️ قِس العلامات الحيوية أولاً لتقديم بلاغ سريري دقيق للفريق الطبي!'
- : '⚠️ Measure vital signs first to provide an accurate escalation report!',
+ ? '⚠ قِس العلامات الحيوية أولاً لتقديم بلاغ سريري دقيق للفريق الطبي!'
+ : '⚠ Measure vital signs first to provide an accurate escalation report!',
                     );
                     return;
                   }
@@ -302,18 +302,18 @@ export function OpenWorldPatientModal({
                   );
                 }}
               >
- {patientState.escalatedToTeam ? '✅ ' : ' '}
-                {isAr ? 'إبلاغ الفريق الطبي / تصعيد الحالة' : 'Notify Clinical Team / Escalate'}
+ {patientState.escalatedToTeam ? '✅ ': ' '}
+                {isAr ? 'إبلاغ الفريق الطبي / تصعيد الحالة': 'Notify Clinical Team / Escalate'}
               </button>
             </div>
           </section>
         </div>
 
         {/* Specialized Mission Actions for Radiology, Lab Specimen, or Medication Safety */}
-        {patient.id === 'patient-radiology' && (
+        {patient.id === 'patient-radiology'&& (
           <section className="ow-workflow-banner">
             <div>
-              <b>{isAr ? 'سير عمل الأشعة السينية (X-Ray Workflow):' : 'Radiology X-Ray Workflow:'}</b>
+              <b>{isAr ? 'سير عمل الأشعة السينية (X-Ray Workflow):': 'Radiology X-Ray Workflow:'}</b>
               <p>
                 {isAr
                   ? 'استلم ملف طلب الأشعة (#XR-204) الخاص بالمريض طارق وتوجه به إلى قسم الأشعة لتشغيل التصوير.'
@@ -332,15 +332,15 @@ export function OpenWorldPatientModal({
                 );
               }}
             >
-              <Icon name="fileText" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'استلام وحمل طلب الأشعة #XR-204' : 'Pick Up X-Ray Order #XR-204'}
+              <Icon name="fileText"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'استلام وحمل طلب الأشعة #XR-204': 'Pick Up X-Ray Order #XR-204'}
             </button>
           </section>
         )}
 
-        {patient.id === 'patient-lab' && (
+        {patient.id === 'patient-lab'&& (
           <section className="ow-workflow-banner">
             <div>
-              <b>{isAr ? 'سير عمل سحب العينة المعقمة للمعمل:' : 'Laboratory Specimen Collection:'}</b>
+              <b>{isAr ? 'سير عمل سحب العينة المعقمة للمعمل:': 'Laboratory Specimen Collection:'}</b>
               <p>
                 {isAr
                   ? 'تأكد من حمل عبوة العينة المعقمة (#LB-309) وتأكيد هوية المريضة سلمى قبل سحب العينة.'
@@ -354,16 +354,16 @@ export function OpenWorldPatientModal({
                 if (!patientState.identityConfirmed) {
                   setFeedbackMsg(
                     isAr
- ? '⚠️ أكد هوية المريضة سلمى أولاً قبل سحب العينة!'
- : '⚠️ Confirm patient Salma’s identity before collecting the specimen!',
+ ? '⚠ أكد هوية المريضة سلمى أولاً قبل سحب العينة!'
+ : '⚠ Confirm patient Salma’s identity before collecting the specimen!',
                   );
                   return;
                 }
                 if (!hasSterileContainer && !patientState.specimenCollected) {
                   setFeedbackMsg(
                     isAr
- ? '⚠️ يجب إحضار عبوة العينة المعقمة (#LB-309) من المعمل المركزي أولاً!'
- : '⚠️ You must bring Labeled Sterile Container #LB-309 from the Central Lab first!',
+ ? '⚠ يجب إحضار عبوة العينة المعقمة (#LB-309) من المعمل المركزي أولاً!'
+ : '⚠ You must bring Labeled Sterile Container #LB-309 from the Central Lab first!',
                   );
                   return;
                 }
@@ -389,18 +389,18 @@ export function OpenWorldPatientModal({
         {patient.medicationOrder && (
           <section className="ow-med-safety-box">
             <h3>
-              <Icon name="pill" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
+              <Icon name="pill"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
               {isAr
                 ? 'التحقق من سلامة الدواء والحقوق الخمسة (Medication Safety Check)'
                 : 'Medication Administration & 5-Rights Safety Verification'}
             </h3>
             <div className="ow-med-order-summary">
               <span>
-                <b>{isAr ? 'الأمر الأولي:' : 'Initial Order:'}</b>{' '}
+                <b>{isAr ? 'الأمر الأولي:': 'Initial Order:'}</b>{' '}
                 {pick(patient.medicationOrder.initialMedication, lang)} ({patient.medicationOrder.initialDose})
               </span>
               <span>
-                <b>{isAr ? 'الطريق والوقت:' : 'Route & Time:'}</b>{' '}
+                <b>{isAr ? 'الطريق والوقت:': 'Route & Time:'}</b>{' '}
                 {pick(patient.medicationOrder.initialRoute, lang)} • {patient.medicationOrder.scheduledTime}
               </span>
             </div>
@@ -431,7 +431,7 @@ export function OpenWorldPatientModal({
                 <p className="ow-safe-order-line">
  ✅{' '}
                   <b>
-                    {isAr ? 'الأمر البديل المعتمد:' : 'Approved Safe Alternative:'}{' '}
+                    {isAr ? 'الأمر البديل المعتمد:': 'Approved Safe Alternative:'}{' '}
                     {pick(patient.medicationOrder.safeAlternativeMedication, lang)}
                   </b>{' '}
                   ({patient.medicationOrder.safeAlternativeDose})
@@ -443,7 +443,7 @@ export function OpenWorldPatientModal({
                       checked={fiveRightsChecked.rightPatient}
                       onChange={() => toggleRight('rightPatient')}
                     />
-                    {isAr ? 'المريض الصحيح (PT-412 محمود درويش)' : 'Right Patient (PT-412 Mahmoud Darwish)'}
+                    {isAr ? 'المريض الصحيح (PT-412 محمود درويش)': 'Right Patient (PT-412 Mahmoud Darwish)'}
                   </label>
                   <label>
                     <input
@@ -451,7 +451,7 @@ export function OpenWorldPatientModal({
                       checked={fiveRightsChecked.rightDrug}
                       onChange={() => toggleRight('rightDrug')}
                     />
-                    {isAr ? 'الدواء الآمن الصحيح (أزيثروميسين — خالٍ من البنسلين)' : 'Right Drug (Azithromycin — Non-Penicillin)'}
+                    {isAr ? 'الدواء الآمن الصحيح (أزيثروميسين — خالٍ من البنسلين)': 'Right Drug (Azithromycin — Non-Penicillin)'}
                   </label>
                   <label>
                     <input
@@ -459,7 +459,7 @@ export function OpenWorldPatientModal({
                       checked={fiveRightsChecked.rightDose}
                       onChange={() => toggleRight('rightDose')}
                     />
-                    {isAr ? 'الجرعة الصحيحة (500 ملجم)' : 'Right Dose (500 mg)'}
+                    {isAr ? 'الجرعة الصحيحة (500 ملجم)': 'Right Dose (500 mg)'}
                   </label>
                   <label>
                     <input
@@ -467,7 +467,7 @@ export function OpenWorldPatientModal({
                       checked={fiveRightsChecked.rightRoute}
                       onChange={() => toggleRight('rightRoute')}
                     />
-                    {isAr ? 'طريق الإعطاء الصحيح (فموي PO)' : 'Right Route (Oral PO)'}
+                    {isAr ? 'طريق الإعطاء الصحيح (فموي PO)': 'Right Route (Oral PO)'}
                   </label>
                   <label>
                     <input
@@ -475,7 +475,7 @@ export function OpenWorldPatientModal({
                       checked={fiveRightsChecked.rightTime}
                       onChange={() => toggleRight('rightTime')}
                     />
-                    {isAr ? 'الوقت والتوثيق الصحيح' : 'Right Time & Documentation'}
+                    {isAr ? 'الوقت والتوثيق الصحيح': 'Right Time & Documentation'}
                   </label>
                 </div>
 
@@ -487,16 +487,16 @@ export function OpenWorldPatientModal({
                     if (!hasSafeMed) {
                       setFeedbackMsg(
                         isAr
- ? '⚠️ توجه إلى الصيدلية أولاً واستلم عبوة الأزيثروميسين الآمنة!'
- : '⚠️ Visit the Hospital Pharmacy first and pick up the safe Azithromycin package!',
+ ? '⚠ توجه إلى الصيدلية أولاً واستلم عبوة الأزيثروميسين الآمنة!'
+ : '⚠ Visit the Hospital Pharmacy first and pick up the safe Azithromycin package!',
                       );
                       return;
                     }
                     if (!allFiveRightsVerified) {
                       setFeedbackMsg(
                         isAr
- ? '⚠️ يرجى التأشير على جميع بنود الحقوق الخمسة (5 Rights) قبل تسجيل الإعطاء!'
- : '⚠️ Please check all 5 Rights verification boxes before recording administration!',
+ ? '⚠ يرجى التأشير على جميع بنود الحقوق الخمسة (5 Rights) قبل تسجيل الإعطاء!'
+ : '⚠ Please check all 5 Rights verification boxes before recording administration!',
                       );
                       return;
                     }
@@ -579,28 +579,28 @@ export function OpenWorldWorkstationModal({
     .filter(Boolean);
 
   return (
-    <div className="ow-modal-backdrop" role="dialog" aria-modal="true">
-      <div className="ow-clinical-modal" dir={isAr ? 'rtl' : 'ltr'}>
+    <div className="ow-modal-backdrop"role="dialog"aria-modal="true">
+      <div className="ow-clinical-modal"dir={isAr ? 'rtl': 'ltr'}>
         <header className="ow-modal-head">
           <div>
             <span className="ow-sim-badge">
               {isAr
- ? '⚠️ محطة عمل تدريبية محاكاة — لأغراض التعلم فقط'
- : '⚠️ SIMULATED CLINICAL WORKSTATION — EDUCATIONAL USE ONLY'}
+ ? '⚠ محطة عمل تدريبية محاكاة — لأغراض التعلم فقط'
+ : '⚠ SIMULATED CLINICAL WORKSTATION — EDUCATIONAL USE ONLY'}
             </span>
             <h2>
               {workstation.icon} {pick(workstation.name, lang)}
             </h2>
             <p className="ow-room-sub">{pick(workstation.promptLabel, lang)}</p>
           </div>
-          <button type="button" className="ow-close" onClick={onClose} aria-label="Close">
+          <button type="button"className="ow-close"onClick={onClose} aria-label="Close">
             ×
           </button>
         </header>
 
         {/* Equipment Pickup & Placement Bar */}
         <section className="ow-modal-card">
-          <h3>{isAr ? 'المعدات والمستلزمات المتاحة في هذه المحطة' : 'Equipment & Supplies at This Station'}</h3>
+          <h3>{isAr ? 'المعدات والمستلزمات المتاحة في هذه المحطة': 'Equipment & Supplies at This Station'}</h3>
           <div className="ow-eq-list">
             {availableEquipmentHere.map((eq) => {
               const isCarried = carriedItemId === eq.id;
@@ -614,7 +614,7 @@ export function OpenWorldWorkstationModal({
                   </div>
                   <button
                     type="button"
-                    className={`ow-step-btn ${isCarried ? 'done' : ''}`}
+                    className={`ow-step-btn ${isCarried ? 'done': ''}`}
                     onClick={() => {
                       onPickUpEquipment(eq.id);
                       setWsNotice(
@@ -640,7 +640,7 @@ export function OpenWorldWorkstationModal({
           {carriedDef && (
             <div className="ow-place-strip">
               <span>
-                {isAr ? 'المعدة المحمولة حالياً:' : 'Currently carrying:'}{' '}
+                {isAr ? 'المعدة المحمولة حالياً:': 'Currently carrying:'}{' '}
                 <b>
                   {carriedDef.icon} {pick(carriedDef.shortLabel, lang)}
                 </b>
@@ -653,18 +653,18 @@ export function OpenWorldWorkstationModal({
                   setWsNotice(
                     isAr
                       ? `تم وضع «${carriedDef.shortLabel.ar}» في هذه المحطة.`
-                      : `Placed "${carriedDef.shortLabel.en}" at this workstation.`,
+                      : `Placed "${carriedDef.shortLabel.en}"at this workstation.`,
                   );
                 }}
               >
-                <Icon name="download" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'وضع المعدة هنا' : 'Place Item Here'}
+                <Icon name="download"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'وضع المعدة هنا': 'Place Item Here'}
               </button>
             </div>
           )}
 
           {placedHere.length > 0 && (
             <div className="ow-placed-tags">
-              <small>{isAr ? 'معدات موضوعة هنا:' : 'Items placed here:'}</small>
+              <small>{isAr ? 'معدات موضوعة هنا:': 'Items placed here:'}</small>
               {placedHere.map((eq) =>
                 eq ? (
                   <span key={eq.id} className="ow-tag-pill">
@@ -677,9 +677,9 @@ export function OpenWorldWorkstationModal({
         </section>
 
         {/* Specialized Department Workflows */}
-        {workstation.kind === 'xray_console' && (
+        {workstation.kind === 'xray_console'&& (
           <section className="ow-modal-card">
-            <h3>{isAr ? 'عارض أشعة الصدر المحاكى (Simulated Chest X-Ray Viewer)' : 'Simulated Chest Radiography Console'}</h3>
+            <h3>{isAr ? 'عارض أشعة الصدر المحاكى (Simulated Chest X-Ray Viewer)': 'Simulated Chest Radiography Console'}</h3>
             <p>
               {isAr
                 ? 'المريض المطلوب: طارق المنصور (PT-204) • رقم الطلب: #XR-204'
@@ -690,14 +690,14 @@ export function OpenWorldWorkstationModal({
               className="ow-primary"
               onClick={() => {
                 const hasOrder =
-                  carriedItemId === 'eq-xray-request-chart' ||
+                  carriedItemId === 'eq-xray-request-chart'||
                   inventory.includes('eq-xray-request-chart') ||
                   (placedItems['ws-xray-console'] || []).includes('eq-xray-request-chart');
                 if (!hasOrder && !workflowFlags.xrayStudyReady) {
                   setWsNotice(
                     isAr
- ? '⚠️ خطأ في التحقق: يجب استلام وإحضار ملف طلب الأشعة (#XR-204) الخاص بالمريض طارق المنصور أولاً!'
- : '⚠️ Validation Error: You must bring Patient Tariq’s X-Ray Requisition Chart (#XR-204) first!',
+ ? '⚠ خطأ في التحقق: يجب استلام وإحضار ملف طلب الأشعة (#XR-204) الخاص بالمريض طارق المنصور أولاً!'
+ : '⚠ Validation Error: You must bring Patient Tariq’s X-Ray Requisition Chart (#XR-204) first!',
                   );
                   return;
                 }
@@ -720,26 +720,26 @@ export function OpenWorldWorkstationModal({
 
             {workflowFlags.xrayStudyReady && (
               <div className="ow-xray-viewer">
-                <svg viewBox="0 0 360 220" className="ow-xray-svg" role="img" aria-label="Educational Mock Chest X-Ray">
-                  <rect width="360" height="220" rx="12" fill="#090d16" />
-                  <text x="14" y="22" fill="#38bdf8" fontSize="10" fontWeight="bold">
+                <svg viewBox="0 0 360 220"className="ow-xray-svg"role="img"aria-label="Educational Mock Chest X-Ray">
+                  <rect width="360"height="220"rx="12"fill="#090d16"/>
+                  <text x="14"y="22"fill="#38bdf8"fontSize="10"fontWeight="bold">
                     EDUCATIONAL SIMULATION ONLY • NOT FOR CLINICAL DIAGNOSIS • PT-204 (#XR-204)
                   </text>
                   {/* Simulated Thoracic Cage & Lungs */}
-                  <ellipse cx="140" cy="115" rx="46" ry="68" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-                  <ellipse cx="220" cy="115" rx="46" ry="68" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-                  <rect x="175" y="45" width="10" height="145" rx="4" fill="#94a3b8" opacity="0.65" />
+                  <ellipse cx="140"cy="115"rx="46"ry="68"fill="#1e293b"stroke="#64748b"strokeWidth="2"/>
+                  <ellipse cx="220"cy="115"rx="46"ry="68"fill="#1e293b"stroke="#64748b"strokeWidth="2"/>
+                  <rect x="175"y="45"width="10"height="145"rx="4"fill="#94a3b8"opacity="0.65"/>
                   {/* Rib arcs */}
                   {[68, 88, 108, 128, 148].map((ry, idx) => (
-                    <g key={idx} stroke="#94a3b8" strokeWidth="2" opacity="0.45" fill="none">
+                    <g key={idx} stroke="#94a3b8"strokeWidth="2"opacity="0.45"fill="none">
                       <path d={`M 98 ${ry} Q 140 ${ry - 10} 175 ${ry}`} />
                       <path d={`M 185 ${ry} Q 220 ${ry - 10} 262 ${ry}`} />
                     </g>
                   ))}
                   {/* Simulated Right Lower Lobe Consolidation */}
-                  <ellipse cx="132" cy="148" rx="32" ry="24" fill="#f8fafc" opacity="0.58" />
-                  <circle cx="132" cy="148" r="28" fill="none" stroke="#f59e0b" strokeWidth="2" strokeDasharray="4 3" />
-                  <text x="18" y="204" fill="#fbbf24" fontSize="11" fontWeight="bold">
+                  <ellipse cx="132"cy="148"rx="32"ry="24"fill="#f8fafc"opacity="0.58"/>
+                  <circle cx="132"cy="148"r="28"fill="none"stroke="#f59e0b"strokeWidth="2"strokeDasharray="4 3"/>
+                  <text x="18"y="204"fill="#fbbf24"fontSize="11"fontWeight="bold">
                     {isAr
                       ? 'النتيجة المحاكاة: تكثف بالفص السفلي الأيمن (التهاب رئوي بكتيري فصي)'
                       : 'SIMULATED FINDING: Right Lower Lobe Consolidation (Bacterial Pneumonia)'}
@@ -750,9 +750,9 @@ export function OpenWorldWorkstationModal({
           </section>
         )}
 
-        {workstation.kind === 'lab_analyzer' && (
+        {workstation.kind === 'lab_analyzer'&& (
           <section className="ow-modal-card">
-            <h3>{isAr ? 'وحدة تحليل العينات والمزرعة البكتيرية (AST)' : 'Specimen Receiving & Bacterial Susceptibility (AST)'}</h3>
+            <h3>{isAr ? 'وحدة تحليل العينات والمزرعة البكتيرية (AST)': 'Specimen Receiving & Bacterial Susceptibility (AST)'}</h3>
             <p>
               {isAr
                 ? 'المريضة المطلوبة: سلمى الكيلاني (PT-309) • كود العينة: #LB-309'
@@ -763,15 +763,15 @@ export function OpenWorldWorkstationModal({
               className="ow-primary"
               onClick={() => {
                 const hasCollectedSample =
-                  carriedItemId === 'eq-collected-specimen' ||
+                  carriedItemId === 'eq-collected-specimen'||
                   inventory.includes('eq-collected-specimen') ||
                   Boolean(patientStates['patient-lab']?.specimenCollected);
 
                 if (!hasCollectedSample) {
                   setWsNotice(
                     isAr
- ? '⚠️ رفض استلام: يجب سحب العينة المعقمة (#LB-309) من المريضة سلمى الكيلاني (PT-309) أولاً قبل تسليمها للمعمل!'
- : '⚠️ Validation Rejected: You must collect Specimen #LB-309 from patient Salma Al-Kilani (PT-309) first!',
+ ? '⚠ رفض استلام: يجب سحب العينة المعقمة (#LB-309) من المريضة سلمى الكيلاني (PT-309) أولاً قبل تسليمها للمعمل!'
+ : '⚠ Validation Rejected: You must collect Specimen #LB-309 from patient Salma Al-Kilani (PT-309) first!',
                   );
                   return;
                 }
@@ -794,15 +794,15 @@ export function OpenWorldWorkstationModal({
 
             {workflowFlags.labResultReviewed && (
               <div className="ow-lab-report">
-                <b>{isAr ? 'تقرير الحساسية البكتيرية المحاكى (AST — PT-309):' : 'Simulated AST Culture Report (PT-309):'}</b>
+                <b>{isAr ? 'تقرير الحساسية البكتيرية المحاكى (AST — PT-309):': 'Simulated AST Culture Report (PT-309):'}</b>
                 <ul>
                   <li>
                     <span>Amoxicillin / Ampicillin:</span>{' '}
-                    <b className="ow-res-r">{isAr ? 'مقاوم (Resistant - R)' : 'Resistant (R)'}</b>
+                    <b className="ow-res-r">{isAr ? 'مقاوم (Resistant - R)': 'Resistant (R)'}</b>
                   </li>
                   <li>
                     <span>Nitrofurantoin / Fosfomycin:</span>{' '}
- <b className="ow-res-s">{isAr ? 'حساس وموجّه (Susceptible - S ✓)' : 'Susceptible (S ✓)'}</b>
+ <b className="ow-res-s">{isAr ? 'حساس وموجّه (Susceptible - S ✓)': 'Susceptible (S ✓)'}</b>
                   </li>
                 </ul>
               </div>
@@ -810,22 +810,22 @@ export function OpenWorldWorkstationModal({
           </section>
         )}
 
-        {workstation.kind === 'treatment_table' && (
+        {workstation.kind === 'treatment_table'&& (
           <section className="ow-modal-card">
-            <h3>{isAr ? 'تجهيز وتعقيم منطقة العلاج' : 'Prepare & Disinfect Sterile Treatment Area'}</h3>
+            <h3>{isAr ? 'تجهيز وتعقيم منطقة العلاج': 'Prepare & Disinfect Sterile Treatment Area'}</h3>
             <button
               type="button"
               className="ow-primary"
               onClick={() => {
                 const hasTray =
-                  carriedItemId === 'eq-sterile-dressing-kit' ||
+                  carriedItemId === 'eq-sterile-dressing-kit'||
                   inventory.includes('eq-sterile-dressing-kit') ||
                   (placedItems['ws-treatment-table'] || []).includes('eq-sterile-dressing-kit');
                 if (!hasTray && !workflowFlags.treatmentAreaDisinfected) {
                   setWsNotice(
                     isAr
- ? '⚠️ أحضر صينية التعقيم والضماد من غرفة المستلزمات الطبية أولاً!'
- : '⚠️ Bring the Sterile Antiseptic & Dressing Tray from the Medical Supply Room first!',
+ ? '⚠ أحضر صينية التعقيم والضماد من غرفة المستلزمات الطبية أولاً!'
+ : '⚠ Bring the Sterile Antiseptic & Dressing Tray from the Medical Supply Room first!',
                   );
                   return;
                 }
@@ -848,22 +848,22 @@ export function OpenWorldWorkstationModal({
           </section>
         )}
 
-        {workstation.kind === 'er_supply_cart' && (
+        {workstation.kind === 'er_supply_cart'&& (
           <section className="ow-modal-card">
-            <h3>{isAr ? 'إعادة تموين عربة مستلزمات الطوارئ' : 'Restock Emergency Department Supply Cart'}</h3>
+            <h3>{isAr ? 'إعادة تموين عربة مستلزمات الطوارئ': 'Restock Emergency Department Supply Cart'}</h3>
             <button
               type="button"
               className="ow-primary"
               onClick={() => {
                 const hasBox =
-                  carriedItemId === 'eq-supply-box' ||
+                  carriedItemId === 'eq-supply-box'||
                   inventory.includes('eq-supply-box') ||
                   (placedItems['ws-er-supply-cart'] || []).includes('eq-supply-box');
                 if (!hasBox && !workflowFlags.erSuppliesRestocked) {
                   setWsNotice(
                     isAr
- ? '⚠️ التقط صندوق المستلزمات التمريضية من غرفة الإمدادات أولاً!'
- : '⚠️ Pick up the Nursing Medical Supply Box from the Supply Room first!',
+ ? '⚠ التقط صندوق المستلزمات التمريضية من غرفة الإمدادات أولاً!'
+ : '⚠ Pick up the Nursing Medical Supply Box from the Supply Room first!',
                   );
                   return;
                 }
@@ -886,9 +886,9 @@ export function OpenWorldWorkstationModal({
           </section>
         )}
 
-        {workstation.kind === 'triage_desk' && (
+        {workstation.kind === 'triage_desk'&& (
           <section className="ow-modal-card">
-            <h3>{isAr ? 'تأكيد استجابة فريق الطوارئ السريعة' : 'Emergency Rapid Response Team Console'}</h3>
+            <h3>{isAr ? 'تأكيد استجابة فريق الطوارئ السريعة': 'Emergency Rapid Response Team Console'}</h3>
             <button
               type="button"
               className="ow-primary"
@@ -897,8 +897,8 @@ export function OpenWorldWorkstationModal({
                 if (!ptCrit?.vitalsMeasured || !ptCrit?.escalatedToTeam) {
                   setWsNotice(
                     isAr
- ? '⚠️ افحص المريض الحرج كريم عبد الله (PT-602) وقس علاماته وصعّد الحالة من سريره أولاً!'
- : '⚠️ Assess critical patient Karim Abdullah (PT-602) and escalate from his bedside first!',
+ ? '⚠ افحص المريض الحرج كريم عبد الله (PT-602) وقس علاماته وصعّد الحالة من سريره أولاً!'
+ : '⚠ Assess critical patient Karim Abdullah (PT-602) and escalate from his bedside first!',
                   );
                   return;
                 }
@@ -921,19 +921,19 @@ export function OpenWorldWorkstationModal({
           </section>
         )}
 
-        {workstation.kind === 'nursing_station' && (
+        {workstation.kind === 'nursing_station'&& (
           <section className="ow-modal-card">
-            <h3>{isAr ? 'عمليات محطة التمريض المركزية وتسليم المناوبة (SBAR)' : 'Central Nursing Station & SBAR Shift Handover'}</h3>
+            <h3>{isAr ? 'عمليات محطة التمريض المركزية وتسليم المناوبة (SBAR)': 'Central Nursing Station & SBAR Shift Handover'}</h3>
             <div className="ow-action-btn-group">
               <button
                 type="button"
-                className={`ow-step-btn ${workflowFlags.xrayReportedToClinician ? 'done' : ''}`}
+                className={`ow-step-btn ${workflowFlags.xrayReportedToClinician ? 'done': ''}`}
                 onClick={() => {
                   if (!workflowFlags.xrayStudyReady) {
                     setWsNotice(
                       isAr
- ? '⚠️ يجب إتمام تصوير أشعة الصدر (#XR-204) في قسم الأشعة أولاً قبل إبلاغ الطبيب!'
- : '⚠️ Complete the Chest X-Ray study (#XR-204) in Radiology first!',
+ ? '⚠ يجب إتمام تصوير أشعة الصدر (#XR-204) في قسم الأشعة أولاً قبل إبلاغ الطبيب!'
+ : '⚠ Complete the Chest X-Ray study (#XR-204) in Radiology first!',
                     );
                     return;
                   }
@@ -945,19 +945,19 @@ export function OpenWorldWorkstationModal({
                   );
                 }}
               >
- {workflowFlags.xrayReportedToClinician ? '✅ ' : ' '}
-                {isAr ? 'إبلاغ الطبيب بنتيجة أشعة الصدر (#XR-204)' : 'Report Chest X-Ray Result (#XR-204) to Clinician'}
+ {workflowFlags.xrayReportedToClinician ? '✅ ': ' '}
+                {isAr ? 'إبلاغ الطبيب بنتيجة أشعة الصدر (#XR-204)': 'Report Chest X-Ray Result (#XR-204) to Clinician'}
               </button>
 
               <button
                 type="button"
-                className={`ow-step-btn ${workflowFlags.restockLoggedAtStation ? 'done' : ''}`}
+                className={`ow-step-btn ${workflowFlags.restockLoggedAtStation ? 'done': ''}`}
                 onClick={() => {
                   if (!workflowFlags.erSuppliesRestocked) {
                     setWsNotice(
                       isAr
- ? '⚠️ سلّم صندوق المستلزمات إلى عربة الطوارئ أولاً قبل التوثيق!'
- : '⚠️ Deliver the Supply Box to the ER Supply Cart first before logging!',
+ ? '⚠ سلّم صندوق المستلزمات إلى عربة الطوارئ أولاً قبل التوثيق!'
+ : '⚠ Deliver the Supply Box to the ER Supply Cart first before logging!',
                     );
                     return;
                   }
@@ -969,20 +969,20 @@ export function OpenWorldWorkstationModal({
                   );
                 }}
               >
- {workflowFlags.restockLoggedAtStation ? '✅ ' : ' '}
-                {isAr ? 'توثيق إعادة تموين المستلزمات التمريضية' : 'Log Nursing Supply Restock Completion'}
+ {workflowFlags.restockLoggedAtStation ? '✅ ': ' '}
+                {isAr ? 'توثيق إعادة تموين المستلزمات التمريضية': 'Log Nursing Supply Restock Completion'}
               </button>
 
               <button
                 type="button"
-                className={`ow-step-btn ${workflowFlags.deteriorationAlertedAtStation ? 'done' : ''}`}
+                className={`ow-step-btn ${workflowFlags.deteriorationAlertedAtStation ? 'done': ''}`}
                 onClick={() => {
                   const ptCrit = patientStates['patient-deterioration'];
                   if (!ptCrit?.vitalsMeasured || !ptCrit?.escalatedToTeam) {
                     setWsNotice(
                       isAr
- ? '⚠️ قيّم المريض كريم عبد الله (PT-602) وصعّد حالته من سريره أولاً!'
- : '⚠️ Assess patient Karim Abdullah (PT-602) and escalate at bedside first!',
+ ? '⚠ قيّم المريض كريم عبد الله (PT-602) وصعّد حالته من سريره أولاً!'
+ : '⚠ Assess patient Karim Abdullah (PT-602) and escalate at bedside first!',
                     );
                     return;
                   }
@@ -994,22 +994,22 @@ export function OpenWorldWorkstationModal({
                   );
                 }}
               >
- {workflowFlags.deteriorationAlertedAtStation ? '✅ ' : ' '}
-                {isAr ? 'توثيق تصعيد الحالة الحرجة (PT-602)' : 'Document Critical Escalation (PT-602)'}
+ {workflowFlags.deteriorationAlertedAtStation ? '✅ ': ' '}
+                {isAr ? 'توثيق تصعيد الحالة الحرجة (PT-602)': 'Document Critical Escalation (PT-602)'}
               </button>
 
               <button
                 type="button"
-                className={`ow-step-btn ${workflowFlags.sbarHandoverCompleted ? 'done' : ''}`}
+                className={`ow-step-btn ${workflowFlags.sbarHandoverCompleted ? 'done': ''}`}
                 onClick={() => {
                   const hasBinder =
-                    carriedItemId === 'eq-sbar-handover-binder' ||
+                    carriedItemId === 'eq-sbar-handover-binder'||
                     inventory.includes('eq-sbar-handover-binder');
                   if (!hasBinder) {
                     setWsNotice(
                       isAr
- ? '⚠️ التقط سجل تسليم المناوبة التمريضية (SBAR Binder) من المحطة أولاً!'
- : '⚠️ Pick up the SBAR Shift Handover Binder at the station first!',
+ ? '⚠ التقط سجل تسليم المناوبة التمريضية (SBAR Binder) من المحطة أولاً!'
+ : '⚠ Pick up the SBAR Shift Handover Binder at the station first!',
                     );
                     return;
                   }
@@ -1021,13 +1021,13 @@ export function OpenWorldWorkstationModal({
                   );
                 }}
               >
- {workflowFlags.sbarHandoverCompleted ? '✅ ' : ' '}
-                {isAr ? 'إتمام تسليم المناوبة التمريضية الشامل (SBAR)' : 'Complete Full SBAR Nursing Shift Handover'}
+ {workflowFlags.sbarHandoverCompleted ? '✅ ': ' '}
+                {isAr ? 'إتمام تسليم المناوبة التمريضية الشامل (SBAR)': 'Complete Full SBAR Nursing Shift Handover'}
               </button>
             </div>
 
             <div className="ow-sbar-summary">
-              <b>{isAr ? 'ملخص حالات المرضى بالمناوبة:' : 'Shift Patient Status Overview:'}</b>
+              <b>{isAr ? 'ملخص حالات المرضى بالمناوبة:': 'Shift Patient Status Overview:'}</b>
               <div className="ow-sbar-grid">
                 {HOSPITAL_PATIENTS.map((p) => {
                   const st = patientStates[p.id];
@@ -1062,8 +1062,8 @@ export function OpenWorldStaffModal({
 }) {
   const isAr = lang === 'ar';
   return (
-    <div className="ow-modal-backdrop" role="dialog" aria-modal="true">
-      <div className="ow-clinical-modal ow-staff-modal" dir={isAr ? 'rtl' : 'ltr'}>
+    <div className="ow-modal-backdrop"role="dialog"aria-modal="true">
+      <div className="ow-clinical-modal ow-staff-modal"dir={isAr ? 'rtl': 'ltr'}>
         <header className="ow-modal-head">
           <div>
             <span className="ow-sim-badge">{pick(staff.roleTitle, lang)}</span>
@@ -1071,13 +1071,13 @@ export function OpenWorldStaffModal({
               {staff.icon} {pick(staff.name, lang)}
             </h2>
           </div>
-          <button type="button" className="ow-close" onClick={onClose} aria-label="Close">
+          <button type="button"className="ow-close"onClick={onClose} aria-label="Close">
             ×
           </button>
         </header>
         <p className="ow-staff-quote">{pick(staff.greeting, lang)}</p>
-        <button type="button" className="ow-primary" onClick={onClose}>
-          {isAr ? 'متابعة المناوبة' : 'Continue Shift'}
+        <button type="button"className="ow-primary"onClick={onClose}>
+          {isAr ? 'متابعة المناوبة': 'Continue Shift'}
         </button>
       </div>
     </div>

@@ -136,7 +136,7 @@ function renderSmartOptionIcon(iconProp?: string, val?: string, size = 20) {
     : isWarn
       ? 'rgba(245, 158, 11, 0.12)'
       : 'rgba(16, 185, 129, 0.1)';
-  const fg = isDanger ? '#dc2626' : isWarn ? '#d97706' : '#059669';
+  const fg = isDanger ? '#dc2626': isWarn ? '#d97706': '#059669';
 
   return (
     <span
@@ -171,7 +171,7 @@ export function parseSmartOptionText(
   const trimmedVal = String(val ?? '').trim();
   const cleanedRaw = cleanText(rawLabel);
 
-  // If rawLabel is identical to a known role key (like "super_admin" or "pharmacy_owner")
+  // If rawLabel is identical to a known role key (like "super_admin"or "pharmacy_owner")
   if (HUMAN_ROLE_FALLBACKS[trimmedVal] && (cleanedRaw === trimmedVal || !cleanedRaw)) {
     const fb = HUMAN_ROLE_FALLBACKS[trimmedVal];
     return {
@@ -187,7 +187,7 @@ export function parseSmartOptionText(
   if (HUMAN_ROLE_FALLBACKS[trimmedVal]) {
     const fb = HUMAN_ROLE_FALLBACKS[trimmedVal];
     const dashParts = cleanedRaw.split(/\s+—\s+|\s+-\s+/);
-    const bodyText = dashParts.length > 1 ? dashParts.slice(1).join(' — ') : cleanedRaw;
+    const bodyText = dashParts.length > 1 ? dashParts.slice(1).join('— ') : cleanedRaw;
     const parenMatch = bodyText.match(/^(.+?)\s*\((.+)\)$/);
     if (parenMatch) {
       return {
@@ -207,14 +207,14 @@ export function parseSmartOptionText(
     };
   }
 
-  // Generic intelligent splitting for "PREFIX — Title (Description)" or "Title (Description)"
+  // Generic intelligent splitting for "PREFIX — Title (Description)"or "Title (Description)"
   let badge = groupBadge;
   let working = cleanedRaw;
-  if (working.includes(' — ')) {
-    const parts = working.split(' — ');
+  if (working.includes('— ')) {
+    const parts = working.split('— ');
     if (parts[0].length <= 22 && /^[A-Z0-9_\s/-]+$/.test(parts[0].trim())) {
       badge = parts[0].trim();
-      working = parts.slice(1).join(' — ').trim();
+      working = parts.slice(1).join('— ').trim();
     }
   }
 
@@ -302,13 +302,13 @@ export default function SmartChoiceSelect({
         style={{
           ...style,
           opacity: disabled ? 0.6 : 1,
-          cursor: disabled ? 'not-allowed' : 'pointer',
+          cursor: disabled ? 'not-allowed': 'pointer',
         }}
       >
         <div className="dawaya-smart-select-value">
           {selectedOption ? (
             <>
-              <CleanUiIcon name={resolvedTriggerIcon} size={17} color="#059669" />
+              <CleanUiIcon name={resolvedTriggerIcon} size={17} color="#059669"/>
               <span className="dawaya-smart-select-text">{cleanText(selectedOption.label)}</span>
               {selectedOption.badge && (
                 <span
@@ -331,7 +331,7 @@ export default function SmartChoiceSelect({
             <span className="dawaya-smart-select-placeholder">{cleanText(placeholder)}</span>
           )}
         </div>
-        <span className="dawaya-smart-select-arrow" aria-hidden="true">
+        <span className="dawaya-smart-select-arrow"aria-hidden="true">
           <svg
             width="16"
             height="16"
@@ -342,7 +342,7 @@ export default function SmartChoiceSelect({
             strokeLinecap="round"
             strokeLinejoin="round"
           >
-            <polyline points="6 9 12 15 18 9" />
+            <polyline points="6 9 12 15 18 9"/>
           </svg>
         </span>
       </button>
@@ -354,8 +354,8 @@ export default function SmartChoiceSelect({
           role="dialog"
           aria-modal="true"
         >
-          <div className="dawaya-smart-select-sheet" onClick={(e) => e.stopPropagation()}>
-            <div className="dawaya-smart-select-handle" />
+          <div className="dawaya-smart-select-sheet"onClick={(e) => e.stopPropagation()}>
+            <div className="dawaya-smart-select-handle"/>
             <div className="dawaya-smart-select-header">
               <div>
                 <h3 className="dawaya-smart-select-title">{cleanText(modalTitle)}</h3>
@@ -372,14 +372,14 @@ export default function SmartChoiceSelect({
                 onClick={() => setIsOpen(false)}
                 aria-label="Close"
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                  <path d="M18 6L6 18M6 6l12 12" />
+                <svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2.5"strokeLinecap="round">
+                  <path d="M18 6L6 18M6 6l12 12"/>
                 </svg>
               </button>
             </div>
 
             {normalizedOptions.length > 6 && (
-              <div style={{ marginBottom: '12px' }}>
+              <div style={{ marginBottom: '12px'}}>
                 <input
                   type="search"
                   value={searchQuery}
@@ -419,10 +419,10 @@ export default function SmartChoiceSelect({
                       key={`${opt.value}-${opt.label}`}
                       type="button"
                       disabled={opt.disabled}
-                      className={`dawaya-choice-card ${isSelected ? 'selected' : ''}`}
+                      className={`dawaya-choice-card ${isSelected ? 'selected': ''}`}
                       style={{
                         opacity: opt.disabled ? 0.5 : 1,
-                        cursor: opt.disabled ? 'not-allowed' : 'pointer',
+                        cursor: opt.disabled ? 'not-allowed': 'pointer',
                       }}
                       onClick={() => {
                         if (opt.disabled) return;
@@ -469,7 +469,7 @@ export default function SmartChoiceSelect({
                                     background: isSelected
                                       ? 'rgba(16, 185, 129, 0.2)'
                                       : 'rgba(15, 23, 42, 0.07)',
-                                    color: isSelected ? '#047857' : '#334155',
+                                    color: isSelected ? '#047857': '#334155',
                                   }}
                                 >
                                   {cleanText(opt.badge)}
@@ -493,13 +493,13 @@ export default function SmartChoiceSelect({
                           </div>
                         </div>
                         {isSelected ? (
-                          <span className="dawaya-choice-check" aria-hidden="true">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                              <polyline points="20 6 9 17 4 12" />
+                          <span className="dawaya-choice-check"aria-hidden="true">
+                            <svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="3"strokeLinecap="round"strokeLinejoin="round">
+                              <polyline points="20 6 9 17 4 12"/>
                             </svg>
                           </span>
                         ) : (
-                          <span className="dawaya-choice-uncheck" />
+                          <span className="dawaya-choice-uncheck"/>
                         )}
                       </div>
                     </button>
@@ -516,7 +516,7 @@ export default function SmartChoiceSelect({
 
 function flattenChildrenText(node: React.ReactNode): string {
   if (node === null || node === undefined || typeof node === 'boolean') return '';
-  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (typeof node === 'string'|| typeof node === 'number') return String(node);
   if (Array.isArray(node)) return node.map(flattenChildrenText).join('');
   if (React.isValidElement(node)) {
     const el = node as React.ReactElement<{ children?: React.ReactNode }>;

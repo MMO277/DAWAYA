@@ -17,7 +17,7 @@ export default function QRBlock({ id, name }: { id: string; name: string }) {
     QRCode.toDataURL(fullUrl, {
       width: 150,
       margin: 1,
-      color: { dark: '#101E36', light: '#FFFFFF' },
+      color: { dark: '#101E36', light: '#FFFFFF'},
     })
       .then((url) => {
         if (active) setQrDataUrl(url);
@@ -45,8 +45,8 @@ export default function QRBlock({ id, name }: { id: string; name: string }) {
         maxWidth: '240px',
       }}
     >
-      <h4 style={{ margin: '0 0 8px', fontSize: '0.9rem', color: '#101E36' }}>
-        📱 {isAr ? 'امسح لفتح النشرة على الموبايل' : 'Scan to open on mobile'}
+      <h4 style={{ margin: '0 0 8px', fontSize: '0.9rem', color: '#101E36'}}>
+ {isAr ? 'امسح لفتح النشرة على الموبايل': 'Scan to open on mobile'}
       </h4>
       {qrDataUrl && (
         <img
@@ -63,7 +63,7 @@ export default function QRBlock({ id, name }: { id: string; name: string }) {
           loading="lazy"
         />
       )}
-      <span className="small muted" style={{ fontSize: '0.78rem', marginTop: '6px', wordBreak: 'break-all' }}>
+      <span className="small muted"style={{ fontSize: '0.78rem', marginTop: '6px', wordBreak: 'break-all'}}>
         #{id}
       </span>
     </div>

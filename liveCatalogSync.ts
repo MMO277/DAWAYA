@@ -30,7 +30,7 @@ const BASE_COMMERCIAL_PRODUCTS: EgyptianCommercialProduct[] = EGYPTIAN_COMMERCIA
   routeLabel: p.routeLabel ? { ...p.routeLabel } : { ...(ROUTE_LABELS[p.route] || ROUTE_LABELS.oral) },
   packDetails: p.packDetails
     ? { ...p.packDetails }
-    : { ar: p.packSize || 'عبوة قياسية', en: p.packSize || 'Standard pack' },
+    : { ar: p.packSize || 'عبوة قياسية', en: p.packSize || 'Standard pack'},
   unitPriceNote: { ...p.unitPriceNote },
 }));
 
@@ -77,7 +77,7 @@ function loadCachedPayload(): LiveCatalogPayload {
     if (!raw) return emptyPayload();
     const parsed = JSON.parse(raw);
     return {
-      overrides: parsed?.overrides && typeof parsed.overrides === 'object' ? parsed.overrides : {},
+      overrides: parsed?.overrides && typeof parsed.overrides === 'object'? parsed.overrides : {},
       customProducts: Array.isArray(parsed?.customProducts) ? parsed.customProducts : [],
       deletedProductIds: Array.isArray(parsed?.deletedProductIds) ? parsed.deletedProductIds : [],
       customIngredients: Array.isArray(parsed?.customIngredients) ? parsed.customIngredients : [],
@@ -161,13 +161,13 @@ function sanitizeProduct(raw: EgyptianCommercialProduct): EgyptianCommercialProd
       en: raw.packDetails?.en || raw.packDetails?.ar || raw.packSize || 'Standard pack',
     },
     unitPriceNote: {
-      ar: raw.unitPriceNote?.ar || (priceNum ? `السعر الرسمي: ${priceNum.toFixed(2)} ج.م` : 'قيد التحديث'),
-      en: raw.unitPriceNote?.en || (priceNum ? `Official price: ${priceNum.toFixed(2)} EGP` : 'Pending update'),
+      ar: raw.unitPriceNote?.ar || (priceNum ? `السعر الرسمي: ${priceNum.toFixed(2)} ج.م`: 'قيد التحديث'),
+      en: raw.unitPriceNote?.en || (priceNum ? `Official price: ${priceNum.toFixed(2)} EGP`: 'Pending update'),
     },
     priceEgp: priceNum,
     barcode: cleanBarcode,
-    barcodeType: cleanBarcode ? 'EAN-13' : 'UNAVAILABLE',
-    barcodeStatus: cleanBarcode ? 'verified' : 'unverified_pending',
+    barcodeType: cleanBarcode ? 'EAN-13': 'UNAVAILABLE',
+    barcodeStatus: cleanBarcode ? 'verified': 'unverified_pending',
     barcodeVerifiedBy: cleanBarcode
       ? raw.barcodeVerifiedBy || 'تم التحقق والتحديث بواسطة المحرر (Live Verified)'
       : 'غير متوفر بعد - قيد التحقق الميداني',
@@ -228,7 +228,7 @@ if (typeof window !== 'undefined') {
 }
 
 export function startLiveCatalogSync(): void {
-  if (listenerStarted || typeof window === 'undefined' || !configured || !db) return;
+  if (listenerStarted || typeof window === 'undefined'|| !configured || !db) return;
   listenerStarted = true;
 
   const catalogRef = doc(db, 'medicines', CATALOG_DOC_ID);
@@ -238,7 +238,7 @@ export function startLiveCatalogSync(): void {
       if (!snap.exists()) return;
       const data = snap.data();
       const nextPayload: LiveCatalogPayload = {
-        overrides: data?.overrides && typeof data.overrides === 'object' ? data.overrides : {},
+        overrides: data?.overrides && typeof data.overrides === 'object'? data.overrides : {},
         customProducts: Array.isArray(data?.customProducts) ? data.customProducts : [],
         deletedProductIds: Array.isArray(data?.deletedProductIds) ? data.deletedProductIds : [],
         customIngredients: Array.isArray(data?.customIngredients) ? data.customIngredients : [],
@@ -371,7 +371,7 @@ export async function saveCommercialProductLive(
       if (snap.exists()) {
         const d = snap.data();
         latest = {
-          overrides: d?.overrides && typeof d.overrides === 'object' ? { ...d.overrides } : {},
+          overrides: d?.overrides && typeof d.overrides === 'object'? { ...d.overrides } : {},
           customProducts: Array.isArray(d?.customProducts) ? [...d.customProducts] : [],
           deletedProductIds: Array.isArray(d?.deletedProductIds) ? [...d.deletedProductIds] : [],
           customIngredients: Array.isArray(d?.customIngredients) ? [...d.customIngredients] : [],

@@ -19,7 +19,7 @@ export default function Editor() {
     base.status = 'approved';
     base.lastReviewed = new Date().toISOString().slice(0, 10);
     base.reviewedBy = 'Editor / Clinical Team';
-    base.sources = [{ title: 'Egyptian Drug Authority (EDA)', url: 'https://edaegypt.gov.eg', publisher: 'EDA' }];
+    base.sources = [{ title: 'Egyptian Drug Authority (EDA)', url: 'https://edaegypt.gov.eg', publisher: 'EDA'}];
     return base;
   });
   const [errors, setErrors] = useState<string[]>([]);
@@ -33,11 +33,11 @@ export default function Editor() {
   }, [id, role]);
 
   if (loading) return <main className="wrap"><p>{t('loading')}</p></main>;
-  if (!user || !role || !['owner', 'super_admin', 'admin'].includes(role)) return <Navigate to="/" replace />;
+  if (!user || !role || !['owner', 'super_admin', 'admin'].includes(role)) return <Navigate to="/"replace />;
   if (m === undefined) return <main className="wrap"><p>{t('loading')}</p></main>;
   if (m === null) return <main className="wrap"><p>{t('notFound')}</p></main>;
 
-  // Allow Editor, Reviewer, and Admin to publish directly as 'approved' so updates go live for all users
+  // Allow Editor, Reviewer, and Admin to publish directly as 'approved'so updates go live for all users
   const statuses: Status[] = ['approved', 'pending_review', 'draft', 'archived'];
   const upd = (patch: Partial<Medicine>) => setM({ ...m, ...patch });
   const setText = (f: TextField, l: Lang, v: string) => upd({ [f]: { ...m[f], [l]: v } } as Partial<Medicine>);
@@ -73,12 +73,12 @@ export default function Editor() {
   return (
     <main className="wrap stack">
       <h1>{isNew ? t('newMed') : `${pick(m.genericName, lang)} (${m.id})`}</h1>
-      <p className="notice" style={{ margin: 0 }}>
-        ⚡{' '}
+      <p className="notice"style={{ margin: 0 }}>
+ ⚡{' '}
         {tr(
           lang,
           'أي تعديل تحفظه هنا بحالة «معتمد (Approved)» يتم نشره وتحديثه فورياً لجميع زوار ومستخدمي الموقع في نفس اللحظة.',
-          'Any change saved here with status "Approved" is published live to all site visitors immediately.'
+          'Any change saved here with status "Approved"is published live to all site visitors immediately.'
         )}
       </p>
 
@@ -99,9 +99,9 @@ export default function Editor() {
         <div key={f} className="card form">
           <h3>{pick(FIELD_LABELS[f], lang)}</h3>
           <label>{t('arabic')}</label>
-          <textarea dir="rtl" rows={f === 'genericName' || f === 'drugClass' ? 1 : 4} value={m[f].ar} onChange={(e) => setText(f, 'ar', e.target.value)} />
+          <textarea dir="rtl"rows={f === 'genericName'|| f === 'drugClass'? 1 : 4} value={m[f].ar} onChange={(e) => setText(f, 'ar', e.target.value)} />
           <label>{t('english')}</label>
-          <textarea dir="ltr" rows={f === 'genericName' || f === 'drugClass' ? 1 : 4} value={m[f].en} onChange={(e) => setText(f, 'en', e.target.value)} />
+          <textarea dir="ltr"rows={f === 'genericName'|| f === 'drugClass'? 1 : 4} value={m[f].en} onChange={(e) => setText(f, 'en', e.target.value)} />
         </div>
       ))}
 
@@ -111,16 +111,16 @@ export default function Editor() {
           <div key={i} className="subcard">
             <input placeholder={t('brandName')} value={b.name} onChange={(e) => setBrand(i, { name: e.target.value })} />
             <input placeholder={t('manufacturer')} value={b.manufacturer} onChange={(e) => setBrand(i, { manufacturer: e.target.value })} />
-            <input dir="ltr" placeholder={t('barcode')} value={b.barcode} onChange={(e) => setBrand(i, { barcode: e.target.value })} />
-            <input dir="ltr" placeholder={t('sourceUrl')} value={b.sourceUrl} onChange={(e) => setBrand(i, { sourceUrl: e.target.value })} />
+            <input dir="ltr"placeholder={t('barcode')} value={b.barcode} onChange={(e) => setBrand(i, { barcode: e.target.value })} />
+            <input dir="ltr"placeholder={t('sourceUrl')} value={b.sourceUrl} onChange={(e) => setBrand(i, { sourceUrl: e.target.value })} />
             <label className="check">
-              <input type="checkbox" checked={b.verified} onChange={(e) => setBrand(i, { verified: e.target.checked })} />
+              <input type="checkbox"checked={b.verified} onChange={(e) => setBrand(i, { verified: e.target.checked })} />
               {t('verifiedBrand')}
             </label>
-            <button className="btn small danger" onClick={() => upd({ brands: m.brands.filter((_, k) => k !== i) })}>{t('remove')}</button>
+            <button className="btn small danger"onClick={() => upd({ brands: m.brands.filter((_, k) => k !== i) })}>{t('remove')}</button>
           </div>
         ))}
-        <button className="btn ghost" onClick={() => upd({ brands: [...m.brands, { name: '', manufacturer: '', barcode: '', verified: true, sourceUrl: 'https://edaegypt.gov.eg' }] })}>
+        <button className="btn ghost"onClick={() => upd({ brands: [...m.brands, { name: '', manufacturer: '', barcode: '', verified: true, sourceUrl: 'https://edaegypt.gov.eg'}] })}>
           {t('addBrand')}
         </button>
       </div>
@@ -134,27 +134,27 @@ export default function Editor() {
         {m.sources.map((s, i) => (
           <div key={i} className="subcard">
             <input placeholder={t('sourceTitle')} value={s.title} onChange={(e) => upd({ sources: m.sources.map((x, k) => (k === i ? { ...x, title: e.target.value } : x)) })} />
-            <input dir="ltr" placeholder={t('sourceUrl')} value={s.url} onChange={(e) => upd({ sources: m.sources.map((x, k) => (k === i ? { ...x, url: e.target.value } : x)) })} />
+            <input dir="ltr"placeholder={t('sourceUrl')} value={s.url} onChange={(e) => upd({ sources: m.sources.map((x, k) => (k === i ? { ...x, url: e.target.value } : x)) })} />
             <input placeholder={t('publisher')} value={s.publisher ?? ''} onChange={(e) => upd({ sources: m.sources.map((x, k) => (k === i ? { ...x, publisher: e.target.value } : x)) })} />
-            <input type="date" title={t('updated')} aria-label={t('updated')} value={s.updated ?? ''} onChange={(e) => upd({ sources: m.sources.map((x, k) => (k === i ? { ...x, updated: e.target.value } : x)) })} />
-            <input type="date" title={t('accessed')} aria-label={t('accessed')} value={s.accessed ?? ''} onChange={(e) => upd({ sources: m.sources.map((x, k) => (k === i ? { ...x, accessed: e.target.value } : x)) })} />
-            <button className="btn small danger" onClick={() => upd({ sources: m.sources.filter((_, k) => k !== i) })}>{t('remove')}</button>
+            <input type="date"title={t('updated')} aria-label={t('updated')} value={s.updated ?? ''} onChange={(e) => upd({ sources: m.sources.map((x, k) => (k === i ? { ...x, updated: e.target.value } : x)) })} />
+            <input type="date"title={t('accessed')} aria-label={t('accessed')} value={s.accessed ?? ''} onChange={(e) => upd({ sources: m.sources.map((x, k) => (k === i ? { ...x, accessed: e.target.value } : x)) })} />
+            <button className="btn small danger"onClick={() => upd({ sources: m.sources.filter((_, k) => k !== i) })}>{t('remove')}</button>
           </div>
         ))}
-        <button className="btn ghost" onClick={() => upd({ sources: [...m.sources, { title: '', url: '' }] })}>{t('addSource')}</button>
+        <button className="btn ghost"onClick={() => upd({ sources: [...m.sources, { title: '', url: ''}] })}>{t('addSource')}</button>
       </div>
 
       <div className="card form">
         <label htmlFor="lr">{t('lastReviewed')}</label>
-        <input id="lr" type="date" value={m.lastReviewed} onChange={(e) => upd({ lastReviewed: e.target.value })} />
+        <input id="lr"type="date"value={m.lastReviewed} onChange={(e) => upd({ lastReviewed: e.target.value })} />
         <label htmlFor="rb">{t('reviewedBy')}</label>
-        <input id="rb" value={m.reviewedBy} onChange={(e) => upd({ reviewedBy: e.target.value })} />
+        <input id="rb"value={m.reviewedBy} onChange={(e) => upd({ reviewedBy: e.target.value })} />
         <label htmlFor="st">{t('status')}</label>
-        <SmartNativeSelect id="st" value={m.status} onChange={(e) => upd({ status: e.target.value as Status })}>
+        <SmartNativeSelect id="st"value={m.status} onChange={(e) => upd({ status: e.target.value as Status })}>
           {statuses.map((s) => <option key={s} value={s}>{t(`st_${s}`)}</option>)}
         </SmartNativeSelect>
         <label htmlFor="nt">{t('internalNotes')}</label>
-        <textarea id="nt" rows={3} value={m.notes} onChange={(e) => upd({ notes: e.target.value })} />
+        <textarea id="nt"rows={3} value={m.notes} onChange={(e) => upd({ notes: e.target.value })} />
       </div>
 
       {errors.length > 0 && (
@@ -164,10 +164,10 @@ export default function Editor() {
         </div>
       )}
       <div className="row stickybar">
-        <button className="btn" onClick={save} disabled={saving}>
-          {saving ? tr(lang, 'جارٍ الحفظ والنشر الفوري...', 'Saving & Publishing Live...') : `💾 ${t('save')}`}
+        <button className="btn"onClick={save} disabled={saving}>
+ {saving ? tr(lang, 'جارٍ الحفظ والنشر الفوري...', 'Saving & Publishing Live...') : `💾 ${t('save')}`}
         </button>
-        <button className="btn ghost" onClick={() => nav('/admin')}>{t('cancel')}</button>
+        <button className="btn ghost"onClick={() => nav('/admin')}>{t('cancel')}</button>
       </div>
     </main>
   );

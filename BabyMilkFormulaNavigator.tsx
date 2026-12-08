@@ -8,10 +8,10 @@ export interface BabyFormulaItem {
   id: string;
   brandAr: string;
   brandEn: string;
-  stage: '1' | '2' | '3' | 'pre';
+  stage: '1'| '2'| '3'| 'pre';
   stageLabelAr: string;
   stageLabelEn: string;
-  formulaType: 'standard' | 'ar_reflux' | 'lf_lactose_free' | 'ha_hypoallergenic' | 'comfort_colic' | 'amino_acid';
+  formulaType: 'standard'| 'ar_reflux'| 'lf_lactose_free'| 'ha_hypoallergenic'| 'comfort_colic'| 'amino_acid';
   typeLabelAr: string;
   typeLabelEn: string;
   priceEgp: number;
@@ -147,8 +147,8 @@ export default function BabyMilkFormulaNavigator() {
   const filteredFormulas = useMemo(() => {
     const q = searchQ.toLowerCase().trim();
     return EGYPTIAN_BABY_FORMULAS.filter((f) => {
-      if (selectedStage !== 'all' && f.stage !== selectedStage) return false;
-      if (selectedType !== 'all' && f.formulaType !== selectedType) return false;
+      if (selectedStage !== 'all'&& f.stage !== selectedStage) return false;
+      if (selectedType !== 'all'&& f.formulaType !== selectedType) return false;
       if (!q) return true;
       const hay = `${f.brandAr} ${f.brandEn} ${f.typeLabelAr} ${f.featuresAr}`.toLowerCase();
       return hay.includes(q);
@@ -156,7 +156,7 @@ export default function BabyMilkFormulaNavigator() {
   }, [selectedStage, selectedType, searchQ]);
 
   return (
-    <main className="wrap stack" style={{ paddingTop: '10px' }}>
+    <main className="wrap stack"style={{ paddingTop: '10px'}}>
       <section
         className="card"
         style={{
@@ -167,24 +167,24 @@ export default function BabyMilkFormulaNavigator() {
           boxShadow: '0 12px 34px rgba(13, 31, 56, 0.35)',
         }}
       >
-        <div className="head" style={{ marginBottom: '8px' }}>
+        <div className="head"style={{ marginBottom: '8px'}}>
           <div>
             <span
               className="badge"
-              style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px' }}
+              style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px'}}
             >
-              🍼 {tr(lang, 'دليل الأمهات وأطباء الأطفال في مصر', 'Egyptian Infant Milk Formula & Allergy Navigator')}
+ {tr(lang, 'دليل الأمهات وأطباء الأطفال في مصر', 'Egyptian Infant Milk Formula & Allergy Navigator')}
             </span>
-            <h1 style={{ color: '#ffffff', margin: 0, fontSize: '1.38rem' }}>
-              👶 {tr(lang, 'دليل وحاسبة بدائل حليب وألبان الأطفال العلاجية', 'Baby Milk Formula & Allergy Generics Navigator')}
+            <h1 style={{ color: '#ffffff', margin: 0, fontSize: '1.38rem'}}>
+ {tr(lang, 'دليل وحاسبة بدائل حليب وألبان الأطفال العلاجية', 'Baby Milk Formula & Allergy Generics Navigator')}
             </h1>
           </div>
-          <Link to="/pediatric-helper" className="btn small" style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800 }}>
-            👶 {isAr ? 'حاسبة جرعات الأطفال' : 'Pediatric Dosing'}
+          <Link to="/pediatric-helper"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800 }}>
+ {isAr ? 'حاسبة جرعات الأطفال': 'Pediatric Dosing'}
           </Link>
         </div>
 
-        <p className="small" style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px' }}>
+        <p className="small"style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px'}}>
           {tr(
             lang,
             'حل أزمة نقص حليب الرضع في الصيدليات المصرية: اكتشفي المثائل المتطابقة تماماً في التركيبة الغذائية ونسب الفيتامينات، ودليل الألبان العلاجية (لحالات حساسية بروتين اللبن HA، والارتجاع AR، والإسهال الخالي من اللاكتوز LF).',
@@ -193,61 +193,61 @@ export default function BabyMilkFormulaNavigator() {
         </p>
 
         {/* Quick Type Filter Tabs */}
-        <div className="row wrapRow" style={{ gap: '8px', paddingTop: '10px', borderTop: '1px solid rgba(207, 210, 157, 0.25)' }}>
+        <div className="row wrapRow"style={{ gap: '8px', paddingTop: '10px', borderTop: '1px solid rgba(207, 210, 157, 0.25)'}}>
           <button
             type="button"
-            className={`btn small ${selectedType === 'all' ? '' : 'ghost'}`}
-            style={selectedType === 'all' ? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D' }}
+            className={`btn small ${selectedType === 'all'? '': 'ghost'}`}
+            style={selectedType === 'all'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setSelectedType('all')}
           >
-            {isAr ? 'الكل (نمو وعلاجي)' : 'All Formulas'}
+            {isAr ? 'الكل (نمو وعلاجي)': 'All Formulas'}
           </button>
           <button
             type="button"
-            className={`btn small ${selectedType === 'standard' ? '' : 'ghost'}`}
-            style={selectedType === 'standard' ? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D' }}
+            className={`btn small ${selectedType === 'standard'? '': 'ghost'}`}
+            style={selectedType === 'standard'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setSelectedType('standard')}
           >
-            🍼 {isAr ? 'حليب النمو العادي (1 و 2)' : 'Standard Growth'}
+ {isAr ? 'حليب النمو العادي (1 و 2)': 'Standard Growth'}
           </button>
           <button
             type="button"
-            className={`btn small ${selectedType === 'ar_reflux' ? '' : 'ghost'}`}
-            style={selectedType === 'ar_reflux' ? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D' }}
+            className={`btn small ${selectedType === 'ar_reflux'? '': 'ghost'}`}
+            style={selectedType === 'ar_reflux'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setSelectedType('ar_reflux')}
           >
-            💧 {isAr ? 'مضاد للارتجاع والقشط (AR)' : 'Anti-Reflux (AR)'}
+ {isAr ? 'مضاد للارتجاع والقشط (AR)': 'Anti-Reflux (AR)'}
           </button>
           <button
             type="button"
-            className={`btn small ${selectedType === 'lf_lactose_free' ? '' : 'ghost'}`}
-            style={selectedType === 'lf_lactose_free' ? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D' }}
+            className={`btn small ${selectedType === 'lf_lactose_free'? '': 'ghost'}`}
+            style={selectedType === 'lf_lactose_free'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setSelectedType('lf_lactose_free')}
           >
-            🚫 {isAr ? 'خالي من اللاكتوز للإسهال (LF)' : 'Lactose-Free (LF)'}
+ {isAr ? 'خالي من اللاكتوز للإسهال (LF)': 'Lactose-Free (LF)'}
           </button>
           <button
             type="button"
-            className={`btn small ${selectedType === 'ha_hypoallergenic' || selectedType === 'amino_acid' ? '' : 'ghost'}`}
-            style={selectedType === 'ha_hypoallergenic' || selectedType === 'amino_acid' ? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D' }}
+            className={`btn small ${selectedType === 'ha_hypoallergenic'|| selectedType === 'amino_acid'? '': 'ghost'}`}
+            style={selectedType === 'ha_hypoallergenic'|| selectedType === 'amino_acid'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setSelectedType('ha_hypoallergenic')}
           >
-            🛡️ {isAr ? 'حساسية ألبان الأبقار (HA / أحماض)' : 'Milk Allergy (HA)'}
+  {isAr ? 'حساسية ألبان الأبقار (HA / أحماض)': 'Milk Allergy (HA)'}
           </button>
         </div>
       </section>
 
       {/* Search Input */}
       <section className="card">
-        <label htmlFor="milk-search" className="small" style={{ fontWeight: 800, display: 'block', marginBottom: '6px' }}>
-          🔍 {isAr ? 'ابحثي باسم حليب طفلك لإيجاد بديله المتطابق وسعره:' : 'Search baby formula brand to find exact generic equivalents:'}
+        <label htmlFor="milk-search"className="small"style={{ fontWeight: 800, display: 'block', marginBottom: '6px'}}>
+ 🔍 {isAr ? 'ابحثي باسم حليب طفلك لإيجاد بديله المتطابق وسعره:': 'Search baby formula brand to find exact generic equivalents:'}
         </label>
         <input
           id="milk-search"
           type="search"
           value={searchQ}
           onChange={(e) => setSearchQ(e.target.value)}
-          placeholder={isAr ? 'مثال: نان، بيبيلاك، أبتاميل، هيرو بيبي، نيوكيت...' : 'e.g., NAN, Bebelac, Aptamil, Hero Baby, Neocate...'}
+          placeholder={isAr ? 'مثال: نان، بيبيلاك، أبتاميل، هيرو بيبي، نيوكيت...': 'e.g., NAN, Bebelac, Aptamil, Hero Baby, Neocate...'}
         />
       </section>
 
@@ -259,7 +259,7 @@ export default function BabyMilkFormulaNavigator() {
               key={f.id}
               className="card stack"
               style={{
-                borderInlineStart: f.formulaType === 'amino_acid' || f.formulaType === 'ha_hypoallergenic'
+                borderInlineStart: f.formulaType === 'amino_acid'|| f.formulaType === 'ha_hypoallergenic'
                   ? '6px solid #7c3aed'
                   : f.formulaType === 'ar_reflux'
                   ? '6px solid #0284c7'
@@ -268,59 +268,59 @@ export default function BabyMilkFormulaNavigator() {
               }}
             >
               <div>
-                <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
+                <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px'}}>
                   <div>
-                    <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--navy)' }}>
-                      🍼 {isAr ? f.brandAr : f.brandEn}
+                    <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--navy)'}}>
+ {isAr ? f.brandAr : f.brandEn}
                     </h3>
                     <div className="small muted">{f.manufacturer}</div>
                   </div>
-                  <span className="badge" style={{ background: '#dcfce7', color: '#15803d', fontWeight: 800, fontSize: '0.92rem' }}>
-                    {f.priceEgp} {isAr ? 'ج.م' : 'EGP'}
+                  <span className="badge"style={{ background: '#dcfce7', color: '#15803d', fontWeight: 800, fontSize: '0.92rem'}}>
+                    {f.priceEgp} {isAr ? 'ج.م': 'EGP'}
                   </span>
                 </div>
 
-                <div style={{ marginTop: '8px', display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                  <span className="badge" style={{ background: 'rgba(2, 132, 199, 0.12)', color: '#0369a1', fontWeight: 700 }}>
+                <div style={{ marginTop: '8px', display: 'flex', gap: '6px', flexWrap: 'wrap'}}>
+                  <span className="badge"style={{ background: 'rgba(2, 132, 199, 0.12)', color: '#0369a1', fontWeight: 700 }}>
                     {isAr ? f.typeLabelAr : f.typeLabelEn}
                   </span>
-                  <span className="badge" style={{ background: 'var(--tint)', color: 'var(--muted)' }}>
+                  <span className="badge"style={{ background: 'var(--tint)', color: 'var(--muted)'}}>
                     {isAr ? f.stageLabelAr : f.stageLabelEn}
                   </span>
                 </div>
 
-                <p className="small" style={{ margin: '8px 0 0', color: '#475569' }}>
+                <p className="small"style={{ margin: '8px 0 0', color: '#475569'}}>
                   {isAr ? f.featuresAr : f.featuresEn}
                 </p>
 
                 {/* Exact Equivalents Section */}
-                <div style={{ marginTop: '10px', padding: '10px', borderRadius: '10px', background: 'var(--tint)' }}>
-                  <b style={{ color: '#0D1F38', fontSize: '0.84rem' }}>
-                    🔄 {isAr ? 'البدائل المتطابقة تماماً في حال نقص هذا الصنف:' : 'Exact Equivalent Generics If Out of Stock:'}
+                <div style={{ marginTop: '10px', padding: '10px', borderRadius: '10px', background: 'var(--tint)'}}>
+                  <b style={{ color: '#0D1F38', fontSize: '0.84rem'}}>
+ {isAr ? 'البدائل المتطابقة تماماً في حال نقص هذا الصنف:': 'Exact Equivalent Generics If Out of Stock:'}
                   </b>
-                  <div className="row wrapRow" style={{ gap: '6px', marginTop: '6px' }}>
+                  <div className="row wrapRow"style={{ gap: '6px', marginTop: '6px'}}>
                     {f.exactEquivalents.map((eq) => (
-                      <span key={eq} className="badge" style={{ background: '#FFFFFF', border: '1px solid var(--line)', color: '#138866', fontWeight: 700 }}>
-                        ✓ {eq}
+                      <span key={eq} className="badge"style={{ background: '#FFFFFF', border: '1px solid var(--line)', color: '#138866', fontWeight: 700 }}>
+ ✓ {eq}
                       </span>
                     ))}
                   </div>
                 </div>
               </div>
 
-              <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px solid var(--line)' }}>
+              <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px solid var(--line)'}}>
                 <a
                   href={`https://wa.me/?text=${encodeURIComponent(
                     isAr
-                      ? `🍼 بدائل حليب (${f.brandAr}):\n• السعر الرسمي: ${f.priceEgp} ج.م\n• النوع: ${f.typeLabelAr}\n• البدائل المتطابقة تماماً عند النقص: ${f.exactEquivalents.join('، ')}\n🔗 دليل ألبان الأطفال على منصة دوايا: https://dawaya.pages.dev/#/baby-milk`
+ ? `بدائل حليب (${f.brandAr}):\n• السعر الرسمي: ${f.priceEgp} ج.م\n• النوع: ${f.typeLabelAr}\n• البدائل المتطابقة تماماً عند النقص: ${f.exactEquivalents.join('، ')}\n دليل ألبان الأطفال على منصة دوايا: https://dawaya.pages.dev/#/baby-milk`
                       : `Baby milk formula generics for ${f.brandEn}`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn small ghost"
-                  style={{ width: '100%', textAlign: 'center', color: '#138866', borderColor: 'rgba(19, 136, 102, 0.4)' }}
+                  style={{ width: '100%', textAlign: 'center', color: '#138866', borderColor: 'rgba(19, 136, 102, 0.4)'}}
                 >
-                  📲 {isAr ? 'إرسال البدائل للأم على واتساب' : 'Share Formula Generics'}
+ {isAr ? 'إرسال البدائل للأم على واتساب': 'Share Formula Generics'}
                 </a>
               </div>
             </div>

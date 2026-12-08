@@ -7,7 +7,7 @@
  */
 import { ParsedSheetRow } from './pharmacySheetImporter';
 
-export type SheetMatchKind = 'barcode' | 'exact' | 'fuzzy' | 'mapped' | 'review' | 'unmatched' | 'ignored';
+export type SheetMatchKind = 'barcode'| 'exact'| 'fuzzy'| 'mapped'| 'review'| 'unmatched'| 'ignored';
 
 export interface SheetMedRef {
   i: string;
@@ -141,7 +141,7 @@ export function planSheetImport(input: SheetMatchInput): SheetRowPlan[] {
 
     // Duplicate lines inside one sheet: the first wins, the rest are reported.
     if (seenKeys.has(key)) {
-      return { ...base, kind: 'ignored' as SheetMatchKind, score: 0, note: 'مكرر داخل الملف — أول سطر هو المعتمد' };
+      return { ...base, kind: 'ignored'as SheetMatchKind, score: 0, note: 'مكرر داخل الملف — أول سطر هو المعتمد'};
     }
     seenKeys.add(key);
 
@@ -235,7 +235,7 @@ export function planSheetImport(input: SheetMatchInput): SheetRowPlan[] {
       };
     }
 
-    return { ...base, kind: 'unmatched', score: best ? best.score : 0, note: 'مفيش صنف مطابق في موسوعة دوايا' };
+    return { ...base, kind: 'unmatched', score: best ? best.score : 0, note: 'مفيش صنف مطابق في موسوعة دوايا'};
   });
 }
 
@@ -265,7 +265,7 @@ export function countSheetPlan(plan: SheetRowPlan[]): SheetPlanCounts {
   };
   plan.forEach((p) => {
     counts[p.kind] += 1;
-    if (p.kind !== 'ignored' && p.kind !== 'unmatched' && p.kind !== 'review' && p.medId) {
+    if (p.kind !== 'ignored'&& p.kind !== 'unmatched'&& p.kind !== 'review'&& p.medId) {
       counts.willWrite += 1;
       if (p.oldBoxes !== p.newBoxes || (p.newPrice > 0 && p.newPrice !== p.oldPrice)) counts.changed += 1;
     }

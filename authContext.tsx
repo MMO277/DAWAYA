@@ -25,7 +25,7 @@ import {
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db, configured } from './firebase';
 
-export type AuthMode = 'login' | 'register' | 'forgot';
+export type AuthMode = 'login'| 'register'| 'forgot';
 export type Role =
   | 'owner'
   | 'super_admin'
@@ -80,7 +80,7 @@ export const STAFF_ADMIN_ROLES: Role[] = [
 ];
 
 export function isStaffOrAdminRole(role: Role | null | undefined): boolean {
-  if (!role || role === 'customer' || role === 'user') return false;
+  if (!role || role === 'customer'|| role === 'user') return false;
   return STAFF_ADMIN_ROLES.includes(role);
 }
 
@@ -157,7 +157,7 @@ export function removeSavedDeviceGoogleAccount(_email: string): void {
 }
 
 export async function fetchCloudSyncedGoogleAccounts(): Promise<SavedGoogleAccount[]> {
-  // Privacy & Security Fix: Never fetch or broadcast other users' Google accounts from Firestore.
+  // Privacy & Security Fix: Never fetch or broadcast other users'Google accounts from Firestore.
   if (typeof window !== 'undefined') {
     try {
       localStorage.removeItem(SAVED_GOOGLE_ACCOUNTS_KEY);
@@ -172,12 +172,12 @@ export function isGuestModeActive(): boolean {
   if (typeof window === 'undefined') return false;
   try {
     if (
-      sessionStorage.getItem(GUEST_MODE_KEY) === '1' ||
+      sessionStorage.getItem(GUEST_MODE_KEY) === '1'||
       localStorage.getItem(GUEST_MODE_KEY) === '1'
     ) {
       return true;
     }
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    if (typeof navigator !== 'undefined'&& navigator.onLine === false) {
       return true;
     }
     return false;
@@ -227,7 +227,7 @@ export interface AuthContextType {
   triggerNativeGoogleAccountPicker: () => Promise<string | null>;
   logout: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
-  requestPasswordResetOtp: (email: string) => Promise<{ mode: 'otp'; challengeToken: string } | { mode: 'link' }>;
+  requestPasswordResetOtp: (email: string) => Promise<{ mode: 'otp'; challengeToken: string } | { mode: 'link'}>;
   verifyPasswordResetOtp: (email: string, otp: string, newPassword: string, challengeToken: string) => Promise<void>;
   modalOpen: boolean;
   modalMode: AuthMode;
@@ -260,7 +260,7 @@ const AuthContext = createContext<AuthContextType>({
   triggerNativeGoogleAccountPicker: async () => null,
   logout: async () => {},
   resetPassword: async () => {},
-  requestPasswordResetOtp: async () => ({ mode: 'link' }),
+  requestPasswordResetOtp: async () => ({ mode: 'link'}),
   verifyPasswordResetOtp: async () => {},
   modalOpen: false,
   modalMode: 'login',
@@ -286,7 +286,7 @@ export function translateAuthError(errCode: string, isAr = true): string {
       : (isAr
           ? 'تعذر تسجيل الدخول بحساب Google من التطبيق.'
           : 'Google sign-in from the app failed.');
-    return base + ' (' + reason + ')';
+    return base + '('+ reason + ')';
   }
   switch (errCode) {
     case 'auth/unconfigured':
@@ -294,36 +294,36 @@ export function translateAuthError(errCode: string, isAr = true): string {
         ? 'خدمة الحسابات السحابية غير مفعّلة في هذه النسخة (إعدادات Firebase غير متوفرة). يمكنك الاستمرار في استخدام كافة أدوات الموقع كزائر بكل أمان.'
         : 'Cloud accounts are not configured in this build. You can safely continue using all platform features as a guest.';
     case 'auth/invalid-email':
-      return isAr ? 'صيغة البريد الإلكتروني غير صحيحة.' : 'Invalid email address format.';
+      return isAr ? 'صيغة البريد الإلكتروني غير صحيحة.': 'Invalid email address format.';
     case 'auth/user-not-found':
-      return isAr ? 'لم يتم العثور على حساب مسجل بهذا البريد الإلكتروني.' : 'No account found with this email.';
+      return isAr ? 'لم يتم العثور على حساب مسجل بهذا البريد الإلكتروني.': 'No account found with this email.';
     case 'auth/client-rate-locked':
       return isAr
-        ? '🛡️ تم إيقاف المحاولات مؤقتاً لمدة 30 ثانية لحماية الحساب من التخمين المتكرر. يرجى الانتظار قليلاً ثم المحاولة.'
-        : '🛡️ Too many failed attempts. Locked for 30 seconds to protect your account.';
+ ? 'تم إيقاف المحاولات مؤقتاً لمدة 30 ثانية لحماية الحساب من التخمين المتكرر. يرجى الانتظار قليلاً ثم المحاولة.'
+ : 'Too many failed attempts. Locked for 30 seconds to protect your account.';
     case 'auth/wrong-password':
     case 'auth/invalid-credential':
-      return isAr ? 'البريد الإلكتروني أو كلمة المرور غير صحيحة.' : 'Incorrect email or password.';
+      return isAr ? 'البريد الإلكتروني أو كلمة المرور غير صحيحة.': 'Incorrect email or password.';
     case 'auth/email-already-in-use':
-      return isAr ? 'هذا البريد الإلكتروني مسجل بالفعل. يرجى تسجيل الدخول بدلاً من ذلك.' : 'This email is already registered. Please sign in instead.';
+      return isAr ? 'هذا البريد الإلكتروني مسجل بالفعل. يرجى تسجيل الدخول بدلاً من ذلك.': 'This email is already registered. Please sign in instead.';
     case 'auth/weak-password':
-      return isAr ? 'كلمة المرور ضعيفة. يُرجى استخدام 6 أحرف أو أرقام على الأقل.' : 'Password is too weak. Please use at least 6 characters.';
+      return isAr ? 'كلمة المرور ضعيفة. يُرجى استخدام 6 أحرف أو أرقام على الأقل.': 'Password is too weak. Please use at least 6 characters.';
     case 'auth/too-many-requests':
-      return isAr ? 'تم حظر المحاولات مؤقتاً لتكرار المحاولات الخاطئة. انتظر دقيقة ثم أعد المحاولة.' : 'Too many unsuccessful attempts. Please wait a minute and try again.';
+      return isAr ? 'تم حظر المحاولات مؤقتاً لتكرار المحاولات الخاطئة. انتظر دقيقة ثم أعد المحاولة.': 'Too many unsuccessful attempts. Please wait a minute and try again.';
     case 'auth/network-request-failed':
-      return isAr ? 'أنت الآن في وضع الأوفلاين (بدون إنترنت). يمكنك الضغط على "متابعة التصفح كزائر" لاستخدام كافة أدوات التطبيق فوراً بدون إنترنت!' : 'You are currently offline. Tap "Continue as Guest" to use all platform features offline immediately!';
+      return isAr ? 'أنت الآن في وضع الأوفلاين (بدون إنترنت). يمكنك الضغط على "متابعة التصفح كزائر"لاستخدام كافة أدوات التطبيق فوراً بدون إنترنت!': 'You are currently offline. Tap "Continue as Guest"to use all platform features offline immediately!';
     case 'auth/requires-recent-login':
-      return isAr ? 'يجب إعادة تسجيل الدخول لتنفيذ هذا الإجراء الأمني.' : 'Please log in again to confirm this sensitive action.';
+      return isAr ? 'يجب إعادة تسجيل الدخول لتنفيذ هذا الإجراء الأمني.': 'Please log in again to confirm this sensitive action.';
     case 'auth/popup-closed-by-user':
-      return isAr ? 'تم إغلاق نافذة اختيار الحساب.' : 'Account selector was closed.';
+      return isAr ? 'تم إغلاق نافذة اختيار الحساب.': 'Account selector was closed.';
     case 'auth/popup-blocked':
-      return isAr ? 'المتصفح منع النافذة المنبثقة. يرجى السماح بالنوافذ المنبثقة.' : 'Popup was blocked by the browser. Please allow popups.';
+      return isAr ? 'المتصفح منع النافذة المنبثقة. يرجى السماح بالنوافذ المنبثقة.': 'Popup was blocked by the browser. Please allow popups.';
     case 'auth/needs-one-time-web-bridge':
       return isAr
         ? 'لتشغيل نفس حسابك المسجل على الموقع داخل التطبيق بدون باسورد، اضغط الزر الأخضر بالأسفل لتأكيده بضغطة واحدة فقط.'
         : 'To use your exact website Google account inside the app without a password, tap the green button below once.';
     default:
-      return isAr ? 'حدث خطأ في المصادقة. يُرجى إعادة المحاولة.' : 'Authentication error occurred. Please try again.';
+      return isAr ? 'حدث خطأ في المصادقة. يُرجى إعادة المحاولة.': 'Authentication error occurred. Please try again.';
   }
 }
 
@@ -407,7 +407,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (targetEmail) {
         provider.setCustomParameters({ login_hint: targetEmail.trim().toLowerCase() });
       } else {
-        provider.setCustomParameters({ prompt: 'select_account' });
+        provider.setCustomParameters({ prompt: 'select_account'});
       }
 
       let cred;
@@ -440,7 +440,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (cachedR && isStaffOrAdminRole(cachedR)) {
         setRole(cachedR);
         setRoleStatus('ok');
-      } else if (cachedR === 'customer' || cachedR === 'user') {
+      } else if (cachedR === 'customer'|| cachedR === 'user') {
         localStorage.removeItem(ROLE_CACHE_PREFIX + uid);
         setRole(null);
       }
@@ -471,10 +471,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } else {
         const roleDoc = snap.data();
         const raw = roleDoc.role;
-        const boundPh = typeof roleDoc.pharmacyId === 'string' && roleDoc.pharmacyId.trim() ? roleDoc.pharmacyId.trim() : null;
-        const boundWh = typeof roleDoc.warehouseId === 'string' && roleDoc.warehouseId.trim() ? roleDoc.warehouseId.trim() : null;
+        const boundPh = typeof roleDoc.pharmacyId === 'string'&& roleDoc.pharmacyId.trim() ? roleDoc.pharmacyId.trim() : null;
+        const boundWh = typeof roleDoc.warehouseId === 'string'&& roleDoc.warehouseId.trim() ? roleDoc.warehouseId.trim() : null;
         setWarehouseId(boundWh);
-        const r = typeof raw === 'string' ? (raw.trim().toLowerCase() as Role) : null;
+        const r = typeof raw === 'string'? (raw.trim().toLowerCase() as Role) : null;
         if (r && isStaffOrAdminRole(r)) {
           setRole(r);
           setPharmacyId(boundPh);
@@ -483,7 +483,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         } else {
           setRole(null);
           setPharmacyId(null);
-          setRoleStatus(r === 'customer' || r === 'user' ? 'missing' : `invalid:${String(raw)}`);
+          setRoleStatus(r === 'customer'|| r === 'user'? 'missing': `invalid:${String(raw)}`);
           try { localStorage.removeItem(ROLE_CACHE_PREFIX + uid); } catch {}
         }
       }
@@ -624,7 +624,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         window.clearTimeout(timer);
         resolve(r);
       };
-      const timer = window.setTimeout(() => finish({ ok: false, code: 'timeout', message: 'No response from Credential Manager' }), 120000);
+      const timer = window.setTimeout(() => finish({ ok: false, code: 'timeout', message: 'No response from Credential Manager'}), 120000);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__onAndroidGoogleCredential = (raw: string) => {
         try {
@@ -634,7 +634,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       };
       try {
-        if (!bridge.signInWithGoogleCredential()) finish({ ok: false, code: 'start-failed', message: 'bridge returned false' });
+        if (!bridge.signInWithGoogleCredential()) finish({ ok: false, code: 'start-failed', message: 'bridge returned false'});
       } catch (e: any) {
         finish({ ok: false, code: 'start-failed', message: String(e?.message || e) });
       }
@@ -657,7 +657,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       if (r.code !== 'cancelled') {
         console.error('Google Credential Manager failed:', r.code, r.message);
-        setError('native/google-' + r.code);
+        setError('native/google-'+ r.code);
       }
       return null;
     }
@@ -784,7 +784,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!r.ok) {
           if (r.code !== 'cancelled') {
             console.error('Google Credential Manager failed:', r.code, r.message);
-            const code = 'native/google-' + r.code;
+            const code = 'native/google-'+ r.code;
             setError(code);
             throw new Error(code);
           }
@@ -965,7 +965,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const isAndroidApp =
       hasNativeGoogleAccountPicker() ||
-      (typeof window !== 'undefined' && Boolean((window as any).AndroidAlarmBridge));
+      (typeof window !== 'undefined'&& Boolean((window as any).AndroidAlarmBridge));
 
     if (isAndroidApp) {
       if (hasNativeGoogleAccountPicker()) {
@@ -1053,13 +1053,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const getAuthApiBase = () => {
-    if (typeof window !== 'undefined' && window.location.hostname === 'dawaya.pages.dev') return '';
+    if (typeof window !== 'undefined'&& window.location.hostname === 'dawaya.pages.dev') return '';
     return 'https://dawaya.pages.dev';
   };
 
   const requestPasswordResetOtp = async (
     email: string
-  ): Promise<{ mode: 'otp'; challengeToken: string } | { mode: 'link' }> => {
+  ): Promise<{ mode: 'otp'; challengeToken: string } | { mode: 'link'}> => {
     setError(null);
     if (!configured || !auth) {
       const code = 'auth/unconfigured';
@@ -1070,7 +1070,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const resp = await fetch(`${getAuthApiBase()}/api/auth/request-otp`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json'},
         body: JSON.stringify({ email: cleanEmail }),
       });
       const data = await resp.json().catch(() => ({}));
@@ -1084,12 +1084,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       // Graceful fallback to Firebase reset link if OTP server env vars aren't configured yet
       await sendPasswordResetEmail(auth, cleanEmail);
-      return { mode: 'link' };
+      return { mode: 'link'};
     } catch (err: any) {
       if (err?.message === 'auth/too-many-requests') throw err;
       try {
         await sendPasswordResetEmail(auth, cleanEmail);
-        return { mode: 'link' };
+        return { mode: 'link'};
       } catch (fbErr: any) {
         const code = fbErr?.code || 'auth/unknown';
         setError(code);
@@ -1107,7 +1107,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setError(null);
     const resp = await fetch(`${getAuthApiBase()}/api/auth/verify-otp`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json'},
       body: JSON.stringify({
         email: email.trim().toLowerCase(),
         otp: otp.trim(),

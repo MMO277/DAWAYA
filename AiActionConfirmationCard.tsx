@@ -5,7 +5,7 @@ import { getSmartClinicalRegimenForMedicine } from './dawayaDrugDatabaseService'
 /**
  * AiActionConfirmationCard.tsx
  *
- * Interactive Patient Action Confirmation Card for `ChatWidget.tsx` and `Assistant.tsx`.
+ * Interactive Patient Action Confirmation Card for `ChatWidget.tsx`and `Assistant.tsx`.
  * Crafted with warm, natural Egyptian Colloquial Arabic (مصري عامي) when lang === 'ar'.
  */
 
@@ -39,7 +39,7 @@ export default function AiActionConfirmationCard({
       init[f.key] = f.value;
     }
     const medName = init.medicineName || init.drugName || '';
-    if (medName && (proposal.actionType === 'save_medical_document' || proposal.actionType === 'add_prescription' || proposal.actionType === 'add_medication')) {
+    if (medName && (proposal.actionType === 'save_medical_document'|| proposal.actionType === 'add_prescription'|| proposal.actionType === 'add_medication')) {
       const smartReg = getSmartClinicalRegimenForMedicine(medName);
       if (!init.frequency) {
         init.frequency = smartReg.frequencyKey;
@@ -55,7 +55,7 @@ export default function AiActionConfirmationCard({
       }
       if (!init.doseTimes) {
         init.doseTimes = calculateAutoDoseTimes(
-          init.frequency === 'thrice_daily' || init.frequency === 'four_times_daily' ? '06:00' : smartReg.firstDoseTime,
+          init.frequency === 'thrice_daily'|| init.frequency === 'four_times_daily'? '06:00': smartReg.firstDoseTime,
           init.frequency
         ).join(', ');
       }
@@ -64,8 +64,8 @@ export default function AiActionConfirmationCard({
   });
 
   const hasDoseScheduleCalibration =
-    proposal.fields.some((f) => f.key === 'frequency' || f.key === 'doseTimes' || f.key === 'newDoseTimes') ||
-    ((proposal.actionType === 'save_medical_document' || proposal.actionType === 'add_prescription' || proposal.actionType === 'add_medication') &&
+    proposal.fields.some((f) => f.key === 'frequency'|| f.key === 'doseTimes'|| f.key === 'newDoseTimes') ||
+    ((proposal.actionType === 'save_medical_document'|| proposal.actionType === 'add_prescription'|| proposal.actionType === 'add_medication') &&
       Boolean(fieldValues.medicineName || fieldValues.drugName));
 
   const parsedDoseTimes = (fieldValues.doseTimes || fieldValues.newDoseTimes || '')
@@ -78,10 +78,10 @@ export default function AiActionConfirmationCard({
     typeof safety.status,
     { bg: string; border: string; text: string }
   > = {
-    safe: { bg: '#ecfdf5', border: '#6ee7b7', text: '#065f46' },
-    caution: { bg: '#eff6ff', border: '#93c5fd', text: '#1e40af' },
-    warning: { bg: '#fffbeb', border: '#fcd34d', text: '#92400e' },
-    urgent: { bg: '#fef2f2', border: '#fca5a5', text: '#991b1b' },
+    safe: { bg: '#ecfdf5', border: '#6ee7b7', text: '#065f46'},
+    caution: { bg: '#eff6ff', border: '#93c5fd', text: '#1e40af'},
+    warning: { bg: '#fffbeb', border: '#fcd34d', text: '#92400e'},
+    urgent: { bg: '#fef2f2', border: '#fca5a5', text: '#991b1b'},
   };
   const sc = safetyColors[safety.status] || safetyColors.caution;
 
@@ -117,8 +117,8 @@ export default function AiActionConfirmationCard({
       default:
         return {
           to: '/health-profile',
-          labelAr: '👤 افتح ملفي الصحي',
-          labelEn: '👤 Open My Health Profile',
+ labelAr: 'افتح ملفي الصحي',
+ labelEn: 'Open My Health Profile',
         };
     }
   })();
@@ -126,7 +126,7 @@ export default function AiActionConfirmationCard({
   return (
     <div
       className="ai-action-confirmation-card"
-      dir={isAr ? 'rtl' : 'ltr'}
+      dir={isAr ? 'rtl': 'ltr'}
       style={{
         width: '100%',
         maxWidth: '100%',
@@ -156,13 +156,13 @@ export default function AiActionConfirmationCard({
           borderBottom: '1px solid #e2e8f0',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '1.25rem' }}>{proposal.icon}</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
+          <span style={{ fontSize: '1.25rem'}}>{proposal.icon}</span>
           <div>
-            <strong style={{ color: '#0D1F38', fontSize: '0.93rem', display: 'block' }}>
+            <strong style={{ color: '#0D1F38', fontSize: '0.93rem', display: 'block'}}>
               {isAr ? proposal.titleAr : proposal.titleEn}
             </strong>
-            <span style={{ fontSize: '0.74rem', color: '#64748b' }}>
+            <span style={{ fontSize: '0.74rem', color: '#64748b'}}>
               {isAr ? proposal.sourceLabelAr : proposal.sourceLabelEn}
             </span>
           </div>
@@ -194,16 +194,16 @@ export default function AiActionConfirmationCard({
         >
           {proposal.status === 'confirmed_saved'
             ? isAr
-              ? '✅ اتحفظ في حسابك خلاص'
-              : '✅ Saved to Account'
+ ? '✅ اتحفظ في حسابك خلاص'
+ : '✅ Saved to Account'
             : proposal.status === 'cancelled'
               ? isAr
-                ? '✕ اتلغى'
-                : '✕ Cancelled'
+ ? '✕ اتلغى'
+ : '✕ Cancelled'
               : proposal.status === 'failed'
                 ? isAr
-                  ? '⚠️ متحفظش'
-                  : '⚠️ Save Failed'
+ ? '⚠ متحفظش'
+ : '⚠ Save Failed'
                 : isAr
                   ? '⏳ مستني تأكيدك'
                   : '⏳ Awaiting Confirmation'}
@@ -236,9 +236,9 @@ export default function AiActionConfirmationCard({
               flexShrink: 0,
             }}
           />
-          <div style={{ fontSize: '0.78rem', color: '#334155' }}>
+          <div style={{ fontSize: '0.78rem', color: '#334155'}}>
             <div style={{ fontWeight: 700 }}>
-              📎 {isAr ? 'معاينة الصورة المرفوعة' : 'Medical Attachment Preview'}
+ {isAr ? 'معاينة الصورة المرفوعة': 'Medical Attachment Preview'}
             </div>
             <div>
               {isAr
@@ -291,20 +291,20 @@ export default function AiActionConfirmationCard({
             fieldValues[field.key] !== undefined ? fieldValues[field.key] : field.value;
           const isUncertain = field.uncertainOrMissing && !currentVal.trim();
           const isFullWidth =
-            field.key === 'title' ||
-            field.key === 'notes' ||
-            field.key === 'cultureSensitiveS' ||
-            field.key === 'cultureResistantR' ||
-            field.key === 'reportedSymptoms' ||
+            field.key === 'title'||
+            field.key === 'notes'||
+            field.key === 'cultureSensitiveS'||
+            field.key === 'cultureResistantR'||
+            field.key === 'reportedSymptoms'||
             field.key === 'emergencyContact';
 
           return (
             <div
               key={field.key}
               style={{
-                gridColumn: isFullWidth ? '1 / -1' : undefined,
-                background: isUncertain ? '#fffbeb' : '#f8fafc',
-                border: isUncertain ? '1px solid #f59e0b' : '1px solid #e2e8f0',
+                gridColumn: isFullWidth ? '1 / -1': undefined,
+                background: isUncertain ? '#fffbeb': '#f8fafc',
+                border: isUncertain ? '1px solid #f59e0b': '1px solid #e2e8f0',
                 borderRadius: '8px',
                 padding: '6px 8px',
               }}
@@ -315,29 +315,29 @@ export default function AiActionConfirmationCard({
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   fontSize: '0.76rem',
-                  color: isUncertain ? '#b45309' : '#475569',
+                  color: isUncertain ? '#b45309': '#475569',
                   fontWeight: 700,
-                  marginBottom: editing ? '4px' : '2px',
+                  marginBottom: editing ? '4px': '2px',
                 }}
               >
                 <span>{isAr ? field.labelAr : field.labelEn}:</span>
                 {isUncertain && (
-                  <span style={{ color: '#d97706', fontSize: '0.72rem' }}>
-                    ⚠️ {isAr ? 'خانة ناقصة / مش واضحة' : 'Unclear / Required'}
+                  <span style={{ color: '#d97706', fontSize: '0.72rem'}}>
+ ⚠ {isAr ? 'خانة ناقصة / مش واضحة': 'Unclear / Required'}
                   </span>
                 )}
               </div>
 
-              {editing && field.editable && proposal.status === 'pending_confirmation' ? (
-                field.inputType === 'select' && field.options ? (
+              {editing && field.editable && proposal.status === 'pending_confirmation'? (
+                field.inputType === 'select'&& field.options ? (
                   <SmartNativeSelect
                     value={currentVal}
                     onChange={(e) => {
                       const nextVal = e.target.value;
                       setFieldValues((prev) => {
                         const updated = { ...prev, [field.key]: nextVal };
-                        if (field.key === 'frequency' && nextVal) {
-                          const startH = nextVal === 'thrice_daily' || nextVal === 'four_times_daily' ? '06:00' : '08:00';
+                        if (field.key === 'frequency'&& nextVal) {
+                          const startH = nextVal === 'thrice_daily'|| nextVal === 'four_times_daily'? '06:00': '08:00';
                           updated.doseTimes = calculateAutoDoseTimes(startH, nextVal).join(', ');
                         }
                         return updated;
@@ -360,13 +360,13 @@ export default function AiActionConfirmationCard({
                   </SmartNativeSelect>
                 ) : (
                   <input
-                    type={field.inputType === 'number' ? 'number' : 'text'}
+                    type={field.inputType === 'number'? 'number': 'text'}
                     value={currentVal}
                     onChange={(e) =>
                       setFieldValues((prev) => ({ ...prev, [field.key]: e.target.value }))
                     }
                     placeholder={
-                      isAr ? 'اكتب القيمة الصح هنا...' : 'Enter verified value...'
+                      isAr ? 'اكتب القيمة الصح هنا...': 'Enter verified value...'
                     }
                     style={{
                       width: '100%',
@@ -379,7 +379,7 @@ export default function AiActionConfirmationCard({
                   />
                 )
               ) : (
-                <div style={{ fontWeight: 600, color: currentVal ? '#0f172a' : '#b45309' }}>
+                <div style={{ fontWeight: 600, color: currentVal ? '#0f172a': '#b45309'}}>
                   {field.options
                     ? (() => {
                         const matchedOpt = field.options.find((o) => o.value === currentVal);
@@ -387,9 +387,9 @@ export default function AiActionConfirmationCard({
                           ? isAr
                             ? matchedOpt.labelAr
                             : matchedOpt.labelEn
-                          : currentVal || (isAr ? 'مش متحدد (دوس تعديل عشان تكتبه)' : 'Unspecified (Click Edit)');
+                          : currentVal || (isAr ? 'مش متحدد (دوس تعديل عشان تكتبه)': 'Unspecified (Click Edit)');
                       })()
-                    : currentVal || (isAr ? 'مش متحدد (دوس تعديل عشان تكتبه)' : 'Unspecified (Click Edit)')}
+                    : currentVal || (isAr ? 'مش متحدد (دوس تعديل عشان تكتبه)': 'Unspecified (Click Edit)')}
                 </div>
               )}
             </div>
@@ -398,7 +398,7 @@ export default function AiActionConfirmationCard({
       </div>
 
       {/* Interactive Smart Dose Count & Clock Schedule Calibrator */}
-      {hasDoseScheduleCalibration && proposal.status === 'pending_confirmation' && (
+      {hasDoseScheduleCalibration && proposal.status === 'pending_confirmation'&& (
         <SmartDoseTimeCalibrator
           medicineName={fieldValues.medicineName || fieldValues.drugName || ''}
           frequency={fieldValues.frequency || 'twice_daily'}
@@ -419,7 +419,7 @@ export default function AiActionConfirmationCard({
       )}
 
       {/* Display Confirmed Dose Times Badge Summary after Save */}
-      {hasDoseScheduleCalibration && proposal.status === 'confirmed_saved' && parsedDoseTimes.length > 0 && (
+      {hasDoseScheduleCalibration && proposal.status === 'confirmed_saved'&& parsedDoseTimes.length > 0 && (
         <div
           style={{
             background: '#f0fdf4',
@@ -433,8 +433,8 @@ export default function AiActionConfirmationCard({
             gap: '6px',
           }}
         >
-          <strong style={{ fontSize: '0.78rem', color: '#166534' }}>
-            ⏰ {isAr ? 'مواعيد الجرعات اليومية المتسجلة:' : 'Scheduled Daily Dose Times:'}
+          <strong style={{ fontSize: '0.78rem', color: '#166534'}}>
+            ⏰ {isAr ? 'مواعيد الجرعات اليومية المتسجلة:': 'Scheduled Daily Dose Times:'}
           </strong>
           {parsedDoseTimes.map((t, i) => (
             <span
@@ -448,7 +448,7 @@ export default function AiActionConfirmationCard({
                 fontWeight: 800,
               }}
             >
-              {isAr ? `الجرعة ${i + 1}: ` : `Dose ${i + 1}: `}
+              {isAr ? `الجرعة ${i + 1}: `: `Dose ${i + 1}: `}
               {formatTime12Hour(t, isAr)}
             </span>
           ))}
@@ -469,7 +469,7 @@ export default function AiActionConfirmationCard({
         }}
       >
         <span>
-          📌 <b>{isAr ? 'الحالة:' : 'Verification:'}</b>{' '}
+ <b>{isAr ? 'الحالة:': 'Verification:'}</b>{' '}
           {isAr ? proposal.verificationBadgeAr : proposal.verificationBadgeEn}
         </span>
       </div>
@@ -484,53 +484,53 @@ export default function AiActionConfirmationCard({
         const itemsText =
           rxList.length > 0
             ? rxList
-                .map((x, idx) => `${idx + 1}. ${x.medicineName}${x.prescribedDose ? ` (${x.prescribedDose})` : ''}${x.route ? ` — ${x.route}` : ''}`)
+                .map((x, idx) => `${idx + 1}. ${x.medicineName}${x.prescribedDose ? `(${x.prescribedDose})`: ''}${x.route ? `— ${x.route}`: ''}`)
                 .join('\n')
-            : `1. ${singleMed}${fieldValues.prescribedDose ? ` (${fieldValues.prescribedDose})` : ''}${fieldValues.route ? ` — ${fieldValues.route}` : ''}`;
+            : `1. ${singleMed}${fieldValues.prescribedDose ? `(${fieldValues.prescribedDose})`: ''}${fieldValues.route ? `— ${fieldValues.route}`: ''}`;
         let area = '';
         if (typeof window !== 'undefined') {
           try {
             const loc = JSON.parse(localStorage.getItem('dawaya_user_location_v1') || 'null');
-            if (loc) area = [loc.districtVillage, loc.cityCenter].filter((x) => x && x !== 'all').join(' - ');
+            if (loc) area = [loc.districtVillage, loc.cityCenter].filter((x) => x && x !== 'all').join('- ');
           } catch {}
         }
         const waMsg = isAr
-          ? `السلام عليكم، أستفسر عن توفر أدوية هذه الروشتة كاملة عبر منصة دوايا:\n${itemsText}${area ? `\n📍 المنطقة / القرية: ${area}` : ''}\nبرجاء تأكيد توفر الأصناف، شكراً لحضرتك.`
-          : `Hello, inquiring via DAWAYA about availability of this prescription:\n${itemsText}${area ? `\n📍 Area: ${area}` : ''}`;
+ ? `السلام عليكم، أستفسر عن توفر أدوية هذه الروشتة كاملة عبر منصة دوايا:\n${itemsText}${area ? `\n المنطقة / القرية: ${area}`: ''}\nبرجاء تأكيد توفر الأصناف، شكراً لحضرتك.`
+ : `Hello, inquiring via DAWAYA about availability of this prescription:\n${itemsText}${area ? `\n Area: ${area}`: ''}`;
         return (
-          <div style={{ marginBottom: '10px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+          <div style={{ marginBottom: '10px', display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
             <a
               href={`https://wa.me/?text=${encodeURIComponent(waMsg)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn small"
-              style={{ background: '#16a34a', borderColor: '#16a34a', color: '#ffffff', fontWeight: 900, textDecoration: 'none' }}
+              style={{ background: '#16a34a', borderColor: '#16a34a', color: '#ffffff', fontWeight: 900, textDecoration: 'none'}}
             >
-              💬 {isAr ? 'اطلب أدوية الروشتة كاملة عبر واتساب (بدون أسعار)' : 'Order Full Rx via WhatsApp'}
+ 💬 {isAr ? 'اطلب أدوية الروشتة كاملة عبر واتساب (بدون أسعار)': 'Order Full Rx via WhatsApp'}
             </a>
-            <Link to="/partners?tab=nearby" className="btn small ghost" style={{ fontWeight: 800, textDecoration: 'none' }}>
-              🛵 {isAr ? 'أقرب صيدلية في منطقتك' : 'Nearest Pharmacy'}
+            <Link to="/partners?tab=nearby"className="btn small ghost"style={{ fontWeight: 800, textDecoration: 'none'}}>
+ {isAr ? 'أقرب صيدلية في منطقتك': 'Nearest Pharmacy'}
             </Link>
           </div>
         );
       })()}
 
       {/* Action Buttons or Post-Execution Result */}
-      {proposal.status === 'pending_confirmation' ? (
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+      {proposal.status === 'pending_confirmation'? (
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center'}}>
           <button
             type="button"
             className="btn"
             disabled={saving}
             onClick={handleConfirmClick}
             style={{
-              background: safety.status === 'urgent' ? '#dc2626' : 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)',
+              background: safety.status === 'urgent'? '#dc2626': 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)',
               color: '#fff',
               fontWeight: 800,
               padding: '8px 16px',
               borderRadius: '10px',
               fontSize: '0.85rem',
-              cursor: saving ? 'wait' : 'pointer',
+              cursor: saving ? 'wait': 'pointer',
             }}
           >
             {saving
@@ -538,8 +538,8 @@ export default function AiActionConfirmationCard({
                 ? '⏳ بحفظهولك...'
                 : '⏳ Saving...'
               : isAr
-                ? '✅ أيوه، أكد واحفظ بالمواعيد دي'
-                : '✅ Confirm and Save Schedule'}
+ ? '✅ أيوه، أكد واحفظ بالمواعيد دي'
+ : '✅ Confirm and Save Schedule'}
           </button>
 
           <button
@@ -556,11 +556,11 @@ export default function AiActionConfirmationCard({
           >
             {editing
               ? isAr
-                ? '✔️ خلصت تعديل'
-                : '✔️ Done Editing'
+ ? 'خلصت تعديل'
+ : 'Done Editing'
               : isAr
-                ? '✏️ تعديل النص'
-                : '✏️ Edit Text'}
+ ? 'تعديل النص'
+ : 'Edit Text'}
           </button>
 
           <button
@@ -576,7 +576,7 @@ export default function AiActionConfirmationCard({
               borderColor: '#fca5a5',
             }}
           >
-            {isAr ? '✕ لا، الغي' : '✕ Cancel'}
+ {isAr ? '✕ لا، الغي': '✕ Cancel'}
           </button>
         </div>
       ) : (
@@ -606,7 +606,7 @@ export default function AiActionConfirmationCard({
             {isAr ? proposal.resultMessageAr : proposal.resultMessageEn}
           </span>
 
-          {proposal.status === 'confirmed_saved' && (
+          {proposal.status === 'confirmed_saved'&& (
             <Link
               to={destinationLink.to}
               onClick={onCloseWidget}

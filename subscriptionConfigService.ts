@@ -5,7 +5,7 @@ export interface DynamicPlanPricing {
   id: string;
   nameAr: string;
   nameEn: string;
-  audience: 'user' | 'pharmacy';
+  audience: 'user'| 'pharmacy';
   monthlyEgp: number;
   annualEgp: number;
   badgeAr?: string;
@@ -20,7 +20,7 @@ export interface PromoCodeRule {
   code: string;
   discountPercent: number; // 1 to 100
   active: boolean;
-  appliesTo: 'all' | 'user' | 'pharmacy';
+  appliesTo: 'all'| 'user'| 'pharmacy';
   note?: string;
   createdAtIso: string;
 }

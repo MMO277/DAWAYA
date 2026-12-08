@@ -101,8 +101,8 @@ function SmartHydrationGuardTrackerWidget({
         boxShadow: '0 8px 24px rgba(2, 132, 199, 0.1)',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '14px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '14px'}}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px'}}>
           <div
             style={{
               width: '48px',
@@ -120,10 +120,10 @@ function SmartHydrationGuardTrackerWidget({
             
           </div>
           <div>
-            <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 900, color: '#0369a1' }}>
-              {isAr ? 'متابعة شرب الماء اليومي مع الأدوية' : 'Smart Medication Hydration Guard'}
+            <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 900, color: '#0369a1'}}>
+              {isAr ? 'متابعة شرب الماء اليومي مع الأدوية': 'Smart Medication Hydration Guard'}
             </h3>
-            <p className="small" style={{ margin: '2px 0 0', opacity: 0.85, fontWeight: 600 }}>
+            <p className="small"style={{ margin: '2px 0 0', opacity: 0.85, fontWeight: 600 }}>
               {isAr
                 ? 'اضغط على الأكواب لتسجيل شرب الماء اليومي (8 أكواب = 2 لتر) لحماية الكلى والمريء من ترسبات الأدوية:'
                 : 'Tap glasses to log your daily 8 cups of water and protect your kidneys & esophagus:'}
@@ -131,7 +131,7 @@ function SmartHydrationGuardTrackerWidget({
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap'}}>
           <button
             type="button"
             className="btn small"
@@ -145,8 +145,8 @@ function SmartHydrationGuardTrackerWidget({
             }}
             onClick={() => {
               const res = openNativeSystemClockAlarm(
-                isAr ? 'تذكير شرب كوبين ماء مع الدواء' : ' Drink 2 Glasses of Water',
-                isAr ? 'حارس دوايا الذكي لحماية الكلى والمريء' : 'DAWAYA Hydration Guard',
+                isAr ? 'تذكير شرب كوبين ماء مع الدواء': 'Drink 2 Glasses of Water',
+                isAr ? 'حارس دوايا الذكي لحماية الكلى والمريء': 'DAWAYA Hydration Guard',
                 '10:00',
                 isAr
               );
@@ -154,20 +154,20 @@ function SmartHydrationGuardTrackerWidget({
               setTimeout(() => setAlarmToast(''), 4000);
             }}
           >
-             {isAr ? 'ضبط منبه شرب الماء بالموبايل' : 'Set Phone Water Alarm'}
+             {isAr ? 'ضبط منبه شرب الماء بالموبايل': 'Set Phone Water Alarm'}
           </button>
           <span
             style={{
-              background: cupsDrank >= 8 ? '#dcfce7' : '#e0f2fe',
-              color: cupsDrank >= 8 ? '#15803d' : '#0369a1',
-              border: `1.5px solid ${cupsDrank >= 8 ? '#86efac' : '#7dd3fc'}`,
+              background: cupsDrank >= 8 ? '#dcfce7': '#e0f2fe',
+              color: cupsDrank >= 8 ? '#15803d': '#0369a1',
+              border: `1.5px solid ${cupsDrank >= 8 ? '#86efac': '#7dd3fc'}`,
               padding: '6px 14px',
               borderRadius: '999px',
               fontWeight: 900,
               fontSize: '0.88rem',
             }}
           >
-            {cupsDrank} / 8 {isAr ? 'أكواب اليوم' : 'Cups Today'} {cupsDrank >= 8 ? '' : ''}
+            {cupsDrank} / 8 {isAr ? 'أكواب اليوم': 'Cups Today'} {cupsDrank >= 8 ? '': ''}
           </span>
         </div>
       </div>
@@ -178,7 +178,7 @@ function SmartHydrationGuardTrackerWidget({
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(72px, 1fr))',
           gap: '8px',
-          marginBottom: hydrationAlerts.length > 0 ? '14px' : '4px',
+          marginBottom: hydrationAlerts.length > 0 ? '14px': '4px',
         }}
       >
         {[1, 2, 3, 4, 5, 6, 7, 8].map((cupNum) => {
@@ -191,11 +191,11 @@ function SmartHydrationGuardTrackerWidget({
               style={{
                 padding: '10px 6px',
                 borderRadius: '14px',
-                border: filled ? '2px solid #0a6b4e' : '1.5px dashed #94a3b8',
+                border: filled ? '2px solid #0a6b4e': '1.5px dashed #94a3b8',
                 background: filled
                   ? 'linear-gradient(180deg, #38bdf8 0%, #0a6b4e 100%)'
                   : 'var(--card-bg, #ffffff)',
-                color: filled ? '#ffffff' : 'var(--ink, #0D1F38)',
+                color: filled ? '#ffffff': 'var(--ink, #0D1F38)',
                 cursor: 'pointer',
                 display: 'flex',
                 flexDirection: 'column',
@@ -204,12 +204,12 @@ function SmartHydrationGuardTrackerWidget({
                 fontWeight: 800,
                 fontSize: '0.78rem',
                 transition: 'all 0.18s ease',
-                boxShadow: filled ? '0 4px 12px rgba(2, 132, 199, 0.35)' : 'none',
-                transform: filled ? 'scale(1.03)' : 'scale(1)',
+                boxShadow: filled ? '0 4px 12px rgba(2, 132, 199, 0.35)': 'none',
+                transform: filled ? 'scale(1.03)': 'scale(1)',
               }}
             >
-              <span style={{ fontSize: '1.35rem' }}>{filled ? '' : ''}</span>
-              <span>{isAr ? `كوب ${cupNum}` : `Cup ${cupNum}`}</span>
+              <span style={{ fontSize: '1.35rem'}}>{filled ? '': ''}</span>
+              <span>{isAr ? `كوب ${cupNum}`: `Cup ${cupNum}`}</span>
               <span style={{ fontSize: '0.68rem', opacity: 0.85 }}>250 ml</span>
             </button>
           );
@@ -243,12 +243,12 @@ function SmartHydrationGuardTrackerWidget({
             border: '1.5px solid #38bdf8',
           }}
         >
-          <strong style={{ fontSize: '0.88rem', color: '#0369a1', display: 'block', marginBottom: '6px' }}>
-            {isAr ? 'أدوية مسجلة في جدولك تشترط شرب كوبين ماء كاملين مع كل جرعة:' : 'Your Active Medications Requiring 2 Full Glasses of Water:'}
+          <strong style={{ fontSize: '0.88rem', color: '#0369a1', display: 'block', marginBottom: '6px'}}>
+            {isAr ? 'أدوية مسجلة في جدولك تشترط شرب كوبين ماء كاملين مع كل جرعة:': 'Your Active Medications Requiring 2 Full Glasses of Water:'}
           </strong>
-          <div style={{ display: 'grid', gap: '6px' }}>
+          <div style={{ display: 'grid', gap: '6px'}}>
             {hydrationAlerts.map((item, idx) => (
-              <div key={idx} style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0f172a' }}>
+              <div key={idx} style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0f172a'}}>
                 • <b>{item.name}:</b> {isAr ? item.req.titleAr : item.req.titleEn} —{' '}
                 <span style={{ color: '#475569', fontWeight: 600 }}>
                   {isAr ? item.req.reasonAr : item.req.reasonEn}
@@ -331,7 +331,7 @@ export default function Tracker() {
 
   // Dose documentation modal & duplicate guard feedback banner
   const [doseFeedbackBanner, setDoseFeedbackBanner] = useState<{
-    type: 'warning' | 'success';
+    type: 'warning'| 'success';
     text: string;
   } | null>(null);
   const [docModalTarget, setDocModalTarget] = useState<{
@@ -339,7 +339,7 @@ export default function Tracker() {
     dose: ScheduledDose;
     medicineName: string;
   } | null>(null);
-  const [docModalStatus, setDocModalStatus] = useState<'taken' | 'missed'>('taken');
+  const [docModalStatus, setDocModalStatus] = useState<'taken'| 'missed'>('taken');
   const [docModalOutcome, setDocModalOutcome] = useState<DoseDocumentedOutcome>('taken_on_time');
   const [docModalNote, setDocModalNote] = useState('');
 
@@ -353,7 +353,7 @@ export default function Tracker() {
           route,
           frequency,
           doseTimes,
-          durationDays: durationDays === '' ? null : Number(durationDays),
+          durationDays: durationDays === ''? null : Number(durationDays),
           notes,
           rawExtractedText,
           isOcrUnverified,
@@ -409,7 +409,7 @@ export default function Tracker() {
 
   const handlePrescriptionImageChange = async (
     e: ChangeEvent<HTMLInputElement>,
-    method: 'ocr_upload' | 'camera_capture'
+    method: 'ocr_upload'| 'camera_capture'
   ) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -453,9 +453,9 @@ export default function Tracker() {
       recordTreatmentEvents([
         {
           type: 'ocr_extracted_unverified',
-          medicineName: extracted.detectedDrugName || (isAr ? 'روشتة مصورة' : 'Captured Prescription'),
-          summaryAr: ` تم استخراج بيانات أولية غير موثّقة من صورة الروشتة (${file.name}) — بانتظار المراجعة والتوثيق اليدوي قبل الجدولة.`,
-          summaryEn: ` Extracted unverified prescription details from image (${file.name}) — awaiting patient/clinician verification before scheduling.`,
+          medicineName: extracted.detectedDrugName || (isAr ? 'روشتة مصورة': 'Captured Prescription'),
+          summaryAr: `تم استخراج بيانات أولية غير موثّقة من صورة الروشتة (${file.name}) — بانتظار المراجعة والتوثيق اليدوي قبل الجدولة.`,
+          summaryEn: `Extracted unverified prescription details from image (${file.name}) — awaiting patient/clinician verification before scheduling.`,
         },
       ]);
     } catch {
@@ -489,14 +489,14 @@ export default function Tracker() {
     const savedRx: SavedPrescription = {
       id: rxId,
       ...(antibioticId ? { antibioticId } : {}),
-      medicineName: medName.trim() || (isAr ? 'روشتة غير مكتملة البيانات' : 'Incomplete Prescription'),
+      medicineName: medName.trim() || (isAr ? 'روشتة غير مكتملة البيانات': 'Incomplete Prescription'),
       prescribedDose: prescribedDose.trim(),
       route,
       frequency,
       firstDoseTime,
       doseTimes,
       startDate,
-      durationDays: durationDays === '' ? null : Number(durationDays),
+      durationDays: durationDays === ''? null : Number(durationDays),
       ...(notes.trim() ? { notes: notes.trim() } : {}),
       captureMethod,
       ...(rawExtractedText.trim() ? { rawExtractedText: rawExtractedText.trim() } : {}),
@@ -515,15 +515,15 @@ export default function Tracker() {
         return exists ? prev.map((p) => (p.id === rxId ? savedRx : p)) : [savedRx, ...prev];
       },
       {
-        type: liveValidation.hasBlockingFlags ? 'clarification_flagged' : 'prescription_captured',
+        type: liveValidation.hasBlockingFlags ? 'clarification_flagged': 'prescription_captured',
         prescriptionId: rxId,
         medicineName: savedRx.medicineName,
         summaryAr: liveValidation.hasBlockingFlags
           ? `تم حفظ الروشتة (${savedRx.medicineName}) بحالة «تحتاج لتوضيح من الطبيب/الصيدلي» بدون تفعيل جدول جرعات.`
-          : ` تم حفظ الروشتة (${savedRx.medicineName}) كمسودة غير موثّقة لمراجعتها قبل الجدولة.`,
+          : `تم حفظ الروشتة (${savedRx.medicineName}) كمسودة غير موثّقة لمراجعتها قبل الجدولة.`,
         summaryEn: liveValidation.hasBlockingFlags
-          ? `Saved prescription (${savedRx.medicineName}) as "Flagged for Professional Clarification" without scheduling doses.`
-          : ` Saved prescription (${savedRx.medicineName}) as unverified draft pending verification.`,
+          ? `Saved prescription (${savedRx.medicineName}) as "Flagged for Professional Clarification"without scheduling doses.`
+          : `Saved prescription (${savedRx.medicineName}) as unverified draft pending verification.`,
       }
     );
 
@@ -633,24 +633,24 @@ export default function Tracker() {
 
     const eventsToLog = [
       {
-        type: 'prescription_verified' as const,
+        type: 'prescription_verified'as const,
         prescriptionId: rxId,
         scheduleId: id,
         medicineName: newSchedule.medicineName,
-        summaryAr: ` تم التحقق من تعليمات الروشتة للدواء (${newSchedule.medicineName} — ${newSchedule.prescribedDose}) وتوثيقها بواسطة المريض.`,
-        summaryEn: ` Verified prescription instructions for (${newSchedule.medicineName} — ${newSchedule.prescribedDose}).`,
+        summaryAr: `تم التحقق من تعليمات الروشتة للدواء (${newSchedule.medicineName} — ${newSchedule.prescribedDose}) وتوثيقها بواسطة المريض.`,
+        summaryEn: `Verified prescription instructions for (${newSchedule.medicineName} — ${newSchedule.prescribedDose}).`,
       },
       {
-        type: editingScheduleId ? ('schedule_updated' as const) : ('schedule_created' as const),
+        type: editingScheduleId ? ('schedule_updated'as const) : ('schedule_created'as const),
         prescriptionId: rxId,
         scheduleId: id,
         medicineName: newSchedule.medicineName,
         summaryAr: editingScheduleId
-          ? ` تم تحديث جدول الجرعات للدواء (${newSchedule.medicineName}) لمدة ${newSchedule.durationDays} أيام.`
-          : ` تم إنشاء وتفعيل جدول الجرعات للدواء (${newSchedule.medicineName}) لمدة ${newSchedule.durationDays} أيام (${finalDoses.length} جرعة).`,
+          ? `تم تحديث جدول الجرعات للدواء (${newSchedule.medicineName}) لمدة ${newSchedule.durationDays} أيام.`
+          : `تم إنشاء وتفعيل جدول الجرعات للدواء (${newSchedule.medicineName}) لمدة ${newSchedule.durationDays} أيام (${finalDoses.length} جرعة).`,
         summaryEn: editingScheduleId
-          ? ` Updated treatment schedule for (${newSchedule.medicineName}) for ${newSchedule.durationDays} days.`
-          : ` Created active treatment schedule for (${newSchedule.medicineName}) for ${newSchedule.durationDays} days (${finalDoses.length} doses).`,
+          ? `Updated treatment schedule for (${newSchedule.medicineName}) for ${newSchedule.durationDays} days.`
+          : `Created active treatment schedule for (${newSchedule.medicineName}) for ${newSchedule.durationDays} days (${finalDoses.length} doses).`,
       },
     ];
 
@@ -684,7 +684,7 @@ export default function Tracker() {
     setOcrFileName('');
     setRawExtractedText('');
 
-    if (initialMethod === 'ocr_upload' || initialMethod === 'camera_capture') {
+    if (initialMethod === 'ocr_upload'|| initialMethod === 'camera_capture') {
       setRoute('');
       setFrequency('');
       setDoseTimes([]);
@@ -716,7 +716,7 @@ export default function Tracker() {
     setNotes(sch.notes || '');
     setCaptureMethod(sch.captureMethod || 'manual_entry');
     setIsOcrUnverified(sch.verificationStatus === 'unverified_ocr');
-    setVerifiedByPatient(sch.verificationStatus === 'verified_by_patient' || Boolean(sch.verifiedByPatient));
+    setVerifiedByPatient(sch.verificationStatus === 'verified_by_patient'|| Boolean(sch.verifiedByPatient));
     setRawExtractedText(sch.rawExtractedText || '');
     setOcrExtraction(null);
     setOcrError(null);
@@ -768,7 +768,7 @@ export default function Tracker() {
     if (!res.updated && (res.messageAr || res.messageEn)) {
       setDoseFeedbackBanner({
         type: 'warning',
-        text: isAr ? res.messageAr || '' : res.messageEn || '',
+        text: isAr ? res.messageAr || '': res.messageEn || '',
       });
     } else if (res.updated) {
       setDoseFeedbackBanner(null);
@@ -781,11 +781,11 @@ export default function Tracker() {
     medicineName: string
   ) => {
     setDocModalTarget({ scheduleId, dose, medicineName });
-    const currentSt = dose.status === 'missed' ? 'missed' : 'taken';
+    const currentSt = dose.status === 'missed'? 'missed': 'taken';
     setDocModalStatus(currentSt);
     setDocModalOutcome(
       dose.documentedOutcome ||
-        (currentSt === 'missed' ? 'held_for_clarification' : 'taken_on_time')
+        (currentSt === 'missed'? 'held_for_clarification': 'taken_on_time')
     );
     setDocModalNote(dose.note || '');
   };
@@ -834,7 +834,7 @@ export default function Tracker() {
     () =>
       prescriptions.filter(
         (rx) =>
-          rx.verificationStatus !== 'verified_by_patient' ||
+          rx.verificationStatus !== 'verified_by_patient'||
           !rx.linkedScheduleId ||
           !schedules.some((s) => s.id === rx.linkedScheduleId)
       ),
@@ -844,7 +844,7 @@ export default function Tracker() {
   return (
     <main className="wrap stack">
       <header className="page-head no-print">
-        <h1>{isAr ? 'متابع كورس العلاج بالمضادات الحيوية' : 'My Antibiotic Treatment Tracker'}</h1>
+        <h1>{isAr ? 'متابع كورس العلاج بالمضادات الحيوية': 'My Antibiotic Treatment Tracker'}</h1>
         <p className="muted">
           {isAr
             ? 'أداة شخصية لمساعدتك في التقاط وتوثيق الروشتة وتنظيم ومتابعة مواعيد جرعات المضاد الحيوي الموصوفة لك ومزامنتها عبر جميع أجهزتك.'
@@ -857,11 +857,11 @@ export default function Tracker() {
 
       {/* Active Due Dose Alert Banner (if triggered while open) */}
       {activeDueBanner && (
-        <section className="card no-print" style={{ background: '#ecfdf5', border: '2px solid #0a6b4e', color: '#065f46' }}>
-          <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+        <section className="card no-print"style={{ background: '#ecfdf5', border: '2px solid #0a6b4e', color: '#065f46'}}>
+          <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}>
             <strong> {activeDueBanner}</strong>
-            <button type="button" className="btn-secondary small" onClick={() => setActiveDueBanner(null)}>
-              {isAr ? 'إغلاق التنبيه' : 'Dismiss'}
+            <button type="button"className="btn-secondary small"onClick={() => setActiveDueBanner(null)}>
+              {isAr ? 'إغلاق التنبيه': 'Dismiss'}
             </button>
           </div>
         </section>
@@ -872,15 +872,15 @@ export default function Tracker() {
         <section
           className="card no-print"
           style={{
-            background: doseFeedbackBanner.type === 'warning' ? '#fffbeb' : '#ecfdf5',
-            border: `2px solid ${doseFeedbackBanner.type === 'warning' ? '#f59e0b' : '#0a6b4e'}`,
-            color: doseFeedbackBanner.type === 'warning' ? '#92400e' : '#065f46',
+            background: doseFeedbackBanner.type === 'warning'? '#fffbeb': '#ecfdf5',
+            border: `2px solid ${doseFeedbackBanner.type === 'warning'? '#f59e0b': '#0a6b4e'}`,
+            color: doseFeedbackBanner.type === 'warning'? '#92400e': '#065f46',
           }}
         >
-          <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+          <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}>
             <strong>{doseFeedbackBanner.text}</strong>
-            <button type="button" className="btn-secondary small" onClick={() => setDoseFeedbackBanner(null)}>
-              {isAr ? 'حسناً' : 'OK'}
+            <button type="button"className="btn-secondary small"onClick={() => setDoseFeedbackBanner(null)}>
+              {isAr ? 'حسناً': 'OK'}
             </button>
           </div>
         </section>
@@ -897,17 +897,17 @@ export default function Tracker() {
                   ? 'وضع الزائر — البيانات محفوظة محلياً على هذا الجهاز فقط'
                   : 'Guest Mode — Data Saved Locally on This Device Only'}
               </strong>
-              <p className="small" style={{ margin: '2px 0 0' }}>
+              <p className="small"style={{ margin: '2px 0 0'}}>
                 {isAr
                   ? 'سجّل الدخول بحسابك لمزامنة روشتاتك وجداولك العلاجية وسجل جرعاتك عبر جميع أجهزتك.'
                   : 'Sign in with your account to synchronize your prescriptions, schedules, and dose history across devices.'}
               </p>
             </div>
-            <button type="button" className="btn small" onClick={() => openAuthModal('login')}>
-               {isAr ? 'تسجيل الدخول للمزامنة' : 'Sign In to Sync'}
+            <button type="button"className="btn small"onClick={() => openAuthModal('login')}>
+               {isAr ? 'تسجيل الدخول للمزامنة': 'Sign In to Sync'}
             </button>
           </div>
-        ) : syncStatus === 'loading' ? (
+        ) : syncStatus === 'loading'? (
           <div className="radar-sync-bar loading">
             <strong>
               {' '}
@@ -916,7 +916,7 @@ export default function Tracker() {
                 : 'Loading and syncing your cloud treatment schedules...'}
             </strong>
           </div>
-        ) : syncStatus === 'saving' ? (
+        ) : syncStatus === 'saving'? (
           <div className="radar-sync-bar saving">
             <strong>
               {' '}
@@ -925,7 +925,7 @@ export default function Tracker() {
                 : 'Saving changes to Cloud Firestore...'}
             </strong>
           </div>
-        ) : syncStatus === 'offline_pending' ? (
+        ) : syncStatus === 'offline_pending'? (
           <div className="radar-sync-bar offline">
             <div>
               <strong>
@@ -935,11 +935,11 @@ export default function Tracker() {
                   : 'Saved Locally — Waiting for Internet to Confirm Cloud Sync'}
               </strong>
             </div>
-            <button type="button" className="btn-secondary small" onClick={retrySync}>
-               {isAr ? 'إعادة المحاولة' : 'Retry'}
+            <button type="button"className="btn-secondary small"onClick={retrySync}>
+               {isAr ? 'إعادة المحاولة': 'Retry'}
             </button>
           </div>
-        ) : syncStatus === 'error' ? (
+        ) : syncStatus === 'error'? (
           <div className="radar-sync-bar error">
             <div>
               <strong>
@@ -948,10 +948,10 @@ export default function Tracker() {
                   ? 'تعذر تأكيد الحفظ السحابي (محفوظ محلياً على هذا الجهاز فقط)'
                   : 'Cloud Sync Unconfirmed (Saved Locally on This Device Only)'}
               </strong>
-              {syncError && <p className="small" style={{ margin: '2px 0 0' }}>{syncError}</p>}
+              {syncError && <p className="small"style={{ margin: '2px 0 0'}}>{syncError}</p>}
             </div>
-            <button type="button" className="btn-secondary small" onClick={retrySync}>
-               {isAr ? 'إعادة المحاولة' : 'Retry'}
+            <button type="button"className="btn-secondary small"onClick={retrySync}>
+               {isAr ? 'إعادة المحاولة': 'Retry'}
             </button>
           </div>
         ) : (
@@ -962,9 +962,9 @@ export default function Tracker() {
                 ? 'تم تأكيد المزامنة السحابية عبر أجهزتك '
                 : 'Confirmed Synced Across Your Devices '}
             </strong>
-            <span className="small" style={{ marginInlineStart: '10px' }}>
-              ({user?.email || user?.displayName || (isAr ? 'حساب موثق' : 'Authenticated')}
-              {lastSyncedAt ? ` · ${formatTimestampReadable(lastSyncedAt, isAr)}` : ''})
+            <span className="small"style={{ marginInlineStart: '10px'}}>
+              ({user?.email || user?.displayName || (isAr ? 'حساب موثق': 'Authenticated')}
+              {lastSyncedAt ? `· ${formatTimestampReadable(lastSyncedAt, isAr)}`: ''})
             </span>
           </div>
         )}
@@ -972,7 +972,7 @@ export default function Tracker() {
 
       {/* Clinical safety disclaimer */}
       <section className="notice quick no-print">
-        <strong> {isAr ? 'تنبيه سريري مهم:' : 'Clinical Safety Note:'} </strong>
+        <strong> {isAr ? 'تنبيه سريري مهم:': 'Clinical Safety Note:'} </strong>
         {isAr
           ? 'هذه الأداة لتنظيم الجرعات الموصوفة لك فقط؛ لا تعتمد الـ OCR تلقائياً، ولا تخترع جرعات أو تكراراً أو مدة علاج، ولا تضاعف الجرعات أو تحسب جرعة تعويضية. راجع الطبيب أو الصيدلي دائماً.'
           : 'This tool tracks verified prescriptions only; it never auto-approves OCR, never invents doses/frequencies/durations, and never doubles a dose or calculates replacement doses. Always consult your doctor or pharmacist.'}
@@ -980,7 +980,7 @@ export default function Tracker() {
 
       {/* Controls & Notifs */}
       <div className="tracker-top-bar no-print">
-        <div className="row wrapRow" style={{ gap: '8px' }}>
+        <div className="row wrapRow"style={{ gap: '8px'}}>
           <button
             type="button"
             className="btn"
@@ -991,7 +991,7 @@ export default function Tracker() {
               setShowAddModal(true);
             }}
           >
-             {isAr ? 'إضافة وتوثيق جدول علاج جديد' : 'New Verified Treatment Schedule'}
+             {isAr ? 'إضافة وتوثيق جدول علاج جديد': 'New Verified Treatment Schedule'}
           </button>
           <button
             type="button"
@@ -1003,44 +1003,44 @@ export default function Tracker() {
               setShowAddModal(true);
             }}
           >
-             {isAr ? 'تصوير / رفع صورة روشتة (OCR)' : 'Capture / Upload Rx (OCR)'}
+             {isAr ? 'تصوير / رفع صورة روشتة (OCR)': 'Capture / Upload Rx (OCR)'}
           </button>
-          <Link to="/prescription-radar" className="btn-secondary">
-             {isAr ? 'فحص الروشتة الكاملة في الرادار' : 'Open Full Prescription Radar'}
+          <Link to="/prescription-radar"className="btn-secondary">
+             {isAr ? 'فحص الروشتة الكاملة في الرادار': 'Open Full Prescription Radar'}
           </Link>
           {(schedules.length > 0 || prescriptions.length > 0) && (
             <>
-              <button type="button" className="btn-secondary" onClick={handlePrintReport}>
-                 {isAr ? 'طباعة التقرير العلاجي / PDF' : 'Print Treatment Report / PDF'}
+              <button type="button"className="btn-secondary"onClick={handlePrintReport}>
+                 {isAr ? 'طباعة التقرير العلاجي / PDF': 'Print Treatment Report / PDF'}
               </button>
-              <button type="button" className="btn-secondary" onClick={handleExportReportJson}>
-                 {isAr ? 'تصدير التقرير (JSON)' : 'Export Report (JSON)'}
+              <button type="button"className="btn-secondary"onClick={handleExportReportJson}>
+                 {isAr ? 'تصدير التقرير (JSON)': 'Export Report (JSON)'}
               </button>
             </>
           )}
         </div>
 
-        <div className="notif-bar" style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
-          {!notifSupported || notifPermission === 'unsupported' ? (
+        <div className="notif-bar"style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap'}}>
+          {!notifSupported || notifPermission === 'unsupported'? (
             <span className="notif-pill">
-              ℹ {isAr ? 'الإشعارات غير مدعومة (استخدم منبهات .ics)' : 'Notifications Unsupported (Use .ics)'}
+              ℹ {isAr ? 'الإشعارات غير مدعومة (استخدم منبهات .ics)': 'Notifications Unsupported (Use .ics)'}
             </span>
-          ) : notifPermission === 'granted' ? (
+          ) : notifPermission === 'granted'? (
             <>
               <span className="notif-pill active">
-                 {isAr ? 'التنبيهات مفعلة أثناء فتح المتصفح' : 'Browser Notifications Active'}
+                 {isAr ? 'التنبيهات مفعلة أثناء فتح المتصفح': 'Browser Notifications Active'}
               </span>
-              <button type="button" className="btn-secondary small" onClick={sendTestNotification}>
-                 {isAr ? 'تجربة التنبيه' : 'Test Alert'}
+              <button type="button"className="btn-secondary small"onClick={sendTestNotification}>
+                 {isAr ? 'تجربة التنبيه': 'Test Alert'}
               </button>
             </>
-          ) : notifPermission === 'denied' ? (
-            <span className="notif-pill" style={{ background: '#fef2f2', color: '#991b1b', borderColor: '#f87171' }}>
-               {isAr ? 'الإشعارات محظورة (استخدم منبهات .ics)' : 'Notifications Blocked (Use .ics)'}
+          ) : notifPermission === 'denied'? (
+            <span className="notif-pill"style={{ background: '#fef2f2', color: '#991b1b', borderColor: '#f87171'}}>
+               {isAr ? 'الإشعارات محظورة (استخدم منبهات .ics)': 'Notifications Blocked (Use .ics)'}
             </span>
           ) : (
-            <button type="button" className="btn-secondary" onClick={requestNotifPermission}>
-               {isAr ? 'تفعيل تنبيهات المتصفح' : 'Enable Reminders'}
+            <button type="button"className="btn-secondary"onClick={requestNotifPermission}>
+               {isAr ? 'تفعيل تنبيهات المتصفح': 'Enable Reminders'}
             </button>
           )}
         </div>
@@ -1056,15 +1056,15 @@ export default function Tracker() {
       {/* Reminder Limitations Notice (Priority 5) */}
       <section className="reminder-limitations-box no-print">
         <strong>
-          ℹ {isAr ? 'توضيح طريقة عمل الإشعارات:' : 'How Dose Notifications Work:'}{' '}
+          ℹ {isAr ? 'توضيح طريقة عمل الإشعارات:': 'How Dose Notifications Work:'}{' '}
         </strong>
         <span className="small">
           {isAr
             ? 'عند تفعيل الإشعارات، يظهر إشعار منبثق على الشاشة طالما أن المتصفح مفتوح. ولضمان التنبيه حتى عند إغلاق المتصفح، اضغط « منبهات الموبايل (.ics)» في أي جدول لإضافة المواعيد لتقويم ومنبه هاتفك.'
-            : 'When enabled, a system notification pops up while the browser remains open. For alarms when the browser is closed, click " Phone Alarms (.ics)" on any schedule.'}
+            : 'When enabled, a system notification pops up while the browser remains open. For alarms when the browser is closed, click "Phone Alarms (.ics)"on any schedule.'}
         </span>
         {notifError && (
-          <p className="small" style={{ margin: '6px 0 0', color: '#b45309', fontWeight: 700 }}>
+          <p className="small"style={{ margin: '6px 0 0', color: '#b45309', fontWeight: 700 }}>
              {notifError}
           </p>
         )}
@@ -1079,50 +1079,50 @@ export default function Tracker() {
               ? 'روشتات محفوظة بانتظار المراجعة أو استكمال التوضيح الطبي (قبل تفعيل الجدول):'
               : 'Saved Prescriptions Pending Verification or Clarification (Unscheduled):'}
           </h3>
-          <div className="stack" style={{ gap: '10px' }}>
+          <div className="stack"style={{ gap: '10px'}}>
             {unscheduledPrescriptions.map((rx) => (
               <div key={rx.id} className="rx-queue-card">
-                <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px' }}>
+                <div className="row"style={{ justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px'}}>
                   <div>
-                    <div className="row wrapRow" style={{ gap: '8px', alignItems: 'center' }}>
-                      <strong> {rx.medicineName || (isAr ? 'دواء غير محدد' : 'Unspecified Medicine')}</strong>
+                    <div className="row wrapRow"style={{ gap: '8px', alignItems: 'center'}}>
+                      <strong> {rx.medicineName || (isAr ? 'دواء غير محدد': 'Unspecified Medicine')}</strong>
                       <span
                         className={`verification-badge ${
-                          rx.verificationStatus === 'needs_clarification' ? 'clarify' : 'unverified'
+                          rx.verificationStatus === 'needs_clarification'? 'clarify': 'unverified'
                         }`}
                       >
                         {formatVerificationStatusLabel(rx.verificationStatus, isAr)}
                       </span>
                       <span className="badge">{formatCaptureMethodLabel(rx.captureMethod, isAr)}</span>
                     </div>
-                    <p className="small" style={{ margin: '4px 0 0' }}>
-                      <b>{isAr ? 'الجرعة:' : 'Dose:'}</b>{' '}
-                      {rx.prescribedDose || (isAr ? 'غير مقروءة/غير محددة' : 'Missing/Unreadable')} ·{' '}
-                      <b>{isAr ? 'الطريقة:' : 'Route:'}</b> {formatRouteLabel(rx.route, isAr)} ·{' '}
-                      <b>{isAr ? 'التكرار:' : 'Frequency:'}</b> {formatFrequencyLabel(rx.frequency, isAr)}
+                    <p className="small"style={{ margin: '4px 0 0'}}>
+                      <b>{isAr ? 'الجرعة:': 'Dose:'}</b>{' '}
+                      {rx.prescribedDose || (isAr ? 'غير مقروءة/غير محددة': 'Missing/Unreadable')} ·{' '}
+                      <b>{isAr ? 'الطريقة:': 'Route:'}</b> {formatRouteLabel(rx.route, isAr)} ·{' '}
+                      <b>{isAr ? 'التكرار:': 'Frequency:'}</b> {formatFrequencyLabel(rx.frequency, isAr)}
                     </p>
                     {rx.clarificationFlags.length > 0 && (
-                      <ul className="small" style={{ margin: '6px 0 0', paddingInlineStart: '18px', color: '#991b1b' }}>
+                      <ul className="small"style={{ margin: '6px 0 0', paddingInlineStart: '18px', color: '#991b1b'}}>
                         {rx.clarificationFlags.map((fl, idx) => (
                           <li key={idx}>{isAr ? fl.messageAr : fl.messageEn}</li>
                         ))}
                       </ul>
                     )}
                   </div>
-                  <div className="row wrapRow" style={{ gap: '6px' }}>
+                  <div className="row wrapRow"style={{ gap: '6px'}}>
                     <button
                       type="button"
                       className="btn small"
                       onClick={() => openVerifySavedPrescription(rx)}
                     >
-                       {isAr ? 'مراجعة وتوثيق وتفعيل الجدول' : 'Review, Verify & Schedule'}
+                       {isAr ? 'مراجعة وتوثيق وتفعيل الجدول': 'Review, Verify & Schedule'}
                     </button>
                     <button
                       type="button"
                       className="btn-secondary danger small"
                       onClick={() => deletePrescriptionById(rx.id)}
                     >
-                       {isAr ? 'حذف' : 'Delete'}
+                       {isAr ? 'حذف': 'Delete'}
                     </button>
                   </div>
                 </div>
@@ -1150,11 +1150,11 @@ export default function Tracker() {
       ) : schedules.length === 0 ? (
         <section className="card stack empty-tracker no-print">
           <span className="empty-icon"></span>
-          <h3>{isAr ? 'لا توجد جداول علاجية نشطة حالياً' : 'No Active Treatment Schedules'}</h3>
+          <h3>{isAr ? 'لا توجد جداول علاجية نشطة حالياً': 'No Active Treatment Schedules'}</h3>
           <p className="muted">
             {isAr
               ? 'اضغط على زر «إضافة وتوثيق جدول علاج جديد» أو «تصوير / رفع صورة روشتة (OCR)» للتحقق من التعليمات وحساب المواعيد.'
-              : 'Click "New Verified Treatment Schedule" or "Capture / Upload Rx (OCR)" to verify your prescription instructions and schedule doses.'}
+              : 'Click "New Verified Treatment Schedule"or "Capture / Upload Rx (OCR)"to verify your prescription instructions and schedule doses.'}
           </p>
         </section>
       ) : (
@@ -1178,8 +1178,8 @@ export default function Tracker() {
             <section key={sch.id} className="card stack schedule-card no-print">
               <div className="schedule-header">
                 <div>
-                  <div className="row wrapRow" style={{ gap: '8px', alignItems: 'center', marginBottom: '6px' }}>
-                    <h2 className="sch-title" style={{ margin: 0 }}> {sch.medicineName}</h2>
+                  <div className="row wrapRow"style={{ gap: '8px', alignItems: 'center', marginBottom: '6px'}}>
+                    <h2 className="sch-title"style={{ margin: 0 }}> {sch.medicineName}</h2>
                     <span className="verification-badge verified">
                       {formatVerificationStatusLabel(sch.verificationStatus, isAr)}
                     </span>
@@ -1188,14 +1188,14 @@ export default function Tracker() {
                     )}
                   </div>
                   <p className="sch-meta">
-                    <b>{isAr ? 'الجرعة:' : 'Dose:'}</b> {sch.prescribedDose} ·{' '}
-                    <b>{isAr ? 'طريقة الاستعمال:' : 'Route:'}</b> {formatRouteLabel(sch.route, isAr)} ·{' '}
-                    <b>{isAr ? 'المدة:' : 'Duration:'}</b> {sch.durationDays}{' '}
-                    {isAr ? 'أيام' : 'days'} ({sch.startDate} → {sch.endDate})
+                    <b>{isAr ? 'الجرعة:': 'Dose:'}</b> {sch.prescribedDose} ·{' '}
+                    <b>{isAr ? 'طريقة الاستعمال:': 'Route:'}</b> {formatRouteLabel(sch.route, isAr)} ·{' '}
+                    <b>{isAr ? 'المدة:': 'Duration:'}</b> {sch.durationDays}{' '}
+                    {isAr ? 'أيام': 'days'} ({sch.startDate} → {sch.endDate})
                   </p>
-                  <p className="sch-meta" style={{ marginTop: '4px' }}>
-                    <b>{isAr ? 'مواعيد الجرعات اليومية:' : 'Scheduled Times:'}</b>{' '}
-                    {sch.doseTimes.map((t) => formatTime12Hour(t, isAr)).join(' ، ')}
+                  <p className="sch-meta"style={{ marginTop: '4px'}}>
+                    <b>{isAr ? 'مواعيد الجرعات اليومية:': 'Scheduled Times:'}</b>{' '}
+                    {sch.doseTimes.map((t) => formatTime12Hour(t, isAr)).join('، ')}
                   </p>
                   {sch.notes && (
                     <p className="sch-notes">
@@ -1206,7 +1206,7 @@ export default function Tracker() {
                     const splitMeal = evaluatePillSplittingAndMealProtocol([sch.medicineName], sch.route);
                     const rebound = evaluateSuddenStopReboundRisk([sch.medicineName]);
                     return (
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px'}}>
                         <span
                           style={{
                             fontSize: '0.75rem',
@@ -1227,11 +1227,11 @@ export default function Tracker() {
                             padding: '3px 10px',
                             borderRadius: '999px',
                             background:
-                              splitMeal.splittingStatus === 'forbidden_sr_ec' || splitMeal.splittingStatus === 'capsule_no_open'
+                              splitMeal.splittingStatus === 'forbidden_sr_ec'|| splitMeal.splittingStatus === 'capsule_no_open'
                                 ? '#fee2e2'
                                 : '#dcfce7',
                             color:
-                              splitMeal.splittingStatus === 'forbidden_sr_ec' || splitMeal.splittingStatus === 'capsule_no_open'
+                              splitMeal.splittingStatus === 'forbidden_sr_ec'|| splitMeal.splittingStatus === 'capsule_no_open'
                                 ? '#991b1b'
                                 : '#166534',
                             border: '1px solid rgba(0,0,0,0.08)',
@@ -1258,13 +1258,13 @@ export default function Tracker() {
                     );
                   })()}
                 </div>
-                <div className="sch-actions" style={{ flexWrap: 'wrap' }}>
+                <div className="sch-actions"style={{ flexWrap: 'wrap'}}>
                   <button
                     type="button"
                     className="btn-secondary small"
                     onClick={() => downloadScheduleIcs(sch, isAr)}
                   >
-                     {isAr ? 'منبهات (.ics)' : 'Alarms (.ics)'}
+                     {isAr ? 'منبهات (.ics)': 'Alarms (.ics)'}
                   </button>
                   <button
                     type="button"
@@ -1274,15 +1274,15 @@ export default function Tracker() {
                       const firstTime = sch.doseTimes?.[0] || sch.firstDoseTime || '08:00';
                       const res = openNativeSystemClockAlarm(
                         sch.medicineName,
-                        `${sch.prescribedDose}${sch.notes ? ` — ${sch.notes}` : ''}`,
+                        `${sch.prescribedDose}${sch.notes ? `— ${sch.notes}`: ''}`,
                         firstTime,
                         isAr
                       );
                       setDoseFeedbackBanner({ type: 'success', text: res.message });
                     }}
-                    title={isAr ? 'ضبط في تطبيق الساعة/المنبه الأصلي للموبايل' : 'Set in native Phone Clock app'}
+                    title={isAr ? 'ضبط في تطبيق الساعة/المنبه الأصلي للموبايل': 'Set in native Phone Clock app'}
                   >
-                     {isAr ? 'ضبط في منبه الموبايل' : 'Set Phone Clock'}
+                     {isAr ? 'ضبط في منبه الموبايل': 'Set Phone Clock'}
                   </button>
                   <button
                     type="button"
@@ -1293,57 +1293,57 @@ export default function Tracker() {
                       const res = await triggerTestAlarm(isAr, {
                         immediate: true,
                         medicineName: sch.medicineName,
-                        doseInstruction: `${sch.prescribedDose}${sch.notes ? ` — ${sch.notes}` : ''}`,
+                        doseInstruction: `${sch.prescribedDose}${sch.notes ? `— ${sch.notes}`: ''}`,
                         timeHHMM: firstTime,
                       });
                       setDoseFeedbackBanner({ type: 'success', text: res.message });
                     }}
-                    title={isAr ? 'تجربة شاشة ورنين منبه الموبايل الآن' : 'Launch full-screen phone alarm now'}
+                    title={isAr ? 'تجربة شاشة ورنين منبه الموبايل الآن': 'Launch full-screen phone alarm now'}
                   >
-                    {isAr ? 'تجربة شاشة المنبه الآن' : 'Test Phone Alarm'}
+                    {isAr ? 'تجربة شاشة المنبه الآن': 'Test Phone Alarm'}
                   </button>
-                  {sch.trackingStatus === 'paused' ? (
+                  {sch.trackingStatus === 'paused'? (
                     <button
                       type="button"
                       className="btn-secondary small"
                       style={{ background: '#dcfce7', borderColor: '#0a6b4e', color: '#166534', fontWeight: 700 }}
                       onClick={() => setScheduleTrackingStatus(sch.id, 'active')}
                     >
-                       {isAr ? 'استئناف المتابعة' : 'Resume Tracking'}
+                       {isAr ? 'استئناف المتابعة': 'Resume Tracking'}
                     </button>
-                  ) : sch.trackingStatus !== 'discontinued' ? (
+                  ) : sch.trackingStatus !== 'discontinued'? (
                     <button
                       type="button"
                       className="btn-secondary small"
                       style={{ background: '#fef3c7', borderColor: '#f59e0b', color: '#92400e', fontWeight: 700 }}
                       onClick={() => setScheduleTrackingStatus(sch.id, 'paused')}
                     >
-                       {isAr ? 'إيقاف مؤقت' : 'Pause Tracking'}
+                       {isAr ? 'إيقاف مؤقت': 'Pause Tracking'}
                     </button>
                   ) : null}
-                  {sch.trackingStatus !== 'discontinued' && (
+                  {sch.trackingStatus !== 'discontinued'&& (
                     <button
                       type="button"
                       className="btn-secondary small"
                       style={{ background: '#fee2e2', borderColor: '#ef4444', color: '#991b1b', fontWeight: 700 }}
                       onClick={async () => {
-                        if (await dawayaConfirm(isAr ? 'هل تريد إيقاف متابعة هذا الدواء في السجل (مع الاحتفاظ بتاريخ الجرعات السابقة)؟ تنبيه: لا توقف الدواء طبياً إلا باستشارة طبيبك.' : 'Discontinue tracking this schedule while keeping past dose history? Never stop a prescribed medication without consulting your doctor.')) {
+                        if (await dawayaConfirm(isAr ? 'هل تريد إيقاف متابعة هذا الدواء في السجل (مع الاحتفاظ بتاريخ الجرعات السابقة)؟ تنبيه: لا توقف الدواء طبياً إلا باستشارة طبيبك.': 'Discontinue tracking this schedule while keeping past dose history? Never stop a prescribed medication without consulting your doctor.')) {
                           setScheduleTrackingStatus(sch.id, 'discontinued');
                         }
                       }}
                     >
-                       {isAr ? 'إيقاف المتابعة' : 'Discontinue'}
+                       {isAr ? 'إيقاف المتابعة': 'Discontinue'}
                     </button>
                   )}
-                  <button type="button" className="btn-secondary" onClick={() => openEdit(sch)}>
-                     {isAr ? 'تعديل' : 'Edit'}
+                  <button type="button"className="btn-secondary"onClick={() => openEdit(sch)}>
+                     {isAr ? 'تعديل': 'Edit'}
                   </button>
                   <button
                     type="button"
                     className="btn-secondary danger"
                     onClick={() => deleteSchedule(sch.id)}
                   >
-                     {isAr ? 'حذف' : 'Delete'}
+                     {isAr ? 'حذف': 'Delete'}
                   </button>
                 </div>
               </div>
@@ -1352,26 +1352,26 @@ export default function Tracker() {
               <div className="kpi-grid">
                 <div className="kpi-item">
                   <span className="kpi-num">{totalDoses}</span>
-                  <span className="kpi-label">{isAr ? 'إجمالي الجرعات' : 'Total Doses'}</span>
+                  <span className="kpi-label">{isAr ? 'إجمالي الجرعات': 'Total Doses'}</span>
                 </div>
                 <div className="kpi-item taken">
                   <span className="kpi-num">{takenCount}</span>
-                  <span className="kpi-label">{isAr ? 'جرعات تم أخذها ' : 'Recorded Taken '}</span>
+                  <span className="kpi-label">{isAr ? 'جرعات تم أخذها ': 'Recorded Taken '}</span>
                 </div>
                 <div className="kpi-item upcoming">
                   <span className="kpi-num">{upcomingCount}</span>
-                  <span className="kpi-label">{isAr ? 'جرعات قادمة ' : 'Upcoming '}</span>
+                  <span className="kpi-label">{isAr ? 'جرعات قادمة ': 'Upcoming '}</span>
                 </div>
                 <div className="kpi-item unconfirmed">
                   <span className="kpi-num">{unconfirmedCount}</span>
                   <span className="kpi-label">
-                    {isAr ? 'غير مسجلة (متأخرة غير مؤكدة) ' : 'Missing Record (Overdue Unconfirmed) '}
+                    {isAr ? 'غير مسجلة (متأخرة غير مؤكدة) ': 'Missing Record (Overdue Unconfirmed) '}
                   </span>
                 </div>
                 <div className="kpi-item missed">
                   <span className="kpi-num">{missedCount}</span>
                   <span className="kpi-label">
-                    {isAr ? 'فائتة مؤكدة صراحةً ' : 'Confirmed Missed '}
+                    {isAr ? 'فائتة مؤكدة صراحةً ': 'Confirmed Missed '}
                   </span>
                 </div>
               </div>
@@ -1379,15 +1379,15 @@ export default function Tracker() {
               {/* Visual Progress Bar */}
               <div className="progress-bar-wrap">
                 <div className="progress-info">
-                  <span>{isAr ? 'نسبة الالتزام المسجلة بالجدول:' : 'Recorded Course Adherence Progress:'}</span>
+                  <span>{isAr ? 'نسبة الالتزام المسجلة بالجدول:': 'Recorded Course Adherence Progress:'}</span>
                   <b>{progressPercent}%</b>
                 </div>
                 <div className="progress-track">
-                  <div className="progress-fill" style={{ width: `${progressPercent}%` }}></div>
+                  <div className="progress-fill"style={{ width: `${progressPercent}%`}}></div>
                 </div>
                 <small className="muted progress-note">
                   {isAr
-                    ? ' تنبيه: نسبة الالتزام تعكس الجرعات المسجلة ولا تعني الشفاء السريري التام. يجب إكمال الكورس حتى آخر جرعة حسب توجيه الطبيب.'
+                    ? 'تنبيه: نسبة الالتزام تعكس الجرعات المسجلة ولا تعني الشفاء السريري التام. يجب إكمال الكورس حتى آخر جرعة حسب توجيه الطبيب.'
                     : 'Note: Progress percentage reflects recorded doses only, not clinical cure. Always finish the entire prescribed duration.'}
                 </small>
               </div>
@@ -1403,18 +1403,18 @@ export default function Tracker() {
                   </strong>
                   {isAr
                     ? 'مرور موعد الجرعة يجعلها «متأخرة غير مؤكدة (غير مسجلة)» ولا يعتبرها فائتة تلقائياً. لا تضاعف الجرعة أبداً، ولا تأخذ جرعة إضافية، ولا تقم بتخطي الجرعة أو تعويضها من تلقاء نفسك. راجع الطبيب المعالج أو الصيدلي للحصول على التعليمات الخاصة بدوائك.'
-                    : 'A passed scheduled time marks a dose as "Overdue (Unconfirmed — Missing Record)" rather than automatically missed. Never double a dose, take an extra dose, or automatically skip or replace a dose on your own. Contact your prescribing doctor or pharmacist.'}
+                    : 'A passed scheduled time marks a dose as "Overdue (Unconfirmed — Missing Record)"rather than automatically missed. Never double a dose, take an extra dose, or automatically skip or replace a dose on your own. Contact your prescribing doctor or pharmacist.'}
                 </div>
               )}
 
               {/* Daily Dose Timeline */}
               <div className="timeline-section">
-                <h3> {isAr ? 'جدول الجرعات اليومي:' : 'Daily Dose Timeline:'}</h3>
+                <h3> {isAr ? 'جدول الجرعات اليومي:': 'Daily Dose Timeline:'}</h3>
                 <div className="timeline-grid">
                   {Object.entries(dayGroups).map(([dayNum, dayDoses]) => (
                     <div key={dayNum} className="day-card">
                       <div className="day-header">
-                        <b>{isAr ? `اليوم ${dayNum}` : `Day ${dayNum}`}</b>
+                        <b>{isAr ? `اليوم ${dayNum}`: `Day ${dayNum}`}</b>
                         <span className="day-date">{dayDoses[0]?.scheduledTime.split('T')[0]}</span>
                       </div>
                       <div className="doses-stack">
@@ -1426,87 +1426,87 @@ export default function Tracker() {
                               <div className="dose-left">
                                 <span className="dose-time"> {formatTime12Hour(timeDisplay, isAr)}</span>
                                 <span className={`status-pill ${status}`}>
-                                  {status === 'taken' && (isAr ? 'تم أخذها ' : 'Taken ')}
-                                  {status === 'upcoming' && (isAr ? 'قادمة ' : 'Upcoming ')}
-                                  {status === 'unconfirmed' &&
-                                    (isAr ? 'لم تُسجّل (متأخرة غير مؤكدة) ' : 'Missing Record (Unconfirmed) ')}
-                                  {status === 'missed' &&
-                                    (isAr ? 'فائتة مؤكدة ' : 'Confirmed Missed ')}
-                                  {status === 'skipped' &&
-                                    (isAr ? 'تم تخطيها ' : 'Skipped ')}
+                                  {status === 'taken'&& (isAr ? 'تم أخذها ': 'Taken ')}
+                                  {status === 'upcoming'&& (isAr ? 'قادمة ': 'Upcoming ')}
+                                  {status === 'unconfirmed'&&
+                                    (isAr ? 'لم تُسجّل (متأخرة غير مؤكدة) ': 'Missing Record (Unconfirmed) ')}
+                                  {status === 'missed'&&
+                                    (isAr ? 'فائتة مؤكدة ': 'Confirmed Missed ')}
+                                  {status === 'skipped'&&
+                                    (isAr ? 'تم تخطيها ': 'Skipped ')}
                                 </span>
                                 {dose.documentedOutcome && (
-                                  <small className="muted" style={{ display: 'block', width: '100%', fontSize: '0.74rem' }}>
+                                  <small className="muted"style={{ display: 'block', width: '100%', fontSize: '0.74rem'}}>
                                      {formatDocumentedOutcomeLabel(dose.documentedOutcome, isAr)}
                                   </small>
                                 )}
-                                {dose.status === 'taken' && dose.takenAt && (
-                                  <small className="muted" style={{ display: 'block', width: '100%', fontSize: '0.74rem' }}>
-                                    {isAr ? 'وقت الأخذ الفعلي:' : 'Actual taken time:'}{' '}
+                                {dose.status === 'taken'&& dose.takenAt && (
+                                  <small className="muted"style={{ display: 'block', width: '100%', fontSize: '0.74rem'}}>
+                                    {isAr ? 'وقت الأخذ الفعلي:': 'Actual taken time:'}{' '}
                                     {formatTimestampReadable(dose.takenAt, isAr)}
                                   </small>
                                 )}
-                                {dose.status === 'missed' && dose.missedAt && (
-                                  <small className="muted" style={{ display: 'block', width: '100%', fontSize: '0.74rem' }}>
-                                    {isAr ? 'وقت التوثيق الفعلي:' : 'Recorded timestamp:'}{' '}
+                                {dose.status === 'missed'&& dose.missedAt && (
+                                  <small className="muted"style={{ display: 'block', width: '100%', fontSize: '0.74rem'}}>
+                                    {isAr ? 'وقت التوثيق الفعلي:': 'Recorded timestamp:'}{' '}
                                     {formatTimestampReadable(dose.missedAt, isAr)}
                                   </small>
                                 )}
                                 {dose.note && (
-                                  <small className="muted" style={{ display: 'block', width: '100%', fontSize: '0.74rem' }}>
+                                  <small className="muted"style={{ display: 'block', width: '100%', fontSize: '0.74rem'}}>
                                      {dose.note}
                                   </small>
                                 )}
                               </div>
-                              <div className="dose-right" style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
-                                {status === 'taken' ? (
+                              <div className="dose-right"style={{ display: 'flex', flexWrap: 'wrap', gap: '4px'}}>
+                                {status === 'taken'? (
                                   <>
                                     <button
                                       type="button"
                                       className="undo-btn"
                                       onClick={() => openDocumentDoseModal(sch.id, dose, sch.medicineName)}
                                     >
-                                       {isAr ? 'ملاحظة' : 'Note'}
+                                       {isAr ? 'ملاحظة': 'Note'}
                                     </button>
                                     <button
                                       type="button"
                                       className="undo-btn"
                                       onClick={() => handleDoseAction(sch.id, dose.id, 'upcoming')}
-                                      title={isAr ? 'تراجع عن التسجيل' : 'Undo'}
+                                      title={isAr ? 'تراجع عن التسجيل': 'Undo'}
                                     >
-                                      ↩ {isAr ? 'تراجع' : 'Undo'}
+                                      ↩ {isAr ? 'تراجع': 'Undo'}
                                     </button>
                                     <button
                                       type="button"
                                       className="undo-btn"
                                       onClick={() => handleDoseAction(sch.id, dose.id, 'missed')}
-                                      title={isAr ? 'تصحيح إلى فائتة' : 'Change to Missed'}
+                                      title={isAr ? 'تصحيح إلى فائتة': 'Change to Missed'}
                                     >
-                                       {isAr ? 'فائتة' : 'Missed'}
+                                       {isAr ? 'فائتة': 'Missed'}
                                     </button>
                                   </>
-                                ) : status === 'missed' ? (
+                                ) : status === 'missed'? (
                                   <>
                                     <button
                                       type="button"
                                       className="btn-take"
                                       onClick={() => handleDoseAction(sch.id, dose.id, 'taken')}
                                     >
-                                       {isAr ? 'أخذتها' : 'Taken'}
+                                       {isAr ? 'أخذتها': 'Taken'}
                                     </button>
                                     <button
                                       type="button"
                                       className="undo-btn"
                                       onClick={() => openDocumentDoseModal(sch.id, dose, sch.medicineName)}
                                     >
-                                       {isAr ? 'ملاحظة' : 'Note'}
+                                       {isAr ? 'ملاحظة': 'Note'}
                                     </button>
                                     <button
                                       type="button"
                                       className="undo-btn"
                                       onClick={() => handleDoseAction(sch.id, dose.id, 'upcoming')}
                                     >
-                                      ↩ {isAr ? 'تراجع' : 'Undo'}
+                                      ↩ {isAr ? 'تراجع': 'Undo'}
                                     </button>
                                   </>
                                 ) : (
@@ -1516,28 +1516,28 @@ export default function Tracker() {
                                       className="btn-take"
                                       onClick={() => handleDoseAction(sch.id, dose.id, 'taken')}
                                     >
-                                       {isAr ? 'أخذت الجرعة' : 'Mark Taken'}
+                                       {isAr ? 'أخذت الجرعة': 'Mark Taken'}
                                     </button>
                                     <button
                                       type="button"
                                       className="btn-missed"
                                       onClick={() => handleDoseAction(sch.id, dose.id, 'missed')}
                                     >
-                                       {isAr ? 'فائتة' : 'Mark Missed'}
+                                       {isAr ? 'فائتة': 'Mark Missed'}
                                     </button>
                                     <button
                                       type="button"
                                       className="undo-btn"
                                       onClick={() => handleDoseAction(sch.id, dose.id, 'skipped')}
                                     >
-                                       {isAr ? 'تخطي' : 'Mark Skipped'}
+                                       {isAr ? 'تخطي': 'Mark Skipped'}
                                     </button>
                                     <button
                                       type="button"
                                       className="undo-btn"
                                       onClick={() => openDocumentDoseModal(sch.id, dose, sch.medicineName)}
                                     >
-                                       {isAr ? 'توثيق' : 'Document'}
+                                       {isAr ? 'توثيق': 'Document'}
                                     </button>
                                   </>
                                 )}
@@ -1558,35 +1558,35 @@ export default function Tracker() {
       {/* Printable & Exportable Treatment Summary Report */}
       {(schedules.length > 0 || prescriptions.length > 0) && (
         <section className="card stack printable-treatment-report">
-          <div className="row no-print" style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+          <div className="row no-print"style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px'}}>
             <div>
               <h2 style={{ margin: 0 }}>
-                 {isAr ? 'تقرير رحلة العلاج والمتابعة للطباعة أو التصدير' : 'Printable & Exportable Treatment Journey Report'}
+                 {isAr ? 'تقرير رحلة العلاج والمتابعة للطباعة أو التصدير': 'Printable & Exportable Treatment Journey Report'}
               </h2>
             </div>
-            <div className="row wrapRow" style={{ gap: '8px' }}>
-              <button type="button" className="btn" onClick={handlePrintReport}>
-                 {isAr ? 'طباعة / حفظ PDF' : 'Print / Save PDF'}
+            <div className="row wrapRow"style={{ gap: '8px'}}>
+              <button type="button"className="btn"onClick={handlePrintReport}>
+                 {isAr ? 'طباعة / حفظ PDF': 'Print / Save PDF'}
               </button>
-              <button type="button" className="btn-secondary" onClick={handleExportReportJson}>
-                 {isAr ? 'تصدير التقرير (JSON)' : 'Export Report (JSON)'}
+              <button type="button"className="btn-secondary"onClick={handleExportReportJson}>
+                 {isAr ? 'تصدير التقرير (JSON)': 'Export Report (JSON)'}
               </button>
             </div>
           </div>
 
           <div className="report-print-header">
-            <h3 style={{ margin: '0 0 4px' }}>
+            <h3 style={{ margin: '0 0 4px'}}>
               {isAr
                 ? 'ملخص رحلة العلاج بالمضادات الحيوية وسجل الجرعات'
                 : 'Antibiotic Treatment Journey & Dose History Report'}
             </h3>
-            <p className="small" style={{ margin: '0 0 6px' }}>
-              <b>{isAr ? 'تاريخ الإصدار:' : 'Generated on:'}</b>{' '}
+            <p className="small"style={{ margin: '0 0 6px'}}>
+              <b>{isAr ? 'تاريخ الإصدار:': 'Generated on:'}</b>{' '}
               {formatTimestampReadable(reportGeneratedAt, isAr)}
-              {profile.displayName ? ` · ${isAr ? 'المريض:' : 'Patient:'} ${profile.displayName}` : ''}
+              {profile.displayName ? `· ${isAr ? 'المريض:': 'Patient:'} ${profile.displayName}`: ''}
             </p>
             <div className="report-disclaimer-box">
-              <strong> {isAr ? 'إخلاء مسؤولية:' : 'Disclaimer:'} </strong>
+              <strong> {isAr ? 'إخلاء مسؤولية:': 'Disclaimer:'} </strong>
               {isAr
                 ? 'هذا التقرير مُدار بواسطة المريض للمتابعة الشخصية ولا يُعد سجلاً سريرياً موثقاً. الجرعات «غير المسجلة (متأخرة غير مؤكدة)» تختلف عن «الجرعات الفائتة المؤكدة صراحةً». راجع الطبيب أو الصيدلي دائماً.'
                 : 'This report is maintained by the patient and is not a verified clinical record. Missing records (Overdue Unconfirmed) are distinct from Confirmed Missed doses. Always verify with your doctor or pharmacist.'}
@@ -1597,29 +1597,29 @@ export default function Tracker() {
             const stats = calculateScheduleProgress(sch);
             return (
               <div key={sch.id} className="report-schedule-item">
-                <h4 style={{ margin: '0 0 4px' }}>
+                <h4 style={{ margin: '0 0 4px'}}>
                   {sch.medicineName} — {sch.prescribedDose} ({sch.startDate} → {sch.endDate})
                 </h4>
-                <p className="small" style={{ margin: '0 0 4px' }}>
-                  <b>{isAr ? 'حالة التوثيق:' : 'Verification Status:'}</b>{' '}
+                <p className="small"style={{ margin: '0 0 4px'}}>
+                  <b>{isAr ? 'حالة التوثيق:': 'Verification Status:'}</b>{' '}
                   {formatVerificationStatusLabel(sch.verificationStatus, isAr)} ·{' '}
-                  <b>{isAr ? 'طريقة الإدخال:' : 'Capture Method:'}</b>{' '}
+                  <b>{isAr ? 'طريقة الإدخال:': 'Capture Method:'}</b>{' '}
                   {formatCaptureMethodLabel(sch.captureMethod, isAr)}
                 </p>
-                <p className="small" style={{ margin: '0 0 6px' }}>
-                  {isAr ? 'تم أخذها (مؤكدة):' : 'Confirmed Taken:'} {stats.takenCount}/{stats.totalDoses} ({stats.progressPercent}%) ·{' '}
-                  {isAr ? 'فائتة مؤكدة صراحةً:' : 'Confirmed Missed:'} {stats.missedCount} ·{' '}
-                  {isAr ? 'سجلات غير مدخلة (متأخرة غير مؤكدة):' : 'Missing Records (Overdue Unconfirmed):'} {stats.unconfirmedCount}
+                <p className="small"style={{ margin: '0 0 6px'}}>
+                  {isAr ? 'تم أخذها (مؤكدة):': 'Confirmed Taken:'} {stats.takenCount}/{stats.totalDoses} ({stats.progressPercent}%) ·{' '}
+                  {isAr ? 'فائتة مؤكدة صراحةً:': 'Confirmed Missed:'} {stats.missedCount} ·{' '}
+                  {isAr ? 'سجلات غير مدخلة (متأخرة غير مؤكدة):': 'Missing Records (Overdue Unconfirmed):'} {stats.unconfirmedCount}
                 </p>
                 <div className="tablewrap">
                   <table className="tbl">
                     <thead>
                       <tr>
-                        <th>{isAr ? 'اليوم والجرعة' : 'Day & Dose'}</th>
-                        <th>{isAr ? 'الموعد المجدول' : 'Scheduled Time'}</th>
-                        <th>{isAr ? 'الحالة' : 'Status'}</th>
-                        <th>{isAr ? 'التوقيت الفعلي' : 'Actual Timestamp'}</th>
-                        <th>{isAr ? 'ملاحظات' : 'Notes'}</th>
+                        <th>{isAr ? 'اليوم والجرعة': 'Day & Dose'}</th>
+                        <th>{isAr ? 'الموعد المجدول': 'Scheduled Time'}</th>
+                        <th>{isAr ? 'الحالة': 'Status'}</th>
+                        <th>{isAr ? 'التوقيت الفعلي': 'Actual Timestamp'}</th>
+                        <th>{isAr ? 'ملاحظات': 'Notes'}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1627,14 +1627,14 @@ export default function Tracker() {
                         const st = getDoseStatus(d);
                         return (
                           <tr key={d.id}>
-                            <td>{isAr ? `اليوم ${d.dayNumber} (#${d.doseNumberInDay})` : `Day ${d.dayNumber} (#${d.doseNumberInDay})`}</td>
+                            <td>{isAr ? `اليوم ${d.dayNumber} (#${d.doseNumberInDay})`: `Day ${d.dayNumber} (#${d.doseNumberInDay})`}</td>
                             <td>{d.scheduledTime.replace('T', ' ').slice(0, 16)}</td>
                             <td>
-                              {st === 'taken' && (isAr ? 'تم أخذها (مؤكدة) ' : 'Confirmed Taken ')}
-                              {st === 'missed' && (isAr ? 'فائتة مؤكدة صراحةً ' : 'Confirmed Missed ')}
-                              {st === 'unconfirmed' &&
-                                (isAr ? 'سجل مفقود — متأخرة غير مؤكدة ' : 'Missing Record — Overdue Unconfirmed ')}
-                              {st === 'upcoming' && (isAr ? 'قادمة ' : 'Upcoming ')}
+                              {st === 'taken'&& (isAr ? 'تم أخذها (مؤكدة) ': 'Confirmed Taken ')}
+                              {st === 'missed'&& (isAr ? 'فائتة مؤكدة صراحةً ': 'Confirmed Missed ')}
+                              {st === 'unconfirmed'&&
+                                (isAr ? 'سجل مفقود — متأخرة غير مؤكدة ': 'Missing Record — Overdue Unconfirmed ')}
+                              {st === 'upcoming'&& (isAr ? 'قادمة ': 'Upcoming ')}
                             </td>
                             <td>
                               {st === 'taken'
@@ -1651,7 +1651,7 @@ export default function Tracker() {
                                 d.note || '',
                               ]
                                 .filter(Boolean)
-                                .join(' — ') || '—'}
+                                .join('— ') || '—'}
                             </td>
                           </tr>
                         );
@@ -1668,8 +1668,8 @@ export default function Tracker() {
       {/* Add / Edit / Capture Schedule Modal */}
       {showAddModal &&
         createPortal(
-          <div className="modal-backdrop" onClick={() => setShowAddModal(false)}>
-            <div className="modal-card" style={{ maxWidth: '680px' }} onClick={(e) => e.stopPropagation()}>
+          <div className="modal-backdrop"onClick={() => setShowAddModal(false)}>
+            <div className="modal-card"style={{ maxWidth: '680px'}} onClick={(e) => e.stopPropagation()}>
               <div className="modal-head">
                 <h3>
                   {editingScheduleId
@@ -1680,14 +1680,14 @@ export default function Tracker() {
                       ? 'التقاط وتوثيق روشتة وجدول علاج جديد'
                       : 'Capture & Verify New Treatment Schedule'}
                 </h3>
-                <button type="button" className="close-btn" onClick={() => setShowAddModal(false)}>
+                <button type="button"className="close-btn"onClick={() => setShowAddModal(false)}>
                   
                 </button>
               </div>
 
               {/* Prescription Capture Controls */}
               <div className="rx-capture-box">
-                <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}>
                   <div>
                     <strong>
                       {' '}
@@ -1695,37 +1695,37 @@ export default function Tracker() {
                         ? 'التقاط صورة الروشتة (OCR) أو الإدخال اليدوي:'
                         : 'Prescription Image Capture (OCR) or Manual Entry:'}
                     </strong>
-                    <p className="small muted" style={{ margin: '2px 0 0' }}>
+                    <p className="small muted"style={{ margin: '2px 0 0'}}>
                       {isAr
                         ? 'ارفع صورة الروشتة أو التقطها بالكاميرا لاستخراج التفاصيل المقروءة فقط، أو أدخلها يدوياً. لا يتم اعتماد الـ OCR تلقائياً.'
                         : 'Upload or capture a prescription photo to extract readable details, or enter manually. OCR is never auto-approved.'}
                     </p>
                   </div>
-                  <div className="row wrapRow" style={{ gap: '8px' }}>
-                    <label className="btn-secondary small" style={{ cursor: 'pointer', margin: 0 }}>
-                       {isAr ? 'رفع صورة روشتة' : 'Upload Rx Image'}
+                  <div className="row wrapRow"style={{ gap: '8px'}}>
+                    <label className="btn-secondary small"style={{ cursor: 'pointer', margin: 0 }}>
+                       {isAr ? 'رفع صورة روشتة': 'Upload Rx Image'}
                       <input
                         type="file"
                         accept="image/jpeg,image/png,image/webp,application/pdf"
                         onChange={(e) => handlePrescriptionImageChange(e, 'ocr_upload')}
-                        style={{ display: 'none' }}
+                        style={{ display: 'none'}}
                       />
                     </label>
-                    <label className="btn-secondary small" style={{ cursor: 'pointer', margin: 0 }}>
-                       {isAr ? 'كاميرا الموبايل' : 'Camera Capture'}
+                    <label className="btn-secondary small"style={{ cursor: 'pointer', margin: 0 }}>
+                       {isAr ? 'كاميرا الموبايل': 'Camera Capture'}
                       <input
                         type="file"
                         accept="image/jpeg,image/png,image/webp,application/pdf"
                         capture="environment"
                         onChange={(e) => handlePrescriptionImageChange(e, 'camera_capture')}
-                        style={{ display: 'none' }}
+                        style={{ display: 'none'}}
                       />
                     </label>
                   </div>
                 </div>
 
                 {ocrLoading && (
-                  <div className="ocr-status-banner loading" style={{ marginTop: '10px' }}>
+                  <div className="ocr-status-banner loading"style={{ marginTop: '10px'}}>
                     {' '}
                     {isAr
                       ? 'جارٍ قراءة صورة الروشتة واستخراج التفاصيل المقروءة فقط دون تخمين...'
@@ -1734,29 +1734,29 @@ export default function Tracker() {
                 )}
 
                 {ocrError && (
-                  <div className="ocr-status-banner error" style={{ marginTop: '10px' }}>
+                  <div className="ocr-status-banner error"style={{ marginTop: '10px'}}>
                      {ocrError}
                   </div>
                 )}
 
                 {isOcrUnverified && (
-                  <div className="ocr-unverified-banner" style={{ marginTop: '10px' }}>
+                  <div className="ocr-unverified-banner"style={{ marginTop: '10px'}}>
                     <strong>
                       {' '}
                       {isAr
                         ? 'بيانات مستخرجة بالـ OCR (غير موثّقة — لا تُعتمد تلقائياً):'
                         : 'Unverified OCR-Extracted Information (Never Auto-Approved):'}
                     </strong>
-                    <p className="small" style={{ margin: '4px 0 0' }}>
+                    <p className="small"style={{ margin: '4px 0 0'}}>
                       {isAr
                         ? 'تم ترك أي حقل غير واضح فارغاً دون افتراض أي جرعة أو تكرار أو مدة. راجع كل حقل من الروشتة الورقية قبل التوثيق.'
                         : 'Any unclear field was left blank without guessing. Please verify every field against your physical prescription before scheduling.'}
                     </p>
                     {ocrExtraction && ocrExtraction.unreadableFields.length > 0 && (
-                      <p className="small" style={{ margin: '6px 0 0', fontWeight: 700, color: '#991b1b' }}>
+                      <p className="small"style={{ margin: '6px 0 0', fontWeight: 700, color: '#991b1b'}}>
                         {' '}
                         {isAr
-                          ? `حقول غير مقروءة وتحتاج لإدخال/تأكيد يدوي: ${ocrExtraction.unreadableFields.join(' ، ')}`
+                          ? `حقول غير مقروءة وتحتاج لإدخال/تأكيد يدوي: ${ocrExtraction.unreadableFields.join('، ')}`
                           : `Unreadable fields requiring manual entry/clarification: ${ocrExtraction.unreadableFields.join(', ')}`}
                       </p>
                     )}
@@ -1769,10 +1769,10 @@ export default function Tracker() {
               <form onSubmit={handleSubmit} className="stack modal-form">
                 <div className="form-group">
                   <label>
-                    <b>{isAr ? 'اسم المضاد الحيوي:' : 'Antibiotic Name:'} *</b>
+                    <b>{isAr ? 'اسم المضاد الحيوي:': 'Antibiotic Name:'} *</b>
                     {isOcrUnverified && medName && (
                       <span className="ocr-field-tag">
-                        {isAr ? ' مستخرج غير موثّق' : ' Unverified OCR'}
+                        {isAr ? 'مستخرج غير موثّق': 'Unverified OCR'}
                       </span>
                     )}
                   </label>
@@ -1796,10 +1796,10 @@ export default function Tracker() {
                 <div className="form-row">
                   <div className="form-group">
                     <label>
-                      <b>{isAr ? 'الجرعة الموصوفة بالروشتة:' : 'Prescribed Dose:'} *</b>
+                      <b>{isAr ? 'الجرعة الموصوفة بالروشتة:': 'Prescribed Dose:'} *</b>
                       {isOcrUnverified && prescribedDose && (
                         <span className="ocr-field-tag">
-                          {isAr ? ' مستخرج غير موثّق' : ' Unverified OCR'}
+                          {isAr ? 'مستخرج غير موثّق': 'Unverified OCR'}
                         </span>
                       )}
                     </label>
@@ -1807,25 +1807,25 @@ export default function Tracker() {
                       value={prescribedDose}
                       onChange={(e) => setPrescribedDose(e.target.value)}
                       placeholder={
-                        isAr ? 'مثال: قرص 1000 مجم أو 5 مل' : 'e.g. 1 tablet (1000mg) or 5ml'
+                        isAr ? 'مثال: قرص 1000 مجم أو 5 مل': 'e.g. 1 tablet (1000mg) or 5ml'
                       }
                     />
                   </div>
 
                   <div className="form-group">
                     <label>
-                      <b>{isAr ? 'طريقة الاستعمال:' : 'Administration Route:'} *</b>
+                      <b>{isAr ? 'طريقة الاستعمال:': 'Administration Route:'} *</b>
                     </label>
                     <SmartChoiceSelect
                       value={route}
                       onChange={(val) => setRoute(val)}
-                      placeholder={isAr ? '— اختر طريقة الاستعمال —' : '— Select Route —'}
-                      modalTitle={isAr ? ' اختر طريقة استعمال الدواء' : 'Select Administration Route'}
+                      placeholder={isAr ? '— اختر طريقة الاستعمال —': '— Select Route —'}
+                      modalTitle={isAr ? 'اختر طريقة استعمال الدواء': 'Select Administration Route'}
                       options={[
-                        { value: 'oral', icon: '', label: isAr ? 'أقراص / كبسول فموي' : 'Oral Tablet/Capsule', description: isAr ? 'يُبلع عن طريق الفم مع الماء' : 'Swallowed orally with water' },
-                        { value: 'suspension', icon: '', label: isAr ? 'شراب معلق للأطفال' : 'Oral Suspension', description: isAr ? 'يُرج جيداً قبل كل جرعة بالسرنجة المدرجة' : 'Shake well before measuring dose' },
-                        { value: 'injection', icon: '', label: isAr ? 'حقن (وريد / عضل)' : 'Injection (IM / IV)', description: isAr ? 'أمبول أو فيال للحقن العضلي أو الوريدي' : 'Ampoule or vial for injection' },
-                        { value: 'topical', icon: '', label: isAr ? 'موضعي (كريم / مرهم / قطرة)' : 'Topical (Cream / Drops)', description: isAr ? 'استخدام ظاهري موضعي' : 'External topical application' },
+                        { value: 'oral', icon: '', label: isAr ? 'أقراص / كبسول فموي': 'Oral Tablet/Capsule', description: isAr ? 'يُبلع عن طريق الفم مع الماء': 'Swallowed orally with water'},
+                        { value: 'suspension', icon: '', label: isAr ? 'شراب معلق للأطفال': 'Oral Suspension', description: isAr ? 'يُرج جيداً قبل كل جرعة بالسرنجة المدرجة': 'Shake well before measuring dose'},
+                        { value: 'injection', icon: '', label: isAr ? 'حقن (وريد / عضل)': 'Injection (IM / IV)', description: isAr ? 'أمبول أو فيال للحقن العضلي أو الوريدي': 'Ampoule or vial for injection'},
+                        { value: 'topical', icon: '', label: isAr ? 'موضعي (كريم / مرهم / قطرة)': 'Topical (Cream / Drops)', description: isAr ? 'استخدام ظاهري موضعي': 'External topical application'},
                       ]}
                     />
                   </div>
@@ -1842,14 +1842,14 @@ export default function Tracker() {
                     setDoseTimes(nextTimes);
                     if (nextTimes[0]) setFirstDoseTime(nextTimes[0]);
                     if (!prescribedDose && suggestedDose) setPrescribedDose(suggestedDose);
-                    if (durationDays === '' && suggestedDur) setDurationDays(suggestedDur);
+                    if (durationDays === ''&& suggestedDur) setDurationDays(suggestedDur);
                   }}
                 />
 
                 <div className="form-row">
                   <div className="form-group">
                     <label>
-                      <b>{isAr ? 'تاريخ بدء العلاج:' : 'Start Date:'}</b>
+                      <b>{isAr ? 'تاريخ بدء العلاج:': 'Start Date:'}</b>
                     </label>
                     <input
                       type="date"
@@ -1861,16 +1861,16 @@ export default function Tracker() {
 
                   <div className="form-group">
                     <label>
-                      <b>{isAr ? 'مدة الكورس بالأيام:' : 'Duration (Days):'} *</b>
+                      <b>{isAr ? 'مدة الكورس بالأيام:': 'Duration (Days):'} *</b>
                     </label>
                     <input
                       type="number"
                       min={1}
                       max={60}
                       value={durationDays}
-                      placeholder={isAr ? 'عدد الأيام بالروشتة' : 'Days on Rx'}
+                      placeholder={isAr ? 'عدد الأيام بالروشتة': 'Days on Rx'}
                       onChange={(e) =>
-                        setDurationDays(e.target.value === '' ? '' : Number(e.target.value))
+                        setDurationDays(e.target.value === ''? '': Number(e.target.value))
                       }
                     />
                   </div>
@@ -1878,13 +1878,13 @@ export default function Tracker() {
 
                 <div className="form-group">
                   <label>
-                    <b>{isAr ? 'تعليمات إضافية (اختياري):' : 'Notes / Instructions (Optional):'}</b>
+                    <b>{isAr ? 'تعليمات إضافية (اختياري):': 'Notes / Instructions (Optional):'}</b>
                   </label>
                   <input
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder={
-                      isAr ? 'مثال: بعد الأكل، يحفظ في الثلاجة' : 'e.g. Take with food, keep refrigerated'
+                      isAr ? 'مثال: بعد الأكل، يحفظ في الثلاجة': 'e.g. Take with food, keep refrigerated'
                     }
                   />
                 </div>
@@ -1898,7 +1898,7 @@ export default function Tracker() {
                         ? 'تعليمات ناقصة أو متعارضة تتطلب توضيحاً مهنياً (لا يمكن جدولة الجرعات قبل تصحيحها):'
                         : 'Missing or Contradictory Instructions Flagged for Professional Clarification (Scheduling Blocked):'}
                     </strong>
-                    <ul className="small" style={{ margin: '6px 0 0', paddingInlineStart: '20px', lineHeight: 1.6 }}>
+                    <ul className="small"style={{ margin: '6px 0 0', paddingInlineStart: '20px', lineHeight: 1.6 }}>
                       {liveValidation.blockingFlags.map((fl, idx) => (
                         <li key={idx}>{isAr ? fl.messageAr : fl.messageEn}</li>
                       ))}
@@ -1914,7 +1914,7 @@ export default function Tracker() {
                         ? 'تنبيهات الأمان الدوائي:'
                         : 'Medication Safety Warnings:'}
                     </strong>
-                    <ul className="small" style={{ margin: '6px 0 0', paddingInlineStart: '20px', lineHeight: 1.6 }}>
+                    <ul className="small"style={{ margin: '6px 0 0', paddingInlineStart: '20px', lineHeight: 1.6 }}>
                       {liveValidation.warningFlags.map((fl, idx) => (
                         <li key={idx}>{isAr ? fl.messageAr : fl.messageEn}</li>
                       ))}
@@ -1942,7 +1942,7 @@ export default function Tracker() {
                   </span>
                 </label>
 
-                <div className="modal-actions" style={{ flexWrap: 'wrap', gap: '8px' }}>
+                <div className="modal-actions"style={{ flexWrap: 'wrap', gap: '8px'}}>
                   <button
                     type="submit"
                     className="btn"
@@ -1967,8 +1967,8 @@ export default function Tracker() {
                       ? 'حفظ الروشتة للاستشارة الطبية (بدون تفعيل جدول)'
                       : 'Save for Clarification (Without Schedule)'}
                   </button>
-                  <button type="button" className="btn-secondary" onClick={() => setShowAddModal(false)}>
-                    {isAr ? 'إلغاء' : 'Cancel'}
+                  <button type="button"className="btn-secondary"onClick={() => setShowAddModal(false)}>
+                    {isAr ? 'إلغاء': 'Cancel'}
                   </button>
                 </div>
               </form>
@@ -1980,8 +1980,8 @@ export default function Tracker() {
       {/* Document Dose Note / Outcome Modal */}
       {docModalTarget &&
         createPortal(
-          <div className="modal-backdrop" onClick={() => setDocModalTarget(null)}>
-            <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-backdrop"onClick={() => setDocModalTarget(null)}>
+            <div className="modal-card"onClick={(e) => e.stopPropagation()}>
               <div className="modal-head">
                 <h3>
                   {' '}
@@ -1989,13 +1989,13 @@ export default function Tracker() {
                     ? `توثيق تفاصيل الجرعة — ${docModalTarget.medicineName}`
                     : `Document Dose Details — ${docModalTarget.medicineName}`}
                 </h3>
-                <button type="button" className="close-btn" onClick={() => setDocModalTarget(null)}>
+                <button type="button"className="close-btn"onClick={() => setDocModalTarget(null)}>
                   
                 </button>
               </div>
               <form onSubmit={handleSaveDocumentedDose} className="stack modal-form">
-                <p className="small muted" style={{ margin: 0 }}>
-                  <b>{isAr ? 'الموعد المجدول:' : 'Scheduled Slot:'}</b>{' '}
+                <p className="small muted"style={{ margin: 0 }}>
+                  <b>{isAr ? 'الموعد المجدول:': 'Scheduled Slot:'}</b>{' '}
                   {isAr
                     ? `اليوم ${docModalTarget.dose.dayNumber} — الجرعة ${docModalTarget.dose.doseNumberInDay}`
                     : `Day ${docModalTarget.dose.dayNumber} — Dose #${docModalTarget.dose.doseNumberInDay}`}{' '}
@@ -2004,46 +2004,46 @@ export default function Tracker() {
 
                 <div className="form-group">
                   <label>
-                    <b>{isAr ? 'حالة الجرعة:' : 'Dose Status:'}</b>
+                    <b>{isAr ? 'حالة الجرعة:': 'Dose Status:'}</b>
                   </label>
                   <SmartNativeSelect
                     value={docModalStatus}
                     onChange={(e) => {
-                      const st = e.target.value as 'taken' | 'missed';
+                      const st = e.target.value as 'taken'| 'missed';
                       setDocModalStatus(st);
                       setDocModalOutcome(
-                        st === 'taken' ? 'taken_on_time' : 'held_for_clarification'
+                        st === 'taken'? 'taken_on_time': 'held_for_clarification'
                       );
                     }}
                   >
-                    <option value="taken">{isAr ? ' تم أخذ الجرعة' : ' Dose Taken'}</option>
+                    <option value="taken">{isAr ? 'تم أخذ الجرعة': 'Dose Taken'}</option>
                     <option value="missed">
-                      {isAr ? ' لم تُؤخذ (فائتة / مؤجلة طبياً)' : ' Not Taken (Missed / Clinician Hold)'}
+                      {isAr ? 'لم تُؤخذ (فائتة / مؤجلة طبياً)': 'Not Taken (Missed / Clinician Hold)'}
                     </option>
                   </SmartNativeSelect>
                 </div>
 
                 <div className="form-group">
                   <label>
-                    <b>{isAr ? 'تصنيف التوثيق:' : 'Documentation Category:'}</b>
+                    <b>{isAr ? 'تصنيف التوثيق:': 'Documentation Category:'}</b>
                   </label>
                   <SmartNativeSelect
                     value={docModalOutcome}
                     onChange={(e) => setDocModalOutcome(e.target.value as DoseDocumentedOutcome)}
                   >
-                    {docModalStatus === 'taken' ? (
+                    {docModalStatus === 'taken'? (
                       <>
                         <option value="taken_on_time">
-                          {isAr ? 'أُخذت في موعدها المجدول' : 'Taken on schedule'}
+                          {isAr ? 'أُخذت في موعدها المجدول': 'Taken on schedule'}
                         </option>
                         <option value="taken_late">
-                          {isAr ? 'أُخذت متأخرة (وفق توجيه الطبيب/الصيدلي)' : 'Taken late (per clinician guidance)'}
+                          {isAr ? 'أُخذت متأخرة (وفق توجيه الطبيب/الصيدلي)': 'Taken late (per clinician guidance)'}
                         </option>
                       </>
                     ) : (
                       <>
                         <option value="missed_confirmed">
-                          {isAr ? 'جرعة فائتة مؤكدة (نسيان الجرعة)' : 'Confirmed missed dose'}
+                          {isAr ? 'جرعة فائتة مؤكدة (نسيان الجرعة)': 'Confirmed missed dose'}
                         </option>
                         <option value="held_for_clarification">
                           {isAr
@@ -2062,7 +2062,7 @@ export default function Tracker() {
 
                 <div className="form-group">
                   <label>
-                    <b>{isAr ? 'ملاحظة المريض (اختياري):' : 'Patient Note (Optional):'}</b>
+                    <b>{isAr ? 'ملاحظة المريض (اختياري):': 'Patient Note (Optional):'}</b>
                   </label>
                   <input
                     value={docModalNote}
@@ -2076,15 +2076,15 @@ export default function Tracker() {
                 </div>
 
                 <div className="modal-actions">
-                  <button type="submit" className="btn">
-                     {isAr ? 'حفظ توثيق الجرعة' : 'Save Dose Documentation'}
+                  <button type="submit"className="btn">
+                     {isAr ? 'حفظ توثيق الجرعة': 'Save Dose Documentation'}
                   </button>
                   <button
                     type="button"
                     className="btn-secondary"
                     onClick={() => setDocModalTarget(null)}
                   >
-                    {isAr ? 'إلغاء' : 'Cancel'}
+                    {isAr ? 'إلغاء': 'Cancel'}
                   </button>
                 </div>
               </form>

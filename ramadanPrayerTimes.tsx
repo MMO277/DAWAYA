@@ -125,7 +125,7 @@ export function formatMinutesTo12h(totalMins: number, isAr: boolean): string {
   const h24 = Math.floor(norm / 60);
   const m = norm % 60;
   const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-  const suffix = h24 >= 12 ? (isAr ? 'م' : 'PM') : isAr ? 'ص' : 'AM';
+  const suffix = h24 >= 12 ? (isAr ? 'م': 'PM') : isAr ? 'ص': 'AM';
   return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
 }
 
@@ -291,18 +291,18 @@ export function EgyptGovernorateRamadanCountdown({
     const next = !alarmEnabled;
     setAlarmEnabled(next);
     try {
-      localStorage.setItem('dawaya_ramadan_alarm_enabled_v1', next ? '1' : '0');
+      localStorage.setItem('dawaya_ramadan_alarm_enabled_v1', next ? '1': '0');
     } catch {}
     if (next) {
-      if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'default') {
+      if (typeof window !== 'undefined'&& 'Notification'in window && Notification.permission === 'default') {
         try { await Notification.requestPermission(); } catch {}
       }
       await scheduleRamadanAdhanAndSuhurAlarms(status.maghribHHMM, status.suhurHHMM, govName, isAr);
       playRamadanAdhanOrSuhurSound('maghrib', isAr, govName);
       setAlarmToast(
         isAr
-          ? `🕌 تم تفعيل أذان المغرب (${status.maghribStr}) وتنبيه السحور (${status.suhurStr}) لمحافظة ${govName}!`
-          : `🕌 Maghrib Adhan (${status.maghribStr}) & Suhur alarm (${status.suhurStr}) activated!`
+ ? `تم تفعيل أذان المغرب (${status.maghribStr}) وتنبيه السحور (${status.suhurStr}) لمحافظة ${govName}!`
+ : `Maghrib Adhan (${status.maghribStr}) & Suhur alarm (${status.suhurStr}) activated!`
       );
       window.setTimeout(() => setAlarmToast(''), 5500);
     }
@@ -314,14 +314,14 @@ export function EgyptGovernorateRamadanCountdown({
         background: 'linear-gradient(135deg, #0D1F38 0%, #152E52 55%, #115e59 100%)',
         color: '#ffffff',
         borderRadius: '16px',
-        padding: compact ? '12px 14px' : '16px 18px',
+        padding: compact ? '12px 14px': '16px 18px',
         border: '1.5px solid rgba(251, 191, 36, 0.55)',
         boxShadow: '0 8px 22px rgba(15, 23, 42, 0.16)',
       }}
     >
       <div
         className="row wrapRow"
-        style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '10px' }}
+        style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '10px'}}
       >
         <div>
           <span
@@ -334,9 +334,9 @@ export function EgyptGovernorateRamadanCountdown({
               fontSize: '0.75rem',
             }}
           >
-            🕌 {isAr ? `توقيت محافظة ${govName} (فروق خطوط الطول)` : `${govName} Local Prayer Timing`}
+ {isAr ? `توقيت محافظة ${govName} (فروق خطوط الطول)`: `${govName} Local Prayer Timing`}
           </span>
-          <div style={{ fontSize: '0.92rem', fontWeight: 800, marginTop: '4px', color: '#f8fafc' }}>
+          <div style={{ fontSize: '0.92rem', fontWeight: 800, marginTop: '4px', color: '#f8fafc'}}>
             {status.targetLabel}
           </div>
         </div>
@@ -350,7 +350,7 @@ export function EgyptGovernorateRamadanCountdown({
             borderRadius: '12px',
             padding: '6px 14px',
             fontFamily: 'monospace',
-            fontSize: compact ? '1.25rem' : '1.45rem',
+            fontSize: compact ? '1.25rem': '1.45rem',
             fontWeight: 900,
             color: '#fde047',
             letterSpacing: '1.5px',
@@ -372,39 +372,39 @@ export function EgyptGovernorateRamadanCountdown({
           padding: '10px',
         }}
       >
-        <div className="row wrapRow" style={{ gap: '8px', justifyContent: 'space-around' }}>
-          <div style={{ textAlign: 'center' }}>
-            <div className="small" style={{ color: '#cbd5e1', fontSize: '0.74rem' }}>
-              🌅 {isAr ? 'أذان المغرب (الإفطار)' : 'Maghrib (Iftar)'}
+        <div className="row wrapRow"style={{ gap: '8px', justifyContent: 'space-around'}}>
+          <div style={{ textAlign: 'center'}}>
+            <div className="small"style={{ color: '#cbd5e1', fontSize: '0.74rem'}}>
+ {isAr ? 'أذان المغرب (الإفطار)': 'Maghrib (Iftar)'}
             </div>
-            <strong style={{ color: '#fde047', fontSize: '0.95rem' }}>{status.maghribStr}</strong>
+            <strong style={{ color: '#fde047', fontSize: '0.95rem'}}>{status.maghribStr}</strong>
           </div>
-          <div style={{ width: '1px', height: '28px', background: 'rgba(255,255,255,0.2)' }} />
-          <div style={{ textAlign: 'center' }}>
-            <div className="small" style={{ color: '#cbd5e1', fontSize: '0.74rem' }}>
-              🌙 {isAr ? 'أذان الفجر (الإمساك)' : 'Fajr (Suhur)'}
+          <div style={{ width: '1px', height: '28px', background: 'rgba(255,255,255,0.2)'}} />
+          <div style={{ textAlign: 'center'}}>
+            <div className="small"style={{ color: '#cbd5e1', fontSize: '0.74rem'}}>
+ {isAr ? 'أذان الفجر (الإمساك)': 'Fajr (Suhur)'}
             </div>
-            <strong style={{ color: '#7dd3fc', fontSize: '0.95rem' }}>{status.fajrStr}</strong>
+            <strong style={{ color: '#7dd3fc', fontSize: '0.95rem'}}>{status.fajrStr}</strong>
           </div>
         </div>
 
         <div>
           <SmartNativeSelect
             value={govId}
-            title={isAr ? 'اختر محافظتك لضبط فرق التوقيت' : 'Select Governorate for Prayer Time'}
+            title={isAr ? 'اختر محافظتك لضبط فرق التوقيت': 'Select Governorate for Prayer Time'}
             onChange={(e) => handleGovChange(e.target.value)}
           >
             {EGYPTIAN_GOVERNORATES.map((g) => (
               <option key={g.id} value={g.id}>
-                {isAr ? `محافظة ${g.nameAr}` : g.nameEn}
+                {isAr ? `محافظة ${g.nameAr}`: g.nameEn}
               </option>
             ))}
           </SmartNativeSelect>
         </div>
 
-        <div className="row" style={{ gap: '6px', justifyContent: 'center', alignItems: 'center' }}>
-          <span className="small" style={{ fontSize: '0.75rem', color: '#e2e8f0' }}>
-            {isAr ? 'ضبط دقيق للقرية:' : 'Fine-tune:'}
+        <div className="row"style={{ gap: '6px', justifyContent: 'center', alignItems: 'center'}}>
+          <span className="small"style={{ fontSize: '0.75rem', color: '#e2e8f0'}}>
+            {isAr ? 'ضبط دقيق للقرية:': 'Fine-tune:'}
           </span>
           <button
             type="button"
@@ -419,10 +419,10 @@ export function EgyptGovernorateRamadanCountdown({
               fontWeight: 800,
             }}
           >
-            -1 {isAr ? 'د' : 'm'}
+            -1 {isAr ? 'د': 'm'}
           </button>
-          <span dir="ltr" style={{ fontWeight: 900, fontSize: '0.82rem', minWidth: '38px', textAlign: 'center', color: '#fde68a' }}>
-            {manualOffset > 0 ? `+${manualOffset}` : manualOffset}m
+          <span dir="ltr"style={{ fontWeight: 900, fontSize: '0.82rem', minWidth: '38px', textAlign: 'center', color: '#fde68a'}}>
+            {manualOffset > 0 ? `+${manualOffset}`: manualOffset}m
           </span>
           <button
             type="button"
@@ -437,7 +437,7 @@ export function EgyptGovernorateRamadanCountdown({
               fontWeight: 800,
             }}
           >
-            +1 {isAr ? 'د' : 'm'}
+            +1 {isAr ? 'د': 'm'}
           </button>
         </div>
       </div>
@@ -459,13 +459,13 @@ export function EgyptGovernorateRamadanCountdown({
           gap: '8px',
         }}
       >
-        <span>💊 {status.doseAdvice}</span>
+ <span> {status.doseAdvice}</span>
         <button
           type="button"
           onClick={() => void toggleRamadanAlarm()}
           style={{
-            background: alarmEnabled ? '#fbbf24' : 'rgba(255,255,255,0.16)',
-            color: alarmEnabled ? '#0f172a' : '#ffffff',
+            background: alarmEnabled ? '#fbbf24': 'rgba(255,255,255,0.16)',
+            color: alarmEnabled ? '#0f172a': '#ffffff',
             border: '1px solid rgba(251, 191, 36, 0.7)',
             borderRadius: '999px',
             padding: '5px 12px',
@@ -475,8 +475,8 @@ export function EgyptGovernorateRamadanCountdown({
           }}
         >
           {alarmEnabled
-            ? (isAr ? '🔔 منبه الإفطار والسحور مفعّل ✓' : '🔔 Iftar/Suhur Alarm Active ✓')
-            : (isAr ? '🔔 تفعيل منبه أدوية الإفطار والسحور' : '🔔 Enable Iftar/Suhur Med Alarm')}
+ ? (isAr ? 'منبه الإفطار والسحور مفعّل ✓': 'Iftar/Suhur Alarm Active ✓')
+ : (isAr ? 'تفعيل منبه أدوية الإفطار والسحور': 'Enable Iftar/Suhur Med Alarm')}
         </button>
       </div>
       {/* Adhan & Suhur Sound Preview + Lead Time Bar */}
@@ -493,9 +493,9 @@ export function EgyptGovernorateRamadanCountdown({
           gap: '8px',
         }}
       >
-        <div className="row wrapRow" style={{ gap: '6px', alignItems: 'center' }}>
-          <span className="small" style={{ color: '#fde68a', fontWeight: 800 }}>
-            {isAr ? `🌙 تنبيه السحور (${status.suhurStr}):` : `🌙 Suhur Alert (${status.suhurStr}):`}
+        <div className="row wrapRow"style={{ gap: '6px', alignItems: 'center'}}>
+          <span className="small"style={{ color: '#fde68a', fontWeight: 800 }}>
+ {isAr ? `تنبيه السحور (${status.suhurStr}):`: `Suhur Alert (${status.suhurStr}):`}
           </span>
           {[20, 30, 45, 60].map((m) => (
             <button
@@ -503,8 +503,8 @@ export function EgyptGovernorateRamadanCountdown({
               type="button"
               onClick={() => handleSuhurLeadChange(m)}
               style={{
-                background: suhurLeadMin === m ? '#fbbf24' : 'rgba(255,255,255,0.1)',
-                color: suhurLeadMin === m ? '#0f172a' : '#f8fafc',
+                background: suhurLeadMin === m ? '#fbbf24': 'rgba(255,255,255,0.1)',
+                color: suhurLeadMin === m ? '#0f172a': '#f8fafc',
                 border: '1px solid rgba(251,191,36,0.4)',
                 borderRadius: '999px',
                 padding: '3px 9px',
@@ -513,19 +513,19 @@ export function EgyptGovernorateRamadanCountdown({
                 cursor: 'pointer',
               }}
             >
-              {isAr ? `قبل الفجر بـ ${m} د` : `${m}m pre-Fajr`}
+              {isAr ? `قبل الفجر بـ ${m} د`: `${m}m pre-Fajr`}
             </button>
           ))}
         </div>
-        <div className="row wrapRow" style={{ gap: '6px' }}>
+        <div className="row wrapRow"style={{ gap: '6px'}}>
           <SmartNativeSelect
             value={reciterId}
-            title={isAr ? 'اختر صوت المؤذن لأذان المغرب' : 'Select Adhan Muezzin'}
+            title={isAr ? 'اختر صوت المؤذن لأذان المغرب': 'Select Adhan Muezzin'}
             onChange={(e) => handleReciterChange(e.target.value)}
           >
             {RAMADAN_ADHAN_RECITERS.map((r) => (
               <option key={r.id} value={r.id}>
-                {isAr ? `🎙️ ${r.nameAr}` : r.nameEn}
+ {isAr ? `${r.nameAr}`: r.nameEn}
               </option>
             ))}
           </SmartNativeSelect>
@@ -543,7 +543,7 @@ export function EgyptGovernorateRamadanCountdown({
               cursor: 'pointer',
             }}
           >
-            🔊 {isAr ? 'تجربة أذان المغرب (الله أكبر)' : 'Test Maghrib Adhan'}
+ 🔊 {isAr ? 'تجربة أذان المغرب (الله أكبر)': 'Test Maghrib Adhan'}
           </button>
           <button
             type="button"
@@ -559,7 +559,7 @@ export function EgyptGovernorateRamadanCountdown({
               cursor: 'pointer',
             }}
           >
-            🌙 {isAr ? 'تجربة منبه السحور' : 'Test Suhur Alert'}
+ {isAr ? 'تجربة منبه السحور': 'Test Suhur Alert'}
           </button>
           <button
             type="button"
@@ -575,7 +575,7 @@ export function EgyptGovernorateRamadanCountdown({
               cursor: 'pointer',
             }}
           >
-            ⏹️ {isAr ? 'إيقاف الصوت' : 'Stop Audio'}
+ ⏹ {isAr ? 'إيقاف الصوت': 'Stop Audio'}
           </button>
         </div>
       </div>

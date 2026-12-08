@@ -107,21 +107,21 @@ const PLAYER_SPEED = 4.35;
 const PLAYER_RADIUS = 0.42;
 
 function detectDefaultLowGraphics(): boolean {
-  if (typeof navigator !== 'undefined' && typeof navigator.hardwareConcurrency === 'number') {
+  if (typeof navigator !== 'undefined'&& typeof navigator.hardwareConcurrency === 'number') {
     return navigator.hardwareConcurrency <= 4;
   }
   return false;
 }
 
 function detectPrefersReducedMotion(): boolean {
-  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+  if (typeof window !== 'undefined'&& typeof window.matchMedia === 'function') {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   return false;
 }
 
 /** Synthesizes gentle WebAudio UI feedback chimes with zero external network assets */
-function playGameSoundEffect(type: 'clue' | 'optimal' | 'caution' | 'complete', muted: boolean) {
+function playGameSoundEffect(type: 'clue'| 'optimal'| 'caution'| 'complete', muted: boolean) {
   if (muted || typeof window === 'undefined') return;
   try {
     const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -135,7 +135,7 @@ function playGameSoundEffect(type: 'clue' | 'optimal' | 'caution' | 'complete', 
     const now = ctx.currentTime;
     gain.gain.setValueAtTime(0.05, now);
 
-    if (type === 'optimal' || type === 'clue') {
+    if (type === 'optimal'|| type === 'clue') {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(523.25, now); // C5
       osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
@@ -200,22 +200,22 @@ function MicroscopeMiniGameWidget({
   lang: Lang;
 }) {
   const isAr = lang === 'ar';
-  const [mag, setMag] = useState<'10x' | '40x' | '100x'>('10x');
+  const [mag, setMag] = useState<'10x'| '40x'| '100x'>('10x');
   const [focus, setFocus] = useState<number>(25);
 
   const [minF, maxF] = config.targetFocusRange;
   const focusDiff = focus < minF ? minF - focus : focus > maxF ? focus - maxF : 0;
   const magReady = mag === config.targetMagnification || mag === '100x';
   const isSharp = focusDiff === 0 && magReady;
-  const blurPx = Math.min(6, focusDiff / 12 + (mag === '10x' ? 1.8 : 0));
-  const scaleFactor = mag === '10x' ? 0.72 : mag === '40x' ? 1.0 : 1.28;
+  const blurPx = Math.min(6, focusDiff / 12 + (mag === '10x'? 1.8 : 0));
+  const scaleFactor = mag === '10x'? 0.72 : mag === '40x'? 1.0 : 1.28;
 
   return (
-    <div className="c3d-microscope-box" role="region" aria-label={isAr ? 'لعبة المجهر التفاعلي' : 'Interactive Microscope Mini-Game'}>
+    <div className="c3d-microscope-box"role="region"aria-label={isAr ? 'لعبة المجهر التفاعلي': 'Interactive Microscope Mini-Game'}>
       <div className="c3d-micro-header">
         <strong> {pick(config.specimenTitle, lang)}</strong>
         <span className="c3d-fictional-ribbon">
-          {isAr ? 'عينة تعليمية خيالية' : 'Fictional Educational Sample'} ({config.specimenId})
+          {isAr ? 'عينة تعليمية خيالية': 'Fictional Educational Sample'} ({config.specimenId})
         </span>
       </div>
 
@@ -229,49 +229,49 @@ function MicroscopeMiniGameWidget({
               transform: `scale(${scaleFactor})`,
             }}
           >
-            <line x1="80" y1="10" x2="80" y2="150" stroke="rgba(15,23,42,0.18)" strokeDasharray="3 3" />
-            <line x1="10" y1="80" x2="150" y2="80" stroke="rgba(15,23,42,0.18)" strokeDasharray="3 3" />
+            <line x1="80"y1="10"x2="80"y2="150"stroke="rgba(15,23,42,0.18)"strokeDasharray="3 3"/>
+            <line x1="10"y1="80"x2="150"y2="80"stroke="rgba(15,23,42,0.18)"strokeDasharray="3 3"/>
 
-            {config.gramStainType === 'gram_pos_cocci' && (
-              <g fill="#5b21b6" stroke="#3b0764" strokeWidth="1.2">
-                <circle cx="64" cy="66" r="6" />
-                <circle cx="74" cy="63" r="6" />
-                <circle cx="69" cy="74" r="6" />
-                <circle cx="79" cy="72" r="6" />
-                <circle cx="58" cy="74" r="6" />
-                <circle cx="98" cy="92" r="6" />
-                <circle cx="106" cy="88" r="6" />
-                <circle cx="103" cy="99" r="6" />
-                <circle cx="48" cy="102" r="11" fill="rgba(219,39,119,0.35)" stroke="#be185d" />
+            {config.gramStainType === 'gram_pos_cocci'&& (
+              <g fill="#5b21b6"stroke="#3b0764"strokeWidth="1.2">
+                <circle cx="64"cy="66"r="6"/>
+                <circle cx="74"cy="63"r="6"/>
+                <circle cx="69"cy="74"r="6"/>
+                <circle cx="79"cy="72"r="6"/>
+                <circle cx="58"cy="74"r="6"/>
+                <circle cx="98"cy="92"r="6"/>
+                <circle cx="106"cy="88"r="6"/>
+                <circle cx="103"cy="99"r="6"/>
+                <circle cx="48"cy="102"r="11"fill="rgba(219,39,119,0.35)"stroke="#be185d"/>
               </g>
             )}
 
-            {config.gramStainType === 'gram_neg_rods' && (
-              <g fill="#e11d48" stroke="#881337" strokeWidth="1">
-                <rect x="48" y="54" width="18" height="7" rx="3.5" transform="rotate(18 48 54)" />
-                <rect x="78" y="62" width="19" height="7" rx="3.5" transform="rotate(-24 78 62)" />
-                <rect x="62" y="88" width="18" height="7" rx="3.5" transform="rotate(12 62 88)" />
-                <rect x="92" y="96" width="18" height="7" rx="3.5" transform="rotate(35 92 96)" />
-                <rect x="52" y="108" width="17" height="7" rx="3.5" transform="rotate(-15 52 108)" />
-                <circle cx="108" cy="58" r="12" fill="rgba(190,24,93,0.3)" stroke="#9d174d" />
-                <circle cx="44" cy="82" r="12" fill="rgba(190,24,93,0.3)" stroke="#9d174d" />
+            {config.gramStainType === 'gram_neg_rods'&& (
+              <g fill="#e11d48"stroke="#881337"strokeWidth="1">
+                <rect x="48"y="54"width="18"height="7"rx="3.5"transform="rotate(18 48 54)"/>
+                <rect x="78"y="62"width="19"height="7"rx="3.5"transform="rotate(-24 78 62)"/>
+                <rect x="62"y="88"width="18"height="7"rx="3.5"transform="rotate(12 62 88)"/>
+                <rect x="92"y="96"width="18"height="7"rx="3.5"transform="rotate(35 92 96)"/>
+                <rect x="52"y="108"width="17"height="7"rx="3.5"transform="rotate(-15 52 108)"/>
+                <circle cx="108"cy="58"r="12"fill="rgba(190,24,93,0.3)"stroke="#9d174d"/>
+                <circle cx="44"cy="82"r="12"fill="rgba(190,24,93,0.3)"stroke="#9d174d"/>
               </g>
             )}
 
-            {config.gramStainType === 'viral_no_bacteria' && (
+            {config.gramStainType === 'viral_no_bacteria'&& (
               <g>
-                <ellipse cx="62" cy="74" rx="22" ry="16" fill="rgba(147,197,253,0.45)" stroke="#2563eb" strokeWidth="1.2" />
-                <circle cx="62" cy="74" r="5" fill="#1d4ed8" />
-                <ellipse cx="102" cy="94" rx="20" ry="15" fill="rgba(147,197,253,0.45)" stroke="#2563eb" strokeWidth="1.2" />
-                <circle cx="102" cy="94" r="5" fill="#1d4ed8" />
+                <ellipse cx="62"cy="74"rx="22"ry="16"fill="rgba(147,197,253,0.45)"stroke="#2563eb"strokeWidth="1.2"/>
+                <circle cx="62"cy="74"r="5"fill="#1d4ed8"/>
+                <ellipse cx="102"cy="94"rx="20"ry="15"fill="rgba(147,197,253,0.45)"stroke="#2563eb"strokeWidth="1.2"/>
+                <circle cx="102"cy="94"r="5"fill="#1d4ed8"/>
               </g>
             )}
 
-            {config.gramStainType === 'skin_contaminant' && (
+            {config.gramStainType === 'skin_contaminant'&& (
               <g>
-                <polygon points="45,55 95,48 110,92 60,108" fill="rgba(253,224,71,0.28)" stroke="#ca8a04" strokeWidth="1.2" />
-                <circle cx="74" cy="76" r="5" fill="#6d28d9" />
-                <circle cx="82" cy="79" r="5" fill="#6d28d9" />
+                <polygon points="45,55 95,48 110,92 60,108"fill="rgba(253,224,71,0.28)"stroke="#ca8a04"strokeWidth="1.2"/>
+                <circle cx="74"cy="76"r="5"fill="#6d28d9"/>
+                <circle cx="82"cy="79"r="5"fill="#6d28d9"/>
               </g>
             )}
           </svg>
@@ -283,16 +283,16 @@ function MicroscopeMiniGameWidget({
               <button
                 key={m}
                 type="button"
-                className={`c3d-mag-btn ${mag === m ? 'active' : ''}`}
+                className={`c3d-mag-btn ${mag === m ? 'active': ''}`}
                 onClick={() => setMag(m)}
               >
- 🔍 {m} {m === '100x' ? (isAr ? '(عدسة زيتية)' : '(Oil)') : ''}
+ 🔍 {m} {m === '100x'? (isAr ? '(عدسة زيتية)': '(Oil)') : ''}
               </button>
             ))}
           </div>
 
           <label className="c3d-focus-row">
-            <span>{isAr ? 'ضبط البؤرة (Focus):' : 'Fine Focus:'}</span>
+            <span>{isAr ? 'ضبط البؤرة (Focus):': 'Fine Focus:'}</span>
             <input
               type="range"
               min={0}
@@ -303,12 +303,12 @@ function MicroscopeMiniGameWidget({
             <span>{focus}%</span>
           </label>
 
-          <div className={`c3d-focus-status ${isSharp ? 'sharp' : 'blurry'}`}>
+          <div className={`c3d-focus-status ${isSharp ? 'sharp': 'blurry'}`}>
             {isSharp ? (
  <span>✅ {pick(config.findingSummary, lang)}</span>
             ) : (
               <span>
-                <Icon name="lightbulb" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
+                <Icon name="lightbulb"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
                 {isAr
                   ? `اختر العدسة (${config.targetMagnification} أو 100x) وحرّك شريط البؤرة بين ${minF}% و ${maxF}% لتوضيح الرؤية المجهرية.`
                   : `Select lens (${config.targetMagnification} or 100x) and adjust focus between ${minF}%–${maxF}% to sharpen the slide.`}
@@ -331,29 +331,29 @@ function AstReportWidget({
 }) {
   const isAr = lang === 'ar';
   return (
-    <div className="c3d-ast-card" role="region" aria-label={isAr ? 'تقرير المزرعة والحساسية الخيالي' : 'Fictional Culture and Susceptibility Report'}>
+    <div className="c3d-ast-card"role="region"aria-label={isAr ? 'تقرير المزرعة والحساسية الخيالي': 'Fictional Culture and Susceptibility Report'}>
       <div className="c3d-micro-header">
-        <strong> {isAr ? 'تقرير المزرعة والحساسية الدوائية (AST)' : 'Culture & Susceptibility Report (AST)'}</strong>
+        <strong> {isAr ? 'تقرير المزرعة والحساسية الدوائية (AST)': 'Culture & Susceptibility Report (AST)'}</strong>
         <span className="c3d-fictional-ribbon">
- ⚠️ {isAr ? 'حالة خيالية للتعلم فقط — ليست للاستخدام السريري' : 'FICTIONAL CASE — EDUCATIONAL USE ONLY'}
+ ⚠ {isAr ? 'حالة خيالية للتعلم فقط — ليست للاستخدام السريري': 'FICTIONAL CASE — EDUCATIONAL USE ONLY'}
         </span>
       </div>
 
       <div className="c3d-ast-meta">
         <div>
-          <strong>{isAr ? 'رقم التقرير الخيالي:' : 'Fictional ID:'}</strong> {config.reportCode}
+          <strong>{isAr ? 'رقم التقرير الخيالي:': 'Fictional ID:'}</strong> {config.reportCode}
         </div>
         <div>
-          <strong>{isAr ? 'الحالة:' : 'Case:'}</strong> {pick(config.fictionalPatientLabel, lang)}
+          <strong>{isAr ? 'الحالة:': 'Case:'}</strong> {pick(config.fictionalPatientLabel, lang)}
         </div>
         <div>
-          <strong>{isAr ? 'العينة:' : 'Specimen:'}</strong> {pick(config.specimenSource, lang)}
+          <strong>{isAr ? 'العينة:': 'Specimen:'}</strong> {pick(config.specimenSource, lang)}
         </div>
         <div>
-          <strong>{isAr ? 'الميكروب المعزول:' : 'Isolated Organism:'}</strong> {pick(config.organismName, lang)}
+          <strong>{isAr ? 'الميكروب المعزول:': 'Isolated Organism:'}</strong> {pick(config.organismName, lang)}
         </div>
         <div>
-          <strong>{isAr ? 'كثافة النمو:' : 'Colony Count:'}</strong> {pick(config.colonyCount, lang)}
+          <strong>{isAr ? 'كثافة النمو:': 'Colony Count:'}</strong> {pick(config.colonyCount, lang)}
         </div>
       </div>
 
@@ -361,11 +361,11 @@ function AstReportWidget({
         <table className="c3d-ast-table">
           <thead>
             <tr>
-              <th>{isAr ? 'المضاد الحيوي (اختبار معملي)' : 'Tested Agent'}</th>
-              <th>{isAr ? 'تصنيف WHO AWaRe' : 'WHO AWaRe'}</th>
+              <th>{isAr ? 'المضاد الحيوي (اختبار معملي)': 'Tested Agent'}</th>
+              <th>{isAr ? 'تصنيف WHO AWaRe': 'WHO AWaRe'}</th>
               <th>MIC</th>
-              <th>{isAr ? 'النتيجة (S/I/R)' : 'Result (S/I/R)'}</th>
-              <th>{isAr ? 'ملاحظة تعليمية' : 'Educational Note'}</th>
+              <th>{isAr ? 'النتيجة (S/I/R)': 'Result (S/I/R)'}</th>
+              <th>{isAr ? 'ملاحظة تعليمية': 'Educational Note'}</th>
             </tr>
           </thead>
           <tbody>
@@ -390,8 +390,8 @@ function AstReportWidget({
         </table>
       </div>
 
-      <div className="small" style={{ color: '#a7f3d0' }}>
-        <Icon name="shieldCheck" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> <strong>{isAr ? 'مبدأ ترشيد المضادات (Stewardship):' : 'Stewardship Principle:'}</strong>{' '}
+      <div className="small"style={{ color: '#a7f3d0'}}>
+        <Icon name="shieldCheck"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> <strong>{isAr ? 'مبدأ ترشيد المضادات (Stewardship):': 'Stewardship Principle:'}</strong>{' '}
         {pick(config.stewardshipNote, lang)}
       </div>
     </div>
@@ -408,43 +408,43 @@ function TriageCardWidget({
 }) {
   const isAr = lang === 'ar';
   return (
-    <div className="c3d-triage-card" role="region" aria-label={isAr ? 'بطاقة الفرز والعلامات الحيوية' : 'Triage and Vitals Monitor'}>
+    <div className="c3d-triage-card"role="region"aria-label={isAr ? 'بطاقة الفرز والعلامات الحيوية': 'Triage and Vitals Monitor'}>
       <div className="c3d-micro-header">
         <strong> {pick(config.fictionalCaseName, lang)} ({config.patientCode})</strong>
         <span className="c3d-fictional-ribbon">
-          {pick(config.ageGroup, lang)} • {isAr ? 'حالة تدريبية خيالية' : 'Fictional Training Case'}
+          {pick(config.ageGroup, lang)} • {isAr ? 'حالة تدريبية خيالية': 'Fictional Training Case'}
         </span>
       </div>
 
-      <div className="small" style={{ color: '#e2e8f0' }}>
-        <strong>{isAr ? 'الشكوى الرئيسية:' : 'Chief Complaint:'}</strong> {pick(config.chiefComplaint, lang)}
+      <div className="small"style={{ color: '#e2e8f0'}}>
+        <strong>{isAr ? 'الشكوى الرئيسية:': 'Chief Complaint:'}</strong> {pick(config.chiefComplaint, lang)}
       </div>
 
       <div className="c3d-vitals-grid">
         <div className="c3d-vital-cell">
-          <small>{isAr ? 'الحرارة (Temp)' : 'Temp'}</small>
+          <small>{isAr ? 'الحرارة (Temp)': 'Temp'}</small>
           <strong>{config.vitals.temp}</strong>
         </div>
         <div className="c3d-vital-cell">
-          <small>{isAr ? 'النبض (HR)' : 'Heart Rate'}</small>
+          <small>{isAr ? 'النبض (HR)': 'Heart Rate'}</small>
           <strong>{config.vitals.hr}</strong>
         </div>
         <div className="c3d-vital-cell">
-          <small>{isAr ? 'التنفس (RR)' : 'Resp Rate'}</small>
+          <small>{isAr ? 'التنفس (RR)': 'Resp Rate'}</small>
           <strong>{config.vitals.rr}</strong>
         </div>
         <div className="c3d-vital-cell">
-          <small>{isAr ? 'الأكسجين (SpO2)' : 'SpO2'}</small>
+          <small>{isAr ? 'الأكسجين (SpO2)': 'SpO2'}</small>
           <strong>{config.vitals.spo2}</strong>
         </div>
         <div className="c3d-vital-cell">
-          <small>{isAr ? 'الضغط (BP)' : 'Blood Pressure'}</small>
+          <small>{isAr ? 'الضغط (BP)': 'Blood Pressure'}</small>
           <strong>{config.vitals.bp}</strong>
         </div>
       </div>
 
-      <div className="small" style={{ color: '#fde68a' }}>
- ⚠️ <strong>{isAr ? 'سجل الحساسية الدوائية:' : 'Allergy Record:'}</strong> {pick(config.allergyAlert, lang)}
+      <div className="small"style={{ color: '#fde68a'}}>
+ ⚠ <strong>{isAr ? 'سجل الحساسية الدوائية:': 'Allergy Record:'}</strong> {pick(config.allergyAlert, lang)}
       </div>
 
       {config.redFlags.length > 0 && (
@@ -470,23 +470,23 @@ function NursingChecklistWidget({
 }) {
   const isAr = lang === 'ar';
   return (
-    <div className="c3d-nursing-card" role="region" aria-label={isAr ? 'قائمة الفحص التمريضي القياسي' : 'Standard Nursing Protocol Checklist'}>
+    <div className="c3d-nursing-card"role="region"aria-label={isAr ? 'قائمة الفحص التمريضي القياسي': 'Standard Nursing Protocol Checklist'}>
       <div className="c3d-micro-header">
         <strong> {pick(config.protocolTitle, lang)} ({config.protocolCode})</strong>
         <span className="c3d-fictional-ribbon">
-          {isAr ? 'تدريب تمريضي خيالي آمن' : 'Fictional Nursing Simulation'}
+          {isAr ? 'تدريب تمريضي خيالي آمن': 'Fictional Nursing Simulation'}
         </span>
       </div>
 
-      <div className="small" style={{ color: '#e0f2fe' }}>
-        <strong>{isAr ? 'سياق الحالة التدريبية:' : 'Clinical Scenario Context:'}</strong>{' '}
+      <div className="small"style={{ color: '#e0f2fe'}}>
+        <strong>{isAr ? 'سياق الحالة التدريبية:': 'Clinical Scenario Context:'}</strong>{' '}
         {pick(config.patientContext, lang)}
       </div>
 
       <div className="c3d-nursing-list">
         {config.checklistItems.map((item, idx) => (
           <div key={idx} className="c3d-nursing-item">
-            <span className="c3d-nursing-item-icon" aria-hidden="true">{item.icon}</span>
+            <span className="c3d-nursing-item-icon"aria-hidden="true">{item.icon}</span>
             <div>
               <strong>{pick(item.label, lang)}</strong>
               <span>{pick(item.detail, lang)}</span>
@@ -495,8 +495,8 @@ function NursingChecklistWidget({
         ))}
       </div>
 
-      <div className="small" style={{ color: '#a7f3d0' }}>
-        <Icon name="shieldCheck" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> <strong>{isAr ? 'القاعدة المهنية:' : 'Safety Standard:'}</strong>{' '}
+      <div className="small"style={{ color: '#a7f3d0'}}>
+        <Icon name="shieldCheck"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> <strong>{isAr ? 'القاعدة المهنية:': 'Safety Standard:'}</strong>{' '}
         {pick(config.safetyPrinciple, lang)}
       </div>
     </div>
@@ -513,25 +513,25 @@ function MysteryClueCardWidget({
 }) {
   const isAr = lang === 'ar';
   return (
-    <div className="c3d-mystery-clue-card" role="region" aria-label={isAr ? 'بطاقة دليل التحقيق الطبي' : 'Medical Investigation Clue Card'}>
+    <div className="c3d-mystery-clue-card"role="region"aria-label={isAr ? 'بطاقة دليل التحقيق الطبي': 'Medical Investigation Clue Card'}>
       <div className="c3d-micro-header">
         <strong> {pick(config.clueTitle, lang)} ({config.clueCode})</strong>
         <span className="c3d-fictional-ribbon">
-          {isAr ? 'دليل تحقيق خيالي' : 'Fictional Case Evidence'}
+          {isAr ? 'دليل تحقيق خيالي': 'Fictional Case Evidence'}
         </span>
       </div>
 
       <div className="c3d-mystery-meta">
-        <span> <strong>{isAr ? 'المصدر:' : 'Location:'}</strong> {pick(config.sourceLocation, lang)}</span>
-        <span> <strong>{isAr ? 'التوقيت:' : 'Timestamp:'}</strong> {pick(config.timestampLabel, lang)}</span>
+        <span> <strong>{isAr ? 'المصدر:': 'Location:'}</strong> {pick(config.sourceLocation, lang)}</span>
+        <span> <strong>{isAr ? 'التوقيت:': 'Timestamp:'}</strong> {pick(config.timestampLabel, lang)}</span>
       </div>
 
       <div className="c3d-mystery-evidence">
         {pick(config.evidenceSummary, lang)}
       </div>
 
-      <div className="small" style={{ color: '#fde68a' }}>
-        <Icon name="lightbulb" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> <strong>{isAr ? 'مفتاح الاستنتاج:' : 'Deduction Key:'}</strong>{' '}
+      <div className="small"style={{ color: '#fde68a'}}>
+        <Icon name="lightbulb"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> <strong>{isAr ? 'مفتاح الاستنتاج:': 'Deduction Key:'}</strong>{' '}
         {pick(config.deductionNote, lang)}
       </div>
     </div>
@@ -562,7 +562,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
   const soundMutedRef = useRef<boolean>(soundMuted);
   soundMutedRef.current = soundMuted;
 
-  const [sceneStatus, setSceneStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [sceneStatus, setSceneStatus] = useState<'loading'| 'ready'| 'error'>('loading');
   const [webglErrorMsg, setWebglErrorMsg] = useState<string>('');
   const [paused, setPaused] = useState<boolean>(false);
   const [showControlsHint, setShowControlsHint] = useState<boolean>(true);
@@ -600,7 +600,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
     choice: ScenarioChoice;
     nextNodeId: string;
   } | null>(null);
-  const npcReactionRef = useRef<'idle' | 'optimal' | 'caution'>('idle');
+  const npcReactionRef = useRef<'idle'| 'optimal'| 'caution'>('idle');
   npcReactionRef.current = pendingFeedback
     ? pendingFeedback.choice.quality === 'optimal'
       ? 'optimal'
@@ -735,7 +735,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
       activeMission.interactiveProps,
       lowGraphics
     );
-    assets.playerRig.root.position.set(0, 0, config.worldPreset === 'escape_lab' ? 5.2 : 1.5);
+    assets.playerRig.root.position.set(0, 0, config.worldPreset === 'escape_lab'? 5.2 : 1.5);
     assets.playerRig.root.rotation.y = Math.PI;
     if (!reducedMotion) {
       cinematicProgressRef.current = 0;
@@ -799,7 +799,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
         setLockedToastMsg(
           isAr
  ? `🔒 سلسلة الأدلة: افحص أولاً «${prereqName}» لفك قفل هذا الدليل!`
- : `🔒 Clue Chain: Inspect "${prereqName}" first to unlock this evidence station!`
+ : `🔒 Clue Chain: Inspect "${prereqName}"first to unlock this evidence station!`
         );
         window.setTimeout(() => setLockedToastMsg(''), 3800);
         return;
@@ -846,7 +846,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
     feedback: Bilingual;
   }) => {
     if (!activePropDef) return;
-    playGameSoundEffect(opt.isCorrect ? 'clue' : 'caution', soundMutedRef.current);
+    playGameSoundEffect(opt.isCorrect ? 'clue': 'caution', soundMutedRef.current);
     setPropFeedback({
       isCorrect: opt.isCorrect,
       text: pick(opt.feedback, lang),
@@ -877,7 +877,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
     choiceLockRef.current = true;
 
     playGameSoundEffect(
-      choice.quality === 'optimal' ? 'optimal' : 'caution',
+      choice.quality === 'optimal'? 'optimal': 'caution',
       soundMutedRef.current
     );
 
@@ -938,17 +938,17 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (tag === 'INPUT'|| tag === 'TEXTAREA'|| tag === 'SELECT') return;
 
       const code = e.code;
       if (
-        code === 'KeyW' ||
-        code === 'KeyA' ||
-        code === 'KeyS' ||
-        code === 'KeyD' ||
-        code === 'ArrowUp' ||
-        code === 'ArrowDown' ||
-        code === 'ArrowLeft' ||
+        code === 'KeyW'||
+        code === 'KeyA'||
+        code === 'KeyS'||
+        code === 'KeyD'||
+        code === 'ArrowUp'||
+        code === 'ArrowDown'||
+        code === 'ArrowLeft'||
         code === 'ArrowRight'
       ) {
         keysRef.current[code] = true;
@@ -1002,7 +1002,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
       renderer = new THREE.WebGLRenderer({
         canvas,
         antialias: !lowGraphics,
-        powerPreference: lowGraphics ? 'low-power' : 'high-performance',
+        powerPreference: lowGraphics ? 'low-power': 'high-performance',
         alpha: false,
       });
 
@@ -1030,7 +1030,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
       sceneAssets.playerRig.root.position.set(
         0,
         0,
-        config.worldPreset === 'escape_lab' ? 5.2 : 1.5
+        config.worldPreset === 'escape_lab'? 5.2 : 1.5
       );
 
       sceneAssets.camera.aspect = initW / initH;
@@ -1327,7 +1327,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
       orbitPointerIdRef.current = null;
     }
     if (
-      e.type === 'pointerup' &&
+      e.type === 'pointerup'&&
       !(e.target as HTMLElement).closest('button, .ms-dialogue-modal, .ms-joystick-zone')
     ) {
       tryAutoLandscapeFullscreenOnce();
@@ -1397,11 +1397,11 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
   const totalMissions = config.missions.length;
 
   return (
-    <main className="wrap ms-page" dir={isAr ? 'rtl' : 'ltr'}>
+    <main className="wrap ms-page"dir={isAr ? 'rtl': 'ltr'}>
       <div
         ref={wrapperRef}
-        dir={isAr ? 'rtl' : 'ltr'}
-        className={`card ms-wrapper ${gaming.active ? 'bh-immersive ms-immersive' : ''} ${immersiveMenuOpen ? 'ms-hud-expanded' : ''}`}
+        dir={isAr ? 'rtl': 'ltr'}
+        className={`card ms-wrapper ${gaming.active ? 'bh-immersive ms-immersive': ''} ${immersiveMenuOpen ? 'ms-hud-expanded': ''}`}
       >
         {gaming.active && (
           <button
@@ -1409,10 +1409,10 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
             className="ms-immersive-menu-toggle"
             onClick={() => setImmersiveMenuOpen((open) => !open)}
             aria-expanded={immersiveMenuOpen}
-            aria-label={immersiveMenuOpen ? (isAr ? 'إخفاء قائمة اللعبة' : 'Hide game menu') : (isAr ? 'فتح قائمة اللعبة' : 'Open game menu')}
-            title={immersiveMenuOpen ? (isAr ? 'إخفاء القائمة' : 'Hide menu') : (isAr ? 'فتح القائمة' : 'Open menu')}
+            aria-label={immersiveMenuOpen ? (isAr ? 'إخفاء قائمة اللعبة': 'Hide game menu') : (isAr ? 'فتح قائمة اللعبة': 'Open game menu')}
+            title={immersiveMenuOpen ? (isAr ? 'إخفاء القائمة': 'Hide menu') : (isAr ? 'فتح القائمة': 'Open menu')}
           >
- {immersiveMenuOpen ? '⌄' : '☰'}
+ {immersiveMenuOpen ? '⌄': '☰'}
           </button>
         )}
         {/* Top Control & Telemetry Bar */}
@@ -1422,10 +1422,10 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
               type="button"
               className="ms-exit-btn"
               onClick={handleRequestExit}
-              aria-label={isAr ? 'الخروج من اللعبة' : 'Exit Game'}
+              aria-label={isAr ? 'الخروج من اللعبة': 'Exit Game'}
             >
  <span aria-hidden="true">✕</span>
-              <span>{isAr ? 'الخروج من اللعبة' : 'Exit Game'}</span>
+              <span>{isAr ? 'الخروج من اللعبة': 'Exit Game'}</span>
             </button>
 
             <div className="ms-title-block">
@@ -1436,7 +1436,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                 {pick(activeMission.title, lang)}
               </span>
               <span className="c3d-fictional-ribbon">
-                <Icon name="shieldCheck" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {pick(config.fictionalNoticeBadge, lang)}
+                <Icon name="shieldCheck"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {pick(config.fictionalNoticeBadge, lang)}
               </span>
             </div>
           </div>
@@ -1466,10 +1466,10 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
               {syncState === 'local'
  ? '💾'
                 : syncState === 'saving'
- ? '☁️…'
+ ? '☁…'
                 : syncState === 'error'
- ? '⚠️'
- : '☁️✓'}
+ ? '⚠'
+ : '☁✓'}
             </span>
 
             {config.enableEvidenceJournal && (
@@ -1477,10 +1477,10 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                 type="button"
                 className="ms-top-btn"
                 onClick={() => setShowEvidenceJournal((j) => !j)}
-                title={isAr ? 'فتح سجل الأدلة وسلسلة الاستنتاج' : 'Open Evidence Journal & Clue Chain'}
-                aria-label={isAr ? 'سجل الأدلة' : 'Evidence Journal'}
+                title={isAr ? 'فتح سجل الأدلة وسلسلة الاستنتاج': 'Open Evidence Journal & Clue Chain'}
+                aria-label={isAr ? 'سجل الأدلة': 'Evidence Journal'}
               >
-                <Icon name="bookOpen" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
+                <Icon name="bookOpen"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
                 <span className="ms-btn-label">
                   {isAr
                     ? `سجل الأدلة (${solvedPropIds.length}/${levelInteractiveProps.length})`
@@ -1496,9 +1496,9 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
               type="button"
               className="ms-top-btn active"
               onClick={() => setShowMissionDrawer((s) => !s)}
-              aria-label={isAr ? 'قائمة المهام والمراحل' : 'Missions and stages'}
+              aria-label={isAr ? 'قائمة المهام والمراحل': 'Missions and stages'}
             >
- 🗺️{' '}
+ 🗺{' '}
               <span className="ms-btn-label">
                 {isAr
                   ? `المهام (${completedCount}/${totalMissions})`
@@ -1511,19 +1511,19 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
 
             <button
               type="button"
-              className={`ms-top-btn ${soundMuted ? '' : 'active'}`}
+              className={`ms-top-btn ${soundMuted ? '': 'active'}`}
               onClick={() => setSoundMuted((m) => !m)}
-              aria-label={soundMuted ? (isAr ? 'تفعيل الصوت' : 'Unmute audio') : isAr ? 'كتم الصوت' : 'Mute audio'}
-              title={soundMuted ? (isAr ? 'الصوت مكتوم' : 'Audio muted') : isAr ? 'المؤثرات الصوتية مفعلة' : 'Audio effects on'}
+              aria-label={soundMuted ? (isAr ? 'تفعيل الصوت': 'Unmute audio') : isAr ? 'كتم الصوت': 'Mute audio'}
+              title={soundMuted ? (isAr ? 'الصوت مكتوم': 'Audio muted') : isAr ? 'المؤثرات الصوتية مفعلة': 'Audio effects on'}
             >
- {soundMuted ? '🔇' : '🔊'}
+ {soundMuted ? '🔇': '🔊'}
             </button>
 
             <button
               type="button"
-              className={`ms-top-btn ${lowGraphics ? 'active' : ''}`}
+              className={`ms-top-btn ${lowGraphics ? 'active': ''}`}
               onClick={() => setLowGraphics((lg) => !lg)}
-              aria-label={isAr ? 'تبديل الرسوميات المنخفضة' : 'Toggle low graphics'}
+              aria-label={isAr ? 'تبديل الرسوميات المنخفضة': 'Toggle low graphics'}
             >
  ⚡{' '}
               <span className="ms-btn-label">
@@ -1541,11 +1541,11 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
               type="button"
               className="ms-top-btn"
               onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? (isAr ? 'استئناف' : 'Resume') : isAr ? 'إيقاف مؤقت' : 'Pause'}
+              aria-label={paused ? (isAr ? 'استئناف': 'Resume') : isAr ? 'إيقاف مؤقت': 'Pause'}
             >
-              {paused ? '▶' : '⏸'}{' '}
+              {paused ? '▶': '⏸'}{' '}
               <span className="ms-btn-label">
-                {paused ? (isAr ? 'استئناف' : 'Resume') : isAr ? 'إيقاف مؤقت' : 'Pause'}
+                {paused ? (isAr ? 'استئناف': 'Resume') : isAr ? 'إيقاف مؤقت': 'Pause'}
               </span>
             </button>
 
@@ -1564,7 +1564,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                     : 'Full screen'
                 }
               >
- {gaming.nativeFullscreen ? '🗗' : ''}{' '}
+ {gaming.nativeFullscreen ? '🗗': ''}{' '}
                 <span className="ms-btn-label">
                   {gaming.nativeFullscreen
                     ? isAr
@@ -1581,38 +1581,38 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
 
         {/* Merge offer banner */}
         {mergeOffer && uid && (
-          <div className="ms-sync-banner" role="status">
+          <div className="ms-sync-banner"role="status">
             <span>
               {isAr
  ? '💾 وجدنا تقدماً محفوظاً لهذه اللعبة على هذا الجهاز قبل تسجيل الدخول. هل تريد دمجه مع حسابك؟ (لن يُحذف أي تقدم)'
  : '💾 We found progress for this game saved on this device before sign-in. Merge it into your account?'}
             </span>
             <span className="ms-sync-banner-actions">
-              <button type="button" className="ms-hint-dismiss" onClick={acceptMergeOffer}>
-                {isAr ? 'دمج' : 'Merge'}
+              <button type="button"className="ms-hint-dismiss"onClick={acceptMergeOffer}>
+                {isAr ? 'دمج': 'Merge'}
               </button>
-              <button type="button" className="ms-cam-reset-btn" onClick={dismissMergeOffer}>
-                {isAr ? 'لا، شكراً' : 'No thanks'}
+              <button type="button"className="ms-cam-reset-btn"onClick={dismissMergeOffer}>
+                {isAr ? 'لا، شكراً': 'No thanks'}
               </button>
             </span>
           </div>
         )}
 
-        {uid && syncState === 'error' && (
-          <div className="ms-sync-banner error" role="alert">
+        {uid && syncState === 'error'&& (
+          <div className="ms-sync-banner error"role="alert">
             <span>
               {isAr
- ? '⚠️ تعذّر حفظ تقدمك في الحساب الآن. تقدمك محفوظ على هذا الجهاز وسنعيد المحاولة تلقائياً.'
- : '⚠️ Could not save to your account right now. Progress is kept locally and will retry automatically.'}
+ ? '⚠ تعذّر حفظ تقدمك في الحساب الآن. تقدمك محفوظ على هذا الجهاز وسنعيد المحاولة تلقائياً.'
+ : '⚠ Could not save to your account right now. Progress is kept locally and will retry automatically.'}
             </span>
-            <button type="button" className="ms-cam-reset-btn" onClick={flushProgress}>
-              {isAr ? 'إعادة المحاولة' : 'Retry now'}
+            <button type="button"className="ms-cam-reset-btn"onClick={flushProgress}>
+              {isAr ? 'إعادة المحاولة': 'Retry now'}
             </button>
           </div>
         )}
 
         {lockedToastMsg && (
-          <div className="ms-locked-toast" role="status">
+          <div className="ms-locked-toast"role="status">
             {lockedToastMsg}
           </div>
         )}
@@ -1621,7 +1621,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
         {showMissionDrawer && (
           <section
             className="ms-scenario-drawer"
-            aria-label={isAr ? 'اختيار المهام والمراحل' : 'Mission Selector'}
+            aria-label={isAr ? 'اختيار المهام والمراحل': 'Mission Selector'}
           >
             <div className="ms-drawer-head">
               <strong>
@@ -1635,11 +1635,11 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                 className="btn ghost small"
                 onClick={() => setShowMissionDrawer(false)}
               >
- {isAr ? 'إغلاق ✕' : 'Close ✕'}
+ {isAr ? 'إغلاق ✕': 'Close ✕'}
               </button>
             </div>
 
-            <p className="small muted" style={{ margin: 0, color: '#94a3b8' }}>
+            <p className="small muted"style={{ margin: 0, color: '#94a3b8'}}>
               {isAr
                 ? `تُفتح المهمة ١ تلقائياً، وتُفتح كل مهمة تالية فور إتمام المهمة السابقة. ${
                     uid
@@ -1662,22 +1662,22 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                   <button
                     key={m.id}
                     type="button"
-                    className={`ms-scen-card ${isCurrent ? 'current' : ''} ${
-                      isDone ? 'done' : ''
-                    } ${!isUnlocked ? 'locked' : ''}`}
+                    className={`ms-scen-card ${isCurrent ? 'current': ''} ${
+                      isDone ? 'done': ''
+                    } ${!isUnlocked ? 'locked': ''}`}
                     onClick={() => startMission(m.id)}
                   >
                     <div className="ms-scen-card-top">
                       <span className="ms-scen-num">
- {isUnlocked ? `${m.badgeIcon} #${m.missionIndex}` : `🔒 #${m.missionIndex}`}
+ {isUnlocked ? `${m.badgeIcon} #${m.missionIndex}`: `🔒 #${m.missionIndex}`}
                       </span>
                       <span className="ms-scen-badge">{pick(m.categoryBadge, lang)}</span>
                       {isDone ? (
- <span className="ms-done-check">✓ {isAr ? 'مكتمل' : 'Completed'}</span>
+ <span className="ms-done-check">✓ {isAr ? 'مكتمل': 'Completed'}</span>
                       ) : !isUnlocked ? (
- <span className="ms-lock-tag">🔒 {isAr ? 'مغلق' : 'Locked'}</span>
+ <span className="ms-lock-tag">🔒 {isAr ? 'مغلق': 'Locked'}</span>
                       ) : (
-                        <span className="ms-open-tag">{isAr ? 'متاح' : 'Unlocked'}</span>
+                        <span className="ms-open-tag">{isAr ? 'متاح': 'Unlocked'}</span>
                       )}
                     </div>
                     <strong>{pick(m.title, lang)}</strong>
@@ -1698,7 +1698,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
         <div className="ms-objective-bar">
           <div className="ms-objective-text">
             <span className="ms-objective-label">
-              <Icon name="star" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'المهمة الحالية:' : 'Current Objective:'}
+              <Icon name="star"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'المهمة الحالية:': 'Current Objective:'}
             </span>
             <span>
               {missionFinished
@@ -1714,9 +1714,9 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
           <div className="ms-objective-chips">
             {activeMission.gentleTimerSeconds && !missionFinished && (
               <div className="ms-timer-chip">
- <span>⏱️</span>
+ <span>⏱</span>
                 <span>
-                  {isAr ? 'زمن الاستجابة:' : 'Elapsed:'} {gentleElapsedSec}s
+                  {isAr ? 'زمن الاستجابة:': 'Elapsed:'} {gentleElapsedSec}s
                 </span>
               </div>
             )}
@@ -1729,10 +1729,10 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                 <button
                   key={prop.id}
                   type="button"
-                  className={`ms-prop-status-chip ${solved ? 'solved' : 'pending'}`}
+                  className={`ms-prop-status-chip ${solved ? 'solved': 'pending'}`}
                   onClick={() => openPropModal(prop.id)}
                 >
- <span>{lockedByChain ? '🔒' : prop.iconEmoji}</span>
+ <span>{lockedByChain ? '🔒': prop.iconEmoji}</span>
                   <span>{pick(prop.stationLabel, lang)}</span>
                   <b>
                     {solved
@@ -1753,7 +1753,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
               <div className="ms-target-chip">
                 <span>{config.npcs[targetNpc].avatarEmoji}</span>
                 <span>
-                  {isAr ? 'الشخصية:' : 'NPC:'}{' '}
+                  {isAr ? 'الشخصية:': 'NPC:'}{' '}
                   <b>{pick(config.npcs[targetNpc].stationLabel, lang)}</b>
                 </span>
               </div>
@@ -1763,15 +1763,15 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
 
         {/* Optional Inventory / Keycards / Evidence Chain Bar */}
         {config.showInventoryBar && (
-          <div className="c3d-inventory-bar" role="status">
+          <div className="c3d-inventory-bar"role="status">
             <span className="c3d-inv-label">
               {config.enableEvidenceJournal
                 ? isAr
-                  ? ' سلسلة الأدلة المكتشفة:'
-                  : ' Evidence Chain:'
+                  ? 'سلسلة الأدلة المكتشفة:'
+                  : 'Evidence Chain:'
                 : isAr
-                ? ' المقتنيات وبطاقات الأمان:'
-                : ' Keycards & Safety Seals:'}
+                ? 'المقتنيات وبطاقات الأمان:'
+                : 'Keycards & Safety Seals:'}
             </span>
             {levelInteractiveProps.map((p) => {
               if (!p.rewardItem) return null;
@@ -1779,7 +1779,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
               return (
                 <span
                   key={p.rewardItem.id}
-                  className={`c3d-inv-chip ${collected ? 'collected' : ''}`}
+                  className={`c3d-inv-chip ${collected ? 'collected': ''}`}
                 >
  <span>{collected ? p.rewardItem.icon : '🔒'}</span>
                   <span>{pick(p.rewardItem.label, lang)}</span>
@@ -1792,7 +1792,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                 className="c3d-journal-btn"
                 onClick={() => setShowEvidenceJournal(true)}
               >
-                <Icon name="bookOpen" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'لوحة الأدلة' : 'Evidence Board'}
+                <Icon name="bookOpen"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'لوحة الأدلة': 'Evidence Board'}
               </button>
             )}
           </div>
@@ -1807,10 +1807,10 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
           onPointerUp={handleViewportPointerUp}
           onPointerCancel={handleViewportPointerUp}
         >
-          <canvas ref={canvasRef} className="ms-canvas" />
+          <canvas ref={canvasRef} className="ms-canvas"/>
 
           {/* Skippable Cinematic Camera Fly-In Indicator */}
-          {cinematicActive && sceneStatus === 'ready' && !modalOpen && !missionFinished && (
+          {cinematicActive && sceneStatus === 'ready'&& !modalOpen && !missionFinished && (
             <div className="c3d-cinematic-banner">
               <span>
  🎥 {pick(activeMission.title, lang)}
@@ -1823,15 +1823,15 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                   setCinematicActive(false);
                 }}
               >
- ⏭️ {isAr ? 'تخطي المقدمة' : 'Skip Intro'}
+ ⏭ {isAr ? 'تخطي المقدمة': 'Skip Intro'}
               </button>
             </div>
           )}
 
-          {sceneStatus === 'loading' && (
+          {sceneStatus === 'loading'&& (
             <div className="ms-status-overlay">
               <div className="ms-status-card">
-                <div className="ms-spinner" aria-hidden="true">
+                <div className="ms-spinner"aria-hidden="true">
                   {config.gameIcon}
                 </div>
                 <h2>{pick(config.loadingTitle, lang)}</h2>
@@ -1840,11 +1840,11 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
             </div>
           )}
 
-          {sceneStatus === 'error' && (
-            <div className="ms-status-overlay" role="alert">
+          {sceneStatus === 'error'&& (
+            <div className="ms-status-overlay"role="alert">
               <div className="ms-status-card error">
                 <h2>
- ⚠️{' '}
+ ⚠{' '}
                   {isAr
                     ? 'تعذّر تشغيل مسرّع الرسوميات ثلاثية الأبعاد (WebGL)'
                     : 'WebGL 3D Renderer Issue Detected'}
@@ -1863,8 +1863,8 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                       ? 'إعادة المحاولة بوضع الرسوميات المنخفضة'
                       : 'Retry with Low Graphics Mode'}
                   </button>
-                  <Link to="/games" className="btn ghost">
-                    {isAr ? 'العودة لمركز الألعاب' : 'Back to Game Center'}
+                  <Link to="/games"className="btn ghost">
+                    {isAr ? 'العودة لمركز الألعاب': 'Back to Game Center'}
                   </Link>
                 </div>
               </div>
@@ -1873,7 +1873,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
 
           {showControlsHint &&
             !cinematicActive &&
-            sceneStatus === 'ready' &&
+            sceneStatus === 'ready'&&
             !modalOpen &&
             !missionFinished &&
             !nearestPropDef &&
@@ -1888,7 +1888,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                   className="ms-hint-dismiss"
                   onClick={() => setShowControlsHint(false)}
                 >
- {isAr ? 'فهمت ✓' : 'Got it ✓'}
+ {isAr ? 'فهمت ✓': 'Got it ✓'}
                 </button>
               </div>
             )}
@@ -1910,8 +1910,8 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
  ? '✓ تم حل هذه المحطة (اضغط للمراجعة)'
  : '✓ Station Solved (Tap to review)'
                           : isAr
-                          ? ' محطة تفاعلية 3D — افحصها الآن!'
-                          : ' Interactive 3D Station — Inspect Now!'}
+                          ? 'محطة تفاعلية 3D — افحصها الآن!'
+                          : 'Interactive 3D Station — Inspect Now!'}
                       </small>
                     </div>
                     <button
@@ -1919,7 +1919,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                       className="ms-prox-btn prop"
                       onClick={() => openPropModal(nearestPropDef.id)}
                     >
- 🔍 {isAr ? 'افحص المحطة (E)' : 'Inspect Station (E)'}
+ 🔍 {isAr ? 'افحص المحطة (E)': 'Inspect Station (E)'}
                     </button>
                   </>
                 ) : nearestNpc && config.npcs[nearestNpc] ? (
@@ -1937,7 +1937,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                         setDialogueOpen(true);
                       }}
                     >
- 💬 {isAr ? 'تحدّث الآن (E)' : 'Talk / Interact (E)'}
+ 💬 {isAr ? 'تحدّث الآن (E)': 'Talk / Interact (E)'}
                     </button>
                   </>
                 ) : null}
@@ -1948,7 +1948,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
           {paused && !modalOpen && !missionFinished && (
             <div className="ms-status-overlay">
               <div className="ms-status-card">
-                <h2>⏸ {isAr ? 'اللعبة متوقفة مؤقتاً' : 'Game Paused'}</h2>
+                <h2>⏸ {isAr ? 'اللعبة متوقفة مؤقتاً': 'Game Paused'}</h2>
                 <p>{pick(activeMission.briefing, lang)}</p>
                 <div className="ms-error-actions">
                   <button
@@ -1956,14 +1956,14 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                     className="btn"
                     onClick={() => setPaused(false)}
                   >
-                    ▶ {isAr ? 'استئناف اللعب' : 'Resume Game'}
+                    ▶ {isAr ? 'استئناف اللعب': 'Resume Game'}
                   </button>
                   <button
                     type="button"
                     className="btn ghost"
                     onClick={restartCurrentMission}
                   >
-                    <Icon name="refreshCw" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إعادة المهمة من البداية' : 'Restart Mission'}
+                    <Icon name="refreshCw"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إعادة المهمة من البداية': 'Restart Mission'}
                   </button>
                 </div>
               </div>
@@ -1972,14 +1972,14 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
 
           {/* Evidence Journal & Clue Chain Modal (Medical Mystery) */}
           {showEvidenceJournal && (
-            <div className="ms-dialogue-backdrop" role="dialog" aria-modal="true">
+            <div className="ms-dialogue-backdrop"role="dialog"aria-modal="true">
               <div className="ms-dialogue-modal">
                 <div className="ms-dialogue-header">
                   <div className="ms-speaker-badge">
-                    <span className="ms-speaker-avatar" aria-hidden="true"></span>
+                    <span className="ms-speaker-avatar"aria-hidden="true"></span>
                     <div>
                       <strong>
-                        {isAr ? 'سجل الأدلة ولوحة التحقيق السريري' : 'Clinical Evidence Journal & Clue Board'}
+                        {isAr ? 'سجل الأدلة ولوحة التحقيق السريري': 'Clinical Evidence Journal & Clue Board'}
                       </strong>
                       <small>{pick(activeMission.title, lang)}</small>
                     </div>
@@ -1988,7 +1988,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                     type="button"
                     className="ms-dialogue-close"
                     onClick={() => setShowEvidenceJournal(false)}
-                    aria-label={isAr ? 'إغلاق سجل الأدلة' : 'Close Evidence Journal'}
+                    aria-label={isAr ? 'إغلاق سجل الأدلة': 'Close Evidence Journal'}
                   >
  ✕
                   </button>
@@ -2003,11 +2003,11 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                       return (
                         <div
                           key={prop.id}
-                          className={`c3d-journal-node ${solved ? 'unlocked' : 'locked'}`}
+                          className={`c3d-journal-node ${solved ? 'unlocked': 'locked'}`}
                         >
                           <div className="c3d-micro-header">
                             <strong>
- {solved ? '✅' : '🔒'} {isAr ? `الدليل #${idx + 1}:` : `Clue #${idx + 1}:`}{' '}
+ {solved ? '✅': '🔒'} {isAr ? `الدليل #${idx + 1}:`: `Clue #${idx + 1}:`}{' '}
                               {pick(prop.name, lang)}
                             </strong>
                             <button
@@ -2027,12 +2027,12 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                                 : 'Inspect Now'}
                             </button>
                           </div>
-                          <div className="small" style={{ color: solved ? '#bbf7d0' : '#94a3b8' }}>
+                          <div className="small"style={{ color: solved ? '#bbf7d0': '#94a3b8'}}>
                             {solved
                               ? pick(prop.completionClueSummary, lang)
                               : isAr
                               ? `توجه إلى «${pick(prop.stationLabel, lang)}» في الغرفة ثلاثية الأبعاد لفحص هذا الدليل.`
-                              : `Walk to "${pick(prop.stationLabel, lang)}" in the 3D scene to inspect this clue.`}
+                              : `Walk to "${pick(prop.stationLabel, lang)}"in the 3D scene to inspect this clue.`}
                           </div>
                         </div>
                       );
@@ -2045,11 +2045,11 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
 
           {/* 3D Interactive Station / Prop Modal */}
           {activePropDef && (
-            <div className="ms-dialogue-backdrop" role="dialog" aria-modal="true">
+            <div className="ms-dialogue-backdrop"role="dialog"aria-modal="true">
               <div className="ms-dialogue-modal ms-prop-modal">
                 <div className="ms-dialogue-header">
                   <div className="ms-speaker-badge">
-                    <span className="ms-speaker-avatar" aria-hidden="true">
+                    <span className="ms-speaker-avatar"aria-hidden="true">
                       {activePropDef.iconEmoji}
                     </span>
                     <div>
@@ -2066,7 +2066,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                     type="button"
                     className="ms-dialogue-close"
                     onClick={() => setActivePropModalId(null)}
-                    aria-label={isAr ? 'إغلاق النافذة' : 'Close station modal'}
+                    aria-label={isAr ? 'إغلاق النافذة': 'Close station modal'}
                   >
  ✕
                   </button>
@@ -2121,7 +2121,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                             className="c3d-hint-btn"
                             onClick={() => setShowStepHint((h) => !h)}
                           >
-                            <Icon name="lightbulb" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
+                            <Icon name="lightbulb"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
                             {showStepHint
                               ? isAr
                                 ? 'إخفاء التلميح'
@@ -2160,7 +2160,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                       ) : (
                         <div
                           className={`ms-feedback-box ${
-                            propFeedback.isCorrect ? 'optimal' : 'caution'
+                            propFeedback.isCorrect ? 'optimal': 'caution'
                           }`}
                         >
                           <div className="ms-feedback-title">
@@ -2169,8 +2169,8 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
  ? '✅ استنتاج علمي سليم!'
  : '✅ Correct Evidence Analysis!'
                               : isAr
-                              ? ' إجابة غير دقيقة — راجع الدليل وحاول مجدداً'
-                              : ' Not Quite — Review the Clue & Try Again'}
+                              ? 'إجابة غير دقيقة — راجع الدليل وحاول مجدداً'
+                              : 'Not Quite — Review the Clue & Try Again'}
                           </div>
                           <p className="ms-feedback-text">{propFeedback.text}</p>
                           <button
@@ -2201,11 +2201,11 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
 
           {/* Branching NPC Dialogue Modal */}
           {dialogueOpen && activeSpeaker && config.npcs[activeSpeaker] && !activePropDef && (
-            <div className="ms-dialogue-backdrop" role="dialog" aria-modal="true">
+            <div className="ms-dialogue-backdrop"role="dialog"aria-modal="true">
               <div className="ms-dialogue-modal">
                 <div className="ms-dialogue-header">
                   <div className="ms-speaker-badge">
-                    <span className="ms-speaker-avatar" aria-hidden="true">
+                    <span className="ms-speaker-avatar"aria-hidden="true">
                       {config.npcs[activeSpeaker].avatarEmoji}
                     </span>
                     <div>
@@ -2217,7 +2217,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                     type="button"
                     className="ms-dialogue-close"
                     onClick={() => setDialogueOpen(false)}
-                    aria-label={isAr ? 'إغلاق الحوار' : 'Close dialogue'}
+                    aria-label={isAr ? 'إغلاق الحوار': 'Close dialogue'}
                   >
  ✕
                   </button>
@@ -2239,7 +2239,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                           ? 'يرجى فحص المحطات التفاعلية التالية في الغرفة ثلاثية الأبعاد قبل إتمام هذه الخطوة:'
                           : 'Please inspect and solve the following 3D stations before finalizing this step:'}
                       </p>
-                      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '8px' }}>
+                      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '8px'}}>
                         {levelInteractiveProps
                           .filter((p) => !solvedPropIds.includes(p.id))
                           .map((p) => (
@@ -2259,7 +2259,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                       className="btn ghost"
                       onClick={() => setDialogueOpen(false)}
                     >
-                      {isAr ? 'العودة للمشهد ثلاثي الأبعاد' : 'Back to 3D Scene'}
+                      {isAr ? 'العودة للمشهد ثلاثي الأبعاد': 'Back to 3D Scene'}
                     </button>
                   </div>
                 ) : currentNode && currentNode.targetNpc === activeSpeaker ? (
@@ -2269,7 +2269,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                     {!pendingFeedback ? (
                       <div className="ms-choices-list">
                         <div className="ms-choices-prompt">
-                          {isAr ? 'اختر القرار المناسب:' : 'Select your response / decision:'}
+                          {isAr ? 'اختر القرار المناسب:': 'Select your response / decision:'}
                         </div>
                         {currentNode.choices.map((ch, idx) => (
                           <button
@@ -2292,17 +2292,17 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
  : '✅ Optimal Evidence-Based Decision'
                             : pendingFeedback.choice.quality === 'caution'
                             ? isAr
- ? '⚠️ تنبيه — يحتاج لمراجعة أدق'
- : '⚠️ Caution — Needs Refinement'
+ ? '⚠ تنبيه — يحتاج لمراجعة أدق'
+ : '⚠ Caution — Needs Refinement'
                             : isAr
- ? ' إجراء غير آمن — راجع السبب العلمي!'
- : ' Unsafe Action — Review Rationale Carefully'}
+ ? 'إجراء غير آمن — راجع السبب العلمي!'
+ : 'Unsafe Action — Review Rationale Carefully'}
                         </div>
                         <p className="ms-feedback-text">
                           {pick(pendingFeedback.choice.immediateFeedback, lang)}
                         </p>
                         <p className="ms-feedback-rationale">
-                          <strong>{isAr ? 'التفسير العلمي:' : 'Educational Rationale:'}</strong>{' '}
+                          <strong>{isAr ? 'التفسير العلمي:': 'Educational Rationale:'}</strong>{' '}
                           {pick(pendingFeedback.choice.rationale, lang)}
                         </p>
                         <button
@@ -2328,10 +2328,10 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                     </p>
                     {currentNode && config.npcs[currentNode.targetNpc] && (
                       <div className="ms-redirect-hint">
-                        <strong> {isAr ? 'توجيه المهمة الحالية:' : 'Current Step Guidance:'}</strong>
+                        <strong> {isAr ? 'توجيه المهمة الحالية:': 'Current Step Guidance:'}</strong>
                         <p>{pick(currentNode.objectiveHint, lang)}</p>
                         <p className="small">
-                          {isAr ? 'توجه في الغرفة ثلاثية الأبعاد إلى: ' : 'Walk in the 3D scene to: '}
+                          {isAr ? 'توجه في الغرفة ثلاثية الأبعاد إلى: ': 'Walk in the 3D scene to: '}
                           <b>{pick(config.npcs[currentNode.targetNpc].name, lang)}</b> (
                           {pick(config.npcs[currentNode.targetNpc].stationLabel, lang)})
                         </p>
@@ -2342,7 +2342,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                       className="btn"
                       onClick={() => setDialogueOpen(false)}
                     >
-                      {isAr ? 'حسناً، سأتوجه إلى هناك' : 'Got it, walking there now'}
+                      {isAr ? 'حسناً، سأتوجه إلى هناك': 'Got it, walking there now'}
                     </button>
                   </div>
                 )}
@@ -2352,13 +2352,13 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
 
           {/* End-of-Mission Debrief & Progressive Unlock Modal */}
           {missionFinished && (
-            <div className="ms-dialogue-backdrop" role="dialog" aria-modal="true">
+            <div className="ms-dialogue-backdrop"role="dialog"aria-modal="true">
               <div className="ms-dialogue-modal ms-summary-modal">
                 <div className="ms-summary-header">
                   <span className="ms-summary-icon">{activeMission.badgeIcon}</span>
                   <div>
                     <span className="badge approved">
- {isAr ? 'اكتملت المهمة بنجاح ✓' : 'Mission Completed Successfully ✓'}
+ {isAr ? 'اكتملت المهمة بنجاح ✓': 'Mission Completed Successfully ✓'}
                     </span>
                     <h2>{pick(activeMission.title, lang)}</h2>
                   </div>
@@ -2374,7 +2374,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                           : '3D Stations & Evidence Completed:'}
                       </strong>
                       {levelInteractiveProps.map((p) => (
-                        <p key={p.id} style={{ marginTop: '4px' }}>
+                        <p key={p.id} style={{ marginTop: '4px'}}>
                           {p.iconEmoji} {pick(p.completionClueSummary, lang)}
                         </p>
                       ))}
@@ -2383,28 +2383,28 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
 
                   <div className="ms-summary-section safe-action">
                     <strong>
-                      <Icon name="shieldCheck" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'الممارسة الآمنة المطبقة:' : 'Safe Practice Demonstrated:'}
+                      <Icon name="shieldCheck"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'الممارسة الآمنة المطبقة:': 'Safe Practice Demonstrated:'}
                     </strong>
                     <p>{pick(activeMission.safeActionDemonstrated, lang)}</p>
                   </div>
 
                   <div className="ms-summary-section takeaway">
                     <strong>
-                      <Icon name="lightbulb" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'الخلاصة التثقيفية:' : 'Key Educational Takeaway:'}
+                      <Icon name="lightbulb"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'الخلاصة التثقيفية:': 'Key Educational Takeaway:'}
                     </strong>
                     <p>{pick(activeMission.educationalTakeaway, lang)}</p>
                   </div>
 
                   <div className="ms-summary-section escalation">
                     <strong>
-                      <Icon name="hospital" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'حدود الأمان والتصعيد الطبي:' : 'Safety & Clinical Escalation:'}
+                      <Icon name="hospital"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'حدود الأمان والتصعيد الطبي:': 'Safety & Clinical Escalation:'}
                     </strong>
                     <p>{pick(activeMission.escalationGuidance, lang)}</p>
                   </div>
 
                   <div className="ms-decisions-review">
                     <strong>
-                      <Icon name="clipboardList" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'مراجعة قراراتك:' : 'Decision Debrief:'}
+                      <Icon name="clipboardList"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'مراجعة قراراتك:': 'Decision Debrief:'}
                     </strong>
                     <ul className="ms-decision-list">
                       {decisionLog.map((item, idx) => (
@@ -2414,7 +2414,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                               {item.choice.quality === 'optimal'
  ? '✅'
                                 : item.choice.quality === 'caution'
- ? '⚠️'
+ ? '⚠'
  : ''}{' '}
                               <b>
                                 {config.npcs[item.speaker]
@@ -2432,11 +2432,11 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                   </div>
 
                   <div className="ms-sources-box">
-                    <strong> {isAr ? 'المصادر المرجعية:' : 'Evidence-Based References:'}</strong>
+                    <strong> {isAr ? 'المصادر المرجعية:': 'Evidence-Based References:'}</strong>
                     <ul>
                       {activeMission.sources.map((src, i) => (
                         <li key={i}>
-                          <a href={src.url} target="_blank" rel="noopener noreferrer">
+                          <a href={src.url} target="_blank"rel="noopener noreferrer">
                             {src.title} ({src.publisher}) ↗
                           </a>
                         </li>
@@ -2451,7 +2451,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                     className="btn ghost"
                     onClick={restartCurrentMission}
                   >
-                    <Icon name="refreshCw" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إعادة لعب هذه المهمة' : 'Replay Mission'}
+                    <Icon name="refreshCw"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إعادة لعب هذه المهمة': 'Replay Mission'}
                   </button>
 
                   {(() => {
@@ -2461,7 +2461,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                         <button
                           type="button"
                           className="btn"
-                          style={{ background: '#0284c7', borderColor: '#0284c7' }}
+                          style={{ background: '#0284c7', borderColor: '#0284c7'}}
                           onClick={() => startMission(nextM.id, true)}
                         >
  🔓{' '}
@@ -2477,7 +2477,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                         className="btn"
                         onClick={() => setShowMissionDrawer(true)}
                       >
- 🗺️ {isAr ? 'استعراض قائمة المهام' : 'Open Mission Map'}
+ 🗺 {isAr ? 'استعراض قائمة المهام': 'Open Mission Map'}
                       </button>
                     );
                   })()}
@@ -2637,7 +2637,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                 />
               </div>
               <span className="ms-joy-caption">
-                {isAr ? 'عصا التحرك 3D' : 'Move Avatar'}
+                {isAr ? 'عصا التحرك 3D': 'Move Avatar'}
               </span>
             </div>
 
@@ -2667,12 +2667,12 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                   camPitchRef.current = 0.52;
                 }}
               >
- 🎥 {isAr ? 'الكاميرا' : 'Reset Cam'}
+ 🎥 {isAr ? 'الكاميرا': 'Reset Cam'}
               </button>
 
               <button
                 type="button"
-                className={`ms-interact-btn ${nearestNpc || nearestPropDef ? 'ready' : ''}`}
+                className={`ms-interact-btn ${nearestNpc || nearestPropDef ? 'ready': ''}`}
                 disabled={(!nearestNpc && !nearestPropDef) || modalOpen || missionFinished}
                 onClick={handleInteract}
               >
@@ -2703,7 +2703,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
         <section className="ms-session-bar">
           <div className="ms-badges-row">
             <strong>
-              <Icon name="star" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
+              <Icon name="star"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
               {isAr
                 ? `أوسمة المهام (${completedCount}/${totalMissions}):`
                 : `Mission Badges (${completedCount}/${totalMissions}):`}
@@ -2713,7 +2713,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
               return (
                 <span
                   key={m.id}
-                  className={`ms-badge-chip ${earned ? 'earned' : ''}`}
+                  className={`ms-badge-chip ${earned ? 'earned': ''}`}
                   title={pick(m.title, lang)}
                 >
                   <span>{m.badgeIcon}</span>
@@ -2727,20 +2727,20 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
 
           <p className="ms-medical-disclaimer">
             {isAr
- ? `⚠️ تنبيه تعليمي وطبي هام: جميع الحالات والمرضى ونتائج المزارع في هذه اللعبة خيالية تماماً ومصممة للتوعية فقط. لا تُستخدم هذه اللعبة للتشخيص أو وصف المضادات الحيوية أو تحديد الجرعات أو تأخير الرعاية الطبية الطارئة. ${
-                  uid ? 'يُحفظ تقدمك سحابياً في حسابك' : 'يُحفظ تقدمك محلياً على هذا الجهاز'
+ ? `⚠ تنبيه تعليمي وطبي هام: جميع الحالات والمرضى ونتائج المزارع في هذه اللعبة خيالية تماماً ومصممة للتوعية فقط. لا تُستخدم هذه اللعبة للتشخيص أو وصف المضادات الحيوية أو تحديد الجرعات أو تأخير الرعاية الطبية الطارئة. ${
+                  uid ? 'يُحفظ تقدمك سحابياً في حسابك': 'يُحفظ تقدمك محلياً على هذا الجهاز'
                 } دون أي بيانات صحية شخصية.`
- : `⚠️ Important Educational & Safety Notice: All patients, organisms, and laboratory reports in this 3D game are 100% fictional and for educational awareness only. Never use this game to diagnose, prescribe antibiotics, determine dosages, or delay emergency medical care. Progress is ${
-                  uid ? 'synced to your cloud account' : 'stored locally on this device'
+ : `⚠ Important Educational & Safety Notice: All patients, organisms, and laboratory reports in this 3D game are 100% fictional and for educational awareness only. Never use this game to diagnose, prescribe antibiotics, determine dosages, or delay emergency medical care. Progress is ${
+                  uid ? 'synced to your cloud account': 'stored locally on this device'
                 } with zero personal health data.`}
           </p>
         </section>
 
         {confirmExit && (
-          <div className="bh-confirm" role="alertdialog" aria-modal="true">
+          <div className="bh-confirm"role="alertdialog"aria-modal="true">
             <div className="bh-confirm-card">
               <h2 className="bh-confirm-title">
-                {isAr ? 'الخروج من اللعبة؟' : 'Exit the 3D Game?'}
+                {isAr ? 'الخروج من اللعبة؟': 'Exit the 3D Game?'}
               </h2>
               <p>
                 {isAr
@@ -2752,14 +2752,14 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
                 className="bh-btn bh-btn-primary"
                 onClick={() => setConfirmExit(false)}
               >
-                {isAr ? 'متابعة اللعب' : 'Continue Playing'}
+                {isAr ? 'متابعة اللعب': 'Continue Playing'}
               </button>
               <button
                 type="button"
                 className="bh-btn bh-btn-danger"
                 onClick={handleConfirmExit}
               >
-                {isAr ? 'الخروج لمركز الألعاب' : 'Exit to Game Center'}
+                {isAr ? 'الخروج لمركز الألعاب': 'Exit to Game Center'}
               </button>
             </div>
           </div>
@@ -2767,7 +2767,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
       </div>
 
       {!gaming.active && (
-        <div style={{ marginTop: '16px' }}>
+        <div style={{ marginTop: '16px'}}>
           <Disclaimer compact />
         </div>
       )}
@@ -2780,7 +2780,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
 // ════════════════════════════════════════════════════════════════════════════════════════════
 
 type GateState =
-  | { status: 'loading' }
+  | { status: 'loading'}
   | {
       status: 'ready';
       uid: string | null;
@@ -2796,12 +2796,12 @@ export default function Cartoon3DGameShell({ config }: { config: Cartoon3DGameCo
   const { user, loading: authLoading } = useAuth();
   const uid = cloudProgressAvailable() && user ? user.uid : null;
 
-  const [gate, setGate] = useState<GateState>({ status: 'loading' });
+  const [gate, setGate] = useState<GateState>({ status: 'loading'});
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (authLoading) {
-      setGate({ status: 'loading' });
+      setGate({ status: 'loading'});
       return;
     }
 
@@ -2817,7 +2817,7 @@ export default function Cartoon3DGameShell({ config }: { config: Cartoon3DGameCo
     }
 
     let cancelled = false;
-    setGate({ status: 'loading' });
+    setGate({ status: 'loading'});
     const cache = readUidCache(uid, config.gameId);
 
     withTimeout(readCloudProgress(uid, config.gameId), CLOUD_LOAD_TIMEOUT_MS)
@@ -2860,26 +2860,26 @@ export default function Cartoon3DGameShell({ config }: { config: Cartoon3DGameCo
   }
 
   return (
-    <main className="wrap ms-page" dir={isAr ? 'rtl' : 'ltr'}>
+    <main className="wrap ms-page"dir={isAr ? 'rtl': 'ltr'}>
       <div className="card ms-wrapper ms-gate">
-        {gate.status === 'loading' ? (
-          <div className="ms-gate-card" role="status">
-            <div className="ms-spinner" aria-hidden="true">
+        {gate.status === 'loading'? (
+          <div className="ms-gate-card"role="status">
+            <div className="ms-spinner"aria-hidden="true">
               {config.gameIcon}
             </div>
-            <h2>{isAr ? 'جارٍ تحميل تقدمك السحابي...' : 'Loading your cloud progress...'}</h2>
+            <h2>{isAr ? 'جارٍ تحميل تقدمك السحابي...': 'Loading your cloud progress...'}</h2>
           </div>
         ) : (
-          <div className="ms-gate-card" role="alert">
-            <h2>{isAr ? 'تعذّر تحميل تقدمك من الحساب' : "Couldn't load your saved progress"}</h2>
+          <div className="ms-gate-card"role="alert">
+            <h2>{isAr ? 'تعذّر تحميل تقدمك من الحساب': "Couldn't load your saved progress"}</h2>
             <p>
               {isAr
                 ? 'تأكد من اتصالك بالإنترنت ثم أعد المحاولة، أو تابع بالنسخة المحفوظة على هذا الجهاز دون فقدان أي بيانات.'
                 : 'Check your connection and try again, or continue with the copy saved on this device without losing any progress.'}
             </p>
             <div className="ms-error-actions">
-              <button type="button" className="btn" onClick={() => setAttempt((n) => n + 1)}>
-                {isAr ? 'إعادة المحاولة' : 'Try again'}
+              <button type="button"className="btn"onClick={() => setAttempt((n) => n + 1)}>
+                {isAr ? 'إعادة المحاولة': 'Try again'}
               </button>
               <button
                 type="button"
@@ -2894,10 +2894,10 @@ export default function Cartoon3DGameShell({ config }: { config: Cartoon3DGameCo
                   })
                 }
               >
-                {isAr ? 'المتابعة بنسخة هذا الجهاز' : 'Continue with this device'}
+                {isAr ? 'المتابعة بنسخة هذا الجهاز': 'Continue with this device'}
               </button>
-              <Link className="btn ghost" to="/games">
-                {isAr ? 'العودة لمركز الألعاب' : 'Back to Game Center'}
+              <Link className="btn ghost"to="/games">
+                {isAr ? 'العودة لمركز الألعاب': 'Back to Game Center'}
               </Link>
             </div>
           </div>

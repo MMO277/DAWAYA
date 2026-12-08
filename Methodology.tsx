@@ -356,7 +356,7 @@ export default function Methodology() {
 
   const filteredSources = useMemo(() => {
     return ALL_WEBSITE_SOURCES.filter((item) => {
-      const matchCat = selectedCat === 'all' || item.category === selectedCat;
+      const matchCat = selectedCat === 'all'|| item.category === selectedCat;
       if (!matchCat) return false;
       if (!searchQ.trim()) return true;
       const hay = `${item.title} ${item.apaCitation} ${item.summaryAr} ${item.summaryEn} ${item.usedInPagesAr} ${item.usedInPagesEn}`.toLowerCase();
@@ -372,16 +372,16 @@ export default function Methodology() {
   };
 
   const categories: { id: SourceCategoryId; icon: string; ar: string; en: string }[] = [
-    { id: 'all', icon: '📚', ar: 'كل مصادر الموقع (17 مرجعاً قياسياً)', en: 'All Website References (17)' },
-    { id: 'nursing', icon: '🩺', ar: 'مراجع التمريض والروشتة الخضراء', en: 'Nursing & Green Prescription' },
-    { id: 'egypt_who', icon: '🇪🇬', ar: 'هيئة الدواء المصرية و WHO AWaRe', en: 'EDA Egypt & WHO AWaRe' },
-    { id: 'pharmacology', icon: '💊', ar: 'الفارماكولوجي والكلى والتداخلات', en: 'Pharmacology, Renal & Interactions' },
-    { id: 'peds_allergy', icon: '👶', ar: 'الأطفال، الحساسية، والتخلص الآمن', en: 'Pediatrics, Allergy & Disposal' },
-    { id: 'games_research', icon: '🔬', ar: 'منهجية البحث والمحاكاة 3D', en: 'KAP Research & 3D Simulation' },
+ { id: 'all', icon: '', ar: 'كل مصادر الموقع (17 مرجعاً قياسياً)', en: 'All Website References (17)'},
+ { id: 'nursing', icon: '', ar: 'مراجع التمريض والروشتة الخضراء', en: 'Nursing & Green Prescription'},
+    { id: 'egypt_who', icon: '🇪🇬', ar: 'هيئة الدواء المصرية و WHO AWaRe', en: 'EDA Egypt & WHO AWaRe'},
+ { id: 'pharmacology', icon: '', ar: 'الفارماكولوجي والكلى والتداخلات', en: 'Pharmacology, Renal & Interactions'},
+ { id: 'peds_allergy', icon: '', ar: 'الأطفال، الحساسية، والتخلص الآمن', en: 'Pediatrics, Allergy & Disposal'},
+ { id: 'games_research', icon: '', ar: 'منهجية البحث والمحاكاة 3D', en: 'KAP Research & 3D Simulation'},
   ];
 
   return (
-    <main className="wrap stack" dir={isAr ? 'rtl' : 'ltr'} style={{ paddingBottom: '48px', gap: '20px' }}>
+    <main className="wrap stack"dir={isAr ? 'rtl': 'ltr'} style={{ paddingBottom: '48px', gap: '20px'}}>
       {/* Hero Banner */}
       <section
         className="card"
@@ -393,8 +393,8 @@ export default function Methodology() {
           borderBottom: '4px solid #14b8a6',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '14px' }}>
-          <div style={{ maxWidth: '780px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '14px'}}>
+          <div style={{ maxWidth: '780px'}}>
             <span
               style={{
                 background: '#14b8a6',
@@ -405,16 +405,16 @@ export default function Methodology() {
                 fontWeight: 900,
               }}
             >
-              📚 {tr(lang, 'موسوعة المصادر والمراجع العلمية للموقع بالكامل (APA 7th Edition)', 'COMPLETE WEBSITE SCIENTIFIC REFERENCES & APA BIBLIOGRAPHY')}
+ {tr(lang, 'موسوعة المصادر والمراجع العلمية للموقع بالكامل (APA 7th Edition)', 'COMPLETE WEBSITE SCIENTIFIC REFERENCES & APA BIBLIOGRAPHY')}
             </span>
-            <h1 style={{ margin: '10px 0 6px', color: '#fff', fontSize: '1.75rem' }}>
+            <h1 style={{ margin: '10px 0 6px', color: '#fff', fontSize: '1.75rem'}}>
               {tr(
                 lang,
                 'المصادر والمراجع العلمية والتمريضية المعتمدة لجميع أقسام المنصة',
                 'Official Nursing, Clinical & Regulatory References for All Platform Modules'
               )}
             </h1>
-            <p className="small" style={{ margin: 0, color: '#cbd5e1', lineHeight: 1.65 }}>
+            <p className="small"style={{ margin: 0, color: '#cbd5e1', lineHeight: 1.65 }}>
               {tr(
                 lang,
                 'توثيق أكاديمي شامل يربط كل أداة، حاسبة، إجراء تمريضي، وبطاقة دواء داخل الموقع بمصدره العلمي المعتمد من الكتب التمريضية القياسية (Perry & Potter و Brunner & Suddarth) ومنظمة الصحة العالمية (WHO AWaRe) وهيئة الدواء المصرية (EDA).',
@@ -427,7 +427,7 @@ export default function Methodology() {
             type="button"
             onClick={handleCopyAllApa}
             style={{
-              background: copiedApa ? '#10b981' : '#ffffff',
+              background: copiedApa ? '#10b981': '#ffffff',
               color: '#0f172a',
               border: 'none',
               borderRadius: '12px',
@@ -439,8 +439,8 @@ export default function Methodology() {
             }}
           >
             {copiedApa
-              ? tr(lang, '✓ تم نسخ جميع المراجع بصيغة APA!', '✓ Copied All APA Citations!')
-              : tr(lang, '📋 نسخ قائمة المراجع الكاملة (APA)', '📋 Copy Full APA Bibliography')}
+ ? tr(lang, '✓ تم نسخ جميع المراجع بصيغة APA!', '✓ Copied All APA Citations!')
+ : tr(lang, 'نسخ قائمة المراجع الكاملة (APA)', 'Copy Full APA Bibliography')}
           </button>
         </div>
 
@@ -453,28 +453,28 @@ export default function Methodology() {
             marginTop: '18px',
           }}
         >
-          <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)' }}>
-            <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#5eead4' }}>{ALL_WEBSITE_SOURCES.length}</div>
-            <div className="small" style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'مرجعاً علمياً وتمريضياً قياسياً', 'Core Textbooks & Official Guidelines')}</div>
+          <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
+            <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#5eead4'}}>{ALL_WEBSITE_SOURCES.length}</div>
+            <div className="small"style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'مرجعاً علمياً وتمريضياً قياسياً', 'Core Textbooks & Official Guidelines')}</div>
           </div>
-          <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)' }}>
-            <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#38bdf8' }}>100%</div>
-            <div className="small" style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'توثيق بصيغة APA 7th القياسية', 'Standardized APA 7th Citations')}</div>
+          <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
+            <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#38bdf8'}}>100%</div>
+            <div className="small"style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'توثيق بصيغة APA 7th القياسية', 'Standardized APA 7th Citations')}</div>
           </div>
-          <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)' }}>
-            <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#fbbf24' }}>74 / 267 / 26,572</div>
-            <div className="small" style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'مادة فعالة وعبوة موثقة بالمصادر', 'Verified Ingredients & EDA Packs')}</div>
+          <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
+            <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#fbbf24'}}>74 / 267 / 26,572</div>
+            <div className="small"style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'مادة فعالة وعبوة موثقة بالمصادر', 'Verified Ingredients & EDA Packs')}</div>
           </div>
-          <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)' }}>
-            <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#a78bfa' }}>18+</div>
-            <div className="small" style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'أداة إكلينيكية وتمريضية مغطاة', 'Clinical & Nursing Tools Covered')}</div>
+          <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
+            <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#a78bfa'}}>18+</div>
+            <div className="small"style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'أداة إكلينيكية وتمريضية مغطاة', 'Clinical & Nursing Tools Covered')}</div>
           </div>
         </div>
       </section>
 
       {/* Filter & Search Bar */}
-      <section className="card" style={{ borderRadius: '18px', padding: '18px' }}>
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
+      <section className="card"style={{ borderRadius: '18px', padding: '18px'}}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px'}}>
           {categories.map((cat) => {
             const active = selectedCat === cat.id;
             return (
@@ -483,9 +483,9 @@ export default function Methodology() {
                 type="button"
                 onClick={() => setSelectedCat(cat.id)}
                 style={{
-                  background: active ? '#0d9488' : '#f1f5f9',
-                  color: active ? '#ffffff' : '#0f172a',
-                  border: active ? '1.5px solid #0d9488' : '1px solid #cbd5e1',
+                  background: active ? '#0d9488': '#f1f5f9',
+                  color: active ? '#ffffff': '#0f172a',
+                  border: active ? '1.5px solid #0d9488': '1px solid #cbd5e1',
                   borderRadius: '99px',
                   padding: '8px 14px',
                   fontSize: '0.84rem',
@@ -520,7 +520,7 @@ export default function Methodology() {
       </section>
 
       {/* Detailed Reference Cards */}
-      <section className="stack" style={{ gap: '14px' }}>
+      <section className="stack"style={{ gap: '14px'}}>
         {filteredSources.map((src, idx) => (
           <article
             key={src.id}
@@ -532,9 +532,9 @@ export default function Methodology() {
               boxShadow: '0 6px 18px rgba(15, 23, 42, 0.04)',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '10px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap'}}>
                   <span
                     style={{
                       background: `${src.color}18`,
@@ -560,10 +560,10 @@ export default function Methodology() {
                       border: '1px solid #cbd5e1',
                     }}
                   >
-                    📍 {tr(lang, 'مستخدم في:', 'Used in:')} {isAr ? src.usedInPagesAr : src.usedInPagesEn}
+ {tr(lang, 'مستخدم في:', 'Used in:')} {isAr ? src.usedInPagesAr : src.usedInPagesEn}
                   </Link>
                 </div>
-                <h3 style={{ margin: '8px 0 4px', fontSize: '1.18rem', color: '#0f172a', direction: 'ltr', textAlign: isAr ? 'right' : 'left' }}>
+                <h3 style={{ margin: '8px 0 4px', fontSize: '1.18rem', color: '#0f172a', direction: 'ltr', textAlign: isAr ? 'right': 'left'}}>
                   {src.title}
                 </h3>
               </div>
@@ -575,11 +575,11 @@ export default function Methodology() {
                 className="btn small ghost"
                 style={{ fontWeight: 800, flexShrink: 0 }}
               >
-                🔗 {tr(lang, 'المصدر الرسمي ↗', 'Official Link ↗')}
+ {tr(lang, 'المصدر الرسمي ↗', 'Official Link ↗')}
               </a>
             </div>
 
-            <p className="small" style={{ margin: '0 0 10px', color: '#1e293b', lineHeight: 1.65, fontSize: '0.92rem' }}>
+            <p className="small"style={{ margin: '0 0 10px', color: '#1e293b', lineHeight: 1.65, fontSize: '0.92rem'}}>
               {isAr ? src.summaryAr : src.summaryEn}
             </p>
 
@@ -597,16 +597,16 @@ export default function Methodology() {
                 textAlign: 'left',
               }}
             >
-              <b style={{ color: '#0f766e' }}>APA 7th Citation:</b> {src.apaCitation}
+              <b style={{ color: '#0f766e'}}>APA 7th Citation:</b> {src.apaCitation}
             </div>
           </article>
         ))}
       </section>
 
       {/* Quick Mapping Table: Website Page -> Scientific Source */}
-      <section className="card" style={{ borderRadius: '20px', padding: '22px', borderTop: '4px solid #0f172a' }}>
-        <h2 style={{ margin: '0 0 12px', fontSize: '1.28rem', color: '#0f172a' }}>
-          🗺️ {tr(lang, 'خريطة ربط أقسام الموقع بمصادرها العلمية (Quick Page-to-Reference Map)', 'Website Module-to-Reference Mapping Table')}
+      <section className="card"style={{ borderRadius: '20px', padding: '22px', borderTop: '4px solid #0f172a'}}>
+        <h2 style={{ margin: '0 0 12px', fontSize: '1.28rem', color: '#0f172a'}}>
+ 🗺 {tr(lang, 'خريطة ربط أقسام الموقع بمصادرها العلمية (Quick Page-to-Reference Map)', 'Website Module-to-Reference Mapping Table')}
         </h2>
         <div className="table-wrap">
           <table className="table">
@@ -619,44 +619,44 @@ export default function Methodology() {
             </thead>
             <tbody>
               <tr>
-                <td><b>🌿 {tr(lang, 'الروشتة الخضراء والإجراءات التمريضية', 'Green Prescription & Nursing Procedures')}</b></td>
+ <td><b> {tr(lang, 'الروشتة الخضراء والإجراءات التمريضية', 'Green Prescription & Nursing Procedures')}</b></td>
                 <td>Perry &amp; Potter (10th Ed.) • Brunner &amp; Suddarth (15th Ed.) • Kozier &amp; Erb • NICE NG15</td>
-                <td><Link to="/green-prescription" className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
+                <td><Link to="/green-prescription"className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
               </tr>
               <tr>
-                <td><b>💊 {tr(lang, 'السجل الدوائي المصري (74 مادة / 267 عبوة)', 'Egyptian Drug Registry (74 / 267 / 26,572 Packs)')}</b></td>
+ <td><b> {tr(lang, 'السجل الدوائي المصري (74 مادة / 267 عبوة)', 'Egyptian Drug Registry (74 / 267 / 26,572 Packs)')}</b></td>
                 <td>WHO AWaRe Antibiotic Book (2023) • Egyptian Drug Authority (EDA) • WHOCC ATC Index</td>
-                <td><Link to="/medicines" className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
+                <td><Link to="/medicines"className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
               </tr>
               <tr>
-                <td><b>🩺 {tr(lang, 'وضع الممارس الصحي (PK/PD & CrCl Renal)', 'Doctor Clinical Pro Mode (PK/PD & CrCl)')}</b></td>
+ <td><b> {tr(lang, 'وضع الممارس الصحي (PK/PD & CrCl Renal)', 'Doctor Clinical Pro Mode (PK/PD & CrCl)')}</b></td>
                 <td>The Sanford Guide to Antimicrobial Therapy (54th Ed.) • IDSA Guidelines • Goodman &amp; Gilman</td>
-                <td><Link to="/medicines" className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
+                <td><Link to="/medicines"className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
               </tr>
               <tr>
-                <td><b>📡 {tr(lang, 'رادار الروشتة 24 ساعة وفاحص التداخلات', 'Prescription Radar 24h & Interactions')}</b></td>
+ <td><b> {tr(lang, 'رادار الروشتة 24 ساعة وفاحص التداخلات', 'Prescription Radar 24h & Interactions')}</b></td>
                 <td>British National Formulary (BNF 86) • Stockley’s Drug Interactions • Lexicomp</td>
-                <td><Link to="/prescription-radar" className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
+                <td><Link to="/prescription-radar"className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
               </tr>
               <tr>
-                <td><b>🛡️ {tr(lang, 'مصفوفة الحساسية المتصالبة (R1 Matrix)', 'Beta-Lactam Allergy Cross-Reactivity')}</b></td>
+ <td><b> {tr(lang, 'مصفوفة الحساسية المتصالبة (R1 Matrix)', 'Beta-Lactam Allergy Cross-Reactivity')}</b></td>
                 <td>AAAAI / ACAAI 2022 Drug Allergy Practice Parameter (R1 Side-Chain Structural Matrix)</td>
-                <td><Link to="/allergy-checker" className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
+                <td><Link to="/allergy-checker"className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
               </tr>
               <tr>
-                <td><b>👶 {tr(lang, 'حاسبة شراب الأطفال ومحاكي السرنجة', 'Pediatric Dosage & Syringe Simulator')}</b></td>
+ <td><b> {tr(lang, 'حاسبة شراب الأطفال ومحاكي السرنجة', 'Pediatric Dosage & Syringe Simulator')}</b></td>
                 <td>BNF for Children (BNFC) • Johns Hopkins Harriet Lane Handbook (23rd Ed.)</td>
-                <td><Link to="/pediatric-helper" className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
+                <td><Link to="/pediatric-helper"className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
               </tr>
               <tr>
-                <td><b>🚨 {tr(lang, 'مختبر مخاطر «حقنة البرد الثلاثية 3×1»', '3-in-1 Cold Shot Cocktail Hazard Lab')}</b></td>
+ <td><b> {tr(lang, 'مختبر مخاطر «حقنة البرد الثلاثية 3×1»', '3-in-1 Cold Shot Cocktail Hazard Lab')}</b></td>
                 <td>Egyptian Drug Authority (EDA) &amp; Ministry of Health Official Warnings • WHO Viral Guidance</td>
-                <td><Link to="/cold-shot-warning" className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
+                <td><Link to="/cold-shot-warning"className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
               </tr>
               <tr>
-                <td><b>🏥 {tr(lang, 'أكاديمية التمريض ومحاكي المستشفى 3D', 'Nurse Academy & 3D Hospital Simulator')}</b></td>
+ <td><b> {tr(lang, 'أكاديمية التمريض ومحاكي المستشفى 3D', 'Nurse Academy & 3D Hospital Simulator')}</b></td>
                 <td>Perry &amp; Potter Clinical Nursing Skills • Surviving Sepsis Campaign • INACSL Simulation Standards</td>
-                <td><Link to="/nurse-academy" className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
+                <td><Link to="/nurse-academy"className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
               </tr>
             </tbody>
           </table>

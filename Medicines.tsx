@@ -58,7 +58,7 @@ type ViewTab =
   | 'commercial_registry'
   | 'clinical_monographs'
   | 'audit_importer';
-type SortOption = 'relevance' | 'name' | 'price_asc' | 'price_desc' | 'verified_first';
+type SortOption = 'relevance'| 'name'| 'price_asc'| 'price_desc'| 'verified_first';
 
 export default function Medicines() {
   const { state: commerceState, updateState: updateCommerce } = useDawayaCommerce();
@@ -68,7 +68,7 @@ export default function Medicines() {
       const ex = prev.cart.find((c) => c.cartKey === cartKey);
       const nextCart = ex
         ? prev.cart.map((c) => (c.cartKey === cartKey ? { ...c, qty: c.qty + 1 } : c))
-        : [...prev.cart, { cartKey, medId, medName, unit: 'box' as const, qty: 1, customBoxPrice: price && price > 0 ? price : 50 }];
+        : [...prev.cart, { cartKey, medId, medName, unit: 'box'as const, qty: 1, customBoxPrice: price && price > 0 ? price : 50 }];
       return { ...prev, cart: nextCart };
     });
   };
@@ -77,7 +77,7 @@ export default function Medicines() {
   const isAr = lang === 'ar';
   const { isProMode, setProMode } = useClinicalProMode();
   const { user, role } = useAuth();
-  const canEditLive = role === 'owner' || role === 'admin' || role === 'reviewer' || role === 'editor';
+  const canEditLive = role === 'owner'|| role === 'admin'|| role === 'reviewer'|| role === 'editor';
   const { products: liveCatalogProducts } = useLiveDrugCatalog();
   const { profile, setProfile } = useSyncedHealthProfile();
   const { indexItems, loaded: fullDbLoaded, totalCount, importReport } = useDawayaDrugDatabase();
@@ -151,8 +151,8 @@ export default function Medicines() {
   const [selectedIngFilter, setSelectedIngFilter] = useState<string>('all');
   const [selectedFormFilter, setSelectedFormFilter] = useState<string>('all');
   const [selectedRouteFilter, setSelectedRouteFilter] = useState<string>('all');
-  const [selectedBarcodeFilter, setSelectedBarcodeFilter] = useState<'all' | 'verified' | 'pending'>('all');
-  const [selectedComboFilter, setSelectedComboFilter] = useState<'all' | 'single' | 'combo'>('all');
+  const [selectedBarcodeFilter, setSelectedBarcodeFilter] = useState<'all'| 'verified'| 'pending'>('all');
+  const [selectedComboFilter, setSelectedComboFilter] = useState<'all'| 'single'| 'combo'>('all');
   const [sortBy, setSortBy] = useState<SortOption>('verified_first');
   const [page, setPage] = useState<number>(1);
   const [profileToast, setProfileToast] = useState<string>('');
@@ -167,7 +167,7 @@ export default function Medicines() {
 
   async function handleAiMedicineImageFile(file: File) {
     setAiBoxScanLoading(true);
-    setProfileToast(isAr ? ' جاري قراءة بيانات علبة الدواء ومطابقتها مع 26,572 مستحضر...' : ' Analyzing medicine image with AI Vision...');
+    setProfileToast(isAr ? 'جاري قراءة بيانات علبة الدواء ومطابقتها مع 26,572 مستحضر...': 'Analyzing medicine image with AI Vision...');
     try {
       const res = await extractTextFromBlisterOrBoxImage(file, lang);
       let matchedItem: DawayaCompactIndexItem | null = null;
@@ -207,7 +207,7 @@ export default function Medicines() {
         matchedItem,
         detectedName: matchedItem
           ? `${matchedItem.a || matchedItem.n} (${matchedItem.n})`
-          : res.aiDetectedDrugName || bestQuery || (isAr ? 'لم يتضح الاسم على العلبة' : 'Name unclear'),
+          : res.aiDetectedDrugName || bestQuery || (isAr ? 'لم يتضح الاسم على العلبة': 'Name unclear'),
         aiSummary:
           res.aiSummary ||
           (matchedItem
@@ -221,19 +221,19 @@ export default function Medicines() {
       if (matchedItem || res.aiDetectedDrugName) {
         setProfileToast(
           isAr
-            ? ` تم التعرف على الدواء من الصورة: ${matchedItem ? matchedItem.a || matchedItem.n : res.aiDetectedDrugName}`
-            : ` AI recognized: ${matchedItem ? matchedItem.n : res.aiDetectedDrugName}`
+            ? `تم التعرف على الدواء من الصورة: ${matchedItem ? matchedItem.a || matchedItem.n : res.aiDetectedDrugName}`
+            : `AI recognized: ${matchedItem ? matchedItem.n : res.aiDetectedDrugName}`
         );
       } else {
         setProfileToast(
           isAr
-            ? ' لم تتضح الحروف في الصورة، جرب صورة أوضح لوش العلبة أو اكتب أول 3 حروف في البحث.'
-            : ' Could not read clear text from the image. Try a clearer photo or type the first 3 letters.'
+            ? 'لم تتضح الحروف في الصورة، جرب صورة أوضح لوش العلبة أو اكتب أول 3 حروف في البحث.'
+            : 'Could not read clear text from the image. Try a clearer photo or type the first 3 letters.'
         );
       }
       window.setTimeout(() => setProfileToast(''), 4500);
     } catch {
-      setProfileToast(isAr ? 'تعذر قراءة الصورة تلقائياً، جرب صورة أخرى أو اكتب اسم الدواء في البحث.' : 'Could not read image automatically.');
+      setProfileToast(isAr ? 'تعذر قراءة الصورة تلقائياً، جرب صورة أخرى أو اكتب اسم الدواء في البحث.': 'Could not read image automatically.');
       window.setTimeout(() => setProfileToast(''), 4000);
     } finally {
       setAiBoxScanLoading(false);
@@ -301,7 +301,7 @@ export default function Medicines() {
             ? 'missing'
             : 'all',
         combinationFilter: selectedComboFilter,
-        sortBy: deferredQ.trim().length >= 2 && sortBy === 'verified_first' ? 'relevance' : sortBy,
+        sortBy: deferredQ.trim().length >= 2 && sortBy === 'verified_first'? 'relevance': sortBy,
       },
       isAr
     );
@@ -345,16 +345,16 @@ export default function Medicines() {
   const filteredProducts = useMemo(() => {
     const tokens = norm(q).split(/\s+/).filter(Boolean);
     const list = allCommercialProducts.filter((p) => {
-      if (selectedIngFilter !== 'all' && p.activeIngredientId !== selectedIngFilter) return false;
-      if (selectedFormFilter !== 'all' && p.dosageForm !== selectedFormFilter) return false;
-      if (selectedRouteFilter !== 'all' && p.route !== selectedRouteFilter) return false;
-      if (selectedBarcodeFilter === 'verified' && p.barcodeStatus !== 'verified') return false;
-      if (selectedBarcodeFilter === 'pending' && p.barcodeStatus !== 'unverified_pending') return false;
+      if (selectedIngFilter !== 'all'&& p.activeIngredientId !== selectedIngFilter) return false;
+      if (selectedFormFilter !== 'all'&& p.dosageForm !== selectedFormFilter) return false;
+      if (selectedRouteFilter !== 'all'&& p.route !== selectedRouteFilter) return false;
+      if (selectedBarcodeFilter === 'verified'&& p.barcodeStatus !== 'verified') return false;
+      if (selectedBarcodeFilter === 'pending'&& p.barcodeStatus !== 'unverified_pending') return false;
 
       if (selectedComboFilter !== 'all') {
         const ing = ACTIVE_INGREDIENTS.find((a) => a.id === p.activeIngredientId);
-        if (selectedComboFilter === 'combo' && !ing?.isCombination) return false;
-        if (selectedComboFilter === 'single' && ing?.isCombination) return false;
+        if (selectedComboFilter === 'combo'&& !ing?.isCombination) return false;
+        if (selectedComboFilter === 'single'&& ing?.isCombination) return false;
       }
 
       if (!tokens.length) return true;
@@ -379,7 +379,7 @@ export default function Medicines() {
       return tokens.every((tk) => hay.includes(tk));
     });
 
-    if (activeTab !== 'commercial_registry' && !tokens.length) {
+    if (activeTab !== 'commercial_registry'&& !tokens.length) {
       return list;
     }
     return list.sort((a, b) => {
@@ -391,7 +391,7 @@ export default function Medicines() {
       }
       if (sortBy === 'verified_first') {
         if (a.barcodeStatus !== b.barcodeStatus) {
-          return a.barcodeStatus === 'verified' ? -1 : 1;
+          return a.barcodeStatus === 'verified'? -1 : 1;
         }
         return a.tradeNameEn < b.tradeNameEn ? -1 : a.tradeNameEn > b.tradeNameEn ? 1 : 0;
       }
@@ -438,8 +438,8 @@ export default function Medicines() {
               drugName: label,
               resolvedDrugId: medId,
               doseOrStrength: strength || undefined,
-              evidenceStatus: "patient_reported" as const,
-              source: "manual_entry" as const,
+              evidenceStatus: "patient_reported"as const,
+              source: "manual_entry"as const,
               addedAt: new Date().toISOString(),
             },
             ...existingActive,
@@ -447,7 +447,7 @@ export default function Medicines() {
 
       const existingMeds = prev.medications || [];
       const nextMeds = existingMeds.some((m) => m.drugName === label)
-        ? existingMeds.map((m) => (m.drugName === label ? { ...m, status: "active" as const } : m))
+        ? existingMeds.map((m) => (m.drugName === label ? { ...m, status: "active"as const } : m))
         : [
             {
               id: `med-rec-${Date.now()}`,
@@ -458,9 +458,9 @@ export default function Medicines() {
               route: reg.route || "oral",
               frequency: reg.frequencyKey || "twice_daily",
               startDate: todayStr,
-              status: "active" as const,
+              status: "active"as const,
               isOngoing: true,
-              source: "manual_entry" as const,
+              source: "manual_entry"as const,
               createdAt: new Date().toISOString(),
             },
             ...existingMeds,
@@ -474,8 +474,8 @@ export default function Medicines() {
     });
     setProfileToast(
       isAr
-        ? ` تمت إضافة (${label}) إلى قائمة أدويتك الحالية في ملفك الصحي وتم تفعيل فحص الأمان التلقائي.`
-        : ` Added (${label}) to your active medications in Health Profile.`
+        ? `تمت إضافة (${label}) إلى قائمة أدويتك الحالية في ملفك الصحي وتم تفعيل فحص الأمان التلقائي.`
+        : `Added (${label}) to your active medications in Health Profile.`
     );
     window.setTimeout(() => setProfileToast(''), 4000);
   }
@@ -492,14 +492,14 @@ export default function Medicines() {
         setImportedProducts((prev) => [...prev, ...imported]);
         setImportMsg(
           isAr
-            ? ` تم استيراد ودمج ${imported.length} مستحضر بنجاح من ملف (${file.name}).`
-            : ` Successfully imported ${imported.length} products from ${file.name} (${skippedCount} skipped).`
+            ? `تم استيراد ودمج ${imported.length} مستحضر بنجاح من ملف (${file.name}).`
+            : `Successfully imported ${imported.length} products from ${file.name} (${skippedCount} skipped).`
         );
       } else {
         setImportMsg(
           isAr
-            ? ' لم يتم العثور على سجلات مطابقة في الملف المرفوع.'
-            : ' No matching records found in the uploaded file.'
+            ? 'لم يتم العثور على سجلات مطابقة في الملف المرفوع.'
+            : 'No matching records found in the uploaded file.'
         );
       }
     };
@@ -522,8 +522,8 @@ export default function Medicines() {
           }}
         >
           {profileToast}{' '}
-          <Link to="/health-profile" style={{ color: '#138866', marginInlineStart: '8px' }}>
-            {isAr ? 'فتح ملفي الصحي ' : 'View Profile '}
+          <Link to="/health-profile"style={{ color: '#138866', marginInlineStart: '8px'}}>
+            {isAr ? 'فتح ملفي الصحي ': 'View Profile '}
           </Link>
         </div>
       )}
@@ -549,36 +549,36 @@ export default function Medicines() {
             marginTop: '14px',
           }}
         >
-          <div className="card" style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef' }}>
-            <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a' }}>
+          <div className="card"style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef'}}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a'}}>
               {(importReport?.totalRecordsFound || totalCount).toLocaleString()}
             </div>
             <div className="small muted">
-              {isAr ? 'إجمالي أدوية موسوعة دوايا' : 'Imported Egyptian Medicines'}
+              {isAr ? 'إجمالي أدوية موسوعة دوايا': 'Imported Egyptian Medicines'}
             </div>
           </div>
-          <div className="card" style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef' }}>
-            <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a' }}>
+          <div className="card"style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef'}}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a'}}>
               {(importReport?.uniqueActiveIngredientCombinations || 8991).toLocaleString()}
             </div>
             <div className="small muted">
-              {isAr ? 'مادة وتركيبة فعالة' : 'Active Ingredient Combinations'}
+              {isAr ? 'مادة وتركيبة فعالة': 'Active Ingredient Combinations'}
             </div>
           </div>
-          <div className="card" style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef' }}>
-            <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a' }}>
+          <div className="card"style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef'}}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a'}}>
               {(importReport?.verifiedBarcodesCount || 10525).toLocaleString()}
             </div>
             <div className="small muted">
-              {isAr ? 'باركود دوائي موثق' : 'Verified Barcodes'}
+              {isAr ? 'باركود دوائي موثق': 'Verified Barcodes'}
             </div>
           </div>
-          <div className="card" style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef' }}>
-            <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a' }}>
+          <div className="card"style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef'}}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a'}}>
               {(importReport?.uniqueManufacturersCount || 5303).toLocaleString()}
             </div>
             <div className="small muted">
-              {isAr ? 'شركة ومصنع دوائي' : 'Pharma Manufacturers'}
+              {isAr ? 'شركة ومصنع دوائي': 'Pharma Manufacturers'}
             </div>
           </div>
         </div>
@@ -587,8 +587,8 @@ export default function Medicines() {
       {/* Clinical Pro Mode vs Patient Mode Toggle Bar */}
       <section className="pro-mode-toggle-banner">
         <div className="pro-mode-toggle-info">
-          <span className="pro-mode-badge-icon" aria-hidden="true">
-            {isProMode ? '' : ''}
+          <span className="pro-mode-badge-icon"aria-hidden="true">
+            {isProMode ? '': ''}
           </span>
           <div>
             <b className="pro-mode-title">
@@ -606,7 +606,7 @@ export default function Medicines() {
         <div className="pro-mode-switch-group">
           <button
             type="button"
-            className={`pro-mode-switch-btn${!isProMode ? ' active-patient' : ''}`}
+            className={`pro-mode-switch-btn${!isProMode ? 'active-patient': ''}`}
             onClick={() => setProMode(false)}
           >
             <span aria-hidden="true"></span>
@@ -614,7 +614,7 @@ export default function Medicines() {
           </button>
           <button
             type="button"
-            className={`pro-mode-switch-btn${isProMode ? ' active-doctor' : ''}`}
+            className={`pro-mode-switch-btn${isProMode ? 'active-doctor': ''}`}
             onClick={() => setProMode(true)}
           >
             <span aria-hidden="true"></span>
@@ -624,9 +624,9 @@ export default function Medicines() {
       </section>
 
       {/* Main Mode Switcher Tabs */}
-      <div className="row wrapRow" style={{ gap: '8px', borderBottom: '2px solid var(--line, #D3E4EA)', paddingBottom: '12px' }}>
+      <div className="row wrapRow"style={{ gap: '8px', borderBottom: '2px solid var(--line, #D3E4EA)', paddingBottom: '12px'}}>
         <button
-          className={`btn ${activeTab === 'dawaya_full_db' ? '' : 'ghost'}`}
+          className={`btn ${activeTab === 'dawaya_full_db'? '': 'ghost'}`}
           onClick={() => {
             setActiveTab('dawaya_full_db');
             setPage(1);
@@ -638,7 +638,7 @@ export default function Medicines() {
             : `All DAWAYA Medicines (${totalCount.toLocaleString()})`}
         </button>
         <button
-          className={`btn ${activeTab === 'commercial_registry' ? '' : 'ghost'}`}
+          className={`btn ${activeTab === 'commercial_registry'? '': 'ghost'}`}
           onClick={() => {
             setActiveTab('commercial_registry');
             setPage(1);
@@ -650,7 +650,7 @@ export default function Medicines() {
             : `Verified Reference Packages (${allCommercialProducts.length})`}
         </button>
         <button
-          className={`btn ${activeTab === 'clinical_monographs' ? '' : 'ghost'}`}
+          className={`btn ${activeTab === 'clinical_monographs'? '': 'ghost'}`}
           onClick={() => {
             setActiveTab('clinical_monographs');
             setPage(1);
@@ -662,30 +662,30 @@ export default function Medicines() {
             : `Clinical Reference Monographs (${items?.length || 32})`}
         </button>
         <button
-          className={`btn ${activeTab === 'audit_importer' ? '' : 'ghost'}`}
+          className={`btn ${activeTab === 'audit_importer'? '': 'ghost'}`}
           onClick={() => setActiveTab('audit_importer')}
         >
-           {isAr ? 'تقرير الاستيراد الشامل (26,572) والتدقيق' : 'Full Import Report (26,572) & Audit'}
+           {isAr ? 'تقرير الاستيراد الشامل (26,572) والتدقيق': 'Full Import Report (26,572) & Audit'}
         </button>
-        <Link to="/cost-saver" className="btn ghost" style={{ borderColor: '#16a34a', color: '#15803d', fontWeight: 700 }}>
-           {isAr ? 'حاسبة البديل الأرخص' : 'Generic Cost Saver'}
+        <Link to="/cost-saver"className="btn ghost"style={{ borderColor: '#16a34a', color: '#15803d', fontWeight: 700 }}>
+           {isAr ? 'حاسبة البديل الأرخص': 'Generic Cost Saver'}
         </Link>
-        <Link to="/compare" className="btn ghost">
-           {isAr ? 'مقارنة دواءين' : 'Compare 2 Drugs'}
+        <Link to="/compare"className="btn ghost">
+           {isAr ? 'مقارنة دواءين': 'Compare 2 Drugs'}
         </Link>
       </div>
 
       {/* Unified Search & Filter Panel */}
-      <div className="card" style={{ padding: '16px' }}>
+      <div className="card"style={{ padding: '16px'}}>
         <div
           className="search light-search"
           style={{
             marginBottom:
-              activeTab === 'dawaya_full_db' || activeTab === 'commercial_registry' ? '14px' : '0',
+              activeTab === 'dawaya_full_db'|| activeTab === 'commercial_registry'? '14px': '0',
           }}
         >
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', width: '100%', flexWrap: 'wrap' }}>
-            <div ref={searchBoxWrapRef} style={{ position: 'relative', flex: 1, minWidth: '210px' }}>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', width: '100%', flexWrap: 'wrap'}}>
+            <div ref={searchBoxWrapRef} style={{ position: 'relative', flex: 1, minWidth: '210px'}}>
               <input
                 value={q}
                 onFocus={() => setSearchFocused(true)}
@@ -706,7 +706,7 @@ export default function Medicines() {
                   } else if (e.key === 'ArrowUp') {
                     e.preventDefault();
                     setActiveSuggestionIdx((prev) => (prev <= 0 ? list.length - 1 : prev - 1));
-                  } else if (e.key === 'Enter' && activeSuggestionIdx >= 0 && list[activeSuggestionIdx]) {
+                  } else if (e.key === 'Enter'&& activeSuggestionIdx >= 0 && list[activeSuggestionIdx]) {
                     e.preventDefault();
                     setSearchFocused(false);
                     navigate(`/medicine/${list[activeSuggestionIdx].i}`);
@@ -722,15 +722,15 @@ export default function Medicines() {
                 aria-label={t('search')}
                 aria-autocomplete="list"
                 aria-expanded={searchFocused && q.trim().length >= 2 && medSearchSuggestions.items.length > 0}
-                style={{ width: '100%' }}
+                style={{ width: '100%'}}
               />
               {searchFocused && q.trim().length >= 2 && medSearchSuggestions.items.length > 0 && (
-                <div className="dawaya-search-suggestions-dropdown" role="listbox">
+                <div className="dawaya-search-suggestions-dropdown"role="listbox">
                   <div className="dawaya-suggestions-header">
                     <span>
                        {isAr
                         ? `مقترحات الأدوية المطابقة لـ «${q.trim()}» (${medSearchSuggestions.totalMatches.toLocaleString()} دواء)`
-                        : `Matching suggestions for "${q.trim()}" (${medSearchSuggestions.totalMatches.toLocaleString()} medicines)`}
+                        : `Matching suggestions for "${q.trim()}"(${medSearchSuggestions.totalMatches.toLocaleString()} medicines)`}
                     </span>
                     <button
                       type="button"
@@ -744,9 +744,9 @@ export default function Medicines() {
                         fontSize: '0.85rem',
                         padding: '2px 6px',
                       }}
-                      aria-label={isAr ? 'إغلاق المقترحات' : 'Close suggestions'}
+                      aria-label={isAr ? 'إغلاق المقترحات': 'Close suggestions'}
                     >
-                      ✕
+ ✕
                     </button>
                   </div>
                   {medSearchSuggestions.items.map((item, idx) => (
@@ -754,7 +754,7 @@ export default function Medicines() {
                       key={item.i}
                       role="option"
                       aria-selected={idx === activeSuggestionIdx}
-                      className={`dawaya-suggestion-row${idx === activeSuggestionIdx ? ' is-active' : ''}`}
+                      className={`dawaya-suggestion-row${idx === activeSuggestionIdx ? 'is-active': ''}`}
                       onMouseEnter={() => setActiveSuggestionIdx(idx)}
                       onMouseDown={(e) => {
                         e.preventDefault();
@@ -780,7 +780,7 @@ export default function Medicines() {
                       <div className="dawaya-suggestion-meta">
                         {item.p ? (
                           <span className="dawaya-suggestion-price">
-                            {item.p} {isAr ? 'ج.م' : 'EGP'}
+                            {item.p} {isAr ? 'ج.م': 'EGP'}
                           </span>
                         ) : null}
                         <button
@@ -795,9 +795,9 @@ export default function Medicines() {
                             setPage(1);
                             setSearchFocused(false);
                           }}
-                          title={isAr ? 'فلترة القائمة بهذا الاسم' : 'Filter list by this name'}
+                          title={isAr ? 'فلترة القائمة بهذا الاسم': 'Filter list by this name'}
                         >
-                          {isAr ? 'فلترة' : 'Filter'}
+                          {isAr ? 'فلترة': 'Filter'}
                         </button>
                       </div>
                     </div>
@@ -831,13 +831,13 @@ export default function Medicines() {
                 whiteSpace: 'nowrap',
                 margin: 0,
               }}
-              title={isAr ? 'ارفع صورة علبة الدواء أو الشريط من موبايلك أو جهازك ليقرأها الذكاء الاصطناعي فوراً' : 'Upload a photo of a medicine box or strip from your device for instant AI recognition'}
+              title={isAr ? 'ارفع صورة علبة الدواء أو الشريط من موبايلك أو جهازك ليقرأها الذكاء الاصطناعي فوراً': 'Upload a photo of a medicine box or strip from your device for instant AI recognition'}
             >
-               {aiBoxScanLoading ? (isAr ? 'جاري التحليل...' : 'Analyzing...') : isAr ? 'ارفع صورة العلبة / الدواء (AI)' : 'Upload Box / Drug Image (AI)'}
+               {aiBoxScanLoading ? (isAr ? 'جاري التحليل...': 'Analyzing...') : isAr ? 'ارفع صورة العلبة / الدواء (AI)': 'Upload Box / Drug Image (AI)'}
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/*"
-                style={{ display: 'none' }}
+                style={{ display: 'none'}}
                 disabled={aiBoxScanLoading}
                 onChange={async (e) => {
                   const file = e.target.files?.[0];
@@ -859,14 +859,14 @@ export default function Medicines() {
                 whiteSpace: 'nowrap',
                 margin: 0,
               }}
-              title={isAr ? 'صوّر شريط الدواء المقطوع أو العلبة بالكاميرا مباشرة' : 'Snap a cut blister strip or box with camera'}
+              title={isAr ? 'صوّر شريط الدواء المقطوع أو العلبة بالكاميرا مباشرة': 'Snap a cut blister strip or box with camera'}
             >
-               {isAr ? 'صوّر بالكاميرا' : 'Snap Camera'}
+               {isAr ? 'صوّر بالكاميرا': 'Snap Camera'}
               <input
                 type="file"
                 accept="image/*"
                 capture="environment"
-                style={{ display: 'none' }}
+                style={{ display: 'none'}}
                 disabled={aiBoxScanLoading}
                 onChange={async (e) => {
                   const file = e.target.files?.[0];
@@ -893,8 +893,8 @@ export default function Medicines() {
               gap: '10px',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
-              <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flex: 1, minWidth: '220px' }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap'}}>
+              <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flex: 1, minWidth: '220px'}}>
                 {aiBoxScanResult.previewUrl && (
                   <img
                     src={aiBoxScanResult.previewUrl}
@@ -911,21 +911,21 @@ export default function Medicines() {
                   />
                 )}
                 <div style={{ flex: 1 }}>
-                  <span className="badge approved" style={{ fontSize: '0.74rem', marginBottom: '4px', display: 'inline-block' }}>
-                     {isAr ? 'نتيجة قراءة الذكاء الاصطناعي لصورة الدواء' : 'AI Vision Medicine Recognition'}
+                  <span className="badge approved"style={{ fontSize: '0.74rem', marginBottom: '4px', display: 'inline-block'}}>
+                     {isAr ? 'نتيجة قراءة الذكاء الاصطناعي لصورة الدواء': 'AI Vision Medicine Recognition'}
                   </span>
-                  <h3 style={{ margin: '0 0 4px', color: '#0f172a', fontSize: '1.08rem' }}>
+                  <h3 style={{ margin: '0 0 4px', color: '#0f172a', fontSize: '1.08rem'}}>
                     {aiBoxScanResult.detectedName}
                   </h3>
                   {aiBoxScanResult.matchedItem && (
-                    <div className="small" style={{ color: '#0369a1', fontWeight: 700 }}>
-                       {isAr ? 'المادة الفعالة: ' : 'Active Ingredient: '}
-                      {aiBoxScanResult.matchedItem.g || (isAr ? 'راجع العبوة' : 'See package')}
-                      {aiBoxScanResult.matchedItem.p ? ` •  السعر الرسمي: ${aiBoxScanResult.matchedItem.p} ج.م` : ''}
+                    <div className="small"style={{ color: '#0369a1', fontWeight: 700 }}>
+                       {isAr ? 'المادة الفعالة: ': 'Active Ingredient: '}
+                      {aiBoxScanResult.matchedItem.g || (isAr ? 'راجع العبوة': 'See package')}
+                      {aiBoxScanResult.matchedItem.p ? `•  السعر الرسمي: ${aiBoxScanResult.matchedItem.p} ج.م`: ''}
                     </div>
                   )}
                   {aiBoxScanResult.aiSummary && (
-                    <p className="small" style={{ margin: '6px 0 0', color: '#1e293b', lineHeight: 1.6 }}>
+                    <p className="small"style={{ margin: '6px 0 0', color: '#1e293b', lineHeight: 1.6 }}>
                       {aiBoxScanResult.aiSummary}
                     </p>
                   )}
@@ -935,28 +935,28 @@ export default function Medicines() {
                 type="button"
                 className="btn small ghost"
                 onClick={() => setAiBoxScanResult(null)}
-                style={{ padding: '4px 10px' }}
+                style={{ padding: '4px 10px'}}
               >
-                ✕
+ ✕
               </button>
             </div>
 
             {aiBoxScanResult.alternatives.length > 0 && (
-              <div style={{ fontSize: '0.82rem', color: '#065f46', background: '#ffffff', padding: '8px 12px', borderRadius: '10px', border: '1px solid #a7f3d0' }}>
-                 <b>{isAr ? 'بدائل مصرية مطابقة 100% في المادة الفعالة والتركيز:' : '100% Bioequivalent Egyptian Alternatives:'}</b>{' '}
-                {aiBoxScanResult.alternatives.map((alt) => `${alt.a || alt.n} (${alt.p ? alt.p + ' ج.م' : ''})`).join(' ، ')}
+              <div style={{ fontSize: '0.82rem', color: '#065f46', background: '#ffffff', padding: '8px 12px', borderRadius: '10px', border: '1px solid #a7f3d0'}}>
+                 <b>{isAr ? 'بدائل مصرية مطابقة 100% في المادة الفعالة والتركيز:': '100% Bioequivalent Egyptian Alternatives:'}</b>{' '}
+                {aiBoxScanResult.alternatives.map((alt) => `${alt.a || alt.n} (${alt.p ? alt.p + 'ج.م': ''})`).join('، ')}
               </div>
             )}
 
-            <div className="row wrapRow" style={{ gap: '8px' }}>
+            <div className="row wrapRow"style={{ gap: '8px'}}>
               {aiBoxScanResult.matchedItem && (
                 <>
                   <Link
                     to={`/medicine/${aiBoxScanResult.matchedItem.i}`}
                     className="btn small"
-                    style={{ background: '#0284c7', borderColor: '#0284c7', color: '#fff', fontWeight: 800, textDecoration: 'none' }}
+                    style={{ background: '#0284c7', borderColor: '#0284c7', color: '#fff', fontWeight: 800, textDecoration: 'none'}}
                   >
-                     {isAr ? 'فتح صفحة الدواء الكاملة' : 'Open Drug Page'}
+                     {isAr ? 'فتح صفحة الدواء الكاملة': 'Open Drug Page'}
                   </Link>
                   <button
                     type="button"
@@ -971,14 +971,14 @@ export default function Medicines() {
                       )
                     }
                   >
-                     {isAr ? 'أضف لأدويتي في ملفي الصحي' : 'Add to My Medications'}
+                     {isAr ? 'أضف لأدويتي في ملفي الصحي': 'Add to My Medications'}
                   </button>
                   <Link
                     to={`/cost-saver?prod=${encodeURIComponent(aiBoxScanResult.matchedItem.i)}`}
                     className="btn small ghost"
-                    style={{ fontWeight: 800, textDecoration: 'none' }}
+                    style={{ fontWeight: 800, textDecoration: 'none'}}
                   >
-                     {isAr ? 'حاسبة البديل الأرخص' : 'Cost Saver'}
+                     {isAr ? 'حاسبة البديل الأرخص': 'Cost Saver'}
                   </Link>
                 </>
               )}
@@ -989,20 +989,20 @@ export default function Medicines() {
                     : `Explain ${aiBoxScanResult.detectedName} uses, dosage, and warnings`
                 )}`}
                 className="btn small ghost"
-                style={{ fontWeight: 800, textDecoration: 'none', borderColor: '#0d9488', color: '#0f766e' }}
+                style={{ fontWeight: 800, textDecoration: 'none', borderColor: '#0d9488', color: '#0f766e'}}
               >
-                 {isAr ? 'اسأل المساعد الذكي عن هذا الدواء' : 'Ask AI Assistant'}
+                 {isAr ? 'اسأل المساعد الذكي عن هذا الدواء': 'Ask AI Assistant'}
               </Link>
             </div>
           </div>
         )}
 
         {/* 6 Pharmacy Departments — Style 2: Compact 3x2 Rounded-Square Grid */}
-        {activeTab === 'dawaya_full_db' && (
-          <div style={{ marginBottom: '14px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingInline: '2px' }}>
-              <b style={{ fontSize: '0.98rem', color: '#0D1F38' }}>
-                {isAr ? 'الفئات والأقسام' : 'Pharmacy Categories'}
+        {activeTab === 'dawaya_full_db'&& (
+          <div style={{ marginBottom: '14px', display: 'flex', flexDirection: 'column', gap: '10px'}}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingInline: '2px'}}>
+              <b style={{ fontSize: '0.98rem', color: '#0D1F38'}}>
+                {isAr ? 'الفئات والأقسام': 'Pharmacy Categories'}
               </b>
               <button
                 type="button"
@@ -1015,7 +1015,7 @@ export default function Medicines() {
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: selectedDept === 'all' ? '#0f766e' : '#0284c7',
+                  color: selectedDept === 'all'? '#0f766e': '#0284c7',
                   fontWeight: 800,
                   fontSize: '0.84rem',
                   cursor: 'pointer',
@@ -1023,8 +1023,8 @@ export default function Medicines() {
                 }}
               >
                 {selectedDept === 'all'
-                  ? (isAr ? '✓ معروض الكل' : '✓ Showing All')
-                  : (isAr ? 'عرض الكل ' : 'Show All ')}
+ ? (isAr ? '✓ معروض الكل': '✓ Showing All')
+                  : (isAr ? 'عرض الكل ': 'Show All ')}
               </button>
             </div>
 
@@ -1038,64 +1038,64 @@ export default function Medicines() {
               {DAWAYA_PHARMACY_DEPARTMENTS.map((dept) => {
                 const isAct = selectedDept === dept.id;
                 const shortTitle =
-                  dept.id === 'medicines' ? (isAr ? 'الأدوية' : 'Medicines') :
-                  dept.id === 'skincare' ? (isAr ? 'البشرة' : 'Skincare') :
-                  dept.id === 'haircare' ? (isAr ? 'الشعر' : 'Hair Care') :
-                  dept.id === 'vitamins' ? (isAr ? 'الفيتامينات' : 'Vitamins') :
-                  dept.id === 'baby_oral' ? (isAr ? 'الطفل والأسنان' : 'Baby & Oral') :
-                  (isAr ? 'الأجهزة الطبية' : 'Devices');
+                  dept.id === 'medicines'? (isAr ? 'الأدوية': 'Medicines') :
+                  dept.id === 'skincare'? (isAr ? 'البشرة': 'Skincare') :
+                  dept.id === 'haircare'? (isAr ? 'الشعر': 'Hair Care') :
+                  dept.id === 'vitamins'? (isAr ? 'الفيتامينات': 'Vitamins') :
+                  dept.id === 'baby_oral'? (isAr ? 'الطفل والأسنان': 'Baby & Oral') :
+                  (isAr ? 'الأجهزة الطبية': 'Devices');
 
                 const renderVectorIcon = (strokeCol: string) => {
                   if (dept.id === 'medicines') {
                     return (
-                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={strokeCol} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                        <rect x="4" y="8" width="16" height="8" rx="4" transform="rotate(-35 12 12)" />
-                        <line x1="9.5" y1="9.5" x2="14.5" y2="14.5" />
+                      <svg width="28"height="28"viewBox="0 0 24 24"fill="none"stroke={strokeCol} strokeWidth="1.9"strokeLinecap="round"strokeLinejoin="round">
+                        <rect x="4"y="8"width="16"height="8"rx="4"transform="rotate(-35 12 12)"/>
+                        <line x1="9.5"y1="9.5"x2="14.5"y2="14.5"/>
                       </svg>
                     );
                   }
                   if (dept.id === 'skincare') {
                     return (
-                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={strokeCol} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                        <rect x="7" y="8" width="10" height="12" rx="3" />
-                        <path d="M10 8V5h4v3M9 4h7" />
-                        <path d="M10 13h4" />
+                      <svg width="28"height="28"viewBox="0 0 24 24"fill="none"stroke={strokeCol} strokeWidth="1.9"strokeLinecap="round"strokeLinejoin="round">
+                        <rect x="7"y="8"width="10"height="12"rx="3"/>
+                        <path d="M10 8V5h4v3M9 4h7"/>
+                        <path d="M10 13h4"/>
                       </svg>
                     );
                   }
                   if (dept.id === 'haircare') {
                     return (
-                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={strokeCol} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M8 8h8l1 12H7L8 8z" />
-                        <path d="M10 8V5h4v3" />
-                        <circle cx="12" cy="14" r="2" />
+                      <svg width="28"height="28"viewBox="0 0 24 24"fill="none"stroke={strokeCol} strokeWidth="1.9"strokeLinecap="round"strokeLinejoin="round">
+                        <path d="M8 8h8l1 12H7L8 8z"/>
+                        <path d="M10 8V5h4v3"/>
+                        <circle cx="12"cy="14"r="2"/>
                       </svg>
                     );
                   }
                   if (dept.id === 'vitamins') {
                     return (
-                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={strokeCol} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                        <rect x="6" y="7" width="12" height="13" rx="3" />
-                        <path d="M8 4h8v3H8z" />
-                        <path d="M12 11v5M9.5 13.5h5" />
+                      <svg width="28"height="28"viewBox="0 0 24 24"fill="none"stroke={strokeCol} strokeWidth="1.9"strokeLinecap="round"strokeLinejoin="round">
+                        <rect x="6"y="7"width="12"height="13"rx="3"/>
+                        <path d="M8 4h8v3H8z"/>
+                        <path d="M12 11v5M9.5 13.5h5"/>
                       </svg>
                     );
                   }
                   if (dept.id === 'baby_oral') {
                     return (
-                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={strokeCol} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M9 7h6v13H9z" />
-                        <path d="M10 7c0-2.5 4-2.5 4 0" />
-                        <line x1="11" y1="11" x2="13" y2="11" />
-                        <line x1="11" y1="14" x2="13" y2="14" />
+                      <svg width="28"height="28"viewBox="0 0 24 24"fill="none"stroke={strokeCol} strokeWidth="1.9"strokeLinecap="round"strokeLinejoin="round">
+                        <path d="M9 7h6v13H9z"/>
+                        <path d="M10 7c0-2.5 4-2.5 4 0"/>
+                        <line x1="11"y1="11"x2="13"y2="11"/>
+                        <line x1="11"y1="14"x2="13"y2="14"/>
                       </svg>
                     );
                   }
                   return (
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={strokeCol} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="5" y="4" width="14" height="16" rx="3" />
-                      <rect x="8" y="7" width="8" height="5" rx="1" />
-                      <circle cx="12" cy="16" r="1.5" />
+                    <svg width="28"height="28"viewBox="0 0 24 24"fill="none"stroke={strokeCol} strokeWidth="1.9"strokeLinecap="round"strokeLinejoin="round">
+                      <rect x="5"y="4"width="14"height="16"rx="3"/>
+                      <rect x="8"y="7"width="8"height="5"rx="1"/>
+                      <circle cx="12"cy="16"r="1.5"/>
                     </svg>
                   );
                 };
@@ -1105,7 +1105,7 @@ export default function Medicines() {
                     key={dept.id}
                     type="button"
                     onClick={() => {
-                      setSelectedDept((prev) => (prev === dept.id ? 'all' : dept.id));
+                      setSelectedDept((prev) => (prev === dept.id ? 'all': dept.id));
                       setSelectedSub('all');
                       setSelectedDawayaCat('all');
                       setPage(1);
@@ -1118,9 +1118,9 @@ export default function Medicines() {
                       gap: '7px',
                       padding: '13px 6px',
                       borderRadius: '16px',
-                      background: isAct ? '#0f766e' : '#eefaf6',
-                      color: isAct ? '#ffffff' : '#0D1F38',
-                      border: isAct ? '2px solid #0f766e' : '1.5px solid #d1fae5',
+                      background: isAct ? '#0f766e': '#eefaf6',
+                      color: isAct ? '#ffffff': '#0D1F38',
+                      border: isAct ? '2px solid #0f766e': '1.5px solid #d1fae5',
                       boxShadow: isAct
                         ? '0 8px 18px rgba(15, 118, 110, 0.25)'
                         : '0 3px 10px rgba(15, 23, 42, 0.04)',
@@ -1128,7 +1128,7 @@ export default function Medicines() {
                       transition: 'all 0.15s ease',
                     }}
                   >
-                    {renderVectorIcon(isAct ? '#ffffff' : '#0f766e')}
+                    {renderVectorIcon(isAct ? '#ffffff': '#0f766e')}
                     <span
                       style={{
                         fontSize: '0.82rem',
@@ -1168,9 +1168,9 @@ export default function Medicines() {
                       style={{
                         padding: '6px 13px',
                         borderRadius: '999px',
-                        border: isSubAct ? '1.5px solid #0f766e' : '1px solid #cbd5e1',
-                        background: isSubAct ? '#0f766e' : '#ffffff',
-                        color: isSubAct ? '#ffffff' : '#334155',
+                        border: isSubAct ? '1.5px solid #0f766e': '1px solid #cbd5e1',
+                        background: isSubAct ? '#0f766e': '#ffffff',
+                        color: isSubAct ? '#ffffff': '#334155',
                         fontWeight: isSubAct ? 800 : 600,
                         fontSize: '0.79rem',
                         cursor: 'pointer',
@@ -1188,7 +1188,7 @@ export default function Medicines() {
         )}
 
         {/* Filters for Tab 1 (All 26,572 DAWAYA Medicines) */}
-        {activeTab === 'dawaya_full_db' && (
+        {activeTab === 'dawaya_full_db'&& (
           <div
             style={{
               display: 'grid',
@@ -1197,8 +1197,8 @@ export default function Medicines() {
             }}
           >
             <div>
-              <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
-                {isAr ? 'الفئة الدوائية والعلاجية:' : 'Therapeutic Category:'}
+              <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
+                {isAr ? 'الفئة الدوائية والعلاجية:': 'Therapeutic Category:'}
               </label>
               <SmartChoiceSelect
                 value={selectedDawayaCat}
@@ -1206,9 +1206,9 @@ export default function Medicines() {
                   setSelectedDawayaCat(val as DawayaTherapeuticCategory | 'all');
                   setPage(1);
                 }}
-                modalTitle={isAr ? ' اختر التخصص أو الفئة العلاجية' : 'Select Therapeutic Category'}
+                modalTitle={isAr ? 'اختر التخصص أو الفئة العلاجية': 'Select Therapeutic Category'}
                 options={[
-                  { value: 'all', icon: '', label: isAr ? `كل التخصصات والفئات (${totalCount.toLocaleString()})` : `All Categories (${totalCount.toLocaleString()})` },
+                  { value: 'all', icon: '', label: isAr ? `كل التخصصات والفئات (${totalCount.toLocaleString()})`: `All Categories (${totalCount.toLocaleString()})`},
                   ...(Object.keys(DAWAYA_CATEGORY_LABELS) as DawayaTherapeuticCategory[]).map((catKey) => ({
                     value: catKey,
                     icon: DAWAYA_CATEGORY_LABELS[catKey].icon,
@@ -1219,8 +1219,8 @@ export default function Medicines() {
             </div>
 
             <div>
-              <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
-                {isAr ? 'الشكل الصيدلاني:' : 'Dosage Form:'}
+              <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
+                {isAr ? 'الشكل الصيدلاني:': 'Dosage Form:'}
               </label>
               <SmartChoiceSelect
                 value={selectedFormFilter}
@@ -1228,9 +1228,9 @@ export default function Medicines() {
                   setSelectedFormFilter(val);
                   setPage(1);
                 }}
-                modalTitle={isAr ? ' اختر الشكل الصيدلاني للدواء' : 'Select Dosage Form'}
+                modalTitle={isAr ? 'اختر الشكل الصيدلاني للدواء': 'Select Dosage Form'}
                 options={[
-                  { value: 'all', icon: '', label: isAr ? 'جميع الأشكال الدوائية' : 'All Dosage Forms' },
+                  { value: 'all', icon: '', label: isAr ? 'جميع الأشكال الدوائية': 'All Dosage Forms'},
                   ...(Object.keys(DOSAGE_FORM_LABELS) as DosageFormType[]).map((k) => ({
                     value: k,
                     icon: '',
@@ -1241,8 +1241,8 @@ export default function Medicines() {
             </div>
 
             <div>
-              <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
-                {isAr ? 'طريق الإعطاء:' : 'Route:'}
+              <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
+                {isAr ? 'طريق الإعطاء:': 'Route:'}
               </label>
               <SmartChoiceSelect
                 value={selectedRouteFilter}
@@ -1250,9 +1250,9 @@ export default function Medicines() {
                   setSelectedRouteFilter(val);
                   setPage(1);
                 }}
-                modalTitle={isAr ? ' اختر طريق إعطاء الدواء' : 'Select Administration Route'}
+                modalTitle={isAr ? 'اختر طريق إعطاء الدواء': 'Select Administration Route'}
                 options={[
-                  { value: 'all', icon: '', label: isAr ? 'كل طرق الإعطاء' : 'All Routes' },
+                  { value: 'all', icon: '', label: isAr ? 'كل طرق الإعطاء': 'All Routes'},
                   ...(Object.keys(ROUTE_LABELS) as AdministrationRoute[]).map((r) => ({
                     value: r,
                     icon: '',
@@ -1263,57 +1263,57 @@ export default function Medicines() {
             </div>
 
             <div>
-              <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
-                {isAr ? 'توثيق الباركود:' : 'Barcode Status:'}
+              <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
+                {isAr ? 'توثيق الباركود:': 'Barcode Status:'}
               </label>
               <SmartChoiceSelect
                 value={selectedBarcodeFilter}
                 onChange={(val) => {
-                  setSelectedBarcodeFilter(val as 'all' | 'verified' | 'pending');
+                  setSelectedBarcodeFilter(val as 'all'| 'verified'| 'pending');
                   setPage(1);
                 }}
-                modalTitle={isAr ? ' حالة توثيق الباركود' : 'Barcode Verification Status'}
+                modalTitle={isAr ? 'حالة توثيق الباركود': 'Barcode Verification Status'}
                 options={[
-                  { value: 'all', icon: '', label: isAr ? 'الكل (26,572 دواء)' : 'All Records (26,572)' },
-                  { value: 'verified', icon: '', label: isAr ? `باركود متوفر وموثق (${barcodeCounts.withBarcode.toLocaleString()})` : `With Barcode (${barcodeCounts.withBarcode.toLocaleString()})` },
-                  { value: 'pending', icon: '', label: isAr ? `بدون باركود مسجل (${barcodeCounts.withoutBarcode.toLocaleString()})` : `Missing Barcode (${barcodeCounts.withoutBarcode.toLocaleString()})` },
+                  { value: 'all', icon: '', label: isAr ? 'الكل (26,572 دواء)': 'All Records (26,572)'},
+                  { value: 'verified', icon: '', label: isAr ? `باركود متوفر وموثق (${barcodeCounts.withBarcode.toLocaleString()})`: `With Barcode (${barcodeCounts.withBarcode.toLocaleString()})`},
+                  { value: 'pending', icon: '', label: isAr ? `بدون باركود مسجل (${barcodeCounts.withoutBarcode.toLocaleString()})`: `Missing Barcode (${barcodeCounts.withoutBarcode.toLocaleString()})`},
                 ]}
               />
             </div>
 
             <div>
-              <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
-                {isAr ? 'تركيب المكونات الفعالة:' : 'Composition:'}
+              <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
+                {isAr ? 'تركيب المكونات الفعالة:': 'Composition:'}
               </label>
               <SmartChoiceSelect
                 value={selectedComboFilter}
                 onChange={(val) => {
-                  setSelectedComboFilter(val as 'all' | 'single' | 'combo');
+                  setSelectedComboFilter(val as 'all'| 'single'| 'combo');
                   setPage(1);
                 }}
-                modalTitle={isAr ? ' تركيب المواد الفعالة' : 'Active Ingredient Composition'}
+                modalTitle={isAr ? 'تركيب المواد الفعالة': 'Active Ingredient Composition'}
                 options={[
-                  { value: 'all', icon: '', label: isAr ? 'الكل (منفرد + مركب)' : 'All (Single + Combo)' },
-                  { value: 'single', icon: '1', label: isAr ? 'مادة فعالة منفردة' : 'Single Active Ingredient' },
-                  { value: 'combo', icon: '', label: isAr ? 'دواء مركب (أكثر من مادة فعالة)' : 'Multi-Ingredient Combo' },
+                  { value: 'all', icon: '', label: isAr ? 'الكل (منفرد + مركب)': 'All (Single + Combo)'},
+                  { value: 'single', icon: '1', label: isAr ? 'مادة فعالة منفردة': 'Single Active Ingredient'},
+                  { value: 'combo', icon: '', label: isAr ? 'دواء مركب (أكثر من مادة فعالة)': 'Multi-Ingredient Combo'},
                 ]}
               />
             </div>
 
             <div>
-              <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
-                {isAr ? 'ترتيب النتائج:' : 'Sort By:'}
+              <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
+                {isAr ? 'ترتيب النتائج:': 'Sort By:'}
               </label>
               <SmartChoiceSelect
                 value={sortBy}
                 onChange={(val) => setSortBy(val as SortOption)}
-                modalTitle={isAr ? ' ترتيب عرض الأدوية' : 'Sort Medicines By'}
+                modalTitle={isAr ? 'ترتيب عرض الأدوية': 'Sort Medicines By'}
                 options={[
-                  { value: 'verified_first', icon: '', label: isAr ? 'المكتملة والموثقة أولاً' : 'Verified Records First' },
-                  { value: 'relevance', icon: '', label: isAr ? 'الأكثر تطابقاً مع البحث' : 'Best Match' },
-                  { value: 'name', icon: '', label: isAr ? 'الاسم التجاري (أبجدياً)' : 'Brand Name (A-Z)' },
-                  { value: 'price_asc', icon: '', label: isAr ? 'السعر: من الأقل للأعلى' : 'Price: Low to High' },
-                  { value: 'price_desc', icon: '', label: isAr ? 'السعر: من الأعلى للأقل' : 'Price: High to Low' },
+                  { value: 'verified_first', icon: '', label: isAr ? 'المكتملة والموثقة أولاً': 'Verified Records First'},
+                  { value: 'relevance', icon: '', label: isAr ? 'الأكثر تطابقاً مع البحث': 'Best Match'},
+                  { value: 'name', icon: '', label: isAr ? 'الاسم التجاري (أبجدياً)': 'Brand Name (A-Z)'},
+                  { value: 'price_asc', icon: '', label: isAr ? 'السعر: من الأقل للأعلى': 'Price: Low to High'},
+                  { value: 'price_desc', icon: '', label: isAr ? 'السعر: من الأعلى للأقل': 'Price: High to Low'},
                 ]}
               />
             </div>
@@ -1321,7 +1321,7 @@ export default function Medicines() {
         )}
 
         {/* Filters for Tab 2 (Antibiotic Commercial Registry) */}
-        {activeTab === 'commercial_registry' && (
+        {activeTab === 'commercial_registry'&& (
           <div
             style={{
               display: 'grid',
@@ -1330,8 +1330,8 @@ export default function Medicines() {
             }}
           >
             <div>
-              <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
-                {isAr ? 'المادة الفعالة (مضادات حيوية):' : 'Antibiotic Active Ingredient:'}
+              <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
+                {isAr ? 'المادة الفعالة (مضادات حيوية):': 'Antibiotic Active Ingredient:'}
               </label>
               <SmartNativeSelect
                 value={selectedIngFilter}
@@ -1340,18 +1340,18 @@ export default function Medicines() {
                   setPage(1);
                 }}
               >
-                <option value="all">{isAr ? 'كل المواد الفعالة (74)' : 'All Ingredients (74)'}</option>
+                <option value="all">{isAr ? 'كل المواد الفعالة (74)': 'All Ingredients (74)'}</option>
                 {ACTIVE_INGREDIENTS.map((ing) => (
                   <option key={ing.id} value={ing.id}>
-                    {isAr ? `${ing.nameAr} (${ing.nameEn})` : `${ing.nameEn} (${ing.nameAr})`}
+                    {isAr ? `${ing.nameAr} (${ing.nameEn})`: `${ing.nameEn} (${ing.nameAr})`}
                   </option>
                 ))}
               </SmartNativeSelect>
             </div>
 
             <div>
-              <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
-                {isAr ? 'الشكل الصيدلاني:' : 'Dosage Form:'}
+              <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
+                {isAr ? 'الشكل الصيدلاني:': 'Dosage Form:'}
               </label>
               <SmartNativeSelect
                 value={selectedFormFilter}
@@ -1360,7 +1360,7 @@ export default function Medicines() {
                   setPage(1);
                 }}
               >
-                <option value="all">{isAr ? 'جميع الأشكال الدوائية' : 'All Dosage Forms'}</option>
+                <option value="all">{isAr ? 'جميع الأشكال الدوائية': 'All Dosage Forms'}</option>
                 {(Object.keys(DOSAGE_FORM_LABELS) as DosageFormType[]).map((k) => (
                   <option key={k} value={k}>
                     {pick(DOSAGE_FORM_LABELS[k], lang)}
@@ -1370,17 +1370,17 @@ export default function Medicines() {
             </div>
 
             <div>
-              <label className="small muted" style={{ display: 'block', marginBottom: '4px' }}>
-                {isAr ? 'ترتيب النتائج:' : 'Sort By:'}
+              <label className="small muted"style={{ display: 'block', marginBottom: '4px'}}>
+                {isAr ? 'ترتيب النتائج:': 'Sort By:'}
               </label>
               <SmartNativeSelect
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
               >
-                <option value="verified_first">{isAr ? 'الباركود الموثق أولاً' : 'Verified Barcodes First'}</option>
-                <option value="name">{isAr ? 'الاسم التجاري (أبجدياً)' : 'Trade Name (A-Z)'}</option>
-                <option value="price_asc">{isAr ? 'السعر: من الأقل إلى الأعلى' : 'Price: Low to High'}</option>
-                <option value="price_desc">{isAr ? 'السعر: من الأعلى إلى الأقل' : 'Price: High to Low'}</option>
+                <option value="verified_first">{isAr ? 'الباركود الموثق أولاً': 'Verified Barcodes First'}</option>
+                <option value="name">{isAr ? 'الاسم التجاري (أبجدياً)': 'Trade Name (A-Z)'}</option>
+                <option value="price_asc">{isAr ? 'السعر: من الأقل إلى الأعلى': 'Price: Low to High'}</option>
+                <option value="price_desc">{isAr ? 'السعر: من الأعلى إلى الأقل': 'Price: High to Low'}</option>
               </SmartNativeSelect>
             </div>
           </div>
@@ -1388,10 +1388,10 @@ export default function Medicines() {
       </div>
 
       {/* TAB 1: FULL 26,572 DAWAYA MEDICINE DATABASE */}
-      {activeTab === 'dawaya_full_db' && (
+      {activeTab === 'dawaya_full_db'&& (
         <section className="stack">
-          <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-            <p className="small muted" style={{ margin: 0 }}>
+          <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
+            <p className="small muted"style={{ margin: 0 }}>
               {fullDbLoaded
                 ? isAr
                   ? `إجمالي الأدوية المطابقة: ${filteredDawayaItems.length.toLocaleString()} دواء من أصل ${totalCount.toLocaleString()} (صفحة ${page} من ${dawayaTotalPages.toLocaleString()})`
@@ -1400,11 +1400,11 @@ export default function Medicines() {
                 ? 'جارٍ تحميل فهرس موسوعة دوايا الشامل (26,572 دواء)...'
                 : 'Loading DAWAYA 26,572 medicine index...'}
             </p>
-            {(selectedDawayaCat !== 'all' ||
-              selectedFormFilter !== 'all' ||
-              selectedRouteFilter !== 'all' ||
-              selectedBarcodeFilter !== 'all' ||
-              selectedComboFilter !== 'all' ||
+            {(selectedDawayaCat !== 'all'||
+              selectedFormFilter !== 'all'||
+              selectedRouteFilter !== 'all'||
+              selectedBarcodeFilter !== 'all'||
+              selectedComboFilter !== 'all'||
               q) && (
               <button
                 className="btn ghost small"
@@ -1420,7 +1420,7 @@ export default function Medicines() {
                   setPage(1);
                 }}
               >
-                 {isAr ? 'إعادة ضبط الفلاتر' : 'Reset Filters'}
+                 {isAr ? 'إعادة ضبط الفلاتر': 'Reset Filters'}
               </button>
             )}
           </div>
@@ -1454,51 +1454,51 @@ export default function Medicines() {
                 const fam = (al.allergenKey || '').toLowerCase();
                 const text = drugTokens.join(' ').toLowerCase();
                 if (key && text.includes(key)) return true;
-                if (fam === 'penicillin' && /(أموكسيسيلين|أوجمنتين|بنسلين|أمبيسيلين|يونيكتام|كيورام|هاي بيوتك|amoxicillin|augmentin|penicillin|ampicillin)/i.test(text)) return true;
-                if (fam === 'sulfa' && /(سلفا|سبترين|سوتريم|sulfa|septrin|cotrimoxazole)/i.test(text)) return true;
+                if (fam === 'penicillin'&& /(أموكسيسيلين|أوجمنتين|بنسلين|أمبيسيلين|يونيكتام|كيورام|هاي بيوتك|amoxicillin|augmentin|penicillin|ampicillin)/i.test(text)) return true;
+                if (fam === 'sulfa'&& /(سلفا|سبترين|سوتريم|sulfa|septrin|cotrimoxazole)/i.test(text)) return true;
                 return false;
               });
 
               const hasOrganConflict =
-                (profile.renalStatus === 'impaired' && flags.kidney) ||
-                (profile.hepaticStatus === 'impaired' && flags.liver);
+                (profile.renalStatus === 'impaired'&& flags.kidney) ||
+                (profile.hepaticStatus === 'impaired'&& flags.liver);
 
               const occupationLabel =
                 profile.occupation === 'driver_transport'
-                  ? (isAr ? 'سائق' : 'Driver')
+                  ? (isAr ? 'سائق': 'Driver')
                   : profile.occupation === 'machinery_factory'
-                  ? (isAr ? 'عامل مصنع' : 'Factory')
+                  ? (isAr ? 'عامل مصنع': 'Factory')
                   : profile.occupation === 'student'
-                  ? (isAr ? 'طالب' : 'Student')
+                  ? (isAr ? 'طالب': 'Student')
                   : profile.occupation === 'office_desk'
-                  ? (isAr ? 'عمل مكتبي' : 'Office')
+                  ? (isAr ? 'عمل مكتبي': 'Office')
                   : profile.occupation === 'homemaker'
-                  ? (isAr ? 'ربت منزل' : 'Homemaker')
-                  : profile.occupation === 'other' && profile.customOccupationTitle
+                  ? (isAr ? 'ربت منزل': 'Homemaker')
+                  : profile.occupation === 'other'&& profile.customOccupationTitle
                   ? profile.customOccupationTitle
-                  : (isAr ? 'ملفك الصحي' : 'Your Profile');
+                  : (isAr ? 'ملفك الصحي': 'Your Profile');
 
-              let safetyState: 'safe' | 'danger' | 'caution' = 'safe';
+              let safetyState: 'safe'| 'danger'| 'caution'= 'safe';
               let safetyText = isAr
-                ? `✓ آمن مع ملفك ومهنتك (${occupationLabel})`
-                : `✓ Safe with your profile (${occupationLabel})`;
+ ? `✓ آمن مع ملفك ومهنتك (${occupationLabel})`
+ : `✓ Safe with your profile (${occupationLabel})`;
 
               if (hasAllergyConflict) {
                 safetyState = 'danger';
                 safetyText = isAr
                   ? 'تعارض دوائي: يتعارض مع سجل الحساسية'
-                  : ' Critical: Conflicts with your recorded allergy!';
+                  : 'Critical: Conflicts with your recorded allergy!';
               } else if (occAlerts.length > 0) {
                 safetyState = 'danger';
                 const isResp = occAlerts[0].warningAr.includes('الصدر');
                 safetyText = isResp
-                  ? (isAr ? 'تنبيه مهني: يحذر مع التعرض لأتربة المصنع' : ' Lung Alert — Caution with factory dust')
-                  : (isAr ? 'تنبيه يقظة: يسبب النعاس ويحظر أثناء القيادة' : ' Causes Drowsiness — Do not drive');
+                  ? (isAr ? 'تنبيه مهني: يحذر مع التعرض لأتربة المصنع': 'Lung Alert — Caution with factory dust')
+                  : (isAr ? 'تنبيه يقظة: يسبب النعاس ويحظر أثناء القيادة': 'Causes Drowsiness — Do not drive');
               } else if (hasOrganConflict) {
                 safetyState = 'caution';
                 safetyText = isAr
                   ? 'تنبيه كلوي/كبدي: يتطلب مراجعة الجرعة'
-                  : ' Requires renal/hepatic dose adjustment';
+                  : 'Requires renal/hepatic dose adjustment';
               }
 
               return (
@@ -1507,7 +1507,7 @@ export default function Medicines() {
                   className="dawaya-med-card-v3"
                   role="button"
                   tabIndex={0}
-                  style={{ cursor: 'pointer' }}
+                  style={{ cursor: 'pointer'}}
                   onClick={(e) => {
                     // A link inside the card already navigates; navigating here too
                     // would put the same page in history twice, so one back looks dead.
@@ -1515,7 +1515,7 @@ export default function Medicines() {
                     navigate(`/medicine/${item.i}`);
                   }}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
+                    if (e.key === 'Enter'|| e.key === ' ') {
                       e.preventDefault();
                       navigate(`/medicine/${item.i}`);
                     }
@@ -1523,47 +1523,47 @@ export default function Medicines() {
                 >
                   <div>
                     {/* Top Action Icons Row: Save to Profile + WhatsApp Share + Info Page */}
-                    <div className="dawaya-med-card-v3-top-actions" onClick={(e) => e.stopPropagation()}>
+                    <div className="dawaya-med-card-v3-top-actions"onClick={(e) => e.stopPropagation()}>
                       <button
                         type="button"
                         className="dawaya-med-icon-btn"
-                        title={isAr ? 'حفظ الدواء في ملفي الصحي' : 'Save to my health profile'}
+                        title={isAr ? 'حفظ الدواء في ملفي الصحي': 'Save to my health profile'}
                         onClick={() => handleAddMedicineToProfile(item.i, item.a, item.n, item.s)}
                       >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                        <svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">
+                          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
                         </svg>
                       </button>
 
                       <a
                         href={`https://wa.me/?text=${encodeURIComponent(
                           isAr
-                            ? ` دواء: ${item.a || item.n} (${item.n})\n المادة الفعالة: ${item.g || 'راجع النشرة'}\n السعر الرسمي: ${item.p ? item.p.toFixed(2) + ' ج.م' : 'غير محدد'}\n التفاصيل والبدائل على منصة دوايا: https://dawaya.pages.dev/#/medicine/${item.i}`
-                            : ` Medicine: ${item.n} (${item.a})\n Active Ingredient: ${item.g || 'See leaflet'}\n Official Price: ${item.p ? item.p.toFixed(2) + ' EGP' : 'N/A'}\n Details & Generics on DAWAYA: https://dawaya.pages.dev/#/medicine/${item.i}`
+                            ? `دواء: ${item.a || item.n} (${item.n})\n المادة الفعالة: ${item.g || 'راجع النشرة'}\n السعر الرسمي: ${item.p ? item.p.toFixed(2) + 'ج.م': 'غير محدد'}\n التفاصيل والبدائل على منصة دوايا: https://dawaya.pages.dev/#/medicine/${item.i}`
+                            : `Medicine: ${item.n} (${item.a})\n Active Ingredient: ${item.g || 'See leaflet'}\n Official Price: ${item.p ? item.p.toFixed(2) + 'EGP': 'N/A'}\n Details & Generics on DAWAYA: https://dawaya.pages.dev/#/medicine/${item.i}`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="dawaya-med-icon-btn"
-                        title={isAr ? 'مشاركة الدواء وسعره عبر واتساب' : 'Share on WhatsApp'}
+                        title={isAr ? 'مشاركة الدواء وسعره عبر واتساب': 'Share on WhatsApp'}
                       >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <circle cx="18" cy="5" r="3" />
-                          <circle cx="6" cy="12" r="3" />
-                          <circle cx="18" cy="19" r="3" />
-                          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-                          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                        <svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">
+                          <circle cx="18"cy="5"r="3"/>
+                          <circle cx="6"cy="12"r="3"/>
+                          <circle cx="18"cy="19"r="3"/>
+                          <line x1="8.59"y1="13.51"x2="15.42"y2="17.49"/>
+                          <line x1="15.41"y1="6.51"x2="8.59"y2="10.49"/>
                         </svg>
                       </a>
 
                       <Link
                         to={`/medicine/${item.i}`}
                         className="dawaya-med-icon-btn"
-                        title={isAr ? 'تفاصيل الدواء الكاملة والبدائل' : 'Full Medicine Details'}
+                        title={isAr ? 'تفاصيل الدواء الكاملة والبدائل': 'Full Medicine Details'}
                       >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <circle cx="12" cy="12" r="10" />
-                          <line x1="12" y1="16" x2="12" y2="12" />
-                          <line x1="12" y1="8" x2="12.01" y2="8" />
+                        <svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">
+                          <circle cx="12"cy="12"r="10"/>
+                          <line x1="12"y1="16"x2="12"y2="12"/>
+                          <line x1="12"y1="8"x2="12.01"y2="8"/>
                         </svg>
                       </Link>
                     </div>
@@ -1585,8 +1585,8 @@ export default function Medicines() {
                         </h3>
 
                         <p className="dawaya-med-card-v3-ing">
-                          {item.g || (isAr ? `${pick(DOSAGE_FORM_LABELS[item.f as DosageFormType] || DOSAGE_FORM_LABELS.tablet, lang)} • ${catMeta.ar}` : catMeta.en)}
-                          {item.s ? ` • ${item.s}` : ''}
+                          {item.g || (isAr ? `${pick(DOSAGE_FORM_LABELS[item.f as DosageFormType] || DOSAGE_FORM_LABELS.tablet, lang)} • ${catMeta.ar}`: catMeta.en)}
+                          {item.s ? `• ${item.s}`: ''}
                         </p>
 
                         <div className="dawaya-med-card-v3-meta-row">
@@ -1597,14 +1597,14 @@ export default function Medicines() {
                               <span
                                 className="dawaya-med-price-pill"
                                 title={isAr ? pInfo.noteAr : pInfo.noteEn}
-                                style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap' }}
+                                style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap'}}
                               >
                                 <span>
-                                  ~ {Number.isInteger(pInfo.price) ? pInfo.price : pInfo.price.toFixed(1)} {isAr ? 'ج.م' : 'EGP'}
+                                  ~ {Number.isInteger(pInfo.price) ? pInfo.price : pInfo.price.toFixed(1)} {isAr ? 'ج.م': 'EGP'}
                                 </span>
                                 {pInfo.minBatch && pInfo.maxBatch && pInfo.minBatch < pInfo.maxBatch && (
                                   <span style={{ fontSize: '0.72rem', opacity: 0.82, fontWeight: 700 }}>
-                                    ({isAr ? `تشغيلات: ${pInfo.minBatch}–${pInfo.maxBatch}` : `${pInfo.minBatch}–${pInfo.maxBatch}`})
+                                    ({isAr ? `تشغيلات: ${pInfo.minBatch}–${pInfo.maxBatch}`: `${pInfo.minBatch}–${pInfo.maxBatch}`})
                                   </span>
                                 )}
                               </span>
@@ -1612,12 +1612,12 @@ export default function Medicines() {
                           })()}
 
                           {hydrationReq && (
-                            <span className="dawaya-med-hydration-chip" title={hydrationReq.reasonAr}>
+                            <span className="dawaya-med-hydration-chip"title={hydrationReq.reasonAr}>
                               {isAr ? hydrationReq.badgeAr : 'Drink 2 Glasses of Water'}
                             </span>
                           )}
 
-                          {(splitMeal.splittingStatus === 'forbidden_sr_ec' || splitMeal.splittingStatus === 'capsule_no_open') && (
+                          {(splitMeal.splittingStatus === 'forbidden_sr_ec'|| splitMeal.splittingStatus === 'capsule_no_open') && (
                             <span
                               style={{
                                 display: 'inline-flex',
@@ -1637,7 +1637,7 @@ export default function Medicines() {
                             </span>
                           )}
 
-                          {reboundAlert && reboundAlert.riskLevel === 'critical_rebound' && (
+                          {reboundAlert && reboundAlert.riskLevel === 'critical_rebound'&& (
                             <span
                               style={{
                                 display: 'inline-flex',
@@ -1664,7 +1664,7 @@ export default function Medicines() {
                   {/* Full-Width Bottom Safety Bar (Matches Image 1 Green/Pink Status Bar) */}
                   <Link
                     to={`/medicine/${item.i}`}
-                    style={{ textDecoration: 'none' }}
+                    style={{ textDecoration: 'none'}}
                   >
                     <div className={`dawaya-med-safety-strip ${safetyState}`}>
                       <span>{safetyText}</span>
@@ -1674,7 +1674,7 @@ export default function Medicines() {
                     const inCartQty = commerceState.cart.filter((c) => c.medId === item.i).reduce((sum, c) => sum + c.qty, 0);
                     const approxP = getApproximateBatchPriceInfo(item).price;
                     return (
-                      <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }} onClick={(e) => e.stopPropagation()}>
+                      <div style={{ display: 'flex', gap: '8px', marginTop: '8px'}} onClick={(e) => e.stopPropagation()}>
                         <button
                           type="button"
                           onClick={(e) => {
@@ -1690,15 +1690,15 @@ export default function Medicines() {
                             padding: '9px 12px',
                             borderRadius: '12px',
                             border: 'none',
-                            background: inCartQty > 0 ? '#138866' : '#0D1F38',
+                            background: inCartQty > 0 ? '#138866': '#0D1F38',
                             color: '#FFFFFF',
                             fontWeight: 800,
                             fontSize: '0.82rem',
                             cursor: 'pointer',
                           }}
                         >
-                          <UnslopIcon name="cart" size={15} color="#FFFFFF" />
-                          <span>{inCartQty > 0 ? (isAr ? `أُضيف للعربة (${inCartQty}) +1` : `In Cart (${inCartQty}) +1`) : (isAr ? 'أضف للعربة' : 'Add to Cart')}</span>
+                          <UnslopIcon name="cart"size={15} color="#FFFFFF"/>
+                          <span>{inCartQty > 0 ? (isAr ? `أُضيف للعربة (${inCartQty}) +1`: `In Cart (${inCartQty}) +1`) : (isAr ? 'أضف للعربة': 'Add to Cart')}</span>
                         </button>
                         {inCartQty > 0 && (
                           <Link
@@ -1719,7 +1719,7 @@ export default function Medicines() {
                               whiteSpace: 'nowrap',
                             }}
                           >
-                            {isAr ? 'إتمام الشراء' : 'Checkout'}
+                            {isAr ? 'إتمام الشراء': 'Checkout'}
                           </Link>
                         )}
                       </div>
@@ -1731,13 +1731,13 @@ export default function Medicines() {
           </div>
 
           {dawayaTotalPages > 1 && (
-            <div className="row" style={{ justifyContent: 'center', gap: '10px', marginTop: '16px' }}>
+            <div className="row"style={{ justifyContent: 'center', gap: '10px', marginTop: '16px'}}>
               <button
                 className="btn ghost"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
               >
-                {isAr ? ' السابق' : ' Previous'}
+                {isAr ? 'السابق': 'Previous'}
               </button>
               <span style={{ alignSelf: 'center', fontWeight: 700 }}>
                 {isAr
@@ -1749,7 +1749,7 @@ export default function Medicines() {
                 disabled={page >= dawayaTotalPages}
                 onClick={() => setPage((p) => Math.min(dawayaTotalPages, p + 1))}
               >
-                {isAr ? 'التالي ' : 'Next '}
+                {isAr ? 'التالي ': 'Next '}
               </button>
             </div>
           )}
@@ -1757,10 +1757,10 @@ export default function Medicines() {
       )}
 
       {/* TAB 2: PRESERVED EGYPTIAN ANTIBIOTIC COMMERCIAL PREPARATIONS REGISTRY */}
-      {activeTab === 'commercial_registry' && (
+      {activeTab === 'commercial_registry'&& (
         <section className="stack">
-          <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-            <p className="small muted" style={{ margin: 0 }}>
+          <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
+            <p className="small muted"style={{ margin: 0 }}>
               {isAr
                 ? `إجمالي عبوات المضادات الحيوية المطابقة: ${filteredProducts.length} عبوة (صفحة ${page} من ${totalPages})`
                 : `Matching antibiotic packages: ${filteredProducts.length} (Page ${page} of ${totalPages})`}
@@ -1793,24 +1793,24 @@ export default function Medicines() {
 
               const occupationLabel =
                 profile.occupation === 'driver_transport'
-                  ? (isAr ? 'سائق' : 'Driver')
+                  ? (isAr ? 'سائق': 'Driver')
                   : profile.occupation === 'machinery_factory'
-                  ? (isAr ? 'عامل مصنع' : 'Factory')
+                  ? (isAr ? 'عامل مصنع': 'Factory')
                   : profile.occupation === 'student'
-                  ? (isAr ? 'طالب' : 'Student')
+                  ? (isAr ? 'طالب': 'Student')
                   : profile.occupation === 'office_desk'
-                  ? (isAr ? 'عمل مكتبي' : 'Office')
+                  ? (isAr ? 'عمل مكتبي': 'Office')
                   : profile.occupation === 'homemaker'
-                  ? (isAr ? 'ربت منزل' : 'Homemaker')
-                  : profile.occupation === 'other' && profile.customOccupationTitle
+                  ? (isAr ? 'ربت منزل': 'Homemaker')
+                  : profile.occupation === 'other'&& profile.customOccupationTitle
                   ? profile.customOccupationTitle
-                  : (isAr ? 'ملفك الصحي' : 'Your Profile');
+                  : (isAr ? 'ملفك الصحي': 'Your Profile');
 
-              const safetyState: 'safe' | 'danger' = occAlerts.length > 0 ? 'danger' : 'safe';
+              const safetyState: 'safe'| 'danger'= occAlerts.length > 0 ? 'danger': 'safe';
               const safetyText =
                 occAlerts.length > 0
-                  ? (isAr ? 'تنبيه يقظة: يسبب النعاس ويحظر أثناء القيادة' : ' Causes Drowsiness — Do not drive')
-                  : (isAr ? `✓ آمن مع ملفك ومهنتك (${occupationLabel})` : `✓ Safe with your profile (${occupationLabel})`);
+                  ? (isAr ? 'تنبيه يقظة: يسبب النعاس ويحظر أثناء القيادة': 'Causes Drowsiness — Do not drive')
+ : (isAr ? `✓ آمن مع ملفك ومهنتك (${occupationLabel})`: `✓ Safe with your profile (${occupationLabel})`);
 
               return (
                 <div
@@ -1818,7 +1818,7 @@ export default function Medicines() {
                   className="dawaya-med-card-v3"
                   role="button"
                   tabIndex={0}
-                  style={{ cursor: 'pointer' }}
+                  style={{ cursor: 'pointer'}}
                   onClick={(e) => {
                     // A link inside the card already navigates; navigating here too
                     // would put the same page in history twice, so one back looks dead.
@@ -1826,33 +1826,33 @@ export default function Medicines() {
                     navigate(`/medicine/${p.activeIngredientId}`);
                   }}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
+                    if (e.key === 'Enter'|| e.key === ' ') {
                       e.preventDefault();
                       navigate(`/medicine/${p.activeIngredientId}`);
                     }
                   }}
                 >
                   <div>
-                    <div className="dawaya-med-card-v3-top-actions" onClick={(e) => e.stopPropagation()}>
+                    <div className="dawaya-med-card-v3-top-actions"onClick={(e) => e.stopPropagation()}>
                       <button
                         type="button"
                         className="dawaya-med-icon-btn"
-                        title={isAr ? 'البدائل والباركود' : 'Alternatives & Barcode'}
+                        title={isAr ? 'البدائل والباركود': 'Alternatives & Barcode'}
                         onClick={() => setSelectedProduct(p)}
                       >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                        <svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">
+                          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
                         </svg>
                       </button>
                       <Link
                         to={`/medicine/${p.activeIngredientId}`}
                         className="dawaya-med-icon-btn"
-                        title={isAr ? 'المرجع السريري الكامل' : 'Clinical Guide'}
+                        title={isAr ? 'المرجع السريري الكامل': 'Clinical Guide'}
                       >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <circle cx="12" cy="12" r="10" />
-                          <line x1="12" y1="16" x2="12" y2="12" />
-                          <line x1="12" y1="8" x2="12.01" y2="8" />
+                        <svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">
+                          <circle cx="12"cy="12"r="10"/>
+                          <line x1="12"y1="16"x2="12"y2="12"/>
+                          <line x1="12"y1="8"x2="12.01"y2="8"/>
                         </svg>
                       </Link>
                     </div>
@@ -1871,14 +1871,14 @@ export default function Medicines() {
                         </h3>
 
                         <p className="dawaya-med-card-v3-ing">
-                          {ing ? (isAr ? `${ing.nameAr} / ${ing.nameEn}` : ing.nameEn) : p.scientificComposition}
-                          {p.strength ? ` • ${p.strength}` : ''}
+                          {ing ? (isAr ? `${ing.nameAr} / ${ing.nameEn}`: ing.nameEn) : p.scientificComposition}
+                          {p.strength ? `• ${p.strength}`: ''}
                         </p>
 
                         <div className="dawaya-med-card-v3-meta-row">
                           {p.priceEgp !== null && (
                             <span className="dawaya-med-price-pill">
-                              {Number.isInteger(p.priceEgp) ? p.priceEgp : p.priceEgp.toFixed(1)} {isAr ? 'ج.م' : 'EGP'}
+                              {Number.isInteger(p.priceEgp) ? p.priceEgp : p.priceEgp.toFixed(1)} {isAr ? 'ج.م': 'EGP'}
                             </span>
                           )}
                           {hydrationReq && (
@@ -1894,7 +1894,7 @@ export default function Medicines() {
                   <button
                     type="button"
                     onClick={() => setSelectedProduct(p)}
-                    style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', width: '100%' }}
+                    style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', width: '100%'}}
                   >
                     <div className={`dawaya-med-safety-strip ${safetyState}`}>
                       <span>{safetyText}</span>
@@ -1903,7 +1903,7 @@ export default function Medicines() {
                   {commerceState.featureFlags.shoppingAndCartEnabled && (() => {
                     const inCartQty = commerceState.cart.filter((c) => c.medId === p.productId).reduce((sum, c) => sum + c.qty, 0);
                     return (
-                      <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }} onClick={(e) => e.stopPropagation()}>
+                      <div style={{ display: 'flex', gap: '8px', marginTop: '8px'}} onClick={(e) => e.stopPropagation()}>
                         <button
                           type="button"
                           onClick={(e) => {
@@ -1919,15 +1919,15 @@ export default function Medicines() {
                             padding: '9px 12px',
                             borderRadius: '12px',
                             border: 'none',
-                            background: inCartQty > 0 ? '#138866' : '#0D1F38',
+                            background: inCartQty > 0 ? '#138866': '#0D1F38',
                             color: '#FFFFFF',
                             fontWeight: 800,
                             fontSize: '0.82rem',
                             cursor: 'pointer',
                           }}
                         >
-                          <UnslopIcon name="cart" size={15} color="#FFFFFF" />
-                          <span>{inCartQty > 0 ? (isAr ? `أُضيف للعربة (${inCartQty}) +1` : `In Cart (${inCartQty}) +1`) : (isAr ? 'أضف للعربة' : 'Add to Cart')}</span>
+                          <UnslopIcon name="cart"size={15} color="#FFFFFF"/>
+                          <span>{inCartQty > 0 ? (isAr ? `أُضيف للعربة (${inCartQty}) +1`: `In Cart (${inCartQty}) +1`) : (isAr ? 'أضف للعربة': 'Add to Cart')}</span>
                         </button>
                         {inCartQty > 0 && (
                           <Link
@@ -1948,7 +1948,7 @@ export default function Medicines() {
                               whiteSpace: 'nowrap',
                             }}
                           >
-                            {isAr ? 'إتمام الشراء' : 'Checkout'}
+                            {isAr ? 'إتمام الشراء': 'Checkout'}
                           </Link>
                         )}
                       </div>
@@ -1960,23 +1960,23 @@ export default function Medicines() {
           </div>
 
           {totalPages > 1 && (
-            <div className="row" style={{ justifyContent: 'center', gap: '10px', marginTop: '16px' }}>
+            <div className="row"style={{ justifyContent: 'center', gap: '10px', marginTop: '16px'}}>
               <button
                 className="btn ghost"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
               >
-                {isAr ? ' السابق' : ' Previous'}
+                {isAr ? 'السابق': 'Previous'}
               </button>
               <span style={{ alignSelf: 'center', fontWeight: 600 }}>
-                {isAr ? `صفحة ${page} من ${totalPages}` : `Page ${page} of ${totalPages}`}
+                {isAr ? `صفحة ${page} من ${totalPages}`: `Page ${page} of ${totalPages}`}
               </span>
               <button
                 className="btn ghost"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               >
-                {isAr ? 'التالي ' : 'Next '}
+                {isAr ? 'التالي ': 'Next '}
               </button>
             </div>
           )}
@@ -1984,7 +1984,7 @@ export default function Medicines() {
       )}
 
       {/* TAB 3: CLINICAL ACTIVE INGREDIENT MONOGRAPHS */}
-      {activeTab === 'clinical_monographs' && (
+      {activeTab === 'clinical_monographs'&& (
         <section className="stack">
           {error && <p className="alert">{t('loadError')}</p>}
           {items === null && !error && (
@@ -2003,7 +2003,7 @@ export default function Medicines() {
                   : '#d97706';
               return (
                 <Link key={m.id} to={`/medicine/${m.id}`} className="card link">
-                  <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
                     <h3 style={{ margin: 0 }}>{pick(m.genericName, lang)}</h3>
                     {ingMeta && (
                       <span
@@ -2019,18 +2019,18 @@ export default function Medicines() {
                       </span>
                     )}
                   </div>
-                  <p className="muted" style={{ margin: '6px 0' }}>{pick(m.drugClass, lang)}</p>
+                  <p className="muted"style={{ margin: '6px 0'}}>{pick(m.drugClass, lang)}</p>
                   {isProMode && (() => {
                     const pro = getClinicalProProfile(m.id, ingMeta?.whoAccessGroup || 'Access', m.drugClass.ar, m.drugClass.en);
                     return (
-                      <div style={{ margin: '6px 0', padding: '8px 10px', borderRadius: '8px', background: 'rgba(0, 191, 208, 0.08)', border: '1px solid rgba(0, 191, 208, 0.28)', fontSize: '0.78rem' }}>
+                      <div style={{ margin: '6px 0', padding: '8px 10px', borderRadius: '8px', background: 'rgba(0, 191, 208, 0.08)', border: '1px solid rgba(0, 191, 208, 0.28)', fontSize: '0.78rem'}}>
                         <div><b> PK/PD:</b> <span dir="ltr">{pro.pkpd.halfLife}</span> · <span dir="ltr">{pro.pkpd.bioavailability}</span></div>
-                        <div style={{ marginTop: '2px' }}><b> Driver:</b> {pick(pro.pkpd.pkpdDriver, lang)}</div>
+                        <div style={{ marginTop: '2px'}}><b> Driver:</b> {pick(pro.pkpd.pkpdDriver, lang)}</div>
                       </div>
                     );
                   })()}
                   {m.priceEgypt?.ar && (
-                    <p className="small" style={{ color: '#15803d', fontWeight: 600, margin: '4px 0' }}>
+                    <p className="small"style={{ color: '#15803d', fontWeight: 600, margin: '4px 0'}}>
                        {pick(m.priceEgypt, lang).split('\n')[0]}
                     </p>
                   )}
@@ -2042,7 +2042,7 @@ export default function Medicines() {
       )}
 
       {/* TAB 4: FULL 26,572-RECORD IMPORT REPORT & QUALITY AUDIT */}
-      {activeTab === 'audit_importer' && (
+      {activeTab === 'audit_importer'&& (
         <section className="stack">
           <div className="card highlight-card">
             <h2>
@@ -2057,48 +2057,48 @@ export default function Medicines() {
                 : 'All 26,572 valid medicine records from the supplied eg_drugs.csv file have been analyzed, imported, and integrated across DAWAYA with zero data fabrication.'}
             </p>
 
-            <div className="tablewrap" style={{ marginTop: '12px' }}>
+            <div className="tablewrap"style={{ marginTop: '12px'}}>
               <table className="tbl">
                 <thead>
                   <tr>
-                    <th>{isAr ? 'مؤشر تقرير الاستيراد والتدقيق' : 'Import & Audit Metric'}</th>
-                    <th>{isAr ? 'العدد الفعلي الموثق' : 'Verified Count'}</th>
-                    <th>{isAr ? 'التفاصيل والحالة' : 'Status & Details'}</th>
+                    <th>{isAr ? 'مؤشر تقرير الاستيراد والتدقيق': 'Import & Audit Metric'}</th>
+                    <th>{isAr ? 'العدد الفعلي الموثق': 'Verified Count'}</th>
+                    <th>{isAr ? 'التفاصيل والحالة': 'Status & Details'}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><b>{isAr ? 'إجمالي السجلات الموجودة في الملف المرفق (eg_drugs.csv)' : 'Total Records Found in Supplied File (eg_drugs.csv)'}</b></td>
+                    <td><b>{isAr ? 'إجمالي السجلات الموجودة في الملف المرفق (eg_drugs.csv)': 'Total Records Found in Supplied File (eg_drugs.csv)'}</b></td>
                     <td><b>{(importReport?.totalRecordsFound ?? 26572).toLocaleString()}</b></td>
-                    <td><span className="badge approved">{isAr ? 'تم فحص الملف بالكامل 100%' : '100% Inspected'}</span></td>
+                    <td><span className="badge approved">{isAr ? 'تم فحص الملف بالكامل 100%': '100% Inspected'}</span></td>
                   </tr>
                   <tr>
-                    <td><b>{isAr ? 'السجلات التي تم استيرادها ودمجها بنجاح في دوايا' : 'Successfully Imported & Integrated Records'}</b></td>
+                    <td><b>{isAr ? 'السجلات التي تم استيرادها ودمجها بنجاح في دوايا': 'Successfully Imported & Integrated Records'}</b></td>
                     <td><b>{(importReport?.successfullyImportedRecords ?? 26572).toLocaleString()}</b></td>
-                    <td><span className="badge approved">{isAr ? 'نشطة في البحث وصفحات الأدوية ومحرك الأمان' : 'Active Across All Platform Modules'}</span></td>
+                    <td><span className="badge approved">{isAr ? 'نشطة في البحث وصفحات الأدوية ومحرك الأمان': 'Active Across All Platform Modules'}</span></td>
                   </tr>
                   <tr>
-                    <td><b>{isAr ? 'سجلات المضادات الحيوية الأصلية المحفوظة' : 'Preserved Original Antibiotic Records'}</b></td>
-                    <td><b>267 {isAr ? 'عبوة تجارية + 32 مادة فعالة' : 'packages + 32 monographs'}</b></td>
-                    <td><span className="badge approved">{isAr ? 'محفوظة بالكامل بدون أي حذف' : '100% Preserved'}</span></td>
+                    <td><b>{isAr ? 'سجلات المضادات الحيوية الأصلية المحفوظة': 'Preserved Original Antibiotic Records'}</b></td>
+                    <td><b>267 {isAr ? 'عبوة تجارية + 32 مادة فعالة': 'packages + 32 monographs'}</b></td>
+                    <td><span className="badge approved">{isAr ? 'محفوظة بالكامل بدون أي حذف': '100% Preserved'}</span></td>
                   </tr>
                   <tr>
-                    <td><b>{isAr ? 'السجلات غير الصالحة (Invalid Records)' : 'Invalid Records (Missing both AR & EN names)'}</b></td>
+                    <td><b>{isAr ? 'السجلات غير الصالحة (Invalid Records)': 'Invalid Records (Missing both AR & EN names)'}</b></td>
                     <td><b>{importReport?.invalidRecords ?? 0}</b></td>
-                    <td><span className="badge approved">{isAr ? 'صفر سجلات تالفة' : '0 Invalid Rows'}</span></td>
+                    <td><span className="badge approved">{isAr ? 'صفر سجلات تالفة': '0 Invalid Rows'}</span></td>
                   </tr>
                   <tr>
-                    <td><b>{isAr ? 'السجلات المكررة (نفس الاسم والتركيز والشكل / باركود مشترك)' : 'Duplicate Records (Name+Strength+Form / Shared Barcodes)'}</b></td>
+                    <td><b>{isAr ? 'السجلات المكررة (نفس الاسم والتركيز والشكل / باركود مشترك)': 'Duplicate Records (Name+Strength+Form / Shared Barcodes)'}</b></td>
                     <td>
                       <b>
-                        {importReport?.duplicateBrandStrengthFormGroups ?? 217} {isAr ? 'مجموعة اسمية' : 'name groups'} /{' '}
-                        {importReport?.duplicateSharedBarcodes ?? 672} {isAr ? 'باركود مشترك' : 'shared barcodes'}
+                        {importReport?.duplicateBrandStrengthFormGroups ?? 217} {isAr ? 'مجموعة اسمية': 'name groups'} /{' '}
+                        {importReport?.duplicateSharedBarcodes ?? 672} {isAr ? 'باركود مشترك': 'shared barcodes'}
                       </b>
                     </td>
-                    <td><span className="badge">{isAr ? 'تم الاحتفاظ بها بمعرفات مستقلة (eg-ID) لمنع فقدان العبوات' : 'Retained with unique IDs'}</span></td>
+                    <td><span className="badge">{isAr ? 'تم الاحتفاظ بها بمعرفات مستقلة (eg-ID) لمنع فقدان العبوات': 'Retained with unique IDs'}</span></td>
                   </tr>
                   <tr>
-                    <td><b>{isAr ? 'سجلات ذات بيانات غير مكتملة في المصدر (Incomplete Information)' : 'Records with Incomplete Source Fields'}</b></td>
+                    <td><b>{isAr ? 'سجلات ذات بيانات غير مكتملة في المصدر (Incomplete Information)': 'Records with Incomplete Source Fields'}</b></td>
                     <td><b>{(importReport?.recordsWithIncompleteInformation ?? 22033).toLocaleString()}</b></td>
                     <td>
                       <span className="small muted">
@@ -2109,9 +2109,9 @@ export default function Medicines() {
                     </td>
                   </tr>
                   <tr>
-                    <td><b>{isAr ? 'سجلات تتطلب مراجعة يدوية/سريرية (Manual Review Queue)' : 'Records Requiring Manual Clinical Review'}</b></td>
+                    <td><b>{isAr ? 'سجلات تتطلب مراجعة يدوية/سريرية (Manual Review Queue)': 'Records Requiring Manual Clinical Review'}</b></td>
                     <td><b>{(importReport?.recordsRequiringManualReview ?? 2882).toLocaleString()}</b></td>
-                    <td><span className="badge pending_review">{isAr ? 'مميزة بوضوح دون اختلاق قيم وهمية' : 'Explicitly Flagged (Zero Fabrication)'}</span></td>
+                    <td><span className="badge pending_review">{isAr ? 'مميزة بوضوح دون اختلاق قيم وهمية': 'Explicitly Flagged (Zero Fabrication)'}</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -2119,19 +2119,19 @@ export default function Medicines() {
           </div>
 
           <div className="card">
-            <h2> {isAr ? 'استيراد ملفات أدوية إضافية (CSV / JSON)' : 'Import Additional Drug Datasets (CSV / JSON)'}</h2>
-            <div className="row wrapRow" style={{ gap: '12px', alignItems: 'center', marginTop: '10px' }}>
-              <label className="btn" style={{ cursor: 'pointer' }}>
-                 {isAr ? 'اختر ملف CSV أو JSON للاستيراد' : 'Upload CSV or JSON Dataset'}
+            <h2> {isAr ? 'استيراد ملفات أدوية إضافية (CSV / JSON)': 'Import Additional Drug Datasets (CSV / JSON)'}</h2>
+            <div className="row wrapRow"style={{ gap: '12px', alignItems: 'center', marginTop: '10px'}}>
+              <label className="btn"style={{ cursor: 'pointer'}}>
+                 {isAr ? 'اختر ملف CSV أو JSON للاستيراد': 'Upload CSV or JSON Dataset'}
                 <input
                   type="file"
                   accept=".csv,.json"
-                  style={{ display: 'none' }}
+                  style={{ display: 'none'}}
                   onChange={handleImportFile}
                 />
               </label>
             </div>
-            {importMsg && <p className="notice" style={{ marginTop: '12px' }}>{importMsg}</p>}
+            {importMsg && <p className="notice"style={{ marginTop: '12px'}}>{importMsg}</p>}
           </div>
         </section>
       )}
@@ -2163,31 +2163,31 @@ export default function Medicines() {
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+            <div className="row"style={{ justifyContent: 'space-between', alignItems: 'flex-start'}}>
               <div>
-                <span className="badge" style={{ marginBottom: '6px' }}>{selectedProduct.productId}</span>
+                <span className="badge"style={{ marginBottom: '6px'}}>{selectedProduct.productId}</span>
                 <h2 style={{ margin: 0 }}>{isAr ? selectedProduct.tradeNameAr : selectedProduct.tradeNameEn}</h2>
-                <p className="muted" style={{ margin: '4px 0 0' }}>
+                <p className="muted"style={{ margin: '4px 0 0'}}>
                   {isAr ? selectedProduct.tradeNameEn : selectedProduct.tradeNameAr} — {selectedProduct.scientificComposition}
                 </p>
               </div>
-              <button className="btn ghost" onClick={() => setSelectedProduct(null)}>✕</button>
+ <button className="btn ghost"onClick={() => setSelectedProduct(null)}>✕</button>
             </div>
 
-            <div className="row wrapRow" style={{ gap: '10px', justifyContent: 'flex-end', marginTop: '8px' }}>
+            <div className="row wrapRow"style={{ gap: '10px', justifyContent: 'flex-end', marginTop: '8px'}}>
               <Link
                 to={`/medicine/${selectedProduct.activeIngredientId}`}
                 className="btn"
                 onClick={() => setSelectedProduct(null)}
               >
-                 {isAr ? 'فتح المرجع السريري الكامل' : 'Open Full Clinical Monograph'}
+                 {isAr ? 'فتح المرجع السريري الكامل': 'Open Full Clinical Monograph'}
               </Link>
               <Link
                 to="/allergy-checker"
                 className="btn ghost"
                 onClick={() => setSelectedProduct(null)}
               >
-                 {isAr ? 'فحص الحساسية الدوائية' : 'Check Drug Allergy Safety'}
+                 {isAr ? 'فحص الحساسية الدوائية': 'Check Drug Allergy Safety'}
               </Link>
             </div>
           </div>
@@ -2197,7 +2197,7 @@ export default function Medicines() {
       {(addingCatalogProd || editingCatalogProd !== null) && (
         <QuickProductEditorModal
           product={editingCatalogProd}
-          defaultIngredientId={selectedIngFilter !== 'all' ? selectedIngFilter : undefined}
+          defaultIngredientId={selectedIngFilter !== 'all'? selectedIngFilter : undefined}
           uid={user?.uid}
           onClose={() => {
             setAddingCatalogProd(false);

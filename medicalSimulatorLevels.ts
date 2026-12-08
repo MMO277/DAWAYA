@@ -376,7 +376,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
             id: 'al_s1',
             prompt: {
               ar: 'يظهر في السجل التثقيفي الموثق: «المنتج السابق: أوجمنتين (Augmentin) — التركيب العلمي: أموكسيسيلين + حمض كلافولانيك — التفاعل: شرى جلدي وتورم بالشفاه». ما هي المادة الفعالة للمضاد الحيوي هنا؟',
-              en: 'The documented educational chart reads: "Prior product: Augmentin — Generic composition: Amoxicillin + Clavulanic Acid — Reaction: Hives & lip swelling." What is the active beta-lactam antibiotic ingredient?',
+              en: 'The documented educational chart reads: "Prior product: Augmentin — Generic composition: Amoxicillin + Clavulanic Acid — Reaction: Hives & lip swelling."What is the active beta-lactam antibiotic ingredient?',
             },
             options: [
               {
@@ -575,7 +575,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
     involvedNpcs: ['pharmacist', 'doctor'],
     briefing: {
       ar: 'في ركن الصيدلية ثلاثي الأبعاد توجد «منصة طلبات المراجعين الثلاثة ». افحص الحالات الثلاث على المنصة وفرّق بينها بدقة، ثم نسّق مع د. مريم ود. طارق.',
-      en: 'At the 3D Pharmacy Counter, inspect the "Pharmacy Triage Slips Stand " to review three distinct visitor cases, then coordinate safe responses with Dr. Mariam and Dr. Tarek.',
+      en: 'At the 3D Pharmacy Counter, inspect the "Pharmacy Triage Slips Stand "to review three distinct visitor cases, then coordinate safe responses with Dr. Mariam and Dr. Tarek.',
     },
     interactiveProps: [
       {
@@ -643,7 +643,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
         targetNpc: 'pharmacist',
         objectiveHint: {
           ar: 'افحص «منصة طلبات الصيدلية » بجوار الكاونتر، وتحدث مع الصيدلانية د. مريم.',
-          en: 'Inspect the "Pharmacy Triage Slips " prop near the counter and speak with Pharmacist Dr. Mariam.',
+          en: 'Inspect the "Pharmacy Triage Slips "prop near the counter and speak with Pharmacist Dr. Mariam.',
         },
         dialogue: {
           ar: 'أهلاً بك في تحدي كاونتر الصيدلية! لدينا ٣ مراجعين في وقت واحد: الأول يطلب مضاداً حيوياً بدون وصفة، الثاني معه شريط دواء مقصوص غير واضح البيانات، والثالث يعاني من أعراض تحتاج تقييماً طبياً. كيف نتصرف مع المراجع الذي يحمل دواءً غير واضح البيانات؟',
@@ -780,7 +780,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
     involvedNpcs: ['patient', 'nurse', 'pharmacist'],
     briefing: {
       ar: 'أحضرك المريض لاستكشاف «خزانة الأدوية المنزلية » التي تحتوي على عبوات مضادات حيوية قديمة. افحص الخزانة ثلاثية الأبعاد لاكتشاف أخطاء التخزين والصلاحية، ثم ساعد الأسرة على فهم خطورة مشاركة أو إعادة استخدام البقايا.',
-      en: 'Explore the 3D "Home Medicine Cabinet " containing leftover antibiotic packages. Inspect the packaging and storage clues, then help the family understand why leftover antibiotics must never be shared or reused.',
+      en: 'Explore the 3D "Home Medicine Cabinet "containing leftover antibiotic packages. Inspect the packaging and storage clues, then help the family understand why leftover antibiotics must never be shared or reused.',
     },
     interactiveProps: [
       {
@@ -848,7 +848,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
         targetNpc: 'patient',
         objectiveHint: {
           ar: 'تحدث مع الأستاذ أحمد، ثم افحص «خزانة الأدوية المنزلية » في وسط الغرفة.',
-          en: 'Talk to Mr. Ahmed, then inspect the 3D "Home Medicine Cabinet " in the center of the room.',
+          en: 'Talk to Mr. Ahmed, then inspect the 3D "Home Medicine Cabinet "in the center of the room.',
         },
         dialogue: {
           ar: 'لقد وضعنا محتويات خزانة الأدوية المنزلية أمامك لفحصها. لماذا لا نكتفي بإعطاء هذه البقايا لأي فرد من الأسرة يشعر بتعب مشابه، أو نخمّن له جرعة منها؟',
@@ -985,7 +985,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
     involvedNpcs: ['nurse', 'patient', 'doctor'],
     briefing: {
       ar: 'قبل إعطاء الجرعة في الجناح، توجه إلى «محطة مطابقة السوار والتذكرة العلاجية » لإكمال لغز التحقق التمريضي خطوة بخطوة، ثم أوقف الإعطاء وصعّد التعارض المكتشف إلى د. طارق.',
-      en: 'Before medication administration, walk to the 3D "Wristband & Chart Verification Terminal " to solve the two-step nursing safety puzzle, then hold the dose and escalate the discrepancy to Dr. Tarek.',
+      en: 'Before medication administration, walk to the 3D "Wristband & Chart Verification Terminal "to solve the two-step nursing safety puzzle, then hold the dose and escalate the discrepancy to Dr. Tarek.',
     },
     interactiveProps: [
       {
@@ -1086,7 +1086,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
         targetNpc: 'nurse',
         objectiveHint: {
           ar: 'تحدث مع الممرضة سارة، ثم حل لغز «محطة مطابقة السوار والتذكرة ».',
-          en: 'Talk to Nurse Sara, then solve the 3D "Wristband & Order Verification Terminal " puzzle.',
+          en: 'Talk to Nurse Sara, then solve the 3D "Wristband & Order Verification Terminal "puzzle.',
         },
         dialogue: {
           ar: 'في هذا المستوى التدريبي ستطبق قائمة فحص سلامة الدواء التمريضية عملياً. توجه أولاً إلى محطة التحقق () لمطابقة هوية المريض والأمر الموصوف وسجل الحساسية، ثم أخبرني: هل يحق لنا تعديل الوصفة بأنفسنا إذا وجدنا خطأ؟',
@@ -1223,7 +1223,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
     involvedNpcs: ['pharmacist', 'doctor'],
     briefing: {
       ar: 'انتقلت الآن إلى بيئة المختبر الطبي ثلاثي الأبعاد! توجه إلى «طاولة العينات وتقرير المزرعة » لمطابقة العينة الخيالية بملصق المريض الصحيح وفهم الفرق بين (حساس S) و(مقاوم R) كمفهوم تعليمي مبسط، ثم ناقش النتيجة مع د. مريم ود. طارق.',
-      en: 'Welcome to the 3D Medical Laboratory! Walk to the "Lab Specimen & Culture Bench " to match the fictional specimen to the correct patient label and interpret a simplified educational culture/susceptibility table with Dr. Mariam and Dr. Tarek.',
+      en: 'Welcome to the 3D Medical Laboratory! Walk to the "Lab Specimen & Culture Bench "to match the fictional specimen to the correct patient label and interpret a simplified educational culture/susceptibility table with Dr. Mariam and Dr. Tarek.',
     },
     interactiveProps: [
       {
@@ -1265,7 +1265,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
                 id: 'lab_o2',
                 label: {
                   ar: 'أنبوب غير ملصق عليه اسم ومكتوب عليه بالقلم «سرير ١ فقط»',
-                  en: 'An unlabeled tube with only "Bed 1" scribbled on the cap',
+                  en: 'An unlabeled tube with only "Bed 1"scribbled on the cap',
                 },
                 isCorrect: false,
                 feedback: {
@@ -1324,7 +1324,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
         targetNpc: 'pharmacist',
         objectiveHint: {
           ar: 'توجه إلى «طاولة العينات وتقرير المزرعة » لحل لغز المطابقة، وتحدث مع د. مريم.',
-          en: 'Walk to the 3D "Lab Specimen & Culture Bench " to solve the matching puzzle, and speak with Dr. Mariam.',
+          en: 'Walk to the 3D "Lab Specimen & Culture Bench "to solve the matching puzzle, and speak with Dr. Mariam.',
         },
         dialogue: {
           ar: 'أهلاً بك في وحدة المختبر الإكلينيكي! قبل إصدار أي نتيجة مزرعة بكتيرية، يجب أولاً مطابقة ملصق العينة بدقة، ثم فهم رموز الحساسية (S) والمقاومة (R). هل يغني هذا النموذج التعليمي المبسط عن تفسير الطبيب المختص في الواقع؟',
@@ -1461,7 +1461,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
     involvedNpcs: ['nurse', 'patient', 'doctor'],
     briefing: {
       ar: 'أثناء المرور الصباحي في الجناح، افحص «لوحة مؤشرات جولة الجناح » لجمع الملاحظات غير التعريفية وملاحظة التغير المقلق في حالة أحد المرضى، ثم تواصل مع الممرضة سارة والمريض وبلّغ د. طارق بشكل منظم بدلاً من محاولة التشخيص الفردي.',
-      en: 'During morning ward rounds, inspect the 3D "Ward Round Observation Board " to connect non-identifying clinical clues and spot a concerning change, then coordinate with Nurse Sara and escalate clearly to Dr. Tarek.',
+      en: 'During morning ward rounds, inspect the 3D "Ward Round Observation Board "to connect non-identifying clinical clues and spot a concerning change, then coordinate with Nurse Sara and escalate clearly to Dr. Tarek.',
     },
     interactiveProps: [
       {
@@ -1484,7 +1484,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
             id: 'wr_s1',
             prompt: {
               ar: 'تظهر لوحة المتابعة الصباحية (دون بيانات شخصية تعريفية): «حالة الجناح أ: مستقرة بدون حمى | حالة الجناح ب: ظهور إسهال مائي متكرر وحمى جديدة بعد ٤ أيام من العلاج». ما الدليل الأهم الذي يجب تصعيده؟',
-              en: 'The non-identifying ward board shows: "Case A: Afebrile & stable | Case B: New onset watery diarrhea and rising fever after 4 days of therapy." Which clue requires immediate escalation to the clinician?',
+              en: 'The non-identifying ward board shows: "Case A: Afebrile & stable | Case B: New onset watery diarrhea and rising fever after 4 days of therapy."Which clue requires immediate escalation to the clinician?',
             },
             options: [
               {
@@ -1698,7 +1698,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
     involvedNpcs: ['nurse', 'doctor'],
     briefing: {
       ar: 'لمنع انتقال الميكروبات داخل الجناح وتقليل الحاجة للمضادات الحيوية أصلاً، توجه إلى «محطة تعقيم اليدين ومهمات الوقاية » لحل لغز خطوات مكافحة العدوى (نظافة اليدين، PPE، وتطهير الأسطح كثيرة اللمس)، ثم راجع الإجراءات مع الممرضة سارة ود. طارق.',
-      en: 'Preventing infection transmission reduces the need for antibiotics in the first place! Walk to the 3D "Hand Hygiene & PPE Puzzle Station " to solve the environmental infection-control puzzle, then review with Nurse Sara and Dr. Tarek.',
+      en: 'Preventing infection transmission reduces the need for antibiotics in the first place! Walk to the 3D "Hand Hygiene & PPE Puzzle Station "to solve the environmental infection-control puzzle, then review with Nurse Sara and Dr. Tarek.',
     },
     interactiveProps: [
       {
@@ -1936,7 +1936,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
     involvedNpcs: ['pharmacist', 'doctor'],
     briefing: {
       ar: 'تحوّل المشهد ثلاثي الأبعاد الآن إلى «مختبر المحاكاة المجهرية ثلاثي الأبعاد »! توجه إلى «منصة التحليل المجهري (بكتيريا مقابل فيروس)» لفحص الكائنات المجهرية وفهم لماذا لا تعالج المضادات الحيوية العدوى الفيروسية وكيف يؤدي الاستخدام الخاطئ لبقاء البكتيريا المقاومة.',
-      en: 'You have entered the stylized 3D Microscopic Investigation Arena ! Walk to the "Microbe Analyzerホログラム (Bacteria vs Virus)" to distinguish bacteria from viruses and discover how inappropriate antibiotic use selects for resistant strains.',
+      en: 'You have entered the stylized 3D Microscopic Investigation Arena ! Walk to the "Microbe Analyzerホログラム (Bacteria vs Virus)"to distinguish bacteria from viruses and discover how inappropriate antibiotic use selects for resistant strains.',
     },
     interactiveProps: [
       {
@@ -2037,7 +2037,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
         targetNpc: 'pharmacist',
         objectiveHint: {
           ar: 'افحص «منصة الفحص المجهري ثلاثي الأبعاد » وتحدث مع د. مريم.',
-          en: 'Inspect the 3D "Microscopic Clue Analyzer " in the center of the arena and talk to Dr. Mariam.',
+          en: 'Inspect the 3D "Microscopic Clue Analyzer "in the center of the arena and talk to Dr. Mariam.',
         },
         dialogue: {
           ar: 'مرحباً بك في البيئة المجهرية ثلاثية الأبعاد! هنا نشاهد عن قرب الفرق بين البكتيريا والفيروسات وكيف تنشأ مقاومة المضادات الحيوية (AMR). توجه إلى منصة الفحص المجهري () لحل الأدلة، وتذكر: هل اختياراتنا داخل اللعبة تحدد علاجاً حقيقياً لمريض؟',
@@ -2174,7 +2174,7 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
     involvedNpcs: ['nurse', 'patient', 'pharmacist', 'doctor'],
     briefing: {
  ar: 'مرحباً بك في المهمة النهائية الشاملة! في هذه الجولة الختامية ستزور جميع أعضاء الفريق وتحل محطتين ثلاثيتي الأبعاد: «منصة تدقيق سلامة الدواء والحساسية » و«محطة مكافحة العدوى والتسليم السريري » لتطبيق كل ما تعلمته في رعاية آمنة متكاملة.',
- en: 'Welcome to the Final Capstone Mission! Coordinate with all four NPCs and solve two 3D stations—"Medication & Allergy Audit Console " and "Infection Control & Team Handoff Hub "—to synthesize every safe care principle.',
+ en: 'Welcome to the Final Capstone Mission! Coordinate with all four NPCs and solve two 3D stations—"Medication & Allergy Audit Console "and "Infection Control & Team Handoff Hub "—to synthesize every safe care principle.',
     },
     interactiveProps: [
       {
@@ -2471,7 +2471,7 @@ export function loadSimulatorProgress(): SimulatorSavedProgress {
         earnedBadgeIds: Array.isArray(parsed.earnedBadgeIds)
           ? parsed.earnedBadgeIds.filter((x: unknown) => typeof x === 'string')
           : [],
-        lastPlayedId: typeof parsed.lastPlayedId === 'string' ? parsed.lastPlayedId : undefined,
+        lastPlayedId: typeof parsed.lastPlayedId === 'string'? parsed.lastPlayedId : undefined,
       };
     }
   } catch {
@@ -2496,7 +2496,7 @@ export function saveSimulatorProgress(progress: SimulatorSavedProgress): void {
  * Checks whether a campaign level is unlocked based on completed level IDs.
  * - All 5 original scenarios are always unlocked (backward compatibility).
  * - Campaign Level 1 ('level-1-er-first-response') is unlocked by default.
- * - Campaign Levels 2..10 require their `requiredLevelId` to be in `completedIds`.
+ * - Campaign Levels 2..10 require their `requiredLevelId`to be in `completedIds`.
  */
 export function isExperienceUnlocked(
   itemId: string,

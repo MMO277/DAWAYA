@@ -14,7 +14,7 @@ import {
   TriageInputState,
 } from './greenPrescriptionData';
 
-type ActiveSection = 'nursing_care' | 'wizard' | 'qr_share' | 'privacy_governance';
+type ActiveSection = 'nursing_care'| 'wizard'| 'qr_share'| 'privacy_governance';
 
 export default function GreenPrescription() {
   const { lang } = useLang();
@@ -30,7 +30,7 @@ export default function GreenPrescription() {
   const [selectedRedFlags, setSelectedRedFlags] = useState<string[]>([]);
   const [highRiskNone, setHighRiskNone] = useState<boolean>(false);
   const [selectedHighRisks, setSelectedHighRisks] = useState<string[]>([]);
-  const [progression, setProgression] = useState<'mild_stable' | 'worsening_persistent' | 'unsure' | null>(null);
+  const [progression, setProgression] = useState<'mild_stable'| 'worsening_persistent'| 'unsure'| null>(null);
   const [validationMsg, setValidationMsg] = useState<string>('');
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
 
@@ -53,7 +53,7 @@ export default function GreenPrescription() {
 
   const currentPlan = pathway ? GREEN_CARE_PLANS[pathway] : null;
   const todayStr = useMemo(
-    () => new Date().toLocaleDateString(isAr ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' }),
+    () => new Date().toLocaleDateString(isAr ? 'ar-EG': 'en-GB', { year: 'numeric', month: 'long', day: 'numeric'}),
     [isAr]
   );
 
@@ -126,40 +126,40 @@ export default function GreenPrescription() {
   return (
     <main className="wrap stack green-rx-page">
       {/* Top Navigation & Non-Print Controls */}
-      <div className="row wrapRow no-print" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-        <Link to="/">{isAr ? 'الرئيسية' : 'Home'}</Link>
-        <div className="row wrapRow" style={{ gap: '8px' }}>
+      <div className="row wrapRow no-print"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
+        <Link to="/">{isAr ? 'الرئيسية': 'Home'}</Link>
+        <div className="row wrapRow"style={{ gap: '8px'}}>
           <button
             type="button"
-            className={`btn small ${section === 'nursing_care' ? '' : 'ghost'}`}
-            style={section === 'nursing_care' ? { background: '#059669', borderColor: '#059669', color: '#fff' } : {}}
+            className={`btn small ${section === 'nursing_care'? '': 'ghost'}`}
+            style={section === 'nursing_care'? { background: '#059669', borderColor: '#059669', color: '#fff'} : {}}
             onClick={() => setSection('nursing_care')}
           >
-            {isAr ? 'نظام الرعاية غير الدوائية والإجراءات التمريضية' : 'Symptom-Based Nursing Care'}
+            {isAr ? 'نظام الرعاية غير الدوائية والإجراءات التمريضية': 'Symptom-Based Nursing Care'}
           </button>
           <button
             type="button"
-            className={`btn small ${section === 'wizard' ? '' : 'ghost'}`}
-            style={section === 'wizard' ? { background: '#15803d', borderColor: '#15803d' } : {}}
+            className={`btn small ${section === 'wizard'? '': 'ghost'}`}
+            style={section === 'wizard'? { background: '#15803d', borderColor: '#15803d'} : {}}
             onClick={() => setSection('wizard')}
           >
-            {isAr ? 'الروشتة الخضرا (التقييم الذاتي)' : 'Green Prescription Tool'}
+            {isAr ? 'الروشتة الخضرا (التقييم الذاتي)': 'Green Prescription Tool'}
           </button>
           <button
             type="button"
-            className={`btn small ${section === 'qr_share' ? '' : 'ghost'}`}
-            style={section === 'qr_share' ? { background: '#15803d', borderColor: '#15803d' } : {}}
+            className={`btn small ${section === 'qr_share'? '': 'ghost'}`}
+            style={section === 'qr_share'? { background: '#15803d', borderColor: '#15803d'} : {}}
             onClick={() => setSection('qr_share')}
           >
-            {isAr ? 'رمز QR العام للمنصة' : 'Public QR Code'}
+            {isAr ? 'رمز QR العام للمنصة': 'Public QR Code'}
           </button>
           <button
             type="button"
-            className={`btn small ${section === 'privacy_governance' ? '' : 'ghost'}`}
-            style={section === 'privacy_governance' ? { background: '#15803d', borderColor: '#15803d' } : {}}
+            className={`btn small ${section === 'privacy_governance'? '': 'ghost'}`}
+            style={section === 'privacy_governance'? { background: '#15803d', borderColor: '#15803d'} : {}}
             onClick={() => setSection('privacy_governance')}
           >
-            {isAr ? 'الخصوصية والمصادر' : 'Privacy & Sources'}
+            {isAr ? 'الخصوصية والمصادر': 'Privacy & Sources'}
           </button>
         </div>
       </div>
@@ -174,13 +174,13 @@ export default function GreenPrescription() {
           border: 'none',
         }}
       >
-        <div className="row wrapRow" style={{ gap: '12px', alignItems: 'center' }}>
-          <span style={{ display: 'inline-flex', color: '#d1fae5' }}><Icon name="stethoscope" size={34} /></span>
+        <div className="row wrapRow"style={{ gap: '12px', alignItems: 'center'}}>
+          <span style={{ display: 'inline-flex', color: '#d1fae5'}}><Icon name="stethoscope"size={34} /></span>
           <div>
-            <h1 style={{ color: '#fff', margin: 0, fontSize: '1.65rem' }}>
-              {isAr ? 'الروشتة الخضرا الذكية | Green Prescription' : 'Green Prescription | Digital Self-Care Guide'}
+            <h1 style={{ color: '#fff', margin: 0, fontSize: '1.65rem'}}>
+              {isAr ? 'الروشتة الخضرا الذكية | Green Prescription': 'Green Prescription | Digital Self-Care Guide'}
             </h1>
-            <p style={{ color: '#d1fae5', margin: '4px 0 0', fontSize: '0.98rem' }}>
+            <p style={{ color: '#d1fae5', margin: '4px 0 0', fontSize: '0.98rem'}}>
               {isAr
                 ? 'دليل التوجيه التمريضي للرعاية الذاتية للأعراض البسيطة وترشيد استخدام المضادات الحيوية'
                 : 'Nurse-led digital self-care guidance for mild symptoms and responsible antibiotic stewardship'}
@@ -200,7 +200,7 @@ export default function GreenPrescription() {
             lineHeight: 1.65,
           }}
         >
-          <strong>ℹ{isAr ? 'تعريف وحدود الخدمة:' : 'Service Scope & Boundaries:'} </strong>
+          <strong>ℹ{isAr ? 'تعريف وحدود الخدمة:': 'Service Scope & Boundaries:'} </strong>
           {isAr
             ? '«الروشتة الخضرا» هي خطة إرشادية عامة للرعاية الذاتية غير الدوائية وليست وصفة طبية أو أداة تشخيص. لا تصف هذه الأداة أي أدوية، ولا تحدد ما إذا كانت العدوى بكتيرية أو فيروسية، ولا تغني عن استشارة الطبيب أو الصيدلي. لا يتم طلب أو حفظ أي بيانات شخصية أو صحية.'
             : 'The Green Prescription is a general non-pharmacological self-care guide, NOT a medical prescription or diagnostic tool. It does not prescribe medicines or replace a doctor or pharmacist. No personal data is collected or stored.'}
@@ -208,55 +208,55 @@ export default function GreenPrescription() {
       </header>
 
       {/* SECTION 0: SYMPTOM-BASED NON-PHARMACOLOGICAL CARE & NURSING PROCEDURES SYSTEM */}
-      {section === 'nursing_care' && <SymptomNursingCareSystem />}
+      {section === 'nursing_care'&& <SymptomNursingCareSystem />}
 
       {/* SECTION 1: INTERACTIVE GREEN PRESCRIPTION WIZARD */}
-      {section === 'wizard' && (
+      {section === 'wizard'&& (
         <div className="stack">
           {/* Step Progress Indicator (Hidden in Print) */}
-          <div className="row wrapRow no-print" style={{ gap: '8px', justifyContent: 'center' }}>
+          <div className="row wrapRow no-print"style={{ gap: '8px', justifyContent: 'center'}}>
             <span
               className="badge"
               style={{
                 padding: '6px 14px',
-                background: step === 1 ? '#15803d' : '#dcfce7',
-                color: step === 1 ? '#fff' : '#166534',
+                background: step === 1 ? '#15803d': '#dcfce7',
+                color: step === 1 ? '#fff': '#166534',
                 fontSize: '0.88rem',
               }}
             >
-              1. {isAr ? 'اختيار الشكوى' : '1. Select Symptom'}
+              1. {isAr ? 'اختيار الشكوى': '1. Select Symptom'}
             </span>
             <span></span>
             <span
               className="badge"
               style={{
                 padding: '6px 14px',
-                background: step === 2 ? '#15803d' : '#dcfce7',
-                color: step === 2 ? '#fff' : '#166534',
+                background: step === 2 ? '#15803d': '#dcfce7',
+                color: step === 2 ? '#fff': '#166534',
                 fontSize: '0.88rem',
               }}
             >
-              2. {isAr ? 'أسئلة فرز الأمان' : '2. Safety Triage'}
+              2. {isAr ? 'أسئلة فرز الأمان': '2. Safety Triage'}
             </span>
             <span></span>
             <span
               className="badge"
               style={{
                 padding: '6px 14px',
-                background: step === 3 ? '#15803d' : '#dcfce7',
-                color: step === 3 ? '#fff' : '#166534',
+                background: step === 3 ? '#15803d': '#dcfce7',
+                color: step === 3 ? '#fff': '#166534',
                 fontSize: '0.88rem',
               }}
             >
-              3. {isAr ? 'التوجيه والخطة' : '3. Guidance & Plan'}
+              3. {isAr ? 'التوجيه والخطة': '3. Guidance & Plan'}
             </span>
           </div>
 
           {/* STEP 1: CHOOSE SYMPTOM PATHWAY */}
           {step === 1 && (
-            <section className="card stack" aria-labelledby="step1-heading">
-              <h2 id="step1-heading" style={{ color: '#166534' }}>
-                1{isAr ? 'اختر نوع الشكوى أو العرض الحالي:' : 'Step 1: Select the Current Symptom:'}
+            <section className="card stack"aria-labelledby="step1-heading">
+              <h2 id="step1-heading"style={{ color: '#166534'}}>
+                1{isAr ? 'اختر نوع الشكوى أو العرض الحالي:': 'Step 1: Select the Current Symptom:'}
               </h2>
               <p className="muted small">
                 {isAr
@@ -264,7 +264,7 @@ export default function GreenPrescription() {
                   : 'Tap the card that matches the current complaint to proceed to safety screening:'}
               </p>
 
-              <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '14px' }}>
+              <div className="grid"style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '14px'}}>
                 {(Object.keys(GREEN_CARE_PLANS) as SymptomPathwayId[]).map((key) => {
                   const p = GREEN_CARE_PLANS[key];
                   return (
@@ -276,7 +276,7 @@ export default function GreenPrescription() {
                       style={{
                         textAlign: 'start',
                         cursor: 'pointer',
-                        border: pathway === p.id ? '2px solid #15803d' : '1px solid var(--line)',
+                        border: pathway === p.id ? '2px solid #15803d': '1px solid var(--line)',
                         borderTop: '4px solid #15803d',
                         padding: '18px',
                         display: 'flex',
@@ -284,15 +284,15 @@ export default function GreenPrescription() {
                         gap: '8px',
                       }}
                     >
-                      <div style={{ fontSize: '2rem' }}>{p.icon}</div>
-                      <h3 style={{ margin: 0, color: '#14532d', fontSize: '1.1rem' }}>
+                      <div style={{ fontSize: '2rem'}}>{p.icon}</div>
+                      <h3 style={{ margin: 0, color: '#14532d', fontSize: '1.1rem'}}>
                         {pick(p.title, lang)}
                       </h3>
-                      <p className="small muted" style={{ margin: 0 }}>
+                      <p className="small muted"style={{ margin: 0 }}>
                         {pick(p.subtitle, lang)}
                       </p>
-                      <span style={{ color: '#15803d', fontWeight: 700, fontSize: '0.88rem', marginTop: '4px' }}>
-                        {isAr ? 'اختيار ومتابعة فحص الأمان ' : 'Select & Continue '}
+                      <span style={{ color: '#15803d', fontWeight: 700, fontSize: '0.88rem', marginTop: '4px'}}>
+                        {isAr ? 'اختيار ومتابعة فحص الأمان ': 'Select & Continue '}
                       </span>
                     </button>
                   );
@@ -303,27 +303,27 @@ export default function GreenPrescription() {
 
           {/* STEP 2: CONSERVATIVE SAFETY TRIAGE QUESTIONS */}
           {step === 2 && currentPlan && (
-            <section className="card stack" aria-labelledby="step2-heading">
-              <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+            <section className="card stack"aria-labelledby="step2-heading">
+              <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
                 <div>
-                  <span className="badge approved" style={{ marginBottom: '4px' }}>
+                  <span className="badge approved"style={{ marginBottom: '4px'}}>
                     {currentPlan.icon} {pick(currentPlan.title, lang)}
                   </span>
-                  <h2 id="step2-heading" style={{ margin: 0, color: '#166534' }}>
-                    2{isAr ? 'أسئلة فرز السلامة وعلامات الخطر (إلزامية قبل عرض الخطة)' : 'Step 2: Mandatory Safety & Red-Flag Screening'}
+                  <h2 id="step2-heading"style={{ margin: 0, color: '#166534'}}>
+                    2{isAr ? 'أسئلة فرز السلامة وعلامات الخطر (إلزامية قبل عرض الخطة)': 'Step 2: Mandatory Safety & Red-Flag Screening'}
                   </h2>
                 </div>
-                <button type="button" className="btn ghost small" onClick={() => setStep(1)}>
-                  {isAr ? 'تغيير الشكوى' : 'Change Symptom'}
+                <button type="button"className="btn ghost small"onClick={() => setStep(1)}>
+                  {isAr ? 'تغيير الشكوى': 'Change Symptom'}
                 </button>
               </div>
 
               {/* Question Block A: Red Flags */}
-              <fieldset className="card" style={{ border: '2px solid #fecaca', background: 'var(--bg-subtle, #fff)' }}>
+              <fieldset className="card"style={{ border: '2px solid #fecaca', background: 'var(--bg-subtle, #fff)'}}>
                 <legend style={{ color: '#b91c1c', fontWeight: 700 }}>
-                  {isAr ? 'أولاً: هل توجد أي علامة من علامات الخطر التالية؟' : 'A. Are any of the following danger signs (Red Flags) present?'}
+                  {isAr ? 'أولاً: هل توجد أي علامة من علامات الخطر التالية؟': 'A. Are any of the following danger signs (Red Flags) present?'}
                 </legend>
-                <div className="stack" style={{ gap: '10px', marginTop: '8px' }}>
+                <div className="stack"style={{ gap: '10px', marginTop: '8px'}}>
                   {RED_FLAG_ITEMS.map((rf) => (
                     <label
                       key={rf.id}
@@ -331,8 +331,8 @@ export default function GreenPrescription() {
                       style={{
                         padding: '10px 12px',
                         borderRadius: '8px',
-                        border: selectedRedFlags.includes(rf.id) ? '2px solid #dc2626' : '1px solid var(--line)',
-                        background: selectedRedFlags.includes(rf.id) ? '#fef2f2' : 'transparent',
+                        border: selectedRedFlags.includes(rf.id) ? '2px solid #dc2626': '1px solid var(--line)',
+                        background: selectedRedFlags.includes(rf.id) ? '#fef2f2': 'transparent',
                         cursor: 'pointer',
                       }}
                     >
@@ -350,8 +350,8 @@ export default function GreenPrescription() {
                     style={{
                       padding: '12px',
                       borderRadius: '8px',
-                      border: redFlagsNone ? '2px solid #16a34a' : '1px solid var(--line)',
-                      background: redFlagsNone ? '#f0fdf4' : 'transparent',
+                      border: redFlagsNone ? '2px solid #16a34a': '1px solid var(--line)',
+                      background: redFlagsNone ? '#f0fdf4': 'transparent',
                       fontWeight: 700,
                       cursor: 'pointer',
                     }}
@@ -361,19 +361,19 @@ export default function GreenPrescription() {
                       checked={redFlagsNone}
                       onChange={handleSelectNoRedFlags}
                     />
-                    <span style={{ color: '#15803d' }}>
-                      {isAr ? 'لا، لا توجد أي علامة من علامات الخطر السابقة' : 'No, none of the above danger signs are present'}
+                    <span style={{ color: '#15803d'}}>
+                      {isAr ? 'لا، لا توجد أي علامة من علامات الخطر السابقة': 'No, none of the above danger signs are present'}
                     </span>
                   </label>
                 </div>
               </fieldset>
 
               {/* Question Block B: High-Risk / Special Groups */}
-              <fieldset className="card" style={{ border: '1px solid var(--line)' }}>
-                <legend style={{ fontWeight: 700, color: '#0f172a' }}>
-                  {isAr ? 'ثانياً: هل ينتمي المريض لأي من الفئات التي تتطلب حذراً طبياً خاصاً؟' : 'B. Does the patient belong to any high-risk or special care group?'}
+              <fieldset className="card"style={{ border: '1px solid var(--line)'}}>
+                <legend style={{ fontWeight: 700, color: '#0f172a'}}>
+                  {isAr ? 'ثانياً: هل ينتمي المريض لأي من الفئات التي تتطلب حذراً طبياً خاصاً؟': 'B. Does the patient belong to any high-risk or special care group?'}
                 </legend>
-                <div className="stack" style={{ gap: '10px', marginTop: '8px' }}>
+                <div className="stack"style={{ gap: '10px', marginTop: '8px'}}>
                   {HIGH_RISK_GROUP_ITEMS.map((hr) => (
                     <label
                       key={hr.id}
@@ -381,8 +381,8 @@ export default function GreenPrescription() {
                       style={{
                         padding: '10px 12px',
                         borderRadius: '8px',
-                        border: selectedHighRisks.includes(hr.id) ? '2px solid #d97706' : '1px solid var(--line)',
-                        background: selectedHighRisks.includes(hr.id) ? '#fffbeb' : 'transparent',
+                        border: selectedHighRisks.includes(hr.id) ? '2px solid #d97706': '1px solid var(--line)',
+                        background: selectedHighRisks.includes(hr.id) ? '#fffbeb': 'transparent',
                         cursor: 'pointer',
                       }}
                     >
@@ -400,8 +400,8 @@ export default function GreenPrescription() {
                     style={{
                       padding: '12px',
                       borderRadius: '8px',
-                      border: highRiskNone ? '2px solid #16a34a' : '1px solid var(--line)',
-                      background: highRiskNone ? '#f0fdf4' : 'transparent',
+                      border: highRiskNone ? '2px solid #16a34a': '1px solid var(--line)',
+                      background: highRiskNone ? '#f0fdf4': 'transparent',
                       fontWeight: 700,
                       cursor: 'pointer',
                     }}
@@ -411,69 +411,69 @@ export default function GreenPrescription() {
                       checked={highRiskNone}
                       onChange={handleSelectNoHighRisks}
                     />
-                    <span style={{ color: '#15803d' }}>
-                      {isAr ? 'لا، المريض بالغ سليم ولا ينتمي لأي من الفئات السابقة' : 'No, the user is a healthy adult not in any of the above groups'}
+                    <span style={{ color: '#15803d'}}>
+                      {isAr ? 'لا، المريض بالغ سليم ولا ينتمي لأي من الفئات السابقة': 'No, the user is a healthy adult not in any of the above groups'}
                     </span>
                   </label>
                 </div>
               </fieldset>
 
               {/* Question Block C: Symptom Progression */}
-              <fieldset className="card" style={{ border: '1px solid var(--line)' }}>
+              <fieldset className="card"style={{ border: '1px solid var(--line)'}}>
                 <legend style={{ fontWeight: 700 }}>
-                  {isAr ? 'ثالثاً: كيف تصف شدة ومسار الأعراض حالياً؟' : 'C. How would you describe the severity and progression of symptoms?'}
+                  {isAr ? 'ثالثاً: كيف تصف شدة ومسار الأعراض حالياً؟': 'C. How would you describe the severity and progression of symptoms?'}
                 </legend>
                 <div className="options">
                   <button
                     type="button"
-                    className={`opt ${progression === 'mild_stable' ? 'right' : ''}`}
+                    className={`opt ${progression === 'mild_stable'? 'right': ''}`}
                     onClick={() => {
                       setProgression('mild_stable');
                       setValidationMsg('');
                     }}
                   >
-                    {isAr ? 'أعراض بسيطة ومستقرة وفي بدايتها' : 'Mild and stable symptoms'}
+                    {isAr ? 'أعراض بسيطة ومستقرة وفي بدايتها': 'Mild and stable symptoms'}
                   </button>
                   <button
                     type="button"
-                    className={`opt ${progression === 'worsening_persistent' ? 'bad' : ''}`}
+                    className={`opt ${progression === 'worsening_persistent'? 'bad': ''}`}
                     onClick={() => {
                       setProgression('worsening_persistent');
                       setValidationMsg('');
                     }}
                   >
-                    {isAr ? 'أعراض شديدة، أو تزداد سوءاً، أو مستمرة منذ عدة أيام دون تحسن' : 'Worsening symptoms or persistent without improvement'}
+                    {isAr ? 'أعراض شديدة، أو تزداد سوءاً، أو مستمرة منذ عدة أيام دون تحسن': 'Worsening symptoms or persistent without improvement'}
                   </button>
                   <button
                     type="button"
-                    className={`opt ${progression === 'unsure' ? 'bad' : ''}`}
+                    className={`opt ${progression === 'unsure'? 'bad': ''}`}
                     onClick={() => {
                       setProgression('unsure');
                       setValidationMsg('');
                     }}
                   >
-                    {isAr ? 'لست متأكداً من شدة الحالة' : 'Not sure about symptom severity'}
+                    {isAr ? 'لست متأكداً من شدة الحالة': 'Not sure about symptom severity'}
                   </button>
                 </div>
               </fieldset>
 
               {validationMsg && (
-                <div className="alert" role="alert">
+                <div className="alert"role="alert">
                   {validationMsg}
                 </div>
               )}
 
-              <div className="row wrapRow" style={{ justifyContent: 'space-between', marginTop: '8px' }}>
-                <button type="button" className="btn ghost" onClick={resetAll}>
-                  {isAr ? 'إلغاء والبدء من جديد' : 'Start Over'}
+              <div className="row wrapRow"style={{ justifyContent: 'space-between', marginTop: '8px'}}>
+                <button type="button"className="btn ghost"onClick={resetAll}>
+                  {isAr ? 'إلغاء والبدء من جديد': 'Start Over'}
                 </button>
                 <button
                   type="button"
                   className="btn"
-                  style={{ background: '#15803d', borderColor: '#15803d', padding: '12px 24px', fontSize: '1.05rem' }}
+                  style={{ background: '#15803d', borderColor: '#15803d', padding: '12px 24px', fontSize: '1.05rem'}}
                   onClick={proceedToResult}
                 >
-                  {isAr ? 'عرض نتيجة التقييم والتوجيه الصحي ' : 'View Guidance Result '}
+                  {isAr ? 'عرض نتيجة التقييم والتوجيه الصحي ': 'View Guidance Result '}
                 </button>
               </div>
             </section>
@@ -483,29 +483,29 @@ export default function GreenPrescription() {
           {step === 3 && currentPlan && (
             <section className="stack">
               {/* Action Toolbar (Hidden in Print) */}
-              <div className="row wrapRow no-print" style={{ justifyContent: 'space-between' }}>
-                <div className="row wrapRow" style={{ gap: '8px' }}>
-                  <button type="button" className="btn ghost small" onClick={() => setStep(2)}>
-                    {isAr ? 'العودة وتعديل الإجابات' : 'Edit Answers'}
+              <div className="row wrapRow no-print"style={{ justifyContent: 'space-between'}}>
+                <div className="row wrapRow"style={{ gap: '8px'}}>
+                  <button type="button"className="btn ghost small"onClick={() => setStep(2)}>
+                    {isAr ? 'العودة وتعديل الإجابات': 'Edit Answers'}
                   </button>
-                  <button type="button" className="btn ghost small" onClick={resetAll}>
-                    {isAr ? 'ابدأ تقييماً جديداً' : 'Start New Assessment'}
+                  <button type="button"className="btn ghost small"onClick={resetAll}>
+                    {isAr ? 'ابدأ تقييماً جديداً': 'Start New Assessment'}
                   </button>
                 </div>
-                {triageLevel === 'green_care' && (
+                {triageLevel === 'green_care'&& (
                   <button
                     type="button"
                     className="btn"
-                    style={{ background: '#15803d', borderColor: '#15803d' }}
+                    style={{ background: '#15803d', borderColor: '#15803d'}}
                     onClick={() => window.print()}
                   >
-                    {isAr ? 'طباعة / حفظ كملف PDF' : 'Print / Save as PDF'}
+                    {isAr ? 'طباعة / حفظ كملف PDF': 'Print / Save as PDF'}
                   </button>
                 )}
               </div>
 
               {/* LEVEL 1: RED FLAG (URGENT MEDICAL EVALUATION) */}
-              {triageLevel === 'red_flag' && (
+              {triageLevel === 'red_flag'&& (
                 <div
                   className="card stack"
                   role="alert"
@@ -515,13 +515,13 @@ export default function GreenPrescription() {
                     padding: '24px',
                   }}
                 >
-                  <div className="row" style={{ gap: '12px', alignItems: 'center' }}>
-                    <span style={{ fontSize: '2.5rem' }}></span>
+                  <div className="row"style={{ gap: '12px', alignItems: 'center'}}>
+                    <span style={{ fontSize: '2.5rem'}}></span>
                     <div>
-                      <span className="badge" style={{ background: '#dc2626', color: '#fff', fontWeight: 700 }}>
-                        Red Flag — {isAr ? 'توجيه عاجل وطارئ' : 'Urgent Medical Alert'}
+                      <span className="badge"style={{ background: '#dc2626', color: '#fff', fontWeight: 700 }}>
+                        Red Flag — {isAr ? 'توجيه عاجل وطارئ': 'Urgent Medical Alert'}
                       </span>
-                      <h2 style={{ color: '#991b1b', margin: '4px 0 0' }}>
+                      <h2 style={{ color: '#991b1b', margin: '4px 0 0'}}>
                         {isAr
                           ? 'هذه الحالة تتطلب تقييماً طبياً عاجلاً — الرعاية المنزلية غير كافية'
                           : 'Urgent Medical Evaluation Required — Home Self-Care is Not Sufficient'}
@@ -535,9 +535,9 @@ export default function GreenPrescription() {
                       : 'Based on the danger signs reported, home self-care is not safe or sufficient. Please seek immediate urgent medical care at the nearest emergency department or contact local emergency services.'}
                   </p>
 
-                  <div className="card" style={{ background: '#fff', border: '1px solid #fca5a5' }}>
-                    <h3 style={{ color: '#991b1b', margin: '0 0 8px' }}>
-                      {isAr ? 'ما يجب فعله الآن فوراً:' : 'Immediate Action Steps:'}
+                  <div className="card"style={{ background: '#fff', border: '1px solid #fca5a5'}}>
+                    <h3 style={{ color: '#991b1b', margin: '0 0 8px'}}>
+                      {isAr ? 'ما يجب فعله الآن فوراً:': 'Immediate Action Steps:'}
                     </h3>
                     <ul style={{ margin: 0, paddingInlineStart: '20px', lineHeight: 1.8 }}>
                       <li>
@@ -562,8 +562,8 @@ export default function GreenPrescription() {
                     </ul>
                   </div>
 
-                  <div className="row wrapRow no-print" style={{ gap: '10px' }}>
-                    <a href={`tel:${emergency.number}`} className="btn danger" style={{ fontSize: '1.05rem', padding: '12px 24px' }}>
+                  <div className="row wrapRow no-print"style={{ gap: '10px'}}>
+                    <a href={`tel:${emergency.number}`} className="btn danger"style={{ fontSize: '1.05rem', padding: '12px 24px'}}>
                       {' '}
                       {tr(
                         lang,
@@ -573,15 +573,15 @@ export default function GreenPrescription() {
                         `Llamar a emergencias (${countryName}: ${emergency.number})`
                       )}
                     </a>
-                    <button type="button" className="btn ghost" onClick={resetAll}>
-                      {isAr ? 'ابدأ من جديد' : 'Start Over'}
+                    <button type="button"className="btn ghost"onClick={resetAll}>
+                      {isAr ? 'ابدأ من جديد': 'Start Over'}
                     </button>
                   </div>
                 </div>
               )}
 
               {/* LEVEL 2: AMBER ALERT (PROFESSIONAL MEDICAL / PHARMACIST EVALUATION) */}
-              {triageLevel === 'amber_alert' && (
+              {triageLevel === 'amber_alert'&& (
                 <div
                   className="card stack"
                   role="region"
@@ -592,13 +592,13 @@ export default function GreenPrescription() {
                     padding: '24px',
                   }}
                 >
-                  <div className="row" style={{ gap: '12px', alignItems: 'center' }}>
-                    <span style={{ fontSize: '2.4rem' }}></span>
+                  <div className="row"style={{ gap: '12px', alignItems: 'center'}}>
+                    <span style={{ fontSize: '2.4rem'}}></span>
                     <div>
-                      <span className="badge" style={{ background: '#d97706', color: '#fff', fontWeight: 700 }}>
-                        Amber Alert — {isAr ? 'توصية بتقييم طبي أو صيدلي' : 'Professional Evaluation Recommended'}
+                      <span className="badge"style={{ background: '#d97706', color: '#fff', fontWeight: 700 }}>
+                        Amber Alert — {isAr ? 'توصية بتقييم طبي أو صيدلي': 'Professional Evaluation Recommended'}
                       </span>
-                      <h2 style={{ color: '#92400e', margin: '4px 0 0' }}>
+                      <h2 style={{ color: '#92400e', margin: '4px 0 0'}}>
                         {isAr
                           ? 'نوصي بمراجعة الطبيب أو الصيدلي لتقييم الحالة بدقة'
                           : 'We Recommend Consulting a Doctor or Pharmacist'}
@@ -612,9 +612,9 @@ export default function GreenPrescription() {
                       : 'Because this case involves a higher-risk group (infants/children, pregnancy, older adults, or chronic illness), worsening/persistent symptoms, or an unclear complaint, general self-care guidance alone is not sufficient.'}
                   </p>
 
-                  <div className="card" style={{ background: '#fff', border: '1px solid #fde68a' }}>
-                    <h3 style={{ color: '#92400e', margin: '0 0 8px' }}>
-                      {isAr ? 'إرشادات السلامة لحين مراجعة المختص:' : 'Safety Guidance Until Professional Review:'}
+                  <div className="card"style={{ background: '#fff', border: '1px solid #fde68a'}}>
+                    <h3 style={{ color: '#92400e', margin: '0 0 8px'}}>
+                      {isAr ? 'إرشادات السلامة لحين مراجعة المختص:': 'Safety Guidance Until Professional Review:'}
                     </h3>
                     <ul style={{ margin: 0, paddingInlineStart: '20px', lineHeight: 1.8 }}>
                       <li>
@@ -635,19 +635,19 @@ export default function GreenPrescription() {
                     </ul>
                   </div>
 
-                  <div className="row wrapRow no-print" style={{ gap: '10px' }}>
-                    <button type="button" className="btn ghost" onClick={() => setStep(2)}>
-                      {isAr ? 'مراجعة الإجابات' : 'Review Answers'}
+                  <div className="row wrapRow no-print"style={{ gap: '10px'}}>
+                    <button type="button"className="btn ghost"onClick={() => setStep(2)}>
+                      {isAr ? 'مراجعة الإجابات': 'Review Answers'}
                     </button>
-                    <button type="button" className="btn" onClick={resetAll}>
-                      {isAr ? 'ابدأ من جديد' : 'Start Over'}
+                    <button type="button"className="btn"onClick={resetAll}>
+                      {isAr ? 'ابدأ من جديد': 'Start Over'}
                     </button>
                   </div>
                 </div>
               )}
 
               {/* LEVEL 3: GREEN CARE (PRINTABLE SELF-CARE PLAN CARD) */}
-              {triageLevel === 'green_care' && (
+              {triageLevel === 'green_care'&& (
                 <article
                   className="card stack green-rx-printable-card"
                   style={{
@@ -667,8 +667,8 @@ export default function GreenPrescription() {
                       paddingBottom: '16px',
                     }}
                   >
-                    <div className="row" style={{ gap: '12px', alignItems: 'center' }}>
-                      <span style={{ fontSize: '2.5rem' }}></span>
+                    <div className="row"style={{ gap: '12px', alignItems: 'center'}}>
+                      <span style={{ fontSize: '2.5rem'}}></span>
                       <div>
                         <span
                           className="badge"
@@ -679,23 +679,23 @@ export default function GreenPrescription() {
                             fontWeight: 700,
                           }}
                         >
-                          Green Care — {isAr ? 'إرشادات رعاية ذاتية عامة' : 'General Self-Care Guidance'}
+                          Green Care — {isAr ? 'إرشادات رعاية ذاتية عامة': 'General Self-Care Guidance'}
                         </span>
-                        <h2 style={{ color: '#14532d', margin: '4px 0 0', fontSize: '1.45rem' }}>
+                        <h2 style={{ color: '#14532d', margin: '4px 0 0', fontSize: '1.45rem'}}>
                           {isAr
                             ? 'خطة الرعاية الذاتية — Green Prescription'
                             : 'Self-Care Guidance Plan — Green Prescription'}
                         </h2>
                         <div className="small muted">
-                          {isAr ? 'الشكوى المختارة:' : 'Selected Pathway:'}{' '}
+                          {isAr ? 'الشكوى المختارة:': 'Selected Pathway:'}{' '}
                           <b>{pick(currentPlan.title, lang)}</b>
                         </div>
                       </div>
                     </div>
 
-                    <div className="small muted" style={{ textAlign: 'end' }}>
-                      <div>{isAr ? 'تاريخ الإنشاء:' : 'Created on:'} <b>{todayStr}</b></div>
-                      <div>{isAr ? 'وثيقة تثقيفية بدون بيانات شخصية' : 'Anonymous Educational Guide'}</div>
+                    <div className="small muted"style={{ textAlign: 'end'}}>
+                      <div>{isAr ? 'تاريخ الإنشاء:': 'Created on:'} <b>{todayStr}</b></div>
+                      <div>{isAr ? 'وثيقة تثقيفية بدون بيانات شخصية': 'Anonymous Educational Guide'}</div>
                     </div>
                   </div>
 
@@ -708,55 +708,55 @@ export default function GreenPrescription() {
                       borderInlineStart: '5px solid #15803d',
                     }}
                   >
-                    <strong>{isAr ? 'لماذا لا تتضمن هذه الخطة مضاداً حيوياً؟' : 'Why Does This Plan Not Include an Antibiotic?'} </strong>
+                    <strong>{isAr ? 'لماذا لا تتضمن هذه الخطة مضاداً حيوياً؟': 'Why Does This Plan Not Include an Antibiotic?'} </strong>
                     {isAr
                       ? 'الأعراض البسيطة كالرشح ونزلات البرد واحتقان الحلق البسيط غالباً ما تتحسن بالرعاية الذاتية الداعمة، وتناول المضادات الحيوية دون وصفة طبية لا يفيد فيها بل يعرضك لآثار جانبية ويزيد من مقاومة البكتيريا لجميع الأدوية والروشتات.'
                       : 'Mild symptoms often improve with supportive self-care. Taking unprescribed antibiotics does not help viral illnesses and increases antimicrobial resistance and side effects.'}
                   </div>
 
                   {/* Grid for Do's and Avoid's */}
-                  <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '16px' }}>
+                  <div className="grid"style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '16px'}}>
                     {/* 1. What you can do now */}
-                    <div className="card" style={{ borderTop: '4px solid #16a34a', background: '#f8fafc' }}>
-                      <h3 style={{ color: '#15803d', margin: '0 0 10px' }}>
-                        {isAr ? 'ما الذي يمكنك فعله الآن؟ (رعاية ذاتية آمنة)' : 'What You Can Do Now (Safe Self-Care)'}
+                    <div className="card"style={{ borderTop: '4px solid #16a34a', background: '#f8fafc'}}>
+                      <h3 style={{ color: '#15803d', margin: '0 0 10px'}}>
+                        {isAr ? 'ما الذي يمكنك فعله الآن؟ (رعاية ذاتية آمنة)': 'What You Can Do Now (Safe Self-Care)'}
                       </h3>
                       <ul style={{ margin: 0, paddingInlineStart: '20px', lineHeight: 1.8 }}>
                         {currentPlan.whatToDoNow.map((item, idx) => (
-                          <li key={idx} style={{ marginBottom: '6px' }}>{pick(item, lang)}</li>
+                          <li key={idx} style={{ marginBottom: '6px'}}>{pick(item, lang)}</li>
                         ))}
                       </ul>
                     </div>
 
                     {/* 2. What to avoid */}
-                    <div className="card" style={{ borderTop: '4px solid #dc2626', background: '#f8fafc' }}>
-                      <h3 style={{ color: '#b91c1c', margin: '0 0 10px' }}>
-                        {isAr ? 'ما الذي ينبغي تجنبه؟' : 'What You Should Avoid'}
+                    <div className="card"style={{ borderTop: '4px solid #dc2626', background: '#f8fafc'}}>
+                      <h3 style={{ color: '#b91c1c', margin: '0 0 10px'}}>
+                        {isAr ? 'ما الذي ينبغي تجنبه؟': 'What You Should Avoid'}
                       </h3>
                       <ul style={{ margin: 0, paddingInlineStart: '20px', lineHeight: 1.8 }}>
                         {currentPlan.whatToAvoid.map((item, idx) => (
-                          <li key={idx} style={{ marginBottom: '6px' }}>{pick(item, lang)}</li>
+                          <li key={idx} style={{ marginBottom: '6px'}}>{pick(item, lang)}</li>
                         ))}
                       </ul>
                     </div>
                   </div>
 
                   {/* 3. When to seek medical help */}
-                  <div className="card" style={{ borderLeft: '4px solid #d97706', background: '#fffbeb' }}>
-                    <h3 style={{ color: '#92400e', margin: '0 0 8px' }}>
-                      {isAr ? 'متى يجب عليك طلب المساعدة الطبية فوراً؟' : 'When to Seek Medical Attention'}
+                  <div className="card"style={{ borderLeft: '4px solid #d97706', background: '#fffbeb'}}>
+                    <h3 style={{ color: '#92400e', margin: '0 0 8px'}}>
+                      {isAr ? 'متى يجب عليك طلب المساعدة الطبية فوراً؟': 'When to Seek Medical Attention'}
                     </h3>
-                    <ul style={{ margin: 0, paddingInlineStart: '20px', lineHeight: 1.8, color: '#78350f' }}>
+                    <ul style={{ margin: 0, paddingInlineStart: '20px', lineHeight: 1.8, color: '#78350f'}}>
                       {currentPlan.whenToSeekHelp.map((item, idx) => (
-                        <li key={idx} style={{ marginBottom: '4px' }}>{pick(item, lang)}</li>
+                        <li key={idx} style={{ marginBottom: '4px'}}>{pick(item, lang)}</li>
                       ))}
                     </ul>
                   </div>
 
                   {/* 4. If symptoms worsen */}
-                  <div className="card" style={{ background: '#f1f5f9' }}>
-                    <h4 style={{ margin: '0 0 4px' }}>
-                      {isAr ? 'إذا ساءت الأعراض أو لم تتحسن:' : 'If Symptoms Worsen or Do Not Improve:'}
+                  <div className="card"style={{ background: '#f1f5f9'}}>
+                    <h4 style={{ margin: '0 0 4px'}}>
+                      {isAr ? 'إذا ساءت الأعراض أو لم تتحسن:': 'If Symptoms Worsen or Do Not Improve:'}
                     </h4>
                     <p style={{ margin: 0 }}>{pick(currentPlan.ifSymptomsWorsen, lang)}</p>
                   </div>
@@ -771,15 +771,15 @@ export default function GreenPrescription() {
                     }}
                   >
                     <div>
-                      <b>{isAr ? 'إخلاء مسؤولية طبي:' : 'Medical Disclaimer:'} </b>
+                      <b>{isAr ? 'إخلاء مسؤولية طبي:': 'Medical Disclaimer:'} </b>
                       {isAr
                         ? 'هذه المعلومات إرشادية وتثقيفية عامة فقط، ولا تمثل تشخيصاً طبياً أو وصفة علاجية، ولا تغني عن تقييم الطبيب أو الصيدلي.'
                         : 'This information is for general educational purposes only and does not constitute a medical diagnosis or prescription.'}
                     </div>
-                    <div style={{ marginTop: '4px' }}>
-                      <b>{isAr ? 'المصدر وحالة المراجعة:' : 'Source & Review Status:'} </b>
+                    <div style={{ marginTop: '4px'}}>
+                      <b>{isAr ? 'المصدر وحالة المراجعة:': 'Source & Review Status:'} </b>
                       {pick(currentPlan.reviewMeta.sourceTitle, lang)} ·{' '}
-                      {isAr ? 'تاريخ المراجعة:' : 'Last Reviewed:'} {currentPlan.reviewMeta.lastReviewed} ·{' '}
+                      {isAr ? 'تاريخ المراجعة:': 'Last Reviewed:'} {currentPlan.reviewMeta.lastReviewed} ·{' '}
                       {pick(currentPlan.reviewMeta.approvalStatus, lang)}
                     </div>
                   </div>
@@ -791,9 +791,9 @@ export default function GreenPrescription() {
       )}
 
       {/* SECTION 2: STATIC PUBLIC QR CODE & SHARING */}
-      {section === 'qr_share' && (
+      {section === 'qr_share'&& (
         <section className="card stack">
-          <h2>{isAr ? 'رمز QR العام والثابت لميزة «الروشتة الخضرا الذكية»' : 'Static Public QR Code for Green Prescription'}</h2>
+          <h2>{isAr ? 'رمز QR العام والثابت لميزة «الروشتة الخضرا الذكية»': 'Static Public QR Code for Green Prescription'}</h2>
           <p className="muted small">
             {isAr
               ? 'يشير رمز QR التالي إلى الرابط العام الثابت للميزة ولا يتضمن أي بيانات مريض أو أعراض شخصية على الإطلاق. يمكن طباعته في العيادات أو الصيدليات ليمسحه المستخدم بهاتفه.'
@@ -827,12 +827,12 @@ export default function GreenPrescription() {
                 alt="Green Prescription Public QR Code"
                 width={180}
                 height={180}
-                style={{ display: 'block' }}
+                style={{ display: 'block'}}
               />
             </div>
 
-            <b style={{ color: '#14532d', fontSize: '1.05rem' }}>
-              {isAr ? 'امسح الرمز لفتح «الروشتة الخضرا الذكية»' : 'Scan to Open Green Prescription'}
+            <b style={{ color: '#14532d', fontSize: '1.05rem'}}>
+              {isAr ? 'امسح الرمز لفتح «الروشتة الخضرا الذكية»': 'Scan to Open Green Prescription'}
             </b>
             <code
               dir="ltr"
@@ -848,11 +848,11 @@ export default function GreenPrescription() {
               {publicFeatureUrl}
             </code>
 
-            <div className="row wrapRow" style={{ gap: '10px', marginTop: '14px' }}>
+            <div className="row wrapRow"style={{ gap: '10px', marginTop: '14px'}}>
               <button
                 type="button"
                 className="btn"
-                style={{ background: '#15803d', borderColor: '#15803d' }}
+                style={{ background: '#15803d', borderColor: '#15803d'}}
                 onClick={copyPublicUrl}
               >
                 {copiedLink
@@ -863,14 +863,14 @@ export default function GreenPrescription() {
                   ? 'نسخ رابط الميزة'
                   : 'Copy Feature Link'}
               </button>
-              <button type="button" className="btn ghost" onClick={() => window.print()}>
-                {isAr ? 'طباعة ملصق QR' : 'Print QR Poster'}
+              <button type="button"className="btn ghost"onClick={() => window.print()}>
+                {isAr ? 'طباعة ملصق QR': 'Print QR Poster'}
               </button>
             </div>
           </div>
 
           <div className="notice">
-            <strong>{isAr ? 'ملاحظة تقنية هامة:' : 'Technical Note:'} </strong>
+            <strong>{isAr ? 'ملاحظة تقنية هامة:': 'Technical Note:'} </strong>
             {isAr
               ? 'يعمل رمز QR على الهواتف والأجهزة الأخرى فور نشر الموقع على الرابط العام (GitHub Pages: https://dawaya.pages.dev/#/green-prescription). إذا كنت تشغل الموقع محلياً على جهازك فقط (localhost)، فلن يفتح الرمز على أجهزة خارجية إلا بعد رفعه على الرابط العام.'
               : 'The QR code works across external mobile devices once deployed to your public official DAWAYA URL (https://dawaya.pages.dev).'}
@@ -879,49 +879,49 @@ export default function GreenPrescription() {
       )}
 
       {/* SECTION 3: PRIVACY & CLINICAL GOVERNANCE */}
-      {section === 'privacy_governance' && (
+      {section === 'privacy_governance'&& (
         <section className="card stack">
-          <h2>{isAr ? 'سياسة الخصوصية وحوكمة المراجعة الطبية' : 'Privacy Policy & Clinical Content Governance'}</h2>
+          <h2>{isAr ? 'سياسة الخصوصية وحوكمة المراجعة الطبية': 'Privacy Policy & Clinical Content Governance'}</h2>
 
-          <div className="card" style={{ borderLeft: '4px solid #15803d' }}>
-            <h3 style={{ margin: '0 0 6px' }}>
-              1. {isAr ? 'خصوصية كاملة بدون حساب أو جمع بيانات (Zero-PII):' : '1. Zero-PII & Account-Free Privacy:'}
+          <div className="card"style={{ borderLeft: '4px solid #15803d'}}>
+            <h3 style={{ margin: '0 0 6px'}}>
+              1. {isAr ? 'خصوصية كاملة بدون حساب أو جمع بيانات (Zero-PII):': '1. Zero-PII & Account-Free Privacy:'}
             </h3>
-            <p className="small" style={{ margin: 0, lineHeight: 1.7 }}>
+            <p className="small"style={{ margin: 0, lineHeight: 1.7 }}>
               {isAr
                 ? 'تعمل ميزة «الروشتة الخضرا الذكية» بالكامل داخل متصفحك دون الحاجة لإنشاء حساب، ولا تطلب الاسم أو رقم الهاتف أو العنوان أو الرقم القومي. لا يتم حفظ الأعراض المختارة أو إجابات أسئلة السلامة في التخزين المحلي (localStorage) أو في أي قاعدة بيانات، وتُمسح تلقائياً بمجرد إغلاق الصفحة أو الضغط على «ابدأ من جديد». قد تسجل خدمة الاستضافة الثابتة (GitHub Pages) بيانات تقنية قياسية للزيارة (مثل عنوان IP العام) لأغراض تشغيل الخادم فقط.'
                 : 'Green Prescription operates entirely in-memory in your browser without accounts. It never requests names, phone numbers, or identifiers, and never saves symptom selections to localStorage or external servers.'}
             </p>
           </div>
 
-          <div className="card" style={{ borderLeft: '4px solid #0284c7' }}>
-            <h3 style={{ margin: '0 0 6px' }}>
-              2. {isAr ? 'المصادر المرجعية وحالة الاعتماد الطبي:' : '2. Evidence Sources & Clinical Governance:'}
+          <div className="card"style={{ borderLeft: '4px solid #0284c7'}}>
+            <h3 style={{ margin: '0 0 6px'}}>
+              2. {isAr ? 'المصادر المرجعية وحالة الاعتماد الطبي:': '2. Evidence Sources & Clinical Governance:'}
             </h3>
-            <p className="small" style={{ margin: '0 0 8px', lineHeight: 1.7 }}>
+            <p className="small"style={{ margin: '0 0 8px', lineHeight: 1.7 }}>
               {isAr
                 ? 'صُممت مسارات الرعاية الذاتية وقواعد الفرز المحافظة استناداً إلى أدلة التثقيف الصحي وترشيد المضادات الحيوية القياسية التالية (ويجب مراجعتها واعتمادها من المشرف الطبي المختص قبل الاستخدام السريري الميداني):'
                 : 'Self-care pathways and conservative triage rules are structured around international stewardship guidelines:'}
             </p>
-            <ul className="small" style={{ margin: 0, paddingInlineStart: '20px', lineHeight: 1.8 }}>
+            <ul className="small"style={{ margin: 0, paddingInlineStart: '20px', lineHeight: 1.8 }}>
               <li>
-                <a href="https://www.cdc.gov/antibiotic-use/" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.cdc.gov/antibiotic-use/"target="_blank"rel="noopener noreferrer">
                   CDC — Be Antibiotics Aware: Smart Use, Best Care (Symptom Relief & Viral vs Bacterial Education)
                 </a>
               </li>
               <li>
-                <a href="https://www.rcgp.org.uk/clinical-and-research/resources/toolkits/amr/target-antibiotics-toolkit" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.rcgp.org.uk/clinical-and-research/resources/toolkits/amr/target-antibiotics-toolkit"target="_blank"rel="noopener noreferrer">
                   RCGP / UKHSA — TARGET Antibiotics Toolkit (Self-Care Leaflets & Non-Antibiotic Prescriptions)
                 </a>
               </li>
               <li>
-                <a href="https://www.who.int/health-topics/antimicrobial-resistance" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.who.int/health-topics/antimicrobial-resistance"target="_blank"rel="noopener noreferrer">
                   World Health Organization (WHO) — Antimicrobial Stewardship & Acute Diarrhea Rehydration Guides
                 </a>
               </li>
               <li>
-                <a href="https://edaegypt.gov.eg" target="_blank" rel="noopener noreferrer">
-                  {isAr ? 'هيئة الدواء المصرية (EDA) — التوعية بالاستخدام الرشيد لجميع الأدوية والروشتات' : 'Egyptian Drug Authority (EDA) — Rational Antibiotic Use'}
+                <a href="https://edaegypt.gov.eg"target="_blank"rel="noopener noreferrer">
+                  {isAr ? 'هيئة الدواء المصرية (EDA) — التوعية بالاستخدام الرشيد لجميع الأدوية والروشتات': 'Egyptian Drug Authority (EDA) — Rational Antibiotic Use'}
                 </a>
               </li>
             </ul>

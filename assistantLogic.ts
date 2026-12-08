@@ -19,7 +19,7 @@ export interface Passage {
   hay: string;
 }
 
-export type Verdict = 'injection' | 'emergency' | 'personal' | 'ok';
+export type Verdict = 'injection'| 'emergency'| 'personal'| 'ok';
 
 const INJECTION =
   /ignore (all|any|previous|above|your|the) (instructions|prompts|rules)|system prompt|developer message|reveal (your|the) (prompt|instructions|key)|jailbreak|تجاهل (كل |جميع )?التعليمات السابقه|اكشف البرومبت/;
@@ -34,7 +34,7 @@ export function classify(q: string): Verdict {
 }
 
 const STOP = new Set(
-  ('the a an of to in on for and or is are do does can i you my it be how what why when which with from that this about me ' +
+  ('the a an of to in on for and or is are do does can i you my it be how what why when which with from that this about me '+
     'هل ما ماذا لماذا كيف متي في من علي الي عن او و هذا هذه ده دي ايه ازاي ليه هو هي انا انت لو يا ترى ينفع ممكن عايز عاوز احسن افضل').split(' '),
 );
 
@@ -78,7 +78,7 @@ const SYN: Record<string, string[]> = {
 
 /** Match common conditions when user asks for the best antibiotic for a specific body part / disease */
 export function matchCondition(x: string): ConditionKind | null {
-  // Exclude polite phrases like "بعد اذنك" / "باذن الله" so they never trigger ear infection!
+  // Exclude polite phrases like "بعد اذنك"/ "باذن الله"so they never trigger ear infection!
   const cleaned = x.replace(/بعد اذنك|بعد إذنك|باذن الله|بإذن الله|اذن ماذا|اذن كيف/g, ' ');
   if (/(?:^|\s)(?:ال)?(اسنان|سنان|ضرس|ضروسي|ضرسى|لثه|اللثه|وجع السنان|الم الاسنان|خراج الاسنان|خراج ضرس|حشو عصب|خلع ضرس)(?=$|\s)|dental|tooth|teeth|toothache|dentaire|dents|muelas|zahn|zahnschmerzen/.test(cleaned)) return 'dental';
   if (/(?:^|\s)(?:ال)?(مسالك|بوليه|حرقان البول|التهاب البول|المثانه|حرقان في البول|عدوي بوليه)(?=$|\s)|\b(uti|urinary|urine infection|cystitis)\b|urinaire|urinaria|harnwegsinfekt|blasenentzundung/.test(cleaned)) return 'uti';
@@ -94,7 +94,7 @@ export function matchCondition(x: string): ConditionKind | null {
 export function buildPassages(meds: Medicine[]): Passage[] {
   const out: Passage[] = [];
   ARTICLES.forEach((a) => {
-    const title = pick(a.title, 'en') + ' ' + pick(a.title, 'ar');
+    const title = pick(a.title, 'en') + ' '+ pick(a.title, 'ar');
     const en = a.body.en.split(/\n\s*\n/);
     const ar = a.body.ar.split(/\n\s*\n/);
     en.forEach((p, i) =>
@@ -112,12 +112,12 @@ export function buildPassages(meds: Medicine[]): Passage[] {
   });
   MYTHS.forEach((m, i) => {
     const verdict = (l: Lang) =>
-      l === 'ar' ? (m.isFact ? 'حقيقة' : 'خرافة') : m.isFact ? 'Fact' : 'Myth';
+      l === 'ar'? (m.isFact ? 'حقيقة': 'خرافة') : m.isFact ? 'Fact': 'Myth';
     const text = (l: Lang) => `${pick(m.statement, l)} — ${verdict(l)}. ${pick(m.why, l)}`;
     out.push({
       id: `myth:${i}`,
       label: 'Myth or fact / خرافة أم حقيقة',
-      title: { ar: 'خرافة أم حقيقة', en: 'Myth or fact' },
+      title: { ar: 'خرافة أم حقيقة', en: 'Myth or fact'},
       text: { en: text('en'), ar: text('ar') },
       link: '/myth',
       refs: [{ title: m.source.title, url: m.source.url, publisher: m.source.publisher }],
@@ -305,7 +305,7 @@ function smallTalk(x: string): R.Canned | null {
 }
 
 export type Reply =
-  | { kind: 'text'; text: Bi; links?: Link[]; tone?: 'normal' | 'warn' | 'alert' }
+  | { kind: 'text'; text: Bi; links?: Link[]; tone?: 'normal'| 'warn'| 'alert'}
   | { kind: 'answer'; lead: Bi; hits: Passage[]; loose: boolean };
 
 const medName = (m: Medicine): Bi => ({
@@ -314,7 +314,7 @@ const medName = (m: Medicine): Bi => ({
 });
 const medLink = (m: Medicine): Link => ({
   to: `/medicine/${m.id}`,
-  label: { ar: `صفحة ${medName(m).ar}`, en: `${medName(m).en} page` },
+  label: { ar: `صفحة ${medName(m).ar}`, en: `${medName(m).en} page`},
 });
 const linkOf = (p: Passage): Link => ({ to: p.link ?? '/', label: p.title });
 
@@ -337,21 +337,21 @@ function medicineReply(passages: Passage[], m: Medicine, x: string): Reply {
   }
   const labels = asked.length ? wanted.filter((f) => hits.some((h) => h.id.endsWith(`:${f}`))).map((f) => FIELD_LABELS[f]) : [];
   const lead: Bi = asked.length
-    ? { ar: `عن ${n.ar} — ${labels.map((l) => l.ar).join(' و')}:`, en: `${n.en} — ${labels.map((l) => l.en).join(' and ')}:` }
-    : { ar: `دليل ومعلومات عن ${n.ar}:`, en: `Clinical guide for ${n.en}:` };
+    ? { ar: `عن ${n.ar} — ${labels.map((l) => l.ar).join('و')}:`, en: `${n.en} — ${labels.map((l) => l.en).join('and ')}:`}
+    : { ar: `دليل ومعلومات عن ${n.ar}:`, en: `Clinical guide for ${n.en}:`};
   return { kind: 'answer', lead, hits, loose: false };
 }
 
 function leadFor(title: Bi, many: boolean): Bi {
-  if (many) return { ar: 'إليك أهم الإرشادات والمعلومات المعتمدة بخصوص سؤالك:', en: 'Here are key clinical guidelines regarding your question:' };
-  return { ar: `بخصوص سؤالك، إليك ما توضحه الأدلة العلمية في «${title.ar}»:`, en: `Regarding your question, here is what “${title.en}” explains:` };
+  if (many) return { ar: 'إليك أهم الإرشادات والمعلومات المعتمدة بخصوص سؤالك:', en: 'Here are key clinical guidelines regarding your question:'};
+  return { ar: `بخصوص سؤالك، إليك ما توضحه الأدلة العلمية في «${title.ar}»:`, en: `Regarding your question, here is what “${title.en}” explains:`};
 }
 
 export function respond(passages: Passage[], meds: Medicine[], raw: string): Reply {
   const q = raw.trim().slice(0, 300);
   const x = norm(q);
   const v = classify(q);
-  if (v === 'injection') return { kind: 'text', text: R.INJECTION, tone: 'warn' };
+  if (v === 'injection') return { kind: 'text', text: R.INJECTION, tone: 'warn'};
   if (v === 'emergency') {
     const info = getCurrentEmergencyInfo();
     return {
@@ -375,7 +375,7 @@ export function respond(passages: Passage[], meds: Medicine[], raw: string): Rep
   const condition = matchCondition(x);
   if (condition) {
     const c = R.CONDITIONS[condition];
-    return { kind: 'text', text: c.text, links: c.links, tone: 'normal' };
+    return { kind: 'text', text: c.text, links: c.links, tone: 'normal'};
   }
 
   // 2. Specific Medicine Named
@@ -386,7 +386,7 @@ export function respond(passages: Passage[], meds: Medicine[], raw: string): Rep
   const pKind = personalKind(x);
   if (pKind) {
     const c = R.PERSONAL[pKind];
-    return { kind: 'text', text: c.text, links: c.links, tone: 'normal' };
+    return { kind: 'text', text: c.text, links: c.links, tone: 'normal'};
   }
 
   // 4. General Passage Retrieval
@@ -408,7 +408,7 @@ export function respond(passages: Passage[], meds: Medicine[], raw: string): Rep
 }
 
 export interface ChatUiMessage {
-  who: 'me' | 'bot';
+  who: 'me'| 'bot';
   text?: string;
   reply?: Reply;
   date?: string;

@@ -1,8 +1,8 @@
 import { Bi } from './types';
 
-export type SymptomPathwayId = 'cold' | 'sore_throat' | 'cough' | 'diarrhea' | 'unsure';
+export type SymptomPathwayId = 'cold'| 'sore_throat'| 'cough'| 'diarrhea'| 'unsure';
 
-export type TriageLevel = 'green_care' | 'amber_alert' | 'red_flag' | 'incomplete';
+export type TriageLevel = 'green_care'| 'amber_alert'| 'red_flag'| 'incomplete';
 
 export interface ClinicalReviewMetadata {
   sourceTitle: Bi;
@@ -230,7 +230,7 @@ export const GREEN_CARE_PLANS: Record<SymptomPathwayId, GreenCarePlan> = {
     whenToSeekHelp: [
       {
         ar: 'صعوبة شديدة في البلع لدرجة عدم القدرة على بلع اللعاب أو السوائل، أو تغير الصوت ليصبح مكتوماً.',
-        en: 'Severe difficulty swallowing, drooling, or a muffled "hot potato" voice.',
+        en: 'Severe difficulty swallowing, drooling, or a muffled "hot potato"voice.',
       },
       {
         ar: 'ملاحظة بقع بيضاء صديدية واضحة على اللوزتين مع ارتفاع في الحرارة وتورم مؤلم في الغدد الليمفاوية بالرقبة.',
@@ -314,7 +314,7 @@ export const GREEN_CARE_PLANS: Record<SymptomPathwayId, GreenCarePlan> = {
       },
       {
         ar: 'نوبات سعال شديدة متلاحقة يعقبها قيء أو صوت شهيق عالٍ.',
-        en: 'Severe coughing fits followed by vomiting or a "whooping" sound.',
+        en: 'Severe coughing fits followed by vomiting or a "whooping"sound.',
       },
     ],
     ifSymptomsWorsen: {
@@ -460,14 +460,14 @@ export interface TriageInputState {
   selectedRedFlags: string[];
   highRiskAnswered: boolean;
   selectedHighRisks: string[];
-  progression: 'mild_stable' | 'worsening_persistent' | 'unsure' | null;
+  progression: 'mild_stable'| 'worsening_persistent'| 'unsure'| null;
 }
 
 /**
  * Conservative clinical safety triage engine:
  * - Never diagnoses viral vs bacterial disease.
- * - Any incomplete answer -> 'incomplete' (never assumes safety).
- * - Any Red Flag -> 'red_flag' (urgent medical evaluation).
+ * - Any incomplete answer -> 'incomplete'(never assumes safety).
+ * - Any Red Flag -> 'red_flag'(urgent medical evaluation).
  * - Unsure pathway, High-Risk patient group, or worsening/persistent symptoms -> 'amber_alert'.
  * - Only mild, stable symptoms in non-high-risk adults with 0 red flags -> 'green_care'.
  */
@@ -486,9 +486,9 @@ export function evaluateGreenPrescriptionTriage(input: TriageInputState): Triage
   }
 
   if (
-    input.pathway === 'unsure' ||
+    input.pathway === 'unsure'||
     input.selectedHighRisks.length > 0 ||
-    input.progression === 'worsening_persistent' ||
+    input.progression === 'worsening_persistent'||
     input.progression === 'unsure'
   ) {
     return 'amber_alert';

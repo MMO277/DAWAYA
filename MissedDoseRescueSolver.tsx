@@ -28,7 +28,7 @@ export interface DrugFamilyData {
   nameEn: string;
   badgeAr: string;
   commonBrandsAr: string;
-  timingCriticality: 'extreme_minutes' | 'high_hours' | 'moderate';
+  timingCriticality: 'extreme_minutes'| 'high_hours'| 'moderate';
   scenarios: Array<{
     id: string;
     hoursLateLabelAr: string;
@@ -54,7 +54,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
       {
         id: 'bc-under-12',
         hoursLateLabelAr: 'تأخرتِ أقل من 12 ساعة (أو أقل من 24 ساعة في الحبوب المركبة)',
-        actionBadgeAr: '🟢 الحماية مستمرة — خذيها فوراً',
+ actionBadgeAr: 'الحماية مستمرة — خذيها فوراً',
         severityColor: '#16a34a',
         actionTitleAr: 'خذي الحبة المنسية فور تذكرها فوراً الآن',
         immediateStepAr: 'ابلعي الحبة المنسية فوراً بمجرد تذكرها، وخذي الحبة القادمة في ميعادها الطبيعي كالمعتاد (حتى لو هذا يعني أخذ حبتين في نفس اليوم). الحماية لا تزال قائمة ولا تحتاجين لوسيلة إضافية.',
@@ -64,7 +64,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
       {
         id: 'bc-over-24-two',
         hoursLateLabelAr: 'تأخرتِ أكثر من 24–48 ساعة (نسيان حبتين أو أكثر)',
-        actionBadgeAr: '🔴 خطر فقدان الحماية — خطة الطوارئ',
+ actionBadgeAr: 'خطر فقدان الحماية — خطة الطوارئ',
         severityColor: '#dc2626',
         actionTitleAr: 'خذي آخر حبة منسية فوراً + وسيلة عازلة إضافية 7 أيام',
         immediateStepAr: 'خذي آخر حبة نسيتيها فوراً الآن واتركي الحبات السابقة، واستمري في باقي الشريط. يجب استخدام وسيلة حماية إضافية (واقي ذكري) لمدة 7 أيام متواصلة!',
@@ -86,7 +86,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
       {
         id: 'abx-few-hours',
         hoursLateLabelAr: 'تأخرت ساعتين إلى 4 ساعات عن ميعاد الجرعة',
-        actionBadgeAr: '🟢 خذ الجرعة الآن واضبط مواعيدك القادمة',
+ actionBadgeAr: 'خذ الجرعة الآن واضبط مواعيدك القادمة',
         severityColor: '#16a34a',
         actionTitleAr: 'خذ الجرعة فوراً وواصل كل 12 أو 8 ساعات',
         immediateStepAr: 'تناول الجرعة المنسية فوراً الآن مع كوب ماء كامل، ثم اضبط ميعاد الجرعة التالية بحيث تفصل بينها وبين هذه الجرعة بالمدة المقررة (مثلاً 8 ساعات لو 3 مرات يومياً أو 12 ساعة لو مرتين يومياً).',
@@ -96,7 +96,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
       {
         id: 'abx-close-next',
         hoursLateLabelAr: 'تذكرت الجرعة في وقت اقتراب الجرعة التالية جداً (باقي أقل من ساعتين)',
-        actionBadgeAr: '🟡 تخطَّ الجرعة المنسية وخذ القادمة في ميعادها',
+ actionBadgeAr: 'تخطَّ الجرعة المنسية وخذ القادمة في ميعادها',
         severityColor: '#d97706',
         actionTitleAr: 'تخطَّ الجرعة المنسية ولا تأخذ جرعتين معاً',
         immediateStepAr: 'تجاوز الجرعة الفائتة، وخذ جرعتك القادمة في ميعادها المعتاد بدقة، وأكمل كورس المضاد الحيوي ليوم إضافي حتى ينتهي الكورس بالكامل.',
@@ -118,7 +118,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
       {
         id: 'bp-same-day',
         hoursLateLabelAr: 'تذكرت الجرعة في نفس اليوم وباقي أكثر من 6 ساعات على الجرعة القادمة',
-        actionBadgeAr: '🟢 قس الضغط أولاً ثم خذ الجرعة فوراً',
+ actionBadgeAr: 'قس الضغط أولاً ثم خذ الجرعة فوراً',
         severityColor: '#16a34a',
         actionTitleAr: 'قس ضغط دمك وتناول الجرعة المنسية',
         immediateStepAr: 'قس ضغط الدم بجهاز رقمي موثوق؛ إذا كان طبيعياً أو مرتفعاً خذ القرص المنسي فوراً واشرب ماءً كافياً، وخذ جرعة الغد في ميعادها الطبيعي.',
@@ -140,7 +140,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
       {
         id: 'thyroid-late-morning',
         hoursLateLabelAr: 'أفطرت وشربت الشاي أو القهوة ونسيت القرص الصباحي',
-        actionBadgeAr: '🟡 خذه بعد صيام 3 إلى 4 ساعات عن الأكل',
+ actionBadgeAr: 'خذه بعد صيام 3 إلى 4 ساعات عن الأكل',
         severityColor: '#d97706',
         actionTitleAr: 'صم 3 ساعات عن الطعام ثم خذ القرص بالماء',
         immediateStepAr: 'امتنع عن الأكل والشاي والقهوة لمدة 3 إلى 4 ساعات كاملة بعد الفطار أو الغداء، ثم خذ القرص بكوب ماء، وانتظر 30 دقيقة قبل تناول أي طعام آخر.',
@@ -162,7 +162,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
       {
         id: 'insulin-rapid-missed',
         hoursLateLabelAr: 'أنسولين سريع أو مخلوط قبل الوجبة: تذكرته بعد الانتهاء من الأكل',
-        actionBadgeAr: '🟡 قس السكر فوراً ولا تأخذ الجرعة كاملة عشوائياً',
+ actionBadgeAr: 'قس السكر فوراً ولا تأخذ الجرعة كاملة عشوائياً',
         severityColor: '#d97706',
         actionTitleAr: 'قس السكر أولاً واستشر الطبيب',
         immediateStepAr: 'قس مستوى السكر بجهاز التحليل المنزلي فوراً. إذا كان السكر سريع المفعول وفاتت الوجبة بأكثر من 30 دقيقة، قد تحتاج لتعديل الجرعة لتفادي هبوط السكر الحاد.',
@@ -172,7 +172,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
       {
         id: 'insulin-basal-missed',
         hoursLateLabelAr: 'أنسولين قاعدي طويل المفعول (لانتوس / ليفيمير / تريسيبا) أو أقراص جلوكوفاج',
-        actionBadgeAr: '🟢 خذه فور تذكره أو عدّل موعد الغد تدريجياً',
+ actionBadgeAr: 'خذه فور تذكره أو عدّل موعد الغد تدريجياً',
         severityColor: '#16a34a',
         actionTitleAr: 'خذ الجرعة فوراً وتابع قياس السكر',
         immediateStepAr: 'في حالة أقراص الجلوكوفاج (الميتفورمين) خذ القرص مع الوجبة الحالية؛ وفي الأنسولين القاعدي احقن الجرعة المعتادة فور تذكرها لو باقي أكثر من 8 ساعات على موعدها القادم.',
@@ -194,7 +194,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
       {
         id: 'eliquis-twice-missed',
         hoursLateLabelAr: 'دواء سيولة مرتين يومياً (مثل إليكويس / براداكسا): تأخرت أقل من 6 ساعات',
-        actionBadgeAr: '🟢 خذ القرص فوراً ولا تضاعف الجرعة القادمة',
+ actionBadgeAr: 'خذ القرص فوراً ولا تضاعف الجرعة القادمة',
         severityColor: '#16a34a',
         actionTitleAr: 'تناول القرص فوراً وتابع جدولك',
         immediateStepAr: 'إذا كان باقي أكثر من 6 ساعات على الجرعة القادمة، خذ القرص المنسي فوراً الآن، وخذ الجرعة التالية في موعدها الطبيعي.',
@@ -206,7 +206,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
 
   steroid_cortisone: {
     id: 'steroid_cortisone',
-    icon: '🛡️',
+    icon: '🛡',
     nameAr: 'أقراص الكورتيزون (بريدسولون / ديكساميثازون)',
     nameEn: 'Oral Corticosteroids',
     badgeAr: 'ممنوع إيقافه فجأة لتجنب كسل الغدة الكظرية',
@@ -216,7 +216,7 @@ export const MISSED_DOSE_FAMILIES: Record<DrugFamilyKey, DrugFamilyData> = {
       {
         id: 'steroid-morning-missed',
         hoursLateLabelAr: 'نسيت الجرعة الصباحية للكورتيزون وتذكرتها بعد الظهر أو المساء',
-        actionBadgeAr: '🟢 خذ الجرعة بعد الأكل مباشرة اليوم',
+ actionBadgeAr: 'خذ الجرعة بعد الأكل مباشرة اليوم',
         severityColor: '#16a34a',
         actionTitleAr: 'تناول الجرعة فوراً بعد وجبة طعام',
         immediateStepAr: 'تناول جرعتك اليومية المقررة فوراً بعد تناول وجبة طعام كاملة لحماية جدار المعدة، ثم عد لجدولك الصباحي غداً كالمعتاد.',
@@ -344,7 +344,7 @@ export default function MissedDoseRescueSolver() {
   );
 
   return (
-    <main className="wrap" style={{ maxWidth: '1160px', margin: '0 auto', padding: '16px' }}>
+    <main className="wrap"style={{ maxWidth: '1160px', margin: '0 auto', padding: '16px'}}>
       {/* Hero Header */}
       <section
         className="card"
@@ -357,24 +357,24 @@ export default function MissedDoseRescueSolver() {
           boxShadow: '0 14px 34px rgba(13, 31, 56, 0.22)',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px' }}>
-          <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 800, color: '#fecaca' }}>
-            🚨 {tr(lang, 'دليل وموجه إنقاذ الجرعة المنسية السريري الفوري', 'Clinical Missed Dose Emergency Protocol')}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
+          <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 800, color: '#fecaca'}}>
+ {tr(lang, 'دليل وموجه إنقاذ الجرعة المنسية السريري الفوري', 'Clinical Missed Dose Emergency Protocol')}
           </span>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            <Link to="/daily-schedule" className="btn small" style={{ background: 'rgba(255,255,255,0.18)', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '20px' }}>
-              🗓️ {tr(lang, 'جدول مواعيد الأدوية', 'Dose Schedule')}
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
+            <Link to="/daily-schedule"className="btn small"style={{ background: 'rgba(255,255,255,0.18)', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+  {tr(lang, 'جدول مواعيد الأدوية', 'Dose Schedule')}
             </Link>
-            <Link to="/clinics" className="btn small" style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 900, textDecoration: 'none', borderRadius: '20px' }}>
-              🏥 {tr(lang, 'مجمع العيادات', 'Clinics Hub')}
+            <Link to="/clinics"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 900, textDecoration: 'none', borderRadius: '20px'}}>
+ {tr(lang, 'مجمع العيادات', 'Clinics Hub')}
             </Link>
           </div>
         </div>
 
-        <h1 style={{ fontSize: '1.95rem', fontWeight: 900, margin: '6px 0 8px', color: '#ffffff' }}>
-          {tr(lang, 'نسيت ميعاد جرعة الدواء؟ 👈 اعرف فوراً التصرف الطبي الصحيح والممنوعات!', 'Missed Your Medication Dose? Exact Action Protocol & Contraindications')}
+        <h1 style={{ fontSize: '1.95rem', fontWeight: 900, margin: '6px 0 8px', color: '#ffffff'}}>
+ {tr(lang, 'نسيت ميعاد جرعة الدواء؟ اعرف فوراً التصرف الطبي الصحيح والممنوعات!', 'Missed Your Medication Dose? Exact Action Protocol & Contraindications')}
         </h1>
-        <p style={{ margin: 0, opacity: 0.94, lineHeight: 1.65, maxWidth: '880px' }}>
+        <p style={{ margin: 0, opacity: 0.94, lineHeight: 1.65, maxWidth: '880px'}}>
           {tr(
             lang,
             'اختر دواءك من جدولك الحالي أو ابحث باسمه من 26,572 دواء مصري، ليحسب لك الموقع كم ساعة متبقية على جرعتك القادمة ويحدد لك فوراً: هل تبلعها الآن أم تتخطاها بأمان.',
@@ -395,11 +395,11 @@ export default function MissedDoseRescueSolver() {
         }}
       >
         {userSavedMeds.length > 0 && (
-          <div style={{ marginBottom: '14px' }}>
-            <div style={{ fontSize: '0.86rem', fontWeight: 900, color: '#0D1F38', marginBottom: '8px' }}>
-              ⏰ {isAr ? 'أدويتك ومنبهاتك المسجلة حالياً — اضغط على الدواء الذي نسيت جرعته:' : 'Your Active Scheduled Medications — Tap the missed medicine:'}
+          <div style={{ marginBottom: '14px'}}>
+            <div style={{ fontSize: '0.86rem', fontWeight: 900, color: '#0D1F38', marginBottom: '8px'}}>
+              ⏰ {isAr ? 'أدويتك ومنبهاتك المسجلة حالياً — اضغط على الدواء الذي نسيت جرعته:': 'Your Active Scheduled Medications — Tap the missed medicine:'}
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px'}}>
               {userSavedMeds.map((um, idx) => {
                 const isSelectedMed = selectedMedContext?.name === um.name;
                 return (
@@ -410,17 +410,17 @@ export default function MissedDoseRescueSolver() {
                     style={{
                       padding: '8px 14px',
                       borderRadius: '999px',
-                      border: isSelectedMed ? '2px solid #dc2626' : '1.5px solid #138866',
-                      background: isSelectedMed ? '#fef2f2' : '#f0fdf4',
-                      color: isSelectedMed ? '#991b1b' : '#065f46',
+                      border: isSelectedMed ? '2px solid #dc2626': '1.5px solid #138866',
+                      background: isSelectedMed ? '#fef2f2': '#f0fdf4',
+                      color: isSelectedMed ? '#991b1b': '#065f46',
                       fontWeight: 800,
                       fontSize: '0.84rem',
                       cursor: 'pointer',
                     }}
                   >
-                    💊 {um.name}{' '}
-                    <span style={{ opacity: 0.85, fontSize: '0.75rem' }}>
-                      ({um.doseTimes.map((t) => formatTime12Hour(t, isAr)).join(' • ')})
+ {um.name}{' '}
+                    <span style={{ opacity: 0.85, fontSize: '0.75rem'}}>
+                      ({um.doseTimes.map((t) => formatTime12Hour(t, isAr)).join('• ')})
                     </span>
                   </button>
                 );
@@ -430,14 +430,14 @@ export default function MissedDoseRescueSolver() {
         )}
 
         <div>
-          <label style={{ display: 'block', fontSize: '0.86rem', fontWeight: 900, color: '#0D1F38', marginBottom: '6px' }}>
-            🔍 {isAr ? 'أو ابحث باسم أي دواء في مصر (26,572+ دواء) لمعرفة قاعدة نسيان جرعته:' : 'Or search any medicine in Egypt (26,572+ drugs) to check its missed-dose rule:'}
+          <label style={{ display: 'block', fontSize: '0.86rem', fontWeight: 900, color: '#0D1F38', marginBottom: '6px'}}>
+ 🔍 {isAr ? 'أو ابحث باسم أي دواء في مصر (26,572+ دواء) لمعرفة قاعدة نسيان جرعته:': 'Or search any medicine in Egypt (26,572+ drugs) to check its missed-dose rule:'}
           </label>
           <input
             type="search"
             value={medSearchQuery}
             onChange={(e) => setMedSearchQuery(e.target.value)}
-            placeholder={isAr ? 'مثال: فلاجيل، أوجمنتين، كونكور...' : 'e.g., Flagyl, Augmentin, Concor, Eltroxin, Glucophage...'}
+            placeholder={isAr ? 'مثال: فلاجيل، أوجمنتين، كونكور...': 'e.g., Flagyl, Augmentin, Concor, Eltroxin, Glucophage...'}
             style={{
               width: '100%',
               padding: '11px 14px',
@@ -448,7 +448,7 @@ export default function MissedDoseRescueSolver() {
             }}
           />
           {searchMatches.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '8px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '8px'}}>
               {searchMatches.map((it) => {
                 const reg = getSmartClinicalRegimenForMedicine(it);
                 return (
@@ -458,14 +458,14 @@ export default function MissedDoseRescueSolver() {
                     className="chip"
                     onClick={() =>
                       handleSelectMedicineForRescue(
-                        isAr ? `${it.a || it.n} (${it.s})` : `${it.n} (${it.s})`,
+                        isAr ? `${it.a || it.n} (${it.s})`: `${it.n} (${it.s})`,
                         `${it.n} ${it.a} ${it.g} ${it.d}`,
                         reg.defaultDoseTimes,
                         reg.frequencyKey
                       )
                     }
                   >
-                    💊 {isAr ? it.a || it.n : it.n} ({it.s})
+ {isAr ? it.a || it.n : it.n} ({it.s})
                   </button>
                 );
               })}
@@ -480,8 +480,8 @@ export default function MissedDoseRescueSolver() {
               marginTop: '14px',
               padding: '14px 16px',
               borderRadius: '16px',
-              background: nextDoseCalc.hoursRemaining >= 3 ? '#f0fdf4' : '#fffbeb',
-              border: nextDoseCalc.hoursRemaining >= 3 ? '2px solid #16a34a' : '2px solid #d97706',
+              background: nextDoseCalc.hoursRemaining >= 3 ? '#f0fdf4': '#fffbeb',
+              border: nextDoseCalc.hoursRemaining >= 3 ? '2px solid #16a34a': '2px solid #d97706',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
@@ -490,25 +490,25 @@ export default function MissedDoseRescueSolver() {
             }}
           >
             <div>
-              <strong style={{ color: '#0D1F38', fontSize: '0.98rem', display: 'block', marginBottom: '4px' }}>
-                ⏱️ حساب التوقيت الفوري لدواء «{selectedMedContext.name}»:
+              <strong style={{ color: '#0D1F38', fontSize: '0.98rem', display: 'block', marginBottom: '4px'}}>
+ ⏱ حساب التوقيت الفوري لدواء «{selectedMedContext.name}»:
               </strong>
-              <span style={{ fontSize: '0.88rem', color: '#1e293b', fontWeight: 700, display: 'block' }}>
-                مواعيد الجرعات اليومية: <b>{selectedMedContext.doseTimes.map((t) => formatTime12Hour(t, isAr)).join(' • ')}</b> — الجرعة القادمة الساعة{' '}
+              <span style={{ fontSize: '0.88rem', color: '#1e293b', fontWeight: 700, display: 'block'}}>
+                مواعيد الجرعات اليومية: <b>{selectedMedContext.doseTimes.map((t) => formatTime12Hour(t, isAr)).join('• ')}</b> — الجرعة القادمة الساعة{' '}
                 <b>{formatTime12Hour(nextDoseCalc.nextSlot, isAr)}</b> (متبقي حوالي <b>{nextDoseCalc.hoursRemaining} ساعة</b>).
               </span>
               <span
                 style={{
                   fontSize: '0.88rem',
                   fontWeight: 900,
-                  color: nextDoseCalc.hoursRemaining >= 3 ? '#166534' : '#b45309',
+                  color: nextDoseCalc.hoursRemaining >= 3 ? '#166534': '#b45309',
                   display: 'block',
                   marginTop: '4px',
                 }}
               >
                 {nextDoseCalc.hoursRemaining >= 3
-                  ? '🟢 القرار السريري: باقي وقت كافٍ على الجرعة التالية — يمكنك أخذ الجرعة المنسية الآن (مع مراعاة تعليمات الأكل بالأسفل).'
-                  : '🟡 القرار السريري: الجرعة التالية قريبة جداً (أقل من 3 ساعات) — تخطَّ الجرعة المنسية وخذ القادمة في موعدها دون مضاعفة!'}
+ ? 'القرار السريري: باقي وقت كافٍ على الجرعة التالية — يمكنك أخذ الجرعة المنسية الآن (مع مراعاة تعليمات الأكل بالأسفل).'
+ : 'القرار السريري: الجرعة التالية قريبة جداً (أقل من 3 ساعات) — تخطَّ الجرعة المنسية وخذ القادمة في موعدها دون مضاعفة!'}
               </span>
             </div>
             <button
@@ -516,14 +516,14 @@ export default function MissedDoseRescueSolver() {
               className="btn small ghost"
               onClick={() => setSelectedMedContext(null)}
             >
-              ✕ {isAr ? 'مسح' : 'Clear'}
+ ✕ {isAr ? 'مسح': 'Clear'}
             </button>
           </div>
         )}
       </section>
 
       {/* Drug Family Selector Grid */}
-      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', marginBottom: '22px' }}>
+      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', marginBottom: '22px'}}>
         {(Object.keys(MISSED_DOSE_FAMILIES) as DrugFamilyKey[]).map((key) => {
           const item = MISSED_DOSE_FAMILIES[key];
           const isSel = item.id === selectedFamilyId;
@@ -536,18 +536,18 @@ export default function MissedDoseRescueSolver() {
                 textAlign: 'right',
                 padding: '14px 16px',
                 borderRadius: '18px',
-                border: isSel ? '2.5px solid #dc2626' : '1.5px solid #cbd5e1',
-                background: isSel ? 'linear-gradient(135deg, #0D1F38 0%, #450a0a 100%)' : '#ffffff',
-                color: isSel ? '#ffffff' : '#0D1F38',
+                border: isSel ? '2.5px solid #dc2626': '1.5px solid #cbd5e1',
+                background: isSel ? 'linear-gradient(135deg, #0D1F38 0%, #450a0a 100%)': '#ffffff',
+                color: isSel ? '#ffffff': '#0D1F38',
                 cursor: 'pointer',
-                boxShadow: isSel ? '0 8px 22px rgba(220, 38, 38, 0.2)' : 'none',
+                boxShadow: isSel ? '0 8px 22px rgba(220, 38, 38, 0.2)': 'none',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                <span style={{ fontSize: '1.6rem' }}>{item.icon}</span>
-                <span style={{ fontWeight: 900, fontSize: '0.94rem' }}>{item.nameAr}</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px'}}>
+                <span style={{ fontSize: '1.6rem'}}>{item.icon}</span>
+                <span style={{ fontWeight: 900, fontSize: '0.94rem'}}>{item.nameAr}</span>
               </div>
-              <div style={{ fontSize: '0.74rem', opacity: isSel ? 0.92 : 0.7, color: isSel ? '#fca5a5' : '#64748b', fontWeight: 700 }}>
+              <div style={{ fontSize: '0.74rem', opacity: isSel ? 0.92 : 0.7, color: isSel ? '#fca5a5': '#64748b', fontWeight: 700 }}>
                 {item.badgeAr}
               </div>
             </button>
@@ -566,16 +566,16 @@ export default function MissedDoseRescueSolver() {
           marginBottom: '22px',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '16px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '16px'}}>
           <div>
             <span style={{ background: '#fee2e2', color: '#991b1b', padding: '5px 12px', borderRadius: '16px', fontSize: '0.8rem', fontWeight: 900 }}>
-              🎯 {family.badgeAr}
+ {family.badgeAr}
             </span>
             <h2 style={{ margin: '4px 0 6px', color: '#0D1F38', fontSize: '1.45rem', fontWeight: 900 }}>
               {family.icon} بروتوكول إنقاذ جرعة: {family.nameAr}
             </h2>
             <div style={{ fontSize: '0.88rem', color: '#475569', fontWeight: 700 }}>
-              💊 أشهر الأدوية والأسماء التجارية في مصر: <span style={{ color: '#0f766e' }}>{family.commonBrandsAr}</span>
+ أشهر الأدوية والأسماء التجارية في مصر: <span style={{ color: '#0f766e'}}>{family.commonBrandsAr}</span>
             </div>
           </div>
 
@@ -590,12 +590,12 @@ export default function MissedDoseRescueSolver() {
             }
             style={{ background: '#0D1F38', color: '#ffffff', borderRadius: '14px', fontWeight: 800 }}
           >
-            🔊 استمع للتوجيه الصوتي
+ 🔊 استمع للتوجيه الصوتي
           </button>
         </div>
 
         {/* Scenarios according to hours late */}
-        <div style={{ display: 'grid', gap: '16px' }}>
+        <div style={{ display: 'grid', gap: '16px'}}>
           {family.scenarios.map((sc) => (
             <div
               key={sc.id}
@@ -606,9 +606,9 @@ export default function MissedDoseRescueSolver() {
                 padding: '20px',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
-                <span style={{ fontSize: '0.96rem', fontWeight: 900, color: '#0D1F38' }}>
-                  ⏱️ سيناريو الوقت: {sc.hoursLateLabelAr}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '10px'}}>
+                <span style={{ fontSize: '0.96rem', fontWeight: 900, color: '#0D1F38'}}>
+ ⏱ سيناريو الوقت: {sc.hoursLateLabelAr}
                 </span>
                 <span
                   style={{
@@ -625,22 +625,22 @@ export default function MissedDoseRescueSolver() {
               </div>
 
               <h3 style={{ margin: '0 0 10px', color: sc.severityColor, fontSize: '1.18rem', fontWeight: 900 }}>
-                👉 {sc.actionTitleAr}
+ {sc.actionTitleAr}
               </h3>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
-                <div style={{ background: '#f0fdf4', borderRight: '4px solid #16a34a', padding: '12px 14px', borderRadius: '12px' }}>
-                  <strong style={{ color: '#166534', display: 'block', marginBottom: '4px' }}>
-                    ✅ التصرف السريري الفوري المطلوب:
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px'}}>
+                <div style={{ background: '#f0fdf4', borderRight: '4px solid #16a34a', padding: '12px 14px', borderRadius: '12px'}}>
+                  <strong style={{ color: '#166534', display: 'block', marginBottom: '4px'}}>
+ ✅ التصرف السريري الفوري المطلوب:
                   </strong>
                   <span style={{ color: '#1e293b', fontSize: '0.92rem', lineHeight: 1.65 }}>
                     {sc.immediateStepAr}
                   </span>
                 </div>
 
-                <div style={{ background: '#fef2f2', borderRight: '4px solid #dc2626', padding: '12px 14px', borderRadius: '12px' }}>
-                  <strong style={{ color: '#991b1b', display: 'block', marginBottom: '4px' }}>
-                    ⛔ خطأ كارثي ممنوع تماماً:
+                <div style={{ background: '#fef2f2', borderRight: '4px solid #dc2626', padding: '12px 14px', borderRadius: '12px'}}>
+                  <strong style={{ color: '#991b1b', display: 'block', marginBottom: '4px'}}>
+ خطأ كارثي ممنوع تماماً:
                   </strong>
                   <span style={{ color: '#7f1d1d', fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 700 }}>
                     {sc.strictlyForbiddenAr}
@@ -648,8 +648,8 @@ export default function MissedDoseRescueSolver() {
                 </div>
               </div>
 
-              <div style={{ marginTop: '12px', padding: '10px 14px', borderRadius: '10px', background: '#eff6ff', border: '1px solid #bfdbfe', fontSize: '0.86rem', color: '#1e40af' }}>
-                ⚠️ <b>متى يجب القلق أو استشارة الطبيب؟</b> {sc.whenToWorryAr}
+              <div style={{ marginTop: '12px', padding: '10px 14px', borderRadius: '10px', background: '#eff6ff', border: '1px solid #bfdbfe', fontSize: '0.86rem', color: '#1e40af'}}>
+ ⚠ <b>متى يجب القلق أو استشارة الطبيب؟</b> {sc.whenToWorryAr}
               </div>
             </div>
           ))}
@@ -667,12 +667,12 @@ export default function MissedDoseRescueSolver() {
           marginBottom: '20px',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px'}}>
           <div>
-            <h3 style={{ margin: '0 0 4px', fontSize: '1.15rem', fontWeight: 900, color: '#fde047' }}>
-              🌟 القاعدة الذهبية لجميع أدوية العالم عند نسيان الجرعة:
+            <h3 style={{ margin: '0 0 4px', fontSize: '1.15rem', fontWeight: 900, color: '#fde047'}}>
+ القاعدة الذهبية لجميع أدوية العالم عند نسيان الجرعة:
             </h3>
-            <p style={{ margin: 0, color: '#e2e8f0', fontSize: '0.92rem', lineHeight: 1.65, maxWidth: '780px' }}>
+            <p style={{ margin: 0, color: '#e2e8f0', fontSize: '0.92rem', lineHeight: 1.65, maxWidth: '780px'}}>
               «إياك ومضاعفة الجرعة أبداً بأخذ حبتين لتعويض حبة منسية، إلا إذا كان ذلك وارداً بنص صريح في بروتوكول حبوب منع الحمل فقط! مضاعفة المسكنات أو أدوية الضغط أو الأنسولين أو الغدة قد تسبب تسمماً دوائياً أو هبوطاً حاداً يهدد الحياة.»
             </p>
           </div>
@@ -688,7 +688,7 @@ export default function MissedDoseRescueSolver() {
               padding: '10px 18px',
             }}
           >
-            💬 اسأل دكتور دوايا عن دوائك المنسي الآن ←
+ 💬 اسأل دكتور دوايا عن دوائك المنسي الآن ←
           </Link>
         </div>
       </section>

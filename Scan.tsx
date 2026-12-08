@@ -384,7 +384,7 @@ const OCR_ALIASES: Array<{
 ];
 
 interface UnifiedScanResult {
-  method: 'barcode_exact' | 'ai_vision' | 'local_ocr' | 'text_match';
+  method: 'barcode_exact'| 'ai_vision'| 'local_ocr'| 'text_match';
   confidenceLabelAr: string;
   confidenceLabelEn: string;
   detectedText: string;
@@ -413,21 +413,21 @@ const CLINICAL_DETAIL_FIELDS: TextField[] = [
 const DEMO_UNIFIED_SAMPLES = [
   {
     id: 'azithromycin',
-    method: 'ai_vision' as const,
+    method: 'ai_vision'as const,
     titleAr: 'تجربة قراءة وش علبة زيثروماكس 500 مجم',
     titleEn: 'Zithromax 500mg Box Front',
     tradeMatch: 'Zithromax 500mg Tablets',
   },
   {
     id: 'amoxicillin-clavulanic-acid',
-    method: 'barcode_exact' as const,
+    method: 'barcode_exact'as const,
     titleAr: 'تجربة مسح علبة أوجمنتين 1 جم',
     titleEn: 'Augmentin 1g Box',
     tradeMatch: 'Augmentin 1g Tablets',
   },
   {
     id: 'ciprofloxacin',
-    method: 'ai_vision' as const,
+    method: 'ai_vision'as const,
     titleAr: 'تجربة قراءة وش علبة سيبروفار 500 مجم',
     titleEn: 'Ciprofar 500mg Box Front',
     tradeMatch: 'Ciprofar 500mg Tablets',
@@ -502,19 +502,19 @@ export default function Scan() {
     const med = findLocalMedicine(prod.activeIngredientId);
     const usesLine = med?.approvedUses?.ar ? med.approvedUses.ar.split(/\r?\n/)[0] : '';
     const defaultSummary = isAr
-      ? `تمت قراءة الاسم من الصورة والتعرف على الدواء بنجاح: ${prod.tradeNameAr} (${prod.tradeNameEn}) — التركيز: ${prod.strength} — المادة الفعالة: ${prod.scientificComposition} — الفئة العلاجية: ${ing?.drugClass?.ar || ''} — تصنيف منظمة الصحة العالمية: ${ing?.whoAccessGroup || 'Access'}.${usesLine ? '\n\n• دواعي الاستعمال: ' + usesLine : ''}`
+      ? `تمت قراءة الاسم من الصورة والتعرف على الدواء بنجاح: ${prod.tradeNameAr} (${prod.tradeNameEn}) — التركيز: ${prod.strength} — المادة الفعالة: ${prod.scientificComposition} — الفئة العلاجية: ${ing?.drugClass?.ar || ''} — تصنيف منظمة الصحة العالمية: ${ing?.whoAccessGroup || 'Access'}.${usesLine ? '\n\n• دواعي الاستعمال: '+ usesLine : ''}`
       : `Automatically read and identified from image: ${prod.tradeNameEn} (${prod.strength}) — Active Ingredient: ${prod.scientificComposition} — Class: ${ing?.drugClass?.en || ''} — WHO AWaRe: ${ing?.whoAccessGroup || 'Access'}.`;
 
     return {
       method,
       confidenceLabelAr:
         method === 'barcode_exact'
-          ? '🟢 تطابق قطعي 100% عبر الباركود المصري (EAN-13)'
-          : '🤖 تمت قراءة اسم الدواء من الصورة تلقائياً وعرض كامل معلوماته',
+ ? 'تطابق قطعي 100% عبر الباركود المصري (EAN-13)'
+ : 'تمت قراءة اسم الدواء من الصورة تلقائياً وعرض كامل معلوماته',
       confidenceLabelEn:
         method === 'barcode_exact'
-          ? '🟢 100% Exact Egyptian Barcode Match (EAN-13)'
-          : '🤖 Automatically Read Drug Name from Image — Full Profile Below',
+ ? '100% Exact Egyptian Barcode Match (EAN-13)'
+ : 'Automatically Read Drug Name from Image — Full Profile Below',
       detectedText: isAr ? prod.tradeNameAr : prod.tradeNameEn,
       matchedIngredientId: prod.activeIngredientId,
       matchedTradeName: isAr
@@ -541,8 +541,8 @@ export default function Scan() {
     if (!trimmedRaw || /^(unreadable|unknown|none|null|غير واضح)$/i.test(trimmedRaw)) {
       return {
         method,
-        confidenceLabelAr: 'ℹ️ تحليل القارئ البصري',
-        confidenceLabelEn: 'ℹ️ Visual Reader Analysis',
+ confidenceLabelAr: 'ℹ تحليل القارئ البصري',
+ confidenceLabelEn: 'ℹ Visual Reader Analysis',
         detectedText: '',
         summary: '',
       };
@@ -703,8 +703,8 @@ export default function Scan() {
 
     return {
       method,
-      confidenceLabelAr: 'ℹ️ تحليل القارئ البصري',
-      confidenceLabelEn: 'ℹ️ Visual Reader Analysis',
+ confidenceLabelAr: 'ℹ تحليل القارئ البصري',
+ confidenceLabelEn: 'ℹ Visual Reader Analysis',
       detectedText: rawText,
       summary: rawText,
     };
@@ -796,7 +796,7 @@ export default function Scan() {
   function explain(e: unknown): string {
     const text =
       String((e as { name?: string; message?: string })?.name ?? '') +
-      ' ' +
+      ' '+
       String((e as { message?: string })?.message ?? e);
     if (!window.isSecureContext)
       return L('الكاميرا تعمل فقط على رابط آمن (https).', 'The camera only works on a secure (https) link.');
@@ -825,7 +825,7 @@ export default function Scan() {
         bridge.requestCameraPermission();
       }
       if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment'} });
         stream.getTracks().forEach((tr) => tr.stop());
       }
     } catch {
@@ -842,7 +842,7 @@ export default function Scan() {
       const s = new Html5Qrcode('reader', { verbose: false, useBarCodeDetectorIfSupported: true });
       scannerRef.current = s;
       try {
-        await s.start({ facingMode: 'environment' }, config, (text) => handleRef.current(text), () => {});
+        await s.start({ facingMode: 'environment'}, config, (text) => handleRef.current(text), () => {});
       } catch (first) {
         const cams = await Html5Qrcode.getCameras().catch(() => []);
         if (!cams.length) throw first;
@@ -901,7 +901,7 @@ export default function Scan() {
 
     // Check native BarcodeDetector
     let nativeBarcode: string | null = null;
-    if (typeof window !== 'undefined' && 'BarcodeDetector' in window) {
+    if (typeof window !== 'undefined'&& 'BarcodeDetector'in window) {
       try {
         const detector = new (window as any).BarcodeDetector({
           formats: ['ean_13', 'code_128', 'qr_code', 'data_matrix', 'upc_a'],
@@ -986,7 +986,7 @@ export default function Scan() {
         cCtx.drawImage(img, 0, 0, cCanvas.width, cCanvas.height);
         contrastDataUrl = cCanvas.toDataURL('image/jpeg', 0.88);
       }
-      if (typeof window !== 'undefined' && 'TextDetector' in window) {
+      if (typeof window !== 'undefined'&& 'TextDetector'in window) {
         const td = new (window as any).TextDetector();
         const blocks = await td.detect(cCanvas);
         if (Array.isArray(blocks) && blocks.length > 0) {
@@ -1034,8 +1034,8 @@ export default function Scan() {
 
     setStatusStep(
       isAr
-        ? '🔍 جاري قراءة اسم الدواء (عربي / إنجليزي) من الصورة تلقائياً...'
-        : '🔍 Automatically reading medicine name (Arabic / English) from image...'
+ ? '🔍 جاري قراءة اسم الدواء (عربي / إنجليزي) من الصورة تلقائياً...'
+ : '🔍 Automatically reading medicine name (Arabic / English) from image...'
     );
 
     // 1) Normalize image & check native barcode
@@ -1132,8 +1132,8 @@ export default function Scan() {
     // 5) Run In-Browser Local Tesseract OCR (eng+ara)
     setStatusStep(
       isAr
-        ? '📖 جاري قراءة الحروف العربية والإنجليزية محلياً من الصورة...'
-        : '📖 Reading English and Arabic characters locally from image...'
+ ? 'جاري قراءة الحروف العربية والإنجليزية محلياً من الصورة...'
+ : 'Reading English and Arabic characters locally from image...'
     );
     const localOcrText = await performClientSideOcr(inspected.normalizedDataUrl);
     if (localOcrText) {
@@ -1211,7 +1211,7 @@ export default function Scan() {
 
     const res = await fetch(dataUrl);
     const blob = await res.blob();
-    const capturedFile = new File([blob], 'camera-capture.jpg', { type: 'image/jpeg' });
+    const capturedFile = new File([blob], 'camera-capture.jpg', { type: 'image/jpeg'});
     await processUnifiedImage(capturedFile, dataUrl, 'camera-capture.jpg');
   }
 
@@ -1246,8 +1246,8 @@ export default function Scan() {
     <main className="wrap narrow stack">
       <h1>
         {isAr
-          ? '📷 الماسح الذكي الموحد (باركود + قارئ العلبة والشريط عربي / إنجليزي)'
-          : '📷 Unified Smart Scanner (Barcode + Arabic/English Box & Blister Reader)'}
+ ? 'الماسح الذكي الموحد (باركود + قارئ العلبة والشريط عربي / إنجليزي)'
+ : 'Unified Smart Scanner (Barcode + Arabic/English Box & Blister Reader)'}
       </h1>
 
       {/* Cut Blister Strip Reader & Partial Letter Matcher Card (Feature 1) */}
@@ -1262,7 +1262,7 @@ export default function Scan() {
           gap: '12px',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px'}}>
           <div>
             <span
               style={{
@@ -1277,14 +1277,14 @@ export default function Scan() {
                 marginBottom: '6px',
               }}
             >
-              ✂️ {isAr ? 'ميزة التعرف على شريط الدواء المقطوع' : 'Cut Blister Strip Identifier'}
+  {isAr ? 'ميزة التعرف على شريط الدواء المقطوع': 'Cut Blister Strip Identifier'}
             </span>
-            <h2 style={{ margin: 0, color: '#ffffff', fontSize: '1.18rem' }}>
+            <h2 style={{ margin: 0, color: '#ffffff', fontSize: '1.18rem'}}>
               {isAr
                 ? 'معاك شريط دواء مقصوص ومش عارف اسمه؟ صوره أو اكتب الحروف الباقية عليه!'
                 : 'Have a cut blister strip? Snap a photo or type the remaining visible letters!'}
             </h2>
-            <p className="small" style={{ margin: '4px 0 0', color: '#e2e8f0' }}>
+            <p className="small"style={{ margin: '4px 0 0', color: '#e2e8f0'}}>
               {isAr
                 ? 'يعمل بفلتر إزالة لمعة الألومنيوم ومطابقة أجزاء الكلمات (حتى لو فاضل 3 أو 4 حروف بس على الشريط مع رقم التركيز) وسط 26,572 دواء.'
                 : 'Uses anti-glare foil filtering and partial-word matching across 26,572 medicines even if only 3-4 letters remain.'}
@@ -1302,19 +1302,19 @@ export default function Scan() {
               borderRadius: '999px',
             }}
           >
-            📷 {isAr ? 'صوّر شريط الدواء المقطوع' : 'Snap Cut Blister Strip'}
+ {isAr ? 'صوّر شريط الدواء المقطوع': 'Snap Cut Blister Strip'}
             <input
               type="file"
               accept="image/*"
               capture="environment"
               onChange={onCameraFile}
-              style={{ display: 'none' }}
+              style={{ display: 'none'}}
             />
           </label>
         </div>
 
         {/* Partial Letters Input for Cut Blister Strips */}
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
           <input
             type="search"
             value={stripFragmentInput}
@@ -1358,10 +1358,10 @@ export default function Scan() {
               gap: '8px',
             }}
           >
-            <b className="small" style={{ color: '#CFD29D' }}>
-              💊 {isAr ? 'الأدوية المطابقة للحروف الظاهرة على الشريط المقطوع:' : 'Medicines matching the visible letters on the cut strip:'}
+            <b className="small"style={{ color: '#CFD29D'}}>
+ {isAr ? 'الأدوية المطابقة للحروف الظاهرة على الشريط المقطوع:': 'Medicines matching the visible letters on the cut strip:'}
             </b>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '8px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '8px'}}>
               {stripCandidates.map((cand) => (
                 <Link
                   key={cand.item.i}
@@ -1380,8 +1380,8 @@ export default function Scan() {
                   }}
                 >
                   <div>
-                    <div style={{ fontWeight: 800, fontSize: '0.9rem' }}>{cand.item.a || cand.item.n}</div>
-                    <div className="small" style={{ color: '#cbd5e1', fontSize: '0.76rem' }} dir="ltr">
+                    <div style={{ fontWeight: 800, fontSize: '0.9rem'}}>{cand.item.a || cand.item.n}</div>
+                    <div className="small"style={{ color: '#cbd5e1', fontSize: '0.76rem'}} dir="ltr">
                       {cand.item.n} • {cand.item.g}
                     </div>
                   </div>
@@ -1396,7 +1396,7 @@ export default function Scan() {
                       whiteSpace: 'nowrap',
                     }}
                   >
-                    {cand.item.p ? `${cand.item.p} ج.م` : isAr ? 'فتح الدواء' : 'Open'}
+                    {cand.item.p ? `${cand.item.p} ج.م`: isAr ? 'فتح الدواء': 'Open'}
                   </span>
                 </Link>
               ))}
@@ -1418,8 +1418,8 @@ export default function Scan() {
       >
         <p style={{ margin: '0 0 6px', fontSize: '0.96rem', color: '#0369a1', fontWeight: 700 }}>
           {isAr
-            ? '🛡️ قراءة ذكية تلقائية لجميع الأدوية والروشتات (26,572+ دواء بالعربية أو الإنجليزية):'
-            : '🛡️ Universal Smart Scanner for All 26,572+ Medicines & Prescriptions (Arabic or English):'}
+ ? 'قراءة ذكية تلقائية لجميع الأدوية والروشتات (26,572+ دواء بالعربية أو الإنجليزية):'
+ : 'Universal Smart Scanner for All 26,572+ Medicines & Prescriptions (Arabic or English):'}
         </p>
         <p style={{ margin: 0, fontSize: '0.88rem', color: '#0c4a6e', lineHeight: 1.65 }}>
           {isAr
@@ -1428,18 +1428,18 @@ export default function Scan() {
         </p>
       </div>
 
-      <div id="filereader" style={{ display: 'none' }} />
+      <div id="filereader"style={{ display: 'none'}} />
 
       {/* Scan Control Action Box: 3 Separate, Clear Actions */}
-      <section className="card stack" style={{ borderTop: '4px solid #0284c7' }}>
-        <div id="reader" className="reader" />
+      <section className="card stack"style={{ borderTop: '4px solid #0284c7'}}>
+        <div id="reader"className="reader"/>
 
         {/* 3 Explicit Action Buttons: Live Scanner | Snap Camera Photo | Upload from Gallery */}
-        <div className="row wrapRow" style={{ gap: '10px' }}>
+        <div className="row wrapRow"style={{ gap: '10px'}}>
           {/* Action 1: Live Video Camera */}
           {!running ? (
-            <button type="button" className="btn" onClick={start}>
-              📹 {isAr ? 'تشغيل الكاميرا المباشرة' : 'Start Live Camera'}
+            <button type="button"className="btn"onClick={start}>
+ {isAr ? 'تشغيل الكاميرا المباشرة': 'Start Live Camera'}
             </button>
           ) : (
             <>
@@ -1447,36 +1447,36 @@ export default function Scan() {
                 type="button"
                 className="btn"
                 onClick={captureLiveFrameForVision}
-                style={{ background: '#10b981', borderColor: '#059669' }}
+                style={{ background: '#10b981', borderColor: '#059669'}}
               >
-                📸 {isAr ? 'التقاط صورة للعلبة الآن' : 'Capture Frame Now'}
+ {isAr ? 'التقاط صورة للعلبة الآن': 'Capture Frame Now'}
               </button>
-              <button type="button" className="btn ghost" onClick={stop}>
-                ⏹️ {t('scanStop')}
+              <button type="button"className="btn ghost"onClick={stop}>
+ ⏹ {t('scanStop')}
               </button>
             </>
           )}
 
           {/* Action 2: Snap Photo via Mobile Camera Directly */}
-          <label className="btn" style={{ cursor: 'pointer', background: '#0891b2', borderColor: '#0891b2' }}>
-            📸 {busy ? t('loading') : L('صوّر العلبة بالكاميرا', 'Take Photo with Camera')}
+          <label className="btn"style={{ cursor: 'pointer', background: '#0891b2', borderColor: '#0891b2'}}>
+ {busy ? t('loading') : L('صوّر العلبة بالكاميرا', 'Take Photo with Camera')}
             <input
               type="file"
               accept="image/*"
               capture="environment"
-              style={{ display: 'none' }}
+              style={{ display: 'none'}}
               onChange={onCameraFile}
               disabled={busy}
             />
           </label>
 
           {/* Action 3: Upload Existing Image from Phone Gallery / Files */}
-          <label className="btn ghost" style={{ cursor: 'pointer', borderColor: '#0284c7', color: '#0369a1' }}>
-            📁 {busy ? t('loading') : L('ارفع صورة من المعرض / الملفات', 'Upload from Gallery / Files')}
+          <label className="btn ghost"style={{ cursor: 'pointer', borderColor: '#0284c7', color: '#0369a1'}}>
+ {busy ? t('loading') : L('ارفع صورة من المعرض / الملفات', 'Upload from Gallery / Files')}
             <input
               type="file"
               accept="image/*"
-              style={{ display: 'none' }}
+              style={{ display: 'none'}}
               onChange={onGalleryFile}
               disabled={busy}
             />
@@ -1484,7 +1484,7 @@ export default function Scan() {
         </div>
 
         {statusStep && (
-          <div className="notice tip" style={{ padding: '10px 14px', borderRadius: '10px', fontWeight: 600 }}>
+          <div className="notice tip"style={{ padding: '10px 14px', borderRadius: '10px', fontWeight: 600 }}>
             ⏳ {statusStep}
           </div>
         )}
@@ -1515,7 +1515,7 @@ export default function Scan() {
             {/* Header Badges */}
             <div
               className="row"
-              style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}
+              style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}
             >
               <span
                 className="badge"
@@ -1528,13 +1528,13 @@ export default function Scan() {
               >
                 {isAr ? scanResult.confidenceLabelAr : scanResult.confidenceLabelEn}
               </span>
-              <div className="row" style={{ gap: '6px' }}>
+              <div className="row"style={{ gap: '6px'}}>
                 {matchedIngMeta?.whoAccessGroup && (
                   <span
                     className="badge"
                     style={{
-                      background: matchedIngMeta.whoAccessGroup === 'Access' ? '#dcfce7' : '#fef3c7',
-                      color: matchedIngMeta.whoAccessGroup === 'Access' ? '#166534' : '#92400e',
+                      background: matchedIngMeta.whoAccessGroup === 'Access'? '#dcfce7': '#fef3c7',
+                      color: matchedIngMeta.whoAccessGroup === 'Access'? '#166534': '#92400e',
                       fontWeight: 700,
                     }}
                   >
@@ -1542,15 +1542,15 @@ export default function Scan() {
                   </span>
                 )}
                 {scanResult.priceEgp && (
-                  <span className="badge approved" style={{ fontWeight: 700, fontSize: '0.95rem' }}>
-                    {scanResult.priceEgp} {isAr ? 'ج.م' : 'EGP'}
+                  <span className="badge approved"style={{ fontWeight: 700, fontSize: '0.95rem'}}>
+                    {scanResult.priceEgp} {isAr ? 'ج.م': 'EGP'}
                   </span>
                 )}
               </div>
             </div>
 
             {/* Main Summary Row with Box Image */}
-            <div className="row" style={{ gap: '14px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
+            <div className="row"style={{ gap: '14px', alignItems: 'flex-start', flexWrap: 'wrap'}}>
               {previewImg && (
                 <img
                   src={previewImg}
@@ -1566,34 +1566,34 @@ export default function Scan() {
                   }}
                 />
               )}
-              <div style={{ flex: 1, minWidth: 'min(100%, 220px)' }}>
-                <h2 style={{ margin: '0 0 6px', color: '#065f46', fontSize: '1.3rem' }}>
+              <div style={{ flex: 1, minWidth: 'min(100%, 220px)'}}>
+                <h2 style={{ margin: '0 0 6px', color: '#065f46', fontSize: '1.3rem'}}>
                   {scanResult.matchedTradeName || scanResult.detectedText}
                 </h2>
                 {fullMedicine && (
-                  <p style={{ margin: '0 0 6px', fontWeight: 700, color: '#0f172a', fontSize: '0.96rem' }}>
-                    🧪 {isAr ? 'المادة الفعالة: ' : 'Active Ingredient: '}
+                  <p style={{ margin: '0 0 6px', fontWeight: 700, color: '#0f172a', fontSize: '0.96rem'}}>
+ {isAr ? 'المادة الفعالة: ': 'Active Ingredient: '}
                     {pick(fullMedicine.genericName, lang)}
                   </p>
                 )}
                 {(scanResult.strength || scanResult.manufacturer || scanResult.barcode) && (
-                  <div className="small muted" style={{ marginBottom: '8px', color: '#334155' }}>
+                  <div className="small muted"style={{ marginBottom: '8px', color: '#334155'}}>
                     {scanResult.strength && (
                       <span>
-                        {isAr ? 'التركيز: ' : 'Strength: '}
+                        {isAr ? 'التركيز: ': 'Strength: '}
                         <b>{scanResult.strength}</b> ·{' '}
                       </span>
                     )}
                     {scanResult.manufacturer && (
                       <span>
-                        {isAr ? 'الشركة: ' : 'Maker: '}
+                        {isAr ? 'الشركة: ': 'Maker: '}
                         <b>{scanResult.manufacturer}</b>{' '}
                       </span>
                     )}
                     {scanResult.barcode && <code>({scanResult.barcode})</code>}
                   </div>
                 )}
-                <p style={{ margin: 0, lineHeight: 1.65, fontSize: '0.94rem', whiteSpace: 'pre-line' }}>
+                <p style={{ margin: 0, lineHeight: 1.65, fontSize: '0.94rem', whiteSpace: 'pre-line'}}>
                   {scanResult.summary}
                 </p>
               </div>
@@ -1610,8 +1610,8 @@ export default function Scan() {
                   gap: '10px',
                 }}
               >
-                <h3 style={{ margin: 0, color: '#065f46', fontSize: '1.08rem' }}>
-                  📋 {isAr ? 'المعلومات الطبية والدوائية الكاملة للمستحضر:' : 'Complete Clinical & Pharmaceutical Information:'}
+                <h3 style={{ margin: 0, color: '#065f46', fontSize: '1.08rem'}}>
+ {isAr ? 'المعلومات الطبية والدوائية الكاملة للمستحضر:': 'Complete Clinical & Pharmaceutical Information:'}
                 </h3>
 
                 <div
@@ -1626,15 +1626,15 @@ export default function Scan() {
                     if (!content || !content.trim()) return null;
                     const label = pick(FIELD_LABELS[fieldKey], lang);
                     const isWarning =
-                      fieldKey === 'contraindications' ||
-                      fieldKey === 'interactions' ||
+                      fieldKey === 'contraindications'||
+                      fieldKey === 'interactions'||
                       fieldKey === 'sideEffects';
                     return (
                       <div
                         key={fieldKey}
                         style={{
-                          background: isWarning ? '#fffbeb' : '#ffffff',
-                          border: isWarning ? '1px solid #fde68a' : '1px solid #dcfce7',
+                          background: isWarning ? '#fffbeb': '#ffffff',
+                          border: isWarning ? '1px solid #fde68a': '1px solid #dcfce7',
                           borderRadius: '10px',
                           padding: '12px 14px',
                         }}
@@ -1643,10 +1643,10 @@ export default function Scan() {
                           style={{
                             margin: '0 0 6px',
                             fontSize: '0.95rem',
-                            color: isWarning ? '#92400e' : '#0b3c5d',
+                            color: isWarning ? '#92400e': '#0b3c5d',
                           }}
                         >
-                          {isWarning ? '⚠️ ' : '📌 '}
+ {isWarning ? '⚠ ': ' '}
                           {label}
                         </h4>
                         <p
@@ -1678,7 +1678,7 @@ export default function Scan() {
                   gap: '8px',
                 }}
               >
-                <h3 style={{ margin: 0, color: '#065f46', fontSize: '1.05rem' }}>
+                <h3 style={{ margin: 0, color: '#065f46', fontSize: '1.05rem'}}>
                   🇪🇬{' '}
                   {isAr
                     ? `جميع العبوات والبدائل المصرية المتطابقة في نفس المادة الفعالة (${commercialAlternatives.length} مستحضر):`
@@ -1705,27 +1705,27 @@ export default function Scan() {
                         gap: '4px',
                       }}
                     >
-                      <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.92rem' }}>
+                      <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.92rem'}}>
                         {isAr ? pkg.tradeNameAr : pkg.tradeNameEn}
                       </div>
-                      <div className="small muted" style={{ fontSize: '0.82rem' }}>
+                      <div className="small muted"style={{ fontSize: '0.82rem'}}>
                         {pkg.strength} · {pkg.manufacturer}
                       </div>
                       <div
                         className="row"
-                        style={{ justifyContent: 'space-between', alignItems: 'center', marginTop: '4px' }}
+                        style={{ justifyContent: 'space-between', alignItems: 'center', marginTop: '4px'}}
                       >
                         {pkg.priceEgp ? (
                           <span
                             className="badge"
-                            style={{ background: '#ecfdf5', color: '#065f46', fontWeight: 700, fontSize: '0.8rem' }}
+                            style={{ background: '#ecfdf5', color: '#065f46', fontWeight: 700, fontSize: '0.8rem'}}
                           >
-                            {pkg.priceEgp} {isAr ? 'ج.م' : 'EGP'}
+                            {pkg.priceEgp} {isAr ? 'ج.م': 'EGP'}
                           </span>
                         ) : (
-                          <span className="small muted">{isAr ? 'سعر متغير' : 'Variable'}</span>
+                          <span className="small muted">{isAr ? 'سعر متغير': 'Variable'}</span>
                         )}
-                        {pkg.barcode && <code style={{ fontSize: '0.75rem' }}>{pkg.barcode}</code>}
+                        {pkg.barcode && <code style={{ fontSize: '0.75rem'}}>{pkg.barcode}</code>}
                       </div>
                     </div>
                   ))}
@@ -1735,9 +1735,9 @@ export default function Scan() {
 
             {/* Quick Action Links */}
             {scanResult.matchedIngredientId && (
-              <div className="row wrapRow" style={{ gap: '10px', marginTop: '10px' }}>
-                <Link to={`/medicine/${scanResult.matchedIngredientId}`} className="btn" style={{ fontWeight: 700 }}>
-                  📖 {isAr ? 'فتح صفحة الدواء المستقلة ورمز QR ←' : 'Open Dedicated Drug Page & QR →'}
+              <div className="row wrapRow"style={{ gap: '10px', marginTop: '10px'}}>
+                <Link to={`/medicine/${scanResult.matchedIngredientId}`} className="btn"style={{ fontWeight: 700 }}>
+ {isAr ? 'فتح صفحة الدواء المستقلة ورمز QR ←': 'Open Dedicated Drug Page & QR →'}
                 </Link>
                 <button
                   type="button"
@@ -1758,16 +1758,16 @@ export default function Scan() {
                     nav('/prescription-radar');
                   }}
                 >
-                  🗓️ {isAr ? 'توثيق الروشتة وبدء رحلة العلاج ←' : 'Verify Rx & Start Treatment Journey →'}
+  {isAr ? 'توثيق الروشتة وبدء رحلة العلاج ←': 'Verify Rx & Start Treatment Journey →'}
                 </button>
-                <Link to={`/cost-saver?prod=${encodeURIComponent(scanResult.matchedIngredientId || '')}`} className="btn ghost" style={{ color: '#138866', borderColor: '#138866', fontWeight: 700 }}>
-                  💰 {isAr ? 'حساب وفر هذا الدواء في حاسبة الروشتة 🛒' : 'Calculate Savings in Rx Optimizer 🛒'}
+                <Link to={`/cost-saver?prod=${encodeURIComponent(scanResult.matchedIngredientId || '')}`} className="btn ghost"style={{ color: '#138866', borderColor: '#138866', fontWeight: 700 }}>
+ {isAr ? 'حساب وفر هذا الدواء في حاسبة الروشتة ': 'Calculate Savings in Rx Optimizer '}
                 </Link>
-                <Link to="/prescription-radar" className="btn ghost">
-                  📡 {isAr ? 'فحص الدواء في رادار الروشتة 24 ساعة' : 'Check in 24h Prescription Radar'}
+                <Link to="/prescription-radar"className="btn ghost">
+ {isAr ? 'فحص الدواء في رادار الروشتة 24 ساعة': 'Check in 24h Prescription Radar'}
                 </Link>
-                <Link to="/allergy-checker" className="btn ghost">
-                  🛡️ {isAr ? 'فحص الحساسية المتقاطعة' : 'Cross-Allergy Checker'}
+                <Link to="/allergy-checker"className="btn ghost">
+  {isAr ? 'فحص الحساسية المتقاطعة': 'Cross-Allergy Checker'}
                 </Link>
               </div>
             )}
@@ -1777,10 +1777,10 @@ export default function Scan() {
 
       {/* Unified Manual Input with Live Suggestions */}
       <section className="card stack">
-        <label htmlFor="bc" style={{ fontWeight: 700 }}>
-          🔎 {isAr ? 'أو ابحث مباشرة برقم الباركود (622...) أو اسم الدواء (عربي / إنجليزي):' : 'Or search directly by barcode (622...) or medicine name (English / Arabic):'}
+        <label htmlFor="bc"style={{ fontWeight: 700 }}>
+ {isAr ? 'أو ابحث مباشرة برقم الباركود (622...) أو اسم الدواء (عربي / إنجليزي):': 'Or search directly by barcode (622...) or medicine name (English / Arabic):'}
         </label>
-        <div style={{ position: 'relative' }}>
+        <div style={{ position: 'relative'}}>
           <div className="row">
             <input
               id="bc"
@@ -1792,7 +1792,7 @@ export default function Scan() {
               value={manual}
               onChange={(e) => setManual(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' && manual.trim()) {
+                if (e.key === 'Enter'&& manual.trim()) {
                   handleBarcodeOrTextInput(manual);
                 }
               }}
@@ -1802,7 +1802,7 @@ export default function Scan() {
               className="btn"
               onClick={() => manual.trim() && handleBarcodeOrTextInput(manual)}
             >
-              {isAr ? 'عرض المعلومات الكاملة' : 'Show Full Info'}
+              {isAr ? 'عرض المعلومات الكاملة': 'Show Full Info'}
             </button>
           </div>
 
@@ -1842,14 +1842,14 @@ export default function Scan() {
                   }}
                 >
                   <div>
-                    <span style={{ fontWeight: 700, color: '#0f172a' }}>
+                    <span style={{ fontWeight: 700, color: '#0f172a'}}>
                       {s.tradeNameAr} ({s.tradeNameEn})
                     </span>{' '}
                     <span className="small muted">({s.strength})</span>
                   </div>
                   {s.priceEgp && (
-                    <span className="badge" style={{ background: '#ecfdf5', color: '#065f46', fontSize: '0.8rem', fontWeight: 700 }}>
-                      {s.priceEgp} {isAr ? 'ج.م' : 'EGP'}
+                    <span className="badge"style={{ background: '#ecfdf5', color: '#065f46', fontSize: '0.8rem', fontWeight: 700 }}>
+                      {s.priceEgp} {isAr ? 'ج.م': 'EGP'}
                     </span>
                   )}
                 </div>
@@ -1860,10 +1860,10 @@ export default function Scan() {
 
         {/* Instant Interactive Demo Chips */}
         <div>
-          <p className="small muted" style={{ margin: '6px 0 8px', fontWeight: 600 }}>
-            ✨ {isAr ? 'تجارب سريعة لمعاينة عرض المعلومات الشاملة للدواء:' : 'Quick Demos to Preview Full Drug Report:'}
+          <p className="small muted"style={{ margin: '6px 0 8px', fontWeight: 600 }}>
+ {isAr ? 'تجارب سريعة لمعاينة عرض المعلومات الشاملة للدواء:': 'Quick Demos to Preview Full Drug Report:'}
           </p>
-          <div className="row wrapRow" style={{ gap: '8px' }}>
+          <div className="row wrapRow"style={{ gap: '8px'}}>
             {DEMO_UNIFIED_SAMPLES.map((sample) => (
               <button
                 key={sample.id + sample.method}
@@ -1874,7 +1874,7 @@ export default function Scan() {
                   handleBarcodeOrTextInput(sample.tradeMatch);
                 }}
               >
-                {sample.method === 'barcode_exact' ? '🟢' : '🤖'} {isAr ? sample.titleAr : sample.titleEn}
+ {sample.method === 'barcode_exact'? '': ''} {isAr ? sample.titleAr : sample.titleEn}
               </button>
             ))}
           </div>

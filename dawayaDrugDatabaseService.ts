@@ -2,7 +2,7 @@ import { registerCataloguePrices } from './commerceCataloguePrices';
 /**
  * DAWAYA | دوايا — Unified Comprehensive Medicine Database Service (`dawayaDrugDatabaseService.ts`)
  *
- * Integrates all 26,572 medicine records from `eg_drugs.csv` alongside the 206 verified
+ * Integrates all 26,572 medicine records from `eg_drugs.csv`alongside the 206 verified
  * antibiotic commercial packages and 32 clinical monographs into one unified, high-performance
  * medicine architecture without bloating frontend components.
  *
@@ -10,9 +10,9 @@ import { registerCataloguePrices } from './commerceCataloguePrices';
  * 1. Asynchronous loading + IndexedDB caching of the 26,572-record search index (`public/data/dawaya_medicines_search_index.json`).
  * 2. On-demand chunk loading (`public/data/chunks/meds_chunk_<0..26>.json`) for full medicine detail pages.
  * 3. O(1) resolution by ID (`eg-1`..`eg-26562`, `EG-ABX-001`..`206`), barcode, trade name, or active ingredient.
- * 4. Multi-ingredient decomposition (`Chlorpheniramine+paracetamol+pseudoephedrine` -> individual canonical ingredients).
+ * 4. Multi-ingredient decomposition (`Chlorpheniramine+paracetamol+pseudoephedrine`-> individual canonical ingredients).
  * 5. Structured 7-condition clinical warning bitflags (`highBloodPressure`, `diabetes`, `pregnancy`, `lactation`, `kidney`, `liver`, `heart`).
- * 6. Seamless conversion to `Medicine` and `EgyptianCommercialProduct` so all 16 DAWAYA modules share one unified source of truth.
+ * 6. Seamless conversion to `Medicine`and `EgyptianCommercialProduct`so all 16 DAWAYA modules share one unified source of truth.
  */
 
 import { useEffect, useMemo, useState } from 'react';
@@ -57,12 +57,12 @@ export const DAWAYA_CATEGORY_LABELS: Record<
   anti_infectives: {
     ar: 'مضادات الفيروسات والفطريات والطفيليات',
     en: 'Antivirals, Antifungals & Antiparasitics',
-    icon: '🛡️',
+    icon: '🛡',
   },
   analgesics_antipyretics: {
     ar: 'المسكنات ومضادات الالتهاب وخافضات الحرارة',
     en: 'Analgesics, NSAIDs & Antipyretics',
-    icon: '🌡️',
+    icon: '🌡',
   },
   respiratory_cold_allergy: {
     ar: 'أدوية البرد والكحة والجهاز التنفسي والحساسية',
@@ -72,7 +72,7 @@ export const DAWAYA_CATEGORY_LABELS: Record<
   cardiovascular: {
     ar: 'أدوية القلب والضغط والكوليسترول والسيولة',
     en: 'Cardiovascular, Blood Pressure & Statins',
-    icon: '❤️',
+    icon: '❤',
   },
   endocrine_diabetes: {
     ar: 'أدوية السكري والغدد الصماء',
@@ -92,7 +92,7 @@ export const DAWAYA_CATEGORY_LABELS: Record<
   vitamins_supplements: {
     ar: 'الفيتامينات والمكملات الغذائية والمعادن',
     en: 'Vitamins, Minerals & Supplements',
-    icon: '☀️',
+    icon: '☀',
   },
   dermatology_personal_care: {
     ar: 'الأدوية الجلدية وغسولات وكريمات البشرة',
@@ -107,7 +107,7 @@ export const DAWAYA_CATEGORY_LABELS: Record<
   ophthalmology_ent: {
     ar: 'أدوية العيون والأنف والأذن',
     en: 'Ophthalmology & ENT',
-    icon: '👁️',
+    icon: '👁',
   },
   general_medicine: {
     ar: 'تخصصات دوائية وطبية أخرى',
@@ -170,7 +170,7 @@ export interface DawayaMedicineRecord {
   packageUnits: string;
   manufacturer: string;
   barcode: string | null;
-  barcodeStatus: 'verified' | 'requires_verification' | 'unavailable';
+  barcodeStatus: 'verified'| 'requires_verification'| 'unavailable';
   priceEgp: number | null;
   oldPriceEgp: number | null;
   priceSource: string;
@@ -198,7 +198,7 @@ export interface DawayaMedicineRecord {
   price?: number | null;
   source?: string;
   lastVerifiedAt?: string;
-  verificationStatus: 'verified' | 'requires_verification';
+  verificationStatus: 'verified'| 'requires_verification';
   missingFields: string[];
   lastVerifiedDate: string;
   referenceSources: Source[];
@@ -310,7 +310,7 @@ function buildInitialSeedCompactItems(): DawayaCompactIndexItem[] {
     f: p.dosageForm || 'tablet',
     r: p.route || 'oral',
     s: p.strength || '',
-    k: 'antibiotics' as DawayaTherapeuticCategory,
+    k: 'antibiotics'as DawayaTherapeuticCategory,
     d: p.dosageFormLabel?.ar || 'مضاد حيوي',
     w: 0,
     u: '1',
@@ -328,7 +328,7 @@ const IDB_STORE = 'med_index_store';
 const IDB_KEY = 'full_26597_index_v3';
 
 function readIndexFromIndexedDB(): Promise<DawayaCompactIndexItem[] | null> {
-  if (typeof window === 'undefined' || !('indexedDB' in window)) return Promise.resolve(null);
+  if (typeof window === 'undefined'|| !('indexedDB'in window)) return Promise.resolve(null);
   return new Promise((resolve) => {
     try {
       const req = window.indexedDB.open(IDB_NAME, 1);
@@ -360,7 +360,7 @@ function readIndexFromIndexedDB(): Promise<DawayaCompactIndexItem[] | null> {
 }
 
 function writeIndexToIndexedDB(items: DawayaCompactIndexItem[]): void {
-  if (typeof window === 'undefined' || !('indexedDB' in window)) return;
+  if (typeof window === 'undefined'|| !('indexedDB'in window)) return;
   try {
     const req = window.indexedDB.open(IDB_NAME, 1);
     req.onupgradeneeded = () => {
@@ -514,7 +514,7 @@ export function applyLivePriceDeltaMap(
 
   let appliedCount = 0;
   for (const [rawKey, entry] of Object.entries(deltas)) {
-    if (!entry || typeof entry.p !== 'number' || entry.p <= 0) continue;
+    if (!entry || typeof entry.p !== 'number'|| entry.p <= 0) continue;
     const key = rawKey.toLowerCase().trim();
     const target = indexByIdMap.get(key) || indexByBarcodeMap.get(rawKey.trim());
     if (target) {
@@ -656,7 +656,7 @@ function rebuildFastMaps(items: DawayaCompactIndexItem[]): void {
       addBrandKeyToMap(arWords[0], item);
       if (arWords.length >= 2 && !/^\d/.test(arWords[1])) {
         addBrandKeyToMap(arWords[0] + arWords[1], item);
-        addBrandKeyToMap(arWords[0] + " " + arWords[1], item);
+        addBrandKeyToMap(arWords[0] + " "+ arWords[1], item);
       }
     }
   }
@@ -754,7 +754,7 @@ export async function fetchDawayaImportReport(): Promise<DawayaImportReport | nu
 }
 
 /**
- * Converts a compact index item into a full `DawayaMedicineRecord` synchronously
+ * Converts a compact index item into a full `DawayaMedicineRecord`synchronously
  * (and enriches it when its chunk is loaded).
  */
 export function compactItemToFullRecord(item: DawayaCompactIndexItem): DawayaMedicineRecord {
@@ -811,7 +811,7 @@ export function compactItemToFullRecord(item: DawayaCompactIndexItem): DawayaMed
     id: item.i,
     csvNumericId: item.i.replace(/^eg-/, ''),
     slug: item.i,
-    brandName: item.a ? `${item.a} (${item.n})` : item.n,
+    brandName: item.a ? `${item.a} (${item.n})`: item.n,
     brandNameEn: item.n,
     brandNameAr: item.a || item.n,
     genericName:
@@ -827,7 +827,7 @@ export function compactItemToFullRecord(item: DawayaCompactIndexItem): DawayaMed
     packageUnits: item.u || '1',
     manufacturer: item.c || 'غير مسجل / Unspecified',
     barcode: item.b || null,
-    barcodeStatus: item.b ? 'verified' : 'unavailable',
+    barcodeStatus: item.b ? 'verified': 'unavailable',
     priceEgp: item.p,
     oldPriceEgp: item.op,
     priceSource: 'سجل الأدوية المصري الشامل (eg_drugs.csv) / EDA Market Registry',
@@ -850,14 +850,14 @@ export function compactItemToFullRecord(item: DawayaCompactIndexItem): DawayaMed
     contraindications: `يمنع الاستخدام في حال وجود حساسية مفرطة لأي من المكونات الفعالة (${item.g || 'المادة الفعالة'}). ${warnAr}`,
     warnings: warnAr,
     commonSideEffects: 'تختلف الآثار الجانبية المحتملة باختلاف المادة الفعالة واستجابة المريض؛ راجع النشرة الدوائية المعتمدة أو الصيدلي.',
-    interactions: activeList.length > 0 ? `استخدم محرك الأمان الدوائي لفحص تداخلات (${activeList.join(' + ')}).` : 'راجع الصيدلي لفحص التداخلات الدوائية.',
+    interactions: activeList.length > 0 ? `استخدم محرك الأمان الدوائي لفحص تداخلات (${activeList.join('+ ')}).`: 'راجع الصيدلي لفحص التداخلات الدوائية.',
     pregnancyWarnings: flags.pregnancy || flags.lactation ? warnAr : 'استشيري الطبيب أو الصيدلي قبل تناول أي دواء أثناء الحمل أو الرضاعة.',
     pediatricWarnings: 'تُحدد الجرعة وملاءمة الفئة العمرية للأطفال بواسطة طبيب الأطفال حسب الوزن والسن.',
     prescriptionRequired: ['antibiotics', 'neurology_psychiatry', 'cardiovascular', 'endocrine_diabetes', 'oncology_immunology'].includes(item.k),
     price: item.p,
     source: 'Egyptian Drug Authority (EDA) & National Drug Registry',
     lastVerifiedAt: '2026-11-07',
-    verificationStatus: item.v === 1 ? 'verified' : 'requires_verification',
+    verificationStatus: item.v === 1 ? 'verified': 'requires_verification',
     missingFields: missing,
     lastVerifiedDate: '2026-11-07',
     referenceSources: [
@@ -1311,11 +1311,11 @@ export function findDawayaIndexItemSync(queryOrId: string): DawayaCompactIndexIt
     const numPart = m[1].replace(/\s+/g, '');
     const unitPart = m[2].toLowerCase();
     primaryStrengths.add(numPart);
-    if ((unitPart === 'gm' || unitPart === 'g' || unitPart === 'جم' || unitPart === 'جرام') && numPart === '1') {
+    if ((unitPart === 'gm'|| unitPart === 'g'|| unitPart === 'جم'|| unitPart === 'جرام') && numPart === '1') {
       primaryStrengths.add('1000');
       primaryStrengths.add('1 gm');
       primaryStrengths.add('1g');
-    } else if (numPart === '1000' && (unitPart === 'mg' || unitPart === 'مجم')) {
+    } else if (numPart === '1000'&& (unitPart === 'mg'|| unitPart === 'مجم')) {
       primaryStrengths.add('1 gm');
       primaryStrengths.add('1g');
     }
@@ -1392,7 +1392,7 @@ export function findDawayaIndexItemSync(queryOrId: string): DawayaCompactIndexIt
     const w2 = commercialTokens[i + 1];
     if (w1.length >= 2 && w2.length >= 3) {
       commercialTokens.push(norm(w1) + norm(w2));
-      commercialTokens.push(norm(w1) + ' ' + norm(w2));
+      commercialTokens.push(norm(w1) + ' '+ norm(w2));
     }
   }
 
@@ -1453,16 +1453,16 @@ export function findDawayaIndexItemSync(queryOrId: string): DawayaCompactIndexIt
     }
 
     const itemStrengthNums = new Set<string>();
-    const sSource = sLow + ' ' + nLow;
+    const sSource = sLow + ' '+ nLow;
     for (const sm of sSource.matchAll(/(\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)\s*(mg|gm|g|mcg|ml|%)/gi)) {
       const numP = sm[1].replace(/\s+/g, '');
       const unitP = sm[2].toLowerCase();
       itemStrengthNums.add(numP);
-      if ((unitP === 'gm' || unitP === 'g') && numP === '1') {
+      if ((unitP === 'gm'|| unitP === 'g') && numP === '1') {
         itemStrengthNums.add('1000');
         itemStrengthNums.add('1 gm');
         itemStrengthNums.add('1g');
-      } else if (numP === '1000' && unitP === 'mg') {
+      } else if (numP === '1000'&& unitP === 'mg') {
         itemStrengthNums.add('1 gm');
         itemStrengthNums.add('1g');
       }
@@ -1490,17 +1490,17 @@ export function findDawayaIndexItemSync(queryOrId: string): DawayaCompactIndexIt
       }
     }
 
-    const isItemTab = fLow === 'tablet' || /\b(tab|tabs|tablet|tablets)\b/.test(nLow);
-    const isItemCap = fLow === 'capsule' || /\b(cap|caps|capsule|capsules)\b/.test(nLow);
-    const isItemSyr = fLow === 'suspension' || fLow === 'syrup' || /\b(syr|syrup|susp|suspension|drops)\b/.test(nLow);
+    const isItemTab = fLow === 'tablet'|| /\b(tab|tabs|tablet|tablets)\b/.test(nLow);
+    const isItemCap = fLow === 'capsule'|| /\b(cap|caps|capsule|capsules)\b/.test(nLow);
+    const isItemSyr = fLow === 'suspension'|| fLow === 'syrup'|| /\b(syr|syrup|susp|suspension|drops)\b/.test(nLow);
     const isItemTop = fLow.includes('topical') || /\b(cream|gel|ointment|lotion|wash|spray)\b/.test(nLow);
     const isItemInj =
       fLow.includes('vial') ||
       fLow.includes('ampoule') ||
-      fLow === 'infusion' ||
+      fLow === 'infusion'||
       /\b(vial|amp|ampoule|infusion|i\.v\.|i\.m\.)\b/.test(nLow);
-    const isItemSupp = fLow === 'suppository' || /\b(supp|suppository|ovules|vaginal)\b/.test(nLow);
-    const isItemSachet = fLow === 'sachet' || /\b(sachet|sachets|eff\.|effervescent)\b/.test(nLow);
+    const isItemSupp = fLow === 'suppository'|| /\b(supp|suppository|ovules|vaginal)\b/.test(nLow);
+    const isItemSachet = fLow === 'sachet'|| /\b(sachet|sachets|eff\.|effervescent)\b/.test(nLow);
 
     if (wantsTablet && isItemTab && !isItemSachet && !isItemSupp) score += 55;
     if (wantsCapsule && isItemCap) score += 55;
@@ -1593,7 +1593,7 @@ export function canonicalizeIngredientKey(rawG: string): string {
 }
 
 /**
- * Normalizes strength strings (e.g. "1 g" -> "1000mg", "500 mg" -> "500mg") for strict bioequivalence comparison.
+ * Normalizes strength strings (e.g. "1 g"-> "1000mg", "500 mg"-> "500mg") for strict bioequivalence comparison.
  */
 export function normalizeStrengthForEquivalence(rawStrength: string, rawBrandName = ''): string {
   let s = (rawStrength || '').trim().toLowerCase();
@@ -1695,7 +1695,7 @@ export function getDawayaIngredientEquivalents(
 }
 
 /**
- * Converts a `DawayaCompactIndexItem` into `EgyptianCommercialProduct` so existing components
+ * Converts a `DawayaCompactIndexItem`into `EgyptianCommercialProduct`so existing components
  * (`Medicines.tsx`, `CostSaver.tsx`, `CompareDrugs.tsx`, `Scan.tsx`, `PrescriptionRadar.tsx`)
  * can seamlessly operate on all 26,572 records.
  */
@@ -1733,18 +1733,18 @@ export function dawayaIndexItemToCommercialProduct(
     priceEgp: item.p,
     unitPriceNote: {
       ar: item.p
-        ? `${item.p.toFixed(2)} ج.م${item.op ? ` (السعر السابق: ${item.op.toFixed(2)} ج.م)` : ''}`
+        ? `${item.p.toFixed(2)} ج.م${item.op ? `(السعر السابق: ${item.op.toFixed(2)} ج.م)`: ''}`
         : 'السعر غير مسجل بالسجل — يتطلب مراجعة الصيدلية',
       en: item.p
-        ? `${item.p.toFixed(2)} EGP${item.op ? ` (Previous: ${item.op.toFixed(2)} EGP)` : ''}`
+        ? `${item.p.toFixed(2)} EGP${item.op ? `(Previous: ${item.op.toFixed(2)} EGP)`: ''}`
         : 'Price not listed — verify with pharmacy',
     },
-    priceStatus: item.p ? 'verified_eda' : 'unverified',
+    priceStatus: item.p ? 'verified_eda': 'unverified',
     priceUpdatedDate: '2026-10-14',
     priceSource: 'DAWAYA National Egyptian Drug Database (eg_drugs.csv)',
     barcode: item.b || null,
-    barcodeType: item.b ? 'EAN-13' : 'UNAVAILABLE',
-    barcodeStatus: item.b ? 'verified' : 'unverified_pending',
+    barcodeType: item.b ? 'EAN-13': 'UNAVAILABLE',
+    barcodeStatus: item.b ? 'verified': 'unverified_pending',
     barcodeVerifiedBy: item.b
       ? 'سجل الأدوية المصري (eg_drugs.csv)'
       : 'غير متوفر بالسجل — قيد التحقق الميداني',
@@ -1753,8 +1753,8 @@ export function dawayaIndexItemToCommercialProduct(
 }
 
 /**
- * Converts a full `DawayaMedicineRecord` into the platform's `Medicine` monograph structure
- * so `MedicinePage.tsx` renders all 10 clinical sections with zero fabrication.
+ * Converts a full `DawayaMedicineRecord`into the platform's `Medicine`monograph structure
+ * so `MedicinePage.tsx`renders all 10 clinical sections with zero fabrication.
  */
 export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medicine {
   const m = emptyMedicine(rec.id);
@@ -1769,13 +1769,13 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
   const exactLinesAr = classifiedEq.exactEquivalents.map(
     (eq, idx) =>
       `${idx + 1}. [مثيل متطابق: نفس المادة والتركيز والشكل] ${eq.a} (${eq.n}) — التركيز: ${eq.s || 'قياسي'} — الشركة: ${eq.c || 'غير محدد'} — السعر: ${
-        eq.p ? `${eq.p.toFixed(2)} ج.م` : 'غير محدد'
+        eq.p ? `${eq.p.toFixed(2)} ج.م`: 'غير محدد'
       }`
   );
   const diffLinesAr = classifiedEq.sameIngredientDifferentFormOrStrength.slice(0, 4).map(
     (eq, idx) =>
       `${idx + 1}. [نفس المادة الفعالة بتركيز/شكل مختلف — ليس بديلاً تلقائياً] ${eq.a} (${eq.n}) — التركيز/الشكل: ${eq.s || ''} (${eq.f}) — السعر: ${
-        eq.p ? `${eq.p.toFixed(2)} ج.م` : 'غير محدد'
+        eq.p ? `${eq.p.toFixed(2)} ج.م`: 'غير محدد'
       }`
   );
 
@@ -1783,25 +1783,25 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
     exactLinesAr.length > 0 || diffLinesAr.length > 0
       ? [
           ...(exactLinesAr.length > 0
-            ? ['✅ مثائل متطابقة في المادة الفعالة والتركيز والشكل الدوائي وطريق الاستخدام:', ...exactLinesAr]
-            : ['ℹ️ لا توجد مثائل مسجلة تتطابق 100% في نفس التركيز والشكل الدوائي لهذا الصنف.']),
+ ? ['✅ مثائل متطابقة في المادة الفعالة والتركيز والشكل الدوائي وطريق الاستخدام:', ...exactLinesAr]
+ : ['ℹ لا توجد مثائل مسجلة تتطابق 100% في نفس التركيز والشكل الدوائي لهذا الصنف.']),
           ...(diffLinesAr.length > 0
-            ? ['\n⚠️ مستحضرات تشترك في نفس المادة الفعالة ولكن تختلف في التركيز أو الشكل الصيدلي (لا تُستبدل تلقائياً):', ...diffLinesAr]
+ ? ['\n⚠ مستحضرات تشترك في نفس المادة الفعالة ولكن تختلف في التركيز أو الشكل الصيدلي (لا تُستبدل تلقائياً):', ...diffLinesAr]
             : []),
-          '\n🩺 تنبيه صيدلاني إلزامي: لا تقم باستبدال أي دواء من تلقاء نفسك دون مراجعة الطبيب المعالج أو الصيدلي للتأكد من تطابق التركيز والشكل الصيدلي وطريق الإعطاء وملاءمته لحالتك الصحية.',
+ '\n تنبيه صيدلاني إلزامي: لا تقم باستبدال أي دواء من تلقاء نفسك دون مراجعة الطبيب المعالج أو الصيدلي للتأكد من تطابق التركيز والشكل الصيدلي وطريق الإعطاء وملاءمته لحالتك الصحية.',
         ].join('\n')
       : 'لا توجد بدائل مسجلة بنفس تركيبة المادة الفعالة في السجل الحالي، أو أن المادة الفعالة تتطلب تحققاً إضافياً. استشر الصيدلي أو الطبيب دائماً قبل أي استبدال دوائي.';
 
   const exactLinesEn = classifiedEq.exactEquivalents.map(
     (eq, idx) =>
       `${idx + 1}. [Exact Bioequivalent: Same API, Strength, Form & Route] ${eq.n} (${eq.a}) — Strength: ${eq.s || 'Standard'} — Manufacturer: ${eq.c || 'Unspecified'} — Price: ${
-        eq.p ? `${eq.p.toFixed(2)} EGP` : 'Unspecified'
+        eq.p ? `${eq.p.toFixed(2)} EGP`: 'Unspecified'
       }`
   );
   const diffLinesEn = classifiedEq.sameIngredientDifferentFormOrStrength.slice(0, 4).map(
     (eq, idx) =>
       `${idx + 1}. [Same API, Different Strength/Form — Not an Automatic Substitute] ${eq.n} (${eq.a}) — Strength/Form: ${eq.s || ''} (${eq.f}) — Price: ${
-        eq.p ? `${eq.p.toFixed(2)} EGP` : 'Unspecified'
+        eq.p ? `${eq.p.toFixed(2)} EGP`: 'Unspecified'
       }`
   );
 
@@ -1809,12 +1809,12 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
     exactLinesEn.length > 0 || diffLinesEn.length > 0
       ? [
           ...(exactLinesEn.length > 0
-            ? ['✅ Exact Equivalents (Same Active Ingredient, Strength, Dosage Form & Route):', ...exactLinesEn]
-            : ['ℹ️ No exact 1-to-1 strength/form bioequivalents matched in the current catalog.']),
+ ? ['✅ Exact Equivalents (Same Active Ingredient, Strength, Dosage Form & Route):', ...exactLinesEn]
+ : ['ℹ No exact 1-to-1 strength/form bioequivalents matched in the current catalog.']),
           ...(diffLinesEn.length > 0
-            ? ['\n⚠️ Same Active Ingredient with Different Strength or Dosage Form (Not directly interchangeable):', ...diffLinesEn]
+ ? ['\n⚠ Same Active Ingredient with Different Strength or Dosage Form (Not directly interchangeable):', ...diffLinesEn]
             : []),
-          '\n🩺 Mandatory Clinical Notice: Never substitute any medication without consulting your prescribing physician or licensed pharmacist to verify exact strength, dosage form, route, and clinical suitability.',
+ '\n Mandatory Clinical Notice: Never substitute any medication without consulting your prescribing physician or licensed pharmacist to verify exact strength, dosage form, route, and clinical suitability.',
         ].join('\n')
       : 'No direct active-ingredient equivalents matched in the current record. Always consult a licensed pharmacist or physician before substituting any medication.';
 
@@ -1833,11 +1833,11 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
   m.mechanism = {
     ar:
       rec.activeIngredients.length > 0
-        ? `يحتوي هذا المستحضر على المادة الفعالة (${rec.activeIngredients.join(' + ')}) المصنفة ضمن فئة (${rec.pharmaceuticalCategory}). تعمل المكونات الفعالة وفق آليتها الفارماكولوجية المعتمدة في علاج الحالات المذكورة بقسم الاستخدامات.`
+        ? `يحتوي هذا المستحضر على المادة الفعالة (${rec.activeIngredients.join('+ ')}) المصنفة ضمن فئة (${rec.pharmaceuticalCategory}). تعمل المكونات الفعالة وفق آليتها الفارماكولوجية المعتمدة في علاج الحالات المذكورة بقسم الاستخدامات.`
         : 'المادة الفعالة وآلية العمل التفصيلية غير مدرجة في السجل المرفوع وتتطلب مراجعة النشرة الداخلية المعتمدة للمستحضر.',
     en:
       rec.activeIngredients.length > 0
-        ? `Contains active ingredient(s): (${rec.activeIngredients.join(' + ')}) classified under (${rec.pharmaceuticalCategory}). Acts according to its established pharmacological profile for the registered indications.`
+        ? `Contains active ingredient(s): (${rec.activeIngredients.join('+ ')}) classified under (${rec.pharmaceuticalCategory}). Acts according to its established pharmacological profile for the registered indications.`
         : 'Detailed mechanism of action is not specified in the imported dataset and requires verification against the official package leaflet.',
   };
   m.strengths = {
@@ -1851,16 +1851,16 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
   m.priceEgypt = {
     ar: rec.priceEgp
       ? `• السعر الرسمي المسجل: ${rec.priceEgp.toFixed(2)} جنيه مصري${
-          rec.oldPriceEgp ? `\n• السعر السابق قبل التحديث: ${rec.oldPriceEgp.toFixed(2)} جنيه مصري` : ''
+          rec.oldPriceEgp ? `\n• السعر السابق قبل التحديث: ${rec.oldPriceEgp.toFixed(2)} جنيه مصري`: ''
         }\n• الشركة المنتجة: ${rec.manufacturer}\n• حالة التحقق: ${
-          rec.verificationStatus === 'verified' ? 'سجل مكتمل البيانات الأساسية' : 'يتطلب استكمال بعض الحقول من النشرة'
+          rec.verificationStatus === 'verified'? 'سجل مكتمل البيانات الأساسية': 'يتطلب استكمال بعض الحقول من النشرة'
         }`
       : 'السعر الرسمي غير متوفر في السجل المرفوع — يرجى التحقق من التسعيرة الجبرية الحديثة لهيئة الدواء المصرية.',
     en: rec.priceEgp
       ? `• Official Listed Price: ${rec.priceEgp.toFixed(2)} EGP${
-          rec.oldPriceEgp ? `\n• Previous Price: ${rec.oldPriceEgp.toFixed(2)} EGP` : ''
+          rec.oldPriceEgp ? `\n• Previous Price: ${rec.oldPriceEgp.toFixed(2)} EGP`: ''
         }\n• Manufacturer: ${rec.manufacturer}\n• Verification Status: ${
-          rec.verificationStatus === 'verified' ? 'Verified Core Record' : 'Requires Additional Field Verification'
+          rec.verificationStatus === 'verified'? 'Verified Core Record': 'Requires Additional Field Verification'
         }`
       : 'Official price is not listed in the imported record — please verify against latest EDA pricing.',
   };
@@ -1887,31 +1887,31 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
   m.interactions = {
     ar:
       rec.activeIngredients.length > 0
-        ? `استخدم محرك الأمان الدوائي ورادار الروشتة في منصة دوايا (DAWAYA) لفحص التداخلات الدوائية وتكرار المادة الفعالة (${rec.activeIngredients.join(' + ')}) مع أدويتك الحالية.`
+        ? `استخدم محرك الأمان الدوائي ورادار الروشتة في منصة دوايا (DAWAYA) لفحص التداخلات الدوائية وتكرار المادة الفعالة (${rec.activeIngredients.join('+ ')}) مع أدويتك الحالية.`
         : 'يرجى مراجعة الصيدلي أو الطبيب لفحص التداخلات الدوائية مع أدويتك الحالية.',
     en:
       rec.activeIngredients.length > 0
-        ? `Use the DAWAYA Central Medication Safety Engine and Prescription Radar to check for drug-drug interactions and duplicate active ingredients (${rec.activeIngredients.join(' + ')}) against your current medications.`
+        ? `Use the DAWAYA Central Medication Safety Engine and Prescription Radar to check for drug-drug interactions and duplicate active ingredients (${rec.activeIngredients.join('+ ')}) against your current medications.`
         : 'Consult your pharmacist or physician to screen for interactions with your current medications.',
   };
   m.pregnancyBreastfeeding = {
     ar:
       rec.warningsFlags.pregnancy || rec.warningsFlags.lactation
-        ? `⚠️ تنبيه سريري مسجل: يحذر أو يوصى بالحذر الشديد تحت إشراف طبي في حالات: ${[
-            rec.warningsFlags.pregnancy ? 'الحمل' : '',
-            rec.warningsFlags.lactation ? 'الرضاعة الطبيعية' : '',
+ ? `⚠ تنبيه سريري مسجل: يحذر أو يوصى بالحذر الشديد تحت إشراف طبي في حالات: ${[
+            rec.warningsFlags.pregnancy ? 'الحمل': '',
+            rec.warningsFlags.lactation ? 'الرضاعة الطبيعية': '',
           ]
             .filter(Boolean)
-            .join(' و ')}. لا يُستخدم إلا بعد تقييم الطبيب المختص.`
+            .join('و ')}. لا يُستخدم إلا بعد تقييم الطبيب المختص.`
         : 'لا توجد إشارة تحذير خاصة مسجلة في ملف البيانات للحمل أو الرضاعة، ولكن يجب دائماً استشارة الطبيب قبل تناول أي دواء أثناء الحمل أو الرضاعة.',
     en:
       rec.warningsFlags.pregnancy || rec.warningsFlags.lactation
-        ? `⚠️ Registered Clinical Alert: Caution or medical supervision required during: ${[
-            rec.warningsFlags.pregnancy ? 'Pregnancy' : '',
-            rec.warningsFlags.lactation ? 'Lactation / Breastfeeding' : '',
+ ? `⚠ Registered Clinical Alert: Caution or medical supervision required during: ${[
+            rec.warningsFlags.pregnancy ? 'Pregnancy': '',
+            rec.warningsFlags.lactation ? 'Lactation / Breastfeeding': '',
           ]
             .filter(Boolean)
-            .join(' & ')}. Use only if prescribed by a physician.`
+            .join('& ')}. Use only if prescribed by a physician.`
         : 'No specific pregnancy/lactation warning flag is set in the dataset record; however, always consult a physician before taking any medication during pregnancy or breastfeeding.',
   };
   m.renalHepatic = {
@@ -1921,7 +1921,7 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
       rec.warningsFlags.heart ||
       rec.warningsFlags.highBloodPressure ||
       rec.warningsFlags.diabetes
-        ? `⚠️ تحذيرات الحالات المرضية المزمنة المسجلة لهذا الدواء: ${rec.warningsSummaryAr}`
+ ? `⚠ تحذيرات الحالات المرضية المزمنة المسجلة لهذا الدواء: ${rec.warningsSummaryAr}`
         : 'لا توجد تحذيرات خاصة مسجلة لأمراض الكلى أو الكبد أو القلب في هذا السجل. في حال وجود قصور كلوي أو كبدي، استشر الطبيب لضبط الجرعة.',
     en:
       rec.warningsFlags.kidney ||
@@ -1929,7 +1929,7 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
       rec.warningsFlags.heart ||
       rec.warningsFlags.highBloodPressure ||
       rec.warningsFlags.diabetes
-        ? `⚠️ Registered Chronic Condition Warnings: ${rec.warningsSummaryEn}`
+ ? `⚠ Registered Chronic Condition Warnings: ${rec.warningsSummaryEn}`
         : 'No specific renal, hepatic, or cardiac warning flags registered in this record. Patients with organ impairment should consult a physician.',
   };
   m.patientEducation = {
@@ -1947,7 +1947,7 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
 
   m.brands = [
     {
-      name: `${rec.brandNameEn} (${rec.brandNameAr})${rec.priceEgp ? ` - ${rec.priceEgp.toFixed(2)} EGP` : ''}`,
+      name: `${rec.brandNameEn} (${rec.brandNameAr})${rec.priceEgp ? `- ${rec.priceEgp.toFixed(2)} EGP`: ''}`,
       manufacturer: rec.manufacturer,
       barcode: rec.barcode || '',
       verified: Boolean(rec.barcode),
@@ -1971,10 +1971,10 @@ export interface DawayaSearchFilters {
   category?: DawayaTherapeuticCategory | 'all';
   dosageForm?: string;
   route?: string;
-  barcodeFilter?: 'all' | 'verified' | 'missing';
-  combinationFilter?: 'all' | 'single' | 'combo';
+  barcodeFilter?: 'all'| 'verified'| 'missing';
+  combinationFilter?: 'all'| 'single'| 'combo';
   warningSafeFor?: Array<keyof DawayaWarningFlags>;
-  sortBy?: 'relevance' | 'name' | 'price_asc' | 'price_desc' | 'verified_first';
+  sortBy?: 'relevance'| 'name'| 'price_asc'| 'price_desc'| 'verified_first';
 }
 
 /**
@@ -2004,7 +2004,7 @@ export interface DawayaSearchSuggestionsResult {
 
 /**
  * Ultra-fast prefix-first autocomplete suggestions across all 26,597 medicines.
- * Typing e.g. "فلا" or "fla" ranks medicines starting with that prefix first (Flagyl, Flacort, etc.),
+ * Typing e.g. "فلا"or "fla"ranks medicines starting with that prefix first (Flagyl, Flacort, etc.),
  * followed by word-boundary prefix matches, then substring/ingredient matches.
  */
 export function getDawayaSearchSuggestions(
@@ -2051,7 +2051,7 @@ export function getDawayaSearchSuggestions(
 
     if (nameAr.startsWith(rawQ) || nameEn.startsWith(rawQ)) {
       score = 1000;
-    } else if (nameAr.includes(' ' + rawQ) || nameEn.includes(' ' + rawQ)) {
+    } else if (nameAr.includes(' '+ rawQ) || nameEn.includes(' '+ rawQ)) {
       score = 720;
     } else if (nameAr.includes(rawQ) || nameEn.includes(rawQ)) {
       score = 450;
@@ -2086,16 +2086,16 @@ export function searchDawayaIndex(
   const route = filters.route || 'all';
   const bcFilter = filters.barcodeFilter || 'all';
   const comboFilter = filters.combinationFilter || 'all';
-  const sortBy = filters.sortBy || (rawQ ? 'relevance' : 'verified_first');
+  const sortBy = filters.sortBy || (rawQ ? 'relevance': 'verified_first');
 
   // O(1) 0.00ms Instant Fast-Path when opening Medicines page with default filters!
   if (
     !rawQ &&
-    cat === 'all' &&
-    form === 'all' &&
-    route === 'all' &&
-    bcFilter === 'all' &&
-    comboFilter === 'all' &&
+    cat === 'all'&&
+    form === 'all'&&
+    route === 'all'&&
+    bcFilter === 'all'&&
+    comboFilter === 'all'&&
     sortBy === 'verified_first'
   ) {
     return items;
@@ -2109,15 +2109,15 @@ export function searchDawayaIndex(
   }));
 
   const filtered = items.filter((item) => {
-    if (cat !== 'all' && item.k !== cat) return false;
-    if (form !== 'all' && item.f !== form) return false;
-    if (route !== 'all' && item.r !== route) return false;
-    if (bcFilter === 'verified' && !item.b) return false;
-    if (bcFilter === 'missing' && item.b) return false;
+    if (cat !== 'all'&& item.k !== cat) return false;
+    if (form !== 'all'&& item.f !== form) return false;
+    if (route !== 'all'&& item.r !== route) return false;
+    if (bcFilter === 'verified'&& !item.b) return false;
+    if (bcFilter === 'missing'&& item.b) return false;
     if (comboFilter !== 'all') {
       const isCombo = item.g.includes('+');
-      if (comboFilter === 'combo' && !isCombo) return false;
-      if (comboFilter === 'single' && isCombo) return false;
+      if (comboFilter === 'combo'&& !isCombo) return false;
+      if (comboFilter === 'single'&& isCombo) return false;
     }
 
     if (expandedTokens.length === 0) return true;
@@ -2145,7 +2145,7 @@ export function searchDawayaIndex(
       return ka < kb ? -1 : ka > kb ? 1 : 0;
     });
   }
-  if (sortBy === 'relevance' && rawQ) {
+  if (sortBy === 'relevance'&& rawQ) {
     return filtered.sort((a, b) => {
       const aExact =
         a.n.toLowerCase().startsWith(rawQ) ||
@@ -2228,8 +2228,8 @@ export async function fetchDrugImageFromWikipedia(
  * Counts the real catalogue records in a loaded index.
  *
  * The search index also carries hand-added skincare rows (`eg-skin-*`) and rows
- * added by price syncs, so `indexItems.length` is not the catalogue size. Only
- * the `eg-<number>` records come from the 27 chunk files, and those are the
+ * added by price syncs, so `indexItems.length`is not the catalogue size. Only
+ * the `eg-<number>`records come from the 27 chunk files, and those are the
  * 26,572 medicines the rest of the site quotes.
  */
 export function countCatalogueRecords(items: DawayaCompactIndexItem[]): number {
@@ -2365,7 +2365,7 @@ export async function syncMarketPricesFromText(
   if (text.startsWith('{') || text.startsWith('[')) {
     try {
       const parsed = JSON.parse(text);
-      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && parsed.priceOverrides) {
+      if (parsed && typeof parsed === 'object'&& !Array.isArray(parsed) && parsed.priceOverrides) {
         const count = applyLivePriceDeltaMap(parsed.priceOverrides, parsed.lastSyncedAt);
         return {
           matchedCount: Object.keys(parsed.priceOverrides).length,
@@ -2381,7 +2381,7 @@ export async function syncMarketPricesFromText(
         const bcVal = String(r.b || r.barcode || r.ean || r.gtin || '');
         const nameVal = String(r.n || r.name || r.tradeNameEn || r.trade_name || r.a || r.tradeNameAr || '');
         const rawP = r.p ?? r.price ?? r.priceEgp ?? r.new_price ?? r.newPrice ?? r['السعر'];
-        const priceNum = typeof rawP === 'number' ? rawP : parseFloat(String(rawP || '').replace(/[^0-9.]/g, ''));
+        const priceNum = typeof rawP === 'number'? rawP : parseFloat(String(rawP || '').replace(/[^0-9.]/g, ''));
         processRow(idVal, bcVal, nameVal, priceNum);
       }
     } catch {
@@ -2398,7 +2398,7 @@ export async function syncMarketPricesFromText(
           const ch = line[i];
           if (ch === '"') {
             inQ = !inQ;
-          } else if ((ch === ',' || ch === ';' || ch === '\t') && !inQ) {
+          } else if ((ch === ','|| ch === ';'|| ch === '\t') && !inQ) {
             out.push(cur.trim());
             cur = '';
           } else {
@@ -2419,9 +2419,9 @@ export async function syncMarketPricesFromText(
       for (let idx = 1; idx < lines.length; idx++) {
         const cols = splitCsvLine(lines[idx]);
         if (cols.length < 2) continue;
-        const idVal = idIdx >= 0 ? cols[idIdx] || '' : '';
-        const bcVal = bcIdx >= 0 ? cols[bcIdx] || '' : '';
-        const nameVal = nameIdx >= 0 ? cols[nameIdx] || '' : cols[0] || '';
+        const idVal = idIdx >= 0 ? cols[idIdx] || '': '';
+        const bcVal = bcIdx >= 0 ? cols[bcIdx] || '': '';
+        const nameVal = nameIdx >= 0 ? cols[nameIdx] || '': cols[0] || '';
         const rawP = priceIdx >= 0 ? cols[priceIdx] : cols[cols.length - 1];
         const priceNum = parseFloat(String(rawP || '').replace(/[^0-9.]/g, ''));
         processRow(idVal, bcVal, nameVal, priceNum);
@@ -2495,7 +2495,7 @@ export async function syncMarketPricesFromUrlLive(
       ).catch(() => {});
     }
   }
-  const sep = cleanUrl.includes('?') ? '&' : '?';
+  const sep = cleanUrl.includes('?') ? '&': '?';
   const res = await fetch(`${cleanUrl}${sep}_t=${Math.floor(Date.now() / 60000)}`);
   if (!res.ok) {
     throw new Error(`HTTP ${res.status} when fetching ${cleanUrl}`);
@@ -2506,7 +2506,7 @@ export async function syncMarketPricesFromUrlLive(
 
 /**
  * Starts the automatic 2-tier Live Market Price Sync:
- *  1. Fetches `data/dawaya_live_price_deltas.json` (updated daily by GitHub Actions).
+ *  1. Fetches `data/dawaya_live_price_deltas.json`(updated daily by GitHub Actions).
  *  2. Listens in real time (`onSnapshot`) to Firebase Firestore `medicines/__dawaya_live_price_overrides__`.
  *  3. Polls any configured remote price feed URL every 15 minutes while the app is open.
  */
@@ -2549,13 +2549,13 @@ export function startDawayaLivePriceSync(): void {
         (snap) => {
           if (!snap.exists()) return;
           const data = snap.data();
-          if (data?.remoteFeedUrl && typeof data.remoteFeedUrl === 'string' && !getSavedRemotePriceFeedUrl()) {
+          if (data?.remoteFeedUrl && typeof data.remoteFeedUrl === 'string'&& !getSavedRemotePriceFeedUrl()) {
             setSavedRemotePriceFeedUrl(data.remoteFeedUrl);
           }
           if (data?.priceOverrides && typeof data.priceOverrides === 'object') {
             applyLivePriceDeltaMap(
               data.priceOverrides as Record<string, DawayaPriceDeltaEntry>,
-              typeof data.lastSyncedAt === 'string' ? data.lastSyncedAt : new Date().toISOString()
+              typeof data.lastSyncedAt === 'string'? data.lastSyncedAt : new Date().toISOString()
             );
           }
         },
@@ -2594,7 +2594,7 @@ export function getRecentlyViewedMedicines(): RecentlyViewedMedItem[] {
 }
 
 export function recordRecentlyViewedMedicine(med: RecentlyViewedMedItem): void {
-  if (typeof window === 'undefined' || !med || !med.id) return;
+  if (typeof window === 'undefined'|| !med || !med.id) return;
   try {
     const prev = getRecentlyViewedMedicines().filter((x) => x.id !== med.id);
     const next = [med, ...prev].slice(0, 6);
@@ -2760,7 +2760,7 @@ export function matchMedicationCandidatesFromDatabase(params: {
     const formVerified = Boolean(
       targetForm &&
         (itemForm === targetForm ||
-          (targetForm === 'vial' && (itemForm.includes('vial') || itemForm.includes('amp'))))
+          (targetForm === 'vial'&& (itemForm.includes('vial') || itemForm.includes('amp'))))
     );
     if (formVerified) {
       score += 20;
@@ -2801,7 +2801,7 @@ export function matchMedicationCandidatesFromDatabase(params: {
       isUncertainOrMultiple: true,
       requiresPatientSelection: true,
       resolutionReasonAr: `لم يتم العثور على تطابق مؤكد لـ «${cleanName}» في قاعدة البيانات — يرجى مراجعة الاسم والتركيز مع الصيدلي.`,
-      resolutionReasonEn: `No verified match found for "${cleanName}" in the database — please verify the name and strength.`,
+      resolutionReasonEn: `No verified match found for "${cleanName}"in the database — please verify the name and strength.`,
     };
   }
 
@@ -2833,20 +2833,20 @@ export function matchMedicationCandidatesFromDatabase(params: {
         : `يرجى تأكيد التركيز والشكل الصيدلي لـ «${best.brandNameAr}» قبل الحفظ.`,
     resolutionReasonEn:
       topCandidates.length > 1
-        ? `Found ${topCandidates.length} possible products/strengths for "${cleanName}" in DAWAYA database — please select the exact strength and dosage form on your prescription (never auto-selected when uncertain).`
-        : `Please confirm the strength and dosage form for "${best.brandNameEn}" before saving.`,
+        ? `Found ${topCandidates.length} possible products/strengths for "${cleanName}"in DAWAYA database — please select the exact strength and dosage form on your prescription (never auto-selected when uncertain).`
+        : `Please confirm the strength and dosage form for "${best.brandNameEn}"before saving.`,
   };
 }
 
 export interface SmartClinicalRegimen {
-  frequencyKey: 'once_daily' | 'twice_daily' | 'thrice_daily' | 'four_times_daily';
+  frequencyKey: 'once_daily'| 'twice_daily'| 'thrice_daily'| 'four_times_daily';
   dosesPerDay: 1 | 2 | 3 | 4;
   firstDoseTime: string;
   defaultDoseTimes: string[];
   defaultDoseTextAr: string;
   defaultDoseTextEn: string;
   defaultDurationDays: number;
-  route: 'oral' | 'suspension' | 'injection' | 'topical';
+  route: 'oral'| 'suspension'| 'injection'| 'topical';
   mealTimingAr: string;
   mealTimingEn: string;
   aiReasonAr: string;
@@ -2861,12 +2861,12 @@ export function getSmartClinicalRegimenForMedicine(
       ? findDawayaIndexItemSync(queryOrItem)
       : queryOrItem || null;
 
-  const rawStr = typeof queryOrItem === 'string' ? queryOrItem.toLowerCase() : '';
-  const gLow = ((item?.g || '') + ' ' + rawStr).toLowerCase();
-  const fLow = ((item?.f || '') + ' ' + (item?.n || '') + ' ' + rawStr).toLowerCase();
+  const rawStr = typeof queryOrItem === 'string'? queryOrItem.toLowerCase() : '';
+  const gLow = ((item?.g || '') + ' '+ rawStr).toLowerCase();
+  const fLow = ((item?.f || '') + ' '+ (item?.n || '') + ' '+ rawStr).toLowerCase();
   const sText = item?.s || '';
 
-  let route: 'oral' | 'suspension' | 'injection' | 'topical' = 'oral';
+  let route: 'oral'| 'suspension'| 'injection'| 'topical'= 'oral';
   if (/vial|amp|infusion|injection|فيال|امبول|أمبول|حقن|وريد|عضل/i.test(fLow)) {
     route = 'injection';
   } else if (/susp|syrup|syr|drops|شراب|معلق|نقط/i.test(fLow)) {
@@ -2883,10 +2883,10 @@ export function getSmartClinicalRegimenForMedicine(
         : route === 'injection'
           ? 'حقنة واحدة'
           : /cap|كبسول/i.test(fLow)
-            ? 'كبسولة واحدة' + (sText ? ' (' + sText + ')' : '')
+            ? 'كبسولة واحدة'+ (sText ? '('+ sText + ')': '')
             : /sachet|eff|فوار|كيس|أكياس/i.test(fLow)
-              ? 'كيس واحد على نصف كوب ماء' + (sText ? ' (' + sText + ')' : '')
-              : 'قرص واحد' + (sText ? ' (' + sText + ')' : '');
+              ? 'كيس واحد على نصف كوب ماء'+ (sText ? '('+ sText + ')': '')
+              : 'قرص واحد'+ (sText ? '('+ sText + ')': '');
 
   const unitLabelEn =
     route === 'topical'
@@ -2896,8 +2896,8 @@ export function getSmartClinicalRegimenForMedicine(
         : route === 'injection'
           ? '1 injection'
           : /cap/i.test(fLow)
-            ? '1 capsule' + (sText ? ' (' + sText + ')' : '')
-            : '1 tablet' + (sText ? ' (' + sText + ')' : '');
+            ? '1 capsule'+ (sText ? '('+ sText + ')': '')
+            : '1 tablet'+ (sText ? '('+ sText + ')': '');
 
   // 1) Check 3-times-daily (every 8 hours: 06:00 AM, 02:00 PM, 10:00 PM) medications
   if (
@@ -2925,14 +2925,14 @@ export function getSmartClinicalRegimenForMedicine(
       dosesPerDay: 3,
       firstDoseTime: '06:00',
       defaultDoseTimes: ['06:00', '14:00', '22:00'],
-      defaultDoseTextAr: unitLabelAr + ' — ' + mealAr,
-      defaultDoseTextEn: unitLabelEn + ' — ' + mealEn,
+      defaultDoseTextAr: unitLabelAr + '— '+ mealAr,
+      defaultDoseTextEn: unitLabelEn + '— '+ mealEn,
       defaultDurationDays: dur,
       route,
       mealTimingAr: mealAr,
       mealTimingEn: mealEn,
-      aiReasonAr: '💡 مقترح الذكاء الاصطناعي حسب المادة الفعالة: 3 مرات يومياً (كل 8 ساعات: 6:00 ص • 2:00 م • 10:00 م)',
-      aiReasonEn: '💡 AI Clinical Suggestion: 3 times daily (every 8 hours: 06:00 AM • 02:00 PM • 10:00 PM)',
+ aiReasonAr: 'مقترح الذكاء الاصطناعي حسب المادة الفعالة: 3 مرات يومياً (كل 8 ساعات: 6:00 ص • 2:00 م • 10:00 م)',
+ aiReasonEn: 'AI Clinical Suggestion: 3 times daily (every 8 hours: 06:00 AM • 02:00 PM • 10:00 PM)',
     };
   }
 
@@ -2944,7 +2944,7 @@ export function getSmartClinicalRegimenForMedicine(
   ) {
     const isPpiOrThyroid = /(pantoprazole|esomeprazole|omeprazole|lansoprazole|rabeprazole|levothyroxine)/i.test(gLow);
     const isEvening = /(atorvastatin|rosuvastatin|simvastatin|cetirizine|levocetirizine|loratadine|desloratadine|montelukast|adapalene|tamsulosin)/i.test(gLow);
-    const startT = isEvening ? '21:00' : '08:00';
+    const startT = isEvening ? '21:00': '08:00';
     const mealAr = isPpiOrThyroid
       ? 'على معدة فارغة قبل الإفطار بـ 30 دقيقة'
       : isEvening
@@ -2968,14 +2968,14 @@ export function getSmartClinicalRegimenForMedicine(
       dosesPerDay: 1,
       firstDoseTime: startT,
       defaultDoseTimes: [startT],
-      defaultDoseTextAr: unitLabelAr + ' — ' + mealAr,
-      defaultDoseTextEn: unitLabelEn + ' — ' + mealEn,
+      defaultDoseTextAr: unitLabelAr + '— '+ mealAr,
+      defaultDoseTextEn: unitLabelEn + '— '+ mealEn,
       defaultDurationDays: dur,
       route,
       mealTimingAr: mealAr,
       mealTimingEn: mealEn,
-      aiReasonAr: '💡 مقترح الذكاء الاصطناعي حسب المادة الفعالة: مرة واحدة يومياً (كل 24 ساعة — ' + (isEvening ? '9:00 مساءً' : '8:00 صباحاً') + ')',
-      aiReasonEn: '💡 AI Clinical Suggestion: Once daily (every 24 hours — ' + (isEvening ? '09:00 PM' : '08:00 AM') + ')',
+ aiReasonAr: 'مقترح الذكاء الاصطناعي حسب المادة الفعالة: مرة واحدة يومياً (كل 24 ساعة — '+ (isEvening ? '9:00 مساءً': '8:00 صباحاً') + ')',
+ aiReasonEn: 'AI Clinical Suggestion: Once daily (every 24 hours — '+ (isEvening ? '09:00 PM': '08:00 AM') + ')',
     };
   }
 
@@ -2993,14 +2993,14 @@ export function getSmartClinicalRegimenForMedicine(
     dosesPerDay: 2,
     firstDoseTime: '08:00',
     defaultDoseTimes: ['08:00', '20:00'],
-    defaultDoseTextAr: unitLabelAr + ' — بعد الأكل كل 12 ساعة',
-    defaultDoseTextEn: unitLabelEn + ' — After meals every 12 hours',
+    defaultDoseTextAr: unitLabelAr + '— بعد الأكل كل 12 ساعة',
+    defaultDoseTextEn: unitLabelEn + '— After meals every 12 hours',
     defaultDurationDays: dur,
     route,
     mealTimingAr: 'بعد الأكل',
     mealTimingEn: 'After meals',
-    aiReasonAr: '💡 مقترح الذكاء الاصطناعي حسب المادة الفعالة: مرتين يومياً (كل 12 ساعة: 8:00 ص • 8:00 م)',
-    aiReasonEn: '💡 AI Clinical Suggestion: Twice daily (every 12 hours: 08:00 AM • 08:00 PM)',
+ aiReasonAr: 'مقترح الذكاء الاصطناعي حسب المادة الفعالة: مرتين يومياً (كل 12 ساعة: 8:00 ص • 8:00 م)',
+ aiReasonEn: 'AI Clinical Suggestion: Twice daily (every 12 hours: 08:00 AM • 08:00 PM)',
   };
 }
 
@@ -3041,11 +3041,11 @@ export const DAWAYA_PHARMACY_DEPARTMENTS: DawayaDepartmentMeta[] = [
     descAr: 'الأدوية المسجلة والخاضعة للتسعيرة الجبرية لهيئة الدواء المصرية مقسمة بالتخصص.',
     descEn: 'Registered prescription & OTC medicines grouped by specialty.',
     subs: [
-      { id: 'all', ar: 'كل الأدوية العلاجية', en: 'All Medicines' },
-      { id: 'antibiotics', ar: 'المضادات الحيوية', en: 'Antibiotics' },
-      { id: 'cardio_dm', ar: 'الضغط والقلب والسكر', en: 'BP, Heart & Diabetes' },
-      { id: 'gastro', ar: 'المعدة والقولون', en: 'Stomach & GI' },
-      { id: 'pain_cold', ar: 'المسكنات والبرد والحساسية', en: 'Pain, Cold & Allergy' },
+      { id: 'all', ar: 'كل الأدوية العلاجية', en: 'All Medicines'},
+      { id: 'antibiotics', ar: 'المضادات الحيوية', en: 'Antibiotics'},
+      { id: 'cardio_dm', ar: 'الضغط والقلب والسكر', en: 'BP, Heart & Diabetes'},
+      { id: 'gastro', ar: 'المعدة والقولون', en: 'Stomach & GI'},
+      { id: 'pain_cold', ar: 'المسكنات والبرد والحساسية', en: 'Pain, Cold & Allergy'},
     ],
   },
   {
@@ -3056,10 +3056,10 @@ export const DAWAYA_PHARMACY_DEPARTMENTS: DawayaDepartmentMeta[] = [
     descAr: 'غسولات الوجه الطبية، واقيات الشمس (صن بلوك)، المرطبات، السيروم، وعلاج حب الشباب.',
     descEn: 'Medical facial cleansers, sunscreens, moisturizers & serums.',
     subs: [
-      { id: 'all', ar: 'كل منتجات البشرة', en: 'All Skincare' },
-      { id: 'facewash', ar: 'غسولات الوجه والمنظفات', en: 'Facial Cleansers' },
-      { id: 'sunscreen', ar: 'صن بلوك وواقي شمس', en: 'Sunscreens SPF+' },
-      { id: 'moisturizer_serum', ar: 'مرطبات وسيروم وكريمات', en: 'Moisturizers & Serums' },
+      { id: 'all', ar: 'كل منتجات البشرة', en: 'All Skincare'},
+      { id: 'facewash', ar: 'غسولات الوجه والمنظفات', en: 'Facial Cleansers'},
+      { id: 'sunscreen', ar: 'صن بلوك وواقي شمس', en: 'Sunscreens SPF+'},
+      { id: 'moisturizer_serum', ar: 'مرطبات وسيروم وكريمات', en: 'Moisturizers & Serums'},
     ],
   },
   {
@@ -3070,24 +3070,24 @@ export const DAWAYA_PHARMACY_DEPARTMENTS: DawayaDepartmentMeta[] = [
     descAr: 'شامبوهات طبية للقشرة والتساقط، أمبولات الإنبات، اللوشن، والزيوت المغذية.',
     descEn: 'Medical shampoos, anti-hairloss ampoules, sprays & oils.',
     subs: [
-      { id: 'all', ar: 'كل منتجات الشعر', en: 'All Hair Care' },
-      { id: 'shampoo', ar: 'شامبوهات القشرة والفروة', en: 'Medical Shampoos' },
-      { id: 'hairloss', ar: 'علاج التساقط والأمبولات', en: 'Anti-Hairloss & Ampoules' },
-      { id: 'oils_serum', ar: 'زيوت وسيروم وحمام كريم', en: 'Oils, Serums & Masks' },
+      { id: 'all', ar: 'كل منتجات الشعر', en: 'All Hair Care'},
+      { id: 'shampoo', ar: 'شامبوهات القشرة والفروة', en: 'Medical Shampoos'},
+      { id: 'hairloss', ar: 'علاج التساقط والأمبولات', en: 'Anti-Hairloss & Ampoules'},
+      { id: 'oils_serum', ar: 'زيوت وسيروم وحمام كريم', en: 'Oils, Serums & Masks'},
     ],
   },
   {
     id: 'vitamins',
     ar: 'الفيتامينات والمكملات الغذائية',
     en: 'Vitamins & Supplements',
-    icon: '☀️',
+    icon: '☀',
     descAr: 'أوميجا 3، الحديد وعلاج الأنيميا، فيتامين د والكالسيوم، ومكملات المناعة والرياضيين.',
     descEn: 'Omega 3, Iron, Vitamin D, Calcium & Immunity boosters.',
     subs: [
-      { id: 'all', ar: 'كل الفيتامينات والمكملات', en: 'All Vitamins' },
-      { id: 'omega', ar: 'أوميجا 3 والذاكرة', en: 'Omega 3 & Brain' },
-      { id: 'iron', ar: 'الحديد والأنيميا والحمل', en: 'Iron & Anemia' },
-      { id: 'vitd_bones', ar: 'فيتامين د والعظام والمناعة', en: 'Vitamin D, Bones & Immunity' },
+      { id: 'all', ar: 'كل الفيتامينات والمكملات', en: 'All Vitamins'},
+      { id: 'omega', ar: 'أوميجا 3 والذاكرة', en: 'Omega 3 & Brain'},
+      { id: 'iron', ar: 'الحديد والأنيميا والحمل', en: 'Iron & Anemia'},
+      { id: 'vitd_bones', ar: 'فيتامين د والعظام والمناعة', en: 'Vitamin D, Bones & Immunity'},
     ],
   },
   {
@@ -3098,10 +3098,10 @@ export const DAWAYA_PHARMACY_DEPARTMENTS: DawayaDepartmentMeta[] = [
     descAr: 'ألبان الأطفال، كريمات الحفاضات والعناية بالبيبي، وغسولات ومعاجين الفم والأسنان.',
     descEn: 'Infant formulas, baby care, mouthwashes & medical toothpastes.',
     subs: [
-      { id: 'all', ar: 'كل منتجات الطفل والأسنان', en: 'All Baby & Oral' },
-      { id: 'milk', ar: 'ألبان الأطفال', en: 'Infant Formula' },
-      { id: 'baby_care', ar: 'عناية وكريمات الطفل', en: 'Baby Skincare & Diapers' },
-      { id: 'oral', ar: 'غسول الفم ومعجون الأسنان', en: 'Mouthwash & Dental' },
+      { id: 'all', ar: 'كل منتجات الطفل والأسنان', en: 'All Baby & Oral'},
+      { id: 'milk', ar: 'ألبان الأطفال', en: 'Infant Formula'},
+      { id: 'baby_care', ar: 'عناية وكريمات الطفل', en: 'Baby Skincare & Diapers'},
+      { id: 'oral', ar: 'غسول الفم ومعجون الأسنان', en: 'Mouthwash & Dental'},
     ],
   },
   {
@@ -3111,7 +3111,7 @@ export const DAWAYA_PHARMACY_DEPARTMENTS: DawayaDepartmentMeta[] = [
     icon: '🩺',
     descAr: 'أجهزة قياس الضغط والسكر والشرائط، أجهزة البخار (نيبولايزر)، الترمومترات، والإسعافات الأولية.',
     descEn: 'BP monitors, glucometers, strips, nebulizers & first aid kits.',
-    subs: [{ id: 'all', ar: 'كل الأجهزة والمستلزمات', en: 'All Devices & Supplies' }],
+    subs: [{ id: 'all', ar: 'كل الأجهزة والمستلزمات', en: 'All Devices & Supplies'}],
   },
 ];
 
@@ -3138,8 +3138,8 @@ export const DAWAYA_MISSING_PHARMACY_DEVICES: DawayaCompactIndexItem[] = [
 
 // Section classification, field-first. The record's own therapeuticClass and
 // pharmaceuticalCategory decide; keywords are only a fallback. The previous
-// version ran one keyword regex over name+category+form, so "oral" filed an
-// antipsychotic and a contraceptive under baby & oral care, and "strip" filed a
+// version ran one keyword regex over name+category+form, so "oral"filed an
+// antipsychotic and a contraceptive under baby & oral care, and "strip"filed a
 // contraceptive under medical devices.
 const SUPPLY =
   /syringe|gauze|bandage|cannula|needle|thermometer|monitor|glucometer|جهاز|سرنج|شاش|كانيولا|ترمومتر|كمادات|رباط|إبرة|ابرة/i;
@@ -3207,10 +3207,10 @@ export function matchesDawayaSubcategory(
   if (!subId || subId === 'all') return true;
 
   if (dept === 'medicines') {
-    if (subId === 'antibiotics') return item.k === 'antibiotics' || item.k === 'anti_infectives';
-    if (subId === 'cardio_dm') return item.k === 'cardiovascular' || item.k === 'endocrine_diabetes';
+    if (subId === 'antibiotics') return item.k === 'antibiotics'|| item.k === 'anti_infectives';
+    if (subId === 'cardio_dm') return item.k === 'cardiovascular'|| item.k === 'endocrine_diabetes';
     if (subId === 'gastro') return item.k === 'gastrointestinal';
-    if (subId === 'pain_cold') return item.k === 'analgesics_antipyretics' || item.k === 'respiratory_cold_allergy';
+    if (subId === 'pain_cold') return item.k === 'analgesics_antipyretics'|| item.k === 'respiratory_cold_allergy';
   }
 
   const test = SECTION_SUB_TESTS[dept]?.[subId];
@@ -3228,7 +3228,7 @@ export interface ApproximateBatchPriceInfo {
 }
 
 export function getApproximateBatchPriceInfo(item: DawayaCompactIndexItem): ApproximateBatchPriceInfo {
-  const price = typeof item.p === 'number' && item.p > 0 ? item.p : null;
+  const price = typeof item.p === 'number'&& item.p > 0 ? item.p : null;
   if (!price) {
     return {
       price: null,
@@ -3240,8 +3240,8 @@ export function getApproximateBatchPriceInfo(item: DawayaCompactIndexItem): Appr
     };
   }
   const dept = classifyDawayaDepartment(item);
-  const isCosmeticOrDevice = dept === 'skincare' || dept === 'haircare' || dept === 'devices' || dept === 'baby_oral';
-  const oldP = typeof item.op === 'number' && item.op > 0 && item.op < price ? item.op : null;
+  const isCosmeticOrDevice = dept === 'skincare'|| dept === 'haircare'|| dept === 'devices'|| dept === 'baby_oral';
+  const oldP = typeof item.op === 'number'&& item.op > 0 && item.op < price ? item.op : null;
 
   let minBatch: number;
   let maxBatch: number;
@@ -3316,7 +3316,7 @@ function getBarcodeImageMem(): Record<string, string> {
 }
 
 function readImagesFromIndexedDB(): Promise<DawayaImageMapData | null> {
-  if (typeof window === 'undefined' || !('indexedDB' in window)) return Promise.resolve(null);
+  if (typeof window === 'undefined'|| !('indexedDB'in window)) return Promise.resolve(null);
   return new Promise((resolve) => {
     try {
       const req = window.indexedDB.open(IDB_NAME, 1);
@@ -3348,7 +3348,7 @@ function readImagesFromIndexedDB(): Promise<DawayaImageMapData | null> {
 }
 
 function writeImagesToIndexedDB(data: DawayaImageMapData): void {
-  if (typeof window === 'undefined' || !('indexedDB' in window)) return;
+  if (typeof window === 'undefined'|| !('indexedDB'in window)) return;
   try {
     const req = window.indexedDB.open(IDB_NAME, 1);
     req.onupgradeneeded = () => {
@@ -3597,7 +3597,7 @@ export async function fetchDrugImageByBarcode(barcode?: string): Promise<string 
     const bRaw = localStorage.getItem(BARCODE_IMAGE_CACHE_KEY);
     const bMap = bRaw ? (JSON.parse(bRaw) as Record<string, string>) : {};
     if (bMap[clean]) {
-      return bMap[clean] === 'NONE' ? null : bMap[clean];
+      return bMap[clean] === 'NONE'? null : bMap[clean];
     }
 
     for (const domain of ['world.openbeautyfacts.org', 'world.openfoodfacts.org']) {

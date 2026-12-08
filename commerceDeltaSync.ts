@@ -7,7 +7,7 @@
  * A pull that finds nothing costs zero document reads.
  *
  * This module holds the decision logic on its own so it can be tested without a
- * browser or a database: give it a `fetchSince` and a `store` and it does the rest.
+ * browser or a database: give it a `fetchSince`and a `store`and it does the rest.
  */
 
 export interface DeltaDoc {
@@ -39,7 +39,7 @@ export interface DeltaReport {
 const DEFAULT_OVERLAP_MS = 60 * 1000;
 
 /**
- * Pulls every collection in `collections` since this device's last sync.
+ * Pulls every collection in `collections`since this device's last sync.
  * A device that has never synced gets everything, which is exactly the old behaviour.
  */
 export async function pullCommerceDeltas(

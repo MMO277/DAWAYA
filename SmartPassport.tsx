@@ -157,7 +157,7 @@ export function DawayaPassportCardUI({
             SMART MEDICAL ID & EMERGENCY PASSPORT
           </div>
         </div>
-        <div style={{ marginInlineStart: 'auto', textAlign: 'right' }}>
+        <div style={{ marginInlineStart: 'auto', textAlign: 'right'}}>
           <span
             style={{
               background: 'rgba(0, 191, 208, 0.18)',
@@ -175,11 +175,11 @@ export function DawayaPassportCardUI({
       </div>
 
       {/* صورة + بيانات + QR */}
-      <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', marginBottom: 14, flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', marginBottom: 14, flexWrap: 'wrap'}}>
         {/* صورة المريض */}
         <div
           onClick={onPhotoClick}
-          title={isAr ? 'اضغط لتغيير الصورة الشخصية' : 'Tap to change photo'}
+          title={isAr ? 'اضغط لتغيير الصورة الشخصية': 'Tap to change photo'}
           style={{
             width: 82,
             height: 98,
@@ -191,16 +191,16 @@ export function DawayaPassportCardUI({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            cursor: onPhotoClick ? 'pointer' : 'default',
+            cursor: onPhotoClick ? 'pointer': 'default',
           }}
         >
           {photoLoading ? (
-            <span style={{ fontSize: '1.6rem' }}>⏳</span>
+            <span style={{ fontSize: '1.6rem'}}>⏳</span>
           ) : photoUrl ? (
             <img
               src={photoUrl}
               alt=""
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              style={{ width: '100%', height: '100%', objectFit: 'cover'}}
               crossOrigin="anonymous"
             />
           ) : (
@@ -208,7 +208,7 @@ export function DawayaPassportCardUI({
               <div style={{ fontSize: '2.1rem', lineHeight: 1 }}></div>
               {onPhotoClick && (
                 <div style={{ fontSize: '0.52rem', color: '#9AE8E8', marginTop: 4 }}>
-                  {isAr ? 'إضافة صورة' : 'Add Photo'}
+                  {isAr ? 'إضافة صورة': 'Add Photo'}
                 </div>
               )}
             </div>
@@ -227,27 +227,27 @@ export function DawayaPassportCardUI({
               wordBreak: 'break-word',
             }}
           >
-            {name || (isAr ? 'مريض دوايا (اضغط لتسجيل الاسم)' : 'Patient Name')}
+            {name || (isAr ? 'مريض دوايا (اضغط لتسجيل الاسم)': 'Patient Name')}
           </div>
           <div style={{ fontSize: '0.76rem', color: '#E2E8F0', marginBottom: 3 }}>
-            {isAr ? 'العمر:' : 'Age:'} <strong>{age || '—'}</strong>
+            {isAr ? 'العمر:': 'Age:'} <strong>{age || '—'}</strong>
             {weightKg ? (
               <>
                 {' '}
-                • {isAr ? 'الوزن:' : 'Wt:'} <strong>{weightKg} kg</strong>
+                • {isAr ? 'الوزن:': 'Wt:'} <strong>{weightKg} kg</strong>
               </>
             ) : null}
           </div>
           <div style={{ fontSize: '0.76rem', color: '#E2E8F0', marginBottom: 4 }}>
-            {isAr ? 'النوع:' : 'Gender:'} <strong>{genderLabel}</strong>
+            {isAr ? 'النوع:': 'Gender:'} <strong>{genderLabel}</strong>
           </div>
           {emergencyContact && (
             <div style={{ fontSize: '0.74rem', color: '#9AE8E8', marginBottom: 7, fontWeight: 700 }}>
-              {isAr ? 'طوارئ:' : 'SOS:'} <strong>{emergencyContact}</strong>
+              {isAr ? 'طوارئ:': 'SOS:'} <strong>{emergencyContact}</strong>
             </div>
           )}
 
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap'}}>
             <span
               style={{
                 background: '#EF4444',
@@ -257,12 +257,12 @@ export function DawayaPassportCardUI({
                 fontWeight: 800,
               }}
             >
-              <Icon name="heartPulse" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{bloodType || '?'}
+              <Icon name="heartPulse"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{bloodType || '?'}
             </span>
             <span
               style={{
-                background: allergiesCount > 0 ? '#F59E0B' : '#10B981',
-                color: allergiesCount > 0 ? '#1C1917' : '#FFFFFF',
+                background: allergiesCount > 0 ? '#F59E0B': '#10B981',
+                color: allergiesCount > 0 ? '#1C1917': '#FFFFFF',
                 borderRadius: 7,
                 padding: '3px 9px',
                 fontSize: '0.73rem',
@@ -270,8 +270,8 @@ export function DawayaPassportCardUI({
               }}
             >
               {allergiesCount > 0
- ? `⚠️ ${allergiesCount} ${isAr ? 'حساسية' : 'Allerg.'}`
-                : `${isAr ? 'آمن' : 'No Allerg.'}`}
+ ? `⚠ ${allergiesCount} ${isAr ? 'حساسية': 'Allerg.'}`
+                : `${isAr ? 'آمن': 'No Allerg.'}`}
             </span>
             {chronicCount > 0 && (
               <span
@@ -284,7 +284,7 @@ export function DawayaPassportCardUI({
                   fontWeight: 800,
                 }}
               >
-                <Icon name="stethoscope" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{chronicCount} {isAr ? 'مزمن' : 'Chronic'}
+                <Icon name="stethoscope"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{chronicCount} {isAr ? 'مزمن': 'Chronic'}
               </span>
             )}
           </div>
@@ -309,7 +309,7 @@ export function DawayaPassportCardUI({
             <img
               src={qrDataUrl}
               alt="Medical ID QR"
-              style={{ width: 72, height: 72, display: 'block' }}
+              style={{ width: 72, height: 72, display: 'block'}}
             />
           ) : (
             <span style={{ color: '#101E36', fontSize: '0.7rem', fontWeight: 700 }}>QR</span>
@@ -328,11 +328,11 @@ export function DawayaPassportCardUI({
           fontSize: '0.68rem',
         }}
       >
-        <div style={{ opacity: 0.8, fontFamily: 'monospace', letterSpacing: 1.2, color: '#9AE8E8' }}>
+        <div style={{ opacity: 0.8, fontFamily: 'monospace', letterSpacing: 1.2, color: '#9AE8E8'}}>
           ID: {uid.slice(0, 16).toUpperCase()}
         </div>
-        <div style={{ fontWeight: 800, color: '#FFFFFF' }}>
-          <Icon name="pill" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{medsCount} {isAr ? 'أدوية مسجلة' : 'Active Meds'}
+        <div style={{ fontWeight: 800, color: '#FFFFFF'}}>
+          <Icon name="pill"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{medsCount} {isAr ? 'أدوية مسجلة': 'Active Meds'}
         </div>
       </div>
     </div>
@@ -361,7 +361,7 @@ export default function SmartPassport() {
   const [downloading, setDownloading] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState('');
   const [statusToast, setStatusToast] = useState('');
-  const [tab, setTab] = useState<'card' | 'share' | 'health'>('card');
+  const [tab, setTab] = useState<'card'| 'share'| 'health'>('card');
 
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -417,11 +417,11 @@ export default function SmartPassport() {
         await savePassportPhotoUrl(effectiveUid, url);
         setPhotoUrl(url);
         setStatusToast(
- isAr ? '✅ تم تحديث صورتك على الكارت الطبي!' : '✅ Photo updated on your Medical ID!'
+ isAr ? '✅ تم تحديث صورتك على الكارت الطبي!': '✅ Photo updated on your Medical ID!'
         );
         setTimeout(() => setStatusToast(''), 3500);
       } catch {
- setStatusToast(isAr ? '⚠️ تعذر قراءة الصورة، جرب صورة أخرى.' : '⚠️ Failed to process photo.');
+ setStatusToast(isAr ? '⚠ تعذر قراءة الصورة، جرب صورة أخرى.': '⚠ Failed to process photo.');
         setTimeout(() => setStatusToast(''), 3500);
       } finally {
         setPhotoLoading(false);
@@ -442,8 +442,8 @@ export default function SmartPassport() {
         {
           id: `cond-${Date.now()}`,
           conditionName: cleanName,
-          evidenceStatus: 'patient_reported' as const,
-          source: 'manual_entry' as const,
+          evidenceStatus: 'patient_reported'as const,
+          source: 'manual_entry'as const,
           createdAt: new Date().toISOString(),
         },
         ...existing,
@@ -494,7 +494,7 @@ export default function SmartPassport() {
   const handleRevoke = async () => {
     await revokePassport(effectiveUid);
     setShare(null);
- setStatusToast(isAr ? '🔒 تم إيقاف مشاركة الكارت الطبي.' : '🔒 Medical ID sharing stopped.');
+ setStatusToast(isAr ? '🔒 تم إيقاف مشاركة الكارت الطبي.': '🔒 Medical ID sharing stopped.');
     setTimeout(() => setStatusToast(''), 3000);
   };
 
@@ -517,7 +517,7 @@ export default function SmartPassport() {
         a.click();
         URL.revokeObjectURL(url);
         setStatusToast(
- isAr ? '✅ تم تنزيل الكارت الطبي كصورة PNG عالية الدقة!' : '✅ Medical ID downloaded as HD PNG!'
+ isAr ? '✅ تم تنزيل الكارت الطبي كصورة PNG عالية الدقة!': '✅ Medical ID downloaded as HD PNG!'
         );
         setTimeout(() => setStatusToast(''), 3500);
       }
@@ -530,7 +530,7 @@ export default function SmartPassport() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: isAr ? 'الكارت الطبي الذكي — دوايا | DAWAYA' : 'DAWAYA Smart Medical ID',
+          title: isAr ? 'الكارت الطبي الذكي — دوايا | DAWAYA': 'DAWAYA Smart Medical ID',
           text: isAr
             ? 'كارت الطوارئ والملف الدوائي والحساسية على منصة دوايا'
             : 'My DAWAYA Smart Medical ID & Allergy Passport',
@@ -543,7 +543,7 @@ export default function SmartPassport() {
     }
     try {
       await navigator.clipboard.writeText(passportUrl);
- setStatusToast(isAr ? '✅ تم نسخ رابط الكارت الطبي!' : '✅ Medical ID link copied!');
+ setStatusToast(isAr ? '✅ تم نسخ رابط الكارت الطبي!': '✅ Medical ID link copied!');
       setTimeout(() => setStatusToast(''), 3000);
     } catch {
       /* ignore */
@@ -566,8 +566,8 @@ export default function SmartPassport() {
       style={{
         flex: 1,
         padding: '10px 6px',
-        background: tab === t ? '#101E36' : 'transparent',
-        color: tab === t ? '#fff' : 'var(--text, #101E36)',
+        background: tab === t ? '#101E36': 'transparent',
+        color: tab === t ? '#fff': 'var(--text, #101E36)',
         border: '1.5px solid #138866',
         borderRadius: 12,
         fontWeight: 800,
@@ -581,9 +581,9 @@ export default function SmartPassport() {
   );
 
   return (
-    <main className="wrap narrow" dir={isAr ? 'rtl' : 'ltr'} style={{ paddingBottom: 60 }}>
-      <div className="no-print" style={{ textAlign: 'center', marginBottom: 16 }}>
-        <span className="dawaya-pill-badge" style={{ marginBottom: 8 }}>
+    <main className="wrap narrow"dir={isAr ? 'rtl': 'ltr'} style={{ paddingBottom: 60 }}>
+      <div className="no-print"style={{ textAlign: 'center', marginBottom: 16 }}>
+        <span className="dawaya-pill-badge"style={{ marginBottom: 8 }}>
           <span></span>
           <span>
             {isAr
@@ -591,10 +591,10 @@ export default function SmartPassport() {
               : 'DAWAYA Comprehensive Platform • Smart Medical ID'}
           </span>
         </span>
-        <h1 style={{ margin: '4px 0', color: 'var(--text, #101E36)' }}>
-          {isAr ? 'الكارت الطبي الذكي وبطاقة الطوارئ (ID Card)' : 'DAWAYA Smart Medical ID & Passport'}
+        <h1 style={{ margin: '4px 0', color: 'var(--text, #101E36)'}}>
+          {isAr ? 'الكارت الطبي الذكي وبطاقة الطوارئ (ID Card)': 'DAWAYA Smart Medical ID & Passport'}
         </h1>
-        <p className="muted small" style={{ margin: '4px auto 12px', maxWidth: 520 }}>
+        <p className="muted small"style={{ margin: '4px auto 12px', maxWidth: 520 }}>
           {isAr
             ? 'احمل بياناتك الحيوية، فصيلة دمك، حساسيتك الدوائية، أمراضك المزمنة، وأدويتك الحالية في كارت ذكي واحد مع QR للطوارئ والعيادات.'
             : 'Carry your vitals, blood type, drug allergies, chronic conditions, and active medications in one smart card with an emergency QR code.'}
@@ -616,8 +616,8 @@ export default function SmartPassport() {
               textAlign: 'start',
             }}
           >
-            <span className="small" style={{ fontWeight: 700 }}>
-              <Icon name="lightbulb" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
+            <span className="small"style={{ fontWeight: 700 }}>
+              <Icon name="lightbulb"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
               {isAr
                 ? 'الكارت يعمل فوراً في وضع الزائر مع QR ذكي مشفر! سجل دخولك لمزامنة الكارت سحابياً عبر جميع أجهزتك.'
                 : 'Your Medical ID works immediately in Guest Mode! Sign in to sync across devices via Firebase.'}
@@ -628,7 +628,7 @@ export default function SmartPassport() {
               style={{ background: '#138866', color: '#101E36', borderColor: '#138866', fontWeight: 800 }}
               onClick={() => openAuthModal('login')}
             >
-              <Icon name="userRound" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'تسجيل الدخول للمزامنة السحابية' : 'Sign In for Cloud Sync'}
+              <Icon name="userRound"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'تسجيل الدخول للمزامنة السحابية': 'Sign In for Cloud Sync'}
             </button>
           </div>
         )}
@@ -649,14 +649,14 @@ export default function SmartPassport() {
       )}
 
       {/* تابز التنقل */}
-      <div className="no-print" style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
- {tabBtn('card', isAr ? 'الكارت الطبي والـ QR' : ' ID Card & QR')}
- {tabBtn('health', isAr ? 'بيانات الكارت والأدوية' : ' Vitals & Meds')}
- {tabBtn('share', isAr ? 'حماية ومشاركة الـ PIN' : ' PIN & Cloud Share')}
+      <div className="no-print"style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
+ {tabBtn('card', isAr ? 'الكارت الطبي والـ QR': 'ID Card & QR')}
+ {tabBtn('health', isAr ? 'بيانات الكارت والأدوية': 'Vitals & Meds')}
+ {tabBtn('share', isAr ? 'حماية ومشاركة الـ PIN': 'PIN & Cloud Share')}
       </div>
 
       {/* ── تاب الكارت الطبي ── */}
-      {tab === 'card' && (
+      {tab === 'card'&& (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <DawayaPassportCardUI
             name={profile.displayName || profile.fullName || user?.displayName || ''}
@@ -679,7 +679,7 @@ export default function SmartPassport() {
           {/* أزرار الإجراءات السريعة للكارت (صورة + تحميل PNG + طباعة + تعديل) */}
           <div
             className="no-print"
-            style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}
+            style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap'}}
           >
             <button
               type="button"
@@ -699,7 +699,7 @@ export default function SmartPassport() {
               ref={fileRef}
               type="file"
               accept="image/*"
-              style={{ display: 'none' }}
+              style={{ display: 'none'}}
               onChange={handlePhoto}
             />
 
@@ -724,7 +724,7 @@ export default function SmartPassport() {
               className="btn small ghost"
               onClick={() => window.print()}
             >
-              {isAr ? 'طباعة الكارت الطبي' : 'Print Medical ID'}
+              {isAr ? 'طباعة الكارت الطبي': 'Print Medical ID'}
             </button>
 
             <button
@@ -732,20 +732,20 @@ export default function SmartPassport() {
               className="btn small ghost"
               onClick={handleCopyOrShareLink}
             >
-              <Icon name="externalLink" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'مشاركة رابط الكارت' : 'Share Link'}
+              <Icon name="externalLink"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'مشاركة رابط الكارت': 'Share Link'}
             </button>
 
-            <Link to="/health-profile" className="btn small ghost">
-              {isAr ? 'تعديل بياناتي في ملفي الصحي' : 'Edit Full Profile'}
+            <Link to="/health-profile"className="btn small ghost">
+              {isAr ? 'تعديل بياناتي في ملفي الصحي': 'Edit Full Profile'}
             </Link>
           </div>
 
           {/* QR كبير منفرد للمسح السريع في الطوارئ */}
-          <div className="card center no-print" style={{ textAlign: 'center', padding: '20px' }}>
-            <div style={{ fontWeight: 900, color: 'var(--text, #101E36)', marginBottom: 6, fontSize: '1.05rem' }}>
-              {isAr ? 'رمز الـ QR الطبي للطوارئ والعيادات' : 'Emergency & Clinic Medical QR Code'}
+          <div className="card center no-print"style={{ textAlign: 'center', padding: '20px'}}>
+            <div style={{ fontWeight: 900, color: 'var(--text, #101E36)', marginBottom: 6, fontSize: '1.05rem'}}>
+              {isAr ? 'رمز الـ QR الطبي للطوارئ والعيادات': 'Emergency & Clinic Medical QR Code'}
             </div>
-            <p className="small muted" style={{ margin: '0 auto 12px', maxWidth: 420 }}>
+            <p className="small muted"style={{ margin: '0 auto 12px', maxWidth: 420 }}>
               {isAr
                 ? 'يمكن للطبيب أو الصيدلي أو المسعف مسح هذا الكود بكاميرا الهاتف لعرض فصيلة دمك، حساسيتك الدوائية، وأدويتك الحالية فوراً.'
                 : 'Clinicians or paramedics can scan this QR code to view your blood type, drug allergies, and active medications.'}
@@ -765,13 +765,13 @@ export default function SmartPassport() {
                 }}
               />
             )}
-            <div style={{ marginTop: 12, display: 'flex', justifyContent: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <div style={{ marginTop: 12, display: 'flex', justifyContent: 'center', gap: 8, flexWrap: 'wrap'}}>
               <span
                 style={{
                   padding: '6px 14px',
                   borderRadius: 999,
-                  background: isActive ? '#d1fae5' : '#e0f2fe',
-                  color: isActive ? '#065f46' : '#0369a1',
+                  background: isActive ? '#d1fae5': '#e0f2fe',
+                  color: isActive ? '#065f46': '#0369a1',
                   fontSize: '0.78rem',
                   fontWeight: 800,
                 }}
@@ -788,7 +788,7 @@ export default function SmartPassport() {
                 to={`/passport/${encodeURIComponent(effectiveUid)}?snap=${encodeURIComponent(passportUrl.split('snap=')[1] || '')}`}
                 className="btn small ghost"
               >
-                {isAr ? 'معاينة صفحة الطبيب عند مسح الكود' : 'Preview Clinician View'}
+                {isAr ? 'معاينة صفحة الطبيب عند مسح الكود': 'Preview Clinician View'}
               </Link>
             </div>
           </div>
@@ -796,37 +796,37 @@ export default function SmartPassport() {
       )}
 
       {/* ── تاب البيانات الصحية والأدوية ── */}
-      {tab === 'health' && (
-        <div className="no-print" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {tab === 'health'&& (
+        <div className="no-print"style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {/* البيانات الحيوية السريعة */}
           <div className="card stack">
-            <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
               <h3 style={{ margin: 0 }}>
-                <Icon name="userRound" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'البيانات الحيوية المطبوعة على الكارت' : 'Card Vital Information'}
+                <Icon name="userRound"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'البيانات الحيوية المطبوعة على الكارت': 'Card Vital Information'}
               </h3>
-              <Link to="/health-profile" className="btn small">
-                {isAr ? 'تعديل من ملفي الصحي' : 'Edit in Health Profile'}
+              <Link to="/health-profile"className="btn small">
+                {isAr ? 'تعديل من ملفي الصحي': 'Edit in Health Profile'}
               </Link>
             </div>
             <div className="grid">
               <div>
-                <label className="small muted">{isAr ? 'الاسم بالكامل' : 'Full Name'}</label>
+                <label className="small muted">{isAr ? 'الاسم بالكامل': 'Full Name'}</label>
                 <input
                   value={profile.displayName || ''}
                   onChange={(e) => setProfile((p) => ({ ...p, displayName: e.target.value }))}
-                  placeholder={isAr ? 'اكتب اسمك الثلاثي...' : 'Enter full name...'}
+                  placeholder={isAr ? 'اكتب اسمك الثلاثي...': 'Enter full name...'}
                 />
               </div>
               <div>
-                <label className="small muted">{isAr ? 'العمر' : 'Age'}</label>
+                <label className="small muted">{isAr ? 'العمر': 'Age'}</label>
                 <input
                   value={profile.age || ''}
                   onChange={(e) => setProfile((p) => ({ ...p, age: e.target.value }))}
-                  placeholder={isAr ? 'مثال: 34 سنة' : 'e.g. 34 yrs'}
+                  placeholder={isAr ? 'مثال: 34 سنة': 'e.g. 34 yrs'}
                 />
               </div>
               <div>
-                <label className="small muted">{isAr ? 'فصيلة الدم' : 'Blood Type'}</label>
+                <label className="small muted">{isAr ? 'فصيلة الدم': 'Blood Type'}</label>
                 <input
                   value={profile.bloodType || ''}
                   onChange={(e) => setProfile((p) => ({ ...p, bloodType: e.target.value }))}
@@ -834,7 +834,7 @@ export default function SmartPassport() {
                 />
               </div>
               <div>
-                <label className="small muted">{isAr ? 'رقم هاتف الطوارئ' : 'Emergency Phone'}</label>
+                <label className="small muted">{isAr ? 'رقم هاتف الطوارئ': 'Emergency Phone'}</label>
                 <input
                   value={profile.emergencyContact || ''}
                   onChange={(e) => setProfile((p) => ({ ...p, emergencyContact: e.target.value }))}
@@ -847,9 +847,9 @@ export default function SmartPassport() {
           {/* الأمراض المزمنة */}
           <div className="card">
             <h3 style={{ marginBottom: 8 }}>
-              <Icon name="hospital" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'الأمراض المزمنة والحالات الصحية' : 'Chronic Conditions'}
+              <Icon name="hospital"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'الأمراض المزمنة والحالات الصحية': 'Chronic Conditions'}
             </h3>
-            <p className="small muted" style={{ marginBottom: 12 }}>
+            <p className="small muted"style={{ marginBottom: 12 }}>
               {isAr
                 ? 'تظهر في الكارت الطبي وتُستخدم لفحص تعارضات جميع الأدوية الـ 26,572 مع حالتك الصحية'
                 : 'Displayed on your Medical ID and used to check drug warnings across all 26,572 medicines'}
@@ -859,16 +859,16 @@ export default function SmartPassport() {
                 className="input"
                 value={chronicInput}
                 onChange={(e) => setChronicInput(e.target.value)}
-                placeholder={isAr ? 'مثال: ضغط الدم، سكري النوع 2، حساسية صدر...' : 'e.g. Hypertension, Type 2 Diabetes'}
-                onKeyDown={(e) => e.key === 'Enter' && addChronic()}
+                placeholder={isAr ? 'مثال: ضغط الدم، سكري النوع 2، حساسية صدر...': 'e.g. Hypertension, Type 2 Diabetes'}
+                onKeyDown={(e) => e.key === 'Enter'&& addChronic()}
                 style={{ flex: 1 }}
               />
-              <button type="button" className="btn" onClick={addChronic}>
-                {isAr ? 'إضافة' : 'Add'}
+              <button type="button"className="btn"onClick={addChronic}>
+                {isAr ? 'إضافة': 'Add'}
               </button>
             </div>
             {chronicList.length === 0 ? (
-              <p className="small muted">{isAr ? 'لا توجد أمراض مزمنة مسجلة' : 'None added yet'}</p>
+              <p className="small muted">{isAr ? 'لا توجد أمراض مزمنة مسجلة': 'None added yet'}</p>
             ) : (
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {chronicList.map((c, i) => (
@@ -886,7 +886,7 @@ export default function SmartPassport() {
                       gap: 6,
                     }}
                   >
-                    <Icon name="stethoscope" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{c}
+                    <Icon name="stethoscope"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{c}
                     <button
                       type="button"
                       onClick={() => removeChronic(i)}
@@ -910,32 +910,32 @@ export default function SmartPassport() {
 
           {/* الحساسية */}
           <div className="card">
-            <div className="row wrapRow" style={{ justifyContent: 'space-between', marginBottom: 10 }}>
+            <div className="row wrapRow"style={{ justifyContent: 'space-between', marginBottom: 10 }}>
               <h3 style={{ margin: 0 }}>
- ⚠️ {isAr ? 'الحساسية الدوائية المسجلة' : 'Recorded Drug Allergies'}
+ ⚠ {isAr ? 'الحساسية الدوائية المسجلة': 'Recorded Drug Allergies'}
               </h3>
-              <Link to="/health-profile" className="btn small ghost">
-                {isAr ? 'إدارة الحساسية' : 'Manage Allergies'}
+              <Link to="/health-profile"className="btn small ghost">
+                {isAr ? 'إدارة الحساسية': 'Manage Allergies'}
               </Link>
             </div>
             {profile.allergies.length === 0 ? (
-              <p className="small muted">{isAr ? 'لا توجد حساسية دوائية مسجلة' : 'No allergies recorded'}</p>
+              <p className="small muted">{isAr ? 'لا توجد حساسية دوائية مسجلة': 'No allergies recorded'}</p>
             ) : (
               profile.allergies.map((a) => (
                 <div
                   key={a.id}
                   style={{
-                    background: a.severity === 'life_threatening' ? '#fee2e2' : '#fff7ed',
+                    background: a.severity === 'life_threatening'? '#fee2e2': '#fff7ed',
                     borderRadius: 8,
                     padding: '8px 12px',
                     marginBottom: 6,
-                    borderInlineStart: `4px solid ${a.severity === 'life_threatening' ? '#ef4444' : '#f97316'}`,
+                    borderInlineStart: `4px solid ${a.severity === 'life_threatening'? '#ef4444': '#f97316'}`,
                     color: '#1e293b',
                   }}
                 >
                   <strong>{a.drugName}</strong>
-                  <span className="small muted" style={{ marginInlineStart: 8 }}>
- {a.severity === 'life_threatening' ? '' : '⚠️'} {a.severity}
+                  <span className="small muted"style={{ marginInlineStart: 8 }}>
+ {a.severity === 'life_threatening'? '': '⚠'} {a.severity}
                   </span>
                 </div>
               ))
@@ -944,18 +944,18 @@ export default function SmartPassport() {
 
           {/* الأدوية الحالية */}
           <div className="card">
-            <div className="row wrapRow" style={{ justifyContent: 'space-between', marginBottom: 10 }}>
+            <div className="row wrapRow"style={{ justifyContent: 'space-between', marginBottom: 10 }}>
               <h3 style={{ margin: 0 }}>
-                <Icon name="pill" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'الأدوية الحالية والكورسات النشطة' : 'Current Active Medications'}
+                <Icon name="pill"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'الأدوية الحالية والكورسات النشطة': 'Current Active Medications'}
               </h3>
-              <Link to="/health-profile" className="btn small ghost">
-                {isAr ? 'إضافة دواء' : 'Add Medication'}
+              <Link to="/health-profile"className="btn small ghost">
+                {isAr ? 'إضافة دواء': 'Add Medication'}
               </Link>
             </div>
             {activeMedsCount === 0 ? (
-              <p className="small muted">{isAr ? 'لا توجد أدوية نشطة مسجلة' : 'No active medications'}</p>
+              <p className="small muted">{isAr ? 'لا توجد أدوية نشطة مسجلة': 'No active medications'}</p>
             ) : (
-              <div className="stack" style={{ gap: 8 }}>
+              <div className="stack"style={{ gap: 8 }}>
                 {profile.medications
                   .filter((m) => m.status === 'active')
                   .map((m) => (
@@ -970,7 +970,7 @@ export default function SmartPassport() {
                       }}
                     >
                       <strong>{m.drugName}</strong>
-                      <span className="small" style={{ marginInlineStart: 8 }}>
+                      <span className="small"style={{ marginInlineStart: 8 }}>
                         {m.prescribedDose} — {m.frequency}
                       </span>
                     </div>
@@ -988,7 +988,7 @@ export default function SmartPassport() {
                   >
                     <strong>{m.drugName}</strong>
                     {m.doseOrStrength && (
-                      <span className="small" style={{ marginInlineStart: 8 }}>
+                      <span className="small"style={{ marginInlineStart: 8 }}>
                         {m.doseOrStrength}
                       </span>
                     )}
@@ -1005,8 +1005,8 @@ export default function SmartPassport() {
                       border: '1px solid #5eead4',
                     }}
                   >
- <strong>⏱️ {s.medicineName}</strong>
-                    <span className="small" style={{ marginInlineStart: 8 }}>
+ <strong>⏱ {s.medicineName}</strong>
+                    <span className="small"style={{ marginInlineStart: 8 }}>
                       {s.prescribedDose} ({s.startDate} → {s.endDate})
                     </span>
                   </div>
@@ -1018,10 +1018,10 @@ export default function SmartPassport() {
       )}
 
       {/* ── تاب المشاركة والحماية بـ PIN ── */}
-      {tab === 'share' && (
-        <div className="no-print" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {tab === 'share'&& (
+        <div className="no-print"style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {loadingShare ? (
-            <p className="small muted">{isAr ? 'جارٍ التحميل…' : 'Loading…'}</p>
+            <p className="small muted">{isAr ? 'جارٍ التحميل…': 'Loading…'}</p>
           ) : isActive ? (
             <div
               style={{
@@ -1032,18 +1032,18 @@ export default function SmartPassport() {
               }}
             >
               <div style={{ fontWeight: 800, color: '#065f46', marginBottom: 6 }}>
- ✅ {isAr ? 'المشاركة المحمية بـ PIN مفعّلة الآن' : 'PIN-Protected Sharing is Active'}
+ ✅ {isAr ? 'المشاركة المحمية بـ PIN مفعّلة الآن': 'PIN-Protected Sharing is Active'}
               </div>
-              <div className="small" style={{ color: '#047857', marginBottom: 12 }}>
-                {isAr ? `تنتهي الصلاحية بعد: ${remaining} دقيقة` : `Expires in: ${remaining} minutes`}
+              <div className="small"style={{ color: '#047857', marginBottom: 12 }}>
+                {isAr ? `تنتهي الصلاحية بعد: ${remaining} دقيقة`: `Expires in: ${remaining} minutes`}
               </div>
               <button
                 type="button"
                 className="btn"
-                style={{ background: '#ef4444', color: '#fff', border: 'none', width: '100%' }}
+                style={{ background: '#ef4444', color: '#fff', border: 'none', width: '100%'}}
                 onClick={handleRevoke}
               >
-                {isAr ? 'إيقاف المشاركة فورًا' : 'Revoke Access Now'}
+                {isAr ? 'إيقاف المشاركة فورًا': 'Revoke Access Now'}
               </button>
             </div>
           ) : (
@@ -1055,7 +1055,7 @@ export default function SmartPassport() {
                 border: '1px solid #fcd34d',
               }}
             >
-              <div className="small" style={{ color: '#92400e', fontWeight: 700 }}>
+              <div className="small"style={{ color: '#92400e', fontWeight: 700 }}>
  🔒{' '}
                 {isAr
                   ? 'يمكنك تعيين رمز PIN سري (4 أرقام) لحماية ملفك الكامل عند مشاركة الكارت مع الطبيب.'
@@ -1064,14 +1064,14 @@ export default function SmartPassport() {
             </div>
           )}
 
-          <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div className="card"style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <h3 style={{ margin: 0 }}>
- 🔓 {isAr ? 'تفعيل أو تحديث رمز PIN للمشاركة الطبية' : 'Activate / Update PIN Sharing'}
+ 🔓 {isAr ? 'تفعيل أو تحديث رمز PIN للمشاركة الطبية': 'Activate / Update PIN Sharing'}
             </h3>
 
             <div>
-              <label className="small" style={{ display: 'block', marginBottom: 4, fontWeight: 700 }}>
-                {isAr ? 'رمز الـ PIN (4 أرقام على الأقل)' : 'PIN (min 4 digits)'}
+              <label className="small"style={{ display: 'block', marginBottom: 4, fontWeight: 700 }}>
+                {isAr ? 'رمز الـ PIN (4 أرقام على الأقل)': 'PIN (min 4 digits)'}
               </label>
               <input
                 className="input"
@@ -1086,20 +1086,20 @@ export default function SmartPassport() {
             </div>
 
             <div>
-              <label className="small" style={{ display: 'block', marginBottom: 4, fontWeight: 700 }}>
- ⏱️ {isAr ? 'مدة صلاحية الرابط الطبي' : 'Access Duration'}
+              <label className="small"style={{ display: 'block', marginBottom: 4, fontWeight: 700 }}>
+ ⏱ {isAr ? 'مدة صلاحية الرابط الطبي': 'Access Duration'}
               </label>
               <SmartNativeSelect
                 className="input"
                 value={hours}
                 onChange={(e) => setHours(Number(e.target.value))}
-                style={{ width: '100%' }}
+                style={{ width: '100%'}}
               >
-                <option value={1}>{isAr ? 'ساعة واحدة' : '1 Hour'}</option>
-                <option value={6}>{isAr ? '6 ساعات' : '6 Hours'}</option>
-                <option value={12}>{isAr ? '12 ساعة' : '12 Hours'}</option>
-                <option value={24}>{isAr ? '24 ساعة (يوم كامل)' : '24 Hours'}</option>
-                <option value={48}>{isAr ? '48 ساعة (يومان)' : '48 Hours'}</option>
+                <option value={1}>{isAr ? 'ساعة واحدة': '1 Hour'}</option>
+                <option value={6}>{isAr ? '6 ساعات': '6 Hours'}</option>
+                <option value={12}>{isAr ? '12 ساعة': '12 Hours'}</option>
+                <option value={24}>{isAr ? '24 ساعة (يوم كامل)': '24 Hours'}</option>
+                <option value={48}>{isAr ? '48 ساعة (يومان)': '48 Hours'}</option>
               </SmartNativeSelect>
             </div>
 
@@ -1108,7 +1108,7 @@ export default function SmartPassport() {
               className="btn"
               disabled={pin.length < 4 || sharing}
               onClick={handleShare}
-              style={{ background: '#138866', borderColor: '#138866', color: '#101E36', fontWeight: 900, width: '100%' }}
+              style={{ background: '#138866', borderColor: '#138866', color: '#101E36', fontWeight: 900, width: '100%'}}
             >
               {sharing
                 ? isAr
@@ -1124,7 +1124,7 @@ export default function SmartPassport() {
           {logs.length > 0 && (
             <div className="card">
               <h3 style={{ marginBottom: 10 }}>
-                <Icon name="clipboardList" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'سجل اطلاع الأطباء على البطاقة' : 'Clinician Access Log'}
+                <Icon name="clipboardList"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'سجل اطلاع الأطباء على البطاقة': 'Clinician Access Log'}
               </h3>
               {logs.map((log, i) => (
                 <div
@@ -1138,7 +1138,7 @@ export default function SmartPassport() {
                     color: '#475569',
                   }}
                 >
-                  {new Date(log.accessedAt).toLocaleString(isAr ? 'ar-EG' : 'en-US')}
+                  {new Date(log.accessedAt).toLocaleString(isAr ? 'ar-EG': 'en-US')}
                 </div>
               ))}
             </div>

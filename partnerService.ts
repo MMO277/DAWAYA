@@ -119,7 +119,7 @@ if (typeof window !== 'undefined') {
  * without rebuilding or redeploying.
  */
 export function startPartnerEcosystemSync(): void {
-  if (listenersInitialized || typeof window === 'undefined' || !configured || !db) return;
+  if (listenersInitialized || typeof window === 'undefined'|| !configured || !db) return;
   listenersInitialized = true;
 
   // 1. Partners collection listener
@@ -285,10 +285,10 @@ export function isPartnerVisiblePublicly(
 ): boolean {
   // 1. Check partnership & publication status
   if (partner.partnershipStatus !== 'active') return false;
-  if (partner.publicationStatus !== 'published' && partner.publicationStatus !== 'scheduled') {
+  if (partner.publicationStatus !== 'published'&& partner.publicationStatus !== 'scheduled') {
     return false;
   }
-  if (partner.visibilityStatus === 'hidden' || partner.visibilityStatus === 'temporarily_suspended') {
+  if (partner.visibilityStatus === 'hidden'|| partner.visibilityStatus === 'temporarily_suspended') {
     return false;
   }
 
@@ -372,7 +372,7 @@ export function isPartnerVisiblePublicly(
           b.serviceGovernorates.some((g) => g.toLowerCase() === targetGov)
       );
       if (!matchesGov && !hasBranchInGov) return false;
-    } else if (vis.geographicScope === 'specific_cities' && ctx.city && ctx.city !== 'all') {
+    } else if (vis.geographicScope === 'specific_cities'&& ctx.city && ctx.city !== 'all') {
       const targetCity = ctx.city.toLowerCase().trim();
       const cityPool =
         vis.allowedCities.length > 0 ? vis.allowedCities : partner.supportedCities;
@@ -472,7 +472,7 @@ export function sortPublicPartners(
     }
 
     if (
-      placement === 'medication_search_results' ||
+      placement === 'medication_search_results'||
       placement === 'medication_detail_page'
     ) {
       if (visA.searchResultPriority !== visB.searchResultPriority) {
@@ -672,7 +672,7 @@ export async function savePartnerFullRecord(
   }
 
   await recordAdminAuditLog({
-    action: isNew ? 'partner_added' : 'partner_edited',
+    action: isNew ? 'partner_added': 'partner_edited',
     partnerId: cleanPublic.id,
     partnerName: cleanPublic.nameAr || cleanPublic.nameEn,
     adminUid,
@@ -756,7 +756,7 @@ export async function updatePartnerQuickState(
 export async function uploadPartnerAssetToStorage(
   file: File,
   _partnerId: string,
-  _assetType: 'logo' | 'cover' | 'prescription'
+  _assetType: 'logo'| 'cover'| 'prescription'
 ): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -830,7 +830,7 @@ export async function savePartnerCategory(
   }
 
   await recordAdminAuditLog({
-    action: isNew ? 'category_added' : 'category_edited',
+    action: isNew ? 'category_added': 'category_edited',
     partnerId: clean.id,
     partnerName: clean.nameAr || clean.nameEn,
     adminUid,
@@ -876,7 +876,7 @@ export async function savePartnerBranch(
   }
 
   await recordAdminAuditLog({
-    action: isNew ? 'branch_added' : 'branch_edited',
+    action: isNew ? 'branch_added': 'branch_edited',
     partnerId: clean.partnerId,
     partnerName: clean.nameAr || clean.nameEn,
     adminUid,
@@ -989,7 +989,7 @@ export async function deletePartnerMedicationMapping(
 // ORDER SUBMISSION & TRACKING SERVICE
 // ============================================================================
 export async function createPartnerOrder(
-  orderDraft: Omit<PartnerOrderRecord, 'id' | 'orderNumber' | 'createdAtIso' | 'updatedAtIso' | 'statusHistory'> & { idempotencyKey?: string }
+  orderDraft: Omit<PartnerOrderRecord, 'id'| 'orderNumber'| 'createdAtIso'| 'updatedAtIso'| 'statusHistory'> & { idempotencyKey?: string }
 ): Promise<PartnerOrderRecord> {
   if (!orderDraft.partnerId || !orderDraft.medicationId || (orderDraft.quantity ?? 1) <= 0) {
     throw new Error('INVALID_ORDER_PARAMETERS');
@@ -1077,7 +1077,7 @@ export function isValidOrderStateTransition(
   actorRole = 'pharmacist'
 ): boolean {
   if (!fromStatus || !toStatus || fromStatus === toStatus) return false;
-  if (actorRole === 'customer' || actorRole === 'user' || actorRole === 'patient') {
+  if (actorRole === 'customer'|| actorRole === 'user'|| actorRole === 'patient') {
     return (
       ['new_order', 'pending_review', 'pending_pharmacy_review'].includes(fromStatus) &&
       toStatus === 'cancelled'
@@ -1234,12 +1234,12 @@ let memDynamicGovs: EgyptianGovernorateInfo[] = safeReadJson(
 );
 
 let enterpriseListenersStarted = false;
-let cloudSyncStatus: 'synced' | 'syncing' | 'offline_cache' | 'error' = configured ? 'syncing' : 'offline_cache';
+let cloudSyncStatus: 'synced'| 'syncing'| 'offline_cache'| 'error'= configured ? 'syncing': 'offline_cache';
 let lastPersistenceError: string | null = null;
 
 export function startDawayaNetworkRealtimeSync(): void {
   startPartnerEcosystemSync();
-  if (enterpriseListenersStarted || typeof window === 'undefined' || !configured || !db) return;
+  if (enterpriseListenersStarted || typeof window === 'undefined'|| !configured || !db) return;
   enterpriseListenersStarted = true;
 
   // 1. Real-time Partner Orders listener
@@ -1450,7 +1450,7 @@ export async function saveDynamicGovernorates(
 export async function submitPharmacyRegistrationApplication(
   appData: Omit<
     PharmacyRegistrationApplication,
-    'id' | 'status' | 'verificationHistory' | 'createdAtIso' | 'updatedAtIso'
+    'id'| 'status'| 'verificationHistory'| 'createdAtIso'| 'updatedAtIso'
   >
 ): Promise<PharmacyRegistrationApplication> {
   if (!appData.applicantUid || !appData.pharmacyNameAr?.trim() || !appData.licenseNumber?.trim()) {
@@ -1558,7 +1558,7 @@ export async function reviewPharmacyApplicationDecision(
   let provisionedPartner: PartnerPublicRecord | null = null;
 
   // When approved, automatically provision an isolated Verified Partner & Pharmacy record
-  if (newStatus === 'approved' && !approvedPharmacyId) {
+  if (newStatus === 'approved'&& !approvedPharmacyId) {
     approvedPharmacyId = `pharm_${current.id}`;
     provisionedPartner = {
       id: approvedPharmacyId,
@@ -1586,7 +1586,7 @@ export async function reviewPharmacyApplicationDecision(
       deliveryCoverageAr: `${current.cityCenter} — ${Array.from(new Set([current.districtVillage, ...(current.deliveryCoverageAreas || [])].filter(Boolean))).join('، ')} (نطاق ${current.deliveryRadiusKm} كم)`,
       deliveryCoverageEn: `${current.cityCenter} — ${Array.from(new Set([current.districtVillage, ...(current.deliveryCoverageAreas || [])].filter(Boolean))).join(', ')} (${current.deliveryRadiusKm} km radius)`,
       workingHoursAr: current.workingHoursAr,
-      workingHoursEn: current.is24Hours ? '24 Hours' : current.workingHoursAr,
+      workingHoursEn: current.is24Hours ? '24 Hours': current.workingHoursAr,
       is24Hours: current.is24Hours,
       supportsOnlineOrdering: true,
       requiresPrescriptionForAntibiotics: true,
@@ -1716,7 +1716,7 @@ export async function reviewPharmacyApplicationDecision(
 }
 
 export async function upsertPharmacyInventoryItem(
-  item: Omit<PharmacyInventoryItem, 'id' | 'lastUpdatedAtIso' | 'stockStatus'> & { id?: string }
+  item: Omit<PharmacyInventoryItem, 'id'| 'lastUpdatedAtIso'| 'stockStatus'> & { id?: string }
 ): Promise<PharmacyInventoryItem> {
   if (!item.pharmacyId || !item.medicationId) {
     throw new Error('MISSING_PHARMACY_OR_MEDICATION_ID');
@@ -1806,7 +1806,7 @@ export async function deletePharmacyInventoryItem(invId: string): Promise<void> 
 }
 
 export async function savePharmacyEmployee(
-  emp: Omit<PharmacyAuthorizedEmployee, 'id' | 'addedAtIso'> & { id?: string }
+  emp: Omit<PharmacyAuthorizedEmployee, 'id'| 'addedAtIso'> & { id?: string }
 ): Promise<PharmacyAuthorizedEmployee> {
   if (!emp.pharmacyId || !emp.fullName?.trim() || !emp.role) {
     throw new Error('INVALID_EMPLOYEE_RECORD');
@@ -1841,7 +1841,7 @@ export async function savePharmacyEmployee(
 }
 
 export async function saveFranchiseContract(
-  contract: Omit<FranchiseContractRecord, 'id' | 'updatedAtIso'> & { id?: string }
+  contract: Omit<FranchiseContractRecord, 'id'| 'updatedAtIso'> & { id?: string }
 ): Promise<FranchiseContractRecord> {
   if (!contract.pharmacyId || !contract.contractNumber?.trim()) {
     throw new Error('INVALID_FRANCHISE_CONTRACT');
@@ -1909,9 +1909,9 @@ export function sanitizeExternalHttpsUrl(rawUrl?: string | null): string {
     return '';
   }
   if (trimmed.startsWith('https://')) return trimmed.slice(0, 500);
-  if (trimmed.startsWith('http://')) return ('https://' + trimmed.slice(7)).slice(0, 500);
+  if (trimmed.startsWith('http://')) return ('https://'+ trimmed.slice(7)).slice(0, 500);
   if (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(trimmed)) {
-    return ('https://' + trimmed).slice(0, 500);
+    return ('https://'+ trimmed).slice(0, 500);
   }
   return '';
 }

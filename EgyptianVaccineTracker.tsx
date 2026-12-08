@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -11,7 +12,7 @@ export interface VaccineDose {
   vaccineNameAr: string;
   targetDiseasesAr: string;
   adminRouteAr: string;
-  mandatoryStatus: 'mandatory_free' | 'optional_recommended';
+  mandatoryStatus: 'mandatory_free'| 'optional_recommended';
   expectedFeverCareAr: string;
   dangerSignsAr: string;
 }
@@ -126,7 +127,7 @@ export default function EgyptianVaccineTracker() {
   const isAr = lang === 'ar';
 
   const [babyBirthDate, setBabyBirthDate] = useState<string>('2026-06-01');
-  const [activeTab, setActiveTab] = useState<'mandatory' | 'optional'>('mandatory');
+  const [activeTab, setActiveTab] = useState<'mandatory'| 'optional'>('mandatory');
 
   // Calculate exact calendar dates based on baby birth date
   const calculatedMandatoryDoses = useMemo(() => {
@@ -135,7 +136,7 @@ export default function EgyptianVaccineTracker() {
 
     return EGYPTIAN_MANDATORY_VACCINES.map((v) => {
       const targetDate = new Date(base.getTime() + v.ageDaysOffset * 24 * 60 * 60 * 1000);
-      const formattedDate = targetDate.toLocaleDateString(isAr ? 'ar-EG' : 'en-GB', {
+      const formattedDate = targetDate.toLocaleDateString(isAr ? 'ar-EG': 'en-GB', {
         year: 'numeric',
         month: 'short',
         day: 'numeric',
@@ -154,7 +155,7 @@ export default function EgyptianVaccineTracker() {
   }, [babyBirthDate, isAr]);
 
   return (
-    <main className="wrap" style={{ maxWidth: '1160px', margin: '0 auto', padding: '16px' }}>
+    <main className="wrap"style={{ maxWidth: '1160px', margin: '0 auto', padding: '16px'}}>
       {/* Hero Header */}
       <section
         className="card"
@@ -167,24 +168,24 @@ export default function EgyptianVaccineTracker() {
           boxShadow: '0 14px 34px rgba(13, 31, 56, 0.22)',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px' }}>
-          <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 800, color: '#d1fae5' }}>
-            💉 {tr(lang, 'رادار وحاسبة مواعيد تطعيمات وزارة الصحة المصرية الإلزامية والإضافية', 'Egyptian Ministry of Health Mandatory & Optional Vaccine Tracker')}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
+          <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 800, color: '#d1fae5'}}>
+ {tr(lang, 'رادار وحاسبة مواعيد تطعيمات وزارة الصحة المصرية الإلزامية والإضافية', 'Egyptian Ministry of Health Mandatory & Optional Vaccine Tracker')}
           </span>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            <Link to="/baby-first-year" className="btn small" style={{ background: 'rgba(255,255,255,0.18)', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '20px' }}>
-              👶 {tr(lang, 'دليل أول سنة مع طفلك', 'Baby 1st Year Guide')}
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
+            <Link to="/baby-first-year"className="btn small"style={{ background: 'rgba(255,255,255,0.18)', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ {tr(lang, 'دليل أول سنة مع طفلك', 'Baby 1st Year Guide')}
             </Link>
-            <Link to="/pediatric-helper" className="btn small" style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 900, textDecoration: 'none', borderRadius: '20px' }}>
-              ⚖️ {tr(lang, 'حاسبة جرعات الأطفال بالوزن', 'Pediatric Doser')}
+            <Link to="/pediatric-helper"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 900, textDecoration: 'none', borderRadius: '20px'}}>
+  {tr(lang, 'حاسبة جرعات الأطفال بالوزن', 'Pediatric Doser')}
             </Link>
           </div>
         </div>
 
-        <h1 style={{ fontSize: '1.95rem', fontWeight: 900, margin: '6px 0 8px', color: '#ffffff' }}>
-          {tr(lang, 'احسبي مواعيد تطعيمات طفلك باليوم والساعة 👈 مع خطة إسعاف السخونية والتورم!', 'Calculate Exact Vaccine Dates by Child Birthdate + Fever Care Protocols')}
+        <h1 style={{ fontSize: '1.95rem', fontWeight: 900, margin: '6px 0 8px', color: '#ffffff'}}>
+ {tr(lang, 'احسبي مواعيد تطعيمات طفلك باليوم والساعة مع خطة إسعاف السخونية والتورم!', 'Calculate Exact Vaccine Dates by Child Birthdate + Fever Care Protocols')}
         </h1>
-        <p style={{ margin: 0, opacity: 0.94, lineHeight: 1.65, maxWidth: '880px' }}>
+        <p style={{ margin: 0, opacity: 0.94, lineHeight: 1.65, maxWidth: '880px'}}>
           {tr(
             lang,
             'أدخلي تاريخ ميلاد طفلك ليحسب لك النظام فوراً مواعيد جميع تطعيمات مكاتب الصحة الإلزامية المجانية حتى عمر 18 شهراً، مع التطعيمات الإضافية الهامة (الروتا والمكورات) وكيفية التعامل مع الحرارة بأمان.',
@@ -210,15 +211,15 @@ export default function EgyptianVaccineTracker() {
         }}
       >
         <div>
-          <label style={{ display: 'block', color: '#0D1F38', fontWeight: 900, fontSize: '1.1rem', marginBottom: '4px' }}>
-            📅 اختاري تاريخ ميلاد طفلك:
+          <label style={{ display: 'block', color: '#0D1F38', fontWeight: 900, fontSize: '1.1rem', marginBottom: '4px'}}>
+ اختاري تاريخ ميلاد طفلك:
           </label>
-          <span style={{ fontSize: '0.84rem', color: '#64748b' }}>
+          <span style={{ fontSize: '0.84rem', color: '#64748b'}}>
             سيتم حساب تاريخ كل تطعيم باليوم والشهر والسنة في الجدول بالأسفل
           </span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px'}}>
           <input
             type="date"
             value={babyBirthDate}
@@ -236,7 +237,7 @@ export default function EgyptianVaccineTracker() {
       </section>
 
       {/* Tab Switcher: Mandatory vs Optional */}
-      <section style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '18px' }}>
+      <section style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '18px'}}>
         <button
           type="button"
           onClick={() => setActiveTab('mandatory')}
@@ -244,15 +245,15 @@ export default function EgyptianVaccineTracker() {
             flex: '1 1 240px',
             padding: '14px 18px',
             borderRadius: '16px',
-            border: activeTab === 'mandatory' ? '2.5px solid #059669' : '1.5px solid #cbd5e1',
-            background: activeTab === 'mandatory' ? 'linear-gradient(135deg, #0D1F38 0%, #059669 100%)' : '#ffffff',
-            color: activeTab === 'mandatory' ? '#ffffff' : '#0D1F38',
+            border: activeTab === 'mandatory'? '2.5px solid #059669': '1.5px solid #cbd5e1',
+            background: activeTab === 'mandatory'? 'linear-gradient(135deg, #0D1F38 0%, #059669 100%)': '#ffffff',
+            color: activeTab === 'mandatory'? '#ffffff': '#0D1F38',
             fontWeight: 900,
             fontSize: '1rem',
             cursor: 'pointer',
           }}
         >
-          🏛️ ١. جدول تطعيمات مكاتب الصحة الإلزامية المجانية (7 جرعات حتى 18 شهراً)
+  ١. جدول تطعيمات مكاتب الصحة الإلزامية المجانية (7 جرعات حتى 18 شهراً)
         </button>
         <button
           type="button"
@@ -261,80 +262,80 @@ export default function EgyptianVaccineTracker() {
             flex: '1 1 240px',
             padding: '14px 18px',
             borderRadius: '16px',
-            border: activeTab === 'optional' ? '2.5px solid #059669' : '1.5px solid #cbd5e1',
-            background: activeTab === 'optional' ? 'linear-gradient(135deg, #0D1F38 0%, #059669 100%)' : '#ffffff',
-            color: activeTab === 'optional' ? '#ffffff' : '#0D1F38',
+            border: activeTab === 'optional'? '2.5px solid #059669': '1.5px solid #cbd5e1',
+            background: activeTab === 'optional'? 'linear-gradient(135deg, #0D1F38 0%, #059669 100%)': '#ffffff',
+            color: activeTab === 'optional'? '#ffffff': '#0D1F38',
             fontWeight: 900,
             fontSize: '1rem',
             cursor: 'pointer',
           }}
         >
-          🛡️ ٢. التطعيمات الإضافية الهامة الموصى بها (الروتا، المكورات، الإنفلونزا)
+  ٢. التطعيمات الإضافية الهامة الموصى بها (الروتا، المكورات، الإنفلونزا)
         </button>
       </section>
 
       {/* Mandatory Vaccines View */}
-      {activeTab === 'mandatory' && (
-        <section style={{ display: 'grid', gap: '16px', marginBottom: '24px' }}>
+      {activeTab === 'mandatory'&& (
+        <section style={{ display: 'grid', gap: '16px', marginBottom: '24px'}}>
           {calculatedMandatoryDoses.map((dose, idx) => (
             <article
               key={idx}
               className="card"
               style={{
                 borderRadius: '20px',
-                border: dose.isDueSoon ? '2.5px solid #f59e0b' : '1.5px solid #cbd5e1',
+                border: dose.isDueSoon ? '2.5px solid #f59e0b': '1.5px solid #cbd5e1',
                 padding: '20px',
-                background: dose.isPast ? '#f8fafc' : '#ffffff',
+                background: dose.isPast ? '#f8fafc': '#ffffff',
                 boxShadow: '0 6px 18px rgba(13, 31, 56, 0.05)',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <span style={{ fontSize: '1.4rem' }}>💉</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '10px'}}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px'}}>
+                  <span style={{ fontSize: '1.4rem'}}><Icon name="syringe"size={18} /></span>
                   <div>
-                    <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0f766e' }}>{dose.ageLabelAr}</span>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0f766e'}}>{dose.ageLabelAr}</span>
                     <h3 style={{ margin: '2px 0 0', color: '#0D1F38', fontSize: '1.2rem', fontWeight: 900 }}>
                       {dose.vaccineNameAr}
                     </h3>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap'}}>
                   <span
                     style={{
                       padding: '6px 14px',
                       borderRadius: '14px',
-                      background: dose.isPast ? '#e2e8f0' : dose.isDueSoon ? '#fef3c7' : '#dcfce7',
-                      color: dose.isPast ? '#475569' : dose.isDueSoon ? '#92400e' : '#166534',
+                      background: dose.isPast ? '#e2e8f0': dose.isDueSoon ? '#fef3c7': '#dcfce7',
+                      color: dose.isPast ? '#475569': dose.isDueSoon ? '#92400e': '#166534',
                       fontWeight: 900,
                       fontSize: '0.88rem',
                     }}
                   >
-                    📅 التاريخ المحسوب: {dose.formattedDate}
+ التاريخ المحسوب: {dose.formattedDate}
                   </span>
                   <button
                     type="button"
                     className="chip"
                     onClick={() => speakText(`${dose.ageLabelAr}. ${dose.vaccineNameAr}. ${dose.expectedFeverCareAr}`, lang)}
                   >
-                    🔊 استمع
+ 🔊 استمع
                   </button>
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px', marginTop: '12px' }}>
-                <div style={{ background: '#f0fdf4', borderRight: '4px solid #10b981', padding: '12px 14px', borderRadius: '12px' }}>
-                  <strong style={{ color: '#065f46', fontSize: '0.88rem', display: 'block', marginBottom: '4px' }}>
-                    🌡️ خطة التعامل مع السخونية ومكان الحقنة:
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px', marginTop: '12px'}}>
+                <div style={{ background: '#f0fdf4', borderRight: '4px solid #10b981', padding: '12px 14px', borderRadius: '12px'}}>
+                  <strong style={{ color: '#065f46', fontSize: '0.88rem', display: 'block', marginBottom: '4px'}}>
+  خطة التعامل مع السخونية ومكان الحقنة:
                   </strong>
                   <span style={{ color: '#1e293b', fontSize: '0.88rem', lineHeight: 1.6 }}>
                     {dose.expectedFeverCareAr}
                   </span>
                 </div>
 
-                <div style={{ background: '#fef2f2', borderRight: '4px solid #ef4444', padding: '12px 14px', borderRadius: '12px' }}>
-                  <strong style={{ color: '#991b1b', fontSize: '0.88rem', display: 'block', marginBottom: '4px' }}>
-                    🚨 علامات خطر غير طبيعية:
+                <div style={{ background: '#fef2f2', borderRight: '4px solid #ef4444', padding: '12px 14px', borderRadius: '12px'}}>
+                  <strong style={{ color: '#991b1b', fontSize: '0.88rem', display: 'block', marginBottom: '4px'}}>
+ علامات خطر غير طبيعية:
                   </strong>
                   <span style={{ color: '#7f1d1d', fontSize: '0.88rem', lineHeight: 1.6 }}>
                     {dose.dangerSignsAr}
@@ -342,7 +343,7 @@ export default function EgyptianVaccineTracker() {
                 </div>
               </div>
 
-              <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.84rem', color: '#475569' }}>
+              <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.84rem', color: '#475569'}}>
                 <span>طريقة الإعطاء: <b>{dose.adminRouteAr}</b></span>
                 <span style={{ color: '#0f766e', fontWeight: 800 }}>الأمراض المستهدفة: {dose.targetDiseasesAr}</span>
               </div>
@@ -352,8 +353,8 @@ export default function EgyptianVaccineTracker() {
       )}
 
       {/* Optional Vaccines View */}
-      {activeTab === 'optional' && (
-        <section style={{ display: 'grid', gap: '16px', marginBottom: '24px' }}>
+      {activeTab === 'optional'&& (
+        <section style={{ display: 'grid', gap: '16px', marginBottom: '24px'}}>
           {OPTIONAL_RECOMMENDED_VACCINES.map((op, i) => (
             <article
               key={i}
@@ -366,9 +367,9 @@ export default function EgyptianVaccineTracker() {
                 boxShadow: '0 6px 18px rgba(13, 31, 56, 0.05)',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '8px'}}>
                 <h3 style={{ margin: 0, color: '#1e40af', fontSize: '1.2rem', fontWeight: 900 }}>
-                  🛡️ {op.nameAr}
+  {op.nameAr}
                 </h3>
                 <span style={{ background: '#dbeafe', color: '#1e40af', padding: '4px 12px', borderRadius: '14px', fontSize: '0.8rem', fontWeight: 800 }}>
                   {op.recommendedAgeAr}
@@ -377,8 +378,8 @@ export default function EgyptianVaccineTracker() {
               <p style={{ margin: '0 0 10px', color: '#334155', fontSize: '0.92rem', lineHeight: 1.65 }}>
                 <b>الأمراض التي يقي منها:</b> {op.diseasesAr}
               </p>
-              <div style={{ background: '#eff6ff', padding: '10px 14px', borderRadius: '12px', border: '1px solid #bfdbfe', fontSize: '0.88rem', color: '#1e3a8a' }}>
-                💡 <b>لماذا يُوصى به بشدة؟</b> {op.whyCrucialAr}
+              <div style={{ background: '#eff6ff', padding: '10px 14px', borderRadius: '12px', border: '1px solid #bfdbfe', fontSize: '0.88rem', color: '#1e3a8a'}}>
+ <b>لماذا يُوصى به بشدة؟</b> {op.whyCrucialAr}
               </div>
             </article>
           ))}
@@ -396,12 +397,12 @@ export default function EgyptianVaccineTracker() {
           marginBottom: '20px',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px'}}>
           <div>
-            <h3 style={{ margin: '0 0 4px', fontSize: '1.15rem', fontWeight: 900, color: '#fde047' }}>
-              ⚖️ طفلك سخن بعد التطعيم؟ احسبي جرعة السيتال والباراسيتامول بدقة!
+            <h3 style={{ margin: '0 0 4px', fontSize: '1.15rem', fontWeight: 900, color: '#fde047'}}>
+  طفلك سخن بعد التطعيم؟ احسبي جرعة السيتال والباراسيتامول بدقة!
             </h3>
-            <p style={{ margin: 0, color: '#cbd5e1', fontSize: '0.9rem' }}>
+            <p style={{ margin: 0, color: '#cbd5e1', fontSize: '0.9rem'}}>
               ممنوع إعطاء خافض حرارة بالبركة؛ استخدمي حاسبة دوايا لحساب الجرعة بالسنتي (مل) بالسرنجة الفموية حسب وزن طفلك بدقة.
             </p>
           </div>
@@ -417,7 +418,7 @@ export default function EgyptianVaccineTracker() {
               padding: '10px 18px',
             }}
           >
-            ⚖️ افتحي حاسبة جرعات الأطفال بالوزن ←
+  افتحي حاسبة جرعات الأطفال بالوزن ←
           </Link>
         </div>
       </section>

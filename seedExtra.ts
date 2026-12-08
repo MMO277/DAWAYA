@@ -6,7 +6,7 @@ import type { Bi, Brand, Source } from './types';
  * (amoxicillin, amoxicillin/clavulanic acid, azithromycin): every one of the 14 text fields is filled in
  * Arabic and English, with brands and an official source.
  * Each record is written in the app author's own words from ONE official MedlinePlus patient page
- * that was opened and read on the "accessed" date. All are saved as DRAFT: nothing is approved until a
+ * that was opened and read on the "accessed"date. All are saved as DRAFT: nothing is approved until a
  * qualified reviewer checks it. The Arabic text is an AI translation and must be checked.
  * Milligram doses, strengths and age limits that the page does not state are left out on purpose.
  */
@@ -14,7 +14,7 @@ const b = (en: string, ar: string): Bi => ({ en, ar });
 const NOTE =
   '[STARTER] Summarised in own words from the MedlinePlus patient page (read on the accessed date). Arabic is an AI translation: needs review. Milligram doses, strengths and age limits are NOT in this source and must be added from the official label. NOT yet reviewed by a clinician.';
 const NOTE_BRANDS =
-  ' Brand names listed are the US names shown on the source page; add local (Egyptian) brands, manufacturers and barcodes only from an official local source.';
+  'Brand names listed are the US names shown on the source page; add local (Egyptian) brands, manufacturers and barcodes only from an official local source.';
 const ACCESSED = '2026-10-10';
 const PUBLISHER = 'National Library of Medicine (MedlinePlus); content from ASHP AHFS Patient Medication Information';
 const src = (name: string, id: string, updated: string): Source => ({
@@ -154,7 +154,7 @@ const LEVOFLOXACIN: SeedItem = {
   },
   brands: [brand('a697040', 'Levaquin (no longer marketed in the US)')],
   sources: [src('Levofloxacin', 'a697040', '2026-08-15')],
-  notes: NOTE + NOTE_BRANDS + ' The source page starts with an IMPORTANT WARNING (tendons, nerves, brain/nervous system, myasthenia gravis): the reviewer must check this record against the official label with extra care.',
+  notes: NOTE + NOTE_BRANDS + 'The source page starts with an IMPORTANT WARNING (tendons, nerves, brain/nervous system, myasthenia gravis): the reviewer must check this record against the official label with extra care.',
 };
 
 const CLARITHROMYCIN: SeedItem = {
@@ -172,7 +172,7 @@ const CLARITHROMYCIN: SeedItem = {
       `الأشكال: قرص وقرص ممتد المفعول (طويل الأمد) ومعلّق سائل يُؤخذ بالفم. ${STR_AR}`,
     ),
     approvedUses: b(
-      `Treats certain infections caused by bacteria. It is also used to treat and prevent disseminated Mycobacterium avium complex (MAC) infection, a lung infection in people with a weakened immune system, and to get rid of H. pylori, a bacterium that causes ulcers. Sometimes it is used for Lyme disease, cryptosporidiosis, cat scratch disease, Legionnaires' disease and whooping cough, and to prevent heart infection around dental or other procedures. It does not work for colds, flu, or other viral infections.${USES_NOTE_EN}`,
+      `Treats certain infections caused by bacteria. It is also used to treat and prevent disseminated Mycobacterium avium complex (MAC) infection, a lung infection in people with a weakened immune system, and to get rid of H. pylori, a bacterium that causes ulcers. Sometimes it is used for Lyme disease, cryptosporidiosis, cat scratch disease, Legionnaires'disease and whooping cough, and to prevent heart infection around dental or other procedures. It does not work for colds, flu, or other viral infections.${USES_NOTE_EN}`,
       `يُستخدم لعلاج بعض العدوى التي تسببها البكتيريا، ولعلاج عدوى المركّب المتفطر الطائري (MAC) والوقاية منها وهي عدوى رئوية عند ضعاف المناعة، وللقضاء على بكتيريا المعدة (H. pylori) المسببة للقرحة. ويُستخدم أحيانًا لمرض لايم والإسهال الناتج عن الكريبتوسبوريديوم ومرض خدش القط ومرض الفيلق والسعال الديكي، وللوقاية من التهاب القلب حول إجراءات الأسنان وغيرها. ولا يعمل ضد نزلات البرد أو الإنفلونزا أو العدوى الفيروسية الأخرى.${USES_NOTE_AR}`,
     ),
     ageRestrictions: b(
@@ -210,7 +210,7 @@ const CLARITHROMYCIN: SeedItem = {
   },
   brands: [brand('a692005', 'Biaxin (no longer marketed in the US)')],
   sources: [src('Clarithromycin', 'a692005', '2026-05-15')],
-  notes: NOTE + NOTE_BRANDS + ' Several medicines must not be combined with clarithromycin: the reviewer should add the exact interaction list from the official label.',
+  notes: NOTE + NOTE_BRANDS + 'Several medicines must not be combined with clarithromycin: the reviewer should add the exact interaction list from the official label.',
 };
 
 const PENICILLIN_V: SeedItem = {
@@ -268,7 +268,7 @@ const PENICILLIN_V: SeedItem = {
     brand('a685015', `${n} (no longer marketed in the US)`),
   ),
   sources: [src('Penicillin V Potassium', 'a685015', '2026-04-15')],
-  notes: NOTE + NOTE_BRANDS + ' All brand names shown on the source page are marked there as no longer on the market: add current local brands only from an official local source.',
+  notes: NOTE + NOTE_BRANDS + 'All brand names shown on the source page are marked there as no longer on the market: add current local brands only from an official local source.',
 };
 
 export const EXTRA: SeedItem[] = [

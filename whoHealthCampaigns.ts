@@ -173,7 +173,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
       '3⃣ المشي 30 دقيقة يومياً يدعم مناعة الجسم الطبيعية.',
     ],
     tipsEn: ['1. Annual screening saves lives.', '2. Quit smoking & limit processed meats.', '3. Walk 30 min daily.'],
-    icon: '🎗️', targetRoute: '/clinics', ctaAr: 'تصفح العيادات التخصصية ←', ctaEn: 'Browse Clinics →',
+    icon: '🎗', targetRoute: '/clinics', ctaAr: 'تصفح العيادات التخصصية ←', ctaEn: 'Browse Clinics →',
     iconName: 'heartPulse',
     accentColor: '#7c3aed', heroGradient: 'linear-gradient(145deg, #2e1065 0%, #5b21b6 52%, #7c3aed 100%)',
   },
@@ -413,7 +413,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
       '3⃣ راجع تحاليل إنزيمات الكبد (ALT / AST) عبر قارئ التحاليل.',
     ],
     tipsEn: ['1. Cap paracetamol under 2g/day if liver impaired.', '2. Avoid unverified weight-loss herbs.', '3. Check ALT/AST via Lab Decoder.'],
-    icon: '🛡️', targetRoute: '/lab-clinic', ctaAr: 'افتح عيادة قراءة التحاليل ←', ctaEn: 'Open Lab Decoder →',
+    icon: '🛡', targetRoute: '/lab-clinic', ctaAr: 'افتح عيادة قراءة التحاليل ←', ctaEn: 'Open Lab Decoder →',
     iconName: 'shieldCheck',
     accentColor: '#0d9488', heroGradient: 'linear-gradient(145deg, #0f172a 0%, #0f766e 52%, #14b8a6 100%)',
   },
@@ -509,7 +509,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
       '3⃣ في حالة ثقل منتصف الصدر الممتد للكتف الشمال، اتصل بالطوارئ 123 فوراً.',
     ],
     tipsEn: ['1. Never mix anticoagulants with NSAIDs.', '2. Cut salt & walk 30 min daily.', '3. Call 123 for central radiating chest pressure.'],
-    icon: '❤️', targetRoute: '/chronic-clinic', ctaAr: 'افتح عيادة القلب والباطنة ←', ctaEn: 'Open Heart Clinic →',
+    icon: '❤', targetRoute: '/chronic-clinic', ctaAr: 'افتح عيادة القلب والباطنة ←', ctaEn: 'Open Heart Clinic →',
     iconName: 'heartPulse',
     accentColor: '#dc2626', heroGradient: 'linear-gradient(145deg, #450a0a 0%, #991b1b 52%, #dc2626 100%)',
   },
@@ -581,7 +581,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
       '3⃣ افصل سيبروفلوكساسين وتافانيك عن اللبن والجبنة بساعتين.',
     ],
     tipsEn: ['1. Colds/flu are viral.', '2. Complete the full prescribed course.', '3. Separate quinolones from dairy by 2h.'],
-    icon: '🛡️', targetRoute: '/awareness-week', ctaAr: 'افتح صفحة الحملة ←', ctaEn: 'Open Campaign →',
+    icon: '🛡', targetRoute: '/awareness-week', ctaAr: 'افتح صفحة الحملة ←', ctaEn: 'Open Campaign →',
     iconName: 'shieldCheck',
     accentColor: '#0d9488', heroGradient: 'linear-gradient(145deg, #0f172a 0%, #115e59 52%, #0d9488 100%)',
   },
@@ -639,14 +639,14 @@ export function getLocalVisibilityConfig(): DawayaSiteVisibilityConfig {
     if (!raw) return DEFAULT_VISIBILITY;
     const parsed = JSON.parse(raw);
     return {
-      campaignMode: typeof parsed.campaignMode === 'string' ? parsed.campaignMode : 'auto',
+      campaignMode: typeof parsed.campaignMode === 'string'? parsed.campaignMode : 'auto',
       showAntibioticLegacySections: Boolean(parsed.showAntibioticLegacySections),
       showSurveySection: Boolean(parsed.showSurveySection),
       showVillagePharmaciesShortcut: Boolean(parsed.showVillagePharmaciesShortcut),
       showPharmacySubscriptions: Boolean(parsed.showPharmacySubscriptions),
       showUserSubscriptions: Boolean(parsed.showUserSubscriptions),
-      vodafoneCashNumber: typeof parsed.vodafoneCashNumber === 'string' ? parsed.vodafoneCashNumber.trim() : '',
-      instaPayHandle: typeof parsed.instaPayHandle === 'string' ? parsed.instaPayHandle.trim() : '',
+      vodafoneCashNumber: typeof parsed.vodafoneCashNumber === 'string'? parsed.vodafoneCashNumber.trim() : '',
+      instaPayHandle: typeof parsed.instaPayHandle === 'string'? parsed.instaPayHandle.trim() : '',
     };
   } catch {
     return DEFAULT_VISIBILITY;
@@ -727,14 +727,14 @@ export function useWhoCampaignAndVisibility() {
           if (cancelled || !snap.exists()) return;
           const data = snap.data();
           const merged: DawayaSiteVisibilityConfig = {
-            campaignMode: typeof data.campaignMode === 'string' ? data.campaignMode : 'auto',
+            campaignMode: typeof data.campaignMode === 'string'? data.campaignMode : 'auto',
             showAntibioticLegacySections: Boolean(data.showAntibioticLegacySections),
             showSurveySection: Boolean(data.showSurveySection),
             showVillagePharmaciesShortcut: Boolean(data.showVillagePharmaciesShortcut),
             showPharmacySubscriptions: Boolean(data.showPharmacySubscriptions),
             showUserSubscriptions: Boolean(data.showUserSubscriptions),
-            vodafoneCashNumber: typeof data.vodafoneCashNumber === 'string' ? data.vodafoneCashNumber.trim() : '',
-            instaPayHandle: typeof data.instaPayHandle === 'string' ? data.instaPayHandle.trim() : '',
+            vodafoneCashNumber: typeof data.vodafoneCashNumber === 'string'? data.vodafoneCashNumber.trim() : '',
+            instaPayHandle: typeof data.instaPayHandle === 'string'? data.instaPayHandle.trim() : '',
           };
           setConfig(merged);
           try {
@@ -754,7 +754,7 @@ export function useWhoCampaignAndVisibility() {
   const activeCampaign = resolveActiveWhoCampaign(config.campaignMode);
   // If we are in auto mode and activeCampaign is a Hijri occasion (like Ramadan), also check if today is a Gregorian WHO health day so both can be celebrated!
   const secondaryWhoCampaign = (() => {
-    if (config.campaignMode !== 'auto' || !activeCampaign?.hijriMonth) return null;
+    if (config.campaignMode !== 'auto'|| !activeCampaign?.hijriMonth) return null;
     const now = new Date();
     const m = now.getMonth() + 1;
     const d = now.getDate();

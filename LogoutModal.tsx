@@ -10,8 +10,8 @@ import {
 } from './logoutAudio';
 
 const prefersReducedMotion = (): boolean =>
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia === 'function' &&
+  typeof window !== 'undefined'&&
+  typeof window.matchMedia === 'function'&&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 interface LogoutModalProps {
@@ -29,7 +29,7 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
   const isAr = lang === 'ar';
 
   const [soundOn, setSoundOn] = useState<boolean>(() => isSoundEnabled());
-  const [stage, setStage] = useState<'animating' | 'success' | 'error'>('animating');
+  const [stage, setStage] = useState<'animating'| 'success'| 'error'>('animating');
   const [sceneIndex, setSceneIndex] = useState<1 | 2 | 3 | 4>(1);
   const [fadingOut, setFadingOut] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>('');
@@ -261,7 +261,7 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
 
   const statusText =
     stage === 'error'
-      ? errorMessage || (isAr ? 'تعذر تسجيل الخروج' : 'Logout Failed')
+      ? errorMessage || (isAr ? 'تعذر تسجيل الخروج': 'Logout Failed')
       : sceneIndex === 4 || stage === 'success'
       ? isAr
         ? 'تم تسجيل الخروج بنجاح! نراك قريباً'
@@ -272,20 +272,20 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
 
   const dialogLabelProps =
     stage === 'error'
-      ? { 'aria-labelledby': 'logout-title' }
-      : { 'aria-label': isAr ? 'تسجيل الخروج' : 'Logging out' };
+      ? { 'aria-labelledby': 'logout-title'}
+      : { 'aria-label': isAr ? 'تسجيل الخروج': 'Logging out'};
 
   return (
     <div
-      className={`logout-backdrop${fadingOut ? ' is-fading-out' : ''}`}
+      className={`logout-backdrop${fadingOut ? 'is-fading-out': ''}`}
       role="dialog"
       aria-modal="true"
       {...dialogLabelProps}
       ref={modalRef}
     >
       {/* Screen-reader-only status (nothing visible around the scene) */}
-      <p className="logout-sr-only" role="status" aria-live="polite">
-        {stage === 'error' ? '' : statusText}
+      <p className="logout-sr-only"role="status"aria-live="polite">
+        {stage === 'error'? '': statusText}
       </p>
 
       {/* Icon-only, unobtrusive controls (keyboard: Esc also skips) */}
@@ -305,14 +305,14 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
               : 'Enable cartoon sound'
           }
         >
-          <span aria-hidden="true">{soundOn ? '🔊' : '🔇'}</span>
+ <span aria-hidden="true">{soundOn ? '🔊': '🔇'}</span>
         </button>
         <button
           type="button"
           ref={skipBtnRef}
           className="logout-icon-btn"
           onClick={handleSkip}
-          aria-label={isAr ? 'تخطي الرسوم المتحركة' : 'Skip animation'}
+          aria-label={isAr ? 'تخطي الرسوم المتحركة': 'Skip animation'}
         >
           <span aria-hidden="true">⏩</span>
         </button>
@@ -320,7 +320,7 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
 
       <div className="logout-scene">
         {/* 2D Cartoon Stage: Two Characters, Door & Glowing Cyan Abyss */}
-        <div className={`logout-stage${!isReduced ? ' logout-animated' : ''}`}>
+        <div className={`logout-stage${!isReduced ? 'logout-animated': ''}`}>
           <svg
             className="logout-stage-svg"
             viewBox="0 0 380 225"
@@ -329,43 +329,43 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
           >
             <defs>
               {/* Deep Abyss Vortex Gradient */}
-              <radialGradient id="abyssGrad" cx="50%" cy="55%" r="60%">
-                <stop offset="0%" stopColor="#010508" />
-                <stop offset="55%" stopColor="#041c28" />
-                <stop offset="85%" stopColor="#0a4f63" />
-                <stop offset="100%" stopColor="#17b8c4" stopOpacity="0.65" />
+              <radialGradient id="abyssGrad"cx="50%"cy="55%"r="60%">
+                <stop offset="0%"stopColor="#010508"/>
+                <stop offset="55%"stopColor="#041c28"/>
+                <stop offset="85%"stopColor="#0a4f63"/>
+                <stop offset="100%"stopColor="#17b8c4"stopOpacity="0.65"/>
               </radialGradient>
 
               {/* Door Leaf Gradient */}
-              <linearGradient id="doorLeafGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#0f4c64" />
-                <stop offset="100%" stopColor="#082838" />
+              <linearGradient id="doorLeafGrad"x1="0"y1="0"x2="1"y2="1">
+                <stop offset="0%"stopColor="#0f4c64"/>
+                <stop offset="100%"stopColor="#082838"/>
               </linearGradient>
 
               {/* Light spilling from the open doorway onto the floor */}
-              <linearGradient id="spillGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.32" />
-                <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+              <linearGradient id="spillGrad"x1="0"y1="0"x2="0"y2="1">
+                <stop offset="0%"stopColor="#22d3ee"stopOpacity="0.32"/>
+                <stop offset="100%"stopColor="#22d3ee"stopOpacity="0"/>
               </linearGradient>
 
               {/* Clip path for inside the open doorway (x=216..298, y=36..188) */}
               <clipPath id="doorwayClip">
-                <rect x="216" y="36" width="82" height="152" rx="4" />
+                <rect x="216"y="36"width="82"height="152"rx="4"/>
               </clipPath>
             </defs>
 
             {/* Background Corridor Wall & Floor Perspective */}
-            <rect x="0" y="0" width="380" height="188" fill="rgba(6, 26, 38, 0.55)" />
-            <path d="M0 188 H380 V225 H0 Z" fill="rgba(4, 17, 26, 0.85)" />
-            <line x1="0" y1="188" x2="380" y2="188" stroke="#17b8c4" strokeWidth="2" strokeOpacity="0.45" />
+            <rect x="0"y="0"width="380"height="188"fill="rgba(6, 26, 38, 0.55)"/>
+            <path d="M0 188 H380 V225 H0 Z"fill="rgba(4, 17, 26, 0.85)"/>
+            <line x1="0"y1="188"x2="380"y2="188"stroke="#17b8c4"strokeWidth="2"strokeOpacity="0.45"/>
 
             {/* Subtle perspective floor tiles */}
-            <line x1="45" y1="188" x2="15" y2="225" stroke="#17b8c4" strokeWidth="1" strokeOpacity="0.18" />
-            <line x1="125" y1="188" x2="110" y2="225" stroke="#17b8c4" strokeWidth="1" strokeOpacity="0.18" />
-            <line x1="210" y1="188" x2="210" y2="225" stroke="#17b8c4" strokeWidth="1" strokeOpacity="0.22" />
-            <line x1="305" y1="188" x2="325" y2="225" stroke="#17b8c4" strokeWidth="1" strokeOpacity="0.18" />
+            <line x1="45"y1="188"x2="15"y2="225"stroke="#17b8c4"strokeWidth="1"strokeOpacity="0.18"/>
+            <line x1="125"y1="188"x2="110"y2="225"stroke="#17b8c4"strokeWidth="1"strokeOpacity="0.18"/>
+            <line x1="210"y1="188"x2="210"y2="225"stroke="#17b8c4"strokeWidth="1"strokeOpacity="0.22"/>
+            <line x1="305"y1="188"x2="325"y2="225"stroke="#17b8c4"strokeWidth="1"strokeOpacity="0.18"/>
 
-            <path className="doorway-light-spill" d="M216 188 H298 L336 225 H182 Z" fill="url(#spillGrad)" />
+            <path className="doorway-light-spill"d="M216 188 H298 L336 225 H182 Z"fill="url(#spillGrad)"/>
 
             {/* ── THE DOORWAY & DEEP CYAN ABYSS (x=212..302, y=32..188) ── */}
             {/* Outer Doorframe with subtle cyan glow */}
@@ -383,7 +383,7 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
 
             {/* Inside the Doorway: Deep Abyss & Concentric Cyan Depth Rings */}
             <g clipPath="url(#doorwayClip)">
-              <rect x="216" y="36" width="82" height="152" fill="url(#abyssGrad)" />
+              <rect x="216"y="36"width="82"height="152"fill="url(#abyssGrad)"/>
 
               <g className="abyss-portal-glow">
                 {/* Concentric depth rings pulling into the abyss */}
@@ -419,19 +419,19 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
                   fill="none"
                 />
                 {/* Deep dark abyss core */}
-                <ellipse cx="257" cy="136" rx="18" ry="26" fill="#010407" />
+                <ellipse cx="257"cy="136"rx="18"ry="26"fill="#010407"/>
               </g>
 
               {/* Falling Cyan Particles & Speed Lines inside the Abyss */}
               <g className="abyss-particles">
-                <circle cx="232" cy="72" r="2.2" fill="#5eead4" />
-                <circle cx="278" cy="86" r="1.8" fill="#22d3ee" />
-                <circle cx="246" cy="112" r="2.5" fill="#99f6e4" />
-                <circle cx="268" cy="138" r="2" fill="#22d3ee" />
-                <circle cx="238" cy="154" r="1.6" fill="#5eead4" />
-                <line x1="236" y1="54" x2="236" y2="82" stroke="#22d3ee" strokeWidth="1.4" strokeLinecap="round" strokeOpacity="0.65" />
-                <line x1="274" y1="66" x2="274" y2="98" stroke="#5eead4" strokeWidth="1.4" strokeLinecap="round" strokeOpacity="0.65" />
-                <line x1="254" y1="48" x2="254" y2="76" stroke="#99f6e4" strokeWidth="1.2" strokeLinecap="round" strokeOpacity="0.5" />
+                <circle cx="232"cy="72"r="2.2"fill="#5eead4"/>
+                <circle cx="278"cy="86"r="1.8"fill="#22d3ee"/>
+                <circle cx="246"cy="112"r="2.5"fill="#99f6e4"/>
+                <circle cx="268"cy="138"r="2"fill="#22d3ee"/>
+                <circle cx="238"cy="154"r="1.6"fill="#5eead4"/>
+                <line x1="236"y1="54"x2="236"y2="82"stroke="#22d3ee"strokeWidth="1.4"strokeLinecap="round"strokeOpacity="0.65"/>
+                <line x1="274"y1="66"x2="274"y2="98"stroke="#5eead4"strokeWidth="1.4"strokeLinecap="round"strokeOpacity="0.65"/>
+                <line x1="254"y1="48"x2="254"y2="76"stroke="#99f6e4"strokeWidth="1.2"strokeLinecap="round"strokeOpacity="0.5"/>
               </g>
 
               {/* Distant Twinkle Star when Character 1 disappears into the abyss */}
@@ -440,14 +440,14 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
                   d="M258 134 L261 143 L270 146 L261 149 L258 158 L255 149 L246 146 L255 143 Z"
                   fill="#5eead4"
                 />
-                <circle cx="258" cy="146" r="3" fill="#ffffff" />
+                <circle cx="258"cy="146"r="3"fill="#ffffff"/>
               </g>
             </g>
 
             {/* Ground shadows live outside the character groups so they stay on the floor
                 (they don't rotate or fall with the characters) */}
-            <ellipse className="char1-shadow" cx="165" cy="187" rx="22" ry="5" fill="rgba(0,0,0,0.38)" />
-            <ellipse className="char2-shadow" cx="95" cy="187" rx="22" ry="5" fill="rgba(0,0,0,0.38)" />
+            <ellipse className="char1-shadow"cx="165"cy="187"rx="22"ry="5"fill="rgba(0,0,0,0.38)"/>
+            <ellipse className="char2-shadow"cx="95"cy="187"rx="22"ry="5"fill="rgba(0,0,0,0.38)"/>
 
             {/* ── CHARACTER 1: THE HERO CAPSULE PILL (Approaches, gets pushed & falls into abyss) ── */}
             <g className="char1-group">
@@ -459,7 +459,7 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
                 strokeLinecap="round"
                 fill="none"
               />
-              <circle cx="131" cy="156" r="5" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.5" />
+              <circle cx="131"cy="156"r="5"fill="#ffffff"stroke="#94a3b8"strokeWidth="1.5"/>
 
               {/* Capsule Body: White lower half + Cyan upper half */}
               <path
@@ -474,7 +474,7 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
                 stroke="#0e7490"
                 strokeWidth="2.2"
               />
-              <line x1="143" y1="142" x2="187" y2="142" stroke="#0e7490" strokeWidth="2" opacity="0.45" />
+              <line x1="143"y1="142"x2="187"y2="142"stroke="#0e7490"strokeWidth="2"opacity="0.45"/>
               {/* Gloss highlight */}
               <path
                 d="M150 108 C150 108 154 103 164 103"
@@ -486,30 +486,30 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
 
               {/* Calm Face (Scene 1) */}
               <g className="char1-face-calm">
-                <ellipse cx="158" cy="124" rx="3.8" ry="5" fill="#0f172a" />
-                <ellipse cx="173" cy="124" rx="3.8" ry="5" fill="#0f172a" />
-                <circle cx="159.2" cy="122.2" r="1.5" fill="#ffffff" />
-                <circle cx="174.2" cy="122.2" r="1.5" fill="#ffffff" />
-                <path d="M159 133 C162 137 169 137 172 133" stroke="#0f172a" strokeWidth="2" strokeLinecap="round" />
+                <ellipse cx="158"cy="124"rx="3.8"ry="5"fill="#0f172a"/>
+                <ellipse cx="173"cy="124"rx="3.8"ry="5"fill="#0f172a"/>
+                <circle cx="159.2"cy="122.2"r="1.5"fill="#ffffff"/>
+                <circle cx="174.2"cy="122.2"r="1.5"fill="#ffffff"/>
+                <path d="M159 133 C162 137 169 137 172 133"stroke="#0f172a"strokeWidth="2"strokeLinecap="round"/>
               </g>
 
               {/* Exaggerated Surprised Face (Scene 2 & 3) */}
               <g className="char1-face-shock">
-                <ellipse cx="157" cy="122" rx="6" ry="7.5" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
-                <ellipse cx="174" cy="122" rx="6" ry="7.5" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
-                <circle cx="158" cy="122" r="2.2" fill="#0f172a" />
-                <circle cx="175" cy="122" r="2.2" fill="#0f172a" />
+                <ellipse cx="157"cy="122"rx="6"ry="7.5"fill="#ffffff"stroke="#0f172a"strokeWidth="1.8"/>
+                <ellipse cx="174"cy="122"rx="6"ry="7.5"fill="#ffffff"stroke="#0f172a"strokeWidth="1.8"/>
+                <circle cx="158"cy="122"r="2.2"fill="#0f172a"/>
+                <circle cx="175"cy="122"r="2.2"fill="#0f172a"/>
                 {/* Raised shocked eyebrows */}
-                <path d="M150 111 Q157 106 163 111" stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" fill="none" />
-                <path d="M168 111 Q174 106 181 111" stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+                <path d="M150 111 Q157 106 163 111"stroke="#0f172a"strokeWidth="2.2"strokeLinecap="round"fill="none"/>
+                <path d="M168 111 Q174 106 181 111"stroke="#0f172a"strokeWidth="2.2"strokeLinecap="round"fill="none"/>
                 {/* Big surprised O mouth */}
-                <ellipse cx="166" cy="135" rx="4.8" ry="6.2" fill="#0f172a" stroke="#ffffff" strokeWidth="1" />
+                <ellipse cx="166"cy="135"rx="4.8"ry="6.2"fill="#0f172a"stroke="#ffffff"strokeWidth="1"/>
               </g>
 
               {/* Exclamation Shock Badge Above Character 1 */}
               <g className="char1-shock-badge">
-                <rect x="151" y="68" width="28" height="22" rx="7" fill="#ef4444" />
-                <text x="165" y="84" textAnchor="middle" fill="#ffffff" fontSize="15" fontWeight="900">
+                <rect x="151"y="68"width="28"height="22"rx="7"fill="#ef4444"/>
+                <text x="165"y="84"textAnchor="middle"fill="#ffffff"fontSize="15"fontWeight="900">
                   !!
                 </text>
               </g>
@@ -523,18 +523,18 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
                   strokeLinecap="round"
                   fill="none"
                 />
-                <circle cx="212" cy="130" r="5.2" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.5" />
+                <circle cx="212"cy="130"r="5.2"fill="#ffffff"stroke="#94a3b8"strokeWidth="1.5"/>
               </g>
 
               {/* Cartoon Red Sneakers */}
-              <ellipse cx="156" cy="185" rx="7.5" ry="4.5" fill="#ef4444" />
-              <ellipse cx="174" cy="185" rx="7.5" ry="4.5" fill="#ef4444" />
+              <ellipse cx="156"cy="185"rx="7.5"ry="4.5"fill="#ef4444"/>
+              <ellipse cx="174"cy="185"rx="7.5"ry="4.5"fill="#ef4444"/>
             </g>
 
             {/* ── PLAYFUL PUSH IMPACT BURST ("BOOP!") ── */}
             <g className="push-impact-burst">
-              <circle cx="142" cy="145" r="14" stroke="#fbbf24" strokeWidth="2.5" strokeDasharray="4 4" fill="rgba(251, 191, 36, 0.2)" />
-              <path d="M126 135 L118 128 M126 155 L116 162 M135 126 L132 116" stroke="#fbbf24" strokeWidth="2.2" strokeLinecap="round" />
+              <circle cx="142"cy="145"r="14"stroke="#fbbf24"strokeWidth="2.5"strokeDasharray="4 4"fill="rgba(251, 191, 36, 0.2)"/>
+              <path d="M126 135 L118 128 M126 155 L116 162 M135 126 L132 116"stroke="#fbbf24"strokeWidth="2.2"strokeLinecap="round"/>
             </g>
 
             {/* ── CHARACTER 2: CHEEKY GOLDEN TABLET BUDDY (Sneaks up, pushes, peers into abyss & closes door) ── */}
@@ -549,7 +549,7 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
                 strokeWidth="2.5"
               />
               {/* Inner tablet score line & shine */}
-              <path d="M77 138 Q95 130 113 138" stroke="#fef3c7" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.75" />
+              <path d="M77 138 Q95 130 113 138"stroke="#fef3c7"strokeWidth="3"strokeLinecap="round"fill="none"opacity="0.75"/>
 
               {/* Cute Teal Pharmacist/Doctor Cap on Character 2 */}
               <path
@@ -558,16 +558,16 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
                 stroke="#0e7490"
                 strokeWidth="2"
               />
-              <rect x="82" y="127" width="32" height="5" rx="2.5" fill="#22d3ee" />
+              <rect x="82"y="127"width="32"height="5"rx="2.5"fill="#22d3ee"/>
 
               {/* Mischievous Expressive Eyes & Playful Grin */}
-              <ellipse cx="88" cy="147" rx="3.6" ry="4.8" fill="#0f172a" />
-              <ellipse cx="104" cy="147" rx="3.6" ry="4.8" fill="#0f172a" />
-              <circle cx="89.2" cy="145.5" r="1.4" fill="#ffffff" />
-              <circle cx="105.2" cy="145.5" r="1.4" fill="#ffffff" />
+              <ellipse cx="88"cy="147"rx="3.6"ry="4.8"fill="#0f172a"/>
+              <ellipse cx="104"cy="147"rx="3.6"ry="4.8"fill="#0f172a"/>
+              <circle cx="89.2"cy="145.5"r="1.4"fill="#ffffff"/>
+              <circle cx="105.2"cy="145.5"r="1.4"fill="#ffffff"/>
               {/* Cheeky angled eyebrows */}
-              <path d="M82 139 L93 142" stroke="#78350f" strokeWidth="2.2" strokeLinecap="round" />
-              <path d="M110 139 L99 142" stroke="#78350f" strokeWidth="2.2" strokeLinecap="round" />
+              <path d="M82 139 L93 142"stroke="#78350f"strokeWidth="2.2"strokeLinecap="round"/>
+              <path d="M110 139 L99 142"stroke="#78350f"strokeWidth="2.2"strokeLinecap="round"/>
               {/* Playful cat-like grin */}
               <path
                 d="M87 157 Q96 165 105 157"
@@ -586,12 +586,12 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
                   strokeLinecap="round"
                   fill="none"
                 />
-                <circle cx="139" cy="144" r="5.5" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
+                <circle cx="139"cy="144"r="5.5"fill="#ffffff"stroke="#cbd5e1"strokeWidth="1.5"/>
               </g>
 
               {/* Character 2 Navy Sneakers */}
-              <ellipse cx="86" cy="184" rx="7.5" ry="4.5" fill="#0ea5e9" />
-              <ellipse cx="104" cy="184" rx="7.5" ry="4.5" fill="#0ea5e9" />
+              <ellipse cx="86"cy="184"rx="7.5"ry="4.5"fill="#0ea5e9"/>
+              <ellipse cx="104"cy="184"rx="7.5"ry="4.5"fill="#0ea5e9"/>
             </g>
 
             {/* ── ANIMATED DOOR LEAF (Swings open in Scene 1, swings closed in Scene 4) ── */}
@@ -643,12 +643,12 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
         </div>
 
         {/* Error recovery: kept as authentication feedback; only shown on failure */}
-        {stage === 'error' && (
+        {stage === 'error'&& (
           <div className="logout-card logout-error-panel">
-            <h3 id="logout-title" className="logout-title">
-              {isAr ? 'تعذر تسجيل الخروج' : 'Logout Failed'}
+            <h3 id="logout-title"className="logout-title">
+              {isAr ? 'تعذر تسجيل الخروج': 'Logout Failed'}
             </h3>
-            <p className="logout-subtitle" role="alert">
+            <p className="logout-subtitle"role="alert">
               {errorMessage ||
                 (isAr
                   ? 'حدث خطأ غير متوقع أثناء تسجيل الخروج. يُرجى التحقق من اتصالك بالإنترنت.'
@@ -661,7 +661,7 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
                 onClick={handleRetry}
                 disabled={busy}
               >
-                🔄 {isAr ? 'إعادة المحاولة' : 'Try Again'}
+ {isAr ? 'إعادة المحاولة': 'Try Again'}
               </button>
               <button
                 type="button"
@@ -669,7 +669,7 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
                 onClick={handleCancel}
                 disabled={busy}
               >
-                {isAr ? 'إلغاء' : 'Cancel'}
+                {isAr ? 'إلغاء': 'Cancel'}
               </button>
             </div>
           </div>

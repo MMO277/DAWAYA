@@ -8,14 +8,14 @@
  *   2. Drug Monograph Seed (`seedData.ts`) & shared text normalization (`search.ts`)
  *   3. Allergy Checker & Beta-Lactam Cross-Reactivity Engine (`allergyData.ts`)
  *   4. Drug–Drug, Supplement & Food Interaction Engine (`interactionsData.ts`)
- *   5. Patient Health Profile (`UserHealthProfile` from `allergyData.ts`)
+ *   5. Patient Health Profile (`UserHealthProfile`from `allergyData.ts`)
  *
  * Clinical Decision Support Principles:
  * - Deterministic rules only; never fabricates sources, dates, interactions, or clinical facts.
  * - Never infers an active ingredient solely from a look-alike trade name.
  * - Distinguishes compositionally/clinically non-equivalent products (combination vs single ingredient, different strengths, forms, or routes).
- * - Explicitly reports `incomplete_check` / `unable_to_verify` states when identity or data sources are unavailable.
- * - "No alerts found" never implies a prescription is guaranteed safe.
+ * - Explicitly reports `incomplete_check`/ `unable_to_verify`states when identity or data sources are unavailable.
+ * - "No alerts found"never implies a prescription is guaranteed safe.
  */
 
 import { Bi, Source } from './types';
@@ -50,7 +50,7 @@ import {
   findInteractionRule,
 } from './interactionsData';
 
-export type SafetyFindingSeverity = 'urgent' | 'warning' | 'caution' | 'info';
+export type SafetyFindingSeverity = 'urgent'| 'warning'| 'caution'| 'info';
 
 export type SafetyFindingType =
   | 'duplicate_ingredient'
@@ -88,7 +88,7 @@ export interface SafetyFinding {
   source: SafetyFindingSource;
   dataCompleteness: {
     isComplete: boolean;
-    status: 'verified' | 'partial' | 'unable_to_verify';
+    status: 'verified'| 'partial'| 'unable_to_verify';
     uncertaintyNote: Bi;
   };
 }
@@ -103,7 +103,7 @@ export interface MedicationInputItem {
   prescribedDose?: string;
   dosageForm?: string;
   route?: string;
-  sourceType?: 'prescription' | 'profile_active' | 'manual_check' | 'co_medication';
+  sourceType?: 'prescription'| 'profile_active'| 'manual_check'| 'co_medication';
 }
 
 export type MedicationResolutionStatus =
@@ -115,8 +115,8 @@ export type MedicationResolutionStatus =
 export interface ResolvedMedicationIdentity {
   inputKey: string;
   rawInput: string;
-  sourceType: 'prescription' | 'profile_active' | 'manual_check' | 'co_medication';
-  matchedStatus: 'verified' | 'uncertain' | 'unrecognized';
+  sourceType: 'prescription'| 'profile_active'| 'manual_check'| 'co_medication';
+  matchedStatus: 'verified'| 'uncertain'| 'unrecognized';
   resolutionStatus: MedicationResolutionStatus;
   uncertaintyReason?: Bi;
   uncertaintyReasons: Bi[];
@@ -166,7 +166,7 @@ export interface SafetyAssessmentResult {
     uncertainties: SafetyFinding[];
   };
   completeness: {
-    status: 'complete' | 'partial' | 'unable_to_verify';
+    status: 'complete'| 'partial'| 'unable_to_verify';
     summaryBanner: Bi;
     missingProfileFields: string[];
     unverifiedInteractionPairs: string[];
@@ -220,189 +220,189 @@ function fromSource(src?: Source): SafetyFindingSource {
 }
 
 const CANONICAL_COMPONENT_ALIASES: Record<string, { canonical: string; display: string }> = {
-  amoxicillin: { canonical: 'amoxicillin', display: 'Amoxicillin' },
-  amoxycillin: { canonical: 'amoxicillin', display: 'Amoxicillin' },
-  اموكسيسيلين: { canonical: 'amoxicillin', display: 'Amoxicillin' },
-  أموكسيسيلين: { canonical: 'amoxicillin', display: 'Amoxicillin' },
-  'clavulanic acid': { canonical: 'clavulanic acid', display: 'Clavulanic Acid' },
-  clavulanic_acid: { canonical: 'clavulanic acid', display: 'Clavulanic Acid' },
-  clavulanate: { canonical: 'clavulanic acid', display: 'Clavulanic Acid' },
-  كلافولانيك: { canonical: 'clavulanic acid', display: 'Clavulanic Acid' },
-  كلافولانات: { canonical: 'clavulanic acid', display: 'Clavulanic Acid' },
-  ampicillin: { canonical: 'ampicillin', display: 'Ampicillin' },
-  امبيسيلين: { canonical: 'ampicillin', display: 'Ampicillin' },
-  أمبيسيلين: { canonical: 'ampicillin', display: 'Ampicillin' },
-  sulbactam: { canonical: 'sulbactam', display: 'Sulbactam' },
-  سولباكتام: { canonical: 'sulbactam', display: 'Sulbactam' },
-  flucloxacillin: { canonical: 'flucloxacillin', display: 'Flucloxacillin' },
-  فلوكلوكساسيللين: { canonical: 'flucloxacillin', display: 'Flucloxacillin' },
-  phenoxymethylpenicillin: { canonical: 'phenoxymethylpenicillin', display: 'Phenoxymethylpenicillin (Penicillin V)' },
-  'penicillin v': { canonical: 'phenoxymethylpenicillin', display: 'Phenoxymethylpenicillin (Penicillin V)' },
-  cephalexin: { canonical: 'cephalexin', display: 'Cephalexin' },
-  cefalexin: { canonical: 'cephalexin', display: 'Cephalexin' },
-  سيفالكسين: { canonical: 'cephalexin', display: 'Cephalexin' },
-  cefadroxil: { canonical: 'cefadroxil', display: 'Cefadroxil' },
-  سيفادروكسيل: { canonical: 'cefadroxil', display: 'Cefadroxil' },
-  cefuroxime: { canonical: 'cefuroxime', display: 'Cefuroxime' },
-  سيفوروكسيم: { canonical: 'cefuroxime', display: 'Cefuroxime' },
-  cefixime: { canonical: 'cefixime', display: 'Cefixime' },
-  سيفيكسيم: { canonical: 'cefixime', display: 'Cefixime' },
-  cefdinir: { canonical: 'cefdinir', display: 'Cefdinir' },
-  سيفدينير: { canonical: 'cefdinir', display: 'Cefdinir' },
-  ceftriaxone: { canonical: 'ceftriaxone', display: 'Ceftriaxone' },
-  سيفترياكسون: { canonical: 'ceftriaxone', display: 'Ceftriaxone' },
-  cefotaxime: { canonical: 'cefotaxime', display: 'Cefotaxime' },
-  سيفوتاكسيم: { canonical: 'cefotaxime', display: 'Cefotaxime' },
-  cefoperazone: { canonical: 'cefoperazone', display: 'Cefoperazone' },
-  سيفوبيرازون: { canonical: 'cefoperazone', display: 'Cefoperazone' },
-  cefepime: { canonical: 'cefepime', display: 'Cefepime' },
-  سيفيبيم: { canonical: 'cefepime', display: 'Cefepime' },
-  azithromycin: { canonical: 'azithromycin', display: 'Azithromycin' },
-  ازيثرومايسين: { canonical: 'azithromycin', display: 'Azithromycin' },
-  أزيثرومايسين: { canonical: 'azithromycin', display: 'Azithromycin' },
-  clarithromycin: { canonical: 'clarithromycin', display: 'Clarithromycin' },
-  كلاريثرومايسين: { canonical: 'clarithromycin', display: 'Clarithromycin' },
-  كلاريثروميسين: { canonical: 'clarithromycin', display: 'Clarithromycin' },
-  erythromycin: { canonical: 'erythromycin', display: 'Erythromycin' },
-  إريثرومايسين: { canonical: 'erythromycin', display: 'Erythromycin' },
-  اريثرومايسين: { canonical: 'erythromycin', display: 'Erythromycin' },
-  ciprofloxacin: { canonical: 'ciprofloxacin', display: 'Ciprofloxacin' },
-  سيبروفلوكساسين: { canonical: 'ciprofloxacin', display: 'Ciprofloxacin' },
-  levofloxacin: { canonical: 'levofloxacin', display: 'Levofloxacin' },
-  ليفوفلوكساسين: { canonical: 'levofloxacin', display: 'Levofloxacin' },
-  moxifloxacin: { canonical: 'moxifloxacin', display: 'Moxifloxacin' },
-  موكسيفلوكساسين: { canonical: 'moxifloxacin', display: 'Moxifloxacin' },
-  doxycycline: { canonical: 'doxycycline', display: 'Doxycycline' },
-  دوكسيسيكلين: { canonical: 'doxycycline', display: 'Doxycycline' },
-  clindamycin: { canonical: 'clindamycin', display: 'Clindamycin' },
-  كليندامايسين: { canonical: 'clindamycin', display: 'Clindamycin' },
-  metronidazole: { canonical: 'metronidazole', display: 'Metronidazole' },
-  ميترونيدازول: { canonical: 'metronidazole', display: 'Metronidazole' },
-  nitrofurantoin: { canonical: 'nitrofurantoin', display: 'Nitrofurantoin' },
-  نيتروفورانتوين: { canonical: 'nitrofurantoin', display: 'Nitrofurantoin' },
-  sulfamethoxazole: { canonical: 'sulfamethoxazole', display: 'Sulfamethoxazole' },
-  سلفاميثوكسازول: { canonical: 'sulfamethoxazole', display: 'Sulfamethoxazole' },
-  trimethoprim: { canonical: 'trimethoprim', display: 'Trimethoprim' },
-  تريميثوبريم: { canonical: 'trimethoprim', display: 'Trimethoprim' },
-  gentamicin: { canonical: 'gentamicin', display: 'Gentamicin' },
-  جنتامايسين: { canonical: 'gentamicin', display: 'Gentamicin' },
-  جنتاميسين: { canonical: 'gentamicin', display: 'Gentamicin' },
-  amikacin: { canonical: 'amikacin', display: 'Amikacin' },
-  أميكاسين: { canonical: 'amikacin', display: 'Amikacin' },
-  اميكاسين: { canonical: 'amikacin', display: 'Amikacin' },
-  meropenem: { canonical: 'meropenem', display: 'Meropenem' },
-  ميروبينيم: { canonical: 'meropenem', display: 'Meropenem' },
-  vancomycin: { canonical: 'vancomycin', display: 'Vancomycin' },
-  فانكومايسين: { canonical: 'vancomycin', display: 'Vancomycin' },
-  linezolid: { canonical: 'linezolid', display: 'Linezolid' },
-  لينيزوليد: { canonical: 'linezolid', display: 'Linezolid' },
-  لينزوليد: { canonical: 'linezolid', display: 'Linezolid' },
-  'fusidic acid': { canonical: 'fusidic acid', display: 'Fusidic Acid' },
-  'حمض الفيوسيديك': { canonical: 'fusidic acid', display: 'Fusidic Acid' },
-  rifaximin: { canonical: 'rifaximin', display: 'Rifaximin' },
-  ريفاكسيمين: { canonical: 'rifaximin', display: 'Rifaximin' },
-  warfarin: { canonical: 'warfarin', display: 'Warfarin' },
-  وارفارين: { canonical: 'warfarin', display: 'Warfarin' },
-  paracetamol: { canonical: 'paracetamol', display: 'Paracetamol' },
-  acetaminophen: { canonical: 'paracetamol', display: 'Paracetamol' },
-  باراسيتامول: { canonical: 'paracetamol', display: 'Paracetamol' },
-  أسيتامينوفين: { canonical: 'paracetamol', display: 'Paracetamol' },
-  'diclofenac potassium': { canonical: 'diclofenac potassium', display: 'Diclofenac Potassium' },
-  'ديكلوفيناك البوتاسيوم': { canonical: 'diclofenac potassium', display: 'Diclofenac Potassium' },
-  'diclofenac sodium': { canonical: 'diclofenac sodium', display: 'Diclofenac Sodium' },
-  'ديكلوفيناك الصوديوم': { canonical: 'diclofenac sodium', display: 'Diclofenac Sodium' },
-  diclofenac: { canonical: 'diclofenac', display: 'Diclofenac' },
-  ديكلوفيناك: { canonical: 'diclofenac', display: 'Diclofenac' },
-  ibuprofen: { canonical: 'ibuprofen', display: 'Ibuprofen' },
-  ايبوبروفين: { canonical: 'ibuprofen', display: 'Ibuprofen' },
-  إيبوبروفين: { canonical: 'ibuprofen', display: 'Ibuprofen' },
-  aceclofenac: { canonical: 'aceclofenac', display: 'Aceclofenac' },
-  اسيكلوفيناك: { canonical: 'aceclofenac', display: 'Aceclofenac' },
-  أسيكلوفيناك: { canonical: 'aceclofenac', display: 'Aceclofenac' },
-  celecoxib: { canonical: 'celecoxib', display: 'Celecoxib' },
-  سيليكوكسيب: { canonical: 'celecoxib', display: 'Celecoxib' },
-  cetirizine: { canonical: 'cetirizine', display: 'Cetirizine' },
-  سيتيريزين: { canonical: 'cetirizine', display: 'Cetirizine' },
-  levocetirizine: { canonical: 'levocetirizine', display: 'Levocetirizine' },
-  ليفوسيتيريزين: { canonical: 'levocetirizine', display: 'Levocetirizine' },
-  fexofenadine: { canonical: 'fexofenadine', display: 'Fexofenadine' },
-  فيكسوفينادين: { canonical: 'fexofenadine', display: 'Fexofenadine' },
-  salbutamol: { canonical: 'salbutamol', display: 'Salbutamol' },
-  albuterol: { canonical: 'salbutamol', display: 'Salbutamol' },
-  سالبوتامول: { canonical: 'salbutamol', display: 'Salbutamol' },
-  montelukast: { canonical: 'montelukast', display: 'Montelukast' },
-  مونتيلوكاست: { canonical: 'montelukast', display: 'Montelukast' },
-  pseudoephedrine: { canonical: 'pseudoephedrine', display: 'Pseudoephedrine' },
-  سودوإيفيدرين: { canonical: 'pseudoephedrine', display: 'Pseudoephedrine' },
-  pantoprazole: { canonical: 'pantoprazole', display: 'Pantoprazole' },
-  بانتوبرازول: { canonical: 'pantoprazole', display: 'Pantoprazole' },
-  esomeprazole: { canonical: 'esomeprazole', display: 'Esomeprazole' },
-  إيزوميبرازول: { canonical: 'esomeprazole', display: 'Esomeprazole' },
-  ايزوميبرازول: { canonical: 'esomeprazole', display: 'Esomeprazole' },
-  nifuroxazide: { canonical: 'nifuroxazide', display: 'Nifuroxazide' },
-  نيفوروكسازيد: { canonical: 'nifuroxazide', display: 'Nifuroxazide' },
-  bisoprolol: { canonical: 'bisoprolol', display: 'Bisoprolol' },
-  بيسوبرولول: { canonical: 'bisoprolol', display: 'Bisoprolol' },
-  amlodipine: { canonical: 'amlodipine', display: 'Amlodipine' },
-  أملوديبين: { canonical: 'amlodipine', display: 'Amlodipine' },
-  املوديبين: { canonical: 'amlodipine', display: 'Amlodipine' },
-  valsartan: { canonical: 'valsartan', display: 'Valsartan' },
-  فالسارتان: { canonical: 'valsartan', display: 'Valsartan' },
-  sacubitril: { canonical: 'sacubitril', display: 'Sacubitril' },
-  ساكوبيتريل: { canonical: 'sacubitril', display: 'Sacubitril' },
-  clopidogrel: { canonical: 'clopidogrel', display: 'Clopidogrel' },
-  كلوبيدوجريل: { canonical: 'clopidogrel', display: 'Clopidogrel' },
-  apixaban: { canonical: 'apixaban', display: 'Apixaban' },
-  أبيكسابان: { canonical: 'apixaban', display: 'Apixaban' },
-  ابيكسابان: { canonical: 'apixaban', display: 'Apixaban' },
-  rosuvastatin: { canonical: 'rosuvastatin', display: 'Rosuvastatin' },
-  روزوفاستاتين: { canonical: 'rosuvastatin', display: 'Rosuvastatin' },
-  metformin: { canonical: 'metformin', display: 'Metformin' },
-  ميتفورمين: { canonical: 'metformin', display: 'Metformin' },
-  empagliflozin: { canonical: 'empagliflozin', display: 'Empagliflozin' },
-  إمباجليفلوزين: { canonical: 'empagliflozin', display: 'Empagliflozin' },
-  امباجليفلوزين: { canonical: 'empagliflozin', display: 'Empagliflozin' },
-  semaglutide: { canonical: 'semaglutide', display: 'Semaglutide' },
-  سيماجلوتايد: { canonical: 'semaglutide', display: 'Semaglutide' },
-  tirzepatide: { canonical: 'tirzepatide', display: 'Tirzepatide' },
-  تيرزيباتايد: { canonical: 'tirzepatide', display: 'Tirzepatide' },
-  'insulin glargine': { canonical: 'insulin glargine', display: 'Insulin Glargine' },
-  'أنسولين جلارجين': { canonical: 'insulin glargine', display: 'Insulin Glargine' },
-  'clobetasol propionate': { canonical: 'clobetasol propionate', display: 'Clobetasol Propionate' },
-  كلوبيتاسول: { canonical: 'clobetasol propionate', display: 'Clobetasol Propionate' },
-  'docusate sodium': { canonical: 'docusate sodium', display: 'Docusate Sodium' },
-  'دوكوسات الصوديوم': { canonical: 'docusate sodium', display: 'Docusate Sodium' },
-  levetiracetam: { canonical: 'levetiracetam', display: 'Levetiracetam' },
-  ليفيتيراسيتام: { canonical: 'levetiracetam', display: 'Levetiracetam' },
-  pregabalin: { canonical: 'pregabalin', display: 'Pregabalin' },
-  بريجابالين: { canonical: 'pregabalin', display: 'Pregabalin' },
-  escitalopram: { canonical: 'escitalopram', display: 'Escitalopram' },
-  إسيتالوبرام: { canonical: 'escitalopram', display: 'Escitalopram' },
-  اسيتالوبرام: { canonical: 'escitalopram', display: 'Escitalopram' },
-  clomipramine: { canonical: 'clomipramine', display: 'Clomipramine' },
-  كلوميبرامين: { canonical: 'clomipramine', display: 'Clomipramine' },
-  cholecalciferol: { canonical: 'cholecalciferol', display: 'Cholecalciferol (Vitamin D3)' },
-  كوليكالسيفيرول: { canonical: 'cholecalciferol', display: 'Cholecalciferol (Vitamin D3)' },
-  levothyroxine: { canonical: 'levothyroxine', display: 'Levothyroxine' },
-  ليفوثيروكسين: { canonical: 'levothyroxine', display: 'Levothyroxine' },
-  dexamethasone: { canonical: 'dexamethasone', display: 'Dexamethasone' },
-  ديكساميثازون: { canonical: 'dexamethasone', display: 'Dexamethasone' },
-  epinephrine: { canonical: 'epinephrine', display: 'Epinephrine (Adrenaline)' },
-  adrenaline: { canonical: 'epinephrine', display: 'Epinephrine (Adrenaline)' },
-  أدرينالين: { canonical: 'epinephrine', display: 'Epinephrine (Adrenaline)' },
-  إبينفرين: { canonical: 'epinephrine', display: 'Epinephrine (Adrenaline)' },
-  'atropine sulfate': { canonical: 'atropine sulfate', display: 'Atropine Sulfate' },
-  أتروبين: { canonical: 'atropine sulfate', display: 'Atropine Sulfate' },
-  simethicone: { canonical: 'simethicone', display: 'Simethicone' },
-  سيميثيكون: { canonical: 'simethicone', display: 'Simethicone' },
-  dydrogesterone: { canonical: 'dydrogesterone', display: 'Dydrogesterone' },
-  ديدروجستيرون: { canonical: 'dydrogesterone', display: 'Dydrogesterone' },
-  terconazole: { canonical: 'terconazole', display: 'Terconazole' },
-  تيركونازول: { canonical: 'terconazole', display: 'Terconazole' },
-  tamsulosin: { canonical: 'tamsulosin', display: 'Tamsulosin' },
-  تامسولوسين: { canonical: 'tamsulosin', display: 'Tamsulosin' },
-  febuxostat: { canonical: 'febuxostat', display: 'Febuxostat' },
-  فيبوكسوستات: { canonical: 'febuxostat', display: 'Febuxostat' },
+  amoxicillin: { canonical: 'amoxicillin', display: 'Amoxicillin'},
+  amoxycillin: { canonical: 'amoxicillin', display: 'Amoxicillin'},
+  اموكسيسيلين: { canonical: 'amoxicillin', display: 'Amoxicillin'},
+  أموكسيسيلين: { canonical: 'amoxicillin', display: 'Amoxicillin'},
+  'clavulanic acid': { canonical: 'clavulanic acid', display: 'Clavulanic Acid'},
+  clavulanic_acid: { canonical: 'clavulanic acid', display: 'Clavulanic Acid'},
+  clavulanate: { canonical: 'clavulanic acid', display: 'Clavulanic Acid'},
+  كلافولانيك: { canonical: 'clavulanic acid', display: 'Clavulanic Acid'},
+  كلافولانات: { canonical: 'clavulanic acid', display: 'Clavulanic Acid'},
+  ampicillin: { canonical: 'ampicillin', display: 'Ampicillin'},
+  امبيسيلين: { canonical: 'ampicillin', display: 'Ampicillin'},
+  أمبيسيلين: { canonical: 'ampicillin', display: 'Ampicillin'},
+  sulbactam: { canonical: 'sulbactam', display: 'Sulbactam'},
+  سولباكتام: { canonical: 'sulbactam', display: 'Sulbactam'},
+  flucloxacillin: { canonical: 'flucloxacillin', display: 'Flucloxacillin'},
+  فلوكلوكساسيللين: { canonical: 'flucloxacillin', display: 'Flucloxacillin'},
+  phenoxymethylpenicillin: { canonical: 'phenoxymethylpenicillin', display: 'Phenoxymethylpenicillin (Penicillin V)'},
+  'penicillin v': { canonical: 'phenoxymethylpenicillin', display: 'Phenoxymethylpenicillin (Penicillin V)'},
+  cephalexin: { canonical: 'cephalexin', display: 'Cephalexin'},
+  cefalexin: { canonical: 'cephalexin', display: 'Cephalexin'},
+  سيفالكسين: { canonical: 'cephalexin', display: 'Cephalexin'},
+  cefadroxil: { canonical: 'cefadroxil', display: 'Cefadroxil'},
+  سيفادروكسيل: { canonical: 'cefadroxil', display: 'Cefadroxil'},
+  cefuroxime: { canonical: 'cefuroxime', display: 'Cefuroxime'},
+  سيفوروكسيم: { canonical: 'cefuroxime', display: 'Cefuroxime'},
+  cefixime: { canonical: 'cefixime', display: 'Cefixime'},
+  سيفيكسيم: { canonical: 'cefixime', display: 'Cefixime'},
+  cefdinir: { canonical: 'cefdinir', display: 'Cefdinir'},
+  سيفدينير: { canonical: 'cefdinir', display: 'Cefdinir'},
+  ceftriaxone: { canonical: 'ceftriaxone', display: 'Ceftriaxone'},
+  سيفترياكسون: { canonical: 'ceftriaxone', display: 'Ceftriaxone'},
+  cefotaxime: { canonical: 'cefotaxime', display: 'Cefotaxime'},
+  سيفوتاكسيم: { canonical: 'cefotaxime', display: 'Cefotaxime'},
+  cefoperazone: { canonical: 'cefoperazone', display: 'Cefoperazone'},
+  سيفوبيرازون: { canonical: 'cefoperazone', display: 'Cefoperazone'},
+  cefepime: { canonical: 'cefepime', display: 'Cefepime'},
+  سيفيبيم: { canonical: 'cefepime', display: 'Cefepime'},
+  azithromycin: { canonical: 'azithromycin', display: 'Azithromycin'},
+  ازيثرومايسين: { canonical: 'azithromycin', display: 'Azithromycin'},
+  أزيثرومايسين: { canonical: 'azithromycin', display: 'Azithromycin'},
+  clarithromycin: { canonical: 'clarithromycin', display: 'Clarithromycin'},
+  كلاريثرومايسين: { canonical: 'clarithromycin', display: 'Clarithromycin'},
+  كلاريثروميسين: { canonical: 'clarithromycin', display: 'Clarithromycin'},
+  erythromycin: { canonical: 'erythromycin', display: 'Erythromycin'},
+  إريثرومايسين: { canonical: 'erythromycin', display: 'Erythromycin'},
+  اريثرومايسين: { canonical: 'erythromycin', display: 'Erythromycin'},
+  ciprofloxacin: { canonical: 'ciprofloxacin', display: 'Ciprofloxacin'},
+  سيبروفلوكساسين: { canonical: 'ciprofloxacin', display: 'Ciprofloxacin'},
+  levofloxacin: { canonical: 'levofloxacin', display: 'Levofloxacin'},
+  ليفوفلوكساسين: { canonical: 'levofloxacin', display: 'Levofloxacin'},
+  moxifloxacin: { canonical: 'moxifloxacin', display: 'Moxifloxacin'},
+  موكسيفلوكساسين: { canonical: 'moxifloxacin', display: 'Moxifloxacin'},
+  doxycycline: { canonical: 'doxycycline', display: 'Doxycycline'},
+  دوكسيسيكلين: { canonical: 'doxycycline', display: 'Doxycycline'},
+  clindamycin: { canonical: 'clindamycin', display: 'Clindamycin'},
+  كليندامايسين: { canonical: 'clindamycin', display: 'Clindamycin'},
+  metronidazole: { canonical: 'metronidazole', display: 'Metronidazole'},
+  ميترونيدازول: { canonical: 'metronidazole', display: 'Metronidazole'},
+  nitrofurantoin: { canonical: 'nitrofurantoin', display: 'Nitrofurantoin'},
+  نيتروفورانتوين: { canonical: 'nitrofurantoin', display: 'Nitrofurantoin'},
+  sulfamethoxazole: { canonical: 'sulfamethoxazole', display: 'Sulfamethoxazole'},
+  سلفاميثوكسازول: { canonical: 'sulfamethoxazole', display: 'Sulfamethoxazole'},
+  trimethoprim: { canonical: 'trimethoprim', display: 'Trimethoprim'},
+  تريميثوبريم: { canonical: 'trimethoprim', display: 'Trimethoprim'},
+  gentamicin: { canonical: 'gentamicin', display: 'Gentamicin'},
+  جنتامايسين: { canonical: 'gentamicin', display: 'Gentamicin'},
+  جنتاميسين: { canonical: 'gentamicin', display: 'Gentamicin'},
+  amikacin: { canonical: 'amikacin', display: 'Amikacin'},
+  أميكاسين: { canonical: 'amikacin', display: 'Amikacin'},
+  اميكاسين: { canonical: 'amikacin', display: 'Amikacin'},
+  meropenem: { canonical: 'meropenem', display: 'Meropenem'},
+  ميروبينيم: { canonical: 'meropenem', display: 'Meropenem'},
+  vancomycin: { canonical: 'vancomycin', display: 'Vancomycin'},
+  فانكومايسين: { canonical: 'vancomycin', display: 'Vancomycin'},
+  linezolid: { canonical: 'linezolid', display: 'Linezolid'},
+  لينيزوليد: { canonical: 'linezolid', display: 'Linezolid'},
+  لينزوليد: { canonical: 'linezolid', display: 'Linezolid'},
+  'fusidic acid': { canonical: 'fusidic acid', display: 'Fusidic Acid'},
+  'حمض الفيوسيديك': { canonical: 'fusidic acid', display: 'Fusidic Acid'},
+  rifaximin: { canonical: 'rifaximin', display: 'Rifaximin'},
+  ريفاكسيمين: { canonical: 'rifaximin', display: 'Rifaximin'},
+  warfarin: { canonical: 'warfarin', display: 'Warfarin'},
+  وارفارين: { canonical: 'warfarin', display: 'Warfarin'},
+  paracetamol: { canonical: 'paracetamol', display: 'Paracetamol'},
+  acetaminophen: { canonical: 'paracetamol', display: 'Paracetamol'},
+  باراسيتامول: { canonical: 'paracetamol', display: 'Paracetamol'},
+  أسيتامينوفين: { canonical: 'paracetamol', display: 'Paracetamol'},
+  'diclofenac potassium': { canonical: 'diclofenac potassium', display: 'Diclofenac Potassium'},
+  'ديكلوفيناك البوتاسيوم': { canonical: 'diclofenac potassium', display: 'Diclofenac Potassium'},
+  'diclofenac sodium': { canonical: 'diclofenac sodium', display: 'Diclofenac Sodium'},
+  'ديكلوفيناك الصوديوم': { canonical: 'diclofenac sodium', display: 'Diclofenac Sodium'},
+  diclofenac: { canonical: 'diclofenac', display: 'Diclofenac'},
+  ديكلوفيناك: { canonical: 'diclofenac', display: 'Diclofenac'},
+  ibuprofen: { canonical: 'ibuprofen', display: 'Ibuprofen'},
+  ايبوبروفين: { canonical: 'ibuprofen', display: 'Ibuprofen'},
+  إيبوبروفين: { canonical: 'ibuprofen', display: 'Ibuprofen'},
+  aceclofenac: { canonical: 'aceclofenac', display: 'Aceclofenac'},
+  اسيكلوفيناك: { canonical: 'aceclofenac', display: 'Aceclofenac'},
+  أسيكلوفيناك: { canonical: 'aceclofenac', display: 'Aceclofenac'},
+  celecoxib: { canonical: 'celecoxib', display: 'Celecoxib'},
+  سيليكوكسيب: { canonical: 'celecoxib', display: 'Celecoxib'},
+  cetirizine: { canonical: 'cetirizine', display: 'Cetirizine'},
+  سيتيريزين: { canonical: 'cetirizine', display: 'Cetirizine'},
+  levocetirizine: { canonical: 'levocetirizine', display: 'Levocetirizine'},
+  ليفوسيتيريزين: { canonical: 'levocetirizine', display: 'Levocetirizine'},
+  fexofenadine: { canonical: 'fexofenadine', display: 'Fexofenadine'},
+  فيكسوفينادين: { canonical: 'fexofenadine', display: 'Fexofenadine'},
+  salbutamol: { canonical: 'salbutamol', display: 'Salbutamol'},
+  albuterol: { canonical: 'salbutamol', display: 'Salbutamol'},
+  سالبوتامول: { canonical: 'salbutamol', display: 'Salbutamol'},
+  montelukast: { canonical: 'montelukast', display: 'Montelukast'},
+  مونتيلوكاست: { canonical: 'montelukast', display: 'Montelukast'},
+  pseudoephedrine: { canonical: 'pseudoephedrine', display: 'Pseudoephedrine'},
+  سودوإيفيدرين: { canonical: 'pseudoephedrine', display: 'Pseudoephedrine'},
+  pantoprazole: { canonical: 'pantoprazole', display: 'Pantoprazole'},
+  بانتوبرازول: { canonical: 'pantoprazole', display: 'Pantoprazole'},
+  esomeprazole: { canonical: 'esomeprazole', display: 'Esomeprazole'},
+  إيزوميبرازول: { canonical: 'esomeprazole', display: 'Esomeprazole'},
+  ايزوميبرازول: { canonical: 'esomeprazole', display: 'Esomeprazole'},
+  nifuroxazide: { canonical: 'nifuroxazide', display: 'Nifuroxazide'},
+  نيفوروكسازيد: { canonical: 'nifuroxazide', display: 'Nifuroxazide'},
+  bisoprolol: { canonical: 'bisoprolol', display: 'Bisoprolol'},
+  بيسوبرولول: { canonical: 'bisoprolol', display: 'Bisoprolol'},
+  amlodipine: { canonical: 'amlodipine', display: 'Amlodipine'},
+  أملوديبين: { canonical: 'amlodipine', display: 'Amlodipine'},
+  املوديبين: { canonical: 'amlodipine', display: 'Amlodipine'},
+  valsartan: { canonical: 'valsartan', display: 'Valsartan'},
+  فالسارتان: { canonical: 'valsartan', display: 'Valsartan'},
+  sacubitril: { canonical: 'sacubitril', display: 'Sacubitril'},
+  ساكوبيتريل: { canonical: 'sacubitril', display: 'Sacubitril'},
+  clopidogrel: { canonical: 'clopidogrel', display: 'Clopidogrel'},
+  كلوبيدوجريل: { canonical: 'clopidogrel', display: 'Clopidogrel'},
+  apixaban: { canonical: 'apixaban', display: 'Apixaban'},
+  أبيكسابان: { canonical: 'apixaban', display: 'Apixaban'},
+  ابيكسابان: { canonical: 'apixaban', display: 'Apixaban'},
+  rosuvastatin: { canonical: 'rosuvastatin', display: 'Rosuvastatin'},
+  روزوفاستاتين: { canonical: 'rosuvastatin', display: 'Rosuvastatin'},
+  metformin: { canonical: 'metformin', display: 'Metformin'},
+  ميتفورمين: { canonical: 'metformin', display: 'Metformin'},
+  empagliflozin: { canonical: 'empagliflozin', display: 'Empagliflozin'},
+  إمباجليفلوزين: { canonical: 'empagliflozin', display: 'Empagliflozin'},
+  امباجليفلوزين: { canonical: 'empagliflozin', display: 'Empagliflozin'},
+  semaglutide: { canonical: 'semaglutide', display: 'Semaglutide'},
+  سيماجلوتايد: { canonical: 'semaglutide', display: 'Semaglutide'},
+  tirzepatide: { canonical: 'tirzepatide', display: 'Tirzepatide'},
+  تيرزيباتايد: { canonical: 'tirzepatide', display: 'Tirzepatide'},
+  'insulin glargine': { canonical: 'insulin glargine', display: 'Insulin Glargine'},
+  'أنسولين جلارجين': { canonical: 'insulin glargine', display: 'Insulin Glargine'},
+  'clobetasol propionate': { canonical: 'clobetasol propionate', display: 'Clobetasol Propionate'},
+  كلوبيتاسول: { canonical: 'clobetasol propionate', display: 'Clobetasol Propionate'},
+  'docusate sodium': { canonical: 'docusate sodium', display: 'Docusate Sodium'},
+  'دوكوسات الصوديوم': { canonical: 'docusate sodium', display: 'Docusate Sodium'},
+  levetiracetam: { canonical: 'levetiracetam', display: 'Levetiracetam'},
+  ليفيتيراسيتام: { canonical: 'levetiracetam', display: 'Levetiracetam'},
+  pregabalin: { canonical: 'pregabalin', display: 'Pregabalin'},
+  بريجابالين: { canonical: 'pregabalin', display: 'Pregabalin'},
+  escitalopram: { canonical: 'escitalopram', display: 'Escitalopram'},
+  إسيتالوبرام: { canonical: 'escitalopram', display: 'Escitalopram'},
+  اسيتالوبرام: { canonical: 'escitalopram', display: 'Escitalopram'},
+  clomipramine: { canonical: 'clomipramine', display: 'Clomipramine'},
+  كلوميبرامين: { canonical: 'clomipramine', display: 'Clomipramine'},
+  cholecalciferol: { canonical: 'cholecalciferol', display: 'Cholecalciferol (Vitamin D3)'},
+  كوليكالسيفيرول: { canonical: 'cholecalciferol', display: 'Cholecalciferol (Vitamin D3)'},
+  levothyroxine: { canonical: 'levothyroxine', display: 'Levothyroxine'},
+  ليفوثيروكسين: { canonical: 'levothyroxine', display: 'Levothyroxine'},
+  dexamethasone: { canonical: 'dexamethasone', display: 'Dexamethasone'},
+  ديكساميثازون: { canonical: 'dexamethasone', display: 'Dexamethasone'},
+  epinephrine: { canonical: 'epinephrine', display: 'Epinephrine (Adrenaline)'},
+  adrenaline: { canonical: 'epinephrine', display: 'Epinephrine (Adrenaline)'},
+  أدرينالين: { canonical: 'epinephrine', display: 'Epinephrine (Adrenaline)'},
+  إبينفرين: { canonical: 'epinephrine', display: 'Epinephrine (Adrenaline)'},
+  'atropine sulfate': { canonical: 'atropine sulfate', display: 'Atropine Sulfate'},
+  أتروبين: { canonical: 'atropine sulfate', display: 'Atropine Sulfate'},
+  simethicone: { canonical: 'simethicone', display: 'Simethicone'},
+  سيميثيكون: { canonical: 'simethicone', display: 'Simethicone'},
+  dydrogesterone: { canonical: 'dydrogesterone', display: 'Dydrogesterone'},
+  ديدروجستيرون: { canonical: 'dydrogesterone', display: 'Dydrogesterone'},
+  terconazole: { canonical: 'terconazole', display: 'Terconazole'},
+  تيركونازول: { canonical: 'terconazole', display: 'Terconazole'},
+  tamsulosin: { canonical: 'tamsulosin', display: 'Tamsulosin'},
+  تامسولوسين: { canonical: 'tamsulosin', display: 'Tamsulosin'},
+  febuxostat: { canonical: 'febuxostat', display: 'Febuxostat'},
+  فيبوكسوستات: { canonical: 'febuxostat', display: 'Febuxostat'},
 };
 
 /**
@@ -428,7 +428,7 @@ function parseInlineStrengthAndRoute(raw: string): {
   const formMatch = text.match(formRegex);
   const dosageForm = formMatch ? formMatch.join(' ') : '';
 
-  let route: AdministrationRoute | '' = '';
+  let route: AdministrationRoute | ''= '';
   const fNorm = norm(dosageForm);
   if (fNorm.includes('eye') || fNorm.includes('ear') || fNorm.includes('drop') || fNorm.includes('قطره') || fNorm.includes('قطرة')) {
     route = 'ophthalmic_otic';
@@ -540,7 +540,7 @@ export function resolveMedicationIdentity(
   item: string | MedicationInputItem
 ): ResolvedMedicationIdentity {
   const structured: MedicationInputItem =
-    typeof item === 'string' ? { rawName: item, sourceType: 'prescription' } : item;
+    typeof item === 'string'? { rawName: item, sourceType: 'prescription'} : item;
 
   const rawInput = (
     structured.rawName ||
@@ -552,8 +552,8 @@ export function resolveMedicationIdentity(
   ).trim();
   const sourceType = structured.sourceType || 'prescription';
 
-  // If rawInput is a multi-drug list joined by '+' or formatted as "Arabic Name (English Name)", extract primary name candidates cleanly
-  const primarySegment = rawInput.includes(' + ') ? rawInput.split(' + ')[0].trim() : rawInput;
+  // If rawInput is a multi-drug list joined by '+'or formatted as "Arabic Name (English Name)", extract primary name candidates cleanly
+  const primarySegment = rawInput.includes('+ ') ? rawInput.split('+ ')[0].trim() : rawInput;
   const parenMatch = primarySegment.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
   const candidateArOrMain = parenMatch ? parenMatch[1].trim() : primarySegment;
   const candidateEnInParen = parenMatch ? parenMatch[2].trim() : '';
@@ -616,7 +616,7 @@ export function resolveMedicationIdentity(
       const ingRec = ACTIVE_INGREDIENTS.find((a) => a.id === chosen.activeIngredientId);
       const seedMono = SEED.find((s) => s.id === chosen.activeIngredientId);
       const compParsed = ingRec
-        ? parseActiveIngredients(ingRec.components.join(' + '))
+        ? parseActiveIngredients(ingRec.components.join('+ '))
         : parseActiveIngredients(chosen.scientificComposition);
 
       const finalStrength = effectiveStrength || chosen.strength;
@@ -663,8 +663,8 @@ export function resolveMedicationIdentity(
       ACTIVE_INGREDIENTS.find(
         (a) =>
           a.id === structured.activeIngredientId ||
-           (structured.activeIngredientId === 'amoxicillin-clavulanate' && a.id === 'amoxicillin-clavulanic-acid') ||
-          (structured.activeIngredientId === 'trimethoprim-sulfamethoxazole' && a.id === 'co-trimoxazole')
+           (structured.activeIngredientId === 'amoxicillin-clavulanate'&& a.id === 'amoxicillin-clavulanic-acid') ||
+          (structured.activeIngredientId === 'trimethoprim-sulfamethoxazole'&& a.id === 'co-trimoxazole')
       )?.id) ||
     resolveCanonicalAllergenDrugId(cleanedName) ||
     resolveCanonicalAllergenDrugId(rawInput);
@@ -682,9 +682,9 @@ export function resolveMedicationIdentity(
     const allergenEntry = DRUG_ALLERGEN_MAP[normalizedId];
 
     const compParsed = ingRec
-      ? parseActiveIngredients(ingRec.components.join(' + '))
+      ? parseActiveIngredients(ingRec.components.join('+ '))
       : allergenEntry
-        ? parseActiveIngredients(allergenEntry.ingredients.join(' + '))
+        ? parseActiveIngredients(allergenEntry.ingredients.join('+ '))
         : parseActiveIngredients(cleanedName);
 
     const isCustomBrandName =
@@ -741,7 +741,7 @@ export function resolveMedicationIdentity(
     ) {
       const ingRec = ACTIVE_INGREDIENTS.find((a) => a.id === s.id);
       const compParsed = ingRec
-        ? parseActiveIngredients(ingRec.components.join(' + '))
+        ? parseActiveIngredients(ingRec.components.join('+ '))
         : parseActiveIngredients(s.fields.genericName?.en || s.id);
       return {
         inputKey: `${s.id}:${normCleaned}:${effectiveStrength}:${effectiveRoute}`,
@@ -793,9 +793,9 @@ export function resolveMedicationIdentity(
         interactionTargetId: targetItem.id,
         displayName: targetItem.name,
         genericName: targetItem.name,
-        components: targetItem.category === 'drug' ? compParsed.components : [],
-        componentsDisplay: targetItem.category === 'drug' ? compParsed.componentsDisplay : [],
-        componentsDisplayText: targetItem.category === 'drug' ? compParsed.componentsDisplayText : [],
+        components: targetItem.category === 'drug'? compParsed.components : [],
+        componentsDisplay: targetItem.category === 'drug'? compParsed.componentsDisplay : [],
+        componentsDisplayText: targetItem.category === 'drug'? compParsed.componentsDisplayText : [],
         isCombination: false,
         strength: effectiveStrength,
         dosageForm: effectiveForm,
@@ -875,8 +875,8 @@ export function resolveMedicationIdentity(
     ).slice(0, 3);
 
     const uncReason: Bi = {
-      ar: `الاسم المدخل «${rawInput}» غير مطابق بشكل قاطع في قاعدة البيانات (أقرب مسميات مسجلة: ${suggestionsAr.join(' ، ')}). لا يجوز تخمين المادة الفعالة من تشابه الأسماء التجارية دون مراجعة العبوة مع الصيدلي.`,
-      en: `"${rawInput}" is an ambiguous or partial brand match (closest catalog entries: ${suggestionsEn.join('; ')}). Active ingredients are never inferred from look-alike trade names without pharmacist verification.`,
+      ar: `الاسم المدخل «${rawInput}» غير مطابق بشكل قاطع في قاعدة البيانات (أقرب مسميات مسجلة: ${suggestionsAr.join('، ')}). لا يجوز تخمين المادة الفعالة من تشابه الأسماء التجارية دون مراجعة العبوة مع الصيدلي.`,
+      en: `"${rawInput}"is an ambiguous or partial brand match (closest catalog entries: ${suggestionsEn.join('; ')}). Active ingredients are never inferred from look-alike trade names without pharmacist verification.`,
     };
     return {
       inputKey: `uncertain:${normRaw}`,
@@ -887,7 +887,7 @@ export function resolveMedicationIdentity(
       uncertaintyReason: uncReason,
       uncertaintyReasons: [uncReason],
       displayName: { ar: rawInput, en: rawInput },
-      genericName: { ar: 'مادة فعالة غير مؤكدة', en: 'Unverified Active Ingredient' },
+      genericName: { ar: 'مادة فعالة غير مؤكدة', en: 'Unverified Active Ingredient'},
       components: [],
       componentsDisplay: [],
       componentsDisplayText: [],
@@ -909,9 +909,9 @@ export function resolveMedicationIdentity(
       uncertaintyReasons: [],
       activeIngredientId: 'topical-derma-care',
       displayName: { ar: candidateArOrMain || rawInput, en: candidateEnInParen || rawInput },
-      genericName: { ar: 'عناية جلدية موضعية / غسول أو مرطب طبي', en: 'Dermatological Topical Cleanser / Emollient' },
+      genericName: { ar: 'عناية جلدية موضعية / غسول أو مرطب طبي', en: 'Dermatological Topical Cleanser / Emollient'},
       components: ['topical_emollient_cleanser'],
-      componentsDisplay: [{ ar: 'مستحضر عناية جلدية موضعي', en: 'Topical Dermatological Care' }],
+      componentsDisplay: [{ ar: 'مستحضر عناية جلدية موضعي', en: 'Topical Dermatological Care'}],
       componentsDisplayText: ['مستحضر عناية جلدية موضعي'],
       isCombination: false,
       strength: effectiveStrength,
@@ -923,7 +923,7 @@ export function resolveMedicationIdentity(
   // 6. Unrecognized item
   const unrecReason: Bi = {
     ar: `الدواء «${rawInput}» غير مسجل في قاعدة البيانات المحلية المعتمدة حالياً؛ لذلك تعذر التحقق التلقائي من المادة الفعالة أو التكرار أو الحساسية أو التداخلات لهذا الصنف.`,
-    en: `"${rawInput}" is not in the verified local medication catalog; automated active-ingredient, duplicate, allergy, and interaction checks could not be completed for this item.`,
+    en: `"${rawInput}"is not in the verified local medication catalog; automated active-ingredient, duplicate, allergy, and interaction checks could not be completed for this item.`,
   };
   return {
     inputKey: `unrecognized:${normRaw}`,
@@ -934,7 +934,7 @@ export function resolveMedicationIdentity(
     uncertaintyReason: unrecReason,
     uncertaintyReasons: [unrecReason],
     displayName: { ar: rawInput, en: rawInput },
-    genericName: { ar: 'دواء غير مدرج بقاعدة البيانات', en: 'Unrecognized Medication' },
+    genericName: { ar: 'دواء غير مدرج بقاعدة البيانات', en: 'Unrecognized Medication'},
     components: [],
     componentsDisplay: [],
     componentsDisplayText: [],
@@ -979,8 +979,8 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
         en: `Incomplete Check — Data Source Unavailable (${srcName})`,
       },
       reason: {
-        ar: `تعذر تحميل أو التحقق من بيانات «${srcName}»${input.dataSourceFailure.reason ? ` (${input.dataSourceFailure.reason})` : ''}. الفحص التلقائي غير مكتمل في الوقت الحالي.`,
-        en: `Could not verify data from "${srcName}"${input.dataSourceFailure.reason ? ` (${input.dataSourceFailure.reason})` : ''}. Automated safety screening is currently incomplete.`,
+        ar: `تعذر تحميل أو التحقق من بيانات «${srcName}»${input.dataSourceFailure.reason ? `(${input.dataSourceFailure.reason})`: ''}. الفحص التلقائي غير مكتمل في الوقت الحالي.`,
+        en: `Could not verify data from "${srcName}"${input.dataSourceFailure.reason ? `(${input.dataSourceFailure.reason})`: ''}. Automated safety screening is currently incomplete.`,
       },
       nextStep: {
         ar: 'لا تفترض أمان الأدوية تلقائياً؛ يرجى مراجعة الصيدلي أو الطبيب لفحص الروشتة يدوياً.',
@@ -1003,7 +1003,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
   if (Array.isArray(input.medications)) {
     for (const m of input.medications) {
       if (!m) continue;
-      if (typeof m === 'string' && !m.trim()) continue;
+      if (typeof m === 'string'&& !m.trim()) continue;
       combinedRawInputs.push(m);
     }
   }
@@ -1033,7 +1033,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
   }
   if (input.includeProfileActiveMedications && Array.isArray(profile?.medications)) {
     for (const pm of profile!.medications!) {
-      if (pm && pm.status === 'active' && pm.drugName?.trim()) {
+      if (pm && pm.status === 'active'&& pm.drugName?.trim()) {
         combinedRawInputs.push({
           id: pm.id,
           rawName: pm.drugName,
@@ -1059,7 +1059,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
     if (seenEntries.has(dedupKey)) {
       const prev = seenEntries.get(dedupKey)!;
       // Only flag duplicate input if both came from prescription/manual check (not self-matching the same profile item)
-      if (resolved.sourceType !== 'profile_active' && prev.sourceType !== 'profile_active') {
+      if (resolved.sourceType !== 'profile_active'&& prev.sourceType !== 'profile_active') {
         addFinding({
           id: `duplicate-entry:${resolved.activeIngredientId || norm(resolved.displayName.en)}`,
           type: 'duplicate_ingredient',
@@ -1072,7 +1072,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
           },
           reason: {
             ar: `تم إدراج الدواء «${resolved.displayName.ar}» (${resolved.genericName.ar}) أكثر من مرة في نفس القائمة؛ مما قد يؤدي إلى تناول جرعة مضاعفة عن طريق الخطأ.`,
-            en: `"${resolved.displayName.en}" (${resolved.genericName.en}) appears more than once in the medication list, which risks accidental double dosing.`,
+            en: `"${resolved.displayName.en}"(${resolved.genericName.en}) appears more than once in the medication list, which risks accidental double dosing.`,
           },
           nextStep: {
             ar: 'تأكد من الصيدلي أو الطبيب من عدم تكرار الصنف بالخطأ والتزم بعبوة وجدول جرعات واحد.',
@@ -1098,7 +1098,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
 
   // 3. Emit explicit findings for uncertain or unrecognized medication identities
   for (const med of resolvedMedications) {
-    if (med.matchedStatus === 'uncertain' || med.matchedStatus === 'unrecognized') {
+    if (med.matchedStatus === 'uncertain'|| med.matchedStatus === 'unrecognized') {
       addFinding({
         id: `identity-uncertainty:${norm(med.rawInput)}`,
         type: 'identity_uncertainty',
@@ -1112,8 +1112,8 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
               : `تعذر التحقق من هوية الدواء «${med.rawInput}» في قاعدة البيانات`,
           en:
             med.matchedStatus === 'uncertain'
-              ? `Uncertain Brand Mapping for "${med.rawInput}" — Verification Required`
-              : `Unrecognized Medication "${med.rawInput}" — Unable to Verify`,
+              ? `Uncertain Brand Mapping for "${med.rawInput}"— Verification Required`
+              : `Unrecognized Medication "${med.rawInput}"— Unable to Verify`,
         },
         reason: med.uncertaintyReason || {
           ar: `لم نتمكن من التحقق المؤكد من المادة الفعالة أو التركيز للدواء «${med.rawInput}».`,
@@ -1141,7 +1141,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
     for (let j = i + 1; j < resolvedMedications.length; j++) {
       const medA = resolvedMedications[i];
       const medB = resolvedMedications[j];
-      if (medA.matchedStatus !== 'verified' || medB.matchedStatus !== 'verified') continue;
+      if (medA.matchedStatus !== 'verified'|| medB.matchedStatus !== 'verified') continue;
       if (medA.components.length === 0 || medB.components.length === 0) continue;
 
       const sharedCanonical = medA.components.filter((c) => medB.components.includes(c));
@@ -1173,11 +1173,11 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
       let nonEquivalenceNoteEn = '';
 
       if (!exactSameComposition) {
-        nonEquivalenceNoteAr = ` تنبيه سريري هام: هذان الدواءان غير متطابقين في التركيب الكامل (${medA.genericName.ar} مقابل ${medB.genericName.ar}) ولا يُعتبران بديلين متكافئين 1 إلى 1 رغم اشتراكهما في مادة (${sharedDisplay.join(' + ')}).`;
-        nonEquivalenceNoteEn = ` Important Clinical Note: These products do NOT have identical composition (${medA.genericName.en} vs ${medB.genericName.en}) and are not direct 1-to-1 substitutes despite sharing ${sharedDisplay.join(' + ')}.`;
+        nonEquivalenceNoteAr = `تنبيه سريري هام: هذان الدواءان غير متطابقين في التركيب الكامل (${medA.genericName.ar} مقابل ${medB.genericName.ar}) ولا يُعتبران بديلين متكافئين 1 إلى 1 رغم اشتراكهما في مادة (${sharedDisplay.join('+ ')}).`;
+        nonEquivalenceNoteEn = `Important Clinical Note: These products do NOT have identical composition (${medA.genericName.en} vs ${medB.genericName.en}) and are not direct 1-to-1 substitutes despite sharing ${sharedDisplay.join('+ ')}.`;
       } else if (routeDiffers || strengthDiffers || formDiffers) {
-        nonEquivalenceNoteAr = ` ملاحظة التكافؤ: يوجد اختلاف في التركيز أو الشكل الصيدلي أو طريقة الإعطاء (${medA.strength || 'غير محدد'} ${medA.dosageForm || ''} مقابل ${medB.strength || 'غير محدد'} ${medB.dosageForm || ''})؛ لذا لا يُعاملان كبديلين متكافئين تلقائياً دون مراجعة الطبيب أو الصيدلي.`;
-        nonEquivalenceNoteEn = ` Equivalence Note: Strength, dosage form, or administration route differs (${medA.strength || 'unspecified'} ${medA.dosageForm || ''} vs ${medB.strength || 'unspecified'} ${medB.dosageForm || ''}); they are not directly interchangeable without clinician review.`;
+        nonEquivalenceNoteAr = `ملاحظة التكافؤ: يوجد اختلاف في التركيز أو الشكل الصيدلي أو طريقة الإعطاء (${medA.strength || 'غير محدد'} ${medA.dosageForm || ''} مقابل ${medB.strength || 'غير محدد'} ${medB.dosageForm || ''})؛ لذا لا يُعاملان كبديلين متكافئين تلقائياً دون مراجعة الطبيب أو الصيدلي.`;
+        nonEquivalenceNoteEn = `Equivalence Note: Strength, dosage form, or administration route differs (${medA.strength || 'unspecified'} ${medA.dosageForm || ''} vs ${medB.strength || 'unspecified'} ${medB.dosageForm || ''}); they are not directly interchangeable without clinician review.`;
       }
 
       addFinding({
@@ -1188,15 +1188,15 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
         involvedIngredients: sharedDisplay,
         title: {
           ar: involvesCombo
-            ? `تداخل وتكرار في المادة الفعالة (${sharedDisplay.join(' + ')}) مع مستحضر مركب`
-            : `تكرار نفس المادة الفعالة (${sharedDisplay.join(' + ')}) تحت اسمين تجاريين مختلفين`,
+            ? `تداخل وتكرار في المادة الفعالة (${sharedDisplay.join('+ ')}) مع مستحضر مركب`
+            : `تكرار نفس المادة الفعالة (${sharedDisplay.join('+ ')}) تحت اسمين تجاريين مختلفين`,
           en: involvesCombo
-            ? `Duplicate Active Ingredient Overlap (${sharedDisplay.join(' + ')}) Involving Combination Product`
-            : `Duplicate Active Ingredient (${sharedDisplay.join(' + ')}) Across Different Brands`,
+            ? `Duplicate Active Ingredient Overlap (${sharedDisplay.join('+ ')}) Involving Combination Product`
+            : `Duplicate Active Ingredient (${sharedDisplay.join('+ ')}) Across Different Brands`,
         },
         reason: {
-          ar: `يحتوي كل من «${medA.displayName.ar}» (${medA.genericName.ar}) و«${medB.displayName.ar}» (${medB.genericName.ar}) على نفس المادة الفعالة (${sharedDisplay.join(' + ')}). الجمع بينهما يؤدي إلى مضاعفة الجرعة وزيادة خطر السمية الدوائية والآثار الجانبية.${nonEquivalenceNoteAr}`,
-          en: `Both "${medA.displayName.en}" (${medA.genericName.en}) and "${medB.displayName.en}" (${medB.genericName.en}) contain the active ingredient ${sharedDisplay.join(' + ')}. Taking both concurrently risks double-dosing and toxicity.${nonEquivalenceNoteEn}`,
+          ar: `يحتوي كل من «${medA.displayName.ar}» (${medA.genericName.ar}) و«${medB.displayName.ar}» (${medB.genericName.ar}) على نفس المادة الفعالة (${sharedDisplay.join('+ ')}). الجمع بينهما يؤدي إلى مضاعفة الجرعة وزيادة خطر السمية الدوائية والآثار الجانبية.${nonEquivalenceNoteAr}`,
+          en: `Both "${medA.displayName.en}"(${medA.genericName.en}) and "${medB.displayName.en}"(${medB.genericName.en}) contain the active ingredient ${sharedDisplay.join('+ ')}. Taking both concurrently risks double-dosing and toxicity.${nonEquivalenceNoteEn}`,
         },
         nextStep: {
           ar: 'لا تتناول الصنفين معاً إلا إذا وصفهما الطبيب صراحةً ضمن بروتوكول محدد؛ راجع الصيدلي للتأكد مما إذا كان أحدهما بديلاً مقصوداً للآخر.',
@@ -1209,7 +1209,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
         source: SOURCE_EDA,
         dataCompleteness: {
           isComplete: Boolean(medA.strength && medB.strength),
-          status: medA.strength && medB.strength ? 'verified' : 'partial',
+          status: medA.strength && medB.strength ? 'verified': 'partial',
           uncertaintyNote:
             medA.strength && medB.strength
               ? {
@@ -1232,7 +1232,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
 
   if (recordedAllergies.length > 0) {
     for (const med of resolvedMedications) {
-      if (med.sourceType === 'co_medication' && !med.activeIngredientId) continue;
+      if (med.sourceType === 'co_medication'&& !med.activeIngredientId) continue;
 
       if (med.matchedStatus !== 'verified') {
         addFinding({
@@ -1247,7 +1247,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
           },
           reason: {
             ar: `لديك سجل حساسية دوائية (${recordedAllergies.map((a) => a.drugName).join('، ')})، ولكن تعذر التحقق من المادة الفعالة للدواء «${med.rawInput}».`,
-            en: `You have recorded drug allergies (${recordedAllergies.map((a) => a.drugName).join(', ')}), but the active ingredient of "${med.rawInput}" could not be verified.`,
+            en: `You have recorded drug allergies (${recordedAllergies.map((a) => a.drugName).join(', ')}), but the active ingredient of "${med.rawInput}"could not be verified.`,
           },
           nextStep: {
             ar: 'لا تتناول هذا الدواء حتى يتحقق الصيدلي من مادته الفعالة ويقارنها بسجل حساسيتك.',
@@ -1277,12 +1277,12 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
       const checkTarget = med.activeIngredientId || med.rawInput;
       const allergyRes = checkDrugAllergySafety(checkTarget, recordedAllergies);
 
-      if (allergyRes.matchLevel === 'exact_match' || allergyRes.matchLevel === 'cross_reactivity') {
+      if (allergyRes.matchLevel === 'exact_match'|| allergyRes.matchLevel === 'cross_reactivity') {
         const isExact = allergyRes.matchLevel === 'exact_match';
         addFinding({
           id: `allergy:${med.activeIngredientId || norm(med.displayName.en)}:${allergyRes.matchLevel}:${norm(allergyRes.matchedAllergy?.drugName || '')}`,
-          type: isExact ? 'allergy_match' : 'allergy_cross_reactivity',
-          severity: isExact ? 'urgent' : 'warning',
+          type: isExact ? 'allergy_match': 'allergy_cross_reactivity',
+          severity: isExact ? 'urgent': 'warning',
           involvedMedicines: [med.displayName],
           involvedIngredients: med.componentsDisplayText.length > 0 ? med.componentsDisplayText : [med.genericName.en],
           title: allergyRes.title,
@@ -1331,12 +1331,12 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
           involvedMedicines: [med.displayName],
           involvedIngredients: med.componentsDisplayText,
           title: {
-            ar: `🚨 تطابق مباشر مع سجل الحساسية الدوائية (${med.displayName.ar})`,
-            en: `🚨 Direct Patient Allergy Match (${med.displayName.en})`,
+ ar: `تطابق مباشر مع سجل الحساسية الدوائية (${med.displayName.ar})`,
+ en: `Direct Patient Allergy Match (${med.displayName.en})`,
           },
           reason: {
-            ar: `يحتوي الدواء «${med.displayName.ar}» على المادة الفعالة (${med.componentsDisplayText.join(' + ')}) المطابقة للحساسية المسجلة في ملفك الصحي تجاه (${matchedRec.drugName}).`,
-            en: `"${med.displayName.en}" contains active ingredient(s) (${med.componentsDisplayText.join(' + ')}) matching your documented allergy to "${matchedRec.drugName}".`,
+            ar: `يحتوي الدواء «${med.displayName.ar}» على المادة الفعالة (${med.componentsDisplayText.join('+ ')}) المطابقة للحساسية المسجلة في ملفك الصحي تجاه (${matchedRec.drugName}).`,
+            en: `"${med.displayName.en}"contains active ingredient(s) (${med.componentsDisplayText.join('+ ')}) matching your documented allergy to "${matchedRec.drugName}".`,
           },
           nextStep: {
             ar: 'تجنب تناول هذا الدواء وراجع الطبيب أو الصيدلي فوراً لوصف بديل آمن خالٍ من هذه المادة الفعالة.',
@@ -1353,7 +1353,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
           },
         });
       } else if (
-        allergyRes.matchLevel === 'unverified' &&
+        allergyRes.matchLevel === 'unverified'&&
         recordedAllergies.some((a) => a.allergenKey === 'other')
       ) {
         addFinding({
@@ -1372,7 +1372,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
             status: 'partial',
             uncertaintyNote: {
               ar: 'حساسية مسجلة تحت فئة «أخرى» تتطلب مطابقة صيدلانية يدوية',
-              en: 'Recorded allergy in "Other" category requires manual pharmacist cross-check',
+              en: 'Recorded allergy in "Other"category requires manual pharmacist cross-check',
             },
           },
         });
@@ -1388,7 +1388,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
       const medA = resolvedMedications[i];
       const medB = resolvedMedications[j];
 
-      if (medA.matchedStatus !== 'verified' || medB.matchedStatus !== 'verified') {
+      if (medA.matchedStatus !== 'verified'|| medB.matchedStatus !== 'verified') {
         unverifiedInteractionPairs.push(`${medA.displayName.en} + ${medB.displayName.en}`);
         continue;
       }
@@ -1410,14 +1410,14 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
       const rule = ruleAB || ruleBA;
 
       if (rule) {
-        // Only emit actionable alerts or spacing cautions; skip purely neutral 'safe' paracetamol rules unless spacing is required (like probiotics/meals)
+        // Only emit actionable alerts or spacing cautions; skip purely neutral 'safe'paracetamol rules unless spacing is required (like probiotics/meals)
         const requiresSpacingOrCaution =
-          rule.severity === 'safe' &&
-          (rule.targetId === 'probiotics' ||
+          rule.severity === 'safe'&&
+          (rule.targetId === 'probiotics'||
             rule.management.en.toLowerCase().includes('space') ||
             rule.management.en.toLowerCase().includes('hour'));
 
-        if (rule.severity === 'safe' && !requiresSpacingOrCaution) {
+        if (rule.severity === 'safe'&& !requiresSpacingOrCaution) {
           continue;
         }
 
@@ -1462,7 +1462,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
         addFinding({
           id: `interaction-abx-pair:${pairSorted}:${abxPairRule.id}`,
           type: 'drug_interaction',
-          severity: abxPairRule.severity === 'severe' ? 'urgent' : 'warning',
+          severity: abxPairRule.severity === 'severe'? 'urgent': 'warning',
           involvedMedicines: [medA.displayName, medB.displayName],
           involvedIngredients: [
             ...medA.componentsDisplayText,
@@ -1498,20 +1498,20 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
   const parsedAge =
     typeof rawAge === 'number'
       ? rawAge
-      : typeof rawAge === 'string' && rawAge.trim()
+      : typeof rawAge === 'string'&& rawAge.trim()
         ? parseFloat(rawAge.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)))
         : NaN;
 
   const isPediatric =
-    rawAge === 'pediatric' || (!Number.isNaN(parsedAge) && parsedAge >= 0 && parsedAge < 18);
+    rawAge === 'pediatric'|| (!Number.isNaN(parsedAge) && parsedAge >= 0 && parsedAge < 18);
   const isUnder8 = !Number.isNaN(parsedAge) && parsedAge >= 0 && parsedAge < 8;
   const isElderly =
-    rawAge === 'elderly' || (!Number.isNaN(parsedAge) && parsedAge >= 65);
+    rawAge === 'elderly'|| (!Number.isNaN(parsedAge) && parsedAge >= 65);
 
   const notesNorm = norm(profile?.notes || '');
   const isPregnantOrBreastfeeding =
-    profile?.pregnancyStatus === 'pregnant' ||
-    profile?.pregnancyStatus === 'breastfeeding' ||
+    profile?.pregnancyStatus === 'pregnant'||
+    profile?.pregnancyStatus === 'breastfeeding'||
     notesNorm.includes('حامل') ||
     notesNorm.includes('حمل') ||
     notesNorm.includes('رضاع') ||
@@ -1519,7 +1519,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
     notesNorm.includes('breastfeed');
 
   const hasRenalImpairment =
-    profile?.renalStatus === 'impaired' ||
+    profile?.renalStatus === 'impaired'||
     notesNorm.includes('كلى') ||
     notesNorm.includes('كلوي') ||
     notesNorm.includes('renal') ||
@@ -1527,7 +1527,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
     notesNorm.includes('ckd');
 
   const hasHepaticImpairment =
-    profile?.hepaticStatus === 'impaired' ||
+    profile?.hepaticStatus === 'impaired'||
     notesNorm.includes('كبد') ||
     notesNorm.includes('كبدي') ||
     notesNorm.includes('تليف') ||
@@ -1545,7 +1545,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
     notesNorm.includes('وهن عضلي');
 
   for (const med of resolvedMedications) {
-    if (med.matchedStatus !== 'verified' || !med.activeIngredientId) continue;
+    if (med.matchedStatus !== 'verified'|| !med.activeIngredientId) continue;
     const ingId = med.activeIngredientId;
     const seedMono = med.seedMonograph || SEED.find((s) => s.id === ingId);
     const monoSrc = fromSource(seedMono?.sources?.[0]);
@@ -1561,12 +1561,12 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
       addFinding({
         id: `profile:pediatric:${ingId}`,
         type: 'profile_contraindication',
-        severity: isTetracycline && (isUnder8 || Number.isNaN(parsedAge)) ? 'urgent' : 'warning',
+        severity: isTetracycline && (isUnder8 || Number.isNaN(parsedAge)) ? 'urgent': 'warning',
         involvedMedicines: [med.displayName],
         involvedIngredients: med.componentsDisplayText,
         title: {
-          ar: `تحذير عمري للأطفال (${med.displayName.ar}): ${isTetracycline ? 'خطر تصبغ الأسنان وتأثر العظام' : 'تقييد الاستخدام في طور النمو'}`,
-          en: `Pediatric Age Precaution (${med.displayName.en}): ${isTetracycline ? 'Tooth Discoloration & Bone Growth Risk' : 'Restricted Use in Growing Children'}`,
+          ar: `تحذير عمري للأطفال (${med.displayName.ar}): ${isTetracycline ? 'خطر تصبغ الأسنان وتأثر العظام': 'تقييد الاستخدام في طور النمو'}`,
+          en: `Pediatric Age Precaution (${med.displayName.en}): ${isTetracycline ? 'Tooth Discoloration & Bone Growth Risk': 'Restricted Use in Growing Children'}`,
         },
         reason: {
           ar:
@@ -1633,11 +1633,11 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
     }
 
     // 7c. Pregnancy & Breastfeeding precautions
-    if (isPregnantOrBreastfeeding && (isTetracycline || isQuinolone || isAminoglycoside || isSulfa || ingId === 'metronidazole' || ingId === 'clarithromycin')) {
+    if (isPregnantOrBreastfeeding && (isTetracycline || isQuinolone || isAminoglycoside || isSulfa || ingId === 'metronidazole'|| ingId === 'clarithromycin')) {
       addFinding({
         id: `profile:pregnancy:${ingId}`,
         type: 'profile_contraindication',
-        severity: isTetracycline || isQuinolone || isAminoglycoside || isSulfa ? 'urgent' : 'warning',
+        severity: isTetracycline || isQuinolone || isAminoglycoside || isSulfa ? 'urgent': 'warning',
         involvedMedicines: [med.displayName],
         involvedIngredients: med.componentsDisplayText,
         title: {
@@ -1669,11 +1669,11 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
     }
 
     // 7d. Renal Impairment precautions
-    if (hasRenalImpairment && (isNitrofurantoin || isAminoglycoside || isQuinolone || isSulfa || ingId === 'vancomycin' || ingId === 'meropenem' || ingId === 'cefepime')) {
+    if (hasRenalImpairment && (isNitrofurantoin || isAminoglycoside || isQuinolone || isSulfa || ingId === 'vancomycin'|| ingId === 'meropenem'|| ingId === 'cefepime')) {
       addFinding({
         id: `profile:renal:${ingId}`,
         type: 'profile_contraindication',
-        severity: isNitrofurantoin || isAminoglycoside ? 'urgent' : 'warning',
+        severity: isNitrofurantoin || isAminoglycoside ? 'urgent': 'warning',
         involvedMedicines: [med.displayName],
         involvedIngredients: med.componentsDisplayText,
         title: {
@@ -1802,12 +1802,12 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
         },
       });
     }
-    // 7g. Evaluate 7-Condition Clinical Flags from DAWAYA `eg_drugs.csv` (`dawayaWarningMask`)
-    if (typeof med.dawayaWarningMask === 'number' && med.dawayaWarningMask > 0) {
+    // 7g. Evaluate 7-Condition Clinical Flags from DAWAYA `eg_drugs.csv`(`dawayaWarningMask`)
+    if (typeof med.dawayaWarningMask === 'number'&& med.dawayaWarningMask > 0) {
       const wFlags = decodeWarningMask(med.dawayaWarningMask);
       const chronicsNorm = norm(
         (profile?.chronicConditions || []).map((c) => c.conditionName).join(' ') +
-          ' ' +
+          ' '+
           (profile?.notes || '')
       );
       const hasHighBp =
@@ -1862,7 +1862,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
         addFinding({
           id: `profile:dawaya-flags:${med.activeIngredientId}:${matchedCondEn.join('-')}`,
           type: 'profile_contraindication',
-          severity: wFlags.pregnancy && isPregnantOrBreastfeeding ? 'urgent' : 'warning',
+          severity: wFlags.pregnancy && isPregnantOrBreastfeeding ? 'urgent': 'warning',
           involvedMedicines: [med.displayName],
           involvedIngredients: med.componentsDisplayText,
           title: {
@@ -1871,7 +1871,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
           },
           reason: {
             ar: `يحمل الدواء «${med.displayName.ar}» (${med.genericName.ar}) تحذيراً مسجلاً في قاعدة بيانات دوايا لحالات (${matchedCondAr.join('، ')}) المسجلة في ملفك الصحي.`,
-            en: `"${med.displayName.en}" (${med.genericName.en}) carries registered clinical warnings in the DAWAYA database for (${matchedCondEn.join(', ')}) present in your Health Profile.`,
+            en: `"${med.displayName.en}"(${med.genericName.en}) carries registered clinical warnings in the DAWAYA database for (${matchedCondEn.join(', ')}) present in your Health Profile.`,
           },
           nextStep: {
             ar: 'لا تتناول هذا الدواء أو توقفه من تلقاء نفسك؛ راجع الطبيب أو الصيدلي لتقييم أمانه وضبط الجرعة حسب حالتك الصحية.',
@@ -1916,12 +1916,12 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
   const groupedFindings = {
     duplicates: findings.filter((f) => f.type === 'duplicate_ingredient'),
     allergies: findings.filter(
-      (f) => f.type === 'allergy_match' || f.type === 'allergy_cross_reactivity'
+      (f) => f.type === 'allergy_match'|| f.type === 'allergy_cross_reactivity'
     ),
     interactions: findings.filter((f) => f.type === 'drug_interaction'),
     profileContraindications: findings.filter((f) => f.type === 'profile_contraindication'),
     uncertainties: findings.filter(
-      (f) => f.type === 'identity_uncertainty' || f.type === 'data_source_unavailable'
+      (f) => f.type === 'identity_uncertainty'|| f.type === 'data_source_unavailable'
     ),
   };
 
@@ -1939,7 +1939,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
     overallStatus = 'caution_verify';
   }
 
-  const completenessStatus: 'complete' | 'partial' | 'unable_to_verify' =
+  const completenessStatus: 'complete'| 'partial'| 'unable_to_verify'=
     hasDataSourceFailure || hasUnverifiedMed || resolvedMedications.length === 0
       ? 'unable_to_verify'
       : missingProfileFields.length > 0 || unverifiedInteractionPairs.length > 0
@@ -1949,28 +1949,28 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
   let summaryBanner: Bi;
   if (overallStatus === 'urgent_review') {
     summaryBanner = {
-      ar: '🚨 تنبيه عاجل: تم رصد تعارض خطير (حساسية مؤكدة أو تداخل دوائي حاد أو مانع استعمال) يستدعي مراجعة الطبيب أو الصيدلي فوراً قبل الاستخدام.',
-      en: '🚨 Urgent Review Required: High-risk allergy, severe drug interaction, or contraindication detected. Consult your physician or pharmacist immediately before use.',
+ ar: 'تنبيه عاجل: تم رصد تعارض خطير (حساسية مؤكدة أو تداخل دوائي حاد أو مانع استعمال) يستدعي مراجعة الطبيب أو الصيدلي فوراً قبل الاستخدام.',
+ en: 'Urgent Review Required: High-risk allergy, severe drug interaction, or contraindication detected. Consult your physician or pharmacist immediately before use.',
     };
   } else if (overallStatus === 'warning_review') {
     summaryBanner = {
-      ar: '⚠️ تحذير سريري: تم رصد تكرار في المادة الفعالة أو حساسية متصالبة أو تداخل دوائي متوسط يستلزم مراجعة الطبيب أو الصيدلي وتنظيم الجرعات.',
-      en: '⚠️ Clinical Warning: Duplicate active ingredient, cross-reactivity risk, or moderate interaction detected. Prompt pharmacist or physician review is advised.',
+ ar: '⚠ تحذير سريري: تم رصد تكرار في المادة الفعالة أو حساسية متصالبة أو تداخل دوائي متوسط يستلزم مراجعة الطبيب أو الصيدلي وتنظيم الجرعات.',
+ en: '⚠ Clinical Warning: Duplicate active ingredient, cross-reactivity risk, or moderate interaction detected. Prompt pharmacist or physician review is advised.',
     };
   } else if (overallStatus === 'incomplete_check') {
     summaryBanner = {
-      ar: '🔍 فحص غير مكتمل (Unable to Verify): تعذر التأكد من المادة الفعالة لبعض الأصناف أو مصدر البيانات — لا تفترض الأمان التلقائي وراجع الصيدلي.',
-      en: '🔍 Incomplete Check (Unable to Verify): One or more medications or data sources could not be verified — do not assume safety without pharmacist verification.',
+ ar: '🔍 فحص غير مكتمل (Unable to Verify): تعذر التأكد من المادة الفعالة لبعض الأصناف أو مصدر البيانات — لا تفترض الأمان التلقائي وراجع الصيدلي.',
+ en: '🔍 Incomplete Check (Unable to Verify): One or more medications or data sources could not be verified — do not assume safety without pharmacist verification.',
     };
   } else if (overallStatus === 'caution_verify') {
     summaryBanner = {
-      ar: '🟡 تنبيه يحتاج للتحقق: يرجى مراجعة الملاحظات الإرشادية أدناه مع الصيدلي.',
-      en: '🟡 Verification Advised: Please review the caution notes below with your pharmacist.',
+ ar: 'تنبيه يحتاج للتحقق: يرجى مراجعة الملاحظات الإرشادية أدناه مع الصيدلي.',
+ en: 'Verification Advised: Please review the caution notes below with your pharmacist.',
     };
   } else {
     summaryBanner = {
-      ar: 'ℹ️ لم يتم رصد تعارضات مباشرة في القواعد المفحوصة حالياً — تذكر أن «عدم ظهور تحذيرات» لا يعني ضمان أمان الروشتة بنسبة 100%، التزم دائماً بمراجعة الصيدلي والطبيب.',
-      en: 'ℹ️ No direct conflicts detected in the rules checked — remember that "no alerts found" never guarantees a prescription is 100% safe. Always verify with your pharmacist and physician.',
+ ar: 'ℹ لم يتم رصد تعارضات مباشرة في القواعد المفحوصة حالياً — تذكر أن «عدم ظهور تحذيرات» لا يعني ضمان أمان الروشتة بنسبة 100%، التزم دائماً بمراجعة الصيدلي والطبيب.',
+ en: 'ℹ No direct conflicts detected in the rules checked — remember that "no alerts found"never guarantees a prescription is 100% safe. Always verify with your pharmacist and physician.',
     };
   }
 
@@ -1989,13 +1989,13 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
     },
     safetyDisclaimer: {
       ar: 'هذا التقييم أداة دعم قرار سريري وتثقيفي ولا يغني عن حكم الطبيب المعالج أو الصيدلي الإكلينيكي. عدم ظهور تنبيهات لا يعني أن الروشتة مضمونة الأمان بالكامل. لا توقف أو تبدأ أو تستبدل أي دواء أو تعدل جرعته من تلقاء نفسك.',
-      en: 'This assessment provides clinical decision support and does not replace a licensed physician or pharmacist. "No alerts found" never means a prescription is guaranteed safe. Never start, stop, substitute, or change a medication dose without professional medical guidance.',
+      en: 'This assessment provides clinical decision support and does not replace a licensed physician or pharmacist. "No alerts found"never means a prescription is guaranteed safe. Never start, stop, substitute, or change a medication dose without professional medical guidance.',
     },
   };
 }
 
 /**
- * Re-exports verified alternative lookup from `egyptianDrugDatabase.ts` so callers can query
+ * Re-exports verified alternative lookup from `egyptianDrugDatabase.ts`so callers can query
  * exact active-ingredient equivalents vs different-strength/route products from one entry point.
  */
 export { getClassifiedAlternatives };
@@ -2003,7 +2003,7 @@ export { getClassifiedAlternatives };
 
 export interface OccupationalHazardAlert {
   drugName: string;
-  hazardLevel: 'critical_danger' | 'caution';
+  hazardLevel: 'critical_danger'| 'caution';
   warningAr: string;
   safeWorkAdviceAr: string;
 }
@@ -2016,18 +2016,18 @@ export function evaluateOccupationalDrugSafety(
 ): OccupationalHazardAlert[] {
   const alerts: OccupationalHazardAlert[] = [];
   const isDriverOrMachinist =
-    occupation === 'driver_transport' || occupation === 'machinery_factory';
+    occupation === 'driver_transport'|| occupation === 'machinery_factory';
 
   // High sedative / vision blurring drug patterns
   const SEDATING_PATTERNS = [
-    { pattern: /(كلورفينيرامين|كونجستال|كومتركس|كولد كنترول|123|فلورست|انتينال|تريتيكو|ديازيبام|ليريكا|بريجابالين|نيورونتين|جابابنتين|كودايين|ترامادول|كيتوتيفين|تلفاست|زايرتك|سيتريزين)/i, level: 'critical_danger' as const, warningAr: 'يسبب نعاساً شديداً وثقل رأس وبطء رد الفعل لعدة ساعات' },
-    { pattern: /(بيتاسيرك|موتيلات|دايمينهيدرينات|درامامين|ميترونيدازول)/i, level: 'caution' as const, warningAr: 'قد يسبب دوخة مؤقتة أو زغللة في الرؤية' },
+    { pattern: /(كلورفينيرامين|كونجستال|كومتركس|كولد كنترول|123|فلورست|انتينال|تريتيكو|ديازيبام|ليريكا|بريجابالين|نيورونتين|جابابنتين|كودايين|ترامادول|كيتوتيفين|تلفاست|زايرتك|سيتريزين)/i, level: 'critical_danger'as const, warningAr: 'يسبب نعاساً شديداً وثقل رأس وبطء رد الفعل لعدة ساعات'},
+    { pattern: /(بيتاسيرك|موتيلات|دايمينهيدرينات|درامامين|ميترونيدازول)/i, level: 'caution'as const, warningAr: 'قد يسبب دوخة مؤقتة أو زغللة في الرؤية'},
   ];
 
   // Chest / Lung risk patterns for factory workers exposed to dust, powder, or chemicals
   const RESPIRATORY_CHEST_RISKS = [
-    { pattern: /(بروبرانولول|إنديرال|بيسوبرولول|كونكور|كارفيديلول|أتينولول)/i, warningAr: 'قد يسبب انقباضاً بالشعب الهوائية وزيادة ضيق التنفس مع التعرض لأتربة أو بودرة المصنع.' },
-    { pattern: /(كابتوبريل|كابوتين|إنالابريل|رينيتك|راميبريل|تريتاس)/i, warningAr: 'يسبب سعالاً جافاً ومستمراً قد يتفاقم بشدة مع أتربة وبودرة وغبار بيئة المصنع.' },
+    { pattern: /(بروبرانولول|إنديرال|بيسوبرولول|كونكور|كارفيديلول|أتينولول)/i, warningAr: 'قد يسبب انقباضاً بالشعب الهوائية وزيادة ضيق التنفس مع التعرض لأتربة أو بودرة المصنع.'},
+    { pattern: /(كابتوبريل|كابوتين|إنالابريل|رينيتك|راميبريل|تريتاس)/i, warningAr: 'يسبب سعالاً جافاً ومستمراً قد يتفاقم بشدة مع أتربة وبودرة وغبار بيئة المصنع.'},
   ];
 
   for (const drug of drugNames) {
@@ -2037,7 +2037,7 @@ export function evaluateOccupationalDrugSafety(
           alerts.push({
             drugName: drug,
             hazardLevel: 'critical_danger',
-            warningAr: `تنبيه السلامة المهنية: مهنتك مسجلة (${occupation === 'driver_transport' ? 'سائق طريق' : 'عامل مصنع وماكينات'}). هذا الدواء (${drug}) ${rule.warningAr} ويمنع القيادة وتشغيل الآلات بتاتاً أثناء مفعوله!`,
+            warningAr: `تنبيه السلامة المهنية: مهنتك مسجلة (${occupation === 'driver_transport'? 'سائق طريق': 'عامل مصنع وماكينات'}). هذا الدواء (${drug}) ${rule.warningAr} ويمنع القيادة وتشغيل الآلات بتاتاً أثناء مفعوله!`,
             safeWorkAdviceAr: 'يفضل تناول الجرعة قبل النوم مباشرة أو طلب بديل مضاد للحساسية لا يسبب النعاس (مثل لوراتادين أو ديسلوراتادين).',
           });
         }
@@ -2045,7 +2045,7 @@ export function evaluateOccupationalDrugSafety(
       }
     }
 
-    if (occupation === 'machinery_factory' && (factoryHazards?.length || workNotes)) {
+    if (occupation === 'machinery_factory'&& (factoryHazards?.length || workNotes)) {
       for (const rule of RESPIRATORY_CHEST_RISKS) {
         if (rule.pattern.test(drug)) {
           alerts.push({
@@ -2110,7 +2110,7 @@ export function evaluateDrugHydrationRequirement(
     return {
       needsExtraWater: true,
       cupsRequired: 2,
-      titleAr: '💧 منبه شرب الماء الإجباري لحماية الكلى والمعدة (كوبا ماء مع الجرعة)',
+ titleAr: 'منبه شرب الماء الإجباري لحماية الكلى والمعدة (كوبا ماء مع الجرعة)',
       titleEn: 'Hydration Guard: Drink 2 Full Glasses of Water with Dose',
       reasonAr:
         'تناول هذا الدواء مع وفرة من الماء (كوبين كاملين) يحمي الكلى من التركيز الدوائي ويخفف تخريش جدار المعدة.',
@@ -2143,13 +2143,13 @@ export function evaluateDrugHydrationRequirement(
 }
 
 export interface PillSplittingAndMealProtocol {
-  splittingStatus: 'forbidden_sr_ec' | 'capsule_no_open' | 'non_oral' | 'splittable_scored';
+  splittingStatus: 'forbidden_sr_ec'| 'capsule_no_open'| 'non_oral'| 'splittable_scored';
   splittingTitleAr: string;
   splittingTitleEn: string;
   splittingReasonAr: string;
   splittingReasonEn: string;
   splittingBadgeAr: string;
-  mealTiming: 'empty_stomach' | 'after_food' | 'with_meal' | 'morning_fasting' | 'flexible';
+  mealTiming: 'empty_stomach'| 'after_food'| 'with_meal'| 'morning_fasting'| 'flexible';
   mealTitleAr: string;
   mealTitleEn: string;
   mealReasonAr: string;
@@ -2158,7 +2158,7 @@ export interface PillSplittingAndMealProtocol {
 }
 
 export interface SuddenStopReboundAlert {
-  riskLevel: 'critical_rebound' | 'course_completion';
+  riskLevel: 'critical_rebound'| 'course_completion';
   categoryTitleAr: string;
   categoryTitleEn: string;
   reboundDangerAr: string;

@@ -176,8 +176,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       },
       "badgeIcon": "",
       "badgeTitle": {
-        "ar": " حارس الهوية والتواصل العلاجي",
-        "en": " Patient ID & Rapport Guardian"
+        "ar": "حارس الهوية والتواصل العلاجي",
+        "en": "Patient ID & Rapport Guardian"
       },
       "primaryNpc": "patientSamira",
       "briefing": {
@@ -349,7 +349,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
               "nextNodeId": "patientSamira_start",
               "quality": "caution",
               "immediateFeedback": {
-                "ar": "تنبيه: الأسئلة المغلقة ورقم السرير قد يؤديان إلى إجابة \"نعم\" بالخطأ من مريض متعب أو متوتر.",
+                "ar": "تنبيه: الأسئلة المغلقة ورقم السرير قد يؤديان إلى إجابة \"نعم\"بالخطأ من مريض متعب أو متوتر.",
                 "en": "Caution: Closed yes/no questions and bed numbers frequently lead to wrong-patient confirmation errors."
               },
               "rationale": {
@@ -472,7 +472,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "na-scen-1-patient-id-comm",
       "unlockRequirementText": {
         "ar": "أكمل «السيناريو 1: التحقق من هوية المريض والتواصل العلاجي» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Scenario 1: Patient Identification & Therapeutic Communication\" first to unlock this stage."
+        "en": "Complete \"Scenario 1: Patient Identification & Therapeutic Communication\"first to unlock this stage."
       },
       "accentHex": 165063,
       "title": {
@@ -489,8 +489,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       },
       "badgeIcon": "",
       "badgeTitle": {
-        "ar": " بطل اللحظات الخمس لنظافة اليدين",
-        "en": " WHO 5 Moments Champion"
+        "ar": "بطل اللحظات الخمس لنظافة اليدين",
+        "en": "WHO 5 Moments Champion"
       },
       "primaryNpc": "preceptorKareem",
       "briefing": {
@@ -545,8 +545,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": " الفرك الكحولي (20–30 ثانية): الخيار المفضل روتينياً طالما اليدان غير متسختين ظاهرياً.",
-                  "en": " Alcohol Handrub (20–30 sec): Preferred routine method when hands are not visibly soiled."
+                  "ar": "الفرك الكحولي (20–30 ثانية): الخيار المفضل روتينياً طالما اليدان غير متسختين ظاهرياً.",
+                  "en": "Alcohol Handrub (20–30 sec): Preferred routine method when hands are not visibly soiled."
                 }
               },
               {
@@ -556,8 +556,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": " الماء والصابون (40–60 ثانية): إلزامي عند اتساخ اليدين ظاهرياً، أو بعد التعرض لسوائل الجسم، أو مع الميكروبات المكونة للأبواغ (مثل C. difficile).",
-                  "en": " Soap & Water (40–60 sec): Mandatory when hands are visibly soiled, after body fluid exposure, or when caring for spore-forming organisms (e.g., C. difficile)."
+                  "ar": "الماء والصابون (40–60 ثانية): إلزامي عند اتساخ اليدين ظاهرياً، أو بعد التعرض لسوائل الجسم، أو مع الميكروبات المكونة للأبواغ (مثل C. difficile).",
+                  "en": "Soap & Water (40–60 sec): Mandatory when hands are visibly soiled, after body fluid exposure, or when caring for spore-forming organisms (e.g., C. difficile)."
                 }
               },
               {
@@ -567,8 +567,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 3"
                 },
                 "detail": {
-                  "ar": " نزع القفازات يتبعه دائماً تطهير فوري لليدين لأن القفازات قد تحتوي ثقوباً مجهرية.",
-                  "en": " Always perform hand hygiene immediately after removing gloves."
+                  "ar": "نزع القفازات يتبعه دائماً تطهير فوري لليدين لأن القفازات قد تحتوي ثقوباً مجهرية.",
+                  "en": "Always perform hand hygiene immediately after removing gloves."
                 }
               }
             ],
@@ -639,7 +639,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
             {
               "id": "preceptorKareem_start_c1",
               "label": {
-                "ar": "نعم، هذه هي \"اللحظة الخامسة\" (بعد ملامسة محيط المريض) لأن الأسطح القريبة قد تحمل ميكروبات",
+                "ar": "نعم، هذه هي \"اللحظة الخامسة\"(بعد ملامسة محيط المريض) لأن الأسطح القريبة قد تحمل ميكروبات",
                 "en": "Yes—this is Moment 5 (after touching patient surroundings), as bedside surfaces carry organisms"
               },
               "nextNodeId": "educatorMona_start",
@@ -753,7 +753,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "na-scen-2-hand-hygiene",
       "unlockRequirementText": {
         "ar": "أكمل «السيناريو 2: اللحظات الخمس لنظافة اليدين (WHO 5 Moments)» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Scenario 2: WHO 5 Moments for Hand Hygiene\" first to unlock this stage."
+        "en": "Complete \"Scenario 2: WHO 5 Moments for Hand Hygiene\"first to unlock this stage."
       },
       "accentHex": 165063,
       "title": {
@@ -770,8 +770,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       },
       "badgeIcon": "",
       "badgeTitle": {
-        "ar": " خبير الوقاية والعزل الآمن",
-        "en": " Safe PPE & Isolation Specialist"
+        "ar": "خبير الوقاية والعزل الآمن",
+        "en": "Safe PPE & Isolation Specialist"
       },
       "primaryNpc": "preceptorKareem",
       "briefing": {
@@ -826,8 +826,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": " ترتيب الارتداء (Donning): تطهير اليدين المريول (Gown) القناع (Mask) واقي العينين القفازات (تغطي أساور المريول).",
-                  "en": " Donning Order: Hand Hygiene Gown Mask Eye Protection Gloves (cuffs over gown sleeves)."
+                  "ar": "ترتيب الارتداء (Donning): تطهير اليدين المريول (Gown) القناع (Mask) واقي العينين القفازات (تغطي أساور المريول).",
+                  "en": "Donning Order: Hand Hygiene Gown Mask Eye Protection Gloves (cuffs over gown sleeves)."
                 }
               },
               {
@@ -837,8 +837,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": " ترتيب الخلع (Doffing): القفازات أولاً واقي العينين المريول (بطيه للداخل) القناع أخيراً تطهير اليدين فوراً.",
-                  "en": " Doffing Order: Gloves first Eye Protection Gown (rolled inside-out) Mask last Immediate Hand Hygiene."
+                  "ar": "ترتيب الخلع (Doffing): القفازات أولاً واقي العينين المريول (بطيه للداخل) القناع أخيراً تطهير اليدين فوراً.",
+                  "en": "Doffing Order: Gloves first Eye Protection Gown (rolled inside-out) Mask last Immediate Hand Hygiene."
                 }
               }
             ],
@@ -1023,7 +1023,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "na-scen-3-ppe-basics",
       "unlockRequirementText": {
         "ar": "أكمل «السيناريو 3: أساسيات معدات الوقاية الشخصية (PPE)» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Scenario 3: PPE Basics — Donning, Doffing & Isolation\" first to unlock this stage."
+        "en": "Complete \"Scenario 3: PPE Basics — Donning, Doffing & Isolation\"first to unlock this stage."
       },
       "accentHex": 165063,
       "title": {
@@ -1040,8 +1040,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       },
       "badgeIcon": "",
       "badgeTitle": {
-        "ar": " درع الوقاية من الحساسية الدوائية",
-        "en": " Allergy Safety Shield"
+        "ar": "درع الوقاية من الحساسية الدوائية",
+        "en": "Allergy Safety Shield"
       },
       "primaryNpc": "patientSamira",
       "briefing": {
@@ -1096,8 +1096,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": " فحص سوار الحساسية وتوثيق اسم المادة المسببة للحساسية في السجل الطبي.",
-                  "en": " Check the allergy wristband and documented allergen list in the electronic chart."
+                  "ar": "فحص سوار الحساسية وتوثيق اسم المادة المسببة للحساسية في السجل الطبي.",
+                  "en": "Check the allergy wristband and documented allergen list in the electronic chart."
                 }
               },
               {
@@ -1107,8 +1107,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": " سؤال المريض عن طبيعة التفاعل السابق (طفح بسيط؟ أم تورم بالحلق/ضيق تنفس/تأق؟).",
-                  "en": " Ask the patient to describe the exact prior reaction (mild GI upset vs. hives, swelling, or breathing difficulty)."
+                  "ar": "سؤال المريض عن طبيعة التفاعل السابق (طفح بسيط؟ أم تورم بالحلق/ضيق تنفس/تأق؟).",
+                  "en": "Ask the patient to describe the exact prior reaction (mild GI upset vs. hives, swelling, or breathing difficulty)."
                 }
               },
               {
@@ -1118,8 +1118,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 3"
                 },
                 "detail": {
-                  "ar": " إيقاف الإعطاء فوراً (Hold) والتصعيد للطبيب والصيدلي الإكلينيكي عند وجود تعارض أو حساسية شديدة.",
-                  "en": " Hold administration immediately and escalate to the prescriber and pharmacist if severe allergy or cross-reactivity exists."
+                  "ar": "إيقاف الإعطاء فوراً (Hold) والتصعيد للطبيب والصيدلي الإكلينيكي عند وجود تعارض أو حساسية شديدة.",
+                  "en": "Hold administration immediately and escalate to the prescriber and pharmacist if severe allergy or cross-reactivity exists."
                 }
               }
             ],
@@ -1304,7 +1304,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "na-scen-4-allergy-check",
       "unlockRequirementText": {
         "ar": "أكمل «السيناريو 4: التحقق من الحساسية الدوائية والتصعيد السريري» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Scenario 4: Medication-Allergy Verification & Escalation\" first to unlock this stage."
+        "en": "Complete \"Scenario 4: Medication-Allergy Verification & Escalation\"first to unlock this stage."
       },
       "accentHex": 165063,
       "title": {
@@ -1321,8 +1321,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       },
       "badgeIcon": "",
       "badgeTitle": {
-        "ar": " محقق الحقوق الستة لسلامة الدواء",
-        "en": " Six Rights Safety Champion"
+        "ar": "محقق الحقوق الستة لسلامة الدواء",
+        "en": "Six Rights Safety Champion"
       },
       "primaryNpc": "educatorMona",
       "briefing": {
@@ -1377,8 +1377,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": " المريض الصحيح (Right Patient) والدواء الصحيح (Right Medication) عبر قراءة الاسم العلمي والباركود.",
-                  "en": " Right Patient & Right Medication verified via generic name and barcode scan."
+                  "ar": "المريض الصحيح (Right Patient) والدواء الصحيح (Right Medication) عبر قراءة الاسم العلمي والباركود.",
+                  "en": "Right Patient & Right Medication verified via generic name and barcode scan."
                 }
               },
               {
@@ -1388,8 +1388,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": " الطريق الصحيح للإعطاء (Right Route) والتوقيت الصحيح (Right Time) وفق السجل المعتمد.",
-                  "en": " Right Route & Right Time matched strictly to the verified chart order."
+                  "ar": "الطريق الصحيح للإعطاء (Right Route) والتوقيت الصحيح (Right Time) وفق السجل المعتمد.",
+                  "en": "Right Route & Right Time matched strictly to the verified chart order."
                 }
               },
               {
@@ -1399,8 +1399,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 3"
                 },
                 "detail": {
-                  "ar": " التوثيق الصحيح (Right Documentation): يتم التوثيق فور الإعطاء الفعلي وليس قبله أبداً.",
-                  "en": " Right Documentation: Record administration immediately AFTER giving the medication, never beforehand."
+                  "ar": "التوثيق الصحيح (Right Documentation): يتم التوثيق فور الإعطاء الفعلي وليس قبله أبداً.",
+                  "en": "Right Documentation: Record administration immediately AFTER giving the medication, never beforehand."
                 }
               }
             ],
@@ -1585,7 +1585,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "na-scen-5-med-safety-rights",
       "unlockRequirementText": {
         "ar": "أكمل «السيناريو 5: التحقق من سلامة الدواء (الحقوق الستة بدون وصف جرعات)» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Scenario 5: Medication Safety Verification (The 6 Rights)\" first to unlock this stage."
+        "en": "Complete \"Scenario 5: Medication Safety Verification (The 6 Rights)\"first to unlock this stage."
       },
       "accentHex": 165063,
       "title": {
@@ -1602,8 +1602,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       },
       "badgeIcon": "",
       "badgeTitle": {
-        "ar": " راصد العلامات التحذيرية المبكرة",
-        "en": " Early Warning & Red-Flag Responder"
+        "ar": "راصد العلامات التحذيرية المبكرة",
+        "en": "Early Warning & Red-Flag Responder"
       },
       "primaryNpc": "patientSamira",
       "briefing": {
@@ -1844,7 +1844,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "na-scen-6-vitals-red-flags",
       "unlockRequirementText": {
         "ar": "أكمل «السيناريو 6: رصد العلامات الحيوية وتصعيد المؤشرات التحذيرية (Red Flags)» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Scenario 6: Observing Vital Signs & Escalating Red Flags\" first to unlock this stage."
+        "en": "Complete \"Scenario 6: Observing Vital Signs & Escalating Red Flags\"first to unlock this stage."
       },
       "accentHex": 165063,
       "title": {
@@ -1861,8 +1861,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       },
       "badgeIcon": "",
       "badgeTitle": {
-        "ar": " حامي سلامة البيئة ومنع السقوط",
-        "en": " Fall Prevention & Safety Champion"
+        "ar": "حامي سلامة البيئة ومنع السقوط",
+        "en": "Fall Prevention & Safety Champion"
       },
       "primaryNpc": "patientSamira",
       "briefing": {
@@ -1917,8 +1917,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": " السرير في أدنى وضع آمن (Lowest Position) مع قفل مكابح العجلات (Brakes Locked).",
-                  "en": " Bed in lowest safe position with wheel brakes locked."
+                  "ar": "السرير في أدنى وضع آمن (Lowest Position) مع قفل مكابح العجلات (Brakes Locked).",
+                  "en": "Bed in lowest safe position with wheel brakes locked."
                 }
               },
               {
@@ -1928,8 +1928,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": " جرس النداء (Call Light) والمقتنيات الشخصية في متناول يد المريض مباشرة.",
-                  "en": " Call bell and personal items placed within easy reach of the patient."
+                  "ar": "جرس النداء (Call Light) والمقتنيات الشخصية في متناول يد المريض مباشرة.",
+                  "en": "Call bell and personal items placed within easy reach of the patient."
                 }
               },
               {
@@ -1939,8 +1939,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 3"
                 },
                 "detail": {
-                  "ar": " ارتداء جوارب مانعة للانزلاق، وإضاءة ليلية كافية، وإخلاء الممر من الأسلاك والعوائق.",
-                  "en": " Non-slip footwear available, nightlight on, and floor pathways free of cords or spills."
+                  "ar": "ارتداء جوارب مانعة للانزلاق، وإضاءة ليلية كافية، وإخلاء الممر من الأسلاك والعوائق.",
+                  "en": "Non-slip footwear available, nightlight on, and floor pathways free of cords or spills."
                 }
               }
             ],
@@ -2125,7 +2125,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "na-scen-7-fall-prevention",
       "unlockRequirementText": {
         "ar": "أكمل «السيناريو 7: الوقاية من سقوط المرضى وسلامة بيئة الغرفة» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Scenario 7: Patient Fall Prevention & Environmental Safety\" first to unlock this stage."
+        "en": "Complete \"Scenario 7: Patient Fall Prevention & Environmental Safety\"first to unlock this stage."
       },
       "accentHex": 165063,
       "title": {
@@ -2142,8 +2142,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       },
       "badgeIcon": "",
       "badgeTitle": {
-        "ar": " أمين دقة العينات المخبرية",
-        "en": " Bedside Specimen Integrity Pro"
+        "ar": "أمين دقة العينات المخبرية",
+        "en": "Bedside Specimen Integrity Pro"
       },
       "primaryNpc": "educatorMona",
       "briefing": {
@@ -2198,8 +2198,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": " وضع الملصق بجانب سرير المريض مباشرة وفور جمع العينة (Never leave bedside unlabeled).",
-                  "en": " Label the container at the bedside immediately after collection—never in the hallway or nurses station."
+                  "ar": "وضع الملصق بجانب سرير المريض مباشرة وفور جمع العينة (Never leave bedside unlabeled).",
+                  "en": "Label the container at the bedside immediately after collection—never in the hallway or nurses station."
                 }
               },
               {
@@ -2209,8 +2209,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": " تدوين اسم المريض الكامل، الرقم الطبي، تاريخ ووقت السحب الدقيق، وموقع/نوع العينة.",
-                  "en": " Include full patient name, MRN, exact collection date/time, specimen source, and collector ID."
+                  "ar": "تدوين اسم المريض الكامل، الرقم الطبي، تاريخ ووقت السحب الدقيق، وموقع/نوع العينة.",
+                  "en": "Include full patient name, MRN, exact collection date/time, specimen source, and collector ID."
                 }
               },
               {
@@ -2220,8 +2220,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 3"
                 },
                 "detail": {
-                  "ar": " عدم إحضار ملصقات تخص أكثر من مريض واحد في الجيب أو على العربة.",
-                  "en": " Never carry labels for more than one patient at a time."
+                  "ar": "عدم إحضار ملصقات تخص أكثر من مريض واحد في الجيب أو على العربة.",
+                  "en": "Never carry labels for more than one patient at a time."
                 }
               }
             ],
@@ -2406,7 +2406,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "na-scen-8-specimen-labeling",
       "unlockRequirementText": {
         "ar": "أكمل «السيناريو 8: مبادئ سحب وترميز العينات المخبرية بجانب السرير» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Scenario 8: Specimen Collection & Bedside Labeling Principles\" first to unlock this stage."
+        "en": "Complete \"Scenario 8: Specimen Collection & Bedside Labeling Principles\"first to unlock this stage."
       },
       "accentHex": 165063,
       "title": {
@@ -2423,8 +2423,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       },
       "badgeIcon": "",
       "badgeTitle": {
-        "ar": " سفير التوعية بالمضادات الحيوية",
-        "en": " Antibiotic Stewardship Educator"
+        "ar": "سفير التوعية بالمضادات الحيوية",
+        "en": "Antibiotic Stewardship Educator"
       },
       "primaryNpc": "patientSamira",
       "briefing": {
@@ -2479,8 +2479,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": " المضادات الحيوية لا تعالج الفيروسات (مثل الزكام والإنفلونزا معظم التهابات الحلق البسيطة).",
-                  "en": " Antibiotics do not treat viruses (such as common colds, flu, or most viral sore throats)."
+                  "ar": "المضادات الحيوية لا تعالج الفيروسات (مثل الزكام والإنفلونزا معظم التهابات الحلق البسيطة).",
+                  "en": "Antibiotics do not treat viruses (such as common colds, flu, or most viral sore throats)."
                 }
               },
               {
@@ -2490,8 +2490,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": " عدم مشاركة المضادات الحيوية مع الآخرين أو الاحتفاظ ببقايا الدواء لاستخدامها لاحقاً بدون تقييم طبي.",
-                  "en": " Never share antibiotics with family members or save leftover doses for future illnesses."
+                  "ar": "عدم مشاركة المضادات الحيوية مع الآخرين أو الاحتفاظ ببقايا الدواء لاستخدامها لاحقاً بدون تقييم طبي.",
+                  "en": "Never share antibiotics with family members or save leftover doses for future illnesses."
                 }
               },
               {
@@ -2501,8 +2501,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 3"
                 },
                 "detail": {
-                  "ar": " إبلاغ الفريق الطبي فوراً إذا ظهر طفح جلدي، إسهال شديد مستمر، أو ضيق تنفس.",
-                  "en": " Contact a healthcare provider promptly if rash, severe watery diarrhea, or breathing difficulty occurs."
+                  "ar": "إبلاغ الفريق الطبي فوراً إذا ظهر طفح جلدي، إسهال شديد مستمر، أو ضيق تنفس.",
+                  "en": "Contact a healthcare provider promptly if rash, severe watery diarrhea, or breathing difficulty occurs."
                 }
               }
             ],
@@ -2687,7 +2687,7 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       "requiredMissionId": "na-scen-9-antibiotic-education",
       "unlockRequirementText": {
         "ar": "أكمل «السيناريو 9: تثقيف المريض والأسرة حول الاستخدام الرشيد للمضادات الحيوية» أولاً لفتح هذه المرحلة.",
-        "en": "Complete \"Scenario 9: Patient & Family Antibiotic Stewardship Education\" first to unlock this stage."
+        "en": "Complete \"Scenario 9: Patient & Family Antibiotic Stewardship Education\"first to unlock this stage."
       },
       "accentHex": 165063,
       "title": {
@@ -2704,8 +2704,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
       },
       "badgeIcon": "",
       "badgeTitle": {
-        "ar": " خريج أكاديمية التمريض المعتمد (SBAR Master)",
-        "en": " Certified Nurse Academy Graduate (SBAR Master)"
+        "ar": "خريج أكاديمية التمريض المعتمد (SBAR Master)",
+        "en": "Certified Nurse Academy Graduate (SBAR Master)"
       },
       "primaryNpc": "preceptorKareem",
       "briefing": {
@@ -2760,8 +2760,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 1"
                 },
                 "detail": {
-                  "ar": " S — Situation: اسم المريض الكامل، الرقم الطبي، الغرفة، وسبب التنويم الحالي.",
-                  "en": " S — Situation: Full patient name, MRN, room, and primary reason for admission."
+                  "ar": "S — Situation: اسم المريض الكامل، الرقم الطبي، الغرفة، وسبب التنويم الحالي.",
+                  "en": "S — Situation: Full patient name, MRN, room, and primary reason for admission."
                 }
               },
               {
@@ -2771,8 +2771,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 2"
                 },
                 "detail": {
-                  "ar": " B — Background: التاريخ المرضي، الحساسية الدوائية المسجلة (ومدى خطورتها)، وحالة العزل.",
-                  "en": " B — Background: Relevant history, verified allergies/reaction type, and isolation status."
+                  "ar": "B — Background: التاريخ المرضي، الحساسية الدوائية المسجلة (ومدى خطورتها)، وحالة العزل.",
+                  "en": "B — Background: Relevant history, verified allergies/reaction type, and isolation status."
                 }
               },
               {
@@ -2782,8 +2782,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 3"
                 },
                 "detail": {
-                  "ar": " A — Assessment: أحدث العلامات الحيوية، اتجاه التحسن أو التدهور، وحالة خطر السقوط.",
-                  "en": " A — Assessment: Latest vital signs trend, line/catheter status, and fall-risk precautions."
+                  "ar": "A — Assessment: أحدث العلامات الحيوية، اتجاه التحسن أو التدهور، وحالة خطر السقوط.",
+                  "en": "A — Assessment: Latest vital signs trend, line/catheter status, and fall-risk precautions."
                 }
               },
               {
@@ -2793,8 +2793,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
                   "en": "Standard Step 4"
                 },
                 "detail": {
-                  "ar": " R — Recommendation: نتائج المزارع المعلقة التي تحتاج متابعة، وموعد التقييم القادم.",
-                  "en": " R — Recommendation: Pending culture results to follow up and scheduled reassessments."
+                  "ar": "R — Recommendation: نتائج المزارع المعلقة التي تحتاج متابعة، وموعد التقييم القادم.",
+                  "en": "R — Recommendation: Pending culture results to follow up and scheduled reassessments."
                 }
               }
             ],
@@ -2882,8 +2882,8 @@ export const NURSE_ACADEMY_CONFIG: Cartoon3DGameConfig = {
             {
               "id": "preceptorKareem_start_c2",
               "label": {
-                "ar": "أقول باختصار: \"المريضة مستقرة وكل شيء في الملف\" وأغادر بسرعة",
-                "en": "Just say: \"She is fine, everything is in the chart\" and leave quickly"
+                "ar": "أقول باختصار: \"المريضة مستقرة وكل شيء في الملف\"وأغادر بسرعة",
+                "en": "Just say: \"She is fine, everything is in the chart\"and leave quickly"
               },
               "nextNodeId": "preceptorKareem_start",
               "quality": "caution",

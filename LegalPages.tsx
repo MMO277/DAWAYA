@@ -159,8 +159,8 @@ const PRIVACY: Section[] = [
     h: ['حقوقك', 'Your rights'],
     p: [
       [
-        'طبقًا لقانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020، لك حق الوصول إلى بياناتك وتصحيحها وحذفها وسحب موافقتك. اطلب أي منها على ' + SUPPORT + ' وسيُنفَّذ على الحساب المرتبط بالطلب.',
-        'Under the Egyptian Personal Data Protection Law No. 151 of 2020 you have the right to reach your data, correct it, delete it and withdraw your consent. Ask for any of these at ' + SUPPORT + ' and it will be carried out on the account the request comes from.',
+        'طبقًا لقانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020، لك حق الوصول إلى بياناتك وتصحيحها وحذفها وسحب موافقتك. اطلب أي منها على '+ SUPPORT + 'وسيُنفَّذ على الحساب المرتبط بالطلب.',
+        'Under the Egyptian Personal Data Protection Law No. 151 of 2020 you have the right to reach your data, correct it, delete it and withdraw your consent. Ask for any of these at '+ SUPPORT + 'and it will be carried out on the account the request comes from.',
       ],
     ],
   },
@@ -184,9 +184,9 @@ const PRIVACY: Section[] = [
   },
 ];
 
-function LegalPage({ kind }: { kind: 'terms' | 'privacy' }) {
+function LegalPage({ kind }: { kind: 'terms'| 'privacy'}) {
   const { lang } = useLang();
-  const sections = kind === 'terms' ? TERMS : PRIVACY;
+  const sections = kind === 'terms'? TERMS : PRIVACY;
   const title =
     kind === 'terms'
       ? tr(lang, 'شروط الاستخدام', 'Terms of Use')
@@ -202,51 +202,51 @@ function LegalPage({ kind }: { kind: 'terms' | 'privacy' }) {
   }, [kind]);
 
   return (
-    <main className="wrap" style={{ maxWidth: '760px', margin: '0 auto', padding: '20px 16px 60px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '6px' }}>
-        <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none', color: 'var(--ds-ink)', fontSize: '0.86rem' }}>
-          <Icon name="arrowLeft" size={16} />
+    <main className="wrap"style={{ maxWidth: '760px', margin: '0 auto', padding: '20px 16px 60px'}}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '6px'}}>
+        <Link to="/"style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none', color: 'var(--ds-ink)', fontSize: '0.86rem'}}>
+          <Icon name="arrowLeft"size={16} />
           {tr(lang, 'رجوع للرئيسية', 'Back to home')}
         </Link>
-        <Link to={other.to} style={{ textDecoration: 'none', color: 'var(--ds-muted)', fontSize: '0.84rem' }}>
+        <Link to={other.to} style={{ textDecoration: 'none', color: 'var(--ds-muted)', fontSize: '0.84rem'}}>
           {other.label}
         </Link>
       </div>
 
-      <h1 style={{ fontSize: '1.35rem', fontWeight: 600, color: 'var(--ds-ink)', margin: '14px 0 4px' }}>
+      <h1 style={{ fontSize: '1.35rem', fontWeight: 600, color: 'var(--ds-ink)', margin: '14px 0 4px'}}>
         {title}
       </h1>
-      <p style={{ margin: '0 0 18px', color: 'var(--ds-muted)', fontSize: '0.82rem' }}>
+      <p style={{ margin: '0 0 18px', color: 'var(--ds-muted)', fontSize: '0.82rem'}}>
         {tr(lang, 'دوايا | DAWAYA', 'DAWAYA')} · {updated}
       </p>
 
-      <div style={{ display: 'grid', gap: '12px' }}>
+      <div style={{ display: 'grid', gap: '12px'}}>
         {sections.map((s, i) => (
-          <section key={i} className="card" style={{ padding: '16px 18px', borderRadius: 'var(--ds-r-md)' }}>
-            <h2 style={{ fontSize: '0.98rem', fontWeight: 600, color: 'var(--ds-ink)', margin: '0 0 8px' }}>
-              {lang === 'ar' ? s.h[0] : s.h[1]}
+          <section key={i} className="card"style={{ padding: '16px 18px', borderRadius: 'var(--ds-r-md)'}}>
+            <h2 style={{ fontSize: '0.98rem', fontWeight: 600, color: 'var(--ds-ink)', margin: '0 0 8px'}}>
+              {lang === 'ar'? s.h[0] : s.h[1]}
             </h2>
             {s.p.map((para, j) => (
               <p key={j} style={{ margin: j === 0 ? 0 : '10px 0 0', color: 'var(--ds-ink)', fontSize: '0.9rem', lineHeight: 1.75 }}>
-                {lang === 'ar' ? para[0] : para[1]}
+                {lang === 'ar'? para[0] : para[1]}
               </p>
             ))}
           </section>
         ))}
       </div>
 
-      <p style={{ marginTop: '18px', color: 'var(--ds-muted)', fontSize: '0.84rem' }}>
+      <p style={{ marginTop: '18px', color: 'var(--ds-muted)', fontSize: '0.84rem'}}>
         {tr(lang, 'للتواصل:', 'Contact:')}{' '}
-        <a href={'mailto:' + SUPPORT} style={{ color: 'var(--ds-ink)' }}>{SUPPORT}</a>
+        <a href={'mailto:'+ SUPPORT} style={{ color: 'var(--ds-ink)'}}>{SUPPORT}</a>
       </p>
     </main>
   );
 }
 
 export function TermsPage() {
-  return <LegalPage kind="terms" />;
+  return <LegalPage kind="terms"/>;
 }
 
 export function PrivacyPage() {
-  return <LegalPage kind="privacy" />;
+  return <LegalPage kind="privacy"/>;
 }

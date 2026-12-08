@@ -62,7 +62,7 @@ export const AI_ACTION_REGISTRY: Record<AiActionType, AiActionDefinition> = {
     descriptionAr: 'بيشيل المرض المزمن أو الحالة الصحية من ملفك بعد تأكيدك.',
     descriptionEn: 'Removes a medical condition from your Health Profile after confirmation.',
     riskLevel: 'confirmation_required',
-    icon: '🗑️',
+    icon: '🗑',
   },
   add_allergy: {
     type: 'add_allergy',
@@ -80,7 +80,7 @@ export const AI_ACTION_REGISTRY: Record<AiActionType, AiActionDefinition> = {
     descriptionAr: 'بيمسح حساسية الدوا دي من سجل حساسيتك بعد تأكيدك.',
     descriptionEn: 'Removes a drug allergy record from your Health Profile after confirmation.',
     riskLevel: 'confirmation_required',
-    icon: '🗑️',
+    icon: '🗑',
   },
   update_vitals: {
     type: 'update_vitals',
@@ -89,7 +89,7 @@ export const AI_ACTION_REGISTRY: Record<AiActionType, AiActionDefinition> = {
     descriptionAr: 'بيحدث الوزن أو السن أو الاسم أو فصيلة الدم أو حالة الكلى/الكبد/الحمل في ملفك.',
     descriptionEn: 'Updates weight, age, blood type, or organ/pregnancy status in the Health Profile.',
     riskLevel: 'confirmation_required',
-    icon: '⚖️',
+    icon: '⚖',
   },
   add_medication: {
     type: 'add_medication',
@@ -107,7 +107,7 @@ export const AI_ACTION_REGISTRY: Record<AiActionType, AiActionDefinition> = {
     descriptionAr: 'بيشيل الدوا أو يوقفه من قايمة أدويتك الحالية بعد تأكيدك.',
     descriptionEn: 'Removes or discontinues a medication from your current medication list.',
     riskLevel: 'confirmation_required',
-    icon: '🗑️',
+    icon: '🗑',
   },
   add_prescription: {
     type: 'add_prescription',
@@ -170,7 +170,7 @@ export const AI_ACTION_REGISTRY: Record<AiActionType, AiActionDefinition> = {
     descriptionAr: 'بيعرض كل الحساسيات المتسجلة في ملفك.',
     descriptionEn: 'Displays the patient’s documented drug allergies.',
     riskLevel: 'read_only',
-    icon: '🛡️',
+    icon: '🛡',
   },
   show_medications: {
     type: 'show_medications',
@@ -232,25 +232,25 @@ export interface DetectedActionIntent<K extends AiActionType = AiActionType> {
   missingFields?: string[];
   safetyRefusal?: {
     refused: true;
-    reasonCode: 'no_double_dose' | 'no_diagnosis' | 'no_unprescribed_antibiotic';
+    reasonCode: 'no_double_dose'| 'no_diagnosis'| 'no_unprescribed_antibiotic';
     messageAr: string;
     messageEn: string;
   };
 }
 
 const KNOWN_CONDITIONS_MAP: Array<{ pattern: RegExp; nameAr: string; nameEn: string }> = [
-  { pattern: /(type\s*1\s*diabetes|سكري?\s*النوع\s*(الأول|الاول|1))/i, nameAr: 'السكري من النوع الأول (Type 1 Diabetes)', nameEn: 'Type 1 Diabetes' },
-  { pattern: /(type\s*2\s*diabetes|سكري?\s*النوع\s*(الثاني|التاني|2))/i, nameAr: 'السكري من النوع الثاني (Type 2 Diabetes)', nameEn: 'Type 2 Diabetes' },
-  { pattern: /(diabetes|diabetic|السكري|مرض السكر|سكر\b|السكر\b)/i, nameAr: 'مرض السكري (Diabetes Mellitus)', nameEn: 'Diabetes Mellitus' },
-  { pattern: /(hypertension|high blood pressure|ضغط الدم المرتفع|ارتفاع ضغط الدم|الضغط العالي|مرض الضغط|ضغط عالي|الضغط\b|\bضغط\b)/i, nameAr: 'ارتفاع ضغط الدم (Hypertension)', nameEn: 'Hypertension' },
-  { pattern: /(asthma|ربو|الربو|حساسية صدر|حساسيه صدر|صدر حساس)/i, nameAr: 'الربو وحساسية الصدر (Asthma)', nameEn: 'Asthma' },
-  { pattern: /(chronic kidney|renal failure|kidney disease|قصور الكلى|ضعف الكلى|مرض الكلى|فشل كلوي|تعب في الكلى|كلى)/i, nameAr: 'قصور وظائف الكلى (Chronic Kidney Disease)', nameEn: 'Chronic Kidney Disease' },
-  { pattern: /(liver disease|hepatic impairment|cirrhosis|قصور الكبد|تليف الكبد|مرض الكبد|تعب في الكبد|كبد)/i, nameAr: 'اعتلال وظائف الكبد (Hepatic Condition)', nameEn: 'Hepatic Condition' },
-  { pattern: /(heart failure|coronary|cardiac|قصور القلب|مرض القلب|القلب|ضعف عضلة القلب)/i, nameAr: 'أمراض القلب (Cardiac Condition)', nameEn: 'Cardiac Condition' },
-  { pattern: /(g6pd|favism|أنيميا الفول|انيميا الفول|انيميا)/i, nameAr: 'أنيميا الفول (G6PD Deficiency)', nameEn: 'G6PD Deficiency (Favism)' },
-  { pattern: /(peptic ulcer|stomach ulcer|قرحة المعدة|قرحه المعده|التهاب المعدة|التهاب معده)/i, nameAr: 'قرحة والتهاب المعدة (Peptic Ulcer)', nameEn: 'Peptic Ulcer Disease' },
-  { pattern: /(hypothyroidism|hyperthyroidism|thyroid|الغدة الدرقية|الغده الدرقيه|خمول الغدة|نشاط الغدة|الغدة)/i, nameAr: 'اضطراب الغدة الدرقية (Thyroid Disorder)', nameEn: 'Thyroid Disorder' },
-  { pattern: /(cholesterol|hyperlipidemia|دهون الدم|كوليسترول|الكوليسترول)/i, nameAr: 'ارتفاع الكوليسترول ودهون الدم (Hyperlipidemia)', nameEn: 'Hyperlipidemia' },
+  { pattern: /(type\s*1\s*diabetes|سكري?\s*النوع\s*(الأول|الاول|1))/i, nameAr: 'السكري من النوع الأول (Type 1 Diabetes)', nameEn: 'Type 1 Diabetes'},
+  { pattern: /(type\s*2\s*diabetes|سكري?\s*النوع\s*(الثاني|التاني|2))/i, nameAr: 'السكري من النوع الثاني (Type 2 Diabetes)', nameEn: 'Type 2 Diabetes'},
+  { pattern: /(diabetes|diabetic|السكري|مرض السكر|سكر\b|السكر\b)/i, nameAr: 'مرض السكري (Diabetes Mellitus)', nameEn: 'Diabetes Mellitus'},
+  { pattern: /(hypertension|high blood pressure|ضغط الدم المرتفع|ارتفاع ضغط الدم|الضغط العالي|مرض الضغط|ضغط عالي|الضغط\b|\bضغط\b)/i, nameAr: 'ارتفاع ضغط الدم (Hypertension)', nameEn: 'Hypertension'},
+  { pattern: /(asthma|ربو|الربو|حساسية صدر|حساسيه صدر|صدر حساس)/i, nameAr: 'الربو وحساسية الصدر (Asthma)', nameEn: 'Asthma'},
+  { pattern: /(chronic kidney|renal failure|kidney disease|قصور الكلى|ضعف الكلى|مرض الكلى|فشل كلوي|تعب في الكلى|كلى)/i, nameAr: 'قصور وظائف الكلى (Chronic Kidney Disease)', nameEn: 'Chronic Kidney Disease'},
+  { pattern: /(liver disease|hepatic impairment|cirrhosis|قصور الكبد|تليف الكبد|مرض الكبد|تعب في الكبد|كبد)/i, nameAr: 'اعتلال وظائف الكبد (Hepatic Condition)', nameEn: 'Hepatic Condition'},
+  { pattern: /(heart failure|coronary|cardiac|قصور القلب|مرض القلب|القلب|ضعف عضلة القلب)/i, nameAr: 'أمراض القلب (Cardiac Condition)', nameEn: 'Cardiac Condition'},
+  { pattern: /(g6pd|favism|أنيميا الفول|انيميا الفول|انيميا)/i, nameAr: 'أنيميا الفول (G6PD Deficiency)', nameEn: 'G6PD Deficiency (Favism)'},
+  { pattern: /(peptic ulcer|stomach ulcer|قرحة المعدة|قرحه المعده|التهاب المعدة|التهاب معده)/i, nameAr: 'قرحة والتهاب المعدة (Peptic Ulcer)', nameEn: 'Peptic Ulcer Disease'},
+  { pattern: /(hypothyroidism|hyperthyroidism|thyroid|الغدة الدرقية|الغده الدرقيه|خمول الغدة|نشاط الغدة|الغدة)/i, nameAr: 'اضطراب الغدة الدرقية (Thyroid Disorder)', nameEn: 'Thyroid Disorder'},
+  { pattern: /(cholesterol|hyperlipidemia|دهون الدم|كوليسترول|الكوليسترول)/i, nameAr: 'ارتفاع الكوليسترول ودهون الدم (Hyperlipidemia)', nameEn: 'Hyperlipidemia'},
 ];
 
 /**
@@ -280,7 +280,7 @@ export function extractMedicationFromSentence(text: string): {
       return {
         drugName: /[\u0600-\u06FF]/.test(clean) ? prod.tradeNameAr : prod.tradeNameEn,
         antibioticId: prod.activeIngredientId,
-        activeIngredients: ing ? `${ing.nameEn} (${ing.nameAr})` : prod.activeIngredientId,
+        activeIngredients: ing ? `${ing.nameEn} (${ing.nameAr})`: prod.activeIngredientId,
         allergenFamily: mapEntry?.family || 'other',
       };
     }
@@ -309,7 +309,7 @@ export function extractMedicationFromSentence(text: string): {
   // 3. Check general allergen categories & common Egyptian phonetic spellings
   if (/(penicillin|بنسلين|بنسيلين|البنسلين|البنسيلين)/i.test(clean)) {
     return {
-      drugName: /[\u0600-\u06FF]/.test(clean) ? 'عائلة البنسلين (Penicillin)' : 'Penicillin',
+      drugName: /[\u0600-\u06FF]/.test(clean) ? 'عائلة البنسلين (Penicillin)': 'Penicillin',
       antibioticId: 'penicillin-v-potassium',
       activeIngredients: 'Penicillin / Beta-Lactam',
       allergenFamily: 'penicillin',
@@ -317,7 +317,7 @@ export function extractMedicationFromSentence(text: string): {
   }
   if (/(sulfa|sulfonamide|سلفا|السلفا|سالفا)/i.test(clean)) {
     return {
-      drugName: /[\u0600-\u06FF]/.test(clean) ? 'مركبات السلفا (Sulfa)' : 'Sulfa (Sulfonamides)',
+      drugName: /[\u0600-\u06FF]/.test(clean) ? 'مركبات السلفا (Sulfa)': 'Sulfa (Sulfonamides)',
       antibioticId: 'co-trimoxazole',
       activeIngredients: 'Sulfonamides',
       allergenFamily: 'sulfa',
@@ -325,7 +325,7 @@ export function extractMedicationFromSentence(text: string): {
   }
   if (/(cephalosporin|سيفالوسبورين|كيبوركس|زينات|روسيثين|سوبراكس)/i.test(clean)) {
     return {
-      drugName: /[\u0600-\u06FF]/.test(clean) ? 'عائلة السيفالوسبورين (Cephalosporins)' : 'Cephalosporins',
+      drugName: /[\u0600-\u06FF]/.test(clean) ? 'عائلة السيفالوسبورين (Cephalosporins)': 'Cephalosporins',
       antibioticId: 'cephalexin',
       activeIngredients: 'Cephalosporins',
       allergenFamily: 'cephalosporin',
@@ -333,7 +333,7 @@ export function extractMedicationFromSentence(text: string): {
   }
   if (/(macrolide|ماكروليد)/i.test(clean)) {
     return {
-      drugName: /[\u0600-\u06FF]/.test(clean) ? 'عائلة الماكروليد (Macrolides)' : 'Macrolides',
+      drugName: /[\u0600-\u06FF]/.test(clean) ? 'عائلة الماكروليد (Macrolides)': 'Macrolides',
       antibioticId: 'azithromycin',
       activeIngredients: 'Macrolides',
       allergenFamily: 'macrolide',
@@ -341,7 +341,7 @@ export function extractMedicationFromSentence(text: string): {
   }
   if (/(fluoroquinolone|فلوروكينولون)/i.test(clean)) {
     return {
-      drugName: /[\u0600-\u06FF]/.test(clean) ? 'عائلة الفلوروكينولون (Fluoroquinolones)' : 'Fluoroquinolones',
+      drugName: /[\u0600-\u06FF]/.test(clean) ? 'عائلة الفلوروكينولون (Fluoroquinolones)': 'Fluoroquinolones',
       antibioticId: 'ciprofloxacin',
       activeIngredients: 'Fluoroquinolones',
       allergenFamily: 'fluoroquinolone',
@@ -349,7 +349,7 @@ export function extractMedicationFromSentence(text: string): {
   }
   if (/(tetracycline|تتراسيكلين)/i.test(clean)) {
     return {
-      drugName: /[\u0600-\u06FF]/.test(clean) ? 'عائلة التتراسيكلين (Tetracyclines)' : 'Tetracyclines',
+      drugName: /[\u0600-\u06FF]/.test(clean) ? 'عائلة التتراسيكلين (Tetracyclines)': 'Tetracyclines',
       antibioticId: 'doxycycline',
       activeIngredients: 'Tetracyclines',
       allergenFamily: 'tetracycline',
@@ -358,14 +358,14 @@ export function extractMedicationFromSentence(text: string): {
 
   // 4. Common co-medications & chronic medications in Egypt
   const commonMeds: Array<{ re: RegExp; en: string; ar: string }> = [
-    { re: /(panadol|paracetamol|بانادول|بنادول|باراسيتامول|سيتال|أبيمول|ابيمول|ادول)/i, en: 'Paracetamol (Panadol)', ar: 'باراسيتامول (بانادول)' },
-    { re: /(brufen|ibuprofen|بروفين|إيبوبروفين|ايبوبروفين)/i, en: 'Ibuprofen (Brufen)', ar: 'بروفين (إيبوبروفين)' },
-    { re: /(cataflam|voltaren|diclofenac|كتافلام|فولتارين|كيتوفان)/i, en: 'Diclofenac (Cataflam)', ar: 'كتافلام / فولتارين' },
-    { re: /(warfarin|marevan|وارفارين|ماريفان)/i, en: 'Warfarin (Marevan)', ar: 'ماريفان (وارفارين للسيولة)' },
-    { re: /(metformin|glucophage|ميتفورمين|جلوكوفاج|سيدوفاج)/i, en: 'Metformin (Glucophage)', ar: 'جلوكوفاج / سيدوفاج (ميتفورمين)' },
-    { re: /(concor|bisoprolol|كونكور)/i, en: 'Concor (Bisoprolol)', ar: 'كونكور (لعلاج الضغط)' },
-    { re: /(omeprazole|antodine|controloc|أوميبرازول|اوميبرازول|أنتودين|انتودين|كونترولوك)/i, en: 'Omeprazole / Controloc', ar: 'أوميبرازول / كونترولوك (للمعدة)' },
-    { re: /(aspirin|jusprin|أسبرين|اسبرين|جوسبرين)/i, en: 'Aspirin', ar: 'أسبرين / جوسبرين' },
+    { re: /(panadol|paracetamol|بانادول|بنادول|باراسيتامول|سيتال|أبيمول|ابيمول|ادول)/i, en: 'Paracetamol (Panadol)', ar: 'باراسيتامول (بانادول)'},
+    { re: /(brufen|ibuprofen|بروفين|إيبوبروفين|ايبوبروفين)/i, en: 'Ibuprofen (Brufen)', ar: 'بروفين (إيبوبروفين)'},
+    { re: /(cataflam|voltaren|diclofenac|كتافلام|فولتارين|كيتوفان)/i, en: 'Diclofenac (Cataflam)', ar: 'كتافلام / فولتارين'},
+    { re: /(warfarin|marevan|وارفارين|ماريفان)/i, en: 'Warfarin (Marevan)', ar: 'ماريفان (وارفارين للسيولة)'},
+    { re: /(metformin|glucophage|ميتفورمين|جلوكوفاج|سيدوفاج)/i, en: 'Metformin (Glucophage)', ar: 'جلوكوفاج / سيدوفاج (ميتفورمين)'},
+    { re: /(concor|bisoprolol|كونكور)/i, en: 'Concor (Bisoprolol)', ar: 'كونكور (لعلاج الضغط)'},
+    { re: /(omeprazole|antodine|controloc|أوميبرازول|اوميبرازول|أنتودين|انتودين|كونترولوك)/i, en: 'Omeprazole / Controloc', ar: 'أوميبرازول / كونترولوك (للمعدة)'},
+    { re: /(aspirin|jusprin|أسبرين|اسبرين|جوسبرين)/i, en: 'Aspirin', ar: 'أسبرين / جوسبرين'},
   ];
   for (const cm of commonMeds) {
     if (cm.re.test(clean)) {
@@ -397,16 +397,16 @@ export function extractClockTimesFromText(raw: string): string[] {
     if (h < 0 || h > 23 || min < 0 || min > 59) continue;
 
     const isPm =
-      period === 'pm' ||
-      period === 'م' ||
+      period === 'pm'||
+      period === 'م'||
       period.includes('مساء') ||
       period.includes('ليل') ||
       period.includes('عصر') ||
       period.includes('ظهر') ||
       period.includes('ضهر');
     const isAm =
-      period === 'am' ||
-      period === 'ص' ||
+      period === 'am'||
+      period === 'ص'||
       period.includes('صباح') ||
       period.includes('صبح') ||
       period.includes('فجر');
@@ -449,7 +449,7 @@ export function extractClockTimesFromText(raw: string): string[] {
     }
   }
 
-  // If patient says "كل 12 ساعة" / "مرتين في اليوم" / "every 12 hours" without a specific hour, default to 09:00 and 21:00
+  // If patient says "كل 12 ساعة"/ "مرتين في اليوم"/ "every 12 hours"without a specific hour, default to 09:00 and 21:00
   if (times.length === 0) {
     if (/(كل\s*12\s*ساع|مرتين\s*(?:في\s*)?اليوم|مرتين\s*يوميا|every\s*12\s*h|twice\s*daily)/i.test(normalizedDigits)) {
       times.push('09:00', '21:00');
@@ -491,9 +491,9 @@ export function detectPatientActionIntent(
         refused: true,
         reasonCode: 'no_double_dose',
         messageAr:
-          '⚠️ خلي بالك يا فندم، أوعى تضاعف الجرعة أبداً أو تاخد حبايتين مع بعض عشان تعوض الجرعة اللي نسيتها! مضاعفة جرعة المضاد الحيوي خطر وممكن تعمل تسمم دوائي أو آثار جانبية شديدة.\n\nالصح إيه؟ لو افتكرت الجرعة قريب من ميعادها خدها عادي، لكن لو ميعاد الجرعة اللي بعدها قرب خلاص، فوّت الجرعة اللي نسيتها وكمل في مواعيدك الطبيعية، وراجع الصيدلي أو الدكتور لو محتار.',
+ '⚠ خلي بالك يا فندم، أوعى تضاعف الجرعة أبداً أو تاخد حبايتين مع بعض عشان تعوض الجرعة اللي نسيتها! مضاعفة جرعة المضاد الحيوي خطر وممكن تعمل تسمم دوائي أو آثار جانبية شديدة.\n\nالصح إيه؟ لو افتكرت الجرعة قريب من ميعادها خدها عادي، لكن لو ميعاد الجرعة اللي بعدها قرب خلاص، فوّت الجرعة اللي نسيتها وكمل في مواعيدك الطبيعية، وراجع الصيدلي أو الدكتور لو محتار.',
         messageEn:
-          '⚠️ Mandatory Medication Safety Rule: NEVER double a dose to make up for a missed dose! Doubling an antibiotic dose increases toxicity and severe side-effect risks. Take the missed dose only if remembered soon, or skip it if the next scheduled dose is near, and consult your pharmacist or physician.',
+ '⚠ Mandatory Medication Safety Rule: NEVER double a dose to make up for a missed dose! Doubling an antibiotic dose increases toxicity and severe side-effect risks. Take the missed dose only if remembered soon, or skip it if the next scheduled dose is near, and consult your pharmacist or physician.',
       },
     };
   }
@@ -665,7 +665,7 @@ export function detectPatientActionIntent(
   ) {
     for (const c of KNOWN_CONDITIONS_MAP) {
       if (c.pattern.test(normalizedDigits)) {
-        const condName = lang === 'ar' ? c.nameAr : c.nameEn;
+        const condName = lang === 'ar'? c.nameAr : c.nameEn;
         const args: RemoveChronicConditionArgs = { conditionName: condName };
         return {
           matched: true,
@@ -679,7 +679,7 @@ export function detectPatientActionIntent(
 
     const medHit = extractMedicationFromSentence(normalizedDigits);
     if (medHit) {
-      const args: RemoveMedicationArgs = { drugName: medHit.drugName, mode: 'delete' };
+      const args: RemoveMedicationArgs = { drugName: medHit.drugName, mode: 'delete'};
       return {
         matched: true,
         actionType: 'remove_medication',
@@ -781,7 +781,7 @@ export function detectPatientActionIntent(
     let detectedCondition = '';
     for (const c of KNOWN_CONDITIONS_MAP) {
       if (c.pattern.test(normalizedDigits)) {
-        detectedCondition = lang === 'ar' ? c.nameAr : c.nameEn;
+        detectedCondition = lang === 'ar'? c.nameAr : c.nameEn;
         break;
       }
     }
@@ -914,7 +914,7 @@ export function detectPatientActionIntent(
           : `من عنيا! تحب أفكرك بدوا «${targetMed}» الساعة كام كل يوم (مثلاً الساعة 8 الصبح و 8 بالليل)؟`,
         clarificationQuestionEn: !targetMed
           ? 'Which medicine, prescribed dose, and time(s) should I set the reminder for (e.g., "Remind me to take Augmentin 1g at 8 AM and 8 PM")?'
-          : `What time(s) on your prescription should I set the reminder for "${targetMed}" (e.g., 8 AM and 8 PM)?`,
+          : `What time(s) on your prescription should I set the reminder for "${targetMed}"(e.g., 8 AM and 8 PM)?`,
       };
     }
 
@@ -932,7 +932,7 @@ export function detectPatientActionIntent(
       medicineName: targetMed,
       prescribedDose:
         parsedRx.extractedDoseText ||
-        (lang === 'ar' ? 'حسب الروشتة (تقدر تعدلها من الكارت)' : 'Per prescription (please confirm)'),
+        (lang === 'ar'? 'حسب الروشتة (تقدر تعدلها من الكارت)': 'Per prescription (please confirm)'),
       route: parsedRx.extractedRoute || 'oral',
       frequency: freq,
       doseTimes: times,
@@ -958,7 +958,7 @@ export function detectPatientActionIntent(
     const medHit = extractMedicationFromSentence(normalizedDigits);
     const args: UpdatePrescriptionStatusArgs = {
       ...(medHit?.drugName ? { medicineName: medHit.drugName } : {}),
-      newStatus: /clarif|توضيح/i.test(lower) ? 'needs_clarification' : 'verified_by_patient',
+      newStatus: /clarif|توضيح/i.test(lower) ? 'needs_clarification': 'verified_by_patient',
     };
     return {
       matched: true,
@@ -984,9 +984,9 @@ export function detectPatientActionIntent(
         needsClarification: true,
         missingFields: ['medicineName', 'prescribedDose', 'frequency', 'durationDays'],
         clarificationQuestionAr:
-          'تقدر تصور الروشتة أو ترفع صورتها فوراً من زرار 📎 اللي جنب مربع الكتابة وأنا هقرأها وأطلعهالك، أو تكتبلي هنا اسم الدوا والتركيز وبتاخده كام مرة في اليوم ولمدة كام يوم.',
+ 'تقدر تصور الروشتة أو ترفع صورتها فوراً من زرار اللي جنب مربع الكتابة وأنا هقرأها وأطلعهالك، أو تكتبلي هنا اسم الدوا والتركيز وبتاخده كام مرة في اليوم ولمدة كام يوم.',
         clarificationQuestionEn:
-          'You can attach the prescription photo using the 📎 button next to the input box for automatic analysis, or type the prescription details (medicine name, dose, frequency, and duration in days).',
+ 'You can attach the prescription photo using the button next to the input box for automatic analysis, or type the prescription details (medicine name, dose, frequency, and duration in days).',
       };
     }
     const args: AddPrescriptionArgs = { items };
@@ -1046,8 +1046,8 @@ export function detectPatientActionIntent(
 }
 
 /**
- * Parses an embedded `[[ACTION_CALL: {...}]]` block if emitted by the LLM tool-calling response,
- * validating it through `validateActionArguments` before execution.
+ * Parses an embedded `[[ACTION_CALL: {...}]]`block if emitted by the LLM tool-calling response,
+ * validating it through `validateActionArguments`before execution.
  */
 export function extractAiToolCallFromResponse(rawAiText: string): {
   cleanReplyText: string;

@@ -76,7 +76,7 @@ const PLAYER_SPEED = 4.2; // World units per second
 const PLAYER_RADIUS = 0.42;
 
 function detectDefaultLowGraphics(): boolean {
-  if (typeof navigator !== 'undefined' && typeof navigator.hardwareConcurrency === 'number') {
+  if (typeof navigator !== 'undefined'&& typeof navigator.hardwareConcurrency === 'number') {
     return navigator.hardwareConcurrency <= 4;
   }
   return false;
@@ -125,12 +125,12 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 
   // Configurable graphics & UI states
   const [lowGraphics, setLowGraphics] = useState<boolean>(detectDefaultLowGraphics);
-  const [sceneStatus, setSceneStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [sceneStatus, setSceneStatus] = useState<'loading'| 'ready'| 'error'>('loading');
   const [webglErrorMsg, setWebglErrorMsg] = useState<string>('');
   const [paused, setPaused] = useState<boolean>(false);
   const [showControlsHint, setShowControlsHint] = useState<boolean>(true);
   const [showScenarioDrawer, setShowScenarioDrawer] = useState<boolean>(false);
-  const [drawerTab, setDrawerTab] = useState<'campaign10' | 'original5'>('campaign10');
+  const [drawerTab, setDrawerTab] = useState<'campaign10'| 'original5'>('campaign10');
   const [lockedToastMsg, setLockedToastMsg] = useState<string>('');
   const [confirmExit, setConfirmExit] = useState<boolean>(false);
 
@@ -481,17 +481,17 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (tag === 'INPUT'|| tag === 'TEXTAREA'|| tag === 'SELECT') return;
 
       const code = e.code;
       if (
-        code === 'KeyW' ||
-        code === 'KeyA' ||
-        code === 'KeyS' ||
-        code === 'KeyD' ||
-        code === 'ArrowUp' ||
-        code === 'ArrowDown' ||
-        code === 'ArrowLeft' ||
+        code === 'KeyW'||
+        code === 'KeyA'||
+        code === 'KeyS'||
+        code === 'KeyD'||
+        code === 'ArrowUp'||
+        code === 'ArrowDown'||
+        code === 'ArrowLeft'||
         code === 'ArrowRight'
       ) {
         keysRef.current[code] = true;
@@ -545,7 +545,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
       renderer = new THREE.WebGLRenderer({
         canvas,
         antialias: !lowGraphics,
-        powerPreference: lowGraphics ? 'low-power' : 'high-performance',
+        powerPreference: lowGraphics ? 'low-power': 'high-performance',
         alpha: false,
       });
 
@@ -831,7 +831,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
       orbitPointerIdRef.current = null;
     }
     if (
-      e.type === 'pointerup' &&
+      e.type === 'pointerup'&&
       !(e.target as HTMLElement).closest('button, .ms-dialogue-modal, .ms-joystick-zone')
     ) {
       tryAutoLandscapeFullscreenOnce();
@@ -865,7 +865,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
     joyVecRef.current = { x: 0, y: 0 };
   };
 
-  // Find next sequential experience for "Next Level" button
+  // Find next sequential experience for "Next Level"button
   const getNextExperience = (): PlayableExperience | null => {
     if (activeScenario.isCampaignLevel && activeScenario.campaignIndex) {
       const nextCampaign = CAMPAIGN_TEN_LEVELS.find(
@@ -915,11 +915,11 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
   };
 
   return (
-    <main className="wrap ms-page" dir={isAr ? 'rtl' : 'ltr'}>
+    <main className="wrap ms-page"dir={isAr ? 'rtl': 'ltr'}>
       <div
         ref={wrapperRef}
-        dir={isAr ? 'rtl' : 'ltr'}
-        className={`card ms-wrapper ${gaming.active ? 'bh-immersive ms-immersive' : ''} ${immersiveMenuOpen ? 'ms-hud-expanded' : ''}`}
+        dir={isAr ? 'rtl': 'ltr'}
+        className={`card ms-wrapper ${gaming.active ? 'bh-immersive ms-immersive': ''} ${immersiveMenuOpen ? 'ms-hud-expanded': ''}`}
       >
         {gaming.active && (
           <button
@@ -927,10 +927,10 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
             className="ms-immersive-menu-toggle"
             onClick={() => setImmersiveMenuOpen((open) => !open)}
             aria-expanded={immersiveMenuOpen}
-            aria-label={immersiveMenuOpen ? (isAr ? 'إخفاء قائمة اللعبة' : 'Hide game menu') : (isAr ? 'فتح قائمة اللعبة' : 'Open game menu')}
-            title={immersiveMenuOpen ? (isAr ? 'إخفاء القائمة' : 'Hide menu') : (isAr ? 'فتح القائمة' : 'Open menu')}
+            aria-label={immersiveMenuOpen ? (isAr ? 'إخفاء قائمة اللعبة': 'Hide game menu') : (isAr ? 'فتح قائمة اللعبة': 'Open game menu')}
+            title={immersiveMenuOpen ? (isAr ? 'إخفاء القائمة': 'Hide menu') : (isAr ? 'فتح القائمة': 'Open menu')}
           >
- {immersiveMenuOpen ? '⌄' : '☰'}
+ {immersiveMenuOpen ? '⌄': '☰'}
           </button>
         )}
         {/* Top Control & Telemetry Bar */}
@@ -940,15 +940,15 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
               type="button"
               className="ms-exit-btn"
               onClick={handleRequestExit}
-              aria-label={isAr ? 'الخروج من اللعبة' : 'Exit Game'}
+              aria-label={isAr ? 'الخروج من اللعبة': 'Exit Game'}
             >
  <span aria-hidden="true">✕</span>
-              <span>{isAr ? 'الخروج من اللعبة' : 'Exit Game'}</span>
+              <span>{isAr ? 'الخروج من اللعبة': 'Exit Game'}</span>
             </button>
 
             <div className="ms-title-block">
               <h1 className="ms-title">
-                <Icon name="hospital" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'محاكي الحياة الطبية 3D' : 'Medical Life Simulator 3D'}
+                <Icon name="hospital"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'محاكي الحياة الطبية 3D': 'Medical Life Simulator 3D'}
               </h1>
               <span className="ms-scenario-pill">
                 {pick(activeScenario.title, lang)}
@@ -978,17 +978,17 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                   : 'Progress saved to your account'
               }
             >
- {syncState === 'local' ? '💾' : syncState === 'saving' ? '☁️…' : syncState === 'error' ? '⚠️' : '☁️✓'}
+ {syncState === 'local'? '💾': syncState === 'saving'? '☁…': syncState === 'error'? '⚠': '☁✓'}
             </span>
 
             <button
               type="button"
               className="ms-top-btn active"
               onClick={() => setShowScenarioDrawer((s) => !s)}
-              title={isAr ? 'فتح قائمة المستويات الـ 10 والسيناريوهات الـ 5' : 'Open 10 Campaign Levels & 5 Original Scenarios'}
-              aria-label={isAr ? 'قائمة المستويات والسيناريوهات' : 'Levels and scenarios'}
+              title={isAr ? 'فتح قائمة المستويات الـ 10 والسيناريوهات الـ 5': 'Open 10 Campaign Levels & 5 Original Scenarios'}
+              aria-label={isAr ? 'قائمة المستويات والسيناريوهات': 'Levels and scenarios'}
             >
- 🗺️{' '}
+ 🗺{' '}
               <span className="ms-btn-label">
                 {isAr
                   ? `المستويات (${completedCampaignCount}/10) • السيناريوهات (${completedOriginalCount}/5)`
@@ -999,9 +999,9 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 
             <button
               type="button"
-              className={`ms-top-btn ${lowGraphics ? 'active' : ''}`}
+              className={`ms-top-btn ${lowGraphics ? 'active': ''}`}
               onClick={() => setLowGraphics((lg) => !lg)}
-              aria-label={isAr ? 'تبديل الرسوميات المنخفضة' : 'Toggle low graphics'}
+              aria-label={isAr ? 'تبديل الرسوميات المنخفضة': 'Toggle low graphics'}
               title={
                 isAr
                   ? 'وضع الرسوميات المنخفضة للأجهزة الضعيفة'
@@ -1024,11 +1024,11 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
               type="button"
               className="ms-top-btn"
               onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? (isAr ? 'استئناف' : 'Resume') : isAr ? 'إيقاف مؤقت' : 'Pause'}
+              aria-label={paused ? (isAr ? 'استئناف': 'Resume') : isAr ? 'إيقاف مؤقت': 'Pause'}
             >
-              {paused ? '▶' : '⏸'}{' '}
+              {paused ? '▶': '⏸'}{' '}
               <span className="ms-btn-label">
-                {paused ? (isAr ? 'استئناف' : 'Resume') : isAr ? 'إيقاف مؤقت' : 'Pause'}
+                {paused ? (isAr ? 'استئناف': 'Resume') : isAr ? 'إيقاف مؤقت': 'Pause'}
               </span>
             </button>
 
@@ -1039,15 +1039,15 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                 onClick={gaming.toggleNative}
                 aria-label={
                   gaming.nativeFullscreen
-                    ? isAr ? 'الخروج من ملء الشاشة' : 'Exit full screen'
-                    : isAr ? 'ملء الشاشة' : 'Full screen'
+                    ? isAr ? 'الخروج من ملء الشاشة': 'Exit full screen'
+                    : isAr ? 'ملء الشاشة': 'Full screen'
                 }
               >
- {gaming.nativeFullscreen ? '🗗' : ''}{' '}
+ {gaming.nativeFullscreen ? '🗗': ''}{' '}
                 <span className="ms-btn-label">
                   {gaming.nativeFullscreen
-                    ? isAr ? 'تصغير الشاشة' : 'Exit Fullscreen'
-                    : isAr ? 'ملء الشاشة' : 'Fullscreen'}
+                    ? isAr ? 'تصغير الشاشة': 'Exit Fullscreen'
+                    : isAr ? 'ملء الشاشة': 'Fullscreen'}
                 </span>
               </button>
             )}
@@ -1056,40 +1056,40 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 
         {/* Merge offer: progress saved on this device before signing in */}
         {mergeOffer && uid && (
-          <div className="ms-sync-banner" role="status">
+          <div className="ms-sync-banner"role="status">
             <span>
               {isAr
  ? '💾 وجدنا تقدماً محفوظاً على هذا الجهاز قبل تسجيل الدخول. هل تريد دمجه مع حسابك؟ (لن يُحذف أي تقدم)'
  : '💾 We found progress saved on this device from before you signed in. Merge it into your account? (Nothing will be removed.)'}
             </span>
             <span className="ms-sync-banner-actions">
-              <button type="button" className="ms-hint-dismiss" onClick={acceptMergeOffer}>
-                {isAr ? 'دمج' : 'Merge'}
+              <button type="button"className="ms-hint-dismiss"onClick={acceptMergeOffer}>
+                {isAr ? 'دمج': 'Merge'}
               </button>
-              <button type="button" className="ms-cam-reset-btn" onClick={dismissMergeOffer}>
-                {isAr ? 'لا، شكراً' : 'No thanks'}
+              <button type="button"className="ms-cam-reset-btn"onClick={dismissMergeOffer}>
+                {isAr ? 'لا، شكراً': 'No thanks'}
               </button>
             </span>
           </div>
         )}
 
         {/* Cloud save problem (progress stays safe on this device and retries automatically) */}
-        {uid && syncState === 'error' && (
-          <div className="ms-sync-banner error" role="alert">
+        {uid && syncState === 'error'&& (
+          <div className="ms-sync-banner error"role="alert">
             <span>
               {isAr
- ? '⚠️ تعذّر حفظ تقدمك في الحساب الآن. تقدمك محفوظ على هذا الجهاز وسنعيد المحاولة تلقائياً.'
- : '⚠️ Could not save to your account right now. Your progress is kept on this device and will retry automatically.'}
+ ? '⚠ تعذّر حفظ تقدمك في الحساب الآن. تقدمك محفوظ على هذا الجهاز وسنعيد المحاولة تلقائياً.'
+ : '⚠ Could not save to your account right now. Your progress is kept on this device and will retry automatically.'}
             </span>
-            <button type="button" className="ms-cam-reset-btn" onClick={flushProgress}>
-              {isAr ? 'إعادة المحاولة' : 'Retry now'}
+            <button type="button"className="ms-cam-reset-btn"onClick={flushProgress}>
+              {isAr ? 'إعادة المحاولة': 'Retry now'}
             </button>
           </div>
         )}
 
         {/* Locked Level Notification Banner */}
         {lockedToastMsg && (
-          <div className="ms-locked-toast" role="status">
+          <div className="ms-locked-toast"role="status">
             {lockedToastMsg}
           </div>
         )}
@@ -1098,18 +1098,18 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
         {showScenarioDrawer && (
           <section
             className="ms-scenario-drawer"
-            aria-label={isAr ? 'اختيار المستويات والسيناريوهات' : 'Level & Scenario Selector'}
+            aria-label={isAr ? 'اختيار المستويات والسيناريوهات': 'Level & Scenario Selector'}
           >
             <div className="ms-drawer-head">
-              <div className="ms-drawer-tabs" role="tablist">
+              <div className="ms-drawer-tabs"role="tablist">
                 <button
                   type="button"
                   role="tab"
                   aria-selected={drawerTab === 'campaign10'}
-                  className={`ms-tab-btn ${drawerTab === 'campaign10' ? 'active' : ''}`}
+                  className={`ms-tab-btn ${drawerTab === 'campaign10'? 'active': ''}`}
                   onClick={() => setDrawerTab('campaign10')}
                 >
-                  <Icon name="star" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
+                  <Icon name="star"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
                   {isAr
                     ? `حملة المستويات العشرة المتدرجة (${completedCampaignCount}/10)`
                     : `10 Progressive Campaign Levels (${completedCampaignCount}/10)`}
@@ -1118,10 +1118,10 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                   type="button"
                   role="tab"
                   aria-selected={drawerTab === 'original5'}
-                  className={`ms-tab-btn ${drawerTab === 'original5' ? 'active' : ''}`}
+                  className={`ms-tab-btn ${drawerTab === 'original5'? 'active': ''}`}
                   onClick={() => setDrawerTab('original5')}
                 >
-                  <Icon name="stethoscope" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
+                  <Icon name="stethoscope"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
                   {isAr
                     ? `السيناريوهات الأساسية الخمسة (${completedOriginalCount}/5)`
                     : `5 Core Clinical Scenarios (${completedOriginalCount}/5)`}
@@ -1132,13 +1132,13 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                 className="btn ghost small"
                 onClick={() => setShowScenarioDrawer(false)}
               >
- {isAr ? 'إغلاق ✕' : 'Close ✕'}
+ {isAr ? 'إغلاق ✕': 'Close ✕'}
               </button>
             </div>
 
-            {drawerTab === 'campaign10' ? (
+            {drawerTab === 'campaign10'? (
               <>
-                <p className="small muted" style={{ margin: 0, color: '#94a3b8' }}>
+                <p className="small muted"style={{ margin: 0, color: '#94a3b8'}}>
                   {isAr
                     ? `يُفتح المستوى ١ تلقائياً، ويتم فتح كل مستوى تالٍ تدريجياً فور إتمام المستوى الذي يسبقه. ${
                         uid
@@ -1160,22 +1160,22 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                       <button
                         key={lvl.id}
                         type="button"
-                        className={`ms-scen-card ${isCurrent ? 'current' : ''} ${
-                          isDone ? 'done' : ''
-                        } ${!isUnlocked ? 'locked' : ''}`}
+                        className={`ms-scen-card ${isCurrent ? 'current': ''} ${
+                          isDone ? 'done': ''
+                        } ${!isUnlocked ? 'locked': ''}`}
                         onClick={() => startScenario(lvl.id)}
                       >
                         <div className="ms-scen-card-top">
                           <span className="ms-scen-num">
- {isUnlocked ? `${lvl.badgeIcon} L${lvl.campaignIndex}` : `🔒 L${lvl.campaignIndex}`}
+ {isUnlocked ? `${lvl.badgeIcon} L${lvl.campaignIndex}`: `🔒 L${lvl.campaignIndex}`}
                           </span>
                           <span className="ms-scen-badge">{pick(lvl.categoryBadge, lang)}</span>
                           {isDone ? (
- <span className="ms-done-check">✓ {isAr ? 'مكتمل' : 'Completed'}</span>
+ <span className="ms-done-check">✓ {isAr ? 'مكتمل': 'Completed'}</span>
                           ) : !isUnlocked ? (
- <span className="ms-lock-tag">🔒 {isAr ? 'مغلق' : 'Locked'}</span>
+ <span className="ms-lock-tag">🔒 {isAr ? 'مغلق': 'Locked'}</span>
                           ) : (
-                            <span className="ms-open-tag">{isAr ? 'متاح' : 'Unlocked'}</span>
+                            <span className="ms-open-tag">{isAr ? 'متاح': 'Unlocked'}</span>
                           )}
                         </div>
                         <strong>{pick(lvl.title, lang)}</strong>
@@ -1192,7 +1192,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
               </>
             ) : (
               <>
-                <p className="small muted" style={{ margin: 0, color: '#94a3b8' }}>
+                <p className="small muted"style={{ margin: 0, color: '#94a3b8'}}>
                   {isAr
                     ? 'السيناريوهات التدريبية الخمسة الأصلية متاحة دائماً للعب والمراجعة في أي وقت:'
                     : 'All 5 original clinical scenarios remain permanently unlocked for open practice:'}
@@ -1205,14 +1205,14 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                       <button
                         key={scen.id}
                         type="button"
-                        className={`ms-scen-card ${isCurrent ? 'current' : ''} ${isDone ? 'done' : ''}`}
+                        className={`ms-scen-card ${isCurrent ? 'current': ''} ${isDone ? 'done': ''}`}
                         onClick={() => startScenario(scen.id)}
                       >
                         <div className="ms-scen-card-top">
                           <span className="ms-scen-num">#{scen.number}</span>
                           <span className="ms-scen-badge">{pick(scen.categoryBadge, lang)}</span>
                           {isDone && (
- <span className="ms-done-check">✓ {isAr ? 'مكتمل' : 'Completed'}</span>
+ <span className="ms-done-check">✓ {isAr ? 'مكتمل': 'Completed'}</span>
                           )}
                         </div>
                         <strong>{pick(scen.title, lang)}</strong>
@@ -1230,7 +1230,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
         <div className="ms-objective-bar">
           <div className="ms-objective-text">
             <span className="ms-objective-label">
-              <Icon name="star" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'المهمة الحالية:' : 'Current Objective:'}
+              <Icon name="star"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'المهمة الحالية:': 'Current Objective:'}
             </span>
             <span>
               {scenarioFinished
@@ -1246,10 +1246,10 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
           <div className="ms-objective-chips">
             {/* Gentle Pacing Timer Chip (Level 1 ER) */}
             {activeScenario.gentleTimerSeconds && !scenarioFinished && (
-              <div className="ms-timer-chip" title={isAr ? 'مؤقت تدريبي هادئ للاستجابة المنظمة' : 'Gentle training response timer'}>
- <span>⏱️</span>
+              <div className="ms-timer-chip"title={isAr ? 'مؤقت تدريبي هادئ للاستجابة المنظمة': 'Gentle training response timer'}>
+ <span>⏱</span>
                 <span>
-                  {isAr ? 'زمن الاستجابة التدريبي:' : 'Response Time:'} {gentleElapsedSec}s
+                  {isAr ? 'زمن الاستجابة التدريبي:': 'Response Time:'} {gentleElapsedSec}s
                 </span>
               </div>
             )}
@@ -1261,7 +1261,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                 <button
                   key={prop.id}
                   type="button"
-                  className={`ms-prop-status-chip ${solved ? 'solved' : 'pending'}`}
+                  className={`ms-prop-status-chip ${solved ? 'solved': 'pending'}`}
                   onClick={() => openPropModal(prop.id)}
                   title={
                     isAr
@@ -1271,7 +1271,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                 >
                   <span>{prop.iconEmoji}</span>
                   <span>{pick(prop.stationLabel, lang)}</span>
- <b>{solved ? '✓' : isAr ? 'افحص الدليل' : 'Inspect'}</b>
+ <b>{solved ? '✓': isAr ? 'افحص الدليل': 'Inspect'}</b>
                 </button>
               );
             })}
@@ -1280,7 +1280,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
               <div className="ms-target-chip">
                 <span>{SIMULATOR_NPCS[targetNpc].avatarEmoji}</span>
                 <span>
-                  {isAr ? 'الشخصية:' : 'NPC:'}{' '}
+                  {isAr ? 'الشخصية:': 'NPC:'}{' '}
                   <b>{pick(SIMULATOR_NPCS[targetNpc].stationLabel, lang)}</b>
                 </span>
               </div>
@@ -1297,13 +1297,13 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
           onPointerUp={handleViewportPointerUp}
           onPointerCancel={handleViewportPointerUp}
         >
-          <canvas ref={canvasRef} className="ms-canvas" />
+          <canvas ref={canvasRef} className="ms-canvas"/>
 
           {/* Loading State Overlay */}
-          {sceneStatus === 'loading' && (
+          {sceneStatus === 'loading'&& (
             <div className="ms-status-overlay">
               <div className="ms-status-card">
-                <div className="ms-spinner" aria-hidden="true"></div>
+                <div className="ms-spinner"aria-hidden="true"></div>
                 <h2>
                   {isAr
                     ? 'جارٍ بناء مشهد المستشفى ثلاثي الأبعاد (WebGL)...'
@@ -1319,11 +1319,11 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
           )}
 
           {/* Recoverable WebGL Error State Overlay */}
-          {sceneStatus === 'error' && (
-            <div className="ms-status-overlay" role="alert">
+          {sceneStatus === 'error'&& (
+            <div className="ms-status-overlay"role="alert">
               <div className="ms-status-card error">
                 <h2>
- ⚠️{' '}
+ ⚠{' '}
                   {isAr
                     ? 'تعذّر تشغيل مسرّع الرسوميات ثلاثية الأبعاد (WebGL)'
                     : 'WebGL 3D Renderer Issue Detected'}
@@ -1342,8 +1342,8 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                       ? 'إعادة المحاولة بوضع الرسوميات المنخفضة'
                       : 'Retry with Low Graphics Mode'}
                   </button>
-                  <Link to="/games" className="btn ghost">
-                    {isAr ? 'العودة لمركز الألعاب' : 'Back to Game Center'}
+                  <Link to="/games"className="btn ghost">
+                    {isAr ? 'العودة لمركز الألعاب': 'Back to Game Center'}
                   </Link>
                 </div>
               </div>
@@ -1351,14 +1351,14 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
           )}
 
           {/* First-time Controls Hint Banner */}
-          {showControlsHint && sceneStatus === 'ready' && !modalOpen && !scenarioFinished && !nearestPropDef && !nearestNpc && (
+          {showControlsHint && sceneStatus === 'ready'&& !modalOpen && !scenarioFinished && !nearestPropDef && !nearestNpc && (
             <div className="ms-controls-hint-banner">
               <div>
-                <strong> {isAr ? 'طريقة التحرك وحل الأدلة 3D:' : 'How to Explore, Solve 3D Clues & Interact:'}</strong>
+                <strong> {isAr ? 'طريقة التحرك وحل الأدلة 3D:': 'How to Explore, Solve 3D Clues & Interact:'}</strong>
                 <span>
                   {isAr
                     ? 'تحرك بعصا التحكم (أو WASD/الأسهم) نحو الشخصيات أو نحو «منصات الأدلة والألغاز ثلاثية الأبعاد المضيئة»، واسحب الشاشة لتدوير الكاميرا، ثم اضغط زر «تفاعل / E» عند الاقتراب.'
-                    : 'Use the virtual joystick (or WASD/Arrows) to walk to NPCs or glowing 3D Clue/Puzzle Pedestals. Drag to rotate the 3D camera, and press "Interact / E" when nearby.'}
+                    : 'Use the virtual joystick (or WASD/Arrows) to walk to NPCs or glowing 3D Clue/Puzzle Pedestals. Drag to rotate the 3D camera, and press "Interact / E"when nearby.'}
                 </span>
               </div>
               <button
@@ -1366,7 +1366,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                 className="ms-hint-dismiss"
                 onClick={() => setShowControlsHint(false)}
               >
- {isAr ? 'فهمت ✓' : 'Got it ✓'}
+ {isAr ? 'فهمت ✓': 'Got it ✓'}
               </button>
             </div>
           )}
@@ -1385,8 +1385,8 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
  ? '✓ تم فحص هذا الدليل (اضغط للمراجعة)'
  : '✓ Clue Solved (Tap to review)'
                         : isAr
-                        ? ' محطة دليل/لغز 3D — افحصها الآن!'
-                        : ' 3D Clue / Puzzle Station — Inspect Now!'}
+                        ? 'محطة دليل/لغز 3D — افحصها الآن!'
+                        : '3D Clue / Puzzle Station — Inspect Now!'}
                     </small>
                   </div>
                   <button
@@ -1394,7 +1394,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                     className="ms-prox-btn prop"
                     onClick={() => openPropModal(nearestPropDef.id)}
                   >
- 🔍 {isAr ? 'افحص الدليل (E)' : 'Inspect Clue (E)'}
+ 🔍 {isAr ? 'افحص الدليل (E)': 'Inspect Clue (E)'}
                   </button>
                 </>
               ) : nearestNpc ? (
@@ -1412,7 +1412,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                       setDialogueOpen(true);
                     }}
                   >
- 💬 {isAr ? 'تحدّث الآن (E)' : 'Talk / Interact (E)'}
+ 💬 {isAr ? 'تحدّث الآن (E)': 'Talk / Interact (E)'}
                   </button>
                 </>
               ) : null}
@@ -1423,7 +1423,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
           {paused && !modalOpen && !scenarioFinished && (
             <div className="ms-status-overlay">
               <div className="ms-status-card">
-                <h2>⏸ {isAr ? 'المحاكاة متوقفة مؤقتاً' : 'Simulation Paused'}</h2>
+                <h2>⏸ {isAr ? 'المحاكاة متوقفة مؤقتاً': 'Simulation Paused'}</h2>
                 <p>{pick(activeScenario.briefing, lang)}</p>
                 <div className="ms-error-actions">
                   <button
@@ -1431,14 +1431,14 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                     className="btn"
                     onClick={() => setPaused(false)}
                   >
-                    ▶ {isAr ? 'استئناف اللعب' : 'Resume Simulation'}
+                    ▶ {isAr ? 'استئناف اللعب': 'Resume Simulation'}
                   </button>
                   <button
                     type="button"
                     className="btn ghost"
                     onClick={restartCurrentScenario}
                   >
-                    <Icon name="refreshCw" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إعادة المستوى من البداية' : 'Restart Level'}
+                    <Icon name="refreshCw"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إعادة المستوى من البداية': 'Restart Level'}
                   </button>
                 </div>
               </div>
@@ -1447,11 +1447,11 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 
           {/* 3D Interactive Clue / Puzzle Modal */}
           {activePropDef && (
-            <div className="ms-dialogue-backdrop" role="dialog" aria-modal="true">
+            <div className="ms-dialogue-backdrop"role="dialog"aria-modal="true">
               <div className="ms-dialogue-modal ms-prop-modal">
                 <div className="ms-dialogue-header">
                   <div className="ms-speaker-badge">
-                    <span className="ms-speaker-avatar" aria-hidden="true">
+                    <span className="ms-speaker-avatar"aria-hidden="true">
                       {activePropDef.iconEmoji}
                     </span>
                     <div>
@@ -1468,7 +1468,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                     type="button"
                     className="ms-dialogue-close"
                     onClick={() => setActivePropModalId(null)}
-                    aria-label={isAr ? 'إغلاق نافذة الدليل' : 'Close clue modal'}
+                    aria-label={isAr ? 'إغلاق نافذة الدليل': 'Close clue modal'}
                   >
  ✕
                   </button>
@@ -1503,7 +1503,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                       ) : (
                         <div
                           className={`ms-feedback-box ${
-                            propFeedback.isCorrect ? 'optimal' : 'caution'
+                            propFeedback.isCorrect ? 'optimal': 'caution'
                           }`}
                         >
                           <div className="ms-feedback-title">
@@ -1512,8 +1512,8 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
  ? '✅ تحليل صحيح للدليل!'
  : '✅ Correct Clue Analysis!'
                               : isAr
-                              ? ' راجع الدليل مرة أخرى بهدوء'
-                              : ' Let’s Review That Clue Together'}
+                              ? 'راجع الدليل مرة أخرى بهدوء'
+                              : 'Let’s Review That Clue Together'}
                           </div>
                           <p className="ms-feedback-text">{propFeedback.text}</p>
                           <button
@@ -1544,11 +1544,11 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 
           {/* Branching NPC Dialogue Overlay Modal */}
           {dialogueOpen && activeSpeaker && !activePropDef && (
-            <div className="ms-dialogue-backdrop" role="dialog" aria-modal="true">
+            <div className="ms-dialogue-backdrop"role="dialog"aria-modal="true">
               <div className="ms-dialogue-modal">
                 <div className="ms-dialogue-header">
                   <div className="ms-speaker-badge">
-                    <span className="ms-speaker-avatar" aria-hidden="true">
+                    <span className="ms-speaker-avatar"aria-hidden="true">
                       {SIMULATOR_NPCS[activeSpeaker].avatarEmoji}
                     </span>
                     <div>
@@ -1560,7 +1560,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                     type="button"
                     className="ms-dialogue-close"
                     onClick={() => setDialogueOpen(false)}
-                    aria-label={isAr ? 'إغلاق الحوار' : 'Close dialogue'}
+                    aria-label={isAr ? 'إغلاق الحوار': 'Close dialogue'}
                   >
  ✕
                   </button>
@@ -1581,7 +1581,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                           ? 'يرجى التوجه إلى محطة الدليل المضيئة في الغرفة ثلاثية الأبعاد وإتمام فحص الأدلة التالية قبل تسليم التقرير:'
                           : 'Please walk to the glowing 3D station in the room (or click below) to complete the required clue inspection before finalizing this step:'}
                       </p>
-                      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '8px' }}>
+                      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '8px'}}>
                         {levelInteractiveProps
                           .filter((p) => !solvedPropIds.includes(p.id))
                           .map((p) => (
@@ -1601,7 +1601,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                       className="btn ghost"
                       onClick={() => setDialogueOpen(false)}
                     >
-                      {isAr ? 'العودة للغرفة ثلاثية الأبعاد' : 'Back to 3D Room'}
+                      {isAr ? 'العودة للغرفة ثلاثية الأبعاد': 'Back to 3D Room'}
                     </button>
                   </div>
                 ) : currentNode && currentNode.targetNpc === activeSpeaker ? (
@@ -1611,7 +1611,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                     {!pendingFeedback ? (
                       <div className="ms-choices-list">
                         <div className="ms-choices-prompt">
-                          {isAr ? 'اختر القرار السريري الأنسب:' : 'Select the safest clinical decision:'}
+                          {isAr ? 'اختر القرار السريري الأنسب:': 'Select the safest clinical decision:'}
                         </div>
                         {currentNode.choices.map((ch, idx) => (
                           <button
@@ -1634,17 +1634,17 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
  : '✅ Optimal Safe Clinical Decision'
                             : pendingFeedback.choice.quality === 'caution'
                             ? isAr
- ? '⚠️ تنبيه سريري يحتاج لمراجعة'
- : '⚠️ Clinical Caution — Needs Improvement'
+ ? '⚠ تنبيه سريري يحتاج لمراجعة'
+ : '⚠ Clinical Caution — Needs Improvement'
                             : isAr
- ? ' ممارسة غير آمنة — انتبه!'
- : ' Unsafe Clinical Action — Review Carefully'}
+ ? 'ممارسة غير آمنة — انتبه!'
+ : 'Unsafe Clinical Action — Review Carefully'}
                         </div>
                         <p className="ms-feedback-text">
                           {pick(pendingFeedback.choice.immediateFeedback, lang)}
                         </p>
                         <p className="ms-feedback-rationale">
-                          <strong>{isAr ? 'السبب العلمي:' : 'Clinical Rationale:'}</strong>{' '}
+                          <strong>{isAr ? 'السبب العلمي:': 'Clinical Rationale:'}</strong>{' '}
                           {pick(pendingFeedback.choice.rationale, lang)}
                         </p>
                         <button
@@ -1670,10 +1670,10 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                     </p>
                     {currentNode && (
                       <div className="ms-redirect-hint">
-                        <strong> {isAr ? 'توجيه المهمة الحالية:' : 'Current Step Guidance:'}</strong>
+                        <strong> {isAr ? 'توجيه المهمة الحالية:': 'Current Step Guidance:'}</strong>
                         <p>{pick(currentNode.objectiveHint, lang)}</p>
                         <p className="small">
-                          {isAr ? 'توجه في الغرفة ثلاثية الأبعاد إلى: ' : 'Walk in the 3D ward to: '}
+                          {isAr ? 'توجه في الغرفة ثلاثية الأبعاد إلى: ': 'Walk in the 3D ward to: '}
                           <b>{pick(SIMULATOR_NPCS[currentNode.targetNpc].name, lang)}</b> (
                           {pick(SIMULATOR_NPCS[currentNode.targetNpc].stationLabel, lang)})
                         </p>
@@ -1684,7 +1684,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                       className="btn"
                       onClick={() => setDialogueOpen(false)}
                     >
-                      {isAr ? 'حسناً، سأتوجه إلى هناك' : 'Got it, walking there now'}
+                      {isAr ? 'حسناً، سأتوجه إلى هناك': 'Got it, walking there now'}
                     </button>
                   </div>
                 )}
@@ -1694,13 +1694,13 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 
           {/* End-of-Level Educational Summary & Progressive Unlock Overlay */}
           {scenarioFinished && (
-            <div className="ms-dialogue-backdrop" role="dialog" aria-modal="true">
+            <div className="ms-dialogue-backdrop"role="dialog"aria-modal="true">
               <div className="ms-dialogue-modal ms-summary-modal">
                 <div className="ms-summary-header">
                   <span className="ms-summary-icon">{activeScenario.badgeIcon}</span>
                   <div>
                     <span className="badge approved">
-                      {isAr ? 'اكتمل المستوى التعليمي بنجاح' : 'Educational Level Completed'}
+                      {isAr ? 'اكتمل المستوى التعليمي بنجاح': 'Educational Level Completed'}
                     </span>
                     <h2>{pick(activeScenario.title, lang)}</h2>
                   </div>
@@ -1711,10 +1711,10 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                   {levelInteractiveProps.length > 0 && (
                     <div className="ms-summary-section safe-action">
                       <strong>
- 🔍 {isAr ? 'الأدلة والألغاز ثلاثية الأبعاد التي تم حلها:' : '3D Clues & Puzzles Solved:'}
+ 🔍 {isAr ? 'الأدلة والألغاز ثلاثية الأبعاد التي تم حلها:': '3D Clues & Puzzles Solved:'}
                       </strong>
                       {levelInteractiveProps.map((p) => (
-                        <p key={p.id} style={{ marginTop: '4px' }}>
+                        <p key={p.id} style={{ marginTop: '4px'}}>
                           {p.iconEmoji} {pick(p.completionClueSummary, lang)}
                         </p>
                       ))}
@@ -1723,21 +1723,21 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 
                   <div className="ms-summary-section safe-action">
                     <strong>
-                      <Icon name="shieldCheck" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'الممارسة الآمنة التي تم تطبيقها:' : 'Safe Clinical Action Demonstrated:'}
+                      <Icon name="shieldCheck"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'الممارسة الآمنة التي تم تطبيقها:': 'Safe Clinical Action Demonstrated:'}
                     </strong>
                     <p>{pick(activeScenario.safeActionDemonstrated, lang)}</p>
                   </div>
 
                   <div className="ms-summary-section takeaway">
                     <strong>
-                      <Icon name="lightbulb" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'الرسالة التثقيفية الأساسية:' : 'Key Educational Takeaway:'}
+                      <Icon name="lightbulb"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'الرسالة التثقيفية الأساسية:': 'Key Educational Takeaway:'}
                     </strong>
                     <p>{pick(activeScenario.educationalTakeaway, lang)}</p>
                   </div>
 
                   <div className="ms-summary-section escalation">
                     <strong>
-                      <Icon name="hospital" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إرشادات التصعيد الطبي والطوارئ:' : 'Escalation & Safety Guidance:'}
+                      <Icon name="hospital"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إرشادات التصعيد الطبي والطوارئ:': 'Escalation & Safety Guidance:'}
                     </strong>
                     <p>{pick(activeScenario.escalationGuidance, lang)}</p>
                   </div>
@@ -1745,7 +1745,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                   {/* Review of Choices Made */}
                   <div className="ms-decisions-review">
                     <strong>
-                      <Icon name="clipboardList" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'مراجعة قراراتك في هذا المستوى:' : 'Review of Your Decisions & Why They Mattered:'}
+                      <Icon name="clipboardList"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'مراجعة قراراتك في هذا المستوى:': 'Review of Your Decisions & Why They Mattered:'}
                     </strong>
                     <ul className="ms-decision-list">
                       {decisionLog.map((item, idx) => (
@@ -1755,7 +1755,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                               {item.choice.quality === 'optimal'
  ? '✅'
                                 : item.choice.quality === 'caution'
- ? '⚠️'
+ ? '⚠'
  : ''}{' '}
                               <b>{pick(SIMULATOR_NPCS[item.speaker].name, lang)}:</b>
                             </span>
@@ -1769,11 +1769,11 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 
                   {/* Verified Clinical Sources */}
                   <div className="ms-sources-box">
-                    <strong> {isAr ? 'المصادر الطبية المعتمدة:' : 'Evidence-Based Clinical Sources:'}</strong>
+                    <strong> {isAr ? 'المصادر الطبية المعتمدة:': 'Evidence-Based Clinical Sources:'}</strong>
                     <ul>
                       {activeScenario.sources.map((src, i) => (
                         <li key={i}>
-                          <a href={src.url} target="_blank" rel="noopener noreferrer">
+                          <a href={src.url} target="_blank"rel="noopener noreferrer">
                             {src.title} ({src.publisher}) ↗
                           </a>
                         </li>
@@ -1788,7 +1788,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                     className="btn ghost"
                     onClick={restartCurrentScenario}
                   >
-                    <Icon name="refreshCw" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إعادة لعب هذا المستوى' : 'Replay This Level'}
+                    <Icon name="refreshCw"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إعادة لعب هذا المستوى': 'Replay This Level'}
                   </button>
 
                   {(() => {
@@ -1798,7 +1798,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                         <button
                           type="button"
                           className="btn"
-                          style={{ background: '#0284c7', borderColor: '#0284c7' }}
+                          style={{ background: '#0284c7', borderColor: '#0284c7'}}
                           onClick={() => startScenario(nextExp.id, true)}
                         >
  🔓{' '}
@@ -1814,7 +1814,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                         className="btn"
                         onClick={() => setShowScenarioDrawer(true)}
                       >
- 🗺️ {isAr ? 'استعراض خريطة المستويات والسيناريوهات' : 'Open Level & Scenario Map'}
+ 🗺 {isAr ? 'استعراض خريطة المستويات والسيناريوهات': 'Open Level & Scenario Map'}
                       </button>
                     );
                   })()}
@@ -1974,7 +1974,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                 />
               </div>
               <span className="ms-joy-caption">
-                {isAr ? 'عصا التحرك 3D' : 'Move Avatar'}
+                {isAr ? 'عصا التحرك 3D': 'Move Avatar'}
               </span>
             </div>
 
@@ -2003,14 +2003,14 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                   camYawRef.current = 0;
                   camPitchRef.current = 0.52;
                 }}
-                title={isAr ? 'إعادة ضبط زاوية الكاميرا' : 'Reset 3D Camera Angle'}
+                title={isAr ? 'إعادة ضبط زاوية الكاميرا': 'Reset 3D Camera Angle'}
               >
- 🎥 {isAr ? 'الكاميرا' : 'Reset Cam'}
+ 🎥 {isAr ? 'الكاميرا': 'Reset Cam'}
               </button>
 
               <button
                 type="button"
-                className={`ms-interact-btn ${nearestNpc || nearestPropDef ? 'ready' : ''}`}
+                className={`ms-interact-btn ${nearestNpc || nearestPropDef ? 'ready': ''}`}
                 disabled={(!nearestNpc && !nearestPropDef) || modalOpen || scenarioFinished}
                 onClick={handleInteract}
               >
@@ -2041,7 +2041,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
         <section className="ms-session-bar">
           <div className="ms-badges-row">
             <strong>
-              <Icon name="star" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
+              <Icon name="star"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
               {isAr
                 ? `أوسمة الحملة التعليمية (${completedCampaignCount}/10 مستويات + ${completedOriginalCount}/5 سيناريوهات):`
                 : `Educational Badges (${completedCampaignCount}/10 Campaign Levels + ${completedOriginalCount}/5 Core Scenarios):`}
@@ -2051,7 +2051,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
               return (
                 <span
                   key={lvl.id}
-                  className={`ms-badge-chip ${earned ? 'earned' : ''}`}
+                  className={`ms-badge-chip ${earned ? 'earned': ''}`}
                   title={pick(lvl.title, lang)}
                 >
                   <span>{lvl.badgeIcon}</span>
@@ -2063,17 +2063,17 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 
           <p className="ms-medical-disclaimer">
             {isAr
- ? `⚠️ تنبيه طبي وتعليمي: هذه المحاكاة ثلاثية الأبعاد تستخدم حالات خيالية للتدريب والتوعية فقط، ولا تقدم تشخيصاً طبياً أو وصفات علاجية أو جرعات دوائية، ولا تغني عن مراجعة الطبيب أو الصيدلي المؤهل، ولا تُعد شهادة كفاءة سريرية. ${uid ? 'يُحفظ تقدم المراحل في حسابك' : 'يُحفظ تقدم المراحل محلياً على هذا الجهاز'} دون أي بيانات صحية.`
- : `⚠️ Educational Medical Notice: This 3D simulation uses fictional cases for educational stewardship training only. It does not diagnose, prescribe, provide dosages, certify clinical competence, or replace a licensed clinician. Level progression is ${uid ? 'saved to your account' : 'stored locally on this device'} with zero personal health data.`}
+ ? `⚠ تنبيه طبي وتعليمي: هذه المحاكاة ثلاثية الأبعاد تستخدم حالات خيالية للتدريب والتوعية فقط، ولا تقدم تشخيصاً طبياً أو وصفات علاجية أو جرعات دوائية، ولا تغني عن مراجعة الطبيب أو الصيدلي المؤهل، ولا تُعد شهادة كفاءة سريرية. ${uid ? 'يُحفظ تقدم المراحل في حسابك': 'يُحفظ تقدم المراحل محلياً على هذا الجهاز'} دون أي بيانات صحية.`
+ : `⚠ Educational Medical Notice: This 3D simulation uses fictional cases for educational stewardship training only. It does not diagnose, prescribe, provide dosages, certify clinical competence, or replace a licensed clinician. Level progression is ${uid ? 'saved to your account': 'stored locally on this device'} with zero personal health data.`}
           </p>
         </section>
 
         {/* Exit Confirmation Modal */}
         {confirmExit && (
-          <div className="bh-confirm" role="alertdialog" aria-modal="true">
+          <div className="bh-confirm"role="alertdialog"aria-modal="true">
             <div className="bh-confirm-card">
               <h2 className="bh-confirm-title">
-                {isAr ? 'الخروج من المحاكاة؟' : 'Exit the 3D Simulator?'}
+                {isAr ? 'الخروج من المحاكاة؟': 'Exit the 3D Simulator?'}
               </h2>
               <p>
                 {isAr
@@ -2085,14 +2085,14 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
                 className="bh-btn bh-btn-primary"
                 onClick={() => setConfirmExit(false)}
               >
-                {isAr ? 'متابعة المحاكاة' : 'Continue Simulation'}
+                {isAr ? 'متابعة المحاكاة': 'Continue Simulation'}
               </button>
               <button
                 type="button"
                 className="bh-btn bh-btn-danger"
                 onClick={handleConfirmExit}
               >
-                {isAr ? 'الخروج من اللعبة' : 'Exit Game'}
+                {isAr ? 'الخروج من اللعبة': 'Exit Game'}
               </button>
             </div>
           </div>
@@ -2100,7 +2100,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
       </div>
 
       {!gaming.active && (
-        <div style={{ marginTop: '16px' }}>
+        <div style={{ marginTop: '16px'}}>
           <Disclaimer compact />
         </div>
       )}
@@ -2114,7 +2114,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 // ════════════════════════════════════════════════════════════════════════════════════════════
 
 type GateState =
-  | { status: 'loading' }
+  | { status: 'loading'}
   | {
       status: 'ready';
       uid: string | null;
@@ -2130,12 +2130,12 @@ export default function MedicalSimulator() {
   const { user, loading: authLoading } = useAuth();
   const uid = cloudProgressAvailable() && user ? user.uid : null;
 
-  const [gate, setGate] = useState<GateState>({ status: 'loading' });
+  const [gate, setGate] = useState<GateState>({ status: 'loading'});
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (authLoading) {
-      setGate({ status: 'loading' });
+      setGate({ status: 'loading'});
       return;
     }
 
@@ -2152,7 +2152,7 @@ export default function MedicalSimulator() {
     }
 
     let cancelled = false;
-    setGate({ status: 'loading' });
+    setGate({ status: 'loading'});
     const cache = readUidCache(uid);
 
     withTimeout(readCloudProgress(uid), CLOUD_LOAD_TIMEOUT_MS)
@@ -2190,24 +2190,24 @@ export default function MedicalSimulator() {
   }
 
   return (
-    <main className="wrap ms-page" dir={isAr ? 'rtl' : 'ltr'}>
+    <main className="wrap ms-page"dir={isAr ? 'rtl': 'ltr'}>
       <div className="card ms-wrapper ms-gate">
-        {gate.status === 'loading' ? (
-          <div className="ms-gate-card" role="status">
-            <div className="ms-spinner" aria-hidden="true"></div>
-            <h2>{isAr ? 'جارٍ تحميل تقدمك...' : 'Loading your progress...'}</h2>
+        {gate.status === 'loading'? (
+          <div className="ms-gate-card"role="status">
+            <div className="ms-spinner"aria-hidden="true"></div>
+            <h2>{isAr ? 'جارٍ تحميل تقدمك...': 'Loading your progress...'}</h2>
           </div>
         ) : (
-          <div className="ms-gate-card" role="alert">
-            <h2>{isAr ? 'تعذّر تحميل تقدمك من الحساب' : "Couldn't load your saved progress"}</h2>
+          <div className="ms-gate-card"role="alert">
+            <h2>{isAr ? 'تعذّر تحميل تقدمك من الحساب': "Couldn't load your saved progress"}</h2>
             <p>
               {isAr
                 ? 'تأكد من اتصالك بالإنترنت ثم أعد المحاولة. يمكنك أيضاً المتابعة بالنسخة المحفوظة على هذا الجهاز؛ لن يُحذف أي تقدم وسيُدمج مع حسابك عند عودة الاتصال.'
                 : 'Check your connection and try again. You can also continue with the copy saved on this device; no progress will be lost and it will merge into your account once you are back online.'}
             </p>
             <div className="ms-error-actions">
-              <button type="button" className="btn" onClick={() => setAttempt((n) => n + 1)}>
-                {isAr ? 'إعادة المحاولة' : 'Try again'}
+              <button type="button"className="btn"onClick={() => setAttempt((n) => n + 1)}>
+                {isAr ? 'إعادة المحاولة': 'Try again'}
               </button>
               <button
                 type="button"
@@ -2222,10 +2222,10 @@ export default function MedicalSimulator() {
                   })
                 }
               >
-                {isAr ? 'المتابعة بنسخة هذا الجهاز' : 'Continue with this device'}
+                {isAr ? 'المتابعة بنسخة هذا الجهاز': 'Continue with this device'}
               </button>
-              <Link className="btn ghost" to="/games">
-                {isAr ? 'العودة لمركز الألعاب' : 'Back to Game Center'}
+              <Link className="btn ghost"to="/games">
+                {isAr ? 'العودة لمركز الألعاب': 'Back to Game Center'}
               </Link>
             </div>
           </div>

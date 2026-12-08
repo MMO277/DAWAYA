@@ -295,8 +295,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
       '6. Jaundice, Fever, Umbilical Cord & Choking Rescue',
     ],
  subTools: [
- { to: '/pediatric-helper', labelAr: 'حاسبة جرعات أشربة الأطفال بالوزن والسرنجة', labelEn: 'Weight-Based Syrup Calculator', icon: '' },
- { to: '/baby-milk', labelAr: 'دليل وبدائل حليب الأطفال والألبان العلاجية', labelEn: 'Baby Milk Formula Navigator', icon: '' },
+ { to: '/pediatric-helper', labelAr: 'حاسبة جرعات أشربة الأطفال بالوزن والسرنجة', labelEn: 'Weight-Based Syrup Calculator', icon: ''},
+ { to: '/baby-milk', labelAr: 'دليل وبدائل حليب الأطفال والألبان العلاجية', labelEn: 'Baby Milk Formula Navigator', icon: ''},
     ],
   },
   {
@@ -473,9 +473,9 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
       '6. Levothyroxine (Eltroxin/Euthyrox) Strict Fasting Absorption Rules',
     ],
  subTools: [
- { to: '/hypo-rescue', labelAr: 'خطة إنقاذ هبوط السكر الحاد (قاعدة 15)', labelEn: 'Hypoglycemia Rescue (Rule of 15)', icon: '' },
- { to: '/steroid-taper', labelAr: 'حاسبة سحب الكورتيزون التدريجي الآمن', labelEn: 'Safe Steroid Tapering Calculator', icon: '' },
- { to: '/inhaler-counter', labelAr: 'عداد رصيد بخاخات الصدر والربو', labelEn: 'Inhaler Dose Counter', icon: '' },
+ { to: '/hypo-rescue', labelAr: 'خطة إنقاذ هبوط السكر الحاد (قاعدة 15)', labelEn: 'Hypoglycemia Rescue (Rule of 15)', icon: ''},
+ { to: '/steroid-taper', labelAr: 'حاسبة سحب الكورتيزون التدريجي الآمن', labelEn: 'Safe Steroid Tapering Calculator', icon: ''},
+ { to: '/inhaler-counter', labelAr: 'عداد رصيد بخاخات الصدر والربو', labelEn: 'Inhaler Dose Counter', icon: ''},
     ],
   },
   {
@@ -591,7 +591,7 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
       '3. Clinical Urine Color & Proteinuria Foam Decoder',
  '4. BPH Prostate Warning: Cold Meds That Trigger Urinary Retention',
       '5. Recurrent UTI Prevention Protocol in Women',
-      '6. The Nephrotoxic "Triple Whammy" Drug Combination Alert',
+      '6. The Nephrotoxic "Triple Whammy"Drug Combination Alert',
     ],
   },
   {
@@ -739,7 +739,7 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  '6. Beers Criteria: High-Risk Medications to Avoid in Seniors',
     ],
  subTools: [
- { to: '/senior-pills', labelAr: 'مساعد كبار السن بالصوت وفاحص شكل ولون الحبة', labelEn: 'Senior Pill Visual ID & Voice', icon: '' },
+ { to: '/senior-pills', labelAr: 'مساعد كبار السن بالصوت وفاحص شكل ولون الحبة', labelEn: 'Senior Pill Visual ID & Voice', icon: ''},
     ],
   },
   {
@@ -800,7 +800,7 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
       '6. Pneumonia & Hypoxia Red Flags (Oximeter <92% & Chest Retractions)',
     ],
  subTools: [
- { to: '/inhaler-counter', labelAr: 'عداد الرصيد المتبقي لبخاخات الصدر والربو', labelEn: 'Inhaler Dose Counter', icon: '' },
+ { to: '/inhaler-counter', labelAr: 'عداد الرصيد المتبقي لبخاخات الصدر والربو', labelEn: 'Inhaler Dose Counter', icon: ''},
     ],
   },
 ];
@@ -823,7 +823,7 @@ export default function SpecialtyClinicsHub() {
   }, [searchTerm]);
 
   return (
- <main className="wrap" style={{ maxWidth: '1180px', margin: '0 auto', padding: '16px' }}>
+ <main className="wrap"style={{ maxWidth: '1180px', margin: '0 auto', padding: '16px'}}>
       {/* Hero Banner */}
       <section
         className="card"
@@ -836,7 +836,7 @@ export default function SpecialtyClinicsHub() {
  marginBottom: '24px',
         }}
       >
- <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '12px' }}>
+ <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '12px'}}>
           <span
             style={{
  background: 'rgba(207, 210, 157, 0.2)',
@@ -867,7 +867,7 @@ export default function SpecialtyClinicsHub() {
  <h1 style={{ fontSize: '2.1rem', fontWeight: 900, margin: '4px 0 12px', color: '#ffffff', lineHeight: 1.3 }}>
           {tr(lang, 'بوابة العيادات الطبية التخصصية الشاملة', 'Specialty Medical Clinics & Patient Care Hub')}
         </h1>
- <p style={{ fontSize: '1.05rem', opacity: 0.94, maxWidth: '880px', lineHeight: 1.65, margin: '0 0 20px' }}>
+ <p style={{ fontSize: '1.05rem', opacity: 0.94, maxWidth: '880px', lineHeight: 1.65, margin: '0 0 20px'}}>
           {tr(
             lang,
  'اختر العيادة التخصصية المناسبة لحالتك أو حالة أسرتك؛ كل عيادة مصممة كمنظومة متكاملة تضم 6 أقسام إكلينيكية مفصلة، قوائم الممنوع والمسموح، حاسبات طبية، وبروتوكولات الطوارئ المعتمدة عالمياً.',
@@ -876,7 +876,7 @@ export default function SpecialtyClinicsHub() {
         </p>
 
         {/* Search Input */}
- <div style={{ maxWidth: '680px', position: 'relative' }}>
+ <div style={{ maxWidth: '680px', position: 'relative'}}>
           <input
             type="text"
             value={searchTerm}
@@ -902,7 +902,7 @@ export default function SpecialtyClinicsHub() {
       </section>
 
       {/* Clinics Grid */}
- <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px', marginBottom: '32px' }}>
+ <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px', marginBottom: '32px'}}>
         {filteredClinics.map((clinic) => (
           <article
             key={clinic.id}
@@ -929,8 +929,8 @@ export default function SpecialtyClinicsHub() {
  padding: '16px 18px 0',
                 }}
               >
- <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
- <span style={{ width: '10px', height: '10px', borderRadius: '999px', background: clinic.color, display: 'inline-block' }} aria-hidden="true" />
+ <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px'}}>
+ <span style={{ width: '10px', height: '10px', borderRadius: '999px', background: clinic.color, display: 'inline-block'}} aria-hidden="true"/>
                   <span
                     style={{
  background: '#f1f4f8',
@@ -950,8 +950,8 @@ export default function SpecialtyClinicsHub() {
               </div>
 
               {/* Card Body */}
- <div style={{ padding: '14px 18px 18px' }}>
- <p className="small" style={{ margin: '0 0 14px', color: '#5b6b80', lineHeight: 1.6, fontWeight: 400, fontSize: '0.9rem' }}>
+ <div style={{ padding: '14px 18px 18px'}}>
+ <p className="small"style={{ margin: '0 0 14px', color: '#5b6b80', lineHeight: 1.6, fontWeight: 400, fontSize: '0.9rem'}}>
  {isAr ? clinic.descriptionAr : clinic.descriptionEn}
                 </p>
 
@@ -964,7 +964,7 @@ export default function SpecialtyClinicsHub() {
  marginBottom: '14px',
                   }}
                 >
- <b style={{ fontSize: '0.82rem', color: '#16233a', fontWeight: 600, display: 'block', marginBottom: '8px' }}>
+ <b style={{ fontSize: '0.82rem', color: '#16233a', fontWeight: 600, display: 'block', marginBottom: '8px'}}>
  {tr(lang, 'الأقسام الـ 6 داخل هذه العيادة:', '6 Clinical Modules Inside:')}
                   </b>
                   <ul
@@ -997,11 +997,11 @@ export default function SpecialtyClinicsHub() {
 
                 {/* Companion Sub-Tools if any */}
                 {clinic.subTools && clinic.subTools.length > 0 && (
- <div style={{ marginBottom: '12px' }}>
- <span className="small muted" style={{ display: 'block', marginBottom: '6px', fontWeight: 700, fontSize: '0.78rem' }}>
+ <div style={{ marginBottom: '12px'}}>
+ <span className="small muted"style={{ display: 'block', marginBottom: '6px', fontWeight: 700, fontSize: '0.78rem'}}>
  {tr(lang, 'أدوات وحاسبات ملحقة بالعيادة:', 'Attached Specialty Calculators:')}
                     </span>
- <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+ <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
                       {clinic.subTools.map((st, sIdx) => (
                         <Link
                           key={sIdx}
@@ -1027,7 +1027,7 @@ export default function SpecialtyClinicsHub() {
             </div>
 
             {/* Footer Action Button */}
- <div style={{ padding: '0 20px 20px' }}>
+ <div style={{ padding: '0 20px 20px'}}>
               <Link
                 to={clinic.to}
                 className="btn"
@@ -1048,7 +1048,7 @@ export default function SpecialtyClinicsHub() {
                 }}
               >
                 <span> {tr(lang, 'دخول العيادة التخصصية الكاملة', 'Enter Complete Specialty Clinic')}</span>
- <span>{isAr ? '←' : '→'}</span>
+ <span>{isAr ? '←': '→'}</span>
               </Link>
             </div>
           </article>

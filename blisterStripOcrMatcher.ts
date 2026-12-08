@@ -107,7 +107,7 @@ export function findCutBlisterStripCandidates(
           bestFrag = frag;
         }
       }
-      // 4. 3-letter prefix match when accompanied by a strength number (e.g. "CON 5" -> Concor 5mg)
+      // 4. 3-letter prefix match when accompanied by a strength number (e.g. "CON 5"-> Concor 5mg)
       else if (
         frag.length === 3 &&
         numberTokens.length > 0 &&
@@ -133,7 +133,7 @@ export function findCutBlisterStripCandidates(
         }
       }
       // Prefer tablets/capsules for blister strip scans
-      if (it.f === 'tablet' || it.f === 'capsule') {
+      if (it.f === 'tablet'|| it.f === 'capsule') {
         score += 6;
       }
       scored.push({ item: it, score, matchedFragment: bestFrag });
@@ -210,7 +210,7 @@ export async function extractTextFromBlisterOrBoxImage(
 
   // 1. Check Native BarcodeDetector first
   let detectedBarcode: string | null = null;
-  if (typeof window !== 'undefined' && 'BarcodeDetector' in window) {
+  if (typeof window !== 'undefined'&& 'BarcodeDetector'in window) {
     try {
       const bcDet = new (window as any).BarcodeDetector({
         formats: ['ean_13', 'ean_8', 'code_128', 'qr_code', 'data_matrix', 'upc_a'],
@@ -227,7 +227,7 @@ export async function extractTextFromBlisterOrBoxImage(
   const collectedTexts: string[] = [];
 
   // 2. Check Native Chromium/Android WebView TextDetector (instant on-device OCR)
-  if (typeof window !== 'undefined' && 'TextDetector' in window) {
+  if (typeof window !== 'undefined'&& 'TextDetector'in window) {
     try {
       const txtDet = new (window as any).TextDetector();
       const blocks = await txtDet.detect(canvas);

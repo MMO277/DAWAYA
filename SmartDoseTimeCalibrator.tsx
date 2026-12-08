@@ -291,7 +291,7 @@ export default function SmartDoseTimeCalibrator({
                   padding: '4px 10px',
                   borderRadius: '999px',
                   border: isActivePreset ? '1px solid #0d1f38': '1px solid #e3e8ef',
-                  background: isActivePreset ? '#0a6b4e' : '#ffffff',
+                  background: isActivePreset ? '#0a6b4e': '#ffffff',
                   color: isActivePreset ? '#ffffff': '#0D1F38',
                   fontSize: '0.73rem',
                   fontWeight: 800,
@@ -341,7 +341,7 @@ export default function SmartDoseTimeCalibrator({
                   color: idx === 0 ? '#0369a1': '#0D1F38',
                 }}
               >
-                {isAr ? `الجرعة ${idx + 1}` : `Dose ${idx + 1}`}
+                {isAr ? `الجرعة ${idx + 1}`: `Dose ${idx + 1}`}
               </span>
               <span
                 style={{

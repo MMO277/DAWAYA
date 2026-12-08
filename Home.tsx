@@ -122,7 +122,7 @@ export default function Home() {
     }
     try {
       const rec = new SpeechRec();
-      rec.lang = isAr ? 'ar-EG' : 'en-US';
+      rec.lang = isAr ? 'ar-EG': 'en-US';
       rec.interimResults = false;
       rec.maxAlternatives = 1;
       setIsListening(true);
@@ -165,7 +165,7 @@ export default function Home() {
     const entries: SiteSearchHit[] = [
       // Symptoms: Headache (Triage vs Treatment + Clinic)
       {
-        to: '/assistant?q=' + encodeURIComponent('عندي صداع عايز اشخص السبب والعيادة'),
+        to: '/assistant?q='+ encodeURIComponent('عندي صداع عايز اشخص السبب والعيادة'),
         icon: '',
         badgeAr: 'تشخيص أولي',
         badgeEn: 'Triage',
@@ -177,7 +177,7 @@ export default function Home() {
         keywords: ['صداع', 'مصدع', 'راسي', 'دماغي', 'شقيقه', 'نصفي', 'وجع راس', 'headache', 'migraine'],
       },
       {
-        to: '/assistant?q=' + encodeURIComponent('عندي صداع وعايز علاج آمن'),
+        to: '/assistant?q='+ encodeURIComponent('عندي صداع وعايز علاج آمن'),
         icon: '',
         badgeAr: 'طلب علاج',
         badgeEn: 'Treatment',
@@ -202,7 +202,7 @@ export default function Home() {
       },
       // Symptoms: Flank / Kidney Pain
       {
-        to: '/assistant?q=' + encodeURIComponent('جنبي بيوجعني عايز اعرف السبب والعيادة'),
+        to: '/assistant?q='+ encodeURIComponent('جنبي بيوجعني عايز اعرف السبب والعيادة'),
         icon: '',
         badgeAr: 'تشخيص وعيادة',
         badgeEn: 'Triage',
@@ -227,7 +227,7 @@ export default function Home() {
       },
       // Symptoms: Stomach / Colon / Acidity
       {
-        to: '/assistant?q=' + encodeURIComponent('بطني بتوجعني عايز اشخص السبب والعيادة'),
+        to: '/assistant?q='+ encodeURIComponent('بطني بتوجعني عايز اشخص السبب والعيادة'),
         icon: '',
         badgeAr: 'تشخيص أولي',
         badgeEn: 'Triage',
@@ -528,14 +528,14 @@ export default function Home() {
         const dName = (al.drugName || '').toLowerCase();
         if (
           (dName && low.includes(dName)) ||
-          (key === 'penicillin' && /amoxicillin|ampicillin|augmentin|hibiotic|penicillin|اموكسيسيلين|أوجمنتين|بنسلين/.test(low)) ||
-          (key === 'cephalosporin' && /cef|ceph|ceftriaxone|cefuroxime|سيف|زينات|سيفترياكسون/.test(low)) ||
-          (key === 'sulfa' && /sulf|trimethoprim|sutrim|septazole|سلفا|سبتازول/.test(low)) ||
-          (key === 'fluoroquinolone' && /floxacin|cipro|tavanic|سيبرو|تافانيك/.test(low))
+          (key === 'penicillin'&& /amoxicillin|ampicillin|augmentin|hibiotic|penicillin|اموكسيسيلين|أوجمنتين|بنسلين/.test(low)) ||
+          (key === 'cephalosporin'&& /cef|ceph|ceftriaxone|cefuroxime|سيف|زينات|سيفترياكسون/.test(low)) ||
+          (key === 'sulfa'&& /sulf|trimethoprim|sutrim|septazole|سلفا|سبتازول/.test(low)) ||
+          (key === 'fluoroquinolone'&& /floxacin|cipro|tavanic|سيبرو|تافانيك/.test(low))
         ) {
           return {
-            textAr: ' تحذير حساسية مسجلة بملفك!',
-            textEn: ' Allergy Alert!',
+            textAr: 'تحذير حساسية مسجلة بملفك!',
+            textEn: 'Allergy Alert!',
             color: '#991b1b',
             bg: '#fee2e2',
           };
@@ -543,32 +543,32 @@ export default function Home() {
       }
       // 2. Check driver / machinery drowsiness guard
       if (
-        (userProfile.occupation === 'driver_transport' || userProfile.occupation === 'machinery_factory') &&
+        (userProfile.occupation === 'driver_transport'|| userProfile.occupation === 'machinery_factory') &&
         /chlorpheniramine|cetirizine|levocetirizine|diphenhydramine|dimethindene|muscle relaxant|tizanidine|chlorzoxazone|كلورفينيرامين|سيتريزين|حساسية|باسط/.test(low)
       ) {
         return {
-          textAr: ' يسبب نعاس (حذر للسائقين)',
-          textEn: ' Drowsiness Warning',
+          textAr: 'يسبب نعاس (حذر للسائقين)',
+          textEn: 'Drowsiness Warning',
           color: '#92400e',
           bg: '#fef3c7',
         };
       }
       // 3. Check pregnancy / renal / hepatic / hypertension warnings
       if (
-        (userProfile.renalStatus === 'impaired' || (userProfile.chronicConditions || []).some((c) => /ضغط|كلى|hypertension|renal/i.test(c.conditionName))) &&
+        (userProfile.renalStatus === 'impaired'|| (userProfile.chronicConditions || []).some((c) => /ضغط|كلى|hypertension|renal/i.test(c.conditionName))) &&
         /diclofenac|ketoprofen|ibuprofen|piroxicam|meloxicam|cataflam|voltaren|brufen|كتافلام|فولتارين|بروفين/.test(low)
       ) {
         return {
-          textAr: ' حذر لمرضى الضغط والكلى',
-          textEn: ' BP / Renal Caution',
+          textAr: 'حذر لمرضى الضغط والكلى',
+          textEn: 'BP / Renal Caution',
           color: '#b45309',
           bg: '#ffedd5',
         };
       }
-      if (userProfile. hepaticStatus === 'impaired' && /paracetamol|acetaminophen|panadol|بنادول|باراسيتامول/.test(low)) {
+      if (userProfile. hepaticStatus === 'impaired'&& /paracetamol|acetaminophen|panadol|بنادول|باراسيتامول/.test(low)) {
         return {
-          textAr: ' التزم بجرعة الكبد الآمنة',
-          textEn: ' Hepatic Dose Limit',
+          textAr: 'التزم بجرعة الكبد الآمنة',
+          textEn: 'Hepatic Dose Limit',
           color: '#b45309',
           bg: '#ffedd5',
         };
@@ -582,8 +582,8 @@ export default function Home() {
       titleAr: item.a || item.n,
       titleEn: item.n,
       form: item.f,
-      sub: `${item.g || (isAr ? 'مادة فعالة' : 'Active Ingredient')} • ${
-        DAWAYA_CATEGORY_LABELS[item.k]?.[isAr ? 'ar' : 'en'] || item.d
+      sub: `${item.g || (isAr ? 'مادة فعالة': 'Active Ingredient')} • ${
+        DAWAYA_CATEGORY_LABELS[item.k]?.[isAr ? 'ar': 'en'] || item.d
       }`,
       priceEgp: item.p,
       safetyAlert: evaluatePersonalAlert(`${item.n} ${item.a} ${item.g} ${item.d}`),
@@ -621,9 +621,9 @@ export default function Home() {
 
   const handleChoosePersona = (p: PersonaType) => {
     setSelectedPersona(p);
-    if (p === 'doctor' && !isProMode) {
+    if (p === 'doctor'&& !isProMode) {
       setProMode(true);
-    } else if ((p === 'patient' || p === 'mother') && isProMode) {
+    } else if ((p === 'patient'|| p === 'mother') && isProMode) {
       setProMode(false);
     }
   };
@@ -1158,14 +1158,14 @@ export default function Home() {
   ];
 
   const personaTabs: { id: PersonaType; icon: string; ar: string; en: string }[] = [
-    { id: 'all', icon: '', ar: 'الكل', en: 'All Tools' },
-    { id: 'patient', icon: '', ar: 'للمريض', en: 'For Patients' },
-    { id: 'mother', icon: '', ar: 'للأم والطفل', en: 'Mother & Child' },
-    { id: 'doctor', icon: '', ar: 'للطبيب والصيدلي', en: 'Doctor & Pharmacist' },
+    { id: 'all', icon: '', ar: 'الكل', en: 'All Tools'},
+    { id: 'patient', icon: '', ar: 'للمريض', en: 'For Patients'},
+    { id: 'mother', icon: '', ar: 'للأم والطفل', en: 'Mother & Child'},
+    { id: 'doctor', icon: '', ar: 'للطبيب والصيدلي', en: 'Doctor & Pharmacist'},
   ];
 
   return (
-    <main className="home-main" style={{ paddingTop: 0 }}>
+    <main className="home-main"style={{ paddingTop: 0 }}>
       <style>{`
         .modern-hero {
           background: linear-gradient(145deg, #101E36 0%, #162B4D 52%, #138866 100%);
@@ -1514,11 +1514,11 @@ export default function Home() {
       `}</style>
 
       {/* Clean, Actionable DAWAYA Hero Section with Signature Stethoscope-D Wordmark & Search Layout */}
-      <section className="modern-hero" style={activeCampaign ? { background: activeCampaign.heroGradient } : undefined}>
+      <section className="modern-hero"style={activeCampaign ? { background: activeCampaign.heroGradient } : undefined}>
         {activeCampaign && <SeasonalHeroDecorLayer visualKind={activeCampaign.visualKind} />}
         <div className="wrap modern-hero-inner">
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
-            <DawayaFullWordmark width={230} theme="transparent-dark" />
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px'}}>
+            <DawayaFullWordmark width={230} theme="transparent-dark"/>
           </div>
           {activeCampaign && (
               <div
@@ -1585,8 +1585,8 @@ export default function Home() {
           {/* Live Autocomplete Search Bar + Voice Search + Barcode Scanner */}
           <div ref={searchWrapRef} className="hero-live-search-wrap">
             <div style={{ position: "relative", zIndex: 85 }}>
-            <form onSubmit={go} data-tour="hero-search" className="hero-live-search-form" role="search">
-              <span className="hero-search-icon" aria-hidden="true" style={{ display: "inline-flex", alignItems: "center" }}><HeroSearchVectorIcon size={20} color="#8fe0c8" /></span>
+            <form onSubmit={go} data-tour="hero-search"className="hero-live-search-form"role="search">
+              <span className="hero-search-icon"aria-hidden="true"style={{ display: "inline-flex", alignItems: "center"}}><HeroSearchVectorIcon size={20} color="#8fe0c8"/></span>
               <input
                 type="search"
                 className="hero-search-input"
@@ -1607,7 +1607,7 @@ export default function Home() {
                   } else if (e.key === 'ArrowUp') {
                     e.preventDefault();
                     setActiveQuickIdx((prev) => (prev <= 0 ? quickMatches.length - 1 : prev - 1));
-                  } else if (e.key === 'Enter' && activeQuickIdx >= 0 && quickMatches[activeQuickIdx]) {
+                  } else if (e.key === 'Enter'&& activeQuickIdx >= 0 && quickMatches[activeQuickIdx]) {
                     e.preventDefault();
                     setFocused(false);
                     nav(`/medicine/${quickMatches[activeQuickIdx].id}`);
@@ -1645,11 +1645,11 @@ export default function Home() {
               <button
                 type="button"
                 onClick={handleVoiceSearch}
-                className={`hero-action-icon-btn${isListening ? ' listening' : ''}`}
+                className={`hero-action-icon-btn${isListening ? 'listening': ''}`}
                 title={tr(lang, 'ابحث بصوتك', 'Voice search')}
                 aria-label={tr(lang, 'ابحث بصوتك', 'Voice search')}
               >
-                <HeroMicVectorIcon size={19} color="#ffffff" />
+                <HeroMicVectorIcon size={19} color="#ffffff"/>
               </button>
 
               {/* Direct Barcode Scanner Camera Link */}
@@ -1659,15 +1659,15 @@ export default function Home() {
                 title={tr(lang, 'مسح الباركود أو QR بالكاميرا', 'Scan barcode or QR with camera')}
                 aria-label={tr(lang, 'مسح الباركود بالكاميرا', 'Scan barcode')}
               >
-                <HeroScannerVectorIcon size={19} color="#138866" />
+                <HeroScannerVectorIcon size={19} color="#138866"/>
               </Link>
             </form>
 
             {/* Instant Live Dropdown Results (Symptoms + Triage vs Treatment + Tools + 20 Clinics + 26,572 Drugs) */}
             {focused && q.trim().length >= 2 && (
-              <div className="hero-live-dropdown" role="listbox">
+              <div className="hero-live-dropdown"role="listbox">
                 {universalSiteMatches.length > 0 && (
-                  <div style={{ marginBottom: quickMatches.length > 0 ? '8px' : 0 }}>
+                  <div style={{ marginBottom: quickMatches.length > 0 ? '8px': 0 }}>
                     <div
                       style={{
                         fontSize: '0.74rem',
@@ -1680,7 +1680,7 @@ export default function Home() {
                       }}
                     >
                       <span></span>
-                      <span>{isAr ? 'توجيه فوري للأعراض والعيادات وأدوات الموقع:' : 'Instant Symptom, Clinic & Tool Matches:'}</span>
+                      <span>{isAr ? 'توجيه فوري للأعراض والعيادات وأدوات الموقع:': 'Instant Symptom, Clinic & Tool Matches:'}</span>
                     </div>
                     {universalSiteMatches.map((sm) => (
                       <Link
@@ -1688,15 +1688,15 @@ export default function Home() {
                         to={sm.to}
                         className="hero-live-item"
                         onClick={() => setFocused(false)}
-                        style={{ borderInlineStart: `4px solid ${sm.color}` }}
+                        style={{ borderInlineStart: `4px solid ${sm.color}`}}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
                           <span style={{ fontSize: '1.25rem', flexShrink: 0 }}>{sm.icon}</span>
                           <div style={{ minWidth: 0 }}>
-                            <div style={{ fontWeight: 900, fontSize: '0.9rem', color: '#101E36' }}>
+                            <div style={{ fontWeight: 900, fontSize: '0.9rem', color: '#101E36'}}>
                               {isAr ? sm.titleAr : sm.titleEn}
                             </div>
-                            <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                            <div style={{ fontSize: '0.75rem', color: '#64748b'}}>
                               {isAr ? sm.subAr : sm.subEn}
                             </div>
                           </div>
@@ -1722,15 +1722,15 @@ export default function Home() {
                 {quickMatches.length > 0 ? (
                   <>
                     {universalSiteMatches.length > 0 && (
-                      <div style={{ fontSize: '0.74rem', fontWeight: 900, color: '#0369a1', padding: '4px 6px 4px', borderTop: '1px solid #e2e8f0' }}>
-                         {isAr ? 'أدوية مطابقة من الموسوعة (26,572+ دواء):' : 'Matching Medicines:'}
+                      <div style={{ fontSize: '0.74rem', fontWeight: 900, color: '#0369a1', padding: '4px 6px 4px', borderTop: '1px solid #e2e8f0'}}>
+                         {isAr ? 'أدوية مطابقة من الموسوعة (26,572+ دواء):': 'Matching Medicines:'}
                       </div>
                     )}
                     {quickMatches.map((pkg, idx) => (
                       <Link
                         key={pkg.id}
                         to={`/medicine/${pkg.id}`}
-                        className={`hero-live-item${idx === activeQuickIdx ? ' is-active' : ''}`}
+                        className={`hero-live-item${idx === activeQuickIdx ? 'is-active': ''}`}
                         onMouseEnter={() => setActiveQuickIdx(idx)}
                         onClick={() => setFocused(false)}
                       >
@@ -1742,15 +1742,15 @@ export default function Home() {
                             size={38}
                           />
                           <div style={{ minWidth: 0, flex: 1 }}>
-                            <div style={{ fontWeight: 900, fontSize: '0.93rem', color: '#101E36' }}>
+                            <div style={{ fontWeight: 900, fontSize: '0.93rem', color: '#101E36'}}>
                               {highlightHomeMatch(isAr ? pkg.titleAr : pkg.titleEn, q)}{' '}
                               {pkg.priceEgp ? (
                                 <span style={{ color: '#008B99', fontWeight: 800 }}>
-                                  — {pkg.priceEgp} {isAr ? 'ج.م' : 'EGP'}
+                                  — {pkg.priceEgp} {isAr ? 'ج.م': 'EGP'}
                                 </span>
                               ) : null}
                             </div>
-                            <div style={{ fontSize: '0.76rem', color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            <div style={{ fontSize: '0.76rem', color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
                               {pkg.sub}
                             </div>
                           </div>
@@ -1801,7 +1801,7 @@ export default function Home() {
                     >
                       <Link
                         to={`/medicines?q=${encodeURIComponent(q.trim())}`}
-                        style={{ fontWeight: 800, color: '#008B99', textDecoration: 'none' }}
+                        style={{ fontWeight: 800, color: '#008B99', textDecoration: 'none'}}
                         onClick={() => setFocused(false)}
                       >
                         {tr(lang, 'عرض كل النتائج في موسوعة دوايا ', 'See all matching drugs ')}
@@ -1826,7 +1826,7 @@ export default function Home() {
                     </div>
                   </>
                 ) : universalSiteMatches.length > 0 ? null : (
-                  <div style={{ padding: '12px', textAlign: 'center', fontSize: '0.86rem', color: '#64748b' }}>
+                  <div style={{ padding: '12px', textAlign: 'center', fontSize: '0.86rem', color: '#64748b'}}>
                     {tr(lang, 'لا توجد مطابقة مباشرة — اضغط للبحث الشامل في المنصة:', 'No exact match — try full platform search:')}{' '}
                     <button
                       type="button"
@@ -1856,7 +1856,7 @@ export default function Home() {
             </div>
 
             {/* Quick Access Pill Tags under Search Bar */}
-            <div className="hero-quick-tags" data-tour="hero-quick-tags">
+            <div className="hero-quick-tags"data-tour="hero-quick-tags">
               {siteVisibility.showVillagePharmaciesShortcut && (userProfile.governorateId || userProfile.cityCenter || userProfile.districtVillage) && (
                 <Link
                   to="/partners?tab=nearby"
@@ -1876,7 +1876,7 @@ export default function Home() {
                     {(() => {
                       const g = EGYPTIAN_GOVERNORATES.find((x) => x.id === userProfile.governorateId);
                       const areaLabel = userProfile.districtVillage || userProfile.cityCenter || (g ? (isAr ? g.nameAr : g.nameEn) : '');
-                      return isAr ? `صيدليات ${areaLabel}` : `${areaLabel} Pharmacies`;
+                      return isAr ? `صيدليات ${areaLabel}`: `${areaLabel} Pharmacies`;
                     })()}
                   </span>
                 </Link>
@@ -1896,45 +1896,45 @@ export default function Home() {
                   fontWeight: 500,
                 }}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#CFD29D" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" />
-                  <circle cx="12" cy="12" r="3" />
-                  <line x1="12" y1="2" x2="12" y2="5" />
-                  <line x1="12" y1="19" x2="12" y2="22" />
-                  <line x1="2" y1="12" x2="5" y2="12" />
-                  <line x1="19" y1="12" x2="22" y2="12" />
+                <svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="#CFD29D"strokeWidth="2.2"strokeLinecap="round"strokeLinejoin="round"aria-hidden="true">
+                  <circle cx="12"cy="12"r="9"/>
+                  <circle cx="12"cy="12"r="3"/>
+                  <line x1="12"y1="2"x2="12"y2="5"/>
+                  <line x1="12"y1="19"x2="12"y2="22"/>
+                  <line x1="2"y1="12"x2="5"y2="12"/>
+                  <line x1="19"y1="12"x2="22"y2="12"/>
                 </svg>
                 <span>{tr(lang, 'حدد مكان الألم على الجسم', 'Body Pain Map')}</span>
               </button>
-              <Link to="/passport" className="hero-quick-tag" style={{ background: 'transparent', borderColor: 'rgba(255, 255, 255, 0.18)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <DawayaRouteVectorIcon route="/passport" size={16} color="#CFD29D" />
+              <Link to="/passport"className="hero-quick-tag"style={{ background: 'transparent', borderColor: 'rgba(255, 255, 255, 0.18)', display: 'inline-flex', alignItems: 'center', gap: '6px'}}>
+                <DawayaRouteVectorIcon route="/passport"size={16} color="#CFD29D"/>
                 <span>{tr(lang, 'الكارت الطبي الذكي (ID)', 'Smart Medical ID')}</span>
               </Link>
-              <Link to="/patient-dashboard" className="hero-quick-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <DawayaRouteVectorIcon route="/patient-dashboard" size={16} color="#CFD29D" />
+              <Link to="/patient-dashboard"className="hero-quick-tag"style={{ display: 'inline-flex', alignItems: 'center', gap: '6px'}}>
+                <DawayaRouteVectorIcon route="/patient-dashboard"size={16} color="#CFD29D"/>
                 <span>{tr(lang, 'لوحة المريض', 'Patient Dashboard')}</span>
               </Link>
-              <Link to="/complete-checkup" className="hero-quick-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <DawayaRouteVectorIcon route="/complete-checkup" size={16} color="#CFD29D" />
+              <Link to="/complete-checkup"className="hero-quick-tag"style={{ display: 'inline-flex', alignItems: 'center', gap: '6px'}}>
+                <DawayaRouteVectorIcon route="/complete-checkup"size={16} color="#CFD29D"/>
                 <span>{tr(lang, 'فحص الروشتة', 'Rx Checkup')}</span>
               </Link>
-              <Link to="/pediatric-helper" className="hero-quick-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <DawayaRouteVectorIcon route="/pediatric-helper" size={16} color="#CFD29D" />
+              <Link to="/pediatric-helper"className="hero-quick-tag"style={{ display: 'inline-flex', alignItems: 'center', gap: '6px'}}>
+                <DawayaRouteVectorIcon route="/pediatric-helper"size={16} color="#CFD29D"/>
                 <span>{tr(lang, 'حاسبة الأطفال', 'Pediatric Dose')}</span>
               </Link>
-              <Link to="/cost-saver" className="hero-quick-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <DawayaRouteVectorIcon route="/cost-saver" size={16} color="#CFD29D" />
+              <Link to="/cost-saver"className="hero-quick-tag"style={{ display: 'inline-flex', alignItems: 'center', gap: '6px'}}>
+                <DawayaRouteVectorIcon route="/cost-saver"size={16} color="#CFD29D"/>
                 <span>{tr(lang, 'البديل الأرخص', 'Cost Saver')}</span>
               </Link>
-              <Link to="/green-prescription" className="hero-quick-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <DawayaRouteVectorIcon route="/green-prescription" size={16} color="#CFD29D" />
+              <Link to="/green-prescription"className="hero-quick-tag"style={{ display: 'inline-flex', alignItems: 'center', gap: '6px'}}>
+                <DawayaRouteVectorIcon route="/green-prescription"size={16} color="#CFD29D"/>
                 <span>{tr(lang, 'الروشتة الخضراء', 'Green Rx')}</span>
               </Link>
               <button
                 type="button"
                 onClick={() => setWelcomeModalOpen(true)}
                 className="hero-quick-tag"
-                style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+                style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px'}}
               >
                 <span></span>
                 <span>{tr(lang, 'دليل البداية السريع', 'Quick Guide')}</span>
@@ -1959,7 +1959,7 @@ export default function Home() {
           </div>
 
           {/* Compact Trust Metrics Strip (Updated for 26,572 DAWAYA DB) */}
-          <div className="pro-metrics-strip" style={{ marginTop: '14px' }}>
+          <div className="pro-metrics-strip"style={{ marginTop: '14px'}}>
             <div className="pro-metric-item">
               <strong>{totalCount.toLocaleString()}+</strong>
               <span>{tr(lang, 'دواء بالسوق المصري', 'Egyptian Medicines')}</span>
@@ -1980,7 +1980,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="wrap stack" style={{ marginTop: '18px' }}>
+      <div className="wrap stack"style={{ marginTop: '18px'}}>
         <Suspense fallback={null}><DidYouKnow /></Suspense>
         {activeCampaign && <SeasonalAwarenessBasketCard campaign={activeCampaign} isAr={isAr} />}
         {secondaryWhoCampaign && <SeasonalAwarenessBasketCard campaign={secondaryWhoCampaign} isAr={isAr} />}
@@ -1988,29 +1988,29 @@ export default function Home() {
 
 
         {/* Quick Symptom & Condition Finder Strip */}
-        <section className="card" style={{ padding: '14px 16px', borderTop: '1px solid #e3e8ef' }}>
-          <div className="row wrapRow" style={{ justifyContent: 'space-between', marginBottom: '10px', gap: '8px' }}>
-            <b style={{ fontSize: '0.96rem', color: 'var(--navy)' }}>
+        <section className="card"style={{ padding: '14px 16px', borderTop: '1px solid #e3e8ef'}}>
+          <div className="row wrapRow"style={{ justifyContent: 'space-between', marginBottom: '10px', gap: '8px'}}>
+            <b style={{ fontSize: '0.96rem', color: 'var(--navy)'}}>
               {tr(lang, 'ابحث سريعاً حسب العرض أو التخصص الطبي:', 'Quick Browse by Symptom or Specialty:')}
             </b>
-            <Link to="/medicines" className="small" style={{ fontWeight: 700, textDecoration: 'none', color: '#0a6b4e' }}>
+            <Link to="/medicines"className="small"style={{ fontWeight: 700, textDecoration: 'none', color: '#0a6b4e'}}>
               {tr(lang, 'تصفح كل الفئات (22 فئة) ', 'Browse All Categories ')}
             </Link>
           </div>
-          <div className="row wrapRow" style={{ gap: '8px' }}>
+          <div className="row wrapRow"style={{ gap: '8px'}}>
             {[
-              { q: 'باراسيتامول', cat: 'analgesics_antipyretics', ar: 'صداع وحرارة', en: ' Fever & Pain' },
-              { q: 'حساسية', cat: 'respiratory_cold_allergy', ar: 'برد وحساسية', en: ' Cold & Allergy' },
-              { q: 'بانتوبرازول', cat: 'gastrointestinal', ar: 'حموضة والجهاز الهضمي', en: ' Stomach & GERD' },
-              { q: 'بيسوبرولول', cat: 'cardiovascular', ar: 'الضغط والقلب', en: ' Blood Pressure & Heart' },
-              { q: 'ميتفورمين', cat: 'endocrine_diabetes', ar: 'تنظيم السكري', en: ' Diabetes Care' },
-              { q: 'ديكلوفيناك', cat: 'analgesics_antipyretics', ar: 'مسكنات العظام والمفاصل', en: ' Joint & Muscle Pain' },
-              { q: 'فيتامين', cat: 'vitamins_supplements', ar: 'فيتامينات ومناعة', en: ' Vitamins & Immunity' },
-              { q: 'شراب', cat: 'all', ar: 'أدوية وأشربة الأطفال', en: ' Pediatric Syrups & Drops' },
+              { q: 'باراسيتامول', cat: 'analgesics_antipyretics', ar: 'صداع وحرارة', en: 'Fever & Pain'},
+              { q: 'حساسية', cat: 'respiratory_cold_allergy', ar: 'برد وحساسية', en: 'Cold & Allergy'},
+              { q: 'بانتوبرازول', cat: 'gastrointestinal', ar: 'حموضة والجهاز الهضمي', en: 'Stomach & GERD'},
+              { q: 'بيسوبرولول', cat: 'cardiovascular', ar: 'الضغط والقلب', en: 'Blood Pressure & Heart'},
+              { q: 'ميتفورمين', cat: 'endocrine_diabetes', ar: 'تنظيم السكري', en: 'Diabetes Care'},
+              { q: 'ديكلوفيناك', cat: 'analgesics_antipyretics', ar: 'مسكنات العظام والمفاصل', en: 'Joint & Muscle Pain'},
+              { q: 'فيتامين', cat: 'vitamins_supplements', ar: 'فيتامينات ومناعة', en: 'Vitamins & Immunity'},
+              { q: 'شراب', cat: 'all', ar: 'أدوية وأشربة الأطفال', en: 'Pediatric Syrups & Drops'},
             ].map((sym) => (
               <Link
                 key={sym.ar}
-                to={sym.cat !== 'all' ? `/medicines?cat=${sym.cat}` : `/medicines?q=${encodeURIComponent(sym.q)}`}
+                to={sym.cat !== 'all'? `/medicines?cat=${sym.cat}`: `/medicines?q=${encodeURIComponent(sym.q)}`}
                 className="symptom-quick-chip"
                 style={{
                   padding: "8px 14px",
@@ -2035,15 +2035,15 @@ export default function Home() {
 
         {/* Recently Viewed Medicines Strip (Shown automatically when user has viewed 1+ medicines) */}
         {recentMeds.length > 0 && (
-          <section className="card" style={{ padding: '14px 16px', background: 'rgba(207, 210, 157, 0.12)', border: '1px solid rgba(207, 210, 157, 0.5)' }}>
-            <div className="row wrapRow" style={{ justifyContent: 'space-between', marginBottom: '8px', gap: '8px' }}>
-              <b style={{ fontSize: '0.92rem', color: 'var(--navy)' }}>
+          <section className="card"style={{ padding: '14px 16px', background: 'rgba(207, 210, 157, 0.12)', border: '1px solid rgba(207, 210, 157, 0.5)'}}>
+            <div className="row wrapRow"style={{ justifyContent: 'space-between', marginBottom: '8px', gap: '8px'}}>
+              <b style={{ fontSize: '0.92rem', color: 'var(--navy)'}}>
                  {tr(lang, 'أدوية تصفحتها مؤخراً:', 'Recently Viewed Medicines:')}
               </b>
               <button
                 type="button"
                 className="btn small ghost"
-                style={{ padding: '2px 8px', fontSize: '0.74rem' }}
+                style={{ padding: '2px 8px', fontSize: '0.74rem'}}
                 onClick={() => {
                   clearRecentlyViewedMedicines();
                   setRecentMeds([]);
@@ -2052,7 +2052,7 @@ export default function Home() {
                 {tr(lang, 'مسح السجل', 'Clear')}
               </button>
             </div>
-            <div className="row wrapRow" style={{ gap: '8px' }}>
+            <div className="row wrapRow"style={{ gap: '8px'}}>
               {recentMeds.map((rm) => (
                 <Link
                   key={rm.id}
@@ -2071,8 +2071,8 @@ export default function Home() {
                 >
                    {isAr ? rm.nameAr : rm.nameEn}
                   {rm.priceEgp ? (
-                    <span style={{ color: '#0a6b4e', marginInlineStart: '6px' }}>
-                      ({rm.priceEgp.toFixed(0)} {isAr ? 'ج.م' : 'EGP'})
+                    <span style={{ color: '#0a6b4e', marginInlineStart: '6px'}}>
+                      ({rm.priceEgp.toFixed(0)} {isAr ? 'ج.م': 'EGP'})
                     </span>
                   ) : null}
                 </Link>
@@ -2089,7 +2089,7 @@ export default function Home() {
               </h2>
             </div>
 
-            <div className="bento-persona-pills" role="tablist" aria-label={tr(lang, 'تصفية حسب المستخدم', 'Filter by user role')}>
+            <div className="bento-persona-pills"role="tablist"aria-label={tr(lang, 'تصفية حسب المستخدم', 'Filter by user role')}>
               {personaTabs.map((tab) => {
                 const active = selectedPersona === tab.id;
                 return (
@@ -2098,10 +2098,10 @@ export default function Home() {
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    className={`bento-persona-pill${active ? ' active' : ''}`}
+                    className={`bento-persona-pill${active ? 'active': ''}`}
                     onClick={() => handleChoosePersona(tab.id)}
                   >
-                    <span aria-hidden="true" style={{ display: "inline-flex", alignItems: "center" }}><DawayaRouteVectorIcon route={tab.id} size={16} color={active ? "#CFD29D" : "currentColor"} /></span>
+                    <span aria-hidden="true"style={{ display: "inline-flex", alignItems: "center"}}><DawayaRouteVectorIcon route={tab.id} size={16} color={active ? "#CFD29D": "currentColor"} /></span>
                     <span>{isAr ? tab.ar : tab.en}</span>
                   </button>
                 );
@@ -2131,7 +2131,7 @@ export default function Home() {
               >
                 <div>
                   <div className="bento-card-head">
-                    <span className="bento-icon-box" style={{ background: `${tool.color}15`, color: tool.color }}>
+                    <span className="bento-icon-box"style={{ background: `${tool.color}15`, color: tool.color }}>
                       <DawayaRouteVectorIcon route={tool.to} size={24} color={tool.color} />
                     </span>
                     <span
@@ -2152,7 +2152,7 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="pro-tools-more-wrap" style={{ marginTop: '12px' }}>
+          <div className="pro-tools-more-wrap"style={{ marginTop: '12px'}}>
             <button
               type="button"
               className="btn ghost pro-tools-more-btn"
@@ -2170,16 +2170,16 @@ export default function Home() {
 
         {/* Dynamic Partner Placement on Homepage */}
         <Suspense fallback={null}>
-          <PublicPartnerPlacementSection placement="homepage_featured" />
+          <PublicPartnerPlacementSection placement="homepage_featured"/>
         </Suspense>
 
         {siteVisibility.showAntibioticLegacySections && (
         <>
         {/* WHO AWaRe & Rational Medication Stewardship Section (Preserved from Original Site inside Comprehensive DAWAYA Identity) */}
-        <section className="card stack" style={{ borderTop: '4px solid #138866' }}>
-          <div className="head" style={{ flexWrap: 'wrap', gap: '10px' }}>
+        <section className="card stack"style={{ borderTop: '4px solid #138866'}}>
+          <div className="head"style={{ flexWrap: 'wrap', gap: '10px'}}>
             <div>
-              <span className="dawaya-pill-badge" style={{ marginBottom: '6px' }}>
+              <span className="dawaya-pill-badge"style={{ marginBottom: '6px'}}>
                 <span></span>
                 <span>
                   {tr(
@@ -2196,7 +2196,7 @@ export default function Home() {
                   'WHO AWaRe Antibiotic Classification (Access • Watch • Reserve)'
                 )}
               </h2>
-              <p className="small muted" style={{ margin: '4px 0 0' }}>
+              <p className="small muted"style={{ margin: '4px 0 0'}}>
                 {tr(
                   lang,
                   'إلى جانب تغطية أكثر من 26,572 دواء في كافة التخصصات، تدمج منصة دوايا معايير منظمة الصحة العالمية لحماية فعالية المضادات الحيوية المنقذة للحياة:',
@@ -2204,22 +2204,22 @@ export default function Home() {
                 )}
               </p>
             </div>
-            <div className="row wrapRow" style={{ gap: '8px' }}>
-              <Link to="/awareness-week" className="btn small ghost">
+            <div className="row wrapRow"style={{ gap: '8px'}}>
+              <Link to="/awareness-week"className="btn small ghost">
                  {tr(lang, 'حملة نوفمبر العالمية', 'WAAW Campaign')}
               </Link>
-              <Link to="/cold-shot-warning" className="btn small ghost" style={{ borderColor: '#dc2626', color: '#dc2626' }}>
+              <Link to="/cold-shot-warning"className="btn small ghost"style={{ borderColor: '#dc2626', color: '#dc2626'}}>
                  {tr(lang, 'تحذير حقنة البرد 3×1', 'Cold Shot 3×1 Danger')}
               </Link>
             </div>
           </div>
 
           <div className="grid">
-            <div className="subcard" style={{ borderInlineStart: '4px solid #16a34a', background: 'rgba(22, 163, 74, 0.06)' }}>
-              <strong style={{ color: '#15803d', fontSize: '0.98rem' }}>
+            <div className="subcard"style={{ borderInlineStart: '4px solid #16a34a', background: 'rgba(22, 163, 74, 0.06)'}}>
+              <strong style={{ color: '#15803d', fontSize: '0.98rem'}}>
                  {tr(lang, 'Access (فئة الإتاحة الأساسية — خط أول)', 'Access (First-Line Essential)')}
               </strong>
-              <p className="small" style={{ margin: '6px 0 0' }}>
+              <p className="small"style={{ margin: '6px 0 0'}}>
                 {tr(
                   lang,
                   'مضادات خط الدفاع الأول ذات الطيف المحدد والأمان العالي وأقل قابلية لتكوين بكتيريا مقاومة (مثل أموكسيسيلين، أوجمنتين، فلاجيل، نيتروفيورانتوين).',
@@ -2228,11 +2228,11 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="subcard" style={{ borderInlineStart: '4px solid #d97706', background: 'rgba(217, 119, 6, 0.06)' }}>
-              <strong style={{ color: '#b45309', fontSize: '0.98rem' }}>
+            <div className="subcard"style={{ borderInlineStart: '4px solid #d97706', background: 'rgba(217, 119, 6, 0.06)'}}>
+              <strong style={{ color: '#b45309', fontSize: '0.98rem'}}>
                  {tr(lang, 'Watch (فئة المراقبة والحذر)', 'Watch (High Resistance Potential)')}
               </strong>
-              <p className="small" style={{ margin: '6px 0 0' }}>
+              <p className="small"style={{ margin: '6px 0 0'}}>
                 {tr(
                   lang,
                   'مضادات واسعة المجال ذات قابلية أعلى لتكوين سلالات بكتيرية مقاومة وتُصرف لدواعٍ سريرية محددة بوصفة طبية (مثل زيثروماكس، سيبروفار، سيفترياكسون).',
@@ -2241,11 +2241,11 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="subcard" style={{ borderInlineStart: '4px solid #dc2626', background: 'rgba(220, 38, 38, 0.06)' }}>
-              <strong style={{ color: '#b91c1c', fontSize: '0.98rem' }}>
+            <div className="subcard"style={{ borderInlineStart: '4px solid #dc2626', background: 'rgba(220, 38, 38, 0.06)'}}>
+              <strong style={{ color: '#b91c1c', fontSize: '0.98rem'}}>
                  {tr(lang, 'Reserve (فئة الملاذ الأخير بالمستشفيات)', 'Reserve (Last-Resort Hospital Only)')}
               </strong>
-              <p className="small" style={{ margin: '6px 0 0' }}>
+              <p className="small"style={{ margin: '6px 0 0'}}>
                 {tr(
                   lang,
                   'أدوية الخط الدفاعي الأخير المخصصة للعدوى المستشفوية الشرسة متعددة المقاومة (MRSA / VRE / CRE) تحت إشراف متخصص (مثل لينيزوليد، كوليستين، تيجيسيكلين).',
@@ -2267,12 +2267,12 @@ export default function Home() {
         {/* Interactive Quiz, Ambassador Certificate & Audio Education Strip */}
         <div className="grid">
           {siteVisibility.showSurveySection && (
-          <section className="card stack" style={{ justifyContent: 'space-between' }}>
+          <section className="card stack"style={{ justifyContent: 'space-between'}}>
             <div>
-              <h3 style={{ margin: '0 0 6px' }}>
+              <h3 style={{ margin: '0 0 6px'}}>
                  {tr(lang, 'اختبر معلوماتك واحصل على شهادة سفير الوعي الدوائي', 'Take the Quiz & Earn Your Ambassador Certificate')}
               </h3>
-              <p className="small muted" style={{ margin: 0 }}>
+              <p className="small muted"style={{ margin: 0 }}>
                 {tr(
                   lang,
                   'اختبار تفاعلي قصير بـ 3 مستويات مع شرح فوري لكل إجابة وإصدار شهادة سفير الأمان الدوائي باسمك.',
@@ -2280,23 +2280,23 @@ export default function Home() {
                 )}
               </p>
             </div>
-            <div className="row wrapRow" style={{ gap: '8px', marginTop: '10px' }}>
-              <Link to="/quiz" className="btn small">
+            <div className="row wrapRow"style={{ gap: '8px', marginTop: '10px'}}>
+              <Link to="/quiz"className="btn small">
                  {tr(lang, 'ابدأ الاختبار واستلم شهادتك', 'Start Quiz & Get Certificate')}
               </Link>
-              <Link to="/games" className="btn small ghost">
+              <Link to="/games"className="btn small ghost">
                  {tr(lang, 'محاكي المستشفى 3D', '3D Hospital Sim')}
               </Link>
             </div>
           </section>
           )}
 
-          <section className="card stack" style={{ justifyContent: 'space-between' }}>
+          <section className="card stack"style={{ justifyContent: 'space-between'}}>
             <div>
-              <h3 style={{ margin: '0 0 6px' }}>
+              <h3 style={{ margin: '0 0 6px'}}>
                  {tr(lang, 'استمع وتعلّم (التثقيف الدوائي الصوتي بالعامية والفصحى)', 'Listen & Learn (Audio Medication Guides)')}
               </h3>
-              <p className="small muted" style={{ margin: 0 }}>
+              <p className="small muted"style={{ margin: 0 }}>
                 {tr(
                   lang,
                   'مقاطع صوتية مبسطة باللهجة المصرية والفصحى لكبار السن والمرضى لشرح قواعد الأمان الدوائي والمضادات الحيوية.',
@@ -2304,11 +2304,11 @@ export default function Home() {
                 )}
               </p>
             </div>
-            <div className="row wrapRow" style={{ gap: '8px', marginTop: '10px' }}>
-              <Link to="/listen" className="btn small">
+            <div className="row wrapRow"style={{ gap: '8px', marginTop: '10px'}}>
+              <Link to="/listen"className="btn small">
                  {tr(lang, 'استمع الآن', 'Listen Now')}
               </Link>
-              <Link to="/myth" className="btn small ghost">
+              <Link to="/myth"className="btn small ghost">
                  {tr(lang, 'خرافة أم حقيقة', 'Myth vs. Fact')}
               </Link>
             </div>
@@ -2319,8 +2319,8 @@ export default function Home() {
         <section>
           <div className="head">
             <h2> {t('articlesTitle')}</h2>
-            <Link to="/articles" className="btn ghost small">
-              {t('seeAll')} {isAr ? '' : ''}
+            <Link to="/articles"className="btn ghost small">
+              {t('seeAll')} {isAr ? '': ''}
             </Link>
           </div>
           <div className="grid">
@@ -2329,7 +2329,7 @@ export default function Home() {
                 <h3>{pick(a.title, lang)}</h3>
                 <p className="small muted">{pick(a.summary, lang)}</p>
                 <span className="more">
-                  {t('read')} {isAr ? '' : ''}
+                  {t('read')} {isAr ? '': ''}
                 </span>
               </Link>
             ))}
@@ -2378,19 +2378,19 @@ export default function Home() {
               overflowY: 'auto',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '10px', marginBottom: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '10px', marginBottom: '12px'}}>
               <div>
-                <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#059669', marginBottom: '2px' }}>
-                   {isAr ? 'دليل دوايا السريع' : 'DAWAYA quick guide'}
+                <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#059669', marginBottom: '2px'}}>
+                   {isAr ? 'دليل دوايا السريع': 'DAWAYA quick guide'}
                 </div>
-                <h2 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 900, color: '#0f172a' }}>
-                   {isAr ? 'أهلاً بيك! داخل تعمل إيه النهاردة؟' : 'What would you like to do today?'}
+                <h2 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 900, color: '#0f172a'}}>
+                   {isAr ? 'أهلاً بيك! داخل تعمل إيه النهاردة؟': 'What would you like to do today?'}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={dismissWelcomeModal}
-                aria-label={isAr ? 'إغلاق' : 'Close'}
+                aria-label={isAr ? 'إغلاق': 'Close'}
                 style={{
                   width: '34px',
                   height: '34px',
@@ -2407,49 +2407,49 @@ export default function Home() {
                   justifyContent: 'center',
                 }}
               >
-                <Icon name="x" size={16} />
+                <Icon name="x"size={16} />
               </button>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px'}}>
               {[
                 {
                   to: '/assistant',
                   icon: 'scanLine',
-                  title: isAr ? 'أصوّر روشتة أو شريط مقطوع وأسعّره' : 'Scan & Price Prescription / Strip',
-                  sub: isAr ? 'قراءة وتسعير الروشتة + أرخص بديل مصري' : 'OCR pricing & cheaper generics',
+                  title: isAr ? 'أصوّر روشتة أو شريط مقطوع وأسعّره': 'Scan & Price Prescription / Strip',
+                  sub: isAr ? 'قراءة وتسعير الروشتة + أرخص بديل مصري': 'OCR pricing & cheaper generics',
                   bg: '#ecfdf5',
                   border: '#6ee7b7',
                 },
                 {
                   to: '/cost-saver',
                   icon: 'receiptText',
-                  title: isAr ? 'أعرف سعر دواء أو بديله الأرخص' : 'Check Drug Price & Cheaper Generic',
-                  sub: isAr ? 'مقارنة 26,572+ دواء بالسعر الرسمي' : 'Compare 26,572+ official EGP prices',
+                  title: isAr ? 'أعرف سعر دواء أو بديله الأرخص': 'Check Drug Price & Cheaper Generic',
+                  sub: isAr ? 'مقارنة 26,572+ دواء بالسعر الرسمي': 'Compare 26,572+ official EGP prices',
                   bg: '#eff6ff',
                   border: '#93c5fd',
                 },
                 {
                   to: '/symptom-triage',
                   icon: 'stethoscope',
-                  title: isAr ? 'حاسس بوجع وعايز تشخيص والعيادة المناسبة' : 'I Have Pain — Diagnose & Pick Clinic',
-                  sub: isAr ? 'تشخيص مبدئي وتحويل للعيادة المختصة' : 'Guided triage & 20 specialty clinics',
+                  title: isAr ? 'حاسس بوجع وعايز تشخيص والعيادة المناسبة': 'I Have Pain — Diagnose & Pick Clinic',
+                  sub: isAr ? 'تشخيص مبدئي وتحويل للعيادة المختصة': 'Guided triage & 20 specialty clinics',
                   bg: '#fef2f2',
                   border: '#fca5a5',
                 },
                 {
                   to: '/partners',
                   icon: 'mapPin',
-                  title: isAr ? 'ألاقي صيدلية بتوصل لقريتي' : 'Find Pharmacy Delivering to My Village',
-                  sub: isAr ? 'بحث بالمحافظة والمركز والقرية' : 'Search by Governorate, Markaz & Village',
+                  title: isAr ? 'ألاقي صيدلية بتوصل لقريتي': 'Find Pharmacy Delivering to My Village',
+                  sub: isAr ? 'بحث بالمحافظة والمركز والقرية': 'Search by Governorate, Markaz & Village',
                   bg: '#f5f3ff',
                   border: '#c4b5fd',
                 },
                 {
                   to: '/tracker',
                   icon: 'bell',
-                  title: isAr ? 'أظبط منبه جرعاتي وكارتي الطبي' : 'Set Pill Alarms & Medical ID',
-                  sub: isAr ? 'تنبيهات يومية + كارت الطوارئ QR' : 'Daily reminders & QR Medical ID',
+                  title: isAr ? 'أظبط منبه جرعاتي وكارتي الطبي': 'Set Pill Alarms & Medical ID',
+                  sub: isAr ? 'تنبيهات يومية + كارت الطوارئ QR': 'Daily reminders & QR Medical ID',
                   bg: '#fffbeb',
                   border: '#fcd34d',
                 },
@@ -2470,10 +2470,10 @@ export default function Home() {
                     color: '#0f172a',
                   }}
                 >
-                  <span style={{ display: 'inline-flex', flexShrink: 0, color: '#0a6b4e' }}><Icon name={item.icon as any} size={22} /></span>
+                  <span style={{ display: 'inline-flex', flexShrink: 0, color: '#0a6b4e'}}><Icon name={item.icon as any} size={22} /></span>
                   <div style={{ minWidth: 0 }}>
                     <div style={{ fontWeight: 900, fontSize: '0.88rem', lineHeight: 1.3 }}>{item.title}</div>
-                    <div style={{ fontSize: '0.75rem', color: '#475569' }}>{item.sub}</div>
+                    <div style={{ fontSize: '0.75rem', color: '#475569'}}>{item.sub}</div>
                   </div>
                 </Link>
               ))}
@@ -2495,7 +2495,7 @@ export default function Home() {
                 cursor: 'pointer',
               }}
             >
-              {isAr ? 'تصفح الموقع بالكامل بنفسي ' : 'Browse Full Platform Myself '}
+              {isAr ? 'تصفح الموقع بالكامل بنفسي ': 'Browse Full Platform Myself '}
             </button>
           </div>
         </div>
@@ -2528,7 +2528,7 @@ export default function Home() {
             alignItems: 'flex-start',
           }}
         >
-          <div style={{ width: '100%', maxWidth: '1200px', margin: '8px auto 32px' }}>
+          <div style={{ width: '100%', maxWidth: '1200px', margin: '8px auto 32px'}}>
             <div
               style={{
                 display: 'flex',
@@ -2542,7 +2542,7 @@ export default function Home() {
                 color: '#FFFFFF',
               }}
             >
-              <span style={{ fontSize: '0.86rem', fontWeight: 800, color: '#CFD29D' }}>
+              <span style={{ fontSize: '0.86rem', fontWeight: 800, color: '#CFD29D'}}>
                 {tr(lang, 'خريطة تحديد الألم التفاعلية — شاشة كاملة', 'Interactive Body Pain Map — Full Screen')}
               </span>
               <button

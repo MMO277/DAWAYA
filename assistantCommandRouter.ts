@@ -28,7 +28,7 @@ export function tryExecuteAssistantCommand(
   ctx: AssistantCommandContext
 ): AssistantCommandResult {
   const q = String(rawText || '').trim().toLowerCase();
-  if (!q || q.length > 140) return { handled: false, replyText: '' };
+  if (!q || q.length > 140) return { handled: false, replyText: ''};
 
   const isAr = ctx.lang === 'ar';
 
@@ -52,10 +52,10 @@ export function tryExecuteAssistantCommand(
       handled: true,
       replyText:
         target === 'ar'
-          ? 'تم تحويل لغة التطبيق إلى العربية فوراً ✓ (ويمكنك تغييرها في أي وقت من صفحة «حسابي»).'
+ ? 'تم تحويل لغة التطبيق إلى العربية فوراً ✓ (ويمكنك تغييرها في أي وقت من صفحة «حسابي»).'
           : target === 'en'
-          ? 'Language switched to English immediately ✓ (you can also manage it anytime in My Account).'
-          : `تم تحويل لغة التطبيق إلى (${target.toUpperCase()}) بنجاح ✓`,
+ ? 'Language switched to English immediately ✓ (you can also manage it anytime in My Account).'
+ : `تم تحويل لغة التطبيق إلى (${target.toUpperCase()}) بنجاح ✓`,
     };
   }
 
@@ -63,7 +63,7 @@ export function tryExecuteAssistantCommand(
     ctx.setLang('ar');
     return {
       handled: true,
-      replyText: 'تم تحويل لغة التطبيق إلى العربية فوراً ✓',
+ replyText: 'تم تحويل لغة التطبيق إلى العربية فوراً ✓',
     };
   }
 
@@ -72,106 +72,106 @@ export function tryExecuteAssistantCommand(
     if (!ctx.dark) ctx.toggleTheme();
     return {
       handled: true,
-      replyText: isAr ? 'تم تفعيل الوضع الداكن (الليلي) فوراً 🌙' : 'Dark mode enabled immediately 🌙',
+ replyText: isAr ? 'تم تفعيل الوضع الداكن (الليلي) فوراً ': 'Dark mode enabled immediately ',
     };
   }
   if (/(الوضع الفاتح|الوضع النهاري|لايت مود|light mode)/i.test(q)) {
     if (ctx.dark) ctx.toggleTheme();
     return {
       handled: true,
-      replyText: isAr ? 'تم تفعيل الوضع الفاتح (النهاري) فوراً ☀️' : 'Light mode enabled immediately ☀️',
+ replyText: isAr ? 'تم تفعيل الوضع الفاتح (النهاري) فوراً ': 'Light mode enabled immediately ',
     };
   }
   if (/(غير المظهر|تغيير المظهر|غير الثيم|toggle theme|change theme)/i.test(q)) {
     ctx.toggleTheme();
     return {
       handled: true,
-      replyText: isAr ? 'تم تبديل مظهر التطبيق فوراً ✓' : 'App theme toggled immediately ✓',
+ replyText: isAr ? 'تم تبديل مظهر التطبيق فوراً ✓': 'App theme toggled immediately ✓',
     };
   }
 
   // 3. Direct Navigation Routes (only when user explicitly asks to open / go / change settings)
   const navIntent = /(افتح|وديني|ودّيني|روح|اذهب|عايز|اريد|أريد|فين|وين|اغير|تغيير|تعديل|اعرض|شوف|open|go to|take me|show|change|my )/i.test(q);
-  if (!navIntent) return { handled: false, replyText: '' };
+  if (!navIntent) return { handled: false, replyText: ''};
 
   const routes: Array<{ pattern: RegExp; to: string; ar: string; en: string }> = [
     {
       pattern: /(حسابي|الباسورد|كلمة المرور|كلمة السر|الملف الشخصي|الاعدادات|الإعدادات|تسجيل الخروج|account|password|profile|settings)/i,
       to: '/account',
-      ar: 'تم نقلك مباشرة إلى صفحة «حسابي» لتعديل بياناتك أو تغيير كلمة المرور والإعدادات ✓',
-      en: 'Opened My Account so you can update your profile, password, and settings ✓',
+ ar: 'تم نقلك مباشرة إلى صفحة «حسابي» لتعديل بياناتك أو تغيير كلمة المرور والإعدادات ✓',
+ en: 'Opened My Account so you can update your profile, password, and settings ✓',
     },
     {
       pattern: /(العربة|العربه|السلة|السله|طلباتي|اطلب دواء|اطلب دوا|ميزانية الروشتة|ميزانيه الروشته|cart|my orders|order medicine|budget)/i,
       to: '/cart',
-      ar: 'تم نقلك مباشرة إلى «العربة والطلبات» (وفيها محسّن ميزانية الروشتة وطلباتك) ✓',
-      en: 'Opened Cart & Orders (including the Prescription Budget Optimizer) ✓',
+ ar: 'تم نقلك مباشرة إلى «العربة والطلبات» (وفيها محسّن ميزانية الروشتة وطلباتك) ✓',
+ en: 'Opened Cart & Orders (including the Prescription Budget Optimizer) ✓',
     },
     {
       pattern: /(رادار الروشتة|رادار الروشته|قراءة روشتة|تصوير روشتة|rx radar|prescription radar)/i,
       to: '/prescription-radar',
-      ar: 'تم نقلك مباشرة إلى «رادار الروشتة» ✓',
-      en: 'Opened Prescription Radar ✓',
+ ar: 'تم نقلك مباشرة إلى «رادار الروشتة» ✓',
+ en: 'Opened Prescription Radar ✓',
     },
     {
       pattern: /(حاسبة الجرعات|جرعات الأطفال|جرعات الاطفال|شراب السخونية|pediatric|dose calculator)/i,
       to: '/pediatric-helper',
-      ar: 'تم نقلك مباشرة إلى «حاسبة جرعات شراب الأطفال» ✓',
-      en: 'Opened Pediatric Syrup Dose Calculator ✓',
+ ar: 'تم نقلك مباشرة إلى «حاسبة جرعات شراب الأطفال» ✓',
+ en: 'Opened Pediatric Syrup Dose Calculator ✓',
     },
     {
       pattern: /(التفاعلات|تداخلات|فاحص التفاعلات|interactions)/i,
       to: '/interactions',
-      ar: 'تم نقلك مباشرة إلى «فاحص التفاعلات الدوائية» ✓',
-      en: 'Opened Drug Interactions Checker ✓',
+ ar: 'تم نقلك مباشرة إلى «فاحص التفاعلات الدوائية» ✓',
+ en: 'Opened Drug Interactions Checker ✓',
     },
     {
       pattern: /(الحساسية|حساسية الدواء|allergy)/i,
       to: '/allergy-checker',
-      ar: 'تم نقلك مباشرة إلى «فاحص الحساسية الدوائية» ✓',
-      en: 'Opened Drug Allergy Checker ✓',
+ ar: 'تم نقلك مباشرة إلى «فاحص الحساسية الدوائية» ✓',
+ en: 'Opened Drug Allergy Checker ✓',
     },
     {
       pattern: /(الرعاية العائلية|رعاية العائلة|family care)/i,
       to: '/family-care',
-      ar: 'تم نقلك مباشرة إلى «الرعاية العائلية» ✓',
-      en: 'Opened Family Care ✓',
+ ar: 'تم نقلك مباشرة إلى «الرعاية العائلية» ✓',
+ en: 'Opened Family Care ✓',
     },
     {
       pattern: /(لوحة المريض|مواعيد الدواء|patient dashboard)/i,
       to: '/patient-dashboard',
-      ar: 'تم نقلك مباشرة إلى «لوحة المريض» ✓',
-      en: 'Opened Patient Dashboard ✓',
+ ar: 'تم نقلك مباشرة إلى «لوحة المريض» ✓',
+ en: 'Opened Patient Dashboard ✓',
     },
     {
       pattern: /(دليل الأدوية|دليل الادوية|موسوعة الأدوية|ابحث عن دواء|medicines|drug directory)/i,
       to: '/medicines',
-      ar: 'تم نقلك مباشرة إلى «دليل الأدوية الشامل» ✓',
-      en: 'Opened Medicines Directory ✓',
+ ar: 'تم نقلك مباشرة إلى «دليل الأدوية الشامل» ✓',
+ en: 'Opened Medicines Directory ✓',
     },
     {
       pattern: /(وضع الصيدلية|بوابة الصيدلية|بوابة الصيدلي|pharmacy portal)/i,
       to: '/pharmacy-portal',
-      ar: 'تم نقلك مباشرة إلى «وضع الصيدلية» ✓',
-      en: 'Opened Pharmacy Portal ✓',
+ ar: 'تم نقلك مباشرة إلى «وضع الصيدلية» ✓',
+ en: 'Opened Pharmacy Portal ✓',
     },
     {
       pattern: /(وضع المندوب|بوابة المندوب|courier)/i,
       to: '/courier',
-      ar: 'تم نقلك مباشرة إلى «وضع المندوب» ✓',
-      en: 'Opened Courier Portal ✓',
+ ar: 'تم نقلك مباشرة إلى «وضع المندوب» ✓',
+ en: 'Opened Courier Portal ✓',
     },
     {
       pattern: /(مخازن الأدوية|مخازن الادوية|بوابة المخزن|warehouse)/i,
       to: '/warehouse-portal',
-      ar: 'تم نقلك مباشرة إلى «بوابة مخازن الأدوية» ✓',
-      en: 'Opened Drug Warehouse Portal ✓',
+ ar: 'تم نقلك مباشرة إلى «بوابة مخازن الأدوية» ✓',
+ en: 'Opened Drug Warehouse Portal ✓',
     },
     {
       pattern: /(الصفحة الرئيسية|الرئيسية|home page|go home)/i,
       to: '/',
-      ar: 'تم نقلك إلى الصفحة الرئيسية ✓',
-      en: 'Navigated to Home ✓',
+ ar: 'تم نقلك إلى الصفحة الرئيسية ✓',
+ en: 'Navigated to Home ✓',
     },
   ];
 
@@ -186,5 +186,5 @@ export function tryExecuteAssistantCommand(
     }
   }
 
-  return { handled: false, replyText: '' };
+  return { handled: false, replyText: ''};
 }

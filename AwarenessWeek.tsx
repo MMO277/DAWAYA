@@ -12,7 +12,7 @@ import {
 } from './awarenessWeekData';
 import { speakText, stopSpeech } from './speechService';
 
-type CampaignTab = 'posters' | 'videos' | 'social_kit' | 'pledge';
+type CampaignTab = 'posters'| 'videos'| 'social_kit'| 'pledge';
 
 export default function AwarenessWeek() {
   const { lang } = useLang();
@@ -96,11 +96,11 @@ export default function AwarenessWeek() {
 
   return (
     <main className="wrap stack">
-      <div className="row wrapRow no-print" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-        <Link to="/">← {isAr ? 'الرئيسية' : 'Home'}</Link>
+      <div className="row wrapRow no-print"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
+        <Link to="/">← {isAr ? 'الرئيسية': 'Home'}</Link>
         <button
           type="button"
-          className={`btn small ${simulateNovemberLive ? '' : 'ghost'}`}
+          className={`btn small ${simulateNovemberLive ? '': 'ghost'}`}
           onClick={() => setSimulateNovemberLive((v) => !v)}
         >
           {simulateNovemberLive
@@ -108,8 +108,8 @@ export default function AwarenessWeek() {
               ? 'وضع شهر نوفمبر النشط مفعّل (إيقاف المعاينة)'
               : 'November Live Mode Active (Exit Preview)'
             : isAr
-            ? <> <Icon name="eye" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> معاينة شكل القسم أثناء التفعيل السنوي في نوفمبر </>
-            : <> <Icon name="eye" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Preview November Annual Live Activation </>}
+            ? <> <Icon name="eye"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> معاينة شكل القسم أثناء التفعيل السنوي في نوفمبر </>
+            : <> <Icon name="eye"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Preview November Annual Live Activation </>}
         </button>
       </div>
 
@@ -122,16 +122,16 @@ export default function AwarenessWeek() {
             : 'linear-gradient(135deg, #0b3c5d 0%, #1565a8 60%, #0e9aa7 100%)',
           color: '#fff',
           padding: '28px 24px',
-          border: isCampaignLive ? '3px solid #38bdf8' : 'none',
+          border: isCampaignLive ? '3px solid #38bdf8': 'none',
         }}
       >
-        <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
-          <div style={{ maxWidth: '64ch' }}>
-            <div className="row wrapRow" style={{ gap: '8px', marginBottom: '10px' }}>
+        <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px'}}>
+          <div style={{ maxWidth: '64ch'}}>
+            <div className="row wrapRow"style={{ gap: '8px', marginBottom: '10px'}}>
               <span
                 className="badge"
                 style={{
-                  background: isCampaignLive ? '#ef4444' : 'rgba(255,255,255,0.18)',
+                  background: isCampaignLive ? '#ef4444': 'rgba(255,255,255,0.18)',
                   color: '#fff',
                   border: '1px solid rgba(255,255,255,0.35)',
                   padding: '4px 12px',
@@ -155,12 +155,12 @@ export default function AwarenessWeek() {
                   padding: '4px 12px',
                 }}
               >
-                <Icon name="heartPulse" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> #GoBlueForAMR
+                <Icon name="heartPulse"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> #GoBlueForAMR
               </span>
             </div>
 
-            <h1 style={{ color: '#fff', margin: '0 0 8px', fontSize: 'clamp(1.5rem, 4vw, 2.15rem)' }}>
-              <Icon name="shieldCheck" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'الأسبوع العالمي للتوعية بالمضادات الحيوية (WAAW)' : 'World AMR Awareness Week (WAAW) Hub'}
+            <h1 style={{ color: '#fff', margin: '0 0 8px', fontSize: 'clamp(1.5rem, 4vw, 2.15rem)'}}>
+              <Icon name="shieldCheck"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'الأسبوع العالمي للتوعية بالمضادات الحيوية (WAAW)': 'World AMR Awareness Week (WAAW) Hub'}
             </h1>
             <p style={{ color: '#e0f2fe', margin: 0, lineHeight: 1.7 }}>
               {isAr
@@ -183,33 +183,33 @@ export default function AwarenessWeek() {
           >
             {isCampaignLive ? (
               <div>
-                <div style={{ fontSize: '2rem' }}><Icon name="heartPulse" size={30} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /></div>
-                <b style={{ color: '#38bdf8', display: 'block', fontSize: '1.05rem' }}>
-                  {isAr ? 'حملة نوفمبر الزرقاء نشطة الآن!' : 'November Blue Campaign Active!'}
+                <div style={{ fontSize: '2rem'}}><Icon name="heartPulse"size={30} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /></div>
+                <b style={{ color: '#38bdf8', display: 'block', fontSize: '1.05rem'}}>
+                  {isAr ? 'حملة نوفمبر الزرقاء نشطة الآن!': 'November Blue Campaign Active!'}
                 </b>
-                <small style={{ color: '#cbd5e1' }}>
-                  {isAr ? 'شاهد الفيديوهات وشارك البوسترات اليوم' : 'Watch videos & share posters today'}
+                <small style={{ color: '#cbd5e1'}}>
+                  {isAr ? 'شاهد الفيديوهات وشارك البوسترات اليوم': 'Watch videos & share posters today'}
                 </small>
               </div>
             ) : (
               <div>
-                <div className="small" style={{ color: '#bae6fd', marginBottom: '6px', fontWeight: 600 }}>
-                  {isAr ? `العد التنازلي لانطلاق حملة 18 نوفمبر ${status.targetYear}:` : `Countdown to 18 Nov ${status.targetYear}:`}
+                <div className="small"style={{ color: '#bae6fd', marginBottom: '6px', fontWeight: 600 }}>
+                  {isAr ? `العد التنازلي لانطلاق حملة 18 نوفمبر ${status.targetYear}:`: `Countdown to 18 Nov ${status.targetYear}:`}
                 </div>
-                <div className="row" style={{ justifyContent: 'center', gap: '12px' }}>
+                <div className="row"style={{ justifyContent: 'center', gap: '12px'}}>
                   <div>
                     <b style={{ fontSize: '1.5rem', color: '#38bdf8', display: 'block', lineHeight: 1.1 }}>{status.days}</b>
-                    <small style={{ fontSize: '0.75rem', color: '#cbd5e1' }}>{isAr ? 'يوم' : 'Days'}</small>
+                    <small style={{ fontSize: '0.75rem', color: '#cbd5e1'}}>{isAr ? 'يوم': 'Days'}</small>
                   </div>
                   <span>:</span>
                   <div>
                     <b style={{ fontSize: '1.5rem', color: '#38bdf8', display: 'block', lineHeight: 1.1 }}>{status.hours}</b>
-                    <small style={{ fontSize: '0.75rem', color: '#cbd5e1' }}>{isAr ? 'ساعة' : 'Hours'}</small>
+                    <small style={{ fontSize: '0.75rem', color: '#cbd5e1'}}>{isAr ? 'ساعة': 'Hours'}</small>
                   </div>
                   <span>:</span>
                   <div>
                     <b style={{ fontSize: '1.5rem', color: '#38bdf8', display: 'block', lineHeight: 1.1 }}>{status.minutes}</b>
-                    <small style={{ fontSize: '0.75rem', color: '#cbd5e1' }}>{isAr ? 'دقيقة' : 'Mins'}</small>
+                    <small style={{ fontSize: '0.75rem', color: '#cbd5e1'}}>{isAr ? 'دقيقة': 'Mins'}</small>
                   </div>
                 </div>
               </div>
@@ -219,50 +219,50 @@ export default function AwarenessWeek() {
       </header>
 
       {/* Campaign Navigation Tabs */}
-      <div className="row wrapRow no-print" style={{ gap: '8px', borderBottom: '2px solid var(--line)', paddingBottom: '12px' }}>
+      <div className="row wrapRow no-print"style={{ gap: '8px', borderBottom: '2px solid var(--line)', paddingBottom: '12px'}}>
         <button
           type="button"
-          className={`btn ${activeTab === 'videos' ? '' : 'ghost'}`}
+          className={`btn ${activeTab === 'videos'? '': 'ghost'}`}
           onClick={() => setActiveTab('videos')}
         >
-          <Icon name="camera" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? `الفيديوهات التوعوية والريلز (${SHORT_VIDEO_REELS.length})` : `Educational Videos & Reels (${SHORT_VIDEO_REELS.length})`}
+          <Icon name="camera"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? `الفيديوهات التوعوية والريلز (${SHORT_VIDEO_REELS.length})`: `Educational Videos & Reels (${SHORT_VIDEO_REELS.length})`}
         </button>
         <button
           type="button"
-          className={`btn ${activeTab === 'posters' ? '' : 'ghost'}`}
+          className={`btn ${activeTab === 'posters'? '': 'ghost'}`}
           onClick={() => setActiveTab('posters')}
         >
-          <Icon name="fileText" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? `بوسترات وصور الإنفوجرافيك (${CAMPAIGN_POSTERS.length})` : `Infographic Posters (${CAMPAIGN_POSTERS.length})`}
+          <Icon name="fileText"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? `بوسترات وصور الإنفوجرافيك (${CAMPAIGN_POSTERS.length})`: `Infographic Posters (${CAMPAIGN_POSTERS.length})`}
         </button>
         <button
           type="button"
-          className={`btn ${activeTab === 'social_kit' ? '' : 'ghost'}`}
+          className={`btn ${activeTab === 'social_kit'? '': 'ghost'}`}
           onClick={() => setActiveTab('social_kit')}
         >
-          <Icon name="messageCircle" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? `حملات ومنشورات جاهزة للنسخ (${SOCIAL_CAMPAIGN_POSTS.length})` : `Ready-to-Share Posts (${SOCIAL_CAMPAIGN_POSTS.length})`}
+          <Icon name="messageCircle"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? `حملات ومنشورات جاهزة للنسخ (${SOCIAL_CAMPAIGN_POSTS.length})`: `Ready-to-Share Posts (${SOCIAL_CAMPAIGN_POSTS.length})`}
         </button>
         <button
           type="button"
-          className={`btn ${activeTab === 'pledge' ? '' : 'ghost'}`}
+          className={`btn ${activeTab === 'pledge'? '': 'ghost'}`}
           onClick={() => setActiveTab('pledge')}
         >
-          <Icon name="heartPulse" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'تعهد سفير الوعي' : 'Ambassador Pledge'}
+          <Icon name="heartPulse"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'تعهد سفير الوعي': 'Ambassador Pledge'}
         </button>
       </div>
 
       {/* TAB 1: EMBEDDED YOUTUBE VIDEOS + INTERACTIVE MOTION-GRAPHICS PLAYER */}
-      {activeTab === 'videos' && (
+      {activeTab === 'videos'&& (
         <section className="stack">
           <div>
-            <h2><Icon name="camera" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'مكتبة الفيديوهات التوعوية والعروض المرئية الناطقة' : 'Playable Educational Videos & Animated Motion Reels'}</h2>
-            <p className="small muted" style={{ margin: 0 }}>
+            <h2><Icon name="camera"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'مكتبة الفيديوهات التوعوية والعروض المرئية الناطقة': 'Playable Educational Videos & Animated Motion Reels'}</h2>
+            <p className="small muted"style={{ margin: 0 }}>
               {isAr
                 ? 'اضغط على زر التشغيل داخل مشغل الفيديو لمشاهدة الفيديوهات التوعوية مباشرة، أو اضغط على «تشغيل العرض المتحرك الناطق» لمشاهدة الشرائح التفاعلية بالصوت:'
                 : 'Press Play inside the embedded video player to watch directly, or launch the interactive animated voiceover reel:'}
             </p>
           </div>
 
-          <div className="stack" style={{ gap: '22px' }}>
+          <div className="stack"style={{ gap: '22px'}}>
             {SHORT_VIDEO_REELS.map((reel) => {
               const isPlaying = playingReelId === reel.id;
               const activeScene = reel.scenes[isPlaying ? sceneIndex : 0] || reel.scenes[0];
@@ -276,16 +276,16 @@ export default function AwarenessWeek() {
                     padding: '20px',
                   }}
                 >
-                  <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div className="row" style={{ gap: '10px' }}>
-                      <span style={{ fontSize: '2rem' }}>{reel.icon}</span>
+                  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
+                    <div className="row"style={{ gap: '10px'}}>
+                      <span style={{ fontSize: '2rem'}}>{reel.icon}</span>
                       <div>
-                        <h3 style={{ margin: 0, fontSize: '1.15rem' }}>{pick(reel.title, lang)}</h3>
+                        <h3 style={{ margin: 0, fontSize: '1.15rem'}}>{pick(reel.title, lang)}</h3>
                         <small className="muted">{pick(reel.summary, lang)}</small>
                       </div>
                     </div>
-                    <span className="badge" style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
-                      <Icon name="clock" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {reel.duration}
+                    <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
+                      <Icon name="clock"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {reel.duration}
                     </span>
                   </div>
 
@@ -338,11 +338,11 @@ export default function AwarenessWeek() {
                         boxShadow: 'inset 0 0 40px rgba(0,0,0,0.25)',
                       }}
                     >
-                      <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+                      <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
                         <span
                           className="badge"
                           style={{
-                            background: isPlaying ? '#ef4444' : 'rgba(255,255,255,0.2)',
+                            background: isPlaying ? '#ef4444': 'rgba(255,255,255,0.2)',
                             color: '#fff',
                             border: 'none',
                           }}
@@ -352,10 +352,10 @@ export default function AwarenessWeek() {
                               ? `يعمل الآن — مشهد ${sceneIndex + 1} من ${reel.scenes.length}`
                               : `PLAYING — Scene ${sceneIndex + 1}/${reel.scenes.length}`
                             : isAr
-                            ? <> <Icon name="camera" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> عرض موشن جرافيك ناطق مدمج </>
-                            : <> <Icon name="camera" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Built-in Animated Motion Reel </>}
+                            ? <> <Icon name="camera"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> عرض موشن جرافيك ناطق مدمج </>
+                            : <> <Icon name="camera"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Built-in Animated Motion Reel </>}
                         </span>
-                        <div className="row" style={{ gap: '4px' }}>
+                        <div className="row"style={{ gap: '4px'}}>
                           {reel.scenes.map((_, idx) => (
                             <span
                               key={idx}
@@ -373,12 +373,12 @@ export default function AwarenessWeek() {
                         </div>
                       </div>
 
-                      <div style={{ textAlign: 'center', margin: '14px 0' }}>
+                      <div style={{ textAlign: 'center', margin: '14px 0'}}>
                         <div
                           style={{
                             fontSize: '2.8rem',
                             marginBottom: '10px',
-                            transform: isPlaying ? 'scale(1.08)' : 'scale(1)',
+                            transform: isPlaying ? 'scale(1.08)': 'scale(1)',
                             transition: 'transform 0.4s ease',
                           }}
                         >
@@ -426,20 +426,20 @@ export default function AwarenessWeek() {
                           className="btn small"
                           style={{
                             width: '100%',
-                            background: isPlaying ? '#ef4444' : '#38bdf8',
-                            borderColor: isPlaying ? '#ef4444' : '#38bdf8',
-                            color: isPlaying ? '#fff' : '#0f172a',
+                            background: isPlaying ? '#ef4444': '#38bdf8',
+                            borderColor: isPlaying ? '#ef4444': '#38bdf8',
+                            color: isPlaying ? '#fff': '#0f172a',
                             fontWeight: 800,
                           }}
                           onClick={() => toggleInteractiveReel(reel)}
                         >
                           {isPlaying
                             ? isAr
-                              ? <> <Icon name="square" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> إيقاف العرض المتحرك الناطق </>
-                              : <> <Icon name="square" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Stop Animated Reel </>
+                              ? <> <Icon name="square"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> إيقاف العرض المتحرك الناطق </>
+                              : <> <Icon name="square"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Stop Animated Reel </>
                             : isAr
-                            ? <> <Icon name="play" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> تشغيل العرض المتحرك بالصوت والشرائح </>
-                            : <> <Icon name="play" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Play Animated Voiceover Reel </>}
+                            ? <> <Icon name="play"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> تشغيل العرض المتحرك بالصوت والشرائح </>
+                            : <> <Icon name="play"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Play Animated Voiceover Reel </>}
                         </button>
                       </div>
                     </div>
@@ -454,22 +454,22 @@ export default function AwarenessWeek() {
                       padding: '12px 16px',
                     }}
                   >
-                    <div className="small muted" style={{ marginBottom: '4px', fontWeight: 700 }}>
-                      <Icon name="mic" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'ملخص وسيناريو الفيديو (للنشر كـ Reel أو قراءته):' : 'Video Script & Summary:'}
+                    <div className="small muted"style={{ marginBottom: '4px', fontWeight: 700 }}>
+                      <Icon name="mic"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'ملخص وسيناريو الفيديو (للنشر كـ Reel أو قراءته):': 'Video Script & Summary:'}
                     </div>
-                    <p className="small" style={{ margin: 0, lineHeight: 1.75 }}>
+                    <p className="small"style={{ margin: 0, lineHeight: 1.75 }}>
                       «{pick(reel.narrationScript, lang)}»
                     </p>
                   </div>
 
-                  <div className="row wrapRow" style={{ gap: '10px' }}>
+                  <div className="row wrapRow"style={{ gap: '10px'}}>
                     <a
                       href={reel.youtubeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn small"
                     >
-                      <Icon name="externalLink" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'فتح الفيديو على تطبيق يوتيوب مباشرة ↗' : 'Watch on YouTube App ↗'}
+                      <Icon name="externalLink"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'فتح الفيديو على تطبيق يوتيوب مباشرة ↗': 'Watch on YouTube App ↗'}
                     </a>
 
                     <button
@@ -477,7 +477,7 @@ export default function AwarenessWeek() {
                       className="btn ghost small"
                       onClick={() => handleShareWhatsApp(`${pick(reel.title, lang)}\n${reel.youtubeUrl}\n\n${pick(reel.narrationScript, lang)}`)}
                     >
-                      <Icon name="messageCircle" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'مشاركة الفيديو عبر واتساب' : 'Share Video on WhatsApp'}
+                      <Icon name="messageCircle"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'مشاركة الفيديو عبر واتساب': 'Share Video on WhatsApp'}
                     </button>
 
                     <button
@@ -487,11 +487,11 @@ export default function AwarenessWeek() {
                     >
                       {copiedId === reel.id
                         ? isAr
-                          ? <> <Icon name="circleCheck" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> تم نسخ الرابط والسيناريو </>
-                          : <> <Icon name="circleCheck" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Copied </>
+                          ? <> <Icon name="circleCheck"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> تم نسخ الرابط والسيناريو </>
+                          : <> <Icon name="circleCheck"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Copied </>
                         : isAr
-                        ? <> <Icon name="clipboardList" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> نسخ رابط ونص الفيديو </>
-                        : <> <Icon name="clipboardList" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Copy Video Link & Text </>}
+                        ? <> <Icon name="clipboardList"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> نسخ رابط ونص الفيديو </>
+                        : <> <Icon name="clipboardList"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Copy Video Link & Text </>}
                     </button>
                   </div>
                 </article>
@@ -502,23 +502,23 @@ export default function AwarenessWeek() {
       )}
 
       {/* TAB 2: VISUAL INFOGRAPHIC POSTERS */}
-      {activeTab === 'posters' && (
+      {activeTab === 'posters'&& (
         <section className="stack">
           <div className="head">
             <div>
-              <h2><Icon name="fileText" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'بطاقات وبوسترات الإنفوجرافيك الجاهزة للمشاركة والطباعة' : 'Visual Infographic Posters Ready to Share & Print'}</h2>
-              <p className="small muted" style={{ margin: 0 }}>
+              <h2><Icon name="fileText"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'بطاقات وبوسترات الإنفوجرافيك الجاهزة للمشاركة والطباعة': 'Visual Infographic Posters Ready to Share & Print'}</h2>
+              <p className="small muted"style={{ margin: 0 }}>
                 {isAr
                   ? 'بوسترات بصرية مصممة لتصحيح المفاهيم الشائعة؛ يمكنك نسخ محتواها أو إرسالها مباشرة عبر واتساب أو طباعتها كملصقات توعوية:'
                   : 'Visual campaign cards ready to share via WhatsApp, copy, or print as educational posters:'}
               </p>
             </div>
-            <button type="button" className="btn ghost small no-print" onClick={() => window.print()}>
-              <Icon name="download" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'طباعة جميع البوسترات PDF' : 'Print All Posters PDF'}
+            <button type="button"className="btn ghost small no-print"onClick={() => window.print()}>
+              <Icon name="download"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'طباعة جميع البوسترات PDF': 'Print All Posters PDF'}
             </button>
           </div>
 
-          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '18px' }}>
+          <div className="grid"style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '18px'}}>
             {CAMPAIGN_POSTERS.map((poster) => {
               const shareText = `${pick(poster.title, lang)}\n\n${pick(poster.myth, lang)}\n\n${pick(poster.fact, lang)}\n\n${pick(poster.actionTip, lang)}`;
               return (
@@ -541,7 +541,7 @@ export default function AwarenessWeek() {
                       padding: '20px',
                     }}
                   >
-                    <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                    <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px'}}>
                       <span
                         className="badge"
                         style={{
@@ -552,14 +552,14 @@ export default function AwarenessWeek() {
                       >
                         {pick(poster.badge, lang)}
                       </span>
-                      <span style={{ fontSize: '2.2rem' }}>{poster.icon}</span>
+                      <span style={{ fontSize: '2.2rem'}}>{poster.icon}</span>
                     </div>
                     <h3 style={{ color: '#fff', margin: 0, fontSize: '1.15rem', lineHeight: 1.45 }}>
                       {pick(poster.title, lang)}
                     </h3>
                   </div>
 
-                  <div className="stack" style={{ padding: '18px', gap: '10px', flex: 1 }}>
+                  <div className="stack"style={{ padding: '18px', gap: '10px', flex: 1 }}>
                     <div
                       style={{
                         padding: '10px 12px',
@@ -614,7 +614,7 @@ export default function AwarenessWeek() {
                       style={{ flex: 1, background: poster.accentColor, borderColor: poster.accentColor }}
                       onClick={() => handleShareWhatsApp(shareText)}
                     >
-                      <Icon name="messageCircle" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'نشر على واتساب' : 'Share on WhatsApp'}
+                      <Icon name="messageCircle"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'نشر على واتساب': 'Share on WhatsApp'}
                     </button>
                     <button
                       type="button"
@@ -623,11 +623,11 @@ export default function AwarenessWeek() {
                     >
                       {copiedId === poster.id
                         ? isAr
-                          ? <> <Icon name="circleCheck" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> تم النسخ </>
-                          : <> <Icon name="circleCheck" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Copied </>
+                          ? <> <Icon name="circleCheck"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> تم النسخ </>
+                          : <> <Icon name="circleCheck"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Copied </>
                         : isAr
-                        ? <> <Icon name="clipboardList" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> نسخ البوستر </>
-                        : <> <Icon name="clipboardList" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Copy Text </>}
+                        ? <> <Icon name="clipboardList"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> نسخ البوستر </>
+                        : <> <Icon name="clipboardList"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Copy Text </>}
                     </button>
                   </div>
                 </article>
@@ -638,25 +638,25 @@ export default function AwarenessWeek() {
       )}
 
       {/* TAB 3: READY-TO-SHARE SOCIAL MEDIA & WHATSAPP CAMPAIGN KIT */}
-      {activeTab === 'social_kit' && (
+      {activeTab === 'social_kit'&& (
         <section className="stack">
-          <h2><Icon name="messageCircle" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'حملات ومنشورات جاهزة للنسخ والنشر الفوري' : 'Ready-to-Copy Social Media & WhatsApp Campaigns'}</h2>
+          <h2><Icon name="messageCircle"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'حملات ومنشورات جاهزة للنسخ والنشر الفوري': 'Ready-to-Copy Social Media & WhatsApp Campaigns'}</h2>
           <p className="small muted">
             {isAr
               ? 'منشورات معدة مسبقاً بالهاشتاجات الرسمية للأسبوع العالمي للوعي بالمضادات الحيوية، جاهزة للنسخ أو الإرسال المباشر بضغطة واحدة:'
               : 'Pre-written posts with official WAAW hashtags ready for instant copying or sharing:'}
           </p>
 
-          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '16px' }}>
+          <div className="grid"style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '16px'}}>
             {SOCIAL_CAMPAIGN_POSTS.map((post) => {
               const fullPost = `${pick(post.content, lang)}\n${siteUrl}\n\n${post.hashtags}`;
               return (
-                <div key={post.id} className="card stack" style={{ justifyContent: 'space-between' }}>
+                <div key={post.id} className="card stack"style={{ justifyContent: 'space-between'}}>
                   <div>
-                    <div className="row" style={{ justifyContent: 'space-between', marginBottom: '8px' }}>
+                    <div className="row"style={{ justifyContent: 'space-between', marginBottom: '8px'}}>
                       <span className="badge approved">{post.icon} {pick(post.platform, lang)}</span>
                     </div>
-                    <h3 style={{ margin: '0 0 8px' }}>{pick(post.title, lang)}</h3>
+                    <h3 style={{ margin: '0 0 8px'}}>{pick(post.title, lang)}</h3>
                     <pre
                       className="pre small"
                       style={{
@@ -675,14 +675,14 @@ export default function AwarenessWeek() {
                     </pre>
                   </div>
 
-                  <div className="row wrapRow" style={{ gap: '8px', marginTop: '12px' }}>
+                  <div className="row wrapRow"style={{ gap: '8px', marginTop: '12px'}}>
                     <button
                       type="button"
                       className="btn small"
                       style={{ flex: 1 }}
                       onClick={() => handleShareWhatsApp(fullPost)}
                     >
-                      <Icon name="messageCircle" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إرسال عبر واتساب' : 'Send via WhatsApp'}
+                      <Icon name="messageCircle"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'إرسال عبر واتساب': 'Send via WhatsApp'}
                     </button>
                     <button
                       type="button"
@@ -691,11 +691,11 @@ export default function AwarenessWeek() {
                     >
                       {copiedId === post.id
                         ? isAr
-                          ? <> <Icon name="circleCheck" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> تم النسخ! </>
-                          : <> <Icon name="circleCheck" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Copied! </>
+                          ? <> <Icon name="circleCheck"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> تم النسخ! </>
+                          : <> <Icon name="circleCheck"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Copied! </>
                         : isAr
-                        ? <> <Icon name="clipboardList" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> نسخ المنشور </>
-                        : <> <Icon name="clipboardList" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Copy Post </>}
+                        ? <> <Icon name="clipboardList"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> نسخ المنشور </>
+                        : <> <Icon name="clipboardList"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> Copy Post </>}
                     </button>
                   </div>
                 </div>
@@ -706,13 +706,13 @@ export default function AwarenessWeek() {
       )}
 
       {/* TAB 4: DIGITAL STEWARDSHIP AMBASSADOR PLEDGE */}
-      {activeTab === 'pledge' && (
-        <section className="card highlight-card stack" style={{ textAlign: 'center', padding: '32px 20px' }}>
-          <div style={{ fontSize: '3rem' }}><Icon name="heartPulse" size={44} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /></div>
+      {activeTab === 'pledge'&& (
+        <section className="card highlight-card stack"style={{ textAlign: 'center', padding: '32px 20px'}}>
+          <div style={{ fontSize: '3rem'}}><Icon name="heartPulse"size={44} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /></div>
           <h2 style={{ fontSize: '1.5rem', margin: 0 }}>
-            {isAr ? 'ميثاق وتعهد الأسبوع العالمي للوعي بالمضادات الحيوية' : 'World AMR Awareness Week Stewardship Pledge'}
+            {isAr ? 'ميثاق وتعهد الأسبوع العالمي للوعي بالمضادات الحيوية': 'World AMR Awareness Week Stewardship Pledge'}
           </h2>
-          <p className="muted" style={{ maxWidth: '62ch', marginInline: 'auto' }}>
+          <p className="muted"style={{ maxWidth: '62ch', marginInline: 'auto'}}>
             {isAr
               ? 'انضم إلى حملة «ارتدِ الأزرق #GoBlue» وتعهد بحماية فعالية المضادات الحيوية لك ولأسرتك وللأجيال القادمة:'
               : 'Join the #GoBlue campaign and pledge to protect the effectiveness of life-saving antibiotics:'}
@@ -728,34 +728,34 @@ export default function AwarenessWeek() {
               background: 'var(--card-bg, #fff)',
             }}
           >
-            <h3 style={{ color: '#0284c7', margin: '0 0 10px' }}>
-              <Icon name="fileText" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'بنود التعهد الصحي الأربع:' : 'The 4 Stewardship Commitments:'}
+            <h3 style={{ color: '#0284c7', margin: '0 0 10px'}}>
+              <Icon name="fileText"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'بنود التعهد الصحي الأربع:': 'The 4 Stewardship Commitments:'}
             </h3>
             <ul style={{ margin: 0, paddingInlineStart: '20px', lineHeight: 1.9 }}>
-              <li>{isAr ? 'أتعهد بعدم تناول أو شراء أي مضاد حيوي دون وصفة طبية معتمدة.' : 'I will never take antibiotics without a medical prescription.'}</li>
-              <li>{isAr ? 'أتعهد بعدم استخدام المضادات الحيوية أو «حقنة البرد» لعلاج نزلات البرد والإنفلونزا الفيروسية.' : 'I will not use antibiotics or mixed cold shots for viral colds or flu.'}</li>
-              <li>{isAr ? 'أتعهد بإكمال كورس المضاد الحيوي الموصوف للنهاية وعدم مشاركته مع الآخرين.' : 'I will complete my prescribed course and never share antibiotics with others.'}</li>
-              <li>{isAr ? 'أتعهد بنشر الوعي الصحي والتخلص الآمن من بقايا الأدوية لحماية البيئة.' : 'I will share awareness and dispose of leftover medicines safely.'}</li>
+              <li>{isAr ? 'أتعهد بعدم تناول أو شراء أي مضاد حيوي دون وصفة طبية معتمدة.': 'I will never take antibiotics without a medical prescription.'}</li>
+              <li>{isAr ? 'أتعهد بعدم استخدام المضادات الحيوية أو «حقنة البرد» لعلاج نزلات البرد والإنفلونزا الفيروسية.': 'I will not use antibiotics or mixed cold shots for viral colds or flu.'}</li>
+              <li>{isAr ? 'أتعهد بإكمال كورس المضاد الحيوي الموصوف للنهاية وعدم مشاركته مع الآخرين.': 'I will complete my prescribed course and never share antibiotics with others.'}</li>
+              <li>{isAr ? 'أتعهد بنشر الوعي الصحي والتخلص الآمن من بقايا الأدوية لحماية البيئة.': 'I will share awareness and dispose of leftover medicines safely.'}</li>
             </ul>
           </div>
 
-          <div style={{ marginTop: '10px' }}>
+          <div style={{ marginTop: '10px'}}>
             {!pledged ? (
               <button
                 type="button"
                 className="btn"
-                style={{ fontSize: '1.1rem', padding: '12px 28px', background: '#0284c7', borderColor: '#0284c7' }}
+                style={{ fontSize: '1.1rem', padding: '12px 28px', background: '#0284c7', borderColor: '#0284c7'}}
                 onClick={() => {
                   setPledged(true);
                   setPledgeCount((c) => c + 1);
                 }}
               >
-                <Icon name="users" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'أعلن تعهدي الآن وأشارك في الحملة' : 'Take the Stewardship Pledge Now'}
+                <Icon name="users"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'أعلن تعهدي الآن وأشارك في الحملة': 'Take the Stewardship Pledge Now'}
               </button>
             ) : (
-              <div className="stack" style={{ alignItems: 'center' }}>
-                <div className="badge approved" style={{ fontSize: '1rem', padding: '8px 18px' }}>
-                  <Icon name="circleCheck" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'شكراً لك! أنت الآن سفير للوعي بالمضادات الحيوية' : 'Thank You! You Are Now an Antibiotic Stewardship Ambassador'}
+              <div className="stack"style={{ alignItems: 'center'}}>
+                <div className="badge approved"style={{ fontSize: '1rem', padding: '8px 18px'}}>
+                  <Icon name="circleCheck"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'شكراً لك! أنت الآن سفير للوعي بالمضادات الحيوية': 'Thank You! You Are Now an Antibiotic Stewardship Ambassador'}
                 </div>
                 <button
                   type="button"
@@ -768,12 +768,12 @@ export default function AwarenessWeek() {
                     )
                   }
                 >
-                  <Icon name="messageCircle" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'شارك تعهدك مع أصدقائك على واتساب' : 'Share Your Pledge on WhatsApp'}
+                  <Icon name="messageCircle"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'شارك تعهدك مع أصدقائك على واتساب': 'Share Your Pledge on WhatsApp'}
                 </button>
               </div>
             )}
-            <div className="small muted" style={{ marginTop: '10px' }}>
-              <Icon name="users" size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? `إجمالي المشاركين في التعهد التوعوي: ${pledgeCount.toLocaleString()} مشارك` : `Total community pledges: ${pledgeCount.toLocaleString()}`}
+            <div className="small muted"style={{ marginTop: '10px'}}>
+              <Icon name="users"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? `إجمالي المشاركين في التعهد التوعوي: ${pledgeCount.toLocaleString()} مشارك`: `Total community pledges: ${pledgeCount.toLocaleString()}`}
             </div>
           </div>
         </section>

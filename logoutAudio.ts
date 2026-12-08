@@ -1,7 +1,7 @@
 // Web Audio API 4-Scene Cartoon Sound Generator (Update 56)
 // Synchronized with the 3.0s Two-Character Door Push & Abyss Fall storyboard:
 // - Scene 1 (0.18s): Door handle click & creak open
-// - Scene 2 (0.82s): Playful cartoon push "boop" & surprise squeak
+// - Scene 2 (0.82s): Playful cartoon push "boop"& surprise squeak
 // - Scene 3 (1.45s - 2.18s): Descending abyss slide whistle + distant twinkle chime
 // - Scene 4 (2.50s): Gentle cartoon door shut click/thud
 // Fallback to locally bundled public/cartoon-fall.wav if Web Audio API is unavailable.
@@ -21,7 +21,7 @@ export function isSoundEnabled(): boolean {
 export function setSoundEnabled(enabled: boolean): void {
   if (typeof window === 'undefined') return;
   try {
-    localStorage.setItem(SOUND_PREF_KEY, enabled ? 'true' : 'false');
+    localStorage.setItem(SOUND_PREF_KEY, enabled ? 'true': 'false');
   } catch {
     /* ignore storage errors */
   }
@@ -109,7 +109,7 @@ export function playCartoonFallSound(enabled = true): void {
     doorOpenOsc.stop(now + 0.48);
 
     // ──────────────────────────────────────────────────────────
-    // Scene 2 (0.82s - 1.15s): Playful Push "Boop" & Surprise Pop
+    // Scene 2 (0.82s - 1.15s): Playful Push "Boop"& Surprise Pop
     // ──────────────────────────────────────────────────────────
     const pushOsc = ctx.createOscillator();
     const pushGain = ctx.createGain();

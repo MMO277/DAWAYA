@@ -68,7 +68,7 @@ function setCachedTranslation(lang: Lang, text: string, translated: string): voi
   }
 }
 
-async function fetchNeuralTranslation(text: string, targetLang: 'fr' | 'es' | 'de'): Promise<string | null> {
+async function fetchNeuralTranslation(text: string, targetLang: 'fr'| 'es'| 'de'): Promise<string | null> {
   const cached = getCachedTranslation(targetLang, text);
   if (cached) return cached;
   try {
@@ -116,12 +116,12 @@ function useDarkMode() {
   });
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', dark ? 'dark': 'light');
     try {
-      localStorage.setItem('theme', dark ? 'dark' : 'light');
+      localStorage.setItem('theme', dark ? 'dark': 'light');
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
-        meta.setAttribute('content', dark ? '#0D1F38' : '#f8fafc');
+        meta.setAttribute('content', dark ? '#0D1F38': '#f8fafc');
       }
     } catch {
       /* ignore */
@@ -160,14 +160,14 @@ interface NavCategory {
 function isRouteMatchingItem(itemTo: string, currentPath: string): boolean {
   if (itemTo === '/') return currentPath === '/';
   if (itemTo === '/medicines') {
-    return currentPath === '/medicines' || currentPath.startsWith('/medicine/');
+    return currentPath === '/medicines'|| currentPath.startsWith('/medicine/');
   }
   if (itemTo === '/articles') {
-    return currentPath === '/articles' || currentPath.startsWith('/articles/');
+    return currentPath === '/articles'|| currentPath.startsWith('/articles/');
   }
   if (itemTo === '/games') {
     return (
-      currentPath === '/games' ||
+      currentPath === '/games'||
       [
         '/game',
         '/open-world',
@@ -186,7 +186,7 @@ function isRouteMatchingItem(itemTo: string, currentPath: string): boolean {
 
 function SmartOfflineStatusBanner({ lang }: { lang: string }) {
   const [isOnline, setIsOnline] = useState<boolean>(() =>
-    typeof navigator !== 'undefined' ? navigator.onLine !== false : true
+    typeof navigator !== 'undefined'? navigator.onLine !== false : true
   );
   const [justReconnected, setJustReconnected] = useState(false);
 
@@ -214,13 +214,13 @@ function SmartOfflineStatusBanner({ lang }: { lang: string }) {
   return (
     <div
       role="status"
-      dir={isAr ? 'rtl' : 'ltr'}
+      dir={isAr ? 'rtl': 'ltr'}
       style={{
         background: isOnline
           ? 'linear-gradient(90deg, #059669 0%, #0d9488 100%)'
           : 'linear-gradient(90deg, #0f172a 0%, #1e293b 100%)',
         color: '#fff',
-        borderBottom: isOnline ? '1px solid #34d399' : '1px solid #14b8a6',
+        borderBottom: isOnline ? '1px solid #34d399': '1px solid #14b8a6',
         padding: '8px 14px',
         fontSize: '0.84rem',
         fontWeight: 700,
@@ -234,11 +234,11 @@ function SmartOfflineStatusBanner({ lang }: { lang: string }) {
     >
       {isOnline ? (
         <span>
-           {isAr ? 'عاد الاتصال بالإنترنت — تمت المزامنة السحابية تلقائياً ' : 'Back online — Cloud sync restored automatically '}
+           {isAr ? 'عاد الاتصال بالإنترنت — تمت المزامنة السحابية تلقائياً ': 'Back online — Cloud sync restored automatically '}
         </span>
       ) : (
         <span>
-           {isAr ? 'وضع الأوفلاين الفوري نشط في دوايا (DAWAYA) — قاعدة بيانات الأدوية (26,572+) والأدوات السريرية والمنبهات تعمل بكامل سرعتها' : 'DAWAYA Instant Offline Mode Active — 26,572+ medicines, clinical safety tools & alarms work offline'}
+           {isAr ? 'وضع الأوفلاين الفوري نشط في دوايا (DAWAYA) — قاعدة بيانات الأدوية (26,572+) والأدوات السريرية والمنبهات تعمل بكامل سرعتها': 'DAWAYA Instant Offline Mode Active — 26,572+ medicines, clinical safety tools & alarms work offline'}
         </span>
       )}
     </div>
@@ -263,7 +263,7 @@ function SmartWelcomeOnboardingBanner() {
     return null;
   }
 
-  const patientFirstName = user.displayName ? user.displayName.split(' ')[0] : (isAr ? 'يا فندم' : 'there');
+  const patientFirstName = user.displayName ? user.displayName.split(' ')[0] : (isAr ? 'يا فندم': 'there');
 
   return (
     <div
@@ -289,7 +289,7 @@ function SmartWelcomeOnboardingBanner() {
           border: '1.5px solid #34d399',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px'}}>
           <span
             style={{
               width: '38px',
@@ -302,24 +302,24 @@ function SmartWelcomeOnboardingBanner() {
               flexShrink: 0,
             }}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <svg width="20"height="20"viewBox="0 0 24 24"fill="none"stroke="#34d399"strokeWidth="2.2"strokeLinecap="round"strokeLinejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             </svg>
           </span>
           <div>
-            <strong style={{ fontSize: '0.95rem', display: 'block', color: '#ffffff', marginBottom: '2px' }}>
+            <strong style={{ fontSize: '0.95rem', display: 'block', color: '#ffffff', marginBottom: '2px'}}>
               {isAr
                 ? `مرحباً ${patientFirstName} — استكمل إعداد ملف الأمان الدوائي`
                 : `Welcome ${patientFirstName} — Complete your medication safety profile`}
             </strong>
-            <span style={{ fontSize: '0.82rem', color: '#d1fae5', lineHeight: 1.4, display: 'block' }}>
+            <span style={{ fontSize: '0.82rem', color: '#d1fae5', lineHeight: 1.4, display: 'block'}}>
               {isAr
                 ? 'حدد طبيعة عملك لتفعيل الفحص التلقائي للأدوية المؤثرة على اليقظة والقيادة والجهاز التنفسي.'
                 : 'Set your occupation to enable automated screening for alertness and workplace safety.'}
             </span>
           </div>
         </div>
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center'}}>
           <Link
             to="/health-profile"
             style={{
@@ -336,7 +336,7 @@ function SmartWelcomeOnboardingBanner() {
               gap: '6px',
             }}
           >
-            <span>{isAr ? 'تحديد المهنة' : 'Set Occupation'}</span>
+            <span>{isAr ? 'تحديد المهنة': 'Set Occupation'}</span>
           </Link>
           <button
             type="button"
@@ -354,7 +354,7 @@ function SmartWelcomeOnboardingBanner() {
               alignItems: 'center',
               justifyContent: 'center',
             }}
-            title={isAr ? 'إغلاق' : 'Dismiss'}
+            title={isAr ? 'إغلاق': 'Dismiss'}
           >
             
           </button>
@@ -427,8 +427,8 @@ function SmartCrossClinicSafetyBanner() {
         zIndex: 8900,
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <Icon name="circleAlert" size={22} />
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
+        <Icon name="circleAlert"size={22} />
         <div style={{ fontSize: '0.88rem', fontWeight: 800 }}>
           {isAr
             ? `تنبيه تعارض دوائي ذكي بين أدويتك الحالية: ${topFinding?.title?.ar || topFinding?.title?.en || 'يرجى مراجعة الصيدلي'}`
@@ -447,7 +447,7 @@ function SmartCrossClinicSafetyBanner() {
           fontSize: '0.82rem',
         }}
       >
-        {isAr ? 'افحص التعارض فوراً ←' : 'Review Interaction ←'}
+        {isAr ? 'افحص التعارض فوراً ←': 'Review Interaction ←'}
       </Link>
     </div>
   );
@@ -474,7 +474,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       const sync = () => {
         const empty = !input.value;
         input.classList.toggle('dw-date-empty', empty);
-        if (ph) ph.style.display = empty ? 'block' : 'none';
+        if (ph) ph.style.display = empty ? 'block': 'none';
       };
       input.addEventListener('input', sync);
       input.addEventListener('change', sync);
@@ -509,7 +509,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const { config: siteVisibility } = useWhoCampaignAndVisibility();
   const { emergency, countryName } = useEmergencyLocation();
   const isAr = lang === 'ar';
-  const pageDir: 'rtl' | 'ltr' = isAr ? 'rtl' : 'ltr';
+  const pageDir: 'rtl'| 'ltr'= isAr ? 'rtl': 'ltr';
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const lastExitAttemptRef = useRef<number>(0);
@@ -531,7 +531,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   const hamburgerBtnRef = useRef<HTMLButtonElement>(null);
 
-  // Intercept https://wa.me/... links inside Android APK WebView so they never open a broken target="_blank" popup
+  // Intercept https://wa.me/... links inside Android APK WebView so they never open a broken target="_blank"popup
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const onWaClick = (ev: MouseEvent) => {
@@ -553,7 +553,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           const u = new URL(href);
           const phone = u.pathname.replace(/^\/+/, '').replace(/[^0-9]/g, '');
           const text = u.searchParams.get('text') || '';
-          const waUri = `whatsapp://send?${phone ? `phone=${phone}&` : ''}text=${encodeURIComponent(text)}`;
+          const waUri = `whatsapp://send?${phone ? `phone=${phone}&`: ''}text=${encodeURIComponent(text)}`;
           window.location.href = waUri;
         } catch {
           window.location.href = href;
@@ -1123,8 +1123,8 @@ export default function Layout({ children }: { children: ReactNode }) {
   const closeDrawer = (restoreFocus = false) => {
     if (!drawerOpen || drawerClosing) return;
     const reducedMotion =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
+      typeof window !== 'undefined'&&
+      typeof window.matchMedia === 'function'&&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reducedMotion) {
@@ -1177,7 +1177,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       if (!clean) return;
       setGlobalAppToast(clean);
       window.setTimeout(() => {
-        setGlobalAppToast((prev) => (prev === clean ? '' : prev));
+        setGlobalAppToast((prev) => (prev === clean ? '': prev));
       }, 4500);
     };
     return () => {
@@ -1229,14 +1229,14 @@ export default function Layout({ children }: { children: ReactNode }) {
     if (typeof window === 'undefined') return;
 
     // Seed bottom airbag sentinel at index 0 once on launch so Android WebView.canGoBack() is always true.
-    // Only inside the native shell: in a browser this pushes a '#/' URL over the real path, which would
+    // Only inside the native shell: in a browser this pushes a '#/'URL over the real path, which would
     // rewrite /medicine/eg-1 to /#/ in the address bar and hand crawlers the wrong URL.
     const isNativeShell = Boolean((window as any)?.Capacitor?.isNativePlatform?.());
     const initHash = window.location.hash || '#/';
     if (isNativeShell && !window.history.state?.dawayaAirbagSeeded) {
       try {
         window.history.replaceState({ dawayaBottomSentinel: true, dawayaAirbagSeeded: true }, '', '#/?_root=1');
-        window.history.pushState({ dawayaAirbagSeeded: true }, '', initHash === '#/?_root=1' ? '#/' : initHash);
+        window.history.pushState({ dawayaAirbagSeeded: true }, '', initHash === '#/?_root=1'? '#/': initHash);
       } catch {
         /* ignore */
       }
@@ -1319,7 +1319,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     try {
       const capApp = (window as any)?.Capacitor?.Plugins?.App;
       if (capApp && typeof capApp.addListener === 'function') {
-        // Capacitor fires the JS listener AND a DOM 'backbutton' event for the same press, so the
+        // Capacitor fires the JS listener AND a DOM 'backbutton'event for the same press, so the
         // DOM listener stands down here: keeping both would run this handler twice and skip a page.
         document.removeEventListener('backbutton', onHardwareBack, false);
         const sub = capApp.addListener('backButton', () => {
@@ -1357,10 +1357,10 @@ export default function Layout({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof document === 'undefined') return;
     // Fast-path: completely skip DOM TreeWalker & MutationObserver overhead for AR/EN unless restoring from FR/ES/DE
-    if ((lang === 'ar' || lang === 'en') && !hasEverUsedSecondaryDomTranslation) {
+    if ((lang === 'ar'|| lang === 'en') && !hasEverUsedSecondaryDomTranslation) {
       return;
     }
-    if (lang !== 'ar' && lang !== 'en') {
+    if (lang !== 'ar'&& lang !== 'en') {
       hasEverUsedSecondaryDomTranslation = true;
     }
     let cancelled = false;
@@ -1387,7 +1387,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         const raw = textNode.nodeValue || '';
         const prev = textNodeState.get(textNode);
 
-        if (lang === 'ar' || lang === 'en') {
+        if (lang === 'ar'|| lang === 'en') {
           if (prev && raw === prev.lastOut && prev.baseEn !== raw) {
             textNode.nodeValue = prev.baseEn;
           }
@@ -1395,7 +1395,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           continue;
         }
 
-        // lang is 'fr' or 'es'
+        // lang is 'fr'or 'es'
         let baseEn = raw;
         if (prev) {
           if (raw === prev.lastOut) {
@@ -1443,7 +1443,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           const val = el.getAttribute(attrName);
           if (!val) return;
           const prevAttr = record[attrName];
-          if (lang === 'ar' || lang === 'en') {
+          if (lang === 'ar'|| lang === 'en') {
             if (prevAttr && val === prevAttr.lastOut && prevAttr.baseEn !== val) {
               el.setAttribute(attrName, prevAttr.baseEn);
             }
@@ -1474,7 +1474,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       });
 
       // Batch-translate pending text nodes in chunks so every page translates completely
-      if ((lang === 'fr' || lang === 'es' || lang === 'de') && pendingNodes.length > 0) {
+      if ((lang === 'fr'|| lang === 'es'|| lang === 'de') && pendingNodes.length > 0) {
         const uniqueCores = Array.from(new Set(pendingNodes.map((p) => p.baseEn.trim())));
         const CHUNK_SIZE = 18;
         for (let i = 0; i < uniqueCores.length; i += CHUNK_SIZE) {
@@ -1526,7 +1526,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
     let debounceTimer: number | null = null;
     const observer = new MutationObserver(() => {
-      if (lang !== 'fr' && lang !== 'es' && lang !== 'de') return;
+      if (lang !== 'fr'&& lang !== 'es'&& lang !== 'de') return;
       if (debounceTimer) window.clearTimeout(debounceTimer);
       debounceTimer = window.setTimeout(() => {
         if (!cancelled) processSubtree();
@@ -1621,11 +1621,11 @@ export default function Layout({ children }: { children: ReactNode }) {
   const activeRibbonCategory = navCategories.find((cat) => cat.id === openRibbonCatId) || null;
 
   return (
-    <div className="app" dir={pageDir}>
+    <div className="app"dir={pageDir}>
       <header className="top dawaya-v2-header">
         <div className="wrap bar dawaya-v2-bar">
           <div className="brand-group dawaya-v2-brand-group">
-            <Link to="/" className="brand dawaya-v2-brand" style={{ gap: '11px' }}>
+            <Link to="/"className="brand dawaya-v2-brand"style={{ gap: '11px'}}>
               <div
                 className="brand-logo-circle dawaya-v2-logo-circle"
                 style={{
@@ -1655,11 +1655,11 @@ export default function Layout({ children }: { children: ReactNode }) {
                   }}
                 />
               </div>
-              <span className="brand-title-wrap dawaya-v2-title-wrap" dir="rtl">
+              <span className="brand-title-wrap dawaya-v2-title-wrap"dir="rtl">
                 <b className="dawaya-v2-title-text">
                   <span className="dawaya-ar-word">دوايا</span>
                   <span className="dawaya-title-divider">|</span>
-                  <span className="dawaya-en-word" dir="ltr">DAWAYA</span>
+                  <span className="dawaya-en-word"dir="ltr">DAWAYA</span>
                 </b>
               </span>
             </Link>
@@ -1669,7 +1669,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                     <div className="header-actions dawaya-glass-capsule">
             {/* 1. User Avatar Circle (Logged In) or Sage-Gold Guest User Circle (Logged Out) */}
             {!user ? (
-              <div className="header-auth-group" data-tour="header-account">
+              <div className="header-auth-group"data-tour="header-account">
                 <button
                   type="button"
                   className="capsule-signin-btn"
@@ -1683,16 +1683,16 @@ export default function Layout({ children }: { children: ReactNode }) {
                   )}
                   aria-label={tr(lang, 'تسجيل الدخول', 'Sign In', 'Connexion', 'Acceder')}
                 >
-                  <span className="signin-icon" aria-hidden="true">
+                  <span className="signin-icon"aria-hidden="true">
                     <CapsuleUserGuestIcon size={18} />
                   </span>
                   <span className="signin-label">
-                    {isAr ? 'تسجيل الدخول' : 'Sign In'}
+                    {isAr ? 'تسجيل الدخول': 'Sign In'}
                   </span>
                 </button>
               </div>
             ) : (
-              <div className="header-auth-group" data-tour="header-account">
+              <div className="header-auth-group"data-tour="header-account">
                 <Link
                   to="/health-profile"
                   className="capsule-avatar-btn logged-in"
@@ -1730,7 +1730,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               aria-label={tr(lang, 'الرعاية العائلية', 'Family Care', 'Soins familiaux', 'Cuidado familiar')}
               title={tr(lang, 'الرعاية العائلية', 'Family Care', 'Soins familiaux', 'Cuidado familiar')}
             >
-              <Icon name="users" size={18} />
+              <Icon name="users"size={18} />
             </Link>
             <Link
               to="/account"
@@ -1738,7 +1738,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               aria-label={tr(lang, 'حسابي والإعدادات', 'My Account & Settings', 'Mon compte et paramètres', 'Mi cuenta y ajustes')}
               title={tr(lang, 'حسابي والإعدادات', 'My Account & Settings', 'Mon compte et paramètres', 'Mi cuenta y ajustes')}
             >
-              <Icon name="settings" size={18} />
+              <Icon name="settings"size={18} />
             </Link>
             <button
               type="button"
@@ -1751,51 +1751,51 @@ export default function Layout({ children }: { children: ReactNode }) {
               aria-label={tr(lang, 'كل الأقسام', 'All sections menu', 'Menu complet', 'Menú completo')}
               title={tr(lang, 'القائمة الكاملة لأقسام الموقع', 'All Site Sections', 'Toutes les rubriques', 'Todas las secciones')}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M4 7H20M4 12H20M4 17H20" stroke="#CFD29D" strokeWidth="2.1" strokeLinecap="round" />
+              <svg width="20"height="20"viewBox="0 0 24 24"fill="none"aria-hidden="true">
+                <path d="M4 7H20M4 12H20M4 17H20"stroke="#CFD29D"strokeWidth="2.1"strokeLinecap="round"/>
               </svg>
             </button>
           </div>
         </div>
 
         {/* Row 2: Borderless Vector Navigation Tabs with Sage-Gold Bottom Indicator (Design 2) */}
-        <div ref={ribbonWrapRef} data-tour="nav-ribbon" className="quick-ribbon-wrap dawaya-v2-ribbon-wrap">
+        <div ref={ribbonWrapRef} data-tour="nav-ribbon"className="quick-ribbon-wrap dawaya-v2-ribbon-wrap">
           <div className="wrap quick-ribbon dawaya-v2-ribbon">
             <NavLink
               to="/"
               end
               onClick={() => setOpenRibbonCatId(null)}
-              className={({ isActive }) => `quick-ribbon-link dawaya-v2-tab ${isActive ? 'active' : ''}`}
+              className={({ isActive }) => `quick-ribbon-link dawaya-v2-tab ${isActive ? 'active': ''}`}
             >
               <span className="dawaya-v2-tab-icon">
                 <NavHomeVectorIcon size={23} />
               </span>
               <span className="dawaya-v2-tab-label">{tr(lang, 'الرئيسية', 'Home', 'Accueil', 'Inicio', 'Startseite')}</span>
-              <span className="dawaya-v2-tab-bar" aria-hidden="true" />
+              <span className="dawaya-v2-tab-bar"aria-hidden="true"/>
             </NavLink>
 
             <NavLink
               to="/patient-dashboard"
               onClick={() => setOpenRibbonCatId(null)}
-              className={({ isActive }) => `quick-ribbon-link dawaya-v2-tab ${isActive ? 'active' : ''}`}
+              className={({ isActive }) => `quick-ribbon-link dawaya-v2-tab ${isActive ? 'active': ''}`}
             >
               <span className="dawaya-v2-tab-icon">
                 <NavDashboardVectorIcon size={22} />
               </span>
               <span className="dawaya-v2-tab-label">{tr(lang, 'لوحة المريض', 'Patient Hub', 'Tableau Patient', 'Panel')}</span>
-              <span className="dawaya-v2-tab-bar" aria-hidden="true" />
+              <span className="dawaya-v2-tab-bar"aria-hidden="true"/>
             </NavLink>
 
             <NavLink
               to="/prescription-radar"
               onClick={() => setOpenRibbonCatId(null)}
-              className={({ isActive }) => `quick-ribbon-link dawaya-v2-tab ${isActive ? 'active' : ''}`}
+              className={({ isActive }) => `quick-ribbon-link dawaya-v2-tab ${isActive ? 'active': ''}`}
             >
               <span className="dawaya-v2-tab-icon">
-                <NavRadarVectorIcon size={23} accentColor="#138866" />
+                <NavRadarVectorIcon size={23} accentColor="#138866"/>
               </span>
               <span className="dawaya-v2-tab-label">{tr(lang, 'رادار الروشتة', 'Rx Radar', 'Radar Rx', 'Radar Rx')}</span>
-              <span className="dawaya-v2-tab-bar" aria-hidden="true" />
+              <span className="dawaya-v2-tab-bar"aria-hidden="true"/>
             </NavLink>
 
             {navCategories.map((cat) => {
@@ -1814,14 +1814,14 @@ export default function Layout({ children }: { children: ReactNode }) {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenRibbonCatId((prev) => (prev === cat.id ? null : cat.id))}
-                  className={`quick-ribbon-link quick-ribbon-group-btn dawaya-v2-tab${hasActiveChild ? ' active' : ''}${isOpen ? ' is-open' : ''}`}
+                  className={`quick-ribbon-link quick-ribbon-group-btn dawaya-v2-tab${hasActiveChild ? 'active': ''}${isOpen ? 'is-open': ''}`}
                 >
                   <span className="dawaya-v2-tab-icon">{renderCatVectorIcon(cat.id)}</span>
                   <span className="dawaya-v2-tab-label">
                     {cat.shortTitle}
-                    <span className={`ribbon-group-caret${isOpen ? ' open' : ''}`} aria-hidden="true" style={{ marginInlineStart: '4px' }}></span>
+                    <span className={`ribbon-group-caret${isOpen ? 'open': ''}`} aria-hidden="true"style={{ marginInlineStart: '4px'}}></span>
                   </span>
-                  <span className="dawaya-v2-tab-bar" aria-hidden="true" />
+                  <span className="dawaya-v2-tab-bar"aria-hidden="true"/>
                 </button>
               );
             })}
@@ -1829,23 +1829,23 @@ export default function Layout({ children }: { children: ReactNode }) {
             <NavLink
               to="/methodology"
               onClick={() => setOpenRibbonCatId(null)}
-              className={({ isActive }) => `quick-ribbon-link dawaya-v2-tab ${isActive ? 'active' : ''}`}
+              className={({ isActive }) => `quick-ribbon-link dawaya-v2-tab ${isActive ? 'active': ''}`}
             >
               <span className="dawaya-v2-tab-icon">
                 <NavBookSourcesVectorIcon size={22} />
               </span>
               <span className="dawaya-v2-tab-label">{tr(lang, 'المراجع', 'References', 'Sources', 'Fuentes')}</span>
-              <span className="dawaya-v2-tab-bar" aria-hidden="true" />
+              <span className="dawaya-v2-tab-bar"aria-hidden="true"/>
             </NavLink>
           </div>
 
           {/* Expandable Sub-Items Panel for Selected Ribbon Category */}
           {activeRibbonCategory && (
-            <div className="ribbon-dropdown-panel" role="region" aria-label={activeRibbonCategory.title}>
+            <div className="ribbon-dropdown-panel"role="region"aria-label={activeRibbonCategory.title}>
               <div className="wrap ribbon-dropdown-inner">
                 <div className="ribbon-dropdown-header">
                   <div className="ribbon-dropdown-title-group">
-                    <span className="ribbon-dropdown-icon" aria-hidden="true"><DawayaRouteVectorIcon route={activeRibbonCategory.id} size={20} color="#CFD29D" /></span>
+                    <span className="ribbon-dropdown-icon"aria-hidden="true"><DawayaRouteVectorIcon route={activeRibbonCategory.id} size={20} color="#CFD29D"/></span>
                     <div>
                       <b className="ribbon-dropdown-title">{activeRibbonCategory.title}</b>
                       <span className="ribbon-dropdown-sub">{activeRibbonCategory.subtitle}</span>
@@ -1869,11 +1869,11 @@ export default function Layout({ children }: { children: ReactNode }) {
                         key={subItem.to}
                         to={subItem.to}
                         onClick={() => setOpenRibbonCatId(null)}
-                        className={`ribbon-sub-item${active ? ' active' : ''}`}
+                        className={`ribbon-sub-item${active ? 'active': ''}`}
                       >
-                        <span className="ribbon-sub-icon" aria-hidden="true"><DawayaRouteVectorIcon route={subItem.to} size={18} color="#CFD29D" /></span>
+                        <span className="ribbon-sub-icon"aria-hidden="true"><DawayaRouteVectorIcon route={subItem.to} size={18} color="#CFD29D"/></span>
                         <span className="ribbon-sub-text">{subItem.key ? t(subItem.key) : subItem.shortLabel}</span>
-                        <span className="ribbon-sub-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
+                        <span className="ribbon-sub-arrow"aria-hidden="true">{pageDir === 'rtl'? '←': '→'}</span>
                       </NavLink>
                     );
                   })}
@@ -1887,7 +1887,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       {/* Edge-Attached Dark Teal Glassmorphism Navigation Sidebar with Collapsible Groups */}
       {drawerOpen && (
         <div
-          className={`drawer-backdrop${drawerClosing ? ' is-closing' : ''}`}
+          className={`drawer-backdrop${drawerClosing ? 'is-closing': ''}`}
           dir={pageDir}
           onClick={() => closeDrawer(true)}
           role="presentation"
@@ -1896,7 +1896,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             id="site-sections-drawer"
             key={pageDir}
             dir={pageDir}
-            className={`drawer-panel${drawerClosing ? ' is-closing' : ''}`}
+            className={`drawer-panel${drawerClosing ? 'is-closing': ''}`}
             onClick={(e) => e.stopPropagation()}
             aria-label={tr(lang, 'القائمة الجانبية لجميع الأقسام', 'Side menu', 'Menu latéral', 'Menú lateral')}
           >
@@ -1906,7 +1906,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                   src={`${import.meta.env.BASE_URL}favicon-192.png`}
                   alt=""
                   aria-hidden="true"
-                  style={{ width: '34px', height: '34px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, background: '#D2D1A3' }}
+                  style={{ width: '34px', height: '34px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, background: '#D2D1A3'}}
                 />
                 <div className="drawer-brand-text">
                   <b>{tr(lang, 'أقسام المنصة السريرية', 'Clinical Portal Menu', 'Menu du Portail Clinique', 'Menú del Portal Clínico')}</b>
@@ -1928,12 +1928,12 @@ export default function Layout({ children }: { children: ReactNode }) {
             </div>
 
             {/* Quick Language Selector inside Drawer */}
-            <div className="drawer-lang-bar" aria-label={tr(lang, 'اختيار اللغة', 'Language selection', 'Choix de la langue', 'Selección de idioma')}>
+            <div className="drawer-lang-bar"aria-label={tr(lang, 'اختيار اللغة', 'Language selection', 'Choix de la langue', 'Selección de idioma')}>
               {SUPPORTED_LANGS.map((item) => (
                 <button
                   key={item.code}
                   type="button"
-                  className={`drawer-lang-pill${item.code === lang ? ' active' : ''}`}
+                  className={`drawer-lang-pill${item.code === lang ? 'active': ''}`}
                   onClick={() => setLang(item.code)}
                 >
                   <span aria-hidden="true">{item.flag}</span>
@@ -1948,25 +1948,25 @@ export default function Layout({ children }: { children: ReactNode }) {
                 to="/"
                 end
                 onClick={() => closeDrawer(false)}
-                className={({ isActive }) => `drawer-item ${isActive ? 'active' : ''}`}
+                className={({ isActive }) => `drawer-item ${isActive ? 'active': ''}`}
               >
-                <span className="item-icon" aria-hidden="true"><Icon name="house" size={18} /></span>
+                <span className="item-icon"aria-hidden="true"><Icon name="house"size={18} /></span>
                 <span className="item-title">{t('navHome')}</span>
-                <span className="item-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
+                <span className="item-arrow"aria-hidden="true">{pageDir === 'rtl'? '←': '→'}</span>
               </NavLink>
 
               {/* Direct Top-Level Scientific References & Sources Item in Drawer */}
               <NavLink
                 to="/methodology"
                 onClick={() => closeDrawer(false)}
-                className={({ isActive }) => `drawer-item ${isActive ? 'active' : ''}`}
-                style={{ border: '1px solid rgba(20, 184, 166, 0.4)', background: 'rgba(20, 184, 166, 0.12)' }}
+                className={({ isActive }) => `drawer-item ${isActive ? 'active': ''}`}
+                style={{ border: '1px solid rgba(20, 184, 166, 0.4)', background: 'rgba(20, 184, 166, 0.12)'}}
               >
-                <span className="item-icon" aria-hidden="true"><Icon name="bookOpen" size={18} /></span>
+                <span className="item-icon"aria-hidden="true"><Icon name="bookOpen"size={18} /></span>
                 <span className="item-title">
                   {tr(lang, 'موسوعة المصادر والمراجع العلمية للموقع', 'Complete Website Scientific References', 'Sources & Références Scientifiques', 'Fuentes y Referencias Científicas')}
                 </span>
-                <span className="item-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
+                <span className="item-arrow"aria-hidden="true">{pageDir === 'rtl'? '←': '→'}</span>
               </NavLink>
 
               {/* Helper bar to Expand/Collapse all groups */}
@@ -1992,21 +1992,21 @@ export default function Layout({ children }: { children: ReactNode }) {
                 return (
                   <div
                     key={cat.id}
-                    className={`drawer-group${isOpen ? ' is-open' : ''}${hasActiveChild ? ' has-active' : ''}`}
+                    className={`drawer-group${isOpen ? 'is-open': ''}${hasActiveChild ? 'has-active': ''}`}
                   >
                     <button
                       type="button"
-                      className={`drawer-group-trigger${hasActiveChild ? ' active-parent' : ''}`}
+                      className={`drawer-group-trigger${hasActiveChild ? 'active-parent': ''}`}
                       onClick={() => toggleDrawerGroup(cat.id)}
                       aria-expanded={isOpen}
                     >
-                      <span className="item-icon group-icon" aria-hidden="true"><DawayaRouteVectorIcon route={cat.id} size={20} color="#CFD29D" /></span>
+                      <span className="item-icon group-icon"aria-hidden="true"><DawayaRouteVectorIcon route={cat.id} size={20} color="#CFD29D"/></span>
                       <div className="drawer-group-text">
                         <span className="drawer-group-title">{cat.title}</span>
                         <small className="drawer-group-sub">{cat.subtitle}</small>
                       </div>
-                      <span className="drawer-group-badge" aria-hidden="true">{cat.items.length}</span>
-                      <span className={`drawer-group-chevron${isOpen ? ' open' : ''}`} aria-hidden="true"></span>
+                      <span className="drawer-group-badge"aria-hidden="true">{cat.items.length}</span>
+                      <span className={`drawer-group-chevron${isOpen ? 'open': ''}`} aria-hidden="true"></span>
                     </button>
 
                     {isOpen && (
@@ -2017,12 +2017,12 @@ export default function Layout({ children }: { children: ReactNode }) {
                             to={item.to}
                             onClick={() => closeDrawer(false)}
                             className={({ isActive }) =>
-                              `drawer-item drawer-sub-item ${isActive || isRouteMatchingItem(item.to, pathname) ? 'active' : ''}`
+                              `drawer-item drawer-sub-item ${isActive || isRouteMatchingItem(item.to, pathname) ? 'active': ''}`
                             }
                           >
-                            <span className="item-icon sub-icon" aria-hidden="true">{item.icon}</span>
+                            <span className="item-icon sub-icon"aria-hidden="true">{item.icon}</span>
                             <span className="item-title">{item.key ? t(item.key) : item.shortLabel}</span>
-                            <span className="item-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
+                            <span className="item-arrow"aria-hidden="true">{pageDir === 'rtl'? '←': '→'}</span>
                           </NavLink>
                         ))}
                       </div>
@@ -2041,11 +2041,11 @@ export default function Layout({ children }: { children: ReactNode }) {
                   void import("./OnboardingTour").then((m) => m.triggerOnboardingTourManually());
                 }}
               >
-                <span className="item-icon" aria-hidden="true"><Icon name="compass" size={18} /></span>
+                <span className="item-icon"aria-hidden="true"><Icon name="compass"size={18} /></span>
                 <span className="item-title">
                   {tr(lang, 'جولة تعريفية سريعة بالتطبيق', 'Quick App Walkthrough Tour')}
                 </span>
-                <span className="item-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
+                <span className="item-arrow"aria-hidden="true">{pageDir === 'rtl'? '←': '→'}</span>
               </button>
               <button
                 type="button"
@@ -2055,34 +2055,34 @@ export default function Layout({ children }: { children: ReactNode }) {
                   void import("./AppUpdateManager").then((m) => m.triggerUpdateCheckerManually());
                 }}
               >
-                <span className="item-icon" aria-hidden="true"><Icon name="refreshCw" size={18} /></span>
+                <span className="item-icon"aria-hidden="true"><Icon name="refreshCw"size={18} /></span>
                 <span className="item-title">
                   {tr(lang, 'فحص وتثبيت تحديثات التطبيق', 'Check for In-App Updates')}
                 </span>
-                <span className="item-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
+                <span className="item-arrow"aria-hidden="true">{pageDir === 'rtl'? '←': '→'}</span>
               </button>
               {Boolean(user && isPlatformAdminRole(role)) && (
                 <NavLink
                   to="/admin"
                   onClick={() => closeDrawer(false)}
-                  className={({ isActive }) => `drawer-item admin ${isActive ? 'active' : ''}`}
+                  className={({ isActive }) => `drawer-item admin ${isActive ? 'active': ''}`}
                 >
-                  <span className="item-icon" aria-hidden="true"><Icon name="settings" size={18} /></span>
+                  <span className="item-icon"aria-hidden="true"><Icon name="settings"size={18} /></span>
                   <span className="item-title">{t('navAdmin')}</span>
-                  <span className="item-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
+                  <span className="item-arrow"aria-hidden="true">{pageDir === 'rtl'? '←': '→'}</span>
                 </NavLink>
               )}
 
               <NavLink
                 to="/account"
                 onClick={() => closeDrawer(false)}
-                className={({ isActive }) => `drawer-item ${isActive ? 'active' : ''}`}
+                className={({ isActive }) => `drawer-item ${isActive ? 'active': ''}`}
               >
-                <span className="item-icon" aria-hidden="true"><Icon name="settings" size={18} /></span>
+                <span className="item-icon"aria-hidden="true"><Icon name="settings"size={18} /></span>
                 <span className="item-title">
                   {tr(lang, 'حسابي والإعدادات', 'My Account & Settings', 'Mon compte et paramètres', 'Mi cuenta y ajustes')}
                 </span>
-                <span className="item-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
+                <span className="item-arrow"aria-hidden="true">{pageDir === 'rtl'? '←': '→'}</span>
               </NavLink>
 
               {!user && (
@@ -2096,11 +2096,11 @@ export default function Layout({ children }: { children: ReactNode }) {
                       handleExitGuestMode();
                     }}
                   >
-                    <span className="item-icon" aria-hidden="true"><Icon name="user" size={18} /></span>
+                    <span className="item-icon"aria-hidden="true"><Icon name="user"size={18} /></span>
                     <span className="item-title">
                       {tr(lang, 'تسجيل الدخول وحفظ البيانات', 'Sign In & Save Records', 'Connexion', 'Iniciar sesión')}
                     </span>
-                    <span className="item-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
+                    <span className="item-arrow"aria-hidden="true">{pageDir === 'rtl'? '←': '→'}</span>
                   </button>
                 </>
               )}
@@ -2116,9 +2116,9 @@ export default function Layout({ children }: { children: ReactNode }) {
                       setShowLogoutModal(true);
                     }}
                   >
-                    <span className="item-icon" aria-hidden="true"><Icon name="logOut" size={18} /></span>
+                    <span className="item-icon"aria-hidden="true"><Icon name="logOut"size={18} /></span>
                     <span className="item-title">{tr(lang, 'تسجيل الخروج', 'Logout', 'Déconnexion', 'Cerrar sesión')}</span>
-                    <span className="item-arrow" aria-hidden="true">{pageDir === 'rtl' ? '←' : '→'}</span>
+                    <span className="item-arrow"aria-hidden="true">{pageDir === 'rtl'? '←': '→'}</span>
                   </button>
                 </>
               )}
@@ -2130,10 +2130,10 @@ export default function Layout({ children }: { children: ReactNode }) {
 
       {/* Page Content */}
       {/* Unslop Responsive Role & Cart Strip (Visible on Mobile & Desktop; hidden from regular customers when shopping is OFF) */}
-      {(commerceState.featureFlags.shoppingAndCartEnabled || Boolean(user && role && role !== 'customer' && role !== 'user')) && (
+      {(commerceState.featureFlags.shoppingAndCartEnabled || Boolean(user && role && role !== 'customer'&& role !== 'user')) && (
         <div
           className="dawaya-mobile-role-strip"
-          dir={isAr ? 'rtl' : 'ltr'}
+          dir={isAr ? 'rtl': 'ltr'}
           style={{
             background: '#0D1F38',
             borderBottom: '2px solid #138866',
@@ -2162,42 +2162,42 @@ export default function Layout({ children }: { children: ReactNode }) {
                 textDecoration: 'none',
               }}
             >
-              <UnslopIcon name="cart" size={14} color="#16233A" />
-              <span>{isAr ? 'العربة والطلبات' : 'Cart & Orders'}</span>
-              <span style={{ background: '#F1F4F8', color: '#16233A', borderRadius: '6px', padding: '1px 7px', fontSize: '0.72rem' }}>
+              <UnslopIcon name="cart"size={14} color="#16233A"/>
+              <span>{isAr ? 'العربة والطلبات': 'Cart & Orders'}</span>
+              <span style={{ background: '#F1F4F8', color: '#16233A', borderRadius: '6px', padding: '1px 7px', fontSize: '0.72rem'}}>
                 {commerceState.cart.reduce((sum, item) => sum + item.qty, 0)}
               </span>
             </Link>
           )}
-          {Boolean(user && role && role !== 'customer' && role !== 'user') && (
+          {Boolean(user && role && role !== 'customer'&& role !== 'user') && (
             <>
-              {(role === 'owner' || role === 'super_admin' || role === 'admin' || role === 'pharmacy_owner' || role === 'pharmacy_manager' || role === 'pharmacist') && (
-                <Link to="/pharmacy-portal" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(207,210,157,0.42)', border: '1px solid #9C9C3E', color: '#3F3F0E', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none' }}>
-                  <UnslopIcon name="building" size={13} color="#3F3F0E" />
-                  <span>{isAr ? 'وضع الصيدلية' : 'Pharmacy'}</span>
+              {(role === 'owner'|| role === 'super_admin'|| role === 'admin'|| role === 'pharmacy_owner'|| role === 'pharmacy_manager'|| role === 'pharmacist') && (
+                <Link to="/pharmacy-portal"style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(207,210,157,0.42)', border: '1px solid #9C9C3E', color: '#3F3F0E', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none'}}>
+                  <UnslopIcon name="building"size={13} color="#3F3F0E"/>
+                  <span>{isAr ? 'وضع الصيدلية': 'Pharmacy'}</span>
                 </Link>
               )}
-              {commerceState.featureFlags.deliveryAndCourierEnabled && (role === 'owner' || role === 'super_admin' || role === 'admin' || role === 'courier') && (
-                <Link to="/courier" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: '#00707D', color: '#FFFFFF', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none' }}>
-                  <UnslopIcon name="truck" size={13} color="#FFFFFF" />
-                  <span>{isAr ? 'وضع المندوب' : 'Courier'}</span>
+              {commerceState.featureFlags.deliveryAndCourierEnabled && (role === 'owner'|| role === 'super_admin'|| role === 'admin'|| role === 'courier') && (
+                <Link to="/courier"style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: '#00707D', color: '#FFFFFF', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none'}}>
+                  <UnslopIcon name="truck"size={13} color="#FFFFFF"/>
+                  <span>{isAr ? 'وضع المندوب': 'Courier'}</span>
                 </Link>
               )}
-              {(role === 'owner' || role === 'super_admin' || role === 'admin' || role === 'pharmacy_owner' || role === 'pharmacist' || role === 'chain_owner' || role === 'warehouse_owner') && (
-                <Link to="/warehouse-portal" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(15, 118, 110, 0.16)', border: '1px solid #0F766E', color: '#0B3B33', fontSize: '0.74rem', fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap' }}>
-                  <span>{isAr ? 'مخازن الأدوية' : 'Warehouses'}</span>
-                </Link>
-              )}
-              {isPlatformAdminRole(role) && (
-                <Link to="/admin" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(255,255,255,0.72)', border: '1px solid #B9C2CF', color: '#16233A', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none' }}>
-                  <UnslopIcon name="shield" size={13} color="#16233A" />
-                  <span>{isAr ? 'لوحة الأدمن' : 'Admin'}</span>
+              {(role === 'owner'|| role === 'super_admin'|| role === 'admin'|| role === 'pharmacy_owner'|| role === 'pharmacist'|| role === 'chain_owner'|| role === 'warehouse_owner') && (
+                <Link to="/warehouse-portal"style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(15, 118, 110, 0.16)', border: '1px solid #0F766E', color: '#0B3B33', fontSize: '0.74rem', fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap'}}>
+                  <span>{isAr ? 'مخازن الأدوية': 'Warehouses'}</span>
                 </Link>
               )}
               {isPlatformAdminRole(role) && (
-                <Link to="/admin?tab=commerce_control" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: '#0E6E55', border: '1px solid #6EE7B7', color: '#FFFFFF', fontWeight: 900, fontSize: '0.76rem', textDecoration: 'none' }}>
-                  <UnslopIcon name="settings" size={13} color="#FFFFFF" />
-                  <span>{isAr ? 'التحكم في البيع والشراء' : 'Commerce control'}</span>
+                <Link to="/admin"style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(255,255,255,0.72)', border: '1px solid #B9C2CF', color: '#16233A', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none'}}>
+                  <UnslopIcon name="shield"size={13} color="#16233A"/>
+                  <span>{isAr ? 'لوحة الأدمن': 'Admin'}</span>
+                </Link>
+              )}
+              {isPlatformAdminRole(role) && (
+                <Link to="/admin?tab=commerce_control"style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: '#0E6E55', border: '1px solid #6EE7B7', color: '#FFFFFF', fontWeight: 900, fontSize: '0.76rem', textDecoration: 'none'}}>
+                  <UnslopIcon name="settings"size={13} color="#FFFFFF"/>
+                  <span>{isAr ? 'التحكم في البيع والشراء': 'Commerce control'}</span>
                 </Link>
               )}
             </>
@@ -2330,7 +2330,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <NavLink
           to="/"
           end
-          className={({ isActive }) => `dawaya-dock-item${isActive ? ' active' : ''}`}
+          className={({ isActive }) => `dawaya-dock-item${isActive ? 'active': ''}`}
         >
           <NavHomeVectorIcon size={21} />
           <span>{tr(lang, 'الرئيسية', 'Home', 'Accueil', 'Inicio')}</span>
@@ -2339,7 +2339,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <NavLink
           to="/medicines"
           className={({ isActive }) =>
-            `dawaya-dock-item${isActive || pathname.startsWith('/medicine/') ? ' active' : ''}`
+            `dawaya-dock-item${isActive || pathname.startsWith('/medicine/') ? 'active': ''}`
           }
         >
           <NavCapsuleVectorIcon size={21} />
@@ -2352,24 +2352,24 @@ export default function Layout({ children }: { children: ReactNode }) {
           onClick={() => window.dispatchEvent(new CustomEvent('dawaya:open-assistant'))}
           aria-label={tr(lang, 'افتح المساعد الصحي الذكي', 'Open the AI health assistant')}
         >
-          <Icon name="sparkles" size={20} />
+          <Icon name="sparkles"size={20} />
           <span>{tr(lang, 'المساعد', 'Assistant', 'Assistant', 'Asistente')}</span>
         </button>
 
         <NavLink
           to="/scan"
-          className={({ isActive }) => `dawaya-dock-center-scan${isActive ? ' active' : ''}`}
+          className={({ isActive }) => `dawaya-dock-center-scan${isActive ? 'active': ''}`}
           title={tr(lang, 'مسح الباركود والروشتة', 'Scan Barcode & Rx')}
         >
           <span className="dawaya-dock-scan-circle">
-            <HeroScannerVectorIcon size={24} color="#FFFFFF" />
+            <HeroScannerVectorIcon size={24} color="#FFFFFF"/>
           </span>
           <span className="dawaya-dock-scan-label">{tr(lang, 'الماسح', 'Scan', 'Scanner', 'Escanear')}</span>
         </NavLink>
 
         <NavLink
           to="/patient-dashboard"
-          className={({ isActive }) => `dawaya-dock-item${isActive ? ' active' : ''}`}
+          className={({ isActive }) => `dawaya-dock-item${isActive ? 'active': ''}`}
         >
           <NavDashboardVectorIcon size={20} />
           <span>{tr(lang, 'لوحة المريض', 'Hub', 'Patient', 'Panel')}</span>
@@ -2377,12 +2377,12 @@ export default function Layout({ children }: { children: ReactNode }) {
 
         <NavLink
           to="/clinics"
-          className={({ isActive }) => `dawaya-dock-item${isActive ? ' active' : ''}`}
+          className={({ isActive }) => `dawaya-dock-item${isActive ? 'active': ''}`}
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="17" rx="3" />
-            <path d="M12 8v8" />
-            <path d="M8 12h8" />
+          <svg width="20"height="20"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round"aria-hidden="true">
+            <rect x="3"y="4"width="18"height="17"rx="3"/>
+            <path d="M12 8v8"/>
+            <path d="M8 12h8"/>
           </svg>
           <span>{tr(lang, 'العيادات', 'Clinics', 'Cliniques', 'Clínicas')}</span>
         </NavLink>
@@ -2392,7 +2392,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           onClick={() => window.dispatchEvent(new CustomEvent('dawaya:open-sos'))}
           aria-label={tr(lang, 'طوارئ الإسعاف', 'Emergency SOS', 'Urgence', 'Emergencia')}
         >
-          <Icon name="phoneCall" size={20} />
+          <Icon name="phoneCall"size={20} />
           <span>{tr(lang, 'طوارئ', 'SOS', 'Urgence', 'SOS')}</span>
         </button>
       </nav>
@@ -2400,18 +2400,18 @@ export default function Layout({ children }: { children: ReactNode }) {
       <footer className="pro-footer">
         <div className="wrap pro-footer-grid">
           <div>
-            <div className="row" style={{ gap: '10px', marginBottom: '8px' }}>
+            <div className="row"style={{ gap: '10px', marginBottom: '8px'}}>
               <img
                 src={`${import.meta.env.BASE_URL}favicon-192.png`}
                 alt=""
                 aria-hidden="true"
-                style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, background: '#D2D1A3' }}
+                style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, background: '#D2D1A3'}}
               />
               <div>
-                <b style={{ fontSize: '1.05rem', color: '#fff' }}>{t('appName')}</b>
+                <b style={{ fontSize: '1.05rem', color: '#fff'}}>{t('appName')}</b>
               </div>
             </div>
-            <p className="small" style={{ color: '#cbd5e1', lineHeight: 1.6 }}>
+            <p className="small"style={{ color: '#cbd5e1', lineHeight: 1.6 }}>
               {tr(
                 lang,
                 'دوايا | DAWAYA — صحتك.. بذكاء أكتر: منصة رقمية شاملة للرعاية الصحية والأمان الدوائي، وقاعدة بيانات للأدوية المصرية (26,572+ مستحضر دوائي)، وتوعية بالاستخدام الرشيد للمضادات الحيوية.',
@@ -2423,7 +2423,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </div>
 
           <div>
-            <h4 style={{ color: '#fff', margin: '0 0 10px' }}>
+            <h4 style={{ color: '#fff', margin: '0 0 10px'}}>
               {tr(lang, 'الأدوات السريرية السريعة', 'Quick Clinical Tools', 'Outils Cliniques Rapides', 'Herramientas Clínicas Rápidas')}
             </h4>
             <ul className="pro-footer-links">
@@ -2437,29 +2437,29 @@ export default function Layout({ children }: { children: ReactNode }) {
           </div>
 
           <div>
-            <h4 style={{ color: '#fff', margin: '0 0 10px' }}>
+            <h4 style={{ color: '#fff', margin: '0 0 10px'}}>
               {tr(lang, 'المصادر الطبية الرسمية والطوارئ', 'Official Sources & Emergency', 'Sources Officielles & Urgences', 'Fuentes Oficiales y Emergencias')}
             </h4>
             <ul className="pro-footer-links">
               <li>
-                <a href="https://edaegypt.gov.eg" target="_blank" rel="noopener noreferrer">
+                <a href="https://edaegypt.gov.eg"target="_blank"rel="noopener noreferrer">
                   {tr(lang, 'هيئة الدواء المصرية (EDA)', 'Egyptian Drug Authority (EDA)', 'Autorité Égyptienne des Médicaments (EDA)', 'Autoridad Egipcia de Medicamentos (EDA)')} ↗
                 </a>
               </li>
               <li>
-                <a href="https://www.who.int/health-topics/antimicrobial-resistance" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.who.int/health-topics/antimicrobial-resistance"target="_blank"rel="noopener noreferrer">
                   {tr(lang, 'منظمة الصحة العالمية (WHO AMR)', 'World Health Organization (WHO)', 'Organisation Mondiale de la Santé (OMS)', 'Organización Mundial de la Salud (OMS)')} ↗
                 </a>
               </li>
               <li>
-                <a href="https://medlineplus.gov/antibiotics.html" target="_blank" rel="noopener noreferrer">
+                <a href="https://medlineplus.gov/antibiotics.html"target="_blank"rel="noopener noreferrer">
                   {tr(lang, 'المكتبة الوطنية للطب (MedlinePlus)', 'NIH MedlinePlus Drug Info', 'Bibliothèque Nationale de Médecine (MedlinePlus)', 'Biblioteca Nacional de Medicina (MedlinePlus)')} ↗
                 </a>
               </li>
-              <li style={{ marginTop: '8px' }}>
+              <li style={{ marginTop: '8px'}}>
                 <a
                   href={`tel:${emergency.number}`}
-                  style={{ color: '#fca5a5', fontWeight: 700, textDecoration: 'none' }}
+                  style={{ color: '#fca5a5', fontWeight: 700, textDecoration: 'none'}}
                 >
                   {tr(
                     lang,
@@ -2474,18 +2474,18 @@ export default function Layout({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        <div className="wrap" style={{ marginTop: '18px', paddingTop: '14px', borderTop: '1px solid rgba(255,255,255,0.12)' }}>
+        <div className="wrap"style={{ marginTop: '18px', paddingTop: '14px', borderTop: '1px solid rgba(255,255,255,0.12)'}}>
           <Disclaimer compact />
-          <div className="small" style={{ textAlign: 'center', color: 'rgba(255,255,255,0.75)', marginTop: '8px' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px', justifyContent: 'center', alignItems: 'center', marginBottom: '8px' }}>
+          <div className="small"style={{ textAlign: 'center', color: 'rgba(255,255,255,0.75)', marginTop: '8px'}}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px', justifyContent: 'center', alignItems: 'center', marginBottom: '8px'}}>
               <strong style={{ color: '#ffffff', fontWeight: 600 }}>دوايا | DAWAYA</strong>
-              <a href="mailto:albrnsmstfy279@gmail.com" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>
+              <a href="mailto:albrnsmstfy279@gmail.com"style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none'}}>
                 albrnsmstfy279@gmail.com
               </a>
-              <Link to="/terms" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>
+              <Link to="/terms"style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none'}}>
                 {tr(lang, 'شروط الاستخدام', 'Terms of Use', 'Conditions', 'Términos')}
               </Link>
-              <Link to="/privacy" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>
+              <Link to="/privacy"style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none'}}>
                 {tr(lang, 'سياسة الخصوصية', 'Privacy Policy', 'Confidentialité', 'Privacidad')}
               </Link>
             </div>

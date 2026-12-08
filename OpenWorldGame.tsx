@@ -75,7 +75,7 @@ export default function OpenWorldGame() {
   const [ready, setReady] = useState(false);
   const [progressLoaded, setProgressLoaded] = useState(false);
   const [loadedUserKey, setLoadedUserKey] = useState<string | null | undefined>(undefined);
-  const [syncStatus, setSyncStatus] = useState<'loading' | 'saved' | 'saving' | 'guest'>('loading');
+  const [syncStatus, setSyncStatus] = useState<'loading'| 'saved'| 'saving'| 'guest'>('loading');
 
   const [gameState, setGameState] = useState<OpenWorldSavedState>(createDefaultOpenWorldState);
   const gameStateRef = useRef<OpenWorldSavedState>(gameState);
@@ -103,7 +103,7 @@ export default function OpenWorldGame() {
   const showToast = useCallback((msgAr: string, msgEn: string) => {
     setToastBanner(isAr ? msgAr : msgEn);
     window.setTimeout(() => {
-      setToastBanner((prev) => (prev === (isAr ? msgAr : msgEn) ? '' : prev));
+      setToastBanner((prev) => (prev === (isAr ? msgAr : msgEn) ? '': prev));
     }, 4200);
   }, [isAr]);
 
@@ -127,7 +127,7 @@ export default function OpenWorldGame() {
     if (!target) return;
     try {
       if (!document.fullscreenElement && target.requestFullscreen) {
-        await target.requestFullscreen({ navigationUI: 'hide' } as FullscreenOptions);
+        await target.requestFullscreen({ navigationUI: 'hide'} as FullscreenOptions);
         setIsFullscreen(true);
       }
     } catch {
@@ -180,7 +180,7 @@ export default function OpenWorldGame() {
     let cancelled = false;
     setProgressLoaded(false);
     setLoadedUserKey(undefined);
-    setSyncStatus(activeUid ? 'loading' : 'guest');
+    setSyncStatus(activeUid ? 'loading': 'guest');
 
     (async () => {
       const { state } = await loadOpenWorldProgressForUser(activeUid);
@@ -194,7 +194,7 @@ export default function OpenWorldGame() {
       }
       setLoadedUserKey(activeUid);
       setProgressLoaded(true);
-      setSyncStatus(activeUid ? 'saved' : 'guest');
+      setSyncStatus(activeUid ? 'saved': 'guest');
     })();
 
     return () => {
@@ -379,7 +379,7 @@ export default function OpenWorldGame() {
       setSyncStatus('saving');
       const timer = window.setTimeout(() => {
         void saveOpenWorldProgressToCloud(activeUid, snapshot).then((ok) => {
-          setSyncStatus(ok ? 'saved' : 'saved');
+          setSyncStatus(ok ? 'saved': 'saved');
         });
       }, 450);
       return () => window.clearTimeout(timer);
@@ -503,7 +503,7 @@ export default function OpenWorldGame() {
     if (def) {
       showToast(
         `تم وضع «${def.shortLabel.ar}» في موقعك الحالي.`,
-        `Dropped "${def.shortLabel.en}" at your current position.`,
+        `Dropped "${def.shortLabel.en}"at your current position.`,
       );
     }
   }, [showToast]);
@@ -770,7 +770,7 @@ export default function OpenWorldGame() {
 
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance'});
     } catch {
       setReady(false);
       return;
@@ -806,7 +806,7 @@ export default function OpenWorldGame() {
 
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (tag === 'INPUT'|| tag === 'TEXTAREA'|| tag === 'SELECT') return;
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) {
         e.preventDefault();
       }
@@ -830,7 +830,7 @@ export default function OpenWorldGame() {
     canvas.style.touchAction = 'none';
 
     const onPointerDown = (e: PointerEvent) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.pointerType === 'mouse'&& e.button !== 0) return;
       if (!autoLandscapeTriedRef.current && e.pointerType !== 'mouse') {
         autoLandscapeTriedRef.current = true;
         void tryEnterLandscapeFullscreen();
@@ -1123,14 +1123,14 @@ export default function OpenWorldGame() {
   };
 
   return (
-    <main ref={pageRef} className="ow-page" dir={isAr ? 'rtl' : 'ltr'}>
+    <main ref={pageRef} className="ow-page"dir={isAr ? 'rtl': 'ltr'}>
       <header className="ow-header">
-        <Link to="/games" className="ow-back">
-          ← {isAr ? 'مركز الألعاب' : 'Game Center'}
+        <Link to="/games"className="ow-back">
+          ← {isAr ? 'مركز الألعاب': 'Game Center'}
         </Link>
         <div>
           <strong>
-            <Icon name="hospital" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'محاكاة مستشفى التمريض المفتوح 3D' : 'Open-World Nursing Hospital 3D'}
+            <Icon name="hospital"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'محاكاة مستشفى التمريض المفتوح 3D': 'Open-World Nursing Hospital 3D'}
           </strong>
           <span>
             {isAr
@@ -1147,8 +1147,8 @@ export default function OpenWorldGame() {
                 : 'Loading…'
               : activeUid
                 ? isAr
- ? '☁️ مزامنة سحابية'
- : '☁️ Cloud Synced'
+ ? '☁ مزامنة سحابية'
+ : '☁ Cloud Synced'
                 : isAr
  ? '💾 حفظ محلي'
  : '💾 Local Save'}
@@ -1168,7 +1168,7 @@ export default function OpenWorldGame() {
                 : 'Fullscreen Landscape'
           }
         >
-          {isFullscreen ? '⤢' : ''}{' '}
+          {isFullscreen ? '⤢': ''}{' '}
           <span>
             {isFullscreen
               ? isAr
@@ -1181,9 +1181,9 @@ export default function OpenWorldGame() {
         </button>
       </header>
 
-      <section className="ow-layout" dir="ltr">
-        <div className="ow-stage" dir="ltr">
-          <div className="ow-scene" ref={mountRef} />
+      <section className="ow-layout"dir="ltr">
+        <div className="ow-stage"dir="ltr">
+          <div className="ow-scene"ref={mountRef} />
 
           {/* Top-Left Collapsible Menu & HUD Toggle Buttons */}
           <div className="ow-top-floating-btns">
@@ -1201,7 +1201,7 @@ export default function OpenWorldGame() {
                     : 'Open mission & hospital drawer'
               }
             >
- {showGameMenu ? '✕' : '☰'}
+ {showGameMenu ? '✕': '☰'}
             </button>
             <button
               type="button"
@@ -1217,15 +1217,15 @@ export default function OpenWorldGame() {
                     : 'Hide HUD Panel'
               }
             >
-              {hudCollapsed ? (isAr ? '▼ إظهار المهام' : '▼ Show HUD') : isAr ? '▲ إخفاء' : '▲ Hide HUD'}
+              {hudCollapsed ? (isAr ? '▼ إظهار المهام': '▼ Show HUD') : isAr ? '▲ إخفاء': '▲ Hide HUD'}
             </button>
           </div>
 
           {/* Compact Collapsible In-Game HUD (Mission Objective + Minimap + Carried Inventory) */}
           {!hudCollapsed && (
             <div className="ow-hud">
-              <div className="ow-avatar" title={`Level ${gameState.level} Nurse`}>
- ‍️
+              <div className="ow-avatar"title={`Level ${gameState.level} Nurse`}>
+ ‍
                 <small>L{gameState.level}</small>
               </div>
 
@@ -1241,7 +1241,7 @@ export default function OpenWorldGame() {
                   </span>
                 </div>
                 <span className="ow-objective-line">
-                  <Icon name="star" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{activeObjective ? pick(activeObjective.title, lang) : pick(activeMission.shortScenario, lang)}
+                  <Icon name="star"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{activeObjective ? pick(activeObjective.title, lang) : pick(activeMission.shortScenario, lang)}
                 </span>
                 <div className="ow-bar">
                   <i
@@ -1256,9 +1256,9 @@ export default function OpenWorldGame() {
               </div>
 
               {/* Compact Radar Minimap showing departments & active objective pulse */}
-              <div className="ow-map" aria-hidden="true">
+              <div className="ow-map"aria-hidden="true">
                 <span></span>
-                <small>{isAr ? 'المستشفى' : 'RADAR'}</small>
+                <small>{isAr ? 'المستشفى': 'RADAR'}</small>
                 {HOSPITAL_DEPARTMENTS.slice(0, 7).map((p, i) => (
                   <i
                     key={p.id}
@@ -1285,7 +1285,7 @@ export default function OpenWorldGame() {
           {/* Carried Equipment & Quick Inventory Strip */}
           <div className="ow-inventory-hud">
             <div className="ow-carried-chip">
-              <span>{isAr ? 'في يدك:' : 'Carrying:'}</span>
+              <span>{isAr ? 'في يدك:': 'Carrying:'}</span>
               {carriedEquipmentDef ? (
                 <>
                   <b>
@@ -1296,11 +1296,11 @@ export default function OpenWorldGame() {
                     className="ow-drop-mini-btn"
                     onClick={handleDropCarriedEquipment}
                   >
-                    {isAr ? 'ترك (G)' : 'Drop (G)'}
+                    {isAr ? 'ترك (G)': 'Drop (G)'}
                   </button>
                 </>
               ) : (
-                <small>{isAr ? 'لا شيء (اقترب من معدة للتقاطها)' : 'Empty hands'}</small>
+                <small>{isAr ? 'لا شيء (اقترب من معدة للتقاطها)': 'Empty hands'}</small>
               )}
             </div>
 
@@ -1314,7 +1314,7 @@ export default function OpenWorldGame() {
                     <button
                       key={eqId}
                       type="button"
-                      className={`ow-bag-item ${active ? 'active' : ''}`}
+                      className={`ow-bag-item ${active ? 'active': ''}`}
                       onClick={() => handlePickUpEquipment(eqId)}
                       title={pick(def.name, lang)}
                     >
@@ -1329,7 +1329,7 @@ export default function OpenWorldGame() {
 
           {/* Toast Notification Banner */}
           {toastBanner && (
-            <div className="ow-toast-banner" role="status">
+            <div className="ow-toast-banner"role="status">
               {toastBanner}
             </div>
           )}
@@ -1342,15 +1342,15 @@ export default function OpenWorldGame() {
             !activeDeptDialog && (
               <div className="ow-proximity-bar">
                 <div className="ow-prox-text">
-                  {nearby.kind === 'patient' && (
+                  {nearby.kind === 'patient'&& (
                     <>
                       <b>
-                        <Icon name="hospital" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{pick(nearby.item.name, lang)} ({nearby.item.patientCode})
+                        <Icon name="hospital"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{pick(nearby.item.name, lang)} ({nearby.item.patientCode})
                       </b>
                       <small>{pick(nearby.item.roomLabel, lang)}</small>
                     </>
                   )}
-                  {nearby.kind === 'workstation' && (
+                  {nearby.kind === 'workstation'&& (
                     <>
                       <b>
                         {nearby.item.icon} {pick(nearby.item.name, lang)}
@@ -1358,15 +1358,15 @@ export default function OpenWorldGame() {
                       <small>{pick(nearby.item.promptLabel, lang)}</small>
                     </>
                   )}
-                  {nearby.kind === 'equipment' && (
+                  {nearby.kind === 'equipment'&& (
                     <>
                       <b>
                         {nearby.item.icon} {pick(nearby.item.name, lang)}
                       </b>
-                      <small>{isAr ? 'معدة طبية قابلة للالتقاط والحمل' : 'Pickable medical equipment'}</small>
+                      <small>{isAr ? 'معدة طبية قابلة للالتقاط والحمل': 'Pickable medical equipment'}</small>
                     </>
                   )}
-                  {nearby.kind === 'staff' && (
+                  {nearby.kind === 'staff'&& (
                     <>
                       <b>
                         {nearby.item.icon} {pick(nearby.item.name, lang)}
@@ -1374,7 +1374,7 @@ export default function OpenWorldGame() {
                       <small>{pick(nearby.item.roleTitle, lang)}</small>
                     </>
                   )}
-                  {nearby.kind === 'department' && (
+                  {nearby.kind === 'department'&& (
                     <>
                       <b>
                         {nearby.item.icon} {isAr ? nearby.item.ar : nearby.item.en}
@@ -1383,7 +1383,7 @@ export default function OpenWorldGame() {
                     </>
                   )}
                 </div>
-                <button type="button" className="ow-prox-action-btn" onClick={triggerInteract}>
+                <button type="button"className="ow-prox-action-btn"onClick={triggerInteract}>
                   {nearby.kind === 'equipment'
                     ? isAr
                       ? 'التقاط وحمل (E)'
@@ -1401,7 +1401,7 @@ export default function OpenWorldGame() {
 
           {!ready && (
             <div className="ow-loading">
-              {isAr ? 'جارٍ تجهيز مستشفى التمريض ثلاثي الأبعاد…' : 'Preparing 3D Nursing Hospital…'}
+              {isAr ? 'جارٍ تجهيز مستشفى التمريض ثلاثي الأبعاد…': 'Preparing 3D Nursing Hospital…'}
               <small>
                 {isAr
                   ? 'إذا لم يدعم جهازك WebGL، جرّب متصفحًا حديثًا.'
@@ -1413,15 +1413,15 @@ export default function OpenWorldGame() {
           {/* Department Info Dialog */}
           {activeDeptDialog && (
             <div className="ow-dialog">
-              <button className="ow-close" onClick={() => setActiveDeptDialog(null)}>
+              <button className="ow-close"onClick={() => setActiveDeptDialog(null)}>
                 ×
               </button>
               <b>
                 {activeDeptDialog.icon} {isAr ? activeDeptDialog.ar : activeDeptDialog.en}
               </b>
               <p>{isAr ? activeDeptDialog.fact : activeDeptDialog.factEn}</p>
-              <button className="ow-primary" onClick={() => setActiveDeptDialog(null)}>
-                {isAr ? 'متابعة المناوبة التمريضية' : 'Continue Shift'}
+              <button className="ow-primary"onClick={() => setActiveDeptDialog(null)}>
+                {isAr ? 'متابعة المناوبة التمريضية': 'Continue Shift'}
               </button>
             </div>
           )}
@@ -1500,7 +1500,7 @@ export default function OpenWorldGame() {
                 zIndex: 19,
               }}
               role="group"
-              aria-label={isAr ? 'عصا الحركة' : 'Movement joystick'}
+              aria-label={isAr ? 'عصا الحركة': 'Movement joystick'}
               onPointerDown={(e) => {
                 if (!autoLandscapeTriedRef.current && e.pointerType !== 'mouse') {
                   autoLandscapeTriedRef.current = true;
@@ -1527,7 +1527,7 @@ export default function OpenWorldGame() {
               onLostPointerCapture={stopJoystick}
             >
               <span className="ow-joystick-ring"></span>
-              <span className="ow-joystick-knob" />
+              <span className="ow-joystick-knob"/>
             </div>
 
             <div
@@ -1553,10 +1553,10 @@ export default function OpenWorldGame() {
                   className="ow-drop-btn"
                   onClick={handleDropCarriedEquipment}
                 >
-                  <Icon name="download" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /><span>{isAr ? 'ترك المعدة' : 'Drop Item'}</span>
+                  <Icon name="download"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /><span>{isAr ? 'ترك المعدة': 'Drop Item'}</span>
                 </button>
               )}
-              <button type="button" className="ow-interact" onClick={triggerInteract}>
+              <button type="button"className="ow-interact"onClick={triggerInteract}>
                 {' '}
                 <span>
                   {nearby?.kind === 'equipment'
@@ -1573,7 +1573,7 @@ export default function OpenWorldGame() {
                 </span>
               </button>
               <span className="ow-camera-tip">
-                {isAr ? 'اسحب الشاشة لتدوير الكاميرا' : 'Drag scene to look around'}
+                {isAr ? 'اسحب الشاشة لتدوير الكاميرا': 'Drag scene to look around'}
               </span>
             </div>
           </div>
@@ -1581,8 +1581,8 @@ export default function OpenWorldGame() {
 
         {/* Slide-Out / Side Panel: 8 Playable Missions, Patients Status & Hospital Navigation */}
         <aside
-          className={`ow-sidebar ${showGameMenu ? 'ow-sidebar-open' : ''}`}
-          dir={isAr ? 'rtl' : 'ltr'}
+          className={`ow-sidebar ${showGameMenu ? 'ow-sidebar-open': ''}`}
+          dir={isAr ? 'rtl': 'ltr'}
           aria-hidden={!showGameMenu && isFullscreen}
         >
           <span className="ow-kicker">3D NURSING SIMULATION • 8 MISSIONS</span>
@@ -1599,7 +1599,7 @@ export default function OpenWorldGame() {
 
           <div className="ow-mission-list">
             <h2>
-              <Icon name="star" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'المهام التمريضية الثماني (اضغط لاختيار مهمة):' : '8 Nursing Shift Missions (Tap to select):'}
+              <Icon name="star"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'المهام التمريضية الثماني (اضغط لاختيار مهمة):': '8 Nursing Shift Missions (Tap to select):'}
             </h2>
             {NURSING_SHIFT_MISSIONS.map((m) => {
               const isDone = gameState.completedMissions.includes(m.id);
@@ -1609,13 +1609,13 @@ export default function OpenWorldGame() {
                 <button
                   type="button"
                   key={m.id}
-                  className={`ow-mission-card ${isCurrent ? 'active' : ''} ${isDone ? 'done' : ''}`}
+                  className={`ow-mission-card ${isCurrent ? 'active': ''} ${isDone ? 'done': ''}`}
                   onClick={() => {
                     setGameState((prev) => ({ ...prev, activeMissionId: m.id }));
                     setShowGameMenu(false);
                   }}
                 >
- <span>{isDone ? '✅' : m.icon}</span>
+ <span>{isDone ? '✅': m.icon}</span>
                   <div>
                     <b>{pick(m.title, lang)}</b>
                     <small>{pick(m.shortScenario, lang)}</small>
@@ -1636,19 +1636,19 @@ export default function OpenWorldGame() {
 
           <div className="ow-place-list">
             {HOSPITAL_DEPARTMENTS.filter((d) => d.isBuildingShell).map((p) => (
-              <button key={p.id} type="button" onClick={() => handleDiscoverDepartment(p)}>
+              <button key={p.id} type="button"onClick={() => handleDiscoverDepartment(p)}>
                 <span className="ow-place-icon">{p.icon}</span>
                 <span>
                   <b>{isAr ? p.ar : p.en}</b>
                   <small>{isAr ? p.subtitleAr : p.subtitleEn}</small>
                 </span>
- <span>{gameState.visited.includes(p.name) ? '✓' : '›'}</span>
+ <span>{gameState.visited.includes(p.name) ? '✓': '›'}</span>
               </button>
             ))}
           </div>
 
           <div className="ow-help">
-            <b>{isAr ? 'إرشادات التحكم واللعب' : 'Controls & Gameplay'}</b>
+            <b>{isAr ? 'إرشادات التحكم واللعب': 'Controls & Gameplay'}</b>
             <p>
               {isAr
                 ? 'الكمبيوتر: WASD أو الأسهم للحركة، E للتفاعل/الالتقاط، G لترك المعدة. الهاتف: عصا الحركة على اليسار، سحب الشاشة للكاميرا، وزر التفاعل على اليمين.'
@@ -1656,23 +1656,23 @@ export default function OpenWorldGame() {
             </p>
           </div>
 
-          <button type="button" className="ow-primary ow-reset" onClick={handleResetSimulation}>
-            <Icon name="refreshCw" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'إعادة بدء المناوبة التمريضية' : 'Restart Nursing Shift'}
+          <button type="button"className="ow-primary ow-reset"onClick={handleResetSimulation}>
+            <Icon name="refreshCw"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'إعادة بدء المناوبة التمريضية': 'Restart Nursing Shift'}
           </button>
           <Link
             to="/games"
             className="ow-back"
-            style={{ display: 'block', textAlign: 'center', marginTop: '10px' }}
+            style={{ display: 'block', textAlign: 'center', marginTop: '10px'}}
           >
-            {isAr ? 'الخروج والعودة لمركز الألعاب' : 'Exit to Game Center'}
+            {isAr ? 'الخروج والعودة لمركز الألعاب': 'Exit to Game Center'}
           </Link>
         </aside>
       </section>
 
       <footer className="ow-footer">
         {isAr
- ? '⚠️ محاكاة تدريبية وتوعوية خيالية بالكامل — جميع بيانات المرضى والأشعة والتحاليل والأدوية افتراضية للتعلم فقط ولا تُستخدم للتشخيص أو العلاج الواقعي.'
- : '⚠️ Fictional educational simulation — all patient data, X-rays, lab reports, and medication orders are simulated training data and not for real clinical diagnosis.'}
+ ? '⚠ محاكاة تدريبية وتوعوية خيالية بالكامل — جميع بيانات المرضى والأشعة والتحاليل والأدوية افتراضية للتعلم فقط ولا تُستخدم للتشخيص أو العلاج الواقعي.'
+ : '⚠ Fictional educational simulation — all patient data, X-rays, lab reports, and medication orders are simulated training data and not for real clinical diagnosis.'}
       </footer>
     </main>
   );

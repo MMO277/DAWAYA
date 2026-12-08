@@ -4,7 +4,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
   gameId: 'bacteriaLab',
   route: '/bacteria-lab',
   worldPreset: 'bacteria_lab',
-  gameIcon: '🔬',
+ gameIcon: '',
   gameTitle: {
     ar: 'مختبر البكتيريا 3D (Bacteria Lab)',
     en: 'Bacteria Lab 3D',
@@ -103,7 +103,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
       accentColor: 0xffffff,
       skinColor: 0xf1c27d,
       hatType: 'pharmacist_glasses',
-      avatarEmoji: '👨‍⚕️',
+      avatarEmoji: '👨‍⚕',
       defaultGreeting: {
         ar: 'مرحباً! تقرير الحساسية (S / I / R) يساعد الفريق الطبي المختص على تضييق الطيف الدوائي (De-escalation) وحماية المضادات الحيوية الاحتياطية.',
         en: 'Welcome! Susceptibility reports (S / I / R) help qualified clinicians narrow therapy (de-escalation) and protect Reserve antibiotics.',
@@ -187,7 +187,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
           position: [-3.2, 0, -2.8],
           color: 0x0284c7,
           accentColor: 0x38bdf8,
-          iconEmoji: '🔬',
+ iconEmoji: '',
           shape: 'microscope_station',
           rewardItem: {
             id: 'clue-m1-slide',
@@ -268,7 +268,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
           position: [2.8, 0, -2.8],
           color: 0x0d9488,
           accentColor: 0x5eead4,
-          iconEmoji: '🧫',
+ iconEmoji: '',
           shape: 'agar_incubator',
           rewardItem: {
             id: 'clue-m1-radt',
@@ -283,7 +283,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
               id: 'blab_m1_c1',
               prompt: {
                 ar: 'يُظهر سجل الحاضنة للحالة الخيالية #BL-101: «الاختبار السريع للمكورات العقدية (RADT): سلبي (Negative) — مزرعة الحلق: فلورا طبيعية فقط (Normal commensal flora)». كيف يفسر المختبر وجود الفلورا الطبيعية؟',
-                en: 'The incubator log for fictional case #BL-101 shows: "Rapid Strep Test: Negative — Throat Culture: Normal commensal flora only." How is normal flora interpreted?',
+                en: 'The incubator log for fictional case #BL-101 shows: "Rapid Strep Test: Negative — Throat Culture: Normal commensal flora only."How is normal flora interpreted?',
               },
               options: [
                 {
@@ -403,7 +403,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
               id: 'm1_c2_caution',
               label: {
                 ar: 'إعطاء مضاد حيوي لمدة يومين فقط «كوقاية» رغم سلبية المزرعة',
-                en: 'Give a 2-day antibiotic course "just for prevention" despite the negative culture',
+                en: 'Give a 2-day antibiotic course "just for prevention"despite the negative culture',
               },
               nextNodeId: 'END',
               quality: 'caution',
@@ -495,7 +495,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
           position: [-3.2, 0, -2.8],
           color: 0xdb2777,
           accentColor: 0xf472b6,
-          iconEmoji: '🔬',
+ iconEmoji: '',
           shape: 'microscope_station',
           rewardItem: {
             id: 'clue-m2-gram',
@@ -572,7 +572,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
           position: [4.2, 0, 2.6],
           color: 0x059669,
           accentColor: 0x34d399,
-          iconEmoji: '📊',
+ iconEmoji: '',
           shape: 'ast_analyzer',
           rewardItem: {
             id: 'clue-m2-ast',
@@ -602,14 +602,14 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
             },
             rows: [
               {
-                antibiotic: { ar: 'أمبيسيلين (Ampicillin)', en: 'Ampicillin' },
+                antibiotic: { ar: 'أمبيسيلين (Ampicillin)', en: 'Ampicillin'},
                 awareCategory: 'Access',
                 mic: '>= 32 µg/mL',
                 result: 'R',
-                note: { ar: 'مقاوم (Resistant) — لا يُستخدم', en: 'Resistant (R) — ineffective' },
+                note: { ar: 'مقاوم (Resistant) — لا يُستخدم', en: 'Resistant (R) — ineffective'},
               },
               {
-                antibiotic: { ar: 'نيتروفورانتوين (Nitrofurantoin)', en: 'Nitrofurantoin' },
+                antibiotic: { ar: 'نيتروفورانتوين (Nitrofurantoin)', en: 'Nitrofurantoin'},
                 awareCategory: 'Access',
                 mic: '<= 16 µg/mL',
                 result: 'S',
@@ -619,7 +619,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
                 },
               },
               {
-                antibiotic: { ar: 'سيبروفلوكساسين (Ciprofloxacin)', en: 'Ciprofloxacin' },
+                antibiotic: { ar: 'سيبروفلوكساسين (Ciprofloxacin)', en: 'Ciprofloxacin'},
                 awareCategory: 'Watch',
                 mic: '0.5 µg/mL',
                 result: 'I',
@@ -629,7 +629,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
                 },
               },
               {
-                antibiotic: { ar: 'ميروبينيم (Meropenem)', en: 'Meropenem' },
+                antibiotic: { ar: 'ميروبينيم (Meropenem)', en: 'Meropenem'},
                 awareCategory: 'Reserve',
                 mic: '<= 0.25 µg/mL',
                 result: 'S',
@@ -768,7 +768,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
               id: 'm2_c2_unsafe',
               label: {
                 ar: 'يمكن لأي شخص اختيار أي دواء مكتوب أمامه حرف S من الصيدلية مباشرة دون استشارة طبيب',
-                en: 'Anyone can buy whichever drug has an "S" next to it directly over the counter without a doctor',
+                en: 'Anyone can buy whichever drug has an "S"next to it directly over the counter without a doctor',
               },
               nextNodeId: 'END',
               quality: 'unsafe',
@@ -790,7 +790,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
       },
       educationalTakeaway: {
         ar: 'حرف (S) يعني حساس للمضاد في المختبر، و(R) يعني مقاوم، لكن اختيار العلاج الحقيقي يتطلب دائماً تقييم الطبيب لحالة المريض وموقع العدوى وسجل الحساسية.',
-        en: '"S" means Susceptible in vitro and "R" means Resistant, but real treatment selection always requires a physician’s assessment of the patient, site of infection, and safety profile.',
+        en: '"S"means Susceptible in vitro and "R"means Resistant, but real treatment selection always requires a physician’s assessment of the patient, site of infection, and safety profile.',
       },
       escalationGuidance: {
         ar: 'لا تحاول أبداً اختيار أو تغيير مضاد حيوي من تلقاء نفسك بناءً على ورقة تحليل. اعرض نتيجة المزرعة دائماً على الطبيب المعالج.',
@@ -860,7 +860,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
           position: [-5.2, 0, 1.2],
           color: 0x4f46e5,
           accentColor: 0x818cf8,
-          iconEmoji: '🧪',
+ iconEmoji: '',
           shape: 'biosafety_hood',
           rewardItem: {
             id: 'clue-m3-log',
@@ -875,7 +875,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
               id: 'blab_m3_s1',
               prompt: {
                 ar: 'يُظهر سجل العينة الخيالية (#BL-103): «تم سحب العينة على عجل دون انتظار جفاف مطهر الجلد، وظهر النمو في زجاجة واحدة فقط من أصل زجاجتين بعد 48 ساعة، بينما المريض الخيالي بلا حمى وعلاماته الحيوية طبيعية تماماً». ما التفسير الأدق؟',
-                en: 'Fictional sample log #BL-103 notes: "Skin antiseptic was not allowed to dry before collection; growth appeared in only 1 of 2 bottles at 48h, while the fictional patient is afebrile with normal vitals." What does this clue suggest?',
+                en: 'Fictional sample log #BL-103 notes: "Skin antiseptic was not allowed to dry before collection; growth appeared in only 1 of 2 bottles at 48h, while the fictional patient is afebrile with normal vitals."What does this clue suggest?',
               },
               options: [
                 {
@@ -923,7 +923,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
           position: [-3.2, 0, -2.8],
           color: 0x0284c7,
           accentColor: 0x38bdf8,
-          iconEmoji: '🔬',
+ iconEmoji: '',
           shape: 'microscope_station',
           rewardItem: {
             id: 'clue-m3-skin',
@@ -1121,7 +1121,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
         ar: 'مقاومة متعددة وحوكمة المضادات',
         en: 'MDR / ESBL & Reserve Stewardship',
       },
-      badgeIcon: '🛡️',
+      badgeIcon: '🛡',
       badgeTitle: {
         ar: 'وسام كبير محققي مختبر البكتيريا',
         en: 'Master Microbiology Lab Investigator',
@@ -1147,11 +1147,11 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
           position: [4.2, 0, 2.6],
           color: 0xd97706,
           accentColor: 0xfbbf24,
-          iconEmoji: '📊',
+ iconEmoji: '',
           shape: 'ast_analyzer',
           rewardItem: {
             id: 'clue-m4-esbl',
-            icon: '🛡️',
+            icon: '🛡',
             label: {
               ar: 'تقرير #BL-104: نمط إنزيم ESBL يتطلب إشراف استشاري',
               en: 'Report #BL-104: ESBL Pattern Requiring Specialist Consult',
@@ -1177,7 +1177,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
             },
             rows: [
               {
-                antibiotic: { ar: 'سيفترياكسون (Ceftriaxone)', en: 'Ceftriaxone' },
+                antibiotic: { ar: 'سيفترياكسون (Ceftriaxone)', en: 'Ceftriaxone'},
                 awareCategory: 'Watch',
                 mic: '>= 64 µg/mL',
                 result: 'R',
@@ -1187,14 +1187,14 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
                 },
               },
               {
-                antibiotic: { ar: 'أموكسيسيلين (Amoxicillin)', en: 'Amoxicillin' },
+                antibiotic: { ar: 'أموكسيسيلين (Amoxicillin)', en: 'Amoxicillin'},
                 awareCategory: 'Access',
                 mic: '>= 32 µg/mL',
                 result: 'R',
-                note: { ar: 'مقاوم (R)', en: 'Resistant (R)' },
+                note: { ar: 'مقاوم (R)', en: 'Resistant (R)'},
               },
               {
-                antibiotic: { ar: 'إرتابينيم / ميروبينيم (Carbapenem)', en: 'Carbapenem (Specialist Managed)' },
+                antibiotic: { ar: 'إرتابينيم / ميروبينيم (Carbapenem)', en: 'Carbapenem (Specialist Managed)'},
                 awareCategory: 'Reserve',
                 mic: '<= 0.25 µg/mL',
                 result: 'S',
@@ -1262,7 +1262,7 @@ export const BACTERIA_LAB_CONFIG: Cartoon3DGameConfig = {
           position: [2.8, 0, -2.8],
           color: 0x0d9488,
           accentColor: 0x2dd4bf,
-          iconEmoji: '🧫',
+ iconEmoji: '',
           shape: 'agar_incubator',
           rewardItem: {
             id: 'clue-m4-ipc',

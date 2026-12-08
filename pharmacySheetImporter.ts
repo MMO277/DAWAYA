@@ -3,7 +3,7 @@
  *
  * Unpacks and parses pharmacy & drug-warehouse spreadsheets 100% locally inside the browser:
  * - ZERO server uploads, ZERO Firebase reads, ZERO external npm dependencies
- * - Supports `.xlsx` (native ZIP + DecompressionStream('deflate-raw') + XML) and `.csv`/`.tsv`/`.txt`
+ * - Supports `.xlsx`(native ZIP + DecompressionStream('deflate-raw') + XML) and `.csv`/`.tsv`/`.txt`
  * - Auto-detects UTF-8 vs Windows-1256 (Arabic Excel CSV) and auto-maps Arabic & English column headers
  */
 
@@ -45,7 +45,7 @@ function mapColumns(headers: string[]): Partial<Record<keyof ParsedSheetRow, num
     const h = normalizeHeader(raw);
     if (!h) return;
     // Pick the field whose alias matches this header most specifically, so "سعر الشراء"
-    // maps to the cost column and "سعر البيع" to the retail column instead of both
+    // maps to the cost column and "سعر البيع"to the retail column instead of both
     // landing on whichever field happens to be checked first.
     const best: { field: keyof ParsedSheetRow | null; weight: number } = { field: null, weight: 0 };
     (Object.keys(HEADER_ALIASES) as Array<keyof ParsedSheetRow>).forEach((field) => {
@@ -108,7 +108,7 @@ function rowsToParsed(matrix: string[][]): ParsedSheetRow[] {
 
   for (let i = 1; i < nonEmpty.length; i++) {
     const row = nonEmpty[i];
-    const get = (k: keyof ParsedSheetRow) => (colMap[k] !== undefined ? row[colMap[k] as number] || '' : '');
+    const get = (k: keyof ParsedSheetRow) => (colMap[k] !== undefined ? row[colMap[k] as number] || '': '');
     const medName = String(get('medName')).trim();
     const barcode = String(get('barcode')).trim();
     if (!medName && !barcode) continue;
@@ -131,7 +131,7 @@ function parseDelimitedText(text: string): string[][] {
   const clean = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
   const firstLine = clean.split('\n')[0] || '';
   const delim =
-    firstLine.includes('\t') ? '\t' : firstLine.split(';').length > firstLine.split(',').length ? ';' : ',';
+    firstLine.includes('\t') ? '\t': firstLine.split(';').length > firstLine.split(',').length ? ';': ',';
 
   const rows: string[][] = [];
   let row: string[] = [];
@@ -141,7 +141,7 @@ function parseDelimitedText(text: string): string[][] {
   for (let i = 0; i < clean.length; i++) {
     const ch = clean[i];
     if (inQuotes) {
-      if (ch === '"' && clean[i + 1] === '"') {
+      if (ch === '"'&& clean[i + 1] === '"') {
         cell += '"';
         i++;
       } else if (ch === '"') {
@@ -228,7 +228,7 @@ async function extractZipEntries(buf: ArrayBuffer): Promise<Map<string, string>>
     const name = decoder.decode(bytes.subarray(cdPos + 46, cdPos + 46 + nameLen));
     cdPos += 46 + nameLen + extraLen + commentLen;
 
-    if (name === 'xl/sharedStrings.xml' || name === 'xl/worksheets/sheet1.xml') {
+    if (name === 'xl/sharedStrings.xml'|| name === 'xl/worksheets/sheet1.xml') {
       const lNameLen = view.getUint16(localOffset + 26, true);
       const lExtraLen = view.getUint16(localOffset + 28, true);
       const dataStart = localOffset + 30 + lNameLen + lExtraLen;
@@ -286,7 +286,7 @@ async function parseXlsxFile(file: File): Promise<string[][]> {
       } else {
         const vNode = cNode.getElementsByTagName('v')[0];
         const rawV = vNode?.textContent || '';
-        val = type === 's' ? sharedStrings[Number(rawV)] || '' : rawV;
+        val = type === 's'? sharedStrings[Number(rawV)] || '': rawV;
       }
       rowArr[colIdx] = val.trim();
     });
@@ -336,7 +336,7 @@ export async function parseSpreadsheetFile(file: File): Promise<ParsedSheetRow[]
   return parsed.rows;
 }
 
-export function downloadPharmacyStockTemplateCsv(mode: 'pharmacy' | 'warehouse' = 'pharmacy'): void {
+export function downloadPharmacyStockTemplateCsv(mode: 'pharmacy'| 'warehouse'= 'pharmacy'): void {
   // The header matches exactly what the importer reads: no discount column, because the
   // importer does not apply a sheet discount to the shelf price.
   const header =
@@ -347,11 +347,11 @@ export function downloadPharmacyStockTemplateCsv(mode: 'pharmacy' | 'warehouse' 
     mode === 'warehouse'
       ? '\nAugmentin 1g,622100000001,115,120\nPanadol Extra,622100000002,48,250'
       : '\nAugmentin 1g,622100000001,15,2027-06-30,88,115,5,2\nPanadol Extra,622100000002,30,2027-02-15,38,48,8,3';
-  const blob = new Blob(['\uFEFF' + header + sample], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob(['\uFEFF'+ header + sample], { type: 'text/csv;charset=utf-8;'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = mode === 'warehouse' ? 'dawaya_warehouse_template.csv' : 'dawaya_pharmacy_stock_template.csv';
+  a.download = mode === 'warehouse'? 'dawaya_warehouse_template.csv': 'dawaya_pharmacy_stock_template.csv';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -362,7 +362,7 @@ export function downloadPharmacyStockTemplateCsv(mode: 'pharmacy' | 'warehouse' 
 function csvEscape(v: unknown): string {
   const s = String(v ?? '');
   if (s.includes(',') || s.includes('"') || s.includes('\n')) {
-    return '"' + s.replace(/"/g, '""') + '"';
+    return '"'+ s.replace(/"/g, '""') + '"';
   }
   return s;
 }
@@ -398,7 +398,7 @@ export function exportPharmacyStockCsv(
         .join(',')
     );
   });
-  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob(['\uFEFF'+ lines.join('\n')], { type: 'text/csv;charset=utf-8;'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -444,7 +444,7 @@ export function exportCoreDecisionPlanCsv(
         .join(',')
     );
   });
-  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob(['\uFEFF'+ lines.join('\n')], { type: 'text/csv;charset=utf-8;'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

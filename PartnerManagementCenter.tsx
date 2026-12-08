@@ -36,8 +36,8 @@ import {
   PartnerMedicationMappingModal,
 } from './PartnerBranchAndCategoryModals';
 
-type CenterSubTab = 'partners_list' | 'pharmacy_applications' | 'franchise_financials' | 'dynamic_geography' | 'orders_queue' | 'audit_history';
-type SortKey = 'recent' | 'priority' | 'name' | 'branches';
+type CenterSubTab = 'partners_list'| 'pharmacy_applications'| 'franchise_financials'| 'dynamic_geography'| 'orders_queue'| 'audit_history';
+type SortKey = 'recent'| 'priority'| 'name'| 'branches';
 
 export default function PartnerManagementCenter({
   adminUid,
@@ -123,16 +123,16 @@ export default function PartnerManagementCenter({
       active: adminPartners.filter((p) => p.partnershipStatus === 'active').length,
       inactive: adminPartners.filter((p) => p.partnershipStatus === 'inactive').length,
       pending: adminPartners.filter(
-        (p) => p.partnershipStatus === 'pending' || p.partnershipStatus === 'draft'
+        (p) => p.partnershipStatus === 'pending'|| p.partnershipStatus === 'draft'
       ).length,
       verified: adminPartners.filter((p) => p.verificationStatus === 'verified').length,
       suspended: adminPartners.filter(
-        (p) => p.partnershipStatus === 'suspended' || p.visibility?.temporarilySuspended
+        (p) => p.partnershipStatus === 'suspended'|| p.visibility?.temporarilySuspended
       ).length,
       activeIntegrations: adminPartners.filter(
         (p) =>
-          p.apiIntegrationStatus === 'active_healthy' ||
-          p.apiIntegrationStatus === 'external_link_only' ||
+          p.apiIntegrationStatus === 'active_healthy'||
+          p.apiIntegrationStatus === 'external_link_only'||
           Boolean(p.externalOrderingUrl)
       ).length,
       recentlyAdded: adminPartners.filter((p) => {
@@ -148,11 +148,11 @@ export default function PartnerManagementCenter({
   const filteredPartners = useMemo(() => {
     const q = searchQ.toLowerCase().trim();
     const list = adminPartners.filter((p) => {
-      if (statusFilter !== 'all' && p.partnershipStatus !== statusFilter) return false;
-      if (pubFilter !== 'all' && p.publicationStatus !== pubFilter) return false;
-      if (catFilter !== 'all' && p.categoryId !== catFilter) return false;
+      if (statusFilter !== 'all'&& p.partnershipStatus !== statusFilter) return false;
+      if (pubFilter !== 'all'&& p.publicationStatus !== pubFilter) return false;
+      if (catFilter !== 'all'&& p.categoryId !== catFilter) return false;
       if (
-        govFilter !== 'all' &&
+        govFilter !== 'all'&&
         !p.supportedGovernorates.includes(govFilter) &&
         !branches.some((b) => b.partnerId === p.id && b.governorateId === govFilter)
       ) {
@@ -216,7 +216,7 @@ export default function PartnerManagementCenter({
   const handleQuickPublishToggle = async (p: PartnerFullAdminRecord) => {
     if (!permissions.canPublishOrHide) return;
     const isCurrentlyPublished =
-      p.publicationStatus === 'published' && p.visibility.showOnWebsite;
+      p.publicationStatus === 'published'&& p.visibility.showOnWebsite;
 
     if (!isCurrentlyPublished) {
       // Publish & Make Visible
@@ -241,7 +241,7 @@ export default function PartnerManagementCenter({
       );
       showToast(
         isAr
-          ?`تم نشر (${p.nameAr}) وأصبح مرئياً للجمهور فوراً.`          :`Published (${p.nameEn}) live.`      );
+          ?`تم نشر (${p.nameAr}) وأصبح مرئياً للجمهور فوراً.`:`Published (${p.nameEn}) live.`);
     } else {
       // Hide from Public Website
       await updatePartnerQuickState(
@@ -261,7 +261,7 @@ export default function PartnerManagementCenter({
       );
       showToast(
         isAr
-          ?`تم إخفاء (${p.nameAr}) من الموقع العام مع الاحتفاظ ببياناته.`          :`Hidden (${p.nameEn}) from public view.`      );
+          ?`تم إخفاء (${p.nameAr}) من الموقع العام مع الاحتفاظ ببياناته.`:`Hidden (${p.nameEn}) from public view.`);
     }
     await loadAll();
   };
@@ -269,7 +269,7 @@ export default function PartnerManagementCenter({
   const handleQuickActivateToggle = async (p: PartnerFullAdminRecord) => {
     if (!permissions.canPublishOrHide) return;
     const isAct = p.partnershipStatus === 'active';
-    const nextStatus: PartnershipStatus = isAct ? 'inactive' : 'active';
+    const nextStatus: PartnershipStatus = isAct ? 'inactive': 'active';
     await updatePartnerQuickState(
       p.id,
       {
@@ -278,11 +278,11 @@ export default function PartnerManagementCenter({
       },
       adminUid,
       adminRole,
-      isAct ? 'partner_deactivated' : 'partner_activated',
+      isAct ? 'partner_deactivated': 'partner_activated',
       isAct
         ? `تم تعطيل الشريك (${p.nameAr}) مؤقتاً دون حذف سجلاته`
         : `تم تنشيط حالة الشراكة لـ (${p.nameAr})`,
-      isAct ? `Deactivated partner (${p.nameEn})` : `Activated partner (${p.nameEn})`
+      isAct ? `Deactivated partner (${p.nameEn})`: `Activated partner (${p.nameEn})`
     );
     showToast(
       isAr
@@ -316,8 +316,8 @@ export default function PartnerManagementCenter({
     showToast(
       nextVal
         ? isAr
-          ?`يظهر (${p.nameAr}) الآن في نتائج بحث الأدوية.`          :`Shown in medication search.`        : isAr
-        ?`تم إخفاء (${p.nameAr}) من بحث الأدوية مع الحفاظ على ملفه العام.`        :`Hidden from medication search.`    );
+          ?`يظهر (${p.nameAr}) الآن في نتائج بحث الأدوية.`:`Shown in medication search.`: isAr
+        ?`تم إخفاء (${p.nameAr}) من بحث الأدوية مع الحفاظ على ملفه العام.`:`Hidden from medication search.`);
     await loadAll();
   };
 
@@ -371,7 +371,7 @@ export default function PartnerManagementCenter({
   };
 
   return (
-    <section className="stack" style={{ gap: '16px', marginTop: '8px' }}>
+    <section className="stack"style={{ gap: '16px', marginTop: '8px'}}>
       {/* Top Banner & Action Bar */}
       <div
         className="card"
@@ -384,7 +384,7 @@ export default function PartnerManagementCenter({
       >
         <div
           className="row wrapRow"
-          style={{ justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}
+          style={{ justifyContent: 'space-between', alignItems: 'center', gap: '12px'}}
         >
           <div>
             <span
@@ -398,17 +398,17 @@ export default function PartnerManagementCenter({
             >
                {tr(lang,'مركز إدارة الشركاء وشبكة الصيدليات الموحد','Partner Management & Pharmacy Network Center')}
             </span>
-            <h2 style={{ margin: '6px 0 4px', color: '#ffffff', fontSize: '1.4rem' }}>
+            <h2 style={{ margin: '6px 0 4px', color: '#ffffff', fontSize: '1.4rem'}}>
               {tr(lang, 'إدارة الشركاء (Partner Management)', 'Partner Management')}
             </h2>
-            <p className="small" style={{ margin: 0, color: '#cbd5e1', maxWidth: '68ch' }}>
+            <p className="small"style={{ margin: 0, color: '#cbd5e1', maxWidth: '68ch'}}>
               {isAr
                 ? 'أضف وعدّل وانشر أو أخفِ أي صيدلية أو شريك صحي مباشرة من هاتفك الأندرويد أو المتصفح مع تحديث لحظي في Firebase Firestore دون الحاجة لتعديل الكود أو إعادة النشر.'
                 : 'Dynamically add, edit, publish, hide, or configure partners, branches, and medication mappings in real time via Firestore—no code changes or redeployment required.'}
             </p>
           </div>
 
-          <div className="row wrapRow" style={{ gap: '8px' }}>
+          <div className="row wrapRow"style={{ gap: '8px'}}>
             {permissions.canCreateDraft && (
               <button
                 type="button"
@@ -427,7 +427,7 @@ export default function PartnerManagementCenter({
               <button
                 type="button"
                 className="btn ghost"
-                style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.35)' }}
+                style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.35)'}}
                 onClick={() => setShowCategoryManager(true)}
               >
                  {isAr ?`فئات الشركاء (${categories.length})`:`Categories (${categories.length})`}
@@ -437,7 +437,7 @@ export default function PartnerManagementCenter({
             <Link
               to="/partners"
               className="btn ghost"
-              style={{ color: '#5eead4', borderColor: 'rgba(94, 234, 212, 0.4)' }}
+              style={{ color: '#5eead4', borderColor: 'rgba(94, 234, 212, 0.4)'}}
             >
                {isAr ?'فتح دليل الشركاء العام ↗':'Public Directory ↗'}
             </Link>
@@ -487,7 +487,7 @@ export default function PartnerManagementCenter({
             labelEn: 'Inactive Partners',
             val: kpis.inactive,
             color: '#64748b',
-            icon: '⏸️',
+            icon: '⏸',
           },
           {
             labelAr: 'قيد المراجعة / مسودة',
@@ -501,7 +501,7 @@ export default function PartnerManagementCenter({
             labelEn: 'Verified Partners',
             val: kpis.verified,
             color: '#0d9488',
-            icon: '🛡️',
+            icon: '🛡',
           },
           {
             labelAr: 'موقوفون مؤقتاً',
@@ -537,7 +537,7 @@ export default function PartnerManagementCenter({
             <div style={{ fontSize: '1.45rem', fontWeight: 800, color: item.color }}>
               {item.icon} {item.val}
             </div>
-            <div className="small muted" style={{ marginTop: '2px', fontWeight: 600 }}>
+            <div className="small muted"style={{ marginTop: '2px', fontWeight: 600 }}>
               {isAr ? item.labelAr : item.labelEn}
             </div>
           </div>
@@ -545,10 +545,10 @@ export default function PartnerManagementCenter({
       </div>
 
       {/* Sub-navigation Tabs: Partners List | Orders Queue | Audit Log */}
-      <div className="row wrapRow" style={{ gap: '8px', borderBottom: '1px solid var(--line)', paddingBottom: '10px' }}>
+      <div className="row wrapRow"style={{ gap: '8px', borderBottom: '1px solid var(--line)', paddingBottom: '10px'}}>
         <button
           type="button"
-          className={`btn small ${subTab === 'partners_list' ? '' : 'ghost'}`}
+          className={`btn small ${subTab === 'partners_list'? '': 'ghost'}`}
           onClick={() => setSubTab('partners_list')}
         >
            {isAr ?`قائمة الشركاء والتحكم السريع (${adminPartners.length})`:`Partners & Quick Controls (${adminPartners.length})`}
@@ -556,31 +556,31 @@ export default function PartnerManagementCenter({
 
         <button
           type="button"
-          className={`btn small ${subTab === 'pharmacy_applications' ? '' : 'ghost'}`}
+          className={`btn small ${subTab === 'pharmacy_applications'? '': 'ghost'}`}
           onClick={() => setSubTab('pharmacy_applications')}
         >
-          {isAr ? `طلبات تراخيص الصيدليات (${pharmacyApps.length})` : `Pharmacy Applications (${pharmacyApps.length})`}
+          {isAr ? `طلبات تراخيص الصيدليات (${pharmacyApps.length})`: `Pharmacy Applications (${pharmacyApps.length})`}
         </button>
 
         <button
           type="button"
-          className={`btn small ${subTab === 'franchise_financials' ? '' : 'ghost'}`}
+          className={`btn small ${subTab === 'franchise_financials'? '': 'ghost'}`}
           onClick={() => setSubTab('franchise_financials')}
         >
-          {isAr ? `إدارة الفرنشايز والماليات (${franchiseContracts.length})` : `Franchise & Financials (${franchiseContracts.length})`}
+          {isAr ? `إدارة الفرنشايز والماليات (${franchiseContracts.length})`: `Franchise & Financials (${franchiseContracts.length})`}
         </button>
 
         <button
           type="button"
-          className={`btn small ${subTab === 'dynamic_geography' ? '' : 'ghost'}`}
+          className={`btn small ${subTab === 'dynamic_geography'? '': 'ghost'}`}
           onClick={() => setSubTab('dynamic_geography')}
         >
-          {isAr ? `الإدارة الجغرافية الديناميكية (${dynamicGovernorates.length})` : `Dynamic Geography (${dynamicGovernorates.length})`}
+          {isAr ? `الإدارة الجغرافية الديناميكية (${dynamicGovernorates.length})`: `Dynamic Geography (${dynamicGovernorates.length})`}
         </button>
 
         <button
           type="button"
-          className={`btn small ${subTab === 'orders_queue' ? '' : 'ghost'}`}
+          className={`btn small ${subTab === 'orders_queue'? '': 'ghost'}`}
           onClick={() => setSubTab('orders_queue')}
         >
            {isAr ?`طلبات الصرف والمتابعة (${orders.length})`:`Orders & Tracking (${orders.length})`}
@@ -589,7 +589,7 @@ export default function PartnerManagementCenter({
         {permissions.canViewAuditLogs && (
           <button
             type="button"
-            className={`btn small ${subTab === 'audit_history' ? '' : 'ghost'}`}
+            className={`btn small ${subTab === 'audit_history'? '': 'ghost'}`}
             onClick={() => setSubTab('audit_history')}
           >
              {isAr ?`سجل التدقيق والتغييرات (${auditLogs.length})`:`Audit Log (${auditLogs.length})`}
@@ -600,10 +600,10 @@ export default function PartnerManagementCenter({
       {/* ==================================================================== */}
       {/* SUB-TAB 1: PARTNERS LIST, FILTERS & QUICK CONTROLS */}
       {/* ==================================================================== */}
-      {subTab === 'partners_list' && (
-        <div className="stack" style={{ gap: '14px' }}>
+      {subTab === 'partners_list'&& (
+        <div className="stack"style={{ gap: '14px'}}>
           {/* Search & Filters Card */}
-          <div className="card stack" style={{ padding: '14px', gap: '10px' }}>
+          <div className="card stack"style={{ padding: '14px', gap: '10px'}}>
             <div
               style={{
                 display: 'grid',
@@ -611,7 +611,7 @@ export default function PartnerManagementCenter({
                 gap: '10px',
               }}
             >
-              <div style={{ gridColumn: '1 / -1' }}>
+              <div style={{ gridColumn: '1 / -1'}}>
                 <input
                   type="search"
                   className="input"
@@ -622,13 +622,13 @@ export default function PartnerManagementCenter({
                   }}
                   placeholder={
                     isAr
-                      ?'ابحث باسم الشريك (عربي/إنجليزي)، الهاتف، الخط الساخن، أو مسؤول التواصل...'                      :'Search by partner name, phone, hotline, or contact person...'                  }
+                      ?'ابحث باسم الشريك (عربي/إنجليزي)، الهاتف، الخط الساخن، أو مسؤول التواصل...':'Search by partner name, phone, hotline, or contact person...'}
                 />
               </div>
 
               <div>
-                <label className="small muted" style={{ display: 'block', marginBottom: '2px' }}>
-                  {isAr ? 'حالة الشراكة:' : 'Partnership Status:'}
+                <label className="small muted"style={{ display: 'block', marginBottom: '2px'}}>
+                  {isAr ? 'حالة الشراكة:': 'Partnership Status:'}
                 </label>
                 <SmartNativeSelect
                   className="input"
@@ -638,7 +638,7 @@ export default function PartnerManagementCenter({
                     setPage(1);
                   }}
                 >
-                  <option value="all">{isAr ? 'الكل' : 'All Statuses'}</option>
+                  <option value="all">{isAr ? 'الكل': 'All Statuses'}</option>
                   {(Object.keys(PARTNERSHIP_STATUS_LABELS) as PartnershipStatus[]).map((s) => (
                     <option key={s} value={s}>
                       {isAr ? PARTNERSHIP_STATUS_LABELS[s].ar : PARTNERSHIP_STATUS_LABELS[s].en}
@@ -648,8 +648,8 @@ export default function PartnerManagementCenter({
               </div>
 
               <div>
-                <label className="small muted" style={{ display: 'block', marginBottom: '2px' }}>
-                  {isAr ? 'حالة النشر للجمهور:' : 'Publication Status:'}
+                <label className="small muted"style={{ display: 'block', marginBottom: '2px'}}>
+                  {isAr ? 'حالة النشر للجمهور:': 'Publication Status:'}
                 </label>
                 <SmartNativeSelect
                   className="input"
@@ -659,7 +659,7 @@ export default function PartnerManagementCenter({
                     setPage(1);
                   }}
                 >
-                  <option value="all">{isAr ? 'الكل' : 'All'}</option>
+                  <option value="all">{isAr ? 'الكل': 'All'}</option>
                   {(Object.keys(PUBLICATION_STATUS_LABELS) as PublicationStatus[]).map((ps) => (
                     <option key={ps} value={ps}>
                       {isAr ? PUBLICATION_STATUS_LABELS[ps].ar : PUBLICATION_STATUS_LABELS[ps].en}
@@ -669,8 +669,8 @@ export default function PartnerManagementCenter({
               </div>
 
               <div>
-                <label className="small muted" style={{ display: 'block', marginBottom: '2px' }}>
-                  {isAr ? 'الفئة:' : 'Category:'}
+                <label className="small muted"style={{ display: 'block', marginBottom: '2px'}}>
+                  {isAr ? 'الفئة:': 'Category:'}
                 </label>
                 <SmartNativeSelect
                   className="input"
@@ -680,7 +680,7 @@ export default function PartnerManagementCenter({
                     setPage(1);
                   }}
                 >
-                  <option value="all">{isAr ? 'كل الفئات' : 'All Categories'}</option>
+                  <option value="all">{isAr ? 'كل الفئات': 'All Categories'}</option>
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.icon} {isAr ? c.nameAr : c.nameEn}
@@ -690,8 +690,8 @@ export default function PartnerManagementCenter({
               </div>
 
               <div>
-                <label className="small muted" style={{ display: 'block', marginBottom: '2px' }}>
-                  {isAr ? 'المحافظة:' : 'Governorate:'}
+                <label className="small muted"style={{ display: 'block', marginBottom: '2px'}}>
+                  {isAr ? 'المحافظة:': 'Governorate:'}
                 </label>
                 <SmartNativeSelect
                   className="input"
@@ -701,7 +701,7 @@ export default function PartnerManagementCenter({
                     setPage(1);
                   }}
                 >
-                  <option value="all">{isAr ? 'كل المحافظات' : 'All Governorates'}</option>
+                  <option value="all">{isAr ? 'كل المحافظات': 'All Governorates'}</option>
                   {EGYPTIAN_GOVERNORATES.map((g) => (
                     <option key={g.id} value={g.id}>
                       {isAr ? g.nameAr : g.nameEn}
@@ -711,36 +711,36 @@ export default function PartnerManagementCenter({
               </div>
 
               <div>
-                <label className="small muted" style={{ display: 'block', marginBottom: '2px' }}>
-                  {isAr ? 'ترتيب حسب:' : 'Sort By:'}
+                <label className="small muted"style={{ display: 'block', marginBottom: '2px'}}>
+                  {isAr ? 'ترتيب حسب:': 'Sort By:'}
                 </label>
                 <SmartNativeSelect
                   className="input"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortKey)}
                 >
-                  <option value="recent">{isAr ? 'الأحدث تعديلاً' : 'Recently Updated'}</option>
-                  <option value="priority">{isAr ? 'أولوية العرض الرقمية' : 'Display Priority'}</option>
-                  <option value="name">{isAr ? 'الاسم أبجدياً' : 'Name (A-Z)'}</option>
-                  <option value="branches">{isAr ? 'عدد الفروع' : 'Branch Count'}</option>
+                  <option value="recent">{isAr ? 'الأحدث تعديلاً': 'Recently Updated'}</option>
+                  <option value="priority">{isAr ? 'أولوية العرض الرقمية': 'Display Priority'}</option>
+                  <option value="name">{isAr ? 'الاسم أبجدياً': 'Name (A-Z)'}</option>
+                  <option value="branches">{isAr ? 'عدد الفروع': 'Branch Count'}</option>
                 </SmartNativeSelect>
               </div>
             </div>
           </div>
 
           {loading ? (
-            <div className="card center" style={{ padding: '24px' }}>
-              {isAr ? 'جارٍ تحميل بيانات الشركاء...' : 'Loading partners...'}
+            <div className="card center"style={{ padding: '24px'}}>
+              {isAr ? 'جارٍ تحميل بيانات الشركاء...': 'Loading partners...'}
             </div>
           ) : paginatedPartners.length === 0 ? (
-            <div className="card center stack" style={{ padding: '32px 20px', alignItems: 'center' }}>
+            <div className="card center stack"style={{ padding: '32px 20px', alignItems: 'center'}}>
               <div style={{ fontSize:'2.4rem'}}></div>
               <h3 style={{ margin: 0 }}>
                 {isAr
                   ? 'لا يوجد شركاء مسجلون يطابقون البحث الحالي'
                   : 'No partners match the current filter'}
               </h3>
-              <p className="small muted" style={{ maxWidth: '52ch', margin: 0 }}>
+              <p className="small muted"style={{ maxWidth: '52ch', margin: 0 }}>
                 {isAr
                   ? 'التزاماً بمعاييرك: لم نقم بوضع أي شركات أو صيدليات وهمية مدمجة في الكود. يمكنك الآن إضافة أول شريك أو صيدلية لك مباشرة بالضغط على الزر أدناه.'
                   : 'Zero hardcoded partners: Click the button below to add your first pharmacy or healthcare partner dynamically.'}
@@ -749,7 +749,7 @@ export default function PartnerManagementCenter({
                 <button
                   type="button"
                   className="btn"
-                  style={{ marginTop: '8px', background: '#0d9488' }}
+                  style={{ marginTop: '8px', background: '#0d9488'}}
                   onClick={() => {
                     setEditingPartner(null);
                     setIsCreatingNew(true);
@@ -760,7 +760,7 @@ export default function PartnerManagementCenter({
               )}
             </div>
           ) : (
-            <div className="stack" style={{ gap: '12px' }}>
+            <div className="stack"style={{ gap: '12px'}}>
               {paginatedPartners.map((p) => {
                 const cat = categories.find((c) => c.id === p.categoryId);
                 const pBranches = branches.filter((b) => b.partnerId === p.id);
@@ -792,9 +792,9 @@ export default function PartnerManagementCenter({
                     {/* Top Row: Partner Info + Status Badges */}
                     <div
                       className="row wrapRow"
-                      style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}
+                      style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px'}}
                     >
-                      <div className="row" style={{ gap: '12px', alignItems: 'center' }}>
+                      <div className="row"style={{ gap: '12px', alignItems: 'center'}}>
                         <div
                           style={{
                             width: '48px',
@@ -814,30 +814,30 @@ export default function PartnerManagementCenter({
                             <img
                               src={p.logoUrl}
                               alt={p.nameAr}
-                              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                              style={{ width: '100%', height: '100%', objectFit: 'contain'}}
                             />
                           ) : (
-                            <span>{cat?.icon || '🏥'}</span>
+ <span>{cat?.icon || ''}</span>
                           )}
                         </div>
                         <div>
-                          <div className="row wrapRow" style={{ gap: '8px', alignItems: 'center' }}>
-                            <h3 style={{ margin: 0, fontSize: '1.1rem' }}>
+                          <div className="row wrapRow"style={{ gap: '8px', alignItems: 'center'}}>
+                            <h3 style={{ margin: 0, fontSize: '1.1rem'}}>
                               {isAr ? p.nameAr : p.nameEn}
                             </h3>
                             <span
                               className="badge"
                               style={{
-                                background: isLiveVisible ? '#dcfce7' : '#f1f5f9',
-                                color: isLiveVisible ? '#166534' : '#475569',
+                                background: isLiveVisible ? '#dcfce7': '#f1f5f9',
+                                color: isLiveVisible ? '#166534': '#475569',
                                 fontWeight: 800,
                                 fontSize: '0.75rem',
                               }}
                             >
                               {isLiveVisible
                                 ? isAr
-                                  ?'ظاهر للجمهور الآن'                                  :'Live on Website'                                : isAr
-                                ?'مخفي / مسودة غير منشورة'                                :'Hidden / Draft'}
+                                  ?'ظاهر للجمهور الآن':'Live on Website': isAr
+                                ?'مخفي / مسودة غير منشورة':'Hidden / Draft'}
                             </span>
                           </div>
                           <div className="small muted">
@@ -848,7 +848,7 @@ export default function PartnerManagementCenter({
                       </div>
 
                       {/* Independent Status Pills */}
-                      <div className="row wrapRow" style={{ gap: '6px' }}>
+                      <div className="row wrapRow"style={{ gap: '6px'}}>
                         <span
                           className="badge"
                           style={{
@@ -897,7 +897,7 @@ export default function PartnerManagementCenter({
                         <b> {isAr ?'التغطية الجغرافية:':'Coverage:'} </b>
                         <span>
                           {p.supportedGovernorates.length > 0
-                            ? `${p.supportedGovernorates.length} ${isAr ? 'محافظات' : 'governorates'}`
+                            ? `${p.supportedGovernorates.length} ${isAr ? 'محافظات': 'governorates'}`
                             : isAr
                             ? 'غير محدد'
                             : 'None'}
@@ -907,7 +907,7 @@ export default function PartnerManagementCenter({
                       <div>
                         <b> {isAr ?'الفروع:':'Branches:'} </b>
                         <span>
-                          {pubBranchesCount} {isAr ? 'منشور من إجمالي' : 'published of'}{' '}
+                          {pubBranchesCount} {isAr ? 'منشور من إجمالي': 'published of'}{' '}
                           {pBranches.length}
                         </span>
                       </div>
@@ -916,7 +916,7 @@ export default function PartnerManagementCenter({
                         <b> {isAr ?'بحث الأدوية:':'Med Search:'} </b>
                         <span
                           style={{
-                            color: p.visibility.showInMedicationSearch ? '#15803d' : '#b45309',
+                            color: p.visibility.showInMedicationSearch ? '#15803d': '#b45309',
                             fontWeight: 700,
                           }}
                         >
@@ -930,7 +930,7 @@ export default function PartnerManagementCenter({
                         </span>
                       </div>
 
-                      <div className="row" style={{ gap: '6px', alignItems: 'center' }}>
+                      <div className="row"style={{ gap: '6px', alignItems: 'center'}}>
                         <b> {isAr ?'الأولوية:':'Priority:'}</b>
                         <input
                           type="number"
@@ -945,7 +945,7 @@ export default function PartnerManagementCenter({
                             borderRadius: '6px',
                             border: '1px solid var(--line)',
                           }}
-                          title={isAr ? 'الأصغر يظهر أولاً' : 'Lower number appears first'}
+                          title={isAr ? 'الأصغر يظهر أولاً': 'Lower number appears first'}
                         />
                       </div>
                     </div>
@@ -953,23 +953,23 @@ export default function PartnerManagementCenter({
                     {/* Bottom Action Buttons (Mobile-Friendly Touch Targets) */}
                     <div
                       className="row wrapRow"
-                      style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}
+                      style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}
                     >
-                      <div className="row wrapRow" style={{ gap: '6px' }}>
+                      <div className="row wrapRow"style={{ gap: '6px'}}>
                         {permissions.canPublishOrHide && (
                           <button
                             type="button"
                             className="btn small"
                             style={{
-                              background: isLiveVisible ? '#f59e0b' : '#16a34a',
+                              background: isLiveVisible ? '#f59e0b': '#16a34a',
                               color: '#fff',
                             }}
                             onClick={() => handleQuickPublishToggle(p)}
                           >
                             {isLiveVisible
                               ? isAr
-                                ?'إخفاء من الموقع العام'                                :'Hide from Public'                              : isAr
-                              ?'نشر وإظهار للجمهور الآن'                              :'Publish Live Now'}
+                                ?'إخفاء من الموقع العام':'Hide from Public': isAr
+                              ?'نشر وإظهار للجمهور الآن':'Publish Live Now'}
                           </button>
                         )}
 
@@ -981,8 +981,8 @@ export default function PartnerManagementCenter({
                           >
                             {p.visibility.showInMedicationSearch
                               ? isAr
-                                ?'إخفاء من بحث الأدوية فقط'                                :'Hide from Med Search'                              : isAr
-                              ?'إظهار في بحث الأدوية'                              :'Show in Med Search'}
+                                ?'إخفاء من بحث الأدوية فقط':'Hide from Med Search': isAr
+                              ?'إظهار في بحث الأدوية':'Show in Med Search'}
                           </button>
                         )}
 
@@ -994,13 +994,13 @@ export default function PartnerManagementCenter({
                           >
                             {p.partnershipStatus === 'active'
                               ? isAr
-                                ?'⏸ تعطيل مؤقت'                                :'⏸ Deactivate'                              : isAr
-                              ?'▶ تنشيط الشراكة'                              :'▶ Activate'}
+                                ?'⏸ تعطيل مؤقت':'⏸ Deactivate': isAr
+                              ?'▶ تنشيط الشراكة':'▶ Activate'}
                           </button>
                         )}
                       </div>
 
-                      <div className="row wrapRow" style={{ gap: '6px' }}>
+                      <div className="row wrapRow"style={{ gap: '6px'}}>
                         <button
                           type="button"
                           className="btn ghost small"
@@ -1021,7 +1021,7 @@ export default function PartnerManagementCenter({
                           <button
                             type="button"
                             className="btn small"
-                            style={{ background: '#0284c7' }}
+                            style={{ background: '#0284c7'}}
                             onClick={() => {
                               setEditingPartner(p);
                               setIsCreatingNew(false);
@@ -1031,7 +1031,7 @@ export default function PartnerManagementCenter({
                           </button>
                         )}
 
-                        {permissions.canDeleteOrArchive && p.partnershipStatus !== 'archived' && (
+                        {permissions.canDeleteOrArchive && p.partnershipStatus !== 'archived'&& (
                           <button
                             type="button"
                             className="btn small danger"
@@ -1048,16 +1048,16 @@ export default function PartnerManagementCenter({
 
               {/* Pagination */}
               {totalPages > 1 && (
-                <div className="row" style={{ justifyContent: 'center', gap: '10px', marginTop: '8px' }}>
+                <div className="row"style={{ justifyContent: 'center', gap: '10px', marginTop: '8px'}}>
                   <button
                     type="button"
                     className="btn ghost small"
                     disabled={page <= 1}
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                   >
-                    {isAr ? '→ السابق' : '← Previous'}
+                    {isAr ? '→ السابق': '← Previous'}
                   </button>
-                  <span className="small" style={{ alignSelf: 'center', fontWeight: 700 }}>
+                  <span className="small"style={{ alignSelf: 'center', fontWeight: 700 }}>
                     {page} / {totalPages}
                   </span>
                   <button
@@ -1066,7 +1066,7 @@ export default function PartnerManagementCenter({
                     disabled={page >= totalPages}
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                   >
-                    {isAr ? 'التالي ←' : 'Next →'}
+                    {isAr ? 'التالي ←': 'Next →'}
                   </button>
                 </div>
               )}
@@ -1078,7 +1078,7 @@ export default function PartnerManagementCenter({
       {/* ==================================================================== */}
       {/* SUB-TAB 2: ORDERS & PRESCRIPTION REVIEW QUEUE */}
       {/* ==================================================================== */}
-      {subTab === 'orders_queue' && (
+      {subTab === 'orders_queue'&& (
         <div className="card stack">
           <h3> {isAr ?'متابعة طلبات الصرف ومراجعة الوصفات الطبية':'Partner Orders & Prescription Tracking'}</h3>
           {orders.length === 0 ? (
@@ -1092,11 +1092,11 @@ export default function PartnerManagementCenter({
               <table className="tbl small">
                 <thead>
                   <tr>
-                    <th>{isAr ? 'رقم الطلب' : 'Order #'}</th>
-                    <th>{isAr ? 'الدواء' : 'Medication'}</th>
-                    <th>{isAr ? 'الصيدلية / الشريك' : 'Partner'}</th>
-                    <th>{isAr ? 'بيانات المريض والروشتة' : 'Patient & Rx'}</th>
-                    <th>{isAr ? 'الحالة' : 'Status'}</th>
+                    <th>{isAr ? 'رقم الطلب': 'Order #'}</th>
+                    <th>{isAr ? 'الدواء': 'Medication'}</th>
+                    <th>{isAr ? 'الصيدلية / الشريك': 'Partner'}</th>
+                    <th>{isAr ? 'بيانات المريض والروشتة': 'Patient & Rx'}</th>
+                    <th>{isAr ? 'الحالة': 'Status'}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1108,7 +1108,7 @@ export default function PartnerManagementCenter({
                       </td>
                       <td>
                         <b>{isAr ? ord.medicationNameAr : ord.medicationNameEn}</b>
-                        <div className="small muted" dir="ltr">
+                        <div className="small muted"dir="ltr">
                           {ord.strength} · x{ord.quantityPacks}
                         </div>
                       </td>
@@ -1124,7 +1124,7 @@ export default function PartnerManagementCenter({
                           {ord.governorateId} - {ord.city}
                         </div>
                         {ord.prescriptionReferenceNumber && (
-                          <div className="small" style={{ color: '#0369a1' }}>
+                          <div className="small"style={{ color: '#0369a1'}}>
                              Rx: {ord.prescriptionReferenceNumber}
                           </div>
                         )}
@@ -1132,7 +1132,7 @@ export default function PartnerManagementCenter({
                       <td>
                         <SmartNativeSelect
                           className="input"
-                          style={{ padding: '4px 8px', fontSize: '0.8rem' }}
+                          style={{ padding: '4px 8px', fontSize: '0.8rem'}}
                           value={ord.status}
                           disabled={!permissions.canEditContent}
                           onChange={(e) =>
@@ -1146,17 +1146,17 @@ export default function PartnerManagementCenter({
                             )
                           }
                         >
-                          <option value="pending">{isAr ? 'قيد الانتظار (Pending)' : 'Pending'}</option>
+                          <option value="pending">{isAr ? 'قيد الانتظار (Pending)': 'Pending'}</option>
                           <option value="under_pharmacy_review">
-                            {isAr ? 'قيد مراجعة الصيدلي للروشتة' : 'Under Pharmacy Review'}
+                            {isAr ? 'قيد مراجعة الصيدلي للروشتة': 'Under Pharmacy Review'}
                           </option>
-                          <option value="confirmed">{isAr ? 'تم التأكيد (Confirmed)' : 'Confirmed'}</option>
-                          <option value="preparing">{isAr ? 'قيد التجهيز (Preparing)' : 'Preparing'}</option>
+                          <option value="confirmed">{isAr ? 'تم التأكيد (Confirmed)': 'Confirmed'}</option>
+                          <option value="preparing">{isAr ? 'قيد التجهيز (Preparing)': 'Preparing'}</option>
                           <option value="out_for_delivery">
-                            {isAr ? 'خرج للتوصيل (Out for Delivery)' : 'Out for Delivery'}
+                            {isAr ? 'خرج للتوصيل (Out for Delivery)': 'Out for Delivery'}
                           </option>
-                          <option value="delivered">{isAr ? 'تم التسليم (Delivered)' : 'Delivered'}</option>
-                          <option value="cancelled">{isAr ? 'ملغى (Cancelled)' : 'Cancelled'}</option>
+                          <option value="delivered">{isAr ? 'تم التسليم (Delivered)': 'Delivered'}</option>
+                          <option value="cancelled">{isAr ? 'ملغى (Cancelled)': 'Cancelled'}</option>
                         </SmartNativeSelect>
                       </td>
                     </tr>
@@ -1171,42 +1171,42 @@ export default function PartnerManagementCenter({
       {/* ==================================================================== */}
       {/* SUB-TAB 3: ADMIN AUDIT LOG & CHANGE HISTORY */}
       {/* ==================================================================== */}
-      {subTab === 'audit_history' && permissions.canViewAuditLogs && (
+      {subTab === 'audit_history'&& permissions.canViewAuditLogs && (
         <div className="card stack">
           <h3> {isAr ?'سجل التدقيق الإداري وتاريخ التعديلات (Audit Log)':'Administrative Audit Log & Change History'}</h3>
-          <p className="small muted" style={{ margin: 0 }}>
+          <p className="small muted"style={{ margin: 0 }}>
             {isAr
               ? 'يُسجل هذا الجدول كافة العمليات الإدارية (إضافة شريك، تعديل، نشر، إخفاء، تغيير الظهور، إضافة فروع) مع معرف المسؤول والتوقيت الزمني. هذا السجل محمي ولا يظهر للمستخدمين العاديين.'
               : 'Records all administrative actions with administrator UID and timestamp. Strictly restricted from ordinary users.'}
           </p>
           {auditLogs.length === 0 ? (
-            <p className="muted">{isAr ? 'لا توجد سجلات تدقيق بعد.' : 'No audit logs recorded yet.'}</p>
+            <p className="muted">{isAr ? 'لا توجد سجلات تدقيق بعد.': 'No audit logs recorded yet.'}</p>
           ) : (
             <div className="tablewrap">
               <table className="tbl small">
                 <thead>
                   <tr>
-                    <th>{isAr ? 'التوقيت' : 'Timestamp'}</th>
-                    <th>{isAr ? 'الإجراء' : 'Action'}</th>
-                    <th>{isAr ? 'الشريك / العنصر' : 'Target'}</th>
-                    <th>{isAr ? 'التفاصيل' : 'Summary'}</th>
-                    <th>{isAr ? 'المسؤول' : 'Admin UID'}</th>
+                    <th>{isAr ? 'التوقيت': 'Timestamp'}</th>
+                    <th>{isAr ? 'الإجراء': 'Action'}</th>
+                    <th>{isAr ? 'الشريك / العنصر': 'Target'}</th>
+                    <th>{isAr ? 'التفاصيل': 'Summary'}</th>
+                    <th>{isAr ? 'المسؤول': 'Admin UID'}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {auditLogs.slice(0, 100).map((log) => (
                     <tr key={log.id}>
-                      <td dir="ltr" className="small muted">
+                      <td dir="ltr"className="small muted">
                         {log.timestampIso.replace('T', ' ').slice(0, 19)}
                       </td>
                       <td>
-                        <code style={{ fontSize: '0.75rem' }}>{log.action}</code>
+                        <code style={{ fontSize: '0.75rem'}}>{log.action}</code>
                       </td>
                       <td>
                         <b>{log.partnerName}</b>
                       </td>
                       <td>{isAr ? log.summaryAr : log.summaryEn}</td>
-                      <td dir="ltr" className="small muted">
+                      <td dir="ltr"className="small muted">
                         {log.adminUid.slice(0, 10)} ({log.adminRole})
                       </td>
                     </tr>
@@ -1221,14 +1221,14 @@ export default function PartnerManagementCenter({
       {/* ==================================================================== */}
       {/* SUB-TAB: PHARMACY LICENSE APPLICATIONS & VERIFICATION WORKFLOW */}
       {/* ==================================================================== */}
-      {subTab === 'pharmacy_applications' && (
+      {subTab === 'pharmacy_applications'&& (
         <div className="card stack">
-          <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+          <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
             <div>
               <h3 style={{ margin: 0 }}>
-                {isAr ? 'مراجعة واعتماد طلبات انضمام الصيدليات والتراخيص الرسمية' : 'Pharmacy License Verification & Approval Workflow'}
+                {isAr ? 'مراجعة واعتماد طلبات انضمام الصيدليات والتراخيص الرسمية': 'Pharmacy License Verification & Approval Workflow'}
               </h3>
-              <p className="small muted" style={{ margin: '4px 0 0' }}>
+              <p className="small muted"style={{ margin: '4px 0 0'}}>
                 {isAr
                   ? 'لا تظهر أي صيدلية كشريك معتمد للجمهور إلا بعد فحص رخصة وزارة الصحة والقيد بنقابة الصيادلة واعتمادها من هنا.'
                   : 'Pharmacies remain unverified and hidden until approved here.'}
@@ -1239,21 +1239,21 @@ export default function PartnerManagementCenter({
               className="btn small ghost"
               onClick={async () => {
                 const refreshed = await fetchAllPharmacyApplicationsForAdmin();
-                showToast(isAr ? `تم تحديث الطلبات (${refreshed.length} طلب)` : `Refreshed (${refreshed.length} applications)`);
+                showToast(isAr ? `تم تحديث الطلبات (${refreshed.length} طلب)`: `Refreshed (${refreshed.length} applications)`);
               }}
             >
-              🔄 {isAr ? 'تحديث الطلبات من السحابة' : 'Refresh Applications'}
+ {isAr ? 'تحديث الطلبات من السحابة': 'Refresh Applications'}
             </button>
           </div>
 
           {pharmacyApps.length === 0 ? (
-            <p className="muted">{isAr ? 'لا توجد طلبات انضمام صيدليات قيد المراجعة حالياً.' : 'No pending pharmacy applications.'}</p>
+            <p className="muted">{isAr ? 'لا توجد طلبات انضمام صيدليات قيد المراجعة حالياً.': 'No pending pharmacy applications.'}</p>
           ) : (
             <div className="stack">
               {pharmacyApps.map((app) => {
                 const st = PHARMACY_APPLICATION_STATUS_LABELS[app.status] || PHARMACY_APPLICATION_STATUS_LABELS.pending_review;
                 const hasRealDocUrl =
-                  typeof app.licenseDocumentUrl === 'string' &&
+                  typeof app.licenseDocumentUrl === 'string'&&
                   (app.licenseDocumentUrl.trim().startsWith('https://') ||
                     app.licenseDocumentUrl.trim().startsWith('data:image/'));
                 const isBusy = reviewingAppId === app.id;
@@ -1268,14 +1268,14 @@ export default function PartnerManagementCenter({
                       gap: '12px',
                     }}
                   >
-                    <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                    <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'flex-start'}}>
                       <div style={{ minWidth: 0, flex: 1 }}>
-                        <strong style={{ fontSize: '1.02rem' }}>{app.pharmacyNameAr} {app.pharmacyNameEn ? `(${app.pharmacyNameEn})` : ''}</strong>
-                        <div className="small muted" style={{ marginTop: '4px' }}>
+                        <strong style={{ fontSize: '1.02rem'}}>{app.pharmacyNameAr} {app.pharmacyNameEn ? `(${app.pharmacyNameEn})`: ''}</strong>
+                        <div className="small muted"style={{ marginTop: '4px'}}>
                           المالك: <b>{app.ownerFullName || '—'}</b> • البريد: <span dir="ltr">{app.applicantEmail || '—'}</span>
                         </div>
                         <div className="small muted">
-                          الموقع: {app.governorateId || '—'} — {app.cityCenter || '—'} — {app.districtVillage || '—'} {app.detailedAddressAr ? `(${app.detailedAddressAr})` : ''} • هاتف: <span dir="ltr">{app.phone || '—'}</span>
+                          الموقع: {app.governorateId || '—'} — {app.cityCenter || '—'} — {app.districtVillage || '—'} {app.detailedAddressAr ? `(${app.detailedAddressAr})`: ''} • هاتف: <span dir="ltr">{app.phone || '—'}</span>
                         </div>
                       </div>
                       <span
@@ -1302,36 +1302,36 @@ export default function PartnerManagementCenter({
                         gap: '6px',
                       }}
                     >
-                      <strong className="small" style={{ color: 'var(--navy)' }}>
-                        📄 {isAr ? 'بيانات ووثائق الترخيص للمراجعة:' : 'License & Verification Documents:'}
+                      <strong className="small"style={{ color: 'var(--navy)'}}>
+ {isAr ? 'بيانات ووثائق الترخيص للمراجعة:': 'License & Verification Documents:'}
                       </strong>
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '6px', fontSize: '0.84rem' }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '6px', fontSize: '0.84rem'}}>
                         <div>رقم رخصة الصيدلية: <b>{app.licenseNumber || '—'}</b></div>
                         <div>السجل التجاري: <b>{app.commercialRegNumber || '—'}</b></div>
                         <div>قيد نقابة الصيادلة: <b>{app.ownerSyndicateNumber || '—'}</b></div>
                         <div>آخر 4 أرقام للبطاقة: <b>{app.ownerNationalIdLast4 || '—'}</b></div>
                         <div>واتساب: <b dir="ltr">{app.whatsapp || app.phone || '—'}</b></div>
-                        <div>مواعيد العمل: <b>{app.is24Hours ? '24 ساعة' : (app.workingHoursAr || '—')}</b></div>
+                        <div>مواعيد العمل: <b>{app.is24Hours ? '24 ساعة': (app.workingHoursAr || '—')}</b></div>
                       </div>
                       {Array.isArray(app.deliveryCoverageAreas) && app.deliveryCoverageAreas.length > 0 && (
                         <div className="small muted">
                           نطاق التوصيل: <b>{app.deliveryCoverageAreas.join('، ')}</b>
                         </div>
                       )}
-                      <div className="row wrapRow" style={{ gap: '8px', marginTop: '4px' }}>
+                      <div className="row wrapRow"style={{ gap: '8px', marginTop: '4px'}}>
                         {hasRealDocUrl ? (
-                          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
+                          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px'}}>
                             <a
                               href={app.licenseDocumentUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              style={{ display: 'inline-block' }}
+                              style={{ display: 'inline-block'}}
                             >
                               <img
                                 src={app.licenseDocumentUrl}
-                                alt={isAr ? 'صورة رخصة الصيدلية' : 'Pharmacy License'}
+                                alt={isAr ? 'صورة رخصة الصيدلية': 'Pharmacy License'}
                                 onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
-                                style={{ width: '96px', height: '68px', objectFit: 'cover', borderRadius: '8px', border: '1.5px solid var(--line)', display: 'block' }}
+                                style={{ width: '96px', height: '68px', objectFit: 'cover', borderRadius: '8px', border: '1.5px solid var(--line)', display: 'block'}}
                               />
                             </a>
                             <a
@@ -1340,24 +1340,24 @@ export default function PartnerManagementCenter({
                               rel="noopener noreferrer"
                               className="btn small"
                             >
-                              📎 {isAr ? 'فتح ومراجعة وثيقة الترخيص ↗' : 'View License Document ↗'}
+ {isAr ? 'فتح ومراجعة وثيقة الترخيص ↗': 'View License Document ↗'}
                             </a>
                           </div>
                         ) : (
                           <span className="badge pending_review">
-                            {isAr ? 'لم يتم إرفاق رابط صورة للرخصة — يرجى مراجعة أرقام الترخيص والقيد يدوياً' : 'No document link attached — verify license & syndicate numbers manually'}
+                            {isAr ? 'لم يتم إرفاق رابط صورة للرخصة — يرجى مراجعة أرقام الترخيص والقيد يدوياً': 'No document link attached — verify license & syndicate numbers manually'}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <div className="row wrapRow" style={{ gap: '8px' }}>
+                    <div className="row wrapRow"style={{ gap: '8px'}}>
                       {(
                         [
-                          { status: 'under_verification', label: 'بدء فحص الوثائق', reason: 'جاري التحقق من رخصة وزارة الصحة والسجل التجاري', cls: 'btn small ghost' },
-                          { status: 'approved', label: '✓ اعتماد وتفعيل الصيدلية بالشبكة', reason: 'تم التحقق من التراخيص واعتماد الصيدلية رسمياً', cls: 'btn small' },
-                          { status: 'rejected', label: 'رفض الطلب', reason: 'بيانات الترخيص غير مكتملة أو غير مطابقة', cls: 'btn small danger' },
-                          { status: 'suspended', label: 'إيقاف مؤقت', reason: 'تم تعليق الصيدلية مؤقتاً لحين مراجعة الجودة', cls: 'btn small ghost' },
+                          { status: 'under_verification', label: 'بدء فحص الوثائق', reason: 'جاري التحقق من رخصة وزارة الصحة والسجل التجاري', cls: 'btn small ghost'},
+ { status: 'approved', label: '✓ اعتماد وتفعيل الصيدلية بالشبكة', reason: 'تم التحقق من التراخيص واعتماد الصيدلية رسمياً', cls: 'btn small'},
+                          { status: 'rejected', label: 'رفض الطلب', reason: 'بيانات الترخيص غير مكتملة أو غير مطابقة', cls: 'btn small danger'},
+                          { status: 'suspended', label: 'إيقاف مؤقت', reason: 'تم تعليق الصيدلية مؤقتاً لحين مراجعة الجودة', cls: 'btn small ghost'},
                         ] as const
                       ).map((act) => (
                         <button
@@ -1388,7 +1388,7 @@ export default function PartnerManagementCenter({
                             }
                           }}
                         >
-                          {isBusy ? '...' : act.label}
+                          {isBusy ? '...': act.label}
                         </button>
                       ))}
                     </div>
@@ -1403,32 +1403,32 @@ export default function PartnerManagementCenter({
       {/* ==================================================================== */}
       {/* SUB-TAB: FRANCHISE MANAGEMENT & FINANCIAL DASHBOARD */}
       {/* ==================================================================== */}
-      {subTab === 'franchise_financials' && (
+      {subTab === 'franchise_financials'&& (
         <div className="stack">
           <div className="card stack">
             <h3 style={{ margin: 0 }}>
-              {isAr ? 'لوحة الإدارة المالية وعقود فرنشايز صيدليات دوايا (Phase 7)' : 'DAWAYA Pharmacy Franchise & Financial Management'}
+              {isAr ? 'لوحة الإدارة المالية وعقود فرنشايز صيدليات دوايا (Phase 7)': 'DAWAYA Pharmacy Franchise & Financial Management'}
             </h3>
-            <p className="small muted" style={{ margin: 0 }}>
+            <p className="small muted"style={{ margin: 0 }}>
               {isAr
                 ? 'جميع نسب الفرنشايز والاشتراكات قابلة للتخصيص لكل عقد بشكل شفاف ومستقل مع مراجعة التراخيص القانونية المصرية.'
                 : 'Configurable franchise fees, subscriptions, and royalty percentages.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '12px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '12px'}}>
               <div className="subcard">
-                <span className="small muted">{isAr ? 'العقود النشطة' : 'Active Franchise Contracts'}</span>
-                <b style={{ fontSize: '1.5rem', color: '#059669' }}>{franchiseContracts.length}</b>
+                <span className="small muted">{isAr ? 'العقود النشطة': 'Active Franchise Contracts'}</span>
+                <b style={{ fontSize: '1.5rem', color: '#059669'}}>{franchiseContracts.length}</b>
               </div>
               <div className="subcard">
-                <span className="small muted">{isAr ? 'إجمالي الاشتراكات الشهرية' : 'Monthly Subscription Revenue'}</span>
-                <b style={{ fontSize: '1.5rem', color: '#0284c7' }}>
+                <span className="small muted">{isAr ? 'إجمالي الاشتراكات الشهرية': 'Monthly Subscription Revenue'}</span>
+                <b style={{ fontSize: '1.5rem', color: '#0284c7'}}>
                   {franchiseContracts.reduce((a, c) => a + c.subscriptionFeeEgp, 0).toLocaleString()} ج.م
                 </b>
               </div>
               <div className="subcard">
-                <span className="small muted">{isAr ? 'إجمالي المحصل الفعلي' : 'Total Collected Fees'}</span>
-                <b style={{ fontSize: '1.5rem', color: '#15803d' }}>
+                <span className="small muted">{isAr ? 'إجمالي المحصل الفعلي': 'Total Collected Fees'}</span>
+                <b style={{ fontSize: '1.5rem', color: '#15803d'}}>
                   {franchiseContracts.reduce((a, c) => a + c.totalPaidFeesEgp, 0).toLocaleString()} ج.م
                 </b>
               </div>
@@ -1438,12 +1438,12 @@ export default function PartnerManagementCenter({
               <table>
                 <thead>
                   <tr>
-                    <th>{isAr ? 'رقم العقد والصيدلية' : 'Contract & Pharmacy'}</th>
-                    <th>{isAr ? 'المحافظة' : 'Location'}</th>
-                    <th>{isAr ? 'رسم الانضمام' : 'Initial Fee'}</th>
-                    <th>{isAr ? 'الاشتراك الدوري' : 'Subscription'}</th>
-                    <th>{isAr ? 'نسبة الرويالتي والتسويق' : 'Royalty & Marketing %'}</th>
-                    <th>{isAr ? 'المدفوعات والحالة' : 'Payments & Status'}</th>
+                    <th>{isAr ? 'رقم العقد والصيدلية': 'Contract & Pharmacy'}</th>
+                    <th>{isAr ? 'المحافظة': 'Location'}</th>
+                    <th>{isAr ? 'رسم الانضمام': 'Initial Fee'}</th>
+                    <th>{isAr ? 'الاشتراك الدوري': 'Subscription'}</th>
+                    <th>{isAr ? 'نسبة الرويالتي والتسويق': 'Royalty & Marketing %'}</th>
+                    <th>{isAr ? 'المدفوعات والحالة': 'Payments & Status'}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1455,7 +1455,7 @@ export default function PartnerManagementCenter({
                       </td>
                       <td>{fc.governorateId} — {fc.cityCenter}</td>
                       <td>{fc.initialFranchiseFeeEgp.toLocaleString()} ج.م</td>
-                      <td>{fc.subscriptionFeeEgp.toLocaleString()} ج.م ({fc.subscriptionCycle === 'monthly' ? 'شهري' : 'سنوي'})</td>
+                      <td>{fc.subscriptionFeeEgp.toLocaleString()} ج.م ({fc.subscriptionCycle === 'monthly'? 'شهري': 'سنوي'})</td>
                       <td>رويالتي {fc.royaltyPercentage}% + تسويق {fc.marketingContributionPct}%</td>
                       <td>
                         <span className="badge approved">محصل: {fc.totalPaidFeesEgp.toLocaleString()} ج.م</span>
@@ -1466,14 +1466,14 @@ export default function PartnerManagementCenter({
               </table>
             </div>
 
-            <div style={{ paddingTop: '12px', borderTop: '1px solid var(--line)' }}>
-              <h4 style={{ margin: '0 0 10px' }}>{isAr ? 'إبرام عقد فرنشايز صيدلية جديد (بنسب مالية مرنة):' : 'Add Configurable Franchise Contract:'}</h4>
+            <div style={{ paddingTop: '12px', borderTop: '1px solid var(--line)'}}>
+              <h4 style={{ margin: '0 0 10px'}}>{isAr ? 'إبرام عقد فرنشايز صيدلية جديد (بنسب مالية مرنة):': 'Add Configurable Franchise Contract:'}</h4>
               <div className="form-row">
-                <input placeholder="اسم الصيدلية" value={frPharmName} onChange={(e) => setFrPharmName(e.target.value)} />
-                <input placeholder="اسم الصيدلي المالك" value={frOwnerName} onChange={(e) => setFrOwnerName(e.target.value)} />
-                <input type="number" placeholder="رسم التعاقد (ج.م)" value={frInitFee} onChange={(e) => setFrInitFee(Number(e.target.value))} />
-                <input type="number" placeholder="الاشتراك الشهري (ج.م)" value={frMonthlySub} onChange={(e) => setFrMonthlySub(Number(e.target.value))} />
-                <input type="number" step="0.5" placeholder="نسبة الرويالتي %" value={frRoyaltyPct} onChange={(e) => setFrRoyaltyPct(Number(e.target.value))} />
+                <input placeholder="اسم الصيدلية"value={frPharmName} onChange={(e) => setFrPharmName(e.target.value)} />
+                <input placeholder="اسم الصيدلي المالك"value={frOwnerName} onChange={(e) => setFrOwnerName(e.target.value)} />
+                <input type="number"placeholder="رسم التعاقد (ج.م)"value={frInitFee} onChange={(e) => setFrInitFee(Number(e.target.value))} />
+                <input type="number"placeholder="الاشتراك الشهري (ج.م)"value={frMonthlySub} onChange={(e) => setFrMonthlySub(Number(e.target.value))} />
+                <input type="number"step="0.5"placeholder="نسبة الرويالتي %"value={frRoyaltyPct} onChange={(e) => setFrRoyaltyPct(Number(e.target.value))} />
                 <button
                   type="button"
                   className="btn small"
@@ -1516,12 +1516,12 @@ export default function PartnerManagementCenter({
       {/* ==================================================================== */}
       {/* SUB-TAB: DYNAMIC GEOGRAPHIC HIERARCHY MANAGEMENT (PHASE 3) */}
       {/* ==================================================================== */}
-      {subTab === 'dynamic_geography' && (
+      {subTab === 'dynamic_geography'&& (
         <div className="card stack">
           <h3 style={{ margin: 0 }}>
-            {isAr ? 'الإدارة الجغرافية الديناميكية (مصر ← المحافظة ← المدينة/المركز ← الحي/القرية)' : 'Dynamic Geographic Hierarchy Management'}
+            {isAr ? 'الإدارة الجغرافية الديناميكية (مصر ← المحافظة ← المدينة/المركز ← الحي/القرية)': 'Dynamic Geographic Hierarchy Management'}
           </h3>
-          <p className="small muted" style={{ margin: 0 }}>
+          <p className="small muted"style={{ margin: 0 }}>
             {isAr
               ? 'أضف أو عدل المحافظات والمراكز والقرى ديناميكياً في Firestore دون الحاجة لتعديل الكود المصدري.'
               : 'Manage governorates, centers, and villages dynamically in Firestore.'}
@@ -1529,12 +1529,12 @@ export default function PartnerManagementCenter({
 
           <div className="form-row">
             <input
-              placeholder={isAr ? 'اسم المحافظة الجديدة (عربي)...' : 'New Governorate (AR)'}
+              placeholder={isAr ? 'اسم المحافظة الجديدة (عربي)...': 'New Governorate (AR)'}
               value={newGovNameAr}
               onChange={(e) => setNewGovNameAr(e.target.value)}
             />
             <input
-              placeholder={isAr ? 'اسم المحافظة (إنجليزي)...' : 'New Governorate (EN)'}
+              placeholder={isAr ? 'اسم المحافظة (إنجليزي)...': 'New Governorate (EN)'}
               value={newGovNameEn}
               onChange={(e) => setNewGovNameEn(e.target.value)}
             />
@@ -1559,19 +1559,19 @@ export default function PartnerManagementCenter({
                 showToast('تمت إضافة المحافظة إلى الدليل الجغرافي الديناميكي.');
               }}
             >
-              {isAr ? 'إضافة محافظة' : 'Add Governorate'}
+              {isAr ? 'إضافة محافظة': 'Add Governorate'}
             </button>
           </div>
 
-          <div className="form-row" style={{ paddingTop: '10px', borderTop: '1px solid var(--line)' }}>
+          <div className="form-row"style={{ paddingTop: '10px', borderTop: '1px solid var(--line)'}}>
             <SmartNativeSelect value={selectedGeoGovId} onChange={(e) => setSelectedGeoGovId(e.target.value)}>
-              <option value="">{isAr ? '— اختر المحافظة —' : '— Select Governorate —'}</option>
+              <option value="">{isAr ? '— اختر المحافظة —': '— Select Governorate —'}</option>
               {dynamicGovernorates.map((g) => (
                 <option key={g.id} value={g.id}>{g.nameAr} ({g.nameEn})</option>
               ))}
             </SmartNativeSelect>
             <input
-              placeholder={isAr ? 'إضافة مركز / مدينة / قرية للمحافظة المختارة...' : 'Add Center / City / Village...'}
+              placeholder={isAr ? 'إضافة مركز / مدينة / قرية للمحافظة المختارة...': 'Add Center / City / Village...'}
               value={newCityNameAr}
               onChange={(e) => setNewCityNameAr(e.target.value)}
             />
@@ -1600,11 +1600,11 @@ export default function PartnerManagementCenter({
                 showToast('تمت إضافة المركز/المدينة بنجاح.');
               }}
             >
-              {isAr ? 'إضافة مركز / مدينة' : 'Add City / Center'}
+              {isAr ? 'إضافة مركز / مدينة': 'Add City / Center'}
             </button>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', marginTop: '8px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', marginTop: '8px'}}>
             {dynamicGovernorates.map((g) => (
               <div key={g.id} className="subcard">
                 <strong>{g.nameAr} ({g.nameEn})</strong>
@@ -1633,7 +1633,7 @@ export default function PartnerManagementCenter({
             await loadAll();
             showToast(
               isAr
-                ?`تم حفظ بيانات الشريك (${saved.nameAr}) بنجاح في Firestore.`                :`Saved partner (${saved.nameEn}) to Firestore.`            );
+                ?`تم حفظ بيانات الشريك (${saved.nameAr}) بنجاح في Firestore.`:`Saved partner (${saved.nameEn}) to Firestore.`);
           }}
         />
       )}

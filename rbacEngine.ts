@@ -38,9 +38,9 @@ export type LegacyRoleAlias =
 
 export type Role = CanonicalRole | LegacyRoleAlias;
 
-export type InterfaceMode = 'patient' | 'pharmacy' | 'admin';
+export type InterfaceMode = 'patient'| 'pharmacy'| 'admin';
 
-export type AccountStatus = 'active' | 'suspended' | 'pending_verification';
+export type AccountStatus = 'active'| 'suspended'| 'pending_verification';
 
 export type PermissionId =
   | 'patient.access'
@@ -69,29 +69,29 @@ export const ALL_PERMISSIONS: {
   id: PermissionId;
   labelAr: string;
   labelEn: string;
-  category: 'patient' | 'pharmacy' | 'clinical' | 'admin';
+  category: 'patient'| 'pharmacy'| 'clinical'| 'admin';
 }[] = [
-  { id: 'patient.access', labelAr: 'الوصول لأدوات المريض والملف الشخصي', labelEn: 'Access patient tools & personal health profile', category: 'patient' },
-  { id: 'inventory.view', labelAr: 'عرض مخزون الصيدلية والتشغيلات', labelEn: 'View pharmacy inventory & batches', category: 'pharmacy' },
-  { id: 'inventory.manage', labelAr: 'إضافة وتعديل أصناف وأسعار وكميات المخزون', labelEn: 'Add & update inventory items, prices & stock', category: 'pharmacy' },
-  { id: 'orders.view', labelAr: 'عرض طلبات الأدوية الواردة للصيدلية', labelEn: 'View incoming pharmacy medication orders', category: 'pharmacy' },
-  { id: 'orders.manage', labelAr: 'قبول وتجهيز وتحديث حالة طلبات الصيدلية', labelEn: 'Accept, prepare & update pharmacy order statuses', category: 'pharmacy' },
-  { id: 'employees.manage', labelAr: 'إدارة صيادلة وموظفي الصيدلية وصلاحياتهم', labelEn: 'Manage pharmacy staff & granular permissions', category: 'pharmacy' },
-  { id: 'reports.view', labelAr: 'عرض التقارير المالية والإحصائية والأداء', labelEn: 'View sales, order & performance reports', category: 'pharmacy' },
-  { id: 'pharmacies.view', labelAr: 'عرض ملفات الصيدليات والفروع وطلبات الانضمام', labelEn: 'View pharmacy profiles, branches & applications', category: 'admin' },
-  { id: 'pharmacies.approve', labelAr: 'مراجعة التراخيص واعتماد أو رفض الصيدليات', labelEn: 'Verify licenses and approve/reject pharmacies', category: 'admin' },
-  { id: 'pharmacies.manage', labelAr: 'إدارة إعدادات الصيدليات والفروع والاشتراكات', labelEn: 'Manage pharmacy settings, branches & subscriptions', category: 'admin' },
-  { id: 'regions.manage', labelAr: 'إدارة النطاق الجغرافي (المحافظات والمراكز والقرى)', labelEn: 'Manage geographic hierarchy & regional coverage', category: 'admin' },
-  { id: 'medications.view', labelAr: 'عرض قاعدة الأدوية والمونوجرافات السريرية', labelEn: 'View medication database & clinical monographs', category: 'clinical' },
-  { id: 'medications.manage', labelAr: 'تحرير بيانات الأدوية والأسعار والبدائل', labelEn: 'Edit medication data, pricing & alternatives', category: 'clinical' },
-  { id: 'medications.approve', labelAr: 'المراجعة العلمية واعتماد نشر الأدوية', labelEn: 'Review and approve medication records for publication', category: 'clinical' },
-  { id: 'content.manage', labelAr: 'إضافة وتحرير المقالات والمحتوى التوعوي', labelEn: 'Create & edit educational articles and content', category: 'clinical' },
-  { id: 'content.review', labelAr: 'مراجعة واعتماد المحتوى العلمي والتوعوي', labelEn: 'Review & approve scientific and educational content', category: 'clinical' },
-  { id: 'users.view', labelAr: 'عرض حسابات المستخدمين والأدوار والعضويات', labelEn: 'View user accounts, roles & memberships', category: 'admin' },
-  { id: 'users.manage', labelAr: 'إدارة حالة الحسابات (تفعيل / إيقاف مؤقت)', labelEn: 'Manage user account status (activate / suspend)', category: 'admin' },
-  { id: 'roles.assign', labelAr: 'منح وسحب الأدوار الوظيفية وربط الصيدليات والأقاليم', labelEn: 'Assign & revoke roles, pharmacy & regional scopes', category: 'admin' },
-  { id: 'audit.view', labelAr: 'الاطلاع على سجل المراجعة الأمني (Audit Logs)', labelEn: 'View immutable security & role audit logs', category: 'admin' },
-  { id: 'system.settings.manage', labelAr: 'إدارة إعدادات النظام المركزية والذكاء الاصطناعي', labelEn: 'Manage central system & AI security settings', category: 'admin' },
+  { id: 'patient.access', labelAr: 'الوصول لأدوات المريض والملف الشخصي', labelEn: 'Access patient tools & personal health profile', category: 'patient'},
+  { id: 'inventory.view', labelAr: 'عرض مخزون الصيدلية والتشغيلات', labelEn: 'View pharmacy inventory & batches', category: 'pharmacy'},
+  { id: 'inventory.manage', labelAr: 'إضافة وتعديل أصناف وأسعار وكميات المخزون', labelEn: 'Add & update inventory items, prices & stock', category: 'pharmacy'},
+  { id: 'orders.view', labelAr: 'عرض طلبات الأدوية الواردة للصيدلية', labelEn: 'View incoming pharmacy medication orders', category: 'pharmacy'},
+  { id: 'orders.manage', labelAr: 'قبول وتجهيز وتحديث حالة طلبات الصيدلية', labelEn: 'Accept, prepare & update pharmacy order statuses', category: 'pharmacy'},
+  { id: 'employees.manage', labelAr: 'إدارة صيادلة وموظفي الصيدلية وصلاحياتهم', labelEn: 'Manage pharmacy staff & granular permissions', category: 'pharmacy'},
+  { id: 'reports.view', labelAr: 'عرض التقارير المالية والإحصائية والأداء', labelEn: 'View sales, order & performance reports', category: 'pharmacy'},
+  { id: 'pharmacies.view', labelAr: 'عرض ملفات الصيدليات والفروع وطلبات الانضمام', labelEn: 'View pharmacy profiles, branches & applications', category: 'admin'},
+  { id: 'pharmacies.approve', labelAr: 'مراجعة التراخيص واعتماد أو رفض الصيدليات', labelEn: 'Verify licenses and approve/reject pharmacies', category: 'admin'},
+  { id: 'pharmacies.manage', labelAr: 'إدارة إعدادات الصيدليات والفروع والاشتراكات', labelEn: 'Manage pharmacy settings, branches & subscriptions', category: 'admin'},
+  { id: 'regions.manage', labelAr: 'إدارة النطاق الجغرافي (المحافظات والمراكز والقرى)', labelEn: 'Manage geographic hierarchy & regional coverage', category: 'admin'},
+  { id: 'medications.view', labelAr: 'عرض قاعدة الأدوية والمونوجرافات السريرية', labelEn: 'View medication database & clinical monographs', category: 'clinical'},
+  { id: 'medications.manage', labelAr: 'تحرير بيانات الأدوية والأسعار والبدائل', labelEn: 'Edit medication data, pricing & alternatives', category: 'clinical'},
+  { id: 'medications.approve', labelAr: 'المراجعة العلمية واعتماد نشر الأدوية', labelEn: 'Review and approve medication records for publication', category: 'clinical'},
+  { id: 'content.manage', labelAr: 'إضافة وتحرير المقالات والمحتوى التوعوي', labelEn: 'Create & edit educational articles and content', category: 'clinical'},
+  { id: 'content.review', labelAr: 'مراجعة واعتماد المحتوى العلمي والتوعوي', labelEn: 'Review & approve scientific and educational content', category: 'clinical'},
+  { id: 'users.view', labelAr: 'عرض حسابات المستخدمين والأدوار والعضويات', labelEn: 'View user accounts, roles & memberships', category: 'admin'},
+  { id: 'users.manage', labelAr: 'إدارة حالة الحسابات (تفعيل / إيقاف مؤقت)', labelEn: 'Manage user account status (activate / suspend)', category: 'admin'},
+  { id: 'roles.assign', labelAr: 'منح وسحب الأدوار الوظيفية وربط الصيدليات والأقاليم', labelEn: 'Assign & revoke roles, pharmacy & regional scopes', category: 'admin'},
+  { id: 'audit.view', labelAr: 'الاطلاع على سجل المراجعة الأمني (Audit Logs)', labelEn: 'View immutable security & role audit logs', category: 'admin'},
+  { id: 'system.settings.manage', labelAr: 'إدارة إعدادات النظام المركزية والذكاء الاصطناعي', labelEn: 'Manage central system & AI security settings', category: 'admin'},
 ];
 
 export interface RoleDefinition {
@@ -102,7 +102,7 @@ export interface RoleDefinition {
   descriptionAr: string;
   descriptionEn: string;
   badge: string;
-  tier: 'platform' | 'clinical' | 'pharmacy' | 'patient';
+  tier: 'platform'| 'clinical'| 'pharmacy'| 'patient';
   interfaceMode: InterfaceMode;
   permissions: PermissionId[];
   isSystemRole: boolean;
@@ -435,7 +435,7 @@ export interface UserRoleAssignment {
   email?: string;
   displayName?: string;
   role: CanonicalRole;
-  status: 'active' | 'suspended' | 'revoked';
+  status: 'active'| 'suspended'| 'revoked';
   assignedBy: string;
   assignedAt: string;
   expiresAt?: string | null;
@@ -452,9 +452,9 @@ export interface PharmacyMembership {
   pharmacyId: string;
   pharmacyNameAr?: string;
   branchIds: string[];
-  role: 'pharmacy_owner' | 'pharmacy_manager' | 'pharmacist' | 'pharmacy_employee';
+  role: 'pharmacy_owner'| 'pharmacy_manager'| 'pharmacist'| 'pharmacy_employee';
   permissions: PermissionId[];
-  status: 'active' | 'suspended' | 'revoked';
+  status: 'active'| 'suspended'| 'revoked';
   assignedBy: string;
   assignedAt: string;
 }
@@ -468,7 +468,7 @@ export interface RegionalMembership {
   regionNameAr?: string;
   role: 'regional_manager';
   permissions: PermissionId[];
-  status: 'active' | 'suspended' | 'revoked';
+  status: 'active'| 'suspended'| 'revoked';
   assignedBy: string;
   assignedAt: string;
 }
@@ -500,7 +500,7 @@ export interface AuthorizationState {
   primaryRole: CanonicalRole;
   /** Currently selected role in the UI mode switcher */
   activeRole: CanonicalRole;
-  /** Currently active interface mode ('patient' | 'pharmacy' | 'admin') */
+  /** Currently active interface mode ('patient'| 'pharmacy'| 'admin') */
   activeMode: InterfaceMode;
   /** All active, verified roles owned by this user (always includes 'patient') */
   authorizedRoles: CanonicalRole[];
@@ -573,14 +573,14 @@ export function computeEffectivePermissions(
 
   // If in a pharmacy role, intersect/merge with the specific pharmacy membership permissions
   if (
-    verifiedRole === 'pharmacy_owner' ||
-    verifiedRole === 'pharmacy_manager' ||
-    verifiedRole === 'pharmacist' ||
+    verifiedRole === 'pharmacy_owner'||
+    verifiedRole === 'pharmacy_manager'||
+    verifiedRole === 'pharmacist'||
     verifiedRole === 'pharmacy_employee'
   ) {
     const activeMembership =
       pharmacyMemberships.find(
-        (m) => m.status === 'active' && (!activePharmacyId || m.pharmacyId === activePharmacyId)
+        (m) => m.status === 'active'&& (!activePharmacyId || m.pharmacyId === activePharmacyId)
       ) || pharmacyMemberships.find((m) => m.status === 'active');
 
     if (activeMembership && Array.isArray(activeMembership.permissions) && activeMembership.permissions.length > 0) {
@@ -649,7 +649,7 @@ export function canAccessPharmacy(state: AuthorizationState, pharmacyId: string)
     return true;
   }
   return state.pharmacyMemberships.some(
-    (m) => m.status === 'active' && m.pharmacyId === pharmacyId
+    (m) => m.status === 'active'&& m.pharmacyId === pharmacyId
   );
 }
 
@@ -663,10 +663,10 @@ export function canAccessBranch(
     return true;
   }
   const mem = state.pharmacyMemberships.find(
-    (m) => m.status === 'active' && m.pharmacyId === pharmacyId
+    (m) => m.status === 'active'&& m.pharmacyId === pharmacyId
   );
   if (!mem) return false;
-  if (mem.role === 'pharmacy_owner' || !mem.branchIds || mem.branchIds.length === 0 || mem.branchIds.includes('*')) {
+  if (mem.role === 'pharmacy_owner'|| !mem.branchIds || mem.branchIds.length === 0 || mem.branchIds.includes('*')) {
     return true;
   }
   return mem.branchIds.includes(branchId);
@@ -678,7 +678,7 @@ export function canAccessRegion(state: AuthorizationState, regionId: string): bo
     return true;
   }
   return state.regionalMemberships.some(
-    (m) => m.status === 'active' && (m.regionId === regionId || m.regionId === 'all')
+    (m) => m.status === 'active'&& (m.regionId === regionId || m.regionId === 'all')
   );
 }
 
@@ -689,7 +689,7 @@ export function getActiveMembership(
   const targetId = pharmacyId || state.activePharmacyId;
   if (targetId) {
     const exact = state.pharmacyMemberships.find(
-      (m) => m.status === 'active' && m.pharmacyId === targetId
+      (m) => m.status === 'active'&& m.pharmacyId === targetId
     );
     if (exact) return exact;
   }
@@ -770,7 +770,7 @@ export function getAvailableInterfaceModes(state: AuthorizationState): {
       mode: 'admin',
       role: highestAdminRole,
       labelAr:
-        highestAdminRole === 'super_admin' || highestAdminRole === 'central_admin'
+        highestAdminRole === 'super_admin'|| highestAdminRole === 'central_admin'
           ? 'وضع الإدارة المركزية (Central Admin)'
           : highestAdminRole === 'regional_manager'
           ? 'وضع الإدارة الإقليمية (Regional Mode)'
@@ -786,7 +786,7 @@ export function getAvailableInterfaceModes(state: AuthorizationState): {
 
 /**
  * Ensures every newly registered or signed-in user has a safe baseline Customer/Patient profile
- * with defaultRole = 'patient' and NEVER escalates privileges.
+ * with defaultRole = 'patient'and NEVER escalates privileges.
  */
 export async function ensureDefaultPatientProfile(firebaseUser: User): Promise<void> {
   if (!configured || !db || !firebaseUser?.uid) return;
@@ -885,24 +885,24 @@ export async function fetchUserAuthorizationState(
     /* ignore */
   }
 
-  // 2. Check primary roles/{uid} document (supports both single role + multi-role `roles` array)
+  // 2. Check primary roles/{uid} document (supports both single role + multi-role `roles`array)
   try {
     const roleSnap = await getDoc(doc(db, 'roles', uid));
     if (roleSnap.exists()) {
       const rData = roleSnap.data();
-      if (rData.status !== 'revoked' && rData.status !== 'suspended') {
+      if (rData.status !== 'revoked'&& rData.status !== 'suspended') {
         if (typeof rData.role === 'string') {
           rolesSet.add(normalizeRoleId(rData.role));
         }
         if (Array.isArray(rData.roles)) {
           rData.roles.forEach((r: string) => rolesSet.add(normalizeRoleId(r)));
         }
-        if (typeof rData.pharmacyId === 'string' && rData.pharmacyId.trim()) {
+        if (typeof rData.pharmacyId === 'string'&& rData.pharmacyId.trim()) {
           const pRole = normalizeRoleId(rData.role);
           const memberRole =
-            pRole === 'pharmacy_owner' ||
-            pRole === 'pharmacy_manager' ||
-            pRole === 'pharmacist' ||
+            pRole === 'pharmacy_owner'||
+            pRole === 'pharmacy_manager'||
+            pRole === 'pharmacist'||
             pRole === 'pharmacy_employee'
               ? pRole
               : 'pharmacy_owner';
@@ -922,7 +922,7 @@ export async function fetchUserAuthorizationState(
             assignedAt: rData.updatedAt || new Date().toISOString(),
           });
         }
-        if (typeof rData.regionId === 'string' && rData.regionId.trim()) {
+        if (typeof rData.regionId === 'string'&& rData.regionId.trim()) {
           regionalMemberships.push({
             id: `${uid}_${rData.regionId}`,
             uid,
@@ -945,7 +945,7 @@ export async function fetchUserAuthorizationState(
     /* ignore */
   }
 
-  // 3. Query `userRoles` collection for additional roles assigned to this uid
+  // 3. Query `userRoles`collection for additional roles assigned to this uid
   try {
     const qRoles = query(collection(db, 'userRoles'), where('uid', '==', uid));
     const uRolesSnap = await getDocs(qRoles);
@@ -963,18 +963,18 @@ export async function fetchUserAuthorizationState(
     /* ignore */
   }
 
-  // 4. Query `pharmacyMemberships` collection for scoped pharmacy memberships
+  // 4. Query `pharmacyMemberships`collection for scoped pharmacy memberships
   try {
     const qPharm = query(collection(db, 'pharmacyMemberships'), where('uid', '==', uid));
     const pMemSnap = await getDocs(qPharm);
     pMemSnap.forEach((docSnap) => {
       const data = docSnap.data();
-      if (data.status === 'active' && typeof data.pharmacyId === 'string') {
+      if (data.status === 'active'&& typeof data.pharmacyId === 'string') {
         const mRole = normalizeRoleId(data.role);
         const validPharmRole =
-          mRole === 'pharmacy_owner' ||
-          mRole === 'pharmacy_manager' ||
-          mRole === 'pharmacist' ||
+          mRole === 'pharmacy_owner'||
+          mRole === 'pharmacy_manager'||
+          mRole === 'pharmacist'||
           mRole === 'pharmacy_employee'
             ? mRole
             : 'pharmacist';
@@ -1004,13 +1004,13 @@ export async function fetchUserAuthorizationState(
     /* ignore */
   }
 
-  // 5. Query `regionalMemberships` collection for regional manager scopes
+  // 5. Query `regionalMemberships`collection for regional manager scopes
   try {
     const qReg = query(collection(db, 'regionalMemberships'), where('uid', '==', uid));
     const rMemSnap = await getDocs(qReg);
     rMemSnap.forEach((docSnap) => {
       const data = docSnap.data();
-      if (data.status === 'active' && typeof data.regionId === 'string') {
+      if (data.status === 'active'&& typeof data.regionId === 'string') {
         rolesSet.add('regional_manager');
         if (!regionalMemberships.some((m) => m.regionId === data.regionId)) {
           regionalMemberships.push({
@@ -1036,7 +1036,7 @@ export async function fetchUserAuthorizationState(
     /* ignore */
   }
 
-  // If account is suspended, restrict roles to 'patient' with suspended status
+  // If account is suspended, restrict roles to 'patient'with suspended status
   if (accountStatus === 'suspended') {
     return {
       uid,
@@ -1114,7 +1114,7 @@ export async function assignUserRoleWithScope(params: {
 
   // Privilege Escalation Guard (Section 7): Only super_admin can assign super_admin or central_admin
   if (
-    (params.roleToAssign === 'super_admin' || params.roleToAssign === 'central_admin') &&
+    (params.roleToAssign === 'super_admin'|| params.roleToAssign === 'central_admin') &&
     params.actorRole !== 'super_admin'
   ) {
     throw new Error('فقط المدير التنفيذي الأعلى (Super Admin) يمكنه منح صلاحيات الإدارة المركزية العليا.');
@@ -1132,7 +1132,7 @@ export async function assignUserRoleWithScope(params: {
   }
 
   // Regional Manager requires a regionId
-  if (params.roleToAssign === 'regional_manager' && !params.regionId?.trim()) {
+  if (params.roleToAssign === 'regional_manager'&& !params.regionId?.trim()) {
     throw new Error('يجب تحديد النطاق الجغرافي (المحافظة) للمدير الإقليمي.');
   }
 
@@ -1158,7 +1158,7 @@ export async function assignUserRoleWithScope(params: {
 
   const batch = writeBatch(db);
 
-  // 1. Update primary `roles/{uid}` document (maintains 100% compatibility with existing Firestore rules)
+  // 1. Update primary `roles/{uid}`document (maintains 100% compatibility with existing Firestore rules)
   batch.set(
     roleRef,
     {
@@ -1218,7 +1218,7 @@ export async function assignUserRoleWithScope(params: {
   }
 
   // 4. If Regional Manager, write `regionalMemberships/{uid}_{regionId}`
-  if (params.roleToAssign === 'regional_manager' && params.regionId?.trim()) {
+  if (params.roleToAssign === 'regional_manager'&& params.regionId?.trim()) {
     const regId = params.regionId.trim();
     const regMemId = `${cleanTargetUid}_${regId}`;
     batch.set(doc(db, 'regionalMemberships', regMemId), {
@@ -1274,7 +1274,7 @@ export async function revokeUserRoleWithAudit(params: {
 }): Promise<void> {
   if (!configured || !db) throw new Error('Firebase is not configured');
   const cleanTargetUid = params.targetUid.trim();
-  if (cleanTargetUid === params.actorUid && (params.roleToRevoke === 'super_admin' || params.roleToRevoke === 'central_admin')) {
+  if (cleanTargetUid === params.actorUid && (params.roleToRevoke === 'super_admin'|| params.roleToRevoke === 'central_admin')) {
     throw new Error('لا يمكنك سحب صلاحية الإدارة المركزية من حسابك الشخصي الحالي.');
   }
   if (params.roleToRevoke === 'patient') {
@@ -1300,7 +1300,7 @@ export async function revokeUserRoleWithAudit(params: {
 
   const batch = writeBatch(db);
 
-  // 1. Update `roles/{uid}` so remaining highest role (or 'customer'/'patient') takes effect immediately
+  // 1. Update `roles/{uid}`so remaining highest role (or 'customer'/'patient') takes effect immediately
   batch.set(
     roleRef,
     {
@@ -1313,7 +1313,7 @@ export async function revokeUserRoleWithAudit(params: {
     { merge: true }
   );
 
-  // 2. Mark `userRoles/{uid}_{role}` as revoked
+  // 2. Mark `userRoles/{uid}_{role}`as revoked
   const userRoleDocId = `${cleanTargetUid}_${params.roleToRevoke}`;
   batch.set(
     doc(db, 'userRoles', userRoleDocId),
@@ -1417,8 +1417,8 @@ export async function setUserAccountStatusWithAudit(params: {
     actorUid: params.actorUid,
     actorEmail: params.actorEmail || '',
     targetUid: cleanTargetUid,
-    action: params.newStatus === 'suspended' ? 'ACCOUNT_SUSPENDED' : 'ACCOUNT_RESTORED',
-    previousValue: params.newStatus === 'suspended' ? 'active' : 'suspended',
+    action: params.newStatus === 'suspended'? 'ACCOUNT_SUSPENDED': 'ACCOUNT_RESTORED',
+    previousValue: params.newStatus === 'suspended'? 'active': 'suspended',
     newValue: params.newStatus,
     timestamp: nowIso,
     reason: params.reason || `Account status changed to ${params.newStatus}`,

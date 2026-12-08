@@ -24,7 +24,7 @@ export default function Research() {
   const { t, lang } = useLang();
   const isAr = lang === 'ar';
   const { user, role } = useAuth();
-  const canEditLive = role === 'owner' || role === 'admin' || role === 'reviewer' || role === 'editor';
+  const canEditLive = role === 'owner'|| role === 'admin'|| role === 'reviewer'|| role === 'editor';
   const { questions, surveyConfig: liveSurveyCfg } = useLiveQuizQuestions();
 
   const [cfg, setCfg] = useState<Cfg | null | undefined>(() =>
@@ -33,7 +33,7 @@ export default function Research() {
       : undefined
   );
   const [consent, setConsent] = useState(false);
-  const [phase, setPhase] = useState<'pre' | 'post'>('pre');
+  const [phase, setPhase] = useState<'pre'| 'post'>('pre');
   const [name, setName] = useState('');
   const [age, setAge] = useState('');
   const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
@@ -62,7 +62,7 @@ export default function Research() {
       return;
     }
     if (!configured || !db) {
-      setCfg({ enabled: true, ethicsApprovalRef: 'AMR-EDU-2026' });
+      setCfg({ enabled: true, ethicsApprovalRef: 'AMR-EDU-2026'});
       return;
     }
     getDoc(doc(db, 'surveyConfig', 'main'))
@@ -73,10 +73,10 @@ export default function Research() {
                 enabled: !!s.data().enabled,
                 ethicsApprovalRef: String(s.data().ethicsApprovalRef || 'AMR-EDU-2026'),
               }
-            : { enabled: true, ethicsApprovalRef: 'AMR-EDU-2026' }
+            : { enabled: true, ethicsApprovalRef: 'AMR-EDU-2026'}
         )
       )
-      .catch(() => setCfg({ enabled: true, ethicsApprovalRef: 'AMR-EDU-2026' }));
+      .catch(() => setCfg({ enabled: true, ethicsApprovalRef: 'AMR-EDU-2026'}));
   }, [liveSurveyCfg]);
 
   const handleToggleSurveyOpen = async () => {
@@ -171,7 +171,7 @@ export default function Research() {
   if ((cfg === null || !cfg.enabled) && !canEditLive) {
     return (
       <main className="wrap narrow stack">
-        <h1>📊 {t('resTitle')}</h1>
+ <h1> {t('resTitle')}</h1>
         <div className="card notice">
           <p style={{ margin: 0 }}>{t('resClosed')}</p>
         </div>
@@ -182,8 +182,8 @@ export default function Research() {
   if (done) {
     return (
       <main className="wrap narrow stack">
-        <div className="card center stack" style={{ padding: '32px 20px', border: '2px solid var(--ok)' }}>
-          <div style={{ fontSize: '3rem' }}>✅</div>
+        <div className="card center stack"style={{ padding: '32px 20px', border: '2px solid var(--ok)'}}>
+ <div style={{ fontSize: '3rem'}}>✅</div>
           <h2 style={{ color: 'var(--ok)', margin: 0 }}>{t('resThanks')}</h2>
         </div>
       </main>
@@ -191,8 +191,8 @@ export default function Research() {
   }
 
   return (
-    <main className="wrap narrow stack" style={{ paddingBottom: '120px' }}>
-      <h1>📊 {t('resTitle')}</h1>
+    <main className="wrap narrow stack"style={{ paddingBottom: '120px'}}>
+ <h1> {t('resTitle')}</h1>
 
       {/* LIVE SURVEY EDITOR BAR (Visible to editor, reviewer, or admin) */}
       {canEditLive && (
@@ -204,26 +204,26 @@ export default function Research() {
             padding: '14px 18px',
           }}
         >
-          <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+          <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}>
             <div>
-              <div className="row wrapRow" style={{ gap: '8px', alignItems: 'center' }}>
-                <span className="badge" style={{ background: '#0284c7', color: '#fff', fontWeight: 800 }}>
-                  ⚡ {isAr ? 'محرر الاستبيان المباشر (Live Survey Editor)' : 'Live Survey Editor'}
+              <div className="row wrapRow"style={{ gap: '8px', alignItems: 'center'}}>
+                <span className="badge"style={{ background: '#0284c7', color: '#fff', fontWeight: 800 }}>
+ ⚡ {isAr ? 'محرر الاستبيان المباشر (Live Survey Editor)': 'Live Survey Editor'}
                 </span>
-                <span className="badge" style={{ background: cfg?.enabled ? '#dcfce7' : '#fee2e2', color: cfg?.enabled ? '#166534' : '#991b1b', fontWeight: 700 }}>
+                <span className="badge"style={{ background: cfg?.enabled ? '#dcfce7': '#fee2e2', color: cfg?.enabled ? '#166534': '#991b1b', fontWeight: 700 }}>
                   {cfg?.enabled
-                    ? isAr ? '🟢 مفتوح للجمهور' : '🟢 Open to Public'
-                    : isAr ? '🔴 مغلق حالياً للجمهور' : '🔴 Closed to Public'}
+ ? isAr ? 'مفتوح للجمهور': 'Open to Public'
+ : isAr ? 'مغلق حالياً للجمهور': 'Closed to Public'}
                 </span>
               </div>
-              <p className="small" style={{ margin: '6px 0 0' }}>
+              <p className="small"style={{ margin: '6px 0 0'}}>
                 {isAr
                   ? `يمكنك إضافة سؤال جديد، أو تعديل أو حذف أو إعادة ترتيب أي من الأسئلة الـ (${questions.length}) مباشرة من الصفحة، وستظهر التعديلات فوراً لجميع المشاركين.`
                   : `Add, edit, reorder, or delete any of the (${questions.length}) survey questions directly—changes sync live to all participants.`}
               </p>
             </div>
 
-            <div className="row wrapRow" style={{ gap: '8px' }}>
+            <div className="row wrapRow"style={{ gap: '8px'}}>
               <button
                 type="button"
                 className="btn small"
@@ -233,7 +233,7 @@ export default function Research() {
                   setAddingNewQ(true);
                 }}
               >
-                ➕ {isAr ? 'إضافة سؤال جديد للاستبيان' : 'Add Survey Question'}
+ {isAr ? 'إضافة سؤال جديد للاستبيان': 'Add Survey Question'}
               </button>
               <button
                 type="button"
@@ -241,11 +241,11 @@ export default function Research() {
                 onClick={handleToggleSurveyOpen}
               >
                 {cfg?.enabled
-                  ? isAr ? '🔒 إغلاق الاستبيان مؤقتاً' : '🔒 Close Survey'
-                  : isAr ? '🔓 فتح الاستبيان للجمهور' : '🔓 Open Survey'}
+ ? isAr ? '🔒 إغلاق الاستبيان مؤقتاً': '🔒 Close Survey'
+ : isAr ? '🔓 فتح الاستبيان للجمهور': '🔓 Open Survey'}
               </button>
-              <Link to="/admin" className="btn ghost small">
-                ⚙️ {isAr ? 'لوحة إدارة الاستبيان والنتائج' : 'Admin Survey Manager'}
+              <Link to="/admin"className="btn ghost small">
+  {isAr ? 'لوحة إدارة الاستبيان والنتائج': 'Admin Survey Manager'}
               </Link>
             </div>
           </div>
@@ -254,9 +254,9 @@ export default function Research() {
 
       {/* بطاقة الموافقة المستنيرة */}
       <div className="card stack">
-        <h2 style={{ margin: 0 }}>📋 {t('resConsentTitle')}</h2>
+ <h2 style={{ margin: 0 }}> {t('resConsentTitle')}</h2>
         <p style={{ margin: 0 }}>{t('resConsentText')}</p>
-        <p className="small muted" style={{ margin: 0 }}>⚠️ {t('resMinor')}</p>
+ <p className="small muted"style={{ margin: 0 }}>⚠ {t('resMinor')}</p>
 
         {cfg?.ethicsApprovalRef && (
           <div className="notice compact">
@@ -270,8 +270,8 @@ export default function Research() {
           className="check"
           style={{
             padding: '12px 14px',
-            background: consent ? 'var(--tint)' : 'transparent',
-            border: `2px solid ${consent ? 'var(--teal)' : 'var(--line)'}`,
+            background: consent ? 'var(--tint)': 'transparent',
+            border: `2px solid ${consent ? 'var(--teal)': 'var(--line)'}`,
             borderRadius: '10px',
             cursor: 'pointer',
             fontWeight: 600,
@@ -283,17 +283,17 @@ export default function Research() {
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            style={{ width: '20px', height: '20px', margin: 0, flexShrink: 0, accentColor: 'var(--teal)' }}
+            style={{ width: '20px', height: '20px', margin: 0, flexShrink: 0, accentColor: 'var(--teal)'}}
           />
           <span>{t('resConsentCheck')}</span>
         </label>
       </div>
 
       {(consent || canEditLive) && (
-        <form className="stack" onSubmit={submit}>
+        <form className="stack"onSubmit={submit}>
           {/* بيانات المشارك */}
           <div className="card form">
-            <div style={{ display: 'grid', gap: '12px', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))' }}>
+            <div style={{ display: 'grid', gap: '12px', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))'}}>
               <div className="form">
                 <label htmlFor="res-name">{t('resName')} *</label>
                 <input
@@ -323,7 +323,7 @@ export default function Research() {
                 <SmartNativeSelect
                   id="res-phase"
                   value={phase}
-                  onChange={(e) => setPhase(e.target.value as 'pre' | 'post')}
+                  onChange={(e) => setPhase(e.target.value as 'pre'| 'post')}
                 >
                   <option value="pre">{t('pre')}</option>
                   <option value="post">{t('post')}</option>
@@ -333,15 +333,15 @@ export default function Research() {
           </div>
 
           {/* شريط التقدم */}
-          <div className="card" style={{ padding: '12px 16px' }}>
-            <div className="head" style={{ marginBottom: '6px' }}>
+          <div className="card"style={{ padding: '12px 16px'}}>
+            <div className="head"style={{ marginBottom: '6px'}}>
               <b>{t('question')}</b>
               <span className="badge approved">
                 {answeredCount} / {questions.length}
               </span>
             </div>
             <div className="progress">
-              <span style={{ width: `${questions.length ? Math.round((answeredCount / questions.length) * 100) : 0}%` }} />
+              <span style={{ width: `${questions.length ? Math.round((answeredCount / questions.length) * 100) : 0}%`}} />
             </div>
           </div>
 
@@ -356,35 +356,35 @@ export default function Research() {
                 className="card stack"
                 style={{
                   margin: 0,
-                  borderColor: selected !== null ? 'var(--teal)' : 'var(--line)',
+                  borderColor: selected !== null ? 'var(--teal)': 'var(--line)',
                 }}
               >
-                <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                  <span className="badge" style={{ background: selected !== null ? 'var(--teal)' : undefined, color: selected !== null ? '#fff' : undefined }}>
+                <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
+                  <span className="badge"style={{ background: selected !== null ? 'var(--teal)': undefined, color: selected !== null ? '#fff': undefined }}>
                     {t('question')} {qIdx + 1} / {questions.length}
                   </span>
 
                   {canEditLive && (
-                    <div className="row wrapRow" style={{ gap: '6px' }}>
+                    <div className="row wrapRow"style={{ gap: '6px'}}>
                       <button
                         type="button"
                         className="btn ghost small"
-                        style={{ padding: '4px 8px', fontSize: '0.78rem' }}
+                        style={{ padding: '4px 8px', fontSize: '0.78rem'}}
                         disabled={qIdx === 0}
                         onClick={() => handleMoveQuestionInline(qIdx, -1)}
-                        title={isAr ? 'تحريك لأعلى' : 'Move Up'}
+                        title={isAr ? 'تحريك لأعلى': 'Move Up'}
                       >
-                        ⬆️
+ 
                       </button>
                       <button
                         type="button"
                         className="btn ghost small"
-                        style={{ padding: '4px 8px', fontSize: '0.78rem' }}
+                        style={{ padding: '4px 8px', fontSize: '0.78rem'}}
                         disabled={qIdx === questions.length - 1}
                         onClick={() => handleMoveQuestionInline(qIdx, 1)}
-                        title={isAr ? 'تحريك لأسفل' : 'Move Down'}
+                        title={isAr ? 'تحريك لأسفل': 'Move Down'}
                       >
-                        ⬇️
+ 
                       </button>
                       <button
                         type="button"
@@ -395,26 +395,26 @@ export default function Research() {
                           setAddingNewQ(false);
                         }}
                       >
-                        ✏️ {isAr ? 'تعديل السؤال' : 'Edit Question'}
+  {isAr ? 'تعديل السؤال': 'Edit Question'}
                       </button>
                       {questions.length > 1 && (
                         <button
                           type="button"
                           className="btn danger small"
-                          style={{ padding: '4px 10px', fontSize: '0.78rem' }}
+                          style={{ padding: '4px 10px', fontSize: '0.78rem'}}
                           onClick={() => handleDeleteQuestionInline(qIdx)}
                         >
-                          🗑️ {isAr ? 'حذف' : 'Delete'}
+  {isAr ? 'حذف': 'Delete'}
                         </button>
                       )}
                     </div>
                   )}
                 </div>
 
-                <p style={{ fontWeight: 700, margin: '4px 0 8px', color: 'var(--navy)', fontSize: '1.02rem' }}>
+                <p style={{ fontWeight: 700, margin: '4px 0 8px', color: 'var(--navy)', fontSize: '1.02rem'}}>
                   {qIdx + 1}. {text}
                 </p>
-                <div className="options" style={{ margin: 0 }}>
+                <div className="options"style={{ margin: 0 }}>
                   {opts.map((opt, oIdx) => {
                     const isChecked = selected === oIdx;
                     return (
@@ -426,8 +426,8 @@ export default function Research() {
                           alignItems: 'center',
                           gap: '12px',
                           margin: 0,
-                          borderColor: isChecked ? 'var(--teal)' : 'var(--line)',
-                          background: isChecked ? 'var(--tint)' : 'var(--card-bg)',
+                          borderColor: isChecked ? 'var(--teal)': 'var(--line)',
+                          background: isChecked ? 'var(--tint)': 'var(--card-bg)',
                           fontWeight: isChecked ? 600 : 400,
                         }}
                       >
@@ -466,9 +466,9 @@ export default function Research() {
             type="submit"
             disabled={!canSubmit}
             className="btn"
-            style={{ width: '100%', padding: '14px', fontSize: '1.05rem' }}
+            style={{ width: '100%', padding: '14px', fontSize: '1.05rem'}}
           >
-            {busy ? t('loading') : `📨 ${t('resSubmit')} (${answeredCount}/${questions.length})`}
+ {busy ? t('loading') : `${t('resSubmit')} (${answeredCount}/${questions.length})`}
           </button>
         </form>
       )}
