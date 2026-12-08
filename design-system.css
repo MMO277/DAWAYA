@@ -658,3 +658,13 @@ input[type="checkbox"], input[type="radio"], progress {
 .ms-cam-reset-btn {
   border-radius: 12px !important;
 }
+
+/* Keep the last line of a short page clear of the fixed dock */
+.pro-footer {
+  padding-bottom: calc(150px + env(safe-area-inset-bottom)) !important;
+}
+.app::after {
+  content: '';
+  display: block;
+  height: calc(96px + env(safe-area-inset-bottom));
+}
