@@ -2531,14 +2531,14 @@ export function getSmartAssistantActionChips(lang: Lang): Array<{
 }> {
   if (lang === 'ar') {
     return [
-      { label: ' صور أو ارفع روشتة / تحليل', prompt: '__UPLOAD_DOCUMENT__', isUploadTrigger: true },
-      { label: ' لخصلي ملفي الصحي', prompt: 'لخصلي ملفي الصحي وسجلاتي' },
-      { label: ' إيه الأدوية اللي ماشي عليها؟', prompt: 'وريني أدويتي الحالية' },
-      { label: ' إيه الحساسية المتسجلة عندي؟', prompt: 'وريني حساسياتي المتسجلة' },
-      { label: '⏰ مواعيد جرعاتي ومنبهاتي', prompt: 'وريني منبهات الأدوية ومواعيد جرعاتي' },
-      { label: ' سجل حساسية بنسلين', prompt: 'عندي حساسية من البنسلين ضيفها في ملفي' },
-      { label: ' سجل إن عندي سكر', prompt: 'عندي سكر ضيفه في ملفي الصحي' },
-      { label: ' ظبط منبه أوجمنتين 8 ص و 8 م', prompt: 'فكرني آخد أوجمنتين 1 جرام الساعة 8 الصبح و 8 بالليل' },
+      { label: 'إرفاق صورة روشتة أو تحليل', prompt: '__UPLOAD_DOCUMENT__', isUploadTrigger: true },
+      { label: 'ملخص الملف الصحي', prompt: 'لخّص لي ملفي الصحي وسجلاتي' },
+      { label: 'ما الأدوية التي أتناولها؟', prompt: 'اعرض أدويتي الحالية' },
+      { label: 'ما الحساسية المسجلة لديّ؟', prompt: 'اعرض حساسياتي المسجلة' },
+      { label: 'مواعيد الجرعات والتذكيرات', prompt: 'اعرض تذكيرات الأدوية ومواعيد الجرعات' },
+      { label: 'تسجيل حساسية البنسلين', prompt: 'لديّ حساسية من البنسلين، أضفها إلى ملفي' },
+      { label: 'تسجيل إصابة بالسكري', prompt: 'لديّ سكري، أضفه إلى ملفي الصحي' },
+      { label: 'ضبط تذكير أوجمنتين 8 صباحًا و8 مساءً', prompt: 'ذكّرني بجرعة أوجمنتين 1 جرام الساعة 8 صباحًا و8 مساءً' },
     ];
   }
 
@@ -2547,7 +2547,7 @@ export function getSmartAssistantActionChips(lang: Lang): Array<{
     { label: ' Summarize Health Records', prompt: 'Summarize my health records' },
     { label: ' Show Current Medications', prompt: 'Show me my current medications' },
     { label: ' Show My Allergies', prompt: 'Show me my current allergies' },
-    { label: '⏰ My Medication Reminders', prompt: 'Show me my medication reminders' },
+    { label: 'Medication reminders', prompt: 'Show me my medication reminders' },
     { label: ' Add Penicillin Allergy', prompt: 'Add my penicillin allergy' },
     { label: ' Add Diabetes to Profile', prompt: 'Add diabetes to my health profile' },
     { label: ' Remind 8 AM & 8 PM', prompt: 'Remind me to take Augmentin 1g at 8 AM and 8 PM' },
