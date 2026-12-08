@@ -1516,7 +1516,7 @@ export default function Medicines() {
  navigate(`/medicine/${item.i}`);
  }}
  onKeyDown={(e) => {
- if (e.key === 'Enter'|| e.key === '') {
+ if (e.key === 'Enter' || e.key === ' ') {
  e.preventDefault();
  navigate(`/medicine/${item.i}`);
  }
@@ -1827,7 +1827,7 @@ export default function Medicines() {
  navigate(`/medicine/${p.activeIngredientId}`);
  }}
  onKeyDown={(e) => {
- if (e.key === 'Enter'|| e.key === '') {
+ if (e.key === 'Enter' || e.key === ' ') {
  e.preventDefault();
  navigate(`/medicine/${p.activeIngredientId}`);
  }

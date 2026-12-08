@@ -1,3 +1,4 @@
+import { inlineParts } from './assistantReplyRender';
 import { loadSharedCloudAiKey, hasApiKey } from './geminiApi';
 import { ensureDawayaDatabaseLoaded, findDawayaIndexItemSync, getDawayaClassifiedAlternatives } from './dawayaDrugDatabaseService';
 import VoiceDoctorCallModal from './VoiceDoctorCallModal';
@@ -129,7 +130,7 @@ function stripEmoji(value: string): string {
 }
 
 function isWarnLine(value: string): boolean {
-  return /^\s*(||)/u.test(String(value));
+  return /^\s*(⚠|🚨|⛔|تحذير|تنبيه|انتبه)/u.test(String(value));
 }
 
 type ProseBlock = { kind: 'p'| 'h'| 'lead'| 'ol'| 'ul'| 'warn'; lines: string[] };
@@ -199,11 +200,11 @@ function splitProse(raw: string): ProseBlock[] {
 }
 
 function Inline({ text }: { text: string }) {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g).filter((p) => p !== '');
+  const parts = inlineParts(text);
   return (
     <>
       {parts.map((part, i) =>
-        part.startsWith('') && part.endsWith('') && part.length > 4 ? (
+        part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
           <strong key={i}>{part.slice(2, -2)}</strong>
         ) : (
           <span key={i}>{part}</span>
@@ -817,7 +818,7 @@ export default function Assistant() {
       setMsgs((prev) => {
         const updated = [...prev];
         for (let i = updated.length - 1; i >= 0; i--) {
-          if (updated[i].who === 'me'&& updated[i].text.startsWith('')) {
+          if (updated[i].who === 'me' && (updated[i].text.startsWith('رسالة صوتية') || updated[i].text.startsWith('Voice message'))) {
             if (transcript) updated[i] = { ...updated[i], text: `${transcript}`};
             break;
           }

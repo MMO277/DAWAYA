@@ -229,7 +229,7 @@ function Lamp({
  };
  const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
  if (!interactive) return;
- if (e.key === 'Enter'|| e.key === '') {
+ if (e.key === 'Enter' || e.key === ' ') {
  e.preventDefault();
  move(CHAIN_MAX * 0.8);
  window.setTimeout(() => move(0), 140);

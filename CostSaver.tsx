@@ -326,7 +326,7 @@ export default function CostSaver() {
  marginTop: '10px',
  padding: '8px 12px',
  borderRadius: '10px',
- background: rxUploadMsg.startsWith('') ? '#ecfdf5': '#eff6ff',
+ background: (rxUploadMsg.startsWith('تم التعرف') || rxUploadMsg.startsWith('Identified')) ? '#ecfdf5': '#eff6ff',
  border: '1px solid #0a6b4e',
  color: '#0D1F38',
  fontSize: '0.84rem',

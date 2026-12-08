@@ -650,7 +650,7 @@ export default function ChatWidget() {
       setMsgs((prev) => {
         const updated = [...prev];
         for (let i = updated.length - 1; i >= 0; i--) {
-          if (updated[i].who === 'me'&& updated[i].text.startsWith('')) {
+          if (updated[i].who === 'me' && (updated[i].text.startsWith('رسالة صوتية') || updated[i].text.startsWith('Voice message'))) {
             if (transcript) updated[i] = { ...updated[i], text: `${transcript}`};
             break;
           }

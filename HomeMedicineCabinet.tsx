@@ -326,7 +326,7 @@ export default function HomeMedicineCabinet() {
  marginBottom: '8px',
  padding: '7px 11px',
  borderRadius: '9px',
- background: scanFeedback.startsWith('') ? '#ecfdf5': '#eff6ff',
+ background: (scanFeedback.startsWith('تمت إضافة') || scanFeedback.startsWith('Added')) ? '#ecfdf5': '#eff6ff',
  border: '1px solid #138866',
  color: '#0D1F38',
  fontSize: '0.82rem',
