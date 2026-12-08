@@ -631,19 +631,110 @@ input[type="checkbox"], input[type="radio"], progress {
   border-radius: 999px !important;
 }
 
-/* Variant for approval: the assistant and the emergency action live in the dock */
-.floating-fab-stack {
-  display: none !important;
-}
+/* Three assistant/emergency treatments for approval, switched with ?dockVariant=1|2|3
+   1 = small floating circle that steps aside on scroll, طوارئ in the dock
+   2 = slim tab on the right edge, طوارئ in the dock
+   3 = quiet corner cluster of two small circles above the dock, low opacity */
+
+/* shared dock: طوارئ takes the sixth slot */
 .dawaya-floating-bottom-dock {
-  grid-template-columns: 1fr 1fr 1fr 1.15fr 1fr 1fr 1fr !important;
-  padding: 0 6px !important;
+  grid-template-columns: 1.28fr 1.28fr 1.12fr 1fr 1fr 0.9fr !important;
+  padding: 0 8px !important;
 }
 .dawaya-floating-bottom-dock .dawaya-dock-item {
-  font-size: 0.66rem !important;
-  padding: 6px 2px !important;
-  gap: 3px !important;
+  font-size: 0.72rem !important;
+  padding: 6px 3px !important;
 }
 .dawaya-dock-item-sos {
   color: #fca5a5 !important;
+}
+body[data-dock-variant="3"] .dock-sos-item {
+  display: none !important;
+}
+body[data-dock-variant="3"] .dawaya-floating-bottom-dock {
+  grid-template-columns: 1fr 1fr 1.15fr 1fr 1fr !important;
+}
+
+/* 1: circle that steps aside on scroll */
+.floating-fab-stack {
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px !important;
+  bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+  transition: opacity 0.22s ease, transform 0.22s ease !important;
+}
+.floating-fab-stack.fab-stack-hidden {
+  opacity: 0 !important;
+  transform: translateY(18px) !important;
+  pointer-events: none !important;
+}
+
+/* 2: slim tab on the right edge */
+.chat-widget-root.v2 .floating-fab-stack {
+  left: auto !important;
+  right: 0 !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+.chat-widget-root.v2 .floating-fab-stack.fab-stack-hidden {
+  opacity: 1 !important;
+  transform: translateY(-50%) !important;
+  pointer-events: auto !important;
+}
+.chat-widget-root.v2 .chat-fab {
+  width: 34px !important;
+  height: 84px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border-radius: 12px 0 0 12px !important;
+  border: none !important;
+  background: linear-gradient(180deg, #17b8c4 0%, #0b3c5d 100%) !important;
+  box-shadow: -4px 8px 18px rgba(6, 17, 30, 0.26) !important;
+}
+.chat-widget-root.v2 .chat-fab .fab-label,
+.chat-widget-root.v2 .chat-fab .fab-badge {
+  display: none !important;
+}
+
+/* 3: quiet corner cluster of two small circles */
+.chat-widget-root.v3 .floating-fab-stack {
+  left: 10px !important;
+  right: auto !important;
+  bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+  flex-direction: row !important;
+  gap: 8px !important;
+  opacity: 0.55 !important;
+}
+.chat-widget-root.v3 .floating-fab-stack.fab-stack-hidden {
+  opacity: 0.22 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+.chat-widget-root.v3 .chat-fab {
+  width: 38px !important;
+  height: 38px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  box-shadow: 0 3px 10px rgba(6, 17, 30, 0.22) !important;
+}
+.fab-sos-mini {
+  display: none;
+}
+.chat-widget-root.v3 .fab-sos-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
 }

@@ -183,7 +183,6 @@ function isRouteMatchingItem(itemTo: string, currentPath: string): boolean {
   return currentPath === itemTo || currentPath.startsWith(`${itemTo}/`);
 }
 
-
 function SmartOfflineStatusBanner({ lang }: { lang: string }) {
   const [isOnline, setIsOnline] = useState<boolean>(() =>
     typeof navigator !== 'undefined' ? navigator.onLine !== false : true
@@ -245,10 +244,8 @@ function SmartOfflineStatusBanner({ lang }: { lang: string }) {
   );
 }
 
-
 import { useSyncedHealthProfile } from './allergyData';
 import { useSyncedSchedules } from './trackerData';
-
 
 function SmartWelcomeOnboardingBanner() {
   const { lang } = useLang();
@@ -773,7 +770,6 @@ export default function Layout({ children }: { children: ReactNode }) {
           icon: '',
           shortLabel: tr(lang, 'عيادة الصدر والربو وجلسات البخار', 'Chest, Asthma & Nebulizer', 'Pneumologie & Asthme', 'Neumología y Asma'),
         },
-
 
       ],
     },
@@ -2312,15 +2308,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <span>{tr(lang, 'الأدوية', 'Drugs', 'Médicaments', 'Fármacos')}</span>
         </NavLink>
 
-        <button
-          type="button"
-          className="dawaya-dock-item"
-          onClick={() => window.dispatchEvent(new CustomEvent('dawaya:open-assistant'))}
-          aria-label={tr(lang, 'افتح المساعد الصحي الذكي', 'Open the AI health assistant')}
-        >
-          <Icon name="sparkles" size={20} />
-          <span>{tr(lang, 'المساعد', 'Assistant', 'Assistant', 'Asistente')}</span>
-        </button>
+        
 
         <NavLink
           to="/scan"
@@ -2354,7 +2342,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </NavLink>
         <button
           type="button"
-          className="dawaya-dock-item dawaya-dock-item-sos"
+          className="dawaya-dock-item dawaya-dock-item-sos dock-sos-item"
           onClick={() => window.dispatchEvent(new CustomEvent('dawaya:open-sos'))}
           aria-label={tr(lang, 'طوارئ الإسعاف', 'Emergency SOS', 'Urgence', 'Emergencia')}
         >
