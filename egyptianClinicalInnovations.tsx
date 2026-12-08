@@ -612,14 +612,14 @@ export function SmartPharmacyBillOptimizerCard({ isAr }: { isAr: boolean }) {
           value={customPrice}
           onChange={(e) => setCustomPrice(e.target.value)}
           placeholder={isAr ? 'ج.م' : 'Price (EGP)'}
-          style={{ width: '130px' }}
+          style={{ width: '104px', minWidth: '104px', flex: '0 0 auto' }}
         />
         <input
           type="number"
           value={customAltPrice}
           onChange={(e) => setCustomAltPrice(e.target.value)}
           placeholder={isAr ? 'اختياري' : 'Alt price'}
-          style={{ width: '140px' }}
+          style={{ width: '116px', minWidth: '116px', flex: '0 0 auto' }}
         />
         <SmartNativeSelect
           value={customTier}
