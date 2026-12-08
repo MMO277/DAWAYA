@@ -705,8 +705,8 @@ jobs:
                   private void notifyJsUpdate(final String state) {
                       try {
                           runOnUiThread(() -> {
-                              if (this.bridge != null && this.bridge.getWebView() != null) {
-                                  this.bridge.getWebView().evaluateJavascript("if(window.__onAndroidUpdate){window.__onAndroidUpdate('" + state + "');}", null);
+                              if (MainActivity.this.bridge != null && MainActivity.this.bridge.getWebView() != null) {
+                                  MainActivity.this.bridge.getWebView().evaluateJavascript("if(window.__onAndroidUpdate){window.__onAndroidUpdate('" + state + "');}", null);
                               }
                           });
                       } catch (Throwable ignored) {}
