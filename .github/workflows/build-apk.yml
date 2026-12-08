@@ -504,6 +504,89 @@ jobs:
                   } catch (Throwable ignored) {}
               }
 
+              private static final String DAWAYA_WEB_CLIENT_ID = "587128607410-u13fth2scjgs4tbce5eh03ehm72g71n7.apps.googleusercontent.com";
+
+              private void notifyJsGoogleCredential(String json) {
+                  try {
+                      final String js = "if(window.__onAndroidGoogleCredential){window.__onAndroidGoogleCredential(" + org.json.JSONObject.quote(json) + ");}";
+                      runOnUiThread(() -> {
+                          try {
+                              if (MainActivity.this.bridge != null && MainActivity.this.bridge.getWebView() != null) {
+                                  MainActivity.this.bridge.getWebView().evaluateJavascript(js, null);
+                              }
+                          } catch (Throwable ignored) {}
+                      });
+                  } catch (Throwable ignored) {}
+              }
+
+              private void notifyJsGoogleCredentialError(String code, String detail) {
+                  try {
+                      org.json.JSONObject o = new org.json.JSONObject();
+                      o.put("ok", false);
+                      o.put("code", code == null ? "unknown" : code);
+                      o.put("message", detail == null ? "" : detail);
+                      android.util.Log.e("DAWAYA-GoogleSignIn", "Credential Manager failed: " + code + " / " + detail);
+                      notifyJsGoogleCredential(o.toString());
+                  } catch (Throwable t) {
+                      notifyJsGoogleCredential("{\"ok\":false,\"code\":\"unknown\",\"message\":\"\"}");
+                  }
+              }
+
+              private void startCredentialManagerSignIn() {
+                  try {
+                      final androidx.credentials.CredentialManager cm = androidx.credentials.CredentialManager.create(MainActivity.this);
+                      com.google.android.libraries.identity.googleid.GetGoogleIdOption option =
+                          new com.google.android.libraries.identity.googleid.GetGoogleIdOption.Builder()
+                              .setFilterByAuthorizedAccounts(false)
+                              .setServerClientId(DAWAYA_WEB_CLIENT_ID)
+                              .build();
+                      androidx.credentials.GetCredentialRequest request =
+                          new androidx.credentials.GetCredentialRequest.Builder().addCredentialOption(option).build();
+                      cm.getCredentialAsync(
+                          MainActivity.this,
+                          request,
+                          new android.os.CancellationSignal(),
+                          androidx.core.content.ContextCompat.getMainExecutor(MainActivity.this),
+                          new androidx.credentials.CredentialManagerCallback<androidx.credentials.GetCredentialResponse, androidx.credentials.exceptions.GetCredentialException>() {
+                              @Override
+                              public void onResult(androidx.credentials.GetCredentialResponse result) {
+                                  try {
+                                      androidx.credentials.Credential cred = result.getCredential();
+                                      if (cred instanceof androidx.credentials.CustomCredential
+                                          && "com.google.android.libraries.identity.googleid.type.GOOGLE_ID_TOKEN_CREDENTIAL".equals(cred.getType())) {
+                                          com.google.android.libraries.identity.googleid.GoogleIdTokenCredential g =
+                                              com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.createFrom(((androidx.credentials.CustomCredential) cred).getData());
+                                          org.json.JSONObject o = new org.json.JSONObject();
+                                          o.put("ok", true);
+                                          o.put("idToken", g.getIdToken());
+                                          o.put("email", g.getId());
+                                          notifyJsGoogleCredential(o.toString());
+                                      } else {
+                                          notifyJsGoogleCredentialError("unexpected-credential-type", String.valueOf(cred.getType()));
+                                      }
+                                  } catch (Throwable t) {
+                                      notifyJsGoogleCredentialError("parse-failed", t.getClass().getSimpleName() + ": " + t.getMessage());
+                                  }
+                              }
+
+                              @Override
+                              public void onError(androidx.credentials.exceptions.GetCredentialException e) {
+                                  if (e instanceof androidx.credentials.exceptions.GetCredentialCancellationException) {
+                                      notifyJsGoogleCredentialError("cancelled", e.getMessage());
+                                  } else if (e instanceof androidx.credentials.exceptions.NoCredentialException) {
+                                      notifyJsGoogleCredentialError("no-credential", e.getMessage());
+                                  } else {
+                                      notifyJsGoogleCredentialError(e.getClass().getSimpleName(), e.getType() + ": " + e.getMessage());
+                                  }
+                              }
+                          }
+                      );
+                  } catch (Throwable t) {
+                      notifyJsGoogleCredentialError("start-failed", t.getClass().getSimpleName() + ": " + t.getMessage());
+                  }
+              }
+
+
               private void requestGoogleOAuthTokenForAccount(final String email) {
                   try {
                       final AccountManager am = AccountManager.get(MainActivity.this);
@@ -824,6 +907,16 @@ jobs:
                   @JavascriptInterface
                   public void requestPermissions() {
                       runOnUiThread(() -> requestNotificationPermissionIfNeeded());
+                  }
+
+                  @JavascriptInterface
+                  public boolean signInWithGoogleCredential() {
+                      try {
+                          runOnUiThread(() -> startCredentialManagerSignIn());
+                          return true;
+                      } catch (Throwable t) {
+                          return false;
+                      }
                   }
 
                   @JavascriptInterface
@@ -1224,6 +1317,8 @@ jobs:
           p = "app/build.gradle"
           with open(p, "r", encoding="utf-8") as f:
               g = f.read()
+          if "androidx.credentials:credentials" not in g:
+              g = g.replace("dependencies {", "dependencies {\n    implementation 'androidx.credentials:credentials:1.2.2'\n    implementation 'androidx.credentials:credentials-play-services-auth:1.2.2'\n    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.0'", 1)
           signing_block = '''
               signingConfigs {
                   release {
@@ -1261,6 +1356,7 @@ jobs:
           path: DAWAYA.apk
 
       - name: Publish APK to GitHub Releases
+        if: github.ref == 'refs/heads/main'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

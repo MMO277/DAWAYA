@@ -277,6 +277,17 @@ const AuthContext = createContext<AuthContextType>({
 export const useAuth = () => useContext(AuthContext);
 
 export function translateAuthError(errCode: string, isAr = true): string {
+  if (errCode.startsWith('native/google-')) {
+    const reason = errCode.slice('native/google-'.length);
+    const base = reason.startsWith('no-credential')
+      ? (isAr
+          ? 'مفيش حساب Google متاح على الموبايل. ضيف حساب Google من إعدادات الجهاز وجرب تاني.'
+          : 'No Google account is available on this device. Add one in device settings and try again.')
+      : (isAr
+          ? 'تعذر تسجيل الدخول بحساب Google من التطبيق.'
+          : 'Google sign-in from the app failed.');
+    return base + ' (' + reason + ')';
+  }
   switch (errCode) {
     case 'auth/unconfigured':
       return isAr
@@ -315,6 +326,8 @@ export function translateAuthError(errCode: string, isAr = true): string {
       return isAr ? 'حدث خطأ في المصادقة. يُرجى إعادة المحاولة.' : 'Authentication error occurred. Please try again.';
   }
 }
+
+let nativeGoogleIdTokenStash: { email: string; idToken: string } | null = null;
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -597,7 +610,61 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return Boolean(bridge && typeof bridge.pickGoogleAccount === 'function');
   };
 
-  const triggerNativeGoogleAccountPicker = (): Promise<string | null> => {
+  // Credential Manager sign-in (Android app, new shell). Resolves with an ID token or a visible failure.
+  const requestNativeGoogleCredential = (): Promise<
+    { ok: true; email: string; idToken: string } | { ok: false; code: string; message: string }
+  > => {
+    return new Promise((resolve) => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const bridge = (window as any).AndroidAlarmBridge;
+      let settled = false;
+      const finish = (r: any) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        resolve(r);
+      };
+      const timer = window.setTimeout(() => finish({ ok: false, code: 'timeout', message: 'No response from Credential Manager' }), 120000);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (window as any).__onAndroidGoogleCredential = (raw: string) => {
+        try {
+          finish(JSON.parse(raw));
+        } catch {
+          finish({ ok: false, code: 'bad-response', message: String(raw).slice(0, 200) });
+        }
+      };
+      try {
+        if (!bridge.signInWithGoogleCredential()) finish({ ok: false, code: 'start-failed', message: 'bridge returned false' });
+      } catch (e: any) {
+        finish({ ok: false, code: 'start-failed', message: String(e?.message || e) });
+      }
+    });
+  };
+
+  const hasNativeCredentialManager = (): boolean => {
+    if (typeof window === 'undefined') return false;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const bridge = (window as any).AndroidAlarmBridge;
+    return Boolean(bridge && typeof bridge.signInWithGoogleCredential === 'function');
+  };
+
+  const triggerNativeGoogleAccountPicker = async (): Promise<string | null> => {
+    if (hasNativeCredentialManager()) {
+      const r = await requestNativeGoogleCredential();
+      if (r.ok) {
+        nativeGoogleIdTokenStash = { email: r.email.trim().toLowerCase(), idToken: r.idToken };
+        return r.email.trim();
+      }
+      if (r.code !== 'cancelled') {
+        console.error('Google Credential Manager failed:', r.code, r.message);
+        setError('native/google-' + r.code);
+      }
+      return null;
+    }
+    return triggerLegacyNativeGoogleAccountPicker();
+  };
+
+  const triggerLegacyNativeGoogleAccountPicker = (): Promise<string | null> => {
     return new Promise((resolve) => {
       if (typeof window === 'undefined') {
         resolve(null);
@@ -706,6 +773,40 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     await setPersistence(auth, browserLocalPersistence);
+
+    // Credential Manager (new Android shell): ID token from the official Google sheet. No silent fallback.
+    let credentialManagerToken: string | undefined;
+    if (!profile.idToken && hasNativeCredentialManager()) {
+      let stash = nativeGoogleIdTokenStash;
+      nativeGoogleIdTokenStash = null;
+      if (!stash || stash.email !== cleanEmail) {
+        const r = await requestNativeGoogleCredential();
+        if (!r.ok) {
+          if (r.code !== 'cancelled') {
+            console.error('Google Credential Manager failed:', r.code, r.message);
+            const code = 'native/google-' + r.code;
+            setError(code);
+            throw new Error(code);
+          }
+          return;
+        }
+        stash = { email: r.email.trim().toLowerCase(), idToken: r.idToken };
+      }
+      credentialManagerToken = stash.idToken;
+      try {
+        const cred = await signInWithCredential(auth, GoogleAuthProvider.credential(credentialManagerToken));
+        await syncGoogleBridgeToFirestore(cred.user, credentialManagerToken, undefined);
+        setGuestModeActive(false);
+        setIsGuest(false);
+        closeAuthModal();
+        return;
+      } catch (credErr: any) {
+        console.error('Firebase signInWithCredential failed:', credErr?.code, credErr?.message);
+        const code = credErr?.code || 'auth/unknown';
+        setError(code);
+        throw credErr;
+      }
+    }
 
     if (!profile.idToken && !nativeAccessToken) {
       const tokenFromBridge = await tryGetNativeTokenForEmail(cleanEmail);
