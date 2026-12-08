@@ -13,6 +13,10 @@
   --warn-line: #e2b33c;
   --danger: #b3261e;
   --ok: #0a7c5a;
+  --ai-text: #12303f;
+  --ai-text-strong: #0b3c5d;
+  --ai-card-bg: #ffffff;
+  --ai-card-line: #d3e4ea;
 }
 * { box-sizing: border-box; }
 html {
@@ -243,6 +247,10 @@ legend { font-weight: 600; padding-inline: 6px; }
   --bg: #07111e;
   --card-bg: #0d1f38;
   --hero-bg: #07101c;
+  --ai-text: #e6edf3;
+  --ai-text-strong: #bfe3d6;
+  --ai-card-bg: #0f2438;
+  --ai-card-line: #243b5e;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════

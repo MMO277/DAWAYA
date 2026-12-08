@@ -170,20 +170,20 @@ function FormattedClinicalText({ text }: { text: string }) {
                   <div
                     key={lIdx}
                     style={{
-                      background: '#ffffff',
-                      border: '1px solid #d3e4ea',
+                      background: 'var(--ai-card-bg)',
+                      border: '1px solid var(--ai-card-line)',
                       borderRadius: '8px',
                       padding: '8px 12px',
-                      color: '#0f172a',
+                      color: 'var(--ai-text)',
                     }}
                   >
                     {colonIdx > 0 && colonIdx < 65 ? (
                       <>
-                        <strong style={{ color: '#0b3c5d' }}>{line.slice(0, colonIdx + 1)}</strong>
+                        <strong style={{ color: 'var(--ai-text-strong)' }}>{line.slice(0, colonIdx + 1)}</strong>
                         <span>{line.slice(colonIdx + 1)}</span>
                       </>
                     ) : (
-                      <strong style={{ color: '#0b3c5d' }}>{line}</strong>
+                      <strong style={{ color: 'var(--ai-text-strong)' }}>{line}</strong>
                     )}
                   </div>
                 );
@@ -191,10 +191,10 @@ function FormattedClinicalText({ text }: { text: string }) {
 
               if (isBullet) {
                 return (
-                  <div key={lIdx} style={{ paddingInlineStart: '8px', color: '#1e293b' }}>
+                  <div key={lIdx} style={{ paddingInlineStart: '8px', color: 'var(--ai-text)' }}>
                     {colonIdx > 0 && colonIdx < 50 ? (
                       <>
-                        <strong style={{ color: '#0b3c5d' }}>{line.slice(0, colonIdx + 1)}</strong>
+                        <strong style={{ color: 'var(--ai-text-strong)' }}>{line.slice(0, colonIdx + 1)}</strong>
                         <span>{line.slice(colonIdx + 1)}</span>
                       </>
                     ) : (
@@ -210,7 +210,7 @@ function FormattedClinicalText({ text }: { text: string }) {
                   style={{
                     margin: 0,
                     fontWeight: lIdx === 0 && lines.length > 1 && line.endsWith(':') ? 700 : 400,
-                    color: lIdx === 0 && line.endsWith(':') ? '#0b3c5d' : '#12303f',
+                    color: lIdx === 0 && line.endsWith(':') ? 'var(--ai-text-strong)' : 'var(--ai-text)',
                   }}
                 >
                   {line}
