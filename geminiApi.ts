@@ -1123,10 +1123,25 @@ export async function askGeminiWithAudio(
       const trMatch = cleaned.match(/\[TRANSCRIPT\]\s*:\s*([\s\S]*?)(?=\[REPLY\]\s*:|$)/i);
       const repMatch = cleaned.match(/\[REPLY\]\s*:\s*([\s\S]*)$/i);
       const transcript = trMatch ? trMatch[1].trim() : '';
-      const reply = repMatch ? repMatch[1].trim() : cleaned.replace(/\[TRANSCRIPT\]\s*:.*\n?/i, '').trim();
+      // Strip both voice markers even when the model skipped the [REPLY] label, so a bare
+      // "[TRANSCRIPT]: ..." answer never reaches the bubble as internal text.
+      const reply = repMatch
+        ? repMatch[1].trim()
+        : cleaned
+            .replace(/\[TRANSCRIPT\]\s*:[\s\S]*?(?=\[REPLY\]\s*:|$)/i, '')
+            .replace(/\[REPLY\]\s*:/i, '')
+            .trim();
       return {
         transcript: transcript && transcript !== 'غير واضح' ? transcript : '',
-        reply: reply || cleaned,
+        reply:
+          reply ||
+          (lang === 'ar'
+            ? transcript && transcript !== 'غير واضح'
+              ? 'سمعتك كويس. قولي تحب أساعدك في إيه بالظبط؟'
+              : 'معلش، الصوت مكانش واضح. ممكن تقوله تاني؟'
+            : transcript && transcript !== 'غير واضح'
+              ? 'I heard you. What would you like help with?'
+              : 'Sorry, I could not hear that clearly. Could you say it again?'),
       };
     }
   }
