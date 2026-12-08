@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 /**
  * SmartPassport.tsx
@@ -146,7 +147,7 @@ export function DawayaPassportCardUI({
             flexShrink: 0,
           }}
         >
-          🪪
+          
         </div>
         <div>
           <div style={{ fontWeight: 900, fontSize: '0.98rem', color: '#FFFFFF', letterSpacing: 0.3 }}>
@@ -204,7 +205,7 @@ export function DawayaPassportCardUI({
             />
           ) : (
             <div style={{ textAlign: 'center', padding: 4 }}>
-              <div style={{ fontSize: '2.1rem', lineHeight: 1 }}>👤</div>
+              <div style={{ fontSize: '2.1rem', lineHeight: 1 }}></div>
               {onPhotoClick && (
                 <div style={{ fontSize: '0.52rem', color: '#9AE8E8', marginTop: 4 }}>
                   {isAr ? 'إضافة صورة' : 'Add Photo'}
@@ -242,7 +243,7 @@ export function DawayaPassportCardUI({
           </div>
           {emergencyContact && (
             <div style={{ fontSize: '0.74rem', color: '#9AE8E8', marginBottom: 7, fontWeight: 700 }}>
-              📞 {isAr ? 'طوارئ:' : 'SOS:'} <strong>{emergencyContact}</strong>
+              {isAr ? 'طوارئ:' : 'SOS:'} <strong>{emergencyContact}</strong>
             </div>
           )}
 
@@ -256,7 +257,7 @@ export function DawayaPassportCardUI({
                 fontWeight: 800,
               }}
             >
-              🩸 {bloodType || '?'}
+              <Icon name="heartPulse" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{bloodType || '?'}
             </span>
             <span
               style={{
@@ -269,8 +270,8 @@ export function DawayaPassportCardUI({
               }}
             >
               {allergiesCount > 0
-                ? `⚠️ ${allergiesCount} ${isAr ? 'حساسية' : 'Allerg.'}`
-                : `🛡️ ${isAr ? 'آمن' : 'No Allerg.'}`}
+ ? `⚠️ ${allergiesCount} ${isAr ? 'حساسية' : 'Allerg.'}`
+                : `${isAr ? 'آمن' : 'No Allerg.'}`}
             </span>
             {chronicCount > 0 && (
               <span
@@ -283,7 +284,7 @@ export function DawayaPassportCardUI({
                   fontWeight: 800,
                 }}
               >
-                🩺 {chronicCount} {isAr ? 'مزمن' : 'Chronic'}
+                <Icon name="stethoscope" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{chronicCount} {isAr ? 'مزمن' : 'Chronic'}
               </span>
             )}
           </div>
@@ -331,7 +332,7 @@ export function DawayaPassportCardUI({
           ID: {uid.slice(0, 16).toUpperCase()}
         </div>
         <div style={{ fontWeight: 800, color: '#FFFFFF' }}>
-          💊 {medsCount} {isAr ? 'أدوية مسجلة' : 'Active Meds'}
+          <Icon name="pill" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{medsCount} {isAr ? 'أدوية مسجلة' : 'Active Meds'}
         </div>
       </div>
     </div>
@@ -416,11 +417,11 @@ export default function SmartPassport() {
         await savePassportPhotoUrl(effectiveUid, url);
         setPhotoUrl(url);
         setStatusToast(
-          isAr ? '✅ تم تحديث صورتك على الكارت الطبي!' : '✅ Photo updated on your Medical ID!'
+ isAr ? '✅ تم تحديث صورتك على الكارت الطبي!' : '✅ Photo updated on your Medical ID!'
         );
         setTimeout(() => setStatusToast(''), 3500);
       } catch {
-        setStatusToast(isAr ? '⚠️ تعذر قراءة الصورة، جرب صورة أخرى.' : '⚠️ Failed to process photo.');
+ setStatusToast(isAr ? '⚠️ تعذر قراءة الصورة، جرب صورة أخرى.' : '⚠️ Failed to process photo.');
         setTimeout(() => setStatusToast(''), 3500);
       } finally {
         setPhotoLoading(false);
@@ -484,8 +485,8 @@ export default function SmartPassport() {
     setSharing(false);
     setStatusToast(
       isAr
-        ? '✅ تم تفعيل مشاركة الكارت الطبي والـ QR بنجاح!'
-        : '✅ Medical ID & QR sharing activated!'
+ ? '✅ تم تفعيل مشاركة الكارت الطبي والـ QR بنجاح!'
+ : '✅ Medical ID & QR sharing activated!'
     );
     setTimeout(() => setStatusToast(''), 3500);
   };
@@ -493,7 +494,7 @@ export default function SmartPassport() {
   const handleRevoke = async () => {
     await revokePassport(effectiveUid);
     setShare(null);
-    setStatusToast(isAr ? '🔒 تم إيقاف مشاركة الكارت الطبي.' : '🔒 Medical ID sharing stopped.');
+ setStatusToast(isAr ? '🔒 تم إيقاف مشاركة الكارت الطبي.' : '🔒 Medical ID sharing stopped.');
     setTimeout(() => setStatusToast(''), 3000);
   };
 
@@ -516,7 +517,7 @@ export default function SmartPassport() {
         a.click();
         URL.revokeObjectURL(url);
         setStatusToast(
-          isAr ? '✅ تم تنزيل الكارت الطبي كصورة PNG عالية الدقة!' : '✅ Medical ID downloaded as HD PNG!'
+ isAr ? '✅ تم تنزيل الكارت الطبي كصورة PNG عالية الدقة!' : '✅ Medical ID downloaded as HD PNG!'
         );
         setTimeout(() => setStatusToast(''), 3500);
       }
@@ -542,7 +543,7 @@ export default function SmartPassport() {
     }
     try {
       await navigator.clipboard.writeText(passportUrl);
-      setStatusToast(isAr ? '✅ تم نسخ رابط الكارت الطبي!' : '✅ Medical ID link copied!');
+ setStatusToast(isAr ? '✅ تم نسخ رابط الكارت الطبي!' : '✅ Medical ID link copied!');
       setTimeout(() => setStatusToast(''), 3000);
     } catch {
       /* ignore */
@@ -583,7 +584,7 @@ export default function SmartPassport() {
     <main className="wrap narrow" dir={isAr ? 'rtl' : 'ltr'} style={{ paddingBottom: 60 }}>
       <div className="no-print" style={{ textAlign: 'center', marginBottom: 16 }}>
         <span className="dawaya-pill-badge" style={{ marginBottom: 8 }}>
-          <span>🪪</span>
+          <span></span>
           <span>
             {isAr
               ? 'منصة دوايا الشاملة (26,572+ دواء) • الكارت الطبي الذكي'
@@ -591,7 +592,7 @@ export default function SmartPassport() {
           </span>
         </span>
         <h1 style={{ margin: '4px 0', color: 'var(--text, #101E36)' }}>
-          🪪 {isAr ? 'الكارت الطبي الذكي وبطاقة الطوارئ (ID Card)' : 'DAWAYA Smart Medical ID & Passport'}
+          {isAr ? 'الكارت الطبي الذكي وبطاقة الطوارئ (ID Card)' : 'DAWAYA Smart Medical ID & Passport'}
         </h1>
         <p className="muted small" style={{ margin: '4px auto 12px', maxWidth: 520 }}>
           {isAr
@@ -616,7 +617,7 @@ export default function SmartPassport() {
             }}
           >
             <span className="small" style={{ fontWeight: 700 }}>
-              💡{' '}
+              <Icon name="lightbulb" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
               {isAr
                 ? 'الكارت يعمل فوراً في وضع الزائر مع QR ذكي مشفر! سجل دخولك لمزامنة الكارت سحابياً عبر جميع أجهزتك.'
                 : 'Your Medical ID works immediately in Guest Mode! Sign in to sync across devices via Firebase.'}
@@ -627,7 +628,7 @@ export default function SmartPassport() {
               style={{ background: '#138866', color: '#101E36', borderColor: '#138866', fontWeight: 800 }}
               onClick={() => openAuthModal('login')}
             >
-              👤 {isAr ? 'تسجيل الدخول للمزامنة السحابية' : 'Sign In for Cloud Sync'}
+              <Icon name="userRound" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'تسجيل الدخول للمزامنة السحابية' : 'Sign In for Cloud Sync'}
             </button>
           </div>
         )}
@@ -649,9 +650,9 @@ export default function SmartPassport() {
 
       {/* تابز التنقل */}
       <div className="no-print" style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
-        {tabBtn('card', isAr ? '🪪 الكارت الطبي والـ QR' : '🪪 ID Card & QR')}
-        {tabBtn('health', isAr ? '🏥 بيانات الكارت والأدوية' : '🏥 Vitals & Meds')}
-        {tabBtn('share', isAr ? '🔐 حماية ومشاركة الـ PIN' : '🔐 PIN & Cloud Share')}
+ {tabBtn('card', isAr ? 'الكارت الطبي والـ QR' : ' ID Card & QR')}
+ {tabBtn('health', isAr ? 'بيانات الكارت والأدوية' : ' Vitals & Meds')}
+ {tabBtn('share', isAr ? 'حماية ومشاركة الـ PIN' : ' PIN & Cloud Share')}
       </div>
 
       {/* ── تاب الكارت الطبي ── */}
@@ -691,8 +692,8 @@ export default function SmartPassport() {
                   ? '⏳ جارٍ الرفع…'
                   : '⏳ Uploading…'
                 : isAr
-                  ? '📷 صورة شخصية للكارت'
-                  : '📷 Upload Photo'}
+                  ? 'صورة شخصية للكارت'
+                  : 'Upload Photo'}
             </button>
             <input
               ref={fileRef}
@@ -714,8 +715,8 @@ export default function SmartPassport() {
                   ? '⏳ جارٍ التجهيز…'
                   : '⏳ Rendering…'
                 : isAr
-                  ? '⬇️ تنزيل الكارت (HD PNG)'
-                  : '⬇️ Download ID (PNG)'}
+                  ? 'تنزيل الكارت (HD PNG)'
+                  : 'Download ID (PNG)'}
             </button>
 
             <button
@@ -723,7 +724,7 @@ export default function SmartPassport() {
               className="btn small ghost"
               onClick={() => window.print()}
             >
-              🖨️ {isAr ? 'طباعة الكارت الطبي' : 'Print Medical ID'}
+              {isAr ? 'طباعة الكارت الطبي' : 'Print Medical ID'}
             </button>
 
             <button
@@ -731,18 +732,18 @@ export default function SmartPassport() {
               className="btn small ghost"
               onClick={handleCopyOrShareLink}
             >
-              🔗 {isAr ? 'مشاركة رابط الكارت' : 'Share Link'}
+              <Icon name="externalLink" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'مشاركة رابط الكارت' : 'Share Link'}
             </button>
 
             <Link to="/health-profile" className="btn small ghost">
-              ✏️ {isAr ? 'تعديل بياناتي في ملفي الصحي' : 'Edit Full Profile'}
+              {isAr ? 'تعديل بياناتي في ملفي الصحي' : 'Edit Full Profile'}
             </Link>
           </div>
 
           {/* QR كبير منفرد للمسح السريع في الطوارئ */}
           <div className="card center no-print" style={{ textAlign: 'center', padding: '20px' }}>
             <div style={{ fontWeight: 900, color: 'var(--text, #101E36)', marginBottom: 6, fontSize: '1.05rem' }}>
-              📱 {isAr ? 'رمز الـ QR الطبي للطوارئ والعيادات' : 'Emergency & Clinic Medical QR Code'}
+              {isAr ? 'رمز الـ QR الطبي للطوارئ والعيادات' : 'Emergency & Clinic Medical QR Code'}
             </div>
             <p className="small muted" style={{ margin: '0 auto 12px', maxWidth: 420 }}>
               {isAr
@@ -777,17 +778,17 @@ export default function SmartPassport() {
               >
                 {isActive
                   ? isAr
-                    ? `✅ المشاركة السحابية مفعّلة — تنتهي بعد ${remaining} دقيقة`
-                    : `✅ Cloud Share Active — expires in ${remaining} min`
+ ? `✅ المشاركة السحابية مفعّلة — تنتهي بعد ${remaining} دقيقة`
+ : `✅ Cloud Share Active — expires in ${remaining} min`
                   : isAr
-                    ? '⚡ كود الطوارئ السريع جاهز للمسح'
-                    : '⚡ Emergency Snapshot QR Ready'}
+ ? '⚡ كود الطوارئ السريع جاهز للمسح'
+ : '⚡ Emergency Snapshot QR Ready'}
               </span>
               <Link
                 to={`/passport/${encodeURIComponent(effectiveUid)}?snap=${encodeURIComponent(passportUrl.split('snap=')[1] || '')}`}
                 className="btn small ghost"
               >
-                👁️ {isAr ? 'معاينة صفحة الطبيب عند مسح الكود' : 'Preview Clinician View'}
+                {isAr ? 'معاينة صفحة الطبيب عند مسح الكود' : 'Preview Clinician View'}
               </Link>
             </div>
           </div>
@@ -801,10 +802,10 @@ export default function SmartPassport() {
           <div className="card stack">
             <div className="row wrapRow" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ margin: 0 }}>
-                👤 {isAr ? 'البيانات الحيوية المطبوعة على الكارت' : 'Card Vital Information'}
+                <Icon name="userRound" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'البيانات الحيوية المطبوعة على الكارت' : 'Card Vital Information'}
               </h3>
               <Link to="/health-profile" className="btn small">
-                ✏️ {isAr ? 'تعديل من ملفي الصحي' : 'Edit in Health Profile'}
+                {isAr ? 'تعديل من ملفي الصحي' : 'Edit in Health Profile'}
               </Link>
             </div>
             <div className="grid">
@@ -846,7 +847,7 @@ export default function SmartPassport() {
           {/* الأمراض المزمنة */}
           <div className="card">
             <h3 style={{ marginBottom: 8 }}>
-              🏥 {isAr ? 'الأمراض المزمنة والحالات الصحية' : 'Chronic Conditions'}
+              <Icon name="hospital" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'الأمراض المزمنة والحالات الصحية' : 'Chronic Conditions'}
             </h3>
             <p className="small muted" style={{ marginBottom: 12 }}>
               {isAr
@@ -885,7 +886,7 @@ export default function SmartPassport() {
                       gap: 6,
                     }}
                   >
-                    🩺 {c}
+                    <Icon name="stethoscope" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{c}
                     <button
                       type="button"
                       onClick={() => removeChronic(i)}
@@ -911,10 +912,10 @@ export default function SmartPassport() {
           <div className="card">
             <div className="row wrapRow" style={{ justifyContent: 'space-between', marginBottom: 10 }}>
               <h3 style={{ margin: 0 }}>
-                ⚠️ {isAr ? 'الحساسية الدوائية المسجلة' : 'Recorded Drug Allergies'}
+ ⚠️ {isAr ? 'الحساسية الدوائية المسجلة' : 'Recorded Drug Allergies'}
               </h3>
               <Link to="/health-profile" className="btn small ghost">
-                ➕ {isAr ? 'إدارة الحساسية' : 'Manage Allergies'}
+                {isAr ? 'إدارة الحساسية' : 'Manage Allergies'}
               </Link>
             </div>
             {profile.allergies.length === 0 ? (
@@ -934,7 +935,7 @@ export default function SmartPassport() {
                 >
                   <strong>{a.drugName}</strong>
                   <span className="small muted" style={{ marginInlineStart: 8 }}>
-                    {a.severity === 'life_threatening' ? '🚨' : '⚠️'} {a.severity}
+ {a.severity === 'life_threatening' ? '' : '⚠️'} {a.severity}
                   </span>
                 </div>
               ))
@@ -945,10 +946,10 @@ export default function SmartPassport() {
           <div className="card">
             <div className="row wrapRow" style={{ justifyContent: 'space-between', marginBottom: 10 }}>
               <h3 style={{ margin: 0 }}>
-                💊 {isAr ? 'الأدوية الحالية والكورسات النشطة' : 'Current Active Medications'}
+                <Icon name="pill" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'الأدوية الحالية والكورسات النشطة' : 'Current Active Medications'}
               </h3>
               <Link to="/health-profile" className="btn small ghost">
-                ➕ {isAr ? 'إضافة دواء' : 'Add Medication'}
+                {isAr ? 'إضافة دواء' : 'Add Medication'}
               </Link>
             </div>
             {activeMedsCount === 0 ? (
@@ -968,7 +969,7 @@ export default function SmartPassport() {
                         border: '1px solid #bbf7d0',
                       }}
                     >
-                      <strong>💊 {m.drugName}</strong>
+                      <strong>{m.drugName}</strong>
                       <span className="small" style={{ marginInlineStart: 8 }}>
                         {m.prescribedDose} — {m.frequency}
                       </span>
@@ -985,7 +986,7 @@ export default function SmartPassport() {
                       border: '1px solid #bbf7d0',
                     }}
                   >
-                    <strong>💊 {m.drugName}</strong>
+                    <strong>{m.drugName}</strong>
                     {m.doseOrStrength && (
                       <span className="small" style={{ marginInlineStart: 8 }}>
                         {m.doseOrStrength}
@@ -1004,7 +1005,7 @@ export default function SmartPassport() {
                       border: '1px solid #5eead4',
                     }}
                   >
-                    <strong>⏱️ {s.medicineName}</strong>
+ <strong>⏱️ {s.medicineName}</strong>
                     <span className="small" style={{ marginInlineStart: 8 }}>
                       {s.prescribedDose} ({s.startDate} → {s.endDate})
                     </span>
@@ -1031,7 +1032,7 @@ export default function SmartPassport() {
               }}
             >
               <div style={{ fontWeight: 800, color: '#065f46', marginBottom: 6 }}>
-                ✅ {isAr ? 'المشاركة المحمية بـ PIN مفعّلة الآن' : 'PIN-Protected Sharing is Active'}
+ ✅ {isAr ? 'المشاركة المحمية بـ PIN مفعّلة الآن' : 'PIN-Protected Sharing is Active'}
               </div>
               <div className="small" style={{ color: '#047857', marginBottom: 12 }}>
                 {isAr ? `تنتهي الصلاحية بعد: ${remaining} دقيقة` : `Expires in: ${remaining} minutes`}
@@ -1042,7 +1043,7 @@ export default function SmartPassport() {
                 style={{ background: '#ef4444', color: '#fff', border: 'none', width: '100%' }}
                 onClick={handleRevoke}
               >
-                🚫 {isAr ? 'إيقاف المشاركة فورًا' : 'Revoke Access Now'}
+                {isAr ? 'إيقاف المشاركة فورًا' : 'Revoke Access Now'}
               </button>
             </div>
           ) : (
@@ -1055,7 +1056,7 @@ export default function SmartPassport() {
               }}
             >
               <div className="small" style={{ color: '#92400e', fontWeight: 700 }}>
-                🔒{' '}
+ 🔒{' '}
                 {isAr
                   ? 'يمكنك تعيين رمز PIN سري (4 أرقام) لحماية ملفك الكامل عند مشاركة الكارت مع الطبيب.'
                   : 'Set a 4+ digit PIN to protect your full medical record when sharing with your doctor.'}
@@ -1065,12 +1066,12 @@ export default function SmartPassport() {
 
           <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <h3 style={{ margin: 0 }}>
-              🔓 {isAr ? 'تفعيل أو تحديث رمز PIN للمشاركة الطبية' : 'Activate / Update PIN Sharing'}
+ 🔓 {isAr ? 'تفعيل أو تحديث رمز PIN للمشاركة الطبية' : 'Activate / Update PIN Sharing'}
             </h3>
 
             <div>
               <label className="small" style={{ display: 'block', marginBottom: 4, fontWeight: 700 }}>
-                🔑 {isAr ? 'رمز الـ PIN (4 أرقام على الأقل)' : 'PIN (min 4 digits)'}
+                {isAr ? 'رمز الـ PIN (4 أرقام على الأقل)' : 'PIN (min 4 digits)'}
               </label>
               <input
                 className="input"
@@ -1086,7 +1087,7 @@ export default function SmartPassport() {
 
             <div>
               <label className="small" style={{ display: 'block', marginBottom: 4, fontWeight: 700 }}>
-                ⏱️ {isAr ? 'مدة صلاحية الرابط الطبي' : 'Access Duration'}
+ ⏱️ {isAr ? 'مدة صلاحية الرابط الطبي' : 'Access Duration'}
               </label>
               <SmartNativeSelect
                 className="input"
@@ -1114,8 +1115,8 @@ export default function SmartPassport() {
                   ? '⏳ جارٍ التفعيل والمزامنة…'
                   : '⏳ Activating & Syncing…'
                 : isAr
-                  ? '🔓 حفظ الـ PIN وتفعيل مشاركة الكارت'
-                  : '🔓 Save PIN & Activate Passport'}
+ ? '🔓 حفظ الـ PIN وتفعيل مشاركة الكارت'
+ : '🔓 Save PIN & Activate Passport'}
             </button>
           </div>
 
@@ -1123,7 +1124,7 @@ export default function SmartPassport() {
           {logs.length > 0 && (
             <div className="card">
               <h3 style={{ marginBottom: 10 }}>
-                📋 {isAr ? 'سجل اطلاع الأطباء على البطاقة' : 'Clinician Access Log'}
+                <Icon name="clipboardList" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'سجل اطلاع الأطباء على البطاقة' : 'Clinician Access Log'}
               </h3>
               {logs.map((log, i) => (
                 <div
@@ -1137,7 +1138,7 @@ export default function SmartPassport() {
                     color: '#475569',
                   }}
                 >
-                  👁️ {new Date(log.accessedAt).toLocaleString(isAr ? 'ar-EG' : 'en-US')}
+                  {new Date(log.accessedAt).toLocaleString(isAr ? 'ar-EG' : 'en-US')}
                 </div>
               ))}
             </div>

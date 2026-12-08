@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from 'react';
 import {
@@ -170,14 +171,14 @@ export function DawayaMedicineAdminManager({
       });
       setStatusMsg(
         isAr
-          ? `✅ تمت مزامنة أسعار السوق مباشرة! تم فحص ${res.matchedCount} دواء وتحديث سعر ${res.priceChangedCount} دواء فوراً لدى جميع المستخدمين.`
-          : `✅ Live market prices synced! Matched ${res.matchedCount} drugs and updated ${res.priceChangedCount} prices across all users.`
+ ? `✅ تمت مزامنة أسعار السوق مباشرة! تم فحص ${res.matchedCount} دواء وتحديث سعر ${res.priceChangedCount} دواء فوراً لدى جميع المستخدمين.`
+ : `✅ Live market prices synced! Matched ${res.matchedCount} drugs and updated ${res.priceChangedCount} prices across all users.`
       );
     } catch (err) {
       setStatusMsg(
         isAr
-          ? `⚠️ تعذر سحب الأسعار من الرابط (تأكد أن الرابط مباشر لملف CSV أو JSON ومتاح للوصول العام): ${String(err)}`
-          : `⚠️ Failed to fetch price feed URL: ${String(err)}`
+ ? `⚠️ تعذر سحب الأسعار من الرابط (تأكد أن الرابط مباشر لملف CSV أو JSON ومتاح للوصول العام): ${String(err)}`
+ : `⚠️ Failed to fetch price feed URL: ${String(err)}`
       );
     } finally {
       setPriceSyncing(false);
@@ -203,8 +204,8 @@ export function DawayaMedicineAdminManager({
         });
         setStatusMsg(
           isAr
-            ? `✅ تم تطبيق شيت أسعار السوق (${file.name}): تطابق ${res.matchedCount.toLocaleString()} دواء، وتم تحديث سعر ${res.priceChangedCount.toLocaleString()} دواء فوراً مع حفظ السعر السابق!`
-            : `✅ Applied market price sheet (${file.name}): matched ${res.matchedCount.toLocaleString()} drugs, updated ${res.priceChangedCount.toLocaleString()} prices!`
+ ? `✅ تم تطبيق شيت أسعار السوق (${file.name}): تطابق ${res.matchedCount.toLocaleString()} دواء، وتم تحديث سعر ${res.priceChangedCount.toLocaleString()} دواء فوراً مع حفظ السعر السابق!`
+ : `✅ Applied market price sheet (${file.name}): matched ${res.matchedCount.toLocaleString()} drugs, updated ${res.priceChangedCount.toLocaleString()} prices!`
         );
       } finally {
         setPriceSyncing(false);
@@ -252,8 +253,8 @@ export function DawayaMedicineAdminManager({
     });
     setStatusMsg(
       isAr
-        ? `✅ تم حفظ وتحديث بيانات الدواء (${editingItem.a}) وتوثيق العملية في سجل التدقيق.`
-        : `✅ Saved medicine (${editingItem.n}) and logged to audit trail.`
+ ? `✅ تم حفظ وتحديث بيانات الدواء (${editingItem.a}) وتوثيق العملية في سجل التدقيق.`
+ : `✅ Saved medicine (${editingItem.n}) and logged to audit trail.`
     );
     setEditingItem(null);
   };
@@ -296,8 +297,8 @@ export function DawayaMedicineAdminManager({
       });
       setStatusMsg(
         isAr
-          ? `✅ تم استيراد ${imported.length} سجل دوائي بنجاح من (${file.name}) وتحديث الفهرس.`
-          : `✅ Bulk imported ${imported.length} records from (${file.name}).`
+ ? `✅ تم استيراد ${imported.length} سجل دوائي بنجاح من (${file.name}) وتحديث الفهرس.`
+ : `✅ Bulk imported ${imported.length} records from (${file.name}).`
       );
     };
     reader.readAsText(file);
@@ -308,8 +309,8 @@ export function DawayaMedicineAdminManager({
     if (!configured || !db) {
       setStatusMsg(
         isAr
-          ? 'ℹ️ قاعدة بيانات Firebase غير متصلة حالياً؛ جميع السجلات الـ 26,572 محفوظة ومفهرسة محلياً في chunks جاهزة للعمل.'
-          : 'ℹ️ Firestore is offline; all 26,572 records are indexed and active via local chunked storage.'
+ ? 'ℹ️ قاعدة بيانات Firebase غير متصلة حالياً؛ جميع السجلات الـ 26,572 محفوظة ومفهرسة محلياً في chunks جاهزة للعمل.'
+ : 'ℹ️ Firestore is offline; all 26,572 records are indexed and active via local chunked storage.'
       );
       return;
     }
@@ -331,14 +332,14 @@ export function DawayaMedicineAdminManager({
       });
       setBatchProgress(
         isAr
-          ? `✅ تمت المزامنة الدفعية الآمنة (Idempotent Batch Write) لعدد ${sampleBatch.length} سجل إلى Firestore بدون تكرار.`
-          : `✅ Committed idempotent batch of ${sampleBatch.length} records to Firestore.`
+ ? `✅ تمت المزامنة الدفعية الآمنة (Idempotent Batch Write) لعدد ${sampleBatch.length} سجل إلى Firestore بدون تكرار.`
+ : `✅ Committed idempotent batch of ${sampleBatch.length} records to Firestore.`
       );
     } catch (err) {
       setBatchProgress(
         isAr
-          ? `⚠️ تعذر الكتابة الدفعية في Firestore (تحقق من الصلاحيات): ${String(err)}`
-          : `⚠️ Firestore batch sync failed: ${String(err)}`
+ ? `⚠️ تعذر الكتابة الدفعية في Firestore (تحقق من الصلاحيات): ${String(err)}`
+ : `⚠️ Firestore batch sync failed: ${String(err)}`
       );
     } finally {
       setBatchSyncing(false);
@@ -351,7 +352,7 @@ export function DawayaMedicineAdminManager({
         <div className="head">
           <div>
             <h2 style={{ margin: 0 }}>
-              💊{' '}
+              <Icon name="pill" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
               {isAr
                 ? `إدارة قاعدة بيانات أدوية دوايا الشاملة (${totalCount.toLocaleString()} سجل)`
                 : `DAWAYA Comprehensive Medicine Database Management (${totalCount.toLocaleString()} Records)`}
@@ -368,21 +369,21 @@ export function DawayaMedicineAdminManager({
               className={`btn small ${subView === 'browse_edit' ? '' : 'ghost'}`}
               onClick={() => setSubView('browse_edit')}
             >
-              🔍 {isAr ? 'البحث والتعديل' : 'Browse & Edit'}
+ 🔍 {isAr ? 'البحث والتعديل' : 'Browse & Edit'}
             </button>
             <button
               type="button"
               className={`btn small ${subView === 'bulk_import' ? '' : 'ghost'}`}
               onClick={() => setSubView('bulk_import')}
             >
-              📥 {isAr ? 'الاستيراد الجماعي والترحيل الآمن' : 'Bulk Import & Migration'}
+              <Icon name="download" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'الاستيراد الجماعي والترحيل الآمن' : 'Bulk Import & Migration'}
             </button>
             <button
               type="button"
               className={`btn small ${subView === 'duplicates' ? '' : 'ghost'}`}
               onClick={() => setSubView('duplicates')}
             >
-              🧬 {isAr ? `كشف التكرارات (${importReport?.duplicateBrandStrengthFormGroups ?? 217})` : 'Duplicate Detection'}
+              {isAr ? `كشف التكرارات (${importReport?.duplicateBrandStrengthFormGroups ?? 217})` : 'Duplicate Detection'}
             </button>
             <button
               type="button"
@@ -392,7 +393,7 @@ export function DawayaMedicineAdminManager({
                 setVerFilter('requires_verification');
               }}
             >
-              🛡️ {isAr ? `قائمة المراجعة (${(importReport?.recordsRequiringManualReview ?? 2882).toLocaleString()})` : 'Verification Queue'}
+              <Icon name="shieldCheck" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? `قائمة المراجعة (${(importReport?.recordsRequiringManualReview ?? 2882).toLocaleString()})` : 'Verification Queue'}
             </button>
           </div>
         </div>
@@ -434,9 +435,9 @@ export function DawayaMedicineAdminManager({
               style={{ width: 'auto' }}
             >
               <option value="all">{isAr ? 'كل حالات التوثيق' : 'All Statuses'}</option>
-              <option value="verified">{isAr ? '✅ موثق ومكتمل' : '✅ Verified'}</option>
+ <option value="verified">{isAr ? '✅ موثق ومكتمل' : '✅ Verified'}</option>
               <option value="requires_verification">
-                {isAr ? '⚠️ يتطلب مراجعة يدوية' : '⚠️ Requires Review'}
+ {isAr ? '⚠️ يتطلب مراجعة يدوية' : '⚠️ Requires Review'}
               </option>
             </SmartNativeSelect>
           </div>
@@ -475,8 +476,8 @@ export function DawayaMedicineAdminManager({
                       <span className={`badge ${item.v === 1 ? 'approved' : 'pending_review'}`}>
                         {item.v === 1
                           ? isAr
-                            ? 'موثق ✓'
-                            : 'Verified ✓'
+ ? 'موثق ✓'
+ : 'Verified ✓'
                           : isAr
                           ? 'يتطلب مراجعة'
                           : 'Needs Review'}
@@ -488,7 +489,7 @@ export function DawayaMedicineAdminManager({
                         className="btn small ghost"
                         onClick={() => setEditingItem({ ...item })}
                       >
-                        ✏️ {isAr ? 'تعديل' : 'Edit'}
+                        {isAr ? 'تعديل' : 'Edit'}
                       </button>
                     </td>
                   </tr>
@@ -502,7 +503,7 @@ export function DawayaMedicineAdminManager({
       {editingItem && (
         <form onSubmit={handleSaveEditedMedicine} className="card form" style={{ border: '2px solid #138866' }}>
           <h3>
-            ✏️ {isAr ? `تعديل سجل الدواء (${editingItem.i})` : `Edit Medicine Record (${editingItem.i})`}
+            {isAr ? `تعديل سجل الدواء (${editingItem.i})` : `Edit Medicine Record (${editingItem.i})`}
           </h3>
           <div className="grid">
             <div>
@@ -564,7 +565,7 @@ export function DawayaMedicineAdminManager({
           </div>
           <div className="row" style={{ gap: '8px', marginTop: '10px' }}>
             <button type="submit" className="btn small">
-              💾 {isAr ? 'حفظ التعديلات' : 'Save Changes'}
+ 💾 {isAr ? 'حفظ التعديلات' : 'Save Changes'}
             </button>
             <button
               type="button"
@@ -581,7 +582,7 @@ export function DawayaMedicineAdminManager({
         <div className="stack">
           <div className="card stack" style={{ border: '2px solid #10b981' }}>
             <h3>
-              🔄{' '}
+              <Icon name="refreshCw" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{' '}
               {isAr
                 ? 'مزامنة أسعار السوق المباشرة والأوتوماتيكية (Live Market Price Sync)'
                 : 'Live Market Price Auto-Sync (EDA / Pharmacy Feed / Google Sheets CSV)'}
@@ -618,12 +619,12 @@ export function DawayaMedicineAdminManager({
                 style={{ flex: 1, minWidth: '240px' }}
               />
               <button type="submit" className="btn" disabled={priceSyncing}>
-                ⚡ {isAr ? 'ربط ومزامنة الأسعار الآن' : 'Connect & Sync Prices Now'}
+ ⚡ {isAr ? 'ربط ومزامنة الأسعار الآن' : 'Connect & Sync Prices Now'}
               </button>
             </form>
             <div className="row wrapRow" style={{ gap: '12px' }}>
               <label className="btn ghost" style={{ cursor: 'pointer' }}>
-                📊 {isAr ? 'رفع شيت تحديث أسعار السوق (CSV / JSON)' : 'Upload Market Price Sheet (CSV / JSON)'}
+                <Icon name="fileText" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'رفع شيت تحديث أسعار السوق (CSV / JSON)' : 'Upload Market Price Sheet (CSV / JSON)'}
                 <input
                   type="file"
                   accept=".csv,.json"
@@ -635,7 +636,7 @@ export function DawayaMedicineAdminManager({
           </div>
 
           <div className="card stack">
-            <h3>📥 {isAr ? 'الاستيراد الجماعي للأدوية والترحيل الآمن لقاعدة البيانات' : 'Bulk Medicine Import & Safe Idempotent Migration'}</h3>
+            <h3>{isAr ? 'الاستيراد الجماعي للأدوية والترحيل الآمن لقاعدة البيانات' : 'Bulk Medicine Import & Safe Idempotent Migration'}</h3>
             <p className="small muted">
               {isAr
                 ? 'ارفع ملف CSV أو JSON لإضافته بشكل غير تدميري (Idempotent) دون مسح أي سجلات مضادات حيوية أو ملفات مرضى، أو شغّل المزامنة الدفعية مع Firestore.'
@@ -643,7 +644,7 @@ export function DawayaMedicineAdminManager({
             </p>
             <div className="row wrapRow" style={{ gap: '12px' }}>
               <label className="btn" style={{ cursor: 'pointer' }}>
-                📂 {isAr ? 'رفع ملف أدوية جماعي (CSV / JSON)' : 'Upload Bulk CSV / JSON'}
+                <Icon name="fileText" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'رفع ملف أدوية جماعي (CSV / JSON)' : 'Upload Bulk CSV / JSON'}
                 <input
                   type="file"
                   accept=".csv,.json"
@@ -657,7 +658,7 @@ export function DawayaMedicineAdminManager({
                 disabled={batchSyncing}
                 onClick={handleRunControlledFirestoreBatchSync}
               >
-                ☁️ {isAr ? 'تشغيل المزامنة الدفعية الآمنة مع Firestore' : 'Run Idempotent Firestore Batch Sync'}
+ ☁️ {isAr ? 'تشغيل المزامنة الدفعية الآمنة مع Firestore' : 'Run Idempotent Firestore Batch Sync'}
               </button>
             </div>
             {batchProgress && <div className="notice">{batchProgress}</div>}
@@ -668,7 +669,7 @@ export function DawayaMedicineAdminManager({
       {subView === 'duplicates' && (
         <div className="card stack">
           <h3>
-            🧬{' '}
+            {' '}
             {isAr
               ? `كاشف التكرارات في قاعدة البيانات (${duplicateGroups.length} مجموعة معروضة من أصل ${importReport?.duplicateBrandStrengthFormGroups ?? 217})`
               : `Database Duplicate Detector (${duplicateGroups.length} shown of ${importReport?.duplicateBrandStrengthFormGroups ?? 217})`}
@@ -753,13 +754,13 @@ export function DawayaContentAndArticlesAdmin({
     setNewTitleEn('');
     setNewSumAr('');
     setNewSumEn('');
-    setMsg(isAr ? '✅ تمت إضافة المقال التوعوي بنجاح.' : '✅ Educational article added.');
+ setMsg(isAr ? '✅ تمت إضافة المقال التوعوي بنجاح.' : '✅ Educational article added.');
   };
 
   return (
     <div className="stack">
       <div className="card stack">
-        <h2>📰 {isAr ? 'إدارة المحتوى والمقالات التوعوية والطبية' : 'Content & Educational Article Management'}</h2>
+        <h2>{isAr ? 'إدارة المحتوى والمقالات التوعوية والطبية' : 'Content & Educational Article Management'}</h2>
         {msg && <div className="notice">{msg}</div>}
         <form onSubmit={handleAddArticle} className="form">
           <div className="grid">
@@ -781,13 +782,13 @@ export function DawayaContentAndArticlesAdmin({
             </div>
           </div>
           <button type="submit" className="btn small" style={{ width: 'fit-content' }}>
-            ➕ {isAr ? 'نشر مقال توعوي جديد' : 'Publish New Educational Article'}
+            {isAr ? 'نشر مقال توعوي جديد' : 'Publish New Educational Article'}
           </button>
         </form>
       </div>
 
       <div className="card stack">
-        <h3>📚 {isAr ? `المقالات المنشورة (${articles.length})` : `Published Articles (${articles.length})`}</h3>
+        <h3>{isAr ? `المقالات المنشورة (${articles.length})` : `Published Articles (${articles.length})`}</h3>
         {articles.map((a) => (
           <div key={a.id} className="subcard rowcard">
             <div>
@@ -907,8 +908,8 @@ export function DawayaSystemAiDataSourcesAndAuditAdmin({
     });
     setConfigSavedMsg(
       isAr
-        ? '✅ تم حفظ إعدادات المساعد الذكي (DAWAYA AI) وتوثيقها في سجل التدقيق.'
-        : '✅ Saved DAWAYA AI configuration and logged to audit trail.'
+ ? '✅ تم حفظ إعدادات المساعد الذكي (DAWAYA AI) وتوثيقها في سجل التدقيق.'
+ : '✅ Saved DAWAYA AI configuration and logged to audit trail.'
     );
   };
 
@@ -916,7 +917,7 @@ export function DawayaSystemAiDataSourcesAndAuditAdmin({
     <div className="stack">
       {/* 1. Platform Statistics */}
       <div className="card stack">
-        <h2>📈 {isAr ? 'إحصائيات منصة دوايا الشاملة (Platform Statistics)' : 'DAWAYA Platform Statistics'}</h2>
+        <h2>{isAr ? 'إحصائيات منصة دوايا الشاملة (Platform Statistics)' : 'DAWAYA Platform Statistics'}</h2>
         <div className="dawaya-kpi-grid">
           <div className="dawaya-kpi-card">
             <div className="small muted">{isAr ? 'إجمالي الأدوية المستوردة' : 'Total Imported Medicines'}</div>
@@ -945,7 +946,7 @@ export function DawayaSystemAiDataSourcesAndAuditAdmin({
 
       {/* 2. AI Configuration */}
       <div className="card stack">
-        <h2>🤖 {isAr ? 'إعدادات وحوكمة المساعد الذكي (DAWAYA AI Configuration)' : 'DAWAYA AI Assistant Configuration & Governance'}</h2>
+        <h2>{isAr ? 'إعدادات وحوكمة المساعد الذكي (DAWAYA AI Configuration)' : 'DAWAYA AI Assistant Configuration & Governance'}</h2>
         {configSavedMsg && <div className="notice">{configSavedMsg}</div>}
         <label className="check">
           <input
@@ -991,7 +992,7 @@ export function DawayaSystemAiDataSourcesAndAuditAdmin({
         </label>
         <div style={{ marginTop: '8px', marginBottom: '8px' }}>
           <label className="small" style={{ display: 'block', fontWeight: 800, marginBottom: '4px' }}>
-            🔑 {isAr ? 'مفتاح Gemini 2.5 Flash Vision المجاني لقراءة خط الأطباء بالروشتات (من Google AI Studio):' : 'Free Gemini 2.5 Flash Vision API Key (Google AI Studio):'}
+            {isAr ? 'مفتاح Gemini 2.5 Flash Vision المجاني لقراءة خط الأطباء بالروشتات (من Google AI Studio):' : 'Free Gemini 2.5 Flash Vision API Key (Google AI Studio):'}
           </label>
           <input
             type="password"
@@ -1008,13 +1009,13 @@ export function DawayaSystemAiDataSourcesAndAuditAdmin({
           style={{ width: 'fit-content' }}
           onClick={handleSaveAiConfig}
         >
-          💾 {isAr ? 'حفظ إعدادات الذكاء الاصطناعي' : 'Save AI Configuration'}
+ 💾 {isAr ? 'حفظ إعدادات الذكاء الاصطناعي' : 'Save AI Configuration'}
         </button>
       </div>
 
       {/* 3. Data Source Management */}
       <div className="card stack">
-        <h2>🗄️ {isAr ? 'إدارة مصادر البيانات الطبية المرجعية (Data Source Management)' : 'Medical Data Source Management'}</h2>
+        <h2>{isAr ? 'إدارة مصادر البيانات الطبية المرجعية (Data Source Management)' : 'Medical Data Source Management'}</h2>
         <div className="tablewrap">
           <table className="tbl">
             <thead>
@@ -1046,7 +1047,7 @@ export function DawayaSystemAiDataSourcesAndAuditAdmin({
 
       {/* 4. Immutable Admin Audit Logs */}
       <div className="card stack">
-        <h2>🛡️ {isAr ? 'سجل التدقيق الإداري غير القابل للتعديل (Immutable Audit Logs)' : 'Administrative Audit Logs'}</h2>
+        <h2>{isAr ? 'سجل التدقيق الإداري غير القابل للتعديل (Immutable Audit Logs)' : 'Administrative Audit Logs'}</h2>
         {auditLogs.length === 0 ? (
           <p className="small muted">
             {isAr

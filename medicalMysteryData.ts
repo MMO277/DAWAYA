@@ -4,7 +4,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
   "gameId": "medicalMystery",
   "route": "/medical-mystery",
   "worldPreset": "medical_mystery",
-  "gameIcon": "🕵️‍♂️",
+ "gameIcon": "‍️",
   "gameTitle": {
     "ar": "الألغاز الطبية 3D: محقق سلامة المرضى ومكافحة العدوى",
     "en": "Medical Mystery 3D: Clinical Safety & Stewardship Detective"
@@ -26,8 +26,8 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
     "en": "How to Investigate in Medical Mystery 3D:"
   },
   "controlsHintBody": {
-    "ar": "افحص محطات القرائن بالتسلسل (حيث تفتح القرينة الأولى قفل القرينة الثانية)، راجع «سجل الأدلة 📓»، ثم استجوب الشهود وقدّم استنتاجك النهائي.",
-    "en": "Inspect the 3D clue stations in sequence (Clue 1 unlocks Clue 2), review your Evidence Journal (📓), and question the team to solve the case."
+    "ar": "افحص محطات القرائن بالتسلسل (حيث تفتح القرينة الأولى قفل القرينة الثانية)، راجع «سجل الأدلة »، ثم استجوب الشهود وقدّم استنتاجك النهائي.",
+    "en": "Inspect the 3D clue stations in sequence (Clue 1 unlocks Clue 2), review your Evidence Journal (), and question the team to solve the case."
   },
   "showInventoryBar": true,
   "enableEvidenceJournal": true,
@@ -56,7 +56,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       "accentColor": 12616956,
       "skinColor": 16041893,
       "hatType": "doctor_hair",
-      "avatarEmoji": "🕵️‍♀️",
+ "avatarEmoji": "‍️",
       "defaultGreeting": {
         "ar": "أهلاً بك في فريق التحقيق السريري! اجمع القرائن المتسلسلة في الغرفة ثلاثية الأبعاد قبل تقديم الاستنتاج النهائي للقضية.",
         "en": "Welcome to the Clinical Safety Investigation Team! Follow the 3D clue chain before presenting your root-cause conclusion."
@@ -86,7 +86,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       "accentColor": 3718648,
       "skinColor": 15843997,
       "hatType": "nurse_cap",
-      "avatarEmoji": "👩‍⚕️",
+ "avatarEmoji": "‍️",
       "defaultGreeting": {
         "ar": "مرحباً! سجلات التسليم السريري ومكافحة العدوى تساعدنا على كشف الثغرات النظامية ومنع تكرارها.",
         "en": "Hello! Shift handover logs and IPC records help us uncover systemic gaps and prevent recurrence."
@@ -116,7 +116,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       "accentColor": 3003583,
       "skinColor": 14855040,
       "hatType": "lab_goggles",
-      "avatarEmoji": "🧑‍🔬",
+ "avatarEmoji": "‍",
       "defaultGreeting": {
         "ar": "أهلاً بك! تتبع سلسلة حيازة العينات وتقارير الحساسية الدوائية (AST) يكشف جذور الأخطاء التشخيصية.",
         "en": "Welcome! Auditing specimen chain-of-custody and AST reports reveals the root cause of diagnostic discrepancies."
@@ -146,7 +146,7 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
       "accentColor": 9133302,
       "skinColor": 15119498,
       "hatType": "pharmacist_glasses",
-      "avatarEmoji": "💊",
+      "avatarEmoji": "",
       "defaultGreeting": {
         "ar": "مرحباً! مراجعة سجل إعطاء الأدوية (MAR) وتنبيهات الحساسية المتصالبة تحمي المرضى من الأحداث الدوائية الضارة.",
         "en": "Hello! Auditing Medication Administration Records (MAR) and allergy alerts protects patients from adverse drug events."
@@ -175,10 +175,10 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
         "ar": "قضية تحقيق سريري #1",
         "en": "Clinical Mystery Case #1"
       },
-      "badgeIcon": "🔍",
+ "badgeIcon": "🔍",
       "badgeTitle": {
-        "ar": "🔍 محقق القضية 1: كاشف تبديل العينات",
-        "en": "🔍 Case 1 Solved: Specimen Swap Detective"
+ "ar": "🔍 محقق القضية 1: كاشف تبديل العينات",
+ "en": "🔍 Case 1 Solved: Specimen Swap Detective"
       },
       "primaryNpc": "labOmar",
       "briefing": {
@@ -205,11 +205,11 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 561586,
           "accentColor": 2282478,
-          "iconEmoji": "🧪",
+          "iconEmoji": "",
           "shape": "specimen_cooler",
           "rewardItem": {
             "id": "item-c1-cooler-log",
-            "icon": "🧪",
+            "icon": "",
             "label": {
               "ar": "قرينة 1: سجل استلام العينات 08:14",
               "en": "Clue 1: 08:14 Specimen Log"
@@ -299,12 +299,12 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 8141549,
           "accentColor": 12616956,
-          "iconEmoji": "🏷️",
+          "iconEmoji": "",
           "shape": "evidence_board",
           "requiresPropId": "c1-clue-cooler",
           "rewardItem": {
             "id": "item-c1-printer-audit",
-            "icon": "🏷️",
+            "icon": "",
             "label": {
               "ar": "قرينة 2: إثبات الطباعة المسبقة المجمعة",
               "en": "Clue 2: Batch-Print Audit Trail"
@@ -467,8 +467,8 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
               "nextNodeId": "investigatorNour_start",
               "quality": "caution",
               "immediateFeedback": {
-                "ar": "راجع سجل الأدلة (📓): القرائن تثبت طباعة الملصقين معاً الساعة 07:55 وتبديلهما في الممر.",
-                "en": "Check your Evidence Journal (📓): The clues prove batch-printing at 07:55 AM and hallway swapping."
+                "ar": "راجع سجل الأدلة (): القرائن تثبت طباعة الملصقين معاً الساعة 07:55 وتبديلهما في الممر.",
+                "en": "Check your Evidence Journal (): The clues prove batch-printing at 07:55 AM and hallway swapping."
               },
               "rationale": {
                 "ar": "تحقيق بارع! طباعة ملصقات لمريضين معاً وأخذ أنابيب غير معنونة إلى الممر أدى إلى تبديل الملصقين. القاعدة الذهبية: الترميز يتم بجانب السرير فوراً ولكل مريض على حدة.",
@@ -524,10 +524,10 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
         "ar": "قضية تحقيق سريري #2",
         "en": "Clinical Mystery Case #2"
       },
-      "badgeIcon": "🛡️",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "🛡️ محقق القضية 2: صائد فجوات الحساسية",
-        "en": "🛡️ Case 2 Solved: Allergy Reconciliation Detective"
+        "ar": "محقق القضية 2: صائد فجوات الحساسية",
+        "en": "Case 2 Solved: Allergy Reconciliation Detective"
       },
       "primaryNpc": "pharmacistYasser",
       "briefing": {
@@ -554,11 +554,11 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 14427686,
           "accentColor": 16281969,
-          "iconEmoji": "🔴",
+          "iconEmoji": "",
           "shape": "nursing_id_scanner",
           "rewardItem": {
             "id": "item-c2-triage-sheet",
-            "icon": "🔴",
+            "icon": "",
             "label": {
               "ar": "قرينة 1: وثيقة حساسية الطوارئ والسوار الأحمر",
               "en": "Clue 1: ED Allergy Sheet & Red Band"
@@ -648,12 +648,12 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 8141549,
           "accentColor": 12616956,
-          "iconEmoji": "💻",
+          "iconEmoji": "",
           "shape": "mar_audit_terminal",
           "requiresPropId": "c2-clue-intake",
           "rewardItem": {
             "id": "item-c2-mar-log",
-            "icon": "💻",
+            "icon": "",
             "label": {
               "ar": "قرينة 2: سجل تخطي حقل الحساسية الإلكتروني",
               "en": "Clue 2: Electronic NKDA Bypass Log"
@@ -873,10 +873,10 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
         "ar": "قضية تحقيق سريري #3",
         "en": "Clinical Mystery Case #3"
       },
-      "badgeIcon": "📋",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "📋 محقق القضية 3: حارس التسليم السريري SBAR",
-        "en": "📋 Case 3 Solved: SBAR Continuity Investigator"
+        "ar": "محقق القضية 3: حارس التسليم السريري SBAR",
+        "en": "Case 3 Solved: SBAR Continuity Investigator"
       },
       "primaryNpc": "nurseSalma",
       "briefing": {
@@ -903,11 +903,11 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 165063,
           "accentColor": 3718648,
-          "iconEmoji": "📋",
+          "iconEmoji": "",
           "shape": "sbar_podium",
           "rewardItem": {
             "id": "item-c3-sbar-sheet",
-            "icon": "📋",
+            "icon": "",
             "label": {
               "ar": "قرينة 1: نموذج SBAR منسوخ بدون تحديث المزارع",
               "en": "Clue 1: Unupdated SBAR Handover Sheet"
@@ -997,12 +997,12 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 889992,
           "accentColor": 3003583,
-          "iconEmoji": "📝",
+          "iconEmoji": "",
           "shape": "evidence_board",
           "requiresPropId": "c3-clue-sbar",
           "rewardItem": {
             "id": "item-c3-sticky-note",
-            "icon": "📝",
+            "icon": "",
             "label": {
               "ar": "قرينة 2: ورقة لاصقة منسية وقت تبديل الشفت",
               "en": "Clue 2: Forgotten Shift-Change Sticky Note"
@@ -1222,10 +1222,10 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
         "ar": "قضية تحقيق سريري #4",
         "en": "Clinical Mystery Case #4"
       },
-      "badgeIcon": "🧼",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "🧼 محقق القضية 4: كاشف التلوث غير المرئي",
-        "en": "🧼 Case 4 Solved: Invisible Vector Detective"
+        "ar": "محقق القضية 4: كاشف التلوث غير المرئي",
+        "en": "Case 4 Solved: Invisible Vector Detective"
       },
       "primaryNpc": "nurseSalma",
       "briefing": {
@@ -1252,11 +1252,11 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 889992,
           "accentColor": 3003583,
-          "iconEmoji": "🧴",
+          "iconEmoji": "",
           "shape": "hand_sink",
           "rewardItem": {
             "id": "item-c4-dispenser-log",
-            "icon": "🧴",
+            "icon": "",
             "label": {
               "ar": "قرينة 1: فجوة بين سحب القفازات وضغطات المعقم",
               "en": "Clue 1: Glove vs. Handrub Discrepancy"
@@ -1346,12 +1346,12 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 8141549,
           "accentColor": 3718648,
-          "iconEmoji": "🔦",
+          "iconEmoji": "",
           "shape": "equipment_uv_tracer",
           "requiresPropId": "c4-clue-sink",
           "rewardItem": {
             "id": "item-c4-uv-keyboard",
-            "icon": "🔦",
+            "icon": "",
             "label": {
               "ar": "قرينة 2: توهج UV على لوحة مفاتيح العربة المشتركة",
               "en": "Clue 2: UV Glow on Shared Cart Keyboard"
@@ -1571,10 +1571,10 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
         "ar": "قضية تحقيق سريري #5",
         "en": "Clinical Mystery Case #5"
       },
-      "badgeIcon": "🔬",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "🔬 محقق القضية 5: خبير توقيت المزارع البكتيرية",
-        "en": "🔬 Case 5 Solved: Culture Timing Sleuth"
+        "ar": "محقق القضية 5: خبير توقيت المزارع البكتيرية",
+        "en": "Case 5 Solved: Culture Timing Sleuth"
       },
       "primaryNpc": "labOmar",
       "briefing": {
@@ -1601,11 +1601,11 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 561586,
           "accentColor": 2282478,
-          "iconEmoji": "🔬",
+          "iconEmoji": "",
           "shape": "lab_analyzer",
           "rewardItem": {
             "id": "item-c5-gram-slide",
-            "icon": "🔬",
+            "icon": "",
             "label": {
               "ar": "قرينة 1: بكتيريا متضررة في صبغة غرام (11:30 ص)",
               "en": "Clue 1: Damaged Rods on 11:30 AM Gram Stain"
@@ -1695,12 +1695,12 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 8141549,
           "accentColor": 12616956,
-          "iconEmoji": "⏱️",
+ "iconEmoji": "⏱️",
           "shape": "mar_audit_terminal",
           "requiresPropId": "c5-clue-lab",
           "rewardItem": {
             "id": "item-c5-mar-timeline",
-            "icon": "⏱️",
+ "icon": "⏱️",
             "label": {
               "ar": "قرينة 2: إعطاء المضاد (09:15) قبل سحب المزرعة (11:30)",
               "en": "Clue 2: Antibiotic Given 2h Before Culture"
@@ -1920,10 +1920,10 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
         "ar": "قضية تحقيق سريري #6",
         "en": "Clinical Mystery Case #6"
       },
-      "badgeIcon": "🧬",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "🧬 محقق القضية 6: كاشف آليات المقاومة البكتيرية",
-        "en": "🧬 Case 6 Solved: Resistance Pattern Detective"
+        "ar": "محقق القضية 6: كاشف آليات المقاومة البكتيرية",
+        "en": "Case 6 Solved: Resistance Pattern Detective"
       },
       "primaryNpc": "pharmacistYasser",
       "briefing": {
@@ -1950,11 +1950,11 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 366185,
           "accentColor": 3462041,
-          "iconEmoji": "🧬",
+          "iconEmoji": "",
           "shape": "lab_analyzer",
           "rewardItem": {
             "id": "item-c6-ast-report",
-            "icon": "🧬",
+            "icon": "",
             "label": {
               "ar": "قرينة 1: تقرير AST يثبت مقاومة السلالة للمضاد الأولي",
               "en": "Clue 1: AST Report Confirming Resistance"
@@ -2068,12 +2068,12 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 8141549,
           "accentColor": 12616956,
-          "iconEmoji": "💊",
+          "iconEmoji": "",
           "shape": "evidence_board",
           "requiresPropId": "c6-clue-ast",
           "rewardItem": {
             "id": "item-c6-prior-abx",
-            "icon": "💊",
+            "icon": "",
             "label": {
               "ar": "قرينة 2: تاريخ استخدام عشوائي متكرر للمضادات",
               "en": "Clue 2: Repeated Incomplete Antibiotic Use"
@@ -2293,10 +2293,10 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
         "ar": "قضية تحقيق سريري #7",
         "en": "Clinical Mystery Case #7"
       },
-      "badgeIcon": "📑",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "📑 محقق القضية 7: مدقق سجلات الأدوية (MAR)",
-        "en": "📑 Case 7 Solved: MAR Reconciliation Detective"
+        "ar": "محقق القضية 7: مدقق سجلات الأدوية (MAR)",
+        "en": "Case 7 Solved: MAR Reconciliation Detective"
       },
       "primaryNpc": "pharmacistYasser",
       "briefing": {
@@ -2323,11 +2323,11 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 2450411,
           "accentColor": 6333946,
-          "iconEmoji": "🖥️",
+          "iconEmoji": "",
           "shape": "mar_audit_terminal",
           "rewardItem": {
             "id": "item-c7-dual-orders",
-            "icon": "🖥️",
+            "icon": "",
             "label": {
               "ar": "قرينة 1: طلبان نشطان (وريدي وفموي) في التوقيت نفسه",
               "en": "Clue 1: Overlapping IV & Oral Active Orders"
@@ -2417,12 +2417,12 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 8141549,
           "accentColor": 12616956,
-          "iconEmoji": "🛒",
+          "iconEmoji": "",
           "shape": "med_safety_cart",
           "requiresPropId": "c7-clue-mar",
           "rewardItem": {
             "id": "item-c7-cart-drawer",
-            "icon": "🛒",
+            "icon": "",
             "label": {
               "ar": "قرينة 2: وجود العبوة الوريدية والفموية معاً في الدرج",
               "en": "Clue 2: Both IV & Oral Forms in Cassette"
@@ -2642,10 +2642,10 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
         "ar": "قضية تحقيق سريري #8",
         "en": "Clinical Mystery Case #8"
       },
-      "badgeIcon": "📈",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "📈 محقق القضية 8: محلل الخط الزمني للتفشي",
-        "en": "📈 Case 8 Solved: Outbreak Timeline Epidemiologist"
+        "ar": "محقق القضية 8: محلل الخط الزمني للتفشي",
+        "en": "Case 8 Solved: Outbreak Timeline Epidemiologist"
       },
       "primaryNpc": "nurseSalma",
       "briefing": {
@@ -2672,11 +2672,11 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 14251782,
           "accentColor": 16498468,
-          "iconEmoji": "🗺️",
+ "iconEmoji": "🗺️",
           "shape": "evidence_board",
           "rewardItem": {
             "id": "item-c8-timeline-map",
-            "icon": "🗺️",
+ "icon": "🗺️",
             "label": {
               "ar": "قرينة 1: تقاطع الحالات الثلاث في غرفة الإجراءات 2",
               "en": "Clue 1: Shared Visit to Procedure Bay 2"
@@ -2766,12 +2766,12 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 889992,
           "accentColor": 3003583,
-          "iconEmoji": "🧽",
+          "iconEmoji": "",
           "shape": "mar_audit_terminal",
           "requiresPropId": "c8-clue-timeline",
           "rewardItem": {
             "id": "item-c8-contact-time",
-            "icon": "🧽",
+            "icon": "",
             "label": {
               "ar": "قرينة 2: تخطي وقت التلامس الرطب للمطهر بين الحالات",
               "en": "Clue 2: Skipped Disinfectant Contact Time"
@@ -2991,10 +2991,10 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
         "ar": "قضية تحقيق سريري #9",
         "en": "Clinical Mystery Case #9"
       },
-      "badgeIcon": "🩺",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "🩺 محقق القضية 9: متتبع تعقيم الأجهزة المشتركة",
-        "en": "🩺 Case 9 Solved: Shared Equipment Hygiene Detective"
+        "ar": "محقق القضية 9: متتبع تعقيم الأجهزة المشتركة",
+        "en": "Case 9 Solved: Shared Equipment Hygiene Detective"
       },
       "primaryNpc": "labOmar",
       "briefing": {
@@ -3021,11 +3021,11 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 165063,
           "accentColor": 3718648,
-          "iconEmoji": "🩺",
+          "iconEmoji": "",
           "shape": "equipment_uv_tracer",
           "rewardItem": {
             "id": "item-c9-uv-cuff",
-            "icon": "🩺",
+            "icon": "",
             "label": {
               "ar": "قرينة 1: تلوث كفة الضغط ومقياس الأكسجين المشترك",
               "en": "Clue 1: Unwiped Shared BP Cuff & Oximeter"
@@ -3115,12 +3115,12 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 366185,
           "accentColor": 3462041,
-          "iconEmoji": "🧫",
+          "iconEmoji": "",
           "shape": "lab_analyzer",
           "requiresPropId": "c9-clue-uv-equip",
           "rewardItem": {
             "id": "item-c9-swab-match",
-            "icon": "🧫",
+            "icon": "",
             "label": {
               "ar": "قرينة 2: تطابق مسحة كفة الضغط المشتركة مع السلالة",
               "en": "Clue 2: Positive Swab Match on Shared BP Cuff"
@@ -3340,10 +3340,10 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
         "ar": "قضية تحقيق سريري #10",
         "en": "Clinical Mystery Case #10"
       },
-      "badgeIcon": "🏆",
+      "badgeIcon": "",
       "badgeTitle": {
-        "ar": "🏆 كبير محققي الألغاز الطبية (بطل الموسم الأول)",
-        "en": "🏆 Master Clinical Detective (Season 1 Champion)"
+        "ar": "كبير محققي الألغاز الطبية (بطل الموسم الأول)",
+        "en": "Master Clinical Detective (Season 1 Champion)"
       },
       "primaryNpc": "pharmacistYasser",
       "briefing": {
@@ -3370,11 +3370,11 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 8141549,
           "accentColor": 12616956,
-          "iconEmoji": "🧩",
+          "iconEmoji": "",
           "shape": "evidence_board",
           "rewardItem": {
             "id": "item-c10-swiss-cheese",
-            "icon": "🧩",
+            "icon": "",
             "label": {
               "ar": "قرينة 1: خريطة ربط الحلقات الأربع لسلامة المرضى",
               "en": "Clue 1: Four-Layer Root-Cause Map"
@@ -3464,12 +3464,12 @@ export const MEDICAL_MYSTERY_CONFIG: Cartoon3DGameConfig = {
           ],
           "color": 366185,
           "accentColor": 3462041,
-          "iconEmoji": "🛡️",
+          "iconEmoji": "",
           "shape": "stewardship_kiosk",
           "requiresPropId": "c10-clue-master-board",
           "rewardItem": {
             "id": "item-c10-safety-charter",
-            "icon": "🛡️",
+            "icon": "",
             "label": {
               "ar": "قرينة 2: وثيقة الدرع الرباعي للحوكمة والسلامة",
               "en": "Clue 2: Four-Pillar Safety Charter"

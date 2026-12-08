@@ -1538,7 +1538,7 @@ export default function Home() {
                   color: '#ffffff',
                 }}
               >
-                <span>{activeCampaign.icon}</span>
+                <span><Icon name={(activeCampaign.iconName as any) || 'sparkles'} size={18} /></span>
                 <span>{isAr ? activeCampaign.titleAr : activeCampaign.titleEn}</span>
                 <Link
                   to={activeCampaign.targetRoute}

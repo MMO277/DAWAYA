@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Link } from 'react-router-dom';
@@ -478,8 +479,8 @@ export default function OpenWorldGame() {
         };
       });
       showToast(
-        `🤲 تحمل الآن: ${def.shortLabel.ar}`,
-        `🤲 Now carrying: ${def.shortLabel.en}`,
+        `تحمل الآن: ${def.shortLabel.ar}`,
+        `Now carrying: ${def.shortLabel.en}`,
       );
     },
     [showToast],
@@ -501,8 +502,8 @@ export default function OpenWorldGame() {
     }));
     if (def) {
       showToast(
-        `📥 تم وضع «${def.shortLabel.ar}» في موقعك الحالي.`,
-        `📥 Dropped "${def.shortLabel.en}" at your current position.`,
+        `تم وضع «${def.shortLabel.ar}» في موقعك الحالي.`,
+        `Dropped "${def.shortLabel.en}" at your current position.`,
       );
     }
   }, [showToast]);
@@ -584,8 +585,8 @@ export default function OpenWorldGame() {
         } else if (action === 'record_chart') {
           updatedPt.chartRecorded = true;
           updatedPt.visualState = 'stabilized';
-          updatedPt.statusNoteAr = 'تم توثيق التقييم بالملف التمريضي ✓';
-          updatedPt.statusNoteEn = 'Assessment documented in chart ✓';
+ updatedPt.statusNoteAr = 'تم توثيق التقييم بالملف التمريضي ✓';
+ updatedPt.statusNoteEn = 'Assessment documented in chart ✓';
           nextTasks.add(patientId);
         } else if (action === 'provide_comfort') {
           updatedPt.comfortProvided = true;
@@ -594,8 +595,8 @@ export default function OpenWorldGame() {
         } else if (action === 'escalate_team') {
           updatedPt.escalatedToTeam = true;
           updatedPt.visualState = 'stabilized';
-          updatedPt.statusNoteAr = 'تم إبلاغ الفريق الطبي وتصعيد الحالة ✓';
-          updatedPt.statusNoteEn = 'Clinical team notified & escalated ✓';
+ updatedPt.statusNoteAr = 'تم إبلاغ الفريق الطبي وتصعيد الحالة ✓';
+ updatedPt.statusNoteEn = 'Clinical team notified & escalated ✓';
           nextTasks.add(patientId);
         } else if (action === 'pickup_xray_order') {
           nextCarried = 'eq-xray-request-chart';
@@ -617,14 +618,14 @@ export default function OpenWorldGame() {
           updatedPt.allergyFlagged = true;
           nextFlags.allergyDiscrepancyBlocked = true;
           nextFlags.allergyEscalatedToTeam = true;
-          updatedPt.statusNoteAr = '🚨 تم إيقاف البنسلين وتصعيد الحساسية!';
-          updatedPt.statusNoteEn = '🚨 Penicillin blocked & allergy escalated!';
+          updatedPt.statusNoteAr = 'تم إيقاف البنسلين وتصعيد الحساسية!';
+          updatedPt.statusNoteEn = 'Penicillin blocked & allergy escalated!';
         } else if (action === 'administer_safe_med') {
           updatedPt.medicationAdministered = true;
           updatedPt.visualState = 'stabilized';
           nextFlags.safeMedAdministered = true;
-          updatedPt.statusNoteAr = 'تم إعطاء وتوثيق الدواء البديل الآمن ✓';
-          updatedPt.statusNoteEn = 'Safe alternative medication administered ✓';
+ updatedPt.statusNoteAr = 'تم إعطاء وتوثيق الدواء البديل الآمن ✓';
+ updatedPt.statusNoteEn = 'Safe alternative medication administered ✓';
           nextTasks.add(patientId);
         }
 
@@ -675,8 +676,8 @@ export default function OpenWorldGame() {
               ...nextPts['patient-radiology'],
               xrayCompleted: true,
               visualState: 'stabilized',
-              statusNoteAr: 'أُجريت أشعة الصدر #XR-204 ✓',
-              statusNoteEn: 'Chest X-Ray #XR-204 completed ✓',
+ statusNoteAr: 'أُجريت أشعة الصدر #XR-204 ✓',
+ statusNoteEn: 'Chest X-Ray #XR-204 completed ✓',
             };
           }
         } else if (action === 'report_xray_at_station') {
@@ -691,8 +692,8 @@ export default function OpenWorldGame() {
               ...nextPts['patient-lab'],
               chartRecorded: true,
               visualState: 'stabilized',
-              statusNoteAr: 'ظهرت نتيجة المزرعة AST ✓',
-              statusNoteEn: 'AST lab result verified ✓',
+ statusNoteAr: 'ظهرت نتيجة المزرعة AST ✓',
+ statusNoteEn: 'AST lab result verified ✓',
             };
           }
         } else if (action === 'prep_treatment_area') {
@@ -709,8 +710,8 @@ export default function OpenWorldGame() {
               ...nextPts['patient-deterioration'],
               escalatedToTeam: true,
               visualState: 'stabilized',
-              statusNoteAr: 'تم إنقاذ واستقرار الحالة الحرجة ✓',
-              statusNoteEn: 'Critical patient stabilized ✓',
+ statusNoteAr: 'تم إنقاذ واستقرار الحالة الحرجة ✓',
+ statusNoteEn: 'Critical patient stabilized ✓',
             };
           }
         } else if (action === 'complete_sbar_handover') {
@@ -740,8 +741,8 @@ export default function OpenWorldGame() {
     const target = nearbyRef.current;
     if (!target) {
       showToast(
-        '💡 اقترب من مريض، أو معدة طبية، أو محطة عمل، ثم اضغط تفاعل (E).',
-        '💡 Approach a patient, medical equipment, or workstation, then press Interact (E).',
+        'اقترب من مريض، أو معدة طبية، أو محطة عمل، ثم اضغط تفاعل (E).',
+        'Approach a patient, medical equipment, or workstation, then press Interact (E).',
       );
       return;
     }
@@ -1116,8 +1117,8 @@ export default function OpenWorldGame() {
       void saveOpenWorldProgressToCloud(activeUid, fresh, true);
     }
     showToast(
-      '🔄 تمت إعادة ضبط مناوبة المستشفى من البداية.',
-      '🔄 Hospital nursing shift reset to the beginning.',
+      'تمت إعادة ضبط مناوبة المستشفى من البداية.',
+      'Hospital nursing shift reset to the beginning.',
     );
   };
 
@@ -1129,7 +1130,7 @@ export default function OpenWorldGame() {
         </Link>
         <div>
           <strong>
-            🏥 {isAr ? 'محاكاة مستشفى التمريض المفتوح 3D' : 'Open-World Nursing Hospital 3D'}
+            <Icon name="hospital" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'محاكاة مستشفى التمريض المفتوح 3D' : 'Open-World Nursing Hospital 3D'}
           </strong>
           <span>
             {isAr
@@ -1138,7 +1139,7 @@ export default function OpenWorldGame() {
           </span>
         </div>
         <div className="ow-xp">
-          ⭐ {gameState.xp} XP{' '}
+          {gameState.xp} XP{' '}
           <small>
             {syncStatus === 'loading'
               ? isAr
@@ -1146,11 +1147,11 @@ export default function OpenWorldGame() {
                 : 'Loading…'
               : activeUid
                 ? isAr
-                  ? '☁️ مزامنة سحابية'
-                  : '☁️ Cloud Synced'
+ ? '☁️ مزامنة سحابية'
+ : '☁️ Cloud Synced'
                 : isAr
-                  ? '💾 حفظ محلي'
-                  : '💾 Local Save'}
+ ? '💾 حفظ محلي'
+ : '💾 Local Save'}
           </small>
         </div>
         <button
@@ -1167,7 +1168,7 @@ export default function OpenWorldGame() {
                 : 'Fullscreen Landscape'
           }
         >
-          {isFullscreen ? '⤢' : '⛶'}{' '}
+          {isFullscreen ? '⤢' : ''}{' '}
           <span>
             {isFullscreen
               ? isAr
@@ -1200,7 +1201,7 @@ export default function OpenWorldGame() {
                     : 'Open mission & hospital drawer'
               }
             >
-              {showGameMenu ? '✕' : '☰'}
+ {showGameMenu ? '✕' : '☰'}
             </button>
             <button
               type="button"
@@ -1224,7 +1225,7 @@ export default function OpenWorldGame() {
           {!hudCollapsed && (
             <div className="ow-hud">
               <div className="ow-avatar" title={`Level ${gameState.level} Nurse`}>
-                👩‍⚕️
+ ‍️
                 <small>L{gameState.level}</small>
               </div>
 
@@ -1240,7 +1241,7 @@ export default function OpenWorldGame() {
                   </span>
                 </div>
                 <span className="ow-objective-line">
-                  🎯 {activeObjective ? pick(activeObjective.title, lang) : pick(activeMission.shortScenario, lang)}
+                  <Icon name="star" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{activeObjective ? pick(activeObjective.title, lang) : pick(activeMission.shortScenario, lang)}
                 </span>
                 <div className="ow-bar">
                   <i
@@ -1256,7 +1257,7 @@ export default function OpenWorldGame() {
 
               {/* Compact Radar Minimap showing departments & active objective pulse */}
               <div className="ow-map" aria-hidden="true">
-                <span>🧭</span>
+                <span></span>
                 <small>{isAr ? 'المستشفى' : 'RADAR'}</small>
                 {HOSPITAL_DEPARTMENTS.slice(0, 7).map((p, i) => (
                   <i
@@ -1284,7 +1285,7 @@ export default function OpenWorldGame() {
           {/* Carried Equipment & Quick Inventory Strip */}
           <div className="ow-inventory-hud">
             <div className="ow-carried-chip">
-              <span>🤲 {isAr ? 'في يدك:' : 'Carrying:'}</span>
+              <span>{isAr ? 'في يدك:' : 'Carrying:'}</span>
               {carriedEquipmentDef ? (
                 <>
                   <b>
@@ -1344,7 +1345,7 @@ export default function OpenWorldGame() {
                   {nearby.kind === 'patient' && (
                     <>
                       <b>
-                        🛏️ {pick(nearby.item.name, lang)} ({nearby.item.patientCode})
+                        <Icon name="hospital" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{pick(nearby.item.name, lang)} ({nearby.item.patientCode})
                       </b>
                       <small>{pick(nearby.item.roomLabel, lang)}</small>
                     </>
@@ -1385,15 +1386,15 @@ export default function OpenWorldGame() {
                 <button type="button" className="ow-prox-action-btn" onClick={triggerInteract}>
                   {nearby.kind === 'equipment'
                     ? isAr
-                      ? '🤲 التقاط وحمل (E)'
-                      : '🤲 Pick Up (E)'
+                      ? 'التقاط وحمل (E)'
+                      : 'Pick Up (E)'
                     : nearby.kind === 'patient'
                       ? isAr
-                        ? '🩺 فحص ورعاية المريض (E)'
-                        : '🩺 Assess Patient (E)'
+                        ? 'فحص ورعاية المريض (E)'
+                        : 'Assess Patient (E)'
                       : isAr
-                        ? '✋ تفاعل الآن (E)'
-                        : '✋ Interact (E)'}
+                        ? 'تفاعل الآن (E)'
+                        : 'Interact (E)'}
                 </button>
               </div>
             )}
@@ -1525,7 +1526,7 @@ export default function OpenWorldGame() {
               onPointerCancel={stopJoystick}
               onLostPointerCapture={stopJoystick}
             >
-              <span className="ow-joystick-ring">✥</span>
+              <span className="ow-joystick-ring"></span>
               <span className="ow-joystick-knob" />
             </div>
 
@@ -1552,11 +1553,11 @@ export default function OpenWorldGame() {
                   className="ow-drop-btn"
                   onClick={handleDropCarriedEquipment}
                 >
-                  📥 <span>{isAr ? 'ترك المعدة' : 'Drop Item'}</span>
+                  <Icon name="download" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /><span>{isAr ? 'ترك المعدة' : 'Drop Item'}</span>
                 </button>
               )}
               <button type="button" className="ow-interact" onClick={triggerInteract}>
-                ✋{' '}
+                {' '}
                 <span>
                   {nearby?.kind === 'equipment'
                     ? isAr
@@ -1598,7 +1599,7 @@ export default function OpenWorldGame() {
 
           <div className="ow-mission-list">
             <h2>
-              🎯 {isAr ? 'المهام التمريضية الثماني (اضغط لاختيار مهمة):' : '8 Nursing Shift Missions (Tap to select):'}
+              <Icon name="star" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'المهام التمريضية الثماني (اضغط لاختيار مهمة):' : '8 Nursing Shift Missions (Tap to select):'}
             </h2>
             {NURSING_SHIFT_MISSIONS.map((m) => {
               const isDone = gameState.completedMissions.includes(m.id);
@@ -1614,15 +1615,15 @@ export default function OpenWorldGame() {
                     setShowGameMenu(false);
                   }}
                 >
-                  <span>{isDone ? '✅' : m.icon}</span>
+ <span>{isDone ? '✅' : m.icon}</span>
                   <div>
                     <b>{pick(m.title, lang)}</b>
                     <small>{pick(m.shortScenario, lang)}</small>
                     <small className="ow-obj-counter">
                       {isDone
                         ? isAr
-                          ? `مكتملة ✓ (+${m.xpReward} XP)`
-                          : `Completed ✓ (+${m.xpReward} XP)`
+ ? `مكتملة ✓ (+${m.xpReward} XP)`
+ : `Completed ✓ (+${m.xpReward} XP)`
                         : isAr
                           ? `الخطوات المنجزة: ${doneObjs.length}/${m.objectives.length} • المكافأة +${m.xpReward} XP`
                           : `Objectives: ${doneObjs.length}/${m.objectives.length} • Reward +${m.xpReward} XP`}
@@ -1641,13 +1642,13 @@ export default function OpenWorldGame() {
                   <b>{isAr ? p.ar : p.en}</b>
                   <small>{isAr ? p.subtitleAr : p.subtitleEn}</small>
                 </span>
-                <span>{gameState.visited.includes(p.name) ? '✓' : '›'}</span>
+ <span>{gameState.visited.includes(p.name) ? '✓' : '›'}</span>
               </button>
             ))}
           </div>
 
           <div className="ow-help">
-            <b>🎮 {isAr ? 'إرشادات التحكم واللعب' : 'Controls & Gameplay'}</b>
+            <b>{isAr ? 'إرشادات التحكم واللعب' : 'Controls & Gameplay'}</b>
             <p>
               {isAr
                 ? 'الكمبيوتر: WASD أو الأسهم للحركة، E للتفاعل/الالتقاط، G لترك المعدة. الهاتف: عصا الحركة على اليسار، سحب الشاشة للكاميرا، وزر التفاعل على اليمين.'
@@ -1656,22 +1657,22 @@ export default function OpenWorldGame() {
           </div>
 
           <button type="button" className="ow-primary ow-reset" onClick={handleResetSimulation}>
-            🔄 {isAr ? 'إعادة بدء المناوبة التمريضية' : 'Restart Nursing Shift'}
+            <Icon name="refreshCw" size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'إعادة بدء المناوبة التمريضية' : 'Restart Nursing Shift'}
           </button>
           <Link
             to="/games"
             className="ow-back"
             style={{ display: 'block', textAlign: 'center', marginTop: '10px' }}
           >
-            🚪 {isAr ? 'الخروج والعودة لمركز الألعاب' : 'Exit to Game Center'}
+            {isAr ? 'الخروج والعودة لمركز الألعاب' : 'Exit to Game Center'}
           </Link>
         </aside>
       </section>
 
       <footer className="ow-footer">
         {isAr
-          ? '⚠️ محاكاة تدريبية وتوعوية خيالية بالكامل — جميع بيانات المرضى والأشعة والتحاليل والأدوية افتراضية للتعلم فقط ولا تُستخدم للتشخيص أو العلاج الواقعي.'
-          : '⚠️ Fictional educational simulation — all patient data, X-rays, lab reports, and medication orders are simulated training data and not for real clinical diagnosis.'}
+ ? '⚠️ محاكاة تدريبية وتوعوية خيالية بالكامل — جميع بيانات المرضى والأشعة والتحاليل والأدوية افتراضية للتعلم فقط ولا تُستخدم للتشخيص أو العلاج الواقعي.'
+ : '⚠️ Fictional educational simulation — all patient data, X-rays, lab reports, and medication orders are simulated training data and not for real clinical diagnosis.'}
       </footer>
     </main>
   );

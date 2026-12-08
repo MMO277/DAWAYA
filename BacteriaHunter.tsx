@@ -101,11 +101,11 @@ const EDU_MESSAGES_DE = [
 ];
 
 const ACHIEVEMENTS_INIT: Achievement[] = [
-  { id: 'first_kill', labelAr: '🦠 الصياد الأول', labelEn: '🦠 First Hunter', earned: false },
-  { id: 'wave1', labelAr: '🌊 ناجي الموجة', labelEn: '🌊 Wave Survivor', earned: false },
-  { id: 'boss', labelAr: '👑 قاهر البوس', labelEn: '👑 Boss Slayer', earned: false },
-  { id: 'no_damage', labelAr: '🛡️ لا أذى', labelEn: '🛡️ Untouched', earned: false },
-  { id: 'resistance', labelAr: '💡 الوعي بالمقاومة', labelEn: '💡 Resistance Awareness', earned: false },
+ { id: 'first_kill', labelAr: 'الصياد الأول', labelEn: ' First Hunter', earned: false },
+ { id: 'wave1', labelAr: 'ناجي الموجة', labelEn: ' Wave Survivor', earned: false },
+ { id: 'boss', labelAr: 'قاهر البوس', labelEn: ' Boss Slayer', earned: false },
+ { id: 'no_damage', labelAr: 'لا أذى', labelEn: '️ Untouched', earned: false },
+ { id: 'resistance', labelAr: 'الوعي بالمقاومة', labelEn: ' Resistance Awareness', earned: false },
 ];
 
 let idCounter = 0;
@@ -421,10 +421,10 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
               S.totalKills++;
               S.waveEnemiesLeft--;
               burst(e.x, e.y, e.color, 14);
-              if (S.totalKills === 1) earn('first_kill', tr(lang, '🦠 الصياد الأول', '🦠 First Hunter', '🦠 Premier Chasseur', '🦠 Primer Cazador', '🦠 Erster Jäger'));
+ if (S.totalKills === 1) earn('first_kill', tr(lang, 'الصياد الأول', ' First Hunter', ' Premier Chasseur', ' Primer Cazador', ' Erster Jäger'));
               if (e.type === 'boss') {
-                earn('boss', tr(lang, '👑 قاهر البوس', '👑 Boss Slayer', '👑 Tueur de Boss', '👑 Cazador de Jefes', '👑 Boss-Bezwinger'));
-                earn('resistance', tr(lang, '💡 الوعي بالمقاومة', '💡 Resistance Awareness', '💡 Conscience AMR', '💡 Conciencia RAM', '💡 Resistenz-Bewusstsein'));
+ earn('boss', tr(lang, 'قاهر البوس', ' Boss Slayer', ' Tueur de Boss', ' Cazador de Jefes', ' Boss-Bezwinger'));
+ earn('resistance', tr(lang, 'الوعي بالمقاومة', ' Resistance Awareness', ' Conscience AMR', ' Conciencia RAM', ' Resistenz-Bewusstsein'));
               }
               // Maybe drop power-up
               if (Math.random() < 0.2) {
@@ -507,13 +507,13 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
           S.bossActive = false;
           if (S.wave >= 12) {
             S.gameState = 'victory';
-            if (!S.damageTaken) earn('no_damage', tr(lang, '🛡️ لا أذى', '🛡️ Untouched', '🛡️ Intouchable', '🛡️ Intacto', '🛡️ Unversehrt'));
+ if (!S.damageTaken) earn('no_damage', tr(lang, 'لا أذى', '️ Untouched', '️ Intouchable', '️ Intacto', '️ Unversehrt'));
             tick();
             return;
           }
         }
         S.wavesCompleted++;
-        earn('wave1', tr(lang, '🌊 ناجي الموجة', '🌊 Wave Survivor', '🌊 Survivant de Vague', '🌊 Superviviente de Ola', '🌊 Wellen-Überlebender'));
+ earn('wave1', tr(lang, 'ناجي الموجة', ' Wave Survivor', ' Survivant de Vague', ' Superviviente de Ola', ' Wellen-Überlebender'));
         S.wave++;
         S.waveTimer = 150;
         S.waveEnemiesLeft = -1;
@@ -559,7 +559,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
       // ─ Draw power-ups ─
       for (const pu of S.powerUps) {
         const colors: Record<string, string> = { shield: '#00D2FF', rapid: '#FF6B6B', speed: '#FFD700', burst: '#A29BFE' };
-        const icons: Record<string, string> = { shield: '🛡', rapid: '⚡', speed: '💨', burst: '💥' };
+ const icons: Record<string, string> = { shield: '', rapid: '⚡', speed: '', burst: '' };
         const pulse = 0.8 + 0.2 * Math.sin(S.frameCount * 0.1);
         ctx.save();
         ctx.globalAlpha = pulse;
@@ -712,7 +712,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
       ctx.fillStyle = hpRatio > 0.5 ? '#2ECC71' : hpRatio > 0.25 ? '#F39C12' : '#E74C3C';
       ctx.fillRect(hpX, hpY, hpW * hpRatio, hpH);
       ctx.fillStyle = '#aaa'; ctx.font = '11px sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText(`❤️ ${p.hp}/${p.maxHp}`, hpX, hpY + hpH + 13);
+      ctx.fillText(`${p.hp}/${p.maxHp}`, hpX, hpY + hpH + 13);
 
       // Score
       ctx.fillStyle = '#00D2FF'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'right';
@@ -725,15 +725,15 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
       ctx.fillText(`${tr(lang, 'الموجة', 'Wave', 'Vague', 'Ola', 'Welle')} ${S.wave}`, W / 2, 18);
       if (S.bossActive) {
         ctx.fillStyle = '#E74C3C'; ctx.font = 'bold 13px sans-serif';
-        ctx.fillText(tr(lang, '⚠️ موجة البوس!', '⚠️ BOSS WAVE!', '⚠️ VAGUE BOSS !', '⚠️ ¡OLA DE JEFE!', '⚠️ BOSS-WELLE!'), W / 2, 34);
+ ctx.fillText(tr(lang, '⚠️ موجة البوس!', '⚠️ BOSS WAVE!', '⚠️ VAGUE BOSS !', '⚠️ ¡OLA DE JEFE!', '⚠️ BOSS-WELLE!'), W / 2, 34);
       }
 
       // Active power-up indicators
       let puY = hpY + hpH + 28;
       ctx.font = '11px sans-serif'; ctx.textAlign = 'left';
-      if (p.shield > 0) { ctx.fillStyle = '#00D2FF'; ctx.fillText(`🛡 ${Math.ceil(p.shield / 60)}s`, hpX, puY); puY += 16; }
-      if (p.rapidFire > 0) { ctx.fillStyle = '#FF6B6B'; ctx.fillText(`⚡ ${Math.ceil(p.rapidFire / 60)}s`, hpX, puY); puY += 16; }
-      if (p.speedBoost > 0) { ctx.fillStyle = '#FFD700'; ctx.fillText(`💨 ${Math.ceil(p.speedBoost / 60)}s`, hpX, puY); }
+      if (p.shield > 0) { ctx.fillStyle = '#00D2FF'; ctx.fillText(`${Math.ceil(p.shield / 60)}s`, hpX, puY); puY += 16; }
+ if (p.rapidFire > 0) { ctx.fillStyle = '#FF6B6B'; ctx.fillText(`⚡ ${Math.ceil(p.rapidFire / 60)}s`, hpX, puY); puY += 16; }
+      if (p.speedBoost > 0) { ctx.fillStyle = '#FFD700'; ctx.fillText(`${Math.ceil(p.speedBoost / 60)}s`, hpX, puY); }
 
       // Edu message
       if (S.showEdu && S.eduTimer > 0) {
@@ -750,7 +750,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
         ctx.strokeStyle = 'rgba(0,200,255,0.4)'; ctx.lineWidth = 1;
         ctx.stroke();
         ctx.fillStyle = '#00D2FF'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(tr(lang, '💡 هل تعلم؟', '💡 Did you know?', '💡 Le saviez-vous ?', '💡 ¿Sabías que?', '💡 Wussten Sie schon?'), W / 2, msgY + 16);
+ ctx.fillText(tr(lang, 'هل تعلم؟', ' Did you know?', ' Le saviez-vous ?', ' ¿Sabías que?', ' Wussten Sie schon?'), W / 2, msgY + 16);
         ctx.fillStyle = '#ECF0F1'; ctx.font = '11px sans-serif';
         // Word wrap
         const words = S.eduMsg.split(' ');
@@ -774,7 +774,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
         ctx.beginPath(); ctx.roundRect(W / 2 - 120, 50, 240, 38, 8); ctx.fill();
         ctx.strokeStyle = '#2ECC71'; ctx.lineWidth = 1.5; ctx.stroke();
         ctx.fillStyle = '#2ECC71'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(isAr ? `🏆 إنجاز: ${S.lastAchievement}` : lang === 'de' ? `🏆 Erfolg: ${S.lastAchievement}` : `🏆 Achievement: ${S.lastAchievement}`, W / 2, 74);
+ ctx.fillText(isAr ? `إنجاز: ${S.lastAchievement}` : lang === 'de' ? ` Erfolg: ${S.lastAchievement}` : ` Achievement: ${S.lastAchievement}`, W / 2, 74);
         ctx.restore();
       }
 
@@ -785,7 +785,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
         ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
         ctx.globalAlpha = 1;
         ctx.fillStyle = '#E74C3C'; ctx.font = `bold ${Math.min(W * 0.08, 36)}px sans-serif`; ctx.textAlign = 'center';
-        ctx.fillText(tr(lang, '⚠️ تحذير: المقاومة تقترب!', '⚠️ WARNING: RESISTANCE INCOMING!', '⚠️ ALERTE : RÉSISTANCE EN APPROCHE !', '⚠️ ¡ALERTA: RESISTENCIA EN CAMINO!', '⚠️ WARNUNG: RESISTENZ IM ANMARSCH!'), W / 2, H / 2 - 20);
+ ctx.fillText(tr(lang, '⚠️ تحذير: المقاومة تقترب!', '⚠️ WARNING: RESISTANCE INCOMING!', '⚠️ ALERTE : RÉSISTANCE EN APPROCHE !', '⚠️ ¡ALERTA: RESISTENCIA EN CAMINO!', '⚠️ WARNUNG: RESISTENZ IM ANMARSCH!'), W / 2, H / 2 - 20);
         ctx.fillStyle = '#BDC3C7'; ctx.font = `${Math.min(W * 0.035, 15)}px sans-serif`;
         ctx.fillText(tr(lang, 'بكتيريا مقاومة للمضادات الحيوية — الأصعب!', 'Antibiotic-Resistant Bacteria — Toughest foe!', 'Bactérie multirésistante — L’ennemi le plus coriace !', '¡Bacteria resistente — El enemigo más difícil!', 'Multiresistente Bakterien — Der härteste Gegner!'), W / 2, H / 2 + 20);
         ctx.restore();
@@ -1025,17 +1025,17 @@ export default function BacteriaHunter() {
       return (
         <div className="bh-overlay">
           <div className="bh-card">
-            <div className="bh-logo">🦠</div>
+            <div className="bh-logo"></div>
             <h1 className="bh-title">{isAr ? 'صائد البكتيريا' : 'Bacteria Hunter'}</h1>
             <p className="bh-subtitle">{isAr ? 'دافع عن المجهر ضد غزو البكتيريا!' : 'Defend the microscope against bacterial invasion!'}</p>
             <div className="bh-controls-hint">
-              <p>{isAr ? '🖥 كيبورد: WASD للحركة • مسافة/فأرة للتصوير • Esc للإيقاف' : '🖥 Desktop: WASD move • Space/Mouse shoot • Esc pause'}</p>
-              <p>{isAr ? '📱 موبايل: ستيك للحركة • زر 🔵 للتصوير' : '📱 Mobile: Stick to move • 🔵 button to shoot'}</p>
+ <p>{isAr ? 'كيبورد: WASD للحركة • مسافة/فأرة للتصوير • Esc للإيقاف' : ' Desktop: WASD move • Space/Mouse shoot • Esc pause'}</p>
+ <p>{isAr ? 'موبايل: ستيك للحركة • زر للتصوير' : ' Mobile: Stick to move • button to shoot'}</p>
             </div>
             <button className="bh-btn bh-btn-primary" onClick={() => { S.gameState = 'difficulty'; tick(); }}>
               {isAr ? '▶ ابدأ اللعبة' : '▶ Start Game'}
             </button>
-            <div className="bh-highscore">{isAr ? `🏆 أعلى نتيجة: ${S.highScore}` : `🏆 High Score: ${S.highScore}`}</div>
+ <div className="bh-highscore">{isAr ? `أعلى نتيجة: ${S.highScore}` : ` High Score: ${S.highScore}`}</div>
           </div>
         </div>
       );
@@ -1049,7 +1049,7 @@ export default function BacteriaHunter() {
             <h2 className="bh-title" style={{ fontSize: '1.3rem' }}>{isAr ? 'اختر مستوى الصعوبة' : 'Select Difficulty'}</h2>
             {(['easy', 'medium', 'hard'] as Difficulty[]).map(d => (
               <button key={d} className={`bh-btn bh-diff-btn bh-diff-${d}`} onClick={() => startGame(d)}>
-                {d === 'easy' ? (isAr ? '🟢 سهل' : '🟢 Easy') : d === 'medium' ? (isAr ? '🟡 متوسط' : '🟡 Medium') : (isAr ? '🔴 صعب' : '🔴 Hard')}
+ {d === 'easy' ? (isAr ? 'سهل' : ' Easy') : d === 'medium' ? (isAr ? ' متوسط' : ' Medium') : (isAr ? ' صعب' : ' Hard')}
               </button>
             ))}
             <button className="bh-btn bh-btn-ghost" onClick={() => { S.gameState = 'menu'; tick(); }}>{isAr ? '← رجوع' : '← Back'}</button>
@@ -1063,24 +1063,24 @@ export default function BacteriaHunter() {
       return (
         <div className="bh-overlay">
           <div className="bh-card">
-            <div className="bh-logo">💀</div>
+            <div className="bh-logo"></div>
             <h2 className="bh-title">{isAr ? 'انتهت اللعبة!' : 'Game Over!'}</h2>
             <div className="bh-result-stats">
               <div>{isAr ? 'النقاط' : 'Score'}: <b>{S.score}</b></div>
               <div>{isAr ? 'الموجات' : 'Waves'}: <b>{S.wavesCompleted}</b></div>
               <div>{isAr ? 'القتلى' : 'Kills'}: <b>{S.totalKills}</b></div>
             </div>
-            {S.score >= S.highScore && S.score > 0 && <div className="bh-new-best">{isAr ? '🏆 نتيجة جديدة!' : '🏆 New High Score!'}</div>}
+ {S.score >= S.highScore && S.score > 0 && <div className="bh-new-best">{isAr ? 'نتيجة جديدة!' : ' New High Score!'}</div>}
             <div className="bh-achievements-earned">
               {S.achievements.filter(a => a.earned).map(a => (
                 <span key={a.id} className="bh-badge">{isAr ? a.labelAr : a.labelEn}</span>
               ))}
             </div>
             <div className="bh-edu-end">
-              <p>💡 {isAr ? EDU_MESSAGES_AR[Math.floor(Math.random() * EDU_MESSAGES_AR.length)] : lang === 'de' ? EDU_MESSAGES_DE[Math.floor(Math.random() * EDU_MESSAGES_DE.length)] : EDU_MESSAGES_EN[Math.floor(Math.random() * EDU_MESSAGES_EN.length)]}</p>
+              <p>{isAr ? EDU_MESSAGES_AR[Math.floor(Math.random() * EDU_MESSAGES_AR.length)] : lang === 'de' ? EDU_MESSAGES_DE[Math.floor(Math.random() * EDU_MESSAGES_DE.length)] : EDU_MESSAGES_EN[Math.floor(Math.random() * EDU_MESSAGES_EN.length)]}</p>
             </div>
-            <button className="bh-btn bh-btn-primary" onClick={() => startGame(S.difficulty)}>{isAr ? '🔄 العب مجددًا' : '🔄 Play Again'}</button>
-            <button className="bh-btn bh-btn-ghost" onClick={doExit}>{isAr ? '🏠 القائمة' : '🏠 Menu'}</button>
+ <button className="bh-btn bh-btn-primary" onClick={() => startGame(S.difficulty)}>{isAr ? 'العب مجددًا' : ' Play Again'}</button>
+ <button className="bh-btn bh-btn-ghost" onClick={doExit}>{isAr ? 'القائمة' : ' Menu'}</button>
           </div>
         </div>
       );
@@ -1091,7 +1091,7 @@ export default function BacteriaHunter() {
       return (
         <div className="bh-overlay">
           <div className="bh-card">
-            <div className="bh-logo">🎉</div>
+            <div className="bh-logo"></div>
             <h2 className="bh-title" style={{ color: '#2ECC71' }}>{isAr ? 'انتصرت!' : 'Victory!'}</h2>
             <p style={{ color: '#aaa', marginBottom: '0.5rem' }}>{isAr ? 'أنهيت جميع الموجات!' : 'You completed all waves!'}</p>
             <div className="bh-result-stats">
@@ -1105,10 +1105,10 @@ export default function BacteriaHunter() {
               ))}
             </div>
             <div className="bh-edu-end">
-              <p>💡 {isAr ? 'بكتيريا المقاومة تحدٍّ حقيقي يواجه الطب الحديث. الاستخدام الرشيد للمضادات الحيوية هو خط دفاعنا الأول.' : 'Antibiotic resistance is a real modern challenge. Responsible use is our first line of defense.'}</p>
+              <p>{isAr ? 'بكتيريا المقاومة تحدٍّ حقيقي يواجه الطب الحديث. الاستخدام الرشيد للمضادات الحيوية هو خط دفاعنا الأول.' : 'Antibiotic resistance is a real modern challenge. Responsible use is our first line of defense.'}</p>
             </div>
-            <button className="bh-btn bh-btn-primary" onClick={() => startGame(S.difficulty)}>{isAr ? '🔄 العب مجددًا' : '🔄 Play Again'}</button>
-            <button className="bh-btn bh-btn-ghost" onClick={doExit}>{isAr ? '🏠 القائمة' : '🏠 Menu'}</button>
+ <button className="bh-btn bh-btn-primary" onClick={() => startGame(S.difficulty)}>{isAr ? 'العب مجددًا' : ' Play Again'}</button>
+ <button className="bh-btn bh-btn-ghost" onClick={doExit}>{isAr ? 'القائمة' : ' Menu'}</button>
           </div>
         </div>
       );
@@ -1166,13 +1166,13 @@ export default function BacteriaHunter() {
         {gamingActive && (
           <div className="bh-gamebar">
             <button type="button" className="bh-exit-btn" onClick={requestExit}>
-              <span aria-hidden="true">✕</span> {isAr ? 'الخروج من اللعبة' : 'Exit Game'}
+ <span aria-hidden="true">✕</span> {isAr ? 'الخروج من اللعبة' : 'Exit Game'}
             </button>
-            <span className="bh-gamebar-title" aria-hidden="true">🦠 {isAr ? 'صائد البكتيريا' : 'Bacteria Hunter'}</span>
+            <span className="bh-gamebar-title" aria-hidden="true">{isAr ? 'صائد البكتيريا' : 'Bacteria Hunter'}</span>
           </div>
         )}
         <div className="bh-header">
-          <h1 className="bh-page-title">🦠 {isAr ? 'صائد البكتيريا' : 'Bacteria Hunter'}</h1>
+          <h1 className="bh-page-title">{isAr ? 'صائد البكتيريا' : 'Bacteria Hunter'}</h1>
           <p className="bh-page-sub">{isAr ? 'لعبة أركيد تعليمية للوعي بالمضادات الحيوية' : 'Educational arcade game for antibiotic awareness'}</p>
         </div>
 
@@ -1197,7 +1197,7 @@ export default function BacteriaHunter() {
                 onTouchEnd={(e) => { e.preventDefault(); shootBtnRef.current = false; }}
                 onMouseDown={() => shootBtnRef.current = true}
                 onMouseUp={() => shootBtnRef.current = false}
-              >🔵</button>
+              ></button>
               <button
                 className="bh-pause-btn"
                 onClick={() => {
@@ -1241,8 +1241,8 @@ export default function BacteriaHunter() {
 
         <p className="bh-disclaimer">
           {isAr
-            ? '⚠️ هذه لعبة تعليمية خيالية. لا تستشير اللعبة في الأمور الطبية. راجع طبيبك أو الصيدلاني دائمًا.'
-            : '⚠️ This is a fictional educational game. Do not use it for medical decisions. Always consult a qualified healthcare professional.'}
+ ? '⚠️ هذه لعبة تعليمية خيالية. لا تستشير اللعبة في الأمور الطبية. راجع طبيبك أو الصيدلاني دائمًا.'
+ : '⚠️ This is a fictional educational game. Do not use it for medical decisions. Always consult a qualified healthcare professional.'}
         </p>
       </div>
     </main>
