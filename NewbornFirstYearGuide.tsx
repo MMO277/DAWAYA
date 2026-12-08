@@ -208,7 +208,7 @@ export const EGYPT_VACCINE_SCHEDULE = [
       {
         nameAr: 'تطعيم الالتهاب الكبدي الفيروسي (ب) الصفري (HBV Birth Dose)',
         nameEn: 'Hepatitis B Birth Dose',
-        siteAr: 'حقنة بالعضل في الفخذ الأمامي الخارجي (يجب أخذها خلال أول 24 ساعة من الولادة في المستشفى أو مكتب الصحة).',
+        siteAr: 'حقنة بالعضل في الفخذ الأمامي الخارجي (يجب أخذها خلال أول 24 ساعة من الولادة في المستشفي أو مكتب الصحة).',
         siteEn: 'Intramuscular injection in anterolateral thigh within 24h of birth.',
       },
       {
@@ -499,7 +499,7 @@ export const NEWBORN_EMERGENCIES_PROTOCOLS = [
     icon: 'thermometer',
     titleAr: 'بروتوكول السخونة والحرارة عند الرضع والأطفال',
     titleEn: 'Infant Fever Clinical Triage & Sponging Protocol',
-    dangerSignsAr: ' قاعدة ذهبية صارمة: أي رضيع عمره أقل من 3 أشهر (90 يوماً) ترتفع حرارته إلى 38.0° مئوية أو أكثر بالترمومتر يجب فحصه في المستشفى فوراً في نفس اليوم حتى لو يرضع جيداً!',
+    dangerSignsAr: ' قاعدة ذهبية صارمة: أي رضيع عمره أقل من 3 أشهر (90 يوماً) ترتفع حرارته إلى 38.0° مئوية أو أكثر بالترمومتر يجب فحصه في المستشفي فوراً في نفس اليوم حتى لو يرضع جيداً!',
     dangerSignsEn: 'Strict Rule: Any infant under 90 days old with a rectal temperature ≥38.0°C (100.4°F) requires immediate medical evaluation to rule out occult sepsis.',
     correctProtocolAr: 'لخفض الحرارة بأمان: (1) خففي ملابس الطفل لطبقة قطنية واحدة في غرفة معتدلة، (2) أعطي جرعة الباراسيتامول المحسوبة بالوزن، (3) ضعي كمادات مياه فاترة من الحنفية على أماكن مرور الأوعية الدموية الكبرى: جبهة الرأس، جانبي الرقبة، تحت الإبطين، وبين الفخذين، أو حمام ماء فاتر لنصف الجسم السفلي.',
     correctProtocolEn: 'Undress to a single light layer, administer weight-calculated paracetamol, and apply lukewarm water compresses to neck, axillae, and groin.',

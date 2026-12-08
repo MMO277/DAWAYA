@@ -190,7 +190,7 @@ export const PREGNANCY_ITEMS: PregnancyItem[] = [
     safetyStatus: 'forbidden',
     fdaCategory: 'D',
     trimesterImpact: { first: 'caution', second: 'caution', third: 'forbidden', lactation: 'safe' },
-    commonEgyptianExamples: 'بروفين 400/600، فولتارين، كتافلام، أنتيفلام، كيتوفان، باى الكوفان، ديكلاك',
+    commonEgyptianExamples: 'بروفين 400/600، فولتارين، كتافلام، أنتِفلام، كيتوفان، باى الكوفان، ديكلاك',
     riskPhysiologyAr: 'كارثة كبرى خاصة بعد الأسبوع 20 والثلث الثالث: تثبط إنزيم البروستاجلاندين مما يؤدي للإغلاق المبكر للقناة الشريانية في قلب الجنين (Premature closure of Ductus Arteriosus)، ويسبب فشل كلوي حاد للجنين وجفاف السائل الأمنيوسي المحيط به (Oligohydramnios).',
     riskPhysiologyEn: 'NSAIDs block prostaglandins, causing premature constriction of the fetal ductus arteriosus, pulmonary hypertension, fetal renal impairment, and severe oligohydramnios.',
     safeConditionOrDoseAr: 'ممنوع منعاً باتاً وقاطعاً في الثلث الثالث (من الشهر السابع حتى الولادة). في الشهور الأولى لا يُستخدم إلا بأمر كتابي من الطبيب في أضيق الحدود.',
@@ -631,12 +631,12 @@ export const COMMON_DISCOMFORTS = [
 export const HOSPITAL_BAG_ITEMS = [
   { id: 'doc-1', cat: 'docs', labelAr: 'بطاقة الرقم القومي للأم والزوج + قسيمة الزواج (لاستخراج شهادة الميلاد)', labelEn: 'National ID cards for mother & father + Marriage certificate' },
   { id: 'doc-2', cat: 'docs', labelAr: 'ملف متابعة الحمل: آخر صورة دم، تحليل السيولة (PT/PTT)، فصيلة الدم (RH)، وآخر سونار', labelEn: 'Medical file: Latest CBC, Coagulation profile, Blood group/Rh, and recent Ultrasound' },
-  { id: 'doc-3', cat: 'docs', labelAr: 'كارت التأمين الصحي أو خطاب تحويل المستشفى وأرقام طوارئ طبيب التوليد', labelEn: 'Insurance card, hospital admission letter, and Obstetrician emergency contact' },
+  { id: 'doc-3', cat: 'docs', labelAr: 'كارت التأمين الصحي أو خطاب تحويل المستشفي وأرقام طوارئ طبيب التوليد', labelEn: 'Insurance card, hospital admission letter, and Obstetrician emergency contact' },
   { id: 'mom-1', cat: 'mom', labelAr: '2-3 قمصان نوم قطنية واسعة مفتوحة من الأمام (مخصصة للرضاعة الطبيعية)', labelEn: '2-3 loose front-buttoned cotton nightgowns for easy breastfeeding' },
   { id: 'mom-2', cat: 'mom', labelAr: 'فوط صحية كبيرة مخصصة لما بعد الولادة (Maternity Pads) عالية الامتصاص', labelEn: 'Heavy-duty maternity postpartum sanitary pads' },
   { id: 'mom-3', cat: 'mom', labelAr: 'كريم لانولين نقي (Lanolin) لترطيب وحماية حلمة الثدي من التشققات منذ اليوم الأول', labelEn: 'Pure Lanolin nipple cream to prevent breastfeeding fissures' },
   { id: 'mom-4', cat: 'mom', labelAr: 'حمالات صدر قطنية للرضاعة + غيارات داخلية قطنية مريحة وعالية الخصر (بعيداً عن جرح القيصرية)', labelEn: 'Nursing bras & high-waisted cotton underwear (sits above C-section incision)' },
-  { id: 'mom-5', cat: 'mom', labelAr: 'شبشب مريح مانع للانزلاق للمشي في ممر المستشفى (المشي المبكر يمنع الجلطات ويحرك الأمعاء)', labelEn: 'Non-slip comfortable slippers for early post-op hallway ambulation' },
+  { id: 'mom-5', cat: 'mom', labelAr: 'شبشب مريح مانع للانزلاق للمشي في ممر المستشفي (المشي المبكر يمنع الجلطات ويحرك الأمعاء)', labelEn: 'Non-slip comfortable slippers for early post-op hallway ambulation' },
   { id: 'baby-1', cat: 'baby', labelAr: '3 أطقم ملابس داخلية قطنية 100% للمولود (سلوبيتات بكباسين) مغسولة مسبقاً بدون معطرات', labelEn: '3 pre-washed 100% cotton newborn bodysuits and sleepsuits' },
   { id: 'baby-2', cat: 'baby', labelAr: 'عبوة حفاضات مولود جديد (Newborn Size 1) ذات فتحة مخصصة للسرة + مناديل مبللة مائية (Water Wipes)', labelEn: 'Newborn Size 1 diapers (with umbilical cord notch) + pure water wipes' },
   { id: 'baby-3', cat: 'baby', labelAr: 'بطانية ناعمة وكوفرتة قطنية، طاقية قطنية للرأس، وجوارب للمولود', labelEn: 'Soft cotton receiving blanket, newborn beanie hat, and mittens/socks' },
@@ -686,7 +686,7 @@ export const RED_FLAG_EMERGENCIES = [
   {
     signAr: 'تسرب مستمر لمياه دافئة شفافة من المهبل (انفجار كيس الماء)',
     signEn: 'Continuous leaking or gush of clear warm fluid (Membrane rupture)',
-    actionAr: 'توجهي للمستشفى دون تأخير لتجنب حدوث عدوى داخل الرحم للجنين.',
+    actionAr: 'توجهي للمستشفي دون تأخير لتجنب حدوث عدوى داخل الرحم للجنين.',
     actionEn: 'Proceed to labor triage to evaluate premature rupture of membranes (PROM) and prevent chorioamnionitis.',
   },
   {
@@ -1062,7 +1062,7 @@ export default function PregnancySafetyNavigator() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
           <span style={{ fontSize: '1.35rem' }}></span>
           <h2 style={{ fontSize: '1.1rem', fontWeight: 900, color: '#991b1b', margin: 0 }}>
-            {tr(lang, 'علامات الخطر الطارئة: توجهي للمستشفى فوراً دون انتظار!', 'Obstetric Red Flags: Seek Immediate Emergency Care')}
+            {tr(lang, 'علامات الخطر الطارئة: توجهي للمستشفي فوراً دون انتظار!', 'Obstetric Red Flags: Seek Immediate Emergency Care')}
           </h2>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px', marginTop: '10px' }}>
@@ -1104,7 +1104,7 @@ export default function PregnancySafetyNavigator() {
           { id: 'kicks', icon: 'activity', titleAr: '٣. عداد حركات الجنين', subAr: 'قاعدة الـ 10 ركلات للاطمئنان', titleEn: '3. Kick Counter', subEn: 'Rule of 10 Fetal Monitor' },
           { id: 'weight', icon: 'clipboardList', titleAr: '٤. حاسبة وزن الحامل', subAr: 'الزيادة المثالية حسب أسبوعك', titleEn: '4. Weight Tracker', subEn: 'Ideal BMI Gain Calculator' },
           { id: 'discomforts', icon: 'stethoscope', titleAr: '٥. روشتة متاعب الحمل', subAr: 'الشد العضلي، الإمساك، التورم', titleEn: '5. Symptom Solver', subEn: 'Cramps, Reflux & Edema' },
-          { id: 'labor_bag', icon: 'package', titleAr: '٦. شنطة الولادة والطلق', subAr: 'قائمة المستشفى ومؤقت الطلق', titleEn: '6. Labor & Bag', subEn: 'Checklist & Contractions' },
+          { id: 'labor_bag', icon: 'package', titleAr: '٦. شنطة الولادة والطلق', subAr: 'قائمة المستشفي ومؤقت الطلق', titleEn: '6. Labor & Bag', subEn: 'Checklist & Contractions' },
         ].map((tab) => {
           const isSelected = activeTab === tab.id;
           return (

@@ -111,9 +111,9 @@ export default function DentalEmergencyClinic() {
             🎈 طوارئ خراج الأسنان وتورم الوجه والعين
           </h2>
           <div style={{ background: '#fef2f2', padding: '14px', borderRadius: '12px', border: '1px solid #fecaca', marginBottom: '12px' }}>
-            <b style={{ color: '#991b1b' }}>🚨 متى يكون خراج الضرس طوارئ مستشفى فورية؟</b>
+            <b style={{ color: '#991b1b' }}>🚨 متى يكون خراج الضرس طوارئ مستشفي فورية؟</b>
             <p className="small" style={{ margin: '4px 0 0', color: '#7f1d1d', fontWeight: 700, lineHeight: 1.6 }}>
-              إذا وصل التورم لإغلاق جفن العين، أو نزل لتحت الفك والرقبة مع صعوبة في البلع أو التنفس أو عدم القدرة على فتح الفم (Trismus) وسخونة عالية (ذباح لودفيج Ludwig’s Angina) — يجب التوجه للمستشفى فوراً!
+              إذا وصل التورم لإغلاق جفن العين، أو نزل لتحت الفك والرقبة مع صعوبة في البلع أو التنفس أو عدم القدرة على فتح الفم (Trismus) وسخونة عالية (ذباح لودفيج Ludwig’s Angina) — يجب التوجه للمستشفي فوراً!
             </p>
           </div>
           <div style={{ background: '#fffbeb', padding: '14px', borderRadius: '12px', border: '1px solid #fde68a' }}>
