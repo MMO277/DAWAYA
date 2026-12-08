@@ -40,7 +40,7 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
     featuresAr: ['8 مهام تمريضية متكاملة مع التقاط وحمل المعدات الطبية (حقيبة العلامات، عبوات العينات، طلبات الأشعة، والأدوية)', '6 مرضى تفاعليين بملفات سريرية وشاشات علامات حيوية حية (الحرارة، النبض، التنفس، الضغط، SpO2)', 'مسارات عملية للأشعة السينية (X-Ray) والمزارع المعملية (AST) وفحص الحقوق الخمسة وحساسية البنسلين وتسليم SBAR'],
     featuresEn: ['8 playable nursing missions with real equipment pickup, carrying, and workstation placement', '6 interactive patients with simulated clinical charts and 5-parameter vital signs monitors', 'Functional Chest X-Ray viewer, Lab AST specimen workflow, 5-Rights penicillin allergy safety block, and SBAR handover'],
     controlsAr: 'الكمبيوتر: WASD أو الأسهم + E للتفاعل + G لترك المعدة | الهاتف: جويستك يسار + تفاعل يمين', controlsEn: 'Desktop: WASD / arrows + E Interact + G Drop | Mobile: Left joystick + Right actions',
-    ctaAr: 'ابدأ مناوبة المستشفى المفتوح 3D 🏥', ctaEn: 'Start Open-World Nursing Shift 3D 🏥', accentColor: '#0ea5e9', secondaryColor: '#34d399', visualType: 'simulator3d', category: '3d-simulation',
+    ctaAr: 'ابدأ مناوبة المستشفى المفتوح 3D ', ctaEn: 'Start Open-World Nursing Shift 3D ', accentColor: '#0a6b4e', secondaryColor: '#0a6b4e', visualType: 'simulator3d', category: '3d-simulation',
   },
   {
     id: 'nurse-academy',
@@ -71,10 +71,10 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
     ],
     controlsAr: 'الموبايل: عصا التحكم 3D + زر الفحص/التفاعل | الكمبيوتر: WASD أو الأسهم + مفتاح E',
     controlsEn: 'Mobile: 3D Touch Joystick + Inspect/Interact Button | Desktop: WASD / Arrows + E Key',
-    ctaAr: 'ادخل أكاديمية التمريض 3D (10 سيناريوهات) 🎓',
-    ctaEn: 'Launch Nurse Academy 3D (10 Scenarios) 🎓',
-    accentColor: '#0284c7',
-    secondaryColor: '#0d9488',
+    ctaAr: 'ادخل أكاديمية التمريض 3D (10 سيناريوهات) ',
+    ctaEn: 'Launch Nurse Academy 3D (10 Scenarios) ',
+    accentColor: '#0a6b4e',
+    secondaryColor: '#0a6b4e',
     visualType: 'nurse3d',
     category: '3d-simulation',
   },
@@ -90,25 +90,25 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
     subtitleAr: 'حقق في 10 قضايا سريرية متميزة: العينة الخاطئة، تنبيه الحساسية، تفصيلة التسليم المفقودة، ثغرة العدوى، التقرير المتناقض، الميكروب المقاوم، السجل المربك، خط التفشي، أثر المعدات، والقضية الختامية',
     subtitleEn: 'Solve 10 distinct clinical cases: Mislabelled Sample, Allergy Alert, Missing Handover, IPC Gap, Contradictory Lab, Resistant Clue, Confusing MAR, Outbreak Timeline, Equipment Trail & Final Case',
     descriptionAr:
-      'لعبة تحقيق قصصية ثلاثية الأبعاد داخل مركز تحقيقات سلامة المرضى. اجمع القرائن المتسلسلة (حيث تفتح القرينة الأولى قفل القرينة الثانية)، راجع «سجل الأدلة واللوحة الجنائية 📓»، استجوب أخصائي المختبر والصيدلي والتمريض، واكشف السبب الجذري في كل قضية.',
+      'لعبة تحقيق قصصية ثلاثية الأبعاد داخل مركز تحقيقات سلامة المرضى. اجمع القرائن المتسلسلة (حيث تفتح القرينة الأولى قفل القرينة الثانية)، راجع «سجل الأدلة واللوحة الجنائية »، استجوب أخصائي المختبر والصيدلي والتمريض، واكشف السبب الجذري في كل قضية.',
     descriptionEn:
-      'A story-driven 3D clinical detective game. Follow chained 3D clues where initial findings unlock deeper forensic stations, review your interactive Evidence Journal (📓), interview specialists through branching dialogue, and reveal the systemic root cause in all 10 Season 1 cases.',
+      'A story-driven 3D clinical detective game. Follow chained 3D clues where initial findings unlock deeper forensic stations, review your interactive Evidence Journal (), interview specialists through branching dialogue, and reveal the systemic root cause in all 10 Season 1 cases.',
     featuresAr: [
       '10 قضايا تحقيق مستقلة ومتنوعة بالكامل (وليست مكررة) مع سلسلة قرائن مترابطة تفتح تباعاً',
-      'سجل أدلة تفاعلي (Evidence Journal 📓) يحفظ القرائن المكتشفة ورموز الأدلة واستنتاجات التحقيق',
+      'سجل أدلة تفاعلي (Evidence Journal ) يحفظ القرائن المكتشفة ورموز الأدلة واستنتاجات التحقيق',
       'أجهزة فحص ثلاثية الأبعاد تشمل التتبع الفلوري بالأشعة فوق البنفسجية (UV)، تقارير AST، وتدقيق السجلات',
       'حفظ سحابي مستقل (medicalMystery) لتقدم القضايا والقرائن والأوسمة عبر جميع أجهزتك',
     ],
     featuresEn: [
       '10 genuinely distinct playable investigation cases with chained clues that unlock downstream evidence',
-      'Interactive Evidence Journal & Clue Board (📓) tracking collected forensic items and deduction hints',
+      'Interactive Evidence Journal & Clue Board () tracking collected forensic items and deduction hints',
       '3D UV fluorescent surface tracers, barcode printer logs, AST susceptibility analyzers, and SBAR audits',
       'Independent cloud progress sync (medicalMystery) across devices with safe merge and guest support',
     ],
-    controlsAr: 'الموبايل: عصا التحكم 3D + زر فحص القرينة + سجل الأدلة 📓 | الكمبيوتر: WASD + E',
-    controlsEn: 'Mobile: 3D Touch Joystick + Inspect Clue + Evidence Journal 📓 | Desktop: WASD + E',
-    ctaAr: 'ابدأ التحقيق في القضايا العشر 3D 🕵️‍♂️',
-    ctaEn: 'Play Medical Mystery 3D (10 Cases) 🕵️‍♂️',
+    controlsAr: 'الموبايل: عصا التحكم 3D + زر فحص القرينة + سجل الأدلة  | الكمبيوتر: WASD + E',
+    controlsEn: 'Mobile: 3D Touch Joystick + Inspect Clue + Evidence Journal  | Desktop: WASD + E',
+    ctaAr: 'ابدأ التحقيق في القضايا العشر 3D ',
+    ctaEn: 'Play Medical Mystery 3D (10 Cases) ',
     accentColor: '#7c3aed',
     secondaryColor: '#0891b2',
     visualType: 'mystery3d',
@@ -143,10 +143,10 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
     ],
     controlsAr: 'الموبايل: عصا التحكم الافتراضية + زر التفاعل/الفحص | الكمبيوتر: WASD أو الأسهم + مفتاح E',
     controlsEn: 'Mobile: Virtual Joystick + Interact/Inspect Button | Desktop: WASD / Arrows + E Key',
-    ctaAr: 'ابدأ المحاكاة والمستويات العشرة 🏥',
-    ctaEn: 'Launch 3D Simulator (10 Levels + 5 Scenarios) 🏥',
-    accentColor: '#0e9aa7',
-    secondaryColor: '#0284c7',
+    ctaAr: 'ابدأ المحاكاة والمستويات العشرة ',
+    ctaEn: 'Launch 3D Simulator (10 Levels + 5 Scenarios) ',
+    accentColor: '#0a6b4e',
+    secondaryColor: '#0a6b4e',
     visualType: 'simulator3d',
     category: '3d-simulation',
   },
@@ -179,9 +179,9 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
     ],
     controlsAr: 'الموبايل: عصا التحكم 3D + زر الفحص/التفاعل | الكمبيوتر: WASD أو الأسهم + مفتاح E',
     controlsEn: 'Mobile: 3D Touch Joystick + Inspect/Interact Button | Desktop: WASD / Arrows + E Key',
-    ctaAr: 'ادخل مختبر البكتيريا 3D 🔬',
-    ctaEn: 'Launch Bacteria Lab 3D 🔬',
-    accentColor: '#0284c7',
+    ctaAr: 'ادخل مختبر البكتيريا 3D ',
+    ctaEn: 'Launch Bacteria Lab 3D ',
+    accentColor: '#0a6b4e',
     secondaryColor: '#4f46e5',
     visualType: 'lab3d',
     category: '3d-simulation',
@@ -215,8 +215,8 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
     ],
     controlsAr: 'الموبايل: عصا التحكم 3D + زر التفاعل | الكمبيوتر: WASD أو الأسهم + مفتاح E',
     controlsEn: 'Mobile: 3D Touch Joystick + Interact Button | Desktop: WASD / Arrows + E Key',
-    ctaAr: 'ابدأ مناوبة الطوارئ 3D 🚑',
-    ctaEn: 'Start Emergency Shift 3D 🚑',
+    ctaAr: 'ابدأ مناوبة الطوارئ 3D ',
+    ctaEn: 'Start Emergency Shift 3D ',
     accentColor: '#dc2626',
     secondaryColor: '#d97706',
     visualType: 'er3d',
@@ -239,22 +239,22 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
       'Free-roam 3D cartoon escape-room adventure spanning 3 connected laboratory chambers separated by animated security laser gates. Collect security keycards by solving educational puzzles on hand hygiene, PPE donning/doffing, specimen labeling, and One Health waste segregation.',
     featuresAr: [
       '4 مراحل متدرجة عبر 3 غرف ثلاثية الأبعاد بحواجز ليزرية تفتح تدريجياً عند حل الألغاز',
-      'شريط مقتنيات (Inventory Bar) يعرض بطاقات الأمان والمفاتيح المفتوحة + زر «💡 طلب تلميح» في كل لغز',
+      'شريط مقتنيات (Inventory Bar) يعرض بطاقات الأمان والمفاتيح المفتوحة + زر « طلب تلميح» في كل لغز',
       'محتوى تعليمي آمن 100% يركز على نظافة اليدين، الوقاية القياسية، التخلص الآمن من الأدوية، ومفهوم الصحة الواحدة',
       'حفظ سحابي مستقل لتقدم الغرف والأوسمة عبر حسابك على جميع الأجهزة',
     ],
     featuresEn: [
       '4 progressive stages across 3 connected 3D rooms with animated laser security barriers',
-      'Built-in Keycard & Safety Seal inventory bar + on-demand "💡 Need a Hint?" system on puzzle steps',
+      'Built-in Keycard & Safety Seal inventory bar + on-demand " Need a Hint?" system on puzzle steps',
       '100% safe high-level IPC & One Health education (hand hygiene, PPE order, waste sorting, eco-disposal)',
       'Independent cloud progress synchronization across devices under your account',
     ],
     controlsAr: 'الموبايل: عصا التحكم 3D + زر فحص القفل | الكمبيوتر: WASD أو الأسهم + مفتاح E',
     controlsEn: 'Mobile: 3D Touch Joystick + Inspect Lock Button | Desktop: WASD / Arrows + E Key',
-    ctaAr: 'ابدأ تحدي الهروب من المختبر 3D 🔐',
-    ctaEn: 'Play Escape the Lab 3D 🔐',
-    accentColor: '#059669',
-    secondaryColor: '#0d9488',
+    ctaAr: 'ابدأ تحدي الهروب من المختبر 3D ',
+    ctaEn: 'Play Escape the Lab 3D ',
+    accentColor: '#0a6b4e',
+    secondaryColor: '#0a6b4e',
     visualType: 'escape3d',
     category: '3d-simulation',
   },
@@ -285,12 +285,12 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
       'Built-in achievement badges and fullscreen gaming mode',
       'Preserved at the original /game route for full backward compatibility',
     ],
-    controlsAr: 'الموبايل: عصا التحكم + زر الإطلاق 🔵 | الكمبيوتر: WASD أو الأسهم + المسافة (Space)',
-    controlsEn: 'Mobile: Touch Joystick + Fire Button 🔵 | Desktop: WASD / Arrows + Spacebar',
-    ctaAr: 'العب صائد البكتيريا 🦠',
-    ctaEn: 'Play Bacteria Hunter 🦠',
-    accentColor: '#10b981',
-    secondaryColor: '#059669',
+    controlsAr: 'الموبايل: عصا التحكم + زر الإطلاق  | الكمبيوتر: WASD أو الأسهم + المسافة (Space)',
+    controlsEn: 'Mobile: Touch Joystick + Fire Button  | Desktop: WASD / Arrows + Spacebar',
+    ctaAr: 'العب صائد البكتيريا ',
+    ctaEn: 'Play Bacteria Hunter ',
+    accentColor: '#0a6b4e',
+    secondaryColor: '#0a6b4e',
     visualType: 'arcade2d',
     category: '2d-arcade',
   },
@@ -316,7 +316,7 @@ export default function GameCenter() {
       {/* Hero Banner */}
       <section className="gc-hero">
         <div className="gc-hero-badge">
-          <span aria-hidden="true">🎮</span>
+          <span aria-hidden="true"></span>
           <span>
             {isAr
               ? `مركز الألعاب والمحاكاة السريرية التفاعلية (${GAME_CENTER_REGISTRY.length} تجارب تعليمية)`
@@ -354,7 +354,7 @@ export default function GameCenter() {
             className={`gc-filter-btn ${filter === '3d-simulation' ? 'active' : ''}`}
             onClick={() => setFilter('3d-simulation')}
           >
-            🏥 {isAr ? `ألعاب المحاكاة ثلاثية الأبعاد 3D (${count3D})` : `3D Cartoon Simulations (${count3D})`}
+             {isAr ? `ألعاب المحاكاة ثلاثية الأبعاد 3D (${count3D})` : `3D Cartoon Simulations (${count3D})`}
           </button>
           <button
             type="button"
@@ -363,7 +363,7 @@ export default function GameCenter() {
             className={`gc-filter-btn ${filter === '2d-arcade' ? 'active' : ''}`}
             onClick={() => setFilter('2d-arcade')}
           >
-            🦠 {isAr ? 'أركيد 2D تفاعلي (1)' : '2D Action Arcade (1)'}
+             {isAr ? 'أركيد 2D تفاعلي (1)' : '2D Action Arcade (1)'}
           </button>
         </div>
       </section>
@@ -394,27 +394,27 @@ export default function GameCenter() {
                     <polygon points="180,15 330,75 180,138 30,75" fill="#0c2d48" stroke="#38bdf8" strokeWidth="1.5" strokeOpacity="0.55" />
                     {/* 3D Nursing Station, ID Scanner, Checklist & Avatar */}
                     <g transform="translate(80, 44)">
-                      <rect x="0" y="10" width="46" height="34" rx="6" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1.5" />
-                      <line x1="8" y1="20" x2="36" y2="20" stroke="#0284c7" strokeWidth="2.2" />
-                      <line x1="8" y1="28" x2="30" y2="28" stroke="#0d9488" strokeWidth="2.2" />
+                      <rect x="0" y="10" width="46" height="34" rx="6" fill="#e0f2fe" stroke="#0a6b4e" strokeWidth="1.5" />
+                      <line x1="8" y1="20" x2="36" y2="20" stroke="#0a6b4e" strokeWidth="2.2" />
+                      <line x1="8" y1="28" x2="30" y2="28" stroke="#0a6b4e" strokeWidth="2.2" />
                       <circle cx="38" cy="34" r="5" fill="#22c55e" />
                     </g>
                     <g transform="translate(162, 34)">
                       <ellipse cx="18" cy="58" rx="16" ry="6" fill="rgba(56,189,248,0.35)" />
-                      <rect x="10" y="28" width="16" height="24" rx="5" fill="#0284c7" stroke="#ffffff" strokeWidth="1.2" />
+                      <rect x="10" y="28" width="16" height="24" rx="5" fill="#0a6b4e" stroke="#ffffff" strokeWidth="1.2" />
                       <circle cx="18" cy="16" r="10" fill="#fde68a" stroke="#ffffff" strokeWidth="1.2" />
-                      <path d="M 9 10 L 27 10 L 24 3 L 12 3 Z" fill="#ffffff" stroke="#0284c7" strokeWidth="1" />
+                      <path d="M 9 10 L 27 10 L 24 3 L 12 3 Z" fill="#ffffff" stroke="#0a6b4e" strokeWidth="1" />
                     </g>
                     <g transform="translate(228, 44)">
-                      <rect x="0" y="8" width="52" height="36" rx="6" fill="#0f172a" stroke="#2dd4bf" strokeWidth="1.6" />
+                      <rect x="0" y="8" width="52" height="36" rx="6" fill="#0f172a" stroke="#0a6b4e" strokeWidth="1.6" />
                       <text x="26" y="30" textAnchor="middle" fill="#5eead4" fontSize="11" fontWeight="bold">SBAR ✓</text>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
-                    <span>🪪 {isAr ? 'تحقق الهوية' : 'Patient ID'}</span>
-                    <span>🧼 {isAr ? 'اللحظات الـ 5' : '5 Moments'}</span>
-                    <span>💊 {isAr ? 'سلامة الدواء' : 'Med Safety'}</span>
-                    <span>📋 {isAr ? 'تسليم SBAR' : 'SBAR Handover'}</span>
+                    <span> {isAr ? 'تحقق الهوية' : 'Patient ID'}</span>
+                    <span> {isAr ? 'اللحظات الـ 5' : '5 Moments'}</span>
+                    <span> {isAr ? 'سلامة الدواء' : 'Med Safety'}</span>
+                    <span> {isAr ? 'تسليم SBAR' : 'SBAR Handover'}</span>
                   </div>
                 </div>
               )}
@@ -442,10 +442,10 @@ export default function GameCenter() {
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
-                    <span>📓 {isAr ? 'سجل الأدلة' : 'Evidence Journal'}</span>
-                    <span>🔗 {isAr ? 'قرائن متسلسلة' : 'Clue Chains'}</span>
-                    <span>🔦 {isAr ? 'تتبع UV' : 'UV Forensics'}</span>
-                    <span>🕵️ {isAr ? '10 قضايا' : '10 Cases'}</span>
+                    <span> {isAr ? 'سجل الأدلة' : 'Evidence Journal'}</span>
+                    <span> {isAr ? 'قرائن متسلسلة' : 'Clue Chains'}</span>
+                    <span> {isAr ? 'تتبع UV' : 'UV Forensics'}</span>
+                    <span> {isAr ? '10 قضايا' : '10 Cases'}</span>
                   </div>
                 </div>
               )}
@@ -460,17 +460,17 @@ export default function GameCenter() {
                       </linearGradient>
                       <linearGradient id="gcCrossGrad" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="#22d3ee" />
-                        <stop offset="100%" stopColor="#0284c7" />
+                        <stop offset="100%" stopColor="#0a6b4e" />
                       </linearGradient>
                     </defs>
                     <polygon points="180,15 330,75 180,138 30,75" fill="url(#gcFloorGrad)" stroke="#38bdf8" strokeWidth="1.5" strokeOpacity="0.45" />
                     <line x1="105" y1="45" x2="255" y2="106" stroke="#38bdf8" strokeOpacity="0.2" strokeWidth="1" />
                     <line x1="255" y1="45" x2="105" y2="106" stroke="#38bdf8" strokeOpacity="0.2" strokeWidth="1" />
                     <g transform="translate(88, 46)">
-                      <polygon points="0,24 38,8 62,18 24,34" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1.2" />
+                      <polygon points="0,24 38,8 62,18 24,34" fill="#e0f2fe" stroke="#0a6b4e" strokeWidth="1.2" />
                       <polygon points="0,24 24,34 24,46 0,36" fill="#0369a1" />
-                      <polygon points="24,34 62,18 62,30 24,46" fill="#0284c7" />
-                      <rect x="6" y="10" width="14" height="14" rx="3" fill="#ffffff" stroke="#0284c7" strokeWidth="1" />
+                      <polygon points="24,34 62,18 62,30 24,46" fill="#0a6b4e" />
+                      <rect x="6" y="10" width="14" height="14" rx="3" fill="#ffffff" stroke="#0a6b4e" strokeWidth="1" />
                     </g>
                     <g transform="translate(208, 52)">
                       <polygon points="0,18 34,4 58,14 24,28" fill="#5eead4" stroke="#0f766e" strokeWidth="1.2" />
@@ -481,7 +481,7 @@ export default function GameCenter() {
                       <ellipse cx="14" cy="52" rx="14" ry="6" fill="rgba(14,165,233,0.35)" />
                       <rect x="7" y="24" width="14" height="22" rx="5" fill="#38bdf8" stroke="#fff" strokeWidth="1.2" />
                       <circle cx="14" cy="14" r="9" fill="#fde68a" stroke="#fff" strokeWidth="1.2" />
-                      <rect x="8" y="3" width="12" height="5" rx="2" fill="#0284c7" />
+                      <rect x="8" y="3" width="12" height="5" rx="2" fill="#0a6b4e" />
                     </g>
                     <g transform="translate(165, 8)">
                       <rect x="11" y="0" width="8" height="22" rx="2" fill="url(#gcCrossGrad)" />
@@ -489,10 +489,10 @@ export default function GameCenter() {
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
-                    <span>🚑 {isAr ? 'طوارئ ومختبر' : 'ER & Lab'}</span>
-                    <span>🔍 {isAr ? 'ألغاز وأدلة 3D' : '3D Clues'}</span>
-                    <span>🦠 {isAr ? 'تحقيق مجهري' : 'Micro-AMR'}</span>
-                    <span>🏆 {isAr ? '10 مستويات' : '10 Levels'}</span>
+                    <span> {isAr ? 'طوارئ ومختبر' : 'ER & Lab'}</span>
+                    <span> {isAr ? 'ألغاز وأدلة 3D' : '3D Clues'}</span>
+                    <span> {isAr ? 'تحقيق مجهري' : 'Micro-AMR'}</span>
+                    <span> {isAr ? '10 مستويات' : '10 Levels'}</span>
                   </div>
                 </div>
               )}
@@ -514,14 +514,14 @@ export default function GameCenter() {
                       <rect x="6" y="38" width="18" height="4" rx="2" fill="#facc15" />
                     </g>
                     <g transform="translate(226, 46)">
-                      <rect x="0" y="6" width="48" height="34" rx="6" fill="#0f172a" stroke="#34d399" strokeWidth="1.5" />
-                      <text x="24" y="27" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="bold">S / I / R</text>
+                      <rect x="0" y="6" width="48" height="34" rx="6" fill="#0f172a" stroke="#0a6b4e" strokeWidth="1.5" />
+                      <text x="24" y="27" textAnchor="middle" fill="#0a6b4e" fontSize="12" fontWeight="bold">S / I / R</text>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
-                    <span>🔬 {isAr ? 'مجهر تفاعلي' : 'Interactive Microscope'}</span>
-                    <span>🧫 {isAr ? 'مزارع بكتيرية' : 'Agar Cultures'}</span>
-                    <span>📊 {isAr ? 'تقرير حساسية AST' : 'AST Reports'}</span>
+                    <span> {isAr ? 'مجهر تفاعلي' : 'Interactive Microscope'}</span>
+                    <span> {isAr ? 'مزارع بكتيرية' : 'Agar Cultures'}</span>
+                    <span> {isAr ? 'تقرير حساسية AST' : 'AST Reports'}</span>
                   </div>
                 </div>
               )}
@@ -546,9 +546,9 @@ export default function GameCenter() {
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
-                    <span>🚨 {isAr ? 'فرز الطوارئ' : 'ED Triage'}</span>
-                    <span>🛑 {isAr ? 'فحص الحساسية' : 'Allergy Safety'}</span>
-                    <span>👩‍⚕️ {isAr ? 'قرارات متفرعة' : 'Branching ER'}</span>
+                    <span> {isAr ? 'فرز الطوارئ' : 'ED Triage'}</span>
+                    <span> {isAr ? 'فحص الحساسية' : 'Allergy Safety'}</span>
+                    <span> {isAr ? 'قرارات متفرعة' : 'Branching ER'}</span>
                   </div>
                 </div>
               )}
@@ -556,16 +556,16 @@ export default function GameCenter() {
               {game.visualType === 'escape3d' && (
                 <div className="gc-art-3d" aria-hidden="true">
                   <svg viewBox="0 0 360 150" className="gc-svg-illustration">
-                    <polygon points="180,15 330,75 180,138 30,75" fill="#082220" stroke="#34d399" strokeWidth="1.5" strokeOpacity="0.5" />
+                    <polygon points="180,15 330,75 180,138 30,75" fill="#082220" stroke="#0a6b4e" strokeWidth="1.5" strokeOpacity="0.5" />
                     <line x1="115" y1="35" x2="245" y2="95" stroke="#22c55e" strokeWidth="2.5" strokeDasharray="6 4" />
                     <g transform="translate(88, 46)">
-                      <rect x="0" y="8" width="42" height="28" rx="5" fill="#065f46" stroke="#34d399" strokeWidth="1.6" />
+                      <rect x="0" y="8" width="42" height="28" rx="5" fill="#065f46" stroke="#0a6b4e" strokeWidth="1.6" />
                       <circle cx="14" cy="22" r="5" fill="#facc15" />
                       <rect x="23" y="19" width="12" height="6" rx="2" fill="#a7f3d0" />
                     </g>
                     <g transform="translate(164, 34)">
                       <rect x="2" y="6" width="34" height="44" rx="6" fill="#0f172a" stroke="#facc15" strokeWidth="1.8" />
-                      <circle cx="19" cy="26" r="9" fill="none" stroke="#34d399" strokeWidth="2.2" />
+                      <circle cx="19" cy="26" r="9" fill="none" stroke="#0a6b4e" strokeWidth="2.2" />
                       <circle cx="19" cy="26" r="3" fill="#facc15" />
                     </g>
                     <g transform="translate(228, 48)">
@@ -575,9 +575,9 @@ export default function GameCenter() {
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
-                    <span>🔐 {isAr ? '3 غرف متصلة' : '3 Escape Rooms'}</span>
-                    <span>🪪 {isAr ? 'بطاقات مرور' : 'Keycards'}</span>
-                    <span>🧤 {isAr ? 'وقاية ونفايات' : 'PPE & Waste'}</span>
+                    <span> {isAr ? '3 غرف متصلة' : '3 Escape Rooms'}</span>
+                    <span> {isAr ? 'بطاقات مرور' : 'Keycards'}</span>
+                    <span> {isAr ? 'وقاية ونفايات' : 'PPE & Waste'}</span>
                   </div>
                 </div>
               )}
@@ -595,13 +595,13 @@ export default function GameCenter() {
                       <line x1="-22" y1="8" x2="-6" y2="8" stroke="#22d3ee" strokeWidth="2.5" strokeDasharray="4 3" />
                     </g>
                     <g transform="translate(248, 45)">
-                      <polygon points="0,22 36,6 28,22 36,38" fill="#10b981" stroke="#a7f3d0" strokeWidth="1.8" />
+                      <polygon points="0,22 36,6 28,22 36,38" fill="#0a6b4e" stroke="#a7f3d0" strokeWidth="1.8" />
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
-                    <span>🦠 {isAr ? 'بكتيريا ضارة' : 'Pathogens'}</span>
-                    <span>🛡️ {isAr ? 'ميكروبيوم نافع' : 'Good Flora'}</span>
-                    <span>⚡ {isAr ? 'حركة سريعة' : 'Arcade Action'}</span>
+                    <span> {isAr ? 'بكتيريا ضارة' : 'Pathogens'}</span>
+                    <span> {isAr ? 'ميكروبيوم نافع' : 'Good Flora'}</span>
+                    <span> {isAr ? 'حركة سريعة' : 'Arcade Action'}</span>
                   </div>
                 </div>
               )}
@@ -623,7 +623,7 @@ export default function GameCenter() {
               </ul>
 
               <div className="gc-controls-box">
-                <strong>🎮 {isAr ? 'طريقة التحكم:' : 'Controls:'}</strong>
+                <strong> {isAr ? 'طريقة التحكم:' : 'Controls:'}</strong>
                 <span>{isAr ? game.controlsAr : game.controlsEn}</span>
               </div>
 
@@ -643,7 +643,7 @@ export default function GameCenter() {
         <div className="gc-stewardship-grid">
           <div>
             <h2>
-              🛡️{' '}
+              {' '}
               {isAr
                 ? 'لماذا نتعلم الأمان الدوائي وسلامة المرضى عبر المحاكاة التفاعلية؟'
                 : 'Why Learn Antibiotic Stewardship & Patient Safety Through Simulation?'}
@@ -667,13 +667,13 @@ export default function GameCenter() {
           </div>
           <div className="gc-quick-links">
             <Link to="/allergy-checker" className="btn ghost small">
-              🛡️ {isAr ? 'فاحص الحساسية الذكي' : 'Allergy Checker'}
+               {isAr ? 'فاحص الحساسية الذكي' : 'Allergy Checker'}
             </Link>
             <Link to="/green-prescription" className="btn ghost small">
-              🌿 {isAr ? 'الروشتة الخضرا' : 'Green Prescription'}
+               {isAr ? 'الروشتة الخضرا' : 'Green Prescription'}
             </Link>
             <Link to="/quiz" className="btn ghost small">
-              📝 {isAr ? 'الاختبار التوعوي' : 'Stewardship Quiz'}
+               {isAr ? 'الاختبار التوعوي' : 'Stewardship Quiz'}
             </Link>
           </div>
         </div>

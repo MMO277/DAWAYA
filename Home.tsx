@@ -963,7 +963,7 @@ export default function Home() {
         'قارن المادة الفعالة، الأسعار، الأعراض الجانبية، والتحذيرات الـ 7 لأي دواءين',
         'Side-by-side comparison of active ingredients, EGP prices, and 7 warnings'
       ),
-      color: '#0e9aa7',
+      color: '#0a6b4e',
     },
     {
       to: '/safe-disposal',

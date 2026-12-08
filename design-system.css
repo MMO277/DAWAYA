@@ -570,3 +570,5 @@ footer .muted, footer .small, footer p { color: rgba(255, 255, 255, 0.72) !impor
 .btn.small:not(.ghost):not(.light) { color: #ffffff !important; }
 .btn:not(.ghost):not(.light) { color: #ffffff !important; }
 .btn.ghost { color: #0a6b4e !important; }
+.gc-filter-btn.active { background: #0d1f38 !important; color: #ffffff !important; border-color: #0d1f38 !important; }
+.gc-card-subtitle { color: #4a5768 !important; }
