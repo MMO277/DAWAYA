@@ -120,7 +120,7 @@ function arm(med: SavedMedicine, isAr: boolean): void {
         rid,
         hh,
         mm,
-        isAr ? `💊 موعد دواءك: ${med.name}` : `💊 Time for ${med.name}`,
+        isAr ? `💊 ميعاد دواك: ${med.name}` : `💊 Time for ${med.name}`,
         isAr ? 'اضغط لفتح صفحة الدواء.' : 'Tap to open the medicine page.',
         `/medicine/${med.id}`,
       );
