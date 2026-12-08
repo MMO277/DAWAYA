@@ -6,6 +6,7 @@ import { LangProvider } from './i18n';
 import InstallPrompt from './InstallPrompt';
 import UpdateBanner from './UpdateBanner';
 import './styles.css';
+import './design-system.css';
 
 // Nested routes (e.g. /medicine/eg-2) used to resolve relative asset and data-chunk
 // URLs against the page path, so every fetch 404'd under /medicine/. Pin a <base>
