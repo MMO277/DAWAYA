@@ -132,7 +132,8 @@ export default function DawayaWarehousePortal() {
       }));
       notify(`تم فك الملف واستيراد ${newItems.length} صنف بخصوماتهم إلى مخزن ${activeWh.name} بنجاح!`);
     } catch (err) {
-      notify((err as Error)?.message || 'تعذر قراءة الملف — تأكد أنه .xlsx أو .csv');
+      console.error('[DAWAYA] sheet read failed:', err);
+      notify('تعذر قراءة الملف — تأكد أنه .xlsx أو .csv');
     }
   };
 

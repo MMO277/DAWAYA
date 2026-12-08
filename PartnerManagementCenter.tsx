@@ -1377,10 +1377,11 @@ export default function PartnerManagementCenter({
                               );
                               showToast(`تم تحديث حالة طلب (${app.pharmacyNameAr}) إلى: ${act.label}`);
                             } catch (err: unknown) {
+                              console.error('[DAWAYA] application action failed:', err);
                               showToast(
                                 isAr
-                                  ? `تعذر تنفيذ الإجراء: ${(err as Error)?.message || 'تحقق من صلاحيات الأدمن واتصال الإنترنت'}`
-                                  : `Action failed: ${(err as Error)?.message || 'Check admin permissions'}`
+                                  ? 'تعذر تنفيذ الإجراء. تحقق من صلاحياتك واتصال الإنترنت وجرّب تاني.'
+                                  : 'Action failed. Check your permissions and connection, then try again.'
                               );
                             } finally {
                               setReviewingAppId(null);

@@ -74,7 +74,8 @@ export default function AccountPage() {
       }));
       notify(isAr ? 'تم حفظ بياناتك الشخصية وعنوان التوصيل بنجاح ✓' : 'Profile & delivery details saved ✓');
     } catch (err) {
-      notify((err as Error)?.message || (isAr ? 'تعذر حفظ التعديلات حالياً.' : 'Failed to save changes.'), true);
+      console.error('[DAWAYA] profile save failed:', err);
+      notify(isAr ? 'تعذر حفظ التعديلات حالياً. جرّب تاني.' : 'Failed to save changes. Try again.', true);
     } finally {
       setSavingProfile(false);
     }

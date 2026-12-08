@@ -292,10 +292,11 @@ export default function PharmacyOwnerDashboard() {
       });
       showToast(isAr ? 'تم تأكيد حفظ وتحديث مخزون الدواء وسعره سحابياً بنجاح.' : 'Medication stock and price confirmed in cloud.');
     } catch (err: unknown) {
+      console.error('[DAWAYA] cloud inventory save failed:', err);
       showToast(
         isAr
-          ? `تعذر الحفظ السحابي للمخزون: ${(err as Error)?.message || 'خطأ في الصلاحيات أو الشبكة'}`
-          : `Cloud inventory save failed: ${(err as Error)?.message || 'Permission or network error'}`
+          ? 'تعذر الحفظ السحابي للمخزون. تحقق من الصلاحيات أو الشبكة وجرّب تاني.'
+          : 'Cloud inventory save failed. Check permissions or your connection, then try again.'
       );
     }
   };
@@ -350,10 +351,11 @@ export default function PharmacyOwnerDashboard() {
       );
       setActiveTab('overview');
     } catch (err: unknown) {
+      console.error('[DAWAYA] application submit failed:', err);
       showToast(
         isAr
-          ? `تعذر إرسال الطلب سحابياً: ${(err as Error)?.message || 'يرجى التحقق من الاتصال والصلاحيات'}`
-          : `Failed to submit application: ${(err as Error)?.message || 'Network or permission error'}`
+          ? 'تعذر إرسال الطلب سحابياً. تحقق من الاتصال والصلاحيات وجرّب تاني.'
+          : 'Could not submit the application. Check your connection and permissions, then try again.'
       );
     }
   };
