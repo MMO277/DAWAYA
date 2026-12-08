@@ -641,7 +641,8 @@ export default function ChatWidget() {
   }
 
   async function handleDirectAudioMessage(audioBase64: string, audioMimeType: string) {
-    setBusy(true);
+    setLoading(true);
+    const date = new Date().toLocaleDateString(isAr ? 'ar-EG' : 'en-GB');
     setMsgs((prev) => [
       ...prev,
       { id: `${Date.now()}-u`, who: 'me', text: isAr ? '🎙️ رسالة صوتية مسجلة...' : '🎙️ Voice message...' },
@@ -658,11 +659,8 @@ export default function ChatWidget() {
             break;
           }
         }
-        return [...updated, { id: `${Date.now()}-b`, who: 'bot', text: cleanedReply }];
+        return [...updated, { id: `${Date.now()}-b`, who: 'bot', text: cleanedReply, date, isAi: true }];
       });
-      if (autoSpeak) {
-        speakText(cleanedReply, lang, 1.0);
-      }
     } catch {
       setMsgs((prev) => [
         ...prev,
@@ -672,10 +670,12 @@ export default function ChatWidget() {
           text: isAr
             ? 'معلش معرفتش أسمع الريكورد بوضوح أو الاتصال بالإنترنت ضعيف. ممكن تسجل تاني أو تكتب سؤالك؟'
             : 'Could not process the voice recording clearly. Please try again or type your question.',
+          date,
+          isAi: true,
         },
       ]);
     } finally {
-      setBusy(false);
+      setLoading(false);
     }
   }
 
