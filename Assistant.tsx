@@ -296,6 +296,27 @@ function FormattedClinicalText({ text }: { text: string }) {
   );
 }
 
+
+/**
+ * Chips belong to a clinical answer only, and only when their own words are in that answer.
+ * A product chip under "ask me about medicines or symptoms", under a refusal, under an app-help
+ * answer or under a greeting contradicts the line above it.
+ */
+function isClinicalAnswerText(text: string): boolean {
+  return /(\*\*إيه ده؟\*\*|\*\*لو احتجت دوا|\*\*امتى ترجع للدكتور|المادة الفعالة|بيانات الدواء من موسوعة دوايا)/.test(String(text || ''));
+}
+
+function chipsForAnswer<T extends { label?: unknown }>(links: T[], text: string): T[] {
+  const t = String(text || '');
+  return links.filter((l) => {
+    const raw = l.label as unknown;
+    const label = typeof raw === 'string' ? raw : String((raw as Record<string, string>)?.ar || (raw as Record<string, string>)?.en || '');
+    const words = label.split(/[^\u0621-\u064Aa-zA-Z0-9]+/).filter((w) => w.length >= 5);
+    if (!words.length) return true;
+    return words.some((w) => t.includes(w));
+  });
+}
+
 export default function Assistant() {
   const { t, lang, setLang } = useLang();
   const { dark, toggle: toggleTheme } = useTheme();
@@ -615,8 +636,8 @@ export default function Assistant() {
         text: finalText,
         date,
         isAi: true,
-        ...(matchedLinks && matchedLinks.length > 0 ? { links: matchedLinks } : {}),
-        ...(matchedFollowUpPrompts.length > 0 ? { followUpPrompts: matchedFollowUpPrompts } : {}),
+        ...(isClinicalAnswerText(finalText) ? { links: chipsForAnswer(matchedLinks || [], finalText) } : {}),
+        ...(isClinicalAnswerText(finalText) && matchedFollowUpPrompts.length > 0 ? { followUpPrompts: matchedFollowUpPrompts } : {}),
       };
       setMsgs((m) => [...m, botMsg]);
       setLoading(false);
@@ -642,8 +663,8 @@ export default function Assistant() {
       text: colloquialFallback,
       date,
       isAi: true,
-      ...(matchedLinks && matchedLinks.length > 0 ? { links: matchedLinks } : {}),
-        ...(matchedFollowUpPrompts.length > 0 ? { followUpPrompts: matchedFollowUpPrompts } : {}),
+      ...(isClinicalAnswerText(colloquialFallback) ? { links: chipsForAnswer(matchedLinks || [], colloquialFallback) } : {}),
+        ...(isClinicalAnswerText(colloquialFallback) && matchedFollowUpPrompts.length > 0 ? { followUpPrompts: matchedFollowUpPrompts } : {}),
     };
     setMsgs((m) => [...m, botMsg]);
     setLoading(false);
