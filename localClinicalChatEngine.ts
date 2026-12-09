@@ -456,7 +456,7 @@ export function tryAnswerLocallyWithMemory(
  { label: 'تتجنب إيه وليه؟', text: avoidText },
  // The medicine is an option, never the lead: it comes after the non-drug measures and after
  // what to avoid, and it says so. Non-drug first in every symptom answer, short or long.
- { label: 'لو محتاج دوا', text: `مش لازم توصل للدوا؛ جرّب اللي فوق الأول. لو الأعراض مضايقاك، ده اللي يناسب حالتك:\n${medsText}` },
+ { label: 'لو احتجت دوا', text: `جرّب اللي فوق الأول. لو الأعراض مضايقاك، ده اللي يناسب حالتك:\n${medsText}` },
  { label: 'امتى ترجع للدكتور؟', text: prof.redFlagAr },
  ];
  // Structure only when the answer is long enough to need signposting; a short answer is prose

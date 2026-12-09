@@ -33,7 +33,7 @@ assert.equal(new Set(OPENINGS).size, OPENINGS.length, `openings must differ: ${J
 
 // 4. Real questions still go the clinical way, with the medicine after the non-drug measures.
 const headache = answer('عندي صداع');
-assert.ok(headache.indexOf('تعمل إيه') < headache.indexOf('لو محتاج دوا'), 'non-drug measures come before the medicine');
+assert.ok(headache.indexOf('تعمل إيه') < headache.indexOf('لو احتجت دوا'), 'non-drug measures come before the medicine');
 assert.ok(headache.indexOf('اشرب مية') < headache.indexOf('سيتال'), 'fluids before the painkiller');
-assert.ok(headache.indexOf('تتجنب') < headache.indexOf('لو محتاج دوا'), 'the medicine is offered after what to avoid');
+assert.ok(headache.indexOf('تتجنب') < headache.indexOf('لو احتجت دوا'), 'the medicine is offered after what to avoid');
 console.log('conversational: all assertions passed');
