@@ -10,13 +10,14 @@
  * automatically resolve against the exact medicines just discussed!
  */
 
-import { applyGate, emergencyLine, isUnanswerableQuestion, CLOSE_AR, UNKNOWN_REPLY_AR } from './clinicalGate';
+import { applyGate, emergencyLine, isUnanswerableQuestion, UNKNOWN_REPLY_AR } from './clinicalGate';
 import {
  DawayaCompactIndexItem,
  getDawayaClassifiedAlternatives,
  getDawayaSearchSuggestions,
 } from './dawayaDrugDatabaseService';
 import { filterRelevantToProfile, relevanceFallback } from './productRelevance';
+import { formatIngredients } from './ingredientFormat';
 
 export interface InChatMemory {
  lastSymptomTitleAr: string | null;
@@ -40,11 +41,15 @@ interface SymptomProfile {
  pattern: RegExp;
  preferredKeywords: string[]; // Search keywords against DAWAYA 26,597 DB
  firstLineHintAr: string;
+ selfCareAr: string;
+ avoidAr: string;
 }
 
 const SYMPTOM_PROFILES: SymptomProfile[] = [
  {
  id: 'migraine',
+ selfCareAr: 'اقعد في مكان هادي وجرّب كمادة باردة على الجبهة، ونام بدري لو ينفع.',
+ avoidAr: 'قلل الشاشة والضوء القوي والكافيين الزيادة، لأنها كلها بتحفّز النوبة.',
  titleAr: 'صداع نصفي (شقيقة)',
  explanationAr: 'الألم في جانب واحد من الرأس غالباً ما يرتبط بالصداع النصفي (الشقيقة) أو إجهاد عصبي/بصري.',
  redFlagAr: 'راجع الطبيب فوراً إذا كان الصداع مفاجئاً وشديداً جداً أو مصحوباً بزغللة شديدة أو تنميل أو ارتفاع حرارة.',
@@ -54,6 +59,8 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  },
  {
  id: 'headache',
+ selfCareAr: 'اشرب مية كفاية، وخد راحة من الشاشة ١٠ دقايق، ونام عدد ساعات كافي.',
+ avoidAr: 'قلل القهوة والسهر، لأن قلة النوم والكافيين الزيادة من أشهر أسباب الصداع التوتري.',
  titleAr: 'صداع عادي أو توتري',
  explanationAr: 'الصداع الشائع غالباً ينتج عن الإرهاق أو قلة النوم أو الجفاف أو شد عضلات الرقبة.',
  redFlagAr: 'استشر الطبيب إذا تكرر الصداع يومياً أو صاحبه ارتفاع ضغط دم أو زغللة.',
@@ -63,6 +70,8 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  },
  {
  id: 'fever',
+ selfCareAr: 'اشرب سوائل كتير، والبس هدوم خفيفة، وخد حمام مية فاترة لو الحرارة عالية.',
+ avoidAr: 'متغطيش نفسك أو الطفل ببطانية تقيلة، لأن ده بيحبس الحرارة جوه.',
  titleAr: 'سخونية وارتفاع حرارة',
  explanationAr: 'ارتفاع درجة الحرارة يكون استجابة طبيعية من الجسم لعدوى فيروسية أو بكتيرية ويحتاج خافض حرارة مع شرب سوائل كثيرة.',
  redFlagAr: 'توجّه للطبيب فوراً إذا تجاوزت الحرارة 39°م أو استمرت أكثر من 48 ساعة أو كانت لطفل رضيع.',
@@ -72,15 +81,19 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  },
  {
  id: 'cold',
+ selfCareAr: 'راحة وسوائل دافية، وبخار مية دافية للمناخير، وغسول ملحي لو الاحتقان مزعج.',
+ avoidAr: 'قلل الهوا الجاف والمكيف على الوش مباشرة، لأنه بيزوّد الاحتقان.',
  titleAr: 'نزلة برد ورشح واحتقان',
  explanationAr: 'أعراض البرد والرشح والزكام غالباً فيروسية وتتحسن خلال أيام بالراحة والسوائل ومزيلات الاحتقان (المضاد الحيوي لا يفيد في البرد الفيروسي).',
- redFlagAr: 'تجنب أدوية الاحتقان التي تحتوي على سودوإيفيدرين إذا كنت تعاني من ارتفاع ضغط الدم.',
+ redFlagAr: 'راجع الدكتور لو الحرارة عدّت ٣٩ وفضلت أكتر من ٣ أيام، أو ظهر ضيق نفس أو ألم صدر أو بلغم غامق.',
  pattern: /(برد|رشح|زكام|انفلونزا|إنفلونزا|مناخيري مسدود|احتقان|عطس|cold|flu)/i,
  preferredKeywords: ['Congestal', 'Comtrex', '123', 'Panadol Cold'],
  firstLineHintAr: 'التركيبات الخالية من مزيلات الاحتقان القوية أفضل لمرضى الضغط، بينما كونجستال وكومتريكس شائعان للأصحاء بدون ضغط مرتفع.',
  },
  {
  id: 'acidity',
+ selfCareAr: 'كل وجبات صغيرة، وبلاش تنام قبل الأكل بساعتين على الأقل، وارفع راس السرير شوية.',
+ avoidAr: 'قلل القهوة والشوكولاتة والدسم والمقليات، لأنها بترخي صمام المعدة فترجع الحموضة.',
  titleAr: 'حموضة وحرقان المعدة (ارتجاع)',
  explanationAr: 'حرقان فم المعدة والحموضة ينتجان عن زيادة ارتجاع حمض المعدة خاصة بعد الوجبات الدسمة أو النوم مباشرة بعد الأكل.',
  redFlagAr: 'راجع الطبيب إذا كان الحرقان مصحوباً بألم يمتد للكتف أو الفك أو صعوبة في البلع.',
@@ -90,6 +103,8 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  },
  {
  id: 'colic',
+ selfCareAr: 'كمادة دافية على البطن، وسوائل دافية، وبلاش وجبات كبيرة.',
+ avoidAr: 'قلل الأكل الدسم والألبان لو بتزود الانتفاخ، لأنها بتزود الغازات.',
  titleAr: 'مغص وتقلصات البطن',
  explanationAr: 'تقلصات البطن والمغص قد تنتج عن القولون العصبي أو غازات أو تقلص عضلات الأمعاء.',
  redFlagAr: 'راجع الطوارئ فوراً إذا كان الألم شديداً في أسفل يمين البطن أو مصحوباً بقيء مستمر أو حرارة.',
@@ -99,6 +114,8 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  },
  {
  id: 'cough',
+ selfCareAr: 'سوائل دافية، وعسل لو مش مريض سكر، وبخار مية دافية.',
+ avoidAr: 'بلاش كتم الكحة بمهدئات لو فيه بلغم، لأن كتمها بيحبس البلغم في الصدر.',
  titleAr: 'كحة (سعال)',
  explanationAr: 'اختيار دواء الكحة يعتمد هل هي كحة ناشفة أم كحة ببلغم؛ الكحة ببلغم تحتاج طارداً ومذيباً للبلغم وليس مهدئاً للكحة.',
  redFlagAr: 'راجع الطبيب إذا استمرت الكحة أكثر من أسبوعين أو صاحبها نهجان أو بلغم مدمم.',
@@ -108,6 +125,8 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  },
  {
  id: 'allergy',
+ selfCareAr: 'ابعد عن اللي بيحسّسك، واغسل الوش بمية باردة لو الهرش في الوش.',
+ avoidAr: 'قلل التعرض للتراب والعطور القوية، لأنها بتحفّز الحساسية تاني.',
  titleAr: 'حساسية وهرش أو رشح تحسسي',
  explanationAr: 'تخفف مضادات الهيستامين من الجيل الثاني أعراض الهرش والطفح والرشح التحسسي بدون التسبب في نعاس شديد.',
  redFlagAr: 'توجّه للطوارئ فوراً عند وجود تورم في الشفتين أو اللسان أو ضيق مفاجئ في التنفس.',
@@ -117,9 +136,11 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  },
  {
  id: 'pain_tooth_back',
+ selfCareAr: 'راحة للجزء الوجع، وكمادة باردة ١٠ دقايق لو فيه تورم.',
+ avoidAr: 'بلاش شيل وتحميل تقيل على الضهر، لأن الإجهاد بيرجّع الألم. وبلاش مسكنات الـ NSAID على معدة فاضية أو لو عندك قرحة أو مشكلة في الكلى.',
  titleAr: 'ألم أسنان أو عظام ومفاصل',
  explanationAr: 'آلام الأسنان والعضلات والمفاصل تستجيب عادة لمضادات الالتهاب المسكنة بعد الأكل لتجنب تهيج المعدة.',
- redFlagAr: 'تجنب المسكنات المضادة للالتهاب (NSAIDs) على معدة فارغة أو لمرضى قرحة المعدة والكلى والضغط غير المنضبط.',
+ redFlagAr: 'راجع الدكتور لو الألم شديد أو مستمر أكتر من ٣ أيام، أو لو فيه تورم أو سخونية أو تنميل في الرجل.',
  pattern: /(اسنان|أسنان|ضرسي|سنتي|وجع ضهر|ضهري|مفاصل|عضلات|عظمي|toothache|back pain)/i,
  preferredKeywords: ['Cataflam 50', 'Catafast', 'Brufen 600', 'Panadol Extra'],
  firstLineHintAr: 'المسكنات المضادة للالتهاب (مثل كتافلام أو بروفين بعد الأكل) أقوى لألم الأسنان والعضلات، بينما الباراسيتامول هو الخيار الآمن لمرضى المعدة والضغط.',
@@ -186,7 +207,7 @@ function formatMedLine(m: DawayaCompactIndexItem, idx?: number): string {
  const prefix = idx !== undefined ? `${idx + 1}) `: '• ';
  const name = m.a || m.n;
  const price = Number(m.p) > 0 ? `${m.p} ج.م`: 'السعر غير مسجل';
- const ing = m.g ? `— المادة الفعالة: ${m.g}`: '';
+ const ing = m.g ? ` — المادة الفعالة: ${formatIngredients(m.g)}`: '';
  return `${prefix}${name} (${price})${ing}`;
 }
 
@@ -330,18 +351,26 @@ export function tryAnswerLocallyWithMemory(
  if (emergency) gateBlocks.push(emergency);
  if (gate.leadAr && !emergency) gateBlocks.push(gate.leadAr);
  if (!emergency) {
- gateBlocks.push(`**التقييم المبدئي:** ${prof.titleAr}\n${prof.explanationAr}`);
+ // Fixed order, every time: what it is, what to do, what to avoid and why, when to escalate.
+ gateBlocks.push(`**إيه ده؟**\n${prof.titleAr}: ${prof.explanationAr}`);
  gateBlocks.push(
- safeMeds.length
- ? `**الأنسب في حالتك:**\n${safeMeds.map((m, i) => formatMedLine(m, i)).join('\n')}`
- : 'مفيش دواء مناسب في القائمة اللي عندي بعد استبعاد اللي مش مناسب لحالتك — اسأل الصيدلي قبل أي حاجة.'
+ `**تعمل إيه؟**\n${prof.selfCareAr}` +
+ (safeMeds.length
+ ? `\n\n**لو محتاج دوا، الأنسب في حالتك:**\n${safeMeds.map((m, i) => formatMedLine(m, i)).join('\n')}`
+ : '\n\nمفيش دواء مناسب في القائمة اللي عندي بعد استبعاد اللي مش مناسب لحالتك — اسأل الصيدلي قبل أي حاجة.')
  );
- gateBlocks.push(prof.redFlagAr);
+ const decongestantRemoved = gate.removed.some((r) =>
+ /سودوإيفيدرين|فينيلفرين|pseudoeph|phenyleph/i.test(`${r.becauseAr} ${JSON.stringify(r.med)}`)
+ );
+ const avoidText = prof.avoidAr + (decongestantRemoved
+ ? ' وابعد عن أدوية الاحتقان اللي فيها سودوإيفيدرين أو فينيلفرين، لأنها مش مناسبة في الحالة اللي ذكرتها.'
+ : '');
+ gateBlocks.push(`**تتجنب إيه وليه؟**\n${avoidText}`);
+ gateBlocks.push(`**امتى ترجع للدكتور؟**\n${prof.redFlagAr}`);
  } else {
  gateBlocks.push('متديلهوش أي دوا دلوقتي قبل ما حد يشوفه.');
  gateBlocks.push('ولو التشنج وقف، لسه لازم طبيب يشوفه النهاردة.');
  }
- if (!emergency) gateBlocks.push(CLOSE_AR);
  if (meds.length > 0) {
  return {
  handled: true,
