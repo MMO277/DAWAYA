@@ -47,8 +47,6 @@ const cases: Array<[string, any]> = [
   ['leaflet', { profile: { medicalDocuments: [{ category: 'leaflet', title: 'نشرة' }] } }],
   ['schedule', { schedules: [{ medicineName: 'أوجمنتين' }] }],
   ['prescription', { prescriptions: [{ medicineName: 'أوجمنتين' }] }],
-  ['topic', { topicMemory: { lastCondition: 'cold', lastMedicines: [] } }],
-  ['topicMedicine', { topicMemory: { lastMedicines: [{ genericName: { ar: 'x', en: 'x' } }] } }],
 ];
 for (const [label, patch] of cases) {
   const merged = { ...base, ...patch, profile: { ...emptyProfile, ...(patch.profile || {}) } };

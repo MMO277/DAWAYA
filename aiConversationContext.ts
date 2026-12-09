@@ -2357,18 +2357,17 @@ export function buildOpenEgyptianOfflineFallback(userText: string, lang: Lang): 
 /**
  * True only when the patient block would be built entirely from placeholders: no name, no age, no
  * weight, no blood type, no kidney or liver impairment, no occupation, no allergies, no chronic
- * conditions, no current medicines, no schedules, no saved prescriptions, no saved leaflets and no
- * earlier topic. This is an exact check on the same inputs that build the block, so a real value
- * cannot slip through by being formatted differently.
+ * conditions, no current medicines, no schedules, no saved prescriptions and no saved leaflets.
+ * This is an exact check on the same inputs that build the block, so a real value cannot slip
+ * through by being formatted differently. Topic memory and the saved-reply hint are left out on
+ * purpose: they are separate sections, and the server refuses any prompt that carries them.
  */
 export function isPlaceholderOnlyPatientContext(params: {
  profile: UserHealthProfile;
  schedules: TreatmentSchedule[];
  prescriptions: SavedPrescription[];
- topicMemory?: ConversationTopicMemory;
- localVerifiedReply?: Reply | null;
 }): boolean {
- const { profile, schedules, prescriptions, topicMemory, localVerifiedReply } = params;
+ const { profile, schedules, prescriptions } = params;
  if (!profile) return true;
  const has = (v: unknown) => Boolean(v && String(v).trim());
  if (has(profile.displayName) || has(profile.name) || has(profile.age) || has(profile.weightKg) || has(profile.bloodType)) return false;
@@ -2380,13 +2379,6 @@ export function isPlaceholderOnlyPatientContext(params: {
  if ((profile.medicalDocuments || []).length > 0) return false;
  if ((schedules || []).length > 0) return false;
  if ((prescriptions || []).length > 0) return false;
- if (localVerifiedReply) return false;
- if (
- topicMemory &&
- (topicMemory.lastCondition ||
- topicMemory.lastGeneralTopic ||
- (topicMemory.lastMedicines || []).length > 0)
- ) return false;
  return true;
 }
 

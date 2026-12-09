@@ -628,13 +628,7 @@ export default function Assistant() {
       // for every visitor asking this question and the server may keep it.
       const patientContextIsPlaceholder =
         !patientContext ||
-        isPlaceholderOnlyPatientContext({
-          profile,
-          schedules,
-          prescriptions,
-          topicMemory: contextualResult.topicMemory,
-          localVerifiedReply: isDirectVerifiedMatch(localReply) ? localReply : null,
-        });
+        isPlaceholderOnlyPatientContext({ profile, schedules, prescriptions });
 
       // Answer from the site's own data when it can: an order status, a price the site
       // already shows, or how to do something in the app. Anything else goes to the AI
