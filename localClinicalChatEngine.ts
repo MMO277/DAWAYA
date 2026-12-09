@@ -10,7 +10,7 @@
  * automatically resolve against the exact medicines just discussed!
  */
 
-import { applyGate, emergencyLine, isUnanswerableQuestion, CLOSE_AR, UNKNOWN_REPLY_AR } from './clinicalGate';
+import { applyGate, emergencyLine, isUnanswerableQuestion, UNKNOWN_REPLY_AR } from './clinicalGate';
 import {
  DawayaCompactIndexItem,
  getDawayaClassifiedAlternatives,
@@ -82,7 +82,7 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  {
  id: 'cold',
  selfCareAr: 'راحة وسوائل دافية، وبخار مية دافية للمناخير، وغسول ملحي لو الاحتقان مزعج.',
- avoidAr: 'قلل الهوا الجاف والمكيف على الوش مباشرة، لأنه بيزوّد الاحتقان. ولو عندك ضغط عالي، ابعد عن أدوية الاحتقان اللي فيها سودوإيفيدرين.',
+ avoidAr: 'قلل الهوا الجاف والمكيف على الوش مباشرة، لأنه بيزوّد الاحتقان.',
  titleAr: 'نزلة برد ورشح واحتقان',
  explanationAr: 'أعراض البرد والرشح والزكام غالباً فيروسية وتتحسن خلال أيام بالراحة والسوائل ومزيلات الاحتقان (المضاد الحيوي لا يفيد في البرد الفيروسي).',
  redFlagAr: 'راجع الدكتور لو الحرارة عدّت ٣٩ وفضلت أكتر من ٣ أيام، أو ظهر ضيق نفس أو ألم صدر أو بلغم غامق.',
@@ -359,13 +359,18 @@ export function tryAnswerLocallyWithMemory(
  ? `\n\n**لو محتاج دوا، الأنسب في حالتك:**\n${safeMeds.map((m, i) => formatMedLine(m, i)).join('\n')}`
  : '\n\nمفيش دواء مناسب في القائمة اللي عندي بعد استبعاد اللي مش مناسب لحالتك — اسأل الصيدلي قبل أي حاجة.')
  );
- gateBlocks.push(`**تتجنب إيه وليه؟**\n${prof.avoidAr}`);
+ const decongestantRemoved = gate.removed.some((r) =>
+ /سودوإيفيدرين|فينيلفرين|pseudoeph|phenyleph/i.test(`${r.becauseAr} ${JSON.stringify(r.med)}`)
+ );
+ const avoidText = prof.avoidAr + (decongestantRemoved
+ ? ' وابعد عن أدوية الاحتقان اللي فيها سودوإيفيدرين أو فينيلفرين، لأنها مش مناسبة في الحالة اللي ذكرتها.'
+ : '');
+ gateBlocks.push(`**تتجنب إيه وليه؟**\n${avoidText}`);
  gateBlocks.push(`**امتى ترجع للدكتور؟**\n${prof.redFlagAr}`);
  } else {
  gateBlocks.push('متديلهوش أي دوا دلوقتي قبل ما حد يشوفه.');
  gateBlocks.push('ولو التشنج وقف، لسه لازم طبيب يشوفه النهاردة.');
  }
- if (!emergency) gateBlocks.push(CLOSE_AR);
  if (meds.length > 0) {
  return {
  handled: true,
