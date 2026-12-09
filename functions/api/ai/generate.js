@@ -166,7 +166,11 @@ function sanitizeEdgePromptPii(rawText) {
     .replace(/\b[0-9\u0660-\u0669]{14}\b/g, '[REDACTED_NATIONAL_ID]')
     .replace(/\b(?:\+?20|0)?1[0125][0-9\u0660-\u0669]{8}\b/g, '[REDACTED_PHONE]')
     .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[REDACTED_EMAIL]')
-    .replace(/(?:اسم المريض|المريض|Patient Name|Name)\s*[:：-]\s*[^\n،,.]{2,40}/gi, '[REDACTED_PATIENT_NAME]');
+    // The empty-profile placeholder is not a name, so it stays as it is; anything else after the
+    // label is a real name and is still redacted before the prompt leaves us.
+    .replace(/(?:اسم المريض|المريض|Patient Name|Name)\s*[:：-]\s*[^\n،,.]{2,40}/gi, (match) =>
+      match.includes('مريض دوايا') ? match : '[REDACTED_PATIENT_NAME]'
+    );
 }
 
 function sanitizeProfanityOutput(text) {
