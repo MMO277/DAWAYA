@@ -24,8 +24,8 @@ const SAFETY_ORDER: AnswerShape[] = [
   'symptom_condition',
   'symptom',
   'comparison',
-  'product',
   'factual',
+  'product',
   'unknown',
 ];
 
@@ -72,13 +72,15 @@ export function classifyQuestion(input: ShapeInput): ShapeDecision {
     candidates.push('comparison');
     cues.push(`comparison phrase + ${input.namedProducts.length} products named`);
   }
-  if (input.namedProducts.length >= 1) {
-    candidates.push('product');
-    cues.push(`product named (${input.namedProducts[0]})`);
-  }
+  // A factual opener wins over "a product was named": "بكام سيتال؟" and "إيه الباراسيتامول؟" are
+  // questions about the medicine, and the answer is a sentence. Safety classes still beat it above.
   if (FACTUAL_CUES.test(q.trim())) {
     candidates.push('factual');
     cues.push('factual opener');
+  }
+  if (input.namedProducts.length >= 1) {
+    candidates.push('product');
+    cues.push(`product named (${input.namedProducts[0]})`);
   }
 
   if (!candidates.length) return { shape: 'unknown', cues: ['no cue matched'] };

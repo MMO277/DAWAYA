@@ -217,7 +217,28 @@ function Inline({ text }: { text: string }) {
 function FormattedClinicalText({ text }: { text: string }) {
   return (
     <div className="ds-prose">
-      {splitProse(text).map((b, i) => {
+      {splitProse(text).map((b, i, blocks) => {
+        // Supporting material sits behind a disclosure. The gate line, the avoidance line and the
+        // escalation line are never inside it, because hiding a line that could stop someone taking
+        // the wrong medicine is worse than showing too much.
+        if (b.kind === 'h' && b.lines[0] === 'تفاصيل الأمان') {
+          const next = blocks[i + 1];
+          return (
+            <details className="ds-details" key={i}>
+              <summary>تفاصيل الأمان</summary>
+              <ul className="ds-ul">
+                {(next?.lines || []).map((l, j) => (
+                  <li key={j}>
+                    <Inline text={l} />
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        }
+        if (i > 0 && blocks[i - 1]?.kind === 'h' && blocks[i - 1].lines[0] === 'تفاصيل الأمان') {
+          return null;
+        }
         if (b.kind === 'warn') {
           return (
             <div className="ds-note ds-note--warn"key={i}>

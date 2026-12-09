@@ -1,7 +1,7 @@
 import type { DawayaCompactIndexItem } from './dawayaDrugDatabaseService';
-import { getDawayaSearchSuggestions } from './dawayaDrugDatabaseService';
+import { getDawayaSearchSuggestions, DAWAYA_CATEGORY_LABELS } from './dawayaDrugDatabaseService';
 import { applyGate } from './clinicalGate';
-import { formatIngredients } from './ingredientFormat';
+import { formatIngredients, formatActiveIngredient } from './ingredientFormat';
 
 /**
  * Product and comparison answers.
@@ -67,7 +67,10 @@ export function findNamedProducts(
     if (candidate.length < 4) continue;
     // Once a product is found, its shorter word-runs are the same product, not a second one.
     if (matchedNames.some((n) => n.includes(candidate) || candidate.includes(n))) continue;
-    const res = getDawayaSearchSuggestions(allMeds, candidate, 4).items || [];
+    const queries = [candidate];
+    const bare = candidate.split(' ').map((w) => w.replace(/^ال/, '')).join(' ').trim();
+    if (bare && bare !== candidate) queries.push(bare);
+    const res = queries.flatMap((query) => getDawayaSearchSuggestions(allMeds, query, 4).items || []);
     for (const item of res) {
       if (!item || seen.has(item.i)) continue;
       const nameA = normalizeAr(item.a);
@@ -86,11 +89,16 @@ export function findNamedProducts(
 }
 
 
+/** Strips the definite article so "الباراسيتامول" matches "باراسيتامول". */
+function bareWord(w: string): string {
+  return w.replace(/^ال/, '');
+}
+
 /** True when every word of the candidate appears as a whole word in the name. */
 function containsWords(name: string, candidate: string): boolean {
   if (!name) return false;
-  const nameWords = new Set(name.split(' ').filter(Boolean));
-  const candWords = candidate.split(' ').filter(Boolean);
+  const nameWords = new Set(name.split(' ').filter(Boolean).map(bareWord));
+  const candWords = candidate.split(' ').filter(Boolean).map(bareWord);
   if (!candWords.length) return false;
   return candWords.every((w) => nameWords.has(w));
 }
@@ -138,9 +146,26 @@ export function sharesActive(a: DawayaCompactIndexItem, b: DawayaCompactIndexIte
 export function buildProductAnswer(
   item: DawayaCompactIndexItem,
   question: string,
-  alternatives: DawayaCompactIndexItem[] = []
+  alternatives: DawayaCompactIndexItem[] = [],
+  options: { concise?: boolean } = {}
 ): string {
   const lines: string[] = [];
+  // Factual question: one sentence, no blocks. "إيه الباراسيتامول؟" wants an answer, not a card.
+  if (options.concise) {
+    const category = item.k ? DAWAYA_CATEGORY_LABELS[item.k]?.ar : '';
+    const ing = [...activeSet(item)][0] || '';
+    const ingLabel = ing ? formatActiveIngredient(ing) : '';
+    const name = displayName(item);
+    const askedAboutIngredient = ing && normalizeAr(name).startsWith(normalizeAr(ingLabel.split(' (')[0]));
+    if (askedAboutIngredient) {
+      // "إيه الباراسيتامول؟" is a question about an ingredient, not about one pack of it.
+      // No brand examples here: the cheapest packs that share the ingredient are often names nobody
+      // recognises, and a wrong example is worse than a plain sentence.
+      return `**${ingLabel}:** من ${category || 'الأدوية الشائعة'}.`;
+    }
+    const what = category ? `، وهو من ${category}` : '';
+    return `**${name} (${priceLine(item)}):** ${activesLine(item)}${what}.`;
+  }
   lines.push(`**${displayName(item)} (${priceLine(item)}):** ${activesLine(item)}.`);
 
   const gate = applyGate(question, [item as unknown as Record<string, unknown>]);

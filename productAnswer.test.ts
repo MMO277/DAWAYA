@@ -48,4 +48,11 @@ const noCondition = buildProductAnswer(cetal, 'بكام سيتال؟', []);
 assert.ok(!/راجع الدكتور/.test(noCondition), 'a product answer with no condition carries no escalation line');
 assert.ok(!/راجع الدكتور/.test(cmp), 'a comparison answer carries no escalation line');
 
+// The factual shape is one sentence: no blocks, no escalation, no card.
+const factual = buildProductAnswer(cetal, 'إيه الباراسيتامول؟', [], { concise: true });
+assert.equal(factual.split('\n').length, 1, 'a factual answer is a single line');
+assert.ok(!/راجع الدكتور/.test(factual));
+assert.ok(/باراسيتامول \(paracetamol\)/.test(factual));
+assert.ok(/من المسكنات/.test(factual), 'it says what class the medicine belongs to');
+
 console.log('productAnswer: all assertions passed');
