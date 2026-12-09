@@ -420,6 +420,71 @@ export async function onRequestPost(context) {
 
     const cleanPrompt = sanitizeEdgePromptPii(rawPrompt);
 
+    // ── Answer cache ───────────────────────────────────────────────────────────
+    // The same question asked twice should cost one model call, not two. Only a text-only,
+    // context-free prompt is cached: anything carrying a patient file, a medication list, an
+    // allergy list, a saved prescription, an image or a recording goes straight through, uncached.
+    const PERSONAL_MARKERS = [
+      'ملف المريض',
+      'الأدوية الحالية',
+      'الحساسيات المسجلة',
+      'الروشتات المحفوظة',
+      'بيانات الدواء الرسمية',
+      'سياق المحادثة السابقة',
+    ];
+    const cacheable =
+      !hasAudio &&
+      !body?.inlineImageBase64 &&
+      !PERSONAL_MARKERS.some((marker) => cleanPrompt.includes(marker));
+    let answerCache = null;
+    let answerCacheKey = null;
+    if (cacheable && typeof caches !== 'undefined' && caches.default) {
+      const normalized = cleanPrompt.replace(/\s+/g, ' ').trim().toLowerCase();
+      if (normalized.length >= 12) {
+        answerCache = caches.default;
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('dawaya-ai-answer-v1|' + normalized));
+        const hex = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        answerCacheKey = new Request(`https://dawaya-ai-answer-cache.internal/v1/${hex}`);
+        try {
+          const hit = await answerCache.match(answerCacheKey);
+          if (hit) {
+            const cachedBody = await hit.json().catch(() => null);
+            if (cachedBody && cachedBody.text) {
+              return new Response(JSON.stringify({ ...cachedBody, cached: true }), {
+                status: 200,
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Access-Control-Allow-Origin': '*',
+                  'X-Answer-Cache': 'hit',
+                },
+              });
+            }
+          }
+        } catch {
+          /* a cache miss must never fail the request */
+        }
+      }
+    }
+
+    /** Success response; stores the answer for the next identical question. */
+    const respond = async (payload) => {
+      const headers = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' };
+      if (answerCache && answerCacheKey && payload && payload.text) {
+        headers['X-Answer-Cache'] = 'miss';
+        try {
+          await answerCache.put(
+            answerCacheKey,
+            new Response(JSON.stringify(payload), {
+              headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=3600' },
+            })
+          );
+        } catch {
+          /* best effort */
+        }
+      }
+      return new Response(JSON.stringify(payload), { status: 200, headers });
+    };
+
     // 1. If the configured key is a Groq key (starts with gsk_), route to Groq
     const effectiveGroqKey = groqEnv.startsWith('gsk_')
       ? groqEnv
@@ -437,10 +502,7 @@ export async function onRequestPost(context) {
         body?.audioMimeType
       );
       if (groqRes.ok) {
-        return new Response(JSON.stringify({ text: groqRes.text, model: groqRes.model, transcript: groqRes.transcript || '' }), {
-          status: 200,
-          headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
-        });
+        return respond({ text: groqRes.text, model: groqRes.model, transcript: groqRes.transcript || '' });
       }
     }
 
@@ -505,10 +567,7 @@ export async function onRequestPost(context) {
           const nonThought = rawParts.filter((p) => !p?.thought && typeof p?.text === 'string');
           const text = (nonThought.length > 0 ? nonThought : rawParts).map((p) => p?.text || '').join('\n').trim();
           if (text) {
-            return new Response(JSON.stringify({ text: sanitizeProfanityOutput(String(text).trim()), model }), {
-              status: 200,
-              headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
-            });
+            return respond({ text: sanitizeProfanityOutput(String(text).trim()), model });
           }
         }
         lastStatus = upstream.status;
@@ -525,10 +584,7 @@ export async function onRequestPost(context) {
         body?.inlineAudioBase64
       );
       if (cfRes.ok) {
-        return new Response(JSON.stringify({ text: cfRes.text, model: cfRes.model, transcript: cfRes.transcript || '' }), {
-          status: 200,
-          headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
-        });
+        return respond({ text: cfRes.text, model: cfRes.model, transcript: cfRes.transcript || '' });
       }
     }
 

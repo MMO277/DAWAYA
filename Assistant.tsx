@@ -321,6 +321,28 @@ function chipsForAnswer<T extends { label?: unknown }>(links: T[], text: string)
   return matched.length ? matched : links;
 }
 
+
+/**
+ * The same question asked twice in one session is answered from memory: no second model call and
+ * no second token spend. Only context-free questions are kept; anything carrying a patient file, a
+ * medication list, an allergy list or a saved prescription is never stored on the client.
+ */
+const sessionAnswerCache = new Map<string, string>();
+const PERSONAL_PROMPT_MARKERS = [
+  'ملف المريض',
+  'الأدوية الحالية',
+  'الحساسيات المسجلة',
+  'الروشتات المحفوظة',
+  'بيانات الدواء الرسمية',
+  'سياق المحادثة السابقة',
+];
+function cacheableQuestionKey(prompt: string): string | null {
+  if (!prompt || prompt.length > 4000) return null;
+  if (PERSONAL_PROMPT_MARKERS.some((marker) => prompt.includes(marker))) return null;
+  const key = prompt.replace(/\s+/g, ' ').trim().toLowerCase();
+  return key.length >= 12 ? key : null;
+}
+
 export default function Assistant() {
   const { t, lang, setLang } = useLang();
   const { dark, toggle: toggleTheme } = useTheme();
@@ -620,7 +642,19 @@ export default function Assistant() {
       } catch {
         localAnswerText = '';
       }
-      const rawAiResponse = localAnswerText || (await askGemini(enrichedQuestion, history, text));
+      let rawAiResponse = localAnswerText;
+      if (!rawAiResponse) {
+        const cacheKey = cacheableQuestionKey(enrichedQuestion);
+        const remembered = cacheKey ? sessionAnswerCache.get(cacheKey) : undefined;
+        rawAiResponse = remembered || (await askGemini(enrichedQuestion, history, text));
+        if (cacheKey && !remembered && rawAiResponse) {
+          sessionAnswerCache.set(cacheKey, rawAiResponse);
+          if (sessionAnswerCache.size > 40) {
+            const oldest = sessionAnswerCache.keys().next().value;
+            if (oldest) sessionAnswerCache.delete(oldest);
+          }
+        }
+      }
       const { cleanReplyText, detectedIntent } = extractAiToolCallFromResponse(rawAiResponse);
 
       if (
