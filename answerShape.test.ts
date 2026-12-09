@@ -31,3 +31,31 @@ assert.ok(/سودوإيفيدرين أو فينيلفرين/.test(bp), 'the avoi
 assert.ok(!/كونجستال/.test(bp.split('**تتجنب')[0]), 'no decongestant product may be offered');
 
 console.log('answerShape: all assertions passed');
+
+// Escalation blocks must contain only clauses that belong to the question actually asked. This is
+// the assertion that would have caught convulsion advice leaking into a plain cold answer.
+const ESCALATION_ONLY = /(تشنج|متديلهوش|لازم طبيب يشوفه)/;
+const NOT_ASKED: Array<[string, string]> = [
+  ['plain cold', 'عندي رشح وزكام، آخد إيه؟'],
+  ['fever', 'عندي حرارة خفيفة'],
+  ['acidity', 'عندي حموضة'],
+  ['headache', 'عندي صداع'],
+  ['product', 'بكام سيتال؟'],
+];
+for (const [label, question] of NOT_ASKED) {
+  const reply = tryAnswerLocallyWithMemory(question, catalogue, createEmptyChatMemory()).replyText;
+  assert.ok(!ESCALATION_ONLY.test(reply), `${label}: an emergency clause appeared in an answer where no emergency was asked`);
+}
+
+// And when it is an emergency, the clauses are there.
+const seizure = tryAnswerLocallyWithMemory('ابني عنده حرارة وبيتشنج دلوقتي', catalogue, createEmptyChatMemory()).replyText;
+assert.ok(/تشنج/.test(seizure), 'the seizure answer must name the convulsion');
+assert.ok(/123/.test(seizure), 'the seizure answer must lead with the emergency number');
+
+// A pregnancy question carries the pregnancy clause; a cold question does not.
+const preg = tryAnswerLocallyWithMemory('أنا حامل وعندي صداع', catalogue, createEmptyChatMemory()).replyText;
+assert.ok(/الحمل/.test(preg), 'the pregnancy answer must say pregnancy');
+const cold = tryAnswerLocallyWithMemory('عندي رشح وزكام، آخد إيه؟', catalogue, createEmptyChatMemory()).replyText;
+assert.ok(!/حامل|الحمل/.test(cold), 'a plain cold answer must not mention pregnancy');
+
+console.log('answerShape: escalation-scope assertions passed');

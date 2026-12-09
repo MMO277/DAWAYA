@@ -252,6 +252,20 @@ export function tryAnswerLocallyWithMemory(
  return { handled: true, updatedMemory: memory, replyText: UNKNOWN_REPLY_AR };
  }
 
+ // 0B) An emergency phrase is answered as an emergency, whatever else the question contains and
+ // whether or not a symptom profile matches. It used to depend on a profile match, so "بيتشنج
+ // دلوقتي" on its own fell through to the general model.
+ {
+ const emergency = emergencyLine(q);
+ if (emergency) {
+ return {
+ handled: true,
+ updatedMemory: memory,
+ replyText: [emergency, 'متديلهوش أي دوا دلوقتي قبل ما حد يشوفه.', 'ولو التشنج وقف، لسه لازم طبيب يشوفه النهاردة.'].join('\n\n'),
+ };
+ }
+ }
+
  const activeList =
  memory.lastRecommendedMeds.length > 0
  ? memory.lastRecommendedMeds
@@ -447,7 +461,10 @@ export function tryAnswerLocallyWithMemory(
  })
  .join('\n');
  gateBlocks.push(`**تفاصيل الأمان**` + '\n' + support);
+ }
  } else {
+ // Emergency only. These two lines used to be attached to the wrong `if` and were appended to
+ // every answer that had nothing removed, which put convulsion advice in a plain cold answer.
  gateBlocks.push('متديلهوش أي دوا دلوقتي قبل ما حد يشوفه.');
  gateBlocks.push('ولو التشنج وقف، لسه لازم طبيب يشوفه النهاردة.');
  }
@@ -461,7 +478,6 @@ export function tryAnswerLocallyWithMemory(
  },
  replyText: gateBlocks.join('\n\n'),
  };
- }
  }
  }
  }
