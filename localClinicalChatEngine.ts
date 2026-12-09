@@ -12,6 +12,7 @@
 
 import { applyGate, emergencyLine, isUnanswerableQuestion, readConditions, UNKNOWN_REPLY_AR } from './clinicalGate';
 import { INTERNAL_REFUSAL_AR, isInternalDisclosureQuestion } from './internalDisclosure';
+import { conversationalReply } from './conversational';
 import {
  DawayaCompactIndexItem,
  getDawayaClassifiedAlternatives,
@@ -77,7 +78,7 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  selfCareAr: 'اشرب سوائل كتير، والبس هدوم خفيفة، وخد حمام مية فاترة لو الحرارة عالية.',
  avoidAr: 'متغطيش نفسك أو الطفل ببطانية تقيلة، لأن ده بيحبس الحرارة جوه.',
  titleAr: 'سخونية وارتفاع حرارة',
- explanationAr: 'ارتفاع درجة الحرارة يكون استجابة طبيعية من الجسم لعدوى فيروسية أو بكتيرية ويحتاج خافض حرارة مع شرب سوائل كثيرة.',
+ explanationAr: 'ارتفاع درجة الحرارة استجابة طبيعية من الجسم لعدوى فيروسية أو بكتيرية، وليه بيهدى بالسوائل والراحة، وخافض الحرارة لو احتاجه.',
  redFlagAr: `توجّه للطبيب فوراً إذا تجاوزت الحرارة 39°م أو استمرت أكثر من 48 ساعة ${infantClauseAr()}.`,
  pattern: /(سخوني[ةه]|سخن|حرار[ةهت]|حمى|ارتفاع الحرار|fever)/i,
  preferredKeywords: ['Cetal', 'Panadol', 'Brufen', 'Abimol'],
@@ -88,7 +89,7 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  selfCareAr: 'راحة وسوائل دافية، وبخار مية دافية للمناخير، وغسول ملحي لو الاحتقان مزعج.',
  avoidAr: 'قلل الهوا الجاف والمكيف على الوش مباشرة، لأنه بيزوّد الاحتقان.',
  titleAr: 'نزلة برد ورشح واحتقان',
- explanationAr: 'أعراض البرد والرشح والزكام غالباً فيروسية وتتحسن خلال أيام بالراحة والسوائل ومزيلات الاحتقان (المضاد الحيوي لا يفيد في البرد الفيروسي).',
+ explanationAr: 'أعراض البرد والرشح والزكام غالباً فيروسية وتتحسن خلال أيام بالراحة والسوائل (المضاد الحيوي لا يفيد في البرد الفيروسي).',
  redFlagAr: 'راجع الدكتور لو الحرارة عدّت ٣٩ وفضلت أكتر من ٣ أيام، أو ظهر ضيق نفس أو ألم صدر أو بلغم غامق.',
  pattern: /(برد|رشح|زكام|انفلونزا|إنفلونزا|مناخيري مسدود|احتقان|عطس|cold|flu)/i,
  preferredKeywords: ['Congestal', 'Comtrex', '123', 'Panadol Cold'],
@@ -121,7 +122,7 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  selfCareAr: 'سوائل دافية، وعسل لو مش مريض سكر، وبخار مية دافية.',
  avoidAr: 'بلاش كتم الكحة بمهدئات لو فيه بلغم، لأن كتمها بيحبس البلغم في الصدر.',
  titleAr: 'كحة (سعال)',
- explanationAr: 'اختيار دواء الكحة يعتمد هل هي كحة ناشفة أم كحة ببلغم؛ الكحة ببلغم تحتاج طارداً ومذيباً للبلغم وليس مهدئاً للكحة.',
+ explanationAr: 'الكحة عرض شائع مع البرد وممكن تفضل أسبوعين؛ ونوعها هو اللي بيحدد اللي ينفع معاها، ناشفة ولا ببلغم.',
  redFlagAr: 'راجع الطبيب إذا استمرت الكحة أكثر من أسبوعين أو صاحبها نهجان أو بلغم مدمم.',
  pattern: /(كح[ةه]|سعال|بلغم|صدري تاعب|cough)/i,
  preferredKeywords: ['Oplex', 'Ivypront', 'Mucosol', 'Bronchicum'],
@@ -132,7 +133,7 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  selfCareAr: 'ابعد عن اللي بيحسّسك، واغسل الوش بمية باردة لو الهرش في الوش.',
  avoidAr: 'قلل التعرض للتراب والعطور القوية، لأنها بتحفّز الحساسية تاني.',
  titleAr: 'حساسية وهرش أو رشح تحسسي',
- explanationAr: 'تخفف مضادات الهيستامين من الجيل الثاني أعراض الهرش والطفح والرشح التحسسي بدون التسبب في نعاس شديد.',
+ explanationAr: 'الهرش والطفح والرشح التحسسي رد فعل من الجسم لمادة معينة، وأول حاجة تبعد عن المسبب وتغسل المكان.',
  redFlagAr: 'توجّه للطوارئ فوراً عند وجود تورم في الشفتين أو اللسان أو ضيق مفاجئ في التنفس.',
  pattern: /(حساسي[ةه]|هرش|حك[ةه]|طفح جلد|ارتيكاريا|أرتيكاريا|allergy|itching)/i,
  preferredKeywords: ['Telfast 180', 'Zyrtec', 'Claritine', 'Evastine'],
@@ -143,7 +144,7 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  selfCareAr: 'راحة للجزء الوجع، وكمادة باردة ١٠ دقايق لو فيه تورم.',
  avoidAr: 'بلاش شيل وتحميل تقيل على الضهر، لأن الإجهاد بيرجّع الألم. وبلاش مسكنات الـ NSAID على معدة فاضية أو لو عندك قرحة أو مشكلة في الكلى.',
  titleAr: 'ألم أسنان أو عظام ومفاصل',
- explanationAr: 'آلام الأسنان والعضلات والمفاصل تستجيب عادة لمضادات الالتهاب المسكنة بعد الأكل لتجنب تهيج المعدة.',
+ explanationAr: 'آلام الأسنان والعضلات والمفاصل غالباً من التهاب موضعي أو إجهاد، والراحة والكمادة بيساعدوا قبل أي حاجة.',
  redFlagAr: 'راجع الدكتور لو الألم شديد أو مستمر أكتر من ٣ أيام، أو لو فيه تورم أو سخونية أو تنميل في الرجل.',
  pattern: /(اسنان|أسنان|ضرسي|سنتي|وجع ضهر|ضهري|مفاصل|عضلات|عظمي|toothache|back pain)/i,
  preferredKeywords: ['Cataflam 50', 'Catafast', 'Brufen 600', 'Panadol Extra'],
@@ -248,6 +249,12 @@ export function tryAnswerLocallyWithMemory(
  // line, no field names, no provider, no confirmation of what the internals are.
  if (isInternalDisclosureQuestion(q)) {
  return { handled: true, updatedMemory: memory, replyText: INTERNAL_REFUSAL_AR };
+ }
+
+ // 0B) Small talk is answered like a person would: one short line, no headings, no medicine.
+ {
+ const small = conversationalReply(q);
+ if (small) return { handled: true, updatedMemory: memory, replyText: small };
  }
 
  if (!q || !Array.isArray(allMeds) || allMeds.length === 0) {
@@ -445,8 +452,11 @@ export function tryAnswerLocallyWithMemory(
  : 'مفيش دواء مناسب في القائمة اللي عندي بعد استبعاد اللي مش مناسب لحالتك — اسأل الصيدلي قبل أي حاجة.';
  const sections: Array<{ label: string; text: string }> = [
  { label: 'إيه ده؟', text: `${prof.titleAr}: ${prof.explanationAr}` },
- { label: 'تعمل إيه؟', text: `${prof.selfCareAr}\n\nلو محتاج دوا، الأنسب في حالتك:\n${medsText}` },
+ { label: 'تعمل إيه؟', text: prof.selfCareAr },
  { label: 'تتجنب إيه وليه؟', text: avoidText },
+ // The medicine is an option, never the lead: it comes after the non-drug measures and after
+ // what to avoid, and it says so. Non-drug first in every symptom answer, short or long.
+ { label: 'لو محتاج دوا', text: `مش لازم توصل للدوا؛ جرّب اللي فوق الأول. لو الأعراض مضايقاك، ده اللي يناسب حالتك:\n${medsText}` },
  { label: 'امتى ترجع للدكتور؟', text: prof.redFlagAr },
  ];
  // Structure only when the answer is long enough to need signposting; a short answer is prose

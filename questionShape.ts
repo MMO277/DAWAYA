@@ -16,7 +16,8 @@ export type AnswerShape =
   | 'comparison'
   | 'product'
   | 'factual'
-  | 'unknown';
+  | 'unknown'
+  | 'conversational';
 
 /** Safer shapes win ties: a question that might be a symptom is treated as one. */
 const SAFETY_ORDER: AnswerShape[] = [
@@ -27,12 +28,17 @@ const SAFETY_ORDER: AnswerShape[] = [
   'factual',
   'product',
   'unknown',
+  // Small talk resolves below everything: if any clinical cue is present, the clinical shape wins.
+  'conversational',
 ];
 
 export const EMERGENCY_CUES =
   /(تشنج|بيتشنج|تشنّج|ألم في الصدر|وجع في الصدر|ألم بالصدر|ضيق نفس|مش قادر أتنفس|بيتنفس بصعوبة|فقد الوعي|مغمى|نزيف شديد|شرب حاجة سامة|جرعة زيادة|convuls|seizure|chest pain|can'?t breathe|unconscious|overdose)/i;
 
 export const COMPARISON_CUES = /(ولا|الفرق بين|أفضل من|أحسن من|أرخص من|مقارنة|قارن|vs|versus|which is better)/i;
+
+export const CONVERSATIONAL_CUES =
+  /^(ازيك|إزيك|السلام عليكم|صباح الخير|مساء الخير|اهلا|أهلا|هاي|hi|hello|شكرا|شكرًا|متشكر|تسلم|تسلمي|thanks|thank you|سلام|باي|bye|اخبارك|أخبارك|عامل ايه|انت مين|مين انت|who are you)[\s!.,،؟?]*$/i;
 
 export const FACTUAL_CUES =
   /^(إيه|ايه|إيش|ما هو|ما هي|كام|بكام|سعر|أسعار|جرعة|جرعته|إزاي|ازاي|هل|what is|what's|how much|how do|dose)/i;
@@ -81,6 +87,11 @@ export function classifyQuestion(input: ShapeInput): ShapeDecision {
   if (input.namedProducts.length >= 1) {
     candidates.push('product');
     cues.push(`product named (${input.namedProducts[0]})`);
+  }
+
+  if (CONVERSATIONAL_CUES.test(q.trim())) {
+    candidates.push('conversational');
+    cues.push('small talk');
   }
 
   if (!candidates.length) return { shape: 'unknown', cues: ['no cue matched'] };
