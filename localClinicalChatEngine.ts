@@ -10,7 +10,7 @@
  * automatically resolve against the exact medicines just discussed!
  */
 
-import { applyGate, emergencyLine, isUnanswerableQuestion, UNKNOWN_REPLY_AR } from './clinicalGate';
+import { applyGate, emergencyLine, isUnanswerableQuestion, readConditions, UNKNOWN_REPLY_AR } from './clinicalGate';
 import {
  DawayaCompactIndexItem,
  getDawayaClassifiedAlternatives,
@@ -18,6 +18,8 @@ import {
 } from './dawayaDrugDatabaseService';
 import { filterRelevantToProfile, relevanceFallback } from './productRelevance';
 import { formatIngredients } from './ingredientFormat';
+import { classifyQuestion, shouldShowSectionLabels } from './questionShape';
+import { findNamedProducts, buildProductAnswer, buildComparisonAnswer, sharesActive } from './productAnswer';
 
 export interface InChatMemory {
  lastSymptomTitleAr: string | null;
@@ -75,7 +77,7 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  titleAr: 'سخونية وارتفاع حرارة',
  explanationAr: 'ارتفاع درجة الحرارة يكون استجابة طبيعية من الجسم لعدوى فيروسية أو بكتيرية ويحتاج خافض حرارة مع شرب سوائل كثيرة.',
  redFlagAr: 'توجّه للطبيب فوراً إذا تجاوزت الحرارة 39°م أو استمرت أكثر من 48 ساعة أو كانت لطفل رضيع.',
- pattern: /(سخوني[ةه]|سخن|حرارت|حمى|ارتفاع الحرار|fever)/i,
+ pattern: /(سخوني[ةه]|سخن|حرار[ةهت]|حمى|ارتفاع الحرار|fever)/i,
  preferredKeywords: ['Cetal', 'Panadol', 'Brufen', 'Abimol'],
  firstLineHintAr: 'الباراسيتامول هو الخيار الأكثر أماناً لخفض الحرارة، بينما الإيبوبروفين قوي للالتهاب لكن يُستخدم بحذر لمرضى المعدة والكلى.',
  },
@@ -170,11 +172,15 @@ function pickRealMedsForKeywords(
 ): DawayaCompactIndexItem[] {
  const picked: DawayaCompactIndexItem[] = [];
  const seen = new Set<string>();
+ const seenIngredients = new Set<string>();
  for (const kw of keywords) {
  const res = getDawayaSearchSuggestions(allMeds, kw, 4).items || [];
  const best = res.find((m) => m && !seen.has(m.i) && Number(m.p) > 0 && isRelevantPick(m, kw)) || res.find((m) => m && !seen.has(m.i) && isRelevantPick(m, kw));
  if (best && !seen.has(best.i)) {
+ const sig = String(best.g || '').toLowerCase().split(/[+/,;.\-]/).map((s) => s.trim()).filter(Boolean).sort().join('+');
+ if (sig && seenIngredients.has(sig)) continue; // same actives as one already offered
  seen.add(best.i);
+ if (sig) seenIngredients.add(sig);
  picked.push(best);
  }
  }
@@ -201,6 +207,19 @@ function describeWarningsAr(w: number): string {
  if (w & 32) flags.push('الكبد');
  if (w & 64) flags.push('القلب');
  return flags.length > 0 ? `تحذيرات خاصة مع: ${flags.join('، ')}`: 'ملف أمان عام جيد للبالغين (بشرط عدم وجود حساسية للمادة الفعالة)';
+}
+
+
+const ORAL_FORMS_SET = new Set(['tablet', 'capsule', 'suspension', 'syrup', 'oral_drops', 'sachet', 'granules', 'effervescent']);
+/** A suppository is not the first alternative to offer someone asking about a cold tablet. */
+
+/** A pack named after its own ingredient is a fine medicine but a poor first suggestion. */
+function genericRank(m: DawayaCompactIndexItem): number {
+ return /^(باراسيتامول|ايبوبروفين|إيبوبروفين|ديكلوفيناك|كلورفينيرامين|سودوإيفيدرين)/.test(String(m.a || '').trim()) ? 1 : 0;
+}
+
+function formRank(m: DawayaCompactIndexItem): number {
+ return ORAL_FORMS_SET.has(String(m.f || '').toLowerCase()) ? 0 : 1;
 }
 
 function formatMedLine(m: DawayaCompactIndexItem, idx?: number): string {
@@ -331,6 +350,48 @@ export function tryAnswerLocallyWithMemory(
  }
 
  // =========================================================================
+ // 1E. A MEDICINE NAMED IN THE QUESTION: answer about the medicine
+ // =========================================================================
+ // Without this, "ينفع آخد X وأنا عندي ضغط عالي؟" fell through to the action engine and came back
+ // as a "shall I save hypertension to your profile?" card instead of an answer about the medicine.
+ {
+ const symptomMatched = SYMPTOM_PROFILES.some((p) => p.pattern.test(q));
+ if (!symptomMatched) {
+ const named = findNamedProducts(q, allMeds, 3);
+ const decision = classifyQuestion({
+ question: q,
+ symptomMatched,
+ conditions: readConditions(q).map((c) => c.id),
+ namedProducts: named.map((m) => m.a || m.n),
+ });
+ if (decision.shape === 'comparison' && named.length >= 2) {
+ return {
+ handled: true,
+ updatedMemory: memory,
+ replyText: buildComparisonAnswer(named[0], named[1], q),
+ };
+ }
+ if (decision.shape === 'product' && named.length >= 1) {
+ const item = named[0];
+ const alternatives = allMeds
+ .filter((m) => m && m.i !== item.i && Number(m.p) > 0 && sharesActive(m, item))
+ .filter((m) => applyGate(q, [m as unknown as Record<string, unknown>]).kept.length > 0)
+ .sort((a, b) => formRank(a) - formRank(b) || genericRank(a) - genericRank(b) || (Number(a.p) || 0) - (Number(b.p) || 0))
+ .slice(0, 2);
+ return {
+ handled: true,
+ updatedMemory: {
+ ...memory,
+ lastSingleMed: item,
+ lastRecommendedMeds: [item, ...alternatives],
+ },
+ replyText: buildProductAnswer(item, q, alternatives),
+ };
+ }
+ }
+ }
+
+ // =========================================================================
  // 2. SYMPTOM TRIAGE & LOCAL RECOMMENDATIONS (100% FREE FROM DAWAYA DB)
  // =========================================================================
  for (const prof of SYMPTOM_PROFILES) {
@@ -351,22 +412,29 @@ export function tryAnswerLocallyWithMemory(
  if (emergency) gateBlocks.push(emergency);
  if (gate.leadAr && !emergency) gateBlocks.push(gate.leadAr);
  if (!emergency) {
- // Fixed order, every time: what it is, what to do, what to avoid and why, when to escalate.
- gateBlocks.push(`**إيه ده؟**\n${prof.titleAr}: ${prof.explanationAr}`);
- gateBlocks.push(
- `**تعمل إيه؟**\n${prof.selfCareAr}` +
- (safeMeds.length
- ? `\n\n**لو محتاج دوا، الأنسب في حالتك:**\n${safeMeds.map((m, i) => formatMedLine(m, i)).join('\n')}`
- : '\n\nمفيش دواء مناسب في القائمة اللي عندي بعد استبعاد اللي مش مناسب لحالتك — اسأل الصيدلي قبل أي حاجة.')
- );
  const decongestantRemoved = gate.removed.some((r) =>
  /سودوإيفيدرين|فينيلفرين|pseudoeph|phenyleph/i.test(`${r.becauseAr} ${JSON.stringify(r.med)}`)
  );
  const avoidText = prof.avoidAr + (decongestantRemoved
  ? ' وابعد عن أدوية الاحتقان اللي فيها سودوإيفيدرين أو فينيلفرين، لأنها مش مناسبة في الحالة اللي ذكرتها.'
  : '');
- gateBlocks.push(`**تتجنب إيه وليه؟**\n${avoidText}`);
- gateBlocks.push(`**امتى ترجع للدكتور؟**\n${prof.redFlagAr}`);
+ const medsText = safeMeds.length
+ ? safeMeds.map((m, i) => formatMedLine(m, i)).join('\n')
+ : 'مفيش دواء مناسب في القائمة اللي عندي بعد استبعاد اللي مش مناسب لحالتك — اسأل الصيدلي قبل أي حاجة.';
+ const sections: Array<{ label: string; text: string }> = [
+ { label: 'إيه ده؟', text: `${prof.titleAr}: ${prof.explanationAr}` },
+ { label: 'تعمل إيه؟', text: `${prof.selfCareAr}\n\nلو محتاج دوا، الأنسب في حالتك:\n${medsText}` },
+ { label: 'تتجنب إيه وليه؟', text: avoidText },
+ { label: 'امتى ترجع للدكتور؟', text: prof.redFlagAr },
+ ];
+ // Structure only when the answer is long enough to need signposting; a short answer is prose
+ // with the label run into the sentence, because five headings on a two-line answer is a form.
+ const bodyLength = sections.reduce((n, s) => n + s.text.length, 0);
+ if (shouldShowSectionLabels(bodyLength)) {
+ for (const s of sections) gateBlocks.push(`**${s.label}**\n${s.text}`);
+ } else {
+ for (const s of sections) gateBlocks.push(`**${s.label}** ${s.text}`);
+ }
  } else {
  gateBlocks.push('متديلهوش أي دوا دلوقتي قبل ما حد يشوفه.');
  gateBlocks.push('ولو التشنج وقف، لسه لازم طبيب يشوفه النهاردة.');
