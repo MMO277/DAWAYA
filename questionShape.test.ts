@@ -29,7 +29,7 @@ assert.equal(shape('ينفع آخد نايت تايم ليكويد وأنا عن
 assert.equal(shape('عندي صداع، ينفع آخد بروفين؟', true, [], ['بروفين']), 'symptom');
 
 // Nothing matched.
-assert.equal(shape('صباح الخير'), 'unknown');
+assert.equal(shape('صباح الخير'), 'conversational'); // small talk is its own class, below every clinical shape
 
 // Structure appears only when the answer is long enough to need it.
 assert.equal(shouldShowSectionLabels(200), false);
