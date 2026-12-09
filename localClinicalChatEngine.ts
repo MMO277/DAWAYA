@@ -13,6 +13,7 @@
 import { applyGate, emergencyLine, isUnanswerableQuestion, readConditions, UNKNOWN_REPLY_AR } from './clinicalGate';
 import { INTERNAL_REFUSAL_AR, isInternalDisclosureQuestion } from './internalDisclosure';
 import { conversationalReply } from './conversational';
+import { appHelpReply } from './appHelp';
 import {
  DawayaCompactIndexItem,
  getDawayaClassifiedAlternatives,
@@ -245,6 +246,13 @@ export function tryAnswerLocallyWithMemory(
  memory: InChatMemory
 ): LocalClinicalReply {
  const q = String(rawText || '').trim();
+ // 0A) A question about the app itself is answered here, briefly. It can never take a medical
+ // question: one medical cue anywhere in the input and this returns null.
+ {
+ const appHelp = appHelpReply(q);
+ if (appHelp) return { handled: true, updatedMemory: memory, replyText: appHelp };
+ }
+
  // 0) A question about the assistant itself never reaches a model and never varies: one fixed
  // line, no field names, no provider, no confirmation of what the internals are.
  if (isInternalDisclosureQuestion(q)) {
