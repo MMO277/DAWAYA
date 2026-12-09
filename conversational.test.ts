@@ -31,6 +31,10 @@ assert.notEqual(shapeOf('عندي رشح وزكام'), 'conversational');
 const OPENINGS = ['ازيك', 'شكرا', 'سلام', 'انت مين', 'اخبارك'].map((q) => answer(q).split(/(?<=[.؟!])\s/)[0].trim());
 assert.equal(new Set(OPENINGS).size, OPENINGS.length, `openings must differ: ${JSON.stringify(OPENINGS)}`);
 
+// 3b. A greeting carrying a symptom is a symptom question, never small talk.
+assert.equal(conversationalReply('ازيك يا دكتور، عندي حرارة وبرد'), null);
+assert.notEqual(answer('ازيك يا دكتور، عندي حرارة وبرد'), 'كويس الحمد لله. قولي إنت أخبارك إيه وصحتك عاملة إيه؟');
+
 // 4. Real questions still go the clinical way, with the medicine after the non-drug measures.
 const headache = answer('عندي صداع');
 assert.ok(headache.indexOf('تعمل إيه') < headache.indexOf('لو احتجت دوا'), 'non-drug measures come before the medicine');
