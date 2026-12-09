@@ -11,6 +11,7 @@ import {
  startDirectAudioRecording,
  stopSpeech,
 } from './speechService';
+import { spokenReply } from './spokenReply';
 import { askGemini, askGeminiWithAudio, cleanAssistantMarkdown } from './geminiApi';
 import {
  buildOpenEgyptianOfflineFallback,
@@ -264,7 +265,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  const cleanedReply = cleanAssistantMarkdown(reply);
  setLastDoctorReply(cleanedReply);
  setCallState('speaking');
- speakText(cleanedReply, lang, 1.0, () => {
+ speakText(spokenReply(cleanedReply, isAr), lang, 1.0, () => {
  startListeningCycle();
  });
  } catch {
@@ -349,7 +350,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  setCallState('speaking');
 
  // Speak reply and loop back to listen
- speakText(cleanedReply, lang, 1.0, () => {
+ speakText(spokenReply(cleanedReply, isAr), lang, 1.0, () => {
  startListeningCycle();
  });
  } catch (err) {
@@ -357,7 +358,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  const fallbackMsg = cleanAssistantMarkdown(buildOpenEgyptianOfflineFallback(cleanText, lang));
  setLastDoctorReply(fallbackMsg);
  setCallState('speaking');
- speakText(fallbackMsg, lang, 1.0, () => {
+ speakText(spokenReply(fallbackMsg, isAr), lang, 1.0, () => {
  startListeningCycle();
  });
  }
