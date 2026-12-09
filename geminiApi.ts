@@ -429,10 +429,11 @@ export function cleanAssistantMarkdown(raw: string): string {
 
  s = s.replace(/^[-*]\s+/, '• ');
 
+ // Break before a numbered item or a bullet. (A third rule here, /\s+(?=)/, matched every
+ // space and turned each word into its own line: the call screen printed one word per row.)
  s = s
  .replace(/\s+(?=\d+\.\s)/g, '\n')
- .replace(/\s+(?=•\s)/g, '\n')
- .replace(/\s+(?=)/g, '\n\n');
+ .replace(/\s+(?=•\s)/g, '\n');
 
  for (const sub of s.split('\n')) {
  const trimmedSub = sub.trim();

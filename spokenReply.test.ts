@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spokenReply, isEmergencyAnswer } from './spokenReply';
+import { cleanAssistantMarkdown } from './geminiApi';
 
 const cold = `**إيه ده؟** نزلة برد ورشح واحتقان: أعراض البرد والرشح والزكام غالباً فيروسية وتتحسن خلال أيام بالراحة والسوائل (المضاد الحيوي لا يفيد في البرد الفيروسي).
 **تعمل إيه؟** راحة وسوائل دافية، وبخار مية دافية للمناخير، وغسول ملحي لو الاحتقان مزعج.
@@ -57,4 +58,9 @@ assert.ok(spokenWarn.split(/\s+/).length <= 70, 'still short with the warning');
 
 // 7. Small talk and refusals pass through untouched.
 assert.equal(spokenReply('أهلاً وسهلاً. قولي إيه اللي تعبك، أو أي دوا بتسأل عنه.', true), 'أهلاً وسهلاً. قولي إيه اللي تعبك، أو أي دوا بتسأل عنه.');
+// 8. The written text keeps its spaces: one word per line was the call screen's other defect.
+const cleaned = cleanAssistantMarkdown('ألف سلامة عليك من دور البرد! بص يا سيدي، أهم قاعدة طبية هي إن البرد عدوى فيروسية.');
+assert.ok(!/\n/.test(cleaned), `no line break inside a paragraph: ${JSON.stringify(cleaned)}`);
+assert.ok(cleaned.split(/\s+/).length > 6, 'the paragraph stays a paragraph');
+
 console.log('spokenReply: all assertions passed');
