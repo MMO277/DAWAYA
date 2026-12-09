@@ -249,7 +249,7 @@ function Lamp({
  <ellipse className="lamp-rim"cx="150"cy="142"rx="98"ry="7"fill="#1a2328"/>
  <circle className="lamp-bulb"cx="150"cy="150"r="16"/>
  </svg>
- <div className={'lamp-chain'+ (interactive && !dragging && dy === 0 ? 'hint': '')}>
+ <div className={'lamp-chain'+ (interactive && !dragging && dy === 0 ? ' hint': '')}>
  <div
  className="lamp-rope"
  style={{ height: CHAIN_BASE + dy, transition: dragging ? 'none': undefined }}
@@ -992,7 +992,7 @@ export default function AuthModal() {
 
  return (
  <div
- className={'auth-scene'+ (isOn ? 'is-on': '') + (isLit ? 'is-lit': '') + (instant ? 'is-instant': '')}
+ className={'auth-scene'+ (isOn ? ' is-on': '') + (isLit ? ' is-lit': '') + (instant ? ' is-instant': '')}
  onClick={(e) => {
  if (isLit && e.target === e.currentTarget) closeAuthModal();
  }}
@@ -1307,7 +1307,7 @@ appId: "1:..."`}
  type="text"
  inputMode="numeric"
  maxLength={1}
- className={'vault-otp-cell'+ (otpCode[idx] ? 'is-filled': '')}
+ className={'vault-otp-cell'+ (otpCode[idx] ? ' is-filled': '')}
  value={otpCode[idx] || ''}
  disabled={submitting}
  aria-label={`OTP digit ${idx + 1}`}
