@@ -41,4 +41,11 @@ assert.ok(/سيتال/.test(cmpBp) && /تحذير/.test(cmpBp));
 const cands = productNameCandidates('ينفع آخد نايت تايم ليكويد');
 assert.ok(cands.some((c) => /نايت تايم ليكويد/.test(c)));
 
+// The escalation invariant: one sentence in a product answer when a condition was read, and none
+// in a comparison (a decision on record, not an omission).
+assert.ok(/راجع الدكتور/.test(answer), 'a product answer with a condition must carry one escalation sentence');
+const noCondition = buildProductAnswer(cetal, 'بكام سيتال؟', []);
+assert.ok(!/راجع الدكتور/.test(noCondition), 'a product answer with no condition carries no escalation line');
+assert.ok(!/راجع الدكتور/.test(cmp), 'a comparison answer carries no escalation line');
+
 console.log('productAnswer: all assertions passed');

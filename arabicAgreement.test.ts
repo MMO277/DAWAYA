@@ -16,3 +16,9 @@ assert.equal(isFeminineNoun('الرضاعة'), true);
 assert.equal(isFeminineNoun('ضغط الدم'), false);
 
 console.log('arabicAgreement: all assertions passed');
+
+// The fever escalation clause, built rather than typed.
+import { infantClauseAr } from './arabicAgreement';
+assert.equal(infantClauseAr(), 'أو كان الطفل رضيعاً');
+assert.equal(infantClauseAr('الطفلة'), 'أو كانت الطفلة رضيعة');
+console.log('arabicAgreement: infant clause assertions passed');

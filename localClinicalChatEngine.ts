@@ -19,6 +19,7 @@ import {
 import { filterRelevantToProfile, relevanceFallback } from './productRelevance';
 import { formatIngredients } from './ingredientFormat';
 import { classifyQuestion, shouldShowSectionLabels } from './questionShape';
+import { infantClauseAr } from './arabicAgreement';
 import { findNamedProducts, buildProductAnswer, buildComparisonAnswer, sharesActive } from './productAnswer';
 
 export interface InChatMemory {
@@ -76,7 +77,7 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  avoidAr: 'متغطيش نفسك أو الطفل ببطانية تقيلة، لأن ده بيحبس الحرارة جوه.',
  titleAr: 'سخونية وارتفاع حرارة',
  explanationAr: 'ارتفاع درجة الحرارة يكون استجابة طبيعية من الجسم لعدوى فيروسية أو بكتيرية ويحتاج خافض حرارة مع شرب سوائل كثيرة.',
- redFlagAr: 'توجّه للطبيب فوراً إذا تجاوزت الحرارة 39°م أو استمرت أكثر من 48 ساعة أو كانت لطفل رضيع.',
+ redFlagAr: `توجّه للطبيب فوراً إذا تجاوزت الحرارة 39°م أو استمرت أكثر من 48 ساعة ${infantClauseAr()}.`,
  pattern: /(سخوني[ةه]|سخن|حرار[ةهت]|حمى|ارتفاع الحرار|fever)/i,
  preferredKeywords: ['Cetal', 'Panadol', 'Brufen', 'Abimol'],
  firstLineHintAr: 'الباراسيتامول هو الخيار الأكثر أماناً لخفض الحرارة، بينما الإيبوبروفين قوي للالتهاب لكن يُستخدم بحذر لمرضى المعدة والكلى.',

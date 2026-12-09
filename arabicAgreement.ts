@@ -57,3 +57,12 @@ export function suitable(phrase: string): string {
 export function removedPronoun(count: number): string {
   return count === 1 ? 'فشيلته' : 'فشيلتهم';
 }
+
+/**
+ * "أو كان الطفل رضيعاً" — a clause about a child, built from the gender rule instead of typed by
+ * hand, so the same sentence stays correct if the subject changes.
+ */
+export function infantClauseAr(subject = 'الطفل'): string {
+  const feminine = isFeminineNoun(subject);
+  return `أو ${feminine ? 'كانت' : 'كان'} ${subject} ${feminine ? 'رضيعة' : 'رضيعاً'}`;
+}

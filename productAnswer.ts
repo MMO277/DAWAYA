@@ -162,6 +162,11 @@ export function buildProductAnswer(
   } else if (gate.conditions.length) {
     lines.push(`مفيش تحذير مسجّل مع ${gate.conditions[0].labelAr} في قاعدة بيانات دوايا، وبرضه أكده مع الصيدلي قبل ما تاخده.`);
   }
+  // Escalation survives in every clinical shape: one sentence here, the full section in a symptom
+  // answer, and deliberately absent from a comparison or a factual answer.
+  if (gate.conditions.length) {
+    lines.push('ولو حسّيت بأي عرض مقلق أو الحالة كملت، راجع الدكتور.');
+  }
   return lines.join('\n\n');
 }
 
