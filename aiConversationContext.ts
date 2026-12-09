@@ -2372,7 +2372,8 @@ export function isPlaceholderOnlyPatientContext(params: {
  const has = (v: unknown) => Boolean(v && String(v).trim());
  if (has(profile.displayName) || has(profile.name) || has(profile.age) || has(profile.weightKg) || has(profile.bloodType)) return false;
  if (profile.renalStatus === 'impaired' || profile.hepaticStatus === 'impaired') return false;
- if (has(profile.occupation)) return false;
+ const occ = String(profile.occupation || '').trim().toLowerCase();
+ if (occ && occ !== 'general' && occ !== 'عام') return false;
  if ((profile.allergies || []).length > 0) return false;
  if (Array.isArray(profile.chronicConditions) && profile.chronicConditions.length > 0) return false;
  if ((profile.medications || []).length > 0) return false;

@@ -80,7 +80,11 @@ export function sanitizePatientPiiForAi(rawText: string): string {
  // 5. Credit/Debit Card numbers (13-16 digits)
  .replace(/\b(?:\d[ -]*?){13,16}\b/g, '[REDACTED_CARD]')
  // 6. Explicit Patient Name / Address labels in Arabic & English
- .replace(/(?:اسم المريض|المريض|الاسم الرباعي|الاسم الثلاثي|Patient Name|Name)\s*[:：-]\s*[^\n،,.]{2,40}/gi, '[REDACTED_PATIENT_NAME]')
+ // The empty-profile placeholder is not a name, so it stays; anything else after the label is a
+ // real name and is still redacted before the prompt leaves the device.
+ .replace(/(?:اسم المريض|المريض|الاسم الرباعي|الاسم الثلاثي|Patient Name|Name)\s*[:：-]\s*[^\n،,.]{2,40}/gi, (match) =>
+ match.includes('مريض دوايا') ? match : '[REDACTED_PATIENT_NAME]'
+ )
  .replace(/(?:العنوان بالتفصيل|العنوان|محل الإقامة|Address)\s*[:：-]\s*[^\n،,.]{4,70}/gi, '[REDACTED_ADDRESS]')
  // 7. GPS coordinates (lat, lng)
  .replace(/\b-?\d{1,2}\.\d{4,8}\s*,\s*-?\d{1,3}\.\d{4,8}\b/g, '[REDACTED_COORDS]');

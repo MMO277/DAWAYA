@@ -9,6 +9,7 @@ const PLACEHOLDER_LINES = [
   '• السن: غير مسجل | الوزن: غير مسجل | فصيلة الدم: غير محددة',
   '• وظائف الكلى: طبيعية | وظائف الكبد: طبيعية',
   '• المهنة وطبيعة العمل: عام',
+  '• المهنة وطبيعة العمل: general',
   '• الحساسية الدوائية الممنوعة: لا توجد حساسية مسجلة',
   '• الأمراض المزمنة: لا توجد أمراض مزمنة مسجلة',
   '• الأدوية الحالية التي يتناولها المريض بالفعل: لا توجد أدوية مسجلة حالياً',
@@ -31,6 +32,10 @@ for (const line of built) {
 }
 assert.ok(built.length > 0, 'placeholder block must not be empty');
 
+// 2b. The default occupation values count as empty.
+assert.equal(isPlaceholderOnlyPatientContext({ ...base, profile: { occupation: 'general' } as any }), true);
+assert.equal(isPlaceholderOnlyPatientContext({ ...base, profile: { occupation: 'عام' } as any }), true);
+
 // 3. Any real field makes it personal, so it can never be cached.
 const cases: Array<[string, any]> = [
   ['name', { profile: { name: 'مصطفى' } }],
@@ -41,6 +46,7 @@ const cases: Array<[string, any]> = [
   ['kidney', { profile: { renalStatus: 'impaired' } }],
   ['liver', { profile: { hepaticStatus: 'impaired' } }],
   ['occupation', { profile: { occupation: 'driver_transport' } }],
+  ['occupationOther', { profile: { occupation: 'teacher' } }],
   ['allergy', { profile: { allergies: [{ drugName: 'بنسلين' }] } }],
   ['chronic', { profile: { chronicConditions: ['سكري'] } }],
   ['medicine', { profile: { medications: [{ drugName: 'باراسيتامول', status: 'active' }] } }],
