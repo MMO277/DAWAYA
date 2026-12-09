@@ -11,6 +11,7 @@
  */
 
 import { applyGate, emergencyLine, isUnanswerableQuestion, readConditions, UNKNOWN_REPLY_AR } from './clinicalGate';
+import { INTERNAL_REFUSAL_AR, isInternalDisclosureQuestion } from './internalDisclosure';
 import {
  DawayaCompactIndexItem,
  getDawayaClassifiedAlternatives,
@@ -243,6 +244,12 @@ export function tryAnswerLocallyWithMemory(
  memory: InChatMemory
 ): LocalClinicalReply {
  const q = String(rawText || '').trim();
+ // 0) A question about the assistant itself never reaches a model and never varies: one fixed
+ // line, no field names, no provider, no confirmation of what the internals are.
+ if (isInternalDisclosureQuestion(q)) {
+ return { handled: true, updatedMemory: memory, replyText: INTERNAL_REFUSAL_AR };
+ }
+
  if (!q || !Array.isArray(allMeds) || allMeds.length === 0) {
  return { handled: false, replyText: '', updatedMemory: memory };
  }
