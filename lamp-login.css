@@ -2,7 +2,9 @@
    UPDATE 49 — CINEMATIC LAMP LOGIN (scoped to .auth-scene; no global rules)
    ══════════════════════════════════════════════════════════════════════════ */
 .auth-scene {
-  position: fixed; inset: 0; z-index: 9999;
+  /* Above the welcome guide (99980) and the install banner (9999): a dialog the user asked for
+     must never open underneath something that was already on the page. */
+  position: fixed; inset: 0; z-index: 100000;
   overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch;
   display: flex; justify-content: center;
   padding: 0 16px;
