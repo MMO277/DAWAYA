@@ -19,7 +19,7 @@ const MAX_ANON_REQ_PER_IP_PER_MIN = 8; // signed-out visitor
 const MAX_ANON_REQ_PER_IP_PER_DAY = 60;
 const FIREBASE_PROJECT_ID = 'dawaya-343f8';
 const JWK_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
-const ALLOWED_APP_HOSTS = new Set(['dawaya.pages.dev', 'mmo277.github.io', 'localhost', '127.0.0.1']);
+const ALLOWED_APP_HOSTS = new Set(['dawaya.online', 'www.dawaya.online', 'dawaya.pages.dev', 'mmo277.github.io', 'localhost', '127.0.0.1']);
 let jwksCache = { at: 0, keys: null };
 
 // Signed-out visitors get a small daily budget per IP, so a script cannot farm the key.

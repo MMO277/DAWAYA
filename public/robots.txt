@@ -1,4 +1,4 @@
-# robots.txt - dawaya.pages.dev
+# robots.txt - dawaya.online
 # Everything public is crawlable. Every page is a real URL with its own title,
 # description, canonical and content in the HTML the server returns:
 #   /                     home
@@ -41,8 +41,8 @@ Allow: /
 User-agent: meta-externalagent
 Allow: /
 
-Sitemap: https://dawaya.pages.dev/sitemap.xml
-Sitemap: https://dawaya.pages.dev/sitemap-medicines.xml
+Sitemap: https://dawaya.online/sitemap.xml
+Sitemap: https://dawaya.online/sitemap-medicines.xml
 
 # Staff and account areas are NOT disallowed here on purpose.
 # /admin, /patient-dashboard, /pharmacy-portal, /courier, /warehouse-portal,

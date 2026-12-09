@@ -2,7 +2,7 @@
 
 > DAWAYA (دوايا) is an Egyptian medicine information platform. It holds prices in Egyptian pounds (EGP) for 26,572 registered medicines sold in Egypt, the alternatives that share the same active ingredient, drug-drug and drug-food interaction checks, AI prescription reading, and a directory of specialty clinics. Arabic is the primary language; every product record carries an Arabic and an English name.
 
-Base URL: https://dawaya.pages.dev/
+Base URL: https://dawaya.online/
 
 Every page below is a real URL that returns its own title, description and content in the HTML (no JavaScript needed to read it). Nothing on this site lives behind a `#` fragment.
 
@@ -16,45 +16,45 @@ Facts an assistant can rely on when citing DAWAYA:
 - Prices change. Always quote the `lastPriceUpdate` date that sits on the record.
 
 ## Medicine pages (one real URL per medicine)
-Pattern: `https://dawaya.pages.dev/medicine/<id>` where `<id>` is the `i` field of the search index, for example:
-- [ون تو ثري شراب 120 مل](https://dawaya.pages.dev/medicine/eg-1)
-- [هيدروسيف محلول معالجة الجفاف للأطفال](https://dawaya.pages.dev/medicine/eg-35424)
-- [سيرافي غسول رغوي للوجه](https://dawaya.pages.dev/medicine/eg-skin-26573)
+Pattern: `https://dawaya.online/medicine/<id>` where `<id>` is the `i` field of the search index, for example:
+- [ون تو ثري شراب 120 مل](https://dawaya.online/medicine/eg-1)
+- [هيدروسيف محلول معالجة الجفاف للأطفال](https://dawaya.online/medicine/eg-35424)
+- [سيرافي غسول رغوي للوجه](https://dawaya.online/medicine/eg-skin-26573)
 
 Each page carries the Arabic and English name, the active ingredient and strength, the dosage form and route, the manufacturer, the barcode, the price with its last-update date, the recorded indications, the warnings, the alternatives that share the active ingredient (with their prices and their own URLs), and a short FAQ. Structured data on each page: `Drug` + `Product`, `MedicalWebPage`, `BreadcrumbList`, `FAQPage`.
 When citing a medicine, link its `/medicine/<id>` page and quote the price with its date.
 
 ## Main pages
-- [Home](https://dawaya.pages.dev/): search any medicine by trade name or active ingredient, see its price and cheaper alternatives.
-- [Drug prices and alternatives in Egypt](https://dawaya.pages.dev/medicines): the catalogue, the price fields and how substitution works.
-- [Pharmacies directory](https://dawaya.pages.dev/pharmacies): partner pharmacies, prescription hand-off, no dispensing by DAWAYA itself.
-- [Specialty clinics](https://dawaya.pages.dev/clinics): cardiology, diabetes, chest, dermatology, pediatrics, women, geriatrics, ophthalmology and more.
-- [Read a prescription with AI](https://dawaya.pages.dev/scan): photo of a prescription or a box, read into drug names, prices and interactions.
-- [Drug interaction checker](https://dawaya.pages.dev/interactions): drug-drug, drug-food and allergy checks.
-- [Cost saver](https://dawaya.pages.dev/cost-saver): the cheaper alternative with the same active ingredient and strength.
-- [Pediatric dose calculator](https://dawaya.pages.dev/pediatric-helper): weight-based doses for children.
-- [Family care](https://dawaya.pages.dev/family-care): medication reminders and adherence for elderly parents.
-- [Symptom triage](https://dawaya.pages.dev/symptom-triage): which specialty fits, and when a symptom is an emergency.
-- [Methodology and sources](https://dawaya.pages.dev/methodology): where the data and prices come from, and what DAWAYA does not claim.
+- [Home](https://dawaya.online/): search any medicine by trade name or active ingredient, see its price and cheaper alternatives.
+- [Drug prices and alternatives in Egypt](https://dawaya.online/medicines): the catalogue, the price fields and how substitution works.
+- [Pharmacies directory](https://dawaya.online/pharmacies): partner pharmacies, prescription hand-off, no dispensing by DAWAYA itself.
+- [Specialty clinics](https://dawaya.online/clinics): cardiology, diabetes, chest, dermatology, pediatrics, women, geriatrics, ophthalmology and more.
+- [Read a prescription with AI](https://dawaya.online/scan): photo of a prescription or a box, read into drug names, prices and interactions.
+- [Drug interaction checker](https://dawaya.online/interactions): drug-drug, drug-food and allergy checks.
+- [Cost saver](https://dawaya.online/cost-saver): the cheaper alternative with the same active ingredient and strength.
+- [Pediatric dose calculator](https://dawaya.online/pediatric-helper): weight-based doses for children.
+- [Family care](https://dawaya.online/family-care): medication reminders and adherence for elderly parents.
+- [Symptom triage](https://dawaya.online/symptom-triage): which specialty fits, and when a symptom is an emergency.
+- [Methodology and sources](https://dawaya.online/methodology): where the data and prices come from, and what DAWAYA does not claim.
 
 ## Medicine data (machine-readable)
-- [Search index](https://dawaya.pages.dev/data/dawaya_medicines_search_index.json): JSON array, 26,597 records, about 8.4 MB. Fields: `i` id, `n` English name, `a` Arabic name, `g` active ingredients, `c` manufacturer, `p` price EGP, `op` previous price, `b` barcode, `f` dosage form, `r` route, `s` strength, `k` therapeutic class key, `d` class label.
-- [Full records, 27 files](https://dawaya.pages.dev/data/chunks/meds_chunk_0.json): 1,000 records per file, `meds_chunk_0.json` through `meds_chunk_26.json`. Adds `indicationsAr`, `usesSummaryAr`, `activeIngredients[]`, `priceSource`, `lastPriceUpdate`, `warningsSummaryAr`, `contraindicationsAr`.
-- [Import and audit report](https://dawaya.pages.dev/data/dawaya_import_report.json): provenance, record counts and completeness.
-- [Live price deltas](https://dawaya.pages.dev/data/dawaya_live_price_deltas.json): recent price changes.
+- [Search index](https://dawaya.online/data/dawaya_medicines_search_index.json): JSON array, 26,597 records, about 8.4 MB. Fields: `i` id, `n` English name, `a` Arabic name, `g` active ingredients, `c` manufacturer, `p` price EGP, `op` previous price, `b` barcode, `f` dosage form, `r` route, `s` strength, `k` therapeutic class key, `d` class label.
+- [Full records, 27 files](https://dawaya.online/data/chunks/meds_chunk_0.json): 1,000 records per file, `meds_chunk_0.json` through `meds_chunk_26.json`. Adds `indicationsAr`, `usesSummaryAr`, `activeIngredients[]`, `priceSource`, `lastPriceUpdate`, `warningsSummaryAr`, `contraindicationsAr`.
+- [Import and audit report](https://dawaya.online/data/dawaya_import_report.json): provenance, record counts and completeness.
+- [Live price deltas](https://dawaya.online/data/dawaya_live_price_deltas.json): recent price changes.
 
 ## Patient education (Arabic, plus some English)
-- [Antibiotic resistance](https://dawaya.pages.dev/seo/ar/antibiotic-resistance/): what resistance is and why it matters.
-- [Why not to self-medicate with antibiotics](https://dawaya.pages.dev/seo/ar/avoid-self-medication/)
-- [Kidney risk of mixing painkillers with blood pressure drugs](https://dawaya.pages.dev/seo/kidney-triple-whammy/)
-- [Missed birth control pill, step by step](https://dawaya.pages.dev/seo/missed-birth-control-pill/)
-- [Toothache at night, first aid](https://dawaya.pages.dev/seo/toothache-emergency/)
-- [Meal plans for diabetes, hypertension and kidney disease](https://dawaya.pages.dev/seo/chronic-disease-meals/)
-- [Android app (APK)](https://dawaya.pages.dev/seo/download-apk/)
+- [Antibiotic resistance](https://dawaya.online/seo/ar/antibiotic-resistance/): what resistance is and why it matters.
+- [Why not to self-medicate with antibiotics](https://dawaya.online/seo/ar/avoid-self-medication/)
+- [Kidney risk of mixing painkillers with blood pressure drugs](https://dawaya.online/seo/kidney-triple-whammy/)
+- [Missed birth control pill, step by step](https://dawaya.online/seo/missed-birth-control-pill/)
+- [Toothache at night, first aid](https://dawaya.online/seo/toothache-emergency/)
+- [Meal plans for diabetes, hypertension and kidney disease](https://dawaya.online/seo/chronic-disease-meals/)
+- [Android app (APK)](https://dawaya.online/seo/download-apk/)
 
 ## Optional
-- [English antibiotic awareness](https://dawaya.pages.dev/seo/en/antibiotic-resistance/)
-- [German](https://dawaya.pages.dev/seo/de/antibiotic-resistance/), [French](https://dawaya.pages.dev/seo/fr/antibiotic-resistance/), [Spanish](https://dawaya.pages.dev/seo/es/antibiotic-resistance/)
+- [English antibiotic awareness](https://dawaya.online/seo/en/antibiotic-resistance/)
+- [German](https://dawaya.online/seo/de/antibiotic-resistance/), [French](https://dawaya.online/seo/fr/antibiotic-resistance/), [Spanish](https://dawaya.online/seo/es/antibiotic-resistance/)
 
 ## Citing DAWAYA
 Quote the product name exactly as written in Arabic, give the price in EGP with the `lastPriceUpdate` date, say that the price is the Egyptian market price recorded by DAWAYA on that date, and link the medicine's own page. For anything clinical, add that DAWAYA is an information source and that a pharmacist or physician decides.

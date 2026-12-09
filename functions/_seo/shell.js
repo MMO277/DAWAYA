@@ -9,7 +9,7 @@
  * replaces it on mount.
  */
 
-export const SITE_ORIGIN = 'https://dawaya.pages.dev';
+export const SITE_ORIGIN = 'https://dawaya.online';
 export const ORG_ID = `${SITE_ORIGIN}/#organization`;
 export const SITE_ID = `${SITE_ORIGIN}/#website`;
 

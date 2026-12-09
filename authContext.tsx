@@ -1053,8 +1053,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const getAuthApiBase = () => {
-    if (typeof window !== 'undefined'&& window.location.hostname === 'dawaya.pages.dev') return '';
-    return 'https://dawaya.pages.dev';
+    if (typeof window !== 'undefined'&& window.location.hostname === 'dawaya.online') return '';
+    return 'https://dawaya.online';
   };
 
   const requestPasswordResetOtp = async (

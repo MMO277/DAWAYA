@@ -34,7 +34,7 @@ def normalize_name(val: str) -> str:
 def fetch_remote_feed(url: str) -> str:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "DAWAYA-MarketPriceSync/2.0 (+https://dawaya.pages.dev)"},
+        headers={"User-Agent": "DAWAYA-MarketPriceSync/2.0 (+https://dawaya.online)"},
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.read().decode("utf-8", errors="replace")

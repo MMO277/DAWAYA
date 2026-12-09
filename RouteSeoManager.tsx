@@ -16,7 +16,7 @@ interface SeoEntry {
 const ROUTE_SEO = RAW_ROUTE_SEO as Record<string, SeoEntry>;
 const CANONICAL_OVERRIDES = RAW_CANONICAL_OVERRIDES as Record<string, string>;
 
-const BASE_ORIGIN = 'https://dawaya.pages.dev';
+const BASE_ORIGIN = 'https://dawaya.online';
 
 function upsertMeta(selector: string, attrName: string, attrVal: string, content: string) {
   let el = document.head.querySelector(selector) as HTMLMetaElement | null;

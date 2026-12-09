@@ -51,9 +51,9 @@ let proxyCheckComplete = false;
 export let lastAiVisionDiagnostic = '';
 export let lastAiRawOutputPreview = '';
 
-const DEFAULT_CLOUD_AI_PROXY_URL = 'https://dawaya.pages.dev';
+const DEFAULT_CLOUD_AI_PROXY_URL = 'https://dawaya.online';
 
-// Ignore legacy undeployed cloudfunctions.net placeholder from old CI env vars; use same-origin on dawaya.pages.dev or https://dawaya.pages.dev
+// Ignore legacy undeployed cloudfunctions.net placeholder from old CI env vars; use same-origin on dawaya.online or https://dawaya.online
 const RAW_ENV_PROXY_URL =
  typeof import.meta !== 'undefined'&& import.meta.env?.VITE_AI_PROXY_BASE_URL
  ? String(import.meta.env.VITE_AI_PROXY_BASE_URL).replace(/\/+$/, '')
@@ -62,7 +62,7 @@ const RAW_ENV_PROXY_URL =
 const AI_PROXY_BASE_URL =
  RAW_ENV_PROXY_URL && !RAW_ENV_PROXY_URL.includes('cloudfunctions.net')
  ? RAW_ENV_PROXY_URL
- : typeof window !== 'undefined'&& window.location?.hostname?.includes('dawaya.pages.dev')
+ : typeof window !== 'undefined'&& window.location?.hostname?.includes('dawaya.online')
  ? ''
  : DEFAULT_CLOUD_AI_PROXY_URL;
 

@@ -2,4 +2,4 @@ import{r as a,j as e}from"./vendor-react-DKrybk37.js";import{L as m}from"./vendo
 الطفل (${d}) مصاب بأنيميا الفول (G6PD Deficiency).
 • ممنوع تقديم الفول أو الطعمية أو البقوليات أو الفول السوداني.
 • ممنوع إعطاؤه أي أدوية بدون الرجوع لولي الأمر.
-🔗 دليل أنيميا الفول على منصة دوايا: https://dawaya.pages.dev/#/g6pd-clinic`)}`,target:"_blank",rel:"noopener noreferrer",className:"btn",style:{background:"#138866",color:"#ffffff",fontWeight:800,textDecoration:"none"},children:"📲 إرسال كارت التحذير لمشرفة المدرسة أو العائلة عبر واتساب"})]}),e.jsx(b,{})]})}export{l as G6PD_DRUGS_LIST,v as default};
+🔗 دليل أنيميا الفول على منصة دوايا: https://dawaya.online/#/g6pd-clinic`)}`,target:"_blank",rel:"noopener noreferrer",className:"btn",style:{background:"#138866",color:"#ffffff",fontWeight:800,textDecoration:"none"},children:"📲 إرسال كارت التحذير لمشرفة المدرسة أو العائلة عبر واتساب"})]}),e.jsx(b,{})]})}export{l as G6PD_DRUGS_LIST,v as default};

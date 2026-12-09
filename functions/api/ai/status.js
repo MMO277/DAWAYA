@@ -6,7 +6,7 @@
  * that comes from the app itself, and it never names the provider or the models,
  * so a stranger probing the site learns nothing about the server's configuration.
  */
-const ALLOWED_APP_HOSTS = new Set(['dawaya.pages.dev', 'mmo277.github.io', 'localhost', '127.0.0.1']);
+const ALLOWED_APP_HOSTS = new Set(['dawaya.online', 'www.dawaya.online', 'dawaya.pages.dev', 'mmo277.github.io', 'localhost', '127.0.0.1']);
 
 function hostAllowed(value) {
   try {

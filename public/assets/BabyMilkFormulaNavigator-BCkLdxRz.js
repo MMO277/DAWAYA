@@ -2,4 +2,4 @@ import{r as o,j as e}from"./vendor-react-DKrybk37.js";import{L as m}from"./vendo
 • السعر الرسمي: ${a.priceEgp} ج.م
 • النوع: ${a.typeLabelAr}
 • البدائل المتطابقة تماماً عند النقص: ${a.exactEquivalents.join("، ")}
-🔗 دليل ألبان الأطفال على منصة دوايا: https://dawaya.pages.dev/#/baby-milk`:`Baby milk formula generics for ${a.brandEn}`)}`,target:"_blank",rel:"noopener noreferrer",className:"btn small ghost",style:{width:"100%",textAlign:"center",color:"#138866",borderColor:"rgba(19, 136, 102, 0.4)"},children:["📲 ",r?"إرسال البدائل للأم على واتساب":"Share Formula Generics"]})})]},a.id))}),e.jsx(g,{})]})}export{y as EGYPTIAN_BABY_FORMULAS,N as default};
+🔗 دليل ألبان الأطفال على منصة دوايا: https://dawaya.online/#/baby-milk`:`Baby milk formula generics for ${a.brandEn}`)}`,target:"_blank",rel:"noopener noreferrer",className:"btn small ghost",style:{width:"100%",textAlign:"center",color:"#138866",borderColor:"rgba(19, 136, 102, 0.4)"},children:["📲 ",r?"إرسال البدائل للأم على واتساب":"Share Formula Generics"]})})]},a.id))}),e.jsx(g,{})]})}export{y as EGYPTIAN_BABY_FORMULAS,N as default};

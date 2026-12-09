@@ -11,9 +11,9 @@ import { BUILD_MARKER, REQUIRED_NATIVE_LEVEL } from './buildMarker';
  * differs from the one baked into this copy. Only the shell shows it: on the web the page you are
  * reading is already the newest build, so a banner there would be noise.
  */
-const MANIFEST_URL = 'https://dawaya.pages.dev/app-version.json';
+const MANIFEST_URL = 'https://dawaya.online/app-version.json';
 // Our own domain, not GitHub: this is the link a pharmacy owner can be given as-is.
-const APK_URL = 'https://dawaya.pages.dev/apk';
+const APK_URL = 'https://dawaya.online/apk';
 const DISMISS_KEY = 'aa_update_dismissed_marker_v1';
 const CHECK_DELAY_MS = 3000;
 

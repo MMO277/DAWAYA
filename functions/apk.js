@@ -2,7 +2,7 @@
 //
 // The build itself still comes from the GitHub release that CI replaces on every push, but this
 // proxy is what the app and the download link use: the file leaves Cloudflare's edge, so a user in
-// Egypt never waits on GitHub, and the link he shares stays on dawaya.pages.dev. Streaming it means
+// Egypt never waits on GitHub, and the link he shares stays on dawaya.online. Streaming it means
 // the APK never has to fit inside the Pages asset limit, and there is nothing to copy or rotate.
 const RELEASE_URL = 'https://github.com/MMO277/DAWAYA/releases/latest/download/DAWAYA.apk';
 

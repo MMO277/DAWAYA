@@ -160,7 +160,7 @@ export function buildPassportUrl(
  const base =
  typeof window !== 'undefined'
  ? `${window.location.origin}${window.location.pathname}#/passport/${encodeURIComponent(uid)}`
- : `https://dawaya.pages.dev/#/passport/${encodeURIComponent(uid)}`;
+ : `https://dawaya.online/#/passport/${encodeURIComponent(uid)}`;
  if (profile) {
  const snap = encodeEmergencyQrSnapshot(profile, pin);
  if (snap) {

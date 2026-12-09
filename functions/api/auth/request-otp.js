@@ -88,7 +88,7 @@ function buildOtpEmailHtml(otp) {
           <!-- 3D Smart Medical Capsule Hero -->
           <tr>
             <td style="padding:0; background:#040B10;">
-              <img src="https://dawaya.pages.dev/otp-capsule-hero.jpg" alt="DAWAYA Smart Capsule Security" width="560" style="display:block; width:100%; height:auto; border:0;" />
+              <img src="https://dawaya.online/otp-capsule-hero.jpg" alt="DAWAYA Smart Capsule Security" width="560" style="display:block; width:100%; height:auto; border:0;" />
             </td>
           </tr>
 
@@ -139,7 +139,7 @@ function buildOtpEmailHtml(otp) {
           <tr>
             <td style="background:#040C12; border-top:1px solid rgba(255,255,255,0.08); padding:15px 26px; text-align:center;">
               <div style="font-size:11.5px; color:#64748B;">
-                منظومة الرعاية الصحية الذكية • <strong style="color:#24C8B8;">دوايا (DAWAYA)</strong> • <span dir="ltr">dawaya.pages.dev</span>
+                منظومة الرعاية الصحية الذكية • <strong style="color:#24C8B8;">دوايا (DAWAYA)</strong> • <span dir="ltr">dawaya.online</span>
               </div>
             </td>
           </tr>
@@ -152,6 +152,8 @@ function buildOtpEmailHtml(otp) {
 }
 
 const ALLOWED_ORIGINS = new Set([
+  'https://dawaya.online',
+  'https://www.dawaya.online',
   'https://dawaya.pages.dev',
   'https://mmo277.github.io',
   'capacitor://localhost',
@@ -162,7 +164,7 @@ const ALLOWED_ORIGINS = new Set([
 
 function getCorsHeaders(request) {
   const origin = request?.headers?.get('Origin') || '';
-  const allowedOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://dawaya.pages.dev';
+  const allowedOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://dawaya.online';
   return {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': allowedOrigin,

@@ -639,8 +639,8 @@ export function SeasonalAwarenessBasketCard({
         <a
           href={`https://wa.me/?text=${encodeURIComponent(
             isAr
-              ? `$<Icon name={glyphName(campaign.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> *${campaign.titleAr}*\n\n *${campaign.basketTitleAr}:*\n${campaign.tipsAr.map((t) => `• ${t}`).join('\n')}\n\n فحص الأدوية والبدائل الأرخص وتوقيت الصيام على منصة دوايا:\nhttps://dawaya.pages.dev`
-              : `$<Icon name={glyphName(campaign.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> *${campaign.titleEn}*\n\n *${campaign.basketTitleEn}:*\n${campaign.tipsEn.map((t) => `• ${t}`).join('\n')}\n\n DAWAYA Platform:\nhttps://dawaya.pages.dev`
+              ? `$<Icon name={glyphName(campaign.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> *${campaign.titleAr}*\n\n *${campaign.basketTitleAr}:*\n${campaign.tipsAr.map((t) => `• ${t}`).join('\n')}\n\n فحص الأدوية والبدائل الأرخص وتوقيت الصيام على منصة دوايا:\nhttps://dawaya.online`
+              : `$<Icon name={glyphName(campaign.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> *${campaign.titleEn}*\n\n *${campaign.basketTitleEn}:*\n${campaign.tipsEn.map((t) => `• ${t}`).join('\n')}\n\n DAWAYA Platform:\nhttps://dawaya.online`
           )}`}
           target="_blank"
           rel="noopener noreferrer"

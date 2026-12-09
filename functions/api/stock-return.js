@@ -19,6 +19,8 @@
  */
 
 const ALLOWED_ORIGINS = new Set([
+  'https://dawaya.online',
+  'https://www.dawaya.online',
   'https://dawaya.pages.dev',
   'https://mmo277.github.io',
   'capacitor://localhost',
@@ -42,7 +44,7 @@ let tokenCache = { at: 0, token: '', expiresAt: 0 };
 
 function getCorsHeaders(request) {
   const origin = request?.headers?.get('Origin') || '';
-  const allowedOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://dawaya.pages.dev';
+  const allowedOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://dawaya.online';
   return {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': allowedOrigin,

@@ -10,7 +10,7 @@ export default function QRBlock({ id, name }: { id: string; name: string }) {
   const fullUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}${window.location.pathname}#/medicine/${id}`
-      : `https://dawaya.pages.dev/#/medicine/${id}`;
+      : `https://dawaya.online/#/medicine/${id}`;
 
   useEffect(() => {
     let active = true;

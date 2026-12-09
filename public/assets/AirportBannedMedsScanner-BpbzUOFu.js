@@ -2,4 +2,4 @@ import{r as l,j as e}from"./vendor-react-DKrybk37.js";import{L as u}from"./vendo
 • الدواء: ${a.nameAr}
 • المستحضرات: ${a.commonBrandsAr}
 • الموقف الجمركي: ${a.restrictionNoticeAr}
-🔗 فحص أدوية السفر على منصة دوايا: https://dawaya.pages.dev/#/airport-banned-meds`:`Airport customs alert: ${a.nameEn}`)}`,target:"_blank",rel:"noopener noreferrer",className:"btn small ghost",style:{width:"100%",textAlign:"center",color:"#138866",borderColor:"rgba(19, 136, 102, 0.4)"},children:["📲 ",n?"تحذير مسافر على واتساب":"Share Travel Warning"]})})]},a.id)})}),e.jsx(h,{})]})}export{f as AIRPORT_BANNED_MEDS,v as default};
+🔗 فحص أدوية السفر على منصة دوايا: https://dawaya.online/#/airport-banned-meds`:`Airport customs alert: ${a.nameEn}`)}`,target:"_blank",rel:"noopener noreferrer",className:"btn small ghost",style:{width:"100%",textAlign:"center",color:"#138866",borderColor:"rgba(19, 136, 102, 0.4)"},children:["📲 ",n?"تحذير مسافر على واتساب":"Share Travel Warning"]})})]},a.id)})}),e.jsx(h,{})]})}export{f as AIRPORT_BANNED_MEDS,v as default};

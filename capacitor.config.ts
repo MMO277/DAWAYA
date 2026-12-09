@@ -26,6 +26,8 @@ const config: CapacitorConfig = {
     androidScheme: 'https',
     cleartext: true,
     allowNavigation: [
+      'dawaya.online',
+      'www.dawaya.online',
       'dawaya.pages.dev',
       '*.pages.dev',
       'mmo277.github.io',

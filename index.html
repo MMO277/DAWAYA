@@ -6,7 +6,7 @@
 
     <title>DAWAYA | دوايا — صحتك.. بذكاء أكتر | أسعار وبدائل الأدوية في مصر</title>
     <meta name="description" content="منصة دوايا (DAWAYA) للرعاية الصحية في مصر: أسعار 26,572 دواء وبدائلها بنفس المادة الفعالة، قراءة الروشتة بالذكاء الاصطناعي، فحص التداخلات الدوائية، ودليل العيادات التخصصية." />
-    <link rel="canonical" href="https://dawaya.pages.dev/" />
+    <link rel="canonical" href="https://dawaya.online/" />
 
     <!-- [ADD] explicit crawl permission + large image/snippet previews -->
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -15,11 +15,11 @@
          same URL, which is an invalid cluster (each language must have its own URL).
          The Arabic site is the only real version, so declare ar + x-default only.
          Re-add en/de/fr/es when those versions get their own URLs (/en/... etc). -->
-    <link rel="alternate" hreflang="ar-EG" href="https://dawaya.pages.dev/" />
-    <link rel="alternate" hreflang="x-default" href="https://dawaya.pages.dev/" />
+    <link rel="alternate" hreflang="ar-EG" href="https://dawaya.online/" />
+    <link rel="alternate" hreflang="x-default" href="https://dawaya.online/" />
 
     <!-- [ADD] points AI agents at the machine-readable site summary -->
-    <link rel="describedby" type="text/plain" href="https://dawaya.pages.dev/llms.txt" />
+    <link rel="describedby" type="text/plain" href="https://dawaya.online/llms.txt" />
 
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="%BASE_URL%favicon-48.png" type="image/png" sizes="48x48" />
@@ -39,8 +39,8 @@
     <meta property="og:site_name" content="DAWAYA | دوايا" />
     <meta property="og:title" content="DAWAYA | دوايا — صحتك.. بذكاء أكتر" />
     <meta property="og:description" content="أسعار 26,572 دواء في مصر وبدائلها بنفس المادة الفعالة، قراءة الروشتة بالذكاء الاصطناعي، وفحص التداخلات الدوائية مجاناً." />
-    <meta property="og:url" content="https://dawaya.pages.dev/" />
-    <meta property="og:image" content="https://dawaya.pages.dev/og-image.png" />
+    <meta property="og:url" content="https://dawaya.online/" />
+    <meta property="og:image" content="https://dawaya.online/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="DAWAYA | دوايا — منصة الأدوية والرعاية الصحية في مصر" />
@@ -49,7 +49,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="DAWAYA | دوايا — Your Health. Smarter." />
     <meta name="twitter:description" content="Egyptian medicine prices, cheaper alternatives with the same active ingredient, prescription reading and drug interaction checks." />
-    <meta name="twitter:image" content="https://dawaya.pages.dev/og-image.png" />
+    <meta name="twitter:image" content="https://dawaya.online/og-image.png" />
 
     <!-- [FIX] JSON-LD graph. Same three entities as before, with:
          - logo pointing at a 512x512 file that exists (/pwa-512.png)
@@ -66,21 +66,21 @@
   "@graph": [
     {
       "@type": "MedicalOrganization",
-      "@id": "https://dawaya.pages.dev/#organization",
+      "@id": "https://dawaya.online/#organization",
       "name": "DAWAYA | دوايا",
       "alternateName": [
         "دوايا",
         "DAWAYA",
         "DAWAYA Health"
       ],
-      "url": "https://dawaya.pages.dev/",
+      "url": "https://dawaya.online/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://dawaya.pages.dev/pwa-512.png",
+        "url": "https://dawaya.online/pwa-512.png",
         "width": 512,
         "height": 512
       },
-      "image": "https://dawaya.pages.dev/og-image.png",
+      "image": "https://dawaya.online/og-image.png",
       "description": "منصة دوايا الرقمية للرعاية الصحية والأمان الدوائي في مصر: قاعدة بيانات 26,572 مستحضراً دوائياً بأسعارها، البدائل بنفس المادة الفعالة، فحص التداخلات الدوائية، وقراءة الروشتة بالذكاء الاصطناعي.",
       "areaServed": {
         "@type": "Country",
@@ -110,33 +110,33 @@
     },
     {
       "@type": "WebSite",
-      "@id": "https://dawaya.pages.dev/#website",
-      "url": "https://dawaya.pages.dev/",
+      "@id": "https://dawaya.online/#website",
+      "url": "https://dawaya.online/",
       "name": "دوايا | DAWAYA",
       "alternateName": "DAWAYA",
       "inLanguage": "ar",
       "publisher": {
-        "@id": "https://dawaya.pages.dev/#organization"
+        "@id": "https://dawaya.online/#organization"
       },
       "potentialAction": {
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://dawaya.pages.dev/medicines?q={search_term_string}"
+          "urlTemplate": "https://dawaya.online/medicines?q={search_term_string}"
         },
         "query-input": "required name=search_term_string"
       }
     },
     {
       "@type": "MedicalWebPage",
-      "@id": "https://dawaya.pages.dev/#webpage",
-      "url": "https://dawaya.pages.dev/",
+      "@id": "https://dawaya.online/#webpage",
+      "url": "https://dawaya.online/",
       "name": "دوايا | أسعار وبدائل الأدوية في مصر والعيادات التخصصية",
       "isPartOf": {
-        "@id": "https://dawaya.pages.dev/#website"
+        "@id": "https://dawaya.online/#website"
       },
       "about": {
-        "@id": "https://dawaya.pages.dev/#organization"
+        "@id": "https://dawaya.online/#organization"
       },
       "inLanguage": "ar",
       "description": "ابحث عن سعر أي دواء في مصر وبديله الأرخص بنفس المادة الفعالة، افحص روشتتك وتداخلات أدويتك، وتعرّف على العيادات التخصصية.",
