@@ -10,6 +10,7 @@ import { useLang } from './i18n';
 import { useTheme } from './theme';
 import { tryExecuteAssistantCommand } from './assistantCommandRouter';
 import { createEmptyChatMemory, tryAnswerLocallyWithMemory } from './localClinicalChatEngine';
+import { scrubInternalLeak } from './internalDisclosure';
 import { useDawayaDrugDatabase } from './dawayaDrugDatabaseService';
 import { useAuth } from './authContext';
 import { useApproved } from './medicinesApi';
@@ -605,7 +606,9 @@ export default function Assistant() {
         return;
       }
 
-      const finalText = cleanReplyText || rawAiResponse;
+      // Last check: a reply that still carries internal material (a prompt header, a field name,
+      // a provider) becomes the same fixed line instead of reaching the bubble.
+      const finalText = scrubInternalLeak(cleanReplyText || rawAiResponse);
       const botMsg: EnhancedChatUiMessage = {
         id: `msg-${Date.now()}-ai`,
         who: 'bot',
