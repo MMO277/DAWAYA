@@ -8,7 +8,7 @@ const shape = (question: string, symptomMatched = false, conditions: string[] = 
 assert.equal(shape('إيه الباراسيتامول؟'), 'factual');
 
 // A product question wants the product.
-assert.equal(shape('بكام سيتال؟', false, [], ['سيتال']), 'product');
+assert.equal(shape('بكام سيتال؟', false, [], ['سيتال']), 'factual'); // a price question is one sentence
 
 // Naming two products and asking which is better wants a comparison.
 assert.equal(shape('أيهما أفضل كونجستال ولا كومتركس؟', false, [], ['كونجستال', 'كومتركس']), 'comparison');

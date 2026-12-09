@@ -372,7 +372,7 @@ export function tryAnswerLocallyWithMemory(
  replyText: buildComparisonAnswer(named[0], named[1], q),
  };
  }
- if (decision.shape === 'product' && named.length >= 1) {
+ if ((decision.shape === 'product' || decision.shape === 'factual') && named.length >= 1) {
  const item = named[0];
  const alternatives = allMeds
  .filter((m) => m && m.i !== item.i && Number(m.p) > 0 && sharesActive(m, item))
@@ -386,7 +386,7 @@ export function tryAnswerLocallyWithMemory(
  lastSingleMed: item,
  lastRecommendedMeds: [item, ...alternatives],
  },
- replyText: buildProductAnswer(item, q, alternatives),
+ replyText: buildProductAnswer(item, q, alternatives, { concise: decision.shape === 'factual' }),
  };
  }
  }
@@ -436,6 +436,17 @@ export function tryAnswerLocallyWithMemory(
  } else {
  for (const s of sections) gateBlocks.push(`**${s.label}** ${s.text}`);
  }
+ // Supporting material only: which products were held back and why. The gate line, the avoidance
+ // line and the escalation line stay in the body above and never collapse.
+ if (gate.removed.length) {
+ const support = gate.removed
+ .slice(0, 6)
+ .map((r) => {
+ const med = r.med as unknown as DawayaCompactIndexItem;
+ return `• ${med?.a || med?.n || 'دواء'}: ${r.becauseAr}`;
+ })
+ .join('\n');
+ gateBlocks.push(`**تفاصيل الأمان**` + '\n' + support);
  } else {
  gateBlocks.push('متديلهوش أي دوا دلوقتي قبل ما حد يشوفه.');
  gateBlocks.push('ولو التشنج وقف، لسه لازم طبيب يشوفه النهاردة.');
@@ -450,6 +461,7 @@ export function tryAnswerLocallyWithMemory(
  },
  replyText: gateBlocks.join('\n\n'),
  };
+ }
  }
  }
  }

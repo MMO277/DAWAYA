@@ -8201,3 +8201,19 @@ input[type="date"].dw-date-empty::-webkit-datetime-edit-fields-wrapper { opacity
   pointer-events: none;
   z-index: 2;
 }
+
+/* Supporting safety material: collapsed by default, never the lines that stop a bad decision. */
+.ds-details { margin: 10px 0 2px; }
+.ds-details > summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4B5563;
+  padding: 6px 0;
+  list-style: none;
+}
+.ds-details > summary::-webkit-details-marker { display: none; }
+.ds-details > summary::before { content: '▾ '; font-size: 11px; }
+.ds-details[open] > summary::before { content: '▴ '; }
+.ds-details .ds-ul { margin: 4px 0 8px; padding-inline-start: 18px; }
+.ds-details .ds-ul li { font-size: 13px; color: #4B5563; line-height: 1.7; }
