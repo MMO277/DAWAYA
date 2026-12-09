@@ -34,8 +34,10 @@ export async function onRequestGet(context) {
   }
   const groqKey = (context.env?.GROQ_API_KEY ? String(context.env.GROQ_API_KEY) : '').trim();
   const geminiKey = (context.env?.GEMINI_API_KEY ? String(context.env.GEMINI_API_KEY) : '').trim();
+  const openRouterKey = (context.env?.OPENROUTER_API_KEY ? String(context.env.OPENROUTER_API_KEY) : '').trim();
   const hasCfAi = Boolean(context.env?.AI);
-  const activeKey = groqKey || geminiKey;
+  // Any one usable key is enough: the proxy chains the providers itself.
+  const activeKey = groqKey || geminiKey || openRouterKey;
   return new Response(
     JSON.stringify({ configured: Boolean((activeKey && activeKey.length > 15) || hasCfAi) }),
     { status: 200, headers: { ...headers, 'Access-Control-Allow-Origin': '*' } }

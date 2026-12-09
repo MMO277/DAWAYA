@@ -1,11 +1,17 @@
 /**
  * Cloudflare Pages Function (100% Free Tier)
  * Endpoint: POST /api/ai/generate
- * Supports:
- * 1. Google Gemini API Key (AIza...) with automatic live model discovery via /v1beta/models
- *    + Native Image Vision + Native Direct Audio Understanding (no Google Speech popup needed).
- * 2. Cloudflare Workers AI native binding (context.env.AI -> Llama 3.2 Vision / Whisper Audio / Llama 3.1).
- * 3. Groq API Key (gsk_... -> Llama 4 Scout Vision / Whisper Audio / Llama 3.3).
+ *
+ * One question goes to a pool of providers and the first one that answers wins:
+ *   • Google Gemini (AIza...) — live model discovery via /v1beta/models, native image and audio
+ *     understanding. The only provider trusted with a real patient file or a prescription image.
+ *   • Groq (gsk_...) — OpenAI-compatible chat, Whisper for voice, vision only if a vision model is
+ *     actually published on the account.
+ *   • OpenRouter (sk-or-...) — free model variants only; optional, used when a key is configured.
+ *   • Cloudflare Workers AI (context.env.AI) — last resort, needs no key.
+ * A provider that fails, is rate limited or runs out of its daily allowance is parked with a
+ * cooldown, so the next question starts on a provider that works. Two upstream attempts per request
+ * is the ceiling. Answers to context-free questions are cached for an hour.
  */
 const ipWindowMap = new Map();
 const MAX_REQ_PER_IP_PER_MIN = 35; // signed-in caller
@@ -263,153 +269,501 @@ async function transcribeAudioWithCloudflare(aiBinding, audioBase64) {
   }
 }
 
-async function callCloudflareWorkersAi(aiBinding, cleanPrompt, inlineImageBase64, inlineAudioBase64) {
-  try {
-    const hasImage = Boolean(inlineImageBase64 && typeof inlineImageBase64 === 'string');
-    const hasAudio = Boolean(inlineAudioBase64 && typeof inlineAudioBase64 === 'string');
+// ── Provider pool ───────────────────────────────────────────────────────────
+// One question, one chain of providers, best first. A provider that just failed, ran out of its
+// daily allowance or is cooling down is skipped, so the next question starts on one that works.
+// Two upstream attempts per request is the ceiling: failover replaces the app's second attempt, it
+// does not multiply it.
+//
+// A request carrying a real patient file, a prescription image or a patient recording goes only to
+// a provider trusted for patient data (Gemini by default; AI_PERSONAL_PROVIDERS overrides). The
+// free pool serves general, placeholder-only questions and nothing else.
+const MAX_UPSTREAM_ATTEMPTS = 2;
+const REQUEST_BUDGET_MS = 25000;
+const PROVIDER_TIMEOUT_MS = 14000;
+const QUOTA_FLOOR_REQUESTS = 25;
 
-    let effectivePrompt = cleanPrompt;
-    let transcript = '';
-    if (hasAudio) {
-      transcript = await transcribeAudioWithCloudflare(aiBinding, inlineAudioBase64);
-      if (transcript) {
-        effectivePrompt = `${cleanPrompt}\n\n[كلام المستخدم المسجل صوتياً]: "${transcript}"`;
-      }
-    }
+const providerHealth = new Map();
+const modelDiscoveryCache = new Map();
 
-    if (hasImage) {
-      const binaryString = atob(inlineImageBase64);
-      const bytes = new Uint8Array(binaryString.length);
-      for (let i = 0; i < binaryString.length; i++) {
-        bytes[i] = binaryString.charCodeAt(i);
-      }
-      const response = await aiBinding.run('@cf/meta/llama-3.2-11b-vision-instruct', {
-        prompt: effectivePrompt,
-        image: Array.from(bytes),
-        max_tokens: 1400,
-      });
-      const text = response?.response || response?.result?.response || '';
-      if (text) return { ok: true, text: sanitizeProfanityOutput(String(text).trim()), model: '@cf/meta/llama-3.2-11b-vision-instruct', transcript };
-    } else {
-      const response = await aiBinding.run('@cf/meta/llama-3.1-8b-instruct', {
-        messages: [
-          {
-            role: 'system',
-            content: 'أنت مساعد ذكي ومنفتح ومحترم جداً، تجيب على جميع الأسئلة بحرية وود باللهجة المصرية أو لغة المستخدم، وتمنع تماماً أي شتائم أو ألفاظ نابية.',
-          },
-          { role: 'user', content: effectivePrompt },
-        ],
-        max_tokens: 1400,
-      });
-      const text = response?.response || response?.result?.response || '';
-      if (text) return { ok: true, text: sanitizeProfanityOutput(String(text).trim()), model: '@cf/meta/llama-3.1-8b-instruct', transcript };
-    }
-  } catch {
-    // Fallback to next provider
-  }
-  return { ok: false };
+function str(value) {
+  return value === null || value === undefined ? '' : String(value).trim();
 }
 
-async function callGroqVisionOrText(groqKey, cleanPrompt, inlineImageBase64, mimeType, inlineAudioBase64, audioMimeType) {
-  const hasImage = Boolean(inlineImageBase64 && typeof inlineImageBase64 === 'string');
-  const hasAudio = Boolean(inlineAudioBase64 && typeof inlineAudioBase64 === 'string');
+function healthOf(id) {
+  let h = providerHealth.get(id);
+  if (!h) {
+    h = { failures: 0, cooldownUntil: 0, remainingDay: null, resetAt: 0, rpm: [], lastUsedAt: 0, lastError: '' };
+    providerHealth.set(id, h);
+  }
+  return h;
+}
 
-  let effectivePrompt = cleanPrompt;
-  let transcript = '';
+/** "2m59.56s", "7.66s", "1h2m3s", "120ms" or a plain number of seconds, as milliseconds. */
+function parseDurationMs(value) {
+  const raw = str(value).toLowerCase();
+  if (!raw) return 0;
+  if (/^\d+(\.\d+)?$/.test(raw)) return Math.round(Number(raw) * 1000);
+  let total = 0;
+  let matched = false;
+  const re = /(\d+(?:\.\d+)?)(h|ms|m|s)/g;
+  let m;
+  while ((m = re.exec(raw)) !== null) {
+    matched = true;
+    const n = Number(m[1]);
+    const unit = m[2];
+    total += unit === 'h' ? n * 3600000 : unit === 'm' ? n * 60000 : unit === 's' ? n * 1000 : n;
+  }
+  return matched ? Math.round(total) : 0;
+}
 
-  if (hasAudio) {
-    try {
-      const binaryString = atob(inlineAudioBase64);
-      const bytes = new Uint8Array(binaryString.length);
-      for (let i = 0; i < binaryString.length; i++) {
-        bytes[i] = binaryString.charCodeAt(i);
-      }
-      const ext = (audioMimeType || 'audio/webm').includes('mp4') ? 'm4a' : (audioMimeType || '').includes('wav') ? 'wav' : 'webm';
-      const formData = new FormData();
-      formData.append('file', new Blob([bytes], { type: audioMimeType || 'audio/webm' }), `voice.${ext}`);
-      formData.append('model', 'whisper-large-v3-turbo');
-      const trResp = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${groqKey}` },
-        body: formData,
-      });
-      if (trResp.ok) {
-        const trData = await trResp.json();
-        transcript = String(trData?.text || '').trim();
-        if (transcript) {
-          effectivePrompt = `${cleanPrompt}\n\n[كلام المستخدم المسجل صوتياً]: "${transcript}"`;
-        }
-      }
-    } catch {
-      // Continue
+/** A working answer clears the provider's record and remembers how much of its day is left. */
+function noteSuccess(provider, result) {
+  const h = healthOf(provider.id);
+  h.failures = 0;
+  h.cooldownUntil = 0;
+  h.lastError = '';
+  const headers = result && result.headers;
+  const remaining = headers && headers.get ? headers.get('x-ratelimit-remaining-requests') : null;
+  if (remaining !== null && remaining !== undefined && str(remaining) !== '') {
+    const n = Number(remaining);
+    if (Number.isFinite(n)) {
+      h.remainingDay = n;
+      const reset = parseDurationMs(headers.get('x-ratelimit-reset-requests'));
+      h.resetAt = Date.now() + (reset > 0 ? reset : 3600000);
     }
   }
+}
 
-  const candidateModels = hasImage
-    ? [
-        'meta-llama/llama-4-scout-17b-16e-instruct',
-        'meta-llama/llama-4-maverick-17b-128e-instruct',
-      ]
-    : [
-        'llama-3.3-70b-versatile',
-        'meta-llama/llama-4-scout-17b-16e-instruct',
-      ];
+/** A failed answer parks the provider for a while, so the next question does not pay for it again. */
+function noteFailure(provider, result) {
+  const h = healthOf(provider.id);
+  const now = Date.now();
+  const status = Number(result && result.status) || 0;
+  h.failures += 1;
+  h.lastError = `${status}:${str(result && result.detail).slice(0, 120)}`;
+  let ms;
+  if (result && result.timedOut) {
+    ms = 20000;
+  } else if (status === 429) {
+    const retryAfter = parseDurationMs(result.retryAfter);
+    const resetAfter = parseDurationMs(result.resetAfter);
+    ms = Math.min(Math.max(retryAfter, resetAfter, 20000), 3600000);
+    if (resetAfter > 0) {
+      h.remainingDay = 0;
+      h.resetAt = now + resetAfter;
+    }
+  } else if (status === 401 || status === 403) {
+    ms = 30 * 60000; // a rejected key stays rejected; stop spending requests on it
+  } else if (status === 402) {
+    ms = 6 * 3600000; // out of credits
+  } else if (status >= 500 || status === 0) {
+    ms = Math.min(15000 * Math.pow(2, Math.min(h.failures - 1, 4)), 300000);
+  } else {
+    ms = 60000; // a model that is gone, or an empty answer: try again soon, on someone else
+  }
+  h.cooldownUntil = Math.max(h.cooldownUntil, now + ms);
+}
 
+function noteRequestStart(provider) {
+  const h = healthOf(provider.id);
+  const now = Date.now();
+  h.rpm = h.rpm.filter((t) => now - t < 60000);
+  h.rpm.push(now);
+  h.lastUsedAt = now;
+}
+
+function buildProviders(env) {
+  const providers = [];
+  const geminiKey = str(env && env.GEMINI_API_KEY);
+  const groqKey = str(env && env.GROQ_API_KEY);
+  const openRouterKey = str(env && env.OPENROUTER_API_KEY);
+  const trusted = new Set(
+    (str(env && env.AI_PERSONAL_PROVIDERS) || 'gemini')
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean)
+  );
+  const order = (str(env && env.AI_PROVIDER_ORDER) || '')
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+  const priorityOf = (id, fallback) => {
+    const at = order.indexOf(id);
+    return at === -1 ? fallback : at * 10;
+  };
+
+  // The prefix decides which provider a key belongs to, so a Groq key pasted into GEMINI_API_KEY
+  // still works instead of being sent to Google and failing.
+  const looksGroq = (k) => k.startsWith('gsk_');
+  const looksOpenRouter = (k) => k.startsWith('sk-or-');
+  const geminiOnly = geminiKey && !looksGroq(geminiKey) && !looksOpenRouter(geminiKey) ? geminiKey : '';
+  const groqOnly = looksGroq(groqKey) ? groqKey : looksGroq(geminiKey) ? geminiKey : '';
+  const openRouterOnly = looksOpenRouter(openRouterKey) ? openRouterKey : looksOpenRouter(geminiKey) ? geminiKey : '';
+
+  if (geminiOnly.length >= 15) {
+    providers.push({
+      id: 'gemini',
+      kind: 'gemini',
+      key: geminiOnly,
+      text: true,
+      image: true,
+      audio: true,
+      rpm: 12,
+      personalData: trusted.has('gemini'),
+      priority: priorityOf('gemini', 20),
+    });
+  }
+  if (groqOnly.length >= 15) {
+    providers.push({
+      id: 'groq',
+      kind: 'openai',
+      baseUrl: 'https://api.groq.com/openai/v1',
+      key: groqOnly,
+      text: true,
+      image: true,
+      audio: true,
+      audioModel: 'whisper-large-v3-turbo',
+      textModels: ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b'],
+      visionModels: [],
+      rpm: 30,
+      personalData: trusted.has('groq'),
+      priority: priorityOf('groq', 10),
+    });
+  }
+  if (openRouterOnly.length >= 15) {
+    providers.push({
+      id: 'openrouter',
+      kind: 'openai',
+      baseUrl: 'https://openrouter.ai/api/v1',
+      key: openRouterOnly,
+      text: true,
+      image: true,
+      audio: false,
+      freeOnly: true,
+      textModels: [],
+      visionModels: [],
+      rpm: 20,
+      personalData: trusted.has('openrouter'),
+      priority: priorityOf('openrouter', 30),
+    });
+  }
+  if (env && env.AI) {
+    providers.push({
+      id: 'workersai',
+      kind: 'workers-ai',
+      binding: env.AI,
+      text: true,
+      image: false,
+      audio: true,
+      rpm: 60,
+      personalData: trusted.has('workersai'),
+      priority: priorityOf('workersai', 40),
+    });
+  }
+  return providers;
+}
+
+/** What this request needs, and whether it carries anything of the patient's. */
+function classifyRequest(cleanPrompt, body) {
+  const hasImage = Boolean(body && body.inlineImageBase64 && typeof body.inlineImageBase64 === 'string');
+  const hasAudio = Boolean(body && body.inlineAudioBase64 && typeof body.inlineAudioBase64 === 'string');
+  const personal = hasImage || !patientBlockIsPlaceholderOnly(cleanPrompt);
+  return {
+    hasImage,
+    hasAudio,
+    personal,
+    modality: hasImage ? 'image' : hasAudio ? 'audio' : 'text',
+  };
+}
+
+/** Providers that can serve this request, healthiest and highest priority first. */
+function rankProviders(providers, need, now) {
+  const capable = providers.filter((p) => p[need.modality]);
+  const pool = need.personal ? capable.filter((p) => p.personalData) : capable;
+  const ranked = [];
+  for (const provider of pool) {
+    const h = healthOf(provider.id);
+    if (h.cooldownUntil > now) continue;
+    if (h.remainingDay !== null && h.remainingDay <= 0 && h.resetAt > now) continue;
+    let score = provider.priority;
+    if (h.remainingDay !== null && h.remainingDay <= QUOTA_FLOOR_REQUESTS) score += 100;
+    const recent = h.rpm.filter((t) => now - t < 60000);
+    if (recent.length >= provider.rpm) score += 50;
+    score += Math.min(h.failures, 5) * 5;
+    ranked.push({ provider, score });
+  }
+  ranked.sort((a, b) => a.score - b.score);
+  return ranked.map((r) => r.provider);
+}
+
+async function callGeminiProvider(provider, req, signal) {
+  const parts = [{ text: req.cleanPrompt }];
+  if (req.imageBase64) {
+    parts.push({
+      inline_data: {
+        mime_type: req.mimeType || 'image/jpeg',
+        data: String(req.imageBase64).slice(0, 5500000),
+      },
+    });
+  }
+  if (req.audioBase64) {
+    parts.push({
+      inline_data: {
+        mime_type: req.audioMimeType || 'audio/webm',
+        data: String(req.audioBase64).slice(0, 7500000),
+      },
+    });
+  }
+
+  const discovered = await discoverGoogleModels(provider.key, Boolean(req.audioBase64));
+  const fallbackModels = [
+    'gemini-2.5-flash-lite',
+    'gemini-2.5-flash-lite-preview-06-17',
+    'gemini-3-flash-preview',
+    'gemini-2.5-pro',
+    'gemini-1.5-flash',
+    'gemini-1.5-flash-latest',
+    'gemini-2.5-flash',
+  ];
+  const candidateModels = Array.from(new Set([...discovered, ...fallbackModels])).slice(0, 10);
   let lastStatus = 502;
-  let lastErrorBody = '';
+  let lastDetail = '';
 
   for (const model of candidateModels) {
-    const content = hasImage
-      ? [
-          { type: 'text', text: effectivePrompt },
-          {
-            type: 'image_url',
-            image_url: {
-              url: `data:${mimeType || 'image/jpeg'};base64,${inlineImageBase64.slice(0, 5200000)}`,
-            },
-          },
-        ]
-      : effectivePrompt;
-
-    const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(provider.key)}`;
+    const upstream = await fetch(url, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${groqKey}`,
+        'x-goog-api-key': provider.key,
+      },
+      body: JSON.stringify({
+        contents: [{ parts }],
+        safetySettings: [
+          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_LOW_AND_ABOVE' },
+          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_ONLY_HIGH' },
+        ],
+        generationConfig: { temperature: 0.25, maxOutputTokens: 2500 },
+      }),
+      signal,
+    });
+    if (upstream.ok) {
+      const data = await upstream.json();
+      const rawParts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+      const nonThought = rawParts.filter((p) => !p.thought && typeof p.text === 'string');
+      const text = (nonThought.length > 0 ? nonThought : rawParts)
+        .map((p) => (p && p.text) || '')
+        .join('\n')
+        .trim();
+      if (text) return { ok: true, text, model, headers: upstream.headers };
+      lastStatus = 502;
+      lastDetail = 'EMPTY_MODEL_TEXT';
+      continue;
+    }
+    lastStatus = upstream.status;
+    lastDetail = await upstream.text().catch(() => '');
+    // A rejected key, a rate limit or a provider outage is the same for every model, so stop here
+    // instead of spending the request on the rest of the list. Only a model-specific 400/404 is
+    // worth trying on the next model.
+    if (upstream.status === 429 || upstream.status === 401 || upstream.status === 403 || upstream.status >= 500) {
+      return {
+        ok: false,
+        status: upstream.status,
+        detail: lastDetail,
+        headers: upstream.headers,
+        retryAfter: upstream.headers.get('retry-after'),
+        resetAfter: upstream.headers.get('x-ratelimit-reset-requests'),
+      };
+    }
+  }
+  return { ok: false, status: lastStatus, detail: lastDetail };
+}
+
+async function discoverOpenAiModels(provider) {
+  const now = Date.now();
+  const cached = modelDiscoveryCache.get(provider.id);
+  if (cached && now - cached.at < 600000) return cached.ids;
+  try {
+    const resp = await fetch(`${provider.baseUrl}/models`, {
+      headers: { Authorization: `Bearer ${provider.key}` },
+    });
+    if (!resp.ok) return (cached && cached.ids) || [];
+    const data = await resp.json();
+    const ids = (Array.isArray(data && data.data) ? data.data : []).map((m) => str(m && m.id)).filter(Boolean);
+    if (ids.length > 0) modelDiscoveryCache.set(provider.id, { at: now, ids });
+    return ids;
+  } catch {
+    return (cached && cached.ids) || [];
+  }
+}
+
+function scoreChatModel(provider, id, wantsVision) {
+  const lower = id.toLowerCase();
+  if (/whisper|tts|orpheus|guard|embed|moderation|rerank|dall-e|stable-diffusion/.test(lower)) return -1000;
+  if (provider.freeOnly && !lower.endsWith(':free')) return -1000;
+  const vision = /vision|[-\/]vl[-\/:]|llava|scout|maverick|llama-3\.2-11b|llama-3\.2-90b/.test(lower);
+  if (wantsVision && !vision) return -1000;
+  let score = wantsVision ? 0 : vision ? -50 : 0;
+  if (lower.includes('gpt-oss-120b')) score += 60;
+  else if (lower.includes('gpt-oss')) score += 50;
+  else if (lower.includes('qwen')) score += 40;
+  else if (lower.includes('gemma-3')) score += 30;
+  else if (lower.includes('llama-3.3-70b')) score += 25;
+  else if (lower.includes('llama')) score += 10;
+  if (lower.includes('thinking') || lower.includes('reason')) score -= 20;
+  if (lower.includes('preview') || lower.includes('experimental')) score -= 5;
+  return score;
+}
+
+function pickChatModels(provider, ids, wantsVision) {
+  const available = ids.length > 0 ? ids : wantsVision ? provider.visionModels : provider.textModels;
+  const scored = available
+    .map((id) => ({ id, score: scoreChatModel(provider, id, wantsVision) }))
+    .filter((x) => x.score > -1000)
+    .sort((a, b) => b.score - a.score);
+  return scored.slice(0, 2).map((x) => x.id);
+}
+
+async function transcribeWithOpenAi(provider, req, signal) {
+  try {
+    const binaryString = atob(String(req.audioBase64));
+    const bytes = new Uint8Array(binaryString.length);
+    for (let i = 0; i < binaryString.length; i++) bytes[i] = binaryString.charCodeAt(i);
+    const mime = req.audioMimeType || 'audio/webm';
+    const ext = mime.includes('mp4') ? 'm4a' : mime.includes('wav') ? 'wav' : mime.includes('mpeg') ? 'mp3' : 'webm';
+    const formData = new FormData();
+    formData.append('file', new Blob([bytes], { type: mime }), `voice.${ext}`);
+    formData.append('model', provider.audioModel || 'whisper-large-v3-turbo');
+    const resp = await fetch(`${provider.baseUrl}/audio/transcriptions`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${provider.key}` },
+      body: formData,
+      signal,
+    });
+    if (!resp.ok) {
+      return {
+        ok: false,
+        status: resp.status,
+        detail: await resp.text().catch(() => ''),
+        headers: resp.headers,
+        retryAfter: resp.headers.get('retry-after'),
+      };
+    }
+    const data = await resp.json();
+    return { ok: true, text: str(data && data.text), headers: resp.headers };
+  } catch (error) {
+    return { ok: false, status: 0, detail: String((error && error.message) || 'transcription_failed') };
+  }
+}
+
+async function callOpenAiProvider(provider, req, signal) {
+  let prompt = req.cleanPrompt;
+  let transcript = '';
+
+  if (req.audioBase64) {
+    if (!provider.audio) return { ok: false, status: 0, detail: 'NO_AUDIO_SUPPORT' };
+    const heard = await transcribeWithOpenAi(provider, req, signal);
+    if (!heard.ok) return heard;
+    if (!heard.text) return { ok: false, status: 0, detail: 'EMPTY_TRANSCRIPT' };
+    transcript = heard.text;
+    prompt = `${req.cleanPrompt}\n\n[كلام المستخدم المسجل صوتياً]: "${transcript}"`;
+  }
+
+  const ids = await discoverOpenAiModels(provider);
+  const models = pickChatModels(provider, ids, Boolean(req.imageBase64));
+  if (models.length === 0) return { ok: false, status: 0, detail: 'NO_MODEL_FOR_REQUEST' };
+
+  let lastStatus = 502;
+  let lastDetail = '';
+  for (const model of models) {
+    const content = req.imageBase64
+      ? [
+          { type: 'text', text: prompt },
+          {
+            type: 'image_url',
+            image_url: { url: `data:${req.mimeType || 'image/jpeg'};base64,${String(req.imageBase64).slice(0, 5200000)}` },
+          },
+        ]
+      : prompt;
+    const resp = await fetch(`${provider.baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${provider.key}`,
       },
       body: JSON.stringify({
         model,
         messages: [
           {
             role: 'system',
-            content: 'أنت مساعد ذكي ومنفتح ومحترم جداً، ترد على جميع الأسئلة بحرية وذكاء باللهجة المصرية أو لغة المستخدم، وتلتزم تماماً بمنع أي شتائم أو ألفاظ نابية.',
+            content:
+              'أنت مساعد ذكي ومنفتح ومحترم جداً، ترد على جميع الأسئلة بحرية وذكاء باللهجة المصرية أو لغة المستخدم، وتلتزم تماماً بمنع أي شتائم أو ألفاظ نابية.',
           },
           { role: 'user', content },
         ],
         temperature: 0.25,
         max_completion_tokens: 1500,
       }),
+      signal,
     });
-
     if (resp.ok) {
       const data = await resp.json();
-      const text = data?.choices?.[0]?.message?.content || '';
-      return { ok: true, text: sanitizeProfanityOutput(String(text).trim()), model, transcript };
+      const text = str(data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content);
+      if (text) return { ok: true, text, model, transcript, headers: resp.headers };
+      lastStatus = 502;
+      lastDetail = 'EMPTY_MODEL_TEXT';
+      continue;
     }
     lastStatus = resp.status;
-    lastErrorBody = await resp.text().catch(() => '');
+    lastDetail = await resp.text().catch(() => '');
+    if (resp.status === 429 || resp.status === 401 || resp.status === 402 || resp.status === 403 || resp.status >= 500) {
+      return {
+        ok: false,
+        status: resp.status,
+        detail: lastDetail,
+        headers: resp.headers,
+        retryAfter: resp.headers.get('retry-after'),
+        resetAfter: resp.headers.get('x-ratelimit-reset-requests'),
+      };
+    }
   }
+  return { ok: false, status: lastStatus, detail: lastDetail };
+}
 
-  return { ok: false, status: lastStatus, detail: lastErrorBody };
+async function callWorkersAiProvider(provider, req) {
+  const result = await callCloudflareWorkersAi(provider.binding, req.cleanPrompt, req.imageBase64, req.audioBase64);
+  if (!result || !result.ok) return { ok: false, status: 0, detail: 'WORKERS_AI_FAILED' };
+  return { ok: true, text: result.text, model: result.model, transcript: result.transcript || '' };
+}
+
+/** One provider attempt, with its own deadline so a slow provider cannot eat the whole request. */
+async function callProvider(provider, req, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    if (provider.kind === 'gemini') return await callGeminiProvider(provider, req, controller.signal);
+    if (provider.kind === 'openai') return await callOpenAiProvider(provider, req, controller.signal);
+    if (provider.kind === 'workers-ai') return await callWorkersAiProvider(provider, req);
+    return { ok: false, status: 0, detail: 'UNKNOWN_PROVIDER_KIND' };
+  } catch (error) {
+    return {
+      ok: false,
+      status: 0,
+      detail: String((error && error.message) || 'provider_failed'),
+      timedOut: controller.signal.aborted,
+    };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export async function onRequestPost(context) {
-  const groqEnv = (context.env?.GROQ_API_KEY ? String(context.env.GROQ_API_KEY) : '').trim();
-  const geminiEnv = (context.env?.GEMINI_API_KEY ? String(context.env.GEMINI_API_KEY) : '').trim();
-  const aiBinding = context.env?.AI || null;
-  const key = groqEnv || geminiEnv;
+  const providers = buildProviders(context.env);
 
-  if ((!key || key.length < 15) && !aiBinding) {
+  if (providers.length === 0) {
     return new Response(JSON.stringify({ error: 'AI_KEY_NOT_CONFIGURED' }), {
       status: 503,
       headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
@@ -527,114 +881,51 @@ export async function onRequestPost(context) {
       return new Response(JSON.stringify(payload), { status: 200, headers });
     };
 
-    // 1. If the configured key is a Groq key (starts with gsk_), route to Groq
-    const effectiveGroqKey = groqEnv.startsWith('gsk_')
-      ? groqEnv
-      : geminiEnv.startsWith('gsk_')
-        ? geminiEnv
-        : '';
-
-    if (effectiveGroqKey) {
-      const groqRes = await callGroqVisionOrText(
-        effectiveGroqKey,
-        cleanPrompt,
-        body?.inlineImageBase64,
-        body?.mimeType,
-        body?.inlineAudioBase64,
-        body?.audioMimeType
-      );
-      if (groqRes.ok) {
-        return respond({ text: groqRes.text, model: groqRes.model, transcript: groqRes.transcript || '' });
-      }
-    }
-
-    // 2. If a Google Gemini key (AIza...) is configured, auto-discover enabled models
-    const effectiveGeminiKey = !effectiveGroqKey && key && key.length >= 15 ? key : '';
+    const need = classifyRequest(cleanPrompt, body);
+    const startedAt = Date.now();
+    const ranked = rankProviders(providers, need, startedAt);
+    const deadline = startedAt + REQUEST_BUDGET_MS;
+    let attempts = 0;
     let lastStatus = 502;
-    let lastErrorBody = '';
+    let lastDetail = '';
 
-    if (effectiveGeminiKey) {
-      const parts = [{ text: cleanPrompt }];
-      if (body?.inlineImageBase64 && typeof body.inlineImageBase64 === 'string') {
-        parts.push({
-          inline_data: {
-            mime_type: body.mimeType || 'image/jpeg',
-            data: body.inlineImageBase64.slice(0, 5500000),
-          },
-        });
-      }
-      if (hasAudio) {
-        parts.push({
-          inline_data: {
-            mime_type: body.audioMimeType || 'audio/webm',
-            data: body.inlineAudioBase64.slice(0, 7500000),
-          },
-        });
-      }
-
-      const discovered = await discoverGoogleModels(effectiveGeminiKey, hasAudio);
-      const fallbackModels = [
-        'gemini-2.5-flash-lite',
-        'gemini-2.5-flash-lite-preview-06-17',
-        'gemini-3-flash-preview',
-        'gemini-2.5-pro',
-        'gemini-1.5-flash',
-        'gemini-1.5-flash-latest',
-        'gemini-2.5-flash',
-      ];
-      const candidateModels = Array.from(new Set([...discovered, ...fallbackModels])).slice(0, 10);
-
-      for (const model of candidateModels) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(effectiveGeminiKey)}`;
-        const upstream = await fetch(url, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': effectiveGeminiKey,
-          },
-          body: JSON.stringify({
-            contents: [{ parts }],
-            safetySettings: [
-              { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_LOW_AND_ABOVE' },
-              { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_LOW_AND_ABOVE' },
-              { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
-              { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_ONLY_HIGH' },
-            ],
-            generationConfig: { temperature: 0.25, maxOutputTokens: 2500 },
-          }),
-        });
-        if (upstream.ok) {
-          const data = await upstream.json();
-          const rawParts = data?.candidates?.[0]?.content?.parts || [];
-          const nonThought = rawParts.filter((p) => !p?.thought && typeof p?.text === 'string');
-          const text = (nonThought.length > 0 ? nonThought : rawParts).map((p) => p?.text || '').join('\n').trim();
-          if (text) {
-            return respond({ text: sanitizeProfanityOutput(String(text).trim()), model });
-          }
-        }
-        lastStatus = upstream.status;
-        lastErrorBody = await upstream.text().catch(() => '');
-      }
-    }
-
-    // 3. Fallback to Cloudflare Workers AI native binding if attached (env.AI)
-    if (aiBinding) {
-      const cfRes = await callCloudflareWorkersAi(
-        aiBinding,
-        cleanPrompt,
-        body?.inlineImageBase64,
-        body?.inlineAudioBase64
+    // The first provider that answers wins. Two attempts at most, so one question still costs at
+    // most two model calls no matter how many providers are configured.
+    for (const provider of ranked.slice(0, MAX_UPSTREAM_ATTEMPTS)) {
+      const left = deadline - Date.now();
+      if (left < 3000) break;
+      attempts += 1;
+      noteRequestStart(provider);
+      const result = await callProvider(
+        provider,
+        {
+          cleanPrompt,
+          imageBase64: body?.inlineImageBase64,
+          mimeType: body?.mimeType,
+          audioBase64: body?.inlineAudioBase64,
+          audioMimeType: body?.audioMimeType,
+        },
+        Math.min(PROVIDER_TIMEOUT_MS, left)
       );
-      if (cfRes.ok) {
-        return respond({ text: cfRes.text, model: cfRes.model, transcript: cfRes.transcript || '' });
+      if (result.ok && result.text) {
+        noteSuccess(provider, result);
+        return respond({
+          text: sanitizeProfanityOutput(String(result.text).trim()),
+          model: result.model,
+          transcript: result.transcript || '',
+        });
       }
+      noteFailure(provider, result);
+      lastStatus = result.status || 502;
+      lastDetail = str(result.detail);
     }
 
+    if (attempts === 0) lastDetail = 'ALL_PROVIDERS_COOLING';
     return new Response(
       JSON.stringify({
         error: 'UPSTREAM_AI_ERROR',
         status: lastStatus,
-        detail: lastErrorBody.slice(0, 220),
+        detail: String(lastDetail || '').slice(0, 220),
       }),
       { status: 502, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' } }
     );
