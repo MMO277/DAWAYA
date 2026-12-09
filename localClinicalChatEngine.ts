@@ -16,6 +16,7 @@ import {
  getDawayaClassifiedAlternatives,
  getDawayaSearchSuggestions,
 } from './dawayaDrugDatabaseService';
+import { filterRelevantToProfile, relevanceFallback } from './productRelevance';
 
 export interface InChatMemory {
  lastSymptomTitleAr: string | null;
@@ -317,7 +318,14 @@ export function tryAnswerLocallyWithMemory(
  const emergency = emergencyLine(q);
  const gate = applyGate(q, meds as unknown as Record<string, unknown>[]);
  const gatedMeds = gate.kept as unknown as typeof meds;
- const safeMeds = gatedMeds.slice(0, 3);
+ // Relevance: the gate decides what must not be offered, this decides what belongs in the answer.
+ // If the gate emptied the list, search the catalogue for other products that treat the symptom
+ // and pass the gate, so a cold with high blood pressure still gets paracetamol instead of nothing.
+ const relevant = filterRelevantToProfile(gatedMeds, prof.id);
+ const fallback = relevant.kept.length
+ ? []
+ : relevanceFallback(allMeds, prof.id, (m) => applyGate(q, [m as unknown as Record<string, unknown>]).kept.length > 0);
+ const safeMeds = [...relevant.kept, ...fallback].slice(0, 3);
  const gateBlocks: string[] = [];
  if (emergency) gateBlocks.push(emergency);
  if (gate.leadAr && !emergency) gateBlocks.push(gate.leadAr);

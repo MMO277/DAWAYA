@@ -43,11 +43,11 @@ const CONDITION_PATTERNS: Array<{ id: ConditionId; ar: RegExp; en: RegExp; label
 /** Ingredient classes that must never appear for a given condition. */
 const EXCLUSIONS: Partial<Record<ConditionId, Array<{ test: RegExp; nameAr: string; nameEn: string }>>> = {
   hypertension: [
-    { test: /pseudoephedrine|phenylephrine|سودوإيفيدرين|فينيلفرين/i, nameAr: 'مزيلات الاحتقان (سودوإيفيدرين / فينيلفرين)', nameEn: 'decongestants (pseudoephedrine / phenylephrine)' },
+    { test: /pseudoeph|phenyleph|سودوإيفيدرين|فينيلفرين/i, nameAr: 'مزيلات الاحتقان (سودوإيفيدرين / فينيلفرين)', nameEn: 'decongestants (pseudoephedrine / phenylephrine)' },
     { test: /caffeine|كافيين/i, nameAr: 'الكافيين بجرعات عالية', nameEn: 'high-dose caffeine' },
   ],
   heart: [
-    { test: /pseudoephedrine|phenylephrine|سودوإيفيدرين|فينيلفرين/i, nameAr: 'مزيلات الاحتقان (سودوإيفيدرين / فينيلفرين)', nameEn: 'decongestants (pseudoephedrine / phenylephrine)' },
+    { test: /pseudoeph|phenyleph|سودوإيفيدرين|فينيلفرين/i, nameAr: 'مزيلات الاحتقان (سودوإيفيدرين / فينيلفرين)', nameEn: 'decongestants (pseudoephedrine / phenylephrine)' },
     { test: /ibuprofen|diclofenac|naproxen|ketoprofen|بروفين|ديكلوفيناك|كتافلام|ناپروكسين/i, nameAr: 'مسكنات NSAID (إيبوبروفين / ديكلوفيناك)', nameEn: 'NSAID painkillers (ibuprofen / diclofenac)' },
   ],
   kidney: [
@@ -58,11 +58,11 @@ const EXCLUSIONS: Partial<Record<ConditionId, Array<{ test: RegExp; nameAr: stri
   ],
   pregnancy: [
     { test: /ibuprofen|diclofenac|naproxen|ketoprofen|بروفين|ديكلوفيناك|كتافلام/i, nameAr: 'مسكنات NSAID زي الإيبوبروفين والديكلوفيناك', nameEn: 'NSAIDs such as ibuprofen and diclofenac' },
-    { test: /pseudoephedrine|phenylephrine|سودوإيفيدرين|فينيلفرين/i, nameAr: 'مزيلات الاحتقان (سودوإيفيدرين / فينيلفرين)', nameEn: 'decongestants (pseudoephedrine / phenylephrine)' },
+    { test: /pseudoeph|phenyleph|سودوإيفيدرين|فينيلفرين/i, nameAr: 'مزيلات الاحتقان (سودوإيفيدرين / فينيلفرين)', nameEn: 'decongestants (pseudoephedrine / phenylephrine)' },
     { test: /doxycycline|tetracycline|دوكسيسيكلين|تتراسيكلين/i, nameAr: 'التتراسيكلينات', nameEn: 'tetracyclines' },
   ],
   breastfeeding: [
-    { test: /pseudoephedrine|phenylephrine|سودوإيفيدرين|فينيلفرين/i, nameAr: 'مزيلات الاحتقان (سودوإيفيدرين / فينيلفرين)', nameEn: 'decongestants' },
+    { test: /pseudoeph|phenyleph|سودوإيفيدرين|فينيلفرين/i, nameAr: 'مزيلات الاحتقان (سودوإيفيدرين / فينيلفرين)', nameEn: 'decongestants' },
   ],
   anticoagulant: [
     { test: /aspirin|أسبرين|اسبرين|ibuprofen|diclofenac|naproxen|بروفين|ديكلوفيناك|كتافلام/i, nameAr: 'الأسبرين ومسكنات NSAID', nameEn: 'aspirin and NSAIDs' },
