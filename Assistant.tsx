@@ -308,13 +308,17 @@ function isClinicalAnswerText(text: string): boolean {
 
 function chipsForAnswer<T extends { label?: unknown }>(links: T[], text: string): T[] {
   const t = String(text || '');
-  return links.filter((l) => {
+  // A clinical answer always keeps its chip row: the chips are how someone gets from the answer to
+  // the product page. A chip whose product name is in the answer is kept first; if none matches by
+  // name, the whole row stays rather than leaving a symptom answer without a way through.
+  const matched = links.filter((l) => {
     const raw = l.label as unknown;
     const label = typeof raw === 'string' ? raw : String((raw as Record<string, string>)?.ar || (raw as Record<string, string>)?.en || '');
     const words = label.split(/[^\u0621-\u064Aa-zA-Z0-9]+/).filter((w) => w.length >= 5);
     if (!words.length) return true;
     return words.some((w) => t.includes(w));
   });
+  return matched.length ? matched : links;
 }
 
 export default function Assistant() {
