@@ -2898,9 +2898,41 @@ export function useSyncedSchedules() {
  [updateSchedules]
  );
 
+ const addSchedule = useCallback(
+ (
+ draft: Partial<TreatmentSchedule> & { medicineName: string },
+ eventType?: string
+ ): TreatmentSchedule | null => {
+ if (!draft || typeof draft.medicineName !== 'string' || !draft.medicineName.trim()) {
+ return null;
+ }
+ const nowIso = new Date().toISOString();
+ const next = normalizeSchedules([
+ { ...draft, createdAt: nowIso, updatedAt: nowIso },
+ ])[0];
+ if (!next) return null;
+ const resolvedType: TreatmentJourneyEventType =
+ eventType === 'schedule_created' || eventType === 'schedule_updated'
+ ? (eventType as TreatmentJourneyEventType)
+ : 'schedule_created';
+ updateSchedules((prev) => [...prev, next], [
+ {
+ type: resolvedType,
+ scheduleId: next.id,
+ medicineName: next.medicineName,
+ summaryAr: `تم إنشاء جدول علاج للدواء: ${next.medicineName}`,
+ summaryEn: `Created treatment schedule for: ${next.medicineName}`,
+ },
+ ]);
+ return next;
+ },
+ [updateSchedules]
+ );
+
  return {
  schedules,
  setSchedules: updateSchedules,
+ addSchedule,
  deleteScheduleById,
  setScheduleTrackingStatus,
  updateDoseStatus,
