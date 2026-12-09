@@ -394,7 +394,13 @@ export function tryAnswerLocallyWithMemory(
  {
  const symptomMatched = SYMPTOM_PROFILES.some((p) => p.pattern.test(q));
  if (!symptomMatched) {
- const named = findNamedProducts(q, allMeds, 3);
+ // A product is only offered when its own name is in the question. A fuzzy match used to answer
+ // "ايه أحسن فيلم أشوفه؟" with a stomach drug.
+ const named = findNamedProducts(q, allMeds, 3).filter((m) => {
+ const ar = String((m as unknown as DawayaCompactIndexItem).a || '');
+ const en = String((m as unknown as DawayaCompactIndexItem).n || '');
+ return (ar && q.includes(ar)) || (en && q.toLowerCase().includes(en.toLowerCase()));
+ });
  const decision = classifyQuestion({
  question: q,
  symptomMatched,

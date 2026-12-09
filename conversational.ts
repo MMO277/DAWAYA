@@ -11,6 +11,8 @@
  * normalized text, so answers are stable but not identical across different inputs.
  */
 
+import { hasMedicalCue } from './appHelp';
+
 export type SmallTalkKind = 'greeting' | 'thanks' | 'farewell' | 'identity' | 'howareyou';
 
 const CUES: Array<{ kind: SmallTalkKind; pattern: RegExp }> = [
@@ -63,6 +65,9 @@ export function conversationalReply(raw: string): string | null {
     .replace(/\u0640/g, '')
     .trim();
   if (!q || q.length > 60) return null;
+  // A greeting with a symptom in it is a symptom question: "ازيك يا دكتور، عندي حرارة وبرد" must
+  // never be answered with "how are you".
+  if (hasMedicalCue(q)) return null;
   for (const cue of CUES) {
     if (cue.pattern.test(q)) return pick(REPLIES[cue.kind], q);
   }
@@ -74,6 +79,7 @@ export function smallTalkKind(raw: string): SmallTalkKind | null {
     .replace(/\u0640/g, '')
     .trim();
   if (!q || q.length > 60) return null;
+  if (hasMedicalCue(q)) return null;
   for (const cue of CUES) if (cue.pattern.test(q)) return cue.kind;
   return null;
 }
