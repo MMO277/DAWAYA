@@ -238,7 +238,7 @@ function FormattedClinicalText({ text }: { text: string }) {
         if (b.kind === 'lead') {
           return (
             <p className="ds-prose-p"key={i}>
-              <strong>{b.lines[0]}:</strong> <Inline text={b.lines[1]} />
+              <strong>{b.lines[0]}{/[\u061F?:!]$/.test(b.lines[0].trim()) ? '' : ':'}</strong> <Inline text={b.lines[1]} />
             </p>
           );
         }

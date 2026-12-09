@@ -1,3 +1,4 @@
+import { notSuitable, removedPronoun } from './arabicAgreement';
 /**
  * Deterministic safety gate for the assistant.
  *
@@ -151,9 +152,9 @@ function countAr(n: number, one: string, two: string, few: string, many: string)
 }
   const condLabels = conditions.map((c) => c.labelAr).join(' و');
   const leadAr = excludedNamesAr.length
-    ? `قبل أي دواء: إنت ذكرت ${condLabels}، ومعناها إن ${excludedNamesAr.join(' و ')} مش مناسبة في الحالة دي، فشيلتها من اللي تحت خالص.`
+    ? `قبل أي دواء: إنت ذكرت ${condLabels}، ومعناها إن ${excludedNamesAr.join(' و ')} ${notSuitable(excludedNamesAr[0])} في الحالة دي، فشيلتها من اللي تحت خالص.`
     : warningRemovals > 0
-    ? `قبل أي دواء: إنت ذكرت ${condLabels}، وفيه ${countAr(warningRemovals, 'دواء واحد عليه', 'دواءين عليهم', 'أدوية عليهم', 'دواء عليهم')} تحذير مسجّل في قاعدة البيانات مع الحالة دي، ${warningRemovals === 1 ? 'فشيلته' : 'فشيلتهم'} من اللي تحت.`
+    ? `قبل أي دواء: إنت ذكرت ${condLabels}، وفيه ${countAr(warningRemovals, 'دواء واحد عليه', 'دواءين عليهم', 'أدوية عليهم', 'دواء عليهم')} تحذير مسجّل في قاعدة البيانات مع الحالة دي، ${removedPronoun(warningRemovals)} من اللي تحت.`
     : `قبل أي دواء: إنت ذكرت ${condLabels}، فخد بالك إن ده بيغيّر الاختيار، وأي دواء تحت لازم يتأكد مع الصيدلي.`;
 
   const condLabelsEn = conditions.map((c) => c.labelEn).join(' and ');
