@@ -1715,6 +1715,18 @@ export function useDoseReminderNotifications(schedules: TreatmentSchedule[], isA
  };
 }
 
+function normalizeScheduleNameKey(name: string): string {
+ return String(name || '')
+ .replace(/[\u0640]/g, '')
+ .replace(/[\u064B-\u065F\u0670]/g, '')
+ .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+ .replace(/\u0649/g, '\u064A')
+ .replace(/\u0629/g, '\u0647')
+ .replace(/\s+/g, ' ')
+ .trim()
+ .toLowerCase();
+}
+
 export function useSyncedSchedules() {
  const { user, loading: authLoading } = useAuth();
  const uid = user?.uid ?? null;
@@ -2907,24 +2919,62 @@ export function useSyncedSchedules() {
  return null;
  }
  const nowIso = new Date().toISOString();
- const next = normalizeSchedules([
+ const candidate = normalizeSchedules([
  { ...draft, createdAt: nowIso, updatedAt: nowIso },
  ])[0];
- if (!next) return null;
+ if (!candidate) return null;
  const resolvedType: TreatmentJourneyEventType =
  eventType === 'schedule_created' || eventType === 'schedule_updated'
  ? (eventType as TreatmentJourneyEventType)
  : 'schedule_created';
- updateSchedules((prev) => [...prev, next], [
+ const nameKey = normalizeScheduleNameKey(candidate.medicineName);
+ const existing = schedulesRef.current.find(
+ (s) =>
+ normalizeScheduleNameKey(s.medicineName) === nameKey &&
+ (s.trackingStatus ?? 'active') === 'active'
+ );
+ if (existing) {
+ const previousDoses = new Map<string, ScheduledDose>();
+ existing.doses.forEach((d) => previousDoses.set(d.scheduledTime, d));
+ const merged: TreatmentSchedule = {
+ ...candidate,
+ id: existing.id,
+ createdAt: existing.createdAt,
+ trackingStatus: existing.trackingStatus ?? 'active',
+ ...(existing.prescriptionId ? { prescriptionId: existing.prescriptionId } : {}),
+ doses: candidate.doses.map((dose) => {
+ const previous = previousDoses.get(dose.scheduledTime);
+ if (!previous) return { ...dose, scheduleId: existing.id };
+ return {
+ ...previous,
+ scheduledTime: dose.scheduledTime,
+ dayNumber: dose.dayNumber,
+ doseNumberInDay: dose.doseNumberInDay,
+ scheduleId: existing.id,
+ };
+ }),
+ };
+ updateSchedules((prev) => prev.map((s) => (s.id === existing.id ? merged : s)), [
  {
- type: resolvedType,
- scheduleId: next.id,
- medicineName: next.medicineName,
- summaryAr: `تم إنشاء جدول علاج للدواء: ${next.medicineName}`,
- summaryEn: `Created treatment schedule for: ${next.medicineName}`,
+ type: 'schedule_updated',
+ scheduleId: merged.id,
+ medicineName: merged.medicineName,
+ summaryAr: `تم تحديث جدول علاج الدواء: ${merged.medicineName}`,
+ summaryEn: `Updated treatment schedule for: ${merged.medicineName}`,
  },
  ]);
- return next;
+ return merged;
+ }
+ updateSchedules((prev) => [...prev, candidate], [
+ {
+ type: resolvedType,
+ scheduleId: candidate.id,
+ medicineName: candidate.medicineName,
+ summaryAr: `تم إنشاء جدول علاج للدواء: ${candidate.medicineName}`,
+ summaryEn: `Created treatment schedule for: ${candidate.medicineName}`,
+ },
+ ]);
+ return candidate;
  },
  [updateSchedules]
  );
