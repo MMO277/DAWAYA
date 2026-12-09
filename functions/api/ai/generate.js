@@ -429,17 +429,25 @@ export async function onRequestPost(context) {
       'الأدوية الحالية',
       'الحساسيات المسجلة',
       'الروشتات المحفوظة',
-      'بيانات الدواء الرسمية',
       'سياق المحادثة السابقة',
     ];
+    // The app sends the visitor's own question separately, plus whether the prompt it built is
+    // nothing but our fixed instructions and that question. Only then is the answer the same for
+    // everyone and worth keeping. A prompt carrying the visitor's own data is never cached, and a
+    // request that does carry it never reads the cache either.
+    const questionKey = String(body?.questionKey || '').slice(0, 600);
+    const declaredContextFree = body?.contextFree === true;
+    const carriesPersonalData = PERSONAL_MARKERS.some((marker) => cleanPrompt.includes(marker));
+    const keySource = declaredContextFree && questionKey ? questionKey : cleanPrompt;
     const cacheable =
       !hasAudio &&
       !body?.inlineImageBase64 &&
-      !PERSONAL_MARKERS.some((marker) => cleanPrompt.includes(marker));
+      !carriesPersonalData &&
+      (declaredContextFree ? Boolean(questionKey) : true);
     let answerCache = null;
     let answerCacheKey = null;
     if (cacheable && typeof caches !== 'undefined' && caches.default) {
-      const normalized = cleanPrompt.replace(/\s+/g, ' ').trim().toLowerCase();
+      const normalized = keySource.replace(/\s+/g, ' ').trim().toLowerCase();
       if (normalized.length >= 12) {
         answerCache = caches.default;
         const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('dawaya-ai-answer-v1|' + normalized));

@@ -256,6 +256,13 @@ async function callDirectAdminKeyFallback(params: {
  return '';
 }
 
+const PERSONAL_CONTEXT_MARKERS = [
+ 'ملف المريض',
+ 'الأدوية الحالية',
+ 'الحساسيات المسجلة',
+ 'الروشتات المحفوظة',
+];
+
 export async function callServerAiProxy(params: {
  prompt: string;
  inlineImageBase64?: string;
@@ -263,6 +270,10 @@ export async function callServerAiProxy(params: {
  inlineAudioBase64?: string;
  audioMimeType?: string;
  model?: string;
+ /** The visitor's own question, with none of our prompt or their context around it. */
+ cacheKeyQuestion?: string;
+ /** True only when the prompt is our fixed instructions plus the question: no history, no patient data. */
+ contextFree?: boolean;
 }): Promise<string> {
  const sanitizedPrompt = sanitizePatientPiiForAi(params.prompt).slice(0, 12000);
  if (!serverAiProxyReady) {
@@ -288,6 +299,8 @@ export async function callServerAiProxy(params: {
  inlineAudioBase64: params.inlineAudioBase64,
  audioMimeType: params.audioMimeType,
  model: params.model === 'gemini-2.0-flash'? 'gemini-2.0-flash': 'gemini-2.5-flash',
+ questionKey: params.cacheKeyQuestion,
+ contextFree: params.contextFree === true,
  }),
  });
  clearTimeout(timer);
@@ -1033,10 +1046,17 @@ export async function askGemini(
  recentHistoryText ? `[سياق المحادثة السابقة:\n${recentHistoryText}]\n\n`: ''
  }${fullPromptForKeyedModels}`;
 
+ // A question asked with nothing of the visitor's own around it (no history, no live web data, no
+ // patient or drug context) gets the same answer for everyone, so the server may keep it. The key
+ // is the visitor's question alone, never our instructions and never their data.
+ const contextFree = !recentHistoryText && !webContextForAi && !PERSONAL_CONTEXT_MARKERS.some((m) => question.includes(m));
+
  for (const geminiModel of ['gemini-2.5-flash', 'gemini-2.0-flash']) {
  const proxyReply = await callServerAiProxy({
  prompt: combinedPrompt,
  model: geminiModel,
+ cacheKeyQuestion: cleanUserQ,
+ contextFree,
  });
  if (isValidCloudReply(proxyReply)) {
  return sanitizeNoProfanity(cleanAssistantMarkdown(proxyReply));
