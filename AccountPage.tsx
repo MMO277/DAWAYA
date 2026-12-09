@@ -1,5 +1,5 @@
 import { BUILD_MARKER } from './buildMarker';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
  EmailAuthProvider,
  reauthenticateWithCredential,
@@ -11,7 +11,12 @@ import { auth } from './firebase';
 import { useAuth } from './authContext';
 import { Lang, SUPPORTED_LANGS, useLang } from './i18n';
 import { useTheme } from './theme';
-import { useDawayaCommerce } from './dawayaCommerceStore';
+import {
+ hydrateCustomerDeliveryProfile,
+ saveCustomerDeliveryToAccount,
+ startCustomerDeliveryProfileSync,
+ useDawayaCommerce,
+} from './dawayaCommerceStore';
 import { UnslopIcon } from './UnslopIcons';
 
 const ROLE_LABELS_AR: Record<string, string> = {
@@ -61,6 +66,18 @@ export default function AccountPage() {
  user?.providerData?.some((p) => p?.providerId === 'password')
  );
 
+ // The phone number and the address live on the account, so they come back after
+ // signing out, removing the account and adding it back, or on another device.
+ useEffect(() => {
+ startCustomerDeliveryProfileSync();
+ if (user?.uid) void hydrateCustomerDeliveryProfile(user.uid);
+ }, [user?.uid]);
+
+ useEffect(() => {
+ if (!phone && state.customerPhone) setPhone(state.customerPhone);
+ if (!address && state.customerAddress) setAddress(state.customerAddress);
+ }, [state.customerPhone, state.customerAddress]);
+
  const handleSaveProfile = async () => {
  setSavingProfile(true);
  try {
@@ -72,7 +89,22 @@ export default function AccountPage() {
  customerPhone: phone.trim(),
  customerAddress: address.trim(),
  }));
- notify(isAr ? 'تم حفظ بياناتك الشخصية وعنوان التوصيل بنجاح ': 'Profile & delivery details saved ');
+ const uid = user?.uid || auth?.currentUser?.uid || '';
+ const savedOnAccount = uid ? await saveCustomerDeliveryToAccount(uid, phone, address) : false;
+ if (savedOnAccount) {
+ notify(
+ isAr
+ ? 'تم حفظ بياناتك على حسابك — هتلاقي رقمك وعنوانك في أي جهاز تدخل منه.'
+ : 'Saved to your account — your number and address will be there on any device you sign in from.'
+ );
+ } else {
+ notify(
+ isAr
+ ? 'اتحفظوا على الجهاز ده بس، ومعرفتش أحفظهم على حسابك. جرّب تاني.'
+ : 'Saved on this device only; saving them to your account failed. Try again.',
+ true
+ );
+ }
  } catch (err) {
  console.error('[DAWAYA] profile save failed:', err);
  notify(isAr ? 'تعذر حفظ التعديلات حالياً. جرّب تاني.': 'Failed to save changes. Try again.', true);
@@ -268,8 +300,8 @@ export default function AccountPage() {
  </label>
  <p style={{ margin: 0, fontSize: '0.74rem', color: '#5b6b80', lineHeight: 1.6 }}>
  {isAr
- ? 'رقم الموبايل والعنوان بيتحفظوا على جهازك، وبيتبعتوا للصيدلية بس لما تعمل طلب. تقدر تمسحهم في أي وقت بتفضية الخانة وحفظ التعديلات.'
- : 'Your phone number and address are stored on this device and are only sent to the pharmacy when you place an order. You can clear them any time by emptying the field and saving.'}
+ ? 'رقم الموبايل والعنوان محفوظين على حسابك، فبيرجعوا معاك على أي جهاز تدخل منه، وبيتبعتوا للصيدلية بس لما تعمل طلب. تقدر تمسحهم في أي وقت بتفضية الخانة وحفظ التعديلات.'
+ : 'Your phone number and address are saved on your account, so they come back on any device you sign in from, and they are only sent to the pharmacy when you place an order. You can clear them any time by emptying the field and saving.'}
  </p>
  <button
  type="button"

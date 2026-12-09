@@ -15,6 +15,12 @@ import {
 } from 'firebase/firestore';
 import { auth, db, configured } from './firebase';
 import { DeltaDoc, pullCommerceDeltas } from './commerceDeltaSync';
+import {
+  loadDeliveryProfileFromAccount,
+  readLocalDeliveryProfile,
+  saveDeliveryProfileToAccount,
+  writeLocalDeliveryProfile,
+} from './customerDeliveryProfile';
 
 export type RetailUnit = 'box'| 'strip'| 'tablet';
 export type OrderStatus =
@@ -1005,6 +1011,70 @@ export function updateCommerceState(
   return next;
 }
 
+// ── Delivery details on the account ─────────────────────────────────────────
+// The phone number and the delivery address are kept on `users/{uid}`, not only in
+// this device's cache, so removing the account and adding it back brings them with it
+// and the cart fills them in by itself.
+let deliveryProfileSyncStarted = false;
+
+function applyDeliveryProfileToState(
+  profile: { phone: string; address: string },
+  onlyWhenEmpty: boolean
+): void {
+  const phone = String(profile?.phone || '').trim();
+  const address = String(profile?.address || '').trim();
+  if (!phone && !address) return;
+  const prev = getCommerceState();
+  if (onlyWhenEmpty && (prev.customerPhone.trim() || prev.customerAddress.trim())) return;
+  if (prev.customerPhone === phone && prev.customerAddress === address) return;
+  const next: DawayaCommerceState = { ...prev, customerPhone: phone, customerAddress: address };
+  memoryState = next;
+  persistLocalCache(next);
+  listeners.forEach((fn) => fn());
+}
+
+/**
+ * Brings this account's saved phone and address back into the cart. The device cache
+ * shows first, then the account copy wins, because the account is the source of truth.
+ */
+export async function hydrateCustomerDeliveryProfile(uid: string | null | undefined): Promise<void> {
+  if (!uid) return;
+  const cached = readLocalDeliveryProfile(uid);
+  if (cached) applyDeliveryProfileToState(cached, true);
+  const fromAccount = await loadDeliveryProfileFromAccount(uid);
+  if (!fromAccount) return;
+  writeLocalDeliveryProfile(uid, fromAccount);
+  applyDeliveryProfileToState(fromAccount, false);
+}
+
+/** Follows sign-in and sign-out so the saved details come back on any device. */
+export function startCustomerDeliveryProfileSync(): void {
+  if (deliveryProfileSyncStarted || !configured || !auth) return;
+  deliveryProfileSyncStarted = true;
+  try {
+    auth.onAuthStateChanged((user) => {
+      void hydrateCustomerDeliveryProfile(user?.uid);
+    });
+  } catch {
+    /* no auth available: the device copy stays in use */
+  }
+}
+
+/**
+ * Saves the details the customer just confirmed (account page or checkout) onto the
+ * account. Returns false when the account write failed.
+ */
+export async function saveCustomerDeliveryToAccount(
+  uid: string | null | undefined,
+  phone: string,
+  address: string
+): Promise<boolean> {
+  if (!uid) return false;
+  const profile = { phone: String(phone || '').trim(), address: String(address || '').trim() };
+  writeLocalDeliveryProfile(uid, profile);
+  return saveDeliveryProfileToAccount(uid, profile);
+}
+
 /**
  * Starts live Firestore onSnapshot listeners across all commerce collections.
  * Any price update, stock/out-of-stock change, new order, courier delivery/return,
@@ -1189,6 +1259,7 @@ function scheduleCommerceDeltaPull(delayMs: number): void {
 }
 
 export function startCommerceRealtimeSync(): void {
+  startCustomerDeliveryProfileSync();
   if (realtimeStarted || !configured || !db) return;
   realtimeStarted = true;
 

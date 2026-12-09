@@ -18,6 +18,7 @@ import {
  RetailUnit,
  submitCommerceOrder,
  saveOrderContact,
+ saveCustomerDeliveryToAccount,
  getOrderContact,
  subscribeScopedCommerceOrdersAndRx,
  ORDER_CHAT_TTL_MS,
@@ -394,6 +395,11 @@ export default function DawayaUnifiedCommerceHub() {
  contactSaved = true;
  } catch {
  contactSaved = false;
+ }
+ // The number and address also go onto the account itself, so the next order fills
+ // them in by itself even after signing out and back in on another device.
+ if (user?.uid) {
+ void saveCustomerDeliveryToAccount(user.uid, contact.phone, contact.address);
  }
  // Until the contact collection is allowed by the published rules, fall back to the old
  // fields on the order so the pharmacy can still deliver, and say so on screen.
@@ -959,7 +965,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <UnslopIcon name="lock"size={13} />
  <span>
  {addrValid && phoneValid
- ? 'بياناتك محمية بالخصوصية ولا تظهر للصيدلية أو المندوب إلا أوتوماتيك عند موافقة الصيدلية.'
+ ? 'العنوان والرقم محفوظين على حسابك وبيمتلوا الطلب الجاي لوحدهم، ومش بيظهروا للصيدلية أو المندوب غير لما الصيدلية توافق.'
  : 'لا يمكن إتمام الطلب بدون إدخال العنوان بالتفصيل ورقم موبايل مصري صحيح (11 رقم).'}
  </span>
  </div>
