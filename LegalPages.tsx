@@ -6,7 +6,7 @@ import Icon from './Icon';
 
 type Section = { h: [string, string]; p: [string, string][] };
 
-const SUPPORT = 'albrnsmstfy279@gmail.com';
+const SUPPORT = 'support@dawaya.online';
 
 const TERMS: Section[] = [
   {

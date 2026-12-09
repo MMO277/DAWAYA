@@ -2480,8 +2480,8 @@ export default function Layout({ children }: { children: ReactNode }) {
           <div className="small"style={{ textAlign: 'center', color: 'rgba(255,255,255,0.75)', marginTop: '8px'}}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px', justifyContent: 'center', alignItems: 'center', marginBottom: '8px'}}>
               <strong style={{ color: '#ffffff', fontWeight: 600 }}>دوايا | DAWAYA</strong>
-              <a href="mailto:albrnsmstfy279@gmail.com"style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none'}}>
-                albrnsmstfy279@gmail.com
+              <a href="mailto:support@dawaya.online"style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none'}}>
+                support@dawaya.online
               </a>
               <Link to="/terms"style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none'}}>
                 {tr(lang, 'شروط الاستخدام', 'Terms of Use', 'Conditions', 'Términos')}
