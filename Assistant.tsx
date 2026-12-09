@@ -57,6 +57,7 @@ import {
   buildOpenEgyptianOfflineFallback,
   buildPermittedPatientContextPrompt,
   EnhancedChatUiMessage,
+  isPlaceholderOnlyPatientContext,
   generateContextualSiteReply,
   matchSpecialtyClinicLinks,
   matchInteractiveTriagePrompts,
@@ -623,6 +624,18 @@ export default function Assistant() {
         : '';
       const enrichedQuestion = [text, dbDrugContext, patientContext].filter(Boolean).join('\n\n');
 
+      // True only when the patient block is the empty placeholder version, so the answer is the same
+      // for every visitor asking this question and the server may keep it.
+      const patientContextIsPlaceholder =
+        !patientContext ||
+        isPlaceholderOnlyPatientContext({
+          profile,
+          schedules,
+          prescriptions,
+          topicMemory: contextualResult.topicMemory,
+          localVerifiedReply: isDirectVerifiedMatch(localReply) ? localReply : null,
+        });
+
       // Answer from the site's own data when it can: an order status, a price the site
       // already shows, or how to do something in the app. Anything else goes to the AI
       // exactly as before. The local answer reuses the same reply pipeline.
@@ -646,7 +659,7 @@ export default function Assistant() {
       if (!rawAiResponse) {
         const cacheKey = cacheableQuestionKey(enrichedQuestion);
         const remembered = cacheKey ? sessionAnswerCache.get(cacheKey) : undefined;
-        rawAiResponse = remembered || (await askGemini(enrichedQuestion, history, text));
+        rawAiResponse = remembered || (await askGemini(enrichedQuestion, history, text, patientContextIsPlaceholder));
         if (cacheKey && !remembered && rawAiResponse) {
           sessionAnswerCache.set(cacheKey, rawAiResponse);
           if (sessionAnswerCache.size > 40) {

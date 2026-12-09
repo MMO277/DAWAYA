@@ -30,6 +30,44 @@ function checkAnonDailyBudget(ip) {
   return true;
 }
 
+
+// A visitor with an empty profile still gets a patient block, written with placeholders. Those lines
+// are identical for every such visitor, so an answer built from them is shareable. This is an exact
+// line-by-line match: one real value on any line, or any other section attached, and the prompt is
+// treated as carrying personal data and is never stored.
+const PLACEHOLDER_PATIENT_LINES = new Set([
+  '[ملف المريض الكامل المحدث في الحساب الآن]:',
+  '• اسم المريض: مريض دوايا',
+  '• السن: غير مسجل | الوزن: غير مسجل | فصيلة الدم: غير محددة',
+  '• وظائف الكلى: طبيعية | وظائف الكبد: طبيعية',
+  '• المهنة وطبيعة العمل: عام',
+  '• الحساسية الدوائية الممنوعة: لا توجد حساسية مسجلة',
+  '• الأمراض المزمنة: لا توجد أمراض مزمنة مسجلة',
+  '• الأدوية الحالية التي يتناولها المريض بالفعل: لا توجد أدوية مسجلة حالياً',
+]);
+const OTHER_PATIENT_SECTIONS = [
+  'سياق المحادثة السابقة',
+  'سياق الحوار السابق',
+  'الروشتات المحفوظة',
+  'توجيه أمان',
+  'النشرات الدوائية المرفوعة',
+  'موعد الجرعة والمنبه القادم',
+];
+
+function patientBlockIsPlaceholderOnly(prompt) {
+  const start = prompt.indexOf('[ملف المريض');
+  if (start === -1) return !OTHER_PATIENT_SECTIONS.some((marker) => prompt.includes(marker));
+  // The block runs from its header to the next bracketed section, or the end of the prompt.
+  const nextSection = prompt.indexOf('\n[', start + 1);
+  const end = nextSection === -1 ? prompt.length : nextSection;
+  const block = prompt.slice(start, end).trim();
+  const rest = prompt.slice(0, start) + '\n' + prompt.slice(end);
+  if (OTHER_PATIENT_SECTIONS.some((marker) => rest.includes(marker))) return false;
+  const lines = block.split('\n').map((line) => line.trim()).filter(Boolean);
+  if (lines.length === 0) return false;
+  return lines.every((line) => PLACEHOLDER_PATIENT_LINES.has(line));
+}
+
 function hostAllowed(value) {
   try {
     const u = new URL(String(value));
@@ -424,20 +462,11 @@ export async function onRequestPost(context) {
     // The same question asked twice should cost one model call, not two. Only a text-only,
     // context-free prompt is cached: anything carrying a patient file, a medication list, an
     // allergy list, a saved prescription, an image or a recording goes straight through, uncached.
-    const PERSONAL_MARKERS = [
-      'ملف المريض',
-      'الأدوية الحالية',
-      'الحساسيات المسجلة',
-      'الروشتات المحفوظة',
-      'سياق المحادثة السابقة',
-    ];
-    // The app sends the visitor's own question separately, plus whether the prompt it built is
-    // nothing but our fixed instructions and that question. Only then is the answer the same for
-    // everyone and worth keeping. A prompt carrying the visitor's own data is never cached, and a
-    // request that does carry it never reads the cache either.
+    // The app sends the visitor's own question separately, plus whether the prompt it built carries
+    // nothing of theirs. Only then is the answer the same for everyone and worth keeping.
     const questionKey = String(body?.questionKey || '').slice(0, 600);
     const declaredContextFree = body?.contextFree === true;
-    const carriesPersonalData = PERSONAL_MARKERS.some((marker) => cleanPrompt.includes(marker));
+    const carriesPersonalData = !patientBlockIsPlaceholderOnly(cleanPrompt);
     const keySource = declaredContextFree && questionKey ? questionKey : cleanPrompt;
     const cacheable =
       !hasAudio &&

@@ -2354,6 +2354,42 @@ export function buildOpenEgyptianOfflineFallback(userText: string, lang: Lang): 
  * Builds a concise, privacy-scoped summary of the authenticated patient's permitted health context
  * AND grounds the AI with both the active multi-turn conversation topic and all relevant site database records.
  */
+/**
+ * True only when the patient block would be built entirely from placeholders: no name, no age, no
+ * weight, no blood type, no kidney or liver impairment, no occupation, no allergies, no chronic
+ * conditions, no current medicines, no schedules, no saved prescriptions, no saved leaflets and no
+ * earlier topic. This is an exact check on the same inputs that build the block, so a real value
+ * cannot slip through by being formatted differently.
+ */
+export function isPlaceholderOnlyPatientContext(params: {
+ profile: UserHealthProfile;
+ schedules: TreatmentSchedule[];
+ prescriptions: SavedPrescription[];
+ topicMemory?: ConversationTopicMemory;
+ localVerifiedReply?: Reply | null;
+}): boolean {
+ const { profile, schedules, prescriptions, topicMemory, localVerifiedReply } = params;
+ if (!profile) return true;
+ const has = (v: unknown) => Boolean(v && String(v).trim());
+ if (has(profile.displayName) || has(profile.name) || has(profile.age) || has(profile.weightKg) || has(profile.bloodType)) return false;
+ if (profile.renalStatus === 'impaired' || profile.hepaticStatus === 'impaired') return false;
+ if (has(profile.occupation)) return false;
+ if ((profile.allergies || []).length > 0) return false;
+ if (Array.isArray(profile.chronicConditions) && profile.chronicConditions.length > 0) return false;
+ if ((profile.medications || []).length > 0) return false;
+ if ((profile.medicalDocuments || []).length > 0) return false;
+ if ((schedules || []).length > 0) return false;
+ if ((prescriptions || []).length > 0) return false;
+ if (localVerifiedReply) return false;
+ if (
+ topicMemory &&
+ (topicMemory.lastCondition ||
+ topicMemory.lastGeneralTopic ||
+ (topicMemory.lastMedicines || []).length > 0)
+ ) return false;
+ return true;
+}
+
 export function buildPermittedPatientContextPrompt(params: {
  profile: UserHealthProfile;
  schedules: TreatmentSchedule[];

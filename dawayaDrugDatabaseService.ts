@@ -877,6 +877,44 @@ export function compactItemToFullRecord(item: DawayaCompactIndexItem): DawayaMed
  };
 }
 
+
+/**
+ * One chunk file, one download. Two parts of a page can ask for the same medicine at the same
+ * moment, and the second used to start its own fetch because the first had not finished filling the
+ * cache yet. Both callers now wait on the same pending request.
+ */
+const pendingChunkLoads = new Map<number, Promise<Map<string, DawayaMedicineRecord> | undefined>>();
+async function loadMedicineChunkOnce(
+ chunkId: number
+): Promise<Map<string, DawayaMedicineRecord> | undefined> {
+ const cached = loadedChunksCache.get(chunkId);
+ if (cached) return cached;
+ const pending = pendingChunkLoads.get(chunkId);
+ if (pending) return pending;
+ const load = (async () => {
+ try {
+ const baseUrl = import.meta.env?.BASE_URL || './';
+ const res = await fetch(`${baseUrl}data/chunks/meds_chunk_${chunkId}.json`);
+ if (!res.ok) return undefined;
+ const list = (await res.json()) as DawayaMedicineRecord[];
+ const map = new Map<string, DawayaMedicineRecord>();
+ for (const rec of list) {
+ map.set(rec.id.toLowerCase(), rec);
+ }
+ loadedChunksCache.set(chunkId, map);
+ return map;
+ } catch {
+ return undefined;
+ }
+ })();
+ pendingChunkLoads.set(chunkId, load);
+ try {
+ return await load;
+ } finally {
+ pendingChunkLoads.delete(chunkId);
+ }
+}
+
 /**
  * Loads the exact chunk file (`meds_chunk_<0..26>.json`) for a medicine ID to retrieve its complete
  * Arabic & English indications, FDA matched uses, and clinical warnings verbatim from `eg_drugs.csv`.
@@ -895,24 +933,7 @@ export async function fetchFullDawayaMedicineById(
  if (!item) return null;
 
  const chunkId = item.ch;
- if (!loadedChunksCache.has(chunkId)) {
- try {
- const baseUrl = import.meta.env?.BASE_URL || './';
- const res = await fetch(`${baseUrl}data/chunks/meds_chunk_${chunkId}.json`);
- if (res.ok) {
- const list = (await res.json()) as DawayaMedicineRecord[];
- const map = new Map<string, DawayaMedicineRecord>();
- for (const rec of list) {
- map.set(rec.id.toLowerCase(), rec);
- }
- loadedChunksCache.set(chunkId, map);
- }
- } catch {
- /* fallback to synthesized record from index */
- }
- }
-
- const chunkMap = loadedChunksCache.get(chunkId);
+ const chunkMap = await loadMedicineChunkOnce(chunkId);
  const fullRec = chunkMap?.get(item.i.toLowerCase());
  return fullRec || compactItemToFullRecord(item);
 }

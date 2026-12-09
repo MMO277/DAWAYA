@@ -256,13 +256,6 @@ async function callDirectAdminKeyFallback(params: {
  return '';
 }
 
-const PERSONAL_CONTEXT_MARKERS = [
- 'ملف المريض',
- 'الأدوية الحالية',
- 'الحساسيات المسجلة',
- 'الروشتات المحفوظة',
-];
-
 export async function callServerAiProxy(params: {
  prompt: string;
  inlineImageBase64?: string;
@@ -997,7 +990,8 @@ export interface ChatMessage {
 export async function askGemini(
  question: string,
  history: ChatMessage[] = [],
- rawUserQuestion?: string
+ rawUserQuestion?: string,
+ patientContextIsPlaceholder = false
 ): Promise<string> {
  // Security: Check Rate Limit & Flood Guard
  const rateLimit = checkAiRateLimit();
@@ -1049,7 +1043,7 @@ export async function askGemini(
  // A question asked with nothing of the visitor's own around it (no history, no live web data, no
  // patient or drug context) gets the same answer for everyone, so the server may keep it. The key
  // is the visitor's question alone, never our instructions and never their data.
- const contextFree = !recentHistoryText && !webContextForAi && !PERSONAL_CONTEXT_MARKERS.some((m) => question.includes(m));
+ const contextFree = patientContextIsPlaceholder && !recentHistoryText && !webContextForAi;
 
  for (const geminiModel of ['gemini-2.5-flash', 'gemini-2.0-flash']) {
  const proxyReply = await callServerAiProxy({
