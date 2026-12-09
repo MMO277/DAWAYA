@@ -143,12 +143,31 @@ async function resolveAdminVisionKey(): Promise<string> {
  return '';
 }
 
+import {
+  canSpendAiAttempt,
+  classifyAiAttempt,
+  createAiAttemptBudget,
+  isRetryableAiAttempt,
+  spendAiAttempt,
+  shouldTryAnotherAiAttempt,
+  type AiAttemptBudget,
+  type AiAttemptOutcome,
+} from './aiRetry';
+
+let lastAiAttemptOutcome: AiAttemptOutcome | null = null;
+
+/** Why the last model attempt ended, so the caller can decide whether another one is worth it. */
+export function getLastAiAttemptOutcome(): AiAttemptOutcome | null {
+  return lastAiAttemptOutcome;
+}
+
 async function callDirectAdminKeyFallback(params: {
  sanitizedPrompt: string;
  inlineImageBase64?: string;
  mimeType?: string;
  inlineAudioBase64?: string;
  audioMimeType?: string;
+ budget: AiAttemptBudget;
 }): Promise<string> {
  const visionKey = await resolveAdminVisionKey();
  if (!visionKey) return '';
@@ -160,6 +179,8 @@ async function callDirectAdminKeyFallback(params: {
  ? ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct']
  : ['llama-3.3-70b-versatile', 'meta-llama/llama-4-scout-17b-16e-instruct'];
  for (const m of models) {
+ if (!canSpendAiAttempt(params.budget)) break;
+ spendAiAttempt(params.budget);
  try {
  const content = hasImage
  ? [
@@ -178,9 +199,18 @@ async function callDirectAdminKeyFallback(params: {
  if (r.ok) {
  const d = await r.json();
  const txt = d?.choices?.[0]?.message?.content || '';
- if (txt && String(txt).trim()) return String(txt).trim();
+ if (txt && String(txt).trim()) {
+ lastAiAttemptOutcome = 'ok';
+ return String(txt).trim();
  }
- } catch {}
+ lastAiAttemptOutcome = 'empty_answer';
+ } else {
+ lastAiAttemptOutcome = classifyAiAttempt(r.status);
+ if (!isRetryableAiAttempt(lastAiAttemptOutcome)) break;
+ }
+ } catch {
+ lastAiAttemptOutcome = 'network';
+ }
  }
  return '';
  }
@@ -232,6 +262,8 @@ async function callDirectAdminKeyFallback(params: {
  }
 
  for (const modelId of candidateModels) {
+ if (!canSpendAiAttempt(params.budget)) break;
+ spendAiAttempt(params.budget);
  try {
  const gUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent`;
  const gRes = await fetch(gUrl, {
@@ -242,7 +274,11 @@ async function callDirectAdminKeyFallback(params: {
  generationConfig: { temperature: 0.15, maxOutputTokens: 4096 },
  }),
  });
- if (!gRes.ok) continue;
+ if (!gRes.ok) {
+ lastAiAttemptOutcome = classifyAiAttempt(gRes.status);
+ if (!isRetryableAiAttempt(lastAiAttemptOutcome)) break;
+ continue;
+ }
  const gData = await gRes.json();
  const rawParts = gData?.candidates?.[0]?.content?.parts || [];
  const nonThought = rawParts.filter((p: any) => !p?.thought && typeof p?.text === 'string');
@@ -253,9 +289,13 @@ async function callDirectAdminKeyFallback(params: {
  if (outText) {
  lastAiVisionDiagnostic = `OK:${modelId}`;
  lastAiRawOutputPreview = outText.slice(0, 600);
+ lastAiAttemptOutcome = 'ok';
  return outText;
  }
- } catch {}
+ lastAiAttemptOutcome = 'empty_answer';
+ } catch {
+ lastAiAttemptOutcome = 'network';
+ }
  }
  return '';
 }
@@ -271,12 +311,17 @@ export async function callServerAiProxy(params: {
  cacheKeyQuestion?: string;
  /** True only when the prompt is our fixed instructions plus the question: no history, no patient data. */
  contextFree?: boolean;
+ /** Shared attempt allowance for the whole question, so the loops below cannot multiply the cost. */
+ budget?: AiAttemptBudget;
 }): Promise<string> {
+ const budget = params.budget || createAiAttemptBudget();
  const sanitizedPrompt = sanitizePatientPiiForAi(params.prompt).slice(0, 12000);
  if (!serverAiProxyReady) {
  await loadSharedCloudAiKey();
  }
- if (serverAiProxyReady) {
+ lastAiAttemptOutcome = null;
+ if (serverAiProxyReady && canSpendAiAttempt(budget)) {
+ spendAiAttempt(budget);
  const ctrl = new AbortController();
  const timer = setTimeout(() => ctrl.abort(), 28000);
  try {
@@ -307,25 +352,34 @@ export async function callServerAiProxy(params: {
  if (out) {
  lastAiVisionDiagnostic = `OK:${data?.model || 'gemini'}`;
  lastAiRawOutputPreview = out.slice(0, 600);
+ lastAiAttemptOutcome = 'ok';
  return out;
  }
  lastAiVisionDiagnostic = `EMPTY_MODEL_TEXT:${data?.model || ''}`;
+ lastAiAttemptOutcome = 'empty_answer';
  } else {
  const errBody = await resp.text().catch(() => '');
  lastAiVisionDiagnostic = `HTTP_${resp.status}:${errBody.slice(0, 120)}`;
+ lastAiAttemptOutcome = classifyAiAttempt(resp.status);
  }
  } catch {
  clearTimeout(timer);
+ // An aborted call already spent its 28 seconds; asking another model would spend them again.
+ lastAiAttemptOutcome = ctrl.signal.aborted ? 'timeout' : 'network';
  }
  }
 
- // Always try Admin-configured key fallback if proxy was unconfigured or returned empty/error
+ // One more try, and only when the failure could plausibly go away: a server error, a dropped
+ // connection or an empty answer. A timeout, a rate limit or a bad request stops here.
+ if (!shouldTryAnotherAiAttempt(budget, lastAiAttemptOutcome)) return '';
+ spendAiAttempt(budget);
  return await callDirectAdminKeyFallback({
  sanitizedPrompt,
  inlineImageBase64: params.inlineImageBase64,
  mimeType: params.mimeType,
  inlineAudioBase64: params.inlineAudioBase64,
  audioMimeType: params.audioMimeType,
+ budget,
  });
 }
 
@@ -1049,16 +1103,20 @@ export async function askGemini(
  // is the visitor's question alone, never our instructions and never their data.
  const contextFree = patientContextIsPlaceholder && !recentHistoryText && !webContextForAi;
 
+ const attemptBudget = createAiAttemptBudget();
  for (const geminiModel of ['gemini-2.5-flash', 'gemini-2.0-flash']) {
+ if (!canSpendAiAttempt(attemptBudget)) break;
  const proxyReply = await callServerAiProxy({
  prompt: combinedPrompt,
  model: geminiModel,
  cacheKeyQuestion: cleanUserQ,
  contextFree,
+ budget: attemptBudget,
  });
  if (isValidCloudReply(proxyReply)) {
  return sanitizeNoProfanity(cleanAssistantMarkdown(proxyReply));
  }
+ if (!isRetryableAiAttempt(getLastAiAttemptOutcome())) break;
  }
  }
 
@@ -1131,12 +1189,15 @@ export async function askGeminiWithAudio(
  recentHistoryText ? `[سياق المحادثة السابقة:\n${recentHistoryText}]\n\n`: ''
  }${audioInstruction}`;
 
+ const attemptBudget = createAiAttemptBudget();
  for (const geminiModel of ['gemini-2.5-flash', 'gemini-2.0-flash']) {
+ if (!canSpendAiAttempt(attemptBudget)) break;
  const raw = await callServerAiProxy({
  prompt: combinedPrompt,
  inlineAudioBase64: audioBase64,
  audioMimeType: audioMimeType || 'audio/webm',
  model: geminiModel,
+ budget: attemptBudget,
  });
 
  if (isValidCloudReply(raw)) {
