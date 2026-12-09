@@ -49,6 +49,12 @@ assert.ok(spokenProse.split(/\s+/).length <= 42, `long prose is cut (${spokenPro
 assert.ok(/[.؟!]$/.test(spokenProse), 'spoken prose ends on a full stop');
 assert.ok(!/\d+\./.test(spokenProse), 'no list numbering read aloud');
 
+// 6c. A red-flag sentence later in the answer is still spoken.
+const withWarning = 'ألف سلامة عليك. اشرب سوائل كتير وارتاح. خد خافض حرارة لو الحرارة عالية. لو الحرارة عدّت ٣٩ وفضلت أكتر من ٣ أيام، أو ظهر ضيق نفس، راجع الدكتور فوراً.';
+const spokenWarn = spokenReply(withWarning, true);
+assert.ok(/راجع الدكتور/.test(spokenWarn), 'the red-flag line is spoken even when it is not the opening');
+assert.ok(spokenWarn.split(/\s+/).length <= 70, 'still short with the warning');
+
 // 7. Small talk and refusals pass through untouched.
 assert.equal(spokenReply('أهلاً وسهلاً. قولي إيه اللي تعبك، أو أي دوا بتسأل عنه.', true), 'أهلاً وسهلاً. قولي إيه اللي تعبك، أو أي دوا بتسأل عنه.');
 console.log('spokenReply: all assertions passed');

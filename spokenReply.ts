@@ -111,5 +111,12 @@ export function spokenReply(written: string, isAr = true): string {
     .map((x) => x.replace(/^\d+[).]\s*/, '').trim())
     .filter(Boolean);
   const short = ss.slice(0, 2).join(' ');
-  return clip(short || raw, 40);
+  const body = clip(short || raw, 40);
+  // If the written answer carries a red-flag sentence later in the text, it is said out loud too:
+  // a short spoken answer must never drop the line that tells someone when to get help.
+  const warning = ss.find((x) => /(راجع الدكتور|راجع الطبيب|اتصل بالإسعاف|الطوارئ|طوارئ|لازم طبيب|استشر الطبيب|روح أقرب مستشفى)/.test(x));
+  if (warning && !body.includes(warning)) {
+    return `${body} ${clip(warning, 25)}`;
+  }
+  return body;
 }
