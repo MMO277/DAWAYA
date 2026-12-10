@@ -989,10 +989,6 @@ body .btn-resume {
 /* <<< theme-contrast <<< */
 
 /* Contrast residue pass (2026-12-10): surfaces that stay light in dark mode. */
-Contrast residue pass (2026-12-10). Second sweep over what the first
-   commit left behind: surfaces that stay light in dark mode, white labels on
-   mid-green fills, the sand accent on light cards, the date placeholder.
-   ══════════════════════════════════════════════════════════════════════════ */
 :root {
   --ds-badge-fill: #0E7357;   /* white on this = 5.6:1 */
   --ds-badge-red: #C2261F;    /* white on this = 5.1:1 */
@@ -1021,23 +1017,19 @@ Contrast residue pass (2026-12-10). Second sweep over what the first
 /* 3. White labels on mid-green / red fills (4.43:1 and under). Only badges,
       pills and elements that state white text inline are touched, so fills
       that carry dark text keep their shade. */
-[class*="badge"][style*="rgb(19, 136, 102)"],
-[class*="badge"][style*="rgb(13, 148, 136)"],
-[class*="badge"][style*="rgb(5, 150, 105)"],
-[class*="badge"][style*="rgb(16, 185, 129)"],
-[class*="pill"][style*="rgb(19, 136, 102)"],
-[class*="pill"][style*="rgb(13, 148, 136)"],
-[class*="pill"][style*="rgb(5, 150, 105)"],
-[class*="pill"][style*="rgb(16, 185, 129)"],
-[style*="color: rgb(255, 255, 255)"][style*="rgb(19, 136, 102)"],
-[style*="color: rgb(255, 255, 255)"][style*="rgb(13, 148, 136)"],
-[style*="color: rgb(255, 255, 255)"][style*="rgb(5, 150, 105)"],
-[style*="color: rgb(255, 255, 255)"][style*="rgb(16, 185, 129)"],
-[style*="color: #fff"][style*="rgb(19, 136, 102)"],
-[style*="color: #fff"][style*="rgb(13, 148, 136)"],
-[style*="color: #fff"][style*="rgb(5, 150, 105)"],
-[style*="color: #fff"][style*="rgb(16, 185, 129)"] {
-  background-color: var(--ds-badge-fill) !important;
+[style*="background: rgb(19, 136, 102)"][style*="color: rgb(255, 255, 255)"],
+[style*="background: rgb(13, 148, 136)"][style*="color: rgb(255, 255, 255)"],
+[style*="background: rgb(5, 150, 105)"][style*="color: rgb(255, 255, 255)"],
+[style*="background: rgb(16, 185, 129)"][style*="color: rgb(255, 255, 255)"],
+[style*="background-color: rgb(19, 136, 102)"][style*="color: rgb(255, 255, 255)"],
+[style*="background-color: rgb(13, 148, 136)"][style*="color: rgb(255, 255, 255)"],
+[style*="background-color: rgb(5, 150, 105)"][style*="color: rgb(255, 255, 255)"],
+[style*="background-color: rgb(16, 185, 129)"][style*="color: rgb(255, 255, 255)"],
+[style*="background: rgb(19, 136, 102)"][style*="color: #fff"],
+[style*="background: rgb(13, 148, 136)"][style*="color: #fff"],
+[style*="background: rgb(5, 150, 105)"][style*="color: #fff"],
+[style*="background: rgb(16, 185, 129)"][style*="color: #fff"] {
+  background-color: #0E7357 !important;
 }
 [class*="badge"][style*="rgb(239, 68, 68)"],
 [class*="pill"][style*="rgb(239, 68, 68)"],
@@ -1088,7 +1080,8 @@ Contrast residue pass (2026-12-10). Second sweep over what the first
 }
 
 /* 10. Red fills written as rgb, with white labels (3.76:1) */
-[style*="rgb(239, 68, 68)"] { background-color: var(--ds-badge-red) !important; }
+[style*="background: rgb(239, 68, 68)"],
+[style*="background-color: rgb(239, 68, 68)"] { background-color: #C2261F !important; }
 
 /* 11. Active chip: white on #10b981 was 2.54:1 in dark */
 [data-theme="dark"] .chip.active-chip,
@@ -1133,12 +1126,6 @@ Contrast residue pass (2026-12-10). Second sweep over what the first
   color: #ffffff !important;
 }
 
-/* 16. "Added to cart" state: the green fill is stripped by a later rule, so the
-      white label sat on the white card. A deeper selector restores the fill. */
-div.dawaya-med-card-v3 div button[style*="rgb(19, 136, 102)"] {
-  background-color: var(--ds-badge-fill) !important;
-  color: #ffffff !important;
-}
 
 /* 17. Passport pill badge: pale cyan label on a pale cyan pill in light mode */
 :root:not([data-theme="dark"]) .dawaya-pill-badge {
@@ -1155,12 +1142,19 @@ div.dawaya-med-card-v3 div button[style*="rgb(19, 136, 102)"] {
       deepen the fill and flip the label to white (5.82:1) */
 span[style*="background: rgb(19, 136, 102)"][style*="color: rgb(15, 23, 42)"],
 div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
-  background-color: var(--ds-badge-fill) !important;
+  background-color: #0E7357 !important;
   color: #ffffff !important;
 }
 
-/* 20. Added-to-cart label: its green fill is stripped by a later rule, so the
-      white label sat on white. Give the label the brand ink instead. */
-div.dawaya-med-card-v3 div button[style*="rgb(19, 136, 102)"] {
-  color: var(--ds-brand-ink) !important;
+/* 21. Cost saver pill: the label kept its dark green on the darkened pill */
+[data-theme="dark"] .cost-saving-pill,
+[data-theme="dark"] .cost-saving-pill span,
+[data-theme="dark"] .cost-saving-pill strong {
+  color: #DCFCE7 !important;
+}
+
+/* 22. Lavender cards stay lavender in dark mode, so their light text vanished */
+[data-theme="dark"] [style*="background: rgb(245, 243, 255)"],
+[data-theme="dark"] [style*="background-color: rgb(245, 243, 255)"] {
+  background-color: var(--ds-tint) !important;
 }
