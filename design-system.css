@@ -1106,12 +1106,12 @@ Contrast residue pass (2026-12-10). Second sweep over what the first
   background-color: var(--ds-surface) !important;
 }
 
-/* 13. Stepper buttons whose white fill is mapped to the dark surface but whose
-      label is inline black: black on #0D1F38 was 1.27:1. */
-[data-theme="dark"] [style*="background: rgb(255, 255, 255)"][style*="color: rgb(0, 0, 0)"],
-[data-theme="dark"] [style*="background-color: rgb(255, 255, 255)"][style*="color: rgb(0, 0, 0)"],
-[data-theme="dark"] [style*="background: #fff"][style*="color: #000"],
-[data-theme="dark"] [style*="background: #ffffff"][style*="color: #000000"] {
+/* 13. Buttons whose white fill is mapped to the dark surface keep a black label
+      from their own CSS: black on #0D1F38 was 1.27:1. */
+[data-theme="dark"] [style*="background: rgb(255, 255, 255)"],
+[data-theme="dark"] [style*="background-color: rgb(255, 255, 255)"],
+[data-theme="dark"] [style*="background: #ffffff"],
+[data-theme="dark"] [style*="background: #fff"] {
   color: var(--ds-ink) !important;
 }
 
