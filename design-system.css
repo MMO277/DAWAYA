@@ -28,6 +28,23 @@
   --ds-amber-bg: #FBF4E4;
   --ds-amber-line: #E4C77C;
 
+  /* ---- text roles -------------------------------------------------------
+     Every text colour resolves through one of these, so a screen never has to
+     know which theme is running. Ratios are WCAG against white / canvas. */
+  --ds-muted-ink: #4A5C6E;   /* secondary text        6.5:1 */
+  --ds-brand-ink: #0A7C5A;   /* brand text and links  5.2:1 */
+  --ds-on-brand: #FFFFFF;    /* text on a brand fill  5.2:1 */
+  --ds-link: #0A6B7C;        /* links, info text      6.2:1 */
+  --ds-teal-ink: #0A6B7C;
+  --ds-blue-ink: #075985;
+  --ds-violet-ink: #6D28D9;
+  --ds-pink-ink: #9D174D;
+  --ds-sand-ink: #5F5D2E;
+  --ds-danger-fill: #B3261E;
+  --ds-danger-ink: #B3261E;
+  --ds-info-tint: #EAF4F6;
+  --ds-sand-tint: #F4F4E4;
+
   /* ---- spacing scale: 4 8 12 16 24 32 ---- */
   --ds-s1: 4px;
   --ds-s2: 8px;
@@ -76,6 +93,69 @@
   --ai-triage-chip-bg: #FFFFFF;
 }
 
+/* Dark theme. Same token names, dark values: nothing below needs a dark-only
+   rule, because every rule already reads a token. Ratios are WCAG against the
+   dark card (#0D1F38). */
+[data-theme="dark"] {
+  --ds-navy: #0A1729;
+  --ds-ink: #F8FAFC;         /* 18.1:1 */
+  --ds-body: #E2E8F0;        /* 15.4:1 */
+  --ds-muted: #94A3B8;       /*  7.4:1 */
+  --ds-muted-ink: #94A3B8;
+  --ds-line: #243B5E;
+  --ds-line-2: #2E4A72;
+  --ds-surface: #0D1F38;
+  --ds-canvas: #07111E;
+  --ds-tint: #132742;
+  --ds-brand: #0F766E;       /* fill behind white text, 5.5:1 */
+  --ds-brand-dark: #0B5F58;
+  --ds-brand-ink: #6EE7B7;   /* brand text, 12.4:1 */
+  --ds-brand-tint: #0F2B22;
+  --ds-on-brand: #FFFFFF;
+  --ds-sand: #D2D1A3;
+  --ds-sand-ink: #E8E7C4;
+  --ds-sand-tint: #26261A;
+  --ds-danger: #FCA5A5;      /* 10.0:1 */
+  --ds-danger-ink: #FCA5A5;
+  --ds-danger-fill: #B3261E;
+  --ds-danger-tint: #3A1A1A;
+  --ds-amber: #FCD34D;       /* 13.1:1 */
+  --ds-amber-bg: #3A2A0A;
+  --ds-amber-line: #7A5200;
+  --ds-link: #7DD3FC;        /* 11.4:1 */
+  --ds-teal-ink: #5EEAD4;
+  --ds-blue-ink: #7DD3FC;
+  --ds-violet-ink: #C4B5FD;
+  --ds-pink-ink: #F9A8D4;
+  --ds-info-tint: #0D2438;
+  --ds-e1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ds-e2: 0 6px 18px rgba(0, 0, 0, 0.5);
+
+  /* legacy aliases: the older screens read these directly */
+  --navy: #0A1729;
+  --ink: #F8FAFC;
+  --muted: #94A3B8;
+  --line: #243B5E;
+  --tint: #132742;
+  --teal: #0F766E;
+  --teal-dark: #34D399;
+  --blue: #7DD3FC;
+  --light-cyan: #7DD3FC;
+  --warn-bg: #3A2A0A;
+  --warn-line: #7A5200;
+  --danger: #FCA5A5;
+  --ok: #34D399;
+  --white: #FFFFFF;
+  --bg: #07111E;
+  --card-bg: #0D1F38;
+  --ai-text: #E2E8F0;
+  --ai-text-strong: #F8FAFC;
+  --ai-card-bg: #0D1F38;
+  --ai-card-line: #243B5E;
+  --ai-triage-bg: #0D2438;
+  --ai-triage-chip-bg: #132742;
+}
+
 /* ---------------------------------------------------------------- base ---- */
 body {
   background: var(--ds-canvas);
@@ -91,7 +171,7 @@ h2 { font-size: var(--ds-t-h2); font-weight: 600; }
 h3 { font-size: var(--ds-t-h3); font-weight: 600; }
 h4 { font-size: var(--ds-t-sub); font-weight: 600; }
 p { line-height: 1.75; }
-a { color: var(--ds-brand); text-underline-offset: 2px; }
+a { color: var(--ds-brand-ink); text-underline-offset: 2px; }
 .small { font-size: var(--ds-t-sub); }
 .muted { color: var(--ds-muted); }
 :focus-visible { outline: 2px solid var(--ds-brand); outline-offset: 2px; border-radius: var(--ds-r-xs); }
@@ -159,7 +239,7 @@ header.top .nav a.on { color: #fff; border-bottom-color: var(--ds-sand); }
 .btn.ghost:hover { background: var(--ds-tint); border-color: var(--ds-line-2); }
 .btn.light { background: transparent; border-color: rgba(255, 255, 255, 0.55); color: #fff; }
 .btn.light:hover { background: rgba(255, 255, 255, 0.1); }
-.btn.danger { background: var(--ds-danger); border-color: var(--ds-danger); color: #fff; }
+.btn.danger { background: var(--ds-danger-fill); border-color: var(--ds-danger-fill); color: #fff; }
 .btn.small { min-height: 34px; padding: 5px var(--ds-s3); font-size: var(--ds-t-meta); }
 .btn:disabled { opacity: 0.45; }
 
@@ -215,7 +295,7 @@ header.top .nav a.on { color: #fff; border-bottom-color: var(--ds-sand); }
   font-weight: 500;
   line-height: 1.6;
 }
-.badge.approved { background: var(--ds-brand-tint); border-color: #C9E3D7; color: var(--ds-brand-dark); }
+.badge.approved { background: var(--ds-brand-tint); border-color: var(--ds-line); color: var(--ds-brand-ink); }
 .badge.pending_review { background: var(--ds-amber-bg); border-color: var(--ds-amber-line); color: var(--ds-amber); }
 
 /* ------------------------------------------------------------ inputs ---- */
@@ -228,7 +308,7 @@ input, select, textarea {
   color: var(--ds-ink);
   font-size: var(--ds-t-sub);
 }
-input::placeholder, textarea::placeholder { color: #93A3B4; }
+input::placeholder, textarea::placeholder { color: var(--ds-muted-ink); }
 input:focus, select:focus, textarea:focus { border-color: var(--ds-brand); outline: none; box-shadow: 0 0 0 3px var(--ds-brand-tint); }
 
 /* --------------------------------------------------- notes and alerts ---- */
@@ -241,7 +321,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--ds-brand); outli
   font-size: var(--ds-t-sub);
   line-height: 1.7;
 }
-.notice.tip { background: var(--ds-brand-tint); border-color: #C9E3D7; border-inline-start-color: var(--ds-brand); }
+.notice.tip { background: var(--ds-brand-tint); border-color: var(--ds-line); border-inline-start-color: var(--ds-brand); }
 .alert {
   background: var(--ds-amber-bg);
   border: 1px solid var(--ds-amber-line);
@@ -289,11 +369,11 @@ input:focus, select:focus, textarea:focus { border-color: var(--ds-brand); outli
 }
 .dawaya-dock-item { color: var(--ds-muted); font-size: 0.7rem; font-weight: 500; border-radius: var(--ds-r-sm); gap: 2px; }
 .dawaya-dock-item:hover { color: var(--ds-ink); background: var(--ds-tint); }
-.dawaya-dock-item.active { color: var(--ds-brand); font-weight: 600; }
+.dawaya-dock-item.active { color: var(--ds-brand-ink); font-weight: 600; }
 .dawaya-dock-item.active::after { display: none; }
 .dawaya-dock-scan-circle { background: var(--ds-brand); box-shadow: none; }
 .dawaya-dock-scan-label { color: var(--ds-muted); font-weight: 500; }
-.dawaya-dock-center-scan.active .dawaya-dock-scan-label { color: var(--ds-brand); font-weight: 600; }
+.dawaya-dock-center-scan.active .dawaya-dock-scan-label { color: var(--ds-brand-ink); font-weight: 600; }
 
 /* the floating family-care shortcut used to sit on top of the composer;
    it now lives in the app bar, so the strip is gone. */
@@ -332,7 +412,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--ds-brand); outli
 .ds-disclosure {
   display: flex; align-items: center; gap: 6px; width: 100%; min-height: 40px;
   padding: 0; border: 0; border-top: 1px solid var(--ds-line); background: none;
-  font: inherit; font-size: var(--ds-t-sub); font-weight: 500; color: var(--ds-brand);
+  font: inherit; font-size: var(--ds-t-sub); font-weight: 500; color: var(--ds-brand-ink);
   cursor: pointer; text-align: start;
 }
 .ds-disclosure .chev { margin-inline-start: auto; color: var(--ds-muted); }
@@ -401,12 +481,12 @@ input:focus, select:focus, textarea:focus { border-color: var(--ds-brand); outli
 .ds-answer:first-child { padding-top: 0; border-top: 0; }
 .ds-answer--warn .ds-prose { color: var(--ds-amber); }
 .ds-answer-head { display: flex; align-items: center; gap: var(--ds-s2); }
-.ds-avatar { width: 28px; height: 28px; border-radius: 999px; background: var(--ds-brand-tint); color: var(--ds-brand); display: grid; place-items: center; flex: 0 0 auto; }
+.ds-avatar { width: 28px; height: 28px; border-radius: 999px; background: var(--ds-brand-tint); color: var(--ds-brand-ink); display: grid; place-items: center; flex: 0 0 auto; }
 .ds-who { display: grid; gap: 0; min-width: 0; }
 .ds-who-name { font-size: var(--ds-t-sub); font-weight: 600; color: var(--ds-ink); line-height: 1.4; }
 .ds-linkbtn {
   margin-inline-start: auto; display: inline-flex; align-items: center; gap: 5px;
-  font: inherit; font-size: var(--ds-t-meta); font-weight: 500; color: var(--ds-brand);
+  font: inherit; font-size: var(--ds-t-meta); font-weight: 500; color: var(--ds-brand-ink);
   background: none; border: 0; padding: 6px 8px; border-radius: var(--ds-r-xs); cursor: pointer; white-space: nowrap;
 }
 .ds-linkbtn:hover { background: var(--ds-brand-tint); }
@@ -556,28 +636,27 @@ header.top .dawaya-v2-tab-icon svg { width: 20px; height: 20px; opacity: 0.9; }
 /* contrast pass: measured on the built app at 390px against WCAG AA */
 .pro-metric-item span { color: rgba(255, 255, 255, 0.75) !important; }
 footer .muted, footer .small, footer p { color: rgba(255, 255, 255, 0.72) !important; }
-.bento-badge { color: #16233a !important; background: #f1f4f8 !important; border-color: #e3e8ef !important; }
-.btn:not(.ghost):not(.light):not(.danger) { background: #0a6b4e !important; border-color: #0a6b4e !important; }
-.btn:not(.ghost):not(.light):not(.danger):hover { background: #085a41 !important; border-color: #085a41 !important; }
-.dawaya-dock-item span { color: #16233a !important; }
-.dawaya-dock-item.active span { color: #0a6b4e !important; }
+.bento-badge { color: var(--ds-ink) !important; background: var(--ds-tint) !important; border-color: var(--ds-line) !important; }
+.btn:not(.ghost):not(.light):not(.danger) { background: var(--ds-brand) !important; border-color: var(--ds-brand) !important; }
+.btn:not(.ghost):not(.light):not(.danger):hover { background: var(--ds-brand-dark) !important; border-color: var(--ds-brand-dark) !important; }
+.dawaya-dock-item span { color: var(--ds-ink) !important; }
+.dawaya-dock-item.active span { color: var(--ds-brand-ink) !important; }
 
 /* medicines: mode switch */
-.pro-mode-switch-btn { color: #16233a !important; background: #ffffff !important; border: 1px solid #e3e8ef !important; border-radius: 8px !important; font-weight: 500 !important; }
-.pro-mode-switch-btn.active-patient, .pro-mode-switch-btn.active-doctor { background: #0d1f38 !important; color: #ffffff !important; border-color: #0d1f38 !important; }
-.pro-mode-sub { color: #5b6b80 !important; }
-.pro-mode-sub { color: #4a5768 !important; }
+.pro-mode-switch-btn { color: var(--ds-ink) !important; background: var(--ds-surface) !important; border: 1px solid var(--ds-line) !important; border-radius: 8px !important; font-weight: 500 !important; }
+.pro-mode-switch-btn.active-patient, .pro-mode-switch-btn.active-doctor { background: var(--ds-navy) !important; color: #ffffff !important; border-color: var(--ds-navy) !important; }
+.pro-mode-sub { color: var(--ds-muted-ink) !important; }
 .btn.small:not(.ghost):not(.light) { color: #ffffff !important; }
 .btn:not(.ghost):not(.light) { color: #ffffff !important; }
 /* No !important: a button that sets its own colour inline (the availability alert, for example)
    must be able to. Specificity already beats the base .btn colour. */
-.btn.ghost { color: #0a6b4e; }
-.gc-filter-btn.active { background: #0d1f38 !important; color: #ffffff !important; border-color: #0d1f38 !important; }
-.gc-card-subtitle { color: #4a5768 !important; }
+.btn.ghost { color: var(--ds-brand-ink); }
+.gc-filter-btn.active { background: var(--ds-navy) !important; color: #ffffff !important; border-color: var(--ds-navy) !important; }
+.gc-card-subtitle { color: var(--ds-muted-ink) !important; }
 
 /* Form controls inherit the system accent */
 input[type="checkbox"], input[type="radio"], progress {
-  accent-color: #0a6b4e;
+  accent-color: var(--ds-brand);
 }
 
 /* Floating assistant + emergency stack: compact, and clear of the bottom dock */
@@ -684,3 +763,227 @@ body .btn-resume {
 .ms-scenario-grid {
   padding-bottom: calc(110px + env(safe-area-inset-bottom)) !important;
 }
+
+/* ── Inline literal colours ────────────────────────────────────────────────
+   Screens still set colours inline. React writes those as rgb(r, g, b), so a
+   plain rule cannot reach them by hex; the block below maps every literal the
+   source uses onto a theme token. It lives here, at the end of the last
+   stylesheet, so it has the final word. Regenerate with:
+       node scripts/themeContrast.mjs
+   The colours themselves are in the token blocks above.                     */
+/* >>> theme-contrast: generated by scripts/themeContrast.mjs — do not edit by hand >>> */
+/* 146 text literals, 84 surface literals, 7 gradients in the screens. */
+/* Light mode: accent text that fails on a light surface. */
+[style*="color: rgb(0, 139, 153)"] { color: var(--ds-teal-ink) !important; }
+[style*="color: rgb(0, 151, 167)"] { color: var(--ds-teal-ink) !important; }
+[style*="color: rgb(2, 132, 199)"] { color: var(--ds-link) !important; }
+[style*="color: rgb(5, 150, 105)"] { color: var(--ds-brand-ink) !important; }
+[style*="color: rgb(8, 145, 178)"] { color: var(--ds-teal-ink) !important; }
+[style*="color: rgb(13, 148, 136)"] { color: var(--ds-teal-ink) !important; }
+[style*="color: rgb(16, 185, 129)"] { color: var(--ds-brand-ink) !important; }
+[style*="color: rgb(19, 136, 102)"] { color: var(--ds-brand-ink) !important; }
+[style*="color: rgb(20, 184, 166)"] { color: var(--ds-teal-ink) !important; }
+[style*="color: rgb(22, 163, 74)"] { color: var(--ds-brand-ink) !important; }
+[style*="color: rgb(29, 209, 161)"] { color: var(--ds-brand-ink) !important; }
+[style*="color: rgb(36, 200, 184)"] { color: var(--ds-teal-ink) !important; }
+[style*="color: rgb(46, 204, 113)"] { color: var(--ds-brand-ink) !important; }
+[style*="color: rgb(52, 211, 153)"] { color: var(--ds-brand-ink) !important; }
+[style*="color: rgb(100, 116, 139)"] { color: var(--ds-muted-ink) !important; }
+[style*="color: rgb(117, 117, 117)"] { color: var(--ds-muted-ink) !important; }
+[style*="color: rgb(139, 92, 246)"] { color: var(--ds-violet-ink) !important; }
+[style*="color: rgb(148, 163, 184)"] { color: var(--ds-muted-ink) !important; }
+[style*="color: rgb(155, 89, 182)"] { color: var(--ds-violet-ink) !important; }
+[style*="color: rgb(159, 180, 196)"] { color: var(--ds-muted-ink) !important; }
+[style*="color: rgb(167, 139, 250)"] { color: var(--ds-violet-ink) !important; }
+[style*="color: rgb(168, 85, 247)"] { color: var(--ds-violet-ink) !important; }
+[style*="color: rgb(170, 170, 170)"] { color: var(--ds-muted-ink) !important; }
+[style*="color: rgb(217, 119, 6)"] { color: var(--ds-amber) !important; }
+[style*="color: rgb(219, 39, 119)"] { color: var(--ds-pink-ink) !important; }
+[style*="color: rgb(220, 38, 38)"] { color: var(--ds-danger) !important; }
+[style*="color: rgb(225, 29, 72)"] { color: var(--ds-danger) !important; }
+[style*="color: rgb(239, 68, 68)"] { color: var(--ds-danger) !important; }
+[style*="color: rgb(245, 124, 0)"] { color: var(--ds-amber) !important; }
+[style*="color: rgb(245, 158, 11)"] { color: var(--ds-amber) !important; }
+[style*="color: rgb(249, 115, 22)"] { color: var(--ds-amber) !important; }
+[style*="color: rgb(255, 107, 107)"] { color: var(--ds-danger) !important; }
+[style*="color: rgb(255, 159, 67)"] { color: var(--ds-amber) !important; }
+
+/* Dark mode: text that was written for a light surface. */
+[data-theme="dark"] [style*="color: rgb(0, 0, 0)"] { color: var(--ds-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(0, 139, 153)"] { color: var(--ds-teal-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(0, 151, 167)"] { color: var(--ds-teal-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(2, 132, 199)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(3, 105, 161)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(4, 16, 24)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(4, 47, 46)"] { color: var(--ds-teal-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(4, 120, 87)"] { color: var(--ds-brand-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(5, 46, 22)"] { color: var(--ds-brand-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(5, 150, 105)"] { color: var(--ds-brand-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(6, 21, 34)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(6, 78, 59)"] { color: var(--ds-brand-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(6, 95, 70)"] { color: var(--ds-brand-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(7, 25, 35)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(7, 89, 133)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(8, 27, 38)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(8, 145, 178)"] { color: var(--ds-teal-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(10, 107, 78)"] { color: var(--ds-brand-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(11, 37, 53)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(11, 59, 51)"] { color: var(--ds-teal-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(11, 60, 93)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(12, 74, 110)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(13, 31, 56)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(13, 148, 136)"] { color: var(--ds-teal-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(14, 116, 144)"] { color: var(--ds-teal-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(15, 23, 42)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(15, 43, 61)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(15, 110, 82)"] { color: var(--ds-brand-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(15, 118, 89)"] { color: var(--ds-brand-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(15, 118, 110)"] { color: var(--ds-teal-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(16, 30, 54)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(17, 94, 89)"] { color: var(--ds-teal-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(19, 78, 74)"] { color: var(--ds-teal-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(19, 136, 102)"] { color: var(--ds-brand-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(20, 83, 45)"] { color: var(--ds-brand-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(21, 94, 117)"] { color: var(--ds-teal-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(21, 128, 61)"] { color: var(--ds-brand-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(22, 35, 58)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(22, 101, 52)"] { color: var(--ds-brand-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(29, 78, 216)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(30, 41, 59)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(30, 58, 138)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(30, 64, 175)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(37, 99, 235)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(46, 125, 50)"] { color: var(--ds-brand-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(51, 65, 85)"] { color: var(--ds-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(63, 63, 14)"] { color: var(--ds-sand-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(71, 85, 105)"] { color: var(--ds-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(75, 85, 99)"] { color: var(--ds-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(79, 70, 229)"] { color: var(--ds-link) !important; }
+[data-theme="dark"] [style*="color: rgb(82, 107, 130)"] { color: var(--ds-muted-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(90, 107, 128)"] { color: var(--ds-muted-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(91, 33, 182)"] { color: var(--ds-violet-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(91, 107, 128)"] { color: var(--ds-muted-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(100, 116, 139)"] { color: var(--ds-muted-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(107, 33, 168)"] { color: var(--ds-violet-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(109, 40, 217)"] { color: var(--ds-violet-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(113, 63, 18)"] { color: var(--ds-amber) !important; }
+[data-theme="dark"] [style*="color: rgb(117, 117, 117)"] { color: var(--ds-muted-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(120, 53, 15)"] { color: var(--ds-amber) !important; }
+[data-theme="dark"] [style*="color: rgb(124, 58, 237)"] { color: var(--ds-violet-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(127, 29, 29)"] { color: var(--ds-danger) !important; }
+[data-theme="dark"] [style*="color: rgb(131, 24, 67)"] { color: var(--ds-pink-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(133, 77, 14)"] { color: var(--ds-amber) !important; }
+[data-theme="dark"] [style*="color: rgb(134, 25, 143)"] { color: var(--ds-pink-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(139, 92, 246)"] { color: var(--ds-violet-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(146, 64, 14)"] { color: var(--ds-amber) !important; }
+[data-theme="dark"] [style*="color: rgb(153, 27, 27)"] { color: var(--ds-danger) !important; }
+[data-theme="dark"] [style*="color: rgb(154, 52, 18)"] { color: var(--ds-danger) !important; }
+[data-theme="dark"] [style*="color: rgb(155, 89, 182)"] { color: var(--ds-violet-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(157, 23, 77)"] { color: var(--ds-pink-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(159, 18, 57)"] { color: var(--ds-pink-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(168, 85, 247)"] { color: var(--ds-violet-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(180, 83, 9)"] { color: var(--ds-amber) !important; }
+[data-theme="dark"] [style*="color: rgb(185, 28, 28)"] { color: var(--ds-danger) !important; }
+[data-theme="dark"] [style*="color: rgb(190, 18, 60)"] { color: var(--ds-danger) !important; }
+[data-theme="dark"] [style*="color: rgb(192, 57, 43)"] { color: var(--ds-danger) !important; }
+[data-theme="dark"] [style*="color: rgb(194, 65, 12)"] { color: var(--ds-danger) !important; }
+[data-theme="dark"] [style*="color: rgb(211, 47, 47)"] { color: var(--ds-danger) !important; }
+[data-theme="dark"] [style*="color: rgb(219, 39, 119)"] { color: var(--ds-pink-ink) !important; }
+[data-theme="dark"] [style*="color: rgb(220, 38, 38)"] { color: var(--ds-danger) !important; }
+[data-theme="dark"] [style*="color: rgb(225, 29, 72)"] { color: var(--ds-danger) !important; }
+[data-theme="dark"] [style*="color: rgb(239, 68, 68)"] { color: var(--ds-danger) !important; }
+
+/* Dark mode: light surfaces (and light gradients) become dark surfaces. */
+[data-theme="dark"] [style*="background: rgb(0, 191, 208)"],
+[data-theme="dark"] [style*="background-color: rgb(0, 191, 208)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(16, 185, 129)"],
+[data-theme="dark"] [style*="background-color: rgb(16, 185, 129)"] { background-color: var(--ds-brand-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(20, 184, 166)"],
+[data-theme="dark"] [style*="background-color: rgb(20, 184, 166)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(56, 189, 248)"],
+[data-theme="dark"] [style*="background-color: rgb(56, 189, 248)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(56, 189, 248)"],
+[data-theme="dark"] [style*="background-color: rgb(56, 189, 248)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(167, 243, 208)"],
+[data-theme="dark"] [style*="background-color: rgb(167, 243, 208)"] { background-color: var(--ds-brand-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(204, 251, 241)"],
+[data-theme="dark"] [style*="background-color: rgb(204, 251, 241)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(207, 210, 157)"],
+[data-theme="dark"] [style*="background-color: rgb(207, 210, 157)"] { background-color: var(--ds-sand-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(209, 250, 229)"],
+[data-theme="dark"] [style*="background-color: rgb(209, 250, 229)"] { background-color: var(--ds-brand-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(210, 209, 163)"],
+[data-theme="dark"] [style*="background-color: rgb(210, 209, 163)"] { background-color: var(--ds-sand-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(219, 234, 254)"],
+[data-theme="dark"] [style*="background-color: rgb(219, 234, 254)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(220, 252, 231)"],
+[data-theme="dark"] [style*="background-color: rgb(220, 252, 231)"] { background-color: var(--ds-brand-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(224, 242, 254)"],
+[data-theme="dark"] [style*="background-color: rgb(224, 242, 254)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(224, 247, 250)"],
+[data-theme="dark"] [style*="background-color: rgb(224, 247, 250)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(226, 232, 240)"],
+[data-theme="dark"] [style*="background-color: rgb(226, 232, 240)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(227, 232, 239)"],
+[data-theme="dark"] [style*="background-color: rgb(227, 232, 239)"] { background-color: var(--ds-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(230, 242, 238)"],
+[data-theme="dark"] [style*="background-color: rgb(230, 242, 238)"] { background-color: var(--ds-brand-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(236, 253, 245)"],
+[data-theme="dark"] [style*="background-color: rgb(236, 253, 245)"] { background-color: var(--ds-brand-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(236, 254, 255)"],
+[data-theme="dark"] [style*="background-color: rgb(236, 254, 255)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(238, 250, 246)"],
+[data-theme="dark"] [style*="background-color: rgb(238, 250, 246)"] { background-color: var(--ds-brand-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(239, 246, 255)"],
+[data-theme="dark"] [style*="background-color: rgb(239, 246, 255)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(240, 249, 255)"],
+[data-theme="dark"] [style*="background-color: rgb(240, 249, 255)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(240, 253, 244)"],
+[data-theme="dark"] [style*="background-color: rgb(240, 253, 244)"] { background-color: var(--ds-brand-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(240, 253, 249)"],
+[data-theme="dark"] [style*="background-color: rgb(240, 253, 249)"] { background-color: var(--ds-brand-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(240, 253, 250)"],
+[data-theme="dark"] [style*="background-color: rgb(240, 253, 250)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(241, 244, 248)"],
+[data-theme="dark"] [style*="background-color: rgb(241, 244, 248)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(241, 245, 249)"],
+[data-theme="dark"] [style*="background-color: rgb(241, 245, 249)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(243, 232, 255)"],
+[data-theme="dark"] [style*="background-color: rgb(243, 232, 255)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(245, 158, 11)"],
+[data-theme="dark"] [style*="background-color: rgb(245, 158, 11)"] { background-color: var(--ds-amber-bg) !important; }
+[data-theme="dark"] [style*="background: rgb(248, 250, 252)"],
+[data-theme="dark"] [style*="background-color: rgb(248, 250, 252)"] { background-color: var(--ds-info-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(250, 250, 250)"],
+[data-theme="dark"] [style*="background-color: rgb(250, 250, 250)"] { background-color: var(--ds-surface) !important; }
+[data-theme="dark"] [style*="background: rgb(251, 191, 36)"],
+[data-theme="dark"] [style*="background-color: rgb(251, 191, 36)"] { background-color: var(--ds-amber-bg) !important; }
+[data-theme="dark"] [style*="background: rgb(253, 230, 138)"],
+[data-theme="dark"] [style*="background-color: rgb(253, 230, 138)"] { background-color: var(--ds-sand-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(253, 242, 248)"],
+[data-theme="dark"] [style*="background-color: rgb(253, 242, 248)"] { background-color: var(--ds-danger-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(254, 226, 226)"],
+[data-theme="dark"] [style*="background-color: rgb(254, 226, 226)"] { background-color: var(--ds-danger-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(254, 240, 138)"],
+[data-theme="dark"] [style*="background-color: rgb(254, 240, 138)"] { background-color: var(--ds-sand-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(254, 242, 242)"],
+[data-theme="dark"] [style*="background-color: rgb(254, 242, 242)"] { background-color: var(--ds-danger-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(254, 243, 199)"],
+[data-theme="dark"] [style*="background-color: rgb(254, 243, 199)"] { background-color: var(--ds-sand-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(255, 228, 230)"],
+[data-theme="dark"] [style*="background-color: rgb(255, 228, 230)"] { background-color: var(--ds-danger-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(255, 255, 255)"],
+[data-theme="dark"] [style*="background-color: rgb(255, 255, 255)"] { background-color: var(--ds-surface) !important; }
+[data-theme="dark"] [style*="background: rgb(255, 241, 242)"],
+[data-theme="dark"] [style*="background-color: rgb(255, 241, 242)"] { background-color: var(--ds-danger-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(255, 245, 245)"],
+[data-theme="dark"] [style*="background-color: rgb(255, 245, 245)"] { background-color: var(--ds-danger-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(255, 247, 237)"],
+[data-theme="dark"] [style*="background-color: rgb(255, 247, 237)"] { background-color: var(--ds-amber-bg) !important; }
+[data-theme="dark"] [style*="background: rgb(255, 247, 247)"],
+[data-theme="dark"] [style*="background-color: rgb(255, 247, 247)"] { background-color: var(--ds-danger-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(255, 251, 235)"],
+[data-theme="dark"] [style*="background-color: rgb(255, 251, 235)"] { background-color: var(--ds-sand-tint) !important; }
+[data-theme="dark"] [style*="background: rgb(255, 255, 255)"],
+[data-theme="dark"] [style*="background-color: rgb(255, 255, 255)"] { background-color: var(--ds-surface) !important; }
+/* <<< theme-contrast <<< */
