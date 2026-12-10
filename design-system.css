@@ -1069,3 +1069,31 @@ Contrast residue pass (2026-12-10). Second sweep over what the first
 [class*="pill"][style*="#EF4444"] {
   background-color: var(--ds-badge-red) !important;
 }
+
+/* 8. Ghost buttons carrying a dark-panel colour (sand or white) inline now sit
+      on white cards in light mode: give them the brand ink instead. */
+:root:not([data-theme="dark"]) .btn.ghost[style*="color: rgb(207, 210, 157)"],
+:root:not([data-theme="dark"]) .btn.ghost[style*="color: rgb(255, 255, 255)"],
+:root:not([data-theme="dark"]) .btn.ghost[style*="color: #cfd29d"],
+:root:not([data-theme="dark"]) .btn.ghost[style*="color: #fff"],
+:root:not([data-theme="dark"]) .btn.ghost[style*="color: #ffffff"] {
+  color: var(--ds-brand-ink) !important;
+  border-color: var(--ds-line-2) !important;
+}
+
+/* 9. White labels on white buttons inside light cards */
+:root:not([data-theme="dark"]) .dawaya-med-card-v3 button span[style*="color: rgb(255, 255, 255)"],
+:root:not([data-theme="dark"]) section.card > div > button[style*="color: rgb(255, 255, 255)"] {
+  color: var(--ds-brand-ink) !important;
+}
+
+/* 10. Red fills written as rgb, with white labels (3.76:1) */
+[style*="rgb(239, 68, 68)"] { background-color: var(--ds-badge-red) !important; }
+
+/* 11. Active chip: white on #10b981 was 2.54:1 in dark */
+[data-theme="dark"] .chip.active-chip,
+[data-theme="dark"] .active-chip {
+  background-color: #0E7357 !important;
+  border-color: #0E7357 !important;
+  color: #ffffff !important;
+}

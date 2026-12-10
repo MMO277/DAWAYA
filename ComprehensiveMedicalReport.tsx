@@ -253,7 +253,7 @@ export default function ComprehensiveMedicalReport() {
         {/* Document Official Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', borderBottom: '2.5px solid #0D1F38', paddingBottom: '18px', marginBottom: '22px'}}>
           <div>
-            <DawayaLogo />
+            <DawayaLogo variant="mono" />
             <div style={{ fontSize: '0.78rem', color: '#475569', marginTop: '4px', fontWeight: 800 }}>
               {isAr
                 ? 'منصة الرعاية الصحية والأمان الدوائي الرقمية في مصر • DAWAYA Health'
