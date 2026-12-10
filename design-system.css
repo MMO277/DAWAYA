@@ -987,3 +987,34 @@ body .btn-resume {
 [data-theme="dark"] [style*="background: rgb(255, 255, 255)"],
 [data-theme="dark"] [style*="background-color: rgb(255, 255, 255)"] { background-color: var(--ds-surface) !important; }
 /* <<< theme-contrast <<< */
+
+/* Contrast residue pass (2026-12-10): surfaces that stay light in dark mode. */
+Contrast residue pass (2026-12-10). Second sweep over what the first
+   commit left behind: surfaces that stay light in dark mode, white labels on
+   mid-green fills, the sand accent on light cards, the date placeholder.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --ds-badge-fill: #0E7357;   /* white on this = 5.6:1 */
+  --ds-badge-red: #C2261F;    /* white on this = 5.1:1 */
+}
+
+/* 1. Option buttons: .opt is filled with var(--white), which stays #ffffff
+      in dark mode, so the ink token painted white on white. */
+[data-theme="dark"] .opt {
+  background: var(--ds-surface) !important;
+  color: var(--ds-ink) !important;
+  border-color: var(--ds-line) !important;
+}
+[data-theme="dark"] .opt.right { background: #0C3A2B !important; border-color: #1E7A56 !important; color: #D7F7E8 !important; }
+[data-theme="dark"] .opt.bad { background: #3A1418 !important; border-color: #8B2A2A !important; color: #FFE0DE !important; }
+[data-theme="dark"] .opt:hover:not(:disabled) { border-color: var(--ds-brand) !important; }
+
+/* 2. Inline translucent-white panels that stay light in dark mode */
+[data-theme="dark"] [style*="rgba(255, 255, 255, 0.8)"],
+[data-theme="dark"] [style*="rgba(255,255,255,0.8)"],
+[data-theme="dark"] [style*="rgba(255, 255, 255, 0.85)"],
+[data-theme="dark"] [style*="rgba(255, 255, 255, 0.9)"],
+[data-theme="dark"] [style*="rgba(255, 255, 255, 0.92)"] {
+  background-color: var(--ds-tint) !important;
+}
+
