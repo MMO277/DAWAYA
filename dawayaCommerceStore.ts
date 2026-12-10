@@ -559,7 +559,12 @@ export function getCommerceState(): DawayaCommerceState {
         memoryState = {
           ...base,
           ...parsed,
-          featureFlags: { ...base.featureFlags, ...(parsed.featureFlags || {}) },
+          // Feature flags never come from this device's cache. An old cache keeps a
+          // switch on forever for a guest, who cannot read commerceConfig/global and
+          // so never sees the stored value. They always start from the built-in
+          // defaults; startCommerceRealtimeSync sets the stored values for a
+          // signed-in user.
+          featureFlags: base.featureFlags,
           salesSettings: { ...DEFAULT_SALES_SETTINGS, ...(parsed.salesSettings || {}) },
         };
         // An empty or missing collection is a valid state: never leave a list as
