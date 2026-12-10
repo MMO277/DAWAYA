@@ -100,8 +100,8 @@ export default function AccountPage() {
  } else {
  notify(
  isAr
- ? 'اتحفظوا على الجهاز ده بس، ومعرفتش أحفظهم على حسابك. جرّب تاني.'
- : 'Saved on this device only; saving them to your account failed. Try again.',
+ ? 'مقدرتش أحفظ بياناتك على حسابك، فاتحفظت على الجهاز ده بس. جرّب تاني.'
+ : 'Could not save to your account, so this is kept on this device only. Try again.',
  true
  );
  }
@@ -165,17 +165,17 @@ export default function AccountPage() {
  {(toast || errorMsg) && (
  <div
  style={{
- position: 'fixed',
- bottom: '84px',
- left: '50%',
- transform: 'translateX(-50%)',
- zIndex: 9999,
+ position: 'sticky',
+            top: '10px',
+            zIndex: 40,
  background: errorMsg ? '#991B1B': '#065F46',
  color: '#FFFFFF',
  padding: '10px 18px',
  borderRadius: '12px',
  fontWeight: 800,
  fontSize: '0.84rem',
+            lineHeight: 1.6,
+            textAlign: 'center',
  boxShadow: '0 10px 28px rgba(0,0,0,0.28)',
  }}
  >
