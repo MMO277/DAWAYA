@@ -2331,7 +2331,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <NavLink
           to="/"
           end
-          className={({ isActive }) => `dawaya-dock-item${isActive ? 'active': ''}`}
+          className={({ isActive }) => `dawaya-dock-item${isActive ? ' active' : ''}`}
         >
           <NavHomeVectorIcon size={21} />
           <span>{tr(lang, 'الرئيسية', 'Home', 'Accueil', 'Inicio')}</span>
@@ -2340,7 +2340,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <NavLink
           to="/medicines"
           className={({ isActive }) =>
-            `dawaya-dock-item${isActive || pathname.startsWith('/medicine/') ? 'active': ''}`
+            `dawaya-dock-item${isActive || pathname.startsWith('/medicine/') ? ' active' : ''}`
           }
         >
           <NavCapsuleVectorIcon size={21} />
@@ -2359,7 +2359,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
         <NavLink
           to="/scan"
-          className={({ isActive }) => `dawaya-dock-center-scan${isActive ? 'active': ''}`}
+          className={({ isActive }) => `dawaya-dock-center-scan${isActive ? ' active' : ''}`}
           title={tr(lang, 'مسح الباركود والروشتة', 'Scan Barcode & Rx')}
         >
           <span className="dawaya-dock-scan-circle">
@@ -2370,7 +2370,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
         <NavLink
           to="/patient-dashboard"
-          className={({ isActive }) => `dawaya-dock-item${isActive ? 'active': ''}`}
+          className={({ isActive }) => `dawaya-dock-item${isActive ? ' active' : ''}`}
         >
           <NavDashboardVectorIcon size={20} />
           <span>{tr(lang, 'لوحة المريض', 'Hub', 'Patient', 'Panel')}</span>
@@ -2378,7 +2378,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
         <NavLink
           to="/clinics"
-          className={({ isActive }) => `dawaya-dock-item${isActive ? 'active': ''}`}
+          className={({ isActive }) => `dawaya-dock-item${isActive ? ' active' : ''}`}
         >
           <svg width="20"height="20"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round"aria-hidden="true">
             <rect x="3"y="4"width="18"height="17"rx="3"/>

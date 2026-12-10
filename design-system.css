@@ -1158,3 +1158,36 @@ div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
 [data-theme="dark"] [style*="background-color: rgb(245, 243, 255)"] {
   background-color: var(--ds-tint) !important;
 }
+
+/* --------------------------------------------------------------- dock geometry ----
+   Seven fixed cells so a long label cannot push its neighbours, one line per label,
+   and no movement when the active item changes. The scan cell stays slightly wider
+   than the others so the 48px circle keeps its size. */
+.dawaya-floating-bottom-dock {
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr)
+    minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) !important;
+  align-items: center;
+}
+.dawaya-floating-bottom-dock .dawaya-dock-item {
+  min-width: 0;
+  height: 100%;
+  justify-content: center;
+  transform: none !important;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.dawaya-dock-item > span,
+.dawaya-dock-scan-label {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.15;
+}
+@media (max-width: 380px) {
+  .dawaya-floating-bottom-dock .dawaya-dock-item,
+  .dawaya-floating-bottom-dock .dawaya-dock-center-scan {
+    font-size: 0.62rem !important;
+  }
+}
