@@ -349,14 +349,54 @@ input:focus, select:focus, textarea:focus { border-color: var(--ds-brand); outli
 .chatform button { min-height: 44px; }
 
 /* --------------------------------------------------------------- dock ---- */
+/* Frosted glass in two recipes: a milky bar for the light theme, smoked glass for the
+   dark one. The same white bar on the dark theme reads as a hole punched in the page,
+   so every value the bar paints is a token and the two themes set their own.
+   Label colours live at the end of this file, where they can outrank the older
+   !important label rules; geometry stays exactly as it is below. */
 .dawaya-floating-bottom-dock {
-  background: var(--ds-surface);
-  border: 1px solid var(--ds-line);
-  border-top: 1px solid var(--ds-line);
+  --dock-fill-top: rgba(255, 255, 255, 0.26);
+  --dock-fill-bottom: rgba(252, 254, 255, 0.38);
+  --dock-line: rgba(16, 30, 54, 0.16);
+  --dock-highlight: rgba(255, 255, 255, 0.95);
+  --dock-blur: 24px;
+  --dock-saturate: 185%;
+  --dock-lift: 0 -10px 30px rgba(16, 30, 54, 0.16);
+  --dock-solid: #FFFFFF;
+  --dock-label: #0B1116;
+  --dock-label-soft: #0B1116;
+  --dock-label-active: #04211A;
+  --dock-sos: #330603;
+  --dock-hover-tint: rgba(16, 30, 54, 0.10);
+  --dock-active-tint: rgba(10, 124, 90, 0.16);
+  /* the active cell lifts itself off the pane, which is also what keeps its darker
+     green label above AA when the page behind the bar is dark */
+  --dock-active-lift: rgba(255, 255, 255, 0.20);
+  --dock-scan-halo: rgba(255, 255, 255, 0.10);
+  /* A thin pane cannot promise a background, so each label carries its own: a tight
+     white halo that only shows where the page behind is dark. */
+  --dock-text-shadow: 0 0 1px rgba(255, 255, 255, 0.95), 0 0 2px rgba(255, 255, 255, 0.8);
+  --dock-icon-glow: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.7));
+  /* structural pieces a variant can reshape without touching the rule below */
+  --dock-line-top: var(--dock-line);
+  --dock-sheen: transparent;
+  /* a variant whose pane is too clear for near-black labels can lay a soft shelf
+     under the label row only, leaving the top of the bar see-through */
+  --dock-shelf: transparent;
+  --dock-box: inset 0 1px 0 var(--dock-highlight), var(--dock-lift);
+  /* the dashboard glyph draws its bars in a fixed navy, so the dock re-points them at
+     the pane itself: light bars cut out of a dark box, dark bars out of a light one */
+  --dock-glyph-cut: #FFFFFF;
+
+  background: linear-gradient(180deg, var(--dock-sheen), transparent 45%),
+              linear-gradient(0deg, var(--dock-shelf), transparent 40%),
+              linear-gradient(180deg, var(--dock-fill-top), var(--dock-fill-bottom));
+  border: 1px solid var(--dock-line);
+  border-top-color: var(--dock-line-top);
   border-radius: var(--ds-r-lg) var(--ds-r-lg) 0 0;
-  box-shadow: 0 -1px 0 var(--ds-line);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  box-shadow: var(--dock-box);
+  backdrop-filter: blur(var(--dock-blur)) saturate(var(--dock-saturate));
+  -webkit-backdrop-filter: blur(var(--dock-blur)) saturate(var(--dock-saturate));
   height: 60px;
   bottom: 0;
   width: 100%;
@@ -367,13 +407,40 @@ input:focus, select:focus, textarea:focus { border-color: var(--ds-brand); outli
   padding: 0 var(--ds-s2);
   grid-template-columns: repeat(5, 1fr);
 }
-.dawaya-dock-item { color: var(--ds-muted); font-size: 0.7rem; font-weight: 500; border-radius: var(--ds-r-sm); gap: 2px; }
-.dawaya-dock-item:hover { color: var(--ds-ink); background: var(--ds-tint); }
-.dawaya-dock-item.active { color: var(--ds-brand-ink); font-weight: 600; }
+[data-theme="dark"] .dawaya-floating-bottom-dock {
+  --dock-fill-top: rgba(18, 36, 60, 0.26);
+  --dock-fill-bottom: rgba(8, 20, 38, 0.34);
+  --dock-line: rgba(255, 255, 255, 0.14);
+  --dock-highlight: rgba(255, 255, 255, 0.18);
+  --dock-lift: 0 -10px 30px rgba(0, 0, 0, 0.55);
+  --dock-solid: #0D1F38;
+  --dock-label: #FFFFFF;
+  --dock-label-soft: #EAF1F8;
+  --dock-label-active: #A7F3D0;
+  --dock-sos: #FCA5A5;
+  --dock-hover-tint: rgba(255, 255, 255, 0.10);
+  --dock-active-tint: rgba(110, 231, 183, 0.16);
+  --dock-active-lift: rgba(255, 255, 255, 0.05);
+  --dock-scan-halo: rgba(10, 22, 40, 0.16);
+  --dock-text-shadow: 0 0 1px rgba(2, 8, 18, 0.9), 0 0 5px rgba(2, 8, 18, 0.75);
+  --dock-icon-glow: drop-shadow(0 0 1px rgba(2, 8, 18, 0.9)) drop-shadow(0 0 3px rgba(2, 8, 18, 0.7));
+  --dock-glyph-cut: #0D1F38;
+}
+
+.dawaya-dock-item { color: var(--dock-label-soft); font-size: 0.7rem; font-weight: 500; border-radius: var(--ds-r-sm); gap: 2px; }
+.dawaya-dock-item:hover { color: var(--dock-label); background: var(--dock-hover-tint); }
+.dawaya-dock-item.active { color: var(--dock-label-active); background: linear-gradient(180deg, var(--dock-active-lift), rgba(255, 255, 255, 0.08)), var(--dock-active-tint); font-weight: 600; }
 .dawaya-dock-item.active::after { display: none; }
-.dawaya-dock-scan-circle { background: var(--ds-brand); box-shadow: none; }
-.dawaya-dock-scan-label { color: var(--ds-muted); font-weight: 500; }
-.dawaya-dock-center-scan.active .dawaya-dock-scan-label { color: var(--ds-brand-ink); font-weight: 600; }
+.dawaya-dock-scan-circle { background: var(--ds-brand); box-shadow: 0 6px 16px rgba(7, 92, 66, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+/* The dashboard glyph is a filled rounded square with its three bars hard-coded to
+   the navy ink, so on a dark box the bars disappear into it. Inside the dock the bars
+   take the pane's cut colour instead, which keeps the box and its bars apart in both
+   themes and in every variant. */
+.dawaya-floating-bottom-dock .dawaya-dock-item svg rect[fill="#0D1F38"] {
+  fill: var(--dock-glyph-cut);
+}
+.dawaya-dock-scan-label { color: var(--dock-label-soft); font-weight: 500; }
+.dawaya-dock-center-scan.active .dawaya-dock-scan-label { color: var(--dock-label-active); font-weight: 600; }
 
 /* the floating family-care shortcut used to sit on top of the composer;
    it now lives in the app bar, so the strip is gone. */
@@ -1189,5 +1256,235 @@ div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
   .dawaya-floating-bottom-dock .dawaya-dock-item,
   .dawaya-floating-bottom-dock .dawaya-dock-center-scan {
     font-size: 0.62rem !important;
+  }
+}
+
+/* ------------------------------------------------------- dock: glass details ----
+   Label colours sit here, after the older !important label rules, because the bar now
+   paints over whatever is behind it: the ratios are measured against the composite
+   fill, worst case being the light bar over the dark footer. */
+.dawaya-floating-bottom-dock .dawaya-dock-item span,
+.dawaya-floating-bottom-dock .dawaya-dock-scan-label {
+  color: var(--dock-label-soft) !important;
+  text-shadow: var(--dock-text-shadow);
+}
+.dawaya-floating-bottom-dock .dawaya-dock-item.active span,
+.dawaya-floating-bottom-dock .dawaya-dock-center-scan.active .dawaya-dock-scan-label {
+  color: var(--dock-label-active) !important;
+}
+.dawaya-floating-bottom-dock .dawaya-dock-item-sos,
+.dawaya-floating-bottom-dock .dawaya-dock-item-sos span {
+  color: var(--dock-sos) !important;
+}
+
+/* Icons are strokes, so they cannot take a text shadow: the same halo as a drop shadow. */
+.dawaya-floating-bottom-dock .dawaya-dock-item svg {
+  filter: var(--dock-icon-glow);
+}
+
+/* The scan circle stands proud of the bar, so it gets its own, stronger pane of glass
+   underneath it. The negative index keeps that pane above the bar's fill and below
+   the circle, which leaves the circle reading as a raised button. */
+.dawaya-dock-center-scan { position: relative; }
+.dawaya-dock-center-scan::before {
+  content: "";
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  width: 82px;
+  height: 82px;
+  margin-left: -41px;
+  border-radius: 50%;
+  background: var(--dock-scan-halo);
+  backdrop-filter: blur(calc(var(--dock-blur) * 1.9)) saturate(calc(var(--dock-saturate) + 20%));
+  -webkit-backdrop-filter: blur(calc(var(--dock-blur) * 1.9)) saturate(calc(var(--dock-saturate) + 20%));
+  -webkit-mask-image: radial-gradient(closest-side, #000 42%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(closest-side, #000 42%, rgba(0, 0, 0, 0) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* No backdrop-filter, or a reader who asked for less transparency: the bar goes solid
+   instead of turning into a washed-out strip of text on page content. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dawaya-floating-bottom-dock {
+    background: var(--dock-solid);
+    border-color: var(--ds-line);
+  }
+  .dawaya-dock-center-scan::before { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dawaya-floating-bottom-dock {
+    background: var(--dock-solid);
+    border-color: var(--ds-line);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .dawaya-dock-center-scan::before { display: none; }
+}
+
+/* ---------------------------------------- dock v3: floating glass capsule ----
+   A capsule inset from the viewport edges, fully rounded, dark glass in both
+   themes so it reads the same over a page or a photo. Icons only: every label
+   stays in the DOM and is hidden visually, so each destination keeps its name.
+   The centre destination is a raised circle sitting proud of the capsule. */
+.dawaya-floating-bottom-dock {
+  --dock-fill: rgba(10, 15, 24, 0.74);
+  --dock-fill-2: rgba(5, 9, 16, 0.78);
+  --dock-line: rgba(255, 255, 255, 0.18);
+  --dock-icon: rgba(255, 255, 255, 0.88);
+  --dock-icon-active: #6EE7B7;
+  --dock-icon-sos: #FF8A8A;
+  --dock-blur: 24px;
+  --dock-saturate: 165%;
+  --dock-glyph-cut: #0D1F38;
+
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: auto;
+  height: 78px;
+  padding: 0 4px;
+  transform: none;
+  border: 1px solid var(--dock-line);
+  border-radius: 39px;
+  background: linear-gradient(180deg, var(--dock-fill), var(--dock-fill-2));
+  box-shadow: 0 18px 36px rgba(4, 10, 18, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(var(--dock-blur)) saturate(var(--dock-saturate));
+  -webkit-backdrop-filter: blur(var(--dock-blur)) saturate(var(--dock-saturate));
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: center;
+  gap: 0;
+  overflow: visible;
+  z-index: 9050;
+}
+[data-theme="dark"] .dawaya-floating-bottom-dock {
+  --dock-fill: rgba(8, 13, 22, 0.70);
+  --dock-fill-2: rgba(4, 8, 15, 0.74);
+  --dock-line: rgba(255, 255, 255, 0.14);
+}
+
+/* one icon per cell, no text */
+.dawaya-floating-bottom-dock .dawaya-dock-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  height: 100%;
+  min-width: 0;
+  padding: 0 0 11px;
+  border: 0;
+  border-radius: 30px;
+  background: transparent;
+  color: var(--dock-icon);
+  font: inherit;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+.dawaya-floating-bottom-dock .dawaya-dock-item:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.09);
+  transform: none;
+}
+.dawaya-floating-bottom-dock .dawaya-dock-item.active {
+  color: var(--dock-icon-active);
+  background: transparent;
+  transform: none;
+}
+.dawaya-floating-bottom-dock .dawaya-dock-item.active::after { display: none; }
+.dawaya-floating-bottom-dock .dawaya-dock-item svg { color: inherit; }
+.dawaya-floating-bottom-dock .dawaya-dock-item-sos { color: var(--dock-icon-sos); }
+.dawaya-floating-bottom-dock .dawaya-dock-item-sos:hover { color: #FEE2E2; }
+/* the older emergency rules colour this item from the retired token set */
+.dawaya-floating-bottom-dock .dawaya-dock-item-sos,
+.dawaya-floating-bottom-dock .dawaya-dock-item-sos span {
+  color: var(--dock-icon-sos) !important;
+}
+/* icons are strokes and used to carry a text-shadow stand-in; the dark glass makes it fuzz */
+.dawaya-floating-bottom-dock .dawaya-dock-item svg,
+.dawaya-floating-bottom-dock .dawaya-dock-scan-circle svg {
+  filter: none;
+}
+
+/* the labels stay for screen readers and for the accessible name, nothing more */
+/* the label row: one tight line, no wrap, muted white under the glyph */
+.dawaya-floating-bottom-dock .dawaya-dock-item > span,
+.dawaya-floating-bottom-dock .dawaya-dock-scan-label {
+  display: block !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  clip-path: none !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  font-size: 9px !important;
+  line-height: 1.15 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.1px !important;
+  color: rgba(255, 255, 255, 0.74) !important;
+  text-shadow: none !important;
+  text-align: center;
+}
+.dawaya-floating-bottom-dock .dawaya-dock-item:hover > span { color: #FFFFFF !important; }
+.dawaya-floating-bottom-dock .dawaya-dock-item.active > span,
+.dawaya-floating-bottom-dock .dawaya-dock-center-scan.active .dawaya-dock-scan-label {
+  color: var(--dock-icon-active) !important;
+}
+.dawaya-floating-bottom-dock .dawaya-dock-item-sos > span { color: rgba(255, 255, 255, 0.74) !important; }
+
+/* centre: a raised dark circle; its label keeps the same baseline as the rest */
+.dawaya-floating-bottom-dock .dawaya-dock-center-scan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 0 0 11px;
+  color: var(--dock-icon-active);
+  transform: none;
+}
+.dawaya-floating-bottom-dock .dawaya-dock-center-scan:hover { transform: none; }
+.dawaya-floating-bottom-dock .dawaya-dock-center-scan::before { display: none; }
+.dawaya-floating-bottom-dock .dawaya-dock-scan-circle {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(20, 32, 46, 0.94), rgba(7, 14, 23, 0.96));
+  border: 1px solid rgba(110, 231, 183, 0.42);
+  box-shadow: 0 10px 22px rgba(3, 8, 14, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  transform: translateX(-50%);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.dawaya-floating-bottom-dock .dawaya-dock-center-scan:hover .dawaya-dock-scan-circle {
+  border-color: rgba(255, 255, 255, 0.34);
+}
+.dawaya-floating-bottom-dock .dawaya-dock-center-scan.active .dawaya-dock-scan-circle {
+  border-color: var(--dock-icon-active);
+  box-shadow: 0 10px 22px rgba(3, 8, 14, 0.55), 0 0 0 3px rgba(110, 231, 183, 0.20);
+}
+
+/* no blur support, or the reader asked for less transparency: a solid capsule */
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  .dawaya-floating-bottom-dock { background: #0D1622; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dawaya-floating-bottom-dock {
+    background: #0D1622;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }

@@ -2331,6 +2331,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <NavLink
           to="/"
           end
+          aria-label={tr(lang, 'الرئيسية', 'Home', 'Accueil', 'Inicio')}
           className={({ isActive }) => `dawaya-dock-item${isActive ? ' active' : ''}`}
         >
           <NavHomeVectorIcon size={21} />
@@ -2339,6 +2340,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
         <NavLink
           to="/medicines"
+          aria-label={tr(lang, 'الأدوية', 'Drugs', 'Médicaments', 'Fármacos')}
           className={({ isActive }) =>
             `dawaya-dock-item${isActive || pathname.startsWith('/medicine/') ? ' active' : ''}`
           }
@@ -2360,6 +2362,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <NavLink
           to="/scan"
           className={({ isActive }) => `dawaya-dock-center-scan${isActive ? ' active' : ''}`}
+          aria-label={tr(lang, 'الماسح', 'Scan', 'Scanner', 'Escanear')}
           title={tr(lang, 'مسح الباركود والروشتة', 'Scan Barcode & Rx')}
         >
           <span className="dawaya-dock-scan-circle">
@@ -2370,14 +2373,16 @@ export default function Layout({ children }: { children: ReactNode }) {
 
         <NavLink
           to="/patient-dashboard"
+          aria-label={tr(lang, 'لوحة المريض', 'Patient hub', 'Panel patient', 'Panel del paciente')}
           className={({ isActive }) => `dawaya-dock-item${isActive ? ' active' : ''}`}
         >
           <NavDashboardVectorIcon size={20} />
-          <span>{tr(lang, 'لوحة المريض', 'Hub', 'Patient', 'Panel')}</span>
+          <span>{tr(lang, 'لوحة', 'Hub', 'Panel', 'Panel')}</span>
         </NavLink>
 
         <NavLink
           to="/clinics"
+          aria-label={tr(lang, 'العيادات', 'Clinics', 'Cliniques', 'Clínicas')}
           className={({ isActive }) => `dawaya-dock-item${isActive ? ' active' : ''}`}
         >
           <svg width="20"height="20"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round"aria-hidden="true">
