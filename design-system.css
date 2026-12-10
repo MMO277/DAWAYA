@@ -1139,3 +1139,28 @@ div.dawaya-med-card-v3 div button[style*="rgb(19, 136, 102)"] {
   background-color: var(--ds-badge-fill) !important;
   color: #ffffff !important;
 }
+
+/* 17. Passport pill badge: pale cyan label on a pale cyan pill in light mode */
+:root:not([data-theme="dark"]) .dawaya-pill-badge {
+  color: var(--ds-teal-ink) !important;
+}
+
+/* 18. Cost saver: the savings pill keeps its light green fill in dark mode,
+      so the light figure sat on it at 1.05:1 */
+[data-theme="dark"] .cost-saving-pill {
+  background-color: #0C3A2B !important;
+}
+
+/* 19. Brand-green fills carrying dark navy labels (3.76:1 and 4.03:1):
+      deepen the fill and flip the label to white (5.82:1) */
+span[style*="background: rgb(19, 136, 102)"][style*="color: rgb(15, 23, 42)"],
+div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
+  background-color: var(--ds-badge-fill) !important;
+  color: #ffffff !important;
+}
+
+/* 20. Added-to-cart label: its green fill is stripped by a later rule, so the
+      white label sat on white. Give the label the brand ink instead. */
+div.dawaya-med-card-v3 div button[style*="rgb(19, 136, 102)"] {
+  color: var(--ds-brand-ink) !important;
+}
