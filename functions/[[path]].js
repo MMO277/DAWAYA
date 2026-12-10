@@ -127,6 +127,23 @@ export async function onRequest(context) {
 
   const loadShell = () => env.ASSETS.fetch(new URL('/index.html', url.origin));
 
+  // ---- /medicines-index: the static crawl path into 26,597 medicine pages ----
+  // These are real HTML files in public/, but Pages answers /medicines-index.html
+  // with a 308 to the extensionless URL, and the extensionless URL is not an
+  // asset, so without this block the request falls through to the app shell.
+  const indexMatch = /^\/medicines-index(?:-(\d+))?$/.exec(path);
+  if (indexMatch && !privateRoute) {
+    const pageNumber = indexMatch[1];
+    const inRange = !pageNumber || (Number(pageNumber) >= 1 && Number(pageNumber) <= 40);
+    if (inRange) {
+      const assetPath = pageNumber ? `/medicines-index-${Number(pageNumber)}.html` : '/medicines-index.html';
+      const page = await env.ASSETS.fetch(new URL(assetPath, origin));
+      if (page.ok) {
+        return new Response(isHead ? null : await page.text(), { status: 200, headers });
+      }
+    }
+  }
+
   // ---- /medicine/<id>: the page every medicine URL in the sitemap needs ----
   const medicineMatch = /^\/medicine\/([^/]+)$/.exec(path);
   if (medicineMatch && !privateRoute) {
