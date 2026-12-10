@@ -490,7 +490,9 @@ export function createInitialCommerceState(): DawayaCommerceState {
   return {
     featureFlags: {
       unifiedPharmacyPrices: false,
-      shoppingAndCartEnabled: true,
+      // Guests cannot read commerceConfig/global (rules: signed-in only), so this
+      // default is what the public sees. Keep it in step with the stored switch.
+      shoppingAndCartEnabled: false,
       mandatoryContactAutoReveal: true,
       unitRetailEnabled: true,
       retailMarkupEnabled: true,
