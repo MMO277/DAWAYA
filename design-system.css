@@ -1097,3 +1097,41 @@ Contrast residue pass (2026-12-10). Second sweep over what the first
   border-color: #0E7357 !important;
   color: #ffffff !important;
 }
+
+/* 12. Inline fills written with the --white token: that token stays #ffffff in
+      dark mode, so the block kept a white fill under lightened text
+      (the schedule poster tile). */
+[data-theme="dark"] [style*="background: var(--white)"],
+[data-theme="dark"] [style*="background-color: var(--white)"] {
+  background-color: var(--ds-surface) !important;
+}
+
+/* 13. Stepper buttons whose white fill is mapped to the dark surface but whose
+      label is inline black: black on #0D1F38 was 1.27:1. */
+[data-theme="dark"] [style*="background: rgb(255, 255, 255)"][style*="color: rgb(0, 0, 0)"],
+[data-theme="dark"] [style*="background-color: rgb(255, 255, 255)"][style*="color: rgb(0, 0, 0)"],
+[data-theme="dark"] [style*="background: #fff"][style*="color: #000"],
+[data-theme="dark"] [style*="background: #ffffff"][style*="color: #000000"] {
+  color: var(--ds-ink) !important;
+}
+
+/* 14. Same translucent-white panels at lower opacities (dose card at 0.75) */
+[data-theme="dark"] [style*="rgba(255, 255, 255, 0.7)"],
+[data-theme="dark"] [style*="rgba(255, 255, 255, 0.72)"],
+[data-theme="dark"] [style*="rgba(255, 255, 255, 0.75)"],
+[data-theme="dark"] [style*="rgba(255, 255, 255, 0.78)"] {
+  background-color: var(--ds-tint) !important;
+}
+
+/* 15. Light mode buttons whose label is inline white and whose fill is either
+      missing (added-to-cart state) or stripped by a later rule. */
+:root:not([data-theme="dark"]) .dawaya-med-card-v3 button[style*="color: rgb(255, 255, 255)"]:not([style*="background"]) {
+  background: var(--ds-brand) !important;
+  border-color: var(--ds-brand) !important;
+  color: #ffffff !important;
+}
+:root:not([data-theme="dark"]) section.card > div > button[style*="background: rgb(13, 148, 136)"] {
+  background: var(--ds-brand) !important;
+  border-color: var(--ds-brand) !important;
+  color: #ffffff !important;
+}
