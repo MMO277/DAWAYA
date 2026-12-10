@@ -1135,3 +1135,10 @@ Contrast residue pass (2026-12-10). Second sweep over what the first
   border-color: var(--ds-brand) !important;
   color: #ffffff !important;
 }
+
+/* 16. "Added to cart" state: the green fill is stripped by a later rule, so the
+      white label sat on the white card. A deeper selector restores the fill. */
+div.dawaya-med-card-v3 div button[style*="rgb(19, 136, 102)"] {
+  background-color: var(--ds-badge-fill) !important;
+  color: #ffffff !important;
+}
