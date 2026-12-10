@@ -1082,8 +1082,8 @@ Contrast residue pass (2026-12-10). Second sweep over what the first
 }
 
 /* 9. White labels on white buttons inside light cards */
-:root:not([data-theme="dark"]) .dawaya-med-card-v3 button span[style*="color: rgb(255, 255, 255)"],
-:root:not([data-theme="dark"]) section.card > div > button[style*="color: rgb(255, 255, 255)"] {
+:root:not([data-theme="dark"]) .dawaya-med-card-v3 button:not([style*="background"]) span[style*="color: rgb(255, 255, 255)"],
+:root:not([data-theme="dark"]) section.card > div > button[style*="color: rgb(255, 255, 255)"]:not([style*="background"]) {
   color: var(--ds-brand-ink) !important;
 }
 
