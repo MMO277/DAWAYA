@@ -318,7 +318,7 @@ export default function DawayaLogo({
           }}
         >
           <span style={{ color: primaryTextColor, letterSpacing: '1.2px'}}>DAWAYA</span>
-          <span style={{ color: '#D2D1A3', fontWeight: 700 }}>|</span>
+          <span style={{ color: arTextColor, fontWeight: 700 }}>|</span>
           <span style={{ color: arTextColor }}>دوايا</span>
         </div>
         {showTagline && (
