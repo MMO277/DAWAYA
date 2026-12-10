@@ -47,8 +47,10 @@ export default function AccountPage() {
  const [savingPass, setSavingPass] = useState(false);
  const [toast, setToast] = useState('');
  const [errorMsg, setErrorMsg] = useState('');
+ const [noticeTarget, setNoticeTarget] = useState<'profile' | 'password'>('profile');
 
- const notify = (msg: string, isErr = false) => {
+ const notify = (msg: string, isErr = false, target: 'profile' | 'password' = 'profile') => {
+ setNoticeTarget(target);
  if (isErr) {
  setErrorMsg(msg);
  setToast('');
@@ -61,6 +63,28 @@ export default function AccountPage() {
  setErrorMsg('');
  }, 4200);
  };
+
+ const notifyPass = (msg: string, isErr = false) => notify(msg, isErr, 'password');
+
+ const noticeBox = (target: 'profile' | 'password') =>
+ (toast || errorMsg) && noticeTarget === target ? (
+ <div
+ role="status"
+ aria-live="polite"
+ style={{
+ background: errorMsg ? '#991B1B': '#065F46',
+ color: '#FFFFFF',
+ padding: '10px 14px',
+ borderRadius: '12px',
+ fontWeight: 800,
+ fontSize: '0.84rem',
+ lineHeight: 1.6,
+ textAlign: 'center',
+ }}
+ >
+ {errorMsg || toast}
+ </div>
+ ) : null;
 
  const isPasswordProvider = Boolean(
  user?.providerData?.some((p) => p?.providerId === 'password')
@@ -115,11 +139,11 @@ export default function AccountPage() {
 
  const handleUpdatePassword = async () => {
  if (!auth?.currentUser || !auth.currentUser.email) {
- notify(isAr ? 'يرجى تسجيل الدخول أولاً.': 'Please sign in first.', true);
+ notifyPass(isAr ? 'يرجى تسجيل الدخول أولاً.': 'Please sign in first.', true);
  return;
  }
  if (!currentPassword || newPassword.length < 6) {
- notify(
+ notifyPass(
  isAr
  ? 'أدخل كلمة المرور الحالية وكلمة مرور جديدة (6 أحرف على الأقل).'
  : 'Enter your current password and a new password (min 6 characters).',
@@ -134,13 +158,13 @@ export default function AccountPage() {
  await updatePassword(auth.currentUser, newPassword);
  setCurrentPassword('');
  setNewPassword('');
- notify(isAr ? 'تم تحديث كلمة المرور بنجاح ': 'Password updated successfully ');
+ notifyPass(isAr ? 'تم تحديث كلمة المرور بنجاح ': 'Password updated successfully ');
  } catch (err: any) {
  const code = String(err?.code || '');
  if (code.includes('wrong-password') || code.includes('invalid-credential')) {
- notify(isAr ? 'كلمة المرور الحالية غير صحيحة.': 'Current password is incorrect.', true);
+ notifyPass(isAr ? 'كلمة المرور الحالية غير صحيحة.': 'Current password is incorrect.', true);
  } else {
- notify(err?.message || (isAr ? 'تعذر تحديث كلمة المرور — جرب إرسال رابط التعيين على الإيميل.': 'Could not update password.'), true);
+ notifyPass(err?.message || (isAr ? 'تعذر تحديث كلمة المرور — جرب إرسال رابط التعيين على الإيميل.': 'Could not update password.'), true);
  }
  } finally {
  setSavingPass(false);
@@ -149,39 +173,19 @@ export default function AccountPage() {
 
  const handleSendResetEmail = async () => {
  if (!auth || !user?.email) {
- notify(isAr ? 'لا يوجد بريد إلكتروني مرتبط بهذا الحساب.': 'No email associated with this account.', true);
+ notifyPass(isAr ? 'لا يوجد بريد إلكتروني مرتبط بهذا الحساب.': 'No email associated with this account.', true);
  return;
  }
  try {
  await sendPasswordResetEmail(auth, user.email);
- notify(isAr ? `تم إرسال رابط تعيين كلمة المرور إلى ${user.email} `: `Password reset link sent to ${user.email} `);
+ notifyPass(isAr ? `تم إرسال رابط تعيين كلمة المرور إلى ${user.email} `: `Password reset link sent to ${user.email} `);
  } catch (err) {
- notify((err as Error)?.message || (isAr ? 'تعذر إرسال رابط التعيين حالياً.': 'Failed to send reset link.'), true);
+ notifyPass((err as Error)?.message || (isAr ? 'تعذر إرسال رابط التعيين حالياً.': 'Failed to send reset link.'), true);
  }
  };
 
  return (
  <main className="wrap narrow"dir={isAr ? 'rtl': 'ltr'} style={{ paddingBlock: '20px 80px', maxWidth: '640px', marginInline: 'auto', display: 'grid', gap: '16px'}}>
- {(toast || errorMsg) && (
- <div
- style={{
- position: 'sticky',
-            top: '10px',
-            zIndex: 40,
- background: errorMsg ? '#991B1B': '#065F46',
- color: '#FFFFFF',
- padding: '10px 18px',
- borderRadius: '12px',
- fontWeight: 800,
- fontSize: '0.84rem',
-            lineHeight: 1.6,
-            textAlign: 'center',
- boxShadow: '0 10px 28px rgba(0,0,0,0.28)',
- }}
- >
- {errorMsg || toast}
- </div>
- )}
 
  {/* Top Profile Header Card */}
  <section
@@ -303,8 +307,9 @@ export default function AccountPage() {
  ? 'رقم الموبايل والعنوان محفوظين على حسابك، فبيرجعوا معاك على أي جهاز تدخل منه، وبيتبعتوا للصيدلية بس لما تعمل طلب. تقدر تمسحهم في أي وقت بتفضية الخانة وحفظ التعديلات.'
  : 'Your phone number and address are saved on your account, so they come back on any device you sign in from, and they are only sent to the pharmacy when you place an order. You can clear them any time by emptying the field and saving.'}
  </p>
+ {noticeBox('profile')}
  <button
- type="button"
+  type="button"
  disabled={savingProfile}
  onClick={() => void handleSaveProfile()}
  style={{ background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 16px', fontWeight: 900, fontSize: '0.86rem', cursor: 'pointer'}}
@@ -346,6 +351,7 @@ export default function AccountPage() {
  <input type="checkbox"checked={showPass} onChange={(e) => setShowPass(e.target.checked)} />
  <span>{isAr ? 'إظهار كلمات المرور': 'Show passwords'}</span>
  </label>
+ {noticeBox('password')}
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px'}}>
  <button
  type="button"
@@ -371,8 +377,9 @@ export default function AccountPage() {
  ? 'حسابك مسجّل عبر Google — كلمة المرور تُدار بأمان من إعدادات حساب Google الخاص بك، ويمكنك أيضاً طلب رابط لتعيين كلمة مرور مباشرة على بريدك الإلكتروني.'
  : 'Signed in via Google — your password is managed by Google, or you can request a password setup email below.'}
  </div>
+ {noticeBox('password')}
  <button
- type="button"
+  type="button"
  onClick={() => void handleSendResetEmail()}
  style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer', width: 'fit-content'}}
  >
