@@ -1018,3 +1018,44 @@ Contrast residue pass (2026-12-10). Second sweep over what the first
   background-color: var(--ds-tint) !important;
 }
 
+/* 3. White labels on mid-green / red fills (4.43:1 and under). Only badges,
+      pills and elements that state white text inline are touched, so fills
+      that carry dark text keep their shade. */
+[class*="badge"][style*="rgb(19, 136, 102)"],
+[class*="badge"][style*="rgb(13, 148, 136)"],
+[class*="badge"][style*="rgb(5, 150, 105)"],
+[class*="badge"][style*="rgb(16, 185, 129)"],
+[class*="pill"][style*="rgb(19, 136, 102)"],
+[class*="pill"][style*="rgb(13, 148, 136)"],
+[class*="pill"][style*="rgb(5, 150, 105)"],
+[class*="pill"][style*="rgb(16, 185, 129)"],
+[style*="color: rgb(255, 255, 255)"][style*="rgb(19, 136, 102)"],
+[style*="color: rgb(255, 255, 255)"][style*="rgb(13, 148, 136)"],
+[style*="color: rgb(255, 255, 255)"][style*="rgb(5, 150, 105)"],
+[style*="color: rgb(255, 255, 255)"][style*="rgb(16, 185, 129)"],
+[style*="color: #fff"][style*="rgb(19, 136, 102)"],
+[style*="color: #fff"][style*="rgb(13, 148, 136)"],
+[style*="color: #fff"][style*="rgb(5, 150, 105)"],
+[style*="color: #fff"][style*="rgb(16, 185, 129)"] {
+  background-color: var(--ds-badge-fill) !important;
+}
+[class*="badge"][style*="rgb(239, 68, 68)"],
+[class*="pill"][style*="rgb(239, 68, 68)"],
+[style*="color: rgb(255, 255, 255)"][style*="rgb(239, 68, 68)"],
+[style*="color: #fff"][style*="rgb(239, 68, 68)"] {
+  background-color: var(--ds-badge-red) !important;
+}
+
+/* 4. Date placeholder in the inputs */
+.dw-date-ph { color: var(--ds-muted-ink) !important; }
+
+/* 5. Sand accent used as text on light cards (1.57:1). Scoped to cards so
+      the sand on the navy hero and the header stay as they are. */
+:root:not([data-theme="dark"]) .card [style*="color: rgb(207, 210, 157)"],
+:root:not([data-theme="dark"]) .card [style*="color: #cfd29d"],
+:root:not([data-theme="dark"]) .card [style*="color: #CFD29D"],
+:root:not([data-theme="dark"]) .card [style*="color: rgb(210, 209, 163)"],
+:root:not([data-theme="dark"]) .card [style*="color: #d2d1a3"],
+:root:not([data-theme="dark"]) .card [style*="color: #D2D1A3"] {
+  color: var(--ds-sand-ink) !important;
+}
