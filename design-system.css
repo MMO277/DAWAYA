@@ -1072,11 +1072,11 @@ Contrast residue pass (2026-12-10). Second sweep over what the first
 
 /* 8. Ghost buttons carrying a dark-panel colour (sand or white) inline now sit
       on white cards in light mode: give them the brand ink instead. */
-:root:not([data-theme="dark"]) .btn.ghost[style*="color: rgb(207, 210, 157)"],
-:root:not([data-theme="dark"]) .btn.ghost[style*="color: rgb(255, 255, 255)"],
-:root:not([data-theme="dark"]) .btn.ghost[style*="color: #cfd29d"],
-:root:not([data-theme="dark"]) .btn.ghost[style*="color: #fff"],
-:root:not([data-theme="dark"]) .btn.ghost[style*="color: #ffffff"] {
+:root:not([data-theme="dark"]) .btn.ghost[style*="color: rgb(207, 210, 157)"]:not([style*="background"]),
+:root:not([data-theme="dark"]) .btn.ghost[style*="color: rgb(255, 255, 255)"]:not([style*="background"]),
+:root:not([data-theme="dark"]) .btn.ghost[style*="color: #cfd29d"]:not([style*="background"]),
+:root:not([data-theme="dark"]) .btn.ghost[style*="color: #fff"]:not([style*="background"]),
+:root:not([data-theme="dark"]) .btn.ghost[style*="color: #ffffff"]:not([style*="background"]) {
   color: var(--ds-brand-ink) !important;
   border-color: var(--ds-line-2) !important;
 }
