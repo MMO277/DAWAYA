@@ -2,14 +2,16 @@
  * Rebuilds the medicine sitemap with a real <lastmod> per URL, taken from the
  * `upd` field every record already carries in public/data/ssr/.
  *
- * Why it matters: with 26,572 URLs and no dates, Google has nothing to schedule
+ * Why it matters: with 26,597 URLs and no dates, Google has nothing to schedule
  * recrawls against. A lastmod on each URL is the only signal in a sitemap that
  * tells a crawler which of those pages actually changed.
  *
- * The URL set is unchanged: the same records that are in the sitemap today, in
- * the same order, plus a date. Records without a usable `upd` are left out
- * exactly as they are now (the 25 eg-skin-* index-only records), and the script
- * refuses to write if the URL set would drift from what is already committed.
+ * 25 records (eg-skin-26573 .. eg-skin-26597) carry no `upd` at all. They are
+ * live pages with a price and a title, so they belong in the sitemap; they are
+ * emitted without a <lastmod> rather than given a date nobody can vouch for.
+ *
+ * The script refuses to write if a URL would disappear from the file, or if
+ * anything would be added that is not one of those undated records.
  *
  * Usage: node scripts/build_sitemaps.mjs [--check]
  */
@@ -43,9 +45,11 @@ function currentLocSet(xml) {
   return new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
 }
 
-function buildMedicineSitemap(preamble, dated) {
-  const lines = dated.map(
-    ({ id, upd }) => `  <url><loc>${ORIGIN}/medicine/${id}</loc><lastmod>${upd}</lastmod></url>`,
+function buildMedicineSitemap(preamble, urls) {
+  const lines = urls.map(({ id, upd }) =>
+    upd
+      ? `  <url><loc>${ORIGIN}/medicine/${id}</loc><lastmod>${upd}</lastmod></url>`
+      : `  <url><loc>${ORIGIN}/medicine/${id}</loc></url>`,
   );
   return `${preamble}\n${lines.join('\n')}\n</urlset>\n`;
 }
@@ -57,24 +61,31 @@ async function main() {
   const preamble = existing.slice(0, headerEnd);
 
   const records = await loadRecords();
-  const dated = records
-    .filter((r) => typeof r.upd === 'string' && DATE_RE.test(r.upd.trim()))
-    .map((r) => ({ id: r.i, upd: r.upd.trim() }))
+  const urls = records
+    .map((record) => ({
+      id: record.i,
+      upd: typeof record.upd === 'string' && DATE_RE.test(record.upd.trim()) ? record.upd.trim() : null,
+    }))
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
   const before = currentLocSet(existing);
-  const after = new Set(dated.map((r) => `${ORIGIN}/medicine/${r.id}`));
+  const after = new Set(urls.map((u) => `${ORIGIN}/medicine/${u.id}`));
+  const undated = new Set(urls.filter((u) => !u.upd).map((u) => `${ORIGIN}/medicine/${u.id}`));
   const missing = [...before].filter((u) => !after.has(u));
   const added = [...after].filter((u) => !before.has(u));
+  const unexpectedAdds = added.filter((u) => !undated.has(u));
 
-  console.log(`records with a valid upd: ${dated.length}`);
+  console.log(`records: ${records.length}  dated: ${urls.length - undated.size}  undated: ${undated.size}`);
   console.log(`sitemap URLs before: ${before.size}  after: ${after.size}`);
-  if (missing.length || added.length) {
-    console.error(`URL SET DRIFT - refusing to write. missing: ${missing.length} e.g. ${missing.slice(0, 3)}; added: ${added.length} e.g. ${added.slice(0, 3)}`);
+  if (missing.length || unexpectedAdds.length) {
+    console.error(
+      `REFUSING TO WRITE - missing: ${missing.length} e.g. ${missing.slice(0, 3)}; unexpected adds: ${unexpectedAdds.length} e.g. ${unexpectedAdds.slice(0, 3)}`,
+    );
     process.exit(1);
   }
+  if (added.length) console.log(`adding ${added.length} undated URLs: ${added.slice(0, 3).join(', ')} ...`);
 
-  const next = buildMedicineSitemap(preamble, dated);
+  const next = buildMedicineSitemap(preamble, urls);
   if (check) {
     console.log(next === existing ? 'medicine sitemap already up to date' : 'medicine sitemap WOULD change');
   } else {
@@ -83,7 +94,7 @@ async function main() {
   }
 
   // The static sitemap keeps its own hand-kept dates; the only change here is
-  // making sure the new index page is listed, once.
+  // making sure the index page is listed, once.
   const staticXml = await readFile(STATIC_SITEMAP, 'utf8');
   if (staticXml.includes(`<loc>${INDEX_URL}</loc>`)) {
     console.log('index page already listed in public/sitemap.xml');
