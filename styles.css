@@ -7126,19 +7126,32 @@ html[data-theme="dark"],
   --hero-bg: #07101c !important;
 }
 
-:root:not([data-theme="dark"]) .symptom-quick-chip,
-[data-theme="dark"] .symptom-quick-chip {
+/* quick-symptom chips: light keeps the white pill, dark gets the dark card
+   surface so the label reads (white on white was 1.05:1). */
+:root:not([data-theme="dark"]) .symptom-quick-chip {
   color: #16233a !important;
   background: #ffffff !important;
   border-color: #e3e8ef !important;
   font-weight: 500 !important;
 }
 
-:root:not([data-theme="dark"]) .symptom-quick-chip:hover,
-[data-theme="dark"] .symptom-quick-chip:hover {
+[data-theme="dark"] .symptom-quick-chip {
+  color: var(--ds-ink) !important;
+  background: var(--ds-surface) !important;
+  border-color: var(--ds-line-2) !important;
+  font-weight: 500 !important;
+}
+
+:root:not([data-theme="dark"]) .symptom-quick-chip:hover {
   background: #f5f7fa !important;
   color: #16233a !important;
   border-color: #c7d0dc !important;
+}
+
+[data-theme="dark"] .symptom-quick-chip:hover {
+  background: var(--ds-tint) !important;
+  color: var(--ds-ink) !important;
+  border-color: var(--ds-line-2) !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
