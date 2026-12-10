@@ -1052,3 +1052,20 @@ Contrast residue pass (2026-12-10). Second sweep over what the first
 /* 5. Sand accent: the blanket rule is withdrawn. It caught sand text sitting on
    dark cards and on green buttons (1.31:1), so the sand-on-white cases need a
    per-component fix instead of a descendant selector. */
+
+/* 6. Badges whose fill is the --white token: in dark mode that token stays
+      #ffffff while the label colour flips, so the label washed out on white. */
+[data-theme="dark"] .badge[style*="var(--white)"],
+[data-theme="dark"] a.badge[style*="var(--white)"] {
+  background: var(--ds-tint) !important;
+  color: var(--ds-ink) !important;
+  border-color: var(--ds-line-2) !important;
+}
+
+/* 7. Red badge fills written as hex, with white labels (3.76:1). */
+[class*="badge"][style*="#ef4444"],
+[class*="pill"][style*="#ef4444"],
+[class*="badge"][style*="#EF4444"],
+[class*="pill"][style*="#EF4444"] {
+  background-color: var(--ds-badge-red) !important;
+}
