@@ -2328,13 +2328,17 @@ export default function Layout({ children }: { children: ReactNode }) {
         className="dawaya-floating-bottom-dock no-print"
         aria-label={tr(lang, 'شريط التنقل السريع السفلي', 'Bottom quick navigation')}
       >
+        {/* the dock's surface: a capsule plus a bump over the scan cell, one shape */}
+        <span className="dawaya-dock-bump" aria-hidden="true" />
+        <span className="dawaya-dock-surface" aria-hidden="true" />
+        <span className="dawaya-dock-rim" aria-hidden="true" />
         <NavLink
           to="/"
           end
           aria-label={tr(lang, 'الرئيسية', 'Home', 'Accueil', 'Inicio')}
           className={({ isActive }) => `dawaya-dock-item${isActive ? ' active' : ''}`}
         >
-          <NavHomeVectorIcon size={21} />
+          <Icon name="house" size={22} />
           <span>{tr(lang, 'الرئيسية', 'Home', 'Accueil', 'Inicio')}</span>
         </NavLink>
 
@@ -2345,7 +2349,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             `dawaya-dock-item${isActive || pathname.startsWith('/medicine/') ? ' active' : ''}`
           }
         >
-          <NavCapsuleVectorIcon size={21} />
+          <Icon name="pill" size={22} />
           <span>{tr(lang, 'الأدوية', 'Drugs', 'Médicaments', 'Fármacos')}</span>
         </NavLink>
 
@@ -2355,7 +2359,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           onClick={() => window.dispatchEvent(new CustomEvent('dawaya:open-assistant'))}
           aria-label={tr(lang, 'افتح المساعد الصحي الذكي', 'Open the AI health assistant')}
         >
-          <Icon name="sparkles"size={20} />
+          <Icon name="sparkles" size={22} />
           <span>{tr(lang, 'المساعد', 'Assistant', 'Assistant', 'Asistente')}</span>
         </button>
 
@@ -2366,7 +2370,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           title={tr(lang, 'مسح الباركود والروشتة', 'Scan Barcode & Rx')}
         >
           <span className="dawaya-dock-scan-circle">
-            <HeroScannerVectorIcon size={24} color="#FFFFFF"/>
+            <Icon name="scanLine" size={24} />
           </span>
           <span className="dawaya-dock-scan-label">{tr(lang, 'الماسح', 'Scan', 'Scanner', 'Escanear')}</span>
         </NavLink>
@@ -2376,7 +2380,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           aria-label={tr(lang, 'لوحة المريض', 'Patient hub', 'Panel patient', 'Panel del paciente')}
           className={({ isActive }) => `dawaya-dock-item${isActive ? ' active' : ''}`}
         >
-          <NavDashboardVectorIcon size={20} />
+          <Icon name="layoutDashboard" size={22} />
           <span>{tr(lang, 'لوحة', 'Hub', 'Panel', 'Panel')}</span>
         </NavLink>
 
@@ -2385,11 +2389,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           aria-label={tr(lang, 'العيادات', 'Clinics', 'Cliniques', 'Clínicas')}
           className={({ isActive }) => `dawaya-dock-item${isActive ? ' active' : ''}`}
         >
-          <svg width="20"height="20"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round"aria-hidden="true">
-            <rect x="3"y="4"width="18"height="17"rx="3"/>
-            <path d="M12 8v8"/>
-            <path d="M8 12h8"/>
-          </svg>
+          <Icon name="squarePlus" size={22} />
           <span>{tr(lang, 'العيادات', 'Clinics', 'Cliniques', 'Clínicas')}</span>
         </NavLink>
         <button
@@ -2398,7 +2398,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           onClick={() => window.dispatchEvent(new CustomEvent('dawaya:open-sos'))}
           aria-label={tr(lang, 'طوارئ الإسعاف', 'Emergency SOS', 'Urgence', 'Emergencia')}
         >
-          <Icon name="phoneCall"size={20} />
+          <Icon name="phoneCall" size={22} />
           <span>{tr(lang, 'طوارئ', 'SOS', 'Urgence', 'SOS')}</span>
         </button>
       </nav>

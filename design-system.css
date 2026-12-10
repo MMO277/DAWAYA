@@ -432,13 +432,6 @@ input:focus, select:focus, textarea:focus { border-color: var(--ds-brand); outli
 .dawaya-dock-item.active { color: var(--dock-label-active); background: linear-gradient(180deg, var(--dock-active-lift), rgba(255, 255, 255, 0.08)), var(--dock-active-tint); font-weight: 600; }
 .dawaya-dock-item.active::after { display: none; }
 .dawaya-dock-scan-circle { background: var(--ds-brand); box-shadow: 0 6px 16px rgba(7, 92, 66, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
-/* The dashboard glyph is a filled rounded square with its three bars hard-coded to
-   the navy ink, so on a dark box the bars disappear into it. Inside the dock the bars
-   take the pane's cut colour instead, which keeps the box and its bars apart in both
-   themes and in every variant. */
-.dawaya-floating-bottom-dock .dawaya-dock-item svg rect[fill="#0D1F38"] {
-  fill: var(--dock-glyph-cut);
-}
 .dawaya-dock-scan-label { color: var(--dock-label-soft); font-weight: 500; }
 .dawaya-dock-center-scan.active .dawaya-dock-scan-label { color: var(--dock-label-active); font-weight: 600; }
 
@@ -784,12 +777,12 @@ input[type="checkbox"], input[type="radio"], progress {
   display: none !important;
 }
 .dawaya-floating-bottom-dock {
-  grid-template-columns: 1fr 1fr 1fr 1.15fr 1fr 1fr 1fr !important;
-  padding: 0 6px !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  padding: 0 8px !important;
 }
 .dawaya-floating-bottom-dock .dawaya-dock-item {
   font-size: 0.66rem !important;
-  padding: 6px 2px !important;
+  padding: 0 2px 11px !important;
   gap: 3px !important;
 }
 .dawaya-dock-item-sos {
@@ -1227,13 +1220,11 @@ div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
 }
 
 /* --------------------------------------------------------------- dock geometry ----
-   Seven fixed cells so a long label cannot push its neighbours, one line per label,
-   and no movement when the active item changes. The scan cell stays slightly wider
-   than the others so the 48px circle keeps its size. */
+   Six fixed cells so a long label cannot push its neighbours, one line per label,
+   and no movement when the active item changes. The scan button is no longer a cell:
+   it sits centred over the capsule as its head. */
 .dawaya-floating-bottom-dock {
-  grid-template-columns:
-    minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr)
-    minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
   align-items: center;
 }
 .dawaya-floating-bottom-dock .dawaya-dock-item {
@@ -1288,6 +1279,7 @@ div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
 .dawaya-dock-center-scan { position: relative; }
 .dawaya-dock-center-scan::before {
   content: "";
+  display: none;
   position: absolute;
   top: -17px;
   left: 50%;
@@ -1340,25 +1332,86 @@ div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
   --dock-glyph-cut: #0D1F38;
 
   position: fixed;
-  left: 12px;
-  right: 12px;
+  left: 50%;
+  right: auto;
   bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  width: auto;
-  height: 78px;
-  padding: 0 4px;
-  transform: none;
-  border: 1px solid var(--dock-line);
-  border-radius: 39px;
-  background: linear-gradient(180deg, var(--dock-fill), var(--dock-fill-2));
-  box-shadow: 0 18px 36px rgba(4, 10, 18, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(var(--dock-blur)) saturate(var(--dock-saturate));
-  -webkit-backdrop-filter: blur(var(--dock-blur)) saturate(var(--dock-saturate));
+  /* 12px clear at each edge, so the bar spans the width and every cell grows with it */
+  width: calc(100vw - 24px);
+  max-width: calc(100vw - 24px);
+  height: 64px;
+  padding: 0 8px;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  box-shadow: none;
+  /* the glass lives on .dawaya-dock-surface; an earlier rule put it here too */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  justify-items: center;
   align-items: center;
   gap: 0;
   overflow: visible;
-  z-index: 9050;
+  /* above the install banner (9999): the bump rises into the space it occupies */
+  z-index: 10050;
+}
+
+/* The dock is one shape, not a capsule with a disc on it: the capsule and a
+   semicircular bump over the scan cell are separate layers of the same glass,
+   the bump tucked behind the capsule so only its top arc shows. Fill, blur, rim
+   and shadow therefore follow the silhouette once, with no edge between them. */
+.dawaya-floating-bottom-dock .dawaya-dock-surface,
+.dawaya-floating-bottom-dock .dawaya-dock-bump,
+.dawaya-floating-bottom-dock .dawaya-dock-rim {
+  position: absolute;
+  pointer-events: none;
+}
+.dawaya-floating-bottom-dock .dawaya-dock-surface {
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--dock-fill), var(--dock-fill-2));
+  box-shadow: 0 18px 36px rgba(4, 10, 18, 0.38);
+  backdrop-filter: blur(var(--dock-blur)) saturate(var(--dock-saturate));
+  -webkit-backdrop-filter: blur(var(--dock-blur)) saturate(var(--dock-saturate));
+  z-index: 0;
+}
+.dawaya-floating-bottom-dock .dawaya-dock-bump {
+  left: 50%;
+  top: -9px;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  border-radius: 50%;
+  /* the same gradient as the capsule, re-mapped to this box, so the fill does not
+     step where the bump meets the capsule */
+  background: linear-gradient(180deg, var(--dock-fill) 16%, var(--dock-fill-2) 130.4%);
+  border: 1px solid var(--dock-line);
+  border-bottom: 0;
+  box-shadow: 0 -6px 18px rgba(4, 10, 18, 0.35);
+  backdrop-filter: blur(var(--dock-blur)) saturate(var(--dock-saturate));
+  -webkit-backdrop-filter: blur(var(--dock-blur)) saturate(var(--dock-saturate));
+  z-index: 0;
+}
+/* the rim runs the capsule's outline and stops across the bump's footprint, so no
+   hairline is drawn across the base of the bump */
+.dawaya-floating-bottom-dock .dawaya-dock-rim {
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--dock-line);
+  /* the notch is the top layer and excludes itself from the full shape below */
+  -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+  mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+  -webkit-mask-size: 44px 3px, 100% 100%;
+  mask-size: 44px 3px, 100% 100%;
+  -webkit-mask-position: 50% 0, 0 0;
+  mask-position: 50% 0, 0 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: xor, source-over;
+  mask-composite: exclude, add;
+  z-index: 1;
 }
 [data-theme="dark"] .dawaya-floating-bottom-dock {
   --dock-fill: rgba(8, 13, 22, 0.70);
@@ -1369,6 +1422,7 @@ div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
 /* one icon per cell, no text */
 .dawaya-floating-bottom-dock .dawaya-dock-item {
   position: relative;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1396,6 +1450,18 @@ div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
 }
 .dawaya-floating-bottom-dock .dawaya-dock-item.active::after { display: none; }
 .dawaya-floating-bottom-dock .dawaya-dock-item svg { color: inherit; }
+.dawaya-floating-bottom-dock .dawaya-dock-item svg,
+.dawaya-floating-bottom-dock .dawaya-dock-scan-circle svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+/* the scan glyph sits inside the dark circle, so it reads white; the ring carries the accent */
+.dawaya-floating-bottom-dock .dawaya-dock-scan-circle { color: #FFFFFF; }
+.dawaya-floating-bottom-dock .dawaya-dock-center-scan.active .dawaya-dock-scan-circle { color: #FFFFFF; }
 .dawaya-floating-bottom-dock .dawaya-dock-item-sos { color: var(--dock-icon-sos); }
 .dawaya-floating-bottom-dock .dawaya-dock-item-sos:hover { color: #FEE2E2; }
 /* the older emergency rules colour this item from the retired token set */
@@ -1438,14 +1504,23 @@ div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
 }
 .dawaya-floating-bottom-dock .dawaya-dock-item-sos > span { color: rgba(255, 255, 255, 0.74) !important; }
 
-/* centre: a raised dark circle; its label keeps the same baseline as the rest */
+
+/* the scan button sits in its own cell again, under the bump, ringed on the glass */
 .dawaya-floating-bottom-dock .dawaya-dock-center-scan {
   position: relative;
+  z-index: 3;
+  left: auto;
+  top: auto;
+  width: auto;
+  height: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* bottom-aligned so الماسح sits on the same line as the other six labels; the
+     circle then rises over the capsule's top edge, into the bump */
   justify-content: flex-end;
-  height: 100%;
+  gap: 1px;
   padding: 0 0 11px;
   color: var(--dock-icon-active);
   transform: none;
@@ -1453,36 +1528,40 @@ div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
 .dawaya-floating-bottom-dock .dawaya-dock-center-scan:hover { transform: none; }
 .dawaya-floating-bottom-dock .dawaya-dock-center-scan::before { display: none; }
 .dawaya-floating-bottom-dock .dawaya-dock-scan-circle {
-  position: absolute;
-  left: 50%;
-  top: -6px;
-  width: 56px;
-  height: 56px;
+  position: static;
+  width: 46px;
+  height: 46px;
   margin: 0;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, rgba(20, 32, 46, 0.94), rgba(7, 14, 23, 0.96));
-  border: 1px solid rgba(110, 231, 183, 0.42);
-  box-shadow: 0 10px 22px rgba(3, 8, 14, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.20);
-  transform: translateX(-50%);
-  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+  /* a ring on the dock's own glass: the bump behind it carries the surface */
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
 }
 .dawaya-floating-bottom-dock .dawaya-dock-center-scan:hover .dawaya-dock-scan-circle {
   border-color: rgba(255, 255, 255, 0.34);
 }
 .dawaya-floating-bottom-dock .dawaya-dock-center-scan.active .dawaya-dock-scan-circle {
   border-color: var(--dock-icon-active);
-  box-shadow: 0 10px 22px rgba(3, 8, 14, 0.55), 0 0 0 3px rgba(110, 231, 183, 0.20);
+  background: rgba(110, 231, 183, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 0 3px rgba(110, 231, 183, 0.16);
 }
 
 /* no blur support, or the reader asked for less transparency: a solid capsule */
 @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
-  .dawaya-floating-bottom-dock { background: #0D1622; }
+  .dawaya-floating-bottom-dock .dawaya-dock-surface,
+  .dawaya-floating-bottom-dock .dawaya-dock-bump { background: #0D1622; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .dawaya-floating-bottom-dock {
+  .dawaya-floating-bottom-dock .dawaya-dock-surface,
+  .dawaya-floating-bottom-dock .dawaya-dock-bump {
     background: #0D1622;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;

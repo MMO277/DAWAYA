@@ -113,7 +113,7 @@ export default function InstallPrompt() {
       style={{
         position: 'fixed',
         insetInline: 12,
-        bottom: 'calc(76px + env(safe-area-inset-bottom, 0px))',
+        bottom: 'calc(108px + env(safe-area-inset-bottom, 0px))',
         zIndex: 9999,
         background: 'linear-gradient(135deg, #0D1F38 0%, #162B4D 100%)',
         color: '#fff',

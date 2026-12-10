@@ -7,6 +7,7 @@ export type IconName =
   | 'activity'
   | 'x'
   | 'square'
+  | 'squarePlus'
   | 'arrowLeft'
   | 'arrowUp'
   | 'baby'
@@ -151,6 +152,7 @@ const PATHS: Record<IconName, string> = {
   plus: '<path d="M5 12h14"/> <path d="M12 5v14"/>',
   receiptText: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/> <path d="M14 8H8"/> <path d="M16 12H8"/> <path d="M13 16H8"/>',
   x: '<path d="M18 6 6 18"/> <path d="m6 6 12 12"/>',
+  squarePlus: '<rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M8 12h8"/> <path d="M12 8v8"/>',
   square: '<rect width="14"height="14"x="5"y="5"rx="2"/>',
   refreshCw: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/> <path d="M21 3v5h-5"/> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/> <path d="M8 16H3v5"/>',
   scanLine: '<path d="M3 7V5a2 2 0 0 1 2-2h2"/> <path d="M17 3h2a2 2 0 0 1 2 2v2"/> <path d="M21 17v2a2 2 0 0 1-2 2h-2"/> <path d="M7 21H5a2 2 0 0 1-2-2v-2"/> <path d="M7 12h10"/>',
