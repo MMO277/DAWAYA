@@ -1101,17 +1101,14 @@ Contrast residue pass (2026-12-10). Second sweep over what the first
 /* 12. Inline fills written with the --white token: that token stays #ffffff in
       dark mode, so the block kept a white fill under lightened text
       (the schedule poster tile). */
-[data-theme="dark"] [style*="background: var(--white)"],
-[data-theme="dark"] [style*="background-color: var(--white)"] {
+[data-theme="dark"] .daily-schedule-poster div[style*="background: var(--white)"] {
   background-color: var(--ds-surface) !important;
 }
 
 /* 13. Buttons whose white fill is mapped to the dark surface keep a black label
       from their own CSS: black on #0D1F38 was 1.27:1. */
-[data-theme="dark"] [style*="background: rgb(255, 255, 255)"],
-[data-theme="dark"] [style*="background-color: rgb(255, 255, 255)"],
-[data-theme="dark"] [style*="background: #ffffff"],
-[data-theme="dark"] [style*="background: #fff"] {
+[data-theme="dark"] button[style*="background: rgb(255, 255, 255)"],
+[data-theme="dark"] button[style*="background-color: rgb(255, 255, 255)"] {
   color: var(--ds-ink) !important;
 }
 
