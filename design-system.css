@@ -1321,8 +1321,10 @@ div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
    stays in the DOM and is hidden visually, so each destination keeps its name.
    The centre destination is a raised circle sitting proud of the capsule. */
 .dawaya-floating-bottom-dock {
-  --dock-fill: rgba(10, 15, 24, 0.74);
-  --dock-fill-2: rgba(5, 9, 16, 0.78);
+  /* opaque enough that page text behind the bar cannot be read through it even
+     when the backdrop blur is unavailable; the blur still does the rest */
+  --dock-fill: rgba(10, 15, 24, 0.92);
+  --dock-fill-2: rgba(5, 9, 16, 0.95);
   --dock-line: rgba(255, 255, 255, 0.18);
   --dock-icon: rgba(255, 255, 255, 0.88);
   --dock-icon-active: #6EE7B7;
@@ -1414,8 +1416,8 @@ div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
   z-index: 1;
 }
 [data-theme="dark"] .dawaya-floating-bottom-dock {
-  --dock-fill: rgba(8, 13, 22, 0.70);
-  --dock-fill-2: rgba(4, 8, 15, 0.74);
+  --dock-fill: rgba(8, 13, 22, 0.90);
+  --dock-fill-2: rgba(4, 8, 15, 0.93);
   --dock-line: rgba(255, 255, 255, 0.14);
 }
 
