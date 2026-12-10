@@ -1049,13 +1049,6 @@ Contrast residue pass (2026-12-10). Second sweep over what the first
 /* 4. Date placeholder in the inputs */
 .dw-date-ph { color: var(--ds-muted-ink) !important; }
 
-/* 5. Sand accent used as text on light cards (1.57:1). Scoped to cards so
-      the sand on the navy hero and the header stay as they are. */
-:root:not([data-theme="dark"]) .card [style*="color: rgb(207, 210, 157)"],
-:root:not([data-theme="dark"]) .card [style*="color: #cfd29d"],
-:root:not([data-theme="dark"]) .card [style*="color: #CFD29D"],
-:root:not([data-theme="dark"]) .card [style*="color: rgb(210, 209, 163)"],
-:root:not([data-theme="dark"]) .card [style*="color: #d2d1a3"],
-:root:not([data-theme="dark"]) .card [style*="color: #D2D1A3"] {
-  color: var(--ds-sand-ink) !important;
-}
+/* 5. Sand accent: the blanket rule is withdrawn. It caught sand text sitting on
+   dark cards and on green buttons (1.31:1), so the sand-on-white cases need a
+   per-component fix instead of a descendant selector. */
