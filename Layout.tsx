@@ -455,6 +455,51 @@ function SmartCrossClinicSafetyBanner() {
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
+  const [footerReady, setFooterReady] = useState(false);
+  useEffect(() => {
+    // Routes are lazy-loaded, so for the first few hundred milliseconds the
+    // content above the footer is a Suspense fallback: rendering the footer then
+    // puts it in the middle of the first screen, and when the route arrives it
+    // jumps to the bottom of the page. That jump is the whole of the site's
+    // layout shift on mobile (CLS 0.474 on /medicine/<id> at 390px, a single
+    // shift whose source is footer.pro-footer). A page-height check is not
+    // enough, because the height can sit still during the loading state too, so
+    // this waits for the DOM itself to go quiet: the footer is inserted once
+    // React has stopped changing the page, at its final position, and nothing
+    // moves. No styling and no final layout change.
+    const root = document.getElementById('root') || document.body;
+    let quietTimer: ReturnType<typeof setTimeout> | null = null;
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      setFooterReady(true);
+    };
+    const arm = () => {
+      // Mount the moment the route content is actually in the page: the loading
+      // state is shorter than the viewport, the real article is several screens
+      // tall, so this fires as soon as the route commits rather than after a
+      // fixed wait. The quiet timer is only the fallback for routes that stay
+      // short, and the cap guarantees the footer always appears.
+      if (root.scrollHeight > window.innerHeight * 1.2) {
+        finish();
+        return;
+      }
+      if (quietTimer) clearTimeout(quietTimer);
+      quietTimer = setTimeout(finish, 500);
+    };
+    const observer = new MutationObserver(arm);
+    observer.observe(root, { childList: true, subtree: true, characterData: true, attributes: true });
+    arm();
+    const cap = setTimeout(finish, 3000);
+    return () => {
+      done = true;
+      observer.disconnect();
+      if (quietTimer) clearTimeout(quietTimer);
+      clearTimeout(cap);
+    };
+  }, []);
+
   // Arabic placeholder for native date inputs (Chrome has no custom date placeholder)
   useEffect(() => {
     const PH_TEXT = 'يوم / شهر / سنة';
@@ -2403,6 +2448,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </button>
       </nav>
 
+      {footerReady && (
       <footer className="pro-footer">
         <div className="wrap pro-footer-grid">
           <div>
@@ -2500,6 +2546,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </footer>
+      )}
     </div>
   );
 }
