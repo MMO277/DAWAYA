@@ -30,6 +30,14 @@ import {
   medicineTitle,
 } from './_seo/medicine.js';
 import { routeArticle } from './_seo/routeArticle.js';
+import {
+  brandArticle,
+  brandDescription,
+  brandGraph,
+  brandRedirectFor,
+  brandTitle,
+  TELFAST_CANONICAL_ID,
+} from './_seo/brandPages/telfast.js';
 
 const NOINDEX_META = '<meta name="robots" content="noindex, nofollow" />';
 const BASE_ROBOTS_META = /<meta\s+name="robots"[^>]*>/i;
@@ -50,6 +58,41 @@ const HTML_HEADERS = {
   'content-type': 'text/html; charset=utf-8',
   'cache-control': 'public, max-age=0, must-revalidate',
 };
+
+/**
+ * Brand pages: one URL for a whole brand family instead of one thin page per
+ * pack size. Prices and alternatives are read from the generated family file at
+ * request time, so a price change reaches the page without a code change. If
+ * either file cannot be read the route falls back to the ordinary medicine page
+ * rather than failing.
+ */
+const BRAND_PAGES = {
+  [TELFAST_CANONICAL_ID]: {
+    editorial: '/data/brand-pages/telfast.json',
+    family: '/data/ssr/family-fexofenadine.json',
+  },
+};
+
+async function readJsonAsset(env, origin, assetPath) {
+  try {
+    const response = await env.ASSETS.fetch(new URL(assetPath, origin));
+    if (!response.ok) return null;
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
+async function loadBrandPage(env, origin, id) {
+  const config = BRAND_PAGES[id];
+  if (!config) return null;
+  const [editorial, family] = await Promise.all([
+    readJsonAsset(env, origin, config.editorial),
+    readJsonAsset(env, origin, config.family),
+  ]);
+  if (!editorial || !family || !family.own || !family.own.length) return null;
+  return { editorial, family };
+}
 
 function cleanPath(pathname) {
   return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
@@ -159,6 +202,18 @@ export async function onRequest(context) {
         headers,
       );
     }
+    // A pack-size URL whose page was folded into the brand family answers 301,
+    // so the two URLs consolidate into one instead of competing with each other.
+    const redirectTarget = brandRedirectFor(id);
+    if (redirectTarget) {
+      return new Response(null, {
+        status: 301,
+        headers: {
+          location: `${origin}/medicine/${encodeURIComponent(redirectTarget)}`,
+          'cache-control': 'public, max-age=3600',
+        },
+      });
+    }
     const record = await findMedicine(env, origin, id);
     if (!record) {
       return notFoundMedicine(
@@ -169,6 +224,21 @@ export async function onRequest(context) {
         'لم نجد هذا الدواء في قاعدة بيانات داويا. جرّب البحث بالاسم التجاري أو بالمادة الفعالة من دليل الأدوية.',
         headers,
       );
+    }
+    const brand = await loadBrandPage(env, origin, id);
+    if (brand) {
+      const shell = await (await loadShell()).text();
+      const html = renderPage(shell, {
+        title: brandTitle(brand.editorial),
+        description: brandDescription(brand.editorial),
+        canonical,
+        origin,
+        graph: [...siteGraph(origin), ...brandGraph(brand.editorial, brand.family, canonical)],
+        ssr: 'brand',
+        ssrPath: path,
+        body: isHead ? '' : brandArticle(brand.editorial, brand.family, id),
+      });
+      return new Response(isHead ? null : html, { status: 200, headers });
     }
     const shell = await (await loadShell()).text();
     const html = renderPage(shell, {

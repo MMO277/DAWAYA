@@ -16,6 +16,8 @@ import FindMedicationPanel from './FindMedicationPanel';
 import Mechanism3DViewer from './Mechanism3DViewer';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import BrandFamilyPanel from './BrandFamilyPanel';
+import { BRAND_PAGES, BRAND_REDIRECTS } from './brandPages';
 import { useLang } from './i18n';
 import { fetchOne, findLocalMedicine } from './medicinesApi';
 import { FIELD_LABELS, Medicine, pick, TextField, tr } from './types';
@@ -274,6 +276,14 @@ export default function MedicinePage() {
  const { id = ''} = useParams();
  const navigate = useNavigate();
  const medId = id;
+ const brandConfig = BRAND_PAGES[medId] || null;
+ const brandRedirectTarget = BRAND_REDIRECTS[medId] || null;
+
+ // A pack-size URL that was folded into the brand page moves the same way the
+ // server moves a crawler: 301 on the wire, replace() in the router here.
+ useEffect(() => {
+  if (brandRedirectTarget) navigate(`/medicine/${brandRedirectTarget}`, { replace: true });
+ }, [brandRedirectTarget, navigate]);
  const { t, lang } = useLang();
  const isAr = lang === 'ar';
  const { profile, setProfile } = useSyncedHealthProfile();
@@ -874,7 +884,7 @@ export default function MedicinePage() {
  </div>
 
  <h1 style={{ margin: '0 0 4px', fontSize: 'clamp(1.35rem, 3vw, 1.85rem)', lineHeight: 1.3, color: 'var(--ink, #0D1F38)'}}>
- {name}
+ {brandConfig ? brandConfig.h1 : name}
  </h1>
  {dawayaRecord?.brandNameEn && isAr && (
  <div dir="ltr"style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0a6b4e', textAlign: 'right', marginBottom: '6px'}}>
@@ -884,6 +894,7 @@ export default function MedicinePage() {
  <p className="small muted"style={{ margin: '0 0 12px', lineHeight: 1.5 }}>
  {uses || pick(m.drugClass, lang)}
  </p>
+ {brandConfig ? <BrandFamilyPanel config={brandConfig} /> : null}
 
  {/* 4 Clean Info Pills Grid */}
  <div

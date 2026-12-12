@@ -216,6 +216,16 @@ export const SSR_STYLE = `
   .dw-ssr li{margin-bottom:7px}
   .dw-ssr .dw-ssr-price{font-size:1.15rem;font-weight:800;color:#0F7659}
   .dw-ssr .dw-ssr-note{font-size:.88rem;color:#475569;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:12px 14px;margin:20px 0}
+  .dw-ssr h3{font-size:1rem;margin:18px 0 6px;color:#0B2535}
+  .dw-ssr thead th{background:#E8EEF5;font-size:.88rem;width:auto}
+  .dw-ssr .dw-ssr-prices td:first-child{font-weight:700}
+  .dw-ssr .dw-ssr-meta{font-size:.78rem;color:#64748B;margin-top:3px;line-height:1.5}
+  .dw-ssr .dw-ssr-st{white-space:nowrap}
+  .dw-ssr .dw-ssr-prices td:last-child{white-space:nowrap}
+  .dw-ssr .dw-ssr-src{font-size:.85rem;color:#475569}
+  .dw-ssr .dw-ssr-src li{margin-bottom:6px}
+  .dw-ssr table{table-layout:auto;word-break:break-word}
+  @media (max-width:480px){.dw-ssr{padding:16px 12px 34px}.dw-ssr th,.dw-ssr td{padding:7px 8px;font-size:.87rem}.dw-ssr h1{font-size:1.35rem}}
   .dw-ssr .dw-ssr-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .dw-ssr .dw-ssr-links a{border:1px solid #CBD5E1;border-radius:999px;padding:6px 14px;font-size:.9rem;background:#fff}
 </style>`;

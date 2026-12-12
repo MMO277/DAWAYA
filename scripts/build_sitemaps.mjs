@@ -29,6 +29,13 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 /** The one URL this change adds to the static sitemap. */
 const INDEX_LAST_MOD = new Date().toISOString().slice(0, 10);
 
+/**
+ * URLs that answer 301 and must not be advertised in a sitemap. Right now these
+ * are the Telfast pack sizes folded into the brand page at /medicine/eg-11246;
+ * a sitemap that still lists them reports them as "page with redirect".
+ */
+const REDIRECTED_IDS = new Set(['eg-11247', 'eg-11248']);
+
 async function loadRecords() {
   const files = (await readdir(SSR_DIR)).filter((f) => /^med-.*\.json$/.test(f));
   const records = [];
@@ -62,6 +69,7 @@ async function main() {
 
   const records = await loadRecords();
   const urls = records
+    .filter((record) => !REDIRECTED_IDS.has(record.i))
     .map((record) => ({
       id: record.i,
       upd: typeof record.upd === 'string' && DATE_RE.test(record.upd.trim()) ? record.upd.trim() : null,
@@ -72,14 +80,20 @@ async function main() {
   const after = new Set(urls.map((u) => `${ORIGIN}/medicine/${u.id}`));
   const undated = new Set(urls.filter((u) => !u.upd).map((u) => `${ORIGIN}/medicine/${u.id}`));
   const missing = [...before].filter((u) => !after.has(u));
+  const unexpectedMissing = missing.filter(
+    (u) => !REDIRECTED_IDS.has(u.slice(u.lastIndexOf('/') + 1)),
+  );
   const added = [...after].filter((u) => !before.has(u));
   const unexpectedAdds = added.filter((u) => !undated.has(u));
 
   console.log(`records: ${records.length}  dated: ${urls.length - undated.size}  undated: ${undated.size}`);
   console.log(`sitemap URLs before: ${before.size}  after: ${after.size}`);
-  if (missing.length || unexpectedAdds.length) {
+  if (missing.length - unexpectedMissing.length) {
+    console.log(`removing ${missing.length - unexpectedMissing.length} redirected URLs: ${missing.slice(0, 3).join(', ')}`);
+  }
+  if (unexpectedMissing.length || unexpectedAdds.length) {
     console.error(
-      `REFUSING TO WRITE - missing: ${missing.length} e.g. ${missing.slice(0, 3)}; unexpected adds: ${unexpectedAdds.length} e.g. ${unexpectedAdds.slice(0, 3)}`,
+      `REFUSING TO WRITE - missing: ${unexpectedMissing.length} e.g. ${unexpectedMissing.slice(0, 3)}; unexpected adds: ${unexpectedAdds.length} e.g. ${unexpectedAdds.slice(0, 3)}`,
     );
     process.exit(1);
   }
