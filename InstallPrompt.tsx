@@ -108,6 +108,7 @@ export default function InstallPrompt() {
 
   return (
     <div
+      className="install-prompt-root"
       role="dialog"
       aria-label={ar ? 'تثبيت وتحميل تطبيق دوايا': 'Install & Download DAWAYA App'}
       style={{

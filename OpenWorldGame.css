@@ -35,7 +35,7 @@
 
 /* Toast & Proximity Prompt */
 .ow-toast-banner{position:absolute;top:148px;left:50%;transform:translateX(-50%);z-index:24;background:#064e3bf2;border:1.5px solid #34d399;color:#ecfdf5;padding:7px 14px;border-radius:12px;font-size:.78rem;font-weight:700;box-shadow:0 8px 24px #0006;max-width:min(92%,460px);text-align:center}
-.ow-proximity-bar{position:absolute;bottom:142px;left:50%;transform:translateX(-50%);z-index:15;display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(92%,450px);padding:8px 12px;border-radius:13px;background:#071b32f2;border:1.5px solid #38bdf8;box-shadow:0 10px 30px #0007}
+.ow-proximity-bar{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:15;display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(54%,400px);padding:8px 12px;border-radius:13px;background:#071b32f2;border:1.5px solid #38bdf8;box-shadow:0 10px 30px #0007}
 .ow-prox-text{display:grid;gap:2px;min-width:0;flex:1}
 .ow-prox-text b{font-size:.82rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ow-prox-text small{font-size:.7rem;color:#7dd3fc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -44,6 +44,16 @@
 /* Loading & Department Info Dialog */
 .ow-loading{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:8px;background:#06172b99;color:white;font-weight:800;text-align:center;pointer-events:none;z-index:20}
 .ow-loading small{font-weight:400;font-size:.8rem}
+.ow-auth-slow{position:absolute;inset-inline:0;bottom:16px;z-index:61;display:grid;place-items:center;padding:0 14px;pointer-events:none}
+.ow-auth-slow-card{pointer-events:auto;max-width:430px;background:#0d2138f2;border:1px solid #2a4a6b;border-radius:12px;padding:12px 14px;color:#eaf2fb;text-align:right;box-shadow:0 6px 20px #0006}
+.ow-auth-slow-card p{margin:0 0 9px;font-size:.78rem;line-height:1.6;color:#c8d8ea}
+.ow-auth-slow-card button{width:100%;padding:10px 12px;border:0;border-radius:9px;background:#2f7dd1;color:#fff;font-weight:800;font-size:.82rem}
+.ow-webgl-fail{position:absolute;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:#06172bee;overflow:auto}
+.ow-webgl-fail-card{max-width:430px;background:#0d2138;border:1px solid #2a4a6b;border-radius:14px;padding:18px 18px 16px;color:#eaf2fb;text-align:right}
+.ow-webgl-fail-card h2{margin:0 0 8px;font-size:1rem;line-height:1.45;font-weight:800;color:#ffd479}
+.ow-webgl-fail-card p{margin:0 0 10px;font-size:.82rem;line-height:1.6;color:#c8d8ea}
+.ow-webgl-fail-card ul{margin:0 0 14px;padding-inline-start:18px;font-size:.78rem;line-height:1.7;color:#c8d8ea}
+.ow-webgl-fail-card button{width:100%;padding:11px 14px;border:0;border-radius:10px;background:#2f7dd1;color:#fff;font-weight:800;font-size:.86rem}
 .ow-dialog{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 28px));padding:20px;border-radius:18px;border:1px solid #7dd3fc;background:#071b32f5;box-shadow:0 20px 70px #0007;z-index:30}
 .ow-dialog b{font-size:1.1rem}
 .ow-dialog p{line-height:1.7;color:#d2e5f6;font-size:.88rem}
@@ -345,3 +355,134 @@ html body .ow-page .ow-stage .ow-controls .ow-action-stack {
 .ow-sbar-item small { color: #7dd3fc; font-size: .68rem; }
 .ow-staff-modal { max-width: 460px; }
 .ow-staff-quote { background: #071526; border-inline-start: 4px solid #38bdf8; padding: 10px 12px; border-radius: 9px; font-size: .84rem; line-height: 1.6; color: #f1f5f9; }
+
+/* ── Patient-care loop: case panel, pharmacy dispensing, debrief ─────────────────────────── */
+.ow-clinical-case-box{margin-top:14px;padding:14px;border:1px solid #2f6d8f;border-radius:16px;background:#0b2440;display:grid;gap:10px}
+.ow-clinical-case-box h3{margin:0;font-size:.98rem;color:#bfe3ff}
+.ow-case-steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ow-case-steps li{display:flex;align-items:center;gap:8px;font-size:.86rem;color:#9fb9d3}
+.ow-case-steps li.done{color:#6ee7b7}
+.ow-case-step-num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#12314f;border:1px solid #2f6d8f;font-size:.78rem;font-weight:800;color:#cfe4f7}
+.ow-case-steps li.done .ow-case-step-num{background:#0a6b4e;border-color:#0a6b4e;color:#fff}
+.ow-case-warning{margin:0;padding:9px 11px;border-radius:12px;background:#7f1d1d33;border:1px solid #b91c1c;color:#fecaca;font-size:.84rem;line-height:1.6}
+.ow-case-rx{padding:11px;border-radius:13px;background:#0f2f4d;border:1px solid #28567c;display:grid;gap:6px}
+.ow-case-rx b{font-size:.86rem;color:#bfe3ff}
+.ow-case-rx-line{margin:0;font-size:.9rem;color:#eaf4ff;font-weight:700}
+.ow-case-meds{padding:11px;border-radius:13px;background:#0f2f4d;border:1px solid #28567c;display:grid;gap:8px}
+.ow-case-meds b{font-size:.86rem;color:#bfe3ff}
+.ow-case-med-list{display:flex;flex-wrap:wrap;gap:8px}
+.ow-case-med-list .ow-danger-btn{flex:1 1 180px}
+.ow-case-phase{margin:0;font-size:.78rem;color:#93b4d2}
+.ow-case-outcome{padding:12px;border-radius:13px;display:grid;gap:8px}
+.ow-case-outcome.ok{background:#052e2b;border:1px solid #0a6b4e}
+.ow-case-outcome.bad{background:#3b0d0d;border:1px solid #b91c1c}
+.ow-case-outcome b{font-size:.95rem}
+.ow-case-outcome p{margin:0;font-size:.86rem;line-height:1.65;color:#dbeafe}
+.ow-pharmacy-row{padding:11px;border-radius:13px;background:#0f2f4d;border:1px solid #28567c;display:grid;gap:8px;margin-top:10px}
+.ow-pharmacy-row.closed{opacity:.55}
+.ow-pharmacy-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.ow-pharmacy-head b{font-size:.9rem;color:#eaf4ff}
+.ow-pharmacy-head small{font-size:.76rem;color:#93c5fd}
+.ow-pharmacy-rx{margin:0;font-size:.84rem;color:#bfe3ff}
+.ow-pharmacy-stock{display:flex;flex-wrap:wrap;gap:8px}
+.ow-pharmacy-stock .ow-step-btn{flex:1 1 150px}
+.ow-debrief{max-width:560px}
+.ow-debrief.ok .ow-modal-head h2{color:#6ee7b7}
+.ow-debrief.bad .ow-modal-head h2{color:#fca5a5}
+.ow-debrief-outcome{margin:0 0 12px;font-size:.95rem;line-height:1.7;color:#eaf4ff}
+.ow-debrief-missed,.ow-debrief-correct{padding:11px;border-radius:13px;background:#0f2f4d;border:1px solid #28567c;margin-bottom:10px}
+.ow-debrief-missed b,.ow-debrief-correct b{font-size:.86rem;color:#bfe3ff}
+.ow-debrief-missed ul{margin:8px 0 0;padding-inline-start:18px;display:grid;gap:6px}
+.ow-debrief-missed li{font-size:.86rem;line-height:1.6;color:#fecaca}
+.ow-debrief-correct p{margin:6px 0 0;font-size:.86rem;line-height:1.65;color:#dbeafe}
+.ow-debrief-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+
+/* ── Real game mode: the game owns the viewport, site chrome is hidden ──────────────────── */
+.ow-exit-btn{border:1px solid #f87171;background:#7f1d1d;color:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:.82rem;cursor:pointer;white-space:nowrap}
+.ow-exit-btn:active{transform:scale(.99)}
+
+/* Full-viewport game mode (CSS fallback when the Fullscreen API is unavailable). */
+.ow-page.ow-game-mode{position:fixed !important;inset:0 !important;width:100vw !important;height:100dvh !important;min-height:100dvh !important;padding:0 !important;margin:0 !important;border-radius:0 !important;overflow:hidden !important;z-index:9000 !important;background:#061326 !important}
+.ow-page.ow-game-mode .ow-header{display:none !important}
+.ow-page.ow-game-mode .ow-gm-bar{display:flex !important}
+.ow-gm-bar{display:none}
+.ow-page.ow-game-mode .ow-avatar{display:none !important}
+.ow-page.ow-game-mode .ow-hud{top:48px !important;left:8px !important;right:8px !important}
+.ow-page.ow-game-mode .ow-carried-chip{margin-top:96px !important}
+.ow-page.ow-game-mode .ow-gm-bar{height:40px !important;background:#061326e6 !important;border:1px solid #2b5275 !important;border-radius:12px !important;padding:0 10px !important;box-sizing:border-box !important;position:absolute !important;z-index:60 !important;top:max(6px,env(safe-area-inset-top,0px)) !important;left:max(6px,env(safe-area-inset-left,0px)) !important;right:max(6px,env(safe-area-inset-right,0px)) !important;align-items:center !important;gap:10px !important;min-width:0 !important}
+.ow-page.ow-game-mode .ow-gm-bar strong{flex:1 1 auto !important;min-width:0 !important;font-size:.86rem !important;line-height:1.2 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;color:#eaf4ff !important;text-shadow:0 1px 3px #0008}
+.ow-page.ow-game-mode .ow-gm-progress{flex:0 0 auto !important;font-size:.74rem !important;font-weight:700 !important;color:#bfe3ff !important;background:#0b2440d9 !important;border:1px solid #2b5275 !important;border-radius:10px !important;padding:5px 9px !important;white-space:nowrap !important}
+.ow-page.ow-game-mode .ow-xp,
+.ow-page.ow-game-mode .ow-fullscreen,
+.ow-page.ow-game-mode .ow-back,
+.ow-page.ow-game-mode .ow-top-floating-btns{display:none !important}
+.ow-page.ow-game-mode .ow-back{flex:0 0 auto !important;padding:6px 9px !important;font-size:.74rem !important}
+.ow-page.ow-game-mode .ow-exit-btn{flex:0 0 auto !important;padding:7px 10px !important;font-size:.76rem !important}
+.ow-page.ow-game-mode .ow-layout{display:block !important;position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;min-height:0 !important;gap:0 !important}
+.ow-page.ow-game-mode .ow-stage{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;min-height:0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important}
+.ow-page.ow-game-mode .ow-sidebar{display:none !important}
+.ow-page.ow-game-mode .ow-sidebar.ow-sidebar-open{display:block !important;position:absolute !important;z-index:28 !important;top:56px !important;left:10px !important;bottom:10px !important;width:min(350px,calc(100vw - 20px)) !important;max-height:none !important;overflow:auto !important;background:rgba(7,26,48,.97) !important}
+.ow-page.ow-game-mode .ow-footer{display:none !important}
+/* The mission strip sits below the header row instead of over it. */
+.ow-page.ow-game-mode .ow-progress{position:absolute !important;top:52px !important;left:50% !important;transform:translateX(-50%) !important;width:min(64%,520px) !important;z-index:30 !important}
+.ow-page.ow-game-mode .ow-progress-top{font-size:.78rem !important}
+.ow-page.ow-game-mode .ow-top-floating-btns{top:52px !important}
+
+/* Shared 3D shell: same full-viewport treatment. */
+html.game-mode .ms-page{position:fixed !important;inset:0 !important;width:100vw !important;height:100dvh !important;padding:0 !important;margin:0 !important;z-index:9000 !important}
+html.game-mode .ms-page .ms-wrapper{height:100% !important;width:100% !important;min-height:0 !important;border-radius:0 !important;border:0 !important}
+html.game-mode .ms-page .ms-wrapper .ms-viewport{height:100% !important}
+
+/* Mission panel button in the game bar, and the panel it opens. */
+.ow-panel-btn{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;border:1px solid #3b6588;border-radius:10px;padding:6px 10px;color:#dff1ff;background:#102d4b;font-size:.74rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.ow-panel-btn.on{border-color:#38bdf8;background:#12355b;box-shadow:0 0 0 2px #38bdf855;color:#fff}
+.ow-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid #24486b}
+.ow-panel-head div{display:grid;gap:2px}
+.ow-panel-head b{font-size:.9rem;color:#eaf4ff}
+.ow-panel-close{flex:0 0 auto;width:32px;height:32px;border:1px solid #3b6588;border-radius:10px;background:#0b2440;color:#dff1ff;font-size:1.1rem;font-weight:900;line-height:1;cursor:pointer}
+.ow-panel-close:hover{border-color:#54c9ef;background:#123255}
+.ow-case-board{display:grid;gap:6px;margin:0 0 14px}
+.ow-case-board h2{font-size:.82rem;margin:0;color:#99f6e4;display:flex;align-items:center}
+.ow-case-mission{margin:0;font-size:.74rem;font-weight:800;color:#fde68a}
+.ow-case-step{display:flex;align-items:center;gap:7px;font-size:.72rem;color:#cfe3f5;padding:4px 7px;border:1px solid #21415f;border-radius:9px;background:#0a1f36}
+.ow-case-step.done{border-color:#34d39988;background:#06392f88;color:#d1fae5}
+.ow-case-step small{margin-inline-start:auto;font-size:.62rem;color:#8fb0cc}
+.ow-case-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px;border:1px solid #21415f;border-radius:9px;background:#0a1f36;min-width:0}
+.ow-case-row.closed{border-color:#34d39988;background:#06392f66}
+.ow-case-row b{font-size:.7rem;color:#eaf4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ow-case-chip{font-size:.6rem;font-weight:800;border-radius:7px;padding:2px 6px;background:#1d4ed833;color:#bfdbfe;border:1px solid #3b82f655;white-space:nowrap;flex:0 0 auto}
+.ow-case-chip.closed{background:#05966933;color:#bbf7d0;border-color:#34d39966}
+.ow-case-step>span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.ow-case-board h2{font-size:.74rem}
+.ow-case-step{font-size:.66rem;padding:3px 6px}
+.ow-case-board{margin:0 0 8px;gap:4px}
+.ow-panel-head{margin-bottom:6px;padding-bottom:6px}
+
+/* While the panel is open it owns the left side: the mission card, the carried
+   chip and the station card would otherwise be drawn on top of it. */
+.ow-page.ow-game-mode.ow-panel-open .ow-progress,
+.ow-page.ow-game-mode.ow-panel-open .ow-carried-chip,
+.ow-page.ow-game-mode.ow-panel-open .ow-proximity-bar{opacity:0 !important;visibility:hidden !important;pointer-events:none !important}
+
+/* Modals open below the game bar instead of under it. */
+.ow-page.ow-game-mode .ow-modal-backdrop{padding:52px 10px 10px !important;align-items:flex-start !important}
+.ow-page.ow-game-mode .ow-clinical-modal{max-height:100% !important}
+.ow-page.ow-game-mode .ow-sidebar.ow-sidebar-open{top:54px !important;bottom:8px !important;max-height:none !important;width:min(380px,52vw) !important;padding:12px 12px 18px !important}
+.ow-page.ow-game-mode .ow-sidebar .ow-kicker{font-size:.6rem}
+
+/* The debrief has to fit under the game bar with all three actions visible. */
+.ow-page.ow-game-mode .ow-debrief{padding:10px 12px !important;gap:6px !important}
+.ow-page.ow-game-mode .ow-debrief .ow-modal-head{padding-bottom:5px !important}
+.ow-page.ow-game-mode .ow-debrief h2{font-size:1rem !important;margin:2px 0 !important}
+.ow-page.ow-game-mode .ow-debrief .ow-room-sub{font-size:.7rem !important}
+.ow-page.ow-game-mode .ow-debrief .ow-debrief-outcome{margin:0 !important;font-size:.74rem !important;line-height:1.45 !important}
+.ow-page.ow-game-mode .ow-debrief .ow-debrief-correct{padding:7px 9px !important;gap:2px !important}
+.ow-page.ow-game-mode .ow-debrief .ow-debrief-correct p{font-size:.72rem !important;margin:0 !important}
+.ow-page.ow-game-mode .ow-debrief .ow-debrief-actions{gap:6px !important;margin-top:2px !important;flex-wrap:wrap !important}
+.ow-page.ow-game-mode .ow-debrief .ow-debrief-actions button{padding:7px 10px !important;font-size:.72rem !important}
+
+/* Room sound state, always readable in the mission bar. */
+.ow-progress-actions{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+.ow-sound-btn{pointer-events:auto;cursor:pointer;border-radius:999px;font-size:.66rem;font-weight:700;line-height:1;padding:4px 8px;border:1px solid #ffffff40;background:#0b2440d9;color:#bfe3ff;white-space:nowrap}
+.ow-sound-btn.on{background:#065f46;border-color:#10b981;color:#d1fae5}
+.ow-sound-btn.off{background:#3f1d1d;border-color:#f87171;color:#fecaca}

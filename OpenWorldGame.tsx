@@ -1,8 +1,10 @@
 import { glyphName } from './medicalGlyph';
+import { nearestFixture, toggleNearestFixture, updateHospitalInteractives } from './openWorldRoomKit';
 import Icon from './Icon';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { Link } from 'react-router-dom';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { Link, useNavigate } from 'react-router-dom';
 import { useLang } from './i18n';
 import { useAuth } from './authContext';
 import { pick } from './types';
@@ -29,6 +31,8 @@ import {
  StaffNpcDef,
  WorkstationDef,
 } from './openWorldHospitalData';
+import { FloorId, ROOMS, STAIRS, STOREY_HEIGHT, floorAtPoint, floorLabel } from './openWorldInteriorLayout';
+import { AmbienceHandle, AmbienceZone, createAmbience } from './openWorldAmbience';
 import {
  computeNurseLevel,
  createDefaultOpenWorldState,
@@ -42,10 +46,22 @@ import {
  OpenWorldSceneRuntime,
 } from './openWorldSceneBuilder';
 import {
+ OpenWorldCaseDebriefModal,
  OpenWorldPatientModal,
  OpenWorldStaffModal,
  OpenWorldWorkstationModal,
 } from './OpenWorldClinicalModals';
+import {
+ ClinicalCaseState,
+ casePatientIdentity,
+ casePhaseLabelAr,
+ createDefaultClinicalCaseState,
+ evaluateAdministration,
+ getClinicalCase,
+ isCaseClosed,
+ renewClinicalCase,
+} from './openWorldClinicalCase';
+import RotateDevicePrompt from './RotateDevicePrompt';
 import './OpenWorldGame.css';
 
 type NearbyTarget =
@@ -59,9 +75,10 @@ type NearbyTarget =
 export default function OpenWorldGame() {
  const { lang } = useLang();
  const isAr = lang === 'ar';
- const { user, loading: authLoading } = useAuth();
+ const { user, loading: authLoading, authSlow, continueAsGuest } = useAuth();
  const activeUid = user?.uid ?? null;
 
+ const navigate = useNavigate();
  const pageRef = useRef<HTMLElement | null>(null);
  const mountRef = useRef<HTMLDivElement | null>(null);
  const joyBaseRef = useRef<HTMLDivElement | null>(null);
@@ -70,10 +87,16 @@ export default function OpenWorldGame() {
  const keysRef = useRef<Record<string, boolean>>({});
  const joyVecRef = useRef<{ x: number; z: number }>({ x: 0, z: 0 });
  const joyTouchIdRef = useRef<number | null>(null);
- const playerPosRef = useRef<THREE.Vector3>(new THREE.Vector3(0, 0, -8));
+ const playerPosRef = useRef<THREE.Vector3>(new THREE.Vector3(0, 0, 26.5));
+ const floorRef = useRef<FloorId>(0);
+ const lastFloorSwitchRef = useRef<number>(0);
  const playerRotYRef = useRef<number>(Math.PI);
 
  const [ready, setReady] = useState(false);
+ // Set when the device cannot give us a WebGL context at all. Without it the
+ // scene build throws, `ready` stays false and the player stares at the loading
+ // overlay forever, which reads as a broken app rather than an unsupported device.
+ const [webglBlocked, setWebglBlocked] = useState(false);
  const [progressLoaded, setProgressLoaded] = useState(false);
  const [loadedUserKey, setLoadedUserKey] = useState<string | null | undefined>(undefined);
  const [syncStatus, setSyncStatus] = useState<'loading'| 'saved'| 'saving'| 'guest'>('loading');
@@ -81,6 +104,7 @@ export default function OpenWorldGame() {
  const [gameState, setGameState] = useState<OpenWorldSavedState>(createDefaultOpenWorldState);
  const gameStateRef = useRef<OpenWorldSavedState>(gameState);
  gameStateRef.current = gameState;
+ const floor: FloorId = (gameState.floor ?? 0) as FloorId;
 
  const [droppedPositions, setDroppedPositions] = useState<Record<string, { x: number; z: number }>>({});
  const droppedPosRef = useRef<Record<string, { x: number; z: number }>>(droppedPositions);
@@ -92,11 +116,16 @@ export default function OpenWorldGame() {
  const [toastBanner, setToastBanner] = useState<string>('');
 
  const [nearby, setNearby] = useState<NearbyTarget>(null);
+ // Curtains and light switches are worked with E, so the player has to be told
+ // they are in reach: this drives the hint pill next to the interact button.
+ const [fixtureHint, setFixtureHint] = useState<'curtain' | 'light' | null>(null);
+ const fixtureHintRef = useRef<'curtain' | 'light' | null>(null);
  const nearbyRef = useRef<NearbyTarget>(null);
 
  const [activePatientModalId, setActivePatientModalId] = useState<string | null>(null);
  const [activeWorkstationModalId, setActiveWorkstationModalId] = useState<string | null>(null);
  const [activeStaffModalId, setActiveStaffModalId] = useState<string | null>(null);
+ const [debriefPatientId, setDebriefPatientId] = useState<string | null>(null);
  const [activeDeptDialog, setActiveDeptDialog] = useState<HospitalDepartment | null>(null);
 
  const autoLandscapeTriedRef = useRef(false);
@@ -107,6 +136,94 @@ export default function OpenWorldGame() {
  setToastBanner((prev) => (prev === (isAr ? msgAr : msgEn) ? '': prev));
  }, 4200);
  }, [isAr]);
+
+ // Room sound. The player's choice is kept in localStorage, so a reload keeps
+ // it, and the HUD always shows which state it is in rather than leaving them
+ // wondering why the building is silent.
+ const [audio, setAudio] = useState<{ enabled: boolean; muted: boolean; volume: number }>(() => {
+  try {
+   const raw = window.localStorage.getItem('aa_open_world_v3:audio');
+   if (raw) {
+    const parsed = JSON.parse(raw) as { enabled?: boolean; muted?: boolean; volume?: number };
+    return {
+     enabled: Boolean(parsed.enabled),
+     muted: Boolean(parsed.muted),
+     volume: typeof parsed.volume === 'number' ? parsed.volume : 0.35,
+    };
+   }
+  } catch {
+   /* an unreadable setting falls back to silent */
+  }
+  return { enabled: false, muted: false, volume: 0.35 };
+ });
+ const audioRef = useRef(audio);
+ audioRef.current = audio;
+ const ambienceRef = useRef<AmbienceHandle | null>(null);
+ if (!ambienceRef.current) ambienceRef.current = createAmbience(audio);
+
+ useEffect(() => {
+  try {
+   window.localStorage.setItem('aa_open_world_v3:audio', JSON.stringify(audio));
+  } catch {
+   /* private mode can refuse the write; the session still works */
+  }
+  ambienceRef.current?.setMuted(!audio.enabled || audio.muted);
+  ambienceRef.current?.setVolume(audio.volume);
+ }, [audio]);
+
+ const toggleSound = useCallback(async () => {
+  const amb = ambienceRef.current;
+  if (!amb) return;
+  // A reload keeps the choice but not the running AudioContext, so every tap
+  // tries to start it. Tapping once after a reload must actually make sound,
+  // not just flip a label.
+  const wasRunning = amb.contextState() === 'running';
+  if (!wasRunning) {
+   const state = await amb.resume();
+   if (state !== 'running') {
+    showToast('لم يتمكن المتصفح من تشغيل الصوت.', 'The browser would not start the sound.');
+    return;
+   }
+   amb.setVolume(audioRef.current.volume);
+   setAudio((prev) => ({ ...prev, enabled: true, muted: false }));
+   return;
+  }
+  if (!audioRef.current.enabled) {
+   setAudio((prev) => ({ ...prev, enabled: true, muted: false }));
+   return;
+  }
+  setAudio((prev) => ({ ...prev, muted: !prev.muted }));
+ }, [showToast]);
+
+ // Sound was left on from a previous visit: the first touch anywhere brings it
+ // back, which is what a player expects after a reload.
+ useEffect(() => {
+  if (!audio.enabled || audio.muted) return undefined;
+  const kick = () => {
+   const amb = ambienceRef.current;
+   if (amb && amb.contextState() !== 'running') void amb.resume();
+  };
+  window.addEventListener('pointerdown', kick, { once: true });
+  window.addEventListener('keydown', kick, { once: true });
+  return () => {
+   window.removeEventListener('pointerdown', kick);
+   window.removeEventListener('keydown', kick);
+  };
+ }, [audio.enabled, audio.muted]);
+
+ // The room bed steps back whenever the interface is talking: a dialog, a
+ // toast, the case debrief.
+ const interfaceSpeaking = Boolean(
+  activePatientModalId ||
+   activeWorkstationModalId ||
+   activeStaffModalId ||
+   activeDeptDialog ||
+   debriefPatientId ||
+   toastBanner,
+ );
+ useEffect(() => {
+  ambienceRef.current?.setDucked(interfaceSpeaking);
+ }, [interfaceSpeaking]);
 
  // Apply gaming mode class to html and attempt landscape lock on mount, restoring cleanly on unmount
  useEffect(() => {
@@ -122,6 +239,37 @@ export default function OpenWorldGame() {
  }
  };
  }, []);
+
+ // Game mode: the game owns the whole viewport and the site chrome is hidden.
+ useEffect(() => {
+ document.documentElement.classList.add('game-mode');
+ const requestOnce = () => {
+ void tryEnterLandscapeFullscreen();
+ };
+ window.addEventListener('pointerdown', requestOnce, { once: true });
+ const onPop = () => {
+ if (!document.documentElement.classList.contains('game-mode')) return;
+ if (document.fullscreenElement) {
+ void document.exitFullscreen().catch(() => {});
+ }
+ navigate('/games', { replace: true });
+ };
+ window.addEventListener('popstate', onPop);
+ return () => {
+ window.removeEventListener('pointerdown', requestOnce);
+ window.removeEventListener('popstate', onPop);
+ document.documentElement.classList.remove('game-mode');
+ };
+ }, [navigate]);
+
+ const exitGameMode = useCallback(() => {
+ if (document.fullscreenElement) {
+ void document.exitFullscreen().catch(() => {});
+ }
+ unlockOrientation();
+ document.documentElement.classList.remove('game-mode');
+ navigate('/games', { replace: true });
+ }, [navigate]);
 
  const tryEnterLandscapeFullscreen = useCallback(async () => {
  const target = pageRef.current;
@@ -187,11 +335,14 @@ export default function OpenWorldGame() {
  const { state } = await loadOpenWorldProgressForUser(activeUid);
  if (cancelled) return;
  setGameState(state);
- playerPosRef.current.set(state.position.x, 0, state.position.z);
+ const restoredFloor: FloorId = ((state.floor ?? floorAtPoint(state.position.x, state.position.z)) === 1 ? 1 : 0) as FloorId;
+ playerPosRef.current.set(state.position.x, restoredFloor * STOREY_HEIGHT, state.position.z);
  playerRotYRef.current = state.rotationY;
+ floorRef.current = restoredFloor;
  if (runtimeRef.current) {
  runtimeRef.current.playerGroup.position.copy(playerPosRef.current);
  runtimeRef.current.playerGroup.rotation.y = playerRotYRef.current;
+ runtimeRef.current.setFloor(restoredFloor);
  }
  setLoadedUserKey(activeUid);
  setProgressLoaded(true);
@@ -257,9 +408,15 @@ export default function OpenWorldGame() {
  return prev.workflowFlags.labResultReviewed;
  // Mission 4
  case 'm4-obj1-pickup-initial-med':
+ // "Review the initial medication order": the student has either looked at the
+ // patient (identity) or accepted the prescription. Waiting for the amoxicillin
+ // itself made this objective sit pending through the whole mission, because in
+ // this case the student must never pick the penicillin up at all.
  return (
  hasEq('eq-med-amoxicillin-pkg') ||
- prev.workflowFlags.allergyDiscrepancyBlocked
+ prev.workflowFlags.allergyDiscrepancyBlocked ||
+ Boolean(pt4?.identityConfirmed) ||
+ Boolean(prev.clinicalCases['patient-fatigue']?.rxAcceptedAt)
  );
  case 'm4-obj2-detect-allergy-block':
  return prev.workflowFlags.allergyDiscrepancyBlocked;
@@ -567,6 +724,7 @@ export default function OpenWorldGame() {
 
  const updatedPt = { ...curPt };
  const nextFlags = { ...prev.workflowFlags };
+ const nextClinicalCases = { ...prev.clinicalCases };
  let nextCarried = prev.carriedItemId;
  let nextInv = [...prev.inventory];
  const nextTasks = new Set(prev.completedTasks);
@@ -583,6 +741,14 @@ export default function OpenWorldGame() {
  updatedPt.vitalsMeasured = true;
  updatedPt.statusNoteAr = 'تم قياس العلامات الحيوية الخمس';
  updatedPt.statusNoteEn = '5 Vital signs measured';
+ const liveCase = nextClinicalCases[patientId];
+ if (liveCase && liveCase.outcome === 'none') {
+ nextClinicalCases[patientId] = {
+ ...liveCase,
+ vitalsAt: liveCase.vitalsAt ?? new Date().toISOString(),
+ phase: liveCase.phase === 'await_vitals' ? 'await_rx' : liveCase.phase,
+ };
+ }
  } else if (action === 'record_chart') {
  updatedPt.chartRecorded = true;
  updatedPt.visualState = 'stabilized';
@@ -642,6 +808,7 @@ export default function OpenWorldGame() {
  inventory: nextInv,
  completedTasks: Array.from(nextTasks),
  workflowFlags: nextFlags,
+ clinicalCases: nextClinicalCases,
  patientStates: {
  ...prev.patientStates,
  [patientId]: updatedPt,
@@ -737,9 +904,269 @@ export default function OpenWorldGame() {
  [],
  );
 
+ // ── Patient-care loop handlers (vitals → order → pharmacy → administration → outcome) ─────
+
+ const handleAcceptPrescription = useCallback(
+ (patientId: string) => {
+ const prev = gameStateRef.current;
+ const cstate = prev.clinicalCases[patientId];
+ const ptState = prev.patientStates[patientId];
+ if (!cstate || cstate.outcome !== 'none') return;
+ if (!ptState?.vitalsMeasured) {
+ showToast(
+ 'قِس العلامات الحيوية الخمس أولاً قبل اعتماد أي روشتة.',
+ 'Measure the five vital signs before accepting any order.',
+ );
+ return;
+ }
+ const now = new Date().toISOString();
+ setGameState((cur) => ({
+ ...cur,
+ clinicalCases: {
+ ...cur.clinicalCases,
+ [patientId]: {
+ ...(cur.clinicalCases[patientId] || createDefaultClinicalCaseState()),
+ rxAcceptedAt: now,
+ phase: cur.clinicalCases[patientId]?.dispensedItemId ? 'ready_to_give': 'await_dispense',
+ },
+ },
+ }));
+ showToast(
+ 'تم اعتماد الروشتة. توجه إلى شباك صيدلية المستشفى لصرف الدواء.',
+ 'Order accepted. Go to the hospital pharmacy counter to dispense the medication.',
+ );
+ },
+ [showToast],
+ );
+
+ const handleDispenseMedication = useCallback(
+ (patientId: string, itemId: EquipmentId) => {
+ setGameState((prev) => {
+ const cstate = prev.clinicalCases[patientId];
+ if (!cstate || cstate.outcome !== 'none') return prev;
+ const def = getClinicalCase(patientId, cstate.caseSeq);
+ if (!def) return prev;
+ const nextInv = prev.inventory.includes(itemId) ? prev.inventory : [...prev.inventory, itemId];
+ return {
+ ...prev,
+ inventory: nextInv,
+ carriedItemId: itemId,
+ clinicalCases: {
+ ...prev.clinicalCases,
+ [patientId]: { ...cstate, dispensedItemId: itemId, phase: 'ready_to_give'},
+ },
+ };
+ });
+ const medDef = HOSPITAL_EQUIPMENT_ITEMS.find((e) => e.id === itemId);
+ showToast(
+ `تم صرف ${medDef ? medDef.shortLabel.ar : itemId}. عُد إلى المريض وأعطه الدواء.`,
+ `Dispensed ${medDef ? medDef.shortLabel.en : itemId}. Return to the patient and administer it.`,
+ );
+ },
+ [showToast],
+ );
+
+ const handleAdministerMedication = useCallback(
+ (patientId: string, itemId: EquipmentId) => {
+ const prev = gameStateRef.current;
+ const cstate = prev.clinicalCases[patientId];
+ const def = getClinicalCase(patientId, cstate?.caseSeq);
+ const patientState = prev.patientStates[patientId];
+ const patientDef = HOSPITAL_PATIENTS.find((p) => p.id === patientId);
+ if (!def || !cstate || !patientState || !patientDef) return;
+ if (cstate.outcome !== 'none') return;
+
+ const dispensedForAnotherPatient = Object.entries(prev.clinicalCases).some(
+ ([otherId, other]) =>
+ otherId !== patientId &&
+ other.phase === 'ready_to_give'&&
+ other.dispensedItemId === itemId,
+ );
+
+ const result = evaluateAdministration({
+ def,
+ state: cstate,
+ patientState,
+ itemId,
+ dispensedForAnotherPatient,
+ });
+
+ const now = new Date().toISOString();
+ const recovered = result.outcome === 'recovered';
+ const isPenicillinCase = patientDef.hasPenicillinAllergy;
+ const avoidedPenicillin = isPenicillinCase && itemId !== 'eq-med-amoxicillin-pkg';
+
+ setGameState((cur) => {
+ const nextFlags = { ...cur.workflowFlags };
+ if (recovered && avoidedPenicillin) {
+ nextFlags.allergyDiscrepancyBlocked = true;
+ nextFlags.allergyEscalatedToTeam = true;
+ nextFlags.safeMedAdministered = true;
+ }
+ const rewardKey = `case:${patientId}:${result.outcome}:${cstate.attempt}`;
+ const isNewReward = !cur.rewardedEvents.includes(rewardKey);
+ const gainedXp = recovered && isNewReward ? 50 : 0;
+ const nextXp = cur.xp + gainedXp;
+ const nextInv = cur.inventory.filter((id) => id !== itemId);
+ const nextCases: Record<string, ClinicalCaseState> = { ...cur.clinicalCases };
+ nextCases[patientId] = {
+ ...cstate,
+ administeredItemId: itemId,
+ outcome: result.outcome,
+ missed: result.missed,
+ closedAt: now,
+ phase: recovered ? 'recovered': 'worsened',
+ };
+ for (const [otherId, other] of Object.entries(nextCases)) {
+ if (otherId !== patientId && other.dispensedItemId === itemId) {
+ nextCases[otherId] = { ...other, dispensedItemId: null, phase: other.rxAcceptedAt ? 'await_dispense': 'await_rx'};
+ }
+ }
+ return {
+ ...cur,
+ xp: nextXp,
+ level: computeNurseLevel(nextXp),
+ inventory: nextInv,
+ carriedItemId: cur.carriedItemId === itemId ? null : cur.carriedItemId,
+ workflowFlags: nextFlags,
+ clinicalCases: nextCases,
+ patientStates: {
+ ...cur.patientStates,
+ [patientId]: {
+ ...patientState,
+ medicationAdministered: recovered ? true : patientState.medicationAdministered,
+ allergyFlagged: avoidedPenicillin ? true : patientState.allergyFlagged,
+ visualState: recovered ? 'stabilized': 'distress',
+ statusNoteAr: recovered
+ ? 'تحسّن المريض بعد الدواء الصحيح'
+ : 'تدهورت حالة المريض بعد خطأ دوائي',
+ statusNoteEn: recovered
+ ? 'Patient improved after the correct medication'
+ : 'Patient deteriorated after a medication error',
+ },
+ },
+ rewardedEvents: isNewReward ? [...cur.rewardedEvents, rewardKey] : cur.rewardedEvents,
+ };
+ });
+
+ setDebriefPatientId(patientId);
+ },
+ [],
+ );
+
+ const handleRestartCase = useCallback(
+ (patientId: string) => {
+ setGameState((prev) => {
+ const prevCase = prev.clinicalCases[patientId];
+ const ptState = prev.patientStates[patientId];
+ const patientDef = HOSPITAL_PATIENTS.find((p) => p.id === patientId);
+ const fresh = createDefaultClinicalCaseState();
+ const hasVitals = Boolean(ptState?.vitalsMeasured);
+ const nextCase: ClinicalCaseState = {
+ ...fresh,
+ attempt: (prevCase?.attempt || 1) + 1,
+ caseSeq: prevCase?.caseSeq || 1,
+ vitalsAt: hasVitals ? new Date().toISOString() : null,
+ phase: hasVitals ? 'await_rx': 'await_vitals',
+ };
+ const staleItem = prevCase?.dispensedItemId;
+ const nextInv = staleItem ? prev.inventory.filter((id) => id !== staleItem) : prev.inventory;
+ return {
+ ...prev,
+ inventory: nextInv,
+ carriedItemId: staleItem && prev.carriedItemId === staleItem ? null : prev.carriedItemId,
+ clinicalCases: { ...prev.clinicalCases, [patientId]: nextCase },
+ patientStates: {
+ ...prev.patientStates,
+ [patientId]: {
+ ...ptState,
+ visualState: patientDef?.initialVisualState || 'resting',
+ statusNoteAr: 'بانتظار التقييم من جديد',
+ statusNoteEn: 'Awaiting reassessment',
+ medicationAdministered: false,
+ allergyFlagged: false,
+ },
+ },
+ };
+ });
+ setDebriefPatientId(null);
+ showToast(
+ 'تمت إعادة الحالة من البداية. جرّب المسار الصحيح هذه المرة.',
+ 'Case restarted from the beginning. Try the correct path this time.',
+ );
+ },
+ [showToast],
+ );
+
+ // A finished case hands the bed to the next patient: new person, new complaint,
+ // new order, fresh vitals — the previous case stays in the log.
+ const handleNextPatient = useCallback(
+ (patientId: string) => {
+ setGameState((prev) => {
+ const prevCase = prev.clinicalCases[patientId];
+ const ptState = prev.patientStates[patientId];
+ const patientDef = HOSPITAL_PATIENTS.find((p) => p.id === patientId);
+ const renewed = renewClinicalCase(prevCase);
+ const staleItem = prevCase?.dispensedItemId;
+ const nextInv = staleItem ? prev.inventory.filter((id) => id !== staleItem) : prev.inventory;
+ return {
+ ...prev,
+ inventory: nextInv,
+ carriedItemId: staleItem && prev.carriedItemId === staleItem ? null : prev.carriedItemId,
+ clinicalCases: { ...prev.clinicalCases, [patientId]: renewed },
+ patientStates: {
+ ...prev.patientStates,
+ [patientId]: {
+ ...ptState,
+ visualState: patientDef?.initialVisualState || 'waiting',
+ statusNoteAr: 'مريض جديد — بانتظار التقييم',
+ statusNoteEn: 'New patient — awaiting assessment',
+ vitalsMeasured: false,
+ vitalsRecorded: false,
+ medicationAdministered: false,
+ allergyFlagged: false,
+ specimenCollected: false,
+ },
+ },
+ };
+ });
+ setDebriefPatientId(null);
+ const slotCase = getClinicalCase(
+ patientId,
+ (gameStateRef.current.clinicalCases[patientId]?.caseSeq || 1) + 1,
+ );
+ if (slotCase?.identity) {
+ showToast(
+ `خرج المريض السابق. المريض الجديد: ${slotCase.identity.name.ar} — ${slotCase.identity.complaint.ar}`,
+ `Previous patient discharged. New patient: ${slotCase.identity.name.en} — ${slotCase.identity.complaint.en}`,
+ );
+ } else {
+ showToast('تم استقبال مريض جديد في نفس السرير.', 'A new patient has taken the bed.');
+ }
+ },
+ [showToast],
+ );
+
  // Contextual Primary Interaction Handler (Key E or Interact Button)
  const triggerInteract = useCallback(() => {
+ // A curtain or a light switch used to take every press in reach, which meant
+ // a patient standing at a curtained bed could not be examined at all: the
+ // curtain ate the press. The nearest thing now wins, and a patient,
+ // workstation or piece of equipment wins a near tie, so the bed still works
+ // and the curtain is still worked by standing at the curtain.
+ const player = runtimeRef.current?.playerGroup.position;
  const target = nearbyRef.current;
+ if (player) {
+  const fixture = nearestFixture(player);
+  // Only the things a nurse works at a bed outrank a fixture: a patient, a
+  // workstation or a piece of equipment. Staff and department zones keep the
+  // old behaviour, where the curtain or the switch still takes the press.
+  const workTarget = target && target.kind !== 'staff' && target.kind !== 'department';
+  if (fixture && (!workTarget || fixture.distance + 0.35 < target.dist)) {
+   toggleNearestFixture(player);
+   return;
+  }
+ }
  if (!target) {
  showToast(
  'اقترب من مريض، أو معدة طبية، أو محطة عمل، ثم اضغط تفاعل (E).',
@@ -769,10 +1196,26 @@ export default function OpenWorldGame() {
  const mount = mountRef.current;
  if (!mount) return;
 
+ // Probe before building anything: a missing context must show the device screen
+ // immediately, not after a build that never finishes.
+ const probeCanvas = document.createElement('canvas');
+ const probeGl = probeCanvas.getContext('webgl2') || probeCanvas.getContext('webgl');
+ if (!probeGl) {
+ setWebglBlocked(true);
+ setReady(false);
+ return;
+ }
+ try {
+ (probeGl.getExtension('WEBGL_lose_context') as { loseContext?: () => void } | null)?.loseContext?.();
+ } catch {
+ // best effort only
+ }
+
  let renderer: THREE.WebGLRenderer;
  try {
  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance'});
  } catch {
+ setWebglBlocked(true);
  setReady(false);
  return;
  }
@@ -790,6 +1233,16 @@ export default function OpenWorldGame() {
 
  const rt = buildOpenWorldHospitalScene(w, h);
  runtimeRef.current = rt;
+ // A neutral room environment, so the glTF furniture and people are lit by
+ // something other than the sun. Without it every metal surface renders black.
+ try {
+ const pmrem = new THREE.PMREMGenerator(renderer);
+ rt.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+ rt.scene.environmentIntensity = 0.035;
+ pmrem.dispose();
+ } catch {
+ /* the environment is a nicety; the scene still renders without it */
+ }
  rt.playerGroup.position.copy(playerPosRef.current);
  rt.playerGroup.rotation.y = playerRotYRef.current;
  rt.syncEquipmentAttachments(
@@ -801,6 +1254,7 @@ export default function OpenWorldGame() {
 
  let cameraYaw = 0;
  let cameraPitch = 0.26;
+ const camRaycaster = new THREE.Raycaster();
  let draggingCamera = false;
  let lastPointerX = 0;
  let lastPointerY = 0;
@@ -852,7 +1306,7 @@ export default function OpenWorldGame() {
  lastPointerY = e.clientY;
  const { dx, dy } = mapScreenDeltaToLandscape(rawDx, rawDy);
  cameraYaw -= dx * 0.0065;
- cameraPitch = THREE.MathUtils.clamp(cameraPitch + dy * 0.0045, -0.05, 0.78);
+ cameraPitch = THREE.MathUtils.clamp(cameraPitch + dy * 0.0045, -0.42, 1.02);
  };
 
  const onPointerUp = () => {
@@ -878,6 +1332,17 @@ export default function OpenWorldGame() {
  let alive = true;
  let lastTime = performance.now();
 
+
+
+
+ 
+ 
+ 
+
+
+
+
+
  const animate = (now: number) => {
  if (!alive) return;
  raf = requestAnimationFrame(animate);
@@ -900,10 +1365,10 @@ export default function OpenWorldGame() {
  const candX = THREE.MathUtils.clamp(rt.playerGroup.position.x + nx * dt * speed, -44, 44);
  const candZ = THREE.MathUtils.clamp(rt.playerGroup.position.z + nz * dt * speed, -44, 44);
 
- if (!rt.checkBlocked(candX, rt.playerGroup.position.z)) {
+ if (!rt.checkBlocked(candX, rt.playerGroup.position.z, floorRef.current)) {
  rt.playerGroup.position.x = candX;
  }
- if (!rt.checkBlocked(rt.playerGroup.position.x, candZ)) {
+ if (!rt.checkBlocked(rt.playerGroup.position.x, candZ, floorRef.current)) {
  rt.playerGroup.position.z = candZ;
  }
 
@@ -926,34 +1391,93 @@ export default function OpenWorldGame() {
  rt.playerTorso.position.y = THREE.MathUtils.damp(rt.playerTorso.position.y, 1.35, 8, dt);
  }
 
+ // The player is an animated character now: walk while moving, idle otherwise.
+ rt.playerAgent.setState(moving ? 'walk': 'idle');
+ rt.playerAgent.update(dt);
+
+ // Floor height: the player stands on the floor slab they are on.
+ rt.playerGroup.position.y = floorRef.current * STOREY_HEIGHT;
  playerPosRef.current.copy(rt.playerGroup.position);
+ {
+  // Which room the player is standing in decides the sound bed.
+  const amb = ambienceRef.current;
+  if (amb) {
+   const px = rt.playerGroup.position.x;
+   const pz = rt.playerGroup.position.z;
+   const room = ROOMS.find(
+    (r) => r.floor === floorRef.current && px >= r.rect.minX && px <= r.rect.maxX && pz >= r.rect.minZ && pz <= r.rect.maxZ,
+   );
+   let zone: AmbienceZone = 'corridor';
+   if (room) {
+    if (room.id.startsWith('ward')) zone = 'ward';
+    else if (room.id.startsWith('corridor')) zone = 'corridor';
+    else zone = room.id as AmbienceZone;
+   }
+   amb.setZone(zone);
+  }
+ }
  const px = playerPosRef.current.x;
  const pz = playerPosRef.current.z;
+
+ // Stairwell: walking into it moves you one floor up or down.
+ const inStairWell =
+ px > STAIRS.trigger.minX &&
+ px < STAIRS.trigger.maxX &&
+ pz > STAIRS.trigger.minZ &&
+ pz < STAIRS.trigger.maxZ;
+ if (inStairWell && now - lastFloorSwitchRef.current > 900) {
+ lastFloorSwitchRef.current = now;
+ const nextFloor: FloorId = floorRef.current === 0 ? 1 : 0;
+ floorRef.current = nextFloor;
+ rt.setFloor(nextFloor);
+ const arrival = nextFloor === 1 ? STAIRS.arrivalFloor1 : STAIRS.arrivalFloor0;
+ rt.playerGroup.position.set(arrival.x, nextFloor * STOREY_HEIGHT, arrival.z);
+ playerPosRef.current.copy(rt.playerGroup.position);
+ setGameState((prev) => ({ ...prev, floor: nextFloor }));
+ showToast(
+ nextFloor === 1 ? 'أنت الآن في الدور الثاني — أجنحة المرضى 101-104.' : 'أنت الآن في الدور الأرضي — الاستقبال والطوارئ والصيدلية.',
+ nextFloor === 1 ? 'Upper floor — inpatient wards 101-104.' : 'Ground floor — reception, emergency and pharmacy.',
+ );
+ }
+
+ const playerFloor = floorRef.current;
 
  // Update 3D Waypoint & Player Compass Arrow toward active mission objective
  const obj = activeObjectiveRef.current;
  if (obj) {
- rt.waypointGroup.position.set(obj.targetX, 0, obj.targetZ);
+ const objFloor: FloorId = obj.floor ?? 0;
+ rt.waypointGroup.visible = objFloor === playerFloor;
+ rt.waypointGroup.position.set(obj.targetX, objFloor * STOREY_HEIGHT, obj.targetZ);
  rt.waypointRing.scale.setScalar(1 + Math.sin(now * 0.005) * 0.1);
- rt.compassArrow.position.set(px, 2.55 + Math.sin(now * 0.006) * 0.05, pz);
+ rt.compassArrow.position.set(px, rt.playerGroup.position.y + 2.55 + Math.sin(now * 0.006) * 0.05, pz);
  const angleToTarget = Math.atan2(obj.targetX - px, obj.targetZ - pz);
  rt.compassArrow.rotation.y = angleToTarget;
  }
 
- // Animate pedestrians, patients, and ambulance lights
- rt.pedestrians.forEach((npc, i) => {
- const a = npc.phase + now * 0.001 * npc.speed;
- npc.group.position.x = npc.centerX + Math.cos(a) * npc.radius;
- npc.group.position.z = npc.centerZ + Math.sin(a) * npc.radius;
- npc.group.rotation.y = -a + Math.PI / 2;
- npc.outfit.position.y = 1.15 + Math.sin(now * 0.006 + i) * 0.025;
- });
+ // Staff and ambulatory patients walk their routes through the building.
+ rt.updateWalkers(dt);
+
+ // Doors swing open as the player walks up, curtains slide on their rails and
+ // room lights ease between on and off.
+ updateHospitalInteractives(dt, rt.playerGroup.position);
+ const fixture = nearestFixture(rt.playerGroup.position);
+ const nearForHint = nearbyRef.current;
+ // Only promise the fixture when E would actually work it, otherwise the pill
+ // advertises a curtain while the press opens the patient.
+ const workForHint = nearForHint && nearForHint.kind !== 'staff' && nearForHint.kind !== 'department';
+ const fixtureUsable = Boolean(fixture && (!workForHint || fixture.distance + 0.35 < nearForHint.dist));
+ const fixtureKind = fixtureUsable && fixture ? fixture.kind : null;
+ if (fixtureKind !== fixtureHintRef.current) {
+ fixtureHintRef.current = fixtureKind;
+ setFixtureHint(fixtureKind);
+ }
+
+ // Animate patients, and ambulance lights
+
 
  Object.values(rt.patientRigs).forEach((pr, idx) => {
- pr.marker.position.y = 2.22 + Math.sin(now * 0.0045 + idx) * 0.09;
+ pr.marker.position.y = (pr.def.inBed ? 1.95 : 2.05) + Math.sin(now * 0.0045 + idx) * 0.06;
  pr.marker.material.emissiveIntensity = 0.65 + Math.abs(Math.sin(now * 0.005 + idx)) * 1.1;
- pr.torso.position.y =
- (pr.def.inBed ? 0.88 : 1.02) + Math.sin(now * 0.003 + idx) * 0.015;
  });
 
  rt.ambulanceBeaconRed.material.emissiveIntensity = 0.6 + Math.abs(Math.sin(now * 0.009)) * 1.3;
@@ -963,6 +1487,7 @@ export default function OpenWorldGame() {
  let bestTarget: NearbyTarget = null;
 
  for (const pt of HOSPITAL_PATIENTS) {
+ if ((pt.floor ?? 0) !== playerFloor) continue;
  const d = Math.hypot(px - pt.x, pz - pt.z);
  if (d < 3.4 && (!bestTarget || d < bestTarget.dist)) {
  bestTarget = { kind: 'patient', item: pt, dist: d };
@@ -970,6 +1495,7 @@ export default function OpenWorldGame() {
  }
 
  for (const ws of HOSPITAL_WORKSTATIONS) {
+ if ((ws.floor ?? 0) !== playerFloor) continue;
  const d = Math.hypot(px - ws.x, pz - ws.z);
  if (d < 3.1 && (!bestTarget || d < bestTarget.dist)) {
  bestTarget = { kind: 'workstation', item: ws, dist: d };
@@ -978,6 +1504,7 @@ export default function OpenWorldGame() {
 
  for (const eq of HOSPITAL_EQUIPMENT_ITEMS) {
  if (eq.id === 'eq-collected-specimen') continue;
+ if ((eq.floor ?? 0) !== playerFloor) continue;
  const rig = rt.equipmentRigs[eq.id];
  if (!rig || rig.holder === 'player') continue;
  const d = Math.hypot(px - rig.worldPos.x, pz - rig.worldPos.z);
@@ -988,7 +1515,12 @@ export default function OpenWorldGame() {
 
  if (!bestTarget) {
  for (const st of HOSPITAL_STAFF_NPCS) {
- const d = Math.hypot(px - st.x, pz - st.z);
+ const live = rt.walkerPos[st.id];
+ const sx = live ? live.x : st.x;
+ const sz = live ? live.z : st.z;
+ const sf: FloorId = live ? live.floor : st.floor ?? 0;
+ if (sf !== playerFloor) continue;
+ const d = Math.hypot(px - sx, pz - sz);
  if (d < 3.0 && (!bestTarget || d < bestTarget.dist)) {
  bestTarget = { kind: 'staff', item: st, dist: d };
  }
@@ -997,6 +1529,7 @@ export default function OpenWorldGame() {
 
  if (!bestTarget) {
  for (const dept of HOSPITAL_DEPARTMENTS) {
+ if ((dept.floor ?? 0) !== playerFloor) continue;
  const d = Math.hypot(px - dept.x, pz - dept.z);
  if (d < 6.8 && (!bestTarget || d < bestTarget.dist)) {
  bestTarget = { kind: 'department', item: dept, dist: d };
@@ -1015,17 +1548,91 @@ export default function OpenWorldGame() {
  setNearby(bestTarget);
  }
 
- // Smooth 3rd-person camera follow
- const lookTarget = new THREE.Vector3(px, 1.48, pz);
- const camDist = 9.8;
- const horiz = Math.cos(cameraPitch) * camDist;
+ // Smooth 3rd-person camera follow, pulled in when a wall is in the way
+ // Look a little past the player and keep the camera over one shoulder: with
+ // the camera dead behind, the player's own head fills the middle of an
+ // indoor frame and the room behind them is hidden.
+ const shoulder = 0.85;
+ const lookAhead = 0.8;
+ const lookTarget = new THREE.Vector3(
+ px - Math.sin(cameraYaw) * lookAhead,
+ rt.playerGroup.position.y + 1.42,
+ pz - Math.cos(cameraYaw) * lookAhead,
+ );
+ const insideBuilding = px > -22.5 && px < 22.5 && pz > -16.5 && pz < 20.5;
+ // Indoors the camera sits higher and steeper so it clears the 3.6m walls and
+ // looks down into the room instead of being pushed into the wall behind.
+ // Indoors the camera sits low and close, like a shoulder camera: a steep
+ // top-down angle turns a room into a grey box and a long pull-back ends up
+ // jammed against the wall or the sign on it.
+ const effPitch = insideBuilding
+ ? THREE.MathUtils.clamp(cameraPitch, -0.30, 0.92)
+ : cameraPitch;
+ // Indoors the camera must stay under the slab of the storey above, otherwise it
+ // climbs into the ceiling and the frame shows the top of the floor slab instead
+ // of the room. Cap the pull-back by the headroom that is actually left.
+ const headY = rt.playerGroup.position.y + 1.48;
+ const ceilingY = floorRef.current * STOREY_HEIGHT + 3.8;
+ const headroomDist = Math.sin(effPitch) > 0.05 ? (ceilingY - headY) / Math.sin(effPitch) : 12;
+ const camDist = insideBuilding
+ ? Math.min(4.0, Math.max(2.8, headroomDist))
+ : 7.6;
+ const horiz = Math.cos(effPitch) * camDist;
  const desiredCam = new THREE.Vector3(
  px + Math.sin(cameraYaw) * horiz,
- rt.playerGroup.position.y + 2.55 + Math.sin(cameraPitch) * camDist,
+ rt.playerGroup.position.y + 2.35 + Math.sin(effPitch) * camDist,
  pz + Math.cos(cameraYaw) * horiz,
  );
- rt.camera.position.lerp(desiredCam, 1 - Math.exp(-6 * dt));
+ if (insideBuilding) {
+ desiredCam.x += Math.cos(cameraYaw) * shoulder;
+ desiredCam.z -= Math.sin(cameraYaw) * shoulder;
+ }
+ const camDir = desiredCam.clone().sub(lookTarget);
+ const camLen = camDir.length() || 1;
+ camDir.normalize();
+ let allowedDist = camLen;
+ if (rt.cameraOccluders.length > 0) {
+ camRaycaster.set(lookTarget, camDir);
+ camRaycaster.far = camLen;
+ const hits = camRaycaster
+ .intersectObjects(rt.cameraOccluders, true)
+ .filter((h) => !h.object.userData?.decor);
+ if (hits.length > 0) {
+ allowedDist = Math.max(1.9, hits[0].distance - 0.35);
+ }
+ }
+ const finalCam = lookTarget.clone().add(camDir.multiplyScalar(allowedDist));
+
+ if (rt.camera.position.distanceTo(finalCam) > 6) {
+ rt.camera.position.copy(finalCam);
+ } else {
+ rt.camera.position.lerp(finalCam, 1 - Math.exp(-9 * dt));
+ }
  rt.camera.lookAt(lookTarget);
+
+
+
+
+ 
+ // A staff member or a status marker standing on top of the lens fills the
+ // frame with a head or a ball, so both are hidden while they are that close.
+ rt.walkers.forEach((w) => {
+ w.group.visible = w.group.position.distanceTo(rt.camera.position) > 2.3;
+ });
+ // Status beacons only on the patient the player is actually stood at, so the
+ // rooms are not full of floating coloured spheres.
+ const focusPatientId = nearbyRef.current && nearbyRef.current.kind === 'patient' ? nearbyRef.current.item.id : null;
+ Object.values(rt.patientRigs).forEach((pr) => {
+ pr.marker.visible = pr.def.id === focusPatientId;
+ });
+
+
+ 
+ 
+
+
+
+ rt.playerGroup.visible = true;
 
  renderer.render(rt.scene, rt.camera);
  };
@@ -1124,8 +1731,39 @@ export default function OpenWorldGame() {
  };
 
  return (
- <main ref={pageRef} className="ow-page"dir={isAr ? 'rtl': 'ltr'}>
+ <main
+ ref={pageRef}
+ className={`ow-page ow-game-mode ${showGameMenu ? 'ow-panel-open': ''}`}
+ dir={isAr ? 'rtl': 'ltr'}
+ >
+ <RotateDevicePrompt lang={lang} />
+ <div className="ow-gm-bar">
+ <button type="button"className="ow-exit-btn"onClick={exitGameMode}>
+ {isAr ? 'خروج من اللعبة': 'Exit Game'}
+ </button>
+ <button
+ type="button"
+ className={`ow-panel-btn ${showGameMenu ? 'on': ''}`}
+ onClick={() => setShowGameMenu((v) => !v)}
+ aria-expanded={showGameMenu}
+ aria-label={isAr ? 'لوحة المهمة والحالات': 'Mission and case panel'}
+ >
+ <Icon name="star"size={15} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} />
+ {isAr ? 'المهمة': 'Mission'}
+ </button>
+ <strong>
+ {isAr ? 'محاكاة مستشفى التمريض المفتوح 3D': 'Open-World Nursing Hospital 3D'}
+ </strong>
+ <span className="ow-gm-progress">
+ {isAr
+ ? `المستوى ${gameState.level} • المهام ${gameState.completedMissions.length}/${NURSING_SHIFT_MISSIONS.length} • ${floorLabel(floor, 'ar')}`
+ : `Lv.${gameState.level} • Missions ${gameState.completedMissions.length}/${NURSING_SHIFT_MISSIONS.length} • ${floorLabel(floor, 'en')}`}
+ </span>
+ </div>
  <header className="ow-header">
+ <button type="button"className="ow-exit-btn"onClick={exitGameMode}>
+ {isAr ? 'خروج من اللعبة': 'Exit Game'}
+ </button>
  <Link to="/games"className="ow-back">
  ← {isAr ? 'مركز الألعاب': 'Game Center'}
  </Link>
@@ -1235,10 +1873,55 @@ export default function OpenWorldGame() {
  <b>
  <Icon name={glyphName(activeMission.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(activeMission.title, lang)}
  </b>
+ <span className="ow-progress-actions">
+ <button
+ type="button"
+ className={`ow-sound-btn ${audio.enabled && !audio.muted ? 'on' : 'off'}`}
+ onClick={() => void toggleSound()}
+ title={
+ !audio.enabled
+ ? isAr
+ ? 'اضغط لتشغيل صوت المكان'
+ : 'Tap to turn room sound on'
+ : audio.muted
+ ? isAr
+ ? 'إلغاء كتم الصوت'
+ : 'Unmute room sound'
+ : isAr
+ ? 'كتم الصوت'
+ : 'Mute room sound'
+ }
+ aria-label={
+ !audio.enabled
+ ? isAr
+ ? 'تشغيل الصوت'
+ : 'Turn sound on'
+ : audio.muted
+ ? isAr
+ ? 'إلغاء كتم الصوت'
+ : 'Unmute'
+ : isAr
+ ? 'كتم الصوت'
+ : 'Mute'
+ }
+ >
+ {!audio.enabled
+ ? isAr
+ ? '🔈 اضغط للصوت'
+ : '🔈 Sound off'
+ : audio.muted
+ ? isAr
+ ? '🔇 مكتوم'
+ : '🔇 Muted'
+ : isAr
+ ? '🔊 الصوت'
+ : '🔊 Sound on'}
+ </button>
  <span className="ow-mission-step-pill">
  {isAr
  ? `المهام ${gameState.completedMissions.length}/${NURSING_SHIFT_MISSIONS.length}`
  : `${gameState.completedMissions.length}/${NURSING_SHIFT_MISSIONS.length} Done`}
+ </span>
  </span>
  </div>
  <span className="ow-objective-line">
@@ -1259,8 +1942,8 @@ export default function OpenWorldGame() {
  {/* Compact Radar Minimap showing departments & active objective pulse */}
  <div className="ow-map"aria-hidden="true">
  <span></span>
- <small>{isAr ? 'المستشفى': 'RADAR'}</small>
- {HOSPITAL_DEPARTMENTS.slice(0, 7).map((p, i) => (
+ <small>{isAr ? floorLabel(floor, 'ar') : floorLabel(floor, 'en')}</small>
+ {HOSPITAL_DEPARTMENTS.filter((d) => (d.floor ?? 0) === floor).map((p, i) => (
  <i
  key={p.id}
  className={`ow-map-dot ow-map-dot-${i}`}
@@ -1400,7 +2083,44 @@ export default function OpenWorldGame() {
  </div>
  )}
 
- {!ready && (
+ {authSlow && !progressLoaded && !webglBlocked && (
+ <div className="ow-auth-slow" dir="rtl">
+ <div className="ow-auth-slow-card">
+ <p>
+ {isAr
+ ? 'تجهيز الحساب بياخد وقت أطول من المعتاد. تقدر تكمّل كضيف وتلعب من غير حساب.'
+ : 'Preparing your account is taking longer than usual. You can continue as a guest.'}
+ </p>
+ <button type="button" onClick={() => continueAsGuest()}>
+ {isAr ? 'كمّل كضيف' : 'Continue as guest'}
+ </button>
+ </div>
+ </div>
+ )}
+
+ {webglBlocked && (
+ <div className="ow-webgl-fail" dir="rtl">
+ <div className="ow-webgl-fail-card">
+ <h2>{isAr ? 'الرسم ثلاثي الأبعاد غير متاح على هذا الجهاز' : '3D graphics are not available on this device'}</h2>
+ <p>
+ {isAr
+ ? 'المتصفح لم يتمكن من تشغيل WebGL2، وهو مطلوب لفتح المستشفى ثلاثي الأبعاد.'
+ : 'This browser could not start WebGL2, which the 3D hospital needs.'}
+ </p>
+ <ul>
+ <li>{isAr ? 'حدّث المتصفح إلى أحدث إصدار، ويفضّل Chrome أو Safari.' : 'Update the browser, preferably Chrome or Safari.'}</li>
+ <li>{isAr ? 'فعّل تسريع الرسوميات (Hardware acceleration) من إعدادات المتصفح.' : 'Turn on hardware acceleration in the browser settings.'}</li>
+ <li>{isAr ? 'أغلق التطبيقات الثقيلة الأخرى ثم أعد المحاولة.' : 'Close other heavy apps, then try again.'}</li>
+ <li>{isAr ? 'لو استمرت المشكلة، افتح التطبيق من جهاز آخر.' : 'If it still fails, open the app on another device.'}</li>
+ </ul>
+ <button type="button" onClick={() => window.location.reload()}>
+ {isAr ? 'إعادة المحاولة' : 'Try again'}
+ </button>
+ </div>
+ </div>
+ )}
+
+ {!ready && !webglBlocked && (
  <div className="ow-loading">
  {isAr ? 'جارٍ تجهيز مستشفى التمريض ثلاثي الأبعاد…': 'Preparing 3D Nursing Hospital…'}
  <small>
@@ -1439,7 +2159,15 @@ export default function OpenWorldGame() {
  carriedItemId={gameState.carriedItemId}
  inventory={gameState.inventory}
  workflowFlags={gameState.workflowFlags}
+ clinicalCase={gameState.clinicalCases[activePatientModal.id] || null}
+ clinicalDef={getClinicalCase(
+ activePatientModal.id,
+ gameState.clinicalCases[activePatientModal.id]?.caseSeq ?? 1,
+ )}
  onClose={() => setActivePatientModalId(null)}
+ onAcceptPrescription={handleAcceptPrescription}
+ onAdministerMedication={handleAdministerMedication}
+ onRestartCase={handleRestartCase}
  onPatientAction={handlePatientAction}
  />
  )}
@@ -1452,13 +2180,35 @@ export default function OpenWorldGame() {
  inventory={gameState.inventory}
  placedItems={gameState.placedItems}
  patientStates={gameState.patientStates}
+ clinicalCases={gameState.clinicalCases}
  workflowFlags={gameState.workflowFlags}
+ activeMissionId={gameState.activeMissionId}
  onClose={() => setActiveWorkstationModalId(null)}
+ onDispenseMedication={handleDispenseMedication}
  onPickUpEquipment={handlePickUpEquipment}
  onPlaceCarriedItem={handlePlaceCarriedAtWorkstation}
  onCompleteWorkstationAction={handleWorkstationAction}
  />
  )}
+
+ {(() => {
+ if (!debriefPatientId) return null;
+ const cstate = gameState.clinicalCases[debriefPatientId];
+ const def = getClinicalCase(debriefPatientId, cstate?.caseSeq);
+ const pdef = HOSPITAL_PATIENTS.find((p) => p.id === debriefPatientId);
+ if (!def || !cstate || !pdef) return null;
+ return (
+ <OpenWorldCaseDebriefModal
+ lang={lang}
+ patient={pdef}
+ def={def}
+ caseState={cstate}
+ onRestart={() => handleRestartCase(debriefPatientId)}
+ onNextPatient={() => handleNextPatient(debriefPatientId)}
+ onClose={() => setDebriefPatientId(null)}
+ />
+ );
+ })()}
 
  {activeStaffModal && (
  <OpenWorldStaffModal
@@ -1548,6 +2298,42 @@ export default function OpenWorldGame() {
  zIndex: 19,
  }}
  >
+ {fixtureHint && (
+ <div
+ style={{
+ background: 'rgba(15, 23, 42, 0.86)',
+ color: '#e2e8f0',
+ borderRadius: 12,
+ padding: '8px 12px',
+ fontSize: 13,
+ display: 'flex',
+ alignItems: 'center',
+ gap: 8,
+ border: '1px solid rgba(148, 163, 184, 0.45)',
+ }}
+ >
+ <span
+ style={{
+ background: '#0ea5e9',
+ color: '#04121f',
+ fontWeight: 700,
+ borderRadius: 6,
+ padding: '1px 7px',
+ }}
+ >
+ E
+ </span>
+ <span>
+ {fixtureHint === 'curtain'
+ ? isAr
+ ? 'افتح أو أغلق الستارة'
+ : 'Open or close the curtain'
+ : isAr
+ ? 'أشعل أو أطفئ نور الغرفة'
+ : 'Switch the room lights'}
+ </span>
+ </div>
+ )}
  {gameState.carriedItemId && (
  <button
  type="button"
@@ -1586,7 +2372,65 @@ export default function OpenWorldGame() {
  dir={isAr ? 'rtl': 'ltr'}
  aria-hidden={!showGameMenu && isFullscreen}
  >
- <span className="ow-kicker">3D NURSING SIMULATION • 8 MISSIONS</span>
+ <header className="ow-panel-head">
+ <div>
+ <span className="ow-kicker">{isAr ? 'لوحة المناوبة' : 'SHIFT BOARD'}</span>
+ <b>{isAr ? 'المهمة والحالات' : 'Mission & live cases'}</b>
+ </div>
+ <button
+ type="button"
+ className="ow-panel-close"
+ onClick={() => setShowGameMenu(false)}
+ aria-label={isAr ? 'إغلاق اللوحة' : 'Close panel'}
+ >
+ ×
+ </button>
+ </header>
+
+ <section className="ow-case-board">
+ <h2>
+ <Icon name="star"size={16} style={{ verticalAlign: '-0.15em', marginInlineEnd: 6 }} />
+ {isAr ? 'خطوات المهمة الحالية': 'Current mission steps'}
+ </h2>
+ <p className="ow-case-mission">{pick(activeMission.title, lang)}</p>
+ {activeMission.objectives.map((obj) => {
+ const done = (gameState.missionProgress[activeMission.id] || []).includes(obj.id);
+ return (
+ <div key={obj.id} className={`ow-case-step ${done ? 'done': ''}`}>
+ <span>{done ? '✓': '○'}</span>
+ <span>{pick(obj.title, lang)}</span>
+ <small>{floorLabel((obj.floor ?? 0) as FloorId, isAr ? 'ar': 'en')}</small>
+ </div>
+ );
+ })}
+ </section>
+
+ <section className="ow-case-board">
+ <h2>
+ <Icon name="hospital"size={16} style={{ verticalAlign: '-0.15em', marginInlineEnd: 6 }} />
+ {isAr ? 'الحالات في المستشفى الآن': 'Live cases in the hospital'}
+ </h2>
+ {HOSPITAL_PATIENTS.map((p) => {
+ const cstate = gameState.clinicalCases[p.id];
+ const cdef = getClinicalCase(p.id, cstate?.caseSeq ?? 1);
+ const identity = casePatientIdentity(p, cdef);
+ const closed = isCaseClosed(cstate);
+ return (
+ <div
+ key={p.id}
+ className={`ow-case-row ${closed ? 'closed': ''}`}
+ title={pick(identity.complaint, lang)}
+ >
+ <b>{pick(identity.name, lang)}</b>
+ <span className={`ow-case-chip ${closed ? 'closed': 'live'}`}>
+ {cstate ? casePhaseLabelAr(cstate.phase) : isAr ? 'لا توجد حالة': 'No case'}
+ {cstate && cstate.caseSeq > 1 ? ` • #${cstate.caseSeq}` : ''}
+ </span>
+ </div>
+ );
+ })}
+ </section>
+
  <h1>
  {isAr
  ? 'مناوبة التمريض التفاعلية في المستشفى'

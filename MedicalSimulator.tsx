@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom';
 import * as THREE from 'three';
 import { useLang } from './i18n';
+import RotateDevicePrompt from './RotateDevicePrompt';
 import { useAuth } from './authContext';
 import { pick } from './types';
 import { mapScreenDeltaToLandscape, useGamingMode } from './useGamingMode';
@@ -916,6 +917,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 
  return (
  <main className="wrap ms-page"dir={isAr ? 'rtl': 'ltr'}>
+ <RotateDevicePrompt lang={lang} />
  <div
  ref={wrapperRef}
  dir={isAr ? 'rtl': 'ltr'}

@@ -8207,3 +8207,24 @@ input[type="date"].dw-date-empty::-webkit-datetime-edit-fields-wrapper { opacity
 .ds-details[open] > summary::before { content: '▴ '; }
 .ds-details .ds-ul { margin: 4px 0 8px; padding-inline-start: 18px; }
 .ds-details .ds-ul li { font-size: 13px; color: #4B5563; line-height: 1.7; }
+
+/* ─── GAME MODE: a game owns the whole viewport, site chrome is hidden ─────────────────── */
+html.game-mode .app>header,
+html.game-mode .app>footer,
+html.game-mode .app>nav,
+html.game-mode .pro-footer,
+html.game-mode .dawaya-v2-header,
+html.game-mode .dawaya-floating-bottom-dock,
+html.game-mode .chat-widget-root,
+html.game-mode .smart-app-banner,
+html.game-mode .app-install-banner,
+html.game-mode .install-prompt-root{display:none !important}
+html.game-mode .ms-page .ms-exit-btn{position:fixed !important;top:max(8px,env(safe-area-inset-top,0px)) !important;left:max(8px,env(safe-area-inset-left,0px)) !important;z-index:9600 !important;display:inline-flex !important;align-items:center;gap:6px !important;width:auto !important;min-width:110px !important;height:38px !important;padding:0 14px !important;background:#7f1d1d !important;color:#fff !important;border:1px solid #f87171 !important;border-radius:12px !important;font-size:.82rem !important;font-weight:800 !important;visibility:visible !important;opacity:1 !important}
+html.game-mode .ms-page .ms-exit-btn span{display:inline !important}
+html.game-mode,html.game-mode body{overflow:hidden !important;height:100% !important;margin:0 !important}
+html.game-mode #root{padding:0 !important;margin:0 !important}
+html.game-mode .app{padding:0 !important;margin:0 !important;min-height:0 !important}
+html.game-mode .ms-page{position:fixed !important;inset:0 !important;width:100vw !important;height:100dvh !important;min-height:100dvh !important;padding:0 !important;margin:0 !important;z-index:9000 !important}
+html.game-mode .ms-page .ms-wrapper{height:100% !important;width:100% !important;min-height:0 !important;border-radius:0 !important;border:0 !important}
+html.game-mode .ms-page .ms-wrapper .ms-viewport{height:100% !important}
+

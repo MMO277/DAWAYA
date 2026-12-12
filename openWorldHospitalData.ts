@@ -1,4 +1,5 @@
 import { Lang } from './types';
+import { FloorId, INTERIOR_POINTS } from './openWorldInteriorLayout';
 
 export type BilingualText = { ar: string; en: string };
 
@@ -9,6 +10,8 @@ export type EquipmentId =
  | 'eq-collected-specimen'
  | 'eq-med-amoxicillin-pkg'
  | 'eq-med-azithromycin-pkg'
+ | 'eq-med-paracetamol-pkg'
+ | 'eq-med-nitrofurantoin-pkg'
  | 'eq-sterile-dressing-kit'
  | 'eq-supply-box'
  | 'eq-sbar-handover-binder'
@@ -36,6 +39,7 @@ export interface HospitalDepartment {
  factEn: string;
  doorSide: 'south'| 'north'| 'east'| 'west';
  isBuildingShell: boolean;
+ floor?: FloorId;
 }
 
 export interface WorkstationDef {
@@ -54,7 +58,9 @@ export interface WorkstationDef {
  | 'pharmacy_counter'
  | 'supply_shelf'
  | 'treatment_table'
- | 'er_supply_cart';
+ | 'er_supply_cart'
+ | 'reception_desk';
+ floor?: FloorId;
 }
 
 export interface EquipmentItemDef {
@@ -67,6 +73,7 @@ export interface EquipmentItemDef {
  spawnX: number;
  spawnZ: number;
  spawnWorkstationId: string;
+ floor?: FloorId;
  targetWorkstationId?: string;
  targetPatientId?: string;
 }
@@ -111,6 +118,7 @@ export interface PatientDef {
  hasPenicillinAllergy: boolean;
  vitals: PatientVitalSigns;
  assignedMissionId: string;
+ floor?: FloorId;
  requiredEquipmentId?: EquipmentId;
  medicationOrder?: MedicationOrderSpec;
  dialogue: {
@@ -146,6 +154,7 @@ export interface StaffNpcDef {
  x: number;
  z: number;
  color: number;
+ floor?: FloorId;
  greeting: BilingualText;
 }
 
@@ -156,6 +165,7 @@ export interface MissionObjectiveDef {
  targetX: number;
  targetZ: number;
  targetLabel: BilingualText;
+ floor?: FloorId;
 }
 
 export interface NursingMissionDef {
@@ -367,6 +377,16 @@ export const HOSPITAL_WORKSTATIONS: WorkstationDef[] = [
  kind: 'pharmacy_counter',
  },
  {
+ id: 'ws-reception-desk',
+ departmentId: 'dept-reception-plaza',
+ name: { ar: 'استقبال المستشفى وإرشاد المرضى', en: 'Hospital Reception & Patient Wayfinding'},
+ promptLabel: { ar: 'تسجيل وصول • دليل الأقسام والأدوار', en: 'Check In • Department & Floor Directory'},
+ icon: 'clipboardList',
+ x: 0,
+ z: 15,
+ kind: 'reception_desk',
+ },
+ {
  id: 'ws-supply-shelf',
  departmentId: 'dept-pharmacy',
  name: { ar: 'غرفة المعدات والمستلزمات الطبية', en: 'Medical Equipment & Supply Room'},
@@ -490,6 +510,40 @@ export const HOSPITAL_EQUIPMENT_ITEMS: EquipmentItemDef[] = [
  targetPatientId: 'patient-fatigue',
  },
  {
+ id: 'eq-med-paracetamol-pkg',
+ name: {
+ ar: 'عبوة باراسيتامول 500 ملجم (مسكن وخافض حرارة)',
+ en: 'Paracetamol 500mg Sealed Package (Analgesic / Antipyretic)',
+ },
+ shortLabel: { ar: 'عبوة باراسيتامول', en: 'Paracetamol Pkg'},
+ description: {
+ ar: 'مسكن وخافض حرارة؛ يُستخدم للأعراض الفيروسية وللألم البسيط دون مضاد حيوي.',
+ en: 'Analgesic and antipyretic for viral symptoms and mild pain, without any antibiotic.',
+ },
+ icon: 'pill',
+ color: 0x22c55e,
+ spawnX: 22.4,
+ spawnZ: 16.4,
+ spawnWorkstationId: 'ws-pharmacy-counter',
+ },
+ {
+ id: 'eq-med-nitrofurantoin-pkg',
+ name: {
+ ar: 'عبوة نيتروفورانتوين 100 ملجم (مضاد حيوي للمسالك البولية)',
+ en: 'Nitrofurantoin 100mg Sealed Package (Urinary Antibiotic)',
+ },
+ shortLabel: { ar: 'عبوة نيتروفورانتوين', en: 'Nitrofurantoin Pkg'},
+ description: {
+ ar: 'خيار معتمد لالتهاب المسالك البولية؛ لا يُستخدم مع حساسية السلفا بديلاً عشوائياً.',
+ en: 'Approved urinary tract option; not an arbitrary substitute when sulfa sensitivity is documented.',
+ },
+ icon: 'pill',
+ color: 0xa855f7,
+ spawnX: 22.9,
+ spawnZ: 17.9,
+ spawnWorkstationId: 'ws-pharmacy-counter',
+ },
+ {
  id: 'eq-sterile-dressing-kit',
  name: {
  ar: 'صينية التعقيم والضماد الجراحي',
@@ -597,8 +651,8 @@ export const HOSPITAL_PATIENTS: PatientDef[] = [
  age: 34,
  roomLabel: { ar: 'قسم الطوارئ والفرز — سرير T1', en: 'Emergency Triage — Bay T1'},
  departmentId: 'dept-emergency',
- x: -23.5,
- z: -7.2,
+ x: -19.0,
+ z: 12.0,
  inBed: true,
  outfitColor: 0x38bdf8,
  initialVisualState: 'waiting',
@@ -644,8 +698,8 @@ export const HOSPITAL_PATIENTS: PatientDef[] = [
  age: 52,
  roomLabel: { ar: 'المستشفى الرئيسي — جناح 101 (سرير غربي)', en: 'Main Hospital — Ward 101 (West Bed)'},
  departmentId: 'dept-hospital',
- x: -9.5,
- z: -26.5,
+ x: 12.0,
+ z: -2.0,
  inBed: true,
  outfitColor: 0x0284c7,
  initialVisualState: 'resting',
@@ -691,8 +745,8 @@ export const HOSPITAL_PATIENTS: PatientDef[] = [
  age: 41,
  roomLabel: { ar: 'المستشفى الرئيسي — جناح 102 (سرير أوسط)', en: 'Main Hospital — Ward 102 (Central Bed)'},
  departmentId: 'dept-hospital',
- x: 0,
- z: -27.5,
+ x: -8.0,
+ z: -1.0,
  inBed: true,
  outfitColor: 0x8b5cf6,
  initialVisualState: 'resting',
@@ -738,9 +792,10 @@ export const HOSPITAL_PATIENTS: PatientDef[] = [
  age: 47,
  roomLabel: { ar: 'المستشفى الرئيسي — جناح 103 (سرير شرقي)', en: 'Main Hospital — Ward 103 (East Bed)'},
  departmentId: 'dept-hospital',
- x: 9.5,
- z: -26.5,
+ x: 12.5,
+ z: -5.0,
  inBed: true,
+ floor: 1,
  outfitColor: 0x059669,
  initialVisualState: 'sitting',
  presentingComplaint: {
@@ -809,8 +864,8 @@ export const HOSPITAL_PATIENTS: PatientDef[] = [
  age: 29,
  roomLabel: { ar: 'قسم الطوارئ — غرفة الفحص المعقمة E2', en: 'Emergency Dept — Sterile Exam Room E2'},
  departmentId: 'dept-emergency',
- x: -26.5,
- z: -4.2,
+ x: -19.0,
+ z: 17.2,
  inBed: false,
  outfitColor: 0x14b8a6,
  initialVisualState: 'sitting',
@@ -856,8 +911,8 @@ export const HOSPITAL_PATIENTS: PatientDef[] = [
  age: 64,
  roomLabel: { ar: 'قسم الطوارئ — وحدة المراقبة الحرجة C1', en: 'Emergency Dept — Critical Observation Bay C1'},
  departmentId: 'dept-emergency',
- x: -26.2,
- z: -7.8,
+ x: -11.5,
+ z: 12.0,
  inBed: true,
  outfitColor: 0xef4444,
  initialVisualState: 'distress',
@@ -909,6 +964,19 @@ export const HOSPITAL_STAFF_NPCS: StaffNpcDef[] = [
  greeting: {
  ar: '«أهلاً بكِ في مناوبتكِ التمريضية! راجعي لوحة المهام الـ 8، وتأكدي من قياس العلامات الحيوية وفحص الحساسية قبل إعطاء أي دواء.»',
  en: '"Welcome to your nursing shift! Follow the 8 shift missions, always measure vitals, and check allergies before administering any medication."',
+ },
+ },
+ {
+ id: 'staff-receptionist',
+ name: { ar: 'أ. نورا (موظفة الاستقبال)', en: 'Nora (Reception Officer)'},
+ roleTitle: { ar: 'تسجيل المرضى وإرشادهم للأقسام', en: 'Patient Check-In & Wayfinding'},
+ icon: 'clipboardList',
+ x: 0,
+ z: 15,
+ color: 0x0ea5e9,
+ greeting: {
+ ar: '«أهلاً بكِ في مستشفى دوايا. الطوارئ على يسارك في الدور الأرضي، والصيدلية على يمينك، والمعمل والأشعة في آخر الممر. أجنحة المرضى 101-104 في الدور الثاني بالسلالم في آخر الممر.»',
+ en: '"Welcome to DAWAYA Hospital. Emergency is on your left on the ground floor, Pharmacy on your right, and the Lab and Radiology are down the corridor. Inpatient wards 101-104 are upstairs via the stairs at the end of the corridor."',
  },
  },
  {
@@ -1355,4 +1423,50 @@ export function createInitialPatientStates(): Record<string, PatientSimState> {
  };
  }
  return map;
+}
+
+
+// ---------------------------------------------------------------------------
+// The hospital is now one building with two floors, so every entity that used
+// to sit somewhere on the outdoor campus is moved to its room inside it.
+// Mission objectives keep pointing at the entity they belong to: their old
+// coordinates are matched against the entity's old coordinates before the move.
+// ---------------------------------------------------------------------------
+interface LegacyAnchor { x: number; z: number; point: { x: number; z: number; floor: FloorId } }
+const LEGACY_ANCHORS: LegacyAnchor[] = [];
+
+const relocateEntity = (entity: { id: string; x: number; z: number; floor?: FloorId }) => {
+  const point = INTERIOR_POINTS[entity.id];
+  if (!point) return;
+  LEGACY_ANCHORS.push({ x: entity.x, z: entity.z, point });
+  entity.x = point.x;
+  entity.z = point.z;
+  entity.floor = point.floor;
+};
+
+HOSPITAL_DEPARTMENTS.forEach(relocateEntity);
+HOSPITAL_WORKSTATIONS.forEach(relocateEntity);
+HOSPITAL_PATIENTS.forEach(relocateEntity);
+HOSPITAL_STAFF_NPCS.forEach(relocateEntity);
+
+for (const eq of HOSPITAL_EQUIPMENT_ITEMS) {
+  const point = INTERIOR_POINTS[eq.id];
+  if (!point) continue;
+  LEGACY_ANCHORS.push({ x: eq.spawnX, z: eq.spawnZ, point });
+  eq.spawnX = point.x;
+  eq.spawnZ = point.z;
+  eq.floor = point.floor;
+}
+
+for (const mission of NURSING_SHIFT_MISSIONS) {
+  for (const objective of mission.objectives) {
+    const match = LEGACY_ANCHORS.find(
+      (a) => Math.abs(a.x - objective.targetX) < 0.4 && Math.abs(a.z - objective.targetZ) < 0.4,
+    );
+    if (match) {
+      objective.targetX = match.point.x;
+      objective.targetZ = match.point.z;
+      objective.floor = match.point.floor;
+    }
+  }
 }

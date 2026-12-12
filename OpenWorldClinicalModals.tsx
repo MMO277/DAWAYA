@@ -12,6 +12,16 @@ import {
  WorkstationDef,
 } from './openWorldHospitalData';
 import { OpenWorldWorkflowFlags } from './openWorldCloudPersistence';
+import {
+  casePhaseLabelAr,
+  ClinicalCaseDef,
+  ClinicalCaseState,
+  ClinicalMissKey,
+  casePatientIdentity,
+  getClinicalCase,
+  missTeaching,
+  PHARMACY_MEDICATION_IDS,
+} from './openWorldClinicalCase';
 
 interface PatientModalProps {
  lang: Lang;
@@ -20,7 +30,12 @@ interface PatientModalProps {
  carriedItemId: EquipmentId | null;
  inventory: EquipmentId[];
  workflowFlags: OpenWorldWorkflowFlags;
+ clinicalCase: ClinicalCaseState | null;
+ clinicalDef: ClinicalCaseDef | null;
  onClose: () => void;
+ onAcceptPrescription: (patientId: string) => void;
+ onAdministerMedication: (patientId: string, itemId: EquipmentId) => void;
+ onRestartCase: (patientId: string) => void;
  onPatientAction: (
  patientId: string,
  action:
@@ -44,18 +59,17 @@ export function OpenWorldPatientModal({
  carriedItemId,
  inventory,
  workflowFlags,
+ clinicalCase,
+ clinicalDef,
  onClose,
+ onAcceptPrescription,
+ onAdministerMedication,
+ onRestartCase,
  onPatientAction,
 }: PatientModalProps) {
  const isAr = lang === 'ar';
- const [fiveRightsChecked, setFiveRightsChecked] = useState<Record<string, boolean>>({
- rightPatient: false,
- rightDrug: false,
- rightDose: false,
- rightRoute: false,
- rightTime: false,
- });
- const [feedbackMsg, setFeedbackMsg] = useState<string>('');
+  const [feedbackMsg, setFeedbackMsg] = useState<string>('');
+ const patientIdentity = casePatientIdentity(patient, clinicalDef);
 
  const hasVitalsTool =
  carriedItemId === 'eq-vitals-kit'||
@@ -68,21 +82,6 @@ export function OpenWorldPatientModal({
  const hasSterileContainer =
  carriedItemId === 'eq-specimen-container'|| inventory.includes('eq-specimen-container');
 
- const hasSafeMed =
- carriedItemId === 'eq-med-azithromycin-pkg'||
- inventory.includes('eq-med-azithromycin-pkg');
-
- const allFiveRightsVerified =
- fiveRightsChecked.rightPatient &&
- fiveRightsChecked.rightDrug &&
- fiveRightsChecked.rightDose &&
- fiveRightsChecked.rightRoute &&
- fiveRightsChecked.rightTime;
-
- const toggleRight = (key: string) => {
- setFiveRightsChecked((prev) => ({ ...prev, [key]: !prev[key] }));
- };
-
  return (
  <div className="ow-modal-backdrop"role="dialog"aria-modal="true">
  <div className="ow-clinical-modal"dir={isAr ? 'rtl': 'ltr'}>
@@ -94,11 +93,11 @@ export function OpenWorldPatientModal({
  : 'SIMULATED TRAINING RECORD — NOT REAL PATIENT DATA'}
  </span>
  <h2>
- <Icon name="hospital"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{pick(patient.name, lang)}{''}
+ <Icon name="hospital"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{pick(patientIdentity.name, lang)}{''}
  <small className="ow-code-pill">{patient.patientCode}</small>
  </h2>
  <p className="ow-room-sub">
- {pick(patient.roomLabel, lang)} • {isAr ? `العمر: ${patient.age} سنة`: `Age: ${patient.age} yrs`}
+ {pick(patient.roomLabel, lang)} • {isAr ? `العمر: ${patientIdentity.age} سنة`: `Age: ${patientIdentity.age} yrs`}
  </p>
  </div>
  <button type="button"className="ow-close"onClick={onClose} aria-label="Close">
@@ -268,7 +267,11 @@ export function OpenWorldPatientModal({
  onPatientAction(patient.id, 'provide_comfort');
  setFeedbackMsg(
  isAr
- ? 'تم تقديم الرعاية التمريضية المساندة وطمأنة المريض.'
+ ? patient.id === 'patient-deterioration' && !patientState.escalatedToTeam
+ ? 'تم تقديم الأكسجين والوضعية الآمنة. بقيت خطوة واحدة: صعّد الحالة للفريق الطبي.'
+ : 'تم تقديم الرعاية التمريضية المساندة وطمأنة المريض.'
+ : patient.id === 'patient-deterioration' && !patientState.escalatedToTeam
+ ? 'Oxygen and safe positioning done. One step left: escalate the case to the clinical team.'
  : 'Provided supportive nursing comfort and positioning.',
  );
  }}
@@ -298,7 +301,11 @@ export function OpenWorldPatientModal({
  onPatientAction(patient.id, 'escalate_team');
  setFeedbackMsg(
  isAr
- ? 'تم إبلاغ الممرضة المسؤولة والطبيب المناوب بتطورات حالة المريض!'
+ ? patient.id === 'patient-deterioration' && !patientState.comfortProvided
+ ? 'تم التصعيد. بقيت خطوة واحدة: قدّم الأكسجين المساند والوضعية الآمنة.'
+ : 'تم إبلاغ الممرضة المسؤولة والطبيب المناوب بتطورات حالة المريض!'
+ : patient.id === 'patient-deterioration' && !patientState.comfortProvided
+ ? 'Escalated. One step left: give oxygen and the safe position.'
  : 'Notified Charge Nurse and Physician of patient clinical status!',
  );
  }}
@@ -387,141 +394,22 @@ export function OpenWorldPatientModal({
  </section>
  )}
 
- {patient.medicationOrder && (
- <section className="ow-med-safety-box">
- <h3>
- <Icon name="pill"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{''}
- {isAr
- ? 'التحقق من سلامة الدواء والحقوق الخمسة (Medication Safety Check)'
- : 'Medication Administration & 5-Rights Safety Verification'}
- </h3>
- <div className="ow-med-order-summary">
- <span>
- <b>{isAr ? 'الأمر الأولي:': 'Initial Order:'}</b>{''}
- {pick(patient.medicationOrder.initialMedication, lang)} ({patient.medicationOrder.initialDose})
- </span>
- <span>
- <b>{isAr ? 'الطريق والوقت:': 'Route & Time:'}</b>{''}
- {pick(patient.medicationOrder.initialRoute, lang)} • {patient.medicationOrder.scheduledTime}
- </span>
- </div>
-
- {!workflowFlags.allergyDiscrepancyBlocked ? (
- <div className="ow-allergy-stop-card">
- <p>{pick(patient.medicationOrder.allergyNote, lang)}</p>
- <button
- type="button"
- className="ow-danger-btn"
- onClick={() => {
- onPatientAction(patient.id, 'block_allergy_med');
- setFeedbackMsg(
- isAr
- ? 'أحسنت! تم حظر إعطاء الأموكسيسيلين بسبب حساسية البنسلين وإبلاغ الصيدلية لصرف البديل الآمن (أزيثروميسين).'
- : 'Excellent! Blocked Amoxicillin due to Penicillin allergy and notified Pharmacy to dispense safe Azithromycin.',
- );
- }}
- >
- {''}
- {isAr
- ? 'إيقاف إعطاء البنسلين والإبلاغ عن تعارض الحساسية'
- : 'Block Penicillin Administration & Report Allergy Discrepancy'}
- </button>
- </div>
- ) : (
- <div className="ow-safe-med-panel">
- <p className="ow-safe-order-line">
- {''}
- <b>
- {isAr ? 'الأمر البديل المعتمد:': 'Approved Safe Alternative:'}{''}
- {pick(patient.medicationOrder.safeAlternativeMedication, lang)}
- </b>{''}
- ({patient.medicationOrder.safeAlternativeDose})
- </p>
- <div className="ow-rights-checklist">
- <label>
- <input
- type="checkbox"
- checked={fiveRightsChecked.rightPatient}
- onChange={() => toggleRight('rightPatient')}
+ {clinicalDef && clinicalCase && (
+ <ClinicalCasePanel
+ lang={lang}
+ patient={patient}
+ def={clinicalDef}
+ caseState={clinicalCase}
+ inventory={inventory}
+ carriedItemId={carriedItemId}
+ vitalsMeasured={patientState.vitalsMeasured}
+ onAcceptPrescription={onAcceptPrescription}
+ onAdministerMedication={onAdministerMedication}
+ onRestartCase={onRestartCase}
  />
- {isAr ? 'المريض الصحيح (PT-412 محمود درويش)': 'Right Patient (PT-412 Mahmoud Darwish)'}
- </label>
- <label>
- <input
- type="checkbox"
- checked={fiveRightsChecked.rightDrug}
- onChange={() => toggleRight('rightDrug')}
- />
- {isAr ? 'الدواء الآمن الصحيح (أزيثروميسين — خالٍ من البنسلين)': 'Right Drug (Azithromycin — Non-Penicillin)'}
- </label>
- <label>
- <input
- type="checkbox"
- checked={fiveRightsChecked.rightDose}
- onChange={() => toggleRight('rightDose')}
- />
- {isAr ? 'الجرعة الصحيحة (500 ملجم)': 'Right Dose (500 mg)'}
- </label>
- <label>
- <input
- type="checkbox"
- checked={fiveRightsChecked.rightRoute}
- onChange={() => toggleRight('rightRoute')}
- />
- {isAr ? 'طريق الإعطاء الصحيح (فموي PO)': 'Right Route (Oral PO)'}
- </label>
- <label>
- <input
- type="checkbox"
- checked={fiveRightsChecked.rightTime}
- onChange={() => toggleRight('rightTime')}
- />
- {isAr ? 'الوقت والتوثيق الصحيح': 'Right Time & Documentation'}
- </label>
- </div>
-
- <button
- type="button"
- className="ow-primary"
- disabled={patientState.medicationAdministered}
- onClick={() => {
- if (!hasSafeMed) {
- setFeedbackMsg(
- isAr
- ? 'توجه إلى الصيدلية أولاً واستلم عبوة الأزيثروميسين الآمنة!'
- : 'Visit the Hospital Pharmacy first and pick up the safe Azithromycin package!',
- );
- return;
- }
- if (!allFiveRightsVerified) {
- setFeedbackMsg(
- isAr
- ? 'يرجى التأشير على جميع بنود الحقوق الخمسة (5 Rights) قبل تسجيل الإعطاء!'
- : 'Please check all 5 Rights verification boxes before recording administration!',
- );
- return;
- }
- onPatientAction(patient.id, 'administer_safe_med');
- setFeedbackMsg(
- isAr
- ? 'تم إعطاء الدواء البديل الآمن وتوثيقه في ملف المريض بنجاح!'
- : 'Safe alternative medication administered and documented in patient chart!',
- );
- }}
- >
- {patientState.medicationAdministered
- ? isAr
- ? 'تم إعطاء وتوثيق الدواء الآمن'
- : 'Safe Medication Administered & Logged'
- : isAr
- ? 'تأكيد الحقوق الخمسة وتسجيل إعطاء الأزيثروميسين'
- : 'Confirm 5 Rights & Record Safe Administration'}
- </button>
- </div>
- )}
- </section>
  )}
 
+ 
  {feedbackMsg && <div className="ow-modal-feedback">{feedbackMsg}</div>}
  </div>
  </div>
@@ -535,8 +423,11 @@ interface WorkstationModalProps {
  inventory: EquipmentId[];
  placedItems: Record<string, EquipmentId[]>;
  patientStates: Record<string, PatientSimState>;
+ clinicalCases: Record<string, ClinicalCaseState>;
  workflowFlags: OpenWorldWorkflowFlags;
+ activeMissionId: string;
  onClose: () => void;
+ onDispenseMedication: (patientId: string, itemId: EquipmentId) => void;
  onPickUpEquipment: (eqId: EquipmentId) => void;
  onPlaceCarriedItem: (workstationId: string) => void;
  onCompleteWorkstationAction: (
@@ -559,8 +450,11 @@ export function OpenWorldWorkstationModal({
  inventory,
  placedItems,
  patientStates,
+ clinicalCases,
  workflowFlags,
+ activeMissionId,
  onClose,
+ onDispenseMedication,
  onPickUpEquipment,
  onPlaceCarriedItem,
  onCompleteWorkstationAction,
@@ -811,6 +705,77 @@ export function OpenWorldWorkstationModal({
  </section>
  )}
 
+ {workstation.kind === 'pharmacy_counter'&& (
+ <section className="ow-modal-card">
+ <h3>
+ <Icon name="pill"size={16} style={{ verticalAlign: '-0.15em', marginInlineEnd: 6 }} />
+ {isAr ? 'شباك الصرف: اختر الدواء الصحيح': 'Dispensing counter: choose the right drug'}
+ </h3>
+ <p className="ow-muted-text">
+ {isAr
+ ? 'الصيدلية تصرف حسب الروشتة المعتمدة. الدواء الخاطئ، أو دواء صُرف لمريض آخر، أو دواء يُعطى قبل تسجيل العلامات الحيوية سيؤدي إلى تدهور حالة المريض وإنهاء الحالة.'
+ : 'The pharmacy dispenses against the approved order. The wrong drug, a drug dispensed for another patient, or any drug given before the vitals are recorded will end the case with a deteriorating patient.'}
+ </p>
+
+ {HOSPITAL_PATIENTS.map((p) => {
+ const cstate = clinicalCases[p.id];
+ const cdef = getClinicalCase(p.id, cstate?.caseSeq ?? 1);
+ if (!cdef || !cstate) return null;
+ const identity = casePatientIdentity(p, cdef);
+ const closed = cstate.outcome !== 'none';
+ const dispensed = Boolean(cstate.dispensedItemId);
+ return (
+ <div key={p.id} className={`ow-pharmacy-row ${closed ? 'closed' : ''}`}>
+ <div className="ow-pharmacy-head">
+ <b>
+ {p.patientCode} — {pick(identity.name, lang)}
+ </b>
+ <small>
+ {closed
+ ? isAr
+ ? 'الحالة مغلقة'
+ : 'Case closed'
+ : cstate.rxAcceptedAt
+ ? isAr
+ ? 'روشتة معتمدة'
+ : 'Order accepted'
+ : isAr
+ ? 'لم تُعتمد الروشتة بعد'
+ : 'Order not accepted yet'}
+ </small>
+ </div>
+ <p className="ow-pharmacy-rx">
+ {pick(cdef.rx.medication, lang)} — {cdef.rx.dose}
+ </p>
+ <div className="ow-pharmacy-stock">
+ {cdef.pharmacyStock.map((medId) => {
+ const medDef = HOSPITAL_EQUIPMENT_ITEMS.find((e) => e.id === medId);
+ return (
+ <button
+ key={medId}
+ type="button"
+ className="ow-step-btn"
+ disabled={closed || dispensed}
+ onClick={() => {
+ onDispenseMedication(p.id, medId);
+ setWsNotice(
+ isAr
+ ? `تم صرف ${medDef ? pick(medDef.shortLabel, lang) : medId} للمريض ${p.patientCode}.`
+ : `Dispensed ${medDef ? pick(medDef.shortLabel, lang) : medId} for ${p.patientCode}.`,
+ );
+ }}
+ >
+ {medDef ? pick(medDef.shortLabel, lang) : medId}
+ </button>
+ );
+ })}
+ </div>
+ </div>
+ );
+ })}
+ </section>
+ )}
+
  {workstation.kind === 'treatment_table'&& (
  <section className="ow-modal-card">
  <h3>{isAr ? 'تجهيز وتعقيم منطقة العلاج': 'Prepare & Disinfect Sterile Treatment Area'}</h3>
@@ -922,11 +887,23 @@ export function OpenWorldWorkstationModal({
  </section>
  )}
 
+ {workstation.kind === 'reception_desk'&& (
+ <section className="ow-modal-card">
+ <h3>{isAr ? 'استقبال المستشفى ودليل الأقسام': 'Hospital Reception & Department Directory'}</h3>
+ <ul className="ow-modal-list">
+ <li>{isAr ? 'الدور الأرضي: الاستقبال وصالة الانتظار، قسم الطوارئ والفرز (يسار)، صيدلية المستشفى (يمين)، المعمل المركزي والأشعة في آخر الممر.' : 'Ground floor: reception and waiting lobby, Emergency & Triage (left), Hospital Pharmacy (right), Central Lab and Radiology at the end of the corridor.'}</li>
+ <li>{isAr ? 'الدور الثاني: السلالم في آخر الممر، وأجنحة المرضى 101 و102 و103 و104 ومحطة التمريض المركزية.' : 'Upper floor: stairs at the end of the corridor, inpatient wards 101-104 and the central nursing station.'}</li>
+ <li>{isAr ? 'سجّل وصول المريض أولاً، ثم قِس العلامات الحيوية قبل أي إعطاء دواء.' : 'Check the patient in first, then measure vital signs before any medication.'}</li>
+ </ul>
+ </section>
+ )}
+
  {workstation.kind === 'nursing_station'&& (
  <section className="ow-modal-card">
  <h3>{isAr ? 'عمليات محطة التمريض المركزية وتسليم المناوبة (SBAR)': 'Central Nursing Station & SBAR Shift Handover'}</h3>
  <div className="ow-action-btn-group">
- <button
+ {activeMissionId === 'mission-2-radiology-xray'&& (
+<button
  type="button"
  className={`ow-step-btn ${workflowFlags.xrayReportedToClinician ? 'done': ''}`}
  onClick={() => {
@@ -949,8 +926,10 @@ export function OpenWorldWorkstationModal({
  {workflowFlags.xrayReportedToClinician ? '': ''}
  {isAr ? 'إبلاغ الطبيب بنتيجة أشعة الصدر (#XR-204)': 'Report Chest X-Ray Result (#XR-204) to Clinician'}
  </button>
+ )}
 
- <button
+ {activeMissionId === 'mission-6-restock-supplies'&& (
+<button
  type="button"
  className={`ow-step-btn ${workflowFlags.restockLoggedAtStation ? 'done': ''}`}
  onClick={() => {
@@ -973,8 +952,10 @@ export function OpenWorldWorkstationModal({
  {workflowFlags.restockLoggedAtStation ? '': ''}
  {isAr ? 'توثيق إعادة تموين المستلزمات التمريضية': 'Log Nursing Supply Restock Completion'}
  </button>
+ )}
 
- <button
+ {activeMissionId === 'mission-7-patient-deterioration'&& (
+<button
  type="button"
  className={`ow-step-btn ${workflowFlags.deteriorationAlertedAtStation ? 'done': ''}`}
  onClick={() => {
@@ -998,8 +979,10 @@ export function OpenWorldWorkstationModal({
  {workflowFlags.deteriorationAlertedAtStation ? '': ''}
  {isAr ? 'توثيق تصعيد الحالة الحرجة (PT-602)': 'Document Critical Escalation (PT-602)'}
  </button>
+ )}
 
- <button
+ {activeMissionId === 'mission-8-nursing-handover'&& (
+<button
  type="button"
  className={`ow-step-btn ${workflowFlags.sbarHandoverCompleted ? 'done': ''}`}
  onClick={() => {
@@ -1025,6 +1008,7 @@ export function OpenWorldWorkstationModal({
  {workflowFlags.sbarHandoverCompleted ? '': ''}
  {isAr ? 'إتمام تسليم المناوبة التمريضية الشامل (SBAR)': 'Complete Full SBAR Nursing Shift Handover'}
  </button>
+ )}
  </div>
 
  <div className="ow-sbar-summary">
@@ -1083,4 +1067,258 @@ export function OpenWorldStaffModal({
  </div>
  </div>
  );
+}
+
+// ─── Patient-care loop: case panel inside the patient modal ─────────────────────────────────
+
+function ClinicalCasePanel({
+  lang,
+  patient,
+  def,
+  caseState,
+  inventory,
+  carriedItemId,
+  vitalsMeasured,
+  onAcceptPrescription,
+  onAdministerMedication,
+  onRestartCase,
+}: {
+  lang: Lang;
+  patient: PatientDef;
+  def: ClinicalCaseDef;
+  caseState: ClinicalCaseState;
+  inventory: EquipmentId[];
+  carriedItemId: EquipmentId | null;
+  vitalsMeasured: boolean;
+  onAcceptPrescription: (patientId: string) => void;
+  onAdministerMedication: (patientId: string, itemId: EquipmentId) => void;
+  onRestartCase: (patientId: string) => void;
+}) {
+  const isAr = lang === 'ar';
+  const medsInHand = Array.from(
+    new Set([...(carriedItemId ? [carriedItemId] : []), ...inventory]),
+  ).filter((id): id is EquipmentId => PHARMACY_MEDICATION_IDS.includes(id));
+
+  const closed = caseState.outcome !== 'none';
+  const recovered = caseState.outcome === 'recovered';
+
+  const steps = [
+    {
+      key: 'vitals',
+      labelAr: 'قياس العلامات الحيوية',
+      labelEn: 'Measure vitals',
+      done: Boolean(vitalsMeasured),
+    },
+    {
+      key: 'rx',
+      labelAr: 'اعتماد الروشتة',
+      labelEn: 'Accept prescription',
+      done: Boolean(caseState.rxAcceptedAt),
+    },
+    {
+      key: 'dispense',
+      labelAr: 'صرف الدواء من الصيدلية',
+      labelEn: 'Dispense from pharmacy',
+      done: Boolean(caseState.dispensedItemId),
+    },
+    {
+      key: 'give',
+      labelAr: 'إعطاء الدواء وتوثيقه',
+      labelEn: 'Administer and document',
+      done: closed,
+    },
+  ];
+
+  return (
+    <section className="ow-clinical-case-box">
+      <h3>
+        <Icon name="pill" size={16} style={{ verticalAlign: '-0.15em', marginInlineEnd: 6 }} />
+        {isAr ? 'مسار رعاية المريض (حالة كاملة)' : 'Patient Care Loop (full case)'}
+      </h3>
+
+      <ol className="ow-case-steps">
+        {steps.map((st, i) => (
+          <li key={st.key} className={st.done ? 'done' : ''}>
+            <span className="ow-case-step-num">{st.done ? '✓' : i + 1}</span>
+            {isAr ? st.labelAr : st.labelEn}
+          </li>
+        ))}
+      </ol>
+
+      {closed ? (
+        <div className={`ow-case-outcome ${recovered ? 'ok' : 'bad'}`}>
+          <b>
+            {recovered
+              ? isAr
+                ? 'انتهت الحالة: المريض تحسّن'
+                : 'Case closed: patient improved'
+              : isAr
+                ? 'انتهت الحالة: المريض تدهور'
+                : 'Case closed: patient deteriorated'}
+          </b>
+          <p>{pick(recovered ? def.effect.recovered : def.effect.worsened, lang)}</p>
+          <button type="button" className="ow-step-btn" onClick={() => onRestartCase(patient.id)}>
+            {isAr ? 'إعادة الحالة من البداية' : 'Restart this case'}
+          </button>
+        </div>
+      ) : (
+        <>
+          {!vitalsMeasured && (
+            <p className="ow-case-warning">
+              {isAr
+                ? 'لم تُسجَّل العلامات الحيوية بعد. إعطاء أي دواء الآن خطأ سريري وسيُنهي الحالة بتدهور المريض.'
+                : 'Vitals are not recorded yet. Giving any drug now is a clinical error and will end the case with a deteriorating patient.'}
+            </p>
+          )}
+
+          <div className="ow-case-rx">
+            <b>{isAr ? 'الروشتة المكتوبة:' : 'Written order:'}</b>
+            <p className="ow-case-rx-line">
+              {pick(def.rx.medication, lang)} — {def.rx.dose} — {pick(def.rx.route, lang)}
+            </p>
+            <p className="ow-muted-text">{pick(def.rx.note, lang)}</p>
+            {caseState.rxAcceptedAt ? (
+              <span className="badge approved">
+                {isAr ? 'الروشتة معتمدة' : 'Order accepted'}
+              </span>
+            ) : (
+              <button
+                type="button"
+                className="ow-step-btn"
+                onClick={() => onAcceptPrescription(patient.id)}
+              >
+                {isAr ? 'اعتماد الروشتة والانتقال للصيدلية' : 'Accept order and go to pharmacy'}
+              </button>
+            )}
+          </div>
+
+          <div className="ow-case-meds">
+            <b>{isAr ? 'الأدوية التي تحملها:' : 'Medication in hand:'}</b>
+            {medsInHand.length === 0 ? (
+              <p className="ow-muted-text">
+                {isAr
+                  ? 'لا تحمل أي دواء. اذهب إلى شباك صيدلية المستشفى واصرف الدواء المطلوب.'
+                  : 'You are not carrying any medication. Go to the hospital pharmacy counter and dispense what the patient needs.'}
+              </p>
+            ) : (
+              <div className="ow-case-med-list">
+                {medsInHand.map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className="ow-danger-btn"
+                    onClick={() => onAdministerMedication(patient.id, id)}
+                  >
+                    {isAr ? 'إعطاء: ' : 'Give: '}
+                    {HOSPITAL_EQUIPMENT_ITEMS.find((e) => e.id === id)
+                      ? pick(
+                          HOSPITAL_EQUIPMENT_ITEMS.find((e) => e.id === id)!.shortLabel,
+                          lang,
+                        )
+                      : id}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </>
+      )}
+
+      <p className="ow-case-phase">
+        {isAr ? 'المرحلة الحالية: ' : 'Current phase: '}
+        {isAr
+          ? casePhaseLabelAr(caseState.phase)
+          : caseState.phase.replace(/_/g, ' ')}
+      </p>
+    </section>
+  );
+}
+
+// ─── End-of-case debrief (one short screen) ────────────────────────────────────────────────
+
+export function OpenWorldCaseDebriefModal({
+  lang,
+  patient,
+  def,
+  caseState,
+  onRestart,
+  onNextPatient,
+  onClose,
+}: {
+  lang: Lang;
+  patient: PatientDef;
+  def: ClinicalCaseDef;
+  caseState: ClinicalCaseState;
+  onRestart: () => void;
+  onNextPatient: () => void;
+  onClose: () => void;
+}) {
+  const isAr = lang === 'ar';
+  const recovered = caseState.outcome === 'recovered';
+  const missed: ClinicalMissKey[] = caseState.missed;
+
+  return (
+    <div className="ow-modal-backdrop" role="dialog" aria-modal="true">
+      <div className={`ow-clinical-modal ow-debrief ${recovered ? 'ok' : 'bad'}`} dir={isAr ? 'rtl' : 'ltr'}>
+        <header className="ow-modal-head">
+          <div>
+            <span className="ow-sim-badge">
+              {isAr ? 'ملخص الحالة (Debrief)' : 'Case debrief'}
+            </span>
+            <h2>
+              {recovered
+                ? isAr
+                  ? 'المريض تحسّن'
+                  : 'Patient improved'
+                : isAr
+                  ? 'المريض تدهور'
+                  : 'Patient deteriorated'}
+            </h2>
+            <p className="ow-room-sub">
+              {pick(casePatientIdentity(patient, def).name, lang)} • {patient.patientCode}
+            </p>
+          </div>
+          <button type="button" className="ow-close" onClick={onClose} aria-label="Close">
+            ×
+          </button>
+        </header>
+
+        <p className="ow-debrief-outcome">
+          {pick(recovered ? def.effect.recovered : def.effect.worsened, lang)}
+        </p>
+
+        {missed.length > 0 && (
+          <div className="ow-debrief-missed">
+            <b>{isAr ? 'ما الذي فاتك:' : 'What was missed:'}</b>
+            <ul>
+              {missed.map((m) => (
+                <li key={m}>{pick(missTeachKey(def, m), lang)}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className="ow-debrief-correct">
+          <b>{isAr ? 'الإجراء الصحيح:' : 'The correct action:'}</b>
+          <p>{pick(def.teaching.correct, lang)}</p>
+        </div>
+
+        <div className="ow-debrief-actions">
+          <button type="button" className="ow-primary" onClick={onNextPatient}>
+            {isAr ? 'استقبل المريض التالي في هذا السرير' : 'Receive the next patient in this bed'}
+          </button>
+          <button type="button" className="ow-step-btn" onClick={onRestart}>
+            {isAr ? 'أعد نفس الحالة وحاول مرة أخرى' : 'Replay the same case'}
+          </button>
+          <button type="button" className="ow-step-btn" onClick={onClose}>
+            {isAr ? 'متابعة المناوبة' : 'Continue the shift'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function missTeachKey(def: ClinicalCaseDef, key: ClinicalMissKey) {
+  return missTeaching(def, key);
 }

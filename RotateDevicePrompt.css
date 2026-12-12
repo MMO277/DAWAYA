@@ -1,0 +1,62 @@
+/* Landscape explanation shown before a 3D game starts on an upright phone. */
+.rotate-prompt {
+  position: fixed;
+  inset: 0;
+  z-index: 14000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(4, 12, 24, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.rotate-prompt-card {
+  width: min(340px, 100%);
+  padding: 22px 20px;
+  border-radius: 20px;
+  border: 1px solid #2b5275;
+  background: linear-gradient(160deg, #0d2a4a 0%, #071a30 100%);
+  color: #eaf4ff;
+  text-align: center;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+}
+
+.rotate-prompt-icon {
+  color: #5eead4;
+  margin-bottom: 6px;
+}
+
+.rotate-prompt-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.rotate-prompt-card p {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #cfe4f7;
+}
+
+.rotate-prompt-card .rotate-prompt-hint {
+  font-size: 0.8rem;
+  color: #94b3d0;
+}
+
+.rotate-prompt-btn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: #0a6b4e;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.rotate-prompt-btn:active {
+  transform: scale(0.99);
+}

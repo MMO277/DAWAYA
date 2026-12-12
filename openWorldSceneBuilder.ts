@@ -1,4 +1,8 @@
 import * as THREE from 'three';
+import { buildHospitalBuilding } from './openWorldHospitalBuilding';
+import { FloorId, STOREY_HEIGHT } from './openWorldInteriorLayout';
+import { CharacterHandle, placeProp, spawnCharacter } from './openWorldModels';
+import { dressHospitalRooms, registerCeilingLamp } from './openWorldRoomKit';
 import {
   EquipmentId,
   HOSPITAL_DEPARTMENTS,
@@ -15,14 +19,13 @@ export interface BoxObstacle {
   maxX: number;
   minZ: number;
   maxZ: number;
+  floor: FloorId;
 }
 
 export interface PatientVisualRig {
   def: PatientDef;
   group: THREE.Group;
   marker: THREE.Mesh<THREE.SphereGeometry, THREE.MeshStandardMaterial>;
-  torso: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
-  head: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
 }
 
 export interface EquipmentVisualRig {
@@ -31,17 +34,174 @@ export interface EquipmentVisualRig {
   homePos: THREE.Vector3;
   worldPos: THREE.Vector3;
   holder: 'world'| 'player'| 'placed';
+  floor: FloorId;
+}
+
+export interface WalkerWaypoint {
+  x: number;
+  z: number;
+  floor: FloorId;
 }
 
 export interface WalkingPedestrian {
+  id: string;
+  kind: 'staff' | 'patient';
   group: THREE.Group;
-  outfit: THREE.Mesh;
-  centerX: number;
-  centerZ: number;
-  radius: number;
+  legs: THREE.Mesh[];
+  arms: THREE.Mesh[];
+  agent: CharacterHandle | null;
+  route: WalkerWaypoint[];
+  seg: number;
+  t: number;
   speed: number;
-  phase: number;
+  swing: number;
+  pos: { x: number; z: number; floor: FloorId };
 }
+
+// Hand-authored walking routes. Every waypoint sits inside a room and every
+// doorway crossing goes through the gap left in the wall, so nobody walks
+// through a wall. A segment that changes floor is walked up the stairwell,
+// which is what makes staff and patients move between floors.
+export const STAFF_ROUTES: Record<string, WalkerWaypoint[]> = {
+  'staff-charge-nurse': [
+    { x: 0, z: 15.4, floor: 1 },
+    { x: 0, z: 10, floor: 1 },
+    { x: -2.6, z: 7, floor: 1 },
+    { x: -7, z: 7, floor: 1 },
+    { x: -12, z: 6, floor: 1 },
+    { x: -7, z: 7, floor: 1 },
+    { x: -2.6, z: 7, floor: 1 },
+    { x: 0, z: 4, floor: 1 },
+    { x: 0, z: -3, floor: 1 },
+    { x: 2.6, z: -5, floor: 1 },
+    { x: 8, z: -5, floor: 1 },
+    { x: 12, z: -4, floor: 1 },
+    { x: 8, z: -5, floor: 1 },
+    { x: 2.6, z: -5, floor: 1 },
+    { x: 0, z: -8, floor: 1 },
+    { x: 0, z: -13, floor: 1 },
+    { x: 0, z: -13, floor: 0 },
+    { x: 0, z: -8.4, floor: 0 },
+    { x: 0, z: 2, floor: 0 },
+    { x: 0, z: 10, floor: 0 },
+    { x: -3.2, z: 12.6, floor: 0 },
+    { x: -1.5, z: 16, floor: 0 },
+    { x: 0, z: 12, floor: 0 },
+    { x: 0, z: 2, floor: 0 },
+    { x: 0, z: -8.4, floor: 0 },
+    { x: 0, z: -13, floor: 0 },
+    { x: 0, z: -13, floor: 1 },
+    { x: 0, z: -8, floor: 1 },
+  ],
+  'staff-receptionist': [
+    { x: -3.0, z: 15.5, floor: 0 },
+    { x: -3.0, z: 18.6, floor: 0 },
+    { x: 0.8, z: 18.6, floor: 0 },
+    { x: 4.8, z: 17.6, floor: 0 },
+    { x: 5.8, z: 12.8, floor: 0 },
+    { x: 2.6, z: 9.2, floor: 0 },
+    { x: -1.6, z: 9.6, floor: 0 },
+    { x: -4.0, z: 12.4, floor: 0 },
+  ],
+  'staff-er-physician': [
+    { x: -11, z: 14.5, floor: 0 },
+    { x: -13.5, z: 15.4, floor: 0 },
+    { x: -16.5, z: 14.4, floor: 0 },
+    { x: -18.6, z: 13.2, floor: 0 },
+    { x: -18, z: 9.6, floor: 0 },
+    { x: -14.5, z: 9.2, floor: 0 },
+    { x: -11.2, z: 11.4, floor: 0 },
+  ],
+  'staff-radiologist': [
+    { x: 13, z: -7.5, floor: 0 },
+    { x: 10, z: -9, floor: 0 },
+    { x: 8, z: -12, floor: 0 },
+    { x: 13, z: -13.5, floor: 0 },
+    { x: 17, z: -11, floor: 0 },
+    { x: 17, z: -6, floor: 0 },
+    { x: 14, z: -4, floor: 0 },
+  ],
+  'staff-lab-specialist': [
+    { x: -13, z: -7.5, floor: 0 },
+    { x: -10, z: -10, floor: 0 },
+    { x: -8, z: -13, floor: 0 },
+    { x: -13, z: -14, floor: 0 },
+    { x: -17, z: -12, floor: 0 },
+    { x: -18, z: -8, floor: 0 },
+    { x: -16, z: -4.5, floor: 0 },
+  ],
+  'staff-pharmacist': [
+    { x: 11, z: 15, floor: 0 },
+    { x: 11.6, z: 17.6, floor: 0 },
+    { x: 14.6, z: 17.2, floor: 0 },
+    { x: 17.6, z: 15.4, floor: 0 },
+    { x: 15, z: 11.4, floor: 0 },
+    { x: 11.4, z: 12, floor: 0 },
+  ],
+};
+
+// Ambulatory patients: people who are not confined to a bed and walk the
+// lobby, the ER waiting area, and (for one of them) up to the wards and back.
+export const AMBULATORY_PATIENTS: { id: string; color: number; speed: number; route: WalkerWaypoint[] }[] = [
+  {
+    id: 'walker-patient-lobby',
+    color: 0x94a3b8,
+    speed: 0.95,
+    route: [
+      { x: 0, z: -6, floor: 0 },
+      { x: 0, z: 2, floor: 0 },
+      { x: 0, z: 10, floor: 0 },
+      { x: -2.2, z: 14, floor: 0 },
+      { x: -2.2, z: 18.4, floor: 0 },
+      { x: 2.2, z: 18.6, floor: 0 },
+      { x: 3.2, z: 11, floor: 0 },
+      { x: 0, z: 4, floor: 0 },
+    ],
+  },
+  {
+    id: 'walker-patient-crossfloor',
+    color: 0xa5b4fc,
+    speed: 0.9,
+    route: [
+      { x: -9, z: -6, floor: 1 },
+      { x: -2.6, z: -5, floor: 1 },
+      { x: 0, z: -5, floor: 1 },
+      { x: 0, z: -12, floor: 1 },
+      { x: 0, z: -13, floor: 1 },
+      { x: 0, z: -13, floor: 0 },
+      { x: 0, z: -8.4, floor: 0 },
+      { x: 0, z: 3, floor: 0 },
+      { x: 0, z: 10, floor: 0 },
+      { x: 3.4, z: 12.4, floor: 0 },
+      { x: 6.6, z: 12.6, floor: 0 },
+      { x: 10.4, z: 13.4, floor: 0 },
+      { x: 6.6, z: 12.6, floor: 0 },
+      { x: 0, z: 10, floor: 0 },
+      { x: 0, z: 3, floor: 0 },
+      { x: 0, z: -8.4, floor: 0 },
+      { x: 0, z: -13, floor: 0 },
+      { x: 0, z: -13, floor: 1 },
+      { x: 0, z: -12, floor: 1 },
+      { x: 0, z: -5, floor: 1 },
+      { x: -2.6, z: -5, floor: 1 },
+    ],
+  },
+  {
+    id: 'walker-patient-er',
+    color: 0xfcd34d,
+    speed: 0.8,
+    route: [
+      { x: -9.5, z: 9.5, floor: 0 },
+      { x: -12, z: 8.2, floor: 0 },
+      { x: -16, z: 8.4, floor: 0 },
+      { x: -19.4, z: 10.2, floor: 0 },
+      { x: -20, z: 14.4, floor: 0 },
+      { x: -16, z: 17.8, floor: 0 },
+      { x: -12.4, z: 18.2, floor: 0 },
+      { x: -9.6, z: 16, floor: 0 },
+    ],
+  },
+];
 
 export interface OpenWorldSceneRuntime {
   scene: THREE.Scene;
@@ -56,11 +216,16 @@ export interface OpenWorldSceneRuntime {
   compassArrow: THREE.Group;
   patientRigs: Record<string, PatientVisualRig>;
   equipmentRigs: Record<string, EquipmentVisualRig>;
-  pedestrians: WalkingPedestrian[];
+  playerAgent: CharacterHandle;
+  walkers: WalkingPedestrian[];
+  walkerPos: Record<string, { x: number; z: number; floor: FloorId }>;
+  updateWalkers: (dt: number) => void;
   ambulanceBeaconRed: THREE.Mesh<THREE.SphereGeometry, THREE.MeshStandardMaterial>;
   ambulanceBeaconBlue: THREE.Mesh<THREE.SphereGeometry, THREE.MeshStandardMaterial>;
   obstacles: BoxObstacle[];
-  checkBlocked: (x: number, z: number) => boolean;
+  checkBlocked: (x: number, z: number, floor: FloorId) => boolean;
+  setFloor: (floor: FloorId) => void;
+  cameraOccluders: THREE.Object3D[];
   syncEquipmentAttachments: (
     carriedItemId: EquipmentId | null,
     placedItems: Record<string, EquipmentId[]>,
@@ -121,13 +286,15 @@ export function buildOpenWorldHospitalScene(
   const camera = new THREE.PerspectiveCamera(56, width / height, 0.1, 220);
   camera.position.set(0, 8.5, 5);
 
-  const hemi = new THREE.HemisphereLight(0xffffff, 0x334155, 1.08);
+  const hemi = new THREE.HemisphereLight(0xf8fbff, 0x27313d, 0.03);
   scene.add(hemi);
 
   const sun = new THREE.DirectionalLight(0xfffbeb, 1.15);
   sun.position.set(22, 36, 18);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.radius = 3.5;
+  sun.shadow.bias = -0.0006;
   sun.shadow.camera.near = 2;
   sun.shadow.camera.far = 110;
   const d = 48;
@@ -159,213 +326,34 @@ export function buildOpenWorldHospitalScene(
   lawn.receiveShadow = true;
   scene.add(lawn);
 
-  // Paved Hospital Walkways & Medical Corridors
-  const walkwayMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.85 });
-  const laneMarkMat = new THREE.MeshStandardMaterial({
-    color: 0x38bdf8,
-    emissive: 0x0284c7,
-    emissiveIntensity: 0.25,
-  });
+  // ---------------------------------------------------------------------
+  // The hospital is one building with a ground floor and an upper floor.
+  // Every floor-scoped object is parented to its floor root, so switching
+  // floors is a visibility swap: no roof over the floor the player is on,
+  // and the other floor's walls and furniture never block the camera.
+  // ---------------------------------------------------------------------
+  const building = buildHospitalBuilding(scene, obstacles);
+  const floorRoots: Record<FloorId, THREE.Group> = building.floorRoots;
+  const floorRoot = (floor: FloorId) => floorRoots[floor] ?? floorRoots[0];
 
-  const mainCorridorNS = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.05, 76), walkwayMat);
-  mainCorridorNS.position.set(0, 0.025, 0);
-  mainCorridorNS.receiveShadow = true;
-  scene.add(mainCorridorNS);
-
-  const crossCorridorNorth = new THREE.Mesh(new THREE.BoxGeometry(56, 0.05, 6.8), walkwayMat);
-  crossCorridorNorth.position.set(0, 0.025, -4);
-  crossCorridorNorth.receiveShadow = true;
-  scene.add(crossCorridorNorth);
-
-  const crossCorridorSouth = new THREE.Mesh(new THREE.BoxGeometry(56, 0.05, 6.8), walkwayMat);
-  crossCorridorSouth.position.set(0, 0.025, 19);
-  crossCorridorSouth.receiveShadow = true;
-  scene.add(crossCorridorSouth);
-
-  // Guided medical floor strips connecting departments
-  const stripNS = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.06, 68), laneMarkMat);
-  stripNS.position.set(0, 0.03, -1);
-  scene.add(stripNS);
-
-  const stripEW1 = new THREE.Mesh(new THREE.BoxGeometry(46, 0.06, 0.35), laneMarkMat);
-  stripEW1.position.set(0, 0.03, -4);
-  scene.add(stripEW1);
-
-  const stripEW2 = new THREE.Mesh(new THREE.BoxGeometry(46, 0.06, 0.35), laneMarkMat);
-  stripEW2.position.set(0, 0.03, 19);
-  scene.add(stripEW2);
-
-  // Build Enterable Walkable Hospital Buildings with Real Doorways, Interior Floors, Partition Walls, Signage, and Lighting
-  const glassMat = new THREE.MeshStandardMaterial({
-    color: 0x93c5fd,
-    transparent: true,
-    opacity: 0.32,
-    roughness: 0.2,
-    metalness: 0.3,
-  });
-
-  for (const dept of HOSPITAL_DEPARTMENTS) {
-    if (!dept.isBuildingShell) continue;
-
-    const bGroup = new THREE.Group();
-    bGroup.position.set(dept.x, 0, dept.z);
-    scene.add(bGroup);
-
-    const wallThick = 0.45;
-    const doorWidth = 5.4;
-    const doorHeight = 3.6;
-    const halfW = dept.w / 2;
-    const halfD = dept.d / 2;
-
-    // Interior clinical tile floor
-    const floorTile = new THREE.Mesh(
-      new THREE.BoxGeometry(dept.w - 0.2, 0.08, dept.d - 0.2),
-      new THREE.MeshStandardMaterial({ color: dept.color, roughness: 0.65 }),
-    );
-    floorTile.position.set(0, 0.04, 0);
-    floorTile.receiveShadow = true;
-    bGroup.add(floorTile);
-
-    const wallMat = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
-      roughness: 0.55,
-    });
-    const accentMat = new THREE.MeshStandardMaterial({
-      color: dept.roofColor,
-      roughness: 0.4,
-    });
-
-    const addWallSegment = (
-      lx: number,
-      ly: number,
-      lz: number,
-      sw: number,
-      sh: number,
-      sd: number,
-      addCollider = true,
-      mat: THREE.Material = wallMat,
-    ) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(sw, sh, sd), mat);
-      m.position.set(lx, ly, lz);
-      m.castShadow = true;
-      m.receiveShadow = true;
-      bGroup.add(m);
-      if (addCollider) {
-        obstacles.push({
-          minX: dept.x + lx - sw / 2 - 0.45,
-          maxX: dept.x + lx + sw / 2 + 0.45,
-          minZ: dept.z + lz - sd / 2 - 0.45,
-          maxZ: dept.z + lz + sd / 2 + 0.45,
-        });
-      }
-    };
-
-    // North Wall (z = -halfD)
-    if (dept.doorSide === 'north') {
-      const segW = (dept.w - doorWidth) / 2;
-      addWallSegment(-halfW + segW / 2, dept.h / 2, -halfD, segW, dept.h, wallThick);
-      addWallSegment(halfW - segW / 2, dept.h / 2, -halfD, segW, dept.h, wallThick);
-      addWallSegment(0, doorHeight + (dept.h - doorHeight) / 2, -halfD, doorWidth, dept.h - doorHeight, wallThick, false, accentMat);
-    } else {
-      addWallSegment(0, dept.h / 2, -halfD, dept.w, dept.h, wallThick);
-    }
-
-    // South Wall (z = +halfD)
-    if (dept.doorSide === 'south') {
-      const segW = (dept.w - doorWidth) / 2;
-      addWallSegment(-halfW + segW / 2, dept.h / 2, halfD, segW, dept.h, wallThick);
-      addWallSegment(halfW - segW / 2, dept.h / 2, halfD, segW, dept.h, wallThick);
-      addWallSegment(0, doorHeight + (dept.h - doorHeight) / 2, halfD, doorWidth, dept.h - doorHeight, wallThick, false, accentMat);
-    } else {
-      addWallSegment(0, dept.h / 2, halfD, dept.w, dept.h, wallThick);
-    }
-
-    // West Wall (x = -halfW)
-    if (dept.doorSide === 'west') {
-      const segD = (dept.d - doorWidth) / 2;
-      addWallSegment(-halfW, dept.h / 2, -halfD + segD / 2, wallThick, dept.h, segD);
-      addWallSegment(-halfW, dept.h / 2, halfD - segD / 2, wallThick, dept.h, segD);
-      addWallSegment(-halfW, doorHeight + (dept.h - doorHeight) / 2, 0, wallThick, dept.h - doorHeight, doorWidth, false, accentMat);
-    } else {
-      addWallSegment(-halfW, dept.h / 2, 0, wallThick, dept.h, dept.d);
-    }
-
-    // East Wall (x = +halfW)
-    if (dept.doorSide === 'east') {
-      const segD = (dept.d - doorWidth) / 2;
-      addWallSegment(halfW, dept.h / 2, -halfD + segD / 2, wallThick, dept.h, segD);
-      addWallSegment(halfW, dept.h / 2, halfD - segD / 2, wallThick, dept.h, segD);
-      addWallSegment(halfW, doorHeight + (dept.h - doorHeight) / 2, 0, wallThick, dept.h - doorHeight, doorWidth, false, accentMat);
-    } else {
-      addWallSegment(halfW, dept.h / 2, 0, wallThick, dept.h, dept.d);
-    }
-
-    // Open-top roof cornice frame so third-person camera can see clearly inside rooms while preserving architectural realism
-    const corniceH = 0.55;
-    addWallSegment(0, dept.h + corniceH / 2, -halfD, dept.w + 0.4, corniceH, 0.7, false, accentMat);
-    addWallSegment(0, dept.h + corniceH / 2, halfD, dept.w + 0.4, corniceH, 0.7, false, accentMat);
-    addWallSegment(-halfW, dept.h + corniceH / 2, 0, 0.7, corniceH, dept.d + 0.4, false, accentMat);
-    addWallSegment(halfW, dept.h + corniceH / 2, 0, 0.7, corniceH, dept.d + 0.4, false, accentMat);
-
-    // Translucent glass sliding door wings (pushed open to sides so player walks right in)
-    const doorPane1 = new THREE.Mesh(new THREE.BoxGeometry(1.4, doorHeight - 0.2, 0.12), glassMat);
-    const doorPane2 = new THREE.Mesh(new THREE.BoxGeometry(1.4, doorHeight - 0.2, 0.12), glassMat);
-    if (dept.doorSide === 'south'|| dept.doorSide === 'north') {
-      const dz = dept.doorSide === 'south'? halfD : -halfD;
-      doorPane1.position.set(-doorWidth / 2 - 0.5, doorHeight / 2, dz + 0.18);
-      doorPane2.position.set(doorWidth / 2 + 0.5, doorHeight / 2, dz + 0.18);
-    } else {
-      const dx = dept.doorSide === 'east'? halfW : -halfW;
-      doorPane1.rotation.y = Math.PI / 2;
-      doorPane2.rotation.y = Math.PI / 2;
-      doorPane1.position.set(dx + 0.18, doorHeight / 2, -doorWidth / 2 - 0.5);
-      doorPane2.position.set(dx + 0.18, doorHeight / 2, doorWidth / 2 + 0.5);
-    }
-    bGroup.add(doorPane1, doorPane2);
-
-    // Illuminated Overhead Bilingual Hospital Signboard above entrance
-    const hexStr = '#'+ dept.roofColor.toString(16).padStart(6, '0');
-    const signTex = createSignCanvasTexture(dept.ar, dept.en, dept.icon, hexStr);
-    texturesToDispose.push(signTex);
-    const signBoard = new THREE.Mesh(
-      new THREE.BoxGeometry(6.8, 1.9, 0.22),
-      new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.3 }),
-    );
-    if (dept.doorSide === 'south') {
-      signBoard.position.set(0, dept.h - 0.9, halfD + 0.32);
-    } else if (dept.doorSide === 'north') {
-      signBoard.position.set(0, dept.h - 0.9, -halfD - 0.32);
-      signBoard.rotation.y = Math.PI;
-    } else if (dept.doorSide === 'east') {
-      signBoard.position.set(halfW + 0.32, dept.h - 0.9, 0);
-      signBoard.rotation.y = Math.PI / 2;
-    } else {
-      signBoard.position.set(-halfW - 0.32, dept.h - 0.9, 0);
-      signBoard.rotation.y = -Math.PI / 2;
-    }
-    bGroup.add(signBoard);
-  }
-
-  // Interior Partition Walls for Patient Wards 101, 102, 103 inside Main Hospital
-  const dividerMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.6 });
-  for (const xDiv of [-4.8, 4.8]) {
-    const divWall = new THREE.Mesh(new THREE.BoxGeometry(0.28, 3.2, 6.2), dividerMat);
-    divWall.position.set(xDiv, 1.6, -28.2);
-    divWall.castShadow = true;
-    scene.add(divWall);
-    obstacles.push({
-      minX: xDiv - 0.45,
-      maxX: xDiv + 0.45,
-      minZ: -31.5,
-      maxZ: -25.0,
-    });
+  // Paved forecourt and ambulance approach in front of the main entrance
+  const forecourtMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.9 });
+  const forecourt = new THREE.Mesh(new THREE.BoxGeometry(30, 0.06, 14), forecourtMat);
+  forecourt.position.set(0, 0.03, 28);
+  forecourt.receiveShadow = true;
+  scene.add(forecourt);
+  const bayLineMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.8 });
+  for (let i = -2; i <= 2; i += 1) {
+    const line = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.02, 6), bayLineMat);
+    line.position.set(i * 2.6, 0.07, 30);
+    scene.add(line);
   }
 
   // Build Workstations & Recognizable Department Equipment (Nursing Station, X-Ray Scanner, Lab Analyzer, Pharmacy Counter, Exam Table, Supply Shelf)
   for (const ws of HOSPITAL_WORKSTATIONS) {
     const wsGroup = new THREE.Group();
     wsGroup.position.set(ws.x, 0, ws.z);
-    scene.add(wsGroup);
+    floorRoot(ws.floor ?? 0).add(wsGroup);
 
     if (ws.kind === 'nursing_station') {
       const counter = new THREE.Mesh(
@@ -385,7 +373,7 @@ export function buildOpenWorldHospitalScene(
       );
       monitor.position.set(-0.9, 1.48, 0);
       wsGroup.add(counter, top, monitor);
-      obstacles.push({ minX: ws.x - 2.5, maxX: ws.x + 2.5, minZ: ws.z - 0.9, maxZ: ws.z + 0.9 });
+      obstacles.push({ floor: ws.floor ?? 0, minX: ws.x - 2.5, maxX: ws.x + 2.5, minZ: ws.z - 0.9, maxZ: ws.z + 0.9 });
     } else if (ws.kind === 'xray_console') {
       // X-Ray Gantry Table + Lead Shielded Console
       const scannerTable = new THREE.Mesh(
@@ -409,7 +397,7 @@ export function buildOpenWorldHospitalScene(
       );
       lightbox.position.set(0, 1.45, 0);
       wsGroup.add(scannerTable, xrayArch, consoleDesk, lightbox);
-      obstacles.push({ minX: ws.x - 1.1, maxX: ws.x + 1.1, minZ: ws.z - 0.7, maxZ: ws.z + 0.7 });
+      obstacles.push({ floor: ws.floor ?? 0, minX: ws.x - 1.1, maxX: ws.x + 1.1, minZ: ws.z - 0.7, maxZ: ws.z + 0.7 });
     } else if (ws.kind === 'lab_analyzer') {
       const bench = new THREE.Mesh(
         new THREE.BoxGeometry(3.2, 0.98, 1.25),
@@ -427,7 +415,7 @@ export function buildOpenWorldHospitalScene(
       );
       microscope.position.set(0.65, 1.28, 0);
       wsGroup.add(bench, centrifuge, microscope);
-      obstacles.push({ minX: ws.x - 1.7, maxX: ws.x + 1.7, minZ: ws.z - 0.8, maxZ: ws.z + 0.8 });
+      obstacles.push({ floor: ws.floor ?? 0, minX: ws.x - 1.7, maxX: ws.x + 1.7, minZ: ws.z - 0.8, maxZ: ws.z + 0.8 });
     } else if (ws.kind === 'pharmacy_counter') {
       const counter = new THREE.Mesh(
         new THREE.BoxGeometry(3.4, 1.05, 1.2),
@@ -440,22 +428,25 @@ export function buildOpenWorldHospitalScene(
       );
       shelf.position.set(0, 1.1, 1.4);
       wsGroup.add(counter, shelf);
-      obstacles.push({ minX: ws.x - 1.8, maxX: ws.x + 1.8, minZ: ws.z - 0.75, maxZ: ws.z + 0.75 });
+      obstacles.push({ floor: ws.floor ?? 0, minX: ws.x - 1.8, maxX: ws.x + 1.8, minZ: ws.z - 0.75, maxZ: ws.z + 0.75 });
     } else {
+      // The generic workstation is the triage desk and the treatment table. In
+      // near-black navy it read as a shipping container against the pale room,
+      // so it is a clinical white counter now.
       const table = new THREE.Mesh(
         new THREE.BoxGeometry(2.1, 0.92, 1.1),
-        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 }),
+        new THREE.MeshStandardMaterial({ color: 0xdbe4ee, roughness: 0.55 }),
       );
       table.position.y = 0.46;
       wsGroup.add(table);
-      obstacles.push({ minX: ws.x - 1.15, maxX: ws.x + 1.15, minZ: ws.z - 0.65, maxZ: ws.z + 0.65 });
+      obstacles.push({ floor: ws.floor ?? 0, minX: ws.x - 1.15, maxX: ws.x + 1.15, minZ: ws.z - 0.65, maxZ: ws.z + 0.65 });
     }
   }
 
   // Emergency Ambulance Parked at ER Entrance (-14.5, -9.5)
   const ambGroup = new THREE.Group();
-  ambGroup.position.set(-14.2, 0, -9.8);
-  ambGroup.rotation.y = Math.PI / 6;
+  ambGroup.position.set(11.5, 0, 27.5);
+  ambGroup.rotation.y = -Math.PI / 2;
   const ambBody = new THREE.Mesh(
     new THREE.BoxGeometry(2.5, 1.85, 4.6),
     new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 }),
@@ -479,31 +470,28 @@ export function buildOpenWorldHospitalScene(
   ambulanceBeaconBlue.position.set(0.55, 2.18, 1.4);
   ambGroup.add(ambBody, ambStripe, ambulanceBeaconRed, ambulanceBeaconBlue);
   scene.add(ambGroup);
-  obstacles.push({ minX: -16.2, maxX: -12.2, minZ: -12.2, maxZ: -7.4 });
+  obstacles.push({ floor: 0, minX: 8.6, maxX: 14.4, minZ: 24.6, maxZ: 30.4 });
 
   // Build Interactive Patients with Hospital Beds, IV Poles, Headboards, and Status Beacons
   const patientRigs: Record<string, PatientVisualRig> = {};
   const bedFrameMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.4, roughness: 0.5 });
+  const skinMat = new THREE.MeshStandardMaterial({ color: 0xfdba74, roughness: 0.65 });
   const mattressMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.7 });
   const blanketMat = new THREE.MeshStandardMaterial({ color: 0xbae6fd, roughness: 0.75 });
-  const skinMat = new THREE.MeshStandardMaterial({ color: 0xfdba74, roughness: 0.65 });
+
+  const PATIENT_MODELS = ['Casual_Female', 'Casual_Male', 'Casual2_Female'];
+
+  // Every character whose animation mixer must run each frame, walkers included.
+  const animatedAgents: CharacterHandle[] = [];
 
   for (const pt of HOSPITAL_PATIENTS) {
     const pGroup = new THREE.Group();
     pGroup.position.set(pt.x, 0, pt.z);
-    scene.add(pGroup);
+    floorRoot(pt.floor ?? 0).add(pGroup);
 
     if (pt.inBed) {
-      const bedFrame = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.45, 2.5), bedFrameMat);
-      bedFrame.position.y = 0.25;
-      bedFrame.castShadow = true;
-      const mattress = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.22, 2.35), mattressMat);
-      mattress.position.y = 0.56;
-      const blanket = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.24, 1.45), blanketMat);
-      blanket.position.set(0, 0.58, 0.35);
-      const headboard = new THREE.Mesh(new THREE.BoxGeometry(1.52, 1.05, 0.16), bedFrameMat);
-      headboard.position.set(0, 0.62, -1.2);
-      // IV Stand next to bed
+      // A real hospital bed, and the patient lying on it.
+      placeProp(pGroup, 'Bed_Single', { x: 0, y: 0, z: 0, rotY: Math.PI });
       const ivPole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.9, 8), bedFrameMat);
       ivPole.position.set(0.95, 0.95, -0.8);
       const ivBag = new THREE.Mesh(
@@ -511,57 +499,104 @@ export function buildOpenWorldHospitalScene(
         new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.8 }),
       );
       ivBag.position.set(0.95, 1.72, -0.8);
-      pGroup.add(bedFrame, mattress, blanket, headboard, ivPole, ivBag);
-      obstacles.push({ minX: pt.x - 0.9, maxX: pt.x + 0.9, minZ: pt.z - 1.35, maxZ: pt.z + 1.35 });
+      pGroup.add(ivPole, ivBag);
+      // The bed model is ~2 m long along Z with the mattress top near 0.45 m,
+      // so the patient lies along it with the head towards the headboard.
+      const lying = spawnCharacter(PATIENT_MODELS[pt.id.length % PATIENT_MODELS.length]);
+      lying.breathe = true;
+      animatedAgents.push(lying);
+      // Bed_Single is 3.94 x 1.98 x 1.36 m in the pack's units, so at the 0.5
+      // author scale it is a real 1.97 m single bed with the mattress top near
+      // 0.45 m. Lay the patient along it: feet towards +Z, back on the mattress.
+      // Lay the whole body down on its back instead of using the pack's Death
+      // clip: that clip ends face down, which is a body on a table, not a
+      // patient. Tipping the standing model backwards about X puts it face up
+      // with its arms at its sides, and the idle breathing overlay keeps the
+      // chest moving. The Y half turn puts the head at the pillow end (+Z,
+      // where Bed_Single puts it) and -0.85 centres the 1.7 m body on the
+      // 1.97 m mattress.
+      lying.pose('Idle', 0.25);
+      lying.root.rotation.order = 'YXZ';
+      lying.root.rotation.set(-Math.PI / 2, Math.PI, 0);
+      lying.root.position.set(0, 0.60, -0.85);
+      pGroup.add(lying.root);
+      obstacles.push({ floor: pt.floor ?? 0, minX: pt.x - 0.9, maxX: pt.x + 0.9, minZ: pt.z - 1.35, maxZ: pt.z + 1.35 });
     } else {
       // Exam chair
-      const chair = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.55, 0.95), bedFrameMat);
-      chair.position.y = 0.28;
-      pGroup.add(chair);
-      obstacles.push({ minX: pt.x - 0.65, maxX: pt.x + 0.65, minZ: pt.z - 0.65, maxZ: pt.z + 0.65 });
+      placeProp(pGroup, 'Chair_2', { x: 0, y: 0, z: 0, rotY: Math.PI });
+      const seated = spawnCharacter(PATIENT_MODELS[pt.id.length % PATIENT_MODELS.length]);
+      seated.breathe = true;
+      animatedAgents.push(seated);
+      // Chair_2 seat is ~0.45 m off the floor at this scale.
+      seated.root.position.set(0, 0.06, 0);
+      seated.root.rotation.y = Math.PI;
+      seated.setState('sit');
+      pGroup.add(seated.root);
+      obstacles.push({ floor: pt.floor ?? 0, minX: pt.x - 0.65, maxX: pt.x + 0.65, minZ: pt.z - 0.65, maxZ: pt.z + 0.65 });
     }
-
-    const torsoMat = new THREE.MeshStandardMaterial({ color: pt.outfitColor, roughness: 0.6 });
-    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.52, 8, 14), torsoMat);
-    torso.position.set(0, pt.inBed ? 0.88 : 1.02, pt.inBed ? -0.25 : 0);
-    if (pt.inBed) torso.rotation.x = -Math.PI / 3.2;
-    torso.castShadow = true;
-
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.23, 16, 16), skinMat);
-    head.position.set(0, pt.inBed ? 1.12 : 1.56, pt.inBed ? -0.68 : 0);
-    head.castShadow = true;
 
     const markerMat = new THREE.MeshStandardMaterial({
       color: pt.initialVisualState === 'distress'? 0xef4444 : 0xf59e0b,
       emissive: pt.initialVisualState === 'distress'? 0xef4444 : 0xd97706,
       emissiveIntensity: 0.95,
     });
-    const marker = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 14), markerMat);
-    marker.position.set(0, 2.25, 0);
+    const marker = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), markerMat);
+    // A small status beacon over the patient, not a beach ball in the room.
+    marker.position.set(0, pt.inBed ? 1.95 : 2.05, 0);
+    // Off by default: a floating ball over an occupied bed reads as a glitch.
+    marker.visible = false;
 
-    pGroup.add(torso, head, marker);
-    patientRigs[pt.id] = { def: pt, group: pGroup, marker, torso, head };
+    pGroup.add(marker);
+    patientRigs[pt.id] = { def: pt, group: pGroup, marker };
   }
 
-  // Build Hospital Staff NPCs
+  // Build Hospital Staff NPCs. Anyone with a walking route is driven along it by
+  // updateWalkers, so the staff are moving through the building instead of
+  // standing where they were placed.
+  const walkers: WalkingPedestrian[] = [];
+  const walkerPos: Record<string, { x: number; z: number; floor: FloorId }> = {};
+  const legMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 });
+  const armMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.7 });
+
+  const STAFF_MODELS: Record<string, string> = {
+    'staff-charge-nurse': 'Doctor_Female_Young',
+    'staff-receptionist': 'Suit_Male',
+    'staff-er-physician': 'Doctor_Male_Young',
+    'staff-radiologist': 'Worker_Male',
+    'staff-lab-specialist': 'Worker_Female',
+    'staff-pharmacist': 'Suit_Male',
+  };
+
   for (const st of HOSPITAL_STAFF_NPCS) {
     const sGroup = new THREE.Group();
     sGroup.position.set(st.x, 0, st.z);
-    const coat = new THREE.Mesh(
-      new THREE.CapsuleGeometry(0.3, 0.78, 8, 14),
-      new THREE.MeshStandardMaterial({ color: st.color, roughness: 0.5 }),
-    );
-    coat.position.y = 1.05;
-    coat.castShadow = true;
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 14), skinMat);
-    head.position.y = 1.72;
-    const badge = new THREE.Mesh(
-      new THREE.BoxGeometry(0.18, 0.12, 0.05),
-      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.5 }),
-    );
-    badge.position.set(0.14, 1.25, 0.28);
-    sGroup.add(coat, head, badge);
-    scene.add(sGroup);
+    const agent = spawnCharacter(STAFF_MODELS[st.id] || 'Worker_Male');
+    sGroup.add(agent.root);
+    animatedAgents.push(agent);
+    const route = STAFF_ROUTES[st.id];
+    if (route && route.length > 1) {
+      const start = route[0];
+      scene.add(sGroup);
+      sGroup.position.set(start.x, start.floor * STOREY_HEIGHT, start.z);
+      walkers.push({
+        id: st.id,
+        kind: 'staff',
+        group: sGroup,
+        legs: [],
+        arms: [],
+        agent,
+        route,
+        seg: 0,
+        t: 0,
+        speed: 1.15 + (st.id.length % 3) * 0.12,
+        swing: 0,
+        pos: { x: start.x, z: start.z, floor: start.floor },
+      });
+      walkerPos[st.id] = { x: start.x, z: start.z, floor: start.floor };
+    } else {
+      floorRoot(st.floor ?? 0).add(sGroup);
+      agent.setState('idle');
+    }
   }
 
   // Build Pickable & Carryable 3D Medical Equipment Items
@@ -571,9 +606,10 @@ export function buildOpenWorldHospitalScene(
     const baseBox = new THREE.Mesh(
       new THREE.BoxGeometry(0.46, 0.32, 0.36),
       new THREE.MeshStandardMaterial({
-        color: eq.color,
-        roughness: 0.35,
-        metalness: 0.2,
+        // Packaging, not toys: the box is a muted tint and the ring carries the colour.
+        color: new THREE.Color(eq.color).lerp(new THREE.Color(0xc2ccd6), 0.62),
+        roughness: 0.55,
+        metalness: 0.05,
       }),
     );
     baseBox.position.y = 0.22;
@@ -581,13 +617,17 @@ export function buildOpenWorldHospitalScene(
 
     const handleCross = new THREE.Mesh(
       new THREE.BoxGeometry(0.22, 0.08, 0.38),
-      new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: eq.color, emissiveIntensity: 0.35 }),
+      new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: new THREE.Color(eq.color).lerp(new THREE.Color(0xc2ccd6), 0.5),
+        emissiveIntensity: 0.25,
+      }),
     );
     handleCross.position.y = 0.41;
 
     const beaconRing = new THREE.Mesh(
       new THREE.RingGeometry(0.28, 0.36, 20),
-      new THREE.MeshBasicMaterial({ color: eq.color, side: THREE.DoubleSide }),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(eq.color).lerp(new THREE.Color(0xc2ccd6), 0.45), side: THREE.DoubleSide }),
     );
     beaconRing.rotation.x = -Math.PI / 2;
     beaconRing.position.y = 0.05;
@@ -599,7 +639,7 @@ export function buildOpenWorldHospitalScene(
     if (eq.id === 'eq-collected-specimen') {
       eqGroup.visible = false;
     }
-    scene.add(eqGroup);
+    floorRoot(eq.floor ?? 0).add(eqGroup);
 
     equipmentRigs[eq.id] = {
       id: eq.id,
@@ -607,12 +647,13 @@ export function buildOpenWorldHospitalScene(
       homePos,
       worldPos: homePos.clone(),
       holder: 'world',
+      floor: eq.floor ?? 0,
     };
   }
 
   // Build Nurse Player Avatar with Carry Anchor & Stethoscope
   const playerGroup = new THREE.Group();
-  playerGroup.position.set(0, 0, -8);
+  playerGroup.position.set(0, 0, 26.5);
 
   const shadowDisc = new THREE.Mesh(
     new THREE.CircleGeometry(0.62, 24),
@@ -634,15 +675,17 @@ export function buildOpenWorldHospitalScene(
   const nurseBadge = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.04), coatTrimMat);
   nurseBadge.position.set(0.15, 1.5, 0.31);
 
-  const playerHead = new THREE.Mesh(new THREE.SphereGeometry(0.29, 20, 20), skinMat);
-  playerHead.position.y = 2.05;
+  const playerHead = new THREE.Mesh(new THREE.SphereGeometry(0.26, 24, 24), skinMat);
+  playerHead.position.y = 2.02;
   playerHead.castShadow = true;
 
+  // A clean hemisphere of hair sitting on the scalp. The old cap wrapped past the
+  // equator on 16 segments, so its rim cut a jagged edge across the face.
   const hairCap = new THREE.Mesh(
-    new THREE.SphereGeometry(0.3, 18, 16, 0, Math.PI * 2, 0, Math.PI * 0.62),
+    new THREE.SphereGeometry(0.268, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.5),
     hairMat,
   );
-  hairCap.position.y = 2.09;
+  hairCap.position.y = 2.02;
 
   const leftArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.095, 0.44, 6, 10), scrubMat);
   leftArm.position.set(-0.44, 1.34, 0);
@@ -662,6 +705,17 @@ export function buildOpenWorldHospitalScene(
   // Anchor point in front of nurse hands for visibly carrying medical equipment
   const playerCarryAnchor = new THREE.Group();
   playerCarryAnchor.position.set(0, 1.26, 0.52);
+
+  const playerAgent = spawnCharacter('Doctor_Female_Young');
+  playerGroup.add(playerAgent.root);
+
+  // The capsule body stays in the graph as the carry anchor's frame of
+  // reference but is no longer drawn: the animated character is the player.
+  [playerTorso, nurseBadge, playerHead, hairCap, leftArm, rightArm, leftLeg, rightLeg, leftShoe, rightShoe].forEach(
+    (part) => {
+      part.visible = false;
+    },
+  );
 
   playerGroup.add(
     shadowDisc,
@@ -706,32 +760,24 @@ export function buildOpenWorldHospitalScene(
   waypointGroup.add(waypointRing, waypointPillar);
   scene.add(waypointGroup);
 
-  // Floating directional compass arrow above player pointing to active objective
+  // The old floating cone above the player's head is gone: from the indoor camera
+  // it sat right in the lens and read as a green wedge hanging in the air. The
+  // waypoint ring on the floor and the radar still point at the objective.
   const compassArrow = new THREE.Group();
-  const arrowCone = new THREE.Mesh(
-    new THREE.ConeGeometry(0.18, 0.46, 12),
-    new THREE.MeshStandardMaterial({
-      color: 0x10b981,
-      emissive: 0x059669,
-      emissiveIntensity: 0.7,
-    }),
-  );
-  arrowCone.rotation.x = Math.PI / 2;
-  compassArrow.add(arrowCone);
   scene.add(compassArrow);
 
   // Courtyard Trees & Benches + Walking Hospital Visitors
   const trunkMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.9 });
   const leafMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.8 });
   const treeCoords: Array<[number, number]> = [
-    [-11, -11],
-    [11, -11],
-    [-11, 8],
-    [11, 8],
-    [-36, -18],
-    [36, -18],
-    [-36, 10],
-    [36, 10],
+    [-28, -20],
+    [28, -20],
+    [-28, 6],
+    [28, 6],
+    [-30, 28],
+    [30, 28],
+    [-14, 34],
+    [14, 34],
   ];
   for (const [tx, tz] of treeCoords) {
     const tGroup = new THREE.Group();
@@ -742,44 +788,192 @@ export function buildOpenWorldHospitalScene(
     crown.position.y = 2.1;
     tGroup.add(trunk, crown);
     scene.add(tGroup);
-    obstacles.push({ minX: tx - 0.55, maxX: tx + 0.55, minZ: tz - 0.55, maxZ: tz + 0.55 });
+    obstacles.push({ floor: 0, minX: tx - 0.55, maxX: tx + 0.55, minZ: tz - 0.55, maxZ: tz + 0.55 });
   }
 
-  const pedestrians: WalkingPedestrian[] = [];
-  const pedPresets = [
-    { x: -5.5, z: 6.5, r: 2.2, s: 0.65, c: 0x0ea5e9 },
-    { x: 5.5, z: 6.5, r: 2.2, s: 0.58, c: 0x14b8a6 },
-  ];
-  pedPresets.forEach((p, i) => {
+  // Ambulatory patients walking the lobby, the ER waiting area, and the wards.
+  AMBULATORY_PATIENTS.forEach((ap, idx) => {
     const g = new THREE.Group();
-    const outfit = new THREE.Mesh(
-      new THREE.CapsuleGeometry(0.24, 0.55, 6, 10),
-      new THREE.MeshStandardMaterial({ color: p.c, roughness: 0.6 }),
-    );
-    outfit.position.y = 1.05;
-    const h = new THREE.Mesh(new THREE.SphereGeometry(0.21, 12, 12), skinMat);
-    h.position.y = 1.65;
-    g.add(outfit, h);
+    const agent = spawnCharacter(PATIENT_MODELS[idx % PATIENT_MODELS.length]);
+    g.add(agent.root);
     scene.add(g);
-    pedestrians.push({
+    const startPoint = ap.route[0];
+    g.position.set(startPoint.x, startPoint.floor * STOREY_HEIGHT, startPoint.z);
+    walkers.push({
+      id: ap.id,
+      kind: 'patient',
       group: g,
-      outfit,
-      centerX: p.x,
-      centerZ: p.z,
-      radius: p.r,
-      speed: p.s,
-      phase: i * 2.1,
+      legs: [],
+      arms: [],
+      agent,
+      route: ap.route,
+      seg: 0,
+      t: 0,
+      speed: ap.speed,
+      swing: 0,
+      pos: { x: startPoint.x, z: startPoint.z, floor: startPoint.floor },
     });
+    walkerPos[ap.id] = { x: startPoint.x, z: startPoint.z, floor: startPoint.floor };
   });
 
-  const checkBlocked = (x: number, z: number): boolean => {
+  // Walks every agent along its route. A segment that changes floor is walked
+  // up or down the stairwell, so the y position follows the storey height.
+  const updateWalkers = (dt: number) => {
+    // Every character's mixer runs, so a standing NPC keeps breathing instead of
+    // freezing on the first frame of its idle clip.
+    for (const ag of animatedAgents) ag.update(dt);
+    for (const w of walkers) {
+      let remaining = w.speed * dt;
+      let guard = 0;
+      while (remaining > 0 && guard < 12) {
+        guard += 1;
+        const a = w.route[w.seg];
+        const b = w.route[(w.seg + 1) % w.route.length];
+        const segLen = Math.hypot(b.x - a.x, b.z - a.z) || 0.0001;
+        const left = segLen * (1 - w.t);
+        if (remaining < left) {
+          w.t += remaining / segLen;
+          remaining = 0;
+        } else {
+          remaining -= left;
+          w.seg = (w.seg + 1) % w.route.length;
+          w.t = 0;
+        }
+      }
+      const a = w.route[w.seg];
+      const b = w.route[(w.seg + 1) % w.route.length];
+      const x = a.x + (b.x - a.x) * w.t;
+      const z = a.z + (b.z - a.z) * w.t;
+      const y = (a.floor + (b.floor - a.floor) * w.t) * STOREY_HEIGHT;
+      w.group.position.set(x, y, z);
+      const dirX = b.x - a.x;
+      const dirZ = b.z - a.z;
+      if (Math.abs(dirX) > 0.001 || Math.abs(dirZ) > 0.001) {
+        w.group.rotation.y = Math.atan2(dirX, dirZ);
+      }
+      const floor: FloorId = y > STOREY_HEIGHT / 2 ? 1 : 0;
+      w.pos = { x, z, floor };
+      walkerPos[w.id] = w.pos;
+      if (w.agent) {
+        w.agent.setState('walk');
+        w.agent.update(dt);
+      } else {
+        w.swing += dt * 7.5;
+        w.legs.forEach((leg, i) => {
+          leg.rotation.x = Math.sin(w.swing + (i ? Math.PI : 0)) * 0.52;
+        });
+        w.arms.forEach((arm, i) => {
+          arm.rotation.x = -Math.sin(w.swing + (i ? Math.PI : 0)) * 0.42;
+        });
+        w.group.position.y += Math.abs(Math.sin(w.swing)) * 0.03;
+      }
+    }
+  };
+
+  // Furniture, fittings and interior light. Props are placed on the floor root
+  // of the room they belong to, so they swap with the floor.
+  const g0 = floorRoot(0);
+  const g1 = floorRoot(1);
+
+  // Lobby: reception counter, waiting chairs, plants, lights.
+  placeProp(g0, 'Kitchen_1Drawers', { x: -5.6, y: 0, z: 15, rotY: 0, scale: [1.5, 1.15, 1.1] });
+  for (let i = 0; i < 4; i += 1) {
+    placeProp(g0, 'Chair_1', { x: -1.6 + i * 1.1, y: 0, z: 17.6, rotY: Math.PI });
+    placeProp(g0, 'Chair_1', { x: -1.6 + i * 1.1, y: 0, z: 18.7, rotY: Math.PI });
+  }
+  placeProp(g0, 'Couch_Medium1', { x: 5.6, y: 0, z: 17.2, rotY: Math.PI * 0.5, tint: 0x93a7bd });
+  placeProp(g0, 'Houseplant_2', { x: -7.2, y: 0, z: 7.6 });
+  placeProp(g0, 'Houseplant_5', { x: 7.2, y: 0, z: 7.6 });
+  placeProp(g0, 'Carpet_Round', { x: 0, y: 0.02, z: 12.5, scale: 1.6 });
+
+  // Pharmacy: drug fridge, cabinets, sink.
+  placeProp(g0, 'Kitchen_Fridge', { x: 19.4, y: 0, z: 17.4, rotY: -Math.PI / 2 });
+  placeProp(g0, 'Kitchen_Cabinet1', { x: 20.6, y: 0, z: 13.4, rotY: -Math.PI / 2 });
+  placeProp(g0, 'Kitchen_Cabinet1', { x: 20.6, y: 0, z: 11.4, rotY: -Math.PI / 2 });
+  placeProp(g0, 'Kitchen_Sink', { x: 20.4, y: 0, z: 9.6, rotY: -Math.PI / 2 });
+
+  // ER: monitor shelf, bedside tables, waiting seats, a bin.
+  placeProp(g0, 'Shelf_Large', { x: -21, y: 0, z: 8.4, rotY: Math.PI / 2, tint: 0xb9c2cd });
+  placeProp(g0, 'Chair_1', { x: -19.5, y: 0, z: 18.6, rotY: 0 });
+  placeProp(g0, 'Trashcan_Cylindric', { x: -8.8, y: 0, z: 7.4 });
+  placeProp(g0, 'NightStand_1', { x: -16.9, y: 0, z: 16.5, rotY: Math.PI / 2 });
+  placeProp(g0, 'NightStand_1', { x: -12.1, y: 0, z: 8.5, rotY: -Math.PI / 2 });
+  placeProp(g0, 'Chair_1', { x: -10.2, y: 0, z: 10.6, rotY: -Math.PI / 2 });
+  placeProp(g0, 'Chair_1', { x: -10.2, y: 0, z: 9.2, rotY: -Math.PI / 2 });
+  placeProp(g0, 'Couch_Medium1', { x: -19.2, y: 0, z: 7.4, rotY: 0, tint: 0x93a7bd });
+  placeProp(g0, 'Houseplant_5', { x: -21, y: 0, z: 19.2 });
+  placeProp(g0, 'Carpet_Round', { x: -18.4, y: 0.02, z: 8.2, scale: 1.1 });
+
+  // Lab and radiology.
+  placeProp(g0, 'Shelf_Large', { x: -21, y: 0, z: -14.4, rotY: Math.PI / 2, tint: 0xb9c2cd });
+  placeProp(g0, 'Kitchen_Cabinet1', { x: -4.6, y: 0, z: -14.6 });
+  placeProp(g0, 'Table_RoundSmall', { x: 10.5, y: 0, z: -12.4 });
+  placeProp(g0, 'Stool', { x: 12.6, y: 0, z: -12.4 });
+
+  // Upper floor: bedside tables, plants, a waiting couch.
+  for (const [bx, bz] of [[-15, -5], [15, -5], [-15, 7], [9.5, -26.5]] as Array<[number, number]>) {
+    placeProp(g1, 'NightStand_1', { x: bx + 1.5, y: 0, z: bz - 0.9 });
+  }
+  // The ward rooms are large, so one occupied bed left each of them reading as
+  // an empty hall. Fill them out with the other beds of the bay.
+  const wardBeds: Array<[number, number, number]> = [
+    // West wards mirror the east ones: two rows either side of a walkway.
+    [-5.8, -8.0, 0], [-9.6, -8.0, Math.PI], [-13.4, -8.0, 0],
+    [-5.8, -2.0, Math.PI], [-9.6, -2.0, 0],
+    [-5.8, 3.9, 0], [-9.6, 3.9, Math.PI], [-13.4, 3.9, 0],
+    [-5.8, 9.6, Math.PI], [-9.6, 9.6, 0],
+    // East wards: two rows of beds facing each other across a central walkway.
+    [6.6, -8.0, 0], [10.4, -8.0, Math.PI], [14.2, -8.0, 0],
+    [6.6, -2.0, Math.PI], [10.4, -2.0, 0],
+    [6.6, 3.9, 0], [10.4, 3.9, Math.PI], [14.2, 3.9, 0],
+    [6.6, 9.6, Math.PI], [10.4, 9.6, 0],
+  ];
+  for (const [bx, bz, br] of wardBeds) {
+    placeProp(g1, 'Bed_Single', { x: bx, y: 0, z: bz, rotY: br });
+    placeProp(g1, 'NightStand_1', { x: bx + 1.4, y: 0, z: bz + (br ? -0.9 : 0.9), rotY: Math.PI / 2 });
+  }
+
+  // Ward rooms: a chair at each bedside, and a corner to sit in room 104.
+  placeProp(g1, 'Chair_1', { x: -5.0, y: 0, z: -5.0, rotY: -Math.PI * 0.5 });
+  placeProp(g1, 'Chair_1', { x: -5.0, y: 0, z: 8.4, rotY: -Math.PI * 0.5 });
+  placeProp(g1, 'Chair_1', { x: 5.0, y: 0, z: -5.0, rotY: Math.PI * 0.5 });
+
+  placeProp(g1, 'Houseplant_2', { x: 14.6, y: 0, z: 0.4 });
+  placeProp(g1, 'Trashcan_Cylindric', { x: 4.6, y: 0, z: -9.2 });
+  placeProp(g1, 'Couch_Medium1', { x: 0, y: 0, z: 17.4, rotY: Math.PI, tint: 0x93a7bd });
+  placeProp(g1, 'Houseplant_2', { x: -2.8, y: 0, z: -8.6 });
+  placeProp(g1, 'Houseplant_5', { x: 2.8, y: 0, z: -8.6 });
+  placeProp(g1, 'Carpet_Round', { x: 0, y: 0.02, z: 10, scale: 1.3 });
+
+  // Ceiling lights, both floors.
+  const lightSpots: Array<[number, number, FloorId]> = [
+    [0, 16, 0], [0, 10, 0], [-13, 13, 0], [13, 13, 0], [-13, -6, 0], [13, -6, 0], [0, -6, 0],
+    [0, 15, 1], [0, 6, 1], [-12, -4, 1], [12, -4, 1], [-12, 8, 1], [12, 8, 1],
+  ];
+  for (const [lx, lz, lf] of lightSpots) {
+    placeProp(floorRoot(lf), 'Light_Ceiling1', { x: lx, y: STOREY_HEIGHT - 0.55, z: lz, castShadow: false, drop: false });
+    const lamp = new THREE.PointLight(0xfff4e0, 22, 18, 2);
+    lamp.position.set(lx, STOREY_HEIGHT - 0.9, lz);
+    floorRoot(lf).add(lamp);
+    registerCeilingLamp(lamp, lx, lz, lf);
+  }
+
+  const checkBlocked = (x: number, z: number, floor: FloorId = 0): boolean => {
     if (x < -45 || x > 45 || z < -45 || z > 45) return true;
     for (const b of obstacles) {
+      if (b.floor !== floor) continue;
       if (x > b.minX && x < b.maxX && z > b.minZ && z < b.maxZ) {
         return true;
       }
     }
     return false;
+  };
+
+  const cameraOccluders: THREE.Object3D[] = [floorRoots[0]];
+  const setFloor = (floor: FloorId) => {
+    building.setFloorActive(floor);
+    cameraOccluders.length = 0;
+    cameraOccluders.push(floorRoots[floor]);
   };
 
   const syncEquipmentAttachments = (
@@ -803,8 +997,9 @@ export function buildOpenWorldHospitalScene(
         continue;
       }
 
-      if (rig.mesh.parent !== scene) {
-        scene.add(rig.mesh);
+      const targetRoot = floorRoot(rig.floor);
+      if (rig.mesh.parent !== targetRoot) {
+        targetRoot.add(rig.mesh);
       }
 
       // Check if placed at a workstation
@@ -883,6 +1078,10 @@ export function buildOpenWorldHospitalScene(
     });
   };
 
+  // Floor finish, skirting, doors, windows, signage, ceiling panels and the
+  // bedside kit, so each room reads as a built place rather than a box.
+  dressHospitalRooms(floorRoots);
+
   return {
     scene,
     camera,
@@ -896,11 +1095,16 @@ export function buildOpenWorldHospitalScene(
     compassArrow,
     patientRigs,
     equipmentRigs,
-    pedestrians,
+    playerAgent,
+    walkers,
+    walkerPos,
+    updateWalkers,
     ambulanceBeaconRed,
     ambulanceBeaconBlue,
     obstacles,
     checkBlocked,
+    setFloor,
+    cameraOccluders,
     syncEquipmentAttachments,
     syncPatientVisuals,
     dispose,

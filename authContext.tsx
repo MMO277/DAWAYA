@@ -237,6 +237,7 @@ export interface AuthContextType {
   openLogoutModal: () => void;
   closeLogoutModal: () => void;
   isGuest: boolean;
+  authSlow: boolean;
   continueAsGuest: () => void;
   exitGuestMode: () => void;
 }
@@ -270,6 +271,7 @@ const AuthContext = createContext<AuthContextType>({
   openLogoutModal: () => {},
   closeLogoutModal: () => {},
   isGuest: false,
+  authSlow: false,
   continueAsGuest: () => {},
   exitGuestMode: () => {},
 });
@@ -328,6 +330,9 @@ export function translateAuthError(errCode: string, isAr = true): string {
 }
 
 let nativeGoogleIdTokenStash: { email: string; idToken: string } | null = null;
+// Once the player explicitly continues as a guest, a late auth answer must not replace their
+// session mid-shift. In memory only, so a reload retries the account normally.
+let guestSessionLocked = false;
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -336,6 +341,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [warehouseId, setWarehouseId] = useState<string | null>(null);
   const [roleStatus, setRoleStatus] = useState<string>('');
   const [loading, setLoading] = useState(true);
+  // True when the auth answer is slow enough that the player should be offered a way out.
+  const [authSlow, setAuthSlow] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isGuest, setIsGuest] = useState<boolean>(() => true);
   const [modalOpen, setModalOpen] = useState<boolean>(false);
@@ -503,8 +510,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     let cancelled = false;
+    // Nothing here flips the session to guest on its own: until auth answers, progress cannot load
+    // or save, so we say so and let the player choose instead of silently replacing their work.
+    let authResolved = false;
+    const slowTimer = window.setTimeout(() => {
+      if (cancelled || authResolved) return;
+      setAuthSlow(true);
+    }, 4000);
+
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       if (cancelled) return;
+      authResolved = true;
+      setAuthSlow(false);
+      window.clearTimeout(slowTimer);
+      if (guestSessionLocked) return;
       if (currentUser) {
         const providerPhoto =
           currentUser.photoURL ||
@@ -557,6 +576,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
     return () => {
       cancelled = true;
+      window.clearTimeout(slowTimer);
       unsubscribe();
     };
   }, []);
@@ -570,10 +590,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const continueAsGuest = () => {
+    guestSessionLocked = true;
     setGuestModeActive(true);
     setIsGuest(true);
     setModalOpen(false);
     setError(null);
+    setAuthSlow(false);
+    // Opens the progress gate for this session. A late auth answer is ignored above, so the
+    // guest's work is never replaced mid-shift; a reload starts the normal account check again.
+    setLoading(false);
   };
 
   const exitGuestMode = () => {
@@ -1127,6 +1152,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     <AuthContext.Provider
       value={{
         user,
+        authSlow,
         role,
         pharmacyId,
         warehouseId,

@@ -332,8 +332,8 @@ export default function GameCenter() {
 
         <p className="gc-hero-sub">
           {isAr
-            ? 'استكشف 6 عوالم كرتونية ثلاثية الأبعاد (WebGL 3D) مستقلة — تشمل أكاديمية التمريض (10 سيناريوهات)، الألغاز الطبية (10 قضايا تحقيق وسجل أدلة)، محاكي الحياة الطبية، مختبر البكتيريا، مناوبة الطوارئ، والهروب من المختبر — بالإضافة إلى لعبة الأركيد الكلاسيكية «صائد البكتيريا».'
-            : 'Explore 6 independent 3D WebGL cartoon worlds — including Nurse Academy (10 scenarios), Medical Mystery (10 cases & Evidence Journal), Medical Life Simulator, Bacteria Lab, Emergency Shift, and Escape the Lab — alongside our classic 2D Bacteria Hunter arcade game.'}
+            ? 'استكشف 7 عوالم كرتونية ثلاثية الأبعاد (WebGL 3D) مستقلة — تشمل المستشفى المفتوح، أكاديمية التمريض (10 سيناريوهات)، الألغاز الطبية (10 قضايا تحقيق وسجل أدلة)، محاكي الحياة الطبية، مختبر البكتيريا، مناوبة الطوارئ، والهروب من المختبر — بالإضافة إلى لعبة الأركيد الكلاسيكية «صائد البكتيريا».'
+            : 'Explore 7 independent 3D WebGL cartoon worlds — including the Open-World Nursing Hospital, Nurse Academy (10 scenarios), Medical Mystery (10 cases & Evidence Journal), Medical Life Simulator, Bacteria Lab, Emergency Shift, and Escape the Lab — alongside our classic 2D Bacteria Hunter arcade game.'}
         </p>
 
         {/* Filter Pills */}

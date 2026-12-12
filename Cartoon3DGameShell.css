@@ -598,3 +598,22 @@ html.bh-gaming body .ms-wrapper.ms-immersive .ms-action-zone {
   opacity: 1 !important;
   z-index: 19 !important;
 }
+
+
+/* Game mode: compact bar replaces the in-game top bar so nothing overlaps. */
+/* Compact game-mode bar: exit, game title, progress. Replaces the in-game top bar. */
+html.game-mode .ms-page .ms-topbar{display:none !important}
+html.game-mode .ms-page .ms-gm-bar{position:fixed;top:max(6px,env(safe-area-inset-top,0px));left:max(6px,env(safe-area-inset-left,0px));right:max(6px,env(safe-area-inset-right,0px));z-index:9990;display:flex;align-items:center;gap:10px;min-width:0;pointer-events:none}
+html.game-mode .ms-page .ms-gm-bar>*{pointer-events:auto}
+html.game-mode .ms-page .ms-game-exit-fab{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:104px;height:34px;padding:0 12px;border-radius:11px;border:1px solid #f87171;background:#7f1d1d;color:#fff;font-size:.78rem;font-weight:800;cursor:pointer}
+html.game-mode .ms-page .ms-gm-bar strong{flex:1 1 auto;min-width:0;font-size:.86rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#eaf4ff;text-shadow:0 1px 3px #0008}
+html.game-mode .ms-page .ms-gm-progress{flex:0 0 auto;font-size:.74rem;font-weight:700;color:#bfe3ff;background:#0b2440d9;border:1px solid #2b5275;border-radius:10px;padding:5px 9px;white-space:nowrap}
+
+html.game-mode .ms-page .ms-topbar{display:none !important}
+html.game-mode .ms-page .ms-gm-bar{position:fixed !important;top:max(6px,env(safe-area-inset-top,0px)) !important;left:max(6px,env(safe-area-inset-left,0px)) !important;right:max(6px,env(safe-area-inset-right,0px)) !important;z-index:9990 !important;display:flex !important;align-items:center !important;gap:10px !important;min-width:0 !important;padding:0 !important;background:transparent !important}
+html.game-mode .ms-page .ms-gm-bar strong{flex:1 1 auto !important;min-width:0 !important;font-size:.86rem !important;line-height:1.2 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;color:#eaf4ff !important;text-shadow:0 1px 3px #0008 !important}
+html.game-mode .ms-page .ms-gm-progress{flex:0 0 auto !important;font-size:.74rem !important;font-weight:700 !important;color:#bfe3ff !important;background:#0b2440e6 !important;border:1px solid #2b5275 !important;border-radius:10px !important;padding:5px 9px !important;white-space:nowrap !important}
+html.game-mode .ms-page .ms-game-exit-fab{flex:0 0 auto !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;min-width:104px !important;height:34px !important;padding:0 12px !important;border-radius:11px !important;border:1px solid #f87171 !important;background:#7f1d1d !important;color:#fff !important;font-size:.78rem !important;font-weight:800 !important;cursor:pointer !important}
+
+html.game-mode .ms-page .ms-gm-bar{height:40px !important;background:#061326e6 !important;border:1px solid #2b5275 !important;border-radius:12px !important;padding:0 10px !important;box-sizing:border-box !important}
+html.game-mode .ms-page .c3d-cinematic-banner{top:48px !important}

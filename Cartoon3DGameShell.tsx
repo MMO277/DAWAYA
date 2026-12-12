@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom';
 import * as THREE from 'three';
 import { useLang } from './i18n';
+import RotateDevicePrompt from './RotateDevicePrompt';
 import { useAuth } from './authContext';
 import { Bilingual, Lang, pick } from './types';
 import { mapScreenDeltaToLandscape, useGamingMode } from './useGamingMode';
@@ -1399,12 +1400,25 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
 
  return (
  <main className="wrap ms-page"dir={isAr ? 'rtl': 'ltr'}>
+ <RotateDevicePrompt lang={lang} />
  <div
  ref={wrapperRef}
  dir={isAr ? 'rtl': 'ltr'}
  className={`card ms-wrapper ${gaming.active ? 'bh-immersive ms-immersive': ''} ${immersiveMenuOpen ? 'ms-hud-expanded': ''}`}
  >
- {gaming.active && (
+ <div className="ms-gm-bar">
+ <button type="button"className="ms-game-exit-fab"onClick={handleRequestExit}>
+ {isAr ? 'خروج من اللعبة': 'Exit Game'}
+ </button>
+ <strong>{pick(config.gameTitle, lang)}</strong>
+ <span className="ms-gm-progress">
+ {isAr
+ ? `${completedCount}/${totalMissions} مهام`
+ : `${completedCount}/${totalMissions} missions`}
+ </span>
+ </div>
+
+  {gaming.active && (
  <button
  type="button"
  className="ms-immersive-menu-toggle"
@@ -2489,6 +2503,13 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
 
  {/* Mobile & Touch HUD Controls (strictly physical LEFT for joystick in both AR & EN) */}
  <style>{`
+ html.game-mode body .ms-page .ms-topbar,
+ html.game-mode body .ms-page .ms-objective-bar { display: none !important; }
+ html.game-mode body .ms-page .c3d-cinematic-banner { top: 48px !important; }
+ html.game-mode body .ms-page .ms-gm-bar { height: 40px !important; background: #061326e6 !important; border: 1px solid #2b5275 !important; border-radius: 12px !important; padding: 0 10px !important; box-sizing: border-box !important; display: flex !important; position: fixed !important; top: max(6px, env(safe-area-inset-top, 0px)) !important; left: max(6px, env(safe-area-inset-left, 0px)) !important; right: max(6px, env(safe-area-inset-right, 0px)) !important; z-index: 9990 !important; align-items: center !important; gap: 10px !important; }
+ html.game-mode body .ms-page .ms-gm-bar strong { flex: 1 1 auto !important; min-width: 0 !important; font-size: .86rem !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; color: #eaf4ff !important; }
+ html.game-mode body .ms-page .ms-gm-progress { flex: 0 0 auto !important; font-size: .74rem !important; font-weight: 700 !important; color: #bfe3ff !important; background: #0b2440e6 !important; border: 1px solid #2b5275 !important; border-radius: 10px !important; padding: 5px 9px !important; }
+ html.game-mode body .ms-page .ms-game-exit-fab { flex: 0 0 auto !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; min-width: 104px !important; height: 34px !important; border-radius: 11px !important; border: 1px solid #f87171 !important; background: #7f1d1d !important; color: #fff !important; font-size: .78rem !important; font-weight: 800 !important; }
  html body .ms-wrapper.ms-immersive .ms-viewport {
  flex: 1 1 0% !important;
  min-height: 0 !important;
@@ -2794,6 +2815,12 @@ type GateState =
 export default function Cartoon3DGameShell({ config }: { config: Cartoon3DGameConfig }) {
  const { lang } = useLang();
  const isAr = lang === 'ar';
+
+ // Full-screen game mode: the game owns the viewport and the site chrome is hidden.
+ useEffect(() => {
+ document.documentElement.classList.add('game-mode');
+ return () => document.documentElement.classList.remove('game-mode');
+ }, []);
  const { user, loading: authLoading } = useAuth();
  const uid = cloudProgressAvailable() && user ? user.uid : null;
 

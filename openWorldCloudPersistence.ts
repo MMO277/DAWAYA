@@ -6,6 +6,12 @@ import {
   NURSING_SHIFT_MISSIONS,
   PatientSimState,
 } from './openWorldHospitalData';
+import {
+  ClinicalCaseState,
+  createDefaultClinicalCases,
+  mergeClinicalCases,
+  sanitizeClinicalCases,
+} from './openWorldClinicalCase';
 
 export interface OpenWorldWorkflowFlags {
   xrayStudyReady: boolean;
@@ -35,9 +41,13 @@ export interface OpenWorldSavedState {
   carriedItemId: EquipmentId | null;
   placedItems: Record<string, EquipmentId[]>;
   patientStates: Record<string, PatientSimState>;
+  /** Patient-care loop state per patient (complaint → vitals → rx → pharmacy → administration → outcome). */
+  clinicalCases: Record<string, ClinicalCaseState>;
   workflowFlags: OpenWorldWorkflowFlags;
   rewardedEvents: string[];
   position: { x: number; z: number };
+  /** Which floor of the hospital the player was standing on. */
+  floor: 0 | 1;
   rotationY: number;
   updatedAt: string;
 }
@@ -54,7 +64,7 @@ export function createDefaultOpenWorldState(): OpenWorldSavedState {
     missionProgress[m.id] = [];
   }
   return {
-    version: 3,
+    version: 4,
     xp: 0,
     level: 1,
     visited: [],
@@ -66,6 +76,7 @@ export function createDefaultOpenWorldState(): OpenWorldSavedState {
     carriedItemId: null,
     placedItems: {},
     patientStates: createInitialPatientStates(),
+    clinicalCases: createDefaultClinicalCases(),
     workflowFlags: {
       xrayStudyReady: false,
       xrayReportedToClinician: false,
@@ -81,7 +92,8 @@ export function createDefaultOpenWorldState(): OpenWorldSavedState {
       sbarHandoverCompleted: false,
     },
     rewardedEvents: [],
-    position: { x: 0, z: -8 },
+    position: { x: 0, z: 26.5 },
+    floor: 0,
     rotationY: Math.PI,
     updatedAt: new Date(0).toISOString(),
   };
@@ -181,6 +193,8 @@ export function sanitizeOpenWorldState(raw: unknown): OpenWorldSavedState {
     }
   }
 
+  const clinicalCases = sanitizeClinicalCases(obj.clinicalCases);
+
   const workflowFlags: OpenWorldWorkflowFlags = { ...base.workflowFlags };
   if (obj.workflowFlags && typeof obj.workflowFlags === 'object') {
     const wf = obj.workflowFlags as Record<string, unknown>;
@@ -207,6 +221,8 @@ export function sanitizeOpenWorldState(raw: unknown): OpenWorldSavedState {
     }
   }
 
+  const floor: 0 | 1 = obj.floor === 1 ? 1 : 0;
+
   const rotationY =
     typeof obj.rotationY === 'number'&& Number.isFinite(obj.rotationY)
       ? obj.rotationY
@@ -216,7 +232,7 @@ export function sanitizeOpenWorldState(raw: unknown): OpenWorldSavedState {
     typeof obj.updatedAt === 'string'? obj.updatedAt : new Date().toISOString();
 
   return {
-    version: 3,
+    version: 4,
     xp,
     level: computeNurseLevel(xp),
     visited,
@@ -228,9 +244,11 @@ export function sanitizeOpenWorldState(raw: unknown): OpenWorldSavedState {
     carriedItemId,
     placedItems,
     patientStates,
+    clinicalCases,
     workflowFlags,
     rewardedEvents,
     position: { x: posX, z: posZ },
+    floor,
     rotationY,
     updatedAt,
   };
@@ -328,7 +346,7 @@ export function mergeOpenWorldStates(
   };
 
   return {
-    version: 3,
+    version: 4,
     xp: mergedXp,
     level: computeNurseLevel(mergedXp),
     visited,
@@ -340,9 +358,11 @@ export function mergeOpenWorldStates(
     carriedItemId: primary.carriedItemId ?? secondary.carriedItemId,
     placedItems: { ...secondary.placedItems, ...primary.placedItems },
     patientStates,
+    clinicalCases: mergeClinicalCases(primary.clinicalCases, secondary.clinicalCases),
     workflowFlags,
     rewardedEvents,
     position: primary.position,
+    floor: primary.floor ?? 0,
     rotationY: primary.rotationY,
     updatedAt: primary.updatedAt,
   };
