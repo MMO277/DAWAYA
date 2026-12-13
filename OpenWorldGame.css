@@ -57,11 +57,11 @@
 .ow-dialog{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 28px));padding:20px;border-radius:18px;border:1px solid #7dd3fc;background:#071b32f5;box-shadow:0 20px 70px #0007;z-index:30}
 .ow-dialog b{font-size:1.1rem}
 .ow-dialog p{line-height:1.7;color:#d2e5f6;font-size:.88rem}
-.ow-close{position:absolute;top:7px;inset-inline-end:8px;background:transparent;border:0;color:white;font-size:24px;cursor:pointer}
+.ow-close{position:absolute;top:7px;inset-inline-end:8px;z-index:2;background:transparent;border:0;color:white;font-size:24px;cursor:pointer}
 
 /* Interactive Clinical Modals (Patient, X-Ray, Lab, Pharmacy, SBAR) */
 .ow-modal-backdrop{position:absolute;inset:0;z-index:35;background:rgba(4,13,26,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:10px}
-.ow-clinical-modal{width:min(680px,100%);max-height:94%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0a1e36;border:1.5px solid #38bdf888;border-radius:16px;padding:14px 16px;color:#f1f5f9;box-shadow:0 20px 60px #0009;display:grid;gap:10px}
+.ow-clinical-modal{position:relative;width:min(680px,100%);max-height:94%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0a1e36;border:1.5px solid #38bdf888;border-radius:16px;padding:14px 16px;color:#f1f5f9;box-shadow:0 20px 60px #0009;display:grid;gap:10px}
 .ow-clinical-modal.compact{max-width:480px}
 .ow-modal-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid #ffffff1f;padding-bottom:8px}
 .ow-modal-title-group{display:grid;gap:3px}

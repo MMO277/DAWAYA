@@ -83,7 +83,7 @@ export function OpenWorldPatientModal({
  carriedItemId === 'eq-specimen-container'|| inventory.includes('eq-specimen-container');
 
  return (
- <div className="ow-modal-backdrop"role="dialog"aria-modal="true">
+ <div className="ow-modal-backdrop"role="dialog"aria-modal="true"onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
  <div className="ow-clinical-modal"dir={isAr ? 'rtl': 'ltr'}>
  <header className="ow-modal-head">
  <div>
@@ -474,7 +474,7 @@ export function OpenWorldWorkstationModal({
  .filter(Boolean);
 
  return (
- <div className="ow-modal-backdrop"role="dialog"aria-modal="true">
+ <div className="ow-modal-backdrop"role="dialog"aria-modal="true"onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
  <div className="ow-clinical-modal"dir={isAr ? 'rtl': 'ltr'}>
  <header className="ow-modal-head">
  <div>
@@ -493,7 +493,8 @@ export function OpenWorldWorkstationModal({
  </button>
  </header>
 
- {/* Equipment Pickup & Placement Bar */}
+ {/* Equipment Pickup & Placement Bar: only when this station actually holds something */}
+ {availableEquipmentHere.length > 0 && (
  <section className="ow-modal-card">
  <h3>{isAr ? 'المعدات والمستلزمات المتاحة في هذه المحطة': 'Equipment & Supplies at This Station'}</h3>
  <div className="ow-eq-list">
@@ -570,6 +571,7 @@ export function OpenWorldWorkstationModal({
  </div>
  )}
  </section>
+ )}
 
  {/* Specialized Department Workflows */}
  {workstation.kind === 'xray_console'&& (
@@ -814,7 +816,7 @@ export function OpenWorldWorkstationModal({
  </section>
  )}
 
- {workstation.kind === 'er_supply_cart'&& (
+ {workstation.kind === 'er_supply_cart'&& activeMissionId === 'mission-6-restock-supplies'&& (
  <section className="ow-modal-card">
  <h3>{isAr ? 'إعادة تموين عربة مستلزمات الطوارئ': 'Restock Emergency Department Supply Cart'}</h3>
  <button
@@ -1047,7 +1049,7 @@ export function OpenWorldStaffModal({
 }) {
  const isAr = lang === 'ar';
  return (
- <div className="ow-modal-backdrop"role="dialog"aria-modal="true">
+ <div className="ow-modal-backdrop"role="dialog"aria-modal="true"onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
  <div className="ow-clinical-modal ow-staff-modal"dir={isAr ? 'rtl': 'ltr'}>
  <header className="ow-modal-head">
  <div>
@@ -1258,7 +1260,7 @@ export function OpenWorldCaseDebriefModal({
   const missed: ClinicalMissKey[] = caseState.missed;
 
   return (
-    <div className="ow-modal-backdrop" role="dialog" aria-modal="true">
+    <div className="ow-modal-backdrop" role="dialog" aria-modal="true" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className={`ow-clinical-modal ow-debrief ${recovered ? 'ok' : 'bad'}`} dir={isAr ? 'rtl' : 'ltr'}>
         <header className="ow-modal-head">
           <div>
