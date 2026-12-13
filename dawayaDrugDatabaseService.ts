@@ -795,11 +795,11 @@ export function compactItemToFullRecord(item: DawayaCompactIndexItem): DawayaMed
  const warnAr =
  activeWarnLabelsAr.length > 0
  ? `يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: ${activeWarnLabelsAr.join('، ')}.`
- : 'لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب أو الصيدلي دائماً.';
+ : 'لم تُراجع بيانات التحذيرات لهذا الدواء بعد. هذا نقص في البيانات وليس دليلاً على الأمان.';
  const warnEn =
  activeWarnLabelsEn.length > 0
  ? `Caution or warning advised under medical supervision for: ${activeWarnLabelsEn.join(', ')}.`
- : 'No special warnings registered for these conditions. Always consult a doctor or pharmacist.';
+ : 'Warning data for this medicine has not been reviewed yet. This is missing data, not a statement of safety.';
 
  const missing: string[] = [];
  if (!item.g) missing.push('active_ingredient');

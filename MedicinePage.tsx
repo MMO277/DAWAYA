@@ -707,6 +707,25 @@ export default function MedicinePage() {
 
  return (
  <main className="wrap stack"style={{ gap: '18px'}}>
+ {dawayaRecord?.verificationStatus === 'requires_verification' && (
+ <div
+ style={{
+ padding: '10px 14px',
+ borderRadius: '14px',
+ background: '#fffbeb',
+ border: '1px solid #fde68a',
+ }}
+ >
+ <div style={{ fontSize: '0.8rem', fontWeight: 900, color: '#92400e'}}>
+ {isAr ? 'بيانات هذا الدواء غير مراجعة': 'This medicine data has not been reviewed'}
+ </div>
+ <div style={{ fontSize: '0.74rem', color: '#92400e', lineHeight: 1.5, marginTop: '2px'}}>
+ {isAr
+ ? 'التحذيرات والتداخلات في هذه الصفحة غير مكتملة. راجع النشرة أو اسأل الصيدلي قبل الاستخدام.'
+ : 'The warnings and interactions on this page are incomplete. Check the leaflet or ask a pharmacist before use.'}
+ </div>
+ </div>
+ )}
  {actionToast && (
  <div
  className="notice"
@@ -1636,13 +1655,21 @@ export default function MedicinePage() {
  <span style={{ fontSize: '1.15rem'}}><Icon name={glyphName(w.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
  <div>
  <div style={{ fontWeight: 800, fontSize: '0.78rem'}}>{isAr ? w.ar : w.en}</div>
- <div style={{ fontSize: '0.7rem', fontWeight: 800, color: w.flag ? '#b91c1c': '#047857'}}>
- {w.flag ? (isAr ? 'بحذر طبي': 'Caution') : isAr ? 'آمن قياسياً': 'Standard'}
+ <div style={{ fontSize: '0.7rem', fontWeight: 800, color: w.flag ? '#b91c1c': '#64748b'}}>
+ {w.flag ? (isAr ? 'بحذر طبي': 'Caution') : isAr ? 'غير مسجل': 'Not recorded'}
  </div>
  </div>
  </div>
  ))}
  </div>
+ <p
+ className="small muted"
+ style={{ margin: '8px 0 0', fontSize: '0.72rem', lineHeight: 1.5 }}
+ >
+ {isAr
+ ? 'الخانة غير المسجلة تعني أن بيانات هذا الدواء لم تُراجع بعد، وليست تأكيداً بأنه آمن في هذه الحالة.'
+ : '"Not recorded" means this medicine data has not been reviewed yet. It is not a statement that it is safe in that condition.'}
+ </p>
  </div>
  )}
  </section>
