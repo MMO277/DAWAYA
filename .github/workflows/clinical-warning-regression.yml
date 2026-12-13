@@ -1,0 +1,32 @@
+name: DAWAYA Clinical Warning Regression CI
+
+on:
+  push:
+    branches:
+      - fix/clinical-warning-neutral-status
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  clinical-warning-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run clinical warning regression checks
+        run: node scripts/clinical-warning-copy.test.mjs
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run existing security and integrity suite
+        run: npm test
+      - name: TypeScript check
+        run: npm run typecheck
+        continue-on-error: true
+      - name: Production build
+        run: npm run build
