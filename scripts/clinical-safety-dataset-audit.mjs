@@ -149,3 +149,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
     '\n## DAWAYA Clinical Safety Dataset Structural Audit\n\n```json\n' + summary + '\n```\n');
 }
+
+// Workflow revision trigger: include this dataset audit in the branch CI run.
