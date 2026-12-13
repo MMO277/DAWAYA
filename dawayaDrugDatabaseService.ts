@@ -795,11 +795,11 @@ export function compactItemToFullRecord(item: DawayaCompactIndexItem): DawayaMed
  const warnAr =
  activeWarnLabelsAr.length > 0
  ? `يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: ${activeWarnLabelsAr.join('، ')}.`
- : 'لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب أو الصيدلي دائماً.';
+ : 'لا توجد إشارة تحذير مسجلة لهذه الحالات في سجل البيانات الحالي. هذا لا يثبت خلو الدواء من التحذيرات أو ملاءمته لهذه الحالة؛ راجع النشرة المعتمدة والصيدلي.';
  const warnEn =
  activeWarnLabelsEn.length > 0
  ? `Caution or warning advised under medical supervision for: ${activeWarnLabelsEn.join(', ')}.`
- : 'No special warnings registered for these conditions. Always consult a doctor or pharmacist.';
+ : 'No warning flag is recorded for these conditions in this dataset entry. This does not establish that the medicine is warning-free or suitable for the patient; check the approved leaflet and a pharmacist.';
 
  const missing: string[] = [];
  if (!item.g) missing.push('active_ingredient');
@@ -839,19 +839,19 @@ export function compactItemToFullRecord(item: DawayaCompactIndexItem): DawayaMed
  warningsFlags: flags,
  warningsSummaryAr: warnAr,
  warningsSummaryEn: warnEn,
- contraindicationsAr: `يمنع الاستخدام في حال وجود حساسية مفرطة لأي من المكونات الفعالة (${item.g || 'المادة الفعالة'}). ${warnAr}`,
- contraindicationsEn: `Contraindicated in patients with known hypersensitivity to (${item.g || 'any active component'}). ${warnEn}`,
+ contraindicationsAr: `لم تتوفر في هذا السجل قائمة سريرية مكتملة بموانع الاستعمال. الحساسية المعروفة لأي مكوّن تستلزم مراجعة الطبيب أو الصيدلي قبل الاستخدام. ${warnAr}`,
+ contraindicationsEn: `A complete clinical contraindication list is not available in this record. Known allergy to any component requires review by a physician or pharmacist before use. ${warnEn}`,
  storageInfoAr:
  'يُحفظ في درجة حرارة الغرفة (أقل من 25–30 درجة مئوية) بعيداً عن الرطوبة والحرارة المباشرة وبعيداً عن متناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.',
  storageInfoEn:
  'Store at controlled room temperature away from moisture, direct heat, and out of reach of children, unless refrigeration is specified on the carton.',
  category: item.k || 'general_medicine',
  indications: `مستحضر دوائي مصنف ضمن فئة (${item.d || DAWAYA_CATEGORY_LABELS[item.k]?.ar || 'الأدوية العامة'}).`,
- contraindications: `يمنع الاستخدام في حال وجود حساسية مفرطة لأي من المكونات الفعالة (${item.g || 'المادة الفعالة'}). ${warnAr}`,
+ contraindications: `لم تتوفر في هذا السجل قائمة سريرية مكتملة بموانع الاستعمال. الحساسية المعروفة لأي مكوّن تستلزم مراجعة الطبيب أو الصيدلي قبل الاستخدام. ${warnAr}`,
  warnings: warnAr,
  commonSideEffects: 'تختلف الآثار الجانبية المحتملة باختلاف المادة الفعالة واستجابة المريض؛ راجع النشرة الدوائية المعتمدة أو الصيدلي.',
  interactions: activeList.length > 0 ? `استخدم محرك الأمان الدوائي لفحص تداخلات (${activeList.join('+ ')}).`: 'راجع الصيدلي لفحص التداخلات الدوائية.',
- pregnancyWarnings: flags.pregnancy || flags.lactation ? warnAr : 'استشيري الطبيب أو الصيدلي قبل تناول أي دواء أثناء الحمل أو الرضاعة.',
+ pregnancyWarnings: flags.pregnancy || flags.lactation ? warnAr : 'لا توجد إشارة تحذير مسجلة للحمل أو الرضاعة في هذا السجل، وهذا لا يؤكد الأمان. راجعي النشرة المعتمدة والطبيب قبل الاستخدام.',
  pediatricWarnings: 'تُحدد الجرعة وملاءمة الفئة العمرية للأطفال بواسطة طبيب الأطفال حسب الوزن والسن.',
  prescriptionRequired: ['antibiotics', 'neurology_psychiatry', 'cardiovascular', 'endocrine_diabetes', 'oncology_immunology'].includes(item.k),
  price: item.p,
@@ -1943,7 +1943,7 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
  rec.warningsFlags.highBloodPressure ||
  rec.warningsFlags.diabetes
  ? `تحذيرات الحالات المرضية المزمنة المسجلة لهذا الدواء: ${rec.warningsSummaryAr}`
- : 'لا توجد تحذيرات خاصة مسجلة لأمراض الكلى أو الكبد أو القلب في هذا السجل. في حال وجود قصور كلوي أو كبدي، استشر الطبيب لضبط الجرعة.',
+ : 'لا توجد إشارة تحذير مسجلة لهذه الحالات في سجل البيانات الحالي؛ وهذا لا يثبت خلو الدواء من المخاطر أو ملاءمته للمريض. راجع النشرة المعتمدة والطبيب أو الصيدلي.',
  en:
  rec.warningsFlags.kidney ||
  rec.warningsFlags.liver ||
@@ -1951,7 +1951,7 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
  rec.warningsFlags.highBloodPressure ||
  rec.warningsFlags.diabetes
  ? `Registered Chronic Condition Warnings: ${rec.warningsSummaryEn}`
- : 'No specific renal, hepatic, or cardiac warning flags registered in this record. Patients with organ impairment should consult a physician.',
+ : 'No warning flag is recorded for these conditions in this dataset entry; this does not establish that the medicine is risk-free or suitable for the patient. Check the approved leaflet and consult a physician or pharmacist.',
  };
  m.patientEducation = {
  ar: `${rec.storageInfoAr}\n• حالة البيانات: ${
