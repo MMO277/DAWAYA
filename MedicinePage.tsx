@@ -1656,7 +1656,7 @@ export default function MedicinePage() {
  <div>
  <div style={{ fontWeight: 800, fontSize: '0.78rem'}}>{isAr ? w.ar : w.en}</div>
  <div style={{ fontSize: '0.7rem', fontWeight: 800, color: w.flag ? '#b91c1c': '#64748b'}}>
- {w.flag ? (isAr ? 'بحذر طبي': 'Caution') : isAr ? 'غير مسجل': 'Not recorded'}
+ {w.flag ? (isAr ? 'بحذر طبي': 'Caution') : isAr ? 'غير معلن': 'Undeclared'}
  </div>
  </div>
  </div>
@@ -1667,8 +1667,8 @@ export default function MedicinePage() {
  style={{ margin: '8px 0 0', fontSize: '0.72rem', lineHeight: 1.5 }}
  >
  {isAr
- ? 'الخانة غير المسجلة تعني أن بيانات هذا الدواء لم تُراجع بعد، وليست تأكيداً بأنه آمن في هذه الحالة.'
- : '"Not recorded" means this medicine data has not been reviewed yet. It is not a statement that it is safe in that condition.'}
+ ? '«غير معلن» تعني أننا لم نجد في نشرة الدواء الرسمية نصاً يحكم على هذه الحالة، وليست تأكيداً بأنه آمن فيها.'
+ : 'Undeclared means the official medicine leaflet has no sentence that rules on this condition. It is not a statement that it is safe in that condition.'}
  </p>
  </div>
  )}
