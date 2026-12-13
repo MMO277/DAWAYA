@@ -21,6 +21,8 @@ jobs:
           node-version: 20
       - name: Run clinical warning regression checks
         run: node scripts/clinical-warning-copy.test.mjs
+      - name: Audit all medicine chunks for missing provenance and unsafe defaults
+        run: node scripts/clinical-safety-dataset-audit.mjs
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Run existing security and integrity suite
