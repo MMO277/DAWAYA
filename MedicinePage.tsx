@@ -1603,7 +1603,7 @@ export default function MedicinePage() {
  {dawayaRecord && (
  <div style={{ paddingTop: '10px', borderTop: '1px solid var(--line, #e2e8f0)'}}>
  <strong style={{ fontSize: '0.92rem', color: 'var(--ink, #0D1F38)', display: 'block', marginBottom: '8px'}}>
- {isAr ? 'موقف الدواء مع الحالات الصحية الـ 7 الخاصة:': '7-Condition Clinical Precautions:'}
+ {isAr ? 'مؤشرات التحذير المسجلة للحالات الصحية السبع:': 'Recorded warning flags for seven health conditions:'}
  </strong>
  <div
  style={{
@@ -1636,8 +1636,8 @@ export default function MedicinePage() {
  <span style={{ fontSize: '1.15rem'}}><Icon name={glyphName(w.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
  <div>
  <div style={{ fontWeight: 800, fontSize: '0.78rem'}}>{isAr ? w.ar : w.en}</div>
- <div style={{ fontSize: '0.7rem', fontWeight: 800, color: w.flag ? '#b91c1c': '#047857'}}>
- {w.flag ? (isAr ? 'بحذر طبي': 'Caution') : isAr ? 'آمن قياسياً': 'Standard'}
+ <div style={{ fontSize: '0.7rem', fontWeight: 800, color: w.flag ? '#b91c1c': '#64748b'}}>
+ {w.flag ? (isAr ? 'بحذر طبي': 'Caution') : isAr ? 'لا توجد إشارة مسجلة': 'No flag recorded'}
  </div>
  </div>
  </div>
