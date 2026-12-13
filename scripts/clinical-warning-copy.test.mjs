@@ -16,3 +16,5 @@ assert.ok(!page.includes("'آمن قياسياً'"), 'Arabic unflagged condition
 assert.ok(page.includes("color: w.flag ? '#b91c1c': '#64748b'"), 'Unflagged state must use neutral color');
 
 console.log('Clinical warning neutral-state regression checks: 9 passed.');
+
+// CI trigger commit: execute the isolated clinical-warning regression workflow.
