@@ -126,6 +126,19 @@ export interface DawayaWarningFlags {
  heart: boolean;
 }
 
+/** Three-state safety verdict per condition, judged against the substance's own leaflet. */
+export type DawayaSafetyState = 'safe' | 'not_safe' | 'undeclared';
+
+export interface DawayaSafetyStates {
+ pregnancy: DawayaSafetyState;
+ breastfeeding: DawayaSafetyState;
+ diabetes: DawayaSafetyState;
+ blood_pressure: DawayaSafetyState;
+ kidneys: DawayaSafetyState;
+ heart: DawayaSafetyState;
+ liver: DawayaSafetyState;
+}
+
 /**
  * Compact search index item loaded from `public/data/dawaya_medicines_search_index.json`
  */
@@ -180,6 +193,10 @@ export interface DawayaMedicineRecord {
  usesSummaryAr: string;
  usesSummaryEn: string;
  warningsFlags: DawayaWarningFlags;
+ /** Judged three-state cells; present on records that carry the verified data. */
+ safetyStates?: DawayaSafetyStates;
+ /** Canonical substance keys whose cells produced safetyStates. */
+ safetySubstances?: string[];
  warningsSummaryAr: string;
  warningsSummaryEn: string;
  contraindicationsAr: string;
@@ -883,6 +900,24 @@ export function compactItemToFullRecord(item: DawayaCompactIndexItem): DawayaMed
  * moment, and the second used to start its own fetch because the first had not finished filling the
  * cache yet. Both callers now wait on the same pending request.
  */
+
+/** Reads a judged cell, falling back to the legacy boolean (true = caution, false = unknown). */
+function safetyStateOf(rec: DawayaMedicineRecord, key: keyof DawayaSafetyStates): DawayaSafetyState {
+ const judged = rec.safetyStates;
+ if (judged) return judged[key];
+ const f = rec.warningsFlags;
+ const flagByKey: Record<keyof DawayaSafetyStates, boolean> = {
+ pregnancy: f.pregnancy,
+ breastfeeding: f.lactation,
+ diabetes: f.diabetes,
+ blood_pressure: f.highBloodPressure,
+ kidneys: f.kidney,
+ heart: f.heart,
+ liver: f.liver,
+ };
+ return flagByKey[key] ? 'not_safe': 'undeclared';
+}
+
 const pendingChunkLoads = new Map<number, Promise<Map<string, DawayaMedicineRecord> | undefined>>();
 async function loadMedicineChunkOnce(
  chunkId: number
@@ -1915,43 +1950,52 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
  ? `Use the DAWAYA Central Medication Safety Engine and Prescription Radar to check for drug-drug interactions and duplicate active ingredients (${rec.activeIngredients.join('+ ')}) against your current medications.`
  : 'Consult your pharmacist or physician to screen for interactions with your current medications.',
  };
+ const pregState = safetyStateOf(rec, 'pregnancy');
+ const lacState = safetyStateOf(rec, 'breastfeeding');
+ const pbCaution = [
+ pregState === 'not_safe'? 'الحمل': '',
+ lacState === 'not_safe'? 'الرضاعة الطبيعية': '',
+ ].filter(Boolean);
+ const pbSafe = [
+ pregState === 'safe'? 'الحمل': '',
+ lacState === 'safe'? 'الرضاعة الطبيعية': '',
+ ].filter(Boolean);
  m.pregnancyBreastfeeding = {
  ar:
- rec.warningsFlags.pregnancy || rec.warningsFlags.lactation
- ? `تنبيه سريري مسجل: يحذر أو يوصى بالحذر الشديد تحت إشراف طبي في حالات: ${[
- rec.warningsFlags.pregnancy ? 'الحمل': '',
- rec.warningsFlags.lactation ? 'الرضاعة الطبيعية': '',
- ]
- .filter(Boolean)
- .join('و ')}. لا يُستخدم إلا بعد تقييم الطبيب المختص.`
- : 'لا توجد إشارة تحذير خاصة مسجلة في ملف البيانات للحمل أو الرضاعة، ولكن يجب دائماً استشارة الطبيب قبل تناول أي دواء أثناء الحمل أو الرضاعة.',
+ pbCaution.length > 0
+ ? `تنبيه سريري مسجل: يحذر أو يوصى بالحذر الشديد تحت إشراف طبي في حالات: ${pbCaution.join('و ')}. لا يُستخدم إلا بعد تقييم الطبيب المختص.`
+ : pbSafe.length > 0
+ ? `نشرة الدواء الرسمية لا تمنع الاستخدام في: ${pbSafe.join('و ')}. راجع الطبيب قبل الاستخدام.`
+ : 'لم نجد في نشرة الدواء الرسمية نصاً يحكم على الحمل أو الرضاعة لهذا الدواء. «غير معلن» لا تعني أنه آمن: استشر الطبيب قبل الاستخدام.',
  en:
- rec.warningsFlags.pregnancy || rec.warningsFlags.lactation
- ? `Registered Clinical Alert: Caution or medical supervision required during: ${[
- rec.warningsFlags.pregnancy ? 'Pregnancy': '',
- rec.warningsFlags.lactation ? 'Lactation / Breastfeeding': '',
- ]
- .filter(Boolean)
- .join('& ')}. Use only if prescribed by a physician.`
- : 'No specific pregnancy/lactation warning flag is set in the dataset record; however, always consult a physician before taking any medication during pregnancy or breastfeeding.',
+ pbCaution.length > 0
+ ? `Registered Clinical Alert: Caution or medical supervision required during: ${pbCaution.join('& ')}. Use only if prescribed by a physician.`
+ : pbSafe.length > 0
+ ? `The official leaflet does not contraindicate use during: ${pbSafe.join('& ')}. Consult a physician before use.`
+ : 'The official leaflet for this medicine has no sentence that rules on pregnancy or breastfeeding. Undeclared does not mean safe: consult a physician before use.',
  };
+ const organStates: [keyof DawayaSafetyStates, string, string][] = [
+ ['kidneys', 'الكلى', 'Kidney'],
+ ['liver', 'الكبد', 'Liver'],
+ ['heart', 'القلب', 'Heart'],
+ ['blood_pressure', 'ضغط الدم', 'Blood Pressure'],
+ ['diabetes', 'السكري', 'Diabetes'],
+ ];
+ const organCaution = organStates.filter(([k]) => safetyStateOf(rec, k) === 'not_safe');
+ const organSafe = organStates.filter(([k]) => safetyStateOf(rec, k) === 'safe');
  m.renalHepatic = {
  ar:
- rec.warningsFlags.kidney ||
- rec.warningsFlags.liver ||
- rec.warningsFlags.heart ||
- rec.warningsFlags.highBloodPressure ||
- rec.warningsFlags.diabetes
+ organCaution.length > 0
  ? `تحذيرات الحالات المرضية المزمنة المسجلة لهذا الدواء: ${rec.warningsSummaryAr}`
- : 'لا توجد تحذيرات خاصة مسجلة لأمراض الكلى أو الكبد أو القلب في هذا السجل. في حال وجود قصور كلوي أو كبدي، استشر الطبيب لضبط الجرعة.',
+ : organSafe.length > 0
+ ? `نشرة الدواء الرسمية لا تمنع الاستخدام في: ${organSafe.map(([, ar]) => ar).join('، ')}. راجع الطبيب لضبط الجرعة عند القصور.`
+ : 'لم نجد في نشرة الدواء الرسمية نصاً يحكم على الكلى أو الكبد أو القلب أو الضغط أو السكري لهذا الدواء. «غير معلن» لا تعني أنه آمن: استشر الطبيب لضبط الجرعة.',
  en:
- rec.warningsFlags.kidney ||
- rec.warningsFlags.liver ||
- rec.warningsFlags.heart ||
- rec.warningsFlags.highBloodPressure ||
- rec.warningsFlags.diabetes
+ organCaution.length > 0
  ? `Registered Chronic Condition Warnings: ${rec.warningsSummaryEn}`
- : 'No specific renal, hepatic, or cardiac warning flags registered in this record. Patients with organ impairment should consult a physician.',
+ : organSafe.length > 0
+ ? `The official leaflet does not contraindicate use in: ${organSafe.map(([, , en]) => en).join(', ')}. Consult a physician about dose adjustment in impairment.`
+ : 'The official leaflet for this medicine has no sentence that rules on kidney, liver, heart, blood pressure or diabetes. Undeclared does not mean safe: consult a physician about dose adjustment.',
  };
  m.patientEducation = {
  ar: `${rec.storageInfoAr}\n• حالة البيانات: ${

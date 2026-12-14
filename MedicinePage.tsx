@@ -272,6 +272,41 @@ function MedicinePackageStudioCard({
  );
 }
 
+type SafetyState = 'safe' | 'not_safe' | 'undeclared';
+
+const SAFETY_CONDITIONS: { key: 'pregnancy' | 'breastfeeding' | 'diabetes' | 'blood_pressure' | 'kidneys' | 'heart' | 'liver'; ar: string; en: string; icon: string }[] = [
+  { key: 'pregnancy', ar: 'الحمل', en: 'Pregnancy', icon: '' },
+  { key: 'breastfeeding', ar: 'الرضاعة', en: 'Lactation', icon: '' },
+  { key: 'blood_pressure', ar: 'ضغط الدم', en: 'Blood Pressure', icon: '' },
+  { key: 'diabetes', ar: 'السكري', en: 'Diabetes', icon: '' },
+  { key: 'heart', ar: 'القلب', en: 'Heart', icon: '' },
+  { key: 'kidneys', ar: 'الكلى', en: 'Kidney', icon: '' },
+  { key: 'liver', ar: 'الكبد', en: 'Liver', icon: '' },
+];
+
+/** Three states per condition. Falls back to the legacy booleans for records
+ *  that predate the judged cells, so an unset flag can never read as safety. */
+function resolveSafetyStates(rec: DawayaMedicineRecord): Record<string, SafetyState> {
+  const judged = (rec as unknown as { safetyStates?: Record<string, SafetyState> }).safetyStates;
+  if (judged && judged.pregnancy) return judged;
+  const f = rec.warningsFlags;
+  const from = (b: boolean): SafetyState => (b ? 'not_safe' : 'undeclared');
+  return {
+    pregnancy: from(f.pregnancy),
+    breastfeeding: from(f.lactation),
+    diabetes: from(f.diabetes),
+    blood_pressure: from(f.highBloodPressure),
+    kidneys: from(f.kidney),
+    heart: from(f.heart),
+    liver: from(f.liver),
+  };
+}
+
+function safetyShardKey(substance: string): string {
+  const c = (substance.trim()[0] || '').toLowerCase();
+  return /[a-z0-9]/.test(c) ? c : 'other';
+}
+
 export default function MedicinePage() {
  const { id = ''} = useParams();
  const navigate = useNavigate();
@@ -294,6 +329,28 @@ export default function MedicinePage() {
  const [editingPkg, setEditingPkg] = useState<EgyptianCommercialProduct | null>(null);
  const [addingPkg, setAddingPkg] = useState(false);
  const [dawayaRecord, setDawayaRecord] = useState<DawayaMedicineRecord | null>(null);
+ const [safetyEvidenceOpen, setSafetyEvidenceOpen] = useState(false);
+ const [safetyEvidence, setSafetyEvidence] = useState<Record<string, Record<string, [string, string, string]>> | null>(null);
+ const [safetyEvidenceLoading, setSafetyEvidenceLoading] = useState(false);
+
+ useEffect(() => {
+ if (!safetyEvidenceOpen || safetyEvidence || !dawayaRecord) return;
+ const subs = ((dawayaRecord as unknown as { safetySubstances?: string[] }).safetySubstances || []).filter(Boolean);
+ if (!subs.length) return;
+ const keys = Array.from(new Set(subs.map(safetyShardKey)));
+ const baseUrl = (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL || './';
+ setSafetyEvidenceLoading(true);
+ Promise.all(
+ keys.map((k) =>
+ fetch(`${baseUrl}data/safety-evidence/${k}.json`)
+ .then((r) => (r.ok ? r.json() : {}))
+ .catch(() => ({}))
+ )
+ )
+ .then((parts) => setSafetyEvidence(Object.assign({}, ...parts)))
+ .catch(() => setSafetyEvidence({}))
+ .finally(() => setSafetyEvidenceLoading(false));
+ }, [safetyEvidenceOpen, safetyEvidence, dawayaRecord]);
  const [actionToast, setActionToast] = useState<string>('');
  const [calFrequency, setCalFrequency] = useState<string>('');
  const [calDoseTimes, setCalDoseTimes] = useState<string[]>([]);
@@ -1618,11 +1675,36 @@ export default function MedicinePage() {
  isAr={isAr}
  />
 
- {/* Compact 7-Condition Warning Matrix */}
- {dawayaRecord && (
+ {/* 7-Condition safety matrix: three states, each backed by a leaflet sentence */}
+ {dawayaRecord && (() => {
+ const states = resolveSafetyStates(dawayaRecord);
+ const rows = SAFETY_CONDITIONS.map((c) => ({ ...c, state: states[c.key] as SafetyState }));
+ const verdicts = rows.filter((r) => r.state !== 'undeclared');
+ const subs = ((dawayaRecord as unknown as { safetySubstances?: string[] }).safetySubstances || []).filter(Boolean);
+ const tone = (st: SafetyState) =>
+ st === 'not_safe'
+ ? { bg: 'rgba(220, 38, 38, 0.08)', border: '1.5px solid #ef4444', text: '#b91c1c' }
+ : st === 'safe'
+ ? { bg: 'rgba(22, 163, 74, 0.08)', border: '1.5px solid #16a34a', text: '#15803d' }
+ : { bg: 'var(--tint, #f8fafc)', border: '1px solid var(--line, #e2e8f0)', text: '#64748b' };
+ const label = (st: SafetyState) =>
+ st === 'not_safe'
+ ? isAr ? 'بحذر طبي': 'Caution'
+ : st === 'safe'
+ ? isAr ? 'آمن': 'Safe'
+ : isAr ? 'غير معلن': 'Undeclared';
+ const evidenceFor = (cond: string) =>
+ subs
+ .map((name) => {
+ const rec = safetyEvidence?.[name]?.[cond];
+ if (!rec) return null;
+ return { substance: name, state: rec[0] as SafetyState, text: rec[1], source: rec[2] };
+ })
+ .filter(Boolean) as { substance: string; state: SafetyState; text: string; source: string }[];
+ return (
  <div style={{ paddingTop: '10px', borderTop: '1px solid var(--line, #e2e8f0)'}}>
  <strong style={{ fontSize: '0.92rem', color: 'var(--ink, #0D1F38)', display: 'block', marginBottom: '8px'}}>
- {isAr ? 'موقف الدواء مع الحالات الصحية الـ 7 الخاصة:': '7-Condition Clinical Precautions:'}
+ {isAr ? 'موقف الدواء مع الحالات الصحية الـ 7 الخاصة:': '7-Condition Clinical Status:'}
  </strong>
  <div
  style={{
@@ -1631,22 +1713,16 @@ export default function MedicinePage() {
  gap: '8px',
  }}
  >
- {[
- { key: 'pregnancy', icon: '', ar: 'الحمل', en: 'Pregnancy', flag: dawayaRecord.warningsFlags.pregnancy },
- { key: 'lactation', icon: '', ar: 'الرضاعة', en: 'Lactation', flag: dawayaRecord.warningsFlags.lactation },
- { key: 'bp', icon: '', ar: 'ضغط الدم', en: 'Blood Pressure', flag: dawayaRecord.warningsFlags.highBloodPressure },
- { key: 'dm', icon: '', ar: 'السكري', en: 'Diabetes', flag: dawayaRecord.warningsFlags.diabetes },
- { key: 'heart', icon: '', ar: 'القلب', en: 'Heart', flag: dawayaRecord.warningsFlags.heart },
- { key: 'kidney', icon: '', ar: 'الكلى', en: 'Kidney', flag: dawayaRecord.warningsFlags.kidney },
- { key: 'liver', icon: '', ar: 'الكبد', en: 'Liver', flag: dawayaRecord.warningsFlags.liver },
- ].map((w) => (
+ {rows.map((w) => {
+ const t = tone(w.state);
+ return (
  <div
  key={w.key}
  style={{
  padding: '8px 10px',
  borderRadius: '10px',
- background: w.flag ? 'rgba(220, 38, 38, 0.08)': 'var(--tint, #f8fafc)',
- border: w.flag ? '1.5px solid #ef4444': '1px solid var(--line, #e2e8f0)',
+ background: t.bg,
+ border: t.border,
  display: 'flex',
  alignItems: 'center',
  gap: '6px',
@@ -1655,12 +1731,11 @@ export default function MedicinePage() {
  <span style={{ fontSize: '1.15rem'}}><Icon name={glyphName(w.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
  <div>
  <div style={{ fontWeight: 800, fontSize: '0.78rem'}}>{isAr ? w.ar : w.en}</div>
- <div style={{ fontSize: '0.7rem', fontWeight: 800, color: w.flag ? '#b91c1c': '#64748b'}}>
- {w.flag ? (isAr ? 'بحذر طبي': 'Caution') : isAr ? 'غير معلن': 'Undeclared'}
+ <div style={{ fontSize: '0.7rem', fontWeight: 800, color: t.text}}>{label(w.state)}</div>
  </div>
  </div>
- </div>
- ))}
+ );
+ })}
  </div>
  <p
  className="small muted"
@@ -1670,8 +1745,70 @@ export default function MedicinePage() {
  ? '«غير معلن» تعني أننا لم نجد في نشرة الدواء الرسمية نصاً يحكم على هذه الحالة، وليست تأكيداً بأنه آمن فيها.'
  : 'Undeclared means the official medicine leaflet has no sentence that rules on this condition. It is not a statement that it is safe in that condition.'}
  </p>
+ {subs.length > 0 && (
+ <div style={{ marginTop: '8px'}}>
+ <button
+ type="button"
+ onClick={() => setSafetyEvidenceOpen((v) => !v)}
+ style={{
+ border: '1px solid var(--line, #e2e8f0)',
+ background: 'var(--tint, #f8fafc)',
+ borderRadius: '10px',
+ padding: '6px 12px',
+ fontSize: '0.75rem',
+ fontWeight: 800,
+ cursor: 'pointer',
+ color: 'var(--ink, #0D1F38)',
+ }}
+ >
+ {safetyEvidenceOpen
+ ? isAr ? 'إخفاء الأدلة': 'Hide evidence'
+ : isAr ? 'إظهار الأدلة (نص النشرة والمصدر)': 'Show evidence (leaflet sentence and source)'}
+ </button>
+ {safetyEvidenceOpen && (
+ <div style={{ marginTop: '8px', display: 'grid', gap: '8px'}}>
+ {safetyEvidenceLoading && (
+ <span className="small muted">{isAr ? 'جارٍ تحميل الأدلة…': 'Loading evidence…'}</span>
+ )}
+ {!safetyEvidenceLoading && verdicts.length === 0 && (
+ <p className="small muted" style={{ fontSize: '0.72rem', margin: 0 }}>
+ {isAr
+ ? 'لا يوجد حكم مسجل لأي من الحالات السبع لهذا الدواء. السبب المسجل لكل حالة معروض أدناه.'
+ : 'No verdict is recorded for any of the seven conditions for this medicine. The recorded reason for each condition is shown below.'}
+ </p>
+ )}
+ {rows.map((w) => {
+ const items = evidenceFor(w.key);
+ if (!items.length) return null;
+ return (
+ <div
+ key={w.key}
+ style={{ border: '1px solid var(--line, #e2e8f0)', borderRadius: '10px', padding: '8px 10px'}}
+ >
+ <div style={{ fontWeight: 800, fontSize: '0.76rem', marginBottom: '4px'}}>
+ {(isAr ? w.ar : w.en) + ' — ' + label(w.state)}
+ </div>
+ {items.map((it, idx) => (
+ <div key={idx} style={{ fontSize: '0.72rem', lineHeight: 1.5, marginBottom: '4px'}}>
+ <span style={{ fontWeight: 700}}>{it.substance}</span>
+ {it.state === 'undeclared' ? <span>{': ' + it.text}</span> : <span>{': «' + it.text + '»'}</span>}
+ {it.source && (
+ <a href={it.source} target="_blank" rel="noreferrer" style={{ marginInlineStart: '4px'}}>
+ {isAr ? 'المصدر': 'source'}
+ </a>
+ )}
+ </div>
+ ))}
+ </div>
+ );
+ })}
  </div>
  )}
+ </div>
+ )}
+ </div>
+ );
+ })()}
  </section>
 
  {/* ══════════════════════════════════════════════════════════════════════════
