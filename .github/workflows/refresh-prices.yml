@@ -1,0 +1,40 @@
+name: Refresh medicine prices
+
+# Weekly price refresh: pulls the current Egyptian Drug Database (eg-drugs) CSV,
+# diffs it against the catalogue, and writes the changes into
+# public/data/dawaya_live_price_deltas.json, which the site applies at runtime.
+# The source publishes no per-record price date, so each override carries the
+# date DAWAYA matched it, never a claim about when the pharmacy changed it.
+
+on:
+  schedule:
+    - cron: '17 3 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh prices from the eg-drugs source
+        run: python3 scripts/sync_market_prices.py
+      - name: Commit the refresh
+        run: |
+          set -e
+          git config user.name "dawaya-price-refresh"
+          git config user.email "actions@users.noreply.github.com"
+          if git diff --quiet -- public/data/dawaya_live_price_deltas.json public/data/dawaya_medicines_search_index.json; then
+            echo "No price changes this week."
+            exit 0
+          fi
+          git add public/data/dawaya_live_price_deltas.json public/data/dawaya_medicines_search_index.json
+          git commit -m "chore(prices): weekly sync with the eg-drugs source"
+          git pull --rebase origin main
+          git push
