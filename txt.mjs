@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
+const p=await b.newPage();
+await p.goto('http://localhost:8099/medicine/paracetamol',{waitUntil:'networkidle2',timeout:60000});
+await new Promise(r=>setTimeout(r,2000));
+const t=await p.evaluate(()=>document.body.innerText);
+console.log('len',t.length);
+for(const k of ['الحمل','الرضاعة','الكبد','مفيش مصدر','الأدلة','سلامة']) console.log(k, t.includes(k));
+console.log(t.slice(0,400).replace(/\n+/g,' | '));
+await b.close();

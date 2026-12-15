@@ -1684,14 +1684,21 @@ export default function MedicinePage() {
  const tone = (st: SafetyState) =>
  st === 'not_safe'
  ? { bg: 'rgba(220, 38, 38, 0.08)', border: '1.5px solid #ef4444', text: '#b91c1c' }
+ : st === 'caution'
+ ? { bg: 'rgba(217, 119, 6, 0.10)', border: '1.5px solid #d97706', text: '#b45309' }
  : st === 'safe'
  ? { bg: 'rgba(22, 163, 74, 0.08)', border: '1.5px solid #16a34a', text: '#15803d' }
  : { bg: 'var(--tint, #f8fafc)', border: '1px solid var(--line, #e2e8f0)', text: '#64748b' };
+ const residualOnly = Boolean((dawayaRecord as unknown as { safetyResidual?: boolean }).safetyResidual);
  const label = (st: SafetyState) =>
  st === 'not_safe'
- ? isAr ? 'بحذر طبي': 'Caution'
+ ? isAr ? 'غير آمن': 'Not safe'
+ : st === 'caution'
+ ? isAr ? 'بحذر': 'Caution'
  : st === 'safe'
  ? isAr ? 'آمن': 'Safe'
+ : residualOnly
+ ? isAr ? 'مفيش مصدر يحكم': 'No source speaks'
  : isAr ? 'غير معلن': 'Undeclared';
  const evidenceFor = (cond: string) =>
  subs
@@ -1742,7 +1749,7 @@ export default function MedicinePage() {
  style={{ margin: '8px 0 0', fontSize: '0.72rem', lineHeight: 1.5 }}
  >
  {isAr
- ? '«غير معلن» تعني أننا لم نجد في نشرة الدواء الرسمية نصاً يحكم على هذه الحالة، وليست تأكيداً بأنه آمن فيها.'
+ ? '«مفيش مصدر يحكم» تعني أننا لم نجد في نشرة الدواء الرسمية نصاً يحكم على هذه الحالة، وليست تأكيداً بأنه آمن فيها.'
  : 'Undeclared means the official medicine leaflet has no sentence that rules on this condition. It is not a statement that it is safe in that condition.'}
  </p>
  {subs.length > 0 && (
