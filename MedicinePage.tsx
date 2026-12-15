@@ -1749,7 +1749,9 @@ export default function MedicinePage() {
  style={{ margin: '8px 0 0', fontSize: '0.72rem', lineHeight: 1.5 }}
  >
  {isAr
+ ? residualOnly
  ? '«مفيش مصدر يحكم» تعني أننا لم نجد في نشرة الدواء الرسمية نصاً يحكم على هذه الحالة، وليست تأكيداً بأنه آمن فيها.'
+ : '«غير معلن» تعني أننا لم نجد في نشرة الدواء الرسمية نصاً يحكم على هذه الحالة، وليست تأكيداً بأنه آمن فيها.'
  : 'Undeclared means the official medicine leaflet has no sentence that rules on this condition. It is not a statement that it is safe in that condition.'}
  </p>
  {subs.length > 0 && (
