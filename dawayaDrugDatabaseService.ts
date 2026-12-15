@@ -2588,6 +2588,15 @@ export function startDawayaLivePriceSync(): void {
  if (manifest && typeof manifest.priceOverrides === 'object') {
  applyLivePriceDeltaMap(manifest.priceOverrides, manifest.lastSyncedAt);
  }
+ // Tell the UI when the manifest was last matched to the price source, even
+ // when no price changed this time.
+ if (typeof window !== 'undefined') {
+ window.dispatchEvent(
+ new CustomEvent('dawaya-live-price-synced', {
+ detail: { lastSyncedAt: manifest?.lastSyncedAt || null, source: manifest?.source || '' },
+ })
+ );
+ }
  }
  } catch {
  /* ignore */

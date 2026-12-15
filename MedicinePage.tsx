@@ -44,7 +44,56 @@ import {
  getDawayaIngredientEquivalents,
  getSmartClinicalRegimenForMedicine,
  recordRecentlyViewedMedicine,
+ getDawayaLivePriceSyncStatus,
 } from './dawayaDrugDatabaseService';
+
+function PriceSourceNote({ isAr }: { isAr: boolean }) {
+ const [syncedAt, setSyncedAt] = useState<string | null>(null);
+ useEffect(() => {
+ const read = () => {
+ const status = getDawayaLivePriceSyncStatus();
+ if (status.lastSyncedAt) setSyncedAt(status.lastSyncedAt);
+ };
+ read();
+ const onSync = () => read();
+ window.addEventListener('dawaya-live-price-synced', onSync);
+ window.addEventListener('dawaya-full-db-updated', onSync);
+ return () => {
+ window.removeEventListener('dawaya-live-price-synced', onSync);
+ window.removeEventListener('dawaya-full-db-updated', onSync);
+ };
+ }, []);
+ const when = syncedAt ? new Date(syncedAt) : null;
+ const known = Boolean(when && !Number.isNaN(when.getTime()));
+ const dateText = known
+ ? when!.toLocaleDateString(isAr ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+ : '';
+ return (
+ <>
+ <div style={{ fontSize: '0.63rem', color: 'rgba(255,255,255,0.7)', marginTop: '3px', lineHeight: 1.35 }}>
+ {isAr
+ ? known
+ ? `آخر مطابقة مع مصدر الأسعار: ${dateText}`
+ : 'السعر من قاعدة بيانات عامة، ولم يُطابق بعد مع مصدر الأسعار'
+ : known
+ ? `Last matched to the price source: ${dateText}`
+ : 'Price from a public dataset, not yet matched to the price source'}
+ </div>
+ <div style={{ fontSize: '0.63rem', color: 'rgba(255,255,255,0.6)', lineHeight: 1.35 }}>
+ {isAr ? 'المصدر: ' : 'Source: '}
+ <a
+ href="https://github.com/mahmoudfalous/eg-drugs"
+ target="_blank"
+ rel="noopener noreferrer"
+ style={{ color: 'rgba(255,255,255,0.82)', textDecoration: 'underline' }}
+ >
+ eg-drugs
+ </a>
+ {' · CC BY 4.0'}
+ </div>
+ </>
+ );
+}
 
 const PATIENT_ORDER: TextField[] = [
  'approvedUses',
@@ -1059,6 +1108,7 @@ export default function MedicinePage() {
  <div style={{ fontSize: '0.67rem', color: 'rgba(255,255,255,0.82)', marginTop: '2px', lineHeight: 1.3 }}>
  {isAr ? 'قد يختلف قليلاً حسب تاريخ تشغيلة العبوة': 'May vary slightly by batch date'}
  </div>
+ <PriceSourceNote isAr={isAr} />
  </>
  );
  })()}
