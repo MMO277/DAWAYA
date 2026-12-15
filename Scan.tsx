@@ -6,7 +6,7 @@ import { Html5Qrcode } from 'html5-qrcode';
 import { useLang } from './i18n';
 import { ALL_LOCAL_MEDICINES, findLocalMedicine, useApproved } from './medicinesApi';
 import { analyzeMedicineImageWithVision } from './geminiApi';
-import { findCutBlisterStripCandidates, BlisterStripMatchCandidate } from './blisterStripOcrMatcher';
+import { findCutBlisterStripCandidates, confirmScanMatchEvidence, BlisterStripMatchCandidate } from './blisterStripOcrMatcher';
 import {
  ACTIVE_INGREDIENTS,
  EGYPTIAN_COMMERCIAL_PRODUCTS,
@@ -557,7 +557,16 @@ export default function Scan() {
  const cutStripMatchesTop = findCutBlisterStripCandidates(trimmedRaw, indexItems, 6);
  if (cutStripMatchesTop.length > 0) {
  setStripCandidates(cutStripMatchesTop);
- if (cutStripMatchesTop[0].score >= 125) {
+ const topEvidence = confirmScanMatchEvidence(
+ cutStripMatchesTop[0].item.i,
+ trimmedRaw,
+ indexItems
+ );
+ if (
+ cutStripMatchesTop[0].score >= 125 &&
+ topEvidence !== 'low' &&
+ (cutStripMatchesTop[0].via !== 'fuzzy' || cutStripMatchesTop[0].confidence === 'high')
+ ) {
  return buildResultFromProduct(
  dawayaIndexItemToCommercialProduct(cutStripMatchesTop[0].item),
  method
@@ -693,10 +702,13 @@ export default function Scan() {
  if (cutStripMatches.length > 0) {
  setStripCandidates(cutStripMatches);
  }
+ const fuzzyCandidateIsStrong =
+ cutStripMatches[0] &&
+ cutStripMatches[0].via !== 'fuzzy' &&
+ confirmScanMatchEvidence(cutStripMatches[0].item.i, rawText, indexItems) !== 'low';
  const dawayaHit =
  findDawayaIndexItemSync(rawText) ||
- searchDawayaIndex(indexItems, { query: clean }, isAr)[0] ||
- cutStripMatches[0]?.item;
+ (fuzzyCandidateIsStrong ? cutStripMatches[0].item : null);
  if (dawayaHit) {
  const asProd = dawayaIndexItemToCommercialProduct(dawayaHit);
  return buildResultFromProduct(asProd, method);
@@ -991,7 +1003,7 @@ export default function Scan() {
  const td = new (window as any).TextDetector();
  const blocks = await td.detect(cCanvas);
  if (Array.isArray(blocks) && blocks.length > 0) {
- const detected = blocks.map((b: { rawValue?: string }) => b.rawValue || '').join('').trim();
+ const detected = blocks.map((b: { rawValue?: string }) => b.rawValue || '').join('\n').trim();
  if (detected.length >= 3) return detected;
  }
  }
@@ -1012,10 +1024,19 @@ export default function Scan() {
  }
 
  if (win.Tesseract) {
- const res = await win.Tesseract.recognize(contrastDataUrl, 'eng+ara', {
+ const ocrPasses: string[] = [];
+ for (const langCode of ['ara', 'eng']) {
+ try {
+ const res = await win.Tesseract.recognize(contrastDataUrl, langCode, {
  logger: () => {},
  });
- return res?.data?.text || '';
+ const text = res?.data?.text;
+ if (text && text.trim()) ocrPasses.push(text.trim());
+ } catch {
+ /* one language failing must not lose the other */
+ }
+ }
+ return ocrPasses.join('\n');
  }
  } catch (err) {
  console.warn('Local OCR note:', err);

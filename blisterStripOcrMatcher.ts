@@ -1,11 +1,67 @@
 import { analyzeMedicineImageWithVision } from './geminiApi';
 import { DawayaCompactIndexItem } from './dawayaDrugDatabaseService';
 import { Lang } from './types';
+import {
+  buildOcrFuzzyIndex,
+  findOcrFuzzyMedicineCandidates,
+  OcrFuzzyIndex,
+} from './arabicOcrFuzzyMatch';
 
 export interface BlisterStripMatchCandidate {
   item: DawayaCompactIndexItem;
   score: number;
   matchedFragment: string;
+  /** 'strict' = exact / prefix / substring hit; 'fuzzy' = near-miss recovered by letter-shape matching. */
+  via?: 'strict' | 'fuzzy';
+  /** How much the near-miss evidence supports this candidate. Only 'high' may be accepted without asking. */
+  confidence?: 'high' | 'medium' | 'low';
+}
+
+let fuzzyIndexCache: { key: unknown; index: OcrFuzzyIndex<DawayaCompactIndexItem> } | null = null;
+
+function getFuzzyIndex(indexItems: DawayaCompactIndexItem[]): OcrFuzzyIndex<DawayaCompactIndexItem> {
+  if (fuzzyIndexCache && fuzzyIndexCache.key === indexItems) return fuzzyIndexCache.index;
+  const index = buildOcrFuzzyIndex(indexItems);
+  fuzzyIndexCache = { key: indexItems, index };
+  return index;
+}
+
+/**
+ * Confidence floor for a scan result: how well does the read text actually support
+ * the medicine that was picked? Anything below 'medium' should be shown as a
+ * candidate list, never as a read result.
+ */
+export function confirmScanMatchEvidence(
+  itemId: string,
+  rawText: string,
+  indexItems: DawayaCompactIndexItem[]
+): 'high' | 'medium' | 'low' {
+  if (!itemId || !rawText || !indexItems || indexItems.length === 0) return 'low';
+  const cands = findFuzzyArabicMedicineCandidates(rawText, indexItems, 8);
+  const hit = cands.find((c) => c.item.i === itemId);
+  return hit && hit.confidence ? hit.confidence : 'low';
+}
+
+/**
+ * Recovers medicines from a read that is one or two letters off (lost dots, hamza
+ * forms, ta marbuta, split words, Arabic-Indic digits). Returns ranked candidates;
+ * only a 'high' confidence candidate should ever be accepted without asking.
+ */
+export function findFuzzyArabicMedicineCandidates(
+  rawText: string,
+  indexItems: DawayaCompactIndexItem[],
+  maxResults = 6
+): BlisterStripMatchCandidate[] {
+  if (!rawText || !indexItems || indexItems.length === 0) return [];
+  const fuzzy = findOcrFuzzyMedicineCandidates(rawText, getFuzzyIndex(indexItems), maxResults);
+  return fuzzy.map((c) => ({
+    item: c.item as DawayaCompactIndexItem,
+    // Kept below the strict exact-match band (150+) so a real exact hit always wins.
+    score: Math.min(140, 40 + Math.round(c.similarity * 100)),
+    matchedFragment: c.matchedToken,
+    via: 'fuzzy' as const,
+    confidence: c.confidence,
+  }));
 }
 
 const STOP_TOKENS = new Set([
@@ -154,6 +210,20 @@ export function findCutBlisterStripCandidates(
     }
   }
 
+  // Second pass: near-miss recovery. Only when the strict pass did not find a
+  // convincing exact/prefix hit, so a real match is never displaced by a guess.
+  const strictIsConvincing = unique.length > 0 && unique[0].score >= 125;
+  if (!strictIsConvincing) {
+    const seenIds = new Set(unique.map((c) => c.item.i));
+    for (const fuzzyCand of findFuzzyArabicMedicineCandidates(rawText, indexItems, maxResults)) {
+      if (fuzzyCand.confidence === 'low') continue;
+      if (seenIds.has(fuzzyCand.item.i)) continue;
+      seenIds.add(fuzzyCand.item.i);
+      unique.push(fuzzyCand);
+      if (unique.length >= maxResults) break;
+    }
+  }
+
   return unique;
 }
 
@@ -291,11 +361,18 @@ export async function extractTextFromBlisterOrBoxImage(
         });
       }
       if (win.Tesseract) {
-        const res = await win.Tesseract.recognize(contrastDataUrl, 'eng+ara', {
-          logger: () => {},
-        });
-        if (res?.data?.text) {
-          collectedTexts.push(res.data.text);
+        // Arabic and Latin are read in separate passes: one mixed eng+ara pass makes
+        // Tesseract guess the script per line and mangles the Arabic it does find.
+        for (const langCode of ['ara', 'eng']) {
+          try {
+            const res = await win.Tesseract.recognize(contrastDataUrl, langCode, {
+              logger: () => {},
+            });
+            const text = res?.data?.text;
+            if (text && text.trim()) collectedTexts.push(text.trim());
+          } catch {
+            /* one language failing must not lose the other */
+          }
         }
       }
     } catch {
