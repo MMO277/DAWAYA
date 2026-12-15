@@ -471,6 +471,8 @@ export default function Scan() {
  const [scanResult, setScanResult] = useState<UnifiedScanResult | null>(null);
  const [stripCandidates, setStripCandidates] = useState<BlisterStripMatchCandidate[]>([]);
  const [stripFragmentInput, setStripFragmentInput] = useState('');
+ // 'arabic' only when the box was read but the Arabic name was not clear.
+ const [scanFailure, setScanFailure] = useState<'arabic' | null>(null);
 
  // Live Autocomplete State
  const [suggestions, setSuggestions] = useState<EgyptianCommercialProduct[]>([]);
@@ -1068,6 +1070,7 @@ export default function Scan() {
  async function processUnifiedImage(fileOrBlob: File, dataUrl: string, fileNameHint: string) {
  setBusy(true);
  setMsg('');
+ setScanFailure(null);
  setScanResult(null);
  setPreviewImg(dataUrl);
 
@@ -1118,6 +1121,8 @@ export default function Scan() {
  // Never guess a medicine from the camera image filename
 
  // 4) Run Parallel Bilingual Vision + Cloud OCR (English Engine 2 + Arabic Engine 1)
+ // Anything the reader produced is kept so a failure can say what actually failed.
+ let readTextForFailure = '';
  const base64Data =
  inspected.normalizedDataUrl.split(',')[1] || dataUrl.split(',')[1] || '';
  if (base64Data) {
@@ -1127,6 +1132,7 @@ export default function Scan() {
  'image/jpeg',
  lang
  );
+ readTextForFailure = `${aiAnalysis.detectedDrugName || ''} ${aiAnalysis.rawExtractedText || ''}`.trim();
 
  // 1) If Vision already resolved an exact 26,597 database ID (e.g. eg-4920), use it directly!
  if (aiAnalysis.matchedIngredientId) {
@@ -1179,6 +1185,7 @@ export default function Scan() {
  : 'Reading English and Arabic characters locally from image...'
  );
  const localOcrText = await performClientSideOcr(inspected.normalizedDataUrl);
+ if (localOcrText) readTextForFailure = `${readTextForFailure} ${localOcrText}`.trim();
  if (localOcrText) {
  const ocrMatched = matchDrugFromText(localOcrText, 'local_ocr');
  if (ocrMatched.matchedIngredientId) {
@@ -1191,11 +1198,21 @@ export default function Scan() {
 
  // Never guess a drug from box colors alone when OCR is unreadable
 
+ // Two different failures: the box was read but its Arabic name was not, or
+ // nothing was read at all (a strip/barcode that did not scan). Only the first
+ // one gets the short Arabic-specific message with the two actions.
+ const readSomethingArabic = /[\u0600-\u06FF]/.test(readTextForFailure);
+ if (readSomethingArabic) {
+ setScanFailure('arabic');
+ setMsg('');
+ } else {
+ setScanFailure(null);
  setMsg(
  isAr
  ? 'لم يتمكن القارئ من قراءة الحروف بوضوح بسبب الإضاءة أو زاوية التصوير. يرجى تقريب الكاميرا من اسم الدواء (بالعربية أو الإنجليزية) أو كتابة الاسم في الخانة بالأسفل.'
  : 'Could not read the text clearly due to lighting or angle. Please move closer to the medicine name (in English or Arabic) or type it below.'
  );
+ }
  setBusy(false);
  setStatusStep('');
  }
@@ -1532,7 +1549,44 @@ export default function Scan() {
  </div>
  )}
 
- {msg && <p className="alert">{msg}</p>}
+ {scanFailure === 'arabic' ? (
+ <div className="alert"style={{ display: 'grid', gap: '10px'}}>
+ <strong style={{ fontSize: '1rem'}}>
+ {isAr ? 'الاسم العربي مش واضح على العلبة': 'The Arabic name on the box is not clear'}
+ </strong>
+ <span className="small">
+ {isAr ? 'صوّر الجانب الإنجليزي، أو اكتب الاسم': 'Photograph the English side, or type the name'}
+ </span>
+ <div className="row wrapRow"style={{ gap: '8px'}}>
+ <button
+ type="button"
+ className="btn"
+ onClick={() => {
+ setScanFailure(null);
+ setMsg('');
+ void start();
+ }}
+ >
+ {isAr ? 'صوّر الجانب الإنجليزي': 'Photograph the English side'}
+ </button>
+ <button
+ type="button"
+ className="btn ghost"
+ onClick={() => {
+ const field = document.getElementById('bc') as HTMLInputElement | null;
+ if (field) {
+ field.scrollIntoView({ block: 'center', behavior: 'smooth'});
+ field.focus();
+ }
+ }}
+ >
+ {isAr ? 'اكتب الاسم': 'Type the name'}
+ </button>
+ </div>
+ </div>
+ ) : (
+ msg && <p className="alert">{msg}</p>
+ )}
 
  {/* FULL AUTOMATIC DRUG INFORMATION REPORT */}
  {scanResult && (
