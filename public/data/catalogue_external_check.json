@@ -1,0 +1,70 @@
+{
+  "title": "External verification of the DAWAYA catalogue, 40-record sample",
+  "checkedAt": "2026-12-15 (re-run after the 11:57 UTC price refresh)",
+  "method": "40 records drawn deterministically (sorted by sha1 of the record id) from the 26,572 that carry a price and an active ingredient. For each record one web search on the Arabic trade name plus the word سعر; the first three results were read and every price stated in them was extracted. A record counts as confirmed when the modal external price equals the catalogue price to the piastre.",
+  "externalSources": [
+    "drugs.doseshq.com (states it republishes the official price list, updated twice daily)",
+    "dawaagate.com",
+    "drug-zoom.com",
+    "greendol.com",
+    "delmar-attalla.com (pharmacy)",
+    "lotusonline.com (pharmacy)",
+    "magdyelhaddad.com (pharmacy)"
+  ],
+  "results": {
+    "sample": 40,
+    "priceFoundExternally": 36,
+    "exactMatch": 31,
+    "disagreement": 5,
+    "noExternalListingFound": 4,
+    "exactMatchRateOfFound": 0.86,
+    "ingredientCrossCheck": {
+      "checked": 9,
+      "matched": 9,
+      "note": "Where the first active ingredient was known in English, the external page named the same substance in 9 of 9 cases."
+    }
+  },
+  "disagreements": [
+    {
+      "id": "eg-17034",
+      "name": "سيتوكارب 150 مجم / 15 مل فيال",
+      "catalogue": 425.0,
+      "external": 351.0,
+      "reading": "unexplained"
+    },
+    {
+      "id": "eg-3794",
+      "name": "هني بيبي كريم 60 جم",
+      "catalogue": 110.0,
+      "external": 60.0,
+      "reading": "unexplained, possibly a different pack"
+    },
+    {
+      "id": "eg-26132",
+      "name": "رينجر لاكتات اولمد محلول وريدي 500 مل",
+      "catalogue": 11.25,
+      "external": 10.5,
+      "reading": "close, price moved"
+    },
+    {
+      "id": "eg-13683",
+      "name": "اليكسادريكايين 50 خرطوشة",
+      "catalogue": 850.0,
+      "external": 290.0,
+      "reading": "external price is per cartridge, not per box of 50"
+    },
+    {
+      "id": "eg-5705",
+      "name": "بيوصن جل 30 جم",
+      "catalogue": 150.0,
+      "external": 30.0,
+      "reading": "unexplained, likely a different product matched"
+    }
+  ],
+  "limitations": [
+    "Run twice: first against the 2026-10-14 prices (28 of 36 exact), then again after main's 11:57 UTC price refresh (31 of 36 exact). The refresh corrected 4 of the 8 earlier disagreements.",
+    "External sites publish today's price; the catalogue price is dated 2026-10-14. A disagreement can be a real price increase rather than an error, which is why the catalogue's own previous price is listed beside each one.",
+    "This sample measures the price field and the existence of the product. It does not re-verify indications, warnings or class for these records.",
+    "No Egyptian official API was used: EDA's public drug search is a form-based ASP.NET page with no queryable endpoint, so the comparison ran against published price lists and pharmacy sites."
+  ]
+}

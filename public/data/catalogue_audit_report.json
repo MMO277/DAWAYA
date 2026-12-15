@@ -1,0 +1,635 @@
+{
+  "generatedAt": "2026-12-15T12:08:11Z",
+  "counts": {
+    "records": 26572,
+    "index": 26597,
+    "ssr": 26597,
+    "chunks": 27
+  },
+  "summary": {
+    "checks": 44,
+    "critical_failing": 4,
+    "high_failing": 4
+  },
+  "provenance": {
+    "price_source": [
+      "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)"
+    ],
+    "verification_status": {
+      "verified": 7730,
+      "requires_verification": 18842
+    },
+    "last_price_update": {
+      "2026-10-14": 25510,
+      "2026-12-15": 1037,
+      "2026-11-07": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "duplicate_ids",
+      "title": "Same record id used twice",
+      "severity": "critical",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "duplicate_product",
+      "title": "Two records for the same product (brand + strength + form + maker)",
+      "severity": "high",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "empty_brandNameEn",
+      "title": "Empty required field: brandNameEn",
+      "severity": "high",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "empty_brandNameAr",
+      "title": "Empty required field: brandNameAr",
+      "severity": "high",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "empty_strength",
+      "title": "Empty required field: strength",
+      "severity": "high",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "empty_dosageForm",
+      "title": "Empty required field: dosageForm",
+      "severity": "high",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "empty_route",
+      "title": "Empty required field: route",
+      "severity": "medium",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "empty_manufacturer",
+      "title": "Empty required field: manufacturer",
+      "severity": "medium",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "empty_packageUnits",
+      "title": "Empty required field: packageUnits",
+      "severity": "medium",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "empty_indicationsAr",
+      "title": "Empty required field: indicationsAr",
+      "severity": "medium",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "empty_contraindicationsAr",
+      "title": "Empty required field: contraindicationsAr",
+      "severity": "medium",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "empty_warningsSummaryAr",
+      "title": "Empty required field: warningsSummaryAr",
+      "severity": "medium",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "empty_storageInfoAr",
+      "title": "Empty required field: storageInfoAr",
+      "severity": "medium",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "malformed_id",
+      "title": "Record id is not in the eg-… form",
+      "severity": "critical",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "malformed_slug",
+      "title": "Slug has characters that break the URL",
+      "severity": "medium",
+      "count": 280,
+      "total": 26572,
+      "rate": 0.01054,
+      "samples": [
+        "eg-452",
+        "eg-605",
+        "eg-639",
+        "eg-658",
+        "eg-1093",
+        "eg-1102",
+        "eg-1167",
+        "eg-1250"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "schema_drift",
+      "title": "Record carries fields outside the canonical schema",
+      "severity": "low",
+      "count": 25,
+      "total": 26572,
+      "rate": 0.00094,
+      "samples": [
+        "eg-35400",
+        "eg-35401",
+        "eg-35402",
+        "eg-35403",
+        "eg-35404",
+        "eg-35405",
+        "eg-35406",
+        "eg-35407"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "price_missing",
+      "title": "No price at all",
+      "severity": "high",
+      "count": 122,
+      "total": 26572,
+      "rate": 0.00459,
+      "samples": [
+        "eg-501",
+        "eg-703",
+        "eg-14320",
+        "eg-15311",
+        "eg-15312",
+        "eg-15314",
+        "eg-15356",
+        "eg-15502"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "price_not_positive",
+      "title": "Price is zero or negative",
+      "severity": "critical",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "price_absurd",
+      "title": "Price above 1,000,000 EGP (verify: a few specialty drugs really cost this)",
+      "severity": "low",
+      "count": 1,
+      "total": 26572,
+      "rate": 4e-05,
+      "samples": [
+        "eg-31655"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "price_outlier",
+      "title": "Price more than 25x the median for the same ingredient and form",
+      "severity": "medium",
+      "count": 18,
+      "total": 26572,
+      "rate": 0.00068,
+      "samples": [
+        "eg-15085",
+        "eg-15123",
+        "eg-20344",
+        "eg-20575",
+        "eg-22134",
+        "eg-22660",
+        "eg-22661",
+        "eg-22836"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "old_price_inconsistent",
+      "title": "Previous price is more than 1.5x the current price (looks like a rise recorded backwards)",
+      "severity": "medium",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "price_stale",
+      "title": "Price last updated before 2026-09-01",
+      "severity": "high",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "barcode_missing",
+      "title": "No barcode",
+      "severity": "low",
+      "count": 16098,
+      "total": 26572,
+      "rate": 0.60583,
+      "samples": [
+        "eg-4",
+        "eg-5",
+        "eg-6",
+        "eg-11",
+        "eg-15",
+        "eg-17",
+        "eg-19",
+        "eg-21"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "barcode_bad_format",
+      "title": "Barcode is not an 8/12/13/14 digit number",
+      "severity": "high",
+      "count": 0,
+      "total": 10474,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "barcode_checksum",
+      "title": "Barcode fails the GS1 check digit",
+      "severity": "high",
+      "count": 0,
+      "total": 10474,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "barcode_isbn",
+      "title": "Barcode is a book ISBN, not a medicine GTIN",
+      "severity": "high",
+      "count": 0,
+      "total": 10474,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "barcode_duplicate",
+      "title": "Barcode shared by more than one product",
+      "severity": "high",
+      "count": 768,
+      "total": 10474,
+      "rate": 0.07332,
+      "samples": [
+        "eg-1",
+        "eg-2",
+        "eg-50",
+        "eg-195",
+        "eg-289",
+        "eg-401",
+        "eg-415",
+        "eg-484"
+      ],
+      "detail": {
+        "distinct_codes": 10081,
+        "duplicated_codes": 375
+      }
+    },
+    {
+      "id": "barcode_status_contradiction",
+      "title": "Barcode marked verified but no barcode stored",
+      "severity": "high",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "active_ingredient_placeholder",
+      "title": "Active ingredient is a placeholder, not a substance",
+      "severity": "critical",
+      "count": 2753,
+      "total": 26572,
+      "rate": 0.10361,
+      "samples": [
+        "eg-28",
+        "eg-94",
+        "eg-111",
+        "eg-113",
+        "eg-132",
+        "eg-134",
+        "eg-143",
+        "eg-152"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "active_ingredient_missing",
+      "title": "No usable active ingredient",
+      "severity": "critical",
+      "count": 2753,
+      "total": 26572,
+      "rate": 0.10361,
+      "samples": [
+        "eg-28",
+        "eg-94",
+        "eg-111",
+        "eg-113",
+        "eg-132",
+        "eg-134",
+        "eg-143",
+        "eg-152"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "manufacturer_placeholder",
+      "title": "Manufacturer is a placeholder, not a company",
+      "severity": "medium",
+      "count": 306,
+      "total": 26572,
+      "rate": 0.01152,
+      "samples": [
+        "eg-6",
+        "eg-9",
+        "eg-73",
+        "eg-75",
+        "eg-113",
+        "eg-132",
+        "eg-152",
+        "eg-175"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "indications_missing",
+      "title": "No recorded indication (page shows 'no indication registered')",
+      "severity": "high",
+      "count": 5171,
+      "total": 26572,
+      "rate": 0.1946,
+      "samples": [
+        "eg-28",
+        "eg-96",
+        "eg-113",
+        "eg-117",
+        "eg-130",
+        "eg-132",
+        "eg-134",
+        "eg-138"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "indications_generic",
+      "title": "Indication text is a generic template shared by 100+ products",
+      "severity": "medium",
+      "count": 8652,
+      "total": 26572,
+      "rate": 0.32561,
+      "samples": [
+        "eg-28",
+        "eg-96",
+        "eg-113",
+        "eg-117",
+        "eg-123",
+        "eg-130",
+        "eg-132",
+        "eg-134"
+      ],
+      "detail": {
+        "distinct_shared_texts": 18
+      }
+    },
+    {
+      "id": "form_strength_mismatch",
+      "title": "Solid form (tablet/capsule/sachet) with a volume strength",
+      "severity": "high",
+      "count": 565,
+      "total": 26572,
+      "rate": 0.02126,
+      "samples": [
+        "eg-109",
+        "eg-126",
+        "eg-412",
+        "eg-452",
+        "eg-654",
+        "eg-671",
+        "eg-766",
+        "eg-931"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "route_form_mismatch",
+      "title": "Route of use contradicts the dosage form",
+      "severity": "high",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "name_strength_mismatch",
+      "title": "Arabic and English names state different strengths",
+      "severity": "medium",
+      "count": 999,
+      "total": 26572,
+      "rate": 0.0376,
+      "samples": [
+        "eg-11",
+        "eg-131",
+        "eg-150",
+        "eg-174",
+        "eg-216",
+        "eg-249",
+        "eg-250",
+        "eg-315"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "category_ingredient_conflict",
+      "title": "Filed as an antibiotic but contains no antibacterial ingredient",
+      "severity": "medium",
+      "count": 50,
+      "total": 1899,
+      "rate": 0.02633,
+      "samples": [
+        "eg-1122",
+        "eg-1227",
+        "eg-16250",
+        "eg-16665",
+        "eg-16908",
+        "eg-16929",
+        "eg-17187",
+        "eg-17415"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "safety_flag_conflict",
+      "title": "Sourced safety verdict contradicts the legacy warning flag on the same record",
+      "severity": "medium",
+      "count": 6495,
+      "total": 26572,
+      "rate": 0.24443,
+      "samples": [
+        "eg-13",
+        "eg-17",
+        "eg-18",
+        "eg-19",
+        "eg-20",
+        "eg-21",
+        "eg-22",
+        "eg-23"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "index_without_record",
+      "title": "In the search index but has no full record (search result leads nowhere)",
+      "severity": "critical",
+      "count": 25,
+      "total": 26597,
+      "rate": 0.00094,
+      "samples": [
+        "eg-skin-26573",
+        "eg-skin-26574",
+        "eg-skin-26575",
+        "eg-skin-26576",
+        "eg-skin-26577",
+        "eg-skin-26578",
+        "eg-skin-26579",
+        "eg-skin-26580"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "record_without_index",
+      "title": "Full record missing from the search index (cannot be found by search)",
+      "severity": "high",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "record_without_ssr",
+      "title": "Full record has no pre-rendered page (not indexable by Google)",
+      "severity": "medium",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "index_price_mismatch",
+      "title": "Price in the search index differs from the full record",
+      "severity": "critical",
+      "count": 122,
+      "total": 26572,
+      "rate": 0.00459,
+      "samples": [
+        "eg-10135",
+        "eg-13250",
+        "eg-13289",
+        "eg-13300",
+        "eg-13563",
+        "eg-13564",
+        "eg-14320",
+        "eg-15311"
+      ],
+      "detail": {}
+    },
+    {
+      "id": "index_name_mismatch",
+      "title": "Arabic name in the search index differs from the full record",
+      "severity": "high",
+      "count": 0,
+      "total": 26572,
+      "rate": 0.0,
+      "samples": [],
+      "detail": {}
+    },
+    {
+      "id": "price_feed_configured",
+      "title": "A live price feed is wired up",
+      "severity": "info",
+      "count": 1,
+      "total": 1,
+      "rate": 1.0,
+      "samples": [],
+      "detail": {
+        "feed_urls": [],
+        "price_overrides": 1037,
+        "last_synced_at": "2026-12-15T11:57:02Z",
+        "monitored": 26597
+      }
+    }
+  ]
+}

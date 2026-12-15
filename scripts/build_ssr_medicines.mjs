@@ -117,12 +117,21 @@ for (const item of searchIndex) {
   });
 }
 
-// Alternatives: other products with the same first active ingredient, cheapest first.
+// Alternatives: other products with the same complete active-ingredient set,
+// cheapest first. Keying on the first ingredient alone put eye drops and oral
+// cold syrups in one list that the page then called "same active ingredient".
+function ingredientSetKey(record) {
+  const parts = (record.activeIngredients || [])
+    .map((item) => String(item || '').trim().toLowerCase())
+    .filter((item) => item && !PLACEHOLDER_INGREDIENT.test(item));
+  if (!parts.length) return '';
+  return [...new Set(parts)].sort().join('+');
+}
+
 const byIngredient = new Map();
 for (const record of byId.values()) {
-  const first = (record.activeIngredients || [])[0];
-  if (!first) continue;
-  const key = String(first).trim().toLowerCase();
+  const key = ingredientSetKey(record);
+  if (!key) continue;
   if (!byIngredient.has(key)) byIngredient.set(key, []);
   byIngredient.get(key).push(record);
 }
@@ -141,9 +150,8 @@ for (const record of byId.values()) {
     continue;
   }
 
-  const first = (record.activeIngredients || [])[0];
-  const ingredientKey = first ? String(first).trim().toLowerCase() : '';
-  const alternatives = (byIngredient.get(ingredientKey) || [])
+  const ingredientKey = ingredientSetKey(record);
+  const alternatives = (ingredientKey ? byIngredient.get(ingredientKey) || [] : [])
     .filter((other) => other.id !== record.id && other.priceEgp > 0)
     .slice(0, ALTERNATIVES_MAX)
     .map((other) => ({
