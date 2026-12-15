@@ -564,6 +564,7 @@ export default function Scan() {
  );
  if (
  cutStripMatchesTop[0].score >= 125 &&
+ cutStripMatchesTop[0].confidence !== 'medium' &&
  topEvidence !== 'low' &&
  (cutStripMatchesTop[0].via !== 'fuzzy' || cutStripMatchesTop[0].confidence === 'high')
  ) {
