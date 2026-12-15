@@ -550,7 +550,12 @@ export default function Scan() {
  }
 
  // 0) First check all 26,597 Egyptian medicines in DAWAYA database (so non-antibiotic boxes/strips match their true medicine!)
- const direct26k = findDawayaIndexItemSync(trimmedRaw);
+ // A brand name alone can point at several packings (children's syrup vs adult
+ // tablets). When it does, this must become a choice, never a silent pick.
+ const preCheckCandidates = findCutBlisterStripCandidates(trimmedRaw, indexItems, 6);
+ const preCheckIsAmbiguous = preCheckCandidates[0]?.confidence === 'medium';
+ if (preCheckIsAmbiguous) setStripCandidates(preCheckCandidates);
+ const direct26k = preCheckIsAmbiguous ? null : findDawayaIndexItemSync(trimmedRaw);
  if (direct26k) {
  return buildResultFromProduct(dawayaIndexItemToCommercialProduct(direct26k), method);
  }
@@ -1115,7 +1120,13 @@ export default function Scan() {
  // 1) If Vision already resolved an exact 26,597 database ID (e.g. eg-4920), use it directly!
  if (aiAnalysis.matchedIngredientId) {
  const directById = findDawayaIndexItemSync(aiAnalysis.matchedIngredientId);
- if (directById) {
+ const visionReadText = `${aiAnalysis.detectedDrugName || ''} ${aiAnalysis.rawExtractedText || ''}`.trim();
+ const visionCandidates = visionReadText
+ ? findCutBlisterStripCandidates(visionReadText, indexItems, 6)
+ : [];
+ const visionIsAmbiguous = visionCandidates[0]?.confidence === 'medium';
+ if (visionIsAmbiguous) setStripCandidates(visionCandidates);
+ if (directById && !visionIsAmbiguous) {
  setScanResult(
  buildResultFromProduct(
  dawayaIndexItemToCommercialProduct(directById),
