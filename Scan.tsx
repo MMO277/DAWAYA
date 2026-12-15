@@ -1524,6 +1524,7 @@ export default function Scan() {
  type="file"
  accept="image/*"
  capture="environment"
+ id="dawaya-camera-capture"
  style={{ display: 'none'}}
  onChange={onCameraFile}
  disabled={busy}
@@ -1564,7 +1565,11 @@ export default function Scan() {
  onClick={() => {
  setScanFailure(null);
  setMsg('');
- void start();
+ // Same path as «صوّر العلبة بالكاميرا»: a still capture, not the live camera.
+ const captureInput = document.getElementById(
+ 'dawaya-camera-capture'
+ ) as HTMLInputElement | null;
+ captureInput?.click();
  }}
  >
  {isAr ? 'صوّر الجانب الإنجليزي': 'Photograph the English side'}
