@@ -2472,23 +2472,6 @@ export default function Layout({ children }: { children: ReactNode }) {
                 'Portal digital de salud para el uso racional de antibióticos y la educación sobre resistencia antimicrobiana (RAM), aligné con las guías de la OMS y la EDA.'
               )}
             </p>
-            <p className="small"style={{ color: '#94a3b8', lineHeight: 1.6, marginTop: '8px' }}>
-              {tr(
-                lang,
-                'بيانات الأسعار من قاعدة Egyptian Drug Database (eg-drugs) بواسطة Mahmoud Mohamed، برخصة CC BY 4.0. الأسعار استرشادية وتُطابَق أسبوعياً مع المصدر.',
-                'Price data from the Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed, licensed CC BY 4.0. Prices are indicative and matched weekly against the source.',
-                'Données de prix : Egyptian Drug Database (eg-drugs) par Mahmoud Mohamed, licence CC BY 4.0.',
-                'Datos de precios: Egyptian Drug Database (eg-drugs) de Mahmoud Mohamed, licencia CC BY 4.0.'
-              )}{' '}
-              <a
-                href="https://github.com/mahmoudfalous/eg-drugs"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: '#cbd5e1'}}
-              >
-                eg-drugs ↗
-              </a>
-            </p>
           </div>
 
           <div>
@@ -2557,6 +2540,9 @@ export default function Layout({ children }: { children: ReactNode }) {
               </Link>
               <Link to="/privacy"style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none'}}>
                 {tr(lang, 'سياسة الخصوصية', 'Privacy Policy', 'Confidentialité', 'Privacidad')}
+              </Link>
+              <Link to="/sources"style={{ color: 'rgba(255,255,255,0.55)', textDecoration: 'none', fontSize: '0.78rem'}}>
+                {tr(lang, 'المصادر', 'Sources', 'Sources', 'Fuentes')}
               </Link>
             </div>
             © {new Date().getFullYear()} {t('appName')}

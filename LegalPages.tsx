@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
 import { tr } from './types';
@@ -249,4 +249,97 @@ export function TermsPage() {
 
 export function PrivacyPage() {
   return <LegalPage kind="privacy"/>;
+}
+
+export function SourcesPage() {
+  const { lang } = useLang();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+  const L = (ar: string, en: string) => (lang === 'ar'? ar : en);
+  const card: CSSProperties = { padding: '16px 18px', borderRadius: 'var(--ds-r-md)' };
+  const h2: CSSProperties = { fontSize: '0.98rem', fontWeight: 600, color: 'var(--ds-ink)', margin: '0 0 8px' };
+  const para: CSSProperties = { margin: '10px 0 0', color: 'var(--ds-ink)', fontSize: '0.9rem', lineHeight: 1.75 };
+  const link: CSSProperties = { color: 'var(--ds-ink)', textDecoration: 'underline' };
+  return (
+    <main className="wrap"style={{ maxWidth: '760px', margin: '0 auto', padding: '20px 16px 60px'}}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '6px'}}>
+        <Link to="/"style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none', color: 'var(--ds-ink)', fontSize: '0.86rem'}}>
+          <Icon name="arrowLeft"size={16} />
+          {L('رجوع للرئيسية', 'Back to home')}
+        </Link>
+        <Link to="/terms"style={{ textDecoration: 'none', color: 'var(--ds-muted)', fontSize: '0.84rem'}}>
+          {L('شروط الاستخدام', 'Terms of Use')}
+        </Link>
+      </div>
+
+      <h1 style={{ fontSize: '1.35rem', fontWeight: 600, color: 'var(--ds-ink)', margin: '14px 0 4px'}}>
+        {L('المصادر وحقوق البيانات', 'Sources and data licences')}
+      </h1>
+      <p style={{ margin: '0 0 18px', color: 'var(--ds-muted)', fontSize: '0.82rem'}}>
+        {L('دوايا | DAWAYA', 'DAWAYA')}
+      </p>
+
+      <div style={{ display: 'grid', gap: '12px'}}>
+        <section className="card"style={card}>
+          <h2 style={h2}>{L('بيانات الأسعار', 'Price data')}</h2>
+          <p style={{ ...para, margin: 0 }}>
+            {L(
+              'أسعار الأدوية على دوايا مأخوذة من قاعدة Egyptian Drug Database (eg-drugs) التي يجمعها Mahmoud Mohamed، والمنشورة برخصة Creative Commons Attribution 4.0 الدولية (CC BY 4.0). تُطابَق الأسعار مع هذه القاعدة أسبوعياً.',
+              'Medicine prices on DAWAYA come from the Egyptian Drug Database (eg-drugs) compiled by Mahmoud Mohamed, published under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). Prices are matched against that database every week.'
+            )}
+          </p>
+          <p style={para}>
+            <a href="https://github.com/mahmoudfalous/eg-drugs"target="_blank"rel="noopener noreferrer"style={link}>
+              github.com/mahmoudfalous/eg-drugs
+            </a>
+            {' · '}
+            <a href="https://creativecommons.org/licenses/by/4.0/"target="_blank"rel="noopener noreferrer"style={link}>
+              CC BY 4.0
+            </a>
+          </p>
+        </section>
+
+        <section className="card"style={card}>
+          <h2 style={h2}>{L('بيانات الأدوية', 'Medicine data')}</h2>
+          <p style={{ ...para, margin: 0 }}>
+            {L(
+              'بيانات الأدوية الأساسية (الاسم التجاري بالعربية والإنجليزية، المادة الفعالة، الشركة، الشكل الدوائي، العبوة) مصدرها نفس القاعدة أعلاه. أما بيانات الأمان الدوائي فمصدرها نشرة الدواء الرسمية لكل مادة فعالة، وكل حكم على الموقع مذكور بجانبه النص الذي بُني عليه ورابطه.',
+              'Core medicine data (trade name in Arabic and English, active ingredient, company, dosage form, pack) comes from the same database. Safety information comes from the official product leaflet for each active ingredient, and every verdict on the site shows the sentence it was built on, with its link.'
+            )}
+          </p>
+        </section>
+
+        <section className="card"style={card}>
+          <h2 style={h2}>{L('كيف نتعامل مع السعر', 'How we handle a price')}</h2>
+          <p style={{ ...para, margin: 0 }}>
+            {L(
+              'السعر المعروض استرشادي، وقد يختلف عن سعر الصيدلية. القاعدة التي نعتمدها لا تنشر تاريخاً لكل سعر، لذلك نذكر على صفحة الدواء تاريخ آخر مطابقة مع المصدر، وهو تاريخ مراجعتنا وليس تاريخ تغيّر السعر في السوق. وإذا اختلف السعر مع المصدر بأكثر من ثلاثة أضعاف في أي اتجاه، لا نطبّقه تلقائياً: يبقى السعر المعروض كما هو ويُراجَع يدوياً قبل أي تغيير.',
+              'The price shown is indicative and may differ from the pharmacy price. The source does not publish a date for each price, so each medicine page shows the date we last matched it to the source, which is our review date and not the date the market price changed. If the source disagrees with the price on the site by more than a factor of three in either direction, we do not apply it automatically: the price shown stays as it is and is reviewed by hand first.'
+            )}
+          </p>
+        </section>
+
+        <section className="card"style={card}>
+          <h2 style={h2}>{L('جهات رسمية', 'Official bodies')}</h2>
+          <p style={{ ...para, margin: 0 }}>
+            {L(
+              'المرجع الرسمي لتسجيل الأدوية في مصر هو هيئة الدواء المصرية. دوايا لا تنشر أسعاراً رسمية ولا تدّعي ذلك، والمرجع النهائي للسعر هو السعر المطبوع على العلبة والصيدلية.',
+              'The official reference for medicine registration in Egypt is the Egyptian Drug Authority. DAWAYA does not publish official prices and does not claim to; the final reference for a price is the price printed on the pack and the pharmacy.'
+            )}
+          </p>
+          <p style={para}>
+            <a href="https://edaegypt.gov.eg"target="_blank"rel="noopener noreferrer"style={link}>
+              edaegypt.gov.eg
+            </a>
+          </p>
+        </section>
+      </div>
+
+      <p style={{ marginTop: '18px', color: 'var(--ds-muted)', fontSize: '0.84rem'}}>
+        {L('للتواصل:', 'Contact:')}{' '}
+        <a href={'mailto:'+ SUPPORT} style={{ color: 'var(--ds-ink)'}}>{SUPPORT}</a>
+      </p>
+    </main>
+  );
 }
