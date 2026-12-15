@@ -590,6 +590,9 @@ export default function Scan() {
 
  let bestProd: EgyptianCommercialProduct | null = null;
  let bestScore = 0;
+ // The antibiotic table may only name a medicine on an exact brand or listed-alias
+ // hit. Its fuzzy branch still scores, but a score alone cannot name a medicine.
+ let bestExactBrandHit = false;
 
  // 1) Score all 267 Egyptian Commercial Products (Arabic + English names + Active Ingredients)
  for (const p of EGYPTIAN_COMMERCIAL_PRODUCTS) {
@@ -615,6 +618,7 @@ export default function Scan() {
  : enWords[0] || '';
 
  let score = 0;
+ let exactBrandHit = false;
 
  // A. Exact Brand Match in English or Arabic
  if (
@@ -623,6 +627,7 @@ export default function Scan() {
  (cleanWords.includes(enBrand) || (enBrand.length >= 4 && clean.includes(enBrand)))
  ) {
  score = Math.max(score, 130 + enBrand.length * 3);
+ exactBrandHit = true;
  }
  if (
  arBrand &&
@@ -630,6 +635,7 @@ export default function Scan() {
  (cleanWords.includes(arBrand) || (arBrand.length >= 4 && clean.includes(arBrand)))
  ) {
  score = Math.max(score, 130 + arBrand.length * 3);
+ exactBrandHit = true;
  }
 
  // B. Check OCR_ALIASES for this ingredient/product
@@ -694,10 +700,11 @@ export default function Scan() {
  if (score > bestScore) {
  bestScore = score;
  bestProd = p;
+ bestExactBrandHit = exactBrandHit;
  }
  }
 
- if (bestProd && bestScore >= 120) {
+ if (bestProd && bestScore >= 120 && bestExactBrandHit) {
  return buildResultFromProduct(bestProd, method);
  }
 
