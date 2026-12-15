@@ -97,6 +97,25 @@ function normalizeStripToken(str: string): string {
  * (e.g., "AUGM", "CONC 5", "CATAF", "PANAD", "GLUCOP", "كونكو", "أوجمن")
  * against all 26,572 Egyptian medicines.
  */
+const FORM_WORDS: Array<{ re: RegExp; forms: string[] }> = [
+  { re: /(اقراص|قرص|tab|tablet|f\.c|fct)/i, forms: ['tablet'] },
+  { re: /(كبسول|cap|capsule)/i, forms: ['capsule'] },
+  { re: /(شراب|معلق|syr|syrup|susp|suspension)/i, forms: ['suspension', 'syrup'] },
+  { re: /(امبول|فيال|حقن|vial|amp|ampoule|injection)/i, forms: ['vial', 'ampoule', 'infusion', 'vial_iv_im'] },
+  { re: /(كريم|مرهم|جل|cream|ointment|gel|lotion)/i, forms: ['topical_cream_ointment', 'cream'] },
+  { re: /(نقط|قطره|drops)/i, forms: ['eye_ear_drops', 'drops'] },
+  { re: /(بخاخ|سبراي|spray)/i, forms: ['spray'] },
+  { re: /(لبوس|اقماع|supp|suppository)/i, forms: ['suppository'] },
+  { re: /(اكياس|كيس|فوار|sachet|effervescent)/i, forms: ['sachet'] },
+];
+
+function printedFormsIn(text: string): string[] {
+  for (const entry of FORM_WORDS) {
+    if (entry.re.test(text)) return entry.forms;
+  }
+  return [];
+}
+
 export function findCutBlisterStripCandidates(
   rawText: string,
   indexItems: DawayaCompactIndexItem[],
@@ -114,6 +133,7 @@ export function findCutBlisterStripCandidates(
   const numberTokens = (clean.match(/\b\d+(?:\.\d+)?\b/g) || []).filter(
     (n) => n.length <= 4
   );
+  const wantedForms = printedFormsIn(clean);
 
   if (wordFragments.length === 0) return [];
 
@@ -178,19 +198,26 @@ export function findCutBlisterStripCandidates(
     }
 
     if (score > 0) {
-      // Bonus if strength number on blister strip matches (e.g., 500, 1000, 5, 10, 20)
+      // Strength printed on the box/strip (e.g. 500, 1000, 5, 10, 20)
+      let strengthHits = 0;
       for (const num of numberTokens) {
         if (
           strNorm.split(' ').includes(num) ||
           enNorm.split(' ').includes(num) ||
           arNorm.split(' ').includes(num)
         ) {
-          score += 25;
+          strengthHits++;
         }
       }
-      // Prefer tablets/capsules for blister strip scans
-      if (it.f === 'tablet'|| it.f === 'capsule') {
-        score += 6;
+      score += Math.min(strengthHits, 2) * 18;
+
+      // Dosage form printed on the box decides between packings of the same brand
+      // (children's syrup vs adult tablets). A blanket tablet bonus used to decide
+      // this wrongly; only the printed form may.
+      if (wantedForms.length > 0 && it.f) {
+        score += wantedForms.includes(it.f) ? 22 : -20;
+      } else if (it.f === 'tablet' || it.f === 'capsule') {
+        score += 2;
       }
       scored.push({ item: it, score, matchedFragment: bestFrag });
     }
@@ -207,6 +234,24 @@ export function findCutBlisterStripCandidates(
       seenKeys.add(key);
       unique.push(cand);
       if (unique.length >= maxResults) break;
+    }
+  }
+
+  // Same brand, different packings, nothing printed to tell them apart: the caller
+  // must offer a choice instead of naming one. Marked 'medium' so it is never
+  // accepted as a read result.
+  if (unique.length >= 2) {
+    const brandKeyOf = (cand: BlisterStripMatchCandidate) => {
+      const ar = normalizeStripToken(cand.item.a).split(' ')[0] || '';
+      const en = normalizeStripToken(cand.item.n).split(' ')[0] || '';
+      return ar.length >= 3 ? ar : en;
+    };
+    const topKey = brandKeyOf(unique[0]);
+    const sameBrandRivals = unique.filter((c) => brandKeyOf(c) === topKey);
+    const closeRival =
+      unique[1] && brandKeyOf(unique[1]) === topKey && unique[0].score - unique[1].score < 15;
+    if (closeRival && sameBrandRivals.length >= 2) {
+      unique[0] = { ...unique[0], confidence: 'medium' };
     }
   }
 
