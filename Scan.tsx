@@ -555,7 +555,11 @@ export default function Scan() {
  const preCheckCandidates = findCutBlisterStripCandidates(trimmedRaw, indexItems, 6);
  const preCheckIsAmbiguous = preCheckCandidates[0]?.confidence === 'medium';
  if (preCheckIsAmbiguous) setStripCandidates(preCheckCandidates);
- const direct26k = preCheckIsAmbiguous ? null : findDawayaIndexItemSync(trimmedRaw);
+ const preCheckTopId = preCheckCandidates[0]?.item.i || '';
+ const direct26kRaw = preCheckIsAmbiguous ? null : findDawayaIndexItemSync(trimmedRaw);
+ // The medicine finally named must be the best match for what was read.
+ const direct26k =
+ direct26kRaw && (!preCheckTopId || direct26kRaw.i === preCheckTopId) ? direct26kRaw : null;
  if (direct26k) {
  return buildResultFromProduct(dawayaIndexItemToCommercialProduct(direct26k), method);
  }
@@ -1126,7 +1130,9 @@ export default function Scan() {
  : [];
  const visionIsAmbiguous = visionCandidates[0]?.confidence === 'medium';
  if (visionIsAmbiguous) setStripCandidates(visionCandidates);
- if (directById && !visionIsAmbiguous) {
+ const visionTopId = visionCandidates[0]?.item.i || '';
+ const visionAgreesWithRead = !visionTopId || (directById ? directById.i === visionTopId : false);
+ if (directById && !visionIsAmbiguous && visionAgreesWithRead) {
  setScanResult(
  buildResultFromProduct(
  dawayaIndexItemToCommercialProduct(directById),
