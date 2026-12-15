@@ -454,6 +454,15 @@ export default function Scan() {
  window.dispatchEvent(
  new CustomEvent('dawaya:scan-busy', { detail: { busy } })
  );
+ // Leaving the scanner must release the flag, or a scan abandoned mid-way would
+ // keep the build updater blocked for the rest of the session.
+ return () => {
+ if (busy) {
+ window.dispatchEvent(
+ new CustomEvent('dawaya:scan-busy', { detail: { busy: false } })
+ );
+ }
+ };
  }, [busy]);
  const [statusStep, setStatusStep] = useState('');
  const [msg, setMsg] = useState('');

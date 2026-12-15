@@ -43,7 +43,10 @@ async function trimCache(cacheName, maxEntries) {
  */
 async function revalidateShell() {
   try {
-    const res = await fetch(new Request('./index.html', { cache: 'no-store' }));
+    const res = await fetchWithTimeout(
+      new Request('./index.html', { cache: 'no-store' }),
+      NAV_TIMEOUT_MS
+    );
     if (!res || res.status !== 200 || res.type !== 'basic') return;
     const cache = await caches.open(SHELL_CACHE);
     const cached = await cache.match('./index.html');
@@ -191,22 +194,30 @@ self.addEventListener('fetch', (event) => {
 
   // 3b. The shell itself: always revalidate, so a new build is picked up on the
   // next open even when the previous navigation timed out and served the cache.
+  // Same timeout as navigation, so a hanging network cannot hang a subresource.
   if (url.pathname.endsWith('index.html') || url.pathname.endsWith('/')) {
     event.respondWith(
-      fetch(new Request(req, { cache: 'no-store' }))
-        .then(async (res) => {
-          if (res && res.status === 200 && res.type === 'basic') {
-            const cache = await caches.open(SHELL_CACHE);
-            await cache.put('./index.html', res.clone());
-            return res;
+      (async () => {
+        const cache = await caches.open(SHELL_CACHE);
+        try {
+          const fresh = await fetchWithTimeout(
+            new Request(req, { cache: 'no-store' }),
+            NAV_TIMEOUT_MS
+          );
+          if (fresh && fresh.status === 200 && fresh.type === 'basic') {
+            await cache.put('./index.html', fresh.clone());
+            return fresh;
           }
-          const cached = await caches.open(SHELL_CACHE).then((c) => c.match('./index.html'));
-          return cached || res;
-        })
-        .catch(async () => {
-          const cached = await caches.open(SHELL_CACHE).then((c) => c.match('./index.html'));
-          return cached || (await caches.match(OFFLINE_URL));
-        })
+        } catch {
+          /* timeout or offline: serve the cached shell, refresh it in the background */
+          void revalidateShell();
+        }
+        return (
+          (await cache.match('./index.html')) ||
+          (await caches.match('./index.html')) ||
+          (await caches.match(OFFLINE_URL))
+        );
+      })()
     );
     return;
   }

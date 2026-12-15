@@ -17,6 +17,14 @@ let checkInFlight = false;
 
 /** The entry chunk this page is actually running. Its hash is the build id. */
 export function runningEntryChunk(): string {
+  // The DOM is the reliable source: the performance buffer is capped (250 entries
+  // by default) and a busy page can drop the entry chunk out of it.
+  if (typeof document !== 'undefined') {
+    const script = document.querySelector<HTMLScriptElement>(
+      'script[type="module"][src*="/assets/index-"]'
+    );
+    if (script?.src) return script.src;
+  }
   if (typeof performance === 'undefined') return '';
   const names = performance
     .getEntriesByType('resource')
