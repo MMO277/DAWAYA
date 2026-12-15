@@ -106,4 +106,6 @@ if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protoco
   } else {
     window.addEventListener('DOMContentLoaded', registerSw);
   }
+  // Keep the running page on the current build (quiet moments only, never mid-scan).
+  void import('./webBuildUpdater').then((m) => m.startWebBuildUpdater()).catch(() => {});
 }

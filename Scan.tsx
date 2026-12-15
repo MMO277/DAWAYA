@@ -447,6 +447,14 @@ export default function Scan() {
 
  const [running, setRunning] = useState(false);
  const [busy, setBusy] = useState(false);
+
+ // Tell the build updater a scan is running, so it never reloads mid-scan.
+ useEffect(() => {
+ if (typeof window === 'undefined') return;
+ window.dispatchEvent(
+ new CustomEvent('dawaya:scan-busy', { detail: { busy } })
+ );
+ }, [busy]);
  const [statusStep, setStatusStep] = useState('');
  const [msg, setMsg] = useState('');
  const [manual, setManual] = useState('');

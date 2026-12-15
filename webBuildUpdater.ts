@@ -1,0 +1,127 @@
+/**
+ * DAWAYA | دوايا — keeps a running page on the current build.
+ *
+ * The service worker serves the cached shell when a navigation is slow, and the
+ * hashed chunks it points at are immutable, so a user can keep running an old
+ * build for as long as their connection stays slow. This module notices a new
+ * build and moves the page onto it, but only at a quiet moment: never while a
+ * scan is in progress and never while the tab is in the background.
+ */
+
+const RECHECK_INTERVAL_MS = 5 * 60 * 1000;
+const RELOAD_GUARD_KEY = 'dawaya-build-reload-for';
+
+let scanBusy = 0;
+let started = false;
+let checkInFlight = false;
+
+/** The entry chunk this page is actually running. Its hash is the build id. */
+export function runningEntryChunk(): string {
+  if (typeof performance === 'undefined') return '';
+  const names = performance
+    .getEntriesByType('resource')
+    .map((entry) => entry.name)
+    .filter((name) => /\/assets\/index-[^/]+\.js$/.test(name));
+  return names.length > 0 ? names[names.length - 1] : '';
+}
+
+/** The entry chunk the server would give a visitor right now. */
+async function servedEntryChunk(): Promise<string> {
+  try {
+    const res = await fetch(`./index.html?buildcheck=${Date.now()}`, {
+      cache: 'no-store',
+      credentials: 'same-origin',
+    });
+    if (!res.ok) return '';
+    const html = await res.text();
+    const match = html.match(/assets\/index-[A-Za-z0-9_-]+\.js/);
+    return match ? match[0] : '';
+  } catch {
+    return '';
+  }
+}
+
+export type BuildCheckResult = 'current' | 'updated' | 'blocked' | 'unknown';
+
+/**
+ * Checks once whether a newer build is deployed and, if the page is idle and
+ * visible, moves onto it with a single reload.
+ */
+export async function checkForNewBuild(): Promise<BuildCheckResult> {
+  if (checkInFlight) return 'blocked';
+  if (typeof navigator === 'undefined') return 'unknown';
+  if (scanBusy > 0) return 'blocked';
+  if (typeof document !== 'undefined' && document.hidden) return 'blocked';
+
+  const running = runningEntryChunk();
+  if (!running) return 'unknown';
+
+  checkInFlight = true;
+  try {
+    const served = await servedEntryChunk();
+    if (!served) return 'unknown';
+    if (served === running) return 'current';
+
+    // A new build is deployed. Activate the waiting worker so the next load uses
+    // it, then reload once. The guard stops a reload loop if the server and the
+    // page ever disagree persistently.
+    const guardKey = `${RELOAD_GUARD_KEY}:${served}`;
+    try {
+      if (sessionStorage.getItem(guardKey) === '1') return 'unknown';
+      sessionStorage.setItem(guardKey, '1');
+    } catch {
+      /* private mode: reload anyway, the check is not frequent */
+    }
+
+    try {
+      const reg = await navigator.serviceWorker?.getRegistration();
+      reg?.waiting?.postMessage({ type: 'SKIP_WAITING' });
+    } catch {
+      /* no worker: the reload below is enough */
+    }
+
+    window.location.reload();
+    return 'updated';
+  } finally {
+    checkInFlight = false;
+  }
+}
+
+/** True while something must not be interrupted (an open scan). */
+export function isScanBusy(): boolean {
+  return scanBusy > 0;
+}
+
+/**
+ * Marks the page as busy. Accepts a boolean (set/clear) or a delta, so a caller
+ * that starts and stops several things does not have to count exactly.
+ */
+export function setScanBusy(busy: boolean): void {
+  scanBusy = busy ? Math.max(1, scanBusy) : 0;
+  if (!busy) void checkForNewBuild();
+}
+
+export function startWebBuildUpdater(): void {
+  if (started || typeof window === 'undefined') return;
+  started = true;
+
+  const schedule = () => {
+    void checkForNewBuild();
+  };
+
+  window.addEventListener('load', () => setTimeout(schedule, 2500));
+  window.addEventListener('online', schedule);
+  window.addEventListener('focus', schedule);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) schedule();
+  });
+  // The scanner reports its own busy state; a scan is never interrupted.
+  window.addEventListener('dawaya:scan-busy', (event) => {
+    const detail = (event as CustomEvent<{ busy?: boolean }>).detail;
+    setScanBusy(Boolean(detail?.busy));
+  });
+  // Manual trigger, used by the update banner and by tests.
+  window.addEventListener('dawaya:check-updates', schedule);
+
+  setInterval(schedule, RECHECK_INTERVAL_MS);
+}

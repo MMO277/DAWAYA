@@ -1,16 +1,16 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v57). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v58). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v57';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v57';
-const DATA_CACHE = CACHE_PREFIX + 'data-v57';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v57';
-const DRUG_IMG_CACHE = CACHE_PREFIX + 'drug-imgs-v57';
+const STATIC_CACHE = CACHE_PREFIX + 'static-v58';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v58';
+const DATA_CACHE = CACHE_PREFIX + 'data-v58';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v58';
+const DRUG_IMG_CACHE = CACHE_PREFIX + 'drug-imgs-v58';
 const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE, DRUG_IMG_CACHE];
 
 const MAX_DRUG_IMGS = 350;
 const DATA_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours before background refresh of large /data/*.json
-const NAV_TIMEOUT_MS = 2500; // Fast fallback to cached shell on slow 3G/4G networks
+const NAV_TIMEOUT_MS = 5000; // Fast fallback to cached shell on slow 3G/4G networks
 const OFFLINE_URL = './offline.html';
 
 const PRECACHE_SHELL_URLS = [
@@ -34,6 +34,27 @@ async function trimCache(cacheName, maxEntries) {
     }
   } catch {
     /* ignore quota errors */
+  }
+}
+
+/**
+ * Refreshes the cached shell in the background after a slow navigation was served
+ * from cache, so the next open is the current build instead of the same stale one.
+ */
+async function revalidateShell() {
+  try {
+    const res = await fetch(new Request('./index.html', { cache: 'no-store' }));
+    if (!res || res.status !== 200 || res.type !== 'basic') return;
+    const cache = await caches.open(SHELL_CACHE);
+    const cached = await cache.match('./index.html');
+    const freshText = await res.clone().text();
+    const cachedText = cached ? await cached.text() : '';
+    if (freshText !== cachedText) {
+      await cache.put('./index.html', res.clone());
+      await cache.put('./', res.clone());
+    }
+  } catch {
+    /* offline or blocked: keep the cached shell */
   }
 }
 
@@ -154,7 +175,8 @@ self.addEventListener('fetch', (event) => {
             return freshRes;
           }
         } catch {
-          /* Slow network or offline — serve cached shell immediately */
+          /* Slow network or offline — serve cached shell immediately, then refresh it */
+          void revalidateShell();
         }
         return (
           (await cache.match('./index.html')) ||
@@ -163,6 +185,28 @@ self.addEventListener('fetch', (event) => {
           (await cache.match(OFFLINE_URL))
         );
       })
+    );
+    return;
+  }
+
+  // 3b. The shell itself: always revalidate, so a new build is picked up on the
+  // next open even when the previous navigation timed out and served the cache.
+  if (url.pathname.endsWith('index.html') || url.pathname.endsWith('/')) {
+    event.respondWith(
+      fetch(new Request(req, { cache: 'no-store' }))
+        .then(async (res) => {
+          if (res && res.status === 200 && res.type === 'basic') {
+            const cache = await caches.open(SHELL_CACHE);
+            await cache.put('./index.html', res.clone());
+            return res;
+          }
+          const cached = await caches.open(SHELL_CACHE).then((c) => c.match('./index.html'));
+          return cached || res;
+        })
+        .catch(async () => {
+          const cached = await caches.open(SHELL_CACHE).then((c) => c.match('./index.html'));
+          return cached || (await caches.match(OFFLINE_URL));
+        })
     );
     return;
   }
