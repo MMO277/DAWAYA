@@ -7,6 +7,7 @@ import { useLang } from './i18n';
 import { ALL_LOCAL_MEDICINES, findLocalMedicine, useApproved } from './medicinesApi';
 import { analyzeMedicineImageWithVision } from './geminiApi';
 import { findCutBlisterStripCandidates, confirmScanMatchEvidence, BlisterStripMatchCandidate } from './blisterStripOcrMatcher';
+import type { DawayaCompactIndexItem } from './dawayaDrugDatabaseService';
 import {
  ACTIVE_INGREDIENTS,
  EGYPTIAN_COMMERCIAL_PRODUCTS,
@@ -534,6 +535,30 @@ export default function Scan() {
  * Accurately matches ANY of the 267 Egyptian Commercial Products or 32 Active Ingredients
  * whether the photographed name is in Arabic OR English (with fuzzy & dot-skeleton support)
  */
+ /**
+ * One decision for "which medicine is this read?". Every path that names a
+ * medicine goes through here: a read is only accepted when the best candidate is
+ * a strong, unambiguous match for the text itself. Otherwise the caller shows the
+ * candidates and names nothing.
+ */
+ function decideScanMedicine(rawText: string): {
+ item: DawayaCompactIndexItem | null;
+ candidates: BlisterStripMatchCandidate[];
+ } {
+ const text = (rawText || '').trim();
+ if (!text) return { item: null, candidates: [] };
+ const candidates = findCutBlisterStripCandidates(text, indexItems, 6);
+ if (candidates.length === 0) return { item: null, candidates };
+ const top = candidates[0];
+ const evidence = confirmScanMatchEvidence(top.item.i, text, indexItems);
+ const isStrong =
+ top.score >= 125 &&
+ top.confidence !== 'medium' &&
+ evidence !== 'low' &&
+ (top.via !== 'fuzzy' || top.confidence === 'high');
+ return { item: isStrong ? top.item : null, candidates };
+ }
+
  function matchDrugFromText(
  rawText: string,
  method: UnifiedScanResult['method'] = 'ai_vision'
@@ -549,39 +574,10 @@ export default function Scan() {
  };
  }
 
- // 0) First check all 26,597 Egyptian medicines in DAWAYA database (so non-antibiotic boxes/strips match their true medicine!)
- // A brand name alone can point at several packings (children's syrup vs adult
- // tablets). When it does, this must become a choice, never a silent pick.
- const preCheckCandidates = findCutBlisterStripCandidates(trimmedRaw, indexItems, 6);
- const preCheckIsAmbiguous = preCheckCandidates[0]?.confidence === 'medium';
- if (preCheckIsAmbiguous) setStripCandidates(preCheckCandidates);
- const preCheckTopId = preCheckCandidates[0]?.item.i || '';
- const direct26kRaw = preCheckIsAmbiguous ? null : findDawayaIndexItemSync(trimmedRaw);
- // The medicine finally named must be the best match for what was read.
- const direct26k =
- direct26kRaw && (!preCheckTopId || direct26kRaw.i === preCheckTopId) ? direct26kRaw : null;
- if (direct26k) {
- return buildResultFromProduct(dawayaIndexItemToCommercialProduct(direct26k), method);
- }
- const cutStripMatchesTop = findCutBlisterStripCandidates(trimmedRaw, indexItems, 6);
- if (cutStripMatchesTop.length > 0) {
- setStripCandidates(cutStripMatchesTop);
- const topEvidence = confirmScanMatchEvidence(
- cutStripMatchesTop[0].item.i,
- trimmedRaw,
- indexItems
- );
- if (
- cutStripMatchesTop[0].score >= 125 &&
- cutStripMatchesTop[0].confidence !== 'medium' &&
- topEvidence !== 'low' &&
- (cutStripMatchesTop[0].via !== 'fuzzy' || cutStripMatchesTop[0].confidence === 'high')
- ) {
- return buildResultFromProduct(
- dawayaIndexItemToCommercialProduct(cutStripMatchesTop[0].item),
- method
- );
- }
+ const decision = decideScanMedicine(trimmedRaw);
+ if (decision.candidates.length > 0) setStripCandidates(decision.candidates);
+ if (decision.item) {
+ return buildResultFromProduct(dawayaIndexItemToCommercialProduct(decision.item), method);
  }
  const clean = normalizeText(rawText);
  const cleanWords = clean.split('');
@@ -708,21 +704,8 @@ export default function Scan() {
 // Generic active ingredient substitution disabled so commercial brand names are never overwritten
 
  // 3) Check Cut Blister Strip Partial Fragments & the 26,572 DAWAYA National Medicine Database
- const cutStripMatches = findCutBlisterStripCandidates(rawText, indexItems, 6);
- if (cutStripMatches.length > 0) {
- setStripCandidates(cutStripMatches);
- }
- const fuzzyCandidateIsStrong =
- cutStripMatches[0] &&
- cutStripMatches[0].via !== 'fuzzy' &&
- confirmScanMatchEvidence(cutStripMatches[0].item.i, rawText, indexItems) !== 'low';
- const dawayaHit =
- findDawayaIndexItemSync(rawText) ||
- (fuzzyCandidateIsStrong ? cutStripMatches[0].item : null);
- if (dawayaHit) {
- const asProd = dawayaIndexItemToCommercialProduct(dawayaHit);
- return buildResultFromProduct(asProd, method);
- }
+ // No second opinion here: decideScanMedicine above is the only rule that names a
+ // medicine. If it declined, this read is a choice for the user, not a result.
 
  return {
  method,
@@ -1124,15 +1107,11 @@ export default function Scan() {
  // 1) If Vision already resolved an exact 26,597 database ID (e.g. eg-4920), use it directly!
  if (aiAnalysis.matchedIngredientId) {
  const directById = findDawayaIndexItemSync(aiAnalysis.matchedIngredientId);
- const visionReadText = `${aiAnalysis.detectedDrugName || ''} ${aiAnalysis.rawExtractedText || ''}`.trim();
- const visionCandidates = visionReadText
- ? findCutBlisterStripCandidates(visionReadText, indexItems, 6)
- : [];
- const visionIsAmbiguous = visionCandidates[0]?.confidence === 'medium';
- if (visionIsAmbiguous) setStripCandidates(visionCandidates);
- const visionTopId = visionCandidates[0]?.item.i || '';
- const visionAgreesWithRead = !visionTopId || (directById ? directById.i === visionTopId : false);
- if (directById && !visionIsAmbiguous && visionAgreesWithRead) {
+ const visionDecision = decideScanMedicine(
+ `${aiAnalysis.detectedDrugName || ''} ${aiAnalysis.rawExtractedText || ''}`
+ );
+ if (visionDecision.candidates.length > 0) setStripCandidates(visionDecision.candidates);
+ if (directById && visionDecision.item && visionDecision.item.i === directById.i) {
  setScanResult(
  buildResultFromProduct(
  dawayaIndexItemToCommercialProduct(directById),
