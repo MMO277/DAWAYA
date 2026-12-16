@@ -567,15 +567,43 @@ export default function Scan() {
  const text = (rawText || '').trim();
  if (!text) return { item: null, candidates: [] };
  const candidates = findCutBlisterStripCandidates(text, indexItems, 6);
- if (candidates.length === 0) return { item: null, candidates };
  const top = candidates[0];
+ if (top) {
  const evidence = confirmScanMatchEvidence(top.item.i, text, indexItems);
  const isStrong =
  top.score >= 125 &&
  top.confidence !== 'medium' &&
  evidence !== 'low' &&
  (top.via !== 'fuzzy' || top.confidence === 'high');
- return { item: isStrong ? top.item : null, candidates };
+ if (isStrong) return { item: top.item, candidates };
+ }
+
+ // Second opinion from the catalogue search, which understands Arabic ingredient
+ // names. It may only ADD choices: a medicine is never named from here, because
+ // the read text alone cannot tell two packings of one brand apart.
+ const readNorm = normalizeText(text);
+ const seenIds = new Set(candidates.map((c) => c.item.i));
+ const fromSearch: BlisterStripMatchCandidate[] = [];
+ for (const hit of searchDawayaIndex(indexItems, { query: text }, isAr).slice(0, 12)) {
+ if (seenIds.has(hit.i)) continue;
+ const arFirst = normalizeText(hit.a || '').split(' ')[0] || '';
+ const enFirst = normalizeText(hit.n || '').split(' ')[0] || '';
+ const namedInRead =
+ (arFirst.length >= 3 && readNorm.includes(arFirst)) ||
+ (enFirst.length >= 4 && readNorm.includes(enFirst));
+ if (!namedInRead) continue;
+ seenIds.add(hit.i);
+ fromSearch.push({
+ item: hit,
+ score: 120,
+ matchedFragment: arFirst || enFirst,
+ via: 'fuzzy',
+ confidence: 'medium',
+ });
+ if (fromSearch.length >= 5) break;
+ }
+
+ return { item: null, candidates: [...candidates, ...fromSearch].slice(0, 8) };
  }
 
  function matchDrugFromText(
@@ -746,6 +774,8 @@ export default function Scan() {
  const clean = text.trim();
  if (!clean) return;
  setMsg('');
+ setScanFailure(null);
+ setStripCandidates([]);
 
  // 1) Internal QR code: match website route /medicine/:id
  const m = clean.match(/#\/medicine\/([a-z0-9-]+)/i);
@@ -1071,6 +1101,9 @@ export default function Scan() {
  setBusy(true);
  setMsg('');
  setScanFailure(null);
+ // A new photo must never inherit the previous photo's candidates: a stale list is
+ // one tap away from naming the wrong medicine.
+ setStripCandidates([]);
  setScanResult(null);
  setPreviewImg(dataUrl);
 
