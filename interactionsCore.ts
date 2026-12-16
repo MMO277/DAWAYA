@@ -6,6 +6,7 @@
  */
 import { Bi, Source } from './types';
 import { ACTIVE_INGREDIENTS } from './egyptianDrugDatabase';
+import { resolveInteractionIngredientCode } from './interactionCatalogMap';
 
 export type Severity = 'severe'| 'moderate'| 'safe';
 
@@ -746,12 +747,28 @@ export const INGREDIENT_CLASS_TOKENS: Record<string, string[]> = {
  * against. Exact catalog ingredient ids are trusted as-is (never re-resolved
  * by substring, so `esomeprazole` is not misread as `omeprazole`/antacid).
  */
+const SALT_SUFFIXES = [' sodium',' potassium',' hydrochloride',' hydrobromide',' mesylate',' fumarate',' maleate',' besylate',' phosphate',' sulfate',' sulphate',' calcium',' tartrate',' succinate',' valerate',' dipropionate',' propionate',' acetate',' nitrate',' bromide',' chloride'];
 export function expandIngredientTokens(idOrText: string): Set<string> {
  const clean = (idOrText || '').toLowerCase().trim();
  const tokens = new Set<string>();
  if (!clean) return tokens;
  tokens.add(clean);
- for (const t of INGREDIENT_CLASS_TOKENS[clean] || []) tokens.add(t);
+ tokens.add(clean.replace(/\s+/g, '-'));
+ // Exact generic/trade-name catalog mapping (700 rule tokens vs 119 core catalog)
+ const mapped = resolveInteractionIngredientCode(clean);
+ if (mapped) tokens.add(mapped);
+ // Salt forms resolve to the base ingredient (e.g. warfarin sodium -> warfarin)
+ for (const suffix of SALT_SUFFIXES) {
+  if (clean.endsWith(suffix)) {
+   const base = clean.slice(0, -suffix.length).trim();
+   tokens.add(base); tokens.add(base.replace(/\s+/g, '-'));
+   const baseMapped = resolveInteractionIngredientCode(base);
+   if (baseMapped) tokens.add(baseMapped);
+  }
+ }
+ for (const token of [...tokens]) {
+  for (const t of INGREDIENT_CLASS_TOKENS[token] || []) tokens.add(t);
+ }
  if (!ACTIVE_INGREDIENTS.some((a) => a.id === clean)) {
  const targetId = resolveTargetId(clean);
  if (targetId) tokens.add(targetId);

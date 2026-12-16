@@ -49,6 +49,7 @@ import {
  resolveTargetId,
  findInteractionRule,
 } from './interactionsData';
+import { resolveInteractionIngredientCode, INTERACTION_INGREDIENT_CATALOG } from './interactionCatalogMap';
 
 export type SafetyFindingSeverity = 'urgent'| 'warning'| 'caution'| 'info';
 
@@ -802,6 +803,32 @@ export function resolveMedicationIdentity(
  route: effectiveRoute,
  };
  }
+ }
+
+ // 4c. Exact generic/trade-name match in interaction catalog map (700 rule tokens).
+ // Exact only — never fuzzy/look-alike — so rules for ingredients outside the
+ // 119-item core catalog are actually reachable by patients.
+ const catalogCode =
+  resolveInteractionIngredientCode(cleanedName) ||
+  resolveInteractionIngredientCode(rawInput) ||
+  resolveInteractionIngredientCode(candidateArOrMain) ||
+  (candidateEnInParen ? resolveInteractionIngredientCode(candidateEnInParen) : null);
+ if (catalogCode && !INTERACTION_INGREDIENT_CATALOG[catalogCode]?.isClassToken) {
+  const entry = INTERACTION_INGREDIENT_CATALOG[catalogCode];
+  const compParsed = parseActiveIngredients(entry?.nameEn || catalogCode);
+  return {
+   inputKey: `catalog:${catalogCode}:${effectiveStrength}:${effectiveRoute}`,
+   rawInput, sourceType, matchedStatus: 'verified', resolutionStatus: 'resolved_ingredient_only',
+   uncertaintyReasons: [], activeIngredientId: catalogCode,
+   interactionTargetId: resolveTargetId(catalogCode) || undefined,
+   displayName: { ar: entry?.nameAr || cleanedName || entry?.nameEn || catalogCode, en: cleanedName || entry?.nameEn || catalogCode },
+   genericName: { ar: entry?.nameAr || entry?.nameEn || catalogCode, en: entry?.nameEn || catalogCode },
+   components: compParsed.components.length ? compParsed.components : [catalogCode],
+   componentsDisplay: compParsed.componentsDisplay,
+   componentsDisplayText: compParsed.componentsDisplayText,
+   isCombination: compParsed.components.length > 1,
+   strength: effectiveStrength, dosageForm: effectiveForm, route: effectiveRoute,
+  };
  }
 
  // 4b. Match in the 26,572 DAWAYA National Egyptian Medicine Database (`eg_drugs.csv`)

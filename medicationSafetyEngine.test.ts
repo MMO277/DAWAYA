@@ -651,8 +651,8 @@ export async function runAllSafetyEngineTests(): Promise<TestCaseResult[]> {
         'Clopidogrel + Esomeprazole must be a severe documented rule'
       );
       assertCondition(
-        findActiveIngredientInteractionRule('ibuprofen', 'warfarin')?.id === 'pair-warfarin-nsaid',
-        'Ibuprofen must match the NSAID class token against Warfarin'
+        ['pair-warfarin-nsaid','pair-warfarin-ibuprofen'].includes(findActiveIngredientInteractionRule('ibuprofen', 'warfarin')?.id || ''),
+        'Ibuprofen must match a Warfarin bleeding rule (specific or NSAID class)'
       );
       assertCondition(
         findActiveIngredientInteractionRule('escitalopram', 'linezolid')?.severity === 'severe',
@@ -735,6 +735,17 @@ export async function runAllSafetyEngineTests(): Promise<TestCaseResult[]> {
       );
     }
   );
+  // TEST 20: Trade-name / generic coverage beyond 119 core catalog
+  await runTest(20,'Trade names resolve to rules (Marevan+Aspocid, Xarelto+Klacid, Zoloft+Tramal, no duplicate rule ids)',()=>{
+    const ids=ACTIVE_INGREDIENT_INTERACTION_RULES.map(r=>r.id);
+    assertCondition(new Set(ids).size===ids.length,'Duplicate interaction rule ids remain');
+    const pairs=new Set(ACTIVE_INGREDIENT_INTERACTION_RULES.map(r=>[r.ingredientsA.slice().sort().join(','),r.ingredientsB.slice().sort().join(',')].sort().join('|')));
+    assertCondition(pairs.size===ids.length,'Duplicate unordered interaction pairs remain');
+    for(const [a,b,label] of [['Marevan 5mg','Aspocid 75mg','Marevan+Aspocid bleeding'],['Xarelto 20mg','Klacid 500mg','Xarelto+Klacid bleeding'],['Zoloft 50mg','Tramal 50mg','Zoloft+Tramal serotonin']] as const){
+      const report=evaluateMedicationSafety({medications:[a,b],healthProfile:{age:'50',allergies:[],medications:[]}});
+      assertCondition(report.groupedFindings.interactions.length>0,`${label} must emit interaction, got ${report.overallStatus}`);
+    }
+  });
 
   return results;
 }
