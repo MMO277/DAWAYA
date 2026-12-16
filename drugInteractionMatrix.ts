@@ -3382,3 +3382,77 @@ const BATCH_K_BLEED_RULES: DrugInteractionRule[] = [
 ];
 
 DRUG_INTERACTION_RULES.push(...BATCH_K_BLEED_RULES);
+
+/* Batch L — high-risk gaps: methotrexate/antifolate, thiopurine, thyroid
+ * absorption, phenytoin, digoxin/diuretic, warfarin/paracetamol.
+ * Sources are the MedlinePlus monographs named in each rule. */
+Object.assign(INGREDIENT_ALIASES, {
+  levothyroxine: ['levothyroxine', 'ليفوثيروكسين'],
+  azathioprine: ['azathioprine', 'ازاثيوبرين'],
+  mercaptopurine: ['mercaptopurine', 'ميركابتوبيورين'],
+  phenytoin: ['phenytoin', 'فينيتوين'],
+  isoniazid: ['isoniazid', 'ايزونيازيد'],
+});
+Object.assign(CLASS_MEMBERS, {
+  'class:thiopurine': ['azathioprine', 'mercaptopurine'],
+});
+Object.assign(INGREDIENT_ROUTE, {
+  levothyroxine: 'systemic', azathioprine: 'systemic', mercaptopurine: 'systemic',
+  phenytoin: 'systemic', isoniazid: 'systemic',
+});
+const BATCH_L_SOURCES = {
+  methotrexate: MEDLINE('MedlinePlus — Methotrexate: Drug interactions (trimethoprim-sulfamethoxazole)', 'https://medlineplus.gov/druginfo/meds/a682019.html'),
+  allopurinol: MEDLINE('MedlinePlus — Allopurinol: Drug interactions (azathioprine, mercaptopurine)', 'https://medlineplus.gov/druginfo/meds/a682673.html'),
+  levothyroxine: MEDLINE('MedlinePlus — Levothyroxine: Drug interactions (iron, calcium, PPIs)', 'https://medlineplus.gov/druginfo/meds/a682461.html'),
+  phenytoin: MEDLINE('MedlinePlus — Phenytoin: Drug interactions (isoniazid)', 'https://medlineplus.gov/druginfo/meds/a682022.html'),
+  digoxin: MEDLINE('MedlinePlus — Digoxin: Drug interactions (diuretics, potassium)', 'https://medlineplus.gov/druginfo/meds/a682301.html'),
+  warfarin: MEDLINE('MedlinePlus — Warfarin: Drug interactions (acetaminophen)', 'https://medlineplus.gov/druginfo/meds/a682277.html'),
+};
+const BATCH_L_RULES: DrugInteractionRule[] = [
+  batchIRule('methotrexate-cotrimoxazole', 'methotrexate', 'co-trimoxazole', 'severe',
+    { ar: 'خطر تثبيط نخاع العظم: ميثوتريكسات + كوتريموكسازول', en: 'Bone-marrow suppression risk: methotrexate + co-trimoxazole' },
+    { ar: 'الاتنين بيضادوا حمض الفوليك، والتريميثوبريم بيزود سمية الميثوتريكسات على نخاع العظم والدم، وممكن يعمل نقص حاد في كريات الدم وصفائحها.', en: 'Both are antifolates; trimethoprim increases methotrexate toxicity to bone marrow and blood, and can cause severe cytopenias.' },
+    { ar: 'تجنب الجمع؛ اختيار مضاد حيوي تاني بقرار طبيب، مع صورة دم لو حصل الجمع.', en: 'Avoid the combination; a prescriber should choose another antibiotic, with blood counts checked if combined.' },
+    BATCH_L_SOURCES.methotrexate),
+  batchIRule('allopurinol-thiopurine', 'allopurinol', 'class:thiopurine', 'severe',
+    { ar: 'خطر سمية نخاع: ألوبيورينول + أزاثيوبرين/ميركابتوبيورين', en: 'Marrow toxicity risk: allopurinol + azathioprine/mercaptopurine' },
+    { ar: 'الألوبيورينول بيمنع تكسير الأزاثيوبرين والميركابتوبيورين، فتركيزهم يعلى جدًا ويعمل تثبيط نخاع عظم خطير.', en: 'Allopurinol blocks breakdown of azathioprine and mercaptopurine, so their levels rise sharply and cause dangerous marrow suppression.' },
+    { ar: 'لو الجمع لازم، الطبيب بيقلل جرعة الثيوبيورين لحوالي الربع أو التلت ويراقب صورة الدم.', en: 'If combined, the prescriber reduces the thiopurine dose to about one-quarter to one-third and monitors blood counts.' },
+    BATCH_L_SOURCES.allopurinol),
+  batchIRule('levothyroxine-iron', 'levothyroxine', 'iron', 'moderate',
+    { ar: 'قلة امتصاص هرمون الغدة: ليفوثيروكسين + حديد', en: 'Reduced thyroid-hormone absorption: levothyroxine + iron' },
+    { ar: 'الحديد بيرتبط بالليفوثيروكسين في المعدة وبيقلل امتصاصه، فممكن أعراض قصور الغدة ترجع رغم ثبات الجرعة.', en: 'Iron binds levothyroxine in the gut and reduces its absorption, so hypothyroid symptoms can return despite a stable dose.' },
+    { ar: 'افصل بينهم 4 ساعات على الأقل، وخد الليفوثيروكسين على معدة فاضية في نفس المعاد كل يوم.', en: 'Separate by at least 4 hours and take levothyroxine on an empty stomach at the same time daily.' },
+    BATCH_L_SOURCES.levothyroxine),
+  batchIRule('levothyroxine-calcium', 'levothyroxine', 'calcium', 'moderate',
+    { ar: 'قلة امتصاص هرمون الغدة: ليفوثيروكسين + كالسيوم', en: 'Reduced thyroid-hormone absorption: levothyroxine + calcium' },
+    { ar: 'مكملات الكالسيوم بتقلل امتصاص الليفوثيروكسين لو اتاخدت في نفس الوقت.', en: 'Calcium supplements reduce levothyroxine absorption when taken at the same time.' },
+    { ar: 'افصل بينهم 4 ساعات على الأقل.', en: 'Separate by at least 4 hours.' },
+    BATCH_L_SOURCES.levothyroxine),
+  batchIRule('levothyroxine-ppi', 'levothyroxine', 'class:ppi', 'moderate',
+    { ar: 'قلة امتصاص هرمون الغدة: ليفوثيروكسين + مثبط حموضة PPI', en: 'Reduced thyroid-hormone absorption: levothyroxine + PPI' },
+    { ar: 'تقليل حموضة المعدة بمثبطات PPI ممكن يقلل امتصاص الليفوثيروكسين ويرفع TSH.', en: 'PPI acid suppression can reduce levothyroxine absorption and raise TSH.' },
+    { ar: 'متابعة TSH بعد بدء أو إيقاف الـPPI، وتعديل الجرعة بقرار الطبيب.', en: 'Check TSH after starting or stopping the PPI and adjust the dose with the prescriber.' },
+    BATCH_L_SOURCES.levothyroxine),
+  batchIRule('phenytoin-isoniazid', 'phenytoin', 'isoniazid', 'severe',
+    { ar: 'خطر تسمم فينيتوين: فينيتوين + أيزونيازيد', en: 'Phenytoin toxicity risk: phenytoin + isoniazid' },
+    { ar: 'الأيزونيازيد بيمنع تكسير الفينيتوين في الكبد، فتركيزه يعلى ويعمل ترنح وازدواج رؤية وتسمم عصبي.', en: 'Isoniazid inhibits hepatic phenytoin metabolism, raising levels and causing ataxia, double vision and neurotoxicity.' },
+    { ar: 'مراجعة الطبيب لقياس مستوى الفينيتوين وتقليل جرعته، ومتابعة علامات التسمم.', en: 'Prescriber review to measure phenytoin level and reduce the dose, watching for toxicity signs.' },
+    BATCH_L_SOURCES.phenytoin),
+  batchIRule('digoxin-loop-diuretic', 'digoxin', 'class:loop-diuretic', 'severe',
+    { ar: 'خطر اضطراب نظم: ديجوكسين + مدر عروة', en: 'Arrhythmia risk: digoxin + loop diuretic' },
+    { ar: 'مدرات العروة بتنزل البوتاسيوم والمغنيسيوم، ونقصهم بيخلي القلب حساس جدًا لسمية الديجوكسين واضطراب النظم.', en: 'Loop diuretics lower potassium and magnesium; low levels make the heart very sensitive to digoxin toxicity and arrhythmia.' },
+    { ar: 'متابعة البوتاسيوم والمغنيسيوم ووظائف الكلى، وتعويض النقص بقرار طبيب.', en: 'Monitor potassium, magnesium and renal function, and correct deficiencies with the prescriber.' },
+    BATCH_L_SOURCES.digoxin),
+  batchIRule('digoxin-thiazide', 'digoxin', 'class:thiazide', 'severe',
+    { ar: 'خطر اضطراب نظم: ديجوكسين + ثيازيد', en: 'Arrhythmia risk: digoxin + thiazide' },
+    { ar: 'الثيازيد بينزل البوتاسيوم، ونقصه بيزود حساسية القلب لسمية الديجوكسين واضطراب النظم.', en: 'Thiazides lower potassium, increasing cardiac sensitivity to digoxin toxicity and arrhythmia.' },
+    { ar: 'متابعة البوتاسيوم ووظائف الكلى بانتظام.', en: 'Monitor potassium and renal function regularly.' },
+    BATCH_L_SOURCES.digoxin),
+  batchIRule('warfarin-paracetamol', 'warfarin', 'paracetamol', 'moderate',
+    { ar: 'ارتفاع سيولة الدم: وارفارين + باراسيتامول منتظم', en: 'Raised INR: warfarin + regular paracetamol' },
+    { ar: 'الباراسيتامول بجرعات منتظمة عالية ممكن يرفع INR ويزود خطر النزيف مع الوارفارين.', en: 'Regular high-dose paracetamol can raise INR and increase bleeding risk with warfarin.' },
+    { ar: 'أقل جرعة فعالة لأقصر مدة، وقياس INR لو الاستخدام منتظم أكتر من كام يوم.', en: 'Lowest effective dose for the shortest time, and check INR if used regularly for more than a few days.' },
+    BATCH_L_SOURCES.warfarin),
+];
+DRUG_INTERACTION_RULES.push(...BATCH_L_RULES);
