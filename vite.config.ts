@@ -117,6 +117,9 @@ export default defineConfig({
  if (id.includes('react-router')) return 'vendor-router';
  if (id.includes('react')) return 'vendor-react';
  }
+ const shardMatch = id.match(/interactionsRulesShard(\d+)\.ts/);
+ if (shardMatch) return `interactions-rules-${shardMatch[1]}`;
+ if (id.includes('interactionsCore')) return 'interactions-core';
  if (id.includes('medicalMysteryData') || id.includes('nurseAcademyData') || id.includes('openWorldHospitalData')) return 'data-games';
 
 
