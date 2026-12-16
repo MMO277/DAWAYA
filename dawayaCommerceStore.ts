@@ -1757,3 +1757,47 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
     });
   };
 }
+
+/**
+ * Anti-spam limits shared by order chat and prescription threads.
+ * One message every 5 seconds, at most 20 messages per hour per conversation.
+ * Client-side guard only: it never logs message content, and the server rules
+ * remain the authority on who may read or write a conversation.
+ */
+export const MESSAGE_MIN_INTERVAL_MS = 5 * 1000;
+export const MESSAGE_HOURLY_LIMIT = 20;
+export const MESSAGE_HOURLY_WINDOW_MS = 60 * 60 * 1000;
+
+export interface MessageRateLimitResult {
+  allowed: boolean;
+  /** Seconds the customer must wait before sending again (0 when allowed). */
+  waitSeconds: number;
+  reason: 'interval' | 'hourly' | null;
+}
+
+export function checkMessageRateLimit(
+  ownMessageTimestamps: number[],
+  now = Date.now()
+): MessageRateLimitResult {
+  const stamps = (Array.isArray(ownMessageTimestamps) ? ownMessageTimestamps : [])
+    .filter((t) => typeof t === 'number' && Number.isFinite(t) && t <= now)
+    .sort((a, b) => a - b);
+  const last = stamps[stamps.length - 1];
+  if (last && now - last < MESSAGE_MIN_INTERVAL_MS) {
+    return {
+      allowed: false,
+      waitSeconds: Math.max(1, Math.ceil((MESSAGE_MIN_INTERVAL_MS - (now - last)) / 1000)),
+      reason: 'interval',
+    };
+  }
+  const inWindow = stamps.filter((t) => now - t < MESSAGE_HOURLY_WINDOW_MS);
+  if (inWindow.length >= MESSAGE_HOURLY_LIMIT) {
+    const oldest = inWindow[inWindow.length - MESSAGE_HOURLY_LIMIT];
+    return {
+      allowed: false,
+      waitSeconds: Math.max(1, Math.ceil((MESSAGE_HOURLY_WINDOW_MS - (now - oldest)) / 1000)),
+      reason: 'hourly',
+    };
+  }
+  return { allowed: true, waitSeconds: 0, reason: null };
+}
