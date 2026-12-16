@@ -437,7 +437,7 @@ export default function PartnerManagementCenter({
  )}
 
  <Link
- to="/partners"
+ to="/pharmacies"
  className="btn ghost"
  style={{ color: '#5eead4', borderColor: 'rgba(94, 234, 212, 0.4)'}}
  >

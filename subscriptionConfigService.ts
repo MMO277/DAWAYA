@@ -45,13 +45,13 @@ export const DEFAULT_SUBSCRIPTION_CATALOG: SubscriptionCatalogConfig = {
       accent: '#0f766e',
       isPaid: false,
       featuresAr: [
-        'البحث الفوري في 26,597 دواء مصري والبدائل الأرخص',
+        'البحث الفوري في 26,572 دواء مصري والبدائل الأرخص',
         'خريطة تحديد الألم التفاعلية وفاحص التداخلات أوفلاين',
         'ربط فرد واحد من العيلة مجاناً للتجربة في الرعاية العائلية',
         'منبّه الجرعات والجواز الصحي الرقمي (QR)',
       ],
       featuresEn: [
-        'Instant offline search across 26,597 Egyptian medicines',
+        'Instant offline search across 26,572 Egyptian medicines',
         'Interactive body pain mapper & offline interaction checker',
         'Link 1 family member free to try Family Care',
         'Smart dose reminders & Digital Health Passport (QR)',

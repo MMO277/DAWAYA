@@ -467,7 +467,7 @@ export default function PharmacyOwnerDashboard() {
  >
  {isAr ? 'تسجيل صيدلية جديدة بالشبكة': 'Register New Pharmacy'}
  </button>
- <Link to="/partners"className="btn small light">
+ <Link to="/pharmacies"className="btn small light">
  {isAr ? 'دليل الصيدليات العام': 'Public Pharmacy Directory'}
  </Link>
  </div>

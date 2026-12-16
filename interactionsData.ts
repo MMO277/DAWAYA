@@ -35,6 +35,28 @@ export interface AntibioticPairInteractionRule {
  source: Source;
 }
 
+/**
+ * Documented active-ingredient ↔ active-ingredient interaction rule.
+ * `ingredientsA` / `ingredientsB` hold canonical active-ingredient ids from
+ * `egyptianDrugDatabase.ts`, canonical target ids (e.g. `warfarin`, `aspirin`),
+ * or class tokens expanded by `expandIngredientTokens` (e.g. `nsaids`, `arb`).
+ * Every rule MUST carry a clinical `effect` and a documented `source`;
+ * a pair with no rule is unknown/incomplete — never "safe" (see
+ * `medicationSafetyEngine.ts` completeness handling).
+ */
+export interface ActiveIngredientInteractionRule {
+ id: string;
+ ingredientsA: string[];
+ ingredientsB: string[];
+ severity: 'severe'| 'moderate';
+ /** Headline clinical effect of the combination. */
+ effect: Bi;
+ mechanism: Bi;
+ management: Bi;
+ nursingTip: Bi;
+ source: Source;
+}
+
 export const INTERACTION_SOURCES: Record<string, Source> = {
  medlineplus_fda: {
  title: 'NIH MedlinePlus & FDA Clinical Pharmacology Drug Interactions',
@@ -56,6 +78,46 @@ export const INTERACTION_SOURCES: Record<string, Source> = {
  publisher: 'World Health Organization (WHO)',
  updated: '2025-12-01',
  accessed: '2026-10-14',
+ },
+ // FDA-approved prescribing information via DailyMed (NLM), checked 2026-12-16.
+ fda_warfarin_label: {
+ title: 'FDA Prescribing Information: Warfarin Sodium Tablets — Bleeding Risk & Drug Interactions (DailyMed)',
+ url: 'https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=388bfa49-f4f7-412a-80ff-d09442489e2b',
+ publisher: 'US FDA / National Library of Medicine (DailyMed)',
+ updated: '2022-04-01',
+ accessed: '2026-12-16',
+ },
+ fda_apixaban_label: {
+ title: 'FDA Prescribing Information: ELIQUIS (apixaban) — Bleeding (§5.2) & Anticoagulant/Antiplatelet Interactions (§7.3) (DailyMed)',
+ url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dbf07ee1-d09a-4d12-9812-58a76e96ef10',
+ publisher: 'US FDA / National Library of Medicine (DailyMed)',
+ updated: '2024-11-01',
+ accessed: '2026-12-16',
+ },
+ fda_clopidogrel_label: {
+ title: 'FDA Prescribing Information: Clopidogrel Tablets — CYP2C19 Inhibitors: Avoid Omeprazole/Esomeprazole (§5.1, §7.2) (DailyMed)',
+ url: 'https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c03a895c-2d74-4d7f-891f-b752ce409b68',
+ publisher: 'US FDA / National Library of Medicine (DailyMed)',
+ updated: '2025-10-01',
+ accessed: '2026-12-16',
+ },
+ fda_escitalopram_label: {
+ title: 'FDA Prescribing Information: Escitalopram Tablets — Serotonin Syndrome/MAOIs incl. Linezolid, Abnormal Bleeding (DailyMed)',
+ url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=25d450c1-932f-4f5e-b5f7-d3824d3c4efd&type=display',
+ publisher: 'US FDA / National Library of Medicine (DailyMed)',
+ accessed: '2026-12-16',
+ },
+ fda_levothyroxine_label: {
+ title: 'FDA Prescribing Information: Levothyroxine Sodium Tablets — Iron/Calcium/Antacids Decrease Absorption, Separate by 4 Hours (DailyMed)',
+ url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fca88c97-5cd4-4834-ba87-deb5bd637788',
+ publisher: 'US FDA / National Library of Medicine (DailyMed)',
+ accessed: '2026-12-16',
+ },
+ fda_nsaid_label: {
+ title: 'FDA Prescribing Information: Diclofenac Sodium (NSAID) — ACE Inhibitor/ARB/Beta-Blocker, Renal & Hyperkalemia Interactions (DailyMed)',
+ url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=d9698809-4887-4514-aa28-0066355ef908&type=display',
+ publisher: 'US FDA / National Library of Medicine (DailyMed)',
+ accessed: '2026-12-16',
  },
 };
 
@@ -102,8 +164,8 @@ export const TARGETS: InteractingItem[] = [
  {
  id: 'calcium_antacids',
  aliases: ['antacids'],
- keywordsAr: ['مضادات الحموضة', 'حموضة', 'كالسيوم', 'ماغنيسيوم', 'مغنيسيوم', 'مالوكس', 'جافيسكون', 'أنتودين', 'أوميبرازول', 'أوستيوكير', 'كالسيترون'],
- keywordsEn: ['antacid', 'antacids', 'maalox', 'gaviscon', 'calcium', 'magnesium', 'aluminum', 'osteocare', 'calcitron', 'omeprazole'],
+ keywordsAr: ['مضادات الحموضة', 'حموضة', 'كالسيوم', 'ماغنيسيوم', 'مغنيسيوم', 'مالوكس', 'جافيسكون', 'أنتودين', 'أوستيوكير', 'كالسيترون'],
+ keywordsEn: ['antacid', 'antacids', 'maalox', 'gaviscon', 'calcium', 'magnesium', 'aluminum', 'osteocare', 'calcitron'],
  name: { ar: 'مكملات الكالسيوم ومضادات الحموضة (الألومنيوم/المغنيسيوم)', en: 'Calcium Supplements & Aluminum/Magnesium Antacids'},
  category: 'supplement',
  icon: 'flaskConical',
@@ -172,6 +234,24 @@ export const TARGETS: InteractingItem[] = [
  name: { ar: 'باراسيتامول (خافض حرارة ومسكن آمن)', en: 'Paracetamol / Acetaminophen'},
  category: 'drug',
  icon: 'thermometer',
+ },
+ {
+ id: 'aspirin',
+ aliases: ['acetylsalicylic_acid', 'asa'],
+ keywordsAr: ['أسبرين', 'اسبرين', 'أسبيرين', 'ريفو', 'جوسبرين', 'أسيتيل ساليسيليك'],
+ keywordsEn: ['aspirin', 'acetylsalicylic', 'jusprin', 'rivo'],
+ name: { ar: 'أسبرين (مضاد لتجمع الصفائح / مسكن)', en: 'Aspirin (Antiplatelet / Analgesic)'},
+ category: 'drug',
+ icon: 'activity',
+ },
+ {
+ id: 'omeprazole',
+ aliases: ['ppi_omeprazole'],
+ keywordsAr: ['أوميبرازول', 'اوميبرازول', 'أوميز', 'هيبوسيك'],
+ keywordsEn: ['omeprazole', 'omez', 'hypo-sec'],
+ name: { ar: 'أوميبرازول (مثبط مضخة البروتون للحموضة)', en: 'Omeprazole (Proton Pump Inhibitor)'},
+ category: 'drug',
+ icon: 'flaskConical',
  },
 ];
 
@@ -604,6 +684,18 @@ export const RULES: InteractionRule[] = [
  },
 ];
 
+/**
+ * Systemic antibacterial/antiprotozoal ingredient ids only. Generic
+ * antibiotic class rules below must NOT fire for non-antibiotic catalog
+ * ingredients (e.g. paracetamol or bisoprolol + warfarin is not an
+ * "antibiotic + warfarin" interaction).
+ */
+const ANTIMICROBIAL_IDS = new Set(
+ ACTIVE_INGREDIENTS.filter(
+ (a) => a.category === 'antibacterial'|| a.category === 'antiprotozoal_antiparasitic'
+ ).map((a) => a.id)
+);
+
 const QUINOLONE_IDS = new Set(['ciprofloxacin', 'levofloxacin', 'moxifloxacin']);
 const TETRACYCLINE_IDS = new Set(['doxycycline']);
 const MACROLIDE_IDS = new Set(['azithromycin', 'clarithromycin', 'erythromycin']);
@@ -616,6 +708,433 @@ const PENICILLIN_IDS = new Set([
  'flucloxacillin',
  'penicillin-v-potassium',
 ]);
+
+/** Class/component tokens for catalog ingredients, used by pair-rule matching. */
+const INGREDIENT_CLASS_TOKENS: Record<string, string[]> = {
+ ibuprofen: ['nsaids'],
+ 'ibuprofen-pseudoephedrine': ['nsaids', 'pseudoephedrine'],
+ 'diclofenac-potassium': ['nsaids', 'diclofenac'],
+ 'diclofenac-sodium': ['nsaids', 'diclofenac'],
+ aceclofenac: ['nsaids'],
+ celecoxib: ['nsaids'],
+ rosuvastatin: ['statins'],
+ escitalopram: ['ssri'],
+ 'amlodipine-valsartan': ['amlodipine', 'valsartan', 'arb'],
+ 'sacubitril-valsartan': ['sacubitril', 'valsartan', 'arb'],
+};
+
+/**
+ * Expands an ingredient/target/free-text id to the token set pair rules match
+ * against. Exact catalog ingredient ids are trusted as-is (never re-resolved
+ * by substring, so `esomeprazole` is not misread as `omeprazole`/antacid).
+ */
+export function expandIngredientTokens(idOrText: string): Set<string> {
+ const clean = (idOrText || '').toLowerCase().trim();
+ const tokens = new Set<string>();
+ if (!clean) return tokens;
+ tokens.add(clean);
+ for (const t of INGREDIENT_CLASS_TOKENS[clean] || []) tokens.add(t);
+ if (!ACTIVE_INGREDIENTS.some((a) => a.id === clean)) {
+ const targetId = resolveTargetId(clean);
+ if (targetId) tokens.add(targetId);
+ }
+ return tokens;
+}
+
+const BLEEDING_MANAGEMENT: Bi = {
+ ar: 'لا تضف ولا توقف أياً منهما من نفسك؛ الجمع بينهما يكون فقط بقرار الطبيب المعالج (مثلاً بعد دعامة أو صمام) مع متابعة علامات النزيف. راجع الطبيب أو الصيدلي قبل الاستخدام، واطلب رعاية عاجلة عند نزيف لا يتوقف أو قيء دموي أو براز أسود.',
+ en: 'Do not add or stop either drug on your own; combined use is only by prescriber decision (e.g. after a stent or valve) with bleeding monitoring. Review with your physician or pharmacist before use, and seek urgent care for uncontrolled bleeding, vomiting blood, or black stools.',
+};
+const BLEEDING_NURSING: Bi = {
+ ar: 'إرشاد تمريضي: راقب الكدمات ونزيف اللثة والبول/البراز الدموي، واسأل المريض عن أي مسكنات أو مكملات إضافية تزيد السيولة.',
+ en: 'Nursing Alert: Monitor for bruising, gum bleeding, and blood in urine/stool; screen for extra analgesics or supplements that add bleeding risk.',
+};
+
+/**
+ * Documented active-ingredient pair rules beyond the antibiotic-centric
+ * rules above. Each rule names the active ingredients/classes, the clinical
+ * effect, and its source. Absence of a rule means the pair is unverified
+ * (incomplete check), never proven safe.
+ */
+export const ACTIVE_INGREDIENT_INTERACTION_RULES: ActiveIngredientInteractionRule[] = [
+ // --- Antithrombotic / bleeding combinations ---
+ {
+ id: 'pair-warfarin-aspirin',
+ ingredientsA: ['warfarin'],
+ ingredientsB: ['aspirin'],
+ severity: 'severe',
+ effect: { ar: 'تداخل خطير: الوارفارين + الأسبرين يضاعف خطر النزيف الكبير', en: 'Severe: Warfarin + Aspirin Markedly Increases Major Bleeding Risk'},
+ mechanism: { ar: 'الوارفارين يمنع عوامل التجلط المعتمدة على فيتامين K، والأسبرين يثبط تجمع الصفائح ويهيج بطانة المعدة، فيجتمع أثران مضادان للإرقاء ويرتفع خطر نزيف الجهاز الهضمي وغيره.', en: 'Warfarin blocks vitamin K-dependent clotting factors while aspirin inhibits platelet aggregation and injures gastric mucosa; the combined anti-hemostatic effect raises GI and other major bleeding risk.'},
+ management: BLEEDING_MANAGEMENT,
+ nursingTip: BLEEDING_NURSING,
+ source: INTERACTION_SOURCES.fda_warfarin_label,
+ },
+ {
+ id: 'pair-warfarin-nsaid',
+ ingredientsA: ['warfarin'],
+ ingredientsB: ['nsaids'],
+ severity: 'severe',
+ effect: { ar: 'تداخل خطير: الوارفارين + مسكنات NSAIDs يزيد خطر النزيف وقرحة المعدة', en: 'Severe: Warfarin + NSAIDs Increases Bleeding and GI Ulceration Risk'},
+ mechanism: { ar: 'مسكنات NSAIDs (إيبوبروفين، ديكلوفيناك، كيتوبروفين...) تثبط الصفائح وتضعف حماية بطانة المعدة وقد تغير INR، فتضاعف خطر النزيف مع الوارفارين.', en: 'NSAIDs inhibit platelets, weaken gastric mucosal protection, and may shift INR, synergistically increasing bleeding with warfarin.'},
+ management: { ar: 'تجنب مسكنات NSAIDs مع الوارفارين ما لم يوجه الطبيب بغير ذلك؛ الباراسيتامول بالجرعة المقررة هو البديل المعتاد للألم/الحرارة. لا توقف الوارفارين من نفسك.', en: 'Avoid NSAIDs with warfarin unless the prescriber directs otherwise; paracetamol at the prescribed dose is the usual pain/fever alternative. Do not stop warfarin on your own.'},
+ nursingTip: BLEEDING_NURSING,
+ source: INTERACTION_SOURCES.fda_warfarin_label,
+ },
+ {
+ id: 'pair-warfarin-clopidogrel',
+ ingredientsA: ['warfarin'],
+ ingredientsB: ['clopidogrel'],
+ severity: 'severe',
+ effect: { ar: 'تداخل خطير: الوارفارين + كلوبيدوجريل يضاعف خطر النزيف', en: 'Severe: Warfarin + Clopidogrel Markedly Increases Bleeding Risk'},
+ mechanism: { ar: 'مضاد تجلط (وارفارين) مع مضاد صفائح P2Y12 (كلوبيدوجريل) يضعفان الإرقاء من مسارين مختلفين فيرتفع خطر النزيف الكبير.', en: 'An anticoagulant plus a P2Y12 antiplatelet impair hemostasis by two pathways, raising major bleeding risk.'},
+ management: BLEEDING_MANAGEMENT,
+ nursingTip: BLEEDING_NURSING,
+ source: INTERACTION_SOURCES.fda_warfarin_label,
+ },
+ {
+ id: 'pair-warfarin-apixaban',
+ ingredientsA: ['warfarin'],
+ ingredientsB: ['apixaban'],
+ severity: 'severe',
+ effect: { ar: 'تداخل خطير: مضادا تجلط معاً (وارفارين + أبيكسابان) — خطر نزيف مضاعف', en: 'Severe: Two Anticoagulants Together (Warfarin + Apixaban) — Additive Bleeding'},
+ mechanism: { ar: 'الجمع بين مضادي تجلط فمويين لا يضيف حماية معتادة ويضاعف خطر النزيف؛ لا يكون إلا لفترة انتقال قصيرة مخططة طبياً عند التبديل بينهما.', en: 'Combining two oral anticoagulants adds no usual protection and multiplies bleeding risk; it is only for a short, medically planned switch-over period.'},
+ management: { ar: 'راجع الطبيب أو الصيدلي فوراً للتأكد أن الجمع مقصود كفترة انتقال عند التبديل، ولا توقف أياً منهما من نفسك حتى لا يحدث تجلط.', en: 'Check with your physician or pharmacist promptly that this is an intended switch-over; do not stop either drug on your own because of clotting risk.'},
+ nursingTip: BLEEDING_NURSING,
+ source: INTERACTION_SOURCES.fda_apixaban_label,
+ },
+ {
+ id: 'pair-warfarin-paracetamol',
+ ingredientsA: ['warfarin'],
+ ingredientsB: ['paracetamol'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: الباراسيتامول المنتظم بجرعات عالية قد يرفع سيولة الدم (INR) مع الوارفارين', en: 'Caution: Regular High-Dose Paracetamol May Raise INR with Warfarin'},
+ mechanism: { ar: 'الاستخدام المنتظم المطول للباراسيتامول بجرعات يومية عالية ارتبط بارتفاع INR لدى مرضى الوارفارين، بخلاف الجرعة العرضية المعتادة.', en: 'Sustained regular paracetamol at high daily doses has been associated with INR elevation in warfarin patients, unlike an occasional usual dose.'},
+ management: { ar: 'استخدم أقل جرعة فعالة لأقصر مدة دون تجاوز الحد اليومي، وأبلغ الطبيب لمتابعة INR إذا احتجت الباراسيتامول بانتظام عدة أيام.', en: 'Use the lowest effective dose for the shortest time without exceeding the daily limit, and inform your physician for INR monitoring if you need paracetamol regularly for several days.'},
+ nursingTip: { ar: 'إرشاد تمريضي: اسأل عن مستحضرات البرد المركبة المحتوية على باراسيتامول حتى لا تتكرر الجرعة دون انتباه.', en: 'Nursing Note: Screen combination cold products for hidden paracetamol to avoid unintended dose stacking.'},
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+ {
+ id: 'pair-warfarin-ssri',
+ ingredientsA: ['warfarin'],
+ ingredientsB: ['escitalopram'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: إسيتالوبرام (SSRI) + الوارفارين يزيد خطر النزيف', en: 'Caution: Escitalopram (SSRI) + Warfarin Increases Bleeding Risk'},
+ mechanism: { ar: 'مثبطات استرداد السيروتونين تقلل سيروتونين الصفائح فتضعف تجمعها، فيزيد خطر النزيف عند جمعها بمضاد تجلط.', en: 'SSRIs deplete platelet serotonin and impair aggregation, increasing bleeding risk when combined with an anticoagulant.'},
+ management: BLEEDING_MANAGEMENT,
+ nursingTip: BLEEDING_NURSING,
+ source: INTERACTION_SOURCES.fda_escitalopram_label,
+ },
+ {
+ id: 'pair-apixaban-aspirin',
+ ingredientsA: ['apixaban'],
+ ingredientsB: ['aspirin'],
+ severity: 'severe',
+ effect: { ar: 'تداخل خطير: أبيكسابان + أسبرين يزيد خطر النزيف الكبير', en: 'Severe: Apixaban + Aspirin Increases Major Bleeding Risk'},
+ mechanism: { ar: 'الأبيكسابان يثبط العامل Xa والأسبرين يثبط الصفائح؛ ووفق نشرة FDA ارتفع النزيف الكبير عند إضافة الأسبرين للأبيكسابان في دراسة ARISTOTLE.', en: 'Apixaban inhibits factor Xa and aspirin inhibits platelets; per the FDA label, adding aspirin to apixaban raised major bleeding in the ARISTOTLE trial.'},
+ management: BLEEDING_MANAGEMENT,
+ nursingTip: BLEEDING_NURSING,
+ source: INTERACTION_SOURCES.fda_apixaban_label,
+ },
+ {
+ id: 'pair-apixaban-nsaid',
+ ingredientsA: ['apixaban'],
+ ingredientsB: ['nsaids'],
+ severity: 'severe',
+ effect: { ar: 'تداخل خطير: أبيكسابان + مسكنات NSAIDs يزيد خطر النزيف', en: 'Severe: Apixaban + NSAIDs Increases Bleeding Risk'},
+ mechanism: { ar: 'مسكنات NSAIDs تضعف الصفائح وبطانة المعدة، والاستخدام المزمن لها مع الأبيكسابان يرفع خطر النزيف وفق نشرة FDA.', en: 'NSAIDs impair platelets and gastric mucosa; chronic NSAID use with apixaban increases bleeding risk per the FDA label.'},
+ management: { ar: 'تجنب مسكنات NSAIDs مع الأبيكسابان ما لم يوجه الطبيب بغير ذلك؛ اسأل الصيدلي عن بديل غير NSAID للألم.', en: 'Avoid NSAIDs with apixaban unless the prescriber directs otherwise; ask the pharmacist for a non-NSAID pain option.'},
+ nursingTip: BLEEDING_NURSING,
+ source: INTERACTION_SOURCES.fda_apixaban_label,
+ },
+ {
+ id: 'pair-apixaban-clopidogrel',
+ ingredientsA: ['apixaban'],
+ ingredientsB: ['clopidogrel'],
+ severity: 'severe',
+ effect: { ar: 'تداخل خطير: أبيكسابان + كلوبيدوجريل يضاعف خطر النزيف', en: 'Severe: Apixaban + Clopidogrel Markedly Increases Bleeding Risk'},
+ mechanism: { ar: 'مضاد تجلط مع مضاد صفائح يضعفان الإرقاء من مسارين، فيرتفع خطر النزيف الكبير خاصة بعد الدعامات إذا لم تكن الخطة والمدة محددتين طبياً.', en: 'Anticoagulant plus antiplatelet therapy impairs hemostasis by two pathways, raising major bleeding risk unless the plan and duration are prescriber-defined.'},
+ management: BLEEDING_MANAGEMENT,
+ nursingTip: BLEEDING_NURSING,
+ source: INTERACTION_SOURCES.fda_apixaban_label,
+ },
+ {
+ id: 'pair-apixaban-ssri',
+ ingredientsA: ['apixaban'],
+ ingredientsB: ['escitalopram'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: إسيتالوبرام (SSRI) + أبيكسابان يزيد خطر النزيف', en: 'Caution: Escitalopram (SSRI) + Apixaban Increases Bleeding Risk'},
+ mechanism: { ar: 'نشرة FDA للأبيكسابان تدرج SSRIs ضمن الأدوية المؤثرة في الإرقاء التي تزيد خطر النزيف عند جمعها به.', en: 'The FDA apixaban label lists SSRIs among hemostasis-affecting drugs that increase bleeding risk when combined with it.'},
+ management: BLEEDING_MANAGEMENT,
+ nursingTip: BLEEDING_NURSING,
+ source: INTERACTION_SOURCES.fda_apixaban_label,
+ },
+ {
+ id: 'pair-clopidogrel-ppi',
+ ingredientsA: ['clopidogrel'],
+ ingredientsB: ['esomeprazole', 'omeprazole'],
+ severity: 'severe',
+ effect: { ar: 'تداخل خطير: أوميبرازول/إيزوميبرازول يضعف مفعول كلوبيدوجريل المضاد للصفائح', en: 'Severe: Omeprazole/Esomeprazole Reduces Clopidogrel Antiplatelet Effect'},
+ mechanism: { ar: 'الكلوبيدوجريل يحتاج إنزيم CYP2C19 ليتحول لصورته الفعالة، والأوميبرازول/الإيزوميبرازول يثبطانه فيقل تثبيط الصفائح ويرتفع خطر التجلط خاصة بعد الدعامة.', en: 'Clopidogrel needs CYP2C19 activation; omeprazole/esomeprazole inhibit it, reducing platelet inhibition and raising thrombotic risk, especially after a stent.'},
+ management: { ar: 'نشرة FDA تنصح بتجنب الجمع؛ لا توقف الكلوبيدوجريل أبداً من نفسك، وراجع الطبيب/الصيدلي لاختيار بديل لحماية المعدة أقل تأثيراً (مثل بانتوبرازول عند ملاءمته طبياً).', en: 'The FDA label advises avoiding the combination; never stop clopidogrel on your own — ask your physician/pharmacist about a less-interacting gastroprotective alternative (e.g. pantoprazole when clinically suitable).'},
+ nursingTip: { ar: 'إرشاد تمريضي: راجع أدوية الحموضة لدى مرضى الدعامات بدقة، فهذا تداخل شائع وسهل الفوات.', en: 'Nursing Alert: Carefully review acid-suppression therapy in stent patients; this interaction is common and easily missed.'},
+ source: INTERACTION_SOURCES.fda_clopidogrel_label,
+ },
+ {
+ id: 'pair-clopidogrel-nsaid',
+ ingredientsA: ['clopidogrel'],
+ ingredientsB: ['nsaids'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: كلوبيدوجريل + مسكنات NSAIDs يزيد خطر نزيف الجهاز الهضمي', en: 'Caution: Clopidogrel + NSAIDs Increases GI Bleeding Risk'},
+ mechanism: { ar: 'تثبيط الصفائح بالكلوبيدوجريل مع إضعاف NSAIDs لبطانة المعدة يرفع خطر القرحة والنزيف الهضمي.', en: 'Platelet inhibition from clopidogrel plus NSAID gastric mucosal injury raises ulcer and GI bleeding risk.'},
+ management: { ar: 'تجنب مسكنات NSAIDs ما لم يوجه الطبيب بغير ذلك، واسأل الصيدلي عن بديل للألم؛ لا توقف الكلوبيدوجريل من نفسك.', en: 'Avoid NSAIDs unless the prescriber directs otherwise and ask the pharmacist for a pain alternative; do not stop clopidogrel on your own.'},
+ nursingTip: BLEEDING_NURSING,
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+ {
+ id: 'pair-clopidogrel-aspirin',
+ ingredientsA: ['clopidogrel'],
+ ingredientsB: ['aspirin'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: كلوبيدوجريل + أسبرين (علاج مزدوج للصفائح) يزيد خطر النزيف', en: 'Caution: Clopidogrel + Aspirin (Dual Antiplatelet Therapy) Increases Bleeding Risk'},
+ mechanism: { ar: 'مضادا صفائح بآليتين مختلفتين؛ الجمع مقصود غالباً لفترة محددة بعد الدعامة أو الجلطة، لكنه يرفع خطر النزيف طوال مدته.', en: 'Two antiplatelets with different mechanisms; the combination is often intentional for a defined period after a stent or heart attack, but bleeding risk is higher throughout.'},
+ management: { ar: 'لا توقف أياً منهما قبل انتهاء المدة التي حددها طبيب القلب حتى لو حدث كدمات بسيطة؛ راجعه عند أي نزيف أو قبل أي إجراء/خلع أسنان.', en: 'Do not stop either drug before the cardiologist-defined duration ends, even for minor bruising; check with them for any bleeding or before procedures/dental extraction.'},
+ nursingTip: BLEEDING_NURSING,
+ source: INTERACTION_SOURCES.fda_clopidogrel_label,
+ },
+ {
+ id: 'pair-ssri-antiplatelet-nsaid',
+ ingredientsA: ['escitalopram'],
+ ingredientsB: ['nsaids', 'aspirin'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: إسيتالوبرام (SSRI) + أسبرين/مسكنات NSAIDs يزيد خطر نزيف الجهاز الهضمي', en: 'Caution: Escitalopram (SSRI) + Aspirin/NSAIDs Increases GI Bleeding Risk'},
+ mechanism: { ar: 'إضعاف SSRI لوظيفة الصفائح يجتمع مع تأثير الأسبرين/NSAIDs على الصفائح وبطانة المعدة فيرتفع خطر النزيف الهضمي.', en: 'SSRI platelet dysfunction combines with aspirin/NSAID platelet and gastric effects, raising GI bleeding risk.'},
+ management: { ar: 'راجع الطبيب أو الصيدلي قبل الجمع المنتظم، وفكّر معه في بديل للألم أو حماية للمعدة عند الحاجة؛ اطلب رعاية عاجلة عند قيء دموي أو براز أسود.', en: 'Review regular combined use with your physician or pharmacist, including a pain alternative or gastroprotection if needed; seek urgent care for vomiting blood or black stools.'},
+ nursingTip: BLEEDING_NURSING,
+ source: INTERACTION_SOURCES.fda_escitalopram_label,
+ },
+ {
+ id: 'pair-dexamethasone-nsaid',
+ ingredientsA: ['dexamethasone'],
+ ingredientsB: ['nsaids', 'aspirin'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: ديكساميثازون (كورتيزون) + أسبرين/مسكنات NSAIDs يزيد خطر قرحة ونزيف المعدة', en: 'Caution: Dexamethasone (Corticosteroid) + Aspirin/NSAIDs Increases GI Ulcer/Bleeding Risk'},
+ mechanism: { ar: 'الكورتيزونات تضعف التئام بطانة المعدة وNSAIDs تضعف حمايتها، فيجتمع خطران على الجهاز الهضمي.', en: 'Corticosteroids impair gastric mucosal healing while NSAIDs weaken its protection, combining GI risks.'},
+ management: { ar: 'تجنب الجمع ما لم يوجه الطبيب بغير ذلك مع حماية للمعدة عند الحاجة، ولا توقف الكورتيزون فجأة من نفسك.', en: 'Avoid the combination unless the prescriber directs otherwise with gastroprotection if needed, and do not stop the corticosteroid abruptly on your own.'},
+ nursingTip: { ar: 'إرشاد تمريضي: راقب ألم المعدة والبراز الأسود خاصة لدى كبار السن ومرضى القرحة السابقين.', en: 'Nursing Note: Monitor for stomach pain and black stools, especially in older patients and those with prior ulcers.'},
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+ // --- Serotonin syndrome / QT / CNS ---
+ {
+ id: 'pair-linezolid-ssri',
+ ingredientsA: ['linezolid'],
+ ingredientsB: ['escitalopram'],
+ severity: 'severe',
+ effect: { ar: 'تداخل خطير ممنوع: لينيزوليد + إسيتالوبرام قد يسبب متلازمة السيروتونين', en: 'Severe/Contraindicated: Linezolid + Escitalopram May Cause Serotonin Syndrome'},
+ mechanism: { ar: 'اللينيزوليد مثبط عكوس لإنزيم MAO، وجمعه بـ SSRI يرفع السيروتونين بشدة؛ نشرة FDA للإسيتالوبرام تمنع بدءه أثناء العلاج باللينيزوليد.', en: 'Linezolid is a reversible MAO inhibitor; combining it with an SSRI can sharply raise serotonin. The FDA escitalopram label contraindicates starting escitalopram during linezolid treatment.'},
+ management: { ar: 'راجع الطبيب المعالج أو الصيدلي فوراً قبل الجمع؛ لا توقف مضاد الاكتئاب أو المضاد الحيوي من نفسك دون خطة طبية، واطلب رعاية عاجلة عند هياج/رعشة/تيبس عضلي/حرارة عالية/تعرق شديد.', en: 'Review with the prescriber or pharmacist urgently before combining; do not stop either drug without a medical plan, and seek urgent care for agitation, tremor, muscle rigidity, high fever, or heavy sweating.'},
+ nursingTip: { ar: 'إرشاد تمريضي: اسأل كل مريض لينيزوليد عن مضادات الاكتئاب، وراقب علامات متلازمة السيروتونين.', en: 'Nursing Alert: Screen every linezolid patient for antidepressants and monitor for serotonin syndrome signs.'},
+ source: INTERACTION_SOURCES.fda_escitalopram_label,
+ },
+ {
+ id: 'pair-linezolid-tca',
+ ingredientsA: ['linezolid'],
+ ingredientsB: ['clomipramine'],
+ severity: 'severe',
+ effect: { ar: 'تداخل خطير: لينيزوليد + كلوميبرامين قد يسبب متلازمة السيروتونين وارتفاع الضغط', en: 'Severe: Linezolid + Clomipramine May Cause Serotonin Syndrome and Hypertension'},
+ mechanism: { ar: 'تثبيط MAO باللينيزوليد مع مضاد اكتئاب ثلاثي سيروتونيني (كلوميبرامين) يرفع السيروتونين والنورأدرينالين بشكل خطير.', en: 'MAO inhibition by linezolid plus a serotonergic tricyclic (clomipramine) dangerously raises serotonin and noradrenaline.'},
+ management: { ar: 'راجع الطبيب المعالج أو الصيدلي فوراً قبل الجمع ولا توقف أياً منهما دون خطة طبية؛ اطلب رعاية عاجلة عند هياج/تيبس/حرارة عالية أو صداع شديد.', en: 'Review urgently with the prescriber or pharmacist before combining and do not stop either drug without a medical plan; seek urgent care for agitation, rigidity, high fever, or severe headache.'},
+ nursingTip: { ar: 'إرشاد تمريضي: راجع قائمة أدوية الاكتئاب والقلق قبل أول جرعة لينيزوليد.', en: 'Nursing Alert: Review antidepressant/anxiolytic medication lists before the first linezolid dose.'},
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+ {
+ id: 'pair-ssri-tca',
+ ingredientsA: ['escitalopram'],
+ ingredientsB: ['clomipramine'],
+ severity: 'severe',
+ effect: { ar: 'تداخل خطير: إسيتالوبرام + كلوميبرامين يزيد خطر متلازمة السيروتونين واضطراب نظم القلب', en: 'Severe: Escitalopram + Clomipramine Increases Serotonin Syndrome and Arrhythmia Risk'},
+ mechanism: { ar: 'دواءان سيروتونينيان معاً يرفعان خطر متلازمة السيروتونين، وكلاهما قد يطيل فترة QT فيزيد خطر اضطراب النظم.', en: 'Two serotonergic agents raise serotonin syndrome risk, and both can prolong QT, adding arrhythmia risk.'},
+ management: { ar: 'الجمع يكون فقط بإشراف طبيب نفسي متخصص؛ لا تبدأ أو توقف أياً منهما من نفسك، واطلب رعاية عاجلة عند هياج/رعشة/تيبس/حرارة أو خفقان/إغماء.', en: 'Combined use only under specialist psychiatric supervision; do not start or stop either drug on your own, and seek urgent care for agitation, tremor, rigidity, fever, palpitations, or fainting.'},
+ nursingTip: { ar: 'إرشاد تمريضي: راقب النبض وضغط الدم وعلامات السيروتونين عند أي تغيير جرعة.', en: 'Nursing Note: Monitor pulse, blood pressure, and serotonin signs at any dose change.'},
+ source: INTERACTION_SOURCES.fda_escitalopram_label,
+ },
+ {
+ id: 'pair-qt-antibiotic-antidepressant',
+ ingredientsA: ['ciprofloxacin', 'levofloxacin', 'moxifloxacin', 'azithromycin', 'clarithromycin', 'erythromycin'],
+ ingredientsB: ['escitalopram', 'clomipramine'],
+ severity: 'severe',
+ effect: { ar: 'تداخل خطير: مضاد حيوي مطيل لـ QT + إسيتالوبرام/كلوميبرامين يزيد خطر اضطراب نظم القلب', en: 'Severe: QT-Prolonging Antibiotic + Escitalopram/Clomipramine Increases Arrhythmia Risk'},
+ mechanism: { ar: 'الفلوروكينولونات والماكروليدات تطيل فترة QT، وجمعها بمضاد اكتئاب مطيل لـ QT يجمع التأثير على كهربية القلب خاصة مع نقص البوتاسيوم/المغنيسيوم أو مرض قلبي.', en: 'Fluoroquinolones and macrolides prolong QT; combining them with a QT-prolonging antidepressant adds cardiac repolarization risk, especially with low potassium/magnesium or heart disease.'},
+ management: { ar: 'راجع الطبيب أو الصيدلي قبل الجمع لتقييم بديل مضاد حيوي وتخطيط القلب والأملاح عند الحاجة؛ اطلب رعاية عاجلة عند خفقان أو إغماء.', en: 'Review with your physician or pharmacist before combining for an alternative antibiotic and ECG/electrolyte assessment if needed; seek urgent care for palpitations or fainting.'},
+ nursingTip: { ar: 'إرشاد تمريضي: اسأل عن تاريخ إطالة QT أو إغماء، وراجع مدرات البول المسببة لنقص البوتاسيوم.', en: 'Nursing Alert: Ask about QT prolongation or syncope history and review potassium-wasting diuretics.'},
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+ {
+ id: 'pair-pregabalin-alcohol',
+ ingredientsA: ['pregabalin'],
+ ingredientsB: ['alcohol'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: بريجابالين + الكحول يضاعف النعاس وضعف التركيز والتنفس', en: 'Caution: Pregabalin + Alcohol Adds Sedation and Impairs Concentration/Breathing'},
+ mechanism: { ar: 'كلاهما مثبط للجهاز العصبي المركزي، فيجتمع النعاس والدوخة وبطء ردود الفعل وخطر تثبيط التنفس خاصة بجرعات عالية.', en: 'Both depress the central nervous system, combining sleepiness, dizziness, slowed reactions, and respiratory depression risk at higher doses.'},
+ management: { ar: 'تجنب الكحول أثناء العلاج بالبريجابالين، ولا تقُد إذا شعرت بالنعاس، ولا توقف البريجابالين فجأة من نفسك.', en: 'Avoid alcohol during pregabalin treatment, do not drive if sleepy, and do not stop pregabalin abruptly on your own.'},
+ nursingTip: { ar: 'إرشاد تمريضي: اسأل عن المنومات والمسكنات الأفيونية المرافقة التي تزيد التثبيط العصبي.', en: 'Nursing Note: Screen for co-prescribed sedatives/opioids that add CNS depression.'},
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+ // --- Blood pressure / renal / metabolic ---
+ {
+ id: 'pair-pseudoephedrine-antihypertensive',
+ ingredientsA: ['ibuprofen-pseudoephedrine', 'pseudoephedrine'],
+ ingredientsB: ['bisoprolol', 'amlodipine-valsartan', 'sacubitril-valsartan'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: سودوإفيدرين (في أدوية البرد) قد يرفع ضغط الدم ويعارض أدوية الضغط', en: 'Caution: Pseudoephedrine (in Cold Medicines) May Raise Blood Pressure and Oppose Antihypertensives'},
+ mechanism: { ar: 'السودوإفيدرين منبه أدرينالي يقبض الأوعية ويرفع الضغط والنبض، فيضعف ضبط الضغط لدى مرضى ارتفاع الضغط والقلب.', en: 'Pseudoephedrine is an adrenergic stimulant that constricts vessels and raises blood pressure/pulse, undermining blood-pressure control.'},
+ management: { ar: 'اسأل الصيدلي قبل استخدام أدوية برد محتوية على سودوإفيدرين إذا كنت مريض ضغط/قلب، وراقب ضغطك أثناء الاستخدام القصير.', en: 'Ask the pharmacist before using pseudoephedrine cold medicines if you have hypertension/heart disease, and monitor your blood pressure during short-term use.'},
+ nursingTip: { ar: 'إرشاد تمريضي: اقرأ مكونات أدوية البرد المركبة؛ كثير منها يخفي سودوإفيدرين ومسكناً معاً.', en: 'Nursing Note: Read combination cold-product ingredients; many hide both pseudoephedrine and an analgesic.'},
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+ {
+ id: 'pair-nsaid-antihypertensive',
+ ingredientsA: ['nsaids'],
+ ingredientsB: ['amlodipine-valsartan', 'sacubitril-valsartan', 'bisoprolol'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: مسكنات NSAIDs قد تضعف مفعول أدوية الضغط وتجهد الكلى وترفع البوتاسيوم', en: 'Caution: NSAIDs May Blunt Antihypertensives, Strain Kidneys, and Raise Potassium'},
+ mechanism: { ar: 'وفق نشرة FDA للـ NSAIDs: قد تقلل مفعول حاصرات ARB وحاصرات بيتا، ومع ARB لدى كبار السن أو ناقصي السوائل أو مرضى الكلى قد تتدهور وظائف الكلى ويرتفع البوتاسيوم.', en: 'Per the FDA NSAID label: NSAIDs may diminish ARB and beta-blocker effect, and with an ARB in elderly, volume-depleted, or renal-impaired patients may worsen renal function and raise potassium.'},
+ management: { ar: 'استخدم أقل جرعة لأقصر مدة بعد مراجعة الطبيب/الصيدلي، وراقب ضغط الدم، واطلب تحليل وظائف كلى وبوتاسيوم عند الاستخدام المنتظم أو وجود مرض كلوي.', en: 'Use the lowest dose for the shortest time after physician/pharmacist review, monitor blood pressure, and request kidney function/potassium tests with regular use or kidney disease.'},
+ nursingTip: { ar: 'إرشاد تمريضي: انتبه للجفاف وقلة البول وتورم القدمين أثناء الجمع، خاصة لدى كبار السن.', en: 'Nursing Note: Watch for dehydration, reduced urine, and ankle swelling during combined use, especially in older patients.'},
+ source: INTERACTION_SOURCES.fda_nsaid_label,
+ },
+ {
+ id: 'pair-cotrimoxazole-arb',
+ ingredientsA: ['co-trimoxazole'],
+ ingredientsB: ['amlodipine-valsartan', 'sacubitril-valsartan'],
+ severity: 'severe',
+ effect: { ar: 'تداخل خطير: كوتريموكسازول + حاصر ARB يرفع خطر ارتفاع بوتاسيوم الدم', en: 'Severe: Co-trimoxazole + ARB Raises Hyperkalemia Risk'},
+ mechanism: { ar: 'التريميثوبريم يقلل إخراج البوتاسيوم من الكلى وحاصرات ARB تقلله أيضاً، فيرتفع بوتاسيوم الدم وقد يضطرب نظم القلب خاصة لدى كبار السن ومرضى الكلى.', en: 'Trimethoprim reduces renal potassium excretion and ARBs do the same, raising serum potassium and arrhythmia risk, especially in older or renal-impaired patients.'},
+ management: { ar: 'راجع الطبيب أو الصيدلي قبل الجمع لبحث بديل مضاد حيوي أو متابعة بوتاسيوم ووظائف كلى قريبة؛ لا توقف دواء الضغط من نفسك.', en: 'Review with your physician or pharmacist before combining for an alternative antibiotic or close potassium/kidney monitoring; do not stop the blood-pressure drug on your own.'},
+ nursingTip: { ar: 'إرشاد تمريضي: اسأل عن مكملات البوتاسيوم وبدائل الملح (كلوريد البوتاسيوم) المرافقة.', en: 'Nursing Alert: Screen for potassium supplements and potassium-based salt substitutes.'},
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+ {
+ id: 'pair-bisoprolol-salbutamol',
+ ingredientsA: ['bisoprolol'],
+ ingredientsB: ['salbutamol'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: بيسوبرولول (حاصر بيتا) قد يضعف استجابة موسع الشعب سالبوتامول', en: 'Caution: Bisoprolol (Beta-Blocker) May Blunt Salbutamol Bronchodilator Response'},
+ mechanism: { ar: 'حاصرات بيتا تعارض مستقبلات بيتا-2 التي يعمل عليها السالبوتامول؛ البيسوبرولول انتقائي لبيتا-1 نسبياً لكن الحذر واجب خاصة في الربو.', en: 'Beta-blockers oppose the beta-2 receptors salbutamol acts on; bisoprolol is relatively beta-1 selective, but caution is needed, especially in asthma.'},
+ management: { ar: 'لا توقف أياً منهما من نفسك؛ أبلغ طبيب القلب/الصدر إذا زاد استخدام بخاخ السالبوتامول أو ضاق النفس بعد بدء حاصر البيتا.', en: 'Do not stop either drug on your own; tell your cardiologist/chest physician if salbutamol use increases or breathing worsens after starting the beta-blocker.'},
+ nursingTip: { ar: 'إرشاد تمريضي: تابع عدد مرات استخدام البخاخ الإسعافي كمؤشر مبكر لتدهور ضبط الربو.', en: 'Nursing Note: Track rescue-inhaler frequency as an early marker of worsening asthma control.'},
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+ {
+ id: 'pair-bisoprolol-insulin',
+ ingredientsA: ['bisoprolol'],
+ ingredientsB: ['insulin-glargine'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: بيسوبرولول قد يخفي علامات هبوط السكر (رعشة وخفقان) مع الأنسولين', en: 'Caution: Bisoprolol May Mask Hypoglycemia Warning Signs (Tremor/Palpitations) with Insulin'},
+ mechanism: { ar: 'حاصرات بيتا تخفف استجابة الأدرينالين لهبوط السكر، فتختفي الرعشة والخفقان كإنذار مبكر ويبقى التعرق غالباً.', en: 'Beta-blockers blunt the adrenaline response to low glucose, masking tremor/palpitations as early warnings while sweating often remains.'},
+ management: { ar: 'راقب سكر الدم بانتظام ولا تعتمد على الرعشة/الخفقان وحدهما؛ احمل مصدر سكر سريع وراجع الطبيب عند تكرار الهبوط.', en: 'Monitor blood glucose regularly and do not rely on tremor/palpitations alone; carry fast-acting sugar and review recurrent lows with your physician.'},
+ nursingTip: { ar: 'إرشاد تمريضي: علّم المريض أن التعرق والجوع والتشوش قد تكون العلامات الباقية للهبوط.', en: 'Nursing Education: Teach that sweating, hunger, and confusion may be the remaining low-glucose signs.'},
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+ {
+ id: 'pair-macrolide-amlodipine',
+ ingredientsA: ['clarithromycin', 'erythromycin'],
+ ingredientsB: ['amlodipine-valsartan'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: كلاريثرومايسين/إريثرومايسين قد يرفع مستوى أملوديبين ويسبب هبوط ضغط وإجهاداً كلوياً', en: 'Caution: Clarithromycin/Erythromycin May Raise Amlodipine Levels, Causing Hypotension and Kidney Strain'},
+ mechanism: { ar: 'الماكروليدات القوية تثبط CYP3A4 المسؤول عن تكسير الأملوديبين، فيرتفع تركيزه وينخفض ضغط الدم أكثر من المقصود.', en: 'Strong macrolides inhibit CYP3A4 amlodipine metabolism, raising its levels and lowering blood pressure more than intended.'},
+ management: { ar: 'راجع الطبيب أو الصيدلي قبل الجمع لبحث مضاد حيوي بديل أو متابعة ضغط الدم ووظائف الكلى أثناء الكورس.', en: 'Review with your physician or pharmacist before combining for an alternative antibiotic or blood-pressure/kidney monitoring during the course.'},
+ nursingTip: { ar: 'إرشاد تمريضي: راقب الدوخة عند الوقوف وتورم القدمين وكمية البول أثناء كورس المضاد.', en: 'Nursing Note: Monitor standing dizziness, ankle swelling, and urine output during the antibiotic course.'},
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+ {
+ id: 'pair-tamsulosin-antihypertensive',
+ ingredientsA: ['tamsulosin'],
+ ingredientsB: ['amlodipine-valsartan', 'sacubitril-valsartan', 'bisoprolol'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: تامسولوسين + أدوية خفض الضغط قد يسبب هبوط ضغط عند الوقوف ودوخة', en: 'Caution: Tamsulosin + Blood-Pressure Drugs May Cause Postural Hypotension and Dizziness'},
+ mechanism: { ar: 'التامسولوسين يرخي العضلات الملساء الوعائية (حاصر ألفا) فيجتمع أثره الخافض للضغط مع أدوية الضغط خاصة في الأيام الأولى أو عند زيادة الجرعة.', en: 'Tamsulosin relaxes vascular smooth muscle (alpha-blockade), adding to antihypertensive effect especially in the first days or after dose increases.'},
+ management: { ar: 'انهض ببطء من الجلوس/النوم، وتجنب القيادة عند الدوخة، وراجع الطبيب إذا تكرر الهبوط أو حدث إغماء.', en: 'Rise slowly from sitting/lying, avoid driving when dizzy, and review with your physician if drops recur or fainting occurs.'},
+ nursingTip: { ar: 'إرشاد تمريضي: قس الضغط واقفاً وجالساً عند بدء التامسولوسين لدى كبار السن.', en: 'Nursing Note: Measure lying/standing blood pressure when starting tamsulosin in older patients.'},
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+ {
+ id: 'pair-dexamethasone-antidiabetic',
+ ingredientsA: ['dexamethasone'],
+ ingredientsB: ['insulin-glargine', 'metformin', 'empagliflozin', 'semaglutide', 'tirzepatide'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: ديكساميثازون (كورتيزون) يرفع سكر الدم ويضعف ضبط أدوية السكري', en: 'Caution: Dexamethasone (Corticosteroid) Raises Blood Glucose and Weakens Diabetes Control'},
+ mechanism: { ar: 'الكورتيزونات تزيد إنتاج الكبد للجلوكوز ومقاومة الأنسولين، فيرتفع السكر أثناء الكورس وقد ينخفض بعد إيقافه.', en: 'Corticosteroids increase hepatic glucose output and insulin resistance, raising glucose during the course with a fall after stopping.'},
+ management: { ar: 'راقب سكر الدم بوتيرة أعلى أثناء الكورس وبعده، وراجع الطبيب لضبط جرعات السكري مؤقتاً؛ لا توقف الكورتيزون فجأة من نفسك.', en: 'Monitor glucose more often during and after the course and review temporary diabetes-dose adjustment with your physician; do not stop the corticosteroid abruptly on your own.'},
+ nursingTip: { ar: 'إرشاد تمريضي: اسأل عن أعراض ارتفاع السكر (عطش، تبول كثير) خاصة مع جرعات كورتيزون عالية.', en: 'Nursing Note: Ask about high-glucose symptoms (thirst, frequent urination), especially at high steroid doses.'},
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+ {
+ id: 'pair-glp1-insulin',
+ ingredientsA: ['semaglutide', 'tirzepatide'],
+ ingredientsB: ['insulin-glargine'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: سيماجلوتايد/تيرزيباتايد + الأنسولين يزيد خطر هبوط السكر', en: 'Caution: Semaglutide/Tirzepatide + Insulin Increases Hypoglycemia Risk'},
+ mechanism: { ar: 'أدوية GLP-1 تحسن ضبط السكر وتقلل الشهية والوزن، فتصبح جرعة الأنسولين السابقة أعلى من الحاجة ما لم تُراجع.', en: 'GLP-1 agents improve glucose control and reduce appetite/weight, so the previous insulin dose may become excessive unless reviewed.'},
+ management: { ar: 'راقب سكر الدم عند البدء أو زيادة الجرعة، وراجع الطبيب بشأن خفض جرعة الأنسولين عند الحاجة؛ احمل مصدر سكر سريع.', en: 'Monitor glucose at initiation and dose increases and review insulin dose reduction with your physician if needed; carry fast-acting sugar.'},
+ nursingTip: { ar: 'إرشاد تمريضي: علّم المريض علامات الهبوط وخطوات علاجه السريع قبل أول جرعة.', en: 'Nursing Education: Teach hypoglycemia signs and fast-treatment steps before the first dose.'},
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+ {
+ id: 'pair-metformin-alcohol',
+ ingredientsA: ['metformin'],
+ ingredientsB: ['alcohol'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: ميتفورمين + الكحول يزيد خطر الحماض اللبني وهبوط السكر', en: 'Caution: Metformin + Alcohol Increases Lactic Acidosis and Hypoglycemia Risk'},
+ mechanism: { ar: 'الكحول يثبط إنتاج الكبد للجلوكوز ويزيد تراكم اللاكتات، فيرتفع خطر الحماض اللبني النادر والخطير مع الميتفورمين خاصة مع مرض كبد/كلى أو صيام.', en: 'Alcohol suppresses hepatic glucose output and increases lactate accumulation, raising the rare but serious lactic acidosis risk with metformin, especially with liver/kidney disease or fasting.'},
+ management: { ar: 'تجنب الكحول أو قلله بشدة أثناء العلاج بالميتفورمين، واطلب رعاية عاجلة عند قيء/ألم بطن/تنفس سريع/إرهاق شديد غير مفسر.', en: 'Avoid or strictly limit alcohol during metformin treatment, and seek urgent care for vomiting, abdominal pain, rapid breathing, or unexplained severe fatigue.'},
+ nursingTip: { ar: 'إرشاد تمريضي: اسأل عن وظائف الكلى والكبد قبل تجديد الميتفورمين لدى من يشرب الكحول.', en: 'Nursing Note: Check kidney/liver function before renewing metformin in patients who drink alcohol.'},
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+ // --- Absorption ---
+ {
+ id: 'pair-levothyroxine-minerals',
+ ingredientsA: ['levothyroxine'],
+ ingredientsB: ['iron', 'calcium_antacids'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: الحديد/الكالسيوم/مضادات الحموضة تقلل امتصاص ليفوثيروكسين وتضعف ضبط الغدة', en: 'Caution: Iron/Calcium/Antacids Reduce Levothyroxine Absorption and Thyroid Control'},
+ mechanism: { ar: 'وفق نشرة FDA: كربونات الكالسيوم تكون مركباً غير ذائب مع الليفوثيروكسين وكبريتات الحديدوز تكون معقداً معه، فيقل الامتصاص وقد يحدث قصور غدة.', en: 'Per the FDA label: calcium carbonate forms an insoluble chelate with levothyroxine and ferrous sulfate forms a complex with it, reducing absorption and potentially causing hypothyroidism.'},
+ management: { ar: 'افصل الليفوثيروكسين 4 ساعات على الأقل عن الحديد والكالسيوم ومضادات الحموضة، وتناوله على معدة فارغة قبل الإفطار بـ 30–60 دقيقة.', en: 'Separate levothyroxine by at least 4 hours from iron, calcium, and antacids, and take it on an empty stomach 30–60 minutes before breakfast.'},
+ nursingTip: { ar: 'إرشاد تمريضي: راجع الفيتامينات المتعددة ومكملات العظام؛ كثير منها يحتوي حديداً أو كالسيوماً خفياً.', en: 'Nursing Note: Review multivitamins and bone supplements; many hide iron or calcium.'},
+ source: INTERACTION_SOURCES.fda_levothyroxine_label,
+ },
+ {
+ id: 'pair-levothyroxine-ppi',
+ ingredientsA: ['levothyroxine'],
+ ingredientsB: ['esomeprazole', 'pantoprazole', 'omeprazole'],
+ severity: 'moderate',
+ effect: { ar: 'تنبيه: أدوية الحموضة PPI قد تقلل امتصاص ليفوثيروكسين وترفع TSH', en: 'Caution: PPI Acid Suppressants May Reduce Levothyroxine Absorption and Raise TSH'},
+ mechanism: { ar: 'خفض حموضة المعدة بمثبطات مضخة البروتون يقلل ذوبان وامتصاص أقراص الليفوثيروكسين لدى بعض المرضى.', en: 'Reduced gastric acidity from proton pump inhibitors decreases levothyroxine tablet dissolution/absorption in some patients.'},
+ management: { ar: 'أبلغ الطبيب عند بدء أو إيقاف دواء حموضة PPI لمتابعة TSH وضبط جرعة الغدة عند الحاجة، وحافظ على ثبات توقيت الجرعة.', en: 'Inform your physician when starting or stopping a PPI for TSH monitoring and thyroid dose adjustment if needed, and keep dose timing consistent.'},
+ nursingTip: { ar: 'إرشاد تمريضي: اسأل مرضى الغدة عن أدوية الحموضة الجديدة عند أي تغير في TSH.', en: 'Nursing Note: Ask thyroid patients about new acid-suppression drugs whenever TSH shifts.'},
+ source: INTERACTION_SOURCES.medlineplus_fda,
+ },
+];
+
+/**
+ * Symmetric lookup of a documented active-ingredient pair rule.
+ * Returns `undefined` when no rule is documented — callers must treat that
+ * pair as unknown/incomplete, never as proven safe.
+ */
+export function findActiveIngredientInteractionRule(
+ idA: string,
+ idB: string
+): ActiveIngredientInteractionRule | undefined {
+ const tokensA = expandIngredientTokens(idA);
+ const tokensB = expandIngredientTokens(idB);
+ if (tokensA.size === 0 || tokensB.size === 0) return undefined;
+ return ACTIVE_INGREDIENT_INTERACTION_RULES.find((rule) => {
+ const aMatches = rule.ingredientsA.some((t) => tokensA.has(t));
+ const bMatches = rule.ingredientsB.some((t) => tokensB.has(t));
+ const aMatchesReverse = rule.ingredientsA.some((t) => tokensB.has(t));
+ const bMatchesReverse = rule.ingredientsB.some((t) => tokensA.has(t));
+ return (aMatches && bMatches) || (aMatchesReverse && bMatchesReverse);
+ });
+}
 
 /**
  * Resolves an evidence-supported interaction rule for an antibiotic + target substance/co-medication.
@@ -785,7 +1304,7 @@ export function findInteractionRule(
  };
  }
  // General antibiotic + warfarin caution
- if (ACTIVE_INGREDIENTS.some((a) => a.id === abx)) {
+ if (ANTIMICROBIAL_IDS.has(abx)) {
  return {
  antibioticId: abx,
  targetId,
@@ -865,7 +1384,7 @@ export function findInteractionRule(
  }
  }
 
- if (targetId === 'probiotics'&& ACTIVE_INGREDIENTS.some((a) => a.id === abx)) {
+ if (targetId === 'probiotics'&& ANTIMICROBIAL_IDS.has(abx)) {
  return {
  antibioticId: abx,
  targetId,
@@ -890,7 +1409,7 @@ export function findInteractionRule(
  };
  }
 
- if (targetId === 'paracetamol'&& ACTIVE_INGREDIENTS.some((a) => a.id === abx)) {
+ if (targetId === 'paracetamol'&& ANTIMICROBIAL_IDS.has(abx)) {
  return {
  antibioticId: abx,
  targetId,
@@ -915,7 +1434,7 @@ export function findInteractionRule(
  };
  }
 
- if (targetId === 'birth_control'&& ACTIVE_INGREDIENTS.some((a) => a.id === abx)) {
+ if (targetId === 'birth_control'&& ANTIMICROBIAL_IDS.has(abx)) {
  return {
  antibioticId: abx,
  targetId,
@@ -940,6 +1459,24 @@ export function findInteractionRule(
  };
  }
 
+ // 3. Documented active-ingredient pair rules (non-antibiotic combinations,
+ // e.g. warfarin + aspirin). Symmetric: either argument order matches.
+ const pairRule = findActiveIngredientInteractionRule(abx, targetId);
+ if (pairRule) {
+ return {
+ antibioticId: abx,
+ targetId,
+ severity: pairRule.severity,
+ title: pairRule.effect,
+ mechanism: pairRule.mechanism,
+ management: pairRule.management,
+ nursingTip: pairRule.nursingTip,
+ source: pairRule.source,
+ };
+ }
+
+ // No documented rule: unknown pair. Callers must report this as an
+ // incomplete/unverified check, never as proven safe.
  return undefined;
 }
 
@@ -1028,4 +1565,6 @@ export const COMMON_QUICK_CHECKS = [
  { antibioticId: 'doxycycline', targetId: 'iron', label: { ar: 'دوكسيسيكلين + مكملات الحديد', en: 'Doxycycline + Iron'} },
  { antibioticId: 'clarithromycin', targetId: 'statins', label: { ar: 'كلاسيد + أدوية الكوليسترول (الستاتينات)', en: 'Klacid + Statins'} },
  { antibioticId: 'amoxicillin-clavulanic-acid', targetId: 'probiotics', label: { ar: 'أوجمنتين + الزبادي والبروبيوتيك', en: 'Augmentin + Probiotics'} },
+ { antibioticId: 'warfarin', targetId: 'aspirin', label: { ar: 'وارفارين (ماريفان) + أسبرين', en: 'Warfarin + Aspirin'} },
+ { antibioticId: 'clopidogrel', targetId: 'omeprazole', label: { ar: 'كلوبيدوجريل (بلافيكس) + أوميبرازول', en: 'Clopidogrel + Omeprazole'} },
 ];

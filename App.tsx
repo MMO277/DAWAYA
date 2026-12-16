@@ -233,8 +233,53 @@ function SimulatorLoadingFallback() {
   );
 }
 
-function NotFoundRedirect() {
-  return <Navigate to="/"replace />;
+/**
+ * Old duplicate routes (/partners, /pharmacy-dashboard) redirect to the
+ * one canonical route, keeping the query string and hash so deep links
+ * like /partners?tab=nearby still land on the right tab.
+ */
+function CanonicalRedirect({ to }: { to: string }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={`${to}${search}${hash}`} replace />;
+}
+
+/**
+ * A real not-found page. Unknown URLs used to redirect silently to the
+ * home page, which hid broken links from visitors and search engines
+ * alike; the Pages Function now answers them with HTTP 404 as well.
+ */
+function NotFoundPage() {
+  const { lang } = useLang();
+  const isAr = lang === 'ar';
+  const { pathname } = useLocation();
+  return (
+    <main className="wrap narrow" dir={isAr ? 'rtl' : 'ltr'}>
+      <div className="card center" style={{ padding: '42px 20px' }}>
+        <div style={{ fontSize: '2.4rem', fontWeight: 900, marginBottom: '8px' }} aria-hidden="true">
+          404
+        </div>
+        <h1 style={{ fontSize: '1.3rem', marginBottom: '8px' }}>
+          {isAr ? 'الصفحة دي مش موجودة' : 'This page does not exist'}
+        </h1>
+        <p className="small muted" style={{ margin: '0 0 18px' }}>
+          {isAr
+            ? `الرابط «${pathname}» مش من صفحات دوايا. يمكن اتنقل أو اتكتب غلط — جرّب البحث في دليل الأدوية أو ارجع للرئيسية.`
+            : `“${pathname}” is not a DAWAYA page. It may have moved or been mistyped — try the medicines directory or go back home.`}
+        </p>
+        <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Link to="/medicines" className="btn" style={{ textDecoration: 'none' }}>
+            {isAr ? 'دليل الأدوية والأسعار' : 'Medicines & Prices'}
+          </Link>
+          <Link to="/pharmacies" className="btn ghost" style={{ textDecoration: 'none' }}>
+            {isAr ? 'دليل الصيدليات' : 'Pharmacy Directory'}
+          </Link>
+          <Link to="/" className="btn ghost" style={{ textDecoration: 'none' }}>
+            {isAr ? 'الصفحة الرئيسية' : 'Home'}
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
 }
 
 export default function App() {
@@ -261,10 +306,10 @@ export default function App() {
                 <Route path="/patient-dashboard"element={<PatientDashboard />} />
                 <Route path="/dashboard"element={<PatientDashboard />} />
                 <Route path="/medicines"element={<Medicines />} />
-                <Route path="/partners"element={<PartnersDirectoryPage />} />
+                <Route path="/partners" element={<CanonicalRedirect to="/pharmacies" />} />
                 <Route path="/pharmacies"element={<PartnersDirectoryPage />} />
                 <Route path="/pharmacy-portal"element={<RoleGate kind="pharmacy"><PharmacyOwnerDashboard /></RoleGate>} />
-                <Route path="/pharmacy-dashboard"element={<RoleGate kind="pharmacy"><PharmacyOwnerDashboard /></RoleGate>} />
+                <Route path="/pharmacy-dashboard" element={<CanonicalRedirect to="/pharmacy-portal" />} />
                 <Route path="/shop"element={<DawayaUnifiedCommerceHub />} />
                 <Route path="/cart"element={<DawayaUnifiedCommerceHub />} />
                 <Route path="/orders"element={<DawayaUnifiedCommerceHub />} />
@@ -423,7 +468,7 @@ export default function App() {
                 <Route path="/passport/:uid"element={<PassportView />} />
                 <Route path="/family-care"element={<FamilyCareHub />} />
                 <Route path="/index.html"element={<Navigate to="/"replace />} />
-                <Route path="*"element={<NotFoundRedirect />} />
+                <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
           </DawayaErrorBoundary>

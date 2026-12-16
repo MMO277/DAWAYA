@@ -21,11 +21,43 @@ import {
  dawayaIndexItemToCommercialProduct,
  findDawayaIndexItemSync,
  getDawayaClassifiedAlternatives,
- getDawayaIngredientEquivalents,
  searchDawayaIndex,
  useDawayaDrugDatabase,
 } from './dawayaDrugDatabaseService';
 import { DosageFormVectorBadge } from './DawayaVectorIcons';
+import { byUnitPrice, compareUnitPrices, formatUnitPrice, unitPriceOf } from './alternativePricing';
+
+/** Pack text for unit-price parsing: names + stated pack details. */
+function pricedPackOf(product: EgyptianCommercialProduct) {
+ return {
+ priceEgp: product.priceEgp,
+ packText: `${product.tradeNameEn} ${product.tradeNameAr} ${product.packDetails?.en || ''} ${product.packDetails?.ar || ''}`,
+ };
+}
+
+/**
+ * The cheapest exact equivalent per unit, with the saving normalised to
+ * the target pack's size. Pack sticker prices are never compared
+ * directly, and an equivalent whose pack size is not stated cannot be
+ * claimed cheaper at all.
+ */
+function cheapestPerUnit(
+ target: EgyptianCommercialProduct,
+ exactEquivalents: EgyptianCommercialProduct[]
+) {
+ let best: {
+ product: EgyptianCommercialProduct;
+ comparison: NonNullable<ReturnType<typeof compareUnitPrices>>;
+ } | null = null;
+ for (const candidate of exactEquivalents) {
+ const comparison = compareUnitPrices(pricedPackOf(target), pricedPackOf(candidate));
+ if (!comparison || comparison.savedPerUnit <= 0) continue;
+ if (!best || comparison.savedPct > best.comparison.savedPct) {
+ best = { product: candidate, comparison };
+ }
+ }
+ return best;
+}
 
 const POPULAR_BRAND_IDS = [
  'EG-ABX-001', // Augmentin 1g
@@ -70,21 +102,25 @@ export default function CostSaver() {
  const basketResults = useMemo(() => {
  return basket.map((item) => {
  const dawayaItem = findDawayaIndexItemSync(item.productId.toLowerCase());
- let cheapest: EgyptianCommercialProduct | null = null;
- if (dawayaItem) {
- const classified = getDawayaClassifiedAlternatives(dawayaItem, 16);
- const exact = classified.exactEquivalents.map((x) => dawayaIndexItemToCommercialProduct(x));
- const cheaper = exact.filter((e) => e.priceEgp && e.priceEgp < (item.priceEgp || 0) - 0.5);
- if (cheaper.length > 0) cheapest = cheaper[0];
- } else {
- const alts = getClassifiedAlternatives(item, liveCatalogProducts);
- const cheaper = alts.exactEquivalents.filter((e) => e.priceEgp && e.priceEgp < (item.priceEgp || 0) - 0.5);
- if (cheaper.length > 0) cheapest = cheaper[0];
- }
+ const exact = dawayaItem
+ ? getDawayaClassifiedAlternatives(dawayaItem, 16).exactEquivalents.map((x) =>
+ dawayaIndexItemToCommercialProduct(x)
+ )
+ : getClassifiedAlternatives(item, liveCatalogProducts).exactEquivalents;
+ const best = cheapestPerUnit(item, exact);
  const itemPrice = item.priceEgp || 0;
- const genericPrice = cheapest?.priceEgp ?? itemPrice;
- const saved = Math.max(0, itemPrice - genericPrice);
- return { item, cheapest, itemPrice, genericPrice, saved };
+ // Equivalent cost for the same number of units as the prescribed pack,
+ // so basket totals compare like with like across pack sizes.
+ const genericPrice = best ? best.comparison.equivalentAlternativePrice : itemPrice;
+ const saved = best ? Math.max(0, best.comparison.savedForTargetPack) : 0;
+ return {
+ item,
+ cheapest: best?.product ?? null,
+ comparison: best?.comparison ?? null,
+ itemPrice,
+ genericPrice,
+ saved,
+ };
  });
  }, [basket, liveCatalogProducts, indexItems]);
 
@@ -242,18 +278,23 @@ export default function CostSaver() {
 
  const equivalenceGroupAll = useMemo(() => {
  const list = [selectedProduct, ...alternatives.exactEquivalents].filter((p) => p.priceEgp !== null);
- return list.sort((a, b) => (a.priceEgp ?? 99999) - (b.priceEgp ?? 99999));
+ // Ranked by unit price: pack sizes differ, so sticker price misleads.
+ return list.sort(byUnitPrice(pricedPackOf));
  }, [selectedProduct, alternatives.exactEquivalents]);
 
- const cheapestIdentical = useMemo(() => {
- return equivalenceGroupAll.length > 0 ? equivalenceGroupAll[0] : null;
- }, [equivalenceGroupAll]);
+ const cheapestPerUnitResult = useMemo(
+ () => cheapestPerUnit(selectedProduct, alternatives.exactEquivalents),
+ [selectedProduct, alternatives.exactEquivalents]
+ );
+ const cheapestIdentical = cheapestPerUnitResult?.product ?? null;
+ const cheapestComparison = cheapestPerUnitResult?.comparison ?? null;
 
  const selectedPrice = selectedProduct.priceEgp || 0;
  const cheapestPrice = cheapestIdentical?.priceEgp || selectedPrice;
- const savingPerPack = selectedPrice > cheapestPrice ? selectedPrice - cheapestPrice : 0;
+ // Saving for one selected-sized pack's worth of units, and per unit %.
+ const savingPerPack = cheapestComparison ? Math.max(0, cheapestComparison.savedForTargetPack) : 0;
  const totalSavings = savingPerPack * packCount;
- const savingPercent = selectedPrice > 0 ? Math.round((savingPerPack / selectedPrice) * 100) : 0;
+ const savingPercent = cheapestComparison ? Math.max(0, cheapestComparison.savedPct) : 0;
 
  return (
  <main className="wrap stack cost-saver-main">
@@ -263,20 +304,20 @@ export default function CostSaver() {
  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '14px'}}>
  <div>
  <span className="badge"style={{ background: '#dcfce7', color: '#166534', fontWeight: 700, marginBottom: '8px'}}>
- {tr(lang, 'مبادرة التوفير الدوائي وتجاوز النواقص • مرخصة من هيئة الدواء المصرية', 'Smart Generic Cost Saver & Shortage Solver • EDA Licensed')}
+ {tr(lang, 'مقارنة أسعار ومثائل من بيانات كتالوج دوايا — دوايا مش جهة مرخصة من هيئة الدواء ولا بديل عن الصيدلي', 'Price and generic comparison from DAWAYA catalogue data — DAWAYA is not licensed by the Egyptian Drug Authority and is not a substitute for a pharmacist')}
  </span>
  <h1 style={{ margin: '4px 0 8px'}}>
  {tr(
  lang,
- 'حاسبة «البديل الأرخص بنفس الكفاءة» ووفر الروشتة',
+ 'حاسبة «المثيل الأرخص بنفس المادة والتركيز» ووفر الروشتة',
  'Generic Cost Saver & Rx Savings Calculator'
  )}
  </h1>
  <p className="muted"style={{ maxWidth: '72ch', margin: 0 }}>
  {tr(
  lang,
- 'ابحث عن الدواء الموصوف لك لعرض المثائل المصرية المتطابقة 100% في المادة الفعالة والتركيز والشكل الصيدلاني، واحسب قيمة التوفير الفوري بالجنيه المصري لروشتتك كاملة.',
- 'Discover 100% bioequivalent licensed generics across 26,572+ Egyptian medicines, and calculate your total prescription savings in EGP.'
+ 'ابحث عن الدواء الموصوف لك لعرض المثائل اللي بيانات الكتالوج بتقول إنها بنفس المادة الفعالة والتركيز والشكل الصيدلاني، واحسب فرق السعر بالجنيه. التبديل الفعلي يقرره الصيدلي بعد التأكد من تسجيل المستحضر وملاءمته لحالتك.',
+ 'Find generics that catalogue data lists with the same active ingredient, strength and dosage form, and compare prices in EGP. Actual substitution is decided by the pharmacist after verifying the product registration and suitability for you.'
  )}
  </p>
  </div>
@@ -496,7 +537,7 @@ export default function CostSaver() {
  {tr(lang, 'حاسبة وفر الروشتة الذكية من دوايا (DAWAYA)', 'DAWAYA Smart Prescription Basket Optimizer')}
  </span>
  <h2 style={{ color: '#fff', margin: 0, fontSize: '1.35rem'}}>
- {tr(lang, 'إجمالي وفر روشتتك بالبدائل المصرية المتطابقة 100%', 'Total Prescription Savings with 100% Bioequivalent Generics')}
+ {tr(lang, 'إجمالي فرق سعر روشتتك بالمثائل بنفس المادة والتركيز', 'Total Prescription Price Difference with Same-Ingredient Generics')}
  </h2>
  </div>
  {basketResults.length > 0 && (
@@ -514,7 +555,7 @@ export default function CostSaver() {
  .join('\n') +
  `\n--------------------------\n`+
  `سعر الروشتة الأصلي: ${basketTotalOriginal.toFixed(2)} ج.م\n`+
- `سعر البدائل المتطابقة: ${basketTotalGeneric.toFixed(2)} ج.م\n`+
+ `سعر المثائل بنفس المادة والتركيز حسب الكتالوج: ${basketTotalGeneric.toFixed(2)} ج.م\n`+
  `إجمالي التوفير: ${basketTotalSaved.toFixed(2)} ج.م (${basketSavedPercent}%)\n`+
  `فحص بدائل الأدوية: https://dawaya.online/#/cost-saver`
  : `Smart Prescription Savings via DAWAYA:\n`+
@@ -528,7 +569,7 @@ export default function CostSaver() {
  .join('\n') +
  `\n--------------------------\n`+
  `Original Rx Total: ${basketTotalOriginal.toFixed(2)} EGP\n`+
- `Bioequivalent Generics Total: ${basketTotalGeneric.toFixed(2)} EGP\n`+
+ `Same-ingredient generics total (per catalogue): ${basketTotalGeneric.toFixed(2)} EGP\n`+
  `Total Savings: ${basketTotalSaved.toFixed(2)} EGP (${basketSavedPercent}%)\n`+
  `Compare drugs on DAWAYA: https://dawaya.online/#/cost-saver`
  )}`}
@@ -556,7 +597,7 @@ export default function CostSaver() {
  <b style={{ fontSize: '1.4rem'}}>{basketTotalOriginal.toFixed(2)} {isAr ? 'ج.م': 'EGP'}</b>
  </div>
  <div style={{ padding: '12px', borderRadius: '14px', background: 'rgba(255, 255, 255, 0.08)'}}>
- <div className="small"style={{ opacity: 0.85 }}>{tr(lang, 'سعر الروشتة بالبدائل المتكافئة:', 'With Bioequivalent Generics:')}</div>
+ <div className="small"style={{ opacity: 0.85 }}>{tr(lang, 'سعر الروشتة بالمثائل بنفس المادة والتركيز:', 'With same-ingredient generics:')}</div>
  <b style={{ fontSize: '1.4rem', color: '#CFD29D'}}>{basketTotalGeneric.toFixed(2)} {isAr ? 'ج.م': 'EGP'}</b>
  </div>
  <div style={{ padding: '12px', borderRadius: '14px', background: 'rgba(19, 136, 102, 0.55)', border: '1px solid #CFD29D'}}>
@@ -577,8 +618,8 @@ export default function CostSaver() {
  <th>#</th>
  <th>{tr(lang, 'الدواء الموصوف', 'Prescribed Drug')}</th>
  <th>{tr(lang, 'السعر الأصلي', 'Original Price')}</th>
- <th>{tr(lang, 'أرخص مثيل متطابق 100% (نفس المادة والتركيز)', 'Cheapest 100% Identical Generic')}</th>
- <th>{tr(lang, 'سعر البديل', 'Generic Price')}</th>
+ <th>{tr(lang, 'أرخص مثيل بنفس المادة والتركيز حسب الكتالوج', 'Cheapest Same-Ingredient Generic in Catalogue')}</th>
+ <th>{tr(lang, 'تكلفة البديل لعدد الوحدات نفسه', 'Generic Cost for the Same Units')}</th>
  <th>{tr(lang, 'قيمة التوفير', 'Savings')}</th>
  <th>{tr(lang, 'حذف', 'Remove')}</th>
  </tr>
@@ -602,9 +643,16 @@ export default function CostSaver() {
  <div>
  <b style={{ color: '#0a6b4e'}}>{isAr ? r.cheapest.tradeNameAr : r.cheapest.tradeNameEn}</b>
  <div className="small muted">{r.cheapest.manufacturer}</div>
+ {r.comparison && (
+ <div className="small muted">
+ {isAr
+ ? `عبوة ${r.comparison.alternativeCount}${r.comparison.kind === 'ml' ? ' مل' : ' وحدة'} بـ ${r.cheapest.priceEgp?.toFixed(2)} ج.م — ${formatUnitPrice(r.comparison.alternativeUnitPrice, r.comparison.kind, true)} بدلاً من ${formatUnitPrice(r.comparison.targetUnitPrice, r.comparison.kind, true)}`
+ : `Pack of ${r.comparison.alternativeCount}${r.comparison.kind === 'ml' ? ' ml' : ''} at ${r.cheapest.priceEgp?.toFixed(2)} EGP — ${formatUnitPrice(r.comparison.alternativeUnitPrice, r.comparison.kind, false)} vs ${formatUnitPrice(r.comparison.targetUnitPrice, r.comparison.kind, false)}`}
+ </div>
+ )}
  </div>
  ) : (
- <span className="small muted">{tr(lang, 'هذا الصنف هو الخيار الأوفر أو لا مثيل مسجل بسعر أقل', 'Best price or no cheaper generic')}</span>
+ <span className="small muted">{tr(lang, 'لا بديل أوفر بسعر الوحدة، أو حجم عبوة البديل غير مذكور فلا يمكن المقارنة', 'No cheaper-per-unit generic, or pack size not stated so no comparison is possible')}</span>
  )}
  </td>
  <td>
@@ -686,7 +734,7 @@ export default function CostSaver() {
  <>
  <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
  <span className="badge"style={{ background: '#dcfce7', color: '#15803d', fontWeight: 800 }}>
- {tr(lang, `المثيل المتطابق الأوفر (توفير ${savingPercent}%)`, `Cheapest Exact Equivalent (Save ${savingPercent}%)`)}
+ {tr(lang, `أرخص مثيل بنفس المادة والتركيز حسب الكتالوج (فرق سعر ${savingPercent}%)`, `Cheapest same-ingredient generic per catalogue (${savingPercent}% price difference)`)}
  </span>
  <span className="small muted">{cheapestIdentical.manufacturer} ({cheapestIdentical.countryOfOrigin})</span>
  </div>
@@ -700,13 +748,13 @@ export default function CostSaver() {
 
  <div className="cost-price-display savings">
  <div>
- <span className="small muted">{tr(lang, 'سعر المثيل الأوفر:', 'Generic Pack Price:')}</span>
+ <span className="small muted">{tr(lang, 'سعر عبوة البديل:', 'Generic Pack Price:')}</span>
  <strong className="cost-big-num green">
  {cheapestPrice.toFixed(2)} {isAr ? 'ج.م': 'EGP'}
  </strong>
  </div>
  <div className="cost-saving-pill">
- <span> {tr(lang, 'إجمالي التوفير المباشر:', 'Total Direct Savings:')}</span>
+ <span> {tr(lang, 'التوفير لعدد وحدات عبوتك نفسه:', 'Saving for the Same Number of Units:')}</span>
  <strong>
  {totalSavings.toFixed(2)} {isAr ? 'ج.م': 'EGP'} ({savingPercent}%)
  </strong>
@@ -719,19 +767,19 @@ export default function CostSaver() {
  ) : (
  <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100%', gap: '8px'}}>
  <span className="badge"style={{ background: '#dcfce7', color: '#15803d', fontWeight: 800, alignSelf: 'flex-start'}}>
- {tr(lang, 'أنت بالفعل على الاختيار الأوفر سعراً!', 'Already the Most Cost-Effective Option!')}
+ {tr(lang, 'لا بديل أوفر بسعر الوحدة في السجل', 'No Cheaper-per-Unit Alternative in the Record')}
  </span>
  <h3 style={{ margin: '4px 0', color: '#15803d'}}>
  {tr(
  lang,
- 'هذا المستحضر هو بالفعل الأقل سعراً ضمن مجموعته المتطابقة في التركيز والشكل الدوائي.',
+ 'هذا المستحضر هو بالفعل الأقل سعراً ضمن مجموعته بنفس التركيز والشكل الدوائي حسب بيانات الكتالوج.',
  'This package is already the lowest-priced option within its exact strength and dosage form group.'
  )}
  </h3>
  <p className="small muted"style={{ margin: 0 }}>
  {tr(
  lang,
- 'يمكنك استعراض باقي المثائل المتطابقة بالأسفل لمعرفة البدائل المتاحة في حال نقص هذا الصنف بالصيدليات.',
+ 'يمكنك استعراض باقي المثائل بنفس المادة والتركيز بالأسفل لمعرفة البدائل المحتملة في حال نقص هذا الصنف — والصيدلي يؤكد الملاءمة قبل الصرف.',
  'Browse the table below to view all other exact generic equivalents in case this brand is out of stock.'
  )}
  </p>
@@ -740,7 +788,7 @@ export default function CostSaver() {
  </section>
  </div>
 
- {/* Table 1: All 100% Identical Generic Equivalents */}
+ {/* Table 1: same ingredient/strength/form equivalents, ranked per unit */}
  <section className="card highlight-card">
  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}>
  <div>
@@ -748,15 +796,15 @@ export default function CostSaver() {
  {''}
  {tr(
  lang,
- `جميع المثائل المتطابقة 100% في المادة الفعالة والتركيز (${equivalenceGroupAll.length} مستحضرات)`,
- `All 100% Identical Generic Equivalents (${equivalenceGroupAll.length} Packages)`
+ `المثائل بنفس المادة الفعالة والتركيز والشكل حسب بيانات الكتالوج (${equivalenceGroupAll.length} مستحضرات)`,
+ `Same-Ingredient, Same-Strength Generics per Catalogue Data (${equivalenceGroupAll.length} Packages)`
  )}
  </h2>
  <p className="small muted"style={{ margin: '4px 0 0'}}>
  {tr(
  lang,
- 'مستحضرات صيدلانية متطابقة 100% معتمدة في مصر (نفس المادة الفعالة، نفس التركيز، نفس الشكل الصيدلاني وطريق الإعطاء):',
- '100% bioequivalent pharmaceuticals licensed in Egypt (same API, strength, dosage form & route):'
+ 'مستحضرات بيانات الكتالوج بتطابقها في المادة الفعالة والتركيز والشكل الصيدلاني وطريق الإعطاء — ده مش إثبات تكافؤ حيوي أو تسجيل؛ تأكد من الصيدلي قبل التبديل:',
+ 'Products catalogue data matches on active ingredient, strength, dosage form & route — this is not proof of bioequivalence or registration; verify with the pharmacist before substituting:'
  )}
  </p>
  </div>
@@ -770,14 +818,15 @@ export default function CostSaver() {
  <th>{tr(lang, 'التركيز والعبوة', 'Strength & Pack')}</th>
  <th>{tr(lang, 'الشركة المنتجة', 'Manufacturer')}</th>
  <th>{tr(lang, 'السعر الرسمي', 'Price')}</th>
- <th>{tr(lang, 'مقارنة الوفر', 'Savings Comparison')}</th>
+ <th>{tr(lang, 'الوفر بسعر الوحدة', 'Per-Unit Saving')}</th>
  </tr>
  </thead>
  <tbody>
  {equivalenceGroupAll.map((pkg) => {
  const price = pkg.priceEgp || 0;
- const diffPerPack = selectedPrice > 0 ? selectedPrice - price : 0;
- const diffTotal = diffPerPack * packCount;
+ const rowComparison = compareUnitPrices(pricedPackOf(selectedProduct), pricedPackOf(pkg));
+ const pkgUnit = unitPriceOf(pricedPackOf(pkg));
+ const diffTotal = rowComparison ? rowComparison.savedForTargetPack * packCount : 0;
  const isSelected = pkg.productId === selectedProduct.productId;
  return (
  <tr key={pkg.productId} style={isSelected ? { background: 'rgba(19, 136, 102, 0.08)'} : undefined}>
@@ -800,7 +849,15 @@ export default function CostSaver() {
  <b style={{ color: '#15803d', fontSize: '1rem'}}>
  {price > 0 ? `${price.toFixed(2)} ${isAr ? 'ج.م': 'EGP'}`: '—'}
  </b>
- <div className="small muted">{pick(pkg.unitPriceNote, lang)}</div>
+ <div className="small muted">
+ {pkgUnit
+ ? isAr
+ ? `عبوة ${pkgUnit.size.count}${pkgUnit.size.kind === 'ml' ? ' مل' : ' وحدة'} — ${formatUnitPrice(pkgUnit.unitPrice, pkgUnit.size.kind, true)}`
+ : `Pack of ${pkgUnit.size.count}${pkgUnit.size.kind === 'ml' ? ' ml' : ''} — ${formatUnitPrice(pkgUnit.unitPrice, pkgUnit.size.kind, false)}`
+ : isAr
+ ? 'حجم العبوة غير مذكور — لا سعر وحدة'
+ : 'Pack size not stated — no unit price'}
+ </div>
  </td>
  <td>
  {isSelected ? (
@@ -808,13 +865,13 @@ export default function CostSaver() {
  ) : diffTotal > 0 ? (
  <div className="row wrapRow"style={{ gap: '6px'}}>
  <span className="badge"style={{ background: '#dcfce7', color: '#15803d', fontWeight: 700 }}>
- ↓ {tr(lang, `وفّر ${diffTotal.toFixed(2)} ج.م`, `Save ${diffTotal.toFixed(2)} EGP`)}
+ ↓ {tr(lang, `وفّر ${diffTotal.toFixed(2)} ج.م لعدد الوحدات نفسه (${rowComparison?.savedPct}%)`, `Save ${diffTotal.toFixed(2)} EGP for the same units (${rowComparison?.savedPct}%)`)}
  </span>
  <a
  href={`https://wa.me/?text=${encodeURIComponent(
  isAr
- ? `بديل متطابق في المادة الفعالة والتركيز على منصة دوايا:\n• الدواء البديل: ${pkg.tradeNameAr} (${pkg.tradeNameEn}) — السعر: ${price.toFixed(2)} ج.م (توفير ${diffTotal.toFixed(2)} ج.م)\n• المادة الفعالة: ${pkg.scientificComposition}`
- : `100% Bioequivalent Generic on DAWAYA:\n• Generic: ${pkg.tradeNameEn} (${pkg.tradeNameAr}) — Price: ${price.toFixed(2)} EGP (Save ${diffTotal.toFixed(2)} EGP)\n• Active Ingredient: ${pkg.scientificComposition}`
+ ? `مثيل بنفس المادة الفعالة والتركيز حسب كتالوج دوايا (تأكد من التسجيل والملاءمة مع الصيدلي قبل التبديل):\n• الدواء البديل: ${pkg.tradeNameAr} (${pkg.tradeNameEn}) — السعر: ${price.toFixed(2)} ج.م (توفير ${diffTotal.toFixed(2)} ج.م)\n• المادة الفعالة: ${pkg.scientificComposition}`
+ : `Same-ingredient generic listed on DAWAYA (verify registration/suitability with a pharmacist before substituting):\n• Generic: ${pkg.tradeNameEn} (${pkg.tradeNameAr}) — Price: ${price.toFixed(2)} EGP (Save ${diffTotal.toFixed(2)} EGP)\n• Active Ingredient: ${pkg.scientificComposition}`
  )}`}
  target="_blank"
  rel="noopener noreferrer"
@@ -825,12 +882,16 @@ export default function CostSaver() {
  {isAr ? 'واتساب': 'Share'}
  </a>
  </div>
+ ) : !rowComparison ? (
+ <span className="small muted">
+ {tr(lang, 'حجم عبوة غير مذكور — لا يمكن حساب الوفر', 'Pack size not stated — saving cannot be calculated')}
+ </span>
  ) : diffTotal < 0 ? (
- <span className="small"style={{ color: '#b45309'}}>
- +{Math.abs(diffTotal).toFixed(2)} {isAr ? 'ج.م أعلى': 'EGP more'}
+ <span className="small" style={{ color: '#b45309' }}>
+ +{Math.abs(diffTotal).toFixed(2)} {isAr ? 'ج.م أعلى لعدد الوحدات نفسه' : 'EGP more for the same units'}
  </span>
  ) : (
- <span className="small muted">{tr(lang, 'نفس السعر', 'Same price')}</span>
+ <span className="small muted">{tr(lang, 'نفس سعر الوحدة', 'Same unit price')}</span>
  )}
  </td>
  </tr>
@@ -912,16 +973,16 @@ export default function CostSaver() {
  {/* Educational Card: Difference between Exact Generic vs Therapeutic Alternative */}
  <section className="card"style={{ borderInlineStart: '4px solid #0a6b4e'}}>
  <h3 style={{ margin: '0 0 8px'}}>
- {tr(lang, 'كيف تفرق بين «المثيل المتطابق» و«البديل العلاجي» في الصيدلية المصرية؟', 'Understanding Exact Generics vs. Therapeutic Alternatives')}
+ {tr(lang, 'كيف تفرق بين «المثيل بنفس المادة» و«البديل العلاجي» في الصيدلية المصرية؟', 'Understanding Same-Ingredient Generics vs. Therapeutic Alternatives')}
  </h3>
  <div className="grid"style={{ gap: '12px'}}>
  <div style={{ padding: '12px', borderRadius: '10px', background: 'var(--tint)'}}>
- <b> {tr(lang, '1. المثيل الدوائي المتطابق (Generic Equivalent):', '1. Exact Generic Equivalent:')}</b>
+ <b> {tr(lang, '1. المثيل بنفس المادة الفعالة (Generic Equivalent):', '1. Same-Ingredient Generic:')}</b>
  <p className="small"style={{ margin: '6px 0 0'}}>
  {tr(
  lang,
- 'يحتوي على نفس المادة الفعالة وبنفس التركيز ونفس الشكل الدوائي تماماً (مثل أوجمنتين 1 جم = هاي بيوتك 1 جم = كورام 1 جم = إيموكسكلاف 1 جم)، وجميعها مرخصة من هيئة الدواء المصرية وتخضع لدراسات التكافؤ الحيوي (Bioequivalence).',
- 'Contains the exact same active ingredient, strength, and dosage form (e.g., Augmentin 1g = Hibiotic 1g = Curam 1g), licensed by the Egyptian Drug Authority (EDA) with verified bioequivalence.'
+ 'يحتوي على نفس المادة الفعالة وبنفس التركيز ونفس الشكل الدوائي (مثل أوجمنتين 1 جم وهاي بيوتك 1 جم وكورام 1 جم وإيموكسكلاف 1 جم). المثائل المسجلة في مصر بتخضع عموماً لمتطلبات التسجيل والتكافؤ الحيوي عند هيئة الدواء، لكن دوايا مش بيتحقق من تسجيل كل مستحضر معروض هنا — الصيدلي هو اللي يؤكد التسجيل والملاءمة قبل الصرف.',
+ 'Contains the same active ingredient, strength, and dosage form (e.g., Augmentin 1g, Hibiotic 1g, Curam 1g). Generics registered in Egypt are generally subject to EDA registration and bioequivalence requirements, but DAWAYA does not verify each product shown here — the pharmacist confirms registration and suitability before dispensing.'
  )}
  </p>
  </div>

@@ -45,6 +45,7 @@ import {
  MedicationDatabaseMatchCandidate,
 } from './dawayaDrugDatabaseService';
 import { norm } from './search';
+import { compareUnitPrices } from './alternativePricing';
 
 export const MAX_UPLOAD_SIZE_BYTES = 8 * 1024 * 1024; // 8 MB matches storage.rules
 export const ALLOWED_MIME_TYPES = new Set([
@@ -1215,13 +1216,22 @@ export function buildPrescriptionPricingAndAlternativesReport(
 
  for (const item of Array.from(candidates.values()).slice(0, 10)) {
  const alts = getDawayaClassifiedAlternatives(item, 6);
- const cheaperEq =
- alts.exactEquivalents
- .filter((e) => e.p && e.p > 0 && (!item.p || e.p < item.p - 0.5))
- .sort((a, b) => (a.p ?? 999999) - (b.p ?? 999999))[0] || null;
+ // Per-unit comparison normalised to the prescribed pack's size; an
+ // unstated pack size means no saving can be claimed for that line.
+ const bestAlt = alts.exactEquivalents
+ .map((e) => ({
+ e,
+ cmp: compareUnitPrices(
+ { priceEgp: item.p, packText: `${item.n} ${item.a}` },
+ { priceEgp: e.p, packText: `${e.n} ${e.a}` }
+ ),
+ }))
+ .filter((x) => x.cmp && x.cmp.savedPerUnit > 0)
+ .sort((x, y) => (y.cmp?.savedPct || 0) - (x.cmp?.savedPct || 0))[0];
+ const cheaperEq = bestAlt?.e || null;
 
  const origPrice = item.p && item.p > 0 ? item.p : 0;
- const altPrice = cheaperEq && cheaperEq.p ? cheaperEq.p : origPrice;
+ const altPrice = bestAlt?.cmp ? bestAlt.cmp.equivalentAlternativePrice : origPrice;
  totalOriginalEgp += origPrice;
  totalWithAlternativesEgp += altPrice;
  lines.push({ item, cheaperAlternative: cheaperEq });
@@ -1243,7 +1253,7 @@ export function buildPrescriptionPricingAndAlternativesReport(
  const nameAr = item.a || item.n;
  const priceStr = item.p && item.p > 0 ? `${item.p.toFixed(2)} ج.م`: 'غير مسعّر رسمياً';
  const altStr = cheaperAlternative
- ? `← بديل مصري أرخص مطابق 100% في المادة الفعالة: «${cheaperAlternative.a || cheaperAlternative.n}» بسعر ${cheaperAlternative.p?.toFixed(2)} ج.م`
+ ? `← بديل بنفس المادة والتركيز والشكل أوفر بسعر الوحدة: «${cheaperAlternative.a || cheaperAlternative.n}» بسعر عبوة ${cheaperAlternative.p?.toFixed(2)} ج.م (تأكد من الصيدلي قبل الاستبدال)`
  : '';
  return `• ${nameAr} (${item.g || 'راجع النشرة'}): ${priceStr}${altStr}`;
  });
@@ -1251,7 +1261,7 @@ export function buildPrescriptionPricingAndAlternativesReport(
  const enRows = lines.map(({ item, cheaperAlternative }) => {
  const priceStr = item.p && item.p > 0 ? `${item.p.toFixed(2)} EGP`: 'Price N/A';
  const altStr = cheaperAlternative
- ? `-> Cheaper Egyptian bioequivalent: "${cheaperAlternative.n}"(${cheaperAlternative.p?.toFixed(2)} EGP)`
+ ? `-> Cheaper per unit, same ingredient/strength/form: "${cheaperAlternative.n}" (${cheaperAlternative.p?.toFixed(2)} EGP/pack; confirm with your pharmacist)`
  : '';
  return `• ${item.n}: ${priceStr}${altStr}`;
  });
@@ -1262,7 +1272,7 @@ export function buildPrescriptionPricingAndAlternativesReport(
  (totalOriginalEgp > 0
  ? `\n• إجمالي سعر الروشتة الأصلي: ${totalOriginalEgp.toFixed(2)} ج.م`+
  (totalSavingsEgp > 0
- ? `\n• إجمالي الروشتة بالبدائل المصرية الأرخص: ${totalWithAlternativesEgp.toFixed(2)} ج.م (توفير ${totalSavingsEgp.toFixed(2)} ج.م!)`
+ ? `\n• إجمالي الروشتة بالبدائل لعدد الوحدات نفسه: ${totalWithAlternativesEgp.toFixed(2)} ج.م (توفير ${totalSavingsEgp.toFixed(2)} ج.م بسعر الوحدة)`
  : '')
  : '');
 

@@ -18,11 +18,17 @@ import { useApproved } from './medicinesApi';
 import { norm, searchMeds } from './search';
 import { pick, tr } from './types';
 import SkeletonCard from './SkeletonCard';
-import { useAuth } from './authContext';
+import { isPlatformAdminRole, useAuth } from './authContext';
+import {
+ CATALOGUE_BARCODE_COUNT,
+ CATALOGUE_INGREDIENT_COMBINATIONS,
+ CATALOGUE_MANUFACTURER_COUNT,
+ CATALOGUE_MEDICINE_COUNT,
+} from './catalogCounts';
 import { useLiveDrugCatalog } from './liveCatalogSync';
 import { QuickProductEditorModal } from './CommercialCatalogEditor';
 import { getClinicalProProfile, useClinicalProMode } from './clinicalProData';
-import { useSyncedHealthProfile } from './allergyData';
+import { hasAssessableHealthProfile, useSyncedHealthProfile } from './allergyData';
 import {
  ACTIVE_INGREDIENTS,
  AdministrationRoute,
@@ -79,6 +85,9 @@ export default function Medicines() {
  const { isProMode, setProMode } = useClinicalProMode();
  const { user, role } = useAuth();
  const canEditLive = role === 'owner'|| role === 'admin'|| role === 'reviewer'|| role === 'editor';
+ // Import/audit is platform-admin work: the tab, its report and the
+ // CSV/JSON importer are not shown to visitors or other roles at all.
+ const isPlatformAdmin = isPlatformAdminRole(role);
  const { products: liveCatalogProducts } = useLiveDrugCatalog();
  const { profile, setProfile } = useSyncedHealthProfile();
  const { indexItems, loaded: fullDbLoaded, totalCount, importReport } = useDawayaDrugDatabase();
@@ -258,6 +267,10 @@ export default function Medicines() {
  setPage(1);
  }
  }, [sp]);
+
+ useEffect(() => {
+ if (!isPlatformAdmin && activeTab === 'audit_importer') setActiveTab('dawaya_full_db');
+ }, [isPlatformAdmin, activeTab]);
 
  const [importedProducts, setImportedProducts] = useState<EgyptianCommercialProduct[]>([]);
  const [importMsg, setImportMsg] = useState<string>('');
@@ -484,7 +497,7 @@ export default function Medicines() {
  function handleImportFile(e: ChangeEvent<HTMLInputElement>) {
  const file = e.target.files?.[0];
  e.target.value = '';
- if (!file) return;
+ if (!file || !isPlatformAdmin) return;
  const reader = new FileReader();
  reader.onload = () => {
  const content = String(reader.result || '');
@@ -560,7 +573,7 @@ export default function Medicines() {
  </div>
  <div className="card"style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef'}}>
  <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a'}}>
- {(importReport?.uniqueActiveIngredientCombinations || 8991).toLocaleString()}
+ {(importReport?.uniqueActiveIngredientCombinations || CATALOGUE_INGREDIENT_COMBINATIONS).toLocaleString()}
  </div>
  <div className="small muted">
  {isAr ? 'مادة وتركيبة فعالة': 'Active Ingredient Combinations'}
@@ -568,7 +581,7 @@ export default function Medicines() {
  </div>
  <div className="card"style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef'}}>
  <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a'}}>
- {(importReport?.verifiedBarcodesCount || 10525).toLocaleString()}
+ {(importReport?.verifiedBarcodesCount || CATALOGUE_BARCODE_COUNT).toLocaleString()}
  </div>
  <div className="small muted">
  {isAr ? 'باركود دوائي موثق': 'Verified Barcodes'}
@@ -576,7 +589,7 @@ export default function Medicines() {
  </div>
  <div className="card"style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef'}}>
  <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a'}}>
- {(importReport?.uniqueManufacturersCount || 5303).toLocaleString()}
+ {(importReport?.uniqueManufacturersCount || CATALOGUE_MANUFACTURER_COUNT).toLocaleString()}
  </div>
  <div className="small muted">
  {isAr ? 'شركة ومصنع دوائي': 'Pharma Manufacturers'}
@@ -662,12 +675,14 @@ export default function Medicines() {
  ? `المونوجرافات السريرية المرجعية (${items?.length || 32})`
  : `Clinical Reference Monographs (${items?.length || 32})`}
  </button>
+ {isPlatformAdmin && (
  <button
- className={`btn ${activeTab === 'audit_importer'? '': 'ghost'}`}
+ className={`btn ${activeTab === 'audit_importer' ? '' : 'ghost'}`}
  onClick={() => setActiveTab('audit_importer')}
  >
- {isAr ? 'تقرير الاستيراد الشامل (26,572) والتدقيق': 'Full Import Report (26,572) & Audit'}
+ {isAr ? 'تقرير الاستيراد الشامل (26,572) والتدقيق' : 'Full Import Report (26,572) & Audit'}
  </button>
+ )}
  <Link to="/cost-saver"className="btn ghost"style={{ borderColor: '#16a34a', color: '#15803d', fontWeight: 700 }}>
  {isAr ? 'حاسبة البديل الأرخص': 'Generic Cost Saver'}
  </Link>
@@ -944,7 +959,7 @@ export default function Medicines() {
 
  {aiBoxScanResult.alternatives.length > 0 && (
  <div style={{ fontSize: '0.82rem', color: '#065f46', background: '#ffffff', padding: '8px 12px', borderRadius: '10px', border: '1px solid #a7f3d0'}}>
- <b>{isAr ? 'بدائل مصرية مطابقة 100% في المادة الفعالة والتركيز:': '100% Bioequivalent Egyptian Alternatives:'}</b>{''}
+ <b>{isAr ? 'بدائل بنفس المادة الفعالة والتركيز والشكل حسب السجل (تأكد من الصيدلي قبل الاستبدال):': 'Same ingredient, strength & form per record (confirm with your pharmacist):'}</b>{''}
  {aiBoxScanResult.alternatives.map((alt) => `${alt.a || alt.n} (${alt.p ? alt.p + 'ج.م': ''})`).join('، ')}
  </div>
  )}
@@ -1441,7 +1456,7 @@ export default function Medicines() {
  const drugTokens = [item.a || '', item.n || '', item.g || ''];
  const occAlerts = evaluateOccupationalDrugSafety(
  drugTokens,
- profile.occupation || 'driver_transport',
+ profile.occupation || 'general',
  profile.factoryEnvironmentHazards,
  profile.workEnvironmentNotes
  );
@@ -1479,10 +1494,15 @@ export default function Medicines() {
  ? profile.customOccupationTitle
  : (isAr ? 'ملفك الصحي': 'Your Profile');
 
- let safetyState: 'safe'| 'danger'| 'caution'= 'safe';
- let safetyText = isAr
- ? `آمن مع ملفك ومهنتك (${occupationLabel})`
- : `Safe with your profile (${occupationLabel})`;
+ const profileAssessable = hasAssessableHealthProfile(profile);
+ let safetyState: 'safe'| 'danger'| 'caution'| 'unknown'= profileAssessable ? 'safe': 'unknown';
+ let safetyText = !profileAssessable
+ ? isAr
+ ? 'الملف الصحي غير مكتمل — الأمان غير مُقيَّم'
+ : 'Health profile incomplete — safety not assessed'
+ : isAr
+ ? `لم يُرصد تعارض مع البيانات المسجلة في ملفك (${occupationLabel}) — ده مش ضمان أمان`
+ : `No conflict found with your recorded profile data (${occupationLabel}) — not a safety guarantee`;
 
  if (hasAllergyConflict) {
  safetyState = 'danger';
@@ -1786,7 +1806,7 @@ export default function Medicines() {
  const drugTokens = [p.tradeNameAr || '', p.tradeNameEn || '', p.scientificComposition || ''];
  const occAlerts = evaluateOccupationalDrugSafety(
  drugTokens,
- profile.occupation || 'driver_transport',
+ profile.occupation || 'general',
  profile.factoryEnvironmentHazards,
  profile.workEnvironmentNotes
  );
@@ -1807,11 +1827,19 @@ export default function Medicines() {
  ? profile.customOccupationTitle
  : (isAr ? 'ملفك الصحي': 'Your Profile');
 
- const safetyState: 'safe'| 'danger'= occAlerts.length > 0 ? 'danger': 'safe';
+ const profileAssessable = hasAssessableHealthProfile(profile);
+ const safetyState: 'safe'| 'danger'| 'unknown'=
+ occAlerts.length > 0 ? 'danger': profileAssessable ? 'safe': 'unknown';
  const safetyText =
  occAlerts.length > 0
  ? (isAr ? 'تنبيه يقظة: يسبب النعاس ويحظر أثناء القيادة': 'Causes Drowsiness — Do not drive')
- : (isAr ? `آمن مع ملفك ومهنتك (${occupationLabel})`: `Safe with your profile (${occupationLabel})`);
+ : !profileAssessable
+ ? isAr
+ ? 'الملف الصحي غير مكتمل — الأمان غير مُقيَّم'
+ : 'Health profile incomplete — safety not assessed'
+ : isAr
+ ? `لم يُرصد تعارض مع البيانات المسجلة في ملفك (${occupationLabel}) — ده مش ضمان أمان`
+ : `No conflict found with your recorded profile data (${occupationLabel}) — not a safety guarantee`;
 
  return (
  <div
@@ -2043,7 +2071,7 @@ export default function Medicines() {
  )}
 
  {/* TAB 4: FULL 26,572-RECORD IMPORT REPORT & QUALITY AUDIT */}
- {activeTab === 'audit_importer'&& (
+ {isPlatformAdmin && activeTab === 'audit_importer' && (
  <section className="stack">
  <div className="card highlight-card">
  <h2>
@@ -2070,12 +2098,12 @@ export default function Medicines() {
  <tbody>
  <tr>
  <td><b>{isAr ? 'إجمالي السجلات الموجودة في الملف المرفق (eg_drugs.csv)': 'Total Records Found in Supplied File (eg_drugs.csv)'}</b></td>
- <td><b>{(importReport?.totalRecordsFound ?? 26572).toLocaleString()}</b></td>
+ <td><b>{(importReport?.totalRecordsFound ?? CATALOGUE_MEDICINE_COUNT).toLocaleString()}</b></td>
  <td><span className="badge approved">{isAr ? 'تم فحص الملف بالكامل 100%': '100% Inspected'}</span></td>
  </tr>
  <tr>
  <td><b>{isAr ? 'السجلات التي تم استيرادها ودمجها بنجاح في دوايا': 'Successfully Imported & Integrated Records'}</b></td>
- <td><b>{(importReport?.successfullyImportedRecords ?? 26572).toLocaleString()}</b></td>
+ <td><b>{(importReport?.successfullyImportedRecords ?? CATALOGUE_MEDICINE_COUNT).toLocaleString()}</b></td>
  <td><span className="badge approved">{isAr ? 'نشطة في البحث وصفحات الأدوية ومحرك الأمان': 'Active Across All Platform Modules'}</span></td>
  </tr>
  <tr>
@@ -2092,26 +2120,26 @@ export default function Medicines() {
  <td><b>{isAr ? 'السجلات المكررة (نفس الاسم والتركيز والشكل / باركود مشترك)': 'Duplicate Records (Name+Strength+Form / Shared Barcodes)'}</b></td>
  <td>
  <b>
- {importReport?.duplicateBrandStrengthFormGroups ?? 217} {isAr ? 'مجموعة اسمية': 'name groups'} /{''}
- {importReport?.duplicateSharedBarcodes ?? 672} {isAr ? 'باركود مشترك': 'shared barcodes'}
+ {importReport?.duplicateBrandStrengthFormGroups ?? 0} {isAr ? 'مجموعة اسمية': 'name groups'} /{''}
+ {importReport?.duplicateSharedBarcodes ?? 395} {isAr ? 'باركود مشترك': 'shared barcodes'}
  </b>
  </td>
  <td><span className="badge">{isAr ? 'تم الاحتفاظ بها بمعرفات مستقلة (eg-ID) لمنع فقدان العبوات': 'Retained with unique IDs'}</span></td>
  </tr>
  <tr>
  <td><b>{isAr ? 'سجلات ذات بيانات غير مكتملة في المصدر (Incomplete Information)': 'Records with Incomplete Source Fields'}</b></td>
- <td><b>{(importReport?.recordsWithIncompleteInformation ?? 22033).toLocaleString()}</b></td>
+ <td><b>{(importReport?.recordsWithIncompleteInformation ?? 16860).toLocaleString()}</b></td>
  <td>
  <span className="small muted">
  {isAr
- ? 'نقص الباركود (16,030)، الاستخدامات التفصيلية (18,456)، المادة الفعالة (2,758)، الشركة (310)، السعر (127)'
- : 'Missing barcode (16,030), detailed uses (18,456), active ingredient (2,758), company (310), price (127)'}
+ ? `نقص الباركود (${(importReport?.missingFieldsBreakdown?.barcode ?? 16045).toLocaleString()})، المادة الفعالة (${(importReport?.missingFieldsBreakdown?.active_ingredient ?? 2549).toLocaleString()})، الشركة (${(importReport?.missingFieldsBreakdown?.manufacturer ?? 306).toLocaleString()})، السعر (${(importReport?.missingFieldsBreakdown?.price ?? 123).toLocaleString()})`
+ : `Missing barcode (${(importReport?.missingFieldsBreakdown?.barcode ?? 16045).toLocaleString()}), active ingredient (${(importReport?.missingFieldsBreakdown?.active_ingredient ?? 2549).toLocaleString()}), manufacturer (${(importReport?.missingFieldsBreakdown?.manufacturer ?? 306).toLocaleString()}), price (${(importReport?.missingFieldsBreakdown?.price ?? 123).toLocaleString()})`}
  </span>
  </td>
  </tr>
  <tr>
  <td><b>{isAr ? 'سجلات تتطلب مراجعة يدوية/سريرية (Manual Review Queue)': 'Records Requiring Manual Clinical Review'}</b></td>
- <td><b>{(importReport?.recordsRequiringManualReview ?? 2882).toLocaleString()}</b></td>
+ <td><b>{(importReport?.recordsRequiringManualReview ?? 2549).toLocaleString()}</b></td>
  <td><span className="badge pending_review">{isAr ? 'مميزة بوضوح دون اختلاق قيم وهمية': 'Explicitly Flagged (Zero Fabrication)'}</span></td>
  </tr>
  </tbody>

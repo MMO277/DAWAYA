@@ -154,10 +154,10 @@ export default function SmartDoseTimeCalibrator({
 
  const presets = QUICK_TIME_PRESETS[normalizedFreq] || [];
  const cleanReasonAr = clinicalRegimen?.aiReasonAr
- ? clinicalRegimen.aiReasonAr.replace(/\s*اقتراح الذكاء الدوائي:/g, 'التوصية الصيدلانية القياسية:')
+ ? clinicalRegimen.aiReasonAr.replace(/\s*مقترح الذكاء الاصطناعي حسب المادة الفعالة:/g, 'مواعيد تنبيه مقترحة للتنظيم فقط — مش وصفة، والجرعة من النشرة أو الطبيب:')
  : '';
  const cleanReasonEn = clinicalRegimen?.aiReasonEn
- ? clinicalRegimen.aiReasonEn.replace(/\s*AI Clinical Suggestion:/g, 'Standard Clinical Regimen:')
+ ? clinicalRegimen.aiReasonEn.replace(/\s*AI Clinical Suggestion:/g, 'Suggested reminder times for organisation only — not a prescription; dose per leaflet/physician:')
  : '';
 
  return (

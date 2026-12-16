@@ -21,7 +21,7 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
  {
  id: 'cetal_250_syrup',
  tradeName: { ar: 'سيتال 250 مجم/5 مل شراب خافض للحرارة ومسكن (Cetal 250 Syrup)', en: 'Cetal 250mg/5ml Suspension (Paracetamol)'},
- genericName: { ar: 'باراسيتامول (خافض حرارة ومسكن آمن)', en: 'Paracetamol (Antipyretic & Analgesic)'},
+ genericName: { ar: 'باراسيتامول (خافض حرارة ومسكن)', en: 'Paracetamol (Antipyretic & Analgesic)'},
  concentrationMgPer5ml: 250,
  mgPerMl: 50,
  standardDoseMgPerKgPerDay: 45, // ~10-15 mg/kg per dose every 6-8h (3-4 times daily)

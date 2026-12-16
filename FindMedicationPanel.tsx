@@ -241,7 +241,7 @@ export function PartnerMedicationOrderModal({
  {isAr ?'المتابعة لبوابة الصيدلية الخارجية المعتمدة ↗':'Proceed to Partner Checkout ↗'}
  </a>
  )}
- <Link to="/partners?tab=orders"className="btn ghost"onClick={onClose}>
+ <Link to="/pharmacies?tab=orders"className="btn ghost"onClick={onClose}>
  {isAr ?'متابعة حالة الطلب':'Track Order Status'}
  </Link>
  <button type="button"className="btn ghost"onClick={onClose}>
@@ -605,7 +605,7 @@ export default function FindMedicationPanel({
  </p>
  </div>
 
- <Link to="/partners"className="btn ghost small">
+ <Link to="/pharmacies"className="btn ghost small">
  {isAr ?'دليل الشركاء والصيدليات الكامل ←':'Full Pharmacy Network →'}
  </Link>
  </div>
@@ -754,7 +754,7 @@ export default function FindMedicationPanel({
  {isAr ? 'عرض جميع المحافظات': 'Show All Governorates'}
  </button>
  )}
- <Link to="/partners"className="btn ghost small">
+ <Link to="/pharmacies"className="btn ghost small">
  {isAr ?'تصفح دليل الشركاء العام':'Browse Partner Directory'}
  </Link>
  </div>

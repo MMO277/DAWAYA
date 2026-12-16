@@ -26,9 +26,10 @@ import QRBlock from './QRBlock';
 import Disclaimer from './Disclaimer';
 import { ACTIVE_INGREDIENTS, EgyptianCommercialProduct } from './egyptianDrugDatabase';
 import { useAuth, isStaffOrAdminRole } from './authContext';
+import { compareUnitPrices, formatUnitPrice, unitPriceOf } from './alternativePricing';
 import { useLiveDrugCatalog } from './liveCatalogSync';
 import { QuickProductEditorModal } from './CommercialCatalogEditor';
-import { useSyncedHealthProfile } from './allergyData';
+import { hasAssessableHealthProfile, useSyncedHealthProfile } from './allergyData';
 import { useSyncedSchedules } from './trackerData';
 import { getClinicalProProfile, useClinicalProMode } from './clinicalProData';
 import {
@@ -41,7 +42,6 @@ import {
  compressDrugPhotoToDataUrl,
  saveCustomDrugImage,
  getDawayaClassifiedAlternatives,
- getDawayaIngredientEquivalents,
  getSmartClinicalRegimenForMedicine,
  recordRecentlyViewedMedicine,
  getDawayaLivePriceSyncStatus,
@@ -466,25 +466,34 @@ export default function MedicinePage() {
  [m, liveCatalogProducts]
  );
 
- const dawayaEquivalents = useMemo(() => {
+ // Exact matches (same ingredient, strength, form and route in the record)
+ // are kept apart from same-ingredient products in another strength or
+ // form: the second group is not an automatic substitute and must never
+ // be presented, priced or counted as if it were.
+ const classifiedAlternatives = useMemo(() => {
  const idxItem = findDawayaIndexItemSync(id);
- if (!idxItem) return [];
- return getDawayaIngredientEquivalents(idxItem, 12);
+ if (!idxItem) return { exactEquivalents: [], sameIngredientDifferentFormOrStrength: [] };
+ return getDawayaClassifiedAlternatives(idxItem, 12);
  }, [id, dawayaRecord]);
+ const dawayaEquivalents = classifiedAlternatives.exactEquivalents;
+ const differentFormAlternatives = classifiedAlternatives.sameIngredientDifferentFormOrStrength;
 
  const cheapestBioequivalent = useMemo(() => {
  const idxItem = findDawayaIndexItemSync(id);
  if (!idxItem || !idxItem.p || idxItem.p <= 0) return null;
- const classified = getDawayaClassifiedAlternatives(idxItem, 12);
- const cheaper = classified.exactEquivalents.filter(
- (eq) => eq.p !== null && eq.p > 0 && eq.p < idxItem.p! - 0.5
- );
- if (cheaper.length === 0) return null;
- const best = cheaper[0];
- const savedEgp = idxItem.p! - best.p!;
- const savedPct = Math.round((savedEgp / idxItem.p!) * 100);
- return { item: best, currentPrice: idxItem.p!, savedEgp, savedPct };
- }, [id, dawayaRecord]);
+ const target = { priceEgp: idxItem.p, packText: `${idxItem.n} ${idxItem.a}` };
+ // Saving is per unit, normalised to this pack's size. A smaller pack
+ // with a lower sticker price is not a saving, and when either pack
+ // size is not stated no saving is claimed at all.
+ let best: { item: (typeof dawayaEquivalents)[number]; comparison: NonNullable<ReturnType<typeof compareUnitPrices>> } | null = null;
+ for (const eq of dawayaEquivalents) {
+ const comparison = compareUnitPrices(target, { priceEgp: eq.p, packText: `${eq.n} ${eq.a}` });
+ if (!comparison || comparison.savedPerUnit <= 0) continue;
+ if (!best || comparison.savedPct > best.comparison.savedPct) best = { item: eq, comparison };
+ }
+ if (!best) return null;
+ return { item: best.item, currentPrice: idxItem.p, comparison: best.comparison };
+ }, [id, dawayaRecord, dawayaEquivalents]);
 
  useEffect(() => {
  if (!m) return;
@@ -785,6 +794,7 @@ export default function MedicinePage() {
 
  const findingsList = Array.isArray(safetyAssessment?.findings) ? safetyAssessment!.findings : [];
  const hasSafetyIssues = findingsList.length > 0 || personalProfileFlagMatches.length > 0 || occAlerts.length > 0;
+ const profileAssessable = hasAssessableHealthProfile(profile);
  const combinedSafetyLines: string[] = [
  ...findingsList.map((f) => `${pick(f.title, lang)} — ${pick(f.reason, lang)}`),
  ...personalProfileFlagMatches,
@@ -1131,7 +1141,7 @@ export default function MedicinePage() {
  cursor: 'pointer',
  }}
  >
- {isAr ? `متاح بديل أرخص بـ ${cheapestBioequivalent.savedEgp.toFixed(0)} ج.م `: `Save ${cheapestBioequivalent.savedEgp.toFixed(0)} EGP `}
+ {isAr ? `بديل أوفر بسعر الوحدة (${cheapestBioequivalent.comparison.savedPct}%) `: `Cheaper per unit (${cheapestBioequivalent.comparison.savedPct}%) `}
  </button>
  )}
  </div>
@@ -1143,8 +1153,8 @@ export default function MedicinePage() {
  marginTop: '16px',
  padding: '12px 16px',
  borderRadius: '14px',
- background: hasSafetyIssues ? '#fef2f2': '#f0fdf4',
- border: hasSafetyIssues ? '1.5px solid #ef4444': '1.5px solid #10b981',
+ background: hasSafetyIssues ? '#fef2f2': profileAssessable ? '#f0fdf4': '#fffbeb',
+ border: hasSafetyIssues ? '1.5px solid #ef4444': profileAssessable ? '1.5px solid #10b981': '1.5px solid #d97706',
  display: 'flex',
  alignItems: 'center',
  justifyContent: 'space-between',
@@ -1155,14 +1165,18 @@ export default function MedicinePage() {
  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', flex: 1 }}>
  <span style={{ fontSize: '1.3rem'}}>{hasSafetyIssues ? '': ''}</span>
  <div>
- <strong style={{ color: hasSafetyIssues ? '#991b1b': '#065f46', fontSize: '0.92rem', display: 'block'}}>
+ <strong style={{ color: hasSafetyIssues ? '#991b1b': profileAssessable ? '#065f46': '#92400e', fontSize: '0.92rem', display: 'block'}}>
  {hasSafetyIssues
  ? isAr
  ? 'تنبيه أمان دوائي مع ملفك الصحي أو أدويتك المسجلة:'
  : 'Safety Alert Detected with Your Saved Health Profile:'
+ : !profileAssessable
+ ? isAr
+ ? 'ملفك الصحي غير مكتمل — أمان هذا الدواء بالنسبة لك غير مُقيَّم'
+ : 'Your health profile is incomplete — safety for you has not been assessed'
  : isAr
- ? 'فحص الأمان مع ملفك الصحي: لا يوجد تعارض مع أدويتك أو حساسيتك المسجلة'
- : 'Safety Check: Safe with your saved medications and allergies'}
+ ? 'لم يُرصد تعارض مع أدويتك أو حساسيتك المسجلة — ده مش ضمان أمان'
+ : 'No conflict found with your recorded medications or allergies — not a safety guarantee'}
  </strong>
  {hasSafetyIssues && combinedSafetyLines.length > 0 ? (
  <ul style={{ margin: '4px 0 0', paddingInlineStart: '18px', color: '#991b1b', fontSize: '0.82rem', fontWeight: 700 }}>
@@ -1173,8 +1187,12 @@ export default function MedicinePage() {
  ) : (
  <span className="small muted">
  {isAr
- ? 'يتم فحص أي دواء تفتحه تلقائياً مع حساسيتك وأدويتك وحالتك الصحية وطبيعة عملك.'
- : 'Automatically screened against your recorded allergies, active meds, and occupation.'}
+ ? profileAssessable
+ ? 'الفحص بيقارن بالبيانات المسجلة في ملفك بس؛ أي حساسية أو دواء أو حالة مش مسجلة مش هتظهر في النتيجة. اسأل الصيدلي قبل الاستخدام.'
+ : 'أكمل ملفك الصحي (الحساسية، أدويتك الحالية، حالتك الصحية وطبيعة عملك) عشان نقدر نقارن الدواء ببياناتك. لحد ما تكمله، مفيش نتيجة أمان.'
+ : profileAssessable
+ ? 'This check only compares against data recorded in your profile; anything not recorded will not appear. Ask a pharmacist before use.'
+ : 'Complete your health profile (allergies, current medicines, conditions, occupation) so this medicine can be compared with your data. Until then there is no safety result.'}
  </span>
  )}
  </div>
@@ -1184,8 +1202,8 @@ export default function MedicinePage() {
  className="btn small ghost"
  style={{
  borderRadius: '999px',
- borderColor: hasSafetyIssues ? '#dc2626': '#059669',
- color: hasSafetyIssues ? '#991b1b': '#065f46',
+ borderColor: hasSafetyIssues ? '#dc2626': profileAssessable ? '#059669': '#d97706',
+ color: hasSafetyIssues ? '#991b1b': profileAssessable ? '#065f46': '#92400e',
  fontWeight: 800,
  }}
  >
@@ -1277,7 +1295,7 @@ export default function MedicinePage() {
  {/* ══════════════════════════════════════════════════════════════════════════
  BLOCK 2: DEDICATED ALTERNATIVES & BIOEQUIVALENT GENERICS BOX
  ══════════════════════════════════════════════════════════════════════════ */}
- {(dawayaEquivalents.length > 0 || commercialPackages.length > 0) && (
+ {(dawayaEquivalents.length > 0 || differentFormAlternatives.length > 0 || commercialPackages.length > 0) && (
  <section
  id="dawaya-alternatives-box"
  className="card"
@@ -1315,17 +1333,17 @@ export default function MedicinePage() {
  marginBottom: '6px',
  }}
  >
- {isAr ? 'مربع البدائل والمثائل المعتمدة بنفس المادة الفعالة': 'Verified Same-Ingredient Equivalents & Generics'}
+ {isAr ? 'البدائل بنفس المادة الفعالة — حسب بيانات السجل': 'Same-Ingredient Alternatives — Per Catalogue Record'}
  </span>
  <h2 style={{ margin: 0, fontSize: '1.28rem', color: '#0D1F38', fontWeight: 900 }}>
  {isAr
- ? `البدائل والمثائل المتطابقة لـ (${name}) في السوق المصري`
- : `Bioequivalent Generics & Alternatives for (${name})`}
+ ? `بدائل (${name}) بنفس المادة والتركيز والشكل في السوق المصري`
+ : `Alternatives for (${name}) — Same Ingredient, Strength & Form`}
  </h2>
  <p className="small muted"style={{ margin: '4px 0 0'}}>
  {isAr
- ? 'جميع الأدوية في هذا المربع تحتوي على نفس المادة الفعالة ومرتبة من الأقل سعراً لتوفير فاتورة العلاج (استشر الصيدلي عند الاستبدال):'
- : 'All medicines below contain the exact same active ingredient sorted by lowest price:'}
+ ? 'المثائل التالية بنفس المادة الفعالة والتركيز والشكل الدوائي وطريق الاستخدام حسب سجل دوايا، مرتبة بسعر الوحدة (لا بسعر العبوة) لأن أحجام العبوات تختلف. الاستبدال قرار الصيدلي أو الطبيب:'
+ : 'The equivalents below share the active ingredient, strength, dosage form and route in the DAWAYA record, sorted by unit price (not pack price) because pack sizes differ. Substitution is your pharmacist’s or doctor’s decision:'}
  </p>
  </div>
 
@@ -1382,13 +1400,13 @@ export default function MedicinePage() {
  <div>
  <div style={{ fontSize: '0.78rem', color: '#a7f3d0', fontWeight: 800 }}>
  {isAr
- ? `أرخص مثيل مطابق 100% — يوفر لك ${cheapestBioequivalent.savedEgp.toFixed(2)} ج.م (${cheapestBioequivalent.savedPct}%)`
- : `Best Value Equivalent — Save ${cheapestBioequivalent.savedEgp.toFixed(2)} EGP (${cheapestBioequivalent.savedPct}%)`}
+ ? `الأوفر بسعر الوحدة — توفير ${cheapestBioequivalent.comparison.savedPct}% للوحدة (${formatUnitPrice(cheapestBioequivalent.comparison.alternativeUnitPrice, cheapestBioequivalent.comparison.kind, true)} بدلاً من ${formatUnitPrice(cheapestBioequivalent.comparison.targetUnitPrice, cheapestBioequivalent.comparison.kind, true)})`
+ : `Cheapest per unit — ${cheapestBioequivalent.comparison.savedPct}% less per unit (${formatUnitPrice(cheapestBioequivalent.comparison.alternativeUnitPrice, cheapestBioequivalent.comparison.kind, false)} vs ${formatUnitPrice(cheapestBioequivalent.comparison.targetUnitPrice, cheapestBioequivalent.comparison.kind, false)})`}
  </div>
  <strong style={{ fontSize: '1.05rem', color: '#ffffff', display: 'block'}}>
  {isAr ? cheapestBioequivalent.item.a || cheapestBioequivalent.item.n : cheapestBioequivalent.item.n}{''}
  <span style={{ color: '#CFD29D', fontSize: '0.9rem'}}>
- ({cheapestBioequivalent.item.p?.toFixed(2)} {isAr ? 'ج.م': 'EGP'} بدلاً من {cheapestBioequivalent.currentPrice.toFixed(2)} {isAr ? 'ج.م': 'EGP'})
+ ({cheapestBioequivalent.item.p?.toFixed(2)} {isAr ? 'ج.م' : 'EGP'} / {cheapestBioequivalent.comparison.alternativeCount}{cheapestBioequivalent.comparison.kind === 'ml' ? (isAr ? ' مل' : ' ml') : (isAr ? ' وحدة' : ' units')} — {isAr ? `ما يعادل عبوتك (${cheapestBioequivalent.comparison.targetCount}) يكلف` : `the same ${cheapestBioequivalent.comparison.targetCount} would cost`} {cheapestBioequivalent.comparison.equivalentAlternativePrice.toFixed(2)} {isAr ? 'ج.م بدلاً من' : 'EGP vs'} {cheapestBioequivalent.currentPrice.toFixed(2)} {isAr ? 'ج.م' : 'EGP'})
  </span>
  </strong>
  </div>
@@ -1404,7 +1422,7 @@ export default function MedicinePage() {
  fontWeight: 900,
  }}
  >
- {isAr ? 'فتح صفحة المثيل الأرخص ': 'View Cheapest Generic '}
+ {isAr ? 'فتح صفحة البديل الأوفر ': 'View Cheapest-per-Unit Generic '}
  </Link>
  </div>
  )}
@@ -1419,14 +1437,15 @@ export default function MedicinePage() {
  }}
  >
  {dawayaEquivalents.map((eq, idx) => {
- const isCheaper =
- currentPriceEgp && eq.p && eq.p < currentPriceEgp - 0.5;
- const savedAmount =
- isCheaper && currentPriceEgp && eq.p ? currentPriceEgp - eq.p : 0;
- const savedPercent =
- savedAmount > 0 && currentPriceEgp
- ? Math.round((savedAmount / currentPriceEgp) * 100)
- : 0;
+ const comparison = idxItemSync
+ ? compareUnitPrices(
+ { priceEgp: currentPriceEgp, packText: `${idxItemSync.n} ${idxItemSync.a}` },
+ { priceEgp: eq.p, packText: `${eq.n} ${eq.a}` }
+ )
+ : null;
+ const eqUnit = unitPriceOf({ priceEgp: eq.p, packText: `${eq.n} ${eq.a}` });
+ const isCheaper = Boolean(comparison && comparison.savedPerUnit > 0);
+ const savedPercent = isCheaper && comparison ? comparison.savedPct : 0;
 
  return (
  <div
@@ -1458,11 +1477,15 @@ export default function MedicinePage() {
  >
  {isCheaper
  ? isAr
- ? `أوفر بـ ${savedAmount.toFixed(0)} ج.م (${savedPercent}%)`
- : `Save ${savedPercent}%`
+ ? `أوفر بسعر الوحدة (${savedPercent}%)`
+ : `Cheaper per unit (${savedPercent}%)`
+ : comparison
+ ? isAr
+ ? 'نفس المادة والتركيز والشكل'
+ : 'Same Ingredient, Strength & Form'
  : isAr
- ? 'مثيل بنفس المادة الفعالة'
- : 'Same Active Ingredient'}
+ ? 'حجم العبوة غير مذكور — لا مقارنة سعر'
+ : 'Pack size not stated — no price comparison'}
  </span>
 
  <span
@@ -1503,6 +1526,15 @@ export default function MedicinePage() {
  {eq.c}
  </span>
  )}
+ </div>
+ <div className="small muted" style={{ marginTop: '6px' }}>
+ {eqUnit
+ ? isAr
+ ? `عبوة ${eqUnit.size.count}${eqUnit.size.kind === 'ml' ? ' مل' : ' وحدة'} — سعر الوحدة ${formatUnitPrice(eqUnit.unitPrice, eqUnit.size.kind, true)}`
+ : `Pack of ${eqUnit.size.count}${eqUnit.size.kind === 'ml' ? ' ml' : ''} — ${formatUnitPrice(eqUnit.unitPrice, eqUnit.size.kind, false)}`
+ : isAr
+ ? 'حجم العبوة غير مذكور في السجل، فسعر العبوة وحده لا يقارن بغيره.'
+ : 'Pack size is not stated in the record, so the pack price alone is not comparable.'}
  </div>
  </div>
 
@@ -1588,6 +1620,35 @@ export default function MedicinePage() {
  ))}
  </div>
  )}
+
+ {differentFormAlternatives.length > 0 && (
+ <div style={{ marginTop: '18px', borderTop: '1px dashed #cbd5e1', paddingTop: '14px' }}>
+ <h3 style={{ margin: '0 0 4px', fontSize: '1rem', color: '#92400e' }}>
+ {isAr
+ ? `نفس المادة الفعالة بتركيز أو شكل مختلف (${differentFormAlternatives.length}) — ليست بديلاً تلقائياً`
+ : `Same Ingredient, Different Strength or Form (${differentFormAlternatives.length}) — Not an Automatic Substitute`}
+ </h3>
+ <p className="small muted" style={{ margin: '0 0 10px' }}>
+ {isAr
+ ? 'هذه المستحضرات تشترك في المادة الفعالة فقط؛ التركيز أو الشكل الدوائي أو طريق الاستخدام مختلف (مثل النقط أو الحقن بدل الأقراص)، فلا تُستبدل دون ضبط الجرعة مع الطبيب أو الصيدلي، ولا تُقارن أسعارها بسعر هذا الدواء.'
+ : 'These share only the active ingredient; strength, dosage form or route differs (for example drops or injections instead of tablets), so they must not be substituted without dose adjustment by a doctor or pharmacist, and their prices are not compared with this medicine.'}
+ </p>
+ <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+ {differentFormAlternatives.map((eq) => (
+ <Link
+ key={eq.i}
+ to={`/medicine/${eq.i}`}
+ className="btn small ghost"
+ style={{ fontWeight: 700, textDecoration: 'none' }}
+ >
+ {isAr ? eq.a || eq.n : eq.n}
+ {eq.s ? ` — ${eq.s}` : ''}
+ {eq.f ? ` (${eq.f})` : ''}
+ </Link>
+ ))}
+ </div>
+ </div>
+ )}
  </section>
  )}
 
@@ -1665,8 +1726,8 @@ export default function MedicinePage() {
  style={{
  padding: '12px 14px',
  borderRadius: '14px',
- background: splitMeal.splittingStatus === 'forbidden_sr_ec'|| splitMeal.splittingStatus === 'capsule_no_open'? '#fef2f2': '#f0fdf4',
- border: splitMeal.splittingStatus === 'forbidden_sr_ec'|| splitMeal.splittingStatus === 'capsule_no_open'? '1px solid #fca5a5': '1px solid #86efac',
+ background: splitMeal.splittingStatus === 'forbidden_sr_ec'|| splitMeal.splittingStatus === 'capsule_no_open'? '#fef2f2': splitMeal.splittingStatus === 'unknown_check_leaflet'? '#fffbeb': '#f0fdf4',
+ border: splitMeal.splittingStatus === 'forbidden_sr_ec'|| splitMeal.splittingStatus === 'capsule_no_open'? '1px solid #fca5a5': splitMeal.splittingStatus === 'unknown_check_leaflet'? '1px solid #fcd34d': '1px solid #86efac',
  }}
  >
  <div style={{ fontSize: '0.74rem', fontWeight: 900, color: '#0a6b4e', marginBottom: '2px'}}>
@@ -1742,11 +1803,11 @@ export default function MedicinePage() {
  const residualOnly = Boolean((dawayaRecord as unknown as { safetyResidual?: boolean }).safetyResidual);
  const label = (st: SafetyState) =>
  st === 'not_safe'
- ? isAr ? 'غير آمن': 'Not safe'
+ ? isAr ? 'تحذير في النشرة': 'Leaflet warns'
  : st === 'caution'
  ? isAr ? 'بحذر': 'Caution'
  : st === 'safe'
- ? isAr ? 'آمن': 'Safe'
+ ? isAr ? 'النشرة لا تمنع': 'Leaflet does not contraindicate'
  : residualOnly
  ? isAr ? 'مفيش مصدر يحكم': 'No source speaks'
  : isAr ? 'غير معلن': 'Undeclared';
@@ -2003,7 +2064,7 @@ export default function MedicinePage() {
  cursor: 'pointer',
  }}
  >
- {isAr ? 'فحص العلبة الأصلية ورمز QR': 'Authenticity & QR Code'}
+ {isAr ? 'علامات فحص العبوة ورمز QR': 'Package Signs & QR Code'}
  </button>
  </div>
 

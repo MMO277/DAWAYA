@@ -17,9 +17,18 @@
  *  - /medicine/<id> gets the medicine's real page: price, active ingredient,
  *    alternatives and warnings, so 26,572 sitemap URLs stop being 26,572 copies
  *    of the home page
- *  - duplicate routes get a canonical pointing at the page that should rank
+ *  - duplicate routes (/partners, /pharmacy-dashboard) 301 to the one
+ *    canonical route instead of rendering a second copy
+ *  - a path the app does not serve is a real 404 (status and page), not
+ *    the home shell with a 200
  */
-import { CANONICAL_OVERRIDES, PRIVATE_PREFIXES, ROUTE_SEO } from './_seo/routes.js';
+import {
+  CANONICAL_OVERRIDES,
+  PRIVATE_PREFIXES,
+  ROUTE_REDIRECTS,
+  ROUTE_SEO,
+  isKnownAppRoute,
+} from './_seo/routes.js';
 import { breadcrumb, escapeHtml, renderPage, siteGraph } from './_seo/shell.js';
 import {
   findMedicine,
@@ -104,15 +113,15 @@ function isPrivateRoute(pathname) {
 }
 
 /**
- * A medicine URL that does not resolve: 404 for a crawler (so it drops the URL
- * instead of indexing a duplicate of the home page), the app for a visitor, who
- * then sees the app's own not-found state.
+ * A URL that does not resolve: HTTP 404 with the app shell inside it, so a
+ * crawler drops the URL instead of indexing a duplicate of the home page
+ * and a visitor sees the app's own not-found page.
  */
-async function notFoundMedicine(request, env, origin, path, message, headers) {
+async function notFoundPage(request, env, origin, path, heading, message, headers) {
   const canonical = `${origin}${path}`;
   const shell = await (await env.ASSETS.fetch(new URL('/index.html', origin))).text();
   const html = renderPage(shell, {
-    title: 'لم نجد هذا الدواء | داويا',
+    title: `${heading} | داويا`,
     description: message,
     canonical,
     origin,
@@ -120,14 +129,18 @@ async function notFoundMedicine(request, env, origin, path, message, headers) {
     graph: siteGraph(origin),
     ssr: 'notfound',
     ssrPath: path,
-    body: `<div class="dw-ssr" lang="ar" dir="rtl"><h1>لم نجد هذا الدواء</h1><p>${escapeHtml(
+    body: `<div class="dw-ssr" lang="ar" dir="rtl"><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(
       message,
-    )}</p><p><a href="/medicines">دليل الأدوية والأسعار</a> · <a href="/">الصفحة الرئيسية</a></p></div>`,
+    )}</p><p><a href="/medicines">دليل الأدوية والأسعار</a> · <a href="/pharmacies">دليل الصيدليات</a> · <a href="/">الصفحة الرئيسية</a></p></div>`,
   });
   return new Response(request.method === 'HEAD' ? null : html, {
     status: 404,
     headers: { ...headers, 'cache-control': 'no-store' },
   });
+}
+
+function notFoundMedicine(request, env, origin, path, message, headers) {
+  return notFoundPage(request, env, origin, path, 'لم نجد هذا الدواء', message, headers);
 }
 
 export async function onRequest(context) {
@@ -159,6 +172,18 @@ export async function onRequest(context) {
     return new Response('Not Found', {
       status: 404,
       headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
+    });
+  }
+
+  // Duplicate routes redirect to the canonical one, query string intact.
+  const redirectTarget = ROUTE_REDIRECTS[path];
+  if (redirectTarget) {
+    return new Response(null, {
+      status: 301,
+      headers: {
+        location: `${origin}${redirectTarget}${url.search}`,
+        'cache-control': 'public, max-age=3600',
+      },
     });
   }
 
@@ -295,10 +320,23 @@ export async function onRequest(context) {
     return new Response(isHead ? null : html, { status: 200, headers });
   }
 
+  // A path the app does not serve is a real 404, not the home shell.
+  if (!isKnownAppRoute(path)) {
+    return notFoundPage(
+      request,
+      env,
+      origin,
+      path,
+      'الصفحة غير موجودة (404)',
+      'هذه الصفحة غير موجودة على منصة داويا. يمكن أن الرابط اتنقل أو اتكتب غلط — ابحث في دليل الأدوية أو ارجع للصفحة الرئيسية.',
+      headers,
+    );
+  }
+
   const shell = await loadShell();
 
   if (!privateRoute) {
-    // Unmapped app route: served exactly as before (the shell, home head).
+    // Known app route without its own copy: the shell, as before.
     return new Response(isHead ? null : shell.body, { status: 200, headers });
   }
   if (isHead) return new Response(null, { status: 200, headers });
