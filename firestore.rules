@@ -1058,6 +1058,9 @@ service cloud.firestore {
           );
     }
 
+    // Conversation isolation: an order/Rx chat belongs to that patient and that
+    // pharmacy only (patientUid match or canAccessPharmacyTenant on its pharmacyId).
+    // No other patient and no other pharmacy may read it; clients must never widen this.
     match /commerceOrders/{orderId} {
       allow read: if isSignedIn() && (
         isAdmin() ||

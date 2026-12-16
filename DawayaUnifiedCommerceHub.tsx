@@ -25,6 +25,7 @@ import {
  encodePrivateOrderMsg,
  getRemainingChatHours,
  getVisibleOrderChat,
+ checkMessageRateLimit,
  useDawayaCommerce,
  splitOrdersByArchive,
  summarizeOrderLines,
@@ -81,7 +82,21 @@ export default function DawayaUnifiedCommerceHub() {
  const { profile: userHealthProfile } = useSyncedHealthProfile();
  const flags = state.featureFlags;
 
- const [activeTab, setActiveTab] = useState<'cart'| 'budget'| 'orders'| 'rx'| 'inbox'>('cart');
+ const [activeTab, setActiveTab] = useState<'cart'| 'budget'| 'orders'| 'rx'| 'inbox'| 'messages'>('cart');
+ const [msgFilter, setMsgFilter] = useState<'all'| 'unread'| 'rx'| 'orders'>('all');
+ const [selectedConvKey, setSelectedConvKey] = useState<string>('');
+ const [convDraft, setConvDraft] = useState('');
+ const [spamNotice, setSpamNotice] = useState<{ key: string; until: number; text: string } | null>(null);
+ const [nowTick, setNowTick] = useState(() => Date.now());
+ // Last-opened timestamps per conversation (timestamps only, never message content),
+ // used locally to mark pharmacy replies as unread for this customer alone.
+ const [convOpenedAt, setConvOpenedAt] = useState<Record<string, number>>(() => {
+ try {
+ return JSON.parse(window.localStorage.getItem('dawaya_conv_opened_at') || '{}') || {};
+ } catch {
+ return {};
+ }
+ });
  const [submittingOrder, setSubmittingOrder] = useState(false);
  const [checkoutHint, setCheckoutHint] = useState('');
  const [orderError, setOrderError] = useState('');
@@ -118,6 +133,13 @@ export default function DawayaUnifiedCommerceHub() {
  pharmacyId: rolePharmacyId,
  });
  }, [user?.uid, role, rolePharmacyId]);
+
+ // Tick once a second only while an anti-spam countdown is showing.
+ useEffect(() => {
+ if (!spamNotice) return;
+ const id = window.setInterval(() => setNowTick(Date.now()), 1000);
+ return () => window.clearInterval(id);
+ }, [spamNotice]);
 
  const handleCompressRxPhoto = (file: File) => {
  const reader = new FileReader();
@@ -578,6 +600,177 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  );
  }
 
+ // ── Unified «الرسائل والروشتات» inbox ──────────────────────────────────────
+ // Privacy: only this signed-in customer's own orders/threads are listed.
+ // Broadcast offers (no targetPatientUid) are the existing promo inbox items.
+ const myUid = user?.uid || '';
+ const ownTimestamps = (msgs: Array<{ sender: string; sentAt?: number }>) =>
+ (msgs || []).filter((m) => m.sender === 'patient' && m.sentAt).map((m) => m.sentAt as number);
+ const guardSpam = (key: string, msgs: Array<{ sender: string; sentAt?: number }>): boolean => {
+ const res = checkMessageRateLimit(ownTimestamps(msgs));
+ if (res.allowed) return true;
+ const text =
+ res.reason === 'hourly'
+ ? `وصلت للحد الأقصى (٢٠ رسالة في الساعة) في المحادثة دي. تقدر تبعت تاني بعد ${Math.ceil(res.waitSeconds / 60)} دقيقة.`
+ : `استنى ${res.waitSeconds} ثواني بين كل رسالة والتانية عشان نحمي المحادثة من السبام.`;
+ setSpamNotice({ key, until: Date.now() + res.waitSeconds * 1000, text });
+ notify(text);
+ return false;
+ };
+ const spamCountdown = (key: string) =>
+ spamNotice && spamNotice.key === key && spamNotice.until > nowTick
+ ? Math.ceil((spamNotice.until - nowTick) / 1000)
+ : 0;
+ const markConvOpened = (key: string) => {
+ setConvOpenedAt((prev) => {
+ const next = { ...prev, [key]: Date.now() };
+ try {
+ window.localStorage.setItem('dawaya_conv_opened_at', JSON.stringify(next));
+ } catch {
+ /* private mode: unread badges simply reset next visit */
+ }
+ return next;
+ });
+ };
+ const sendOrderChatMessage = (ord: DawayaCommerceOrder, rawText: string): boolean => {
+ const txt = rawText.trim();
+ if (!txt || !myUid || (ord.patientUid && ord.patientUid !== myUid)) return false;
+ if (!guardSpam(`order:${ord.id}`, getVisibleOrderChat(ord))) return false;
+ const now = Date.now();
+ updateState((prev) => ({
+ ...prev,
+ orders: prev.orders.map((o) =>
+ o.id === ord.id && (!o.patientUid || o.patientUid === myUid)
+ ? {
+ ...o,
+ chatExpiresAt: now + ORDER_CHAT_TTL_MS,
+ chat: [
+ ...(o.chat || []),
+ {
+ id: `m-${now}`,
+ sender: 'patient' as const,
+ text: encodePrivateOrderMsg(txt, o.id, o.pharmacyId),
+ encrypted: true,
+ sentAt: now,
+ time: 'الآن',
+ },
+ ],
+ }
+ : o
+ ),
+ }));
+ return true;
+ };
+ const sendRxThreadMessage = (
+ thread: { id: string; patientUid?: string; messages: Array<{ sender: string; sentAt?: number }> },
+ rawText: string,
+ imageDataUrl?: string
+ ): boolean => {
+ const txt = rawText.trim();
+ if ((!txt && !imageDataUrl) || !myUid || (thread.patientUid && thread.patientUid !== myUid)) return false;
+ if (!guardSpam(`rx:${thread.id}`, thread.messages || [])) return false;
+ const now = Date.now();
+ updateState((prev) => ({
+ ...prev,
+ rxThreads: prev.rxThreads.map((t) =>
+ t.id === thread.id && (!t.patientUid || t.patientUid === myUid)
+ ? {
+ ...t,
+ updatedAt: now,
+ messages: [
+ ...t.messages,
+ {
+ sender: 'patient' as const,
+ text: txt || 'تم إرفاق صورة إضافية.',
+ time: 'الآن',
+ sentAt: now,
+ imageDataUrl: imageDataUrl || undefined,
+ },
+ ],
+ }
+ : t
+ ),
+ }));
+ return true;
+ };
+
+ type UnifiedConv = {
+ key: string;
+ kind: 'order' | 'rx' | 'inbox';
+ title: string;
+ subtitle: string;
+ lastText: string;
+ lastAt: number;
+ unread: boolean;
+ hasRxImage: boolean;
+ order?: DawayaCommerceOrder;
+ thread?: (typeof state.rxThreads)[number];
+ inboxMsg?: (typeof state.customerInbox)[number];
+ };
+ const unifiedConvs: UnifiedConv[] = !myUid
+ ? []
+ : [
+ ...(state.orders || [])
+ .filter((o) => o.patientUid === myUid)
+ .map((o): UnifiedConv => {
+ const chat = getVisibleOrderChat(o);
+ const last = chat[chat.length - 1];
+ const key = `order:${o.id}`;
+ return {
+ key,
+ kind: 'order',
+ title: o.pharmacyName,
+ subtitle: `طلب ${o.id} — ${(STATUS_BADGE[o.status] || STATUS_BADGE.pending).label}`,
+ lastText: last ? last.text : 'محادثة الطلب — ابعت رسالة للصيدلية',
+ lastAt: last?.sentAt || o.updatedAt || o.createdAt || 0,
+ unread: Boolean(last && last.sender === 'pharmacist' && (last.sentAt || 0) > (convOpenedAt[key] || 0)),
+ hasRxImage: chat.some((m) => Boolean(m.imageDataUrl)),
+ order: o,
+ };
+ }),
+ ...(state.rxThreads || [])
+ .filter((t) => t.patientUid === myUid)
+ .map((t): UnifiedConv => {
+ const last = t.messages[t.messages.length - 1];
+ const key = `rx:${t.id}`;
+ return {
+ key,
+ kind: 'rx',
+ title: t.pharmacyName,
+ subtitle: `روشتة ${t.id} — ${t.status === 'quoted' ? 'تم التسعير من الصيدلي' : t.status === 'approved' ? 'تم التأكيد' : 'بانتظار رد الصيدلي'}`,
+ lastText: last ? last.text : 'محادثة روشتة',
+ lastAt: last?.sentAt || t.updatedAt || t.createdAt || 0,
+ unread: Boolean(last && last.sender === 'pharmacist' && (last.sentAt || t.updatedAt || 0) > (convOpenedAt[key] || 0)),
+ hasRxImage: Boolean(t.prescriptionImageUrl) || t.messages.some((m) => Boolean(m.imageDataUrl)),
+ thread: t,
+ };
+ }),
+ ...(state.customerInbox || [])
+ .filter((m) => !m.targetPatientUid || m.targetPatientUid === myUid)
+ .map((m): UnifiedConv => ({
+ key: `inbox:${m.id}`,
+ kind: 'inbox',
+ title: m.from,
+ subtitle: m.title,
+ lastText: m.body,
+ lastAt: m.createdAt || 0,
+ unread: !m.read,
+ hasRxImage: false,
+ inboxMsg: m,
+ })),
+ ].sort((a, b) => Number(b.unread) - Number(a.unread) || b.lastAt - a.lastAt);
+ const unifiedUnread = unifiedConvs.filter((c) => c.unread).length;
+ const visibleConvs = unifiedConvs.filter((c) =>
+ msgFilter === 'all'
+ ? true
+ : msgFilter === 'unread'
+ ? c.unread
+ : msgFilter === 'rx'
+ ? c.kind === 'rx'
+ : c.kind === 'order'
+ );
+ const selectedConv = unifiedConvs.find((c) => c.key === selectedConvKey) || null;
+
  const rx = state.rxThreads[0] || null;
 
  return (
@@ -628,9 +821,10 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  { id: 'cart', label: `العربة (${state.cart.length})`, icon: 'cart'},
  { id: 'budget', label: 'محسّن ميزانية الروشتة ', icon: 'sparkles'},
  { id: 'orders', label: `طلباتي (${activeOrders.length})`, icon: 'filetext'},
+ { id: 'messages', label: `الرسائل والروشتات${unifiedUnread > 0 ? ` (${unifiedUnread})` : ''}`, icon: 'bell'},
  ...(flags.rxChatEnabled ? [{ id: 'rx', label: 'الروشتات', icon: 'camera'}] : []),
  ...(flags.promoCodesEnabled ? [{ id: 'inbox', label: `رسائلي (${state.customerInbox.length})`, icon: 'bell'}] : []),
- ] as Array<{ id: 'cart'| 'budget'| 'orders'| 'rx'| 'inbox'; label: string; icon: string }>
+ ] as Array<{ id: 'cart'| 'budget'| 'orders'| 'rx'| 'inbox'| 'messages'; label: string; icon: string }>
  ).map((tab) => (
  <button
  key={tab.id}
@@ -1560,32 +1754,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <button
  type="button"
  onClick={() => {
- const txt = draftVal.trim();
- if (!txt) return;
- const now = Date.now();
- updateState((prev) => ({
- ...prev,
- orders: prev.orders.map((o) =>
- o.id === ord.id
- ? {
- ...o,
- chatExpiresAt: now + ORDER_CHAT_TTL_MS,
- chat: [
- ...(o.chat || []),
- {
- id: `m-${now}`,
- sender: 'patient',
- text: encodePrivateOrderMsg(txt, o.id, o.pharmacyId),
- encrypted: true,
- sentAt: now,
- time: 'الآن',
- },
- ],
- }
- : o
- ),
- }));
+ if (sendOrderChatMessage(ord, draftVal)) {
  setOrderChatDrafts((prev) => ({ ...prev, [ord.id]: ''}));
+ }
  }}
  style={{ background: '#10B981', color: '#052E16', border: 'none', borderRadius: '10px', padding: '7px 14px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer'}}
  >
@@ -1639,6 +1810,11 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  notify('يرجى اختيار الصيدلية التي تريد إرسال الروشتة إليها أولاً.');
  return;
  }
+ // Anti-spam also covers opening a new thread with the same pharmacy.
+ const samePharmacyMsgs = (state.rxThreads || [])
+ .filter((t) => t.patientUid === myUid && t.pharmacyId === chosenPharmacy.id)
+ .flatMap((t) => t.messages || []);
+ if (!guardSpam(`rx-new:${chosenPharmacy.id}`, samePharmacyMsgs)) return;
  const newId = `RX-${Date.now().toString().slice(-6)}`;
  const nowTs = Date.now();
  updateState((prev) => ({
@@ -1661,6 +1837,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  sender: 'patient',
  text: txt || 'تم إرسال صورة الروشتة للتسعير والتأكد من التوفر.',
  time: 'الآن',
+ sentAt: nowTs,
  imageDataUrl: rxUploadPreview || undefined,
  },
  ],
@@ -1847,30 +2024,10 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <button
  type="button"
  onClick={() => {
- const txt = rxChatDraft.trim();
- if (!txt && !rxUploadPreview) return;
- updateState((prev) => ({
- ...prev,
- rxThreads: prev.rxThreads.map((t) =>
- t.id === activeThread.id
- ? {
- ...t,
- updatedAt: Date.now(),
- messages: [
- ...t.messages,
- {
- sender: 'patient',
- text: txt || 'تم إرفاق صورة إضافية.',
- time: 'الآن',
- imageDataUrl: rxUploadPreview || undefined,
- },
- ],
- }
- : t
- ),
- }));
+ if (sendRxThreadMessage(activeThread, rxChatDraft, rxUploadPreview || undefined)) {
  setRxChatDraft('');
  setRxUploadPreview('');
+ }
  }}
  style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer'}}
  >
@@ -1882,6 +2039,119 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  </div>
  );
  })()}
+
+ {/* TAB: UNIFIED MESSAGES & PRESCRIPTIONS INBOX */}
+ {activeTab === 'messages' && (
+ <div style={{ display: 'grid', gap: '12px' }}>
+ <div className="card" style={{ padding: '16px', borderRadius: '16px', display: 'grid', gap: '10px' }}>
+ <strong style={{ color: '#0D1F38', fontSize: '0.98rem' }}>الرسائل والروشتات</strong>
+ <div style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 700 }}>
+ كل محادثة خاصة بينك وبين الصيدلية المعنية بس — محدش تاني يقدر يشوفها.
+ </div>
+ {!myUid ? (
+ <div style={{ textAlign: 'center', padding: '18px', color: '#64748B', fontWeight: 800 }}>
+ سجّل دخولك عشان تشوف رسائلك وروشتاتك الخاصة.
+ <div>
+ <button type="button" onClick={() => openAuthModal('login')} style={{ marginTop: '10px', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 18px', fontWeight: 900, cursor: 'pointer' }}>
+ تسجيل الدخول
+ </button>
+ </div>
+ </div>
+ ) : (
+ <>
+ <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+ {([
+ { id: 'all', label: 'الكل' },
+ { id: 'unread', label: `غير مقروء (${unifiedUnread})` },
+ { id: 'rx', label: 'روشتات' },
+ { id: 'orders', label: 'طلبات' },
+ ] as Array<{ id: 'all' | 'unread' | 'rx' | 'orders'; label: string }>).map((f) => (
+ <button key={f.id} type="button" onClick={() => setMsgFilter(f.id)} style={{ padding: '7px 13px', borderRadius: '999px', border: msgFilter === f.id ? '1.5px solid #0a6b4e' : '1px solid #CBD5E1', background: msgFilter === f.id ? '#ECFDF5' : '#FFFFFF', color: msgFilter === f.id ? '#065F46' : '#334155', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}>
+ {f.label}
+ </button>
+ ))}
+ </div>
+ {visibleConvs.length === 0 ? (
+ <div style={{ textAlign: 'center', padding: '22px', color: '#64748B', fontWeight: 800 }}>
+ هنا هتوصلك رسائل الصيدليات وردود الروشتات ومتابعة طلباتك.
+ </div>
+ ) : (
+ <div style={{ display: 'grid', gap: '8px' }}>
+ {visibleConvs.map((c) => (
+ <button key={c.key} type="button" onClick={() => { setSelectedConvKey(c.key); markConvOpened(c.key); if (c.kind === 'inbox' && c.inboxMsg && !c.inboxMsg.read) { updateState((prev) => ({ ...prev, customerInbox: prev.customerInbox.map((m) => (m.id === c.inboxMsg!.id ? { ...m, read: true } : m)) })); } }} style={{ textAlign: 'right', display: 'grid', gap: '3px', padding: '12px', borderRadius: '14px', border: selectedConvKey === c.key ? '1.5px solid #0a6b4e' : '1px solid #E2E8F0', background: c.unread ? '#F0FDF4' : '#FFFFFF', cursor: 'pointer' }}>
+ <span style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
+ <strong style={{ color: '#0D1F38', fontSize: '0.9rem' }}>{c.title}{c.hasRxImage ? ' — روشتة مرفقة' : ''}</strong>
+ {c.unread && <span style={{ background: '#0a6b4e', color: '#FFFFFF', borderRadius: '999px', padding: '1px 9px', fontSize: '0.7rem', fontWeight: 900 }}>جديد</span>}
+ </span>
+ <span style={{ fontSize: '0.76rem', color: '#0097A7', fontWeight: 800 }}>{c.subtitle}</span>
+ <span style={{ fontSize: '0.82rem', color: '#475569', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.lastText}</span>
+ </button>
+ ))}
+ </div>
+ )}
+ </>
+ )}
+ </div>
+
+ {myUid && selectedConv && (
+ <div className="card" style={{ padding: '16px', borderRadius: '16px', display: 'grid', gap: '10px' }}>
+ <strong style={{ color: '#0D1F38' }}>{selectedConv.title}</strong>
+ <div style={{ fontSize: '0.78rem', color: '#0097A7', fontWeight: 800 }}>{selectedConv.subtitle}</div>
+ {selectedConv.kind === 'rx' && selectedConv.thread?.prescriptionImageUrl && (
+ <img src={selectedConv.thread.prescriptionImageUrl} alt="صورة الروشتة" style={{ maxWidth: '320px', width: '100%', borderRadius: '12px', border: '1px solid #E2E8F0' }} />
+ )}
+ {selectedConv.kind === 'order' && selectedConv.order && (
+ <div style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 700 }}>
+ محادثة خاصة مع الصيدلية دي بخصوص الطلب ده — تُحذف تلقائيًا بعد ٢٤ ساعة (متبقي ~{getRemainingChatHours(selectedConv.order)} ساعة).
+ </div>
+ )}
+ <div style={{ display: 'grid', gap: '8px', maxHeight: '360px', overflowY: 'auto', padding: '4px' }}>
+ {selectedConv.kind === 'inbox' && selectedConv.inboxMsg ? (
+ <div style={{ padding: '10px 12px', borderRadius: '12px', background: '#F1F5F9', color: '#0D1F38', fontSize: '0.84rem' }}>
+ <div style={{ fontWeight: 900 }}>{selectedConv.inboxMsg.title}</div>
+ <div>{selectedConv.inboxMsg.body}</div>
+ {selectedConv.inboxMsg.code && (
+ <button type="button" onClick={() => { setPromoInput(selectedConv.inboxMsg!.code!); setAppliedCode(selectedConv.inboxMsg!.code!); setActiveTab('cart'); notify(`تم تطبيق كود الخصم ${selectedConv.inboxMsg!.code} في العربة`); }} style={{ marginTop: '8px', background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, cursor: 'pointer' }}>
+ تطبيق الكود {selectedConv.inboxMsg.code} في العربة
+ </button>
+ )}
+ </div>
+ ) : (
+ (selectedConv.kind === 'order' && selectedConv.order
+ ? getVisibleOrderChat(selectedConv.order)
+ : selectedConv.thread?.messages || []
+ ).map((m, idx) => (
+ <div key={m.id || idx} style={{ padding: '10px 12px', borderRadius: '12px', fontSize: '0.84rem', background: m.sender === 'patient' ? '#0F7659' : '#F1F5F9', color: m.sender === 'patient' ? '#FFFFFF' : '#0D1F38', justifySelf: m.sender === 'patient' ? 'start' : 'end', maxWidth: '88%' }}>
+ <div style={{ fontWeight: 800, fontSize: '0.76rem', marginBottom: '3px', opacity: 0.9 }}>
+ {m.sender === 'patient' ? 'أنت' : selectedConv.title} • {m.time}
+ </div>
+ {m.imageDataUrl && (
+ <img src={m.imageDataUrl} alt="صورة مرفقة" style={{ maxWidth: '240px', width: '100%', borderRadius: '8px', marginBottom: '6px', display: 'block' }} />
+ )}
+ <div>{m.text}</div>
+ </div>
+ ))
+ )}
+ </div>
+ {selectedConv.kind !== 'inbox' && (
+ <>
+ {spamCountdown(selectedConv.key) > 0 && spamNotice && (
+ <div role="status" style={{ fontSize: '0.8rem', fontWeight: 800, color: '#92400E', background: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: '10px', padding: '9px 12px' }}>
+ {spamNotice.text} (متبقي {spamCountdown(selectedConv.key)} ثانية)
+ </div>
+ )}
+ <div style={{ display: 'flex', gap: '6px' }}>
+ <input type="text" value={convDraft} onChange={(e) => setConvDraft(e.target.value)} placeholder="اكتب ردك للصيدلية..." style={{ flex: 1, border: '1px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem' }} />
+ <button type="button" disabled={spamCountdown(selectedConv.key) > 0} onClick={() => { const ok = selectedConv.kind === 'order' && selectedConv.order ? sendOrderChatMessage(selectedConv.order, convDraft) : selectedConv.thread ? sendRxThreadMessage(selectedConv.thread, convDraft) : false; if (ok) setConvDraft(''); }} style={{ background: spamCountdown(selectedConv.key) > 0 ? '#94A3B8' : '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 900, cursor: spamCountdown(selectedConv.key) > 0 ? 'not-allowed' : 'pointer' }}>
+ {spamCountdown(selectedConv.key) > 0 ? `استنى ${spamCountdown(selectedConv.key)}` : 'إرسال'}
+ </button>
+ </div>
+ </>
+ )}
+ </div>
+ )}
+ </div>
+ )}
 
  {/* TAB 4: REAL VIP INBOX ONLY */}
  {activeTab === 'inbox'&& flags.promoCodesEnabled && (
