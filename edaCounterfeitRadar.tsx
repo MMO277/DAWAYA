@@ -189,13 +189,13 @@ export function EdaCounterfeitRadarCard({
  }}
  >
  {isAr
- ? 'رادار هيئة الدواء المصرية لكشف الغش التجاري وفحص العبوة'
- : 'EDA Counterfeit & Package Authenticity Radar'}
+ ? 'دليل فحص ظاهري للعبوة — مش جهة رسمية ومش إثبات أصالة'
+ : 'Visual package-check guide — not an official body, not proof of authenticity'}
  </span>
  <h2 style={{ margin: 0, fontSize: '1.08rem'}}>
  {isAr
- ? `إزاي تتأكد إن عبوة (${medicineNameAr}) أصلية 100% ومش مغشوشة؟`
- : `How to verify (${medicineNameEn}) is 100% authentic`}
+ ? `علامات ظاهرة تساعدك تشك في عبوة (${medicineNameAr}) المغشوشة — من غير ما تثبت الأصالة`
+ : `Visible signs that raise suspicion about a (${medicineNameEn}) pack — they cannot prove authenticity`}
  </h2>
  </div>
  </div>
@@ -234,7 +234,7 @@ export function EdaCounterfeitRadarCard({
  }}
  >
  <b className="small"style={{ color: '#047857', display: 'block', marginBottom: '6px'}}>
- <Icon name="circleCheck"size={15} style={{ verticalAlign: "-0.15em"}} /> {isAr ? 'علامات العبوة الأصلية المعتمدة:': 'Signs of an Authentic Package:'}
+ <Icon name="circleCheck"size={15} style={{ verticalAlign: "-0.15em"}} /> {isAr ? 'علامات مطمئنة ظاهرياً (مش إثبات أصالة):': 'Reassuring visible signs (not proof of authenticity):'}
  </b>
  <ul className="small"style={{ margin: 0, paddingInlineStart: '18px', lineHeight: 1.6 }}>
  {(matchedSpecificAlert
@@ -396,8 +396,8 @@ export function EdaCounterfeitRadarCard({
  >
  {''}
  {isAr
- ? 'تطابق سليم لرقم التشغيلة بين العلبة والشريط الداخلي مع سلامة علامات الفحص الظاهري.'
- : 'Batch numbers match between box and inner strip, and visual authenticity checks passed.'}
+ ? 'رقم التشغيلة متطابق بين العلبة والشريط والعلامات الظاهرة سليمة — ده مطمئن ظاهرياً بس مش إثبات إن العبوة أصلية، لأن الباركود وأرقام التشغيلة ممكن تتقلد. اشتري من صيدلية مرخصة، ولو شاكك تواصل مع هيئة الدواء (15301).'
+ : 'Batch numbers match and visible signs look intact — reassuring, but not proof the pack is authentic, since barcodes and batch numbers can be copied. Buy from a licensed pharmacy; if in doubt contact the Egyptian Drug Authority (15301).'}
  </div>
  )}
  </div>

@@ -29,7 +29,12 @@ import {
   checkDrugAllergySafety,
   getProfileStorageKey,
 } from './allergyData';
-import { findInteractionRule, resolveTargetId } from './interactionsData';
+import {
+  findInteractionRule,
+  findActiveIngredientInteractionRule,
+  ACTIVE_INGREDIENT_INTERACTION_RULES,
+  resolveTargetId,
+} from './interactionsData';
 import { normalizeRadarWorkspace } from './trackerData';
 import { ACTIVE_INGREDIENTS, EGYPTIAN_COMMERCIAL_PRODUCTS } from './egyptianDrugDatabase';
 import { runDatabaseQualityAudit, deduplicateCommercialCatalog, computeSmartDeduplicationKey } from './dataAuditEngine';
@@ -605,6 +610,142 @@ export async function runAllSafetyEngineTests(): Promise<TestCaseResult[]> {
       );
     }
   );
+
+  // TEST 17: Documented active-ingredient pair rules (effect + source, symmetric)
+  await runTest(
+    17,
+    'Active-ingredient pair rules carry effect + documented source and match symmetrically (Warfarin+Aspirin, Clopidogrel+Esomeprazole, NSAID token, Linezolid+SSRI)',
+    () => {
+      assertCondition(
+        ACTIVE_INGREDIENT_INTERACTION_RULES.length >= 25,
+        `Expected at least 25 documented pair rules, got ${ACTIVE_INGREDIENT_INTERACTION_RULES.length}`
+      );
+      for (const rule of ACTIVE_INGREDIENT_INTERACTION_RULES) {
+        assertCondition(
+          Boolean(rule.effect.ar && rule.effect.en),
+          `Pair rule ${rule.id} must carry a bilingual clinical effect`
+        );
+        assertCondition(
+          Boolean(rule.source && rule.source.title && rule.source.url),
+          `Pair rule ${rule.id} must carry a documented source title + URL`
+        );
+        assertCondition(
+          rule.ingredientsA.length > 0 && rule.ingredientsB.length > 0,
+          `Pair rule ${rule.id} must name active ingredients on both sides`
+        );
+      }
+
+      const warfarinAspirin = findInteractionRule('warfarin', 'aspirin');
+      assertCondition(Boolean(warfarinAspirin), 'Warfarin + Aspirin must resolve to a documented rule');
+      assertCondition(warfarinAspirin!.severity === 'severe', 'Warfarin + Aspirin must be severe');
+      assertCondition(
+        Boolean(warfarinAspirin!.source?.url.includes('dailymed')),
+        'Warfarin + Aspirin rule must cite the FDA/DailyMed label source'
+      );
+      assertCondition(
+        findActiveIngredientInteractionRule('aspirin', 'warfarin')?.id === 'pair-warfarin-aspirin',
+        'Pair-rule matching must be symmetric (Aspirin + Warfarin)'
+      );
+      assertCondition(
+        findActiveIngredientInteractionRule('clopidogrel', 'esomeprazole')?.severity === 'severe',
+        'Clopidogrel + Esomeprazole must be a severe documented rule'
+      );
+      assertCondition(
+        ['pair-warfarin-nsaid','pair-warfarin-ibuprofen'].includes(findActiveIngredientInteractionRule('ibuprofen', 'warfarin')?.id || ''),
+        'Ibuprofen must match a Warfarin bleeding rule (specific or NSAID class)'
+      );
+      assertCondition(
+        findActiveIngredientInteractionRule('escitalopram', 'linezolid')?.severity === 'severe',
+        'Escitalopram + Linezolid (serotonin syndrome) must be severe'
+      );
+      // Non-antibiotic catalog ingredients must not trigger generic antibiotic rules
+      assertCondition(
+        findInteractionRule('bisoprolol', 'warfarin') === undefined,
+        'Bisoprolol + Warfarin has no documented rule and must stay unknown, not a generic antibiotic caution'
+      );
+    }
+  );
+
+  // TEST 18: Pair rules fire through the safety engine by brand/co-medication
+  await runTest(
+    18,
+    'Pair rules fire through evaluateMedicationSafety (Plavix+Nexium, Eliquis+Aspirin co-med, Cipralex+Averozolid)',
+    () => {
+      const plavixReport = evaluateMedicationSafety({
+        medications: ['Plavix 75mg Tablets', 'Nexium 40mg Tablets'],
+        healthProfile: { age: '60', allergies: [], medications: [] },
+      });
+      assertCondition(
+        plavixReport.groupedFindings.interactions.some((f) => f.severity === 'urgent'),
+        'Plavix (Clopidogrel) + Nexium (Esomeprazole) must emit an urgent interaction finding'
+      );
+
+      const eliquisReport = evaluateMedicationSafety({
+        medications: ['Eliquis 5mg Tablets'],
+        coMedicationIds: ['aspirin'],
+        healthProfile: { age: '70', allergies: [], medications: [] },
+      });
+      assertCondition(
+        eliquisReport.groupedFindings.interactions.some((f) => f.severity === 'urgent'),
+        'Eliquis (Apixaban) + Aspirin co-medication must emit an urgent bleeding finding'
+      );
+
+      const serotoninReport = evaluateMedicationSafety({
+        medications: ['Cipralex 10mg Tablets', 'Averozolid 600mg Film-Coated Tablets'],
+        healthProfile: { age: '40', allergies: [], medications: [] },
+      });
+      assertCondition(
+        serotoninReport.groupedFindings.interactions.some((f) => f.severity === 'urgent'),
+        'Cipralex (Escitalopram) + Averozolid (Linezolid) must emit an urgent serotonin-syndrome finding'
+      );
+    }
+  );
+
+  // TEST 19: Unknown pair = incomplete check, never no_known_alerts
+  await runTest(
+    19,
+    'Unknown interaction pair yields incomplete_check (not no_known_alerts) with explicit banner',
+    () => {
+      const report = evaluateMedicationSafety({
+        medications: ['Amoxil 500mg Capsules', 'Averozolid 600mg Film-Coated Tablets'],
+        healthProfile: {
+          age: '35',
+          allergies: [],
+          medications: [],
+          renalStatus: 'normal',
+          hepaticStatus: 'normal',
+        },
+      });
+      assertCondition(
+        report.completeness.unverifiedInteractionPairs.length > 0,
+        'Pair without a documented rule must be recorded as unverified'
+      );
+      assertCondition(
+        report.overallStatus === 'incomplete_check',
+        `Unknown pair must set overallStatus to incomplete_check, got ${report.overallStatus}`
+      );
+      assertCondition(
+        report.completeness.status === 'partial',
+        `Unknown pair must set completeness.status to partial, got ${report.completeness.status}`
+      );
+      assertCondition(
+        report.completeness.summaryBanner.en.includes('Incomplete') &&
+          report.completeness.summaryBanner.en.includes('does not mean safe'),
+        'Banner must state the check is incomplete and absence of a rule does not mean safe'
+      );
+    }
+  );
+  // TEST 20: Trade-name / generic coverage beyond 119 core catalog
+  await runTest(20,'Trade names resolve to rules (Marevan+Aspocid, Xarelto+Klacid, Zoloft+Tramal, no duplicate rule ids)',()=>{
+    const ids=ACTIVE_INGREDIENT_INTERACTION_RULES.map(r=>r.id);
+    assertCondition(new Set(ids).size===ids.length,'Duplicate interaction rule ids remain');
+    const pairs=new Set(ACTIVE_INGREDIENT_INTERACTION_RULES.map(r=>[r.ingredientsA.slice().sort().join(','),r.ingredientsB.slice().sort().join(',')].sort().join('|')));
+    assertCondition(pairs.size===ids.length,'Duplicate unordered interaction pairs remain');
+    for(const [a,b,label] of [['Marevan 5mg','Aspocid 75mg','Marevan+Aspocid bleeding'],['Xarelto 20mg','Klacid 500mg','Xarelto+Klacid bleeding'],['Zoloft 50mg','Tramal 50mg','Zoloft+Tramal serotonin']] as const){
+      const report=evaluateMedicationSafety({medications:[a,b],healthProfile:{age:'50',allergies:[],medications:[]}});
+      assertCondition(report.groupedFindings.interactions.length>0,`${label} must emit interaction, got ${report.overallStatus}`);
+    }
+  });
 
   return results;
 }

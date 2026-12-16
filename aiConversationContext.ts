@@ -73,9 +73,11 @@ import {
  compactItemToFullRecord,
  dawayaRecordToMedicineMonograph,
  findDawayaIndexItemSync,
+ getDawayaClassifiedAlternatives,
  searchDawayaIndex,
 } from './dawayaDrugDatabaseService';
 import { norm } from './search';
+import { compareUnitPrices } from './alternativePricing';
 
 export interface InteractiveTriagePrompt {
  labelAr: string;
@@ -2297,7 +2299,18 @@ export function buildOpenEgyptianOfflineFallback(userText: string, lang: Lang): 
  const directMed = findDawayaIndexItemSync(lookupToken);
  if (directMed) {
  const alts = getDawayaClassifiedAlternatives(directMed, 5);
- const cheaperEq = alts.exactEquivalents.find((e) => e.p && directMed.p && e.p < directMed.p - 0.5);
+ // Cheaper per unit, not cheaper sticker price: pack sizes differ, and
+ // an unstated pack size cannot support a saving claim.
+ const cheaperEq = alts.exactEquivalents
+ .map((e) => ({
+ e,
+ cmp: compareUnitPrices(
+ { priceEgp: directMed.p, packText: `${directMed.n} ${directMed.a}` },
+ { priceEgp: e.p, packText: `${e.n} ${e.a}` }
+ ),
+ }))
+ .filter((x) => x.cmp && x.cmp.savedPerUnit > 0)
+ .sort((x, y) => (y.cmp?.savedPct || 0) - (x.cmp?.savedPct || 0))[0];
  if (lang === 'ar') {
  const lines = [
  `**بيانات «${directMed.a || directMed.n}» من موسوعة دوايا المصرية:**`,
@@ -2306,14 +2319,14 @@ export function buildOpenEgyptianOfflineFallback(userText: string, lang: Lang): 
  `• **السعر الرسمي المسجل:** ${directMed.p ? `${directMed.p.toFixed(2)} ج.م`: 'غير محدد بالسجل'}`,
  ];
  if (cheaperEq) {
- lines.push(`• ** بديل مصري أرخص مطابق 100% في المادة الفعالة:** ${cheaperEq.a || cheaperEq.n} بسعر **${cheaperEq.p?.toFixed(2)} ج.م**`);
+ lines.push(`• **بديل بنفس المادة والتركيز والشكل أوفر بسعر الوحدة (${cheaperEq.cmp?.savedPct}%):** ${cheaperEq.e.a || cheaperEq.e.n} بسعر عبوة **${cheaperEq.e.p?.toFixed(2)} ج.م** — تأكد من الصيدلي قبل الاستبدال`);
  }
  lines.push(`• تقدر تفتح صفحة الدواء الكاملة من دليل الأدوية لمعرفة التحذيرات الـ 7 والتداخلات بالتفصيل.`);
  return lines.join('\n');
  }
  return (
  `**${directMed.n}** — Active Ingredient: ${directMed.g || 'N/A'} | Form: ${directMed.d || 'N/A'} | Official Price: ${directMed.p ? directMed.p + 'EGP': 'N/A'}`+
- (cheaperEq ? `| Cheaper Bioequivalent: ${cheaperEq.n} (${cheaperEq.p} EGP)`: '')
+ (cheaperEq ? `| Cheaper per unit (${cheaperEq.cmp?.savedPct}%): ${cheaperEq.e.n} (${cheaperEq.e.p} EGP/pack) — confirm substitution with your pharmacist`: '')
  );
  }
 

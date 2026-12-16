@@ -209,7 +209,7 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
  keywords: 'منبه جرس صوت مواعيد كورس التزام alarm voice tracker',
  },
  {
- to: '/partners',
+ to: '/pharmacies',
  icon: '',
  titleAr: 'دليل الصيدليات المعتمدة وشركاء الرعاية في 27 محافظة',
  titleEn: 'Verified Pharmacy Network & Healthcare Partners',

@@ -901,7 +901,7 @@ export function PartnerPublicProfilePage() {
  ? 'هذا الملف غير منشور للجمهور العام أو تم إيقاف ظهوره مؤقتاً بواسطة إدارة المنصة.'
  : 'This partner profile is not currently published for public access.'}
  </p>
- <Link to="/partners"className="btn">
+ <Link to="/pharmacies"className="btn">
  {isAr ? 'العودة لدليل الشركاء': 'Back to Partner Directory'}
  </Link>
  </div>
@@ -926,7 +926,7 @@ export function PartnerPublicProfilePage() {
  return (
  <main className="wrap stack"dir={isAr ? 'rtl': 'ltr'}>
  <div>
- <Link to="/partners"className="btn ghost small">
+ <Link to="/pharmacies"className="btn ghost small">
  {isAr ? '→ العودة إلى دليل الشركاء والصيدليات': '← Back to Partner Directory'}
  </Link>
  </div>
@@ -1267,7 +1267,7 @@ export function PublicPartnerPlacementSection({
  : 'Explore participating pharmacies, nearby branches in your governorate, and our "Find This Medication"network.'}
  </p>
  </div>
- <Link to="/partners"className="btn"style={{ background: '#0d9488'}}>
+ <Link to="/pharmacies"className="btn"style={{ background: '#0d9488'}}>
  {tr(lang,'افتح دليل الشركاء والصيدليات ←','Open Partner Directory →')}
  </Link>
  </div>
@@ -1290,7 +1290,7 @@ export function PublicPartnerPlacementSection({
  )}
  </h2>
  </div>
- <Link to="/partners"className="btn ghost small">
+ <Link to="/pharmacies"className="btn ghost small">
  {tr(lang, 'عرض كل الشركاء والفروع ←', 'View All Partners & Branches →')}
  </Link>
  </div>

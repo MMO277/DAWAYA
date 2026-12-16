@@ -13,6 +13,156 @@ export const CANONICAL_OVERRIDES = {
   '/specialty-clinics': '/clinics',
 };
 
+/**
+ * Duplicate routes that exist only as old links/bookmarks. They redirect
+ * (301 on the server, replace-navigation in the app) to the one canonical
+ * route instead of rendering a second copy of the same page: /partners
+ * was the pharmacy directory that also lives at /pharmacies (the URL in
+ * the sitemap), and /pharmacy-dashboard was the pharmacy portal that
+ * also lives at /pharmacy-portal.
+ */
+export const ROUTE_REDIRECTS = {
+  '/partners': '/pharmacies',
+  '/pharmacy-dashboard': '/pharmacy-portal',
+};
+
+/**
+ * Every route the app actually serves (mirrors the <Route> list in
+ * App.tsx; `:param` segments match one path segment). Anything else is a
+ * real 404: the Pages Function answers 404 and the app shows its
+ * not-found page, instead of silently serving/redirecting to the home
+ * page with a 200.
+ */
+export const KNOWN_APP_ROUTES = [
+  '/',
+  '/account',
+  '/admin',
+  '/admin/medicine/:id',
+  '/admin/new',
+  '/airport-banned-meds',
+  '/allergy-checker',
+  '/articles',
+  '/articles/:id',
+  '/assistant',
+  '/asthma-counter',
+  '/awareness-week',
+  '/baby-first-year',
+  '/baby-milk',
+  '/bacteria-lab',
+  '/banned-meds',
+  '/body-map',
+  '/cabinet',
+  '/cart',
+  '/chest-clinic',
+  '/chronic-clinic',
+  '/clinics',
+  '/cold-shot-warning',
+  '/compare',
+  '/complete-checkup',
+  '/cortisone-taper',
+  '/cost-saver',
+  '/courier',
+  '/daily-schedule',
+  '/dashboard',
+  '/dental-clinic',
+  '/derma-clinic',
+  '/doctor-prep',
+  '/doctor-visit-prep',
+  '/emergency-shift',
+  '/ent-clinic',
+  '/escape-the-lab',
+  '/eye-clinic',
+  '/family-care',
+  '/fasting-clock',
+  '/food-drug-checker',
+  '/g6pd-clinic',
+  '/game',
+  '/games',
+  '/gastro-clinic',
+  '/geriatric-clinic',
+  '/green-prescription',
+  '/hair-clinic',
+  '/health-profile',
+  '/home-cabinet',
+  '/hypo-rescue',
+  '/hypoglycemia-rescue',
+  '/infant-care',
+  '/inhaler-counter',
+  '/interactions',
+  '/lab-clinic',
+  '/lab-photo-scanner',
+  '/learn',
+  '/listen',
+  '/meal-planner',
+  '/medical-mystery',
+  '/medical-report',
+  '/medical-simulator',
+  '/medicine/:id',
+  '/medicines',
+  '/methodology',
+  '/milk-formula',
+  '/missed-dose',
+  '/missed-dose-rescue',
+  '/myth',
+  '/neuro-clinic',
+  '/newborn-guide',
+  '/nurse-academy',
+  '/nutrition-clinic',
+  '/open-world',
+  '/orders',
+  '/organ-simulator',
+  '/ortho-clinic',
+  '/partner/:id',
+  '/partners',
+  '/passport',
+  '/passport/:uid',
+  '/patient-dashboard',
+  '/pediatric-helper',
+  '/pharmacies',
+  '/pharmacy-dashboard',
+  '/pharmacy-portal',
+  '/pill-identifier',
+  '/poison-clinic',
+  '/pregnancy',
+  '/pregnancy-guide',
+  '/pregnant',
+  '/prescription-radar',
+  '/privacy',
+  '/quiz',
+  '/ramadan-clock',
+  '/research',
+  '/safe-disposal',
+  '/scan',
+  '/senior-pills',
+  '/shop',
+  '/side-effects',
+  '/smart-passport',
+  '/sources',
+  '/specialty-clinics',
+  '/steroid-taper',
+  '/symptom-triage',
+  '/terms',
+  '/tracker',
+  '/travel',
+  '/travel-kit',
+  '/urology-clinic',
+  '/vaccine-tracker',
+  '/vaccines',
+  '/warehouse-portal',
+  '/women-clinic',
+];
+
+export function isKnownAppRoute(pathname) {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  return KNOWN_APP_ROUTES.some((route) => {
+    if (!route.includes(':')) return route === path;
+    const pattern = new RegExp(
+      '^' + route.replace(/:[^/]+/g, '[^/]+').replace(/\//g, '\\/') + '$'
+    );
+    return pattern.test(path);
+  });
+}
+
 const CLINIC = (name, short) => ({
   title: `عيادة ${name} في داويا — أدوات ومعلومات للمريض المصري | داويا`,
   description: `عيادة ${name}: ${short} معلومات دوائية موثوقة وأدوات عملية من منصة داويا.`,
@@ -81,38 +231,6 @@ export const ROUTE_SEO = {
     h1: 'فحص التداخلات الدوائية',
     lead:
       'أضف أدويتك ليراجع المحرك التداخل بينها وبين بعضها، وبينها وبين الطعام، ومع الحالات التي تحتاج حذرًا مثل الحمل وارتفاع الضغط والكلى. النتيجة درجات تحذير مع شرح سبب كل تحذير.',
-  },
-  '/terms': {
-    title: 'شروط الاستخدام — داويا | DAWAYA',
-    description:
-      'شروط استخدام منصة دوايا: دوايا منصة معلومات دوائية وليست عيادة أو صيدلية، والأسعار استرشادية، وما يخص حسابك والمحتوى الذي ترفعه والاستخدام المقبول.',
-    h1: 'شروط الاستخدام',
-    lead:
-      'دوايا منصة معلومات صحية ودوائية عن السوق المصري، وليست عيادة ولا صيدلية ولا مقدم رعاية صحية. هنا شروط الاستخدام وحدود المسؤولية وما نطلبه منك كمستخدم.',
-  },
-  '/privacy': {
-    title: 'سياسة الخصوصية — داويا | DAWAYA',
-    description:
-      'ما تجمعه دوايا وما لا تجمعه، أين تُخزَّن بياناتك على Google Firebase، من يستطيع قراءتها، ودور المساعد الذكي ومزوّد الذكاء الاصطناعي.',
-    h1: 'سياسة الخصوصية',
-    lead:
-      'نجمع أقل قدر لازم لتشغيل المنصة: بيانات الحساب، والملف الصحي الذي تدخله بنفسك، والملفات التي ترفعها. لا نبيع بياناتك ولا نستخدم تتبعًا إعلانيًا داخل المنصة.',
-  },
-  '/games': {
-    title: 'مركز الألعاب والمحاكاة الطبية ثلاثية الأبعاد | داويا',
-    description:
-      'ألعاب تعليمية طبية داخل المتصفح على داويا: محاكاة مستشفى التمريض المفتوح 3D، مناوبة الطوارئ، مختبر البكتيريا، الهروب من المختبر، وصائد البكتيريا.',
-    h1: 'مركز الألعاب والمحاكاة الطبية',
-    lead:
-      'ألعاب تعليمية ثلاثية الأبعاد للتدريب على مواقف سريرية: فرز، علامات حيوية، عينات معمل، وألغاز طبية. للتعلم والتدريب، وليست بديلًا عن الدراسة أو التدريب السريري.',
-  },
-  '/sources': {
-    title: 'مصادر بيانات دوايا ومنهجية الأسعار | داويا',
-    description:
-      'من أين تأتي أسعار وأدوية دوايا: قاعدة Egyptian Drug Database برخصة CC BY 4.0، ونشرات الأدوية الرسمية لبيانات الأمان، وهيئة الدواء المصرية كمرجع رسمي للتسجيل.',
-    h1: 'مصادر البيانات',
-    lead:
-      'كل رقم على دوايا له مصدر مذكور: الأسعار وبيانات الأدوية من قاعدة eg-drugs برخصة CC BY 4.0، وبيانات الأمان من نشرات الأدوية الرسمية، والمرجع الرسمي للتسجيل هو هيئة الدواء المصرية.',
   },
   '/cost-saver': {
     title: 'موفّر تكلفة الدواء — بدائل الأدوية الأرخص بنفس المادة الفعالة في مصر | داويا',

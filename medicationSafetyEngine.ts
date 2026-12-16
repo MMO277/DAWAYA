@@ -20,7 +20,6 @@
 
 import { Bi, Source } from './types';
 import { SEED, SeedItem } from './seedData';
-import { findMedicineNameCandidates, MedicineNameCandidate } from './dawayaDrugDatabaseService';
 import {
  ACTIVE_INGREDIENTS,
  EGYPTIAN_COMMERCIAL_PRODUCTS,
@@ -31,17 +30,6 @@ import {
  getClassifiedAlternatives,
 } from './egyptianDrugDatabase';
 import { norm, normalizeMedToken } from './search';
-import {
- pairVerdict,
- classesOfIngredient,
-} from './drugInteractionCoverage';
-import {
- canonicalIngredientId,
- ingredientIdsFromComponents,
- ingredientRoute,
- matchIngredientInteraction,
- MatrixSeverity,
-} from './drugInteractionMatrix';
 import {
  decodeWarningMask,
  findDawayaIndexItemSync,
@@ -61,6 +49,7 @@ import {
  resolveTargetId,
  findInteractionRule,
 } from './interactionsData';
+import { resolveInteractionIngredientCode, INTERACTION_INGREDIENT_CATALOG } from './interactionCatalogMap';
 
 export type SafetyFindingSeverity = 'urgent'| 'warning'| 'caution'| 'info';
 
@@ -97,9 +86,6 @@ export interface SafetyFinding {
  reason: Bi;
  nextStep: Bi;
  nursingNote?: Bi;
- /** Severity as recorded by the ingredient matrix, so the UI can label a
- * contraindication as a prohibition instead of a review request. */
- matrixSeverity?: MatrixSeverity;
  source: SafetyFindingSource;
  dataCompleteness: {
  isComplete: boolean;
@@ -144,11 +130,6 @@ export interface ResolvedMedicationIdentity {
  components: string[]; // Canonical lowercase component names (e.g. ['amoxicillin', 'clavulanic acid'])
  componentsDisplay: Bi[];
  componentsDisplayText: string[];
- /** Canonical ingredient ids from drugInteractionMatrix. Empty when the composition
- * could not be mapped to a known ingredient. */
- ingredientIds?: string[];
- /** Alternatives offered to the user when the typed name was ambiguous. */
- nameCandidates?: MedicineNameCandidate[];
  isCombination: boolean;
  strength: string;
  dosageForm: DosageFormType | string;
@@ -190,11 +171,6 @@ export interface SafetyAssessmentResult {
  summaryBanner: Bi;
  missingProfileFields: string[];
  unverifiedInteractionPairs: string[];
- /** Pairs where both medicines resolved to ingredients inside our coverage and no
- * rule fired: screened, nothing known against them. */
- screenedPairsWithoutRule?: string[];
- /** Pairs where every ingredient is topical or an excipient: no systemic interaction applies. */
- nonSystemicPairs?: string[];
  };
  safetyDisclaimer: Bi;
 }
@@ -567,19 +543,6 @@ export function resolveMedicationIdentity(
  const structured: MedicationInputItem =
  typeof item === 'string'? { rawName: item, sourceType: 'prescription'} : item;
 
- // Before any matching path runs: if the typed text points at more than one
- // different active ingredient, stop and ask. No path below may pick one silently.
- const earlyCandidates = findMedicineNameCandidates(
- (typeof item === 'string'? item : item?.rawName || item?.name || item?.id || '') || '',
- 6,
- );
- // Only whole-token name or ingredient matches may decide ambiguity; the
- // consonant-skeleton fallback is for suggestions, never for a verdict.
- const earlyStrong = earlyCandidates.filter((c) => c.score >= 2);
- const earlyIngredients = new Set(
- earlyStrong.map((c) => canonicalIngredientId(c.ingredient || '') || normalizeMedToken(c.ingredient || '')),
- );
-
  const rawInput = (
  structured.rawName ||
  structured.name ||
@@ -603,31 +566,6 @@ export function resolveMedicationIdentity(
  const effectiveStrength = (structured.strength || structured.prescribedDose || inlineStrength || '').trim();
  const effectiveForm = (structured.dosageForm || inlineForm || '').trim();
  const effectiveRoute = (structured.route || inlineRoute || '').trim();
-
- if (earlyIngredients.size > 1) {
- return {
- inputKey: `ambiguous:${normalizeMedToken(rawInput)}`,
- rawInput,
- sourceType,
- matchedStatus: 'uncertain',
- resolutionStatus: 'resolved_ingredient_only',
- uncertaintyReason: {
- ar: `الاسم «${rawInput}» ممكن يقصد أكتر من دوا: ${earlyCandidates.map((c) => `${c.tradeNameAr} (${c.ingredient})`).join(' · ')}. اختر الدوا الصحيح من القائمة.`,
- en: `"${rawInput}" could mean more than one medicine: ${earlyCandidates.map((c) => `${c.tradeNameEn} (${c.ingredient})`).join(' · ')}. Pick the right one.`,
- },
- uncertaintyReasons: [],
- nameCandidates: earlyStrong,
- displayName: { ar: rawInput, en: rawInput },
- genericName: { ar: rawInput, en: rawInput },
- components: [],
- componentsDisplay: [],
- componentsDisplayText: [],
- isCombination: false,
- strength: '',
- dosageForm: '',
- route: '',
- };
- }
 
  // 1. Direct commercial product match by productId, barcode, or exact trade name in EGYPTIAN_COMMERCIAL_PRODUCTS
  const normRaw = normalizeMedToken(rawInput);
@@ -708,7 +646,6 @@ export function resolveMedicationIdentity(
  components: compParsed.components,
  componentsDisplay: compParsed.componentsDisplay,
  componentsDisplayText: compParsed.componentsDisplayText,
- ingredientIds: ingredientIdsFromComponents(compParsed.components),
  isCombination: Boolean(ingRec?.isCombination || compParsed.components.length > 1),
  strength: finalStrength,
  dosageForm: finalForm,
@@ -779,7 +716,6 @@ export function resolveMedicationIdentity(
  components: compParsed.components,
  componentsDisplay: compParsed.componentsDisplay,
  componentsDisplayText: compParsed.componentsDisplayText,
- ingredientIds: ingredientIdsFromComponents(compParsed.components),
  isCombination: Boolean(ingRec?.isCombination || compParsed.components.length > 1),
  strength: effectiveStrength,
  dosageForm: effectiveForm,
@@ -831,7 +767,6 @@ export function resolveMedicationIdentity(
  components: compParsed.components,
  componentsDisplay: compParsed.componentsDisplay,
  componentsDisplayText: compParsed.componentsDisplayText,
- ingredientIds: ingredientIdsFromComponents(compParsed.components),
  isCombination: compParsed.components.length > 1,
  strength: effectiveStrength,
  dosageForm: effectiveForm,
@@ -870,31 +805,30 @@ export function resolveMedicationIdentity(
  }
  }
 
- // 4c. Canonical ingredient name typed directly (generic names that no catalogue row carries,
- // e.g. phenelzine). Matched on the ingredient vocabulary, never on a similar-looking name.
- const directIngredientId =
- canonicalIngredientId(cleanedName) || canonicalIngredientId(rawInput) || canonicalIngredientId(candidateEnInParen);
- if (directIngredientId) {
- const compParsed = parseActiveIngredients(cleanedName || rawInput);
- return {
- inputKey: `${directIngredientId}:${effectiveStrength}:${effectiveRoute}`,
- rawInput,
- sourceType,
- matchedStatus: 'verified',
- resolutionStatus: 'resolved_ingredient_only',
- uncertaintyReasons: [],
- activeIngredientId: directIngredientId,
- ingredientIds: [directIngredientId],
- displayName: { ar: cleanedName || rawInput, en: cleanedName || rawInput },
- genericName: { ar: cleanedName || rawInput, en: cleanedName || rawInput },
- components: compParsed.components,
- componentsDisplay: compParsed.componentsDisplay,
- componentsDisplayText: compParsed.componentsDisplayText,
- isCombination: compParsed.components.length > 1,
- strength: effectiveStrength,
- dosageForm: effectiveForm,
- route: effectiveRoute,
- };
+ // 4c. Exact generic/trade-name match in interaction catalog map (700 rule tokens).
+ // Exact only — never fuzzy/look-alike — so rules for ingredients outside the
+ // 119-item core catalog are actually reachable by patients.
+ const catalogCode =
+  resolveInteractionIngredientCode(cleanedName) ||
+  resolveInteractionIngredientCode(rawInput) ||
+  resolveInteractionIngredientCode(candidateArOrMain) ||
+  (candidateEnInParen ? resolveInteractionIngredientCode(candidateEnInParen) : null);
+ if (catalogCode && !INTERACTION_INGREDIENT_CATALOG[catalogCode]?.isClassToken) {
+  const entry = INTERACTION_INGREDIENT_CATALOG[catalogCode];
+  const compParsed = parseActiveIngredients(entry?.nameEn || catalogCode);
+  return {
+   inputKey: `catalog:${catalogCode}:${effectiveStrength}:${effectiveRoute}`,
+   rawInput, sourceType, matchedStatus: 'verified', resolutionStatus: 'resolved_ingredient_only',
+   uncertaintyReasons: [], activeIngredientId: catalogCode,
+   interactionTargetId: resolveTargetId(catalogCode) || undefined,
+   displayName: { ar: entry?.nameAr || cleanedName || entry?.nameEn || catalogCode, en: cleanedName || entry?.nameEn || catalogCode },
+   genericName: { ar: entry?.nameAr || entry?.nameEn || catalogCode, en: entry?.nameEn || catalogCode },
+   components: compParsed.components.length ? compParsed.components : [catalogCode],
+   componentsDisplay: compParsed.componentsDisplay,
+   componentsDisplayText: compParsed.componentsDisplayText,
+   isCombination: compParsed.components.length > 1,
+   strength: effectiveStrength, dosageForm: effectiveForm, route: effectiveRoute,
+  };
  }
 
  // 4b. Match in the 26,572 DAWAYA National Egyptian Medicine Database (`eg_drugs.csv`)
@@ -909,55 +843,6 @@ export function resolveMedicationIdentity(
  (cleanedName.length >= 3 ? findDawayaIndexItemSync(cleanedName) : null);
 
  if (dawayaMatch && dawayaMatch.g) {
- // The catalogue search is fuzzy: it will happily return a different medicine for a
- // name that only sounds similar ("فينيلزين" -> phenylephrine). A product match is
- // only trusted when the typed name is a whole-token match on its name or ingredient;
- // otherwise the user is asked which medicine they meant, or the check stays incomplete.
- const candidates = findMedicineNameCandidates(rawInput || cleanedName || primarySegment, 6);
- const distinctIngredients = new Set(
- candidates
- .filter((c) => c.score >= 2)
- .map((c) => canonicalIngredientId(c.ingredient || '') || normalizeMedToken(c.ingredient || '')),
- );
- const bestScore = candidates.length ? Math.max(...candidates.map((c) => c.score)) : 0;
- // A confident match still fails when the same typed text points at several
- // different active ingredients ("فينيل" -> phenylephrine or phenelzine).
- // An explicit catalogue id is not a typed name: it needs no name check.
- const looksLikeId = /^eg-\d+$/i.test(rawInput.trim()) || structured.id === dawayaMatch.i;
- const trustedMatch = looksLikeId || (bestScore >= 2 && distinctIngredients.size <= 1);
-
- if (!trustedMatch) {
- return {
- inputKey: `ambiguous:${normalizeMedToken(rawInput)}`,
- rawInput,
- sourceType,
- matchedStatus: 'uncertain',
- resolutionStatus: 'resolved_ingredient_only',
- uncertaintyReason: {
- ar: candidates.length
- ? `الاسم «${rawInput}» ممكن يقصد أكتر من دوا: ${candidates.map((c) => `${c.tradeNameAr} (${c.ingredient})`).join(' · ')}. اختر الدوا الصحيح من القائمة.`
- : `مفيش دواء مطابق تماماً للاسم «${rawInput}» في قاعدة البيانات، فمش هنختار صنف قريب بالشبه بصمت.`,
- en: candidates.length
- ? `"${rawInput}" could mean more than one medicine: ${candidates.map((c) => `${c.tradeNameEn} (${c.ingredient})`).join(' · ')}. Pick the right one.`
- : `No exact match for "${rawInput}" in the catalogue; a similar-looking product will not be picked silently.`,
- },
- uncertaintyReasons: [],
- nameCandidates: candidates,
- displayName: { ar: rawInput, en: rawInput },
- genericName: { ar: rawInput, en: rawInput },
- components: [],
- componentsDisplay: [],
- componentsDisplayText: [],
- isCombination: false,
- strength: effectiveStrength,
- dosageForm: effectiveForm,
- route: effectiveRoute,
- };
- }
- if (distinctIngredients.size > 2) {
- // Several genuinely different ingredients came back: still a product match, but the
- // candidates travel with it so the screen can offer the choice.
- }
  const compParsed = parseActiveIngredients(dawayaMatch.g);
  const finalStrength = effectiveStrength || dawayaMatch.s;
  const finalForm = effectiveForm || dawayaMatch.f;
@@ -982,7 +867,6 @@ export function resolveMedicationIdentity(
  components: compParsed.components,
  componentsDisplay: compParsed.componentsDisplay,
  componentsDisplayText: compParsed.componentsDisplayText,
- ingredientIds: ingredientIdsFromComponents(compParsed.components),
  isCombination: compParsed.components.length > 1,
  strength: finalStrength,
  dosageForm: finalForm,
@@ -1196,28 +1080,6 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
  for (const rawItem of combinedRawInputs) {
  const resolved = resolveMedicationIdentity(rawItem);
  if (!resolved.rawInput) continue;
-
- // Every resolution path must end with canonical ingredient ids, otherwise the
- // pair is skipped silently. Derive them from the parsed composition and from the
- // resolved ingredient id whenever the path did not set them.
- if (!resolved.ingredientIds?.length) {
- const fromComponents = ingredientIdsFromComponents(resolved.components || []);
- const fromGeneric = ingredientIdsFromComponents(
- parseActiveIngredients(resolved.genericName?.en || '').components,
- );
- const fromDisplay = ingredientIdsFromComponents(
- (resolved.componentsDisplayText || []).map((c) => String(c)),
- );
- const fromIngredientId =
- canonicalIngredientId(resolved.activeIngredientId || '') ||
- canonicalIngredientId(resolved.rawInput || '') ||
- canonicalIngredientId(resolved.displayName?.en || '') ||
- canonicalIngredientId(resolved.displayName?.ar || '');
- const merged = Array.from(
- new Set([...fromComponents, ...fromGeneric, ...fromDisplay, ...(fromIngredientId ? [fromIngredientId] : [])]),
- );
- if (merged.length) resolved.ingredientIds = merged;
- }
 
  // Deduplicate if an active profile med is the exact same as the currently inspected prescription med
  const dedupKey = `${norm(resolved.displayName.en)}|${resolved.activeIngredientId || ''}|${norm(resolved.strength)}|${resolved.route || ''}`;
@@ -1547,9 +1409,6 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
 
  // 6. Drug–Drug, Supplement, and Food Interactions (reusing `interactionsData.ts`)
  const unverifiedInteractionPairs: string[] = [];
- const screenedPairsWithoutRule: string[] = [];
- const nonSystemicPairs: string[] = [];
- const duplicateClassPairs: string[] = [];
 
  for (let i = 0; i < resolvedMedications.length; i++) {
  for (let j = i + 1; j < resolvedMedications.length; j++) {
@@ -1557,96 +1416,33 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
  const medB = resolvedMedications[j];
 
  if (medA.matchedStatus !== 'verified'|| medB.matchedStatus !== 'verified') {
- unverifiedInteractionPairs.push(`${medA.displayName.ar} + ${medB.displayName.ar}`);
+ unverifiedInteractionPairs.push(`${medA.displayName.en} + ${medB.displayName.en}`);
  continue;
  }
 
  const idA = medA.activeIngredientId || medA.interactionTargetId || '';
  const idB = medB.activeIngredientId || medB.interactionTargetId || '';
- // Rules match on canonical active ingredients. The product id (eg-1234) is not an
- // ingredient and never matches a rule on its own.
- // Candidate ids for rule matching: canonical ingredients first, then the resolved
- // ingredient id itself (combination ids such as amoxicillin-clavulanic-acid only
- // exist there, and the antibiotic rule set is written against them).
- const idsA: string[] = Array.from(new Set([...(medA.ingredientIds || []), ...(idA ? [idA] : [])]));
- const idsB: string[] = Array.from(new Set([...(medB.ingredientIds || []), ...(idB ? [idB] : [])]));
 
- // 6a-0. Ingredient/class matrix: covers chronic medicines (anticoagulants, antiplatelets,
- // statins, antidepressants, ACE inhibitors, lithium, ...), matched on canonical active
- // ingredients rather than on the trade name or a substring of it.
- // A topical cream or an eye drop cannot produce a systemic interaction: only
- // ingredients that reach the body systemically take part in rule matching.
- const topicalRoute = (route?: string): boolean =>
- !!route && /topical|dermal|ophthalmic|otic|nasal|rectal|vaginal|cream|ointment|gel|suppos/i.test(route);
- const systemicA = topicalRoute(String(medA.route || ''))
- ? []
- : idsA.filter((id) => {
- const r = ingredientRoute(id);
- return r !== 'topical'&& r !== 'excipient';
- });
- const systemicB = topicalRoute(String(medB.route || ''))
- ? []
- : idsB.filter((id) => {
- const r = ingredientRoute(id);
- return r !== 'topical'&& r !== 'excipient';
- });
-
- const matrixRule =
- systemicA.length && systemicB.length ? matchIngredientInteraction(systemicA, systemicB) : undefined;
-
- if (matrixRule) {
- const matrixSeverity: SafetyFindingSeverity =
- matrixRule.severity === 'contraindicated'|| matrixRule.severity === 'severe'
- ? 'urgent'
- : matrixRule.severity === 'moderate'
- ? 'warning'
- : 'info';
- const matrixPair = [idA, idB].sort().join('::');
- addFinding({
- id: `interaction-matrix:${matrixRule.id}:${matrixPair}`,
- type: 'drug_interaction',
- severity: matrixSeverity,
- involvedMedicines: [medA.displayName, medB.displayName],
- involvedIngredients: [
- ...medA.componentsDisplayText,
- ...medB.componentsDisplayText,
- ].filter(Boolean),
- title: matrixRule.title,
- reason: matrixRule.mechanism,
- nextStep: matrixRule.management,
- nursingNote: matrixRule.nursingTip,
- matrixSeverity: matrixRule.severity,
- source: fromSource(matrixRule.source),
- dataCompleteness: {
- isComplete: true,
- status: 'verified',
- uncertaintyNote: {
- ar: 'قاعدة تداخل موثقة في المراجع السريرية (مطابقة بالمادة الفعالة)',
- en: 'Evidence-supported interaction rule, matched on active ingredient',
- },
- },
- });
- continue;
- }
-
- if (!idsA.length || !idsB.length) {
- unverifiedInteractionPairs.push(`${medA.displayName.ar} + ${medB.displayName.ar}`);
+ if (!idA || !idB) {
+ unverifiedInteractionPairs.push(`${medA.displayName.en} + ${medB.displayName.en}`);
  continue;
  }
 
  // Skip self-pair if both resolve to the exact same ingredient (already handled by duplicate check)
- if (idA === idB) {
- screenedPairsWithoutRule.push(`${medA.displayName.ar} + ${medB.displayName.ar}`);
- continue;
- }
+ if (idA === idB) continue;
 
- // 6a. Check antibiotic + target (or target + antibiotic) via `findInteractionRule`
- let rule: ReturnType<typeof findInteractionRule> = undefined;
- findRule: for (const x of systemicA) {
- for (const y of systemicB) {
- if (x === y) continue;
- rule = findInteractionRule(x, y) || findInteractionRule(y, x);
- if (rule) break findRule;
+ // 6a. Check antibiotic + target (or target + antibiotic) via `findInteractionRule`.
+ // Also try resolved component names so catalog products whose id is a
+ // product code (not an ingredient id) still match active-ingredient rules
+ // (e.g. a warfarin-sodium product + an aspirin product).
+ const candidateIdsA = [idA, ...medA.components];
+ const candidateIdsB = [idB, ...medB.components];
+ let rule: ReturnType<typeof findInteractionRule>;
+ outer: for (const candA of candidateIdsA) {
+ for (const candB of candidateIdsB) {
+ if (!candA || !candB || candA === candB) continue;
+ rule = findInteractionRule(candA, candB) || findInteractionRule(candB, candA);
+ if (rule) break outer;
  }
  }
 
@@ -1659,9 +1455,6 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
  rule.management.en.toLowerCase().includes('hour'));
 
  if (rule.severity === 'safe'&& !requiresSpacingOrCaution) {
- // A documented "safe" verdict is still a reviewed verdict: record the pair so
- // the completeness banner counts it instead of reporting zero pairs checked.
- screenedPairsWithoutRule.push(`${medA.displayName.ar} + ${medB.displayName.ar}`);
  continue;
  }
 
@@ -1700,14 +1493,7 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
  }
 
  // 6b. Check antibiotic–antibiotic pair rules (`ANTIBIOTIC_PAIR_RULES`)
- let abxPairRule: (typeof ANTIBIOTIC_PAIR_RULES)[number] | undefined;
- for (const x of systemicA) {
- for (const y of systemicB) {
- abxPairRule = ANTIBIOTIC_PAIR_RULES.find((r) => r.appliesTo(x, y));
- if (abxPairRule) break;
- }
- if (abxPairRule) break;
- }
+ const abxPairRule = ANTIBIOTIC_PAIR_RULES.find((r) => r.appliesTo(idA, idB));
  if (abxPairRule) {
  const pairSorted = [idA, idB].sort().join('::');
  addFinding({
@@ -1736,45 +1522,8 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
  continue;
  }
 
- // Neither exact rule nor antibiotic-pair rule covers this combination. That is
- // only an incomplete check when one of the two medicines is outside our coverage;
- // if both resolved to known ingredients, the pair was screened and no interaction
- // is known for it in the current rule set.
- const pairLabel = `${medA.displayName.ar} + ${medB.displayName.ar}`;
- if (!medA.ingredientIds?.length || !medB.ingredientIds?.length) {
- unverifiedInteractionPairs.push(pairLabel);
- } else {
- // Coverage is decided per therapeutic-class pair, so "no known interaction" is a
- // reviewed verdict, not the absence of a rule.
- const classesA = Array.from(new Set((medA.ingredientIds || []).flatMap((id) => classesOfIngredient(id, ingredientRoute(id)))));
- const classesB = Array.from(new Set((medB.ingredientIds || []).flatMap((id) => classesOfIngredient(id, ingredientRoute(id)))));
- let anyUnreviewed = false;
- let onlyDuplicates = true;
- if (classesA.length && classesB.length) {
- for (const ca of classesA) {
- for (const cb of classesB) {
- const v = pairVerdict(ca, cb, false);
- if (v === 'unreviewed') anyUnreviewed = true;
- if (v !== 'duplicate') onlyDuplicates = false;
- }
- }
- } else {
- anyUnreviewed = true;
- }
- if (anyUnreviewed) {
- unverifiedInteractionPairs.push(pairLabel);
- continue;
- }
- if (onlyDuplicates) {
- duplicateClassPairs.push(pairLabel);
- continue;
- }
- const routes = [...(medA.ingredientIds || []), ...(medB.ingredientIds || [])].map((id) => ingredientRoute(id));
- const onlyTopicalOrExcipient =
- routes.length > 0 && routes.every((r) => r === 'topical'|| r === 'excipient');
- if (onlyTopicalOrExcipient) nonSystemicPairs.push(pairLabel);
- else screenedPairsWithoutRule.push(pairLabel);
- }
+ // Neither exact rule nor antibiotic-pair rule covers this combination
+ unverifiedInteractionPairs.push(`${medA.displayName.en} + ${medB.displayName.en}`);
  }
  }
 
@@ -2213,15 +1962,19 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
  ),
  };
 
- // Determine overall status and completeness
+ // Determine overall status and completeness.
+ // Unknown = incomplete: a medication pair with no documented interaction
+ // rule in the local dataset is unverified, so the check is incomplete for
+ // that pair and must never surface as `no_known_alerts` (proven safe).
  const hasUnverifiedMed = resolvedMedications.some((m) => m.matchedStatus !== 'verified');
+ const hasUnverifiedInteractionPair = unverifiedInteractionPairs.length > 0;
  let overallStatus: OverallSafetyStatus = 'no_known_alerts';
 
  if (findings.some((f) => f.severity === 'urgent')) {
  overallStatus = 'urgent_review';
  } else if (findings.some((f) => f.severity === 'warning')) {
  overallStatus = 'warning_review';
- } else if (hasDataSourceFailure || hasUnverifiedMed) {
+ } else if (hasDataSourceFailure || hasUnverifiedMed || hasUnverifiedInteractionPair) {
  overallStatus = 'incomplete_check';
  } else if (findings.some((f) => f.severity === 'caution')) {
  overallStatus = 'caution_verify';
@@ -2246,7 +1999,12 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
  en: 'Clinical Warning: Duplicate active ingredient, cross-reactivity risk, or moderate interaction detected. Prompt pharmacist or physician review is advised.',
  };
  } else if (overallStatus === 'incomplete_check') {
- summaryBanner = {
+ summaryBanner = hasUnverifiedInteractionPair && !hasUnverifiedMed && !hasDataSourceFailure
+ ? {
+ ar: `فحص غير مكتمل (Incomplete): لا توجد قاعدة تداخل موثقة في قاعدة البيانات الحالية لـ ${unverifiedInteractionPairs.length} زوج/أزواج (${unverifiedInteractionPairs.join('؛ ')}) — غياب القاعدة لا يعني الأمان، راجع الصيدلي أو الطبيب قبل الاستخدام.`,
+ en: `Incomplete Check: No documented interaction rule in the current dataset for ${unverifiedInteractionPairs.length} pair(s) (${unverifiedInteractionPairs.join('; ')}) — absence of a rule does not mean safe; verify with your pharmacist or physician before use.`,
+ }
+ : {
  ar: 'فحص غير مكتمل (Unable to Verify): تعذر التأكد من المادة الفعالة لبعض الأصناف أو مصدر البيانات — لا تفترض الأمان التلقائي وراجع الصيدلي.',
  en: 'Incomplete Check (Unable to Verify): One or more medications or data sources could not be verified — do not assume safety without pharmacist verification.',
  };
@@ -2257,29 +2015,21 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
  };
  } else {
  summaryBanner = {
- ar:
- screenedPairsWithoutRule.length === 0 && nonSystemicPairs.length > 0
- ? 'مفيش تعارض دوائي جهازي متوقع هنا: كل المواد في القائمة موضعية أو سواغ، وامتصاصها الجهازي مهمل. ده مش ضمان أمان كامل — راجع الصيدلي أو الطبيب لو فيه دواء بيتاخد بالفم كمان.'
- : `مفيش تعارض معروف بين الأدوية دي في قواعدنا الحالية (${screenedPairsWithoutRule.length} زوج اتفحص${nonSystemicPairs.length > 0 ? ` + ${nonSystemicPairs.length} زوج موضعي/سواغ` : ''}). ده مش ضمان أمان كامل — راجع الصيدلي أو الطبيب قبل الاستخدام.`,
+ ar: 'ℹ لم يتم رصد تعارضات مباشرة في القواعد المفحوصة حالياً — تذكر أن «عدم ظهور تحذيرات» لا يعني ضمان أمان الروشتة بنسبة 100%، التزم دائماً بمراجعة الصيدلي والطبيب.',
  en: 'ℹ No direct conflicts detected in the rules checked — remember that "no alerts found"never guarantees a prescription is 100% safe. Always verify with your pharmacist and physician.',
  };
  }
 
- // Any pair the rule set could not evaluate makes the whole check incomplete.
- // The verdict must never read as "no conflicts found" while pairs were skipped.
- if (unverifiedInteractionPairs.length > 0) {
- const pairsText = unverifiedInteractionPairs.join(' · ');
- const incompleteAr = `فحص غير مكتمل: ${unverifiedInteractionPairs.length} زوج دوائي لم يتم التحقق منه في قواعدنا الحالية (${pairsText}). لا تعتبر هذه الأزواج آمنة لمجرد عدم ظهور تحذير لها — اعرضها على الصيدلي أو الطبيب.`;
- const incompleteEn = `Incomplete check: ${unverifiedInteractionPairs.length} drug pair(s) could not be verified against our current rules (${pairsText}). Do not treat these pairs as safe just because no alert appeared — have them reviewed by a pharmacist or physician.`;
- const hasClinicalAlert = overallStatus === 'urgent_review'|| overallStatus === 'warning_review';
- // Keep any real alert visible, but never keep the "no conflicts detected"text
- // when pairs were skipped: the verdict reads as incomplete instead.
- summaryBanner = hasClinicalAlert
- ? { ar: `${incompleteAr} ${summaryBanner.ar}`, en: `${incompleteEn} ${summaryBanner.en}` }
- : { ar: incompleteAr, en: incompleteEn };
- if (!hasClinicalAlert) {
- overallStatus = 'incomplete_check';
- }
+ // Even when an urgent/warning finding dominates the banner, unverified
+ // pairs remain an incomplete part of the check and must stay visible.
+ if (
+ hasUnverifiedInteractionPair &&
+ (overallStatus === 'urgent_review'|| overallStatus === 'warning_review')
+ ) {
+ summaryBanner = {
+ ar: `${summaryBanner.ar} تنبيه إضافي: الفحص غير مكتمل لـ ${unverifiedInteractionPairs.length} زوج/أزواج بلا قاعدة تداخل موثقة (${unverifiedInteractionPairs.join('؛ ')}) — غياب القاعدة لا يعني الأمان.`,
+ en: `${summaryBanner.en} Additional note: the check is incomplete for ${unverifiedInteractionPairs.length} pair(s) with no documented interaction rule (${unverifiedInteractionPairs.join('; ')}) — absence of a rule does not mean safe.`,
+ };
  }
 
  return {
@@ -2294,9 +2044,6 @@ export function evaluateMedicationSafety(input: SafetyEngineInput): SafetyAssess
  summaryBanner,
  missingProfileFields,
  unverifiedInteractionPairs,
- duplicateClassPairs,
- screenedPairsWithoutRule,
- nonSystemicPairs,
  },
  safetyDisclaimer: {
  ar: 'هذا التقييم أداة دعم قرار سريري وتثقيفي ولا يغني عن حكم الطبيب المعالج أو الصيدلي الإكلينيكي. عدم ظهور تنبيهات لا يعني أن الروشتة مضمونة الأمان بالكامل. لا توقف أو تبدأ أو تستبدل أي دواء أو تعدل جرعته من تلقاء نفسك.',
@@ -2454,7 +2201,7 @@ export function evaluateDrugHydrationRequirement(
 }
 
 export interface PillSplittingAndMealProtocol {
- splittingStatus: 'forbidden_sr_ec'| 'capsule_no_open'| 'non_oral'| 'splittable_scored';
+ splittingStatus: 'forbidden_sr_ec'| 'capsule_no_open'| 'non_oral'| 'splittable_scored'| 'unknown_check_leaflet';
  splittingTitleAr: string;
  splittingTitleEn: string;
  splittingReasonAr: string;
@@ -2491,14 +2238,16 @@ export function evaluatePillSplittingAndMealProtocol(
  const form = (dosageForm || '').toLowerCase();
 
  // 1. Determine Splitting Status
- let splittingStatus: PillSplittingAndMealProtocol['splittingStatus'] = 'splittable_scored';
- let splittingTitleAr = 'قابل للتقسيم عند وجود خط المنتصف (Scored Tablet)';
- let splittingTitleEn = 'Splittable along scored line if prescribed';
+ // Unknown formulation: never assume a tablet may be split. Only the product
+ // leaflet (or a pharmacist) can confirm splitting/crushing for this pack.
+ let splittingStatus: PillSplittingAndMealProtocol['splittingStatus'] = 'unknown_check_leaflet';
+ let splittingTitleAr = 'تقسيم القرص غير مؤكد — راجع نشرة العبوة أو الصيدلي';
+ let splittingTitleEn = 'Splitting not confirmed — check the pack leaflet or a pharmacist';
  let splittingReasonAr =
- 'يمكن تقسيم القرص العادي إلى نصفين عند الضرورة لتعديل الجرعة، مع بلعه مباشرة وعدم طحنه إلا بتوجيه الصيدلي.';
+ 'مش كل قرص ينفع يتقسم أو يتطحن، ووجود خط في النص مش ضمان. ابلع القرص كاملاً إلا لو نشرة المستحضر نفسه أو الصيدلي أكدوا إن التقسيم مسموح لهذه العبوة بالذات.';
  let splittingReasonEn =
- 'Standard immediate-release tablets can be split along the score line if needed for dose adjustment.';
- let splittingBadgeAr = 'قابل للتقسيم';
+ 'Not every tablet may be split or crushed, and a score line is not a guarantee. Swallow whole unless this product\'s own leaflet or a pharmacist confirms splitting is allowed for this pack.';
+ let splittingBadgeAr = 'ابتلع كاملاً حتى التأكد';
 
  // Non-oral or liquid forms
  if (
@@ -2535,6 +2284,21 @@ export function evaluatePillSplittingAndMealProtocol(
  splittingReasonEn =
  'Splitting or crushing destroys the controlled-release matrix or enteric coating, risking dose dumping or acid degradation.';
  splittingBadgeAr = 'ممنوع الكسر أو الطحن';
+ } else if (
+ /\b(f\.c\.|film[- ]?coated|coated tablets?)\b/i.test(combined) ||
+ /f\.c\.|film|coated/.test(form) ||
+ /(مغلف|مكسو)/.test(combined)
+ ) {
+ // Film-coated tablets (e.g. Panadol Advance f.c. tabs): coating is part of
+ // the product; do not present splitting as allowed without the leaflet.
+ splittingStatus = 'unknown_check_leaflet';
+ splittingTitleAr = 'قرص مغلف — ابتلعه كاملاً ولا تقسمه إلا بنص النشرة';
+ splittingTitleEn = 'Film-coated tablet — swallow whole; split only if the leaflet says so';
+ splittingReasonAr =
+ 'الغلاف جزء من تركيبة القرص. ما تقسمش القرص المغلف ولا تطحنه إلا لو نشرة هذا المستحضر بالذات بتسمح بده صراحة، أو الصيدلي أكد لك.';
+ splittingReasonEn =
+ 'The coating is part of the formulation. Do not split or crush a film-coated tablet unless this product\'s leaflet explicitly allows it, or a pharmacist confirms it.';
+ splittingBadgeAr = 'ابتلع كاملاً حتى التأكد';
  } else if (form.includes('capsule') || /(كبسول|كبسولات|capsule)/i.test(combined)) {
  splittingStatus = 'capsule_no_open';
  splittingTitleAr = 'تُبلع الكبسولة كاملة دون فتح أو تفريغ المحتوى';

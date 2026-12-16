@@ -376,7 +376,7 @@ export default function Home() {
  keywords: ['منبه', 'المنبه', 'مواعيد', 'تذكير', 'فكرني', 'جرعه', 'جرعات', 'alarm', 'reminder'],
  },
  {
- to: '/partners',
+ to: '/pharmacies',
  icon: '',
  badgeAr: 'صيدليات قريتك',
  badgeEn: 'Pharmacies',
@@ -394,7 +394,7 @@ export default function Home() {
  badgeEn: 'Cost Saver',
  titleAr: 'مُخفّض فاتورة الصيدلية والبديل المصري الأرخص',
  titleEn: 'Pharmacy Bill Optimizer & Cheaper Generics',
- subAr: 'هات أرخص مثيل مصري مطابق 100% في المادة الفعالة والتركيز',
+ subAr: 'هات البديل الأوفر بسعر الوحدة بنفس المادة الفعالة والتركيز والشكل',
  subEn: 'Find identical active ingredient generics at lower EGP prices',
  color: '#16a34a',
  keywords: ['بديل', 'ارخص', 'أرخص', 'سعر', 'توفير', 'غالي', 'فاتوره', 'مثيل', 'cost', 'cheap'],
@@ -866,8 +866,8 @@ export default function Home() {
  title: tr(lang, 'حاسبة وفر الروشتة والبديل الأرخص', 'Rx Basket & Generic Cost Saver', 'Économiseur d’Ordonnance', 'Ahorro de Receta'),
  desc: tr(
  lang,
- 'احسب وفر روشتتك كاملة بالبدائل المصرية المتطابقة 100% في المادة والتركيز وشاركها على واتساب',
- '100% bioequivalent licensed generics with EGP savings across 26,572 drugs'
+ 'احسب وفر روشتتك كاملة بالبدائل بنفس المادة والتركيز والشكل، بسعر الوحدة، وشاركها على واتساب',
+ 'Same-ingredient generics with per-unit EGP savings across 26,572 medicines'
  ),
  color: '#16a34a',
  },
@@ -1860,7 +1860,7 @@ export default function Home() {
  <div className="hero-quick-tags"data-tour="hero-quick-tags">
  {siteVisibility.showVillagePharmaciesShortcut && (userProfile.governorateId || userProfile.cityCenter || userProfile.districtVillage) && (
  <Link
- to="/partners?tab=nearby"
+ to="/pharmacies?tab=nearby"
  className="hero-quick-tag"
  style={{
  background: 'rgba(14, 165, 233, 0.34)',
@@ -1959,7 +1959,7 @@ export default function Home() {
  </div>
  </div>
 
- {/* Compact Trust Metrics Strip (Updated for 26,572 DAWAYA DB) */}
+ {/* Compact Trust Metrics Strip — counts from catalogCounts.ts / import report */}
  <div className="pro-metrics-strip"style={{ marginTop: '14px'}}>
  <div className="pro-metric-item">
  <strong>{totalCount.toLocaleString()}+</strong>
@@ -1970,7 +1970,7 @@ export default function Home() {
  <span>{tr(lang, 'تركيبة مادة فعالة', 'Active Ingredients')}</span>
  </div>
  <div className="pro-metric-item">
- <strong>10,525+</strong>
+ <strong>10,527</strong>
  <span>{tr(lang, 'باركود موثق', 'Verified Barcodes')}</span>
  </div>
  <div className="pro-metric-item">
@@ -2439,7 +2439,7 @@ export default function Home() {
  border: '#fca5a5',
  },
  {
- to: '/partners',
+ to: '/pharmacies',
  icon: 'mapPin',
  title: isAr ? 'ألاقي صيدلية بتوصل لقريتي': 'Find Pharmacy Delivering to My Village',
  sub: isAr ? 'بحث بالمحافظة والمركز والقرية': 'Search by Governorate, Markaz & Village',

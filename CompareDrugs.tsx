@@ -1,4 +1,5 @@
 import { glyphName } from './medicalGlyph';
+import { compareUnitPrices, formatUnitPrice } from './alternativePricing';
 import Icon from './Icon';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { useEffect, useMemo, useState } from 'react';
@@ -108,20 +109,25 @@ export default function CompareDrugs() {
  const packageVerdict = useMemo(() => {
  const exactMatch = pkgA.equivalenceGroupKey === pkgB.equivalenceGroupKey;
  const sameIng = pkgA.activeIngredientId === pkgB.activeIngredientId;
- const priceDiff =
- pkgA.priceEgp !== null && pkgB.priceEgp !== null
- ? Math.abs(pkgA.priceEgp - pkgB.priceEgp)
- : null;
- const cheaperPkg =
- pkgA.priceEgp !== null && pkgB.priceEgp !== null
- ? pkgA.priceEgp < pkgB.priceEgp
- ? pkgA
- : pkgB.priceEgp < pkgA.priceEgp
+ // Per unit, normalised to package A's size: pack sizes differ, so a
+ // lower sticker price on a smaller pack is not a saving. Unknown pack
+ // size -> no price verdict at all.
+ const packTextOf = (pkg: typeof pkgA) =>
+ `${pkg.tradeNameEn} ${pkg.tradeNameAr} ${pkg.packDetails?.en || ''} ${pkg.packDetails?.ar || ''}`;
+ const comparison = compareUnitPrices(
+ { priceEgp: pkgA.priceEgp, packText: packTextOf(pkgA) },
+ { priceEgp: pkgB.priceEgp, packText: packTextOf(pkgB) }
+ );
+ const cheaperPkg = !comparison
+ ? null
+ : comparison.savedPerUnit > 0
  ? pkgB
- : null
+ : comparison.savedPerUnit < 0
+ ? pkgA
  : null;
+ const priceDiff = comparison ? Math.abs(comparison.savedForTargetPack) : null;
 
- return { exactMatch, sameIng, priceDiff, cheaperPkg };
+ return { exactMatch, sameIng, priceDiff, cheaperPkg, comparison };
  }, [pkgA, pkgB]);
 
  const quickPackagePresets = [
@@ -515,8 +521,8 @@ export default function CompareDrugs() {
  <h3 style={{ margin: '0 0 6px'}}>
  {packageVerdict.exactMatch
  ? isAr
- ? 'حكم التكافؤ الصيدلاني: مثيلان متطابقان تماماً (نفس المادة الفعالة والتركيز والشكل الصيدلاني)'
- : 'Equivalence Verdict: Exact Generic Equivalents (Identical Ingredient, Strength & Dosage Form)'
+ ? 'نفس المادة الفعالة والتركيز والشكل الصيدلاني حسب السجل — الاستبدال قرار الصيدلي أو الطبيب'
+ : 'Same active ingredient, strength and dosage form per the record — substitution is your pharmacist’s or doctor’s decision'
  : packageVerdict.sameIng
  ? isAr
  ? 'ℹ حكم التكافؤ: نفس المادة الفعالة ولكن يختلفان في التركيز أو الشكل الصيدلاني'
@@ -529,8 +535,15 @@ export default function CompareDrugs() {
  <p style={{ margin: 0, color: '#15803d', fontWeight: 700 }}>
  {''}
  {isAr
- ? `فارق السعر: اختيار «${packageVerdict.cheaperPkg.tradeNameAr}» يوفر ${packageVerdict.priceDiff.toFixed(2)} جنيه مصري في العبوة الواحدة.`
- : `Cost Difference: Choosing "${packageVerdict.cheaperPkg.tradeNameEn}"saves ${packageVerdict.priceDiff.toFixed(2)} EGP per pack.`}
+ ? `فارق سعر الوحدة: «${packageVerdict.cheaperPkg.tradeNameAr}» أوفر، ويوفر ${packageVerdict.priceDiff.toFixed(2)} جنيه لعدد وحدات العبوة الأولى نفسه (${packageVerdict.comparison ? formatUnitPrice(Math.min(packageVerdict.comparison.targetUnitPrice, packageVerdict.comparison.alternativeUnitPrice), packageVerdict.comparison.kind, true) : ''} مقابل ${packageVerdict.comparison ? formatUnitPrice(Math.max(packageVerdict.comparison.targetUnitPrice, packageVerdict.comparison.alternativeUnitPrice), packageVerdict.comparison.kind, true) : ''}).`
+ : `Per-unit difference: "${packageVerdict.cheaperPkg.tradeNameEn}" is cheaper per unit, saving ${packageVerdict.priceDiff.toFixed(2)} EGP for the same number of units as the first pack.`}
+ </p>
+ )}
+ {!packageVerdict.comparison && (
+ <p className="small muted" style={{ margin: 0 }}>
+ {isAr
+ ? 'حجم إحدى العبوتين غير مذكور في السجل، فلا يمكن مقارنة السعر بسعر الوحدة.'
+ : 'One pack size is not stated in the record, so prices cannot be compared per unit.'}
  </p>
  )}
  </div>

@@ -1,4 +1,5 @@
 import Icon from './Icon';
+import { compareUnitPrices } from './alternativePricing';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -12,7 +13,7 @@ import {
 import {
  DawayaCompactIndexItem,
  decodeWarningMask,
- getDawayaIngredientEquivalents,
+ getDawayaClassifiedAlternatives,
  getSmartClinicalRegimenForMedicine,
  searchDawayaIndex,
  useDawayaDrugDatabase,
@@ -42,7 +43,8 @@ export default function OneClickCheckup() {
 
  const dawayaEquivalents = useMemo(() => {
  if (!selectedDawayaItem) return [];
- return getDawayaIngredientEquivalents(selectedDawayaItem, 8);
+ // Exact group only: same ingredient, strength, form and route.
+ return getDawayaClassifiedAlternatives(selectedDawayaItem, 8).exactEquivalents;
  }, [selectedDawayaItem]);
 
  const [selectedIngredientId, setSelectedIngredientId] = useState<string>(() => {
@@ -98,46 +100,58 @@ export default function OneClickCheckup() {
 
  // Compute cheaper bioequivalent generic from either selectedDawayaItem (26,572 DB) or activePkg
  const { cheapestGeneric, savingsEgp, savingsPct } = useMemo(() => {
+ // Saving is per unit, normalised to the selected pack's size. When a
+ // pack size is not stated, or no equivalent is cheaper per unit, the
+ // honest answer is no claimed saving — never an invented percentage.
  if (selectedDawayaItem && dawayaEquivalents.length > 0) {
- const withPrice = dawayaEquivalents.filter((eq) => eq.p && eq.p > 0);
- if (withPrice.length > 0) {
- const sortedAsc = [...withPrice].sort((a, b) => (a.p || 9999) - (b.p || 9999));
- const cheap = sortedAsc[0];
- const refPrice = selectedDawayaItem.p || cheap.p || 100;
- const diff = Math.max(0, refPrice - (cheap.p || refPrice));
- const pct = refPrice > 0 ? Math.round((diff / refPrice) * 100) : 0;
+ const target = {
+ priceEgp: selectedDawayaItem.p,
+ packText: `${selectedDawayaItem.n} ${selectedDawayaItem.a}`,
+ };
+ let best: { eq: (typeof dawayaEquivalents)[number]; cmp: NonNullable<ReturnType<typeof compareUnitPrices>> } | null = null;
+ for (const eq of dawayaEquivalents) {
+ const cmp = compareUnitPrices(target, { priceEgp: eq.p, packText: `${eq.n} ${eq.a}` });
+ if (!cmp || cmp.savedPerUnit <= 0) continue;
+ if (!best || cmp.savedPct > best.cmp.savedPct) best = { eq, cmp };
+ }
+ if (best) {
  return {
  cheapestGeneric: {
- tradeNameAr: cheap.a || cheap.n,
- tradeNameEn: cheap.n,
- strength: cheap.s,
- priceEgp: cheap.p,
+ tradeNameAr: best.eq.a || best.eq.n,
+ tradeNameEn: best.eq.n,
+ strength: best.eq.s,
+ priceEgp: best.eq.p,
  },
- savingsEgp: diff,
- savingsPct: pct > 0 ? pct : 25,
+ savingsEgp: Math.max(0, best.cmp.savedForTargetPack),
+ savingsPct: Math.max(0, best.cmp.savedPct),
  };
  }
- }
-
- const sameStrength = matchingPackages.filter(
- (p) => p.priceEgp && p.priceEgp > 0 && p.strength === activePkg?.strength
- );
- const pool = sameStrength.length >= 2 ? sameStrength : matchingPackages.filter((p) => p.priceEgp && p.priceEgp > 0);
- if (pool.length === 0) {
  return { cheapestGeneric: null, savingsEgp: 0, savingsPct: 0 };
  }
- const sortedAsc = [...pool].sort((a, b) => (a.priceEgp || 999) - (b.priceEgp || 999));
- const sortedDesc = [...pool].sort((a, b) => (b.priceEgp || 0) - (a.priceEgp || 0));
- const refPrice = activePkg?.priceEgp && activePkg.priceEgp > (sortedAsc[0].priceEgp || 0)
- ? activePkg.priceEgp
- : sortedDesc[0].priceEgp || 180;
- const cheap = sortedAsc[0];
- const diff = Math.max(0, refPrice - (cheap.priceEgp || refPrice));
- const pct = refPrice > 0 ? Math.round((diff / refPrice) * 100) : 0;
+
+ const pool = matchingPackages.filter(
+ (p) =>
+ p.priceEgp &&
+ p.priceEgp > 0 &&
+ p.productId !== activePkg?.productId &&
+ p.equivalenceGroupKey === activePkg?.equivalenceGroupKey
+ );
+ const packTextOf = (p: (typeof pool)[number]) =>
+ `${p.tradeNameEn} ${p.tradeNameAr} ${p.packDetails?.en || ''} ${p.packDetails?.ar || ''}`;
+ let bestPkg: { pkg: (typeof pool)[number]; cmp: NonNullable<ReturnType<typeof compareUnitPrices>> } | null = null;
+ for (const pkg of pool) {
+ const cmp = compareUnitPrices(
+ { priceEgp: activePkg?.priceEgp, packText: activePkg ? packTextOf(activePkg) : '' },
+ { priceEgp: pkg.priceEgp, packText: packTextOf(pkg) }
+ );
+ if (!cmp || cmp.savedPerUnit <= 0) continue;
+ if (!bestPkg || cmp.savedPct > bestPkg.cmp.savedPct) bestPkg = { pkg, cmp };
+ }
+ if (!bestPkg) return { cheapestGeneric: null, savingsEgp: 0, savingsPct: 0 };
  return {
- cheapestGeneric: cheap,
- savingsEgp: diff > 0 ? diff : Math.round(refPrice * 0.35),
- savingsPct: pct > 0 ? pct : 35,
+ cheapestGeneric: bestPkg.pkg,
+ savingsEgp: Math.max(0, bestPkg.cmp.savedForTargetPack),
+ savingsPct: Math.max(0, bestPkg.cmp.savedPct),
  };
  }, [selectedDawayaItem, dawayaEquivalents, matchingPackages, activePkg]);
 
@@ -844,7 +858,7 @@ export default function OneClickCheckup() {
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
  <b style={{ fontSize: '1.02rem', color: '#0f172a'}}>
- {tr(lang, 'موفر التكلفة للمثيل المتكافئ في المادة الفعالة', 'Bioequivalent Generic Saver')}
+ {tr(lang, 'موفر التكلفة بسعر الوحدة لنفس المادة والتركيز والشكل', 'Per-Unit Generic Saver')}
  </b>
  <span
  style={{
@@ -856,7 +870,7 @@ export default function OneClickCheckup() {
  fontWeight: 900,
  }}
  >
- {tr(lang, `توفير حتى ${savingsPct}%`, `Save ${savingsPct}%`)}
+ {tr(lang, savingsPct > 0 ? `توفير ${savingsPct}% بسعر الوحدة` : 'لا توفير مثبت بسعر الوحدة', savingsPct > 0 ? `Save ${savingsPct}% per unit` : 'No proven per-unit saving')}
  </span>
  </div>
 
@@ -876,7 +890,7 @@ export default function OneClickCheckup() {
  }}
  >
  <div>
- <div className="small muted">{tr(lang, 'المثيل المصري المرخص بنفس المادة الفعالة:', 'Suggested Same-Ingredient Generic:')}</div>
+ <div className="small muted">{tr(lang, 'البديل الأوفر بسعر الوحدة بنفس المادة والتركيز والشكل (تأكد من الصيدلي قبل الاستبدال):', 'Cheapest per unit, same ingredient/strength/form (confirm with your pharmacist):')}</div>
  <div style={{ fontWeight: 900, fontSize: '1.05rem', color: '#166534'}}>
  {isAr ? cheapestGeneric.tradeNameAr : cheapestGeneric.tradeNameEn} ({cheapestGeneric.strength})
  </div>
@@ -892,7 +906,7 @@ export default function OneClickCheckup() {
  className="btn small"
  style={{ background: '#0d9488', color: '#fff', borderRadius: '10px', fontWeight: 800 }}
  >
- {tr(lang, 'عرض كل المثائل ←', 'Switch & Save →')}
+ {tr(lang, 'عرض كل البدائل ←', 'View All Alternatives →')}
  </Link>
  </div>
  )}
@@ -907,7 +921,7 @@ export default function OneClickCheckup() {
  <Link to="/tracker"className="btn"style={{ background: '#138866', color: '#FFFFFF', textDecoration: 'none', fontWeight: 700 }}>
  {isAr ? 'ضبط منبه الجرعات': 'Set Dose Alarm'}
  </Link>
- <Link to="/partners"className="btn"style={{ background: '#0D1F38', color: '#FFFFFF', textDecoration: 'none', fontWeight: 700 }}>
+ <Link to="/pharmacies"className="btn"style={{ background: '#0D1F38', color: '#FFFFFF', textDecoration: 'none', fontWeight: 700 }}>
  {isAr ? 'البحث في الصيدليات': 'Find in Pharmacies'}
  </Link>
  </div>

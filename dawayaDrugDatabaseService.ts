@@ -29,7 +29,7 @@ import {
 } from './egyptianDrugDatabase';
 import { emptyMedicine, Medicine, Source } from './types';
 import { norm } from './search';
-import { arabicFormsForIngredients, BRAND_TO_INGREDIENT } from './ingredientArabic';
+import { byUnitPrice, formatUnitPrice, unitPriceOf } from './alternativePricing';
 
 export type DawayaTherapeuticCategory =
  | 'antibiotics'
@@ -1697,8 +1697,10 @@ export function getDawayaClassifiedAlternatives(
  : globalIndexItems.filter((x) => x.g && canonicalizeIngredientKey(x.g) === targetIngKey);
 
  const targetStrength = normalizeStrengthForEquivalence(item.s, item.n);
- const targetForm = (item.f || 'tablet').toLowerCase();
- const targetRoute = (item.r || 'oral').toLowerCase();
+ // No defaults: a record whose form or route is not stated cannot be
+ // claimed to match another record's form or route.
+ const targetForm = (item.f || '').trim().toLowerCase();
+ const targetRoute = (item.r || '').trim().toLowerCase();
 
  const exactEquivalents: DawayaCompactIndexItem[] = [];
  const sameIngredientDifferentFormOrStrength: DawayaCompactIndexItem[] = [];
@@ -1708,14 +1710,16 @@ export function getDawayaClassifiedAlternatives(
  if (canonicalizeIngredientKey(cand.g) !== targetIngKey) continue;
 
  const candStrength = normalizeStrengthForEquivalence(cand.s, cand.n);
- const candForm = (cand.f || 'tablet').toLowerCase();
- const candRoute = (cand.r || 'oral').toLowerCase();
+ const candForm = (cand.f || '').trim().toLowerCase();
+ const candRoute = (cand.r || '').trim().toLowerCase();
 
  const isExactBioequivalent =
  Boolean(targetStrength) &&
  Boolean(candStrength) &&
  targetStrength === candStrength &&
+ Boolean(targetForm) &&
  targetForm === candForm &&
+ Boolean(targetRoute) &&
  targetRoute === candRoute;
 
  if (isExactBioequivalent) {
@@ -1725,13 +1729,17 @@ export function getDawayaClassifiedAlternatives(
  }
  }
 
- const sortByPrice = (a: DawayaCompactIndexItem, b: DawayaCompactIndexItem) =>
- (a.p ?? 999999) - (b.p ?? 999999);
+ // Cheapest per unit first, not cheapest sticker price: a smaller pack
+ // is not better value just because it costs less in total.
+ const sortByUnitPrice = byUnitPrice<DawayaCompactIndexItem>((x) => ({
+ priceEgp: x.p,
+ packText: `${x.n} ${x.a}`,
+ }));
 
  return {
- exactEquivalents: exactEquivalents.sort(sortByPrice).slice(0, limit),
+ exactEquivalents: exactEquivalents.sort(sortByUnitPrice).slice(0, limit),
  sameIngredientDifferentFormOrStrength: sameIngredientDifferentFormOrStrength
- .sort(sortByPrice)
+ .sort(sortByUnitPrice)
  .slice(0, limit),
  };
 }
@@ -1779,8 +1787,8 @@ export function dawayaIndexItemToCommercialProduct(
  route: routeKey,
  routeLabel: ROUTE_LABELS[routeKey] || ROUTE_LABELS.oral,
  packDetails: {
- ar: `عدد الوحدات بالعبوة: ${item.u || '1'} — الفئة: ${item.d || DAWAYA_CATEGORY_LABELS[item.k]?.ar || 'دواء'}`,
- en: `Package units: ${item.u || '1'} — Category: ${item.d || DAWAYA_CATEGORY_LABELS[item.k]?.en || 'Medicine'}`,
+ ar: `العبوة: ${item.a || item.n} — عدد الشرائط بالسجل: ${item.u || '1'} — الفئة: ${item.d || DAWAYA_CATEGORY_LABELS[item.k]?.ar || 'دواء'}`,
+ en: `Pack: ${item.n} — Strips in record: ${item.u || '1'} — Category: ${item.d || DAWAYA_CATEGORY_LABELS[item.k]?.en || 'Medicine'}`,
  },
  packSize: item.u || '1',
  manufacturer: item.c || 'غير مسجل / Unspecified',
@@ -1788,14 +1796,19 @@ export function dawayaIndexItemToCommercialProduct(
  registrationStatus: 'registered_eda',
  availabilityStatus: 'available',
  priceEgp: item.p,
- unitPriceNote: {
+ unitPriceNote: (() => {
+ const unit = unitPriceOf({ priceEgp: item.p, packText: `${item.n} ${item.a}` });
+ const unitAr = unit ? ` — سعر الوحدة: ${formatUnitPrice(unit.unitPrice, unit.size.kind, true)} (عبوة ${unit.size.count}${unit.size.kind === 'ml' ? ' مل' : ' وحدة'})` : ' — حجم العبوة غير مذكور بالسجل، فلا يمكن حساب سعر الوحدة';
+ const unitEn = unit ? ` — Unit price: ${formatUnitPrice(unit.unitPrice, unit.size.kind, false)} (pack of ${unit.size.count}${unit.size.kind === 'ml' ? ' ml' : ''})` : ' — Pack size not stated in the record, so no unit price can be calculated';
+ return {
  ar: item.p
- ? `${item.p.toFixed(2)} ج.م${item.op ? `(السعر السابق: ${item.op.toFixed(2)} ج.م)`: ''}`
+ ? `${item.p.toFixed(2)} ج.م${item.op ? ` (السعر السابق: ${item.op.toFixed(2)} ج.م)` : ''}${unitAr}`
  : 'السعر غير مسجل بالسجل — يتطلب مراجعة الصيدلية',
  en: item.p
- ? `${item.p.toFixed(2)} EGP${item.op ? `(Previous: ${item.op.toFixed(2)} EGP)`: ''}`
+ ? `${item.p.toFixed(2)} EGP${item.op ? ` (Previous: ${item.op.toFixed(2)} EGP)` : ''}${unitEn}`
  : 'Price not listed — verify with pharmacy',
- },
+ };
+ })(),
  priceStatus: item.p ? 'verified_eda': 'unverified',
  priceUpdatedDate: '2026-10-14',
  priceSource: 'DAWAYA National Egyptian Drug Database (eg_drugs.csv)',
@@ -1805,7 +1818,11 @@ export function dawayaIndexItemToCommercialProduct(
  barcodeVerifiedBy: item.b
  ? 'سجل الأدوية المصري (eg_drugs.csv)'
  : 'غير متوفر بالسجل — قيد التحقق الميداني',
- equivalenceGroupKey: `${(item.g || item.i).toLowerCase()}|${(item.s || '').toLowerCase()}|${formKey}|${routeKey}`,
+ // Normalised strength, so "1 gm" and "1gm" land in one group; a record
+ // with no stated strength gets a unique key and matches nothing.
+ equivalenceGroupKey: normalizeStrengthForEquivalence(item.s, item.n)
+ ? `${canonicalizeIngredientKey(item.g) || item.i.toLowerCase()}|${normalizeStrengthForEquivalence(item.s, item.n)}|${formKey}|${routeKey}`
+ : `unmatched|${item.i.toLowerCase()}`,
  };
 }
 
@@ -1841,7 +1858,7 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
  ? [
  ...(exactLinesAr.length > 0
  ? ['مثائل متطابقة في المادة الفعالة والتركيز والشكل الدوائي وطريق الاستخدام:', ...exactLinesAr]
- : ['ℹ لا توجد مثائل مسجلة تتطابق 100% في نفس التركيز والشكل الدوائي لهذا الصنف.']),
+ : ['ℹ لا توجد مثائل مسجلة بنفس المادة والتركيز والشكل الدوائي وطريق الاستخدام لهذا الصنف في السجل الحالي.']),
  ...(diffLinesAr.length > 0
  ? ['\n مستحضرات تشترك في نفس المادة الفعالة ولكن تختلف في التركيز أو الشكل الصيدلي (لا تُستبدل تلقائياً):', ...diffLinesAr]
  : []),
@@ -1851,7 +1868,7 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
 
  const exactLinesEn = classifiedEq.exactEquivalents.map(
  (eq, idx) =>
- `${idx + 1}. [Exact Bioequivalent: Same API, Strength, Form & Route] ${eq.n} (${eq.a}) — Strength: ${eq.s || 'Standard'} — Manufacturer: ${eq.c || 'Unspecified'} — Price: ${
+ `${idx + 1}. [Same API, Strength, Form & Route in the catalogue record] ${eq.n} (${eq.a}) — Strength: ${eq.s || 'Standard'} — Manufacturer: ${eq.c || 'Unspecified'} — Price: ${
  eq.p ? `${eq.p.toFixed(2)} EGP`: 'Unspecified'
  }`
  );
@@ -1866,8 +1883,8 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
  exactLinesEn.length > 0 || diffLinesEn.length > 0
  ? [
  ...(exactLinesEn.length > 0
- ? ['Exact Equivalents (Same Active Ingredient, Strength, Dosage Form & Route):', ...exactLinesEn]
- : ['ℹ No exact 1-to-1 strength/form bioequivalents matched in the current catalog.']),
+ ? ['Same Active Ingredient, Strength, Dosage Form & Route (per catalogue record — confirm with your pharmacist before substituting):', ...exactLinesEn]
+ : ['ℹ No same-strength, same-form equivalents matched in the current catalogue.']),
  ...(diffLinesEn.length > 0
  ? ['\n Same Active Ingredient with Different Strength or Dosage Form (Not directly interchangeable):', ...diffLinesEn]
  : []),
@@ -2056,12 +2073,7 @@ const cachedHaystackByItem = new WeakMap<DawayaCompactIndexItem, { hay: string; 
 function getFastItemHaystack(item: DawayaCompactIndexItem): { hay: string; skel: string } {
  let cached = cachedHaystackByItem.get(item);
  if (!cached) {
- // Arabic ingredient spellings are appended so an Arabic ingredient name
- // ("اميودارون", "هيدروكلوروثيازيد") matches medicines whose catalogue entry
- // stores the ingredient in English only.
- const hay = norm(
- `${item.n} ${item.a} ${item.g} ${item.c} ${item.s} ${item.d} ${item.b} ${item.i} ${arabicFormsForIngredients(item.g || '')}`
- );
+ const hay = norm(`${item.n} ${item.a} ${item.g} ${item.c} ${item.s} ${item.d} ${item.b} ${item.i}`);
  cached = { hay, skel: arabicConsonantSkeleton(hay) };
  cachedHaystackByItem.set(item, cached);
  }
@@ -2089,16 +2101,11 @@ export function getDawayaSearchSuggestions(
  }
 
  const tokens = rawQ.split(/\s+/).filter(Boolean);
- const expandedTokens = tokens.map((tk) => {
- // A brand whose own product entry is missing still resolves through the
- // ingredient it contains, so typing it finds the real products.
- const brandIngredient = BRAND_TO_INGREDIENT[tk];
- return {
+ const expandedTokens = tokens.map((tk) => ({
  raw: tk,
- alt: ARABIC_TO_ENGLISH_INGREDIENT_MAP[tk] || brandIngredient || tk,
+ alt: ARABIC_TO_ENGLISH_INGREDIENT_MAP[tk] || tk,
  skel: tk.length >= 4 && /[\u0600-\u06FF]/.test(tk) ? arabicConsonantSkeleton(tk) : tk,
- };
- });
+ }));
 
  const scored: Array<{ item: DawayaCompactIndexItem; score: number }> = [];
  let totalMatches = 0;
@@ -2178,34 +2185,11 @@ export function searchDawayaIndex(
  }
 
  const tokens = rawQ ? rawQ.split(/\s+/).filter(Boolean) : [];
-
- // If the query names a brand we know but the catalogue lists the product under
- // other trade names, search the ingredient too and merge those results first.
- // This runs as a separate pass so it cannot be defeated by the per-token
- // haystack check below.
- const aliasQuery = tokens.map((tk) => BRAND_TO_INGREDIENT[tk] || tk).join(' ');
- if (aliasQuery && aliasQuery !== rawQ) {
- const aliasResults = searchDawayaIndex(items, { ...filters, query: aliasQuery }, isAr);
- // A known brand whose ingredient has no products in the catalogue must not
- // fall through to consonant-skeleton noise: report nothing instead.
- if (aliasResults.length === 0) return [];
- if (aliasResults.length > 0) {
- const seen = new Set(aliasResults.map((x) => x.i));
- const rest = items.filter((x) => !seen.has(x.i));
- const tail = rest.length === items.length ? [] : searchDawayaIndex(rest, filters, isAr);
- return aliasResults.concat(tail);
- }
- }
- const expandedTokens = tokens.map((tk) => {
- // A brand whose own product entry is missing still resolves through the
- // ingredient it contains, so typing it finds the real products.
- const brandIngredient = BRAND_TO_INGREDIENT[tk];
- return {
+ const expandedTokens = tokens.map((tk) => ({
  raw: tk,
- alt: ARABIC_TO_ENGLISH_INGREDIENT_MAP[tk] || brandIngredient || tk,
+ alt: ARABIC_TO_ENGLISH_INGREDIENT_MAP[tk] || tk,
  skel: tk.length >= 4 && /[\u0600-\u06FF]/.test(tk) ? arabicConsonantSkeleton(tk) : tk,
- };
- });
+ }));
 
  const filtered = items.filter((item) => {
  if (cat !== 'all'&& item.k !== cat) return false;
@@ -2245,29 +2229,23 @@ export function searchDawayaIndex(
  });
  }
  if (sortBy === 'relevance'&& rawQ) {
- // Tiered relevance: an exact or prefix brand match always beats an ingredient
- // match, which beats a substring hit, and a loose consonant-skeleton hit only
- // survives when nothing better exists. Personal-care items are pushed down so
- // a hair serum never outranks the medicine the user typed.
- const wordPrefix = (text: string) =>
- text.split(/[^a-z0-9\u0600-\u06FF]+/).some((w) => w.length > 0 && w.startsWith(rawQ));
- const scoreOf = (item: DawayaCompactIndexItem): number => {
- const arName = norm(item.a || '');
- const enName = norm(item.n || '');
- const gen = norm(item.g || '');
- let score = 120;
- if (arName === rawQ || enName === rawQ) score = 1000;
- else if (arName.startsWith(rawQ) || enName.startsWith(rawQ)) score = 900;
- else if (wordPrefix(arName) || wordPrefix(enName)) score = 820;
- else if (gen === rawQ || gen.split('+').some((x) => x.trim() === rawQ)) score = 780;
- else if (gen.includes(rawQ)) score = 700;
- else if (arName.includes(rawQ) || enName.includes(rawQ)) score = 520;
- if (item.k === 'dermatology_personal_care') score -= 260;
- if (item.f && /topical|cream|ointment|gel|serum|shampoo|soap/i.test(item.f)) score -= 60;
- score += Math.min(60, (item.v || 0) * 10);
- return score;
- };
- return filtered.sort((a, b) => scoreOf(b) - scoreOf(a) || (a.n < b.n ? -1 : a.n > b.n ? 1 : 0));
+ return filtered.sort((a, b) => {
+ const aExact =
+ a.n.toLowerCase().startsWith(rawQ) ||
+ a.a.startsWith(rawQ) ||
+ a.b === rawQ
+ ? 0
+ : 1;
+ const bExact =
+ b.n.toLowerCase().startsWith(rawQ) ||
+ b.a.startsWith(rawQ) ||
+ b.b === rawQ
+ ? 0
+ : 1;
+ if (aExact !== bExact) return aExact - bExact;
+ if (a.v !== b.v) return b.v - a.v;
+ return a.n < b.n ? -1 : a.n > b.n ? 1 : 0;
+ });
  }
 
  return filtered;
@@ -3013,9 +2991,31 @@ export function getSmartClinicalRegimenForMedicine(
  ? '1 capsule'+ (sText ? '('+ sText + ')': '')
  : '1 tablet'+ (sText ? '('+ sText + ')': '');
 
+ // 0) Paracetamol (e.g. Panadol): as-needed only, never a fixed 3x/day
+ // prescription. Reminder times below are optional placeholders the user
+ // edits; the leaflet dose/maximum and duplicate-paracetamol warning govern.
+ if (/(paracetamol|acetaminophen|باراسيتامول)/i.test(gLow)) {
+ return {
+ frequencyKey: 'thrice_daily',
+ dosesPerDay: 3,
+ firstDoseTime: '08:00',
+ defaultDoseTimes: ['08:00', '14:00', '20:00'],
+ defaultDoseTextAr: unitLabelAr + '— عند اللزوم فقط حسب نشرة العبوة',
+ defaultDoseTextEn: unitLabelEn + '— only as needed, per the pack leaflet',
+ defaultDurationDays: 3,
+ route,
+ mealTimingAr: 'عند اللزوم فقط — مش جدول ثابت',
+ mealTimingEn: 'As needed only — not a fixed schedule',
+ aiReasonAr:
+ 'تنبيه اختياري فقط: الباراسيتامول يُؤخذ عند اللزوم بالجرعة والحد الأقصى في نشرة العبوة، مش 3 مرات يومياً كجدول ثابت. انتبه لتكرار الباراسيتامول في أدوية البرد والصداع المركبة، واسأل الصيدلي لو الألم أو الحرارة مستمرين.',
+ aiReasonEn:
+ 'Optional reminder only: paracetamol is taken as needed at the dose and daily maximum in the pack leaflet, not as a fixed 3-times-daily schedule. Watch for duplicate paracetamol in cold/headache combinations, and ask a pharmacist if pain or fever persists.',
+ };
+ }
+
  // 1) Check 3-times-daily (every 8 hours: 06:00 AM, 02:00 PM, 10:00 PM) medications
  if (
- /(metronidazole|ibuprofen|diclofenac|ketoprofen|dexketoprofen|paracetamol|acetaminophen|nifuroxazide|chymotrypsin|trypsin|domperidone|metoclopramide|hyoscine|tiemonium|mebeverine|simethicone|amoxicillin(?!.*clav)|cephradine|cephalexin|cefadroxil|fusidic|clindamycin|pseudoephedrine|chlorpheniramine|guaiaphenesin|bromhexine|ambroxol|ivy|ميترونيدازول|ايبوبروفين|ديكلوفيناك|باراسيتامول|نيفوروكسازيد|اموكسيسيلين)/i.test(
+ /(metronidazole|ibuprofen|diclofenac|ketoprofen|dexketoprofen|nifuroxazide|chymotrypsin|trypsin|domperidone|metoclopramide|hyoscine|tiemonium|mebeverine|simethicone|amoxicillin(?!.*clav)|cephradine|cephalexin|cefadroxil|fusidic|clindamycin|pseudoephedrine|chlorpheniramine|guaiaphenesin|bromhexine|ambroxol|ivy|ميترونيدازول|ايبوبروفين|ديكلوفيناك|نيفوروكسازيد|اموكسيسيلين)/i.test(
  gLow
  ) &&
  !/amoxicillin.*clav|clavulan/i.test(gLow)
@@ -3743,91 +3743,4 @@ export async function fetchDrugImageByBarcode(barcode?: string): Promise<string 
  /* ignore */
  }
  return null;
-}
-
-export interface MedicineNameCandidate {
-  id: string;
-  tradeNameAr: string;
-  tradeNameEn: string;
-  ingredient: string;
-  score: number;
-}
-
-/** Normalised, whole-token comparison key. Handles the Arabic spelling variants a
- *  user types (diacritics, hamza forms, taa marbuta, alef maqsura) without ever
- *  falling back to substring matching. */
-function nameTokenKey(value: string): string {
-  return (value || '')
-    .toLowerCase()
-    .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
-    .replace(/[أإآٱ]/g, 'ا')
-    .replace(/ى/g, 'ي')
-    .replace(/ة/g, 'ه')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .trim()
-    .replace(/\s+/g, ' ');
-}
-
-/**
- * Candidates for a typed medicine name, so the caller can ask the user which one
- * they meant instead of silently picking a similar-looking product.
- * Whole-token matches on the trade name or the ingredient score highest; the
- * consonant-skeleton match used by the search box scores lowest and is never
- * allowed to decide on its own.
- */
-export function findMedicineNameCandidates(text: string, limit = 6): MedicineNameCandidate[] {
-  const q = nameTokenKey(text);
-  if (!q || q.length < 3 || globalIndexItems.length === 0) return [];
-  const qSkel = arabicConsonantSkeleton(q);
-  const out: MedicineNameCandidate[] = [];
-
-  for (const item of globalIndexItems) {
-    const ar = nameTokenKey(item.a || '');
-    const en = nameTokenKey(item.n || '');
-    const ing = nameTokenKey(item.g || '');
-    const arTokens = ar.split(' ');
-    const enTokens = en.split(' ');
-    let score = 0;
-    if (arTokens.includes(q) || enTokens.includes(q)) score = 3;
-    else if (ing === q || ing.split(' + ').includes(q)) score = 3;
-    else if (ar.startsWith(q + ' ') || en.startsWith(q + ' ')) score = 2;
-    else if (qSkel.length >= 4 && (arabicConsonantSkeleton(ar).includes(qSkel) || arabicConsonantSkeleton(en).includes(qSkel))) score = 1;
-    if (!score) continue;
-    out.push({
-      id: item.i,
-      tradeNameAr: item.a || item.n,
-      tradeNameEn: item.n || item.a,
-      ingredient: item.g || '',
-      score,
-    });
-  }
-
-  out.sort((a, b) => b.score - a.score);
-  const seenIngredients = new Set<string>();
-  const unique: MedicineNameCandidate[] = [];
-  for (const c of out) {
-    const key = nameTokenKey(c.ingredient) || c.id;
-    if (seenIngredients.has(key)) continue;
-    seenIngredients.add(key);
-    unique.push(c);
-    if (unique.length >= limit) break;
-  }
-  return unique;
-}
-
-/** QA helper: shows how a typed query is expanded before filtering. */
-export function __debugQueryExpansion(query: string): {
-  normalized: string;
-  tokens: string[];
-  alt: string[];
-  brand: Array<string | null>;
-} {
-  const rawQ = norm(query || '');
-  const tokens = rawQ.split(/\s+/).filter(Boolean);
-  return {
-    normalized: rawQ,
-    tokens,
-    alt: tokens.map((tk) => ARABIC_TO_ENGLISH_INGREDIENT_MAP[tk] || BRAND_TO_INGREDIENT[tk] || tk),
-    brand: tokens.map((tk) => BRAND_TO_INGREDIENT[tk] || null),
-  };
 }

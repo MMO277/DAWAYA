@@ -814,7 +814,7 @@ export default function Dashboard() {
  label: tr(lang, 'الأدوية والصور', 'Medicines & Images'),
  icon: 'pill',
  tabs: [
- { id: 'dawaya_db', label: tr(lang, 'قاعدة الأدوية الشاملة (26,597)', 'Full Medicine DB') },
+ { id: 'dawaya_db', label: tr(lang, 'قاعدة الأدوية الشاملة (26,572)', 'Full Medicine DB') },
  { id: 'drug_images', label: tr(lang, 'صور الأدوية والعلب', 'Medicine Images') },
  { id: 'catalog', label: tr(lang, 'العبوات المرجعية (267+)', 'Reference Packages') },
  { id: 'meds', label: tr(lang, 'المونوجرافات السريرية (32)', 'Clinical Monographs') },

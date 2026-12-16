@@ -1039,7 +1039,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  type="text"
  value={medSearch}
  onChange={(e) => setMedSearch(e.target.value)}
- placeholder="ابحث في موسوعة دوايا (26,597 دواء) لاختيار الصنف..."
+ placeholder="ابحث في موسوعة دوايا (26,572 دواء) لاختيار الصنف..."
  style={{ width: '100%', border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 12px', fontSize: '0.8rem', fontWeight: 700 }}
  />
  {searchMatches.length > 0 && (

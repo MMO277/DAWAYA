@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom';
 // live beside it: the Pages Functions bundler compiles every file under functions/,
 // and a declaration file is not valid JavaScript.)
 // @ts-ignore
-import { CANONICAL_OVERRIDES as RAW_CANONICAL_OVERRIDES, ROUTE_SEO as RAW_ROUTE_SEO } from './functions/_seo/routes.js';
+import { CANONICAL_OVERRIDES as RAW_CANONICAL_OVERRIDES, ROUTE_SEO as RAW_ROUTE_SEO, isKnownAppRoute, PRIVATE_PREFIXES as RAW_PRIVATE_PREFIXES } from './functions/_seo/routes.js';
 import { ensureDawayaDatabaseLoaded, findDawayaIndexItemSync } from './dawayaDrugDatabaseService';
 
 interface SeoEntry {
@@ -15,6 +15,7 @@ interface SeoEntry {
 
 const ROUTE_SEO = RAW_ROUTE_SEO as Record<string, SeoEntry>;
 const CANONICAL_OVERRIDES = RAW_CANONICAL_OVERRIDES as Record<string, string>;
+const PRIVATE_PREFIXES = RAW_PRIVATE_PREFIXES as string[];
 
 const BASE_ORIGIN = 'https://dawaya.online';
 
@@ -29,9 +30,6 @@ function upsertMeta(selector: string, attrName: string, attrVal: string, content
 }
 
 function applyMeta(title: string, description: string, canonicalUrl: string) {
-  // Claim the tab title for this route so the app-name writers in i18n.tsx and
-  // Layout.tsx cannot overwrite it on a cold load of a page that has its own copy.
-  document.documentElement.dataset.routeTitle = '1';
   document.title = title;
   upsertMeta('meta[name="description"]', 'name', 'description', description);
   upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
@@ -59,8 +57,8 @@ export default function RouteSeoManager() {
     // whichever host actually served it (production, a preview deployment, or a custom
     // domain later), so it can never point at a URL that 404s.
     const origin = typeof window !== 'undefined'? window.location.origin : BASE_ORIGIN;
-    // /partners and /pharmacies render the same directory; the canonical keeps the
-    // duplicate route from competing with the one in the sitemap.
+    // /partners redirects to /pharmacies (the directory in the sitemap);
+    // the canonical override is kept for any copy served before the redirect.
     const canonicalPath = CANONICAL_OVERRIDES[pathname] || (pathname === '/'? '/': pathname);
     const canonicalUrl = `${origin}${canonicalPath}`;
 
@@ -104,6 +102,24 @@ export default function RouteSeoManager() {
       };
     }
 
+    if (!isKnownAppRoute(pathname)) {
+      // Real 404 (the server answers 404 too): own title, noindex, and no
+      // home-page metadata pretending this URL is the home page.
+      applyMeta(
+        'الصفحة غير موجودة (404) | داويا',
+        'هذه الصفحة غير موجودة على منصة داويا. ابحث في دليل الأدوية والأسعار أو ارجع للصفحة الرئيسية.',
+        canonicalUrl,
+      );
+      upsertMeta('meta[name="robots"]', 'name', 'robots', 'noindex, follow');
+      return;
+    }
+    const isPrivate = PRIVATE_PREFIXES.some(
+      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+    );
+    const robotsEl = document.head.querySelector('meta[name="robots"]');
+    if (!isPrivate && robotsEl && (robotsEl.getAttribute('content') || '').includes('noindex')) {
+      robotsEl.setAttribute('content', 'index, follow');
+    }
     const entry = ROUTE_SEO[pathname] || ROUTE_SEO['/'];
     if (entry) applyMeta(entry.title, entry.description, canonicalUrl);
   }, [location.pathname]);

@@ -65,7 +65,7 @@ export default function RoleGate({ kind, children }: Props) {
  )}
  {kind === 'pharmacy'&& (
  <Link
- to="/partners"
+ to="/pharmacies"
  style={{ padding: '11px', borderRadius: '12px', border: '1px solid #CBD5E1', color: '#0D1F38', fontWeight: 800, textDecoration: 'none'}}
  >
  تسجيل صيدلية جديدة / رفع التراخيص

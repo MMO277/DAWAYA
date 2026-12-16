@@ -358,6 +358,24 @@ export default function SmartLabAndRxPhotoScanner() {
  <p className="small muted"style={{ maxWidth: '640px', margin: '0 auto 14px'}}>
  يدعم قراءة صور تحاليل الدم (CBC, TSH, HbA1c, Ferritin, Creatinine) وصور الروشتات الطبية واستخراج الأدوية منها تلقائياً.
  </p>
+ <div
+ role="note"
+ style={{
+ maxWidth: '760px',
+ margin: '0 auto 14px',
+ padding: '12px 14px',
+ borderRadius: '12px',
+ background: '#fffbeb',
+ border: '1.5px solid #f59e0b',
+ color: '#78350f',
+ fontSize: '0.88rem',
+ lineHeight: 1.65,
+ fontWeight: 600,
+ textAlign: 'start',
+ }}
+ >
+ {tr(lang, 'خصوصية الصورة: الصورة اللي هترفعها هتتبعت عبر خادم دوايا لخدمة ذكاء اصطناعي خارجية عشان تتقرأ، ودوايا مش بيحفظها في حسابك أو قاعدة بياناته — واحتفاظ المزود الخارجي بيخضع لسياسته. قصّ أو غطّي أي بيانات شخصية مش لازمة (الاسم، الرقم القومي، التليفون) قبل الرفع. النتيجة مساعدة قراءة بس وممكن تغلط: لازم صيدلي يراجعها قبل أي صرف أو استخدام، ومطابقة الباركود أو الاسم لمنتج مسجل عندنا مش إثبات إن العبوة أصلية.', 'Image privacy: your photo is sent via the DAWAYA server to an external AI service to be read; DAWAYA does not save it to your account or database — retention by the external provider follows its own policy. Crop or cover personal details you do not need to share (name, national ID, phone) before uploading. The result is a reading aid and can be wrong: a pharmacist must verify it before any dispensing or use, and a barcode/name match with a product in our catalogue is not proof the pack is authentic.')}
+ </div>
 
  <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap'}}>
  <button
@@ -439,7 +457,7 @@ export default function SmartLabAndRxPhotoScanner() {
  >
  {isAr ? 'اطلب أدوية الروشتة كاملة عبر واتساب': 'Order Full Rx on WhatsApp'}
  </a>
- <Link to="/partners?tab=nearby"className="btn small ghost"style={{ fontWeight: 800 }}>
+ <Link to="/pharmacies?tab=nearby"className="btn small ghost"style={{ fontWeight: 800 }}>
  {isAr ? 'اختر أقرب صيدلية في قريتك': 'Choose Nearest Pharmacy'}
  </Link>
  </div>

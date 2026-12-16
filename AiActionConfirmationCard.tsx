@@ -510,7 +510,7 @@ export default function AiActionConfirmationCard({
  >
  {isAr ? 'اطلب أدوية الروشتة كاملة عبر واتساب (بدون أسعار)': 'Order Full Rx via WhatsApp'}
  </a>
- <Link to="/partners?tab=nearby"className="btn small ghost"style={{ fontWeight: 800, textDecoration: 'none'}}>
+ <Link to="/pharmacies?tab=nearby"className="btn small ghost"style={{ fontWeight: 800, textDecoration: 'none'}}>
  {isAr ? 'أقرب صيدلية في منطقتك': 'Nearest Pharmacy'}
  </Link>
  </div>

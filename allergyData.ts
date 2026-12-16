@@ -520,6 +520,23 @@ export function normalizeProfile(raw: any): UserHealthProfile {
   };
 }
 
+/** True only when the profile carries clinical data a safety check can actually
+ *  judge against (allergies, medicines, conditions, organ/pregnancy status or a
+ *  stated occupation). A guest/empty profile — or name/age alone — must never be
+ *  shown a "safe with your profile" verdict: safety was not assessed. */
+export function hasAssessableHealthProfile(p: UserHealthProfile | null | undefined): boolean {
+  if (!p) return false;
+  return Boolean(
+    (p.allergies && p.allergies.length > 0) ||
+      (p.medications && p.medications.length > 0) ||
+      (p.chronicConditions && p.chronicConditions.length > 0) ||
+      (p.pregnancyStatus && p.pregnancyStatus !== 'unknown') ||
+      (p.renalStatus && p.renalStatus !== 'unknown') ||
+      (p.hepaticStatus && p.hepaticStatus !== 'unknown') ||
+      (p.occupation && p.occupation !== 'general')
+  );
+}
+
 export function isProfileNonEmpty(p: UserHealthProfile | null | undefined): boolean {
   if (!p) return false;
   return Boolean(
