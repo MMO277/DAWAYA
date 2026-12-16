@@ -29,6 +29,7 @@ import {
 } from './egyptianDrugDatabase';
 import { emptyMedicine, Medicine, Source } from './types';
 import { norm } from './search';
+import { arabicFormsForIngredients, BRAND_TO_INGREDIENT } from './ingredientArabic';
 
 export type DawayaTherapeuticCategory =
  | 'antibiotics'
@@ -2055,7 +2056,12 @@ const cachedHaystackByItem = new WeakMap<DawayaCompactIndexItem, { hay: string; 
 function getFastItemHaystack(item: DawayaCompactIndexItem): { hay: string; skel: string } {
  let cached = cachedHaystackByItem.get(item);
  if (!cached) {
- const hay = norm(`${item.n} ${item.a} ${item.g} ${item.c} ${item.s} ${item.d} ${item.b} ${item.i}`);
+ // Arabic ingredient spellings are appended so an Arabic ingredient name
+ // ("اميودارون", "هيدروكلوروثيازيد") matches medicines whose catalogue entry
+ // stores the ingredient in English only.
+ const hay = norm(
+ `${item.n} ${item.a} ${item.g} ${item.c} ${item.s} ${item.d} ${item.b} ${item.i} ${arabicFormsForIngredients(item.g || '')}`
+ );
  cached = { hay, skel: arabicConsonantSkeleton(hay) };
  cachedHaystackByItem.set(item, cached);
  }
@@ -2083,11 +2089,16 @@ export function getDawayaSearchSuggestions(
  }
 
  const tokens = rawQ.split(/\s+/).filter(Boolean);
- const expandedTokens = tokens.map((tk) => ({
+ const expandedTokens = tokens.map((tk) => {
+ // A brand whose own product entry is missing still resolves through the
+ // ingredient it contains, so typing it finds the real products.
+ const brandIngredient = BRAND_TO_INGREDIENT[tk];
+ return {
  raw: tk,
- alt: ARABIC_TO_ENGLISH_INGREDIENT_MAP[tk] || tk,
+ alt: ARABIC_TO_ENGLISH_INGREDIENT_MAP[tk] || brandIngredient || tk,
  skel: tk.length >= 4 && /[\u0600-\u06FF]/.test(tk) ? arabicConsonantSkeleton(tk) : tk,
- }));
+ };
+ });
 
  const scored: Array<{ item: DawayaCompactIndexItem; score: number }> = [];
  let totalMatches = 0;
@@ -2167,11 +2178,34 @@ export function searchDawayaIndex(
  }
 
  const tokens = rawQ ? rawQ.split(/\s+/).filter(Boolean) : [];
- const expandedTokens = tokens.map((tk) => ({
+
+ // If the query names a brand we know but the catalogue lists the product under
+ // other trade names, search the ingredient too and merge those results first.
+ // This runs as a separate pass so it cannot be defeated by the per-token
+ // haystack check below.
+ const aliasQuery = tokens.map((tk) => BRAND_TO_INGREDIENT[tk] || tk).join(' ');
+ if (aliasQuery && aliasQuery !== rawQ) {
+ const aliasResults = searchDawayaIndex(items, { ...filters, query: aliasQuery }, isAr);
+ // A known brand whose ingredient has no products in the catalogue must not
+ // fall through to consonant-skeleton noise: report nothing instead.
+ if (aliasResults.length === 0) return [];
+ if (aliasResults.length > 0) {
+ const seen = new Set(aliasResults.map((x) => x.i));
+ const rest = items.filter((x) => !seen.has(x.i));
+ const tail = rest.length === items.length ? [] : searchDawayaIndex(rest, filters, isAr);
+ return aliasResults.concat(tail);
+ }
+ }
+ const expandedTokens = tokens.map((tk) => {
+ // A brand whose own product entry is missing still resolves through the
+ // ingredient it contains, so typing it finds the real products.
+ const brandIngredient = BRAND_TO_INGREDIENT[tk];
+ return {
  raw: tk,
- alt: ARABIC_TO_ENGLISH_INGREDIENT_MAP[tk] || tk,
+ alt: ARABIC_TO_ENGLISH_INGREDIENT_MAP[tk] || brandIngredient || tk,
  skel: tk.length >= 4 && /[\u0600-\u06FF]/.test(tk) ? arabicConsonantSkeleton(tk) : tk,
- }));
+ };
+ });
 
  const filtered = items.filter((item) => {
  if (cat !== 'all'&& item.k !== cat) return false;
@@ -2211,23 +2245,29 @@ export function searchDawayaIndex(
  });
  }
  if (sortBy === 'relevance'&& rawQ) {
- return filtered.sort((a, b) => {
- const aExact =
- a.n.toLowerCase().startsWith(rawQ) ||
- a.a.startsWith(rawQ) ||
- a.b === rawQ
- ? 0
- : 1;
- const bExact =
- b.n.toLowerCase().startsWith(rawQ) ||
- b.a.startsWith(rawQ) ||
- b.b === rawQ
- ? 0
- : 1;
- if (aExact !== bExact) return aExact - bExact;
- if (a.v !== b.v) return b.v - a.v;
- return a.n < b.n ? -1 : a.n > b.n ? 1 : 0;
- });
+ // Tiered relevance: an exact or prefix brand match always beats an ingredient
+ // match, which beats a substring hit, and a loose consonant-skeleton hit only
+ // survives when nothing better exists. Personal-care items are pushed down so
+ // a hair serum never outranks the medicine the user typed.
+ const wordPrefix = (text: string) =>
+ text.split(/[^a-z0-9\u0600-\u06FF]+/).some((w) => w.length > 0 && w.startsWith(rawQ));
+ const scoreOf = (item: DawayaCompactIndexItem): number => {
+ const arName = norm(item.a || '');
+ const enName = norm(item.n || '');
+ const gen = norm(item.g || '');
+ let score = 120;
+ if (arName === rawQ || enName === rawQ) score = 1000;
+ else if (arName.startsWith(rawQ) || enName.startsWith(rawQ)) score = 900;
+ else if (wordPrefix(arName) || wordPrefix(enName)) score = 820;
+ else if (gen === rawQ || gen.split('+').some((x) => x.trim() === rawQ)) score = 780;
+ else if (gen.includes(rawQ)) score = 700;
+ else if (arName.includes(rawQ) || enName.includes(rawQ)) score = 520;
+ if (item.k === 'dermatology_personal_care') score -= 260;
+ if (item.f && /topical|cream|ointment|gel|serum|shampoo|soap/i.test(item.f)) score -= 60;
+ score += Math.min(60, (item.v || 0) * 10);
+ return score;
+ };
+ return filtered.sort((a, b) => scoreOf(b) - scoreOf(a) || (a.n < b.n ? -1 : a.n > b.n ? 1 : 0));
  }
 
  return filtered;
@@ -3773,4 +3813,21 @@ export function findMedicineNameCandidates(text: string, limit = 6): MedicineNam
     if (unique.length >= limit) break;
   }
   return unique;
+}
+
+/** QA helper: shows how a typed query is expanded before filtering. */
+export function __debugQueryExpansion(query: string): {
+  normalized: string;
+  tokens: string[];
+  alt: string[];
+  brand: Array<string | null>;
+} {
+  const rawQ = norm(query || '');
+  const tokens = rawQ.split(/\s+/).filter(Boolean);
+  return {
+    normalized: rawQ,
+    tokens,
+    alt: tokens.map((tk) => ARABIC_TO_ENGLISH_INGREDIENT_MAP[tk] || BRAND_TO_INGREDIENT[tk] || tk),
+    brand: tokens.map((tk) => BRAND_TO_INGREDIENT[tk] || null),
+  };
 }

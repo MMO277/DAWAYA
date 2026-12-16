@@ -17,7 +17,8 @@ import {
 } from './interactionsData';
 import { evaluateMedicationSafety } from './medicationSafetyEngine';
 import { useSyncedHealthProfile } from './allergyData';
-import { searchDawayaIndex, useDawayaDrugDatabase } from './dawayaDrugDatabaseService';
+import { searchDawayaIndex, useDawayaDrugDatabase, __debugQueryExpansion } from './dawayaDrugDatabaseService';
+import { brandAliasIngredient } from './ingredientArabic';
 
 export default function Interactions() {
  const { lang } = useLang();
@@ -54,7 +55,22 @@ export default function Interactions() {
  if (typeof window === 'undefined') return;
  if (!new URLSearchParams(window.location.search).has('qa')) return;
  (window as unknown as { __lastSafetyReport?: unknown }).__lastSafetyReport = multiSafetyReport;
+
  }, [multiSafetyReport]);
+
+ // Acceptance-test hook for the search index, kept separate so it always sees
+ // the currently loaded catalogue rather than a stale closure.
+ useEffect(() => {
+ if (typeof window === 'undefined') return;
+ if (!new URLSearchParams(window.location.search).has('qa')) return;
+ (window as unknown as { __search?: unknown }).__search = (q: string) =>
+ searchDawayaIndex(indexItems, { query: q }, isAr).slice(0, 6);
+ (window as unknown as { __alias?: unknown }).__alias = (q: string) => __debugQueryExpansion(q);
+ (window as unknown as { __indexMeta?: unknown }).__indexMeta = {
+ count: indexItems.length,
+ withIngredient: indexItems.filter((i) => (i.g || '').trim().length > 0).length,
+ };
+ }, [indexItems, isAr]);
 
  const matchedRule: InteractionRule | undefined = findInteractionRule(selectedMed, selectedTarget);
  const currentMedObj = meds.find((m) => m.id === selectedMed);
@@ -257,6 +273,19 @@ export default function Interactions() {
  {isAr
  ? 'الأدوية دي من نفس الفئة الدوائية، فالجمع بينها تكرار علاجي مش تداخل. راجع الطبيب أو الصيدلي قبل ما تاخدهم مع بعض.'
  : 'These medicines belong to the same therapeutic class, so taking them together is duplication rather than an interaction. Check with the prescriber or pharmacist before combining.'}
+ </div>
+ </div>
+ )}
+
+ {/* Known brand with no product in the catalogue: say so instead of showing an
+ empty list the user reads as a broken search. */}
+ {multiSearchQ.trim().length >= 2 && multiSuggestions.length === 0 && brandAliasIngredient(multiSearchQ) && (
+ <div className="notice"style={{ borderInlineStart: '5px solid #D97706'}}>
+ <b>{isAr ? 'الدواء ده مش موجود في كتالوج دوايا': 'This medicine is not in the DAWAYA catalogue'}</b>
+ <div className="small"style={{ marginTop: '4px'}}>
+ {isAr
+ ? `الاسم ده معروف كمادة فعالة (${brandAliasIngredient(multiSearchQ)}) لكن مفيش منتج مسجل بيه في الكتالوج. جرّب اسم تجاري تاني أو اكتب المادة الفعالة.`
+ : `This name is a known ingredient (${brandAliasIngredient(multiSearchQ)}) but no product is registered under it. Try another trade name or type the active ingredient.`}
  </div>
  </div>
  )}
