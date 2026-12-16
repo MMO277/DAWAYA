@@ -29,6 +29,9 @@ function upsertMeta(selector: string, attrName: string, attrVal: string, content
 }
 
 function applyMeta(title: string, description: string, canonicalUrl: string) {
+  // Claim the tab title for this route so the app-name writers in i18n.tsx and
+  // Layout.tsx cannot overwrite it on a cold load of a page that has its own copy.
+  document.documentElement.dataset.routeTitle = '1';
   document.title = title;
   upsertMeta('meta[name="description"]', 'name', 'description', description);
   upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);

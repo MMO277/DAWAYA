@@ -2,7 +2,7 @@ import { glyphName } from './medicalGlyph';
 import Icon from './Icon';
 import { SafeInjectionSyringeGuardCard } from './egyptianClinicalInnovations';
 import { SmartNativeSelect } from './SmartChoiceSelect';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
 import { useApproved } from './medicinesApi';
@@ -31,7 +31,7 @@ export default function Interactions() {
  const [selectedTarget, setSelectedTarget] = useState('dairy');
 
  // Multi-Drug Duplicate Ingredient & Safety Analyzer across all 26,572 DAWAYA medicines
- const [multiList, setMultiList] = useState<string[]>(['eg-1', 'eg-2']);
+ const [multiList, setMultiList] = useState<string[]>([]);
  const [multiSearchQ, setMultiSearchQ] = useState('');
 
  const multiSuggestions = useMemo(() => {
@@ -48,6 +48,13 @@ export default function Interactions() {
  }),
  [multiList, profile]
  );
+
+ // Acceptance-test hook, only when the page is opened with ?qa=1.
+ useEffect(() => {
+ if (typeof window === 'undefined') return;
+ if (!new URLSearchParams(window.location.search).has('qa')) return;
+ (window as unknown as { __lastSafetyReport?: unknown }).__lastSafetyReport = multiSafetyReport;
+ }, [multiSafetyReport]);
 
  const matchedRule: InteractionRule | undefined = findInteractionRule(selectedMed, selectedTarget);
  const currentMedObj = meds.find((m) => m.id === selectedMed);
@@ -195,6 +202,65 @@ export default function Interactions() {
  ))}
  </div>
 
+ {/* Ambiguous name: never pick a similar-looking medicine silently - ask. */}
+ {multiSafetyReport.resolvedMedications.map((rm) =>
+ rm.nameCandidates && rm.nameCandidates.length > 0 ? (
+ <div className="notice"key={`cand-${rm.inputKey}`} style={{ borderInlineStart: '5px solid #D97706'}}>
+ <b>
+ {isAr
+ ? `الاسم «${rm.rawInput}» ممكن يقصد أكتر من دوا — اختر الصح:`
+ : `"${rm.rawInput}" could mean more than one medicine — pick the right one:`}
+ </b>
+ <div className="chips"style={{ marginTop: '6px'}}>
+ {rm.nameCandidates.map((cand) => (
+ <button
+ key={cand.id}
+ type="button"
+ className="chip"
+ onClick={() =>
+ setMultiList((prev) => prev.map((v) => (v === rm.rawInput ? cand.id : v)))
+ }
+ >
+ {isAr ? cand.tradeNameAr : cand.tradeNameEn} ({cand.ingredient})
+ </button>
+ ))}
+ </div>
+ </div>
+ ) : null,
+ )}
+
+ {/* Completeness notice: shown whenever any pair or identity could not be verified.
+ It never disappears because a different pair produced a finding. */}
+ {(multiSafetyReport.completeness.unverifiedInteractionPairs.length > 0 ||
+ multiSafetyReport.findings.some((f) => f.type === 'identity_uncertainty')) && (
+ <div className="notice"style={{ borderInlineStart: '5px solid #D97706'}}>
+ <b>{isAr ? 'الفحص غير مكتمل': 'Incomplete check'}</b>
+ <div className="small"style={{ marginTop: '4px'}}>
+ {pick(multiSafetyReport.completeness.summaryBanner, lang)}
+ </div>
+ {multiSafetyReport.completeness.unverifiedInteractionPairs.length > 0 && (
+ <ul className="small"style={{ margin: '6px 0 0', paddingInlineStart: '18px'}}>
+ {multiSafetyReport.completeness.unverifiedInteractionPairs.map((p) => (
+ <li key={p}>{p}</li>
+ ))}
+ </ul>
+ )}
+ </div>
+ )}
+
+ {/* Duplicate-class notice: two medicines from the same therapeutic class are a
+ duplication, not an interaction, and the app says so instead of staying silent. */}
+ {(multiSafetyReport.completeness.duplicateClassPairs || []).length > 0 && (
+ <div className="notice"style={{ borderInlineStart: '5px solid #B45309'}}>
+ <b>{isAr ? 'تكرار علاجي': 'Therapeutic duplication'}</b>
+ <div className="small"style={{ marginTop: '4px'}}>
+ {isAr
+ ? 'الأدوية دي من نفس الفئة الدوائية، فالجمع بينها تكرار علاجي مش تداخل. راجع الطبيب أو الصيدلي قبل ما تاخدهم مع بعض.'
+ : 'These medicines belong to the same therapeutic class, so taking them together is duplication rather than an interaction. Check with the prescriber or pharmacist before combining.'}
+ </div>
+ </div>
+ )}
+
  {/* Multi-Medicine Safety Engine Findings */}
  {multiSafetyReport.findings.length > 0 ? (
  <div className="stack"style={{ gap: '10px'}}>
@@ -215,7 +281,11 @@ export default function Interactions() {
  <div className="row wrapRow"style={{ justifyContent: 'space-between'}}>
  <b>{pick(f.title, lang)}</b>
  <span className="badge">
- {f.severity === 'urgent'
+ {f.matrixSeverity === 'contraindicated'
+ ? isAr
+ ? 'منع الاستخدام'
+ : 'Do not combine'
+ : f.severity === 'urgent'
  ? isAr
  ? 'مراجعة مهنية عاجلة'
  : 'Urgent Professional Review'
@@ -239,9 +309,38 @@ export default function Interactions() {
  ))}
  </div>
  ) : (
- <div className="notice">
- {pick(multiSafetyReport.completeness.summaryBanner, lang)}
+ multiSafetyReport.resolvedMedications.length >= 2 && (() => {
+ const c = multiSafetyReport.completeness;
+ const screened = (c.screenedPairsWithoutRule || []).length;
+ const nonSystemic = (c.nonSystemicPairs || []).length;
+ const duplicates = (c.duplicateClassPairs || []).length;
+ // Duplicate-class pairs already have their own notice above; the verdict block
+ // must not repeat them as "no known interaction" or as "incomplete".
+ if (duplicates > 0 && screened === 0 && nonSystemic === 0 && c.unverifiedInteractionPairs.length === 0) {
+ return null;
+ }
+ // A pair only earns the "no known interaction" wording once it was actually
+ // screened or reviewed. If nothing was screened, say the check is incomplete
+ // instead of letting an empty run read as a clean bill of health.
+ const nothingScreened = c.unverifiedInteractionPairs.length === 0 && screened === 0 && nonSystemic === 0;
+ return (
+ <div
+ className="notice"
+ style={{ borderInlineStart: `5px solid ${nothingScreened || c.unverifiedInteractionPairs.length > 0 ? '#D97706': '#0F766E'}` }}
+ >
+ <b>{nothingScreened || c.unverifiedInteractionPairs.length > 0
+ ? (isAr ? 'الفحص غير مكتمل': 'Incomplete check')
+ : (isAr ? 'مفيش تعارض معروف': 'No known interaction')}</b>
+ <div className="small"style={{ marginTop: '4px'}}>
+ {nothingScreened
+ ? (isAr
+ ? 'الزوج ده لسه مش متغطي في قاعدة القواعد بتاعتنا، فمش بنقدر نقول مفيش تعارض. اعرضه على الصيدلي أو الطبيب.'
+ : 'This pair is not covered by our rule set yet, so no verdict can be given. Have it reviewed by a pharmacist or physician.')
+ : pick(c.summaryBanner, lang)}
  </div>
+ </div>
+ );
+ })()
  )}
  </section>
 

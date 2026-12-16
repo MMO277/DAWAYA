@@ -1393,7 +1393,9 @@ export default function Layout({ children }: { children: ReactNode }) {
     if (currentAppName) {
       // Same reason as i18n.tsx: never overwrite a title the server wrote for
       // this page. The installed-app label is still kept in sync.
-      if (!document.documentElement.dataset.ssr) document.title = currentAppName;
+      if (!document.documentElement.dataset.ssr && !document.documentElement.dataset.routeTitle) {
+        document.title = currentAppName;
+      }
       const appleMeta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
       if (appleMeta) appleMeta.setAttribute('content', currentAppName);
     }

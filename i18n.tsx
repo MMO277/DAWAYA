@@ -611,7 +611,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
  // route with copy of its own). This effect runs after RouteSeoManager, so
  // setting the app name here overwrote every page's title with the app name
  // once React mounted - which is what a crawler that renders JavaScript saw.
- if (!document.documentElement.dataset.ssr) {
+ if (!document.documentElement.dataset.ssr && !document.documentElement.dataset.routeTitle) {
  document.title =
  lang === 'ar'
  ? 'دوايا | DAWAYA — صحتك.. بذكاء أكتر'

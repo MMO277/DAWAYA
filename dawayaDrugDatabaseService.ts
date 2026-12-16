@@ -3704,3 +3704,73 @@ export async function fetchDrugImageByBarcode(barcode?: string): Promise<string 
  }
  return null;
 }
+
+export interface MedicineNameCandidate {
+  id: string;
+  tradeNameAr: string;
+  tradeNameEn: string;
+  ingredient: string;
+  score: number;
+}
+
+/** Normalised, whole-token comparison key. Handles the Arabic spelling variants a
+ *  user types (diacritics, hamza forms, taa marbuta, alef maqsura) without ever
+ *  falling back to substring matching. */
+function nameTokenKey(value: string): string {
+  return (value || '')
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+    .replace(/\s+/g, ' ');
+}
+
+/**
+ * Candidates for a typed medicine name, so the caller can ask the user which one
+ * they meant instead of silently picking a similar-looking product.
+ * Whole-token matches on the trade name or the ingredient score highest; the
+ * consonant-skeleton match used by the search box scores lowest and is never
+ * allowed to decide on its own.
+ */
+export function findMedicineNameCandidates(text: string, limit = 6): MedicineNameCandidate[] {
+  const q = nameTokenKey(text);
+  if (!q || q.length < 3 || globalIndexItems.length === 0) return [];
+  const qSkel = arabicConsonantSkeleton(q);
+  const out: MedicineNameCandidate[] = [];
+
+  for (const item of globalIndexItems) {
+    const ar = nameTokenKey(item.a || '');
+    const en = nameTokenKey(item.n || '');
+    const ing = nameTokenKey(item.g || '');
+    const arTokens = ar.split(' ');
+    const enTokens = en.split(' ');
+    let score = 0;
+    if (arTokens.includes(q) || enTokens.includes(q)) score = 3;
+    else if (ing === q || ing.split(' + ').includes(q)) score = 3;
+    else if (ar.startsWith(q + ' ') || en.startsWith(q + ' ')) score = 2;
+    else if (qSkel.length >= 4 && (arabicConsonantSkeleton(ar).includes(qSkel) || arabicConsonantSkeleton(en).includes(qSkel))) score = 1;
+    if (!score) continue;
+    out.push({
+      id: item.i,
+      tradeNameAr: item.a || item.n,
+      tradeNameEn: item.n || item.a,
+      ingredient: item.g || '',
+      score,
+    });
+  }
+
+  out.sort((a, b) => b.score - a.score);
+  const seenIngredients = new Set<string>();
+  const unique: MedicineNameCandidate[] = [];
+  for (const c of out) {
+    const key = nameTokenKey(c.ingredient) || c.id;
+    if (seenIngredients.has(key)) continue;
+    seenIngredients.add(key);
+    unique.push(c);
+    if (unique.length >= limit) break;
+  }
+  return unique;
+}
