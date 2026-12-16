@@ -87,6 +87,10 @@ import { INTERACTION_RULES_SHARD_61 } from './interactionsRulesShard61';
 import { INTERACTION_RULES_SHARD_62 } from './interactionsRulesShard62';
 import { INTERACTION_RULES_SHARD_63 } from './interactionsRulesShard63';
 import { INTERACTION_RULES_SHARD_64 } from './interactionsRulesShard64';
+import { INTERACTION_RULES_SHARD_65 } from './interactionsRulesShard65';
+import { INTERACTION_RULES_SHARD_66 } from './interactionsRulesShard66';
+import { INTERACTION_RULES_SHARD_67 } from './interactionsRulesShard67';
+import { INTERACTION_RULES_SHARD_68 } from './interactionsRulesShard68';
 
 export * from './interactionsCore';
 
@@ -161,6 +165,10 @@ export const ACTIVE_INGREDIENT_INTERACTION_RULES: ActiveIngredientInteractionRul
  ...INTERACTION_RULES_SHARD_62,
  ...INTERACTION_RULES_SHARD_63,
  ...INTERACTION_RULES_SHARD_64,
+ ...INTERACTION_RULES_SHARD_65,
+ ...INTERACTION_RULES_SHARD_66,
+ ...INTERACTION_RULES_SHARD_67,
+ ...INTERACTION_RULES_SHARD_68,
 ];
 
 /** Token -> rules index, built once, so pair lookup does not scan every rule. */
