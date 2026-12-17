@@ -37,6 +37,8 @@ import {
  DawayaMedicineRecord,
  dawayaRecordToMedicineMonograph,
  fetchFullDawayaMedicineById,
+ fetchFastDawayaMedicineById,
+ prefetchFastDawayaMedicine,
  findDawayaIndexItemSync,
  getApproximateBatchPriceInfo,
  compressDrugPhotoToDataUrl,
@@ -438,6 +440,11 @@ export default function MedicinePage() {
  setM(undefined);
  }
 
+ fetchFastDawayaMedicineById(id).then((fast) => {
+ if (!active || !fast) return;
+ setDawayaRecord((prev) => prev || fast);
+ setM((prev) => prev || dawayaRecordToMedicineMonograph(fast));
+ });
  fetchFullDawayaMedicineById(id).then((dRec) => {
  if (!active) return;
  if (dRec) {
@@ -1302,10 +1309,10 @@ export default function MedicinePage() {
  style={{
  scrollMarginTop: '80px',
  borderRadius: '24px',
- border: '2px solid #0d9488',
+ border: '1px solid #e8ecf1',
  background: '#ffffff',
- padding: '22px',
- boxShadow: '0 10px 28px rgba(13, 148, 136, 0.1)',
+ padding: '22px 20px',
+ boxShadow: '0 14px 34px rgba(13, 33, 66, 0.06)',
  }}
  >
  {/* Header of Alternatives Box */}
@@ -1323,9 +1330,9 @@ export default function MedicinePage() {
  <span
  style={{
  display: 'inline-block',
- background: '#ccfbf1',
- color: '#0a6b4e',
- border: '1px solid #5eead4',
+ background: '#f6f0e2',
+ color: '#8a764f',
+ border: '1px solid #eee3cb',
  padding: '4px 12px',
  borderRadius: '999px',
  fontSize: '0.76rem',
@@ -1337,8 +1344,8 @@ export default function MedicinePage() {
  </span>
  <h2 style={{ margin: 0, fontSize: '1.28rem', color: '#0D1F38', fontWeight: 900 }}>
  {isAr
- ? `بدائل (${name}) بنفس المادة والتركيز والشكل في السوق المصري`
- : `Alternatives for (${name}) — Same Ingredient, Strength & Form`}
+ ? 'البدائل المتاحة'
+ : 'Available Alternatives'}
  </h2>
  <p className="small muted"style={{ margin: '4px 0 0'}}>
  {isAr
@@ -1376,7 +1383,7 @@ export default function MedicinePage() {
  alignItems: 'center',
  flexWrap: 'wrap',
  gap: '12px',
- border: '1.5px solid #34d399',
+ border: '1px solid rgba(216,199,165,0.45)',
  }}
  >
  <div style={{ display: 'flex', alignItems: 'center', gap: '12px'}}>
@@ -1432,8 +1439,8 @@ export default function MedicinePage() {
  <div
  style={{
  display: 'grid',
- gridTemplateColumns: 'repeat(auto-fill, minmax(255px, 1fr))',
- gap: '12px',
+ gridTemplateColumns: '1fr',
+ gap: '0',
  }}
  >
  {dawayaEquivalents.map((eq, idx) => {
@@ -1452,8 +1459,7 @@ export default function MedicinePage() {
  key={eq.i}
  style={{
  background: '#ffffff',
- borderRadius: '16px',
- border: idx === 0 && isCheaper ? '2px solid #10b981': '1.5px solid #cbd5e1',
+ border: 'none', borderBottom: '1px solid #eef1f5', borderRadius: '0',
  padding: '14px 16px',
  display: 'flex',
  flexDirection: 'column',
@@ -1540,7 +1546,7 @@ export default function MedicinePage() {
 
  <div style={{ display: 'flex', gap: '6px', paddingTop: '8px', borderTop: '1px dashed #e2e8f0'}}>
  <Link
- to={`/medicine/${eq.i}`}
+ to={`/medicine/${eq.i}`} onMouseEnter={() => prefetchFastDawayaMedicine(eq.i)} onTouchStart={() => prefetchFastDawayaMedicine(eq.i)}
  className="btn small"
  style={{
  flex: 1,
@@ -1633,17 +1639,17 @@ export default function MedicinePage() {
  ? 'هذه المستحضرات تشترك في المادة الفعالة فقط؛ التركيز أو الشكل الدوائي أو طريق الاستخدام مختلف (مثل النقط أو الحقن بدل الأقراص)، فلا تُستبدل دون ضبط الجرعة مع الطبيب أو الصيدلي، ولا تُقارن أسعارها بسعر هذا الدواء.'
  : 'These share only the active ingredient; strength, dosage form or route differs (for example drops or injections instead of tablets), so they must not be substituted without dose adjustment by a doctor or pharmacist, and their prices are not compared with this medicine.'}
  </p>
- <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+ <div style={{ display: 'flex', flexDirection: 'column' }}>
  {differentFormAlternatives.map((eq) => (
  <Link
  key={eq.i}
- to={`/medicine/${eq.i}`}
- className="btn small ghost"
- style={{ fontWeight: 700, textDecoration: 'none' }}
+ to={`/medicine/${eq.i}`} onMouseEnter={() => prefetchFastDawayaMedicine(eq.i)} onTouchStart={() => prefetchFastDawayaMedicine(eq.i)}
+ style={{ fontWeight: 700, textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '13px 2px', borderBottom: '1px solid #eef1f5', color: '#142a4a' }}
  >
  {isAr ? eq.a || eq.n : eq.n}
  {eq.s ? ` — ${eq.s}` : ''}
  {eq.f ? ` (${eq.f})` : ''}
+ <span style={{ color: '#0d2142', fontWeight: 900, whiteSpace: 'nowrap' }}>{eq.p ? `${eq.p.toFixed(2)} ${isAr ? 'ج.م' : 'EGP'}` : '—'}</span>
  </Link>
  ))}
  </div>

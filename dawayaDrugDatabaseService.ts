@@ -955,6 +955,28 @@ async function loadMedicineChunkOnce(
  * Loads the exact chunk file (`meds_chunk_<0..26>.json`) for a medicine ID to retrieve its complete
  * Arabic & English indications, FDA matched uses, and clinical warnings verbatim from `eg_drugs.csv`.
  */
+
+const fastShardCache = new Map<string, Promise<any[] | null>>();
+/** Instant first paint: ~250KB SSR shard (id/250) instead of 8.1MB index + 3.6MB chunk. Full record still loads after. */
+export async function fetchFastDawayaMedicineById(id: string): Promise<DawayaMedicineRecord | null> {
+  const clean = decodeURIComponent(id || '').toLowerCase().trim();
+  const m = /^eg-(\d+)$/.exec(clean);
+  const key = m ? String(Math.floor(Number(m[1]) / 250)) : (/^eg-skin-\d+$/.test(clean) ? 'skin' : null);
+  if (!key) return null;
+  if (!fastShardCache.has(key)) {
+    const baseUrl = import.meta.env?.BASE_URL || './';
+    fastShardCache.set(key, fetch(`${baseUrl}data/ssr/med-${key}.json`).then(r => r.ok ? r.json() : null).catch(() => null));
+  }
+  const entries = await fastShardCache.get(key)!;
+  const e = entries?.find((x: any) => x.i === clean);
+  if (!e) return null;
+  const rec = compactItemToFullRecord({ i: e.i, n: e.en, a: e.ar, g: e.ing, c: e.mf, p: e.pr, op: e.op, b: e.bc, f: e.fm, r: e.rt, s: e.st, k: 'general_medicine', d: e.cat, w: 0, u: '1', ch: 0, v: 0 } as DawayaCompactIndexItem);
+  if (e.ind) { rec.indicationsAr = e.ind; rec.usesSummaryAr = e.ind; }
+  if (e.warn) { rec.warningsSummaryAr = e.warn; rec.warnings = e.warn; }
+  return rec;
+}
+export function prefetchFastDawayaMedicine(id: string): void { void fetchFastDawayaMedicineById(id); void loadDawayaImageMap(); }
+
 export async function fetchFullDawayaMedicineById(
  id: string
 ): Promise<DawayaMedicineRecord | null> {

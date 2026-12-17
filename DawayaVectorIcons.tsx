@@ -573,7 +573,8 @@ export function Realistic3DMedicineThumb({
         <img
           src={displaySrc}
           alt={brandNameEn || 'Medicine package'}
-          loading="lazy"
+          loading={size >= 100 ? "eager" : "lazy"}
+          {...({ fetchPriority: size >= 100 ? "high" : "auto" } as any)}
           decoding="async"
           referrerPolicy="no-referrer"
           onLoad={(e) => {
