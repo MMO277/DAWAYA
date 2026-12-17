@@ -8240,3 +8240,26 @@ html.game-mode .ms-page{position:fixed !important;inset:0 !important;width:100vw
 html.game-mode .ms-page .ms-wrapper{height:100% !important;width:100% !important;min-height:0 !important;border-radius:0 !important;border:0 !important}
 html.game-mode .ms-page .ms-wrapper .ms-viewport{height:100% !important}
 
+
+/* Professional in-app page loading (approved 2026-12-17):
+   quiet skeleton like large platforms — thin top progress line,
+   title/search/card placeholders with soft shimmer. No gimmicks. */
+@keyframes dwTopProgress { 0%{transform:scaleX(.08)} 55%{transform:scaleX(.72)} 100%{transform:scaleX(.94)} }
+.dw-page-skel{position:relative;padding-block:22px 40px}
+.dw-page-skel::before{content:"";position:fixed;top:0;inset-inline:0;height:3px;background:#D2D1A3;transform-origin:right;animation:dwTopProgress 2.4s cubic-bezier(.22,.8,.35,1) forwards;z-index:60}
+[dir="ltr"] .dw-page-skel::before{transform-origin:left}
+.dw-page-skel .skel-line{animation-duration:1.6s}
+.dw-skel-kpis{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+@media(min-width:720px){.dw-skel-kpis{grid-template-columns:repeat(4,1fr)}}
+.dw-skel-kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 10px}
+.dw-skel-search{height:54px;border-radius:999px;margin-top:18px;border:2px solid #D3E4EA}
+.dw-skel-chips{display:flex;gap:10px;margin-top:14px}
+.dw-skel-chip{height:38px;flex:1;border-radius:999px}
+.dw-skel-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+@media(min-width:720px){.dw-skel-grid{grid-template-columns:1fr 1fr}}
+.dw-skel-card{background:var(--card-bg,#fff);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+.dw-skel-row{display:flex;gap:14px;align-items:center}
+.dw-skel-thumb{width:56px;height:56px;border-radius:14px;flex:none}
+.dw-skel-lines{flex:1;display:grid;gap:10px}
+.dw-page-skel-label{margin-top:22px;text-align:center;font-size:.85rem;color:var(--muted,#526B82)}
+@media (prefers-reduced-motion: reduce){.dw-page-skel::before,.dw-page-skel .skel-line{animation:none}}

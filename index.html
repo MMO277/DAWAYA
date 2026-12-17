@@ -170,107 +170,35 @@
   <body>
     <div id="root">
       <style>
-        @keyframes dwPulseRing {
-          0%, 100% { transform: scale(1); box-shadow: 0 0 0 6px rgba(19, 136, 102, 0.28), 0 0 38px rgba(0, 191, 208, 0.32); }
-          50% { transform: scale(1.04); box-shadow: 0 0 0 12px rgba(19, 136, 102, 0.42), 0 0 54px rgba(36, 200, 184, 0.48); }
-        }
-        @keyframes dwBarMove {
-          0% { width: 22%; opacity: 0.85; }
-          50% { width: 78%; opacity: 1; }
-          100% { width: 92%; opacity: 0.9; }
-        }
-        .dw-init-splash {
-          position: fixed;
-          inset: 0;
-          z-index: 99999;
-          background: radial-gradient(circle at 50% 28%, #132B4C 0%, #0D1F38 58%, #091526 100%);
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          padding: 24px 20px;
-          font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
-          color: #ffffff;
-          text-align: center;
-          overflow: hidden;
-        }
-        .dw-init-top-line {
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          height: 4px;
-          background: linear-gradient(90deg, #138866, #00BFD0, #138866);
-          box-shadow: 0 2px 16px rgba(0, 191, 208, 0.65);
-        }
-        .dw-init-logo-ring {
-          width: 146px;
-          height: 146px;
-          border-radius: 50%;
-          padding: 9px;
-          background: rgba(19, 136, 102, 0.18);
-          border: 2.5px solid rgba(36, 200, 184, 0.65);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          animation: dwPulseRing 2.4s ease-in-out infinite;
-          margin-bottom: 20px;
-        }
-        .dw-init-title {
-          font-size: 1.95rem;
-          font-weight: 800;
-          letter-spacing: 0.03em;
-          color: #ffffff;
-          text-shadow: 0 0 22px rgba(0, 191, 208, 0.45);
-          margin: 0 0 26px;
-          direction: ltr;
-        }
-        .dw-init-salawat-capsule {
-          width: min(92vw, 420px);
-          padding: 18px 22px;
-          border-radius: 999px;
-          background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(207, 210, 157, 0.10) 100%);
-          border: 2px solid #D2D1A3;
-          box-shadow: 0 0 28px rgba(210, 209, 163, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.25);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-          font-size: clamp(1.12rem, 4.3vw, 1.38rem);
-          font-weight: 700;
-          color: #ffffff;
-          margin-bottom: 18px;
-          line-height: 1.5;
-        }
-        .dw-init-sub-pill {
-          padding: 8px 22px;
-          border-radius: 999px;
-          background: rgba(255, 255, 255, 0.08);
-          border: 1px solid rgba(255, 255, 255, 0.22);
-          color: #E2E8F0;
-          font-size: 0.95rem;
-          font-weight: 600;
-          margin-bottom: 36px;
-        }
-        .dw-init-progress-track {
-          width: min(82vw, 340px);
-          height: 12px;
-          border-radius: 999px;
-          background: rgba(19, 136, 102, 0.22);
-          border: 1.5px solid rgba(36, 200, 184, 0.45);
-          padding: 2px;
-          overflow: hidden;
-        }
-        .dw-init-progress-fill {
-          height: 100%;
-          border-radius: 999px;
-          background: linear-gradient(90deg, #138866 0%, #24C8B8 100%);
-          box-shadow: 0 0 14px rgba(36, 200, 184, 0.75);
-          animation: dwBarMove 2.2s ease-in-out infinite alternate;
-        }
+        /* Approved 2026-12-17: navy official + percentage (navy-plus-2).
+           Professional, quiet: solid navy, original logo, thin beige
+           progress ring + bar + percentage, rotating status, services line. */
+        @keyframes dwFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        @keyframes dwStatusIn { from { opacity: 0; } to { opacity: 1; } }
+        .dw-init-splash{position:fixed;inset:0;z-index:99999;background:#101E36;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px 96px;font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif;color:#fff;text-align:center;overflow:hidden}
+        .dw-init-splash::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(36,160,150,.14),transparent 70%);top:16%;left:50%;transform:translateX(-50%)}
+        .dw-init-logo-wrap{position:relative;width:124px;height:124px;display:flex;align-items:center;justify-content:center;animation:dwFadeUp .55s ease-out both}
+        .dw-init-ring{position:absolute;inset:0;transform:rotate(-90deg)}
+        .dw-init-ring circle{fill:none;stroke-width:1.6}
+        .dw-init-ring .track{stroke:rgba(255,255,255,.11)}
+        .dw-init-ring .fill{stroke:#D2D1A3;stroke-linecap:round;stroke-dasharray:377;stroke-dashoffset:377}
+        .dw-init-title{font-size:2.05rem;font-weight:600;margin:18px 0 4px;animation:dwFadeUp .55s .05s ease-out both}
+        .dw-init-tagline{font-size:.95rem;color:#9FB0C3;margin:0 0 26px;animation:dwFadeUp .55s .12s ease-out both}
+        .dw-init-pct{font-size:.78rem;color:#BECAD8;direction:ltr;margin-bottom:8px;font-variant-numeric:tabular-nums}
+        .dw-init-track{direction:ltr;width:176px;height:3px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+        .dw-init-fill{height:100%;width:0;background:#D2D1A3;border-radius:99px}
+        .dw-init-status{margin-top:18px;font-size:.82rem;font-weight:300;color:#BECAD8;min-height:1.4em;animation:dwStatusIn .3s ease-out}
+        .dw-init-services{margin-top:64px;padding-top:18px;border-top:1px solid rgba(255,255,255,.13);width:min(86vw,340px);display:flex;justify-content:space-between;font-size:.76rem;color:#B2C0D0;animation:dwFadeUp .6s .45s ease-out both}
+        .dw-init-services i{width:4px;height:4px;border-radius:50%;background:#D2D1A3;align-self:center}
+        .dw-init-footer{position:absolute;bottom:34px;left:0;right:0;animation:dwFadeUp .6s .6s ease-out both}
+        .dw-init-dua{font-size:.85rem;color:#7E90A8;margin-bottom:8px}
+        .dw-init-url{font-size:.68rem;letter-spacing:.28em;color:#60728A;direction:ltr}
+        @media (prefers-reduced-motion: reduce){.dw-init-splash *{animation:none!important}}
       </style>
-      <div class="dw-init-splash" dir="rtl">
-        <div class="dw-init-top-line"></div>
-        <div class="dw-init-logo-ring">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="124" height="124" fill="none" aria-hidden="true" style="display:block;border-radius:50%">
+      <div class="dw-init-splash" dir="rtl" role="status" aria-label="جارٍ تحميل دوايا">
+        <div class="dw-init-logo-wrap">
+          <svg class="dw-init-ring" viewBox="0 0 124 124" aria-hidden="true"><circle class="track" cx="62" cy="62" r="60"/><circle class="fill" id="dw-init-ring-fill" cx="62" cy="62" r="60"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="98" height="98" fill="none" aria-hidden="true" style="display:block;border-radius:50%">
             <circle cx="100" cy="100" r="98" fill="#D2D1A3" stroke="#101E36" stroke-width="3" stroke-opacity="0.25" />
             <g transform="translate(100, 100) scale(0.82) translate(-106, -106)">
               <g transform="translate(75, 87)">
@@ -288,13 +216,19 @@
             </g>
           </svg>
         </div>
-        <div class="dw-init-title">DAWAYA | دوايا</div>
-        <div class="dw-init-salawat-capsule">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد ﷺ</div>
-        <div class="dw-init-sub-pill">صحتك.. بذكاء أكتر</div>
-        <div class="dw-init-progress-track">
-          <div class="dw-init-progress-fill"></div>
-        </div>
+        <div class="dw-init-title">دوايا</div>
+        <p class="dw-init-tagline">صحتك.. بذكاء أكتر</p>
+        <div class="dw-init-pct" id="dw-init-pct">0%</div>
+        <div class="dw-init-track"><div class="dw-init-fill" id="dw-init-fill"></div></div>
+        <div class="dw-init-status" id="dw-init-status">بنجهّز منصتك</div>
+        <div class="dw-init-services"><span>أسعار محدثة</span><i></i><span>بدائل موثوقة</span><i></i><span>فحص تداخلات</span></div>
+        <div class="dw-init-footer"><div class="dw-init-dua">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد ﷺ</div><div class="dw-init-url">dawaya.online</div></div>
       </div>
+      <script>
+        (function(){var fill=document.getElementById('dw-init-fill'),pct=document.getElementById('dw-init-pct'),ring=document.getElementById('dw-init-ring-fill'),st=document.getElementById('dw-init-status');if(!fill)return;var phrases=['بنجهّز منصتك','بنراجع أحدث الأسعار','لحظات وتبدأ'],t0=null,last=0;
+        function tick(now){if(t0===null)t0=now;var t=Math.max(0,(now-t0)/1000);var p=Math.min(.92,1-Math.pow(1-Math.min(1,t/2.6),3));fill.style.width=(p*100)+'%';pct.textContent=Math.round(p*100)+'%';ring.style.strokeDashoffset=String(377*(1-p));var i=t<.95?0:(t<1.9?1:2);if(i!==last){last=i;st.textContent=phrases[i];st.style.animation='none';void st.offsetWidth;st.style.animation='';}if(document.getElementById('dw-init-fill'))requestAnimationFrame(tick);}
+        requestAnimationFrame(tick);})();
+      </script>
     </div>
     <noscript>
       <div dir="rtl" style="max-width:640px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;line-height:1.8">

@@ -162,53 +162,44 @@ function ConfigMissing() {
 function PageLoadingFallback() {
   const { lang } = useLang();
   const isAr = lang === 'ar';
+  // Matches how real inner pages open (checked 2026-12-17): navy Layout
+  // header + floating bottom nav stay on screen; page itself is white with
+  // a big title, muted intro, 2x2 KPI cards, search pill, chips, list cards.
   return (
-    <main className="wrap narrow"dir={isAr ? 'rtl': 'ltr'}>
-      <div
-        className="card center stack"
-        style={{
-          padding: '32px 22px',
-          background: 'radial-gradient(circle at 50% 25%, #132B4C 0%, #0D1F38 70%)',
-          border: '2px solid rgba(36, 200, 184, 0.45)',
-          borderRadius: '26px',
-          color: '#ffffff',
-          alignItems: 'center',
-          gap: '14px',
-          boxShadow: '0 18px 40px rgba(13, 31, 56, 0.32)',
-        }}
-      >
-        <div
-          style={{
-            padding: '7px',
-            borderRadius: '50%',
-            background: 'rgba(19, 136, 102, 0.22)',
-            border: '2px solid rgba(36, 200, 184, 0.65)',
-            boxShadow: '0 0 28px rgba(0, 191, 208, 0.35)',
-          }}
-        >
-          <DawayaIconMark size={76} />
+    <main className="wrap stack dw-page-skel" dir={isAr ? 'rtl' : 'ltr'} aria-busy="true" aria-label={isAr ? 'جارٍ تحميل الصفحة' : 'Loading page'}>
+      <div aria-hidden="true">
+        <div className="skel-line" style={{ height: 30, width: '88%' }} />
+        <div className="skel-line" style={{ height: 30, width: '62%', marginTop: 10 }} />
+        <div className="skel-line" style={{ width: '94%', marginTop: 16 }} />
+        <div className="skel-line" style={{ width: '78%', marginTop: 8 }} />
+        <div className="dw-skel-kpis">
+          {[0, 1, 2, 3].map((i) => (
+            <div className="dw-skel-kpi" key={i}>
+              <div className="skel-line" style={{ height: 24, width: '55%', marginInline: 'auto' }} />
+              <div className="skel-line" style={{ width: '75%', margin: '10px auto 0' }} />
+            </div>
+          ))}
         </div>
-        <div style={{ fontWeight: 800, fontSize: '1.3rem', letterSpacing: '0.02em', direction: 'ltr'}}>
-          DAWAYA | دوايا
+        <div className="skel-line dw-skel-search" />
+        <div className="dw-skel-chips">
+          {[0, 1, 2].map((i) => <div className="skel-line dw-skel-chip" key={i} />)}
         </div>
-        <div
-          style={{
-            padding: '12px 20px',
-            borderRadius: '999px',
-            background: 'rgba(255, 255, 255, 0.10)',
-            border: '1.8px solid #D2D1A3',
-            boxShadow: '0 0 20px rgba(210, 209, 163, 0.2)',
-            fontWeight: 700,
-            fontSize: '1.08rem',
-            color: '#ffffff',
-          }}
-        >
-          اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد ﷺ
+        <div className="dw-skel-grid">
+          {[0, 1, 2].map((i) => (
+            <div className="dw-skel-card" key={i}>
+              <div className="dw-skel-row">
+                <div className="skel-line dw-skel-thumb" />
+                <div className="dw-skel-lines">
+                  <div className="skel-line" style={{ width: '72%' }} />
+                  <div className="skel-line" style={{ width: '48%' }} />
+                </div>
+              </div>
+              <div className="skel-line" style={{ width: '88%' }} />
+            </div>
+          ))}
         </div>
-        <span style={{ fontSize: '0.88rem', color: '#CBD5E1'}}>
-          {isAr ? 'صحتك.. بذكاء أكتر': 'Your Health. Smarter.'}
-        </span>
       </div>
+      <p className="dw-page-skel-label">{isAr ? 'بنجهّز الصفحة...' : 'Preparing the page...'}</p>
     </main>
   );
 }
