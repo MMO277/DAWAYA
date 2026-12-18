@@ -48,7 +48,7 @@ export type DosageFormType =
   | 'transdermal_patch'
   | 'inhalation_spray';
 
-export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal';
+export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal';
 
 export interface ActiveIngredientRecord {
   id: string;
@@ -151,6 +151,8 @@ export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
   transdermal: { ar: 'لصقة على الجلد', en: 'Transdermal Patch', fr: 'Voie transdermique', es: 'Vía transdérmica'},
   intravenous_intra_arterial: { ar: 'حقن وريدي أو داخل الشريان فقط — لا عضلي ولا داخل القراب', en: 'Intravenous or Intra-arterial Only — Never IM or Intrathecal', fr: 'Intraveineuse ou intra-artérielle uniquement', es: 'Intravenosa o intraarterial únicamente'},
   intravenous_intrathecal: { ar: 'حقن وريدي أو داخل القراب حسب التركيز — لا عضلي', en: 'Intravenous or Intrathecal by Concentration — Never IM', fr: 'Intraveineuse ou intrathécale selon la concentration', es: 'Intravenosa o intratecal según la concentración'},
+  intradermal: { ar: 'حقن داخل الجلد فقط', en: 'Intradermal Injection Only', fr: 'Injection intradermique uniquement', es: 'Inyección intradérmica únicamente'},
+  intrathecal: { ar: 'حقن داخل القراب فقط — لا وريدي ولا عضلي', en: 'Intrathecal Injection Only — Never IV or IM', fr: 'Injection intrathécale uniquement', es: 'Inyección intratecal únicamente'},
 };
 
 export const ACTIVE_INGREDIENTS: ActiveIngredientRecord[] = [

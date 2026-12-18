@@ -85,6 +85,8 @@ const ROUTE_AR = {
   transdermal: 'لصقة على الجلد',
   intravenous_intra_arterial: 'حقن وريدي أو داخل الشريان فقط — لا عضلي ولا داخل القراب',
   intravenous_intrathecal: 'حقن وريدي أو داخل القراب حسب التركيز — لا عضلي',
+  intradermal: 'حقن داخل الجلد فقط',
+  intrathecal: 'حقن داخل القراب فقط — لا وريدي ولا عضلي',
 };
 
 function trim(value, max) {
