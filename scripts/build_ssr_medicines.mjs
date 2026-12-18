@@ -73,6 +73,7 @@ const FORM_AR = {
   catheter_lock_solution: 'محلول قفل قسطرة — ليس للحقن الجهازي',
   oral_spray: 'بخاخ فموي',
   ear_drops: 'قطرة أذن',
+  irrigation_solution: 'محلول غسيل جراحي — ليس للحقن ولا للشرب',
 };
 
 const ROUTE_AR = {
@@ -107,6 +108,7 @@ const ROUTE_AR = {
   intrathecal: 'حقن داخل القراب فقط — لا وريدي ولا عضلي',
   catheter_lock: 'قفل قسطرة فقط — لا يُحقن في الجسم',
   intratracheal: 'داخل القصبة الهوائية فقط — لا وريدي ولا عضلي',
+  irrigation: 'غسيل جراحي فقط — لا يُحقن ولا يُشرب',
   otic: 'للأذن فقط',
 };
 

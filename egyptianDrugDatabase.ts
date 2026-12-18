@@ -59,9 +59,10 @@ export type DosageFormType =
   | 'intratracheal_suspension'
   | 'catheter_lock_solution'
   | 'oral_spray'
-  | 'ear_drops';
+  | 'ear_drops'
+  | 'irrigation_solution';
 
-export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal'| 'rectal'| 'catheter_lock'| 'intratracheal'| 'otic';
+export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal'| 'rectal'| 'catheter_lock'| 'intratracheal'| 'otic'| 'irrigation';
 
 export interface ActiveIngredientRecord {
   id: string;
@@ -148,6 +149,7 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   catheter_lock_solution: { ar: 'محلول قفل قسطرة — ليس للحقن الجهازي', en: 'Catheter Lock Solution — Not for Systemic Injection', fr: 'Solution de verrouillage de cathéter', es: 'Solución de sellado de catéter'},
   oral_spray: { ar: 'بخاخ فموي', en: 'Oral Spray', fr: 'Spray buccal', es: 'Spray oral'},
   ear_drops: { ar: 'قطرة أذن', en: 'Ear Drops', fr: 'Gouttes auriculaires', es: 'Gotas óticas'},
+  irrigation_solution: { ar: 'محلول غسيل جراحي — ليس للحقن ولا للشرب', en: 'Irrigation Solution — Not for Injection or Oral Use', fr: "Solution d'irrigation", es: 'Solución de irrigación'},
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
@@ -183,6 +185,7 @@ export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
   catheter_lock: { ar: 'قفل قسطرة فقط — لا يُحقن في الجسم', en: 'Catheter Lock Only — Never Systemic Injection', fr: 'Verrouillage de cathéter uniquement', es: 'Solo sellado de catéter'},
   intratracheal: { ar: 'داخل القصبة الهوائية فقط — لا وريدي ولا عضلي', en: 'Intratracheal Only — Never IV or IM', fr: 'Intratrachéale uniquement', es: 'Solo intratraqueal'},
   otic: { ar: 'للأذن فقط', en: 'Otic (Ear Only)', fr: 'Auriculaire uniquement', es: 'Ótica únicamente'},
+  irrigation: { ar: 'غسيل جراحي فقط — لا يُحقن ولا يُشرب', en: 'Surgical Irrigation Only — Never Inject or Drink', fr: 'Irrigation chirurgicale uniquement', es: 'Solo irrigación quirúrgica'},
 };
 
 export const ACTIVE_INGREDIENTS: ActiveIngredientRecord[] = [
