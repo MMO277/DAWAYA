@@ -34,7 +34,7 @@ export type DosageFormType =
   | 'vial'
   | 'sublingual_tablet';
 
-export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal';
+export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal';
 
 export interface ActiveIngredientRecord {
   id: string;
@@ -104,6 +104,8 @@ export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
   rectal_vaginal: { ar: 'لبوس شرجي / مهبلي', en: 'Rectal / Vaginal', fr: 'Rectal / Vaginal', es: 'Rectal / Vaginal'},
   subcutaneous: { ar: 'حقن تحت الجلد', en: 'Subcutaneous Injection', fr: 'Injection sous-cutanée', es: 'Inyección subcutánea'},
   sublingual: { ar: 'تحت اللسان', en: 'Sublingual', fr: 'Sublinguale', es: 'Sublingual'},
+  intravenous: { ar: 'حقن وريدي فقط (IV)', en: 'Intravenous Injection Only (IV)', fr: 'Injection intraveineuse uniquement (IV)', es: 'Inyección intravenosa únicamente (IV)'},
+  intravenous_subcutaneous: { ar: 'حقن وريدي أو تحت الجلد (IV / SC)', en: 'Intravenous or Subcutaneous Injection (IV / SC)', fr: 'Injection intraveineuse ou sous-cutanée (IV / SC)', es: 'Inyección intravenosa o subcutánea (IV / SC)'},
 };
 
 export const ACTIVE_INGREDIENTS: ActiveIngredientRecord[] = [

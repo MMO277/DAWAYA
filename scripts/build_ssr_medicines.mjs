@@ -52,6 +52,8 @@ const ROUTE_AR = {
   ophthalmic_otic: 'للعين والأذن',
   subcutaneous: 'حقن تحت الجلد',
   sublingual: 'تحت اللسان',
+  intravenous: 'حقن وريدي فقط',
+  intravenous_subcutaneous: 'حقن وريدي أو تحت الجلد',
 };
 
 function trim(value, max) {
