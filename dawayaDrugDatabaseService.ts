@@ -298,7 +298,7 @@ export function parseActiveIngredientList(raw: string): string[] {
 const ADMIN_CUSTOM_MEDS_KEY = 'dawaya_admin_custom_meds_v1';
 const LIVE_PRICE_DELTAS_KEY = 'dawaya_live_price_deltas_v1';
 const LIVE_PRICE_FEED_URL_KEY = 'dawaya_live_price_feed_url_v1';
-const LIVE_PRICE_FIRESTORE_DOC = '__dawaya_live_price_overrides__';
+const LIVE_PRICE_FIRESTORE_DOC = 'dawaya-live-price-overrides';
 const DAWAYA_DB_UPDATED_EVENT = 'dawaya-full-db-updated';
 
 export interface DawayaPriceDeltaEntry {
@@ -2612,7 +2612,7 @@ export async function syncMarketPricesFromUrlLive(
 /**
  * Starts the automatic 2-tier Live Market Price Sync:
  * 1. Fetches `data/dawaya_live_price_deltas.json`(updated daily by GitHub Actions).
- * 2. Listens in real time (`onSnapshot`) to Firebase Firestore `medicines/__dawaya_live_price_overrides__`.
+ * 2. Listens in real time (`onSnapshot`) to Firebase Firestore `medicines/dawaya-live-price-overrides`.
  * 3. Polls any configured remote price feed URL every 15 minutes while the app is open.
  */
 export function startDawayaLivePriceSync(): void {
