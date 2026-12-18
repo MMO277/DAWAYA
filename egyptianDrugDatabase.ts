@@ -76,7 +76,9 @@ export type DosageFormType =
   | 'vaginal_tablet'
   | 'topical_powder'
   | 'vaginal_ovule'
-  | 'powder_for_suspension';
+  | 'powder_for_suspension'
+  | 'nail_solution'
+  | 'nasal_irrigation_kit';
 
 export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal'| 'rectal'| 'catheter_lock'| 'intratracheal'| 'otic'| 'irrigation'| 'diluent_only'| 'contact_lens_care'| 'subcutaneous_intramuscular_intravenous'| 'dental_infiltration' | 'intramuscular_or_deep_subcutaneous' | 'oral_rectal' | 'ophthalmic_device';
 
@@ -182,6 +184,8 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   topical_powder: { ar: 'بودرة موضعية للجلد — لا تُبلع', en: 'Topical Powder — Do Not Swallow', fr: 'Poudre topique', es: 'Polvo tópico'},
   vaginal_ovule: { ar: 'بويضة مهبلية فقط — لا تُبلع', en: 'Vaginal Ovule — Never Swallow', fr: 'Ovule vaginal', es: 'Óvulo vaginal'},
   powder_for_suspension: { ar: 'مسحوق للتحضير (فموي/شرجي حسب النشرة)', en: 'Powder for Suspension', fr: 'Poudre pour suspension', es: 'Polvo para suspensión'},
+  nail_solution: { ar: 'محلول أظافر موضعي — لا يُبلع', en: 'Nail Solution — Do Not Swallow', fr: 'Solution pour ongles', es: 'Solución para uñas'},
+  nasal_irrigation_kit: { ar: 'طقم غسيل أنف — لا يُبلع ولا يُحقن', en: 'Nasal Irrigation Kit — Do Not Swallow or Inject', fr: 'Kit de lavage nasal', es: 'Kit de irrigación nasal'},
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {

@@ -90,6 +90,8 @@ const FORM_AR = {
   topical_powder: 'بودرة موضعية للجلد — لا تُبلع',
   vaginal_ovule: 'بويضة مهبلية فقط — لا تُبلع',
   powder_for_suspension: 'مسحوق للتحضير',
+  nail_solution: 'محلول أظافر موضعي — لا يُبلع',
+  nasal_irrigation_kit: 'طقم غسيل أنف — لا يُبلع ولا يُحقن',
 };
 
 const ROUTE_AR = {
