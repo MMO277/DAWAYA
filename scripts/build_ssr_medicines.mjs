@@ -54,6 +54,8 @@ const FORM_AR = {
   oral_paste: 'معجون فموي',
   intrauterine_device: 'لولب رحمي',
   haemodialysis_solution: 'محلول / مركز غسيل كلى',
+  transdermal_patch: 'لصقة جلدية',
+  inhalation_spray: 'بخاخ استنشاق',
 };
 
 const ROUTE_AR = {
@@ -80,6 +82,7 @@ const ROUTE_AR = {
   intra_articular: 'حقن داخل المفصل',
   intrauterine: 'داخل الرحم',
   local_regional_injection: 'حقن موضعي / تخدير ناحي',
+  transdermal: 'لصقة على الجلد',
 };
 
 function trim(value, max) {
