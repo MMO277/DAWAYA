@@ -27,9 +27,14 @@ export type DosageFormType =
   | 'topical_cream_ointment'
   | 'oral_drops'
   | 'sachet'
-  | 'suppository';
+  | 'suppository'
+  | 'prefilled_pen'
+  | 'prefilled_syringe'
+  | 'cartridge'
+  | 'vial'
+  | 'sublingual_tablet';
 
-export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal';
+export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal';
 
 export interface ActiveIngredientRecord {
   id: string;
@@ -84,6 +89,11 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   oral_drops: { ar: 'نقط فموية للرضع', en: 'Oral Drops for Infants', fr: 'Gouttes buvables (nourrissons)', es: 'Gotas orales (lactantes)'},
   sachet: { ar: 'أكياس فوارة / حبيبات فموية', en: 'Oral Granules / Sachets', fr: 'Granulés buvables / Sachets', es: 'Gránulos orales / Sobres'},
   suppository: { ar: 'لبوس / تحاميل', en: 'Suppositories', fr: 'Suppositoires', es: 'Supositorios'},
+  prefilled_pen: { ar: 'قلم حقن جاهز', en: 'Prefilled Pen', fr: 'Stylo prérempli', es: 'Pluma precargada'},
+  prefilled_syringe: { ar: 'سرنجة جاهزة للحقن', en: 'Prefilled Syringe', fr: 'Seringue préremplie', es: 'Jeringa precargada'},
+  cartridge: { ar: 'خرطوشة قلم حقن', en: 'Pen Cartridge', fr: 'Cartouche pour stylo', es: 'Cartucho para pluma'},
+  vial: { ar: 'فيال للحقن', en: 'Vial for Injection', fr: 'Flacon injectable', es: 'Vial inyectable'},
+  sublingual_tablet: { ar: 'أقراص تحت اللسان', en: 'Sublingual Tablets', fr: 'Comprimés sublinguaux', es: 'Comprimidos sublinguales'},
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
@@ -92,6 +102,8 @@ export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
   topical: { ar: 'دهان موضعي جلدي (Topical)', en: 'Topical Cutaneous', fr: 'Voie cutanée / topique', es: 'Vía tópica / cutánea'},
   ophthalmic_otic: { ar: 'موضعي للعين أو الأذن (Ophthalmic / Otic)', en: 'Ophthalmic / Otic', fr: 'Ophtalmique / Auriculaire', es: 'Oftálmica / Ótica'},
   rectal_vaginal: { ar: 'لبوس شرجي / مهبلي', en: 'Rectal / Vaginal', fr: 'Rectal / Vaginal', es: 'Rectal / Vaginal'},
+  subcutaneous: { ar: 'حقن تحت الجلد', en: 'Subcutaneous Injection', fr: 'Injection sous-cutanée', es: 'Inyección subcutánea'},
+  sublingual: { ar: 'تحت اللسان', en: 'Sublingual', fr: 'Sublinguale', es: 'Sublingual'},
 };
 
 export const ACTIVE_INGREDIENTS: ActiveIngredientRecord[] = [

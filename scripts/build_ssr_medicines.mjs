@@ -37,6 +37,11 @@ const FORM_AR = {
   suppository: 'لبوس',
   infusion: 'محلول وريدي',
   eye_ear_drops: 'نقط للعين والأذن',
+  prefilled_pen: 'قلم حقن جاهز',
+  prefilled_syringe: 'سرنجة جاهزة للحقن',
+  cartridge: 'خرطوشة قلم حقن',
+  vial: 'فيال للحقن',
+  sublingual_tablet: 'أقراص تحت اللسان',
 };
 
 const ROUTE_AR = {
@@ -45,6 +50,8 @@ const ROUTE_AR = {
   topical: 'استخدام موضعي',
   rectal_vaginal: 'لبوس / مهبلي',
   ophthalmic_otic: 'للعين والأذن',
+  subcutaneous: 'حقن تحت الجلد',
+  sublingual: 'تحت اللسان',
 };
 
 function trim(value, max) {
