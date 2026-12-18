@@ -8027,7 +8027,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35"
   ],
   "category": "antibiotics",
   "safetyStates": {
@@ -10263,10 +10264,10 @@
   "oldPriceEgp": 18.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "علاج الكحة -- التخلص من البلغم المسبب للكحة -- تحسين وظائف التنفس",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "علاج الكحة -- التخلص من البلغم المسبب للكحة -- تحسين وظائف التنفس.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "indicationsEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
+  "usesSummaryAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "usesSummaryEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": true,
@@ -10303,7 +10304,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -12469,7 +12471,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=47fe1a99-5078-4b89-84fa-9e8387baec5c"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -12554,7 +12557,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=046e61c9-9298-4b2e-b76e-b26b81fecd20"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -12639,7 +12643,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=046e61c9-9298-4b2e-b76e-b26b81fecd20"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -20554,7 +20559,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -32105,7 +32111,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -40631,7 +40638,7 @@
    "type"
   ],
   "strength": "حسب العبوة المسجلة / As labeled on package",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intramuscular",
   "pharmaceuticalCategory": "vaccine",
   "therapeuticClass": "oncology_immunology",
@@ -40651,7 +40658,7 @@
    "highBloodPressure": false,
    "diabetes": false,
    "pregnancy": true,
-   "lactation": true,
+   "lactation": false,
    "kidney": false,
    "liver": false,
    "heart": false
@@ -40685,12 +40692,13 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://extranet.who.int/prequal/sites/default/files/vwa_vaccine/FVP-P-98_IPV_10dose_SP_PI-2023.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
    "pregnancy": "caution",
-   "breastfeeding": "caution",
+   "breastfeeding": "safe",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
    "kidneys": "undeclared",
@@ -40720,7 +40728,7 @@
    "type"
   ],
   "strength": "حسب العبوة المسجلة / As labeled on package",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intramuscular",
   "pharmaceuticalCategory": "vaccine",
   "therapeuticClass": "oncology_immunology",
@@ -40740,7 +40748,7 @@
    "highBloodPressure": false,
    "diabetes": false,
    "pregnancy": true,
-   "lactation": true,
+   "lactation": false,
    "kidney": false,
    "liver": false,
    "heart": false
@@ -40774,12 +40782,13 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://extranet.who.int/prequal/sites/default/files/vwa_vaccine/FVP-P-98_IPV_10dose_SP_PI-2023.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
    "pregnancy": "caution",
-   "breastfeeding": "caution",
+   "breastfeeding": "safe",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
    "kidneys": "undeclared",
@@ -46985,16 +46994,16 @@
   "usesSummaryAr": "مضاد للتخثر مثبط مباشر للثرومبين للبالغين، مثل تقليل خطر السكتة والانصمام الجهازي في الرجفان الأذيني غير الصمامي وعلاج الجلطات الوريدية والوقاية منها، حسب الاستعمال المسجل ووصفة الطبيب.",
   "usesSummaryEn": "Direct thrombin inhibitor anticoagulant for adults, e.g. to reduce stroke/systemic embolism risk in non-valvular atrial fibrillation and for treatment/prevention of venous thromboembolism, as prescribed for the registered indication.",
   "warningsFlags": {
-   "highBloodPressure": false,
+   "highBloodPressure": true,
    "diabetes": false,
    "pregnancy": true,
    "lactation": true,
    "kidney": true,
-   "liver": false,
+   "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا أو قاتلًا. لا توقفه مبكرًا دون مشورة طبية — الإيقاف المبكر يزيد خطر الخثار. الورم الدموي الشوكي/فوق الجافية مع التخدير النخاعي/البزل الشوكي قد يسبب شللًا دائمًا. لا يُنصح به مع الصمامات الحيوية أو متلازمة أضداد الفوسفوليبيد ثلاثية الإيجابية. ضعف الكلى يزيد التعرض. اطلب رعاية عاجلة عند نزيف غير معتاد أو دم بالبول/البراز/القيء أو صداع شديد أو سقوط/إصابة رأس. الحمل/الرضاعة: مشورة مختص؛ ولا يُنصح بالرضاعة أثناء العلاج.",
-  "warningsSummaryEn": "Can cause serious or fatal bleeding. Do not stop early without medical advice — premature discontinuation increases thrombotic risk. Spinal/epidural haematoma with neuraxial anaesthesia/spinal puncture can cause permanent paralysis. Not recommended with bioprosthetic valves or triple-positive antiphospholipid syndrome. Kidney impairment increases exposure. Seek urgent care for unusual bleeding, blood in urine/stool/vomit, severe headache or fall/head injury. Pregnancy/breastfeeding: specialist advice; breastfeeding is not recommended during treatment.",
+  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا أو قاتلًا. لا توقفه مبكرًا دون مشورة طبية — الإيقاف المبكر يزيد خطر الخثار. الورم الدموي الشوكي/فوق الجافية مع التخدير النخاعي/البزل الشوكي قد يسبب شللًا دائمًا. لا يُنصح به مع الصمامات الحيوية أو متلازمة أضداد الفوسفوليبيد ثلاثية الإيجابية. ضعف الكلى يزيد التعرض. اطلب رعاية عاجلة عند نزيف غير معتاد أو دم بالبول/البراز/القيء أو صداع شديد أو سقوط/إصابة رأس. الحمل/الرضاعة: مشورة مختص؛ ولا يُنصح بالرضاعة أثناء العلاج. الحذر في ارتفاع الضغط (خطر النزيف) وأمراض الكبد؛ القصور الكبدي الشديد/مرض الكبد المتوقع تأثيره على البقاء مانع استعمال في النشرة الأوروبية — يلزم تقييم مختص.",
+  "warningsSummaryEn": "Can cause serious or fatal bleeding. Do not stop early without medical advice — premature discontinuation increases thrombotic risk. Spinal/epidural haematoma with neuraxial anaesthesia/spinal puncture can cause permanent paralysis. Not recommended with bioprosthetic valves or triple-positive antiphospholipid syndrome. Kidney impairment increases exposure. Seek urgent care for unusual bleeding, blood in urine/stool/vomit, severe headache or fall/head injury. Pregnancy/breastfeeding: specialist advice; breastfeeding is not recommended during treatment. Caution in hypertension (bleeding risk) and liver disease; severe hepatic impairment/hepatic disease expected to impact survival is a contraindication in EU labelling — specialist assessment required.",
   "contraindicationsAr": "يُمنع عند نزيف مرضي نشط، أو تاريخ حساسية خطيرة للدابيغاتران/إتيكسيلات الدابيغاتران أو المكونات، أو صمام قلب اصطناعي ميكانيكي.",
   "contraindicationsEn": "Do not use with active pathological bleeding, history of serious hypersensitivity to dabigatran/dabigatran etexilate or ingredients, or a mechanical prosthetic heart valve.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -47028,17 +47037,18 @@
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/022512Orig1s049lbl.pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022512s049lbl.pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
    "pregnancy": "caution",
    "breastfeeding": "not_safe",
    "diabetes": "undeclared",
-   "blood_pressure": "undeclared",
+   "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
-   "liver": "undeclared"
+   "liver": "caution"
   },
   "safetySubstances": [
    "dabigatran etexilate"
@@ -47784,10 +47794,10 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "قد يحدث نزيف كبير/صغير (بما فيه داخل الجمجمة وهضمي وورم دموي جرحي)، وقلة صفيحات محدثة بالهيبارين مع جلطة، وهشاشة عظام مع الاستعمال الطويل، وارتفاع بوتاسيوم وترانساميناز، ونخر جلد وحساسية. حذر في القصور الكلوي/الكبدي وكبر السن وانخفاض الوزن وارتفاع الضغط غير المضبوط والجراحة/الإصابة الحديثة والقرحة الهضمية ومع مضادات الصفيحات/التجلط ومضادات الالتهاب غير الستيرويدية ومثبطات استرداد السيروتونين. تُراقب الصفيحات والهيموجلوبين والبوتاسيوم ووظائف الكلى. أبدًا عضليًا. الحمل/الرضاعة بإرشاد مختص فقط.",
-  "warningsSummaryEn": "Major/minor bleeding (including intracranial, GI, wound haematoma), heparin-induced thrombocytopenia with thrombosis, osteoporosis with long-term use, hyperkalaemia, raised transaminases, skin necrosis and hypersensitivity can occur. Caution in renal/hepatic impairment, older age, low body weight, uncontrolled hypertension, recent surgery/trauma, peptic ulcer and with antiplatelets/anticoagulants/NSAIDs/SSRIs. Monitor platelets, haemoglobin, potassium and renal function. Never intramuscular. Pregnancy/breastfeeding only under specialist guidance.",
-  "contraindicationsAr": "الحساسية للتينزابارين/الهيبارين أو المكونات (مصدر خنزيري)؛ تاريخ قلة صفيحات محدثة بالهيبارين؛ نزيف كبير نشط أو خطر نزيف مرتفع، سكتة نزفية حديثة، ارتفاع ضغط شديد غير مضبوط، التهاب شغاف بكتيري وموانع نشرة أخرى؛ قيود توقيت التخدير النخاعي/فوق الجافية حسب النشرة.",
-  "contraindicationsEn": "Hypersensitivity to tinzaparin/heparin or components (porcine origin); history of heparin-induced thrombocytopenia; active major bleeding or high bleeding risk, recent haemorrhagic stroke, severe uncontrolled hypertension, bacterial endocarditis and other label contraindications; spinal/epidural anaesthesia timing restrictions per label.",
+  "warningsSummaryAr": "قد يحدث نزيف كبير/صغير (بما فيه داخل الجمجمة وهضمي وورم دموي جرحي)، وقلة صفيحات محدثة بالهيبارين مع جلطة، وهشاشة عظام مع الاستعمال الطويل، وارتفاع بوتاسيوم وترانساميناز، ونخر جلد وحساسية. حذر في القصور الكلوي/الكبدي وكبر السن وانخفاض الوزن وارتفاع الضغط غير المضبوط والجراحة/الإصابة الحديثة والقرحة الهضمية ومع مضادات الصفيحات/التجلط ومضادات الالتهاب غير الستيرويدية ومثبطات استرداد السيروتونين. تُراقب الصفيحات والهيموجلوبين والبوتاسيوم ووظائف الكلى. أبدًا عضليًا. الحمل/الرضاعة بإرشاد مختص فقط. التخدير النخاعي/فوق الجافية أو البزل القطني مع الهيبارين الوقائي قد يسبب نادرًا جدًا ورمًا دمويًا نخاعيًا/فوق الجافية مع شلل مطول أو دائم — التزم بفواصل التوقيت في النشرة. في الغسيل الكلوي يُعطى بواسطة مختص في الجانب الشرياني للمرشح أو وريديًا، وليس تحت الجلد.",
+  "warningsSummaryEn": "Major/minor bleeding (including intracranial, GI, wound haematoma), heparin-induced thrombocytopenia with thrombosis, osteoporosis with long-term use, hyperkalaemia, raised transaminases, skin necrosis and hypersensitivity can occur. Caution in renal/hepatic impairment, older age, low body weight, uncontrolled hypertension, recent surgery/trauma, peptic ulcer and with antiplatelets/anticoagulants/NSAIDs/SSRIs. Monitor platelets, haemoglobin, potassium and renal function. Never intramuscular. Pregnancy/breastfeeding only under specialist guidance. Neuraxial anaesthesia/spinal puncture with prophylactic heparin may very rarely cause epidural/spinal haematoma with prolonged or permanent paralysis — observe label timing intervals. For haemodialysis, specialist administration is into the arterial side of the dialyser or intravenously, not subcutaneously.",
+  "contraindicationsAr": "الحساسية للتينزابارين/الهيبارين أو المكونات (مصدر خنزيري)؛ تاريخ قلة صفيحات محدثة بالهيبارين؛ نزيف كبير نشط أو خطر نزيف مرتفع، سكتة نزفية حديثة، ارتفاع ضغط شديد غير مضبوط، التهاب شغاف بكتيري وموانع نشرة أخرى؛ قيود توقيت التخدير النخاعي/فوق الجافية حسب النشرة. الفيال متعدد الجرعات (يحتوي كحول بنزيلي): لا يُعطى للأطفال المبتسرين أو حديثي الولادة أو الرضع حتى عمر شهر؛ ويُتجنب الفيال في الحمل بسبب الكحول البنزيلي.",
+  "contraindicationsEn": "Hypersensitivity to tinzaparin/heparin or components (porcine origin); history of heparin-induced thrombocytopenia; active major bleeding or high bleeding risk, recent haemorrhagic stroke, severe uncontrolled hypertension, bacterial endocarditis and other label contraindications; spinal/epidural anaesthesia timing restrictions per label. Multi-dose vial (benzyl alcohol): do not give to premature babies, newborns or infants up to 1 month; avoid vial use in pregnancy because of benzyl alcohol.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -47813,7 +47823,8 @@
     "url": "https://www.medicines.org.uk/emc/product/13847/smpc",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/2022/smpc"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -73088,7 +73099,7 @@
    "ado-trastuzumab emtansine"
   ],
   "strength": "100 mg",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -73142,7 +73153,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=23f3c1f4-0fc8-4804-a9e3-04cf25dd302e",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=23f3c1f4-0fc8-4804-a9e3-04cf25dd302e&type=pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -73173,7 +73185,7 @@
    "ado-trastuzumab emtansine"
   ],
   "strength": "160 mg",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -73227,7 +73239,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=23f3c1f4-0fc8-4804-a9e3-04cf25dd302e",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=23f3c1f4-0fc8-4804-a9e3-04cf25dd302e&type=pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {

@@ -7805,10 +7805,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "كريم تيربينافين ١٪: علاج موضعي لعدوى الجلد الفطرية — سعفة القدم (قدم الرياضي) وسعفة الأرفاغ/الجسم وعدوى جلدية أخرى بالفطريات الجلدية، وعدوى المبيضات الجلدية والنخالية المبرقشة. ليس لفطر الأظافر وحده وليس للأطفال دون ١٢ سنة إلا بأمر الطبيب.",
-  "indicationsEn": "Terbinafine 1% cream: local treatment of fungal skin infections — tinea pedis (athlete's foot), tinea cruris/corporis and other dermatophyte skin infections, cutaneous Candida infections and pityriasis (tinea) versicolor. Not for nail fungus by itself and not for children under 12 unless doctor directs.",
-  "usesSummaryAr": "كريم تيربينافين ١٪: علاج موضعي لعدوى الجلد الفطرية — سعفة القدم (قدم الرياضي) وسعفة الأرفاغ/الجسم وعدوى جلدية أخرى بالفطريات الجلدية، وعدوى المبيضات الجلدية والنخالية المبرقشة. ليس لفطر الأظافر وحده وليس للأطفال دون ١٢ سنة إلا بأمر الطبيب.",
-  "usesSummaryEn": "Terbinafine 1% cream: local treatment of fungal skin infections — tinea pedis (athlete's foot), tinea cruris/corporis and other dermatophyte skin infections, cutaneous Candida infections and pityriasis (tinea) versicolor. Not for nail fungus by itself and not for children under 12 unless doctor directs.",
+  "indicationsAr": "بخاخ تيربينافين ١٪ الموضعي: علاج سعفة القدم (قدم الرياضي) وسعفة الأرفاغ الناتجة عن أنواع التريكوفايتون والإبيدرموفايتون فلوكوزم. للاستعمال الخارجي على الجلد فقط؛ وليس لعلاج فطر الأظافر وحده، ولا يُستخدم للأطفال دون ١٦ سنة (حسب نشرة البخاخ).",
+  "indicationsEn": "Terbinafine 1% topical spray: treatment of tinea pedis (athlete's foot) and tinea cruris caused by Trichophyton species and Epidermophyton floccosum. For external use on skin only; not for nail fungus by itself and not for children under 16 years (spray label).",
+  "usesSummaryAr": "بخاخ تيربينافين ١٪ الموضعي: علاج سعفة القدم (قدم الرياضي) وسعفة الأرفاغ الناتجة عن أنواع التريكوفايتون والإبيدرموفايتون فلوكوزم. للاستعمال الخارجي على الجلد فقط؛ وليس لعلاج فطر الأظافر وحده، ولا يُستخدم للأطفال دون ١٦ سنة (حسب نشرة البخاخ).",
+  "usesSummaryEn": "Terbinafine 1% topical spray: treatment of tinea pedis (athlete's foot) and tinea cruris caused by Trichophyton species and Epidermophyton floccosum. For external use on skin only; not for nail fungus by itself and not for children under 16 years (spray label).",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -7847,7 +7847,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/6324/smpc/print"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -37839,7 +37840,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -42193,8 +42195,8 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر — أورام دموية نخاعية/فوق الجافية مع التخدير الناحي/البزل النخاعي قد تسبب شللًا طويل الأمد أو دائمًا. خطر نزف متزايد: تُراقب علامات النزف والصفائح (قلة الصفائح المستحثة بالهيبارين) ووظائف الكلى؛ يلزم تعديل الجرعة مع ضعف الكلى الشديد. الحذر مع ارتفاع الضغط غير المنضبط، والجراحة/الإصابة الحديثة، والقرحة أو اضطرابات النزف، ومع مضادات الصفائح/التخثر/الالتهاب غير الستيرويدية. الحمل/الرضاعة بمشورة متخصصة؛ ولا تُستخدم تركيبات الكحول البنزيلي لحديثي الولادة/الخدج.",
-  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
+  "warningsSummaryAr": "تحذير مؤطر — التجمع الدموي حول الحبل الشوكي مع التخدير النصفي أو البزل الشوكي ممكن يسبب شلل طويل المدى أو دائم. ممنوع تمامًا الحقن العضلي. خطر النزيف بيزيد: راقب النزيف والصفيحات (نقص الصفيحات الناتج عن الهيبارين HIT) ووظائف الكلى؛ وتعديل الجرعة في قصور الكلى الشديد. احذر مع الضغط العالي غير المتحكم فيه، والجراحة أو الإصابة الحديثة، والقرحة أو اضطرابات النزيف، ومع أدوية مضادات الصفيحات أو مضادات التجلط أو مضادات الالتهاب غير الستيرويدية. الحمل والرضاعة برأي متخصص؛ والمستحضرات اللي فيها كحول بنزيلي ممنوعة لحديثي الولادة والمبتسرين.",
+  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Never give intramuscularly. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
   "contraindicationsAr": "نزف كبير نشط؛ تاريخ قلة صفائح مناعية مستحثة بالهيبارين خلال آخر 100 يوم أو وجود أجسام مضادة دائرة؛ الحساسية للإينوكسابارين أو الهيبارين أو منتجات الخنزير؛ الحساسية للكحول البنزيلي في التركيبة متعددة الجرعات فقط.",
   "contraindicationsEn": "Active major bleeding; history of immune-mediated heparin-induced thrombocytopenia within the past 100 days or circulating antibodies; hypersensitivity to enoxaparin, heparin or pork products; hypersensitivity to benzyl alcohol for multiple-dose formulation only.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -42222,7 +42224,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e2875df-0f0c-46ec-990f-69108f383f58",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -42230,7 +42233,7 @@
    "breastfeeding": "caution",
    "diabetes": "undeclared",
    "blood_pressure": "caution",
-   "kidneys": "not_safe",
+   "kidneys": "caution",
    "heart": "caution",
    "liver": "caution"
   },
@@ -69385,7 +69388,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -72105,7 +72109,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {

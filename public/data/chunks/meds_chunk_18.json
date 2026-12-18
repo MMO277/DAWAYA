@@ -3776,16 +3776,16 @@
   "usesSummaryAr": "كبسولات إتيكسيلات الدابيغاتران مضاد تخثر مثبط مباشر للثرومبين يُستخدم، حسب القوة والنشرة المسجلة، لتقليل خطر السكتة/الانصمام الجهازي في الرجفان الأذيني غير الصمامي ولعلاج/منع الانصمام الخثاري الوريدي في حالات بالغين محددة. الجرعة تعتمد على الداعي ووظيفة الكلى — اتبع الوصفة بدقة.",
   "usesSummaryEn": "Dabigatran etexilate capsules are a direct thrombin inhibitor anticoagulant used, per strength and registered leaflet, to reduce stroke/systemic embolism risk in non-valvular atrial fibrillation and to treat/prevent venous thromboembolism in specified adult situations. Dose depends on indication and kidney function — follow the prescription exactly.",
   "warningsFlags": {
-   "highBloodPressure": false,
+   "highBloodPressure": true,
    "diabetes": false,
    "pregnancy": true,
    "lactation": true,
    "kidney": true,
-   "liver": false,
+   "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا أو قاتلًا. لا توقفه مبكرًا دون مشورة طبية — الإيقاف المبكر يزيد خطر الخثار. الورم الدموي الشوكي/فوق الجافية مع التخدير النخاعي/البزل الشوكي قد يسبب شللًا دائمًا. لا يُنصح به مع الصمامات الحيوية أو متلازمة أضداد الفوسفوليبيد ثلاثية الإيجابية. ضعف الكلى يزيد التعرض. اطلب رعاية عاجلة عند نزيف غير معتاد أو دم بالبول/البراز/القيء أو صداع شديد أو سقوط/إصابة رأس. الحمل/الرضاعة: مشورة مختص؛ ولا يُنصح بالرضاعة أثناء العلاج.",
-  "warningsSummaryEn": "Can cause serious or fatal bleeding. Do not stop early without medical advice — premature discontinuation increases thrombotic risk. Spinal/epidural haematoma with neuraxial anaesthesia/spinal puncture can cause permanent paralysis. Not recommended with bioprosthetic valves or triple-positive antiphospholipid syndrome. Kidney impairment increases exposure. Seek urgent care for unusual bleeding, blood in urine/stool/vomit, severe headache or fall/head injury. Pregnancy/breastfeeding: specialist advice; breastfeeding is not recommended during treatment.",
+  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا أو قاتلًا. لا توقفه مبكرًا دون مشورة طبية — الإيقاف المبكر يزيد خطر الخثار. الورم الدموي الشوكي/فوق الجافية مع التخدير النخاعي/البزل الشوكي قد يسبب شللًا دائمًا. لا يُنصح به مع الصمامات الحيوية أو متلازمة أضداد الفوسفوليبيد ثلاثية الإيجابية. ضعف الكلى يزيد التعرض. اطلب رعاية عاجلة عند نزيف غير معتاد أو دم بالبول/البراز/القيء أو صداع شديد أو سقوط/إصابة رأس. الحمل/الرضاعة: مشورة مختص؛ ولا يُنصح بالرضاعة أثناء العلاج. الحذر في ارتفاع الضغط (خطر النزيف) وأمراض الكبد؛ القصور الكبدي الشديد/مرض الكبد المتوقع تأثيره على البقاء مانع استعمال في النشرة الأوروبية — يلزم تقييم مختص.",
+  "warningsSummaryEn": "Can cause serious or fatal bleeding. Do not stop early without medical advice — premature discontinuation increases thrombotic risk. Spinal/epidural haematoma with neuraxial anaesthesia/spinal puncture can cause permanent paralysis. Not recommended with bioprosthetic valves or triple-positive antiphospholipid syndrome. Kidney impairment increases exposure. Seek urgent care for unusual bleeding, blood in urine/stool/vomit, severe headache or fall/head injury. Pregnancy/breastfeeding: specialist advice; breastfeeding is not recommended during treatment. Caution in hypertension (bleeding risk) and liver disease; severe hepatic impairment/hepatic disease expected to impact survival is a contraindication in EU labelling — specialist assessment required.",
   "contraindicationsAr": "يُمنع عند نزيف مرضي نشط، أو تاريخ حساسية خطيرة للدابيغاتران/إتيكسيلات الدابيغاتران أو المكونات، أو صمام قلب اصطناعي ميكانيكي.",
   "contraindicationsEn": "Do not use with active pathological bleeding, history of serious hypersensitivity to dabigatran/dabigatran etexilate or ingredients, or a mechanical prosthetic heart valve.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -3819,17 +3819,18 @@
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/022512Orig1s049lbl.pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022512s049lbl.pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
    "pregnancy": "caution",
    "breastfeeding": "not_safe",
    "diabetes": "undeclared",
-   "blood_pressure": "undeclared",
+   "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
-   "liver": "undeclared"
+   "liver": "caution"
   },
   "safetySubstances": [
    "dabigatran etexilate"
@@ -7196,7 +7197,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -7288,7 +7290,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -13410,7 +13413,7 @@
    "nivolumab"
   ],
   "strength": "100mg/10 ml",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -13464,7 +13467,8 @@
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/125554s132lbl.pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/125554s072lbl.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -13495,7 +13499,7 @@
    "nivolumab"
   ],
   "strength": "40mg/4 ml",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -13549,7 +13553,8 @@
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/125554s132lbl.pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/125554s072lbl.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -14885,7 +14890,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -15071,7 +15077,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -20740,7 +20747,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -48051,7 +48059,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35"
   ],
   "category": "antibiotics",
   "safetyStates": {
@@ -51487,7 +51496,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -75179,7 +75189,7 @@
   ],
   "matchedFdaIngredients": [],
   "strength": "25mcg/0.5ml",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "subcutaneous_intramuscular",
   "pharmaceuticalCategory": "vaccine",
   "therapeuticClass": "oncology_immunology",
@@ -75233,7 +75243,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb362a20-6d91-4ae8-bebb-9ee8b2591814",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=bb362a20-6d91-4ae8-bebb-9ee8b2591814"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -83330,16 +83341,16 @@
   "usesSummaryAr": "دواعي الاستعمال: 1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: • To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.",
   "usesSummaryEn": "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: • To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.",
   "warningsFlags": {
-   "highBloodPressure": false,
+   "highBloodPressure": true,
    "diabetes": false,
    "pregnancy": true,
    "lactation": true,
    "kidney": true,
-   "liver": false,
+   "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا أو قاتلًا. لا توقفه مبكرًا دون مشورة طبية — الإيقاف المبكر يزيد خطر الخثار. الورم الدموي الشوكي/فوق الجافية مع التخدير النخاعي/البزل الشوكي قد يسبب شللًا دائمًا. لا يُنصح به مع الصمامات الحيوية أو متلازمة أضداد الفوسفوليبيد ثلاثية الإيجابية. ضعف الكلى يزيد التعرض. اطلب رعاية عاجلة عند نزيف غير معتاد أو دم بالبول/البراز/القيء أو صداع شديد أو سقوط/إصابة رأس. الحمل/الرضاعة: مشورة مختص؛ ولا يُنصح بالرضاعة أثناء العلاج.",
-  "warningsSummaryEn": "Can cause serious or fatal bleeding. Do not stop early without medical advice — premature discontinuation increases thrombotic risk. Spinal/epidural haematoma with neuraxial anaesthesia/spinal puncture can cause permanent paralysis. Not recommended with bioprosthetic valves or triple-positive antiphospholipid syndrome. Kidney impairment increases exposure. Seek urgent care for unusual bleeding, blood in urine/stool/vomit, severe headache or fall/head injury. Pregnancy/breastfeeding: specialist advice; breastfeeding is not recommended during treatment.",
+  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا أو قاتلًا. لا توقفه مبكرًا دون مشورة طبية — الإيقاف المبكر يزيد خطر الخثار. الورم الدموي الشوكي/فوق الجافية مع التخدير النخاعي/البزل الشوكي قد يسبب شللًا دائمًا. لا يُنصح به مع الصمامات الحيوية أو متلازمة أضداد الفوسفوليبيد ثلاثية الإيجابية. ضعف الكلى يزيد التعرض. اطلب رعاية عاجلة عند نزيف غير معتاد أو دم بالبول/البراز/القيء أو صداع شديد أو سقوط/إصابة رأس. الحمل/الرضاعة: مشورة مختص؛ ولا يُنصح بالرضاعة أثناء العلاج. الحذر في ارتفاع الضغط (خطر النزيف) وأمراض الكبد؛ القصور الكبدي الشديد/مرض الكبد المتوقع تأثيره على البقاء مانع استعمال في النشرة الأوروبية — يلزم تقييم مختص.",
+  "warningsSummaryEn": "Can cause serious or fatal bleeding. Do not stop early without medical advice — premature discontinuation increases thrombotic risk. Spinal/epidural haematoma with neuraxial anaesthesia/spinal puncture can cause permanent paralysis. Not recommended with bioprosthetic valves or triple-positive antiphospholipid syndrome. Kidney impairment increases exposure. Seek urgent care for unusual bleeding, blood in urine/stool/vomit, severe headache or fall/head injury. Pregnancy/breastfeeding: specialist advice; breastfeeding is not recommended during treatment. Caution in hypertension (bleeding risk) and liver disease; severe hepatic impairment/hepatic disease expected to impact survival is a contraindication in EU labelling — specialist assessment required.",
   "contraindicationsAr": "يُمنع عند نزيف مرضي نشط، أو تاريخ حساسية خطيرة للدابيغاتران/إتيكسيلات الدابيغاتران أو المكونات، أو صمام قلب اصطناعي ميكانيكي.",
   "contraindicationsEn": "Do not use with active pathological bleeding, history of serious hypersensitivity to dabigatran/dabigatran etexilate or ingredients, or a mechanical prosthetic heart valve.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -83373,17 +83384,18 @@
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/022512Orig1s049lbl.pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022512s049lbl.pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
    "pregnancy": "caution",
    "breastfeeding": "not_safe",
    "diabetes": "undeclared",
-   "blood_pressure": "undeclared",
+   "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
-   "liver": "undeclared"
+   "liver": "caution"
   },
   "safetySubstances": [
    "dabigatran etexilate"
@@ -83416,21 +83428,21 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "مضاد للتخثر مثبط مباشر للثرومبين للبالغين، مثل تقليل خطر السكتة والانصمام الجهازي في الرجفان الأذيني غير الصمامي وعلاج الجلطات الوريدية والوقاية منها، حسب الاستعمال المسجل ووصفة الطبيب.",
-  "indicationsEn": "Direct thrombin inhibitor anticoagulant for adults, e.g. to reduce stroke/systemic embolism risk in non-valvular atrial fibrillation and for treatment/prevention of venous thromboembolism, as prescribed for the registered indication.",
-  "usesSummaryAr": "مضاد للتخثر مثبط مباشر للثرومبين للبالغين، مثل تقليل خطر السكتة والانصمام الجهازي في الرجفان الأذيني غير الصمامي وعلاج الجلطات الوريدية والوقاية منها، حسب الاستعمال المسجل ووصفة الطبيب.",
-  "usesSummaryEn": "Direct thrombin inhibitor anticoagulant for adults, e.g. to reduce stroke/systemic embolism risk in non-valvular atrial fibrillation and for treatment/prevention of venous thromboembolism, as prescribed for the registered indication.",
+  "indicationsAr": "كبسولات مضاد تخثر مثبط مباشر للثرومبين: لدى البالغين لتقليل خطر السكتة/الانصمام الجهازي في الرجفان الأذيني غير الصمامي؛ وعلاج جلطة الأوردة العميقة/الانصمام الرئوي بعد ٥–١٠ أيام من مضاد تخثر بالحقن؛ وتقليل خطر تكرارهما بعد علاج سابق؛ والوقاية منهما بعد جراحة استبدال مفصل الورك — فقط للداعي/التركيز المسجل والمُوصوف. استعمال الأطفال للجلطات الوريدية فقط حيثما هو مسجل خصيصًا.",
+  "indicationsEn": "Direct thrombin inhibitor anticoagulant capsules: in adults, to reduce stroke/systemic embolism risk in non-valvular atrial fibrillation; treatment of deep-vein thrombosis/pulmonary embolism after 5–10 days of parenteral anticoagulant; reduction of recurrence risk of DVT/PE after previous treatment; and prophylaxis of DVT/PE after hip replacement surgery — only for the indication/strength registered and prescribed. Paediatric VTE use only where specifically registered.",
+  "usesSummaryAr": "كبسولات مضاد تخثر مثبط مباشر للثرومبين: لدى البالغين لتقليل خطر السكتة/الانصمام الجهازي في الرجفان الأذيني غير الصمامي؛ وعلاج جلطة الأوردة العميقة/الانصمام الرئوي بعد ٥–١٠ أيام من مضاد تخثر بالحقن؛ وتقليل خطر تكرارهما بعد علاج سابق؛ والوقاية منهما بعد جراحة استبدال مفصل الورك — فقط للداعي/التركيز المسجل والمُوصوف. استعمال الأطفال للجلطات الوريدية فقط حيثما هو مسجل خصيصًا.",
+  "usesSummaryEn": "Direct thrombin inhibitor anticoagulant capsules: in adults, to reduce stroke/systemic embolism risk in non-valvular atrial fibrillation; treatment of deep-vein thrombosis/pulmonary embolism after 5–10 days of parenteral anticoagulant; reduction of recurrence risk of DVT/PE after previous treatment; and prophylaxis of DVT/PE after hip replacement surgery — only for the indication/strength registered and prescribed. Paediatric VTE use only where specifically registered.",
   "warningsFlags": {
-   "highBloodPressure": false,
+   "highBloodPressure": true,
    "diabetes": false,
    "pregnancy": true,
    "lactation": true,
    "kidney": true,
-   "liver": false,
+   "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا أو قاتلًا. لا توقفه مبكرًا دون مشورة طبية — الإيقاف المبكر يزيد خطر الخثار. الورم الدموي الشوكي/فوق الجافية مع التخدير النخاعي/البزل الشوكي قد يسبب شللًا دائمًا. لا يُنصح به مع الصمامات الحيوية أو متلازمة أضداد الفوسفوليبيد ثلاثية الإيجابية. ضعف الكلى يزيد التعرض. اطلب رعاية عاجلة عند نزيف غير معتاد أو دم بالبول/البراز/القيء أو صداع شديد أو سقوط/إصابة رأس. الحمل/الرضاعة: مشورة مختص؛ ولا يُنصح بالرضاعة أثناء العلاج.",
-  "warningsSummaryEn": "Can cause serious or fatal bleeding. Do not stop early without medical advice — premature discontinuation increases thrombotic risk. Spinal/epidural haematoma with neuraxial anaesthesia/spinal puncture can cause permanent paralysis. Not recommended with bioprosthetic valves or triple-positive antiphospholipid syndrome. Kidney impairment increases exposure. Seek urgent care for unusual bleeding, blood in urine/stool/vomit, severe headache or fall/head injury. Pregnancy/breastfeeding: specialist advice; breastfeeding is not recommended during treatment.",
+  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا أو قاتلًا. لا توقفه مبكرًا دون مشورة طبية — الإيقاف المبكر يزيد خطر الخثار. الورم الدموي الشوكي/فوق الجافية مع التخدير النخاعي/البزل الشوكي قد يسبب شللًا دائمًا. لا يُنصح به مع الصمامات الحيوية أو متلازمة أضداد الفوسفوليبيد ثلاثية الإيجابية. ضعف الكلى يزيد التعرض. اطلب رعاية عاجلة عند نزيف غير معتاد أو دم بالبول/البراز/القيء أو صداع شديد أو سقوط/إصابة رأس. الحمل/الرضاعة: مشورة مختص؛ ولا يُنصح بالرضاعة أثناء العلاج. الحذر في ارتفاع الضغط (خطر النزيف) وأمراض الكبد؛ القصور الكبدي الشديد/مرض الكبد المتوقع تأثيره على البقاء مانع استعمال في النشرة الأوروبية — يلزم تقييم مختص.",
+  "warningsSummaryEn": "Can cause serious or fatal bleeding. Do not stop early without medical advice — premature discontinuation increases thrombotic risk. Spinal/epidural haematoma with neuraxial anaesthesia/spinal puncture can cause permanent paralysis. Not recommended with bioprosthetic valves or triple-positive antiphospholipid syndrome. Kidney impairment increases exposure. Seek urgent care for unusual bleeding, blood in urine/stool/vomit, severe headache or fall/head injury. Pregnancy/breastfeeding: specialist advice; breastfeeding is not recommended during treatment. Caution in hypertension (bleeding risk) and liver disease; severe hepatic impairment/hepatic disease expected to impact survival is a contraindication in EU labelling — specialist assessment required.",
   "contraindicationsAr": "يُمنع عند نزيف مرضي نشط، أو تاريخ حساسية خطيرة للدابيغاتران/إتيكسيلات الدابيغاتران أو المكونات، أو صمام قلب اصطناعي ميكانيكي.",
   "contraindicationsEn": "Do not use with active pathological bleeding, history of serious hypersensitivity to dabigatran/dabigatran etexilate or ingredients, or a mechanical prosthetic heart valve.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -83464,17 +83476,18 @@
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/022512Orig1s049lbl.pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022512s049lbl.pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
    "pregnancy": "caution",
    "breastfeeding": "not_safe",
    "diabetes": "undeclared",
-   "blood_pressure": "undeclared",
+   "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
-   "liver": "undeclared"
+   "liver": "caution"
   },
   "safetySubstances": [
    "dabigatran etexilate"
@@ -83512,16 +83525,16 @@
   "usesSummaryAr": "دواعي الاستعمال: 1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: • To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.",
   "usesSummaryEn": "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: • To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.",
   "warningsFlags": {
-   "highBloodPressure": false,
+   "highBloodPressure": true,
    "diabetes": false,
    "pregnancy": true,
    "lactation": true,
    "kidney": true,
-   "liver": false,
+   "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا أو قاتلًا. لا توقفه مبكرًا دون مشورة طبية — الإيقاف المبكر يزيد خطر الخثار. الورم الدموي الشوكي/فوق الجافية مع التخدير النخاعي/البزل الشوكي قد يسبب شللًا دائمًا. لا يُنصح به مع الصمامات الحيوية أو متلازمة أضداد الفوسفوليبيد ثلاثية الإيجابية. ضعف الكلى يزيد التعرض. اطلب رعاية عاجلة عند نزيف غير معتاد أو دم بالبول/البراز/القيء أو صداع شديد أو سقوط/إصابة رأس. الحمل/الرضاعة: مشورة مختص؛ ولا يُنصح بالرضاعة أثناء العلاج.",
-  "warningsSummaryEn": "Can cause serious or fatal bleeding. Do not stop early without medical advice — premature discontinuation increases thrombotic risk. Spinal/epidural haematoma with neuraxial anaesthesia/spinal puncture can cause permanent paralysis. Not recommended with bioprosthetic valves or triple-positive antiphospholipid syndrome. Kidney impairment increases exposure. Seek urgent care for unusual bleeding, blood in urine/stool/vomit, severe headache or fall/head injury. Pregnancy/breastfeeding: specialist advice; breastfeeding is not recommended during treatment.",
+  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا أو قاتلًا. لا توقفه مبكرًا دون مشورة طبية — الإيقاف المبكر يزيد خطر الخثار. الورم الدموي الشوكي/فوق الجافية مع التخدير النخاعي/البزل الشوكي قد يسبب شللًا دائمًا. لا يُنصح به مع الصمامات الحيوية أو متلازمة أضداد الفوسفوليبيد ثلاثية الإيجابية. ضعف الكلى يزيد التعرض. اطلب رعاية عاجلة عند نزيف غير معتاد أو دم بالبول/البراز/القيء أو صداع شديد أو سقوط/إصابة رأس. الحمل/الرضاعة: مشورة مختص؛ ولا يُنصح بالرضاعة أثناء العلاج. الحذر في ارتفاع الضغط (خطر النزيف) وأمراض الكبد؛ القصور الكبدي الشديد/مرض الكبد المتوقع تأثيره على البقاء مانع استعمال في النشرة الأوروبية — يلزم تقييم مختص.",
+  "warningsSummaryEn": "Can cause serious or fatal bleeding. Do not stop early without medical advice — premature discontinuation increases thrombotic risk. Spinal/epidural haematoma with neuraxial anaesthesia/spinal puncture can cause permanent paralysis. Not recommended with bioprosthetic valves or triple-positive antiphospholipid syndrome. Kidney impairment increases exposure. Seek urgent care for unusual bleeding, blood in urine/stool/vomit, severe headache or fall/head injury. Pregnancy/breastfeeding: specialist advice; breastfeeding is not recommended during treatment. Caution in hypertension (bleeding risk) and liver disease; severe hepatic impairment/hepatic disease expected to impact survival is a contraindication in EU labelling — specialist assessment required.",
   "contraindicationsAr": "يُمنع عند نزيف مرضي نشط، أو تاريخ حساسية خطيرة للدابيغاتران/إتيكسيلات الدابيغاتران أو المكونات، أو صمام قلب اصطناعي ميكانيكي.",
   "contraindicationsEn": "Do not use with active pathological bleeding, history of serious hypersensitivity to dabigatran/dabigatran etexilate or ingredients, or a mechanical prosthetic heart valve.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -83553,17 +83566,18 @@
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/022512Orig1s049lbl.pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022512s049lbl.pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
    "pregnancy": "caution",
    "breastfeeding": "not_safe",
    "diabetes": "undeclared",
-   "blood_pressure": "undeclared",
+   "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
-   "liver": "undeclared"
+   "liver": "caution"
   },
   "safetySubstances": [
    "dabigatran etexilate"

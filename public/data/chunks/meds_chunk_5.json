@@ -7453,8 +7453,8 @@
   },
   "warningsSummaryAr": "يحتوي على سلفيت قد يسبب تفاعلات تحسسية شديدة وتشنجًا قصبيًا. لا يُنصح به في البورفيريا الحادة (لا توجد معلومات سلامة). يُوقف العلاج عند حدوث حمى ولا يُستأنف. يُفضَّل تجنبه أثناء الحمل؛ ولا يُنصح بالرضاعة أثناء العلاج. وقد يخفض كرياتينين المصل المقاس بصورة زائفة.",
   "warningsSummaryEn": "Contains sulfite, which may cause severe allergic reactions and bronchospasm. Not recommended in acute porphyria (no safety information). Stop treatment if fever occurs and do not restart. Preferably avoid in pregnancy; breastfeeding not recommended during treatment. May falsely lower measured serum creatinine.",
-  "contraindicationsAr": "فرط الحساسية للإيثامسيلات أو لأي مكوّن آخر.",
-  "contraindicationsEn": "Hypersensitivity to ethamsylate or any other component.",
+  "contraindicationsAr": "فرط الحساسية للإيثامسيلات أو لأي مكوّن آخر. لا يُنصح به/يُمنع في البورفيريا الحادة حسب النشرة؛ ولا يُستخدم عند ثبوت حساسية للسلفيت، مع حذر خاص في الربو القصبي (الحقن المحتوية على سلفيت).",
+  "contraindicationsEn": "Hypersensitivity to ethamsylate or any other component. Not recommended/contraindicated in acute porphyria per label; do not use with proven sulfite hypersensitivity, and use particular caution in bronchial asthma (sulfite-containing injection).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -7478,7 +7478,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://base-donnees-publique.medicaments.gouv.fr/medicament/62904574/extrait"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -16336,8 +16337,8 @@
   },
   "warningsSummaryAr": "يحتوي على سلفيت قد يسبب تفاعلات تحسسية شديدة وتشنجًا قصبيًا. لا يُنصح به في البورفيريا الحادة (لا توجد معلومات سلامة). يُوقف العلاج عند حدوث حمى ولا يُستأنف. يُفضَّل تجنبه أثناء الحمل؛ ولا يُنصح بالرضاعة أثناء العلاج. وقد يخفض كرياتينين المصل المقاس بصورة زائفة.",
   "warningsSummaryEn": "Contains sulfite, which may cause severe allergic reactions and bronchospasm. Not recommended in acute porphyria (no safety information). Stop treatment if fever occurs and do not restart. Preferably avoid in pregnancy; breastfeeding not recommended during treatment. May falsely lower measured serum creatinine.",
-  "contraindicationsAr": "فرط الحساسية للإيثامسيلات أو لأي مكوّن آخر.",
-  "contraindicationsEn": "Hypersensitivity to ethamsylate or any other component.",
+  "contraindicationsAr": "فرط الحساسية للإيثامسيلات أو لأي مكوّن آخر. لا يُنصح به/يُمنع في البورفيريا الحادة حسب النشرة؛ ولا يُستخدم عند ثبوت حساسية للسلفيت، مع حذر خاص في الربو القصبي (الحقن المحتوية على سلفيت).",
+  "contraindicationsEn": "Hypersensitivity to ethamsylate or any other component. Not recommended/contraindicated in acute porphyria per label; do not use with proven sulfite hypersensitivity, and use particular caution in bronchial asthma (sulfite-containing injection).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -16361,7 +16362,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://base-donnees-publique.medicaments.gouv.fr/medicament/62904574/extrait"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -50832,10 +50834,10 @@
   "oldPriceEgp": 39.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "علاج لحالات الكحة و السعال",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "علاج لحالات الكحة و السعال.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "indicationsEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
+  "usesSummaryAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "usesSummaryEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": true,
@@ -50874,7 +50876,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -64540,7 +64543,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -64621,7 +64625,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -68668,10 +68673,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "indicationsEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
+  "usesSummaryAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "usesSummaryEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": true,
@@ -68708,7 +68713,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -82036,10 +82042,10 @@
   "oldPriceEgp": 35.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "indicationsEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
+  "usesSummaryAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "usesSummaryEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": true,
@@ -82076,7 +82082,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {

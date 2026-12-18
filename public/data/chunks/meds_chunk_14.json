@@ -1902,7 +1902,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=2a2238e9-4b5d-c56d-8663-dd354ff9ae0c&type=pdf"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -1987,7 +1988,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=2a2238e9-4b5d-c56d-8663-dd354ff9ae0c&type=pdf"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -2072,7 +2074,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=2a2238e9-4b5d-c56d-8663-dd354ff9ae0c&type=pdf"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -2157,7 +2160,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=2a2238e9-4b5d-c56d-8663-dd354ff9ae0c&type=pdf"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -8748,7 +8752,7 @@
    "degarelix"
   ],
   "strength": "120 mg",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "subcutaneous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -8802,7 +8806,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab11dd8a-0fd9-4013-89ab-e114557c7e4b",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/downloadpdffile.cfm?setId=ab11dd8a-0fd9-4013-89ab-e114557c7e4b"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -8833,7 +8838,7 @@
    "degarelix"
   ],
   "strength": "80 mg",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "subcutaneous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -8887,7 +8892,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab11dd8a-0fd9-4013-89ab-e114557c7e4b",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/downloadpdffile.cfm?setId=ab11dd8a-0fd9-4013-89ab-e114557c7e4b"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -41993,8 +41999,8 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر — أورام دموية نخاعية/فوق الجافية مع التخدير الناحي/البزل النخاعي قد تسبب شللًا طويل الأمد أو دائمًا. خطر نزف متزايد: تُراقب علامات النزف والصفائح (قلة الصفائح المستحثة بالهيبارين) ووظائف الكلى؛ يلزم تعديل الجرعة مع ضعف الكلى الشديد. الحذر مع ارتفاع الضغط غير المنضبط، والجراحة/الإصابة الحديثة، والقرحة أو اضطرابات النزف، ومع مضادات الصفائح/التخثر/الالتهاب غير الستيرويدية. الحمل/الرضاعة بمشورة متخصصة؛ ولا تُستخدم تركيبات الكحول البنزيلي لحديثي الولادة/الخدج.",
-  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
+  "warningsSummaryAr": "تحذير مؤطر — التجمع الدموي حول الحبل الشوكي مع التخدير النصفي أو البزل الشوكي ممكن يسبب شلل طويل المدى أو دائم. ممنوع تمامًا الحقن العضلي. خطر النزيف بيزيد: راقب النزيف والصفيحات (نقص الصفيحات الناتج عن الهيبارين HIT) ووظائف الكلى؛ وتعديل الجرعة في قصور الكلى الشديد. احذر مع الضغط العالي غير المتحكم فيه، والجراحة أو الإصابة الحديثة، والقرحة أو اضطرابات النزيف، ومع أدوية مضادات الصفيحات أو مضادات التجلط أو مضادات الالتهاب غير الستيرويدية. الحمل والرضاعة برأي متخصص؛ والمستحضرات اللي فيها كحول بنزيلي ممنوعة لحديثي الولادة والمبتسرين.",
+  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Never give intramuscularly. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
   "contraindicationsAr": "نزف كبير نشط؛ تاريخ قلة صفائح مناعية مستحثة بالهيبارين خلال آخر 100 يوم أو وجود أجسام مضادة دائرة؛ الحساسية للإينوكسابارين أو الهيبارين أو منتجات الخنزير؛ الحساسية للكحول البنزيلي في التركيبة متعددة الجرعات فقط.",
   "contraindicationsEn": "Active major bleeding; history of immune-mediated heparin-induced thrombocytopenia within the past 100 days or circulating antibodies; hypersensitivity to enoxaparin, heparin or pork products; hypersensitivity to benzyl alcohol for multiple-dose formulation only.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -42022,7 +42028,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e2875df-0f0c-46ec-990f-69108f383f58",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -42030,7 +42037,7 @@
    "breastfeeding": "caution",
    "diabetes": "undeclared",
    "blood_pressure": "caution",
-   "kidneys": "not_safe",
+   "kidneys": "caution",
    "heart": "caution",
    "liver": "caution"
   },
@@ -45618,7 +45625,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -78675,7 +78683,7 @@
    "blood"
   ],
   "strength": "250 i.u.",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "blood-coagulation factor",
   "therapeuticClass": "general_medicine",
@@ -78729,7 +78737,8 @@
     "url": "https://www.medicines.org.uk/emc/medicine/23194",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/23194"
   ],
   "category": "general_medicine",
   "safetyStates": {

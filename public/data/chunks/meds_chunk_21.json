@@ -1638,10 +1638,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "تحصين نشط ضد الحمى الصفراء لمن هم بخطر/مسافرين لمناطق موبوءة أو يحتاجون التطعيم وفق اللوائح الصحية الدولية؛ يُعطى بمركز تطعيم معتمد من منظمة الصحة العالمية ويُسجل بالشهادة الدولية (النشرة).",
-  "indicationsEn": "Active immunisation against yellow fever in persons at risk/travelling to endemic areas or requiring vaccination under international health regulations; administer in approved WHO vaccination centre and record on International Certificate (SmPC).",
-  "usesSummaryAr": "تحصين نشط ضد الحمى الصفراء لمن هم بخطر/مسافرين لمناطق موبوءة أو يحتاجون التطعيم وفق اللوائح الصحية الدولية؛ يُعطى بمركز تطعيم معتمد من منظمة الصحة العالمية ويُسجل بالشهادة الدولية (النشرة).",
-  "usesSummaryEn": "Active immunisation against yellow fever in persons at risk/travelling to endemic areas or requiring vaccination under international health regulations; administer in approved WHO vaccination centre and record on International Certificate (SmPC).",
+  "indicationsAr": "تحصين نشط ضد الحمى الصفراء لمن هم بخطر/مسافرين لمناطق موبوءة أو يحتاجون التطعيم وفق اللوائح الصحية الدولية؛ يُعطى بمركز تطعيم معتمد من منظمة الصحة العالمية ويُسجل بالشهادة الدولية (النشرة). الاستخدام الروتيني من عمر 9 شهور، والأطفال من 6 لـ9 شهور في ظروف خاصة بس وحسب التوصيات الرسمية، وممنوع تحت 6 شهور.",
+  "indicationsEn": "Active immunisation against yellow fever in persons at risk/travelling to endemic areas or requiring vaccination under international health regulations; administer in approved WHO vaccination centre and record on International Certificate (SmPC). Routine use from 9 months of age; children 6-9 months only in specific circumstances per official recommendations; contraindicated under 6 months.",
+  "usesSummaryAr": "تحصين نشط ضد الحمى الصفراء لمن هم بخطر/مسافرين لمناطق موبوءة أو يحتاجون التطعيم وفق اللوائح الصحية الدولية؛ يُعطى بمركز تطعيم معتمد من منظمة الصحة العالمية ويُسجل بالشهادة الدولية (النشرة). الاستخدام الروتيني من عمر 9 شهور، والأطفال من 6 لـ9 شهور في ظروف خاصة بس وحسب التوصيات الرسمية، وممنوع تحت 6 شهور.",
+  "usesSummaryEn": "Active immunisation against yellow fever in persons at risk/travelling to endemic areas or requiring vaccination under international health regulations; administer in approved WHO vaccination centre and record on International Certificate (SmPC). Routine use from 9 months of age; children 6-9 months only in specific circumstances per official recommendations; contraindicated under 6 months.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -1679,11 +1679,12 @@
     "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
     "url": "https://www.medicines.org.uk/emc/medicine/9846",
     "publisher": "Official label"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/9846"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
-   "pregnancy": "caution",
+   "pregnancy": "not_safe",
    "breastfeeding": "not_safe",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
@@ -5583,8 +5584,8 @@
    "ustekinumab"
   ],
   "strength": "45 mg/0.5 ml",
-  "dosageForm": "vial_iv_im",
-  "route": "parenteral_iv_im",
+  "dosageForm": "prefilled_syringe",
+  "route": "subcutaneous",
   "pharmaceuticalCategory": "immunosuppressants",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "1",
@@ -5595,23 +5596,23 @@
   "oldPriceEgp": 19500.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "دواعي الاستعمال: 1 INDICATIONS AND USAGE Ustekinumab-aekn is a human interleukin-12 and -23 antagonist indicated for the treatment of: Adult patients with: moderate to severe plaque psoriasis (PsO) who are candidates for phototherapy or systemic therapy.",
-  "indicationsEn": "1 INDICATIONS AND USAGE Ustekinumab-aekn is a human interleukin-12 and -23 antagonist indicated for the treatment of: Adult patients with: moderate to severe plaque psoriasis (PsO) who are candidates for phototherapy or systemic therapy.",
-  "usesSummaryAr": "دواعي الاستعمال: 1 INDICATIONS AND USAGE Ustekinumab-aekn is a human interleukin-12 and -23 antagonist indicated for the treatment of: Adult patients with: moderate to severe plaque psoriasis (PsO) who are candidates for phototherapy or systemic therapy.",
-  "usesSummaryEn": "1 INDICATIONS AND USAGE Ustekinumab-aekn is a human interleukin-12 and -23 antagonist indicated for the treatment of: Adult patients with: moderate to severe plaque psoriasis (PsO) who are candidates for phototherapy or systemic therapy.",
+  "indicationsAr": "أوستيكينوماب (مضاد للإنترلوكين 12 و23)، حقن تحت الجلد: الصدفية اللويحية المتوسطة إلى الشديدة عند المرضى المرشحين للعلاج الضوئي أو العلاج الجهازي؛ والتهاب المفاصل الصدفي النشط؛ وداء كرون النشط بدرجة متوسطة إلى شديدة؛ والتهاب القولون التقرحي النشط بدرجة متوسطة إلى شديدة، في الفئات العمرية وحالات العلاج المحددة في النشرة المسجلة.",
+  "indicationsEn": "Ustekinumab (interleukin-12 and -23 antagonist), subcutaneous injection: moderate to severe plaque psoriasis in patients who are candidates for phototherapy or systemic therapy; active psoriatic arthritis; moderately to severely active Crohn's disease; and moderately to severely active ulcerative colitis, in the age groups and treatment settings specified in the registered leaflet.",
+  "usesSummaryAr": "أوستيكينوماب (مضاد للإنترلوكين 12 و23)، حقن تحت الجلد: الصدفية اللويحية المتوسطة إلى الشديدة عند المرضى المرشحين للعلاج الضوئي أو العلاج الجهازي؛ والتهاب المفاصل الصدفي النشط؛ وداء كرون النشط بدرجة متوسطة إلى شديدة؛ والتهاب القولون التقرحي النشط بدرجة متوسطة إلى شديدة، في الفئات العمرية وحالات العلاج المحددة في النشرة المسجلة.",
+  "usesSummaryEn": "Ustekinumab (interleukin-12 and -23 antagonist), subcutaneous injection: moderate to severe plaque psoriasis in patients who are candidates for phototherapy or systemic therapy; active psoriatic arthritis; moderately to severely active Crohn's disease; and moderately to severely active ulcerative colitis, in the age groups and treatment settings specified in the registered leaflet.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
+   "pregnancy": true,
+   "lactation": true,
    "kidney": false,
    "liver": false,
    "heart": false
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (ustekinumab). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to ustekinumab. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "ممكن تحصل عدوى خطيرة: ما تبدأش العلاج لو فيه عدوى نشطة مهمة، وقيّم السل قبل البدء وعالج السل الكامن الأول، وتجنّب الاستعمال في السل النشط. خلي بالك من عدوى المتفطرات والسالمونيلا وBCG. ممكن يزود خطر الأورام. ممكن تحصل حساسية خطيرة زي التأق والوذمة الوعائية. ممنوع اللقاحات الحية أثناء العلاج (ولفترة بعده حسب النشرة). تابع أعراض اعتلال بيضاء الدماغ الخلفي القابل للعكس. الحمل والرضاعة برأي مختص؛ واللقاحات الحية للرضع المعرضين داخل الرحم محتاجة توقيت برأي مختص.",
+  "warningsSummaryEn": "Serious infections can occur: do not start during a clinically important active infection; evaluate for tuberculosis before starting and treat latent TB first; avoid use in active TB. Consider mycobacterial, salmonella and BCG infections. May increase malignancy risk. Serious hypersensitivity including anaphylaxis/angioedema can occur. Do not give live vaccines during treatment (or for a period after, per leaflet). Monitor for reversible posterior leukoencephalopathy symptoms. Pregnancy/breastfeeding: specialist advice; live vaccines in infants exposed in utero need specialist timing advice.",
+  "contraindicationsAr": "حساسية مهمة سريريًا للأوستيكينوماب أو أي مكوّن من مكوناته.",
+  "contraindicationsEn": "Clinically significant hypersensitivity to ustekinumab or any excipient.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -5631,7 +5632,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=c77a9664-e3bb-4023-b400-127aa53bca2b&type=pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -5662,8 +5664,8 @@
    "ustekinumab"
   ],
   "strength": "90 mg",
-  "dosageForm": "vial_iv_im",
-  "route": "parenteral_iv_im",
+  "dosageForm": "prefilled_syringe",
+  "route": "subcutaneous",
   "pharmaceuticalCategory": "immunosuppressants",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "1",
@@ -5681,19 +5683,19 @@
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
+   "pregnancy": true,
+   "lactation": true,
    "kidney": false,
    "liver": false,
    "heart": false
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (ustekinumab). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to ustekinumab. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "ممكن تحصل عدوى خطيرة: ما تبدأش العلاج لو فيه عدوى نشطة مهمة، وقيّم السل قبل البدء وعالج السل الكامن الأول، وتجنّب الاستعمال في السل النشط. خلي بالك من عدوى المتفطرات والسالمونيلا وBCG. ممكن يزود خطر الأورام. ممكن تحصل حساسية خطيرة زي التأق والوذمة الوعائية. ممنوع اللقاحات الحية أثناء العلاج (ولفترة بعده حسب النشرة). تابع أعراض اعتلال بيضاء الدماغ الخلفي القابل للعكس. الحمل والرضاعة برأي مختص؛ واللقاحات الحية للرضع المعرضين داخل الرحم محتاجة توقيت برأي مختص.",
+  "warningsSummaryEn": "Serious infections can occur: do not start during a clinically important active infection; evaluate for tuberculosis before starting and treat latent TB first; avoid use in active TB. Consider mycobacterial, salmonella and BCG infections. May increase malignancy risk. Serious hypersensitivity including anaphylaxis/angioedema can occur. Do not give live vaccines during treatment (or for a period after, per leaflet). Monitor for reversible posterior leukoencephalopathy symptoms. Pregnancy/breastfeeding: specialist advice; live vaccines in infants exposed in utero need specialist timing advice.",
+  "contraindicationsAr": "حساسية مهمة سريريًا للأوستيكينوماب أو أي مكوّن من مكوناته.",
+  "contraindicationsEn": "Clinically significant hypersensitivity to ustekinumab or any excipient.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
-  "verificationStatus": "verified",
+  "verificationStatus": "requires_verification",
   "missingFields": [
    "barcode"
   ],
@@ -5710,7 +5712,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=c77a9664-e3bb-4023-b400-127aa53bca2b&type=pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -7491,7 +7494,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -18228,10 +18232,10 @@
   "oldPriceEgp": 42.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "الفلوكونازول الوريدي: داء المبيضات الفموي البلعومي والمريئي؛ عدوى المبيضات الجهازية الخطيرة بما فيها عدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ التهاب السحايا بالمستخفيات والوقاية من تكراره لدى مرضى الإيدز؛ تقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا أو إشعاعًا (دواعي النشرة).",
-  "indicationsEn": "IV fluconazole: oropharyngeal and esophageal candidiasis; serious systemic candidal infections including urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
-  "usesSummaryAr": "الفلوكونازول الوريدي: داء المبيضات الفموي البلعومي والمريئي؛ عدوى المبيضات الجهازية الخطيرة بما فيها عدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ التهاب السحايا بالمستخفيات والوقاية من تكراره لدى مرضى الإيدز؛ تقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا أو إشعاعًا (دواعي النشرة).",
-  "usesSummaryEn": "IV fluconazole: oropharyngeal and esophageal candidiasis; serious systemic candidal infections including urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
+  "indicationsAr": "محلول فلوكونازول للتسريب الوريدي فقط (لا يُحقن عضليًا أبدًا): داء المبيضات بالفم والبلعوم والمريء؛ وعدوى المبيضات الجهازية الخطيرة بما فيها وجودها بالدم/المنتشرة وعدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ والتهاب السحايا بالمستخفيات والوقاية من تكراره في الإيدز؛ وتقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا/إشعاعًا (حسب النشرة).",
+  "indicationsEn": "Intravenous fluconazole infusion only (never intramuscular): oropharyngeal and oesophageal candidiasis; serious systemic candidal infections including candidemia/disseminated candidiasis, urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
+  "usesSummaryAr": "محلول فلوكونازول للتسريب الوريدي فقط (لا يُحقن عضليًا أبدًا): داء المبيضات بالفم والبلعوم والمريء؛ وعدوى المبيضات الجهازية الخطيرة بما فيها وجودها بالدم/المنتشرة وعدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ والتهاب السحايا بالمستخفيات والوقاية من تكراره في الإيدز؛ وتقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا/إشعاعًا (حسب النشرة).",
+  "usesSummaryEn": "Intravenous fluconazole infusion only (never intramuscular): oropharyngeal and oesophageal candidiasis; serious systemic candidal infections including candidemia/disseminated candidiasis, urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -18241,8 +18245,8 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "إطالة QT وتورساد دي بوانت، خاصة مع حالات اضطراب النظم ونقص البوتاسيوم وفشل القلب المتقدم أو الأدوية المتداخلة. أُبلغ عن سمية كبدية وتفاعلات جلدية شديدة. الحذر في اختلال وظيفة الكلى. يُتجنب في الحمل إلا في العدوى الفطرية الشديدة أو المهددة للحياة حيث تفوق الفائدة خطر الجنين؛ ووسيلة منع حمل فعالة أثناء العلاج بالجرعات العالية وبعده وفق النشرة. يُفرز في لبن الأم ولا يُوصى به للمرضعات.",
-  "warningsSummaryEn": "QT prolongation/torsades, especially with proarrhythmic conditions, hypokalemia, advanced cardiac failure or interacting drugs. Hepatotoxicity and severe skin reactions reported. Caution in renal dysfunction. Avoid in pregnancy except severe/life-threatening fungal infection where benefit outweighs fetal risk; effective contraception during and after high-dose treatment per label. Secreted in breast milk - not recommended in nursing mothers.",
+  "warningsSummaryAr": "للتسريب الوريدي فقط — لا يُحقن عضليًا أبدًا. إطالة QT وتورساد دي بوانت، خاصة مع حالات اضطراب النظم ونقص البوتاسيوم وفشل القلب المتقدم أو الأدوية المتداخلة. أُبلغ عن سمية كبدية وتفاعلات جلدية شديدة. الحذر في اختلال وظيفة الكلى. يُتجنب في الحمل إلا في العدوى الفطرية الشديدة أو المهددة للحياة حيث تفوق الفائدة خطر الجنين؛ ووسيلة منع حمل فعالة أثناء العلاج بالجرعات العالية وبعده وفق النشرة. يُفرز في لبن الأم ولا يُوصى به للمرضعات.",
+  "warningsSummaryEn": "Intravenous infusion only — never intramuscular. QT prolongation/torsades, especially with proarrhythmic conditions, hypokalemia, advanced cardiac failure or interacting drugs. Hepatotoxicity and severe skin reactions reported. Caution in renal dysfunction. Avoid in pregnancy except severe/life-threatening fungal infection where benefit outweighs fetal risk; effective contraception during and after high-dose treatment per label. Secreted in breast milk - not recommended in nursing mothers.",
   "contraindicationsAr": "فرط الحساسية للفلوكونازول أو السواغات أو مركبات الآزول ذات الصلة؛ الاستعمال المصاحب لأدوية تطيل فترة QT وتُستقلب بواسطة CYP3A4 مثل الإريثروميسين والبيموزيد والكينيدين.",
   "contraindicationsEn": "Hypersensitivity to fluconazole, excipients or related azole compounds; co-administration of QT-prolonging drugs metabolized by CYP3A4 such as erythromycin, pimozide and quinidine.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -18270,7 +18274,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd24a261-9c15-42b4-8040-89d2dbda174e"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -18440,7 +18445,8 @@
     "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfa56ae0-72a5-4294-bd29-25bdb9549f9b",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfa56ae0-72a5-4294-bd29-25bdb9549f9b"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -24958,7 +24964,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -28396,7 +28403,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://pi-pil-repository.sahpra.org.za/wp-content/uploads/2026/08/pi_synflorix-approved_gds14-18.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -33329,7 +33337,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a07ed444-54e4-4d45-b6a1-6ea2f6dedc61&version=4",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a07ed444-54e4-4d45-b6a1-6ea2f6dedc61&version=4"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -38272,7 +38281,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=046e61c9-9298-4b2e-b76e-b26b81fecd20"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -45088,10 +45098,10 @@
   "oldPriceEgp": 20.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "كريم تيربينافين ١٪: علاج موضعي لعدوى الجلد الفطرية — سعفة القدم (قدم الرياضي) وسعفة الأرفاغ/الجسم وعدوى جلدية أخرى بالفطريات الجلدية، وعدوى المبيضات الجلدية والنخالية المبرقشة. ليس لفطر الأظافر وحده وليس للأطفال دون ١٢ سنة إلا بأمر الطبيب.",
-  "indicationsEn": "Terbinafine 1% cream: local treatment of fungal skin infections — tinea pedis (athlete's foot), tinea cruris/corporis and other dermatophyte skin infections, cutaneous Candida infections and pityriasis (tinea) versicolor. Not for nail fungus by itself and not for children under 12 unless doctor directs.",
-  "usesSummaryAr": "كريم تيربينافين ١٪: علاج موضعي لعدوى الجلد الفطرية — سعفة القدم (قدم الرياضي) وسعفة الأرفاغ/الجسم وعدوى جلدية أخرى بالفطريات الجلدية، وعدوى المبيضات الجلدية والنخالية المبرقشة. ليس لفطر الأظافر وحده وليس للأطفال دون ١٢ سنة إلا بأمر الطبيب.",
-  "usesSummaryEn": "Terbinafine 1% cream: local treatment of fungal skin infections — tinea pedis (athlete's foot), tinea cruris/corporis and other dermatophyte skin infections, cutaneous Candida infections and pityriasis (tinea) versicolor. Not for nail fungus by itself and not for children under 12 unless doctor directs.",
+  "indicationsAr": "بخاخ تيربينافين ١٪ الموضعي: علاج سعفة القدم (قدم الرياضي) وسعفة الأرفاغ الناتجة عن أنواع التريكوفايتون والإبيدرموفايتون فلوكوزم. للاستعمال الخارجي على الجلد فقط؛ وليس لعلاج فطر الأظافر وحده، ولا يُستخدم للأطفال دون ١٦ سنة (حسب نشرة البخاخ).",
+  "indicationsEn": "Terbinafine 1% topical spray: treatment of tinea pedis (athlete's foot) and tinea cruris caused by Trichophyton species and Epidermophyton floccosum. For external use on skin only; not for nail fungus by itself and not for children under 16 years (spray label).",
+  "usesSummaryAr": "بخاخ تيربينافين ١٪ الموضعي: علاج سعفة القدم (قدم الرياضي) وسعفة الأرفاغ الناتجة عن أنواع التريكوفايتون والإبيدرموفايتون فلوكوزم. للاستعمال الخارجي على الجلد فقط؛ وليس لعلاج فطر الأظافر وحده، ولا يُستخدم للأطفال دون ١٦ سنة (حسب نشرة البخاخ).",
+  "usesSummaryEn": "Terbinafine 1% topical spray: treatment of tinea pedis (athlete's foot) and tinea cruris caused by Trichophyton species and Epidermophyton floccosum. For external use on skin only; not for nail fungus by itself and not for children under 16 years (spray label).",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -45128,7 +45138,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/6324/smpc/print"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -45425,10 +45436,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "كريم تيربينافين ١٪: علاج موضعي لعدوى الجلد الفطرية — سعفة القدم (قدم الرياضي) وسعفة الأرفاغ/الجسم وعدوى جلدية أخرى بالفطريات الجلدية، وعدوى المبيضات الجلدية والنخالية المبرقشة. ليس لفطر الأظافر وحده وليس للأطفال دون ١٢ سنة إلا بأمر الطبيب.",
-  "indicationsEn": "Terbinafine 1% cream: local treatment of fungal skin infections — tinea pedis (athlete's foot), tinea cruris/corporis and other dermatophyte skin infections, cutaneous Candida infections and pityriasis (tinea) versicolor. Not for nail fungus by itself and not for children under 12 unless doctor directs.",
-  "usesSummaryAr": "كريم تيربينافين ١٪: علاج موضعي لعدوى الجلد الفطرية — سعفة القدم (قدم الرياضي) وسعفة الأرفاغ/الجسم وعدوى جلدية أخرى بالفطريات الجلدية، وعدوى المبيضات الجلدية والنخالية المبرقشة. ليس لفطر الأظافر وحده وليس للأطفال دون ١٢ سنة إلا بأمر الطبيب.",
-  "usesSummaryEn": "Terbinafine 1% cream: local treatment of fungal skin infections — tinea pedis (athlete's foot), tinea cruris/corporis and other dermatophyte skin infections, cutaneous Candida infections and pityriasis (tinea) versicolor. Not for nail fungus by itself and not for children under 12 unless doctor directs.",
+  "indicationsAr": "بخاخ تيربينافين ١٪ الموضعي: علاج سعفة القدم (قدم الرياضي) وسعفة الأرفاغ الناتجة عن أنواع التريكوفايتون والإبيدرموفايتون فلوكوزم. للاستعمال الخارجي على الجلد فقط؛ وليس لعلاج فطر الأظافر وحده، ولا يُستخدم للأطفال دون ١٦ سنة (حسب نشرة البخاخ).",
+  "indicationsEn": "Terbinafine 1% topical spray: treatment of tinea pedis (athlete's foot) and tinea cruris caused by Trichophyton species and Epidermophyton floccosum. For external use on skin only; not for nail fungus by itself and not for children under 16 years (spray label).",
+  "usesSummaryAr": "بخاخ تيربينافين ١٪ الموضعي: علاج سعفة القدم (قدم الرياضي) وسعفة الأرفاغ الناتجة عن أنواع التريكوفايتون والإبيدرموفايتون فلوكوزم. للاستعمال الخارجي على الجلد فقط؛ وليس لعلاج فطر الأظافر وحده، ولا يُستخدم للأطفال دون ١٦ سنة (حسب نشرة البخاخ).",
+  "usesSummaryEn": "Terbinafine 1% topical spray: treatment of tinea pedis (athlete's foot) and tinea cruris caused by Trichophyton species and Epidermophyton floccosum. For external use on skin only; not for nail fungus by itself and not for children under 16 years (spray label).",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -45465,7 +45476,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/6324/smpc/print"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -46827,10 +46839,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "الغلوبولين المناعي البشري ضد التيتانوس، حقن عضلي: وقاية فورية بعد التعرض لإصابات معرضة للتيتانوس عند اللي مش متطعمين كفاية، أو حالة تطعيمهم مش مؤكدة، أو عندهم نقص شديد في إنتاج الأجسام المضادة؛ وعلاج التيتانوس الظاهر سريريًا. يتعطى مع تطعيم التيتانوس النشط إلا لو فيه مانع أو التطعيم الكافي مؤكد.",
+  "indicationsEn": "Human tetanus immunoglobulin, intramuscular: immediate post-exposure prophylaxis after tetanus-prone injuries in patients not adequately vaccinated, whose immunisation status is not known with certainty, or with severe deficiency in antibody production; and therapy of clinically manifest tetanus. Give with active tetanus vaccination unless contraindicated or adequate vaccination is confirmed.",
+  "usesSummaryAr": "الغلوبولين المناعي البشري ضد التيتانوس، حقن عضلي: وقاية فورية بعد التعرض لإصابات معرضة للتيتانوس عند اللي مش متطعمين كفاية، أو حالة تطعيمهم مش مؤكدة، أو عندهم نقص شديد في إنتاج الأجسام المضادة؛ وعلاج التيتانوس الظاهر سريريًا. يتعطى مع تطعيم التيتانوس النشط إلا لو فيه مانع أو التطعيم الكافي مؤكد.",
+  "usesSummaryEn": "Human tetanus immunoglobulin, intramuscular: immediate post-exposure prophylaxis after tetanus-prone injuries in patients not adequately vaccinated, whose immunisation status is not known with certainty, or with severe deficiency in antibody production; and therapy of clinically manifest tetanus. Give with active tetanus vaccination unless contraindicated or adequate vaccination is confirmed.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": false,
@@ -46869,7 +46881,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=393fa198-7e07-4162-bd0a-9d873f1544a9&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://assets.hpra.ie/products/Human/21501/Licence_PA0800-009-002_02052025105450.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -66405,7 +66418,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=95b7dc92-2180-42f1-8699-3c28f609e674",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=95b7dc92-2180-42f1-8699-3c28f609e674"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -68293,7 +68307,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a07ed444-54e4-4d45-b6a1-6ea2f6dedc61&version=4",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a07ed444-54e4-4d45-b6a1-6ea2f6dedc61&version=4"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -70684,7 +70699,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -77634,7 +77650,7 @@
    "rubella"
   ],
   "strength": "0.5ml",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "subcutaneous",
   "pharmaceuticalCategory": "vaccine",
   "therapeuticClass": "oncology_immunology",
@@ -77646,10 +77662,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "دواعي الاستعمال: : Aids in temporary relief of symptoms including sweats, chills, minor aches of muscles and joints, fatigue and headache.",
-  "indicationsEn": ": Aids in temporary relief of symptoms including sweats, chills, minor aches of muscles and joints, fatigue and headache.",
-  "usesSummaryAr": "دواعي الاستعمال: : Aids in temporary relief of symptoms including sweats, chills, minor aches of muscles and joints, fatigue and headache.",
-  "usesSummaryEn": ": Aids in temporary relief of symptoms including sweats, chills, minor aches of muscles and joints, fatigue and headache.",
+  "indicationsAr": "لقاح حي مضعف للحصبة والنكاف والحصبة الألمانية للتحصين النشط ضد التلاتة مع بعض، من عمر 12 شهر (وأصغر من كده بس في ظروف خاصة حسب التوصيات الرسمية)، بالحقن تحت الجلد (أو عضلي لو النشرة المسجلة تسمح). ممنوع نهائيًا في الوريد.",
+  "indicationsEn": "Live attenuated measles, mumps and rubella vaccine for simultaneous active immunisation against measles, mumps and rubella, from 12 months of age (younger only in special circumstances per official recommendations), by subcutaneous injection (intramuscular where the registered leaflet allows). Never intravenous.",
+  "usesSummaryAr": "لقاح حي مضعف للحصبة والنكاف والحصبة الألمانية للتحصين النشط ضد التلاتة مع بعض، من عمر 12 شهر (وأصغر من كده بس في ظروف خاصة حسب التوصيات الرسمية)، بالحقن تحت الجلد (أو عضلي لو النشرة المسجلة تسمح). ممنوع نهائيًا في الوريد.",
+  "usesSummaryEn": "Live attenuated measles, mumps and rubella vaccine for simultaneous active immunisation against measles, mumps and rubella, from 12 months of age (younger only in special circumstances per official recommendations), by subcutaneous injection (intramuscular where the registered leaflet allows). Never intravenous.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -77688,7 +77704,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/2054"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -77723,7 +77740,7 @@
    "rubella"
   ],
   "strength": "5ml",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "subcutaneous",
   "pharmaceuticalCategory": "vaccine",
   "therapeuticClass": "oncology_immunology",
@@ -77777,7 +77794,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/2054"
   ],
   "category": "oncology_immunology",
   "safetyStates": {

@@ -10493,8 +10493,8 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر — أورام دموية نخاعية/فوق الجافية مع التخدير الناحي/البزل النخاعي قد تسبب شللًا طويل الأمد أو دائمًا. خطر نزف متزايد: تُراقب علامات النزف والصفائح (قلة الصفائح المستحثة بالهيبارين) ووظائف الكلى؛ يلزم تعديل الجرعة مع ضعف الكلى الشديد. الحذر مع ارتفاع الضغط غير المنضبط، والجراحة/الإصابة الحديثة، والقرحة أو اضطرابات النزف، ومع مضادات الصفائح/التخثر/الالتهاب غير الستيرويدية. الحمل/الرضاعة بمشورة متخصصة؛ ولا تُستخدم تركيبات الكحول البنزيلي لحديثي الولادة/الخدج.",
-  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
+  "warningsSummaryAr": "تحذير مؤطر — التجمع الدموي حول الحبل الشوكي مع التخدير النصفي أو البزل الشوكي ممكن يسبب شلل طويل المدى أو دائم. ممنوع تمامًا الحقن العضلي. خطر النزيف بيزيد: راقب النزيف والصفيحات (نقص الصفيحات الناتج عن الهيبارين HIT) ووظائف الكلى؛ وتعديل الجرعة في قصور الكلى الشديد. احذر مع الضغط العالي غير المتحكم فيه، والجراحة أو الإصابة الحديثة، والقرحة أو اضطرابات النزيف، ومع أدوية مضادات الصفيحات أو مضادات التجلط أو مضادات الالتهاب غير الستيرويدية. الحمل والرضاعة برأي متخصص؛ والمستحضرات اللي فيها كحول بنزيلي ممنوعة لحديثي الولادة والمبتسرين.",
+  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Never give intramuscularly. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
   "contraindicationsAr": "نزف كبير نشط؛ تاريخ قلة صفائح مناعية مستحثة بالهيبارين خلال آخر 100 يوم أو وجود أجسام مضادة دائرة؛ الحساسية للإينوكسابارين أو الهيبارين أو منتجات الخنزير؛ الحساسية للكحول البنزيلي في التركيبة متعددة الجرعات فقط.",
   "contraindicationsEn": "Active major bleeding; history of immune-mediated heparin-induced thrombocytopenia within the past 100 days or circulating antibodies; hypersensitivity to enoxaparin, heparin or pork products; hypersensitivity to benzyl alcohol for multiple-dose formulation only.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -10520,7 +10520,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e2875df-0f0c-46ec-990f-69108f383f58",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -10528,7 +10529,7 @@
    "breastfeeding": "caution",
    "diabetes": "undeclared",
    "blood_pressure": "caution",
-   "kidneys": "not_safe",
+   "kidneys": "caution",
    "heart": "caution",
    "liver": "caution"
   },
@@ -10576,8 +10577,8 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر — أورام دموية نخاعية/فوق الجافية مع التخدير الناحي/البزل النخاعي قد تسبب شللًا طويل الأمد أو دائمًا. خطر نزف متزايد: تُراقب علامات النزف والصفائح (قلة الصفائح المستحثة بالهيبارين) ووظائف الكلى؛ يلزم تعديل الجرعة مع ضعف الكلى الشديد. الحذر مع ارتفاع الضغط غير المنضبط، والجراحة/الإصابة الحديثة، والقرحة أو اضطرابات النزف، ومع مضادات الصفائح/التخثر/الالتهاب غير الستيرويدية. الحمل/الرضاعة بمشورة متخصصة؛ ولا تُستخدم تركيبات الكحول البنزيلي لحديثي الولادة/الخدج.",
-  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
+  "warningsSummaryAr": "تحذير مؤطر — التجمع الدموي حول الحبل الشوكي مع التخدير النصفي أو البزل الشوكي ممكن يسبب شلل طويل المدى أو دائم. ممنوع تمامًا الحقن العضلي. خطر النزيف بيزيد: راقب النزيف والصفيحات (نقص الصفيحات الناتج عن الهيبارين HIT) ووظائف الكلى؛ وتعديل الجرعة في قصور الكلى الشديد. احذر مع الضغط العالي غير المتحكم فيه، والجراحة أو الإصابة الحديثة، والقرحة أو اضطرابات النزيف، ومع أدوية مضادات الصفيحات أو مضادات التجلط أو مضادات الالتهاب غير الستيرويدية. الحمل والرضاعة برأي متخصص؛ والمستحضرات اللي فيها كحول بنزيلي ممنوعة لحديثي الولادة والمبتسرين.",
+  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Never give intramuscularly. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
   "contraindicationsAr": "نزف كبير نشط؛ تاريخ قلة صفائح مناعية مستحثة بالهيبارين خلال آخر 100 يوم أو وجود أجسام مضادة دائرة؛ الحساسية للإينوكسابارين أو الهيبارين أو منتجات الخنزير؛ الحساسية للكحول البنزيلي في التركيبة متعددة الجرعات فقط.",
   "contraindicationsEn": "Active major bleeding; history of immune-mediated heparin-induced thrombocytopenia within the past 100 days or circulating antibodies; hypersensitivity to enoxaparin, heparin or pork products; hypersensitivity to benzyl alcohol for multiple-dose formulation only.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -10603,7 +10604,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e2875df-0f0c-46ec-990f-69108f383f58",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -10611,7 +10613,7 @@
    "breastfeeding": "caution",
    "diabetes": "undeclared",
    "blood_pressure": "caution",
-   "kidneys": "not_safe",
+   "kidneys": "caution",
    "heart": "caution",
    "liver": "caution"
   },
@@ -10733,8 +10735,8 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر — أورام دموية نخاعية/فوق الجافية مع التخدير الناحي/البزل النخاعي قد تسبب شللًا طويل الأمد أو دائمًا. خطر نزف متزايد: تُراقب علامات النزف والصفائح (قلة الصفائح المستحثة بالهيبارين) ووظائف الكلى؛ يلزم تعديل الجرعة مع ضعف الكلى الشديد. الحذر مع ارتفاع الضغط غير المنضبط، والجراحة/الإصابة الحديثة، والقرحة أو اضطرابات النزف، ومع مضادات الصفائح/التخثر/الالتهاب غير الستيرويدية. الحمل/الرضاعة بمشورة متخصصة؛ ولا تُستخدم تركيبات الكحول البنزيلي لحديثي الولادة/الخدج.",
-  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
+  "warningsSummaryAr": "تحذير مؤطر — التجمع الدموي حول الحبل الشوكي مع التخدير النصفي أو البزل الشوكي ممكن يسبب شلل طويل المدى أو دائم. ممنوع تمامًا الحقن العضلي. خطر النزيف بيزيد: راقب النزيف والصفيحات (نقص الصفيحات الناتج عن الهيبارين HIT) ووظائف الكلى؛ وتعديل الجرعة في قصور الكلى الشديد. احذر مع الضغط العالي غير المتحكم فيه، والجراحة أو الإصابة الحديثة، والقرحة أو اضطرابات النزيف، ومع أدوية مضادات الصفيحات أو مضادات التجلط أو مضادات الالتهاب غير الستيرويدية. الحمل والرضاعة برأي متخصص؛ والمستحضرات اللي فيها كحول بنزيلي ممنوعة لحديثي الولادة والمبتسرين.",
+  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Never give intramuscularly. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
   "contraindicationsAr": "نزف كبير نشط؛ تاريخ قلة صفائح مناعية مستحثة بالهيبارين خلال آخر 100 يوم أو وجود أجسام مضادة دائرة؛ الحساسية للإينوكسابارين أو الهيبارين أو منتجات الخنزير؛ الحساسية للكحول البنزيلي في التركيبة متعددة الجرعات فقط.",
   "contraindicationsEn": "Active major bleeding; history of immune-mediated heparin-induced thrombocytopenia within the past 100 days or circulating antibodies; hypersensitivity to enoxaparin, heparin or pork products; hypersensitivity to benzyl alcohol for multiple-dose formulation only.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -10760,7 +10762,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e2875df-0f0c-46ec-990f-69108f383f58",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -10768,7 +10771,7 @@
    "breastfeeding": "caution",
    "diabetes": "undeclared",
    "blood_pressure": "caution",
-   "kidneys": "not_safe",
+   "kidneys": "caution",
    "heart": "caution",
    "liver": "caution"
   },
@@ -35920,7 +35923,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -44422,7 +44426,7 @@
   ],
   "matchedFdaIngredients": [],
   "strength": "10mg/10ml",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -44443,12 +44447,12 @@
    "diabetes": false,
    "pregnancy": true,
    "lactation": true,
-   "kidney": true,
+   "kidney": false,
    "liver": true,
    "heart": false
   },
-  "warningsSummaryAr": "تثبيط شديد لنقي العظم مع عدوى/نزف؛ والتسرب خارج الوريد يسبب التهاب النسيج الخلوي والوريد وتقشر الأنسجة — يُوقف فورًا ويُعطى الباقي في وريد آخر. قد يحدث إمساك/علوص وسمية عصبية ومتلازمة إفراز ADH غير المناسب وتشنج قصبي (خاصة مع الميتوميسين). تُخفض الجرعة في ضعف الكبد (البيليروبين المباشر >3 مجم/100 مل). سمية للجنين: يُتجنب الحمل؛ ولا تُرضع الأم.",
-  "warningsSummaryEn": "Severe myelosuppression with infection/bleeding; extravasation causes cellulitis, phlebitis and tissue sloughing — stop immediately and give remainder in another vein. Constipation/ileus, neurotoxicity, SIADH and bronchospasm (especially with mitomycin) may occur. Reduce dose in hepatic impairment (direct bilirubin >3 mg/100 mL). Embryo-foetal toxicity: avoid pregnancy; do not breastfeed.",
+  "warningsSummaryAr": "للحقن الوريدي فقط — قاتل لو اتاخد بأي طريقة تانية. ممنوع نهائيًا داخل القناة الشوكية (غالبًا قاتل) أو عضلي أو تحت الجلد. ممكن يعمل تثبيط شديد لنخاع العظم مع عدوى أو نزيف؛ والتسرب بره الوريد يعمل التهاب نسيج خلوي والتهاب وريد وتقشر أنسجة — وقّف فورًا وكمّل الباقي في وريد تاني. ممكن يحصل إمساك أو علوص وسمية عصبية ومتلازمة إفراز ADH غير المناسب وتشنج قصبي (خصوصًا مع الميتوميسين). قلّل الجرعة في ضعف الكبد (البيليروبين المباشر أكتر من 3 مجم/100 مل). سام للجنين: تجنّب الحمل، وممنوع الرضاعة. استعمال متخصص في العلاج الكيميائي فقط.",
+  "warningsSummaryEn": "FOR INTRAVENOUS USE ONLY — FATAL IF GIVEN BY OTHER ROUTES. Never give intrathecally (usually fatal), intramuscularly or subcutaneously. Severe myelosuppression with infection/bleeding; extravasation causes cellulitis, phlebitis and tissue sloughing — stop immediately and give the remainder in another vein. Constipation/ileus, neurotoxicity, SIADH and bronchospasm (especially with mitomycin) may occur. Reduce dose in hepatic impairment (direct bilirubin >3 mg/100 mL). Embryo-foetal toxicity: avoid pregnancy; do not breastfeed. Specialist cytotoxic use only.",
   "contraindicationsAr": "نقص شديد في المحببات/الكريات البيضاء ما لم يكن بسبب المرض المعالج؛ عدوى بكتيرية غير معالجة (تُسيطر على العدوى أولًا)؛ الحساسية للفينبلاستين أو المكونات. لا يُعطى أبدًا داخل القناة الشوكية أو عضليًا أو تحت الجلد.",
   "contraindicationsEn": "Significant granulocytopenia/leucopenia unless due to the disease being treated; untreated bacterial infection (control infection first); hypersensitivity to vinblastine/excipients. Never give intrathecally, intramuscularly or subcutaneously.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -44476,7 +44480,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=f073b58e-56d6-4ac1-acab-bc00e2209d28&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/1422/smpc"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -44484,9 +44489,9 @@
    "breastfeeding": "not_safe",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
-   "kidneys": "caution",
+   "kidneys": "undeclared",
    "heart": "undeclared",
-   "liver": "not_safe"
+   "liver": "caution"
   },
   "safetySubstances": [
    "vinblastine sulphate"
@@ -45515,21 +45520,21 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "مضاد للتخثر مثبط مباشر للثرومبين للبالغين، مثل تقليل خطر السكتة والانصمام الجهازي في الرجفان الأذيني غير الصمامي وعلاج الجلطات الوريدية والوقاية منها، حسب الاستعمال المسجل ووصفة الطبيب.",
-  "indicationsEn": "Direct thrombin inhibitor anticoagulant for adults, e.g. to reduce stroke/systemic embolism risk in non-valvular atrial fibrillation and for treatment/prevention of venous thromboembolism, as prescribed for the registered indication.",
-  "usesSummaryAr": "مضاد للتخثر مثبط مباشر للثرومبين للبالغين، مثل تقليل خطر السكتة والانصمام الجهازي في الرجفان الأذيني غير الصمامي وعلاج الجلطات الوريدية والوقاية منها، حسب الاستعمال المسجل ووصفة الطبيب.",
-  "usesSummaryEn": "Direct thrombin inhibitor anticoagulant for adults, e.g. to reduce stroke/systemic embolism risk in non-valvular atrial fibrillation and for treatment/prevention of venous thromboembolism, as prescribed for the registered indication.",
+  "indicationsAr": "كبسولات مضاد تخثر مثبط مباشر للثرومبين: لدى البالغين لتقليل خطر السكتة/الانصمام الجهازي في الرجفان الأذيني غير الصمامي؛ وعلاج جلطة الأوردة العميقة/الانصمام الرئوي بعد ٥–١٠ أيام من مضاد تخثر بالحقن؛ وتقليل خطر تكرارهما بعد علاج سابق؛ والوقاية منهما بعد جراحة استبدال مفصل الورك — فقط للداعي/التركيز المسجل والمُوصوف. استعمال الأطفال للجلطات الوريدية فقط حيثما هو مسجل خصيصًا.",
+  "indicationsEn": "Direct thrombin inhibitor anticoagulant capsules: in adults, to reduce stroke/systemic embolism risk in non-valvular atrial fibrillation; treatment of deep-vein thrombosis/pulmonary embolism after 5–10 days of parenteral anticoagulant; reduction of recurrence risk of DVT/PE after previous treatment; and prophylaxis of DVT/PE after hip replacement surgery — only for the indication/strength registered and prescribed. Paediatric VTE use only where specifically registered.",
+  "usesSummaryAr": "كبسولات مضاد تخثر مثبط مباشر للثرومبين: لدى البالغين لتقليل خطر السكتة/الانصمام الجهازي في الرجفان الأذيني غير الصمامي؛ وعلاج جلطة الأوردة العميقة/الانصمام الرئوي بعد ٥–١٠ أيام من مضاد تخثر بالحقن؛ وتقليل خطر تكرارهما بعد علاج سابق؛ والوقاية منهما بعد جراحة استبدال مفصل الورك — فقط للداعي/التركيز المسجل والمُوصوف. استعمال الأطفال للجلطات الوريدية فقط حيثما هو مسجل خصيصًا.",
+  "usesSummaryEn": "Direct thrombin inhibitor anticoagulant capsules: in adults, to reduce stroke/systemic embolism risk in non-valvular atrial fibrillation; treatment of deep-vein thrombosis/pulmonary embolism after 5–10 days of parenteral anticoagulant; reduction of recurrence risk of DVT/PE after previous treatment; and prophylaxis of DVT/PE after hip replacement surgery — only for the indication/strength registered and prescribed. Paediatric VTE use only where specifically registered.",
   "warningsFlags": {
-   "highBloodPressure": false,
+   "highBloodPressure": true,
    "diabetes": false,
    "pregnancy": true,
    "lactation": true,
    "kidney": true,
-   "liver": false,
+   "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا أو قاتلًا. لا توقفه مبكرًا دون مشورة طبية — الإيقاف المبكر يزيد خطر الخثار. الورم الدموي الشوكي/فوق الجافية مع التخدير النخاعي/البزل الشوكي قد يسبب شللًا دائمًا. لا يُنصح به مع الصمامات الحيوية أو متلازمة أضداد الفوسفوليبيد ثلاثية الإيجابية. ضعف الكلى يزيد التعرض. اطلب رعاية عاجلة عند نزيف غير معتاد أو دم بالبول/البراز/القيء أو صداع شديد أو سقوط/إصابة رأس. الحمل/الرضاعة: مشورة مختص؛ ولا يُنصح بالرضاعة أثناء العلاج.",
-  "warningsSummaryEn": "Can cause serious or fatal bleeding. Do not stop early without medical advice — premature discontinuation increases thrombotic risk. Spinal/epidural haematoma with neuraxial anaesthesia/spinal puncture can cause permanent paralysis. Not recommended with bioprosthetic valves or triple-positive antiphospholipid syndrome. Kidney impairment increases exposure. Seek urgent care for unusual bleeding, blood in urine/stool/vomit, severe headache or fall/head injury. Pregnancy/breastfeeding: specialist advice; breastfeeding is not recommended during treatment.",
+  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا أو قاتلًا. لا توقفه مبكرًا دون مشورة طبية — الإيقاف المبكر يزيد خطر الخثار. الورم الدموي الشوكي/فوق الجافية مع التخدير النخاعي/البزل الشوكي قد يسبب شللًا دائمًا. لا يُنصح به مع الصمامات الحيوية أو متلازمة أضداد الفوسفوليبيد ثلاثية الإيجابية. ضعف الكلى يزيد التعرض. اطلب رعاية عاجلة عند نزيف غير معتاد أو دم بالبول/البراز/القيء أو صداع شديد أو سقوط/إصابة رأس. الحمل/الرضاعة: مشورة مختص؛ ولا يُنصح بالرضاعة أثناء العلاج. الحذر في ارتفاع الضغط (خطر النزيف) وأمراض الكبد؛ القصور الكبدي الشديد/مرض الكبد المتوقع تأثيره على البقاء مانع استعمال في النشرة الأوروبية — يلزم تقييم مختص.",
+  "warningsSummaryEn": "Can cause serious or fatal bleeding. Do not stop early without medical advice — premature discontinuation increases thrombotic risk. Spinal/epidural haematoma with neuraxial anaesthesia/spinal puncture can cause permanent paralysis. Not recommended with bioprosthetic valves or triple-positive antiphospholipid syndrome. Kidney impairment increases exposure. Seek urgent care for unusual bleeding, blood in urine/stool/vomit, severe headache or fall/head injury. Pregnancy/breastfeeding: specialist advice; breastfeeding is not recommended during treatment. Caution in hypertension (bleeding risk) and liver disease; severe hepatic impairment/hepatic disease expected to impact survival is a contraindication in EU labelling — specialist assessment required.",
   "contraindicationsAr": "يُمنع عند نزيف مرضي نشط، أو تاريخ حساسية خطيرة للدابيغاتران/إتيكسيلات الدابيغاتران أو المكونات، أو صمام قلب اصطناعي ميكانيكي.",
   "contraindicationsEn": "Do not use with active pathological bleeding, history of serious hypersensitivity to dabigatran/dabigatran etexilate or ingredients, or a mechanical prosthetic heart valve.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -45563,17 +45568,18 @@
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/022512Orig1s049lbl.pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022512s049lbl.pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
    "pregnancy": "caution",
    "breastfeeding": "not_safe",
    "diabetes": "undeclared",
-   "blood_pressure": "undeclared",
+   "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
-   "liver": "undeclared"
+   "liver": "caution"
   },
   "safetySubstances": [
    "dabigatran etexilate"
@@ -45611,16 +45617,16 @@
   "usesSummaryAr": "كبسولات إتيكسيلات الدابيغاتران مضاد تخثر مثبط مباشر للثرومبين يُستخدم، حسب القوة والنشرة المسجلة، لتقليل خطر السكتة/الانصمام الجهازي في الرجفان الأذيني غير الصمامي ولعلاج/منع الانصمام الخثاري الوريدي في حالات بالغين محددة. الجرعة تعتمد على الداعي ووظيفة الكلى — اتبع الوصفة بدقة.",
   "usesSummaryEn": "Dabigatran etexilate capsules are a direct thrombin inhibitor anticoagulant used, per strength and registered leaflet, to reduce stroke/systemic embolism risk in non-valvular atrial fibrillation and to treat/prevent venous thromboembolism in specified adult situations. Dose depends on indication and kidney function — follow the prescription exactly.",
   "warningsFlags": {
-   "highBloodPressure": false,
+   "highBloodPressure": true,
    "diabetes": false,
    "pregnancy": true,
    "lactation": true,
    "kidney": true,
-   "liver": false,
+   "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا أو قاتلًا. لا توقفه مبكرًا دون مشورة طبية — الإيقاف المبكر يزيد خطر الخثار. الورم الدموي الشوكي/فوق الجافية مع التخدير النخاعي/البزل الشوكي قد يسبب شللًا دائمًا. لا يُنصح به مع الصمامات الحيوية أو متلازمة أضداد الفوسفوليبيد ثلاثية الإيجابية. ضعف الكلى يزيد التعرض. اطلب رعاية عاجلة عند نزيف غير معتاد أو دم بالبول/البراز/القيء أو صداع شديد أو سقوط/إصابة رأس. الحمل/الرضاعة: مشورة مختص؛ ولا يُنصح بالرضاعة أثناء العلاج.",
-  "warningsSummaryEn": "Can cause serious or fatal bleeding. Do not stop early without medical advice — premature discontinuation increases thrombotic risk. Spinal/epidural haematoma with neuraxial anaesthesia/spinal puncture can cause permanent paralysis. Not recommended with bioprosthetic valves or triple-positive antiphospholipid syndrome. Kidney impairment increases exposure. Seek urgent care for unusual bleeding, blood in urine/stool/vomit, severe headache or fall/head injury. Pregnancy/breastfeeding: specialist advice; breastfeeding is not recommended during treatment.",
+  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا أو قاتلًا. لا توقفه مبكرًا دون مشورة طبية — الإيقاف المبكر يزيد خطر الخثار. الورم الدموي الشوكي/فوق الجافية مع التخدير النخاعي/البزل الشوكي قد يسبب شللًا دائمًا. لا يُنصح به مع الصمامات الحيوية أو متلازمة أضداد الفوسفوليبيد ثلاثية الإيجابية. ضعف الكلى يزيد التعرض. اطلب رعاية عاجلة عند نزيف غير معتاد أو دم بالبول/البراز/القيء أو صداع شديد أو سقوط/إصابة رأس. الحمل/الرضاعة: مشورة مختص؛ ولا يُنصح بالرضاعة أثناء العلاج. الحذر في ارتفاع الضغط (خطر النزيف) وأمراض الكبد؛ القصور الكبدي الشديد/مرض الكبد المتوقع تأثيره على البقاء مانع استعمال في النشرة الأوروبية — يلزم تقييم مختص.",
+  "warningsSummaryEn": "Can cause serious or fatal bleeding. Do not stop early without medical advice — premature discontinuation increases thrombotic risk. Spinal/epidural haematoma with neuraxial anaesthesia/spinal puncture can cause permanent paralysis. Not recommended with bioprosthetic valves or triple-positive antiphospholipid syndrome. Kidney impairment increases exposure. Seek urgent care for unusual bleeding, blood in urine/stool/vomit, severe headache or fall/head injury. Pregnancy/breastfeeding: specialist advice; breastfeeding is not recommended during treatment. Caution in hypertension (bleeding risk) and liver disease; severe hepatic impairment/hepatic disease expected to impact survival is a contraindication in EU labelling — specialist assessment required.",
   "contraindicationsAr": "يُمنع عند نزيف مرضي نشط، أو تاريخ حساسية خطيرة للدابيغاتران/إتيكسيلات الدابيغاتران أو المكونات، أو صمام قلب اصطناعي ميكانيكي.",
   "contraindicationsEn": "Do not use with active pathological bleeding, history of serious hypersensitivity to dabigatran/dabigatran etexilate or ingredients, or a mechanical prosthetic heart valve.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -45654,17 +45660,18 @@
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/022512Orig1s049lbl.pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022512s049lbl.pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
    "pregnancy": "caution",
    "breastfeeding": "not_safe",
    "diabetes": "undeclared",
-   "blood_pressure": "undeclared",
+   "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
-   "liver": "undeclared"
+   "liver": "caution"
   },
   "safetySubstances": [
    "dabigatran etexilate"
@@ -55660,7 +55667,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -57090,7 +57098,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -63029,7 +63038,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35"
   ],
   "category": "antibiotics",
   "safetyStates": {
@@ -64246,7 +64256,7 @@
   ],
   "strength": "400mg/16ml",
   "dosageForm": "infusion",
-  "route": "parenteral_iv_im",
+  "route": "intravenous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "1",
@@ -64299,7 +64309,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=939b5d1f-9fb2-4499-80ef-0607aa6b114e&type=pdf&name=939b5d1f-9fb2-4499-80ef-0607aa6b114e",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=939b5d1f-9fb2-4499-80ef-0607aa6b114e"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -68993,7 +69004,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -69076,7 +69088,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -69161,7 +69174,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {

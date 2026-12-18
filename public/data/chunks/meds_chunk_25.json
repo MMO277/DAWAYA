@@ -30241,10 +30241,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "أزاسيتيدين للحقن تحت الجلد أو وريدي (مش عضلي)، وبإشراف متخصص: لعلاج أنواع محددة من متلازمة خلل التنسج النقوي — أنيميا مقاومة أو أنيميا مقاومة مع أرومات حديدية حلقية (لو معاها نقص عدلات/صفائح أو احتياج نقل دم)، وأنيميا مقاومة مع زيادة أرومات، وأنيميا مقاومة مع زيادة أرومات في تحول، وسرطان دم وحيدات نقوي مزمن.",
-  "indicationsEn": "Azacitidine for injection, subcutaneous or intravenous use (not intramuscular), specialist use: treatment of FAB myelodysplastic syndrome subtypes — refractory anaemia or refractory anaemia with ringed sideroblasts (if with neutropenia/thrombocytopenia or transfusion need), refractory anaemia with excess blasts, refractory anaemia with excess blasts in transformation, and chronic myelomonocytic leukaemia.",
-  "usesSummaryAr": "أزاسيتيدين للحقن تحت الجلد أو وريدي (مش عضلي)، وبإشراف متخصص: لعلاج أنواع محددة من متلازمة خلل التنسج النقوي — أنيميا مقاومة أو أنيميا مقاومة مع أرومات حديدية حلقية (لو معاها نقص عدلات/صفائح أو احتياج نقل دم)، وأنيميا مقاومة مع زيادة أرومات، وأنيميا مقاومة مع زيادة أرومات في تحول، وسرطان دم وحيدات نقوي مزمن.",
-  "usesSummaryEn": "Azacitidine for injection, subcutaneous or intravenous use (not intramuscular), specialist use: treatment of FAB myelodysplastic syndrome subtypes — refractory anaemia or refractory anaemia with ringed sideroblasts (if with neutropenia/thrombocytopenia or transfusion need), refractory anaemia with excess blasts, refractory anaemia with excess blasts in transformation, and chronic myelomonocytic leukaemia.",
+  "indicationsAr": "أزاسيتيدين للحقن، تحت الجلد أو وريدي (مش عضلي)، وباستخدام متخصص: علاج البالغين بأنواع متلازمة خلل التنسج النخاعي حسب تصنيف FAB — أنيميا مقاومة للعلاج أو أنيميا مقاومة مع أرومات حديدية حلقية (لو معاها نقص نيوتروفيلات أو صفيحات أو احتياج لنقل دم)، وأنيميا مقاومة مع زيادة الأرومات، وأنيميا مقاومة مع زيادة الأرومات في مرحلة التحول، ولوكيميا نخاعية وحيدية مزمنة؛ وعلاج الأطفال من عمر شهر فأكبر بلوكيميا نخاعية وحيدية يافعة (JMML) لسه متشخصة. ممنوع استبداله بالأزاسيتيدين اللي بيتاخد بالفم.",
+  "indicationsEn": "Azacitidine for injection, subcutaneous or intravenous use (not intramuscular), specialist use: treatment of adults with FAB myelodysplastic syndrome subtypes — refractory anaemia or refractory anaemia with ringed sideroblasts (if with neutropenia/thrombocytopenia or transfusion need), refractory anaemia with excess blasts, refractory anaemia with excess blasts in transformation, and chronic myelomonocytic leukaemia; and treatment of paediatric patients aged 1 month and older with newly diagnosed juvenile myelomonocytic leukaemia (JMML). Do not substitute for oral azacitidine.",
+  "usesSummaryAr": "أزاسيتيدين للحقن، تحت الجلد أو وريدي (مش عضلي)، وباستخدام متخصص: علاج البالغين بأنواع متلازمة خلل التنسج النخاعي حسب تصنيف FAB — أنيميا مقاومة للعلاج أو أنيميا مقاومة مع أرومات حديدية حلقية (لو معاها نقص نيوتروفيلات أو صفيحات أو احتياج لنقل دم)، وأنيميا مقاومة مع زيادة الأرومات، وأنيميا مقاومة مع زيادة الأرومات في مرحلة التحول، ولوكيميا نخاعية وحيدية مزمنة؛ وعلاج الأطفال من عمر شهر فأكبر بلوكيميا نخاعية وحيدية يافعة (JMML) لسه متشخصة. ممنوع استبداله بالأزاسيتيدين اللي بيتاخد بالفم.",
+  "usesSummaryEn": "Azacitidine for injection, subcutaneous or intravenous use (not intramuscular), specialist use: treatment of adults with FAB myelodysplastic syndrome subtypes — refractory anaemia or refractory anaemia with ringed sideroblasts (if with neutropenia/thrombocytopenia or transfusion need), refractory anaemia with excess blasts, refractory anaemia with excess blasts in transformation, and chronic myelomonocytic leukaemia; and treatment of paediatric patients aged 1 month and older with newly diagnosed juvenile myelomonocytic leukaemia (JMML). Do not substitute for oral azacitidine.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -30254,8 +30254,8 @@
    "liver": true,
    "heart": false
   },
-  "warningsSummaryAr": "ممكن تحصل أنيميا ونقص عدلات وصفائح — تابع صورة الدم كتير وخلي بالك من العدوى والنزيف. خطر سمية الكبد أعلى لو فيه ضعف كبد شديد من قبل؛ وتابع مشاكل الكلى للسمية. متلازمة تحلل الورم ممكن تبقى خطيرة أو قاتلة. ممكن يضر الجنين: تجنبي الحمل أثناء العلاج، والرجالة ما يخلفوش أثناء العلاج حسب النشرة؛ والرضاعة تتوقف/تتقرر حسب النشرة. تفاعلات مكان الحقن شائعة مع الحقن تحت الجلد.",
-  "warningsSummaryEn": "Anaemia, neutropenia and thrombocytopenia can occur — monitor complete blood counts frequently and watch for infection/bleeding. Hepatotoxicity risk is higher with severe pre-existing hepatic impairment; monitor renal impairment for toxicity. Tumour lysis syndrome can be serious/fatal. Can cause foetal harm: avoid pregnancy during treatment and men should not father a child during treatment per label; discontinue breastfeeding/nursing decision per label. Injection-site reactions common with SC use.",
+  "warningsSummaryAr": "ممنوع استبدال الأزاسيتيدين الحقن بالأزاسيتيدين اللي بيتاخد بالفم — الاستخدامات والجرعات مختلفة. ممكن تحصل أنيميا ونقص نيوتروفيلات وقلة صفيحات — راقب صورة الدم كتير وخلي بالك من العدوى والنزيف. خطر سمية الكبد أعلى مع قصور الكبد الشديد الموجود من قبل؛ وراقب قصور الكلى لعلامات السمية. متلازمة تحلل الورم ممكن تكون خطيرة أو مميتة. ممكن يضر الجنين: تجنب الحمل أثناء العلاج، والرجالة ما يخلفوش أثناء العلاج حسب النشرة؛ وقرار وقف الرضاعة حسب النشرة. تفاعلات مكان الحقن شائعة مع الحقن تحت الجلد.",
+  "warningsSummaryEn": "Do not substitute injectable azacitidine for oral azacitidine — indications and dosing differ. Anaemia, neutropenia and thrombocytopenia can occur — monitor complete blood counts frequently and watch for infection/bleeding. Hepatotoxicity risk is higher with severe pre-existing hepatic impairment; monitor renal impairment for toxicity. Tumour lysis syndrome can be serious/fatal. Can cause foetal harm: avoid pregnancy during treatment and men should not father a child during treatment per label; discontinue breastfeeding/nursing decision per label. Injection-site reactions common with SC use.",
   "contraindicationsAr": "أورام كبد خبيثة متقدمة؛ حساسية معروفة من الأزاسيتيدين أو المانيتول.",
   "contraindicationsEn": "Advanced malignant hepatic tumours; known hypersensitivity to azacitidine or mannitol.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -30283,7 +30283,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/050794s036lbl.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -46349,7 +46350,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761145s025lbl.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -56331,7 +56333,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=2a2238e9-4b5d-c56d-8663-dd354ff9ae0c&type=pdf"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -66168,15 +66171,15 @@
   "usesSummaryEn": "Human hepatitis B immunoglobulin 180 IU/ml, solution for intramuscular injection: prevention of hepatitis B re-infection after liver transplantation for hepatitis B-induced liver failure; immunoprophylaxis after accidental exposure to HBsAg-positive material in non-immunised subjects, in haemodialysis patients until vaccination takes effect, in newborns of HBsAg-carrier mothers, and in vaccine non-responders needing continued protection. It does not replace hepatitis B vaccination.",
   "warningsFlags": {
    "highBloodPressure": true,
-   "diabetes": false,
+   "diabetes": true,
    "pregnancy": true,
    "lactation": true,
-   "kidney": true,
-   "liver": true,
-   "heart": false
+   "kidney": false,
+   "liver": false,
+   "heart": true
   },
-  "warningsSummaryAr": "عضلي فقط — يجب التأكد من عدم الحقن داخل وعاء دموي (خطر صدمة)؛ وتُقسَّم الأحجام الكبيرة على مواضع مختلفة. قد تحدث تفاعلات تحسسية/تأقية وانخفاض ضغط، بما فيه مع نقص IgA؛ تُراقب الحالة بعد الحقن. منتج من بلازما بشرية: تنطبق احتياطات العوامل المنقولة وتتبع التشغيلة. قد يتداخل مع الاستجابة للقاحات الحية الموهّنة. الحمل/الرضاعة: لا يُستعمل إلا عند الحاجة الواضحة حسب النشرة/رأي الاختصاصي (وقاية حديث الولادة دواعي استعمال مسجلة).",
-  "warningsSummaryEn": "IM only — ensure not injected into a blood vessel (shock risk); divide large volumes between sites. Allergic/anaphylactic reactions and fall in blood pressure can occur, including in IgA deficiency; observe after injection. Human-plasma product: transmissible-agent precautions and batch traceability apply. May interfere with live-attenuated vaccine responses. Pregnancy/breastfeeding: use only if clearly needed per label/specialist advice (newborn prophylaxis is a labelled indication).",
+  "warningsSummaryAr": "حقن عضلي بس — اتأكد إنه مش داخل وعاء دموي (خطر صدمة)؛ وقسّم الكميات الكبيرة على أكتر من مكان. ممكن تحصل حساسية أو حساسية مفرطة وانخفاض ضغط، حتى مع نقص IgA؛ راقب المريض بعد الحقن. الجلطات: اتسجلت أحداث شريانية ووريدية مع الجلوبيولينات المناعية منها جلطة قلب وسكتة وجلطة وريد عميق وجلطة رئوية — اتأكد من الترطيب الكافي واحذر مع الضغط العالي والسكر وتاريخ أمراض الأوعية أو الجلطات ولزوجة الدم العالية وقلة الحركة الطويلة؛ واطلب رعاية عاجلة مع ضيق نفس أو ألم وتورم في طرف أو ضعف مفاجئ أو ألم صدر. منتج من بلازما بشرية: احتياطات العوامل المعدية وتتبع رقم التشغيلة مطلوبين. ممكن يتداخل مع استجابة اللقاحات الحية ومع تحاليل الأجسام المضادة. الحمل والرضاعة: بحذر أو لو لازم فعلًا حسب النشرة ورأي المتخصص (وقاية حديثي الولادة استخدام مسجل).",
+  "warningsSummaryEn": "IM only — ensure not injected into a blood vessel (shock risk); divide large volumes between sites. Allergic/anaphylactic reactions and fall in blood pressure can occur, including in IgA deficiency; observe after injection. Thromboembolism: arterial and venous events incl. myocardial infarction, stroke, deep-vein thrombosis and pulmonary embolism are associated with immunoglobulins — ensure hydration and caution with hypertension, diabetes, vascular/thrombotic history, hyperviscosity or prolonged immobilisation; seek urgent care for breathlessness, limb pain/swelling, focal weakness or chest pain. Human-plasma product: transmissible-agent precautions and batch traceability apply. May interfere with live-attenuated vaccine responses and serological testing. Pregnancy/breastfeeding: use only with caution/if clearly needed per label/specialist advice (newborn prophylaxis is a labelled indication).",
   "contraindicationsAr": "الحساسية للغلوبولينات المناعية البشرية أو السواغات، خاصة مع وجود أجسام مضادة ضد IgA. يُمنع الإعطاء العضلي في نقص الصفيحات الشديد أو اضطرابات الإرقاء الأخرى. لا فائدة منه لدى حاملي مستضد HBsAg.",
   "contraindicationsEn": "Hypersensitivity to human immunoglobulins or excipients, especially with antibodies against IgA. Intramuscular administration is contraindicated in severe thrombocytopenia or other haemostasis disorders. No benefit in HBsAg carriers.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -66204,17 +66207,18 @@
     "url": "https://english.zorginstituutnederland.nl/site/binaries/site-content/collections/documents/2024/12/03/gvs-advice-hepatitis-b-immunoglobulin-uman-big-for-the-prevention-of-hepatitis-b-virus-infection-or-re-infection/gvs-advice-hepatitis-b-immunoglobulin-uman-big-for-the-prevention-of-hepatitis-b-virus-infection-or-re-infection.pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/5541/smpc"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
    "pregnancy": "caution",
    "breastfeeding": "caution",
-   "diabetes": "undeclared",
+   "diabetes": "caution",
    "blood_pressure": "caution",
-   "kidneys": "caution",
-   "heart": "undeclared",
-   "liver": "caution"
+   "kidneys": "undeclared",
+   "heart": "caution",
+   "liver": "undeclared"
   },
   "safetySubstances": [
    "hepatitis b immunoglobulin"

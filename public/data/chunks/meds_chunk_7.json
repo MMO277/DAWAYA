@@ -52455,10 +52455,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "نيفوبام 20 ملغ/2 مل محلول للحقن (مسكّن مركزي غير أفيوني): علاج عرضي للألم الحاد، خاصة ألم ما بعد العمليات، لدى البالغين/المراهقين فوق 15 سنة. حقن عضلي عميق أو تسريب وريدي بطيء (أكثر من 15 دقيقة والمريض مستلقٍ)؛ وليس للألم المزمن.",
-  "indicationsEn": "Nefopam 20 mg/2 ml solution for injection (central non-opioid analgesic): symptomatic treatment of acute pain, particularly post-operative pain, in adults/adolescents over 15 years. Deep IM injection or slow IV infusion (over >15 minutes, patient supine); not for chronic pain.",
-  "usesSummaryAr": "نيفوبام 20 ملغ/2 مل محلول للحقن (مسكّن مركزي غير أفيوني): علاج عرضي للألم الحاد، خاصة ألم ما بعد العمليات، لدى البالغين/المراهقين فوق 15 سنة. حقن عضلي عميق أو تسريب وريدي بطيء (أكثر من 15 دقيقة والمريض مستلقٍ)؛ وليس للألم المزمن.",
-  "usesSummaryEn": "Nefopam 20 mg/2 ml solution for injection (central non-opioid analgesic): symptomatic treatment of acute pain, particularly post-operative pain, in adults/adolescents over 15 years. Deep IM injection or slow IV infusion (over >15 minutes, patient supine); not for chronic pain.",
+  "indicationsAr": "نيفوبام 20 مجم/2 مل محلول للحقن (مسكن مركزي مش أفيوني): علاج عرضي للألم الحاد، خصوصًا ألم ما بعد العمليات، للبالغين والمراهقين من 15 سنة. حقن عضلي عميق أو تسريب وريدي بطيء (أكتر من 15 دقيقة والمريض نايم على ضهره)؛ مش للألم المزمن.",
+  "indicationsEn": "Nefopam 20 mg/2 ml solution for injection (central non-opioid analgesic): symptomatic treatment of acute pain, particularly post-operative pain, in adults and adolescents from 15 years. Deep IM injection or slow IV infusion (over >15 minutes, patient supine); not for chronic pain.",
+  "usesSummaryAr": "نيفوبام 20 مجم/2 مل محلول للحقن (مسكن مركزي مش أفيوني): علاج عرضي للألم الحاد، خصوصًا ألم ما بعد العمليات، للبالغين والمراهقين من 15 سنة. حقن عضلي عميق أو تسريب وريدي بطيء (أكتر من 15 دقيقة والمريض نايم على ضهره)؛ مش للألم المزمن.",
+  "usesSummaryEn": "Nefopam 20 mg/2 ml solution for injection (central non-opioid analgesic): symptomatic treatment of acute pain, particularly post-operative pain, in adults and adolescents from 15 years. Deep IM injection or slow IV infusion (over >15 minutes, patient supine); not for chronic pain.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": false,
@@ -52495,7 +52495,8 @@
     "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62580656/extrait",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://base-donnees-publique.medicaments.gouv.fr/medicament/62580656/extrait"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -62005,7 +62006,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -80606,7 +80608,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35"
   ],
   "category": "antibiotics",
   "safetyStates": {
@@ -81655,8 +81658,8 @@
   },
   "warningsSummaryAr": "مخاطر مؤطرة: الإدمان/الإساءة/سوء الاستعمال وتثبيط تنفس مهدد للحياة، خاصة عند البدء/زيادة الجرعة؛ وتهدئة عميقة وغيبوبة ووفاة مع البنزوديازيبينات/مثبطات الجهاز العصبي الأخرى بما فيها الكحول. الجمع مع MAOI قد يسبب غيبوبة وتثبيط تنفس شديد وزرقة وهبوط ضغط. يتراكم مستقلب نوربيثيدين في ضعف الكلى ومع الجرعات المتكررة مسببًا رعشة/تشنجات — يُتجنب الاستعمال المطول وتُخفض الجرعة في ضعف الكلى/الكبد ولدى المسنين. هبوط ضغط ومتلازمة سيروتونين مع الأدوية السيروتونينية وتثبيط تنفس/انسحاب لدى حديثي الولادة مع الاستعمال في الولادة/الحمل؛ ويُفرز في اللبن.",
   "warningsSummaryEn": "Boxed-class risks: addiction/abuse/misuse and life-threatening respiratory depression, especially on initiation/dose increase; profound sedation, coma and death with benzodiazepines/other CNS depressants including alcohol. MAOI combination can cause coma, severe respiratory depression, cyanosis and hypotension. Norpethidine metabolite accumulates in renal impairment and with repeated doses, causing tremor/seizures — avoid prolonged use and reduce dose in renal/hepatic impairment and in the elderly. Hypotension, serotonin syndrome with serotonergic drugs, neonatal respiratory depression/withdrawal with use in labour/pregnancy; excreted in milk.",
-  "contraindicationsAr": "الحساسية للبيثيدين أو المكونات؛ تثبيط تنفس مهم؛ ربو قصبي حاد/شديد في مكان غير مراقب أو دون معدات إنعاش؛ انسداد معدي معوي معروف/مشتبه بما فيه العلوص الشللي؛ مثبطات أكسيداز أحادي الأمين (MAOI) المصاحبة أو خلال 14 يومًا منها.",
-  "contraindicationsEn": "Hypersensitivity to pethidine/excipients; significant respiratory depression; acute/severe bronchial asthma in an unmonitored setting or without resuscitative equipment; known/suspected gastrointestinal obstruction including paralytic ileus; concomitant monoamine oxidase inhibitors (MAOIs) or within 14 days of an MAOI.",
+  "contraindicationsAr": "حساسية للبيثيدين أو مكوناته؛ تثبيط تنفس شديد أو مرض انسدادي شديد في الشعب الهوائية أو ربو حاد؛ قصور كلى شديد؛ قصور كبد شديد؛ استخدام مثبطات أكسيداز أحادي الأمين (منها الموكلوبيميد ومثبطات MAO-B زي السيليجيلين والراساجيلين) أو خلال 14 يوم من وقفها؛ والمرضى اللي بياخدوا ريتونافير. تجنبه في التسمم الكحولي الحاد، والهذيان الارتعاشي، وارتفاع ضغط داخل الجمجمة، وحالات التشنج زي الحالة الصرعية، وانسداد الجهاز الهضمي المعروف أو المشتبه منه الشلل المعوي.",
+  "contraindicationsEn": "Hypersensitivity to pethidine/excipients; severe respiratory depression, severe obstructive airways disease or acute asthma; severe renal impairment; severe hepatic impairment; concomitant monoamine oxidase inhibitors (including moclobemide and MAO-B inhibitors selegiline/rasagiline) or within 14 days of an MAOI; patients receiving ritonavir. Avoid in acute alcoholism, delirium tremens, raised intracranial pressure, convulsive states such as status epilepticus, and known/suspected gastrointestinal obstruction including paralytic ileus.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -81682,7 +81685,8 @@
     "url": "https://www.medicines.org.uk/emc/product/8941/smpc",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/8941/smpc"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -81692,7 +81696,7 @@
    "blood_pressure": "caution",
    "kidneys": "not_safe",
    "heart": "caution",
-   "liver": "caution"
+   "liver": "not_safe"
   },
   "safetySubstances": [
    "pethidine"
@@ -83685,8 +83689,8 @@
   },
   "warningsSummaryAr": "مخاطر مؤطرة: الإدمان/الإساءة/سوء الاستعمال وتثبيط تنفس مهدد للحياة، خاصة عند البدء/زيادة الجرعة؛ وتهدئة عميقة وغيبوبة ووفاة مع البنزوديازيبينات/مثبطات الجهاز العصبي الأخرى بما فيها الكحول. الجمع مع MAOI قد يسبب غيبوبة وتثبيط تنفس شديد وزرقة وهبوط ضغط. يتراكم مستقلب نوربيثيدين في ضعف الكلى ومع الجرعات المتكررة مسببًا رعشة/تشنجات — يُتجنب الاستعمال المطول وتُخفض الجرعة في ضعف الكلى/الكبد ولدى المسنين. هبوط ضغط ومتلازمة سيروتونين مع الأدوية السيروتونينية وتثبيط تنفس/انسحاب لدى حديثي الولادة مع الاستعمال في الولادة/الحمل؛ ويُفرز في اللبن.",
   "warningsSummaryEn": "Boxed-class risks: addiction/abuse/misuse and life-threatening respiratory depression, especially on initiation/dose increase; profound sedation, coma and death with benzodiazepines/other CNS depressants including alcohol. MAOI combination can cause coma, severe respiratory depression, cyanosis and hypotension. Norpethidine metabolite accumulates in renal impairment and with repeated doses, causing tremor/seizures — avoid prolonged use and reduce dose in renal/hepatic impairment and in the elderly. Hypotension, serotonin syndrome with serotonergic drugs, neonatal respiratory depression/withdrawal with use in labour/pregnancy; excreted in milk.",
-  "contraindicationsAr": "الحساسية للبيثيدين أو المكونات؛ تثبيط تنفس مهم؛ ربو قصبي حاد/شديد في مكان غير مراقب أو دون معدات إنعاش؛ انسداد معدي معوي معروف/مشتبه بما فيه العلوص الشللي؛ مثبطات أكسيداز أحادي الأمين (MAOI) المصاحبة أو خلال 14 يومًا منها.",
-  "contraindicationsEn": "Hypersensitivity to pethidine/excipients; significant respiratory depression; acute/severe bronchial asthma in an unmonitored setting or without resuscitative equipment; known/suspected gastrointestinal obstruction including paralytic ileus; concomitant monoamine oxidase inhibitors (MAOIs) or within 14 days of an MAOI.",
+  "contraindicationsAr": "حساسية للبيثيدين أو مكوناته؛ تثبيط تنفس شديد أو مرض انسدادي شديد في الشعب الهوائية أو ربو حاد؛ قصور كلى شديد؛ قصور كبد شديد؛ استخدام مثبطات أكسيداز أحادي الأمين (منها الموكلوبيميد ومثبطات MAO-B زي السيليجيلين والراساجيلين) أو خلال 14 يوم من وقفها؛ والمرضى اللي بياخدوا ريتونافير. تجنبه في التسمم الكحولي الحاد، والهذيان الارتعاشي، وارتفاع ضغط داخل الجمجمة، وحالات التشنج زي الحالة الصرعية، وانسداد الجهاز الهضمي المعروف أو المشتبه منه الشلل المعوي.",
+  "contraindicationsEn": "Hypersensitivity to pethidine/excipients; severe respiratory depression, severe obstructive airways disease or acute asthma; severe renal impairment; severe hepatic impairment; concomitant monoamine oxidase inhibitors (including moclobemide and MAO-B inhibitors selegiline/rasagiline) or within 14 days of an MAOI; patients receiving ritonavir. Avoid in acute alcoholism, delirium tremens, raised intracranial pressure, convulsive states such as status epilepticus, and known/suspected gastrointestinal obstruction including paralytic ileus.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -83712,7 +83716,8 @@
     "url": "https://www.medicines.org.uk/emc/product/8941/smpc",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/8941/smpc"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -83722,7 +83727,7 @@
    "blood_pressure": "caution",
    "kidneys": "not_safe",
    "heart": "caution",
-   "liver": "caution"
+   "liver": "not_safe"
   },
   "safetySubstances": [
    "pethidine"

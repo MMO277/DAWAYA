@@ -2486,7 +2486,7 @@
   "matchedFdaIngredients": [],
   "strength": "0.025mg/0.5ml",
   "dosageForm": "vial_iv_im",
-  "route": "intramuscular",
+  "route": "subcutaneous_intramuscular",
   "pharmaceuticalCategory": "vaccine",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "1",
@@ -2510,8 +2510,8 @@
    "liver": false,
    "heart": false
   },
-  "warningsSummaryAr": "حقن عضلي؛ أبدًا داخل الوعاء؛ لا تخلطه في نفس السرنجة مع لقاحات أخرى. احذر مع قلة الصفيحات/اضطرابات النزيف. تثبيط المناعة قد يقلل الاستجابة. الحمل: بيانات محدودة، لا يُنصح به إلا إذا لزم بوضوح بعد تقييم الخطر/الفائدة (خطر تعرض عالٍ). الرضاعة: الإفراز غير معروف، احذر/فقط إذا لزم بوضوح. يجب توفر علاج الحساسية المفرطة؛ قد يحدث ألم/احمرار موضعي وحمى وصداع/توعك. اتبع توصيات الجرعة المنشطة عند استمرار الخطر.",
-  "warningsSummaryEn": "Intramuscular injection; never intravascular; do not mix in same syringe with other vaccines. Caution thrombocytopenia/bleeding disorders. Immunosuppression may reduce response. Pregnancy: limited data, not recommended unless clearly needed after risk-benefit assessment (high exposure risk). Breastfeeding: unknown excretion, use caution/only if clearly needed. Anaphylaxis treatment must be available; local pain/redness, fever, headache/malaise may occur. Follow booster recommendations for continued risk.",
+  "warningsSummaryAr": "الأفضل الحقن في العضل، وممكن تحت الجلد؛ ممنوع تمامًا داخل الوعاء الدموي، وممنوع خلطه في نفس السرنجة مع لقاحات تانية. احذر مع قلة الصفيحات أو اضطرابات النزيف (واستخدم تحت الجلد لو النشرة بتقول كده). ضعف المناعة ممكن يقلل الاستجابة. الحمل: البيانات محدودة، ومش منصوح بيه إلا لو لازم فعلًا بعد تقييم الفايدة والخطر (خطر تعرض عالي). الرضاعة: مش معروف بيطلع في اللبن ولا لأ، فاستخدمه بحذر أو لو لازم فعلًا. لازم علاج الحساسية المفرطة يكون جاهز؛ ممكن يحصل ألم أو احمرار مكان الحقن وحمى وصداع وتعب. التزم بتوصيات الجرعة المنشطة لو الخطر لسه موجود.",
+  "warningsSummaryEn": "Intramuscular preferred, subcutaneous may be used; never intravascular; do not mix in same syringe with other vaccines. Caution thrombocytopenia/bleeding disorders (use subcutaneous route where label directs). Immunosuppression may reduce response. Pregnancy: limited data, not recommended unless clearly needed after risk-benefit assessment (high exposure risk). Breastfeeding: unknown excretion, use caution/only if clearly needed. Anaphylaxis treatment must be available; local pain/redness, fever, headache/malaise may occur. Follow booster recommendations for continued risk.",
   "contraindicationsAr": "حساسية للمادة الفعالة أو السواغات أو بقايا آثار مثل الفورمالدهيد أو الكازين، أو بعد لقاح تيفوئيد Vi سابق. أجّل عند مرض حموي/حاد. غير مخصص لأقل من سنتين (استجابة أجسام مضادة غير كافية).",
   "contraindicationsEn": "Hypersensitivity to active substance, excipients or trace residuals such as formaldehyde or casein, or after previous typhoid Vi vaccine. Postpone in febrile/acute illness. Not indicated under 2 years (insufficient antibody response).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -2539,7 +2539,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://assets.hpra.ie/products/Human/30359/Licence_PA23458-009-001_17012025160405.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -4037,17 +4038,17 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "ريميفنتانيل هيدروكلوريد للحقن، وريدي فقط (ناهض أفيوني قوي، دواء خاضع للرقابة): مسكّن أثناء بدء التخدير العام واستمراره لإجراءات المرضى الداخليين/الخارجيين، ولاستمرار التسكين في فترة ما بعد العملية مباشرة تحت مراقبة لصيقة، حسب النشرة. لاستعمال التخدير/الاختصاصي فقط.",
-  "indicationsEn": "Remifentanil hydrochloride for injection, IV use only (potent opioid agonist, controlled drug): analgesic agent during induction and maintenance of general anaesthesia for inpatient/outpatient procedures, and for continued analgesia into the immediate post-operative period under close monitoring, per label. Anaesthesia/specialist use only.",
-  "usesSummaryAr": "ريميفنتانيل هيدروكلوريد للحقن، وريدي فقط (ناهض أفيوني قوي، دواء خاضع للرقابة): مسكّن أثناء بدء التخدير العام واستمراره لإجراءات المرضى الداخليين/الخارجيين، ولاستمرار التسكين في فترة ما بعد العملية مباشرة تحت مراقبة لصيقة، حسب النشرة. لاستعمال التخدير/الاختصاصي فقط.",
-  "usesSummaryEn": "Remifentanil hydrochloride for injection, IV use only (potent opioid agonist, controlled drug): analgesic agent during induction and maintenance of general anaesthesia for inpatient/outpatient procedures, and for continued analgesia into the immediate post-operative period under close monitoring, per label. Anaesthesia/specialist use only.",
+  "indicationsAr": "ريميفنتانيل هيدروكلوريد للحقن الوريدي بس (أفيوني قوي، دواء خاضع للرقابة): مسكن أثناء بدء التخدير العام والاستمرار فيه لإجراءات داخل المستشفى أو خارجها؛ واستمرار التسكين في فترة ما بعد العملية مباشرة للبالغين تحت إشراف مباشر من طبيب التخدير في الإفاقة أو الرعاية المركزة؛ ومكوّن مسكن في الرعاية التخديرية المراقبة للبالغين، حسب النشرة. لاستخدام التخدير والمتخصصين بس.",
+  "indicationsEn": "Remifentanil hydrochloride for injection, IV use only (potent opioid agonist, controlled drug): analgesic agent during induction and maintenance of general anaesthesia for inpatient/outpatient procedures; continuation of analgesia into the immediate post-operative period in adults under direct anaesthesia supervision in PACU/ICU; and analgesic component of monitored anaesthesia care in adults, per label. Anaesthesia/specialist use only.",
+  "usesSummaryAr": "ريميفنتانيل هيدروكلوريد للحقن الوريدي بس (أفيوني قوي، دواء خاضع للرقابة): مسكن أثناء بدء التخدير العام والاستمرار فيه لإجراءات داخل المستشفى أو خارجها؛ واستمرار التسكين في فترة ما بعد العملية مباشرة للبالغين تحت إشراف مباشر من طبيب التخدير في الإفاقة أو الرعاية المركزة؛ ومكوّن مسكن في الرعاية التخديرية المراقبة للبالغين، حسب النشرة. لاستخدام التخدير والمتخصصين بس.",
+  "usesSummaryEn": "Remifentanil hydrochloride for injection, IV use only (potent opioid agonist, controlled drug): analgesic agent during induction and maintenance of general anaesthesia for inpatient/outpatient procedures; continuation of analgesia into the immediate post-operative period in adults under direct anaesthesia supervision in PACU/ICU; and analgesic component of monitored anaesthesia care in adults, per label. Anaesthesia/specialist use only.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": false,
    "pregnancy": true,
    "lactation": true,
    "kidney": true,
-   "liver": true,
+   "liver": false,
    "heart": true
   },
   "warningsSummaryAr": "تحذير مؤطّر: إدمان/إساءة/سوء استعمال؛ وتثبيط تنفس خطير مهدد للحياة أو قاتل — الجرعة والمعايرة والمراقبة الصحيحة ضرورية؛ والبنزوديازيبينات/مثبطات الجهاز العصبي المركزي/الكحول المصاحبة قد تسبب تخديرًا عميقًا وتثبيط تنفس وغيبوبة وموتًا. بطء قلب/انخفاض ضغط، وتيبّس عضلي (مرتبط بالجرعة/السرعة)، ومتلازمة سيروتونين مع الأدوية السيروتونينية، وتثبيط تنفس/انسحاب لدى حديث الولادة مع الاستعمال المطوّل في الحمل. الحذر في أمراض القلب وانخفاض الضغط وقصور الكلى/الكبد (تراكم المستقلب في الفشل الكلوي). الرضاعة: الحذر (نظائر الفنتانيل تُفرز في الحليب).",
@@ -4079,7 +4080,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dbcb8f9-1987-4b66-bd2f-d251fda0be10",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dbcb8f9-1987-4b66-bd2f-d251fda0be10"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -4089,7 +4091,7 @@
    "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
-   "liver": "caution"
+   "liver": "undeclared"
   },
   "safetySubstances": [
    "remifentanil"
@@ -4132,7 +4134,7 @@
    "pregnancy": true,
    "lactation": true,
    "kidney": true,
-   "liver": true,
+   "liver": false,
    "heart": true
   },
   "warningsSummaryAr": "تحذير مؤطّر: إدمان/إساءة/سوء استعمال؛ وتثبيط تنفس خطير مهدد للحياة أو قاتل — الجرعة والمعايرة والمراقبة الصحيحة ضرورية؛ والبنزوديازيبينات/مثبطات الجهاز العصبي المركزي/الكحول المصاحبة قد تسبب تخديرًا عميقًا وتثبيط تنفس وغيبوبة وموتًا. بطء قلب/انخفاض ضغط، وتيبّس عضلي (مرتبط بالجرعة/السرعة)، ومتلازمة سيروتونين مع الأدوية السيروتونينية، وتثبيط تنفس/انسحاب لدى حديث الولادة مع الاستعمال المطوّل في الحمل. الحذر في أمراض القلب وانخفاض الضغط وقصور الكلى/الكبد (تراكم المستقلب في الفشل الكلوي). الرضاعة: الحذر (نظائر الفنتانيل تُفرز في الحليب).",
@@ -4164,7 +4166,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dbcb8f9-1987-4b66-bd2f-d251fda0be10",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dbcb8f9-1987-4b66-bd2f-d251fda0be10"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -4174,7 +4177,7 @@
    "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
-   "liver": "caution"
+   "liver": "undeclared"
   },
   "safetySubstances": [
    "remifentanil"
@@ -4217,7 +4220,7 @@
    "pregnancy": true,
    "lactation": true,
    "kidney": true,
-   "liver": true,
+   "liver": false,
    "heart": true
   },
   "warningsSummaryAr": "تحذير مؤطّر: إدمان/إساءة/سوء استعمال؛ وتثبيط تنفس خطير مهدد للحياة أو قاتل — الجرعة والمعايرة والمراقبة الصحيحة ضرورية؛ والبنزوديازيبينات/مثبطات الجهاز العصبي المركزي/الكحول المصاحبة قد تسبب تخديرًا عميقًا وتثبيط تنفس وغيبوبة وموتًا. بطء قلب/انخفاض ضغط، وتيبّس عضلي (مرتبط بالجرعة/السرعة)، ومتلازمة سيروتونين مع الأدوية السيروتونينية، وتثبيط تنفس/انسحاب لدى حديث الولادة مع الاستعمال المطوّل في الحمل. الحذر في أمراض القلب وانخفاض الضغط وقصور الكلى/الكبد (تراكم المستقلب في الفشل الكلوي). الرضاعة: الحذر (نظائر الفنتانيل تُفرز في الحليب).",
@@ -4249,7 +4252,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dbcb8f9-1987-4b66-bd2f-d251fda0be10",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dbcb8f9-1987-4b66-bd2f-d251fda0be10"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -4259,7 +4263,7 @@
    "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
-   "liver": "caution"
+   "liver": "undeclared"
   },
   "safetySubstances": [
    "remifentanil"
@@ -31658,7 +31662,7 @@
   ],
   "matchedFdaIngredients": [],
   "strength": "15mcg/0.5ml",
-  "dosageForm": "ampoule",
+  "dosageForm": "prefilled_syringe",
   "route": "intramuscular",
   "pharmaceuticalCategory": "vaccine",
   "therapeuticClass": "oncology_immunology",
@@ -31712,7 +31716,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://pi-pil-repository.sahpra.org.za/wp-content/uploads/2024/03/pi-clean_vaxigrip-tetra_post-reg-biol_21-02-2024.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -33136,7 +33141,7 @@
   ],
   "matchedFdaIngredients": [],
   "strength": "10mg",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -33157,12 +33162,12 @@
    "diabetes": false,
    "pregnancy": true,
    "lactation": true,
-   "kidney": true,
+   "kidney": false,
    "liver": true,
    "heart": false
   },
-  "warningsSummaryAr": "تثبيط شديد لنقي العظم مع عدوى/نزف؛ والتسرب خارج الوريد يسبب التهاب النسيج الخلوي والوريد وتقشر الأنسجة — يُوقف فورًا ويُعطى الباقي في وريد آخر. قد يحدث إمساك/علوص وسمية عصبية ومتلازمة إفراز ADH غير المناسب وتشنج قصبي (خاصة مع الميتوميسين). تُخفض الجرعة في ضعف الكبد (البيليروبين المباشر >3 مجم/100 مل). سمية للجنين: يُتجنب الحمل؛ ولا تُرضع الأم.",
-  "warningsSummaryEn": "Severe myelosuppression with infection/bleeding; extravasation causes cellulitis, phlebitis and tissue sloughing — stop immediately and give remainder in another vein. Constipation/ileus, neurotoxicity, SIADH and bronchospasm (especially with mitomycin) may occur. Reduce dose in hepatic impairment (direct bilirubin >3 mg/100 mL). Embryo-foetal toxicity: avoid pregnancy; do not breastfeed.",
+  "warningsSummaryAr": "للحقن الوريدي فقط — قاتل لو اتاخد بأي طريقة تانية. ممنوع نهائيًا داخل القناة الشوكية (غالبًا قاتل) أو عضلي أو تحت الجلد. ممكن يعمل تثبيط شديد لنخاع العظم مع عدوى أو نزيف؛ والتسرب بره الوريد يعمل التهاب نسيج خلوي والتهاب وريد وتقشر أنسجة — وقّف فورًا وكمّل الباقي في وريد تاني. ممكن يحصل إمساك أو علوص وسمية عصبية ومتلازمة إفراز ADH غير المناسب وتشنج قصبي (خصوصًا مع الميتوميسين). قلّل الجرعة في ضعف الكبد (البيليروبين المباشر أكتر من 3 مجم/100 مل). سام للجنين: تجنّب الحمل، وممنوع الرضاعة. استعمال متخصص في العلاج الكيميائي فقط.",
+  "warningsSummaryEn": "FOR INTRAVENOUS USE ONLY — FATAL IF GIVEN BY OTHER ROUTES. Never give intrathecally (usually fatal), intramuscularly or subcutaneously. Severe myelosuppression with infection/bleeding; extravasation causes cellulitis, phlebitis and tissue sloughing — stop immediately and give the remainder in another vein. Constipation/ileus, neurotoxicity, SIADH and bronchospasm (especially with mitomycin) may occur. Reduce dose in hepatic impairment (direct bilirubin >3 mg/100 mL). Embryo-foetal toxicity: avoid pregnancy; do not breastfeed. Specialist cytotoxic use only.",
   "contraindicationsAr": "نقص شديد في المحببات/الكريات البيضاء ما لم يكن بسبب المرض المعالج؛ عدوى بكتيرية غير معالجة (تُسيطر على العدوى أولًا)؛ الحساسية للفينبلاستين أو المكونات. لا يُعطى أبدًا داخل القناة الشوكية أو عضليًا أو تحت الجلد.",
   "contraindicationsEn": "Significant granulocytopenia/leucopenia unless due to the disease being treated; untreated bacterial infection (control infection first); hypersensitivity to vinblastine/excipients. Never give intrathecally, intramuscularly or subcutaneously.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -33190,7 +33195,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=f073b58e-56d6-4ac1-acab-bc00e2209d28&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/1422/smpc"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -33198,9 +33204,9 @@
    "breastfeeding": "not_safe",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
-   "kidneys": "caution",
+   "kidneys": "undeclared",
    "heart": "undeclared",
-   "liver": "not_safe"
+   "liver": "caution"
   },
   "safetySubstances": [
    "vinblastine sulphate"
@@ -38918,7 +38924,7 @@
    "highBloodPressure": false,
    "diabetes": false,
    "pregnancy": true,
-   "lactation": true,
+   "lactation": false,
    "kidney": false,
    "liver": false,
    "heart": false
@@ -38952,12 +38958,13 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/15572/smpc"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
    "pregnancy": "caution",
-   "breastfeeding": "caution",
+   "breastfeeding": "safe",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
    "kidneys": "undeclared",
@@ -70059,7 +70066,8 @@
     "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfa56ae0-72a5-4294-bd29-25bdb9549f9b",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfa56ae0-72a5-4294-bd29-25bdb9549f9b"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -77893,8 +77901,8 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "يُعطى بحذر عند الاعتماد المعروف أو المشتبه فيه على الأفيونات، بما فيه حديثو ولادة أمهات معتمدات: فقد يثير العكس المفاجئ انسحابًا حادًا. قد يعود تثبيط التنفس مع زوال أثر النالوكسون، فيلزم الرصد وقد تلزم جرعات متكررة ومراقبة وطلب رعاية طارئة. أُبلغ عن ارتفاع ضغط واضطراب نظم ووذمة رئوية وتوقف قلب، خاصة مع مرض قلبي وعائي أو اعتماد. في الحمل يتطلب اعتماد الأم والجنين وارتفاع الضغط الشديد في المخاض موازنة المنفعة والخطر؛ ولا يُحجب في الجرعة الزائدة المهددة للحياة.",
-  "warningsSummaryEn": "Give cautiously in known/suspected opioid dependence, including newborns of dependent mothers: abrupt reversal can precipitate acute withdrawal. Respiratory depression may recur as naloxone wears off — observe and repeat dosing/monitoring may be needed; seek emergency care. Hypertension, arrhythmias, pulmonary oedema and cardiac arrest reported, particularly with cardiovascular disease or dependence. In pregnancy, maternal/fetal dependence and severe hypertension in labour require risk-benefit judgement; do not withhold in life-threatening overdose.",
+  "warningsSummaryAr": "ممكن يتاخد وريدي أو عضلي أو تحت الجلد حسب النشرة. اديه بحذر مع الاعتماد المعروف أو المشتبه على الأفيونات، بما فيهم حديثي ولادة أمهات معتمدات عليها: عكس التأثير فجأة ممكن يثير أعراض انسحاب حادة. تثبيط التنفس ممكن يرجع لما مفعول النالوكسون يخلص — راقب وممكن تحتاج جرعات متكررة ومتابعة؛ واطلب رعاية طارئة. اتسجل ارتفاع ضغط واضطراب ضربات قلب وارتشاح رئوي وتوقف قلب، خصوصًا مع أمراض القلب والأوعية أو الاعتماد. في الحمل، اعتماد الأم والجنين وارتفاع الضغط الشديد أثناء الولادة محتاجين تقييم فايدة وخطر؛ وممنوع تحجبه في جرعة زايدة مهددة للحياة.",
+  "warningsSummaryEn": "May be given IV, IM or subcutaneously per label. Give cautiously in known/suspected opioid dependence, including newborns of dependent mothers: abrupt reversal can precipitate acute withdrawal. Respiratory depression may recur as naloxone wears off — observe and repeat dosing/monitoring may be needed; seek emergency care. Hypertension, arrhythmias, pulmonary oedema and cardiac arrest reported, particularly with cardiovascular disease or dependence. In pregnancy, maternal/foetal dependence and severe hypertension in labour require risk-benefit judgement; do not withhold in life-threatening overdose.",
   "contraindicationsAr": "فرط الحساسية المعروف للنالوكسون أو مكونات الصيغة.",
   "contraindicationsEn": "Known hypersensitivity to naloxone or formulation components.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -77922,7 +77930,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=73c1bad3-6ac3-8682-e053-2a91aa0a176a&type=pdf"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -81259,7 +81268,7 @@
    "blood"
   ],
   "strength": "1000 i.u.",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "blood-coagulation factor",
   "therapeuticClass": "general_medicine",
@@ -81313,7 +81322,8 @@
     "url": "https://www.medicines.org.uk/emc/medicine/23194",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/23194"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -81344,7 +81354,7 @@
    "blood"
   ],
   "strength": "250 i.u.",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "blood-coagulation factor",
   "therapeuticClass": "general_medicine",
@@ -81398,7 +81408,8 @@
     "url": "https://www.medicines.org.uk/emc/medicine/23194",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/23194"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -81429,7 +81440,7 @@
    "blood"
   ],
   "strength": "500 i.u.",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "blood-coagulation factor",
   "therapeuticClass": "general_medicine",
@@ -81483,7 +81494,8 @@
     "url": "https://www.medicines.org.uk/emc/medicine/23194",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/23194"
   ],
   "category": "general_medicine",
   "safetyStates": {

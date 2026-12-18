@@ -8629,7 +8629,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/102274/smpc"
   ],
   "category": "neurology_psychiatry",
   "safetyStates": {
@@ -27441,7 +27442,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/9890/smpc"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -65062,7 +65064,8 @@
     "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfa56ae0-72a5-4294-bd29-25bdb9549f9b",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfa56ae0-72a5-4294-bd29-25bdb9549f9b"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -65873,10 +65876,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "حقن بوبيفاكايين هيدروكلوريد (مخدر موضعي أميدي)، بواسطة أطباء مدربين مع تجهيزات إنعاش فقط، للتخدير/التسكين الموضعي أو الناحي للجراحة وإجراءات الأسنان/الفم والتشخيص/العلاج والولادة حسب الشكل والتقنية بعينهما. الأشكال النخاعية مفرطة التوتر للحقن تحت العنكبوتية (النخاعي) لدى البالغين فقط. أبدًا للتخدير الناحي الوريدي (حصار بير).",
-  "indicationsEn": "Bupivacaine hydrochloride injection (amide local anaesthetic), by trained clinicians with resuscitation facilities only, for local/regional anaesthesia or analgesia for surgery, dental/oral, diagnostic/therapeutic and obstetrical procedures according to the exact presentation and technique. Hyperbaric spinal presentations are for subarachnoid (spinal) injection in adults only. Never intravenous regional anaesthesia (Bier block).",
-  "usesSummaryAr": "حقن بوبيفاكايين هيدروكلوريد (مخدر موضعي أميدي)، بواسطة أطباء مدربين مع تجهيزات إنعاش فقط، للتخدير/التسكين الموضعي أو الناحي للجراحة وإجراءات الأسنان/الفم والتشخيص/العلاج والولادة حسب الشكل والتقنية بعينهما. الأشكال النخاعية مفرطة التوتر للحقن تحت العنكبوتية (النخاعي) لدى البالغين فقط. أبدًا للتخدير الناحي الوريدي (حصار بير).",
-  "usesSummaryEn": "Bupivacaine hydrochloride injection (amide local anaesthetic), by trained clinicians with resuscitation facilities only, for local/regional anaesthesia or analgesia for surgery, dental/oral, diagnostic/therapeutic and obstetrical procedures according to the exact presentation and technique. Hyperbaric spinal presentations are for subarachnoid (spinal) injection in adults only. Never intravenous regional anaesthesia (Bier block).",
+  "indicationsAr": "حقن بوبيفاكايين هيدروكلوريد العادي (مخدر موضعي أميدي)، بواسطة أطباء مدربين مع تجهيزات إنعاش فقط، للتخدير أو التسكين الموضعي/الناحي للجراحة وجراحة الأسنان/الفم والإجراءات التشخيصية/العلاجية وإجراءات الولادة حسب الشكل الدقيق والتقنية المسجلة. البوبيفاكايين العادي (غير عالي الكثافة) ليس للاستعمال داخل القراب/النخاعي، ولا أبدًا للتخدير الناحي الوريدي (حصار بير) أو حصار ما حول عنق الرحم التوليدي. الأشكال النخاعية عالية الكثافة، إن كانت مسجلة منفصلة، للحقن تحت العنكبوتية لدى البالغين فقط.",
+  "indicationsEn": "Plain bupivacaine hydrochloride injection (amide local anaesthetic), by trained clinicians with resuscitation facilities only, for local/regional anaesthesia or analgesia for surgery, dental/oral, diagnostic/therapeutic and obstetrical procedures according to the exact presentation and labelled technique. Plain (non-hyperbaric) bupivacaine is not for intrathecal/spinal use and never for intravenous regional anaesthesia (Bier block) or obstetrical paracervical block. Hyperbaric spinal presentations, if separately registered, are for subarachnoid injection in adults only.",
+  "usesSummaryAr": "حقن بوبيفاكايين هيدروكلوريد العادي (مخدر موضعي أميدي)، بواسطة أطباء مدربين مع تجهيزات إنعاش فقط، للتخدير أو التسكين الموضعي/الناحي للجراحة وجراحة الأسنان/الفم والإجراءات التشخيصية/العلاجية وإجراءات الولادة حسب الشكل الدقيق والتقنية المسجلة. البوبيفاكايين العادي (غير عالي الكثافة) ليس للاستعمال داخل القراب/النخاعي، ولا أبدًا للتخدير الناحي الوريدي (حصار بير) أو حصار ما حول عنق الرحم التوليدي. الأشكال النخاعية عالية الكثافة، إن كانت مسجلة منفصلة، للحقن تحت العنكبوتية لدى البالغين فقط.",
+  "usesSummaryEn": "Plain bupivacaine hydrochloride injection (amide local anaesthetic), by trained clinicians with resuscitation facilities only, for local/regional anaesthesia or analgesia for surgery, dental/oral, diagnostic/therapeutic and obstetrical procedures according to the exact presentation and labelled technique. Plain (non-hyperbaric) bupivacaine is not for intrathecal/spinal use and never for intravenous regional anaesthesia (Bier block) or obstetrical paracervical block. Hyperbaric spinal presentations, if separately registered, are for subarachnoid injection in adults only.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": false,
@@ -65888,8 +65891,8 @@
   },
   "warningsSummaryAr": "سمية جهازية مرتبطة بالجرعة: استثارة جهاز عصبي/تشنجات وغيبوبة وتوقف تنفس وانخفاض ضغط وبطء قلب واضطراب نظم وتوقف قلب، خاصة بعد حقن داخل وعاء غير مقصود أو جرعة زائدة — اسحب للتحقق واحقن ببطء وراقب تخطيط القلب/الضغط/التنفس وجهّز مستحلب الدهون/الإنعاش حسب البروتوكول. التخدير النخاعي قد يسبب حصارًا وديًا/انخفاض ضغط وحصارًا حركيًا عاليًا/شلل حجاب حاجز؛ لا تحقن أثناء انقباضات الرحم. الحذر في أمراض توصيل القلب وفشل القلب وارتفاع الضغط وقصور الكبد (قلة التصفية) وقصور الكلى. أُبلغ عن ميتهيموجلوبين الدم. الحمل: في الولادة بتقنية/جرعة مختص فقط (0.75% فوق الجافية في الولادة ارتبط بتوقف قلب — لا يُنصح به)؛ والرضاعة متوافقة عمومًا بعد تخدير جرعة واحدة — اطلب النصح.",
   "warningsSummaryEn": "Dose-related systemic toxicity (LAST): CNS excitation/seizures, coma, respiratory arrest, hypotension, bradycardia, arrhythmia and cardiac arrest, especially after unintended intravascular injection or overdose — aspirate, inject slowly, monitor ECG/BP/respiration and have lipid emulsion/resuscitation available per protocol. Spinal anaesthesia can cause sympathetic blockade/hypotension and high motor block/diaphragmatic paralysis; do not inject during uterine contractions. Caution in cardiac conduction disease, heart failure, hypertension, hepatic impairment (reduced clearance) and renal impairment. Methaemoglobinaemia reported. Pregnancy: use in obstetrics only by specialist technique/dose (0.75% epidural in obstetrics associated with cardiac arrest — not recommended); breastfeeding generally compatible after single-dose anaesthesia — seek advice.",
-  "contraindicationsAr": "الحساسية للبوبيفاكايين أو المخدرات الموضعية الأميدية أو المكونات. وللاستعمال النخاعي أيضًا: تسمم الدم؛ نزيف شديد أو هبوط ضغط شديد/صدمة أو اضطرابات نظم مثل الحصار القلبي الكامل تقلل النتاج القلبي بشدة؛ عدوى موضعية بموقع البزل القطني؛ التخدير الناحي الوريدي.",
-  "contraindicationsEn": "Hypersensitivity to bupivacaine, amide local anaesthetics or components. For spinal use also: septicaemia; severe haemorrhage, severe hypotension/shock or arrhythmias such as complete heart block severely reducing cardiac output; local infection at lumbar-puncture site; intravenous regional anaesthesia.",
+  "contraindicationsAr": "الحساسية للبوبيفاكايين أو المخدرات الموضعية الأميدية أو المكونات؛ وحصار ما حول عنق الرحم التوليدي؛ والتخدير الناحي الوريدي (حصار بير). وللأشكال النخاعية عالية الكثافة فقط، إضافة إلى: تسمم الدم؛ والنزيف الشديد أو انخفاض الضغط الشديد/الصدمة أو اضطرابات النظم مثل حصار القلب الكامل التي تقلل النتاج القلبي بشدة؛ والعدوى الموضعية بموضع البزل القطني.",
+  "contraindicationsEn": "Hypersensitivity to bupivacaine, amide local anaesthetics or components; obstetrical paracervical block; intravenous regional anaesthesia (Bier block). For hyperbaric spinal presentations only, additionally: septicaemia; severe haemorrhage, severe hypotension/shock or arrhythmias such as complete heart block severely reducing cardiac output; local infection at lumbar-puncture site.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -65915,7 +65918,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=9679cc05-2f8a-4e88-53b5-6e9122c8b8c0&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfa56ae0-72a5-4294-bd29-25bdb9549f9b"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -67333,7 +67337,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/102274/smpc"
   ],
   "category": "neurology_psychiatry",
   "safetyStates": {
@@ -69880,10 +69885,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "indicationsEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
+  "usesSummaryAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "usesSummaryEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": true,
@@ -69922,7 +69927,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -76970,8 +76976,8 @@
   },
   "warningsSummaryAr": "المخاطر الرئيسية: النزيف ونقص الصفائح المستحث بالهيبارين المصحوب أحيانًا بجلطات، وقد يحدث أثناء العلاج أو بعد أسابيع منه — راقب عدد الصفائح (إذا زاد عن 5 أيام) والهيماتوكريت واختبارات التجلط، وأوقف فورًا عند حدوث نقص صفائح. قد يحدث ورم دموي نخاعي/فوق الجافية مع شلل عند التخدير الناحي/البزل القطني. احذر مع زيادة خطر النزيف وارتفاع الضغط غير المسيطر والجراحة الحديثة وأمراض الكبد/الكلى والسكري (خطر فرط بوتاسيوم الدم) وفي الحمل (نزيف/هشاشة عظام مع الاستخدام الطويل؛ لا يعبر الهيبارين المشيمة). الاستخدام الطويل قد يسبب هشاشة عظام. اطلب رعاية عاجلة عند نزيف غير معتاد أو كدمات أو براز أسود أو صداع شديد أو آفات جلدية مؤلمة أو ألم/تورم طرف.",
   "warningsSummaryEn": "Main risks: haemorrhage and HIT/HIT with thrombosis, which can occur during or weeks after therapy — monitor platelet count (if >5 days), haematocrit and coagulation tests, and stop immediately if thrombocytopenia develops. Spinal/epidural haematoma with paralysis can occur with neuraxial anaesthesia/lumbar puncture. Caution with increased bleeding risk, uncontrolled hypertension, recent surgery, liver/kidney disease, diabetes (hyperkalaemia risk), and in pregnancy (bleeding/osteoporosis with prolonged use; heparin does not cross the placenta). Long-term use may cause osteoporosis. Seek urgent care for unusual bleeding, bruising, black stools, severe headache, or painful skin lesions/limb pain or swelling.",
-  "contraindicationsAr": "حساسية للهيبارين/السواغات أو منتجات الخنزير؛ تاريخ نقص صفائح مستحث بالهيبارين أو مصحوب بجلطة، أو أي نقص صفائح حالي/سابق؛ نزيف نشط غير مسيطر أو اضطرابات نزيف/هيموفيليا؛ مرض كبد شديد بما فيه دوالي المريء؛ ارتفاع ضغط شديد؛ فرفرية/زيادة نفاذية الشعيرات؛ سل نشط؛ إصابة كبرى؛ نخر جلد بسبب الهيبارين. يُمنع الهيبارين بجرعة علاجية مع التخدير الناحي (النخاعي/فوق الجافية) في الجراحات الاختيارية.",
-  "contraindicationsEn": "Hypersensitivity to heparin/excipients or pork products; history of heparin-induced thrombocytopenia (HIT) or HIT with thrombosis, or other current/previous thrombocytopenia; active uncontrolled bleeding or bleeding disorders/haemophilia; severe liver disease including oesophageal varices; severe hypertension; purpura/increased capillary permeability; active tuberculosis; major trauma; heparin skin necrosis. Treatment-dose heparin with locoregional (spinal/epidural) anaesthesia in elective surgery is contraindicated.",
+  "contraindicationsAr": "حساسية للهيبارين/السواغات أو منتجات الخنزير؛ تاريخ نقص صفائح مستحث بالهيبارين أو مصحوب بجلطة، أو أي نقص صفائح حالي/سابق؛ نزيف نشط غير مسيطر أو اضطرابات نزيف/هيموفيليا؛ مرض كبد شديد بما فيه دوالي المريء؛ ارتفاع ضغط شديد؛ فرفرية/زيادة نفاذية الشعيرات؛ سل نشط؛ إصابة كبرى؛ نخر جلد بسبب الهيبارين. يُمنع الهيبارين بجرعة علاجية مع التخدير الناحي (النخاعي/فوق الجافية) في الجراحات الاختيارية. ويُمنع أيضًا أثناء جراحات المخ أو الحبل الشوكي أو العين، وفي الإجراءات بمواضع معرضة للنزيف، وبعد جراحة حديثة، وعند إجراء بزل قطني؛ ولدى من يستهلكون كميات كبيرة من الكحول.",
+  "contraindicationsEn": "Hypersensitivity to heparin/excipients or pork products; history of heparin-induced thrombocytopenia (HIT) or HIT with thrombosis, or other current/previous thrombocytopenia; active uncontrolled bleeding or bleeding disorders/haemophilia; severe liver disease including oesophageal varices; severe hypertension; purpura/increased capillary permeability; active tuberculosis; major trauma; heparin skin necrosis. Treatment-dose heparin with locoregional (spinal/epidural) anaesthesia in elective surgery is contraindicated. Also contraindicated during surgery of the brain, spinal cord or eye, in procedures at sites where there is a risk of bleeding, after recent surgery, and in patients undergoing lumbar puncture; and in patients who consume large amounts of alcohol.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -77001,7 +77007,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/21549"
   ],
   "category": "cardiovascular",
   "safetyStates": {

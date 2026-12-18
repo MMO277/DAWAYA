@@ -31584,10 +31584,10 @@
   "oldPriceEgp": 32.4,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "كريم تيربينافين ١٪: علاج موضعي لعدوى الجلد الفطرية — سعفة القدم (قدم الرياضي) وسعفة الأرفاغ/الجسم وعدوى جلدية أخرى بالفطريات الجلدية، وعدوى المبيضات الجلدية والنخالية المبرقشة. ليس لفطر الأظافر وحده وليس للأطفال دون ١٢ سنة إلا بأمر الطبيب.",
-  "indicationsEn": "Terbinafine 1% cream: local treatment of fungal skin infections — tinea pedis (athlete's foot), tinea cruris/corporis and other dermatophyte skin infections, cutaneous Candida infections and pityriasis (tinea) versicolor. Not for nail fungus by itself and not for children under 12 unless doctor directs.",
-  "usesSummaryAr": "كريم تيربينافين ١٪: علاج موضعي لعدوى الجلد الفطرية — سعفة القدم (قدم الرياضي) وسعفة الأرفاغ/الجسم وعدوى جلدية أخرى بالفطريات الجلدية، وعدوى المبيضات الجلدية والنخالية المبرقشة. ليس لفطر الأظافر وحده وليس للأطفال دون ١٢ سنة إلا بأمر الطبيب.",
-  "usesSummaryEn": "Terbinafine 1% cream: local treatment of fungal skin infections — tinea pedis (athlete's foot), tinea cruris/corporis and other dermatophyte skin infections, cutaneous Candida infections and pityriasis (tinea) versicolor. Not for nail fungus by itself and not for children under 12 unless doctor directs.",
+  "indicationsAr": "بخاخ تيربينافين ١٪ الموضعي: علاج سعفة القدم (قدم الرياضي) وسعفة الأرفاغ الناتجة عن أنواع التريكوفايتون والإبيدرموفايتون فلوكوزم. للاستعمال الخارجي على الجلد فقط؛ وليس لعلاج فطر الأظافر وحده، ولا يُستخدم للأطفال دون ١٦ سنة (حسب نشرة البخاخ).",
+  "indicationsEn": "Terbinafine 1% topical spray: treatment of tinea pedis (athlete's foot) and tinea cruris caused by Trichophyton species and Epidermophyton floccosum. For external use on skin only; not for nail fungus by itself and not for children under 16 years (spray label).",
+  "usesSummaryAr": "بخاخ تيربينافين ١٪ الموضعي: علاج سعفة القدم (قدم الرياضي) وسعفة الأرفاغ الناتجة عن أنواع التريكوفايتون والإبيدرموفايتون فلوكوزم. للاستعمال الخارجي على الجلد فقط؛ وليس لعلاج فطر الأظافر وحده، ولا يُستخدم للأطفال دون ١٦ سنة (حسب نشرة البخاخ).",
+  "usesSummaryEn": "Terbinafine 1% topical spray: treatment of tinea pedis (athlete's foot) and tinea cruris caused by Trichophyton species and Epidermophyton floccosum. For external use on skin only; not for nail fungus by itself and not for children under 16 years (spray label).",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -31624,7 +31624,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/6324/smpc/print"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -38743,7 +38744,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=6a2f1f6d-026f-4f39-aee0-5b75b8eb5c02&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=6a2f1f6d-026f-4f39-aee0-5b75b8eb5c02"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -38828,7 +38830,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=6a2f1f6d-026f-4f39-aee0-5b75b8eb5c02&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=6a2f1f6d-026f-4f39-aee0-5b75b8eb5c02"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -42412,10 +42415,10 @@
   "oldPriceEgp": 81.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "الفلوكونازول الوريدي: داء المبيضات الفموي البلعومي والمريئي؛ عدوى المبيضات الجهازية الخطيرة بما فيها عدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ التهاب السحايا بالمستخفيات والوقاية من تكراره لدى مرضى الإيدز؛ تقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا أو إشعاعًا (دواعي النشرة).",
-  "indicationsEn": "IV fluconazole: oropharyngeal and esophageal candidiasis; serious systemic candidal infections including urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
-  "usesSummaryAr": "الفلوكونازول الوريدي: داء المبيضات الفموي البلعومي والمريئي؛ عدوى المبيضات الجهازية الخطيرة بما فيها عدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ التهاب السحايا بالمستخفيات والوقاية من تكراره لدى مرضى الإيدز؛ تقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا أو إشعاعًا (دواعي النشرة).",
-  "usesSummaryEn": "IV fluconazole: oropharyngeal and esophageal candidiasis; serious systemic candidal infections including urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
+  "indicationsAr": "محلول فلوكونازول للتسريب الوريدي فقط (لا يُحقن عضليًا أبدًا): داء المبيضات بالفم والبلعوم والمريء؛ وعدوى المبيضات الجهازية الخطيرة بما فيها وجودها بالدم/المنتشرة وعدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ والتهاب السحايا بالمستخفيات والوقاية من تكراره في الإيدز؛ وتقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا/إشعاعًا (حسب النشرة).",
+  "indicationsEn": "Intravenous fluconazole infusion only (never intramuscular): oropharyngeal and oesophageal candidiasis; serious systemic candidal infections including candidemia/disseminated candidiasis, urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
+  "usesSummaryAr": "محلول فلوكونازول للتسريب الوريدي فقط (لا يُحقن عضليًا أبدًا): داء المبيضات بالفم والبلعوم والمريء؛ وعدوى المبيضات الجهازية الخطيرة بما فيها وجودها بالدم/المنتشرة وعدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ والتهاب السحايا بالمستخفيات والوقاية من تكراره في الإيدز؛ وتقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا/إشعاعًا (حسب النشرة).",
+  "usesSummaryEn": "Intravenous fluconazole infusion only (never intramuscular): oropharyngeal and oesophageal candidiasis; serious systemic candidal infections including candidemia/disseminated candidiasis, urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -42425,8 +42428,8 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "إطالة QT وتورساد دي بوانت، خاصة مع حالات اضطراب النظم ونقص البوتاسيوم وفشل القلب المتقدم أو الأدوية المتداخلة. أُبلغ عن سمية كبدية وتفاعلات جلدية شديدة. الحذر في اختلال وظيفة الكلى. يُتجنب في الحمل إلا في العدوى الفطرية الشديدة أو المهددة للحياة حيث تفوق الفائدة خطر الجنين؛ ووسيلة منع حمل فعالة أثناء العلاج بالجرعات العالية وبعده وفق النشرة. يُفرز في لبن الأم ولا يُوصى به للمرضعات.",
-  "warningsSummaryEn": "QT prolongation/torsades, especially with proarrhythmic conditions, hypokalemia, advanced cardiac failure or interacting drugs. Hepatotoxicity and severe skin reactions reported. Caution in renal dysfunction. Avoid in pregnancy except severe/life-threatening fungal infection where benefit outweighs fetal risk; effective contraception during and after high-dose treatment per label. Secreted in breast milk - not recommended in nursing mothers.",
+  "warningsSummaryAr": "للتسريب الوريدي فقط — لا يُحقن عضليًا أبدًا. إطالة QT وتورساد دي بوانت، خاصة مع حالات اضطراب النظم ونقص البوتاسيوم وفشل القلب المتقدم أو الأدوية المتداخلة. أُبلغ عن سمية كبدية وتفاعلات جلدية شديدة. الحذر في اختلال وظيفة الكلى. يُتجنب في الحمل إلا في العدوى الفطرية الشديدة أو المهددة للحياة حيث تفوق الفائدة خطر الجنين؛ ووسيلة منع حمل فعالة أثناء العلاج بالجرعات العالية وبعده وفق النشرة. يُفرز في لبن الأم ولا يُوصى به للمرضعات.",
+  "warningsSummaryEn": "Intravenous infusion only — never intramuscular. QT prolongation/torsades, especially with proarrhythmic conditions, hypokalemia, advanced cardiac failure or interacting drugs. Hepatotoxicity and severe skin reactions reported. Caution in renal dysfunction. Avoid in pregnancy except severe/life-threatening fungal infection where benefit outweighs fetal risk; effective contraception during and after high-dose treatment per label. Secreted in breast milk - not recommended in nursing mothers.",
   "contraindicationsAr": "فرط الحساسية للفلوكونازول أو السواغات أو مركبات الآزول ذات الصلة؛ الاستعمال المصاحب لأدوية تطيل فترة QT وتُستقلب بواسطة CYP3A4 مثل الإريثروميسين والبيموزيد والكينيدين.",
   "contraindicationsEn": "Hypersensitivity to fluconazole, excipients or related azole compounds; co-administration of QT-prolonging drugs metabolized by CYP3A4 such as erythromycin, pimozide and quinidine.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -42454,7 +42457,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd24a261-9c15-42b4-8040-89d2dbda174e"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -42497,10 +42501,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "الفلوكونازول الوريدي: داء المبيضات الفموي البلعومي والمريئي؛ عدوى المبيضات الجهازية الخطيرة بما فيها عدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ التهاب السحايا بالمستخفيات والوقاية من تكراره لدى مرضى الإيدز؛ تقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا أو إشعاعًا (دواعي النشرة).",
-  "indicationsEn": "IV fluconazole: oropharyngeal and esophageal candidiasis; serious systemic candidal infections including urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
-  "usesSummaryAr": "الفلوكونازول الوريدي: داء المبيضات الفموي البلعومي والمريئي؛ عدوى المبيضات الجهازية الخطيرة بما فيها عدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ التهاب السحايا بالمستخفيات والوقاية من تكراره لدى مرضى الإيدز؛ تقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا أو إشعاعًا (دواعي النشرة).",
-  "usesSummaryEn": "IV fluconazole: oropharyngeal and esophageal candidiasis; serious systemic candidal infections including urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
+  "indicationsAr": "محلول فلوكونازول للتسريب الوريدي فقط (لا يُحقن عضليًا أبدًا): داء المبيضات بالفم والبلعوم والمريء؛ وعدوى المبيضات الجهازية الخطيرة بما فيها وجودها بالدم/المنتشرة وعدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ والتهاب السحايا بالمستخفيات والوقاية من تكراره في الإيدز؛ وتقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا/إشعاعًا (حسب النشرة).",
+  "indicationsEn": "Intravenous fluconazole infusion only (never intramuscular): oropharyngeal and oesophageal candidiasis; serious systemic candidal infections including candidemia/disseminated candidiasis, urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
+  "usesSummaryAr": "محلول فلوكونازول للتسريب الوريدي فقط (لا يُحقن عضليًا أبدًا): داء المبيضات بالفم والبلعوم والمريء؛ وعدوى المبيضات الجهازية الخطيرة بما فيها وجودها بالدم/المنتشرة وعدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ والتهاب السحايا بالمستخفيات والوقاية من تكراره في الإيدز؛ وتقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا/إشعاعًا (حسب النشرة).",
+  "usesSummaryEn": "Intravenous fluconazole infusion only (never intramuscular): oropharyngeal and oesophageal candidiasis; serious systemic candidal infections including candidemia/disseminated candidiasis, urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -42510,8 +42514,8 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "إطالة QT وتورساد دي بوانت، خاصة مع حالات اضطراب النظم ونقص البوتاسيوم وفشل القلب المتقدم أو الأدوية المتداخلة. أُبلغ عن سمية كبدية وتفاعلات جلدية شديدة. الحذر في اختلال وظيفة الكلى. يُتجنب في الحمل إلا في العدوى الفطرية الشديدة أو المهددة للحياة حيث تفوق الفائدة خطر الجنين؛ ووسيلة منع حمل فعالة أثناء العلاج بالجرعات العالية وبعده وفق النشرة. يُفرز في لبن الأم ولا يُوصى به للمرضعات.",
-  "warningsSummaryEn": "QT prolongation/torsades, especially with proarrhythmic conditions, hypokalemia, advanced cardiac failure or interacting drugs. Hepatotoxicity and severe skin reactions reported. Caution in renal dysfunction. Avoid in pregnancy except severe/life-threatening fungal infection where benefit outweighs fetal risk; effective contraception during and after high-dose treatment per label. Secreted in breast milk - not recommended in nursing mothers.",
+  "warningsSummaryAr": "للتسريب الوريدي فقط — لا يُحقن عضليًا أبدًا. إطالة QT وتورساد دي بوانت، خاصة مع حالات اضطراب النظم ونقص البوتاسيوم وفشل القلب المتقدم أو الأدوية المتداخلة. أُبلغ عن سمية كبدية وتفاعلات جلدية شديدة. الحذر في اختلال وظيفة الكلى. يُتجنب في الحمل إلا في العدوى الفطرية الشديدة أو المهددة للحياة حيث تفوق الفائدة خطر الجنين؛ ووسيلة منع حمل فعالة أثناء العلاج بالجرعات العالية وبعده وفق النشرة. يُفرز في لبن الأم ولا يُوصى به للمرضعات.",
+  "warningsSummaryEn": "Intravenous infusion only — never intramuscular. QT prolongation/torsades, especially with proarrhythmic conditions, hypokalemia, advanced cardiac failure or interacting drugs. Hepatotoxicity and severe skin reactions reported. Caution in renal dysfunction. Avoid in pregnancy except severe/life-threatening fungal infection where benefit outweighs fetal risk; effective contraception during and after high-dose treatment per label. Secreted in breast milk - not recommended in nursing mothers.",
   "contraindicationsAr": "فرط الحساسية للفلوكونازول أو السواغات أو مركبات الآزول ذات الصلة؛ الاستعمال المصاحب لأدوية تطيل فترة QT وتُستقلب بواسطة CYP3A4 مثل الإريثروميسين والبيموزيد والكينيدين.",
   "contraindicationsEn": "Hypersensitivity to fluconazole, excipients or related azole compounds; co-administration of QT-prolonging drugs metabolized by CYP3A4 such as erythromycin, pimozide and quinidine.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -42539,7 +42543,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd24a261-9c15-42b4-8040-89d2dbda174e"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -42582,10 +42587,10 @@
   "oldPriceEgp": 50.5,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "الفلوكونازول الوريدي: داء المبيضات الفموي البلعومي والمريئي؛ عدوى المبيضات الجهازية الخطيرة بما فيها عدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ التهاب السحايا بالمستخفيات والوقاية من تكراره لدى مرضى الإيدز؛ تقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا أو إشعاعًا (دواعي النشرة).",
-  "indicationsEn": "IV fluconazole: oropharyngeal and esophageal candidiasis; serious systemic candidal infections including urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
-  "usesSummaryAr": "الفلوكونازول الوريدي: داء المبيضات الفموي البلعومي والمريئي؛ عدوى المبيضات الجهازية الخطيرة بما فيها عدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ التهاب السحايا بالمستخفيات والوقاية من تكراره لدى مرضى الإيدز؛ تقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا أو إشعاعًا (دواعي النشرة).",
-  "usesSummaryEn": "IV fluconazole: oropharyngeal and esophageal candidiasis; serious systemic candidal infections including urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
+  "indicationsAr": "محلول فلوكونازول للتسريب الوريدي فقط (لا يُحقن عضليًا أبدًا): داء المبيضات بالفم والبلعوم والمريء؛ وعدوى المبيضات الجهازية الخطيرة بما فيها وجودها بالدم/المنتشرة وعدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ والتهاب السحايا بالمستخفيات والوقاية من تكراره في الإيدز؛ وتقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا/إشعاعًا (حسب النشرة).",
+  "indicationsEn": "Intravenous fluconazole infusion only (never intramuscular): oropharyngeal and oesophageal candidiasis; serious systemic candidal infections including candidemia/disseminated candidiasis, urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
+  "usesSummaryAr": "محلول فلوكونازول للتسريب الوريدي فقط (لا يُحقن عضليًا أبدًا): داء المبيضات بالفم والبلعوم والمريء؛ وعدوى المبيضات الجهازية الخطيرة بما فيها وجودها بالدم/المنتشرة وعدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ والتهاب السحايا بالمستخفيات والوقاية من تكراره في الإيدز؛ وتقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا/إشعاعًا (حسب النشرة).",
+  "usesSummaryEn": "Intravenous fluconazole infusion only (never intramuscular): oropharyngeal and oesophageal candidiasis; serious systemic candidal infections including candidemia/disseminated candidiasis, urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -42595,8 +42600,8 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "إطالة QT وتورساد دي بوانت، خاصة مع حالات اضطراب النظم ونقص البوتاسيوم وفشل القلب المتقدم أو الأدوية المتداخلة. أُبلغ عن سمية كبدية وتفاعلات جلدية شديدة. الحذر في اختلال وظيفة الكلى. يُتجنب في الحمل إلا في العدوى الفطرية الشديدة أو المهددة للحياة حيث تفوق الفائدة خطر الجنين؛ ووسيلة منع حمل فعالة أثناء العلاج بالجرعات العالية وبعده وفق النشرة. يُفرز في لبن الأم ولا يُوصى به للمرضعات.",
-  "warningsSummaryEn": "QT prolongation/torsades, especially with proarrhythmic conditions, hypokalemia, advanced cardiac failure or interacting drugs. Hepatotoxicity and severe skin reactions reported. Caution in renal dysfunction. Avoid in pregnancy except severe/life-threatening fungal infection where benefit outweighs fetal risk; effective contraception during and after high-dose treatment per label. Secreted in breast milk - not recommended in nursing mothers.",
+  "warningsSummaryAr": "للتسريب الوريدي فقط — لا يُحقن عضليًا أبدًا. إطالة QT وتورساد دي بوانت، خاصة مع حالات اضطراب النظم ونقص البوتاسيوم وفشل القلب المتقدم أو الأدوية المتداخلة. أُبلغ عن سمية كبدية وتفاعلات جلدية شديدة. الحذر في اختلال وظيفة الكلى. يُتجنب في الحمل إلا في العدوى الفطرية الشديدة أو المهددة للحياة حيث تفوق الفائدة خطر الجنين؛ ووسيلة منع حمل فعالة أثناء العلاج بالجرعات العالية وبعده وفق النشرة. يُفرز في لبن الأم ولا يُوصى به للمرضعات.",
+  "warningsSummaryEn": "Intravenous infusion only — never intramuscular. QT prolongation/torsades, especially with proarrhythmic conditions, hypokalemia, advanced cardiac failure or interacting drugs. Hepatotoxicity and severe skin reactions reported. Caution in renal dysfunction. Avoid in pregnancy except severe/life-threatening fungal infection where benefit outweighs fetal risk; effective contraception during and after high-dose treatment per label. Secreted in breast milk - not recommended in nursing mothers.",
   "contraindicationsAr": "فرط الحساسية للفلوكونازول أو السواغات أو مركبات الآزول ذات الصلة؛ الاستعمال المصاحب لأدوية تطيل فترة QT وتُستقلب بواسطة CYP3A4 مثل الإريثروميسين والبيموزيد والكينيدين.",
   "contraindicationsEn": "Hypersensitivity to fluconazole, excipients or related azole compounds; co-administration of QT-prolonging drugs metabolized by CYP3A4 such as erythromycin, pimozide and quinidine.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -42624,7 +42629,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd24a261-9c15-42b4-8040-89d2dbda174e"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -44288,10 +44294,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "نيفوبام 20 ملغ/2 مل محلول للحقن (مسكّن مركزي غير أفيوني): علاج عرضي للألم الحاد، خاصة ألم ما بعد العمليات، لدى البالغين/المراهقين فوق 15 سنة. حقن عضلي عميق أو تسريب وريدي بطيء (أكثر من 15 دقيقة والمريض مستلقٍ)؛ وليس للألم المزمن.",
-  "indicationsEn": "Nefopam 20 mg/2 ml solution for injection (central non-opioid analgesic): symptomatic treatment of acute pain, particularly post-operative pain, in adults/adolescents over 15 years. Deep IM injection or slow IV infusion (over >15 minutes, patient supine); not for chronic pain.",
-  "usesSummaryAr": "نيفوبام 20 ملغ/2 مل محلول للحقن (مسكّن مركزي غير أفيوني): علاج عرضي للألم الحاد، خاصة ألم ما بعد العمليات، لدى البالغين/المراهقين فوق 15 سنة. حقن عضلي عميق أو تسريب وريدي بطيء (أكثر من 15 دقيقة والمريض مستلقٍ)؛ وليس للألم المزمن.",
-  "usesSummaryEn": "Nefopam 20 mg/2 ml solution for injection (central non-opioid analgesic): symptomatic treatment of acute pain, particularly post-operative pain, in adults/adolescents over 15 years. Deep IM injection or slow IV infusion (over >15 minutes, patient supine); not for chronic pain.",
+  "indicationsAr": "نيفوبام 20 مجم/2 مل محلول للحقن (مسكن مركزي مش أفيوني): علاج عرضي للألم الحاد، خصوصًا ألم ما بعد العمليات، للبالغين والمراهقين من 15 سنة. حقن عضلي عميق أو تسريب وريدي بطيء (أكتر من 15 دقيقة والمريض نايم على ضهره)؛ مش للألم المزمن.",
+  "indicationsEn": "Nefopam 20 mg/2 ml solution for injection (central non-opioid analgesic): symptomatic treatment of acute pain, particularly post-operative pain, in adults and adolescents from 15 years. Deep IM injection or slow IV infusion (over >15 minutes, patient supine); not for chronic pain.",
+  "usesSummaryAr": "نيفوبام 20 مجم/2 مل محلول للحقن (مسكن مركزي مش أفيوني): علاج عرضي للألم الحاد، خصوصًا ألم ما بعد العمليات، للبالغين والمراهقين من 15 سنة. حقن عضلي عميق أو تسريب وريدي بطيء (أكتر من 15 دقيقة والمريض نايم على ضهره)؛ مش للألم المزمن.",
+  "usesSummaryEn": "Nefopam 20 mg/2 ml solution for injection (central non-opioid analgesic): symptomatic treatment of acute pain, particularly post-operative pain, in adults and adolescents from 15 years. Deep IM injection or slow IV infusion (over >15 minutes, patient supine); not for chronic pain.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": false,
@@ -44330,7 +44336,8 @@
     "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62580656/extrait",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://base-donnees-publique.medicaments.gouv.fr/medicament/62580656/extrait"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -45507,7 +45514,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=300304fa-4791-4455-962c-493ae467f504"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -50938,7 +50946,7 @@
   ],
   "strength": "6 mg / 0.6 ml",
   "dosageForm": "ampoule",
-  "route": "parenteral_iv_im",
+  "route": "subcutaneous",
   "pharmaceuticalCategory": "colony stimulating factor",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "1",
@@ -50949,26 +50957,26 @@
   "oldPriceEgp": 4900.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "علاج مرض حمي نقص الخلايا المتعادلة الناتج عن العلاج الكميائي",
-  "indicationsEn": "1 INDICATIONS AND USAGE UDENYCA is a leukocyte growth factor indicated to Decrease the incidence of infection, as manifested by febrile neutropenia, in patients with non-myeloid malignancies receiving myelosuppressive anti-cancer drugs associated with a clinically significant incidence of febrile neutropenia.",
-  "usesSummaryAr": "علاج مرض حمي نقص الخلايا المتعادلة الناتج عن العلاج الكميائي.",
-  "usesSummaryEn": "1 INDICATIONS AND USAGE UDENYCA is a leukocyte growth factor indicated to Decrease the incidence of infection, as manifested by febrile neutropenia, in patients with non-myeloid malignancies receiving myelosuppressive anti-cancer drugs associated with a clinically significant incidence of febrile neutropenia.",
+  "indicationsAr": "بيجفيلجراستيم (عامل محفز لمستعمرات المحببات G-CSF)، حقن تحت الجلد فقط وتحت إشراف طبيب متخصص أورام/دم: بيقلل مدة نقص العدلات وحدوث نقص العدلات مع سخونية عند البالغين اللي بياخدوا علاج كيماوي سام للخلايا لعلاج ورم خبيث، ما عدا اللوكيميا النقوية المزمنة ومتلازمات خلل التنسج النقوي. ممنوع وريدي أو عضلي. وما يتاخدش في الفترة من 14 يوم قبل العلاج الكيماوي لحد 24 ساعة بعده حسب النشرة.",
+  "indicationsEn": "Pegfilgrastim (G-CSF), subcutaneous injection only, initiated/supervised by a physician experienced in oncology/haematology: reduction in the duration of neutropenia and the incidence of febrile neutropenia in adults treated with cytotoxic chemotherapy for malignancy, except chronic myeloid leukaemia and myelodysplastic syndromes. Never intravenous or intramuscular. Not to be given in the period from 14 days before to 24 hours after cytotoxic chemotherapy, per label.",
+  "usesSummaryAr": "بيجفيلجراستيم (عامل محفز لمستعمرات المحببات G-CSF)، حقن تحت الجلد فقط وتحت إشراف طبيب متخصص أورام/دم: بيقلل مدة نقص العدلات وحدوث نقص العدلات مع سخونية عند البالغين اللي بياخدوا علاج كيماوي سام للخلايا لعلاج ورم خبيث، ما عدا اللوكيميا النقوية المزمنة ومتلازمات خلل التنسج النقوي. ممنوع وريدي أو عضلي. وما يتاخدش في الفترة من 14 يوم قبل العلاج الكيماوي لحد 24 ساعة بعده حسب النشرة.",
+  "usesSummaryEn": "Pegfilgrastim (G-CSF), subcutaneous injection only, initiated/supervised by a physician experienced in oncology/haematology: reduction in the duration of neutropenia and the incidence of febrile neutropenia in adults treated with cytotoxic chemotherapy for malignancy, except chronic myeloid leukaemia and myelodysplastic syndromes. Never intravenous or intramuscular. Not to be given in the period from 14 days before to 24 hours after cytotoxic chemotherapy, per label.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
-   "kidney": false,
+   "pregnancy": true,
+   "lactation": true,
+   "kidney": true,
    "liver": false,
    "heart": false
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (pegfilgrastim). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to pegfilgrastim. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "تحت الجلد فقط. ممكن يعمل تمزق في الطحال وممكن يكون قاتل — أي ألم أعلى البطن الشمال أو في الكتف لازم يتقيّم فورًا. وممكن يعمل تفاعلات رئوية ومنها التهاب رئوي خلالي ومتلازمة ضيق تنفس حاد وممكن تكون قاتلة — وقفه وقيّم أي كحة أو سخونية أو ضيق نفس. وممكن يعمل حساسية شديدة، ونوبات أنيميا منجلية، والتهاب كبيبات الكلى (تابع تحليل البول)، والتهاب أورطي ومتلازمة تسرب شعيري. واتسجلت زيادة خطر متلازمة خلل التنسج النقوي/اللوكيميا في بعض حالات كيماوي سرطان الثدي والرئة. تابع كرات الدم البيضاء والصفائح. مش موصى بيه في الحمل أو من غير وسيلة منع حمل، وقرار الرضاعة حسب النشرة. ألم العظم شائع.",
+  "warningsSummaryEn": "Subcutaneous only. Splenic rupture including fatal cases — evaluate left upper abdominal/shoulder pain. Pulmonary reactions including interstitial pneumonia/ARDS can be fatal — discontinue and evaluate cough, fever, dyspnoea with infiltrates. Serious allergic reactions including anaphylaxis — permanently discontinue. Sickle-cell crises, glomerulonephritis (monitor urinalysis), aortitis and capillary leak syndrome reported. Increased MDS/AML risk reported in breast/lung cancer chemotherapy settings — monitor. Monitor white-cell counts/platelets. Not recommended in pregnancy or in women of childbearing potential not using contraception; breastfeeding decision per label (unknown excretion). Bone pain is common.",
+  "contraindicationsAr": "حساسية للبيجفيلجراستيم أو الفيلجراستيم أو بروتينات منتجة من بكتيريا E. coli أو أي مكوّن من مكونات الدواء.",
+  "contraindicationsEn": "Hypersensitivity to pegfilgrastim, filgrastim, E. coli-derived proteins, or any excipient.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
-  "verificationStatus": "verified",
+  "verificationStatus": "requires_verification",
   "missingFields": [
    "barcode"
   ],
@@ -50985,15 +50993,16 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/10091/smpc"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
-   "pregnancy": "undeclared",
-   "breastfeeding": "undeclared",
+   "pregnancy": "caution",
+   "breastfeeding": "caution",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
-   "kidneys": "undeclared",
+   "kidneys": "caution",
    "heart": "undeclared",
    "liver": "undeclared"
   },
@@ -61165,7 +61174,7 @@
   ],
   "matchedFdaIngredients": [],
   "strength": "حسب العبوة المسجلة / As labeled on package",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intramuscular",
   "pharmaceuticalCategory": "vaccine",
   "therapeuticClass": "oncology_immunology",
@@ -61219,7 +61228,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.ema.europa.eu/en/documents/product-information/nimenrix-epar-product-information_en.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -74216,7 +74226,7 @@
    "blood"
   ],
   "strength": "250 i.u.",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "blood coagulation factor",
   "therapeuticClass": "general_medicine",
@@ -74270,7 +74280,8 @@
     "url": "https://www.medicines.org.uk/emc/medicine/23194",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/23194"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -74301,7 +74312,7 @@
    "blood"
   ],
   "strength": "500 i.u.",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "blood coagulation factor",
   "therapeuticClass": "general_medicine",
@@ -74355,7 +74366,8 @@
     "url": "https://www.medicines.org.uk/emc/medicine/23194",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/23194"
   ],
   "category": "general_medicine",
   "safetyStates": {

@@ -7425,10 +7425,10 @@
   "oldPriceEgp": 63.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "يُستخدم في علاج بعض أنواع سرطان القولون والمستقيم ويُعد من الأدوية الأساسية في بروتوكولات العلاج الكيماوي. يُستعمل في علاج سرطان المعدة خاصة في الحالات المتقدمة أو المنتشرة. يدخل ضمن علاج سرطان الثدي مع أدوية كيماوية أخرى لزيادة فعالية العلاج. يمكن استخدامه في علاج سرطان البنكرياس ضمن بروتوكولات العلاج المركب. يُستخدم أحيانًا في علاج سرطان الرأس والرقبة. قد يُعطى لعلاج بعض حالات سرطان الكبد والجهاز الهضمي حسب تقييم الطبيب. يعمل الدواء على إبطاء أو إيقاف نمو الخلايا السرطانية في الجسم.",
-  "indicationsEn": "Fluorouracil Cream is recommended for the topical treatment of multiple actinic or solar keratoses.",
-  "usesSummaryAr": "يُستخدم في علاج بعض أنواع سرطان القولون والمستقيم ويُعد من الأدوية الأساسية في بروتوكولات العلاج الكيماوي. يُستعمل في علاج سرطان المعدة خاصة في الحالات المتقدمة أو المنتشرة.",
-  "usesSummaryEn": "Fluorouracil Cream is recommended for the topical treatment of multiple actinic or solar keratoses.",
+  "indicationsAr": "فلورويوراسيل بالحقن الوريدي لعلاج السرطانة الغدية للقولون والمستقيم، والسرطانة الغدية للثدي، والسرطانة الغدية للمعدة، والسرطانة الغدية للبنكرياس، ضمن بروتوكولات علاج أورام متخصصة. ده مش الكريم الموضعي اللي بيُستخدم للتقرنات الشمسية.",
+  "indicationsEn": "Intravenous fluorouracil treatment of patients with adenocarcinoma of the colon and rectum, adenocarcinoma of the breast, gastric adenocarcinoma, and pancreatic adenocarcinoma, as part of specialist oncology regimens. This is not the topical cream used for actinic keratoses.",
+  "usesSummaryAr": "فلورويوراسيل بالحقن الوريدي لعلاج السرطانة الغدية للقولون والمستقيم، والسرطانة الغدية للثدي، والسرطانة الغدية للمعدة، والسرطانة الغدية للبنكرياس، ضمن بروتوكولات علاج أورام متخصصة. ده مش الكريم الموضعي اللي بيُستخدم للتقرنات الشمسية.",
+  "usesSummaryEn": "Intravenous fluorouracil treatment of patients with adenocarcinoma of the colon and rectum, adenocarcinoma of the breast, gastric adenocarcinoma, and pancreatic adenocarcinoma, as part of specialist oncology regimens. This is not the topical cream used for actinic keratoses.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -7465,7 +7465,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=300304fa-4791-4455-962c-493ae467f504"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -16617,7 +16618,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -19553,7 +19555,7 @@
    "blood"
   ],
   "strength": "10ml",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "blood-coagulation factor",
   "therapeuticClass": "general_medicine",
@@ -19607,7 +19609,8 @@
     "url": "https://www.medicines.org.uk/emc/medicine/23194",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/23194"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -19638,7 +19641,7 @@
    "blood"
   ],
   "strength": "20ml",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "blood-coagulation factor",
   "therapeuticClass": "general_medicine",
@@ -19692,7 +19695,8 @@
     "url": "https://www.medicines.org.uk/emc/medicine/23194",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/23194"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -22339,7 +22343,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -24759,7 +24764,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=2a2238e9-4b5d-c56d-8663-dd354ff9ae0c&type=pdf"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -24844,7 +24850,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=2a2238e9-4b5d-c56d-8663-dd354ff9ae0c&type=pdf"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -24929,7 +24936,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=2a2238e9-4b5d-c56d-8663-dd354ff9ae0c&type=pdf"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -25014,7 +25022,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=2a2238e9-4b5d-c56d-8663-dd354ff9ae0c&type=pdf"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -25099,7 +25108,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=2a2238e9-4b5d-c56d-8663-dd354ff9ae0c&type=pdf"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -40860,7 +40870,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -47163,7 +47174,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -48437,7 +48449,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=046e61c9-9298-4b2e-b76e-b26b81fecd20"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -48522,7 +48535,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=046e61c9-9298-4b2e-b76e-b26b81fecd20"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -48607,7 +48621,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=046e61c9-9298-4b2e-b76e-b26b81fecd20"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -58982,7 +58997,7 @@
    "cetuximab"
   ],
   "strength": "100mg/20ml",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -58994,10 +59009,10 @@
   "oldPriceEgp": 3026.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "مضاد لمستقبل عامل نمو البشرة، بالتسريب الوريدي في رعاية أورام متخصصة، لسرطان الخلايا الحرشفية بالرأس والرقبة (مع الإشعاع للمرض المتقدم موضعيًا/إقليميًا؛ ومع علاج بلاتيني+فلورويوراسيل خطًا أول للمرض المنتكس/النقيلي؛ وحده بعد فشل البلاتين) وللسرطان القولوني المستقيمي النقيلي RAS البري المعبر عن EGFR، أو BRAF V600E الطافر بعد علاج سابق مع إنكورافينيب، حسب النشرة واختيار الاختبارات.",
-  "indicationsEn": "EGFR antagonist, intravenous infusion in specialist oncology care, for squamous cell carcinoma of the head and neck (with radiation for locally/regionally advanced disease; with platinum-based therapy+fluorouracil first-line for recurrent/metastatic disease; single-agent after platinum failure) and for metastatic colorectal cancer that is RAS wild-type EGFR-expressing, or BRAF V600E-mutant after prior therapy with encorafenib, as labelled and test-selected.",
-  "usesSummaryAr": "مضاد لمستقبل عامل نمو البشرة، بالتسريب الوريدي في رعاية أورام متخصصة، لسرطان الخلايا الحرشفية بالرأس والرقبة (مع الإشعاع للمرض المتقدم موضعيًا/إقليميًا؛ ومع علاج بلاتيني+فلورويوراسيل خطًا أول للمرض المنتكس/النقيلي؛ وحده بعد فشل البلاتين) وللسرطان القولوني المستقيمي النقيلي RAS البري المعبر عن EGFR، أو BRAF V600E الطافر بعد علاج سابق مع إنكورافينيب، حسب النشرة واختيار الاختبارات.",
-  "usesSummaryEn": "EGFR antagonist, intravenous infusion in specialist oncology care, for squamous cell carcinoma of the head and neck (with radiation for locally/regionally advanced disease; with platinum-based therapy+fluorouracil first-line for recurrent/metastatic disease; single-agent after platinum failure) and for metastatic colorectal cancer that is RAS wild-type EGFR-expressing, or BRAF V600E-mutant after prior therapy with encorafenib, as labelled and test-selected.",
+  "indicationsAr": "مضاد لمستقبل EGFR، وبيُعطى بالتسريب الوريدي فقط تحت إشراف متخصص أورام. في سرطان الخلايا الحرشفية بالرأس والرقبة: مع العلاج الإشعاعي في المرض المتقدم موضعيًا، ومع كيماوي فيه بلاتين + فلورويوراسيل كخط أول في المرض المتكرر/المنتشر. وفي سرطان القولون والمستقيم المنتشر المعبر عن EGFR وRAS طبيعي (لازم تحليل RAS معتمد قبل العلاج): مع كيماوي فيه إرينوتيكان، أو كخط أول مع FOLFOX، أو لوحده بعد فشل علاج فيه أوكساليبلاتين وإرينوتيكان وعدم تحمل الإرينوتيكان؛ وكمان مع إنكورافينيب في سرطان القولون المنتشر بطفرة BRAF V600E حسب النشرة. ما يتاخدش لو RAS فيه طفرة أو حالته مش معروفة في سرطان القولون.",
+  "indicationsEn": "EGFR antagonist, intravenous infusion only in specialist oncology care. Head and neck squamous cell carcinoma: with radiation for locally advanced disease; with platinum-based chemotherapy plus fluorouracil first-line for recurrent/metastatic disease (EU). Metastatic colorectal cancer, EGFR-expressing and RAS wild-type (validated RAS testing required): with irinotecan-based chemotherapy, first-line with FOLFOX, or single-agent after failure of oxaliplatin- and irinotecan-based therapy and irinotecan intolerance; and BRAF V600E-mutant metastatic colorectal cancer with encorafenib (after prior systemic therapy, and first-line with encorafenib+FOLFOX where labelled). Not for RAS-mutant or unknown-RAS colorectal cancer.",
+  "usesSummaryAr": "مضاد لمستقبل EGFR، وبيُعطى بالتسريب الوريدي فقط تحت إشراف متخصص أورام. في سرطان الخلايا الحرشفية بالرأس والرقبة: مع العلاج الإشعاعي في المرض المتقدم موضعيًا، ومع كيماوي فيه بلاتين + فلورويوراسيل كخط أول في المرض المتكرر/المنتشر. وفي سرطان القولون والمستقيم المنتشر المعبر عن EGFR وRAS طبيعي (لازم تحليل RAS معتمد قبل العلاج): مع كيماوي فيه إرينوتيكان، أو كخط أول مع FOLFOX، أو لوحده بعد فشل علاج فيه أوكساليبلاتين وإرينوتيكان وعدم تحمل الإرينوتيكان؛ وكمان مع إنكورافينيب في سرطان القولون المنتشر بطفرة BRAF V600E حسب النشرة. ما يتاخدش لو RAS فيه طفرة أو حالته مش معروفة في سرطان القولون.",
+  "usesSummaryEn": "EGFR antagonist, intravenous infusion only in specialist oncology care. Head and neck squamous cell carcinoma: with radiation for locally advanced disease; with platinum-based chemotherapy plus fluorouracil first-line for recurrent/metastatic disease (EU). Metastatic colorectal cancer, EGFR-expressing and RAS wild-type (validated RAS testing required): with irinotecan-based chemotherapy, first-line with FOLFOX, or single-agent after failure of oxaliplatin- and irinotecan-based therapy and irinotecan intolerance; and BRAF V600E-mutant metastatic colorectal cancer with encorafenib (after prior systemic therapy, and first-line with encorafenib+FOLFOX where labelled). Not for RAS-mutant or unknown-RAS colorectal cancer.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -59036,7 +59051,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.ema.europa.eu/en/documents/product-information/erbitux-epar-product-information_en.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -61515,8 +61531,8 @@
   },
   "warningsSummaryAr": "يحتوي على سلفيت قد يسبب تفاعلات تحسسية شديدة وتشنجًا قصبيًا. لا يُنصح به في البورفيريا الحادة (لا توجد معلومات سلامة). يُوقف العلاج عند حدوث حمى ولا يُستأنف. يُفضَّل تجنبه أثناء الحمل؛ ولا يُنصح بالرضاعة أثناء العلاج. وقد يخفض كرياتينين المصل المقاس بصورة زائفة.",
   "warningsSummaryEn": "Contains sulfite, which may cause severe allergic reactions and bronchospasm. Not recommended in acute porphyria (no safety information). Stop treatment if fever occurs and do not restart. Preferably avoid in pregnancy; breastfeeding not recommended during treatment. May falsely lower measured serum creatinine.",
-  "contraindicationsAr": "فرط الحساسية للإيثامسيلات أو لأي مكوّن آخر.",
-  "contraindicationsEn": "Hypersensitivity to ethamsylate or any other component.",
+  "contraindicationsAr": "فرط الحساسية للإيثامسيلات أو لأي مكوّن آخر. لا يُنصح به/يُمنع في البورفيريا الحادة حسب النشرة؛ ولا يُستخدم عند ثبوت حساسية للسلفيت، مع حذر خاص في الربو القصبي (الحقن المحتوية على سلفيت).",
+  "contraindicationsEn": "Hypersensitivity to ethamsylate or any other component. Not recommended/contraindicated in acute porphyria per label; do not use with proven sulfite hypersensitivity, and use particular caution in bronchial asthma (sulfite-containing injection).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -61542,7 +61558,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://base-donnees-publique.medicaments.gouv.fr/medicament/62904574/extrait"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -64769,8 +64786,8 @@
   },
   "warningsSummaryAr": "يحتوي على سلفيت قد يسبب تفاعلات تحسسية شديدة وتشنجًا قصبيًا. لا يُنصح به في البورفيريا الحادة (لا توجد معلومات سلامة). يُوقف العلاج عند حدوث حمى ولا يُستأنف. يُفضَّل تجنبه أثناء الحمل؛ ولا يُنصح بالرضاعة أثناء العلاج. وقد يخفض كرياتينين المصل المقاس بصورة زائفة.",
   "warningsSummaryEn": "Contains sulfite, which may cause severe allergic reactions and bronchospasm. Not recommended in acute porphyria (no safety information). Stop treatment if fever occurs and do not restart. Preferably avoid in pregnancy; breastfeeding not recommended during treatment. May falsely lower measured serum creatinine.",
-  "contraindicationsAr": "فرط الحساسية للإيثامسيلات أو لأي مكوّن آخر.",
-  "contraindicationsEn": "Hypersensitivity to ethamsylate or any other component.",
+  "contraindicationsAr": "فرط الحساسية للإيثامسيلات أو لأي مكوّن آخر. لا يُنصح به/يُمنع في البورفيريا الحادة حسب النشرة؛ ولا يُستخدم عند ثبوت حساسية للسلفيت، مع حذر خاص في الربو القصبي (الحقن المحتوية على سلفيت).",
+  "contraindicationsEn": "Hypersensitivity to ethamsylate or any other component. Not recommended/contraindicated in acute porphyria per label; do not use with proven sulfite hypersensitivity, and use particular caution in bronchial asthma (sulfite-containing injection).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -64796,7 +64813,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://base-donnees-publique.medicaments.gouv.fr/medicament/62904574/extrait"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -64852,8 +64870,8 @@
   },
   "warningsSummaryAr": "يحتوي على سلفيت قد يسبب تفاعلات تحسسية شديدة وتشنجًا قصبيًا. لا يُنصح به في البورفيريا الحادة (لا توجد معلومات سلامة). يُوقف العلاج عند حدوث حمى ولا يُستأنف. يُفضَّل تجنبه أثناء الحمل؛ ولا يُنصح بالرضاعة أثناء العلاج. وقد يخفض كرياتينين المصل المقاس بصورة زائفة.",
   "warningsSummaryEn": "Contains sulfite, which may cause severe allergic reactions and bronchospasm. Not recommended in acute porphyria (no safety information). Stop treatment if fever occurs and do not restart. Preferably avoid in pregnancy; breastfeeding not recommended during treatment. May falsely lower measured serum creatinine.",
-  "contraindicationsAr": "فرط الحساسية للإيثامسيلات أو لأي مكوّن آخر.",
-  "contraindicationsEn": "Hypersensitivity to ethamsylate or any other component.",
+  "contraindicationsAr": "فرط الحساسية للإيثامسيلات أو لأي مكوّن آخر. لا يُنصح به/يُمنع في البورفيريا الحادة حسب النشرة؛ ولا يُستخدم عند ثبوت حساسية للسلفيت، مع حذر خاص في الربو القصبي (الحقن المحتوية على سلفيت).",
+  "contraindicationsEn": "Hypersensitivity to ethamsylate or any other component. Not recommended/contraindicated in acute porphyria per label; do not use with proven sulfite hypersensitivity, and use particular caution in bronchial asthma (sulfite-containing injection).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -64879,7 +64897,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://base-donnees-publique.medicaments.gouv.fr/medicament/62904574/extrait"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -65546,7 +65565,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=fe870629-104d-4d67-a7c6-f53bc588121e&type=display",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0dddbe44-b4f4-431f-9011-8a54abbd4cbf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -73332,10 +73352,10 @@
   "oldPriceEgp": 8260.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "محلول أفليبرسيبت 40 ملغ/مل للحقن داخل الجسم الزجاجي فقط (مثبط VEGF): علاج التنكس البقعي الرطب المرتبط بالعمر ووذمة البقعة بعد انسداد وريد الشبكية ووذمة البقعة السكرية واعتلال الشبكية السكري واعتلال شبكية الخدج، حسب النشرة. يُعطى بطبيب عيون في ظروف معقمة فقط — لا وريديًا ولا عضليًا أبدًا.",
-  "indicationsEn": "Aflibercept 40 mg/ml solution for intravitreal injection only (VEGF inhibitor): treatment of neovascular (wet) age-related macular degeneration, macular oedema following retinal vein occlusion, diabetic macular oedema, diabetic retinopathy and retinopathy of prematurity, per label. Ophthalmologist administration under aseptic conditions only — never intravenous or intramuscular.",
-  "usesSummaryAr": "محلول أفليبرسيبت 40 ملغ/مل للحقن داخل الجسم الزجاجي فقط (مثبط VEGF): علاج التنكس البقعي الرطب المرتبط بالعمر ووذمة البقعة بعد انسداد وريد الشبكية ووذمة البقعة السكرية واعتلال الشبكية السكري واعتلال شبكية الخدج، حسب النشرة. يُعطى بطبيب عيون في ظروف معقمة فقط — لا وريديًا ولا عضليًا أبدًا.",
-  "usesSummaryEn": "Aflibercept 40 mg/ml solution for intravitreal injection only (VEGF inhibitor): treatment of neovascular (wet) age-related macular degeneration, macular oedema following retinal vein occlusion, diabetic macular oedema, diabetic retinopathy and retinopathy of prematurity, per label. Ophthalmologist administration under aseptic conditions only — never intravenous or intramuscular.",
+  "indicationsAr": "محلول أفليبرسيبت 40 ملغ/مل للحقن داخل الجسم الزجاجي فقط (مثبط VEGF): علاج التنكس البقعي الرطب المرتبط بالعمر ووذمة البقعة بعد انسداد وريد الشبكية ووذمة البقعة السكرية واعتلال الشبكية السكري واعتلال شبكية الخدج، حسب النشرة. يُعطى بطبيب عيون في ظروف معقمة فقط — لا وريديًا ولا عضليًا أبدًا. النشرة الأوروبية بتشمل كمان التوعي المشيمي لقصر النظر عند البالغين، أما اعتلال الشبكية السكري فمذكور في النشرة الأمريكية — راجع النشرة المصرية.",
+  "indicationsEn": "Aflibercept 40 mg/ml solution for intravitreal injection only (VEGF inhibitor): treatment of neovascular (wet) age-related macular degeneration, macular oedema following retinal vein occlusion, diabetic macular oedema, diabetic retinopathy and retinopathy of prematurity, per label. Ophthalmologist administration under aseptic conditions only — never intravenous or intramuscular. EU label also includes myopic choroidal neovascularisation in adults; diabetic retinopathy wording is from the US label — check the Egyptian leaflet.",
+  "usesSummaryAr": "محلول أفليبرسيبت 40 ملغ/مل للحقن داخل الجسم الزجاجي فقط (مثبط VEGF): علاج التنكس البقعي الرطب المرتبط بالعمر ووذمة البقعة بعد انسداد وريد الشبكية ووذمة البقعة السكرية واعتلال الشبكية السكري واعتلال شبكية الخدج، حسب النشرة. يُعطى بطبيب عيون في ظروف معقمة فقط — لا وريديًا ولا عضليًا أبدًا. النشرة الأوروبية بتشمل كمان التوعي المشيمي لقصر النظر عند البالغين، أما اعتلال الشبكية السكري فمذكور في النشرة الأمريكية — راجع النشرة المصرية.",
+  "usesSummaryEn": "Aflibercept 40 mg/ml solution for intravitreal injection only (VEGF inhibitor): treatment of neovascular (wet) age-related macular degeneration, macular oedema following retinal vein occlusion, diabetic macular oedema, diabetic retinopathy and retinopathy of prematurity, per label. Ophthalmologist administration under aseptic conditions only — never intravenous or intramuscular. EU label also includes myopic choroidal neovascularisation in adults; diabetic retinopathy wording is from the US label — check the Egyptian leaflet.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": true,
@@ -73374,12 +73394,13 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=f96cfd69-da34-41ee-90a9-610a4655cd1c",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/125387s084lbl.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
    "pregnancy": "caution",
-   "breastfeeding": "not_safe",
+   "breastfeeding": "caution",
    "diabetes": "caution",
    "blood_pressure": "caution",
    "kidneys": "undeclared",

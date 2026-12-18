@@ -10523,7 +10523,7 @@
    "pertuzumab"
   ],
   "strength": "1200mg/600mg",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "subcutaneous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -10544,8 +10544,8 @@
    "diabetes": false,
    "pregnancy": true,
    "lactation": true,
-   "kidney": true,
-   "liver": true,
+   "kidney": false,
+   "liver": false,
    "heart": true
   },
   "warningsSummaryAr": "تحذيرات مؤطرة: اعتلال عضلة القلب — فشل قلب تحت سريري/سريري، الأعلى مع الأنثراسيكلينات؛ قيّم كسر القذف البطيني الأيسر قبل/أثناء العلاج واطلب رعاية عند ضيق نفس أو تورم أو خفقان. سمية للجنين — قد تسبب وفاة الجنين/عيوبًا خلقية بما فيها متلازمة قلة السائل الأمنيوسي؛ منع حمل فعال أثناء العلاج ولمدة 7 أشهر بعد آخر جرعة (النشرة الأمريكية)، لا تستخدمي في الحمل. سمية رئوية — مرض رئوي خلالي/متلازمة ضائقة تنفسية حادة خطيرة/قاتلة ممكنة. تفاعلات مرتبطة بالحقن/حساسية بما فيها المفرطة. الرضاعة: لا ترضعي أثناء العلاج ولمدة 7 أشهر بعد آخر جرعة (النشرة الأمريكية). إشراف أورام مختص فقط.",
@@ -10577,7 +10577,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=27dd5e6b-72cd-458d-a015-cf4dab5800da&version=10"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -10585,9 +10586,9 @@
    "breastfeeding": "not_safe",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
-   "kidneys": "caution",
+   "kidneys": "undeclared",
    "heart": "caution",
-   "liver": "caution"
+   "liver": "undeclared"
   },
   "safetySubstances": [
    "pertuzumab",
@@ -10614,7 +10615,7 @@
    "pertuzumab"
   ],
   "strength": "600mg/600mg",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "subcutaneous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -10635,8 +10636,8 @@
    "diabetes": false,
    "pregnancy": true,
    "lactation": true,
-   "kidney": true,
-   "liver": true,
+   "kidney": false,
+   "liver": false,
    "heart": true
   },
   "warningsSummaryAr": "تحذيرات مؤطرة: اعتلال عضلة القلب — فشل قلب تحت سريري/سريري، الأعلى مع الأنثراسيكلينات؛ قيّم كسر القذف البطيني الأيسر قبل/أثناء العلاج واطلب رعاية عند ضيق نفس أو تورم أو خفقان. سمية للجنين — قد تسبب وفاة الجنين/عيوبًا خلقية بما فيها متلازمة قلة السائل الأمنيوسي؛ منع حمل فعال أثناء العلاج ولمدة 7 أشهر بعد آخر جرعة (النشرة الأمريكية)، لا تستخدمي في الحمل. سمية رئوية — مرض رئوي خلالي/متلازمة ضائقة تنفسية حادة خطيرة/قاتلة ممكنة. تفاعلات مرتبطة بالحقن/حساسية بما فيها المفرطة. الرضاعة: لا ترضعي أثناء العلاج ولمدة 7 أشهر بعد آخر جرعة (النشرة الأمريكية). إشراف أورام مختص فقط.",
@@ -10668,7 +10669,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=27dd5e6b-72cd-458d-a015-cf4dab5800da&version=10"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -10676,9 +10678,9 @@
    "breastfeeding": "not_safe",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
-   "kidneys": "caution",
+   "kidneys": "undeclared",
    "heart": "caution",
-   "liver": "caution"
+   "liver": "undeclared"
   },
   "safetySubstances": [
    "pertuzumab",
@@ -34078,7 +34080,7 @@
    "ixekizumab"
   ],
   "strength": "80mg",
-  "dosageForm": "vial",
+  "dosageForm": "prefilled_syringe",
   "route": "subcutaneous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -34132,7 +34134,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=ac96658a-d7dc-4c7c-8928-2adcdf4318b2&type=pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -45793,8 +45796,8 @@
    "aflibercept"
   ],
   "strength": "25mg",
-  "dosageForm": "vial_iv_im",
-  "route": "parenteral_iv_im",
+  "dosageForm": "vial",
+  "route": "intravenous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "1",
@@ -45805,23 +45808,23 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "دواعي الاستعمال: These highlights do not include all the information needed to use AHZANTIVE safely and effectively.",
-  "indicationsEn": "These highlights do not include all the information needed to use AHZANTIVE safely and effectively.",
-  "usesSummaryAr": "دواعي الاستعمال: These highlights do not include all the information needed to use AHZANTIVE safely and effectively.",
-  "usesSummaryEn": "These highlights do not include all the information needed to use AHZANTIVE safely and effectively.",
+  "indicationsAr": "زالتراب (زيف-أفليبرسبت) مثبط لعامل نمو بطانة الأوعية (VEGF)، بيُعطى بالتسريب الوريدي فقط تحت إشراف متخصص أورام، مع فلورويوراسيل وليوكوفورين وإرينوتيكان (FOLFIRI) لعلاج سرطان القولون والمستقيم المنتشر المقاوم لعلاج فيه أوكساليبلاتين أو اللي تقدم بعده. ممنوع عضلي وممنوع داخل العين نهائيًا.",
+  "indicationsEn": "Zaltrap (ziv-aflibercept), a VEGF inhibitor, for intravenous infusion only in specialist oncology care, in combination with fluorouracil, leucovorin and irinotecan (FOLFIRI) for metastatic colorectal cancer resistant to or progressed after an oxaliplatin-containing regimen. Never intramuscular and never intravitreal/ophthalmic.",
+  "usesSummaryAr": "زالتراب (زيف-أفليبرسبت) مثبط لعامل نمو بطانة الأوعية (VEGF)، بيُعطى بالتسريب الوريدي فقط تحت إشراف متخصص أورام، مع فلورويوراسيل وليوكوفورين وإرينوتيكان (FOLFIRI) لعلاج سرطان القولون والمستقيم المنتشر المقاوم لعلاج فيه أوكساليبلاتين أو اللي تقدم بعده. ممنوع عضلي وممنوع داخل العين نهائيًا.",
+  "usesSummaryEn": "Zaltrap (ziv-aflibercept), a VEGF inhibitor, for intravenous infusion only in specialist oncology care, in combination with fluorouracil, leucovorin and irinotecan (FOLFIRI) for metastatic colorectal cancer resistant to or progressed after an oxaliplatin-containing regimen. Never intramuscular and never intravitreal/ophthalmic.",
   "warningsFlags": {
-   "highBloodPressure": false,
-   "diabetes": true,
-   "pregnancy": false,
-   "lactation": false,
-   "kidney": false,
+   "highBloodPressure": true,
+   "diabetes": false,
+   "pregnancy": true,
+   "lactation": true,
+   "kidney": true,
    "liver": false,
-   "heart": false
+   "heart": true
   },
-  "warningsSummaryAr": "يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: مرض السكري.",
-  "warningsSummaryEn": "Caution or warning advised under medical supervision for: Diabetes.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (aflibercept). يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: مرض السكري.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to aflibercept. Caution or warning advised under medical supervision for: Diabetes.",
+  "warningsSummaryAr": "تحذير خطير: نزيف شديد وممكن يكون قاتل ومنه نزيف الجهاز الهضمي، وثقب في الجهاز الهضمي، وضعف التئام الجروح — بيوقف قبل العمليات الاختيارية ولحد ما الجرح يلتئم حسب النشرة، وبيتوقف نهائيًا مع النزيف الشديد أو الثقب أو مضاعفات التئام الجروح. كمان ممكن يعمل ناسور، وارتفاع ضغط أو أزمة ضغط، وجلطات شريانية، وبروتين في البول/متلازمة كلوية/اعتلال أوعية دقيقة تخثري، ونقص عدلات وعدوى، وإسهال وجفاف شديد، واعتلال دماغي خلفي قابل للعكس، وضرر للجنين. لازم متابعة الضغط وبروتين البول وصورة الدم، ووسيلة منع حمل فعالة، وممنوع الرضاعة أثناء العلاج وللفترة المذكورة في النشرة بعده.",
+  "warningsSummaryEn": "BOXED WARNING: severe and sometimes fatal haemorrhage including GI haemorrhage, gastrointestinal perforation, and compromised wound healing — suspend before elective surgery and until wound healing per label; discontinue for severe haemorrhage, GI perforation or wound-healing complications. Also fistula, hypertension/hypertensive crisis, arterial thromboembolic events, proteinuria/nephrotic syndrome/thrombotic microangiopathy, neutropenia and infection, severe diarrhoea/dehydration, reversible posterior leukoencephalopathy, and embryo-foetal toxicity. Monitor blood pressure, urine protein and blood counts; effective contraception; do not breastfeed during treatment and for the labelled period after.",
+  "contraindicationsAr": "حساسية للأفليبرسبت أو أي مكوّن من مكونات الدواء. ما يتاخدش لو فيه نزيف شديد.",
+  "contraindicationsEn": "Hypersensitivity to aflibercept or excipients (EU SmPC; US label lists no contraindications). Do not administer in severe haemorrhage.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -45841,16 +45844,17 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6725df6-50ee-4b0a-b900-d02ba634395d&audience=consumer"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
-   "pregnancy": "caution",
+   "pregnancy": "not_safe",
    "breastfeeding": "not_safe",
    "diabetes": "undeclared",
-   "blood_pressure": "undeclared",
-   "kidneys": "undeclared",
-   "heart": "undeclared",
+   "blood_pressure": "caution",
+   "kidneys": "caution",
+   "heart": "caution",
    "liver": "undeclared"
   },
   "safetySubstances": [
@@ -45872,8 +45876,8 @@
    "aflibercept"
   ],
   "strength": "25mg",
-  "dosageForm": "vial_iv_im",
-  "route": "parenteral_iv_im",
+  "dosageForm": "vial",
+  "route": "intravenous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "1",
@@ -45884,23 +45888,23 @@
   "oldPriceEgp": 9680.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "دواعي الاستعمال: These highlights do not include all the information needed to use AHZANTIVE safely and effectively.",
-  "indicationsEn": "These highlights do not include all the information needed to use AHZANTIVE safely and effectively.",
-  "usesSummaryAr": "دواعي الاستعمال: These highlights do not include all the information needed to use AHZANTIVE safely and effectively.",
-  "usesSummaryEn": "These highlights do not include all the information needed to use AHZANTIVE safely and effectively.",
+  "indicationsAr": "زالتراب (زيف-أفليبرسبت) مثبط لعامل نمو بطانة الأوعية (VEGF)، بيُعطى بالتسريب الوريدي فقط تحت إشراف متخصص أورام، مع فلورويوراسيل وليوكوفورين وإرينوتيكان (FOLFIRI) لعلاج سرطان القولون والمستقيم المنتشر المقاوم لعلاج فيه أوكساليبلاتين أو اللي تقدم بعده. ممنوع عضلي وممنوع داخل العين نهائيًا.",
+  "indicationsEn": "Zaltrap (ziv-aflibercept), a VEGF inhibitor, for intravenous infusion only in specialist oncology care, in combination with fluorouracil, leucovorin and irinotecan (FOLFIRI) for metastatic colorectal cancer resistant to or progressed after an oxaliplatin-containing regimen. Never intramuscular and never intravitreal/ophthalmic.",
+  "usesSummaryAr": "زالتراب (زيف-أفليبرسبت) مثبط لعامل نمو بطانة الأوعية (VEGF)، بيُعطى بالتسريب الوريدي فقط تحت إشراف متخصص أورام، مع فلورويوراسيل وليوكوفورين وإرينوتيكان (FOLFIRI) لعلاج سرطان القولون والمستقيم المنتشر المقاوم لعلاج فيه أوكساليبلاتين أو اللي تقدم بعده. ممنوع عضلي وممنوع داخل العين نهائيًا.",
+  "usesSummaryEn": "Zaltrap (ziv-aflibercept), a VEGF inhibitor, for intravenous infusion only in specialist oncology care, in combination with fluorouracil, leucovorin and irinotecan (FOLFIRI) for metastatic colorectal cancer resistant to or progressed after an oxaliplatin-containing regimen. Never intramuscular and never intravitreal/ophthalmic.",
   "warningsFlags": {
-   "highBloodPressure": false,
-   "diabetes": true,
-   "pregnancy": false,
-   "lactation": false,
-   "kidney": false,
+   "highBloodPressure": true,
+   "diabetes": false,
+   "pregnancy": true,
+   "lactation": true,
+   "kidney": true,
    "liver": false,
-   "heart": false
+   "heart": true
   },
-  "warningsSummaryAr": "يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: مرض السكري.",
-  "warningsSummaryEn": "Caution or warning advised under medical supervision for: Diabetes.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (aflibercept). يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: مرض السكري.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to aflibercept. Caution or warning advised under medical supervision for: Diabetes.",
+  "warningsSummaryAr": "تحذير خطير: نزيف شديد وممكن يكون قاتل ومنه نزيف الجهاز الهضمي، وثقب في الجهاز الهضمي، وضعف التئام الجروح — بيوقف قبل العمليات الاختيارية ولحد ما الجرح يلتئم حسب النشرة، وبيتوقف نهائيًا مع النزيف الشديد أو الثقب أو مضاعفات التئام الجروح. كمان ممكن يعمل ناسور، وارتفاع ضغط أو أزمة ضغط، وجلطات شريانية، وبروتين في البول/متلازمة كلوية/اعتلال أوعية دقيقة تخثري، ونقص عدلات وعدوى، وإسهال وجفاف شديد، واعتلال دماغي خلفي قابل للعكس، وضرر للجنين. لازم متابعة الضغط وبروتين البول وصورة الدم، ووسيلة منع حمل فعالة، وممنوع الرضاعة أثناء العلاج وللفترة المذكورة في النشرة بعده.",
+  "warningsSummaryEn": "BOXED WARNING: severe and sometimes fatal haemorrhage including GI haemorrhage, gastrointestinal perforation, and compromised wound healing — suspend before elective surgery and until wound healing per label; discontinue for severe haemorrhage, GI perforation or wound-healing complications. Also fistula, hypertension/hypertensive crisis, arterial thromboembolic events, proteinuria/nephrotic syndrome/thrombotic microangiopathy, neutropenia and infection, severe diarrhoea/dehydration, reversible posterior leukoencephalopathy, and embryo-foetal toxicity. Monitor blood pressure, urine protein and blood counts; effective contraception; do not breastfeed during treatment and for the labelled period after.",
+  "contraindicationsAr": "حساسية للأفليبرسبت أو أي مكوّن من مكونات الدواء. ما يتاخدش لو فيه نزيف شديد.",
+  "contraindicationsEn": "Hypersensitivity to aflibercept or excipients (EU SmPC; US label lists no contraindications). Do not administer in severe haemorrhage.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -45920,16 +45924,17 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6725df6-50ee-4b0a-b900-d02ba634395d&audience=consumer"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
-   "pregnancy": "caution",
+   "pregnancy": "not_safe",
    "breastfeeding": "not_safe",
    "diabetes": "undeclared",
-   "blood_pressure": "undeclared",
-   "kidneys": "undeclared",
-   "heart": "undeclared",
+   "blood_pressure": "caution",
+   "kidneys": "caution",
+   "heart": "caution",
    "liver": "undeclared"
   },
   "safetySubstances": [

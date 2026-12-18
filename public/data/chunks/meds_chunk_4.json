@@ -21580,8 +21580,8 @@
    "liver": false,
    "heart": false
   },
-  "warningsSummaryAr": "لوحظ زيادة خطر متلازمة غيلان-باريه خلال 42 يومًا بعد التطعيم (دراسات ما بعد التسويق، أساسًا ≥65 سنة) — اطلب رعاية عاجلة عند ضعف متقدم أو تنميل أو صعوبة مشي/تنفس. قد يحدث إغماء — راقب بعد الحقن. أجّل عند مرض حموي شديد حاد. الحمل: لا بيانات، يُفضل تجنبه/تأجيله لبعد الحمل. تأثير الرضاعة لم يُدرس — مشورة مختص. ألم/احمرار/تورم مكان الحقن وإرهاق وألم عضلات وصداع وحمى/رعشة شائعة وقد تكون ملحوظة 2–3 أيام. أكمل سلسلة الجرعتين حسب النشرة.",
-  "warningsSummaryEn": "Increased Guillain-Barré syndrome risk observed in 42 days after vaccination (post-marketing studies, mainly ≥65 years) — seek urgent care for progressive weakness, numbness or difficulty walking/breathing. Syncope can occur — observe after injection. Postpone in acute severe febrile illness. Pregnancy: no data, preferable to avoid/delay until after pregnancy. Breastfeeding effect not studied — specialist advice. Injection-site pain/redness/swelling, fatigue, muscle pain, headache, fever/chills are common and can be marked for 2–3 days. Complete the 2-dose series as labelled.",
+  "warningsSummaryAr": "الحقن في العضل بس — ممنوع داخل الوعاء الدموي أو داخل الجلد أو تحت الجلد؛ واحذر مع قلة الصفيحات أو اضطرابات التجلط. اتلاحظت زيادة خطر متلازمة جيلان-باريه خلال 42 يوم بعد التطعيم (دراسات ما بعد التسويق، خصوصًا من 65 سنة) — اطلب رعاية عاجلة مع ضعف بيزيد أو تنميل أو صعوبة مشي أو تنفس. ممكن يحصل إغماء — راقب بعد الحقن. أجّل التطعيم في المرض الحموي الحاد الشديد. الحمل: مافيش بيانات، والأفضل تجنبه أو تأجيله لبعد الحمل. تأثيره على الرضاعة مش مدروس — رأي متخصص. ألم واحمرار وتورم مكان الحقن وتعب وألم عضلات وصداع وحمى ورعشة شائعين وممكن يكونوا واضحين 2–3 أيام. كمّل سلسلة الجرعتين زي النشرة.",
+  "warningsSummaryEn": "Intramuscular injection only — do not administer intravascularly, intradermally or subcutaneously; caution in thrombocytopenia/coagulation disorders. Increased Guillain-Barré syndrome risk observed in 42 days after vaccination (post-marketing studies, mainly ≥65 years) — seek urgent care for progressive weakness, numbness or difficulty walking/breathing. Syncope can occur — observe after injection. Postpone in acute severe febrile illness. Pregnancy: no data, preferable to avoid/delay until after pregnancy. Breastfeeding effect not studied — specialist advice. Injection-site pain/redness/swelling, fatigue, muscle pain, headache, fever/chills are common and can be marked for 2–3 days. Complete the 2-dose series as labelled.",
   "contraindicationsAr": "تاريخ تفاعل تحسسي شديد (مثل الحساسية المفرطة) لأي مكون أو بعد جرعة شينجريكس سابقة.",
   "contraindicationsEn": "History of severe allergic reaction (e.g. anaphylaxis) to any component or after a previous Shingrix dose.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -21609,7 +21609,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=0280849d-5c78-4a9d-8941-4eab429f6bd8"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -22467,7 +22468,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -35099,10 +35101,10 @@
   "oldPriceEgp": 30.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "الفلوكونازول الوريدي: داء المبيضات الفموي البلعومي والمريئي؛ عدوى المبيضات الجهازية الخطيرة بما فيها عدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ التهاب السحايا بالمستخفيات والوقاية من تكراره لدى مرضى الإيدز؛ تقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا أو إشعاعًا (دواعي النشرة).",
-  "indicationsEn": "IV fluconazole: oropharyngeal and esophageal candidiasis; serious systemic candidal infections including urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
-  "usesSummaryAr": "الفلوكونازول الوريدي: داء المبيضات الفموي البلعومي والمريئي؛ عدوى المبيضات الجهازية الخطيرة بما فيها عدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ التهاب السحايا بالمستخفيات والوقاية من تكراره لدى مرضى الإيدز؛ تقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا أو إشعاعًا (دواعي النشرة).",
-  "usesSummaryEn": "IV fluconazole: oropharyngeal and esophageal candidiasis; serious systemic candidal infections including urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
+  "indicationsAr": "محلول فلوكونازول للتسريب الوريدي فقط (لا يُحقن عضليًا أبدًا): داء المبيضات بالفم والبلعوم والمريء؛ وعدوى المبيضات الجهازية الخطيرة بما فيها وجودها بالدم/المنتشرة وعدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ والتهاب السحايا بالمستخفيات والوقاية من تكراره في الإيدز؛ وتقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا/إشعاعًا (حسب النشرة).",
+  "indicationsEn": "Intravenous fluconazole infusion only (never intramuscular): oropharyngeal and oesophageal candidiasis; serious systemic candidal infections including candidemia/disseminated candidiasis, urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
+  "usesSummaryAr": "محلول فلوكونازول للتسريب الوريدي فقط (لا يُحقن عضليًا أبدًا): داء المبيضات بالفم والبلعوم والمريء؛ وعدوى المبيضات الجهازية الخطيرة بما فيها وجودها بالدم/المنتشرة وعدوى المسالك البولية والتهاب الصفاق والالتهاب الرئوي؛ والتهاب السحايا بالمستخفيات والوقاية من تكراره في الإيدز؛ وتقليل حدوث داء المبيضات لدى مرضى زرع نخاع العظم الذين يتلقون علاجًا كيميائيًا سامًا للخلايا/إشعاعًا (حسب النشرة).",
+  "usesSummaryEn": "Intravenous fluconazole infusion only (never intramuscular): oropharyngeal and oesophageal candidiasis; serious systemic candidal infections including candidemia/disseminated candidiasis, urinary tract infection, peritonitis and pneumonia; cryptococcal meningitis and prevention of its recurrence in AIDS; decreasing candidiasis incidence in bone-marrow transplant patients receiving cytotoxic chemotherapy/radiation (label indications).",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -35112,8 +35114,8 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "إطالة QT وتورساد دي بوانت، خاصة مع حالات اضطراب النظم ونقص البوتاسيوم وفشل القلب المتقدم أو الأدوية المتداخلة. أُبلغ عن سمية كبدية وتفاعلات جلدية شديدة. الحذر في اختلال وظيفة الكلى. يُتجنب في الحمل إلا في العدوى الفطرية الشديدة أو المهددة للحياة حيث تفوق الفائدة خطر الجنين؛ ووسيلة منع حمل فعالة أثناء العلاج بالجرعات العالية وبعده وفق النشرة. يُفرز في لبن الأم ولا يُوصى به للمرضعات.",
-  "warningsSummaryEn": "QT prolongation/torsades, especially with proarrhythmic conditions, hypokalemia, advanced cardiac failure or interacting drugs. Hepatotoxicity and severe skin reactions reported. Caution in renal dysfunction. Avoid in pregnancy except severe/life-threatening fungal infection where benefit outweighs fetal risk; effective contraception during and after high-dose treatment per label. Secreted in breast milk - not recommended in nursing mothers.",
+  "warningsSummaryAr": "للتسريب الوريدي فقط — لا يُحقن عضليًا أبدًا. إطالة QT وتورساد دي بوانت، خاصة مع حالات اضطراب النظم ونقص البوتاسيوم وفشل القلب المتقدم أو الأدوية المتداخلة. أُبلغ عن سمية كبدية وتفاعلات جلدية شديدة. الحذر في اختلال وظيفة الكلى. يُتجنب في الحمل إلا في العدوى الفطرية الشديدة أو المهددة للحياة حيث تفوق الفائدة خطر الجنين؛ ووسيلة منع حمل فعالة أثناء العلاج بالجرعات العالية وبعده وفق النشرة. يُفرز في لبن الأم ولا يُوصى به للمرضعات.",
+  "warningsSummaryEn": "Intravenous infusion only — never intramuscular. QT prolongation/torsades, especially with proarrhythmic conditions, hypokalemia, advanced cardiac failure or interacting drugs. Hepatotoxicity and severe skin reactions reported. Caution in renal dysfunction. Avoid in pregnancy except severe/life-threatening fungal infection where benefit outweighs fetal risk; effective contraception during and after high-dose treatment per label. Secreted in breast milk - not recommended in nursing mothers.",
   "contraindicationsAr": "فرط الحساسية للفلوكونازول أو السواغات أو مركبات الآزول ذات الصلة؛ الاستعمال المصاحب لأدوية تطيل فترة QT وتُستقلب بواسطة CYP3A4 مثل الإريثروميسين والبيموزيد والكينيدين.",
   "contraindicationsEn": "Hypersensitivity to fluconazole, excipients or related azole compounds; co-administration of QT-prolonging drugs metabolized by CYP3A4 such as erythromycin, pimozide and quinidine.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -35139,7 +35141,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd24a261-9c15-42b4-8040-89d2dbda174e"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -35331,7 +35334,7 @@
   ],
   "strength": "50mg",
   "dosageForm": "vial_iv_im",
-  "route": "parenteral_iv_im",
+  "route": "intravenous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "5",
@@ -35342,23 +35345,23 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "دواعي الاستعمال: 1 INDICATIONS AND USAGE Fludarabine Phosphate Injection is a nucleotide metabolic inhibitor indicated for: The treatment of adult patients with B-cell chronic lymphocytic leukemia (CLL) who have not responded to or whose disease has progressed during treatment with at least one standard alkylating-agent containing regimen.",
-  "indicationsEn": "1 INDICATIONS AND USAGE Fludarabine Phosphate Injection is a nucleotide metabolic inhibitor indicated for: The treatment of adult patients with B-cell chronic lymphocytic leukemia (CLL) who have not responded to or whose disease has progressed during treatment with at least one standard alkylating-agent containing regimen.",
-  "usesSummaryAr": "دواعي الاستعمال: 1 INDICATIONS AND USAGE Fludarabine Phosphate Injection is a nucleotide metabolic inhibitor indicated for: The treatment of adult patients with B-cell chronic lymphocytic leukemia (CLL) who have not responded to or whose disease has progressed during treatment with at least one standard alkylating-agent containing regimen.",
-  "usesSummaryEn": "1 INDICATIONS AND USAGE Fludarabine Phosphate Injection is a nucleotide metabolic inhibitor indicated for: The treatment of adult patients with B-cell chronic lymphocytic leukemia (CLL) who have not responded to or whose disease has progressed during treatment with at least one standard alkylating-agent containing regimen.",
+  "indicationsAr": "فلودارابين فوسفات للحقن الوريدي بس، وباستخدام متخصص للبالغين المصابين بلوكيميا ليمفاوية مزمنة من نوع خلايا B (CLL): كمكوّن في نظام علاجي مركّب، ولعلاج حالات CLL اللي ما استجابتش أو تقدمت أثناء نظام قياسي واحد على الأقل فيه عامل مؤلكل، حسب النشرة.",
+  "indicationsEn": "Fludarabine phosphate injection, intravenous use only, specialist use in adults with B-cell chronic lymphocytic leukaemia (CLL): as a component of a combination regimen, and for treatment of B-cell CLL that has not responded to or has progressed during at least one standard alkylating-agent-containing regimen, as labelled.",
+  "usesSummaryAr": "فلودارابين فوسفات للحقن الوريدي بس، وباستخدام متخصص للبالغين المصابين بلوكيميا ليمفاوية مزمنة من نوع خلايا B (CLL): كمكوّن في نظام علاجي مركّب، ولعلاج حالات CLL اللي ما استجابتش أو تقدمت أثناء نظام قياسي واحد على الأقل فيه عامل مؤلكل، حسب النشرة.",
+  "usesSummaryEn": "Fludarabine phosphate injection, intravenous use only, specialist use in adults with B-cell chronic lymphocytic leukaemia (CLL): as a component of a combination regimen, and for treatment of B-cell CLL that has not responded to or has progressed during at least one standard alkylating-agent-containing regimen, as labelled.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
-   "kidney": false,
+   "pregnancy": true,
+   "lactation": true,
+   "kidney": true,
    "liver": false,
    "heart": false
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (fludarabine). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to fludarabine. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "استخدام متخصص في علاج الأورام بس. السمية العصبية (غيبوبة وتشنجات وهياج وتشوش) مرتبطة بالجرعة — راقب وأجّل أو وقّف لو حصلت. تثبيط شديد لنخاع العظم (أنيميا ونقص نيوتروفيلات وقلة صفيحات ونقص شامل لخلايا الدم) — راقب صورة الدم. ممكن تحصل قلة خلايا مناعية ذاتية مهددة للحياة أو مميتة منها أنيميا انحلالية مناعية وقلة صفيحات مناعية ومتلازمة إيفانز وهيموفيليا مكتسبة — راقب علامات الانحلال. مرض الطعم ضد المضيف المرتبط بنقل الدم: استخدم منتجات دم مشعّعة بس. ممكن تحصل متلازمة تحلل الورم. تجنب الجمع مع البنتوستاتين (سمية رئوية شديدة أو مميتة). تجنب اللقاحات الحية أثناء العلاج وبعده حسب النشرة. قصور الكلى بيزود التعرض للدواء — قلل الجرعة وراقب كويس؛ وممنوع لو تصفية الكرياتينين أقل من 30 مل/دقيقة. ممكن يضر الجنين — وسيلة منع حمل فعالة حسب النشرة وممنوع الرضاعة أثناء العلاج (وللفترة المسجلة بعده). ممكن يضعف الخصوبة.",
+  "warningsSummaryEn": "Specialist antineoplastic use only. Neurologic toxicity (coma, seizures, agitation, confusion) is dose-dependent — monitor and delay/discontinue if it occurs. Severe myelosuppression (anaemia, neutropenia, thrombocytopenia, pancytopenia) — monitor blood counts. Life-threatening/fatal autoimmune cytopenias incl. autoimmune haemolytic anaemia, ITP, Evans syndrome and acquired haemophilia can occur — monitor for haemolysis. Transfusion-associated graft-versus-host disease: use irradiated blood products only. Tumour lysis syndrome can occur. Avoid combination with pentostatin (severe/fatal pulmonary toxicity). Avoid live vaccines during/after treatment per label. Renal impairment increases exposure — dose reduction and close monitoring; contraindicated below CrCl 30 ml/min. Can cause foetal harm — effective contraception per label and do not breastfeed during treatment (and for the labelled period after). May impair fertility.",
+  "contraindicationsAr": "حساسية للفلودارابين أو أي مكوّن من مكوناته؛ قصور كلى بتصفية كرياتينين أقل من 30 مل/دقيقة؛ أنيميا انحلالية غير معوّضة؛ والرضاعة.",
+  "contraindicationsEn": "Hypersensitivity to fludarabine or any excipient; renal impairment with creatinine clearance <30 ml/min; decompensated haemolytic anaemia; lactation.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -35378,15 +35381,16 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/022137Orig1s015lbl.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
    "pregnancy": "not_safe",
-   "breastfeeding": "undeclared",
+   "breastfeeding": "not_safe",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
-   "kidneys": "caution",
+   "kidneys": "not_safe",
    "heart": "undeclared",
    "liver": "undeclared"
   },
@@ -38461,7 +38465,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.fda.gov/vaccines-blood-biologics/vaccines/fluvirin"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -60604,7 +60609,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -76817,7 +76823,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/102274/smpc"
   ],
   "category": "neurology_psychiatry",
   "safetyStates": {

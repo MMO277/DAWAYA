@@ -4363,7 +4363,7 @@
    "blood"
   ],
   "strength": "250 iu",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "blood-coagulation factor",
   "therapeuticClass": "general_medicine",
@@ -4417,7 +4417,8 @@
     "url": "https://www.medicines.org.uk/emc/medicine/23194",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/23194"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -4448,7 +4449,7 @@
    "blood"
   ],
   "strength": "500 iu",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "blood-coagulation factor",
   "therapeuticClass": "general_medicine",
@@ -4502,7 +4503,8 @@
     "url": "https://www.medicines.org.uk/emc/medicine/23194",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/23194"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -15952,7 +15954,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=fe870629-104d-4d67-a7c6-f53bc588121e&type=display",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0dddbe44-b4f4-431f-9011-8a54abbd4cbf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -16204,7 +16207,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35"
   ],
   "category": "antibiotics",
   "safetyStates": {
@@ -45330,10 +45334,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "دواعي الاستعمال: 1 INDICATIONS AND USAGE Enoxaparin sodium injection is a low molecular weight heparin (LMWH) indicated for: Prophylaxis of deep vein thrombosis (DVT) in abdominal surgery, hip replacement surgery, knee replacement surgery, or medical patients with severely restricted mobility during acute illness ( 1.",
-  "indicationsEn": "1 INDICATIONS AND USAGE Enoxaparin sodium injection is a low molecular weight heparin (LMWH) indicated for: Prophylaxis of deep vein thrombosis (DVT) in abdominal surgery, hip replacement surgery, knee replacement surgery, or medical patients with severely restricted mobility during acute illness ( 1.",
-  "usesSummaryAr": "دواعي الاستعمال: 1 INDICATIONS AND USAGE Enoxaparin sodium injection is a low molecular weight heparin (LMWH) indicated for: Prophylaxis of deep vein thrombosis (DVT) in abdominal surgery, hip replacement surgery, knee replacement surgery, or medical patients with severely restricted mobility during acute illness ( 1.",
-  "usesSummaryEn": "1 INDICATIONS AND USAGE Enoxaparin sodium injection is a low molecular weight heparin (LMWH) indicated for: Prophylaxis of deep vein thrombosis (DVT) in abdominal surgery, hip replacement surgery, knee replacement surgery, or medical patients with severely restricted mobility during acute illness ( 1.",
+  "indicationsAr": "إينوكسابارين صوديوم (هيبارين منخفض الوزن الجزيئي) للحقن تحت الجلد (وحقنة وريدية بس ضمن بروتوكول جلطة القلب الحادة STEMI المسجل): الوقاية من جلطة الوريد العميق في جراحات البطن وجراحات استبدال مفصل الفخذ أو الركبة، أو للمرضى الباطنيين اللي حركتهم مقيدة جدًا أثناء مرض حاد؛ وعلاج جلطة الوريد العميق الحادة داخل المستشفى مع أو من غير جلطة رئوية، وعلاجها خارج المستشفى لو مافيش جلطة رئوية (مع الوارفارين زي النشرة)؛ والوقاية من المضاعفات الإقفارية للذبحة غير المستقرة وجلطة القلب من غير موجة Q (مع الأسبرين)؛ وعلاج جلطة القلب الحادة بارتفاع ST المُدارة طبيًا أو بالقسطرة (مع الأسبرين)، حسب النشرة. ممنوع تمامًا الحقن العضلي.",
+  "indicationsEn": "Enoxaparin sodium (low-molecular-weight heparin) injection, subcutaneous (IV bolus only within the labelled acute STEMI protocol): prophylaxis of deep-vein thrombosis in abdominal surgery, hip/knee replacement surgery, or medical patients with severely restricted mobility during acute illness; inpatient treatment of acute DVT with or without pulmonary embolism and outpatient treatment of acute DVT without pulmonary embolism (with warfarin as labelled); prophylaxis of ischaemic complications of unstable angina and non-Q-wave myocardial infarction (with aspirin); and treatment of acute ST-elevation myocardial infarction managed medically or with PCI (with aspirin), as labelled. Never give intramuscularly.",
+  "usesSummaryAr": "إينوكسابارين صوديوم (هيبارين منخفض الوزن الجزيئي) للحقن تحت الجلد (وحقنة وريدية بس ضمن بروتوكول جلطة القلب الحادة STEMI المسجل): الوقاية من جلطة الوريد العميق في جراحات البطن وجراحات استبدال مفصل الفخذ أو الركبة، أو للمرضى الباطنيين اللي حركتهم مقيدة جدًا أثناء مرض حاد؛ وعلاج جلطة الوريد العميق الحادة داخل المستشفى مع أو من غير جلطة رئوية، وعلاجها خارج المستشفى لو مافيش جلطة رئوية (مع الوارفارين زي النشرة)؛ والوقاية من المضاعفات الإقفارية للذبحة غير المستقرة وجلطة القلب من غير موجة Q (مع الأسبرين)؛ وعلاج جلطة القلب الحادة بارتفاع ST المُدارة طبيًا أو بالقسطرة (مع الأسبرين)، حسب النشرة. ممنوع تمامًا الحقن العضلي.",
+  "usesSummaryEn": "Enoxaparin sodium (low-molecular-weight heparin) injection, subcutaneous (IV bolus only within the labelled acute STEMI protocol): prophylaxis of deep-vein thrombosis in abdominal surgery, hip/knee replacement surgery, or medical patients with severely restricted mobility during acute illness; inpatient treatment of acute DVT with or without pulmonary embolism and outpatient treatment of acute DVT without pulmonary embolism (with warfarin as labelled); prophylaxis of ischaemic complications of unstable angina and non-Q-wave myocardial infarction (with aspirin); and treatment of acute ST-elevation myocardial infarction managed medically or with PCI (with aspirin), as labelled. Never give intramuscularly.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": false,
@@ -45343,8 +45347,8 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر — أورام دموية نخاعية/فوق الجافية مع التخدير الناحي/البزل النخاعي قد تسبب شللًا طويل الأمد أو دائمًا. خطر نزف متزايد: تُراقب علامات النزف والصفائح (قلة الصفائح المستحثة بالهيبارين) ووظائف الكلى؛ يلزم تعديل الجرعة مع ضعف الكلى الشديد. الحذر مع ارتفاع الضغط غير المنضبط، والجراحة/الإصابة الحديثة، والقرحة أو اضطرابات النزف، ومع مضادات الصفائح/التخثر/الالتهاب غير الستيرويدية. الحمل/الرضاعة بمشورة متخصصة؛ ولا تُستخدم تركيبات الكحول البنزيلي لحديثي الولادة/الخدج.",
-  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
+  "warningsSummaryAr": "تحذير مؤطر — التجمع الدموي حول الحبل الشوكي مع التخدير النصفي أو البزل الشوكي ممكن يسبب شلل طويل المدى أو دائم. ممنوع تمامًا الحقن العضلي. خطر النزيف بيزيد: راقب النزيف والصفيحات (نقص الصفيحات الناتج عن الهيبارين HIT) ووظائف الكلى؛ وتعديل الجرعة في قصور الكلى الشديد. احذر مع الضغط العالي غير المتحكم فيه، والجراحة أو الإصابة الحديثة، والقرحة أو اضطرابات النزيف، ومع أدوية مضادات الصفيحات أو مضادات التجلط أو مضادات الالتهاب غير الستيرويدية. الحمل والرضاعة برأي متخصص؛ والمستحضرات اللي فيها كحول بنزيلي ممنوعة لحديثي الولادة والمبتسرين.",
+  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Never give intramuscularly. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
   "contraindicationsAr": "نزف كبير نشط؛ تاريخ قلة صفائح مناعية مستحثة بالهيبارين خلال آخر 100 يوم أو وجود أجسام مضادة دائرة؛ الحساسية للإينوكسابارين أو الهيبارين أو منتجات الخنزير؛ الحساسية للكحول البنزيلي في التركيبة متعددة الجرعات فقط.",
   "contraindicationsEn": "Active major bleeding; history of immune-mediated heparin-induced thrombocytopenia within the past 100 days or circulating antibodies; hypersensitivity to enoxaparin, heparin or pork products; hypersensitivity to benzyl alcohol for multiple-dose formulation only.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -45372,7 +45376,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e2875df-0f0c-46ec-990f-69108f383f58",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -45380,7 +45385,7 @@
    "breastfeeding": "caution",
    "diabetes": "undeclared",
    "blood_pressure": "caution",
-   "kidneys": "not_safe",
+   "kidneys": "caution",
    "heart": "caution",
    "liver": "caution"
   },
@@ -46530,8 +46535,8 @@
   },
   "warningsSummaryAr": "قد يحدث التهاب باطن العين وانفصال شبكية والتهاب أوعية شبكية مع/دون انسداد وارتفاع ضغط العين — يُراقب قبل/بعد الحقن ويُبلَّغ فورًا عن احمرار/ألم العين أو تغير الرؤية. خطر انصمام خثاري شرياني محتمل مع مثبطات VEGF داخل الزجاجي؛ وكانت الأحداث المميتة أكثر في تجارب وذمة البقعة/اعتلال الشبكية السكري مع العلاج الشهري. لا دراسات كافية في الحمل وإفرازه في الرضاعة غير معروف — مشورة متخصصة؛ والحذر مع السكري/ارتفاع الضغط/أمراض القلب.",
   "warningsSummaryEn": "Endophthalmitis, retinal detachment, retinal vasculitis with/without occlusion and intraocular pressure increases may occur — monitor before/after injection and report eye redness/pain or vision change immediately. Potential arterial thromboembolic risk with intravitreal VEGF inhibitors; fatal events were more frequent in diabetic macular oedema/retinopathy trials with monthly treatment. No adequate pregnancy studies and breastfeeding excretion unknown — specialist advice; caution in diabetes/hypertension/cardiac disease.",
-  "contraindicationsAr": "عدوى عينية أو حول العين؛ الحساسية للرانيبيزوماب أو السواغات (وملخص الخصائص الأوروبي أيضًا: التهاب شديد نشط داخل العين).",
-  "contraindicationsEn": "Ocular or periocular infection; hypersensitivity to ranibizumab or excipients (EU SmPC also: active severe intraocular inflammation).",
+  "contraindicationsAr": "عدوى في العين أو حولها؛ التهاب شديد نشط داخل العين؛ حساسية للرانيبيزوماب أو أي مكوّن من مكوناته.",
+  "contraindicationsEn": "Ocular or periocular infection; active severe intraocular inflammation; hypersensitivity to ranibizumab or any excipient.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -46557,7 +46562,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de4e66cc-ca05-4dc9-8262-e00e9b41c36d",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/125156s128lbl.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -46615,8 +46621,8 @@
   },
   "warningsSummaryAr": "قد يحدث التهاب باطن العين وانفصال شبكية والتهاب أوعية شبكية مع/دون انسداد وارتفاع ضغط العين — يُراقب قبل/بعد الحقن ويُبلَّغ فورًا عن احمرار/ألم العين أو تغير الرؤية. خطر انصمام خثاري شرياني محتمل مع مثبطات VEGF داخل الزجاجي؛ وكانت الأحداث المميتة أكثر في تجارب وذمة البقعة/اعتلال الشبكية السكري مع العلاج الشهري. لا دراسات كافية في الحمل وإفرازه في الرضاعة غير معروف — مشورة متخصصة؛ والحذر مع السكري/ارتفاع الضغط/أمراض القلب.",
   "warningsSummaryEn": "Endophthalmitis, retinal detachment, retinal vasculitis with/without occlusion and intraocular pressure increases may occur — monitor before/after injection and report eye redness/pain or vision change immediately. Potential arterial thromboembolic risk with intravitreal VEGF inhibitors; fatal events were more frequent in diabetic macular oedema/retinopathy trials with monthly treatment. No adequate pregnancy studies and breastfeeding excretion unknown — specialist advice; caution in diabetes/hypertension/cardiac disease.",
-  "contraindicationsAr": "عدوى عينية أو حول العين؛ الحساسية للرانيبيزوماب أو السواغات (وملخص الخصائص الأوروبي أيضًا: التهاب شديد نشط داخل العين).",
-  "contraindicationsEn": "Ocular or periocular infection; hypersensitivity to ranibizumab or excipients (EU SmPC also: active severe intraocular inflammation).",
+  "contraindicationsAr": "عدوى في العين أو حولها؛ التهاب شديد نشط داخل العين؛ حساسية للرانيبيزوماب أو أي مكوّن من مكوناته.",
+  "contraindicationsEn": "Ocular or periocular infection; active severe intraocular inflammation; hypersensitivity to ranibizumab or any excipient.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -46642,7 +46648,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de4e66cc-ca05-4dc9-8262-e00e9b41c36d",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/125156s128lbl.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -47140,7 +47147,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=046e61c9-9298-4b2e-b76e-b26b81fecd20"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -47225,7 +47233,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=046e61c9-9298-4b2e-b76e-b26b81fecd20"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -48921,7 +48930,7 @@
    "leuprolide acetate"
   ],
   "strength": "22.5mg/2ml",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intramuscular",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -48946,8 +48955,8 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "قد يؤدي الارتفاع الأولي للتستوستيرون/توهج الورم لتفاقم مؤقت لأعراض سرطان البروستاتا (ألم عظام، انسداد بولي، خطر ضغط الحبل الشوكي) — راقب الأسابيع الأولى والتستوستيرون وPSA. الحرمان من الأندروجين يزيد مخاطر ارتفاع السكر/السكري والأحداث القلبية (احتشاء/وفاة مفاجئة/سكتة) وإطالة QT وفقدان العظام/الكسور والهبات الساخنة وتغيرات المزاج والتشنجات لدى القابلين. قد يضعف الخصوبة لدى الرجال/النساء؛ انصح بشأن تخطيط/منع الحمل (وسيلة غير هرمونية عند الاقتضاء). لا يُنصح بالرضاعة/غير مخصص لها.",
-  "warningsSummaryEn": "Initial testosterone surge/tumour flare may transiently worsen prostate-cancer symptoms (bone pain, urinary obstruction, cord compression risk) — monitor first weeks, testosterone and PSA. Androgen deprivation increases risks of hyperglycaemia/diabetes, cardiovascular events (MI/sudden death/stroke), QT prolongation, bone loss/fracture, hot flushes, mood changes and convulsions in susceptible patients. May impair fertility in males/females; counsel on pregnancy planning/prevention (non-hormonal contraception where relevant). Breastfeeding not recommended/not indicated.",
+  "warningsSummaryAr": "قد يؤدي الارتفاع الأولي للتستوستيرون/توهج الورم لتفاقم مؤقت لأعراض سرطان البروستاتا (ألم عظام، انسداد بولي، خطر ضغط الحبل الشوكي) — راقب الأسابيع الأولى والتستوستيرون وPSA. الحرمان من الأندروجين يزيد مخاطر ارتفاع السكر/السكري والأحداث القلبية (احتشاء/وفاة مفاجئة/سكتة) وإطالة QT وفقدان العظام/الكسور والهبات الساخنة وتغيرات المزاج والتشنجات لدى القابلين. قد يضعف الخصوبة لدى الرجال/النساء؛ انصح بشأن تخطيط/منع الحمل (وسيلة غير هرمونية عند الاقتضاء). لا يُنصح بالرضاعة/غير مخصص لها. حصلت تفاعلات جلدية شديدة ومنها متلازمة ستيفنز-جونسون وانحلال البشرة السمي — وقف الدواء واطلب رعاية عاجلة لو ظهر طفح مؤلم أو فقاعات أو قرح في الفم/الأغشية المخاطية.",
+  "warningsSummaryEn": "Initial testosterone surge/tumour flare may transiently worsen prostate-cancer symptoms (bone pain, urinary obstruction, cord compression risk) — monitor first weeks, testosterone and PSA. Androgen deprivation increases risks of hyperglycaemia/diabetes, cardiovascular events (MI/sudden death/stroke), QT prolongation, bone loss/fracture, hot flushes, mood changes and convulsions in susceptible patients. May impair fertility in males/females; counsel on pregnancy planning/prevention (non-hormonal contraception where relevant). Breastfeeding not recommended/not indicated. Severe cutaneous adverse reactions including Stevens-Johnson syndrome/toxic epidermal necrolysis have occurred — stop and seek urgent care for painful rash, blistering or mucosal sores.",
   "contraindicationsAr": "الحساسية لـGnRH أو ناهضاته أو أي من المكونات. يجب ألا يُستخدم في الحمل (قد يؤذي الجنين/يسبب فقدان الحمل).",
   "contraindicationsEn": "Hypersensitivity to GnRH, GnRH agonists or any component. Must not be used in pregnancy (may cause foetal harm/pregnancy loss).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -48975,7 +48984,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cbc8f94e-7330-4465-05ad-16d64493a5dd",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cbc8f94e-7330-4465-05ad-16d64493a5dd"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -61585,7 +61595,8 @@
     "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfa56ae0-72a5-4294-bd29-25bdb9549f9b",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfa56ae0-72a5-4294-bd29-25bdb9549f9b"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -75854,7 +75865,7 @@
   ],
   "matchedFdaIngredients": [],
   "strength": "0.5ml",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intramuscular",
   "pharmaceuticalCategory": "vaccine",
   "therapeuticClass": "oncology_immunology",
@@ -75903,7 +75914,8 @@
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
    },
-   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4d8781ff-9366-462c-8161-6e958f44fcb4&version=15"
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4d8781ff-9366-462c-8161-6e958f44fcb4&version=15",
+   "https://www.ema.europa.eu/en/documents/product-information/nimenrix-epar-product-information_en.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -75935,7 +75947,7 @@
   ],
   "matchedFdaIngredients": [],
   "strength": "حسب العبوة المسجلة / As labeled on package",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "subcutaneous",
   "pharmaceuticalCategory": "vaccine",
   "therapeuticClass": "oncology_immunology",
@@ -75947,10 +75959,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لقاح مينسيفاكس ACWY بعديد سكريات المكورات السحائية للتحصين النشط للأطفال أكبر من سنتين والمراهقين والبالغين ضد المرض السحائي الغازي بالمكورات السحائية مجموعات A وC وW-135 وY، حسب التوصيات الرسمية (مثل السفر/التعرض المتوطن والمخالطين القريبين وانعدام الطحال/نقص المتممة). حقن تحت الجلد فقط. لا حماية من المجموعة B أو أسباب التهاب سحايا أخرى.",
-  "indicationsEn": "Mencevax ACWY meningococcal polysaccharide vaccine for active immunisation of children older than 2 years, adolescents and adults against invasive meningococcal disease caused by Neisseria meningitidis serogroups A, C, W-135 and Y, per official recommendations (e.g. travel/endemic exposure, close contacts, asplenia/complement deficiency). Subcutaneous injection only. No protection against serogroup B or other causes of meningitis.",
-  "usesSummaryAr": "لقاح مينسيفاكس ACWY بعديد سكريات المكورات السحائية للتحصين النشط للأطفال أكبر من سنتين والمراهقين والبالغين ضد المرض السحائي الغازي بالمكورات السحائية مجموعات A وC وW-135 وY، حسب التوصيات الرسمية (مثل السفر/التعرض المتوطن والمخالطين القريبين وانعدام الطحال/نقص المتممة). حقن تحت الجلد فقط. لا حماية من المجموعة B أو أسباب التهاب سحايا أخرى.",
-  "usesSummaryEn": "Mencevax ACWY meningococcal polysaccharide vaccine for active immunisation of children older than 2 years, adolescents and adults against invasive meningococcal disease caused by Neisseria meningitidis serogroups A, C, W-135 and Y, per official recommendations (e.g. travel/endemic exposure, close contacts, asplenia/complement deficiency). Subcutaneous injection only. No protection against serogroup B or other causes of meningitis.",
+  "indicationsAr": "لقاح مينسيفاكس ACWY بعديد سكريات المكورات السحائية للتحصين النشط للأطفال من عمر سنتين والمراهقين والبالغين ضد المرض السحائي الغازي بالمكورات السحائية مجموعات A وC وW-135 وY، حسب التوصيات الرسمية (مثل السفر/التعرض المتوطن والمخالطين القريبين وانعدام الطحال/نقص المتممة). حقن تحت الجلد فقط. لا حماية من المجموعة B أو أسباب التهاب سحايا أخرى.",
+  "indicationsEn": "Mencevax ACWY meningococcal polysaccharide vaccine for active immunisation of children from 2 years of age, adolescents and adults against invasive meningococcal disease caused by Neisseria meningitidis serogroups A, C, W-135 and Y, per official recommendations (e.g. travel/endemic exposure, close contacts, asplenia/complement deficiency). Subcutaneous injection only. No protection against serogroup B or other causes of meningitis.",
+  "usesSummaryAr": "لقاح مينسيفاكس ACWY بعديد سكريات المكورات السحائية للتحصين النشط للأطفال من عمر سنتين والمراهقين والبالغين ضد المرض السحائي الغازي بالمكورات السحائية مجموعات A وC وW-135 وY، حسب التوصيات الرسمية (مثل السفر/التعرض المتوطن والمخالطين القريبين وانعدام الطحال/نقص المتممة). حقن تحت الجلد فقط. لا حماية من المجموعة B أو أسباب التهاب سحايا أخرى.",
+  "usesSummaryEn": "Mencevax ACWY meningococcal polysaccharide vaccine for active immunisation of children from 2 years of age, adolescents and adults against invasive meningococcal disease caused by Neisseria meningitidis serogroups A, C, W-135 and Y, per official recommendations (e.g. travel/endemic exposure, close contacts, asplenia/complement deficiency). Subcutaneous injection only. No protection against serogroup B or other causes of meningitis.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -75989,7 +76001,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.npra.gov.my/easyarticles/images/users/1051/D3_PI_current.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {

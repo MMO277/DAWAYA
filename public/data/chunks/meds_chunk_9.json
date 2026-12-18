@@ -40285,7 +40285,8 @@
     "url": "https://www.medicines.org.uk/emc/product/100651/smpc",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/100651/smpc"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -51638,7 +51639,7 @@
    "fluorouracil"
   ],
   "strength": "250mg/5ml",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "Antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -51692,7 +51693,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=300304fa-4791-4455-962c-493ae467f504"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -80163,7 +80165,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {

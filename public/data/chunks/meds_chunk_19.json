@@ -7355,7 +7355,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/human/EPAR/prevenar-13"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -38092,10 +38093,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "تحصين نشط ضد السعار (داء الكلب) لكل الأعمار: وقاية قبل التعرض (جرعات أساسية ومنشطة) ووقاية بعد التعرض المشتبه أو المؤكد لفيروس السعار، وتتبدأ في أسرع وقت ممكن. الحقن عضلي فقط.",
+  "indicationsEn": "Active immunisation against rabies in individuals of all ages: pre-exposure prophylaxis (primary course and boosters) and post-exposure prophylaxis after suspected or proven rabies exposure, started as soon as possible. Intramuscular administration only.",
+  "usesSummaryAr": "تحصين نشط ضد السعار (داء الكلب) لكل الأعمار: وقاية قبل التعرض (جرعات أساسية ومنشطة) ووقاية بعد التعرض المشتبه أو المؤكد لفيروس السعار، وتتبدأ في أسرع وقت ممكن. الحقن عضلي فقط.",
+  "usesSummaryEn": "Active immunisation against rabies in individuals of all ages: pre-exposure prophylaxis (primary course and boosters) and post-exposure prophylaxis after suspected or proven rabies exposure, started as soon as possible. Intramuscular administration only.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -38134,7 +38135,8 @@
     "url": "https://www.medicines.org.uk/emc/product/100651/smpc",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/100651/smpc"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -48815,8 +48817,8 @@
    "beta"
   ],
   "strength": "3000 i.u.",
-  "dosageForm": "vial_iv_im",
-  "route": "parenteral_iv_im",
+  "dosageForm": "prefilled_syringe",
+  "route": "subcutaneous",
   "pharmaceuticalCategory": "hematopoietic.erythropoiesis-stimulating agent (esa)",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "6",
@@ -48827,23 +48829,23 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "دواعي الاستعمال: 1 INDICATIONS AND USAGE PROCRIT is an erythropoiesis-stimulating agent (ESA) indicated for: Treatment of anemia due to Chronic Kidney Disease (CKD) in patients on dialysis and not on dialysis ( 1.",
-  "indicationsEn": "1 INDICATIONS AND USAGE PROCRIT is an erythropoiesis-stimulating agent (ESA) indicated for: Treatment of anemia due to Chronic Kidney Disease (CKD) in patients on dialysis and not on dialysis ( 1.",
-  "usesSummaryAr": "دواعي الاستعمال: 1 INDICATIONS AND USAGE PROCRIT is an erythropoiesis-stimulating agent (ESA) indicated for: Treatment of anemia due to Chronic Kidney Disease (CKD) in patients on dialysis and not on dialysis ( 1.",
-  "usesSummaryEn": "1 INDICATIONS AND USAGE PROCRIT is an erythropoiesis-stimulating agent (ESA) indicated for: Treatment of anemia due to Chronic Kidney Disease (CKD) in patients on dialysis and not on dialysis ( 1.",
+  "indicationsAr": "إيبويتين بيتا لعلاج الأنيميا المصحوبة بأعراض بسبب مرض الكلى المزمن عند مرضى الغسيل واللي لسه ما بدأوش غسيل؛ والوقاية من أنيميا الأطفال المبتسرين بوزن 750–1500 جرام وعمر حملي أقل من 34 أسبوع؛ وعلاج الأنيميا المصحوبة بأعراض عند البالغين المصابين بأورام غير نخاعية وبياخدوا علاج كيميائي؛ وزيادة كمية الدم الذاتي المتبرع بيه قبل عملية مجدولة، حسب النشرة المسجلة.",
+  "indicationsEn": "Epoetin beta for: treatment of symptomatic anaemia associated with chronic kidney disease in patients on dialysis and not yet on dialysis; prevention of anaemia of prematurity in infants with birth weight 750–1500 g and gestational age less than 34 weeks; treatment of symptomatic anaemia in adult patients with non-myeloid malignancies receiving chemotherapy; and increasing the yield of autologous blood in a pre-donation programme, per the registered leaflet.",
+  "usesSummaryAr": "إيبويتين بيتا لعلاج الأنيميا المصحوبة بأعراض بسبب مرض الكلى المزمن عند مرضى الغسيل واللي لسه ما بدأوش غسيل؛ والوقاية من أنيميا الأطفال المبتسرين بوزن 750–1500 جرام وعمر حملي أقل من 34 أسبوع؛ وعلاج الأنيميا المصحوبة بأعراض عند البالغين المصابين بأورام غير نخاعية وبياخدوا علاج كيميائي؛ وزيادة كمية الدم الذاتي المتبرع بيه قبل عملية مجدولة، حسب النشرة المسجلة.",
+  "usesSummaryEn": "Epoetin beta for: treatment of symptomatic anaemia associated with chronic kidney disease in patients on dialysis and not yet on dialysis; prevention of anaemia of prematurity in infants with birth weight 750–1500 g and gestational age less than 34 weeks; treatment of symptomatic anaemia in adult patients with non-myeloid malignancies receiving chemotherapy; and increasing the yield of autologous blood in a pre-donation programme, per the registered leaflet.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": true,
    "pregnancy": true,
-   "lactation": false,
+   "lactation": true,
    "kidney": true,
-   "liver": false,
+   "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: الحمل، ارتفاع ضغط الدم، مرض السكري، أمراض القلب، أمراض الكلى.",
-  "warningsSummaryEn": "Caution or warning advised under medical supervision for: Pregnancy, High Blood Pressure, Diabetes, Heart Disease, Kidney Disease.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (erythropoietin-beta). يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: الحمل، ارتفاع ضغط الدم، مرض السكري، أمراض القلب، أمراض الكلى.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to erythropoietin-beta. Caution or warning advised under medical supervision for: Pregnancy, High Blood Pressure, Diabetes, Heart Disease, Kidney Disease.",
+  "warningsSummaryAr": "يتبدأ العلاج تحت إشراف طبيب خبير بالاستعمالات دي. تابع الهيموجلوبين والصفائح وتجنّب ارتفاع الهيموجلوبين بسرعة أو زيادة عن اللازم. ممكن يحصل ارتفاع ضغط أو أزمة ضغط (صداع شديد وتشوش وتشنجات) وجلطات زي جلطة القلب أو السكتة أو جلطات الأوعية — سيطر على الضغط واطلب رعاية عاجلة عند صداع شديد أو ألم صدر أو ضيق نفس أو تورم رجل. اتسجلت حالات عدم تنسج كرات الدم الحمراء النقي بسبب أجسام مضادة للإريثروبويتين، وتشنجات، وارتفاع بوتاسيوم، وتفاعلات جلدية خطيرة. حذر في الصرع وارتفاع الصفائح وفشل الكبد المزمن والأنيميا المقاومة مع زيادة الأرومات. الحمل والرضاعة: بس لو الفايدة أكبر من الخطر وبرأي مختص.",
+  "warningsSummaryEn": "Initiate under a physician experienced in these indications. Monitor haemoglobin and platelets; avoid excessive haemoglobin rise. Hypertension/hypertensive crisis (headache, confusion, seizures) and thromboembolic events including myocardial infarction, stroke and vascular thrombosis can occur — control blood pressure and seek urgent care for severe headache, chest pain, breathlessness or leg swelling. Pure red cell aplasia from anti-erythropoietin antibodies, seizures, hyperkalaemia and serious skin reactions have been reported. Caution in epilepsy, thrombocytosis, chronic liver failure and refractory anaemia with excess blasts. Pregnancy/breastfeeding: use only if benefit outweighs risk, per specialist advice.",
+  "contraindicationsAr": "حساسية معروفة للإيبويتين بيتا أو أي مكوّن؛ وضغط دم عالي مش متسيطر عليه كويس. وفي حالة زيادة الدم الذاتي المتبرع بيه: ممنوع عند اللي جالهم جلطة قلب أو سكتة في الشهر اللي قبل العلاج، أو ذبحة صدرية غير مستقرة، أو عندهم خطر عالي لجلطات الأوردة العميقة (زي تاريخ سابق لجلطات وريدية).",
+  "contraindicationsEn": "Known hypersensitivity to epoetin beta or any excipient; poorly controlled hypertension. For increasing autologous blood yield: must not be used in patients who in the preceding month had myocardial infarction or stroke, patients with unstable angina pectoris, or patients at increased risk of deep venous thrombosis (e.g. history of venous thromboembolism).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -48863,17 +48865,18 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://pi-pil-repository.sahpra.org.za/wp-content/uploads/2023/02/Recormon-30-000-PI_12Aug2022.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
-   "pregnancy": "undeclared",
-   "breastfeeding": "undeclared",
-   "diabetes": "undeclared",
-   "blood_pressure": "undeclared",
-   "kidneys": "undeclared",
-   "heart": "undeclared",
-   "liver": "undeclared"
+   "pregnancy": "caution",
+   "breastfeeding": "caution",
+   "diabetes": "caution",
+   "blood_pressure": "caution",
+   "kidneys": "caution",
+   "heart": "caution",
+   "liver": "caution"
   },
   "safetySubstances": [
    "erythropoietin-beta"
@@ -48895,8 +48898,8 @@
    "beta"
   ],
   "strength": "4000 i.u.",
-  "dosageForm": "vial_iv_im",
-  "route": "parenteral_iv_im",
+  "dosageForm": "prefilled_syringe",
+  "route": "subcutaneous",
   "pharmaceuticalCategory": "hematopoietic.erythropoiesis-stimulating agent (esa)",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "6",
@@ -48915,18 +48918,18 @@
    "highBloodPressure": true,
    "diabetes": true,
    "pregnancy": true,
-   "lactation": false,
+   "lactation": true,
    "kidney": true,
-   "liver": false,
+   "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: الحمل، ارتفاع ضغط الدم، مرض السكري، أمراض القلب، أمراض الكلى.",
-  "warningsSummaryEn": "Caution or warning advised under medical supervision for: Pregnancy, High Blood Pressure, Diabetes, Heart Disease, Kidney Disease.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (erythropoietin-beta). يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: الحمل، ارتفاع ضغط الدم، مرض السكري، أمراض القلب، أمراض الكلى.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to erythropoietin-beta. Caution or warning advised under medical supervision for: Pregnancy, High Blood Pressure, Diabetes, Heart Disease, Kidney Disease.",
+  "warningsSummaryAr": "يتبدأ العلاج تحت إشراف طبيب خبير بالاستعمالات دي. تابع الهيموجلوبين والصفائح وتجنّب ارتفاع الهيموجلوبين بسرعة أو زيادة عن اللازم. ممكن يحصل ارتفاع ضغط أو أزمة ضغط (صداع شديد وتشوش وتشنجات) وجلطات زي جلطة القلب أو السكتة أو جلطات الأوعية — سيطر على الضغط واطلب رعاية عاجلة عند صداع شديد أو ألم صدر أو ضيق نفس أو تورم رجل. اتسجلت حالات عدم تنسج كرات الدم الحمراء النقي بسبب أجسام مضادة للإريثروبويتين، وتشنجات، وارتفاع بوتاسيوم، وتفاعلات جلدية خطيرة. حذر في الصرع وارتفاع الصفائح وفشل الكبد المزمن والأنيميا المقاومة مع زيادة الأرومات. الحمل والرضاعة: بس لو الفايدة أكبر من الخطر وبرأي مختص.",
+  "warningsSummaryEn": "Initiate under a physician experienced in these indications. Monitor haemoglobin and platelets; avoid excessive haemoglobin rise. Hypertension/hypertensive crisis (headache, confusion, seizures) and thromboembolic events including myocardial infarction, stroke and vascular thrombosis can occur — control blood pressure and seek urgent care for severe headache, chest pain, breathlessness or leg swelling. Pure red cell aplasia from anti-erythropoietin antibodies, seizures, hyperkalaemia and serious skin reactions have been reported. Caution in epilepsy, thrombocytosis, chronic liver failure and refractory anaemia with excess blasts. Pregnancy/breastfeeding: use only if benefit outweighs risk, per specialist advice.",
+  "contraindicationsAr": "حساسية معروفة للإيبويتين بيتا أو أي مكوّن؛ وضغط دم عالي مش متسيطر عليه كويس. وفي حالة زيادة الدم الذاتي المتبرع بيه: ممنوع عند اللي جالهم جلطة قلب أو سكتة في الشهر اللي قبل العلاج، أو ذبحة صدرية غير مستقرة، أو عندهم خطر عالي لجلطات الأوردة العميقة (زي تاريخ سابق لجلطات وريدية).",
+  "contraindicationsEn": "Known hypersensitivity to epoetin beta or any excipient; poorly controlled hypertension. For increasing autologous blood yield: must not be used in patients who in the preceding month had myocardial infarction or stroke, patients with unstable angina pectoris, or patients at increased risk of deep venous thrombosis (e.g. history of venous thromboembolism).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
-  "verificationStatus": "verified",
+  "verificationStatus": "requires_verification",
   "missingFields": [
    "barcode"
   ],
@@ -48943,17 +48946,18 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://pi-pil-repository.sahpra.org.za/wp-content/uploads/2023/02/Recormon-30-000-PI_12Aug2022.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
-   "pregnancy": "undeclared",
-   "breastfeeding": "undeclared",
-   "diabetes": "undeclared",
-   "blood_pressure": "undeclared",
-   "kidneys": "undeclared",
-   "heart": "undeclared",
-   "liver": "undeclared"
+   "pregnancy": "caution",
+   "breastfeeding": "caution",
+   "diabetes": "caution",
+   "blood_pressure": "caution",
+   "kidneys": "caution",
+   "heart": "caution",
+   "liver": "caution"
   },
   "safetySubstances": [
    "erythropoietin-beta"
@@ -60008,8 +60012,8 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "يُعطى بحذر عند الاعتماد المعروف أو المشتبه فيه على الأفيونات، بما فيه حديثو ولادة أمهات معتمدات: فقد يثير العكس المفاجئ انسحابًا حادًا. قد يعود تثبيط التنفس مع زوال أثر النالوكسون، فيلزم الرصد وقد تلزم جرعات متكررة ومراقبة وطلب رعاية طارئة. أُبلغ عن ارتفاع ضغط واضطراب نظم ووذمة رئوية وتوقف قلب، خاصة مع مرض قلبي وعائي أو اعتماد. في الحمل يتطلب اعتماد الأم والجنين وارتفاع الضغط الشديد في المخاض موازنة المنفعة والخطر؛ ولا يُحجب في الجرعة الزائدة المهددة للحياة.",
-  "warningsSummaryEn": "Give cautiously in known/suspected opioid dependence, including newborns of dependent mothers: abrupt reversal can precipitate acute withdrawal. Respiratory depression may recur as naloxone wears off — observe and repeat dosing/monitoring may be needed; seek emergency care. Hypertension, arrhythmias, pulmonary oedema and cardiac arrest reported, particularly with cardiovascular disease or dependence. In pregnancy, maternal/fetal dependence and severe hypertension in labour require risk-benefit judgement; do not withhold in life-threatening overdose.",
+  "warningsSummaryAr": "ممكن يتاخد وريدي أو عضلي أو تحت الجلد حسب النشرة. اديه بحذر مع الاعتماد المعروف أو المشتبه على الأفيونات، بما فيهم حديثي ولادة أمهات معتمدات عليها: عكس التأثير فجأة ممكن يثير أعراض انسحاب حادة. تثبيط التنفس ممكن يرجع لما مفعول النالوكسون يخلص — راقب وممكن تحتاج جرعات متكررة ومتابعة؛ واطلب رعاية طارئة. اتسجل ارتفاع ضغط واضطراب ضربات قلب وارتشاح رئوي وتوقف قلب، خصوصًا مع أمراض القلب والأوعية أو الاعتماد. في الحمل، اعتماد الأم والجنين وارتفاع الضغط الشديد أثناء الولادة محتاجين تقييم فايدة وخطر؛ وممنوع تحجبه في جرعة زايدة مهددة للحياة.",
+  "warningsSummaryEn": "May be given IV, IM or subcutaneously per label. Give cautiously in known/suspected opioid dependence, including newborns of dependent mothers: abrupt reversal can precipitate acute withdrawal. Respiratory depression may recur as naloxone wears off — observe and repeat dosing/monitoring may be needed; seek emergency care. Hypertension, arrhythmias, pulmonary oedema and cardiac arrest reported, particularly with cardiovascular disease or dependence. In pregnancy, maternal/foetal dependence and severe hypertension in labour require risk-benefit judgement; do not withhold in life-threatening overdose.",
   "contraindicationsAr": "فرط الحساسية المعروف للنالوكسون أو مكونات الصيغة.",
   "contraindicationsEn": "Known hypersensitivity to naloxone or formulation components.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -60037,7 +60041,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=73c1bad3-6ac3-8682-e053-2a91aa0a176a&type=pdf"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -62589,7 +62594,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35"
   ],
   "category": "antibiotics",
   "safetyStates": {

@@ -179,7 +179,7 @@
    "fluorouracil"
   ],
   "strength": "250mg/5ml",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "Antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -231,7 +231,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=300304fa-4791-4455-962c-493ae467f504"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -10610,10 +10611,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "نيفوبام 20 ملغ/2 مل محلول للحقن (مسكّن مركزي غير أفيوني): علاج عرضي للألم الحاد، خاصة ألم ما بعد العمليات، لدى البالغين/المراهقين فوق 15 سنة. حقن عضلي عميق أو تسريب وريدي بطيء (أكثر من 15 دقيقة والمريض مستلقٍ)؛ وليس للألم المزمن.",
-  "indicationsEn": "Nefopam 20 mg/2 ml solution for injection (central non-opioid analgesic): symptomatic treatment of acute pain, particularly post-operative pain, in adults/adolescents over 15 years. Deep IM injection or slow IV infusion (over >15 minutes, patient supine); not for chronic pain.",
-  "usesSummaryAr": "نيفوبام 20 ملغ/2 مل محلول للحقن (مسكّن مركزي غير أفيوني): علاج عرضي للألم الحاد، خاصة ألم ما بعد العمليات، لدى البالغين/المراهقين فوق 15 سنة. حقن عضلي عميق أو تسريب وريدي بطيء (أكثر من 15 دقيقة والمريض مستلقٍ)؛ وليس للألم المزمن.",
-  "usesSummaryEn": "Nefopam 20 mg/2 ml solution for injection (central non-opioid analgesic): symptomatic treatment of acute pain, particularly post-operative pain, in adults/adolescents over 15 years. Deep IM injection or slow IV infusion (over >15 minutes, patient supine); not for chronic pain.",
+  "indicationsAr": "نيفوبام 20 مجم/2 مل محلول للحقن (مسكن مركزي مش أفيوني): علاج عرضي للألم الحاد، خصوصًا ألم ما بعد العمليات، للبالغين والمراهقين من 15 سنة. حقن عضلي عميق أو تسريب وريدي بطيء (أكتر من 15 دقيقة والمريض نايم على ضهره)؛ مش للألم المزمن.",
+  "indicationsEn": "Nefopam 20 mg/2 ml solution for injection (central non-opioid analgesic): symptomatic treatment of acute pain, particularly post-operative pain, in adults and adolescents from 15 years. Deep IM injection or slow IV infusion (over >15 minutes, patient supine); not for chronic pain.",
+  "usesSummaryAr": "نيفوبام 20 مجم/2 مل محلول للحقن (مسكن مركزي مش أفيوني): علاج عرضي للألم الحاد، خصوصًا ألم ما بعد العمليات، للبالغين والمراهقين من 15 سنة. حقن عضلي عميق أو تسريب وريدي بطيء (أكتر من 15 دقيقة والمريض نايم على ضهره)؛ مش للألم المزمن.",
+  "usesSummaryEn": "Nefopam 20 mg/2 ml solution for injection (central non-opioid analgesic): symptomatic treatment of acute pain, particularly post-operative pain, in adults and adolescents from 15 years. Deep IM injection or slow IV infusion (over >15 minutes, patient supine); not for chronic pain.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": false,
@@ -10652,7 +10653,8 @@
     "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62580656/extrait",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://base-donnees-publique.medicaments.gouv.fr/medicament/62580656/extrait"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -29231,10 +29233,10 @@
   "oldPriceEgp": 218.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-12-15",
-  "indicationsAr": "دواعي الاستعمال: 1 INDICATIONS AND USAGE Enoxaparin sodium injection is a low molecular weight heparin (LMWH) indicated for: Prophylaxis of deep vein thrombosis (DVT) in abdominal surgery, hip replacement surgery, knee replacement surgery, or medical patients with severely restricted mobility during acute illness ( 1.",
-  "indicationsEn": "1 INDICATIONS AND USAGE Enoxaparin sodium injection is a low molecular weight heparin (LMWH) indicated for: Prophylaxis of deep vein thrombosis (DVT) in abdominal surgery, hip replacement surgery, knee replacement surgery, or medical patients with severely restricted mobility during acute illness ( 1.",
-  "usesSummaryAr": "دواعي الاستعمال: 1 INDICATIONS AND USAGE Enoxaparin sodium injection is a low molecular weight heparin (LMWH) indicated for: Prophylaxis of deep vein thrombosis (DVT) in abdominal surgery, hip replacement surgery, knee replacement surgery, or medical patients with severely restricted mobility during acute illness ( 1.",
-  "usesSummaryEn": "1 INDICATIONS AND USAGE Enoxaparin sodium injection is a low molecular weight heparin (LMWH) indicated for: Prophylaxis of deep vein thrombosis (DVT) in abdominal surgery, hip replacement surgery, knee replacement surgery, or medical patients with severely restricted mobility during acute illness ( 1.",
+  "indicationsAr": "إينوكسابارين صوديوم (هيبارين منخفض الوزن الجزيئي) للحقن تحت الجلد (وحقنة وريدية بس ضمن بروتوكول جلطة القلب الحادة STEMI المسجل): الوقاية من جلطة الوريد العميق في جراحات البطن وجراحات استبدال مفصل الفخذ أو الركبة، أو للمرضى الباطنيين اللي حركتهم مقيدة جدًا أثناء مرض حاد؛ وعلاج جلطة الوريد العميق الحادة داخل المستشفى مع أو من غير جلطة رئوية، وعلاجها خارج المستشفى لو مافيش جلطة رئوية (مع الوارفارين زي النشرة)؛ والوقاية من المضاعفات الإقفارية للذبحة غير المستقرة وجلطة القلب من غير موجة Q (مع الأسبرين)؛ وعلاج جلطة القلب الحادة بارتفاع ST المُدارة طبيًا أو بالقسطرة (مع الأسبرين)، حسب النشرة. ممنوع تمامًا الحقن العضلي.",
+  "indicationsEn": "Enoxaparin sodium (low-molecular-weight heparin) injection, subcutaneous (IV bolus only within the labelled acute STEMI protocol): prophylaxis of deep-vein thrombosis in abdominal surgery, hip/knee replacement surgery, or medical patients with severely restricted mobility during acute illness; inpatient treatment of acute DVT with or without pulmonary embolism and outpatient treatment of acute DVT without pulmonary embolism (with warfarin as labelled); prophylaxis of ischaemic complications of unstable angina and non-Q-wave myocardial infarction (with aspirin); and treatment of acute ST-elevation myocardial infarction managed medically or with PCI (with aspirin), as labelled. Never give intramuscularly.",
+  "usesSummaryAr": "إينوكسابارين صوديوم (هيبارين منخفض الوزن الجزيئي) للحقن تحت الجلد (وحقنة وريدية بس ضمن بروتوكول جلطة القلب الحادة STEMI المسجل): الوقاية من جلطة الوريد العميق في جراحات البطن وجراحات استبدال مفصل الفخذ أو الركبة، أو للمرضى الباطنيين اللي حركتهم مقيدة جدًا أثناء مرض حاد؛ وعلاج جلطة الوريد العميق الحادة داخل المستشفى مع أو من غير جلطة رئوية، وعلاجها خارج المستشفى لو مافيش جلطة رئوية (مع الوارفارين زي النشرة)؛ والوقاية من المضاعفات الإقفارية للذبحة غير المستقرة وجلطة القلب من غير موجة Q (مع الأسبرين)؛ وعلاج جلطة القلب الحادة بارتفاع ST المُدارة طبيًا أو بالقسطرة (مع الأسبرين)، حسب النشرة. ممنوع تمامًا الحقن العضلي.",
+  "usesSummaryEn": "Enoxaparin sodium (low-molecular-weight heparin) injection, subcutaneous (IV bolus only within the labelled acute STEMI protocol): prophylaxis of deep-vein thrombosis in abdominal surgery, hip/knee replacement surgery, or medical patients with severely restricted mobility during acute illness; inpatient treatment of acute DVT with or without pulmonary embolism and outpatient treatment of acute DVT without pulmonary embolism (with warfarin as labelled); prophylaxis of ischaemic complications of unstable angina and non-Q-wave myocardial infarction (with aspirin); and treatment of acute ST-elevation myocardial infarction managed medically or with PCI (with aspirin), as labelled. Never give intramuscularly.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": false,
@@ -29244,8 +29246,8 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر — أورام دموية نخاعية/فوق الجافية مع التخدير الناحي/البزل النخاعي قد تسبب شللًا طويل الأمد أو دائمًا. خطر نزف متزايد: تُراقب علامات النزف والصفائح (قلة الصفائح المستحثة بالهيبارين) ووظائف الكلى؛ يلزم تعديل الجرعة مع ضعف الكلى الشديد. الحذر مع ارتفاع الضغط غير المنضبط، والجراحة/الإصابة الحديثة، والقرحة أو اضطرابات النزف، ومع مضادات الصفائح/التخثر/الالتهاب غير الستيرويدية. الحمل/الرضاعة بمشورة متخصصة؛ ولا تُستخدم تركيبات الكحول البنزيلي لحديثي الولادة/الخدج.",
-  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
+  "warningsSummaryAr": "تحذير مؤطر — التجمع الدموي حول الحبل الشوكي مع التخدير النصفي أو البزل الشوكي ممكن يسبب شلل طويل المدى أو دائم. ممنوع تمامًا الحقن العضلي. خطر النزيف بيزيد: راقب النزيف والصفيحات (نقص الصفيحات الناتج عن الهيبارين HIT) ووظائف الكلى؛ وتعديل الجرعة في قصور الكلى الشديد. احذر مع الضغط العالي غير المتحكم فيه، والجراحة أو الإصابة الحديثة، والقرحة أو اضطرابات النزيف، ومع أدوية مضادات الصفيحات أو مضادات التجلط أو مضادات الالتهاب غير الستيرويدية. الحمل والرضاعة برأي متخصص؛ والمستحضرات اللي فيها كحول بنزيلي ممنوعة لحديثي الولادة والمبتسرين.",
+  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Never give intramuscularly. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
   "contraindicationsAr": "نزف كبير نشط؛ تاريخ قلة صفائح مناعية مستحثة بالهيبارين خلال آخر 100 يوم أو وجود أجسام مضادة دائرة؛ الحساسية للإينوكسابارين أو الهيبارين أو منتجات الخنزير؛ الحساسية للكحول البنزيلي في التركيبة متعددة الجرعات فقط.",
   "contraindicationsEn": "Active major bleeding; history of immune-mediated heparin-induced thrombocytopenia within the past 100 days or circulating antibodies; hypersensitivity to enoxaparin, heparin or pork products; hypersensitivity to benzyl alcohol for multiple-dose formulation only.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -29277,7 +29279,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e2875df-0f0c-46ec-990f-69108f383f58",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -29285,7 +29288,7 @@
    "breastfeeding": "caution",
    "diabetes": "undeclared",
    "blood_pressure": "caution",
-   "kidneys": "not_safe",
+   "kidneys": "caution",
    "heart": "caution",
    "liver": "caution"
   },
@@ -30181,8 +30184,8 @@
    "melphalan"
   ],
   "strength": "50mg",
-  "dosageForm": "vial_iv_im",
-  "route": "parenteral_iv_im",
+  "dosageForm": "vial",
+  "route": "intravenous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "1",
@@ -30193,26 +30196,26 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "علاج الاورام",
-  "indicationsEn": "Melphalan Hydrochloride for Injection is indicated for the palliative treatment of patients with multiple myeloma for whom oral therapy is not appropriate.",
-  "usesSummaryAr": "علاج الاورام.",
-  "usesSummaryEn": "Melphalan Hydrochloride for Injection is indicated for the palliative treatment of patients with multiple myeloma for whom oral therapy is not appropriate.",
+  "indicationsAr": "ميلفالان هيدروكلوريد للحقن الوريدي فقط، وتحت إشراف طبيب متخصص في العلاج الكيماوي: علاج تلطيفي للورم النقوي المتعدد (المايلوما) لما العلاج بالفم ما يكونش مناسب. ممنوع عضلي.",
+  "indicationsEn": "Melphalan hydrochloride for injection, intravenous use only under a physician experienced in cancer chemotherapy: palliative treatment of multiple myeloma in patients for whom oral therapy is not appropriate.",
+  "usesSummaryAr": "ميلفالان هيدروكلوريد للحقن الوريدي فقط، وتحت إشراف طبيب متخصص في العلاج الكيماوي: علاج تلطيفي للورم النقوي المتعدد (المايلوما) لما العلاج بالفم ما يكونش مناسب. ممنوع عضلي.",
+  "usesSummaryEn": "Melphalan hydrochloride for injection, intravenous use only under a physician experienced in cancer chemotherapy: palliative treatment of multiple myeloma in patients for whom oral therapy is not appropriate.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
+   "pregnancy": true,
+   "lactation": true,
    "kidney": true,
-   "liver": true,
+   "liver": false,
    "heart": false
   },
-  "warningsSummaryAr": "يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: أمراض الكلى، أمراض الكبد.",
-  "warningsSummaryEn": "Caution or warning advised under medical supervision for: Kidney Disease, Liver Disease.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (melphalan). يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: أمراض الكلى، أمراض الكبد.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to melphalan. Caution or warning advised under medical supervision for: Kidney Disease, Liver Disease.",
+  "warningsSummaryAr": "تحذير خطير: ما يتاخدش غير تحت إشراف طبيب مؤهل ومتخصص في العلاج الكيماوي. ممكن يعمل تثبيط شديد لنخاع العظم وعدوى أو نزيف، وده أكتر مع الحقن الوريدي من الأقراص، وممكن يعمل حساسية شديدة. الميلفالان ممكن يسبب لوكيميا وطفرات ويضر الجنين، وممنوع مع الرضاعة. تسرب الدواء بره الوريد ممكن يضر الأنسجة، فما يتحقنش مباشرة في وريد طرفي وبيتاخد ببطء في تسريب وريدي سريع أو عن طريق قسطرة مركزية حسب النشرة. لازم متابعة صورة الدم والحذر وتعديل الجرعة مع ضعف الكلى حسب النشرة.",
+  "warningsSummaryEn": "BOXED WARNING: administer only under a qualified physician experienced in cancer chemotherapy. Severe bone-marrow suppression with infection or bleeding may occur, more with IV than oral melphalan; hypersensitivity including anaphylaxis reported. Melphalan is leukaemogenic and potentially mutagenic and can cause foetal harm; do not breastfeed. Extravasation can cause local tissue damage — do not inject directly into a peripheral vein; give slowly into a fast-running IV infusion or via central line per label. Monitor blood counts; dose adjustment/caution in renal impairment per label.",
+  "contraindicationsAr": "لو المرض أظهر مقاومة سابقة للميلفالان، أو فيه حساسية معروفة للميلفالان.",
+  "contraindicationsEn": "Prior resistance of the disease to melphalan, or demonstrated hypersensitivity to melphalan.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
-  "verificationStatus": "verified",
+  "verificationStatus": "requires_verification",
   "missingFields": [
    "barcode"
   ],
@@ -30229,7 +30232,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=2c18beeb-7bd4-4591-94cb-9d7156c1b8e0"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -40317,7 +40321,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a07ed444-54e4-4d45-b6a1-6ea2f6dedc61&version=4",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a07ed444-54e4-4d45-b6a1-6ea2f6dedc61&version=4"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -49484,7 +49489,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/102274/smpc"
   ],
   "category": "neurology_psychiatry",
   "safetyStates": {
@@ -54508,10 +54514,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "مضاد بكتيري من البنسلينات بالحقن لعدوى البكتيريا الحساسة: عدوى الجهاز التنفسي، والتهاب السحايا البكتيري، وتجرثم الدم والتهاب الشغاف، وعدوى الجهاز البولي، حسب وصفة الطبيب. يُحتفظ بالشكل الحقني للعدوى المتوسطة الشدة/الشديدة أو لمن لا يستطيعون أخذ الأشكال الفموية.",
-  "indicationsEn": "Parenteral penicillin antibacterial for infections caused by susceptible bacteria: respiratory tract infections, bacterial meningitis, septicaemia and endocarditis, and urinary tract infections, as prescribed. Reserve the parenteral form for moderately severe/severe infections or patients unable to take oral forms.",
-  "usesSummaryAr": "مضاد بكتيري من البنسلينات بالحقن لعدوى البكتيريا الحساسة: عدوى الجهاز التنفسي، والتهاب السحايا البكتيري، وتجرثم الدم والتهاب الشغاف، وعدوى الجهاز البولي، حسب وصفة الطبيب. يُحتفظ بالشكل الحقني للعدوى المتوسطة الشدة/الشديدة أو لمن لا يستطيعون أخذ الأشكال الفموية.",
-  "usesSummaryEn": "Parenteral penicillin antibacterial for infections caused by susceptible bacteria: respiratory tract infections, bacterial meningitis, septicaemia and endocarditis, and urinary tract infections, as prescribed. Reserve the parenteral form for moderately severe/severe infections or patients unable to take oral forms.",
+  "indicationsAr": "مضاد بكتيري من البنسلينات بالحقن لعدوى البكتيريا الحساسة له: عدوى الجهاز التنفسي، والتهاب السحايا البكتيري، وتسمم الدم والتهاب شغاف القلب، وعدوى المسالك البولية، وعدوى الجهاز الهضمي (السالمونيلا التيفية وأنواع سالمونيلا تانية والشيجيلا)، حسب وصف الطبيب. الشكل الحقن يتحجز للعدوى المتوسطة الشدة أو الشديدة أو للي مش قادرين ياخدوا بالفم.",
+  "indicationsEn": "Parenteral penicillin antibacterial for infections caused by susceptible bacteria: respiratory tract infections, bacterial meningitis, septicaemia and endocarditis, urinary tract infections, and gastrointestinal infections (Salmonella typhi/other Salmonella spp. and Shigella spp.), as prescribed. Reserve the parenteral form for moderately severe/severe infections or patients unable to take oral forms.",
+  "usesSummaryAr": "مضاد بكتيري من البنسلينات بالحقن لعدوى البكتيريا الحساسة له: عدوى الجهاز التنفسي، والتهاب السحايا البكتيري، وتسمم الدم والتهاب شغاف القلب، وعدوى المسالك البولية، وعدوى الجهاز الهضمي (السالمونيلا التيفية وأنواع سالمونيلا تانية والشيجيلا)، حسب وصف الطبيب. الشكل الحقن يتحجز للعدوى المتوسطة الشدة أو الشديدة أو للي مش قادرين ياخدوا بالفم.",
+  "usesSummaryEn": "Parenteral penicillin antibacterial for infections caused by susceptible bacteria: respiratory tract infections, bacterial meningitis, septicaemia and endocarditis, urinary tract infections, and gastrointestinal infections (Salmonella typhi/other Salmonella spp. and Shigella spp.), as prescribed. Reserve the parenteral form for moderately severe/severe infections or patients unable to take oral forms.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -54550,7 +54556,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=06ca924c-5f3a-4924-90f4-5ba623daaa0e&version=2"
   ],
   "category": "antibiotics",
   "safetyStates": {
@@ -54899,7 +54906,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=06ca924c-5f3a-4924-90f4-5ba623daaa0e&version=2"
   ],
   "category": "antibiotics",
   "safetyStates": {

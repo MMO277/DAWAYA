@@ -1334,7 +1334,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -1460,8 +1461,8 @@
    "filgrastim"
   ],
   "strength": "0.5ml",
-  "dosageForm": "infusion",
-  "route": "parenteral_iv_im",
+  "dosageForm": "prefilled_syringe",
+  "route": "intravenous_subcutaneous",
   "pharmaceuticalCategory": "granulocyte colony-stimulating factor (g-csf)",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "1",
@@ -1472,26 +1473,26 @@
   "oldPriceEgp": 721.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-12-15",
-  "indicationsAr": "حالات الانيميا المصاحبة لمرضي السرطان وجرعات الكيماوي",
-  "indicationsEn": "1 INDICATIONS AND USAGE NYPOZI is a leukocyte growth factor indicated to: Decrease the incidence of infection, as manifested by febrile neutropenia, in patients with nonmyeloid malignancies receiving myelosuppressive anti-cancer drugs associated with a significant incidence of severe neutropenia with fever ( 1.",
-  "usesSummaryAr": "حالات الانيميا المصاحبة لمرضي السرطان وجرعات الكيماوي.",
-  "usesSummaryEn": "1 INDICATIONS AND USAGE NYPOZI is a leukocyte growth factor indicated to: Decrease the incidence of infection, as manifested by febrile neutropenia, in patients with nonmyeloid malignancies receiving myelosuppressive anti-cancer drugs associated with a significant incidence of severe neutropenia with fever ( 1.",
+  "indicationsAr": "فيلجراستيم (عامل محفز لكرات الدم البيضاء G-CSF)، حقن تحت الجلد أو تسريب وريدي، وباستخدام متخصص: تقليل مدة نقص النيوتروفيلات وحدوث نقصها المصحوب بحمى عند مرضى بياخدوا علاج كيماوي سام للخلايا لمرض خبيث (ما عدا اللوكيميا النخاعية المزمنة ومتلازمات خلل التنسج النخاعي)؛ وتقليل مدة نقص النيوتروفيلات بعد علاج مُبيد للنخاع وزرع نخاع العظم عند المعرضين لنقص شديد طويل؛ وتحريك الخلايا الجذعية من النخاع للدم الطرفي (PBPC) لجمعها؛ وعلاج طويل المدى لرفع النيوتروفيلات وتقليل العدوى في نقص النيوتروفيلات الشديد الخلقي أو الدوري أو مجهول السبب مع عدوى شديدة أو متكررة؛ وعلاج نقص النيوتروفيلات المستمر في عدوى HIV المتقدمة لتقليل خطر العدوى البكتيرية لو الخيارات التانية مش مناسبة.",
+  "indicationsEn": "Filgrastim (G-CSF), subcutaneous injection or intravenous infusion, specialist use: reduction in duration of neutropenia and incidence of febrile neutropenia in patients treated with established cytotoxic chemotherapy for malignancy (except chronic myeloid leukaemia and myelodysplastic syndromes); reduction in duration of neutropenia in patients undergoing myeloablative therapy followed by bone-marrow transplantation at increased risk of prolonged severe neutropenia; mobilisation of peripheral blood progenitor cells (PBPCs); long-term treatment to increase neutrophil counts and reduce infection incidence/duration in severe congenital, cyclic or idiopathic neutropenia with severe/recurrent infections; and treatment of persistent neutropenia in advanced HIV infection to reduce bacterial infection risk when other options are inappropriate.",
+  "usesSummaryAr": "فيلجراستيم (عامل محفز لكرات الدم البيضاء G-CSF)، حقن تحت الجلد أو تسريب وريدي، وباستخدام متخصص: تقليل مدة نقص النيوتروفيلات وحدوث نقصها المصحوب بحمى عند مرضى بياخدوا علاج كيماوي سام للخلايا لمرض خبيث (ما عدا اللوكيميا النخاعية المزمنة ومتلازمات خلل التنسج النخاعي)؛ وتقليل مدة نقص النيوتروفيلات بعد علاج مُبيد للنخاع وزرع نخاع العظم عند المعرضين لنقص شديد طويل؛ وتحريك الخلايا الجذعية من النخاع للدم الطرفي (PBPC) لجمعها؛ وعلاج طويل المدى لرفع النيوتروفيلات وتقليل العدوى في نقص النيوتروفيلات الشديد الخلقي أو الدوري أو مجهول السبب مع عدوى شديدة أو متكررة؛ وعلاج نقص النيوتروفيلات المستمر في عدوى HIV المتقدمة لتقليل خطر العدوى البكتيرية لو الخيارات التانية مش مناسبة.",
+  "usesSummaryEn": "Filgrastim (G-CSF), subcutaneous injection or intravenous infusion, specialist use: reduction in duration of neutropenia and incidence of febrile neutropenia in patients treated with established cytotoxic chemotherapy for malignancy (except chronic myeloid leukaemia and myelodysplastic syndromes); reduction in duration of neutropenia in patients undergoing myeloablative therapy followed by bone-marrow transplantation at increased risk of prolonged severe neutropenia; mobilisation of peripheral blood progenitor cells (PBPCs); long-term treatment to increase neutrophil counts and reduce infection incidence/duration in severe congenital, cyclic or idiopathic neutropenia with severe/recurrent infections; and treatment of persistent neutropenia in advanced HIV infection to reduce bacterial infection risk when other options are inappropriate.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
+   "pregnancy": true,
+   "lactation": true,
    "kidney": false,
    "liver": false,
    "heart": false
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (filgrastim). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to filgrastim. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "ممكن تحصل حساسية خطيرة منها الحساسية المفرطة — وقّف الدوا نهائيًا بعد أي تفاعل مهم. تضخم الطحال وتمزقه حصل، وأحيانًا كان مميت: أي ألم أعلى البطن شمال أو في طرف الكتف الشمال لازم تقييم عاجل. اتسجلت مشاكل رئوية منها مرض الرئة الخلالي وARDS، ومتلازمة تسرب الشعيرات، والتهاب كبيبات الكلى، والتهاب الشريان الأورطي، وقلة الصفيحات — راقب ووقّف واطلب رعاية متخصصة زي ما النشرة بتقول. ممكن يثير أزمة خلايا منجلية عند مرضى الأنيميا المنجلية. في نقص النيوتروفيلات الشديد المزمن فيه خطر متلازمة خلل تنسج نخاعي أو لوكيميا — متابعة متخصصة. ممنوع استخدامه لرفع جرعة الكيماوي فوق الأنظمة المعروفة. مش منصوح بيه في الحمل؛ والرضاعة: وقّفيها إلا لو الدكتور قال غير كده بعد تقييم الفايدة والخطر. راقب صورة الدم وحجم الطحال حسب النشرة.",
+  "warningsSummaryEn": "Serious hypersensitivity incl. anaphylaxis can occur — permanently discontinue after a clinically significant reaction. Splenomegaly and splenic rupture, sometimes fatal: evaluate left-upper-abdominal/shoulder-tip pain urgently. Pulmonary events incl. interstitial lung disease and ARDS, capillary leak syndrome, glomerulonephritis, aortitis and thrombocytopenia reported — monitor and stop/seek specialist care as label directs. Sickle-cell crisis can be precipitated in sickle-cell disease. In severe chronic neutropenia there is a risk of MDS/leukaemia — specialist monitoring. Do not use to increase cytotoxic chemotherapy dose beyond established regimens. Not recommended in pregnancy; breastfeeding: stop unless doctor directs otherwise after benefit-risk assessment. Monitor blood counts/spleen size per label.",
+  "contraindicationsAr": "حساسية للفيلجراستيم أو أي مكوّن من مكونات المستحضر. مرضى عدم تحمل الفركتوز الوراثي ممنوع ياخدوا المستحضر ده لأنه فيه سوربيتول.",
+  "contraindicationsEn": "Hypersensitivity to filgrastim or any excipient. Patients with hereditary fructose intolerance must not receive this sorbitol-containing product.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
-  "verificationStatus": "verified",
+  "verificationStatus": "requires_verification",
   "missingFields": [
    "barcode"
   ],
@@ -1508,12 +1509,13 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.ema.europa.eu/en/documents/product-information/zarzio-epar-product-information_en.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
-   "pregnancy": "caution",
-   "breastfeeding": "caution",
+   "pregnancy": "not_safe",
+   "breastfeeding": "not_safe",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
    "kidneys": "undeclared",
@@ -1703,7 +1705,7 @@
    "idarubicin"
   ],
   "strength": "10 mg",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -1755,7 +1757,8 @@
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/050734Orig1s032lbl.pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d31254be-6bd2-4ac1-acab-bc00e2209d28"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -1764,8 +1767,8 @@
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
    "kidneys": "caution",
-   "heart": "not_safe",
-   "liver": "not_safe"
+   "heart": "caution",
+   "liver": "caution"
   },
   "safetySubstances": [
    "idarubicin"
@@ -1786,7 +1789,7 @@
    "idarubicin"
   ],
   "strength": "5 mg",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
@@ -1838,7 +1841,8 @@
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/050734Orig1s032lbl.pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d31254be-6bd2-4ac1-acab-bc00e2209d28"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -1847,8 +1851,8 @@
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
    "kidneys": "caution",
-   "heart": "not_safe",
-   "liver": "not_safe"
+   "heart": "caution",
+   "liver": "caution"
   },
   "safetySubstances": [
    "idarubicin"
@@ -16429,10 +16433,10 @@
   "oldPriceEgp": 65.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "indicationsEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
+  "usesSummaryAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "usesSummaryEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": true,
@@ -16469,7 +16473,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -28155,7 +28160,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -50657,8 +50663,8 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر — أورام دموية نخاعية/فوق الجافية مع التخدير الناحي/البزل النخاعي قد تسبب شللًا طويل الأمد أو دائمًا. خطر نزف متزايد: تُراقب علامات النزف والصفائح (قلة الصفائح المستحثة بالهيبارين) ووظائف الكلى؛ يلزم تعديل الجرعة مع ضعف الكلى الشديد. الحذر مع ارتفاع الضغط غير المنضبط، والجراحة/الإصابة الحديثة، والقرحة أو اضطرابات النزف، ومع مضادات الصفائح/التخثر/الالتهاب غير الستيرويدية. الحمل/الرضاعة بمشورة متخصصة؛ ولا تُستخدم تركيبات الكحول البنزيلي لحديثي الولادة/الخدج.",
-  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
+  "warningsSummaryAr": "تحذير مؤطر — التجمع الدموي حول الحبل الشوكي مع التخدير النصفي أو البزل الشوكي ممكن يسبب شلل طويل المدى أو دائم. ممنوع تمامًا الحقن العضلي. خطر النزيف بيزيد: راقب النزيف والصفيحات (نقص الصفيحات الناتج عن الهيبارين HIT) ووظائف الكلى؛ وتعديل الجرعة في قصور الكلى الشديد. احذر مع الضغط العالي غير المتحكم فيه، والجراحة أو الإصابة الحديثة، والقرحة أو اضطرابات النزيف، ومع أدوية مضادات الصفيحات أو مضادات التجلط أو مضادات الالتهاب غير الستيرويدية. الحمل والرضاعة برأي متخصص؛ والمستحضرات اللي فيها كحول بنزيلي ممنوعة لحديثي الولادة والمبتسرين.",
+  "warningsSummaryEn": "Boxed warning — spinal/epidural haematomas with neuraxial anaesthesia/spinal puncture can cause long-term or permanent paralysis. Never give intramuscularly. Increased haemorrhage risk: monitor for bleeding, platelets (HIT) and renal function; dose adjustment in severe renal impairment. Caution with uncontrolled hypertension, recent surgery/trauma, ulcer or bleeding disorders and with antiplatelet/anticoagulant/NSAID therapy. Pregnancy/breastfeeding on specialist advice; benzyl-alcohol formulations must not be used in neonates/premature infants.",
   "contraindicationsAr": "نزف كبير نشط؛ تاريخ قلة صفائح مناعية مستحثة بالهيبارين خلال آخر 100 يوم أو وجود أجسام مضادة دائرة؛ الحساسية للإينوكسابارين أو الهيبارين أو منتجات الخنزير؛ الحساسية للكحول البنزيلي في التركيبة متعددة الجرعات فقط.",
   "contraindicationsEn": "Active major bleeding; history of immune-mediated heparin-induced thrombocytopenia within the past 100 days or circulating antibodies; hypersensitivity to enoxaparin, heparin or pork products; hypersensitivity to benzyl alcohol for multiple-dose formulation only.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -50684,7 +50690,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e2875df-0f0c-46ec-990f-69108f383f58",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59&type=pdf"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -50692,7 +50699,7 @@
    "breastfeeding": "caution",
    "diabetes": "undeclared",
    "blood_pressure": "caution",
-   "kidneys": "not_safe",
+   "kidneys": "caution",
    "heart": "caution",
    "liver": "caution"
   },
@@ -52700,7 +52707,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=2a2238e9-4b5d-c56d-8663-dd354ff9ae0c&type=pdf"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -52785,7 +52793,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=2a2238e9-4b5d-c56d-8663-dd354ff9ae0c&type=pdf"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -52870,7 +52879,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=2a2238e9-4b5d-c56d-8663-dd354ff9ae0c&type=pdf"
   ],
   "category": "analgesics_antipyretics",
   "safetyStates": {
@@ -68802,10 +68812,10 @@
   "oldPriceEgp": 60.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-12-15",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "indicationsEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
+  "usesSummaryAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "usesSummaryEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": true,
@@ -68844,7 +68854,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -68885,10 +68896,10 @@
   "oldPriceEgp": 60.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-12-15",
-  "indicationsAr": "1- يستخدم فى علاج اعراض الكحة.  2- دواء طارد للبلغم وموسع للشعب الهوائية. 3- طعم مميز ومقبول بنكهة المانجو. 4- علاج اعراض التهابات الجهاز التنفسى. 5- دواء آمن لكل افراد الاسرة اطفال وكبار. 6- دواء آمن لمرضى السكر والضغط .  أيفيهيرب  - IVYHERB   شراب الكحة والبلغم- خلاصة أوراق اللبلاب الجافة أيفيهيرب، شراب يحتوي على مستخلص الأوراق الجافة لنبات اللبلاب. الأدوية التي تحتوي على مستخلصات نبات اللبلاب( بما في ذلك أيفيهيرب) توصف/ تستخدم إما بشكل منفرد او مخلوطا مع غيرة من المستخلصات النباتية ، كدواء  يؤخذ  عن طريق الفم لتخفيف السعال و لتهاب الشعب الهوائية. أيضاً  قد يستخدم أيفيهيرب( كعلاج مساعد) فى تخفيف البحة في الصوت (الحنجرة)، تورم اللوزتين (التهاب اللوزتين). تشير بعض الأبحاث أن تناول مستخلصات نبات اللبلاب ( مثل شراب أيفيهيرب )  عن طريق الفم، جنبا إلى جنب مع غيرة  من الأعشاب المختلفة، يحسن أعراض التهاب الشعب الهوائية مثل السعال و البلغم لدى البالغين والأطفال والمراهقين، ويقلل  من السعال في مرضى  التهاب الشعب الهوائية، والتهابات الجهاز التنفسي العلوي، أو نزلات البرد الشائعة. شراب أيفيهيرب يعمل على تخفيف السعال المرتبط بنزلات البرد . ما هي فوائد شراب أيفيهيرب؟ 1- يعمل أيفيهيرب على توسيع القصبات الهوائيه وعلى تهدئه الشعب الهوائيه و بالتالى يعتبر هذا الدواء من الاشربة المثالية للاستخدام بواسطه الاشخاص الذين يعانون صعوبات فى التنفس. . 2- يستخدم فى تخفيف السعال الجاف المستمر حيث يعمل أيفيهيرب على ترطيب الشعب الهوائيه و بالتالى يساعد على تهدئة  الجهاز التنفسي الجاف و المتهيج.  2- يستخدم أيفيهيرب فى تهدئة السعال الرطب ( حيث يعمل كطارد للبلغم ) حيث تعمل المستخلصات الطبيعية فى أيفيهيرب على تسيل ( اذابة ) المخاط السميك و تحويلة الى سائل اقل لزوجة يمكن طردة بسهوله  4- تقوية و تحسين وظائف الرئه.  5- تدعيم الدورة الدموية فى الجهاز التنفسي مما يساهم فى تحسين صحه الجهاز التنفسي و تقوية مناعتة.  أيفيهيرب  شراب يحتوي على أوراق نبات اللبلاب الجافة، و هو منتج طبي عشبي يستخدم كمذيب وطارد للبلغم في حالات السعال الإنتاجي( السعال الرطب).  أيفيهيرب مناسب للبالغين والمراهقين والأطفال من عمر سنتين.  إذا أخذت شراب أيفيهيرب لمدة 7 أيام ولم تشعر بتحسن أو شعر بأن حالتك ازدادت سوءً فيجب عليك التحدث مع الطبيب . ما هي جرعة أيفيهيرب؟ التزم بالجرعات المقررة لك من طبيبك ، أو تلك المدونة علي المنتج.  الجرعات المذكورة لاحقاً إرشادية فقط وتم تأسيسها بناء على وزن الجسم،. أولاً- جرعة الاطفال أقل من سنة استشر طبيب مختص في طب الأطفال قبل الاستخدام . . ثانياً- جرعة الأطفال من 2 إلى 5 سنوات الجرعة  2.5 مل (½ ملعقة صغيرة)، مرتين يوميا لمدة أسبوع. يجب استشارة الطبيب اذا كان الاستعمال يتجاوز 14 يوم . ثالثاً- جرعة الأطفال  من 6 الى 11 سنة الجرعة :  5 مل (1 ملعقة شاي)، 3 مرات يوميا لمدة أسبوع. ولا يجب الاستمرار فى تناول أيفيهيرب لمدة تزيد عن 4 اسابيع. رابعاً- جرعة البالغين 10مل 3 مرات يوميا إرشادات وتوجيهات الاستخدام لا يجب ان تتجاوز مدة 7 ايام دون استشارة الطبيب. من المستحسن مواصلة تناول أيفيهيرب لمدة 2 الى 3 ايام بعد اختفاء الاعراض. من غير المستحسن تناول أيفيهيرب لمدة تزيد عن 4 اسابيع . التحذيرات والاحتياطات لا يجب استعمال أيفيهيرب إذا كانت لديك اى حساسية من اى مكونات الدواء  الحساسية رد فعل خطير تجاة الأدوية، وفي الغالب تظهر أعراض الحساسية( إن وجدت) بعد الجرعة الأولى أو الثانية على شكل طفح جلدى، وتورم فى الوجة والشفتين والعينين، ضيق فى التنفس، بحة فى الصوت. . يجب استشارة الطبيب قبل اعطاء أيفيهيرب للاطفال اقل من سنة . لا تتجاوز الجرعة اليومية الموصى بها. . في حالة استمرار الاعراض بالرغم من تناول أيفيهيرب، أو ظهور اعراض جديدة مثل الحمى او  والشعور بضيق في التنفس، أو صديد  أو نخامة مع دم ( بلغم مع دم ) ، فيجب استشارة الطبيب فى أقرب وقت  . ما هي أضرار شراب أيفيهيرب؟ قد يسبب  أيفيهيرب بعض الاعراض الجانبية، و فى العادة ما تكون هذة الاعراض محتملة ، و يتأقلم  الجسم مع الاستمرار فى استعمال الدواء . الغثيان، والتقيؤ، والإسهال و / أو  ألم فى البطن، و يجب استشارة الطبيب اذا كان أى من تلك الاعراض متفاقمة أو مستمرة لفترة طويلة . معلومات أخرى •\tيجب أن يخزن أيفيهيرب  في درجة حرارة الغرفة. •\tمن المفضل استخدام أيفيهيرب فى مدة أقصاها 3 أشهر بعد فتح زجاجة الدواء .  انتاج شركة جينيركا فارما للادوية",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "1- يستخدم فى علاج اعراض الكحة. 2- دواء طارد للبلغم وموسع للشعب الهوائية.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "indicationsEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
+  "usesSummaryAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "usesSummaryEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": true,
@@ -68925,7 +68936,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -68966,10 +68978,10 @@
   "oldPriceEgp": 55.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "مكمل غذائى مضاد للسعال وطارد للبلغم ويستخدم فى دعم الجهاز التنفسي",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "مكمل غذائى مضاد للسعال وطارد للبلغم ويستخدم فى دعم الجهاز التنفسي.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "indicationsEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
+  "usesSummaryAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "usesSummaryEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": true,
@@ -69006,7 +69018,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -69203,10 +69216,10 @@
   "oldPriceEgp": 42.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-12-15",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "indicationsEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
+  "usesSummaryAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "usesSummaryEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": true,
@@ -69243,7 +69256,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -85528,10 +85542,10 @@
   "oldPriceEgp": 35.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "indicationsEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
+  "usesSummaryAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "usesSummaryEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": true,
@@ -85568,7 +85582,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {

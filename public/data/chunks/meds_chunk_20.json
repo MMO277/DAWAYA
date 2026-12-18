@@ -19608,7 +19608,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -53172,7 +53173,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -59260,7 +59262,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -61052,7 +61055,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a7b5d043-da63-499c-b8bd-adf9295a6975"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -64932,10 +64936,10 @@
   "oldPriceEgp": 13.5,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "علاج الحماض الأيضي الذي قد يحدث في مرض الكلى الشديد، والسكري غير المنضبط، وقصور الدورة الدموية بسبب الصدمة أو الجفاف الشديد، والدورة الدموية خارج الجسم، وتوقف القلب، والحماض اللبني الأولي الشديد؛ وكذلك الحالات التي تتطلب قلوية جهازية كما هو محدد في النشرة.",
-  "indicationsEn": "Treatment of metabolic acidosis which may occur in severe renal disease, uncontrolled diabetes, circulatory insufficiency due to shock or severe dehydration, extracorporeal circulation of blood, cardiac arrest and severe primary lactic acidosis; also conditions requiring systemic alkalinisation as specified in the label.",
-  "usesSummaryAr": "علاج الحماض الأيضي الذي قد يحدث في مرض الكلى الشديد، والسكري غير المنضبط، وقصور الدورة الدموية بسبب الصدمة أو الجفاف الشديد، والدورة الدموية خارج الجسم، وتوقف القلب، والحماض اللبني الأولي الشديد؛ وكذلك الحالات التي تتطلب قلوية جهازية كما هو محدد في النشرة.",
-  "usesSummaryEn": "Treatment of metabolic acidosis which may occur in severe renal disease, uncontrolled diabetes, circulatory insufficiency due to shock or severe dehydration, extracorporeal circulation of blood, cardiac arrest and severe primary lactic acidosis; also conditions requiring systemic alkalinisation as specified in the label.",
+  "indicationsAr": "محلول بيكربونات الصوديوم للتسريب/الحقن الوريدي فقط (لا يُحقن عضليًا أبدًا): علاج الحماض الأيضي الذي قد يحدث في مرض الكلى الشديد، والسكري غير المنضبط، وقصور الدورة الدموية بسبب الصدمة أو الجفاف الشديد، والدورة الدموية خارج الجسم، وتوقف القلب، والحماض اللبني الأولي الشديد؛ وكذلك الحالات التي تتطلب قلوية جهازية كما هو محدد في النشرة.",
+  "indicationsEn": "Intravenous sodium bicarbonate infusion/injection only (never intramuscular): treatment of metabolic acidosis which may occur in severe renal disease, uncontrolled diabetes, circulatory insufficiency due to shock or severe dehydration, extracorporeal circulation of blood, cardiac arrest and severe primary lactic acidosis; also conditions requiring systemic alkalinisation as specified in the label.",
+  "usesSummaryAr": "محلول بيكربونات الصوديوم للتسريب/الحقن الوريدي فقط (لا يُحقن عضليًا أبدًا): علاج الحماض الأيضي الذي قد يحدث في مرض الكلى الشديد، والسكري غير المنضبط، وقصور الدورة الدموية بسبب الصدمة أو الجفاف الشديد، والدورة الدموية خارج الجسم، وتوقف القلب، والحماض اللبني الأولي الشديد؛ وكذلك الحالات التي تتطلب قلوية جهازية كما هو محدد في النشرة.",
+  "usesSummaryEn": "Intravenous sodium bicarbonate infusion/injection only (never intramuscular): treatment of metabolic acidosis which may occur in severe renal disease, uncontrolled diabetes, circulatory insufficiency due to shock or severe dehydration, extracorporeal circulation of blood, cardiac arrest and severe primary lactic acidosis; also conditions requiring systemic alkalinisation as specified in the label.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": true,
@@ -64945,8 +64949,8 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "استخدم المحاليل المحتوية على الصوديوم بحذر شديد، إن استُخدمت، في فشل القلب الاحتقاني، والقصور الكلوي الشديد، وارتفاع ضغط الدم/الوذمة مع احتباس الصوديوم، وقلة/انقطاع البول. قد يسبب الإعطاء الوريدي فرط حمل السوائل/المذابات والتخفيف وفرط الإماهة وحالات الاحتقان أو وذمة الرئة. قد يسبب العلاج المفرط قلاءً أيضيًا وفرط صوديوم الدم. تجنب التسرب خارج الوعاء. في الحمل فقط إذا كان ضروريًا بوضوح.",
-  "warningsSummaryEn": "Use sodium-containing solutions with great care, if at all, in congestive heart failure, severe renal insufficiency, hypertension/oedema with sodium retention, oliguria/anuria. IV administration can cause fluid/solute overload, dilution, overhydration, congested states or pulmonary oedema. Overly aggressive therapy can cause metabolic alkalosis and hypernatraemia. Avoid extravascular infiltration. Give in pregnancy only if clearly needed.",
+  "warningsSummaryAr": "للاستعمال الوريدي فقط — لا يُحقن عضليًا أبدًا؛ وتجنّب التسرب خارج الوريد (إصابة/نخر الأنسجة، خاصة مع المحاليل عالية التركيز). استخدم المحاليل المحتوية على الصوديوم بحذر شديد، إن استُخدمت، في فشل القلب الاحتقاني، والقصور الكلوي الشديد، وارتفاع ضغط الدم/الوذمة مع احتباس الصوديوم، وقلة/انقطاع البول. قد يسبب الإعطاء الوريدي فرط حمل السوائل/المذابات والتخفيف وفرط الإماهة وحالات الاحتقان أو وذمة الرئة. قد يسبب العلاج المفرط قلاءً أيضيًا وفرط صوديوم الدم. تجنب التسرب خارج الوعاء. في الحمل فقط إذا كان ضروريًا بوضوح.",
+  "warningsSummaryEn": "Intravenous use only — never intramuscular; avoid extravascular infiltration (tissue injury/necrosis, especially with hypertonic solutions). Use sodium-containing solutions with great care, if at all, in congestive heart failure, severe renal insufficiency, hypertension/oedema with sodium retention, oliguria/anuria. IV administration can cause fluid/solute overload, dilution, overhydration, congested states or pulmonary oedema. Overly aggressive therapy can cause metabolic alkalosis and hypernatraemia. Avoid extravascular infiltration. Give in pregnancy only if clearly needed.",
   "contraindicationsAr": "المرضى الذين يفقدون الكلوريد بالقيء أو الشفط المعدي المعوي المستمر، والمرضى الذين يتلقون مدرات بول معروفة بأنها تسبب قلاءً ناقص الكلوريد.",
   "contraindicationsEn": "Patients losing chloride by vomiting or continuous gastrointestinal suction, and patients receiving diuretics known to produce hypochloremic alkalosis.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -64974,7 +64978,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=aea54f8d-1cdd-4a5c-a2f7-7317ae4c8fbc&type=display"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -65115,8 +65120,8 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "استخدم المحاليل المحتوية على الصوديوم بحذر شديد، إن استُخدمت، في فشل القلب الاحتقاني، والقصور الكلوي الشديد، وارتفاع ضغط الدم/الوذمة مع احتباس الصوديوم، وقلة/انقطاع البول. قد يسبب الإعطاء الوريدي فرط حمل السوائل/المذابات والتخفيف وفرط الإماهة وحالات الاحتقان أو وذمة الرئة. قد يسبب العلاج المفرط قلاءً أيضيًا وفرط صوديوم الدم. تجنب التسرب خارج الوعاء. في الحمل فقط إذا كان ضروريًا بوضوح.",
-  "warningsSummaryEn": "Use sodium-containing solutions with great care, if at all, in congestive heart failure, severe renal insufficiency, hypertension/oedema with sodium retention, oliguria/anuria. IV administration can cause fluid/solute overload, dilution, overhydration, congested states or pulmonary oedema. Overly aggressive therapy can cause metabolic alkalosis and hypernatraemia. Avoid extravascular infiltration. Give in pregnancy only if clearly needed.",
+  "warningsSummaryAr": "للاستعمال الوريدي فقط — لا يُحقن عضليًا أبدًا؛ وتجنّب التسرب خارج الوريد (إصابة/نخر الأنسجة، خاصة مع المحاليل عالية التركيز). استخدم المحاليل المحتوية على الصوديوم بحذر شديد، إن استُخدمت، في فشل القلب الاحتقاني، والقصور الكلوي الشديد، وارتفاع ضغط الدم/الوذمة مع احتباس الصوديوم، وقلة/انقطاع البول. قد يسبب الإعطاء الوريدي فرط حمل السوائل/المذابات والتخفيف وفرط الإماهة وحالات الاحتقان أو وذمة الرئة. قد يسبب العلاج المفرط قلاءً أيضيًا وفرط صوديوم الدم. تجنب التسرب خارج الوعاء. في الحمل فقط إذا كان ضروريًا بوضوح.",
+  "warningsSummaryEn": "Intravenous use only — never intramuscular; avoid extravascular infiltration (tissue injury/necrosis, especially with hypertonic solutions). Use sodium-containing solutions with great care, if at all, in congestive heart failure, severe renal insufficiency, hypertension/oedema with sodium retention, oliguria/anuria. IV administration can cause fluid/solute overload, dilution, overhydration, congested states or pulmonary oedema. Overly aggressive therapy can cause metabolic alkalosis and hypernatraemia. Avoid extravascular infiltration. Give in pregnancy only if clearly needed.",
   "contraindicationsAr": "المرضى الذين يفقدون الكلوريد بالقيء أو الشفط المعدي المعوي المستمر، والمرضى الذين يتلقون مدرات بول معروفة بأنها تسبب قلاءً ناقص الكلوريد.",
   "contraindicationsEn": "Patients losing chloride by vomiting or continuous gastrointestinal suction, and patients receiving diuretics known to produce hypochloremic alkalosis.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -65144,7 +65149,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=aea54f8d-1cdd-4a5c-a2f7-7317ae4c8fbc&type=display"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -65187,10 +65193,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "علاج الحماض الأيضي الذي قد يحدث في مرض الكلى الشديد، والسكري غير المنضبط، وقصور الدورة الدموية بسبب الصدمة أو الجفاف الشديد، والدورة الدموية خارج الجسم، وتوقف القلب، والحماض اللبني الأولي الشديد؛ وكذلك الحالات التي تتطلب قلوية جهازية كما هو محدد في النشرة.",
-  "indicationsEn": "Treatment of metabolic acidosis which may occur in severe renal disease, uncontrolled diabetes, circulatory insufficiency due to shock or severe dehydration, extracorporeal circulation of blood, cardiac arrest and severe primary lactic acidosis; also conditions requiring systemic alkalinisation as specified in the label.",
-  "usesSummaryAr": "علاج الحماض الأيضي الذي قد يحدث في مرض الكلى الشديد، والسكري غير المنضبط، وقصور الدورة الدموية بسبب الصدمة أو الجفاف الشديد، والدورة الدموية خارج الجسم، وتوقف القلب، والحماض اللبني الأولي الشديد؛ وكذلك الحالات التي تتطلب قلوية جهازية كما هو محدد في النشرة.",
-  "usesSummaryEn": "Treatment of metabolic acidosis which may occur in severe renal disease, uncontrolled diabetes, circulatory insufficiency due to shock or severe dehydration, extracorporeal circulation of blood, cardiac arrest and severe primary lactic acidosis; also conditions requiring systemic alkalinisation as specified in the label.",
+  "indicationsAr": "محلول بيكربونات الصوديوم للتسريب/الحقن الوريدي فقط (لا يُحقن عضليًا أبدًا): علاج الحماض الأيضي الذي قد يحدث في مرض الكلى الشديد، والسكري غير المنضبط، وقصور الدورة الدموية بسبب الصدمة أو الجفاف الشديد، والدورة الدموية خارج الجسم، وتوقف القلب، والحماض اللبني الأولي الشديد؛ وكذلك الحالات التي تتطلب قلوية جهازية كما هو محدد في النشرة.",
+  "indicationsEn": "Intravenous sodium bicarbonate infusion/injection only (never intramuscular): treatment of metabolic acidosis which may occur in severe renal disease, uncontrolled diabetes, circulatory insufficiency due to shock or severe dehydration, extracorporeal circulation of blood, cardiac arrest and severe primary lactic acidosis; also conditions requiring systemic alkalinisation as specified in the label.",
+  "usesSummaryAr": "محلول بيكربونات الصوديوم للتسريب/الحقن الوريدي فقط (لا يُحقن عضليًا أبدًا): علاج الحماض الأيضي الذي قد يحدث في مرض الكلى الشديد، والسكري غير المنضبط، وقصور الدورة الدموية بسبب الصدمة أو الجفاف الشديد، والدورة الدموية خارج الجسم، وتوقف القلب، والحماض اللبني الأولي الشديد؛ وكذلك الحالات التي تتطلب قلوية جهازية كما هو محدد في النشرة.",
+  "usesSummaryEn": "Intravenous sodium bicarbonate infusion/injection only (never intramuscular): treatment of metabolic acidosis which may occur in severe renal disease, uncontrolled diabetes, circulatory insufficiency due to shock or severe dehydration, extracorporeal circulation of blood, cardiac arrest and severe primary lactic acidosis; also conditions requiring systemic alkalinisation as specified in the label.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": true,
@@ -65200,8 +65206,8 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "استخدم المحاليل المحتوية على الصوديوم بحذر شديد، إن استُخدمت، في فشل القلب الاحتقاني، والقصور الكلوي الشديد، وارتفاع ضغط الدم/الوذمة مع احتباس الصوديوم، وقلة/انقطاع البول. قد يسبب الإعطاء الوريدي فرط حمل السوائل/المذابات والتخفيف وفرط الإماهة وحالات الاحتقان أو وذمة الرئة. قد يسبب العلاج المفرط قلاءً أيضيًا وفرط صوديوم الدم. تجنب التسرب خارج الوعاء. في الحمل فقط إذا كان ضروريًا بوضوح.",
-  "warningsSummaryEn": "Use sodium-containing solutions with great care, if at all, in congestive heart failure, severe renal insufficiency, hypertension/oedema with sodium retention, oliguria/anuria. IV administration can cause fluid/solute overload, dilution, overhydration, congested states or pulmonary oedema. Overly aggressive therapy can cause metabolic alkalosis and hypernatraemia. Avoid extravascular infiltration. Give in pregnancy only if clearly needed.",
+  "warningsSummaryAr": "للاستعمال الوريدي فقط — لا يُحقن عضليًا أبدًا؛ وتجنّب التسرب خارج الوريد (إصابة/نخر الأنسجة، خاصة مع المحاليل عالية التركيز). استخدم المحاليل المحتوية على الصوديوم بحذر شديد، إن استُخدمت، في فشل القلب الاحتقاني، والقصور الكلوي الشديد، وارتفاع ضغط الدم/الوذمة مع احتباس الصوديوم، وقلة/انقطاع البول. قد يسبب الإعطاء الوريدي فرط حمل السوائل/المذابات والتخفيف وفرط الإماهة وحالات الاحتقان أو وذمة الرئة. قد يسبب العلاج المفرط قلاءً أيضيًا وفرط صوديوم الدم. تجنب التسرب خارج الوعاء. في الحمل فقط إذا كان ضروريًا بوضوح.",
+  "warningsSummaryEn": "Intravenous use only — never intramuscular; avoid extravascular infiltration (tissue injury/necrosis, especially with hypertonic solutions). Use sodium-containing solutions with great care, if at all, in congestive heart failure, severe renal insufficiency, hypertension/oedema with sodium retention, oliguria/anuria. IV administration can cause fluid/solute overload, dilution, overhydration, congested states or pulmonary oedema. Overly aggressive therapy can cause metabolic alkalosis and hypernatraemia. Avoid extravascular infiltration. Give in pregnancy only if clearly needed.",
   "contraindicationsAr": "المرضى الذين يفقدون الكلوريد بالقيء أو الشفط المعدي المعوي المستمر، والمرضى الذين يتلقون مدرات بول معروفة بأنها تسبب قلاءً ناقص الكلوريد.",
   "contraindicationsEn": "Patients losing chloride by vomiting or continuous gastrointestinal suction, and patients receiving diuretics known to produce hypochloremic alkalosis.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -65229,7 +65235,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=aea54f8d-1cdd-4a5c-a2f7-7317ae4c8fbc&type=display"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -65285,8 +65292,8 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "استخدم المحاليل المحتوية على الصوديوم بحذر شديد، إن استُخدمت، في فشل القلب الاحتقاني، والقصور الكلوي الشديد، وارتفاع ضغط الدم/الوذمة مع احتباس الصوديوم، وقلة/انقطاع البول. قد يسبب الإعطاء الوريدي فرط حمل السوائل/المذابات والتخفيف وفرط الإماهة وحالات الاحتقان أو وذمة الرئة. قد يسبب العلاج المفرط قلاءً أيضيًا وفرط صوديوم الدم. تجنب التسرب خارج الوعاء. في الحمل فقط إذا كان ضروريًا بوضوح.",
-  "warningsSummaryEn": "Use sodium-containing solutions with great care, if at all, in congestive heart failure, severe renal insufficiency, hypertension/oedema with sodium retention, oliguria/anuria. IV administration can cause fluid/solute overload, dilution, overhydration, congested states or pulmonary oedema. Overly aggressive therapy can cause metabolic alkalosis and hypernatraemia. Avoid extravascular infiltration. Give in pregnancy only if clearly needed.",
+  "warningsSummaryAr": "للاستعمال الوريدي فقط — لا يُحقن عضليًا أبدًا؛ وتجنّب التسرب خارج الوريد (إصابة/نخر الأنسجة، خاصة مع المحاليل عالية التركيز). استخدم المحاليل المحتوية على الصوديوم بحذر شديد، إن استُخدمت، في فشل القلب الاحتقاني، والقصور الكلوي الشديد، وارتفاع ضغط الدم/الوذمة مع احتباس الصوديوم، وقلة/انقطاع البول. قد يسبب الإعطاء الوريدي فرط حمل السوائل/المذابات والتخفيف وفرط الإماهة وحالات الاحتقان أو وذمة الرئة. قد يسبب العلاج المفرط قلاءً أيضيًا وفرط صوديوم الدم. تجنب التسرب خارج الوعاء. في الحمل فقط إذا كان ضروريًا بوضوح.",
+  "warningsSummaryEn": "Intravenous use only — never intramuscular; avoid extravascular infiltration (tissue injury/necrosis, especially with hypertonic solutions). Use sodium-containing solutions with great care, if at all, in congestive heart failure, severe renal insufficiency, hypertension/oedema with sodium retention, oliguria/anuria. IV administration can cause fluid/solute overload, dilution, overhydration, congested states or pulmonary oedema. Overly aggressive therapy can cause metabolic alkalosis and hypernatraemia. Avoid extravascular infiltration. Give in pregnancy only if clearly needed.",
   "contraindicationsAr": "المرضى الذين يفقدون الكلوريد بالقيء أو الشفط المعدي المعوي المستمر، والمرضى الذين يتلقون مدرات بول معروفة بأنها تسبب قلاءً ناقص الكلوريد.",
   "contraindicationsEn": "Patients losing chloride by vomiting or continuous gastrointestinal suction, and patients receiving diuretics known to produce hypochloremic alkalosis.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -65314,7 +65321,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=aea54f8d-1cdd-4a5c-a2f7-7317ae4c8fbc&type=display"
   ],
   "category": "cardiovascular",
   "safetyStates": {
@@ -73108,7 +73116,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/102274/smpc"
   ],
   "category": "neurology_psychiatry",
   "safetyStates": {
@@ -73191,7 +73200,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/102274/smpc"
   ],
   "category": "neurology_psychiatry",
   "safetyStates": {
@@ -78064,10 +78074,10 @@
   "oldPriceEgp": 25.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-12-15",
-  "indicationsAr": "مكمل غذائى مضاد للسعال ومذيب للبلغم يدعم الجهاز التنفسي ويخفف من اعراض البرد",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "مكمل غذائى مضاد للسعال ومذيب للبلغم يدعم الجهاز التنفسي ويخفف من اعراض البرد.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "indicationsEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
+  "usesSummaryAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "usesSummaryEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": true,
@@ -78106,7 +78116,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {

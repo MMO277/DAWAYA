@@ -4262,7 +4262,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35"
   ],
   "category": "antibiotics",
   "safetyStates": {
@@ -4345,7 +4346,8 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16&version=35"
   ],
   "category": "antibiotics",
   "safetyStates": {
@@ -4706,7 +4708,7 @@
    "blood"
   ],
   "strength": "250i.u.",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "blood-coagulation factor",
   "therapeuticClass": "general_medicine",
@@ -4718,10 +4720,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "عامل التجلط البشري الثامن (هيموكتين)، مسحوق/مذيب للحقن الوريدي: علاج والوقاية من النزيف في الهيموفيليا A (نقص عامل 8 الخلقي)، تحت طبيب خبير بالهيموفيليا. لا يحتوي عامل فون ويلبراند بكميات فعالة وليس لداء فون ويلبراند.",
-  "indicationsEn": "Human coagulation factor VIII (Haemoctin), powder/solvent for intravenous injection: treatment and prophylaxis of bleeding in haemophilia A (congenital factor VIII deficiency), under a physician experienced in haemophilia. It does not contain von Willebrand factor in effective quantities and is not indicated for von Willebrand disease.",
-  "usesSummaryAr": "عامل التجلط البشري الثامن (هيموكتين)، مسحوق/مذيب للحقن الوريدي: علاج والوقاية من النزيف في الهيموفيليا A (نقص عامل 8 الخلقي)، تحت طبيب خبير بالهيموفيليا. لا يحتوي عامل فون ويلبراند بكميات فعالة وليس لداء فون ويلبراند.",
-  "usesSummaryEn": "Human coagulation factor VIII (Haemoctin), powder/solvent for intravenous injection: treatment and prophylaxis of bleeding in haemophilia A (congenital factor VIII deficiency), under a physician experienced in haemophilia. It does not contain von Willebrand factor in effective quantities and is not indicated for von Willebrand disease.",
+  "indicationsAr": "عامل التجلط البشري الثامن، مسحوق ومذيب للحقن الوريدي: علاج النزيف والوقاية منه في الهيموفيليا A (نقص عامل 8 الخلقي)، تحت إشراف طبيب خبير بالهيموفيليا. المستحضرات اللي فيها عامل 8 بس ما فيهاش عامل فون ويلبراند بكمية فعالة، فمش مخصصة لعلاج داء فون ويلبراند.",
+  "indicationsEn": "Human coagulation factor VIII, powder and solvent for intravenous injection: treatment and prophylaxis of bleeding in haemophilia A (congenital factor VIII deficiency), under a physician experienced in haemophilia. Factor VIII-only preparations do not contain von Willebrand factor in pharmacologically effective quantities and are not indicated for von Willebrand disease.",
+  "usesSummaryAr": "عامل التجلط البشري الثامن، مسحوق ومذيب للحقن الوريدي: علاج النزيف والوقاية منه في الهيموفيليا A (نقص عامل 8 الخلقي)، تحت إشراف طبيب خبير بالهيموفيليا. المستحضرات اللي فيها عامل 8 بس ما فيهاش عامل فون ويلبراند بكمية فعالة، فمش مخصصة لعلاج داء فون ويلبراند.",
+  "usesSummaryEn": "Human coagulation factor VIII, powder and solvent for intravenous injection: treatment and prophylaxis of bleeding in haemophilia A (congenital factor VIII deficiency), under a physician experienced in haemophilia. Factor VIII-only preparations do not contain von Willebrand factor in pharmacologically effective quantities and are not indicated for von Willebrand disease.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
@@ -4760,7 +4762,8 @@
     "url": "https://www.medicines.org.uk/emc/medicine/23194",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/23194"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -4791,7 +4794,7 @@
    "blood"
   ],
   "strength": "500i.u.",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous",
   "pharmaceuticalCategory": "blood-coagulation factor",
   "therapeuticClass": "general_medicine",
@@ -4845,7 +4848,8 @@
     "url": "https://www.medicines.org.uk/emc/medicine/23194",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/medicine/23194"
   ],
   "category": "general_medicine",
   "safetyStates": {
@@ -18307,10 +18311,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "indicationsEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
+  "usesSummaryAr": "مستحضر أوراق اللبلاب (الهيدرا) بالفم: طارد للبلغم في الكحة المصحوبة ببلغم، للبالغين والمراهقين والأطفال من عمر سنتين، حسب نشرة المستخلص/المستحضر المحدد. ليس علاجًا للربو أو الكحة الجافة، ولا يُستخدم للأطفال دون سنتين.",
+  "usesSummaryEn": "Ivy leaf (Hedera helix) oral preparation: expectorant in productive (chesty) cough, for adults, adolescents and children from 2 years of age, as labelled for the specific extract/preparation. Not a treatment for asthma or dry cough, and not for children under 2 years.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": true,
@@ -18349,7 +18353,8 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
   ],
   "category": "respiratory_cold_allergy",
   "safetyStates": {
@@ -62356,7 +62361,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=046e61c9-9298-4b2e-b76e-b26b81fecd20"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -62441,7 +62447,8 @@
     "url": "https://medlineplus.gov/druginformation.html",
     "publisher": "U.S. National Library of Medicine",
     "updated": "2026-10-14"
-   }
+   },
+   "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=046e61c9-9298-4b2e-b76e-b26b81fecd20"
   ],
   "category": "anti_infectives",
   "safetyStates": {
@@ -75788,8 +75795,8 @@
    "liver": false,
    "heart": false
   },
-  "warningsSummaryAr": "قد يحدث إغماء بعد/قبل التطعيم، خاصة لدى المراهقين — تُراقب الحالة وتُحمى من الإصابة. يُؤجل في المرض الحمي الشديد الحاد. الحذر في قلة الصفائح/اضطرابات التخثر (نزف بعد الحقن العضلي). يحمي فقط من HPV 16/18 وجزئيًا من بعض الأنواع المرتبطة؛ وليس علاجًا لآفات/عدوى موجودة ولا يحل محل الفحص أو احتياطات الأمراض المنقولة جنسيًا. قد تقل الاستجابة لدى مثبطي المناعة. احتياطًا يُتجنب في الحمل ويُؤجل/يُوقف التطعيم حتى بعد الحمل؛ وتأثيره على الرضع غير مقيّم — فقط إذا فاقت الفائدة الخطر.",
-  "warningsSummaryEn": "Syncope can occur after/before vaccination, especially in adolescents — observe and protect from injury. Postpone in acute severe febrile illness. Caution in thrombocytopenia/coagulation disorders (bleeding after IM injection). Protects only against HPV 16/18 and partly some related types; not a treatment for existing lesions/infection and does not replace screening or precautions against sexually transmitted diseases. Immunosuppressed persons may have reduced response. As a precaution avoid use in pregnancy and postpone/interrupt vaccination until after pregnancy; effect on breastfed infants not evaluated — use only if benefit outweighs risk.",
+  "warningsSummaryAr": "قد يحدث إغماء بعد/قبل التطعيم، خاصة لدى المراهقين — تُراقب الحالة وتُحمى من الإصابة. يُؤجل في المرض الحمي الشديد الحاد. الحذر في قلة الصفائح/اضطرابات التخثر (نزف بعد الحقن العضلي). يحمي فقط من HPV 16/18 وجزئيًا من بعض الأنواع المرتبطة؛ وليس علاجًا لآفات/عدوى موجودة ولا يحل محل الفحص أو احتياطات الأمراض المنقولة جنسيًا. قد تقل الاستجابة لدى مثبطي المناعة. احتياطًا يُتجنب في الحمل ويُؤجل/يُوقف التطعيم حتى بعد الحمل؛ وتأثيره على الرضع غير مقيّم — فقط إذا فاقت الفائدة الخطر. ممنوع نهائيًا داخل وريد أو داخل الجلد، ومفيش بيانات عن الحقن تحت الجلد.",
+  "warningsSummaryEn": "Syncope can occur after/before vaccination, especially in adolescents — observe and protect from injury. Postpone in acute severe febrile illness. Caution in thrombocytopenia/coagulation disorders (bleeding after IM injection). Protects only against HPV 16/18 and partly some related types; not a treatment for existing lesions/infection and does not replace screening or precautions against sexually transmitted diseases. Immunosuppressed persons may have reduced response. As a precaution avoid use in pregnancy and postpone/interrupt vaccination until after pregnancy; effect on breastfed infants not evaluated — use only if benefit outweighs risk. Never administer intravascularly or intradermally; no data on subcutaneous administration.",
   "contraindicationsAr": "الحساسية للمواد الفعالة أو أي من المكونات.",
   "contraindicationsEn": "Hypersensitivity to the active substances or any excipients.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -75817,7 +75824,8 @@
     "url": "https://www.ema.europa.eu/en/documents/product-information/cervarix-epar-product-information_nl.pdf",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://ec.europa.eu/health/documents/community-register/2011/20110826109029/anx_109029_en.pdf"
   ],
   "category": "oncology_immunology",
   "safetyStates": {
@@ -79683,10 +79691,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "ليفوبوبيفاكاين محلول للحقن/التسريب (مخدر موضعي أميدي)، لاستعمال الاختصاصي: البالغون — تخدير جراحي (كبير: فوق الجافية بما فيه العملية القيصرية، وداخل القراب، وحصار عصب طرفي؛ وصغير: ارتشاح موضعي وحصار حول المقلة) وتدبير الألم (تسريب/جرعات فوق الجافية، وألم ما بعد العملية والمخاض)؛ والأطفال — تسكين بحصار العصب الحرقفي الإربي/الحرقفي الخثلي. التركيز/الجرعة حسب دواعي الاستعمال (2.5/5/7.5 ملغ/مل).",
-  "indicationsEn": "Levobupivacaine solution for injection/infusion (amide local anaesthetic), specialist use: adults — surgical anaesthesia (major: epidural including caesarean section, intrathecal, peripheral nerve block; minor: local infiltration, peribulbar block) and pain management (continuous epidural infusion/bolus, post-operative and labour analgesia); children — ilioinguinal/iliohypogastric block analgesia. Concentration/dose by indication (2.5/5/7.5 mg/ml).",
-  "usesSummaryAr": "ليفوبوبيفاكاين محلول للحقن/التسريب (مخدر موضعي أميدي)، لاستعمال الاختصاصي: البالغون — تخدير جراحي (كبير: فوق الجافية بما فيه العملية القيصرية، وداخل القراب، وحصار عصب طرفي؛ وصغير: ارتشاح موضعي وحصار حول المقلة) وتدبير الألم (تسريب/جرعات فوق الجافية، وألم ما بعد العملية والمخاض)؛ والأطفال — تسكين بحصار العصب الحرقفي الإربي/الحرقفي الخثلي. التركيز/الجرعة حسب دواعي الاستعمال (2.5/5/7.5 ملغ/مل).",
-  "usesSummaryEn": "Levobupivacaine solution for injection/infusion (amide local anaesthetic), specialist use: adults — surgical anaesthesia (major: epidural including caesarean section, intrathecal, peripheral nerve block; minor: local infiltration, peribulbar block) and pain management (continuous epidural infusion/bolus, post-operative and labour analgesia); children — ilioinguinal/iliohypogastric block analgesia. Concentration/dose by indication (2.5/5/7.5 mg/ml).",
+  "indicationsAr": "ليفوبوبيفاكاين ٢٫٥ مجم/مل محلول للحقن/التسريب (مخدر موضعي أميدي)، لاستعمال الاختصاصي فقط: حصار عصب طرفي وارتشاح موضعي لدى البالغين، وتسريب/جرعات فوق الجافية لتدبير الألم (بما فيه ألم ما بعد العملية والمخاض) حيثما هو مسجل، وتسكين بحصار العصب الحرقفي الإربي/الحرقفي الخثلي لدى الأطفال. التخدير الجراحي فوق الجافية/القيصرية والاستعمال داخل القراب يحتاجان التركيز/الشكل الأعلى المسجل — لا تفترض أن أمبولة ٢٫٥ مجم/مل هذه مخصصة لتلك التقنيات.",
+  "indicationsEn": "Levobupivacaine 2.5 mg/ml solution for injection/infusion (amide local anaesthetic), specialist use only: peripheral nerve block and local infiltration in adults, continuous epidural infusion/bolus for pain management (including post-operative and labour analgesia) where labelled, and ilioinguinal/iliohypogastric block analgesia in children. Epidural surgical anaesthesia/caesarean section and intrathecal use require the labelled higher concentration/presentation — do not assume this 2.5 mg/ml ampoule is for those techniques.",
+  "usesSummaryAr": "ليفوبوبيفاكاين ٢٫٥ مجم/مل محلول للحقن/التسريب (مخدر موضعي أميدي)، لاستعمال الاختصاصي فقط: حصار عصب طرفي وارتشاح موضعي لدى البالغين، وتسريب/جرعات فوق الجافية لتدبير الألم (بما فيه ألم ما بعد العملية والمخاض) حيثما هو مسجل، وتسكين بحصار العصب الحرقفي الإربي/الحرقفي الخثلي لدى الأطفال. التخدير الجراحي فوق الجافية/القيصرية والاستعمال داخل القراب يحتاجان التركيز/الشكل الأعلى المسجل — لا تفترض أن أمبولة ٢٫٥ مجم/مل هذه مخصصة لتلك التقنيات.",
+  "usesSummaryEn": "Levobupivacaine 2.5 mg/ml solution for injection/infusion (amide local anaesthetic), specialist use only: peripheral nerve block and local infiltration in adults, continuous epidural infusion/bolus for pain management (including post-operative and labour analgesia) where labelled, and ilioinguinal/iliohypogastric block analgesia in children. Epidural surgical anaesthesia/caesarean section and intrathecal use require the labelled higher concentration/presentation — do not assume this 2.5 mg/ml ampoule is for those techniques.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": false,
@@ -79725,16 +79733,17 @@
     "url": "https://www.medicines.org.uk/emc/medicine/41539/spc",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/101733/smpc"
   ],
   "category": "general_medicine",
   "safetyStates": {
    "pregnancy": "caution",
    "breastfeeding": "caution",
    "diabetes": "undeclared",
-   "blood_pressure": "not_safe",
+   "blood_pressure": "caution",
    "kidneys": "caution",
-   "heart": "not_safe",
+   "heart": "caution",
    "liver": "caution"
   },
   "safetySubstances": [
@@ -79808,16 +79817,17 @@
     "url": "https://www.medicines.org.uk/emc/medicine/41539/spc",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/101733/smpc"
   ],
   "category": "general_medicine",
   "safetyStates": {
    "pregnancy": "caution",
    "breastfeeding": "caution",
    "diabetes": "undeclared",
-   "blood_pressure": "not_safe",
+   "blood_pressure": "caution",
    "kidneys": "caution",
-   "heart": "not_safe",
+   "heart": "caution",
    "liver": "caution"
   },
   "safetySubstances": [
@@ -79891,16 +79901,17 @@
     "url": "https://www.medicines.org.uk/emc/medicine/41539/spc",
     "publisher": "Official label",
     "updated": "2026-12-18"
-   }
+   },
+   "https://www.medicines.org.uk/emc/product/101733/smpc"
   ],
   "category": "general_medicine",
   "safetyStates": {
    "pregnancy": "caution",
    "breastfeeding": "caution",
    "diabetes": "undeclared",
-   "blood_pressure": "not_safe",
+   "blood_pressure": "caution",
    "kidneys": "caution",
-   "heart": "not_safe",
+   "heart": "caution",
    "liver": "caution"
   },
   "safetySubstances": [
