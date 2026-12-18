@@ -51,9 +51,12 @@ export type DosageFormType =
   | 'mouthwash'
   | 'impregnated_dressing'
   | 'eye_ointment'
-  | 'topical_solution';
+  | 'topical_solution'
+  | 'orodispersible_film'
+  | 'oral_gel'
+  | 'eye_drops';
 
-export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal';
+export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal'| 'rectal';
 
 export interface ActiveIngredientRecord {
   id: string;
@@ -132,6 +135,9 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   impregnated_dressing: { ar: 'ضمادة مشبعة موضعية', en: 'Impregnated Dressing', fr: 'Pansement imprégné', es: 'Apósito impregnado'},
   eye_ointment: { ar: 'مرهم عين', en: 'Eye Ointment', fr: 'Pommade ophtalmique', es: 'Pomada oftálmica'},
   topical_solution: { ar: 'محلول موضعي للجلد — لا يُبلع', en: 'Topical Solution — Do Not Swallow', fr: 'Solution topique — ne pas avaler', es: 'Solución tópica — no tragar'},
+  orodispersible_film: { ar: 'أفلام تذوب في الفم', en: 'Orodispersible Films', fr: 'Films orodispersibles', es: 'Películas bucodispersables'},
+  oral_gel: { ar: 'جل فموي للثة والفم', en: 'Oral Gel', fr: 'Gel buccal', es: 'Gel oral'},
+  eye_drops: { ar: 'قطرة عين', en: 'Eye Drops', fr: 'Collyre', es: 'Gotas oftálmicas'},
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
@@ -163,6 +169,7 @@ export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
   intravenous_intrathecal: { ar: 'حقن وريدي أو داخل القراب حسب التركيز — لا عضلي', en: 'Intravenous or Intrathecal by Concentration — Never IM', fr: 'Intraveineuse ou intrathécale selon la concentration', es: 'Intravenosa o intratecal según la concentración'},
   intradermal: { ar: 'حقن داخل الجلد فقط', en: 'Intradermal Injection Only', fr: 'Injection intradermique uniquement', es: 'Inyección intradérmica únicamente'},
   intrathecal: { ar: 'حقن داخل القراب فقط — لا وريدي ولا عضلي', en: 'Intrathecal Injection Only — Never IV or IM', fr: 'Injection intrathécale uniquement', es: 'Inyección intratecal únicamente'},
+  rectal: { ar: 'لبوس شرجي فقط — لا مهبلي', en: 'Rectal Only — Never Vaginal', fr: 'Voie rectale uniquement', es: 'Vía rectal únicamente'},
 };
 
 export const ACTIVE_INGREDIENTS: ActiveIngredientRecord[] = [

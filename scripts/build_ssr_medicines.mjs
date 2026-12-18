@@ -61,6 +61,9 @@ const FORM_AR = {
   impregnated_dressing: 'ضمادة مشبعة موضعية',
   eye_ointment: 'مرهم عين',
   topical_solution: 'محلول موضعي للجلد — لا يُبلع',
+  orodispersible_film: 'أفلام تذوب في الفم',
+  oral_gel: 'جل فموي للثة والفم',
+  eye_drops: 'قطرة عين',
 };
 
 const ROUTE_AR = {
@@ -68,6 +71,7 @@ const ROUTE_AR = {
   parenteral_iv_im: 'حقن (وريد / عضل)',
   topical: 'استخدام موضعي',
   rectal_vaginal: 'لبوس / مهبلي',
+  rectal: 'لبوس شرجي فقط — لا مهبلي',
   ophthalmic_otic: 'للعين والأذن',
   subcutaneous: 'حقن تحت الجلد',
   sublingual: 'تحت اللسان',
