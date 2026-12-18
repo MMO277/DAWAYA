@@ -47,7 +47,10 @@ export type DosageFormType =
   | 'haemodialysis_solution'
   | 'transdermal_patch'
   | 'inhalation_spray'
-  | 'contact_lens_solution';
+  | 'contact_lens_solution'
+  | 'mouthwash'
+  | 'impregnated_dressing'
+  | 'eye_ointment';
 
 export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal';
 
@@ -124,6 +127,9 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   transdermal_patch: { ar: 'لصقة جلدية', en: 'Transdermal Patch', fr: 'Patch transdermique', es: 'Parche transdérmico'},
   inhalation_spray: { ar: 'بخاخ استنشاق', en: 'Inhalation Spray', fr: "Spray pour inhalation", es: 'Spray para inhalación'},
   contact_lens_solution: { ar: 'محلول عدسات لاصقة', en: 'Contact Lens Solution', fr: 'Solution pour lentilles de contact', es: 'Solución para lentes de contacto'},
+  mouthwash: { ar: 'غسول فم / مضمضة — لا يُبلع', en: 'Mouthwash — Do Not Swallow', fr: 'Bain de bouche — ne pas avaler', es: 'Enjuague bucal — no tragar'},
+  impregnated_dressing: { ar: 'ضمادة مشبعة موضعية', en: 'Impregnated Dressing', fr: 'Pansement imprégné', es: 'Apósito impregnado'},
+  eye_ointment: { ar: 'مرهم عين', en: 'Eye Ointment', fr: 'Pommade ophtalmique', es: 'Pomada oftálmica'},
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {

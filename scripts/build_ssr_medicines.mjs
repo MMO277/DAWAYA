@@ -57,6 +57,9 @@ const FORM_AR = {
   transdermal_patch: 'لصقة جلدية',
   inhalation_spray: 'بخاخ استنشاق',
   contact_lens_solution: 'محلول عدسات لاصقة',
+  mouthwash: 'غسول فم / مضمضة — لا يُبلع',
+  impregnated_dressing: 'ضمادة مشبعة موضعية',
+  eye_ointment: 'مرهم عين',
 };
 
 const ROUTE_AR = {
