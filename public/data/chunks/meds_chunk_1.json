@@ -15337,21 +15337,21 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "أزتريونام (مونوباكتام) وريديًا أو عضليًا لعداوى سالبة الغرام حساسة: المسالك البولية (معقدة/غير معقدة منها التهاب الحويضة والكلى/المثانة)، الجهاز التنفسي السفلي، إنتان الدم، الجلد وبنياته، داخل البطن، النسائية، وسياقات وقاية جراحية مساعدة حسب النشرة؛ لا يغطي موجبات الغرام/اللاهوائيات — تُضاف أدوية عند الاشتباه.",
-  "indicationsEn": "Aztreonam (monobactam) IV or IM for susceptible Gram-negative infections: UTI (complicated/uncomplicated incl. pyelonephritis/cystitis), lower respiratory tract, septicemia, skin/skin-structure, intra-abdominal, gynecologic, and adjunctive surgical prophylaxis contexts per label; no Gram-positive/anaerobe cover — add agents if suspected.",
-  "usesSummaryAr": "أزتريونام (مونوباكتام) وريديًا أو عضليًا لعداوى سالبة الغرام حساسة: المسالك البولية (معقدة/غير معقدة منها التهاب الحويضة والكلى/المثانة)، الجهاز التنفسي السفلي، إنتان الدم، الجلد وبنياته، داخل البطن، النسائية، وسياقات وقاية جراحية مساعدة حسب النشرة؛ لا يغطي موجبات الغرام/اللاهوائيات — تُضاف أدوية عند الاشتباه.",
-  "usesSummaryEn": "Aztreonam (monobactam) IV or IM for susceptible Gram-negative infections: UTI (complicated/uncomplicated incl. pyelonephritis/cystitis), lower respiratory tract, septicemia, skin/skin-structure, intra-abdominal, gynecologic, and adjunctive surgical prophylaxis contexts per label; no Gram-positive/anaerobe cover — add agents if suspected.",
+  "indicationsAr": "أزتريونام (مونوباكتام) وريدي أو عضل لعدوى سالبة الجرام الحساسة: المسالك البولية (بسيطة ومعقدة ومنها التهاب حوض الكلى والمثانة)، والجهاز التنفسي السفلي، وتسمم الدم، والجلد والأنسجة، والبطن، والنسا، ومساعد في عدوى الجراحة حسب النشرة. ما بيغطيش موجب الجرام ولا اللاهوائيات — لازم أدوية تانية لو مشتبه فيهم.",
+  "indicationsEn": "Aztreonam (monobactam) IV or IM for susceptible Gram-negative infections: urinary tract (complicated/uncomplicated including pyelonephritis/cystitis), lower respiratory tract, septicaemia, skin/skin-structure, intra-abdominal and gynaecologic infections, and adjunctive surgical infection management per label. No Gram-positive/anaerobe cover — add agents if suspected.",
+  "usesSummaryAr": "أزتريونام (مونوباكتام) وريدي أو عضل لعدوى سالبة الجرام الحساسة: المسالك البولية (بسيطة ومعقدة ومنها التهاب حوض الكلى والمثانة)، والجهاز التنفسي السفلي، وتسمم الدم، والجلد والأنسجة، والبطن، والنسا، ومساعد في عدوى الجراحة حسب النشرة. ما بيغطيش موجب الجرام ولا اللاهوائيات — لازم أدوية تانية لو مشتبه فيهم.",
+  "usesSummaryEn": "Aztreonam (monobactam) IV or IM for susceptible Gram-negative infections: urinary tract (complicated/uncomplicated including pyelonephritis/cystitis), lower respiratory tract, septicaemia, skin/skin-structure, intra-abdominal and gynaecologic infections, and adjunctive surgical infection management per label. No Gram-positive/anaerobe cover — add agents if suspected.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
    "pregnancy": true,
    "lactation": true,
    "kidney": true,
-   "liver": false,
-   "heart": true
+   "liver": true,
+   "heart": false
   },
-  "warningsSummaryAr": "قد تحدث حساسية/تأق مع/دون تعرض سابق للبيتا-لاكتامات (تفاعل متصالب نادر، الحذر مع حساسية البنسلين/السيفالوسبورين خاصة سلسلة سيفتازيديم)؛ إسهال المطثية العسيرة؛ عدوى إضافية؛ تعديل جرعة قصور الكلى؛ ارتفاع عابر لإنزيمات الكبد؛ الحذر في الحمل (بيانات محدودة)، ويُفرز في الحليب بمستويات منخفضة.",
-  "warningsSummaryEn": "Hypersensitivity/anaphylaxis can occur with/without prior beta-lactam exposure (rare cross-reactivity, caution penicillin/cephalosporin allergy, esp. ceftazidime side-chain); C. difficile diarrhea; superinfection; dose adjust renal impairment; transient hepatic enzyme rises; caution pregnancy (limited data), excreted in milk at low levels.",
+  "warningsSummaryAr": "ممكن تحصل حساسية أو صدمة حساسية مع أو من غير تعرض سابق لبيتا-لاكتام؛ والتفاعل المتصالب نادر، وحذر مع حساسية البنسلين/السيفالوسبورين/الكاربابينيم. ممكن يحصل إسهال كلوستريديوم وعدوى إضافية وارتفاع مؤقت في إنزيمات الكبد؛ لازم متابعة الكبد والكلى وتعديل الجرعة في قصور الكلى. بيانات الحمل محدودة؛ وبيطلع في اللبن بمستويات قليلة — برأي الدكتور.",
+  "warningsSummaryEn": "Hypersensitivity/anaphylaxis can occur with or without prior beta-lactam exposure; rare cross-reactivity, caution with penicillin/cephalosporin/carbapenem allergy. C. difficile diarrhoea, superinfection and transient liver-enzyme rises can occur; monitor hepatic/renal function and dose-adjust in renal impairment. Pregnancy data limited; excreted in milk at low levels — medical advice.",
   "contraindicationsAr": "حساسية معروفة للأزتريونام أو مكونات التركيبة.",
   "contraindicationsEn": "Known hypersensitivity to aztreonam or formulation components.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -15388,8 +15388,8 @@
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
    "kidneys": "caution",
-   "heart": "caution",
-   "liver": "undeclared"
+   "heart": "undeclared",
+   "liver": "caution"
   },
   "safetySubstances": [
    "aztreonam"
@@ -27118,10 +27118,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "إنسولين بشري مخلوط 70/30 (70% إنسولين أيزوفان بشري متوسط المفعول + 30% إنسولين بشري قصير المفعول)، تحت الجلد بس: لتحسين ضبط سكر الدم في البالغين المصابين بالسكري، حسب النشرة.",
+  "indicationsEn": "Premixed human insulin 70/30 (70% insulin isophane human, intermediate-acting, + 30% insulin human, short-acting), subcutaneous use only: to improve glycaemic control in adults with diabetes mellitus, as labelled.",
+  "usesSummaryAr": "إنسولين بشري مخلوط 70/30 (70% إنسولين أيزوفان بشري متوسط المفعول + 30% إنسولين بشري قصير المفعول)، تحت الجلد بس: لتحسين ضبط سكر الدم في البالغين المصابين بالسكري، حسب النشرة.",
+  "usesSummaryEn": "Premixed human insulin 70/30 (70% insulin isophane human, intermediate-acting, + 30% insulin human, short-acting), subcutaneous use only: to improve glycaemic control in adults with diabetes mellitus, as labelled.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": true,
@@ -27131,9 +27131,9 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "هبوط سكر الدم هو أشيع تفاعل ضار وقد يهدد الحياة (تشنجات، وفاة) — راقب الجلوكوز خاصة مع تغيير الجرعة/النظام/الشركة/الجهاز/موضع الحقن أو الوجبات/النشاط أو قصور الكلى/الكبد أو عدم الإحساس بالهبوط؛ وحاصرات بيتا قد تُخفي الأعراض. تحقق من الملصق قبل كل حقنة (أُبلغ عن خلط بين الإنسولينات). أعد التعليق بلطف حتى يصبح عكرًا بانتظام؛ ولا تستعمله إذا تكتّل/تجمّد أو تعرض للحرارة؛ وبدّل المواضع وتجنب مناطق الحثل الشحمي/الداء النشواني. المخاطر: الحساسية/الصدمة التحسسية، نقص بوتاسيوم الدم، الوذمة، زيادة الوزن. الحمل/الرضاعة: الإنسولين هو العلاج المفضل — تحتاج الجرعات عادة تعديلًا ومتابعة دقيقة.",
-  "warningsSummaryEn": "Hypoglycaemia is the most common adverse reaction and can be life-threatening (seizures, death) — monitor glucose, especially with dose/regimen/manufacturer/device/site changes, meal/activity changes, renal/hepatic impairment and hypoglycaemia unawareness; beta-blockers may mask symptoms. Check the label before every injection (mix-ups between insulins reported). Resuspend gently until uniformly cloudy; do not use if clumped/frosted or after freezing/heat exposure; rotate sites, avoid lipodystrophy/amyloidosis areas. Risks: hypersensitivity/anaphylaxis, hypokalaemia, oedema, weight gain. Pregnancy/breastfeeding: insulin is the preferred treatment — doses usually need adjustment and close monitoring.",
-  "contraindicationsAr": "أثناء نوبات هبوط سكر الدم؛ الحساسية لهذا الإنسولين أو أي مكوّن (بما فيه البروتامين إن وُجد).",
+  "warningsSummaryAr": "هبوط السكر أشيع عرض جانبي وممكن يهدد الحياة (تشنجات ووفاة) - متابعة السكر خصوصًا مع تغيير جرعة/نظام/شركة/جهاز/مكان حقن أو أكل/نشاط أو ضعف كلى/كبد أو عدم الإحساس بالهبوط؛ وحاصرات بيتا ممكن تخفي الأعراض. بصي على الملصق قبل كل حقنة (اتسجلت لخبطة بين أنواع الإنسولين)؛ والأقلام ما تتشاركش أبدًا. رجّي بلطف لحد ما يبقى عكر بشكل متجانس؛ وما تستعمليش لو مكلكع/مجمد أو اتعرض لتجميد/حرارة؛ وبدّلي أماكن الحقن وبلاش أماكن ضمور/تضخم الدهن. مخاطر: حساسية/حساسية مفرطة ونقص بوتاسيوم وتورم وزيادة وزن. الحمل/الرضاعة: الإنسولين هو العلاج المفضل - والجرعات غالبًا محتاجة تعديل ومتابعة قريبة.",
+  "warningsSummaryEn": "Hypoglycaemia is the most common adverse reaction and can be life-threatening (seizures, death) - monitor glucose, especially with dose/regimen/manufacturer/device/site changes, meal/activity changes, renal/hepatic impairment and hypoglycaemia unawareness; beta-blockers may mask symptoms. Check the label before every injection (mix-ups between insulins reported); never share pens. Resuspend gently until uniformly cloudy; do not use if clumped/frosted or after freezing/heat exposure; rotate sites, avoid lipodystrophy/amyloidosis areas. Risks: hypersensitivity/anaphylaxis, hypokalaemia, oedema, weight gain. Pregnancy/breastfeeding: insulin is the preferred treatment - doses usually need adjustment and close monitoring.",
+  "contraindicationsAr": "وقت نوبات هبوط السكر؛ حساسية للإنسولين ده أو أي مكوّن (بما فيه البروتامين لو موجود).",
   "contraindicationsEn": "During episodes of hypoglycaemia; hypersensitivity to this insulin or any excipient (including protamine where present).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",

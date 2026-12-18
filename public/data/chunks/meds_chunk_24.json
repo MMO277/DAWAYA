@@ -55025,21 +55025,21 @@
   "oldPriceEgp": 201.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "أزتريونام (مونوباكتام) وريديًا أو عضليًا لعداوى سالبة الغرام حساسة: المسالك البولية (معقدة/غير معقدة منها التهاب الحويضة والكلى/المثانة)، الجهاز التنفسي السفلي، إنتان الدم، الجلد وبنياته، داخل البطن، النسائية، وسياقات وقاية جراحية مساعدة حسب النشرة؛ لا يغطي موجبات الغرام/اللاهوائيات — تُضاف أدوية عند الاشتباه.",
-  "indicationsEn": "Aztreonam (monobactam) IV or IM for susceptible Gram-negative infections: UTI (complicated/uncomplicated incl. pyelonephritis/cystitis), lower respiratory tract, septicemia, skin/skin-structure, intra-abdominal, gynecologic, and adjunctive surgical prophylaxis contexts per label; no Gram-positive/anaerobe cover — add agents if suspected.",
-  "usesSummaryAr": "أزتريونام (مونوباكتام) وريديًا أو عضليًا لعداوى سالبة الغرام حساسة: المسالك البولية (معقدة/غير معقدة منها التهاب الحويضة والكلى/المثانة)، الجهاز التنفسي السفلي، إنتان الدم، الجلد وبنياته، داخل البطن، النسائية، وسياقات وقاية جراحية مساعدة حسب النشرة؛ لا يغطي موجبات الغرام/اللاهوائيات — تُضاف أدوية عند الاشتباه.",
-  "usesSummaryEn": "Aztreonam (monobactam) IV or IM for susceptible Gram-negative infections: UTI (complicated/uncomplicated incl. pyelonephritis/cystitis), lower respiratory tract, septicemia, skin/skin-structure, intra-abdominal, gynecologic, and adjunctive surgical prophylaxis contexts per label; no Gram-positive/anaerobe cover — add agents if suspected.",
+  "indicationsAr": "أزتريونام (مونوباكتام) وريدي أو عضل لعدوى سالبة الجرام الحساسة: المسالك البولية (بسيطة ومعقدة ومنها التهاب حوض الكلى والمثانة)، والجهاز التنفسي السفلي، وتسمم الدم، والجلد والأنسجة، والبطن، والنسا، ومساعد في عدوى الجراحة حسب النشرة. ما بيغطيش موجب الجرام ولا اللاهوائيات — لازم أدوية تانية لو مشتبه فيهم.",
+  "indicationsEn": "Aztreonam (monobactam) IV or IM for susceptible Gram-negative infections: urinary tract (complicated/uncomplicated including pyelonephritis/cystitis), lower respiratory tract, septicaemia, skin/skin-structure, intra-abdominal and gynaecologic infections, and adjunctive surgical infection management per label. No Gram-positive/anaerobe cover — add agents if suspected.",
+  "usesSummaryAr": "أزتريونام (مونوباكتام) وريدي أو عضل لعدوى سالبة الجرام الحساسة: المسالك البولية (بسيطة ومعقدة ومنها التهاب حوض الكلى والمثانة)، والجهاز التنفسي السفلي، وتسمم الدم، والجلد والأنسجة، والبطن، والنسا، ومساعد في عدوى الجراحة حسب النشرة. ما بيغطيش موجب الجرام ولا اللاهوائيات — لازم أدوية تانية لو مشتبه فيهم.",
+  "usesSummaryEn": "Aztreonam (monobactam) IV or IM for susceptible Gram-negative infections: urinary tract (complicated/uncomplicated including pyelonephritis/cystitis), lower respiratory tract, septicaemia, skin/skin-structure, intra-abdominal and gynaecologic infections, and adjunctive surgical infection management per label. No Gram-positive/anaerobe cover — add agents if suspected.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
    "pregnancy": true,
    "lactation": true,
    "kidney": true,
-   "liver": false,
-   "heart": true
+   "liver": true,
+   "heart": false
   },
-  "warningsSummaryAr": "قد تحدث حساسية/تأق مع/دون تعرض سابق للبيتا-لاكتامات (تفاعل متصالب نادر، الحذر مع حساسية البنسلين/السيفالوسبورين خاصة سلسلة سيفتازيديم)؛ إسهال المطثية العسيرة؛ عدوى إضافية؛ تعديل جرعة قصور الكلى؛ ارتفاع عابر لإنزيمات الكبد؛ الحذر في الحمل (بيانات محدودة)، ويُفرز في الحليب بمستويات منخفضة.",
-  "warningsSummaryEn": "Hypersensitivity/anaphylaxis can occur with/without prior beta-lactam exposure (rare cross-reactivity, caution penicillin/cephalosporin allergy, esp. ceftazidime side-chain); C. difficile diarrhea; superinfection; dose adjust renal impairment; transient hepatic enzyme rises; caution pregnancy (limited data), excreted in milk at low levels.",
+  "warningsSummaryAr": "ممكن تحصل حساسية أو صدمة حساسية مع أو من غير تعرض سابق لبيتا-لاكتام؛ والتفاعل المتصالب نادر، وحذر مع حساسية البنسلين/السيفالوسبورين/الكاربابينيم. ممكن يحصل إسهال كلوستريديوم وعدوى إضافية وارتفاع مؤقت في إنزيمات الكبد؛ لازم متابعة الكبد والكلى وتعديل الجرعة في قصور الكلى. بيانات الحمل محدودة؛ وبيطلع في اللبن بمستويات قليلة — برأي الدكتور.",
+  "warningsSummaryEn": "Hypersensitivity/anaphylaxis can occur with or without prior beta-lactam exposure; rare cross-reactivity, caution with penicillin/cephalosporin/carbapenem allergy. C. difficile diarrhoea, superinfection and transient liver-enzyme rises can occur; monitor hepatic/renal function and dose-adjust in renal impairment. Pregnancy data limited; excreted in milk at low levels — medical advice.",
   "contraindicationsAr": "حساسية معروفة للأزتريونام أو مكونات التركيبة.",
   "contraindicationsEn": "Known hypersensitivity to aztreonam or formulation components.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
@@ -55074,8 +55074,8 @@
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
    "kidneys": "caution",
-   "heart": "caution",
-   "liver": "undeclared"
+   "heart": "undeclared",
+   "liver": "caution"
   },
   "safetySubstances": [
    "aztreonam"

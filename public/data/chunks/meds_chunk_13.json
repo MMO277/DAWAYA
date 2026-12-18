@@ -2210,23 +2210,23 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "محلول/إكسير الديجوكسين بالفم: علاج قصور القلب الخفيف لمتوسط عند الكبار، وزيادة انقباض عضلة القلب عند الأطفال المصابين بقصور القلب، والتحكم في سرعة ضربات البطين وقت الراحة عند الكبار المصابين برجفان أذيني مزمن. مش لعلاج تسرّع الأذين متعدد البؤر.",
+  "indicationsEn": "Digoxin oral solution/elixir: treatment of mild to moderate heart failure in adults, increasing myocardial contractility in children with heart failure, and control of resting ventricular rate in adults with chronic atrial fibrillation. Not for multifocal atrial tachycardia.",
+  "usesSummaryAr": "محلول/إكسير الديجوكسين بالفم: علاج قصور القلب الخفيف لمتوسط عند الكبار، وزيادة انقباض عضلة القلب عند الأطفال المصابين بقصور القلب، والتحكم في سرعة ضربات البطين وقت الراحة عند الكبار المصابين برجفان أذيني مزمن. مش لعلاج تسرّع الأذين متعدد البؤر.",
+  "usesSummaryEn": "Digoxin oral solution/elixir: treatment of mild to moderate heart failure in adults, increasing myocardial contractility in children with heart failure, and control of resting ventricular rate in adults with chronic atrial fibrillation. Not for multifocal atrial tachycardia.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
-   "kidney": false,
+   "pregnancy": true,
+   "lactation": true,
+   "kidney": true,
    "liver": false,
-   "heart": false
+   "heart": true
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (digoxine). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to digoxine. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "الفرق بين الجرعة النافعة والسامة صغير. التسمم ممكن يعمل اضطراب ضربات قاتل وممكن يتلخبط مع زيادة قصور القلب؛ الغثيان والقيء وفقدان الشهية وتغيّر النظر علامات مهمة. الخطر يزيد مع ضعف الكلى ونقص البوتاسيوم/الماغنسيوم وزيادة الكالسيوم وكبر السن/قلة الوزن والأدوية المتداخلة. في متلازمة وولف-باركنسون-وايت مع رجفان أذيني ممكن يسبب رجفان بطيني؛ وممكن يعمل بطء شديد/حصار قلب مع مرض العقدة الجيبية أو حصار أذيني بطيني غير كامل. الجرعة ومستوى الدواء في الدم محتاجين متابعة طبية، والإكسير يتقاس بدقة.",
+  "warningsSummaryEn": "Narrow margin between effective and toxic levels. Toxicity can cause fatal arrhythmias and may be mistaken for worsening heart failure; nausea, vomiting, appetite loss and visual changes can be signs. Risk rises with kidney impairment, low potassium/magnesium, high calcium, older age/low body weight and interacting drugs. In Wolff-Parkinson-White with atrial fibrillation it can precipitate ventricular fibrillation; may cause severe bradycardia/heart block in sinus node disease or incomplete AV block. Dose and blood levels need medical monitoring; measure the elixir carefully.",
+  "contraindicationsAr": "الرجفان البطيني؛ وحساسية معروفة للديجوكسين أو مستحضرات الديجيتاليس التانية.",
+  "contraindicationsEn": "Ventricular fibrillation; known hypersensitivity to digoxin or other digitalis preparations.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -2235,6 +2235,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=62795623-a2bc-4dd2-8989-3b9782bfd80e",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -2250,12 +2256,12 @@
   ],
   "category": "ophthalmology_ent",
   "safetyStates": {
-   "pregnancy": "undeclared",
-   "breastfeeding": "undeclared",
+   "pregnancy": "caution",
+   "breastfeeding": "caution",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
-   "kidneys": "undeclared",
-   "heart": "undeclared",
+   "kidneys": "caution",
+   "heart": "caution",
    "liver": "undeclared"
   },
   "safetySubstances": [
@@ -66528,10 +66534,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "تسريب وريدي لتيروفيبان هيدروكلوريد (مثبط تجمع الصفيحات): لتقليل معدل الأحداث القلبية الوعائية التجلطية (الوفاة أو احتشاء عضلة القلب أو الإقفار المقاوم/إجراء قلبي متكرر) في متلازمة الشريان التاجي الحادة دون ارتفاع ST، في المستشفى تحت إشراف مختص.",
-  "indicationsEn": "Tirofiban hydrochloride intravenous infusion (platelet aggregation inhibitor): to reduce the rate of thrombotic cardiovascular events (death, myocardial infarction, or refractory ischaemia/repeat cardiac procedure) in non-ST-elevation acute coronary syndrome, in hospital under specialist supervision.",
-  "usesSummaryAr": "تسريب وريدي لتيروفيبان هيدروكلوريد (مثبط تجمع الصفيحات): لتقليل معدل الأحداث القلبية الوعائية التجلطية (الوفاة أو احتشاء عضلة القلب أو الإقفار المقاوم/إجراء قلبي متكرر) في متلازمة الشريان التاجي الحادة دون ارتفاع ST، في المستشفى تحت إشراف مختص.",
-  "usesSummaryEn": "Tirofiban hydrochloride intravenous infusion (platelet aggregation inhibitor): to reduce the rate of thrombotic cardiovascular events (death, myocardial infarction, or refractory ischaemia/repeat cardiac procedure) in non-ST-elevation acute coronary syndrome, in hospital under specialist supervision.",
+  "indicationsAr": "تسريب وريدي تيروفيبان هيدروكلوريد (مثبط تجمع الصفائح): لتقليل أحداث القلب التجلطية (موت أو جلطة قلب أو إسكيميا مقاومة/إجراء قلب متكرر) في متلازمة الشريان التاجي الحادة من غير ارتفاع ST، في المستشفى وبإشراف متخصص.",
+  "indicationsEn": "Tirofiban hydrochloride intravenous infusion (platelet aggregation inhibitor): to reduce thrombotic cardiovascular events (death, myocardial infarction, or refractory ischaemia/repeat cardiac procedure) in non-ST-elevation acute coronary syndrome, in hospital under specialist supervision.",
+  "usesSummaryAr": "تسريب وريدي تيروفيبان هيدروكلوريد (مثبط تجمع الصفائح): لتقليل أحداث القلب التجلطية (موت أو جلطة قلب أو إسكيميا مقاومة/إجراء قلب متكرر) في متلازمة الشريان التاجي الحادة من غير ارتفاع ST، في المستشفى وبإشراف متخصص.",
+  "usesSummaryEn": "Tirofiban hydrochloride intravenous infusion (platelet aggregation inhibitor): to reduce thrombotic cardiovascular events (death, myocardial infarction, or refractory ischaemia/repeat cardiac procedure) in non-ST-elevation acute coronary syndrome, in hospital under specialist supervision.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": false,
@@ -66541,10 +66547,10 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا، غالبًا في موضع الدخول الشرياني؛ ويزيد الخطر مع مذيبات الجلطات ومضادات التجلط ومضادات الصفيحات الأخرى — قلل الوخز/الحقن المؤلم وأوقفه إن تعذر ضبط النزيف. قد يحدث نقص صفيحات شديد: راقب عدد الصفيحات من نحو 6 ساعات ويوميًا. تعديل الجرعة في ضعف الكلى الشديد. الحمل/الرضاعة: قرار مختص فقط.",
-  "warningsSummaryEn": "Can cause serious bleeding, most often at the arterial access site; risk rises with fibrinolytics, anticoagulants and other antiplatelets — minimise traumatic punctures/injections and stop if bleeding cannot be controlled. Profound thrombocytopenia can occur: monitor platelet counts from about 6 hours and daily. Dose adjustment in severe kidney impairment. Pregnancy/breastfeeding: specialist decision only.",
-  "contraindicationsAr": "يُمنع مع حساسية شديدة للتيروفيبان، أو تاريخ نقص صفيحات بعد تعرض سابق له، أو نزيف داخلي نشط، أو تاريخ أهبة نزفية أو جراحة كبرى أو إصابة جسدية شديدة خلال الشهر السابق.",
-  "contraindicationsEn": "Do not use with severe hypersensitivity to tirofiban, history of thrombocytopenia after prior tirofiban exposure, active internal bleeding, or history of bleeding diathesis, major surgery or severe physical trauma within the previous month.",
+  "warningsSummaryAr": "ممكن يعمل نزيف خطير، غالبًا مكان دخول الشريان؛ والخطر بيزيد مع مذيبات الجلطات ومضادات التجلط ومضادات الصفائح التانية — قلل الوخز والحقن المؤلم ووقفه لو النزيف مش بيقف. ممكن يحصل نقص صفائح شديد: تابع عدد الصفائح. تعديل جرعة في ضعف الكلى الشديد. الحمل والرضاعة بقرار متخصص بس؛ والضغط غير المتحكم فيه بيزود خطر النزيف.",
+  "warningsSummaryEn": "Can cause serious bleeding, most often at arterial access site; risk rises with fibrinolytics, anticoagulants and other antiplatelets — minimise traumatic punctures/injections and stop if bleeding cannot be controlled. Profound thrombocytopenia can occur: monitor platelet counts. Dose adjustment in severe renal impairment. Pregnancy/breastfeeding: specialist decision only; uncontrolled hypertension increases bleeding risk.",
+  "contraindicationsAr": "حساسية شديدة من التيروفيبان؛ نقص صفائح سابق بعد تيروفيبان؛ نزيف داخلي نشط، أو تاريخ قابلية نزيف أو جراحة كبيرة أو إصابة شديدة في الشهر اللي فات.",
+  "contraindicationsEn": "Severe hypersensitivity to tirofiban; history of thrombocytopenia after prior tirofiban; active internal bleeding, or history of bleeding diathesis, major surgery or severe physical trauma within the previous month.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -66553,6 +66559,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=e850111f-e713-41a2-9c65-21c517cf5511&type=display",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -78159,9 +78171,9 @@
    "liver": true,
    "heart": false
   },
-  "warningsSummaryAr": "بالتسريب الوريدي البطيء فقط — لا حقن وريدي سريع ولا عضلي. أُبلغ عن تأق وتفاعلات هيستامينية (طفح، تورم وجه، وذمة وعائية، حكة، إحساس بالحرارة، تشنج قصبي) ومتلازمة ستيفنز–جونسون وانحلال البشرة السمي — يُوقف عند أول علامة حساسية. قد يرفع إنزيمات الكبد؛ وأُبلغ عن حالات معزولة من خلل كبدي والتهاب كبد وفشل كبدي — تُراقب الحالة وتُعاد موازنة الفائدة/الخطر، خاصة مع السيكلوسبورين أو ضعف الكبد. الحمل/الرضاعة بمشورة متخصصة فقط.",
-  "warningsSummaryEn": "Slow IV infusion only — not IV bolus and not intramuscular. Anaphylaxis, histamine-mediated reactions (rash, facial swelling, angioedema, pruritus, warmth, bronchospasm), Stevens-Johnson syndrome and toxic epidermal necrolysis reported — stop at first sign of hypersensitivity. Can raise liver enzymes; isolated hepatic dysfunction, hepatitis or hepatic failure reported — monitor and reassess benefit/risk, especially with cyclosporine or hepatic impairment. Pregnancy/breastfeeding only on specialist advice.",
-  "contraindicationsAr": "الحساسية لأي مكوّن من مكونات المستحضر.",
+  "warningsSummaryAr": "تنقيط وريدي بطيء بس - مش حقن وريدي سريع ولا عضلي. اتسجلت حساسية مفرطة وتفاعلات هستامين (طفح وتورم وش وتورم وعائي وحكة وسخونية وضيق شعب) ومتلازمة ستيفنز-جونسون وانحلال بشرة سام - وقفي عند أول علامة حساسية. ممكن يرفع إنزيمات الكبد؛ واتسجل ضعف كبد والتهاب كبد وفشل كبد - متابعة وإعادة تقييم فايدة/خطر خصوصًا مع سيكلوسبورين أو ضعف كبد. الحمل/الرضاعة بمشورة متخصص بس.",
+  "warningsSummaryEn": "Slow IV infusion only - not IV bolus and not intramuscular. Anaphylaxis, histamine-mediated reactions (rash, facial swelling, angioedema, pruritus, warmth, bronchospasm), Stevens-Johnson syndrome and toxic epidermal necrolysis reported - stop at first sign of hypersensitivity. Can raise liver enzymes; isolated hepatic dysfunction, hepatitis or hepatic failure reported - monitor and reassess benefit/risk, especially with cyclosporine or hepatic impairment. Pregnancy/breastfeeding only on specialist advice.",
+  "contraindicationsAr": "حساسية لأي مكوّن في المنتج.",
   "contraindicationsEn": "Hypersensitivity to any component of the product.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",

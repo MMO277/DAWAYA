@@ -1774,9 +1774,9 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "حقن أيوبروميد (صبغة أشعة يودية)، وريديًا أو داخل الشريان فقط: تصوير شرايين المخ والأطراف، وشرايين القلب والبطين الأيسر، والأوعية الحشوية والأورطي، وتصوير الجهاز البولي الإفرازي، والأشعة المقطعية بالصبغة للرأس والجسم، حسب التركيز والنشرة. لا يُعطى داخل القناة الشوكية أو عضليًا أبدًا.",
+  "indicationsAr": "حقن أيوبروميد (صبغة أشعة فيها يود)، وريدي أو جوه الشريان بس: تصوير شرايين مخ/أطراف وشرايين تاجية/بطين أيسر وأوعية أحشاء/أورطي وتصوير مسالك بولية إفرازي وأشعة مقطعية بالصبغة للراس والجسم، حسب التركيز والنشرة. أبدًا مش جوه القناة الشوكية ولا عضلي.",
   "indicationsEn": "Iopromide injection (iodinated radiographic contrast), intravenous or intra-arterial use only: cerebral/peripheral arteriography, coronary arteriography/left ventriculography, visceral angiography/aortography, excretory urography, and contrast CT of head and body, per concentration and label. Never intrathecal or intramuscular.",
-  "usesSummaryAr": "حقن أيوبروميد (صبغة أشعة يودية)، وريديًا أو داخل الشريان فقط: تصوير شرايين المخ والأطراف، وشرايين القلب والبطين الأيسر، والأوعية الحشوية والأورطي، وتصوير الجهاز البولي الإفرازي، والأشعة المقطعية بالصبغة للرأس والجسم، حسب التركيز والنشرة. لا يُعطى داخل القناة الشوكية أو عضليًا أبدًا.",
+  "usesSummaryAr": "حقن أيوبروميد (صبغة أشعة فيها يود)، وريدي أو جوه الشريان بس: تصوير شرايين مخ/أطراف وشرايين تاجية/بطين أيسر وأوعية أحشاء/أورطي وتصوير مسالك بولية إفرازي وأشعة مقطعية بالصبغة للراس والجسم، حسب التركيز والنشرة. أبدًا مش جوه القناة الشوكية ولا عضلي.",
   "usesSummaryEn": "Iopromide injection (iodinated radiographic contrast), intravenous or intra-arterial use only: cerebral/peripheral arteriography, coronary arteriography/left ventriculography, visceral angiography/aortography, excretory urography, and contrast CT of head and body, per concentration and label. Never intrathecal or intramuscular.",
   "warningsFlags": {
    "highBloodPressure": true,
@@ -1787,10 +1787,10 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر — الإعطاء غير المقصود داخل القناة الشوكية قد يسبب الوفاة والتشنجات ونزف المخ والغيبوبة والشلل والتهاب العنكبوتية والفشل الكلوي الحاد وتوقف القلب والنوبات وانحلال العضلات وفرط الحرارة ووذمة المخ. قد تحدث حساسية مهددة للحياة وإصابة كلى حادة (يزيد الخطر مع ضعف الكلى/السكري/الجفاف — يُرطَّب المريض وتُقلَّل الجرعة) وتفاعلات قلبية وعائية تشمل الصدمة وتوقف القلب؛ ويلزم توفر تجهيزات الطوارئ. مراقبة وظائف الغدة الدرقية لدى الأطفال الصغار حسب النشرة. الحمل/الرضاعة بمشورة متخصصة.",
-  "warningsSummaryEn": "Boxed warning — inadvertent intrathecal administration may cause death, convulsions, cerebral haemorrhage, coma, paralysis, arachnoiditis, acute renal failure, cardiac arrest, seizures, rhabdomyolysis, hyperthermia and brain oedema. Life-threatening hypersensitivity, acute kidney injury (risk with renal impairment/diabetes/dehydration — hydrate, minimise dose) and cardiovascular reactions including shock/cardiac arrest may occur; emergency equipment must be available. Thyroid dysfunction monitoring in young children per label. Pregnancy/breastfeeding on specialist advice.",
-  "contraindicationsAr": "لا موانع مذكورة في النشرة الأمريكية؛ ويُحظر الإعطاء داخل القناة الشوكية (تحذير مؤطر).",
-  "contraindicationsEn": "None listed on the US label; intrathecal administration is prohibited (boxed warning).",
+  "warningsSummaryAr": "تحذير مؤطر - الحقن بالغلط جوه القناة الشوكية ممكن يسبب وفاة وتشنجات ونزيف مخ وغيبوبة وشلل والتهاب عنكبوتية وفشل كلوي حاد وتوقف قلب وانحلال عضلات وارتفاع حرارة وارتشاح مخ. ممكن حساسية مهددة للحياة وإصابة كلى حادة (خطر مع ضعف كلى/سكري/جفاف - سوائل وتقليل جرعة؛ وتفاعل ميتفورمين) وتفاعلات قلب وأوعية زي صدمة/توقف قلب؛ ولازم معدات طوارئ متاحة. متابعة اضطراب غدة درقية في الأطفال الصغيرين حسب النشرة. الحمل/الرضاعة بمشورة متخصص.",
+  "warningsSummaryEn": "Boxed warning - inadvertent intrathecal administration may cause death, convulsions, cerebral haemorrhage, coma, paralysis, arachnoiditis, acute renal failure, cardiac arrest, seizures, rhabdomyolysis, hyperthermia and brain oedema. Life-threatening hypersensitivity, acute kidney injury (risk with renal impairment/diabetes/dehydration - hydrate, minimise dose; metformin interaction) and cardiovascular reactions including shock/cardiac arrest may occur; emergency equipment must be available. Thyroid dysfunction monitoring in young children per label. Pregnancy/breastfeeding on specialist advice.",
+  "contraindicationsAr": "مفيش موانع مذكورة في نشرة الجرعة الواحدة الأمريكية؛ والحقن جوه القناة الشوكية ممنوع (تحذير مؤطر). التجفيف التحضيري ممنوع في الأطفال (نشرات العبوات الكبيرة).",
+  "contraindicationsEn": "No contraindications listed on the US single-dose label; intrathecal administration is prohibited (boxed warning). Preparatory dehydration is contraindicated in paediatric patients (bulk-package labels).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -2615,10 +2615,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "مضاد للقيء والترجيع",
-  "indicationsEn": "1 INDICATIONS AND USAGE ULTRAVIST ® Injection is an iodinated contrast agent indicated for: ULTRAVIST is a radiographic contrast agent indicated for: Intra-Arterial Procedures † • Cerebral arteriography and peripheral arteriography in adults ( 1.",
-  "usesSummaryAr": "مضاد للقيء والترجيع.",
-  "usesSummaryEn": "1 INDICATIONS AND USAGE ULTRAVIST ® Injection is an iodinated contrast agent indicated for: ULTRAVIST is a radiographic contrast agent indicated for: Intra-Arterial Procedures † • Cerebral arteriography and peripheral arteriography in adults ( 1.",
+  "indicationsAr": "حقن أيوبروميد (صبغة أشعة فيها يود)، وريدي أو جوه الشريان بس: تصوير شرايين مخ/أطراف وشرايين تاجية/بطين أيسر وأوعية أحشاء/أورطي وتصوير مسالك بولية إفرازي وأشعة مقطعية بالصبغة للراس والجسم، حسب التركيز والنشرة. أبدًا مش جوه القناة الشوكية ولا عضلي.",
+  "indicationsEn": "Iopromide injection (iodinated radiographic contrast), intravenous or intra-arterial use only: cerebral/peripheral arteriography, coronary arteriography/left ventriculography, visceral angiography/aortography, excretory urography, and contrast CT of head and body, per concentration and label. Never intrathecal or intramuscular.",
+  "usesSummaryAr": "حقن أيوبروميد (صبغة أشعة فيها يود)، وريدي أو جوه الشريان بس: تصوير شرايين مخ/أطراف وشرايين تاجية/بطين أيسر وأوعية أحشاء/أورطي وتصوير مسالك بولية إفرازي وأشعة مقطعية بالصبغة للراس والجسم، حسب التركيز والنشرة. أبدًا مش جوه القناة الشوكية ولا عضلي.",
+  "usesSummaryEn": "Iopromide injection (iodinated radiographic contrast), intravenous or intra-arterial use only: cerebral/peripheral arteriography, coronary arteriography/left ventriculography, visceral angiography/aortography, excretory urography, and contrast CT of head and body, per concentration and label. Never intrathecal or intramuscular.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": true,
@@ -2628,10 +2628,10 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر — الإعطاء غير المقصود داخل القناة الشوكية قد يسبب الوفاة والتشنجات ونزف المخ والغيبوبة والشلل والتهاب العنكبوتية والفشل الكلوي الحاد وتوقف القلب والنوبات وانحلال العضلات وفرط الحرارة ووذمة المخ. قد تحدث حساسية مهددة للحياة وإصابة كلى حادة (يزيد الخطر مع ضعف الكلى/السكري/الجفاف — يُرطَّب المريض وتُقلَّل الجرعة) وتفاعلات قلبية وعائية تشمل الصدمة وتوقف القلب؛ ويلزم توفر تجهيزات الطوارئ. مراقبة وظائف الغدة الدرقية لدى الأطفال الصغار حسب النشرة. الحمل/الرضاعة بمشورة متخصصة.",
-  "warningsSummaryEn": "Boxed warning — inadvertent intrathecal administration may cause death, convulsions, cerebral haemorrhage, coma, paralysis, arachnoiditis, acute renal failure, cardiac arrest, seizures, rhabdomyolysis, hyperthermia and brain oedema. Life-threatening hypersensitivity, acute kidney injury (risk with renal impairment/diabetes/dehydration — hydrate, minimise dose) and cardiovascular reactions including shock/cardiac arrest may occur; emergency equipment must be available. Thyroid dysfunction monitoring in young children per label. Pregnancy/breastfeeding on specialist advice.",
-  "contraindicationsAr": "لا موانع مذكورة في النشرة الأمريكية؛ ويُحظر الإعطاء داخل القناة الشوكية (تحذير مؤطر).",
-  "contraindicationsEn": "None listed on the US label; intrathecal administration is prohibited (boxed warning).",
+  "warningsSummaryAr": "تحذير مؤطر - الحقن بالغلط جوه القناة الشوكية ممكن يسبب وفاة وتشنجات ونزيف مخ وغيبوبة وشلل والتهاب عنكبوتية وفشل كلوي حاد وتوقف قلب وانحلال عضلات وارتفاع حرارة وارتشاح مخ. ممكن حساسية مهددة للحياة وإصابة كلى حادة (خطر مع ضعف كلى/سكري/جفاف - سوائل وتقليل جرعة؛ وتفاعل ميتفورمين) وتفاعلات قلب وأوعية زي صدمة/توقف قلب؛ ولازم معدات طوارئ متاحة. متابعة اضطراب غدة درقية في الأطفال الصغيرين حسب النشرة. الحمل/الرضاعة بمشورة متخصص.",
+  "warningsSummaryEn": "Boxed warning - inadvertent intrathecal administration may cause death, convulsions, cerebral haemorrhage, coma, paralysis, arachnoiditis, acute renal failure, cardiac arrest, seizures, rhabdomyolysis, hyperthermia and brain oedema. Life-threatening hypersensitivity, acute kidney injury (risk with renal impairment/diabetes/dehydration - hydrate, minimise dose; metformin interaction) and cardiovascular reactions including shock/cardiac arrest may occur; emergency equipment must be available. Thyroid dysfunction monitoring in young children per label. Pregnancy/breastfeeding on specialist advice.",
+  "contraindicationsAr": "مفيش موانع مذكورة في نشرة الجرعة الواحدة الأمريكية؛ والحقن جوه القناة الشوكية ممنوع (تحذير مؤطر). التجفيف التحضيري ممنوع في الأطفال (نشرات العبوات الكبيرة).",
+  "contraindicationsEn": "No contraindications listed on the US single-dose label; intrathecal administration is prohibited (boxed warning). Preparatory dehydration is contraindicated in paediatric patients (bulk-package labels).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -30806,9 +30806,9 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر سمية جنينية: أوقف فور اكتشاف الحمل — أدوية الرينين-أنجيوتنسين قد تؤذي/تقتل الجنين. الرضاعة غير موصى بها كما بالنشرة. هبوط ضغط (صحح نقص السوائل أولًا)، راقب وظائف الكلى والبوتاسيوم (أُبلغ عن فرط بوتاسيوم وفشل كلوي)، احذر في القصور الكبدي الشديد/انسداد الصفراء وضيق الشريان الكلوي كما بالنشرة.",
-  "warningsSummaryEn": "Boxed warning fetal toxicity: stop as soon as pregnancy is detected — renin-angiotensin drugs can injure/kill the foetus. Breastfeeding not recommended as labelled. Hypotension (correct volume depletion first), monitor renal function and potassium (hyperkalaemia, renal failure reported), caution in severe hepatic impairment/biliary obstruction and renal artery stenosis as labelled.",
-  "contraindicationsAr": "حساسية معروفة لأي مكوّن؛ لا يُعطى أليسكيرين مع فالسارتان في مرضى السكري.",
+  "warningsSummaryAr": "تحذير مؤطر سمية جنين: وقفي أول ما الحمل يتعرف - أدوية الرينين-أنجيوتنسين ممكن تأذي/تقتل الجنين. الرضاعة مش موصى بيها حسب النشرة. هبوط ضغط (صححي نقص السوائل الأول)، ومتابعة وظائف كلى وبوتاسيوم (اتسجل ارتفاع بوتاسيوم وفشل كلوي)، وحذر مع ضعف كبد شديد/انسداد صفراوي وضيق شريان كلوي حسب النشرة.",
+  "warningsSummaryEn": "Boxed warning fetal toxicity: stop as soon as pregnancy is detected - renin-angiotensin drugs can injure/kill the foetus. Breastfeeding not recommended as labelled. Hypotension (correct volume depletion first), monitor renal function and potassium (hyperkalaemia, renal failure reported), caution in severe hepatic impairment/biliary obstruction and renal artery stenosis as labelled.",
+  "contraindicationsAr": "حساسية معروفة لأي مكوّن؛ ما يتاخدش أليسكيرين مع فالسارتان في مرضى السكري.",
   "contraindicationsEn": "Known hypersensitivity to any component; do not co-administer aliskiren with valsartan in patients with diabetes.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -30818,6 +30818,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73e01dc6-7dd4-421a-a4f6-137e75f69f9a",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Official product label (FDA/DailyMed/EMA/MHRA/national SmPC)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d9af6ba1-c760-4af6-b733-88e4892d4cb6",
@@ -32506,10 +32512,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "فالسارتان (حاصر مستقبلات أنجيوتنسين II) كبسولات/أقراص: علاج ارتفاع ضغط الدم لخفضه؛ فشل القلب (NYHA II–IV) لتقليل دخول المستشفى بسببه في البالغين؛ وبعد احتشاء عضلة القلب لتقليل الوفيات القلبية الوعائية في بالغين مستقرين سريريًا مع فشل/خلل بطين أيسر، كما بالنشرة. ليس تركيبة ساكوبيتريل.",
-  "indicationsEn": "Valsartan (angiotensin II receptor blocker) capsules/tablets: treatment of hypertension to lower blood pressure; heart failure (NYHA class II–IV) to reduce hospitalization for heart failure in adults; and post-myocardial infarction reduction of cardiovascular mortality in clinically stable adults with left ventricular failure/dysfunction, as labelled. Not a sacubitril combination.",
-  "usesSummaryAr": "فالسارتان (حاصر مستقبلات أنجيوتنسين II) كبسولات/أقراص: علاج ارتفاع ضغط الدم لخفضه؛ فشل القلب (NYHA II–IV) لتقليل دخول المستشفى بسببه في البالغين؛ وبعد احتشاء عضلة القلب لتقليل الوفيات القلبية الوعائية في بالغين مستقرين سريريًا مع فشل/خلل بطين أيسر، كما بالنشرة. ليس تركيبة ساكوبيتريل.",
-  "usesSummaryEn": "Valsartan (angiotensin II receptor blocker) capsules/tablets: treatment of hypertension to lower blood pressure; heart failure (NYHA class II–IV) to reduce hospitalization for heart failure in adults; and post-myocardial infarction reduction of cardiovascular mortality in clinically stable adults with left ventricular failure/dysfunction, as labelled. Not a sacubitril combination.",
+  "indicationsAr": "فالسارتان (حاصر مستقبل أنجيوتنسين II) كبسولات/أقراص: علاج ارتفاع الضغط لخفض ضغط الدم؛ وفشل القلب (درجة NYHA II-IV) لتقليل دخول المستشفى بسبب فشل القلب في البالغين؛ وبعد جلطة القلب لتقليل وفيات القلب والأوعية في بالغين مستقرين سريريًا عندهم فشل/ضعف بطين أيسر، حسب النشرة. مش تركيبة ساكوبيتريل.",
+  "indicationsEn": "Valsartan (angiotensin II receptor blocker) capsules/tablets: treatment of hypertension to lower blood pressure; heart failure (NYHA class II-IV) to reduce hospitalization for heart failure in adults; and post-myocardial infarction reduction of cardiovascular mortality in clinically stable adults with left ventricular failure/dysfunction, as labelled. Not a sacubitril combination.",
+  "usesSummaryAr": "فالسارتان (حاصر مستقبل أنجيوتنسين II) كبسولات/أقراص: علاج ارتفاع الضغط لخفض ضغط الدم؛ وفشل القلب (درجة NYHA II-IV) لتقليل دخول المستشفى بسبب فشل القلب في البالغين؛ وبعد جلطة القلب لتقليل وفيات القلب والأوعية في بالغين مستقرين سريريًا عندهم فشل/ضعف بطين أيسر، حسب النشرة. مش تركيبة ساكوبيتريل.",
+  "usesSummaryEn": "Valsartan (angiotensin II receptor blocker) capsules/tablets: treatment of hypertension to lower blood pressure; heart failure (NYHA class II-IV) to reduce hospitalization for heart failure in adults; and post-myocardial infarction reduction of cardiovascular mortality in clinically stable adults with left ventricular failure/dysfunction, as labelled. Not a sacubitril combination.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": true,
@@ -32519,9 +32525,9 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر سمية جنينية: أوقف فور اكتشاف الحمل — أدوية الرينين-أنجيوتنسين قد تؤذي/تقتل الجنين. الرضاعة غير موصى بها كما بالنشرة. هبوط ضغط (صحح نقص السوائل أولًا)، راقب وظائف الكلى والبوتاسيوم (أُبلغ عن فرط بوتاسيوم وفشل كلوي)، احذر في القصور الكبدي الشديد/انسداد الصفراء وضيق الشريان الكلوي كما بالنشرة.",
-  "warningsSummaryEn": "Boxed warning fetal toxicity: stop as soon as pregnancy is detected — renin-angiotensin drugs can injure/kill the foetus. Breastfeeding not recommended as labelled. Hypotension (correct volume depletion first), monitor renal function and potassium (hyperkalaemia, renal failure reported), caution in severe hepatic impairment/biliary obstruction and renal artery stenosis as labelled.",
-  "contraindicationsAr": "حساسية معروفة لأي مكوّن؛ لا يُعطى أليسكيرين مع فالسارتان في مرضى السكري.",
+  "warningsSummaryAr": "تحذير مؤطر سمية جنين: وقفي أول ما الحمل يتعرف - أدوية الرينين-أنجيوتنسين ممكن تأذي/تقتل الجنين. الرضاعة مش موصى بيها حسب النشرة. هبوط ضغط (صححي نقص السوائل الأول)، ومتابعة وظائف كلى وبوتاسيوم (اتسجل ارتفاع بوتاسيوم وفشل كلوي)، وحذر مع ضعف كبد شديد/انسداد صفراوي وضيق شريان كلوي حسب النشرة.",
+  "warningsSummaryEn": "Boxed warning fetal toxicity: stop as soon as pregnancy is detected - renin-angiotensin drugs can injure/kill the foetus. Breastfeeding not recommended as labelled. Hypotension (correct volume depletion first), monitor renal function and potassium (hyperkalaemia, renal failure reported), caution in severe hepatic impairment/biliary obstruction and renal artery stenosis as labelled.",
+  "contraindicationsAr": "حساسية معروفة لأي مكوّن؛ ما يتاخدش أليسكيرين مع فالسارتان في مرضى السكري.",
   "contraindicationsEn": "Known hypersensitivity to any component; do not co-administer aliskiren with valsartan in patients with diabetes.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -32529,6 +32535,12 @@
   "missingFields": [],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73e01dc6-7dd4-421a-a4f6-137e75f69f9a",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Official product label (FDA/DailyMed/EMA/MHRA/national SmPC)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d9af6ba1-c760-4af6-b733-88e4892d4cb6",
@@ -32602,9 +32614,9 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر سمية جنينية: أوقف فور اكتشاف الحمل — أدوية الرينين-أنجيوتنسين قد تؤذي/تقتل الجنين. الرضاعة غير موصى بها كما بالنشرة. هبوط ضغط (صحح نقص السوائل أولًا)، راقب وظائف الكلى والبوتاسيوم (أُبلغ عن فرط بوتاسيوم وفشل كلوي)، احذر في القصور الكبدي الشديد/انسداد الصفراء وضيق الشريان الكلوي كما بالنشرة.",
-  "warningsSummaryEn": "Boxed warning fetal toxicity: stop as soon as pregnancy is detected — renin-angiotensin drugs can injure/kill the foetus. Breastfeeding not recommended as labelled. Hypotension (correct volume depletion first), monitor renal function and potassium (hyperkalaemia, renal failure reported), caution in severe hepatic impairment/biliary obstruction and renal artery stenosis as labelled.",
-  "contraindicationsAr": "حساسية معروفة لأي مكوّن؛ لا يُعطى أليسكيرين مع فالسارتان في مرضى السكري.",
+  "warningsSummaryAr": "تحذير مؤطر سمية جنين: وقفي أول ما الحمل يتعرف - أدوية الرينين-أنجيوتنسين ممكن تأذي/تقتل الجنين. الرضاعة مش موصى بيها حسب النشرة. هبوط ضغط (صححي نقص السوائل الأول)، ومتابعة وظائف كلى وبوتاسيوم (اتسجل ارتفاع بوتاسيوم وفشل كلوي)، وحذر مع ضعف كبد شديد/انسداد صفراوي وضيق شريان كلوي حسب النشرة.",
+  "warningsSummaryEn": "Boxed warning fetal toxicity: stop as soon as pregnancy is detected - renin-angiotensin drugs can injure/kill the foetus. Breastfeeding not recommended as labelled. Hypotension (correct volume depletion first), monitor renal function and potassium (hyperkalaemia, renal failure reported), caution in severe hepatic impairment/biliary obstruction and renal artery stenosis as labelled.",
+  "contraindicationsAr": "حساسية معروفة لأي مكوّن؛ ما يتاخدش أليسكيرين مع فالسارتان في مرضى السكري.",
   "contraindicationsEn": "Known hypersensitivity to any component; do not co-administer aliskiren with valsartan in patients with diabetes.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -32612,6 +32624,12 @@
   "missingFields": [],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73e01dc6-7dd4-421a-a4f6-137e75f69f9a",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Official product label (FDA/DailyMed/EMA/MHRA/national SmPC)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d9af6ba1-c760-4af6-b733-88e4892d4cb6",
@@ -70028,10 +70046,10 @@
   "oldPriceEgp": 21.6,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "أقراص نورفلوكساسين 400 ملغ، مضاد بكتيريا فلوروكينولوني فموي للبالغين، فقط لعدوى مثبتة/مشتبهة بقوة أنها ببكتيريا حساسة وحيث سُجل: التهابات مسالك بولية معقدة وغير معقدة، والتهاب بروستاتا بسبب الإشريكية القولونية، والسيلان الإحليلي/العنقي غير المعقد في النشرة الأمريكية التاريخية (الفلوروكينولونات لم تعد منصوحًا بها للسيلان في الإرشادات الحالية). يُحتفظ به لالتهاب المسالك غير المعقد فقط عند عدم وجود بدائل.",
-  "indicationsEn": "Norfloxacin 400 mg tablets, a fluoroquinolone antibacterial for oral use in adults, only for infections proven/strongly suspected to be caused by susceptible bacteria and where registered: complicated and uncomplicated urinary tract infections, prostatitis due to E. coli, and uncomplicated urethral/cervical gonorrhoea on the historical US label (fluoroquinolones are no longer recommended for gonorrhoea in current guidelines). Reserve for uncomplicated UTI only when no alternative options exist.",
-  "usesSummaryAr": "أقراص نورفلوكساسين 400 ملغ، مضاد بكتيريا فلوروكينولوني فموي للبالغين، فقط لعدوى مثبتة/مشتبهة بقوة أنها ببكتيريا حساسة وحيث سُجل: التهابات مسالك بولية معقدة وغير معقدة، والتهاب بروستاتا بسبب الإشريكية القولونية، والسيلان الإحليلي/العنقي غير المعقد في النشرة الأمريكية التاريخية (الفلوروكينولونات لم تعد منصوحًا بها للسيلان في الإرشادات الحالية). يُحتفظ به لالتهاب المسالك غير المعقد فقط عند عدم وجود بدائل.",
-  "usesSummaryEn": "Norfloxacin 400 mg tablets, a fluoroquinolone antibacterial for oral use in adults, only for infections proven/strongly suspected to be caused by susceptible bacteria and where registered: complicated and uncomplicated urinary tract infections, prostatitis due to E. coli, and uncomplicated urethral/cervical gonorrhoea on the historical US label (fluoroquinolones are no longer recommended for gonorrhoea in current guidelines). Reserve for uncomplicated UTI only when no alternative options exist.",
+  "indicationsAr": "أقراص نورفلوكساسين 400 مجم، مضاد بكتيري فلوروكينولون بالفم للكبار، بس لعدوى مؤكدة أو مشتبه فيها بقوة إنها حساسة وحسب التسجيل: عدوى مجرى بول معقدة وغير معقدة، والتهاب بروستاتا بسبب E. coli، وسيلان إحليلي/عنقي غير معقد في النشرة الأمريكية التاريخية (الفلوروكينولونات ما بقتش موصى بيها للسيلان في الإرشادات الحالية). خليه لعدوى البول غير المعقدة بس لو مفيش بديل.",
+  "indicationsEn": "Norfloxacin 400 mg tablets, fluoroquinolone antibacterial for oral use in adults, only for infections proven/strongly suspected susceptible and where registered: complicated and uncomplicated urinary tract infections, prostatitis due to E. coli, and uncomplicated urethral/cervical gonorrhoea on the historical US label (fluoroquinolones no longer recommended for gonorrhoea in current guidelines). Reserve for uncomplicated UTI only when no alternative options exist.",
+  "usesSummaryAr": "أقراص نورفلوكساسين 400 مجم، مضاد بكتيري فلوروكينولون بالفم للكبار، بس لعدوى مؤكدة أو مشتبه فيها بقوة إنها حساسة وحسب التسجيل: عدوى مجرى بول معقدة وغير معقدة، والتهاب بروستاتا بسبب E. coli، وسيلان إحليلي/عنقي غير معقد في النشرة الأمريكية التاريخية (الفلوروكينولونات ما بقتش موصى بيها للسيلان في الإرشادات الحالية). خليه لعدوى البول غير المعقدة بس لو مفيش بديل.",
+  "usesSummaryEn": "Norfloxacin 400 mg tablets, fluoroquinolone antibacterial for oral use in adults, only for infections proven/strongly suspected susceptible and where registered: complicated and uncomplicated urinary tract infections, prostatitis due to E. coli, and uncomplicated urethral/cervical gonorrhoea on the historical US label (fluoroquinolones no longer recommended for gonorrhoea in current guidelines). Reserve for uncomplicated UTI only when no alternative options exist.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": true,
@@ -70041,16 +70059,22 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذيرات مؤطرة: الفلوروكينولونات مرتبطة بتفاعلات خطيرة معيقة وربما لا رجعة فيها تحدث معًا — التهاب/تمزق أوتار (الخطر أعلى فوق 60 ومع الكورتيكوستيرويدات ولدى متلقي زرع كلى/قلب/رئة) واعتلال أعصاب محيطية وتأثيرات جهاز عصبي (تشنجات وتشوش وتفاعلات نفسية)؛ أوقف فورًا وتجنب الفلوروكينولونات عند حدوثها. قد يفاقم ضعف عضلات الوهن العضلي الوبيل بما فيه فشل تنفسي/وفاة. وأيضًا إطالة QT (الحذر في مرض القلب/نقص بوتاسيوم/مغنيسيوم) واضطراب سكر في السكري وحساسية ضوء وإسهال المطثية العسيرة وبيلة بلورية (حافظ على الترطيب) وحساسية خطيرة. تعديل جرعة في ضعف الكلى. الحمل: فقط إذا بررت الفائدة خطر الجنين؛ والرضاعة: قرار بإيقاف الرضاعة أو الدواء. السلامة عند الأطفال/المراهقين غير مثبتة (خطر غضاريف).",
-  "warningsSummaryEn": "Boxed warnings: fluoroquinolones are associated with disabling, potentially irreversible serious reactions occurring together — tendinitis/tendon rupture (risk higher over 60, with corticosteroids, and in kidney/heart/lung transplant recipients), peripheral neuropathy and CNS effects (convulsions, confusion, psychiatric reactions); stop immediately and avoid fluoroquinolones if these occur. May exacerbate myasthenia gravis muscle weakness, including respiratory failure/death. Also QT prolongation (caution in heart disease/low potassium/magnesium), dysglycaemia in diabetes, photosensitivity, C. difficile diarrhoea, crystalluria (maintain hydration) and serious hypersensitivity. Dose adjustment in renal impairment. Pregnancy: use only if benefit justifies foetal risk; breastfeeding: decide to discontinue nursing or the drug. Safety in children/adolescents not established (cartilage risk).",
-  "contraindicationsAr": "يُمنع عند تاريخ حساسية أو التهاب أوتار أو تمزق وتر مرتبط بالنورفلوكساسين أو أي كينولون. تجنبه في الوهن العضلي الوبيل المعروف (تحذير مؤطر).",
-  "contraindicationsEn": "Do not use with a history of hypersensitivity, tendinitis or tendon rupture associated with norfloxacin or any quinolone. Avoid in known myasthenia gravis (boxed warning).",
+  "warningsSummaryAr": "تحذيرات مؤطرة: تفاعلات خطيرة معيقة وممكن ما ترجعش وبتحصل مع بعض — التهاب/قطع أوتار (الخطر أعلى فوق 60 ومع الكورتيكوستيرويدات وزرع كلى/قلب/رئة)، واعتلال أعصاب طرفية، وتأثيرات جهاز عصبي (تشنجات وتشوش وتفاعلات نفسية)؛ وقفه فورًا وتجنب الفلوروكينولونات لو حصلت. ممكن يزوّد الوهن العضلي الوبيل لحد فشل تنفس وموت. وكمان إطالة QT، واضطراب سكر في السكري، وحساسية ضوء، وإسهال C. difficile، وبلورات بول (اشرب سوائل)، وحساسية شديدة. تعديل جرعة مع ضعف الكلى؛ وحذر مع مرض الكبد. الحمل بس لو الفايدة تبرر خطر الجنين؛ والرضاعة قرار وقف رضاعة أو دواء. الأمان في الأطفال/المراهقين مش ثابت.",
+  "warningsSummaryEn": "Boxed warnings: disabling, potentially irreversible serious reactions occurring together — tendinitis/tendon rupture (risk higher over 60, corticosteroids, kidney/heart/lung transplant), peripheral neuropathy and CNS effects (convulsions, confusion, psychiatric reactions); stop immediately and avoid fluoroquinolones if these occur. May exacerbate myasthenia gravis including respiratory failure/death. Also QT prolongation, dysglycaemia in diabetes, photosensitivity, C. difficile diarrhoea, crystalluria (hydrate) and serious hypersensitivity. Dose adjustment in renal impairment; caution liver disease. Pregnancy only if benefit justifies foetal risk; breastfeeding: discontinue nursing or drug decision. Safety in children/adolescents not established.",
+  "contraindicationsAr": "تاريخ حساسية أو التهاب أوتار أو قطع وتر مرتبط بالنورفلوكساسين أو أي كينولون. تجنبه لو فيه وهن عضلي وبيل معروف (تحذير مؤطر).",
+  "contraindicationsEn": "History of hypersensitivity, tendinitis or tendon rupture associated with norfloxacin or any quinolone. Avoid in known myasthenia gravis (boxed warning).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
   "missingFields": [],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=36087c76-5da9-4fab-e88f-da1d5a579d8e",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",

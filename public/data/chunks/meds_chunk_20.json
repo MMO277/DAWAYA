@@ -873,7 +873,7 @@
   "matchedFdaIngredients": [],
   "strength": "0.5ml",
   "dosageForm": "ampoule",
-  "route": "parenteral_iv_im",
+  "route": "subcutaneous",
   "pharmaceuticalCategory": "antiviral .interferon alfa",
   "therapeuticClass": "anti_infectives",
   "packageUnits": "1",
@@ -884,23 +884,23 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "روفيرون-أ إنترفيرون ألفا-2أ محلول حقن تحت الجلد، استعمال متخصص: ابيضاض الدم مشعر الخلايا، ولمفوما الخلايا التائية الجلدية، وابيضاض الدم النقوي المزمن، وساركوما كابوزي المرتبطة بالإيدز من غير عدوى انتهازية سابقة، وسرطان خلايا الكلى المتقدم، والتهاب الكبد المزمن ب/ج في بالغين مختارين من غير تدهور كبدي، حسب النشرة. الاستعمالات بتختلف حسب نشرة البلد.",
+  "indicationsEn": "Roferon-A interferon alfa-2a solution for subcutaneous injection, specialist use: hairy cell leukaemia, cutaneous T-cell lymphoma, chronic myelogenous leukaemia, AIDS-related Kaposi sarcoma without prior opportunistic infection, advanced renal cell carcinoma, and chronic hepatitis B/C in selected adults without liver decompensation, as labelled. Indications vary by country label.",
+  "usesSummaryAr": "روفيرون-أ إنترفيرون ألفا-2أ محلول حقن تحت الجلد، استعمال متخصص: ابيضاض الدم مشعر الخلايا، ولمفوما الخلايا التائية الجلدية، وابيضاض الدم النقوي المزمن، وساركوما كابوزي المرتبطة بالإيدز من غير عدوى انتهازية سابقة، وسرطان خلايا الكلى المتقدم، والتهاب الكبد المزمن ب/ج في بالغين مختارين من غير تدهور كبدي، حسب النشرة. الاستعمالات بتختلف حسب نشرة البلد.",
+  "usesSummaryEn": "Roferon-A interferon alfa-2a solution for subcutaneous injection, specialist use: hairy cell leukaemia, cutaneous T-cell lymphoma, chronic myelogenous leukaemia, AIDS-related Kaposi sarcoma without prior opportunistic infection, advanced renal cell carcinoma, and chronic hepatitis B/C in selected adults without liver decompensation, as labelled. Indications vary by country label.",
   "warningsFlags": {
-   "highBloodPressure": false,
-   "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
-   "kidney": false,
-   "liver": false,
-   "heart": false
+   "highBloodPressure": true,
+   "diabetes": true,
+   "pregnancy": true,
+   "lactation": true,
+   "kidney": true,
+   "liver": true,
+   "heart": true
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (interferon alfa-2a). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to interferon alfa-2a. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "تحذير مؤطر: إنترفيرونات ألفا ممكن تسبب أو تزوّد اضطرابات عصبية نفسية (اكتئاب وأفكار/انتحار) ومناعية ذاتية وإقفارية ومعدية ممكن تكون قاتلة - متابعة قريبة وإيقاف لو شديدة/بتسوء باستمرار. الشكل ده تحت الجلد. ممكن أعراض شبه إنفلونزا ونقص خلايا دم وإصابة كبد واضطراب غدة درقية وارتفاع سكر واعتلال شبكية/فقد نظر وتأثيرات قلب وكلى. الحمل/الرضاعة والجمع مع ريبافيرين قرار متخصص (الريبافيرين مشوّه للأجنة).",
+  "warningsSummaryEn": "Boxed warning: alpha interferons can cause or aggravate fatal/life-threatening neuropsychiatric (depression, suicidal ideation/suicide), autoimmune, ischaemic and infectious disorders - monitor closely and withdraw if persistently severe/worsening. Subcutaneous use for this presentation. Flu-like symptoms, cytopenias, liver injury, thyroid dysfunction, hyperglycaemia, retinopathy/vision loss, cardiac and renal effects reported. Pregnancy/breastfeeding and combination with ribavirin need specialist decisions (ribavirin is teratogenic).",
+  "contraindicationsAr": "حساسية لإنترفيرون ألفا-2أ المصنّع أو أي مكوّن؛ مرض قلب شديد موجود أصلًا/تاريخ مرض قلب، وضعف شديد في الكلى أو الكبد أو نخاع العظم، واضطرابات تشنج/ضعف وظيفة الجهاز العصبي المركزي حسب النشرة. في التهاب الكبد: مرض كبد متدهور والتهاب كبد مناعي ذاتي (ومع تركيبة الريبافيرين فيه موانع إضافية).",
+  "contraindicationsEn": "Hypersensitivity to recombinant interferon alfa-2a or any component; severe pre-existing cardiac disease/history of cardiac illness, severe renal, hepatic or myeloid dysfunction, and seizure disorders/compromised CNS function per SmPC. In hepatitis: decompensated liver disease and autoimmune hepatitis (with ribavirin combination additional contraindications apply).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -909,6 +909,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2002/ifnahof081502LB.pdf",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -924,13 +930,13 @@
   ],
   "category": "anti_infectives",
   "safetyStates": {
-   "pregnancy": "undeclared",
-   "breastfeeding": "undeclared",
-   "diabetes": "undeclared",
-   "blood_pressure": "undeclared",
-   "kidneys": "undeclared",
-   "heart": "undeclared",
-   "liver": "undeclared"
+   "pregnancy": "caution",
+   "breastfeeding": "caution",
+   "diabetes": "caution",
+   "blood_pressure": "caution",
+   "kidneys": "caution",
+   "heart": "caution",
+   "liver": "caution"
   },
   "safetySubstances": [
    "interferon alfa-2a"
@@ -6731,10 +6737,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "تسريب وريدي لتيروفيبان هيدروكلوريد (مثبط تجمع الصفيحات): لتقليل معدل الأحداث القلبية الوعائية التجلطية (الوفاة أو احتشاء عضلة القلب أو الإقفار المقاوم/إجراء قلبي متكرر) في متلازمة الشريان التاجي الحادة دون ارتفاع ST، في المستشفى تحت إشراف مختص.",
-  "indicationsEn": "Tirofiban hydrochloride intravenous infusion (platelet aggregation inhibitor): to reduce the rate of thrombotic cardiovascular events (death, myocardial infarction, or refractory ischaemia/repeat cardiac procedure) in non-ST-elevation acute coronary syndrome, in hospital under specialist supervision.",
-  "usesSummaryAr": "تسريب وريدي لتيروفيبان هيدروكلوريد (مثبط تجمع الصفيحات): لتقليل معدل الأحداث القلبية الوعائية التجلطية (الوفاة أو احتشاء عضلة القلب أو الإقفار المقاوم/إجراء قلبي متكرر) في متلازمة الشريان التاجي الحادة دون ارتفاع ST، في المستشفى تحت إشراف مختص.",
-  "usesSummaryEn": "Tirofiban hydrochloride intravenous infusion (platelet aggregation inhibitor): to reduce the rate of thrombotic cardiovascular events (death, myocardial infarction, or refractory ischaemia/repeat cardiac procedure) in non-ST-elevation acute coronary syndrome, in hospital under specialist supervision.",
+  "indicationsAr": "تسريب وريدي تيروفيبان هيدروكلوريد (مثبط تجمع الصفائح): لتقليل أحداث القلب التجلطية (موت أو جلطة قلب أو إسكيميا مقاومة/إجراء قلب متكرر) في متلازمة الشريان التاجي الحادة من غير ارتفاع ST، في المستشفى وبإشراف متخصص.",
+  "indicationsEn": "Tirofiban hydrochloride intravenous infusion (platelet aggregation inhibitor): to reduce thrombotic cardiovascular events (death, myocardial infarction, or refractory ischaemia/repeat cardiac procedure) in non-ST-elevation acute coronary syndrome, in hospital under specialist supervision.",
+  "usesSummaryAr": "تسريب وريدي تيروفيبان هيدروكلوريد (مثبط تجمع الصفائح): لتقليل أحداث القلب التجلطية (موت أو جلطة قلب أو إسكيميا مقاومة/إجراء قلب متكرر) في متلازمة الشريان التاجي الحادة من غير ارتفاع ST، في المستشفى وبإشراف متخصص.",
+  "usesSummaryEn": "Tirofiban hydrochloride intravenous infusion (platelet aggregation inhibitor): to reduce thrombotic cardiovascular events (death, myocardial infarction, or refractory ischaemia/repeat cardiac procedure) in non-ST-elevation acute coronary syndrome, in hospital under specialist supervision.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": false,
@@ -6744,10 +6750,10 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "قد يسبب نزيفًا خطيرًا، غالبًا في موضع الدخول الشرياني؛ ويزيد الخطر مع مذيبات الجلطات ومضادات التجلط ومضادات الصفيحات الأخرى — قلل الوخز/الحقن المؤلم وأوقفه إن تعذر ضبط النزيف. قد يحدث نقص صفيحات شديد: راقب عدد الصفيحات من نحو 6 ساعات ويوميًا. تعديل الجرعة في ضعف الكلى الشديد. الحمل/الرضاعة: قرار مختص فقط.",
-  "warningsSummaryEn": "Can cause serious bleeding, most often at the arterial access site; risk rises with fibrinolytics, anticoagulants and other antiplatelets — minimise traumatic punctures/injections and stop if bleeding cannot be controlled. Profound thrombocytopenia can occur: monitor platelet counts from about 6 hours and daily. Dose adjustment in severe kidney impairment. Pregnancy/breastfeeding: specialist decision only.",
-  "contraindicationsAr": "يُمنع مع حساسية شديدة للتيروفيبان، أو تاريخ نقص صفيحات بعد تعرض سابق له، أو نزيف داخلي نشط، أو تاريخ أهبة نزفية أو جراحة كبرى أو إصابة جسدية شديدة خلال الشهر السابق.",
-  "contraindicationsEn": "Do not use with severe hypersensitivity to tirofiban, history of thrombocytopenia after prior tirofiban exposure, active internal bleeding, or history of bleeding diathesis, major surgery or severe physical trauma within the previous month.",
+  "warningsSummaryAr": "ممكن يعمل نزيف خطير، غالبًا مكان دخول الشريان؛ والخطر بيزيد مع مذيبات الجلطات ومضادات التجلط ومضادات الصفائح التانية — قلل الوخز والحقن المؤلم ووقفه لو النزيف مش بيقف. ممكن يحصل نقص صفائح شديد: تابع عدد الصفائح. تعديل جرعة في ضعف الكلى الشديد. الحمل والرضاعة بقرار متخصص بس؛ والضغط غير المتحكم فيه بيزود خطر النزيف.",
+  "warningsSummaryEn": "Can cause serious bleeding, most often at arterial access site; risk rises with fibrinolytics, anticoagulants and other antiplatelets — minimise traumatic punctures/injections and stop if bleeding cannot be controlled. Profound thrombocytopenia can occur: monitor platelet counts. Dose adjustment in severe renal impairment. Pregnancy/breastfeeding: specialist decision only; uncontrolled hypertension increases bleeding risk.",
+  "contraindicationsAr": "حساسية شديدة من التيروفيبان؛ نقص صفائح سابق بعد تيروفيبان؛ نزيف داخلي نشط، أو تاريخ قابلية نزيف أو جراحة كبيرة أو إصابة شديدة في الشهر اللي فات.",
+  "contraindicationsEn": "Severe hypersensitivity to tirofiban; history of thrombocytopenia after prior tirofiban; active internal bleeding, or history of bleeding diathesis, major surgery or severe physical trauma within the previous month.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -6756,6 +6762,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=e850111f-e713-41a2-9c65-21c517cf5511&type=display",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -23122,9 +23134,9 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر سمية جنينية: أوقف فور اكتشاف الحمل — أدوية الرينين-أنجيوتنسين قد تؤذي/تقتل الجنين. الرضاعة غير موصى بها كما بالنشرة. هبوط ضغط (صحح نقص السوائل أولًا)، راقب وظائف الكلى والبوتاسيوم (أُبلغ عن فرط بوتاسيوم وفشل كلوي)، احذر في القصور الكبدي الشديد/انسداد الصفراء وضيق الشريان الكلوي كما بالنشرة.",
-  "warningsSummaryEn": "Boxed warning fetal toxicity: stop as soon as pregnancy is detected — renin-angiotensin drugs can injure/kill the foetus. Breastfeeding not recommended as labelled. Hypotension (correct volume depletion first), monitor renal function and potassium (hyperkalaemia, renal failure reported), caution in severe hepatic impairment/biliary obstruction and renal artery stenosis as labelled.",
-  "contraindicationsAr": "حساسية معروفة لأي مكوّن؛ لا يُعطى أليسكيرين مع فالسارتان في مرضى السكري.",
+  "warningsSummaryAr": "تحذير مؤطر سمية جنين: وقفي أول ما الحمل يتعرف - أدوية الرينين-أنجيوتنسين ممكن تأذي/تقتل الجنين. الرضاعة مش موصى بيها حسب النشرة. هبوط ضغط (صححي نقص السوائل الأول)، ومتابعة وظائف كلى وبوتاسيوم (اتسجل ارتفاع بوتاسيوم وفشل كلوي)، وحذر مع ضعف كبد شديد/انسداد صفراوي وضيق شريان كلوي حسب النشرة.",
+  "warningsSummaryEn": "Boxed warning fetal toxicity: stop as soon as pregnancy is detected - renin-angiotensin drugs can injure/kill the foetus. Breastfeeding not recommended as labelled. Hypotension (correct volume depletion first), monitor renal function and potassium (hyperkalaemia, renal failure reported), caution in severe hepatic impairment/biliary obstruction and renal artery stenosis as labelled.",
+  "contraindicationsAr": "حساسية معروفة لأي مكوّن؛ ما يتاخدش أليسكيرين مع فالسارتان في مرضى السكري.",
   "contraindicationsEn": "Known hypersensitivity to any component; do not co-administer aliskiren with valsartan in patients with diabetes.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -23134,6 +23146,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73e01dc6-7dd4-421a-a4f6-137e75f69f9a",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Official product label (FDA/DailyMed/EMA/MHRA/national SmPC)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d9af6ba1-c760-4af6-b733-88e4892d4cb6",
@@ -34276,16 +34294,16 @@
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
-   "kidney": false,
-   "liver": false,
+   "pregnancy": true,
+   "lactation": true,
+   "kidney": true,
+   "liver": true,
    "heart": false
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (sodium valproate). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to sodium valproate. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "خطر تشوهات عالي: عيوب خلقية واضطرابات نمو عصبي بعد التعرض في الرحم — منع حمل فعال ومراجعة متخصص ضروريين. ممكن تحصل سمية كبد مميتة (خصوصًا الأطفال الصغيرين والعلاج المركب)، والتهاب بنكرياس، وارتفاع أمونيا، واضطرابات صفايح ونزيف، وأفكار/سلوك انتحاري، وتفاعلات جلد خطيرة؛ لازم متابعة وظايف الكبد وطلب رعاية عاجلة مع قيء أو صفراء أو تشوش أو نزيف غريب. بيطلع في لبن الأم — القرار للمتخصص.",
+  "warningsSummaryEn": "High teratogenic risk: congenital malformations and neurodevelopmental disorders after in-utero exposure — effective contraception and specialist review are essential. Fatal hepatotoxicity (especially young children/polytherapy), pancreatitis, hyperammonaemia, platelet/bleeding disorders, suicidal thoughts/behaviour and severe skin reactions can occur; monitor liver function and seek urgent care for vomiting, jaundice, confusion or unusual bleeding. Excreted in breast milk — specialist decision.",
+  "contraindicationsAr": "الحمل إلا لو اتنين متخصصين وثّقوا كل واحد لوحده إن مفيش علاج تاني فعال أو محتمل؛ والبنات والستات اللي ممكن يحملوا وأقل من 55 إلا لو الشرط ده وشروط برنامج منع الحمل اتحققوا؛ وحساسية لصوديوم الفالبروات أو المكونات؛ ومرض كبد نشط أو تاريخ شخصي/عائلي لخلل كبد شديد؛ واضطرابات دورة اليوريا المعروفة؛ والبورفيريا؛ واضطرابات ميتوكوندريا POLG (والمشتبه فيها في أقل من سنتين).",
+  "contraindicationsEn": "Pregnancy unless two specialists independently document no other effective/tolerated treatment; women/girls of childbearing potential under 55 unless that condition plus pregnancy-prevention programme conditions are fulfilled; hypersensitivity to sodium valproate/excipients; active liver disease or personal/family history of severe hepatic dysfunction; known urea-cycle disorders; porphyria; POLG mitochondrial disorders (and suspected in under-2s).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -34294,6 +34312,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://www.medicines.org.uk/emc/medicine/6781",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -34309,13 +34333,13 @@
   ],
   "category": "neurology_psychiatry",
   "safetyStates": {
-   "pregnancy": "undeclared",
-   "breastfeeding": "undeclared",
+   "pregnancy": "contraindicated",
+   "breastfeeding": "caution",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
-   "kidneys": "undeclared",
+   "kidneys": "caution",
    "heart": "undeclared",
-   "liver": "undeclared"
+   "liver": "not_safe"
   },
   "safetySubstances": [
    "sodium valproate"
@@ -51667,9 +51691,9 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "محلول باسيريوتيد للحقن تحت الجلد (نظير سوماتوستاتين): علاج البالغين المصابين بداء كوشينغ الذين ليست جراحة الغدة النخامية خيارًا لهم أو لم تكن شافية.",
+  "indicationsAr": "محلول باسيريوتيد حقن تحت الجلد (مشابه سوماتوستاتين): علاج بالغين عندهم مرض كوشينج وجراحة النخامية مش خيار أو ما شفتش المرض.",
   "indicationsEn": "Pasireotide solution for subcutaneous injection (somatostatin analogue): treatment of adult patients with Cushing's disease for whom pituitary surgery is not an option or has not been curative.",
-  "usesSummaryAr": "محلول باسيريوتيد للحقن تحت الجلد (نظير سوماتوستاتين): علاج البالغين المصابين بداء كوشينغ الذين ليست جراحة الغدة النخامية خيارًا لهم أو لم تكن شافية.",
+  "usesSummaryAr": "محلول باسيريوتيد حقن تحت الجلد (مشابه سوماتوستاتين): علاج بالغين عندهم مرض كوشينج وجراحة النخامية مش خيار أو ما شفتش المرض.",
   "usesSummaryEn": "Pasireotide solution for subcutaneous injection (somatostatin analogue): treatment of adult patients with Cushing's disease for whom pituitary surgery is not an option or has not been curative.",
   "warningsFlags": {
    "highBloodPressure": true,
@@ -51680,9 +51704,9 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "قد يحدث قصور كورتيزول وارتفاع سكر/سكري (شديد أحيانًا، وأُبلغ عن حماض كيتوني — يُراقب السكر/HbA1c ويُحسَّن الضبط أولًا) وبطء قلب وإطالة QT (تخطيط قلب وأملاح أساسيًا ودوريًا، والحذر مع أدوية إطالة QT/بطء القلب) وارتفاع إنزيمات الكبد وحصوات مرارة ونقص هرمونات نخامية. بيانات الحمل/الرضاعة محدودة — مشورة متخصصة؛ وضعف الكلى وأمراض القلب/الكبد تحتاج مراقبة.",
-  "warningsSummaryEn": "Hypocortisolism, hyperglycaemia/diabetes (sometimes severe, ketoacidosis reported — monitor glucose/HbA1c and optimise control first), bradycardia and QT prolongation (baseline/periodic ECG and electrolytes, caution with QT-prolonging/bradycardia drugs), liver test elevations, cholelithiasis and pituitary hormone deficiencies may occur. Pregnancy/breastfeeding data limited — specialist advice; renal impairment and cardiac/hepatic disease require monitoring.",
-  "contraindicationsAr": "لا موانع حسب نشرة FDA. يُتجنب الاستعمال مع ضعف الكبد الشديد (Child-Pugh C).",
+  "warningsSummaryAr": "ممكن قصور كورتيزول وارتفاع سكر/سكري (أوقات شديد واتسجل حماض كيتوني - متابعة سكر/HbA1c وضبطه الأول) وبطء ضربات وإطالة QT (رسم قلب وأملاح دم أساسي ودوري وحذر مع أدوية بتطوّل QT/تبطأ القلب) وارتفاع اختبارات كبد وحصوات مرارة ونقص هرمونات نخامية. بيانات الحمل/الرضاعة محدودة - مشورة متخصص؛ وضعف الكلى ومرض القلب/الكبد محتاجين متابعة.",
+  "warningsSummaryEn": "Hypocortisolism, hyperglycaemia/diabetes (sometimes severe, ketoacidosis reported - monitor glucose/HbA1c and optimise control first), bradycardia and QT prolongation (baseline/periodic ECG and electrolytes, caution with QT-prolonging/bradycardia drugs), liver test elevations, cholelithiasis and pituitary hormone deficiencies may occur. Pregnancy/breastfeeding data limited - specialist advice; renal impairment and cardiac/hepatic disease require monitoring.",
+  "contraindicationsAr": "مفيش موانع حسب نشرة FDA. بلاش استعمال مع ضعف كبد شديد (Child-Pugh C).",
   "contraindicationsEn": "None per FDA label. Avoid use in severe hepatic impairment (Child-Pugh C).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -51692,6 +51716,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a09a25fc-a5a3-0c82-e053-2995a90a5d74",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -51765,9 +51795,9 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "قد يحدث قصور كورتيزول وارتفاع سكر/سكري (شديد أحيانًا، وأُبلغ عن حماض كيتوني — يُراقب السكر/HbA1c ويُحسَّن الضبط أولًا) وبطء قلب وإطالة QT (تخطيط قلب وأملاح أساسيًا ودوريًا، والحذر مع أدوية إطالة QT/بطء القلب) وارتفاع إنزيمات الكبد وحصوات مرارة ونقص هرمونات نخامية. بيانات الحمل/الرضاعة محدودة — مشورة متخصصة؛ وضعف الكلى وأمراض القلب/الكبد تحتاج مراقبة.",
-  "warningsSummaryEn": "Hypocortisolism, hyperglycaemia/diabetes (sometimes severe, ketoacidosis reported — monitor glucose/HbA1c and optimise control first), bradycardia and QT prolongation (baseline/periodic ECG and electrolytes, caution with QT-prolonging/bradycardia drugs), liver test elevations, cholelithiasis and pituitary hormone deficiencies may occur. Pregnancy/breastfeeding data limited — specialist advice; renal impairment and cardiac/hepatic disease require monitoring.",
-  "contraindicationsAr": "لا موانع حسب نشرة FDA. يُتجنب الاستعمال مع ضعف الكبد الشديد (Child-Pugh C).",
+  "warningsSummaryAr": "ممكن قصور كورتيزول وارتفاع سكر/سكري (أوقات شديد واتسجل حماض كيتوني - متابعة سكر/HbA1c وضبطه الأول) وبطء ضربات وإطالة QT (رسم قلب وأملاح دم أساسي ودوري وحذر مع أدوية بتطوّل QT/تبطأ القلب) وارتفاع اختبارات كبد وحصوات مرارة ونقص هرمونات نخامية. بيانات الحمل/الرضاعة محدودة - مشورة متخصص؛ وضعف الكلى ومرض القلب/الكبد محتاجين متابعة.",
+  "warningsSummaryEn": "Hypocortisolism, hyperglycaemia/diabetes (sometimes severe, ketoacidosis reported - monitor glucose/HbA1c and optimise control first), bradycardia and QT prolongation (baseline/periodic ECG and electrolytes, caution with QT-prolonging/bradycardia drugs), liver test elevations, cholelithiasis and pituitary hormone deficiencies may occur. Pregnancy/breastfeeding data limited - specialist advice; renal impairment and cardiac/hepatic disease require monitoring.",
+  "contraindicationsAr": "مفيش موانع حسب نشرة FDA. بلاش استعمال مع ضعف كبد شديد (Child-Pugh C).",
   "contraindicationsEn": "None per FDA label. Avoid use in severe hepatic impairment (Child-Pugh C).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -51777,6 +51807,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a09a25fc-a5a3-0c82-e053-2995a90a5d74",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -51850,9 +51886,9 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "قد يحدث قصور كورتيزول وارتفاع سكر/سكري (شديد أحيانًا، وأُبلغ عن حماض كيتوني — يُراقب السكر/HbA1c ويُحسَّن الضبط أولًا) وبطء قلب وإطالة QT (تخطيط قلب وأملاح أساسيًا ودوريًا، والحذر مع أدوية إطالة QT/بطء القلب) وارتفاع إنزيمات الكبد وحصوات مرارة ونقص هرمونات نخامية. بيانات الحمل/الرضاعة محدودة — مشورة متخصصة؛ وضعف الكلى وأمراض القلب/الكبد تحتاج مراقبة.",
-  "warningsSummaryEn": "Hypocortisolism, hyperglycaemia/diabetes (sometimes severe, ketoacidosis reported — monitor glucose/HbA1c and optimise control first), bradycardia and QT prolongation (baseline/periodic ECG and electrolytes, caution with QT-prolonging/bradycardia drugs), liver test elevations, cholelithiasis and pituitary hormone deficiencies may occur. Pregnancy/breastfeeding data limited — specialist advice; renal impairment and cardiac/hepatic disease require monitoring.",
-  "contraindicationsAr": "لا موانع حسب نشرة FDA. يُتجنب الاستعمال مع ضعف الكبد الشديد (Child-Pugh C).",
+  "warningsSummaryAr": "ممكن قصور كورتيزول وارتفاع سكر/سكري (أوقات شديد واتسجل حماض كيتوني - متابعة سكر/HbA1c وضبطه الأول) وبطء ضربات وإطالة QT (رسم قلب وأملاح دم أساسي ودوري وحذر مع أدوية بتطوّل QT/تبطأ القلب) وارتفاع اختبارات كبد وحصوات مرارة ونقص هرمونات نخامية. بيانات الحمل/الرضاعة محدودة - مشورة متخصص؛ وضعف الكلى ومرض القلب/الكبد محتاجين متابعة.",
+  "warningsSummaryEn": "Hypocortisolism, hyperglycaemia/diabetes (sometimes severe, ketoacidosis reported - monitor glucose/HbA1c and optimise control first), bradycardia and QT prolongation (baseline/periodic ECG and electrolytes, caution with QT-prolonging/bradycardia drugs), liver test elevations, cholelithiasis and pituitary hormone deficiencies may occur. Pregnancy/breastfeeding data limited - specialist advice; renal impairment and cardiac/hepatic disease require monitoring.",
+  "contraindicationsAr": "مفيش موانع حسب نشرة FDA. بلاش استعمال مع ضعف كبد شديد (Child-Pugh C).",
   "contraindicationsEn": "None per FDA label. Avoid use in severe hepatic impairment (Child-Pugh C).",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -51862,6 +51898,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=a09a25fc-a5a3-0c82-e053-2995a90a5d74",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -78105,23 +78147,23 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "أقراص سبارفلوكساسين (فلوروكينولون)، للبالغين 18 سنة فأكثر: الالتهاب الرئوي المكتسب من المجتمع والتفاقمات البكتيرية الحادة لالتهاب الشعب الهوائية المزمن الناتجة عن كائنات حساسة محددة في النشرة.",
-  "indicationsEn": "Sparfloxacin tablets (fluoroquinolone), adults 18 years and older: community-acquired pneumonia and acute bacterial exacerbations of chronic bronchitis caused by susceptible designated organisms, per label.",
-  "usesSummaryAr": "أقراص سبارفلوكساسين (فلوروكينولون)، للبالغين 18 سنة فأكثر: الالتهاب الرئوي المكتسب من المجتمع والتفاقمات البكتيرية الحادة لالتهاب الشعب الهوائية المزمن الناتجة عن كائنات حساسة محددة في النشرة.",
-  "usesSummaryEn": "Sparfloxacin tablets (fluoroquinolone), adults 18 years and older: community-acquired pneumonia and acute bacterial exacerbations of chronic bronchitis caused by susceptible designated organisms, per label.",
+  "indicationsAr": "أقراص سبارفلوكساسين (فلوروكينولون)، للبالغين 18 سنة وطالع: الالتهاب الرئوي المكتسب من المجتمع ونوبات التهاب الشعب المزمن البكتيرية الحادة بميكروبات حساسة حسب النشرة؛ وفي أوروبا مقصور على الالتهاب الرئوي المؤكد بالأشعة اللي ما استجابش للعلاج المعتاد عشان آثاره الخطيرة.",
+  "indicationsEn": "Sparfloxacin tablets (fluoroquinolone), adults 18 years and older: community-acquired pneumonia and acute bacterial exacerbations of chronic bronchitis caused by susceptible organisms per label; in EU restricted to radiologically confirmed community-acquired pneumonia failing conventional therapy because of severe adverse reactions.",
+  "usesSummaryAr": "أقراص سبارفلوكساسين (فلوروكينولون)، للبالغين 18 سنة وطالع: الالتهاب الرئوي المكتسب من المجتمع ونوبات التهاب الشعب المزمن البكتيرية الحادة بميكروبات حساسة حسب النشرة؛ وفي أوروبا مقصور على الالتهاب الرئوي المؤكد بالأشعة اللي ما استجابش للعلاج المعتاد عشان آثاره الخطيرة.",
+  "usesSummaryEn": "Sparfloxacin tablets (fluoroquinolone), adults 18 years and older: community-acquired pneumonia and acute bacterial exacerbations of chronic bronchitis caused by susceptible organisms per label; in EU restricted to radiologically confirmed community-acquired pneumonia failing conventional therapy because of severe adverse reactions.",
   "warningsFlags": {
    "highBloodPressure": false,
-   "diabetes": true,
+   "diabetes": false,
    "pregnancy": true,
    "lactation": true,
    "kidney": true,
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "قد تحدث حساسية ضوئية متوسطة إلى شديدة حتى مع الضوء غير المباشر/المنتشر: يُتجنب الشمس/الأشعة فوق البنفسجية أثناء العلاج ولـ5 أيام بعده، ويُوقف عند أول علامة. قد تحدث إطالة QTc/تورساد، وتشنجات/تأثيرات عصبية، وحساسية خطيرة، وتمزق أوتار، والتهاب قولون غشائي كاذب، وتفاعلات جلدية/كبدية/كلوية شديدة. لا يُنصح مع حالات مهيئة لاضطراب النظم (نقص البوتاسيوم، بطء القلب، قصور القلب، إقفار عضلة القلب، الرجفان الأذيني). لم تثبت السلامة في الحمل والرضاعة ودون 18 سنة؛ الحذر/تعديل الجرعة مع ضعف الكلى.",
-  "warningsSummaryEn": "Moderate-to-severe phototoxicity can occur even with indirect/diffuse light: avoid sun/UV during treatment and for 5 days after, and stop at first signs. QTc prolongation/torsades, convulsions/CNS effects, serious hypersensitivity, tendon rupture, pseudomembranous colitis and severe skin/hepatic/renal reactions may occur. Not recommended with pro-arrhythmic conditions (hypokalaemia, bradycardia, heart failure, myocardial ischaemia, atrial fibrillation). Safety in pregnancy, breastfeeding and under-18s not established; caution/dose adjustment in renal impairment.",
-  "contraindicationsAr": "تاريخ حساسية أو تفاعلات حساسية للضوء؛ إطالة QTc معروفة؛ أدوية مصاحبة مضادة لاضطراب النظم/مطيلة لـQTc أو مسببة لتورساد دي بوانت (مثل كينيدين، بروكايناميد، سوتالول، أميودارون، ديسوبيراميد، بيبريديل)؛ نمط حياة/عمل لا يسمح باحتياطات الحساسية للضوء.",
-  "contraindicationsEn": "History of hypersensitivity or photosensitivity reactions; known QTc prolongation; concomitant QTc-prolonging antiarrhythmics/drugs that increase QTc or cause torsade de pointes (e.g. quinidine, procainamide, sotalol, amiodarone, disopyramide, bepridil); lifestyle/employment that does not permit phototoxicity precautions.",
+  "warningsSummaryAr": "حساسية ضوئية متوسطة لشديدة حتى مع نور غير مباشر: ابعد عن الشمس والأشعة فوق البنفسجية وقت العلاج و5 أيام بعده، ووقّف عند أول علامة. ممكن تحصل إطالة QTc وتورساد، وتشنجات وآثار على المخ، وقطع وتر، وتفاعلات جلد وكبد وكلى خطيرة، وإسهال كلوستريديوم. يتجنب في حالات اضطراب ضربات القلب؛ وتعديل جرعة في قصور الكلى؛ ومش لأقل من 18 سنة.",
+  "warningsSummaryEn": "Moderate-to-severe phototoxicity even with indirect/diffuse light: avoid sun/UV during and 5 days after, stop at first signs. QTc prolongation/torsades, convulsions/CNS effects, tendon rupture, severe skin/hepatic/renal reactions and C. difficile diarrhoea can occur. Avoid pro-arrhythmic conditions; dose adjustment in renal impairment; not for under-18s.",
+  "contraindicationsAr": "تاريخ حساسية أو حساسية ضوئية للكينولونات؛ وإطالة QTc معروفة؛ ومع أدوية بتطوّل QTc أو تعمل تورساد (زي كينيدين وبروكايناميد وسوتالول وأميودارون وديسوبيراميد وبيبريديل)؛ وعدم القدرة على احتياطات الشمس. النشرة الأوروبية بتمنعه كمان في الحمل والرضاعة ونقص G6PD.",
+  "contraindicationsEn": "Hypersensitivity/photosensitivity history to quinolones; known QTc prolongation; concomitant QTc-prolonging antiarrhythmics/drugs causing torsades (e.g. quinidine, procainamide, sotalol, amiodarone, disopyramide, bepridil); inability to follow phototoxicity precautions. EU SmPC also contraindicates pregnancy, breastfeeding and G6PD deficiency.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -78151,12 +78193,12 @@
   ],
   "category": "antibiotics",
   "safetyStates": {
-   "pregnancy": "not_safe",
-   "breastfeeding": "not_safe",
-   "diabetes": "caution",
+   "pregnancy": "contraindicated",
+   "breastfeeding": "contraindicated",
+   "diabetes": "undeclared",
    "blood_pressure": "undeclared",
    "kidneys": "caution",
-   "heart": "not_safe",
+   "heart": "contraindicated",
    "liver": "caution"
   },
   "safetySubstances": [

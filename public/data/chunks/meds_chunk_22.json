@@ -23595,9 +23595,9 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر سمية جنينية: أوقف فور اكتشاف الحمل — أدوية الرينين-أنجيوتنسين قد تؤذي/تقتل الجنين. الرضاعة غير موصى بها كما بالنشرة. هبوط ضغط (صحح نقص السوائل أولًا)، راقب وظائف الكلى والبوتاسيوم (أُبلغ عن فرط بوتاسيوم وفشل كلوي)، احذر في القصور الكبدي الشديد/انسداد الصفراء وضيق الشريان الكلوي كما بالنشرة.",
-  "warningsSummaryEn": "Boxed warning fetal toxicity: stop as soon as pregnancy is detected — renin-angiotensin drugs can injure/kill the foetus. Breastfeeding not recommended as labelled. Hypotension (correct volume depletion first), monitor renal function and potassium (hyperkalaemia, renal failure reported), caution in severe hepatic impairment/biliary obstruction and renal artery stenosis as labelled.",
-  "contraindicationsAr": "حساسية معروفة لأي مكوّن؛ لا يُعطى أليسكيرين مع فالسارتان في مرضى السكري.",
+  "warningsSummaryAr": "تحذير مؤطر سمية جنين: وقفي أول ما الحمل يتعرف - أدوية الرينين-أنجيوتنسين ممكن تأذي/تقتل الجنين. الرضاعة مش موصى بيها حسب النشرة. هبوط ضغط (صححي نقص السوائل الأول)، ومتابعة وظائف كلى وبوتاسيوم (اتسجل ارتفاع بوتاسيوم وفشل كلوي)، وحذر مع ضعف كبد شديد/انسداد صفراوي وضيق شريان كلوي حسب النشرة.",
+  "warningsSummaryEn": "Boxed warning fetal toxicity: stop as soon as pregnancy is detected - renin-angiotensin drugs can injure/kill the foetus. Breastfeeding not recommended as labelled. Hypotension (correct volume depletion first), monitor renal function and potassium (hyperkalaemia, renal failure reported), caution in severe hepatic impairment/biliary obstruction and renal artery stenosis as labelled.",
+  "contraindicationsAr": "حساسية معروفة لأي مكوّن؛ ما يتاخدش أليسكيرين مع فالسارتان في مرضى السكري.",
   "contraindicationsEn": "Known hypersensitivity to any component; do not co-administer aliskiren with valsartan in patients with diabetes.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -23607,6 +23607,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73e01dc6-7dd4-421a-a4f6-137e75f69f9a",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Official product label (FDA/DailyMed/EMA/MHRA/national SmPC)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d9af6ba1-c760-4af6-b733-88e4892d4cb6",
@@ -56746,7 +56752,7 @@
    "iodixanol"
   ],
   "strength": "270mg",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous_intra_arterial",
   "pharmaceuticalCategory": "radiographic procedures.contrast agent",
   "therapeuticClass": "general_medicine",
@@ -56758,10 +56764,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "يُستخدم كـ صبغة أشعة تشخيصية.",
-  "indicationsEn": "1 INDICATIONS AND USAGE Iodixanol injection is indicated in for: Iodixanol injection is a radiographic contrast agent indicated for the following: Intra-arterial Procedures ( 1.",
-  "usesSummaryAr": "يُستخدم كـ صبغة أشعة تشخيصية.",
-  "usesSummaryEn": "1 INDICATIONS AND USAGE Iodixanol injection is indicated in for: Iodixanol injection is a radiographic contrast agent indicated for the following: Intra-arterial Procedures ( 1.",
+  "indicationsAr": "حقن أيوديكسانول 270 مجم يود/مل، داخل الأوعية بس، صبغة أشعة: للكبار والأطفال من 12 سنة لتصوير الشرايين بالطرح الرقمي داخل الشريان، وللأشعة المقطعية وريديًا للراس والجسم، حسب التسجيل. إجراءات تصوير شرايين تانية واستعمالات أطفال أصغر في النشرة لتركيز 320 مجم يود/مل — ما تعممهاش على التركيز ده.",
+  "indicationsEn": "Iodixanol 270 mg iodine/mL injection, intravascular use only, radiographic contrast: in adults and children 12 years and older for intra-arterial digital subtraction angiography and intravenous CT imaging of head and body, where registered. Other angiography procedures and younger-child uses on the label are for the 320 mgI/mL strength — do not generalise.",
+  "usesSummaryAr": "حقن أيوديكسانول 270 مجم يود/مل، داخل الأوعية بس، صبغة أشعة: للكبار والأطفال من 12 سنة لتصوير الشرايين بالطرح الرقمي داخل الشريان، وللأشعة المقطعية وريديًا للراس والجسم، حسب التسجيل. إجراءات تصوير شرايين تانية واستعمالات أطفال أصغر في النشرة لتركيز 320 مجم يود/مل — ما تعممهاش على التركيز ده.",
+  "usesSummaryEn": "Iodixanol 270 mg iodine/mL injection, intravascular use only, radiographic contrast: in adults and children 12 years and older for intra-arterial digital subtraction angiography and intravenous CT imaging of head and body, where registered. Other angiography procedures and younger-child uses on the label are for the 320 mgI/mL strength — do not generalise.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": true,
@@ -56771,9 +56777,9 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر — ليس للاستعمال داخل القراب: الإعطاء غير المقصود داخل القراب قد يسبب الوفاة والتشنجات/النوبات ونزف الدماغ والغيبوبة والشلل والتهاب العنكبوتية والفشل الكلوي الحاد وتوقف القلب وانحلال العضلات وفرط الحرارة ووذمة الدماغ. قد تحدث حساسية مهددة للحياة وإصابة كلى حادة مستحثة بالصبغة (ترطيب وتقليل الجرعة؛ تفاعل الميتفورمين مع ضعف الكلى) وصدمة/توقف قلب وخلل غدة درقية لدى أطفال 0–3 سنوات. لا بيانات حمل؛ إيقاف الرضاعة غير ضروري، لكن يمكن ضخ/التخلص من الحليب لـ10 ساعات لتقليل التعرض.",
-  "warningsSummaryEn": "Boxed warning — not for intrathecal use: inadvertent intrathecal administration may cause death, convulsions/seizures, cerebral haemorrhage, coma, paralysis, arachnoiditis, acute renal failure, cardiac arrest, rhabdomyolysis, hyperthermia and brain oedema. Life-threatening hypersensitivity, contrast-induced acute kidney injury (hydrate, minimise dose; metformin interaction in renal impairment), cardiovascular shock/arrest and thyroid dysfunction in children 0–3 years may occur. No pregnancy data; breastfeeding interruption is not necessary, though milk may be pumped/discarded for 10 hours to minimise exposure.",
-  "contraindicationsAr": "ممنوع داخل القراب.",
+  "warningsSummaryAr": "تحذير مؤطر — ممنوع داخل القراب: الحقن بالغلط هناك ممكن يعمل موت وتشنجات ونزيف مخ وغيبوبة وشلل والتهاب عنكبوتي وفشل كلوي حاد وتوقف قلب وانحلال عضلات وارتفاع حرارة ووذمة مخ. ممكن تحصل حساسية مهددة للحياة، وإصابة كلى حادة من الصبغة (اشرب سوائل وقلل الجرعة؛ وتداخل ميتفورمين مع مشاكل الكلى/السكري)، وصدمة/توقف قلب، واضطراب غدة درقية في أطفال 0–3 سنين. مفيش بيانات كفاية في الحمل؛ وقف الرضاعة مش لازم، وممكن شفط اللبن ورميه 10 ساعات لتقليل التعرض.",
+  "warningsSummaryEn": "Boxed warning — not for intrathecal use: inadvertent intrathecal administration may cause death, convulsions/seizures, cerebral haemorrhage, coma, paralysis, arachnoiditis, acute renal failure, cardiac arrest, rhabdomyolysis, hyperthermia and brain oedema. Life-threatening hypersensitivity, contrast-induced acute kidney injury (hydrate, minimise dose; metformin interaction in renal impairment/diabetes), cardiovascular shock/arrest and thyroid dysfunction in children 0–3 years may occur. No adequate pregnancy data; breastfeeding interruption is not necessary, though milk may be pumped/discarded for 10 hours to minimise exposure.",
+  "contraindicationsAr": "ممنوع حقنه داخل القراب (حول الحبل الشوكي).",
   "contraindicationsEn": "Contraindicated for intrathecal use.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -56783,6 +56789,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9d87b8c-7695-4c0f-8e81-000dedb5f66d",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -56810,7 +56822,7 @@
    "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
-   "liver": "undeclared"
+   "liver": "caution"
   },
   "safetySubstances": [
    "iodixanol"
@@ -56831,7 +56843,7 @@
    "iodixanol"
   ],
   "strength": "270mg",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous_intra_arterial",
   "pharmaceuticalCategory": "radiographic procedures.contrast agent",
   "therapeuticClass": "general_medicine",
@@ -56843,10 +56855,10 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "يُستخدم كـ صبغة أشعة تشخيصية.",
-  "indicationsEn": "1 INDICATIONS AND USAGE Iodixanol injection is indicated in for: Iodixanol injection is a radiographic contrast agent indicated for the following: Intra-arterial Procedures ( 1.",
-  "usesSummaryAr": "يُستخدم كـ صبغة أشعة تشخيصية.",
-  "usesSummaryEn": "1 INDICATIONS AND USAGE Iodixanol injection is indicated in for: Iodixanol injection is a radiographic contrast agent indicated for the following: Intra-arterial Procedures ( 1.",
+  "indicationsAr": "حقن أيوديكسانول 270 مجم يود/مل، داخل الأوعية بس، صبغة أشعة: للكبار والأطفال من 12 سنة لتصوير الشرايين بالطرح الرقمي داخل الشريان، وللأشعة المقطعية وريديًا للراس والجسم، حسب التسجيل. إجراءات تصوير شرايين تانية واستعمالات أطفال أصغر في النشرة لتركيز 320 مجم يود/مل — ما تعممهاش على التركيز ده.",
+  "indicationsEn": "Iodixanol 270 mg iodine/mL injection, intravascular use only, radiographic contrast: in adults and children 12 years and older for intra-arterial digital subtraction angiography and intravenous CT imaging of head and body, where registered. Other angiography procedures and younger-child uses on the label are for the 320 mgI/mL strength — do not generalise.",
+  "usesSummaryAr": "حقن أيوديكسانول 270 مجم يود/مل، داخل الأوعية بس، صبغة أشعة: للكبار والأطفال من 12 سنة لتصوير الشرايين بالطرح الرقمي داخل الشريان، وللأشعة المقطعية وريديًا للراس والجسم، حسب التسجيل. إجراءات تصوير شرايين تانية واستعمالات أطفال أصغر في النشرة لتركيز 320 مجم يود/مل — ما تعممهاش على التركيز ده.",
+  "usesSummaryEn": "Iodixanol 270 mg iodine/mL injection, intravascular use only, radiographic contrast: in adults and children 12 years and older for intra-arterial digital subtraction angiography and intravenous CT imaging of head and body, where registered. Other angiography procedures and younger-child uses on the label are for the 320 mgI/mL strength — do not generalise.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": true,
@@ -56856,9 +56868,9 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر — ليس للاستعمال داخل القراب: الإعطاء غير المقصود داخل القراب قد يسبب الوفاة والتشنجات/النوبات ونزف الدماغ والغيبوبة والشلل والتهاب العنكبوتية والفشل الكلوي الحاد وتوقف القلب وانحلال العضلات وفرط الحرارة ووذمة الدماغ. قد تحدث حساسية مهددة للحياة وإصابة كلى حادة مستحثة بالصبغة (ترطيب وتقليل الجرعة؛ تفاعل الميتفورمين مع ضعف الكلى) وصدمة/توقف قلب وخلل غدة درقية لدى أطفال 0–3 سنوات. لا بيانات حمل؛ إيقاف الرضاعة غير ضروري، لكن يمكن ضخ/التخلص من الحليب لـ10 ساعات لتقليل التعرض.",
-  "warningsSummaryEn": "Boxed warning — not for intrathecal use: inadvertent intrathecal administration may cause death, convulsions/seizures, cerebral haemorrhage, coma, paralysis, arachnoiditis, acute renal failure, cardiac arrest, rhabdomyolysis, hyperthermia and brain oedema. Life-threatening hypersensitivity, contrast-induced acute kidney injury (hydrate, minimise dose; metformin interaction in renal impairment), cardiovascular shock/arrest and thyroid dysfunction in children 0–3 years may occur. No pregnancy data; breastfeeding interruption is not necessary, though milk may be pumped/discarded for 10 hours to minimise exposure.",
-  "contraindicationsAr": "ممنوع داخل القراب.",
+  "warningsSummaryAr": "تحذير مؤطر — ممنوع داخل القراب: الحقن بالغلط هناك ممكن يعمل موت وتشنجات ونزيف مخ وغيبوبة وشلل والتهاب عنكبوتي وفشل كلوي حاد وتوقف قلب وانحلال عضلات وارتفاع حرارة ووذمة مخ. ممكن تحصل حساسية مهددة للحياة، وإصابة كلى حادة من الصبغة (اشرب سوائل وقلل الجرعة؛ وتداخل ميتفورمين مع مشاكل الكلى/السكري)، وصدمة/توقف قلب، واضطراب غدة درقية في أطفال 0–3 سنين. مفيش بيانات كفاية في الحمل؛ وقف الرضاعة مش لازم، وممكن شفط اللبن ورميه 10 ساعات لتقليل التعرض.",
+  "warningsSummaryEn": "Boxed warning — not for intrathecal use: inadvertent intrathecal administration may cause death, convulsions/seizures, cerebral haemorrhage, coma, paralysis, arachnoiditis, acute renal failure, cardiac arrest, rhabdomyolysis, hyperthermia and brain oedema. Life-threatening hypersensitivity, contrast-induced acute kidney injury (hydrate, minimise dose; metformin interaction in renal impairment/diabetes), cardiovascular shock/arrest and thyroid dysfunction in children 0–3 years may occur. No adequate pregnancy data; breastfeeding interruption is not necessary, though milk may be pumped/discarded for 10 hours to minimise exposure.",
+  "contraindicationsAr": "ممنوع حقنه داخل القراب (حول الحبل الشوكي).",
   "contraindicationsEn": "Contraindicated for intrathecal use.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -56868,6 +56880,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9d87b8c-7695-4c0f-8e81-000dedb5f66d",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -56895,7 +56913,7 @@
    "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
-   "liver": "undeclared"
+   "liver": "caution"
   },
   "safetySubstances": [
    "iodixanol"
@@ -56916,7 +56934,7 @@
    "iodixanol"
   ],
   "strength": "320mg",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous_intra_arterial",
   "pharmaceuticalCategory": "radiographic procedures.contrast agent",
   "therapeuticClass": "general_medicine",
@@ -56941,9 +56959,9 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر — ليس للاستعمال داخل القراب: الإعطاء غير المقصود داخل القراب قد يسبب الوفاة والتشنجات/النوبات ونزف الدماغ والغيبوبة والشلل والتهاب العنكبوتية والفشل الكلوي الحاد وتوقف القلب وانحلال العضلات وفرط الحرارة ووذمة الدماغ. قد تحدث حساسية مهددة للحياة وإصابة كلى حادة مستحثة بالصبغة (ترطيب وتقليل الجرعة؛ تفاعل الميتفورمين مع ضعف الكلى) وصدمة/توقف قلب وخلل غدة درقية لدى أطفال 0–3 سنوات. لا بيانات حمل؛ إيقاف الرضاعة غير ضروري، لكن يمكن ضخ/التخلص من الحليب لـ10 ساعات لتقليل التعرض.",
-  "warningsSummaryEn": "Boxed warning — not for intrathecal use: inadvertent intrathecal administration may cause death, convulsions/seizures, cerebral haemorrhage, coma, paralysis, arachnoiditis, acute renal failure, cardiac arrest, rhabdomyolysis, hyperthermia and brain oedema. Life-threatening hypersensitivity, contrast-induced acute kidney injury (hydrate, minimise dose; metformin interaction in renal impairment), cardiovascular shock/arrest and thyroid dysfunction in children 0–3 years may occur. No pregnancy data; breastfeeding interruption is not necessary, though milk may be pumped/discarded for 10 hours to minimise exposure.",
-  "contraindicationsAr": "ممنوع داخل القراب.",
+  "warningsSummaryAr": "تحذير مؤطر — ممنوع داخل القراب: الحقن بالغلط هناك ممكن يعمل موت وتشنجات ونزيف مخ وغيبوبة وشلل والتهاب عنكبوتي وفشل كلوي حاد وتوقف قلب وانحلال عضلات وارتفاع حرارة ووذمة مخ. ممكن تحصل حساسية مهددة للحياة، وإصابة كلى حادة من الصبغة (اشرب سوائل وقلل الجرعة؛ وتداخل ميتفورمين مع مشاكل الكلى/السكري)، وصدمة/توقف قلب، واضطراب غدة درقية في أطفال 0–3 سنين. مفيش بيانات كفاية في الحمل؛ وقف الرضاعة مش لازم، وممكن شفط اللبن ورميه 10 ساعات لتقليل التعرض.",
+  "warningsSummaryEn": "Boxed warning — not for intrathecal use: inadvertent intrathecal administration may cause death, convulsions/seizures, cerebral haemorrhage, coma, paralysis, arachnoiditis, acute renal failure, cardiac arrest, rhabdomyolysis, hyperthermia and brain oedema. Life-threatening hypersensitivity, contrast-induced acute kidney injury (hydrate, minimise dose; metformin interaction in renal impairment/diabetes), cardiovascular shock/arrest and thyroid dysfunction in children 0–3 years may occur. No adequate pregnancy data; breastfeeding interruption is not necessary, though milk may be pumped/discarded for 10 hours to minimise exposure.",
+  "contraindicationsAr": "ممنوع حقنه داخل القراب (حول الحبل الشوكي).",
   "contraindicationsEn": "Contraindicated for intrathecal use.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -56953,6 +56971,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9d87b8c-7695-4c0f-8e81-000dedb5f66d",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -56980,7 +57004,7 @@
    "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
-   "liver": "undeclared"
+   "liver": "caution"
   },
   "safetySubstances": [
    "iodixanol"

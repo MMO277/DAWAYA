@@ -13691,7 +13691,7 @@
    "iodixanol"
   ],
   "strength": "320mg",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous_intra_arterial",
   "pharmaceuticalCategory": "radiographic procedures.contrast agent",
   "therapeuticClass": "general_medicine",
@@ -13716,9 +13716,9 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر — ليس للاستعمال داخل القراب: الإعطاء غير المقصود داخل القراب قد يسبب الوفاة والتشنجات/النوبات ونزف الدماغ والغيبوبة والشلل والتهاب العنكبوتية والفشل الكلوي الحاد وتوقف القلب وانحلال العضلات وفرط الحرارة ووذمة الدماغ. قد تحدث حساسية مهددة للحياة وإصابة كلى حادة مستحثة بالصبغة (ترطيب وتقليل الجرعة؛ تفاعل الميتفورمين مع ضعف الكلى) وصدمة/توقف قلب وخلل غدة درقية لدى أطفال 0–3 سنوات. لا بيانات حمل؛ إيقاف الرضاعة غير ضروري، لكن يمكن ضخ/التخلص من الحليب لـ10 ساعات لتقليل التعرض.",
-  "warningsSummaryEn": "Boxed warning — not for intrathecal use: inadvertent intrathecal administration may cause death, convulsions/seizures, cerebral haemorrhage, coma, paralysis, arachnoiditis, acute renal failure, cardiac arrest, rhabdomyolysis, hyperthermia and brain oedema. Life-threatening hypersensitivity, contrast-induced acute kidney injury (hydrate, minimise dose; metformin interaction in renal impairment), cardiovascular shock/arrest and thyroid dysfunction in children 0–3 years may occur. No pregnancy data; breastfeeding interruption is not necessary, though milk may be pumped/discarded for 10 hours to minimise exposure.",
-  "contraindicationsAr": "ممنوع داخل القراب.",
+  "warningsSummaryAr": "تحذير مؤطر — ممنوع داخل القراب: الحقن بالغلط هناك ممكن يعمل موت وتشنجات ونزيف مخ وغيبوبة وشلل والتهاب عنكبوتي وفشل كلوي حاد وتوقف قلب وانحلال عضلات وارتفاع حرارة ووذمة مخ. ممكن تحصل حساسية مهددة للحياة، وإصابة كلى حادة من الصبغة (اشرب سوائل وقلل الجرعة؛ وتداخل ميتفورمين مع مشاكل الكلى/السكري)، وصدمة/توقف قلب، واضطراب غدة درقية في أطفال 0–3 سنين. مفيش بيانات كفاية في الحمل؛ وقف الرضاعة مش لازم، وممكن شفط اللبن ورميه 10 ساعات لتقليل التعرض.",
+  "warningsSummaryEn": "Boxed warning — not for intrathecal use: inadvertent intrathecal administration may cause death, convulsions/seizures, cerebral haemorrhage, coma, paralysis, arachnoiditis, acute renal failure, cardiac arrest, rhabdomyolysis, hyperthermia and brain oedema. Life-threatening hypersensitivity, contrast-induced acute kidney injury (hydrate, minimise dose; metformin interaction in renal impairment/diabetes), cardiovascular shock/arrest and thyroid dysfunction in children 0–3 years may occur. No adequate pregnancy data; breastfeeding interruption is not necessary, though milk may be pumped/discarded for 10 hours to minimise exposure.",
+  "contraindicationsAr": "ممنوع حقنه داخل القراب (حول الحبل الشوكي).",
   "contraindicationsEn": "Contraindicated for intrathecal use.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -13728,6 +13728,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9d87b8c-7695-4c0f-8e81-000dedb5f66d",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -13755,7 +13761,7 @@
    "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
-   "liver": "undeclared"
+   "liver": "caution"
   },
   "safetySubstances": [
    "iodixanol"
@@ -13776,7 +13782,7 @@
    "iodixanol"
   ],
   "strength": "320mg",
-  "dosageForm": "vial_iv_im",
+  "dosageForm": "vial",
   "route": "intravenous_intra_arterial",
   "pharmaceuticalCategory": "radiographic procedures.contrast agent",
   "therapeuticClass": "general_medicine",
@@ -13801,9 +13807,9 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر — ليس للاستعمال داخل القراب: الإعطاء غير المقصود داخل القراب قد يسبب الوفاة والتشنجات/النوبات ونزف الدماغ والغيبوبة والشلل والتهاب العنكبوتية والفشل الكلوي الحاد وتوقف القلب وانحلال العضلات وفرط الحرارة ووذمة الدماغ. قد تحدث حساسية مهددة للحياة وإصابة كلى حادة مستحثة بالصبغة (ترطيب وتقليل الجرعة؛ تفاعل الميتفورمين مع ضعف الكلى) وصدمة/توقف قلب وخلل غدة درقية لدى أطفال 0–3 سنوات. لا بيانات حمل؛ إيقاف الرضاعة غير ضروري، لكن يمكن ضخ/التخلص من الحليب لـ10 ساعات لتقليل التعرض.",
-  "warningsSummaryEn": "Boxed warning — not for intrathecal use: inadvertent intrathecal administration may cause death, convulsions/seizures, cerebral haemorrhage, coma, paralysis, arachnoiditis, acute renal failure, cardiac arrest, rhabdomyolysis, hyperthermia and brain oedema. Life-threatening hypersensitivity, contrast-induced acute kidney injury (hydrate, minimise dose; metformin interaction in renal impairment), cardiovascular shock/arrest and thyroid dysfunction in children 0–3 years may occur. No pregnancy data; breastfeeding interruption is not necessary, though milk may be pumped/discarded for 10 hours to minimise exposure.",
-  "contraindicationsAr": "ممنوع داخل القراب.",
+  "warningsSummaryAr": "تحذير مؤطر — ممنوع داخل القراب: الحقن بالغلط هناك ممكن يعمل موت وتشنجات ونزيف مخ وغيبوبة وشلل والتهاب عنكبوتي وفشل كلوي حاد وتوقف قلب وانحلال عضلات وارتفاع حرارة ووذمة مخ. ممكن تحصل حساسية مهددة للحياة، وإصابة كلى حادة من الصبغة (اشرب سوائل وقلل الجرعة؛ وتداخل ميتفورمين مع مشاكل الكلى/السكري)، وصدمة/توقف قلب، واضطراب غدة درقية في أطفال 0–3 سنين. مفيش بيانات كفاية في الحمل؛ وقف الرضاعة مش لازم، وممكن شفط اللبن ورميه 10 ساعات لتقليل التعرض.",
+  "warningsSummaryEn": "Boxed warning — not for intrathecal use: inadvertent intrathecal administration may cause death, convulsions/seizures, cerebral haemorrhage, coma, paralysis, arachnoiditis, acute renal failure, cardiac arrest, rhabdomyolysis, hyperthermia and brain oedema. Life-threatening hypersensitivity, contrast-induced acute kidney injury (hydrate, minimise dose; metformin interaction in renal impairment/diabetes), cardiovascular shock/arrest and thyroid dysfunction in children 0–3 years may occur. No adequate pregnancy data; breastfeeding interruption is not necessary, though milk may be pumped/discarded for 10 hours to minimise exposure.",
+  "contraindicationsAr": "ممنوع حقنه داخل القراب (حول الحبل الشوكي).",
   "contraindicationsEn": "Contraindicated for intrathecal use.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -13813,6 +13819,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9d87b8c-7695-4c0f-8e81-000dedb5f66d",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -13840,7 +13852,7 @@
    "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
-   "liver": "undeclared"
+   "liver": "caution"
   },
   "safetySubstances": [
    "iodixanol"
@@ -37306,8 +37318,8 @@
    "remdesivir"
   ],
   "strength": "100 mg /20 ml",
-  "dosageForm": "vial_iv_im",
-  "route": "parenteral_iv_im",
+  "dosageForm": "vial",
+  "route": "intravenous",
   "pharmaceuticalCategory": "antiviral",
   "therapeuticClass": "anti_infectives",
   "packageUnits": "1",
@@ -37318,31 +37330,37 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "مضاد فيروسات",
-  "indicationsEn": "1 INDICATIONS AND USAGE VEKLURY is indicated for the treatment of coronavirus disease 2019 (COVID-19) in adults and pediatric patients (birth to less than 18 years of age weighing at least 1.",
-  "usesSummaryAr": "مضاد فيروسات.",
-  "usesSummaryEn": "1 INDICATIONS AND USAGE VEKLURY is indicated for the treatment of coronavirus disease 2019 (COVID-19) in adults and pediatric patients (birth to less than 18 years of age weighing at least 1.",
+  "indicationsAr": "ريمديسيفير فيال 100 مجم/20 مل، تسريب وريدي بس: علاج كوفيد-19 للبالغين والأطفال من 28 يوم ووزنهم 3 كيلو على الأقل، اللي في المستشفى أو مش في المستشفى وعندهم كوفيد خفيف لمتوسط وخطر عالي يتطور لشديد ومنه دخول مستشفى/موت، حسب النشرة الحالية. حدود الشكل والسن والوزن بتتطبق.",
+  "indicationsEn": "Remdesivir 100 mg/20 ml vial, intravenous infusion only: treatment of COVID-19 in adults and paediatric patients 28 days and older weighing at least 3 kg who are hospitalised, or not hospitalised with mild-to-moderate COVID-19 at high risk of progression to severe COVID-19 including hospitalisation/death, per current label. Formulation/age-weight limits apply.",
+  "usesSummaryAr": "ريمديسيفير فيال 100 مجم/20 مل، تسريب وريدي بس: علاج كوفيد-19 للبالغين والأطفال من 28 يوم ووزنهم 3 كيلو على الأقل، اللي في المستشفى أو مش في المستشفى وعندهم كوفيد خفيف لمتوسط وخطر عالي يتطور لشديد ومنه دخول مستشفى/موت، حسب النشرة الحالية. حدود الشكل والسن والوزن بتتطبق.",
+  "usesSummaryEn": "Remdesivir 100 mg/20 ml vial, intravenous infusion only: treatment of COVID-19 in adults and paediatric patients 28 days and older weighing at least 3 kg who are hospitalised, or not hospitalised with mild-to-moderate COVID-19 at high risk of progression to severe COVID-19 including hospitalisation/death, per current label. Formulation/age-weight limits apply.",
   "warningsFlags": {
-   "highBloodPressure": false,
+   "highBloodPressure": true,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
-   "kidney": false,
-   "liver": false,
-   "heart": false
+   "pregnancy": true,
+   "lactation": true,
+   "kidney": true,
+   "liver": true,
+   "heart": true
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (remdesivir). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to remdesivir. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "حساسية ومنها تفاعلات التسريب وصدمة الحساسية — متابعة وقت وبعد التسريب ويتوقف ويتعالج لو حصل تفاعل مهم. ارتفاع إنزيمات الكبد: تحاليل كبد قبل ووقت العلاج حسب الحاجة. تحاليل كلى وكبد وزمن بروثرومبين حسب النشرة؛ وما يتاخدش مع كلوروكين/هيدروكسي كلوروكين (بيقلل النشاط ضد الفيروس). الحمل والرضاعة بياناتهم محدودة — قرار الدكتور.",
+  "warningsSummaryEn": "Hypersensitivity including infusion-related/anaphylactic reactions — monitor during and after infusion and stop/treat if significant reaction occurs. Transaminase elevations: hepatic testing before/during treatment as appropriate. Renal/hepatic testing and prothrombin time per label; coadministration with chloroquine/hydroxychloroquine not recommended (reduced antiviral activity). Pregnancy/breastfeeding data limited — clinician decision.",
+  "contraindicationsAr": "تاريخ حساسية مهمة سريريًا للريمديسيفير أو أي مكوّن.",
+  "contraindicationsEn": "History of clinically significant hypersensitivity to remdesivir or any component.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
-  "verificationStatus": "verified",
+  "verificationStatus": "requires_verification",
   "missingFields": [
    "barcode"
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/214787s023lbl.pdf",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -37359,8 +37377,8 @@
   "category": "anti_infectives",
   "safetyStates": {
    "pregnancy": "caution",
-   "breastfeeding": "not_safe",
-   "diabetes": "caution",
+   "breastfeeding": "caution",
+   "diabetes": "undeclared",
    "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
@@ -37385,8 +37403,8 @@
    "remdesivir"
   ],
   "strength": "100 mg / 20 ml",
-  "dosageForm": "vial_iv_im",
-  "route": "parenteral_iv_im",
+  "dosageForm": "vial",
+  "route": "intravenous",
   "pharmaceuticalCategory": "antiviral",
   "therapeuticClass": "anti_infectives",
   "packageUnits": "1",
@@ -37397,31 +37415,37 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "مضاد فيروسات",
-  "indicationsEn": "1 INDICATIONS AND USAGE VEKLURY is indicated for the treatment of coronavirus disease 2019 (COVID-19) in adults and pediatric patients (birth to less than 18 years of age weighing at least 1.",
-  "usesSummaryAr": "مضاد فيروسات.",
-  "usesSummaryEn": "1 INDICATIONS AND USAGE VEKLURY is indicated for the treatment of coronavirus disease 2019 (COVID-19) in adults and pediatric patients (birth to less than 18 years of age weighing at least 1.",
+  "indicationsAr": "ريمديسيفير فيال 100 مجم/20 مل، تسريب وريدي بس: علاج كوفيد-19 للبالغين والأطفال من 28 يوم ووزنهم 3 كيلو على الأقل، اللي في المستشفى أو مش في المستشفى وعندهم كوفيد خفيف لمتوسط وخطر عالي يتطور لشديد ومنه دخول مستشفى/موت، حسب النشرة الحالية. حدود الشكل والسن والوزن بتتطبق.",
+  "indicationsEn": "Remdesivir 100 mg/20 ml vial, intravenous infusion only: treatment of COVID-19 in adults and paediatric patients 28 days and older weighing at least 3 kg who are hospitalised, or not hospitalised with mild-to-moderate COVID-19 at high risk of progression to severe COVID-19 including hospitalisation/death, per current label. Formulation/age-weight limits apply.",
+  "usesSummaryAr": "ريمديسيفير فيال 100 مجم/20 مل، تسريب وريدي بس: علاج كوفيد-19 للبالغين والأطفال من 28 يوم ووزنهم 3 كيلو على الأقل، اللي في المستشفى أو مش في المستشفى وعندهم كوفيد خفيف لمتوسط وخطر عالي يتطور لشديد ومنه دخول مستشفى/موت، حسب النشرة الحالية. حدود الشكل والسن والوزن بتتطبق.",
+  "usesSummaryEn": "Remdesivir 100 mg/20 ml vial, intravenous infusion only: treatment of COVID-19 in adults and paediatric patients 28 days and older weighing at least 3 kg who are hospitalised, or not hospitalised with mild-to-moderate COVID-19 at high risk of progression to severe COVID-19 including hospitalisation/death, per current label. Formulation/age-weight limits apply.",
   "warningsFlags": {
-   "highBloodPressure": false,
+   "highBloodPressure": true,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
-   "kidney": false,
-   "liver": false,
-   "heart": false
+   "pregnancy": true,
+   "lactation": true,
+   "kidney": true,
+   "liver": true,
+   "heart": true
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (remdesivir). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to remdesivir. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "حساسية ومنها تفاعلات التسريب وصدمة الحساسية — متابعة وقت وبعد التسريب ويتوقف ويتعالج لو حصل تفاعل مهم. ارتفاع إنزيمات الكبد: تحاليل كبد قبل ووقت العلاج حسب الحاجة. تحاليل كلى وكبد وزمن بروثرومبين حسب النشرة؛ وما يتاخدش مع كلوروكين/هيدروكسي كلوروكين (بيقلل النشاط ضد الفيروس). الحمل والرضاعة بياناتهم محدودة — قرار الدكتور.",
+  "warningsSummaryEn": "Hypersensitivity including infusion-related/anaphylactic reactions — monitor during and after infusion and stop/treat if significant reaction occurs. Transaminase elevations: hepatic testing before/during treatment as appropriate. Renal/hepatic testing and prothrombin time per label; coadministration with chloroquine/hydroxychloroquine not recommended (reduced antiviral activity). Pregnancy/breastfeeding data limited — clinician decision.",
+  "contraindicationsAr": "تاريخ حساسية مهمة سريريًا للريمديسيفير أو أي مكوّن.",
+  "contraindicationsEn": "History of clinically significant hypersensitivity to remdesivir or any component.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
-  "verificationStatus": "verified",
+  "verificationStatus": "requires_verification",
   "missingFields": [
    "barcode"
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/214787s023lbl.pdf",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -37438,8 +37462,8 @@
   "category": "anti_infectives",
   "safetyStates": {
    "pregnancy": "caution",
-   "breastfeeding": "not_safe",
-   "diabetes": "caution",
+   "breastfeeding": "caution",
+   "diabetes": "undeclared",
    "blood_pressure": "caution",
    "kidneys": "caution",
    "heart": "caution",
@@ -56083,9 +56107,9 @@
    "liver": false,
    "heart": false
   },
-  "warningsSummaryAr": "تسريب وريدي فقط على مدى ساعة على الأقل مع إماهة كافية؛ أبدًا ليس حقنًا سريعًا أو عضليًا أو تحت الجلد أو موضعيًا أو عينيًا. ترسب البلورات قد يسبب فشلًا كلويًا حادًا أحيانًا قاتلًا — حذر مع خلل الكلى والجفاف وكبار السن والأدوية السامة للكلى؛ يلزم تعديل جرعة/متابعة. سُجلت سمية عصبية وTTP/HUS (أحيانًا قاتلة في ناقصي المناعة). الحمل/الرضاعة: تقييم متخصص.",
-  "warningsSummaryEn": "IV infusion only over at least 1 hour with adequate hydration; never bolus, IM, SC, topical or ocular. Crystal precipitation can cause acute renal failure, sometimes fatal — caution with renal impairment, dehydration, elderly and nephrotoxic drugs; dose adjustment/monitoring required. Neurotoxicity and TTP/HUS (sometimes fatal in immunocompromised) reported. Pregnancy/breastfeeding: specialist risk-benefit.",
-  "contraindicationsAr": "فرط الحساسية للأسيكلوفير أو الفالاسيكلوفير.",
+  "warningsSummaryAr": "تنقيط وريدي بس على ساعة على الأقل مع سوائل كفاية؛ أبدًا مش حقن سريع ولا عضلي ولا تحت الجلد ولا موضعي ولا في العين. ترسيب البلورات ممكن يعمل فشل كلوي حاد أوقات قاتل - حذر مع ضعف كلى وجفاف وكبار سن وأدوية سامة للكلى؛ ولازم تعديل جرعة/متابعة. اتسجلت سمية عصبية وTTP/HUS (أوقات قاتلة في ناقصي المناعة). الحمل/الرضاعة قرار متخصص فايدة/خطر.",
+  "warningsSummaryEn": "IV infusion only over at least 1 hour with adequate hydration; never bolus, IM, SC, topical or ocular. Crystal precipitation can cause acute renal failure, sometimes fatal - caution with renal impairment, dehydration, elderly and nephrotoxic drugs; dose adjustment/monitoring required. Neurotoxicity and TTP/HUS (sometimes fatal in immunocompromised) reported. Pregnancy/breastfeeding: specialist risk-benefit.",
+  "contraindicationsAr": "حساسية للأسيكلوفير أو فالاسيكلوفير.",
   "contraindicationsEn": "Hypersensitivity to acyclovir or valacyclovir.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -56095,6 +56119,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=b1bb347d-74f4-4976-8450-a375a271718f&type=display",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",

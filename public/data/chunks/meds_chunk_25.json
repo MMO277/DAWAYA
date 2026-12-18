@@ -26449,7 +26449,7 @@
   ],
   "matchedFdaIngredients": [],
   "strength": "100i.u.",
-  "dosageForm": "vial",
+  "dosageForm": "cartridge",
   "route": "subcutaneous",
   "pharmaceuticalCategory": "anti-diabetic.insulin analouge",
   "therapeuticClass": "endocrine_diabetes",
@@ -26461,29 +26461,35 @@
   "oldPriceEgp": 608.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "إنسولين جلوليسين سريع المفعول، لتحسين التحكم في سكر الدم عند الكبار والأطفال المصابين بالسكري. الخراطيش تحت الجلد؛ والحقن الوريدي من الفيال بس وبإشراف طبي ومتابعة قريبة للسكر والبوتاسيوم لو النشرة تسمح.",
+  "indicationsEn": "Rapid-acting insulin glulisine, to improve glycaemic control in adults and children with diabetes mellitus. Cartridges are for subcutaneous use; intravenous use only from a vial under medical supervision with close glucose/potassium monitoring where the label allows.",
+  "usesSummaryAr": "إنسولين جلوليسين سريع المفعول، لتحسين التحكم في سكر الدم عند الكبار والأطفال المصابين بالسكري. الخراطيش تحت الجلد؛ والحقن الوريدي من الفيال بس وبإشراف طبي ومتابعة قريبة للسكر والبوتاسيوم لو النشرة تسمح.",
+  "usesSummaryEn": "Rapid-acting insulin glulisine, to improve glycaemic control in adults and children with diabetes mellitus. Cartridges are for subcutaneous use; intravenous use only from a vial under medical supervision with close glucose/potassium monitoring where the label allows.",
   "warningsFlags": {
    "highBloodPressure": false,
-   "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
-   "kidney": false,
-   "liver": false,
-   "heart": false
+   "diabetes": true,
+   "pregnancy": true,
+   "lactation": true,
+   "kidney": true,
+   "liver": true,
+   "heart": true
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (insulin glulisine human). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to insulin glulisine human. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "هبوط السكر ممكن يبقى خطير على الحياة (تشنجات وفقدان وعي وموت): تابع السكر، خصوصًا مع تغيير الجرعة أو الأكل أو النشاط أو أدوية تانية، ولو فيه مشاكل كلى أو كبد أو مش بتحس بهبوط السكر. اتأكد من اسم الإنسولين قبل كل حقنة عشان ما تتلخبطش، وما تشاركش القلم أو الخرطوشة أو السرنجة أو الإبرة مع حد. ممكن تحصل حساسية شديدة ونقص بوتاسيوم، واحتباس سوائل وفشل قلب خصوصًا مع أدوية الثيازوليدينديون. الحمل والرضاعة ومشاكل الكلى والكبد محتاجين متابعة طبية وتعديل جرعة ممكن.",
+  "warningsSummaryEn": "Hypoglycaemia can be life-threatening (seizures, unconsciousness, death): monitor glucose, especially with dose/regimen, meal, activity or interacting-drug changes and in renal/hepatic impairment or hypoglycaemia unawareness. Check the insulin label before every injection to avoid mix-ups; never share pens/cartridges/syringes/needles. Severe allergy/anaphylaxis and hypokalaemia can occur; fluid retention/heart failure risk rises with thiazolidinediones. Pregnancy/breastfeeding and kidney/liver disease need medical supervision and possible dose adjustment.",
+  "contraindicationsAr": "ما تستخدموش وقت هبوط السكر، ولا لو فيه حساسية من الإنسولين ده أو أي مكوّن فيه.",
+  "contraindicationsEn": "Do not use during an episode of hypoglycaemia, or with hypersensitivity to this insulin or any excipient.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
   "missingFields": [],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=e7af6a7a-8046-4fb4-9979-4ec4230b23aa",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -26499,13 +26505,13 @@
   ],
   "category": "endocrine_diabetes",
   "safetyStates": {
-   "pregnancy": "undeclared",
-   "breastfeeding": "undeclared",
-   "diabetes": "undeclared",
+   "pregnancy": "caution",
+   "breastfeeding": "caution",
+   "diabetes": "caution",
    "blood_pressure": "undeclared",
-   "kidneys": "undeclared",
-   "heart": "undeclared",
-   "liver": "undeclared"
+   "kidneys": "caution",
+   "heart": "caution",
+   "liver": "caution"
   },
   "safetySubstances": [
    "insulin glulisine human"
@@ -30223,8 +30229,8 @@
    "azacitidine"
   ],
   "strength": "100 mg",
-  "dosageForm": "vial_iv_im",
-  "route": "parenteral_iv_im",
+  "dosageForm": "vial",
+  "route": "intravenous_subcutaneous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "1",
@@ -30235,31 +30241,37 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "يعالج أزاسيتيدين سرطان الدم ونخاع العظام. وهو يعمل عن طريق إبطاء نمو الخلايا السرطانية.",
-  "indicationsEn": "1 INDICATIONS AND USAGE Azacitidine for injection is a nucleoside metabolic inhibitor indicated for the treatment of: Adult patients with the following FAB myelodysplastic syndrome (MDS) subtypes: Refractory anemia (RA) or refractory anemia with ringed sideroblasts (RARS) (if accompanied by neutropenia or thrombocytopenia or requiring transfusions), refractory anemia with excess blasts (RAEB), refractory anemia with excess blasts in transformation (RAEB-T), and chronic myelomonocytic leukemia (CMMoL).",
-  "usesSummaryAr": "يعالج أزاسيتيدين سرطان الدم ونخاع العظام. وهو يعمل عن طريق إبطاء نمو الخلايا السرطانية.",
-  "usesSummaryEn": "1 INDICATIONS AND USAGE Azacitidine for injection is a nucleoside metabolic inhibitor indicated for the treatment of: Adult patients with the following FAB myelodysplastic syndrome (MDS) subtypes: Refractory anemia (RA) or refractory anemia with ringed sideroblasts (RARS) (if accompanied by neutropenia or thrombocytopenia or requiring transfusions), refractory anemia with excess blasts (RAEB), refractory anemia with excess blasts in transformation (RAEB-T), and chronic myelomonocytic leukemia (CMMoL).",
+  "indicationsAr": "أزاسيتيدين للحقن تحت الجلد أو وريدي (مش عضلي)، وبإشراف متخصص: لعلاج أنواع محددة من متلازمة خلل التنسج النقوي — أنيميا مقاومة أو أنيميا مقاومة مع أرومات حديدية حلقية (لو معاها نقص عدلات/صفائح أو احتياج نقل دم)، وأنيميا مقاومة مع زيادة أرومات، وأنيميا مقاومة مع زيادة أرومات في تحول، وسرطان دم وحيدات نقوي مزمن.",
+  "indicationsEn": "Azacitidine for injection, subcutaneous or intravenous use (not intramuscular), specialist use: treatment of FAB myelodysplastic syndrome subtypes — refractory anaemia or refractory anaemia with ringed sideroblasts (if with neutropenia/thrombocytopenia or transfusion need), refractory anaemia with excess blasts, refractory anaemia with excess blasts in transformation, and chronic myelomonocytic leukaemia.",
+  "usesSummaryAr": "أزاسيتيدين للحقن تحت الجلد أو وريدي (مش عضلي)، وبإشراف متخصص: لعلاج أنواع محددة من متلازمة خلل التنسج النقوي — أنيميا مقاومة أو أنيميا مقاومة مع أرومات حديدية حلقية (لو معاها نقص عدلات/صفائح أو احتياج نقل دم)، وأنيميا مقاومة مع زيادة أرومات، وأنيميا مقاومة مع زيادة أرومات في تحول، وسرطان دم وحيدات نقوي مزمن.",
+  "usesSummaryEn": "Azacitidine for injection, subcutaneous or intravenous use (not intramuscular), specialist use: treatment of FAB myelodysplastic syndrome subtypes — refractory anaemia or refractory anaemia with ringed sideroblasts (if with neutropenia/thrombocytopenia or transfusion need), refractory anaemia with excess blasts, refractory anaemia with excess blasts in transformation, and chronic myelomonocytic leukaemia.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
+   "pregnancy": true,
+   "lactation": true,
    "kidney": true,
    "liver": true,
    "heart": false
   },
-  "warningsSummaryAr": "يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: أمراض الكلى، أمراض الكبد.",
-  "warningsSummaryEn": "Caution or warning advised under medical supervision for: Kidney Disease, Liver Disease.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (azacitidine). يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: أمراض الكلى، أمراض الكبد.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to azacitidine. Caution or warning advised under medical supervision for: Kidney Disease, Liver Disease.",
+  "warningsSummaryAr": "ممكن تحصل أنيميا ونقص عدلات وصفائح — تابع صورة الدم كتير وخلي بالك من العدوى والنزيف. خطر سمية الكبد أعلى لو فيه ضعف كبد شديد من قبل؛ وتابع مشاكل الكلى للسمية. متلازمة تحلل الورم ممكن تبقى خطيرة أو قاتلة. ممكن يضر الجنين: تجنبي الحمل أثناء العلاج، والرجالة ما يخلفوش أثناء العلاج حسب النشرة؛ والرضاعة تتوقف/تتقرر حسب النشرة. تفاعلات مكان الحقن شائعة مع الحقن تحت الجلد.",
+  "warningsSummaryEn": "Anaemia, neutropenia and thrombocytopenia can occur — monitor complete blood counts frequently and watch for infection/bleeding. Hepatotoxicity risk is higher with severe pre-existing hepatic impairment; monitor renal impairment for toxicity. Tumour lysis syndrome can be serious/fatal. Can cause foetal harm: avoid pregnancy during treatment and men should not father a child during treatment per label; discontinue breastfeeding/nursing decision per label. Injection-site reactions common with SC use.",
+  "contraindicationsAr": "أورام كبد خبيثة متقدمة؛ حساسية معروفة من الأزاسيتيدين أو المانيتول.",
+  "contraindicationsEn": "Advanced malignant hepatic tumours; known hypersensitivity to azacitidine or mannitol.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
-  "verificationStatus": "verified",
+  "verificationStatus": "requires_verification",
   "missingFields": [
    "barcode"
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/050794s032lbl.pdf",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -30275,13 +30287,13 @@
   ],
   "category": "oncology_immunology",
   "safetyStates": {
-   "pregnancy": "undeclared",
-   "breastfeeding": "undeclared",
+   "pregnancy": "not_safe",
+   "breastfeeding": "not_safe",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
-   "kidneys": "undeclared",
+   "kidneys": "caution",
    "heart": "undeclared",
-   "liver": "undeclared"
+   "liver": "not_safe"
   },
   "safetySubstances": [
    "azacitidine"
@@ -41313,10 +41325,10 @@
   "oldPriceEgp": 150.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "حقن سيساتراكوريوم بيسيلات 10 ملغ/5 مل (حاصر عصبي عضلي غير مزيل للاستقطاب)، للوريد فقط: مساعدًا للتخدير العام لتسهيل التنبيب الرغامي وإحداث ارتخاء عضلات هيكلية أثناء الجراحة أو التهوية الميكانيكية في العناية المركزة، بواسطة/تحت أطباء خبراء مع إنعاش وتهوية ومضاد متاح فورًا.",
-  "indicationsEn": "Cisatracurium besylate 10 mg/5 ml injection (non-depolarising neuromuscular blocker), intravenous use only: as an adjunct to general anaesthesia to facilitate tracheal intubation and provide skeletal muscle relaxation during surgery or mechanical ventilation in intensive care, by/under experienced clinicians with resuscitation, ventilation and antagonist immediately available.",
-  "usesSummaryAr": "حقن سيساتراكوريوم بيسيلات 10 ملغ/5 مل (حاصر عصبي عضلي غير مزيل للاستقطاب)، للوريد فقط: مساعدًا للتخدير العام لتسهيل التنبيب الرغامي وإحداث ارتخاء عضلات هيكلية أثناء الجراحة أو التهوية الميكانيكية في العناية المركزة، بواسطة/تحت أطباء خبراء مع إنعاش وتهوية ومضاد متاح فورًا.",
-  "usesSummaryEn": "Cisatracurium besylate 10 mg/5 ml injection (non-depolarising neuromuscular blocker), intravenous use only: as an adjunct to general anaesthesia to facilitate tracheal intubation and provide skeletal muscle relaxation during surgery or mechanical ventilation in intensive care, by/under experienced clinicians with resuscitation, ventilation and antagonist immediately available.",
+  "indicationsAr": "حقن سيساتراكوريوم بيسيلات 10 مجم/5 مل (مرخي عضلات غير مزيل للاستقطاب)، وريدي بس: مساعد للتخدير العام لتسهيل تركيب أنبوبة التنفس وإرخاء العضلات أثناء الجراحة أو التنفس الصناعي في الرعاية المركزة، بواسطة/بإشراف أطباء خبرة ومعاهم إنعاش وتنفس صناعي ومضاد للمفعول فورًا. مش موصى بيه للتنبيب السريع المتتابع.",
+  "indicationsEn": "Cisatracurium besylate 10 mg/5 mL injection (non-depolarising neuromuscular blocker), intravenous use only: adjunct to general anaesthesia to facilitate tracheal intubation and provide skeletal muscle relaxation during surgery or mechanical ventilation in intensive care, by/under experienced clinicians with resuscitation, ventilation and antagonist immediately available. Not recommended for rapid-sequence intubation.",
+  "usesSummaryAr": "حقن سيساتراكوريوم بيسيلات 10 مجم/5 مل (مرخي عضلات غير مزيل للاستقطاب)، وريدي بس: مساعد للتخدير العام لتسهيل تركيب أنبوبة التنفس وإرخاء العضلات أثناء الجراحة أو التنفس الصناعي في الرعاية المركزة، بواسطة/بإشراف أطباء خبرة ومعاهم إنعاش وتنفس صناعي ومضاد للمفعول فورًا. مش موصى بيه للتنبيب السريع المتتابع.",
+  "usesSummaryEn": "Cisatracurium besylate 10 mg/5 mL injection (non-depolarising neuromuscular blocker), intravenous use only: adjunct to general anaesthesia to facilitate tracheal intubation and provide skeletal muscle relaxation during surgery or mechanical ventilation in intensive care, by/under experienced clinicians with resuscitation, ventilation and antagonist immediately available. Not recommended for rapid-sequence intubation.",
   "warningsFlags": {
    "highBloodPressure": true,
    "diabetes": false,
@@ -41326,10 +41338,10 @@
    "liver": false,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير — عامل شالل: يسبب توقف تنفس؛ والإعطاء العرضي قد يسبب وفاة. سُجلت حساسية شديدة تشمل تأقًا قاتلًا؛ وراع التفاعل المتصالب مع حاصرات عصبية عضلية أخرى. قد يحدث حصار مطول/ضعف عضلات/اعتلال عضلات، خاصة مع استخدام عناية مركزة طويل، وتراكم مستقلب سام قد يزيد خطر التشنجات — راقب الحصار العصبي العضلي. الحذر في مرض عصبي عضلي وحروق واضطراب أملاح/حمض-قاعدة؛ والتأثيرات القلبية عادة قليلة لكن قد يحدث هبوط ضغط/بطء قلب. الحمل/الرضاعة: قرار طبيب التخدير فقط.",
-  "warningsSummaryEn": "Warning — paralysing agent: causes respiratory arrest; accidental administration can cause death. Severe hypersensitivity including fatal anaphylaxis reported; consider cross-reactivity with other neuromuscular blockers. Prolonged blockade/muscle weakness/myopathy can occur, especially with long-term ICU use, and toxic metabolite accumulation may increase seizure risk — monitor neuromuscular blockade. Caution in neuromuscular disease, burns and electrolyte/acid-base disturbance; cardiovascular effects are usually minimal but hypotension/bradycardia can occur. Pregnancy/breastfeeding: anaesthetist decision only.",
-  "contraindicationsAr": "يُمنع عند الحساسية المعروفة للسيساتراكوريوم. والقوارير متعددة الجرعات المحتوية على كحول بنزيلي ممنوعة لدى الرضع دون شهر ومنخفضي وزن الولادة — تحقق من التقديم المحدد.",
-  "contraindicationsEn": "Do not use with known hypersensitivity to cisatracurium. Multiple-dose vials containing benzyl alcohol are contraindicated in infants under 1 month and low-birth-weight infants — check the specific presentation.",
+  "warningsSummaryAr": "دواء مشلّ: بيعمل توقف تنفس، والحقن بالغلط ممكن يموّت. اتسجلت حساسية شديدة منها حساسية قاتلة؛ وخلي بالك من التفاعل المتصالب مع مرخيات عضلات تانية. ممكن يحصل حصار مطوّل وضعف عضلات/اعتلال عضلي خصوصًا مع استعمال الرعاية المركزة الطويل؛ وتراكم ناتج سام ممكن يزود خطر التشنجات — تابع حصار العضلات. حذر مع أمراض العضلات والأعصاب والحروق واضطراب الأملاح/الحموضة؛ وممكن يحصل هبوط ضغط وبطء قلب. الحمل والرضاعة بقرار طبيب تخدير؛ وفضّل عبوة من غير بنزيل الكحول لو ينفع.",
+  "warningsSummaryEn": "Paralysing agent: causes respiratory arrest; accidental administration can cause death. Severe hypersensitivity including fatal anaphylaxis reported; consider cross-reactivity with other neuromuscular blockers. Prolonged blockade/muscle weakness/myopathy can occur, especially long-term ICU use; toxic metabolite accumulation may increase seizure risk — monitor neuromuscular blockade. Caution in neuromuscular disease, burns and electrolyte/acid-base disturbance; hypotension/bradycardia can occur. Pregnancy/breastfeeding: anaesthetist decision; prefer benzyl-alcohol-free presentation where relevant.",
+  "contraindicationsAr": "حساسية معروفة من السيساتراكوريوم. الفيالات متعددة الجرعات اللي فيها بنزيل الكحول ممنوعة للرضع أقل من شهر والمواليد قليلي الوزن — اتأكد من العبوة نفسها.",
+  "contraindicationsEn": "Known hypersensitivity to cisatracurium. Multiple-dose vials containing benzyl alcohol are contraindicated in infants under 1 month and low-birth-weight infants — check the specific presentation.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -46283,8 +46295,8 @@
    "daratumumab"
   ],
   "strength": "1800mg/15ml",
-  "dosageForm": "vial_iv_im",
-  "route": "parenteral_iv_im",
+  "dosageForm": "vial",
+  "route": "subcutaneous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "1",
@@ -46295,23 +46307,23 @@
   "oldPriceEgp": 82036.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "دواعي الاستعمال: 1 INDICATIONS AND USAGE DARZALEX FASPRO is a combination of daratumumab, a CD38-directed cytolytic antibody, and hyaluronidase, an endoglycosidase, indicated for the treatment of adult patients with: multiple myeloma in combination with bortezomib, lenalidomide, and dexamethasone for induction and consolidation in newly diagnosed patients who are eligible for autologous stem cell transplant multiple myeloma in combination with bortezomib, lenalidomide, and dexamethasone in newly diagnosed patients who are ineligible for autologous stem cell transplant multiple myeloma in combination with bortezomib, melphalan and prednisone in newly diagnosed patients who are ineligible for autologous stem cell transplant multiple myeloma in combination with lenalidomide and dexamethasone in newly diagnosed patients who are ineligible for autologous stem cell transplant and in patients with relapsed or refractory multiple myeloma who have received at least one prior therapy multiple myeloma in combination with bortezomib, thalidomide, and dexamethasone in newly diagnosed patients who are eligible for autologous stem cell transplant multiple myeloma in combination with bortezomib and dexamethasone in patients who have received at least one prior therapy multiple myeloma in combination with pomalidomide and dexamethasone in patients who have received at least one prior line of therapy including lenalidomide and a proteasome inhibitor multiple myeloma in combination with carfilzomib and dexamethasone in patients with relapsed or refractory multiple myeloma who have received one to three prior lines of therapy multiple myeloma as monotherapy, in patients who have received at least three prior lines of therapy including a proteasome inhibitor (PI) and an immunomodulatory agent or who are double-refractory to a PI and an immunomodulatory agent high-risk smoldering multiple myeloma as monotherapy light chain (AL) amyloidosis in combination with bortezomib, cyclophosphamide and dexamethason.",
-  "indicationsEn": "1 INDICATIONS AND USAGE DARZALEX FASPRO is a combination of daratumumab, a CD38-directed cytolytic antibody, and hyaluronidase, an endoglycosidase, indicated for the treatment of adult patients with: multiple myeloma in combination with bortezomib, lenalidomide, and dexamethasone for induction and consolidation in newly diagnosed patients who are eligible for autologous stem cell transplant multiple myeloma in combination with bortezomib, lenalidomide, and dexamethasone in newly diagnosed patients who are ineligible for autologous stem cell transplant multiple myeloma in combination with bortezomib, melphalan and prednisone in newly diagnosed patients who are ineligible for autologous stem cell transplant multiple myeloma in combination with lenalidomide and dexamethasone in newly diagnosed patients who are ineligible for autologous stem cell transplant and in patients with relapsed or refractory multiple myeloma who have received at least one prior therapy multiple myeloma in combination with bortezomib, thalidomide, and dexamethasone in newly diagnosed patients who are eligible for autologous stem cell transplant multiple myeloma in combination with bortezomib and dexamethasone in patients who have received at least one prior therapy multiple myeloma in combination with pomalidomide and dexamethasone in patients who have received at least one prior line of therapy including lenalidomide and a proteasome inhibitor multiple myeloma in combination with carfilzomib and dexamethasone in patients with relapsed or refractory multiple myeloma who have received one to three prior lines of therapy multiple myeloma as monotherapy, in patients who have received at least three prior lines of therapy including a proteasome inhibitor (PI) and an immunomodulatory agent or who are double-refractory to a PI and an immunomodulatory agent high-risk smoldering multiple myeloma as monotherapy light chain (AL) amyloidosis in combination with bortezomib, cyclophosphamide and dexamethason.",
-  "usesSummaryAr": "دواعي الاستعمال: 1 INDICATIONS AND USAGE DARZALEX FASPRO is a combination of daratumumab, a CD38-directed cytolytic antibody, and hyaluronidase, an endoglycosidase, indicated for the treatment of adult patients with: multiple myeloma in combination with bortezomib, lenalidomide, and dexamethasone for induction and consolidation in newly diagnosed patients who are eligible for autologous stem cell transplant multiple myeloma in combination with bortezomib, lenalidomide, and dexamethasone in newly diagnosed patients who are ineligible for autologous stem cell transplant multiple myeloma in combination with bortezomib, melphalan and prednisone in newly diagnosed patients who are ineligible for autologous stem cell transplant multiple myeloma in combination with lenalidomide and dexamethasone in newly diagnosed patients who are ineligible for autologous stem cell transplant and in patients with relapsed or refractory multiple myeloma who have received at least one prior therapy multiple myeloma in combination with bortezomib, thalidomide, and dexamethasone in newly diagnosed patients who are eligible for autologous stem cell transplant multiple myeloma in combination with bortezomib and dexamethasone in patients who have received at least one prior therapy multiple myeloma in combination with pomalidomide and dexamethasone in patients who have received at least one prior line of therapy including lenalidomide and a proteasome inhibitor multiple myeloma in combination with carfilzomib and dexamethasone in patients with relapsed or refractory multiple myeloma who have received one to three prior lines of therapy multiple myeloma as monotherapy, in patients who have received at least three prior lines of therapy including a proteasome inhibitor (PI) and an immunomodulatory agent or who are double-refractory to a PI and an immunomodulatory agent high-risk smoldering multiple myeloma as monotherapy light chain (AL) amyloidosis in combination with bortezomib, cyclophosphamide and dexamethason.",
-  "usesSummaryEn": "1 INDICATIONS AND USAGE DARZALEX FASPRO is a combination of daratumumab, a CD38-directed cytolytic antibody, and hyaluronidase, an endoglycosidase, indicated for the treatment of adult patients with: multiple myeloma in combination with bortezomib, lenalidomide, and dexamethasone for induction and consolidation in newly diagnosed patients who are eligible for autologous stem cell transplant multiple myeloma in combination with bortezomib, lenalidomide, and dexamethasone in newly diagnosed patients who are ineligible for autologous stem cell transplant multiple myeloma in combination with bortezomib, melphalan and prednisone in newly diagnosed patients who are ineligible for autologous stem cell transplant multiple myeloma in combination with lenalidomide and dexamethasone in newly diagnosed patients who are ineligible for autologous stem cell transplant and in patients with relapsed or refractory multiple myeloma who have received at least one prior therapy multiple myeloma in combination with bortezomib, thalidomide, and dexamethasone in newly diagnosed patients who are eligible for autologous stem cell transplant multiple myeloma in combination with bortezomib and dexamethasone in patients who have received at least one prior therapy multiple myeloma in combination with pomalidomide and dexamethasone in patients who have received at least one prior line of therapy including lenalidomide and a proteasome inhibitor multiple myeloma in combination with carfilzomib and dexamethasone in patients with relapsed or refractory multiple myeloma who have received one to three prior lines of therapy multiple myeloma as monotherapy, in patients who have received at least three prior lines of therapy including a proteasome inhibitor (PI) and an immunomodulatory agent or who are double-refractory to a PI and an immunomodulatory agent high-risk smoldering multiple myeloma as monotherapy light chain (AL) amyloidosis in combination with bortezomib, cyclophosphamide and dexamethason.",
+  "indicationsAr": "حقن داراتوموماب + هيالورونيداز، تحت الجلد بس، وبإشراف متخصص للكبار: للورم النقوي المتعدد في التركيبات أو العلاج الأحادي المكتوبين في النشرة (منها مع بورتيزوميب/ليناليدوميد/ديكساميثازون، أو بورتيزوميب/ميلفالان/بريدنيزون، أو ليناليدوميد/ديكساميثازون، أو بورتيزوميب/ثاليدوميد/ديكساميثازون، أو بورتيزوميب/ديكساميثازون، أو بوماليدوميد/ديكساميثازون، أو كارفيلزوميب/ديكساميثازون، أو لوحده بعد خطوط علاج سابقة حسب النشرة؛ والورم النقوي الكامن عالي الخطورة لوحده حسب التسجيل)؛ وللداء النشواني خفيف السلسلة AL مع بورتيزوميب/سيكلوفوسفاميد/ديكساميثازون. تركيبة وخط العلاج بالضبط حسب النشرة.",
+  "indicationsEn": "Daratumumab + hyaluronidase injection, subcutaneous use only, specialist use in adults: multiple myeloma in the labelled combination/monotherapy settings (including with bortezomib/lenalidomide/dexamethasone, bortezomib/melphalan/prednisone, lenalidomide/dexamethasone, bortezomib/thalidomide/dexamethasone, bortezomib/dexamethasone, pomalidomide/dexamethasone, carfilzomib/dexamethasone, or monotherapy after prior lines as labelled; high-risk smouldering myeloma monotherapy where labelled); and light-chain (AL) amyloidosis with bortezomib/cyclophosphamide/dexamethasone. Exact regimen/line-of-therapy wording is label-specific.",
+  "usesSummaryAr": "حقن داراتوموماب + هيالورونيداز، تحت الجلد بس، وبإشراف متخصص للكبار: للورم النقوي المتعدد في التركيبات أو العلاج الأحادي المكتوبين في النشرة (منها مع بورتيزوميب/ليناليدوميد/ديكساميثازون، أو بورتيزوميب/ميلفالان/بريدنيزون، أو ليناليدوميد/ديكساميثازون، أو بورتيزوميب/ثاليدوميد/ديكساميثازون، أو بورتيزوميب/ديكساميثازون، أو بوماليدوميد/ديكساميثازون، أو كارفيلزوميب/ديكساميثازون، أو لوحده بعد خطوط علاج سابقة حسب النشرة؛ والورم النقوي الكامن عالي الخطورة لوحده حسب التسجيل)؛ وللداء النشواني خفيف السلسلة AL مع بورتيزوميب/سيكلوفوسفاميد/ديكساميثازون. تركيبة وخط العلاج بالضبط حسب النشرة.",
+  "usesSummaryEn": "Daratumumab + hyaluronidase injection, subcutaneous use only, specialist use in adults: multiple myeloma in the labelled combination/monotherapy settings (including with bortezomib/lenalidomide/dexamethasone, bortezomib/melphalan/prednisone, lenalidomide/dexamethasone, bortezomib/thalidomide/dexamethasone, bortezomib/dexamethasone, pomalidomide/dexamethasone, carfilzomib/dexamethasone, or monotherapy after prior lines as labelled; high-risk smouldering myeloma monotherapy where labelled); and light-chain (AL) amyloidosis with bortezomib/cyclophosphamide/dexamethasone. Exact regimen/line-of-therapy wording is label-specific.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
-   "kidney": true,
-   "liver": false,
-   "heart": false
+   "pregnancy": true,
+   "lactation": true,
+   "kidney": false,
+   "liver": true,
+   "heart": true
   },
-  "warningsSummaryAr": "يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: أمراض الكلى.",
-  "warningsSummaryEn": "Caution or warning advised under medical supervision for: Kidney Disease.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (daratumumab). يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: أمراض الكلى.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to daratumumab. Caution or warning advised under medical supervision for: Kidney Disease.",
+  "warningsSummaryAr": "ممكن تحصل حساسية وتفاعلات إعطاء شديدة مهددة للحياة وتفاعلات مكان الحقن — أدوية تمهيدية ومتابعة حسب النشرة، ووقف نهائي لو التفاعل مهدد للحياة. عدوى خطيرة/قاتلة ونقص عدلات وصفائح: تابع صورة الدم وعلامات العدوى. سمية قلب في الداء النشواني AL: متابعة قلب قريبة، ومش موصى بيه في NYHA IIIB/IV أو Mayo IIIB بره التجارب. ممكن يضر الجنين: منع حمل حسب النشرة، والرضاعة بقرار متخصص. بيتداخل مع اختبار كومبس غير المباشر وتوافق الدم وفحص أجسام كرات الدم الحمرا — بلّغ بنك الدم. خطر تنشيط التهاب كبد ب: فحص ومتابعة حسب النشرة.",
+  "warningsSummaryEn": "Severe/life-threatening hypersensitivity and administration reactions and local injection-site reactions can occur — premedicate and monitor per label, permanently stop for life-threatening reactions. Serious/fatal infections, neutropenia and thrombocytopenia: monitor blood counts and infection signs. Cardiac toxicity in AL amyloidosis: monitor cardiac involvement closely; not recommended in NYHA IIIB/IV or Mayo IIIB AL amyloidosis outside trials. Can cause foetal harm: contraception per label; breastfeeding decision per label/specialist. Interferes with indirect Coombs/cross-matching and red-cell antibody screening — inform blood bank. Hepatitis B reactivation risk: screen/monitor per label.",
+  "contraindicationsAr": "حساسية شديدة سابقة من الداراتوموماب أو الهيالورونيداز أو أي مكوّن.",
+  "contraindicationsEn": "History of severe hypersensitivity to daratumumab, hyaluronidase or any component.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -46320,6 +46332,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761145s025lbl.pdf",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -46336,12 +46354,12 @@
   "category": "oncology_immunology",
   "safetyStates": {
    "pregnancy": "not_safe",
-   "breastfeeding": "undeclared",
+   "breastfeeding": "caution",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
    "kidneys": "undeclared",
-   "heart": "undeclared",
-   "liver": "undeclared"
+   "heart": "caution",
+   "liver": "caution"
   },
   "safetySubstances": [
    "daratumumab"

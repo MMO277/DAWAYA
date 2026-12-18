@@ -5353,9 +5353,9 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر سمية جنينية: أوقف فور اكتشاف الحمل — أدوية الرينين-أنجيوتنسين قد تؤذي/تقتل الجنين. الرضاعة غير موصى بها كما بالنشرة. هبوط ضغط (صحح نقص السوائل أولًا)، راقب وظائف الكلى والبوتاسيوم (أُبلغ عن فرط بوتاسيوم وفشل كلوي)، احذر في القصور الكبدي الشديد/انسداد الصفراء وضيق الشريان الكلوي كما بالنشرة.",
-  "warningsSummaryEn": "Boxed warning fetal toxicity: stop as soon as pregnancy is detected — renin-angiotensin drugs can injure/kill the foetus. Breastfeeding not recommended as labelled. Hypotension (correct volume depletion first), monitor renal function and potassium (hyperkalaemia, renal failure reported), caution in severe hepatic impairment/biliary obstruction and renal artery stenosis as labelled.",
-  "contraindicationsAr": "حساسية معروفة لأي مكوّن؛ لا يُعطى أليسكيرين مع فالسارتان في مرضى السكري.",
+  "warningsSummaryAr": "تحذير مؤطر سمية جنين: وقفي أول ما الحمل يتعرف - أدوية الرينين-أنجيوتنسين ممكن تأذي/تقتل الجنين. الرضاعة مش موصى بيها حسب النشرة. هبوط ضغط (صححي نقص السوائل الأول)، ومتابعة وظائف كلى وبوتاسيوم (اتسجل ارتفاع بوتاسيوم وفشل كلوي)، وحذر مع ضعف كبد شديد/انسداد صفراوي وضيق شريان كلوي حسب النشرة.",
+  "warningsSummaryEn": "Boxed warning fetal toxicity: stop as soon as pregnancy is detected - renin-angiotensin drugs can injure/kill the foetus. Breastfeeding not recommended as labelled. Hypotension (correct volume depletion first), monitor renal function and potassium (hyperkalaemia, renal failure reported), caution in severe hepatic impairment/biliary obstruction and renal artery stenosis as labelled.",
+  "contraindicationsAr": "حساسية معروفة لأي مكوّن؛ ما يتاخدش أليسكيرين مع فالسارتان في مرضى السكري.",
   "contraindicationsEn": "Known hypersensitivity to any component; do not co-administer aliskiren with valsartan in patients with diabetes.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -5363,6 +5363,12 @@
   "missingFields": [],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73e01dc6-7dd4-421a-a4f6-137e75f69f9a",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Official product label (FDA/DailyMed/EMA/MHRA/national SmPC)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d9af6ba1-c760-4af6-b733-88e4892d4cb6",
@@ -35902,7 +35908,7 @@
   ],
   "strength": "1gm",
   "dosageForm": "vial_iv_im",
-  "route": "parenteral_iv_im",
+  "route": "intravenous",
   "pharmaceuticalCategory": "antibiotic",
   "therapeuticClass": "antibiotics",
   "packageUnits": "1",
@@ -35913,31 +35919,37 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "مضاد حيوي",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "مضاد حيوي.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "كلورامفينيكول صوديوم سكسينات للحقن، وريد بس: بس للعدوى الخطيرة اللي الأدوية الأقل خطورة مش نافعة فيها أو ممنوعة، وسببها ميكروبات حساسة مذكورة في النشرة (ومنها التيفويد وعدوى خطيرة محددة تانية). حوّل لمضاد بالفم أول ما ينفع. مش للعدوى البسيطة أو البرد/الإنفلونزا/التهاب الحلق أو للوقاية.",
+  "indicationsEn": "Chloramphenicol sodium succinate for injection, intravenous only: only for serious infections for which less potentially dangerous drugs are ineffective or contraindicated, caused by susceptible organisms as listed in the label (including typhoid and other specified serious infections). Switch to an oral antibiotic as soon as practicable. Not for trivial infections, colds/influenza/throat infections, or prophylaxis.",
+  "usesSummaryAr": "كلورامفينيكول صوديوم سكسينات للحقن، وريد بس: بس للعدوى الخطيرة اللي الأدوية الأقل خطورة مش نافعة فيها أو ممنوعة، وسببها ميكروبات حساسة مذكورة في النشرة (ومنها التيفويد وعدوى خطيرة محددة تانية). حوّل لمضاد بالفم أول ما ينفع. مش للعدوى البسيطة أو البرد/الإنفلونزا/التهاب الحلق أو للوقاية.",
+  "usesSummaryEn": "Chloramphenicol sodium succinate for injection, intravenous only: only for serious infections for which less potentially dangerous drugs are ineffective or contraindicated, caused by susceptible organisms as listed in the label (including typhoid and other specified serious infections). Switch to an oral antibiotic as soon as practicable. Not for trivial infections, colds/influenza/throat infections, or prophylaxis.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
-   "kidney": false,
-   "liver": false,
+   "pregnancy": true,
+   "lactation": true,
+   "kidney": true,
+   "liver": true,
    "heart": false
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (chloramphenicol). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to chloramphenicol. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "تحذير مؤطر: اضطرابات دم خطيرة وقاتلة — فقر دم لاتنسجي، فقر دم ناقص التنسج، نقص صفائح، نقص محببات — ممكن تحصل بعد علاج قصير أو طويل وممكن تنتهي بعدين بابيضاض دم؛ تحاليل الدم أساسية بس مش بتتنبأ بفقر الدم اللاتنسجي بثقة، والملاحظة في المستشفى مرغوبة. وريد بس: مش نافع عضل. ممكن يحصل تثبيط نخاع مرتبط بالجرعة، ومتلازمة الرمادي لحديثي الولادة/المبتسرين (تجنبه إلا لو مختص شايف فايدة واضحة أكبر)، واعتلال عصب بصري/طرفي مع الاستعمال الطويل، وإسهال C. difficile. حذر مع ضعف الكبد/الكلى. الحمل/الرضاعة: تجنبه إلا لو مفيش بديل أأمن ومختص قرر.",
+  "warningsSummaryEn": "Boxed warning: serious and fatal blood dyscrasias — aplastic anaemia, hypoplastic anaemia, thrombocytopenia, granulocytopenia — can occur after short or prolonged therapy and may later terminate in leukaemia; blood studies are essential but cannot reliably predict aplastic anaemia, and hospital observation is desirable. IV only: ineffective intramuscularly. Dose-related marrow depression, grey baby syndrome in neonates/premature infants (avoid unless specialist benefit clearly outweighs), optic/peripheral neuropathy with prolonged use, and C. difficile diarrhoea can occur. Caution in liver/kidney impairment. Pregnancy/breastfeeding: avoid unless no safer alternative and specialist decides.",
+  "contraindicationsAr": "سابقة حساسية و/أو تفاعل سام للكلورامفينيكول.",
+  "contraindicationsEn": "History of previous hypersensitivity and/or toxic reaction to chloramphenicol.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
-  "verificationStatus": "verified",
+  "verificationStatus": "requires_verification",
   "missingFields": [
    "barcode"
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aed29594-211d-49ef-813f-131975a8d0e3",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",

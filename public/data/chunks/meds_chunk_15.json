@@ -7810,8 +7810,8 @@
   ],
   "matchedFdaIngredients": [],
   "strength": "0.5ml",
-  "dosageForm": "ampoule",
-  "route": "parenteral_iv_im",
+  "dosageForm": "prefilled_syringe",
+  "route": "intramuscular",
   "pharmaceuticalCategory": "vaccine",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "1",
@@ -7822,23 +7822,23 @@
   "oldPriceEgp": 404.0,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "لقاح هافريكس جونيور لالتهاب الكبد A (معطّل)، عضلي: تحصين فعّال ضد عدوى فيروس التهاب الكبد A للأطفال/المراهقين من سنة لحد 15 سنة شاملة (بعض النشرات تسمح لحد 18 سنة)، خصوصًا المعرضين أكتر للعدوى/النقل وأثناء التفشيات، حسب التوصيات الرسمية.",
+  "indicationsEn": "Havrix Junior hepatitis A (inactivated) vaccine, intramuscular: active immunisation against hepatitis A virus infection in children/adolescents from 1 year up to and including 15 years (some labels allow up to 18 years), particularly those at increased risk of infection/transmission and during outbreaks, per official recommendations.",
+  "usesSummaryAr": "لقاح هافريكس جونيور لالتهاب الكبد A (معطّل)، عضلي: تحصين فعّال ضد عدوى فيروس التهاب الكبد A للأطفال/المراهقين من سنة لحد 15 سنة شاملة (بعض النشرات تسمح لحد 18 سنة)، خصوصًا المعرضين أكتر للعدوى/النقل وأثناء التفشيات، حسب التوصيات الرسمية.",
+  "usesSummaryEn": "Havrix Junior hepatitis A (inactivated) vaccine, intramuscular: active immunisation against hepatitis A virus infection in children/adolescents from 1 year up to and including 15 years (some labels allow up to 18 years), particularly those at increased risk of infection/transmission and during outbreaks, per official recommendations.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
+   "pregnancy": true,
+   "lactation": true,
    "kidney": false,
-   "liver": false,
+   "liver": true,
    "heart": false
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (vaccine hepatitis a). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to vaccine hepatitis a. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "ممنوع داخل وعاء دموي نهائيًا؛ وما يتاخدش تحت الجلد/داخل الجلد أو في منطقة الألية حسب النشرة. أجّل مع مرض حاد شديد بحرارة. ممكن يحصل إغماء. حذر مع نقص الصفائح/اضطراب النزيف لأن الحقن العضلي ممكن ينزف. فيه فينيل ألانين — حذر مع بيلة الفينيل كيتون. مش بيمنع التهاب الكبد B/C/E أو مسببات كبد تانية. بيانات الحمل/الرضاعة محدودة: بس لو الفايدة أكبر من الخطر حسب النشرة (منتج جونيور للأطفال).",
+  "warningsSummaryEn": "Never intravascular; do not give subcutaneously/intradermally or in gluteal region per label. Postpone in acute severe febrile illness. Syncope can occur. Caution in thrombocytopenia/bleeding disorder because IM bleeding may occur. Contains phenylalanine — caution in phenylketonuria. It does not prevent hepatitis B/C/E or other liver pathogens. Pregnancy/breastfeeding data limited: use only if benefit outweighs risk per leaflet (Junior product is paediatric).",
+  "contraindicationsAr": "حساسية للمادة الفعالة أو المكونات أو النيوميسين (آثار) أو الفورمالدهيد، أو بعد لقاح التهاب كبد A سابق.",
+  "contraindicationsEn": "Hypersensitivity to the active substance, excipients, neomycin (traces), formaldehyde, or after previous hepatitis A vaccine.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -7847,6 +7847,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://www.medicines.org.uk/emc/medicine/2040",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -7862,13 +7868,13 @@
   ],
   "category": "oncology_immunology",
   "safetyStates": {
-   "pregnancy": "undeclared",
-   "breastfeeding": "undeclared",
+   "pregnancy": "caution",
+   "breastfeeding": "caution",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
    "kidneys": "undeclared",
    "heart": "undeclared",
-   "liver": "undeclared"
+   "liver": "caution"
   },
   "safetySubstances": [
    "vaccine hepatitis a"
@@ -8567,10 +8573,10 @@
    "liver": false,
    "heart": false
   },
-  "warningsSummaryAr": "تجنب الاستعمال الطويل المستمر؛ الحد ≤14 يومًا يقلل مقاومة حمض الفيوسيديك. تجنب العينين (خطر الزرقاء) والوجه/الثنايا/الأعضاء التناسلية والإغلاق إلا بتوجيه؛ ضمور جلد وخطوط وتوسع شعيرات وكبت محور HPA ممكن (خاصة الأطفال والمساحات الكبيرة). يُوقف/يُراجع إن لم يتحسن خلال 7 أيام أو انتشرت العدوى. الحمل: يمكن استعماله عند الحاجة السريرية (تعرض جهازي منخفض)؛ الرضاعة تجنب الدهان على الثدي.",
-  "warningsSummaryEn": "Avoid long-term continuous use; limiting to ≤14 days minimises fusidic-acid resistance. Avoid eyes (glaucoma risk), face/flexures/genitals and occlusion unless directed; skin atrophy, striae, telangiectasia and HPA suppression (esp. children, large areas) possible. Stop/review if no improvement in 7 days or infection spreads. Pregnancy: can be used if clinically needed (low systemic exposure); breastfeeding avoid application to breast area.",
-  "contraindicationsAr": "الحساسية لحمض الفيوسيديك/فيوسيدات الصوديوم أو هيدروكورتيزون أسيتات أو السواغات. مكون الكورتيكوستيرويد: لا يُستخدم للوردية، التهاب الجلد حول الفم، حب الشباب، أو عدوى جلدية فيروسية/فطرية/سلية أولية غير مسيطر عليها بالعلاج.",
-  "contraindicationsEn": "Hypersensitivity to fusidic acid/sodium fusidate, hydrocortisone acetate or excipients. Corticosteroid component: do not use for rosacea, perioral dermatitis, acne, or primary viral/fungal/tubercular skin infections uncontrolled by treatment.",
+  "warningsSummaryAr": "بلاش استعمال طويل متواصل؛ وتحديد الاستعمال بـ14 يوم أو أقل بيقلل مقاومة حمض الفيوسيديك. بلاش عين (خطر جلوكوما) ووش/ثنيات/أعضاء تناسلية وتغطية محكمة إلا بتوجيه؛ ومش موصى بيه على جلد ضامر أو قرح أو حب شباب أو عروق ضعيفة. ممكن ضمور جلد وعلامات تمدد وشعيرات ظاهرة وكبت محور الغدة الكظرية (خصوصًا أطفال ومساحات كبيرة). وقفي/راجعي لو مفيش تحسن في 7 أيام أو العدوى بتنتشر. الحمل ممكن لو لازم سريريًا (امتصاص عام قليل)؛ والرضاعة بلاش دهان على منطقة الصدر.",
+  "warningsSummaryEn": "Avoid long-term continuous use; limiting to 14 days or less minimises fusidic-acid resistance. Avoid eyes (glaucoma risk), face/flexures/genitals and occlusion unless directed; not recommended on atrophic skin, ulcers, acne or fragile veins. Skin atrophy, striae, telangiectasia and HPA suppression (especially children, large areas) possible. Stop/review if no improvement in 7 days or infection spreads. Pregnancy: can be used if clinically needed (low systemic exposure); breastfeeding avoid application to breast area.",
+  "contraindicationsAr": "حساسية لحمض الفيوسيديك/فيوسيدات الصوديوم أو هيدروكورتيزون أسيتات أو المكونات. مكوّن الكورتيزون: ما يستعملش لعدوى جلد أولية فيروسية/فطرية/بكتيرية مش متعالجة أو مش متسيطر عليها، ولا مظاهر جلد سل، ولا التهاب حوالين البُق ولا وردية.",
+  "contraindicationsEn": "Hypersensitivity to fusidic acid/sodium fusidate, hydrocortisone acetate or excipients. Corticosteroid component: do not use for primary viral/fungal/bacterial skin infections untreated or uncontrolled, tubercular skin manifestations, perioral dermatitis or rosacea.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -8654,10 +8660,10 @@
    "liver": false,
    "heart": false
   },
-  "warningsSummaryAr": "تجنب الاستعمال الطويل المستمر؛ الحد ≤14 يومًا يقلل مقاومة حمض الفيوسيديك. تجنب العينين (خطر الزرقاء) والوجه/الثنايا/الأعضاء التناسلية والإغلاق إلا بتوجيه؛ ضمور جلد وخطوط وتوسع شعيرات وكبت محور HPA ممكن (خاصة الأطفال والمساحات الكبيرة). يُوقف/يُراجع إن لم يتحسن خلال 7 أيام أو انتشرت العدوى. الحمل: يمكن استعماله عند الحاجة السريرية (تعرض جهازي منخفض)؛ الرضاعة تجنب الدهان على الثدي.",
-  "warningsSummaryEn": "Avoid long-term continuous use; limiting to ≤14 days minimises fusidic-acid resistance. Avoid eyes (glaucoma risk), face/flexures/genitals and occlusion unless directed; skin atrophy, striae, telangiectasia and HPA suppression (esp. children, large areas) possible. Stop/review if no improvement in 7 days or infection spreads. Pregnancy: can be used if clinically needed (low systemic exposure); breastfeeding avoid application to breast area.",
-  "contraindicationsAr": "الحساسية لحمض الفيوسيديك/فيوسيدات الصوديوم أو هيدروكورتيزون أسيتات أو السواغات. مكون الكورتيكوستيرويد: لا يُستخدم للوردية، التهاب الجلد حول الفم، حب الشباب، أو عدوى جلدية فيروسية/فطرية/سلية أولية غير مسيطر عليها بالعلاج.",
-  "contraindicationsEn": "Hypersensitivity to fusidic acid/sodium fusidate, hydrocortisone acetate or excipients. Corticosteroid component: do not use for rosacea, perioral dermatitis, acne, or primary viral/fungal/tubercular skin infections uncontrolled by treatment.",
+  "warningsSummaryAr": "بلاش استعمال طويل متواصل؛ وتحديد الاستعمال بـ14 يوم أو أقل بيقلل مقاومة حمض الفيوسيديك. بلاش عين (خطر جلوكوما) ووش/ثنيات/أعضاء تناسلية وتغطية محكمة إلا بتوجيه؛ ومش موصى بيه على جلد ضامر أو قرح أو حب شباب أو عروق ضعيفة. ممكن ضمور جلد وعلامات تمدد وشعيرات ظاهرة وكبت محور الغدة الكظرية (خصوصًا أطفال ومساحات كبيرة). وقفي/راجعي لو مفيش تحسن في 7 أيام أو العدوى بتنتشر. الحمل ممكن لو لازم سريريًا (امتصاص عام قليل)؛ والرضاعة بلاش دهان على منطقة الصدر.",
+  "warningsSummaryEn": "Avoid long-term continuous use; limiting to 14 days or less minimises fusidic-acid resistance. Avoid eyes (glaucoma risk), face/flexures/genitals and occlusion unless directed; not recommended on atrophic skin, ulcers, acne or fragile veins. Skin atrophy, striae, telangiectasia and HPA suppression (especially children, large areas) possible. Stop/review if no improvement in 7 days or infection spreads. Pregnancy: can be used if clinically needed (low systemic exposure); breastfeeding avoid application to breast area.",
+  "contraindicationsAr": "حساسية لحمض الفيوسيديك/فيوسيدات الصوديوم أو هيدروكورتيزون أسيتات أو المكونات. مكوّن الكورتيزون: ما يستعملش لعدوى جلد أولية فيروسية/فطرية/بكتيرية مش متعالجة أو مش متسيطر عليها، ولا مظاهر جلد سل، ولا التهاب حوالين البُق ولا وردية.",
+  "contraindicationsEn": "Hypersensitivity to fusidic acid/sodium fusidate, hydrocortisone acetate or excipients. Corticosteroid component: do not use for primary viral/fungal/bacterial skin infections untreated or uncontrolled, tubercular skin manifestations, perioral dermatitis or rosacea.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -27769,23 +27775,23 @@
   "oldPriceEgp": 212.5,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "إنسولين بشري أيزوفان (NPH) متوسط المفعول، تحت الجلد بس، لتحسين التحكم في سكر الدم عند الكبار والأطفال المصابين بالسكري. ما يتحقنش وريدي ولا عضلي، وما يستخدمش في مضخة إنسولين.",
+  "indicationsEn": "Intermediate-acting human insulin isophane (NPH), subcutaneous use only, to improve glycaemic control in adults and children with diabetes mellitus. Do not give intravenously or intramuscularly and do not use in an insulin infusion pump.",
+  "usesSummaryAr": "إنسولين بشري أيزوفان (NPH) متوسط المفعول، تحت الجلد بس، لتحسين التحكم في سكر الدم عند الكبار والأطفال المصابين بالسكري. ما يتحقنش وريدي ولا عضلي، وما يستخدمش في مضخة إنسولين.",
+  "usesSummaryEn": "Intermediate-acting human insulin isophane (NPH), subcutaneous use only, to improve glycaemic control in adults and children with diabetes mellitus. Do not give intravenously or intramuscularly and do not use in an insulin infusion pump.",
   "warningsFlags": {
    "highBloodPressure": false,
-   "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
-   "kidney": false,
-   "liver": false,
-   "heart": false
+   "diabetes": true,
+   "pregnancy": true,
+   "lactation": true,
+   "kidney": true,
+   "liver": true,
+   "heart": true
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (insulin isophane protamine human). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to insulin isophane protamine human. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "هبوط السكر ممكن يبقى خطير على الحياة (تشنجات وفقدان وعي وموت): تابع السكر، خصوصًا مع تغيير الجرعة أو الأكل أو النشاط أو أدوية تانية، ولو فيه مشاكل كلى أو كبد أو مش بتحس بهبوط السكر. اتأكد من اسم الإنسولين قبل كل حقنة عشان ما تتلخبطش، وما تشاركش القلم أو الخرطوشة أو السرنجة أو الإبرة مع حد. ممكن تحصل حساسية شديدة ونقص بوتاسيوم، واحتباس سوائل وفشل قلب خصوصًا مع أدوية الثيازوليدينديون. الحمل والرضاعة ومشاكل الكلى والكبد محتاجين متابعة طبية وتعديل جرعة ممكن.",
+  "warningsSummaryEn": "Hypoglycaemia can be life-threatening (seizures, unconsciousness, death): monitor glucose, especially with dose/regimen, meal, activity or interacting-drug changes and in renal/hepatic impairment or hypoglycaemia unawareness. Check the insulin label before every injection to avoid mix-ups; never share pens/cartridges/syringes/needles. Severe allergy/anaphylaxis and hypokalaemia can occur; fluid retention/heart failure risk rises with thiazolidinediones. Pregnancy/breastfeeding and kidney/liver disease need medical supervision and possible dose adjustment.",
+  "contraindicationsAr": "ما تستخدموش وقت هبوط السكر، ولا لو فيه حساسية من الإنسولين ده أو أي مكوّن فيه.",
+  "contraindicationsEn": "Do not use during an episode of hypoglycaemia, or with hypersensitivity to this insulin or any excipient.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -27794,6 +27800,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=456e226e-e7b0-4850-b649-3d9e5533893c",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -27809,13 +27821,13 @@
   ],
   "category": "endocrine_diabetes",
   "safetyStates": {
-   "pregnancy": "undeclared",
-   "breastfeeding": "undeclared",
-   "diabetes": "undeclared",
+   "pregnancy": "caution",
+   "breastfeeding": "caution",
+   "diabetes": "caution",
    "blood_pressure": "undeclared",
-   "kidneys": "undeclared",
-   "heart": "undeclared",
-   "liver": "undeclared"
+   "kidneys": "caution",
+   "heart": "caution",
+   "liver": "caution"
   },
   "safetySubstances": [
    "insulin isophane protamine human"
@@ -27846,23 +27858,23 @@
   "oldPriceEgp": 212.5,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "إنسولين بشري عادي (Regular/R) قصير المفعول، لتحسين التحكم في سكر الدم عند الكبار والأطفال المصابين بالسكري. الخرطوشة دي تحت الجلد؛ والحقن الوريدي بس لو نشرة الفيال نفسه تسمح وبإشراف طبي.",
+  "indicationsEn": "Short-acting regular human insulin, to improve glycaemic control in adults and children with diabetes mellitus. This cartridge presentation is for subcutaneous use; intravenous use only where the exact vial label and medical supervision allow.",
+  "usesSummaryAr": "إنسولين بشري عادي (Regular/R) قصير المفعول، لتحسين التحكم في سكر الدم عند الكبار والأطفال المصابين بالسكري. الخرطوشة دي تحت الجلد؛ والحقن الوريدي بس لو نشرة الفيال نفسه تسمح وبإشراف طبي.",
+  "usesSummaryEn": "Short-acting regular human insulin, to improve glycaemic control in adults and children with diabetes mellitus. This cartridge presentation is for subcutaneous use; intravenous use only where the exact vial label and medical supervision allow.",
   "warningsFlags": {
    "highBloodPressure": false,
-   "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
-   "kidney": false,
-   "liver": false,
-   "heart": false
+   "diabetes": true,
+   "pregnancy": true,
+   "lactation": true,
+   "kidney": true,
+   "liver": true,
+   "heart": true
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (insulin neutral human). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to insulin neutral human. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "هبوط السكر ممكن يبقى خطير على الحياة (تشنجات وفقدان وعي وموت): تابع السكر، خصوصًا مع تغيير الجرعة أو الأكل أو النشاط أو أدوية تانية، ولو فيه مشاكل كلى أو كبد أو مش بتحس بهبوط السكر. اتأكد من اسم الإنسولين قبل كل حقنة عشان ما تتلخبطش، وما تشاركش القلم أو الخرطوشة أو السرنجة أو الإبرة مع حد. ممكن تحصل حساسية شديدة ونقص بوتاسيوم، واحتباس سوائل وفشل قلب خصوصًا مع أدوية الثيازوليدينديون. الحمل والرضاعة ومشاكل الكلى والكبد محتاجين متابعة طبية وتعديل جرعة ممكن. ما تتلخبطش بين الإنسولين العادي R والإنسولين متوسط المفعول N.",
+  "warningsSummaryEn": "Hypoglycaemia can be life-threatening (seizures, unconsciousness, death): monitor glucose, especially with dose/regimen, meal, activity or interacting-drug changes and in renal/hepatic impairment or hypoglycaemia unawareness. Check the insulin label before every injection to avoid mix-ups; never share pens/cartridges/syringes/needles. Severe allergy/anaphylaxis and hypokalaemia can occur; fluid retention/heart failure risk rises with thiazolidinediones. Pregnancy/breastfeeding and kidney/liver disease need medical supervision and possible dose adjustment. Regular insulin must not be confused with intermediate-acting NPH (N) insulin.",
+  "contraindicationsAr": "ما تستخدموش وقت هبوط السكر، ولا لو فيه حساسية من الإنسولين ده أو أي مكوّن فيه.",
+  "contraindicationsEn": "Do not use during an episode of hypoglycaemia, or with hypersensitivity to this insulin or any excipient.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -27871,6 +27883,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -27886,13 +27904,13 @@
   ],
   "category": "endocrine_diabetes",
   "safetyStates": {
-   "pregnancy": "undeclared",
-   "breastfeeding": "undeclared",
-   "diabetes": "undeclared",
+   "pregnancy": "caution",
+   "breastfeeding": "caution",
+   "diabetes": "caution",
    "blood_pressure": "undeclared",
-   "kidneys": "undeclared",
-   "heart": "undeclared",
-   "liver": "undeclared"
+   "kidneys": "caution",
+   "heart": "caution",
+   "liver": "caution"
   },
   "safetySubstances": [
    "insulin neutral human"
@@ -37532,9 +37550,9 @@
    "liver": true,
    "heart": true
   },
-  "warningsSummaryAr": "تحذير مؤطر سمية جنينية: أوقف فور اكتشاف الحمل — أدوية الرينين-أنجيوتنسين قد تؤذي/تقتل الجنين. الرضاعة غير موصى بها كما بالنشرة. هبوط ضغط (صحح نقص السوائل أولًا)، راقب وظائف الكلى والبوتاسيوم (أُبلغ عن فرط بوتاسيوم وفشل كلوي)، احذر في القصور الكبدي الشديد/انسداد الصفراء وضيق الشريان الكلوي كما بالنشرة.",
-  "warningsSummaryEn": "Boxed warning fetal toxicity: stop as soon as pregnancy is detected — renin-angiotensin drugs can injure/kill the foetus. Breastfeeding not recommended as labelled. Hypotension (correct volume depletion first), monitor renal function and potassium (hyperkalaemia, renal failure reported), caution in severe hepatic impairment/biliary obstruction and renal artery stenosis as labelled.",
-  "contraindicationsAr": "حساسية معروفة لأي مكوّن؛ لا يُعطى أليسكيرين مع فالسارتان في مرضى السكري.",
+  "warningsSummaryAr": "تحذير مؤطر سمية جنين: وقفي أول ما الحمل يتعرف - أدوية الرينين-أنجيوتنسين ممكن تأذي/تقتل الجنين. الرضاعة مش موصى بيها حسب النشرة. هبوط ضغط (صححي نقص السوائل الأول)، ومتابعة وظائف كلى وبوتاسيوم (اتسجل ارتفاع بوتاسيوم وفشل كلوي)، وحذر مع ضعف كبد شديد/انسداد صفراوي وضيق شريان كلوي حسب النشرة.",
+  "warningsSummaryEn": "Boxed warning fetal toxicity: stop as soon as pregnancy is detected - renin-angiotensin drugs can injure/kill the foetus. Breastfeeding not recommended as labelled. Hypotension (correct volume depletion first), monitor renal function and potassium (hyperkalaemia, renal failure reported), caution in severe hepatic impairment/biliary obstruction and renal artery stenosis as labelled.",
+  "contraindicationsAr": "حساسية معروفة لأي مكوّن؛ ما يتاخدش أليسكيرين مع فالسارتان في مرضى السكري.",
   "contraindicationsEn": "Known hypersensitivity to any component; do not co-administer aliskiren with valsartan in patients with diabetes.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -37544,6 +37562,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73e01dc6-7dd4-421a-a4f6-137e75f69f9a",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Official product label (FDA/DailyMed/EMA/MHRA/national SmPC)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d9af6ba1-c760-4af6-b733-88e4892d4cb6",

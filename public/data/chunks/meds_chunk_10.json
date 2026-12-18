@@ -711,8 +711,8 @@
    "pemetrexed"
   ],
   "strength": "500mg",
-  "dosageForm": "vial_iv_im",
-  "route": "parenteral_iv_im",
+  "dosageForm": "vial",
+  "route": "intravenous",
   "pharmaceuticalCategory": "antineoplastic",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "1",
@@ -723,23 +723,23 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "دواعي الاستعمال: 1.",
-  "indicationsEn": "1. INDICATIONS AND USAGE PEMRYDI RTU ® is a folate analog metabolic inhibitor indicated: in combination with pembrolizumab and platinum chemotherapy, for the initial treatment of patients with metastatic non-squamous non-small cell lung cancer (NSCLC), with no EGFR or ALK genomic tumor aberrations.",
-  "usesSummaryAr": "دواعي الاستعمال: 1.",
-  "usesSummaryEn": "1. INDICATIONS AND USAGE PEMRYDI RTU ® is a folate analog metabolic inhibitor indicated: in combination with pembrolizumab and platinum chemotherapy, for the initial treatment of patients with metastatic non-squamous non-small cell lung cancer (NSCLC), with no EGFR or ALK genomic tumor aberrations.",
+  "indicationsAr": "بيميتريكسيد للتسريب الوريدي بس، وبإشراف متخصص أورام: مع بيمبروليزوماب وكيماوي بلاتيني كعلاج أول لسرطان رئة غير صغير الخلايا غير الحرشفي المنتشر من غير طفرات EGFR/ALK؛ أو مع سيسبلاتين كعلاج أول للحالات المتقدمة موضعيًا أو المنتشرة؛ أو لوحده كعلاج صيانة بعد 4 دورات كيماوي بلاتيني من غير تقدّم للمرض؛ أو لوحده عند رجوع المرض المنتشر بعد كيماوي قبل كده؛ أو مع سيسبلاتين كعلاج أول لورم المتوسطة الجنبي الخبيث اللي ما ينفعش يتشال جراحيًا. مش مخصص لسرطان الرئة الحرشفي.",
+  "indicationsEn": "Pemetrexed for intravenous infusion only, specialist oncology use: with pembrolizumab and platinum chemotherapy for initial treatment of metastatic non-squamous NSCLC without EGFR/ALK aberrations; with cisplatin for initial locally advanced/metastatic non-squamous NSCLC; single-agent maintenance after 4 cycles of platinum first-line therapy without progression; single-agent recurrent metastatic non-squamous NSCLC after prior chemotherapy; and with cisplatin for initial malignant pleural mesothelioma that is unresectable or not suitable for curative surgery. Not indicated for squamous NSCLC.",
+  "usesSummaryAr": "بيميتريكسيد للتسريب الوريدي بس، وبإشراف متخصص أورام: مع بيمبروليزوماب وكيماوي بلاتيني كعلاج أول لسرطان رئة غير صغير الخلايا غير الحرشفي المنتشر من غير طفرات EGFR/ALK؛ أو مع سيسبلاتين كعلاج أول للحالات المتقدمة موضعيًا أو المنتشرة؛ أو لوحده كعلاج صيانة بعد 4 دورات كيماوي بلاتيني من غير تقدّم للمرض؛ أو لوحده عند رجوع المرض المنتشر بعد كيماوي قبل كده؛ أو مع سيسبلاتين كعلاج أول لورم المتوسطة الجنبي الخبيث اللي ما ينفعش يتشال جراحيًا. مش مخصص لسرطان الرئة الحرشفي.",
+  "usesSummaryEn": "Pemetrexed for intravenous infusion only, specialist oncology use: with pembrolizumab and platinum chemotherapy for initial treatment of metastatic non-squamous NSCLC without EGFR/ALK aberrations; with cisplatin for initial locally advanced/metastatic non-squamous NSCLC; single-agent maintenance after 4 cycles of platinum first-line therapy without progression; single-agent recurrent metastatic non-squamous NSCLC after prior chemotherapy; and with cisplatin for initial malignant pleural mesothelioma that is unresectable or not suitable for curative surgery. Not indicated for squamous NSCLC.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
+   "pregnancy": true,
+   "lactation": true,
    "kidney": true,
    "liver": false,
    "heart": false
   },
-  "warningsSummaryAr": "يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: أمراض الكلى.",
-  "warningsSummaryEn": "Caution or warning advised under medical supervision for: Kidney Disease.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (pemetrexed). يحذر أو يوصى بالحذر تحت إشراف طبي في الحالات التالية: أمراض الكلى.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to pemetrexed. Caution or warning advised under medical supervision for: Kidney Disease.",
+  "warningsSummaryAr": "ممكن يعمل تثبيط شديد لنخاع العضم ونقص خلايا الدم وعدوى، وفشل كلوي شديد ممكن يبقى قاتل، وتقرحات/تقشير شديد في الجلد، والتهاب رئة خلالي، ورجوع أعراض الإشعاع. لازم حمض فوليك وفيتامين ب12 ومتابعة صورة الدم ووظائف الكلى حسب النشرة، وما يتاخدش لو وظائف الكلى أقل من الحد المكتوب. ممكن يضر الجنين: لازم منع حمل فعّال أثناء العلاج وبعده حسب النشرة، وما ترضعيش أثناء العلاج وللفترة المكتوبة بعد آخر جرعة. مضادات الالتهاب غير الستيرويدية ممكن تزود سميته.",
+  "warningsSummaryEn": "Can cause severe bone-marrow suppression with cytopenias and infection, severe/sometimes fatal renal failure, bullous/exfoliative skin toxicity, interstitial pneumonitis and radiation recall. Folic acid/vitamin B12 supplementation and blood-count and renal monitoring are required per label; do not give when renal function is below the labelled threshold. Can cause foetal harm: effective contraception during and after treatment per label; do not breastfeed during treatment and for the labelled period after the last dose. NSAIDs can increase exposure/toxicity.",
+  "contraindicationsAr": "حساسية شديدة سابقة من البيميتريكسيد.",
+  "contraindicationsEn": "History of severe hypersensitivity reaction to pemetrexed.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -748,6 +748,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=f5a860f3-37ec-429c-ae04-9c88d7c55c08",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -764,12 +770,12 @@
   "category": "oncology_immunology",
   "safetyStates": {
    "pregnancy": "not_safe",
-   "breastfeeding": "undeclared",
+   "breastfeeding": "not_safe",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
    "kidneys": "not_safe",
    "heart": "undeclared",
-   "liver": "undeclared"
+   "liver": "caution"
   },
   "safetySubstances": [
    "pemetrexed"
@@ -1929,9 +1935,9 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "أقراص ملفالان 2 ملغ مغلفة للاستعمال الفموي (مضاد أورام مؤلكل): العلاج التلطيفي للورم النقوي المتعدد وتلطيف سرطان المبيض الظهاري غير القابل للاستئصال، حسب النشرة. بإشراف متخصص أورام فقط.",
+  "indicationsAr": "أقراص ملفالان 2 مجم مغلفة بالبُق (مضاد أورام مؤلكل): علاج تلطيفي للورم النقوي المتعدد وتلطيف سرطان المبيض الظهاري غير القابل للاستئصال، حسب النشرة. إشراف متخصص أورام بس.",
   "indicationsEn": "Melphalan 2 mg film-coated tablets for oral use (alkylating antineoplastic): palliative treatment of multiple myeloma and palliation of non-resectable epithelial carcinoma of the ovary, per label. Specialist oncology supervision only.",
-  "usesSummaryAr": "أقراص ملفالان 2 ملغ مغلفة للاستعمال الفموي (مضاد أورام مؤلكل): العلاج التلطيفي للورم النقوي المتعدد وتلطيف سرطان المبيض الظهاري غير القابل للاستئصال، حسب النشرة. بإشراف متخصص أورام فقط.",
+  "usesSummaryAr": "أقراص ملفالان 2 مجم مغلفة بالبُق (مضاد أورام مؤلكل): علاج تلطيفي للورم النقوي المتعدد وتلطيف سرطان المبيض الظهاري غير القابل للاستئصال، حسب النشرة. إشراف متخصص أورام بس.",
   "usesSummaryEn": "Melphalan 2 mg film-coated tablets for oral use (alkylating antineoplastic): palliative treatment of multiple myeloma and palliation of non-resectable epithelial carcinoma of the ovary, per label. Specialist oncology supervision only.",
   "warningsFlags": {
    "highBloodPressure": false,
@@ -1942,9 +1948,9 @@
    "liver": true,
    "heart": false
   },
-  "warningsSummaryAr": "تحذير مؤطر — قد يحدث تثبيط شديد لنخاع العظم مع عدوى أو نزف؛ والملفالان مسبب لابيضاض الدم لدى الإنسان ومطفر محتمل. صورة دم كاملة دورية ضرورية؛ وتُراقب العدوى والنزف والأنيميا المصحوبة بأعراض. قد تحدث حساسية بما فيها التأق وورم خبيث ثانوي وعقم وضرر جنيني — يلزم منع حمل فعال ويجب عدم الرضاعة. الحذر/عناية بالجرعة مع ضعف الكلى والكبد.",
-  "warningsSummaryEn": "Boxed warning — severe bone-marrow suppression with infection or bleeding may occur; melphalan is leukaemogenic in humans and potentially mutagenic. Periodic complete blood counts are essential; observe for infection, bleeding and symptomatic anaemia. Hypersensitivity including anaphylaxis, secondary malignancy, infertility and fetal harm may occur — effective contraception required and breastfeeding must not be undertaken. Caution/dose care in renal and hepatic impairment.",
-  "contraindicationsAr": "مقاومة سابقة للمرض للملفالان؛ الحساسية للملفالان.",
+  "warningsSummaryAr": "تحذير مؤطر - ممكن كبت شديد لنخاع العظم مع عدوى أو نزيف؛ والملفالان مسبب لابيضاض الدم في البشر وممكن يكون مطفّر. صورة دم كاملة دورية ضرورية؛ وملاحظة عدوى ونزيف وأنيميا بأعراض. ممكن حساسية لحد حساسية مفرطة وورم خبيث ثانوي وعقم وضرر جنيني - لازم منع حمل فعال وممنوع الرضاعة. حذر/عناية بالجرعة مع ضعف الكلى والكبد.",
+  "warningsSummaryEn": "Boxed warning - severe bone-marrow suppression with infection or bleeding may occur; melphalan is leukaemogenic in humans and potentially mutagenic. Periodic complete blood counts are essential; observe for infection, bleeding and symptomatic anaemia. Hypersensitivity including anaphylaxis, secondary malignancy, infertility and fetal harm may occur - effective contraception required and breastfeeding must not be undertaken. Caution/dose care in renal and hepatic impairment.",
+  "contraindicationsAr": "مقاومة سابقة للمرض للملفالان؛ حساسية للملفالان.",
   "contraindicationsEn": "Prior resistance of the disease to melphalan; hypersensitivity to melphalan.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
@@ -58932,7 +58938,7 @@
   "matchedFdaIngredients": [],
   "strength": "0.5ml",
   "dosageForm": "vial_iv_im",
-  "route": "parenteral_iv_im",
+  "route": "intramuscular",
   "pharmaceuticalCategory": "vaccine",
   "therapeuticClass": "oncology_immunology",
   "packageUnits": "1",
@@ -58943,23 +58949,23 @@
   "oldPriceEgp": null,
   "priceSource": "Egyptian Drug Database (eg-drugs) by Mahmoud Mohamed (CC BY 4.0)",
   "lastPriceUpdate": "2026-10-14",
-  "indicationsAr": "لا توجد دواعي استعمال مسجلة.",
-  "indicationsEn": "Indications not specified in the imported record — requires clinical leaflet verification.",
-  "usesSummaryAr": "لا توجد دواعي استعمال مسجلة.",
-  "usesSummaryEn": "Requires verification against official prescribing information.",
+  "indicationsAr": "لقاح التهاب كبد أ (معطل، ممتز) للأطفال: تحصين نشط ضد عدوى فيروس التهاب الكبد أ للأطفال من سنة لحد 15 سنة شاملة، حسب التوصيات الرسمية. حقن عضلي بس (عضلة الكتف للأطفال الأكبر والمراهقين، والفخذ الأمامي الجانبي للأطفال الصغيرين)؛ وممنوع داخل وعاء دموي أو داخل الجلد، ومش في الأرداف.",
+  "indicationsEn": "Hepatitis A vaccine (inactivated, adsorbed) paediatric presentation: active immunisation against hepatitis A virus infection in children from 1 year up to and including 15 years of age, based on official recommendations. Intramuscular injection only (deltoid in older children/adolescents, anterolateral thigh in young children); must not be given intravascularly or intradermally, and not into the buttocks.",
+  "usesSummaryAr": "لقاح التهاب كبد أ (معطل، ممتز) للأطفال: تحصين نشط ضد عدوى فيروس التهاب الكبد أ للأطفال من سنة لحد 15 سنة شاملة، حسب التوصيات الرسمية. حقن عضلي بس (عضلة الكتف للأطفال الأكبر والمراهقين، والفخذ الأمامي الجانبي للأطفال الصغيرين)؛ وممنوع داخل وعاء دموي أو داخل الجلد، ومش في الأرداف.",
+  "usesSummaryEn": "Hepatitis A vaccine (inactivated, adsorbed) paediatric presentation: active immunisation against hepatitis A virus infection in children from 1 year up to and including 15 years of age, based on official recommendations. Intramuscular injection only (deltoid in older children/adolescents, anterolateral thigh in young children); must not be given intravascularly or intradermally, and not into the buttocks.",
   "warningsFlags": {
    "highBloodPressure": false,
    "diabetes": false,
-   "pregnancy": false,
-   "lactation": false,
+   "pregnancy": true,
+   "lactation": true,
    "kidney": false,
-   "liver": false,
+   "liver": true,
    "heart": false
   },
-  "warningsSummaryAr": "لا توجد تحذيرات خاصة مسجلة لهذه الحالات. استشر الطبيب دائمًا.",
-  "warningsSummaryEn": "No special warnings registered for these conditions. Always consult a doctor.",
-  "contraindicationsAr": "يمنع الاستخدام في حال وجود حساسية معروفة لأي من المكونات الفعالة (vaccine hepatitis a). تُراجع النشرة الدوائية المعتمدة لموانع الاستعمال التفصيلية.",
-  "contraindicationsEn": "Contraindicated in patients with known hypersensitivity to vaccine hepatitis a. Consult official product labeling for complete contraindications.",
+  "warningsSummaryAr": "ممكن يحصل إغماء بعد أو قبل التطعيم خصوصًا عند المراهقين — راقب وامنع الإصابة. خلي علاج الحساسية الشديدة جاهز. ما بيحميش من التهاب كبد ب/ج/هـ ولا مسببات كبد تانية؛ وممكن ما يحميش كل اللي اتطعموا، والاستجابة ممكن تقل عند ضعاف المناعة. حذر مع نقص الصفائح/خطر النزيف للحقن العضلي (تحت الجلد بس في ظروف استثنائية مكتوبة). الحمل والرضاعة: دي عبوة أطفال — قرار متخصص/توصية رسمية بس.",
+  "warningsSummaryEn": "Syncope can occur after/before vaccination, especially adolescents — observe and prevent injury. Have treatment for anaphylaxis available. Does not protect against hepatitis B/C/E or other liver pathogens; may not protect all vaccinees, and response may be reduced in immunocompromised people. Caution with thrombocytopenia/bleeding risk for IM injection (subcutaneous only in exceptional labelled circumstances). Pregnancy/breastfeeding: paediatric presentation — specialist/official-recommendation decision only.",
+  "contraindicationsAr": "حساسية من المادة الفعالة أو المكونات أو النيوميسين (ممكن موجود بكميات ضئيلة)؛ حساسية بعد حقنة سابقة من اللقاح ده. أجّل التطعيم لو فيه مرض حاد شديد مع حرارة.",
+  "contraindicationsEn": "Hypersensitivity to active substance, excipients or neomycin (trace amounts may be present); hypersensitivity after previous injection of this vaccine. Delay vaccination in acute severe febrile illness.",
   "storageInfoAr": "يُحفظ في درجة حرارة الغرفة بعيداً عن الرطوبة والحرارة المباشرة ومتناول الأطفال، ما لم يُنص على الحفظ بالثلاجة على العبوة.",
   "storageInfoEn": "Store at controlled room temperature away from moisture, heat, and out of reach of children, unless refrigeration is specified on the package.",
   "verificationStatus": "requires_verification",
@@ -58968,6 +58974,12 @@
   ],
   "lastVerifiedDate": "2026-10-14",
   "referenceSources": [
+   {
+    "title": "Official product label (FDA/DailyMed/EMA/MHRA or national SmPC, checked 2026-12-18)",
+    "url": "https://www.medicines.org.uk/emc/medicine/43156/spc",
+    "publisher": "FDA DailyMed / EMA / MHRA / national regulator",
+    "updated": "2026-12-18"
+   },
    {
     "title": "Egyptian Drug Database (eg_drugs.csv) & EDA Pricing Registry",
     "url": "https://edaegypt.gov.eg",
@@ -58983,13 +58995,13 @@
   ],
   "category": "oncology_immunology",
   "safetyStates": {
-   "pregnancy": "undeclared",
-   "breastfeeding": "undeclared",
+   "pregnancy": "caution",
+   "breastfeeding": "caution",
    "diabetes": "undeclared",
    "blood_pressure": "undeclared",
    "kidneys": "undeclared",
    "heart": "undeclared",
-   "liver": "undeclared"
+   "liver": "caution"
   },
   "safetySubstances": [
    "vaccine hepatitis a"
