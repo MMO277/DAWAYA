@@ -56,6 +56,7 @@ const FORM_AR = {
   haemodialysis_solution: 'محلول / مركز غسيل كلى',
   transdermal_patch: 'لصقة جلدية',
   inhalation_spray: 'بخاخ استنشاق',
+  contact_lens_solution: 'محلول عدسات لاصقة',
 };
 
 const ROUTE_AR = {
