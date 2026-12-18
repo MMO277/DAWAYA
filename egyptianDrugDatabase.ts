@@ -80,7 +80,8 @@ export type DosageFormType =
   | 'nail_solution'
   | 'nasal_irrigation_kit'
   | 'vaginal_delivery_system'
-  | 'implant';
+  | 'implant'
+  | 'vaginal_ring';
 
 export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal'| 'rectal'| 'catheter_lock'| 'intratracheal'| 'otic'| 'irrigation'| 'diluent_only'| 'contact_lens_care'| 'subcutaneous_intramuscular_intravenous'| 'dental_infiltration' | 'intramuscular_or_deep_subcutaneous' | 'oral_rectal' | 'ophthalmic_device' | 'subdermal_implant';
 
@@ -190,6 +191,7 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   nasal_irrigation_kit: { ar: 'طقم غسيل أنف — لا يُبلع ولا يُحقن', en: 'Nasal Irrigation Kit — Do Not Swallow or Inject', fr: 'Kit de lavage nasal', es: 'Kit de irrigación nasal'},
   vaginal_delivery_system: { ar: 'نظام توصيل مهبلي (داخل المستشفى) — لا يُبلع', en: 'Vaginal Delivery System (Hospital) — Never Swallow', fr: 'Système de diffusion vaginal', es: 'Sistema de liberación vaginal'},
   implant: { ar: 'غرسة تحت الجلد — تُزرع بيد مختص', en: 'Subdermal Implant — Trained Professional Only', fr: 'Implant sous-cutané', es: 'Implante subdérmico'},
+  vaginal_ring: { ar: 'حلقة مهبلية — لا تُبلع', en: 'Vaginal Ring — Never Swallow', fr: 'Anneau vaginal', es: 'Anillo vaginal'},
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
