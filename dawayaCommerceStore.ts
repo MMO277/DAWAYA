@@ -1,20 +1,41 @@
 import { getCataloguePrice } from './commerceCataloguePrices';
+import { resolveUnitRules, sanitizeConversionRules, unitRulesMirrorPatch } from './unitRules.ts';
 import { detectOrderStatusAlerts } from './dawayaNotifications';
 import { useEffect, useState } from 'react';
 import {
   collection,
+  deleteDoc,
+  deleteField,
   doc,
   documentId,
   getDoc,
   getDocs,
   onSnapshot,
   query,
+  runTransaction,
   setDoc,
   Unsubscribe,
   where,
 } from 'firebase/firestore';
 import { auth, db, configured } from './firebase';
 import { DeltaDoc, pullCommerceDeltas } from './commerceDeltaSync';
+import {
+  AcceptanceLineDecision,
+  AcceptanceMode,
+  ExpectedOrderLine,
+  OrderAcceptanceError,
+  OrderAcceptancePlan,
+  planPharmacyOrderAcceptance,
+} from './pharmacyOrderAcceptance';
+import {
+  acceptOrderViaTrustedWorker,
+  trustedAcceptEnabled,
+  customerDecisionViaTrustedWorker,
+  notReceivedViaTrustedWorker,
+  pharmacyReturnViaTrustedWorker,
+  pharmacyCancelViaTrustedWorker,
+  TrustedOrderFlowResult,
+} from './trustedOrderAcceptClient';
 import {
   loadDeliveryProfileFromAccount,
   readLocalDeliveryProfile,
@@ -75,6 +96,14 @@ export interface CommercePharmacy {
   allowLooseMarkup: boolean;
   chainId?: string;
   chainName?: string;
+  /** P1 registry: canonical id shared by partners/pharmacies/commerce docs. */
+  canonicalPharmacyId?: string;
+  sourceApplicationId?: string;
+  verificationStatus?: string;
+  partnershipStatus?: string;
+  /** Synced from Dawaya Pharmacies; patient app must respect closed/busy. */
+  operatingStatus?: 'open' | 'busy' | 'closed';
+  prepMinutes?: number;
 }
 
 export interface PharmacyCourier {
@@ -180,6 +209,16 @@ export interface UnifiedCartItem {
 
 export type OrderItemAvailability = 'available'| 'unavailable'| 'alternative';
 
+export interface OrderLineAlternative {
+  medId: string;
+  name: string;
+  unitPrice: number;
+  qty: number;
+  unit: RetailUnit;
+  /** True only after the customer approved and the server deducted it. */
+  deducted?: boolean;
+}
+
 export interface OrderLineItem {
   medId: string;
   medName: string;
@@ -187,19 +226,41 @@ export interface OrderLineItem {
   qty: number;
   unitPrice: number;
   returnedQty: number;
+  /** Quantity already restocked by a return (cumulative-delta guard). */
+  restockedQty?: number;
   availability?: OrderItemAvailability;
   alternativeName?: string;
+  /** Server snapshot of the proposed alternative (catalogue-priced). */
+  alternative?: OrderLineAlternative;
+  /** True when this line's original medicine was deducted from stock. */
+  deducted?: boolean;
+}
+
+export interface OrderReturnRequest {
+  by: 'customer';
+  reason: string;
+  at: number;
+  state: 'pending' | 'confirmed';
+  confirmedAt?: number;
 }
 
 export interface OrderLineSummary {
-  /** Value of every line at its full requested quantity. */
+  /** Value of every line at its full requested quantity (original prices). */
   gross: number;
-  /** What the customer is actually charged: everything except unavailable lines. */
+  /**
+   * Provisional charge if the customer approves: available lines at their
+   * price + alternative lines at the alternative's price. Unavailable
+   * lines are dropped. Alternatives are not charged before approval.
+   */
   chargeable: number;
   /** gross - chargeable, i.e. the amount dropped for unavailable lines. */
   deduction: number;
   unavailableCount: number;
   alternativeCount: number;
+  /** Available-lines subtotal (already deducted at accept). */
+  availableSubtotal: number;
+  /** Alternative-lines subtotal at alternative prices (pending approval). */
+  alternativeSubtotal: number;
 }
 
 /**
@@ -210,7 +271,8 @@ export interface OrderLineSummary {
  */
 export function summarizeOrderLines(items: OrderLineItem[]): OrderLineSummary {
   let gross = 0;
-  let chargeable = 0;
+  let availableSubtotal = 0;
+  let alternativeSubtotal = 0;
   let unavailableCount = 0;
   let alternativeCount = 0;
   (items || []).forEach((it) => {
@@ -218,18 +280,26 @@ export function summarizeOrderLines(items: OrderLineItem[]): OrderLineSummary {
     gross += lineTotal;
     if (it.availability === 'unavailable') {
       unavailableCount += 1;
+    } else if (it.availability === 'alternative') {
+      alternativeCount += 1;
+      const alt = it.alternative;
+      alternativeSubtotal += alt
+        ? Number(alt.unitPrice || 0) * Number(alt.qty || it.qty || 0)
+        : lineTotal;
     } else {
-      chargeable += lineTotal;
-      if (it.availability === 'alternative') alternativeCount += 1;
+      availableSubtotal += lineTotal;
     }
   });
   const round = (n: number) => Math.round(n * 100) / 100;
+  const chargeable = availableSubtotal + alternativeSubtotal;
   return {
     gross: round(gross),
     chargeable: round(chargeable),
     deduction: round(gross - chargeable),
     unavailableCount,
     alternativeCount,
+    availableSubtotal: round(availableSubtotal),
+    alternativeSubtotal: round(alternativeSubtotal),
   };
 }
 
@@ -302,6 +372,19 @@ export interface DawayaCommerceOrder {
   locationRevealed: boolean;
   returnNote: string;
   rejectionReason?: string;
+  /** Pharmacy cancel reason (awaiting_customer cancel), customer-visible. */
+  cancelReason?: string;
+  /** Return reason confirmed by the pharmacy, customer-visible. */
+  returnReason?: string;
+  returnedAt?: number;
+  returnRestockedAt?: number;
+  /** Customer «لم يصلني الطلب» report awaiting pharmacy confirmation. */
+  returnRequest?: OrderReturnRequest;
+  /** True while totals await the customer's decision on alternatives. */
+  totalsProvisional?: boolean;
+  provisionalTotal?: number | null;
+  availableSubtotal?: number;
+  alternativeSubtotal?: number;
   chatExpiresAt?: number;
   chatClearedAt?: number;
   time: string;
@@ -533,7 +616,10 @@ let realtimeStarted = false;
 function persistLocalCache(st: DawayaCommerceState) {
   if (typeof window !== 'undefined') {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+      // P0-2: staff bindings (names/emails/pharmacy ids) never persist in the
+      // device cache. They are re-read from commerceStaffRoles after sign-in,
+      // scoped by Firestore rules to the person themselves or an admin.
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...st, roleBindings: [] }));
     } catch {
       /* ignore quota errors */
     }
@@ -565,6 +651,9 @@ export function getCommerceState(): DawayaCommerceState {
           // defaults; startCommerceRealtimeSync sets the stored values for a
           // signed-in user.
           featureFlags: base.featureFlags,
+          // P0-2: never resurrect staff bindings from an old device cache
+          // (it may hold the full legacy list). Secure listeners repopulate.
+          roleBindings: [],
           salesSettings: { ...DEFAULT_SALES_SETTINGS, ...(parsed.salesSettings || {}) },
         };
         // An empty or missing collection is a valid state: never leave a list as
@@ -823,11 +912,27 @@ function docSignature(v: unknown): string {
 const lastLocalPharmacyWrite = new Map<string, number>();
 const LOCAL_WRITE_GRACE_MS = 120000;
 
+/**
+ * Phase 3.4: keep the private conversion mirror in step with the canonical
+ * public unitRules. Only {stripsPerBox, tabsPerStrip} is mirrored — prices
+ * stay on the public document, inventories/cost stay private. mergeFields
+ * replaces the whole unitRules map so a deleted medicine cannot linger in
+ * the mirror (a plain merge:true would merge nested maps and keep it).
+ */
+async function writeUnitRulesMirror(pharmacyId: string, mirror: Record<string, unknown>): Promise<void> {
+  if (!configured || !db || !pharmacyId) return;
+  await setDoc(
+    doc(db, COL_PHARMACY_PRIVATE, pharmacyId),
+    { pharmacyId, unitRules: mirror },
+    { mergeFields: ['pharmacyId', 'unitRules'] }
+  );
+}
+
 function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceState) {
   if (!configured || !db) return;
   const now = Date.now();
 
-  // 1. Global Admin Feature Flags, Markup Cap & Role Bindings
+  // 1. Global Admin Feature Flags & Markup Cap (never staff bindings)
   if (
     prev.salesSettings !== next.salesSettings ||
     prev.featureFlags !== next.featureFlags ||
@@ -840,6 +945,10 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
         featureFlags: next.featureFlags,
         salesSettings: next.salesSettings,
         maxMarkupCapPct: next.maxMarkupCapPct,
+        // P0-2: purge the legacy staff-binding array from this
+        // signed-in-readable document on the next admin config write.
+        // Rules reject any config write that still carries the field.
+        roleBindings: deleteField(),
         updatedAt: now,
       },
       { merge: true }
@@ -847,14 +956,34 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
 
     // Staff bindings are written per person, never back into the readable config.
     if (prev.roleBindings !== next.roleBindings) {
+      const nextEmails = new Set(
+        next.roleBindings.map((rb) => String(rb.email || '').trim().toLowerCase()).filter(Boolean)
+      );
       next.roleBindings.forEach((rb) => {
         const emailKey = String(rb.email || '').trim().toLowerCase();
         if (!emailKey) return;
         void setDoc(
           doc(db, COL_STAFF_ROLES, emailKey),
-          { email: emailKey, pharmacyId: rb.pharmacyId || '', role: rb.role || '', updatedAt: now },
+          {
+            id: rb.id || `rb-${emailKey}`,
+            name: rb.name || '',
+            email: emailKey,
+            pharmacyId: rb.pharmacyId || '',
+            role: rb.role || '',
+            active: true,
+            updatedAt: now,
+          },
           { merge: true }
         ).catch((e: unknown) => reportCommerceWriteFailure('staff-role', emailKey, e));
+      });
+      // Revocation must reach the cloud too: a binding removed from state
+      // deletes that person's staff document, otherwise they keep access.
+      prev.roleBindings.forEach((rb) => {
+        const emailKey = String(rb.email || '').trim().toLowerCase();
+        if (!emailKey || nextEmails.has(emailKey)) return;
+        void deleteDoc(doc(db, COL_STAFF_ROLES, emailKey)).catch((e: unknown) =>
+          reportCommerceWriteFailure('staff-role-delete', emailKey, e)
+        );
       });
     }
   }
@@ -933,6 +1062,16 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
             }),
             { merge: true }
           ).catch((e: unknown) => reportCommerceWriteFailure('pharmacy-private', ph.id, e));
+          // Dual-write the conversion mirror whenever this pharmacy's rules
+          // changed, so the pharmacy app + firestore.rules (which read the
+          // private doc) convert box/strip/tablet exactly as authored here.
+          const prevRules = prev.unitRules[ph.id] || {};
+          const nextRules = next.unitRules[ph.id] || {};
+          if (docSignature(prevRules) !== docSignature(nextRules)) {
+            void writeUnitRulesMirror(ph.id, sanitizeConversionRules(nextRules)).catch((e: unknown) =>
+              reportCommerceWriteFailure('pharmacy-private-unit-rules', ph.id, e)
+            );
+          }
         }
       }
     });
@@ -1142,6 +1281,12 @@ function mergePharmacyRows(rows: DeltaDoc[]): void {
         city: d.city || '',
         deliveryFee: typeof d.deliveryFee === 'number'? d.deliveryFee : 0,
         allowLooseMarkup: Boolean(d.allowLooseMarkup),
+        canonicalPharmacyId: d.canonicalPharmacyId,
+        sourceApplicationId: d.sourceApplicationId,
+        verificationStatus: d.verificationStatus,
+        partnershipStatus: d.partnershipStatus,
+        operatingStatus: d.operatingStatus,
+        prepMinutes: d.prepMinutes,
       });
       if (d.unitRules) nextRules[id] = d.unitRules;
       if (d.inventories) nextInv[id] = d.inventories;
@@ -1270,36 +1415,81 @@ export function startCommerceRealtimeSync(): void {
   if (realtimeStarted || !configured || !db) return;
   realtimeStarted = true;
 
-  // Staff bindings: one document per person, readable only by that person and an admin.
-  // The old array inside the global config is still read as a fallback, but never written.
+  // Staff bindings (P0-2): one document per person in commerceStaffRoles,
+  // readable only by that person and an admin. The legacy array inside
+  // commerceConfig/global is never read again; rules also refuse to serve
+  // that document to non-admins while the legacy field is still present.
   try {
     let unsubMine: Unsubscribe | null = null;
+    let unsubAll: Unsubscribe | null = null;
+    let adminListActive = false;
+    const toBinding = (emailKey: string, b: any): PharmacyRoleBinding | null => {
+      if (!b?.pharmacyId || b.active === false) return null;
+      return {
+        id: String(b.id || `rb-${emailKey}`),
+        name: String(b.name || ''),
+        email: emailKey,
+        pharmacyId: String(b.pharmacyId),
+        role: (b.role || 'pharmacy_owner') as PharmacyRoleBinding['role'],
+      };
+    };
     auth?.onAuthStateChanged?.((user) => {
       unsubMine?.();
+      unsubAll?.();
       unsubMine = null;
+      unsubAll = null;
+      adminListActive = false;
       const emailKey = String(user?.email || '').trim().toLowerCase();
-      if (!emailKey) return;
+      if (!user || !emailKey) {
+        applyRemotePatch((prev) => ({ ...prev, roleBindings: [] }));
+        return;
+      }
       unsubMine = onSnapshot(
         doc(db, COL_STAFF_ROLES, emailKey),
         (snap) => {
-          if (!snap.exists()) return;
-          const b = snap.data() as { pharmacyId?: string; role?: string };
-          if (!b?.pharmacyId) return;
+          if (adminListActive) return; // the admin list below is authoritative
+          const binding = snap.exists() ? toBinding(emailKey, snap.data()) : null;
           applyRemotePatch((prev) => ({
             ...prev,
-            roleBindings: [
-              ...prev.roleBindings.filter((r) => String(r.email || '').toLowerCase() !== emailKey),
-              { email: emailKey, pharmacyId: b.pharmacyId, role: b.role },
-            ] as PharmacyRoleBinding[],
+            roleBindings: binding ? [binding] : [],
           }));
         },
         () => {}
       );
+      // Admins (claim or roles/{uid}, same sources the rules trust) also get
+      // the full staff list for the admin screens; rules allow list only to
+      // admins, so ordinary users never even attempt it.
+      void (async () => {
+        try {
+          const token = await user.getIdTokenResult().catch(() => null);
+          const claimRole = String((token?.claims as any)?.role || '').trim().toLowerCase();
+          let isAdminUser = ['admin', 'super_admin', 'owner'].includes(claimRole);
+          if (!isAdminUser) {
+            const roleSnap = await getDoc(doc(db, 'roles', user.uid)).catch(() => null);
+            const docRole = String((roleSnap?.data() as any)?.role || '').trim().toLowerCase();
+            isAdminUser = ['admin', 'super_admin', 'owner'].includes(docRole);
+          }
+          if (!isAdminUser || auth?.currentUser?.uid !== user.uid) return;
+          adminListActive = true;
+          unsubAll = onSnapshot(
+            collection(db, COL_STAFF_ROLES),
+            (snap) => {
+              const bindings: PharmacyRoleBinding[] = [];
+              snap.forEach((d) => {
+                const binding = toBinding(d.id, d.data());
+                if (binding) bindings.push(binding);
+              });
+              applyRemotePatch((prev) => ({ ...prev, roleBindings: bindings }));
+            },
+            () => { adminListActive = false; }
+          );
+        } catch { /* own-binding listener above still applies */ }
+      })();
     });
   } catch {}
 
   try {
-    // 1. Live Admin Flags & Role Bindings
+    // 1. Live Admin Flags (non-sensitive config only; no staff bindings)
     const u1 = onSnapshot(
       doc(db, COL_CONFIG, DOC_CONFIG_GLOBAL),
       (snap) => {
@@ -1308,14 +1498,12 @@ export function startCommerceRealtimeSync(): void {
           featureFlags?: Partial<DawayaFeatureFlags>;
           salesSettings?: Partial<CommerceSalesSettings>;
           maxMarkupCapPct?: number;
-          roleBindings?: PharmacyRoleBinding[];
         };
         applyRemotePatch((prev) => ({
           ...prev,
           featureFlags: d.featureFlags ? { ...prev.featureFlags, ...d.featureFlags } : prev.featureFlags,
           salesSettings: d.salesSettings ? { ...DEFAULT_SALES_SETTINGS, ...d.salesSettings } : prev.salesSettings,
           maxMarkupCapPct: typeof d.maxMarkupCapPct === 'number'? d.maxMarkupCapPct : prev.maxMarkupCapPct,
-          roleBindings: Array.isArray(d.roleBindings) && d.roleBindings.length > 0 ? d.roleBindings : prev.roleBindings,
         }));
       },
       () => {}
@@ -1424,6 +1612,50 @@ export function getRemainingChatHours(order: DawayaCommerceOrder, now = Date.now
 }
 
 /**
+ * Anti-spam limits shared by order chat and prescription threads.
+ * One message every 5 seconds, at most 20 messages per hour per conversation.
+ * Client-side guard only: it never logs message content, and the server rules
+ * remain the authority on who may read or write a conversation.
+ */
+export const MESSAGE_MIN_INTERVAL_MS = 5 * 1000;
+export const MESSAGE_HOURLY_LIMIT = 20;
+export const MESSAGE_HOURLY_WINDOW_MS = 60 * 60 * 1000;
+
+export interface MessageRateLimitResult {
+  allowed: boolean;
+  /** Seconds the customer must wait before sending again (0 when allowed). */
+  waitSeconds: number;
+  reason: 'interval' | 'hourly' | null;
+}
+
+export function checkMessageRateLimit(
+  ownMessageTimestamps: number[],
+  now = Date.now()
+): MessageRateLimitResult {
+  const stamps = (Array.isArray(ownMessageTimestamps) ? ownMessageTimestamps : [])
+    .filter((t) => typeof t === 'number' && Number.isFinite(t) && t <= now)
+    .sort((a, b) => a - b);
+  const last = stamps[stamps.length - 1];
+  if (last && now - last < MESSAGE_MIN_INTERVAL_MS) {
+    return {
+      allowed: false,
+      waitSeconds: Math.max(1, Math.ceil((MESSAGE_MIN_INTERVAL_MS - (now - last)) / 1000)),
+      reason: 'interval',
+    };
+  }
+  const inWindow = stamps.filter((t) => now - t < MESSAGE_HOURLY_WINDOW_MS);
+  if (inWindow.length >= MESSAGE_HOURLY_LIMIT) {
+    const oldest = inWindow[inWindow.length - MESSAGE_HOURLY_LIMIT];
+    return {
+      allowed: false,
+      waitSeconds: Math.max(1, Math.ceil((MESSAGE_HOURLY_WINDOW_MS - (now - oldest)) / 1000)),
+      reason: 'hourly',
+    };
+  }
+  return { allowed: true, waitSeconds: 0, reason: null };
+}
+
+/**
  * Defaults to zero-Firestore local mode (syncCloud = false) so Home & Drug Search
  * never consume Firebase Spark reads. Pass { syncCloud: true } only on active
  * Cart/Orders, Pharmacy Portal, Courier, or Admin screens.
@@ -1507,6 +1739,24 @@ const privateLoadedPharmacyIds = new Set<string>();
  * their phones, the stock ledger and the sheet mappings. Only a member of that
  * pharmacy can read it, so only the screens that work for that pharmacy call this.
  */
+const unitRulesRepairChecked = new Map<string, string>();
+
+async function repairUnitRulesMirror(pharmacyId: string, privateRules: unknown): Promise<void> {
+  if (!configured || !db || !pharmacyId) return;
+  try {
+    const publicSnap = await getDoc(doc(db, COL_PHARMACIES, pharmacyId));
+    if (!publicSnap.exists()) return;
+    const publicRules = (publicSnap.data() as Record<string, unknown>).unitRules;
+    const signature = `${docSignature(publicRules ?? null)}|${docSignature(privateRules ?? null)}`;
+    if (unitRulesRepairChecked.get(pharmacyId) === signature) return;
+    unitRulesRepairChecked.set(pharmacyId, signature);
+    const patch = unitRulesMirrorPatch(publicRules, privateRules);
+    if (patch) await writeUnitRulesMirror(pharmacyId, patch);
+  } catch (e: unknown) {
+    reportCommerceWriteFailure('pharmacy-private-unit-rules-repair', pharmacyId, e);
+  }
+}
+
 export function subscribePharmacyPrivate(pharmacyId: string): Unsubscribe {
   if (!pharmacyId || !configured || !db) return () => {};
   privateLoadedPharmacyIds.add(pharmacyId);
@@ -1515,11 +1765,17 @@ export function subscribePharmacyPrivate(pharmacyId: string): Unsubscribe {
     (snap) => {
       if (!snap.exists()) return;
       const d = snap.data() as {
+        unitRules?: Record<string, unknown>;
         inventories?: Record<string, PharmacyMedStock>;
         stockLedger?: StockMovementEntry[];
         sheetMappings?: Record<string, string>;
         couriers?: PharmacyCourier[];
       };
+      // Legacy repair (Phase 3.4): rules authored before the mirror existed
+      // live only on the public doc. Compare against the authoritative
+      // public document (never local cache, which may be stale) once per
+      // distinct public/private pair and backfill the private mirror.
+      void repairUnitRulesMirror(pharmacyId, d.unitRules);
       applyRemotePatch((prev) => {
         const nextCouriers = Array.isArray(d.couriers) ? d.couriers : null;
         return {
@@ -1589,6 +1845,292 @@ export async function requestServerStockReturn(
 ): Promise<boolean> {
   const result = await requestServerStockReturnDetailed(orderId, kind);
   return result.ok;
+}
+
+/**
+ * Trusted order-flow actions. Each one goes ONLY through its server
+ * endpoint with the signed-in user's ID token — never a direct Firestore
+ * status write, and never a silent fallback (the rules deny those
+ * transitions, and a fallback could double-move stock). The Firestore
+ * listeners bring the committed state back into the screens.
+ */
+async function withIdToken(
+  run: (idToken: string) => Promise<TrustedOrderFlowResult>
+): Promise<TrustedOrderFlowResult> {
+  const user = auth?.currentUser;
+  if (!user) return { ok: false, error: 'NO_ID_TOKEN', message: 'لازم تسجل دخولك الأول، ومفيش حاجة اتغيرت.' };
+  let idToken: string;
+  try {
+    idToken = await user.getIdToken();
+  } catch {
+    return { ok: false, error: 'TOKEN', message: 'تعذر تجهيز جلسة تسجيل الدخول، ومفيش حاجة اتغيرت. جرّب تاني.' };
+  }
+  return run(idToken);
+}
+
+export function customerDecisionOrder(
+  orderId: string,
+  decision: 'approve' | 'decline'
+): Promise<TrustedOrderFlowResult> {
+  return withIdToken((idToken) => customerDecisionViaTrustedWorker({ orderId, idToken, decision }));
+}
+
+export function reportOrderNotReceived(
+  orderId: string,
+  reason: string
+): Promise<TrustedOrderFlowResult> {
+  return withIdToken((idToken) => notReceivedViaTrustedWorker({ orderId, idToken, reason }));
+}
+
+export function pharmacyReturnOrder(
+  orderId: string,
+  reason: string
+): Promise<TrustedOrderFlowResult> {
+  return withIdToken((idToken) => pharmacyReturnViaTrustedWorker({ orderId, idToken, reason }));
+}
+
+export function pharmacyCancelAwaitingOrder(
+  orderId: string,
+  reason: string
+): Promise<TrustedOrderFlowResult> {
+  return withIdToken((idToken) => pharmacyCancelViaTrustedWorker({ orderId, idToken, reason }));
+}
+
+/**
+ * Phase 3.3 Priority 1 — transactional pharmacy acceptance.
+ *
+ * Executes planPharmacyOrderAcceptance inside one Firestore transaction over
+ * commerceOrders/{orderId} + commercePharmacyPrivate/{pharmacyId} (plus a
+ * read of commercePharmacies/{pharmacyId}, where the main app stores
+ * unitRules). The plan is computed from the cloud documents read inside the
+ * transaction — never stale React state — and recomputed on every Firestore
+ * retry, so concurrent accepts cannot oversell, insufficient stock rejects
+ * the whole acceptance (no clamp, no partial write), and a duplicate accept
+ * is a no-op. Repricing uses the cloud unitRules read in the same
+ * transaction; feature flags come from the already-synced local state.
+ *
+ * Nothing changes locally before the transaction commits: on success the
+ * committed plan is reflected into local state with applyRemotePatch (which
+ * does not re-push whole documents through syncDiffToFirestore), and any
+ * failure is thrown with an Arabic message for the screen to show.
+ */
+export async function acceptPharmacyOrderTransactionally(args: {
+  orderId: string;
+  pharmacyId: string;
+  mode: AcceptanceMode;
+  decisions: AcceptanceLineDecision[];
+  expectedItems: ExpectedOrderLine[];
+}): Promise<OrderAcceptancePlan> {
+  // Phase 3.6 flag: VITE_TRUSTED_ACCEPT_BASE_URL set => acceptance goes
+  // ONLY through the trusted Worker with the current user's ID token.
+  // Fail closed on any trusted-path error: never fall back to the direct
+  // transaction below, or a lost response after a Worker commit could
+  // deduct twice. Flag unset => existing behavior, byte for byte.
+  if (trustedAcceptEnabled()) {
+    const user = auth?.currentUser;
+    if (!user) {
+      throw new OrderAcceptanceError(
+        'trusted-no-user',
+        'لازم تسجل دخولك الأول عشان تقبل الطلب، فالطلب ما اتقبلش ومفيش حاجة اتخصمت.'
+      );
+    }
+    let idToken: string;
+    try {
+      idToken = await user.getIdToken();
+    } catch {
+      throw new OrderAcceptanceError(
+        'trusted-token',
+        'تعذر تجهيز جلسة تسجيل الدخول لقبول الطلب، فالطلب ما اتقبلش ومفيش حاجة اتخصمت. جرّب تاني.'
+      );
+    }
+    const result = await acceptOrderViaTrustedWorker({
+      orderId: args.orderId,
+      idToken,
+      mode: args.mode,
+      decisions: args.decisions,
+      expectedItems: args.expectedItems,
+    });
+    if (!result.ok || !result.status) {
+      throw new OrderAcceptanceError(
+        result.error || 'trusted-accept-failed',
+        result.ok
+          ? 'خدمة قبول الطلبات ردت من غير حالة واضحة، فمش هنأكد القبول من هنا. حدّث الصفحة وراجع حالة الطلب قبل أي محاولة تانية.'
+          : result.message
+      );
+    }
+    // The Worker committed order + inventory atomically; the Firestore
+    // listeners bring the repriced lines and deducted stock back, so no
+    // local patch is fabricated here (lost-demand local entries are not
+    // recorded on this path). Duplicate accept => noop, no second deduction.
+    return {
+      noop: Boolean(result.already),
+      remoteStatus: result.status,
+      orderPatch: {},
+      inventoryEntries: {},
+      stockLedger: null,
+      lostDemandEntries: [],
+      message: result.message,
+    };
+  }
+  if (!configured || !db) {
+    throw new OrderAcceptanceError(
+      'not-configured',
+      'الاتصال بالسحابة مش مهيأ على الجهاز ده، فالطلب ما اتقبلش ومفيش حاجة اتخصمت.'
+    );
+  }
+  // Phase 3.4 pre-sync: firestore.rules validate the deduction against the
+  // private mirror as it was BEFORE this transaction, so a legacy/stale
+  // mirror must be repaired from the canonical public rules first —
+  // otherwise a custom pack (e.g. 3x10) is judged as the 2x10 default and
+  // the accept is denied. Fail closed if the repair cannot be written.
+  try {
+    const [publicSnap, privateSnap] = await Promise.all([
+      getDoc(doc(db, COL_PHARMACIES, args.pharmacyId)),
+      getDoc(doc(db, COL_PHARMACY_PRIVATE, args.pharmacyId)),
+    ]);
+    const patch = unitRulesMirrorPatch(
+      publicSnap.exists() ? (publicSnap.data() as Record<string, unknown>).unitRules : undefined,
+      privateSnap.exists() ? (privateSnap.data() as Record<string, unknown>).unitRules : undefined
+    );
+    if (patch) await writeUnitRulesMirror(args.pharmacyId, patch);
+  } catch (e: unknown) {
+    if (e instanceof OrderAcceptanceError) throw e;
+    throw new OrderAcceptanceError(
+      'unit-rules-sync',
+      'تعذر مزامنة قواعد التجزئة (عدد الشرائط والحبوب) قبل قبول الطلب، فالطلب ما اتقبلش ومفيش حاجة اتخصمت. جرّب تاني.'
+    );
+  }
+  let plan: OrderAcceptancePlan;
+  try {
+    plan = await runTransaction(db, async (tx) => {
+      const orderRef = doc(db, COL_ORDERS, args.orderId);
+      const orderSnap = await tx.get(orderRef);
+      const order = orderSnap.exists() ? { id: orderSnap.id, ...orderSnap.data() } : null;
+      const pharmacyId = String((order as { pharmacyId?: unknown } | null)?.pharmacyId || args.pharmacyId || '');
+      let privateData: Record<string, unknown> | null = null;
+      let publicPharmacy: Record<string, unknown> | null = null;
+      let privateRef: ReturnType<typeof doc> | null = null;
+      if (pharmacyId) {
+        privateRef = doc(db, COL_PHARMACY_PRIVATE, pharmacyId);
+        const privateSnap = await tx.get(privateRef);
+        privateData = privateSnap.exists() ? privateSnap.data() : null;
+        const publicSnap = await tx.get(doc(db, COL_PHARMACIES, pharmacyId));
+        publicPharmacy = publicSnap.exists() ? publicSnap.data() : null;
+      }
+
+      const now = Date.now();
+      const baseState = getCommerceState();
+      const cloudUnitRules = resolveUnitRules(
+        publicPharmacy?.unitRules,
+        privateData?.unitRules
+      ) as Record<string, UnitPricingRule>;
+      const pricingState: DawayaCommerceState = Object.keys(cloudUnitRules).length
+        ? {
+            ...baseState,
+            unitRules: { ...baseState.unitRules, [pharmacyId]: cloudUnitRules },
+            pharmacies: baseState.pharmacies.map((p) =>
+              p.id === pharmacyId && publicPharmacy
+                ? {
+                    ...p,
+                    allowLooseMarkup:
+                      typeof publicPharmacy.allowLooseMarkup === 'boolean'
+                        ? publicPharmacy.allowLooseMarkup
+                        : p.allowLooseMarkup,
+                  }
+                : p
+            ),
+          }
+        : baseState;
+
+      const nextPlan = planPharmacyOrderAcceptance({
+        order,
+        privateData,
+        publicPharmacy,
+        expectedPharmacyId: args.pharmacyId,
+        mode: args.mode,
+        decisions: args.decisions,
+        expectedItems: args.expectedItems,
+        priceForLine: (medId, unit, quotedUnitPrice) => {
+          const calc = computeUnitPricing(pricingState, pharmacyId, medId, quotedUnitPrice || 50);
+          return unit === 'box' ? calc.boxPrice : unit === 'strip' ? calc.stripPrice : calc.tabletPrice;
+        },
+        encodeChat: (plainText) => encodePrivateOrderMsg(plainText, args.orderId, pharmacyId),
+        chatTtlMs: ORDER_CHAT_TTL_MS,
+        now,
+      });
+      if (nextPlan.noop) return nextPlan;
+
+      (tx.update as any)(orderRef, cleanDoc(nextPlan.orderPatch));
+      const medIds = Object.keys(nextPlan.inventoryEntries);
+      if (medIds.length || nextPlan.stockLedger) {
+        if (!privateRef) {
+          throw new OrderAcceptanceError('no-pharmacy', 'مش عارفين صيدلية الطلب، فالمخزون ما اتعدلش والطلب ما اتقبلش.');
+        }
+        // Merge-set touches only the deducted entries (nested map merge);
+        // every other inventory entry and private-doc field stays as it is.
+        tx.set(
+          privateRef,
+          cleanDoc({
+            pharmacyId,
+            inventories: nextPlan.inventoryEntries,
+            ...(nextPlan.stockLedger ? { stockLedger: nextPlan.stockLedger } : {}),
+            updatedAt: now,
+          }),
+          { merge: true }
+        );
+      }
+      return nextPlan;
+    });
+  } catch (e: unknown) {
+    if (e instanceof OrderAcceptanceError) throw e;
+    const code = String((e as { code?: string })?.code || '');
+    if (code.includes('permission-denied')) {
+      throw new OrderAcceptanceError(
+        code,
+        'السيرفر رفض قبول الطلب (صلاحيات). مفيش حاجة اتغيرت لا في الطلب ولا في المخزون. لو المشكلة بتتكرر، راجع ربط حسابك بالصيدلية.'
+      );
+    }
+    if (code.includes('unavailable') || code.includes('offline')) {
+      throw new OrderAcceptanceError(
+        code || 'unavailable',
+        'مفيش اتصال بالسيرفر، فالطلب ما اتقبلش ومفيش حاجة اتخصمت. جرّب تاني أول ما النت يرجع.'
+      );
+    }
+    throw new OrderAcceptanceError(
+      code || 'firestore-error',
+      `قبول الطلب ما كملش في السحابة ومفيش حاجة اتغيرت. جرّب تاني.${code ? ` (${code})` : ''}`
+    );
+  }
+
+  if (!plan.noop) {
+    // Reflect the committed plan locally without re-pushing whole documents:
+    // the Firestore listeners will confirm the same values from the cloud.
+    const pharmacyId = args.pharmacyId;
+    applyRemotePatch((prev) => ({
+      ...prev,
+      orders: prev.orders.map((o) =>
+        o.id === args.orderId ? ({ ...o, ...plan.orderPatch } as DawayaCommerceOrder) : o
+      ),
+      inventories:
+        Object.keys(plan.inventoryEntries).length && pharmacyId
+          ? {
+              ...prev.inventories,
+              [pharmacyId]: {
+                ...(prev.inventories[pharmacyId] || {}),
+                ...(plan.inventoryEntries as unknown as Record<string, PharmacyMedStock>),
+              },
+            }
+          : prev.inventories,
+      stockLedger:
+        plan.stockLedger && pharmacyId
+          ? { ...prev.stockLedger, [pharmacyId]: plan.stockLedger as unknown as StockMovementEntry[] }
+          : prev.stockLedger,
+      lostDemands: plan.lostDemandEntries.length
+        ? [...(plan.lostDemandEntries as unknown as LostDemandEntry[]), ...(prev.lostDemands || [])].slice(0, 120)
+        : prev.lostDemands,
+    }));
+  }
+  return plan;
 }
 
 export function unitsToBaseTablets(
@@ -1756,48 +2298,4 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
       try { u(); } catch {}
     });
   };
-}
-
-/**
- * Anti-spam limits shared by order chat and prescription threads.
- * One message every 5 seconds, at most 20 messages per hour per conversation.
- * Client-side guard only: it never logs message content, and the server rules
- * remain the authority on who may read or write a conversation.
- */
-export const MESSAGE_MIN_INTERVAL_MS = 5 * 1000;
-export const MESSAGE_HOURLY_LIMIT = 20;
-export const MESSAGE_HOURLY_WINDOW_MS = 60 * 60 * 1000;
-
-export interface MessageRateLimitResult {
-  allowed: boolean;
-  /** Seconds the customer must wait before sending again (0 when allowed). */
-  waitSeconds: number;
-  reason: 'interval' | 'hourly' | null;
-}
-
-export function checkMessageRateLimit(
-  ownMessageTimestamps: number[],
-  now = Date.now()
-): MessageRateLimitResult {
-  const stamps = (Array.isArray(ownMessageTimestamps) ? ownMessageTimestamps : [])
-    .filter((t) => typeof t === 'number' && Number.isFinite(t) && t <= now)
-    .sort((a, b) => a - b);
-  const last = stamps[stamps.length - 1];
-  if (last && now - last < MESSAGE_MIN_INTERVAL_MS) {
-    return {
-      allowed: false,
-      waitSeconds: Math.max(1, Math.ceil((MESSAGE_MIN_INTERVAL_MS - (now - last)) / 1000)),
-      reason: 'interval',
-    };
-  }
-  const inWindow = stamps.filter((t) => now - t < MESSAGE_HOURLY_WINDOW_MS);
-  if (inWindow.length >= MESSAGE_HOURLY_LIMIT) {
-    const oldest = inWindow[inWindow.length - MESSAGE_HOURLY_LIMIT];
-    return {
-      allowed: false,
-      waitSeconds: Math.max(1, Math.ceil((MESSAGE_HOURLY_WINDOW_MS - (now - oldest)) / 1000)),
-      reason: 'hourly',
-    };
-  }
-  return { allowed: true, waitSeconds: 0, reason: null };
 }

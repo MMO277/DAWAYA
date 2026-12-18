@@ -17,6 +17,7 @@ import { usePartnerEcosystem } from './partnerService';
 import {
  COMMERCE_UNIT_LABELS,
  ORDER_CHAT_TTL_MS,
+ acceptPharmacyOrderTransactionally,
  OrderItemAvailability,
  computeUnitPricing,
  encodePrivateOrderMsg,
@@ -24,7 +25,8 @@ import {
  formatShelfBreakdown,
  getRemainingChatHours,
  getVisibleOrderChat,
- requestServerStockReturnDetailed,
+ pharmacyReturnOrder,
+ pharmacyCancelAwaitingOrder,
  unitsToBaseTablets,
  useDawayaCommerce,
  splitOrdersByArchive,
@@ -32,8 +34,7 @@ import {
  subscribePharmacyPrivate,
 } from './dawayaCommerceStore';
 import { usePharmacyStockCatchUp } from './usePharmacyStockCatchUp';
-import { auth } from './firebase';
-import { acceptOrderViaTrustedWorker } from './trustedOrderAcceptClient';
+import { applyManualStockDeltaTabs, setStockEntryBoxes, stockEntryBoxes } from './pharmacyStockRestore';
 
 export interface DawayaPharmacyOpsSuiteProps {
  /** Strictly isolated pharmacy ID for this tenant (owners see only their bound pharmacy). */
@@ -82,12 +83,15 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const [rxQuoteDrafts, setRxQuoteDrafts] = useState<Record<string, string>>({});
  const [itemAvailDrafts, setItemAvailDrafts] = useState<Record<string, Record<string, OrderItemAvailability>>>({});
  const [itemAltDrafts, setItemAltDrafts] = useState<Record<string, Record<string, string>>>({});
+ // Catalogue-picked alternative per line (free-text alone is not accepted).
+ const [itemAltPicks, setItemAltPicks] = useState<Record<string, Record<string, { medId: string; name: string; boxPrice: number; ingredient: string }>>>({});
+ const [cancelReasonDrafts, setCancelReasonDrafts] = useState<Record<string, string>>({});
+ const [returningOrderId, setReturningOrderId] = useState<string | null>(null);
+ const [returnReasonDrafts, setReturnReasonDrafts] = useState<Record<string, string>>({});
+ const [flowBusyOrderIds, setFlowBusyOrderIds] = useState<Set<string>>(new Set());
  const [openChatOrderId, setOpenChatOrderId] = useState<string | null>(null);
  const [orderChatInputs, setOrderChatInputs] = useState<Record<string, string>>({});
  const [rejectingOrderId, setRejectingOrderId] = useState<string | null>(null);
- const [acceptingOrderIds, setAcceptingOrderIds] = useState<Set<string>>(new Set());
- const acceptingOrderIdsRef = useRef<Set<string>>(new Set());
- const [acceptErrors, setAcceptErrors] = useState<Record<string, string>>({});
  const [cancellingOrderId, setCancellingOrderId] = useState<string | null>(null);
  const [courierPick, setCourierPick] = useState<Record<string, string>>({});
  const [courierEditingId, setCourierEditingId] = useState<string | null>(null);
@@ -107,6 +111,10 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const [promoMax, setPromoMax] = useState('1');
  const [deliveryDraft, setDeliveryDraft] = useState(String(ph?.deliveryFee ?? 0));
  const [toast, setToast] = useState('');
+ const [toastIsError, setToastIsError] = useState(false);
+ const [acceptErrors, setAcceptErrors] = useState<Record<string, string>>({});
+ const [acceptingOrderIds, setAcceptingOrderIds] = useState<Set<string>>(new Set());
+ const acceptingOrderIdsRef = useRef<Set<string>>(new Set());
  const [sheetImport, setSheetImport] = useState<{ fileName: string; plan: SheetRowPlan[]; hasDiscountColumn: boolean } | null>(null);
  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
  try {
@@ -157,8 +165,16 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  };
 
  const notify = (msg: string) => {
+ setToastIsError(false);
  setToast(msg);
  window.setTimeout(() => setToast(''), 3400);
+ };
+
+ /** Acceptance failures stay up longer and in red: a failed accept must never look like a success. */
+ const notifyError = (msg: string) => {
+ setToastIsError(true);
+ setToast(msg);
+ window.setTimeout(() => setToast(''), 9000);
  };
 
  const searchMatches = useMemo(() => {
@@ -218,86 +234,10 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  // eslint-disable-next-line react-hooks/exhaustive-deps
  }, [myOrders.length, myRxThreads.length, phIdSafe]);
 
- /**
- * Stock moves that only the pharmacy is allowed to write.
- * The customer's decline and the courier's return are recorded on the order by
- * those accounts; commercePharmacies belongs to the pharmacy tenant, so the
- * pharmacy client is what writes the units back into shelf stock, once per order.
- */
- useEffect(() => {
- if (!ph) return;
- const now = Date.now();
- const needsReturnStock = (o: (typeof myOrders)[number]) =>
- !o.stockReturnAppliedAt && (o.items || []).some((it) => (it.returnedQty || 0) > 0);
- const needsDeclineStock = (o: (typeof myOrders)[number]) =>
- Boolean(o.deducted) && o.status === 'customer_declined'&& !o.stockRestoreAppliedAt;
-
- const returns = myOrders.filter(needsReturnStock);
- const declines = myOrders.filter(needsDeclineStock);
- if (returns.length === 0 && declines.length === 0) return;
-
- updateState((prev) => {
- const nextInvs = { ...prev.inventories };
- const phInv = { ...(nextInvs[ph.id] || {}) };
- const nextLedger = [...(prev.stockLedger[ph.id] || [])];
-
- let seq = 0;
- const addUnits = (
- medId: string,
- medName: string,
- unit: 'box'| 'strip'| 'tablet',
- qty: number,
- note: string,
- label = 'مرتجع'
- ) => {
- if (qty <= 0) return;
- seq += 1;
- const existing = phInv[medId] || { shelfUnits: 0, warehouseBoxes: 0, outOfStock: false };
- const tabs = unitsToBaseTablets(prev, ph.id, medId, unit, qty);
- phInv[medId] = { ...existing, shelfUnits: existing.shelfUnits + tabs, outOfStock: false };
- nextLedger.unshift({
- id: `mv-auto-${now}-${seq}-${medId}`,
- type: 'return',
- medName,
- delta: `+${qty} ${COMMERCE_UNIT_LABELS[unit]} (${label})`,
- note,
- time: 'الآن',
- });
- };
-
- returns.forEach((o) => {
- (o.items || []).forEach((it) => {
- if ((it.returnedQty || 0) > 0) {
- addUnits(it.medId, it.medName, it.unit, Number(it.returnedQty), `مرتجع طلب ${o.id}: ${o.returnNote || 'تسليم بمرتجع'}`);
- }
- });
- });
-
- declines.forEach((o) => {
- (o.items || []).forEach((it) => {
- if (it.availability !== 'unavailable'&& Number(it.qty) > 0) {
- addUnits(it.medId, it.medName, it.unit, Number(it.qty), `العميل رفض الطلب ${o.id} — رجع للمخزون`, 'رفض عميل');
- }
- });
- });
-
- nextInvs[ph.id] = phInv;
- const touchedReturns = new Set(returns.map((o) => o.id));
- const touchedDeclines = new Set(declines.map((o) => o.id));
-
- return {
- ...prev,
- inventories: nextInvs,
- stockLedger: { ...prev.stockLedger, [ph.id]: nextLedger },
- orders: prev.orders.map((o) => {
- if (touchedReturns.has(o.id)) return { ...o, stockReturnAppliedAt: now };
- if (touchedDeclines.has(o.id)) return { ...o, stockRestoreAppliedAt: now };
- return o;
- }),
- };
- });
- // eslint-disable-next-line react-hooks/exhaustive-deps
- }, [myOrders, ph]);
+ // Stock restoration (customer decline / courier return / failed server
+ // cancel-restore) is owned solely by usePharmacyStockCatchUp above, which
+ // plans from pharmacyStockRestore.ts. A second identical effect used to run
+ // here and double-restored every decline/return; do not re-add one.
 
  /**
  * The customer's phone and address live in their own document now, and the server only
@@ -403,47 +343,76 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  };
 
  /**
-  * Trusted acceptance: decisions + expectedItems snapshot go ONLY to the
-  * production trusted endpoint, which reprices, deducts stock exactly once
-  * and commits order+inventory atomically. No direct Firestore write and
-  * no fallback on error (production rules deny direct acceptance anyway);
-  * Firestore listeners bring the confirmed state back. Duplicate taps are
-  * blocked locally and are a server-side no-op.
+  * Transactional acceptance (Phase 3.3 Priority 1): the order status, the
+  * repriced lines and the inventory deduction commit in one Firestore
+  * transaction computed from the cloud documents, or not at all. Phase 3.6:
+  * when VITE_TRUSTED_ACCEPT_BASE_URL is set, the same decisions/expectedItems
+  * snapshot below goes to the trusted Worker instead (see
+  * acceptPharmacyOrderTransactionally), errors fail closed with no
+  * direct-write fallback, and the plan shape consumed here is identical.
+  * Insufficient stock rejects the whole acceptance with a clear error —
+  * it is never clamped to zero — and a duplicate tap cannot deduct twice.
   */
  const approveAndRevealOrder = async (orderId: string, mode: 'full' | 'partial' = 'full') => {
  if (acceptingOrderIdsRef.current.has(orderId)) return;
  const target = state.orders.find((o) => o.id === orderId);
- if (!target) { notify('الطلب ده مش ظاهر في القائمة الحالية، حدّث الصفحة وجرب تاني.'); return; }
+ if (!target) {
+ notifyError('الطلب ده مش ظاهر في القائمة الحالية، حدّث الصفحة وجرب تاني.');
+ return;
+ }
+ // Snapshot exactly what the pharmacist reviewed: the transaction validates
+ // the cloud order still carries these medicines, units and quantities.
  const expectedItems = (target.items || []).map((it) => ({ medId: it.medId, unit: it.unit, qty: it.qty }));
  const decisions = (target.items || []).map((it, idx) => {
  const key = `${it.medId}-${idx}`;
  const availability: OrderItemAvailability = mode === 'full' ? 'available' : getItemAvail(orderId, key, it.availability);
- const altName = (itemAltDrafts[orderId]?.[key] ?? it.alternativeName ?? '').trim();
- return { availability, alternativeName: availability === 'alternative' && altName ? altName : undefined };
+ const pick = itemAltPicks[orderId]?.[key];
+ const altCalc = pick ? computeUnitPricing(state, ph.id, pick.medId, pick.boxPrice || 50) : null;
+ const altUnitPrice = altCalc ? (it.unit === 'box' ? altCalc.boxPrice : it.unit === 'strip' ? altCalc.stripPrice : altCalc.tabletPrice) : 0;
+ return {
+ medId: it.medId,
+ availability,
+ ...(availability === 'alternative' && pick
+ ? { alternativeMedId: pick.medId, alternativeName: pick.name, alternative: { medId: pick.medId, name: pick.name, unitPrice: altUnitPrice } }
+ : {}),
+ };
  });
+ const missingAlt = decisions.findIndex((d) => d.availability === 'alternative' && !d.alternativeMedId);
+ if (mode === 'partial' && missingAlt >= 0) {
+ const message = `اختار البديل من الموسوعة لصنف «${target.items[missingAlt]?.medName || ''}» الأول — الاسم الحر لوحده ما ينفعش، والطلب ما اتقبلش.`;
+ setAcceptErrors((prev) => ({ ...prev, [orderId]: message }));
+ notifyError(message);
+ return;
+ }
  acceptingOrderIdsRef.current.add(orderId);
  setAcceptingOrderIds(new Set(acceptingOrderIdsRef.current));
- setAcceptErrors((prev) => { const next = { ...prev }; delete next[orderId]; return next; });
+ setAcceptErrors((prev) => {
+ const next = { ...prev };
+ delete next[orderId];
+ return next;
+ });
  try {
- const user = auth?.currentUser;
- if (!user) throw new Error('لازم تسجل دخولك الأول عشان تقبل الطلب، فالطلب ما اتقبلش ومفيش حاجة اتخصمت.');
- let idToken: string;
- try { idToken = await user.getIdToken(); }
- catch { throw new Error('تعذر تجهيز جلسة تسجيل الدخول لقبول الطلب، فالطلب ما اتقبلش ومفيش حاجة اتخصمت. جرّب تاني.'); }
- const result = await acceptOrderViaTrustedWorker({ orderId, idToken, mode, decisions, expectedItems });
- if (!result.ok || !result.status) {
- throw new Error(result.ok
- ? 'خدمة قبول الطلبات ردت من غير حالة واضحة، فمش هنأكد القبول من هنا. حدّث الصفحة وراجع حالة الطلب قبل أي محاولة تانية.'
- : result.message);
- }
- notify(result.already ? result.message
- : mode === 'partial' && result.status === 'awaiting_customer'
+ const plan = await acceptPharmacyOrderTransactionally({
+ orderId,
+ pharmacyId: ph.id,
+ mode,
+ decisions,
+ expectedItems,
+ });
+ notify(
+ plan.noop
+ ? plan.message
+ : mode === 'partial' && plan.remoteStatus === 'awaiting_customer'
  ? `تم تجهيز الأصناف المتوفرة وإرسال الطلب ${orderId} لموافقة العميل`
- : result.message);
+ : plan.message
+ );
  } catch (e) {
- const message = e instanceof Error && e.message ? e.message : 'قبول الطلب ما كملش ومفيش حاجة اتغيرت. جرّب تاني.';
+ const message =
+ e instanceof Error && e.message
+ ? e.message
+ : 'قبول الطلب ما كملش ومفيش حاجة اتغيرت. جرّب تاني.';
  setAcceptErrors((prev) => ({ ...prev, [orderId]: message }));
- notify(message);
+ notifyError(message);
  } finally {
  acceptingOrderIdsRef.current.delete(orderId);
  setAcceptingOrderIds(new Set(acceptingOrderIdsRef.current));
@@ -481,17 +450,26 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const rejectOrder = (orderId: string, reason: string) => {
  const cleanReason = reason.trim() || 'الدواء غير متوفر حالياً بالصيدلية';
  const now = Date.now();
+ const current = state.orders.find((o) => o.id === orderId);
+ // Rejecting is only for orders not yet accepted. A deducted order
+ // (awaiting_customer) rejected here would strand the deducted stock:
+ // no restore path covers status 'rejected'. That flow is cancel, which
+ // restores through the server endpoint / catch-up hook.
+ if (!current || !['pending', 'seen'].includes(current.status) || current.deducted) {
+ notifyError('الطلب ده اتقبل واتخصم مخزونه قبل كده، فما ينفعش يترفض من هنا — استخدم إلغاء الطلب عشان المخزون يرجع للرف.');
+ return;
+ }
  updateState((prev) => {
  const target = prev.orders.find((o) => o.id === orderId);
- if (!target) return prev;
+ if (!target || !['pending', 'seen'].includes(target.status) || target.deducted) return prev;
  const updatedItems = (target.items || []).map((it, idx) => {
  const key = `${it.medId}-${idx}`;
  const avail = getItemAvail(orderId, key, it.availability);
- const altName = (itemAltDrafts[orderId]?.[key] ?? it.alternativeName ?? '').trim();
+ const pick = itemAltPicks[orderId]?.[key];
  return {
  ...it,
  availability: avail,
- alternativeName: avail === 'alternative'&& altName ? altName : undefined,
+ alternativeName: avail === 'alternative'&& pick ? pick.name : undefined,
  };
  });
  const plainMsg = `نعتذر عن عدم إمكانية تنفيذ الطلب حالياً — السبب: ${cleanReason}`;
@@ -543,45 +521,53 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  * covers the case where the endpoint is unreachable.
  */
  const cancelAwaitingCustomerOrder = async (orderId: string) => {
- const now = Date.now();
- updateState((prev) => ({
- ...prev,
- orders: prev.orders.map((o) =>
- o.id === orderId && o.status === 'awaiting_customer'
- ? { ...o, status: 'cancelled', cancelledAt: now, cancelledBy: 'pharmacy', updatedAt: now }
- : o
- ),
- }));
+ const reason = (cancelReasonDrafts[orderId] || '').trim();
+ if (!reason) {
+ notifyError('اكتب سبب الإلغاء الأول — السبب بيظهر للعميل.');
+ return;
+ }
+ if (flowBusyOrderIds.has(orderId)) return;
+ setFlowBusyOrderIds((prev) => new Set(prev).add(orderId));
+ try {
+ // Server endpoint restores the deducted stock exactly once and stamps
+ // the reason; no direct status write, no silent fallback.
+ const result = await pharmacyCancelAwaitingOrder(orderId, reason);
+ if (result.ok) {
  setCancellingOrderId(null);
- // The endpoint reads the order from Firestore, so the status write has to land before it
- // looks. Retry while it still answers NOT_CANCELLED, and stop at any other answer.
- for (let attempt = 0; attempt < 4; attempt += 1) {
- const result = await requestServerStockReturnDetailed(orderId, 'cancel');
- if (result.applied) {
- notify(`تم إلغاء الطلب ${orderId} ورجع المخزون للرف على السيرفر`);
+ notify(result.message);
+ } else {
+ notifyError(result.message);
+ }
+ } finally {
+ setFlowBusyOrderIds((prev) => { const next = new Set(prev); next.delete(orderId); return next; });
+ }
+ };
+
+ /**
+ * Pharmacy confirms a return / customer-not-received: the server restocks
+ * the deducted fulfilled lines exactly once (cumulative delta) and stamps
+ * returnNote/reason for the customer. Works with or without a prior
+ * customer «لم يصلني الطلب» report.
+ */
+ const confirmPharmacyReturn = async (orderId: string) => {
+ const reason = (returnReasonDrafts[orderId] || '').trim();
+ if (!reason) {
+ notifyError('اكتب سبب المرتجع الأول — السبب بيظهر للعميل.');
  return;
  }
- if (result.already) {
- notify(`تم إلغاء الطلب ${orderId} — المخزون كان رجع للرف بالفعل`);
- return;
+ if (flowBusyOrderIds.has(orderId)) return;
+ setFlowBusyOrderIds((prev) => new Set(prev).add(orderId));
+ try {
+ const result = await pharmacyReturnOrder(orderId, reason);
+ if (result.ok) {
+ setReturningOrderId(null);
+ notify(result.message);
+ } else {
+ notifyError(result.message);
  }
- if (result.reason && result.reason !== 'NOT_CANCELLED') {
- notify(`تم إلغاء الطلب ${orderId} — مفيش مخزون اتخصم محتاج يرجع`);
- return;
+ } finally {
+ setFlowBusyOrderIds((prev) => { const next = new Set(prev); next.delete(orderId); return next; });
  }
- if (!result.ok) break;
- await new Promise((resolve) => setTimeout(resolve, 800));
- }
- // The endpoint could not run, so this order is now the on-open hook's job. The marker
- // is what lets the hook touch a cancelled order at all; without it the hook would race
- // the server call and could add the units twice.
- updateState((prev) => ({
- ...prev,
- orders: prev.orders.map((o) =>
- o.id === orderId && !o.stockRestoreAppliedAt ? { ...o, stockRestoreFailedAt: Date.now() } : o
- ),
- }));
- notify(`تم إلغاء الطلب ${orderId} — رجوع المخزون هيتطبق أول ما تفتح شاشة الصيدلية`);
  };
 
  const sendPrivateOrderMessage = (orderId: string) => {
@@ -642,38 +628,39 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const medId = hit.i;
  const medName = hit.a || hit.n;
  const now = Date.now();
+ let applied = false;
  updateState((prev) => {
  const nextInvs = { ...prev.inventories };
  const phInv = { ...(nextInvs[ph.id] || {}) };
  const nextLedger = [...(prev.stockLedger[ph.id] || [])];
  const cur = phInv[medId] || { shelfUnits: 0, warehouseBoxes: 0, outOfStock: false };
  const boxTabs = unitsToBaseTablets(prev, ph.id, medId, 'box', 1);
-
- if (barcodeMode === 'receive') {
- phInv[medId] = { ...cur, shelfUnits: (cur.shelfUnits || 0) + boxTabs, outOfStock: false };
+ // Applied in the entry's own stock model; a sale beyond stock returns
+ // null instead of clamping to zero with a false full-sale ledger row.
+ const updated = applyManualStockDeltaTabs(
+ cur as unknown as Record<string, unknown>,
+ barcodeMode === 'receive' ? boxTabs : -boxTabs,
+ boxTabs,
+ now
+ );
+ if (!updated) return prev;
+ applied = true;
+ phInv[medId] = updated as unknown as typeof cur;
  nextLedger.unshift({
- id: `mv-bc-in-${now}`,
- type: 'receive',
+ id: barcodeMode === 'receive' ? `mv-bc-in-${now}` : `mv-bc-out-${now}`,
+ type: barcodeMode === 'receive' ? 'receive' : 'offline',
  medName,
- delta: '+1 علبة (باركود)',
- note: `استلام سريع بالباركود ${code}`,
+ delta: barcodeMode === 'receive' ? '+1 علبة (باركود)' : '-1 علبة (كاشير باركود)',
+ note: barcodeMode === 'receive' ? `استلام سريع بالباركود ${code}` : `بيع نقدي سريع بالباركود ${code}`,
  time: 'الآن',
  });
- } else {
- const nextShelf = Math.max(0, (cur.shelfUnits || 0) - boxTabs);
- phInv[medId] = { ...cur, shelfUnits: nextShelf, outOfStock: nextShelf <= 0, lastSoldAt: now };
- nextLedger.unshift({
- id: `mv-bc-out-${now}`,
- type: 'offline',
- medName,
- delta: '-1 علبة (كاشير باركود)',
- note: `بيع نقدي سريع بالباركود ${code}`,
- time: 'الآن',
- });
- }
  nextInvs[ph.id] = phInv;
  return { ...prev, inventories: nextInvs, stockLedger: { ...prev.stockLedger, [ph.id]: nextLedger.slice(0, 120) } };
  });
+ if (!applied) {
+ notifyError(`المخزون مش كافي لبيع علبة من ${medName} — ما اتخصمش حاجة. حدّث الجرد أو استلم توريد الأول.`);
+ return;
+ }
  notify(barcodeMode === 'receive'? `تمت إضافة 1 علبة من ${medName} بالباركود`: `تم خصم 1 علبة (بيع كاشير) من ${medName}`);
  setBarcodeInput('');
  };
@@ -750,7 +737,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const st = inv[medId];
  const rule = rules[medId];
  const tabsPerBox = Math.max(1, (rule?.stripsPerBox || 2) * (rule?.tabsPerStrip || 10));
- existingBoxes[medId] = Math.round(((st?.shelfUnits || 0) / tabsPerBox) * 10) / 10;
+ existingBoxes[medId] = Math.round(stockEntryBoxes(st as unknown as Record<string, unknown>, tabsPerBox) * 10) / 10;
  existingPrices[medId] = Number(rule?.boxPrice || 0);
  });
  const plan = planSheetImport({
@@ -773,7 +760,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const rule = state.unitRules[ph.id]?.[med.i];
  const st = state.inventories[ph.id]?.[med.i];
  const tabsPerBox = Math.max(1, (rule?.stripsPerBox || 2) * (rule?.tabsPerStrip || 10));
- const oldBoxes = Math.round(((st?.shelfUnits || 0) / tabsPerBox) * 10) / 10;
+ const oldBoxes = Math.round(stockEntryBoxes(st as unknown as Record<string, unknown>, tabsPerBox) * 10) / 10;
  const oldPrice = Number(rule?.boxPrice || 0);
  setSheetImport((prev) =>
  prev
@@ -856,7 +843,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const cur = phInv[medId] || { shelfUnits: 0, warehouseBoxes: 0, outOfStock: false };
  const existingRule = phRules[medId];
  const tabsPerBox = Math.max(1, (existingRule?.stripsPerBox || 2) * (existingRule?.tabsPerStrip || 10));
- const oldBoxes = Math.round(((cur.shelfUnits || 0) / tabsPerBox) * 10) / 10;
+ const oldBoxes = Math.round(stockEntryBoxes(cur as unknown as Record<string, unknown>, tabsPerBox) * 10) / 10;
  const oldPrice = Number(existingRule?.boxPrice || 0);
  const newBoxes = Math.max(0, p.newBoxes);
 
@@ -875,9 +862,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  }
 
  phInv[medId] = {
- ...cur,
- shelfUnits: newBoxes * tabsPerBox,
- outOfStock: newBoxes <= 0,
+ ...(setStockEntryBoxes(cur as unknown as Record<string, unknown>, newBoxes, tabsPerBox) as unknown as typeof cur),
  expiryDate: p.row.expiryDate || cur.expiryDate,
  costPrice: p.row.costPrice > 0 ? p.row.costPrice : cur.costPrice,
  minShelfBoxes: p.row.minShelfBoxes || cur.minShelfBoxes || 5,
@@ -1038,7 +1023,18 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  )}
 
  {toast && (
- <div style={{ background: '#0D1F38', color: '#FFFFFF', borderRight: '4px solid #138866', padding: '10px 14px', borderRadius: '12px', fontSize: '0.82rem', fontWeight: 700 }}>
+ <div
+ role={toastIsError ? 'alert' : 'status'}
+ style={{
+ background: toastIsError ? '#7F1D1D' : '#0D1F38',
+ color: '#FFFFFF',
+ borderRight: `4px solid ${toastIsError ? '#FCA5A5' : '#138866'}`,
+ padding: '10px 14px',
+ borderRadius: '12px',
+ fontSize: '0.82rem',
+ fontWeight: 700,
+ }}
+ >
  {toast}
  </div>
  )}
@@ -1356,10 +1352,18 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  return st === 'unavailable'|| st === 'alternative';
  });
  const liveSummary = summarizeOrderLines(
- (o.items || []).map((it, idx) => ({
+ (o.items || []).map((it, idx) => {
+ const key = `${it.medId}-${idx}`;
+ const pick = itemAltPicks[o.id]?.[key];
+ const altCalc = pick ? computeUnitPricing(state, ph.id, pick.medId, pick.boxPrice || 50) : null;
+ return {
  ...it,
- availability: getItemAvail(o.id, `${it.medId}-${idx}`, it.availability),
- }))
+ availability: getItemAvail(o.id, key, it.availability),
+ alternative: pick && altCalc
+ ? { medId: pick.medId, name: pick.name, qty: it.qty, unit: it.unit, unitPrice: it.unit === 'box' ? altCalc.boxPrice : it.unit === 'strip' ? altCalc.stripPrice : altCalc.tabletPrice }
+ : it.alternative,
+ };
+ })
  );
  const confirmedSummary = summarizeOrderLines(o.items || []);
  const assignedCourier = myCouriers.find((c) => c.id === o.courierId) || null;
@@ -1517,15 +1521,81 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  </span>
  )}
  </div>
- {o.status === 'pending'&& curAvail === 'alternative'&& (
+ {o.status === 'pending'&& curAvail === 'alternative'&& (() => {
+ const pick = itemAltPicks[o.id]?.[itemKey];
+ const original = (allDbMeds || []).find((m) => m.i === it.medId);
+ const suggestions = !pick && curAlt.trim().length >= 2
+ ? getDawayaSearchSuggestions(allDbMeds || [], curAlt, 6).items.filter((m) => m.i !== it.medId)
+ : [];
+ const altUnitPriceOf = (medId: string, boxPrice: number) => {
+ const calc = computeUnitPricing(state, ph.id, medId, boxPrice || 50);
+ return it.unit === 'box' ? calc.boxPrice : it.unit === 'strip' ? calc.stripPrice : calc.tabletPrice;
+ };
+ const diffLabel = (altUnitPrice: number) => {
+ const diff = Math.round((altUnitPrice - Number(it.unitPrice || 0)) * Number(it.qty || 1) * 100) / 100;
+ return diff === 0 ? 'نفس السعر' : diff > 0 ? `أغلى بـ${diff} ج.م` : `أرخص بـ${Math.abs(diff)} ج.م`;
+ };
+ if (pick) {
+ const altUnitPrice = altUnitPriceOf(pick.medId, pick.boxPrice);
+ return (
+ <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', background: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: '8px', padding: '7px 10px', fontSize: '0.78rem' }}>
+ <strong style={{ color: '#92400E' }}>البديل: {pick.name}</strong>
+ <span style={{ color: '#92400E', fontWeight: 700 }}>
+ {altUnitPrice} ج.م/{COMMERCE_UNIT_LABELS[it.unit]} بدل {it.unitPrice} ج.م — {diffLabel(altUnitPrice)}
+ </span>
+ <span style={{ color: '#92400E', fontWeight: 700 }}>مش هيتخصم ولا يتحاسب غير لو العميل وافق</span>
+ <button
+ type="button"
+ onClick={() => setItemAltPicks((prev) => ({ ...prev, [o.id]: { ...(prev[o.id] || {}), [itemKey]: undefined as never } }))}
+ style={{ background: '#FFFFFF', color: '#B91C1C', border: '1px solid #FCA5A5', borderRadius: '7px', padding: '3px 10px', fontSize: '0.72rem', fontWeight: 800, cursor: 'pointer' }}
+ >
+ تغيير
+ </button>
+ </div>
+ );
+ }
+ return (
+ <div style={{ display: 'grid', gap: '6px' }}>
  <input
  type="text"
  value={curAlt}
  onChange={(e) => setItemAlt(o.id, itemKey, e.target.value)}
- placeholder="اكتب اسم البديل المقترح للمريض..."
- style={{ border: '1px solid #F59E0B', borderRadius: '8px', padding: '6px 10px', fontSize: '0.78rem', background: '#FFFFFF'}}
+ placeholder="ابحث في الموسوعة عن البديل بالاسم أو المادة الفعالة..."
+ style={{ border: '1px solid #F59E0B', borderRadius: '8px', padding: '6px 10px', fontSize: '0.78rem', background: '#FFFFFF' }}
  />
+ {suggestions.map((m) => {
+ const altUnitPrice = altUnitPriceOf(m.i, Number(m.p) || 50);
+ const sameIngredient = Boolean(original?.g && m.g
+ && original.g.trim().toLowerCase() === m.g.trim().toLowerCase());
+ return (
+ <button
+ key={m.i}
+ type="button"
+ onClick={() => {
+ setItemAltPicks((prev) => ({
+ ...prev,
+ [o.id]: { ...(prev[o.id] || {}), [itemKey]: { medId: m.i, name: m.a || m.n, boxPrice: Number(m.p) || 50, ingredient: m.g || '' } },
+ }));
+ setItemAlt(o.id, itemKey, m.a || m.n);
+ }}
+ style={{ textAlign: 'start', background: '#FFFFFF', border: '1px solid #FDE68A', borderRadius: '8px', padding: '7px 10px', fontSize: '0.78rem', cursor: 'pointer', display: 'grid', gap: '2px' }}
+ >
+ <strong style={{ color: '#0D1F38' }}>{m.a || m.n}</strong>
+ <span style={{ color: '#92400E', fontWeight: 700 }}>
+ {m.g ? `المادة الفعالة: ${m.g}${sameIngredient ? ' — نفس مادة الأصلي' : ''} • ` : ''}
+ {altUnitPrice} ج.م/{COMMERCE_UNIT_LABELS[it.unit]} بدل {it.unitPrice} ج.م — {diffLabel(altUnitPrice)}
+ </span>
+ </button>
+ );
+ })}
+ {curAlt.trim().length >= 2 && suggestions.length === 0 && (
+ <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#92400E' }}>
+ مفيش نتائج في الموسوعة للبحث ده — جرّب الاسم أو المادة الفعالة.
+ </div>
  )}
+ </div>
+ );
+ })()}
  </div>
  );
  })}
@@ -1579,9 +1649,18 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  المخزون اللي اتخصم وقت التجهيز بيرجع للرف على السيرفر، حتى لو محدش فاتح التطبيق بعد كده.
  </div>
  {cancellingOrderId === o.id ? (
+ <div style={{ display: 'grid', gap: '6px'}}>
+ <input
+ type="text"
+ value={cancelReasonDrafts[o.id] || ''}
+ onChange={(e) => setCancelReasonDrafts((prev) => ({ ...prev, [o.id]: e.target.value }))}
+ placeholder="سبب الإلغاء (بيظهر للعميل)..."
+ style={{ border: '1px solid #FCA5A5', borderRadius: '8px', padding: '7px 10px', fontSize: '0.78rem', background: '#FFFFFF' }}
+ />
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center'}}>
  <button
  type="button"
+ disabled={flowBusyOrderIds.has(o.id)}
  onClick={() => void cancelAwaitingCustomerOrder(o.id)}
  style={{ background: '#DC2626', color: '#FFFFFF', border: 'none', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer'}}
  >
@@ -1594,6 +1673,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  >
  رجوع
  </button>
+ </div>
  </div>
  ) : (
  <button
@@ -1610,6 +1690,59 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  {o.customerApproval === 'approved'&& o.status !== 'awaiting_customer'&& (
  <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#ECFDF5', color: '#065F46', border: '1px solid #A7F3D0'}}>
  العميل وافق على المتوفر — جاهز للتسليم للمندوب.
+ </div>
+ )}
+
+ {o.returnRequest?.state === 'pending'&& (
+ <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#FFF7ED', color: '#9A3412', border: '1px solid #FDBA74'}}>
+ العميل بلّغ إن الطلب ما وصلوش: {o.returnRequest.reason} — راجع وسجّل المرتجع لو الطلب فعلًا ما اتسلمش.
+ </div>
+ )}
+
+ {['ready', 'partial_ready', 'picked_up', 'delivered', 'partial_return'].includes(o.status) && (
+ <div style={{ border: '1px solid #E9D5FF', background: '#FAF5FF', borderRadius: '10px', padding: '10px', display: 'grid', gap: '8px'}}>
+ <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#6B21A8'}}>
+ مرتجع / العميل لم يستلم
+ </div>
+ <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#581C87'}}>
+ تسجيل المرتجع بيرجّع الأصناف المخصومة للرف على السيرفر مرة واحدة، والسبب بيظهر للعميل.
+ </div>
+ {returningOrderId === o.id ? (
+ <div style={{ display: 'grid', gap: '6px'}}>
+ <input
+ type="text"
+ value={returnReasonDrafts[o.id] || ''}
+ onChange={(e) => setReturnReasonDrafts((prev) => ({ ...prev, [o.id]: e.target.value }))}
+ placeholder="سبب المرتجع (بيظهر للعميل)..."
+ style={{ border: '1px solid #D8B4FE', borderRadius: '8px', padding: '7px 10px', fontSize: '0.78rem', background: '#FFFFFF' }}
+ />
+ <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
+ <button
+ type="button"
+ disabled={flowBusyOrderIds.has(o.id)}
+ onClick={() => void confirmPharmacyReturn(o.id)}
+ style={{ background: '#7C3AED', color: '#FFFFFF', border: 'none', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer' }}
+ >
+ تأكيد المرتجع ورجوع المخزون
+ </button>
+ <button
+ type="button"
+ onClick={() => setReturningOrderId(null)}
+ style={{ background: '#FFFFFF', color: '#334155', border: '1px solid #CBD5E1', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer' }}
+ >
+ رجوع
+ </button>
+ </div>
+ </div>
+ ) : (
+ <button
+ type="button"
+ onClick={() => setReturningOrderId(o.id)}
+ style={{ justifySelf: 'start', background: '#F3E8FF', color: '#6B21A8', border: '1.5px solid #D8B4FE', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer' }}
+ >
+ مرتجع / العميل لم يستلم
+ </button>
+ )}
  </div>
  )}
 
@@ -1755,28 +1888,30 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  </div>
  )}
 
- {acceptErrors[o.id] && (
- <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#FEF2F2', color: '#991B1B', border: '1px solid #FECACA'}}>
- {acceptErrors[o.id]}
- </div>
- )}
-
  {/* Multi-Response Action Buttons */}
  {o.status === 'pending'&& (
  <div style={{ display: 'grid', gap: '8px'}}>
+ {acceptErrors[o.id] && (
+ <div
+ role="alert"
+ style={{ background: '#FEF2F2', color: '#991B1B', border: '1px solid #FECACA', borderRadius: '10px', padding: '10px 12px', fontSize: '0.8rem', fontWeight: 800 }}
+ >
+ {acceptErrors[o.id]}
+ </div>
+ )}
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px'}}>
  <button
  type="button"
  disabled={acceptingOrderIds.has(o.id)}
- onClick={() => approveAndRevealOrder(o.id, 'full')}
- style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer'}}
+ onClick={() => void approveAndRevealOrder(o.id, 'full')}
+ style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: acceptingOrderIds.has(o.id) ? 'wait' : 'pointer', opacity: acceptingOrderIds.has(o.id) ? 0.65 : 1 }}
  >
- <Icon name="check"size={15} style={{ verticalAlign: "-0.15em"}} /> {acceptingOrderIds.has(o.id) ? 'بيتنفذ…' : 'تأكيد وتجهيز الطلب بالكامل'}
+ <Icon name="check"size={15} style={{ verticalAlign: "-0.15em"}} /> {acceptingOrderIds.has(o.id) ? 'جاري التأكيد وخصم المخزون…' : 'تأكيد وتجهيز الطلب بالكامل'}
  </button>
  <button
  type="button"
  disabled={acceptingOrderIds.has(o.id)}
- onClick={() => approveAndRevealOrder(o.id, 'partial')}
+ onClick={() => void approveAndRevealOrder(o.id, 'partial')}
  style={{
  background: hasUnavailableOrAlt ? '#D97706': '#FFFBEB',
  color: hasUnavailableOrAlt ? '#FFFFFF': '#92400E',
@@ -1785,10 +1920,11 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  padding: '9px 14px',
  fontWeight: 800,
  fontSize: '0.8rem',
- cursor: 'pointer',
+ cursor: acceptingOrderIds.has(o.id) ? 'wait' : 'pointer',
+ opacity: acceptingOrderIds.has(o.id) ? 0.65 : 1,
  }}
  >
- {acceptingOrderIds.has(o.id) ? 'بيتنفذ…' : 'تجهيز المتوفر فقط (إبلاغ بالنواقص)'}
+ {acceptingOrderIds.has(o.id) ? 'جاري التأكيد وخصم المخزون…' : 'تجهيز المتوفر فقط (إبلاغ بالنواقص)'}
  </button>
  <button
  type="button"
@@ -1947,6 +2083,16 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  {o.returnNote && (
  <span style={{ flexBasis: '100%', color: '#6B21A8', fontWeight: 700 }}>
  مرتجع رجع للمخزون: {o.returnNote}
+ </span>
+ )}
+ {o.status === 'rejected'&& o.rejectionReason && (
+ <span style={{ flexBasis: '100%', color: '#991B1B', fontWeight: 700 }}>
+ سبب الاعتذار: {o.rejectionReason}
+ </span>
+ )}
+ {o.status === 'cancelled'&& (o.cancelReason || o.rejectionReason) && (
+ <span style={{ flexBasis: '100%', color: '#334155', fontWeight: 700 }}>
+ سبب الإلغاء: {o.cancelReason || o.rejectionReason}
  </span>
  )}
  </div>
@@ -2185,14 +2331,23 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  disabled={!selectedMedId}
  onClick={() => {
  if (!selectedMedId) return;
- const qty = Math.max(1, Number(receiveQty) || 1);
+ const qty = Number(receiveQty);
+ if (!Number.isFinite(qty) || qty <= 0) { notifyError('اكتب كمية توريد أكبر من صفر — ما اتسجلش حاجة.'); return; }
  updateState((prev) => {
  const c = computeUnitPricing(prev, ph.id, selectedMedId, selectedMedPrice);
  const cur = prev.inventories[ph.id]?.[selectedMedId] || { shelfUnits: 0, warehouseBoxes: 0, outOfStock: false };
- const updated = receiveDest === 'shelf'? { ...cur, shelfUnits: cur.shelfUnits + qty * c.totalTabs, outOfStock: false } : { ...cur, warehouseBoxes: cur.warehouseBoxes + qty, outOfStock: false };
+ // App-managed entries balance in boxes wherever the receipt lands;
+ // main entries keep shelf (tablets) and warehouse (boxes) separate.
+ const isApp = 'boxPrice' in cur || 'medName' in cur || 'barcode' in cur || 'rxOnly' in cur;
+ const updated = isApp
+ ? applyManualStockDeltaTabs(cur as unknown as Record<string, unknown>, qty * c.totalTabs, c.totalTabs)
+ : receiveDest === 'shelf'
+ ? applyManualStockDeltaTabs(cur as unknown as Record<string, unknown>, qty * c.totalTabs, c.totalTabs)
+ : { ...cur, warehouseBoxes: (cur.warehouseBoxes || 0) + qty, outOfStock: false };
+ if (!updated) return prev;
  return {
  ...prev,
- inventories: { ...prev.inventories, [ph.id]: { ...(prev.inventories[ph.id] || {}), [selectedMedId]: updated } },
+ inventories: { ...prev.inventories, [ph.id]: { ...(prev.inventories[ph.id] || {}), [selectedMedId]: updated as unknown as typeof cur } },
  stockLedger: {
  ...prev.stockLedger,
  [ph.id]: [{ id: `mv-in-${Date.now()}`, type: 'receive', medName: selectedMedName, delta: `+${qty} علبة`, note: 'توريد جديد', time: 'الآن'}, ...(prev.stockLedger[ph.id] || [])],
@@ -2214,19 +2369,28 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  disabled={!selectedMedId}
  onClick={() => {
  if (!selectedMedId) return;
- const qty = Math.max(1, Number(offlineQty) || 1);
+ const qty = Number(offlineQty);
+ if (!Number.isFinite(qty) || qty <= 0) { notifyError('اكتب كمية بيع أكبر من صفر — ما اتخصمش حاجة.'); return; }
+ let applied = false;
  updateState((prev) => {
  const tabs = unitsToBaseTablets(prev, ph.id, selectedMedId, 'strip', qty);
+ const boxTabs = unitsToBaseTablets(prev, ph.id, selectedMedId, 'box', 1);
  const cur = prev.inventories[ph.id]?.[selectedMedId] || { shelfUnits: 0, warehouseBoxes: 0, outOfStock: false };
+ // No clamp: selling more strips than the shelf holds is blocked with
+ // no ledger row, instead of silently landing on zero.
+ const updated = applyManualStockDeltaTabs(cur as unknown as Record<string, unknown>, -tabs, boxTabs, Date.now());
+ if (!updated) return prev;
+ applied = true;
  return {
  ...prev,
- inventories: { ...prev.inventories, [ph.id]: { ...(prev.inventories[ph.id] || {}), [selectedMedId]: { ...cur, shelfUnits: Math.max(0, cur.shelfUnits - tabs) } } },
+ inventories: { ...prev.inventories, [ph.id]: { ...(prev.inventories[ph.id] || {}), [selectedMedId]: updated as unknown as typeof cur } },
  stockLedger: {
  ...prev.stockLedger,
  [ph.id]: [{ id: `mv-off-${Date.now()}`, type: 'offline', medName: selectedMedName, delta: `-${qty} شريط`, note: 'بيع أوفلاين (كاشير)', time: 'الآن'}, ...(prev.stockLedger[ph.id] || [])],
  },
  };
  });
+ if (!applied) { notifyError(`المخزون مش كافي لبيع ${qty} شريط من ${selectedMedName} — ما اتخصمش حاجة.`); return; }
  notify(`تم خصم ${qty} شريط (بيع أوفلاين)`);
  }}
  style={{ flex: 1, background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px', fontWeight: 800, fontSize: '0.78rem', cursor: selectedMedId ? 'pointer': 'not-allowed', opacity: selectedMedId ? 1 : 0.5 }}
@@ -2262,13 +2426,16 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  <button
  type="button"
  onClick={() =>
- updateState((prev) => ({
+ updateState((prev) => {
+ const curInv = prev.inventories[ph.id]?.[medId] || inv;
+ return {
  ...prev,
  inventories: {
  ...prev.inventories,
- [ph.id]: { ...(prev.inventories[ph.id] || {}), [medId]: { ...inv, outOfStock: !inv.outOfStock } },
+ [ph.id]: { ...(prev.inventories[ph.id] || {}), [medId]: { ...curInv, outOfStock: !curInv.outOfStock } },
  },
- }))
+ };
+ })
  }
  style={{ border: 'none', borderRadius: '8px', padding: '5px 10px', fontWeight: 800, fontSize: '0.74rem', cursor: 'pointer', background: inv.outOfStock ? '#FFE4E6': '#ECFDF5', color: inv.outOfStock ? '#9F1239': '#065F46'}}
  >

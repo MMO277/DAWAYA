@@ -29,7 +29,8 @@ import {
  useDawayaCommerce,
  splitOrdersByArchive,
  summarizeOrderLines,
- requestServerStockReturn,
+ customerDecisionOrder,
+ reportOrderNotReceived,
 } from './dawayaCommerceStore';
 import { requestNotificationPermission } from './dawayaNotifications';
 import DawayaCommerceAlerts from './DawayaCommerceAlerts';
@@ -116,6 +117,35 @@ export default function DawayaUnifiedCommerceHub() {
  const [promoInput, setPromoInput] = useState('');
  const [appliedCode, setAppliedCode] = useState('');
  const [orderChatDrafts, setOrderChatDrafts] = useState<Record<string, string>>({});
+ const [flowBusyOrderIds, setFlowBusyOrderIds] = useState<Set<string>>(new Set());
+ const [notReceivedOrderId, setNotReceivedOrderId] = useState<string | null>(null);
+ const [notReceivedReasonDrafts, setNotReceivedReasonDrafts] = useState<Record<string, string>>({});
+
+ // Trusted order-flow actions: server endpoint only, no direct status
+ // write and no silent fallback; listeners bring the committed state back.
+ const runCustomerDecision = async (orderId: string, decision: 'approve' | 'decline') => {
+ if (flowBusyOrderIds.has(orderId)) return;
+ setFlowBusyOrderIds((prev) => new Set(prev).add(orderId));
+ try {
+ const result = await customerDecisionOrder(orderId, decision);
+ notify(result.message);
+ } finally {
+ setFlowBusyOrderIds((prev) => { const next = new Set(prev); next.delete(orderId); return next; });
+ }
+ };
+ const runNotReceived = async (orderId: string) => {
+ const reason = (notReceivedReasonDrafts[orderId] || '').trim();
+ if (!reason) { notify('اكتب سبب إن الطلب ما وصلكش الأول.'); return; }
+ if (flowBusyOrderIds.has(orderId)) return;
+ setFlowBusyOrderIds((prev) => new Set(prev).add(orderId));
+ try {
+ const result = await reportOrderNotReceived(orderId, reason);
+ if (result.ok) setNotReceivedOrderId(null);
+ notify(result.message);
+ } finally {
+ setFlowBusyOrderIds((prev) => { const next = new Set(prev); next.delete(orderId); return next; });
+ }
+ };
  const { active: activeOrders, archived: archivedOrders } = splitOrdersByArchive(state.orders || []);
  const [rxChatDraft, setRxChatDraft] = useState('');
  const [rxUploadPreview, setRxUploadPreview] = useState<string>('');
@@ -1499,7 +1529,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  {avail === 'unavailable'
  ? 'غير متوفر بالصيدلية'
  : avail === 'alternative'
- ? `⇄ بديل مقترح${i.alternativeName ? `: ${i.alternativeName}`: ''}`
+ ? `⇄ بديل مقترح${i.alternativeName ? `: ${i.alternativeName}`: ''}${i.alternative ? ` — ${i.alternative.unitPrice} ج.م بدل ${i.unitPrice} ج.م (${Math.round((i.alternative.unitPrice - i.unitPrice) * i.qty * 100) / 100 >= 0 ? '+' : ''}${Math.round((i.alternative.unitPrice - i.unitPrice) * i.qty * 100) / 100} ج.م)` : ''}`
  : ord.status === 'pending'
  ? 'بانتظار التأكيد'
  : 'متوفر'}
@@ -1544,49 +1574,30 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  الصيدلية جهّزت المتوفر — محتاجين موافقتك
  </div>
  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#92400E'}}>
- الإجمالي بعد خصم النواقص: {ord.collectedCash} ج.م
- {sum.deduction > 0 ? `— اتخصم ${sum.deduction} ج.م من ${sum.gross} ج.م`: ''}
+ الإجمالي المؤقت لو وافقت: {ord.totalsProvisional ? (ord.provisionalTotal ?? ord.collectedCash) : ord.collectedCash} ج.م
+ {sum.alternativeCount > 0 ? `— منه بدائل بـ${sum.alternativeSubtotal} ج.م لسه ما اتحاسبتش ولا اتخصمت من مخزون الصيدلية، وخصمها وحسابها بيحصل بس لو وافقت` : ''}
+ {sum.deduction > 0 ? `— اتخصم ${sum.deduction} ج.م من ${sum.gross} ج.م عشان النواقص` : ''}
  </div>
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px'}}>
  <button
  type="button"
- onClick={() => {
- const now = Date.now();
- updateState((prev) => ({
- ...prev,
- orders: prev.orders.map((o) =>
- o.id === ord.id
- ? { ...o, status: 'partial_ready', customerApproval: 'approved', customerDecidedAt: now, updatedAt: now }
- : o
- ),
- }));
- }}
- style={{ flex: 1, minWidth: '140px', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer'}}
+ disabled={flowBusyOrderIds.has(ord.id)}
+ onClick={() => void runCustomerDecision(ord.id, 'approve')}
+ style={{ flex: 1, minWidth: '140px', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer', opacity: flowBusyOrderIds.has(ord.id) ? 0.65 : 1 }}
  >
- <Icon name="check"size={15} style={{ verticalAlign: "-0.15em"}} /> موافق على الطلب
+ <Icon name="check"size={15} style={{ verticalAlign: "-0.15em"}} /> {flowBusyOrderIds.has(ord.id) ? 'جاري التسجيل…' : 'موافق على الطلب'}
  </button>
  <button
  type="button"
- onClick={() => {
- const now = Date.now();
- updateState((prev) => ({
- ...prev,
- orders: prev.orders.map((o) =>
- o.id === ord.id
- ? { ...o, status: 'customer_declined', customerApproval: 'declined', customerDecidedAt: now, updatedAt: now }
- : o
- ),
- }));
- // The pharmacy may be shut: ask the server to put the units back.
- void requestServerStockReturn(ord.id, 'cancel');
- }}
- style={{ flex: 1, minWidth: '140px', background: '#FEF2F2', color: '#B91C1C', border: '1.5px solid #FCA5A5', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer'}}
+ disabled={flowBusyOrderIds.has(ord.id)}
+ onClick={() => void runCustomerDecision(ord.id, 'decline')}
+ style={{ flex: 1, minWidth: '140px', background: '#FEF2F2', color: '#B91C1C', border: '1.5px solid #FCA5A5', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer', opacity: flowBusyOrderIds.has(ord.id) ? 0.65 : 1 }}
  >
  رفض الطلب
  </button>
  </div>
  <div style={{ fontSize: '0.74rem', color: '#92400E', fontWeight: 700 }}>
- لو رفضت، الطلب بيتقفل والمخزون بيرجع للصيدلية تلقائيًا.
+ لو رفضت، الطلب بيتقفل والمخزون بيرجع للصيدلية تلقائيًا على السيرفر.
  </div>
  </div>
  );
@@ -1595,6 +1606,70 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  {ord.status === 'rejected'&& ord.rejectionReason && (
  <div style={{ fontSize: '0.82rem', fontWeight: 800, padding: '10px 12px', borderRadius: '12px', background: '#FEF2F2', color: '#991B1B', border: '1px solid #FECACA'}}>
  سبب اعتذار الصيدلية: {ord.rejectionReason}
+ </div>
+ )}
+
+ {ord.status === 'cancelled'&& (ord.cancelReason || ord.rejectionReason) && (
+ <div style={{ fontSize: '0.82rem', fontWeight: 800, padding: '10px 12px', borderRadius: '12px', background: '#F1F5F9', color: '#334155', border: '1px solid #CBD5E1'}}>
+ سبب إلغاء الصيدلية للطلب: {ord.cancelReason || ord.rejectionReason}
+ </div>
+ )}
+
+ {(ord.status === 'returned' || ord.status === 'partial_return') && (ord.returnNote || ord.returnReason) && (
+ <div style={{ fontSize: '0.82rem', fontWeight: 800, padding: '10px 12px', borderRadius: '12px', background: '#F3E8FF', color: '#6B21A8', border: '1px solid #E9D5FF'}}>
+ مرتجع: {ord.returnNote || ord.returnReason}
+ {ord.returnedAt ? ` — اتسجل ${new Date(ord.returnedAt).toLocaleString('ar-EG')}` : ''}
+ </div>
+ )}
+
+ {ord.returnRequest?.state === 'pending'&& (
+ <div style={{ fontSize: '0.82rem', fontWeight: 800, padding: '10px 12px', borderRadius: '12px', background: '#FFF7ED', color: '#9A3412', border: '1px solid #FDBA74'}}>
+ بلاغك إن الطلب ما وصلكش متسجل والصيدلية بتراجعه: {ord.returnRequest.reason}
+ </div>
+ )}
+
+ {['ready', 'partial_ready', 'picked_up', 'delivered'].includes(ord.status)
+ && ord.returnRequest?.state !== 'pending' && (
+ <div style={{ border: '1px solid #FDBA74', background: '#FFF7ED', borderRadius: '12px', padding: '12px', display: 'grid', gap: '8px'}}>
+ <div style={{ fontSize: '0.82rem', fontWeight: 900, color: '#9A3412'}}>
+ الطلب ما وصلكش؟
+ </div>
+ {notReceivedOrderId === ord.id ? (
+ <div style={{ display: 'grid', gap: '6px'}}>
+ <input
+ type="text"
+ value={notReceivedReasonDrafts[ord.id] || ''}
+ onChange={(e) => setNotReceivedReasonDrafts((prev) => ({ ...prev, [ord.id]: e.target.value }))}
+ placeholder="اكتب السبب (مثال: المندوب ما جاش / اتسجل تسليم وأنا ما استلمتش)..."
+ style={{ border: '1px solid #FDBA74', borderRadius: '8px', padding: '8px 10px', fontSize: '0.8rem', background: '#FFFFFF' }}
+ />
+ <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
+ <button
+ type="button"
+ disabled={flowBusyOrderIds.has(ord.id)}
+ onClick={() => void runNotReceived(ord.id)}
+ style={{ background: '#EA580C', color: '#FFFFFF', border: 'none', borderRadius: '9px', padding: '8px 16px', fontSize: '0.8rem', fontWeight: 900, cursor: 'pointer' }}
+ >
+ تأكيد: لم يصلني الطلب
+ </button>
+ <button
+ type="button"
+ onClick={() => setNotReceivedOrderId(null)}
+ style={{ background: '#FFFFFF', color: '#334155', border: '1px solid #CBD5E1', borderRadius: '9px', padding: '8px 16px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer' }}
+ >
+ رجوع
+ </button>
+ </div>
+ </div>
+ ) : (
+ <button
+ type="button"
+ onClick={() => setNotReceivedOrderId(ord.id)}
+ style={{ justifySelf: 'start', background: '#FFFFFF', color: '#9A3412', border: '1.5px solid #FDBA74', borderRadius: '9px', padding: '8px 16px', fontSize: '0.8rem', fontWeight: 900, cursor: 'pointer' }}
+ >
+ لم يصلني الطلب
+ </button>
+ )}
  </div>
  )}
 
@@ -1775,12 +1850,26 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <summary style={{ cursor: 'pointer', fontWeight: 900, fontSize: '0.86rem', color: '#334155'}}> أرشيف الطلبات ({archivedOrders.length})</summary>
  <div style={{ display: 'grid', gap: '8px', marginTop: '10px'}}>
  {archivedOrders.map((ord) => (
- <div key={ord.id} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '9px 12px', fontSize: '0.78rem', color: '#475569'}}>
+ <div key={ord.id} style={{ display: 'grid', gap: '4px', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '9px 12px', fontSize: '0.78rem', color: '#475569'}}>
+ <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px' }}>
  <span style={{ fontWeight: 800, color: '#0D1F38'}}>{ord.pharmacyName}</span>
  <span>({ord.id})</span>
  <span>{ord.collectedCash} ج.م</span>
  <span>{(STATUS_BADGE[ord.status] || STATUS_BADGE.pending).label}</span>
  <span>{ord.archivedAt ? new Date(ord.archivedAt).toLocaleDateString('ar-EG') : ord.time}</span>
+ </div>
+ {ord.status === 'rejected'&& ord.rejectionReason && (
+ <div style={{ fontWeight: 800, color: '#991B1B'}}>سبب اعتذار الصيدلية: {ord.rejectionReason}</div>
+ )}
+ {ord.status === 'cancelled'&& (ord.cancelReason || ord.rejectionReason) && (
+ <div style={{ fontWeight: 800, color: '#334155'}}>سبب الإلغاء: {ord.cancelReason || ord.rejectionReason}</div>
+ )}
+ {(ord.status === 'returned' || ord.status === 'partial_return') && (ord.returnNote || ord.returnReason) && (
+ <div style={{ fontWeight: 800, color: '#6B21A8'}}>
+ مرتجع: {ord.returnNote || ord.returnReason}
+ {ord.returnedAt ? ` — ${new Date(ord.returnedAt).toLocaleDateString('ar-EG')}` : ''}
+ </div>
+ )}
  </div>
  ))}
  </div>

@@ -1,0 +1,739 @@
+/**
+ * Trusted order-flow endpoints (Cloudflare Pages Functions, shared core).
+ *
+ *   POST /api/orders/:orderId/customer-decision   { decision: 'approve'|'decline' }
+ *   POST /api/orders/:orderId/not-received        { reason }
+ *   POST /api/pharmacy/orders/:orderId/return     { reason }
+ *   POST /api/pharmacy/orders/:orderId/cancel     { reason }
+ *
+ * Same trust model as the trusted accept endpoint: fail-closed env
+ * allow-list (FIREBASE_PROJECT_ID must be a known Dawaya project AND match
+ * the service account), caller identity from their own Firebase ID token,
+ * authorization from Firestore data read with the service account, and
+ * NOTHING about money/quantities/stock is ever taken from the request
+ * body — bodies carry only a decision or a reason, unknown fields are
+ * rejected. Owner/admin alone can do none of these: customer actions need
+ * the order's own patient, pharmacy actions need an authorized member of
+ * the order's assigned pharmacy.
+ *
+ * Stock moves exactly once: order patch + pharmacy private doc commit in
+ * one Firestore REST :commit with updateTime preconditions (bounded
+ * replan on conflict), deterministic ledger ids per order+medicine+kind,
+ * and stamp fields (stockRestoreAppliedAt / stockReturnAppliedAt) guard
+ * every restore. Duplicate calls are already-no-ops, never double moves.
+ *
+ * Alternative lines (snapshot written by the accept endpoint) are NOT
+ * deducted or charged at accept time; approving deducts them here,
+ * declining/cancelling restores only the available lines that were.
+ */
+const ALLOWED_PROJECTS = new Set(['dawaya-staging-962ea', 'dawaya-343f8']);
+const ALLOWED_ORIGINS = new Set([
+  'https://dawaya.online', 'https://www.dawaya.online', 'https://dawaya.pages.dev',
+  'https://dawaya-pharmacy.pages.dev', 'https://localhost', 'capacitor://localhost',
+]);
+const LOCAL_DEV_ORIGINS = new Set(['http://localhost', 'http://localhost:5173']);
+const JWK_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+const PHARMACY_ROLES = new Set(['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'employee', 'pharmacy_employee']);
+const MAX_BODY = 4096, LEDGER_CAP = 60;
+let jwksCache = { at: 0, keys: null };
+let tokenCache = { token: '', expiresAt: 0, project: '', email: '' };
+const rateBuckets = new Map();
+
+export class OrderFlowError extends Error {
+  constructor(code, status, message) { super(message); this.code = code; this.status = status; }
+}
+const err = (code, status, msg) => new OrderFlowError(code, status, msg);
+const isMap = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+const round2 = (n) => Math.round(n * 100) / 100;
+const round3 = (n) => Math.round(n * 1000) / 1000;
+const UNIT_LABEL = { box: 'علبة', strip: 'شريط', tablet: 'حباية' };
+
+export function isAllowedOrigin(origin, env = {}) {
+  if (!origin) return false;
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  if (LOCAL_DEV_ORIGINS.has(origin))
+    return env.ACCEPT_ALLOW_LOCALHOST_ORIGINS === 'true'
+      || String(env.FIREBASE_PROJECT_ID || '').trim() === 'dawaya-staging-962ea';
+  return false;
+}
+
+/* ---------- ingredient comparison (shared with the accept endpoint) ---------- */
+/** Normalized ingredient set: "Paracetamol + Caffeine" -> "caffeine+paracetamol". */
+export function normalizeIngredient(raw) {
+  const parts = String(raw || '').toLowerCase()
+    .split('+').map((p) => p.replace(/[^a-z0-9\u0600-\u06FF]+/g, ' ').trim().replace(/\s+/g, ' '))
+    .filter(Boolean);
+  return [...new Set(parts)].sort().join('+');
+}
+/** True/false when both sides are known; null when either is unknown. */
+export function ingredientsMatch(a, b) {
+  const na = normalizeIngredient(a), nb = normalizeIngredient(b);
+  if (!na || !nb) return null;
+  return na === nb;
+}
+
+/* ---------- Firestore REST value codec ---------- */
+export function decodeValue(v) {
+  if (!v || typeof v !== 'object') return null;
+  if ('stringValue' in v) return v.stringValue;
+  if ('integerValue' in v) return Number(v.integerValue);
+  if ('doubleValue' in v) return Number(v.doubleValue);
+  if ('booleanValue' in v) return v.booleanValue === true;
+  if ('nullValue' in v) return null;
+  if ('timestampValue' in v) return v.timestampValue;
+  if ('arrayValue' in v) return (v.arrayValue.values || []).map(decodeValue);
+  if ('mapValue' in v) return decodeFields(v.mapValue.fields || {});
+  return null;
+}
+export function decodeFields(fields) {
+  const out = {};
+  for (const [k, v] of Object.entries(fields || {})) out[k] = decodeValue(v);
+  return out;
+}
+export function encodeValue(v) {
+  if (v === null || v === undefined) return { nullValue: null };
+  if (typeof v === 'boolean') return { booleanValue: v };
+  if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+  if (typeof v === 'string') return { stringValue: v };
+  if (Array.isArray(v)) return { arrayValue: { values: v.map(encodeValue) } };
+  const fields = {};
+  for (const [k, val] of Object.entries(v)) if (val !== undefined) fields[k] = encodeValue(val);
+  return { mapValue: { fields } };
+}
+export const encodeFields = (obj) => {
+  const fields = {};
+  for (const [k, v] of Object.entries(obj)) if (v !== undefined) fields[k] = encodeValue(v);
+  return fields;
+};
+
+/* ---------- request validation: decision/reason only ---------- */
+function strictBody(body, allowedKeys) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) throw err('INVALID_INPUT', 400, 'طلب غير صالح.');
+  for (const k of Object.keys(body))
+    if (!allowedKeys.includes(k)) throw err('INVALID_INPUT', 400, `حقل غير مسموح في الطلب: ${k}`);
+  return body;
+}
+export function validateCustomerDecisionBody(body) {
+  strictBody(body, ['decision']);
+  if (!['approve', 'decline'].includes(body.decision)) throw err('INVALID_INPUT', 400, 'قرار غير صالح.');
+  return { decision: body.decision };
+}
+export function validateReasonBody(body) {
+  strictBody(body, ['reason']);
+  const reason = String(body.reason ?? '').trim().slice(0, 300);
+  if (!reason) throw err('REASON_REQUIRED', 400, 'لازم تكتب السبب الأول.');
+  return { reason };
+}
+
+/* ---------- stock helpers (mirror the accept endpoint's two models) ---------- */
+export function resolveRules(publicRules, privateRules) {
+  const pub = isMap(publicRules) ? publicRules : {};
+  const priv = isMap(privateRules) ? privateRules : {};
+  const out = {};
+  for (const medId of new Set([...Object.keys(priv), ...Object.keys(pub)])) {
+    const merged = { ...(isMap(priv[medId]) ? priv[medId] : {}), ...(isMap(pub[medId]) ? pub[medId] : {}) };
+    for (const f of ['stripsPerBox', 'tabsPerStrip'])
+      if (!(Number(merged[f]) >= 1) && Number(priv[medId]?.[f]) >= 1) merged[f] = priv[medId][f];
+    out[medId] = merged;
+  }
+  return out;
+}
+function conversion(rule) {
+  const strips = Math.max(1, Number(rule?.stripsPerBox) || 2);
+  const tabsPerStrip = Math.max(1, Number(rule?.tabsPerStrip) || 10);
+  return { strips, tabsPerStrip, totalTabs: strips * tabsPerStrip };
+}
+const tabsFor = (rule, unit, qty) => {
+  const { totalTabs, tabsPerStrip } = conversion(rule);
+  return unit === 'box' ? qty * totalTabs : unit === 'strip' ? qty * tabsPerStrip : qty;
+};
+const isAppManaged = (e) => isMap(e) && ('boxPrice' in e || 'medName' in e || 'barcode' in e || 'rxOnly' in e);
+
+/**
+ * What was actually deducted for one line, as stock entries. New orders
+ * carry per-line flags (available deducted at accept, alternative only
+ * after customer approval); legacy orders fall back to order.deducted
+ * with alternatives deducted as the original medicine, as they were.
+ */
+export function deductedEntriesForLine(line, order) {
+  if (!isMap(line) || line.availability === 'unavailable') return [];
+  const qty = Number(line.qty), unit = String(line.unit || 'box');
+  if (!Number.isFinite(qty) || qty <= 0 || !['box', 'strip', 'tablet'].includes(unit)) return [];
+  const alt = isMap(line.alternative) && String(line.alternative.medId || '') ? line.alternative : null;
+  if (line.availability === 'alternative' && alt) {
+    if (alt.deducted !== true) return [];
+    const aQty = Number(alt.qty ?? qty), aUnit = String(alt.unit || unit);
+    if (!Number.isFinite(aQty) || aQty <= 0 || !['box', 'strip', 'tablet'].includes(aUnit)) return [];
+    return [{ medId: String(alt.medId), medName: String(alt.name || alt.medId), unit: aUnit, qty: aQty }];
+  }
+  const deducted = line.deducted === true || (line.deducted === undefined && order?.deducted === true);
+  if (!deducted || !String(line.medId || '')) return [];
+  return [{ medId: String(line.medId), medName: String(line.medName || line.medId), unit, qty }];
+}
+
+function aggregate(entries, unitRules) {
+  const byMed = new Map();
+  for (const e of entries) {
+    const found = byMed.get(e.medId) || { medName: e.medName, tabs: 0, parts: [] };
+    found.tabs += tabsFor(unitRules[e.medId], e.unit, e.qty);
+    found.parts.push(`${e.qty} ${UNIT_LABEL[e.unit]}`);
+    byMed.set(e.medId, found);
+  }
+  return byMed;
+}
+function ledgerFor(order, byMed, kind, sign, note) {
+  return [...byMed.entries()].map(([medId, line]) => ({
+    id: `mv-srv-${kind}-${String(order.id || '')}-${medId}`,
+    type: kind === 'return' ? 'return' : 'online',
+    medName: line.medName,
+    delta: `${sign}${line.parts.join(' + ')}`,
+    note, time: 'الآن',
+  }));
+}
+function mergeLedger(privateData, fresh) {
+  const cloud = Array.isArray(privateData?.stockLedger) ? privateData.stockLedger : [];
+  const ids = new Set(fresh.map((e) => e.id));
+  return [...fresh, ...cloud.filter((e) => !ids.has(e?.id))].slice(0, LEDGER_CAP);
+}
+
+/** Deduct entries or throw INSUFFICIENT_STOCK (never clamp). */
+function planDeduction({ order, privateData, unitRules, entries, now, kind, note }) {
+  const inventories = isMap(privateData?.inventories) ? privateData.inventories : {};
+  if (!entries.length) return { inventoryEntries: {}, stockLedger: null, deductedNow: false, skipped: null };
+  if (!Object.keys(inventories).length)
+    return { inventoryEntries: {}, stockLedger: null, deductedNow: false, skipped: 'no-inventory' };
+  const byMed = aggregate(entries, unitRules);
+  const inventoryEntries = {};
+  for (const [medId, line] of byMed) {
+    const existing = inventories[medId];
+    const { totalTabs } = conversion(unitRules[medId]);
+    const label = line.parts.join(' + ');
+    if (!isMap(existing))
+      throw err('INSUFFICIENT_STOCK', 409, `المخزون مش كافي: «${line.medName}» مش موجود في جرد الصيدلية، والمطلوب ${label}. مفيش حاجة اتغيرت.`);
+    if (isAppManaged(existing)) {
+      const boxes = Number(existing.warehouseBoxes ?? existing.qty ?? 0);
+      if (!Number.isFinite(boxes) || boxes * totalTabs < line.tabs)
+        throw err('INSUFFICIENT_STOCK', 409, `المخزون مش كافي: «${line.medName}» المتاح ${round3(Math.max(0, boxes || 0))} علبة والمطلوب ${label}. مفيش حاجة اتغيرت.`);
+      const nextBoxes = round3(boxes - line.tabs / totalTabs);
+      inventoryEntries[medId] = { ...existing, warehouseBoxes: nextBoxes, shelfUnits: nextBoxes, outOfStock: nextBoxes <= 0, lastSoldAt: now };
+    } else {
+      const shelf = Number(existing.shelfUnits || 0);
+      if (!Number.isFinite(shelf) || shelf < line.tabs)
+        throw err('INSUFFICIENT_STOCK', 409, `المخزون مش كافي: «${line.medName}» المتاح على الرف ${round3(Math.max(0, shelf || 0) / totalTabs)} علبة والمطلوب ${label}. مفيش حاجة اتغيرت.`);
+      const nextShelf = shelf - line.tabs;
+      inventoryEntries[medId] = { ...existing, shelfUnits: nextShelf, outOfStock: nextShelf <= 0 && Number(existing.warehouseBoxes || 0) <= 0, lastSoldAt: now };
+    }
+  }
+  return {
+    inventoryEntries, deductedNow: true, skipped: null,
+    stockLedger: mergeLedger(privateData, ledgerFor(order, byMed, kind, '-', note)),
+  };
+}
+
+/** Restore entries back to the shelf (creates the entry if it vanished). */
+function planRestore({ order, privateData, unitRules, entries, now, kind, note }) {
+  if (!entries.length) return { inventoryEntries: {}, stockLedger: null, restored: false };
+  const inventories = isMap(privateData?.inventories) ? privateData.inventories : {};
+  const byMed = aggregate(entries, unitRules);
+  const inventoryEntries = {};
+  for (const [medId, line] of byMed) {
+    const existing = isMap(inventories[medId]) ? inventories[medId] : null;
+    const { totalTabs } = conversion(unitRules[medId]);
+    if (existing && isAppManaged(existing)) {
+      const boxes = Number(existing.warehouseBoxes ?? existing.qty ?? 0) || 0;
+      const nextBoxes = round3(boxes + line.tabs / totalTabs);
+      inventoryEntries[medId] = { ...existing, warehouseBoxes: nextBoxes, shelfUnits: nextBoxes, outOfStock: nextBoxes <= 0 };
+    } else {
+      const shelf = Number(existing?.shelfUnits || 0) || 0;
+      const nextShelf = shelf + line.tabs;
+      inventoryEntries[medId] = {
+        ...(existing || { warehouseBoxes: 0 }),
+        shelfUnits: nextShelf,
+        outOfStock: nextShelf <= 0 && Number(existing?.warehouseBoxes || 0) <= 0,
+      };
+    }
+  }
+  return {
+    inventoryEntries, restored: true,
+    stockLedger: mergeLedger(privateData, ledgerFor(order, byMed, kind, '+', note)),
+  };
+}
+
+const orderItems = (order) => (Array.isArray(order?.items) ? order.items : []);
+function moneyShape(order) {
+  const has = ['subtotal', 'discount', 'deliveryFee'].every((f) => typeof order[f] === 'number');
+  return { has, discount: has ? Math.max(0, order.discount || 0) : 0, deliveryFee: has ? Math.max(0, order.deliveryFee || 0) : 0 };
+}
+function finalTotals(order, subtotal) {
+  const { has, discount, deliveryFee } = moneyShape(order);
+  const sub = round2(subtotal);
+  const disc = Math.min(discount, sub);
+  const total = Math.max(0, round2(sub - disc + deliveryFee));
+  return has ? { subtotal: sub, discount: disc, deliveryFee, total, collectedCash: total }
+    : { collectedCash: total };
+}
+const zeroTotals = (order) => ({
+  ...(moneyShape(order).has ? { subtotal: 0, discount: 0, deliveryFee: 0, total: 0 } : {}),
+  collectedCash: 0, totalsProvisional: false,
+  provisionalTotal: typeof order.total === 'number' ? order.total : (order.collectedCash ?? null),
+});
+const noopPlan = (order, message) => ({
+  noop: true, already: true, remoteStatus: String(order.status || ''),
+  orderPatch: {}, inventoryEntries: {}, stockLedger: null, message,
+});
+
+/* ---------- planners ---------- */
+export function planCustomerDecision({ order, privateData, publicPharmacy, decision, now }) {
+  if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
+  const status = String(order.status || '');
+  const unitRules = resolveRules(publicPharmacy?.unitRules, privateData?.unitRules);
+  const items = orderItems(order);
+
+  if (status !== 'awaiting_customer' || order.customerApproval !== 'pending') {
+    if (decision === 'approve' && order.customerApproval === 'approved')
+      return noopPlan(order, 'وافقت على الطلب ده قبل كده، ومفيش خصم تاني حصل.');
+    if (decision === 'decline' && order.customerApproval === 'declined' && status === 'customer_declined') {
+      // Legacy decline written directly by an old client may never have
+      // restored the shelf; do that restore once, here, under the stamp.
+      if (!order.stockRestoreAppliedAt) {
+        const entries = items.flatMap((it) => deductedEntriesForLine(it, order));
+        if (entries.length) {
+          const r = planRestore({ order, privateData, unitRules, entries, now, kind: 'decline', note: `العميل رفض الطلب ${order.id} — رجع للمخزون` });
+          return { noop: false, already: true, remoteStatus: status, inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+            orderPatch: { stockRestoreAppliedAt: now, updatedAt: now }, message: 'الطلب كان مرفوض قبل كده، والمخزون رجع للرف دلوقتي مرة واحدة بس.' };
+        }
+      }
+      return noopPlan(order, 'رفضت الطلب ده قبل كده، والمخزون رجع للصيدلية ومفيش رجوع تاني.');
+    }
+    if (order.customerApproval === 'approved' || order.customerApproval === 'declined')
+      throw err('ALREADY_DECIDED', 409, 'قرارك على الطلب ده اتسجل قبل كده وما ينفعش يتغير من هنا.');
+    throw err('INVALID_TRANSITION', 409, `ما ينفعش تاخد قرار على طلب حالته «${status}».`);
+  }
+
+  if (decision === 'decline') {
+    const entries = items.flatMap((it) => deductedEntriesForLine(it, order));
+    const r = order.stockRestoreAppliedAt
+      ? { inventoryEntries: {}, stockLedger: null }
+      : planRestore({ order, privateData, unitRules, entries, now, kind: 'decline', note: `العميل رفض الطلب ${order.id} — رجع للمخزون` });
+    return {
+      noop: false, remoteStatus: 'customer_declined',
+      inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+      orderPatch: {
+        status: 'customer_declined', customerApproval: 'declined', customerDecidedAt: now,
+        stockRestoreAppliedAt: order.stockRestoreAppliedAt || now,
+        archivedAt: now, updatedAt: now, ...zeroTotals(order),
+      },
+      message: 'تم رفض الطلب، والمخزون اللي اتجهز رجع للصيدلية.',
+    };
+  }
+
+  // Approve: deduct the alternative lines now, exactly once.
+  const altEntries = [];
+  let subtotal = 0, hasUnavailable = false;
+  const nextItems = items.map((it) => {
+    if (it.availability === 'unavailable') { hasUnavailable = true; return it; }
+    const qty = Number(it.qty) || 0;
+    const alt = isMap(it.alternative) && String(it.alternative.medId || '') ? it.alternative : null;
+    if (it.availability === 'alternative' && alt) {
+      const altPrice = Number(alt.unitPrice);
+      if (!Number.isFinite(altPrice) || altPrice < 0)
+        throw err('INVALID_LINE', 422, `سعر البديل المقترح لـ«${String(it.medName || it.medId)}» مش سليم، فالموافقة ما اتسجلتش.`);
+      subtotal += altPrice * (Number(alt.qty) || qty);
+      if (alt.deducted !== true)
+        altEntries.push({ medId: String(alt.medId), medName: String(alt.name || alt.medId), unit: String(alt.unit || it.unit || 'box'), qty: Number(alt.qty) || qty });
+      return it;
+    }
+    subtotal += (Number(it.unitPrice) || 0) * qty;
+    return it;
+  });
+  const d = planDeduction({ order, privateData, unitRules, entries: altEntries, now, kind: 'alt-approve', note: `خصم بديل بعد موافقة العميل — طلب ${order.id}` });
+  const itemsPatch = d.skipped === 'no-inventory' ? nextItems : nextItems.map((it) => {
+    const alt = isMap(it.alternative) && String(it.alternative.medId || '') ? it.alternative : null;
+    return it.availability === 'alternative' && alt && alt.deducted !== true
+      ? { ...it, alternative: { ...alt, deducted: true } } : it;
+  });
+  const remoteStatus = hasUnavailable ? 'partial_ready' : 'ready';
+  return {
+    noop: false, remoteStatus,
+    inventoryEntries: d.inventoryEntries, stockLedger: d.stockLedger,
+    orderPatch: {
+      items: itemsPatch, status: remoteStatus,
+      customerApproval: 'approved', customerDecidedAt: now, updatedAt: now,
+      totalsProvisional: false,
+      deducted: order.deducted === true || d.deductedNow,
+      ...(d.deductedNow ? { stockDeductedAt: now } : {}),
+      ...(d.skipped ? { stockDeductionSkipped: d.skipped } : {}),
+      ...finalTotals(order, subtotal),
+    },
+    message: d.skipped === 'no-inventory'
+      ? 'وافقت على الطلب. الصيدلية لسه ما رفعتش جرد، فمفيش خصم مخزون حصل.'
+      : 'وافقت على الطلب، وتم خصم البدائل من مخزون الصيدلية وتجهيز الطلب.',
+  };
+}
+
+export function planNotReceived({ order, reason, now }) {
+  if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
+  const status = String(order.status || '');
+  if (isMap(order.returnRequest) && order.returnRequest.state === 'pending'
+      && ['ready', 'partial_ready', 'picked_up', 'delivered'].includes(status))
+    return noopPlan(order, 'بلاغ «لم يصلني الطلب» متسجل قبل كده والصيدلية بتراجعه.');
+  if (!['ready', 'partial_ready', 'picked_up', 'delivered'].includes(status))
+    throw err('INVALID_TRANSITION', 409, `ما ينفعش تبلّغ إن الطلب ما وصلكش وحالته «${status}».`);
+  return {
+    noop: false, remoteStatus: status, inventoryEntries: {}, stockLedger: null,
+    orderPatch: {
+      returnRequest: { by: 'customer', reason, at: now, state: 'pending' },
+      updatedAt: now,
+    },
+    message: 'اتسجل بلاغك إن الطلب ما وصلكش، والصيدلية هتراجعه وتأكد المرتجع.',
+  };
+}
+
+export function planPharmacyReturn({ order, privateData, publicPharmacy, reason, now }) {
+  if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
+  const status = String(order.status || '');
+  if (status === 'returned' && (order.returnRestockedAt || order.stockReturnAppliedAt))
+    return noopPlan(order, 'الطلب ده مرتجع قبل كده والمخزون رجع للرف، ومفيش رجوع تاني.');
+  if (!['ready', 'partial_ready', 'picked_up', 'delivered', 'partial_return', 'returned'].includes(status))
+    throw err('INVALID_TRANSITION', 409, `ما ينفعش تسجل مرتجع لطلب حالته «${status}».`);
+  const unitRules = resolveRules(publicPharmacy?.unitRules, privateData?.unitRules);
+  const items = orderItems(order);
+  // Cumulative delta: restock only what was deducted and not yet restocked.
+  // From partial_return the customer kept the rest: the target is the
+  // recorded returnedQty, never the full line. From every other status
+  // this is a not-received/full return: the whole fulfilled line comes back.
+  const partial = status === 'partial_return';
+  const entries = [];
+  let anyDeducted = false;
+  const nextItems = items.map((it) => {
+    const deducted = deductedEntriesForLine(it, order);
+    if (!deducted.length) return it;
+    anyDeducted = true;
+    const qty = Number(it.qty) || 0;
+    const target = partial ? Math.min(Number(it.returnedQty) || 0, qty) : qty;
+    const alreadyRestocked = Number.isFinite(Number(it.restockedQty))
+      ? Math.min(Number(it.restockedQty), qty)
+      : order.stockReturnAppliedAt ? Math.min(Number(it.returnedQty) || 0, qty) : 0;
+    const deltaQty = round3(target - alreadyRestocked);
+    if (deltaQty > 0)
+      for (const e of deducted) entries.push({ ...e, qty: round3(e.qty * (deltaQty / qty)) });
+    return { ...it, returnedQty: target, restockedQty: Math.max(alreadyRestocked, target) };
+  });
+  if (!anyDeducted)
+    throw err('NOT_DEDUCTED', 409, 'الطلب ده ما اتخصمش من المخزون أصلًا، فمفيش مرتجع يرجع للرف وما اتغيرتش حالته.');
+  if (partial && !entries.length && order.stockReturnAppliedAt)
+    return noopPlan(order, 'المرتجع الجزئي ده متسجل والمخزون رجع للرف قبل كده، ومفيش رجوع تاني.');
+  const r = planRestore({ order, privateData, unitRules, entries, now, kind: 'return', note: `مرتجع طلب ${order.id}: ${reason}` });
+  return {
+    noop: false, remoteStatus: partial ? 'partial_return' : 'returned',
+    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+    orderPatch: {
+      items: nextItems, status: partial ? 'partial_return' : 'returned',
+      returnNote: reason, returnReason: reason, returnedAt: now,
+      returnRestockedAt: now, stockReturnAppliedAt: order.stockReturnAppliedAt || now,
+      ...(isMap(order.returnRequest)
+        ? { returnRequest: { ...order.returnRequest, state: 'confirmed', confirmedAt: now } } : {}),
+      ...(partial ? {} : { collectedCash: 0 }),
+      archivedAt: now, updatedAt: now,
+    },
+    message: entries.length
+      ? 'تم تسجيل المرتجع ورجع المخزون للرف مرة واحدة.'
+      : 'تم تسجيل المرتجع — المخزون كان رجع للرف قبل كده فمفيش رجوع تاني.',
+  };
+}
+
+export function planPharmacyCancel({ order, privateData, publicPharmacy, reason, now }) {
+  if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
+  const status = String(order.status || '');
+  const unitRules = resolveRules(publicPharmacy?.unitRules, privateData?.unitRules);
+  if (status === 'cancelled') {
+    if (!order.stockRestoreAppliedAt) {
+      const entries = orderItems(order).flatMap((it) => deductedEntriesForLine(it, order));
+      if (entries.length) {
+        const r = planRestore({ order, privateData, unitRules, entries, now, kind: 'cancel', note: `الطلب ${order.id} اتلغى — رجع للمخزون` });
+        return { noop: false, already: true, remoteStatus: status, inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+          orderPatch: { stockRestoreAppliedAt: now, updatedAt: now }, message: 'الطلب كان ملغي قبل كده، والمخزون رجع للرف دلوقتي مرة واحدة بس.' };
+      }
+    }
+    return noopPlan(order, 'الطلب ده ملغي قبل كده والمخزون رجع للرف، ومفيش رجوع تاني.');
+  }
+  if (status !== 'awaiting_customer')
+    throw err('INVALID_TRANSITION', 409, status === 'pending' || status === 'seen'
+      ? 'الطلب لسه ما اتقبلش — استخدم الاعتذار/الرفض بسبب بدل الإلغاء.'
+      : `ما ينفعش تلغي من هنا طلب حالته «${status}» — لو العميل ما استلمش استخدم تسجيل المرتجع.`);
+  const entries = orderItems(order).flatMap((it) => deductedEntriesForLine(it, order));
+  const r = order.stockRestoreAppliedAt
+    ? { inventoryEntries: {}, stockLedger: null }
+    : planRestore({ order, privateData, unitRules, entries, now, kind: 'cancel', note: `الطلب ${order.id} اتلغى — رجع للمخزون` });
+  return {
+    noop: false, remoteStatus: 'cancelled',
+    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+    orderPatch: {
+      status: 'cancelled', rejectionReason: reason, cancelReason: reason,
+      cancelledAt: now, cancelledBy: 'pharmacy',
+      customerApproval: null, customerDecidedAt: null,
+      stockRestoreAppliedAt: order.stockRestoreAppliedAt || now,
+      archivedAt: now, updatedAt: now, ...zeroTotals(order),
+    },
+    message: 'تم إلغاء الطلب قبل رد العميل، والمخزون اللي اتجهز رجع للرف والسبب ظهر للعميل.',
+  };
+}
+
+/* ---------- auth ---------- */
+const b64uBytes = (s) => {
+  const b64 = String(s).replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((String(s).length + 3) % 4);
+  const bin = atob(b64); const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+};
+const b64u = (bytes) => {
+  let bin = ''; for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+async function loadJwks(fetchFn, force = false) {
+  const now = Date.now();
+  if (!force && jwksCache.keys && now - jwksCache.at < 3600e3) return jwksCache.keys;
+  const resp = await fetchFn(JWK_URL);
+  if (!resp.ok) throw err('AUTH_UNAVAILABLE', 503, 'خدمة التحقق مش متاحة دلوقتي.');
+  const keys = (await resp.json())?.keys || [];
+  jwksCache = { at: now, keys };
+  return keys;
+}
+export async function verifyIdToken(idToken, projectId, fetchFn = fetch, nowSec = Math.floor(Date.now() / 1000)) {
+  const parts = String(idToken || '').split('.');
+  if (parts.length !== 3) return null;
+  let header, payload;
+  try {
+    header = JSON.parse(new TextDecoder().decode(b64uBytes(parts[0])));
+    payload = JSON.parse(new TextDecoder().decode(b64uBytes(parts[1])));
+  } catch { return null; }
+  if (header?.alg !== 'RS256' || !header.kid) return null;
+  if (!payload?.sub || typeof payload.sub !== 'string' || payload.sub.length > 128) return null;
+  if (payload.aud !== projectId) return null;
+  if (payload.iss !== `https://securetoken.google.com/${projectId}`) return null;
+  if (!payload.exp || Number(payload.exp) <= nowSec) return null;
+  if (!payload.iat || Number(payload.iat) > nowSec + 120) return null;
+  if (payload.auth_time && Number(payload.auth_time) > nowSec + 120) return null;
+  let keys = await loadJwks(fetchFn);
+  let jwk = keys.find((k) => k.kid === header.kid);
+  if (!jwk) { keys = await loadJwks(fetchFn, true); jwk = keys.find((k) => k.kid === header.kid); }
+  if (!jwk) return null;
+  try {
+    const key = await crypto.subtle.importKey('jwk', { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: 'RS256', ext: true },
+      { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64uBytes(parts[2]),
+      new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
+    return ok ? { uid: payload.sub, authTime: Number(payload.auth_time || 0) } : null;
+  } catch { return null; }
+}
+async function checkNotRevoked(idToken, claims, env, fetchFn) {
+  const apiKey = String(env.FIREBASE_WEB_API_KEY || '').trim();
+  if (!apiKey) return;
+  const resp = await fetchFn(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken }),
+  });
+  if (!resp.ok) throw err('UNAUTHORIZED', 401, 'جلسة الدخول مش صالحة، سجل دخول تاني.');
+  const user = (await resp.json())?.users?.[0];
+  if (!user || user.localId !== claims.uid || user.disabled)
+    throw err('UNAUTHORIZED', 401, 'جلسة الدخول مش صالحة، سجل دخول تاني.');
+  const validAfter = Math.floor(Number(user.validSince || 0));
+  if (validAfter && claims.authTime && claims.authTime < validAfter)
+    throw err('UNAUTHORIZED', 401, 'جلسة الدخول اتلغت، سجل دخول تاني.');
+}
+
+/* ---------- service account / Firestore REST ---------- */
+function pemBytes(pem) {
+  const bin = atob(String(pem || '').replace(/-----[^-]+-----/g, '').replace(/\s+/g, ''));
+  const buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  return buf.buffer;
+}
+async function googleAccessToken(sa, fetchFn) {
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (tokenCache.token && tokenCache.project === sa.project_id && tokenCache.email === sa.client_email && tokenCache.expiresAt - 60 > nowSec)
+    return tokenCache.token;
+  const head = b64u(new TextEncoder().encode(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
+  const claim = b64u(new TextEncoder().encode(JSON.stringify({
+    iss: sa.client_email, scope: 'https://www.googleapis.com/auth/datastore',
+    aud: 'https://oauth2.googleapis.com/token', iat: nowSec, exp: nowSec + 3600,
+  })));
+  const key = await crypto.subtle.importKey('pkcs8', pemBytes(sa.private_key),
+    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(`${head}.${claim}`));
+  const resp = await fetchFn('https://oauth2.googleapis.com/token', {
+    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${encodeURIComponent(`${head}.${claim}.${b64u(new Uint8Array(sig))}`)}`,
+  });
+  if (!resp.ok) throw err('ORDER_FLOW_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي.');
+  const data = await resp.json();
+  if (!data?.access_token) throw err('ORDER_FLOW_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي.');
+  tokenCache = { token: data.access_token, expiresAt: nowSec + Number(data.expires_in || 3600), project: sa.project_id, email: sa.client_email };
+  return data.access_token;
+}
+
+/* ---------- HTTP handler factory ---------- */
+function cors(request, env) {
+  const origin = request.headers.get('Origin') || '';
+  const headers = {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, Idempotency-Key',
+    'Access-Control-Expose-Headers': 'Retry-After',
+    'Access-Control-Max-Age': '600',
+    'Cache-Control': 'no-store', Vary: 'Origin',
+  };
+  if (isAllowedOrigin(origin, env)) headers['Access-Control-Allow-Origin'] = origin;
+  return headers;
+}
+const reply = (body, status, headers) => new Response(JSON.stringify(body), { status, headers });
+export const orderFlowOptions = ({ request, env }) => new Response(null, { status: 204, headers: cors(request, env) });
+export const resetRateLimitsForTests = () => rateBuckets.clear();
+function enforceRateLimit(key, limit) {
+  try {
+    const nowMs = Date.now();
+    let b = rateBuckets.get(key);
+    if (!b || nowMs - b.start >= 60000) {
+      if (!b && rateBuckets.size >= 5000) {
+        for (const [k, v] of rateBuckets) if (nowMs - v.start >= 60000) rateBuckets.delete(k);
+        while (rateBuckets.size >= 5000) rateBuckets.delete(rateBuckets.keys().next().value);
+      }
+      b = { start: nowMs, count: 0 };
+      rateBuckets.set(key, b);
+    }
+    b.count += 1;
+    if (b.count > limit) {
+      const e = err('RATE_LIMITED', 429, 'طلبات كتير في وقت قصير، استنى شوية وجرب تاني. مفيش حاجة اتغيرت.');
+      e.retryAfterSec = Math.max(1, Math.ceil((b.start + 60000 - nowMs) / 1000));
+      throw e;
+    }
+  } catch (e) {
+    if (e instanceof OrderFlowError) throw e; // limiter bugs never block
+  }
+}
+
+const KINDS = {
+  'customer-decision': { actor: 'patient', validate: validateCustomerDecisionBody, plan: (a) => planCustomerDecision(a) },
+  'not-received': { actor: 'patient', validate: validateReasonBody, plan: (a) => planNotReceived(a) },
+  'pharmacy-return': { actor: 'pharmacy', validate: validateReasonBody, plan: (a) => planPharmacyReturn(a) },
+  'pharmacy-cancel': { actor: 'pharmacy', validate: validateReasonBody, plan: (a) => planPharmacyCancel(a) },
+};
+
+export async function handleOrderFlow(kind, context, fetchFn = fetch) {
+  const spec = KINDS[kind];
+  const { request, env = {}, params = {} } = context;
+  const headers = cors(request, env);
+  try {
+    if (!spec) throw err('INVALID_INPUT', 400, 'طلب غير صالح.');
+    const projectId = String(env.FIREBASE_PROJECT_ID || '').trim();
+    if (!ALLOWED_PROJECTS.has(projectId))
+      throw err('ORDER_FLOW_NOT_CONFIGURED', 503, 'خدمة الطلبات لسه مش مهيأة.');
+    let sa;
+    try { sa = JSON.parse(String(env.FIREBASE_SERVICE_ACCOUNT_JSON || '')); } catch { sa = null; }
+    if (!sa?.client_email || !sa?.private_key || sa.project_id !== projectId)
+      throw err('ORDER_FLOW_NOT_CONFIGURED', 503, 'خدمة الطلبات لسه مش مهيأة.');
+    const clientIp = request.headers.get('CF-Connecting-IP')
+      || (request.headers.get('X-Forwarded-For') || '').split(',')[0].trim() || 'unknown';
+    enforceRateLimit(`ip:${clientIp}`, 120);
+    const orderId = String(params.orderId || '').trim();
+    if (!orderId || orderId.length > 200 || orderId.includes('/'))
+      throw err('INVALID_INPUT', 400, 'رقم طلب غير صالح.');
+    const auth = request.headers.get('Authorization') || '';
+    const idToken = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+    if (!idToken) throw err('UNAUTHORIZED', 401, 'سجل دخول الأول.');
+    const raw = await request.text();
+    if (raw.length > MAX_BODY) throw err('INVALID_INPUT', 400, 'طلب كبير زيادة عن اللزوم.');
+    let body; try { body = JSON.parse(raw || '{}'); } catch { throw err('INVALID_INPUT', 400, 'طلب غير صالح.'); }
+    const input = spec.validate(body);
+    const claims = await verifyIdToken(idToken, projectId, fetchFn);
+    if (!claims) throw err('UNAUTHORIZED', 401, 'جلسة الدخول مش صالحة، سجل دخول تاني.');
+    await checkNotRevoked(idToken, claims, env, fetchFn);
+    enforceRateLimit(`uid:${claims.uid}`, 30);
+    const accessToken = await googleAccessToken(sa, fetchFn);
+    const base = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
+    const fsGet = async (path) => {
+      const resp = await fetchFn(`${base}/${path}`, { headers: { Authorization: `Bearer ${accessToken}` } });
+      if (resp.status === 404) return null;
+      if (!resp.ok) throw err('ORDER_FLOW_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي.');
+      return resp.json();
+    };
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const orderDoc = await fsGet(`commerceOrders/${encodeURIComponent(orderId)}`);
+      if (!orderDoc) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على الطلب ده.');
+      const order = { id: orderId, ...decodeFields(orderDoc.fields) };
+      const pharmacyId = String(order.pharmacyId || '');
+      if (spec.actor === 'patient') {
+        // The order's own patient only — owner/admin/pharmacy are denied.
+        if (String(order.patientUid || '') !== claims.uid && String(order.uid || '') !== claims.uid)
+          throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على طلب مش بتاعك.');
+      } else {
+        if (!pharmacyId) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على الطلب ده.');
+        const roleDoc = await fsGet(`roles/${encodeURIComponent(claims.uid)}`);
+        const role = decodeFields(roleDoc?.fields);
+        let authorized = PHARMACY_ROLES.has(String(role.role || '')) && String(role.pharmacyId || '') === pharmacyId;
+        if (!authorized) {
+          for (const coll of ['pharmacies', 'partners']) {
+            const ownerDoc = await fsGet(`${coll}/${encodeURIComponent(pharmacyId)}`);
+            if (String(decodeFields(ownerDoc?.fields).ownerUid || '') === claims.uid) { authorized = true; break; }
+          }
+        }
+        // Admin/owner role alone: denied, exactly like trusted accept.
+        if (!authorized) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على طلبات الصيدلية دي.');
+      }
+      const needsStock = kind !== 'not-received';
+      const [privateDoc, publicDoc] = needsStock && pharmacyId
+        ? await Promise.all([
+            fsGet(`commercePharmacyPrivate/${encodeURIComponent(pharmacyId)}`),
+            fsGet(`commercePharmacies/${encodeURIComponent(pharmacyId)}`),
+          ])
+        : [null, null];
+      const now = Date.now();
+      const plan = spec.plan({
+        order,
+        privateData: privateDoc ? decodeFields(privateDoc.fields) : null,
+        publicPharmacy: publicDoc ? decodeFields(publicDoc.fields) : null,
+        ...input, now,
+      });
+      if (plan.noop)
+        return reply({ ok: true, already: true, status: plan.remoteStatus, message: plan.message }, 200, headers);
+      const writes = [{
+        update: { name: orderDoc.name, fields: encodeFields(plan.orderPatch) },
+        updateMask: { fieldPaths: Object.keys(plan.orderPatch) },
+        currentDocument: { updateTime: orderDoc.updateTime },
+      }];
+      if (Object.keys(plan.inventoryEntries).length || plan.stockLedger) {
+        if (!privateDoc)
+          throw err('ORDER_FLOW_UNAVAILABLE', 503, 'بيانات مخزون الصيدلية مش متاحة، فالإجراء ما اتنفذش ومفيش حاجة اتغيرت.');
+        const privateData = decodeFields(privateDoc.fields);
+        const inventories = { ...(isMap(privateData.inventories) ? privateData.inventories : {}), ...plan.inventoryEntries };
+        const patch = { inventories, updatedAt: now };
+        if (plan.stockLedger) patch.stockLedger = plan.stockLedger;
+        writes.push({
+          update: { name: privateDoc.name, fields: encodeFields(patch) },
+          updateMask: { fieldPaths: Object.keys(patch) },
+          currentDocument: { updateTime: privateDoc.updateTime },
+        });
+      }
+      const commit = await fetchFn(`${base}:commit`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ writes }),
+      });
+      if (commit.ok)
+        return reply({ ok: true, already: Boolean(plan.already), status: plan.remoteStatus, message: plan.message }, 200, headers);
+      if (commit.status !== 409 && commit.status !== 400)
+        throw err('ORDER_FLOW_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي، ومفيش حاجة اتغيرت.');
+    }
+    throw err('CONFLICT', 409, 'الطلب أو المخزون اتغير أثناء التنفيذ، حدّث الصفحة وجرب تاني. مفيش حركة مخزون مكررة حصلت.');
+  } catch (e) {
+    if (e instanceof OrderFlowError) {
+      const h = e.retryAfterSec ? { ...headers, 'Retry-After': String(e.retryAfterSec) } : headers;
+      return reply({ ok: false, error: e.code, message: e.message }, e.status, h);
+    }
+    return reply({ ok: false, error: 'ORDER_FLOW_UNAVAILABLE', message: 'خدمة الطلبات مش متاحة دلوقتي، ومفيش حاجة اتغيرت.' }, 503, headers);
+  }
+}
+
+export const makeOrderFlowHandlers = (kind) => ({
+  onRequestOptions: orderFlowOptions,
+  onRequestPost: (context) => handleOrderFlow(kind, context),
+});

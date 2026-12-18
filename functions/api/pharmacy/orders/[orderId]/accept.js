@@ -46,12 +46,26 @@
  *    defaults (unified off, markup on, auto-round on, cap 15%) — the same
  *    values every client computes when the doc is absent.
  *
+ * Alternatives: a decision may mark a line 'alternative' ONLY with an
+ * alternativeMedId from the catalogue (free-text alternativeName alone is
+ * rejected). The server validates the alternative exists, requires the
+ * same active ingredient as the original when ingredient data is known
+ * for both, prices it from the catalogue server-side, and snapshots
+ * alternative:{medId,name,unitPrice,qty,unit,deducted:false} plus
+ * alternativeName for back-compat. Alternative lines are NOT deducted or
+ * charged at accept time: the order goes awaiting_customer with
+ * provisional totals (totalsProvisional, provisionalTotal,
+ * availableSubtotal, alternativeSubtotal) and only the customer's
+ * approval (POST /api/orders/:id/customer-decision) deducts them.
+ *
  * Atomicity: one Firestore REST :commit with updateTime preconditions on
  * the order and the private pharmacy doc; on conflict the whole plan is
  * recomputed from fresh reads (bounded retries). Ledger ids are
  * deterministic per order+medicine, and an already-accepted order is a
  * no-op, so retries/replays cannot deduct twice.
  */
+import { ingredientsMatch } from '../../../../_orderFlowCore.js';
+
 const ALLOWED_PROJECTS = new Set(['dawaya-staging-962ea', 'dawaya-343f8']);
 const ALLOWED_ORIGINS = new Set([
   'https://dawaya.online', 'https://www.dawaya.online', 'https://dawaya.pages.dev',
@@ -174,7 +188,12 @@ export function validateAcceptBody(body) {
     if (!['mode', 'decisions', 'expectedItems'].includes(k))
       throw err('INVALID_INPUT', 400, `حقل غير مسموح في طلب القبول: ${k}`);
   }
-  const mode = body.mode === undefined ? 'full' : body.mode;
+  // Pharmacy-app payloads send per-line decisions without mode: decisions
+  // present means partial semantics (unavailable/alternative lines must
+  // NOT be forced available). No decisions + no mode = full accept.
+  const mode = body.mode === undefined
+    ? (Array.isArray(body.decisions) && body.decisions.length ? 'partial' : 'full')
+    : body.mode;
   if (!['full', 'partial'].includes(mode)) throw err('INVALID_INPUT', 400, 'وضع قبول غير صالح.');
   let decisions;
   if (body.decisions !== undefined) {
@@ -182,13 +201,28 @@ export function validateAcceptBody(body) {
       throw err('INVALID_INPUT', 400, 'قرارات الأصناف غير صالحة.');
     decisions = body.decisions.map((d) => {
       if (!d || typeof d !== 'object') throw err('INVALID_INPUT', 400, 'قرار صنف غير صالح.');
+      // Decisions carry identity + availability only. Prices/quantities in
+      // a decision are tampering and reject the whole request.
       for (const k of Object.keys(d))
-        if (!['availability', 'alternativeName'].includes(k))
+        if (!['medId', 'availability', 'alternativeMedId', 'alternativeName'].includes(k))
           throw err('INVALID_INPUT', 400, `حقل غير مسموح في قرار الصنف: ${k}`);
       if (!['available', 'unavailable', 'alternative'].includes(d.availability))
         throw err('INVALID_INPUT', 400, 'توفر صنف غير صالح.');
+      const medId = d.medId === undefined ? undefined : String(d.medId).trim();
+      if (medId !== undefined && (!medId || medId.length > 200))
+        throw err('INVALID_INPUT', 400, 'قرار صنف غير صالح.');
+      const alternativeMedId = d.alternativeMedId === undefined ? undefined : String(d.alternativeMedId).trim();
+      if (alternativeMedId !== undefined && (!alternativeMedId || alternativeMedId.length > 200))
+        throw err('INVALID_INPUT', 400, 'بديل غير صالح.');
+      if (d.availability === 'alternative' && !alternativeMedId)
+        throw err('ALTERNATIVE_MED_ID_REQUIRED', 400, 'البديل لازم يختار من الموسوعة (alternativeMedId)، الاسم الحر لوحده ما ينفعش.');
       const alt = d.alternativeName === undefined ? undefined : String(d.alternativeName).trim().slice(0, 120);
-      return { availability: d.availability, ...(alt ? { alternativeName: alt } : {}) };
+      return {
+        ...(medId ? { medId } : {}),
+        availability: d.availability,
+        ...(d.availability === 'alternative' ? { alternativeMedId } : {}),
+        ...(alt ? { alternativeName: alt } : {}),
+      };
     });
   }
   let expectedItems;
@@ -286,7 +320,7 @@ function serverUnitPrice(rule, unit, quoted, pricing, allowLooseMarkup, catalogu
   return pricing.autoRoundCashEnabled ? Math.ceil(raw * 2) / 2 : round2(raw);
 }
 
-export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode, decisions, expectedItems, now, pricing }) {
+export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode, decisions, expectedItems, now, pricing, catalogue }) {
   if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
   // Unified pricing needs the server-loaded catalogue; without it fail
   // closed rather than silently repricing at the pharmacy's own price.
@@ -320,6 +354,8 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
         !Number.isFinite(qty) || qty <= 0 || qty > 100000)
       throw err('INVALID_LINE', 422, `بند الطلب «${String(it?.medName || medId || 'دواء')}» بياناته مش سليمة.`);
     const d = decisions?.[idx];
+    if (d?.medId && String(d.medId) !== medId)
+      throw err('ORDER_CHANGED', 409, 'قرارات الأصناف مش مطابقة لبنود الطلب، حدّث وراجع الطلب.');
     const availability = mode === 'full' ? 'available'
       : d ? d.availability
       : ['available', 'unavailable', 'alternative'].includes(String(it?.availability)) ? String(it.availability) : 'available';
@@ -327,20 +363,49 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
       pricing?.unified ? pricing.cataloguePrices[medId] : undefined);
     if (unitPrice === null && availability !== 'unavailable')
       throw err('PRICE_UNAVAILABLE', 422, `سعر «${String(it?.medName || medId)}» الموحّد غير متاح في الموسوعة، فالطلب ما اتقبلش. علّم الصنف غير متوفر أو راجع الإدارة.`);
-    const next = { ...it, medId, qty, unit, availability, unitPrice: unitPrice ?? 0 };
-    const alt = String(d?.alternativeName ?? it?.alternativeName ?? '').trim();
-    if (availability === 'alternative' && alt) next.alternativeName = alt; else delete next.alternativeName;
+    const next = { ...it, medId, qty, unit, availability, unitPrice: unitPrice ?? 0, deducted: false };
+    delete next.alternative;
+    if (availability === 'alternative') {
+      const alternativeMedId = String(d?.alternativeMedId || '').trim();
+      if (!alternativeMedId)
+        throw err('ALTERNATIVE_MED_ID_REQUIRED', 400, 'البديل لازم يختار من الموسوعة (alternativeMedId)، الاسم الحر لوحده ما ينفعش.');
+      if (!isMap(catalogue))
+        throw err('CATALOGUE_UNAVAILABLE', 503, 'الموسوعة مش متاحة على الخادم دلوقتي عشان نتحقق من البديل، فالطلب ما اتقبلش ومفيش حاجة اتخصمت.');
+      const entry = catalogue[alternativeMedId];
+      if (!isMap(entry))
+        throw err('ALTERNATIVE_NOT_FOUND', 422, 'البديل المختار مش موجود في الموسوعة، فالطلب ما اتقبلش.');
+      const original = catalogue[medId];
+      if (ingredientsMatch(original?.ingredient, entry.ingredient) === false)
+        throw err('ALTERNATIVE_INGREDIENT_MISMATCH', 422, `البديل «${String(entry.name || alternativeMedId)}» مادته الفعالة مختلفة عن «${String(it?.medName || medId)}»، فالطلب ما اتقبلش. اختار بديل بنفس المادة الفعالة.`);
+      if (!(Number(entry.price) > 0) && !(Number(unitRules[alternativeMedId]?.boxPrice) > 0))
+        throw err('PRICE_UNAVAILABLE', 422, `سعر البديل «${String(entry.name || alternativeMedId)}» غير متاح في الموسوعة، فالطلب ما اتقبلش.`);
+      const altUnitPrice = serverUnitPrice(unitRules[alternativeMedId], unit, entry.price, pricing,
+        publicPharmacy?.allowLooseMarkup, pricing?.unified ? entry.price : undefined);
+      if (altUnitPrice === null || !(altUnitPrice >= 0))
+        throw err('PRICE_UNAVAILABLE', 422, `سعر البديل «${String(entry.name || alternativeMedId)}» غير متاح في الموسوعة، فالطلب ما اتقبلش.`);
+      next.alternative = {
+        medId: alternativeMedId,
+        name: String(entry.name || alternativeMedId).slice(0, 200),
+        unitPrice: altUnitPrice, qty, unit, deducted: false,
+      };
+      next.alternativeName = next.alternative.name;
+    } else {
+      delete next.alternativeName;
+    }
     return next;
   });
   const unavailable = decided.filter((i) => i.availability === 'unavailable');
   const alternatives = decided.filter((i) => i.availability === 'alternative');
-  const chargeable = decided.filter((i) => i.availability !== 'unavailable');
+  // Only available lines deduct/charge now. Alternatives wait for the
+  // customer's approval; their price rides in the provisional totals.
+  const chargeable = decided.filter((i) => i.availability === 'available');
   const isPartial = mode === 'partial' && (unavailable.length > 0 || alternatives.length > 0);
-  let gross = 0, charge = 0;
+  let availableCharge = 0, alternativeCharge = 0;
   for (const it of decided) {
-    const t = it.unitPrice * it.qty; gross += t;
-    if (it.availability !== 'unavailable') charge += t;
+    if (it.availability === 'available') availableCharge += it.unitPrice * it.qty;
+    else if (it.availability === 'alternative') alternativeCharge += it.alternative.unitPrice * it.alternative.qty;
   }
+  const charge = availableCharge + alternativeCharge;
   const hasPriceShape = ['subtotal', 'discount', 'deliveryFee'].every((f) => typeof order[f] === 'number');
   const subtotal = round2(charge);
   const discount = hasPriceShape ? Math.min(Math.max(0, order.discount || 0), subtotal) : 0;
@@ -400,9 +465,15 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
       if (isMap(rule) && Number(rule.stripsPerBox) >= 1 && Number(rule.tabsPerStrip) >= 1)
         unitRulesMirror[medId] = { stripsPerBox: Number(rule.stripsPerBox), tabsPerStrip: Number(rule.tabsPerStrip) };
   }
+  for (const it of decided)
+    it.deducted = it.availability === 'available' && (alreadyDeducted || deductedNow);
   const remoteStatus = isPartial ? 'awaiting_customer' : 'ready';
   const orderPatch = {
     items: decided,
+    totalsProvisional: isPartial,
+    provisionalTotal: isPartial ? total : null,
+    availableSubtotal: round2(availableCharge),
+    alternativeSubtotal: round2(alternativeCharge),
     ...(hasPriceShape ? { subtotal, discount, deliveryFee, total } : {}),
     collectedCash: hasPriceShape ? total : isPartial ? Math.max(0, round2(charge)) : (order.collectedCash ?? null),
     status: remoteStatus,
@@ -417,7 +488,7 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
   return {
     noop: false, remoteStatus, orderPatch, inventoryEntries, stockLedger, unitRulesMirror,
     message: skipped === 'no-inventory' ? 'اتقبل الطلب. لسه ما رفعتش جرد، فمفيش خصم مخزون حصل — أكّد التوفر بنفسك.'
-      : isPartial ? 'تم تجهيز الأصناف المتوفرة وخصمها من المخزون، والطلب مستني موافقة العميل.'
+      : isPartial ? 'تم تجهيز الأصناف المتوفرة وخصمها من المخزون، والطلب مستني موافقة العميل. البدائل المقترحة لسه ما اتخصمتش ولا اتحاسبت، وخصمها بيحصل بس لو العميل وافق.'
       : 'تمت الموافقة على الطلب وخصم المخزون.',
   };
 }
@@ -486,13 +557,29 @@ async function checkNotRevoked(idToken, claims, env, fetchFn) {
 }
 
 /* ---------- unified catalogue prices (trusted server sources) ---------- */
-let catalogueCache = { at: 0, prices: null, origin: '' };
+let catalogueCache = { at: 0, prices: null, entries: null, origin: '' };
 export function parseCatalogueIndex(items) {
   const out = {};
   if (!Array.isArray(items)) return out;
   for (const m of items) {
     const id = String(m?.i || ''); const price = Number(m?.p);
     if (id && price > 0) out[id] = price;
+  }
+  return out;
+}
+/** Full catalogue entries for alternative validation: name/ingredient/price. */
+export function parseCatalogueEntries(items) {
+  const out = {};
+  if (!Array.isArray(items)) return out;
+  for (const m of items) {
+    const id = String(m?.i || '');
+    if (!id) continue;
+    const price = Number(m?.p);
+    out[id] = {
+      name: String(m?.a || m?.n || id),
+      ingredient: String(m?.g || ''),
+      price: price > 0 ? price : null,
+    };
   }
   return out;
 }
@@ -505,11 +592,12 @@ export function applyPriceOverrides(prices, overrides) {
     }
   return out;
 }
-async function loadCataloguePrices(context, fetchFn, fsGet) {
+async function loadCatalogue(context, fetchFn, fsGet) {
   const origin = new URL(context.request.url).origin;
   const now = Date.now();
   let prices = catalogueCache.prices && catalogueCache.origin === origin && now - catalogueCache.at < 3600e3
     ? catalogueCache.prices : null;
+  let entries = prices ? catalogueCache.entries : null;
   if (!prices) {
     const assetUrl = `${origin}/data/dawaya_medicines_search_index.json`;
     let resp = null;
@@ -518,19 +606,25 @@ async function loadCataloguePrices(context, fetchFn, fsGet) {
     } catch { resp = null; }
     if (!resp?.ok)
       throw err('PRICING_CATALOGUE_UNAVAILABLE', 503, 'السعر الموحّد مفعّل، وأسعار الموسوعة مش متاحة على الخادم دلوقتي. الطلب ما اتقبلش ومفيش حاجة اتخصمت.');
-    prices = parseCatalogueIndex(await resp.json().catch(() => null));
+    const index = await resp.json().catch(() => null);
+    prices = parseCatalogueIndex(index);
+    entries = parseCatalogueEntries(index);
     if (!Object.keys(prices).length)
       throw err('PRICING_CATALOGUE_UNAVAILABLE', 503, 'السعر الموحّد مفعّل، وأسعار الموسوعة مش متاحة على الخادم دلوقتي. الطلب ما اتقبلش ومفيش حاجة اتخصمت.');
-    catalogueCache = { at: now, prices, origin };
+    catalogueCache = { at: now, prices, entries, origin };
   }
   // Live overrides overlay, read fresh per request (admin-written doc).
-  // Overrides doc id must not use the reserved __..__ form (REST 400);
-  // optional overlay only, never let that break catalogue pricing.
+  // Overrides are an optional overlay only; never let a read failure
+  // break catalogue pricing.
   const overrideDoc = await fsGet('medicines/dawaya-live-price-overrides').catch(() => null);
   const overrides = overrideDoc ? decodeFields(overrideDoc.fields).priceOverrides : null;
-  return applyPriceOverrides(prices, overrides);
+  const finalPrices = applyPriceOverrides(prices, overrides);
+  const finalEntries = { ...(entries || {}) };
+  for (const [id, price] of Object.entries(finalPrices))
+    if (finalEntries[id]) finalEntries[id] = { ...finalEntries[id], price };
+  return { prices: finalPrices, entries: finalEntries };
 }
-export const resetCatalogueCacheForTests = () => { catalogueCache = { at: 0, prices: null, origin: '' }; };
+export const resetCatalogueCacheForTests = () => { catalogueCache = { at: 0, prices: null, entries: null, origin: '' }; };
 
 /* ---------- service account / Firestore REST ---------- */
 function pemBytes(pem) {
@@ -625,7 +719,14 @@ export async function handleAccept(context, fetchFn = fetch) {
     // failure throws 503 via fsGet: fail closed, never guess pricing.
     const configDoc = await fsGet('commerceConfig/global');
     const pricing = resolvePricingConfig(configDoc ? decodeFields(configDoc.fields) : null);
-    if (pricing.unified) pricing.cataloguePrices = await loadCataloguePrices(context, fetchFn, fsGet);
+    let catalogue = null;
+    const needsCatalogue = pricing.unified
+      || (input.decisions || []).some((d) => d.availability === 'alternative');
+    if (needsCatalogue) {
+      const loaded = await loadCatalogue(context, fetchFn, fsGet);
+      pricing.cataloguePrices = loaded.prices;
+      catalogue = loaded.entries;
+    }
     for (let attempt = 0; attempt < 3; attempt++) {
       const orderDoc = await fsGet(`commerceOrders/${encodeURIComponent(orderId)}`);
       if (!orderDoc) throw err('FORBIDDEN', 403, 'مش مسموح تقبل الطلب ده.');
@@ -651,7 +752,7 @@ export async function handleAccept(context, fetchFn = fetch) {
       const plan = planTrustedAcceptance({
         order, privateData: privateDoc ? decodeFields(privateDoc.fields) : null,
         publicPharmacy: publicDoc ? decodeFields(publicDoc.fields) : null,
-        ...input, now, pricing,
+        ...input, now, pricing, catalogue,
       });
       if (plan.noop) return reply({ ok: true, already: true, status: plan.remoteStatus, message: plan.message }, 200, headers);
       const writes = [{

@@ -1,17 +1,23 @@
 /*
- * Client for the trusted order-acceptance endpoint (both apps).
- * Production default: https://dawaya.online (endpoint proven on staging,
- * then production: smoke/E2E/cutover adversarial tests). 
- * VITE_TRUSTED_ACCEPT_BASE_URL overrides the base (staging builds).
- * Acceptance goes ONLY through this client; callers fail closed on any
- * error and never fall back to a direct Firestore write (production rules
- * deny direct acceptance, and a fallback could double-deduct if the
- * Worker actually committed but the response was lost).
+ * Phase 3.5/3.6 — client for the trusted order-acceptance endpoint, wired
+ * behind a flag in both apps (main Dawaya + Dawaya Pharmacies).
+ * Flagged OFF by default: only used when VITE_TRUSTED_ACCEPT_BASE_URL is
+ * set (staging first). Flag unset = the existing transactional acceptance
+ * runs unchanged. Flag set = acceptance goes ONLY through this client;
+ * callers fail closed on any error here and never fall back to a direct
+ * Firestore write (a fallback could double-deduct if the Worker actually
+ * committed but the response was lost).
  */
 export interface TrustedAcceptResult { ok: boolean; status?: string; already?: boolean; message: string; error?: string }
 
 export type TrustedAcceptAvailability = 'available' | 'unavailable' | 'alternative';
-export interface TrustedAcceptDecision { availability: TrustedAcceptAvailability; alternativeName?: string }
+export interface TrustedAcceptDecision {
+  medId?: string;
+  availability: TrustedAcceptAvailability;
+  /** Catalogue id of the proposed alternative; required for 'alternative'. */
+  alternativeMedId?: string;
+  alternativeName?: string;
+}
 export interface TrustedAcceptExpectedItem { medId: string; unit: string; qty: number }
 
 export function trustedAcceptBaseUrl(): string {
@@ -20,7 +26,7 @@ export function trustedAcceptBaseUrl(): string {
   // survives into the bundle unresolved (flag would never turn on).
   // Verified in the built bundle with the flag set and unset.
   const v = (import.meta as any).env?.VITE_TRUSTED_ACCEPT_BASE_URL;
-  return typeof v === 'string' && v.trim() ? v.trim().replace(/\/+$/, '') : 'https://dawaya.online';
+  return typeof v === 'string' ? v.trim().replace(/\/+$/, '') : '';
 }
 
 export function trustedAcceptEnabled(): boolean {
@@ -35,15 +41,22 @@ export function trustedAcceptEnabled(): boolean {
  */
 export function mapTrustedAcceptDecisions(
   mode: 'full' | 'partial',
-  decisions?: Array<{ availability?: string; alternativeName?: string }> | null,
+  decisions?: Array<{ medId?: string; availability?: string; alternativeMedId?: string; alternativeName?: string }> | null,
 ): TrustedAcceptDecision[] | undefined {
   if (!decisions) return undefined;
   return decisions.map((d) => {
-    if (mode === 'full') return { availability: 'available' as const };
+    const medId = typeof d?.medId === 'string' && d.medId.trim() ? { medId: d.medId.trim() } : {};
+    if (mode === 'full') return { ...medId, availability: 'available' as const };
     const availability: TrustedAcceptAvailability =
       d?.availability === 'unavailable' || d?.availability === 'alternative' ? d.availability : 'available';
+    if (availability !== 'alternative') return { ...medId, availability };
+    const alternativeMedId = typeof d?.alternativeMedId === 'string' ? d.alternativeMedId.trim() : '';
     const alt = typeof d?.alternativeName === 'string' ? d.alternativeName.trim() : '';
-    return availability === 'alternative' && alt ? { availability, alternativeName: alt } : { availability };
+    return {
+      ...medId, availability,
+      ...(alternativeMedId ? { alternativeMedId } : {}),
+      ...(alt ? { alternativeName: alt } : {}),
+    };
   });
 }
 
@@ -63,7 +76,7 @@ export async function acceptOrderViaTrustedWorker(args: {
   orderId: string;
   idToken: string;
   mode: 'full' | 'partial';
-  decisions?: Array<{ availability: TrustedAcceptAvailability; alternativeName?: string }>;
+  decisions?: TrustedAcceptDecision[];
   expectedItems?: TrustedAcceptExpectedItem[];
   /** Test seams only; production callers omit both. */
   baseUrl?: string;
@@ -97,4 +110,102 @@ export async function acceptOrderViaTrustedWorker(args: {
     error: ok ? undefined : String(data?.error || `HTTP_${resp.status}`),
     message: String(data?.message || (ok ? 'تم قبول الطلب.' : 'قبول الطلب ما كملش، ومفيش حاجة اتغيرت.')),
   };
+}
+
+/* ---------- trusted order-flow endpoints (decision / return / cancel) ---------- */
+
+export interface TrustedOrderFlowResult {
+  ok: boolean;
+  status?: string;
+  already?: boolean;
+  message: string;
+  error?: string;
+}
+
+/**
+ * One POST to a trusted order-flow endpoint. Fail closed exactly like
+ * acceptance: success needs HTTP success AND the endpoint's ok flag, and
+ * callers must never fall back to a direct Firestore status write (the
+ * rules deny those transitions; a fallback would also risk double stock
+ * movement if the endpoint committed but the response was lost).
+ * Base URL: VITE_TRUSTED_ACCEPT_BASE_URL when set (pharmacy app /
+ * staging), otherwise same-origin — the endpoints ship with this site.
+ */
+async function postOrderFlow(args: {
+  path: string;
+  idToken: string;
+  body: Record<string, unknown>;
+  baseUrl?: string;
+  fetchFn?: typeof fetch;
+}): Promise<TrustedOrderFlowResult> {
+  if (!args.idToken)
+    return { ok: false, error: 'NO_ID_TOKEN', message: 'لازم تسجل دخولك الأول، ومفيش حاجة اتغيرت.' };
+  const base = (args.baseUrl ?? trustedAcceptBaseUrl()).replace(/\/+$/, '');
+  let resp: Response;
+  try {
+    resp = await (args.fetchFn ?? fetch)(`${base}${args.path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${args.idToken}` },
+      body: JSON.stringify(args.body),
+    });
+  } catch {
+    return { ok: false, error: 'NETWORK', message: 'مفيش اتصال بخدمة الطلبات، ومفيش حاجة اتغيرت. جرّب تاني.' };
+  }
+  const data = await resp.json().catch(() => ({}));
+  const ok = resp.ok && data?.ok === true;
+  return {
+    ok,
+    status: typeof data?.status === 'string' ? data.status : undefined,
+    already: Boolean(data?.already),
+    error: ok ? undefined : String(data?.error || `HTTP_${resp.status}`),
+    message: String(data?.message || (ok ? 'تم.' : 'الإجراء ما كملش، ومفيش حاجة اتغيرت.')),
+  };
+}
+
+/** Customer approves/declines a partial offer (deducts alternatives / restores). */
+export function customerDecisionViaTrustedWorker(args: {
+  orderId: string; idToken: string; decision: 'approve' | 'decline';
+  baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<TrustedOrderFlowResult> {
+  return postOrderFlow({
+    path: `/api/orders/${encodeURIComponent(args.orderId)}/customer-decision`,
+    idToken: args.idToken, body: { decision: args.decision },
+    baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}
+
+/** Customer reports the order never arrived (no stock change). */
+export function notReceivedViaTrustedWorker(args: {
+  orderId: string; idToken: string; reason: string;
+  baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<TrustedOrderFlowResult> {
+  return postOrderFlow({
+    path: `/api/orders/${encodeURIComponent(args.orderId)}/not-received`,
+    idToken: args.idToken, body: { reason: String(args.reason || '').trim().slice(0, 300) },
+    baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}
+
+/** Pharmacy confirms a return / not-received and restocks exactly once. */
+export function pharmacyReturnViaTrustedWorker(args: {
+  orderId: string; idToken: string; reason: string;
+  baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<TrustedOrderFlowResult> {
+  return postOrderFlow({
+    path: `/api/pharmacy/orders/${encodeURIComponent(args.orderId)}/return`,
+    idToken: args.idToken, body: { reason: String(args.reason || '').trim().slice(0, 300) },
+    baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}
+
+/** Pharmacy cancels an awaiting_customer offer with a reason; stock restores. */
+export function pharmacyCancelViaTrustedWorker(args: {
+  orderId: string; idToken: string; reason: string;
+  baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<TrustedOrderFlowResult> {
+  return postOrderFlow({
+    path: `/api/pharmacy/orders/${encodeURIComponent(args.orderId)}/cancel`,
+    idToken: args.idToken, body: { reason: String(args.reason || '').trim().slice(0, 300) },
+    baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
 }

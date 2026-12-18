@@ -103,8 +103,13 @@ test('body validation rejects trusted-field smuggling', () => {
     { decisions: [{ availability: 'available', qty: 1 }] }, { decisions: [{ availability: 'available', unitPrice: 1 }] },
     { mode: 'force' }])
     assert.throws(() => validateAcceptBody(body), (e) => e.code === 'INVALID_INPUT');
-  assert.deepEqual(validateAcceptBody({ mode: 'partial', decisions: [{ availability: 'alternative', alternativeName: 'B' }] }),
-    { mode: 'partial', decisions: [{ availability: 'alternative', alternativeName: 'B' }], expectedItems: undefined });
+  assert.deepEqual(validateAcceptBody({ mode: 'partial', decisions: [{ medId: 'a', availability: 'alternative', alternativeMedId: 'b', alternativeName: 'B' }] }),
+    { mode: 'partial', decisions: [{ medId: 'a', availability: 'alternative', alternativeMedId: 'b', alternativeName: 'B' }], expectedItems: undefined });
+  // Free-text alternative alone is rejected; tampered price/qty too.
+  assert.throws(() => validateAcceptBody({ mode: 'partial', decisions: [{ availability: 'alternative', alternativeName: 'B' }] }),
+    (e) => e.code === 'ALTERNATIVE_MED_ID_REQUIRED');
+  assert.throws(() => validateAcceptBody({ mode: 'partial', decisions: [{ availability: 'alternative', alternativeMedId: 'b', unitPrice: 1 }] }),
+    (e) => e.code === 'INVALID_INPUT');
 });
 test('ledger id deterministic (retry cannot duplicate)', () => {
   const r1 = plan(order([{ medId: 'a', qty: 1, unit: 'box', unitPrice: 50 }]), priv({ a: shelf(100) }));
