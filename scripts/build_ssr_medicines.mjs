@@ -80,6 +80,10 @@ const FORM_AR = {
   vaginal_suppository: 'لبوس مهبلي فقط — لا شرجي',
   solution_for_peritoneal_dialysis: 'محلول غسيل بريتوني — لا يُحقن وريديًا ولا يُشرب',
   multipurpose_contact_lens_solution: 'محلول عدسات لاصقة — لا يُقطر في العين ولا يُبلع',
+  dental_cartridge: 'خرطوشة تخدير أسنان — للحقن بيد طبيب الأسنان فقط',
+  topical_gel: 'جل موضعي للجلد — لا يُبلع',
+  scalp_application: 'محلول موضعي لفروة الرأس — لا يُبلع',
+  rectal_enema: 'حقنة شرجية / إنيما — لا تُؤخذ بالفم',
 };
 
 const ROUTE_AR = {
@@ -119,6 +123,7 @@ const ROUTE_AR = {
   diluent_only: 'مذيب / مخفف فقط — لا يُحقن مباشرة في الوريد',
   contact_lens_care: 'للعناية بالعدسات فقط — لا يُقطر في العين ولا يُبلع',
   subcutaneous_intramuscular_intravenous: 'حقن تحت الجلد أو عضلي أو وريدي ببطء',
+  dental_infiltration: 'تخدير موضعي بالحقن في الفم بيد طبيب الأسنان فقط',
 };
 
 function trim(value, max) {
