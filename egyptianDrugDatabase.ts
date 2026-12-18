@@ -32,9 +32,13 @@ export type DosageFormType =
   | 'prefilled_syringe'
   | 'cartridge'
   | 'vial'
-  | 'sublingual_tablet';
+  | 'sublingual_tablet'
+  | 'inhaler'
+  | 'inhalation_capsule'
+  | 'nebuliser_solution'
+  | 'nasal_spray';
 
-export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal';
+export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal';
 
 export interface ActiveIngredientRecord {
   id: string;
@@ -94,6 +98,10 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   cartridge: { ar: 'خرطوشة قلم حقن', en: 'Pen Cartridge', fr: 'Cartouche pour stylo', es: 'Cartucho para pluma'},
   vial: { ar: 'فيال للحقن', en: 'Vial for Injection', fr: 'Flacon injectable', es: 'Vial inyectable'},
   sublingual_tablet: { ar: 'أقراص تحت اللسان', en: 'Sublingual Tablets', fr: 'Comprimés sublinguaux', es: 'Comprimidos sublinguales'},
+  inhaler: { ar: 'بخاخة استنشاق', en: 'Inhaler', fr: 'Inhalateur', es: 'Inhalador'},
+  inhalation_capsule: { ar: 'كبسولات استنشاق', en: 'Inhalation Capsules', fr: "Capsules pour inhalation", es: 'Cápsulas para inhalación'},
+  nebuliser_solution: { ar: 'محلول للاستنشاق بالنيبولايزر', en: 'Nebuliser Solution', fr: 'Solution pour nébulisation', es: 'Solución para nebulización'},
+  nasal_spray: { ar: 'بخاخ أنف', en: 'Nasal Spray', fr: 'Spray nasal', es: 'Spray nasal'},
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
@@ -106,6 +114,8 @@ export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
   sublingual: { ar: 'تحت اللسان', en: 'Sublingual', fr: 'Sublinguale', es: 'Sublingual'},
   intravenous: { ar: 'حقن وريدي فقط (IV)', en: 'Intravenous Injection Only (IV)', fr: 'Injection intraveineuse uniquement (IV)', es: 'Inyección intravenosa únicamente (IV)'},
   intravenous_subcutaneous: { ar: 'حقن وريدي أو تحت الجلد (IV / SC)', en: 'Intravenous or Subcutaneous Injection (IV / SC)', fr: 'Injection intraveineuse ou sous-cutanée (IV / SC)', es: 'Inyección intravenosa o subcutánea (IV / SC)'},
+  inhalation: { ar: 'استنشاق', en: 'Inhalation', fr: 'Inhalation', es: 'Inhalación'},
+  nasal: { ar: 'عن طريق الأنف', en: 'Nasal', fr: 'Voie nasale', es: 'Vía nasal'},
 };
 
 export const ACTIVE_INGREDIENTS: ActiveIngredientRecord[] = [

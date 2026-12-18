@@ -42,6 +42,10 @@ const FORM_AR = {
   cartridge: 'خرطوشة قلم حقن',
   vial: 'فيال للحقن',
   sublingual_tablet: 'أقراص تحت اللسان',
+  inhaler: 'بخاخة استنشاق',
+  inhalation_capsule: 'كبسولات استنشاق',
+  nebuliser_solution: 'محلول نيبولايزر',
+  nasal_spray: 'بخاخ أنف',
 };
 
 const ROUTE_AR = {
@@ -54,6 +58,8 @@ const ROUTE_AR = {
   sublingual: 'تحت اللسان',
   intravenous: 'حقن وريدي فقط',
   intravenous_subcutaneous: 'حقن وريدي أو تحت الجلد',
+  inhalation: 'استنشاق',
+  nasal: 'عن طريق الأنف',
 };
 
 function trim(value, max) {
