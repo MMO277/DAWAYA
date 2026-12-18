@@ -32,6 +32,8 @@ import {
  subscribePharmacyPrivate,
 } from './dawayaCommerceStore';
 import { usePharmacyStockCatchUp } from './usePharmacyStockCatchUp';
+import { auth } from './firebase';
+import { acceptOrderViaTrustedWorker } from './trustedOrderAcceptClient';
 
 export interface DawayaPharmacyOpsSuiteProps {
  /** Strictly isolated pharmacy ID for this tenant (owners see only their bound pharmacy). */
@@ -83,6 +85,9 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const [openChatOrderId, setOpenChatOrderId] = useState<string | null>(null);
  const [orderChatInputs, setOrderChatInputs] = useState<Record<string, string>>({});
  const [rejectingOrderId, setRejectingOrderId] = useState<string | null>(null);
+ const [acceptingOrderIds, setAcceptingOrderIds] = useState<Set<string>>(new Set());
+ const acceptingOrderIdsRef = useRef<Set<string>>(new Set());
+ const [acceptErrors, setAcceptErrors] = useState<Record<string, string>>({});
  const [cancellingOrderId, setCancellingOrderId] = useState<string | null>(null);
  const [courierPick, setCourierPick] = useState<Record<string, string>>({});
  const [courierEditingId, setCourierEditingId] = useState<string | null>(null);
@@ -397,159 +402,52 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  }));
  };
 
- const approveAndRevealOrder = (orderId: string, mode: 'full'| 'partial'= 'full') => {
- const now = Date.now();
- updateState((prev) => {
- const target = prev.orders.find((o) => o.id === orderId);
- if (!target) return prev;
- const nextInvs = { ...prev.inventories };
- const phInv = { ...(nextInvs[ph.id] || {}) };
- const nextLedger = [...(prev.stockLedger[ph.id] || [])];
-
- const updatedItems = (target.items || []).map((it, idx) => {
+ /**
+  * Trusted acceptance: decisions + expectedItems snapshot go ONLY to the
+  * production trusted endpoint, which reprices, deducts stock exactly once
+  * and commits order+inventory atomically. No direct Firestore write and
+  * no fallback on error (production rules deny direct acceptance anyway);
+  * Firestore listeners bring the confirmed state back. Duplicate taps are
+  * blocked locally and are a server-side no-op.
+  */
+ const approveAndRevealOrder = async (orderId: string, mode: 'full' | 'partial' = 'full') => {
+ if (acceptingOrderIdsRef.current.has(orderId)) return;
+ const target = state.orders.find((o) => o.id === orderId);
+ if (!target) { notify('الطلب ده مش ظاهر في القائمة الحالية، حدّث الصفحة وجرب تاني.'); return; }
+ const expectedItems = (target.items || []).map((it) => ({ medId: it.medId, unit: it.unit, qty: it.qty }));
+ const decisions = (target.items || []).map((it, idx) => {
  const key = `${it.medId}-${idx}`;
- const avail: OrderItemAvailability = mode === 'full'? 'available': getItemAvail(orderId, key, it.availability);
+ const availability: OrderItemAvailability = mode === 'full' ? 'available' : getItemAvail(orderId, key, it.availability);
  const altName = (itemAltDrafts[orderId]?.[key] ?? it.alternativeName ?? '').trim();
- return {
- ...it,
- availability: avail,
- alternativeName: avail === 'alternative'&& altName ? altName : undefined,
- };
+ return { availability, alternativeName: availability === 'alternative' && altName ? altName : undefined };
  });
-
- const availableItems = updatedItems.filter((it) => it.availability !== 'unavailable');
- const unavailableItems = updatedItems.filter((it) => it.availability === 'unavailable');
- const altItems = updatedItems.filter((it) => it.availability === 'alternative');
-
- // The pharmacy's own prices win: what the patient submitted is only a quote.
- const pricedItems = updatedItems.map((it) => {
- const calc = computeUnitPricing(prev, ph.id, it.medId, Number(it.unitPrice) || 50);
- const nextPrice =
- it.unit === 'box'? calc.boxPrice : it.unit === 'strip'? calc.stripPrice : calc.tabletPrice;
- return {
- ...it,
- unitPrice: Number.isFinite(nextPrice) && nextPrice > 0 ? nextPrice : Number(it.unitPrice) || 0,
- };
- });
- // Orders created before the price breakdown existed keep the old cash behaviour.
- const hasPriceShape =
- typeof target.subtotal === 'number'&&
- typeof target.discount === 'number'&&
- typeof target.deliveryFee === 'number';
-
- if (!target.deducted) {
- availableItems.forEach((it) => {
- const cur = phInv[it.medId] || { shelfUnits: 0, warehouseBoxes: 0, outOfStock: false };
- const tabs = unitsToBaseTablets(prev, ph.id, it.medId, it.unit, it.qty);
- phInv[it.medId] = { ...cur, shelfUnits: Math.max(0, cur.shelfUnits - tabs) };
- nextLedger.unshift({
- id: `mv-on-${now}-${it.medId}`,
- type: 'online',
- medName: it.medName,
- delta: `-${it.qty} ${COMMERCE_UNIT_LABELS[it.unit]}`,
- note: `خصم تلقائي — تجهيز طلب ${orderId}`,
- time: 'الآن',
- });
- });
+ acceptingOrderIdsRef.current.add(orderId);
+ setAcceptingOrderIds(new Set(acceptingOrderIdsRef.current));
+ setAcceptErrors((prev) => { const next = { ...prev }; delete next[orderId]; return next; });
+ try {
+ const user = auth?.currentUser;
+ if (!user) throw new Error('لازم تسجل دخولك الأول عشان تقبل الطلب، فالطلب ما اتقبلش ومفيش حاجة اتخصمت.');
+ let idToken: string;
+ try { idToken = await user.getIdToken(); }
+ catch { throw new Error('تعذر تجهيز جلسة تسجيل الدخول لقبول الطلب، فالطلب ما اتقبلش ومفيش حاجة اتخصمت. جرّب تاني.'); }
+ const result = await acceptOrderViaTrustedWorker({ orderId, idToken, mode, decisions, expectedItems });
+ if (!result.ok || !result.status) {
+ throw new Error(result.ok
+ ? 'خدمة قبول الطلبات ردت من غير حالة واضحة، فمش هنأكد القبول من هنا. حدّث الصفحة وراجع حالة الطلب قبل أي محاولة تانية.'
+ : result.message);
  }
- nextInvs[ph.id] = phInv;
-
- const isPartial = mode === 'partial'&& (unavailableItems.length > 0 || altItems.length > 0);
- // Charge every line that is still being handed over: available + substitute.
- // Only `unavailable`lines are dropped, and the dropped amount is reported.
- const partialSummary = summarizeOrderLines(pricedItems);
- const pricedSubtotal = Math.round(partialSummary.chargeable * 100) / 100;
- const pricedDiscount = hasPriceShape
- ? Math.min(Math.max(0, Number(target.discount) || 0), pricedSubtotal)
- : 0;
- const pricedDeliveryFee = hasPriceShape ? Math.max(0, Number(target.deliveryFee) || 0) : 0;
- const pricedTotal = Math.max(
- 0,
- Math.round((pricedSubtotal - pricedDiscount + pricedDeliveryFee) * 100) / 100
- );
- const recalculatedCash = hasPriceShape
- ? pricedTotal
- : isPartial
- ? Math.max(0, partialSummary.chargeable)
- : target.collectedCash;
-
- const parts: string[] = [];
- if (isPartial) {
- parts.push('تم تجهيز الأصناف المتوفرة من طلبك.');
- if (unavailableItems.length > 0) {
- parts.push(`غير متوفر حالياً: ${unavailableItems.map((i) => i.medName).join('، ')}.`);
- parts.push(`تم خصم ${partialSummary.deduction} ج.م من الإجمالي، والمطلوب من المندوب ${recalculatedCash} ج.م.`);
- }
- parts.push('الطلب محتاج موافقتك من شاشة طلباتك: وافق عليه أو ارفضه ونرجّع المخزون.');
- if (altItems.length > 0) {
- parts.push(
- `بدائل مقترحة: ${altItems
- .map((i) => (i.alternativeName ? `${i.medName} ← ${i.alternativeName}`: i.medName))
- .join('، ')}.`
- );
- }
- } else {
- parts.push('تم تأكيد وتجهيز الطلب بالكامل وإظهار العنوان للمندوب.');
- }
-
- const plainReply = parts.join('');
- const encodedReply = encodePrivateOrderMsg(plainReply, target.id, target.pharmacyId);
-
- const newLostEntries = unavailableItems.map((u, idx) => ({
- id: `ld-${now}-${idx}-${u.medId}`,
- pharmacyId: ph.id,
- medId: u.medId,
- medName: u.medName,
- qty: u.qty || 1,
- timestamp: now,
- }));
-
- return {
- ...prev,
- inventories: nextInvs,
- stockLedger: { ...prev.stockLedger, [ph.id]: nextLedger },
- lostDemands: [...newLostEntries, ...(prev.lostDemands || [])].slice(0, 120),
- orders: prev.orders.map((o) =>
- o.id === orderId
- ? {
- ...o,
- items: pricedItems,
- ...(hasPriceShape
- ? {
- subtotal: pricedSubtotal,
- discount: pricedDiscount,
- deliveryFee: pricedDeliveryFee,
- total: pricedTotal,
- }
- : {}),
- collectedCash: recalculatedCash,
- status: isPartial ? 'awaiting_customer': 'ready',
- customerApproval: isPartial ? 'pending': undefined,
- customerDecidedAt: undefined,
- deducted: true,
- locationRevealed: true,
- chatExpiresAt: now + ORDER_CHAT_TTL_MS,
- chat: [
- ...(o.chat || []),
- {
- id: `m-${now}`,
- sender: 'pharmacist',
- text: encodedReply,
- encrypted: true,
- sentAt: now,
- time: 'الآن',
- },
- ],
- }
- : o
- ),
- };
- });
- notify(
- mode === 'partial'
+ notify(result.already ? result.message
+ : mode === 'partial' && result.status === 'awaiting_customer'
  ? `تم تجهيز الأصناف المتوفرة وإرسال الطلب ${orderId} لموافقة العميل`
- : `تمت الموافقة على ${orderId} وخصم المخزون وإظهار العنوان والرقم تلقائيًا`
- );
+ : result.message);
+ } catch (e) {
+ const message = e instanceof Error && e.message ? e.message : 'قبول الطلب ما كملش ومفيش حاجة اتغيرت. جرّب تاني.';
+ setAcceptErrors((prev) => ({ ...prev, [orderId]: message }));
+ notify(message);
+ } finally {
+ acceptingOrderIdsRef.current.delete(orderId);
+ setAcceptingOrderIds(new Set(acceptingOrderIdsRef.current));
+ }
  };
 
  /**
@@ -1857,19 +1755,27 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  </div>
  )}
 
+ {acceptErrors[o.id] && (
+ <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#FEF2F2', color: '#991B1B', border: '1px solid #FECACA'}}>
+ {acceptErrors[o.id]}
+ </div>
+ )}
+
  {/* Multi-Response Action Buttons */}
  {o.status === 'pending'&& (
  <div style={{ display: 'grid', gap: '8px'}}>
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px'}}>
  <button
  type="button"
+ disabled={acceptingOrderIds.has(o.id)}
  onClick={() => approveAndRevealOrder(o.id, 'full')}
  style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer'}}
  >
- <Icon name="check"size={15} style={{ verticalAlign: "-0.15em"}} /> تأكيد وتجهيز الطلب بالكامل
+ <Icon name="check"size={15} style={{ verticalAlign: "-0.15em"}} /> {acceptingOrderIds.has(o.id) ? 'بيتنفذ…' : 'تأكيد وتجهيز الطلب بالكامل'}
  </button>
  <button
  type="button"
+ disabled={acceptingOrderIds.has(o.id)}
  onClick={() => approveAndRevealOrder(o.id, 'partial')}
  style={{
  background: hasUnavailableOrAlt ? '#D97706': '#FFFBEB',
@@ -1882,7 +1788,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  cursor: 'pointer',
  }}
  >
- تجهيز المتوفر فقط (إبلاغ بالنواقص)
+ {acceptingOrderIds.has(o.id) ? 'بيتنفذ…' : 'تجهيز المتوفر فقط (إبلاغ بالنواقص)'}
  </button>
  <button
  type="button"
