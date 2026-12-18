@@ -60,6 +60,7 @@ const FORM_AR = {
   mouthwash: 'غسول فم / مضمضة — لا يُبلع',
   impregnated_dressing: 'ضمادة مشبعة موضعية',
   eye_ointment: 'مرهم عين',
+  topical_solution: 'محلول موضعي للجلد — لا يُبلع',
 };
 
 const ROUTE_AR = {
