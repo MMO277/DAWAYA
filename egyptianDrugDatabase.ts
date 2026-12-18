@@ -61,9 +61,14 @@ export type DosageFormType =
   | 'oral_spray'
   | 'ear_drops'
   | 'irrigation_solution'
-  | 'foaming_solution';
+  | 'foaming_solution'
+  | 'oral_solution'
+  | 'lozenge'
+  | 'vaginal_suppository'
+  | 'solution_for_peritoneal_dialysis'
+  | 'multipurpose_contact_lens_solution';
 
-export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal'| 'rectal'| 'catheter_lock'| 'intratracheal'| 'otic'| 'irrigation'| 'diluent_only';
+export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal'| 'rectal'| 'catheter_lock'| 'intratracheal'| 'otic'| 'irrigation'| 'diluent_only'| 'contact_lens_care'| 'subcutaneous_intramuscular_intravenous';
 
 export interface ActiveIngredientRecord {
   id: string;
@@ -152,6 +157,11 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   ear_drops: { ar: 'قطرة أذن', en: 'Ear Drops', fr: 'Gouttes auriculaires', es: 'Gotas óticas'},
   irrigation_solution: { ar: 'محلول غسيل جراحي — ليس للحقن ولا للشرب', en: 'Irrigation Solution — Not for Injection or Oral Use', fr: "Solution d'irrigation", es: 'Solución de irrigación'},
   foaming_solution: { ar: 'محلول مطهر رغوي موضعي — لا يُبلع', en: 'Antiseptic Foaming Solution — Do Not Swallow', fr: 'Solution moussante antiseptique — ne pas avaler', es: 'Solución espumosa antiséptica — no tragar'},
+  oral_solution: { ar: 'محلول فموي', en: 'Oral Solution', fr: 'Solution buvable', es: 'Solución oral'},
+  lozenge: { ar: 'أقراص استحلاب', en: 'Lozenges', fr: 'Pastilles à sucer', es: 'Pastillas para chupar'},
+  vaginal_suppository: { ar: 'لبوس مهبلي فقط — لا شرجي', en: 'Vaginal Suppository — Never Rectal', fr: 'Ovule vaginal — jamais rectal', es: 'Óvulo vaginal — nunca rectal'},
+  solution_for_peritoneal_dialysis: { ar: 'محلول غسيل بريتوني — لا يُحقن وريديًا ولا يُشرب', en: 'Peritoneal Dialysis Solution — Never IV or Oral', fr: 'Solution de dialyse péritonéale', es: 'Solución de diálisis peritoneal'},
+  multipurpose_contact_lens_solution: { ar: 'محلول متعدد الاستعمالات للعدسات اللاصقة — لا يُقطر في العين ولا يُبلع', en: 'Multipurpose Contact Lens Solution — Never Eye Drops or Oral', fr: 'Solution multifonction pour lentilles', es: 'Solución multipropósito para lentes'},
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
@@ -189,6 +199,8 @@ export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
   otic: { ar: 'للأذن فقط', en: 'Otic (Ear Only)', fr: 'Auriculaire uniquement', es: 'Ótica únicamente'},
   irrigation: { ar: 'غسيل جراحي فقط — لا يُحقن ولا يُشرب', en: 'Surgical Irrigation Only — Never Inject or Drink', fr: 'Irrigation chirurgicale uniquement', es: 'Solo irrigación quirúrgica'},
   diluent_only: { ar: 'مذيب / مخفف فقط — لا يُحقن مباشرة في الوريد', en: 'Diluent Only — Never Direct IV Injection', fr: 'Diluant uniquement — jamais en IV directe', es: 'Solo diluyente — nunca IV directa'},
+  contact_lens_care: { ar: 'للعناية بالعدسات اللاصقة فقط — لا يُقطر في العين ولا يُبلع', en: 'Contact Lens Care Only — Never Eye Drops or Oral', fr: 'Entretien des lentilles uniquement', es: 'Solo cuidado de lentes de contacto'},
+  subcutaneous_intramuscular_intravenous: { ar: 'حقن تحت الجلد أو عضلي أو وريدي ببطء', en: 'Subcutaneous, Intramuscular or Slow Intravenous Injection', fr: 'Injection sous-cutanée, intramusculaire ou intraveineuse lente', es: 'Inyección subcutánea, intramuscular o intravenosa lenta'},
 };
 
 export const ACTIVE_INGREDIENTS: ActiveIngredientRecord[] = [

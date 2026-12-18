@@ -75,6 +75,11 @@ const FORM_AR = {
   ear_drops: 'قطرة أذن',
   irrigation_solution: 'محلول غسيل جراحي — ليس للحقن ولا للشرب',
   foaming_solution: 'محلول مطهر رغوي موضعي — لا يُبلع',
+  oral_solution: 'محلول فموي',
+  lozenge: 'أقراص استحلاب',
+  vaginal_suppository: 'لبوس مهبلي فقط — لا شرجي',
+  solution_for_peritoneal_dialysis: 'محلول غسيل بريتوني — لا يُحقن وريديًا ولا يُشرب',
+  multipurpose_contact_lens_solution: 'محلول عدسات لاصقة — لا يُقطر في العين ولا يُبلع',
 };
 
 const ROUTE_AR = {
@@ -112,6 +117,8 @@ const ROUTE_AR = {
   irrigation: 'غسيل جراحي فقط — لا يُحقن ولا يُشرب',
   otic: 'للأذن فقط',
   diluent_only: 'مذيب / مخفف فقط — لا يُحقن مباشرة في الوريد',
+  contact_lens_care: 'للعناية بالعدسات فقط — لا يُقطر في العين ولا يُبلع',
+  subcutaneous_intramuscular_intravenous: 'حقن تحت الجلد أو عضلي أو وريدي ببطء',
 };
 
 function trim(value, max) {
