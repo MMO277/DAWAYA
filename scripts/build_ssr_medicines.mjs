@@ -53,6 +53,7 @@ const FORM_AR = {
   chewable_gum: 'علكة قابلة للمضغ',
   oral_paste: 'معجون فموي',
   intrauterine_device: 'لولب رحمي',
+  haemodialysis_solution: 'محلول / مركز غسيل كلى',
 };
 
 const ROUTE_AR = {

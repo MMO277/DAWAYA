@@ -43,7 +43,8 @@ export type DosageFormType =
   | 'nasal_solution'
   | 'chewable_gum'
   | 'oral_paste'
-  | 'intrauterine_device';
+  | 'intrauterine_device'
+  | 'haemodialysis_solution';
 
 export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection';
 
@@ -115,6 +116,7 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   nasal_solution: { ar: 'محلول أنفي', en: 'Nasal Solution', fr: 'Solution nasale', es: 'Solución nasal'},
   chewable_gum: { ar: 'علكة قابلة للمضغ', en: 'Chewable Gum', fr: 'Gomme à mâcher', es: 'Chicle masticable'},
   oral_paste: { ar: 'معجون فموي للثة والفم', en: 'Oral Paste', fr: 'Pâte buccale', es: 'Pasta oral'},
+  haemodialysis_solution: { ar: 'محلول / مركز غسيل كلى', en: 'Haemodialysis Solution / Concentrate', fr: 'Solution / concentré d’hémodialyse', es: 'Solución / concentrado de hemodiálisis'},
   intrauterine_device: { ar: 'لولب رحمي', en: 'Intrauterine Device', fr: 'Dispositif intra-utérin', es: 'Dispositivo intrauterino'},
 };
 
