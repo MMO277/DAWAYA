@@ -38,9 +38,12 @@ export type DosageFormType =
   | 'nebuliser_solution'
   | 'nasal_spray'
   | 'topical_spray'
-  | 'vaginal_cream';
+  | 'vaginal_cream'
+  | 'inhalation_liquid'
+  | 'nasal_solution'
+  | 'chewable_gum';
 
-export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal';
+export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular';
 
 export interface ActiveIngredientRecord {
   id: string;
@@ -106,6 +109,9 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   nasal_spray: { ar: 'بخاخ أنف', en: 'Nasal Spray', fr: 'Spray nasal', es: 'Spray nasal'},
   topical_spray: { ar: 'سبراي موضعي للجلد', en: 'Topical Spray', fr: 'Spray topique', es: 'Spray tópico'},
   vaginal_cream: { ar: 'كريم مهبلي', en: 'Vaginal Cream', fr: 'Crème vaginale', es: 'Crema vaginal'},
+  inhalation_liquid: { ar: 'سائل استنشاقي للتخدير', en: 'Inhalation Liquid (Anaesthetic)', fr: 'Liquide pour inhalation (anesthésique)', es: 'Líquido para inhalación (anestésico)'},
+  nasal_solution: { ar: 'محلول أنفي', en: 'Nasal Solution', fr: 'Solution nasale', es: 'Solución nasal'},
+  chewable_gum: { ar: 'علكة قابلة للمضغ', en: 'Chewable Gum', fr: 'Gomme à mâcher', es: 'Chicle masticable'},
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
@@ -122,6 +128,8 @@ export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
   nasal: { ar: 'عن طريق الأنف', en: 'Nasal', fr: 'Voie nasale', es: 'Vía nasal'},
   ophthalmic: { ar: 'للعين فقط', en: 'Ophthalmic (Eye Only)', fr: 'Ophtalmique (œil uniquement)', es: 'Oftálmica (solo ojo)'},
   vaginal: { ar: 'مهبلي', en: 'Vaginal', fr: 'Vaginale', es: 'Vaginal'},
+  intravenous_subcutaneous_intrathecal: { ar: 'حقن وريدي أو تحت الجلد أو داخل القراب', en: 'Intravenous, Subcutaneous or Intrathecal Injection', fr: 'Injection intraveineuse, sous-cutanée ou intrathécale', es: 'Inyección intravenosa, subcutánea o intratecal'},
+  subcutaneous_intramuscular: { ar: 'حقن تحت الجلد أو عضلي', en: 'Subcutaneous or Intramuscular Injection', fr: 'Injection sous-cutanée ou intramusculaire', es: 'Inyección subcutánea o intramuscular'},
 };
 
 export const ACTIVE_INGREDIENTS: ActiveIngredientRecord[] = [

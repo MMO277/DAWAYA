@@ -48,6 +48,9 @@ const FORM_AR = {
   nasal_spray: 'بخاخ أنف',
   topical_spray: 'سبراي موضعي',
   vaginal_cream: 'كريم مهبلي',
+  inhalation_liquid: 'سائل استنشاقي للتخدير',
+  nasal_solution: 'محلول أنفي',
+  chewable_gum: 'علكة قابلة للمضغ',
 };
 
 const ROUTE_AR = {
@@ -64,6 +67,8 @@ const ROUTE_AR = {
   nasal: 'عن طريق الأنف',
   ophthalmic: 'للعين فقط',
   vaginal: 'مهبلي',
+  intravenous_subcutaneous_intrathecal: 'حقن وريدي أو تحت الجلد أو داخل القراب',
+  subcutaneous_intramuscular: 'حقن تحت الجلد أو عضلي',
 };
 
 function trim(value, max) {
