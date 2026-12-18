@@ -83,6 +83,8 @@ const ROUTE_AR = {
   intrauterine: 'داخل الرحم',
   local_regional_injection: 'حقن موضعي / تخدير ناحي',
   transdermal: 'لصقة على الجلد',
+  intravenous_intra_arterial: 'حقن وريدي أو داخل الشريان فقط — لا عضلي ولا داخل القراب',
+  intravenous_intrathecal: 'حقن وريدي أو داخل القراب حسب التركيز — لا عضلي',
 };
 
 function trim(value, max) {
