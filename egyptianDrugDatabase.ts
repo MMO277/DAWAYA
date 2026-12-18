@@ -78,9 +78,11 @@ export type DosageFormType =
   | 'vaginal_ovule'
   | 'powder_for_suspension'
   | 'nail_solution'
-  | 'nasal_irrigation_kit';
+  | 'nasal_irrigation_kit'
+  | 'vaginal_delivery_system'
+  | 'implant';
 
-export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal'| 'rectal'| 'catheter_lock'| 'intratracheal'| 'otic'| 'irrigation'| 'diluent_only'| 'contact_lens_care'| 'subcutaneous_intramuscular_intravenous'| 'dental_infiltration' | 'intramuscular_or_deep_subcutaneous' | 'oral_rectal' | 'ophthalmic_device';
+export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal'| 'rectal'| 'catheter_lock'| 'intratracheal'| 'otic'| 'irrigation'| 'diluent_only'| 'contact_lens_care'| 'subcutaneous_intramuscular_intravenous'| 'dental_infiltration' | 'intramuscular_or_deep_subcutaneous' | 'oral_rectal' | 'ophthalmic_device' | 'subdermal_implant';
 
 export interface ActiveIngredientRecord {
   id: string;
@@ -186,6 +188,8 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   powder_for_suspension: { ar: 'مسحوق للتحضير (فموي/شرجي حسب النشرة)', en: 'Powder for Suspension', fr: 'Poudre pour suspension', es: 'Polvo para suspensión'},
   nail_solution: { ar: 'محلول أظافر موضعي — لا يُبلع', en: 'Nail Solution — Do Not Swallow', fr: 'Solution pour ongles', es: 'Solución para uñas'},
   nasal_irrigation_kit: { ar: 'طقم غسيل أنف — لا يُبلع ولا يُحقن', en: 'Nasal Irrigation Kit — Do Not Swallow or Inject', fr: 'Kit de lavage nasal', es: 'Kit de irrigación nasal'},
+  vaginal_delivery_system: { ar: 'نظام توصيل مهبلي (داخل المستشفى) — لا يُبلع', en: 'Vaginal Delivery System (Hospital) — Never Swallow', fr: 'Système de diffusion vaginal', es: 'Sistema de liberación vaginal'},
+  implant: { ar: 'غرسة تحت الجلد — تُزرع بيد مختص', en: 'Subdermal Implant — Trained Professional Only', fr: 'Implant sous-cutané', es: 'Implante subdérmico'},
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
@@ -228,6 +232,7 @@ export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
   dental_infiltration: { ar: 'تخدير موضعي بالحقن في الفم بيد طبيب الأسنان فقط', en: 'Dental Infiltration / Nerve Block — Dentist Only', fr: 'Infiltration dentaire', es: 'Infiltración dental'},
   intramuscular_or_deep_subcutaneous: { ar: 'حقن عضلي أو عميق تحت الجلد فقط — لا وريدي', en: 'Intramuscular or Deep Subcutaneous Only — Never IV', fr: 'Intramusculaire ou sous-cutanée profonde', es: 'Intramuscular o subcutánea profunda'},
   oral_rectal: { ar: 'فموي أو شرجي حسب النشرة', en: 'Oral or Rectal per Label', fr: 'Orale ou rectale', es: 'Oral o rectal'},
+  subdermal_implant: { ar: 'غرسة تحت الجلد بيد مختص فقط — لا تُبلع', en: 'Subdermal Implant by Trained Professional Only — Never Swallow', fr: 'Implant sous-cutané', es: 'Implante subdérmico'},
   ophthalmic_device: { ar: 'للعناية بالعدسات اللاصقة فقط — لا يُقطر في العين ولا يُبلع', en: 'Contact Lens Care Only — Never Eye Drops or Oral', fr: 'Entretien des lentilles uniquement', es: 'Solo cuidado de lentes'},
 };
 
