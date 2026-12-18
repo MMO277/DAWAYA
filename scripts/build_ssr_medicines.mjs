@@ -52,6 +52,7 @@ const FORM_AR = {
   nasal_solution: 'محلول أنفي',
   chewable_gum: 'علكة قابلة للمضغ',
   oral_paste: 'معجون فموي',
+  intrauterine_device: 'لولب رحمي',
 };
 
 const ROUTE_AR = {
@@ -74,6 +75,10 @@ const ROUTE_AR = {
   intraocular: 'داخل العين (جراحي)',
   intraperitoneal: 'داخل التجويف البريتوني',
   oral_mucosal: 'موضعي في الفم',
+  haemodialysis: 'غسيل كلى فقط — لا يُؤخذ بالفم ولا يُحقن مباشرة',
+  intra_articular: 'حقن داخل المفصل',
+  intrauterine: 'داخل الرحم',
+  local_regional_injection: 'حقن موضعي / تخدير ناحي',
 };
 
 function trim(value, max) {

@@ -42,9 +42,10 @@ export type DosageFormType =
   | 'inhalation_liquid'
   | 'nasal_solution'
   | 'chewable_gum'
-  | 'oral_paste';
+  | 'oral_paste'
+  | 'intrauterine_device';
 
-export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal';
+export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection';
 
 export interface ActiveIngredientRecord {
   id: string;
@@ -114,6 +115,7 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   nasal_solution: { ar: 'محلول أنفي', en: 'Nasal Solution', fr: 'Solution nasale', es: 'Solución nasal'},
   chewable_gum: { ar: 'علكة قابلة للمضغ', en: 'Chewable Gum', fr: 'Gomme à mâcher', es: 'Chicle masticable'},
   oral_paste: { ar: 'معجون فموي للثة والفم', en: 'Oral Paste', fr: 'Pâte buccale', es: 'Pasta oral'},
+  intrauterine_device: { ar: 'لولب رحمي', en: 'Intrauterine Device', fr: 'Dispositif intra-utérin', es: 'Dispositivo intrauterino'},
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
@@ -136,6 +138,10 @@ export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
   intraocular: { ar: 'داخل العين (جراحي)', en: 'Intraocular (Surgical)', fr: 'Intraoculaire (chirurgical)', es: 'Intraocular (quirúrgico)'},
   intraperitoneal: { ar: 'داخل التجويف البريتوني', en: 'Intraperitoneal', fr: 'Intrapéritonéale', es: 'Intraperitoneal'},
   oral_mucosal: { ar: 'موضعي على الغشاء المخاطي للفم', en: 'Oral Mucosal (Topical in Mouth)', fr: 'Muqueuse buccale', es: 'Mucosa oral'},
+  haemodialysis: { ar: 'غسيل كلى فقط — لا يُؤخذ بالفم ولا يُحقن مباشرة', en: 'Haemodialysis Only — Never Oral or Direct IV', fr: 'Hémodialyse uniquement', es: 'Solo hemodiálisis'},
+  intra_articular: { ar: 'حقن داخل المفصل', en: 'Intra-articular Injection', fr: 'Injection intra-articulaire', es: 'Inyección intraarticular'},
+  intrauterine: { ar: 'داخل الرحم', en: 'Intrauterine', fr: 'Intra-utérin', es: 'Intrauterino'},
+  local_regional_injection: { ar: 'حقن موضعي / تخدير ناحي', en: 'Local / Regional Injection', fr: 'Injection locale / régionale', es: 'Inyección local / regional'},
 };
 
 export const ACTIVE_INGREDIENTS: ActiveIngredientRecord[] = [
