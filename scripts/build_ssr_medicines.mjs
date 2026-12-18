@@ -51,6 +51,7 @@ const FORM_AR = {
   inhalation_liquid: 'سائل استنشاقي للتخدير',
   nasal_solution: 'محلول أنفي',
   chewable_gum: 'علكة قابلة للمضغ',
+  oral_paste: 'معجون فموي',
 };
 
 const ROUTE_AR = {
@@ -69,6 +70,10 @@ const ROUTE_AR = {
   vaginal: 'مهبلي',
   intravenous_subcutaneous_intrathecal: 'حقن وريدي أو تحت الجلد أو داخل القراب',
   subcutaneous_intramuscular: 'حقن تحت الجلد أو عضلي',
+  intramuscular: 'حقن عضلي فقط',
+  intraocular: 'داخل العين (جراحي)',
+  intraperitoneal: 'داخل التجويف البريتوني',
+  oral_mucosal: 'موضعي في الفم',
 };
 
 function trim(value, max) {

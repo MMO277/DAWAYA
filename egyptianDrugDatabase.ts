@@ -41,9 +41,10 @@ export type DosageFormType =
   | 'vaginal_cream'
   | 'inhalation_liquid'
   | 'nasal_solution'
-  | 'chewable_gum';
+  | 'chewable_gum'
+  | 'oral_paste';
 
-export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular';
+export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal';
 
 export interface ActiveIngredientRecord {
   id: string;
@@ -112,6 +113,7 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   inhalation_liquid: { ar: 'سائل استنشاقي للتخدير', en: 'Inhalation Liquid (Anaesthetic)', fr: 'Liquide pour inhalation (anesthésique)', es: 'Líquido para inhalación (anestésico)'},
   nasal_solution: { ar: 'محلول أنفي', en: 'Nasal Solution', fr: 'Solution nasale', es: 'Solución nasal'},
   chewable_gum: { ar: 'علكة قابلة للمضغ', en: 'Chewable Gum', fr: 'Gomme à mâcher', es: 'Chicle masticable'},
+  oral_paste: { ar: 'معجون فموي للثة والفم', en: 'Oral Paste', fr: 'Pâte buccale', es: 'Pasta oral'},
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
@@ -130,6 +132,10 @@ export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
   vaginal: { ar: 'مهبلي', en: 'Vaginal', fr: 'Vaginale', es: 'Vaginal'},
   intravenous_subcutaneous_intrathecal: { ar: 'حقن وريدي أو تحت الجلد أو داخل القراب', en: 'Intravenous, Subcutaneous or Intrathecal Injection', fr: 'Injection intraveineuse, sous-cutanée ou intrathécale', es: 'Inyección intravenosa, subcutánea o intratecal'},
   subcutaneous_intramuscular: { ar: 'حقن تحت الجلد أو عضلي', en: 'Subcutaneous or Intramuscular Injection', fr: 'Injection sous-cutanée ou intramusculaire', es: 'Inyección subcutánea o intramuscular'},
+  intramuscular: { ar: 'حقن عضلي فقط (IM)', en: 'Intramuscular Injection Only (IM)', fr: 'Injection intramusculaire uniquement (IM)', es: 'Inyección intramuscular únicamente (IM)'},
+  intraocular: { ar: 'داخل العين (جراحي)', en: 'Intraocular (Surgical)', fr: 'Intraoculaire (chirurgical)', es: 'Intraocular (quirúrgico)'},
+  intraperitoneal: { ar: 'داخل التجويف البريتوني', en: 'Intraperitoneal', fr: 'Intrapéritonéale', es: 'Intraperitoneal'},
+  oral_mucosal: { ar: 'موضعي على الغشاء المخاطي للفم', en: 'Oral Mucosal (Topical in Mouth)', fr: 'Muqueuse buccale', es: 'Mucosa oral'},
 };
 
 export const ACTIVE_INGREDIENTS: ActiveIngredientRecord[] = [
