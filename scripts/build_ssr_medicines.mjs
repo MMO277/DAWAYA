@@ -68,6 +68,11 @@ const FORM_AR = {
   orodispersible_film: 'أفلام تذوب في الفم',
   oral_gel: 'جل فموي للثة والفم',
   eye_drops: 'قطرة عين',
+  eye_gel: 'جل عين',
+  intratracheal_suspension: 'معلق داخل القصبة الهوائية',
+  catheter_lock_solution: 'محلول قفل قسطرة — ليس للحقن الجهازي',
+  oral_spray: 'بخاخ فموي',
+  ear_drops: 'قطرة أذن',
 };
 
 const ROUTE_AR = {
@@ -100,6 +105,9 @@ const ROUTE_AR = {
   intravenous_intrathecal: 'حقن وريدي أو داخل القراب حسب التركيز — لا عضلي',
   intradermal: 'حقن داخل الجلد فقط',
   intrathecal: 'حقن داخل القراب فقط — لا وريدي ولا عضلي',
+  catheter_lock: 'قفل قسطرة فقط — لا يُحقن في الجسم',
+  intratracheal: 'داخل القصبة الهوائية فقط — لا وريدي ولا عضلي',
+  otic: 'للأذن فقط',
 };
 
 function trim(value, max) {
