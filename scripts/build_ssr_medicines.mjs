@@ -84,6 +84,12 @@ const FORM_AR = {
   topical_gel: 'جل موضعي للجلد — لا يُبلع',
   scalp_application: 'محلول موضعي لفروة الرأس — لا يُبلع',
   rectal_enema: 'حقنة شرجية / إنيما — لا تُؤخذ بالفم',
+  powder: 'مسحوق',
+  aerosol_powder: 'بودرة سبراي موضعية — لا تُستنشق ولا تدخل العين',
+  vaginal_tablet: 'أقراص مهبلية فقط — لا تُبلع',
+  topical_powder: 'بودرة موضعية للجلد — لا تُبلع',
+  vaginal_ovule: 'بويضة مهبلية فقط — لا تُبلع',
+  powder_for_suspension: 'مسحوق للتحضير',
 };
 
 const ROUTE_AR = {
@@ -124,6 +130,9 @@ const ROUTE_AR = {
   contact_lens_care: 'للعناية بالعدسات فقط — لا يُقطر في العين ولا يُبلع',
   subcutaneous_intramuscular_intravenous: 'حقن تحت الجلد أو عضلي أو وريدي ببطء',
   dental_infiltration: 'تخدير موضعي بالحقن في الفم بيد طبيب الأسنان فقط',
+  intramuscular_or_deep_subcutaneous: 'حقن عضلي أو عميق تحت الجلد فقط — لا وريدي',
+  oral_rectal: 'فموي أو شرجي حسب النشرة',
+  ophthalmic_device: 'للعناية بالعدسات فقط — لا يُقطر في العين ولا يُبلع',
 };
 
 function trim(value, max) {

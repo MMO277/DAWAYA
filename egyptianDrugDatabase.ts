@@ -70,9 +70,15 @@ export type DosageFormType =
   | 'dental_cartridge'
   | 'topical_gel'
   | 'scalp_application'
-  | 'rectal_enema';
+  | 'rectal_enema'
+  | 'powder'
+  | 'aerosol_powder'
+  | 'vaginal_tablet'
+  | 'topical_powder'
+  | 'vaginal_ovule'
+  | 'powder_for_suspension';
 
-export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal'| 'rectal'| 'catheter_lock'| 'intratracheal'| 'otic'| 'irrigation'| 'diluent_only'| 'contact_lens_care'| 'subcutaneous_intramuscular_intravenous'| 'dental_infiltration';
+export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal'| 'rectal'| 'catheter_lock'| 'intratracheal'| 'otic'| 'irrigation'| 'diluent_only'| 'contact_lens_care'| 'subcutaneous_intramuscular_intravenous'| 'dental_infiltration' | 'intramuscular_or_deep_subcutaneous' | 'oral_rectal' | 'ophthalmic_device';
 
 export interface ActiveIngredientRecord {
   id: string;
@@ -170,6 +176,12 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   topical_gel: { ar: 'جل موضعي للجلد — لا يُبلع', en: 'Topical Gel — Do Not Swallow', fr: 'Gel topique — ne pas avaler', es: 'Gel tópico — no tragar'},
   scalp_application: { ar: 'محلول موضعي لفروة الرأس — لا يُبلع', en: 'Scalp Application — Do Not Swallow', fr: 'Application pour cuir chevelu', es: 'Aplicación para cuero cabelludo'},
   rectal_enema: { ar: 'حقنة شرجية / إنيما — لا تُؤخذ بالفم', en: 'Rectal Enema — Never Oral', fr: 'Lavement rectal', es: 'Enema rectal'},
+  powder: { ar: 'مسحوق', en: 'Powder', fr: 'Poudre', es: 'Polvo'},
+  aerosol_powder: { ar: 'بودرة سبراي موضعية للجلد — لا تُستنشق ولا تدخل العين', en: 'Topical Aerosol Powder — Never Inhale or in Eyes', fr: 'Poudre aérosol topique', es: 'Polvo en aerosol tópico'},
+  vaginal_tablet: { ar: 'أقراص مهبلية فقط — لا تُبلع', en: 'Vaginal Tablets — Never Swallow', fr: 'Comprimés vaginaux', es: 'Comprimidos vaginales'},
+  topical_powder: { ar: 'بودرة موضعية للجلد — لا تُبلع', en: 'Topical Powder — Do Not Swallow', fr: 'Poudre topique', es: 'Polvo tópico'},
+  vaginal_ovule: { ar: 'بويضة مهبلية فقط — لا تُبلع', en: 'Vaginal Ovule — Never Swallow', fr: 'Ovule vaginal', es: 'Óvulo vaginal'},
+  powder_for_suspension: { ar: 'مسحوق للتحضير (فموي/شرجي حسب النشرة)', en: 'Powder for Suspension', fr: 'Poudre pour suspension', es: 'Polvo para suspensión'},
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
@@ -210,6 +222,9 @@ export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
   contact_lens_care: { ar: 'للعناية بالعدسات اللاصقة فقط — لا يُقطر في العين ولا يُبلع', en: 'Contact Lens Care Only — Never Eye Drops or Oral', fr: 'Entretien des lentilles uniquement', es: 'Solo cuidado de lentes de contacto'},
   subcutaneous_intramuscular_intravenous: { ar: 'حقن تحت الجلد أو عضلي أو وريدي ببطء', en: 'Subcutaneous, Intramuscular or Slow Intravenous Injection', fr: 'Injection sous-cutanée, intramusculaire ou intraveineuse lente', es: 'Inyección subcutánea, intramuscular o intravenosa lenta'},
   dental_infiltration: { ar: 'تخدير موضعي بالحقن في الفم بيد طبيب الأسنان فقط', en: 'Dental Infiltration / Nerve Block — Dentist Only', fr: 'Infiltration dentaire', es: 'Infiltración dental'},
+  intramuscular_or_deep_subcutaneous: { ar: 'حقن عضلي أو عميق تحت الجلد فقط — لا وريدي', en: 'Intramuscular or Deep Subcutaneous Only — Never IV', fr: 'Intramusculaire ou sous-cutanée profonde', es: 'Intramuscular o subcutánea profunda'},
+  oral_rectal: { ar: 'فموي أو شرجي حسب النشرة', en: 'Oral or Rectal per Label', fr: 'Orale ou rectale', es: 'Oral o rectal'},
+  ophthalmic_device: { ar: 'للعناية بالعدسات اللاصقة فقط — لا يُقطر في العين ولا يُبلع', en: 'Contact Lens Care Only — Never Eye Drops or Oral', fr: 'Entretien des lentilles uniquement', es: 'Solo cuidado de lentes'},
 };
 
 export const ACTIVE_INGREDIENTS: ActiveIngredientRecord[] = [
