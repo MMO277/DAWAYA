@@ -111,6 +111,7 @@ const ROUTE_AR = {
   intratracheal: 'داخل القصبة الهوائية فقط — لا وريدي ولا عضلي',
   irrigation: 'غسيل جراحي فقط — لا يُحقن ولا يُشرب',
   otic: 'للأذن فقط',
+  diluent_only: 'مذيب / مخفف فقط — لا يُحقن مباشرة في الوريد',
 };
 
 function trim(value, max) {

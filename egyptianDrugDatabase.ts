@@ -63,7 +63,7 @@ export type DosageFormType =
   | 'irrigation_solution'
   | 'foaming_solution';
 
-export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal'| 'rectal'| 'catheter_lock'| 'intratracheal'| 'otic'| 'irrigation';
+export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal'| 'rectal'| 'catheter_lock'| 'intratracheal'| 'otic'| 'irrigation'| 'diluent_only';
 
 export interface ActiveIngredientRecord {
   id: string;
@@ -188,6 +188,7 @@ export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
   intratracheal: { ar: 'داخل القصبة الهوائية فقط — لا وريدي ولا عضلي', en: 'Intratracheal Only — Never IV or IM', fr: 'Intratrachéale uniquement', es: 'Solo intratraqueal'},
   otic: { ar: 'للأذن فقط', en: 'Otic (Ear Only)', fr: 'Auriculaire uniquement', es: 'Ótica únicamente'},
   irrigation: { ar: 'غسيل جراحي فقط — لا يُحقن ولا يُشرب', en: 'Surgical Irrigation Only — Never Inject or Drink', fr: 'Irrigation chirurgicale uniquement', es: 'Solo irrigación quirúrgica'},
+  diluent_only: { ar: 'مذيب / مخفف فقط — لا يُحقن مباشرة في الوريد', en: 'Diluent Only — Never Direct IV Injection', fr: 'Diluant uniquement — jamais en IV directe', es: 'Solo diluyente — nunca IV directa'},
 };
 
 export const ACTIVE_INGREDIENTS: ActiveIngredientRecord[] = [
