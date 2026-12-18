@@ -60,7 +60,8 @@ export type DosageFormType =
   | 'catheter_lock_solution'
   | 'oral_spray'
   | 'ear_drops'
-  | 'irrigation_solution';
+  | 'irrigation_solution'
+  | 'foaming_solution';
 
 export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal'| 'intravenous_subcutaneous_intrathecal'| 'subcutaneous_intramuscular'| 'intramuscular'| 'intraocular'| 'intraperitoneal'| 'oral_mucosal'| 'haemodialysis'| 'intra_articular'| 'intrauterine'| 'local_regional_injection'| 'transdermal'| 'intravenous_intra_arterial'| 'intravenous_intrathecal'| 'intradermal'| 'intrathecal'| 'rectal'| 'catheter_lock'| 'intratracheal'| 'otic'| 'irrigation';
 
@@ -150,6 +151,7 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   oral_spray: { ar: 'بخاخ فموي', en: 'Oral Spray', fr: 'Spray buccal', es: 'Spray oral'},
   ear_drops: { ar: 'قطرة أذن', en: 'Ear Drops', fr: 'Gouttes auriculaires', es: 'Gotas óticas'},
   irrigation_solution: { ar: 'محلول غسيل جراحي — ليس للحقن ولا للشرب', en: 'Irrigation Solution — Not for Injection or Oral Use', fr: "Solution d'irrigation", es: 'Solución de irrigación'},
+  foaming_solution: { ar: 'محلول مطهر رغوي موضعي — لا يُبلع', en: 'Antiseptic Foaming Solution — Do Not Swallow', fr: 'Solution moussante antiseptique — ne pas avaler', es: 'Solución espumosa antiséptica — no tragar'},
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {

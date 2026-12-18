@@ -74,6 +74,7 @@ const FORM_AR = {
   oral_spray: 'بخاخ فموي',
   ear_drops: 'قطرة أذن',
   irrigation_solution: 'محلول غسيل جراحي — ليس للحقن ولا للشرب',
+  foaming_solution: 'محلول مطهر رغوي موضعي — لا يُبلع',
 };
 
 const ROUTE_AR = {
