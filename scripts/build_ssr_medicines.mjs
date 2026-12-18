@@ -46,6 +46,8 @@ const FORM_AR = {
   inhalation_capsule: 'كبسولات استنشاق',
   nebuliser_solution: 'محلول نيبولايزر',
   nasal_spray: 'بخاخ أنف',
+  topical_spray: 'سبراي موضعي',
+  vaginal_cream: 'كريم مهبلي',
 };
 
 const ROUTE_AR = {
@@ -60,6 +62,8 @@ const ROUTE_AR = {
   intravenous_subcutaneous: 'حقن وريدي أو تحت الجلد',
   inhalation: 'استنشاق',
   nasal: 'عن طريق الأنف',
+  ophthalmic: 'للعين فقط',
+  vaginal: 'مهبلي',
 };
 
 function trim(value, max) {
@@ -193,7 +197,7 @@ for (const record of byId.values()) {
     upd: String(record.lastPriceUpdate || '').slice(0, 10),
     bc: String(record.barcode || '').trim(),
     cat: String(record.pharmaceuticalCategory || '').trim(),
-    ind: trim(record.usesSummaryAr || record.indicationsAr, INDICATIONS_MAX),
+    ind: trim(record.indicationsAr || record.usesSummaryAr, INDICATIONS_MAX),
     warn: trim(record.warningsSummaryAr, 220),
     alt: alternatives,
   };

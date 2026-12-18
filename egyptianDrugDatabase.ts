@@ -36,9 +36,11 @@ export type DosageFormType =
   | 'inhaler'
   | 'inhalation_capsule'
   | 'nebuliser_solution'
-  | 'nasal_spray';
+  | 'nasal_spray'
+  | 'topical_spray'
+  | 'vaginal_cream';
 
-export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal';
+export type AdministrationRoute = 'oral'| 'parenteral_iv_im'| 'subcutaneous'| 'sublingual'| 'intravenous'| 'intravenous_subcutaneous'| 'topical'| 'ophthalmic_otic'| 'rectal_vaginal'| 'inhalation'| 'nasal'| 'ophthalmic'| 'vaginal';
 
 export interface ActiveIngredientRecord {
   id: string;
@@ -102,6 +104,8 @@ export const DOSAGE_FORM_LABELS: Record<DosageFormType, Bi> = {
   inhalation_capsule: { ar: 'كبسولات استنشاق', en: 'Inhalation Capsules', fr: "Capsules pour inhalation", es: 'Cápsulas para inhalación'},
   nebuliser_solution: { ar: 'محلول للاستنشاق بالنيبولايزر', en: 'Nebuliser Solution', fr: 'Solution pour nébulisation', es: 'Solución para nebulización'},
   nasal_spray: { ar: 'بخاخ أنف', en: 'Nasal Spray', fr: 'Spray nasal', es: 'Spray nasal'},
+  topical_spray: { ar: 'سبراي موضعي للجلد', en: 'Topical Spray', fr: 'Spray topique', es: 'Spray tópico'},
+  vaginal_cream: { ar: 'كريم مهبلي', en: 'Vaginal Cream', fr: 'Crème vaginale', es: 'Crema vaginal'},
 };
 
 export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
@@ -116,6 +120,8 @@ export const ROUTE_LABELS: Record<AdministrationRoute, Bi> = {
   intravenous_subcutaneous: { ar: 'حقن وريدي أو تحت الجلد (IV / SC)', en: 'Intravenous or Subcutaneous Injection (IV / SC)', fr: 'Injection intraveineuse ou sous-cutanée (IV / SC)', es: 'Inyección intravenosa o subcutánea (IV / SC)'},
   inhalation: { ar: 'استنشاق', en: 'Inhalation', fr: 'Inhalation', es: 'Inhalación'},
   nasal: { ar: 'عن طريق الأنف', en: 'Nasal', fr: 'Voie nasale', es: 'Vía nasal'},
+  ophthalmic: { ar: 'للعين فقط', en: 'Ophthalmic (Eye Only)', fr: 'Ophtalmique (œil uniquement)', es: 'Oftálmica (solo ojo)'},
+  vaginal: { ar: 'مهبلي', en: 'Vaginal', fr: 'Vaginale', es: 'Vaginal'},
 };
 
 export const ACTIVE_INGREDIENTS: ActiveIngredientRecord[] = [
