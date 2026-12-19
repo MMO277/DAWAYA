@@ -8,12 +8,14 @@
  * scan is in progress and never while the tab is in the background.
  */
 
-const RECHECK_INTERVAL_MS = 5 * 60 * 1000;
+const RECHECK_INTERVAL_MS = 30 * 60 * 1000;
+const IDLE_BEFORE_RELOAD_MS = 90 * 1000;
 const RELOAD_GUARD_KEY = 'dawaya-build-reload-for';
 
 let scanBusy = 0;
 let started = false;
 let checkInFlight = false;
+let lastInteractionAt = Date.now();
 
 /** The entry chunk this page is actually running. Its hash is the build id. */
 export function runningEntryChunk(): string {
@@ -59,6 +61,7 @@ export async function checkForNewBuild(): Promise<BuildCheckResult> {
   if (checkInFlight) return 'blocked';
   if (typeof navigator === 'undefined') return 'unknown';
   if (scanBusy > 0) return 'blocked';
+  if (Date.now() - lastInteractionAt < IDLE_BEFORE_RELOAD_MS) return 'blocked';
   if (typeof document !== 'undefined' && document.hidden) return 'blocked';
 
   const running = runningEntryChunk();
@@ -117,12 +120,9 @@ export function startWebBuildUpdater(): void {
     void checkForNewBuild();
   };
 
+  for (const ev of ['pointerdown','keydown','touchstart','scroll']) window.addEventListener(ev, () => { lastInteractionAt = Date.now(); }, { passive: true });
   window.addEventListener('load', () => setTimeout(schedule, 2500));
   window.addEventListener('online', schedule);
-  window.addEventListener('focus', schedule);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) schedule();
-  });
   // The scanner reports its own busy state; a scan is never interrupted.
   window.addEventListener('dawaya:scan-busy', (event) => {
     const detail = (event as CustomEvent<{ busy?: boolean }>).detail;

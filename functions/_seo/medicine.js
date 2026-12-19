@@ -97,7 +97,7 @@ function displayName(record) {
 
 /** Arabic title: the exact shape RouteSeoManager uses, so the client cannot undo it. */
 export function medicineTitle(record) {
-  return `سعر وبدائل ${displayName(record)} في مصر | داويا`;
+  return `سعر وبدائل ${displayName(record)} في مصر | دوايا`;
 }
 
 export function medicineDescription(record) {
@@ -108,7 +108,7 @@ export function medicineDescription(record) {
   // come first and the rest is dropped whole rather than mid-word.
   const parts = [];
   if (price) parts.push(`سعر ${name} في مصر ${price} جنيهًا مصريًا`);
-  else parts.push(`صفحة ${name} على منصة داويا`);
+  else parts.push(`صفحة ${name} على منصة دوايا`);
   if (ingredient) parts.push(`المادة الفعالة ${ingredient}`);
   let text = `${parts.join('، ')}.`;
   if (text.length > 158) return text.slice(0, text.lastIndexOf(' ') + 1).trim();
@@ -128,7 +128,7 @@ function faqEntries(record) {
     entries.push({
       question: `كم سعر ${name} في مصر؟`,
       answer: `سعر ${name}${record.st ? ` بتركيز ${record.st}` : ''} في السوق المصري ${price} جنيهًا مصريًا${
-        date ? `، حسب آخر تحديث للسعر على منصة داويا في ${date}` : ''
+        date ? `، حسب آخر تحديث للسعر على منصة دوايا في ${date}` : ''
       }. الأسعار تتغير، فراجع الصيدلية قبل الشراء.`,
     });
   }
@@ -151,7 +151,7 @@ function faqEntries(record) {
       .join('، ');
     entries.push({
       question: `هل يوجد بديل لـ ${name} بنفس المادة الفعالة؟`,
-      answer: `نعم، تعرض داويا بدائل بنفس المادة الفعالة منها: ${list}. البديل المناسب يحدده الصيدلي أو الطبيب، ولا يجوز تغيير الدواء من تلقاء نفسك.`,
+      answer: `نعم، تعرض دوايا بدائل بنفس المادة الفعالة منها: ${list}. البديل المناسب يحدده الصيدلي أو الطبيب، ولا يجوز تغيير الدواء من تلقاء نفسك.`,
     });
   }
 
@@ -207,7 +207,7 @@ export function medicineGraph(record, canonical) {
       priceCurrency: 'EGP',
       url: canonical,
       seller: { '@id': ORG_ID },
-      description: date ? `سعر السوق المصري كما سجلته داويا في ${date}` : 'سعر السوق المصري',
+      description: date ? `سعر السوق المصري كما سجلته دوايا في ${date}` : 'سعر السوق المصري',
     };
   }
 
@@ -298,7 +298,7 @@ export function medicineArticle(record, canonical) {
               }</li>`,
           )
           .join('')}</ul>`
-      : `<p>لا تسجل داويا بدائل أخرى بنفس المادة الفعالة لهذا المستحضر حتى الآن.</p>`;
+      : `<p>لا تسجل دوايا بدائل أخرى بنفس المادة الفعالة لهذا المستحضر حتى الآن.</p>`;
 
   const faqHtml = faq.length
     ? `<h2>أسئلة شائعة عن ${escapeHtml(name)}</h2>${faq
@@ -319,10 +319,10 @@ ${record.ind && !price ? `<p class="dw-ssr-lead">${escapeHtml(record.ind)}</p>` 
 <table><tbody>${rows}</tbody></table>
 ${record.ind ? `<h2>دواعي الاستعمال</h2><p>${escapeHtml(record.ind)}</p>` : ''}
 ${record.warn ? `<h2>التحذيرات</h2><p>${escapeHtml(record.warn)}</p>` : ''}
-${!record.ing && !(record.act || []).length ? '<p class="dw-ssr-note">المادة الفعالة لهذا المستحضر غير مسجلة في السجل الذي استوردته داويا. اسأل الصيدلي عن المادة الفعالة قبل الاستخدام.</p>' : ''}
+${!record.ing && !(record.act || []).length ? '<p class="dw-ssr-note">المادة الفعالة لهذا المستحضر غير مسجلة في السجل الذي استوردته دوايا. اسأل الصيدلي عن المادة الفعالة قبل الاستخدام.</p>' : ''}
 <h2>البدائل بنفس المادة الفعالة</h2>${alternatives}
 ${faqHtml}
-<p class="dw-ssr-note">هذه الصفحة معلومات دوائية من قاعدة بيانات داويا، وليست وصفة ولا تشخيصًا. السعر المسجل هو سعر السوق المصري في تاريخ آخر تحديث، وقد يتغير في الصيدلية. استبدال الدواء أو تغيير الجرعة قرار الطبيب أو الصيدلي.</p>
+<p class="dw-ssr-note">هذه الصفحة معلومات دوائية من قاعدة بيانات دوايا، وليست وصفة ولا تشخيصًا. السعر المسجل هو سعر السوق المصري في تاريخ آخر تحديث، وقد يتغير في الصيدلية. استبدال الدواء أو تغيير الجرعة قرار الطبيب أو الصيدلي.</p>
 <div class="dw-ssr-links">
   <a href="/medicine/${encodeURIComponent(record.i)}">صفحة ${escapeHtml(name)} التفاعلية</a>
   <a href="/medicines">دليل الأدوية والأسعار</a>

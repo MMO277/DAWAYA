@@ -71,7 +71,7 @@ export function routeArticle(path, entry) {
 <h1>${escapeHtml(entry.h1)}</h1>
 <p class="dw-ssr-lead">${escapeHtml(entry.lead)}</p>
 ${bullets ? `<ul>${bullets}</ul>` : ''}
-<p class="dw-ssr-note">داويا منصة معلومات دوائية وأسعار، وليست جهة علاجية. الطبيب أو الصيدلي هو من يقرر العلاج، والصيدلية هي من تصرف الدواء.</p>
+<p class="dw-ssr-note">دوايا منصة معلومات دوائية وأسعار، وليست جهة علاجية. الطبيب أو الصيدلي هو من يقرر العلاج، والصيدلية هي من تصرف الدواء.</p>
 <div class="dw-ssr-links">${related}</div>
 `);
 }

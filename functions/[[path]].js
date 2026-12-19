@@ -121,7 +121,7 @@ async function notFoundPage(request, env, origin, path, heading, message, header
   const canonical = `${origin}${path}`;
   const shell = await (await env.ASSETS.fetch(new URL('/index.html', origin))).text();
   const html = renderPage(shell, {
-    title: `${heading} | داويا`,
+    title: `${heading} | دوايا`,
     description: message,
     canonical,
     origin,
@@ -223,7 +223,7 @@ export async function onRequest(context) {
         env,
         origin,
         path,
-        'هذا الرابط لا يطابق أي دواء في قاعدة بيانات داويا.',
+        'هذا الرابط لا يطابق أي دواء في قاعدة بيانات دوايا.',
         headers,
       );
     }
@@ -246,7 +246,7 @@ export async function onRequest(context) {
         env,
         origin,
         path,
-        'لم نجد هذا الدواء في قاعدة بيانات داويا. جرّب البحث بالاسم التجاري أو بالمادة الفعالة من دليل الأدوية.',
+        'لم نجد هذا الدواء في قاعدة بيانات دوايا. جرّب البحث بالاسم التجاري أو بالمادة الفعالة من دليل الأدوية.',
         headers,
       );
     }
@@ -328,7 +328,7 @@ export async function onRequest(context) {
       origin,
       path,
       'الصفحة غير موجودة (404)',
-      'هذه الصفحة غير موجودة على منصة داويا. يمكن أن الرابط اتنقل أو اتكتب غلط — ابحث في دليل الأدوية أو ارجع للصفحة الرئيسية.',
+      'هذه الصفحة غير موجودة على منصة دوايا. يمكن أن الرابط اتنقل أو اتكتب غلط — ابحث في دليل الأدوية أو ارجع للصفحة الرئيسية.',
       headers,
     );
   }
