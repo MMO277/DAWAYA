@@ -1,7 +1,11 @@
 {
   "version": 1,
-  "include": ["/*"],
+  "include": [
+    "/*"
+  ],
   "exclude": [
+    "/index.html",
+    "/",
     "/assets/*",
     "/data/*",
     "/seo/*",

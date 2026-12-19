@@ -160,15 +160,16 @@ export async function onRequest(context) {
     return new Response('Method Not Allowed', { status: 405 });
   }
 
-  const asset = await env.ASSETS.fetch(request);
-  if (asset.status !== 404) return asset;
-
   // A path that looks like a file (.xml, .txt, .json, .png ...) is not an app
-  // route. Answering it with the shell and a 200 is how a sitemap that is
-  // momentarily missing during a deploy gets read as HTML - Google then records
-  // "sitemap could not be read" instead of retrying. Say 404 and let it retry.
+  // route: serve the asset, or a real 404 if it is missing. App routes must
+  // NOT be answered from ASSETS first: with the SPA fallback in _redirects,
+  // ASSETS answers every app route with the home shell and a 200, which would
+  // shadow the SSR medicine/route pages below. The fallback exists so deep
+  // links still load the app when Functions quota is exhausted (fail open).
   const lastSegment = path.slice(path.lastIndexOf('/') + 1);
   if (lastSegment.includes('.')) {
+    const asset = await env.ASSETS.fetch(request);
+    if (asset.status !== 404) return asset;
     return new Response('Not Found', {
       status: 404,
       headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
