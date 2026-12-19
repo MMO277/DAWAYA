@@ -25,7 +25,7 @@
   Cache-Control: no-cache, no-store, must-revalidate
 
 /app-version.json
-  Cache-Control: no-cache, no-store, must-revalidate
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
   Access-Control-Allow-Origin: *
 
 /precache-manifest.json

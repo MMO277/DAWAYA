@@ -85,12 +85,12 @@ export default function AppUpdateManager() {
  // 1. Fetch ./app-version.json (bypassing cache) to detect new GitHub deployments
  useEffect(() => {
  if (typeof window === 'undefined') return;
+ // Crawlers rendering the app must not burn requests on update checks.
+ if (/bot|crawler|spider|headless|gptbot|oai-searchbot|applebot|ahrefs|semrush|ccbot|claudebot|perplexity|meta-external|googlebot|bingbot|early hints/i.test(navigator.userAgent || '')) return;
 
  const checkServerManifest = async () => {
  try {
- const res = await fetch(`./app-version.json?t=${Date.now()}`, {
- cache: 'no-store',
- });
+ const res = await fetch('./app-version.json');
  if (!res.ok) return;
  const data: AppVersionManifest = await res.json();
  if (!data || !data.buildId) return;

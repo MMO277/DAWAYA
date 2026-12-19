@@ -114,6 +114,8 @@ export function setScanBusy(busy: boolean): void {
 
 export function startWebBuildUpdater(): void {
   if (started || typeof window === 'undefined') return;
+  // Crawlers rendering the app must not burn requests on build checks.
+  if (/bot|crawler|spider|headless|gptbot|oai-searchbot|applebot|ahrefs|semrush|ccbot|claudebot|perplexity|meta-external|googlebot|bingbot|early hints/i.test(navigator.userAgent || '')) return;
   started = true;
 
   const schedule = () => {

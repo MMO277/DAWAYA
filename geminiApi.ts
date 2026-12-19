@@ -120,9 +120,9 @@ export async function loadSharedCloudAiKey(): Promise<string> {
  return '';
 }
 
-if (typeof window !== 'undefined') {
- loadSharedCloudAiKey().catch(() => {});
-}
+// Deliberately no status fetch on module load: every crawler that renders a
+// page would burn a Pages Function request on /api/ai/status. The check runs
+// lazily from the AI call sites that actually need it.
 
 let cachedAdminVisionKey = '';
 let cachedClientModels: string[] | null = null;

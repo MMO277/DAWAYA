@@ -50,7 +50,7 @@ export default function UpdateBanner() {
  /* ignore and fall through to the marker check */
  }
  try {
- const res = await fetch(`${MANIFEST_URL}?t=${Date.now()}`, { cache: 'no-store'});
+ const res = await fetch(MANIFEST_URL);
  if (!res.ok) return;
  const data = (await res.json()) as { marker?: string };
  const marker = typeof data?.marker === 'string'? data.marker : '';

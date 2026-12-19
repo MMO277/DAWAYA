@@ -11,35 +11,61 @@
 
 User-agent: *
 Allow: /
+# API endpoints are for the app, not for crawling; each crawl hit burns a
+# Pages Function request from the free daily allowance.
+Disallow: /api/
+Disallow: /app-version.json
 
 # AI / LLM crawlers. `User-agent: *` already allows these; the blocks below are
 # here so the intent is explicit and auditable by whoever runs the site.
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
+Disallow: /app-version.json
+Crawl-delay: 10
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /app-version.json
+Crawl-delay: 10
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
+Disallow: /app-version.json
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+Disallow: /app-version.json
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
+Disallow: /app-version.json
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
+Disallow: /app-version.json
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /api/
+Disallow: /app-version.json
 
 User-agent: CCBot
 Allow: /
+Disallow: /api/
+Disallow: /app-version.json
+Crawl-delay: 10
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /api/
+Disallow: /app-version.json
+Crawl-delay: 10
 
 Sitemap: https://dawaya.online/sitemap.xml
 Sitemap: https://dawaya.online/sitemap-medicines.xml
@@ -51,3 +77,24 @@ Sitemap: https://dawaya.online/sitemap-medicines.xml
 # returns, plus an X-Robots-Tag header. A Disallow line would stop Google from
 # fetching them at all, which means it would never see that noindex and could
 # still index the URL from a link. Crawlable + noindex is the correct pair.
+
+# Aggressive SEO crawlers: welcome, but slowly. On 2026-12-19 Applebot,
+# OAI-SearchBot and GPTBot together made ~83k requests in a day rendering
+# app pages, which exhausted the free Pages Functions allowance.
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+Disallow: /app-version.json
+Crawl-delay: 10
+
+User-agent: AhrefsBot
+Allow: /
+Disallow: /api/
+Disallow: /app-version.json
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Allow: /
+Disallow: /api/
+Disallow: /app-version.json
+Crawl-delay: 10

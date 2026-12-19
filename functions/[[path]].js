@@ -65,7 +65,9 @@ const NON_MEDICAL = new Set([
 
 const HTML_HEADERS = {
   'content-type': 'text/html; charset=utf-8',
-  'cache-control': 'public, max-age=0, must-revalidate',
+  // Browser revalidates; the edge may serve the SSR page for an hour so repeat
+  // crawler hits do not each invoke the Function (free-plan daily allowance).
+  'cache-control': 'public, max-age=0, must-revalidate, s-maxage=3600, stale-while-revalidate=86400',
 };
 
 /**
@@ -191,7 +193,10 @@ export async function onRequest(context) {
   const privateRoute = isPrivateRoute(url.pathname);
   const canonicalOverride = CANONICAL_OVERRIDES[path];
   const headers = { ...HTML_HEADERS };
-  if (privateRoute) headers['x-robots-tag'] = 'noindex, nofollow';
+  if (privateRoute) {
+    headers['x-robots-tag'] = 'noindex, nofollow';
+    headers['cache-control'] = 'private, no-store';
+  }
   const isHead = request.method === 'HEAD';
 
   const loadShell = () => env.ASSETS.fetch(new URL('/index.html', url.origin));
