@@ -1,11 +1,11 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v58). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v59). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v58';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v58';
-const DATA_CACHE = CACHE_PREFIX + 'data-v58';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v58';
-const DRUG_IMG_CACHE = CACHE_PREFIX + 'drug-imgs-v58';
+const STATIC_CACHE = CACHE_PREFIX + 'static-v59';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v59';
+const DATA_CACHE = CACHE_PREFIX + 'data-v59';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v59';
+const DRUG_IMG_CACHE = CACHE_PREFIX + 'drug-imgs-v59';
 const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE, DRUG_IMG_CACHE];
 
 const MAX_DRUG_IMGS = 350;
@@ -174,7 +174,7 @@ self.addEventListener('fetch', (event) => {
         try {
           const freshRes = await fetchWithTimeout(req, NAV_TIMEOUT_MS, { cache: 'no-cache' });
           if (freshRes && freshRes.status === 200 && freshRes.type === 'basic') {
-            cache.put('./index.html', freshRes.clone());
+            if (url.pathname === '/' || url.pathname === '/index.html') cache.put('./index.html', freshRes.clone());
             return freshRes;
           }
         } catch {
