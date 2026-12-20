@@ -97,9 +97,23 @@ if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protoco
     const basePrefix = firstSeg ? `/${firstSeg}`: '';
     const swUrl = `${basePrefix}/sw.js`;
     const swScope = `${basePrefix}/`;
-    navigator.serviceWorker.register(swUrl, { scope: swScope }).catch(() => {
-      /* PWA is optional; ignore failures */
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloadingForNewWorker = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloadingForNewWorker) return;
+      reloadingForNewWorker = true;
+      window.location.reload();
     });
+    navigator.serviceWorker.register(swUrl, { scope: swScope, updateViaCache: 'none' })
+      .then((reg) => {
+        const update = () => { void reg.update().catch(() => {}); };
+        update();
+        window.addEventListener('online', update);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
+      })
+      .catch(() => {
+        /* PWA is optional; ignore failures */
+      });
   };
   if (document.readyState === 'complete'|| document.readyState === 'interactive') {
     registerSw();

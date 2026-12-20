@@ -1,14 +1,14 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v61). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v62). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v61';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v61';
-const DATA_CACHE = CACHE_PREFIX + 'data-v61';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v61';
+const STATIC_CACHE = CACHE_PREFIX + 'static-v62';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v62';
+const DATA_CACHE = CACHE_PREFIX + 'data-v62';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v62';
 const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE]; // medicine images + old offline cache are deleted on activate
 
 const DATA_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours before background refresh of large /data/*.json
-const NAV_TIMEOUT_MS = 5000; // Fast fallback to cached shell on slow 3G/4G networks
+const NAV_TIMEOUT_MS = 2500; // Fast fallback to cached shell on slow 3G/4G networks
 const OFFLINE_URL = './offline.html';
 
 const PRECACHE_SHELL_URLS = [
@@ -69,17 +69,23 @@ async function fetchWithTimeout(request, timeoutMs, init) {
   }
 }
 
+async function precacheLatestShellAndAssets() {
+  const shellCache = await caches.open(SHELL_CACHE);
+  const staticCache = await caches.open(STATIC_CACHE);
+  await Promise.allSettled(PRECACHE_SHELL_URLS.map((u) => shellCache.add(new Request(u, { cache: 'reload' }))));
+  try {
+    const res = await fetch(new Request('./precache-manifest.json', { cache: 'no-store' }));
+    if (!res.ok) return;
+    const manifest = await res.json();
+    const assets = [...(manifest.coreAssets || []), ...(manifest.deferred3DAssets || [])];
+    // Precache every JS/CSS chunk in this build so offline navigation never
+    // points at an old shell whose hashed assets were purged.
+    await Promise.allSettled(assets.map((u) => staticCache.add(new Request(u, { cache: 'reload' }))));
+  } catch { /* shell precache above is the minimum offline guarantee */ }
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches
-      .open(SHELL_CACHE)
-      .then((cache) =>
-        Promise.allSettled(
-          PRECACHE_SHELL_URLS.map((u) => cache.add(new Request(u, { cache: 'reload' })))
-        )
-      )
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil(precacheLatestShellAndAssets().then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -91,7 +97,7 @@ self.addEventListener('activate', (event) => {
           keys
             .filter(
               (k) =>
-                (k.startsWith(CACHE_PREFIX) || k.startsWith('aa-speed-cache-') || k.startsWith('aa-static-')) &&
+                (k.startsWith(CACHE_PREFIX) || k.startsWith('aa-') || k.startsWith('dawaya-')) &&
                 !ACTIVE_CACHES.includes(k)
             )
             .map((k) => caches.delete(k))
@@ -143,26 +149,28 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Navigation: cached shell first (zero Function request on repeat opens),
-  // network only on first visit / cache miss. Fresh shell is fetched in the
-  // background at most once per service-worker lifecycle.
+  // 3. Navigation: network-first online so the installed app always opens on
+  // the latest design/build; cached latest shell only on timeout/offline.
   if (req.mode === 'navigate') {
     event.respondWith(
-      caches.open(SHELL_CACHE).then(async (cache) => {
-        const cached = (await cache.match('./index.html')) || (await cache.match('./'));
-        if (cached) {
-          if (!self.__dawayaShellChecked) { self.__dawayaShellChecked = true; event.waitUntil(revalidateShell()); }
-          return cached;
-        }
+      (async () => {
+        const cache = await caches.open(SHELL_CACHE);
         try {
-          const freshRes = await fetchWithTimeout(req, NAV_TIMEOUT_MS, { cache: 'no-cache' });
-          if (freshRes && freshRes.status === 200 && freshRes.type === 'basic') {
-            cache.put('./index.html', freshRes.clone());
-            return freshRes;
+          const fresh = await fetchWithTimeout(
+            new Request('./index.html', { cache: 'no-store', credentials: 'same-origin' }),
+            NAV_TIMEOUT_MS
+          );
+          if (fresh && fresh.status === 200 && fresh.type === 'basic') {
+            const cached = await cache.match('./index.html');
+            const changed = !cached || (await cached.text()) !== (await fresh.clone().text());
+            await cache.put('./index.html', fresh.clone());
+            await cache.put('./', fresh.clone());
+            if (changed) event.waitUntil(precacheLatestShellAndAssets());
+            return fresh;
           }
-        } catch {}
-        return (await caches.match(OFFLINE_URL)) || Response.error();
-      })
+        } catch { /* offline/slow: fall through to latest cached shell */ }
+        return (await cache.match('./index.html')) || (await cache.match('./')) || (await caches.match(OFFLINE_URL)) || Response.error();
+      })()
     );
     return;
   }

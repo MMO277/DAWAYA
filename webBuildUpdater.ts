@@ -9,7 +9,7 @@
  */
 
 const RECHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
-const IDLE_BEFORE_RELOAD_MS = 90 * 1000;
+const IDLE_BEFORE_RELOAD_MS = 0; // launch/online checks update immediately; scan/hidden still block
 const RELOAD_GUARD_KEY = 'dawaya-build-reload-for';
 
 let scanBusy = 0;
@@ -71,7 +71,7 @@ export async function checkForNewBuild(): Promise<BuildCheckResult> {
   try {
     const served = await servedEntryChunk();
     if (!served) return 'unknown';
-    if (served === running) return 'current';
+    if (running.endsWith(served)) return 'current';
 
     // A new build is deployed. Activate the waiting worker so the next load uses
     // it, then reload once. The guard stops a reload loop if the server and the
@@ -123,7 +123,8 @@ export function startWebBuildUpdater(): void {
   };
 
   for (const ev of ['pointerdown','keydown','touchstart','scroll']) window.addEventListener(ev, () => { lastInteractionAt = Date.now(); }, { passive: true });
-  window.addEventListener('load', () => setTimeout(schedule, 2500));
+  window.addEventListener('load', () => setTimeout(schedule, 800));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
   window.addEventListener('online', schedule);
   // The scanner reports its own busy state; a scan is never interrupted.
   window.addEventListener('dawaya:scan-busy', (event) => {
