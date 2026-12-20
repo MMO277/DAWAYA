@@ -3,7 +3,7 @@
   "short_name": "DAWAYA | دوايا",
   "description": "منصة دوايا الرقمية الشاملة للرعاية الصحية والأمان الدوائي وقاعدة بيانات الأدوية المصرية (26,572+ دواء) — DAWAYA: Your Health. Smarter.",
   "id": "./",
-  "start_url": "./#/",
+  "start_url": "/",
   "scope": "./",
   "display": "standalone",
   "lang": "ar",

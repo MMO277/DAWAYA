@@ -20,11 +20,22 @@ export async function onRequest(context) {
   const { request, next } = context;
   const url = new URL(request.url);
 
-  if (url.hostname !== OLD_HOST) return next();
+  if (url.hostname !== OLD_HOST) return withSecurityHeaders(await next());
 
   const method = request.method.toUpperCase();
-  if (method !== 'GET' && method !== 'HEAD') return next();
-  if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return next();
+  if (method !== 'GET' && method !== 'HEAD') return withSecurityHeaders(await next());
+  if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return withSecurityHeaders(await next());
 
   return Response.redirect(`${NEW_ORIGIN}${url.pathname}${url.search}`, 301);
+}
+
+
+function withSecurityHeaders(response) {
+  const headers = new Headers(response.headers);
+  headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+  headers.set('X-Frame-Options', 'DENY');
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  headers.set('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=(self)');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
