@@ -72,7 +72,13 @@ async function main() {
     .filter((record) => !REDIRECTED_IDS.has(record.i))
     .map((record) => ({
       id: record.i,
-      upd: typeof record.upd === 'string' && DATE_RE.test(record.upd.trim()) ? record.upd.trim() : null,
+      // lastmod = newest real change: price update (`upd`) or content
+      // correction (`cupd`, from scripts/content-updated.json via SSR build).
+      upd: [record.upd, record.cupd]
+        .filter((d) => typeof d === 'string' && DATE_RE.test(d.trim()))
+        .map((d) => d.trim())
+        .sort()
+        .pop() || null,
     }))
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 

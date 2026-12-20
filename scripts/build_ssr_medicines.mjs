@@ -21,6 +21,17 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const CHUNKS = path.join(ROOT, 'public/data/chunks');
 const INDEX = path.join(ROOT, 'public/data/dawaya_medicines_search_index.json');
 const OUT = path.join(ROOT, 'public/data/ssr');
+// Last CONTENT-change date per record id (correction batches), maintained by
+// scripts/bump_content_updated.mjs. `upd` below is max(price date, content
+// date) in the separate `cupd` field, so sitemap <lastmod> reflects
+// corrections while `upd` stays the honest price-update date shown on pages.
+const CONTENT_UPDATED = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/content-updated.json'), 'utf8'));
+  } catch {
+    return {};
+  }
+})();
 const BUCKET_SIZE = 250;
 const INDICATIONS_MAX = 420;
 const ALTERNATIVES_MAX = 4;
@@ -266,6 +277,7 @@ for (const record of byId.values()) {
     pr: Number(record.priceEgp) || 0,
     op: Number(record.oldPriceEgp) || 0,
     upd: String(record.lastPriceUpdate || '').slice(0, 10),
+    cupd: /^\d{4}-\d{2}-\d{2}$/.test(CONTENT_UPDATED[record.id] || '') ? CONTENT_UPDATED[record.id] : '',
     bc: String(record.barcode || '').trim(),
     cat: String(record.pharmaceuticalCategory || '').trim(),
     ind: trim(record.indicationsAr || record.usesSummaryAr, INDICATIONS_MAX),

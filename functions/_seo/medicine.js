@@ -227,7 +227,12 @@ export function medicineGraph(record, canonical) {
       geographicArea: { '@type': 'Country', name: 'Egypt' },
     },
   };
-  if (record.upd) medicalPage.lastReviewed = record.upd;
+  // cupd = last content correction; upd = last price update. lastReviewed
+  // tracks content, dateModified tracks whichever changed most recently.
+  const contentDate = record.cupd || record.upd;
+  if (contentDate) medicalPage.lastReviewed = contentDate;
+  const modified = [record.upd, record.cupd].filter(Boolean).sort().pop();
+  if (modified) medicalPage.dateModified = modified;
 
   const nodes = [drug, medicalPage];
   const crumbs = breadcrumb([
