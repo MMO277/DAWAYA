@@ -12,7 +12,7 @@
 import {
   LIMITS, OTP_PURPOSE, OTP_TTL_MS, bumpWindowCounter, claimCooldown,
   corsHeaders, ensureSchema, generateOtp, hashedKey, hmacHex, isOriginAllowed,
-  json, maybeCleanup, newJti, otpConfig, signChallenge,
+  json, maybeCleanup, newJti, otpConfig, otpMissing, signChallenge,
 } from '../../_otpCore.js';
 
 function buildOtpEmailHtml(otp) {
@@ -121,7 +121,7 @@ export async function onRequestPost(context) {
     }
 
     const cfg = otpConfig(context.env || {});
-    if (!cfg) return json(headers, 503, { ok: false, error: 'OTP_UNAVAILABLE' });
+    if (!cfg) return json(headers, 503, { ok: false, error: 'OTP_UNAVAILABLE', missing: otpMissing(context.env || {}) });
 
     await ensureSchema(cfg.db);
     maybeCleanup(context, cfg.db);
