@@ -319,7 +319,7 @@ export default function CorporatePartnerStatementPanel({
     setPromoTarget(target);
     setPromoDiscountPct(10);
     setPromoCodeInput(`${prefix}${rand}-10`);
-    setPromoNote(`شكراً لثقتك الدائمة في ${activeScopeTitle}. استمتع بخصم خاص على طلبك القادم عبر منصة دوايا.`);
+    setPromoNote(`شكراً لثقتك الدائمة في ${escapeHtml(activeScopeTitle)}. استمتع بخصم خاص على طلبك القادم عبر منصة دوايا.`);
   };
 
   const handleDispatchPromoCode = () => {
@@ -360,7 +360,7 @@ export default function CorporatePartnerStatementPanel({
       chainId: chainId || undefined,
       targetPatientUid: rec.patientUid,
       targetPatientName: rec.patientName,
-      title: `كود خصم ${newRule.discountPct}% من ${activeScopeTitle}`,
+      title: `كود خصم ${newRule.discountPct}% من ${escapeHtml(activeScopeTitle)}`,
       body: promoNote.trim() || `استخدم الكود ${cleanCode} في طلبك القادم للحصول على خصم ${newRule.discountPct}%.`,
       code: cleanCode,
       time: 'الآن',
@@ -382,6 +382,8 @@ export default function CorporatePartnerStatementPanel({
     setPromoTarget(null);
   };
 
+  const escapeHtml = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] as string));
+
   const handlePrintCorporatePdf = () => {
     const win = window.open('', '_blank', 'width=900,height=1050');
     if (!win) {
@@ -396,7 +398,7 @@ export default function CorporatePartnerStatementPanel({
               (it, idx) => `
           <tr>
             <td>${idx + 1}</td>
-            <td><strong>${it.medName}</strong></td>
+            <td><strong>${escapeHtml(it.medName)}</strong></td>
             <td>${it.soldQty}</td>
             <td style="color:#B91C1C;font-weight:700;">${it.returnedQty > 0 ? `(${it.returnedQty})`: '0'}</td>
             <td><strong>${it.netQty}</strong></td>
@@ -413,7 +415,7 @@ export default function CorporatePartnerStatementPanel({
               (c, idx) => `
           <tr>
             <td>${idx + 1}</td>
-            <td><strong>${c.patientName}</strong></td>
+            <td><strong>${escapeHtml(c.patientName)}</strong></td>
             <td>${c.netOrders} فاتورة</td>
             <td style="color:#B91C1C;">${c.returnCount > 0 ? `(${c.returnCount})`: '0'}</td>
             <td>${new Date(c.lastOrderTs).toLocaleDateString('ar-EG')}</td>
@@ -427,7 +429,7 @@ export default function CorporatePartnerStatementPanel({
 <html lang="ar"dir="rtl">
 <head>
   <meta charset="utf-8"/>
-  <title>كشف حساب ومبيعات شريك — ${activeScopeTitle}</title>
+  <title>كشف حساب ومبيعات شريك — ${escapeHtml(activeScopeTitle)}</title>
   <style>
     @page { size: A4 portrait; margin: 12mm 14mm; }
     body { font-family: 'Cairo', 'Tajawal', 'Noto Sans Arabic', Arial, sans-serif; color: #111827; font-size: 10pt; line-height: 1.5; margin: 0; }
@@ -450,11 +452,11 @@ export default function CorporatePartnerStatementPanel({
     <div>
       <div style="font-size:15pt;font-weight:800;color:#0B2535;">منصة دوايا للرعاية الصحية | DAWAYA</div>
       <div style="font-size:9.2pt;color:#475569;">إدارة حسابات الشركاء والتسويات المالية</div>
-      <div style="font-size:12pt;font-weight:800;margin-top:6px;">كشف حساب ومبيعات شريك — ${activeScopeTitle}</div>
+      <div style="font-size:12pt;font-weight:800;margin-top:6px;">كشف حساب ومبيعات شريك — ${escapeHtml(activeScopeTitle)}</div>
     </div>
     <div class="meta">
-      <div><strong>رقم الكشف:</strong> ${statementCode}</div>
-      <div><strong>الفترة:</strong> ${periodLabel}</div>
+      <div><strong>رقم الكشف:</strong> ${escapeHtml(statementCode)}</div>
+      <div><strong>الفترة:</strong> ${escapeHtml(periodLabel)}</div>
       <div><strong>تاريخ الإصدار:</strong> ${new Date().toLocaleDateString('ar-EG')}</div>
     </div>
   </div>
@@ -481,7 +483,7 @@ export default function CorporatePartnerStatementPanel({
 
   <div class="page-break"></div>
   <div class="top-bar"></div>
-  <div class="sec">ثالثاً: كشف أكثر 10 عملاء شراءً خلال الفترة (${periodLabel})</div>
+  <div class="sec">ثالثاً: كشف أكثر 10 عملاء شراءً خلال الفترة (${escapeHtml(periodLabel)})</div>
   <table>
     <thead>
       <tr><th>م</th><th>اسم العميل</th><th>الفواتير الصافية</th><th>المرتجع</th><th>آخر طلب</th><th style="text-align:left;">صافي المشتريات</th></tr>
@@ -777,7 +779,7 @@ export default function CorporatePartnerStatementPanel({
                 </tr>
               ) : (
                 summary.topItems.map((it, idx) => (
-                  <tr key={`${it.medName}-${idx}`} style={{ background: idx % 2 === 1 ? '#F8FAFC': '#FFFFFF'}}>
+                  <tr key={`${escapeHtml(it.medName)}-${idx}`} style={{ background: idx % 2 === 1 ? '#F8FAFC': '#FFFFFF'}}>
                     <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1'}}>{idx + 1}</td>
                     <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', fontWeight: 700 }}>{it.medName}</td>
                     <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1'}}>{it.soldQty}</td>

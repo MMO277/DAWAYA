@@ -1,10 +1,10 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v62). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v63). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v62';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v62';
-const DATA_CACHE = CACHE_PREFIX + 'data-v62';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v62';
+const STATIC_CACHE = CACHE_PREFIX + 'static-v63';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v63';
+const DATA_CACHE = CACHE_PREFIX + 'data-v63';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v63';
 const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE]; // medicine images + old offline cache are deleted on activate
 
 const DATA_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours before background refresh of large /data/*.json
@@ -157,7 +157,7 @@ self.addEventListener('fetch', (event) => {
         const cache = await caches.open(SHELL_CACHE);
         try {
           const fresh = await fetchWithTimeout(
-            new Request('./index.html', { cache: 'no-store', credentials: 'same-origin' }),
+            new Request(req.url, { cache: 'no-store', credentials: 'same-origin' }),
             NAV_TIMEOUT_MS
           );
           if (fresh && fresh.status === 200 && fresh.type === 'basic') {
@@ -166,7 +166,8 @@ self.addEventListener('fetch', (event) => {
             await cache.put('./index.html', fresh.clone());
             await cache.put('./', fresh.clone());
             if (changed) event.waitUntil(precacheLatestShellAndAssets());
-            return fresh;
+            // A redirected response cannot be returned for a navigation request.
+            return fresh.redirected ? new Response(await fresh.clone().text(), { status: 200, headers: fresh.headers }) : fresh;
           }
         } catch { /* offline/slow: fall through to latest cached shell */ }
         return (await cache.match('./index.html')) || (await cache.match('./')) || (await caches.match(OFFLINE_URL)) || Response.error();

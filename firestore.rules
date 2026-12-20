@@ -1,4 +1,15 @@
 rules_version = '2';
+// RECONCILED 2026-12-20 — source of truth candidate for repo firestore.rules.
+// Base: firestore.rules.prod-cutover (deployed to production 2026-12-18,
+// ruleset 3dc32cd6, order-flow tightening; staging equivalent 41/41).
+// Plus staging-proven guards (commerceConfig roleBindings, commercePharmacies
+// verification fields, commerceStaffRoles write) and client-forge closures
+// (order-create server fields/discount, per-actor update allowlists, legacy
+// order privacy, no client delete of orders/Rx/contacts).
+// NOT deployed by this reconciliation. Commerce stays closed. Trusted
+// endpoints use the Admin SDK and bypass these rules; every acceptance,
+// alternative, customer-decision, cancel and return transition is
+// server-only for patient, pharmacy, courier and owner/admin alike.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -204,6 +215,32 @@ service cloud.firestore {
       return isAdmin()
         || (data.pharmacyId is string && isPharmacyMember(data.pharmacyId))
         || (data.chainId is string && isChainOwner(data.chainId));
+    }
+
+    // CUTOVER 2026-12-18 (trusted accept + chat privacy, Mostafa decision):
+    // owner/admin alone must NOT read customer-pharmacy orders/chat/Rx.
+    function isPharmacyMemberStrict(pharmacyId) {
+      return isSignedIn()
+          && pharmacyId is string
+          && pharmacyId.size() > 0
+          && (
+            (exists(roleDocPath())
+              && get(roleDocPath()).data.pharmacyId == pharmacyId
+              && get(roleDocPath()).data.role in ['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'employee'])
+            || (exists(/databases/$(database)/documents/pharmacies/$(pharmacyId))
+              && get(/databases/$(database)/documents/pharmacies/$(pharmacyId)).data.ownerUid == request.auth.uid)
+            || (exists(/databases/$(database)/documents/partners/$(pharmacyId))
+              && get(/databases/$(database)/documents/partners/$(pharmacyId)).data.ownerUid == request.auth.uid)
+          );
+    }
+    function canAccessPharmacyTenantStrict(data) {
+      return data.pharmacyId is string && isPharmacyMemberStrict(data.pharmacyId);
+    }
+    function orderAcceptanceStampsTouched() {
+      return request.resource.data.diff(resource.data).affectedKeys()
+               .hasAny(['deducted', 'stockDeductedAt', 'stockDeductionSkipped',
+                        'stockRestoreAppliedAt', 'locationRevealed',
+                        'customerApproval', 'customerDecidedAt', 'acceptedVia']);
     }
 
     function canAccessFinancialStatement(data) {
@@ -699,10 +736,10 @@ service cloud.firestore {
         && request.resource.data.quantity is number
         && request.resource.data.quantity > 0
         && request.resource.data.status in ['new_order', 'pending_review', 'pending_pharmacy_review'];
+      // Legacy orders carry patient phone: patient + assigned pharmacy only.
       allow read: if isSignedIn() && (
         resource.data.userId == request.auth.uid
-        || isPharmacyMember(resource.data.partnerId)
-        || isAdmin()
+        || isPharmacyMemberStrict(resource.data.partnerId)
       );
       allow update: if isSignedIn()
         && request.resource.data.userId == resource.data.userId
@@ -718,12 +755,12 @@ service cloud.firestore {
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAtIso', 'statusHistory'])
           )
           || (
-            (isPharmacyMember(resource.data.partnerId) || isAdmin())
+            isPharmacyMemberStrict(resource.data.partnerId)
             && isValidOrderTransition(resource.data.status, request.resource.data.status)
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAtIso', 'statusHistory', 'pharmacyNotes', 'assignedPharmacistUid'])
           )
         );
-      allow delete: if isAdmin();
+      allow delete: if false; // server-side cleanup only (Admin SDK)
     }
 
     match /orders/{orderId} {
@@ -733,8 +770,7 @@ service cloud.firestore {
         && request.resource.data.status == 'new_order';
       allow read: if isSignedIn() && (
         resource.data.customerUid == request.auth.uid
-        || isPharmacyMember(resource.data.pharmacyId)
-        || isAdmin()
+        || isPharmacyMemberStrict(resource.data.pharmacyId)
       );
       allow update: if isSignedIn()
         && request.resource.data.customerUid == resource.data.customerUid
@@ -748,12 +784,12 @@ service cloud.firestore {
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAtIso', 'statusHistory'])
           )
           || (
-            (isPharmacyMember(resource.data.pharmacyId) || isAdmin())
+            isPharmacyMemberStrict(resource.data.pharmacyId)
             && isValidOrderTransition(resource.data.status, request.resource.data.status)
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAtIso', 'statusHistory', 'pharmacyNotes', 'assignedPharmacistUid'])
           )
         );
-      allow delete: if isAdmin();
+      allow delete: if false; // server-side cleanup only (Admin SDK)
     }
 
     match /adminAuditLogs/{logId} {
@@ -879,9 +915,15 @@ service cloud.firestore {
     }
 
     match /commerceConfig/{docId} {
-      // Carries staff bindings (names, emails, pharmacy ids): signed-in sessions only.
-      allow read: if isSignedIn();
-      allow write: if isAdmin();
+      // Staging-proven P0-2: while a legacy roleBindings array (staff names/
+      // emails/pharmacy ids) is present, only admins may read the document;
+      // signed-in read resumes once it is purged. It can never be re-added
+      // by a client write.
+      allow read: if isAdmin()
+        || (isSignedIn() && (resource == null || !('roleBindings' in resource.data)));
+      allow create, update: if isAdmin()
+        && !('roleBindings' in request.resource.data);
+      allow delete: if isAdmin();
     }
 
     match /commercePharmacies/{pharmacyId} {
@@ -891,8 +933,20 @@ service cloud.firestore {
       allow read: if isSignedIn();
       // A pharmacy account may write only the pharmacy it is bound to. The binding
       // lives on roles/{uid}.pharmacyId (or ownerUid on the pharmacy/partner record),
-      // never on the commerce document itself.
-      allow write: if isAdmin() || isPharmacyMember(pharmacyId);
+      // never on the commerce document itself. Staging-proven P1: identity/
+      // verification fields are admin-owned; a member can never verify,
+      // activate or re-canonicalize itself through this document.
+      allow create: if isAdmin()
+        || (isPharmacyMember(pharmacyId)
+            && request.resource.data.get('verificationStatus', '') != 'verified'
+            && request.resource.data.get('partnershipStatus', '') != 'active');
+      allow update: if isAdmin()
+        || (isPharmacyMember(pharmacyId)
+            && request.resource.data.get('verificationStatus', '') == resource.data.get('verificationStatus', '')
+            && request.resource.data.get('partnershipStatus', '') == resource.data.get('partnershipStatus', '')
+            && request.resource.data.get('canonicalPharmacyId', pharmacyId) == resource.data.get('canonicalPharmacyId', pharmacyId)
+            && request.resource.data.get('sourceApplicationId', '') == resource.data.get('sourceApplicationId', ''));
+      allow delete: if isAdmin();
     }
 
     // ── Staff bindings ──
@@ -903,7 +957,17 @@ service cloud.firestore {
       allow get: if isAdmin()
         || (request.auth.token.email is string && request.auth.token.email.lower() == emailKey);
       allow list: if isAdmin();
-      allow write: if isAdmin();
+      // Staging-proven: only admins assign staff roles, and this collection
+      // can never mint an admin/owner (those live in claims + roles/{uid}).
+      allow create, update: if isAdmin()
+        && request.resource.data.email is string
+        && request.resource.data.email.lower() == emailKey
+        && (!('role' in request.resource.data)
+            || request.resource.data.role in ['', 'chain_owner', 'pharmacy_owner',
+                'pharmacy_manager', 'pharmacist', 'employee', 'courier', 'customer'])
+        && (!('pharmacyId' in request.resource.data)
+            || request.resource.data.pharmacyId is string);
+      allow delete: if isAdmin();
     }
 
     // ── The pharmacy's own business data ──
@@ -984,24 +1048,94 @@ service cloud.firestore {
                .hasAny(['items', 'subtotal', 'discount', 'deliveryFee', 'total', 'collectedCash']);
     }
 
-    function patientOrderUpdate() {
+    // ── Order flows (2026-12-18): customer decision / not-received /
+    // pharmacy return / pharmacy cancel are SERVER-only transitions
+    // (trusted endpoints). Direct client writes may never move an order
+    // out of awaiting_customer, into returned/partial_return, or touch
+    // the stock/customer-approval stamps — for patient, pharmacy,
+    // courier and admin alike.
+    function orderFlowServerFieldsTouched() {
       return request.resource.data.diff(resource.data).affectedKeys()
+               .hasAny(['deducted', 'stockDeductedAt', 'stockDeductionSkipped',
+                        'stockRestoreAppliedAt', 'stockReturnAppliedAt',
+                        'returnRestockedAt', 'returnedAt', 'returnNote',
+                        'returnReason', 'cancelReason', 'locationRevealed',
+                        'customerApproval', 'customerDecidedAt', 'acceptedVia',
+                        'totalsProvisional', 'provisionalTotal',
+                        'availableSubtotal', 'alternativeSubtotal']);
+    }
+
+    // The customer's «لم يصلني الطلب» report: patient-only, bounded shape,
+    // status unchanged, no stock/money movement. The pharmacy confirms
+    // the actual return through the server endpoint.
+    function validReturnRequestWrite() {
+      let rr = request.resource.data.get('returnRequest', {});
+      return resource.data.status in ['ready', 'partial_ready', 'picked_up', 'delivered']
+          && request.resource.data.status == resource.data.status
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['returnRequest', 'updatedAt'])
+          && rr is map
+          && rr.keys().hasOnly(['by', 'reason', 'at', 'state'])
+          && rr.get('by', '') == 'customer'
+          && rr.get('state', '') == 'pending'
+          && rr.get('reason', '') is string
+          && rr.get('reason', '').size() >= 1
+          && rr.get('reason', '').size() <= 300
+          && rr.get('at', 0) is number;
+    }
+
+    // Rejecting before acceptance requires a real reason and an order
+    // whose stock was never deducted (a deducted order must go through
+    // the server cancel/return endpoints so stock is restored).
+    function pharmacyRejectOk() {
+      return request.resource.data.status != 'rejected'
+          || (resource.data.status in ['pending', 'seen']
+              && resource.data.get('deducted', false) != true
+              && request.resource.data.get('rejectionReason', '') is string
+              && request.resource.data.get('rejectionReason', '').size() >= 1
+              && request.resource.data.get('rejectionReason', '').matches('.*[^ \t\n].*'));
+    }
+
+    // Admin/owner: explicit operational allowlist only. No money, no
+    // stamps, no customerApproval, no return fields, no chat, and no
+    // transition out of awaiting_customer or into rejected/cancelled/
+    // customer_declined/returned/partial_return/ready/partial_ready.
+    function adminOrderUpdate() {
+      return isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['status', 'courierId', 'courierUid', 'courierName',
+                         'courierPhone', 'courierAssignedAt', 'seenAt',
+                         'pickedUpAt', 'deliveredAt', 'deliveredBy',
+                         'archivedAt', 'updatedAt'])
+          && (request.resource.data.status == resource.data.status
+              || (resource.data.status == 'pending'
+                  && request.resource.data.status == 'seen')
+              || (resource.data.status in ['ready', 'partial_ready']
+                  && request.resource.data.status == 'picked_up')
+              || (resource.data.status == 'picked_up'
+                  && request.resource.data.status == 'delivered'));
+    }
+
+    function patientOrderUpdate() {
+      return (request.resource.data.diff(resource.data).affectedKeys()
                .hasOnly(['savedAddress', 'savedPhone', 'savedGps', 'chat', 'chatExpiresAt', 'chatClearedAt', 'patientNote', 'updatedAt'])
+              && (!('chat' in request.resource.data.diff(resource.data).affectedKeys())
+                  || (request.resource.data.chat is list
+                      && request.resource.data.chat.size() <= 200)))
           || (
             // Cancel is allowed only before the pharmacy confirms the order.
             resource.data.status == 'pending'
             && request.resource.data.status == 'cancelled'
             && request.resource.data.diff(resource.data).affectedKeys()
                  .hasOnly(['status', 'cancelledAt', 'cancelledBy', 'updatedAt'])
+            && request.resource.data.get('cancelledBy', '') == request.auth.uid
           )
-          || (
-            // Answering the pharmacy's partial-availability offer: approve or decline.
-            // Declining closes the order, so the client also stamps archivedAt.
-            resource.data.status == 'awaiting_customer'
-            && request.resource.data.status in ['partial_ready', 'customer_declined']
-            && request.resource.data.diff(resource.data).affectedKeys()
-                 .hasOnly(['status', 'customerApproval', 'customerDecidedAt', 'updatedAt', 'archivedAt'])
-          )
+          // Answering the pharmacy's partial offer (approve/decline) is
+          // server-only now: POST /api/orders/:id/customer-decision
+          // deducts alternatives / restores stock exactly once. A direct
+          // awaiting_customer -> partial_ready/customer_declined write is
+          // denied for the patient exactly as for pharmacy/admin.
+          || validReturnRequestWrite()
           || (
             // The customer's one-tap rating after a delivery. Stars only: the money and
             // the identity fields on the order stay exactly as the pharmacy left them.
@@ -1009,70 +1143,82 @@ service cloud.firestore {
             && request.resource.data.status == resource.data.status
             && request.resource.data.diff(resource.data).affectedKeys()
                  .hasOnly(['rating', 'updatedAt'])
+            && request.resource.data.rating is map
+            && request.resource.data.rating.get('stars', 0) is number
+            && request.resource.data.rating.get('stars', 0) >= 1
+            && request.resource.data.rating.get('stars', 0) <= 5
           );
     }
 
     function pharmacyOrderUpdate() {
-      return canAccessPharmacyTenant(resource.data)
+      let affected = request.resource.data.diff(resource.data).affectedKeys();
+      // CUTOVER + order flows: acceptance, awaiting_customer cancel and
+      // returns are server-only (trusted endpoints). A direct client may
+      // mark seen, reject pre-deduction with a reason, and move an
+      // already-accepted order forward — nothing else.
+      return canAccessPharmacyTenantStrict(resource.data)
+          && affected.hasOnly(['status', 'rejectionReason', 'seenAt',
+                               'pickedUpAt', 'deliveredAt', 'deliveredBy',
+                               'courierId', 'courierUid', 'courierName',
+                               'courierPhone', 'courierAssignedAt',
+                               'chat', 'chatExpiresAt', 'chatClearedAt',
+                               'archivedAt', 'updatedAt'])
+          && (!('chat' in affected)
+              || (request.resource.data.chat is list
+                  && request.resource.data.chat.size() <= 200))
           && !orderIdentityFieldsTouched()
-          && (
-            !orderMoneyFieldsTouched()
-            || (resource.data.status in ['pending', 'seen']
-                && request.resource.data.status in ['ready', 'partial_ready', 'awaiting_customer'])
-          )
+          && !orderMoneyFieldsTouched()
+          && !orderAcceptanceStampsTouched()
+          && !orderFlowServerFieldsTouched()
+          && !('returnRequest' in affected)
+          && (!('rejectionReason' in affected)
+              || request.resource.data.status == 'rejected')
+          && pharmacyRejectOk()
+          && (request.resource.data.status == resource.data.status ? true
+            : resource.data.status in ['pending', 'seen']
+              ? request.resource.data.status in ['seen', 'rejected']
+            : resource.data.status in ['ready', 'partial_ready', 'picked_up']
+              && request.resource.data.status in ['picked_up', 'delivered']);
+    }
+
+    function courierOrderUpdate() {
+      // Progress only. Direct courier returned/partial_return and the
+      // stockReturnAppliedAt stamp are denied: returns go through the
+      // pharmacy server endpoint so restocking happens exactly once.
+      return userHasRoleIn(['courier'])
+          && (resource.data.get('courierUid', '') == request.auth.uid
+              || resource.data.get('courierId', '') == request.auth.uid)
+          && !orderIdentityFieldsTouched()
+          && !orderFlowServerFieldsTouched()
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['status', 'collectedCash', 'updatedAt', 'archivedAt'])
+          && (!('collectedCash' in request.resource.data.diff(resource.data).affectedKeys())
+              || (request.resource.data.collectedCash is number
+                  && request.resource.data.collectedCash >= 0
+                  && request.resource.data.collectedCash <= resource.data.get('total', 0)))
           && (
             request.resource.data.status == resource.data.status
             || (
-              // awaiting_customer is the partial confirm: some lines are unavailable and
-              // the patient has to accept the reduced order.
-              resource.data.status in ['pending', 'seen']
-              && request.resource.data.status in ['seen', 'ready', 'partial_ready', 'rejected', 'awaiting_customer']
-            )
-            || (
-              // The pharmacy can still cancel an offer the patient has not answered.
-              resource.data.status == 'awaiting_customer'
-              && request.resource.data.status in ['rejected', 'cancelled']
-            )
-            || (
-              // A courier is optional: any pharmacy member can hand the order over and
-              // mark it picked up or delivered themselves.
               resource.data.status in ['ready', 'partial_ready', 'picked_up']
               && request.resource.data.status in ['picked_up', 'delivered']
             )
           );
     }
 
-    function courierOrderUpdate() {
-      return userHasRoleIn(['courier'])
-          && (resource.data.get('courierUid', '') == request.auth.uid
-              || resource.data.get('courierId', '') == request.auth.uid)
-          && !orderIdentityFieldsTouched()
-          && request.resource.data.diff(resource.data).affectedKeys()
-               .hasOnly(['status', 'items', 'collectedCash', 'returnNote', 'stockReturnAppliedAt', 'updatedAt', 'archivedAt'])
-          && (
-            request.resource.data.status == resource.data.status
-            || (
-              resource.data.status in ['ready', 'partial_ready', 'picked_up']
-              && request.resource.data.status in ['picked_up', 'delivered', 'returned', 'partial_return']
-            )
-          );
-    }
-
     match /commerceOrders/{orderId} {
       allow read: if isSignedIn() && (
-        isAdmin() ||
         resource.data.patientUid == request.auth.uid ||
         resource.data.uid == request.auth.uid ||
-        canAccessPharmacyTenant(resource.data) ||
+        canAccessPharmacyTenantStrict(resource.data) ||
         (userHasRoleIn(['courier']) && (resource.data.get('courierUid', '') == request.auth.uid || resource.data.get('courierId', '') == request.auth.uid))
       );
       // A new order is checked against the platform's own sales settings, so turning
       // orders off, a minimum order value or a delivery fee is enforced by the server
       // and not only by the checkout screen.
       allow create: if isSignedIn()
-        && (request.resource.data.patientUid == request.auth.uid
-            || request.resource.data.uid == request.auth.uid
-            || isAdmin())
+        && request.resource.data.patientUid == request.auth.uid
+        && (!('uid' in request.resource.data)
+            || request.resource.data.uid == request.auth.uid)
         && request.resource.data.pharmacyId is string
         && request.resource.data.pharmacyId.size() > 0
         && request.resource.data.status == 'pending'
@@ -1093,12 +1239,39 @@ service cloud.firestore {
         // The customer's phone, address and GPS belong in commerceOrderContacts, never here.
         && !('savedPhone' in request.resource.data)
         && !('savedAddress' in request.resource.data)
-        && !('savedGps' in request.resource.data);
-      allow update: if isAdmin()
+        && !('savedGps' in request.resource.data)
+        // Order-flow fields are server-written after creation, never born
+        // on a client-created order.
+        && !('returnRequest' in request.resource.data)
+        && !('rejectionReason' in request.resource.data)
+        && !('cancelReason' in request.resource.data)
+        && request.resource.data.get('returnNote', '') == ''
+        // No server field is ever born on a client-created order: stock
+        // stamps, acceptance/approval stamps, provisional totals, courier
+        // assignment, rating, chat and lifecycle stamps are written only
+        // by the trusted endpoints or the bounded update paths above.
+        && !request.resource.data.keys().hasAny([
+             'deducted', 'stockDeductedAt', 'stockDeductionSkipped',
+             'stockRestoreAppliedAt', 'stockReturnAppliedAt',
+             'returnRestockedAt', 'returnedAt', 'returnReason',
+             'locationRevealed', 'customerApproval', 'customerDecidedAt',
+             'acceptedVia', 'totalsProvisional', 'provisionalTotal',
+             'availableSubtotal', 'alternativeSubtotal',
+             'courierId', 'courierUid', 'courierName', 'courierPhone',
+             'courierAssignedAt', 'rating', 'archivedAt', 'seenAt',
+             'pickedUpAt', 'deliveredAt', 'deliveredBy', 'cancelledAt',
+             'cancelledBy', 'chatExpiresAt', 'chatClearedAt'])
+        && (!('chat' in request.resource.data)
+            || (request.resource.data.chat is list
+                && request.resource.data.chat.size() == 0))
+        // A client cannot grant itself a discount: promo value is applied
+        // by the trusted endpoint when commerce opens, never at create.
+        && request.resource.data.discount == 0;
+      allow update: if adminOrderUpdate()
         || (isPatientOfOrder() && patientOrderUpdate())
         || pharmacyOrderUpdate()
         || courierOrderUpdate();
-      allow delete: if isAdmin();
+      allow delete: if false; // server-side cleanup only (Admin SDK)
     }
 
     // ── Customer contact details: their own document, revealed by the server ──
@@ -1120,60 +1293,70 @@ service cloud.firestore {
 
     match /commerceOrderContacts/{orderId} {
       allow get: if isSignedIn() && (
-        isAdmin()
-        || resource.data.patientUid == request.auth.uid
+        resource.data.patientUid == request.auth.uid
         || (
           orderAcceptedForContact(orderId)
           && (
-            canAccessPharmacyTenant(resource.data)
+            canAccessPharmacyTenantStrict(resource.data)
             || (userHasRoleIn(['courier']) && orderDocForContact(orderId).get('courierUid', '') == request.auth.uid)
           )
         )
       );
       // Nobody lists other people's contact details: the working screens ask for the
       // order they are handling, one document at a time.
-      allow list: if isSignedIn() && (isAdmin() || resource.data.patientUid == request.auth.uid);
+      allow list: if isSignedIn() && resource.data.patientUid == request.auth.uid;
       allow create: if isSignedIn()
         && request.resource.data.patientUid == request.auth.uid
         && request.resource.data.orderId == orderId
         && request.resource.data.pharmacyId is string
         && request.resource.data.phone is string
-        && request.resource.data.address is string;
+        && request.resource.data.phone.size() >= 8
+        && request.resource.data.phone.size() <= 20
+        && request.resource.data.address is string
+        && request.resource.data.address.size() <= 500
+        // Bound to a real order owned by this patient for this pharmacy.
+        && orderDocForContact(orderId).get('patientUid', '') == request.auth.uid
+        && orderDocForContact(orderId).get('pharmacyId', '') == request.resource.data.pharmacyId;
       allow update: if isSignedIn()
         && resource.data.patientUid == request.auth.uid
         && request.resource.data.patientUid == resource.data.patientUid
-        && request.resource.data.pharmacyId == resource.data.pharmacyId;
-      allow delete: if isAdmin();
+        && request.resource.data.pharmacyId == resource.data.pharmacyId
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['phone', 'address', 'gps', 'updatedAt']);
+      allow delete: if false; // server-side cleanup only (Admin SDK)
     }
 
     match /commerceRxThreads/{rxId} {
       allow read: if isSignedIn() && (
-        isAdmin() ||
         resource.data.patientUid == request.auth.uid ||
         resource.data.uid == request.auth.uid ||
-        canAccessPharmacyTenant(resource.data)
+        canAccessPharmacyTenantStrict(resource.data)
       );
-      allow create: if isSignedIn() && (
-        request.resource.data.patientUid == request.auth.uid ||
-        request.resource.data.uid == request.auth.uid ||
-        isAdmin()
-      );
+      allow create: if isSignedIn()
+        && request.resource.data.patientUid == request.auth.uid
+        && (!('uid' in request.resource.data)
+            || request.resource.data.uid == request.auth.uid)
+        && request.resource.data.pharmacyId is string
+        && request.resource.data.pharmacyId.size() > 0
+        && !('quotedTotalEgp' in request.resource.data);
       // The patient may reply and accept a quote, but never re-price it; the pharmacy
       // may quote, but never re-point the thread at another patient or pharmacy.
       allow update: if isSignedIn() && (
-        isAdmin()
-        || (
+        (
           (resource.data.patientUid == request.auth.uid || resource.data.uid == request.auth.uid)
+          && request.resource.data.patientUid == resource.data.patientUid
+          && request.resource.data.get('uid', '') == resource.data.get('uid', '')
           && request.resource.data.pharmacyId == resource.data.pharmacyId
           && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['quotedTotalEgp', 'items'])
         )
         || (
-          canAccessPharmacyTenant(resource.data)
+          canAccessPharmacyTenantStrict(resource.data)
           && request.resource.data.patientUid == resource.data.patientUid
+          && request.resource.data.get('uid', '') == resource.data.get('uid', '')
           && request.resource.data.pharmacyId == resource.data.pharmacyId
         )
       );
-      allow delete: if isAdmin();
+      allow delete: if false; // server-side cleanup only (Admin SDK)
     }
 
     match /commercePromos/{code} {
@@ -1188,7 +1371,7 @@ service cloud.firestore {
             && request.resource.data.discountPct is number
             && request.resource.data.discountPct > 0
             && request.resource.data.discountPct <= 30
-            && canAccessPharmacyTenant({'pharmacyId': request.resource.data.scope}));
+            && isPharmacyMemberStrict(request.resource.data.scope));
       allow update: if isAdmin()
         || (isSignedIn()
             && resource.data.scope is string
@@ -1197,7 +1380,7 @@ service cloud.firestore {
             && request.resource.data.discountPct is number
             && request.resource.data.discountPct > 0
             && request.resource.data.discountPct <= 30
-            && canAccessPharmacyTenant(resource.data));
+            && isPharmacyMemberStrict(resource.data.scope));
       // Redeeming a code only ever moves the use counter by one.
       allow update: if isSignedIn()
         && resource.data.get('active', false) == true
@@ -1207,32 +1390,30 @@ service cloud.firestore {
         || (isSignedIn()
             && resource.data.scope is string
             && resource.data.scope != 'all'
-            && canAccessPharmacyTenant(resource.data));
+            && isPharmacyMemberStrict(resource.data.scope));
     }
 
     match /commerceInbox/{msgId} {
       allow read: if isSignedIn() && (
-        isAdmin() ||
         resource.data.targetPatientUid == request.auth.uid ||
         resource.data.recipientUid == request.auth.uid ||
         resource.data.patientUid == request.auth.uid ||
-        canAccessPharmacyTenant(resource.data)
+        canAccessPharmacyTenantStrict(resource.data)
       );
       // A message is always addressed to one patient: no untargeted blasts.
-      allow create: if isSignedIn() && (
-        isAdmin()
-        || (canAccessPharmacyTenant(request.resource.data)
-            && request.resource.data.targetPatientUid is string
-            && request.resource.data.targetPatientUid.size() > 0
-            && request.resource.data.title is string)
-      );
-      allow update: if isSignedIn() && (
-        isAdmin()
-        || (canAccessPharmacyTenant(request.resource.data)
-            && resource.data.pharmacyId == request.resource.data.pharmacyId
-            && resource.data.targetPatientUid == request.resource.data.targetPatientUid)
-      );
-      allow delete: if isAdmin();
+      allow create: if isSignedIn()
+        && request.resource.data.targetPatientUid is string
+        && request.resource.data.targetPatientUid.size() > 0
+        && request.resource.data.title is string
+        && (isAdmin()
+            || canAccessPharmacyTenantStrict(request.resource.data));
+      // Owner/admin may send an announcement but can never read or edit a
+      // pharmacy-patient inbox thread.
+      allow update: if isSignedIn()
+        && canAccessPharmacyTenantStrict(resource.data)
+        && resource.data.pharmacyId == request.resource.data.pharmacyId
+        && resource.data.targetPatientUid == request.resource.data.targetPatientUid;
+      allow delete: if false; // server-side cleanup only (Admin SDK)
     }
 
     // Strict financial statement isolation: ONLY pharmacy_owner of that pharmacy, chain_owner of that chain, or super_admin
