@@ -1,12 +1,12 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v59). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v60). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v59';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v59';
-const DATA_CACHE = CACHE_PREFIX + 'data-v59';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v59';
-const DRUG_IMG_CACHE = CACHE_PREFIX + 'drug-imgs-v59';
-const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE, DRUG_IMG_CACHE];
+const STATIC_CACHE = CACHE_PREFIX + 'static-v60';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v60';
+const DATA_CACHE = CACHE_PREFIX + 'data-v60';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v60';
+const DRUG_IMG_CACHE = CACHE_PREFIX + 'drug-imgs-v60';
+const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE, DRUG_IMG_CACHE, 'dawaya-offline-db-v1'];
 
 const MAX_DRUG_IMGS = 350;
 const DATA_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours before background refresh of large /data/*.json
@@ -250,26 +250,8 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
     event.respondWith(
       caches.open(DATA_CACHE).then(async (cache) => {
-        const cached = await cache.match(req);
-        if (cached) {
-          const dateHeader = cached.headers.get('date');
-          const ageMs = dateHeader ? Date.now() - new Date(dateHeader).getTime() : 0;
-          if (ageMs > DATA_TTL_MS) {
-            void fetch(req)
-              .then((res) => {
-                if (res && res.status === 200 && res.type === 'basic') {
-                  cache.put(req, res.clone());
-                }
-              })
-              .catch(() => {});
-          }
-          return cached;
-        }
-        const fresh = await fetch(req);
-        if (fresh && fresh.status === 200 && fresh.type === 'basic') {
-          cache.put(req, fresh.clone());
-        }
-        return fresh;
+        try { const fresh=await fetch(req); if(fresh&&fresh.status===200&&fresh.type==='basic')cache.put(req,fresh.clone()); return fresh; }
+        catch(err){ const odb=await caches.open('dawaya-offline-db-v1'); return (await odb.match(req,{ignoreSearch:true}))||(await cache.match(req,{ignoreSearch:true}))||(()=>{throw err})(); }
       })
     );
     return;

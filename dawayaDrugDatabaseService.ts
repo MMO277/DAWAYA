@@ -30,6 +30,7 @@ import {
 import { emptyMedicine, Medicine, Source } from './types';
 import { norm } from './search';
 import { byUnitPrice, formatUnitPrice, unitPriceOf } from './alternativePricing';
+import { matchOfflineDatabase } from './offlineDatabase';
 
 export type DawayaTherapeuticCategory =
  | 'antibiotics'
@@ -755,7 +756,7 @@ export async function ensureDawayaDatabaseLoaded(): Promise<DawayaCompactIndexIt
 
  // 2) Otherwise fetch JSON once, pre-sort, and store in IndexedDB permanently
  const baseUrl = import.meta.env?.BASE_URL || './';
- const res = await fetch(`${baseUrl}data/dawaya_medicines_search_index.json?v=20261220`);
+ const indexUrl=`${baseUrl}data/dawaya_medicines_search_index.json`; const res = navigator.onLine ? await fetch(`${indexUrl}?v=20261220`) : (await matchOfflineDatabase(indexUrl)) || await fetch(`${indexUrl}?v=20261220`);
  if (!res.ok) throw new Error(`HTTP ${res.status}`);
  const data = (await res.json()) as DawayaCompactIndexItem[];
  const finalItems = applyLoadedData(data);
@@ -943,7 +944,7 @@ async function loadMedicineChunkOnce(
  const load = (async () => {
  try {
  const baseUrl = import.meta.env?.BASE_URL || './';
- const res = await fetch(`${baseUrl}data/chunks/meds_chunk_${chunkId}.json`);
+ const chunkUrl=`${baseUrl}data/chunks/meds_chunk_${chunkId}.json`; const res = navigator.onLine ? await fetch(chunkUrl) : (await matchOfflineDatabase(chunkUrl)) || await fetch(chunkUrl);
  if (!res.ok) return undefined;
  const list = (await res.json()) as DawayaMedicineRecord[];
  const map = new Map<string, DawayaMedicineRecord>();
@@ -3574,7 +3575,7 @@ export async function loadDawayaImageMap(): Promise<DawayaImageMapData> {
  return applyImageMap(cached);
  }
  const baseUrl = import.meta.env?.BASE_URL || './';
- const res = await fetch(`${baseUrl}data/dawaya_drug_images.json?v=22523`);
+ const imgUrl=`${baseUrl}data/dawaya_drug_images.json`; const res = navigator.onLine ? await fetch(`${imgUrl}?v=22523`) : (await matchOfflineDatabase(imgUrl)) || await fetch(`${imgUrl}?v=22523`);
  if (res.ok) {
  const json = (await res.json()) as Partial<DawayaImageMapData>;
  const normalized: DawayaImageMapData = {

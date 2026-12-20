@@ -26,6 +26,7 @@ import { useAuth, isPlatformAdminRole } from './authContext';
 import { useDawayaCommerce } from './dawayaCommerceStore';
 import { UnslopIcon } from './UnslopIcons';
 import Disclaimer from './Disclaimer';
+import OfflineDatabaseControl from './OfflineDatabaseControl';
 import { useEmergencyLocation } from './emergencyLocation';
 
 const GlobalSpotlightModal = lazy(() =>
@@ -2251,6 +2252,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       )}
       <SmartOfflineStatusBanner lang={lang} />
+      <OfflineDatabaseControl lang={lang} />
       <SmartCrossClinicSafetyBanner />
       <SmartWelcomeOnboardingBanner />
 
