@@ -91,6 +91,11 @@ function formatDate(iso) {
   return `${Number(match[3])} ${month} ${match[1]}`;
 }
 
+function strengthLabel(record) {
+  if (!record.st) return '';
+  return /^\d+(?:\.\d+)?\s*(?:ml|l)$/i.test(String(record.st).trim()) ? ` عبوة ${record.st}` : ` بتركيز ${record.st}`;
+}
+
 function displayName(record) {
   return record.ar || record.en || record.i;
 }
@@ -127,7 +132,7 @@ function faqEntries(record) {
   if (price) {
     entries.push({
       question: `كم سعر ${name} في مصر؟`,
-      answer: `سعر ${name}${record.st ? ` بتركيز ${record.st}` : ''} في السوق المصري ${price} جنيهًا مصريًا${
+      answer: `سعر ${name}${strengthLabel(record)} في السوق المصري ${price} جنيهًا مصريًا${
         date ? `، حسب آخر تحديث للسعر على منصة دوايا في ${date}` : ''
       }. الأسعار تتغير، فراجع الصيدلية قبل الشراء.`,
     });
@@ -137,7 +142,7 @@ function faqEntries(record) {
     entries.push({
       question: `ما هي المادة الفعالة في ${name}؟`,
       answer: `المادة الفعالة في ${name} هي ${ingredient}${
-        record.st ? ` بتركيز ${record.st}` : ''
+        strengthLabel(record)
       }${record.fmAr ? `، والشكل الدوائي ${record.fmAr}` : ''}${
         record.mf ? `، وتُصنّعه ${record.mf}` : ''
       }.`,

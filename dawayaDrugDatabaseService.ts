@@ -1680,6 +1680,7 @@ export function normalizeStrengthForEquivalence(rawStrength: string, rawBrandNam
  const m = rawBrandName.match(/(\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?\s*(?:mg|gm|g|mcg|ug|i\.?u\.?|iu|ml|%))/i);
  if (m) s = m[1].toLowerCase();
  }
+ if (/^\d+(?:\.\d+)?\s*(?:ml|l)$/i.test(s)) return '';
  if (!s || s.includes('قياسي') || s.includes('standard') || s.includes('حسب العبوة')) return '';
  s = s
  .replace(/\s+/g, '')
