@@ -1,7 +1,7 @@
 import Icon from './Icon';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs, limit, query } from 'firebase/firestore';
 import { db, configured } from './firebase';
 import {
  getSavedDeviceGoogleAccounts,
@@ -137,7 +137,7 @@ export default function OwnerVisionHub({
  // 3. Fetch from Firestore `customerProfiles`, `roles`, and `pharmacyMemberships`
  if (configured && db) {
  try {
- const profSnap = await getDocs(collection(db, 'customerProfiles'));
+ const profSnap = await getDocs(query(collection(db, 'customerProfiles'), limit(500)));
  profSnap.forEach((d) => {
  const data = d.data();
  upsertItem(d.id, {
@@ -153,7 +153,7 @@ export default function OwnerVisionHub({
  }
 
  try {
- const rolesSnap = await getDocs(collection(db, 'roles'));
+ const rolesSnap = await getDocs(query(collection(db, 'roles'), limit(500)));
  rolesSnap.forEach((d) => {
  const data = d.data();
  const cRole = normalizeRoleId(data.canonicalRole || data.role);

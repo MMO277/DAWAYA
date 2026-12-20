@@ -8,7 +8,7 @@
  * scan is in progress and never while the tab is in the background.
  */
 
-const RECHECK_INTERVAL_MS = 30 * 60 * 1000;
+const RECHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
 const IDLE_BEFORE_RELOAD_MS = 90 * 1000;
 const RELOAD_GUARD_KEY = 'dawaya-build-reload-for';
 
@@ -38,8 +38,8 @@ export function runningEntryChunk(): string {
 /** The entry chunk the server would give a visitor right now. */
 async function servedEntryChunk(): Promise<string> {
   try {
-    const res = await fetch(`./index.html?buildcheck=${Date.now()}`, {
-      cache: 'no-store',
+    const res = await fetch('./index.html', {
+      cache: 'no-cache',
       credentials: 'same-origin',
     });
     if (!res.ok) return '';

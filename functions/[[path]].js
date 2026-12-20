@@ -67,7 +67,7 @@ const HTML_HEADERS = {
   'content-type': 'text/html; charset=utf-8',
   // Browser revalidates; the edge may serve the SSR page for an hour so repeat
   // crawler hits do not each invoke the Function (free-plan daily allowance).
-  'cache-control': 'public, max-age=0, must-revalidate, s-maxage=3600, stale-while-revalidate=3600',
+  'cache-control': 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800',
 };
 
 /**

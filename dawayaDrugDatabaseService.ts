@@ -2667,35 +2667,16 @@ export function startDawayaLivePriceSync(): void {
  }
  };
 
- pullStaticDeltasAndRemoteFeed();
- window.setInterval(pullStaticDeltasAndRemoteFeed, 15 * 60 * 1000);
-
- if (configured && db) {
+ // Quota: static delta file at most once/day per device; no Firestore listener
+ // and no 15-minute polling for public browsing. Cached deltas already applied.
  try {
- const ref = doc(db, 'medicines', LIVE_PRICE_FIRESTORE_DOC);
- onSnapshot(
- ref,
- (snap) => {
- if (!snap.exists()) return;
- const data = snap.data();
- if (data?.remoteFeedUrl && typeof data.remoteFeedUrl === 'string'&& !getSavedRemotePriceFeedUrl()) {
- setSavedRemotePriceFeedUrl(data.remoteFeedUrl);
- }
- if (data?.priceOverrides && typeof data.priceOverrides === 'object') {
- applyLivePriceDeltaMap(
- data.priceOverrides as Record<string, DawayaPriceDeltaEntry>,
- typeof data.lastSyncedAt === 'string'? data.lastSyncedAt : new Date().toISOString()
- );
- }
- },
- () => {
- /* ignore offline permission fallback */
- }
- );
- } catch {
- /* ignore */
- }
- }
+   const key = 'dawaya_price_delta_checked_at_v1';
+   const last = Number(localStorage.getItem(key) || 0);
+   if (Date.now() - last > 24 * 60 * 60 * 1000) {
+     localStorage.setItem(key, String(Date.now()));
+     void pullStaticDeltasAndRemoteFeed();
+   }
+ } catch { void pullStaticDeltasAndRemoteFeed(); }
 }
 
 
@@ -3530,27 +3511,9 @@ function notifyDrugImagesUpdated(): void {
 }
 
 function startCloudDrugImagesSync(): void {
- if (cloudImageSyncStarted || !configured || !db) return;
+ // Quota: public image map is a static cached file; do not open a Firestore
+ // listener for every medicine visitor.
  cloudImageSyncStarted = true;
- try {
- onSnapshot(
- doc(db, 'systemSettings', CLOUD_DRUG_IMAGES_DOC),
- (snap) => {
- if (snap.exists()) {
- const imgs = snap.data()?.images;
- if (imgs && typeof imgs === 'object') {
- globalCloudDrugImages = imgs as Record<string, string>;
- notifyDrugImagesUpdated();
- }
- }
- },
- () => {
- /* ignore offline */
- }
- );
- } catch {
- /* ignore */
- }
 }
 
 export async function loadDawayaImageMap(): Promise<DawayaImageMapData> {
@@ -3570,19 +3533,16 @@ export async function loadDawayaImageMap(): Promise<DawayaImageMapData> {
  return globalImageMap;
  };
  try {
- const cached = await readImagesFromIndexedDB();
- if (cached) {
- return applyImageMap(cached);
- }
+ // Images are online-only on patient devices: no IndexedDB/offline copy.
+ if (!navigator.onLine) throw new Error('offline-images');
  const baseUrl = import.meta.env?.BASE_URL || './';
- const imgUrl=`${baseUrl}data/dawaya_drug_images.json`; const res = navigator.onLine ? await fetch(`${imgUrl}?v=22523`) : (await matchOfflineDatabase(imgUrl)) || await fetch(`${imgUrl}?v=22523`);
+ const imgUrl=`${baseUrl}data/dawaya_drug_images.json`; const res = await fetch(`${imgUrl}?v=22523`);
  if (res.ok) {
  const json = (await res.json()) as Partial<DawayaImageMapData>;
  const normalized: DawayaImageMapData = {
  byId: json.byId || {},
  byKeyword: json.byKeyword || {},
  };
- writeImagesToIndexedDB(normalized);
  return applyImageMap(normalized);
  }
  } catch {

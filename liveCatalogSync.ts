@@ -227,8 +227,10 @@ if (typeof window !== 'undefined') {
   loadCachedQuestionsAndSurvey();
 }
 
-export function startLiveCatalogSync(): void {
-  if (listenerStarted || typeof window === 'undefined'|| !configured || !db) return;
+export function startLiveCatalogSync(live = false): void {
+  // Public browsing uses the bundled/static catalogue + local cache: zero Firestore reads.
+  // Only admin/editor surfaces should opt into the live listener.
+  if (!live || listenerStarted || typeof window === 'undefined'|| !configured || !db) return;
   listenerStarted = true;
 
   const catalogRef = doc(db, 'medicines', CATALOG_DOC_ID);

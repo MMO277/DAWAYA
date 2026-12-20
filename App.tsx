@@ -285,7 +285,11 @@ export default function App() {
   useEffect(() => {
     // Lightweight startup: sync public partners after idle without downloading 8.2MB index until needed
     const timer = window.setTimeout(() => {
-      startPartnerEcosystemSync();
+      // Quota: partner collections are not needed for public medicine browsing.
+      // Start their Firestore listeners only on pharmacy/partner/admin routes.
+      if (/^\/(pharmacies|partners|partner\/|pharmacy-|admin|dashboard|shop|cart|orders)/.test(pathname)) {
+        startPartnerEcosystemSync();
+      }
       // Warm the medicine search index during idle time on the pages where
       // search is the main job, so the first keystroke does not wait for the
       // full index download+parse. Respect Data Saver / very slow networks.

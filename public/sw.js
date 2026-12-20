@@ -1,14 +1,12 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v60). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v61). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v60';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v60';
-const DATA_CACHE = CACHE_PREFIX + 'data-v60';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v60';
-const DRUG_IMG_CACHE = CACHE_PREFIX + 'drug-imgs-v60';
-const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE, DRUG_IMG_CACHE, 'dawaya-offline-db-v1'];
+const STATIC_CACHE = CACHE_PREFIX + 'static-v61';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v61';
+const DATA_CACHE = CACHE_PREFIX + 'data-v61';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v61';
+const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE]; // medicine images + old offline cache are deleted on activate
 
-const MAX_DRUG_IMGS = 350;
 const DATA_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours before background refresh of large /data/*.json
 const NAV_TIMEOUT_MS = 5000; // Fast fallback to cached shell on slow 3G/4G networks
 const OFFLINE_URL = './offline.html';
@@ -122,41 +120,19 @@ self.addEventListener('fetch', (event) => {
   if (url.hostname === 'fonts.gstatic.com' || url.hostname === 'fonts.googleapis.com') {
     event.respondWith(
       caches.open(MEDIA_FONT_CACHE).then((cache) =>
-        cache.match(req).then((cached) => {
-          const networkFetch = fetch(req)
-            .then((res) => {
-              if (res && res.status === 200) cache.put(req, res.clone());
-              return res;
-            })
-            .catch(() => cached);
-          return cached || networkFetch;
+        cache.match(req).then(async (cached) => {
+          if (cached) return cached;
+          const res = await fetch(req);
+          if (res && res.status === 200) cache.put(req, res.clone());
+          return res;
         })
       )
     );
     return;
   }
 
-  // 2. Medicine Box Images (dwaprices.com/upload/*): Cache-First + LRU cap (0ms repeat views, saves mobile data)
-  if (url.hostname.endsWith('dwaprices.com') && url.pathname.includes('/upload/')) {
-    event.respondWith(
-      caches.open(DRUG_IMG_CACHE).then(async (cache) => {
-        const cached = await cache.match(req);
-        if (cached) return cached;
-        try {
-          const res = await fetch(req, { mode: 'no-cors' });
-          if (res && (res.status === 200 || res.type === 'opaque')) {
-            await cache.put(req, res.clone());
-            void trimCache(DRUG_IMG_CACHE, MAX_DRUG_IMGS);
-          }
-          return res;
-        } catch (err) {
-          if (cached) return cached;
-          throw err;
-        }
-      })
-    );
-    return;
-  }
+  // Medicine images are online-only: no persistent app cache on patient devices.
+  if (/\.(png|jpe?g|webp|gif|avif)$/i.test(url.pathname) && !url.pathname.includes('/brand/') && !url.pathname.includes('favicon') && !url.pathname.includes('apple-touch')) return;
 
   if (url.origin !== self.location.origin) return;
   if (
@@ -167,26 +143,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Page Navigation: Network-First with fast 2.5s timeout -> instant cached shell on slow/offline networks
+  // 3. Navigation: cached shell first (zero Function request on repeat opens),
+  // network only on first visit / cache miss. Fresh shell is fetched in the
+  // background at most once per service-worker lifecycle.
   if (req.mode === 'navigate') {
     event.respondWith(
       caches.open(SHELL_CACHE).then(async (cache) => {
+        const cached = (await cache.match('./index.html')) || (await cache.match('./'));
+        if (cached) {
+          if (!self.__dawayaShellChecked) { self.__dawayaShellChecked = true; event.waitUntil(revalidateShell()); }
+          return cached;
+        }
         try {
           const freshRes = await fetchWithTimeout(req, NAV_TIMEOUT_MS, { cache: 'no-cache' });
           if (freshRes && freshRes.status === 200 && freshRes.type === 'basic') {
-            if (url.pathname === '/' || url.pathname === '/index.html') cache.put('./index.html', freshRes.clone());
+            cache.put('./index.html', freshRes.clone());
             return freshRes;
           }
-        } catch {
-          /* Slow network or offline — serve cached shell immediately, then refresh it */
-          void revalidateShell();
-        }
-        return (
-          (await cache.match('./index.html')) ||
-          (await cache.match('./')) ||
-          (await caches.match('./index.html')) ||
-          (await cache.match(OFFLINE_URL))
-        );
+        } catch {}
+        return (await caches.match(OFFLINE_URL)) || Response.error();
       })
     );
     return;
@@ -246,12 +221,28 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 5. Large Medicine Datasets (/data/*.json): Cache-First with 24h TTL (zero redundant MB re-downloads)
+  // 5. Medicine datasets: cache-first. Offline DB is compressed in IndexedDB;
+  // this cache is only a short-lived online copy, refreshed in background.
   if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
     event.respondWith(
       caches.open(DATA_CACHE).then(async (cache) => {
-        try { const fresh=await fetch(req); if(fresh&&fresh.status===200&&fresh.type==='basic')cache.put(req,fresh.clone()); return fresh; }
-        catch(err){ const odb=await caches.open('dawaya-offline-db-v1'); return (await odb.match(req,{ignoreSearch:true}))||(await cache.match(req,{ignoreSearch:true}))||(()=>{throw err})(); }
+        const cached = await cache.match(req, { ignoreSearch: true });
+        if (cached) {
+          if (!self.__dawayaDataChecked) {
+            self.__dawayaDataChecked = true;
+            event.waitUntil(fetch(req).then((res) => { if (res && res.status === 200) return cache.put(req, res.clone()); }).catch(() => {}));
+          }
+          return cached;
+        }
+        try {
+          const fresh = await fetch(req);
+          if (fresh && fresh.status === 200 && fresh.type === 'basic') cache.put(req, fresh.clone());
+          return fresh;
+        } catch (err) {
+          const offline = await caches.match(req, { ignoreSearch: true });
+          if (offline) return offline;
+          throw err;
+        }
       })
     );
     return;
@@ -262,15 +253,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.open(MEDIA_FONT_CACHE).then(async (cache) => {
         const cached = await cache.match(req);
-        const fetchPromise = fetch(req)
-          .then((res) => {
-            if (res && res.status === 200 && res.type === 'basic') {
-              cache.put(req, res.clone());
-            }
-            return res;
-          })
-          .catch(() => cached);
-        return cached || fetchPromise;
+        if (cached) return cached;
+        const res = await fetch(req);
+        if (res && res.status === 200 && res.type === 'basic') cache.put(req, res.clone());
+        return res;
       })
     );
   }

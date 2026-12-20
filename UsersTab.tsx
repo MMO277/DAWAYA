@@ -312,7 +312,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
  if (configured && db) {
  // 3. Load all signed-in users from `customerProfiles`
  try {
- const profSnap = await getDocs(collection(db, 'customerProfiles'));
+ const profSnap = await getDocs(query(collection(db, 'customerProfiles'), limit(500)));
  profSnap.forEach((d) => {
  const data = d.data();
  upsertRow(d.id, {
@@ -328,7 +328,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
 
  // 4. Load assigned roles from `roles`
  try {
- const snap = await getDocs(collection(db, 'roles'));
+ const snap = await getDocs(query(collection(db, 'roles'), limit(500)));
  snap.forEach((d) => {
  const data = d.data();
  if (data && data.role) {

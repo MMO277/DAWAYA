@@ -1,7 +1,7 @@
 import Icon from './Icon';
 import { dawayaConfirm, dawayaAlert } from './DawayaDialogHost';
 import { SmartNativeSelect } from './SmartChoiceSelect';
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
@@ -19,6 +19,7 @@ import {
  resetCommercialProductToDefault,
  saveCommercialProductLive,
  useLiveDrugCatalog,
+ startLiveCatalogSync,
 } from './liveCatalogSync';
 import { norm } from './search';
 
@@ -494,6 +495,7 @@ export function QuickProductEditorModal({
 }
 
 export default function CommercialCatalogTab({ uid }: { uid: string }) {
+ useEffect(() => { startLiveCatalogSync(true); }, []);
  const { lang } = useLang();
  const isAr = lang === 'ar';
  const { products, ingredients, catalogPayload, isProductModified } = useLiveDrugCatalog();

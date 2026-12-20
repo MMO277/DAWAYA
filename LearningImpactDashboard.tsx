@@ -2,7 +2,7 @@ import Icon from './Icon';
 import { dawayaAlert } from './DawayaDialogHost';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import React, { useState, useEffect, useMemo } from 'react';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs, limit, query } from 'firebase/firestore';
 import { db, configured } from './firebase';
 import { useLang } from './i18n';
 import { STEPS } from './contentData';
@@ -26,14 +26,14 @@ export function LearningImpactDashboard() {
       }
       setLoading(true);
       try {
-        const assessSnap = await getDocs(collection(db, 'assessmentPairs'));
+        const assessSnap = await getDocs(query(collection(db, 'assessmentPairs'), limit(500)));
         const loadedRecords: PairedAssessmentRecord[] = [];
         assessSnap.forEach((d) => {
           loadedRecords.push({ pairId: d.id, ...(d.data() as PairedAssessmentRecord) });
         });
         setRecords(loadedRecords);
 
-        const eventsSnap = await getDocs(collection(db, 'learningAnalytics'));
+        const eventsSnap = await getDocs(query(collection(db, 'learningAnalytics'), limit(500)));
         const loadedEvents: { eventType: string; topicId: string; createdMs: number }[] = [];
         eventsSnap.forEach((d) => {
           loadedEvents.push(d.data() as any);

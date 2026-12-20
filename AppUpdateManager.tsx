@@ -1,6 +1,6 @@
 import Icon from './Icon';
 import React, { useEffect, useState } from 'react';
-import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db, configured } from './firebase';
 import { useLang } from './i18n';
 import { useAuth } from './authContext';
@@ -115,9 +115,11 @@ export default function AppUpdateManager() {
  }
  };
 
- const timer = window.setTimeout(checkServerManifest, 2200);
+ const lastCheck = Number(localStorage.getItem('dawaya_app_version_checked_at_v1') || 0);
+ const due = Date.now() - lastCheck > 24 * 60 * 60 * 1000;
+ const timer = due ? window.setTimeout(() => { localStorage.setItem('dawaya_app_version_checked_at_v1', String(Date.now())); void checkServerManifest(); }, 2200) : 0;
  // Also re-check when device comes back online or app returns to foreground
- const onOnline = () => void checkServerManifest();
+ const onOnline = () => {}; // no repeat check on reconnect; daily check is enough
  window.addEventListener('online', onOnline);
  return () => {
  window.clearTimeout(timer);
@@ -125,40 +127,8 @@ export default function AppUpdateManager() {
  };
  }, []);
 
- // 2. Also listen to Firestore live update config (system_config/app_update) if configured
- useEffect(() => {
- if (!configured || !db) return;
- try {
- const unsub = onSnapshot(
- doc(db, 'system_config', 'app_update'),
- (snap) => {
- if (!snap.exists()) return;
- const d = snap.data() as Partial<AppVersionManifest>;
- if (!d.buildId) return;
- const merged: AppVersionManifest = {
- ...DEFAULT_MANIFEST,
- ...d,
- notesAr: Array.isArray(d.notesAr) ? d.notesAr : DEFAULT_MANIFEST.notesAr,
- notesEn: Array.isArray(d.notesEn) ? d.notesEn : DEFAULT_MANIFEST.notesEn,
- };
- setRemoteManifest(merged);
- const installedBuildId = localStorage.getItem(INSTALLED_BUILD_KEY);
- const dismissedBuildId = sessionStorage.getItem(DISMISSED_BUILD_KEY);
- if (merged.buildId) {
- try {
- localStorage.setItem(INSTALLED_BUILD_KEY, merged.buildId);
- } catch {}
- }
- },
- () => {
- /* ignore permission or offline errors */
- }
- );
- return () => unsub();
- } catch {
- /* ignore */
- }
- }, []);
+ // Firestore app-update listener removed: static app-version.json is enough
+ // and costs zero Firestore reads for public visitors.
 
  // 3. Listen for manual "Check for Updates"button from Side Drawer
  useEffect(() => {
