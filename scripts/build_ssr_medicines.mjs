@@ -223,7 +223,7 @@ for (const item of searchIndex) {
 // cold syrups in one list that the page then called "same active ingredient".
 function ingredientSetKey(record) {
   const parts = (record.activeIngredients || [])
-    .map((item) => String(item || '').trim().toLowerCase())
+    .map((item) => String(item || '').toLowerCase().replace(/\([^)]*\)/g, '').replace(/\b\d+(?:\.\d+)?\s*(?:mg|gm|g|mcg|iu|ml|%)\b/gi, '').trim().replace(/\s+/g, ''))
     .filter((item) => item && !PLACEHOLDER_INGREDIENT.test(item));
   if (!parts.length) return '';
   return [...new Set(parts)].sort().join('+');

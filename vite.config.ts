@@ -100,11 +100,13 @@ export default defineConfig({
  legalComments: 'none',
  },
  build: {
+ emptyOutDir: true,
  target: 'es2020',
  cssCodeSplit: true,
  chunkSizeWarningLimit: 900,
  modulePreload: {
  polyfill: false,
+ resolveDependencies: (_filename, deps) => deps.filter((dep) => !dep.includes('vendor-firebase') && !dep.includes('interactions-core')),
  },
  minify: 'esbuild',
  rollupOptions: {
