@@ -290,15 +290,9 @@ export default function App() {
       if (/^\/(pharmacies|partners|partner\/|pharmacy-|admin|dashboard|shop|cart|orders)/.test(pathname)) {
         startPartnerEcosystemSync();
       }
-      // Warm the medicine search index during idle time on the pages where
-      // search is the main job, so the first keystroke does not wait for the
-      // full index download+parse. Respect Data Saver / very slow networks.
-      const conn = (navigator as any).connection;
-      if ((pathname === '/' || pathname === '/medicines') && !conn?.saveData && !/2g/.test(conn?.effectiveType || '')) {
-        const warm = () => { import('./dawayaDrugDatabaseService').then((m) => m.ensureDawayaDatabaseLoaded()).catch(() => {}); };
-        if ('requestIdleCallback' in window) (window as any).requestIdleCallback(warm, { timeout: 4000 });
-        else window.setTimeout(warm, 2500);
-      }
+      // Search index (1.7MB compressed) is NOT warmed on the homepage: it
+      // loads on first search focus (Home) or on the medicines page itself,
+      // so a plain visit does not pay for it.
       // Commerce Firestore sync is lazy-loaded only on Cart/Orders/Pharmacy/Admin screens to preserve Spark quota.
     }, 1500);
     return () => window.clearTimeout(timer);

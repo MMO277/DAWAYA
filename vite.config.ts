@@ -23,11 +23,10 @@ function offlineAndInAppUpdatePlugin(): Plugin {
  if (fileName.endsWith('.js') || fileName.endsWith('.css')) {
  const normalized = './'+ fileName.replace(/^\/+/, '');
  const isCoreStartup =
- fileName.endsWith('.css') ||
- fileName.includes('index-') ||
+ (fileName.endsWith('.css') && fileName.includes('index-')) ||
+ (fileName.endsWith('.js') && fileName.includes('index-')) ||
  fileName.includes('vendor-react') ||
- fileName.includes('vendor-router') ||
- fileName.includes('vendor-firebase');
+ fileName.includes('vendor-router');
  if (isCoreStartup) {
  coreAssets.push(normalized);
  } else {

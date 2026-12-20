@@ -1,10 +1,10 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v63). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v64). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v63';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v63';
-const DATA_CACHE = CACHE_PREFIX + 'data-v63';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v63';
+const STATIC_CACHE = CACHE_PREFIX + 'static-v64';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v64';
+const DATA_CACHE = CACHE_PREFIX + 'data-v64';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v64';
 const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE]; // medicine images + old offline cache are deleted on activate
 
 const DATA_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours before background refresh of large /data/*.json
@@ -69,7 +69,7 @@ async function fetchWithTimeout(request, timeoutMs, init) {
   }
 }
 
-async function precacheLatestShellAndAssets() {
+async function precacheLatestShellAndAssets(includeDeferred = false) {
   const shellCache = await caches.open(SHELL_CACHE);
   const staticCache = await caches.open(STATIC_CACHE);
   await Promise.allSettled(PRECACHE_SHELL_URLS.map((u) => shellCache.add(new Request(u, { cache: 'reload' }))));
@@ -77,9 +77,13 @@ async function precacheLatestShellAndAssets() {
     const res = await fetch(new Request('./precache-manifest.json', { cache: 'no-store' }));
     if (!res.ok) return;
     const manifest = await res.json();
-    const assets = [...(manifest.coreAssets || []), ...(manifest.deferred3DAssets || [])];
-    // Precache every JS/CSS chunk in this build so offline navigation never
-    // points at an old shell whose hashed assets were purged.
+    // Web visitors: core shell only. Deferred chunks are runtime-cached on
+    // first use (cache-first below), so a first visit does not download the
+    // whole app. The installed app / explicit offline download asks for
+    // PRECACHE_ALL_ASSETS, which precaches every chunk for full offline use.
+    const assets = includeDeferred
+      ? [...(manifest.coreAssets || []), ...(manifest.deferred3DAssets || [])]
+      : [...(manifest.coreAssets || [])];
     await Promise.allSettled(assets.map((u) => staticCache.add(new Request(u, { cache: 'reload' }))));
   } catch { /* shell precache above is the minimum offline guarantee */ }
 }
@@ -110,6 +114,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
+  }
+  if (event.data && event.data.type === 'PRECACHE_ALL_ASSETS') {
+    event.waitUntil(precacheLatestShellAndAssets(true));
   }
 });
 

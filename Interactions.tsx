@@ -25,7 +25,7 @@ export default function Interactions() {
  const { items } = useApproved();
  const meds = items ?? [];
  const { profile } = useSyncedHealthProfile();
- const { indexItems, totalCount } = useDawayaDrugDatabase();
+ const { indexItems, loaded: indexLoaded, totalCount } = useDawayaDrugDatabase();
 
  const [selectedMed, setSelectedMed] = useState('ciprofloxacin');
  const [selectedTarget, setSelectedTarget] = useState('dairy');
@@ -116,6 +116,10 @@ export default function Interactions() {
  <div className="row wrapRow"style={{ gap: '8px'}}>
  <input
  type="search"
+ role="combobox"
+ aria-expanded={multiSuggestions.length > 0}
+ aria-controls="interactions-med-suggestions"
+ aria-label={isAr ? 'ابحث عن دواء لإضافته للفحص' : 'Search a medicine to add to the check list'}
  value={multiSearchQ}
  onChange={(e) => setMultiSearchQ(e.target.value)}
  placeholder={
@@ -139,12 +143,26 @@ export default function Interactions() {
  )}
  </div>
 
+ {multiSearchQ.trim().length >= 2 && !indexLoaded && (
+ <p className="small muted" role="status" style={{ margin: 0 }}>
+ {isAr ? 'جاري تحميل قاعدة الأدوية للبحث…' : 'Loading the medicine database for search…'}
+ </p>
+ )}
+ {multiSearchQ.trim().length >= 2 && indexLoaded && multiSuggestions.length === 0 && (
+ <p className="small muted" role="status" style={{ margin: 0 }}>
+ {isAr
+ ? `لا توجد نتائج مطابقة لـ«${multiSearchQ.trim()}» — جرّب الاسم التجاري أو العلمي بالعربي أو الإنجليزي (مثال: ماريفان / Marevan / Warfarin).`
+ : `No matches for "${multiSearchQ.trim()}" — try the brand or generic name in Arabic or English (e.g. ماريفان / Marevan / Warfarin).`}
+ </p>
+ )}
  {multiSuggestions.length > 0 && (
- <div className="chips">
+ <div className="chips" id="interactions-med-suggestions" role="listbox">
  {multiSuggestions.map((s) => (
  <button
  key={s.i}
  type="button"
+ role="option"
+ aria-selected={multiList.includes(s.i)}
  className="chip"
  onClick={() => {
  if (!multiList.includes(s.i)) {

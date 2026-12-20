@@ -1231,6 +1231,10 @@ const ARABIC_TO_ENGLISH_INGREDIENT_MAP: Record<string, string> = {
  ابيكسابان: 'apixaban',
  ريفاروكسابان: 'rivaroxaban',
  وارفارين: 'warfarin',
+ ماريفان: 'marevan',
+ ماريفانيل: 'marivanil',
+ هيموفارين: 'haemofarin',
+ كومادين: 'coumadin',
  روزوفاستاتين: 'rosuvastatin',
  اتورفاستاتين: 'atorvastatin',
  ميتفورمين: 'metformin',
@@ -2117,6 +2121,59 @@ function getFastItemHaystack(item: DawayaCompactIndexItem): { hay: string; skel:
  return cached;
 }
 
+
+/**
+ * Generic <-> Egyptian brand alias groups (ordered: most recognised brand
+ * first). Searching the generic "warfarin" must surface Marevan, and
+ * searching "ماريفان"/"Marevan" must surface the warfarin generics, instead
+ * of only literal substring matches.
+ */
+const SEARCH_ALIAS_GROUPS: string[][] = [
+ ['warfarin', 'marevan', 'ماريفان', 'وارفارين', 'marivanil', 'ماريفانيل', 'haemofarin', 'هيموفارين', 'coumadin', 'كومادين'],
+];
+const SEARCH_ALIAS_MAP = new Map<string, string[]>();
+for (const group of SEARCH_ALIAS_GROUPS) {
+ for (const member of group) SEARCH_ALIAS_MAP.set(norm(member), group.map((g) => norm(g)));
+}
+
+interface ExpandedSearchToken { raw: string; alts: string[]; skel: string }
+
+function expandSearchTokens(rawQ: string): ExpandedSearchToken[] {
+ return rawQ.split(/\s+/).filter(Boolean).map((tk) => {
+ const alts = new Set<string>();
+ const mapped = ARABIC_TO_ENGLISH_INGREDIENT_MAP[tk];
+ if (mapped) alts.add(norm(mapped));
+ for (const a of SEARCH_ALIAS_MAP.get(tk) || []) alts.add(a);
+ if (mapped) for (const a of SEARCH_ALIAS_MAP.get(norm(mapped)) || []) alts.add(a);
+ alts.delete(tk);
+ return {
+ raw: tk,
+ alts: [...alts],
+ skel: tk.length >= 4 && /[\u0600-\u06FF]/.test(tk) ? arabicConsonantSkeleton(tk) : tk,
+ };
+ });
+}
+
+function tokenMatchesHaystack(t: ExpandedSearchToken, hay: string, skel: string): boolean {
+ return hay.includes(t.raw) || t.alts.some((a) => hay.includes(a)) || (t.skel.length >= 3 && skel.includes(t.skel));
+}
+
+/** Ranking boost when an item's brand name is a known alias of the query
+ * (earlier alias = more recognised brand = higher boost). */
+function aliasNameScore(item: DawayaCompactIndexItem, tokens: ExpandedSearchToken[]): number {
+ const nameEn = norm(item.n || '');
+ const nameAr = norm(item.a || '');
+ let score = 0;
+ for (const t of tokens) {
+ t.alts.forEach((alt, idx) => {
+ if (nameEn.startsWith(alt) || nameAr.startsWith(alt)) score = Math.max(score, 300 - idx * 20);
+ else if (nameEn.includes(alt) || nameAr.includes(alt)) score = Math.max(score, 150 - idx * 10);
+ });
+ if (norm(item.g || '') === t.raw || t.alts.some((a) => norm(item.g || '') === a)) score += 120;
+ }
+ return score;
+}
+
 export interface DawayaSearchSuggestionsResult {
  items: DawayaCompactIndexItem[];
  totalMatches: number;
@@ -2137,12 +2194,7 @@ export function getDawayaSearchSuggestions(
  return { items: [], totalMatches: 0 };
  }
 
- const tokens = rawQ.split(/\s+/).filter(Boolean);
- const expandedTokens = tokens.map((tk) => ({
- raw: tk,
- alt: ARABIC_TO_ENGLISH_INGREDIENT_MAP[tk] || tk,
- skel: tk.length >= 4 && /[\u0600-\u06FF]/.test(tk) ? arabicConsonantSkeleton(tk) : tk,
- }));
+ const expandedTokens = expandSearchTokens(rawQ);
 
  const scored: Array<{ item: DawayaCompactIndexItem; score: number }> = [];
  let totalMatches = 0;
@@ -2152,12 +2204,7 @@ export function getDawayaSearchSuggestions(
  const { hay, skel } = getFastItemHaystack(item);
  let ok = true;
  for (let t = 0; t < expandedTokens.length; t++) {
- const tk = expandedTokens[t];
- if (
- !hay.includes(tk.raw) &&
- !hay.includes(tk.alt) &&
- !(tk.skel.length >= 3 && skel.includes(tk.skel))
- ) {
+ if (!tokenMatchesHaystack(expandedTokens[t], hay, skel)) {
  ok = false;
  break;
  }
@@ -2177,6 +2224,7 @@ export function getDawayaSearchSuggestions(
  score = 450;
  }
 
+ score += aliasNameScore(item, expandedTokens);
  if (item.b) score += 45;
  if (item.p && item.p > 0) score += 10;
  score -= Math.min(40, (item.n || '').length * 0.5);
@@ -2221,12 +2269,7 @@ export function searchDawayaIndex(
  return items;
  }
 
- const tokens = rawQ ? rawQ.split(/\s+/).filter(Boolean) : [];
- const expandedTokens = tokens.map((tk) => ({
- raw: tk,
- alt: ARABIC_TO_ENGLISH_INGREDIENT_MAP[tk] || tk,
- skel: tk.length >= 4 && /[\u0600-\u06FF]/.test(tk) ? arabicConsonantSkeleton(tk) : tk,
- }));
+ const expandedTokens = rawQ ? expandSearchTokens(rawQ) : [];
 
  const filtered = items.filter((item) => {
  if (cat !== 'all'&& item.k !== cat) return false;
@@ -2243,9 +2286,7 @@ export function searchDawayaIndex(
  if (expandedTokens.length === 0) return true;
 
  const { hay, skel } = getFastItemHaystack(item);
- return expandedTokens.every(
- (t) => hay.includes(t.raw) || hay.includes(t.alt) || (t.skel.length >= 3 && skel.includes(t.skel))
- );
+ return expandedTokens.every((t) => tokenMatchesHaystack(t, hay, skel));
  });
 
  // Since items is already pre-sorted in verified_first order, skip sorting when sortBy === 'verified_first'!
@@ -2267,20 +2308,13 @@ export function searchDawayaIndex(
  }
  if (sortBy === 'relevance'&& rawQ) {
  return filtered.sort((a, b) => {
- const aExact =
- a.n.toLowerCase().startsWith(rawQ) ||
- a.a.startsWith(rawQ) ||
- a.b === rawQ
- ? 0
- : 1;
- const bExact =
- b.n.toLowerCase().startsWith(rawQ) ||
- b.a.startsWith(rawQ) ||
- b.b === rawQ
- ? 0
- : 1;
- if (aExact !== bExact) return aExact - bExact;
- if (a.v !== b.v) return b.v - a.v;
+ const rank = (item: DawayaCompactIndexItem) =>
+ (item.n.toLowerCase().startsWith(rawQ) || item.a.startsWith(rawQ) || item.b === rawQ ? 1000 : 0) +
+ aliasNameScore(item, expandedTokens) +
+ (item.v ? 10 : 0) +
+ (item.b ? 5 : 0);
+ const diff = rank(b) - rank(a);
+ if (diff !== 0) return diff;
  return a.n < b.n ? -1 : a.n > b.n ? 1 : 0;
  });
  }

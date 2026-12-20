@@ -108,6 +108,19 @@ if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protoco
       .then((reg) => {
         const update = () => { void reg.update().catch(() => {}); };
         update();
+        // Installed app keeps full offline chunks; plain web visits stay light
+        // (core shell precache + runtime cache on use).
+        const isInstalled =
+          window.matchMedia?.('(display-mode: standalone)').matches ||
+          Boolean((navigator as any).standalone);
+        if (isInstalled) {
+          const askFullPrecache = () => {
+            const target = reg.active || reg.waiting || reg.installing || navigator.serviceWorker.controller;
+            target?.postMessage({ type: 'PRECACHE_ALL_ASSETS' });
+          };
+          if ('requestIdleCallback' in window) (window as any).requestIdleCallback(askFullPrecache, { timeout: 8000 });
+          else globalThis.setTimeout(askFullPrecache, 4000);
+        }
         window.addEventListener('online', update);
         document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
       })

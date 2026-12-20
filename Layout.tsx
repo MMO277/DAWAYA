@@ -543,14 +543,26 @@ export default function Layout({ children }: { children: ReactNode }) {
   }, []);
 
   const [idleOverlaysReady, setIdleOverlaysReady] = useState(false);
+  const [chatReady, setChatReady] = useState(false);
   useEffect(() => {
-    const win = window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
-    if (typeof win.requestIdleCallback === 'function') {
-      const id = win.requestIdleCallback(() => setIdleOverlaysReady(true), { timeout: 1400 });
-      return () => { if (typeof win.cancelIdleCallback === 'function') win.cancelIdleCallback(id); };
-    }
-    const t = window.setTimeout(() => setIdleOverlaysReady(true), 1100);
+    // requestIdleCallback alone fires almost immediately on a fast device, so
+    // gate overlays behind a real delay first: first paint/search stay light,
+    // onboarding/alarm/update UI still arrive a few seconds in.
+    const t = window.setTimeout(() => setIdleOverlaysReady(true), 3500);
     return () => window.clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    // ChatWidget pulls the AI/safety/interaction chunks (~70 scripts). Load it
+    // on first interaction, or after 15s idle — never during initial load.
+    let done = false;
+    const enable = () => { if (!done) { done = true; setChatReady(true); } };
+    const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+    events.forEach((e) => window.addEventListener(e, enable, { once: true, passive: true }));
+    const t = window.setTimeout(enable, 15000);
+    return () => {
+      window.clearTimeout(t);
+      events.forEach((e) => window.removeEventListener(e, enable));
+    };
   }, []);
   const { t, lang, setLang } = useLang();
   const { config: siteVisibility } = useWhoCampaignAndVisibility();
@@ -2348,7 +2360,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       )}
 
       {/* Idle-deferred Floating AI Assistant Bubble for instant First Paint */}
-      {idleOverlaysReady && (
+      {chatReady && (
         <Suspense fallback={null}>
           <ChatWidget />
         </Suspense>
