@@ -332,6 +332,8 @@ export async function fetchOne(id: string): Promise<Medicine | null> {
     }
   }
 
+  // Static catalogue ids never need a Firestore read for public browsing.
+  if (local && (clean.startsWith('eg-') || /^\d+$/.test(clean))) return local;
   if (!configured || !db) return local;
   try {
     const snap = await getDoc(doc(db, 'medicines', clean));
@@ -431,12 +433,12 @@ function ensureSharedApprovedFirestoreListener(): void {
   }
 }
 
-export function useApproved() {
+export function useApproved(enabled = true) {
   const [items, setItems] = useState<Medicine[] | null>(() => loadCachedApprovedFromStorage());
   const [error] = useState(false);
 
   useEffect(() => {
-    startLiveCatalogSync();
+    if (!enabled) return;
     ensureSharedApprovedFirestoreListener();
     void ensureDawayaDatabaseLoaded();
 
@@ -451,7 +453,7 @@ export function useApproved() {
       window.removeEventListener(APPROVED_UPDATED_EVENT, onUpdate);
       window.removeEventListener('aa-live-catalog-updated', onUpdate);
     };
-  }, []);
+  }, [enabled]);
 
   return { items, error };
 }

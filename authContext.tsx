@@ -386,7 +386,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       lastUsedAt: Date.now(),
     });
 
-    if (configured && db && firebaseUser.uid && !firebaseUser.uid.startsWith('google_') && !firebaseUser.uid.startsWith('g_')) {
+    const profileWriteKey = `dawaya_profile_write_${firebaseUser.uid}`;
+    const lastProfileWrite = Number(localStorage.getItem(profileWriteKey) || 0);
+    if (configured && db && firebaseUser.uid && Date.now() - lastProfileWrite > 24 * 60 * 60 * 1000 && !firebaseUser.uid.startsWith('google_') && !firebaseUser.uid.startsWith('g_')) {
+      localStorage.setItem(profileWriteKey, String(Date.now()));
       setDoc(
         doc(db, 'customerProfiles', firebaseUser.uid),
         {

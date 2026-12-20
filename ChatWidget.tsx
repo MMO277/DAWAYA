@@ -100,10 +100,11 @@ const WIDGET_CHIPS: Record<string, string[]> = {
 };
 
 export default function ChatWidget() {
+  const [isOpen, setIsOpen] = useState(false);
   const { lang, setLang } = useLang();
   const { dark, toggle: toggleTheme } = useTheme();
   const navigate = useNavigate();
-  const { indexItems: localDbMeds } = useDawayaDrugDatabase();
+  const { indexItems: localDbMeds } = useDawayaDrugDatabase(isOpen);
   const chatMemoryRef = useRef(createEmptyChatMemory());
   const location = useLocation();
   const isAr = lang === 'ar';
@@ -112,13 +113,12 @@ export default function ChatWidget() {
   const { schedules, setSchedules, prescriptions, setPrescriptions } = useSyncedSchedules();
   const { emergency, countryName, selectedOverride, setCountryOverride, countriesList } =
     useEmergencyLocation();
-  const { items } = useApproved();
+  const { items } = useApproved(isOpen);
   const meds = useMemo(() => items ?? [], [items]);
   const passages = useMemo(() => buildPassages(meds), [meds]);
 
   const { messages: msgs, setMessages: setMsgs } = useSyncedAiConversation(user?.uid);
 
-  const [isOpen, setIsOpen] = useState(false);
   const [sosOpen, setSosOpen] = useState(false);
   // The bottom dock can open the assistant or the emergency sheet
   useEffect(() => {
