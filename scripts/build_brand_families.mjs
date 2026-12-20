@@ -82,7 +82,7 @@ for (const family of FAMILIES) {
   const ownIds = new Set(family.own);
   const alternatives = catalogue
     .filter((item) => !ownIds.has(item.id))
-    .filter((item) => (item.activeIngredients || []).includes(family.ingredient))
+    .filter((item) => (item.activeIngredients || []).some((x) => String(x).toLowerCase() === family.ingredient))
     // Fexofenadine-only: a fexofenadine + pseudoephedrine product is a different
     // medicine with different warnings, and it does not belong in a list of
     // same-ingredient substitutes.

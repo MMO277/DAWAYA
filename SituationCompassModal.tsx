@@ -192,7 +192,7 @@ const SITUATIONS: SituationGroup[] = [
  labelEn: 'Chronic Care',
  items: [
  {
- to: '/food-interactions',
+ to: '/food-drug-checker',
  icon: '',
  titleAr: 'مُنسّق مواعيد الشاي والقهوة مع الأدوية',
  titleEn: 'Tea, Coffee & Meals Timing Matrix',

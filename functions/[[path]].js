@@ -67,7 +67,7 @@ const HTML_HEADERS = {
   'content-type': 'text/html; charset=utf-8',
   // Browser revalidates; the edge may serve the SSR page for an hour so repeat
   // crawler hits do not each invoke the Function (free-plan daily allowance).
-  'cache-control': 'public, max-age=0, must-revalidate, s-maxage=3600, stale-while-revalidate=86400',
+  'cache-control': 'public, max-age=0, must-revalidate, s-maxage=3600, stale-while-revalidate=3600',
 };
 
 /**
@@ -208,12 +208,13 @@ export async function onRequest(context) {
   const indexMatch = /^\/medicines-index(?:-(\d+))?$/.exec(path);
   if (indexMatch && !privateRoute) {
     const pageNumber = indexMatch[1];
-    const inRange = !pageNumber || (Number(pageNumber) >= 1 && Number(pageNumber) <= 40);
+    const inRange = !pageNumber || (Number(pageNumber) >= 1 && Number(pageNumber) <= 27);
     if (inRange) {
       const assetPath = pageNumber ? `/medicines-index-${Number(pageNumber)}.html` : '/medicines-index.html';
       const page = await env.ASSETS.fetch(new URL(assetPath, origin));
-      if (page.ok) {
-        return new Response(isHead ? null : await page.text(), { status: 200, headers });
+      const pageText = page.ok ? await page.text() : '';
+      if (page.ok && pageText.includes('فهرس')) {
+        return new Response(isHead ? null : pageText, { status: 200, headers });
       }
     }
   }
@@ -340,16 +341,26 @@ export async function onRequest(context) {
   }
 
   const shell = await loadShell();
-
-  if (!privateRoute) {
-    // Known app route without its own copy: the shell, as before.
-    return new Response(isHead ? null : shell.body, { status: 200, headers });
+  const shellText = await shell.text();
+  if (privateRoute) {
+    let html = shellText.replace(BASE_CANONICAL, '');
+    html = BASE_ROBOTS_META.test(html)
+      ? html.replace(BASE_ROBOTS_META, NOINDEX_META)
+      : html.replace(/<head[^>]*>/i, (head) => `${head}\n    ${NOINDEX_META}`);
+    return new Response(isHead ? null : html, { status: 200, headers });
   }
-  if (isHead) return new Response(null, { status: 200, headers });
-
-  let html = await shell.text();
-  html = BASE_ROBOTS_META.test(html)
-    ? html.replace(BASE_ROBOTS_META, NOINDEX_META)
-    : html.replace(/<head[^>]*>/i, (head) => `${head}\n    ${NOINDEX_META}`);
-  return new Response(html, { status: 200, headers });
+  // Known app route without dedicated copy still gets its own canonical/title/H1,
+  // never a duplicate of the home page.
+  const label = path === '/' ? 'دوايا' : path.slice(1).replace(/[-/]/g, ' ');
+  const html = renderPage(shellText, {
+    title: `${label} | دوايا`,
+    description: 'منصة دوايا لأسعار وبدائل الأدوية في مصر ومعلومات الاستخدام الآمن.',
+    canonical: `${origin}${path}`,
+    origin,
+    graph: siteGraph(origin),
+    ssr: 'route',
+    ssrPath: path,
+    body: isHead ? '' : `<div class="dw-ssr" lang="ar" dir="rtl"><h1>${escapeHtml(label)}</h1><p>افتح هذه الصفحة داخل منصة دوايا. المعلومات للتوعية ولا تغني عن الطبيب أو الصيدلي.</p><p><a href="/medicines">دليل الأدوية</a> · <a href="/">الرئيسية</a></p></div>`,
+  });
+  return new Response(isHead ? null : html, { status: 200, headers });
 }

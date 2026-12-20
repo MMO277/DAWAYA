@@ -24,6 +24,7 @@ export const CANONICAL_OVERRIDES = {
 export const ROUTE_REDIRECTS = {
   '/partners': '/pharmacies',
   '/pharmacy-dashboard': '/pharmacy-portal',
+  '/specialty-clinics': '/clinics',
 };
 
 /**
@@ -65,6 +66,7 @@ export const KNOWN_APP_ROUTES = [
   '/daily-schedule',
   '/dashboard',
   '/dental-clinic',
+  '/diabetes-clinic',
   '/derma-clinic',
   '/doctor-prep',
   '/doctor-visit-prep',
@@ -92,6 +94,7 @@ export const KNOWN_APP_ROUTES = [
   '/lab-clinic',
   '/lab-photo-scanner',
   '/learn',
+  '/login',
   '/listen',
   '/meal-planner',
   '/medical-mystery',
@@ -385,4 +388,7 @@ export const PRIVATE_PREFIXES = [
   '/pharmacy-dashboard',
   '/warehouse-portal',
   '/courier',
+  '/login',
+  '/passport',
+  '/smart-passport',
 ];

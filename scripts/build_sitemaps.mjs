@@ -16,6 +16,7 @@
  * Usage: node scripts/build_sitemaps.mjs [--check]
  */
 import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -64,8 +65,7 @@ function buildMedicineSitemap(preamble, urls) {
 async function main() {
   const check = process.argv.includes('--check');
   const existing = await readFile(MEDICINES_SITEMAP, 'utf8');
-  const headerEnd = existing.indexOf('>', existing.indexOf('<urlset')) + 1;
-  const preamble = existing.slice(0, headerEnd);
+  const preamble = `<?xml version="1.0" encoding="UTF-8"?>\n<!-- Medicine pages served by the Pages Function with their own title, canonical and content. Count and dates are regenerated from SSR records; redirected pack URLs are omitted. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
 
   const records = await loadRecords();
   const urls = records
@@ -113,21 +113,29 @@ async function main() {
     console.log('wrote public/sitemap-medicines.xml');
   }
 
-  // The static sitemap keeps its own hand-kept dates; the only change here is
-  // making sure the index page is listed, once.
-  const staticXml = await readFile(STATIC_SITEMAP, 'utf8');
-  if (staticXml.includes(`<loc>${INDEX_URL}</loc>`)) {
-    console.log('index page already listed in public/sitemap.xml');
-    return;
+  // Static sitemap: add real lastmod for /seo/* pages from git history of
+  // their files (download page changed in this batch, so today), and refresh
+  // routes whose content changed in this batch. No blanket fake dates.
+  let staticXml = await readFile(STATIC_SITEMAP, 'utf8');
+  staticXml = staticXml.replace(/\/partners and \/specialty-clinics are absent because they are duplicates of \/pharmacies and \/clinics and carry a canonical pointing there\./, '/partners and /specialty-clinics are absent because they 301 to /pharmacies and /clinics.');
+  const today = new Date().toISOString().slice(0, 10);
+  const refresh = new Map([['/', today], ['/medicines', today], ['/diabetes-clinic', today], ['/clinics', today]]);
+  staticXml = staticXml.replace(/<url>\s*<loc>https:\/\/dawaya\.online([^<]*)<\/loc>(?:\s*<lastmod>[^<]*<\/lastmod>)?\s*<\/url>/g, (whole, route) => {
+    let date = refresh.get(route);
+    if (!date && route.startsWith('/seo/')) {
+      if (route === '/seo/download-apk/') date = today;
+      else {
+        try { date = execFileSync('git', ['log', '-1', '--format=%cs', '--', `public${route}index.html`], { cwd: ROOT, encoding: 'utf8' }).trim(); } catch { date = ''; }
+      }
+    }
+    if (!date) return whole;
+    return `  <url>\n    <loc>${ORIGIN}${route}</loc>\n    <lastmod>${date}</lastmod>\n  </url>`;
+  });
+  if (!staticXml.includes(`<loc>${INDEX_URL}</loc>`)) {
+    staticXml = staticXml.replace('</urlset>', `  <url>\n    <loc>${INDEX_URL}</loc>\n    <lastmod>${INDEX_LAST_MOD}</lastmod>\n  </url>\n</urlset>`);
   }
-  const entry = `  <url>\n    <loc>${INDEX_URL}</loc>\n    <lastmod>${INDEX_LAST_MOD}</lastmod>\n  </url>\n`;
-  const nextStatic = staticXml.replace('</urlset>', `${entry}</urlset>`);
-  if (check) {
-    console.log('static sitemap WOULD gain the index page');
-  } else {
-    await writeFile(STATIC_SITEMAP, nextStatic, 'utf8');
-    console.log(`added ${INDEX_URL} to public/sitemap.xml`);
-  }
+  if (check) console.log('static sitemap checked');
+  else { await writeFile(STATIC_SITEMAP, staticXml, 'utf8'); console.log('wrote public/sitemap.xml'); }
 }
 
 main().catch((error) => {

@@ -151,6 +151,10 @@ export async function onRequestPost(context) {
   recentHits.push(now);
   verifyIpHits.set(clientIp, recentHits);
   try {
+    const origin = context.request.headers.get('Origin') || '';
+    if (origin && !ALLOWED_ORIGINS.has(origin)) {
+      return new Response(JSON.stringify({ ok: false, error: 'ORIGIN_NOT_ALLOWED' }), { status: 403, headers });
+    }
     const body = await context.request.json().catch(() => ({}));
     const email = String(body.email || '').trim().toLowerCase();
     const otp = String(body.otp || '').trim();
@@ -165,10 +169,10 @@ export async function onRequestPost(context) {
     const serviceAccJson = String(env.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim();
     const resendKey = String(env.RESEND_API_KEY || '').trim();
     const brevoKey = String(env.BREVO_API_KEY || '').trim();
-    const signingSecret = String(env.OTP_SIGNING_SECRET || serviceAccJson || resendKey || brevoKey || '').trim();
+    const signingSecret = String(env.OTP_SIGNING_SECRET || '').trim();
 
     if (!serviceAccJson || !signingSecret) {
-      return new Response(JSON.stringify({ ok: false, error: 'OTP_SERVICE_NOT_CONFIGURED' }), { status: 503, headers });
+      return new Response(JSON.stringify({ ok: false, error: 'OTP_UNAVAILABLE' }), { status: 503, headers });
     }
 
     if (usedChallengeTokens.has(challengeToken)) {

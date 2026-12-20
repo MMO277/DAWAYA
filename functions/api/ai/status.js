@@ -40,6 +40,6 @@ export async function onRequestGet(context) {
   const activeKey = groqKey || geminiKey || openRouterKey;
   return new Response(
     JSON.stringify({ configured: Boolean((activeKey && activeKey.length > 15) || hasCfAi) }),
-    { status: 200, headers: { ...headers, 'Access-Control-Allow-Origin': '*' } }
+    { status: 200, headers }
   );
 }

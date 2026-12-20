@@ -116,8 +116,8 @@ export default function Medicines() {
  }, [q]);
 
  const medSearchSuggestions = useMemo(
- () => getDawayaSearchSuggestions(indexItems, deferredQ, 10),
- [indexItems, deferredQ]
+ () => (searchFocused && deferredQ.trim().length >= 2 ? getDawayaSearchSuggestions(indexItems, deferredQ, 10) : { items: [], totalMatches: 0 }),
+ [indexItems, deferredQ, searchFocused]
  );
 
  // Barcode counts come from the loaded catalogue, not from a hardcoded label:

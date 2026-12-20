@@ -764,9 +764,9 @@ export async function onRequestPost(context) {
   const providers = buildProviders(context.env);
 
   if (providers.length === 0) {
-    return new Response(JSON.stringify({ error: 'AI_KEY_NOT_CONFIGURED' }), {
+    return new Response(JSON.stringify({ error: 'AI_UNAVAILABLE' }), {
       status: 503,
-      headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+      headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': 'https://dawaya.online' },
     });
   }
 
@@ -786,13 +786,13 @@ export async function onRequestPost(context) {
     if (!isAppRequest(context.request)) {
       return new Response(JSON.stringify({ error: 'BROWSER_ONLY' }), {
         status: 403,
-        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': 'https://dawaya.online' },
       });
     }
     if (!checkAnonDailyBudget(clientIp)) {
       return new Response(JSON.stringify({ error: 'ANONYMOUS_DAILY_LIMIT' }), {
         status: 429,
-        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': 'https://dawaya.online' },
       });
     }
   }
@@ -800,18 +800,25 @@ export async function onRequestPost(context) {
   if (!checkEdgeRateLimit(clientIp, signedInUid ? MAX_REQ_PER_IP_PER_MIN : MAX_ANON_REQ_PER_IP_PER_MIN)) {
     return new Response(JSON.stringify({ error: 'RATE_LIMIT_EXCEEDED' }), {
       status: 429,
-      headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+      headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': 'https://dawaya.online' },
     });
   }
 
   try {
-    const body = await context.request.json();
+    const rawBody = await context.request.text();
+    if (rawBody.length > 8_000_000) {
+      return new Response(JSON.stringify({ error: 'PAYLOAD_TOO_LARGE' }), { status: 413, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': 'https://dawaya.online' } });
+    }
+    const body = JSON.parse(rawBody || '{}');
+    if (String(body?.inlineImageBase64 || '').length > 5_500_000 || String(body?.inlineAudioBase64 || '').length > 7_500_000) {
+      return new Response(JSON.stringify({ error: 'PAYLOAD_TOO_LARGE' }), { status: 413, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': 'https://dawaya.online' } });
+    }
     const hasAudio = Boolean(body?.inlineAudioBase64 && typeof body.inlineAudioBase64 === 'string');
     const rawPrompt = String(body?.prompt || (hasAudio ? 'اسمع التسجيل الصوتي ده، افهم كلام المستخدم بالعامية المصرية أو لغته، ورد عليه مباشرة.' : '')).slice(0, 12000);
     if (!rawPrompt && !hasAudio) {
       return new Response(JSON.stringify({ error: 'EMPTY_PROMPT' }), {
         status: 400,
-        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': 'https://dawaya.online' },
       });
     }
 
@@ -850,7 +857,7 @@ export async function onRequestPost(context) {
                 status: 200,
                 headers: {
                   'Content-Type': 'application/json',
-                  'Access-Control-Allow-Origin': '*',
+                  'Access-Control-Allow-Origin': 'https://dawaya.online',
                   'X-Answer-Cache': 'hit',
                 },
               });
@@ -864,7 +871,7 @@ export async function onRequestPost(context) {
 
     /** Success response; stores the answer for the next identical question. */
     const respond = async (payload) => {
-      const headers = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' };
+      const headers = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': 'https://dawaya.online' };
       if (answerCache && answerCacheKey && payload && payload.text) {
         headers['X-Answer-Cache'] = 'miss';
         try {
@@ -911,7 +918,6 @@ export async function onRequestPost(context) {
         noteSuccess(provider, result);
         return respond({
           text: sanitizeProfanityOutput(String(result.text).trim()),
-          model: result.model,
           transcript: result.transcript || '',
         });
       }
@@ -922,17 +928,13 @@ export async function onRequestPost(context) {
 
     if (attempts === 0) lastDetail = 'ALL_PROVIDERS_COOLING';
     return new Response(
-      JSON.stringify({
-        error: 'UPSTREAM_AI_ERROR',
-        status: lastStatus,
-        detail: String(lastDetail || '').slice(0, 220),
-      }),
-      { status: 502, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' } }
+      JSON.stringify({ error: 'AI_UNAVAILABLE' }),
+      { status: 502, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': 'https://dawaya.online' } }
     );
   } catch {
     return new Response(JSON.stringify({ error: 'INTERNAL_EDGE_ERROR' }), {
       status: 500,
-      headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+      headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': 'https://dawaya.online' },
     });
   }
 }
@@ -941,8 +943,8 @@ export async function onRequestOptions() {
   return new Response(null, {
     status: 204,
     headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Origin': 'https://dawaya.online',
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     },
   });

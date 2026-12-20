@@ -343,7 +343,7 @@ let globalIndexLoaded = false;
 
 const IDB_NAME = 'dawaya_fast_idb_v1';
 const IDB_STORE = 'med_index_store';
-const IDB_KEY = 'full_26597_index_v3';
+const IDB_KEY = 'full_26597_index_v4_20261220';
 
 function readIndexFromIndexedDB(): Promise<DawayaCompactIndexItem[] | null> {
  if (typeof window === 'undefined'|| !('indexedDB'in window)) return Promise.resolve(null);
@@ -730,6 +730,19 @@ export async function ensureDawayaDatabaseLoaded(): Promise<DawayaCompactIndexIt
  window.dispatchEvent(new CustomEvent(DAWAYA_DB_UPDATED_EVENT));
  window.dispatchEvent(new CustomEvent('dawaya_db_updated'));
  }
+ if (typeof window !== 'undefined') {
+ let cursor = 0;
+ const warmBatch = () => {
+ const end = Math.min(globalIndexItems.length, cursor + 1500);
+ for (; cursor < end; cursor++) getFastItemHaystack(globalIndexItems[cursor]);
+ if (cursor < globalIndexItems.length) {
+ if ('requestIdleCallback' in window) (window as any).requestIdleCallback(warmBatch, { timeout: 2000 });
+ else window.setTimeout(warmBatch, 50);
+ }
+ };
+ if ('requestIdleCallback' in window) (window as any).requestIdleCallback(warmBatch, { timeout: 2000 });
+ else window.setTimeout(warmBatch, 50);
+ }
  return globalIndexItems;
  };
 
@@ -742,7 +755,7 @@ export async function ensureDawayaDatabaseLoaded(): Promise<DawayaCompactIndexIt
 
  // 2) Otherwise fetch JSON once, pre-sort, and store in IndexedDB permanently
  const baseUrl = import.meta.env?.BASE_URL || './';
- const res = await fetch(`${baseUrl}data/dawaya_medicines_search_index.json?v=26597`);
+ const res = await fetch(`${baseUrl}data/dawaya_medicines_search_index.json?v=20261220`);
  if (!res.ok) throw new Error(`HTTP ${res.status}`);
  const data = (await res.json()) as DawayaCompactIndexItem[];
  const finalItems = applyLoadedData(data);

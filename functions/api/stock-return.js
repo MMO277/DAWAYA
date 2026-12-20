@@ -248,9 +248,7 @@ export async function onRequestOptions(context) {
 }
 
 export async function onRequestGet(context) {
-  const headers = getCorsHeaders(context.request);
-  const configured = Boolean(String(context.env?.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim());
-  return reply({ ok: true, configured }, 200, headers);
+  return reply({ ok: false, error: 'METHOD_NOT_ALLOWED' }, 405, { ...getCorsHeaders(context.request), Allow: 'POST, OPTIONS' });
 }
 
 export async function onRequestPost(context) {
@@ -264,7 +262,7 @@ export async function onRequestPost(context) {
 
   const env = context.env || {};
   const serviceAccJson = String(env.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim();
-  if (!serviceAccJson) return reply({ ok: false, error: 'STOCK_RETURN_NOT_CONFIGURED' }, 503, headers);
+  if (!serviceAccJson) return reply({ ok: false, error: 'STOCK_RETURN_UNAVAILABLE' }, 503, headers);
 
   const authHeader = context.request.headers.get('Authorization') || '';
   const idToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
@@ -291,7 +289,7 @@ export async function onRequestPost(context) {
   try {
     serviceAccount = JSON.parse(serviceAccJson);
   } catch {
-    return reply({ ok: false, error: 'STOCK_RETURN_NOT_CONFIGURED' }, 503, headers);
+    return reply({ ok: false, error: 'STOCK_RETURN_UNAVAILABLE' }, 503, headers);
   }
 
   let accessToken;

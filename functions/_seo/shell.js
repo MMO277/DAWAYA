@@ -54,8 +54,8 @@ export function siteGraph(origin = SITE_ORIGIN) {
     {
       '@type': 'MedicalOrganization',
       '@id': ORG_ID,
-      name: 'DAWAYA | دوايا',
-      alternateName: ['دوايا', 'DAWAYA', 'DAWAYA Health'],
+      name: 'دوايا',
+      alternateName: ['DAWAYA', 'دوايا | DAWAYA'],
       url: `${origin}/`,
       logo: {
         '@type': 'ImageObject',
@@ -89,8 +89,8 @@ export function siteGraph(origin = SITE_ORIGIN) {
       '@type': 'WebSite',
       '@id': SITE_ID,
       url: `${origin}/`,
-      name: 'دوايا | DAWAYA',
-      alternateName: 'DAWAYA',
+      name: 'دوايا',
+      alternateName: ['DAWAYA', 'دوايا | DAWAYA'],
       inLanguage: 'ar',
       publisher: { '@id': ORG_ID },
       // The app's medicine search reads ?q=, so this is a URL that actually works.
@@ -193,7 +193,13 @@ export function renderPage(html, page) {
   }
 
   if (page.body) {
-    out = out.replace(RE.rootOpen, (match) => `${match}${page.body}`);
+    // Replace the home-page fallback (its own <h1> + splash) rather than
+    // prepending: otherwise every SSR page carried two H1s and the splash
+    // covered the real content until JavaScript mounted.
+    out = out.replace(
+      /(<div\s+id="root">)[\s\S]*?(<\/div>\s*<noscript>)/i,
+      (match, open, close) => `${open}${page.body}${close}`,
+    );
   }
 
   return out;

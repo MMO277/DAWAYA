@@ -6,7 +6,8 @@
 // the APK never has to fit inside the Pages asset limit, and there is nothing to copy or rotate.
 const RELEASE_URL = 'https://github.com/MMO277/DAWAYA/releases/latest/download/DAWAYA.apk';
 
-export async function onRequestGet() {
+export async function onRequest(context) {
+  const isHead = context.request.method === 'HEAD';
   let upstream;
   try {
     upstream = await fetch(RELEASE_URL, {
@@ -27,5 +28,5 @@ export async function onRequestGet() {
   });
   const length = upstream.headers.get('content-length');
   if (length) headers.set('Content-Length', length);
-  return new Response(upstream.body, { status: 200, headers });
+  return new Response(isHead ? null : upstream.body, { status: 200, headers });
 }

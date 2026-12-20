@@ -180,29 +180,19 @@ export async function onRequestOptions(context) {
 }
 
 export async function onRequestGet(context) {
-  const env = context.env || {};
-  const hasGasWebhook = Boolean(String(env.GAS_EMAIL_WEBHOOK_URL || '').trim());
-  const hasResendKey = Boolean(String(env.RESEND_API_KEY || '').trim());
-  const hasBrevoKey = Boolean(String(env.BREVO_API_KEY || '').trim());
-  const hasFromEmail = Boolean(String(env.OTP_FROM_EMAIL || '').trim());
-  const hasFirebaseJson = Boolean(String(env.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim());
-  return new Response(
-    JSON.stringify({
-      ok: true,
-      configured: (hasGasWebhook || hasResendKey || hasBrevoKey) && hasFirebaseJson,
-      provider: hasGasWebhook ? 'google_apps_script_inbox' : hasResendKey ? 'resend' : hasBrevoKey ? 'brevo' : 'none',
-      hasGasWebhook,
-      hasBrevoKey,
-      hasFromEmail,
-      hasFirebaseJson,
-    }),
-    { status: 200, headers: getCorsHeaders(context.request) }
-  );
+  return new Response(JSON.stringify({ ok: false, error: 'METHOD_NOT_ALLOWED' }), {
+    status: 405,
+    headers: { ...getCorsHeaders(context.request), Allow: 'POST, OPTIONS' },
+  });
 }
 
 export async function onRequestPost(context) {
   const headers = getCorsHeaders(context.request);
   try {
+    const origin = context.request.headers.get('Origin') || '';
+    if (origin && !ALLOWED_ORIGINS.has(origin)) {
+      return new Response(JSON.stringify({ ok: false, error: 'ORIGIN_NOT_ALLOWED' }), { status: 403, headers });
+    }
     const body = await context.request.json().catch(() => ({}));
     const email = String(body.email || '').trim().toLowerCase();
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -218,7 +208,7 @@ export async function onRequestPost(context) {
     const signingSecret = String(env.OTP_SIGNING_SECRET || serviceAccJson || resendKey || brevoKey || gasWebhookUrl || '').trim();
 
     if ((!gasWebhookUrl && !resendKey && !brevoKey) || !serviceAccJson || !signingSecret) {
-      return new Response(JSON.stringify({ ok: false, error: 'OTP_SERVICE_NOT_CONFIGURED' }), { status: 503, headers });
+      return new Response(JSON.stringify({ ok: false, error: 'OTP_UNAVAILABLE' }), { status: 503, headers });
     }
 
     const clientIp = context.request.headers.get('cf-connecting-ip') || 'unknown';

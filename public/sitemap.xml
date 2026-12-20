@@ -1,84 +1,105 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Public, content-bearing pages only. Staff and account shells (/admin, /pharmacy-portal, /patient-dashboard, /courier, /warehouse-portal, /account, /orders, /cart, /health-profile, /tracker) are deliberately absent and carry noindex. Every URL below returns HTTP 200 with its own title, description, canonical and JSON-LD, written by the Pages Function in functions/[[path]].js, so it reads correctly without running JavaScript. /partners and /specialty-clinics are absent because they are duplicates of /pharmacies and /clinics and carry a canonical pointing there. -->
+<!-- Public, content-bearing pages only. Staff and account shells (/admin, /pharmacy-portal, /patient-dashboard, /courier, /warehouse-portal, /account, /orders, /cart, /health-profile, /tracker) are deliberately absent and carry noindex. Every URL below returns HTTP 200 with its own title, description, canonical and JSON-LD, written by the Pages Function in functions/[[path]].js, so it reads correctly without running JavaScript. /partners and /specialty-clinics are absent because they 301 to /pharmacies and /clinics. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
+          <url>
     <loc>https://dawaya.online/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://dawaya.online/pharmacies</loc>
     <lastmod>2026-12-07</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/read-prescription/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/drug-alternatives-egypt/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/order-medicine-pharmacy/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/drug-interactions-checker/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/pediatric-dose-calculator/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/medication-reminder-family/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/download-apk/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/toothache-emergency/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/missed-birth-control-pill/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/kidney-triple-whammy/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/chronic-disease-meals/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/ar/antibiotic-resistance/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/ar/avoid-self-medication/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/en/antibiotic-resistance/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/en/avoid-self-medication/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/de/antibiotic-resistance/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/de/avoid-self-medication/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/fr/antibiotic-resistance/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/fr/avoid-self-medication/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/es/antibiotic-resistance/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/seo/es/avoid-self-medication/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/medicines</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/clinics</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://dawaya.online/scan</loc>
@@ -212,9 +233,9 @@
     <loc>https://dawaya.online/lab-clinic</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
-  <url>
+          <url>
     <loc>https://dawaya.online/diabetes-clinic</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://dawaya.online/medicines-index</loc>

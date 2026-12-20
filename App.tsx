@@ -8,6 +8,7 @@ import { ComponentType, lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
 import { configured } from './firebase';
 import { useLang } from './i18n';
+import { useAuth } from './authContext';
 import Layout from './Layout';
 import RouteSeoManager from './RouteSeoManager';
 import { AuthProvider } from './authContext';
@@ -229,6 +230,12 @@ function SimulatorLoadingFallback() {
  * one canonical route, keeping the query string and hash so deep links
  * like /partners?tab=nearby still land on the right tab.
  */
+function LoginRoute() {
+  const { user, openAuthModal } = useAuth();
+  useEffect(() => { if (!user) openAuthModal('login'); }, [user, openAuthModal]);
+  return <Navigate to={user ? '/account' : '/'} replace />;
+}
+
 function CanonicalRedirect({ to }: { to: string }) {
   const { search, hash } = useLocation();
   return <Navigate to={`${to}${search}${hash}`} replace />;
@@ -279,10 +286,19 @@ export default function App() {
     // Lightweight startup: sync public partners after idle without downloading 8.2MB index until needed
     const timer = window.setTimeout(() => {
       startPartnerEcosystemSync();
+      // Warm the medicine search index during idle time on the pages where
+      // search is the main job, so the first keystroke does not wait for the
+      // full index download+parse. Respect Data Saver / very slow networks.
+      const conn = (navigator as any).connection;
+      if ((pathname === '/' || pathname === '/medicines') && !conn?.saveData && !/2g/.test(conn?.effectiveType || '')) {
+        const warm = () => { import('./dawayaDrugDatabaseService').then((m) => m.ensureDawayaDatabaseLoaded()).catch(() => {}); };
+        if ('requestIdleCallback' in window) (window as any).requestIdleCallback(warm, { timeout: 4000 });
+        else window.setTimeout(warm, 2500);
+      }
       // Commerce Firestore sync is lazy-loaded only on Cart/Orders/Pharmacy/Admin screens to preserve Spark quota.
     }, 1500);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [pathname]);
 
   return (
     <DawayaErrorBoundary>
@@ -368,13 +384,15 @@ export default function App() {
                 <Route path="/neuro-clinic"element={<NeurologyClinic />} />
                 <Route path="/poison-clinic"element={<PoisonFirstAidClinic />} />
                 <Route path="/clinics"element={<SpecialtyClinicsHub />} />
-                <Route path="/specialty-clinics"element={<SpecialtyClinicsHub />} />
+                <Route path="/specialty-clinics" element={<CanonicalRedirect to="/clinics" />} />
                 <Route path="/ortho-clinic"element={<OrthopedicsClinic />} />
                 <Route path="/gastro-clinic"element={<GastroClinic />} />
                 <Route path="/derma-clinic"element={<DermatologyClinic />} />
                 <Route path="/dental-clinic"element={<DentalEmergencyClinic />} />
                 <Route path="/g6pd-clinic"element={<G6pdFavismClinic />} />
                 <Route path="/chronic-clinic"element={<ChronicCareClinic />} />
+                <Route path="/diabetes-clinic"element={<ChronicCareClinic />} />
+                <Route path="/login"element={<LoginRoute />} />
                 <Route path="/baby-first-year"element={<NewbornFirstYearGuide />} />
                 <Route path="/newborn-guide"element={<NewbornFirstYearGuide />} />
                 <Route path="/infant-care"element={<NewbornFirstYearGuide />} />

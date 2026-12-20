@@ -1,1 +1,1 @@
-/* /index.html 200
+# SPA fallback removed: known routes are served by Pages Functions; unknown paths return the real 404 page.

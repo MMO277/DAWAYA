@@ -2338,8 +2338,8 @@ export function buildOpenEgyptianOfflineFallback(userText: string, lang: Lang): 
  }
  if (/(شاي|قهوة|نسكافيه|فطار|لبن|جبنة|حديد|غدة|إلتروكسين|التروكسين)/i.test(lower)) {
  return lang === 'ar'
- ? `**قاعدة الشاي والقهوة والأكل مع الأدوية:**\n• **دواء الغدة (إلتروكسين):** على الريق بالماء فقط قبل الفطار والقهوة بـ 60 دقيقة.\n• **أقراص الحديد:** افصلها عن الشاي والقهوة واللبن بساعتين على الأقل (الأفضل مع عصير برتقال).\n• **المضادات الحيوية (سيبرو وتافانيك ودوكسيسيكلين):** افصلها عن اللبن والجبنة بساعتين.\n• تقدر ترتب يومك بالساعة من **مُنسّق مواعيد الشاي والأكل (/food-interactions)**.`
- : 'Separate Thyroid pills by 60 min before breakfast/coffee, and Iron or Quinolone/Tetracycline antibiotics by 2 hours from tea, coffee, and dairy. Check **Tea & Food Timing Matrix** (/food-interactions).';
+ ? `**قاعدة الشاي والقهوة والأكل مع الأدوية:**\n• **دواء الغدة (إلتروكسين):** على الريق بالماء فقط قبل الفطار والقهوة بـ 60 دقيقة.\n• **أقراص الحديد:** افصلها عن الشاي والقهوة واللبن بساعتين على الأقل (الأفضل مع عصير برتقال).\n• **المضادات الحيوية (سيبرو وتافانيك ودوكسيسيكلين):** افصلها عن اللبن والجبنة بساعتين.\n• تقدر ترتب يومك بالساعة من **مُنسّق مواعيد الشاي والأكل (/food-drug-checker)**.`
+ : 'Separate Thyroid pills by 60 min before breakfast/coffee, and Iron or Quinolone/Tetracycline antibiotics by 2 hours from tea, coffee, and dairy. Check **Tea & Food Timing Matrix** (/food-drug-checker).';
  }
  if (/(قطرة|شراب|مفتوح|فتح|صلاحية|ثلاجة|تلاجة|أنسولين|انسولين|حر|صيف)/i.test(lower)) {
  return lang === 'ar'

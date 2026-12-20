@@ -93,7 +93,8 @@ function hrefFor(page) {
 }
 
 async function main() {
-  const records = (await loadRecords()).sort((a, b) => collator.compare(a.ar, b.ar));
+  const REDIRECTED_IDS = new Set(['eg-11247', 'eg-11248']);
+  const records = (await loadRecords()).filter((r) => !REDIRECTED_IDS.has(r.i)).sort((a, b) => collator.compare(a.ar, b.ar));
   const total = records.length;
   const pageCount = Math.ceil(total / PER_PAGE);
   console.log(`records: ${total}, pages: ${pageCount} of ${PER_PAGE}`);
@@ -118,7 +119,7 @@ async function main() {
     const title = `فهرس صفحات الأدوية — جزء ${pageNumber} من ${pageCount} (${first.ar} إلى ${last.ar}) | دوايا`;
     const description = `روابط مباشرة إلى ${rows.length} صفحة دواء في دوايا، من ${first.ar} إلى ${last.ar}، بالاسم والسعر.`;
     const body = `<h1>فهرس صفحات الأدوية — جزء ${pageNumber} من ${pageCount}</h1>
-<p class="lede">${escapeHtml(first.ar)} ← ${escapeHtml(last.ar)} · <span class="count">${rows.length} دواء في هذه الصفحة، ${total} في الفهرس كله</span></p>
+<p class="lede">${escapeHtml(first.ar)} ← ${escapeHtml(last.ar)} · <span class="count">${rows.length} مستحضر في هذه الصفحة، ${total} في الفهرس كله</span></p>
 <ul>
 ${items}
 </ul>`;
@@ -144,14 +145,14 @@ ${items}
     .join('\n');
 
   const hubBody = `<h1>فهرس كل صفحات الأدوية في دوايا</h1>
-<p class="lede">${total} صفحة دواء، كل واحدة بعنوانها وسعرها وبدائلها. مقسّمة إلى ${pageCount} جزء للتصفّح السريع.</p>
+<p class="lede">${total} صفحة مستحضر (26,572 دواء + 25 منتج عناية بالبشرة)، كل واحدة بعنوانها وسعرها وبدائلها. مقسّمة إلى ${pageCount} جزء للتصفّح السريع.</p>
 <ul>
 ${hubLinks}
 </ul>`;
 
   const hub = pageShell({
-    title: `فهرس كل صفحات الأدوية في دوايا (${total} دواء) | دوايا`,
-    description: `فهرس كامل لصفحات الأدوية في دوايا: ${total} دواء بالاسم والسعر، مقسّمة إلى ${pageCount} جزء.`,
+    title: `فهرس كل صفحات الأدوية في دوايا (${total} مستحضر) | دوايا`,
+    description: `فهرس كامل لصفحات الأدوية في دوايا: ${total} مستحضر بالاسم والسعر، مقسّمة إلى ${pageCount} جزء.`,
     canonical: `${ORIGIN}/medicines-index`,
     body: hubBody,
   });

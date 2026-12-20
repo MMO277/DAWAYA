@@ -26,7 +26,7 @@ export async function onRequest(context) {
   if (method !== 'GET' && method !== 'HEAD') return withSecurityHeaders(await next());
   if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return withSecurityHeaders(await next());
 
-  return Response.redirect(`${NEW_ORIGIN}${url.pathname}${url.search}`, 301);
+  return withSecurityHeaders(Response.redirect(`${NEW_ORIGIN}${url.pathname}${url.search}`, 301));
 }
 
 
@@ -37,5 +37,7 @@ function withSecurityHeaders(response) {
   headers.set('X-Content-Type-Options', 'nosniff');
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   headers.set('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=(self)');
+  headers.set('Content-Security-Policy', "object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
+  headers.set('Content-Security-Policy-Report-Only', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
