@@ -1064,7 +1064,9 @@ export default function Scan() {
  if (!win.Tesseract) {
  await new Promise<void>((resolve, reject) => {
  const script = document.createElement('script');
- script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+ script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+ script.integrity = 'sha256-qOKZGNCYsrBuEBK9rv+0rsBEXF1WVHCQI+C9H0QqgOg=';
+ script.crossOrigin = 'anonymous';
  script.async = true;
  script.onload = () => resolve();
  script.onerror = () => reject(new Error('OCR_LOAD_FAILED'));

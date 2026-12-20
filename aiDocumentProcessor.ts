@@ -252,6 +252,8 @@ export async function extractPdfTextAndRenderPagesWithPdfJs(
  await new Promise<void>((resolve, reject) => {
  const script = document.createElement('script');
  script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+ script.integrity = 'sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ==';
+ script.crossOrigin = 'anonymous';
  script.async = true;
  script.onload = () => resolve();
  script.onerror = () => reject(new Error('PDFJS_LOAD_FAILED'));

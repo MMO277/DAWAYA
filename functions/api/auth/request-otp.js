@@ -1,70 +1,19 @@
 /**
  * Cloudflare Pages Function
  * Endpoint: POST /api/auth/request-otp
- * Generates a 6-digit OTP, signs an HMAC-SHA256 challenge token (10-min TTL),
- * and delivers the OTP via Resend API (RESEND_API_KEY) or Brevo API (BREVO_API_KEY).
+ * Generates a 6-digit OTP, signs an HMAC-SHA256 challenge token (10-min TTL,
+ * with jti + purpose), and delivers the OTP via Brevo (preferred), Resend,
+ * or the GAS webhook (only when GAS_EMAIL_SECRET is explicitly set).
+ *
+ * Fail-closed: requires OTP_SIGNING_SECRET + OTP_DB (D1) + provider +
+ * FIREBASE_SERVICE_ACCOUNT_JSON, else 503. Distributed D1 limits:
+ * IP 8/10min, email 1/45s + 5/hour, global 300/hour.
  */
-
-const ipWindowMap = new Map();
-const emailCooldownMap = new Map();
-
-function checkRateLimit(ip, email) {
-  const now = Date.now();
-  const ipHits = (ipWindowMap.get(ip) || []).filter((t) => now - t < 600000);
-  if (ipHits.length >= 8) return { ok: false, reason: 'TOO_MANY_REQUESTS' };
-  ipHits.push(now);
-  ipWindowMap.set(ip, ipHits);
-
-  const lastSent = emailCooldownMap.get(email) || 0;
-  if (now - lastSent < 45000) {
-    return { ok: false, reason: 'COOLDOWN_ACTIVE', retryAfterSec: Math.ceil((45000 - (now - lastSent)) / 1000) };
-  }
-  emailCooldownMap.set(email, now);
-  return { ok: true };
-}
-
-function toBase64Url(bytes) {
-  let binary = '';
-  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-
-async function sha256Hex(text) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-async function signChallenge(payloadObj, secret) {
-  const payloadB64 = toBase64Url(new TextEncoder().encode(JSON.stringify(payloadObj)));
-  const key = await crypto.subtle.importKey(
-    'raw',
-    new TextEncoder().encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign']
-  );
-  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payloadB64));
-  const sigB64 = toBase64Url(new Uint8Array(sig));
-  return `${payloadB64}.${sigB64}`;
-}
-
-async function hmacSha256Hex(secret, text) {
-  const key = await crypto.subtle.importKey(
-    'raw',
-    new TextEncoder().encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign']
-  );
-  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-function generateSixDigitOtp() {
-  const arr = new Uint32Array(1);
-  crypto.getRandomValues(arr);
-  return String(100000 + (arr[0] % 900000));
-}
+import {
+  LIMITS, OTP_PURPOSE, OTP_TTL_MS, bumpWindowCounter, claimCooldown,
+  corsHeaders, ensureSchema, generateOtp, hashedKey, hmacHex, isOriginAllowed,
+  json, maybeCleanup, newJti, otpConfig, signChallenge,
+} from '../../_otpCore.js';
 
 function buildOtpEmailHtml(otp) {
   const digits = String(otp || '000000').split('');
@@ -151,130 +100,77 @@ function buildOtpEmailHtml(otp) {
 </html>`;
 }
 
-const ALLOWED_ORIGINS = new Set([
-  'https://dawaya.online',
-  'https://www.dawaya.online',
-  'https://dawaya.pages.dev',
-  'https://mmo277.github.io',
-  'capacitor://localhost',
-  'http://localhost',
-  'https://localhost',
-  'http://localhost:5173',
-]);
-
-function getCorsHeaders(request) {
-  const origin = request?.headers?.get('Origin') || '';
-  const allowedOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://dawaya.online';
-  return {
-    'Content-Type': 'application/json; charset=utf-8',
-    'Access-Control-Allow-Origin': allowedOrigin,
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-    'Cache-Control': 'no-store',
-    Vary: 'Origin',
-  };
-}
-
 export async function onRequestOptions(context) {
-  return new Response(null, { status: 204, headers: getCorsHeaders(context.request) });
+  return new Response(null, { status: 204, headers: corsHeaders(context.request, 'GET, POST, OPTIONS') });
 }
 
 export async function onRequestGet(context) {
-  return new Response(JSON.stringify({ ok: false, error: 'METHOD_NOT_ALLOWED' }), {
-    status: 405,
-    headers: { ...getCorsHeaders(context.request), Allow: 'POST, OPTIONS' },
-  });
+  return json(corsHeaders(context.request, 'GET, POST, OPTIONS'), 405, { ok: false, error: 'METHOD_NOT_ALLOWED' }, { Allow: 'POST, OPTIONS' });
 }
 
 export async function onRequestPost(context) {
-  const headers = getCorsHeaders(context.request);
+  const headers = corsHeaders(context.request, 'GET, POST, OPTIONS');
   try {
-    const origin = context.request.headers.get('Origin') || '';
-    if (origin && !ALLOWED_ORIGINS.has(origin)) {
-      return new Response(JSON.stringify({ ok: false, error: 'ORIGIN_NOT_ALLOWED' }), { status: 403, headers });
+    if (!isOriginAllowed(context.request)) {
+      return json(headers, 403, { ok: false, error: 'ORIGIN_NOT_ALLOWED' });
     }
     const body = await context.request.json().catch(() => ({}));
     const email = String(body.email || '').trim().toLowerCase();
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return new Response(JSON.stringify({ ok: false, error: 'INVALID_EMAIL' }), { status: 400, headers });
+      return json(headers, 400, { ok: false, error: 'INVALID_EMAIL' });
     }
 
-    const env = context.env || {};
-    const gasWebhookUrl = String(env.GAS_EMAIL_WEBHOOK_URL || '').trim();
-    const gasSecret = String(env.GAS_EMAIL_SECRET || 'dawaya-otp-gas').trim();
-    const resendKey = String(env.RESEND_API_KEY || '').trim();
-    const brevoKey = String(env.BREVO_API_KEY || '').trim();
-    const serviceAccJson = String(env.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim();
-    const signingSecret = String(env.OTP_SIGNING_SECRET || serviceAccJson || resendKey || brevoKey || gasWebhookUrl || '').trim();
+    const cfg = otpConfig(context.env || {});
+    if (!cfg) return json(headers, 503, { ok: false, error: 'OTP_UNAVAILABLE' });
 
-    if ((!gasWebhookUrl && !resendKey && !brevoKey) || !serviceAccJson || !signingSecret) {
-      return new Response(JSON.stringify({ ok: false, error: 'OTP_UNAVAILABLE' }), { status: 503, headers });
-    }
+    await ensureSchema(cfg.db);
+    maybeCleanup(context, cfg.db);
 
     const clientIp = context.request.headers.get('cf-connecting-ip') || 'unknown';
-    const rl = checkRateLimit(clientIp, email);
-    if (!rl.ok) {
-      return new Response(JSON.stringify({ ok: false, error: rl.reason, retryAfterSec: rl.retryAfterSec || 60 }), {
-        status: 429,
-        headers,
-      });
+    const [ipKey, emailKey] = await Promise.all([
+      hashedKey(cfg.signingSecret, 'req-ip', clientIp),
+      hashedKey(cfg.signingSecret, 'req-email', email),
+    ]);
+
+    const ipLimit = await bumpWindowCounter(cfg.db, ipKey, LIMITS.requestIp);
+    if (!ipLimit.ok) {
+      return json(headers, 429, { ok: false, error: 'TOO_MANY_REQUESTS', retryAfterSec: ipLimit.retryAfterSec }, { 'Retry-After': String(ipLimit.retryAfterSec) });
+    }
+    const emailLimit = await bumpWindowCounter(cfg.db, emailKey, LIMITS.requestEmailHour);
+    if (!emailLimit.ok) {
+      return json(headers, 429, { ok: false, error: 'TOO_MANY_REQUESTS', retryAfterSec: emailLimit.retryAfterSec }, { 'Retry-After': String(emailLimit.retryAfterSec) });
+    }
+    const globalLimit = await bumpWindowCounter(cfg.db, 'req-global', LIMITS.requestGlobalHour);
+    if (!globalLimit.ok) {
+      return json(headers, 429, { ok: false, error: 'TOO_MANY_REQUESTS', retryAfterSec: globalLimit.retryAfterSec }, { 'Retry-After': String(globalLimit.retryAfterSec) });
+    }
+    const cooldownKey = await hashedKey(cfg.signingSecret, 'req-cooldown', email);
+    const cooldown = await claimCooldown(cfg.db, cooldownKey, LIMITS.emailCooldownSec);
+    if (!cooldown.ok) {
+      return json(headers, 429, { ok: false, error: 'COOLDOWN_ACTIVE', retryAfterSec: cooldown.retryAfterSec }, { 'Retry-After': String(cooldown.retryAfterSec) });
     }
 
-    const otp = generateSixDigitOtp();
-    // Keyed hash: without the server secret the challenge token cannot be brute-forced
-  // back to the 6-digit code (900k plain SHA-256 takes well under a second).
-  const otpHash = await hmacSha256Hex(signingSecret, `${email}:${otp}`);
-    const exp = Date.now() + 10 * 60 * 1000;
-    const challengeToken = await signChallenge({ email, otpHash, exp }, signingSecret);
+    const otp = generateOtp();
+    // Keyed hash: without the server secret the challenge token cannot be
+    // brute-forced back to the 6-digit code.
+    const otpHash = await hmacHex(cfg.signingSecret, `${email}:${otp}`);
+    const exp = Date.now() + OTP_TTL_MS;
+    const challengeToken = await signChallenge(
+      { email, otpHash, exp, jti: newJti(), purpose: OTP_PURPOSE },
+      cfg.signingSecret,
+    );
 
-    const fromEmail = String(env.OTP_FROM_EMAIL || 'DAWAYA <onboarding@resend.dev>').trim();
     const subject = 'كود استعادة كلمة المرور - دوايا | DAWAYA OTP';
     const html = buildOtpEmailHtml(otp);
-
+    const provider = cfg.provider;
     let sent = false;
     let providerStatus = 0;
-    let providerError = '';
-    if (gasWebhookUrl) {
-      try {
-        const resp = await fetch(gasWebhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ secret: gasSecret, to: email, subject, html }),
-        });
-        providerStatus = resp.status;
-        if (resp.ok) {
-          const txt = await resp.text().catch(() => '');
-          if (!txt || txt.includes('"ok":true') || txt.includes('OK')) {
-            sent = true;
-          } else {
-            providerError = txt.slice(0, 180);
-          }
-        }
-      } catch (e) {
-        providerError = String(e || '').slice(0, 120);
-      }
-    }
-    if (!sent && resendKey) {
-      const resp = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ from: fromEmail, to: [email], subject, html }),
-      });
-      sent = resp.ok;
-      providerStatus = resp.status;
-      if (!resp.ok) providerError = (await resp.text().catch(() => '')).slice(0, 180);
-    }
-    if (!sent && brevoKey) {
-      const senderEmail = String(env.OTP_FROM_EMAIL || 'no-reply@dawaya.pages.dev').replace(/.*<|>|$/g, '').trim();
+
+    if (provider.kind === 'brevo') {
+      const senderEmail = provider.fromEmail.replace(/.*<|>/g, '').trim();
       const resp = await fetch('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',
-        headers: {
-          'api-key': brevoKey,
-          'Content-Type': 'application/json',
-        },
+        headers: { 'api-key': provider.key, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           sender: { name: 'DAWAYA', email: senderEmail },
           to: [{ email }],
@@ -284,16 +180,34 @@ export async function onRequestPost(context) {
       });
       sent = resp.ok;
       providerStatus = resp.status;
-      if (!resp.ok) providerError = (await resp.text().catch(() => '')).slice(0, 180);
+    } else if (provider.kind === 'resend') {
+      const resp = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${provider.key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from: provider.fromEmail, to: [email], subject, html }),
+      });
+      sent = resp.ok;
+      providerStatus = resp.status;
+    } else if (provider.kind === 'gas') {
+      const resp = await fetch(provider.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ secret: provider.secret, to: email, subject, html }),
+      });
+      providerStatus = resp.status;
+      if (resp.ok) {
+        const txt = await resp.text().catch(() => '');
+        sent = !txt || txt.includes('"ok":true') || txt.includes('OK');
+      }
     }
 
     if (!sent) {
-      console.error('[DAWAYA OTP] email delivery failed', { providerStatus, providerError });
-      return new Response(JSON.stringify({ ok: false, error: 'EMAIL_DELIVERY_FAILED' }), { status: 502, headers });
+      console.error('[DAWAYA OTP] email delivery failed', { provider: provider.kind, providerStatus });
+      return json(headers, 502, { ok: false, error: 'EMAIL_DELIVERY_FAILED' });
     }
 
-    return new Response(JSON.stringify({ ok: true, challengeToken, expiresInSec: 600 }), { status: 200, headers });
+    return json(headers, 200, { ok: true, challengeToken, expiresInSec: OTP_TTL_MS / 1000 });
   } catch {
-    return new Response(JSON.stringify({ ok: false, error: 'INTERNAL_ERROR' }), { status: 500, headers });
+    return json(headers, 500, { ok: false, error: 'INTERNAL_ERROR' });
   }
 }
