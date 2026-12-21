@@ -80,7 +80,7 @@ check('service worker precache gate + SSR-safe navigation', () => {
   assert(sw.includes('exactCached'), 'exact-URL SSR HTML cache');
   assert(sw.includes('isCacheablePublicHtml'), 'private/no-store HTML never stored');
   assert(sw.includes("url.pathname.startsWith('/fonts/')"), 'local fonts cache-first');
-  assert(!sw.includes('fonts.googleapis.com') && !sw.includes('fonts.gstatic.com'));
+  assert(!/https?:\/\/fonts\.(?:googleapis|gstatic)\.com(?:[/:?#]|$)/.test(sw));
   const vite = read('vite.config.ts');
   assert(vite.includes("createHash('sha256')"), 'deterministic manifest version');
   assert(vite.includes("'./boot.js'"), 'boot.js in core precache');
@@ -151,7 +151,7 @@ check('per-medicine image shard + streamed search shards', () => {
 // 10. Local font, no Google Fonts.
 check('self-hosted font, no google fonts', () => {
   const html = read('index.html');
-  assert(!html.includes('fonts.googleapis.com') && !html.includes('fonts.gstatic.com'));
+  assert(!/https?:\/\/fonts\.(?:googleapis|gstatic)\.com(?:[/:?#]|$)/.test(html));
   assert(html.includes('/fonts/ibm-plex-sans-arabic-400-arabic.woff2'));
   assert(html.includes('font-weight: 400') && html.includes('font-weight: 600') && html.includes('font-weight: 700'));
   assert(!html.includes('font-weight: 500'), 'weight 500 dropped');

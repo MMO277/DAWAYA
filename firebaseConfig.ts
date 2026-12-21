@@ -109,6 +109,10 @@ export function saveRuntimeFirebaseConfigFromText(input: string): boolean {
 
   if (typeof window !== 'undefined') {
     try {
+      // Firebase web apiKey is a public project identifier, not a secret credential;
+      // access is enforced by Firestore/Auth rules, so persisting the public web
+      // config the admin pasted is intentional (same behaviour as before the split).
+      // codeql[js/clear-text-storage-of-sensitive-data]
       localStorage.setItem(RUNTIME_FIREBASE_CONFIG_KEY, JSON.stringify(normalized));
       return true;
     } catch {

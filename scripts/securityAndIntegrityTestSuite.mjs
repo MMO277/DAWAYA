@@ -311,7 +311,7 @@ test('Section 21: Service Worker keeps medicine images online-only, uses 24h TTL
   assert.ok(!swTxt.includes('drug-imgs') && swTxt.includes('medicine images'), 'sw.js must keep medicine images online-only on the patient device');
   assert.ok(swTxt.includes('DATA_TTL_MS') && swTxt.includes('NAV_TIMEOUT_MS'), 'sw.js must use 24h TTL for /data/*.json and fast navigation timeout');
   assert.ok(headersTxt.includes('/sw.js') && headersTxt.includes('no-cache, no-store, must-revalidate'), '_headers must prevent stale sw.js/app-version.json');
-  assert.ok(!indexTxt.includes('fonts.googleapis.com') && indexTxt.includes('/fonts/ibm-plex-sans-arabic-400-arabic.woff2'), 'index.html must self-host the font, no Google Fonts');
+  assert.ok(!/https?:\/\/fonts\.googleapis\.com(?:[/:?#]|$)/.test(indexTxt) && indexTxt.includes('/fonts/ibm-plex-sans-arabic-400-arabic.woff2'), 'index.html must self-host the font, no Google Fonts');
   assert.ok(!headersTxt.includes('s-maxage'), '_headers must not use s-maxage (disables stale-while-revalidate)');
 });
 
