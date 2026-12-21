@@ -4,7 +4,7 @@ import {
   evaluateDrugHydrationRequirement,
   evaluatePillSplittingAndMealProtocol,
   evaluateSuddenStopReboundRisk,
-} from './medicationSafetyEngine';
+} from './medicationGuidance';
 import { useDawayaDrugDatabase } from './dawayaDrugDatabaseService';
 import SmartDoseAlarmCard from './SmartDoseAlarmCard';
 import SmartDoseTimeCalibrator from './SmartDoseTimeCalibrator';

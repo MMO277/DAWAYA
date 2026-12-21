@@ -21,7 +21,6 @@ import {
  useDawayaCommerce,
 } from './dawayaCommerceStore';
 import { UnslopIcon } from './UnslopIcons';
-import { buildAccountExport, deleteAccountData, downloadAccountExport } from './accountData';
 
 const ROLE_LABELS_AR: Record<string, string> = {
  owner: 'مالك المنصة',
@@ -198,6 +197,7 @@ export default function AccountPage() {
  setExporting(true);
  setDataMessage('');
  try {
+ const { buildAccountExport, downloadAccountExport } = await import('./accountData');
  const payload = await buildAccountExport(auth.currentUser);
  downloadAccountExport(payload);
  setDataMessage(isAr
@@ -235,6 +235,7 @@ export default function AccountPage() {
  } else {
  await reauthenticateWithPopup(current, new GoogleAuthProvider());
  }
+ const { deleteAccountData } = await import('./accountData');
  const result = await deleteAccountData(current.uid);
  if (result.status === 'blocked-shared-records') {
  setDataMessage(isAr

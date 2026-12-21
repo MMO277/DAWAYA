@@ -10,7 +10,7 @@ import { EGYPTIAN_GOVERNORATES } from './partnerTypes';
 import { DriverDrugTestShieldCard } from './egyptianClinicalInnovations';
 import { HealthProfilePrivacyGate } from './profilePrivacyLock';
 import SmartChoiceSelect, { SmartNativeSelect } from './SmartChoiceSelect';
-import { evaluateMedicationSafety } from './medicationSafetyEngine';
+import { useMedicationSafetyAssessment } from './medicationSafetyHook';
 import { useDawayaDrugDatabase } from './dawayaDrugDatabaseService';
 import { pick } from './types';
 import { createPortal } from 'react-dom';
@@ -68,7 +68,7 @@ export default function HealthProfile() {
  }
  }, []);
 
- const liveProfileSafety = evaluateMedicationSafety({
+ const liveProfileSafety = useMedicationSafetyAssessment({
  medications: [
  ...(profile.activeMedications || []).map((m) => ({
  id: m.resolvedDrugId,
@@ -88,7 +88,7 @@ export default function HealthProfile() {
  ],
  healthProfile: profile,
  includeProfileActiveMedications: false,
- });
+ }, [profile]);
  const {
  schedules,
  prescriptions,

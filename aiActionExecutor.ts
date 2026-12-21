@@ -194,6 +194,11 @@ export function evaluateActionSafetyPreview<K extends AiActionType>(
  detailsEn.push(`${allergyCheck.title.en}: ${allergyCheck.explanation.en}`);
  }
 
+ if (safetyReport.overallStatus === 'incomplete_check' && status === 'safe') {
+ status = 'caution';
+ detailsAr.push('فحص التداخلات غير مكتمل لهذه الثنائية — غياب قاعدة موثقة لا يعني الأمان، راجع الصيدلي.');
+ detailsEn.push('Interaction check is incomplete for this pair — absence of a documented rule does not mean safe; ask a pharmacist.');
+ }
  for (const f of safetyReport.findings) {
  if (f.type === 'allergy_match') {
  status = 'urgent';

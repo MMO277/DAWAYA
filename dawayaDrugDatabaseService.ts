@@ -987,9 +987,23 @@ export async function fetchFastDawayaMedicineById(id: string): Promise<DawayaMed
   const rec = compactItemToFullRecord({ i: e.i, n: e.en, a: e.ar, g: e.ing, c: e.mf, p: e.pr, op: e.op, b: e.bc, f: e.fm, r: e.rt, s: e.st, k: 'general_medicine', d: e.cat, w: 0, u: '1', ch: 0, v: 0 } as DawayaCompactIndexItem);
   if (e.ind) { rec.indicationsAr = e.ind; rec.usesSummaryAr = e.ind; }
   if (e.warn) { rec.warningsSummaryAr = e.warn; rec.warnings = e.warn; }
+  if (e.upd) rec.lastPriceUpdate = e.upd;
+  // The SSR shard already carries classified alternatives (x=1 exact
+  // ingredient+strength+form+route, x=0 same ingredient only) and the active
+  // substances, so a medicine page does not need the full search index or
+  // the multi-MB detail chunk just to render price/alternatives/warnings.
+  const alt = Array.isArray(e.alt) ? e.alt : [];
+  const toItem = (a: any) => ({ i: a.i, n: a.n, a: a.n, g: e.ing, c: '', p: a.p, op: null, b: '', f: a.fm || '', r: e.rt, s: a.s || '', k: 'general_medicine', d: e.cat, w: 0, u: '1', ch: 0, v: 0 }) as DawayaCompactIndexItem;
+  (rec as any).ssrAlternatives = {
+    exactEquivalents: alt.filter((a: any) => a.x === 1).map(toItem),
+    sameIngredientDifferentFormOrStrength: alt.filter((a: any) => a.x !== 1).map(toItem),
+  };
+  if (Array.isArray(e.act) && e.act.length) {
+    (rec as any).safetySubstances = e.act.map((s: string) => String(s).toLowerCase());
+  }
   return rec;
 }
-export function prefetchFastDawayaMedicine(id: string): void { void fetchFastDawayaMedicineById(id); void loadDawayaImageMap(); }
+export function prefetchFastDawayaMedicine(id: string): void { void fetchFastDawayaMedicineById(id); }
 
 export async function fetchFullDawayaMedicineById(
  id: string

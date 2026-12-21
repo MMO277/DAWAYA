@@ -1,5 +1,8 @@
 import { defineConfig, Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 import { BUILD_MARKER } from './buildMarker';
 
 // Set to true whenever you want the next deployed update to be MANDATORY (إجباري) for all users
@@ -13,20 +16,36 @@ const APP_VERSION = '3.3.2';
  * detect new deployments and show the In-App Update prompt!)
  */
 function offlineAndInAppUpdatePlugin(): Plugin {
+ let outDir = 'dist';
+ let bundleFiles = new Set<string>();
  return {
  name: 'offline-and-in-app-update-manifest',
+ configResolved(config) {
+ outDir = config.build.outDir;
+ },
  generateBundle(_options, bundle) {
  const coreAssets: string[] = [];
  const deferred3DAssets: string[] = [];
+ bundleFiles = new Set(Object.keys(bundle));
 
  for (const fileName of Object.keys(bundle)) {
  if (fileName.endsWith('.js') || fileName.endsWith('.css')) {
  const normalized = './'+ fileName.replace(/^\/+/, '');
+ // Core = everything the boot graph statically needs, so the installed
+ // app opens offline and returning visitors never wait on a chunk the
+ // shell already references: index, react/router, the Firebase
+ // app/auth/firestore chunks (storage is on-demand only and stays
+ // deferred), interactions-core and the Egyptian drug catalogue chunk.
  const isCoreStartup =
  (fileName.endsWith('.css') && fileName.includes('index-')) ||
  (fileName.endsWith('.js') && fileName.includes('index-')) ||
  fileName.includes('vendor-react') ||
- fileName.includes('vendor-router');
+ fileName.includes('vendor-router') ||
+ fileName.includes('vendor-firebase-app') ||
+ fileName.includes('vendor-firebase-auth') ||
+ fileName.includes('vendor-firebase-firestore') ||
+ fileName.includes('interactions-core') ||
+ fileName.includes('egyptian-drug-db');
  if (isCoreStartup) {
  coreAssets.push(normalized);
  } else {
@@ -34,15 +53,26 @@ function offlineAndInAppUpdatePlugin(): Plugin {
  }
  }
  }
+ coreAssets.sort();
+ deferred3DAssets.sort();
+ // Boot script is a public/ file, not a bundle chunk; precache it with core.
+ if (!coreAssets.includes('./boot.js')) coreAssets.push('./boot.js');
 
  const nowTs = Date.now();
+ // Deterministic manifest version: identical asset lists produce the same
+ // version, so the service worker can skip re-precaching entirely when
+ // nothing changed (previously Date.now() forced a full re-download).
+ const manifestVersion = createHash('sha256')
+ .update(JSON.stringify({ coreAssets, deferred3DAssets }))
+ .digest('hex')
+ .slice(0, 16);
 
  this.emitFile({
  type: 'asset',
  fileName: 'precache-manifest.json',
  source: JSON.stringify(
  {
- version: nowTs,
+ version: manifestVersion,
  coreAssets,
  deferred3DAssets,
  },
@@ -86,6 +116,24 @@ function offlineAndInAppUpdatePlugin(): Plugin {
  ),
  });
  },
+ closeBundle() {
+ // A stale copy of an old build sits in public/assets (139 hashed files);
+ // Vite copies public/ verbatim, so without this the deploy ships dead
+ // chunks forever. Remove anything in <outDir>/assets that this build did
+ // not emit. (Deleting public/assets from the repo is also safe; this
+ // guard keeps deploys clean either way.)
+ try {
+ const assetsDir = path.join(outDir, 'assets');
+ if (!fs.existsSync(assetsDir)) return;
+ for (const entry of fs.readdirSync(assetsDir)) {
+ if (!bundleFiles.has(`assets/${entry}`)) {
+ fs.rmSync(path.join(assetsDir, entry), { force: true });
+ }
+ }
+ } catch {
+ /* cleanup is best-effort; never fail a deploy for it */
+ }
+ },
  };
 }
 
@@ -105,7 +153,9 @@ export default defineConfig({
  chunkSizeWarningLimit: 900,
  modulePreload: {
  polyfill: false,
- resolveDependencies: (_filename, deps) => deps.filter((dep) => !dep.includes('vendor-firebase') && !dep.includes('interactions-core')),
+ // Preload every static dependency of the entry in parallel. Filtering
+ // firebase/interactions out forced the browser to discover them only
+ // after parsing index.js, serializing boot on slow networks.
  },
  minify: 'esbuild',
  rollupOptions: {
@@ -113,14 +163,21 @@ export default defineConfig({
  manualChunks(id) {
  if (id.includes('node_modules')) {
  if (id.includes('three')) return 'vendor-three';
- if (id.includes('firebase')) return 'vendor-firebase';
+ // Firebase split by product: storage (upload/delete only) must never ride
+ // along with auth/firestore on the homepage/boot graph.
+ if (id.includes('@firebase/storage') || id.includes('firebase/storage')) return 'vendor-firebase-storage';
+ if (id.includes('@firebase/auth') || id.includes('firebase/auth')) return 'vendor-firebase-auth';
+ if (id.includes('@firebase/firestore') || id.includes('firebase/firestore') || id.includes('webchannel-wrapper')) return 'vendor-firebase-firestore';
+ if (id.includes('firebase')) return 'vendor-firebase-app';
  if (id.includes('html5-qrcode') || id.includes('qrcode')) return 'vendor-qr';
  if (id.includes('react-router')) return 'vendor-router';
  if (id.includes('react')) return 'vendor-react';
  }
  const shardMatch = id.match(/interactionsRulesShard(\d+)\.ts/);
  if (shardMatch) return `interactions-rules-${shardMatch[1]}`;
- if (id.includes('interactionsCore')) return 'interactions-core';
+ if (id.includes('interactionsCore') || id.includes('interactionsShardIndex')) return 'interactions-core';
+ if (id.includes('egyptianDrugDatabase')) return 'egyptian-drug-db';
+ if (id.includes('interactionCatalogMap')) return 'interaction-catalog-map';
  if (id.includes('medicalMysteryData') || id.includes('nurseAcademyData') || id.includes('openWorldHospitalData')) return 'data-games';
 
 

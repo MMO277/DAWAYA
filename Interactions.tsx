@@ -2,7 +2,7 @@ import { glyphName } from './medicalGlyph';
 import Icon from './Icon';
 import { SafeInjectionSyringeGuardCard } from './egyptianClinicalInnovations';
 import { SmartNativeSelect } from './SmartChoiceSelect';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from './i18n';
 import { useApproved } from './medicinesApi';
@@ -12,10 +12,10 @@ import {
  COMMON_QUICK_CHECKS,
  InteractionRule,
  Severity,
- findInteractionRule,
+ findInteractionRuleAsync,
  INTERACTION_SOURCES,
 } from './interactionsData';
-import { evaluateMedicationSafety } from './medicationSafetyEngine';
+import { useMedicationSafetyAssessment } from './medicationSafetyHook';
 import { useSyncedHealthProfile } from './allergyData';
 import { searchDawayaIndex, useDawayaDrugDatabase } from './dawayaDrugDatabaseService';
 
@@ -39,17 +39,26 @@ export default function Interactions() {
  return searchDawayaIndex(indexItems, { query: multiSearchQ.trim() }, isAr).slice(0, 6);
  }, [indexItems, multiSearchQ, isAr]);
 
- const multiSafetyReport = useMemo(
- () =>
- evaluateMedicationSafety({
+ const multiSafetyReport = useMedicationSafetyAssessment(
+ {
  medications: multiList,
  healthProfile: profile,
  includeProfileActiveMedications: false,
- }),
+ },
  [multiList, profile]
  );
 
- const matchedRule: InteractionRule | undefined = findInteractionRule(selectedMed, selectedTarget);
+ // Complete check: candidate rule shards download on selection, not upfront.
+ const [matchedRule, setMatchedRule] = useState<InteractionRule | undefined>(undefined);
+ const [ruleCheckPending, setRuleCheckPending] = useState(true);
+ useEffect(() => {
+ let alive = true;
+ setRuleCheckPending(true);
+ void findInteractionRuleAsync(selectedMed, selectedTarget)
+ .then((rule) => { if (alive) { setMatchedRule(rule); setRuleCheckPending(false); } })
+ .catch(() => { if (alive) { setMatchedRule(undefined); setRuleCheckPending(false); } });
+ return () => { alive = false; };
+ }, [selectedMed, selectedTarget]);
  const currentMedObj = meds.find((m) => m.id === selectedMed);
  const currentTargetObj = TARGETS.find((t) => t.id === selectedTarget);
 
@@ -406,7 +415,7 @@ export default function Interactions() {
  <section className="card result-card moderate">
  <div className="result-header">
  <span className="sev-badge moderate">
- ℹ {isAr ? 'فحص غير مكتمل: لا توجد قاعدة تداخل موثقة لهذه الثنائية في قاعدة البيانات الحالية': 'Incomplete Check: No Documented Interaction Rule for This Pair in the Current Dataset'}
+ ℹ {ruleCheckPending ? (isAr ? 'جارٍ تحميل قواعد التداخل لهذه الثنائية وفحصها…' : 'Loading interaction rules for this pair…') : (isAr ? 'فحص غير مكتمل: لا توجد قاعدة تداخل موثقة لهذه الثنائية في قاعدة البيانات الحالية' : 'Incomplete Check: No Documented Interaction Rule for This Pair in the Current Dataset')}
  </span>
  <h3>
  {isAr

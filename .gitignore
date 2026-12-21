@@ -1,2 +1,5 @@
 node_modules/
 dist/
+dist-*/
+# Stale build output must never be committed/deployed from public/
+public/assets/

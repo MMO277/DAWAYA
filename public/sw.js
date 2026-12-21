@@ -1,10 +1,10 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v64). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v65). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v64';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v64';
-const DATA_CACHE = CACHE_PREFIX + 'data-v64';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v64';
+const STATIC_CACHE = CACHE_PREFIX + 'static-v65';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v65';
+const DATA_CACHE = CACHE_PREFIX + 'data-v65';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v65';
 const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE]; // medicine images + old offline cache are deleted on activate
 
 const DATA_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours before background refresh of large /data/*.json
@@ -69,10 +69,61 @@ async function fetchWithTimeout(request, timeoutMs, init) {
   }
 }
 
+const PRECACHE_META_URL = './precache-meta.json';
+const PRECACHE_CONCURRENCY = 4;
+
+async function readPrecacheMeta() {
+  try {
+    const cache = await caches.open(SHELL_CACHE);
+    const hit = await cache.match(PRECACHE_META_URL);
+    return hit ? await hit.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+async function writePrecacheMeta(meta) {
+  try {
+    const cache = await caches.open(SHELL_CACHE);
+    await cache.put(
+      PRECACHE_META_URL,
+      new Response(JSON.stringify(meta), { headers: { 'content-type': 'application/json' } })
+    );
+  } catch { /* meta is an optimization, never a correctness requirement */ }
+}
+
+/** Bounded-concurrency runner: precaching must not saturate a slow link. */
+async function runPool(items, worker, concurrency = PRECACHE_CONCURRENCY) {
+  const queue = [...items];
+  const runners = Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
+    while (queue.length) {
+      const item = queue.shift();
+      try { await worker(item); } catch { /* one asset must not block the rest */ }
+    }
+  });
+  await Promise.all(runners);
+}
+
+/**
+ * Precaches shell + core (or every chunk for the installed app), gated by
+ * the manifest version:
+ * - same version + same/wider scope already precached and every asset still
+ *   in cache -> no downloads at all;
+ * - hashed /assets/* files are immutable: a cache hit is never re-fetched
+ *   (no cache:'reload'), a miss uses the HTTP cache (force-cache);
+ * - downloads run through a small concurrency pool instead of hundreds of
+ *   parallel requests competing with the page itself.
+ */
 async function precacheLatestShellAndAssets(includeDeferred = false) {
   const shellCache = await caches.open(SHELL_CACHE);
   const staticCache = await caches.open(STATIC_CACHE);
-  await Promise.allSettled(PRECACHE_SHELL_URLS.map((u) => shellCache.add(new Request(u, { cache: 'reload' }))));
+  // Shell: index.html revalidates (it names the current build); the rest of
+  // the shell is cache-hit only.
+  await runPool(PRECACHE_SHELL_URLS, async (u) => {
+    const isIndex = u === './' || u === './index.html';
+    if (!isIndex && (await shellCache.match(u))) return;
+    await shellCache.add(new Request(u, { cache: isIndex ? 'reload' : 'force-cache' }));
+  });
   try {
     const res = await fetch(new Request('./precache-manifest.json', { cache: 'no-store' }));
     if (!res.ok) return;
@@ -84,7 +135,27 @@ async function precacheLatestShellAndAssets(includeDeferred = false) {
     const assets = includeDeferred
       ? [...(manifest.coreAssets || []), ...(manifest.deferred3DAssets || [])]
       : [...(manifest.coreAssets || [])];
-    await Promise.allSettled(assets.map((u) => staticCache.add(new Request(u, { cache: 'reload' }))));
+    const scope = includeDeferred ? 'all' : 'core';
+    const meta = await readPrecacheMeta();
+    if (
+      meta &&
+      String(meta.version) === String(manifest.version) &&
+      (meta.scope === 'all' || meta.scope === scope)
+    ) {
+      // Version gate: verify presence (cache.match is local, no network)
+      // and skip every download when the precache is already complete.
+      const hits = await Promise.all(assets.map((u) => staticCache.match(u, { ignoreSearch: true })));
+      if (hits.every(Boolean)) return;
+    }
+    await runPool(assets, async (u) => {
+      if (await staticCache.match(u, { ignoreSearch: true })) return; // hashed: hit = done
+      const isBoot = u.endsWith('boot.js');
+      const assetRes = await fetch(new Request(u, { cache: isBoot ? 'no-cache' : 'force-cache' }));
+      if (assetRes && assetRes.status === 200 && assetRes.type === 'basic') {
+        await staticCache.put(u, assetRes.clone());
+      }
+    });
+    await writePrecacheMeta({ version: manifest.version, scope, at: Date.now() });
   } catch { /* shell precache above is the minimum offline guarantee */ }
 }
 
@@ -156,28 +227,62 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Navigation: network-first online so the installed app always opens on
-  // the latest design/build; cached latest shell only on timeout/offline.
+  // 3. Navigation: return the cached shell FIRST (instant open, even on
+  // slow 3G), then revalidate in the background and precache the new core
+  // if the build changed — the next open is current. Network-first only
+  // when nothing is cached yet (first visit) or for non-app documents.
   if (req.mode === 'navigate') {
+    const isAppRoute = !/\.(html|xml|txt|json|webmanifest)$/i.test(url.pathname) ||
+      url.pathname.endsWith('/index.html');
     event.respondWith(
       (async () => {
         const cache = await caches.open(SHELL_CACHE);
+        const cachedShell =
+          (await cache.match('./index.html')) || (await cache.match('./'));
+        if (cachedShell && isAppRoute) {
+          event.waitUntil(
+            (async () => {
+              try {
+                const fresh = await fetchWithTimeout(
+                  new Request('./index.html', { cache: 'no-store', credentials: 'same-origin' }),
+                  NAV_TIMEOUT_MS
+                );
+                if (!fresh || fresh.status !== 200 || fresh.type !== 'basic') return;
+                const freshText = await fresh.clone().text();
+                const cachedText = await cachedShell.clone().text();
+                if (freshText !== cachedText) {
+                  await cache.put('./index.html', fresh.clone());
+                  await cache.put('./', fresh.clone());
+                  await precacheLatestShellAndAssets();
+                }
+              } catch { /* offline/slow: cached shell already served */ }
+            })()
+          );
+          return cachedShell;
+        }
         try {
           const fresh = await fetchWithTimeout(
             new Request(req.url, { cache: 'no-store', credentials: 'same-origin' }),
             NAV_TIMEOUT_MS
           );
           if (fresh && fresh.status === 200 && fresh.type === 'basic') {
-            const cached = await cache.match('./index.html');
-            const changed = !cached || (await cached.text()) !== (await fresh.clone().text());
-            await cache.put('./index.html', fresh.clone());
-            await cache.put('./', fresh.clone());
-            if (changed) event.waitUntil(precacheLatestShellAndAssets());
+            if (isAppRoute && (url.pathname === '/' || url.pathname.endsWith('/index.html'))) {
+              const cached = await cache.match('./index.html');
+              const changed = !cached || (await cached.text()) !== (await fresh.clone().text());
+              await cache.put('./index.html', fresh.clone());
+              await cache.put('./', fresh.clone());
+              if (changed) event.waitUntil(precacheLatestShellAndAssets());
+            } else if (isAppRoute) {
+              // Deep link (e.g. SSR medicine page): never cache that document
+              // as the shell; refresh the real shell in the background.
+              event.waitUntil(precacheLatestShellAndAssets());
+            }
             // A redirected response cannot be returned for a navigation request.
             return fresh.redirected ? new Response(await fresh.clone().text(), { status: 200, headers: fresh.headers }) : fresh;
           }
+          if (fresh) return fresh;
         } catch { /* offline/slow: fall through to latest cached shell */ }
-        return (await cache.match('./index.html')) || (await cache.match('./')) || (await caches.match(OFFLINE_URL)) || Response.error();
+        return cachedShell || (await caches.match(OFFLINE_URL)) || Response.error();
       })()
     );
     return;

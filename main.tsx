@@ -115,11 +115,15 @@ if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protoco
           Boolean((navigator as any).standalone);
         if (isInstalled) {
           const askFullPrecache = () => {
+            // Idle + visible + decent connection only; the SW additionally
+            // gates on the manifest version, so repeats download nothing.
+            const conn = (navigator as any).connection;
+            if (document.hidden || conn?.saveData || ['slow-2g', '2g', '3g'].includes(conn?.effectiveType)) return;
             const target = reg.active || reg.waiting || reg.installing || navigator.serviceWorker.controller;
             target?.postMessage({ type: 'PRECACHE_ALL_ASSETS' });
           };
-          if ('requestIdleCallback' in window) (window as any).requestIdleCallback(askFullPrecache, { timeout: 8000 });
-          else globalThis.setTimeout(askFullPrecache, 4000);
+          if ('requestIdleCallback' in window) (window as any).requestIdleCallback(askFullPrecache, { timeout: 30000 });
+          else globalThis.setTimeout(askFullPrecache, 10000);
         }
         window.addEventListener('online', update);
         document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });

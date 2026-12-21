@@ -13,7 +13,7 @@ import {
  AllergyRecord,
  DrugProfileCheckResult,
 } from './allergyData';
-import { evaluateMedicationSafety } from './medicationSafetyEngine';
+import { useMedicationSafetyAssessment } from './medicationSafetyHook';
 import { searchDawayaIndex, useDawayaDrugDatabase } from './dawayaDrugDatabaseService';
 
 export default function AllergyChecker() {
@@ -76,18 +76,14 @@ export default function AllergyChecker() {
  [effectiveInput, activeAllergies]
  );
 
- const safetyAssessment = useMemo(
- () =>
- evaluateMedicationSafety({
+ const safetyAssessment = useMedicationSafetyAssessment({
  medications: [effectiveInput],
  healthProfile: {
  ...profile,
  allergies: activeAllergies,
  },
  includeProfileActiveMedications: true,
- }),
- [effectiveInput, profile, activeAllergies]
- );
+ }, [effectiveInput, profile, activeAllergies]);
 
  const primaryResolved = safetyAssessment.resolvedMedications[0];
  const resolvedMedId = result.resolvedDrugId || primaryResolved?.activeIngredientId || selectedDrugId;
