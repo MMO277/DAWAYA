@@ -114,6 +114,7 @@ const SteroidTaperingCalendar = lazyWithRetry(() => import('./SteroidTaperingCal
 const HypoRescuePlan = lazyWithRetry(() => import('./HypoRescuePlan'));
 const InhalerDoseCounter = lazyWithRetry(() => import('./InhalerDoseCounter'));
 const Methodology = lazyWithRetry(() => import('./Methodology'));
+const TrustReportPage = lazyWithRetry(() => import('./TrustReportPage'));
 const Research = lazyWithRetry(() => import('./Research'));
 const Dashboard = lazyWithRetry(() => import('./Dashboard'));
 const Editor = lazyWithRetry(() => import('./Editor'));
@@ -323,6 +324,7 @@ export default function App() {
                 <Route path="/account"element={<AccountPage />} />
                 <Route path="/about"element={<AboutPage />} />
                 <Route path="/contact"element={<ContactPage />} />
+                <Route path="/report-error"element={<TrustReportPage />} />
                 <Route path="/terms"element={<TermsPage />} />
                 <Route path="/privacy"element={<PrivacyPage />} />
                 <Route path="/sources"element={<SourcesPage />} />

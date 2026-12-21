@@ -131,7 +131,7 @@ async function main() {
     if (!date) return whole;
     return `  <url>\n    <loc>${ORIGIN}${route}</loc>\n    <lastmod>${date}</lastmod>\n  </url>`;
   });
-  for (const route of ['/about', '/contact', '/privacy', '/terms', '/sources']) {
+  for (const route of ['/about', '/contact', '/privacy', '/terms', '/sources', '/report-error']) {
     if (!staticXml.includes(`<loc>${ORIGIN}${route}</loc>`)) {
       staticXml = staticXml.replace('</urlset>', `  <url>\n    <loc>${ORIGIN}${route}</loc>\n    <lastmod>${today}</lastmod>\n  </url>\n</urlset>`);
     }

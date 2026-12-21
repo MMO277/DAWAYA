@@ -1,6 +1,7 @@
 {
   "version": 1,
   "include": [
+    "/about",
     "/account",
     "/admin*",
     "/airport-banned-meds",
@@ -67,6 +68,7 @@
     "/privacy",
     "/quiz",
     "/ramadan-clock",
+    "/report-error",
     "/research",
     "/safe-disposal",
     "/scan",

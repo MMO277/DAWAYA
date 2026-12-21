@@ -65,7 +65,7 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "MedicalOrganization",
+      "@type": "Organization",
       "@id": "https://dawaya.online/#organization",
       "name": "دوايا",
       "alternateName": [
@@ -98,14 +98,16 @@
         "Prescription reading",
         "Chronic disease nutrition"
       ],
-      "medicalSpecialty": [
-        "PharmacySpecialty",
-        "CommunityHealth",
-        "Emergency",
-        "Pediatric",
-        "Obstetric",
-        "Cardiovascular"
-      ]
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@dawaya.online",
+        "url": "https://dawaya.online/contact",
+        "availableLanguage": ["ar", "en"]
+      },
+      "publishingPrinciples": "https://dawaya.online/methodology",
+      "correctionsPolicy": "https://dawaya.online/report-error",
+      "ethicsPolicy": "https://dawaya.online/about"
     },
     {
       "@type": "WebSite",
@@ -119,18 +121,10 @@
       "inLanguage": "ar",
       "publisher": {
         "@id": "https://dawaya.online/#organization"
-      },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://dawaya.online/medicines?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
       }
     },
     {
-      "@type": "MedicalWebPage",
+      "@type": "WebPage",
       "@id": "https://dawaya.online/#webpage",
       "url": "https://dawaya.online/",
       "name": "دوايا | أسعار وبدائل الأدوية في مصر والعيادات التخصصية",
@@ -180,7 +174,13 @@
           <a href="/interactions">فحص التداخلات الدوائية</a> ·
           <a href="/scan">قراءة الروشتة</a> ·
           <a href="/clinics">العيادات التخصصية</a> ·
-          <a href="/methodology">منهجية المعلومات والمصادر</a>
+          <a href="/methodology">منهجية المعلومات والمصادر</a> ·
+          <a href="/about">عن دوايا</a> ·
+          <a href="/sources">المصادر وحالة التحقق</a> ·
+          <a href="/report-error">بلّغ عن خطأ في دواء</a> ·
+          <a href="/privacy">سياسة الخصوصية</a> ·
+          <a href="/terms">شروط الاستخدام</a> ·
+          <a href="/contact">تواصل معنا</a>
         </nav>
       </main>
       <style>

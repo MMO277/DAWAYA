@@ -185,8 +185,8 @@ const PRIVACY: Section[] = [
     h: ['حقوقك', 'Your rights'],
     p: [
       [
-        'طبقًا لقانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020، لك حق الوصول إلى بياناتك وتصحيحها وحذفها وسحب موافقتك. اطلب أي منها على '+ SUPPORT + 'وسيُنفَّذ على الحساب المرتبط بالطلب.',
-        'Under the Egyptian Personal Data Protection Law No. 151 of 2020 you have the right to reach your data, correct it, delete it and withdraw your consent. Ask for any of these at '+ SUPPORT + 'and it will be carried out on the account the request comes from.',
+        'طبقًا لقانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020، لك حق الوصول إلى بياناتك وتصحيحها وحذفها وسحب موافقتك. من صفحة حسابك تقدر تنزّل نسخة من بياناتك وتحذف حسابك بنفسك بعد إعادة تأكيد هويتك؛ ولو عندك طلبات أو روشتات مشتركة مع صيدلية، الحذف النهائي يتم من الخادم بطلب على '+ SUPPORT + 'من بريد الحساب حتى لا تضيع سجلات الصيدلية.',
+        'Under the Egyptian Personal Data Protection Law No. 151 of 2020 you have the right to reach your data, correct it, delete it and withdraw your consent. From your account page you can download a copy of your data and delete your account yourself after re-confirming your identity; if you have orders or prescriptions shared with a pharmacy, final erasure is done server-side on request to '+ SUPPORT + 'from the account email, so pharmacy records are not destroyed.',
       ],
     ],
   },
@@ -356,9 +356,9 @@ export function SourcesPage() {
           </p>
           <p style={para}>
             {L('وجدت خطأ في دواء أو سعر أو باركود؟ ', 'Found an error in a medicine, price or barcode? ')}
-            <a href={'mailto:'+ SUPPORT + '?subject=' + encodeURIComponent(L('بلاغ عن خطأ في دواء', 'Medicine data error report'))} style={link}>
+            <Link to="/report-error" style={link}>
               {L('بلّغ عنه هنا', 'Report it here')}
-            </a>
+            </Link>
             {L(' واذكر اسم الدواء ورابط صفحته.', ' and include the medicine name and page link.')}
           </p>
         </section>
@@ -397,7 +397,8 @@ export function AboutPage() {
       <section className="card" style={{ padding: '16px 18px', borderRadius: 'var(--ds-r-md)', lineHeight: 1.8 }}>
         <p>{L('دوايا منصة معلومات دوائية للسوق المصري: أسعار استرشادية مسجلة بتاريخها، بدائل بنفس المادة الفعالة، فحص تداخلات وحساسية، جرعات أطفال، وقراءة روشتات. دوايا ليست عيادة ولا صيدلية ولا تصرف الدواء، ولا تقدم تشخيصًا أو وصفة.', 'DAWAYA is a medicine-information platform for the Egyptian market: indicative recorded prices with dates, alternatives with the same active ingredient, interaction and allergy checks, children doses, and prescription reading. DAWAYA is not a clinic or pharmacy, does not dispense medicine, and does not diagnose or prescribe.')}</p>
         <p>{L('الأسعار ليست رسمية ولا عروض بيع، وقاعدة البيانات ليست موثقة بالكامل؛ تظهر حالة التحقق لكل مستحضر. راجع منهجية البيانات والمصادر، وبلّغ عن أي خطأ لتصحيحه.', 'Prices are not official prices or offers for sale, and the database is not verified as a whole; verification status is shown per product. See our methodology and sources, and report any error so it can be corrected.')}</p>
-        <p><Link to="/methodology">{L('منهجية البيانات', 'Data methodology')}</Link>{' · '}<Link to="/sources">{L('المصادر', 'Sources')}</Link>{' · '}<Link to="/contact">{L('تواصل معنا', 'Contact us')}</Link></p>
+        <p><Link to="/medicines">{L('دليل الأدوية والأسعار', 'Medicine and price directory')}</Link>{' · '}<Link to="/interactions">{L('فحص التداخلات', 'Interaction checker')}</Link>{' · '}<Link to="/methodology">{L('منهجية البيانات', 'Data methodology')}</Link>{' · '}<Link to="/sources">{L('المصادر وحالة التحقق', 'Sources and verification status')}</Link>{' · '}<Link to="/report-error">{L('بلّغ عن خطأ', 'Report an error')}</Link>{' · '}<Link to="/privacy">{L('سياسة الخصوصية', 'Privacy policy')}</Link>{' · '}<Link to="/terms">{L('شروط الاستخدام', 'Terms of use')}</Link>{' · '}<Link to="/contact">{L('تواصل معنا', 'Contact us')}</Link></p>
+        <p>{L('كيف تتم المراجعة: بلاغات الأخطاء تدخل قائمة مراجعة ولا تغيّر صفحة الدواء تلقائيًا. التصحيح يُنشر بعد التحقق من مصدر رسمي أو نشرة مصرية، ولا يرفع حالة تحقق المستحضر وحده؛ الاعتماد الصيدلي خطوة منفصلة تظهر نتيجتها في حالة التحقق. لا ننشر تقييمات أو آراء مستخدمين أو أسماء مراجعين غير موثقة.', 'How review works: error reports enter a review queue and never change a medicine page automatically. A correction is published after checking an official source or Egyptian leaflet and does not by itself raise a product verification status; pharmacist approval is a separate step reflected in that status. We do not publish ratings, user reviews, or unverified reviewer names.')}</p>
       </section>
     </main>
   );
@@ -414,7 +415,7 @@ export function ContactPage() {
       <h1 style={{ fontSize: '1.35rem', fontWeight: 600, color: 'var(--ds-ink)' }}>{L('تواصل مع دوايا', 'Contact DAWAYA')}</h1>
       <section className="card" style={{ padding: '16px 18px', borderRadius: 'var(--ds-r-md)', lineHeight: 1.8 }}>
         <p>{L('للإبلاغ عن خطأ في دواء أو سعر أو باركود، أو لطلبات الخصوصية والاستفسارات العامة، راسلنا واذكر اسم الدواء ورابط صفحته. لا ترسل بيانات طبية حساسة غير لازمة لوصف المشكلة.', 'To report an error in a medicine, price or barcode, or for privacy requests and general questions, email us with the medicine name and page link. Do not send sensitive medical details that are not needed to describe the issue.')}</p>
-        <p><a href={`mailto:${SUPPORT}?subject=${subject}&body=${body}`}>{L('بلّغ عن خطأ في دواء', 'Report a medicine error')}</a>{' · '}<a href={'mailto:' + SUPPORT}>{SUPPORT}</a></p>
+        <p><Link to="/report-error">{L('بلّغ عن خطأ في دواء', 'Report a medicine error')}</Link>{' · '}<a href={`mailto:${SUPPORT}?subject=${subject}&body=${body}`}>{L('أو بالبريد', 'or by email')}</a>{' · '}<a href={'mailto:' + SUPPORT}>{SUPPORT}</a></p>
         <p>{L('في الطوارئ اتصل بالإسعاف 123 أو توجه لأقرب طوارئ. دوايا لا تقدم تشخيصًا أو وصفة عبر البريد.', 'In an emergency call 123 or go to the nearest emergency department. DAWAYA does not diagnose or prescribe by email.')}</p>
       </section>
     </main>
