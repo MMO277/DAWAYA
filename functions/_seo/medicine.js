@@ -217,7 +217,11 @@ export function medicineGraph(record, canonical) {
   const date = formatDate(record.upd);
 
   const drug = {
-    '@type': ['Drug', 'Product'],
+    // Drug only, never Product: Dawaya is an information platform, commerce
+    // is closed, and there is no verified availability/shipping/returns/
+    // rating data. Product+Offer markup made Google treat every medicine
+    // page as a merchant listing (Search Console 2026-12-20).
+    '@type': 'Drug',
     '@id': drugId,
     name,
     alternateName: record.en && record.en !== name ? record.en : undefined,
@@ -232,7 +236,9 @@ export function medicineGraph(record, canonical) {
     isProprietary: true,
   };
   if (record.mf) drug.manufacturer = { '@type': 'Organization', name: record.mf };
-  if (record.bc && /^\d{8,14}$/.test(record.bc)) drug.gtin13 = record.bc;
+  // GTIN only when the barcode itself is verified; an unverified or
+  // duplicated barcode must not be published as a global identifier.
+  if (record.bcVerified && record.bc && /^\d{8,14}$/.test(record.bc)) drug.gtin13 = record.bc;
   if (record.st) {
     drug.availableStrength = {
       '@type': 'DrugStrength',
@@ -242,14 +248,15 @@ export function medicineGraph(record, canonical) {
   }
   if (record.warn) drug.warning = record.warn;
   if (price) {
-    drug.offers = {
-      '@type': 'Offer',
-      price,
-      priceCurrency: 'EGP',
-      url: canonical,
-      seller: { '@id': ORG_ID },
-      description: date ? `سعر السوق المصري كما سجلته دوايا في ${date}` : 'سعر السوق المصري',
-    };
+    // Indicative recorded price as a property, not an Offer: Dawaya does
+    // not sell this medicine and cannot truthfully state availability,
+    // shipping or returns.
+    drug.additionalProperty = [{
+      '@type': 'PropertyValue',
+      name: 'السعر الاسترشادي المسجل (جنيه مصري)',
+      value: price,
+      description: date ? `سعر السوق المصري كما سجلته دوايا في ${date}، وليس عرض بيع` : 'سعر استرشادي، وليس عرض بيع',
+    }];
   }
 
   const medicalPage = {
