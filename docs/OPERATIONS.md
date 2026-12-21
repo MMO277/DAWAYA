@@ -38,3 +38,39 @@ Deployment retention is finite, so Git history is the long-term archive.
 - Review GitHub tokens/apps and Cloudflare API tokens; prefer narrow, short-lived credentials.
 - Keep the Android release keystore and passwords outside repositories, with an owner-controlled backup.
 - Search Console validation/indexing requests remain owner-console actions.
+
+## Rate limiting (free Cloudflare rule)
+Zone `dawaya.online` is on the Free plan: exactly **1** rate-limiting rule,
+10s counting/mitigation. The rule `dawaya-sensitive-api-burst` blocks an IP
+(+colo) after 30 POSTs in 10s to `/api/auth/*`, `/api/ai/*`, `/api/orders/*`,
+`/api/pharmacy/*` or `/api/stock-return`, for 10s. It is a burst shield only:
+OTP keeps its stricter app-level D1 counters and fail-closed behaviour, and
+normal pharmacy/patient traffic is far below the threshold. `/api/csp-report`
+is deliberately excluded so violation reports are not dropped. Verify in
+Cloudflare dashboard → dawaya.online → Security → WAF → Rate limiting rules.
+Note: `dawaya-pharmacy.pages.dev` is a Pages hostname, not the zone, so zone
+rules do not cover it; its protection is Firebase rules + trusted endpoints.
+
+## CSP
+Enforced vs report-only split and the evidence required before enforcing
+more directives: `docs/CSP_ENFORCEMENT_DECISION.md`. Review redacted
+`csp-violation` Function log lines weekly.
+
+## Backup/restore drill
+`bash scripts/ops/backupRestoreDrill.sh [ref]` packs allowlisted public
+config/docs + live headers/robots, restores to a temp dir and hash-verifies
+every file. Run it after backup-workflow changes and quarterly; record the
+date and file count here. Firestore private data: `docs/FIRESTORE_EXPORT_RUNBOOK.md`
+(no automated backup on Spark; commerce gate).
+
+## Incident response
+Severity, decision tree, free-tier alert reality and tabletop record:
+`docs/INCIDENT_RESPONSE.md`.
+Drill record: 2026-12-21, ref `main` (pre-merge, 3 new docs skipped with
+warnings), 9 files restored to temp and SHA256-verified, archive sha256
+`25fee3cc87039e99baab7b1ba48de936da28a170c3d3f0960faa8c383817d3c3`.
+Rate-limit verification 2026-12-21: rule created via API and read back
+enabled (30/10s, block 10s). A 40-request parallel burst from the agent
+environment did not trigger 429 because that egress rotates IP+colo per
+request (`/cdn-cgi/trace` showed a different ip/colo each time), so per-IP
+counting could not be exercised from there; re-verify from a fixed IP.
