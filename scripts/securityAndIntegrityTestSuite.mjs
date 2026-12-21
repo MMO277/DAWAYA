@@ -116,9 +116,11 @@ test('Section 6: All AI requests use callServerAiProxy with default URL, compreh
 
 // Test 6 (Section 7): Truthful Firebase Configuration Validation
 test('Section 7: saveRuntimeFirebaseConfigFromText validates required fields and rejects invalid input', () => {
-  assert.ok(firebaseTs.includes('export function validateFirebaseConfigObject'));
-  assert.ok(!firebaseTs.includes('export function saveRuntimeFirebaseConfigFromText(_input: string): boolean {\n  return true;\n}'));
-  assert.ok(firebaseTs.includes("if (!apiKey.startsWith('AIza') || apiKey.length < 30) return false;"));
+  const firebaseConfigTs = fs.readFileSync(path.join(ROOT, 'firebaseConfig.ts'), 'utf8');
+  assert.ok(firebaseConfigTs.includes('export function validateFirebaseConfigObject'));
+  assert.ok(!firebaseConfigTs.includes('export function saveRuntimeFirebaseConfigFromText(_input: string): boolean {\n  return true;\n}'));
+  assert.ok(firebaseConfigTs.includes("if (!apiKey.startsWith('AIza') || apiKey.length < 30) return false;"));
+  assert.ok(!/^import[^\n]*from 'firebase\//m.test(firebaseConfigTs), 'firebaseConfig must stay zero-SDK for the anonymous shell');
 });
 
 // Test 7 (Section 8): Atomic Database Operations (writeBatch & runTransaction)
@@ -309,7 +311,8 @@ test('Section 21: Service Worker keeps medicine images online-only, uses 24h TTL
   assert.ok(!swTxt.includes('drug-imgs') && swTxt.includes('medicine images'), 'sw.js must keep medicine images online-only on the patient device');
   assert.ok(swTxt.includes('DATA_TTL_MS') && swTxt.includes('NAV_TIMEOUT_MS'), 'sw.js must use 24h TTL for /data/*.json and fast navigation timeout');
   assert.ok(headersTxt.includes('/sw.js') && headersTxt.includes('no-cache, no-store, must-revalidate'), '_headers must prevent stale sw.js/app-version.json');
-  assert.ok(indexTxt.includes('https://dwaprices.com'), 'index.html must preconnect to dwaprices.com');
+  assert.ok(!/https?:\/\/fonts\.googleapis\.com(?:[/:?#]|$)/.test(indexTxt) && indexTxt.includes('/fonts/ibm-plex-sans-arabic-400-arabic.woff2'), 'index.html must self-host the font, no Google Fonts');
+  assert.ok(!headersTxt.includes('s-maxage'), '_headers must not use s-maxage (disables stale-while-revalidate)');
 });
 
 console.log('================================================================');

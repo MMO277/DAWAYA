@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useLang } from './i18n';
 import { pick, tr } from './types';
 import { ACTIVE_INGREDIENTS, EGYPTIAN_COMMERCIAL_PRODUCTS } from './egyptianDrugDatabase';
-import { useClinicalProMode } from './clinicalProData';
+import { useClinicalProMode } from './clinicalProMode';
 import { norm } from './search';
 
 export type PersonaType = 'all'| 'patient'| 'mother'| 'doctor';

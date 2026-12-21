@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLang } from './i18n';
-import { isNativePlatform } from './nativeAlarmService';
+import { isNativePlatform } from './nativePlatform';
 import { BUILD_MARKER, REQUIRED_NATIVE_LEVEL } from './buildMarker';
 
 /**

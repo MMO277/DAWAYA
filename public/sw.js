@@ -1,10 +1,10 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v65). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v66). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v65';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v65';
-const DATA_CACHE = CACHE_PREFIX + 'data-v65';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v65';
+const STATIC_CACHE = CACHE_PREFIX + 'static-v66';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v66';
+const DATA_CACHE = CACHE_PREFIX + 'data-v66';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v66';
 const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE]; // medicine images + old offline cache are deleted on activate
 
 const DATA_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours before background refresh of large /data/*.json
@@ -20,7 +20,29 @@ const PRECACHE_SHELL_URLS = [
   './favicon-192.png',
   './favicon-48.png',
   './apple-touch-icon.png',
+  './fonts/ibm-plex-sans-arabic-400-arabic.woff2',
+  './fonts/ibm-plex-sans-arabic-600-arabic.woff2',
+  './fonts/ibm-plex-sans-arabic-700-arabic.woff2',
 ];
+
+// Private/account HTML is never stored by the SW (origin also sends
+// private, no-store). Mirrors PRIVATE_PREFIXES in functions/_seo/routes.js
+// plus partner profiles, which the Function serves as private too.
+const PRIVATE_PATH_PREFIXES = [
+  '/admin', '/patient-dashboard', '/dashboard', '/account',
+  '/health-profile', '/orders', '/cart', '/tracker', '/pharmacy-portal',
+  '/pharmacy-dashboard', '/warehouse-portal', '/courier', '/login',
+  '/passport', '/smart-passport', '/partner',
+];
+function isPrivatePath(pathname) {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  return PRIVATE_PATH_PREFIXES.some((prefix) => path === prefix || path.startsWith(prefix + '/'));
+}
+function isCacheablePublicHtml(res) {
+  if (!res || res.status !== 200 || res.type !== 'basic' || res.redirected) return false;
+  const cc = (res.headers.get('cache-control') || '').toLowerCase();
+  return !cc.includes('no-store') && !cc.includes('private');
+}
 
 async function trimCache(cacheName, maxEntries) {
   try {
@@ -200,17 +222,16 @@ self.addEventListener('fetch', (event) => {
   // Never cache dynamic API endpoints
   if (url.origin === self.location.origin && url.pathname.startsWith('/api/')) return;
 
-  // 1. Google Fonts: Cache-First with background refresh
-  if (url.hostname === 'fonts.gstatic.com' || url.hostname === 'fonts.googleapis.com') {
+  // 1. Self-hosted fonts: cache-first (long HTTP cache too).
+  if (url.origin === self.location.origin && url.pathname.startsWith('/fonts/')) {
     event.respondWith(
-      caches.open(MEDIA_FONT_CACHE).then((cache) =>
-        cache.match(req).then(async (cached) => {
-          if (cached) return cached;
-          const res = await fetch(req);
-          if (res && res.status === 200) cache.put(req, res.clone());
-          return res;
-        })
-      )
+      caches.open(MEDIA_FONT_CACHE).then(async (cache) => {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        const res = await fetch(req);
+        if (res && res.status === 200 && res.type === 'basic') cache.put(req, res.clone());
+        return res;
+      })
     );
     return;
   }
@@ -227,38 +248,53 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Navigation: return the cached shell FIRST (instant open, even on
-  // slow 3G), then revalidate in the background and precache the new core
-  // if the build changed — the next open is current. Network-first only
-  // when nothing is cached yet (first visit) or for non-app documents.
+  // 3. Navigation: never cover an SSR page with the cached splash shell.
+  // - Exact-URL cached public HTML (a previously fetched SSR page) may be
+  //   served instantly and revalidated in the background.
+  // - On a cache miss, try the network first (short timeout) so the SSR
+  //   medicine/route page is what paints; cache successful public HTML by
+  //   exact URL for the next visit. Private/no-store HTML is never stored.
+  // - The cached shell is only the offline/slow fallback, and only the
+  //   home route may paint straight from it.
   if (req.mode === 'navigate') {
     const isAppRoute = !/\.(html|xml|txt|json|webmanifest)$/i.test(url.pathname) ||
       url.pathname.endsWith('/index.html');
+    const isHome = url.pathname === '/' || url.pathname.endsWith('/index.html');
+    const privateRoute = isPrivatePath(url.pathname);
     event.respondWith(
       (async () => {
         const cache = await caches.open(SHELL_CACHE);
         const cachedShell =
           (await cache.match('./index.html')) || (await cache.match('./'));
-        if (cachedShell && isAppRoute) {
+        const exactCached = !privateRoute && isAppRoute && !isHome
+          ? await cache.match(req.url, { ignoreSearch: true })
+          : null;
+        if (exactCached || (isHome && cachedShell)) {
           event.waitUntil(
             (async () => {
               try {
                 const fresh = await fetchWithTimeout(
-                  new Request('./index.html', { cache: 'no-store', credentials: 'same-origin' }),
+                  new Request(req.url, { cache: 'no-store', credentials: 'same-origin' }),
                   NAV_TIMEOUT_MS
                 );
-                if (!fresh || fresh.status !== 200 || fresh.type !== 'basic') return;
-                const freshText = await fresh.clone().text();
-                const cachedText = await cachedShell.clone().text();
-                if (freshText !== cachedText) {
-                  await cache.put('./index.html', fresh.clone());
-                  await cache.put('./', fresh.clone());
-                  await precacheLatestShellAndAssets();
+                if (isCacheablePublicHtml(fresh) && !privateRoute) {
+                  if (isHome) {
+                    const freshText = await fresh.clone().text();
+                    const cachedText = cachedShell ? await cachedShell.clone().text() : '';
+                    if (freshText !== cachedText) {
+                      await cache.put('./index.html', fresh.clone());
+                      await cache.put('./', fresh.clone());
+                      await precacheLatestShellAndAssets();
+                    }
+                  } else {
+                    await cache.put(req.url, fresh.clone());
+                    await trimCache(SHELL_CACHE, 60);
+                  }
                 }
-              } catch { /* offline/slow: cached shell already served */ }
+              } catch { /* offline/slow: cached page already served */ }
             })()
           );
-          return cachedShell;
+          return exactCached || cachedShell;
         }
         try {
           const fresh = await fetchWithTimeout(
@@ -266,15 +302,17 @@ self.addEventListener('fetch', (event) => {
             NAV_TIMEOUT_MS
           );
           if (fresh && fresh.status === 200 && fresh.type === 'basic') {
-            if (isAppRoute && (url.pathname === '/' || url.pathname.endsWith('/index.html'))) {
+            if (isAppRoute && isHome && isCacheablePublicHtml(fresh)) {
               const cached = await cache.match('./index.html');
               const changed = !cached || (await cached.text()) !== (await fresh.clone().text());
               await cache.put('./index.html', fresh.clone());
               await cache.put('./', fresh.clone());
               if (changed) event.waitUntil(precacheLatestShellAndAssets());
-            } else if (isAppRoute) {
-              // Deep link (e.g. SSR medicine page): never cache that document
-              // as the shell; refresh the real shell in the background.
+            } else if (isAppRoute && !privateRoute && isCacheablePublicHtml(fresh)) {
+              // SSR deep link: store by exact URL (never as the shell) so a
+              // repeat visit paints the real page, not the splash.
+              await cache.put(req.url, fresh.clone());
+              await trimCache(SHELL_CACHE, 60);
               event.waitUntil(precacheLatestShellAndAssets());
             }
             // A redirected response cannot be returned for a navigation request.
@@ -282,7 +320,7 @@ self.addEventListener('fetch', (event) => {
           }
           if (fresh) return fresh;
         } catch { /* offline/slow: fall through to latest cached shell */ }
-        return cachedShell || (await caches.match(OFFLINE_URL)) || Response.error();
+        return exactCached || cachedShell || (await caches.match(OFFLINE_URL)) || Response.error();
       })()
     );
     return;

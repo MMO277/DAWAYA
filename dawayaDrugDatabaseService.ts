@@ -31,92 +31,15 @@ import { emptyMedicine, Medicine, Source } from './types';
 import { norm } from './search';
 import { byUnitPrice, formatUnitPrice, unitPriceOf } from './alternativePricing';
 import { matchOfflineDatabase } from './offlineDatabase';
-
-export type DawayaTherapeuticCategory =
- | 'antibiotics'
- | 'anti_infectives'
- | 'analgesics_antipyretics'
- | 'respiratory_cold_allergy'
- | 'cardiovascular'
- | 'endocrine_diabetes'
- | 'gastrointestinal'
- | 'neurology_psychiatry'
- | 'vitamins_supplements'
- | 'dermatology_personal_care'
- | 'oncology_immunology'
- | 'ophthalmology_ent'
- | 'general_medicine';
-
-export const DAWAYA_CATEGORY_LABELS: Record<
- DawayaTherapeuticCategory,
- { ar: string; en: string; icon: string }
-> = {
- antibiotics: {
- ar: 'المضادات الحيوية ومضادات البكتيريا',
- en: 'Antibiotics & Antibacterials',
- icon: 'bacteria',
- },
- anti_infectives: {
- ar: 'مضادات الفيروسات والفطريات والطفيليات',
- en: 'Antivirals, Antifungals & Antiparasitics',
- icon: 'shieldCheck',
- },
- analgesics_antipyretics: {
- ar: 'المسكنات ومضادات الالتهاب وخافضات الحرارة',
- en: 'Analgesics, NSAIDs & Antipyretics',
- icon: 'thermometer',
- },
- respiratory_cold_allergy: {
- ar: 'أدوية البرد والكحة والجهاز التنفسي والحساسية',
- en: 'Cold, Cough, Respiratory & Allergy',
- icon: 'lungs',
- },
- cardiovascular: {
- ar: 'أدوية القلب والضغط والكوليسترول والسيولة',
- en: 'Cardiovascular, Blood Pressure & Statins',
- icon: 'heart',
- },
- endocrine_diabetes: {
- ar: 'أدوية السكري والغدد الصماء',
- en: 'Diabetes & Endocrine Medications',
- icon: 'activity',
- },
- gastrointestinal: {
- ar: 'أدوية الجهاز الهضمي والمعدة والقولون',
- en: 'Gastrointestinal & Acid Control',
- icon: '',
- },
- neurology_psychiatry: {
- ar: 'أدوية الأعصاب والطب النفسي والمخ',
- en: 'Neurology & Psychiatry',
- icon: 'brain',
- },
- vitamins_supplements: {
- ar: 'الفيتامينات والمكملات الغذائية والمعادن',
- en: 'Vitamins, Minerals & Supplements',
- icon: '',
- },
- dermatology_personal_care: {
- ar: 'الأدوية الجلدية وغسولات وكريمات البشرة',
- en: 'Dermatology, Facial Cleansers & Skincare',
- icon: '',
- },
- oncology_immunology: {
- ar: 'أدوية الأورام والمناعة',
- en: 'Oncology & Immunology',
- icon: 'flaskConical',
- },
- ophthalmology_ent: {
- ar: 'أدوية العيون والأنف والأذن',
- en: 'Ophthalmology & ENT',
- icon: 'eye',
- },
- general_medicine: {
- ar: 'تخصصات دوائية وطبية أخرى',
- en: 'Other Pharmaceutical Categories',
- icon: 'pill',
- },
-};
+import { DAWAYA_CATEGORY_LABELS, DawayaTherapeuticCategory } from './categoryLabels';
+export { DAWAYA_CATEGORY_LABELS } from './categoryLabels';
+export type { DawayaTherapeuticCategory } from './categoryLabels';
+export {
+  clearRecentlyViewedMedicines,
+  getRecentlyViewedMedicines,
+  recordRecentlyViewedMedicine,
+} from './recentMedicines';
+export type { RecentlyViewedMedItem } from './recentMedicines';
 
 export interface DawayaWarningFlags {
  highBloodPressure: boolean;
@@ -754,11 +677,53 @@ export async function ensureDawayaDatabaseLoaded(): Promise<DawayaCompactIndexIt
  return applyLoadedData(idbCached);
  }
 
- // 2) Otherwise fetch JSON once, pre-sort, and store in IndexedDB permanently
+ // 2) Otherwise stream the search index in 8 verified-first shards:
+ // shard 0 (~1.1MB) renders the list / first suggestions while the rest
+ // merge in behind it, instead of one 8.5MB JSON blocking first results.
+ // Any shard failure falls back to the monolith file (also the offline
+ // copy), so a build without generated shards still works.
  const baseUrl = import.meta.env?.BASE_URL || './';
- const indexUrl=`${baseUrl}data/dawaya_medicines_search_index.json`; const res = navigator.onLine ? await fetch(`${indexUrl}?v=20261220`) : (await matchOfflineDatabase(indexUrl)) || await fetch(`${indexUrl}?v=20261220`);
+ const fetchMonolith = async (): Promise<DawayaCompactIndexItem[]> => {
+ const indexUrl=`${baseUrl}data/dawaya_medicines_search_index.json`;
+ const res = navigator.onLine ? await fetch(indexUrl) : (await matchOfflineDatabase(indexUrl)) || await fetch(indexUrl);
  if (!res.ok) throw new Error(`HTTP ${res.status}`);
- const data = (await res.json()) as DawayaCompactIndexItem[];
+ return (await res.json()) as DawayaCompactIndexItem[];
+ };
+ let data: DawayaCompactIndexItem[] | null = null;
+ if (navigator.onLine) {
+ try {
+ const shardCount = 8;
+ const fetchShard = async (i: number): Promise<DawayaCompactIndexItem[]> => {
+ const res = await fetch(`${baseUrl}data/search-shards/index-${i}.json`);
+ if (!res.ok) throw new Error(`shard ${i} HTTP ${res.status}`);
+ return (await res.json()) as DawayaCompactIndexItem[];
+ };
+ const first = await fetchShard(0);
+ if (Array.isArray(first) && first.length > 100) {
+ // Progressive paint: head of the verified-first list is usable now.
+ globalIndexItems = first;
+ registerCataloguePrices(globalIndexItems);
+ rebuildFastMaps(globalIndexItems);
+ if (typeof window !== 'undefined') {
+ window.dispatchEvent(new CustomEvent(DAWAYA_DB_UPDATED_EVENT));
+ window.dispatchEvent(new CustomEvent('dawaya_db_updated'));
+ }
+ const rest: DawayaCompactIndexItem[][] = new Array(shardCount - 1);
+ let nextShard = 1;
+ const workers = Array.from({ length: 3 }, async () => {
+ while (nextShard < shardCount) {
+ const i = nextShard++;
+ rest[i - 1] = await fetchShard(i);
+ }
+ });
+ await Promise.all(workers);
+ data = [...first, ...rest.flat()];
+ }
+ } catch {
+ data = null; // fall through to the monolith below
+ }
+ }
+ if (!data) data = await fetchMonolith();
  const finalItems = applyLoadedData(data);
  writeIndexToIndexedDB(data);
  return finalItems;
@@ -2408,6 +2373,10 @@ export function countCatalogueRecords(items: DawayaCompactIndexItem[]): number {
  return count;
 }
 
+export function getLoadedIndexItemsSync(): DawayaCompactIndexItem[] {
+ return globalIndexItems;
+}
+
 export function useDawayaDrugDatabase(eagerLoad = true) {
  registerCataloguePrices(globalIndexItems);
  const [indexItems, setIndexItems] = useState<DawayaCompactIndexItem[]>(() => globalIndexItems);
@@ -2685,7 +2654,7 @@ export function startDawayaLivePriceSync(): void {
  const pullStaticDeltasAndRemoteFeed = async () => {
  try {
  const baseUrl = import.meta.env?.BASE_URL || './';
- const res = await fetch(`${baseUrl}data/dawaya_live_price_deltas.json?_t=${Math.floor(Date.now() / 300000)}`);
+ const res = await fetch(`${baseUrl}data/dawaya_live_price_deltas.json`);
  if (res.ok) {
  const manifest = await res.json();
  if (manifest && typeof manifest.priceOverrides === 'object') {
@@ -2727,49 +2696,6 @@ export function startDawayaLivePriceSync(): void {
  } catch { void pullStaticDeltasAndRemoteFeed(); }
 }
 
-
-export interface RecentlyViewedMedItem {
- id: string;
- nameAr: string;
- nameEn: string;
- priceEgp: number | null;
- activeIngredient: string;
- viewedAt: string;
-}
-
-const RECENTLY_VIEWED_MEDS_KEY = 'dawaya_recently_viewed_meds_v1';
-
-export function getRecentlyViewedMedicines(): RecentlyViewedMedItem[] {
- if (typeof window === 'undefined') return [];
- try {
- const raw = localStorage.getItem(RECENTLY_VIEWED_MEDS_KEY);
- if (!raw) return [];
- const parsed = JSON.parse(raw);
- return Array.isArray(parsed) ? parsed.slice(0, 6) : [];
- } catch {
- return [];
- }
-}
-
-export function recordRecentlyViewedMedicine(med: RecentlyViewedMedItem): void {
- if (typeof window === 'undefined'|| !med || !med.id) return;
- try {
- const prev = getRecentlyViewedMedicines().filter((x) => x.id !== med.id);
- const next = [med, ...prev].slice(0, 6);
- localStorage.setItem(RECENTLY_VIEWED_MEDS_KEY, JSON.stringify(next));
- } catch {
- /* ignore */
- }
-}
-
-export function clearRecentlyViewedMedicines(): void {
- if (typeof window === 'undefined') return;
- try {
- localStorage.removeItem(RECENTLY_VIEWED_MEDS_KEY);
- } catch {
- /* ignore */
- }
-}
 
 if (typeof window !== 'undefined') {
  rebuildFastMaps(globalIndexItems);
@@ -3462,6 +3388,7 @@ let globalImageMap: DawayaImageMapData | null = null;
 let globalSortedKeywords: Array<[string, string]> = [];
 let globalCloudDrugImages: Record<string, string> = {};
 let globalImageMapPromise: Promise<DawayaImageMapData> | null = null;
+let fullImageMapLoaded = false;
 let cloudImageSyncStarted = false;
 let customDrugImagesMemCache: Record<string, string> | null = null;
 let barcodeImageMemCache: Record<string, string> | null = null;
@@ -3566,13 +3493,14 @@ function startCloudDrugImagesSync(): void {
 
 export async function loadDawayaImageMap(): Promise<DawayaImageMapData> {
  startCloudDrugImagesSync();
- if (globalImageMap) return globalImageMap;
+ if (fullImageMapLoaded && globalImageMap) return globalImageMap;
  if (globalImageMapPromise) return globalImageMapPromise;
  globalImageMapPromise = (async () => {
  const applyImageMap = (data: DawayaImageMapData) => {
+ fullImageMapLoaded = true;
  globalImageMap = {
- byId: data.byId || {},
- byKeyword: data.byKeyword || {},
+ byId: { ...(globalImageMap?.byId || {}), ...(data.byId || {}) },
+ byKeyword: { ...(globalImageMap?.byKeyword || {}), ...(data.byKeyword || {}) },
  };
  globalSortedKeywords = Object.entries(globalImageMap.byKeyword).sort(
  (a, b) => b[0].length - a[0].length
@@ -3601,6 +3529,79 @@ export async function loadDawayaImageMap(): Promise<DawayaImageMapData> {
  return globalImageMap;
  })();
  return globalImageMapPromise;
+}
+
+const imageShardPromises = new Map<string, Promise<void>>();
+
+function fnv1a(text: string): number {
+ let hash = 0x811c9dc5;
+ for (let i = 0; i < text.length; i++) {
+ hash ^= text.charCodeAt(i);
+ hash = Math.imul(hash, 0x01000193) >>> 0;
+ }
+ return hash >>> 0;
+}
+
+function mergeImageShard(partial: Partial<DawayaImageMapData>): void {
+ if (!globalImageMap) globalImageMap = { byId: {}, byKeyword: {} };
+ Object.assign(globalImageMap.byId, partial.byId || {});
+ Object.assign(globalImageMap.byKeyword, partial.byKeyword || {});
+ globalSortedKeywords = Object.entries(globalImageMap.byKeyword).sort(
+ (a, b) => b[0].length - a[0].length
+ );
+ notifyDrugImagesUpdated();
+}
+
+async function fetchImageShard(name: string): Promise<boolean> {
+ const existing = imageShardPromises.get(name);
+ if (existing) {
+ await existing;
+ return true;
+ }
+ const promise = (async () => {
+ const baseUrl = import.meta.env?.BASE_URL || './';
+ const res = await fetch(`${baseUrl}data/image-shards/${name}.json`);
+ if (!res.ok) throw new Error(`image shard ${name} HTTP ${res.status}`);
+ mergeImageShard((await res.json()) as Partial<DawayaImageMapData>);
+ })();
+ imageShardPromises.set(name, promise);
+ try {
+ await promise;
+ return true;
+ } catch {
+ imageShardPromises.delete(name);
+ return false;
+ }
+}
+
+/**
+ * Per-medicine image lookup without the 3.1MB image map: fetch only the
+ * ~100-id bucket shard (~6-10KB) for this medicine, and only on an id
+ * miss the keyword shard for its first name token (~8-13KB). Falls back
+ * to the full map when shards are unavailable (older build / offline).
+ */
+export async function loadDawayaImageForMedicine(
+ medId?: string,
+ brandNameEn?: string
+): Promise<string | null> {
+ startCloudDrugImagesSync();
+ const cached = getCachedDrugImageUrl(medId, brandNameEn);
+ if (cached) return cached;
+ if (typeof navigator !== 'undefined' && !navigator.onLine) return null;
+ const match = medId ? /^eg-(\d+)$/.exec(medId) : null;
+ const bucket = match ? Math.floor((Number(match[1]) - 1) / 100) : 'other';
+ const idShardOk = await fetchImageShard(`id-${bucket}`);
+ if (!idShardOk) {
+ await loadDawayaImageMap();
+ return getCachedDrugImageUrl(medId, brandNameEn);
+ }
+ const afterId = getCachedDrugImageUrl(medId, brandNameEn);
+ if (afterId) return afterId;
+ const firstToken = (brandNameEn || '').trim().toLowerCase().split(/\s+/)[0] || '';
+ if (firstToken) {
+ await fetchImageShard(`kw-${fnv1a(firstToken) % 128}`);
+ }
+ return getCachedDrugImageUrl(medId, brandNameEn);
 }
 
 export async function compressDrugPhotoToDataUrl(file: File, maxDim = 420): Promise<string> {

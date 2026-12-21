@@ -16,7 +16,9 @@
  * hardware AlarmManager.setAlarmClock via window.AndroidAlarmBridge.
  */
 
-import { TreatmentSchedule } from './trackerData';
+import type { TreatmentSchedule } from './trackerData';
+import { isNativePlatform } from './nativePlatform';
+export { isNativePlatform } from './nativePlatform';
 
 export interface NativeAlarmSyncResult {
  isNative: boolean;
@@ -793,16 +795,6 @@ export function openNativeSystemClockAlarm(
  };
 }
 
-/**
- * Checks whether the app is currently running inside the native Android APK container.
- */
-export function isNativePlatform(): boolean {
- if (typeof window === 'undefined') return false;
- if (getAndroidAlarmBridge()) return true;
- // eslint-disable-next-line @typescript-eslint/no-explicit-any
- const cap = (window as any).Capacitor;
- return Boolean(cap && typeof cap.isNativePlatform === 'function'&& cap.isNativePlatform());
-}
 
 /**
  * Retrieves the Capacitor LocalNotifications plugin instance safely if available.

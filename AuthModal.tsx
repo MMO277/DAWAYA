@@ -20,7 +20,7 @@ import {
  SavedGoogleAccount,
 } from './authContext';
 import { useLang } from './i18n';
-import { configured, saveRuntimeFirebaseConfigFromText } from './firebase';
+import { configured, saveRuntimeFirebaseConfigFromText } from './firebaseConfig';
 
 /* ── Lamp intro helpers (UPDATE 49) ─────────────────────────────────────── */
 const LAMP_SEEN_KEY = 'aa_lamp_seen';

@@ -22,8 +22,9 @@ import Icon from './Icon';
 import { Link, NavLink, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { useLang, SUPPORTED_LANGS } from './i18n';
 import { Lang, localizeFallbackText, tr } from './types';
-import { useAuth, isPlatformAdminRole } from './authContext';
-import { useDawayaCommerce } from './dawayaCommerceStore';
+import { useAuth, isPlatformAdminRole, requestAuthClient } from './authContext';
+import { useCommerceShell } from './commerceShell';
+import { hasAuthSessionHint } from './firebaseConfig';
 import { UnslopIcon } from './UnslopIcons';
 import Disclaimer from './Disclaimer';
 import OfflineDatabaseControl from './OfflineDatabaseControl';
@@ -37,6 +38,18 @@ const AppUpdateManager = lazy(() => import("./AppUpdateManager"));
 const OnboardingTour = lazy(() => import("./OnboardingTour"));
 const GlobalPhoneAlarmOverlay = lazy(() => import('./SmartDoseAlarmCard').then((m) => ({ default: m.GlobalPhoneAlarmOverlay })));
 const LogoutModal = lazy(() => import('./LogoutModal'));
+const LayoutProfileBanners = lazy(() =>
+  import('./LayoutProfileBanners').then((m) => ({
+    default: function ProfileBanners() {
+      return (
+        <>
+          <m.SmartCrossClinicSafetyBanner />
+          <m.SmartWelcomeOnboardingBanner />
+        </>
+      );
+    },
+  })),
+);
 
 let hasEverUsedSecondaryDomTranslation = false;
 
@@ -248,213 +261,6 @@ function SmartOfflineStatusBanner({ lang }: { lang: string }) {
 }
 
 
-import { useSyncedHealthProfile } from './allergyData';
-import { useSyncedSchedules } from './trackerData';
-
-
-function SmartWelcomeOnboardingBanner() {
-  const { lang } = useLang();
-  const { config: siteVisibility, activeCampaign } = useWhoCampaignAndVisibility();
-  const isAr = lang === 'ar';
-  const { user } = useAuth();
-  const { profile } = useSyncedHealthProfile();
-  const [dismissed, setDismissed] = useState(false);
-
-  // Only show if user is signed in, has not set an occupation yet (or it is 'general'), and hasn't dismissed
-  if (!user || (profile?.occupation && profile.occupation !== 'general') || dismissed) {
-    return null;
-  }
-
-  const patientFirstName = user.displayName ? user.displayName.split(' ')[0] : (isAr ? 'يا فندم': 'there');
-
-  return (
-    <div
-      className="wrap"
-      style={{
-        marginTop: '10px',
-        marginBottom: '4px',
-        animation: 'fadeIn 0.25s ease',
-      }}
-    >
-      <div
-        style={{
-          background: 'linear-gradient(135deg, #064e3b 0%, #065f46 50%, #0f766e 100%)',
-          color: '#ffffff',
-          padding: '12px 18px',
-          borderRadius: '16px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '12px',
-          boxShadow: '0 8px 24px rgba(6, 78, 59, 0.35)',
-          border: '1.5px solid #34d399',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px'}}>
-          <span
-            style={{
-              width: '38px',
-              height: '38px',
-              borderRadius: '10px',
-              background: 'rgba(255, 255, 255, 0.14)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}
-          >
-            <svg width="20"height="20"viewBox="0 0 24 24"fill="none"stroke="#34d399"strokeWidth="2.2"strokeLinecap="round"strokeLinejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-          </span>
-          <div>
-            <strong style={{ fontSize: '0.95rem', display: 'block', color: '#ffffff', marginBottom: '2px'}}>
-              {isAr
-                ? `مرحباً ${patientFirstName} — استكمل إعداد ملف الأمان الدوائي`
-                : `Welcome ${patientFirstName} — Complete your medication safety profile`}
-            </strong>
-            <span style={{ fontSize: '0.82rem', color: '#d1fae5', lineHeight: 1.4, display: 'block'}}>
-              {isAr
-                ? 'حدد طبيعة عملك لتفعيل الفحص التلقائي للأدوية المؤثرة على اليقظة والقيادة والجهاز التنفسي.'
-                : 'Set your occupation to enable automated screening for alertness and workplace safety.'}
-            </span>
-          </div>
-        </div>
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center'}}>
-          <Link
-            to="/health-profile"
-            style={{
-              background: '#10b981',
-              color: '#ffffff',
-              border: '1px solid rgba(255, 255, 255, 0.4)',
-              fontWeight: 800,
-              fontSize: '0.85rem',
-              borderRadius: '999px',
-              padding: '7px 16px',
-              textDecoration: 'none',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-            }}
-          >
-            <span>{isAr ? 'تحديد المهنة': 'Set Occupation'}</span>
-          </Link>
-          <button
-            type="button"
-            onClick={() => setDismissed(true)}
-            style={{
-              background: 'rgba(255, 255, 255, 0.15)',
-              border: 'none',
-              color: '#ffffff',
-              cursor: 'pointer',
-              fontSize: '1rem',
-              width: '28px',
-              height: '28px',
-              borderRadius: '50%',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-            title={isAr ? 'إغلاق': 'Dismiss'}
-          >
-            
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function SmartCrossClinicSafetyBanner() {
-  const { lang } = useLang();
-  const isAr = lang === 'ar';
-  const { profile } = useSyncedHealthProfile();
-  const { schedules } = useSyncedSchedules();
-
-  // The safety engine pulls the whole drug catalog behind it, so it is imported only
-  // when this banner can actually appear (two or more medicines), never on first paint.
-  const [safetyResult, setSafetyResult] = useState<any>(null);
-  useEffect(() => {
-    let alive = true;
-    const rawMeds = [
-      ...(profile?.medications || []).map((m: any) => ({ id: m.id, rawName: m.drugName })),
-      ...(schedules || []).map((s: any) => ({ id: s.antibioticId || undefined, rawName: s.medicineName })),
-    ];
-    if (rawMeds.length < 2) {
-      setSafetyResult(null);
-      return () => {
-        alive = false;
-      };
-    }
-    void import('./medicationSafetyEngine')
-      .then((m) => {
-        if (!alive) return;
-        try {
-          void m.evaluateMedicationSafetyAsync({ medications: rawMeds, healthProfile: profile }).then((r) => { if (alive) setSafetyResult(r); }).catch(() => { if (alive) setSafetyResult(null); });
-        } catch (err) {
-          console.warn('Cross-clinic safety check silent fallback:', err);
-          setSafetyResult(null);
-        }
-      })
-      .catch(() => {
-        if (alive) setSafetyResult(null);
-      });
-    return () => {
-      alive = false;
-    };
-  }, [profile, schedules]);
-
-  if (!safetyResult || !Array.isArray(safetyResult.findings) || safetyResult.findings.length === 0) {
-    return null;
-  }
-
-  const topFinding = safetyResult.findings[0];
-  return (
-    <div
-      className="no-print"
-      style={{
-        background: 'linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%)',
-        color: '#ffffff',
-        padding: '10px 16px',
-        margin: '0 auto 12px',
-        maxWidth: '1200px',
-        borderRadius: '14px',
-        boxShadow: '0 6px 18px rgba(185, 28, 28, 0.25)',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '8px',
-        zIndex: 8900,
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <Icon name="circleAlert"size={22} />
-        <div style={{ fontSize: '0.88rem', fontWeight: 800 }}>
-          {isAr
-            ? `تنبيه تعارض دوائي ذكي بين أدويتك الحالية: ${topFinding?.title?.ar || topFinding?.title?.en || 'يرجى مراجعة الصيدلي'}`
-            : `Cross-Medication Interaction Alert: ${topFinding?.title?.en || 'Consult Pharmacist'}`}
-        </div>
-      </div>
-      <Link
-        to="/interactions"
-        style={{
-          background: '#ffffff',
-          color: '#991b1b',
-          fontWeight: 900,
-          padding: '5px 12px',
-          borderRadius: '10px',
-          textDecoration: 'none',
-          fontSize: '0.82rem',
-        }}
-      >
-        {isAr ? 'افحص التعارض فوراً ←': 'Review Interaction ←'}
-      </Link>
-    </div>
-  );
-}
-
 export default function Layout({ children }: { children: ReactNode }) {
   const [footerReady, setFooterReady] = useState(false);
   useEffect(() => {
@@ -543,6 +349,25 @@ export default function Layout({ children }: { children: ReactNode }) {
   }, []);
 
   const [idleOverlaysReady, setIdleOverlaysReady] = useState(false);
+  // Profile banners pull the health-profile/schedule modules; load them
+  // only when they can possibly show: a returning session or local
+  // profile/schedule data on this device. Anonymous first visits skip
+  // those chunks (and their Firestore SDK) entirely.
+  const [profileBannersWanted] = useState<boolean>(() => {
+    try {
+      if (hasAuthSessionHint()) return true;
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i) || '';
+        if (
+          key.startsWith('antibiotic_awareness_health_profile') ||
+          key.startsWith('antibiotic_treatment_tracker_schedules')
+        ) {
+          return true;
+        }
+      }
+    } catch { /* storage unavailable */ }
+    return false;
+  });
   const [chatReady, setChatReady] = useState(false);
   const [chatOpenIntent, setChatOpenIntent] = useState<'assistant' | 'sos' | null>(null);
   useEffect(() => {
@@ -556,8 +381,8 @@ export default function Layout({ children }: { children: ReactNode }) {
     // ChatWidget pulls the AI/safety/interaction chunks. It loads ONLY when
     // the user taps the assistant/SOS dock button (which dispatches these
     // events) — never on scroll, generic interaction, or an idle timer.
-    const openAssistant = () => { setChatOpenIntent('assistant'); setChatReady(true); };
-    const openSos = () => { setChatOpenIntent('sos'); setChatReady(true); };
+    const openAssistant = () => { requestAuthClient(); setChatOpenIntent('assistant'); setChatReady(true); };
+    const openSos = () => { requestAuthClient(); setChatOpenIntent('sos'); setChatReady(true); };
     window.addEventListener('dawaya:open-assistant', openAssistant);
     window.addEventListener('dawaya:open-sos', openSos);
     return () => {
@@ -584,7 +409,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const [openRibbonCatId, setOpenRibbonCatId] = useState<string | null>(null);
   const [openDrawerGroups, setOpenDrawerGroups] = useState<Record<string, boolean>>({});
   const authCtx = useAuth();
-  const { state: commerceState } = useDawayaCommerce();
+  const commerceShell = useCommerceShell();
   const user = authCtx.user;
   const role = authCtx.role;
   const openAuthModal = authCtx.openAuthModal;
@@ -2190,7 +2015,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
       {/* Page Content */}
       {/* Unslop Responsive Role & Cart Strip (Visible on Mobile & Desktop; hidden from regular customers when shopping is OFF) */}
-      {(commerceState.featureFlags.shoppingAndCartEnabled || Boolean(user && role && role !== 'customer'&& role !== 'user')) && (
+      {(commerceShell.shoppingAndCartEnabled || Boolean(user && role && role !== 'customer'&& role !== 'user')) && (
         <div
           className="dawaya-mobile-role-strip"
           dir={isAr ? 'rtl': 'ltr'}
@@ -2205,7 +2030,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             gap: '8px',
           }}
         >
-          {commerceState.featureFlags.shoppingAndCartEnabled && (
+          {commerceShell.shoppingAndCartEnabled && (
             <Link
               to="/shop"
               style={{
@@ -2225,7 +2050,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               <UnslopIcon name="cart"size={14} color="#16233A"/>
               <span>{isAr ? 'العربة والطلبات': 'Cart & Orders'}</span>
               <span style={{ background: '#F1F4F8', color: '#16233A', borderRadius: '6px', padding: '1px 7px', fontSize: '0.72rem'}}>
-                {commerceState.cart.reduce((sum, item) => sum + item.qty, 0)}
+                {commerceShell.cartCount}
               </span>
             </Link>
           )}
@@ -2237,7 +2062,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                   <span>{isAr ? 'وضع الصيدلية': 'Pharmacy'}</span>
                 </Link>
               )}
-              {commerceState.featureFlags.deliveryAndCourierEnabled && (role === 'owner'|| role === 'super_admin'|| role === 'admin'|| role === 'courier') && (
+              {commerceShell.deliveryAndCourierEnabled && (role === 'owner'|| role === 'super_admin'|| role === 'admin'|| role === 'courier') && (
                 <Link to="/courier"style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: '#00707D', color: '#FFFFFF', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none'}}>
                   <UnslopIcon name="truck"size={13} color="#FFFFFF"/>
                   <span>{isAr ? 'وضع المندوب': 'Courier'}</span>
@@ -2266,8 +2091,11 @@ export default function Layout({ children }: { children: ReactNode }) {
       )}
       <SmartOfflineStatusBanner lang={lang} />
       <OfflineDatabaseControl lang={lang} />
-      <SmartCrossClinicSafetyBanner />
-      <SmartWelcomeOnboardingBanner />
+      {idleOverlaysReady && profileBannersWanted && (
+        <Suspense fallback={null}>
+          <LayoutProfileBanners />
+        </Suspense>
+      )}
 
       {globalAppToast && (
         <div

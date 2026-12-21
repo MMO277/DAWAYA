@@ -6,7 +6,6 @@ import { useLocation } from 'react-router-dom';
 // and a declaration file is not valid JavaScript.)
 // @ts-ignore
 import { CANONICAL_OVERRIDES as RAW_CANONICAL_OVERRIDES, ROUTE_SEO as RAW_ROUTE_SEO, isKnownAppRoute, PRIVATE_PREFIXES as RAW_PRIVATE_PREFIXES } from './functions/_seo/routes.js';
-import { ensureDawayaDatabaseLoaded, findDawayaIndexItemSync } from './dawayaDrugDatabaseService';
 
 interface SeoEntry {
   title: string;
@@ -80,26 +79,13 @@ export default function RouteSeoManager() {
         `تعرف على السعر المحدث، المادة الفعالة، البدائل المتوفرة، دواعي الاستعمال، والتحذيرات لدواء ${slug} في مصر عبر منصة داويا.`,
         canonicalUrl,
       );
-      const medicineId = decodeURIComponent(pathname.slice('/medicine/'.length));
-      let alive = true;
-      ensureDawayaDatabaseLoaded()
-        .then(() => {
-          if (!alive) return;
-          const item = findDawayaIndexItemSync(medicineId);
-          const name = (item && (item.a || item.n)) || '';
-          if (!name) return;
-          applyMeta(
-            `سعر وبدائل ${name} في مصر | داويا`,
-            `سعر ${name} في مصر، المادة الفعالة، البدائل المتوفرة بنفس التركيز، دواعي الاستعمال والتحذيرات. أسعار الأدوية في مصر محدثة على منصة داويا.`,
-            canonicalUrl,
-          );
-        })
-        .catch(() => {
-          /* the slug-based title stays as the fallback */
-        });
-      return () => {
-        alive = false;
-      };
+      // No search-index download for a title: the SSR page already carries
+      // the real name for crawlers/first paint, and a client-side move
+      // keeps the slug-derived title until MedicinePage itself loads its
+      // shard and sets the exact name. Loading the 8.2MB index here (the
+      // old behaviour) taxed every medicine navigation.
+      return;
+
     }
 
     if (!isKnownAppRoute(pathname)) {
