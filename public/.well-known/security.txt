@@ -1,0 +1,5 @@
+Contact: mailto:support@dawaya.online
+Expires: 2027-12-21T00:00:00.000Z
+Preferred-Languages: ar, en
+Canonical: https://dawaya.online/.well-known/security.txt
+Policy: https://dawaya.online/privacy

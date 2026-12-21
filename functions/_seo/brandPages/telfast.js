@@ -125,27 +125,23 @@ export function brandGraph(editorial, family, canonical) {
 
   const variants = family.own.map((item) => {
     const price = formatPrice(item.p);
+    const props = [];
+    if (item.st) props.push({ '@type': 'PropertyValue', name: 'التركيز', value: item.st });
+    if (price) props.push({
+      '@type': 'PropertyValue',
+      name: 'السعر الاسترشادي المسجل (جنيه مصري)',
+      value: price,
+      description: item.upd
+        ? `سعر السوق المصري كما سجلته دوايا في ${formatDate(item.upd)}، وليس عرض بيع`
+        : 'سعر استرشادي، وليس عرض بيع',
+    });
     const node = {
-      '@type': 'Product',
+      // Drug, not Product/Offer: information only, commerce closed.
+      '@type': 'Drug',
       name: item.n,
-      category: 'Pharmacy',
-      additionalProperty: item.st
-        ? [{ '@type': 'PropertyValue', name: 'التركيز', value: item.st }]
-        : undefined,
+      additionalProperty: props.length ? props : undefined,
     };
     if (item.en) node.alternateName = item.en;
-    if (price) {
-      node.offers = {
-        '@type': 'Offer',
-        price,
-        priceCurrency: 'EGP',
-        url: canonical,
-        seller: { '@id': ORG_ID },
-        description: item.upd
-          ? `سعر السوق المصري كما سجلته دوايا في ${formatDate(item.upd)}`
-          : 'سعر السوق المصري',
-      };
-    }
     return node;
   });
 
