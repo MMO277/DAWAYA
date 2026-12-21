@@ -77,7 +77,7 @@ for (const href of ['/about', '/sources', '/report-error', '/privacy', '/terms',
 // --- routes, sitemap, internal links ---
 ok(read('App.tsx').includes('path="/report-error"'), 'report route registered');
 ok(read('functions/_seo/routes.js').includes("'/report-error'"), 'report route known to SEO function');
-ok(read('public/sitemap.xml').includes('https://dawaya.online/report-error'), 'report page in sitemap');
+ok(read('public/sitemap.xml').includes('<loc>https://dawaya.online/report-error</loc>'), 'report page in sitemap');
 ok(read('Layout.tsx').includes('to="/report-error"'), 'footer links report page');
 ok(read('MedicinePage.tsx').includes('/report-error?medicine='), 'medicine page links report form');
 ok(read('LegalPages.tsx').includes('to="/report-error"'), 'legal pages link report form');
