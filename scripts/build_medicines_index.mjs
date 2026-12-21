@@ -2,7 +2,7 @@
  * Builds a static, crawlable index of every medicine page.
  *
  * Why: a /medicine/<id> page links to only five other medicine URLs (itself and
- * its four alternatives), so the only route a crawler has into 26,572 pages is
+ * its four alternatives), so the only route a crawler has into 26,595 canonical pages is
  * the sitemap. This gives Google a real path: home -> /medicines-index -> one of
  * 27 listing pages -> every medicine page, all plain HTML with no JavaScript.
  *
@@ -119,7 +119,7 @@ async function main() {
     const title = `فهرس صفحات الأدوية — جزء ${pageNumber} من ${pageCount} (${first.ar} إلى ${last.ar}) | دوايا`;
     const description = `روابط مباشرة إلى ${rows.length} صفحة دواء في دوايا، من ${first.ar} إلى ${last.ar}، بالاسم والسعر.`;
     const body = `<h1>فهرس صفحات الأدوية — جزء ${pageNumber} من ${pageCount}</h1>
-<p class="lede">${escapeHtml(first.ar)} ← ${escapeHtml(last.ar)} · <span class="count">${rows.length} مستحضر في هذه الصفحة، ${total} في الفهرس كله</span></p>
+<p class="lede">${escapeHtml(first.ar)} ← ${escapeHtml(last.ar)} · <span class="count">${rows.length} صفحة في هذا الجزء، ${total} صفحة دواء وعناية بالبشرة في الفهرس كله</span></p>
 <ul>
 ${items}
 </ul>`;

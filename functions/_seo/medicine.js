@@ -69,12 +69,48 @@ async function readShard(env, origin, key) {
   return task;
 }
 
+const normStrength = (value) =>
+  String(value || '')
+    .toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/^(حسبالعبوة.*|as labeled.*)$/i, '');
+
 export async function findMedicine(env, origin, id) {
   const key = shardKey(id);
   if (!key) return null;
   const shard = await readShard(env, origin, key);
   if (!shard) return null;
-  return shard.get(id) || null;
+  const record = shard.get(id) || null;
+  if (!record || !Array.isArray(record.alt)) return record;
+  // Classify alternatives at read time from the alternatives' own
+  // records: exact = same non-empty strength, dosage form and route.
+  // Older shards carry no x/fm on alt entries (eg-2 tablets listed
+  // syrups under an exact-alternatives heading); annotating here fixes
+  // every page without regenerating 32 MB of shard data. Shards are
+  // cached, so this costs at most a few cached lookups.
+  await Promise.all(
+    record.alt.map(async (alt) => {
+      if (alt.x === 0 || alt.x === 1) return;
+      const otherKey = shardKey(alt.i);
+      const otherShard = otherKey ? await readShard(env, origin, otherKey) : null;
+      const other = otherShard ? otherShard.get(alt.i) : null;
+      if (!other) {
+        alt.x = 0;
+        return;
+      }
+      alt.fm = other.fmAr || other.fm || '';
+      alt.x =
+        normStrength(record.st) &&
+        normStrength(other.st) === normStrength(record.st) &&
+        record.fm &&
+        other.fm === record.fm &&
+        record.rt &&
+        other.rt === record.rt
+          ? 1
+          : 0;
+    }),
+  );
+  return record;
 }
 
 function formatPrice(value) {
@@ -296,19 +332,25 @@ export function medicineArticle(record, canonical) {
     )
     .join('');
 
-  const alternatives =
-    record.alt && record.alt.length
-      ? `<ul>${record.alt
-          .map(
-            (alt) =>
-              `<li><a href="/medicine/${encodeURIComponent(alt.i)}">${escapeHtml(
-                alt.n || alt.i,
-              )}</a>${alt.s ? ` — ${escapeHtml(alt.s)}` : ''}${
-                alt.p ? ` — ${escapeHtml(formatPrice(alt.p))} ج.م` : ''
-              }</li>`,
-          )
+  const altItem = (alt) =>
+    `<li><a href="/medicine/${encodeURIComponent(alt.i)}">${escapeHtml(
+      alt.n || alt.i,
+    )}</a>${alt.fm ? ` — ${escapeHtml(alt.fm)}` : ''}${
+      alt.s ? ` — ${escapeHtml(alt.s)}` : ''
+    }${alt.p ? ` — ${escapeHtml(formatPrice(alt.p))} ج.م` : ''}</li>`;
+  const exactAlternatives = (record.alt || []).filter((alt) => alt.x === 1);
+  const differentAlternatives = (record.alt || []).filter((alt) => alt.x !== 1);
+  const alternatives = `${
+    exactAlternatives.length
+      ? `<ul>${exactAlternatives.map(altItem).join('')}</ul>`
+      : `<p>لا يوجد بديل مطابق تمامًا مسجل لهذا المستحضر في المادة الفعالة والتركيز والشكل الدوائي وطريق الاستخدام حتى الآن — لا تستبدله من نفسك، واسأل الصيدلي.</p>`
+  }${
+    differentAlternatives.length
+      ? `<h3>نفس المادة الفعالة بتركيز أو شكل مختلف — ليست بديلًا تلقائيًا</h3><p>هذه المستحضرات تشترك في المادة الفعالة فقط؛ التركيز أو الشكل الدوائي مختلف، فلا تُستبدل دون ضبط الجرعة مع الطبيب أو الصيدلي.</p><ul>${differentAlternatives
+          .map(altItem)
           .join('')}</ul>`
-      : `<p>لا تسجل دوايا بدائل أخرى بنفس المادة الفعالة لهذا المستحضر حتى الآن.</p>`;
+      : ''
+  }`;
 
   const faqHtml = faq.length
     ? `<h2>أسئلة شائعة عن ${escapeHtml(name)}</h2>${faq
@@ -330,7 +372,7 @@ ${record.ind && !price ? `<p class="dw-ssr-lead">${escapeHtml(record.ind)}</p>` 
 ${record.ind ? `<h2>دواعي الاستعمال</h2><p>${escapeHtml(record.ind)}</p>` : ''}
 ${record.warn ? `<h2>التحذيرات</h2><p>${escapeHtml(record.warn)}</p>` : ''}
 ${!record.ing && !(record.act || []).length ? '<p class="dw-ssr-note">المادة الفعالة لهذا المستحضر غير مسجلة في السجل الذي استوردته دوايا. اسأل الصيدلي عن المادة الفعالة قبل الاستخدام.</p>' : ''}
-<h2>البدائل بنفس المادة الفعالة</h2>${alternatives}
+<h2>البدائل المطابقة بنفس المادة الفعالة والتركيز والشكل</h2>${alternatives}
 ${faqHtml}
 <p class="dw-ssr-note">هذه الصفحة معلومات دوائية من قاعدة بيانات دوايا، وليست وصفة ولا تشخيصًا. السعر المسجل هو سعر السوق المصري في تاريخ آخر تحديث، وقد يتغير في الصيدلية. استبدال الدواء أو تغيير الجرعة قرار الطبيب أو الصيدلي.</p>
 <div class="dw-ssr-links">

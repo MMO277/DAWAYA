@@ -1,7 +1,7 @@
 /**
  * DAWAYA | دوايا — Arabic OCR fuzzy matcher for medicine names read off a box.
  *
- * The catalogue holds 26,597 medicines. Reading the Arabic brand name off a printed
+ * The catalogue holds 26,572 medicines (26,597 search-index rows with skincare). Reading the Arabic brand name off a printed
  * box is never perfect: dots are lost, hamza forms change, ta marbuta and alef maqsura
  * come back as ه / ي, a letter is doubled or dropped, and the printed word is often
  * split across two lines. A single wrong letter must not lose the medicine.

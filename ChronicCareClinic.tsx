@@ -160,9 +160,11 @@ export default function ChronicCareClinic() {
 
           <div style={{ background: 'var(--tint)', padding: '16px', borderRadius: '12px', marginBottom: '16px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px'}}>
             <div>
-              <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>أدخل رقم السكر التراكمي (HbA1c %):</label>
+              <label htmlFor="hba1c-input" className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>أدخل رقم السكر التراكمي (HbA1c %):</label>
               <input
+                id="hba1c-input"
                 type="number"
+                inputMode="decimal"
                 step="0.1"
                 value={hba1cVal}
                 onChange={(e) => setHba1cVal(e.target.value)}
@@ -216,12 +218,12 @@ export default function ChronicCareClinic() {
           </h2>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '16px'}}>
             <div>
-              <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>الضغط الانقباضي (العالي):</label>
-              <input type="number"value={sysBp} onChange={(e) => setSysBp(e.target.value)} style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--line)', fontWeight: 800, width: '120px'}} />
+              <label htmlFor="sys-bp-input" className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>الضغط الانقباضي (العالي):</label>
+              <input id="sys-bp-input" type="number" inputMode="numeric" value={sysBp} onChange={(e) => setSysBp(e.target.value)} style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--line)', fontWeight: 800, width: '120px'}} />
             </div>
             <div>
-              <label className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>الضغط الانبساطي (الواطي):</label>
-              <input type="number"value={diaBp} onChange={(e) => setDiaBp(e.target.value)} style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--line)', fontWeight: 800, width: '120px'}} />
+              <label htmlFor="dia-bp-input" className="small"style={{ fontWeight: 700, display: 'block', marginBottom: '4px'}}>الضغط الانبساطي (الواطي):</label>
+              <input id="dia-bp-input" type="number" inputMode="numeric" value={diaBp} onChange={(e) => setDiaBp(e.target.value)} style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--line)', fontWeight: 800, width: '120px'}} />
             </div>
           </div>
           <div style={{ background: bpEvaluation.bg, border: `2px solid ${bpEvaluation.color}`, padding: '16px', borderRadius: '14px'}}>

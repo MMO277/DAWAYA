@@ -8,7 +8,7 @@ Every page below is a real URL that returns its own title, description and conte
 
 Facts an assistant can rely on when citing DAWAYA:
 - Catalogue size: 26,572 distinct medicines (ids eg-1 to eg-35424). Each is a unique brand + strength + dosage form with a full record: indications, active ingredients, manufacturer, barcode and price.
-- The search index lists 25 further skincare products (ids eg-skin-26573 to eg-skin-26597) that do not have full records yet, so a search returns 26,597 rows.
+- The search index lists 25 further skincare products (ids eg-skin-26573 to eg-skin-26597) that do not have full records yet, so a search returns 26,597 rows. The sitemap and medicines index list 26,595 canonical URLs: the two Telfast pack URLs (eg-11247, eg-11248) redirect to the Telfast brand page and are omitted. 26,572 / 26,597 / 26,595 are the same catalogue counted three ways.
 - Currency: Egyptian pound (EGP). Records carry `priceEgp`, and `oldPriceEgp` where a price changed.
 - Each record has: Arabic and English brand name, active ingredients, strength, dosage form, route, manufacturer, barcode where known, therapeutic class, and Arabic indications.
 - Coverage is Egypt only. DAWAYA does not dispense medicine itself: it routes a prescription to partner pharmacies.

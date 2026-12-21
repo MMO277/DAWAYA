@@ -3,7 +3,9 @@
 # description, canonical and content in the HTML the server returns:
 #   /                     home
 #   /medicines            the drug catalogue
-#   /medicine/<id>        one page per medicine, 26,572 of them
+#   /medicine/<id>        one page per medicine: 26,572 medicines + 25 skincare
+#                         = 26,597 records, 26,595 canonical URLs in the sitemap
+#                         (eg-11247/eg-11248 redirect to the Telfast brand page)
 #   /clinics, /pharmacies, /scan, /interactions, ...  the app's own pages
 #   /seo/<topic>/         standalone Arabic (and some English) articles
 # The app is a React SPA, so /assets/* and /data/* must stay open too: without

@@ -1526,20 +1526,12 @@ export default function Medicines() {
  <div
  key={item.i}
  className="dawaya-med-card-v3"
- role="button"
- tabIndex={0}
  style={{ cursor: 'pointer'}}
  onClick={(e) => {
  // A link inside the card already navigates; navigating here too
  // would put the same page in history twice, so one back looks dead.
  if ((e.target as HTMLElement).closest('a')) return;
  navigate(`/medicine/${item.i}`);
- }}
- onKeyDown={(e) => {
- if (e.key === 'Enter' || e.key === ' ') {
- e.preventDefault();
- navigate(`/medicine/${item.i}`);
- }
  }}
  >
  <div>
@@ -1548,6 +1540,7 @@ export default function Medicines() {
  <button
  type="button"
  className="dawaya-med-icon-btn"
+ aria-label={isAr ? `حفظ ${item.a || item.n} في ملفي الصحي` : `Save ${item.n || item.a} to my health profile`}
  title={isAr ? 'حفظ الدواء في ملفي الصحي': 'Save to my health profile'}
  onClick={() => handleAddMedicineToProfile(item.i, item.a, item.n, item.s)}
  >
@@ -1565,6 +1558,7 @@ export default function Medicines() {
  target="_blank"
  rel="noopener noreferrer"
  className="dawaya-med-icon-btn"
+ aria-label={isAr ? `مشاركة ${item.a || item.n} وسعره عبر واتساب` : `Share ${item.n || item.a} on WhatsApp`}
  title={isAr ? 'مشاركة الدواء وسعره عبر واتساب': 'Share on WhatsApp'}
  >
  <svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">
@@ -1579,6 +1573,7 @@ export default function Medicines() {
  <Link
  to={`/medicine/${item.i}`}
  className="dawaya-med-icon-btn"
+ aria-label={isAr ? `تفاصيل ${item.a || item.n} الكاملة والبدائل` : `Full details and alternatives for ${item.n || item.a}`}
  title={isAr ? 'تفاصيل الدواء الكاملة والبدائل': 'Full Medicine Details'}
  >
  <svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">

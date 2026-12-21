@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export interface DawayaDialogOptions {
   title?: string;
@@ -86,6 +86,7 @@ export function dawayaAlert(message: string, opts?: DawayaDialogOptions): Promis
 
 export default function DawayaDialogHost() {
   const [dialog, setDialog] = useState<ActiveDialogState | null>(currentDialog);
+  const panelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const listener: DialogListener = (next) => setDialog(next);
@@ -97,15 +98,35 @@ export default function DawayaDialogHost() {
 
   useEffect(() => {
     if (!dialog) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    // Destructive dialogs start on Cancel, never on the destructive action.
+    const panel = panelRef.current;
+    const buttons = panel
+      ? Array.from(panel.querySelectorAll<HTMLElement>('button:not([disabled])'))
+      : [];
+    (dialog.danger && buttons.length > 1 ? buttons[0] : buttons[buttons.length - 1])?.focus();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         closeCurrent(false);
       } else if (e.key === 'Enter'&& dialog.kind === 'alert') {
         closeCurrent(true);
+      } else if (e.key === 'Tab' && buttons.length) {
+        const firstEl = buttons[0];
+        const lastEl = buttons[buttons.length - 1];
+        if (e.shiftKey && document.activeElement === firstEl) {
+          e.preventDefault();
+          lastEl.focus();
+        } else if (!e.shiftKey && document.activeElement === lastEl) {
+          e.preventDefault();
+          firstEl.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      previouslyFocused?.focus?.();
+    };
   }, [dialog]);
 
   if (!dialog) return null;
@@ -116,6 +137,7 @@ export default function DawayaDialogHost() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="dawaya-dialog-title"
+      aria-describedby="dawaya-dialog-message"
       dir={isAr ? 'rtl': 'ltr'}
       onClick={(e) => {
         if (e.target === e.currentTarget) closeCurrent(false);
@@ -133,6 +155,7 @@ export default function DawayaDialogHost() {
       }}
     >
       <div
+        ref={panelRef}
         style={{
           width: '100%',
           maxWidth: '420px',
@@ -193,6 +216,7 @@ export default function DawayaDialogHost() {
 
         {/* Message Body */}
         <div
+          id="dawaya-dialog-message"
           style={{
             padding: '18px 20px',
             fontSize: '0.88rem',
@@ -236,7 +260,6 @@ export default function DawayaDialogHost() {
           )}
           <button
             type="button"
-            autoFocus
             onClick={() => closeCurrent(true)}
             style={{
               border: 'none',

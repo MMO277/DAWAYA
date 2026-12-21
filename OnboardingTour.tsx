@@ -1,6 +1,6 @@
 import { glyphName } from './medicalGlyph';
 import Icon from './Icon';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useLang } from './i18n';
 import { useAuth } from './authContext';
@@ -135,6 +135,8 @@ export default function OnboardingTour() {
  const isAr = lang === 'ar';
 
  const [isOpen, setIsOpen] = useState(false);
+ const cardRef = useRef<HTMLDivElement | null>(null);
+ const previouslyFocusedRef = useRef<HTMLElement | null>(null);
  const [stepIdx, setStepIdx] = useState(0);
  const [rect, setRect] = useState<TargetRect | null>(null);
  const [viewport, setViewport] = useState(() => ({
@@ -267,6 +269,36 @@ export default function OnboardingTour() {
  return () => window.removeEventListener('keydown', onKey);
  }, [isOpen, isAr, completeAndClose, handleNext, handlePrev]);
 
+ // Move focus into the dialog on open, keep Tab inside it, and return
+ // focus to whatever had it before (audit: focus was never moved in).
+ useEffect(() => {
+ if (!isOpen) return;
+ previouslyFocusedRef.current = document.activeElement as HTMLElement | null;
+ const card = cardRef.current;
+ card?.focus();
+ const onTab = (e: KeyboardEvent) => {
+ if (e.key !== 'Tab' || !card) return;
+ const focusable = Array.from(
+ card.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled])')
+ );
+ if (!focusable.length) return;
+ const firstEl = focusable[0];
+ const lastEl = focusable[focusable.length - 1];
+ if (e.shiftKey && document.activeElement === firstEl) {
+ e.preventDefault();
+ lastEl.focus();
+ } else if (!e.shiftKey && document.activeElement === lastEl) {
+ e.preventDefault();
+ firstEl.focus();
+ }
+ };
+ window.addEventListener('keydown', onTab);
+ return () => {
+ window.removeEventListener('keydown', onTab);
+ previouslyFocusedRef.current?.focus?.();
+ };
+ }, [isOpen]);
+
  if (!isOpen) return null;
 
  const pad = 8;
@@ -324,7 +356,8 @@ export default function OnboardingTour() {
  <div
  role="dialog"
  aria-modal="true"
- aria-label={isAr ? 'إرشاد سريع بالسبوتلايت في دوايا': 'DAWAYA Interactive Spotlight Guide'}
+ aria-labelledby="dawaya-onboarding-title"
+ aria-describedby="dawaya-onboarding-desc"
  dir={isAr ? 'rtl': 'ltr'}
  style={{
  position: 'fixed',
@@ -379,6 +412,8 @@ export default function OnboardingTour() {
  {/* Floating Coachmark Tooltip Card */}
  <div
  key={stepIdx}
+ ref={cardRef}
+ tabIndex={-1}
  style={{
  ...cardStyle,
  background: 'linear-gradient(155deg, #0f172a 0%, #1e293b 100%)',
@@ -454,10 +489,10 @@ export default function OnboardingTour() {
  </div>
 
  {/* Title & Description */}
- <h3 style={{ margin: '0 0 6px', fontSize: '1.03rem', fontWeight: 900, color: '#ffffff', lineHeight: 1.4 }}>
+ <h3 id="dawaya-onboarding-title" style={{ margin: '0 0 6px', fontSize: '1.03rem', fontWeight: 900, color: '#ffffff', lineHeight: 1.4 }}>
  {isAr ? currentStep.titleAr : currentStep.titleEn}
  </h3>
- <p style={{ margin: '0 0 10px', fontSize: '0.84rem', color: '#cbd5e1', lineHeight: 1.6 }}>
+ <p id="dawaya-onboarding-desc" style={{ margin: '0 0 10px', fontSize: '0.84rem', color: '#cbd5e1', lineHeight: 1.6 }}>
  {isAr ? currentStep.descAr : currentStep.descEn}
  </p>
 
@@ -483,19 +518,30 @@ export default function OnboardingTour() {
  <button
  key={idx}
  type="button"
- aria-label={`Step ${idx + 1}`}
+ aria-label={isAr ? `الخطوة ${idx + 1}` : `Step ${idx + 1}`}
+ aria-current={idx === stepIdx ? 'step' : undefined}
  onClick={() => setStepIdx(idx)}
  style={{
- width: idx === stepIdx ? '22px': '7px',
- height: '7px',
- borderRadius: '999px',
+ width: '44px',
+ height: '44px',
+ minHeight: '44px',
  border: 'none',
  padding: 0,
  cursor: 'pointer',
+ background: 'transparent',
+ display: 'inline-flex',
+ alignItems: 'center',
+ justifyContent: 'center',
+ }}
+ >
+ <span aria-hidden="true" style={{
+ width: idx === stepIdx ? '22px': '7px',
+ height: '7px',
+ borderRadius: '999px',
  background: idx === stepIdx ? currentStep.accentColor : 'rgba(148, 163, 184, 0.4)',
  transition: 'width 0.2s ease, background 0.2s ease',
- }}
- />
+ }} />
+ </button>
  ))}
  </div>
 

@@ -252,14 +252,31 @@ for (const record of byId.values()) {
   }
 
   const ingredientKey = ingredientSetKey(record);
+  // Exact equivalent = same ingredient set AND same non-empty strength,
+  // dosage form and route (same rule as the app classifier). Everything
+  // else is same-ingredient-different-form/strength and must never be
+  // presented under an exact-alternatives heading (eg-2 tablets listed
+  // syrups that way). Exact matches sort first.
+  const normStrength = (value) =>
+    String(value || '').toLowerCase().replace(/\s+/g, '').replace(/^(حسبالعبوة.*|as labeled.*)$/i, '');
+  const isExact = (other) =>
+    Boolean(normStrength(record.strength)) &&
+    normStrength(other.strength) === normStrength(record.strength) &&
+    Boolean(record.dosageForm) &&
+    other.dosageForm === record.dosageForm &&
+    Boolean(record.route) &&
+    other.route === record.route;
   const alternatives = (ingredientKey ? byIngredient.get(ingredientKey) || [] : [])
     .filter((other) => other.id !== record.id && other.priceEgp > 0)
+    .sort((a, b) => Number(isExact(b)) - Number(isExact(a)))
     .slice(0, ALTERNATIVES_MAX)
     .map((other) => ({
       i: other.id,
       n: String(other.brandNameAr || other.brandNameEn || '').trim(),
       s: String(other.strength || '').trim(),
       p: other.priceEgp,
+      fm: FORM_AR[other.dosageForm] || String(other.dosageForm || '').trim(),
+      x: isExact(other) ? 1 : 0,
     }));
 
   const entry = {

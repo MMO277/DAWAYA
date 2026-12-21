@@ -15,6 +15,16 @@
  */
 export const CATALOGUE_MEDICINE_COUNT = 26572;
 export const CATALOGUE_MEDICINE_COUNT_LABEL = '26,572';
+/** Search-index rows: 26,572 medicines + 25 skincare rows. */
+export const CATALOGUE_INDEX_ROW_COUNT = 26597;
+/**
+ * Canonical medicine-page URLs in the sitemap / medicines index:
+ * 26,597 rows minus eg-11247/eg-11248, whose pack URLs redirect to the
+ * Telfast brand page. 26,572 (medicines) / 26,597 (index rows) /
+ * 26,595 (canonical pages) are three views of the same catalogue —
+ * never quote one where another is meant.
+ */
+export const CATALOGUE_CANONICAL_PAGE_COUNT = 26595;
 /** verifiedBarcodesCount in the import report. */
 export const CATALOGUE_BARCODE_COUNT = 10527;
 export const CATALOGUE_BARCODE_COUNT_LABEL = '10,527';
