@@ -4,7 +4,7 @@ import type { IconName } from './Icon';
 const MAP: Record<string, IconName> = {
   '🫀': 'heart', '❤': 'heart', '❤️': 'heart', '💓': 'heart', '💗': 'heart', '🩷': 'heart',
   '🫁': 'lungs', '🌬': 'lungs', '💨': 'lungs',
-  '🦴': 'bone', '🫘': 'kidney',  '🩺': 'stethoscope', '🧠': 'brain', '🦷': 'tooth',
+  '🦴': 'bone', '🫘': 'activity',  '🩺': 'stethoscope', '🧠': 'brain', '🦷': 'tooth',
   '👁': 'eye', '👀': 'eye', '👂': 'ear', '👃': 'ear', '🦠': 'bacteria', '🧫': 'bacteria',
   '🦋': 'cell', '🧬': 'cell', '⚗': 'flaskConical', '🧪': 'flaskConical', '🔬': 'flaskConical',
   '💊': 'pill', '💉': 'syringe', '🩸': 'activity', '🌡': 'thermometer', '🥣': 'pill',
