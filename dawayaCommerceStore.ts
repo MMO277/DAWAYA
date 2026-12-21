@@ -10,7 +10,9 @@ import {
   documentId,
   getDoc,
   getDocs,
+  limit,
   onSnapshot,
+  orderBy,
   query,
   runTransaction,
   setDoc,
@@ -19,6 +21,17 @@ import {
 } from 'firebase/firestore';
 import { auth, db, configured } from './firebase';
 import { DeltaDoc, pullCommerceDeltas } from './commerceDeltaSync';
+import {
+  ACTIVE_RX_STATUSES,
+  ORDER_ACTIVE_LISTENER_LIMIT,
+  ORDER_RECENT_LISTENER_LIMIT,
+  RX_ACTIVE_LISTENER_LIMIT,
+  RX_RECENT_LISTENER_LIMIT,
+  isMissingIndexError,
+  listenerWindowCutoff,
+  shouldRunPeriodicSync,
+  unionListenerDocs,
+} from './listenerBounds';
 import {
   AcceptanceLineDecision,
   AcceptanceMode,
@@ -612,6 +625,8 @@ let memoryState: DawayaCommerceState | null = null;
 const listeners = new Set<() => void>();
 let realtimeUnsubscribers: Unsubscribe[] = [];
 let realtimeStarted = false;
+/** Screens currently holding realtime sync; the last one out tears it down. */
+let realtimeRefCount = 0;
 
 function persistLocalCache(st: DawayaCommerceState) {
   if (typeof window !== 'undefined') {
@@ -619,7 +634,13 @@ function persistLocalCache(st: DawayaCommerceState) {
       // P0-2: staff bindings (names/emails/pharmacy ids) never persist in the
       // device cache. They are re-read from commerceStaffRoles after sign-in,
       // scoped by Firestore rules to the person themselves or an admin.
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...st, roleBindings: [] }));
+      // Orders, Rx threads and order contacts are private conversations
+      // (chat, prescription, phone/address): same rule, never persisted.
+      // The bounded scoped listeners repopulate them after sign-in.
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ ...st, roleBindings: [], orders: [], rxThreads: [], orderContacts: {} })
+      );
     } catch {
       /* ignore quota errors */
     }
@@ -654,6 +675,10 @@ export function getCommerceState(): DawayaCommerceState {
           // P0-2: never resurrect staff bindings from an old device cache
           // (it may hold the full legacy list). Secure listeners repopulate.
           roleBindings: [],
+          // Same for private orders/Rx/contacts an older build persisted.
+          orders: [],
+          rxThreads: [],
+          orderContacts: {},
           salesSettings: { ...DEFAULT_SALES_SETTINGS, ...(parsed.salesSettings || {}) },
         };
         // An empty or missing collection is a valid state: never leave a list as
@@ -1233,6 +1258,52 @@ const DELTA_LAST_SYNC_KEY = 'dawaya_commerce_delta_v1';
 const DELTA_INTERVAL_MS = 90 * 1000;
 let deltaTimer: ReturnType<typeof setInterval> | null = null;
 let deltaInFlight = false;
+let deltaSyncWanted = false;
+
+function tabIsVisible(): boolean {
+  return typeof document === 'undefined' || shouldRunPeriodicSync(document.visibilityState);
+}
+
+function onDeltaFocusOrVisible(): void {
+  // Coming back to the tab is the moment a catch-up pull is worth its reads;
+  // while hidden, periodic sync stays completely stopped (no timer, no pull).
+  if (deltaSyncWanted && tabIsVisible()) {
+    startDeltaTimer();
+    void pullCommerceDeltaNow();
+  }
+}
+
+function onDeltaVisibilityChange(): void {
+  if (!tabIsVisible()) {
+    stopDeltaTimer();
+    return;
+  }
+  onDeltaFocusOrVisible();
+}
+
+function startDeltaTimer(): void {
+  if (deltaTimer || typeof window === 'undefined' || !tabIsVisible()) return;
+  deltaTimer = setInterval(() => {
+    if (tabIsVisible()) void pullCommerceDeltaNow();
+  }, DELTA_INTERVAL_MS);
+}
+
+function stopDeltaTimer(): void {
+  if (deltaTimer) clearInterval(deltaTimer);
+  deltaTimer = null;
+}
+
+/** Stops the periodic commerce delta sync and removes its tab listeners. */
+function stopCommerceDeltaSync(): void {
+  deltaSyncWanted = false;
+  stopDeltaTimer();
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('focus', onDeltaFocusOrVisible);
+  }
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('visibilitychange', onDeltaVisibilityChange);
+  }
+}
 
 function readDeltaLastSync(): number {
   try {
@@ -1374,7 +1445,9 @@ async function fetchDeltaSince(collectionName: string, sinceMs: number): Promise
 
 /** Pulls everything that changed since this device last synced. */
 export async function pullCommerceDeltaNow(): Promise<void> {
-  if (!configured || !db || deltaInFlight) return;
+  // A hidden tab must not spend Firestore reads; the visibilitychange
+  // handler pulls once when the user actually returns to the tab.
+  if (!configured || !db || deltaInFlight || !tabIsVisible()) return;
   deltaInFlight = true;
   try {
     await pullCommerceDeltas([COL_PHARMACIES, COL_PROMOS, COL_WAREHOUSES, COL_WAREHOUSE_ORDERS], {
@@ -1393,26 +1466,30 @@ export async function pullCommerceDeltaNow(): Promise<void> {
 
 function scheduleCommerceDeltaPull(delayMs: number): void {
   if (typeof window === 'undefined') return;
-  window.setTimeout(() => {
-    void pullCommerceDeltaNow();
-  }, delayMs);
-  if (!deltaTimer) {
-    deltaTimer = setInterval(() => {
-      void pullCommerceDeltaNow();
-    }, DELTA_INTERVAL_MS);
+  const firstStart = !deltaSyncWanted;
+  deltaSyncWanted = true;
+  if (firstStart) {
     try {
-      window.addEventListener('focus', () => {
-        void pullCommerceDeltaNow();
-      });
+      window.addEventListener('focus', onDeltaFocusOrVisible);
+      document.addEventListener('visibilitychange', onDeltaVisibilityChange);
     } catch {
       /* ignore */
     }
   }
+  window.setTimeout(() => {
+    if (deltaSyncWanted) void pullCommerceDeltaNow();
+  }, delayMs);
+  startDeltaTimer();
 }
 
 export function startCommerceRealtimeSync(): void {
   startCustomerDeliveryProfileSync();
-  if (realtimeStarted || !configured || !db) return;
+  if (!configured || !db) return;
+  // Refcounted: every start must be balanced by a stop (useDawayaCommerce
+  // does this on unmount), so leaving the last commerce screen stops the
+  // listeners and the periodic delta sync instead of running them forever.
+  realtimeRefCount += 1;
+  if (realtimeStarted) return;
   realtimeStarted = true;
 
   // Staff bindings (P0-2): one document per person in commerceStaffRoles,
@@ -1433,7 +1510,7 @@ export function startCommerceRealtimeSync(): void {
         role: (b.role || 'pharmacy_owner') as PharmacyRoleBinding['role'],
       };
     };
-    auth?.onAuthStateChanged?.((user) => {
+    const unsubAuth = auth?.onAuthStateChanged?.((user) => {
       unsubMine?.();
       unsubAll?.();
       unsubMine = null;
@@ -1469,10 +1546,12 @@ export function startCommerceRealtimeSync(): void {
             const docRole = String((roleSnap?.data() as any)?.role || '').trim().toLowerCase();
             isAdminUser = ['admin', 'super_admin', 'owner'].includes(docRole);
           }
-          if (!isAdminUser || auth?.currentUser?.uid !== user.uid) return;
+          if (!isAdminUser || auth?.currentUser?.uid !== user.uid || !realtimeStarted) return;
           adminListActive = true;
           unsubAll = onSnapshot(
-            collection(db, COL_STAFF_ROLES),
+            // Safety cap only: staff bindings are one doc per person, and an
+            // unbounded list listener would re-read every binding on change.
+            query(collection(db, COL_STAFF_ROLES), limit(1000)),
             (snap) => {
               const bindings: PharmacyRoleBinding[] = [];
               snap.forEach((d) => {
@@ -1485,6 +1564,14 @@ export function startCommerceRealtimeSync(): void {
           );
         } catch { /* own-binding listener above still applies */ }
       })();
+    });
+    realtimeUnsubscribers.push(() => {
+      try { unsubAuth?.(); } catch { /* ignore */ }
+      try { unsubMine?.(); } catch { /* ignore */ }
+      try { unsubAll?.(); } catch { /* ignore */ }
+      unsubMine = null;
+      unsubAll = null;
+      adminListActive = false;
     });
   } catch {}
 
@@ -1513,13 +1600,17 @@ export function startCommerceRealtimeSync(): void {
     // Firestore bills per document returned, so a pull that finds nothing is free.
     scheduleCommerceDeltaPull(0);
 
-    realtimeUnsubscribers = [u1];
+    realtimeUnsubscribers.push(u1);
   } catch {
     /* keep local state if Firestore is offline */
   }
 }
 
 export function stopCommerceRealtimeSync(): void {
+  realtimeRefCount = Math.max(0, realtimeRefCount - 1);
+  if (realtimeRefCount > 0) return; // another commerce screen is still open
+  realtimeStarted = false;
+  stopCommerceDeltaSync();
   realtimeUnsubscribers.forEach((u) => {
     try {
       u();
@@ -1528,7 +1619,6 @@ export function stopCommerceRealtimeSync(): void {
     }
   });
   realtimeUnsubscribers = [];
-  realtimeStarted = false;
 }
 
 export async function hydrateCommerceFlagsFromCloud(): Promise<void> {
@@ -1672,6 +1762,9 @@ export function useDawayaCommerce(options?: { syncCloud?: boolean }) {
     listeners.add(onChange);
     return () => {
       listeners.delete(onChange);
+      // Unmounting the last cloud-synced screen stops the periodic delta
+      // sync and the config/staff listeners (refcounted in the store).
+      if (syncCloud) stopCommerceRealtimeSync();
     };
   }, [syncCloud]);
 
@@ -2174,9 +2267,24 @@ export function isValidEgyptianMobile(phone: string): boolean {
 
 
 /**
- * Subscribes to commerceOrders & commerceRxThreads using Firestore-rule-compliant queries
- * so both Pharmacy Owners (filtered by pharmacyId) and Customers (filtered by patientUid)
- * receive real-time orders and Rx threads without hitting permission-denied.
+ * Subscribes to commerceOrders & commerceRxThreads using Firestore-rule-compliant,
+ * bounded queries so Pharmacy Owners (filtered by pharmacyId) and Customers
+ * (filtered by patientUid) receive real-time orders and Rx threads without
+ * hitting permission-denied — and without reading their whole history.
+ *
+ * Bounds (see listenerBounds.ts): per scope, one listener for everything
+ * still active (status in ACTIVE_*, capped) plus one for the recent
+ * 180-day window (updatedAt >= cutoff, newest first, capped). The recent
+ * query needs the composite indexes in firestore.indexes.json; until they
+ * are deployed it falls back once to a capped scope-only query so screens
+ * never go blank, and the window bound applies once the index exists.
+ *
+ * Privacy: owner/admin deliberately get NO whole-collection listener. The
+ * order document carries the private chat and the Rx thread carries the
+ * messages + prescription image; rules deny admin reads of both, and the
+ * client must not even ask. An admin who is also a patient or is bound to
+ * a pharmacy receives exactly those scoped listeners, nothing wider. A
+ * platform-wide admin view needs a server-side redacted summary, not this.
  */
 export function subscribeScopedCommerceOrdersAndRx(opts: {
   uid?: string | null;
@@ -2187,36 +2295,55 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
   const { uid, role, pharmacyId } = opts;
   if (!uid) return () => {};
 
-  const isAdmin = role === 'owner'|| role === 'super_admin'|| role === 'admin';
   const unsubs: Unsubscribe[] = [];
+  let disposed = false;
+  const cutoff = listenerWindowCutoff(Date.now());
 
-  const mergeOrders = (incoming: DawayaCommerceOrder[], removedIds: string[] = []) => {
+  type Scope = { field: 'patientUid' | 'pharmacyId' | 'courierUid'; value: string };
+  const orderScopes: Scope[] = [{ field: 'patientUid', value: uid }];
+  const rxScopes: Scope[] = [{ field: 'patientUid', value: uid }];
+  if (pharmacyId) {
+    orderScopes.push({ field: 'pharmacyId', value: pharmacyId });
+    rxScopes.push({ field: 'pharmacyId', value: pharmacyId });
+  }
+  // Courier: rules scope a courier to `courierUid` (the courier's own login),
+  // while `courierId` is the pharmacy's internal record id.
+  if (role === 'courier') orderScopes.push({ field: 'courierUid', value: uid });
+
+  // Per-query membership sets. A doc leaving one query (delivered -> leaves
+  // the active set) must survive while another query still holds it, so
+  // removal is decided by the union, never by one query's docChanges.
+  const orderSets = new Map<string, Map<string, DawayaCommerceOrder>>();
+  const rxSets = new Map<string, Map<string, RxQuoteThread>>();
+  let prevOrderIds = new Set<string>();
+  let prevRxIds = new Set<string>();
+
+  const publishOrders = () => {
+    const union = unionListenerDocs(orderSets.values());
+    const unionIds = new Set(union.map((o) => o.id));
+    const departed = [...prevOrderIds].filter((id) => !unionIds.has(id));
+    prevOrderIds = unionIds;
     applyRemotePatch((prev) => {
       const byId = new Map(prev.orders.map((o) => [o.id, o]));
-      // A document deleted on the server must disappear locally too. Only ids that
-      // Firestore itself reported as removed in a non-cached snapshot are dropped,
-      // so a partial or failed read can never wipe the cache.
-      for (const rid of removedIds) {
-        if (rid) byId.delete(rid);
-      }
-      for (const ord of incoming) {
-        if (ord && ord.id) byId.set(ord.id, ord);
-      }
+      for (const id of departed) byId.delete(id);
+      for (const ord of union) byId.set(ord.id, ord);
       const merged = Array.from(byId.values()).sort(
         (a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0)
       );
       return { ...prev, orders: merged };
     });
-    // Raise the customer's alert for every status change this device just received.
     detectOrderStatusAlerts(getCommerceState().orders, uid);
   };
 
-  const mergeRx = (incoming: RxQuoteThread[]) => {
+  const publishRx = () => {
+    const union = unionListenerDocs(rxSets.values());
+    const unionIds = new Set(union.map((r) => r.id));
+    const departed = [...prevRxIds].filter((id) => !unionIds.has(id));
+    prevRxIds = unionIds;
     applyRemotePatch((prev) => {
       const byId = new Map(prev.rxThreads.map((r) => [r.id, r]));
-      for (const th of incoming) {
-        if (th && th.id) byId.set(th.id, th);
-      }
+      for (const id of departed) byId.delete(id);
+      for (const th of union) byId.set(th.id, th);
       const merged = Array.from(byId.values()).sort(
         (a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0)
       );
@@ -2224,78 +2351,113 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
     });
   };
 
-  const attachOrderQuery = (qRef: any) => {
+  const attach = <T extends { id: string }>(
+    key: string,
+    qRef: any,
+    sets: Map<string, Map<string, T>>,
+    publish: () => void,
+    fallbackQuery?: () => any
+  ) => {
+    if (disposed) return;
     try {
       const u = onSnapshot(
         qRef,
         (snap: any) => {
-          const list: DawayaCommerceOrder[] = [];
+          if (disposed) return;
+          const set = new Map<string, T>();
           snap.forEach((dSnap: any) => {
-            const d = dSnap.data() as DawayaCommerceOrder;
-            if (d) list.push({ ...d, id: d.id || dSnap.id });
+            const d = dSnap.data() as T;
+            if (d) set.set(d.id || dSnap.id, { ...d, id: d.id || dSnap.id });
           });
-          const removedIds: string[] = [];
-          try {
-            const fromCache = Boolean(snap?.metadata?.fromCache);
-            if (!fromCache && typeof snap.docChanges === 'function') {
-              for (const ch of snap.docChanges()) {
-                if (ch && ch.type === 'removed'&& ch.doc?.id) removedIds.push(ch.doc.id);
-              }
-            }
-          } catch {
-            /* ignore change metadata errors */
+          sets.set(key, set);
+          publish();
+        },
+        (error: unknown) => {
+          // Only the not-yet-deployed composite index may fall back, and
+          // only to a capped query in the SAME scope. Permission errors
+          // stay denied: privacy is never widened to make a screen work.
+          if (!disposed && fallbackQuery && isMissingIndexError(error)) {
+            attach(key, fallbackQuery(), sets, publish);
           }
-          mergeOrders(list, removedIds);
-        },
-        () => {}
+        }
       );
       unsubs.push(u);
     } catch {}
   };
 
-  const attachRxQuery = (qRef: any) => {
-    try {
-      const u = onSnapshot(
-        qRef,
-        (snap: any) => {
-          const list: RxQuoteThread[] = [];
-          snap.forEach((dSnap: any) => {
-            const d = dSnap.data() as RxQuoteThread;
-            if (d) list.push({ ...d, id: d.id || dSnap.id });
-          });
-          mergeRx(list);
-        },
-        () => {}
-      );
-      unsubs.push(u);
-    } catch {}
-  };
+  for (const scope of orderScopes) {
+    const col = collection(db, COL_ORDERS);
+    attach<DawayaCommerceOrder>(
+      `orders:active:${scope.field}:${scope.value}`,
+      query(
+        col,
+        where(scope.field, '==', scope.value),
+        where('status', 'in', [...ACTIVE_ORDER_STATUSES]),
+        limit(ORDER_ACTIVE_LISTENER_LIMIT)
+      ),
+      orderSets,
+      publishOrders
+    );
+    attach<DawayaCommerceOrder>(
+      `orders:recent:${scope.field}:${scope.value}`,
+      query(
+        col,
+        where(scope.field, '==', scope.value),
+        where('updatedAt', '>=', cutoff),
+        orderBy('updatedAt', 'desc'),
+        limit(ORDER_RECENT_LISTENER_LIMIT)
+      ),
+      orderSets,
+      publishOrders,
+      () =>
+        query(
+          collection(db, COL_ORDERS),
+          where(scope.field, '==', scope.value),
+          limit(ORDER_ACTIVE_LISTENER_LIMIT + ORDER_RECENT_LISTENER_LIMIT)
+        )
+    );
+  }
 
-  if (isAdmin) {
-    attachOrderQuery(collection(db, COL_ORDERS));
-    attachRxQuery(collection(db, COL_RX));
-  } else {
-    // 1. Always subscribe to orders/Rx placed by this user as a patient
-    attachOrderQuery(query(collection(db, COL_ORDERS), where('patientUid', '==', uid)));
-    attachRxQuery(query(collection(db, COL_RX), where('patientUid', '==', uid)));
-
-    // 2. If bound to a pharmacy, subscribe to ALL orders/Rx directed to that pharmacyId!
-    if (pharmacyId) {
-      attachOrderQuery(query(collection(db, COL_ORDERS), where('pharmacyId', '==', pharmacyId)));
-      attachRxQuery(query(collection(db, COL_RX), where('pharmacyId', '==', pharmacyId)));
-    }
-
-    // 3. If courier, subscribe to orders assigned to this courier. The rules scope a
-    // courier to `courierUid`(the courier's own login), while `courierId`is the
-    // pharmacy's internal record id, so filtering on it returned nothing.
-    if (role === 'courier') {
-      attachOrderQuery(query(collection(db, COL_ORDERS), where('courierUid', '==', uid)));
-    }
+  for (const scope of rxScopes) {
+    const col = collection(db, COL_RX);
+    attach<RxQuoteThread>(
+      `rx:active:${scope.field}:${scope.value}`,
+      query(
+        col,
+        where(scope.field, '==', scope.value),
+        where('status', 'in', [...ACTIVE_RX_STATUSES]),
+        limit(RX_ACTIVE_LISTENER_LIMIT)
+      ),
+      rxSets,
+      publishRx
+    );
+    attach<RxQuoteThread>(
+      `rx:recent:${scope.field}:${scope.value}`,
+      query(
+        col,
+        where(scope.field, '==', scope.value),
+        where('updatedAt', '>=', cutoff),
+        orderBy('updatedAt', 'desc'),
+        limit(RX_RECENT_LISTENER_LIMIT)
+      ),
+      rxSets,
+      publishRx,
+      () =>
+        query(
+          collection(db, COL_RX),
+          where(scope.field, '==', scope.value),
+          limit(RX_ACTIVE_LISTENER_LIMIT + RX_RECENT_LISTENER_LIMIT)
+        )
+    );
   }
 
   return () => {
+    disposed = true;
     unsubs.forEach((u) => {
       try { u(); } catch {}
     });
+    unsubs.length = 0;
+    orderSets.clear();
+    rxSets.clear();
   };
 }
