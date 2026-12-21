@@ -43,13 +43,13 @@ export function createEmptyCommercialProduct(defaultIngId = 'amoxicillin-clavula
  availabilityStatus: 'available',
  priceEgp: 0,
  unitPriceNote: { ar: '', en: ''},
- priceStatus: 'verified_eda',
+ priceStatus: 'catalogue_recorded',
  priceUpdatedDate: new Date().toISOString().slice(0, 10),
  priceSource: 'تحديث مباشر بواسطة محرر المنصة (Live Editor)',
  barcode: '',
  barcodeType: 'EAN-13',
- barcodeStatus: 'verified',
- barcodeVerifiedBy: 'تم التوثيق بواسطة المحرر',
+ barcodeStatus: 'recorded',
+ barcodeVerifiedBy: 'سُجل بواسطة المحرر — يحتاج تحقق',
  equivalenceGroupKey: `${defaultIngId}|500mg|tablet|oral`,
  };
 }
@@ -680,7 +680,7 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
  >
  <option value="all">{tr(lang, `عرض الكل (${products.length})`, `Show All (${products.length})`)}</option>
  <option value="missing_barcode">{tr(lang, `بدون باركود - لإضافته سريعاً (${missingBarcodeCount})`, `Missing Barcode (${missingBarcodeCount})`)}</option>
- <option value="verified_barcode">{tr(lang, 'موثق الباركود فقط', 'Verified Barcode Only')}</option>
+ <option value="verified_barcode">{tr(lang, 'موثق الباركود فقط', 'Recorded Barcode Only')}</option>
  <option value="modified">{tr(lang, `المعدلة أو المضافة حديثاً (${modifiedCount + customAddedCount})`, `Modified / Custom Only (${modifiedCount + customAddedCount})`)}</option>
  </SmartNativeSelect>
  </div>

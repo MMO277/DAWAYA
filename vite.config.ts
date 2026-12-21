@@ -74,7 +74,7 @@ function offlineAndInAppUpdatePlugin(): Plugin {
  'منبه جرعات ذكي ومزامنة سحابية آمنة لحسابك الصحي.',
  ],
  notesEn: [
- 'Full Egyptian medicine database (26,572+ medicines) with equivalents, official prices, and 7-condition warnings.',
+ 'Full Egyptian medicine database (26,572+ medicines) with equivalents, indicative recorded prices, and 7-condition warnings.',
  'Central Medication Safety Engine for allergy, duplicate ingredient, and interaction screening.',
  'Unified Patient Dashboard, Smart Prescription Radar, and expanded Green Prescription.',
  'Smart dose alarm clock and secure cloud health profile sync.',

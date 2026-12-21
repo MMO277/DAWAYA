@@ -187,7 +187,7 @@ export async function generateOfflineQrDataUrl(
  },
  });
  } catch {
- return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(url)}&margin=6&color=101E36`;
+ return '';
  }
 }
 

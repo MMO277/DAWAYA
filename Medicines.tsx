@@ -287,7 +287,7 @@ export default function Medicines() {
  ? runDatabaseQualityAudit(allCommercialProducts)
  : {
  totalProducts: allCommercialProducts.length,
- verifiedBarcodeCount: allCommercialProducts.filter((p) => p.barcodeStatus === 'verified').length,
+ verifiedBarcodeCount: allCommercialProducts.filter((p) => p.(barcodeStatus === 'verified' || barcodeStatus === 'recorded')).length,
  pendingBarcodeCount: 0,
  verifiedPriceCount: allCommercialProducts.length,
  missingPriceCount: 0,
@@ -405,7 +405,7 @@ export default function Medicines() {
  }
  if (sortBy === 'verified_first') {
  if (a.barcodeStatus !== b.barcodeStatus) {
- return a.barcodeStatus === 'verified'? -1 : 1;
+ return a.(barcodeStatus === 'verified' || barcodeStatus === 'recorded')? -1 : 1;
  }
  return a.tradeNameEn < b.tradeNameEn ? -1 : a.tradeNameEn > b.tradeNameEn ? 1 : 0;
  }
@@ -581,10 +581,10 @@ export default function Medicines() {
  </div>
  <div className="card"style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef'}}>
  <div style={{ fontSize: '1.6rem', fontWeight: 600, color: '#16233a'}}>
- {(importReport?.verifiedBarcodesCount || CATALOGUE_BARCODE_COUNT).toLocaleString()}
+ {(importReport?.recordedBarcodesCount || CATALOGUE_BARCODE_COUNT).toLocaleString()}
  </div>
  <div className="small muted">
- {isAr ? 'باركود دوائي موثق': 'Verified Barcodes'}
+ {isAr ? 'باركود دوائي مسجل': 'Recorded Barcodes'}
  </div>
  </div>
  <div className="card"style={{ padding: '12px', textAlign: 'center', borderTop: '1px solid #e3e8ef'}}>
@@ -1393,7 +1393,7 @@ export default function Medicines() {
  value={sortBy}
  onChange={(e) => setSortBy(e.target.value as SortOption)}
  >
- <option value="verified_first">{isAr ? 'الباركود الموثق أولاً': 'Verified Barcodes First'}</option>
+ <option value="verified_first">{isAr ? 'الباركود المسجل أولاً': 'Recorded Barcodes First'}</option>
  <option value="name">{isAr ? 'الاسم التجاري (أبجدياً)': 'Trade Name (A-Z)'}</option>
  <option value="price_asc">{isAr ? 'السعر: من الأقل إلى الأعلى': 'Price: Low to High'}</option>
  <option value="price_desc">{isAr ? 'السعر: من الأعلى إلى الأقل': 'Price: High to Low'}</option>
@@ -1553,7 +1553,7 @@ export default function Medicines() {
  href={`https://wa.me/?text=${encodeURIComponent(
  isAr
  ? `دواء: ${item.a || item.n} (${item.n})\n المادة الفعالة: ${item.g || 'راجع النشرة'}\n السعر الاسترشادي المسجل: ${item.p ? item.p.toFixed(2) + 'ج.م': 'غير محدد'}\n التفاصيل والبدائل على منصة دوايا: https://dawaya.online/#/medicine/${item.i}`
- : `Medicine: ${item.n} (${item.a})\n Active Ingredient: ${item.g || 'See leaflet'}\n Official Price: ${item.p ? item.p.toFixed(2) + 'EGP': 'N/A'}\n Details & Generics on DAWAYA: https://dawaya.online/#/medicine/${item.i}`
+ : `Medicine: ${item.n} (${item.a})\n Active Ingredient: ${item.g || 'See leaflet'}\n Indicative Recorded Price: ${item.p ? item.p.toFixed(2) + 'EGP': 'N/A'}\n Details & Generics on DAWAYA: https://dawaya.online/#/medicine/${item.i}`
  )}`}
  target="_blank"
  rel="noopener noreferrer"

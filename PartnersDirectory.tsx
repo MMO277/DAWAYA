@@ -1153,7 +1153,7 @@ export function PartnerPublicProfilePage() {
  <tr>
  <th>{isAr ? 'الاسم التجاري والتركيز': 'Trade Name & Strength'}</th>
  <th>{isAr ? 'حالة التوفر': 'Availability'}</th>
- <th>{isAr ? 'السعر الموثق': 'Verified Price'}</th>
+ <th>{isAr ? 'سعر الصيدلية المعلن': 'Declared pharmacy price'}</th>
  <th>{isAr ? 'إجراء': 'Action'}</th>
  </tr>
  </thead>

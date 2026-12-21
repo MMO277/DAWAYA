@@ -717,7 +717,7 @@ export default function PharmacyOwnerDashboard() {
  <input value={strength} onChange={(e) => setStrength(e.target.value)} />
  </div>
  <div className="form-group">
- <label><b>{isAr ? 'السعر الفعلي بالصيدلية (ج.م):': 'Verified Price (EGP):'} *</b></label>
+ <label><b>{isAr ? 'السعر الفعلي بالصيدلية (ج.م):': 'Declared pharmacy price (EGP):'} *</b></label>
  <input type="number"step="0.5"min="1"value={priceEgp} onChange={(e) => setPriceEgp(Number(e.target.value))} required />
  </div>
  </div>
