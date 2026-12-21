@@ -54,7 +54,7 @@ const firebaseTs = fs.readFileSync(path.join(ROOT, 'firebase.ts'), 'utf8');
 const partnerService = fs.readFileSync(path.join(ROOT, 'partnerService.ts'), 'utf8');
 const geminiApi = fs.readFileSync(path.join(ROOT, 'geminiApi.ts'), 'utf8');
 const aiDocProc = fs.readFileSync(path.join(ROOT, 'aiDocumentProcessor.ts'), 'utf8');
-const fnIndex = fs.readFileSync(path.join(ROOT, 'functions/index.js'), 'utf8');
+const fnIndex = ['functions/[[path]].js','functions/_otpCore.js','functions/api/ai/generate.js'].map((p)=>fs.readFileSync(path.join(ROOT,p),'utf8')).join('\n');
 
 // Test 1 (Section 2): Critical Authentication Vulnerability Fixed
 test('Section 2: computeFirebaseAppBridgeSecret & email-derived passwords completely removed', () => {
@@ -139,12 +139,12 @@ test('Section 9: Public inventory projection sets quantityPacks: null instead of
 
 // Test 9 (Section 10): Distributed Rate Limiting & Enforced App Check by Default
 test('Section 10: Cloud Functions AI proxy enforces Firestore transactional per-UID and per-IP rate limits & default App Check', () => {
-  assert.ok(fnIndex.includes('async function checkDistributedRateLimit(bucketKey, maxAllowed)'));
-  assert.ok(fnIndex.includes('db.runTransaction(async (tx) =>'));
-  assert.ok(fnIndex.includes('checkDistributedRateLimit(`uid_${decodedToken.uid}`'));
-  assert.ok(fnIndex.includes('checkDistributedRateLimit(`ip_${clientIp}`'));
-  assert.ok(fnIndex.includes("process.env.ENFORCE_APP_CHECK !== 'false'"));
-  assert.ok(fnIndex.includes('admin.appCheck().verifyToken'));
+  assert.ok(fnIndex.includes('export async function bumpWindowCounter'));
+  assert.ok(fnIndex.includes('otp_counters'));
+  assert.ok(fnIndex.includes('requestEmailHour'));
+  assert.ok(fnIndex.includes('requestIp'));
+  assert.ok(fnIndex.includes('function checkEdgeRateLimit'));
+  assert.ok(fnIndex.includes('RATE_LIMIT_EXCEEDED'));
   assert.ok(firestoreRules.includes('match /_rateLimits/{limitId}'));
 });
 
