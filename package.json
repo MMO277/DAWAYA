@@ -9,7 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "deploy": "npm run build && firebase deploy",
-    "test": "node scripts/securityAndIntegrityTestSuite.mjs",
+    "test": "node scripts/securityAndIntegrityTestSuite.mjs && node tests/trustWork.test.mjs",
     "seo:bump": "node scripts/bump_content_updated.mjs --from-working-tree",
     "seo:refresh": "node scripts/bump_content_updated.mjs --from-working-tree && node scripts/build_ssr_medicines.mjs && node scripts/build_brand_families.mjs && node scripts/build_sitemaps.mjs && node scripts/build_article_ids.mjs && node scripts/build_routes.mjs && node scripts/build_medicines_index.mjs",
     "prebuild": "npm run seo:refresh"

@@ -322,7 +322,10 @@ service cloud.firestore {
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.actionType is string
           && request.resource.data.timestamp is string;
-        allow update, delete: if false;
+        allow update: if false;
+        // Account erasure: the owner may delete their own audit entries;
+        // nobody else may, and entries are never editable.
+        allow delete: if isOwner(uid);
       }
 
       match /medicalDocuments/{docId} {
@@ -371,7 +374,7 @@ service cloud.firestore {
       allow create, update: if isOwner(uid)
         && !('role' in request.resource.data)
         && !('isAdmin' in request.resource.data);
-      allow delete: if isAdmin();
+      allow delete: if isOwner(uid) || isAdmin();
     }
 
     // ── 2. Medication Database & Clinical Catalog ──
@@ -846,7 +849,8 @@ service cloud.firestore {
       allow create: if isValidBoundedPublicWrite(20);
       // Own results only: a quiz score is not a public directory.
       allow read: if isAdmin() || resource.data.uid == request.auth.uid;
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if isSignedIn() && resource.data.uid == request.auth.uid;
     }
 
     // ── 8. Smart Patient Passport ──
@@ -861,7 +865,8 @@ service cloud.firestore {
         && request.resource.data.accessedAt is number
         && request.resource.data.note is string;
       allow read: if isOwner(uid);
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if isOwner(uid);
     }
 
     // ── 9. DAWAYA Unified Real-Time Commerce Sync ──
@@ -1478,6 +1483,57 @@ service cloud.firestore {
         resource.data.patientUid == request.auth.uid ||
         isAdmin()
       );
+    }
+
+    // ── Medicine error reports & pharmacist review queue ──
+    // A report carries no email, phone or health details: medicine, category,
+    // description, optional correction/source, and the reporter uid.
+    // Reading: the reporter, or an existing reviewer/regional-manager/admin/owner role.
+    // A pharmacist reviewer is granted the reviewer role by the platform
+    // owner after credentials are checked outside the app. Owner/admin get
+    // no access to chat/Rx here; this collection is medicine data only.
+    match /medicineErrorReports/{reportId} {
+      function validReportCreate() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['medicineId', 'medicineName', 'category',
+              'description', 'suggestedCorrection', 'sourceUrl', 'status',
+              'reporterUid', 'createdAt', 'updatedAt'])
+          && d.reporterUid == request.auth.uid
+          && d.status == 'new'
+          && d.medicineId is string && d.medicineId.size() <= 64
+          && (d.medicineId == '' || d.medicineId.matches('^[A-Za-z0-9][A-Za-z0-9_-]*$'))
+          && d.medicineName is string
+          && d.medicineName.size() >= 2 && d.medicineName.size() <= 160
+          && d.category in ['price', 'identity', 'composition', 'safety',
+                            'barcode', 'availability', 'other']
+          && d.description is string
+          && d.description.size() >= 10 && d.description.size() <= 1000
+          && d.suggestedCorrection is string && d.suggestedCorrection.size() <= 1000
+          && d.sourceUrl is string && d.sourceUrl.size() <= 500
+          && (d.sourceUrl == '' || d.sourceUrl.matches('^https://[^\\s<>"`]{3,500}$'))
+          && d.createdAt == request.time
+          && d.updatedAt == request.time;
+      }
+      function validReportReview() {
+        let d = request.resource.data;
+        return isReviewer()
+          && resource.data.status in ['new', 'in_review', 'needs_egyptian_label']
+          && d.status in ['in_review', 'corrected', 'rejected', 'needs_egyptian_label']
+          && d.diff(resource.data).affectedKeys()
+               .hasOnly(['status', 'reviewNote', 'reviewedByUid', 'reviewedAt', 'updatedAt'])
+          && d.reviewNote is string
+          && d.reviewNote.size() >= 5 && d.reviewNote.size() <= 1000
+          && d.reviewedByUid == request.auth.uid
+          && d.reviewedAt == request.time
+          && d.updatedAt == request.time;
+      }
+      allow read: if isSignedIn()
+        && (resource.data.reporterUid == request.auth.uid || isReviewer());
+      allow create: if isSignedIn() && validReportCreate();
+      allow update: if validReportReview();
+      // Reporter may withdraw/erase their own report (account deletion);
+      // reviewers cannot delete the queue's records.
+      allow delete: if isSignedIn() && resource.data.reporterUid == request.auth.uid;
     }
 
     match /platform_settings/{docId} {

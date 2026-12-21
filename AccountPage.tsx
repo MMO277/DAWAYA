@@ -2,7 +2,10 @@ import { BUILD_MARKER } from './buildMarker';
 import React, { useEffect, useState } from 'react';
 import {
  EmailAuthProvider,
+ GoogleAuthProvider,
+ deleteUser,
  reauthenticateWithCredential,
+ reauthenticateWithPopup,
  sendPasswordResetEmail,
  updatePassword,
  updateProfile,
@@ -18,6 +21,7 @@ import {
  useDawayaCommerce,
 } from './dawayaCommerceStore';
 import { UnslopIcon } from './UnslopIcons';
+import { buildAccountExport, deleteAccountData, downloadAccountExport } from './accountData';
 
 const ROLE_LABELS_AR: Record<string, string> = {
  owner: 'مالك المنصة',
@@ -48,6 +52,11 @@ export default function AccountPage() {
  const [toast, setToast] = useState('');
  const [errorMsg, setErrorMsg] = useState('');
  const [noticeTarget, setNoticeTarget] = useState<'profile' | 'password'>('profile');
+ const [exporting, setExporting] = useState(false);
+ const [deleting, setDeleting] = useState(false);
+ const [deleteConfirm, setDeleteConfirm] = useState('');
+ const [deletePassword, setDeletePassword] = useState('');
+ const [dataMessage, setDataMessage] = useState('');
 
  const notify = (msg: string, isErr = false, target: 'profile' | 'password' = 'profile') => {
  setNoticeTarget(target);
@@ -181,6 +190,68 @@ export default function AccountPage() {
  notifyPass(isAr ? `تم إرسال رابط تعيين كلمة المرور إلى ${user.email} `: `Password reset link sent to ${user.email} `);
  } catch (err) {
  notifyPass((err as Error)?.message || (isAr ? 'تعذر إرسال رابط التعيين حالياً.': 'Failed to send reset link.'), true);
+ }
+ };
+
+ const handleExportData = async () => {
+ if (!auth?.currentUser) return;
+ setExporting(true);
+ setDataMessage('');
+ try {
+ const payload = await buildAccountExport(auth.currentUser);
+ downloadAccountExport(payload);
+ setDataMessage(isAr
+ ? 'نزل ملف بياناتك على جهازك. الملف حساس لو فيه ملف صحي أو روشتات، فاحفظه في مكان آمن.'
+ : 'Your data file was downloaded to this device. Keep it somewhere safe if it contains health or prescription data.');
+ } catch {
+ setDataMessage(isAr ? 'تعذر تجهيز ملف البيانات حاليًا. جرّب تاني.' : 'Could not prepare your data file right now. Try again.');
+ } finally {
+ setExporting(false);
+ }
+ };
+
+ const handleDeleteAccount = async () => {
+ const current = auth?.currentUser;
+ if (!current) return;
+ if (role) {
+ setDataMessage(isAr
+ ? 'حسابات فريق العمل والصيدليات لا تُحذف ذاتيًا حتى لا تتعطل صلاحيات أو سجلات مرتبطة بها. راسل support@dawaya.online.'
+ : 'Staff and pharmacy accounts cannot be self-deleted, so linked permissions and records are not broken. Email support@dawaya.online.');
+ return;
+ }
+ const expected = isAr ? 'حذف' : 'DELETE';
+ if (deleteConfirm.trim() !== expected) {
+ setDataMessage(isAr ? `اكتب «${expected}» للتأكيد.` : `Type ${expected} to confirm.`);
+ return;
+ }
+ setDeleting(true);
+ setDataMessage('');
+ try {
+ // Fresh authentication first: a borrowed unlocked phone must not be
+ // enough to erase an account.
+ if (isPasswordProvider) {
+ if (!current.email || !deletePassword) throw new Error('password-required');
+ await reauthenticateWithCredential(current, EmailAuthProvider.credential(current.email, deletePassword));
+ } else {
+ await reauthenticateWithPopup(current, new GoogleAuthProvider());
+ }
+ const result = await deleteAccountData(current.uid);
+ if (result.status === 'blocked-shared-records') {
+ setDataMessage(isAr
+ ? 'عندك طلبات أو روشتات أو محادثات مشتركة مع صيدلية، ودي لا تُحذف من المتصفح حتى لا تضيع سجلات الصيدلية. نزّل بياناتك أولًا ثم راسل support@dawaya.online من بريد الحساب لطلب الحذف أو إخفاء الهوية من الخادم. لم يُحذف حسابك.'
+ : 'You have orders, prescriptions or chats shared with a pharmacy. Those cannot be deleted from the browser without destroying pharmacy records. Download your data first, then email support@dawaya.online from the account email for server-side erasure or anonymisation. Your account was not deleted.');
+ return;
+ }
+ await deleteUser(current);
+ try { localStorage.clear(); sessionStorage.clear(); } catch { /* device cleanup is best-effort after auth deletion */ }
+ window.location.assign('/');
+ } catch (err: any) {
+ const code = String(err?.code || err?.message || '');
+ setDataMessage(code.includes('wrong-password') || code.includes('invalid-credential') || code === 'password-required'
+ ? (isAr ? 'كلمة المرور غير صحيحة أو ناقصة، ولم يُحذف شيء.' : 'Password is wrong or missing; nothing was deleted.')
+ : (isAr ? 'تعذر إكمال الحذف، ولم يُحذف حساب الدخول. جرّب تاني أو راسل support@dawaya.online.' : 'Deletion could not finish and your sign-in account was not deleted. Try again or email support@dawaya.online.'));
+ } finally {
+ setDeleting(false);
  }
  };
 
@@ -387,6 +458,61 @@ export default function AccountPage() {
  </button>
  </div>
  )}
+ </section>
+ )}
+
+ {/* Card: Your data — export and account deletion */}
+ {user && (
+ <section className="card"style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '12px'}}>
+ <strong style={{ fontSize: '0.96rem', color: '#0D1F38'}}>
+ {isAr ? 'بياناتك: تنزيل وحذف الحساب' : 'Your data: download and delete account'}
+ </strong>
+ <p style={{ margin: 0, fontSize: '0.8rem', color: '#334155', lineHeight: 1.7 }}>
+ {isAr
+ ? 'نزّل نسخة JSON من بيانات حسابك وملفك الصحي وتذكيراتك وبلاغاتك وطلباتك وروشتاتك على جهازك. الحذف يمسح بياناتك وحساب الدخول نهائيًا بعد إعادة تأكيد هويتك، ولا يمكن التراجع عنه.'
+ : 'Download a JSON copy of your account, health profile, reminders, reports, orders and prescriptions to this device. Deletion permanently removes your data and sign-in account after you re-confirm your identity, and cannot be undone.'}
+ </p>
+ <button
+ type="button"
+ disabled={exporting}
+ onClick={() => void handleExportData()}
+ style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 16px', fontWeight: 800, fontSize: '0.84rem', cursor: 'pointer', width: 'fit-content'}}
+ >
+ {exporting ? (isAr ? 'جارٍ التجهيز...' : 'Preparing...') : (isAr ? 'تنزيل بياناتي' : 'Download my data')}
+ </button>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155'}}>
+ <span>{isAr ? 'للحذف النهائي اكتب: حذف' : 'To delete permanently, type: DELETE'}</span>
+ <input
+ type="text"
+ value={deleteConfirm}
+ onChange={(e) => setDeleteConfirm(e.target.value)}
+ style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
+ />
+ </label>
+ {isPasswordProvider && (
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155'}}>
+ <span>{isAr ? 'كلمة المرور الحالية' : 'Current password'}</span>
+ <input
+ type="password"
+ value={deletePassword}
+ onChange={(e) => setDeletePassword(e.target.value)}
+ style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
+ />
+ </label>
+ )}
+ {dataMessage && (
+ <p role="status" aria-live="polite" style={{ margin: 0, fontSize: '0.82rem', lineHeight: 1.7, color: '#334155', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '10px 12px' }}>
+ {dataMessage}
+ </p>
+ )}
+ <button
+ type="button"
+ disabled={deleting}
+ onClick={() => void handleDeleteAccount()}
+ style={{ background: '#FEF2F2', color: '#B91C1C', border: '1.5px solid #FCA5A5', borderRadius: '10px', padding: '10px 16px', fontWeight: 900, fontSize: '0.84rem', cursor: 'pointer', width: 'fit-content'}}
+ >
+ {deleting ? (isAr ? 'جارٍ الحذف...' : 'Deleting...') : (isAr ? 'حذف حسابي نهائيًا' : 'Delete my account permanently')}
+ </button>
  </section>
  )}
 

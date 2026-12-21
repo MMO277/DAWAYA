@@ -2268,9 +2268,11 @@ export default function MedicinePage() {
  )}
  
         <p className="report-medicine-error" style={{ marginTop: '14px', fontSize: '0.9rem' }}>
-          <a href={`mailto:support@dawaya.online?subject=${encodeURIComponent('بلاغ عن خطأ في دواء: ' + (d.nameAr || d.name || id))}&body=${encodeURIComponent('اسم الدواء: ' + (d.nameAr || d.name || '') + '\nرابط الصفحة: ' + window.location.href + '\nالخطأ الذي رأيته:\n')}`}>
-            {lang === 'ar' ? 'وجدت خطأ في بيانات هذا الدواء؟ بلّغ عنه' : 'Found an error in this medicine data? Report it'}
-          </a>
+          <Link to={`/report-error?medicine=${encodeURIComponent(id)}&name=${encodeURIComponent(dawayaRecord?.brandNameAr || name || '')}`}>
+            {lang === 'ar' ? 'وجدت خطأ في بيانات هذا الدواء؟ بلّغ عنه للمراجعة' : 'Found an error in this medicine data? Report it for review'}
+          </Link>
+          {' · '}
+          <Link to="/sources">{lang === 'ar' ? 'المصادر وحالة التحقق' : 'Sources and verification status'}</Link>
         </p>
       </main>
  );

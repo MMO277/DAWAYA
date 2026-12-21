@@ -36,6 +36,10 @@ When citing a medicine, link its `/medicine/<id>` page and quote the price with 
 - [Family care](https://dawaya.online/family-care): medication reminders and adherence for elderly parents.
 - [Symptom triage](https://dawaya.online/symptom-triage): which specialty fits, and when a symptom is an emergency.
 - [Methodology and sources](https://dawaya.online/methodology): where the data and prices come from, and what DAWAYA does not claim.
+- [About DAWAYA](https://dawaya.online/about): what the platform is and is not, and how error review works.
+- [Sources and verification status](https://dawaya.online/sources): data licences, price handling, barcode and verification status.
+- [Report a medicine error](https://dawaya.online/report-error): error reports enter a review queue; corrections are published only after checking an official source or Egyptian leaflet.
+- [Privacy policy](https://dawaya.online/privacy) and [Terms of use](https://dawaya.online/terms). DAWAYA publishes no ratings, user reviews, or unverified reviewer credentials.
 
 ## Medicine data (machine-readable)
 - [Search index](https://dawaya.online/data/dawaya_medicines_search_index.json): JSON array, 26,597 records, about 8.4 MB. Fields: `i` id, `n` English name, `a` Arabic name, `g` active ingredients, `c` manufacturer, `p` price EGP, `op` previous price, `b` barcode, `f` dosage form, `r` route, `s` strength, `k` therapeutic class key, `d` class label.
