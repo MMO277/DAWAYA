@@ -241,4 +241,24 @@
     <loc>https://dawaya.online/medicines-index</loc>
     <lastmod>2026-12-10</lastmod>
   </url>
+  <url>
+    <loc>https://dawaya.online/about</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://dawaya.online/contact</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://dawaya.online/privacy</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://dawaya.online/terms</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://dawaya.online/sources</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
 </urlset>

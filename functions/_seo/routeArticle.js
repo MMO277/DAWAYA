@@ -19,6 +19,11 @@ const RELATED = {
   '/shop': ['/pharmacies', '/medicines', '/scan', '/cart'],
   '/assistant': ['/medicines', '/interactions', '/scan', '/methodology'],
   '/methodology': ['/medicines', '/articles', '/pharmacies', '/'],
+  '/about': ['/methodology', '/sources', '/contact', '/medicines'],
+  '/contact': ['/about', '/privacy', '/sources', '/medicines'],
+  '/privacy': ['/terms', '/sources', '/contact', '/about'],
+  '/terms': ['/privacy', '/sources', '/contact', '/about'],
+  '/sources': ['/methodology', '/about', '/contact', '/medicines'],
   '/compare': ['/medicines', '/cost-saver', '/green-prescription', '/interactions'],
   '/green-prescription': ['/medicines', '/cost-saver', '/pharmacies', '/compare'],
   '/travel-kit': ['/medicines', '/home-cabinet', '/articles', '/safe-disposal'],
@@ -50,6 +55,11 @@ const LABELS = {
   '/allergy-checker': 'فحص الحساسية',
   '/side-effects': 'الأعراض الجانبية',
   '/safe-disposal': 'التخلص الآمن',
+  '/about': 'عن دوايا',
+  '/contact': 'تواصل معنا',
+  '/privacy': 'سياسة الخصوصية',
+  '/terms': 'شروط الاستخدام',
+  '/sources': 'المصادر',
 };
 
 export function routeArticle(path, entry) {

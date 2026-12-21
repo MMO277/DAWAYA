@@ -607,7 +607,7 @@ export default function Assistant() {
         const linesDb = matchedDbItems.map((it) => {
           const alts = getDawayaClassifiedAlternatives(it, 3).exactEquivalents;
           const altStr = alts.length > 0 ? `| بدائل مطابقة أرخص: ${alts.map((a) => `${a.a || a.n} (${a.p || ''} ج.م)`).join('، ')}`: '';
-          return `- الدواء المسجل بقاعدة دوايا: ${it.a || it.n} (${it.n}) | المادة الفعالة: ${it.g || 'راجع العبوة'} | التركيز: ${it.s || ''} | الشكل: ${it.f || ''} | السعر الرسمي: ${it.p ? it.p + 'ج.م': 'غير مسعر'} | الفئة: ${it.d || ''}${altStr}`;
+          return `- الدواء المسجل بقاعدة دوايا: ${it.a || it.n} (${it.n}) | المادة الفعالة: ${it.g || 'راجع العبوة'} | التركيز: ${it.s || ''} | الشكل: ${it.f || ''} | السعر الاسترشادي المسجل: ${it.p ? it.p + 'ج.م': 'غير مسعر'} | الفئة: ${it.d || ''}${altStr}`;
         });
         dbDrugContext = `\n[بيانات الدواء الرسمية من قاعدة بيانات دوايا (26,572 دواء):\n${linesDb.join('\n')}]`;
       }
@@ -696,7 +696,7 @@ export default function Assistant() {
     const directDbHit = findDawayaIndexItemSync(text) || text.split(/[\s،,.؟?+\-/]+/).filter((w) => w.length >= 4).map((w) => findDawayaIndexItemSync(w)).find(Boolean) || null;
     const dbFallbackText = directDbHit
       ? (isAr
-          ? `بيانات الدواء من موسوعة دوايا الرسمية:\n• الاسم التجاري: ${directDbHit.a || directDbHit.n} (${directDbHit.n})\n• المادة الفعالة: ${directDbHit.g || 'راجع النشرة الداخلية'}\n• التركيز والشكل: ${directDbHit.s || ''} (${directDbHit.f || ''})\n• الاستخدام والفئة: ${directDbHit.d || 'مستحضر دوائي معتمد'}\n• السعر الرسمي في مصر: ${directDbHit.p ? directDbHit.p + 'ج.م': 'غير مسعّر'}`
+          ? `بيانات الدواء من موسوعة دوايا الرسمية:\n• الاسم التجاري: ${directDbHit.a || directDbHit.n} (${directDbHit.n})\n• المادة الفعالة: ${directDbHit.g || 'راجع النشرة الداخلية'}\n• التركيز والشكل: ${directDbHit.s || ''} (${directDbHit.f || ''})\n• الاستخدام والفئة: ${directDbHit.d || 'مستحضر دوائي معتمد'}\n• السعر الاسترشادي المسجل في مصر: ${directDbHit.p ? directDbHit.p + 'ج.م': 'غير مسعّر'}`
           : `Official DAWAYA Drug Record:\n• Brand Name: ${directDbHit.n} (${directDbHit.a || ''})\n• Active Ingredient: ${directDbHit.g || 'See leaflet'}\n• Strength & Form: ${directDbHit.s || ''} (${directDbHit.f || ''})\n• Official Price: ${directDbHit.p ? directDbHit.p + 'EGP': 'N/A'}`)
       : '';
     const colloquialFallback = contextualResult.handledFast
