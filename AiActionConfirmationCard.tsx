@@ -478,8 +478,8 @@ export default function AiActionConfirmationCard({
 
  {/* Full Prescription WhatsApp Order Button (No Prices, Clean Medication + Form/Dose List) */}
  {(() => {
- const rxList = Array.isArray((proposal.rawArgs as any)?.extractedPrescriptions)
- ? ((proposal.rawArgs as any).extractedPrescriptions as Array<{ medicineName?: string; prescribedDose?: string; route?: string }>).filter((x) => x.medicineName)
+ const rxList = Array.isArray(((proposal as any).rawArgs)?.extractedPrescriptions)
+ ? (((proposal as any).rawArgs).extractedPrescriptions as Array<{ medicineName?: string; prescribedDose?: string; route?: string }>).filter((x) => x.medicineName)
  : [];
  const singleMed = fieldValues.medicineName || '';
  if (rxList.length === 0 && !singleMed) return null;

@@ -312,7 +312,7 @@ export function QuickProductEditorModal({
  >
  <div>
  <label className="small"style={{ fontWeight: 800, color: '#15803d', display: 'block', marginBottom: '4px'}}>
- {tr(lang, 'السعر الرسمي للعبوة بالجنيه المصري (EGP):', 'Official Pack Price (EGP):')}
+ {tr(lang, 'السعر الاسترشادي المسجل للعبوة بالجنيه المصري (EGP):', 'Official Pack Price (EGP):')}
  </label>
  <input
  type="number"
@@ -356,7 +356,7 @@ export function QuickProductEditorModal({
  />
  <span className="small muted"style={{ display: 'block', marginTop: '6px'}}>
  {barcodeStr.trim()
- ? `${tr(lang, 'سيتم اعتماده كباركود موثق وقابل للمسح بالكاميرا فوراً', 'Will be marked as Verified & scannable via camera')}`
+ ? `${tr(lang, 'سيتم اعتماده كباركود مسجل وقابل للمسح بالكاميرا فوراً', 'Will be marked as Verified & scannable via camera')}`
  : tr(lang, 'اتركه فارغاً إذا كان الباركود قيد التحقق الميداني', 'Leave blank if barcode is pending physical check')}
  </span>
  </div>
@@ -693,7 +693,7 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
  <tr>
  <th>{tr(lang, 'المستحضر التجاري والمادة', 'Trade Name & Ingredient')}</th>
  <th>{tr(lang, 'التركيز والشركة', 'Strength & Maker')}</th>
- <th>{tr(lang, 'السعر الرسمي (ج.م) [تعديل مباشر]', 'Price (EGP) [Inline Edit]')}</th>
+ <th>{tr(lang, 'السعر الاسترشادي المسجل (ج.م) [تعديل مباشر]', 'Price (EGP) [Inline Edit]')}</th>
  <th>{tr(lang, 'الباركود الخطي (EAN-13) [تعديل مباشر]', 'Barcode [Inline Edit]')}</th>
  <th>{tr(lang, 'حفظ / تعديل كامل', 'Actions')}</th>
  </tr>

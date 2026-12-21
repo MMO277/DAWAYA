@@ -1131,7 +1131,7 @@ export function PartnerMedicationMappingModal({
                 onChange={(e) => setVerifiedPriceStr(e.target.value)}
                 placeholder={
                   selectedCatalogProduct?.priceEgp
-                    ? `${selectedCatalogProduct.priceEgp} (السعر الرسمي)`
+                    ? `${selectedCatalogProduct.priceEgp} (السعر الاسترشادي المسجل)`
                     : 'Optional verified price'
                 }
               />

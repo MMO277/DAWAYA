@@ -937,7 +937,7 @@ export default function Medicines() {
  <div className="small"style={{ color: '#0369a1', fontWeight: 700 }}>
  {isAr ? 'المادة الفعالة: ': 'Active Ingredient: '}
  {aiBoxScanResult.matchedItem.g || (isAr ? 'راجع العبوة': 'See package')}
- {aiBoxScanResult.matchedItem.p ? `• السعر الرسمي: ${aiBoxScanResult.matchedItem.p} ج.م`: ''}
+ {aiBoxScanResult.matchedItem.p ? `• السعر الاسترشادي المسجل: ${aiBoxScanResult.matchedItem.p} ج.م`: ''}
  </div>
  )}
  {aiBoxScanResult.aiSummary && (
@@ -1552,7 +1552,7 @@ export default function Medicines() {
  <a
  href={`https://wa.me/?text=${encodeURIComponent(
  isAr
- ? `دواء: ${item.a || item.n} (${item.n})\n المادة الفعالة: ${item.g || 'راجع النشرة'}\n السعر الرسمي: ${item.p ? item.p.toFixed(2) + 'ج.م': 'غير محدد'}\n التفاصيل والبدائل على منصة دوايا: https://dawaya.online/#/medicine/${item.i}`
+ ? `دواء: ${item.a || item.n} (${item.n})\n المادة الفعالة: ${item.g || 'راجع النشرة'}\n السعر الاسترشادي المسجل: ${item.p ? item.p.toFixed(2) + 'ج.م': 'غير محدد'}\n التفاصيل والبدائل على منصة دوايا: https://dawaya.online/#/medicine/${item.i}`
  : `Medicine: ${item.n} (${item.a})\n Active Ingredient: ${item.g || 'See leaflet'}\n Official Price: ${item.p ? item.p.toFixed(2) + 'EGP': 'N/A'}\n Details & Generics on DAWAYA: https://dawaya.online/#/medicine/${item.i}`
  )}`}
  target="_blank"

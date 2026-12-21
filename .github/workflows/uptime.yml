@@ -1,0 +1,35 @@
+name: Uptime
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+jobs:
+  uptime:
+    name: uptime
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Probe production endpoints
+        shell: bash
+        run: |
+          set -u
+          fail=0
+          check() {
+            local name="$1" url="$2" pattern="$3" body code
+            body="$(mktemp)"
+            code="$(curl -sSL -o "$body" -w '%{http_code}' --retry 3 --retry-all-errors --retry-delay 10 --connect-timeout 10 --max-time 30 -A 'Dawaya-Uptime/1.0' "$url" || echo 000)"
+            if [ "$code" != "200" ]; then echo "::error::$name returned HTTP $code ($url)"; fail=1
+            elif ! grep -qiE "$pattern" "$body"; then echo "::error::$name returned 200 but expected content missing ($url)"; fail=1
+            else echo "OK  $name  HTTP $code"; fi
+            rm -f "$body"
+          }
+          check "main-home" "https://dawaya.online/" "دوايا"
+          check "main-medicine" "https://dawaya.online/medicine/eg-2" "دوايا|سعر"
+          check "main-privacy" "https://dawaya.online/privacy" "سياسة الخصوصية"
+          check "pharmacy" "https://dawaya-pharmacy.pages.dev/" "dawaya|دوايا"
+          check "linking" "https://dawaya-pharmacy-linking.mo2.workers.dev/health" '"ok":true'
+          exit "$fail"

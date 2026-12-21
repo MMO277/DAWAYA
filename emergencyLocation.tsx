@@ -359,19 +359,9 @@ async function fetchCountryWithTimeout(url: string, extractor: (data: any) => st
 }
 
 async function detectCountryViaIp(): Promise<string | null> {
-  // Endpoint 1: api.country.is (fast, lightweight, CORS-enabled)
-  const c1 = await fetchCountryWithTimeout('https://api.country.is/', (d) => d?.country || null);
-  if (c1) return c1;
-
-  // Endpoint 2: ipwho.is (free, no key, CORS-enabled)
-  const c2 = await fetchCountryWithTimeout('https://ipwho.is/', (d) => (d?.success !== false ? d?.country_code : null));
-  if (c2) return c2;
-
-  // Endpoint 3: ipapi.co/json
-  const c3 = await fetchCountryWithTimeout('https://ipapi.co/json/', (d) => d?.country_code || null);
-  if (c3) return c3;
-
-  return null;
+  // Privacy: do not silently send the visitor IP to country-lookup services.
+  // Default to Egypt; users can override country manually in the UI.
+  return 'EG';
 }
 
 let latestActiveEmergencyInfo: EmergencyCountryInfo = resolveEmergencyCountryInfo(

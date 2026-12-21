@@ -118,7 +118,7 @@ export function resolveGoogleAvatarUrl(email: string, existingPhotoUrl?: string 
   }
   const cleanEmail = (email || '').trim().toLowerCase();
   if (!cleanEmail || !cleanEmail.includes('@')) return '';
-  return `https://unavatar.io/google/${encodeURIComponent(cleanEmail)}`;
+  return ''; // Never send the user's email to an external avatar service.
 }
 
 export function formatDisplayNameFromEmail(email: string): string {

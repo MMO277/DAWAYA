@@ -39,6 +39,7 @@ import {
   medicineTitle,
 } from './_seo/medicine.js';
 import { routeArticle } from './_seo/routeArticle.js';
+import { ARTICLE_IDS } from './_seo/articleIds.js';
 import {
   brandArticle,
   brandDescription,
@@ -284,6 +285,33 @@ export async function onRequest(context) {
       body: isHead ? '' : medicineArticle(record, canonical),
     });
     return new Response(isHead ? null : html, { status: 200, headers });
+  }
+
+
+  // Dynamic public routes must prove the record exists; otherwise they are
+  // real 404s, not generic 200 shells (soft-404).
+  const articleMatch = /^\/articles\/([^/]+)$/.exec(path);
+  if (articleMatch && !ARTICLE_IDS.has(decodeURIComponent(articleMatch[1]))) {
+    return notFoundPage(request, env, origin, path, 'المقال غير موجود (404)', 'هذا المقال غير موجود على منصة دوايا. تصفح المقالات أو دليل الأدوية.', headers);
+  }
+  const partnerMatch = /^\/partner\/([^/]+)$/.exec(path);
+  if (partnerMatch) {
+    const partnerId = decodeURIComponent(partnerMatch[1]);
+    let partnerExists = null;
+    try {
+      const res = await fetch(`https://firestore.googleapis.com/v1/projects/dawaya-343f8/databases/(default)/documents/partners/${encodeURIComponent(partnerId)}`, { headers: { accept: 'application/json' } });
+      if (res.status === 404) partnerExists = false;
+      else if (res.ok) partnerExists = true;
+    } catch { partnerExists = null; }
+    if (partnerExists === false) {
+      return notFoundPage(request, env, origin, path, 'الشريك غير موجود (404)', 'صفحة الشريك هذه غير موجودة على منصة دوايا. تصفح دليل الصيدليات.', headers);
+    }
+    // Partner profiles are dynamic account data: serve the app, but never index.
+    const shell = await loadShell();
+    let html = await shell.text();
+    html = html.replace(BASE_CANONICAL, '');
+    html = BASE_ROBOTS_META.test(html) ? html.replace(BASE_ROBOTS_META, NOINDEX_META) : html.replace(/<head[^>]*>/i, (head) => `${head}\n    ${NOINDEX_META}`);
+    return new Response(isHead ? null : html, { status: 200, headers: { ...headers, 'x-robots-tag': 'noindex, nofollow', 'cache-control': 'private, no-store' } });
   }
 
   // ---- app routes with copy of their own (or a duplicate of one that has) ----

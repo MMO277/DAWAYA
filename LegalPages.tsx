@@ -22,8 +22,8 @@ const TERMS: Section[] = [
     h: ['الأسعار والمعلومات', 'Prices and information'],
     p: [
       [
-        'الأسعار المذكورة تقديرية ومجمّعة من مصادر متاحة للجمهور، وقد تختلف عن السعر الفعلي في الصيدلية. ما يظهر في دوايا للاسترشاد فقط وليس عرضًا للبيع، والمرجع النهائي هو الصيدلية والسعر الرسمي على العلبة.',
-        'Prices shown are estimates collected from publicly available sources and may differ from the actual price at the pharmacy. What appears in DAWAYA is guidance only, not an offer for sale; the reference is the pharmacy and the official price on the pack.',
+        'الأسعار المذكورة تقديرية ومجمّعة من مصادر متاحة للجمهور، وقد تختلف عن السعر الفعلي في الصيدلية. ما يظهر في دوايا للاسترشاد فقط وليس عرضًا للبيع، والمرجع النهائي هو الصيدلية والسعر المطبوع على العلبة.',
+        'Prices shown are estimates collected from publicly available sources and may differ from the actual price at the pharmacy. What appears in DAWAYA is guidance only, not an offer for sale; the reference is the pharmacy and the price printed on the pack.',
       ],
     ],
   },
@@ -58,8 +58,8 @@ const TERMS: Section[] = [
     h: ['الخدمات الخارجية', 'Third-party services'],
     p: [
       [
-        'دوايا تعمل على خدمات Google Firebase (قاعدة بيانات، تخزين ملفات، تسجيل دخول) وعلى واجهة Google Gemini لتوليد إجابات المساعد. تعطُّل هذه الخدمات قد يوقف جزءًا من المنصة.',
-        'DAWAYA runs on Google Firebase services (database, file storage, sign-in) and on the Google Gemini API to generate assistant answers. An outage of those services can stop part of the platform.',
+        'دوايا تعمل على خدمات Google Firebase (قاعدة بيانات، تخزين ملفات، تسجيل دخول) وعلى واجهات ذكاء اصطناعي خارجية مثل Google Gemini وGroq لتوليد إجابات المساعد وقراءة ما تختار رفعه. تعطُّل هذه الخدمات قد يوقف جزءًا من المنصة.',
+        'DAWAYA runs on Google Firebase services (database, file storage, sign-in) and on external AI APIs such as Google Gemini and Groq to generate assistant answers and read what you choose to upload. An outage of those services can stop part of the platform.',
       ],
     ],
   },
@@ -132,8 +132,34 @@ const PRIVACY: Section[] = [
     h: ['المساعد الذكي', 'The assistant'],
     p: [
       [
-        'عندما تكتب سؤالًا للمساعد، يُرسَل نص سؤالك إلى Google Gemini لتوليد الإجابة. لا ترسل بيانات لا تريد معالجتها خارجيًا.',
-        'When you write a question to the assistant, the text of your question is sent to Google Gemini to generate the answer. Do not send data you do not want processed outside.',
+        'عندما تكتب سؤالًا للمساعد، يُرسَل نص سؤالك أو الصورة التي اخترتها إلى مزوّد ذكاء اصطناعي خارجي مثل Google Gemini أو Groq لتوليد الإجابة. لا ترسل بيانات لا تريد معالجتها خارجيًا.',
+        'When you write a question to the assistant, the text of your question or the image you chose is sent to an external AI provider such as Google Gemini or Groq to generate the answer. Do not send data you do not want processed outside.',
+      ],
+    ],
+  },
+  {
+    h: ['الروشتات والمحادثات والطلبات', 'Prescriptions, chats and orders'],
+    p: [
+      [
+        'إذا أرسلت روشتة أو طلبًا إلى صيدلية، ترى الصيدلية المعيّنة ما أرسلته لها لتنفيذ الطلب. محادثات العميل والصيدلية وخيوط الروشتات خاصة بين الطرفين؛ لا توجد شاشة مالك أو أدمن داخل المنصة لقراءة محتواها، وقواعد الوصول مصممة لمنع ذلك. يبقى من يملك صلاحية إدارة مشروع Firebase نفسه قادرًا تقنيًا على الوصول من لوحة Google، لذلك تُحمى حسابات الإدارة بعناية.',
+        'If you send a prescription or order to a pharmacy, the assigned pharmacy sees what you sent it to fulfil the order. Customer-pharmacy chats and prescription threads are private between the two parties; there is no owner or admin screen in the app for reading their contents, and access rules are designed to prevent that. Whoever administers the Firebase project itself can technically reach data from the Google console, so admin accounts must be protected carefully.',
+      ],
+      [
+        'عند استخدام قراءة الروشتة أو المساعد، قد تُرسل الصورة أو النص الذي اخترته إلى مزوّد ذكاء اصطناعي خارجي (Google Gemini أو Groq حسب الميزة والإعداد) لتوليد النتيجة. لا ترفع صورة أو نصًا لا تريد معالجته خارجيًا، واحذف من الصورة أي بيانات غير لازمة قبل الرفع.',
+        'When you use prescription reading or the assistant, the image or text you chose may be sent to an external AI provider (Google Gemini or Groq, depending on the feature and configuration) to generate the result. Do not upload an image or text you do not want processed externally, and remove unnecessary details from the image first.',
+      ],
+    ],
+  },
+  {
+    h: ['قاعدة الأوفلاين والموقع والصور', 'Offline database, location and images'],
+    p: [
+      [
+        'التطبيق المثبت قد ينزّل قاعدة بيانات الأدوية النصية كاملة صامتًا في الخلفية ويحدّث الأجزاء المتغيرة عند عودة الاتصال، حتى يعمل البحث والبدائل دون إنترنت. هذه القاعدة بيانات أدوية عامة، وليست ملفك الصحي أو محادثاتك أو روشتاتك أو طلباتك، ولا تُحفظ صور الأدوية كلها على جهازك؛ الصور تُحمّل عبر الإنترنت.',
+        'The installed app may silently download the full text medicine database in the background and update changed parts when connectivity returns, so search and alternatives work offline. This is public medicine data, not your health profile, chats, prescriptions or orders, and medicine images are not all stored on your device; images load online.',
+      ],
+      [
+        'لا نطلب موقعك الدقيق ولا نحدد دولتك من عنوان IP عند فتح المنصة. إذا فتحت ميزة تحتاج موقعًا، يطلب المتصفح أو الجهاز إذنك أولًا، ويمكنك الرفض واختيار المحافظة أو المدينة يدويًا. صورة حساب Google تأتي من حسابك نفسه؛ لا نرسل بريدك إلى خدمة صور خارجية لبناء صورة بديلة.',
+        'We do not request your precise location or detect your country from your IP address when you open the platform. If you open a feature that needs location, your browser or device asks permission first; you can refuse and choose governorate or city manually. Your Google profile picture comes from your account itself; we do not send your email to an external avatar service to build a substitute picture.',
       ],
     ],
   },
@@ -195,7 +221,7 @@ function LegalPage({ kind }: { kind: 'terms'| 'privacy'}) {
     kind === 'terms'
       ? { to: '/privacy', label: tr(lang, 'سياسة الخصوصية', 'Privacy Policy') }
       : { to: '/terms', label: tr(lang, 'شروط الاستخدام', 'Terms of Use') };
-  const updated = tr(lang, 'آخر تحديث: 8 ديسمبر 2026', 'Last updated: 8 December 2026');
+  const updated = tr(lang, 'آخر تحديث: 21 ديسمبر 2026', 'Last updated: 21 December 2026');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -321,6 +347,23 @@ export function SourcesPage() {
         </section>
 
         <section className="card"style={card}>
+          <h2 style={h2}>{L('حالة التحقق والباركود', 'Verification status and barcodes')}</h2>
+          <p style={{ ...para, margin: 0 }}>
+            {L(
+              'قاعدة بيانات دوايا ليست موثقة بالكامل. تظهر حالة التحقق لكل مستحضر، والسجلات المصححة تظل «تحتاج تحقق» حتى اعتماد صيدلي أو نشرة مصرية مؤكدة. الباركود المعروض هو باركود مسجل في البيانات، ولا يوصف بأنه موثق ولا يُنشر كمعرّف عالمي إلا إذا كانت حالة تحققه مثبتة صراحة.',
+              'The DAWAYA database is not verified as a whole. Verification status is shown per product, and corrected records remain “needs verification” until pharmacist approval or a confirmed Egyptian leaflet. A displayed barcode is a recorded barcode; it is not described as verified or published as a global identifier unless its verification is explicitly established.'
+            )}
+          </p>
+          <p style={para}>
+            {L('وجدت خطأ في دواء أو سعر أو باركود؟ ', 'Found an error in a medicine, price or barcode? ')}
+            <a href={'mailto:'+ SUPPORT + '?subject=' + encodeURIComponent(L('بلاغ عن خطأ في دواء', 'Medicine data error report'))} style={link}>
+              {L('بلّغ عنه هنا', 'Report it here')}
+            </a>
+            {L(' واذكر اسم الدواء ورابط صفحته.', ' and include the medicine name and page link.')}
+          </p>
+        </section>
+
+        <section className="card"style={card}>
           <h2 style={h2}>{L('جهات رسمية', 'Official bodies')}</h2>
           <p style={{ ...para, margin: 0 }}>
             {L(
@@ -340,6 +383,40 @@ export function SourcesPage() {
         {L('للتواصل:', 'Contact:')}{' '}
         <a href={'mailto:'+ SUPPORT} style={{ color: 'var(--ds-ink)'}}>{SUPPORT}</a>
       </p>
+    </main>
+  );
+}
+
+export function AboutPage() {
+  const { lang } = useLang();
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+  const L = (ar: string, en: string) => (lang === 'ar' ? ar : en);
+  return (
+    <main className="wrap" style={{ maxWidth: '760px', margin: '0 auto', padding: '20px 16px 60px' }}>
+      <h1 style={{ fontSize: '1.35rem', fontWeight: 600, color: 'var(--ds-ink)' }}>{L('عن دوايا', 'About DAWAYA')}</h1>
+      <section className="card" style={{ padding: '16px 18px', borderRadius: 'var(--ds-r-md)', lineHeight: 1.8 }}>
+        <p>{L('دوايا منصة معلومات دوائية للسوق المصري: أسعار استرشادية مسجلة بتاريخها، بدائل بنفس المادة الفعالة، فحص تداخلات وحساسية، جرعات أطفال، وقراءة روشتات. دوايا ليست عيادة ولا صيدلية ولا تصرف الدواء، ولا تقدم تشخيصًا أو وصفة.', 'DAWAYA is a medicine-information platform for the Egyptian market: indicative recorded prices with dates, alternatives with the same active ingredient, interaction and allergy checks, children doses, and prescription reading. DAWAYA is not a clinic or pharmacy, does not dispense medicine, and does not diagnose or prescribe.')}</p>
+        <p>{L('الأسعار ليست رسمية ولا عروض بيع، وقاعدة البيانات ليست موثقة بالكامل؛ تظهر حالة التحقق لكل مستحضر. راجع منهجية البيانات والمصادر، وبلّغ عن أي خطأ لتصحيحه.', 'Prices are not official prices or offers for sale, and the database is not verified as a whole; verification status is shown per product. See our methodology and sources, and report any error so it can be corrected.')}</p>
+        <p><Link to="/methodology">{L('منهجية البيانات', 'Data methodology')}</Link>{' · '}<Link to="/sources">{L('المصادر', 'Sources')}</Link>{' · '}<Link to="/contact">{L('تواصل معنا', 'Contact us')}</Link></p>
+      </section>
+    </main>
+  );
+}
+
+export function ContactPage() {
+  const { lang } = useLang();
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+  const L = (ar: string, en: string) => (lang === 'ar' ? ar : en);
+  const subject = encodeURIComponent(L('بلاغ عن خطأ في دواء', 'Medicine data error report'));
+  const body = encodeURIComponent(L('اسم الدواء:\nرابط الصفحة:\nالخطأ الذي رأيته:\nالمصدر أو صورة العلبة إن وجدت:\n', 'Medicine name:\nPage link:\nError you saw:\nSource or pack photo if available:\n'));
+  return (
+    <main className="wrap" style={{ maxWidth: '760px', margin: '0 auto', padding: '20px 16px 60px' }}>
+      <h1 style={{ fontSize: '1.35rem', fontWeight: 600, color: 'var(--ds-ink)' }}>{L('تواصل مع دوايا', 'Contact DAWAYA')}</h1>
+      <section className="card" style={{ padding: '16px 18px', borderRadius: 'var(--ds-r-md)', lineHeight: 1.8 }}>
+        <p>{L('للإبلاغ عن خطأ في دواء أو سعر أو باركود، أو لطلبات الخصوصية والاستفسارات العامة، راسلنا واذكر اسم الدواء ورابط صفحته. لا ترسل بيانات طبية حساسة غير لازمة لوصف المشكلة.', 'To report an error in a medicine, price or barcode, or for privacy requests and general questions, email us with the medicine name and page link. Do not send sensitive medical details that are not needed to describe the issue.')}</p>
+        <p><a href={`mailto:${SUPPORT}?subject=${subject}&body=${body}`}>{L('بلّغ عن خطأ في دواء', 'Report a medicine error')}</a>{' · '}<a href={'mailto:' + SUPPORT}>{SUPPORT}</a></p>
+        <p>{L('في الطوارئ اتصل بالإسعاف 123 أو توجه لأقرب طوارئ. دوايا لا تقدم تشخيصًا أو وصفة عبر البريد.', 'In an emergency call 123 or go to the nearest emergency department. DAWAYA does not diagnose or prescribe by email.')}</p>
+      </section>
     </main>
   );
 }
