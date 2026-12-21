@@ -161,15 +161,15 @@ function sanitizeProduct(raw: EgyptianCommercialProduct): EgyptianCommercialProd
       en: raw.packDetails?.en || raw.packDetails?.ar || raw.packSize || 'Standard pack',
     },
     unitPriceNote: {
-      ar: raw.unitPriceNote?.ar || (priceNum ? `السعر الرسمي: ${priceNum.toFixed(2)} ج.م`: 'قيد التحديث'),
-      en: raw.unitPriceNote?.en || (priceNum ? `Official price: ${priceNum.toFixed(2)} EGP`: 'Pending update'),
+      ar: raw.unitPriceNote?.ar || (priceNum ? `السعر الاسترشادي المسجل: ${priceNum.toFixed(2)} ج.م`: 'قيد التحديث'),
+      en: raw.unitPriceNote?.en || (priceNum ? `Indicative recorded price: ${priceNum.toFixed(2)} EGP`: 'Pending update'),
     },
     priceEgp: priceNum,
     barcode: cleanBarcode,
     barcodeType: cleanBarcode ? 'EAN-13': 'UNAVAILABLE',
     barcodeStatus: cleanBarcode ? 'verified': 'unverified_pending',
     barcodeVerifiedBy: cleanBarcode
-      ? raw.barcodeVerifiedBy || 'تم التحقق والتحديث بواسطة المحرر (Live Verified)'
+      ? raw.barcodeVerifiedBy || 'مسجل بواسطة المحرر — يحتاج تحقق صيدلي'
       : 'غير متوفر بعد - قيد التحقق الميداني',
     equivalenceGroupKey: raw.equivalenceGroupKey || computeEquivalenceKey(raw),
   };

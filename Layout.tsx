@@ -2549,6 +2549,8 @@ export default function Layout({ children }: { children: ReactNode }) {
               <a href="mailto:support@dawaya.online"style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none'}}>
                 support@dawaya.online
               </a>
+              <Link to="/about" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{tr(lang, 'عن دوايا', 'About', 'À propos', 'Acerca de')}</Link>
+              <Link to="/contact" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{tr(lang, 'تواصل معنا', 'Contact', 'Contact', 'Contacto')}</Link>
               <Link to="/terms"style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none'}}>
                 {tr(lang, 'شروط الاستخدام', 'Terms of Use', 'Conditions', 'Términos')}
               </Link>

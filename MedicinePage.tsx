@@ -1076,7 +1076,7 @@ export default function MedicinePage() {
  </div>
  </div>
 
- {/* Right/End: Prominent Official Price & Quick Savings Callout */}
+ {/* Right/End: Prominent Indicative Recorded Price & Quick Savings Callout */}
  <div
  style={{
  background: '#0d1f38',
@@ -2266,6 +2266,12 @@ export default function MedicinePage() {
  }}
  />
  )}
- </main>
+ 
+        <p className="report-medicine-error" style={{ marginTop: '14px', fontSize: '0.9rem' }}>
+          <a href={`mailto:support@dawaya.online?subject=${encodeURIComponent('بلاغ عن خطأ في دواء: ' + (d.nameAr || d.name || id))}&body=${encodeURIComponent('اسم الدواء: ' + (d.nameAr || d.name || '') + '\nرابط الصفحة: ' + window.location.href + '\nالخطأ الذي رأيته:\n')}`}>
+            {lang === 'ar' ? 'وجدت خطأ في بيانات هذا الدواء؟ بلّغ عنه' : 'Found an error in this medicine data? Report it'}
+          </a>
+        </p>
+      </main>
  );
 }

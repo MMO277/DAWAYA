@@ -1971,7 +1971,7 @@ export default function Home() {
  </div>
  <div className="pro-metric-item">
  <strong>10,527</strong>
- <span>{tr(lang, 'باركود موثق', 'Verified Barcodes')}</span>
+ <span>{tr(lang, 'باركود مسجل', 'Recorded Barcodes')}</span>
  </div>
  <div className="pro-metric-item">
  <strong>5,303</strong>
@@ -2426,7 +2426,7 @@ export default function Home() {
  to: '/cost-saver',
  icon: 'receiptText',
  title: isAr ? 'أعرف سعر دواء أو بديله الأرخص': 'Check Drug Price & Cheaper Generic',
- sub: isAr ? 'مقارنة 26,572+ دواء بالسعر الرسمي': 'Compare 26,572+ official EGP prices',
+ sub: isAr ? 'مقارنة 26,572+ دواء بالسعر الاسترشادي المسجل': 'Compare 26,572+ official EGP prices',
  bg: '#eff6ff',
  border: '#93c5fd',
  },

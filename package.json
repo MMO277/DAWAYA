@@ -11,11 +11,11 @@
     "deploy": "npm run build && firebase deploy",
     "test": "node scripts/securityAndIntegrityTestSuite.mjs",
     "seo:bump": "node scripts/bump_content_updated.mjs --from-working-tree",
-    "seo:refresh": "node scripts/bump_content_updated.mjs --from-working-tree && node scripts/build_ssr_medicines.mjs && node scripts/build_brand_families.mjs && node scripts/build_sitemaps.mjs && node scripts/build_routes.mjs && node scripts/build_medicines_index.mjs",
+    "seo:refresh": "node scripts/bump_content_updated.mjs --from-working-tree && node scripts/build_ssr_medicines.mjs && node scripts/build_brand_families.mjs && node scripts/build_sitemaps.mjs && node scripts/build_article_ids.mjs && node scripts/build_routes.mjs && node scripts/build_medicines_index.mjs",
     "prebuild": "npm run seo:refresh"
   },
   "dependencies": {
-    "firebase": "^10.14.1",
+    "firebase": "^13.5.1",
     "html5-qrcode": "^2.3.8",
     "qrcode": "^1.5.4",
     "react": "^18.3.1",

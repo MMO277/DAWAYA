@@ -817,7 +817,7 @@ export default function CostSaver() {
  <th>{tr(lang, 'المستحضر التجاري', 'Brand Name')}</th>
  <th>{tr(lang, 'التركيز والعبوة', 'Strength & Pack')}</th>
  <th>{tr(lang, 'الشركة المنتجة', 'Manufacturer')}</th>
- <th>{tr(lang, 'السعر الرسمي', 'Price')}</th>
+ <th>{tr(lang, 'السعر الاسترشادي المسجل', 'Price')}</th>
  <th>{tr(lang, 'الوفر بسعر الوحدة', 'Per-Unit Saving')}</th>
  </tr>
  </thead>
@@ -927,7 +927,7 @@ export default function CostSaver() {
  <th>{tr(lang, 'الاسم التجاري', 'Trade Name')}</th>
  <th>{tr(lang, 'التركيز والشكل الصيدلاني', 'Strength & Form')}</th>
  <th>{tr(lang, 'الشركة المصنعة', 'Manufacturer')}</th>
- <th>{tr(lang, 'السعر الرسمي', 'Price (EGP)')}</th>
+ <th>{tr(lang, 'السعر الاسترشادي المسجل', 'Price (EGP)')}</th>
  <th>{tr(lang, 'مقارنة كبديل أساسي', 'Action')}</th>
  </tr>
  </thead>

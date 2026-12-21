@@ -24,9 +24,7 @@ export default function QRBlock({ id, name }: { id: string; name: string }) {
       })
       .catch(() => {
         if (active) {
-          setQrDataUrl(
-            `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(fullUrl)}`
-          );
+          setQrDataUrl('');
         }
       });
     return () => {

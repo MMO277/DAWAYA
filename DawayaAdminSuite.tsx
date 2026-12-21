@@ -530,7 +530,7 @@ export function DawayaMedicineAdminManager({
  />
  </div>
  <div>
- <label>{isAr ? 'السعر الرسمي (ج.م)': 'Price (EGP)'}</label>
+ <label>{isAr ? 'السعر الاسترشادي المسجل (ج.م)': 'Price (EGP)'}</label>
  <input
  type="number"
  step="0.01"

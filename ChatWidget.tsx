@@ -396,7 +396,7 @@ export default function ChatWidget() {
         const linesDb = matchedDbItems.map((it) => {
           const alts = getDawayaClassifiedAlternatives(it, 3).exactEquivalents;
           const altStr = alts.length > 0 ? `| بدائل مطابقة أرخص: ${alts.map((a) => `${a.a || a.n} (${a.p || ''} ج.م)`).join('، ')}`: '';
-          return `- الدواء المسجل بقاعدة دوايا: ${it.a || it.n} (${it.n}) | المادة الفعالة: ${it.g || 'راجع العبوة'} | التركيز: ${it.s || ''} | الشكل: ${it.f || ''} | السعر الرسمي: ${it.p ? it.p + 'ج.م': 'غير مسعر'} | الفئة: ${it.d || ''}${altStr}`;
+          return `- الدواء المسجل بقاعدة دوايا: ${it.a || it.n} (${it.n}) | المادة الفعالة: ${it.g || 'راجع العبوة'} | التركيز: ${it.s || ''} | الشكل: ${it.f || ''} | السعر الاسترشادي المسجل: ${it.p ? it.p + 'ج.م': 'غير مسعر'} | الفئة: ${it.d || ''}${altStr}`;
         });
         dbDrugContext = `\n[بيانات الدواء الرسمية من قاعدة بيانات دوايا (26,572 دواء):\n${linesDb.join('\n')}]`;
       }
@@ -644,13 +644,13 @@ export default function ChatWidget() {
       { id: `${Date.now()}-u`, who: 'me', text: isAr ? 'رسالة صوتية مسجلة...': 'Voice message...'},
     ]);
     try {
-      const history: ChatMessage[] = msgs.slice(-6).map((m) => ({ who: m.who, text: m.text }));
+      const history: ChatMessage[] = msgs.slice(-6).map((m) => ({ who: m.who, text: m.text || '' }));
       const { transcript, reply } = await askGeminiWithAudio(audioBase64, audioMimeType, history, '', lang);
       const cleanedReply = cleanAssistantMarkdown(reply);
       setMsgs((prev) => {
         const updated = [...prev];
         for (let i = updated.length - 1; i >= 0; i--) {
-          if (updated[i].who === 'me' && (updated[i].text.startsWith('رسالة صوتية') || updated[i].text.startsWith('Voice message'))) {
+          if (updated[i].who === 'me' && ((updated[i].text || '').startsWith('رسالة صوتية') || (updated[i].text || '').startsWith('Voice message'))) {
             if (transcript) updated[i] = { ...updated[i], text: `${transcript}`};
             break;
           }

@@ -334,7 +334,7 @@ export default function CompareDrugs() {
  <p style={{ margin: 0, color: '#15803d', fontWeight: 800 }}>
  {''}
  {isAr
- ? `فارق السعر الرسمي: ${Math.abs(dwMedA.priceEgp - dwMedB.priceEgp).toFixed(2)} ج.م لصالح «${
+ ? `فارق السعر الاسترشادي المسجل: ${Math.abs(dwMedA.priceEgp - dwMedB.priceEgp).toFixed(2)} ج.م لصالح «${
  dwMedA.priceEgp < dwMedB.priceEgp ? dwMedA.brandNameAr : dwMedB.brandNameAr
  }».`
  : `Official Price Difference: ${Math.abs(dwMedA.priceEgp - dwMedB.priceEgp).toFixed(2)} EGP cheaper with "${
@@ -369,7 +369,7 @@ export default function CompareDrugs() {
  <td>{dwMedB.strength} — {dwMedB.dosageForm}</td>
  </tr>
  <tr>
- <td><b>{isAr ? 'السعر الرسمي والعبوة': 'Official Price & Pack'}</b></td>
+ <td><b>{isAr ? 'السعر الاسترشادي المسجل والعبوة': 'Official Price & Pack'}</b></td>
  <td>
  <span className="badge approved">{dwMedA.priceEgp !== null ? `${dwMedA.priceEgp} EGP`: '—'}</span>{''}
  <span className="small muted">{dwMedA.packageUnits}</span>
@@ -602,7 +602,7 @@ export default function CompareDrugs() {
  <td>{pkgB.manufacturer} ({pkgB.countryOfOrigin})</td>
  </tr>
  <tr>
- <td><b>{isAr ? 'السعر الرسمي المعتمد': 'Official Price (EGP)'}</b></td>
+ <td><b>{isAr ? 'السعر الاسترشادي المسجل المعتمد': 'Official Price (EGP)'}</b></td>
  <td>
  <span className="badge approved"style={{ fontSize: '0.95rem'}}>
  {pkgA.priceEgp ? `${pkgA.priceEgp.toFixed(2)} ج.م`: '—'}

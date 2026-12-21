@@ -185,7 +185,7 @@ export interface DawayaMedicineRecord {
  packageUnits: string;
  manufacturer: string;
  barcode: string | null;
- barcodeStatus: 'verified'| 'requires_verification'| 'unavailable';
+ barcodeStatus: 'recorded'| 'requires_verification'| 'unavailable';
  priceEgp: number | null;
  oldPriceEgp: number | null;
  priceSource: string;
@@ -244,7 +244,7 @@ export interface DawayaImportReport {
  multiIngredientMedicinesCount: number;
  uniqueManufacturersCount: number;
  verifiedPricesCount: number;
- verifiedBarcodesCount: number;
+ recordedBarcodesCount: number;
  chunkFilesGenerated: number;
  recordsPerChunk: number;
  missingFieldsBreakdown: Record<string, number>;
@@ -516,8 +516,8 @@ function syncPriceToCoreCommercialProducts(itemOrId: string, newPrice: number, b
  pkg.priceEgp = newPrice;
  pkg.priceUpdatedDate = new Date().toISOString().slice(0, 10);
  pkg.unitPriceNote = {
- ar: `السعر الرسمي المحدث: ${newPrice.toFixed(2)} ج.م`,
- en: `Updated Official Price: ${newPrice.toFixed(2)} EGP`,
+ ar: `السعر الاسترشادي المسجل المحدث: ${newPrice.toFixed(2)} ج.م`,
+ en: `Updated Indicative Recorded Price: ${newPrice.toFixed(2)} EGP`,
  };
  }
  }
@@ -1965,19 +1965,19 @@ export function dawayaRecordToMedicineMonograph(rec: DawayaMedicineRecord): Medi
  };
  m.priceEgypt = {
  ar: rec.priceEgp
- ? `• السعر الرسمي المسجل: ${rec.priceEgp.toFixed(2)} جنيه مصري${
+ ? `• السعر الاسترشادي المسجل المسجل: ${rec.priceEgp.toFixed(2)} جنيه مصري${
  rec.oldPriceEgp ? `\n• السعر السابق قبل التحديث: ${rec.oldPriceEgp.toFixed(2)} جنيه مصري`: ''
  }\n• الشركة المنتجة: ${rec.manufacturer}\n• حالة التحقق: ${
  rec.verificationStatus === 'verified'? 'سجل مكتمل البيانات الأساسية': 'يتطلب استكمال بعض الحقول من النشرة'
  }`
- : 'السعر الرسمي غير متوفر في السجل المرفوع — يرجى التحقق من التسعيرة الجبرية الحديثة لهيئة الدواء المصرية.',
+ : 'السعر الاسترشادي المسجل غير متوفر في السجل المرفوع — يرجى التحقق من التسعيرة المسجلة الحديثة لهيئة الدواء المصرية.',
  en: rec.priceEgp
  ? `• Official Listed Price: ${rec.priceEgp.toFixed(2)} EGP${
  rec.oldPriceEgp ? `\n• Previous Price: ${rec.oldPriceEgp.toFixed(2)} EGP`: ''
  }\n• Manufacturer: ${rec.manufacturer}\n• Verification Status: ${
  rec.verificationStatus === 'verified'? 'Verified Core Record': 'Requires Additional Field Verification'
  }`
- : 'Official price is not listed in the imported record — please verify against latest EDA pricing.',
+ : 'Indicative recorded price is not listed in the imported record — please verify against latest EDA pricing.',
  };
  m.substitutes = {
  ar: substitutesAr,

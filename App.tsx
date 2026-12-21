@@ -16,7 +16,7 @@ import { EmergencyLocationProvider } from './emergencyLocation';
 const AuthModal = lazyWithRetry(() => import('./AuthModal'));
 const FamilyCareHub = lazyWithRetry(() => import('./FamilyCareHub'));
 import Home from './Home';
-import { TermsPage, PrivacyPage, SourcesPage } from './LegalPages';
+import { TermsPage, PrivacyPage, SourcesPage, AboutPage, ContactPage } from './LegalPages';
 import { startPartnerEcosystemSync } from './partnerService';
 
 /**
@@ -321,6 +321,8 @@ export default function App() {
                 <Route path="/courier"element={<RoleGate kind="courier"><DawayaCourierPortal /></RoleGate>} />
                 <Route path="/warehouse-portal"element={<DawayaWarehousePortal />} />
                 <Route path="/account"element={<AccountPage />} />
+                <Route path="/about"element={<AboutPage />} />
+                <Route path="/contact"element={<ContactPage />} />
                 <Route path="/terms"element={<TermsPage />} />
                 <Route path="/privacy"element={<PrivacyPage />} />
                 <Route path="/sources"element={<SourcesPage />} />
