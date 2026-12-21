@@ -22,7 +22,7 @@ export interface DatabaseAuditReport {
   totalActiveIngredients: number;
   totalCommercialProducts: number;
   totalManufacturers: number;
-  verifiedBarcodesCount: number;
+  recordedBarcodesCount: number;
   pendingBarcodesCount: number;
   verifiedPricesCount: number;
   duplicateProductIds: string[];
@@ -53,7 +53,7 @@ export function runDatabaseQualityAudit(
 
   const manufacturers = new Set<string>();
   const dosageFormBreakdown: Record<string, number> = {};
-  let verifiedBarcodesCount = 0;
+  let recordedBarcodesCount = 0;
   let pendingBarcodesCount = 0;
   let verifiedPricesCount = 0;
 
@@ -75,14 +75,14 @@ export function runDatabaseQualityAudit(
         tradeName: p.tradeNameAr,
         field: 'priceEgp',
         severity: 'warning',
-        messageAr: 'السعر الرسمي يحتاج إلى مراجعة وتحديث من تسعيرة هيئة الدواء المصرية.',
-        messageEn: 'Official price requires verification against latest EDA pricing decree.',
+        messageAr: 'السعر الاسترشادي المسجل يحتاج إلى مراجعة وتحديث من تسعيرة هيئة الدواء المصرية.',
+        messageEn: 'Indicative recorded price requires verification against latest EDA pricing decree.',
       });
     }
 
     // 2. Check Barcodes
     if (p.barcode) {
-      verifiedBarcodesCount++;
+      recordedBarcodesCount++;
       const cleanBc = p.barcode.trim();
       if (!/^\d{8,14}$/.test(cleanBc)) {
         invalidBarcodeFormats.push(`${p.productId}: ${cleanBc}`);
@@ -124,7 +124,7 @@ export function runDatabaseQualityAudit(
     totalActiveIngredients: ACTIVE_INGREDIENTS.length,
     totalCommercialProducts: products.length,
     totalManufacturers: manufacturers.size,
-    verifiedBarcodesCount,
+    recordedBarcodesCount,
     pendingBarcodesCount,
     verifiedPricesCount,
     duplicateProductIds,

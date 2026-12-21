@@ -39,7 +39,7 @@ import {
   medicineTitle,
 } from './_seo/medicine.js';
 import { routeArticle } from './_seo/routeArticle.js';
-import { ARTICLE_IDS } from './_seo/articleIds.js';
+import { ARTICLE_IDS, ARTICLE_META } from './_seo/articleIds.js';
 import {
   brandArticle,
   brandDescription,
@@ -315,7 +315,9 @@ export async function onRequest(context) {
   }
 
   // ---- app routes with copy of their own (or a duplicate of one that has) ----
-  const entry = ROUTE_SEO[path] || (canonicalOverride ? ROUTE_SEO[canonicalOverride] : null);
+  const articleMeta = articleMatch ? ARTICLE_META[decodeURIComponent(articleMatch[1])] : null;
+  const articleEntry = articleMeta ? { title: `${articleMeta.title} | دوايا`, description: articleMeta.summary, h1: articleMeta.title, lead: articleMeta.summary, bullets: [] } : null;
+  const entry = ROUTE_SEO[path] || articleEntry || (canonicalOverride ? ROUTE_SEO[canonicalOverride] : null);
   if (entry && !privateRoute) {
     const canonicalPath = canonicalOverride || path;
     const canonical = `${origin}${canonicalPath}`;

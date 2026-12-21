@@ -2316,7 +2316,7 @@ export function buildOpenEgyptianOfflineFallback(userText: string, lang: Lang): 
  `**بيانات «${directMed.a || directMed.n}» من موسوعة دوايا المصرية:**`,
  `• **المادة الفعالة:** ${directMed.g || 'راجع النشرة الداخلية للدواء'}`,
  `• **الشكل الصيدلي:** ${directMed.d || 'عبوة دوائية'}`,
- `• **السعر الرسمي المسجل:** ${directMed.p ? `${directMed.p.toFixed(2)} ج.م`: 'غير محدد بالسجل'}`,
+ `• **السعر الاسترشادي المسجل المسجل:** ${directMed.p ? `${directMed.p.toFixed(2)} ج.م`: 'غير محدد بالسجل'}`,
  ];
  if (cheaperEq) {
  lines.push(`• **بديل بنفس المادة والتركيز والشكل أوفر بسعر الوحدة (${cheaperEq.cmp?.savedPct}%):** ${cheaperEq.e.a || cheaperEq.e.n} بسعر عبوة **${cheaperEq.e.p?.toFixed(2)} ج.م** — تأكد من الصيدلي قبل الاستبدال`);
@@ -2325,7 +2325,7 @@ export function buildOpenEgyptianOfflineFallback(userText: string, lang: Lang): 
  return lines.join('\n');
  }
  return (
- `**${directMed.n}** — Active Ingredient: ${directMed.g || 'N/A'} | Form: ${directMed.d || 'N/A'} | Official Price: ${directMed.p ? directMed.p + 'EGP': 'N/A'}`+
+ `**${directMed.n}** — Active Ingredient: ${directMed.g || 'N/A'} | Form: ${directMed.d || 'N/A'} | Indicative Recorded Price: ${directMed.p ? directMed.p + 'EGP': 'N/A'}`+
  (cheaperEq ? `| Cheaper per unit (${cheaperEq.cmp?.savedPct}%): ${cheaperEq.e.n} (${cheaperEq.e.p} EGP/pack) — confirm substitution with your pharmacist`: '')
  );
  }

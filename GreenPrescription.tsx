@@ -2,7 +2,8 @@ import { glyphName } from './medicalGlyph';
 import SymptomNursingCareSystem from './SymptomNursingCareSystem';
 import { pick, tr } from './types';
 import { useEmergencyLocation } from './emergencyLocation';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import QRCode from 'qrcode';
 import { Link } from 'react-router-dom';
 import Icon from './Icon';
 import { useLang } from './i18n';
@@ -24,6 +25,7 @@ export default function GreenPrescription() {
 
   const [section, setSection] = useState<ActiveSection>('nursing_care');
   const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [qrDataUrl, setQrDataUrl] = useState('');
 
   // Zero-PII ephemeral state (kept strictly in memory, never saved to localStorage or sent anywhere)
   const [pathway, setPathway] = useState<SymptomPathwayId | null>(null);
@@ -59,6 +61,7 @@ export default function GreenPrescription() {
   );
 
   const publicFeatureUrl = `${window.location.origin}${window.location.pathname}#/green-prescription`;
+  useEffect(() => { QRCode.toDataURL(publicFeatureUrl, { width: 200, margin: 1 }).then(setQrDataUrl).catch(() => setQrDataUrl('')); }, [publicFeatureUrl]);
 
   function toggleRedFlag(id: string) {
     setValidationMsg('');
@@ -824,7 +827,7 @@ export default function GreenPrescription() {
               }}
             >
               <img
-                src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(publicFeatureUrl)}`}
+                src={qrDataUrl}
                 alt="Green Prescription Public QR Code"
                 width={180}
                 height={180}

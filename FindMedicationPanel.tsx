@@ -886,14 +886,14 @@ export default function FindMedicationPanel({
  {/* Price & Sync Source */}
  <div className="small"style={{ marginTop: '8px', lineHeight: 1.6 }}>
  <div>
- <b>{isAr ? 'السعر الموثق:': 'Verified Price:'} </b>
+ <b>{isAr ? 'سعر الصيدلية المعلن:': 'Declared pharmacy price:'} </b>
  {evalResult.verifiedPriceEgp !== null ? (
  <strong style={{ color: '#15803d'}}>
  {evalResult.verifiedPriceEgp.toFixed(2)} {isAr ? 'ج.م': 'EGP'}
  </strong>
  ) : selectedProduct.priceEgp !== null ? (
  <span>
- {selectedProduct.priceEgp.toFixed(2)} {isAr ? 'ج.م (التسعيرة الرسمية الاسترشادية)': 'EGP (Official EDA Guide Price)'}
+ {selectedProduct.priceEgp.toFixed(2)} {isAr ? 'ج.م (التسعيرة الاسترشادية المسجلة الاسترشادية)': 'EGP (Indicative recorded guide price)'}
  </span>
  ) : (
  <span className="muted">
