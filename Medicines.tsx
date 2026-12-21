@@ -405,7 +405,7 @@ export default function Medicines() {
  }
  if (sortBy === 'verified_first') {
  if (a.barcodeStatus !== b.barcodeStatus) {
- return a.(barcodeStatus === 'verified' || barcodeStatus === 'recorded')? -1 : 1;
+ return (a.barcodeStatus === 'verified' || a.barcodeStatus === 'recorded')? -1 : 1;
  }
  return a.tradeNameEn < b.tradeNameEn ? -1 : a.tradeNameEn > b.tradeNameEn ? 1 : 0;
  }
