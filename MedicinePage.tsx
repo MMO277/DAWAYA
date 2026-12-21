@@ -1076,7 +1076,7 @@ export default function MedicinePage() {
  </div>
  </div>
 
- {/* Right/End: Prominent Official Price & Quick Savings Callout */}
+ {/* Right/End: Prominent Indicative Recorded Price & Quick Savings Callout */}
  <div
  style={{
  background: '#0d1f38',

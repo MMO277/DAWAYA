@@ -128,7 +128,7 @@ export function answerFromSiteData(question: string, ctx: LocalAnswerContext): L
   if (/(سعر|بكام|كم سعر)/.test(q) && ctx.cataloguePrice) {
     const hit = ctx.cataloguePrice(raw);
     if (hit && hit.price) {
-      return { intent: 'price', text: `السعر الرسمي المسجل في دليل دوايا لـ ${hit.name}: ${hit.price} ج.م. سعر الصيدلية ممكن يختلف لو فيه خصم أو عرض.`};
+      return { intent: 'price', text: `السعر الاسترشادي المسجل المسجل في دليل دوايا لـ ${hit.name}: ${hit.price} ج.م. سعر الصيدلية ممكن يختلف لو فيه خصم أو عرض.`};
     }
   }
 

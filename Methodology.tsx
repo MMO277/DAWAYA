@@ -173,7 +173,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  apaCitation:
  'WHO Collaborating Centre for Drug Statistics Methodology. (2024). ATC/DDD Index 2024 (J01 Antibacterials for systemic use). Norwegian Institute of Public Health & GS1 Egypt.',
  summaryAr:
- 'مرجع الأكواد التشريحية الكيميائية العلاجية القياسية (ATC Codes مثل J01CR02 و J01DD04) والباركود الخطي المصري الموثق الذي يبدأ بالكود القومي (622).',
+ 'مرجع الأكواد التشريحية الكيميائية العلاجية القياسية (ATC Codes مثل J01CR02 و J01DD04) والباركود الخطي المصري المسجل الذي يبدأ بالكود القومي (622).',
  summaryEn:
  'Standardized Anatomical Therapeutic Chemical (ATC) codes and GS1 Egypt EAN-13 (622) carton barcodes used by the live camera scanner.',
  url: 'https://atcddd.fhi.no/atc_ddd_index/',

@@ -914,6 +914,8 @@ async function gatherLiveInternetContext(rawQuestion: string): Promise<{
  webContextForAi: string;
 }> {
  const q = rawQuestion.trim();
+ // Privacy/scope: no silent weather/exchange/prayer/sports third-party calls from a medicine platform.
+ return { directFormattedReply: null, webContextForAi: ''};
  if (!q) return { directFormattedReply: null, webContextForAi: ''};
 
  // 1) Football & Match Queries (including "مين هيلعب انهارده يعني")

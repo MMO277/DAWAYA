@@ -1971,7 +1971,7 @@ export default function Home() {
  </div>
  <div className="pro-metric-item">
  <strong>10,527</strong>
- <span>{tr(lang, 'باركود مسجل', 'Verified Barcodes')}</span>
+ <span>{tr(lang, 'باركود مسجل', 'Recorded Barcodes')}</span>
  </div>
  <div className="pro-metric-item">
  <strong>5,303</strong>
