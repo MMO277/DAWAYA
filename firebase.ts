@@ -7,7 +7,6 @@ import {
   Firestore,
 } from 'firebase/firestore';
 import { getAuth, Auth } from 'firebase/auth';
-import { getStorage, FirebaseStorage } from 'firebase/storage';
 
 export interface DawayaFirebaseConfig {
   apiKey: string;
@@ -173,5 +172,6 @@ function createPersistentFirestore(firebaseApp: FirebaseApp): Firestore {
 
 export const db: Firestore = (app ? createPersistentFirestore(app) : null) as unknown as Firestore;
 export const auth: Auth = (app ? getAuth(app) : null) as unknown as Auth;
-export const storage: FirebaseStorage | null =
-  app && activeConfig?.storageBucket?.trim() ? getStorage(app) : null;
+/** Storage SDK is loaded on demand only (see firebaseStorage.ts); the
+ *  homepage/boot graph must not pay for it. */
+export const hasStorageBucket: boolean = Boolean(activeConfig?.storageBucket?.trim());

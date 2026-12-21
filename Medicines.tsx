@@ -10,7 +10,7 @@ import {
  evaluateDrugHydrationRequirement,
  evaluatePillSplittingAndMealProtocol,
  evaluateSuddenStopReboundRisk,
-} from './medicationSafetyEngine';
+} from './medicationGuidance';
 import { ChangeEvent, ReactNode, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLang } from './i18n';

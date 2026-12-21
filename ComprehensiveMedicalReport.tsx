@@ -6,7 +6,7 @@ import { tr, pick } from './types';
 import { useAuth } from './authContext';
 import { ALLERGEN_CATEGORIES, useSyncedHealthProfile } from './allergyData';
 import { formatFrequencyLabel, formatTime12Hour, useSyncedSchedules } from './trackerData';
-import { evaluateMedicationSafety } from './medicationSafetyEngine';
+import { useMedicationSafetyAssessment } from './medicationSafetyHook';
 import DawayaLogo from './DawayaLogo';
 import Disclaimer from './Disclaimer';
 
@@ -126,17 +126,17 @@ export default function ComprehensiveMedicalReport() {
   }, [schedules, profile.medications, profile.activeMedications, isAr]);
 
   // Safety evaluation of current medications
-  const safetyReport = useMemo(() => {
-    const rawMeds = unifiedMedications.map((m, i) => ({
-      id: `rep-${i}`,
-      rawName: m.name,
-    }));
-    return evaluateMedicationSafety({
-      medications: rawMeds,
+  const safetyReport = useMedicationSafetyAssessment(
+    {
+      medications: unifiedMedications.map((m, i) => ({
+        id: `rep-${i}`,
+        rawName: m.name,
+      })),
       healthProfile: profile,
       includeProfileActiveMedications: true,
-    });
-  }, [unifiedMedications, profile]);
+    },
+    [unifiedMedications, profile]
+  );
 
   const handleShareWhatsApp = () => {
     const allergiesText =

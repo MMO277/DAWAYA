@@ -10,8 +10,7 @@ import {
   setDoc,
   writeBatch,
 } from 'firebase/firestore';
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
-import { db, configured, storage } from './firebase';
+import { db, configured } from './firebase';
 import {
   AdminAuditLogRecord,
   AuditActionType,

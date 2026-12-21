@@ -19,8 +19,8 @@
  * only when authenticated and Firebase Storage is configured, reporting real upload results.
  */
 
-import { ref, uploadString, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { configured, storage } from './firebase';
+import { configured } from './firebase';
+import { loadFirebaseStorage } from './firebaseStorage';
 import { Lang } from './types';
 import { MedicalDocumentCategory } from './allergyData';
 import {
@@ -1496,7 +1496,8 @@ export async function uploadMedicalDocumentToStorage(params: {
  };
  }
 
- if (!configured || !storage) {
+ const loadedStorage = configured ? await loadFirebaseStorage().catch(() => null) : null;
+ if (!configured || !loadedStorage) {
  return {
  uploadedToCloud: false,
  errorAr:
@@ -1510,6 +1511,7 @@ export async function uploadMedicalDocumentToStorage(params: {
  const storagePath = `patient_documents/${params.uid}/${params.docId}_${safeName}`;
 
  try {
+ const { storage, ref, uploadBytes, uploadString, getDownloadURL } = loadedStorage;
  const fileRef = ref(storage, storagePath);
  if (params.rawFile) {
  await uploadBytes(fileRef, params.rawFile, { contentType: params.mimeType });

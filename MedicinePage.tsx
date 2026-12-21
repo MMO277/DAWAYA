@@ -6,17 +6,21 @@ import { scheduleMultipleNativeDoseAlarms } from './nativeAlarmService';
 import { MedicineDriverAndInjectionBanner } from './egyptianClinicalInnovations';
 import { EdaCounterfeitRadarCard } from './edaCounterfeitRadar';
 import {
- evaluateMedicationSafety,
  evaluateOccupationalDrugSafety,
  evaluateDrugHydrationRequirement,
  evaluatePillSplittingAndMealProtocol,
  evaluateSuddenStopReboundRisk,
-} from './medicationSafetyEngine';
-import FindMedicationPanel from './FindMedicationPanel';
-import Mechanism3DViewer from './Mechanism3DViewer';
-import { useEffect, useMemo, useState } from 'react';
+} from './medicationGuidance';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+// Route-only panels: partner ordering (partnerService), 3D mechanism, brand
+// family and the staff editor never belong in the medicine-page chunk.
+const FindMedicationPanel = lazy(() => import('./FindMedicationPanel'));
+const Mechanism3DViewer = lazy(() => import('./Mechanism3DViewer'));
+const BrandFamilyPanel = lazy(() => import('./BrandFamilyPanel'));
+const QuickProductEditorModal = lazy(() =>
+ import('./CommercialCatalogEditor').then((m) => ({ default: m.QuickProductEditorModal }))
+);
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import BrandFamilyPanel from './BrandFamilyPanel';
 import { BRAND_PAGES, BRAND_REDIRECTS } from './brandPages';
 import { useLang } from './i18n';
 import { fetchOne, findLocalMedicine } from './medicinesApi';
@@ -28,7 +32,6 @@ import { ACTIVE_INGREDIENTS, EgyptianCommercialProduct } from './egyptianDrugDat
 import { useAuth, isStaffOrAdminRole } from './authContext';
 import { compareUnitPrices, formatUnitPrice, unitPriceOf } from './alternativePricing';
 import { useLiveDrugCatalog } from './liveCatalogSync';
-import { QuickProductEditorModal } from './CommercialCatalogEditor';
 import { hasAssessableHealthProfile, useSyncedHealthProfile } from './allergyData';
 import { useSyncedSchedules } from './trackerData';
 import { getClinicalProProfile, useClinicalProMode } from './clinicalProData';
@@ -440,33 +443,54 @@ export default function MedicinePage() {
  setM(undefined);
  }
 
- fetchFastDawayaMedicineById(id).then((fast) => {
- if (!active || !fast) return;
+ // SSR shard first (~250KB): it carries price, indications, warnings and
+ // classified alternatives, so the full search index (8.2MB) and the detail
+ // chunk (multi-MB) are NOT downloaded for a plain medicine-page visit.
+ // They load only as a fallback (no shard entry) or on demand below
+ // (scientific monograph / authenticity / safety evidence / staff edit).
+ void (async () => {
+ const fast = await fetchFastDawayaMedicineById(id).catch(() => null);
+ if (!active) return;
+ if (fast) {
  setDawayaRecord((prev) => prev || fast);
  setM((prev) => prev || dawayaRecordToMedicineMonograph(fast));
- });
- fetchFullDawayaMedicineById(id).then((dRec) => {
+ return;
+ }
+ const dRec = await fetchFullDawayaMedicineById(id).catch(() => null);
  if (!active) return;
  if (dRec) {
  setDawayaRecord(dRec);
  setM((prev) => prev || dawayaRecordToMedicineMonograph(dRec));
+ return;
  }
- });
-
- fetchOne(id)
- .then((res) => {
+ try {
+ const res = await fetchOne(id);
  if (!active) return;
  if (res) setM(res);
  else if (!localMed) setM(null);
- })
- .catch(() => {
- if (!active) return;
- if (!localMed) setM(null);
- });
+ } catch {
+ if (active && !localMed) setM(null);
+ }
+ })();
  return () => {
  active = false;
  };
  }, [id]);
+
+ const fullRecordRequestedRef = useRef(false);
+ useEffect(() => {
+ const needsFull =
+ activeBottomTab !== 'order_pharmacy' || safetyEvidenceOpen || isStaffOrAdminRole(role);
+ if (!needsFull || fullRecordRequestedRef.current) return;
+ fullRecordRequestedRef.current = true;
+ let active = true;
+ void fetchFullDawayaMedicineById(id)
+ .then((dRec) => {
+ if (active && dRec) setDawayaRecord(dRec);
+ })
+ .catch(() => {});
+ return () => { active = false; };
+ }, [activeBottomTab, safetyEvidenceOpen, role, id]);
 
  const commercialPackages = useMemo(
  () => (m ? liveCatalogProducts.filter((p) => p.activeIngredientId === m.id) : []),
@@ -479,16 +503,21 @@ export default function MedicinePage() {
  // be presented, priced or counted as if it were.
  const classifiedAlternatives = useMemo(() => {
  const idxItem = findDawayaIndexItemSync(id);
- if (!idxItem) return { exactEquivalents: [], sameIngredientDifferentFormOrStrength: [] };
- return getDawayaClassifiedAlternatives(idxItem, 12);
+ if (idxItem) return getDawayaClassifiedAlternatives(idxItem, 12);
+ // Search index not loaded (plain medicine visit): use the SSR shard's
+ // pre-classified alternatives instead of downloading the index for them.
+ const ssr = (dawayaRecord as any)?.ssrAlternatives;
+ if (ssr) return ssr as ReturnType<typeof getDawayaClassifiedAlternatives>;
+ return { exactEquivalents: [], sameIngredientDifferentFormOrStrength: [] };
  }, [id, dawayaRecord]);
  const dawayaEquivalents = classifiedAlternatives.exactEquivalents;
  const differentFormAlternatives = classifiedAlternatives.sameIngredientDifferentFormOrStrength;
 
  const cheapestBioequivalent = useMemo(() => {
  const idxItem = findDawayaIndexItemSync(id);
- if (!idxItem || !idxItem.p || idxItem.p <= 0) return null;
- const target = { priceEgp: idxItem.p, packText: `${idxItem.n} ${idxItem.a}` };
+ const currentP = idxItem?.p || dawayaRecord?.priceEgp || 0;
+ if (!currentP || currentP <= 0) return null;
+ const target = { priceEgp: currentP, packText: `${dawayaRecord?.brandNameEn || idxItem?.n || ''} ${dawayaRecord?.brandNameAr || idxItem?.a || ''}` };
  // Saving is per unit, normalised to this pack's size. A smaller pack
  // with a lower sticker price is not a saving, and when either pack
  // size is not stated no saving is claimed at all.
@@ -499,7 +528,7 @@ export default function MedicinePage() {
  if (!best || comparison.savedPct > best.comparison.savedPct) best = { item: eq, comparison };
  }
  if (!best) return null;
- return { item: best.item, currentPrice: idxItem.p, comparison: best.comparison };
+ return { item: best.item, currentPrice: currentP, comparison: best.comparison };
  }, [id, dawayaRecord, dawayaEquivalents]);
 
  useEffect(() => {
@@ -533,10 +562,23 @@ export default function MedicinePage() {
  [m, ingMeta]
  );
 
- const safetyAssessment = useMemo(
- () =>
- m
- ? evaluateMedicationSafety({
+ const [safetyAssessment, setSafetyAssessment] = useState<any>(null);
+ useEffect(() => {
+ // The full safety engine + interaction shards load only when there is a
+ // personal profile/schedule to check this medicine against. Anonymous
+ // visitors get the record's own warnings (incomplete-check wording),
+ // without downloading the engine.
+ const hasPersonalContext =
+ hasAssessableHealthProfile(profile) ||
+ (schedules || []).length > 0 ||
+ ((profile as any)?.medications || []).some((x: any) => x?.status === 'active') ||
+ ((profile as any)?.activeMedications || []).length > 0;
+ if (!m || !hasPersonalContext) {
+ setSafetyAssessment(null);
+ return;
+ }
+ let active = true;
+ const input = {
  medications: [
  {
  id: m.id,
@@ -557,15 +599,18 @@ export default function MedicinePage() {
  rawName: s.medicineName,
  name: s.medicineName,
  strength: s.prescribedDose,
- sourceType: 'prescription'as const,
+ sourceType: 'prescription' as const,
  })),
  ],
  healthProfile: profile,
  includeProfileActiveMedications: true,
- })
- : null,
- [m, dawayaRecord, profile, schedules]
- );
+ };
+ void import('./medicationSafetyEngine')
+ .then((engine) => engine.evaluateMedicationSafetyAsync(input as any))
+ .then((result) => { if (active) setSafetyAssessment(result); })
+ .catch(() => { if (active) setSafetyAssessment(null); });
+ return () => { active = false; };
+ }, [m, dawayaRecord, profile, schedules]);
 
  const personalProfileFlagMatches = useMemo(() => {
  if (!dawayaRecord?.warningsFlags || !profile) return [];
@@ -803,9 +848,9 @@ export default function MedicinePage() {
  const hasSafetyIssues = findingsList.length > 0 || personalProfileFlagMatches.length > 0 || occAlerts.length > 0;
  const profileAssessable = hasAssessableHealthProfile(profile);
  const combinedSafetyLines: string[] = [
- ...findingsList.map((f) => `${pick(f.title, lang)} — ${pick(f.reason, lang)}`),
+ ...findingsList.map((f: any) => `${pick(f.title, lang)} — ${pick(f.reason, lang)}`),
  ...personalProfileFlagMatches,
- ...occAlerts.map((oa) => (isAr ? oa.warningAr : oa.warningEn)),
+ ...occAlerts.map((oa) => (isAr ? oa.warningAr : oa.warningAr)),
  ];
 
  const whatsappOrderUrl = `https://wa.me/?text=${encodeURIComponent(
@@ -1036,7 +1081,7 @@ export default function MedicinePage() {
  <p className="small muted"style={{ margin: '0 0 12px', lineHeight: 1.5 }}>
  {uses || pick(m.drugClass, lang)}
  </p>
- {brandConfig ? <BrandFamilyPanel config={brandConfig} /> : null}
+ {brandConfig ? (<Suspense fallback={null}><BrandFamilyPanel config={brandConfig} /></Suspense>) : null}
 
  {/* 4 Clean Info Pills Grid */}
  <div
@@ -2116,7 +2161,7 @@ export default function MedicinePage() {
 
  {activeBottomTab === 'order_pharmacy'&& (
  <div id="dawaya-order-from-pharmacy-section">
- <FindMedicationPanel activeIngredientId={m.id} />
+ <Suspense fallback={null}><FindMedicationPanel activeIngredientId={m.id} /></Suspense>
  </div>
  )}
 
@@ -2162,11 +2207,13 @@ export default function MedicinePage() {
  )}
 
  {ingMeta && (
+ <Suspense fallback={null}>
  <Mechanism3DViewer
  medicineId={m.id}
  medicineTitle={pick(m.genericName, lang)}
  scientificName={pick(m.activeIngredients, 'en')}
  />
+ </Suspense>
  )}
 
  {displayOrder.filter((f) => FIELD_LABELS[f]).map((f) => {
@@ -2256,7 +2303,7 @@ export default function MedicinePage() {
  <Disclaimer />
 
  {(addingPkg || editingPkg !== null) && (
- <QuickProductEditorModal
+ <Suspense fallback={null}><QuickProductEditorModal
  product={editingPkg}
  defaultIngredientId={m?.id}
  uid={user?.uid}
@@ -2264,7 +2311,7 @@ export default function MedicinePage() {
  setAddingPkg(false);
  setEditingPkg(null);
  }}
- />
+ /></Suspense>
  )}
  
         <p className="report-medicine-error" style={{ marginTop: '14px', fontSize: '0.9rem' }}>

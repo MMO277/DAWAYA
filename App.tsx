@@ -16,8 +16,13 @@ import { EmergencyLocationProvider } from './emergencyLocation';
 const AuthModal = lazyWithRetry(() => import('./AuthModal'));
 const FamilyCareHub = lazyWithRetry(() => import('./FamilyCareHub'));
 import Home from './Home';
-import { TermsPage, PrivacyPage, SourcesPage, AboutPage, ContactPage } from './LegalPages';
-import { startPartnerEcosystemSync } from './partnerService';
+// Legal pages and the partner ecosystem are route-only: neither belongs in
+// the homepage/boot graph.
+const TermsPage = lazyWithRetry(() => import('./LegalPages').then((m) => ({ default: m.TermsPage })));
+const PrivacyPage = lazyWithRetry(() => import('./LegalPages').then((m) => ({ default: m.PrivacyPage })));
+const SourcesPage = lazyWithRetry(() => import('./LegalPages').then((m) => ({ default: m.SourcesPage })));
+const AboutPage = lazyWithRetry(() => import('./LegalPages').then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazyWithRetry(() => import('./LegalPages').then((m) => ({ default: m.ContactPage })));
 
 /**
  * Offline-safe & OTA-safe lazy loader.
@@ -289,7 +294,7 @@ export default function App() {
       // Quota: partner collections are not needed for public medicine browsing.
       // Start their Firestore listeners only on pharmacy/partner/admin routes.
       if (/^\/(pharmacies|partners|partner\/|pharmacy-|admin|dashboard|shop|cart|orders)/.test(pathname)) {
-        startPartnerEcosystemSync();
+        void import('./partnerService').then((m) => m.startPartnerEcosystemSync()).catch(() => {});
       }
       // Search index (1.7MB compressed) is NOT warmed on the homepage: it
       // loads on first search focus (Home) or on the medicines page itself,

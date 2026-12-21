@@ -391,7 +391,7 @@ function SmartCrossClinicSafetyBanner() {
       .then((m) => {
         if (!alive) return;
         try {
-          setSafetyResult(m.evaluateMedicationSafety({ medications: rawMeds, healthProfile: profile }));
+          void m.evaluateMedicationSafetyAsync({ medications: rawMeds, healthProfile: profile }).then((r) => { if (alive) setSafetyResult(r); }).catch(() => { if (alive) setSafetyResult(null); });
         } catch (err) {
           console.warn('Cross-clinic safety check silent fallback:', err);
           setSafetyResult(null);
@@ -544,6 +544,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   const [idleOverlaysReady, setIdleOverlaysReady] = useState(false);
   const [chatReady, setChatReady] = useState(false);
+  const [chatOpenIntent, setChatOpenIntent] = useState<'assistant' | 'sos' | null>(null);
   useEffect(() => {
     // requestIdleCallback alone fires almost immediately on a fast device, so
     // gate overlays behind a real delay first: first paint/search stay light,
@@ -552,16 +553,16 @@ export default function Layout({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(t);
   }, []);
   useEffect(() => {
-    // ChatWidget pulls the AI/safety/interaction chunks (~70 scripts). Load it
-    // on first interaction, or after 15s idle — never during initial load.
-    let done = false;
-    const enable = () => { if (!done) { done = true; setChatReady(true); } };
-    const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
-    events.forEach((e) => window.addEventListener(e, enable, { once: true, passive: true }));
-    const t = window.setTimeout(enable, 15000);
+    // ChatWidget pulls the AI/safety/interaction chunks. It loads ONLY when
+    // the user taps the assistant/SOS dock button (which dispatches these
+    // events) — never on scroll, generic interaction, or an idle timer.
+    const openAssistant = () => { setChatOpenIntent('assistant'); setChatReady(true); };
+    const openSos = () => { setChatOpenIntent('sos'); setChatReady(true); };
+    window.addEventListener('dawaya:open-assistant', openAssistant);
+    window.addEventListener('dawaya:open-sos', openSos);
     return () => {
-      window.clearTimeout(t);
-      events.forEach((e) => window.removeEventListener(e, enable));
+      window.removeEventListener('dawaya:open-assistant', openAssistant);
+      window.removeEventListener('dawaya:open-sos', openSos);
     };
   }, []);
   const { t, lang, setLang } = useLang();
@@ -2362,7 +2363,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       {/* Idle-deferred Floating AI Assistant Bubble for instant First Paint */}
       {chatReady && (
         <Suspense fallback={null}>
-          <ChatWidget />
+          <ChatWidget initialOpen={chatOpenIntent} />
         </Suspense>
       )}
 

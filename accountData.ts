@@ -10,8 +10,8 @@ import {
   type DocumentReference,
   type Query,
 } from 'firebase/firestore';
-import { deleteObject, listAll, ref } from 'firebase/storage';
-import { db, storage } from './firebase';
+import { db } from './firebase';
+import { loadFirebaseStorage } from './firebaseStorage';
 // @ts-ignore plain ESM core shared with node tests
 import { serializeForExport, deletionBlockers, SHARED_WITH_PHARMACY_COLLECTIONS } from './accountDataCore.mjs';
 
@@ -134,7 +134,9 @@ async function deleteQueryDocs(q: Query): Promise<void> {
 }
 
 async function deleteStorageFolder(path: string): Promise<void> {
-  if (!storage) return;
+  const loaded = await loadFirebaseStorage();
+  if (!loaded) return;
+  const { storage, ref, listAll, deleteObject } = loaded;
   const listing = await listAll(ref(storage, path));
   for (const item of listing.items) await deleteObject(item);
   for (const prefix of listing.prefixes) await deleteStorageFolder(prefix.fullPath);

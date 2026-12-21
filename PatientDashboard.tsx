@@ -27,7 +27,7 @@ import {
  TreatmentSchedule,
  useSyncedSchedules,
 } from './trackerData';
-import { evaluateMedicationSafety } from './medicationSafetyEngine';
+import { useMedicationSafetyAssessment } from './medicationSafetyHook';
 import {
  DAWAYA_CATEGORY_LABELS,
  getSmartClinicalRegimenForMedicine,
@@ -172,13 +172,12 @@ export default function PatientDashboard() {
  return list;
  }, [profile.activeMedications, profile.medications, schedules]);
 
- const safetyReport = useMemo(
- () =>
- evaluateMedicationSafety({
+ const safetyReport = useMedicationSafetyAssessment(
+ {
  medications: allCurrentMedsInput,
  healthProfile: profile,
  includeProfileActiveMedications: true,
- }),
+ },
  [allCurrentMedsInput, profile]
  );
 

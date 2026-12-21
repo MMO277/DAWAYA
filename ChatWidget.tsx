@@ -99,8 +99,8 @@ const WIDGET_CHIPS: Record<string, string[]> = {
   ],
 };
 
-export default function ChatWidget() {
-  const [isOpen, setIsOpen] = useState(false);
+export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assistant' | 'sos' | null } = {}) {
+  const [isOpen, setIsOpen] = useState(initialOpen === 'assistant');
   const { lang, setLang } = useLang();
   const { dark, toggle: toggleTheme } = useTheme();
   const navigate = useNavigate();
@@ -119,7 +119,7 @@ export default function ChatWidget() {
 
   const { messages: msgs, setMessages: setMsgs } = useSyncedAiConversation(user?.uid);
 
-  const [sosOpen, setSosOpen] = useState(false);
+  const [sosOpen, setSosOpen] = useState(initialOpen === 'sos');
   // The bottom dock can open the assistant or the emergency sheet
   useEffect(() => {
     const openAssistant = () => { setIsOpen(true); setSosOpen(false); };
