@@ -641,6 +641,15 @@ function persistLocalCache(st: DawayaCommerceState) {
         STORAGE_KEY,
         JSON.stringify({ ...st, roleBindings: [], orders: [], rxThreads: [], orderContacts: {} })
       );
+      window.dispatchEvent(
+        new CustomEvent('dawaya:commerce-shell-changed', {
+          detail: {
+            shoppingAndCartEnabled: Boolean(st.featureFlags?.shoppingAndCartEnabled),
+            deliveryAndCourierEnabled: st.featureFlags?.deliveryAndCourierEnabled !== false,
+            cartCount: (st.cart || []).reduce((sum, item) => sum + (Number(item?.qty) || 0), 0),
+          },
+        }),
+      );
     } catch {
       /* ignore quota errors */
     }
@@ -653,6 +662,11 @@ function applyRemotePatch(patcher: (prev: DawayaCommerceState) => DawayaCommerce
   memoryState = next;
   persistLocalCache(next);
   listeners.forEach((fn) => fn());
+}
+
+export function subscribeCommerceState(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
 }
 
 export function getCommerceState(): DawayaCommerceState {

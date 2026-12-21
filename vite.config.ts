@@ -31,21 +31,16 @@ function offlineAndInAppUpdatePlugin(): Plugin {
  for (const fileName of Object.keys(bundle)) {
  if (fileName.endsWith('.js') || fileName.endsWith('.css')) {
  const normalized = './'+ fileName.replace(/^\/+/, '');
- // Core = everything the boot graph statically needs, so the installed
- // app opens offline and returning visitors never wait on a chunk the
- // shell already references: index, react/router, the Firebase
- // app/auth/firestore chunks (storage is on-demand only and stays
- // deferred), interactions-core and the Egyptian drug catalogue chunk.
+ // Core = only what the anonymous boot graph statically needs: entry
+ // JS/CSS + React/router. Firebase, interactions and the Egyptian drug
+ // catalogue are intent-loaded and stay deferred for web visitors; the
+ // installed app still receives every deferred chunk via
+ // PRECACHE_ALL_ASSETS (core + deferred3DAssets below).
  const isCoreStartup =
  (fileName.endsWith('.css') && fileName.includes('index-')) ||
  (fileName.endsWith('.js') && fileName.includes('index-')) ||
  fileName.includes('vendor-react') ||
- fileName.includes('vendor-router') ||
- fileName.includes('vendor-firebase-app') ||
- fileName.includes('vendor-firebase-auth') ||
- fileName.includes('vendor-firebase-firestore') ||
- fileName.includes('interactions-core') ||
- fileName.includes('egyptian-drug-db');
+ fileName.includes('vendor-router');
  if (isCoreStartup) {
  coreAssets.push(normalized);
  } else {
@@ -57,6 +52,15 @@ function offlineAndInAppUpdatePlugin(): Plugin {
  deferred3DAssets.sort();
  // Boot script is a public/ file, not a bundle chunk; precache it with core.
  if (!coreAssets.includes('./boot.js')) coreAssets.push('./boot.js');
+ // Self-hosted font subsets used on first paint (Arabic 400/700 are
+ // preloaded in index.html; 600 joins them so headings work offline).
+ for (const font of [
+ './fonts/ibm-plex-sans-arabic-400-arabic.woff2',
+ './fonts/ibm-plex-sans-arabic-600-arabic.woff2',
+ './fonts/ibm-plex-sans-arabic-700-arabic.woff2',
+ ]) {
+ if (!coreAssets.includes(font)) coreAssets.push(font);
+ }
 
  const nowTs = Date.now();
  // Deterministic manifest version: identical asset lists produce the same
@@ -153,9 +157,16 @@ export default defineConfig({
  chunkSizeWarningLimit: 900,
  modulePreload: {
  polyfill: false,
- // Preload every static dependency of the entry in parallel. Filtering
- // firebase/interactions out forced the browser to discover them only
- // after parsing index.js, serializing boot on slow networks.
+ // Belt-and-braces: the anonymous shell must never modulepreload the
+ // intent-loaded Firebase / catalogue / interactions chunks. (The real
+ // fix is the static-import split; this guards against regressions.)
+ resolveDependencies: (_filename, deps) =>
+ deps.filter(
+ (dep) =>
+ !dep.includes('vendor-firebase-') &&
+ !dep.includes('egyptian-drug-db') &&
+ !dep.includes('interactions-core')
+ ),
  },
  minify: 'esbuild',
  rollupOptions: {

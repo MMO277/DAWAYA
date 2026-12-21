@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
-import { db, configured } from './firebase';
+import { configured, hasAuthSessionHint } from './firebaseConfig';
+import { loadFirebaseFirestore } from './firebaseClient';
 
 export type CampaignVisualKind =
  | 'ramadan'
@@ -660,9 +660,16 @@ export async function saveVisibilityConfig(next: DawayaSiteVisibilityConfig): Pr
  window.dispatchEvent(new CustomEvent(VISIBILITY_EVENT, { detail: next }));
  } catch { /* ignore */ }
  }
- if (configured && db) {
+ if (configured) {
  try {
- await setDoc(doc(db, 'settings', 'public'), next, { merge: true });
+ const client = await loadFirebaseFirestore();
+ if (client) {
+ await client.firestoreMod.setDoc(
+ client.firestoreMod.doc(client.db, 'settings', 'public'),
+ next,
+ { merge: true },
+ );
+ }
  } catch { /* ignore */ }
  }
 }
@@ -720,11 +727,19 @@ export function useWhoCampaignAndVisibility() {
  try { return Number(localStorage.getItem(VIS_TS_KEY) || '0'); } catch { return 0; }
  })();
 
- if (configured && db && Date.now() - lastFetched > VIS_TTL_MS) {
+ // Anonymous shell stays Firestore-free: the local cached config renders
+ // immediately, and the cloud copy refreshes only for a returning session
+ // (or after sign-in, when the hint exists and this hook remounts).
+ if (configured && hasAuthSessionHint() && Date.now() - lastFetched > VIS_TTL_MS) {
  try { localStorage.setItem(VIS_TS_KEY, String(Date.now())); } catch {}
- void getDoc(doc(db, 'settings', 'public'))
+ void loadFirebaseFirestore()
+ .then((client) =>
+ client
+ ? client.firestoreMod.getDoc(client.firestoreMod.doc(client.db, 'settings', 'public'))
+ : null,
+ )
  .then((snap) => {
- if (cancelled || !snap.exists()) return;
+ if (cancelled || !snap || !snap.exists()) return;
  const data = snap.data();
  const merged: DawayaSiteVisibilityConfig = {
  campaignMode: typeof data.campaignMode === 'string'? data.campaignMode : 'auto',

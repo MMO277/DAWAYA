@@ -1,6 +1,6 @@
 import { glyphName } from './medicalGlyph';
 import Icon from './Icon';
-import { Realistic3DMedicineThumb } from './DawayaVectorIcons';
+import { Realistic3DMedicineThumb } from './MedicineThumb';
 import SmartDoseTimeCalibrator from './SmartDoseTimeCalibrator';
 import { scheduleMultipleNativeDoseAlarms } from './nativeAlarmService';
 import { MedicineDriverAndInjectionBanner } from './egyptianClinicalInnovations';

@@ -4,7 +4,8 @@ import { UnslopIcon } from './UnslopIcons';
 import { extractTextFromBlisterOrBoxImage, findCutBlisterStripCandidates } from './blisterStripOcrMatcher';
 import SmartChoiceSelect, { SmartNativeSelect } from './SmartChoiceSelect';
 import { createPortal } from 'react-dom';
-import { DosageFormVectorBadge, Realistic3DMedicineThumb } from './DawayaVectorIcons';
+import { DosageFormVectorBadge } from './DawayaVectorIcons';
+import { Realistic3DMedicineThumb } from './MedicineThumb';
 import {
  evaluateOccupationalDrugSafety,
  evaluateDrugHydrationRequirement,

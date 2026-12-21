@@ -1,12 +1,11 @@
 import Icon from './Icon';
 import DawayaDialogHost from './DawayaDialogHost';
-import DawayaWriteFailureBanner from './DawayaWriteFailureBanner';
 import DawayaCommerceAlerts from './DawayaCommerceAlerts';
 import { DawayaIconMark } from './DawayaLogo';
 import DawayaErrorBoundary from './ErrorBoundary';
-import { ComponentType, lazy, Suspense, useEffect } from 'react';
+import { ComponentType, lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
-import { configured } from './firebase';
+import { configured } from './firebaseConfig';
 import { useLang } from './i18n';
 import { useAuth } from './authContext';
 import Layout from './Layout';
@@ -14,6 +13,59 @@ import RouteSeoManager from './RouteSeoManager';
 import { AuthProvider } from './authContext';
 import { EmergencyLocationProvider } from './emergencyLocation';
 const AuthModal = lazyWithRetry(() => import('./AuthModal'));
+const DawayaWriteFailureBanner = lazyWithRetry(() => import('./DawayaWriteFailureBanner'));
+
+/**
+ * AuthModal chunk loads only when it can actually show: modal open, the
+ * Android bridge URL, or a pending app-bridge activation. Rendering the
+ * lazy component unconditionally downloaded it (and its CSS) on every
+ * anonymous first paint.
+ */
+function AuthModalGate() {
+  const { modalOpen, needsAppBridgeActivation } = useAuth();
+  const bridgeUrl =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).has('auto_bridge_email');
+  if (!modalOpen && !needsAppBridgeActivation && !bridgeUrl) return null;
+  return (
+    <Suspense fallback={null}>
+      <AuthModal />
+    </Suspense>
+  );
+}
+
+/**
+ * Prefetch on intent only: hovering / touching / focusing a nav link warms
+ * that route's chunk. Nothing is prefetched on load, scroll, or idle, and
+ * save-data / 2G connections are left alone.
+ */
+const INTENT_PREFETCH: Array<[RegExp, () => Promise<unknown>]> = [
+  [/^\/medicines(\/|$|\?)/, () => import('./Medicines')],
+  [/^\/medicine\//, () => import('./MedicinePage')],
+  [/^\/scan(\/|$)/, () => import('./Scan')],
+  [/^\/interactions(\/|$)/, () => import('./Interactions')],
+  [/^\/clinics(\/|$)/, () => import('./SpecialtyClinicsHub')],
+  [/^\/pharmacies(\/|$)/, () => import('./PartnersDirectory')],
+  [/^\/(account|login)(\/|$)/, () => import('./AccountPage')],
+  [/^\/(cart|orders|shop)(\/|$)/, () => import('./DawayaUnifiedCommerceHub')],
+  [/^\/admin(\/|$)/, () => import('./Dashboard')],
+  [/^\/assistant(\/|$)/, () => import('./Assistant')],
+  [/^\/patient-dashboard(\/|$)/, () => import('./PatientDashboard')],
+  [/^\/articles(\/|$)/, () => import('./Articles')],
+];
+const intentPrefetched = new Set<string>();
+function prefetchOnIntent(path: string) {
+  const conn = (navigator as any).connection;
+  if (conn?.saveData || ['slow-2g', '2g'].includes(conn?.effectiveType)) return;
+  for (const [pattern, load] of INTENT_PREFETCH) {
+    const key = pattern.source;
+    if (pattern.test(path) && !intentPrefetched.has(key)) {
+      intentPrefetched.add(key);
+      void load().catch(() => intentPrefetched.delete(key));
+      return;
+    }
+  }
+}
 const FamilyCareHub = lazyWithRetry(() => import('./FamilyCareHub'));
 import Home from './Home';
 // Legal pages and the partner ecosystem are route-only: neither belongs in
@@ -288,6 +340,27 @@ function NotFoundPage() {
 
 export default function App() {
   const { pathname } = useLocation();
+  const [writeBannerWanted, setWriteBannerWanted] = useState(false);
+  useEffect(() => {
+    if (/^\/(shop|cart|orders|admin|pharmacy-|courier|warehouse-portal|dashboard)/.test(pathname)) {
+      setWriteBannerWanted(true);
+    }
+  }, [pathname]);
+  useEffect(() => {
+    const onIntent = (event: Event) => {
+      const anchor = (event.target as HTMLElement | null)?.closest?.('a[href^="/"]');
+      const href = anchor?.getAttribute('href');
+      if (href) prefetchOnIntent(href);
+    };
+    document.addEventListener('mouseover', onIntent, { passive: true });
+    document.addEventListener('touchstart', onIntent, { passive: true });
+    document.addEventListener('focusin', onIntent);
+    return () => {
+      document.removeEventListener('mouseover', onIntent);
+      document.removeEventListener('touchstart', onIntent);
+      document.removeEventListener('focusin', onIntent);
+    };
+  }, []);
   useEffect(() => {
     // Lightweight startup: sync public partners after idle without downloading 8.2MB index until needed
     const timer = window.setTimeout(() => {
@@ -489,12 +562,14 @@ export default function App() {
             </Suspense>
           </DawayaErrorBoundary>
         </Layout>
-        <Suspense fallback={null}>
-          <AuthModal />
-        </Suspense>
+        <AuthModalGate />
       </EmergencyLocationProvider>
           <DawayaDialogHost />
-          <DawayaWriteFailureBanner />
+          {writeBannerWanted && (
+            <Suspense fallback={null}>
+              <DawayaWriteFailureBanner />
+            </Suspense>
+          )}
           <DawayaCommerceAlerts />
     </AuthProvider>
     </DawayaErrorBoundary>

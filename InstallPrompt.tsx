@@ -1,7 +1,7 @@
 import Icon from './Icon';
 import { useEffect, useState } from 'react';
 import { useLang } from './i18n';
-import { isNativePlatform } from './nativeAlarmService';
+import { isNativePlatform } from './nativePlatform';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;

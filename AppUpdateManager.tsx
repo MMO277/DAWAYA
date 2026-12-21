@@ -1,7 +1,7 @@
 import Icon from './Icon';
 import React, { useEffect, useState } from 'react';
-import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
-import { db, configured } from './firebase';
+import { configured } from './firebaseConfig';
+import { loadFirebaseFirestore } from './firebaseClient';
 import { useLang } from './i18n';
 import { useAuth } from './authContext';
 import { APK_DIRECT_DOWNLOAD_URL } from './InstallPrompt';
@@ -260,7 +260,7 @@ export default function AppUpdateManager() {
  };
 
  const broadcastCloudUpdate = async (mandatory: boolean) => {
- if (!db || !configured) return;
+ if (!configured) return;
  const nextManifest: AppVersionManifest = {
  ...DEFAULT_MANIFEST,
  buildId: 'cloud-build-'+ Date.now(),
@@ -269,10 +269,12 @@ export default function AppUpdateManager() {
  publishedAt: new Date().toISOString().slice(0, 10),
  };
  try {
- await setDoc(doc(db, 'system_config', 'app_update'), {
- ...nextManifest,
- updatedAt: serverTimestamp(),
- });
+ const client = await loadFirebaseFirestore();
+ if (!client) return;
+ await client.firestoreMod.setDoc(
+ client.firestoreMod.doc(client.db, 'system_config', 'app_update'),
+ { ...nextManifest, updatedAt: client.firestoreMod.serverTimestamp() },
+ );
  setRemoteManifest(nextManifest);
  } catch {
  /* ignore */

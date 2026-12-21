@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from './authContext';
-import { useDawayaCommerce } from './dawayaCommerceStore';
 import { BUILD_MARKER } from './buildMarker';
 
 /**
@@ -18,8 +17,29 @@ const COURIER_ROLES = ['courier', 'delivery', 'delivery_agent'];
 type Props = { kind: 'pharmacy'| 'courier'; children: React.ReactNode };
 
 export default function RoleGate({ kind, children }: Props) {
- const { user, role, pharmacyId, openAuthModal } = useAuth();
- const { state } = useDawayaCommerce({ syncCloud: true });
+ const { user, role, pharmacyId, openAuthModal, loading: authLoading } = useAuth();
+ // Commerce store (Firestore) loads only on these staff routes, never in
+ // the anonymous shell that also renders RoleGate's import site (App).
+ const [state, setState] = useState<{ roleBindings?: any[]; couriers?: any[] }>({});
+ const [commerceReady, setCommerceReady] = useState(false);
+ useEffect(() => {
+   let alive = true;
+   let stop: (() => void) | undefined;
+   void import('./dawayaCommerceStore')
+     .then((m) => {
+       if (!alive) return;
+       m.startCommerceRealtimeSync();
+       stop = () => m.stopCommerceRealtimeSync();
+       const sync = () => { if (alive) setState(m.getCommerceState() as any); };
+       sync();
+       setCommerceReady(true);
+       const unsubscribe = m.subscribeCommerceState(sync);
+       const prevStop = stop;
+       stop = () => { unsubscribe(); prevStop?.(); };
+     })
+     .catch(() => { if (alive) setCommerceReady(true); });
+   return () => { alive = false; stop?.(); };
+ }, []);
 
  const roleKey = String(role || '').toLowerCase();
  const email = (user?.email || '').trim().toLowerCase();
@@ -40,6 +60,15 @@ export default function RoleGate({ kind, children }: Props) {
  (kind === 'pharmacy'? PHARMACY_ROLES.includes(roleKey) : COURIER_ROLES.includes(roleKey));
 
  if (allowed) return <>{children}</>;
+ if (authLoading || !commerceReady) {
+   return (
+     <main className="wrap narrow" dir="rtl" style={{ paddingBlock: '28px' }}>
+       <div className="card" style={{ padding: '24px', textAlign: 'center' }} aria-busy="true">
+         جارٍ التحقق من حسابك...
+       </div>
+     </main>
+   );
+ }
 
  const title = kind === 'pharmacy'? 'الصفحة دي لأصحاب الصيدليات فقط': 'الصفحة دي لحسابات المناديب فقط';
  const body =

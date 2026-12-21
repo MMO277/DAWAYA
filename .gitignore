@@ -3,3 +3,6 @@ dist/
 dist-*/
 # Stale build output must never be committed/deployed from public/
 public/assets/
+# Generated perf shards (scripts/build_perf_shards.mjs, rebuilt in prebuild)
+public/data/image-shards/
+public/data/search-shards/

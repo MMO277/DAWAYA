@@ -1,13 +1,6 @@
 /**
- * On-demand Firebase Storage loader.
- * `firebase/storage` is a separate chunk fetched only when a signed-in user
- * actually uploads or deletes a file — never on homepage/boot.
+ * On-demand Firebase Storage loader (upload/delete intent only).
+ * Delegates to firebaseClient so storage shares the lazily-created app and
+ * never rides along with the anonymous shell.
  */
-export async function loadFirebaseStorage() {
-  const [{ app, configured, hasStorageBucket }, storageMod] = await Promise.all([
-    import('./firebase'),
-    import('firebase/storage'),
-  ]);
-  if (!configured || !app || !hasStorageBucket) return null;
-  return { ...storageMod, storage: storageMod.getStorage(app) };
-}
+export { loadFirebaseStorage } from './firebaseClient';

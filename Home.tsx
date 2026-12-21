@@ -1,35 +1,38 @@
 import { glyphName } from './medicalGlyph';
 import Icon from './Icon';
-import { useSyncedHealthProfile } from './allergyData';
-import { EGYPTIAN_GOVERNORATES } from './partnerTypes';
-import { SeasonalAwarenessBasketCard, SeasonalHeroDecorLayer } from './SeasonalDecorBanner';
+import { GOVERNORATE_NAMES } from './governorateNames';
+import { hasAuthSessionHint } from './firebaseConfig';
+import { CATALOGUE_MEDICINE_COUNT } from './catalogCounts';
+const SeasonalAwarenessBasketCard = lazy(() =>
+ import('./SeasonalDecorBanner').then((m) => ({ default: m.SeasonalAwarenessBasketCard }))
+);
+const SeasonalHeroDecorLayer = lazy(() =>
+ import('./SeasonalDecorBanner').then((m) => ({ default: m.SeasonalHeroDecorLayer }))
+);
 import { useWhoCampaignAndVisibility } from './whoHealthCampaigns';
 const SituationCompassModal = lazy(() => import('./SituationCompassModal'));
 import { DawayaFullWordmark } from './DawayaLogo';
-import { DawayaRouteVectorIcon, HeroMicVectorIcon, HeroScannerVectorIcon, HeroSearchVectorIcon, Realistic3DMedicineThumb } from './DawayaVectorIcons';
-import { PersonaType } from './SmartPersonaAndSpotlight';
+import { DawayaRouteVectorIcon, HeroMicVectorIcon, HeroScannerVectorIcon, HeroSearchVectorIcon } from './DawayaVectorIcons';
+import { Realistic3DMedicineThumb } from './MedicineThumb';
+import type { PersonaType } from './SmartPersonaAndSpotlight';
 const PublicPartnerPlacementSection = lazy(() =>
  import('./PartnersDirectory').then((m) => ({ default: m.PublicPartnerPlacementSection }))
 );
 import { CSSProperties, FormEvent, lazy, ReactNode, Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useLang } from './i18n';
-import { ARTICLES } from './articlesData';
 import { pick, tr } from './types';
 import Disclaimer from './Disclaimer';
 const DidYouKnow = lazy(() => import('./DidYouKnow'));
 const LazyInteractiveBodyMap = lazy(() => import('./InteractiveBodyMap'));
 const ResistanceCounter = lazy(() => import('./ResistanceCounter'));
-import { useClinicalProMode } from './clinicalProData';
+import { useClinicalProMode } from './clinicalProMode';
+import { DAWAYA_CATEGORY_LABELS } from './categoryLabels';
 import {
  clearRecentlyViewedMedicines,
- DAWAYA_CATEGORY_LABELS,
  getRecentlyViewedMedicines,
  RecentlyViewedMedItem,
- getDawayaSearchSuggestions,
- searchDawayaIndex,
- useDawayaDrugDatabase,
-} from './dawayaDrugDatabaseService';
+} from './recentMedicines';
 import { norm } from './search';
 
 const GlobalSpotlightModal = lazy(() =>
@@ -63,8 +66,91 @@ export default function Home() {
  const nav = useNavigate();
  const { isProMode, setProMode } = useClinicalProMode();
  const { config: siteVisibility, activeCampaign, secondaryWhoCampaign } = useWhoCampaignAndVisibility();
- const { profile: userProfile } = useSyncedHealthProfile();
- const { indexItems, totalCount } = useDawayaDrugDatabase(false); // Lazy-load 8.2MB index only when searching
+ // Health profile + drug search service load on intent (search focus) or
+ // at idle for a returning/local profile — never in the anonymous shell.
+ const [userProfile, setUserProfile] = useState<any>({ allergies: [] });
+ const [indexItems, setIndexItems] = useState<any[]>([]);
+ const suggestionsFnRef = useRef<((items: any[], q: string, limit: number) => any) | null>(null);
+ const searchLoadStartedRef = useRef(false);
+ const totalCount = CATALOGUE_MEDICINE_COUNT;
+ const [homeArticles, setHomeArticles] = useState<any[]>([]);
+ useEffect(() => {
+ let alive = true;
+ const load = () => {
+ void import('./articlesData')
+ .then((m) => { if (alive) setHomeArticles(m.ARTICLES.slice(0, 3)); })
+ .catch(() => {});
+ };
+ let idleId: number | undefined;
+ let timer: ReturnType<typeof setTimeout> | undefined;
+ if ('requestIdleCallback' in window) {
+ idleId = (window as any).requestIdleCallback(load, { timeout: 4000 });
+ } else {
+ timer = (window as any).setTimeout(load, 1500);
+ }
+ return () => {
+ alive = false;
+ if (idleId !== undefined && (window as any).cancelIdleCallback) {
+ (window as any).cancelIdleCallback(idleId);
+ }
+ if (timer) window.clearTimeout(timer);
+ };
+ }, []);
+ const loadProfileIntent = () => {
+ void import('./allergyData')
+ .then((m) => setUserProfile(m.loadProfile()))
+ .catch(() => {});
+ };
+ const loadSearchIntent = () => {
+ ensureCommercialProductsLoaded();
+ loadProfileIntent();
+ if (searchLoadStartedRef.current) return;
+ searchLoadStartedRef.current = true;
+ void import('./dawayaDrugDatabaseService')
+ .then(async (m) => {
+ suggestionsFnRef.current = m.getDawayaSearchSuggestions as any;
+ const onUpdate = () => setIndexItems([...m.getLoadedIndexItemsSync()]);
+ window.addEventListener('dawaya_db_updated', onUpdate);
+ onUpdate();
+ const items = await m.ensureDawayaDatabaseLoaded();
+ setIndexItems([...items]);
+ })
+ .catch(() => { searchLoadStartedRef.current = false; });
+ };
+ useEffect(() => {
+ const onProfile = (event: Event) => {
+ const profile = (event as CustomEvent<any>).detail?.profile;
+ if (profile) setUserProfile(profile);
+ };
+ window.addEventListener('aa-health-profile-updated', onProfile);
+ let idleId: number | undefined;
+ let timer: ReturnType<typeof setTimeout> | undefined;
+ let hasLocalProfile = false;
+ try {
+ for (let i = 0; i < localStorage.length; i++) {
+ if ((localStorage.key(i) || '').startsWith('antibiotic_awareness_health_profile')) {
+ hasLocalProfile = true;
+ break;
+ }
+ }
+ } catch { /* ignore */ }
+ if (hasLocalProfile || hasAuthSessionHint()) {
+ const load = () => loadProfileIntent();
+ if ('requestIdleCallback' in window) {
+ idleId = (window as any).requestIdleCallback(load, { timeout: 4000 });
+ } else {
+ timer = (window as any).setTimeout(load, 1500);
+ }
+ }
+ return () => {
+ window.removeEventListener('aa-health-profile-updated', onProfile);
+ if (idleId !== undefined && (window as any).cancelIdleCallback) {
+ (window as any).cancelIdleCallback(idleId);
+ }
+ if (timer) window.clearTimeout(timer);
+ };
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ }, []);
 
  const [q, setQ] = useState('');
  const deferredQ = useDeferredValue(q);
@@ -556,7 +642,7 @@ export default function Home() {
  }
  // 3. Check pregnancy / renal / hepatic / hypertension warnings
  if (
- (userProfile.renalStatus === 'impaired'|| (userProfile.chronicConditions || []).some((c) => /ضغط|كلى|hypertension|renal/i.test(c.conditionName))) &&
+ (userProfile.renalStatus === 'impaired'|| (userProfile.chronicConditions || []).some((c: any) => /ضغط|كلى|hypertension|renal/i.test(c.conditionName))) &&
  /diclofenac|ketoprofen|ibuprofen|piroxicam|meloxicam|cataflam|voltaren|brufen|كتافلام|فولتارين|بروفين/.test(low)
  ) {
  return {
@@ -577,14 +663,16 @@ export default function Home() {
  return null;
  };
 
- const suggested = getDawayaSearchSuggestions(indexItems, deferredQ, 10);
- const dawayaMatches = suggested.items.map((item) => ({
+ const suggested = suggestionsFnRef.current
+ ? suggestionsFnRef.current(indexItems, deferredQ, 10)
+ : { items: [], totalMatches: 0 };
+ const dawayaMatches = suggested.items.map((item: any) => ({
  id: item.i,
  titleAr: item.a || item.n,
  titleEn: item.n,
  form: item.f,
  sub: `${item.g || (isAr ? 'مادة فعالة': 'Active Ingredient')} • ${
- DAWAYA_CATEGORY_LABELS[item.k]?.[isAr ? 'ar': 'en'] || item.d
+ (DAWAYA_CATEGORY_LABELS as any)[item.k]?.[isAr ? 'ar': 'en'] || item.d
  }`,
  priceEgp: item.p,
  safetyAlert: evaluatePersonalAlert(`${item.n} ${item.a} ${item.g} ${item.d}`),
@@ -1516,7 +1604,7 @@ export default function Home() {
 
  {/* Clean, Actionable DAWAYA Hero Section with Signature Stethoscope-D Wordmark & Search Layout */}
  <section className="modern-hero"style={activeCampaign ? { background: activeCampaign.heroGradient } : undefined}>
- {activeCampaign && <SeasonalHeroDecorLayer visualKind={activeCampaign.visualKind} />}
+ {activeCampaign && (<Suspense fallback={null}><SeasonalHeroDecorLayer visualKind={activeCampaign.visualKind} /></Suspense>)}
  <div className="wrap modern-hero-inner">
  <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px'}}>
  <DawayaFullWordmark width={230} theme="transparent-dark"/>
@@ -1592,12 +1680,12 @@ export default function Home() {
  type="search"
  className="hero-search-input"
  value={q}
- onFocus={() => { setFocused(true); ensureCommercialProductsLoaded(); void import('./dawayaDrugDatabaseService').then((m) => m.ensureDawayaDatabaseLoaded()); }}
+ onFocus={() => { setFocused(true); loadSearchIntent(); }}
  onChange={(e) => {
  setQ(e.target.value);
  setFocused(true);
  if (indexItems.length === 0) {
- ensureCommercialProductsLoaded(); void import('./dawayaDrugDatabaseService').then((m) => m.ensureDawayaDatabaseLoaded());
+ loadSearchIntent();
  }
  }}
  onKeyDown={(e) => {
@@ -1727,7 +1815,7 @@ export default function Home() {
  {isAr ? 'أدوية مطابقة من الموسوعة (26,572+ دواء):': 'Matching Medicines:'}
  </div>
  )}
- {quickMatches.map((pkg, idx) => (
+ {quickMatches.map((pkg: any, idx: number) => (
  <Link
  key={pkg.id}
  to={`/medicine/${pkg.id}`}
@@ -1875,7 +1963,7 @@ export default function Home() {
  <span></span>
  <span>
  {(() => {
- const g = EGYPTIAN_GOVERNORATES.find((x) => x.id === userProfile.governorateId);
+ const g = GOVERNORATE_NAMES.find((x) => x.id === userProfile.governorateId);
  const areaLabel = userProfile.districtVillage || userProfile.cityCenter || (g ? (isAr ? g.nameAr : g.nameEn) : '');
  return isAr ? `صيدليات ${areaLabel}`: `${areaLabel} Pharmacies`;
  })()}
@@ -1983,8 +2071,8 @@ export default function Home() {
 
  <div className="wrap stack"style={{ marginTop: '18px'}}>
  <Suspense fallback={null}><DidYouKnow /></Suspense>
- {activeCampaign && <SeasonalAwarenessBasketCard campaign={activeCampaign} isAr={isAr} />}
- {secondaryWhoCampaign && <SeasonalAwarenessBasketCard campaign={secondaryWhoCampaign} isAr={isAr} />}
+ {activeCampaign && (<Suspense fallback={null}><SeasonalAwarenessBasketCard campaign={activeCampaign} isAr={isAr} /></Suspense>)}
+ {secondaryWhoCampaign && (<Suspense fallback={null}><SeasonalAwarenessBasketCard campaign={secondaryWhoCampaign} isAr={isAr} /></Suspense>)}
 
 
 
@@ -2325,7 +2413,7 @@ export default function Home() {
  </Link>
  </div>
  <div className="grid">
- {ARTICLES.slice(0, 3).map((a) => (
+ {homeArticles.map((a) => (
  <Link key={a.id} to={`/articles/${a.id}`} className="card link">
  <h3>{pick(a.title, lang)}</h3>
  <p className="small muted">{pick(a.summary, lang)}</p>

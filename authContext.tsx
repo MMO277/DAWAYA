@@ -2,28 +2,37 @@ import {
   createContext,
   useContext,
   useEffect,
+  useRef,
   useState,
   ReactNode,
 } from 'react';
+import type { User } from 'firebase/auth';
+import { configured, hasAuthSessionHint, setAuthSessionHint } from './firebaseConfig';
 import {
-  User,
-  onAuthStateChanged,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  signOut,
-  sendPasswordResetEmail,
-  updateProfile,
-  setPersistence,
-  browserLocalPersistence,
-  browserSessionPersistence,
-  signInWithPopup,
-  reauthenticateWithPopup,
-  signInWithCredential,
-  GoogleAuthProvider,
-  browserPopupRedirectResolver,
-} from 'firebase/auth';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
-import { auth, db, configured } from './firebase';
+  loadFirebaseAuth,
+  loadFirebaseFirestore,
+  type FirebaseAuthClient,
+} from './firebaseClient';
+
+/**
+ * Routes that need a real session answer on arrival. Everywhere else the
+ * anonymous shell stays SDK-free: Auth/Firestore load on AuthModal open,
+ * on a 'dawaya:need-auth' intent event (chat/cart/account taps), or at
+ * idle when a previous session hint exists.
+ */
+const AUTH_ROUTE_RE =
+  /^\/(login|account|cart|orders|shop|admin|dashboard|patient-dashboard|pharmacy-portal|pharmacy-dashboard|warehouse-portal|courier|family-care|passport|smart-passport|health-profile|tracker|assistant)(\/|$)/;
+
+export function routeNeedsAuth(pathname: string): boolean {
+  return AUTH_ROUTE_RE.test(pathname || '/');
+}
+
+/** Ask the provider to load the Auth SDK now (chat/cart/account intent). */
+export function requestAuthClient(): void {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('dawaya:need-auth'));
+  }
+}
 
 export type AuthMode = 'login'| 'register'| 'forgot';
 export type Role =
@@ -340,7 +349,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [pharmacyId, setPharmacyId] = useState<string | null>(null);
   const [warehouseId, setWarehouseId] = useState<string | null>(null);
   const [roleStatus, setRoleStatus] = useState<string>('');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState<boolean>(
+    () =>
+      configured &&
+      typeof window !== 'undefined' &&
+      (hasAuthSessionHint() || routeNeedsAuth(window.location.pathname)),
+  );
+  const authClientRef = useRef<FirebaseAuthClient | null>(null);
+  const authStartRef = useRef<Promise<FirebaseAuthClient | null> | null>(null);
+  const authUnsubscribeRef = useRef<(() => void) | null>(null);
   // True when the auth answer is slow enough that the player should be offered a way out.
   const [authSlow, setAuthSlow] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -357,6 +374,105 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       localStorage.removeItem('dawaya_trusted_android_user_v1');
     } catch {}
   }, []);
+
+
+  /**
+   * Loads the Auth SDK and starts the session subscription exactly once.
+   * Anonymous shell visits never call this; login/account/cart/chat/admin
+   * intent, the AuthModal, an auth route, or an idle session-hint restore do.
+   */
+  async function ensureAuthClient(): Promise<FirebaseAuthClient | null> {
+    if (authClientRef.current) return authClientRef.current;
+    if (!configured) {
+      setLoading(false);
+      setGuestModeActive(true);
+      setIsGuest(true);
+      return null;
+    }
+    if (!authStartRef.current) {
+      setLoading(true);
+      let authResolved = false;
+      const slowTimer = window.setTimeout(() => {
+        if (!authResolved) setAuthSlow(true);
+      }, 4000);
+      authStartRef.current = loadFirebaseAuth()
+        .then((client) => {
+          if (!client) {
+            window.clearTimeout(slowTimer);
+            setLoading(false);
+            setGuestModeActive(true);
+            setIsGuest(true);
+            return null;
+          }
+          authClientRef.current = client;
+          const { auth, authMod } = client;
+          authUnsubscribeRef.current = authMod.onAuthStateChanged(auth, async (currentUser) => {
+            authResolved = true;
+            setAuthSlow(false);
+            window.clearTimeout(slowTimer);
+            if (guestSessionLocked) return;
+            if (currentUser) {
+              setAuthSessionHint(true);
+              const providerPhoto =
+                currentUser.photoURL ||
+                currentUser.providerData?.find((p) => p?.photoURL)?.photoURL;
+              const providerName =
+                currentUser.displayName ||
+                currentUser.providerData?.find((p) => p?.displayName)?.displayName ||
+                formatDisplayNameFromEmail(currentUser.email || '');
+              const enrichedPhoto = resolveGoogleAvatarUrl(currentUser.email || '', providerPhoto);
+              if (!currentUser.photoURL && enrichedPhoto) {
+                try {
+                  Object.defineProperty(currentUser, 'photoURL', { value: enrichedPhoto, configurable: true });
+                } catch {}
+              }
+              if (!currentUser.displayName && providerName) {
+                try {
+                  Object.defineProperty(currentUser, 'displayName', { value: providerName, configurable: true });
+                } catch {}
+              }
+              setUser(currentUser);
+              setGuestModeActive(false);
+              setIsGuest(false);
+              setModalOpen(false);
+              setLoading(false);
+              await syncUserRoleInBackground(currentUser.uid, currentUser);
+              if (currentUser.email) {
+                saveDeviceGoogleAccount({
+                  email: currentUser.email.toLowerCase(),
+                  displayName: providerName,
+                  uid: currentUser.uid,
+                  photoURL: enrichedPhoto,
+                  lastUsedAt: Date.now(),
+                });
+                void syncGoogleBridgeToFirestore(currentUser);
+              }
+            } else {
+              setAuthSessionHint(false);
+              try { localStorage.removeItem('dawaya_trusted_android_user_v1'); } catch {}
+              setUser(null);
+              setRole(null);
+              setPharmacyId(null);
+              setWarehouseId(null);
+              setRoleStatus('');
+              setLoading(false);
+              setGuestModeActive(true);
+              setIsGuest(true);
+            }
+          });
+          return client;
+        })
+        .catch(() => {
+          window.clearTimeout(slowTimer);
+          setLoading(false);
+          setGuestModeActive(true);
+          setIsGuest(true);
+          authStartRef.current = null;
+          return null;
+        });
+    }
+    return authStartRef.current;
+  }
 
   const syncGoogleBridgeToFirestore = async (
     firebaseUser: User,
@@ -388,10 +504,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const profileWriteKey = `dawaya_profile_write_${firebaseUser.uid}`;
     const lastProfileWrite = Number(localStorage.getItem(profileWriteKey) || 0);
-    if (configured && db && firebaseUser.uid && Date.now() - lastProfileWrite > 24 * 60 * 60 * 1000 && !firebaseUser.uid.startsWith('google_') && !firebaseUser.uid.startsWith('g_')) {
+    if (configured && firebaseUser.uid && Date.now() - lastProfileWrite > 24 * 60 * 60 * 1000 && !firebaseUser.uid.startsWith('google_') && !firebaseUser.uid.startsWith('g_')) {
       localStorage.setItem(profileWriteKey, String(Date.now()));
-      setDoc(
-        doc(db, 'customerProfiles', firebaseUser.uid),
+      const firestoreClient = await loadFirebaseFirestore().catch(() => null);
+      if (firestoreClient) {
+        const { db, firestoreMod } = firestoreClient;
+        firestoreMod.setDoc(
+          firestoreMod.doc(db, 'customerProfiles', firebaseUser.uid),
         {
           uid: firebaseUser.uid,
           email,
@@ -399,8 +518,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           photoURL: googlePhoto,
           lastLoginAt: new Date().toISOString(),
         },
-        { merge: true }
-      ).catch(() => {});
+          { merge: true },
+        ).catch(() => {});
+      }
 
       // Privacy & Security Fix: Removed public verified_accounts_index writes.
     }
@@ -409,7 +529,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const activateAppBridgeNow = async (hintEmail?: string): Promise<boolean> => {
-    if (!configured || !auth) return false;
+    const client = await ensureAuthClient();
+    if (!configured || !client) return false;
+    const { auth, authMod } = client;
+    const {
+      setPersistence,
+      browserLocalPersistence,
+      signInWithPopup,
+      reauthenticateWithPopup,
+      GoogleAuthProvider,
+      browserPopupRedirectResolver,
+    } = authMod;
     try {
       await setPersistence(auth, browserLocalPersistence);
       const provider = new GoogleAuthProvider();
@@ -456,7 +586,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     } catch {}
 
-    if (!db || !configured) return;
+    if (!configured) return;
+    const firestoreClient = await loadFirebaseFirestore().catch(() => null);
+    if (!firestoreClient) return;
+    const { db, firestoreMod } = firestoreClient;
     try {
       if (currentUser && typeof currentUser.getIdTokenResult === 'function') {
         const tokenResult = await currentUser.getIdTokenResult().catch(() => null);
@@ -472,7 +605,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       }
 
-      const snap = await getDoc(doc(db, 'roles', uid));
+      const snap = await firestoreMod.getDoc(firestoreMod.doc(db, 'roles', uid));
       if (!snap.exists()) {
         setRole(null);
         setPharmacyId(null);
@@ -504,89 +637,53 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     void fetchCloudSyncedGoogleAccounts();
-
-    if (!configured || !auth) {
+    if (!configured) {
       setLoading(false);
       setGuestModeActive(true);
       setIsGuest(true);
       return;
     }
+    const onNeedAuth = () => { void ensureAuthClient(); };
+    window.addEventListener('dawaya:need-auth', onNeedAuth);
 
-    let cancelled = false;
-    // Nothing here flips the session to guest on its own: until auth answers, progress cannot load
-    // or save, so we say so and let the player choose instead of silently replacing their work.
-    let authResolved = false;
-    const slowTimer = window.setTimeout(() => {
-      if (cancelled || authResolved) return;
-      setAuthSlow(true);
-    }, 4000);
-
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      if (cancelled) return;
-      authResolved = true;
-      setAuthSlow(false);
-      window.clearTimeout(slowTimer);
-      if (guestSessionLocked) return;
-      if (currentUser) {
-        const providerPhoto =
-          currentUser.photoURL ||
-          currentUser.providerData?.find((p) => p?.photoURL)?.photoURL;
-        const providerName =
-          currentUser.displayName ||
-          currentUser.providerData?.find((p) => p?.displayName)?.displayName ||
-          formatDisplayNameFromEmail(currentUser.email || '');
-        const enrichedPhoto = resolveGoogleAvatarUrl(currentUser.email || '', providerPhoto);
-
-        if (!currentUser.photoURL && enrichedPhoto) {
-          try {
-            Object.defineProperty(currentUser, 'photoURL', { value: enrichedPhoto, configurable: true });
-          } catch {}
-        }
-        if (!currentUser.displayName && providerName) {
-          try {
-            Object.defineProperty(currentUser, 'displayName', { value: providerName, configurable: true });
-          } catch {}
-        }
-
-        setUser(currentUser);
-        setGuestModeActive(false);
-        setIsGuest(false);
-        setModalOpen(false);
-        setLoading(false);
-
-        await syncUserRoleInBackground(currentUser.uid, currentUser);
-
-        if (currentUser.email) {
-          saveDeviceGoogleAccount({
-            email: currentUser.email.toLowerCase(),
-            displayName: providerName,
-            uid: currentUser.uid,
-            photoURL: enrichedPhoto,
-            lastUsedAt: Date.now(),
-          });
-          void syncGoogleBridgeToFirestore(currentUser);
-        }
+    let idleId: number | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    if (routeNeedsAuth(window.location.pathname)) {
+      // Login/account/cart/admin arrival: session answer is the page's job.
+      void ensureAuthClient();
+    } else if (hasAuthSessionHint()) {
+      // Returning signed-in visitor on a public page: restore at idle so
+      // first paint/search never wait on the Auth SDK, but the session
+      // (and role/cart/chat identity) still comes back on its own.
+      const restore = () => { void ensureAuthClient(); };
+      if ('requestIdleCallback' in window) {
+        idleId = (window as any).requestIdleCallback(restore, { timeout: 4000 });
       } else {
-        try { localStorage.removeItem('dawaya_trusted_android_user_v1'); } catch {}
-        setUser(null);
-        setRole(null);
-        setPharmacyId(null);
-        setRoleStatus('');
-        setLoading(false);
-        setGuestModeActive(true);
-        setIsGuest(true);
+        timer = (window as any).setTimeout(restore, 1500);
       }
-    });
+    } else {
+      // Anonymous shell: no SDK download at all.
+      setLoading(false);
+      setGuestModeActive(true);
+      setIsGuest(true);
+    }
     return () => {
-      cancelled = true;
-      window.clearTimeout(slowTimer);
-      unsubscribe();
+      window.removeEventListener('dawaya:need-auth', onNeedAuth);
+      if (idleId !== undefined && (window as any).cancelIdleCallback) {
+        (window as any).cancelIdleCallback(idleId);
+      }
+      if (timer) window.clearTimeout(timer);
+      // AuthProvider is the root provider: keep the single session
+      // subscription for the app lifetime (a StrictMode remount must not
+      // leave a started client with no listener).
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const clearError = () => setError(null);
 
   const openAuthModal = (mode: AuthMode = 'login') => {
+    void ensureAuthClient();
     setModalMode(mode);
     setError(null);
     setModalOpen(true);
@@ -652,7 +749,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         window.clearTimeout(timer);
         resolve(r);
       };
-      const timer = window.setTimeout(() => finish({ ok: false, code: 'timeout', message: 'No response from Credential Manager'}), 120000);
+      const timer = (window as any).setTimeout(() => finish({ ok: false, code: 'timeout', message: 'No response from Credential Manager'}), 120000);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__onAndroidGoogleCredential = (raw: string) => {
         try {
@@ -741,7 +838,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return;
       }
       let settled = false;
-      const timer = window.setTimeout(() => {
+      const timer = (window as any).setTimeout(() => {
         if (!settled) {
           settled = true;
           resolve(null);
@@ -777,12 +874,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const loginWithNativeGoogleAccount = async (profile: NativePickedGoogleProfile) => {
     setError(null);
     const hasNativePicker = hasNativeGoogleAccountPicker();
-    if (!configured || !auth) {
+    const client = await ensureAuthClient();
+    if (!configured || !client) {
       const code = 'auth/unconfigured';
       setError(code);
       throw new Error(code);
     }
 
+    const { auth, authMod } = client;
+    const {
+      setPersistence,
+      browserLocalPersistence,
+      signInWithCredential,
+      signInWithPopup,
+      GoogleAuthProvider,
+      browserPopupRedirectResolver,
+    } = authMod;
     let rawEmail = (profile.email || '').trim();
     let nativeAccessToken = profile.accessToken;
 
@@ -903,11 +1010,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = async (email: string, password: string, rememberMe = true) => {
     setError(null);
-    if (!configured || !auth) {
+    const client = await ensureAuthClient();
+    if (!configured || !client) {
       const code = 'auth/unconfigured';
       setError(code);
       throw new Error(code);
     }
+    const { auth, authMod } = client;
+    const { setPersistence, browserLocalPersistence, browserSessionPersistence, signInWithEmailAndPassword } = authMod;
     // Brute-force protection: lock for 30s after 5 consecutive failed password attempts
     const lockUntil = Number(sessionStorage.getItem('dawaya_login_lock_until_v1') || '0');
     if (Date.now() < lockUntil) {
@@ -947,11 +1057,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const register = async (email: string, password: string, displayName = '', rememberMe = true) => {
     setError(null);
-    if (!configured || !auth) {
+    const client = await ensureAuthClient();
+    if (!configured || !client) {
       const code = 'auth/unconfigured';
       setError(code);
       throw new Error(code);
     }
+    const { auth, authMod } = client;
+    const { setPersistence, browserLocalPersistence, browserSessionPersistence, createUserWithEmailAndPassword, updateProfile } = authMod;
     try {
       await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
       const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
@@ -980,7 +1093,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const loginWithGoogle = async (loginHintEmail?: string) => {
     setError(null);
-    if (!configured || !auth) {
+    const client = await ensureAuthClient();
+    if (!configured || !client) {
       const code = 'auth/unconfigured';
       setError(code);
       throw new Error(code);
@@ -1006,6 +1120,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Security Fix: Never auto-sign-in using a cloud-synced account list; fall through to standard Google OAuth.
     }
 
+    const { auth, authMod } = client;
+    const { setPersistence, browserLocalPersistence, signInWithPopup, GoogleAuthProvider, browserPopupRedirectResolver } = authMod;
     try {
       await setPersistence(auth, browserLocalPersistence);
       const provider = new GoogleAuthProvider();
@@ -1046,7 +1162,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setError(null);
     setGuestModeActive(false);
     setIsGuest(false);
-    if (!configured || !auth) {
+    const client = authClientRef.current || (hasAuthSessionHint() ? await ensureAuthClient() : null);
+    setAuthSessionHint(false);
+    if (!configured || !client) {
       setUser(null);
       setRole(null);
       setRoleStatus('');
@@ -1054,7 +1172,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     try {
       try { localStorage.removeItem('dawaya_trusted_android_user_v1'); } catch {}
-      await signOut(auth);
+      await client.authMod.signOut(client.auth);
       setUser(null);
     } catch (err: any) {
       console.error('Logout error:', err);
@@ -1066,13 +1184,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const resetPassword = async (email: string) => {
     setError(null);
-    if (!configured || !auth) {
+    const client = await ensureAuthClient();
+    if (!configured || !client) {
       const code = 'auth/unconfigured';
       setError(code);
       throw new Error(code);
     }
     try {
-      await sendPasswordResetEmail(auth, email.trim());
+      await client.authMod.sendPasswordResetEmail(client.auth, email.trim());
     } catch (err: any) {
       const code = err?.code || 'auth/unknown';
       setError(code);
@@ -1089,7 +1208,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     email: string
   ): Promise<{ mode: 'otp'; challengeToken: string } | { mode: 'link'}> => {
     setError(null);
-    if (!configured || !auth) {
+    const client = await ensureAuthClient();
+    if (!configured || !client) {
       const code = 'auth/unconfigured';
       setError(code);
       throw new Error(code);
@@ -1111,12 +1231,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         throw new Error(errCode);
       }
       // Graceful fallback to Firebase reset link if OTP server env vars aren't configured yet
-      await sendPasswordResetEmail(auth, cleanEmail);
+      await client.authMod.sendPasswordResetEmail(client.auth, cleanEmail);
       return { mode: 'link'};
     } catch (err: any) {
       if (err?.message === 'auth/too-many-requests') throw err;
       try {
-        await sendPasswordResetEmail(auth, cleanEmail);
+        await client.authMod.sendPasswordResetEmail(client.auth, cleanEmail);
         return { mode: 'link'};
       } catch (fbErr: any) {
         const code = fbErr?.code || 'auth/unknown';

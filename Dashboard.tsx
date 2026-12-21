@@ -22,7 +22,7 @@ import CommercialCatalogTab from './CommercialCatalogEditor';
 import SurveyQuizManagerTab from './SurveyQuizEditor';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { UnslopIcon } from './UnslopIcons';
-import { Realistic3DMedicineThumb } from './DawayaVectorIcons';
+import { Realistic3DMedicineThumb } from './MedicineThumb';
 import {
  DawayaMedicineAdminManager,
  DawayaContentAndArticlesAdmin,
