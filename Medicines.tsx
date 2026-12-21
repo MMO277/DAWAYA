@@ -287,7 +287,7 @@ export default function Medicines() {
  ? runDatabaseQualityAudit(allCommercialProducts)
  : {
  totalProducts: allCommercialProducts.length,
- verifiedBarcodeCount: allCommercialProducts.filter((p) => p.(barcodeStatus === 'verified' || barcodeStatus === 'recorded')).length,
+ verifiedBarcodeCount: allCommercialProducts.filter((p) => (p.barcodeStatus === 'verified' || p.barcodeStatus === 'recorded')).length,
  pendingBarcodeCount: 0,
  verifiedPriceCount: allCommercialProducts.length,
  missingPriceCount: 0,
