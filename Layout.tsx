@@ -639,15 +639,15 @@ export default function Layout({ children }: { children: ReactNode }) {
         lang,
         'موسوعة دوايا الشاملة (26,572+ دواء)، فحص الباركود، والبدائل، والصيدليات',
         '26,572+ medicines database, barcode scanner, generics & pharmacies',
-        'Base de 26 562+ médicaments, scanner & génériques',
-        'Base de 26.562+ medicamentos, escáner y genéricos'
+        'Base de 26 572+ médicaments, scanner & génériques',
+        'Base de 26.572+ medicamentos, escáner y genéricos'
       ),
       items: [
         {
           to: '/medicines',
           key: 'navMedicines',
           icon: '',
-          shortLabel: tr(lang, 'موسوعة الأدوية (26,572+)', 'Medicines (26,572+)', 'Médicaments (26 562+)', 'Medicamentos (26.562+)'),
+          shortLabel: tr(lang, 'موسوعة الأدوية (26,572+)', 'Medicines (26,572+)', 'Médicaments (26 572+)', 'Medicamentos (26.572+)'),
         },
         {
           to: '/scan',

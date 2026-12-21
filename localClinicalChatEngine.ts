@@ -4,7 +4,7 @@
  * 100% Local & Free (ZERO external AI API calls, ZERO Firebase reads):
  * - Diagnoses common everyday Egyptian Arabic & English symptoms with red-flag warnings
  * - Pulls real registered Egyptian medicines, prices, active ingredients, and safety bitflags
- * directly from DAWAYA's 26,597-drug local search index
+ * directly from DAWAYA's 26,572-drug local search index (26,597 rows)
  * - Maintains ephemeral IN-CHAT memory (this chat session only) so follow-ups like:
  * "إيه الأفضل فيهم؟", "إيه الأرخص؟", "ينفع للحامل / للضغط / للسكر؟", "إيه بديله؟"
  * automatically resolve against the exact medicines just discussed!
@@ -45,7 +45,7 @@ interface SymptomProfile {
  explanationAr: string;
  redFlagAr: string;
  pattern: RegExp;
- preferredKeywords: string[]; // Search keywords against DAWAYA 26,597 DB
+ preferredKeywords: string[]; // Search keywords against DAWAYA 26,572 DB
  firstLineHintAr: string;
  selfCareAr: string;
  avoidAr: string;
@@ -514,7 +514,7 @@ export function tryAnswerLocallyWithMemory(
  }
 
  // =========================================================================
- // 3. DIRECT SINGLE-MEDICINE LOOKUP FROM DAWAYA 26,597 DB (100% FREE)
+ // 3. DIRECT SINGLE-MEDICINE LOOKUP FROM DAWAYA 26,572 DB (100% FREE)
  // =========================================================================
  const cleanedDrugQuery = q
  .replace(/(ما هو|ايه هو|إيه هو|سعر|بكام|معلومات عن|تفاصيل|المادة الفعالة|بديل|دواء|دوا|برشام|أقراص|شراب|كريم|عن)/gi, '')

@@ -154,6 +154,7 @@ export default function SmartMedDoseReminderBadge({
  </span>
  <input
  type="time"
+ aria-label={isAr ? `ميعاد تذكير جرعة ${medicineName}` : `Reminder time for ${medicineName}`}
  value={reminderTime}
  onChange={(e) => setReminderTime(e.target.value)}
  style={{

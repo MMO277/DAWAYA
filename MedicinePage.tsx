@@ -1302,6 +1302,22 @@ export default function MedicinePage() {
  {/* ══════════════════════════════════════════════════════════════════════════
  BLOCK 2: DEDICATED ALTERNATIVES & BIOEQUIVALENT GENERICS BOX
  ══════════════════════════════════════════════════════════════════════════ */}
+ {dawayaEquivalents.length === 0 && differentFormAlternatives.length === 0 && commercialPackages.length === 0 && (
+ <section
+ id="dawaya-alternatives-box"
+ className="card"
+ style={{ scrollMarginTop: '80px', borderRadius: '24px', border: '1px solid #e8ecf1', background: '#ffffff', padding: '22px 20px' }}
+ >
+ <h2 style={{ margin: '0 0 6px', fontSize: '1.28rem', color: '#0D1F38', fontWeight: 900 }}>
+ {isAr ? 'البدائل المتاحة' : 'Available Alternatives'}
+ </h2>
+ <p className="small muted" style={{ margin: 0, lineHeight: 1.8 }}>
+ {isAr
+ ? 'لا يوجد بديل مطابق تمامًا ولا مستحضر آخر بنفس المادة الفعالة مسجل لهذا الدواء في سجل دوايا حتى الآن. لا تستبدله من نفسك، واسأل الصيدلي أو الطبيب.'
+ : 'No exact equivalent and no other same-ingredient product is recorded for this medicine in DAWAYA yet. Do not substitute it yourself; ask your pharmacist or doctor.'}
+ </p>
+ </section>
+ )}
  {(dawayaEquivalents.length > 0 || differentFormAlternatives.length > 0 || commercialPackages.length > 0) && (
  <section
  id="dawaya-alternatives-box"
@@ -1348,9 +1364,13 @@ export default function MedicinePage() {
  : 'Available Alternatives'}
  </h2>
  <p className="small muted"style={{ margin: '4px 0 0'}}>
- {isAr
+ {dawayaEquivalents.length > 0
+ ? isAr
  ? 'المثائل التالية بنفس المادة الفعالة والتركيز والشكل الدوائي وطريق الاستخدام حسب سجل دوايا، مرتبة بسعر الوحدة (لا بسعر العبوة) لأن أحجام العبوات تختلف. الاستبدال قرار الصيدلي أو الطبيب:'
- : 'The equivalents below share the active ingredient, strength, dosage form and route in the DAWAYA record, sorted by unit price (not pack price) because pack sizes differ. Substitution is your pharmacist’s or doctor’s decision:'}
+ : 'The equivalents below share the active ingredient, strength, dosage form and route in the DAWAYA record, sorted by unit price (not pack price) because pack sizes differ. Substitution is your pharmacist’s or doctor’s decision:'
+ : isAr
+ ? 'لا يوجد في سجل دوايا بديل مطابق تمامًا لهذا المستحضر في المادة الفعالة والتركيز والشكل الدوائي وطريق الاستخدام. ما يظهر بالأسفل — إن وُجد — نفس المادة الفعالة فقط بتركيز أو شكل مختلف، وليس بديلًا تلقائيًا. الاستبدال قرار الصيدلي أو الطبيب:'
+ : 'The DAWAYA record has no exact equivalent for this product matching active ingredient, strength, dosage form and route. Anything listed below shares only the active ingredient at a different strength or form and is not an automatic substitute. Substitution is your pharmacist’s or doctor’s decision:'}
  </p>
  </div>
 
@@ -1435,6 +1455,26 @@ export default function MedicinePage() {
  )}
 
  {/* Sleek Card Grid of Alternatives */}
+ {dawayaEquivalents.length === 0 && (
+ <div
+ role="note"
+ style={{
+ background: '#fffbeb',
+ border: '1px solid #fde68a',
+ borderRadius: '14px',
+ padding: '12px 14px',
+ marginBottom: '4px',
+ color: '#92400e',
+ fontWeight: 700,
+ fontSize: '0.88rem',
+ lineHeight: 1.7,
+ }}
+ >
+ {isAr
+ ? 'لا يوجد بديل مطابق تمامًا مسجل لهذا الدواء حتى الآن — لا تستبدله بمستحضر مختلف الشكل أو التركيز من نفسك، واسأل الصيدلي.'
+ : 'No exact equivalent is recorded for this medicine yet — do not substitute a different form or strength yourself; ask your pharmacist.'}
+ </div>
+ )}
  {dawayaEquivalents.length > 0 ? (
  <div
  style={{

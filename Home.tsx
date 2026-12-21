@@ -516,7 +516,7 @@ export default function Home() {
  }
  };
 
- // Instant live autocomplete results across all 26,597 DAWAYA medicines + personalized patient safety alerts
+ // Instant live autocomplete results across all 26,572 DAWAYA medicines (+25 skincare rows) + personalized patient safety alerts
  const quickMatchesBundle = useMemo(() => {
  const clean = norm(deferredQ);
  if (clean.length < 2) return { items: [], totalMatches: 0 };

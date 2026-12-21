@@ -8263,3 +8263,24 @@ html.game-mode .ms-page .ms-wrapper .ms-viewport{height:100% !important}
 .dw-skel-lines{flex:1;display:grid;gap:10px}
 .dw-page-skel-label{margin-top:22px;text-align:center;font-size:.85rem;color:var(--muted,#526B82)}
 @media (prefers-reduced-motion: reduce){.dw-page-skel::before,.dw-page-skel .skel-line{animation:none}}
+
+/* P2 accessibility (2026-12-21): touch targets + visible focus.
+   Audit found 62 targets under 40px tall on the mobile home page
+   (login 26px, header icon buttons 32px). Interactive controls get a
+   44px minimum hit area without changing colours or layout language;
+   inline text links inside paragraphs are deliberately excluded. */
+button, .btn, [role="button"], summary,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]),
+select, textarea { min-height: 44px; }
+nav a, .dawaya-v2-header a, .dawaya-floating-bottom-dock a, footer a.btn { min-height: 44px; }
+input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; flex: none; }
+:focus-visible { outline: 3px solid #0e7490; outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+/* Header/card icon buttons: 40px (header must still fit 360px wide). */
+.capsule-icon-btn, .capsule-avatar-btn, .dawaya-med-icon-btn,
+.dawaya-glass-capsule .dark-toggle, .dawaya-glass-capsule .header-logout-btn,
+.dawaya-glass-capsule .hamburger-btn, .dawaya-glass-capsule .lang-trigger-btn {
+  min-width: 40px !important; min-height: 40px !important;
+}

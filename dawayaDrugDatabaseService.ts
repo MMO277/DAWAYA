@@ -2180,7 +2180,7 @@ export interface DawayaSearchSuggestionsResult {
 }
 
 /**
- * Ultra-fast prefix-first autocomplete suggestions across all 26,597 medicines.
+ * Ultra-fast prefix-first autocomplete suggestions across all 26,572 medicines (26,597 index rows).
  * Typing e.g. "فلا"or "fla"ranks medicines starting with that prefix first (Flagyl, Flacort, etc.),
  * followed by word-boundary prefix matches, then substring/ingredient matches.
  */

@@ -802,6 +802,7 @@ export default function SmartDoseAlarmCard({
                 </span>
                 <input
                   type="time"
+                  aria-label={tr(lang, 'ساعة منبه الجرعة التالية', 'Next dose alarm time')}
                   value={state.nextDoseTime}
                   onChange={(e) => handleTimeChange(e.target.value)}
                   style={{

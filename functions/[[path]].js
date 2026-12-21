@@ -201,7 +201,7 @@ export async function onRequest(context) {
 
   const loadShell = () => env.ASSETS.fetch(new URL('/index.html', url.origin));
 
-  // ---- /medicines-index: the static crawl path into 26,597 medicine pages ----
+  // ---- /medicines-index: the static crawl path into 26,595 canonical medicine pages ----
   // These are real HTML files in public/, but Pages answers /medicines-index.html
   // with a 308 to the extensionless URL, and the extensionless URL is not an
   // asset, so without this block the request falls through to the app shell.
