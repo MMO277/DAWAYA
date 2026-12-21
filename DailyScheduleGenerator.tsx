@@ -209,7 +209,7 @@ export default function DailyScheduleGenerator() {
           name: medParam,
           doseText: isAr ? reg.defaultDoseTextAr : reg.defaultDoseTextEn,
           intervalHours: mapFrequencyToInterval(reg.frequencyKey),
-          mealRule: mapMealTimingToRule(reg.mealTiming, medParam),
+          mealRule: mapMealTimingToRule(reg.mealTimingAr, medParam),
           durationDays: reg.defaultDurationDays || 7,
           color: ROW_COLORS[0],
         },
@@ -261,7 +261,7 @@ export default function DailyScheduleGenerator() {
         name: sch.medicineName,
         doseText: sch.prescribedDose || (isAr ? reg.defaultDoseTextAr : reg.defaultDoseTextEn),
         intervalHours: mapFrequencyToInterval(sch.frequency || reg.frequencyKey),
-        mealRule: mapMealTimingToRule(reg.mealTiming, sch.medicineName),
+        mealRule: mapMealTimingToRule(reg.mealTimingAr, sch.medicineName),
         durationDays: sch.durationDays || reg.defaultDurationDays || 7,
         color: ROW_COLORS[imported.length % ROW_COLORS.length],
       });
@@ -278,7 +278,7 @@ export default function DailyScheduleGenerator() {
         name: pm.drugName,
         doseText: pm.prescribedDose || (isAr ? reg.defaultDoseTextAr : reg.defaultDoseTextEn),
         intervalHours: mapFrequencyToInterval(pm.frequency || reg.frequencyKey),
-        mealRule: mapMealTimingToRule(reg.mealTiming, pm.drugName),
+        mealRule: mapMealTimingToRule(reg.mealTimingAr, pm.drugName),
         durationDays: reg.defaultDurationDays || 7,
         color: ROW_COLORS[imported.length % ROW_COLORS.length],
       });
@@ -294,7 +294,7 @@ export default function DailyScheduleGenerator() {
         name: am.drugName,
         doseText: am.doseOrStrength || (isAr ? reg.defaultDoseTextAr : reg.defaultDoseTextEn),
         intervalHours: mapFrequencyToInterval(reg.frequencyKey),
-        mealRule: mapMealTimingToRule(reg.mealTiming, am.drugName),
+        mealRule: mapMealTimingToRule(reg.mealTimingAr, am.drugName),
         durationDays: reg.defaultDurationDays || 7,
         color: ROW_COLORS[imported.length % ROW_COLORS.length],
       });
@@ -635,7 +635,7 @@ export default function DailyScheduleGenerator() {
               {dawayaMatches.map((it) => {
                 const reg = getSmartClinicalRegimenForMedicine(it);
                 const autoInterval = mapFrequencyToInterval(reg.frequencyKey);
-                const autoMealRule = mapMealTimingToRule(reg.mealTiming, `${it.g} ${it.n}`);
+                const autoMealRule = mapMealTimingToRule(reg.mealTimingAr, `${it.g} ${it.n}`);
                 return (
                   <button
                     key={it.i}

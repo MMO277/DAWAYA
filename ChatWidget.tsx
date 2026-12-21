@@ -644,13 +644,13 @@ export default function ChatWidget() {
       { id: `${Date.now()}-u`, who: 'me', text: isAr ? 'رسالة صوتية مسجلة...': 'Voice message...'},
     ]);
     try {
-      const history: ChatMessage[] = msgs.slice(-6).map((m) => ({ who: m.who, text: m.text }));
+      const history: ChatMessage[] = msgs.slice(-6).map((m) => ({ who: m.who, text: m.text || '' }));
       const { transcript, reply } = await askGeminiWithAudio(audioBase64, audioMimeType, history, '', lang);
       const cleanedReply = cleanAssistantMarkdown(reply);
       setMsgs((prev) => {
         const updated = [...prev];
         for (let i = updated.length - 1; i >= 0; i--) {
-          if (updated[i].who === 'me' && (updated[i].text.startsWith('رسالة صوتية') || updated[i].text.startsWith('Voice message'))) {
+          if (updated[i].who === 'me' && ((updated[i].text || '').startsWith('رسالة صوتية') || (updated[i].text || '').startsWith('Voice message'))) {
             if (transcript) updated[i] = { ...updated[i], text: `${transcript}`};
             break;
           }

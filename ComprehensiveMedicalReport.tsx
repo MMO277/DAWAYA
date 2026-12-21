@@ -102,11 +102,11 @@ export default function ComprehensiveMedicalReport() {
       seen.add(key);
       rows.push({
         name: pm.drugName,
-        dose: pm.prescribedDose || pm.dosageAndFrequency || (isAr ? 'جرعة يومية': 'Daily dose'),
+        dose: pm.prescribedDose || (pm as any).dosageAndFrequency || (isAr ? 'جرعة يومية': 'Daily dose'),
         scheduleText: pm.frequency
           ? formatFrequencyLabel(pm.frequency, isAr)
-          : pm.dosageAndFrequency || (isAr ? 'بانتظام': 'Regularly'),
-        instructions: pm.indicationOrReason || (isAr ? 'علاج حالي مسجل بالملف الصحي': 'Active profile medication'),
+          : (pm as any).dosageAndFrequency || (isAr ? 'بانتظام': 'Regularly'),
+        instructions: (pm as any).indicationOrReason || (isAr ? 'علاج حالي مسجل بالملف الصحي': 'Active profile medication'),
       });
     }
 
