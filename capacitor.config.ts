@@ -24,7 +24,7 @@ const config: CapacitorConfig = {
   bundledWebRuntime: false,
   server: {
     androidScheme: 'https',
-    cleartext: true,
+    cleartext: false,
     allowNavigation: [
       'dawaya.online',
       'www.dawaya.online',
@@ -41,7 +41,7 @@ const config: CapacitorConfig = {
   android: {
     overrideUserAgent:
       'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36',
-    allowMixedContent: true,
+    allowMixedContent: false,
   },
   plugins: {
     LocalNotifications: {
