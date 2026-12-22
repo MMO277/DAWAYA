@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
-import { doc, getDoc, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
-import { auth, db, configured } from './firebase';
+import { doc, getDoc, onSnapshot, serverTimestamp, setDoc } from './firestoreLazy';
+import { auth, db, configured } from './firestoreLazy';
 import { useAuth } from './authContext';
 import { Bi } from './types';
 import { ACTIVE_INGREDIENTS, EGYPTIAN_COMMERCIAL_PRODUCTS } from './egyptianDrugDatabase';

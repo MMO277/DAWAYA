@@ -56,7 +56,6 @@ function offlineAndInAppUpdatePlugin(): Plugin {
  // preloaded in index.html; 600 joins them so headings work offline).
  for (const font of [
  './fonts/ibm-plex-sans-arabic-400-arabic.woff2',
- './fonts/ibm-plex-sans-arabic-600-arabic.woff2',
  './fonts/ibm-plex-sans-arabic-700-arabic.woff2',
  ]) {
  if (!coreAssets.includes(font)) coreAssets.push(font);
@@ -180,7 +179,8 @@ export default defineConfig({
  if (id.includes('@firebase/auth') || id.includes('firebase/auth')) return 'vendor-firebase-auth';
  if (id.includes('@firebase/firestore') || id.includes('firebase/firestore') || id.includes('webchannel-wrapper')) return 'vendor-firebase-firestore';
  if (id.includes('firebase')) return 'vendor-firebase-app';
- if (id.includes('html5-qrcode') || id.includes('qrcode')) return 'vendor-qr';
+ if (id.includes('html5-qrcode')) return 'vendor-qr-scanner';
+ if (id.includes('qrcode')) return 'vendor-qr';
  if (id.includes('react-router')) return 'vendor-router';
  if (id.includes('react')) return 'vendor-react';
  }

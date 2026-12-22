@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { doc, getDoc, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
-import { db, configured } from './firebase';
+import { doc, getDoc, onSnapshot, serverTimestamp, setDoc } from './firestoreLazy';
+import { db, configured } from './firestoreLazy';
 import {
   ACTIVE_INGREDIENTS,
   ActiveIngredientRecord,

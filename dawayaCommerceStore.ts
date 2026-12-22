@@ -18,8 +18,8 @@ import {
   setDoc,
   Unsubscribe,
   where,
-} from 'firebase/firestore';
-import { auth, db, configured } from './firebase';
+} from './firestoreLazy';
+import { auth, db, configured } from './firestoreLazy';
 import { DeltaDoc, pullCommerceDeltas } from './commerceDeltaSync';
 import {
   ACTIVE_RX_STATUSES,

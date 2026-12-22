@@ -10,8 +10,8 @@ import {
   serverTimestamp,
   setDoc,
   where,
-} from 'firebase/firestore';
-import { db, configured } from './firebase';
+} from './firestoreLazy';
+import { db, configured } from './firestoreLazy';
 import { Brand, emptyMedicine, FIELD_LABELS, Medicine, Status, TEXT_FIELDS } from './types';
 import { SEED } from './seedData';
 import { EGYPTIAN_COMMERCIAL_PRODUCTS } from './egyptianDrugDatabase';
