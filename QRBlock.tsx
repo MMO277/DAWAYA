@@ -85,7 +85,10 @@ export default function QRBlock({ id, name }: { id: string; name: string }) {
             background: '#fff',
             margin: '0 auto',
           }}
+          width={130}
+          height={130}
           loading="lazy"
+          decoding="async"
         />
       )}
       <span className="small muted"style={{ fontSize: '0.78rem', marginTop: '6px', wordBreak: 'break-all'}}>

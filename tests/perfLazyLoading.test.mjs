@@ -177,4 +177,21 @@ check('cache headers SWR without s-maxage', () => {
   assert(fn.includes("'private, no-store'"), 'private routes stay no-store');
 });
 
+// 12. Weak-mobile step 1/3 guards: public graph and list images.
+check('weak-mobile lazy graph + small list images', () => {
+  for (const f of ['MedicinePage.tsx','Medicines.tsx','QRBlock.tsx']) {
+    const src = read(f);
+    assert(!/^import (?!type\b)[^\n]*from 'firebase\/firestore'/m.test(src), `${f} static firestore`);
+    assert(!/^import (?!type\b)[^\n]*from '\.\/medicinesApi'/m.test(src), `${f} static seed/medicinesApi`);
+  }
+  assert(read('QRBlock.tsx').includes("import('qrcode')"), 'QR dynamic');
+  assert(!/^import (?!type\b)[^\n]*from 'qrcode'/m.test(read('QRBlock.tsx')), 'QR not static');
+  const thumb = read('MedicineThumb.tsx');
+  assert(thumb.includes('smallMedicineImageUrl'), 'small variant helper');
+  assert(thumb.includes('images.weserv.nl'), 'free resizing path');
+  assert(thumb.includes('width={size}') && thumb.includes('height={size}'), 'thumb dimensions');
+  assert(thumb.includes('loading={size >= 100 ? "eager" : "lazy"}'), 'list lazy');
+  assert(thumb.includes('decoding="async"'), 'thumb async decode');
+});
+
 console.log(`\n${passed} perf lazy-loading checks passed`);

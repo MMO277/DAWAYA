@@ -31,6 +31,49 @@ function getRealDosageFormPhotoUrl(form?: string): string {
   return '';
 }
 
+
+/**
+ * Small-variant URL for a package photo. List thumbs render at <=68px, so
+ * a full-size remote original (often 300KB+) must never be downloaded for
+ * them. Known CDNs get their own small variant; every other remote image
+ * goes through the free weserv resizing proxy at 2x the rendered size,
+ * WebP, quality 70. Data/blob/same-origin URLs pass through untouched.
+ */
+export function smallMedicineImageUrl(url: string, renderedSize: number): string {
+  if (!url || url.startsWith('data:') || url.startsWith('blob:') || url.startsWith('/')) return url;
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return url;
+  }
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return url;
+  const target = Math.min(272, Math.max(80, renderedSize * 2));
+  const host = parsed.hostname;
+  // Odoo (sydalyaty/abdin): image_1920 -> image_128 / image_256
+  if (/\/image_(1920|1024|512)(\?|$)/.test(parsed.pathname + parsed.search)) {
+    parsed.pathname = parsed.pathname.replace(/\/image_(1920|1024|512)$/, `/image_${target > 128 ? 256 : 128}`);
+    return parsed.toString();
+  }
+  // Jumia thumbor: fit-in/500x500 -> fit-in/<target>x<target>
+  if (host.endsWith('jumia.is') && /\/fit-in\/\d+x\d+\//.test(parsed.pathname)) {
+    parsed.pathname = parsed.pathname.replace(/\/fit-in\/\d+x\d+\//, `/fit-in/${target}x${target}/`);
+    return parsed.toString();
+  }
+  // Shopify CDN: width parameter
+  if (host === 'cdn.shopify.com' || parsed.pathname.includes('/cdn/shop/')) {
+    parsed.searchParams.set('width', String(target));
+    return parsed.toString();
+  }
+  // OpenCart cache (egyptiandrugstore): only 100x100 / 300x300 exist
+  if (host === 'egyptiandrugstore.com' && /-(500|800|1000)x\1\.(png|jpe?g|webp)$/i.test(parsed.pathname)) {
+    parsed.pathname = parsed.pathname.replace(/-(500|800|1000)x\1\./i, `-${target > 200 ? 300 : 100}x${target > 200 ? 300 : 100}.`);
+    return parsed.toString();
+  }
+  const source = `${parsed.hostname}${parsed.pathname}${parsed.search}`;
+  return `https://images.weserv.nl/?url=${encodeURIComponent(source)}&w=${target}&h=${target}&fit=contain&output=webp&q=70`;
+}
+
 function OfflineMedicineVectorFallback({ form, size }: { form?: string; size: number }) {
   const f = (form || 'tablet').toLowerCase();
   const iconSize = Math.max(28, Math.round(size * 0.56));
@@ -195,7 +238,7 @@ export function Realistic3DMedicineThumb({
 
   const fallbackRealPhoto = getRealDosageFormPhotoUrl(form);
   const usingPrimary = !imgFailed && Boolean(imgUrl);
-  const displaySrc = usingPrimary ? imgUrl! : fallbackRealPhoto;
+  const displaySrc = smallMedicineImageUrl(usingPrimary ? imgUrl! : fallbackRealPhoto, size);
   const showVectorFallback = fallbackFailed || (!usingPrimary && !fallbackRealPhoto);
 
   return (
@@ -220,6 +263,8 @@ export function Realistic3DMedicineThumb({
       ) : (
         <img
           src={displaySrc}
+          width={size}
+          height={size}
           alt={brandNameEn || 'Medicine package'}
           loading={size >= 100 ? "eager" : "lazy"}
           {...({ fetchPriority: size >= 100 ? "high" : "auto" } as any)}
