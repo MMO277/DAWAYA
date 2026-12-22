@@ -56,7 +56,6 @@ function offlineAndInAppUpdatePlugin(): Plugin {
  // preloaded in index.html; 600 joins them so headings work offline).
  for (const font of [
  './fonts/ibm-plex-sans-arabic-400-arabic.woff2',
- './fonts/ibm-plex-sans-arabic-600-arabic.woff2',
  './fonts/ibm-plex-sans-arabic-700-arabic.woff2',
  ]) {
  if (!coreAssets.includes(font)) coreAssets.push(font);

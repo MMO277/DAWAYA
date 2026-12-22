@@ -69,14 +69,14 @@ check('medicine page shard-first, safety on demand', () => {
   assert(page.includes("activeBottomTab !== 'order_pharmacy'"), 'full record only on demand tabs');
 });
 
-// 5. SW v66: SSR-safe navigation, shell-only core precache.
+// 5. SW v67: SSR-safe navigation, shell-only core precache.
 check('service worker precache gate + SSR-safe navigation', () => {
   const sw = read('public/sw.js');
   assert(sw.includes('PRECACHE_META_URL'));
   assert(sw.includes('PRECACHE_CONCURRENCY = 4'));
   assert(sw.includes("cache: isBoot ? 'no-cache' : 'force-cache'"));
   assert(!sw.includes("staticCache.add(new Request(u, { cache: 'reload' }))"), 'hashed assets must not reload');
-  assert(sw.includes('v66') && !sw.includes('v65'));
+  assert(sw.includes('v67') && !sw.includes('v66'));
   assert(sw.includes('exactCached'), 'exact-URL SSR HTML cache');
   assert(sw.includes('isCacheablePublicHtml'), 'private/no-store HTML never stored');
   assert(sw.includes("url.pathname.startsWith('/fonts/')"), 'local fonts cache-first');
@@ -153,9 +153,11 @@ check('self-hosted font, no google fonts', () => {
   const html = read('index.html');
   assert(!/https?:\/\/fonts\.(?:googleapis|gstatic)\.com(?:[/:?#]|$)/.test(html));
   assert(html.includes('/fonts/ibm-plex-sans-arabic-400-arabic.woff2'));
-  assert(html.includes('font-weight: 400') && html.includes('font-weight: 600') && html.includes('font-weight: 700'));
+  assert(html.includes('font-weight: 400') && html.includes('font-weight: 700'));
+  assert(!html.includes('font-weight: 600'), 'weight 600 dropped');
+  assert(!html.includes('-latin.woff2'), 'latin subset dropped');
   assert(!html.includes('font-weight: 500'), 'weight 500 dropped');
-  for (const w of [400,600,700]) for (const sub of ['arabic','latin']) {
+  for (const w of [400,700]) for (const sub of ['arabic']) {
     assert(fs.existsSync(path.join(root, `public/fonts/ibm-plex-sans-arabic-${w}-${sub}.woff2`)), `${w} ${sub}`);
   }
 });

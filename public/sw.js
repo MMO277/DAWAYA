@@ -1,10 +1,10 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v66). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v67). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v66';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v66';
-const DATA_CACHE = CACHE_PREFIX + 'data-v66';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v66';
+const STATIC_CACHE = CACHE_PREFIX + 'static-v67';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v67';
+const DATA_CACHE = CACHE_PREFIX + 'data-v67';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v67';
 const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE]; // medicine images + old offline cache are deleted on activate
 
 const DATA_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours before background refresh of large /data/*.json
@@ -21,8 +21,7 @@ const PRECACHE_SHELL_URLS = [
   './favicon-48.png',
   './apple-touch-icon.png',
   './fonts/ibm-plex-sans-arabic-400-arabic.woff2',
-  './fonts/ibm-plex-sans-arabic-600-arabic.woff2',
-  './fonts/ibm-plex-sans-arabic-700-arabic.woff2',
+   './fonts/ibm-plex-sans-arabic-700-arabic.woff2',
 ];
 
 // Private/account HTML is never stored by the SW (origin also sends
