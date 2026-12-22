@@ -279,6 +279,13 @@ jobs:
           receiver_tag = "        <receiver android:name=\".DoseAlarmReceiver\" android:enabled=\"true\" android:exported=\"false\" />\n    </application>"
           if ".DoseAlarmReceiver" not in xml and "</application>" in xml:
               xml = xml.replace("</application>", receiver_tag)
+          removed_perms = ["android.permission.MODIFY_AUDIO_SETTINGS","android.permission.READ_MEDIA_IMAGES","android.permission.READ_EXTERNAL_STORAGE","android.permission.WRITE_EXTERNAL_STORAGE","android.permission.SCHEDULE_EXACT_ALARM","android.permission.RECEIVE_BOOT_COMPLETED","android.permission.REQUEST_INSTALL_PACKAGES"]
+          for perm in removed_perms:
+              xml = re.sub(r'\s*<uses-permission[^>]*android:name="' + re.escape(perm) + r'"[^>]*/>', '', xml)
+              if perm not in xml:
+                  xml = xml.replace("</manifest>", f'    <uses-permission android:name="{perm}" tools:node="remove" />\n</manifest>')
+          if "xmlns:tools" not in xml:
+              xml = xml.replace("<manifest", '<manifest xmlns:tools="http://schemas.android.com/tools"', 1)
           xml = re.sub(r'android:usesCleartextTraffic="true"', 'android:usesCleartextTraffic="false"', xml)
           if "usesCleartextTraffic" not in xml:
               xml = xml.replace("<application", '<application android:usesCleartextTraffic="false"', 1)
