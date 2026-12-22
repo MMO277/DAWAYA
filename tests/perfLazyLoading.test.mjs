@@ -69,14 +69,14 @@ check('medicine page shard-first, safety on demand', () => {
   assert(page.includes("activeBottomTab !== 'order_pharmacy'"), 'full record only on demand tabs');
 });
 
-// 5. SW v67: SSR-safe navigation, shell-only core precache.
+// 5. SW v68: SSR-safe navigation, shell-only core precache.
 check('service worker precache gate + SSR-safe navigation', () => {
   const sw = read('public/sw.js');
   assert(sw.includes('PRECACHE_META_URL'));
   assert(sw.includes('PRECACHE_CONCURRENCY = 4'));
   assert(sw.includes("cache: isBoot ? 'no-cache' : 'force-cache'"));
   assert(!sw.includes("staticCache.add(new Request(u, { cache: 'reload' }))"), 'hashed assets must not reload');
-  assert(sw.includes('v67') && !sw.includes('v66'));
+  assert(sw.includes('v68') && !sw.includes('v67'));
   assert(sw.includes('exactCached'), 'exact-URL SSR HTML cache');
   assert(sw.includes('isCacheablePublicHtml'), 'private/no-store HTML never stored');
   assert(sw.includes("url.pathname.startsWith('/fonts/')"), 'local fonts cache-first');
@@ -90,6 +90,11 @@ check('service worker precache gate + SSR-safe navigation', () => {
   assert(!coreBlock.includes('interactions-core'), 'interactions not in core precache');
   assert(!coreBlock.includes('egyptian-drug-db'), 'catalogue not in core precache');
   assert(coreBlock.includes('vendor-react') && coreBlock.includes('vendor-router'));
+  assert(!vite.includes('deferred3DAssets'), 'manifest lists no deferred chunks for precache');
+  assert(!sw.includes('deferred3DAssets'), 'SW never precaches deferred chunks');
+  assert(sw.includes('PRECACHE_SHELL_ASSETS'), 'shell-only precache message');
+  assert(sw.includes("url.pathname.includes('/assets/')"), 'route chunks runtime-cached on first request');
+  assert(sw.includes('CACHE_RUNTIME_ASSETS') && read('main.tsx').includes('CACHE_RUNTIME_ASSETS'), 'first-visit route chunks cached after request');
 });
 
 // 6. Offline sync idle/3g/hidden gates.
