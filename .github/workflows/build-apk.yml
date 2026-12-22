@@ -1321,7 +1321,7 @@ jobs:
           ls -lh ../DAWAYA.apk
 
       - name: Upload Android APK Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: DAWAYA-Android-App
           path: DAWAYA.apk
