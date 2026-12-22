@@ -43,7 +43,7 @@ jobs:
             bundledWebRuntime: false,
             server: {
               androidScheme: 'https',
-              cleartext: true,
+              cleartext: false,
               allowNavigation: [
                 'mmo277.github.io',
                 '*.github.io',
@@ -248,6 +248,7 @@ jobs:
       - name: Configure Hybrid Smart Boot, Native Google Account Picker & Alarm Receiver
         run: |
           python3 - << 'PYMANIFEST'
+          import re
           p = "android/app/src/main/AndroidManifest.xml"
           with open(p, "r") as f:
               xml = f.read()
@@ -257,20 +258,13 @@ jobs:
               "android.permission.POST_NOTIFICATIONS",
               "android.permission.CAMERA",
               "android.permission.RECORD_AUDIO",
-              "android.permission.MODIFY_AUDIO_SETTINGS",
               "android.permission.ACCESS_FINE_LOCATION",
               "android.permission.ACCESS_COARSE_LOCATION",
-              "android.permission.READ_MEDIA_IMAGES",
-              "android.permission.READ_EXTERNAL_STORAGE",
-              "android.permission.WRITE_EXTERNAL_STORAGE",
-              "android.permission.SCHEDULE_EXACT_ALARM",
               "android.permission.USE_EXACT_ALARM",
               "com.android.alarm.permission.SET_ALARM",
               "android.permission.USE_FULL_SCREEN_INTENT",
               "android.permission.VIBRATE",
-              "android.permission.WAKE_LOCK",
-              "android.permission.RECEIVE_BOOT_COMPLETED",
-              "android.permission.REQUEST_INSTALL_PACKAGES"
+              "android.permission.WAKE_LOCK"
           ]
           inject_perms = "\n".join([f"    <uses-permission android:name=\"{perm}\" />" for perm in perms if perm not in xml])
           features = [
@@ -282,9 +276,12 @@ jobs:
           inject_features = "\n".join([ft for ft in features if ft not in xml])
           if (inject_perms or inject_features) and "</manifest>" in xml:
               xml = xml.replace("</manifest>", inject_perms + "\n" + inject_features + "\n</manifest>")
-          receiver_tag = "        <receiver android:name=\".DoseAlarmReceiver\" android:enabled=\"true\" android:exported=\"true\" />\n    </application>"
+          receiver_tag = "        <receiver android:name=\".DoseAlarmReceiver\" android:enabled=\"true\" android:exported=\"false\" />\n    </application>"
           if ".DoseAlarmReceiver" not in xml and "</application>" in xml:
               xml = xml.replace("</application>", receiver_tag)
+          xml = re.sub(r'android:usesCleartextTraffic="true"', 'android:usesCleartextTraffic="false"', xml)
+          if "usesCleartextTraffic" not in xml:
+              xml = xml.replace("<application", '<application android:usesCleartextTraffic="false"', 1)
           with open(p, "w") as f:
               f.write(xml)
           PYMANIFEST
@@ -742,50 +739,21 @@ jobs:
                   // whenever native code changes in a way the web code depends on.
                   @JavascriptInterface
                   public int nativeLevel() {
-                      return 1;
+                      return 2;
                   }
 
                   @JavascriptInterface
                   public void installUpdate(final String url) {
                       runOnUiThread(() -> {
                           try {
-                              if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
-                                  Intent s = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()));
-                                  s.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                  startActivity(s);
-                                  notifyJsUpdate("permission");
-                                  return;
+                              Uri uri = Uri.parse(url != null ? url : "https://dawaya.online/apk");
+                              if (!"https".equals(uri.getScheme()) || !"dawaya.online".equals(uri.getHost())) {
+                                  uri = Uri.parse("https://dawaya.online/apk");
                               }
-                              final android.app.DownloadManager dm = (android.app.DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
-                              android.app.DownloadManager.Request req = new android.app.DownloadManager.Request(Uri.parse(url));
-                              req.setTitle("DAWAYA update");
-                              req.setMimeType("application/vnd.android.package-archive");
-                              req.setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-                              req.setDestinationInExternalFilesDir(MainActivity.this, android.os.Environment.DIRECTORY_DOWNLOADS, "DAWAYA-update.apk");
-                              final long id = dm.enqueue(req);
-                              notifyJsUpdate("downloading");
-                              new Thread(() -> {
-                                  for (int i = 0; i < 600; i++) {
-                                      try { Thread.sleep(500); } catch (InterruptedException ignored) {}
-                                      android.database.Cursor c = dm.query(new android.app.DownloadManager.Query().setFilterById(id));
-                                      if (c == null) continue;
-                                      boolean has = c.moveToFirst();
-                                      int status = has ? c.getInt(c.getColumnIndexOrThrow(android.app.DownloadManager.COLUMN_STATUS)) : -1;
-                                      c.close();
-                                      if (status == android.app.DownloadManager.STATUS_SUCCESSFUL) {
-                                          Uri apk = dm.getUriForDownloadedFile(id);
-                                          if (apk != null) {
-                                              Intent open = new Intent(Intent.ACTION_VIEW);
-                                              open.setDataAndType(apk, "application/vnd.android.package-archive");
-                                              open.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
-                                              startActivity(open);
-                                              notifyJsUpdate("installing");
-                                          }
-                                          return;
-                                      }
-                                      if (status == android.app.DownloadManager.STATUS_FAILED) { notifyJsUpdate("failed"); return; }
-                                  }
-                              }).start();
+                              Intent open = new Intent(Intent.ACTION_VIEW, uri);
+                              open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                              startActivity(open);
+                              notifyJsUpdate("browser");
                           } catch (Throwable t) {
                               notifyJsUpdate("failed");
                           }
@@ -819,13 +787,7 @@ jobs:
 
                   @JavascriptInterface
                   public void requestMediaPermission() {
-                      runOnUiThread(() -> {
-                          if (Build.VERSION.SDK_INT >= 33) {
-                              requestSpecificPermissionIfNeeded("android.permission.READ_MEDIA_IMAGES", 106);
-                          } else {
-                              requestSpecificPermissionIfNeeded("android.permission.READ_EXTERNAL_STORAGE", 106);
-                          }
-                      });
+                      // System file chooser needs no storage/media permission.
                   }
 
                   @JavascriptInterface
@@ -1309,7 +1271,7 @@ jobs:
           echo "$ANDROID_KEYSTORE_BASE64" | tr -d "\n\r " | base64 -d > app/dawaya-release.keystore
 
           python3 - << 'PYGRADLE'
-          import glob
+          import glob, re
           # Normalize any VERSION_21 references in generated capacitor gradle files to VERSION_17
           for gf in glob.glob("**/*.gradle", recursive=True) + glob.glob("../node_modules/@capacitor/**/*.gradle", recursive=True):
               try:
@@ -1346,6 +1308,8 @@ jobs:
               # IMPORTANT: Replace "release {" inside buildTypes FIRST before inserting signingConfigs!
               g = g.replace("release {", "release {\n            signingConfig signingConfigs.release", 1)
               g = g.replace("buildTypes {", signing_block + "\n    buildTypes {", 1)
+          g = re.sub(r"versionCode\s+\d+", "versionCode 30302", g)
+          g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.3.2"', g)
           with open(p, "w", encoding="utf-8") as f:
               f.write(g)
           PYGRADLE
@@ -1368,10 +1332,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view v1.0.0 --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload v1.0.0 DAWAYA.apk Antibiotic-Awareness.apk --repo "${{ github.repository }}" --clobber
+          if gh release view v3.3.2 --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload v3.3.2 DAWAYA.apk Antibiotic-Awareness.apk --repo "${{ github.repository }}" --clobber
           else
-            gh release create v1.0.0 DAWAYA.apk Antibiotic-Awareness.apk \
+            gh release create v3.3.2 DAWAYA.apk Antibiotic-Awareness.apk \
               --repo "${{ github.repository }}" \
               --target "${{ github.sha }}" \
               --title "تطبيق دوايا | DAWAYA الرسمي للأندرويد (Official Android APK)" \
