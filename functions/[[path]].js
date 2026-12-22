@@ -268,6 +268,7 @@ export async function onRequest(context) {
         origin,
         graph: [...siteGraph(origin), ...brandGraph(brand.editorial, brand.family, canonical)],
         ssr: 'brand',
+        preloadFonts: ['/fonts/ibm-plex-sans-arabic-700-arabic.woff2'],
         ssrPath: path,
         body: isHead ? '' : brandArticle(brand.editorial, brand.family, id),
       });
@@ -281,6 +282,7 @@ export async function onRequest(context) {
       origin,
       graph: [...siteGraph(origin), ...medicineGraph(record, canonical)],
       ssr: 'medicine',
+      preloadFonts: ['/fonts/ibm-plex-sans-arabic-700-arabic.woff2'],
       ssrPath: path,
       body: isHead ? '' : medicineArticle(record, canonical),
     });

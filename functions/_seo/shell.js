@@ -180,6 +180,20 @@ export function renderPage(html, page) {
     out = put(out, RE.jsonLd, jsonLdScript(graph));
   }
 
+  // Route-level font preloads (medicine pages only): start the bold Arabic
+  // subset with the document instead of after CSS/layout discovers the H1
+  // needs it. Other routes keep the lighter 400-only preload in index.html.
+  for (const href of page.preloadFonts || []) {
+    const link = `<link rel="preload" href="${escapeHtml(href)}" as="font" type="font/woff2" crossorigin />`;
+    if (!out.includes(link)) {
+      out = out.replace(
+        /(<link\s+rel="preload"[^>]*ibm-plex-sans-arabic-400-arabic\.woff2[^>]*>)/i,
+        `$1\n    ${link}`,
+      );
+      if (!out.includes(link)) out = out.replace(/<\/head>/i, `    ${link}\n  </head>`);
+    }
+  }
+
   if (page.ssr) {
     out = out.replace(RE.htmlTag, (tag) => {
       const clean = tag

@@ -194,4 +194,16 @@ check('weak-mobile lazy graph + small list images', () => {
   assert(thumb.includes('decoding="async"'), 'thumb async decode');
 });
 
+// 13. Medicine-route LCP: bold Arabic font preloads with the SSR document,
+// while the shared shell keeps only the 400 preload.
+check('medicine route preloads bold arabic font only', () => {
+  const html = read('index.html');
+  assert(html.includes('rel="preload" href="/fonts/ibm-plex-sans-arabic-400-arabic.woff2"'));
+  assert(!html.includes('rel="preload" href="/fonts/ibm-plex-sans-arabic-700-arabic.woff2"'), '700 preload is route-level, not global');
+  const fn = read('functions/[[path]].js');
+  assert((fn.match(/preloadFonts: \['\/fonts\/ibm-plex-sans-arabic-700-arabic\.woff2'\]/g) || []).length >= 2, 'medicine + brand SSR preload 700');
+  const shell = read('functions/_seo/shell.js');
+  assert(shell.includes('page.preloadFonts') && shell.includes('as="font" type="font/woff2" crossorigin'));
+});
+
 console.log(`\n${passed} perf lazy-loading checks passed`);
