@@ -1,16 +1,6 @@
 import { glyphName } from './medicalGlyph';
 import Icon from './Icon';
 import { Realistic3DMedicineThumb } from './MedicineThumb';
-import SmartDoseTimeCalibrator from './SmartDoseTimeCalibrator';
-import { scheduleMultipleNativeDoseAlarms } from './nativeAlarmService';
-import { MedicineDriverAndInjectionBanner } from './egyptianClinicalInnovations';
-import { EdaCounterfeitRadarCard } from './edaCounterfeitRadar';
-import {
- evaluateOccupationalDrugSafety,
- evaluateDrugHydrationRequirement,
- evaluatePillSplittingAndMealProtocol,
- evaluateSuddenStopReboundRisk,
-} from './medicationGuidance';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 // Route-only panels: partner ordering (partnerService), 3D mechanism, brand
 // family and the staff editor never belong in the medicine-page chunk.
@@ -19,6 +9,15 @@ const Mechanism3DViewer = lazy(() => import('./Mechanism3DViewer'));
 const BrandFamilyPanel = lazy(() => import('./BrandFamilyPanel'));
 const QuickProductEditorModal = lazy(() =>
  import('./CommercialCatalogEditor').then((m) => ({ default: m.QuickProductEditorModal }))
+);
+// Below-the-fold / tab-only panels: none of these belong in the medicine
+// page's initial JS. They stream in after the name/price/alternatives.
+const SmartDoseTimeCalibrator = lazy(() => import('./SmartDoseTimeCalibrator'));
+const MedicineDriverAndInjectionBanner = lazy(() =>
+ import('./egyptianClinicalInnovations').then((m) => ({ default: m.MedicineDriverAndInjectionBanner }))
+);
+const EdaCounterfeitRadarCard = lazy(() =>
+ import('./edaCounterfeitRadar').then((m) => ({ default: m.EdaCounterfeitRadarCard }))
 );
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { BRAND_PAGES, BRAND_REDIRECTS } from './brandPages';
@@ -30,16 +29,17 @@ import Disclaimer from './Disclaimer';
 import { ACTIVE_INGREDIENTS, EgyptianCommercialProduct } from './egyptianDrugDatabase';
 import { useAuth, isStaffOrAdminRole } from './authContext';
 import { compareUnitPrices, formatUnitPrice, unitPriceOf } from './alternativePricing';
-import { useLiveDrugCatalog } from './liveCatalogSync';
+import { useDeferredLiveCatalogProducts } from './liveCatalogHook';
 import { hasAssessableHealthProfile, useSyncedHealthProfile } from './allergyData';
 import { useSyncedSchedules } from './trackerData';
-import { getClinicalProProfile, useClinicalProMode } from './clinicalProData';
+import { useClinicalProMode } from './clinicalProMode';
 import {
  DAWAYA_CATEGORY_LABELS,
  DawayaMedicineRecord,
  dawayaRecordToMedicineMonograph,
  fetchFullDawayaMedicineById,
  fetchFastDawayaMedicineById,
+ getInlineDawayaMedicineById,
  prefetchFastDawayaMedicine,
  findDawayaIndexItemSync,
  getApproximateBatchPriceInfo,
@@ -378,10 +378,15 @@ export default function MedicinePage() {
  const { schedules, addSchedule } = useSyncedSchedules();
  const { isProMode, setProMode } = useClinicalProMode();
  const { user, role } = useAuth();
- const { products: liveCatalogProducts } = useLiveDrugCatalog();
+ const liveCatalogProducts = useDeferredLiveCatalogProducts();
  const [editingPkg, setEditingPkg] = useState<EgyptianCommercialProduct | null>(null);
  const [addingPkg, setAddingPkg] = useState(false);
- const [dawayaRecord, setDawayaRecord] = useState<DawayaMedicineRecord | null>(null);
+ // Inline SSR entry (same record the shard fetch would return): seed the
+ // first render with it so the drug name paints once, with no loading
+ // card in between. Client-side navigation to another id has no matching
+ // inline entry and keeps the shard path below.
+ const [initialInlineRecord] = useState<DawayaMedicineRecord | null>(() => getInlineDawayaMedicineById(id));
+ const [dawayaRecord, setDawayaRecord] = useState<DawayaMedicineRecord | null>(initialInlineRecord);
  const [safetyEvidenceOpen, setSafetyEvidenceOpen] = useState(false);
  const [safetyEvidence, setSafetyEvidence] = useState<Record<string, Record<string, [string, string, string]>> | null>(null);
  const [safetyEvidenceLoading, setSafetyEvidenceLoading] = useState(false);
@@ -428,14 +433,19 @@ export default function MedicinePage() {
  }
  }, [isProMode]);
 
- const [m, setM] = useState<Medicine | null | undefined>(undefined);
+ const [m, setM] = useState<Medicine | null | undefined>(() => (initialInlineRecord ? dawayaRecordToMedicineMonograph(initialInlineRecord) : undefined));
 
  useEffect(() => {
  let active = true;
+ // Keep the inline-seeded record on the first mount: resetting here would
+ // blank the name/price the SSR document already carried. A later id
+ // change has no inline entry and resets as before.
+ if (!dawayaRecord || dawayaRecord.id !== id) {
  setDawayaRecord(null);
+ setM(undefined);
+ }
  setCalFrequency('');
  setCalDoseTimes([]);
- setM(undefined);
  // seedData (via medicinesApi) is not in this page's initial bundle:
  // eg-* catalogue pages render from the SSR shard below, and the seed
  // monographs load on demand only for non-catalogue ids / as a fallback.
@@ -556,19 +566,81 @@ export default function MedicinePage() {
  [m]
  );
 
- const clinicalPro = useMemo(
- () =>
- m && ingMeta
- ? getClinicalProProfile(
+ // The clinical-pro profile table loads only for monograph medicines
+ // that actually have one; the mode toggle itself is a tiny module.
+ const [clinicalPro, setClinicalPro] = useState<any>(null);
+ useEffect(() => {
+ if (!m || !ingMeta) {
+ setClinicalPro(null);
+ return;
+ }
+ let active = true;
+ void import('./clinicalProData')
+ .then((mod) => {
+ if (active) {
+ setClinicalPro(
+ mod.getClinicalProProfile(
  m.id,
  ingMeta.whoAccessGroup || 'Access',
  m.drugClass.ar,
  m.drugClass.en
  )
- : null,
- [m, ingMeta]
  );
+ }
+ })
+ .catch(() => {});
+ return () => {
+ active = false;
+ };
+ }, [m, ingMeta]);
 
+ // Guidance evaluators (hydration / splitting / rebound / occupational)
+ // render below the price and alternatives; load them on first scroll
+ // or after a short delay instead of in the initial medicine JS. The
+ // record's own warnings above are unaffected.
+ const [guidance, setGuidance] = useState<typeof import('./medicationGuidance') | null>(null);
+ useEffect(() => {
+ let active = true;
+ let started = false;
+ const start = () => {
+ if (started) return;
+ started = true;
+ void import('./medicationGuidance')
+ .then((mod) => {
+ if (active) setGuidance(mod);
+ })
+ .catch(() => {});
+ };
+ window.addEventListener('scroll', start, { passive: true, once: true });
+ const timer = window.setTimeout(start, 4000);
+ return () => {
+ active = false;
+ window.removeEventListener('scroll', start);
+ window.clearTimeout(timer);
+ };
+ }, []);
+ // Below-the-fold lazy panels (order-from-pharmacy, dose calibrator,
+ // driver banner) mount on first scroll/interaction or after a delay,
+ // like the guidance evaluators above: mounting them with the page made
+ // their chunks (partner service, live catalog, clinical innovations)
+ // compete with the drug-name heading for bandwidth and CPU.
+ const [belowFoldReady, setBelowFoldReady] = useState(false);
+ useEffect(() => {
+ let started = false;
+ const start = () => {
+ if (started) return;
+ started = true;
+ setBelowFoldReady(true);
+ };
+ window.addEventListener('scroll', start, { passive: true, once: true });
+ window.addEventListener('pointerdown', start, { once: true });
+ const timer = window.setTimeout(start, 4000);
+ return () => {
+ window.removeEventListener('scroll', start);
+ window.removeEventListener('pointerdown', start);
+ window.clearTimeout(timer);
+ };
+ }, []);
  const [safetyAssessment, setSafetyAssessment] = useState<any>(null);
  useEffect(() => {
  // The full safety engine + interaction shards load only when there is a
@@ -817,7 +889,9 @@ export default function MedicinePage() {
  'schedule_created_from_prescription'
  );
 
- void scheduleMultipleNativeDoseAlarms(medTitle, doseStr, times, isAr);
+ void import('./nativeAlarmService')
+ .then((mod) => mod.scheduleMultipleNativeDoseAlarms(medTitle, doseStr, times, isAr))
+ .catch(() => {});
  handleAddCurrentMedication();
 
  setActionToast(
@@ -835,10 +909,15 @@ export default function MedicinePage() {
  dawayaRecord?.genericName || '',
  m.id || '',
  ];
- const hydrationReq = evaluateDrugHydrationRequirement(drugTokens);
- const splitMeal = evaluatePillSplittingAndMealProtocol(drugTokens, dawayaRecord?.dosageForm);
- const reboundAlert = evaluateSuddenStopReboundRisk(drugTokens, dawayaRecord?.therapeuticClass);
- const occAlerts = evaluateOccupationalDrugSafety(
+ const hydrationReq = guidance ? guidance.evaluateDrugHydrationRequirement(drugTokens) : null;
+ const splitMeal = guidance
+ ? guidance.evaluatePillSplittingAndMealProtocol(drugTokens, dawayaRecord?.dosageForm)
+ : null;
+ const reboundAlert = guidance
+ ? guidance.evaluateSuddenStopReboundRisk(drugTokens, dawayaRecord?.therapeuticClass)
+ : null;
+ const occAlerts = guidance
+ ? guidance.evaluateOccupationalDrugSafety(
  [
  pick(m.genericName, 'ar') || '',
  pick(m.activeIngredients, 'ar') || '',
@@ -849,7 +928,8 @@ export default function MedicinePage() {
  profile.occupation,
  profile.factoryEnvironmentHazards,
  profile.workEnvironmentNotes
- );
+ )
+ : [];
 
  const findingsList = Array.isArray(safetyAssessment?.findings) ? safetyAssessment!.findings : [];
  const hasSafetyIssues = findingsList.length > 0 || personalProfileFlagMatches.length > 0 || occAlerts.length > 0;
@@ -1787,7 +1867,7 @@ export default function MedicinePage() {
  2. {isAr ? 'آخده إمتى وإزاي؟ (قبل ولا بعد الأكل؟)': '2. When and how should I take it?'}
  </b>
  <p className="small"style={{ margin: 0, lineHeight: 1.6 }}>
- {isAr ? splitMeal.mealTitleAr : splitMeal.mealTitleEn} — {isAr ? m.dosingReference.ar : m.dosingReference.en}
+ {splitMeal ? `${isAr ? splitMeal.mealTitleAr : splitMeal.mealTitleEn} — ` : ''}{isAr ? m.dosingReference.ar : m.dosingReference.en}
  </p>
  </div>
 
@@ -1820,6 +1900,7 @@ export default function MedicinePage() {
  gap: '10px',
  }}
  >
+ {splitMeal && (
  <div
  style={{
  padding: '12px 14px',
@@ -1836,6 +1917,7 @@ export default function MedicinePage() {
  </strong>
  <span className="small muted">{isAr ? splitMeal.splittingReasonAr : splitMeal.splittingReasonEn}</span>
  </div>
+ )}
 
  {hydrationReq && (
  <div
@@ -1876,6 +1958,8 @@ export default function MedicinePage() {
  )}
  </div>
 
+ {belowFoldReady && (
+ <Suspense fallback={null}>
  <MedicineDriverAndInjectionBanner
  medicineNameAr={dawayaRecord?.brandNameAr || name}
  medicineNameEn={dawayaRecord?.brandNameEn || m.genericName.en || name}
@@ -1883,6 +1967,8 @@ export default function MedicinePage() {
  dosageForm={dawayaRecord?.dosageForm}
  isAr={isAr}
  />
+ </Suspense>
+ )}
 
  {/* 7-Condition safety matrix: three states, each backed by a leaflet sentence */}
  {dawayaRecord && (() => {
@@ -2070,6 +2156,8 @@ export default function MedicinePage() {
  </button>
  </div>
 
+ {belowFoldReady && (
+ <Suspense fallback={null}>
  <SmartDoseTimeCalibrator
  medicineName={dawayaRecord?.brandNameEn || m.genericName.en || name}
  frequency={calFrequency}
@@ -2082,6 +2170,8 @@ export default function MedicinePage() {
  if (suggestedDur) setCalDurationDays(suggestedDur);
  }}
  />
+ </Suspense>
+ )}
  </section>
 
  {/* ══════════════════════════════════════════════════════════════════════════
@@ -2168,7 +2258,9 @@ export default function MedicinePage() {
 
  {activeBottomTab === 'order_pharmacy'&& (
  <div id="dawaya-order-from-pharmacy-section">
+ {belowFoldReady && (
  <Suspense fallback={null}><FindMedicationPanel activeIngredientId={m.id} /></Suspense>
+ )}
  </div>
  )}
 
@@ -2276,6 +2368,7 @@ export default function MedicinePage() {
 
  {activeBottomTab === 'authenticity_qr'&& (
  <div className="stack"style={{ gap: '14px'}}>
+ <Suspense fallback={null}>
  <EdaCounterfeitRadarCard
  medicineNameAr={dawayaRecord?.brandNameAr || name}
  medicineNameEn={dawayaRecord?.brandNameEn || m.genericName.en || name}
@@ -2283,6 +2376,7 @@ export default function MedicinePage() {
  officialBarcode={dawayaRecord?.barcode}
  isAr={isAr}
  />
+ </Suspense>
 
  <div className="qr-top-flex"style={{ padding: '16px', borderRadius: '16px', background: 'var(--tint, #f8fafc)', border: '1px solid var(--line, #e2e8f0)'}}>
  <div>

@@ -3,8 +3,10 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter, HashRouter } from 'react-router-dom';
 import App from './App';
 import { LangProvider } from './i18n';
-import InstallPrompt from './InstallPrompt';
-import UpdateBanner from './UpdateBanner';
+// Install/update prompts are conditional UI; neither belongs in the
+// entry chunk every first visit downloads.
+const InstallPrompt = React.lazy(() => import('./InstallPrompt'));
+const UpdateBanner = React.lazy(() => import('./UpdateBanner'));
 import './styles.css';
 import './design-system.css';
 
@@ -68,27 +70,110 @@ if (!useHashRouting && typeof window !== 'undefined') {
   }
 }
 
+/**
+ * Install/update prompts render only once the page itself has loaded and
+ * the main thread is idle: mounting them with the app made their chunks
+ * compete with the route chunk for bandwidth and CPU on first paint
+ * (the install prompt was even an LCP candidate on medicine pages).
+ */
+function DeferredPrompts() {
+  const [ready, setReady] = React.useState(false);
+  React.useEffect(() => {
+    let idleId: number | undefined;
+    const arm = () => {
+      if ('requestIdleCallback' in window) {
+        idleId = (window as any).requestIdleCallback(() => setReady(true), { timeout: 5000 });
+      } else {
+        idleId = window.setTimeout(() => setReady(true), 2000);
+      }
+    };
+    if (document.readyState === 'complete') arm();
+    else window.addEventListener('load', arm, { once: true });
+    return () => {
+      window.removeEventListener('load', arm);
+      if (idleId !== undefined) {
+        if ('cancelIdleCallback' in window) (window as any).cancelIdleCallback(idleId);
+        window.clearTimeout(idleId);
+      }
+    };
+  }, []);
+  if (!ready) return null;
+  return (
+    <>
+      <React.Suspense fallback={null}><InstallPrompt /></React.Suspense>
+      <React.Suspense fallback={null}><UpdateBanner /></React.Suspense>
+    </>
+  );
+}
+
 const RouterTree = useHashRouting ? (
   <HashRouter>
     <LangProvider>
       <App />
-      <InstallPrompt />
-      <UpdateBanner />
+      <DeferredPrompts />
     </LangProvider>
   </HashRouter>
 ) : (
   <BrowserRouter>
     <LangProvider>
       <App />
-      <InstallPrompt />
-      <UpdateBanner />
+      <DeferredPrompts />
     </LangProvider>
   </BrowserRouter>
 );
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>{RouterTree}</React.StrictMode>,
-);
+const mountApp = () => {
+  ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>{RouterTree}</React.StrictMode>,
+  );
+};
+
+/**
+ * SSR medicine documents already show the drug name, price and alternatives
+ * (functions/_seo). Mounting React into #root replaced that with the page
+ * skeleton, then a loading card, then the same name again — the content
+ * visibly blanked and repainted late. On those documents only, lift the
+ * SSR article out of #root and keep it on screen as a plain overlay while
+ * React mounts underneath at full speed; the moment the app's own heading
+ * is in the DOM, the overlay is removed and the rendered page (its record
+ * is inline in the document) is already there. Delaying the mount instead
+ * serialised chunk download and React's render work and made LCP worse,
+ * so the mount itself is never delayed. A hard cap removes the overlay
+ * even if the chunk never arrives; every other route is untouched.
+ */
+const ssrMedicineArticle =
+  typeof document !== 'undefined' && !useHashRouting && /^\/medicine\//.test(window.location.pathname)
+    ? document.querySelector<HTMLElement>('#root .dw-ssr')
+    : null;
+
+if (ssrMedicineArticle) {
+  const overlay = ssrMedicineArticle;
+  overlay.id = 'dw-ssr-hold';
+  overlay.style.cssText +=
+    ';position:fixed;inset:0;z-index:99998;overflow-y:auto;background:#F8FAFC;margin:0;max-width:none';
+  document.body.appendChild(overlay);
+  const release = () => {
+    observer.disconnect();
+    window.clearTimeout(cap);
+    overlay.remove();
+  };
+  const cssLink = document.querySelector<HTMLLinkElement>('link[data-dw-async-css]');
+  const observer = new MutationObserver(() => {
+    // The app heading (not the overlay's) means the medicine page itself
+    // rendered; skeleton/loading states have no <h1> in #root. The app
+    // stylesheet loads async on these documents, so also wait until it
+    // has been promoted — the overlay must not lift onto unstyled UI.
+    const cssApplied = !cssLink || cssLink.rel === 'stylesheet';
+    if (cssApplied && document.querySelector('#root h1')) release();
+  });
+  cssLink?.addEventListener('load', () => {
+    if (document.querySelector('#root h1')) release();
+  });
+  const cap = window.setTimeout(release, 15000);
+  observer.observe(document.getElementById('root')!, { childList: true, subtree: true });
+}
+
+mountApp();
 
 // Register Service Worker at the right scope (supports both Cloudflare root & GitHub Pages subpath)
 if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protocol !== 'file:') {
@@ -149,5 +234,10 @@ if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protoco
     window.addEventListener('DOMContentLoaded', registerSw);
   }
   // Keep the running page on the current build (quiet moments only, never mid-scan).
-  void import('./webBuildUpdater').then((m) => m.startWebBuildUpdater()).catch(() => {});
+  // Deferred to idle like the prompts: it must not compete with first paint.
+  const startUpdater = () => {
+    void import('./webBuildUpdater').then((m) => m.startWebBuildUpdater()).catch(() => {});
+  };
+  if ('requestIdleCallback' in window) (window as any).requestIdleCallback(startUpdater, { timeout: 10000 });
+  else globalThis.setTimeout(startUpdater, 4000);
 }

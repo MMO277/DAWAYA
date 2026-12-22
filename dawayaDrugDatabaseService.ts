@@ -737,6 +737,220 @@ export async function ensureDawayaDatabaseLoaded(): Promise<DawayaCompactIndexIt
  return globalIndexLoadingPromise;
 }
 
+/**
+ * Keyed search shards (scripts/build_perf_shards.mjs): a query downloads
+ * only the gram posting buckets and ingredient-sorted item shards that can
+ * match it, instead of all 8 verified-first list shards (~1.69MB gzip).
+ * The candidate set is an exact superset of the matches (a haystack that
+ * contains a token contains every trigram of it), and the unchanged
+ * searchDawayaIndex()/getDawayaSearchSuggestions() then run over just the
+ * candidates, so results, counts and ranking are identical to searching
+ * the full index. Any failure (old deploy without the shards, offline,
+ * a one-character token, a query so broad it would need most item shards)
+ * returns null and the caller falls back to the full index load.
+ */
+export interface DawayaSearchKeyMeta {
+ totalRows: number;
+ catalogueRecords: number;
+ withBarcode: number;
+ withoutBarcode: number;
+ itemShards: number;
+ postBuckets: number;
+ perItemShard: number;
+}
+
+const searchKeyPostCache = new Map<number, Promise<Record<string, string>>>();
+const searchKeyItemCache = new Map<number, Promise<DawayaCompactIndexItem[]>>();
+let searchKeyMetaPromise: Promise<DawayaSearchKeyMeta> | null = null;
+
+function searchKeyFnv1a(text: string): number {
+ let hash = 0x811c9dc5;
+ for (let i = 0; i < text.length; i++) {
+ hash ^= text.charCodeAt(i);
+ hash = Math.imul(hash, 0x01000193) >>> 0;
+ }
+ return hash >>> 0;
+}
+
+function fetchSearchKeyJson<T>(relativePath: string): Promise<T> {
+ const baseUrl = import.meta.env?.BASE_URL || './';
+ return fetch(`${baseUrl}data/search-keys/${relativePath}`).then((res) => {
+ if (!res.ok) throw new Error(`search-keys ${relativePath} HTTP ${res.status}`);
+ return res.json() as Promise<T>;
+ });
+}
+
+function loadSearchKeyMeta(): Promise<DawayaSearchKeyMeta> {
+ if (!searchKeyMetaPromise) {
+ searchKeyMetaPromise = fetchSearchKeyJson<DawayaSearchKeyMeta>('meta.json').catch((err) => {
+ searchKeyMetaPromise = null;
+ throw err;
+ });
+ }
+ return searchKeyMetaPromise;
+}
+
+function loadSearchKeyPostBucket(bucket: number): Promise<Record<string, string>> {
+ let cached = searchKeyPostCache.get(bucket);
+ if (!cached) {
+ cached = fetchSearchKeyJson<Record<string, string>>(`post-${bucket}.json`).catch((err) => {
+ searchKeyPostCache.delete(bucket);
+ throw err;
+ });
+ searchKeyPostCache.set(bucket, cached);
+ }
+ return cached;
+}
+
+function loadSearchKeyItemShard(shard: number): Promise<DawayaCompactIndexItem[]> {
+ let cached = searchKeyItemCache.get(shard);
+ if (!cached) {
+ cached = fetchSearchKeyJson<DawayaCompactIndexItem[]>(`items-${shard}.json`).catch((err) => {
+ searchKeyItemCache.delete(shard);
+ throw err;
+ });
+ searchKeyItemCache.set(shard, cached);
+ }
+ return cached;
+}
+
+function decodeSearchKeyPositions(encoded: string): number[] {
+ if (!encoded) return [];
+ const parts = encoded.split(',');
+ const positions = new Array<number>(parts.length);
+ let current = 0;
+ for (let i = 0; i < parts.length; i++) {
+ current += parseInt(parts[i], 36);
+ positions[i] = current;
+ }
+ return positions;
+}
+
+/** Positions whose haystack can contain `text` (exact superset), or null
+ * when the text is too short to key on. */
+async function searchKeyPositionsForText(
+ text: string,
+ postBuckets: number
+): Promise<Set<number> | null> {
+ if (text.length < 2) return null;
+ const grams: string[] = [];
+ if (text.length === 2) grams.push(text);
+ else for (let j = 0; j + 3 <= text.length; j++) grams.push(text.slice(j, j + 3));
+ const uniqueGrams = [...new Set(grams)];
+ const buckets = await Promise.all(
+ [...new Set(uniqueGrams.map((gram) => searchKeyFnv1a(gram) % postBuckets))].map((bucket) =>
+ loadSearchKeyPostBucket(bucket)
+ )
+ );
+ const bucketByNumber = new Map<number, Record<string, string>>();
+ [...new Set(uniqueGrams.map((gram) => searchKeyFnv1a(gram) % postBuckets))].forEach(
+ (bucket, i) => bucketByNumber.set(bucket, buckets[i])
+ );
+ let candidates: Set<number> | null = null;
+ // Intersect smallest posting first so the working set shrinks early.
+ const postings = uniqueGrams
+ .map((gram) => {
+ const bucket = bucketByNumber.get(searchKeyFnv1a(gram) % postBuckets);
+ const encoded = bucket ? bucket[gram] : undefined;
+ return encoded === undefined ? null : decodeSearchKeyPositions(encoded);
+ })
+ .sort((a, b) => (a === null ? -1 : b === null ? 1 : a.length - b.length));
+ for (const posting of postings) {
+ if (posting === null) return new Set(); // a gram no haystack contains
+ if (candidates === null) {
+ candidates = new Set(posting);
+ } else {
+ const postingSet = new Set(posting);
+ for (const position of candidates) {
+ if (!postingSet.has(position)) candidates.delete(position);
+ }
+ }
+ if (candidates.size === 0) return candidates;
+ }
+ return candidates;
+}
+
+function applyPriceDeltasToItems(items: DawayaCompactIndexItem[]): void {
+ const deltas = { ...loadCachedPriceDeltas(), ...globalPriceDeltas };
+ if (Object.keys(deltas).length === 0) return;
+ for (const item of items) {
+ const entry = deltas[item.i.toLowerCase()] || (item.b ? deltas[item.b] : undefined);
+ if (entry && typeof entry.p === 'number'&& entry.p > 0 && item.p !== entry.p) {
+ if (item.p && item.p > 0) item.op = item.p;
+ else if (entry.op) item.op = entry.op;
+ item.p = entry.p;
+ }
+ }
+}
+
+export async function loadDawayaSearchCandidates(
+ query: string
+): Promise<{ items: DawayaCompactIndexItem[]; meta: DawayaSearchKeyMeta } | null> {
+ const rawQ = norm(query || '');
+ if (rawQ.length < 2 || typeof window === 'undefined'|| !navigator.onLine) return null;
+ try {
+ const meta = await loadSearchKeyMeta();
+ const tokens = expandSearchTokens(rawQ);
+ let candidates: Set<number> | null = null;
+ for (const token of tokens) {
+ const alternatives = [token.raw, ...token.alts];
+ if (token.skel !== token.raw && token.skel.length >= 3) alternatives.push(token.skel);
+ const tokenCandidates = new Set<number>();
+ let keyable = false;
+ for (const alternative of alternatives) {
+ const positions = await searchKeyPositionsForText(alternative, meta.postBuckets);
+ if (positions === null) continue;
+ keyable = true;
+ for (const position of positions) tokenCandidates.add(position);
+ }
+ if (!keyable) return null; // e.g. a one-character token: full index
+ if (candidates === null) candidates = tokenCandidates;
+ else {
+ for (const position of candidates) {
+ if (!tokenCandidates.has(position)) candidates.delete(position);
+ }
+ }
+ if (candidates.size === 0) break;
+ }
+ if (!candidates) return null;
+ const shardNumbers = [
+ ...new Set([...candidates].map((position) => Math.floor(position / meta.perItemShard))),
+ ];
+ // A query this broad (a common two-letter prefix, "cream", a big
+ // manufacturer) would download most item shards anyway; the progressive
+ // 8-shard full load is the better path there.
+ if (shardNumbers.length > 192) return null;
+ const shardItems = await Promise.all(shardNumbers.map((shard) => loadSearchKeyItemShard(shard)));
+ const itemsByShard = new Map<number, DawayaCompactIndexItem[]>();
+ shardNumbers.forEach((shard, i) => itemsByShard.set(shard, shardItems[i]));
+ const overrides = loadAdminCustomOverrides();
+ const seenIds = new Set<string>();
+ const items: DawayaCompactIndexItem[] = [];
+ for (const position of candidates) {
+ const shard = Math.floor(position / meta.perItemShard);
+ const item = itemsByShard.get(shard)?.[position - shard * meta.perItemShard];
+ if (!item || seenIds.has(item.i)) continue;
+ seenIds.add(item.i);
+ items.push(overrides[item.i] || item);
+ }
+ // Local additions the full load also merges in; the search filter drops
+ // the ones that do not match, exactly as it does over the full index.
+ for (const item of Object.values(overrides)) {
+ if (!seenIds.has(item.i)) items.push(item);
+ }
+ for (const device of DAWAYA_MISSING_PHARMACY_DEVICES) {
+ if (!seenIds.has(device.i)) items.push(device);
+ }
+ applyPriceDeltasToItems(items);
+ fastPreSortVerifiedFirst(items);
+ registerCataloguePrices(items);
+ startDawayaLivePriceSync();
+ return { items, meta };
+ } catch {
+ return null;
+ }
+}
+
 export async function fetchDawayaImportReport(): Promise<DawayaImportReport | null> {
  if (globalImportReport) return globalImportReport;
  try {
@@ -936,19 +1150,9 @@ async function loadMedicineChunkOnce(
  */
 
 const fastShardCache = new Map<string, Promise<any[] | null>>();
-/** Instant first paint: ~250KB SSR shard (id/250) instead of 8.1MB index + 3.6MB chunk. Full record still loads after. */
-export async function fetchFastDawayaMedicineById(id: string): Promise<DawayaMedicineRecord | null> {
-  const clean = decodeURIComponent(id || '').toLowerCase().trim();
-  const m = /^eg-(\d+)$/.exec(clean);
-  const key = m ? String(Math.floor(Number(m[1]) / 250)) : (/^eg-skin-\d+$/.test(clean) ? 'skin' : null);
-  if (!key) return null;
-  if (!fastShardCache.has(key)) {
-    const baseUrl = import.meta.env?.BASE_URL || './';
-    fastShardCache.set(key, fetch(`${baseUrl}data/ssr/med-${key}.json`).then(r => r.ok ? r.json() : null).catch(() => null));
-  }
-  const entries = await fastShardCache.get(key)!;
-  const e = entries?.find((x: any) => x.i === clean);
-  if (!e) return null;
+
+/** One SSR shard entry -> the record the medicine page renders first. */
+function ssrEntryToRecord(e: any): DawayaMedicineRecord {
   const rec = compactItemToFullRecord({ i: e.i, n: e.en, a: e.ar, g: e.ing, c: e.mf, p: e.pr, op: e.op, b: e.bc, f: e.fm, r: e.rt, s: e.st, k: 'general_medicine', d: e.cat, w: 0, u: '1', ch: 0, v: 0 } as DawayaCompactIndexItem);
   if (e.ind) { rec.indicationsAr = e.ind; rec.usesSummaryAr = e.ind; }
   if (e.warn) { rec.warningsSummaryAr = e.warn; rec.warnings = e.warn; }
@@ -967,6 +1171,55 @@ export async function fetchFastDawayaMedicineById(id: string): Promise<DawayaMed
     (rec as any).safetySubstances = e.act.map((s: string) => String(s).toLowerCase());
   }
   return rec;
+}
+
+/**
+ * The SSR medicine document carries this medicine's own shard entry inline
+ * (#dw-ssr-data, ~1KB) so the first React render already has the name,
+ * price and alternatives. Without it the page waited for the whole
+ * 250-entry shard (~62KB gz) after the JS executed, then repainted the
+ * drug name late — that repaint was the LCP. The shard fetch below stays
+ * as the path for client-side navigation, offline shells and any document
+ * that arrives without the inline entry.
+ */
+let inlineSsrEntry: any | null | undefined;
+function readInlineSsrEntry(): any | null {
+  if (inlineSsrEntry !== undefined) return inlineSsrEntry;
+  inlineSsrEntry = null;
+  try {
+    const el = typeof document !== 'undefined' ? document.getElementById('dw-ssr-data') : null;
+    if (el?.textContent) {
+      const parsed = JSON.parse(el.textContent);
+      if (parsed && typeof parsed.i === 'string') inlineSsrEntry = parsed;
+    }
+  } catch { /* malformed inline data: fall back to the shard fetch */ }
+  return inlineSsrEntry;
+}
+
+/** Synchronous record from the inline SSR entry, only for that exact id. */
+export function getInlineDawayaMedicineById(id: string): DawayaMedicineRecord | null {
+  const clean = decodeURIComponent(id || '').toLowerCase().trim();
+  const e = readInlineSsrEntry();
+  if (!e || e.i !== clean) return null;
+  return ssrEntryToRecord(e);
+}
+
+/** Instant first paint: ~250KB SSR shard (id/250) instead of 8.1MB index + 3.6MB chunk. Full record still loads after. */
+export async function fetchFastDawayaMedicineById(id: string): Promise<DawayaMedicineRecord | null> {
+  const inline = getInlineDawayaMedicineById(id);
+  if (inline) return inline;
+  const clean = decodeURIComponent(id || '').toLowerCase().trim();
+  const m = /^eg-(\d+)$/.exec(clean);
+  const key = m ? String(Math.floor(Number(m[1]) / 250)) : (/^eg-skin-\d+$/.test(clean) ? 'skin' : null);
+  if (!key) return null;
+  if (!fastShardCache.has(key)) {
+    const baseUrl = import.meta.env?.BASE_URL || './';
+    fastShardCache.set(key, fetch(`${baseUrl}data/ssr/med-${key}.json`).then(r => r.ok ? r.json() : null).catch(() => null));
+  }
+  const entries = await fastShardCache.get(key)!;
+  const e = entries?.find((x: any) => x.i === clean);
+  if (!e) return null;
+  return ssrEntryToRecord(e);
 }
 export function prefetchFastDawayaMedicine(id: string): void { void fetchFastDawayaMedicineById(id); }
 
@@ -2377,42 +2630,112 @@ export function getLoadedIndexItemsSync(): DawayaCompactIndexItem[] {
  return globalIndexItems;
 }
 
-export function useDawayaDrugDatabase(eagerLoad = true) {
+export function useDawayaDrugDatabase(eagerLoad = true, searchQuery?: string) {
  registerCataloguePrices(globalIndexItems);
  const [indexItems, setIndexItems] = useState<DawayaCompactIndexItem[]>(() => globalIndexItems);
  const [loaded, setLoaded] = useState<boolean>(() => globalIndexLoaded);
  const [importReport, setImportReport] = useState<DawayaImportReport | null>(() => globalImportReport);
+ const [searchKeyMeta, setSearchKeyMeta] = useState<DawayaSearchKeyMeta | null>(null);
+ const [partialQuery, setPartialQuery] = useState<string | null>(null);
  const catalogueRecords = useMemo(() => countCatalogueRecords(indexItems), [indexItems]);
+ const queryKey = norm(searchQuery || '');
 
  useEffect(() => {
  let active = true;
  if (eagerLoad) {
- ensureDawayaDatabaseLoaded().then((items) => {
- if (!active) return;
- setIndexItems(items);
- setLoaded(true);
- });
  fetchDawayaImportReport().then((rep) => {
  if (!active || !rep) return;
  setImportReport(rep);
  });
  }
-
- const onUpdate = () => {
- setIndexItems(globalIndexItems);
- setLoaded(globalIndexLoaded);
- };
- window.addEventListener(DAWAYA_DB_UPDATED_EVENT, onUpdate);
  return () => {
  active = false;
- window.removeEventListener(DAWAYA_DB_UPDATED_EVENT, onUpdate);
  };
- }, []);
+ }, [eagerLoad]);
 
+ useEffect(() => {
+ if (!eagerLoad) return;
+ let active = true;
+ let timer: number | undefined;
+ const loadFull = () => {
+ ensureDawayaDatabaseLoaded().then((items) => {
+ if (!active) return;
+ setIndexItems(items);
+ setLoaded(true);
+ setPartialQuery(null);
+ });
+ };
+ if (globalIndexLoaded) {
+ setIndexItems(globalIndexItems);
+ setLoaded(true);
+ setPartialQuery(null);
+ } else if (queryKey.length >= 2) {
+ // A query only needs the keyed candidate shards, not the whole index.
+ // Debounced so typing through short prefixes does not fetch per
+ // keystroke; an initial ?q= URL still resolves in one round trip.
+ // loadDawayaSearchCandidates returning null means "use the full index".
+ const runWithFallback = () => {
+ readIndexFromIndexedDB()
+ .then(async (cached) => {
+ if (!active) return;
+ if (cached && cached.length > 1000) {
+ loadFull();
+ return;
+ }
+ const result = await loadDawayaSearchCandidates(queryKey);
+ if (!active) return;
+ if (!result) {
+ loadFull();
+ return;
+ }
+ setIndexItems(result.items);
+ setSearchKeyMeta(result.meta);
+ setLoaded(true);
+ setPartialQuery(queryKey);
+ })
+ .catch(() => {
+ if (active) loadFull();
+ });
+ };
+ timer = window.setTimeout(runWithFallback, partialQuery === null && !loaded ? 0 : 250);
+ } else {
+ loadFull();
+ }
+ return () => {
+ active = false;
+ if (timer !== undefined) window.clearTimeout(timer);
+ };
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ }, [eagerLoad, queryKey]);
+
+ useEffect(() => {
+ const onUpdate = () => {
+ if (globalIndexLoaded) {
+ setIndexItems(globalIndexItems);
+ setLoaded(true);
+ setPartialQuery(null);
+ } else if (partialQuery) {
+ // A live price delta landed: re-apply it to the candidate items.
+ setIndexItems((prev) => {
+ applyPriceDeltasToItems(prev);
+ return [...prev];
+ });
+ }
+ };
+ window.addEventListener(DAWAYA_DB_UPDATED_EVENT, onUpdate);
+ return () => window.removeEventListener(DAWAYA_DB_UPDATED_EVENT, onUpdate);
+ }, [partialQuery]);
+
+ const isPartial = partialQuery !== null && !globalIndexLoaded;
  return {
  indexItems,
  loaded,
- totalCount: catalogueRecords || importReport?.totalRecordsFound || 26572,
+ totalCount: isPartial
+ ? searchKeyMeta?.catalogueRecords || importReport?.totalRecordsFound || 26572
+ : catalogueRecords || importReport?.totalRecordsFound || 26572,
+ barcodeCounts: isPartial && searchKeyMeta
+ ? { withBarcode: searchKeyMeta.withBarcode, withoutBarcode: searchKeyMeta.withoutBarcode }
+ : null,
  antibioticPackagesCount: EGYPTIAN_COMMERCIAL_PRODUCTS.length,
  antibioticMonographsCount: ACTIVE_INGREDIENTS.length,
  importReport,

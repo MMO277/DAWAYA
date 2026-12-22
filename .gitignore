@@ -6,3 +6,4 @@ public/assets/
 # Generated perf shards (scripts/build_perf_shards.mjs, rebuilt in prebuild)
 public/data/image-shards/
 public/data/search-shards/
+public/data/search-keys/

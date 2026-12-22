@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { configured, hasAuthSessionHint } from './firebaseConfig';
-import { loadFirebaseFirestore } from './firebaseClient';
+import { useSiteVisibility } from './siteVisibility';
+export type { DawayaSiteVisibilityConfig } from './siteVisibility';
+export { getLocalVisibilityConfig, saveVisibilityConfig } from './siteVisibility';
 
 export type CampaignVisualKind =
  | 'ramadan'
@@ -587,31 +587,6 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  },
 ];
 
-export interface DawayaSiteVisibilityConfig {
- campaignMode: string;
- showAntibioticLegacySections: boolean;
- showSurveySection: boolean;
- showVillagePharmaciesShortcut?: boolean;
- showPharmacySubscriptions?: boolean;
- showUserSubscriptions?: boolean;
- vodafoneCashNumber?: string;
- instaPayHandle?: string;
-}
-
-const LOCAL_VISIBILITY_KEY = 'dawaya_site_visibility_config_v1';
-const VISIBILITY_EVENT = 'dawaya-site-visibility-changed';
-
-const DEFAULT_VISIBILITY: DawayaSiteVisibilityConfig = {
- campaignMode: 'auto',
- showAntibioticLegacySections: false,
- showSurveySection: false,
- showVillagePharmaciesShortcut: false,
- showPharmacySubscriptions: false,
- showUserSubscriptions: false,
- vodafoneCashNumber: '',
- instaPayHandle: '',
-};
-
 export function getHijriMonthDay(now = new Date()): { month: number; day: number } | null {
  try {
  const fmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
@@ -630,48 +605,6 @@ export function getHijriMonthDay(now = new Date()): { month: number; day: number
  /* ignore if Intl Islamic calendar unavailable */
  }
  return null;
-}
-
-export function getLocalVisibilityConfig(): DawayaSiteVisibilityConfig {
- if (typeof window === 'undefined') return DEFAULT_VISIBILITY;
- try {
- const raw = localStorage.getItem(LOCAL_VISIBILITY_KEY);
- if (!raw) return DEFAULT_VISIBILITY;
- const parsed = JSON.parse(raw);
- return {
- campaignMode: typeof parsed.campaignMode === 'string'? parsed.campaignMode : 'auto',
- showAntibioticLegacySections: Boolean(parsed.showAntibioticLegacySections),
- showSurveySection: Boolean(parsed.showSurveySection),
- showVillagePharmaciesShortcut: Boolean(parsed.showVillagePharmaciesShortcut),
- showPharmacySubscriptions: Boolean(parsed.showPharmacySubscriptions),
- showUserSubscriptions: Boolean(parsed.showUserSubscriptions),
- vodafoneCashNumber: typeof parsed.vodafoneCashNumber === 'string'? parsed.vodafoneCashNumber.trim() : '',
- instaPayHandle: typeof parsed.instaPayHandle === 'string'? parsed.instaPayHandle.trim() : '',
- };
- } catch {
- return DEFAULT_VISIBILITY;
- }
-}
-
-export async function saveVisibilityConfig(next: DawayaSiteVisibilityConfig): Promise<void> {
- if (typeof window !== 'undefined') {
- try {
- localStorage.setItem(LOCAL_VISIBILITY_KEY, JSON.stringify(next));
- window.dispatchEvent(new CustomEvent(VISIBILITY_EVENT, { detail: next }));
- } catch { /* ignore */ }
- }
- if (configured) {
- try {
- const client = await loadFirebaseFirestore();
- if (client) {
- await client.firestoreMod.setDoc(
- client.firestoreMod.doc(client.db, 'settings', 'public'),
- next,
- { merge: true },
- );
- }
- } catch { /* ignore */ }
- }
 }
 
 export function resolveActiveWhoCampaign(mode: string, now = new Date()): WhoHealthCampaign | null {
@@ -710,61 +643,7 @@ export function resolveActiveWhoCampaign(mode: string, now = new Date()): WhoHea
 }
 
 export function useWhoCampaignAndVisibility() {
- const [config, setConfig] = useState<DawayaSiteVisibilityConfig>(() => getLocalVisibilityConfig());
-
- useEffect(() => {
- const onLocalChange = (e: Event) => {
- const detail = (e as CustomEvent<DawayaSiteVisibilityConfig>).detail;
- if (detail) setConfig(detail);
- else setConfig(getLocalVisibilityConfig());
- };
- window.addEventListener(VISIBILITY_EVENT, onLocalChange);
-
- let cancelled = false;
- const VIS_TTL_MS = 20 * 60 * 1000; // 20-min Smart Firestore Read Cache
- const VIS_TS_KEY = 'dawaya_visibility_cached_at_v1';
- const lastFetched = (() => {
- try { return Number(localStorage.getItem(VIS_TS_KEY) || '0'); } catch { return 0; }
- })();
-
- // Anonymous shell stays Firestore-free: the local cached config renders
- // immediately, and the cloud copy refreshes only for a returning session
- // (or after sign-in, when the hint exists and this hook remounts).
- if (configured && hasAuthSessionHint() && Date.now() - lastFetched > VIS_TTL_MS) {
- try { localStorage.setItem(VIS_TS_KEY, String(Date.now())); } catch {}
- void loadFirebaseFirestore()
- .then((client) =>
- client
- ? client.firestoreMod.getDoc(client.firestoreMod.doc(client.db, 'settings', 'public'))
- : null,
- )
- .then((snap) => {
- if (cancelled || !snap || !snap.exists()) return;
- const data = snap.data();
- const merged: DawayaSiteVisibilityConfig = {
- campaignMode: typeof data.campaignMode === 'string'? data.campaignMode : 'auto',
- showAntibioticLegacySections: Boolean(data.showAntibioticLegacySections),
- showSurveySection: Boolean(data.showSurveySection),
- showVillagePharmaciesShortcut: Boolean(data.showVillagePharmaciesShortcut),
- showPharmacySubscriptions: Boolean(data.showPharmacySubscriptions),
- showUserSubscriptions: Boolean(data.showUserSubscriptions),
- vodafoneCashNumber: typeof data.vodafoneCashNumber === 'string'? data.vodafoneCashNumber.trim() : '',
- instaPayHandle: typeof data.instaPayHandle === 'string'? data.instaPayHandle.trim() : '',
- };
- setConfig(merged);
- try {
- localStorage.setItem(LOCAL_VISIBILITY_KEY, JSON.stringify(merged));
- } catch { /* ignore */ }
- window.dispatchEvent(new CustomEvent(VISIBILITY_EVENT, { detail: merged }));
- })
- .catch(() => {});
- }
-
- return () => {
- cancelled = true;
- window.removeEventListener(VISIBILITY_EVENT, onLocalChange);
- };
- }, []);
+ const config = useSiteVisibility();
 
  const activeCampaign = resolveActiveWhoCampaign(config.campaignMode);
  // If we are in auto mode and activeCampaign is a Hijri occasion (like Ramadan), also check if today is a Gregorian WHO health day so both can be celebrated!

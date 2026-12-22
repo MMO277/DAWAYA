@@ -280,6 +280,10 @@ export function startLiveCatalogSync(live = false): void {
   );
 }
 
+export function getLiveCatalogProducts(): EgyptianCommercialProduct[] {
+  return EGYPTIAN_COMMERCIAL_PRODUCTS;
+}
+
 export function useLiveDrugCatalog(): {
   products: EgyptianCommercialProduct[];
   ingredients: ActiveIngredientRecord[];

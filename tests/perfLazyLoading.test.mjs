@@ -211,4 +211,179 @@ check('medicine route preloads bold arabic font only', () => {
   assert(shell.includes('page.preloadFonts') && shell.includes('as="font" type="font/woff2" crossorigin'));
 });
 
+
+// 14. Keyed search shards: a query loads only candidate shards, with the
+// full-index load retained as fallback for broad/short/offline queries.
+check('keyed search candidate shards with full fallback', () => {
+  const svc = read('dawayaDrugDatabaseService.ts');
+  assert(svc.includes('loadDawayaSearchCandidates'), 'candidate loader exists');
+  assert(svc.includes('data/search-keys/'), 'keyed shard path');
+  assert(svc.includes('shardNumbers.length > 192'), 'broad query falls back to full load');
+  assert(svc.includes('useDawayaDrugDatabase(eagerLoad = true, searchQuery?: string)'), 'hook takes query');
+  const meds = read('Medicines.tsx');
+  assert(meds.includes('useDawayaDrugDatabase(true, q)'), 'medicines page passes its query');
+  const gen = read('scripts/build_perf_shards.mjs');
+  assert(gen.includes('search-keys') && gen.includes('encodePositions'), 'generator emits keyed shards');
+  assert(read('.gitignore').includes('public/data/search-keys/'), 'generated keyed shards gitignored');
+  // When the generated shards are present, verify the candidate superset
+  // for a real query against the full index haystacks.
+  const metaPath = path.join(root, 'public/data/search-keys/meta.json');
+  if (fs.existsSync(metaPath)) {
+    const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+    const fnv1a = (text) => {
+      let hash = 0x811c9dc5;
+      for (let i = 0; i < text.length; i++) { hash ^= text.charCodeAt(i); hash = Math.imul(hash, 0x01000193) >>> 0; }
+      return hash >>> 0;
+    };
+    const decode = (encoded) => {
+      const out = []; let cur = 0;
+      for (const part of encoded.split(',')) { cur += parseInt(part, 36); out.push(cur); }
+      return out;
+    };
+    let candidates = null;
+    for (const gram of ['pan', 'ana', 'nad', 'ado', 'dol']) {
+      const bucket = JSON.parse(fs.readFileSync(
+        path.join(root, `public/data/search-keys/post-${fnv1a(gram) % meta.postBuckets}.json`), 'utf8'));
+      const positions = new Set(decode(bucket[gram]));
+      candidates = candidates === null ? positions : new Set([...candidates].filter((p) => positions.has(p)));
+    }
+    const candidateItems = [];
+    const shards = [...new Set([...candidates].map((p) => Math.floor(p / meta.perItemShard)))];
+    assert(shards.length <= 12, `panadol needs ${shards.length} item shards, not the whole index`);
+    for (const shard of shards) {
+      const items = JSON.parse(fs.readFileSync(
+        path.join(root, `public/data/search-keys/items-${shard}.json`), 'utf8'));
+      items.forEach((item, i) => { if (candidates.has(shard * meta.perItemShard + i)) candidateItems.push(item); });
+    }
+    const index = JSON.parse(read('public/data/dawaya_medicines_search_index.json'));
+    const trueMatches = index.filter((item) =>
+      `${item.n} ${item.a} ${item.g}`.toLowerCase().includes('panadol'));
+    const candidateIds = new Set(candidateItems.map((item) => item.i));
+    for (const match of trueMatches) assert(candidateIds.has(match.i), `candidate superset misses ${match.i}`);
+    console.log(`   panadol candidates: ${candidateItems.length} items in ${shards.length} item shards (true matches ${trueMatches.length})`);
+  }
+});
+
+
+// 15. Home is a lazy route chunk; route-preload fetches only the current
+// page's chunk in parallel with the entry.
+check('home lazy route + per-route preload', () => {
+  const app = read('App.tsx');
+  assert(!app.includes("from './Home'"), 'Home must not be static in the entry graph');
+  assert(app.includes("lazyWithRetry(() => import('./Home'))"), 'Home lazy route');
+  const vite = read('vite.config.ts');
+  assert(vite.includes('route-preload.js'), 'route preload emitted');
+  assert(vite.includes('MedicinePage-') && vite.includes('Medicines-') && vite.includes('Home-'), 'route chunks mapped');
+  assert(read('index.html').includes('route-preload.js'), 'preload script in shell head');
+  assert(fs.existsSync(path.join(root, 'public/route-preload.js')), 'placeholder for dev serving');
+});
+
+
+// 16. Medicine page below-fold/tab panels and action-only modules are
+// dynamic, not in the initial medicine JS.
+check('medicine panels deferred', () => {
+  const page = read('MedicinePage.tsx');
+  for (const mod of ['egyptianClinicalInnovations', 'edaCounterfeitRadar', 'SmartDoseTimeCalibrator', 'clinicalProData', 'nativeAlarmService']) {
+    assert(!new RegExp(`^import[^\\n]*from '\\./${mod}'`, 'm').test(page), `${mod} must not be static in MedicinePage`);
+    assert(page.includes(`import('./${mod}')`), `${mod} dynamic`);
+  }
+  assert(page.includes("from './clinicalProMode'"), 'mode toggle from tiny module');
+});
+
+
+// 17. Shell does not carry campaign catalogue or install/update prompts.
+check('shell visibility split + lazy prompts', () => {
+  const layout = read('Layout.tsx');
+  assert(!layout.includes("from './whoHealthCampaigns'"), 'Layout must not import campaign data');
+  assert(layout.includes("from './siteVisibility'"), 'Layout reads visibility config only');
+  const main = read('main.tsx');
+  assert(main.includes("React.lazy(() => import('./InstallPrompt'))"), 'install prompt lazy');
+  assert(main.includes("React.lazy(() => import('./UpdateBanner'))"), 'update banner lazy');
+});
+
+// 18. Live catalog, guidance evaluators and de/fr/es language data stay
+// off the initial medicine/shell JS.
+check('live catalog + guidance + extra languages deferred', () => {
+  const page = read('MedicinePage.tsx');
+  assert(!page.includes("from './liveCatalogSync'"), 'live catalog not static in MedicinePage');
+  assert(!page.includes("from './medicationGuidance'"), 'guidance not static in MedicinePage');
+  assert(page.includes("import('./medicationGuidance')"), 'guidance dynamic');
+  assert(read('Medicines.tsx').includes('liveCatalogHook'), 'search uses deferred live catalog hook');
+  const i18n = read('i18n.tsx');
+  assert(i18n.includes("import('./i18nExtra')"), 'de/fr/es dictionaries dynamic');
+  assert(i18n.includes("import('./typesFallback')"), 'fr/es fallback tables dynamic');
+  assert(!read('types.ts').includes('Registre des'), 'fallback tables out of types.ts');
+});
+
+// 19. Medicine SSR document inlines its own shard entry; the page seeds
+// its first render from it instead of fetching the 250-entry shard.
+check('inline SSR medicine record', () => {
+  const shell = read('functions/_seo/shell.js');
+  assert(shell.includes('page.inlineData') && shell.includes('id="dw-ssr-data"'), 'shell embeds inline data');
+  assert(shell.includes("replace(/</g, '\\\\u003c')"), 'inline JSON cannot close the element');
+  const fn = read('functions/[[path]].js');
+  assert((fn.match(/inlineData: isHead \? null : record/g) || []).length >= 2, 'medicine + brand inline their record');
+  const svc = read('dawayaDrugDatabaseService.ts');
+  assert(svc.includes('getInlineDawayaMedicineById') && svc.includes("getElementById('dw-ssr-data')"), 'service reads inline entry');
+  assert(svc.includes('data/ssr/med-${key}.json'), 'shard fetch retained as fallback');
+  const page = read('MedicinePage.tsx');
+  assert(page.includes('initialInlineRecord'), 'first render seeded from inline record');
+});
+
+// 20. Route preload carries the route chunk's static dependency closure,
+// not just the chunk itself (second serial waterfall otherwise).
+check('route preload dependency closure', () => {
+  const vite = read('vite.config.ts');
+  assert(vite.includes('staticClosure'), 'closure computed at build time');
+  assert(vite.includes('chunk?.imports'), 'closure follows static imports only');
+  assert(!vite.includes('dynamicImports'), 'dynamic imports stay lazy');
+  assert(vite.includes('alreadyInShell'), 'entry/react/router not duplicated');
+});
+
+// 21. SSR medicine paint is not blocked by the app stylesheet; it loads
+// as a preload and is promoted on arrival.
+check('async css on SSR medicine', () => {
+  const shell = read('functions/_seo/shell.js');
+  assert(shell.includes('page.asyncCss') && shell.includes('data-dw-async-css'), 'shell rewrites stylesheet to preload');
+  const fn = read('functions/[[path]].js');
+  assert((fn.match(/asyncCss: true/g) || []).length >= 2, 'medicine + brand opt in');
+  assert(read('vite.config.ts').includes('data-dw-async-css'), 'generated route-preload promotes it');
+  assert(read('public/route-preload.js').includes('data-dw-async-css'), 'placeholder promotes it too');
+  assert(read('index.html').includes('route-preload.js'), 'promotion script runs before CSS link');
+});
+
+// 22. SSR medicine article stays visible as an overlay while React mounts
+// underneath; removed when the app heading renders, with a hard cap.
+check('SSR preserved until React ready', () => {
+  const main = read('main.tsx');
+  assert(main.includes('ssrMedicineArticle'), 'gate exists');
+  assert(main.includes("querySelector<HTMLElement>('#root .dw-ssr')"), 'only SSR medicine documents');
+  assert(main.includes('dw-ssr-hold'), 'article lifted out of #root as overlay');
+  assert(main.includes("document.querySelector('#root h1')"), 'released when app heading renders');
+  assert(main.includes('15000'), 'overlay cap so it always clears');
+  assert(main.includes('mountApp();'), 'mount is never delayed');
+});
+
+// 23. Install/update prompts and the build updater wait for load + idle.
+check('prompts deferred to idle', () => {
+  const main = read('main.tsx');
+  assert(main.includes('DeferredPrompts'), 'deferred prompts component');
+  assert(main.includes('requestIdleCallback'), 'idle gated');
+  assert((main.match(/<DeferredPrompts \/>/g) || []).length === 2, 'both routers use deferred prompts');
+});
+
+// 24. Below-fold medicine panels mount on scroll/interaction/delay.
+check('below-fold panels deferred', () => {
+  const page = read('MedicinePage.tsx');
+  assert(page.includes('belowFoldReady'), 'gate exists');
+  assert((page.match(/belowFoldReady &&/g) || []).length >= 3, 'order/calibrator/banner gated');
+});
+
+// 25. Native alarm bridge loads on first use, not with schedule readers.
+check('native alarm deferred', () => {
+  const tracker = read('trackerData.ts');
+  assert(!/^import[^\n]*from '.\/nativeAlarmService'/m.test(tracker), 'not static in trackerData');
+  assert(tracker.includes("import('./nativeAlarmService')"), 'dynamic on use');
+});
+
 console.log(`\n${passed} perf lazy-loading checks passed`);
