@@ -1,5 +1,5 @@
-import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { configured, db } from './firebase';
+import { doc, getDoc, serverTimestamp, setDoc } from './firestoreLazy';
+import { configured, db } from './firestoreLazy';
 
 /**
  * The customer's delivery details (mobile number + delivery address).

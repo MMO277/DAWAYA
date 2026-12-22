@@ -180,7 +180,8 @@ export default defineConfig({
  if (id.includes('@firebase/auth') || id.includes('firebase/auth')) return 'vendor-firebase-auth';
  if (id.includes('@firebase/firestore') || id.includes('firebase/firestore') || id.includes('webchannel-wrapper')) return 'vendor-firebase-firestore';
  if (id.includes('firebase')) return 'vendor-firebase-app';
- if (id.includes('html5-qrcode') || id.includes('qrcode')) return 'vendor-qr';
+ if (id.includes('html5-qrcode')) return 'vendor-qr-scanner';
+ if (id.includes('qrcode')) return 'vendor-qr';
  if (id.includes('react-router')) return 'vendor-router';
  if (id.includes('react')) return 'vendor-react';
  }

@@ -23,7 +23,6 @@ const QuickProductEditorModal = lazy(() =>
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { BRAND_PAGES, BRAND_REDIRECTS } from './brandPages';
 import { useLang } from './i18n';
-import { fetchOne, findLocalMedicine } from './medicinesApi';
 import { FIELD_LABELS, Medicine, pick, TextField, tr } from './types';
 import StatusBadge from './StatusBadge';
 import QRBlock from './QRBlock';
@@ -429,18 +428,25 @@ export default function MedicinePage() {
  }
  }, [isProMode]);
 
- const [m, setM] = useState<Medicine | null | undefined>(() => findLocalMedicine(id) ?? undefined);
+ const [m, setM] = useState<Medicine | null | undefined>(undefined);
 
  useEffect(() => {
  let active = true;
  setDawayaRecord(null);
  setCalFrequency('');
  setCalDoseTimes([]);
- const localMed = findLocalMedicine(id);
- if (localMed) {
- setM(localMed);
- } else {
  setM(undefined);
+ // seedData (via medicinesApi) is not in this page's initial bundle:
+ // eg-* catalogue pages render from the SSR shard below, and the seed
+ // monographs load on demand only for non-catalogue ids / as a fallback.
+ const isCatalogueId = /^eg-/i.test(id) || /^\d+$/.test(id);
+ let localMed: Medicine | null = null;
+ if (!isCatalogueId) {
+ void import('./medicinesApi').then((api) => {
+ if (!active) return;
+ localMed = api.findLocalMedicine(id);
+ if (localMed) setM((prev) => prev || localMed);
+ }).catch(() => {});
  }
 
  // SSR shard first (~250KB): it carries price, indications, warnings and
@@ -464,7 +470,8 @@ export default function MedicinePage() {
  return;
  }
  try {
- const res = await fetchOne(id);
+ const api = await import('./medicinesApi');
+ const res = await api.fetchOne(id);
  if (!active) return;
  if (res) setM(res);
  else if (!localMed) setM(null);

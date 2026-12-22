@@ -1,7 +1,6 @@
 import Icon from './Icon';
 import { useDawayaCommerce } from './dawayaCommerceStore';
 import { UnslopIcon } from './UnslopIcons';
-import { extractTextFromBlisterOrBoxImage, findCutBlisterStripCandidates } from './blisterStripOcrMatcher';
 import SmartChoiceSelect, { SmartNativeSelect } from './SmartChoiceSelect';
 import { createPortal } from 'react-dom';
 import { DosageFormVectorBadge } from './DawayaVectorIcons';
@@ -12,10 +11,9 @@ import {
  evaluatePillSplittingAndMealProtocol,
  evaluateSuddenStopReboundRisk,
 } from './medicationGuidance';
-import { ChangeEvent, ReactNode, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { ChangeEvent, lazy, ReactNode, Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLang } from './i18n';
-import { useApproved } from './medicinesApi';
 import { norm, searchMeds } from './search';
 import { pick, tr } from './types';
 import SkeletonCard from './SkeletonCard';
@@ -27,7 +25,9 @@ import {
  CATALOGUE_MEDICINE_COUNT,
 } from './catalogCounts';
 import { useLiveDrugCatalog } from './liveCatalogSync';
-import { QuickProductEditorModal } from './CommercialCatalogEditor';
+const QuickProductEditorModal = lazy(() =>
+ import('./CommercialCatalogEditor').then((m) => ({ default: m.QuickProductEditorModal }))
+);
 import { getClinicalProProfile, useClinicalProMode } from './clinicalProData';
 import { hasAssessableHealthProfile, useSyncedHealthProfile } from './allergyData';
 import {
@@ -39,10 +39,6 @@ import {
  getClassifiedAlternatives,
  ROUTE_LABELS,
 } from './egyptianDrugDatabase';
-import {
- parseExternalEgyptianDrugJsonOrCsv,
- runDatabaseQualityAudit,
-} from './dataAuditEngine';
 import {
  DAWAYA_CATEGORY_LABELS,
  DAWAYA_PHARMACY_DEPARTMENTS,
@@ -149,9 +145,21 @@ export default function Medicines() {
  const initialCatParam = (sp.get('cat') as DawayaTherapeuticCategory | null) || 'all';
  const initialDeptParam = (sp.get('dept') as DawayaPharmacyDepartment | null) || 'all';
  const initialSubParam = sp.get('sub') || 'all';
- const { items, error } = useApproved();
 
  const [activeTab, setActiveTab] = useState<ViewTab>('dawaya_full_db');
+ // Clinical monographs (seedData via medicinesApi) load only when that tab
+ // opens; the public search list never pays for seed/Firestore up front.
+ const [items, setItems] = useState<any[] | null>(null);
+ const [error] = useState(false);
+ useEffect(() => {
+ if (activeTab !== 'clinical_monographs' || items) return;
+ let active = true;
+ void import('./medicinesApi')
+ .then((api) => api.fetchApproved())
+ .then((list) => { if (active) setItems(list); })
+ .catch(() => { if (active) setItems([]); });
+ return () => { active = false; };
+ }, [activeTab, items]);
  const [selectedDawayaCat, setSelectedDawayaCat] = useState<DawayaTherapeuticCategory | 'all'>(
  initialCatParam
  );
@@ -180,7 +188,8 @@ export default function Medicines() {
  setAiBoxScanLoading(true);
  setProfileToast(isAr ? 'جاري قراءة بيانات علبة الدواء ومطابقتها مع 26,572 مستحضر...': 'Analyzing medicine image with AI Vision...');
  try {
- const res = await extractTextFromBlisterOrBoxImage(file, lang);
+ const blister = await import('./blisterStripOcrMatcher');
+ const res = await blister.extractTextFromBlisterOrBoxImage(file, lang);
  let matchedItem: DawayaCompactIndexItem | null = null;
  if (res.detectedBarcode) {
  matchedItem = findDawayaIndexItemSync(res.detectedBarcode);
@@ -194,7 +203,7 @@ export default function Medicines() {
  if (!matchedItem && res.extractedText) {
  matchedItem = findDawayaIndexItemSync(res.extractedText);
  if (!matchedItem) {
- const cands = findCutBlisterStripCandidates(res.extractedText, indexItems, 3);
+ const cands = blister.findCutBlisterStripCandidates(res.extractedText, indexItems, 3);
  if (cands.length > 0) matchedItem = cands[0].item;
  }
  }
@@ -282,10 +291,19 @@ export default function Medicines() {
  [liveCatalogProducts, importedProducts]
  );
 
+ const [auditReportLive, setAuditReportLive] = useState<any>(null);
+ useEffect(() => {
+ if (activeTab !== 'audit_importer') return;
+ let active = true;
+ void import('./dataAuditEngine').then((m) => {
+ if (active) setAuditReportLive(m.runDatabaseQualityAudit(allCommercialProducts));
+ }).catch(() => {});
+ return () => { active = false; };
+ }, [activeTab, allCommercialProducts]);
  const auditReport = useMemo(
  () =>
- activeTab === 'audit_importer'
- ? runDatabaseQualityAudit(allCommercialProducts)
+ activeTab === 'audit_importer' && auditReportLive
+ ? auditReportLive
  : {
  totalProducts: allCommercialProducts.length,
  verifiedBarcodeCount: allCommercialProducts.filter((p) => (p.barcodeStatus === 'verified' || p.barcodeStatus === 'recorded')).length,
@@ -297,7 +315,7 @@ export default function Medicines() {
  totalIngredientsCount: ACTIVE_INGREDIENTS.length,
  completenessScorePercent: 100,
  },
- [allCommercialProducts, activeTab]
+ [allCommercialProducts, activeTab, auditReportLive]
  );
 
  // 1. Filter & sort the 26,572+ DAWAYA comprehensive medicine & pharmacy database
@@ -500,9 +518,10 @@ export default function Medicines() {
  e.target.value = '';
  if (!file || !isPlatformAdmin) return;
  const reader = new FileReader();
- reader.onload = () => {
+ reader.onload = async () => {
  const content = String(reader.result || '');
- const { imported, skippedCount } = parseExternalEgyptianDrugJsonOrCsv(content, file.name);
+ const audit = await import('./dataAuditEngine');
+ const { imported, skippedCount } = audit.parseExternalEgyptianDrugJsonOrCsv(content, file.name);
  if (imported.length > 0) {
  setImportedProducts((prev) => [...prev, ...imported]);
  setImportMsg(
@@ -2220,6 +2239,7 @@ export default function Medicines() {
  document.body
  )}
  {(addingCatalogProd || editingCatalogProd !== null) && (
+ <Suspense fallback={null}>
  <QuickProductEditorModal
  product={editingCatalogProd}
  defaultIngredientId={selectedIngFilter !== 'all'? selectedIngFilter : undefined}
@@ -2229,6 +2249,7 @@ export default function Medicines() {
  setEditingCatalogProd(null);
  }}
  />
+ </Suspense>
  )}
  </main>
  );
