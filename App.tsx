@@ -67,7 +67,10 @@ function prefetchOnIntent(path: string) {
   }
 }
 const FamilyCareHub = lazyWithRetry(() => import('./FamilyCareHub'));
-import Home from './Home';
+// Home is a route chunk like every other page: statically importing it
+// made every medicine/search visit download the homepage code inside the
+// entry chunk. route-preload.js modulepreloads it on '/' only.
+const Home = lazyWithRetry(() => import('./Home'));
 // Legal pages and the partner ecosystem are route-only: neither belongs in
 // the homepage/boot graph.
 const TermsPage = lazyWithRetry(() => import('./LegalPages').then((m) => ({ default: m.TermsPage })));

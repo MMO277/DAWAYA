@@ -216,6 +216,31 @@ export function renderPage(html, page) {
     );
   }
 
+  if (page.asyncCss) {
+    // The SSR article carries its own inline styling, so the app stylesheet
+    // (215KB raw / ~40KB gz) must not block its first paint: on weak
+    // networks the drug name waited seconds behind CSS it does not use,
+    // starved by the font/JS preloads sharing the same pipe. Load it as a
+    // preload instead; route-preload.js promotes it to a stylesheet the
+    // moment it arrives, and the app mount waits for that promotion, so
+    // React never paints unstyled either.
+    out = out.replace(
+      /<link\s+rel="stylesheet"([^>]*?)>/i,
+      '<link rel="preload" as="style" data-dw-async-css$1>',
+    );
+  }
+
+  if (page.inlineData) {
+    // The medicine's own shard entry (~1KB), read synchronously by the app
+    // (getInlineDawayaMedicineById) so its first render already shows the
+    // name/price/alternatives instead of fetching the 250-entry shard
+    // after the JS runs and repainting the drug name late (the old LCP).
+    // application/json is data, not executable script, so CSP script-src
+    // is untouched. "<" is escaped so no value can close the element.
+    const json = JSON.stringify(page.inlineData).replace(/</g, '\\u003c');
+    out = out.replace(/<\/body>/i, `    <script type="application/json" id="dw-ssr-data">${json}</script>\n  </body>`);
+  }
+
   return out;
 }
 

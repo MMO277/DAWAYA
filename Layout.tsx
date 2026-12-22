@@ -1,5 +1,5 @@
 import { glyphName } from './medicalGlyph';
-import { useWhoCampaignAndVisibility } from './whoHealthCampaigns';
+import { useSiteVisibility } from './siteVisibility';
 import { DawayaIconMark } from './DawayaLogo';
 import {
   CapsuleGlobeLangIcon,
@@ -391,7 +391,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     };
   }, []);
   const { t, lang, setLang } = useLang();
-  const { config: siteVisibility } = useWhoCampaignAndVisibility();
+  const siteVisibility = useSiteVisibility();
   const { emergency, countryName } = useEmergencyLocation();
   const isAr = lang === 'ar';
   const pageDir: 'rtl'| 'ltr'= isAr ? 'rtl': 'ltr';

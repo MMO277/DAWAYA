@@ -3,7 +3,26 @@ import { doc, getDoc, onSnapshot, runTransaction, serverTimestamp, setDoc } from
 import { auth, db, configured } from './firestoreLazy';
 import { useAuth } from './authContext';
 import { AllergyRecord, checkDrugAllergySafety } from './allergyData';
-import { syncNativeAlarmsWithSchedules, fireLoudBackgroundAlarmNow, triggerTestAlarm } from './nativeAlarmService';
+// Native alarm bridge loads on first use (schedule save / dose due / test),
+// not with every page that reads schedules: it is ~52KB of source that the
+// medicine page's first paint never needs. The sync call on schedule save
+// warms it long before any dose comes due.
+type NativeAlarmModule = typeof import('./nativeAlarmService');
+let nativeAlarmModule: Promise<NativeAlarmModule> | null = null;
+function loadNativeAlarm(): Promise<NativeAlarmModule> {
+  if (!nativeAlarmModule) nativeAlarmModule = import('./nativeAlarmService');
+  return nativeAlarmModule;
+}
+function syncNativeAlarmsWithSchedules(schedules: Parameters<NativeAlarmModule['syncNativeAlarmsWithSchedules']>[0]): void {
+  void loadNativeAlarm().then((m) => m.syncNativeAlarmsWithSchedules(schedules)).catch(() => {});
+}
+function fireLoudBackgroundAlarmNow(...args: Parameters<NativeAlarmModule['fireLoudBackgroundAlarmNow']>): void {
+  void loadNativeAlarm().then((m) => m.fireLoudBackgroundAlarmNow(...args)).catch(() => {});
+}
+async function triggerTestAlarm(...args: Parameters<NativeAlarmModule['triggerTestAlarm']>) {
+  const m = await loadNativeAlarm();
+  return m.triggerTestAlarm(...args);
+}
 
 export type DoseStatus = 'upcoming'| 'taken'| 'missed'| 'skipped'| 'unconfirmed';
 

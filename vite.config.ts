@@ -46,6 +46,58 @@ function offlineAndInAppUpdatePlugin(): Plugin {
  coreAssets.sort();
  // Boot script is a public/ file, not a bundle chunk; precache it with core.
  if (!coreAssets.includes('./boot.js')) coreAssets.push('./boot.js');
+ if (!coreAssets.includes('./route-preload.js')) coreAssets.push('./route-preload.js');
+ // Route chunks are lazy, so without this the browser only discovers the
+ // page chunk after the entry chunk downloads and runs (serial on weak
+ // networks). This tiny generated script modulepreloads exactly the chunk
+ // for the current path, in parallel with the entry, and nothing else.
+ // The chunk's static dependency closure rides along: preloading only the
+ // page chunk still left its imports (data service, thumb, trackers...)
+ // undiscovered until it had downloaded and executed, a second serial
+ // waterfall before the drug name could render. Entry/React/router are
+ // already modulepreloaded by index.html, so they are left out here.
+ const routeChunkFiles: Record<string, string> = {};
+ for (const fileName of Object.keys(bundle)) {
+ if (/^assets\/Home-[^/]+\.js$/.test(fileName)) routeChunkFiles.home = fileName;
+ if (/^assets\/MedicinePage-[^/]+\.js$/.test(fileName)) routeChunkFiles.medicine = fileName;
+ if (/^assets\/Medicines-[^/]+\.js$/.test(fileName)) routeChunkFiles.medicines = fileName;
+ }
+ const alreadyInShell = (fileName: string) =>
+ /^assets\/index-[^/]+\.js$/.test(fileName) ||
+ fileName.includes('vendor-react') ||
+ fileName.includes('vendor-router');
+ const staticClosure = (start: string): string[] => {
+ const seen = new Set<string>();
+ const queue = [start];
+ while (queue.length) {
+ const fileName = queue.pop() as string;
+ if (seen.has(fileName)) continue;
+ seen.add(fileName);
+ const chunk: any = (bundle as any)[fileName];
+ for (const dep of chunk?.imports || []) {
+ if (!seen.has(dep)) queue.push(dep);
+ }
+ }
+ return [...seen].filter((fileName) => !alreadyInShell(fileName)).sort();
+ };
+ const routeChunks: Record<string, string[]> = {};
+ for (const [route, fileName] of Object.entries(routeChunkFiles)) {
+ routeChunks[route] = staticClosure(fileName);
+ }
+ this.emitFile({
+ type: 'asset',
+ fileName: 'route-preload.js',
+ source:
+ '(function(){try{var p=location.pathname;var c=' +
+ JSON.stringify(routeChunks) +
+ ';var f=(p==="/"||p==="/index.html")?c.home:/^\\/medicine\\//.test(p)?c.medicine:/^\\/medicines\\/?$/.test(p)?c.medicines:null;' +
+ 'if(!f)return;var base=document.currentScript&&document.currentScript.src?document.currentScript.src.replace(/route-preload\\.js.*$/,""):"/";' +
+ 'for(var i=0;i<f.length;i++){var l=document.createElement("link");l.rel="modulepreload";l.href=base+f[i];document.head.appendChild(l);}}catch(e){}})();' +
+ // Async-CSS promotion: SSR medicine documents preload the app stylesheet
+ // instead of blocking first paint on it (see functions/_seo/shell.js);
+ // promote it to a real stylesheet as soon as it arrives.
+ '(function(){try{var o=null;var promote=function(l){if(!l||l.rel==="stylesheet"||l.__dwCssPromoted)return;l.__dwCssPromoted=true;var apply=function(){l.rel="stylesheet";if(o)o.disconnect();};l.addEventListener("load",apply);if(l.sheet)apply();};var scan=function(){var ls=document.querySelectorAll("link[data-dw-async-css]");for(var i=0;i<ls.length;i++)promote(ls[i]);};scan();o=new MutationObserver(scan);o.observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();',
+ });
  // Self-hosted font subsets used on first paint (Arabic 400/700 are
  // preloaded in index.html; 600 joins them so headings work offline).
  for (const font of [

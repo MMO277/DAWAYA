@@ -269,8 +269,10 @@ export async function onRequest(context) {
         graph: [...siteGraph(origin), ...brandGraph(brand.editorial, brand.family, canonical)],
         ssr: 'brand',
         preloadFonts: ['/fonts/ibm-plex-sans-arabic-700-arabic.woff2'],
+        asyncCss: true,
         ssrPath: path,
         body: isHead ? '' : brandArticle(brand.editorial, brand.family, id),
+        inlineData: isHead ? null : record,
       });
       return new Response(isHead ? null : html, { status: 200, headers });
     }
@@ -283,8 +285,10 @@ export async function onRequest(context) {
       graph: [...siteGraph(origin), ...medicineGraph(record, canonical)],
       ssr: 'medicine',
       preloadFonts: ['/fonts/ibm-plex-sans-arabic-700-arabic.woff2'],
+      asyncCss: true,
       ssrPath: path,
       body: isHead ? '' : medicineArticle(record, canonical),
+      inlineData: isHead ? null : record,
     });
     return new Response(isHead ? null : html, { status: 200, headers });
   }

@@ -24,7 +24,7 @@ import {
  CATALOGUE_MANUFACTURER_COUNT,
  CATALOGUE_MEDICINE_COUNT,
 } from './catalogCounts';
-import { useLiveDrugCatalog } from './liveCatalogSync';
+import { useDeferredLiveCatalogProducts } from './liveCatalogHook';
 const QuickProductEditorModal = lazy(() =>
  import('./CommercialCatalogEditor').then((m) => ({ default: m.QuickProductEditorModal }))
 );
@@ -85,14 +85,16 @@ export default function Medicines() {
  // Import/audit is platform-admin work: the tab, its report and the
  // CSV/JSON importer are not shown to visitors or other roles at all.
  const isPlatformAdmin = isPlatformAdminRole(role);
- const { products: liveCatalogProducts } = useLiveDrugCatalog();
+ const liveCatalogProducts = useDeferredLiveCatalogProducts('immediate');
  const { profile, setProfile } = useSyncedHealthProfile();
- const { indexItems, loaded: fullDbLoaded, totalCount, importReport } = useDawayaDrugDatabase();
+ const [sp, setSp] = useSearchParams();
+ const q = sp.get('q') ?? '';
+ // With a query, only the keyed candidate shards download; browsing
+ // without one still streams the verified-first list shards.
+ const { indexItems, loaded: fullDbLoaded, totalCount, importReport, barcodeCounts: catalogueBarcodeCounts } = useDawayaDrugDatabase(true, q);
 
  const [editingCatalogProd, setEditingCatalogProd] = useState<EgyptianCommercialProduct | null>(null);
  const [addingCatalogProd, setAddingCatalogProd] = useState(false);
- const [sp, setSp] = useSearchParams();
- const q = sp.get('q') ?? '';
  const deferredQ = useDeferredValue(q);
  const [searchFocused, setSearchFocused] = useState(false);
  const [activeSuggestionIdx, setActiveSuggestionIdx] = useState(-1);
@@ -120,10 +122,13 @@ export default function Medicines() {
  // Barcode counts come from the loaded catalogue, not from a hardcoded label:
  // the filter options said 10,525 / 16,037 and were stale by 2 and 8.
  const barcodeCounts = useMemo(() => {
+ // Partial (query-candidate) loads carry the catalogue counts in the
+ // keyed-shard meta, so the labels stay catalogue-wide, not per-query.
+ if (catalogueBarcodeCounts) return catalogueBarcodeCounts;
  const catalog = indexItems.filter((i) => /^eg-\d+$/.test(i.i));
  const withBarcode = catalog.filter((i) => !!i.b).length;
  return { withBarcode, withoutBarcode: catalog.length - withBarcode };
- }, [indexItems]);
+ }, [indexItems, catalogueBarcodeCounts]);
 
  const highlightQueryMatch = (text: string, queryText: string): ReactNode => {
  const cleanQ = queryText.trim();
