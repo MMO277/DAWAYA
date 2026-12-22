@@ -11,7 +11,7 @@ const APP_VERSION = '3.3.2';
 
 /**
  * Generates both:
- * 1) precache-manifest.json (all compiled JS/CSS chunks for 0ms offline mode)
+ * 1) precache-manifest.json (only the shell/core chunks needed to boot offline)
  * 2) app-version.json (unique buildId + version + mandatory flag so installed apps automatically
  * detect new deployments and show the In-App Update prompt!)
  */
@@ -25,31 +25,25 @@ function offlineAndInAppUpdatePlugin(): Plugin {
  },
  generateBundle(_options, bundle) {
  const coreAssets: string[] = [];
- const deferred3DAssets: string[] = [];
  bundleFiles = new Set(Object.keys(bundle));
 
  for (const fileName of Object.keys(bundle)) {
  if (fileName.endsWith('.js') || fileName.endsWith('.css')) {
  const normalized = './'+ fileName.replace(/^\/+/, '');
  // Core = only what the anonymous boot graph statically needs: entry
- // JS/CSS + React/router. Firebase, interactions and the Egyptian drug
- // catalogue are intent-loaded and stay deferred for web visitors; the
- // installed app still receives every deferred chunk via
- // PRECACHE_ALL_ASSETS (core + deferred3DAssets below).
+ // JS/CSS + React/router. Every other chunk (Firebase, QR, seed data,
+ // interactions, catalogue, route pages) is runtime-cached by the service
+ // worker the first time a route actually requests it; it is never listed
+ // for precache, so a phone does not download code it may never open.
  const isCoreStartup =
  (fileName.endsWith('.css') && fileName.includes('index-')) ||
  (fileName.endsWith('.js') && fileName.includes('index-')) ||
  fileName.includes('vendor-react') ||
  fileName.includes('vendor-router');
- if (isCoreStartup) {
- coreAssets.push(normalized);
- } else {
- deferred3DAssets.push(normalized);
- }
+ if (isCoreStartup) coreAssets.push(normalized);
  }
  }
  coreAssets.sort();
- deferred3DAssets.sort();
  // Boot script is a public/ file, not a bundle chunk; precache it with core.
  if (!coreAssets.includes('./boot.js')) coreAssets.push('./boot.js');
  // Self-hosted font subsets used on first paint (Arabic 400/700 are
@@ -66,7 +60,7 @@ function offlineAndInAppUpdatePlugin(): Plugin {
  // version, so the service worker can skip re-precaching entirely when
  // nothing changed (previously Date.now() forced a full re-download).
  const manifestVersion = createHash('sha256')
- .update(JSON.stringify({ coreAssets, deferred3DAssets }))
+ .update(JSON.stringify({ coreAssets }))
  .digest('hex')
  .slice(0, 16);
 
@@ -77,7 +71,6 @@ function offlineAndInAppUpdatePlugin(): Plugin {
  {
  version: manifestVersion,
  coreAssets,
- deferred3DAssets,
  },
  null,
  2

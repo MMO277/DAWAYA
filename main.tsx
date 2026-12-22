@@ -108,8 +108,8 @@ if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protoco
       .then((reg) => {
         const update = () => { void reg.update().catch(() => {}); };
         update();
-        // Installed app keeps full offline chunks; plain web visits stay light
-        // (core shell precache + runtime cache on use).
+        // Installed and web visits stay light: shell/core precache only,
+        // route chunks runtime-cached on first use.
         const isInstalled =
           window.matchMedia?.('(display-mode: standalone)').matches ||
           Boolean((navigator as any).standalone);
@@ -120,11 +120,22 @@ if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protoco
             const conn = (navigator as any).connection;
             if (document.hidden || conn?.saveData || ['slow-2g', '2g', '3g'].includes(conn?.effectiveType)) return;
             const target = reg.active || reg.waiting || reg.installing || navigator.serviceWorker.controller;
-            target?.postMessage({ type: 'PRECACHE_ALL_ASSETS' });
+            target?.postMessage({ type: 'PRECACHE_SHELL_ASSETS' });
           };
           if ('requestIdleCallback' in window) (window as any).requestIdleCallback(askFullPrecache, { timeout: 30000 });
           else globalThis.setTimeout(askFullPrecache, 10000);
         }
+        const cacheRuntimeAssets = () => {
+          const target = reg.active || reg.waiting || reg.installing || navigator.serviceWorker.controller;
+          if (!target || !('performance' in window)) return;
+          const urls = performance.getEntriesByType('resource')
+            .map((entry) => entry.name)
+            .filter((name) => name.includes('/assets/') && /\.(js|css)(\?|$)/i.test(name));
+          if (urls.length) target.postMessage({ type: 'CACHE_RUNTIME_ASSETS', urls });
+        };
+        if (document.readyState === 'complete') cacheRuntimeAssets();
+        else window.addEventListener('load', cacheRuntimeAssets, { once: true });
+        globalThis.setTimeout(cacheRuntimeAssets, 4000);
         window.addEventListener('online', update);
         document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
       })

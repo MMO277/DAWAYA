@@ -1,10 +1,10 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v67). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v68). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v67';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v67';
-const DATA_CACHE = CACHE_PREFIX + 'data-v67';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v67';
+const STATIC_CACHE = CACHE_PREFIX + 'static-v68';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v68';
+const DATA_CACHE = CACHE_PREFIX + 'data-v68';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v68';
 const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE]; // medicine images + old offline cache are deleted on activate
 
 const DATA_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours before background refresh of large /data/*.json
@@ -126,16 +126,16 @@ async function runPool(items, worker, concurrency = PRECACHE_CONCURRENCY) {
 }
 
 /**
- * Precaches shell + core (or every chunk for the installed app), gated by
- * the manifest version:
- * - same version + same/wider scope already precached and every asset still
+ * Precaches only the shell + core boot assets, gated by the manifest
+ * version. Route/feature chunks are runtime-cached below on first request:
+ * - same version already precached and every asset still
  *   in cache -> no downloads at all;
  * - hashed /assets/* files are immutable: a cache hit is never re-fetched
  *   (no cache:'reload'), a miss uses the HTTP cache (force-cache);
  * - downloads run through a small concurrency pool instead of hundreds of
  *   parallel requests competing with the page itself.
  */
-async function precacheLatestShellAndAssets(includeDeferred = false) {
+async function precacheLatestShellAndAssets() {
   const shellCache = await caches.open(SHELL_CACHE);
   const staticCache = await caches.open(STATIC_CACHE);
   // Shell: index.html revalidates (it names the current build); the rest of
@@ -149,19 +149,16 @@ async function precacheLatestShellAndAssets(includeDeferred = false) {
     const res = await fetch(new Request('./precache-manifest.json', { cache: 'no-store' }));
     if (!res.ok) return;
     const manifest = await res.json();
-    // Web visitors: core shell only. Deferred chunks are runtime-cached on
-    // first use (cache-first below), so a first visit does not download the
-    // whole app. The installed app / explicit offline download asks for
-    // PRECACHE_ALL_ASSETS, which precaches every chunk for full offline use.
-    const assets = includeDeferred
-      ? [...(manifest.coreAssets || []), ...(manifest.deferred3DAssets || [])]
-      : [...(manifest.coreAssets || [])];
-    const scope = includeDeferred ? 'all' : 'core';
+    // Core shell only, even for the installed app. Deferred chunks are
+    // runtime-cached on first use (cache-first below), so neither a first
+    // visit nor an install downloads Firebase/QR/seed/route code upfront.
+    const assets = [...(manifest.coreAssets || [])];
+    const scope = 'core';
     const meta = await readPrecacheMeta();
     if (
       meta &&
       String(meta.version) === String(manifest.version) &&
-      (meta.scope === 'all' || meta.scope === scope)
+      meta.scope === scope
     ) {
       // Version gate: verify presence (cache.match is local, no network)
       // and skip every download when the precache is already complete.
@@ -207,8 +204,30 @@ self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
   }
-  if (event.data && event.data.type === 'PRECACHE_ALL_ASSETS') {
-    event.waitUntil(precacheLatestShellAndAssets(true));
+  // Back-compat: older app shells may still ask for PRECACHE_ALL_ASSETS;
+  // it now means the same shell/core precache, never every chunk.
+  if (event.data && (event.data.type === 'PRECACHE_SHELL_ASSETS' || event.data.type === 'PRECACHE_ALL_ASSETS')) {
+    event.waitUntil(precacheLatestShellAndAssets());
+  }
+  if (event.data && event.data.type === 'CACHE_RUNTIME_ASSETS' && Array.isArray(event.data.urls)) {
+    // First-visit route chunks may have been fetched before this worker
+    // controlled the page. Cache exactly those already-requested hashed
+    // assets (from HTTP cache) so an opened page still works offline,
+    // without precaching chunks for routes nobody opened.
+    const urls = event.data.urls.filter((u) => {
+      try {
+        const url = new URL(u, self.location.origin);
+        return url.origin === self.location.origin && url.pathname.includes('/assets/') && /\.(js|css)$/i.test(url.pathname);
+      } catch { return false; }
+    });
+    event.waitUntil((async () => {
+      const cache = await caches.open(STATIC_CACHE);
+      await runPool(urls, async (u) => {
+        if (await cache.match(u, { ignoreSearch: true })) return;
+        const res = await fetch(new Request(u, { cache: 'force-cache' }));
+        if (res && res.status === 200 && res.type === 'basic') await cache.put(u, res.clone());
+      });
+    })());
   }
 });
 
