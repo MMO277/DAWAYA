@@ -192,6 +192,28 @@ postBuckets.forEach((bucket, i) => {
   maxPostBucket = Math.max(maxPostBucket, writeJson(path.join(keyDir, `post-${i}.json`), bucket));
 });
 
+// Compact server catalogue shards: trusted order/accept endpoints load
+// only the bucket(s) containing the requested medicine ids instead of
+// parsing the full 8.5MB search index in every fresh Worker isolate.
+const serverDir = path.join(dataDir, 'server-catalogue');
+fs.rmSync(serverDir, { recursive: true, force: true });
+const serverBuckets = new Map();
+for (const item of index) {
+  const match = /^eg-(\d+)$/.exec(item.i || '');
+  if (!match) continue;
+  const bucket = Math.floor((Number(match[1]) - 1) / 100);
+  if (!serverBuckets.has(bucket)) serverBuckets.set(bucket, {});
+  serverBuckets.get(bucket)[item.i] = [
+    item.a || item.n || item.i, item.g || '', Number(item.p) || null,
+    item.f || '', item.r || '', item.s || '', item.k || '',
+  ];
+}
+let maxServerShard = 0;
+for (const [bucket, entries] of serverBuckets) {
+  maxServerShard = Math.max(maxServerShard,
+    writeJson(path.join(serverDir, `id-${bucket}.json`), entries));
+}
+
 const catalogue = index.filter((item) => /^eg-\d+$/.test(item.i));
 writeJson(path.join(keyDir, 'meta.json'), {
   totalRows: index.length,
