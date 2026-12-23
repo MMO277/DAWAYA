@@ -409,22 +409,29 @@ service cloud.firestore {
     }
 
     match /settings/{docId} {
-      // Section 2 & 6 Fix: Never allow public reads of legacy gbridge_* or ai_config documents
-      allow read: if !(docId.matches('gbridge_.*')) && docId != 'ai_config' && docId != 'google_app_accounts_list';
+      // Allowlist, not denylist (2026-12-23 inventory): the only settings doc
+      // the client reads is settings/public (site-visibility flags). Legacy
+      // gbridge_*/ai_config/google_app_accounts_list and any future doc are
+      // admin-only by default.
+      allow read: if docId == 'public' || isAdmin();
       allow write: if isAdmin();
     }
 
     match /system_config/{docId} {
-      // ai_settings holds provider API keys. Not even a signed-in customer may read it:
-      // the app calls the AI through /api/ai/generate, which keeps the key server-side.
-      allow read: if docId != 'ai_secrets' && (docId != 'ai_settings' || isAdmin());
+      // Allowlist (2026-12-23 inventory): app_update is the only public doc.
+      // ai_settings holds provider API keys (admin only; the app calls AI via
+      // /api/ai/generate). ai_secrets is readable by nobody from a client.
+      allow read: if docId == 'app_update'
+        || (isAdmin() && docId != 'ai_secrets');
       allow write: if isAdmin();
     }
 
     match /systemSettings/{docId} {
-      // ai_runtime holds provider API keys: admin only, same reason as ai_settings.
-      // drug_images_overrides and the rest stay public on purpose.
-      allow read: if docId != 'verified_accounts_index' && (docId != 'ai_runtime' || isAdmin());
+      // Allowlist (2026-12-23 inventory): only the drug-image overrides and
+      // the geography hierarchy are public. ai_runtime holds provider API
+      // keys (admin only); verified_accounts_index is client-inaccessible.
+      allow read: if docId in ['drug_images_overrides', 'egypt_geography_hierarchy']
+        || (isAdmin() && docId != 'verified_accounts_index');
       allow write: if isAdmin() && docId != 'verified_accounts_index';
     }
 
@@ -629,7 +636,18 @@ service cloud.firestore {
 
     // ── 6. Partner Management & Pharmacy Network Collections (Section 5 Tenant Isolation) ──
     match /partners/{partnerId} {
-      allow read: if true;
+      // Public reads only for partners that are actually published: active
+      // partnership, published/scheduled, not hidden/suspended. Draft,
+      // pending, hidden and archived records are admin/owner-only. The
+      // public client query in partnerService.ts carries exactly these
+      // constraints; admin fetch reads the whole collection as admin.
+      // resource == null keeps a missing partner a clean 404, not a 403.
+      allow read: if resource == null
+        || isAdmin()
+        || isPharmacyManagerOrOwner(partnerId)
+        || (resource.data.partnershipStatus == 'active'
+          && resource.data.publicationStatus in ['published', 'scheduled']
+          && resource.data.visibilityStatus in ['visible', 'scheduled_campaign']);
       allow create: if isAdmin()
         && request.resource.data.nameAr is string
         && request.resource.data.nameEn is string;
@@ -1537,7 +1555,9 @@ service cloud.firestore {
     }
 
     match /platform_settings/{docId} {
-      allow read: if true;
+      // Allowlist (2026-12-23 inventory): pricing_and_promos is the only
+      // public doc; anything else added later is admin-only by default.
+      allow read: if docId == 'pricing_and_promos' || isAdmin();
       allow write: if isAdmin();
     }
   }

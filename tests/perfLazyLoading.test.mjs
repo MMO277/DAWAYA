@@ -69,14 +69,14 @@ check('medicine page shard-first, safety on demand', () => {
   assert(page.includes("activeBottomTab !== 'order_pharmacy'"), 'full record only on demand tabs');
 });
 
-// 5. SW v68: SSR-safe navigation, shell-only core precache.
+// 5. SW v69: SSR-safe navigation, shell-only core precache.
 check('service worker precache gate + SSR-safe navigation', () => {
   const sw = read('public/sw.js');
   assert(sw.includes('PRECACHE_META_URL'));
   assert(sw.includes('PRECACHE_CONCURRENCY = 4'));
   assert(sw.includes("cache: isBoot ? 'no-cache' : 'force-cache'"));
   assert(!sw.includes("staticCache.add(new Request(u, { cache: 'reload' }))"), 'hashed assets must not reload');
-  assert(sw.includes('v68') && !sw.includes('v67'));
+  assert(sw.includes('v69') && !sw.includes('v68'));
   assert(sw.includes('exactCached'), 'exact-URL SSR HTML cache');
   assert(sw.includes('isCacheablePublicHtml'), 'private/no-store HTML never stored');
   assert(sw.includes("url.pathname.startsWith('/fonts/')"), 'local fonts cache-first');
@@ -167,18 +167,18 @@ check('self-hosted font, no google fonts', () => {
   }
 });
 
-// 11. Cache headers: exact SWR values, no s-maxage.
-check('cache headers SWR without s-maxage', () => {
+// 11. Cache headers: data keeps SWR; HTML/boot must revalidate (stale HTML
+// can name deleted hashed chunks). Only the SSR Function keeps s-maxage=60.
+check('cache headers: data SWR, HTML revalidates', () => {
   const headers = read('public/_headers');
   assert(!headers.includes('s-maxage'));
   assert(headers.includes('/data/*\n  Cache-Control: public, max-age=3600, stale-while-revalidate=86400'));
   assert(headers.includes('/data/dawaya_live_price_deltas.json\n  Cache-Control: public, max-age=300, stale-while-revalidate=3600'));
-  assert(headers.includes('/app-version.json\n  Cache-Control: public, max-age=60, stale-while-revalidate=300'));
-  assert(headers.includes('/index.html\n  Cache-Control: public, max-age=0, stale-while-revalidate=300'));
-  assert(headers.includes('/boot.js\n  Cache-Control: public, max-age=0, stale-while-revalidate=300'));
+  assert(headers.includes('/app-version.json\n  Cache-Control: public, max-age=0, must-revalidate'));
+  assert(headers.includes('/index.html\n  Cache-Control: public, max-age=0, must-revalidate'));
+  assert(headers.includes('/boot.js\n  Cache-Control: public, max-age=0, must-revalidate'));
   const fn = read('functions/[[path]].js');
-  assert(fn.includes("'cache-control': 'public, max-age=300, stale-while-revalidate=86400'"));
-  assert(!fn.includes('s-maxage'));
+  assert(fn.includes("'cache-control': 'public, max-age=0, must-revalidate, s-maxage=60'"));
   assert(fn.includes("'private, no-store'"), 'private routes stay no-store');
 });
 

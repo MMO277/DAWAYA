@@ -45,3 +45,15 @@
 Note: adding `default-src 'self'` alone to the enforced policy would silently
 restrict every unspecified fetch directive to same-origin and break
 Firebase/fonts/CDN — never do that as a shortcut.
+
+## Update 2026-12-23
+- SRI was already present on every external script loader (Tesseract.js x3,
+  PDF.js x1); both hashes were re-verified against the live CDN files and
+  match. A regression test now locks `integrity` + `crossOrigin` in place.
+  The PDF.js *worker* script cannot carry SRI (workerSrc), which is one
+  reason `worker-src` names its origin explicitly.
+- `worker-src 'self' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com`
+  moved to the enforced policy: the complete worker inventory in code is the
+  service worker (self), Tesseract (blob/jsdelivr) and PDF.js (cdnjs, which
+  the report-only policy was missing and now includes). Everything else
+  stays report-only under the evidence rule above.

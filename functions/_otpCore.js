@@ -84,20 +84,6 @@ export function otpConfig(env = {}) {
   return { signingSecret, serviceAccountJson, db, provider };
 }
 
-/** Names (never values) of missing OTP config pieces, for 503 diagnostics. */
-export function otpMissing(env = {}) {
-  const missing = [];
-  if (String(env.OTP_SIGNING_SECRET || '').trim().length < 32) missing.push('OTP_SIGNING_SECRET');
-  if (!env.OTP_DB || typeof env.OTP_DB.prepare !== 'function') missing.push('OTP_DB');
-  if (!String(env.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim()) missing.push('FIREBASE_SERVICE_ACCOUNT_JSON');
-  const hasProvider =
-    (String(env.BREVO_API_KEY || '').trim() && String(env.OTP_FROM_EMAIL || '').trim()) ||
-    (String(env.RESEND_API_KEY || '').trim() && String(env.OTP_FROM_EMAIL || '').trim()) ||
-    (String(env.GAS_EMAIL_WEBHOOK_URL || '').trim() && String(env.GAS_EMAIL_SECRET || '').trim());
-  if (!hasProvider) missing.push('EMAIL_PROVIDER');
-  return missing;
-}
-
 // ---------- crypto helpers ----------
 
 export function toBase64Url(bytes) {

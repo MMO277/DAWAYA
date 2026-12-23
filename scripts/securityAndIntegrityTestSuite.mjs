@@ -65,7 +65,9 @@ test('Section 2: computeFirebaseAppBridgeSecret & email-derived passwords comple
     assert.ok(!txt.includes('export function computeFirebaseAppBridgeSecret'), `Found computeFirebaseAppBridgeSecret in ${f}`);
   }
   assert.ok(!authContext.includes('EmailAuthProvider.credential(email, secret)'));
-  assert.ok(firestoreRules.includes("!(docId.matches('gbridge_.*'))"));
+  // settings reads are an allowlist now (only settings/public is public),
+  // which is strictly stronger than the old gbridge_* denylist.
+  assert.ok(firestoreRules.includes("allow read: if docId == 'public' || isAdmin();"));
 });
 
 // Test 2 (Section 3): Medical Records & Private Documents Protected from Editor/Reviewer/Regional Manager

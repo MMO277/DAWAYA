@@ -47,6 +47,7 @@ function offlineAndInAppUpdatePlugin(): Plugin {
  // Boot script is a public/ file, not a bundle chunk; precache it with core.
  if (!coreAssets.includes('./boot.js')) coreAssets.push('./boot.js');
  if (!coreAssets.includes('./route-preload.js')) coreAssets.push('./route-preload.js');
+ if (!coreAssets.includes('./stale-asset-recovery.js')) coreAssets.push('./stale-asset-recovery.js');
  // Route chunks are lazy, so without this the browser only discovers the
  // page chunk after the entry chunk downloads and runs (serial on weak
  // networks). This tiny generated script modulepreloads exactly the chunk

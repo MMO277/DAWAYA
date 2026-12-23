@@ -74,3 +74,25 @@ enabled (30/10s, block 10s). A 40-request parallel burst from the agent
 environment did not trigger 429 because that egress rotates IP+colo per
 request (`/cdn-cgi/trace` showed a different ip/colo each time), so per-IP
 counting could not be exercised from there; re-verify from a fixed IP.
+
+## Legacy deployments inventory (2026-12-23 audit)
+- `dawaya.online` is canonical (Cloudflare Pages). `dawaya.pages.dev` app
+  routes 301 to it via `functions/_middleware.js`, but `/` is a static asset
+  outside `_routes.json`, so the old hostname root still answers 200 with the
+  same shell. Closing that last duplicate needs either adding `/` to
+  `_routes.json` (Function invocation on every home hit; measure quota/LCP
+  first) or a Cloudflare redirect rule for the old hostname (owner console).
+  API and non-GET requests on the old hostname must keep working for the
+  installed app.
+- GitHub Pages (`mmo277.github.io/DAWAYA/`) is still load-bearing: installed
+  APKs load it as their live OTA URL (`LIVE_OTA_URL` in
+  `.github/workflows/build-apk.yml`). Do not disable Pages until a release
+  that loads `dawaya.online` is built, published and adopted; only then
+  remove `mmo277.github.io` from `allowNavigation` and the OTP origin list.
+- `dawaya-design.pages.dev` is a separate old Pages project, not built from
+  this repository; it cannot be fixed or closed from here. Owner action in
+  Cloudflare: delete/pause that project (or redirect it) so it stops serving
+  an outdated copy.
+- Stale hashed chunks under `public/assets/` were removed from the repo
+  2026-12-23 (139 files); `.gitignore` already forbids recommitting them and
+  the Vite plugin strips non-emitted assets from `dist/` as a second guard.

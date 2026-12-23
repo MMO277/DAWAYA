@@ -1,10 +1,10 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v68). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v69). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v68';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v68';
-const DATA_CACHE = CACHE_PREFIX + 'data-v68';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v68';
+const STATIC_CACHE = CACHE_PREFIX + 'static-v69';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v69';
+const DATA_CACHE = CACHE_PREFIX + 'data-v69';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v69';
 const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE]; // medicine images + old offline cache are deleted on activate
 
 const DATA_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours before background refresh of large /data/*.json
@@ -16,6 +16,7 @@ const PRECACHE_SHELL_URLS = [
   './index.html',
   './offline.html',
   './manifest.webmanifest',
+  './stale-asset-recovery.js',
   './favicon.svg',
   './favicon-192.png',
   './favicon-48.png',
@@ -78,6 +79,23 @@ async function revalidateShell() {
   } catch {
     /* offline or blocked: keep the cached shell */
   }
+}
+
+/**
+ * A 404 for a hashed /assets/* chunk proves some cached HTML predates the
+ * current deployment. Drop every cached HTML document (keeping offline.html)
+ * so the next navigation must fetch the current shell instead of repeating
+ * the dead reference. The 404 itself still reaches the page, where boot.js
+ * performs the one-shot recovery reload.
+ */
+async function invalidateCachedHtml() {
+  try {
+    const cache = await caches.open(SHELL_CACHE);
+    const keys = await cache.keys();
+    await Promise.all(keys
+      .filter((k) => !k.url.endsWith('/offline.html') && !k.url.endsWith('precache-meta.json'))
+      .map((k) => cache.delete(k)));
+  } catch { /* best effort */ }
 }
 
 async function fetchWithTimeout(request, timeoutMs, init) {
@@ -386,6 +404,8 @@ self.addEventListener('fetch', (event) => {
           const res = await fetch(req);
           if (res && res.status === 200 && res.type === 'basic') {
             cache.put(req, res.clone());
+          } else if (res && res.status === 404 && url.pathname.includes('/assets/')) {
+            event.waitUntil(invalidateCachedHtml());
           }
           return res;
         } catch (err) {

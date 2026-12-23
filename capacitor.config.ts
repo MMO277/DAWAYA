@@ -25,17 +25,17 @@ const config: CapacitorConfig = {
   server: {
     androidScheme: 'https',
     cleartext: false,
+    // Exact hosts only: canonical site, the legacy Pages redirect host, the
+    // GitHub Pages OTA host still used by installed APKs, Firebase Auth and
+    // Google sign-in. No wildcard navigation inside the WebView.
     allowNavigation: [
       'dawaya.online',
       'www.dawaya.online',
       'dawaya.pages.dev',
-      '*.pages.dev',
       'mmo277.github.io',
-      '*.github.io',
-      '*.firebaseapp.com',
-      '*.google.com',
-      '*.googleapis.com',
-      '*.gstatic.com',
+      'dawaya-343f8.firebaseapp.com',
+      'accounts.google.com',
+      'apis.google.com',
     ],
   },
   android: {
