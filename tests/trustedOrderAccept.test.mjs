@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { planTrustedAcceptance, validateAcceptBody, verifyIdToken, encodeFields, decodeFields, isAllowedOrigin, createRateLimiter, resolvePricingConfig, resetRateLimitsForTests, parseCatalogueIndex, applyPriceOverrides, resetCatalogueCacheForTests } from '../functions/api/pharmacy/orders/[orderId]/accept.js';
+import { planTrustedAcceptance, validateAcceptBody, verifyIdToken, encodeFields, decodeFields, isAllowedOrigin, createRateLimiter, resolvePricingConfig, resetRateLimitsForTests, parseCatalogueIndex, loadCatalogue, catalogueShardBucket, applyPriceOverrides, resetCatalogueCacheForTests } from '../functions/api/pharmacy/orders/[orderId]/accept.js';
 
 const now = 1700000000000;
 const order = (items, extra = {}) => ({ id: 'o1', pharmacyId: 'ph1', status: 'pending', items, subtotal: 100, discount: 0, deliveryFee: 10, ...extra });
@@ -344,6 +344,18 @@ test('pricing: unified missing catalogue price -> 422 unless line unavailable', 
 test('catalogue parse + live overrides overlay (invalid ignored)', () => {
   assert.deepEqual(parseCatalogueIndex([{ i: 'a', p: 80 }, { i: 'b', p: 0 }, { i: '', p: 5 }, null]), { a: 80 });
   assert.deepEqual(applyPriceOverrides({ a: 80 }, { a: { p: 90 }, c: { p: -1 } }), { a: 90 });
+});
+test('catalogue shards: only requested bucket loaded, overrides applied', async () => {
+  resetCatalogueCacheForTests();
+  assert.equal(catalogueShardBucket('eg-101'), '1');
+  const seen = [];
+  const context = { request: { url: 'https://dawaya-staging.pages.dev/api/orders' },
+    env: { ASSETS: { fetch: async (url) => { seen.push(url); return { ok: true,
+      json: async () => ({ 'eg-101': ['Med', 'ing', 80, 'tablet', 'oral', '10mg', 'cat'] }) }; } } } };
+  const loaded = await loadCatalogue(context, fetch, async () => null, ['eg-101']);
+  assert.equal(loaded.prices['eg-101'], 80);
+  assert.equal(loaded.entries['eg-101'].ingredient, 'ing');
+  assert.deepEqual(seen, ['https://dawaya-staging.pages.dev/data/server-catalogue/id-1.json']);
 });
 test('pricing config defaults match client code defaults; cap sanitized', () => {
   assert.deepEqual(resolvePricingConfig(null),

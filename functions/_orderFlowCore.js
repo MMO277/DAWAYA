@@ -990,7 +990,7 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
       throw err('ORDER_FLOW_NOT_CONFIGURED', 503, 'خدمة الطلبات لسه مش مهيأة.');
     const clientIp = request.headers.get('CF-Connecting-IP')
       || (request.headers.get('X-Forwarded-For') || '').split(',')[0].trim() || 'unknown';
-    enforceRateLimit(`ip:${clientIp}`, 120);
+    enforceRateLimit(`ip:${clientIp}`, 600);
     const orderId = String(params.orderId || '').trim();
     if (!orderId || orderId.length > 200 || orderId.includes('/'))
       throw err('INVALID_INPUT', 400, 'رقم طلب غير صالح.');

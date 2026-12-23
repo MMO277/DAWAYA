@@ -313,7 +313,7 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
     if (!sa?.client_email || !sa?.private_key || sa.project_id !== projectId)
       throw err('ORDER_CREATE_NOT_CONFIGURED', 503, 'خدمة الطلبات لسه مش مهيأة.');
     const clientIp = request.headers.get('CF-Connecting-IP') || 'unknown';
-    enforceRateLimit(`create-ip:${clientIp}`, 60);
+    enforceRateLimit(`create-ip:${clientIp}`, 300);
     const auth = request.headers.get('Authorization') || '';
     const idToken = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
     if (!idToken) throw err('UNAUTHORIZED', 401, 'سجل دخول الأول.');
@@ -359,7 +359,7 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
       return reply({ ok: true, thread, message: 'تم إرسال الروشتة للصيدلية.' }, 200, headers);
     }
 
-    const loaded = await loadCatalogue(context, fetchFn, fsGet);
+    const loaded = await loadCatalogue(context, fetchFn, fsGet, input.items.map((it) => it.medId));
     // Bounded replan on commit conflict: promo counters carry updateTime
     // preconditions, so two simultaneous redemptions cannot both pass
     // the per-user limit; the loser replans and is rejected cleanly.

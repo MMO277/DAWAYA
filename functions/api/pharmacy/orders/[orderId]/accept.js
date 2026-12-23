@@ -591,6 +591,8 @@ async function checkNotRevoked(idToken, claims, env, fetchFn) {
 /* ---------- unified catalogue prices (trusted server sources) ---------- */
 let catalogueCache = { at: 0, prices: null, entries: null, origin: '', overlayKey: '', finalPrices: null, finalEntries: null };
 let catalogueInFlight = null;
+const catalogueShardCache = new Map();
+const catalogueShardInFlight = new Map();
 export function parseCatalogueIndex(items) {
   const out = {};
   if (!Array.isArray(items)) return out;
@@ -629,8 +631,60 @@ export function applyPriceOverrides(prices, overrides) {
     }
   return out;
 }
-export async function loadCatalogue(context, fetchFn, fsGet) {
+export function catalogueShardBucket(id) {
+  const m = /^eg-(\d+)$/.exec(String(id || ''));
+  return m ? String(Math.floor((Number(m[1]) - 1) / 100)) : null;
+}
+async function loadCatalogueShards(context, fetchFn, origin, neededIds) {
+  const ids = [...new Set((neededIds || []).map((id) => String(id || '').trim()).filter(Boolean))];
+  if (!ids.length || ids.some((id) => catalogueShardBucket(id) === null)) return null;
+  const buckets = [...new Set(ids.map(catalogueShardBucket))];
+  const shardMaps = await Promise.all(buckets.map(async (bucket) => {
+    const key = `${origin}:${bucket}`;
+    const cached = catalogueShardCache.get(key);
+    if (cached && Date.now() - cached.at < 3600e3) return cached.entries;
+    if (!catalogueShardInFlight.has(key)) catalogueShardInFlight.set(key, (async () => {
+      const assetUrl = `${origin}/data/server-catalogue/id-${bucket}.json`;
+      let resp = null;
+      try { resp = context.env?.ASSETS?.fetch ? await context.env.ASSETS.fetch(assetUrl) : await fetchFn(assetUrl); } catch { resp = null; }
+      if (!resp?.ok) return null;
+      const data = await resp.json().catch(() => null);
+      if (!isMap(data)) return null;
+      const entries = {};
+      for (const [id, row] of Object.entries(data)) {
+        if (!Array.isArray(row)) continue;
+        const price = Number(row[2]);
+        entries[id] = { name: String(row[0] || id), ingredient: String(row[1] || ''),
+          price: price > 0 ? price : null, form: String(row[3] || ''),
+          route: String(row[4] || ''), strength: String(row[5] || ''),
+          category: String(row[6] || '') };
+      }
+      catalogueShardCache.set(key, { at: Date.now(), entries });
+      return entries;
+    })());
+    try { return await catalogueShardInFlight.get(key); }
+    finally { catalogueShardInFlight.delete(key); }
+  }));
+  if (shardMaps.some((m) => !m)) return null;
+  const entries = {};
+  for (const map of shardMaps) for (const id of ids) if (map[id]) entries[id] = map[id];
+  const prices = {};
+  for (const [id, entry] of Object.entries(entries)) if (entry.price > 0) prices[id] = entry.price;
+  return { prices, entries };
+}
+export async function loadCatalogue(context, fetchFn, fsGet, neededIds = null) {
   const origin = new URL(context.request.url).origin;
+  const overrideDoc = await fsGet('medicines/dawaya-live-price-overrides').catch(() => null);
+  const overrides = overrideDoc ? decodeFields(overrideDoc.fields).priceOverrides : null;
+  if (Array.isArray(neededIds) && neededIds.length) {
+    const sharded = await loadCatalogueShards(context, fetchFn, origin, neededIds);
+    if (sharded) {
+      const prices = applyPriceOverrides(sharded.prices, overrides);
+      const entries = { ...sharded.entries };
+      for (const [id, price] of Object.entries(prices)) if (entries[id]) entries[id] = { ...entries[id], price };
+      return { prices, entries };
+    }
+  }
   const now = Date.now();
   if (!catalogueCache.prices || catalogueCache.origin !== origin || now - catalogueCache.at >= 3600e3) {
     if (!catalogueInFlight) catalogueInFlight = (async () => {
@@ -645,18 +699,16 @@ export async function loadCatalogue(context, fetchFn, fsGet) {
     })();
     try { await catalogueInFlight; } finally { catalogueInFlight = null; }
   }
-  const overrideDoc = await fsGet('medicines/dawaya-live-price-overrides').catch(() => null);
   const overlayKey = overrideDoc ? String(overrideDoc.updateTime || JSON.stringify(overrideDoc.fields || {})) : '';
   if (catalogueCache.finalPrices && catalogueCache.overlayKey === overlayKey)
     return { prices: catalogueCache.finalPrices, entries: catalogueCache.finalEntries };
-  const overrides = overrideDoc ? decodeFields(overrideDoc.fields).priceOverrides : null;
   const finalPrices = applyPriceOverrides(catalogueCache.prices, overrides);
   const finalEntries = { ...(catalogueCache.entries || {}) };
   for (const [id, price] of Object.entries(finalPrices)) if (finalEntries[id]) finalEntries[id] = { ...finalEntries[id], price };
   catalogueCache = { ...catalogueCache, overlayKey, finalPrices, finalEntries };
   return { prices: finalPrices, entries: finalEntries };
 }
-export const resetCatalogueCacheForTests = () => { catalogueCache = { at: 0, prices: null, entries: null, origin: '', overlayKey: '', finalPrices: null, finalEntries: null }; catalogueInFlight = null; };
+export const resetCatalogueCacheForTests = () => { catalogueCache = { at: 0, prices: null, entries: null, origin: '', overlayKey: '', finalPrices: null, finalEntries: null }; catalogueInFlight = null; catalogueShardCache.clear(); catalogueShardInFlight.clear(); };
 
 /* ---------- service account / Firestore REST ---------- */
 function pemBytes(pem) {
@@ -728,7 +780,7 @@ export async function handleAccept(context, fetchFn = fetch) {
     // for non-Cloudflare test rigs and is never trusted for authorization.
     const clientIp = request.headers.get('CF-Connecting-IP')
       || (request.headers.get('X-Forwarded-For') || '').split(',')[0].trim() || 'unknown';
-    enforceRateLimit(`ip:${clientIp}`, rateLimitFromEnv(env, 'ACCEPT_RATE_LIMIT_IP_PER_MIN', 120));
+    enforceRateLimit(`ip:${clientIp}`, rateLimitFromEnv(env, 'ACCEPT_RATE_LIMIT_IP_PER_MIN', 600));
     const orderId = String(params.orderId || '').trim();
     if (!orderId || orderId.length > 200 || orderId.includes('/'))
       throw err('INVALID_INPUT', 400, 'رقم طلب غير صالح.');
@@ -783,7 +835,10 @@ export async function handleAccept(context, fetchFn = fetch) {
     const needsCatalogue = pricing.unified
       || (input.decisions || []).some((d) => d.availability === 'alternative');
     if (needsCatalogue) {
-      const loaded = await loadCatalogue(context, fetchFn, fsGet);
+      const firstOrder = firstOrderDoc ? decodeFields(firstOrderDoc.fields) : {};
+      const neededIds = [...(Array.isArray(firstOrder.items) ? firstOrder.items.map((it) => it?.medId) : []),
+        ...(input.decisions || []).map((d) => d?.alternativeMedId)];
+      const loaded = await loadCatalogue(context, fetchFn, fsGet, neededIds);
       pricing.cataloguePrices = loaded.prices;
       catalogue = loaded.entries;
     }
