@@ -6,7 +6,11 @@ rules_version = '2';
 // verification fields, commerceStaffRoles write) and client-forge closures
 // (order-create server fields/discount, per-actor update allowlists, legacy
 // order privacy, no client delete of orders/Rx/contacts).
-// NOT deployed by this reconciliation. Commerce stays closed. Trusted
+// Batch D (2026-12-23): Dawaya Pharmacies permission matrix mirrored
+// server-side (strict staff roles, linking split to owner-only
+// commercePharmacyLinkingPrivate, promos owner/manager, employee
+// progress-only, deactivation revokes). NOT deployed by this change.
+// Commerce stays closed. Trusted
 // endpoints use the Admin SDK and bypass these rules; every acceptance,
 // alternative, customer-decision, cancel and return transition is
 // server-only for patient, pharmacy, courier and owner/admin alike.
@@ -58,11 +62,22 @@ service cloud.firestore {
       return /databases/$(database)/documents/roles/$(request.auth.uid);
     }
 
+    // Batch D (2026-12-23): deactivation is revocation. A roles/{uid}
+    // document with active == false wins over stale custom claims, an
+    // ownerUid record and an email staff binding — everywhere, platform
+    // roles included. Mirrors Dawaya Pharmacies roleResolution.ts.
+    function isRevoked() {
+      return isSignedIn()
+          && exists(roleDocPath())
+          && get(roleDocPath()).data.get('active', true) == false;
+    }
+
     function userHasRoleIn(allowedRoles) {
       return isSignedIn()
+          && !isRevoked()
           && (
             (request.auth.token.role is string && request.auth.token.role in allowedRoles)
-            || (exists(roleDocPath()) && (get(roleDocPath()).data.role in allowedRoles))
+            || (exists(roleDocPath()) && (get(roleDocPath()).data.get('role', '') in allowedRoles))
           );
     }
 
@@ -86,83 +101,109 @@ service cloud.firestore {
       return userHasRoleIn(['super_admin', 'owner']);
     }
 
-    // Section 5: Strict Pharmacy Tenant Isolation Helpers
+    // ── Batch D: Dawaya Pharmacies permission matrix, server-side ──
+    // Canonical staff roles: pharmacy_owner (all), pharmacy_manager
+    // (daily: orders/prices/discounts/delivery fee/payment settings,
+    // no linking keys, no Rx verification), pharmacist (decide/chat/
+    // Rx verify/clinical flags/operating, no prices/payment/linking),
+    // employee|pharmacy_employee (view + progress only). Platform
+    // admin/owner and couriers get NO pharmacy tenant data. A staff
+    // binding must carry an explicit role — a missing role grants
+    // nothing here (never a default owner).
+    function staffBindingPath() {
+      return /databases/$(database)/documents/commerceStaffRoles/$(request.auth.token.email.lower());
+    }
+    // Email-keyed binding (commerceStaffRoles/{email}): verified email
+    // only, explicit active role for exactly this pharmacy, and a
+    // roles/{uid} pharmacy binding to a DIFFERENT pharmacy blocks it
+    // (the email binding never re-points a bound account).
+    function staffBindingRoleIn(pharmacyId, roles) {
+      return request.auth.token.email is string
+          && request.auth.token.email_verified == true
+          && exists(staffBindingPath())
+          && get(staffBindingPath()).data.get('active', true) != false
+          && get(staffBindingPath()).data.get('pharmacyId', '') == pharmacyId
+          && get(staffBindingPath()).data.get('role', '') in roles
+          && (get(staffBindingPath()).data.get('uid', '') == ''
+              || get(staffBindingPath()).data.get('uid', '') == request.auth.uid)
+          && (!exists(roleDocPath())
+              || !(get(roleDocPath()).data.get('role', '') in
+                     ['pharmacy_owner', 'pharmacy_manager', 'pharmacist',
+                      'employee', 'pharmacy_employee'])
+              || get(roleDocPath()).data.get('pharmacyId', '') == pharmacyId);
+    }
+    function isPharmacyOwnerUid(pharmacyId) {
+      return (exists(/databases/$(database)/documents/pharmacies/$(pharmacyId))
+              && get(/databases/$(database)/documents/pharmacies/$(pharmacyId)).data.get('ownerUid', '') == request.auth.uid)
+          || (exists(/databases/$(database)/documents/partners/$(pharmacyId))
+              && get(/databases/$(database)/documents/partners/$(pharmacyId)).data.get('ownerUid', '') == request.auth.uid);
+    }
+    // Strict tenant role: roles/{uid} or verified-email staff binding
+    // with an explicit role in `roles`, or the pharmacy's ownerUid
+    // (counts as pharmacy_owner only). No platform admin, no courier,
+    // no chain/regional scope, nothing when revoked.
+    function pharmacyRoleIn(pharmacyId, roles) {
+      return isSignedIn()
+          && pharmacyId is string
+          && pharmacyId.size() > 0
+          && !isRevoked()
+          && (
+            (exists(roleDocPath())
+              && get(roleDocPath()).data.get('pharmacyId', '') == pharmacyId
+              && get(roleDocPath()).data.get('role', '') in roles)
+            || staffBindingRoleIn(pharmacyId, roles)
+            || ('pharmacy_owner' in roles && isPharmacyOwnerUid(pharmacyId))
+          );
+    }
+    function isPharmacyMemberStrict(pharmacyId) {
+      return pharmacyRoleIn(pharmacyId,
+        ['pharmacy_owner', 'pharmacy_manager', 'pharmacist',
+         'employee', 'pharmacy_employee']);
+    }
+    // Decide orders / send chat / quote Rx.
+    function isPharmacyDeciderStrict(pharmacyId) {
+      return pharmacyRoleIn(pharmacyId,
+        ['pharmacy_owner', 'pharmacy_manager', 'pharmacist']);
+    }
+    // Money, prices, discounts, delivery fee, payment settings.
+    function isPharmacyManagerOrOwnerStrict(pharmacyId) {
+      return pharmacyRoleIn(pharmacyId, ['pharmacy_owner', 'pharmacy_manager']);
+    }
+    // Linking keys only.
+    function isPharmacyOwnerStrict(pharmacyId) {
+      return pharmacyRoleIn(pharmacyId, ['pharmacy_owner']);
+    }
+    function canAccessPharmacyTenantStrict(data) {
+      return data.pharmacyId is string && isPharmacyMemberStrict(data.pharmacyId);
+    }
+
+    // Non-strict variants for legacy/network collections only (partner
+    // profile, legacy inventory, employees): platform admin keeps its
+    // network-management access there. Commerce tenant data (orders,
+    // chat, Rx, private, payment, linking, promos) uses Strict above.
     function isPharmacyMember(pharmacyId) {
-      return isSignedIn()
-          && pharmacyId is string
-          && pharmacyId.size() > 0
-          && (
-            isAdmin()
-            || (
-              exists(roleDocPath())
-              && get(roleDocPath()).data.pharmacyId == pharmacyId
-              && get(roleDocPath()).data.role in ['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'employee']
-            )
-            || (
-              exists(/databases/$(database)/documents/pharmacies/$(pharmacyId))
-              && get(/databases/$(database)/documents/pharmacies/$(pharmacyId)).data.ownerUid == request.auth.uid
-            )
-            || (
-              exists(/databases/$(database)/documents/partners/$(pharmacyId))
-              && get(/databases/$(database)/documents/partners/$(pharmacyId)).data.ownerUid == request.auth.uid
-            )
-          );
+      return isAdmin() || isPharmacyMemberStrict(pharmacyId);
     }
-
     function isPharmacyPharmacistOrManager(pharmacyId) {
-      return isSignedIn()
-          && pharmacyId is string
-          && pharmacyId.size() > 0
-          && (
-            isAdmin()
-            || (
-              exists(roleDocPath())
-              && get(roleDocPath()).data.pharmacyId == pharmacyId
-              && get(roleDocPath()).data.role in ['pharmacy_owner', 'pharmacy_manager', 'pharmacist']
-            )
-            || (
-              exists(/databases/$(database)/documents/pharmacies/$(pharmacyId))
-              && get(/databases/$(database)/documents/pharmacies/$(pharmacyId)).data.ownerUid == request.auth.uid
-            )
-            || (
-              exists(/databases/$(database)/documents/partners/$(pharmacyId))
-              && get(/databases/$(database)/documents/partners/$(pharmacyId)).data.ownerUid == request.auth.uid
-            )
-          );
+      return isAdmin() || isPharmacyDeciderStrict(pharmacyId);
     }
-
     function isPharmacyManagerOrOwner(pharmacyId) {
-      return isSignedIn()
-          && pharmacyId is string
-          && pharmacyId.size() > 0
-          && (
-            isAdmin()
-            || (
-              exists(roleDocPath())
-              && get(roleDocPath()).data.pharmacyId == pharmacyId
-              && get(roleDocPath()).data.role in ['pharmacy_owner', 'pharmacy_manager']
-            )
-            || (
-              exists(/databases/$(database)/documents/pharmacies/$(pharmacyId))
-              && get(/databases/$(database)/documents/pharmacies/$(pharmacyId)).data.ownerUid == request.auth.uid
-            )
-            || (
-              exists(/databases/$(database)/documents/partners/$(pharmacyId))
-              && get(/databases/$(database)/documents/partners/$(pharmacyId)).data.ownerUid == request.auth.uid
-            )
-          );
+      return isAdmin() || isPharmacyManagerOrOwnerStrict(pharmacyId);
     }
-
+    function isPharmacyOwnerOnly(pharmacyId) {
+      return isAdmin() || isPharmacyOwnerStrict(pharmacyId);
+    }
     function isChainOwner(chainId) {
       return isSignedIn()
           && chainId is string
           && chainId.size() > 0
+          && !isRevoked()
           && (
             isAdmin()
             || (
               exists(roleDocPath())
-              && get(roleDocPath()).data.role == 'chain_owner'
-              && get(roleDocPath()).data.chainId == chainId
+              && get(roleDocPath()).data.get('role', '') == 'chain_owner'
+              && get(roleDocPath()).data.get('chainId', '') == chainId
             )
             || (
               request.auth.token.role == 'chain_owner'
@@ -170,70 +211,12 @@ service cloud.firestore {
             )
           );
     }
-
-    function isPharmacyOwnerOnly(pharmacyId) {
-      return isSignedIn()
-          && pharmacyId is string
-          && pharmacyId.size() > 0
-          && (
-            isAdmin()
-            || (
-              exists(roleDocPath())
-              && get(roleDocPath()).data.pharmacyId == pharmacyId
-              && get(roleDocPath()).data.role == 'pharmacy_owner'
-            )
-            || (
-              exists(/databases/$(database)/documents/pharmacies/$(pharmacyId))
-              && get(/databases/$(database)/documents/pharmacies/$(pharmacyId)).data.ownerUid == request.auth.uid
-            )
-            || (
-              exists(/databases/$(database)/documents/partners/$(pharmacyId))
-              && get(/databases/$(database)/documents/partners/$(pharmacyId)).data.ownerUid == request.auth.uid
-            )
-          );
-    }
-
     function canAccessPharmacyTenant(data) {
       return isAdmin()
         || (data.pharmacyId is string && isPharmacyMember(data.pharmacyId))
         || (data.chainId is string && isChainOwner(data.chainId));
     }
 
-    // CUTOVER 2026-12-18 (trusted accept + chat privacy, Mostafa decision):
-    // owner/admin alone must NOT read customer-pharmacy orders/chat/Rx.
-    function isPharmacyMemberStrict(pharmacyId) {
-      return isSignedIn()
-          && pharmacyId is string
-          && pharmacyId.size() > 0
-          && (
-            (exists(roleDocPath())
-              && get(roleDocPath()).data.pharmacyId == pharmacyId
-              && get(roleDocPath()).data.role in ['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'employee'])
-            || (exists(/databases/$(database)/documents/pharmacies/$(pharmacyId))
-              && get(/databases/$(database)/documents/pharmacies/$(pharmacyId)).data.ownerUid == request.auth.uid)
-            || (exists(/databases/$(database)/documents/partners/$(pharmacyId))
-              && get(/databases/$(database)/documents/partners/$(pharmacyId)).data.ownerUid == request.auth.uid)
-          );
-    }
-    function canAccessPharmacyTenantStrict(data) {
-      return data.pharmacyId is string && isPharmacyMemberStrict(data.pharmacyId);
-    }
-    // Money destination settings are owner/manager only: a pharmacist or
-    // employee must never re-point patient transfers to another account.
-    function isPharmacyManagerOrOwnerStrict(pharmacyId) {
-      return isSignedIn()
-          && pharmacyId is string
-          && pharmacyId.size() > 0
-          && (
-            (exists(roleDocPath())
-              && get(roleDocPath()).data.pharmacyId == pharmacyId
-              && get(roleDocPath()).data.role in ['pharmacy_owner', 'pharmacy_manager'])
-            || (exists(/databases/$(database)/documents/pharmacies/$(pharmacyId))
-              && get(/databases/$(database)/documents/pharmacies/$(pharmacyId)).data.ownerUid == request.auth.uid)
-            || (exists(/databases/$(database)/documents/partners/$(pharmacyId))
-              && get(/databases/$(database)/documents/partners/$(pharmacyId)).data.ownerUid == request.auth.uid)
-          );
-    }
     // An account identifier must never land on a readable document
     // (public partner/pharmacy/branch docs, signed-in commerce docs,
     // courier-readable private docs). Identifiers live only in
@@ -269,7 +252,7 @@ service cloud.firestore {
       let oldMsgs = oldList is list ? oldList : [];
       return newList is list
           && newList.size() == oldMsgs.size() + 1
-          && newList.size() <= 200
+          && newList.size() <= 500
           && newList.hasAll(oldMsgs)
           && newList.removeAll(oldMsgs).size() == 1
           && validChatMessage(newList.removeAll(oldMsgs)[0], sender);
@@ -294,10 +277,13 @@ service cloud.firestore {
                         'customerApproval', 'customerDecidedAt', 'acceptedVia']);
     }
 
+    // Reports are owner/manager (matrix viewReports): platform admin
+    // alone and pharmacist/employee never read a pharmacy's statements.
     function canAccessFinancialStatement(data) {
-      return isAdmin()
-        || (data.pharmacyId is string && isPharmacyOwnerOnly(data.pharmacyId))
-        || (data.chainId is string && isChainOwner(data.chainId));
+      return (data.get('pharmacyId', '') is string
+              && isPharmacyManagerOrOwnerStrict(data.pharmacyId))
+        || (data.get('chainId', '') is string && data.get('chainId', '') != ''
+              && isChainOwner(data.chainId) && !isAdmin());
     }
 
     // Section 2: Strict field allowlist for pharmacy applicants updating draft/pending applications
@@ -515,6 +501,24 @@ service cloud.firestore {
       allow write: if isAdmin() && docId != 'verified_accounts_index';
     }
 
+    // Explicit staff roles (Batch D): every role document carries a
+    // known role; a pharmacy role always names its pharmacy; active,
+    // when present, is a bool (active == false is revocation, above).
+    function validExplicitRoleDoc(d) {
+      return d.get('role', '') in ['viewer', 'editor', 'reviewer',
+               'regional_manager', 'admin', 'super_admin', 'owner',
+               'chain_owner', 'pharmacy_owner', 'pharmacy_manager',
+               'pharmacist', 'employee', 'pharmacy_employee',
+               'courier', 'customer']
+          && (!(d.get('role', '') in ['pharmacy_owner', 'pharmacy_manager',
+               'pharmacist', 'employee', 'pharmacy_employee'])
+              || (d.get('pharmacyId', '') is string
+                  && d.get('pharmacyId', '').size() > 0))
+          && (!('active' in d) || d.active is bool)
+          && (!('pharmacyId' in d) || d.pharmacyId is string)
+          && (!('chainId' in d) || d.chainId is string);
+    }
+
     match /roles/{uid} {
       allow read: if isOwner(uid) || isAdmin();
       // Admins assign roles to OTHER people. Nobody may rewrite their own
@@ -522,13 +526,15 @@ service cloud.firestore {
       // their own pharmacy-bound role, or delete their own role doc to
       // re-create it. A second admin / server-side change is required.
       allow create: if (isAdmin() || isPlatformOwner())
+        && validExplicitRoleDoc(request.resource.data)
         && (uid != request.auth.uid
             || (!(request.resource.data.get('role', '') in
                     ['pharmacy_owner', 'pharmacy_manager', 'pharmacist',
-                     'employee', 'chain_owner', 'courier'])
+                     'employee', 'pharmacy_employee', 'chain_owner', 'courier'])
                 && request.resource.data.get('pharmacyId', '') == ''
                 && request.resource.data.get('chainId', '') == ''));
       allow update: if (isAdmin() || isPlatformOwner())
+        && validExplicitRoleDoc(request.resource.data)
         && (uid != request.auth.uid
             || (request.resource.data.get('role', '') == resource.data.get('role', '')
                 && request.resource.data.get('pharmacyId', '') == resource.data.get('pharmacyId', '')
@@ -623,13 +629,13 @@ service cloud.firestore {
       allow create: if isSignedIn()
         && request.resource.data.pharmacyId is string
         && request.resource.data.get('uid', '') != request.auth.uid
-        && request.resource.data.role in ['pharmacy_manager', 'pharmacist', 'employee']
+        && request.resource.data.role in ['pharmacy_manager', 'pharmacist', 'employee', 'pharmacy_employee']
         && (isPharmacyManagerOrOwner(request.resource.data.pharmacyId) || isAdmin());
       // Section 5 Fix: pharmacyId is strictly immutable on update to prevent cross-pharmacy employee reassignment
       allow update: if isSignedIn()
         && request.resource.data.pharmacyId == resource.data.pharmacyId
         && request.resource.data.get('uid', '') == resource.data.get('uid', '')
-        && request.resource.data.role in ['pharmacy_manager', 'pharmacist', 'employee']
+        && request.resource.data.role in ['pharmacy_manager', 'pharmacist', 'employee', 'pharmacy_employee']
         && (isPharmacyManagerOrOwner(resource.data.pharmacyId) || isAdmin());
       allow delete: if isSignedIn() && (
         isPharmacyManagerOrOwner(resource.data.pharmacyId)
@@ -645,7 +651,7 @@ service cloud.firestore {
       );
       allow create: if isSignedIn()
         && request.resource.data.pharmacyId is string
-        && isPharmacyPharmacistOrManager(request.resource.data.pharmacyId)
+        && isPharmacyManagerOrOwner(request.resource.data.pharmacyId)
         && request.resource.data.quantityPacks is number
         && request.resource.data.quantityPacks >= 0
         && request.resource.data.pharmacyPriceEgp is number
@@ -653,7 +659,7 @@ service cloud.firestore {
         && request.resource.data.stockStatus in ['available', 'low_stock', 'out_of_stock', 'unconfirmed'];
       allow update: if isSignedIn()
         && request.resource.data.pharmacyId == resource.data.pharmacyId
-        && isPharmacyPharmacistOrManager(resource.data.pharmacyId)
+        && isPharmacyManagerOrOwner(resource.data.pharmacyId)
         && request.resource.data.quantityPacks is number
         && request.resource.data.quantityPacks >= 0
         && request.resource.data.pharmacyPriceEgp is number
@@ -668,7 +674,7 @@ service cloud.firestore {
       allow read: if true;
       allow create: if isSignedIn()
         && request.resource.data.pharmacyId is string
-        && isPharmacyPharmacistOrManager(request.resource.data.pharmacyId)
+        && isPharmacyManagerOrOwner(request.resource.data.pharmacyId)
         && request.resource.data.pharmacyPriceEgp is number
         && request.resource.data.pharmacyPriceEgp > 0
         && request.resource.data.stockStatus in ['available', 'low_stock', 'out_of_stock', 'unconfirmed']
@@ -688,7 +694,7 @@ service cloud.firestore {
         ]);
       allow update: if isSignedIn()
         && request.resource.data.pharmacyId == resource.data.pharmacyId
-        && isPharmacyPharmacistOrManager(resource.data.pharmacyId)
+        && isPharmacyManagerOrOwner(resource.data.pharmacyId)
         && request.resource.data.pharmacyPriceEgp is number
         && request.resource.data.pharmacyPriceEgp > 0
         && request.resource.data.stockStatus in ['available', 'low_stock', 'out_of_stock', 'unconfirmed']
@@ -823,8 +829,11 @@ service cloud.firestore {
     }
 
     match /partnerIntegrations/{partnerId} {
-      allow read: if isAdmin() || isPharmacyManagerOrOwner(partnerId);
-      allow write: if isAdmin();
+      // Integration/linking-adjacent config: pharmacy owner only
+      // (Batch D), never manager/pharmacist/employee/platform admin.
+      allow read: if isPharmacyOwnerStrict(partnerId);
+      allow create, update: if isAdmin() || isPharmacyOwnerStrict(partnerId);
+      allow delete: if isAdmin();
     }
 
     match /partnerMedicationMappings/{mappingId} {
@@ -881,9 +890,19 @@ service cloud.firestore {
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAtIso', 'statusHistory'])
           )
           || (
-            isPharmacyMemberStrict(resource.data.partnerId)
-            && isValidOrderTransition(resource.data.status, request.resource.data.status)
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAtIso', 'statusHistory', 'pharmacyNotes', 'assignedPharmacistUid'])
+            // Decide transitions: owner/manager/pharmacist. Employee
+            // progress only (preparing onward, no notes/assignment).
+            isValidOrderTransition(resource.data.status, request.resource.data.status)
+            && (
+              (pharmacyRoleIn(resource.data.partnerId,
+                   ['pharmacy_owner', 'pharmacy_manager', 'pharmacist'])
+                && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAtIso', 'statusHistory', 'pharmacyNotes', 'assignedPharmacistUid']))
+              || (pharmacyRoleIn(resource.data.partnerId,
+                      ['employee', 'pharmacy_employee'])
+                  && resource.data.status in ['preparing', 'ready_for_delivery',
+                       'ready_for_pickup_or_delivery', 'out_for_delivery']
+                  && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAtIso', 'statusHistory']))
+            )
           )
         );
       allow delete: if false; // server-side cleanup only (Admin SDK)
@@ -910,9 +929,19 @@ service cloud.firestore {
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAtIso', 'statusHistory'])
           )
           || (
-            isPharmacyMemberStrict(resource.data.pharmacyId)
-            && isValidOrderTransition(resource.data.status, request.resource.data.status)
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAtIso', 'statusHistory', 'pharmacyNotes', 'assignedPharmacistUid'])
+            // Decide transitions: owner/manager/pharmacist. Employee
+            // progress only (preparing onward, no notes/assignment).
+            isValidOrderTransition(resource.data.status, request.resource.data.status)
+            && (
+              (pharmacyRoleIn(resource.data.pharmacyId,
+                   ['pharmacy_owner', 'pharmacy_manager', 'pharmacist'])
+                && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAtIso', 'statusHistory', 'pharmacyNotes', 'assignedPharmacistUid']))
+              || (pharmacyRoleIn(resource.data.pharmacyId,
+                      ['employee', 'pharmacy_employee'])
+                  && resource.data.status in ['preparing', 'ready_for_delivery',
+                       'ready_for_pickup_or_delivery', 'out_for_delivery']
+                  && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAtIso', 'statusHistory']))
+            )
           )
         );
       allow delete: if false; // server-side cleanup only (Admin SDK)
@@ -1218,81 +1247,241 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Batch D field validation for the signed-in-readable pharmacy doc.
+    function validCommercePharmacyFields(d) {
+      return noPaymentIdentifiers(d)
+          && validPaymentMethodsShape(d)
+          && !('linking' in d)
+          && (!('deliveryFee' in d)
+              || (d.deliveryFee is number && d.deliveryFee >= 0 && d.deliveryFee <= 500))
+          && (!('prepMinutes' in d)
+              || (d.prepMinutes is number && d.prepMinutes >= 0 && d.prepMinutes <= 240))
+          && (!('operatingStatus' in d)
+              || d.operatingStatus in ['open', 'busy', 'closed'])
+          && (!('unitRules' in d) || d.unitRules is map);
+    }
+
     match /commercePharmacies/{pharmacyId} {
-      // Signed-in only. This document now carries the public profile and the retail
-      // price rules a customer needs to buy: no cost prices, no courier phone numbers,
-      // no stock ledger. Those live in commercePharmacyPrivate below.
+      // Signed-in only. Public profile + retail price rules a customer
+      // needs to buy: no cost prices, no courier phones, no stock
+      // ledger, no linking keys, no payment identifiers.
       allow read: if isSignedIn();
-      // A pharmacy account may write only the pharmacy it is bound to. The binding
-      // lives on roles/{uid}.pharmacyId (or ownerUid on the pharmacy/partner record),
-      // never on the commerce document itself. Staging-proven P1: identity/
-      // verification fields are admin-owned; a member can never verify,
-      // activate or re-canonicalize itself through this document.
-      allow create: if noPaymentIdentifiers(request.resource.data)
-        && validPaymentMethodsShape(request.resource.data)
+      // Create: platform admin (provisioning), owner/manager of the
+      // bound pharmacy (profile), or pharmacist+ for an operating-only
+      // stub (pharmacy app operating save on a missing registry doc).
+      // Nobody self-verifies/activates through this document.
+      allow create: if validCommercePharmacyFields(request.resource.data)
         && (isAdmin()
-        || (isPharmacyMember(pharmacyId)
+        || (isPharmacyManagerOrOwnerStrict(pharmacyId)
             && request.resource.data.get('verificationStatus', '') != 'verified'
-            && request.resource.data.get('partnershipStatus', '') != 'active'));
-      allow update: if noPaymentIdentifiers(request.resource.data)
-        && validPaymentMethodsShape(request.resource.data)
-        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['paymentMethods'])
-            || isAdmin() || isPharmacyManagerOrOwnerStrict(pharmacyId))
-        && (isAdmin()
-        || (isPharmacyMember(pharmacyId)
-            && request.resource.data.get('verificationStatus', '') == resource.data.get('verificationStatus', '')
-            && request.resource.data.get('partnershipStatus', '') == resource.data.get('partnershipStatus', '')
-            && request.resource.data.get('canonicalPharmacyId', pharmacyId) == resource.data.get('canonicalPharmacyId', pharmacyId)
-            && request.resource.data.get('sourceApplicationId', '') == resource.data.get('sourceApplicationId', '')));
+            && request.resource.data.get('partnershipStatus', '') != 'active'
+            && request.resource.data.keys().hasOnly([
+                 'id', 'name', 'ownerName', 'city', 'deliveryFee',
+                 'allowLooseMarkup', 'operatingStatus', 'prepMinutes',
+                 'paymentMethods', 'unitRules', 'verificationStatus',
+                 'partnershipStatus', 'updatedAt']))
+        || (isPharmacyDeciderStrict(pharmacyId)
+            && request.resource.data.keys().hasOnly([
+                 'operatingStatus', 'prepMinutes', 'updatedAt'])));
+      // Update by field category (Batch D matrix):
+      //   operatingStatus/prepMinutes      owner/manager/pharmacist
+      //   deliveryFee/paymentMethods/
+      //   unitRules/allowLooseMarkup       owner/manager (prices/money)
+      //   name/ownerName/city              owner/manager
+      //   verification/partnership/
+      //   canonical/source/chain/id        platform admin only
+      //   linking                          never here (owner-only
+      //                                    commercePharmacyLinkingPrivate);
+      //                                    a legacy linking field may only
+      //                                    be REMOVED, by owner/admin, and
+      //                                    blocks other writes until removed
+      //   employee/courier                 no update at all
+      allow update: if validCommercePharmacyFields(request.resource.data)
+        && (
+          isAdmin()
+          || (isPharmacyManagerOrOwnerStrict(pharmacyId)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                   'name', 'ownerName', 'city', 'deliveryFee',
+                   'allowLooseMarkup', 'operatingStatus', 'prepMinutes',
+                   'paymentMethods', 'unitRules', 'updatedAt'])
+              && request.resource.data.get('verificationStatus', '') == resource.data.get('verificationStatus', '')
+              && request.resource.data.get('partnershipStatus', '') == resource.data.get('partnershipStatus', ''))
+          || (isPharmacyOwnerStrict(pharmacyId)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['linking', 'updatedAt'])
+              && !('linking' in request.resource.data))
+          || (isPharmacyDeciderStrict(pharmacyId)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                   'operatingStatus', 'prepMinutes', 'updatedAt']))
+        );
       allow delete: if isAdmin();
     }
 
     // ── Staff bindings ──
     // Which pharmacy an employee belongs to, one document per person keyed by their
-    // email. Only that person and an admin may read it, so the staff list is no longer
-    // an array inside a document every signed-in user can read.
+    // email. Only that person and an admin may read it. Batch D: the
+    // binding must carry an EXPLICIT known role (a pharmacy role names
+    // its pharmacy); active == false revokes (staffBindingRoleIn and
+    // the pharmacy client both fail closed on it); the email path in
+    // pharmacyRoleIn additionally requires a verified email claim.
     match /commerceStaffRoles/{emailKey} {
       allow get: if isAdmin()
         || (request.auth.token.email is string && request.auth.token.email.lower() == emailKey);
       allow list: if isAdmin();
-      // Staging-proven: only admins assign staff roles, and this collection
-      // can never mint an admin/owner (those live in claims + roles/{uid}).
+      // Only admins assign staff roles, and this collection can never
+      // mint a platform admin/owner (claims + roles/{uid} only), nor
+      // bind the assigning admin to a pharmacy/courier role themselves.
       allow create, update: if isAdmin()
         && request.resource.data.email is string
         && request.resource.data.email.lower() == emailKey
+        && request.resource.data.get('role', '') in ['chain_owner',
+             'pharmacy_owner', 'pharmacy_manager', 'pharmacist',
+             'employee', 'pharmacy_employee', 'courier', 'customer']
+        && (!(request.resource.data.get('role', '') in
+               ['pharmacy_owner', 'pharmacy_manager', 'pharmacist',
+                'employee', 'pharmacy_employee'])
+            || (request.resource.data.get('pharmacyId', '') is string
+                && request.resource.data.get('pharmacyId', '').size() > 0))
+        && (!('active' in request.resource.data)
+            || request.resource.data.active is bool)
+        && (!('pharmacyId' in request.resource.data)
+            || request.resource.data.pharmacyId is string)
         && !(request.auth.token.email is string
              && request.auth.token.email.lower() == emailKey
              && (request.resource.data.get('role', '') in
                    ['pharmacy_owner', 'pharmacy_manager', 'pharmacist',
-                    'employee', 'chain_owner', 'courier']
-                 || request.resource.data.get('pharmacyId', '') != ''))
-        && (!('role' in request.resource.data)
-            || request.resource.data.role in ['', 'chain_owner', 'pharmacy_owner',
-                'pharmacy_manager', 'pharmacist', 'employee', 'courier', 'customer'])
-        && (!('pharmacyId' in request.resource.data)
-            || request.resource.data.pharmacyId is string);
+                    'employee', 'pharmacy_employee', 'chain_owner', 'courier']
+                 || request.resource.data.get('pharmacyId', '') != ''));
       allow delete: if isAdmin();
     }
 
-    // ── The pharmacy's own business data ──
-    // Cost price per box, courier phone numbers and emails, the stock ledger and the
-    // sheet mappings. A signed-in customer must never read any of it, and no screen
-    // lists the collection: the pharmacy's own screens ask for the pharmacy they work
-    // for, and a courier may read the document of the pharmacy that employs them.
+    // ── The pharmacy's own business data (Batch D split) ──
+    // Inventories (incl. cost), stock ledger, sheet mappings, courier
+    // contacts and the unit-conversion mirror. Linking keys do NOT
+    // live here any more (commercePharmacyLinkingPrivate, owner only)
+    // and payment identifiers never did. Read: strict staff of this
+    // pharmacy only — courier and platform admin get nothing, nobody
+    // lists. A legacy `linking` field still on the document makes it
+    // owner-only-readable until the owner removes it (rules cannot
+    // redact one field), so a manager can never read a key hash.
+    // Write: owner/manager daily fields; pharmacist exactly one
+    // inventory entry's clinical flags (rxOnly/minShelfBoxes);
+    // employee read-only. Delete: nobody client-side.
+    function validPrivateDailyFields(d, pharmacyId) {
+      return noPaymentIdentifiers(d)
+          && !('linking' in d)
+          && d.get('pharmacyId', pharmacyId) == pharmacyId
+          && (!('inventories' in d)
+              || (d.inventories is map && d.inventories.size() <= 10000))
+          && (!('stockLedger' in d)
+              || (d.stockLedger is list && d.stockLedger.size() <= 200))
+          && (!('sheetMappings' in d) || d.sheetMappings is map)
+          && (!('couriers' in d)
+              || (d.couriers is list && d.couriers.size() <= 100))
+          && (!('courierEmails' in d)
+              || (d.courierEmails is list && d.courierEmails.size() <= 100))
+          && (!('courierUids' in d)
+              || (d.courierUids is list && d.courierUids.size() <= 100))
+          && (!('unitRules' in d) || d.unitRules is map);
+    }
+    // Pharmacist clinical edit, proven without loops: same inventory
+    // keys, exactly one entry value changed (multiset difference),
+    // and that entry differs only in rxOnly/minShelfBoxes/updatedAt
+    // with sane types. Any price/qty/cost change fails this.
+    function pharmacistClinicalInventoryUpdate() {
+      let oldInv = resource.data.get('inventories', {});
+      let newInv = request.resource.data.get('inventories', {});
+      return oldInv is map && newInv is map
+          && newInv.size() == oldInv.size()
+          && newInv.keys().hasAll(oldInv.keys())
+          && newInv.values().removeAll(oldInv.values()).size() == 1
+          && oldInv.values().removeAll(newInv.values()).size() == 1
+          && newInv.values().removeAll(oldInv.values())[0] is map
+          && oldInv.values().removeAll(newInv.values())[0] is map
+          && newInv.values().removeAll(oldInv.values())[0]
+               .diff(oldInv.values().removeAll(newInv.values())[0])
+               .affectedKeys().hasOnly(['rxOnly', 'minShelfBoxes', 'updatedAt'])
+          && (!('rxOnly' in newInv.values().removeAll(oldInv.values())[0])
+              || newInv.values().removeAll(oldInv.values())[0].rxOnly is bool)
+          && (!('minShelfBoxes' in newInv.values().removeAll(oldInv.values())[0])
+              || (newInv.values().removeAll(oldInv.values())[0].minShelfBoxes is number
+                  && newInv.values().removeAll(oldInv.values())[0].minShelfBoxes >= 0
+                  && newInv.values().removeAll(oldInv.values())[0].minShelfBoxes <= 100000));
+    }
     match /commercePharmacyPrivate/{pharmacyId} {
-      allow get: if isSignedIn() && (
-        isAdmin()
-        || isPharmacyMember(pharmacyId)
-        || (request.auth.token.email is string
-            && request.auth.token.email.lower() in resource.data.get('courierEmails', []))
-        || request.auth.uid in resource.data.get('courierUids', [])
-      );
-      allow list: if isAdmin();
-      // Payment account identifiers never live here: this document is
-      // readable by admins and the pharmacy's couriers.
-      allow create, update: if noPaymentIdentifiers(request.resource.data)
-        && (isAdmin() || isPharmacyMember(pharmacyId));
-      allow delete: if isAdmin() || isPharmacyMember(pharmacyId);
+      allow get: if isPharmacyMemberStrict(pharmacyId)
+        && (resource == null
+            || !('linking' in resource.data)
+            || isPharmacyOwnerStrict(pharmacyId));
+      allow list: if false;
+      allow create: if validPrivateDailyFields(request.resource.data, pharmacyId)
+        && request.resource.data.keys().hasOnly([
+             'pharmacyId', 'inventories', 'stockLedger', 'sheetMappings',
+             'couriers', 'courierEmails', 'courierUids', 'unitRules',
+             'updatedAt'])
+        && isPharmacyManagerOrOwnerStrict(pharmacyId);
+      allow update: if validPrivateDailyFields(request.resource.data, pharmacyId)
+        && (
+          (isPharmacyManagerOrOwnerStrict(pharmacyId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                 'pharmacyId', 'inventories', 'stockLedger', 'sheetMappings',
+                 'couriers', 'courierEmails', 'courierUids', 'unitRules',
+                 'updatedAt']))
+          // Owner removing a legacy linking field (migration to
+          // commercePharmacyLinkingPrivate): the one update whose
+          // affected keys may include linking, and only to delete it.
+          || (isPharmacyOwnerStrict(pharmacyId)
+              && request.resource.data.diff(resource.data).affectedKeys()
+                   .hasOnly(['linking', 'updatedAt'])
+              && !('linking' in request.resource.data))
+          || (isPharmacyDeciderStrict(pharmacyId)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                   'pharmacyId', 'inventories', 'updatedAt'])
+              && pharmacistClinicalInventoryUpdate())
+        );
+      allow delete: if false; // server-side cleanup only (Admin SDK)
+    }
+
+    // ── Pharmacy-system linking: owner only (Batch D split) ──
+    // API key HASH + system URLs. Not manager, not pharmacist, not
+    // employee, not courier, not platform admin. Same document shape
+    // the pharmacy app used inside commercePharmacyPrivate.linking
+    // ({pharmacyId, linking:{...}, updatedAt}) so its migration is a
+    // collection-name change. The plaintext key is never stored.
+    function validLinkingUrlValue(v) {
+      return v == ''
+          || (v is string && v.size() <= 500
+              && v.matches('^https://[A-Za-z0-9.-]+\\.[A-Za-z]{2,}(:[0-9]{1,5})?(/[^\\s<>"]*)?$')
+              && !v.matches('^https://(localhost|127\\.|10\\.|192\\.168\\.|169\\.254\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.).*'));
+    }
+    function validLinkingDoc(d, pharmacyId) {
+      return d.keys().hasOnly(['pharmacyId', 'linking', 'updatedAt'])
+          && d.get('pharmacyId', pharmacyId) == pharmacyId
+          && d.get('linking', {}) is map
+          && d.get('linking', {}).keys().hasOnly([
+               'method', 'apiBaseUrl', 'webhookUrl', 'keyHash',
+               'keyLast4', 'keyCreatedAt', 'lastSync'])
+          && (!('method' in d.get('linking', {}))
+              || d.linking.method in ['api', 'agent', 'files', 'excel', 'manual'])
+          && (!('apiBaseUrl' in d.get('linking', {}))
+              || validLinkingUrlValue(d.linking.apiBaseUrl))
+          && (!('webhookUrl' in d.get('linking', {}))
+              || validLinkingUrlValue(d.linking.webhookUrl))
+          && (!('keyHash' in d.get('linking', {}))
+              || (d.linking.keyHash is string
+                  && d.linking.keyHash.matches('^[0-9a-f]{64}$')))
+          && (!('keyLast4' in d.get('linking', {}))
+              || (d.linking.keyLast4 is string && d.linking.keyLast4.size() <= 8))
+          && (!('keyCreatedAt' in d.get('linking', {}))
+              || d.linking.keyCreatedAt is number)
+          && (!('lastSync' in d.get('linking', {}))
+              || (d.linking.lastSync is string && d.linking.lastSync.size() <= 80));
+    }
+    match /commercePharmacyLinkingPrivate/{pharmacyId} {
+      allow get: if isPharmacyOwnerStrict(pharmacyId);
+      allow list: if false;
+      allow create, update: if isPharmacyOwnerStrict(pharmacyId)
+        && validLinkingDoc(request.resource.data, pharmacyId);
+      allow delete: if false; // clear the fields instead
     }
 
     // ── Payment account identifiers: pharmacy owner/manager only ──
@@ -1330,18 +1519,20 @@ service cloud.firestore {
     }
 
     function isWarehouseRole() {
-      return isSignedIn() && (
+      return isSignedIn() && !isRevoked() && (
         isAdmin() ||
         (exists(/databases/$(database)/documents/userRoles/$(request.auth.uid)) &&
-         get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.role == 'warehouse_owner')
+         get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.get('role', '') == 'warehouse_owner'
+         && get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.get('active', true) != false)
       );
     }
 
     function isPharmacyOrWarehouseRole() {
-      return isSignedIn() && (
+      return isSignedIn() && !isRevoked() && (
         isAdmin() ||
         (exists(/databases/$(database)/documents/userRoles/$(request.auth.uid)) &&
-         get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.role in ['pharmacy_owner', 'pharmacist', 'warehouse_owner', 'chain_owner'])
+         get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.get('role', '') in ['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'warehouse_owner', 'chain_owner']
+         && get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.get('active', true) != false)
       );
     }
 
@@ -1496,33 +1687,45 @@ service cloud.firestore {
     function pharmacyOrderUpdate() {
       let affected = request.resource.data.diff(resource.data).affectedKeys();
       // CUTOVER + order flows: acceptance, awaiting_customer cancel and
-      // returns are server-only (trusted endpoints). A direct client may
-      // mark seen, reject pre-deduction with a reason, and move an
-      // already-accepted order forward — nothing else.
-      return canAccessPharmacyTenantStrict(resource.data)
-          && affected.hasOnly(['status', 'rejectionReason', 'seenAt',
-                               'pickedUpAt', 'deliveredAt', 'deliveredBy',
-                               'courierId', 'courierUid', 'courierName',
-                               'courierPhone', 'courierAssignedAt',
-                               'chat', 'chatExpiresAt',
-                               'archivedAt', 'updatedAt'])
-          && (!('chat' in affected)
-              || appendOnlyMessages(resource.data.get('chat', []),
-                                    request.resource.data.chat, 'pharmacist'))
-          && chatExpiryOk()
-          && !orderIdentityFieldsTouched()
+      // returns are server-only (trusted endpoints). Direct client:
+      // owner/manager/pharmacist (decide) may mark seen, reject
+      // pre-deduction with a reason, assign a courier, send chat and
+      // move an accepted order forward. Employee (progress only) may
+      // ONLY move an accepted order picked_up/delivered — no seen, no
+      // reject, no courier assignment, no chat send (Batch D matrix).
+      return !orderIdentityFieldsTouched()
           && !orderMoneyFieldsTouched()
           && !orderAcceptanceStampsTouched()
           && !orderFlowServerFieldsTouched()
           && !('returnRequest' in affected)
-          && (!('rejectionReason' in affected)
-              || request.resource.data.status == 'rejected')
           && pharmacyRejectOk()
-          && (request.resource.data.status == resource.data.status ? true
-            : resource.data.status in ['pending', 'seen']
-              ? request.resource.data.status in ['seen', 'rejected']
-            : resource.data.status in ['ready', 'partial_ready', 'picked_up']
-              && request.resource.data.status in ['picked_up', 'delivered']);
+          && (
+            (pharmacyRoleIn(resource.data.get('pharmacyId', ''),
+                 ['pharmacy_owner', 'pharmacy_manager', 'pharmacist'])
+              && affected.hasOnly(['status', 'rejectionReason', 'seenAt',
+                                   'pickedUpAt', 'deliveredAt', 'deliveredBy',
+                                   'courierId', 'courierUid', 'courierName',
+                                   'courierPhone', 'courierAssignedAt',
+                                   'chat', 'chatExpiresAt',
+                                   'archivedAt', 'updatedAt'])
+              && (!('chat' in affected)
+                  || appendOnlyMessages(resource.data.get('chat', []),
+                                        request.resource.data.chat, 'pharmacist'))
+              && chatExpiryOk()
+              && (!('rejectionReason' in affected)
+                  || request.resource.data.status == 'rejected')
+              && (request.resource.data.status == resource.data.status ? true
+                : resource.data.status in ['pending', 'seen']
+                  ? request.resource.data.status in ['seen', 'rejected']
+                : resource.data.status in ['ready', 'partial_ready', 'picked_up']
+                  && request.resource.data.status in ['picked_up', 'delivered']))
+            || (pharmacyRoleIn(resource.data.get('pharmacyId', ''),
+                    ['employee', 'pharmacy_employee'])
+                && affected.hasOnly(['status', 'pickedUpAt', 'deliveredAt',
+                                     'deliveredBy', 'archivedAt', 'updatedAt'])
+                && resource.data.status in ['ready', 'partial_ready', 'picked_up']
+                && request.resource.data.status in ['picked_up', 'delivered'])
+          );
     }
 
     function courierOrderUpdate() {
@@ -1630,11 +1833,15 @@ service cloud.firestore {
       // Creation is server-only (POST /api/rx-threads): approved pharmacy
       // and bounded first message/image are validated there.
       allow create: if false;
-      // Append-only messages for both sides, sender-bound. The patient may
-      // reply and approve a quote (quoted -> approved) but never re-price,
-      // edit items/image, or touch history. The pharmacy may quote/reply
-      // but never approve its own quote, re-point the thread, or rewrite
-      // the patient's words or prescription image.
+      // Append-only messages for both sides, sender-bound (Batch A/D).
+      // Patient may reply and approve a quote (quoted -> approved),
+      // never re-price/edit items/image/history. Pharmacy
+      // owner/manager/pharmacist may reply/quote — the Dawaya
+      // Pharmacies send transaction writes exactly
+      // {messages, updatedAt, pharmacistLastReplyAt} and its read
+      // stamp {pharmacistReadAt}; both shapes are allowed here, and a
+      // reply keeps an approved thread approved (no un-approving by
+      // re-quote). Employee is view-only: read stamp, nothing else.
       allow update: if isSignedIn() && (
         (
           (resource.data.patientUid == request.auth.uid || resource.data.uid == request.auth.uid)
@@ -1648,20 +1855,38 @@ service cloud.firestore {
                   && request.resource.data.status == 'approved'))
         )
         || (
-          canAccessPharmacyTenantStrict(resource.data)
+          pharmacyRoleIn(resource.data.get('pharmacyId', ''),
+            ['pharmacy_owner', 'pharmacy_manager', 'pharmacist'])
           && request.resource.data.diff(resource.data).affectedKeys()
-               .hasOnly(['messages', 'status', 'quotedTotalEgp', 'items', 'updatedAt'])
+               .hasOnly(['messages', 'status', 'quotedTotalEgp', 'items',
+                         'updatedAt', 'pharmacistLastReplyAt',
+                         'pharmacistReadAt'])
           && (!('messages' in request.resource.data.diff(resource.data).affectedKeys())
               || appendOnlyMessages(resource.data.get('messages', []),
                                     request.resource.data.messages, 'pharmacist'))
-          && request.resource.data.status in ['waiting_pharmacist', 'quoted']
+          && (request.resource.data.status == resource.data.status
+              || (resource.data.status in ['waiting_pharmacist', 'quoted']
+                  && request.resource.data.status in ['waiting_pharmacist', 'quoted']))
           && (!('quotedTotalEgp' in request.resource.data.diff(resource.data).affectedKeys())
-              || (request.resource.data.quotedTotalEgp is number
+              || (resource.data.status in ['waiting_pharmacist', 'quoted']
+                  && request.resource.data.quotedTotalEgp is number
                   && request.resource.data.quotedTotalEgp >= 0
                   && request.resource.data.quotedTotalEgp <= 1000000))
           && (!('items' in request.resource.data.diff(resource.data).affectedKeys())
-              || (request.resource.data.items is list
+              || (resource.data.status in ['waiting_pharmacist', 'quoted']
+                  && request.resource.data.items is list
                   && request.resource.data.items.size() <= 60))
+          && (!('pharmacistLastReplyAt' in request.resource.data.diff(resource.data).affectedKeys())
+              || request.resource.data.pharmacistLastReplyAt is number)
+          && (!('pharmacistReadAt' in request.resource.data.diff(resource.data).affectedKeys())
+              || request.resource.data.pharmacistReadAt is number)
+        )
+        || (
+          pharmacyRoleIn(resource.data.get('pharmacyId', ''),
+            ['employee', 'pharmacy_employee'])
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['pharmacistReadAt'])
+          && request.resource.data.pharmacistReadAt is number
         )
       );
       allow delete: if false; // server-side cleanup only (Admin SDK)
@@ -1675,36 +1900,54 @@ service cloud.firestore {
 
     match /commercePromos/{code} {
       allow read: if isSignedIn();
-      // A pharmacy may only publish a discount for its own pharmacy, and never a
-      // platform-wide code: a code with scope 'all' is the admin's to create.
-      allow create: if isAdmin()
-        || (isSignedIn()
-            && request.resource.data.scope is string
+      // Batch D: a pharmacy's codes are owner/manager only
+      // (manageDiscounts); pharmacist/employee/courier/platform-admin
+      // cannot create, edit or delete them. Platform-wide scope 'all'
+      // is the admin's. usedCount is server-owned: born 0, never
+      // reset or moved by a client (the trusted order endpoint
+      // increments it in the order commit; the old any-signed-in
+      // usedCount+1 redeem path is removed — it only let strangers
+      // grief a code's counter).
+      allow create: if request.resource.data.discountPct is number
+        && request.resource.data.discountPct > 0
+        && request.resource.data.discountPct <= 30
+        && request.resource.data.get('usedCount', 0) == 0
+        && (!('maxUsesPerUser' in request.resource.data)
+            || (request.resource.data.maxUsesPerUser is number
+                && request.resource.data.maxUsesPerUser >= 1
+                && request.resource.data.maxUsesPerUser <= 1000))
+        && request.resource.data.keys().hasOnly([
+             'code', 'scope', 'ownerLabel', 'discountPct',
+             'maxUsesPerUser', 'usedCount', 'active',
+             'createdAt', 'updatedAt'])
+        && (isAdmin()
+        || (request.resource.data.scope is string
             && request.resource.data.scope.size() > 0
             && request.resource.data.scope != 'all'
-            && request.resource.data.discountPct is number
-            && request.resource.data.discountPct > 0
-            && request.resource.data.discountPct <= 30
-            && isPharmacyMemberStrict(request.resource.data.scope));
-      allow update: if isAdmin()
-        || (isSignedIn()
-            && resource.data.scope is string
+            && isPharmacyManagerOrOwnerStrict(request.resource.data.scope)));
+      allow update: if request.resource.data.scope == resource.data.scope
+        && request.resource.data.get('code', code) == resource.data.get('code', code)
+        && request.resource.data.get('usedCount', 0) == resource.data.get('usedCount', 0)
+        && request.resource.data.get('createdAt', 0) == resource.data.get('createdAt', 0)
+        && request.resource.data.discountPct is number
+        && request.resource.data.discountPct > 0
+        && request.resource.data.discountPct <= 30
+        && (!('maxUsesPerUser' in request.resource.data)
+            || (request.resource.data.maxUsesPerUser is number
+                && request.resource.data.maxUsesPerUser >= 1
+                && request.resource.data.maxUsesPerUser <= 1000))
+        && request.resource.data.keys().hasOnly([
+             'code', 'scope', 'ownerLabel', 'discountPct',
+             'maxUsesPerUser', 'usedCount', 'active',
+             'createdAt', 'updatedAt'])
+        && (isAdmin()
+        || (resource.data.scope is string
             && resource.data.scope != 'all'
-            && request.resource.data.scope == resource.data.scope
-            && request.resource.data.discountPct is number
-            && request.resource.data.discountPct > 0
-            && request.resource.data.discountPct <= 30
-            && isPharmacyMemberStrict(resource.data.scope));
-      // Redeeming a code only ever moves the use counter by one.
-      allow update: if isSignedIn()
-        && resource.data.get('active', false) == true
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedCount', 'updatedAt'])
-        && request.resource.data.usedCount == resource.data.get('usedCount', 0) + 1;
+            && isPharmacyManagerOrOwnerStrict(resource.data.scope)));
       allow delete: if isAdmin()
-        || (isSignedIn()
-            && resource.data.scope is string
+        || (resource.data.scope is string
             && resource.data.scope != 'all'
-            && isPharmacyMemberStrict(resource.data.scope));
+            && isPharmacyManagerOrOwnerStrict(resource.data.scope));
     }
 
     match /commerceInbox/{msgId} {
@@ -1725,7 +1968,8 @@ service cloud.firestore {
         && request.resource.data.get('body', '').size() <= 2000
         && request.resource.data.get('read', false) == false
         && (isAdmin()
-            || canAccessPharmacyTenantStrict(request.resource.data));
+            || pharmacyRoleIn(request.resource.data.get('pharmacyId', ''),
+                 ['pharmacy_owner', 'pharmacy_manager', 'pharmacist']));
       // A sent inbox message is immutable: neither pharmacy nor admin can
       // rewrite/delete it. The addressed patient may only mark it read.
       allow update: if isSignedIn()

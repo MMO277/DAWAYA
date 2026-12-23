@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertFails, assertSucceeds }
   from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, writeBatch, serverTimestamp }
+import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, writeBatch, serverTimestamp, deleteField, runTransaction }
   from 'firebase/firestore';
 
 const testEnv = await initializeTestEnvironment({
@@ -396,6 +396,232 @@ await ok(updateDoc(doc(anon, 'assessmentPairs/a1'), {
   pairSecret: 'a'.repeat(48), postScore: 9, postTotal: 10, scoreDelta: 7,
   improved: true, completedMs: Date.now(), status: 'completed',
   updatedAt: serverTimestamp() }));
+
+
+// ── Batch D (2026-12-23): pharmacy permission matrix server-side ──
+await testEnv.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  const inv = {
+    med1: { medName: 'A', boxPrice: 50, costPrice: 40, warehouseBoxes: 10, rxOnly: false, minShelfBoxes: 3 },
+    med2: { medName: 'B', boxPrice: 80, costPrice: 60, warehouseBoxes: 5, rxOnly: true, minShelfBoxes: 2 },
+  };
+  const seed = [
+    ['roles/pharm-owner-a', { role: 'pharmacy_owner', pharmacyId: 'pharm-a' }],
+    ['roles/employee-a', { role: 'employee', pharmacyId: 'pharm-a' }],
+    ['roles/employee2-a', { role: 'pharmacy_employee', pharmacyId: 'pharm-a' }],
+    ['roles/dead-manager', { role: 'pharmacy_manager', pharmacyId: 'pharm-a', active: false }],
+    ['roles/dead-admin', { role: 'admin', active: false }],
+    ['commerceStaffRoles/bound@test.local',
+      { email: 'bound@test.local', role: 'pharmacy_manager', pharmacyId: 'pharm-a', active: true }],
+    ['commerceStaffRoles/unverified@test.local',
+      { email: 'unverified@test.local', role: 'pharmacy_manager', pharmacyId: 'pharm-a', active: true }],
+    ['commerceStaffRoles/norole@test.local',
+      { email: 'norole@test.local', pharmacyId: 'pharm-a', active: true }],
+    ['commerceStaffRoles/inactive@test.local',
+      { email: 'inactive@test.local', role: 'pharmacy_manager', pharmacyId: 'pharm-a', active: false }],
+    // Legacy private doc still carrying linking: owner-only readable.
+    ['commercePharmacyPrivate/pharm-a', { pharmacyId: 'pharm-a', inventories: inv,
+      courierEmails: ['courier@test.local'], courierUids: ['courier-x'],
+      linking: { method: 'api', keyHash: 'a'.repeat(64), keyLast4: '1234' } }],
+    ['commerceOrders/o-emp', order({ status: 'ready', deducted: true })],
+    ['commerceOrders/o-emp2', order()],
+    ['commerceRxThreads/rx-2', { patientUid: 'patient-a', pharmacyId: 'pharm-a',
+      status: 'waiting_pharmacist', messages: [
+      { id: 'p1', sender: 'patient', text: 'rx', time: 'now', sentAt: 1 }] }],
+    ['commerceRxThreads/rx-approved', { patientUid: 'patient-a', pharmacyId: 'pharm-a',
+      status: 'approved', quotedTotalEgp: 100, messages: [
+      { id: 'p1', sender: 'patient', text: 'rx', time: 'now', sentAt: 1 }] }],
+    ['commercePromos/KEEP10', { code: 'KEEP10', scope: 'pharm-a', ownerLabel: 'A',
+      discountPct: 10, maxUsesPerUser: 1, usedCount: 5, active: true, createdAt: 1, updatedAt: 1 }],
+  ];
+  for (const [path, data] of seed) await setDoc(doc(db, path), data);
+});
+const pharmOwner = as('pharm-owner-a');
+const employeeA = as('employee-a'), employee2A = as('employee2-a');
+const deadManager = as('dead-manager'), deadAdmin = as('dead-admin');
+const asVerified = (uid, email) =>
+  testEnv.authenticatedContext(uid, { email, email_verified: true }).firestore();
+const boundManager = asVerified('bound-uid', 'bound@test.local');
+const unverifiedBound = as('unverified-uid', 'unverified@test.local');
+const noRoleBound = asVerified('norole-uid', 'norole@test.local');
+const inactiveBound = asVerified('inactive-uid', 'inactive@test.local');
+const courierByEmail = asVerified('courier-x', 'courier@test.local');
+
+// Legacy linking in private doc: only owner reads; courier/admin/manager/
+// pharmacist/employee all denied. Owner removes it, then staff read works.
+for (const db of [managerA, staffA, employeeA, admin, owner, courier, courierByEmail, patientA])
+  await no(getDoc(doc(db, 'commercePharmacyPrivate/pharm-a')));
+await ok(getDoc(doc(pharmOwner, 'commercePharmacyPrivate/pharm-a')));
+await no(updateDoc(doc(managerA, 'commercePharmacyPrivate/pharm-a'), { linking: deleteField() }));
+await ok(updateDoc(doc(pharmOwner, 'commercePharmacyPrivate/pharm-a'),
+  { linking: deleteField(), updatedAt: 2 }));
+for (const db of [managerA, staffA, employeeA, employee2A, pharmOwner, boundManager])
+  await ok(getDoc(doc(db, 'commercePharmacyPrivate/pharm-a')));
+for (const db of [admin, owner, courier, courierByEmail, patientA, staffB,
+                  deadManager, unverifiedBound, noRoleBound, inactiveBound])
+  await no(getDoc(doc(db, 'commercePharmacyPrivate/pharm-a')));
+await no(getDocs(collection(managerA, 'commercePharmacyPrivate')));
+await no(getDocs(collection(admin, 'commercePharmacyPrivate')));
+
+// Linking split: owner only, validated shape.
+const linkingDoc = { pharmacyId: 'pharm-a', updatedAt: 2, linking: {
+  method: 'api', apiBaseUrl: 'https://pharmacy.example.com/api', webhookUrl: '',
+  keyHash: 'b'.repeat(64), keyLast4: 'wxyz', keyCreatedAt: 2, lastSync: '' } };
+for (const db of [managerA, staffA, employeeA, admin, owner, courier, boundManager]) {
+  await no(getDoc(doc(db, 'commercePharmacyLinkingPrivate/pharm-a')));
+  await no(setDoc(doc(db, 'commercePharmacyLinkingPrivate/pharm-a'), linkingDoc));
+}
+await ok(setDoc(doc(pharmOwner, 'commercePharmacyLinkingPrivate/pharm-a'), linkingDoc));
+await ok(getDoc(doc(pharmOwner, 'commercePharmacyLinkingPrivate/pharm-a')));
+await no(setDoc(doc(pharmOwner, 'commercePharmacyLinkingPrivate/pharm-a'),
+  { ...linkingDoc, linking: { ...linkingDoc.linking, keyHash: 'plaintext-key' } }));
+await no(setDoc(doc(pharmOwner, 'commercePharmacyLinkingPrivate/pharm-a'),
+  { ...linkingDoc, linking: { ...linkingDoc.linking, apiBaseUrl: 'https://192.168.1.5/api' } }));
+await no(setDoc(doc(pharmOwner, 'commercePharmacyLinkingPrivate/pharm-a'),
+  { ...linkingDoc, linking: { ...linkingDoc.linking, apiKey: 'dwk_secret' } }));
+await no(deleteDoc(doc(pharmOwner, 'commercePharmacyLinkingPrivate/pharm-a')));
+
+// Private writes by role: manager daily, pharmacist clinical-only,
+// employee read-only, admin/courier nothing, delete nobody.
+const invNow = {
+  med1: { medName: 'A', boxPrice: 50, costPrice: 40, warehouseBoxes: 10, rxOnly: false, minShelfBoxes: 3 },
+  med2: { medName: 'B', boxPrice: 80, costPrice: 60, warehouseBoxes: 5, rxOnly: true, minShelfBoxes: 2 },
+};
+await no(updateDoc(doc(employeeA, 'commercePharmacyPrivate/pharm-a'),
+  { inventories: invNow, updatedAt: 3 }));
+await no(updateDoc(doc(admin, 'commercePharmacyPrivate/pharm-a'),
+  { inventories: invNow, updatedAt: 3 }));
+await no(updateDoc(doc(courierByEmail, 'commercePharmacyPrivate/pharm-a'),
+  { inventories: invNow, updatedAt: 3 }));
+// Pharmacist clinical transaction shape (pharmacy app): one entry, rxOnly.
+await ok(runTransaction(staffA, async (tx) => {
+  const ref = doc(staffA, 'commercePharmacyPrivate/pharm-a');
+  const snap = await tx.get(ref);
+  const inventories = { ...snap.data().inventories };
+  inventories.med1 = { ...inventories.med1, rxOnly: true, updatedAt: 3 };
+  tx.set(ref, { pharmacyId: 'pharm-a', inventories, updatedAt: 3 },
+    { mergeFields: ['pharmacyId', 'inventories', 'updatedAt'] });
+}));
+invNow.med1 = { ...invNow.med1, rxOnly: true, updatedAt: 3 };
+// Pharmacist price / qty / cost / two-entry edits all denied.
+await no(updateDoc(doc(staffA, 'commercePharmacyPrivate/pharm-a'),
+  { inventories: { ...invNow, med1: { ...invNow.med1, boxPrice: 1 } }, updatedAt: 4 }));
+await no(updateDoc(doc(staffA, 'commercePharmacyPrivate/pharm-a'),
+  { inventories: { ...invNow, med1: { ...invNow.med1, warehouseBoxes: 999 } }, updatedAt: 4 }));
+await no(updateDoc(doc(staffA, 'commercePharmacyPrivate/pharm-a'),
+  { inventories: { ...invNow, med1: { ...invNow.med1, costPrice: 1 } }, updatedAt: 4 }));
+await no(updateDoc(doc(staffA, 'commercePharmacyPrivate/pharm-a'),
+  { inventories: { med1: { ...invNow.med1, rxOnly: false },
+                   med2: { ...invNow.med2, rxOnly: false } }, updatedAt: 4 }));
+await no(updateDoc(doc(staffA, 'commercePharmacyPrivate/pharm-a'),
+  { unitRules: { med1: { boxPrice: 1 } }, updatedAt: 4 }));
+// Manager sheet shape + unitRules mirror shape work; linking re-add denied.
+await ok(runTransaction(managerA, async (tx) => {
+  const ref = doc(managerA, 'commercePharmacyPrivate/pharm-a');
+  const snap = await tx.get(ref);
+  const inventories = { ...snap.data().inventories };
+  inventories.med1 = { ...inventories.med1, boxPrice: 55, price: 55,
+    warehouseBoxes: 9, qty: 9, outOfStock: false, updatedAt: 5 };
+  tx.set(ref, { pharmacyId: 'pharm-a', inventories, updatedAt: 5 },
+    { mergeFields: ['pharmacyId', 'inventories', 'updatedAt'] });
+}));
+await ok(setDoc(doc(managerA, 'commercePharmacyPrivate/pharm-a'),
+  { pharmacyId: 'pharm-a', unitRules: { med1: { stripsPerBox: 2, tabsPerStrip: 10 } } },
+  { mergeFields: ['pharmacyId', 'unitRules'] }));
+await no(updateDoc(doc(managerA, 'commercePharmacyPrivate/pharm-a'),
+  { linking: { keyHash: 'c'.repeat(64) }, updatedAt: 6 }));
+for (const db of [pharmOwner, managerA, staffA, employeeA, admin])
+  await no(deleteDoc(doc(db, 'commercePharmacyPrivate/pharm-a')));
+
+// commercePharmacies field categories.
+await ok(setDoc(doc(staffA, 'commercePharmacies/pharm-a'),
+  { operatingStatus: 'busy', prepMinutes: 30, updatedAt: 7 }, { merge: true }));
+await no(updateDoc(doc(staffA, 'commercePharmacies/pharm-a'), { deliveryFee: 5 }));
+await no(updateDoc(doc(staffA, 'commercePharmacies/pharm-a'),
+  { paymentMethods: { cash: true, vodafone_cash: false, instapay: false } }));
+await no(updateDoc(doc(staffA, 'commercePharmacies/pharm-a'),
+  { unitRules: { med1: { boxPrice: 1 } } }));
+await no(updateDoc(doc(employeeA, 'commercePharmacies/pharm-a'),
+  { operatingStatus: 'open' }));
+await ok(setDoc(doc(managerA, 'commercePharmacies/pharm-a'),
+  { deliveryFee: 25, updatedAt: 8 }, { mergeFields: ['deliveryFee', 'updatedAt'] }));
+await ok(setDoc(doc(boundManager, 'commercePharmacies/pharm-a'),
+  { deliveryFee: 20, updatedAt: 8 }, { mergeFields: ['deliveryFee', 'updatedAt'] }));
+await no(updateDoc(doc(managerA, 'commercePharmacies/pharm-a'), { deliveryFee: 501 }));
+await no(updateDoc(doc(managerA, 'commercePharmacies/pharm-a'), { deliveryFee: -1 }));
+await no(updateDoc(doc(managerA, 'commercePharmacies/pharm-a'), { prepMinutes: 241 }));
+await no(updateDoc(doc(managerA, 'commercePharmacies/pharm-a'), { operatingStatus: 'weird' }));
+await no(updateDoc(doc(pharmOwner, 'commercePharmacies/pharm-a'),
+  { linking: { keyHash: 'd'.repeat(64) } }));
+await no(updateDoc(doc(deadManager, 'commercePharmacies/pharm-a'), { deliveryFee: 5 }));
+await no(updateDoc(doc(deadAdmin, 'commercePharmacies/pharm-a'), { deliveryFee: 5 }));
+await no(getDoc(doc(deadAdmin, 'settings/ai_config'))); // revoked admin
+
+// Promos owner/manager only; usedCount server-owned.
+await ok(setDoc(doc(managerA, 'commercePromos/MGR10'),
+  { code: 'MGR10', scope: 'pharm-a', ownerLabel: 'A', discountPct: 10,
+    maxUsesPerUser: 1, usedCount: 0, active: true, createdAt: 2, updatedAt: 2 }));
+for (const db of [staffA, employeeA, courier, patientA])
+  await no(setDoc(doc(db, 'commercePromos/NOPE10'),
+    { code: 'NOPE10', scope: 'pharm-a', ownerLabel: 'A', discountPct: 10,
+      maxUsesPerUser: 1, usedCount: 0, active: true, createdAt: 2, updatedAt: 2 }));
+await no(setDoc(doc(managerA, 'commercePromos/BIG50'),
+  { code: 'BIG50', scope: 'pharm-a', ownerLabel: 'A', discountPct: 50,
+    maxUsesPerUser: 1, usedCount: 0, active: true, createdAt: 2, updatedAt: 2 }));
+await ok(updateDoc(doc(managerA, 'commercePromos/KEEP10'), { active: false, updatedAt: 9 }));
+await no(updateDoc(doc(managerA, 'commercePromos/KEEP10'), { usedCount: 0 }));
+await no(updateDoc(doc(patientA, 'commercePromos/KEEP10'), { usedCount: 6, updatedAt: 9 }));
+await no(updateDoc(doc(staffA, 'commercePromos/KEEP10'), { active: true, updatedAt: 9 }));
+await no(deleteDoc(doc(staffA, 'commercePromos/MGR10')));
+await ok(deleteDoc(doc(managerA, 'commercePromos/MGR10')));
+
+// Employee progress only on orders; pharmacist chat still append-only.
+await ok(updateDoc(doc(employeeA, 'commerceOrders/o-emp'),
+  { status: 'picked_up', pickedUpAt: 10, updatedAt: 10 }));
+await ok(updateDoc(doc(employee2A, 'commerceOrders/o-emp'),
+  { status: 'delivered', deliveredAt: 11, deliveredBy: 'pharmacy', updatedAt: 11 }));
+await no(updateDoc(doc(employeeA, 'commerceOrders/o-emp2'), { status: 'seen', seenAt: 10 }));
+await no(updateDoc(doc(employeeA, 'commerceOrders/o-emp2'),
+  { status: 'rejected', rejectionReason: 'no' }));
+await no(updateDoc(doc(employeeA, 'commerceOrders/o-emp'),
+  { chat: [{ id: 'e1', sender: 'pharmacist', text: 'hi', time: 'now', sentAt: 10 }] }));
+
+// Rx: pharmacy-app send/read-stamp shapes work for pharmacist+;
+// employee view-only (read stamp); approved thread stays approved.
+const rx2Msgs = [{ id: 'p1', sender: 'patient', text: 'rx', time: 'now', sentAt: 1 }];
+await ok(runTransaction(staffA, async (tx) => {
+  const ref = doc(staffA, 'commerceRxThreads/rx-2');
+  const snap = await tx.get(ref);
+  tx.update(ref, {
+    messages: [...snap.data().messages,
+      { id: 'm-2', sender: 'pharmacist', text: 'متوفر', time: 'الآن', sentAt: 2 }],
+    updatedAt: 2, pharmacistLastReplyAt: 2,
+  });
+}));
+await no(updateDoc(doc(employeeA, 'commerceRxThreads/rx-2'), {
+  messages: [...rx2Msgs,
+    { id: 'm-3', sender: 'pharmacist', text: 'x', time: 'now', sentAt: 3 },
+    { id: 'm-4', sender: 'pharmacist', text: 'y', time: 'now', sentAt: 4 }],
+  updatedAt: 4, pharmacistLastReplyAt: 4 }));
+await ok(updateDoc(doc(employeeA, 'commerceRxThreads/rx-2'), { pharmacistReadAt: 5 }));
+await no(updateDoc(doc(employeeA, 'commerceRxThreads/rx-2'),
+  { quotedTotalEgp: 1, pharmacistReadAt: 6 }));
+await ok(updateDoc(doc(staffA, 'commerceRxThreads/rx-approved'), {
+  messages: [...rx2Msgs,
+    { id: 'm-5', sender: 'pharmacist', text: 'تمام', time: 'الآن', sentAt: 5 }],
+  updatedAt: 5, pharmacistLastReplyAt: 5 }));
+await no(updateDoc(doc(staffA, 'commerceRxThreads/rx-approved'),
+  { status: 'quoted', quotedTotalEgp: 1 }));
+
+// Explicit staff roles on write.
+await no(setDoc(doc(admin, 'commerceStaffRoles/norole2@test.local'),
+  { email: 'norole2@test.local', pharmacyId: 'pharm-a', active: true }));
+await no(setDoc(doc(admin, 'commerceStaffRoles/nopharmacy@test.local'),
+  { email: 'nopharmacy@test.local', role: 'pharmacist', active: true }));
+await ok(setDoc(doc(admin, 'commerceStaffRoles/newpharm@test.local'),
+  { email: 'newpharm@test.local', role: 'pharmacist', pharmacyId: 'pharm-a', active: true }));
+await no(setDoc(doc(admin, 'roles/no-role-user'), { pharmacyId: 'pharm-a' }));
+await no(setDoc(doc(admin, 'roles/no-pharmacy-user'), { role: 'pharmacist' }));
 
 
 console.log(`All ${n} adversarial rules assertions passed.`);

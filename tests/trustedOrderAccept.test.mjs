@@ -378,10 +378,18 @@ test('handler: unified flag prices from catalogue asset + live override, commits
   const items = orderWrite.update.fields.items.arrayValue.values;
   assert.equal(items[0].mapValue.fields.unitPrice.integerValue, '90'); // override wins over asset 80 / quote 50
 });
-test('handler: pharmacy_employee role (pharmacy-app spelling) authorized for own pharmacy', async () => {
-  const { context, fetchFn, calls } = await handlerSetup({ role: { role: 'pharmacy_employee', pharmacyId: 'ph1' } });
-  assert.equal((await handleAccept(context, fetchFn)).status, 200);
-  assert.equal(calls.commits.length, 1);
+test('handler: employee (both spellings) is view/progress only, cannot accept (Batch D)', async () => {
+  for (const role of ['employee', 'pharmacy_employee']) {
+    const { context, fetchFn, calls } = await handlerSetup({ role: { role, pharmacyId: 'ph1' } });
+    assert.equal((await handleAccept(context, fetchFn)).status, 403, role);
+    assert.equal(calls.commits.length, 0, role);
+  }
+});
+test('handler: deactivated pharmacist (active:false) revoked, cannot accept (Batch D)', async () => {
+  const { context, fetchFn, calls } = await handlerSetup({
+    role: { role: 'pharmacist', pharmacyId: 'ph1', active: false } });
+  assert.equal((await handleAccept(context, fetchFn)).status, 403);
+  assert.equal(calls.commits.length, 0);
 });
 test('handler: missing commerceConfig doc uses client defaults and accepts', async () => {
   const { context, fetchFn, calls } = await handlerSetup({ role: { role: 'pharmacist', pharmacyId: 'ph1' } });

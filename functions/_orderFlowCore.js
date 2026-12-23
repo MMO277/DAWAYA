@@ -36,7 +36,16 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 const LOCAL_DEV_ORIGINS = new Set(['http://localhost', 'http://localhost:5173']);
 const JWK_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
-const PHARMACY_ROLES = new Set(['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'employee', 'pharmacy_employee']);
+// Batch D permission matrix (mirror of Dawaya Pharmacies
+// src/permissions.ts): decide = owner/manager/pharmacist; payment
+// receipt confirmation = owner/manager; Rx verification =
+// owner/pharmacist (manager has no verifyRx). Employee is
+// view/progress only and reaches none of these endpoints. A
+// roles/{uid} document with active === false is revocation and
+// blocks every path below, ownerUid fallback included.
+const DECIDE_ROLES = new Set(['pharmacy_owner', 'pharmacy_manager', 'pharmacist']);
+const PAYMENT_CONFIRM_ROLES = new Set(['pharmacy_owner', 'pharmacy_manager']);
+const RX_VERIFY_ROLES = new Set(['pharmacy_owner', 'pharmacist']);
 const MAX_BODY = 4096, LEDGER_CAP = 60;
 let jwksCache = { at: 0, keys: null };
 let tokenCache = { token: '', expiresAt: 0, project: '', email: '' };
@@ -864,7 +873,9 @@ export async function verifyIdToken(idToken, projectId, fetchFn = fetch, nowSec 
       { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
     const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64uBytes(parts[2]),
       new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
-    return ok ? { uid: payload.sub, authTime: Number(payload.auth_time || 0) } : null;
+    return ok ? { uid: payload.sub, authTime: Number(payload.auth_time || 0),
+      email: typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '',
+      emailVerified: payload.email_verified === true } : null;
   } catch { return null; }
 }
 export async function checkNotRevoked(idToken, claims, env, fetchFn) {
@@ -955,13 +966,13 @@ export function enforceRateLimit(key, limit) {
 const KINDS = {
   'customer-decision': { actor: 'patient', validate: validateCustomerDecisionBody, plan: (a) => planCustomerDecision(a) },
   'not-received': { actor: 'patient', validate: validateReasonBody, plan: (a) => planNotReceived(a) },
-  'pharmacy-return': { actor: 'pharmacy', validate: validateReasonBody, plan: (a) => planPharmacyReturn(a) },
-  'pharmacy-cancel': { actor: 'pharmacy', validate: validateReasonBody, plan: (a) => planPharmacyCancel(a) },
+  'pharmacy-return': { actor: 'pharmacy', roles: DECIDE_ROLES, validate: validateReasonBody, plan: (a) => planPharmacyReturn(a) },
+  'pharmacy-cancel': { actor: 'pharmacy', roles: DECIDE_ROLES, validate: validateReasonBody, plan: (a) => planPharmacyCancel(a) },
   'payment-instructions': { actor: 'patient', validate: validateEmptyBody, plan: (a) => planPaymentInstructions(a) },
   'payment-sent': { actor: 'patient', validate: validatePaymentSentBody, plan: (a) => planPaymentSent(a) },
-  'payment-confirm': { actor: 'pharmacy-or-courier', validate: validateEmptyBody, plan: (a) => planPaymentConfirm(a) },
+  'payment-confirm': { actor: 'pharmacy-or-courier', roles: PAYMENT_CONFIRM_ROLES, validate: validateEmptyBody, plan: (a) => planPaymentConfirm(a) },
   'courier-return': { actor: 'courier', validate: validateCourierReturnBody, plan: (a) => planCourierReturn(a) },
-  'prescription-verify': { actor: 'pharmacy', validate: validateReasonBody, plan: (a) => planPrescriptionVerify(a) },
+  'prescription-verify': { actor: 'pharmacy', roles: RX_VERIFY_ROLES, validate: validateReasonBody, plan: (a) => planPrescriptionVerify(a) },
 };
 
 export async function handleOrderFlow(kind, context, fetchFn = fetch) {
@@ -1015,29 +1026,52 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         if (!pharmacyId) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على الطلب ده.');
         const roleDoc = await fsGet(`roles/${encodeURIComponent(claims.uid)}`);
         const role = decodeFields(roleDoc?.fields);
+        const revoked = role.active === false;
         // Assigned courier may confirm receipt (cash at the door); the
         // assignment on the order plus the courier role, nothing else.
         // A courier never gets the pharmacy's account identifier.
         if (spec.actor === 'courier') {
           // Assigned courier only, with the courier role: assignment on
           // the order alone (or a pharmacy/admin login) is not enough.
-          if (String(role.role || '') !== 'courier'
+          if (revoked || String(role.role || '') !== 'courier'
               || (String(order.courierUid || '') !== claims.uid
                   && String(order.courierId || '') !== claims.uid))
             throw err('FORBIDDEN', 403, 'مش مسموح تسجل مرتجع لطلب مش متعين ليك.');
           input.actorRole = 'courier';
         } else if (spec.actor === 'pharmacy-or-courier'
+            && !revoked
             && String(role.role || '') === 'courier'
             && (String(order.courierUid || '') === claims.uid
                 || String(order.courierId || '') === claims.uid)) {
           input.actorRole = 'courier';
         } else {
-        let authorized = PHARMACY_ROLES.has(String(role.role || '')) && String(role.pharmacyId || '') === pharmacyId;
-        if (!authorized) {
+        const allowedRoles = spec.roles || DECIDE_ROLES;
+        let authorized = !revoked
+          && allowedRoles.has(String(role.role || ''))
+          && String(role.pharmacyId || '') === pharmacyId;
+        // ownerUid counts as pharmacy_owner: only where the matrix
+        // grants the owner this action (all kinds above do).
+        if (!authorized && !revoked && allowedRoles.has('pharmacy_owner')) {
           for (const coll of ['pharmacies', 'partners']) {
             const ownerDoc = await fsGet(`${coll}/${encodeURIComponent(pharmacyId)}`);
             if (String(decodeFields(ownerDoc?.fields).ownerUid || '') === claims.uid) { authorized = true; break; }
           }
+        }
+        // Verified-email staff binding (commerceStaffRoles/{email}),
+        // explicit role only — same contract as firestore.rules
+        // staffBindingRoleIn. A roles/{uid} pharmacy binding to a
+        // different pharmacy blocks it.
+        if (!authorized && !revoked && claims.emailVerified && claims.email
+            && !(['pharmacy_owner', 'pharmacy_manager', 'pharmacist',
+                  'employee', 'pharmacy_employee'].includes(String(role.role || ''))
+                 && String(role.pharmacyId || '') !== pharmacyId)) {
+          const staffDoc = await fsGet(
+            `commerceStaffRoles/${encodeURIComponent(claims.email)}`);
+          const staff = decodeFields(staffDoc?.fields);
+          authorized = staff.active !== false
+            && allowedRoles.has(String(staff.role || ''))
+            && String(staff.pharmacyId || '') === pharmacyId
+            && (!staff.uid || String(staff.uid) === claims.uid);
         }
         // Admin/owner role alone: denied, exactly like trusted accept.
         if (!authorized) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على طلبات الصيدلية دي.');

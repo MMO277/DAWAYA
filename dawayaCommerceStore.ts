@@ -1112,7 +1112,14 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
       );
       next.roleBindings.forEach((rb) => {
         const emailKey = String(rb.email || '').trim().toLowerCase();
-        if (!emailKey) return;
+        // Explicit staff roles only (Batch D): a binding without a
+        // known role is never written — rules reject it and no
+        // default (least of all pharmacy_owner) may be invented.
+        const explicitRole = ['chain_owner', 'pharmacy_owner',
+          'pharmacy_manager', 'pharmacist', 'employee',
+          'pharmacy_employee', 'courier', 'customer'].includes(rb.role)
+          ? rb.role : '';
+        if (!emailKey || !explicitRole) return;
         void setDoc(
           doc(db, COL_STAFF_ROLES, emailKey),
           {
@@ -1120,7 +1127,7 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
             name: rb.name || '',
             email: emailKey,
             pharmacyId: rb.pharmacyId || '',
-            role: rb.role || '',
+            role: explicitRole,
             active: true,
             updatedAt: now,
           },
@@ -1632,13 +1639,19 @@ export function startCommerceRealtimeSync(): void {
     let unsubAll: Unsubscribe | null = null;
     let adminListActive = false;
     const toBinding = (emailKey: string, b: any): PharmacyRoleBinding | null => {
-      if (!b?.pharmacyId || b.active === false) return null;
+      // Explicit role only (Batch D): a binding with no known role
+      // grants nothing — it used to default to pharmacy_owner here,
+      // handing payment/linking powers to anyone bound by email.
+      const knownRoles = ['chain_owner', 'pharmacy_owner',
+        'pharmacy_manager', 'pharmacist', 'employee',
+        'pharmacy_employee', 'courier', 'customer'];
+      if (!b?.pharmacyId || b.active === false || !knownRoles.includes(b.role)) return null;
       return {
         id: String(b.id || `rb-${emailKey}`),
         name: String(b.name || ''),
         email: emailKey,
         pharmacyId: String(b.pharmacyId),
-        role: (b.role || 'pharmacy_owner') as PharmacyRoleBinding['role'],
+        role: b.role as PharmacyRoleBinding['role'],
       };
     };
     const unsubAuth = auth?.onAuthStateChanged?.((user) => {
