@@ -8284,3 +8284,20 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; flex: n
 .dawaya-glass-capsule .hamburger-btn, .dawaya-glass-capsule .lang-trigger-btn {
   min-width: 40px !important; min-height: 40px !important;
 }
+
+/* Header fit on small phones (2026-12-23): at <=480px the brand title +
+   sign-in label + capsule icons overflowed and clipped the menu button
+   off-screen (partially at 360px, fully at 320px). Icon-only sign-in
+   (aria-label/title kept), Arabic wordmark only, tighter capsule. */
+@media (max-width: 480px) {
+  .dawaya-v2-bar { padding-inline: 10px !important; gap: 6px !important; }
+  .dawaya-v2-brand-group, .dawaya-v2-brand { min-width: 0 !important; }
+  .dawaya-v2-title-text .dawaya-title-divider,
+  .dawaya-v2-title-text .dawaya-en-word { display: none !important; }
+  .header-actions.dawaya-glass-capsule {
+    padding: 4px 6px !important; gap: 2px !important;
+    flex: 0 1 auto !important; min-width: 0 !important;
+  }
+  .capsule-signin-btn .signin-label { display: none !important; }
+  .capsule-signin-btn { padding-inline: 8px !important; }
+}
