@@ -63,7 +63,7 @@ export function encodeEmergencyQrSnapshot(
  vl: (profile.districtVillage || '').slice(0, 36),
  r: profile.renalStatus || 'unknown',
  h: profile.hepaticStatus || 'unknown',
- p: pin ? pin.trim() : '',
+ // Batch A: the PIN is never embedded in the QR snapshot.
  al: (profile.allergies || []).slice(0, 8).map((x) => ({
  d: x.drugName.slice(0, 36),
  k: x.allergenKey,
@@ -161,7 +161,11 @@ export function buildPassportUrl(
  typeof window !== 'undefined'
  ? `${window.location.origin}${window.location.pathname}#/passport/${encodeURIComponent(uid)}`
  : `https://dawaya.online/#/passport/${encodeURIComponent(uid)}`;
- if (profile) {
+ // Batch A: when a PIN protects the passport, the QR carries NO profile
+ // snapshot — the viewer must pass server-side PIN verification. The
+ // offline snapshot is only for the no-PIN instant-emergency mode the
+ // patient explicitly chose.
+ if (profile && !pin?.trim()) {
  const snap = encodeEmergencyQrSnapshot(profile, pin);
  if (snap) {
  return `${base}?snap=${encodeURIComponent(snap)}`;
@@ -448,13 +452,12 @@ export async function syncProfileToPassportShare(
  payload.sharedPrescriptions = stripUndefinedDeep(extras.prescriptions);
  }
 
- // Save locally as well for offline/guest resilience
+ // Local copy keeps share metadata only — never the health profile,
+ // schedules, prescriptions or PIN in web storage.
  try {
- const rawLocal = localStorage.getItem(LOCAL_SHARE_KEY_PREFIX + effectiveId);
- const prevLocal = rawLocal ? JSON.parse(rawLocal) : {};
  localStorage.setItem(
  LOCAL_SHARE_KEY_PREFIX + effectiveId,
- JSON.stringify({ ...prevLocal, ...payload })
+ JSON.stringify({ updatedAt: payload.updatedAt })
  );
  } catch {
  /* ignore */
@@ -476,7 +479,7 @@ export async function getPassportShare(uid: string): Promise<PassportShare | nul
  if (rawLocal) {
  const d = JSON.parse(rawLocal);
  localFallback = {
- pin: typeof d.pin === 'string'? d.pin.trim() : '',
+ pin: '', // PIN is never stored on-device; server holds only its hash
  expiresAt: typeof d.expiresAt === 'number'? d.expiresAt : 0,
  createdAt: typeof d.createdAt === 'number'? d.createdAt : 0,
  photoUrl: typeof d.photoUrl === 'string'? d.photoUrl : '',
@@ -498,7 +501,9 @@ export async function getPassportShare(uid: string): Promise<PassportShare | nul
  const snap = await getDoc(doc(db, 'passportShares', uid));
  if (!snap.exists()) return localFallback;
  const d = snap.data();
- const cleanPin = typeof d.pin === 'string'? d.pin.trim() : '';
+ // Batch A: PIN is verified server-side from a salted hash; the cloud
+ // share document carries no PIN. Owner-device local copy only.
+ const cleanPin = localFallback?.pin || '';
  const expiresAt = typeof d.expiresAt === 'number'? d.expiresAt : 0;
  if (!cleanPin && expiresAt <= 0 && !d.sharedProfile && !d.photoUrl) return localFallback;
  return {
@@ -530,12 +535,12 @@ export async function sharePassport(
  authDisplayName?: string;
  authEmail?: string;
  }
-): Promise<void> {
+): Promise<boolean> {
  const effectiveId = uid || getOrCreateGuestPassportId();
  const now = Date.now();
  const effectiveHours = hours > 0 ? hours : 24;
  const payload: Record<string, unknown> = {
- pin: pin.trim(),
+ // Batch A: no PIN in the share document — see setPassportPinOnServer.
  expiresAt: now + effectiveHours * 60 * 60 * 1000,
  createdAt: now,
  updatedAt: now,
@@ -557,18 +562,87 @@ export async function sharePassport(
  }
 
  try {
- const rawLocal = localStorage.getItem(LOCAL_SHARE_KEY_PREFIX + effectiveId);
- const prevLocal = rawLocal ? JSON.parse(rawLocal) : {};
+ // Metadata only; also erases any legacy locally stored PIN/profile.
  localStorage.setItem(
  LOCAL_SHARE_KEY_PREFIX + effectiveId,
- JSON.stringify({ ...prevLocal, ...payload })
+ JSON.stringify({
+ expiresAt: payload.expiresAt,
+ createdAt: payload.createdAt,
+ updatedAt: payload.updatedAt,
+ })
  );
  } catch {
  /* ignore */
  }
 
- if (!configured || !db || !uid || uid.startsWith('DWY-')) return;
- queueDeferredPassportSync(uid, payload);
+ if (!configured || !db || !uid || uid.startsWith('DWY-')) return true;
+ // PIN first (server-side hash), then the share document immediately —
+ // an explicit share action must not sit in the deferred sync queue.
+ const pinOk = await setPassportPinOnServer(uid, pin.trim());
+ try {
+ await setDoc(doc(db, 'passportShares', uid), payload, { merge: true });
+ } catch {
+ return false;
+ }
+ return pinOk;
+}
+
+/** Stores the PIN as a salted hash via the trusted endpoint. */
+export async function setPassportPinOnServer(uid: string, pin: string): Promise<boolean> {
+ try {
+ const user = auth?.currentUser;
+ if (!user || user.uid !== uid) return false;
+ const idToken = await user.getIdToken();
+ const resp = await fetch(`/api/passport/${encodeURIComponent(uid)}/set-pin`, {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
+ body: JSON.stringify({ pin }),
+ });
+ return resp.ok;
+ } catch {
+ return false;
+ }
+}
+
+export interface PassportViewResult {
+ ok: boolean;
+ code?: string;
+ message?: string;
+ share?: PassportShare;
+}
+
+/** Server-side PIN verification; returns the profile only on success. */
+export async function fetchPassportShareWithPin(
+ uid: string,
+ pin: string
+): Promise<PassportViewResult> {
+ try {
+ const resp = await fetch(`/api/passport/${encodeURIComponent(uid)}/view`, {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json' },
+ body: JSON.stringify({ pin: pin.trim() }),
+ });
+ const data = await resp.json().catch(() => null);
+ if (!resp.ok || !data?.ok) {
+ return { ok: false, code: data?.code || 'PASSPORT_UNAVAILABLE', message: data?.message || '' };
+ }
+ const d = data.share || {};
+ return {
+ ok: true,
+ share: {
+ pin: '',
+ expiresAt: typeof d.expiresAt === 'number' ? d.expiresAt : 0,
+ createdAt: typeof d.createdAt === 'number' ? d.createdAt : 0,
+ photoUrl: typeof d.photoUrl === 'string' ? d.photoUrl : '',
+ authDisplayName: typeof d.authDisplayName === 'string' ? d.authDisplayName : '',
+ sharedProfile: d.sharedProfile || null,
+ sharedSchedules: Array.isArray(d.sharedSchedules) ? d.sharedSchedules : [],
+ sharedPrescriptions: Array.isArray(d.sharedPrescriptions) ? d.sharedPrescriptions : [],
+ },
+ };
+ } catch {
+ return { ok: false, code: 'PASSPORT_UNAVAILABLE', message: '' };
+ }
 }
 
 export async function revokePassport(uid: string): Promise<void> {
@@ -579,7 +653,7 @@ export async function revokePassport(uid: string): Promise<void> {
  const prevLocal = JSON.parse(rawLocal);
  localStorage.setItem(
  LOCAL_SHARE_KEY_PREFIX + effectiveId,
- JSON.stringify({ ...prevLocal, expiresAt: 0, revoked: true, updatedAt: Date.now() })
+ JSON.stringify({ expiresAt: 0, revoked: true, updatedAt: Date.now() })
  );
  }
  } catch {
@@ -607,16 +681,9 @@ export function isPassportValid(share: PassportShare | null, enteredPin: string)
  return share.pin === enteredPin.trim();
 }
 
-export async function logPassportAccess(uid: string): Promise<void> {
- if (!configured || !db || !uid || uid.startsWith('DWY-')) return;
- try {
- await addDoc(collection(db, 'passportShares', uid, 'accessLogs'), {
- accessedAt: Date.now(),
- note: 'passport_viewed',
- });
- } catch {
- /* اختياري */
- }
+export async function logPassportAccess(_uid: string): Promise<void> {
+ // Batch A: access is logged server-side by the PIN-verifying endpoint;
+ // clients can no longer write accessLogs (forgeable audit trail).
 }
 
 export async function getPassportAccessLogs(uid: string): Promise<PassportAccessLog[]> {

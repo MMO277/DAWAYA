@@ -17,11 +17,8 @@ import { db } from './firebase';
 import { useLang } from './i18n';
 import { pick } from './types';
 import {
- getPassportShare,
- isPassportValid,
- logPassportAccess,
+ fetchPassportShareWithPin,
  decodeEmergencyQrSnapshot,
- PassportShare,
 } from './passportService';
 import {
  ALLERGEN_CATEGORIES,
@@ -899,15 +896,23 @@ export default function PassportView() {
  setStep('loading');
 
  try {
- // 1. جلب بيانات المشاركة من passportShares/{uid}
- const share: PassportShare | null = await getPassportShare(uid);
-
- // 2. التحقق من التفعيل والمدة والـ PIN (أو استخدام بيانات الطوارئ المشفرة في الـ QR)
- if (!share || !share.pin || share.expiresAt === 0) {
- if (decodedSnap && (!decodedSnap.pin || decodedSnap.pin === pinInput.trim())) {
- const snapProfile = normalizeProfile(decodedSnap.profile);
- setProfile(snapProfile);
- setStep('view');
+ // Batch A: PIN verified server-side; profile returned only on success.
+ const result = await fetchPassportShareWithPin(uid, pinInput);
+ if (!result.ok || !result.share) {
+ if (result.code === 'PIN_INCORRECT') {
+ setErrorMsg(isAr ? 'رمز الـ PIN غير صحيح. حاول مرة أخرى.': 'Incorrect PIN. Please try again.');
+ setStep('pin');
+ setPinInput('');
+ return;
+ }
+ if (result.code === 'PASSPORT_LOCKED' || result.code === 'RATE_LIMITED') {
+ setErrorMsg(
+ isAr
+ ? 'محاولات PIN غلط كتير. استنى 15 دقيقة وجرب تاني.'
+ : 'Too many incorrect PIN attempts. Wait 15 minutes and try again.'
+ );
+ setStep('pin');
+ setPinInput('');
  return;
  }
  setErrorMsg(
@@ -918,14 +923,9 @@ export default function PassportView() {
  setStep('error');
  return;
  }
+ const share = result.share;
  if (Date.now() > share.expiresAt) {
  setStep('expired');
- return;
- }
- if (!isPassportValid(share, pinInput)) {
- setErrorMsg(isAr ? 'رمز الـ PIN غير صحيح. حاول مرة أخرى.': 'Incorrect PIN. Please try again.');
- setStep('pin');
- setPinInput('');
  return;
  }
 
@@ -983,8 +983,7 @@ export default function PassportView() {
  setSharePhotoUrl(share.photoUrl || '');
  setAuthDisplayName(share.authDisplayName || '');
 
- // 4. تسجيل عملية الاطلاع في سجل الوصول
- await logPassportAccess(uid);
+ // 4. تسجيل عملية الاطلاع يتم على الخادم داخل endpoint التحقق من الـ PIN
 
  setStep('view');
  } catch {

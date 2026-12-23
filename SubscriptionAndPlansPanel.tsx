@@ -137,6 +137,12 @@ export function SubscriptionAndPlansPanel({
   const handleSubmitPayment = async (e: FormEvent) => {
     e.preventDefault();
     if (!selectedPlan || !senderPhoneOrAccount.trim()) return;
+    if (!user?.uid) {
+      // Payment claims are bound to a signed-in account (rules enforce it);
+      // never show a fake success to a guest.
+      setDoneMsg('سجّل دخولك الأول عشان طلب الاشتراك يتسجل باسم حسابك ويتراجع.');
+      return;
+    }
     setSubmitting(true);
     setDoneMsg('');
     try {

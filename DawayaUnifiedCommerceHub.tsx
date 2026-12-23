@@ -1898,7 +1898,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  updateState((prev) => ({
  ...prev,
  orders: prev.orders.map((o) =>
- o.id === ord.id ? { ...o, chat: [], chatClearedAt: now } : o
+ o.id === ord.id ? { ...o, chatClearedAt: now } : o
  ),
  }));
  }}

@@ -801,6 +801,9 @@ export function orderDocPayload(
     // Payment state is server-owned after creation: a stale client must
     // never revert a confirmed receipt by re-writing the whole order.
     delete payload.payment;
+    // Chat history is append-only in rules; "clear" is a local view
+    // filter (chatClearedAt) and is never synced as a deletion.
+    delete payload.chatClearedAt;
   }
   payload.updatedAt = now;
   return cleanDoc(payload);

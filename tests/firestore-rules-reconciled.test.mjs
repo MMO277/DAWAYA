@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertFails, assertSucceeds }
   from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs }
+import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, writeBatch, serverTimestamp }
   from 'firebase/firestore';
 
 const testEnv = await initializeTestEnvironment({
@@ -256,6 +256,147 @@ await no(updateDoc(doc(admin, 'pharmacies/pharm-a'), { vodafoneCashNumber: '0101
 await no(updateDoc(doc(admin, 'partnerBranches/branch-a'), { instapayId: 'pharmacy@instapay' }));
 await no(setDoc(doc(admin, 'partners/pharm-new'),
   { nameAr: 'N', nameEn: 'N', vodafoneCashNumber: '01012345678' }));
+
+// ── Batch A (2026-12-23): passport / family / escalation / chat / public writes ──
+await testEnv.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  const seed = [
+    ['roles/regional-x', { role: 'regional_manager' }],
+    ['passportShares/patient-a', { expiresAt: Date.now() + 3600e3, revoked: false,
+      sharedProfile: { bloodType: 'O+' } }],
+    ['passportPinSecrets/patient-a', { salt: 's', hash: 'h', failedCount: 0 }],
+    ['family_link_invites/12345678', { code: '12345678', patientUid: 'patient-a',
+      patientName: 'Patient A', patientEmail: '', allowRemoteEdit: true,
+      expiresAtMs: Date.now() + 600e3 }],
+    ['family_link_invites/87654321', { code: '87654321', patientUid: 'patient-a',
+      patientName: 'Patient A', patientEmail: '', allowRemoteEdit: false,
+      expiresAtMs: Date.now() - 1000 }],
+    ['commerceOrders/o-chat', order({ status: 'ready', deducted: true, chat: [
+      { id: 'm1', sender: 'patient', text: 'hi', time: 'now', sentAt: 1 },
+      { id: 'm2', sender: 'pharmacist', text: 'hello', time: 'now', sentAt: 2 }] })],
+    ['commerceRxThreads/rx-chat', { patientUid: 'patient-a', pharmacyId: 'pharm-a',
+      status: 'quoted', quotedTotalEgp: 100, items: [], messages: [
+      { sender: 'patient', text: 'rx please', time: 'now', sentAt: 1 }] }],
+  ];
+  for (const [path, data] of seed) await setDoc(doc(db, path), data);
+});
+const regional = as('regional-x');
+
+// 1. Passport profile/PIN never publicly readable; owner only; no client PIN.
+for (const db of [anon, patientB, staffA, admin, owner]) {
+  await no(getDoc(doc(db, 'passportShares/patient-a')));
+  await no(getDoc(doc(db, 'passportPinSecrets/patient-a')));
+}
+await ok(getDoc(doc(patientA, 'passportShares/patient-a')));
+await no(getDoc(doc(patientA, 'passportPinSecrets/patient-a')));
+await no(updateDoc(doc(patientA, 'passportShares/patient-a'), { pin: '1234' }));
+await no(setDoc(doc(anon, 'passportShares/patient-a/accessLogs/x'),
+  { accessedAt: 1, note: 'passport_viewed' }));
+
+// 2. Family link requires a live invite granting exactly what's claimed.
+await no(setDoc(doc(patientB, 'family_links/patient-b_patient-a'), {
+  caregiverUid: 'patient-b', caregiverName: 'B', patientUid: 'patient-a',
+  patientName: 'Patient A', patientEmail: '', relation: 'son',
+  allowRemoteEdit: true, inviteCode: '00000000', createdAtIso: 'x' }));
+await no(setDoc(doc(patientB, 'family_links/patient-b_patient-a'), {
+  caregiverUid: 'patient-b', caregiverName: 'B', patientUid: 'patient-a',
+  patientName: 'Patient A', patientEmail: '', relation: 'son',
+  allowRemoteEdit: false, inviteCode: '87654321', createdAtIso: 'x' })); // expired
+await no(setDoc(doc(patientB, 'family_links/patient-b_patient-a'), {
+  caregiverUid: 'patient-b', caregiverName: 'B', patientUid: 'patient-a',
+  patientName: 'Patient A', patientEmail: '', relation: 'son',
+  allowRemoteEdit: false, inviteCode: '12345678', createdAtIso: 'x' })); // grant mismatch
+{ // legit claim consumes the invite in the same batch
+  const batch = writeBatch(patientB);
+  batch.set(doc(patientB, 'family_links/patient-b_patient-a'), {
+    caregiverUid: 'patient-b', caregiverName: 'B', patientUid: 'patient-a',
+    patientName: 'Patient A', patientEmail: '', relation: 'son',
+    allowRemoteEdit: true, inviteCode: '12345678', createdAtIso: 'x',
+    createdAt: serverTimestamp() });
+  batch.delete(doc(patientB, 'family_link_invites/12345678'));
+  await ok(batch.commit());
+}
+await no(getDoc(doc(admin, 'family_links/patient-b_patient-a'))); // no admin read
+// Caregiver with remote-edit may add a dose; a stranger may not.
+await ok(setDoc(doc(patientB, 'family_med_schedules/med-1'), {
+  linkId: 'patient-b_patient-a', patientUid: 'patient-a', caregiverUid: 'patient-b',
+  drugName: 'Metformin', dosage: '500mg', timeSlot: '08:00', mealNote: '',
+  takenTodayDate: '', addedByName: 'B' }));
+await no(setDoc(doc(staffA, 'family_med_schedules/med-2'), {
+  linkId: 'patient-b_patient-a', patientUid: 'patient-a', caregiverUid: 'staff-a',
+  drugName: 'X', dosage: '', timeSlot: '', mealNote: '', takenTodayDate: '' }));
+await no(updateDoc(doc(patientB, 'family_med_schedules/med-1'), { patientUid: 'patient-b' }));
+await ok(updateDoc(doc(patientA, 'family_med_schedules/med-1'), { takenTodayDate: '2026-12-23' }));
+await no(updateDoc(doc(patientA, 'family_med_schedules/med-1'), { drugName: 'Changed' }));
+// Patient revokes remote edit -> caregiver writes stop immediately.
+await ok(updateDoc(doc(patientA, 'family_links/patient-b_patient-a'), { allowRemoteEdit: false }));
+await no(updateDoc(doc(patientB, 'family_med_schedules/med-1'), { dosage: '1000mg' }));
+await no(deleteDoc(doc(patientB, 'family_med_schedules/med-1')));
+
+// 3. Admin/regional cannot self-escalate to pharmacy owner.
+await no(updateDoc(doc(admin, 'roles/admin-x'), { role: 'pharmacy_owner', pharmacyId: 'pharm-a' }));
+await no(deleteDoc(doc(admin, 'roles/admin-x')));
+await no(setDoc(doc(regional, 'pharmacies/pharm-self'),
+  { status: 'approved', ownerUid: 'regional-x', licenseNumber: 'L9' }));
+await no(updateDoc(doc(regional, 'pharmacies/pharm-a'), { ownerUid: 'regional-x' }));
+await no(updateDoc(doc(admin, 'partners/pharm-published'), { ownerUid: 'admin-x' }));
+await no(setDoc(doc(admin, 'partners/pharm-self'),
+  { nameAr: 'S', nameEn: 'S', ownerUid: 'admin-x' }));
+await no(setDoc(doc(as('admin-x', 'admin@example.com'), 'commerceStaffRoles/admin@example.com'),
+  { email: 'admin@example.com', role: 'pharmacy_owner', pharmacyId: 'pharm-a' }));
+await ok(updateDoc(doc(admin, 'roles/patient-b'), { role: 'customer' })); // others still fine
+
+// 4. Chat/Rx append-only, sender-bound, no rewrite/delete/forge.
+const chat = [
+  { id: 'm1', sender: 'patient', text: 'hi', time: 'now', sentAt: 1 },
+  { id: 'm2', sender: 'pharmacist', text: 'hello', time: 'now', sentAt: 2 }];
+await ok(updateDoc(doc(patientA, 'commerceOrders/o-chat'),
+  { chat: [...chat, { id: 'm3', sender: 'patient', text: 'thanks', time: 'now', sentAt: 3 }] }));
+await no(updateDoc(doc(patientA, 'commerceOrders/o-chat'), { chat: [] })); // delete
+await no(updateDoc(doc(patientA, 'commerceOrders/o-chat'),
+  { chat: [chat[0], { ...chat[1], text: 'forged' },
+           { id: 'm4', sender: 'patient', text: 'x', time: 'now', sentAt: 4 },
+           { id: 'm5', sender: 'patient', text: 'y', time: 'now', sentAt: 5 }] })); // rewrite
+await no(updateDoc(doc(patientA, 'commerceOrders/o-chat'),
+  { chat: [...chat, { id: 'm3', sender: 'patient', text: 'thanks', time: 'now', sentAt: 3 },
+           { id: 'm6', sender: 'pharmacist', text: 'fake pharmacist', time: 'now', sentAt: 6 }] }));
+await no(updateDoc(doc(staffA, 'commerceOrders/o-chat'),
+  { chat: [...chat, { id: 'm3', sender: 'patient', text: 'thanks', time: 'now', sentAt: 3 },
+           { id: 'm7', sender: 'patient', text: 'fake patient', time: 'now', sentAt: 7 }] }));
+await no(updateDoc(doc(patientA, 'commerceOrders/o-chat'), { chatClearedAt: Date.now() }));
+const rxMsgs = [{ sender: 'patient', text: 'rx please', time: 'now', sentAt: 1 }];
+await ok(updateDoc(doc(patientA, 'commerceRxThreads/rx-chat'), { status: 'approved' }));
+await no(updateDoc(doc(patientA, 'commerceRxThreads/rx-chat'), { quotedTotalEgp: 1 }));
+await no(updateDoc(doc(staffA, 'commerceRxThreads/rx-chat'), { messages: [] }));
+await no(updateDoc(doc(staffA, 'commerceRxThreads/rx-chat'),
+  { messages: [...rxMsgs, { sender: 'patient', text: 'fake', time: 'now', sentAt: 2 }] }));
+await no(updateDoc(doc(admin, 'commerceInbox/m-1'), { title: 'rewritten' }));
+await ok(updateDoc(doc(patientA, 'commerceInbox/m-1'), { read: true }));
+
+// 6. Unauthenticated writes: strict schema or signed-in only.
+await no(setDoc(doc(anon, 'subscription_requests/r1'),
+  { uid: 'guest', status: 'pending_verification' }));
+await no(setDoc(doc(anon, 'quizResults/q1'), { uid: 'patient-a', score: 10, total: 10 }));
+await no(setDoc(doc(anon, 'researchResponses/r1'), { anything: true }));
+await no(setDoc(doc(anon, 'surveyResponses/s1'), { name: 'X', admin: true }));
+await ok(setDoc(doc(anon, 'surveyResponses/s2'), {
+  createdMs: Date.now(), name: 'Test User', age: 30, phase: 'p1',
+  answers: { 0: 1 }, lang: 'ar', createdAt: serverTimestamp() }));
+await no(setDoc(doc(anon, 'learningAnalytics/l1'),
+  { eventType: 'hack', topicId: 't', createdMs: Date.now(), timestamp: serverTimestamp() }));
+await ok(setDoc(doc(anon, 'assessmentPairs/a1'), {
+  topicId: 't1', createdMs: Date.now(), preScore: 2, preTotal: 10,
+  status: 'started', timestamp: serverTimestamp(),
+  pairSecret: 'a'.repeat(48) }));
+await no(updateDoc(doc(anon, 'assessmentPairs/a1'), {
+  pairSecret: 'b'.repeat(48), postScore: 10, postTotal: 10, scoreDelta: 8,
+  improved: true, completedMs: Date.now(), status: 'completed',
+  updatedAt: serverTimestamp() }));
+await ok(updateDoc(doc(anon, 'assessmentPairs/a1'), {
+  pairSecret: 'a'.repeat(48), postScore: 9, postTotal: 10, scoreDelta: 7,
+  improved: true, completedMs: Date.now(), status: 'completed',
+  updatedAt: serverTimestamp() }));
+
 
 console.log(`All ${n} adversarial rules assertions passed.`);
 await testEnv.cleanup();

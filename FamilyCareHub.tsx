@@ -11,6 +11,7 @@ import {
  setDoc,
  updateDoc,
  where,
+ writeBatch,
 } from 'firebase/firestore';
 import { db, configured } from './firebase';
 import { useAuth } from './authContext';
@@ -48,8 +49,11 @@ function todayKey(): string {
  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-function generateSixDigitCode(): string {
- return String(Math.floor(100000 + Math.random() * 900000));
+function generateInviteCode(): string {
+ // 8 digits from a CSPRNG: the code is the only secret gating the link.
+ const buf = new Uint32Array(1);
+ crypto.getRandomValues(buf);
+ return String(10000000 + (buf[0] % 90000000));
 }
 
 export default function FamilyCareHub() {
@@ -154,7 +158,7 @@ export default function FamilyCareHub() {
  setErrMsg('');
  setStatusMsg('');
  try {
- const code = generateSixDigitCode();
+ const code = generateInviteCode();
  await setDoc(doc(db, 'family_link_invites', code), {
  code,
  patientUid: user.uid,
@@ -180,9 +184,9 @@ export default function FamilyCareHub() {
  const handleClaimInvite = async (e: FormEvent) => {
  e.preventDefault();
  if (!user?.uid || !db) return;
- const clean = claimCode.replace(/\D/g, '').slice(0, 6);
- if (clean.length !== 6) {
- setErrMsg(isAr ? 'أدخل كود الربط المكوّن من 6 أرقام.': 'Enter the 6-digit link code.');
+ const clean = claimCode.replace(/\D/g, '').slice(0, 8);
+ if (clean.length !== 8) {
+ setErrMsg(isAr ? 'أدخل كود الربط المكوّن من 8 أرقام.': 'Enter the 8-digit link code.');
  return;
  }
  setClaimBusy(true);
@@ -205,7 +209,10 @@ export default function FamilyCareHub() {
  return;
  }
  const linkId = `${user.uid}_${inv.patientUid}`;
- await setDoc(doc(db, 'family_links', linkId), {
+ // Link creation + invite consumption in ONE batch: rules require the
+ // live invite for the link and only allow deleting it with the link.
+ const batch = writeBatch(db);
+ batch.set(doc(db, 'family_links', linkId), {
  caregiverUid: user.uid,
  caregiverName: user.displayName || user.email?.split('@')[0] || 'المتابع',
  patientUid: inv.patientUid,
@@ -213,10 +220,12 @@ export default function FamilyCareHub() {
  patientEmail: inv.patientEmail || '',
  relation: relationLabel.trim() || 'فرد من العائلة',
  allowRemoteEdit: Boolean(inv.allowRemoteEdit),
+ inviteCode: clean,
  createdAtIso: new Date().toISOString(),
  createdAt: serverTimestamp(),
  });
- await deleteDoc(inviteRef).catch(() => {});
+ batch.delete(inviteRef);
+ await batch.commit();
  setSelectedLinkId(linkId);
  setClaimCode('');
  setStatusMsg(
@@ -379,7 +388,7 @@ export default function FamilyCareHub() {
  {/* Link a New Family Member via 6-Digit Code */}
  <form className="card stack"onSubmit={handleClaimInvite} style={{ gap: '10px'}}>
  <h2 style={{ margin: 0, fontSize: '1.08rem'}}>
- {isAr ? 'ربط حساب فرد جديد من الأسرة بكود (6 أرقام)': 'Link a Family Member with 6-Digit Code'}
+ {isAr ? 'ربط حساب فرد جديد من الأسرة بكود (8 أرقام)': 'Link a Family Member with 6-Digit Code'}
  </h2>
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px'}}>
  <div>
@@ -389,7 +398,7 @@ export default function FamilyCareHub() {
  <input
  className="input"
  inputMode="numeric"
- maxLength={6}
+ maxLength={8}
  placeholder="123456"
  value={claimCode}
  onChange={(e) => setClaimCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
@@ -583,7 +592,7 @@ export default function FamilyCareHub() {
  </span>
  </label>
  <button type="button"className="btn"onClick={handleGenerateInvite} disabled={inviteBusy}>
- {inviteBusy ? (isAr ? 'جاري التوليد...': 'Generating...') : isAr ? 'توليد كود ربط عائلي (6 أرقام)': 'Generate 6-Digit Link Code'}
+ {inviteBusy ? (isAr ? 'جاري التوليد...': 'Generating...') : isAr ? 'توليد كود ربط عائلي (8 أرقام)': 'Generate 8-Digit Link Code'}
  </button>
 
  {generatedCode && (

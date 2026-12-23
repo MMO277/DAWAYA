@@ -209,7 +209,7 @@ export default function HealthProfile() {
  });
  };
 
- const passportUrl = buildPassportUrl(effectiveUid, profile, savedPin);
+ const passportUrl = buildPassportUrl(effectiveUid, profile, savedPin || (passportShare && passportShare.expiresAt > Date.now() ? 'protected' : ''));
 
  useEffect(() => {
  let active = true;
@@ -314,7 +314,7 @@ export default function HealthProfile() {
  }
  };
 
- const passportIsActive = Boolean(passportShare && passportShare.pin && passportShare.expiresAt > 0 && Date.now() < passportShare.expiresAt);
+ const passportIsActive = Boolean(passportShare && passportShare.expiresAt > 0 && Date.now() < passportShare.expiresAt);
  const passportRemaining = passportShare ? Math.max(0, Math.round((passportShare.expiresAt - Date.now()) / 60000)) : 0;
 
  // Personal info edit state

@@ -625,7 +625,6 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  o.id === orderId
  ? {
  ...o,
- chat: [],
  chatClearedAt: now,
  }
  : o
