@@ -89,7 +89,10 @@ export function isAllowedOrigin(origin, env = {}) {
   return false;
 }
 const JWK_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
-const PHARMACY_ROLES = new Set(['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'employee', 'pharmacy_employee']);
+// Batch D matrix: accepting/deciding an order is
+// owner/manager/pharmacist only — employee is view/progress only.
+// active === false on roles/{uid} is revocation (ownerUid included).
+const DECIDE_ROLES = new Set(['pharmacy_owner', 'pharmacy_manager', 'pharmacist']);
 const MAX_LINES = 60, MAX_BODY = 16384, LEDGER_CAP = 60;
 let jwksCache = { at: 0, keys: null };
 let jwksInFlight = null;
@@ -564,7 +567,9 @@ export async function verifyIdToken(idToken, projectId, fetchFn = fetch, nowSec 
       { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
     const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64uBytes(parts[2]),
       new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
-    return ok ? { uid: payload.sub, authTime: Number(payload.auth_time || 0) } : null;
+    return ok ? { uid: payload.sub, authTime: Number(payload.auth_time || 0),
+      email: typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '',
+      emailVerified: payload.email_verified === true } : null;
   } catch { return null; }
 }
 /** Optional revocation check; only when a web API key binding exists. */
@@ -795,11 +800,30 @@ export async function handleAccept(context, fetchFn = fetch) {
         `commercePharmacies/${encodeURIComponent(pharmacyId)}`,
       ]);
       const role = decodeFields(roleDoc?.fields);
-      let authorized = PHARMACY_ROLES.has(String(role.role || '')) && String(role.pharmacyId || '') === pharmacyId;
-      if (!authorized) {
+      const revoked = role.active === false;
+      let authorized = !revoked
+        && DECIDE_ROLES.has(String(role.role || ''))
+        && String(role.pharmacyId || '') === pharmacyId;
+      if (!authorized && !revoked) {
         const ownerDocs = await fsBatchGet([`pharmacies/${encodeURIComponent(pharmacyId)}`, `partners/${encodeURIComponent(pharmacyId)}`]);
         authorized = ownerDocs.some((d) => String(decodeFields(d?.fields).ownerUid || '') === claims.uid);
       }
+        // Verified-email staff binding (commerceStaffRoles/{email}),
+        // explicit role only — same contract as firestore.rules
+        // staffBindingRoleIn. A roles/{uid} pharmacy binding to a
+        // different pharmacy blocks it.
+        if (!authorized && !revoked && claims.emailVerified && claims.email
+            && !(['pharmacy_owner', 'pharmacy_manager', 'pharmacist',
+                  'employee', 'pharmacy_employee'].includes(String(role.role || ''))
+                 && String(role.pharmacyId || '') !== pharmacyId)) {
+          const staffDoc = await fsGet(
+            `commerceStaffRoles/${encodeURIComponent(claims.email)}`);
+          const staff = decodeFields(staffDoc?.fields);
+          authorized = staff.active !== false
+            && DECIDE_ROLES.has(String(staff.role || ''))
+            && String(staff.pharmacyId || '') === pharmacyId
+            && (!staff.uid || String(staff.uid) === claims.uid);
+        }
       if (!authorized) throw err('FORBIDDEN', 403, 'مش مسموح تقبل طلبات الصيدلية دي.');
       const now = Date.now();
       const plan = planTrustedAcceptance({

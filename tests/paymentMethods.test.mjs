@@ -212,6 +212,7 @@ test('handler: identifier only to own patient; transfer confirm pharmacy-only, c
     'commerceOrders/o-pay': { ...transferOrder(), courierUid: 'courier1' },
     'commercePharmacyPaymentPrivate/ph1': privatePayment,
     'roles/pharm1': { role: 'pharmacist', pharmacyId: 'ph1' },
+    'roles/mgr1': { role: 'pharmacy_manager', pharmacyId: 'ph1' },
     'roles/pharm2': { role: 'pharmacist', pharmacyId: 'ph2' },
     'roles/admin1': { role: 'admin' },
     'roles/owner1': { role: 'owner' },
@@ -259,8 +260,9 @@ test('handler: identifier only to own patient; transfer confirm pharmacy-only, c
   assert.equal(tampered.status, 400);
   assert.equal(commits.length, 1);
 
-  // Confirm: patient, other pharmacy, admin, owner, other courier denied.
-  for (const uid of ['pat1', 'pharm2', 'admin1', 'owner1', 'courier2']) {
+  // Confirm: patient, pharmacist (Batch D: owner/manager only), other
+  // pharmacy, admin, owner, other courier denied.
+  for (const uid of ['pat1', 'pharm1', 'pharm2', 'admin1', 'owner1', 'courier2']) {
     const r = await call('payment-confirm', uid, {});
     assert.equal(r.status, 403, uid);
   }
@@ -268,7 +270,7 @@ test('handler: identifier only to own patient; transfer confirm pharmacy-only, c
   const courierTransfer = await call('payment-confirm', 'courier1', {});
   assert.equal(courierTransfer.status, 403);
   assert.equal(courierTransfer.data.identifier, undefined);
-  const pharmConfirmed = await call('payment-confirm', 'pharm1', {});
+  const pharmConfirmed = await call('payment-confirm', 'mgr1', {});
   assert.equal(pharmConfirmed.status, 200);
   assert.equal(pharmConfirmed.data.paymentStatus, 'receipt_confirmed');
 
