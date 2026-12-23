@@ -1,7 +1,7 @@
 /**
  * Stock restorations are server-owned now (2026-12-18 order flows):
  * customer decline and pharmacy cancel restore through their trusted
- * endpoints, courier-recorded returns restock through /api/stock-return,
+ * endpoints, courier-recorded returns restock through /api/orders/:id/courier-return,
  * and the pharmacy return endpoint confirms/restocks exactly once — all
  * stamped atomically with the inventory write by the service account.
  *

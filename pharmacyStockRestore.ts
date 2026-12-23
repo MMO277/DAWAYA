@@ -6,8 +6,9 @@
  * units back: usePharmacyStockCatchUp executes it inside updateState,
  * revalidating against the *previous* state in the updater, so an order
  * already stamped by the server endpoint (or another render) is never
- * restored twice. The Cloudflare endpoint (functions/api/stock-return.js)
- * mirrors these semantics server-side with updateTime preconditions.
+ * restored twice. The trusted order-flow endpoints mirror these semantics
+ * server-side with updateTime preconditions; the legacy
+ * /api/stock-return endpoint is retired (410).
  *
  * Semantics mirror planPharmacyOrderAcceptance, because restoration must
  * invert exactly what acceptance deducted:

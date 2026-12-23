@@ -17,6 +17,7 @@ import {
  isValidEgyptianMobile,
  RetailUnit,
  submitCommerceOrder,
+ submitRxThread,
  saveOrderContact,
  saveCustomerDeliveryToAccount,
  getOrderContact,
@@ -40,7 +41,6 @@ import {
  PAYMENT_STATUS_LABELS,
  PaymentMethod,
  enabledPaymentMethods,
- initialOrderPayment,
  orderPaymentOf,
 } from './paymentMethods';
 import { requestNotificationPermission } from './dawayaNotifications';
@@ -269,6 +269,9 @@ export default function DawayaUnifiedCommerceHub() {
  const userVillage = (userHealthProfile.districtVillage || '').toLowerCase().trim();
 
  for (const p of state.pharmacies) {
+ // Approved only: the trusted creation endpoint rejects orders/Rx to a
+ // pharmacy that is not verified+active, so never offer one here.
+ if (p.verificationStatus !== 'verified' || p.partnershipStatus !== 'active' || p.operatingStatus === 'closed') continue;
  const cityLower = (p.city || '').toLowerCase();
  const inUserArea = Boolean(
  (userCity && cityLower.includes(userCity)) ||
@@ -439,73 +442,46 @@ export default function DawayaUnifiedCommerceHub() {
  }
  if (cartSummary.rows.some((r) => r.calc.priceUnavailable)) { setOrderError('فيه صنف سعره مش متاح في الموسوعة. مش هنرسل طلب بسعر تخميني.'); return; }
  if (!canCheckout || !selectedPh) return;
- const newOrderId = `DW-${Date.now().toString(36).toUpperCase()}-${(user?.uid || '').slice(0, 5)}`;
  const patientName = user?.displayName || user?.email?.split('@')[0] || 'عميل دوايا';
-
  const contact = {
  patientUid: user?.uid || '',
  pharmacyId: selectedPh.id,
  phone: state.customerPhone.trim(),
  address: state.customerAddress.trim(),
  };
-
- const newOrder: DawayaCommerceOrder = {
- id: newOrderId,
- patientName,
- patientUid: user?.uid,
- pharmacyId: selectedPh.id,
- pharmacyName: selectedPh.name,
- courierId: '',
- items: cartSummary.rows.map((r) => ({
- medId: r.medId,
- medName: r.medName,
- unit: r.unit,
- qty: r.qty,
- unitPrice: r.unitPrice,
- returnedQty: 0,
- })),
- subtotal: cartSummary.subtotal,
- discount: cartSummary.discount,
- deliveryFee: cartSummary.deliveryFee,
- total: cartSummary.grandTotal,
- collectedCash: cartSummary.grandTotal,
- payment: initialOrderPayment(chosenPaymentMethod),
- status: 'pending',
- deducted: false,
- locationRevealed: false,
- returnNote: '',
- time: 'الآن',
- createdAt: Date.now(),
- updatedAt: Date.now(),
- chat: [
- {
- sender: 'patient',
- text: `تم إرسال الطلب من العربة بإجمالي ${cartSummary.grandTotal} ج.م — الدفع: ${PAYMENT_METHOD_LABELS[chosenPaymentMethod]}. سيظهر العنوان ورقم الموبايل تلقائيًا عند موافقة الصيدلية.`,
- time: 'الآن',
- },
- ],
- };
-
  setOrderError('');
  setSubmittingOrder(true);
-
+ // Trusted creation only: the server validates the medicines,
+ // quantities, approved pharmacy and promo code, and prices the order
+ // itself. The cart totals above are a preview; the stored order (and
+ // any discount) is exactly what the server returns. A rejected promo
+ // or unapproved pharmacy fails here with the server's reason and no
+ // order is shown as sent.
+ let serverOrder: DawayaCommerceOrder;
+ try {
+ serverOrder = await submitCommerceOrder({
+ pharmacyId: selectedPh.id,
+ items: cartSummary.rows.map((r) => ({ medId: r.medId, unit: r.unit, qty: r.qty })),
+ paymentMethod: chosenPaymentMethod,
+ promoCode: cartSummary.promo?.code || appliedCode || undefined,
+ patientName,
+ });
+ } catch (e) {
+ setSubmittingOrder(false);
+ setOrderError(e instanceof Error && e.message ? e.message : 'تعذر إرسال الطلب، حاول تاني');
+ return;
+ }
+ const newOrderId = serverOrder.id;
  const localOrder: DawayaCommerceOrder = {
- ...newOrder,
+ ...serverOrder,
+ courierId: serverOrder.courierId || '',
+ deducted: serverOrder.deducted ?? false,
+ locationRevealed: serverOrder.locationRevealed ?? false,
  savedPhone: contact.phone,
  savedAddress: contact.address,
  };
-
  // Order first, contact second: the rules bind the contact document to
- // a real order owned by this patient, so saving contact first is
- // refused and the phone/address would be lost. The order document
- // itself never carries them (stripped at the write choke point).
- try {
- await submitCommerceOrder(newOrder);
- } catch {
- setSubmittingOrder(false);
- setOrderError('تعذر إرسال الطلب، حاول تاني');
- return;
- }
+ // a real order owned by this patient.
  let contactSaved = false;
  try {
  await saveOrderContact(newOrderId, contact);
@@ -516,29 +492,17 @@ export default function DawayaUnifiedCommerceHub() {
  if (user?.uid) {
  void saveCustomerDeliveryToAccount(user.uid, contact.phone, contact.address);
  }
-
- updateState((prev) => {
- const updatedPromos = cartSummary.promo
- ? prev.promoCodes.map((p) =>
- p.code === cartSummary.promo!.code ? { ...p, usedCount: p.usedCount + 1 } : p
- )
- : prev.promoCodes;
-
- return {
+ updateState((prev) => ({
  ...prev,
  cart: [],
- promoCodes: updatedPromos,
- orders: [localOrder, ...prev.orders],
+ orders: [localOrder, ...prev.orders.filter((o) => o.id !== newOrderId)],
  orderContacts: { ...(prev.orderContacts || {}), [newOrderId]: contact },
- };
- });
+ }));
  setSubmittingOrder(false);
  setAppliedCode('');
  setPromoInput('');
  setActiveTab('orders');
- notify(`تم تأكيد الشراء وإرسال الطلب ${newOrderId} بنجاح`);
- // The one moment the permission request makes sense: the customer just placed an
- // order and wants to hear when the pharmacy answers. Never on first load.
+ notify(`تم تأكيد الشراء وإرسال الطلب ${newOrderId} بنجاح${serverOrder.prescriptionReviewRequired ? ' — فيه أصناف محتاجة مراجعة روشتة من الصيدلية قبل التجهيز' : ''}`);
  void requestNotificationPermission();
  if (!contactSaved) {
  notify('الطلب وصل للصيدلية، لكن رقمك وعنوانك لسه ما اتحفظوش في مستند التواصل — ابعتهم في شات الطلب عشان التوصيل ما يتعطلش.');
@@ -1186,12 +1150,8 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  notify('كود الخصم غير صالح');
  return;
  }
- if (match.usedCount >= match.maxUsesPerUser) {
- notify(`انتهى الحد الأقصى لاستخدام الكود ${code}`);
- return;
- }
  setAppliedCode(match.code);
- notify(`تم تفعيل الكود ${match.code} بخصم ${match.discountPct}%`);
+ notify(`الكود ${match.code} خصمه ${match.discountPct}% — هيتأكد ويتطبق على السيرفر وقت إرسال الطلب`);
  }}
  style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer'}}
  >
@@ -2043,7 +2003,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  const chosenPharmacy =
  availablePharmacies.find((p) => p.id === (rxTargetPharmacyId || state.selectedPharmacyId)) || null;
 
- const handleStartNewRxThread = () => {
+ const handleStartNewRxThread = async () => {
  if (!user) {
  notify('يرجى تسجيل الدخول أولاً لإرسال الروشتة للصيدلية ومتابعة الرد.');
  openAuthModal('login');
@@ -2063,37 +2023,25 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  .filter((t) => t.patientUid === myUid && t.pharmacyId === chosenPharmacy.id)
  .flatMap((t) => t.messages || []);
  if (!guardSpam(`rx-new:${chosenPharmacy.id}`, samePharmacyMsgs)) return;
- const newId = `RX-${Date.now().toString().slice(-6)}`;
- const nowTs = Date.now();
+ // Trusted creation only (approved pharmacy, bounded message/image);
+ // success is shown only after the server stores the thread.
+ let thread;
+ try {
+ thread = await submitRxThread({
+ pharmacyId: chosenPharmacy.id,
+ patientName: user?.displayName || user?.email?.split('@')[0] || 'مريض دوايا',
+ text: txt || undefined,
+ imageDataUrl: rxUploadPreview || undefined,
+ });
+ } catch (e) {
+ notify(e instanceof Error && e.message ? e.message : 'تعذر إرسال الروشتة، حاول تاني');
+ return;
+ }
  updateState((prev) => ({
  ...prev,
- rxThreads: [
- {
- id: newId,
- patientUid: user?.uid || 'guest_patient',
- patientName: user?.displayName || user?.email?.split('@')[0] || 'مريض دوايا',
- pharmacyId: chosenPharmacy.id,
- pharmacyName: chosenPharmacy.name,
- chainId: chosenPharmacy.chainId,
- prescriptionImageUrl: rxUploadPreview || undefined,
- status: 'waiting_pharmacist',
- createdAt: nowTs,
- updatedAt: nowTs,
- items: [],
- messages: [
- {
- sender: 'patient',
- text: txt || 'تم إرسال صورة الروشتة للتسعير والتأكد من التوفر.',
- time: 'الآن',
- sentAt: nowTs,
- imageDataUrl: rxUploadPreview || undefined,
- },
- ],
- },
- ...prev.rxThreads,
- ],
+ rxThreads: [thread, ...prev.rxThreads.filter((t) => t.id !== thread.id)],
  }));
- setRxSelectedThreadId(newId);
+ setRxSelectedThreadId(thread.id);
  setRxChatDraft('');
  setRxUploadPreview('');
  notify(`تم إرسال الروشتة مباشرة إلى ${chosenPharmacy.name}`);
@@ -2187,7 +2135,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  />
  <button
  type="button"
- onClick={handleStartNewRxThread}
+ onClick={() => void handleStartNewRxThread()}
  style={{ background: '#0F7659', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontSize: '0.84rem', fontWeight: 800, cursor: 'pointer'}}
  >
  إرسال للصيدلية

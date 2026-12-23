@@ -64,7 +64,7 @@ export interface AcceptanceLineDecision {
   alternativeMedId?: string;
   alternativeName?: string;
   /** Catalogue snapshot from the picker; server re-validates on trusted path. */
-  alternative?: { medId: string; name: string; unitPrice: number };
+  alternative?: { medId: string; name: string; unitPrice: number; ingredient?: string; form?: string; route?: string; strength?: string };
 }
 
 /** The lines exactly as the pharmacist saw them when tapping accept. */
@@ -220,8 +220,10 @@ export function planPharmacyOrderAcceptance(args: {
     if (availability === 'alternative') {
       const alternativeMedId = String(decision?.alternativeMedId || decision?.alternative?.medId || '').trim();
       const snap = decision?.alternative;
-      if (!alternativeMedId || !snap || String(snap.medId) !== alternativeMedId
-          || !String(snap.name || '').trim() || !(Number(snap.unitPrice) >= 0)) {
+      if (!alternativeMedId || alternativeMedId === medId || !snap || String(snap.medId) !== alternativeMedId
+          || !String(snap.name || '').trim() || !(Number(snap.unitPrice) >= 0)
+          || !String(snap.ingredient || '').trim() || !String(snap.form || '').trim()
+          || !String(snap.route || '').trim() || !String(snap.strength || '').trim()) {
         throw new OrderAcceptanceError(
           'alternative-med-id-required',
           'البديل لازم يختار من الموسوعة، الاسم الحر لوحده ما ينفعش. اختار البديل من البحث الأول.',
@@ -232,6 +234,8 @@ export function planPharmacyOrderAcceptance(args: {
         name: String(snap.name).trim(),
         unitPrice: round2(Number(snap.unitPrice)),
         qty, unit, deducted: false,
+        ingredient: String(snap.ingredient), form: String(snap.form),
+        route: String(snap.route), strength: String(snap.strength),
       };
       next.alternativeName = next.alternative.name;
     } else {

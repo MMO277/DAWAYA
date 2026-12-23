@@ -135,8 +135,9 @@ await no(getDoc(doc(staffB, 'commerceRxThreads/rx-1')));
 await no(getDoc(doc(anon, 'commerceOrders/o-pending')));
 await no(updateDoc(doc(staffB, 'commerceOrders/o-pending'), { status: 'seen' }));
 
-// Patient cannot forge server fields / discount / identity at create.
-await ok(setDoc(doc(patientA, 'commerceOrders/o-new'), order()));
+// Order creation is server-only (POST /api/orders): even a well-formed
+// patient order cannot be created directly from a client.
+await no(setDoc(doc(patientA, 'commerceOrders/o-new'), order()));
 for (const forge of [
   { deducted: true }, { stockDeductedAt: 1 }, { acceptedVia: 'x' },
   { customerApproval: 'approved' }, { courierUid: 'courier-x' },
@@ -201,9 +202,9 @@ await no(updateDoc(doc(staffA, 'commercePharmacies/pharm-a'),
   { paymentMethods: { cash: true, card: true } }));
 // Order create: enabled transfer with identifier on file is allowed;
 // disabled method, forged confirmed status and identifier fields are not.
-await ok(setDoc(doc(patientA, 'commerceOrders/o-pay-vodafone'),
+await no(setDoc(doc(patientA, 'commerceOrders/o-pay-vodafone'),
   order({ payment: { method: 'vodafone_cash', status: 'awaiting_transfer' } })));
-await ok(setDoc(doc(patientA, 'commerceOrders/o-pay-cash'),
+await no(setDoc(doc(patientA, 'commerceOrders/o-pay-cash'),
   order({ payment: { method: 'cash', status: 'due_on_delivery' } })));
 await no(setDoc(doc(patientA, 'commerceOrders/o-pay-instapay-off'),
   order({ payment: { method: 'instapay', status: 'awaiting_transfer' } })));
