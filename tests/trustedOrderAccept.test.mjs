@@ -182,6 +182,13 @@ async function handlerSetup({ role, commitStatuses = [200], orderStatus = 'pendi
       const status = commitStatuses[Math.min(commitIdx++, commitStatuses.length - 1)];
       return { ok: status === 200, status, json: async () => ({}) };
     }
+    if (u.endsWith(':batchGet')) {
+      const documents = JSON.parse(opts.body).documents;
+      return { ok: true, status: 200, json: async () => documents.map((name) => {
+        const path = name.split('/documents/')[1];
+        return docs[path] ? { found: docs[path] } : { missing: name };
+      }) };
+    }
     const path = decodeURIComponent(u.split('/documents/')[1] || '');
     if (docs[path]) return { ok: true, status: 200, json: async () => docs[path] };
     return { ok: false, status: 404, json: async () => ({}) };
@@ -216,7 +223,7 @@ test('handler: commit conflict retries with fresh plan, then succeeds once', asy
   assert.equal(calls.commits.length, 2);
 });
 test('handler: persistent conflict -> 409, no success claimed (atomic rollback)', async () => {
-  const { context, fetchFn } = await handlerSetup({ role: { role: 'pharmacy_owner', pharmacyId: 'ph1' }, commitStatuses: [409, 409, 409] });
+  const { context, fetchFn } = await handlerSetup({ role: { role: 'pharmacy_owner', pharmacyId: 'ph1' }, commitStatuses: [409, 409, 409, 409, 409, 409] });
   const resp = await handleAccept(context, fetchFn);
   assert.equal(resp.status, 409);
 });
