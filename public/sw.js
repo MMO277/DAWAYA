@@ -1,10 +1,10 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v70). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v71). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v70';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v70';
-const DATA_CACHE = CACHE_PREFIX + 'data-v70';
-const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v70';
+const STATIC_CACHE = CACHE_PREFIX + 'static-v71';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v71';
+const DATA_CACHE = CACHE_PREFIX + 'data-v71';
+const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v71';
 const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE]; // medicine images + old offline cache are deleted on activate
 
 const DATA_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours before background refresh of large /data/*.json
@@ -45,7 +45,10 @@ function isPrivatePath(pathname) {
  */
 async function unredirect(res) {
   if (!res || !res.redirected) return res;
-  return new Response(await res.clone().text(), { status: 200, headers: res.headers });
+  const headers = new Headers(res.headers);
+  headers.delete('content-length');
+  headers.delete('content-encoding');
+  return new Response(await res.clone().text(), { status: 200, headers });
 }
 
 function isCacheablePublicHtml(res) {
@@ -77,7 +80,7 @@ async function revalidateShell() {
       new Request('./', { cache: 'no-store' }),
       NAV_TIMEOUT_MS
     );
-    if (!res || res.status !== 200 || res.type !== 'basic') return;
+    if (!isCacheablePublicHtml(res)) return;
     const cache = await caches.open(SHELL_CACHE);
     const cached = await cache.match('./');
     const freshText = await res.clone().text();
@@ -324,7 +327,11 @@ self.addEventListener('fetch', (event) => {
                   new Request(req.url, { cache: 'no-store', credentials: 'same-origin' }),
                   NAV_TIMEOUT_MS
                 );
-                if (isCacheablePublicHtml(fresh) && !privateRoute) {
+                if (fresh && fresh.status === 404 && exactCached) {
+                  // Route/medicine deleted since it was cached: evict the stale
+                  // exact-URL entry so the next visit gets the real 404.
+                  await cache.delete(req.url);
+                } else if (isCacheablePublicHtml(fresh) && !privateRoute) {
                   if (isHome) {
                     const freshText = await fresh.clone().text();
                     const cachedText = cachedShell ? await cachedShell.clone().text() : '';

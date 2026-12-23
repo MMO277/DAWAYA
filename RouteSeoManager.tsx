@@ -71,12 +71,18 @@ export default function RouteSeoManager() {
 
     const html = document.documentElement;
     if (html.dataset.ssr === 'medicine'&& html.dataset.ssrPath === pathname) return;
+    if (html.dataset.ssr === 'notfound' && html.dataset.ssrPath === pathname) {
+      // Server already answered a real 404 with its own title; do not
+      // overwrite it with a slug-derived medicine title.
+      upsertMeta('meta[name="robots"]', 'name', 'robots', 'noindex, follow');
+      return;
+    }
 
     if (pathname.startsWith('/medicine/')) {
       const slug = decodeURIComponent(pathname.slice('/medicine/'.length)).replace(/-/g, ' ');
       applyMeta(
-        `سعر وبدائل ${slug} في مصر | داويا`,
-        `تعرف على السعر المحدث، المادة الفعالة، البدائل المتوفرة، دواعي الاستعمال، والتحذيرات لدواء ${slug} في مصر عبر منصة داويا.`,
+        `سعر وبدائل ${slug} في مصر | دوايا`,
+        `تعرف على السعر المحدث، المادة الفعالة، البدائل المتوفرة، دواعي الاستعمال، والتحذيرات لدواء ${slug} في مصر عبر منصة دوايا.`,
         canonicalUrl,
       );
       // No search-index download for a title: the SSR page already carries
@@ -92,8 +98,8 @@ export default function RouteSeoManager() {
       // Real 404 (the server answers 404 too): own title, noindex, and no
       // home-page metadata pretending this URL is the home page.
       applyMeta(
-        'الصفحة غير موجودة (404) | داويا',
-        'هذه الصفحة غير موجودة على منصة داويا. ابحث في دليل الأدوية والأسعار أو ارجع للصفحة الرئيسية.',
+        'الصفحة غير موجودة (404) | دوايا',
+        'هذه الصفحة غير موجودة على منصة دوايا. ابحث في دليل الأدوية والأسعار أو ارجع للصفحة الرئيسية.',
         canonicalUrl,
       );
       upsertMeta('meta[name="robots"]', 'name', 'robots', 'noindex, follow');

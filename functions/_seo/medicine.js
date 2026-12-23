@@ -16,6 +16,8 @@ const SHARD_SIZE = 250;
 const SHARD_CACHE_LIMIT = 24;
 const shardCache = new Map();
 const shardPending = new Map();
+const shardNegative = new Map(); // key -> expiry; bogus ids must not refetch per request
+const NEGATIVE_TTL_MS = 60 * 1000;
 
 const AR_MONTHS = [
   'يناير',
@@ -45,20 +47,23 @@ export function isMedicineId(id) {
 
 async function readShard(env, origin, key) {
   if (shardCache.has(key)) return shardCache.get(key);
+  if ((shardNegative.get(key) || 0) > Date.now()) return null;
   if (shardPending.has(key)) return shardPending.get(key);
 
   const task = (async () => {
     try {
       const response = await env.ASSETS.fetch(new URL(`/data/ssr/med-${key}.json`, origin));
-      if (!response.ok) return null;
+      if (!response.ok) { if (key !== '0') shardNegative.set(key, Date.now() + NEGATIVE_TTL_MS); return null; }
       const entries = await response.json();
       const byId = new Map(entries.map((entry) => [entry.i, entry]));
       if (shardCache.size >= SHARD_CACHE_LIMIT) {
         shardCache.delete(shardCache.keys().next().value);
       }
+      shardNegative.delete(key);
       shardCache.set(key, byId);
       return byId;
     } catch {
+      if (key !== '0') shardNegative.set(key, Date.now() + NEGATIVE_TTL_MS);
       return null;
     } finally {
       shardPending.delete(key);

@@ -8299,5 +8299,5 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; flex: n
     flex: 0 1 auto !important; min-width: 0 !important;
   }
   .capsule-signin-btn .signin-label { display: none !important; }
-  .capsule-signin-btn { padding-inline: 8px !important; }
+  .capsule-signin-btn { padding-inline: 8px !important; min-width: 40px !important; min-height: 40px !important; justify-content: center !important; }
 }

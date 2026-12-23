@@ -1,14 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { planOrderCreate } from '../functions/_orderCreateCore.js';
+import { planOrderCreate, createIpRateLimitFromEnv } from '../functions/_orderCreateCore.js';
 import { findMedicine } from '../functions/_seo/medicine.js';
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
-test('SW v70: never precaches/fetches redirected .html shell URLs', () => {
+test('SW v71: never precaches/fetches redirected .html shell URLs', () => {
   const sw = read('../public/sw.js');
-  assert.ok(sw.includes('static-v70'));
+  assert.ok(sw.includes('static-v71'));
   assert.ok(!sw.includes("'./index.html'"), 'redirected shell URL must not be cached');
   assert.ok(!sw.includes("'./offline.html'"), 'redirected offline URL must not be cached');
   assert.ok(sw.includes("const OFFLINE_URL = './offline';"));
@@ -57,4 +57,22 @@ test('header fits small phones: sign-in label hidden <=480px', () => {
   const block = css.slice(css.lastIndexOf('@media (max-width: 480px)'));
   assert.ok(block.includes('.capsule-signin-btn .signin-label'));
   assert.ok(block.includes('dawaya-en-word'));
+});
+
+test('retest fixes: stale sales cache, SW edges, staging-only rate override', () => {
+  const store = read('../dawayaCommerceStore.ts');
+  assert.ok(!store.includes('...(parsed.salesSettings || {})'), 'stale acceptingOrders must not resurrect');
+  const sw = read('../public/sw.js');
+  assert.ok(sw.includes("headers.delete('content-length')"));
+  assert.ok(sw.includes('fresh.status === 404 && exactCached'), 'deleted route evicted from SW cache');
+  assert.ok(sw.includes('if (!isCacheablePublicHtml(res)) return;'), 'revalidateShell rejects redirected');
+  const css = read('../styles.css');
+  assert.ok(css.slice(css.lastIndexOf('@media (max-width: 480px)')).includes('min-width: 40px'));
+  // Production ignores the override; staging honours bounded values only.
+  assert.equal(createIpRateLimitFromEnv({ CREATE_RATE_LIMIT_IP_PER_MIN: '2000' }, 'dawaya-343f8'), 300);
+  assert.equal(createIpRateLimitFromEnv({ CREATE_RATE_LIMIT_IP_PER_MIN: '2000' }, 'dawaya-staging-962ea'), 2000);
+  for (const bad of ['', '0', '-5', '1.5', 'abc']) {
+    assert.equal(createIpRateLimitFromEnv({ CREATE_RATE_LIMIT_IP_PER_MIN: bad }, 'dawaya-staging-962ea'), 300);
+  }
+  assert.equal(createIpRateLimitFromEnv({ CREATE_RATE_LIMIT_IP_PER_MIN: '99999' }, 'dawaya-staging-962ea'), 10000);
 });
