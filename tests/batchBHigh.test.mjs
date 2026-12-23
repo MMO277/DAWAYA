@@ -30,7 +30,7 @@ test('legacy stock-return: 410, no stock movement path', async () => {
   assert.equal(resp.status, 410);
   assert.equal((await resp.json()).error, 'STOCK_RETURN_RETIRED');
   const src = readFileSync(new URL('../functions/api/stock-return.js', import.meta.url), 'utf8');
-  assert.ok(!src.includes('firestore.googleapis.com'), 'retired endpoint must not touch Firestore');
+  assert.ok(!/googleapis|fetch\s*\(|FIREBASE_/.test(src), 'retired endpoint must not touch Firestore');
 });
 
 /* ---------- 2. AI cache poisoning + anonymous bypass ---------- */
