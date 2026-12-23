@@ -91,7 +91,11 @@ const JWK_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@
 const PHARMACY_ROLES = new Set(['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'employee', 'pharmacy_employee']);
 const MAX_LINES = 60, MAX_BODY = 16384, LEDGER_CAP = 60;
 let jwksCache = { at: 0, keys: null };
+let jwksInFlight = null;
 let tokenCache = { token: '', expiresAt: 0, project: '' };
+let tokenInFlight = null;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+export const retryDelayMs = (attempt, random = Math.random) => Math.min(800, 40 * 2 ** attempt) + Math.floor(random() * 60);
 
 export class AcceptError extends Error {
   constructor(code, status, message) { super(message); this.code = code; this.status = status; }
@@ -507,11 +511,15 @@ const b64u = (bytes) => {
 async function loadJwks(fetchFn, force = false) {
   const now = Date.now();
   if (!force && jwksCache.keys && now - jwksCache.at < 3600e3) return jwksCache.keys;
-  const resp = await fetchFn(JWK_URL);
-  if (!resp.ok) throw err('AUTH_UNAVAILABLE', 503, 'خدمة التحقق مش متاحة دلوقتي.');
-  const keys = (await resp.json())?.keys || [];
-  jwksCache = { at: now, keys };
-  return keys;
+  if (jwksInFlight) return jwksInFlight;
+  jwksInFlight = (async () => {
+    const resp = await fetchFn(JWK_URL);
+    if (!resp.ok) throw err('AUTH_UNAVAILABLE', 503, 'خدمة التحقق مش متاحة دلوقتي.');
+    const keys = (await resp.json())?.keys || [];
+    jwksCache = { at: Date.now(), keys };
+    return keys;
+  })();
+  try { return await jwksInFlight; } finally { jwksInFlight = null; }
 }
 export async function verifyIdToken(idToken, projectId, fetchFn = fetch, nowSec = Math.floor(Date.now() / 1000)) {
   const parts = String(idToken || '').split('.');
@@ -557,7 +565,8 @@ async function checkNotRevoked(idToken, claims, env, fetchFn) {
 }
 
 /* ---------- unified catalogue prices (trusted server sources) ---------- */
-let catalogueCache = { at: 0, prices: null, entries: null, origin: '' };
+let catalogueCache = { at: 0, prices: null, entries: null, origin: '', overlayKey: '', finalPrices: null, finalEntries: null };
+let catalogueInFlight = null;
 export function parseCatalogueIndex(items) {
   const out = {};
   if (!Array.isArray(items)) return out;
@@ -595,36 +604,31 @@ export function applyPriceOverrides(prices, overrides) {
 async function loadCatalogue(context, fetchFn, fsGet) {
   const origin = new URL(context.request.url).origin;
   const now = Date.now();
-  let prices = catalogueCache.prices && catalogueCache.origin === origin && now - catalogueCache.at < 3600e3
-    ? catalogueCache.prices : null;
-  let entries = prices ? catalogueCache.entries : null;
-  if (!prices) {
-    const assetUrl = `${origin}/data/dawaya_medicines_search_index.json`;
-    let resp = null;
-    try {
-      resp = context.env?.ASSETS?.fetch ? await context.env.ASSETS.fetch(assetUrl) : await fetchFn(assetUrl);
-    } catch { resp = null; }
-    if (!resp?.ok)
-      throw err('PRICING_CATALOGUE_UNAVAILABLE', 503, 'السعر الموحّد مفعّل، وأسعار الموسوعة مش متاحة على الخادم دلوقتي. الطلب ما اتقبلش ومفيش حاجة اتخصمت.');
-    const index = await resp.json().catch(() => null);
-    prices = parseCatalogueIndex(index);
-    entries = parseCatalogueEntries(index);
-    if (!Object.keys(prices).length)
-      throw err('PRICING_CATALOGUE_UNAVAILABLE', 503, 'السعر الموحّد مفعّل، وأسعار الموسوعة مش متاحة على الخادم دلوقتي. الطلب ما اتقبلش ومفيش حاجة اتخصمت.');
-    catalogueCache = { at: now, prices, entries, origin };
+  if (!catalogueCache.prices || catalogueCache.origin !== origin || now - catalogueCache.at >= 3600e3) {
+    if (!catalogueInFlight) catalogueInFlight = (async () => {
+      const assetUrl = `${origin}/data/dawaya_medicines_search_index.json`;
+      let resp = null;
+      try { resp = context.env?.ASSETS?.fetch ? await context.env.ASSETS.fetch(assetUrl) : await fetchFn(assetUrl); } catch { resp = null; }
+      if (!resp?.ok) throw err('PRICING_CATALOGUE_UNAVAILABLE', 503, 'السعر الموحّد مفعّل، وأسعار الموسوعة مش متاحة على الخادم دلوقتي. الطلب ما اتقبلش ومفيش حاجة اتخصمت.');
+      const index = await resp.json().catch(() => null);
+      const prices = parseCatalogueIndex(index); const entries = parseCatalogueEntries(index);
+      if (!Object.keys(prices).length) throw err('PRICING_CATALOGUE_UNAVAILABLE', 503, 'السعر الموحّد مفعّل، وأسعار الموسوعة مش متاحة على الخادم دلوقتي. الطلب ما اتقبلش ومفيش حاجة اتخصمت.');
+      catalogueCache = { at: Date.now(), prices, entries, origin, overlayKey: '', finalPrices: null, finalEntries: null };
+    })();
+    try { await catalogueInFlight; } finally { catalogueInFlight = null; }
   }
-  // Live overrides overlay, read fresh per request (admin-written doc).
-  // Overrides are an optional overlay only; never let a read failure
-  // break catalogue pricing.
   const overrideDoc = await fsGet('medicines/dawaya-live-price-overrides').catch(() => null);
+  const overlayKey = overrideDoc ? String(overrideDoc.updateTime || JSON.stringify(overrideDoc.fields || {})) : '';
+  if (catalogueCache.finalPrices && catalogueCache.overlayKey === overlayKey)
+    return { prices: catalogueCache.finalPrices, entries: catalogueCache.finalEntries };
   const overrides = overrideDoc ? decodeFields(overrideDoc.fields).priceOverrides : null;
-  const finalPrices = applyPriceOverrides(prices, overrides);
-  const finalEntries = { ...(entries || {}) };
-  for (const [id, price] of Object.entries(finalPrices))
-    if (finalEntries[id]) finalEntries[id] = { ...finalEntries[id], price };
+  const finalPrices = applyPriceOverrides(catalogueCache.prices, overrides);
+  const finalEntries = { ...(catalogueCache.entries || {}) };
+  for (const [id, price] of Object.entries(finalPrices)) if (finalEntries[id]) finalEntries[id] = { ...finalEntries[id], price };
+  catalogueCache = { ...catalogueCache, overlayKey, finalPrices, finalEntries };
   return { prices: finalPrices, entries: finalEntries };
 }
-export const resetCatalogueCacheForTests = () => { catalogueCache = { at: 0, prices: null, entries: null, origin: '' }; };
+export const resetCatalogueCacheForTests = () => { catalogueCache = { at: 0, prices: null, entries: null, origin: '', overlayKey: '', finalPrices: null, finalEntries: null }; catalogueInFlight = null; };
 
 /* ---------- service account / Firestore REST ---------- */
 function pemBytes(pem) {
@@ -637,6 +641,11 @@ async function googleAccessToken(sa, fetchFn) {
   const nowSec = Math.floor(Date.now() / 1000);
   if (tokenCache.token && tokenCache.project === sa.project_id && tokenCache.email === sa.client_email && tokenCache.expiresAt - 60 > nowSec)
     return tokenCache.token;
+  if (tokenInFlight) return tokenInFlight;
+  tokenInFlight = mintGoogleAccessToken(sa, fetchFn, nowSec);
+  try { return await tokenInFlight; } finally { tokenInFlight = null; }
+}
+async function mintGoogleAccessToken(sa, fetchFn, nowSec) {
   const head = b64u(new TextEncoder().encode(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
   const claim = b64u(new TextEncoder().encode(JSON.stringify({
     iss: sa.client_email, scope: 'https://www.googleapis.com/auth/datastore',
@@ -709,15 +718,38 @@ export async function handleAccept(context, fetchFn = fetch) {
     const accessToken = await googleAccessToken(sa, fetchFn);
     const base = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
     const fsGet = async (path) => {
-      const resp = await fetchFn(`${base}/${path}`, { headers: { Authorization: `Bearer ${accessToken}` } });
-      if (resp.status === 404) return null;
-      if (!resp.ok) throw err('ACCEPT_UNAVAILABLE', 503, 'خدمة قبول الطلبات مش متاحة دلوقتي.');
-      return resp.json();
+      for (let attempt = 0; attempt < 4; attempt++) {
+        let resp;
+        try { resp = await fetchFn(`${base}/${path}`, { headers: { Authorization: `Bearer ${accessToken}` } }); }
+        catch { if (attempt === 3) break; await sleep(retryDelayMs(attempt)); continue; }
+        if (resp.status === 404) return null;
+        if (resp.ok) return resp.json();
+        if (![429, 500, 502, 503, 504].includes(resp.status) || attempt === 3) break;
+        await sleep(retryDelayMs(attempt));
+      }
+      throw err('ACCEPT_UNAVAILABLE', 503, 'خدمة قبول الطلبات مش متاحة دلوقتي.');
+    };
+    const fsBatchGet = async (paths) => {
+      // One HTTP round-trip for independent docs; falls back to parallel gets.
+      try {
+        const documents = paths.map((path) => `${base.replace('https://firestore.googleapis.com/v1/', '')}/${path}`);
+        for (let attempt = 0; attempt < 4; attempt++) {
+          const resp = await fetchFn(`${base}:batchGet`, { method: 'POST', headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ documents }) });
+          if (resp.ok) {
+            const rows = await resp.json();
+            const byName = new Map((Array.isArray(rows) ? rows : []).map((r) => [r.found?.name || r.missing, r.found || null]));
+            return documents.map((name) => byName.get(name) || null);
+          }
+          if (![429, 500, 502, 503, 504].includes(resp.status) || attempt === 3) break;
+          await sleep(retryDelayMs(attempt));
+        }
+      } catch {}
+      return Promise.all(paths.map((path) => fsGet(path)));
     };
     // Trusted pricing flags, read once per request with the service
     // account. Missing doc -> client code defaults (see header). A read
     // failure throws 503 via fsGet: fail closed, never guess pricing.
-    const configDoc = await fsGet('commerceConfig/global');
+    const [configDoc, firstOrderDoc] = await fsBatchGet(['commerceConfig/global', `commerceOrders/${encodeURIComponent(orderId)}`]);
     const pricing = resolvePricingConfig(configDoc ? decodeFields(configDoc.fields) : null);
     let catalogue = null;
     const needsCatalogue = pricing.unified
@@ -727,27 +759,25 @@ export async function handleAccept(context, fetchFn = fetch) {
       pricing.cataloguePrices = loaded.prices;
       catalogue = loaded.entries;
     }
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const orderDoc = await fsGet(`commerceOrders/${encodeURIComponent(orderId)}`);
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const orderDoc = attempt === 0 ? firstOrderDoc : await fsGet(`commerceOrders/${encodeURIComponent(orderId)}`);
       if (!orderDoc) throw err('FORBIDDEN', 403, 'مش مسموح تقبل الطلب ده.');
       const order = { id: orderId, ...decodeFields(orderDoc.fields) };
       const pharmacyId = String(order.pharmacyId || '');
       if (!pharmacyId) throw err('FORBIDDEN', 403, 'مش مسموح تقبل الطلب ده.');
       // Authorization from trusted data only. Admin/owner role alone: denied.
-      const roleDoc = await fsGet(`roles/${encodeURIComponent(claims.uid)}`);
+      const [roleDoc, privateDoc, publicDoc] = await fsBatchGet([
+        `roles/${encodeURIComponent(claims.uid)}`,
+        `commercePharmacyPrivate/${encodeURIComponent(pharmacyId)}`,
+        `commercePharmacies/${encodeURIComponent(pharmacyId)}`,
+      ]);
       const role = decodeFields(roleDoc?.fields);
       let authorized = PHARMACY_ROLES.has(String(role.role || '')) && String(role.pharmacyId || '') === pharmacyId;
       if (!authorized) {
-        for (const coll of ['pharmacies', 'partners']) {
-          const ownerDoc = await fsGet(`${coll}/${encodeURIComponent(pharmacyId)}`);
-          if (String(decodeFields(ownerDoc?.fields).ownerUid || '') === claims.uid) { authorized = true; break; }
-        }
+        const ownerDocs = await fsBatchGet([`pharmacies/${encodeURIComponent(pharmacyId)}`, `partners/${encodeURIComponent(pharmacyId)}`]);
+        authorized = ownerDocs.some((d) => String(decodeFields(d?.fields).ownerUid || '') === claims.uid);
       }
       if (!authorized) throw err('FORBIDDEN', 403, 'مش مسموح تقبل طلبات الصيدلية دي.');
-      const [privateDoc, publicDoc] = await Promise.all([
-        fsGet(`commercePharmacyPrivate/${encodeURIComponent(pharmacyId)}`),
-        fsGet(`commercePharmacies/${encodeURIComponent(pharmacyId)}`),
-      ]);
       const now = Date.now();
       const plan = planTrustedAcceptance({
         order, privateData: privateDoc ? decodeFields(privateDoc.fields) : null,
@@ -780,8 +810,9 @@ export async function handleAccept(context, fetchFn = fetch) {
         body: JSON.stringify({ writes }),
       });
       if (commit.ok) return reply({ ok: true, status: plan.remoteStatus, message: plan.message }, 200, headers);
-      if (commit.status !== 409 && commit.status !== 400)
+      if (![400, 409, 429, 500, 502, 503, 504].includes(commit.status))
         throw err('ACCEPT_UNAVAILABLE', 503, 'خدمة قبول الطلبات مش متاحة دلوقتي، ومفيش حاجة اتغيرت.');
+      if (attempt < 5) await sleep(retryDelayMs(attempt));
       // Conflict: someone else wrote first. Re-read and replan; the next
       // pass sees accepted/insufficient state and answers accordingly.
     }
