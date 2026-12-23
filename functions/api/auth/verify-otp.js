@@ -13,7 +13,7 @@
 import {
   claimTokenAttempt, claimUsedToken, constantTimeEqual, corsHeaders,
   ensureSchema, hashedKey, hmacHex, isOriginAllowed, json, LIMITS,
-  maybeCleanup, otpConfig, otpMissing, toBase64Url, verifyChallenge, bumpWindowCounter,
+  maybeCleanup, otpConfig, toBase64Url, verifyChallenge, bumpWindowCounter,
 } from '../../_otpCore.js';
 
 function pemToArrayBuffer(pem) {
@@ -80,7 +80,7 @@ export async function onRequestPost(context) {
     }
 
     const cfg = otpConfig(context.env || {});
-    if (!cfg) return json(headers, 503, { ok: false, error: 'OTP_UNAVAILABLE', missing: otpMissing(context.env || {}) });
+    if (!cfg) return json(headers, 503, { ok: false, error: 'OTP_UNAVAILABLE' });
 
     await ensureSchema(cfg.db);
     maybeCleanup(context, cfg.db);

@@ -45,12 +45,13 @@ jobs:
               androidScheme: 'https',
               cleartext: false,
               allowNavigation: [
+                'dawaya.online',
+                'www.dawaya.online',
+                'dawaya.pages.dev',
                 'mmo277.github.io',
-                '*.github.io',
-                '*.firebaseapp.com',
-                '*.google.com',
-                '*.googleapis.com',
-                '*.gstatic.com'
+                'dawaya-343f8.firebaseapp.com',
+                'accounts.google.com',
+                'apis.google.com'
               ]
             },
             plugins: {
@@ -289,6 +290,13 @@ jobs:
           xml = re.sub(r'android:usesCleartextTraffic="true"', 'android:usesCleartextTraffic="false"', xml)
           if "usesCleartextTraffic" not in xml:
               xml = xml.replace("<application", '<application android:usesCleartextTraffic="false"', 1)
+          # Health/account data must not ride Android cloud/device backups.
+          xml = re.sub(r'android:allowBackup="true"', 'android:allowBackup="false"', xml)
+          if "allowBackup" not in xml:
+              xml = xml.replace("<application", '<application android:allowBackup="false"', 1)
+          xml = re.sub(r'android:fullBackupContent="[^"]*"', 'android:fullBackupContent="false"', xml)
+          if "fullBackupContent" not in xml:
+              xml = xml.replace("<application", '<application android:fullBackupContent="false"', 1)
           with open(p, "w") as f:
               f.write(xml)
           PYMANIFEST

@@ -66,9 +66,10 @@ const NON_MEDICAL = new Set([
 
 const HTML_HEADERS = {
   'content-type': 'text/html; charset=utf-8',
-  // Browser revalidates; the edge may serve the SSR page for an hour so repeat
-  // crawler hits do not each invoke the Function (free-plan daily allowance).
-  'cache-control': 'public, max-age=300, stale-while-revalidate=86400',
+  // HTML names hashed JS/CSS chunks, so a stale copy can point at deleted
+  // assets after a deploy. Browsers must revalidate every navigation; only
+  // a 60s shared-cache window remains to soften crawler bursts.
+  'cache-control': 'public, max-age=0, must-revalidate, s-maxage=60',
 };
 
 /**

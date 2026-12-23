@@ -6,8 +6,10 @@ import {
   getDoc,
   getDocs,
   onSnapshot,
+  query,
   runTransaction,
   setDoc,
+  where,
   writeBatch,
 } from 'firebase/firestore';
 import { db, configured } from './firebase';
@@ -123,8 +125,15 @@ export function startPartnerEcosystemSync(): void {
 
   // 1. Partners collection listener
   try {
+    // Constrained to exactly what firestore.rules lets the public read:
+    // active + published/scheduled + visible partners only.
     onSnapshot(
-      collection(db, COL_PARTNERS),
+      query(
+        collection(db, COL_PARTNERS),
+        where('partnershipStatus', '==', 'active'),
+        where('publicationStatus', 'in', ['published', 'scheduled']),
+        where('visibilityStatus', 'in', ['visible', 'scheduled_campaign'])
+      ),
       (snap) => {
         const list: PartnerPublicRecord[] = [];
         snap.forEach((d) => {
