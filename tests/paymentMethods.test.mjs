@@ -247,7 +247,8 @@ test('handler: identifier only to own patient; transfer confirm pharmacy-only, c
   assert.equal(instr.status, 200);
   assert.equal(instr.data.identifier, '01012345678');
   assert.equal(commits.length, 1);
-  assert.match(commits[0].writes[0].update.name, /commerceOrderPayments\/o-pay$/);
+  assert.equal(commits[0].writes[0].update.name,
+    'projects/dawaya-staging-962ea/databases/(default)/documents/commerceOrderPayments/o-pay');
   assert.deepEqual(commits[0].writes[0].currentDocument, { exists: false });
 
   // Smuggled fields rejected before any commit.
