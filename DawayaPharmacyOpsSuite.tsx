@@ -32,7 +32,10 @@ import {
  splitOrdersByArchive,
  summarizeOrderLines,
  subscribePharmacyPrivate,
+ confirmPaymentReceipt,
 } from './dawayaCommerceStore';
+import PharmacyPaymentSettings from './PharmacyPaymentSettings';
+import { PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, orderPaymentOf } from './paymentMethods';
 import { usePharmacyStockCatchUp } from './usePharmacyStockCatchUp';
 import { applyManualStockDeltaTabs, setStockEntryBoxes, stockEntryBoxes } from './pharmacyStockRestore';
 
@@ -89,6 +92,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const [returningOrderId, setReturningOrderId] = useState<string | null>(null);
  const [returnReasonDrafts, setReturnReasonDrafts] = useState<Record<string, string>>({});
  const [flowBusyOrderIds, setFlowBusyOrderIds] = useState<Set<string>>(new Set());
+ const [paymentBusyOrderIds, setPaymentBusyOrderIds] = useState<Set<string>>(new Set());
  const [openChatOrderId, setOpenChatOrderId] = useState<string | null>(null);
  const [orderChatInputs, setOrderChatInputs] = useState<Record<string, string>>({});
  const [rejectingOrderId, setRejectingOrderId] = useState<string | null>(null);
@@ -1449,6 +1453,39 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  </span>
  </div>
 
+ {(() => {
+ const pay = orderPaymentOf(o);
+ const accepted = ['ready', 'partial_ready', 'picked_up', 'delivered'].includes(o.status);
+ const busy = paymentBusyOrderIds.has(o.id);
+ return (
+ <div style={{ border: '1px solid #A7F3D0', background: '#F0FDF9', borderRadius: '12px', padding: '10px 12px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', fontSize: '0.82rem', fontWeight: 800, color: '#065F46' }}>
+ <span>الدفع: {PAYMENT_METHOD_LABELS[pay.method]} — {PAYMENT_STATUS_LABELS[pay.status]}{pay.referenceLast ? ` (مرجع ينتهي بـ ${pay.referenceLast})` : ''}{pay.amountConfirmed != null ? ` — ${pay.amountConfirmed} ج.م` : ''}</span>
+ {accepted && pay.status !== 'receipt_confirmed' && (
+ <button
+ type="button"
+ disabled={busy}
+ onClick={async () => {
+ if (busy) return;
+ if (!window.confirm(pay.method === 'cash'
+ ? `تأكيد استلام ${o.total ?? o.collectedCash} ج.م كاش من العميل؟`
+ : `اتأكدت من وصول تحويل ${o.total ?? o.collectedCash} ج.م لحساب الصيدلية؟ التأكيد ده هيظهر للعميل.`)) return;
+ setPaymentBusyOrderIds((prev) => new Set(prev).add(o.id));
+ try {
+ const result = await confirmPaymentReceipt(o.id);
+ if (result.ok) notify(result.message); else notifyError(result.message);
+ } finally {
+ setPaymentBusyOrderIds((prev) => { const next = new Set(prev); next.delete(o.id); return next; });
+ }
+ }}
+ style={{ marginInlineStart: 'auto', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
+ >
+ {busy ? 'بيتسجل…' : pay.method === 'cash' ? 'تأكيد استلام الكاش' : 'تأكيد استلام التحويل'}
+ </button>
+ )}
+ </div>
+ );
+ })()}
+
  {/* Itemized Medicine Rows (One row per medicine) */}
  <div style={{ display: 'grid', gap: '6px'}}>
  {(o.items || []).map((it, idx) => {
@@ -2699,6 +2736,11 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  )}
 
  {tab === 'settings'&& (
+ <div style={{ display: 'grid', gap: '14px', maxWidth: '560px' }}>
+ <PharmacyPaymentSettings
+ pharmacyId={ph.id}
+ notify={(msg, isError) => { if (isError) notifyError(msg); else notify(msg); }}
+ />
  <div style={{ background: '#FFFFFF', padding: '16px', borderRadius: '14px', border: '1px solid #E2E8F0', maxWidth: '420px', display: 'grid', gap: '10px'}}>
  <strong style={{ fontSize: '0.88rem'}}>سعر التوصيل الخاص بـ {ph.name}</strong>
  <input type="number"min={0} value={deliveryDraft} onChange={(e) => setDeliveryDraft(e.target.value)} style={{ border: '1px solid #CBD5E1', borderRadius: '10px', padding: '9px', fontWeight: 800 }} />
@@ -2716,6 +2758,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  >
  حفظ سعر التوصيل
  </button>
+ </div>
  </div>
  )}
  </section>

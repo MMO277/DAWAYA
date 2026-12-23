@@ -209,3 +209,82 @@ export function pharmacyCancelViaTrustedWorker(args: {
     baseUrl: args.baseUrl, fetchFn: args.fetchFn,
   });
 }
+
+/* ---------- manual payment endpoints (cash / Vodafone Cash / InstaPay) ---------- */
+
+export interface PaymentInstructionsResult extends TrustedOrderFlowResult {
+  method?: string;
+  /** Account identifier — present only for the order's own patient. */
+  identifier?: string;
+  accountName?: string;
+  amountDue?: number;
+  paymentStatus?: string;
+}
+
+async function postPayment(args: {
+  path: string;
+  idToken: string;
+  body: Record<string, unknown>;
+  baseUrl?: string;
+  fetchFn?: typeof fetch;
+}): Promise<PaymentInstructionsResult> {
+  const base = (args.baseUrl ?? trustedAcceptBaseUrl()).replace(/\/+$/, '');
+  if (!args.idToken)
+    return { ok: false, error: 'NO_ID_TOKEN', message: 'لازم تسجل دخولك الأول، ومفيش حاجة اتغيرت.' };
+  let resp: Response;
+  try {
+    resp = await (args.fetchFn ?? fetch)(`${base}${args.path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${args.idToken}` },
+      body: JSON.stringify(args.body),
+    });
+  } catch {
+    return { ok: false, error: 'NETWORK', message: 'مفيش اتصال بخدمة الدفع، ومفيش حاجة اتغيرت. جرّب تاني.' };
+  }
+  const data = await resp.json().catch(() => ({}));
+  const ok = resp.ok && data?.ok === true;
+  return {
+    ok,
+    already: Boolean(data?.already),
+    error: ok ? undefined : String(data?.error || `HTTP_${resp.status}`),
+    message: String(data?.message || (ok ? 'تم.' : 'الإجراء ما كملش، ومفيش حاجة اتغيرت.')),
+    method: typeof data?.method === 'string' ? data.method : undefined,
+    identifier: typeof data?.identifier === 'string' ? data.identifier : undefined,
+    accountName: typeof data?.accountName === 'string' ? data.accountName : undefined,
+    amountDue: typeof data?.amountDue === 'number' ? data.amountDue : undefined,
+    paymentStatus: typeof data?.paymentStatus === 'string' ? data.paymentStatus : undefined,
+  };
+}
+
+/** Patient-only: reveal the transfer identifier for their accepted order. */
+export function paymentInstructionsViaTrustedWorker(args: {
+  orderId: string; idToken: string; baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<PaymentInstructionsResult> {
+  return postPayment({
+    path: `/api/orders/${encodeURIComponent(args.orderId)}/payment-instructions`,
+    idToken: args.idToken, body: {}, baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}
+
+/** Patient reports the transfer (optional reference tail only). */
+export function paymentSentViaTrustedWorker(args: {
+  orderId: string; idToken: string; reference?: string;
+  baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<PaymentInstructionsResult> {
+  return postPayment({
+    path: `/api/orders/${encodeURIComponent(args.orderId)}/payment-sent`,
+    idToken: args.idToken,
+    body: args.reference ? { reference: String(args.reference).slice(0, 40) } : {},
+    baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}
+
+/** Assigned pharmacy or assigned courier confirms receipt. */
+export function paymentConfirmViaTrustedWorker(args: {
+  orderId: string; idToken: string; baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<PaymentInstructionsResult> {
+  return postPayment({
+    path: `/api/orders/${encodeURIComponent(args.orderId)}/payment-confirm`,
+    idToken: args.idToken, body: {}, baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}

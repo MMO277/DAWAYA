@@ -9,7 +9,9 @@ import {
  useDawayaCommerce,
  isOrderArchived,
  requestServerStockReturn,
+ confirmPaymentReceipt,
 } from './dawayaCommerceStore';
+import { PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, orderPaymentOf } from './paymentMethods';
 
 export default function DawayaCourierPortal() {
  const { state, updateState } = useDawayaCommerce({ syncCloud: true });
@@ -19,6 +21,7 @@ export default function DawayaCourierPortal() {
  const [returnQtys, setReturnQtys] = useState<Record<string, number>>({});
  const [returnReason, setReturnReason] = useState('');
  const [toast, setToast] = useState('');
+ const [paymentBusyOrderIds, setPaymentBusyOrderIds] = useState<Set<string>>(new Set());
 
  const notify = (msg: string) => {
  setToast(msg);
@@ -210,7 +213,7 @@ export default function DawayaCourierPortal() {
  {o.items.map((it) => `${it.medName} (${it.qty} ${COMMERCE_UNIT_LABELS[it.unit]})`).join('+ ')}
  </div>
  </div>
- <strong style={{ color: '#0097A7', fontSize: '1rem'}}>{o.collectedCash} ج.م كاش</strong>
+ <strong style={{ color: '#0097A7', fontSize: '1rem'}}>{o.total ?? o.collectedCash} ج.م — {PAYMENT_METHOD_LABELS[orderPaymentOf(o).method]}</strong>
  </div>
 
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', fontSize: '0.78rem', fontWeight: 700, color: '#475569'}}>
@@ -222,6 +225,44 @@ export default function DawayaCourierPortal() {
  </span>
  <span>الحالة: {o.status === 'ready'? 'جاهز للاستلام': o.status === 'picked_up'? 'معاك في الطريق': o.status}</span>
  </div>
+
+ {(() => {
+ const pay = orderPaymentOf(o);
+ const busy = paymentBusyOrderIds.has(o.id);
+ return (
+ <div style={{ background: '#F0FDF9', border: '1px solid #A7F3D0', borderRadius: '12px', padding: '12px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', fontSize: '0.84rem', fontWeight: 800, color: '#065F46' }}>
+ <span>
+ {pay.method === 'cash'
+ ? pay.status === 'receipt_confirmed'
+ ? `الكاش اتأكد استلامه (${pay.amountConfirmed ?? o.total ?? o.collectedCash} ج.م) — ما تطلبش من العميل تاني.`
+ : `حصّل ${o.total ?? o.collectedCash} ج.م كاش من العميل عند التسليم.`
+ : pay.status === 'receipt_confirmed'
+ ? 'العميل حوّل للصيدلية والصيدلية أكدت الاستلام — ما تحصّلش كاش.'
+ : `الدفع تحويل ${PAYMENT_METHOD_LABELS[pay.method]} لحساب الصيدلية — ${PAYMENT_STATUS_LABELS[pay.status]}. ما تحصّلش كاش من العميل.`}
+ </span>
+ {pay.method === 'cash' && pay.status !== 'receipt_confirmed' && ['picked_up', 'delivered'].includes(o.status) && (
+ <button
+ type="button"
+ disabled={busy}
+ onClick={async () => {
+ if (busy) return;
+ if (!window.confirm(`استلمت ${o.total ?? o.collectedCash} ج.م كاش من العميل؟`)) return;
+ setPaymentBusyOrderIds((prev) => new Set(prev).add(o.id));
+ try {
+ const result = await confirmPaymentReceipt(o.id);
+ notify(result.message);
+ } finally {
+ setPaymentBusyOrderIds((prev) => { const next = new Set(prev); next.delete(o.id); return next; });
+ }
+ }}
+ style={{ marginInlineStart: 'auto', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 14px', fontWeight: 800, fontSize: '0.82rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
+ >
+ {busy ? 'بيتسجل…' : 'استلمت الكاش'}
+ </button>
+ )}
+ </div>
+ );
+ })()}
 
  <div style={{ background: '#ECFDF5', border: '1px solid #A7F3D0', borderRadius: '12px', padding: '12px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}>
  <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#065F46'}}>

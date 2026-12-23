@@ -1,4 +1,10 @@
 import { getCataloguePrice } from './commerceCataloguePrices';
+import {
+  OrderPayment,
+  PharmacyPaymentMethods,
+  normalizePaymentMethods,
+} from './paymentMethods';
+export type { OrderPayment, PaymentMethod, PaymentStatus, PharmacyPaymentMethods } from './paymentMethods';
 import { resolveUnitRules, sanitizeConversionRules, unitRulesMirrorPatch } from './unitRules.ts';
 import { detectOrderStatusAlerts } from './dawayaNotifications';
 import { useEffect, useState } from 'react';
@@ -47,6 +53,10 @@ import {
   notReceivedViaTrustedWorker,
   pharmacyReturnViaTrustedWorker,
   pharmacyCancelViaTrustedWorker,
+  paymentInstructionsViaTrustedWorker,
+  paymentSentViaTrustedWorker,
+  paymentConfirmViaTrustedWorker,
+  PaymentInstructionsResult,
   TrustedOrderFlowResult,
 } from './trustedOrderAcceptClient';
 import {
@@ -117,6 +127,8 @@ export interface CommercePharmacy {
   /** Synced from Dawaya Pharmacies; patient app must respect closed/busy. */
   operatingStatus?: 'open' | 'busy' | 'closed';
   prepMinutes?: number;
+  /** On/off flags only — account identifiers live in the private payment doc. */
+  paymentMethods?: PharmacyPaymentMethods;
 }
 
 export interface PharmacyCourier {
@@ -394,6 +406,8 @@ export interface DawayaCommerceOrder {
   /** Customer «لم يصلني الطلب» report awaiting pharmacy confirmation. */
   returnRequest?: OrderReturnRequest;
   /** True while totals await the customer's decision on alternatives. */
+  /** Chosen at checkout; server-owned after creation (see paymentMethods.ts). */
+  payment?: OrderPayment;
   totalsProvisional?: boolean;
   provisionalTotal?: number | null;
   availableSubtotal?: number;
@@ -742,11 +756,42 @@ function cleanDoc<T>(v: T): T {
  * accepted. Stripping happens at this single write choke point, so no screen can leak
  * them back onto the order document by accident.
  */
-export function orderDocPayload(order: DawayaCommerceOrder, now = Date.now()): Record<string, unknown> {
+const ORDER_SERVER_BORN_FIELDS = [
+  'deducted', 'stockDeductedAt', 'stockDeductionSkipped',
+  'stockRestoreAppliedAt', 'stockReturnAppliedAt', 'stockRestoreFailedAt',
+  'returnRestockedAt', 'returnedAt', 'returnReason', 'cancelReason',
+  'locationRevealed', 'customerApproval', 'customerDecidedAt',
+  'acceptedVia', 'totalsProvisional', 'provisionalTotal',
+  'availableSubtotal', 'alternativeSubtotal', 'courierId', 'courierUid',
+  'courierName', 'courierPhone', 'courierAssignedAt', 'rating',
+  'archivedAt', 'seenAt', 'pickedUpAt', 'deliveredAt', 'deliveredBy',
+  'cancelledAt', 'cancelledBy', 'chatExpiresAt', 'chatClearedAt',
+  'returnRequest', 'rejectionReason',
+];
+
+export function orderDocPayload(
+  order: DawayaCommerceOrder,
+  now = Date.now(),
+  opts: { forCreate?: boolean } = {}
+): Record<string, unknown> {
   const payload: Record<string, unknown> = { ...(order as unknown as Record<string, unknown>) };
   delete payload.savedAddress;
   delete payload.savedPhone;
   delete payload.savedGps;
+  if (opts.forCreate) {
+    // A client-created order is born pending with only the patient's own
+    // choices (lines, money quote, payment method). Every server-owned
+    // stamp is stripped here — the rules reject an order born with any
+    // of them, even a false/empty one — and chat starts empty (the first
+    // message rides the patient's bounded chat update right after).
+    for (const f of ORDER_SERVER_BORN_FIELDS) delete payload[f];
+    payload.chat = [];
+    payload.returnNote = '';
+  } else {
+    // Payment state is server-owned after creation: a stale client must
+    // never revert a confirmed receipt by re-writing the whole order.
+    delete payload.payment;
+  }
   payload.updatedAt = now;
   return cleanDoc(payload);
 }
@@ -757,7 +802,7 @@ export function orderDocPayload(order: DawayaCommerceOrder, now = Date.now()): R
  */
 export async function submitCommerceOrder(order: DawayaCommerceOrder): Promise<void> {
   if (!configured || !db) throw new Error('commerce store is not configured');
-  await setDoc(doc(db, COL_ORDERS, order.id), orderDocPayload(order), { merge: true });
+  await setDoc(doc(db, COL_ORDERS, order.id), orderDocPayload(order, Date.now(), { forCreate: true }), { merge: true });
 }
 
 /**
@@ -1372,6 +1417,7 @@ function mergePharmacyRows(rows: DeltaDoc[]): void {
         partnershipStatus: d.partnershipStatus,
         operatingStatus: d.operatingStatus,
         prepMinutes: d.prepMinutes,
+        paymentMethods: normalizePaymentMethods(d.paymentMethods),
       });
       if (d.unitRules) nextRules[id] = d.unitRules;
       if (d.inventories) nextInv[id] = d.inventories;
@@ -1994,6 +2040,23 @@ export function pharmacyReturnOrder(
   reason: string
 ): Promise<TrustedOrderFlowResult> {
   return withIdToken((idToken) => pharmacyReturnViaTrustedWorker({ orderId, idToken, reason }));
+}
+
+export type { PaymentInstructionsResult };
+
+export function fetchPaymentInstructions(orderId: string): Promise<PaymentInstructionsResult> {
+  return withIdToken((idToken) => paymentInstructionsViaTrustedWorker({ orderId, idToken }));
+}
+
+export function reportPaymentSent(
+  orderId: string,
+  reference?: string
+): Promise<PaymentInstructionsResult> {
+  return withIdToken((idToken) => paymentSentViaTrustedWorker({ orderId, idToken, reference }));
+}
+
+export function confirmPaymentReceipt(orderId: string): Promise<PaymentInstructionsResult> {
+  return withIdToken((idToken) => paymentConfirmViaTrustedWorker({ orderId, idToken }));
 }
 
 export function pharmacyCancelAwaitingOrder(
