@@ -885,7 +885,7 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
       });
       if (plan.paymentSnapshot) writes.push({
         update: {
-          name: `${base}/commerceOrderPayments/${encodeURIComponent(orderId)}`,
+          name: `projects/${projectId}/databases/(default)/documents/commerceOrderPayments/${encodeURIComponent(orderId)}`,
           fields: encodeFields(plan.paymentSnapshot),
         },
         currentDocument: { exists: false },
