@@ -249,6 +249,13 @@ export async function onRequest(context) {
       });
     }
     const record = await findMedicine(env, origin, id);
+    if (record?.__shardUnavailable) {
+      const shell = await (await loadShell()).text();
+      return new Response(isHead ? null : shell, {
+        status: 200,
+        headers: { ...headers, 'x-robots-tag': 'noindex, nofollow', 'cache-control': 'no-store' },
+      });
+    }
     if (!record) {
       return notFoundMedicine(
         request,
