@@ -89,10 +89,12 @@ counting could not be exercised from there; re-verify from a fixed IP.
   `.github/workflows/build-apk.yml`). Do not disable Pages until a release
   that loads `dawaya.online` is built, published and adopted; only then
   remove `mmo277.github.io` from `allowNavigation` and the OTP origin list.
-- `dawaya-design.pages.dev` is a separate old Pages project, not built from
-  this repository; it cannot be fixed or closed from here. Owner action in
-  Cloudflare: delete/pause that project (or redirect it) so it stops serving
-  an outdated copy.
+- `dawaya-design.pages.dev` is a second Cloudflare Pages project connected
+  to this same repository (it builds previews and production alongside the
+  `dawaya` project, verified by its check runs on PR #33), so it serves a
+  duplicate copy under a second hostname. It cannot be closed from the repo:
+  owner action in Cloudflare is to delete/pause that project or disconnect
+  it from GitHub, after confirming nothing links to it.
 - Stale hashed chunks under `public/assets/` were removed from the repo
   2026-12-23 (139 files); `.gitignore` already forbids recommitting them and
   the Vite plugin strips non-emitted assets from `dist/` as a second guard.
