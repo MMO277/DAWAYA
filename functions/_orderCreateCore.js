@@ -1,0 +1,444 @@
+/**
+ * Trusted order / prescription-thread creation (Cloudflare Pages Functions).
+ *
+ *   POST /api/orders       { pharmacyId, items:[{medId,unit,qty}],
+ *                            paymentMethod, promoCode?, patientName?,
+ *                            prescriptionThreadId? }
+ *   POST /api/rx-threads   { pharmacyId, patientName?, text?, imageDataUrl? }
+ *
+ * Direct client creation of commerceOrders / commerceRxThreads is denied
+ * in firestore.rules: the rules cannot check that a medicine exists in
+ * the catalogue, that quantities are sane, that the pharmacy is approved,
+ * that a promo code is real, or that a line needs a prescription. This
+ * endpoint can, and it is the only creation path. Nothing about identity,
+ * prices, discount, delivery fee or totals is taken from the body:
+ * medicines are priced from the server catalogue / pharmacy unit rules,
+ * the discount is computed from the promo document and redeemed
+ * atomically (per-user counter + global usedCount in the same commit as
+ * the order), and Rx/controlled lines are flagged so the trusted accept
+ * endpoint refuses dispensing until the pharmacy stamps a prescription
+ * review. Fail-closed env allow-list, same as the other trusted endpoints.
+ */
+import {
+  OrderFlowError, verifyIdToken, checkNotRevoked, googleAccessToken,
+  decodeFields, encodeFields, enforceRateLimit, isAllowedOrigin,
+} from './_orderFlowCore.js';
+import { loadCatalogue, resolvePricingConfig, serverUnitPrice } from './api/pharmacy/orders/[orderId]/accept.js';
+
+const ALLOWED_PROJECTS = new Set(['dawaya-staging-962ea', 'dawaya-343f8']);
+const MAX_BODY = 900000; // Rx image data URL rides in the body
+const err = (code, status, msg) => new OrderFlowError(code, status, msg);
+const isMap = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+const round2 = (n) => Math.round(n * 100) / 100;
+
+/* ---------- Rx / controlled classification ---------- */
+// Categories the client already treats as prescription-required
+// (dawayaDrugDatabaseService), plus controlled ingredients that must
+// never be dispensed on a cart order alone, whatever their category.
+export const RX_CATEGORIES = new Set([
+  'antibiotics', 'neurology_psychiatry', 'cardiovascular',
+  'endocrine_diabetes', 'oncology_immunology',
+]);
+export const CONTROLLED_INGREDIENTS = new Set([
+  'pregabalin', 'gabapentin', 'tramadol', 'codeine', 'morphine',
+  'pethidine', 'meperidine', 'fentanyl', 'oxycodone', 'hydrocodone',
+  'alprazolam', 'clonazepam', 'diazepam', 'lorazepam', 'bromazepam',
+  'chlordiazepoxide', 'zolpidem', 'zopiclone', 'phenobarbital',
+  'methylphenidate', 'amphetamine', 'ketamine', 'clobazam',
+  'midazolam', 'triazolam', 'flunitrazepam', 'buprenorphine',
+]);
+export function isRxRequiredEntry(entry) {
+  if (!isMap(entry)) return true; // unknown medicine: fail closed
+  if (entry.prescriptionRequired === true) return true;
+  if (RX_CATEGORIES.has(String(entry.category || ''))) return true;
+  const tokens = String(entry.ingredient || '').toLowerCase()
+    .split(/[^a-z]+/).filter(Boolean);
+  return tokens.some((t) => CONTROLLED_INGREDIENTS.has(t));
+}
+
+/* ---------- approved pharmacy ---------- */
+export function approvedPharmacyOf(commerce, partner) {
+  const c = isMap(commerce) ? commerce : null;
+  const p = isMap(partner) ? partner : null;
+  // An explicit suspension/closure on either record wins over approval
+  // on the other: a suspended pharmacy must not keep taking orders
+  // through its stale partner listing.
+  const suspended = [c, p].some((d) => d && (
+    ['suspended', 'rejected', 'temporarily_suspended', 'hidden'].includes(String(d.partnershipStatus || ''))
+    || ['temporarily_suspended', 'hidden'].includes(String(d.visibilityStatus || ''))
+    || String(d.operatingStatus || '') === 'closed'));
+  const commerceApproved = Boolean(c)
+    && String(c.verificationStatus || '') === 'verified'
+    && String(c.partnershipStatus || '') === 'active';
+  const partnerApproved = Boolean(p)
+    && String(p.verificationStatus || '') === 'verified'
+    && String(p.partnershipStatus || '') === 'active'
+    && ['published', 'scheduled'].includes(String(p.publicationStatus || ''));
+  const approved = !suspended && (commerceApproved || partnerApproved);
+  return {
+    approved,
+    name: String(c?.name || p?.nameAr || p?.name || ''),
+    chainId: String(c?.chainId || p?.chainId || ''),
+    deliveryFee: Number(c?.deliveryFee),
+    paymentMethods: isMap(c?.paymentMethods) ? c.paymentMethods : {},
+    allowLooseMarkup: c?.allowLooseMarkup === true,
+    unitRules: isMap(c?.unitRules) ? c.unitRules : {},
+  };
+}
+
+/* ---------- body validation (strict: unknown fields rejected) ---------- */
+function strictBody(body, allowedKeys) {
+  if (!isMap(body)) throw err('INVALID_INPUT', 400, 'طلب غير صالح.');
+  for (const k of Object.keys(body))
+    if (!allowedKeys.includes(k)) throw err('INVALID_INPUT', 400, `حقل غير مسموح في الطلب: ${k}`);
+  return body;
+}
+const boundedId = (v, label) => {
+  const s = String(v || '').trim();
+  if (!s || s.length > 200 || s.includes('/')) throw err('INVALID_INPUT', 400, `${label} غير صالح.`);
+  return s;
+};
+export function validateOrderCreateBody(body) {
+  strictBody(body, ['pharmacyId', 'items', 'paymentMethod', 'promoCode', 'patientName', 'prescriptionThreadId']);
+  const pharmacyId = boundedId(body.pharmacyId, 'كود الصيدلية');
+  if (!Array.isArray(body.items) || !body.items.length || body.items.length > 60)
+    throw err('INVALID_INPUT', 400, 'أصناف الطلب لازم تكون من 1 لـ60 صنف.');
+  const seen = new Set();
+  const items = body.items.map((line) => {
+    if (!isMap(line)) throw err('INVALID_INPUT', 400, 'بند طلب مش سليم.');
+    for (const k of Object.keys(line))
+      if (!['medId', 'unit', 'qty'].includes(k)) throw err('INVALID_INPUT', 400, `حقل غير مسموح في بند الطلب: ${k}`);
+    const medId = boundedId(line.medId, 'كود الدواء');
+    const unit = String(line.unit || '');
+    const qty = Number(line.qty);
+    const cap = unit === 'tablet' ? 500 : 50;
+    if (!['box', 'strip', 'tablet'].includes(unit) || !Number.isInteger(qty) || qty < 1 || qty > cap)
+      throw err('INVALID_LINE', 422, 'كمية أو وحدة صنف في الطلب مش سليمة.');
+    const key = `${medId}__${unit}`;
+    if (seen.has(key)) throw err('INVALID_LINE', 422, 'نفس الصنف مكرر في الطلب، اجمع كميته في بند واحد.');
+    seen.add(key);
+    return { medId, unit, qty };
+  });
+  const paymentMethod = String(body.paymentMethod || 'cash');
+  if (!['cash', 'vodafone_cash', 'instapay'].includes(paymentMethod))
+    throw err('INVALID_INPUT', 400, 'وسيلة الدفع مش سليمة.');
+  const promoCode = String(body.promoCode || '').trim().toUpperCase();
+  if (promoCode && (promoCode.length > 40 || !/^[A-Z0-9][A-Z0-9_-]*$/.test(promoCode)))
+    throw err('INVALID_INPUT', 400, 'كود الخصم مش سليم.');
+  return {
+    pharmacyId, items, paymentMethod, promoCode,
+    patientName: String(body.patientName || '').trim().slice(0, 80),
+    prescriptionThreadId: body.prescriptionThreadId
+      ? boundedId(body.prescriptionThreadId, 'كود الروشتة') : '',
+  };
+}
+export function validateRxCreateBody(body) {
+  strictBody(body, ['pharmacyId', 'patientName', 'text', 'imageDataUrl']);
+  const pharmacyId = boundedId(body.pharmacyId, 'كود الصيدلية');
+  const text = String(body.text || '').trim().slice(0, 2000);
+  const imageDataUrl = String(body.imageDataUrl || '');
+  if (imageDataUrl && (imageDataUrl.length > 800000
+      || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(imageDataUrl)))
+    throw err('INVALID_INPUT', 400, 'صورة الروشتة مش سليمة أو كبيرة زيادة عن اللزوم.');
+  if (!text && !imageDataUrl)
+    throw err('INVALID_INPUT', 400, 'أرفق صورة الروشتة أو اكتب سؤالك للصيدلي الأول.');
+  return {
+    pharmacyId, text, imageDataUrl,
+    patientName: String(body.patientName || '').trim().slice(0, 80),
+  };
+}
+
+/* ---------- pure planners ---------- */
+export function planOrderCreate({
+  uid, input, commercePharmacy, partner, config, catalogue, promo,
+  promoRedemptionCount = 0, paymentPrivate, prescriptionThread, now, orderId,
+}) {
+  const sales = isMap(config?.salesSettings) ? config.salesSettings : {};
+  const flags = isMap(config?.featureFlags) ? config.featureFlags : {};
+  if (sales.acceptingOrders === false)
+    throw err('ORDERS_CLOSED', 409, 'استقبال الطلبات متوقف مؤقتًا.');
+  const pharmacy = approvedPharmacyOf(commercePharmacy, partner);
+  if (!pharmacy.approved)
+    throw err('PHARMACY_NOT_APPROVED', 422, 'الصيدلية دي مش معتمدة لاستقبال الطلبات على دوايا، اختار صيدلية تانية.');
+  if (!isMap(catalogue))
+    throw err('CATALOGUE_UNAVAILABLE', 503, 'موسوعة الأدوية مش متاحة على الخادم دلوقتي، فالطلب ما اتبعتش.');
+  const pricing = resolvePricingConfig(config);
+  const items = input.items.map((line) => {
+    const entry = catalogue[line.medId];
+    if (!isMap(entry))
+      throw err('MEDICINE_NOT_FOUND', 422, 'فيه صنف في الطلب مش موجود في موسوعة دوايا، فالطلب ما اتبعتش.');
+    const rule = pharmacy.unitRules[line.medId];
+    if (line.unit === 'strip' && isMap(rule) && rule.allowStrip === false)
+      throw err('UNIT_NOT_ALLOWED', 422, `«${String(entry.name || line.medId)}» ما بيتباعش بالشريط من الصيدلية دي.`);
+    if (line.unit === 'tablet' && isMap(rule) && rule.allowTablet === false)
+      throw err('UNIT_NOT_ALLOWED', 422, `«${String(entry.name || line.medId)}» ما بيتباعش بالحباية من الصيدلية دي.`);
+    const unitPrice = serverUnitPrice(rule, line.unit, entry.price, pricing,
+      pharmacy.allowLooseMarkup, entry.price);
+    if (unitPrice === null || !(unitPrice > 0))
+      throw err('PRICE_UNAVAILABLE', 422, `سعر «${String(entry.name || line.medId)}» غير متاح في الموسوعة، فالطلب ما اتبعتش.`);
+    return {
+      medId: line.medId, medName: String(entry.name || line.medId).slice(0, 200),
+      unit: line.unit, qty: line.qty, unitPrice, returnedQty: 0,
+      rxRequired: isRxRequiredEntry(entry),
+    };
+  });
+  const prescriptionReviewRequired = items.some((it) => it.rxRequired);
+  if (input.prescriptionThreadId) {
+    const t = prescriptionThread;
+    if (!isMap(t) || String(t.patientUid || '') !== uid
+        || String(t.pharmacyId || '') !== input.pharmacyId
+        || !(String(t.prescriptionImageUrl || '')
+          || (Array.isArray(t.messages) && t.messages.some((m) => m?.imageDataUrl))))
+      throw err('RX_THREAD_INVALID', 422, 'الروشتة المربوطة بالطلب مش سليمة أو مش بتاعة الصيدلية دي.');
+  }
+  const subtotal = round2(items.reduce((s, it) => s + it.unitPrice * it.qty, 0));
+  let discount = 0;
+  if (input.promoCode) {
+    if (flags.promoCodesEnabled === false)
+      throw err('PROMO_DISABLED', 409, 'أكواد الخصم متوقفة حاليًا، فالطلب ما اتبعتش بالكود ده.');
+    const pct = Number(promo?.discountPct);
+    const maxPerUser = Math.max(1, Math.floor(Number(promo?.maxUsesPerUser) || 1));
+    if (!isMap(promo) || promo.active !== true
+        || !(pct > 0) || pct > 30
+        || !(String(promo.scope || '') === 'all' || String(promo.scope || '') === input.pharmacyId))
+      throw err('PROMO_INVALID', 422, 'كود الخصم غير صالح للصيدلية دي، فالطلب ما اتبعتش.');
+    if (promoRedemptionCount >= maxPerUser)
+      throw err('PROMO_EXHAUSTED', 422, 'استخدمت كود الخصم ده قبل كده ووصلت للحد المسموح، فالطلب ما اتبعتش.');
+    discount = Math.min(subtotal, round2((subtotal * pct) / 100));
+  }
+  const override = sales.deliveryFeeOverrideEgp;
+  const deliveryFee = round2(typeof override === 'number' ? override
+    : Number.isFinite(pharmacy.deliveryFee) ? pharmacy.deliveryFee : 0);
+  if (!(deliveryFee >= 0) || deliveryFee > 1000)
+    throw err('DELIVERY_FEE_INVALID', 422, 'رسوم توصيل الصيدلية دي مش سليمة، فالطلب ما اتبعتش.');
+  const minimum = Number(sales.minimumOrderEgp) || 0;
+  if (subtotal - discount < minimum)
+    throw err('MINIMUM_ORDER', 422, `الحد الأدنى للأدوية بعد الخصم ${minimum} ج.م.`);
+  const method = input.paymentMethod;
+  const pm = pharmacy.paymentMethods;
+  if (method === 'cash') {
+    if (pm.cash === false || sales.cashOnDeliveryEnabled === false)
+      throw err('PAYMENT_METHOD_DISABLED', 422, 'الصيدلية دي مش مفعّلة الدفع كاش حاليًا.');
+  } else {
+    const identifier = method === 'vodafone_cash'
+      ? String(paymentPrivate?.vodafoneCashNumber || '')
+      : String(paymentPrivate?.instapayId || '');
+    const identifierOk = method === 'vodafone_cash'
+      ? /^01[0125][0-9]{8}$/.test(identifier)
+      : identifier.length >= 3 && identifier.length <= 64;
+    if (pm[method] !== true || !identifierOk)
+      throw err('PAYMENT_METHOD_DISABLED', 422, 'وسيلة التحويل دي مش مفعّلة عند الصيدلية دي حاليًا.');
+  }
+  const total = Math.max(0, round2(subtotal - discount + deliveryFee));
+  const order = {
+    id: orderId,
+    patientName: input.patientName || 'عميل دوايا',
+    patientUid: uid,
+    pharmacyId: input.pharmacyId,
+    pharmacyName: pharmacy.name || input.pharmacyId,
+    ...(pharmacy.chainId ? { chainId: pharmacy.chainId } : {}),
+    items, subtotal, discount, deliveryFee, total, collectedCash: total,
+    payment: { method, status: method === 'cash' ? 'due_on_delivery' : 'awaiting_transfer' },
+    status: 'pending', returnNote: '', time: 'الآن',
+    prescriptionReviewRequired,
+    ...(input.prescriptionThreadId ? { prescriptionThreadId: input.prescriptionThreadId } : {}),
+    ...(input.promoCode ? { promoCode: input.promoCode } : {}),
+    createdAt: now, updatedAt: now,
+    chat: [{
+      sender: 'patient',
+      text: `تم إرسال الطلب من العربة بإجمالي ${total} ج.م. سيظهر العنوان ورقم الموبايل تلقائيًا عند موافقة الصيدلية.`,
+      time: 'الآن', sentAt: now,
+    }],
+  };
+  return { order, discount, prescriptionReviewRequired };
+}
+
+export function planRxCreate({ uid, input, commercePharmacy, partner, now, threadId }) {
+  const pharmacy = approvedPharmacyOf(commercePharmacy, partner);
+  if (!pharmacy.approved)
+    throw err('PHARMACY_NOT_APPROVED', 422, 'الصيدلية دي مش معتمدة لاستقبال الروشتات على دوايا، اختار صيدلية تانية.');
+  return {
+    thread: {
+      id: threadId,
+      patientUid: uid,
+      patientName: input.patientName || 'مريض دوايا',
+      pharmacyId: input.pharmacyId,
+      pharmacyName: pharmacy.name || input.pharmacyId,
+      ...(pharmacy.chainId ? { chainId: pharmacy.chainId } : {}),
+      ...(input.imageDataUrl ? { prescriptionImageUrl: input.imageDataUrl } : {}),
+      status: 'waiting_pharmacist',
+      createdAt: now, updatedAt: now,
+      items: [],
+      messages: [{
+        sender: 'patient',
+        text: input.text || 'تم إرسال صورة الروشتة للتسعير والتأكد من التوفر.',
+        time: 'الآن', sentAt: now,
+        ...(input.imageDataUrl ? { imageDataUrl: input.imageDataUrl } : {}),
+      }],
+    },
+  };
+}
+
+/* ---------- HTTP handler ---------- */
+function cors(request, env) {
+  const origin = request.headers.get('Origin') || '';
+  const headers = {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Cache-Control': 'no-store', Vary: 'Origin',
+  };
+  if (isAllowedOrigin(origin, env)) headers['Access-Control-Allow-Origin'] = origin;
+  return headers;
+}
+const reply = (body, status, headers) => new Response(JSON.stringify(body), { status, headers });
+export const orderCreateOptions = ({ request, env }) =>
+  new Response(null, { status: 204, headers: cors(request, env) });
+
+const randomId = (prefix) => {
+  const bytes = new Uint8Array(9);
+  crypto.getRandomValues(bytes);
+  return `${prefix}-${[...bytes].map((b) => b.toString(36).padStart(2, '0')).join('').slice(0, 14).toUpperCase()}`;
+};
+
+export async function handleCreate(kind, context, fetchFn = fetch) {
+  const { request, env = {} } = context;
+  const headers = cors(request, env);
+  try {
+    const projectId = String(env.FIREBASE_PROJECT_ID || '').trim();
+    if (!ALLOWED_PROJECTS.has(projectId))
+      throw err('ORDER_CREATE_NOT_CONFIGURED', 503, 'خدمة الطلبات لسه مش مهيأة.');
+    let sa;
+    try { sa = JSON.parse(String(env.FIREBASE_SERVICE_ACCOUNT_JSON || '')); } catch { sa = null; }
+    if (!sa?.client_email || !sa?.private_key || sa.project_id !== projectId)
+      throw err('ORDER_CREATE_NOT_CONFIGURED', 503, 'خدمة الطلبات لسه مش مهيأة.');
+    const clientIp = request.headers.get('CF-Connecting-IP') || 'unknown';
+    enforceRateLimit(`create-ip:${clientIp}`, 60);
+    const auth = request.headers.get('Authorization') || '';
+    const idToken = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+    if (!idToken) throw err('UNAUTHORIZED', 401, 'سجل دخول الأول.');
+    const raw = await request.text();
+    if (raw.length > MAX_BODY) throw err('INVALID_INPUT', 400, 'طلب كبير زيادة عن اللزوم.');
+    let body; try { body = JSON.parse(raw || '{}'); } catch { throw err('INVALID_INPUT', 400, 'طلب غير صالح.'); }
+    const input = kind === 'order' ? validateOrderCreateBody(body) : validateRxCreateBody(body);
+    const claims = await verifyIdToken(idToken, projectId, fetchFn);
+    if (!claims) throw err('UNAUTHORIZED', 401, 'جلسة الدخول مش صالحة، سجل دخول تاني.');
+    await checkNotRevoked(idToken, claims, env, fetchFn);
+    enforceRateLimit(`create-uid:${claims.uid}`, 20);
+    const accessToken = await googleAccessToken(sa, fetchFn);
+    const base = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
+    const fsGet = async (path) => {
+      const resp = await fetchFn(`${base}/${path}`, { headers: { Authorization: `Bearer ${accessToken}` } });
+      if (resp.status === 404) return null;
+      if (!resp.ok) throw err('ORDER_CREATE_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي، ومفيش حاجة اتبعتت.');
+      return resp.json();
+    };
+    const docName = (path) => `projects/${projectId}/databases/(default)/documents/${path}`;
+    const now = Date.now();
+
+    if (kind === 'rx') {
+      const [commerceDoc, partnerDoc] = await Promise.all([
+        fsGet(`commercePharmacies/${encodeURIComponent(input.pharmacyId)}`),
+        fsGet(`partners/${encodeURIComponent(input.pharmacyId)}`),
+      ]);
+      const threadId = randomId('RX');
+      const { thread } = planRxCreate({
+        uid: claims.uid, input, now, threadId,
+        commercePharmacy: commerceDoc ? decodeFields(commerceDoc.fields) : null,
+        partner: partnerDoc ? decodeFields(partnerDoc.fields) : null,
+      });
+      const commit = await fetchFn(`${base}:commit`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ writes: [{
+          update: { name: docName(`commerceRxThreads/${threadId}`), fields: encodeFields(thread) },
+          currentDocument: { exists: false },
+        }] }),
+      });
+      if (!commit.ok) throw err('ORDER_CREATE_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي، والروشتة ما اتبعتتش.');
+      return reply({ ok: true, thread, message: 'تم إرسال الروشتة للصيدلية.' }, 200, headers);
+    }
+
+    const loaded = await loadCatalogue(context, fetchFn, fsGet);
+    // Bounded replan on commit conflict: promo counters carry updateTime
+    // preconditions, so two simultaneous redemptions cannot both pass
+    // the per-user limit; the loser replans and is rejected cleanly.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const redemptionId = input.promoCode
+        ? `${input.promoCode}_${claims.uid}`.replace(/[^A-Za-z0-9_-]/g, '_') : '';
+      const [configDoc, commerceDoc, partnerDoc, promoDoc, redemptionDoc, paymentDoc, threadDoc] =
+        await Promise.all([
+          fsGet('commerceConfig/global'),
+          fsGet(`commercePharmacies/${encodeURIComponent(input.pharmacyId)}`),
+          fsGet(`partners/${encodeURIComponent(input.pharmacyId)}`),
+          input.promoCode ? fsGet(`commercePromos/${encodeURIComponent(input.promoCode)}`) : null,
+          input.promoCode ? fsGet(`commercePromoRedemptions/${encodeURIComponent(redemptionId)}`) : null,
+          input.paymentMethod !== 'cash'
+            ? fsGet(`commercePharmacyPaymentPrivate/${encodeURIComponent(input.pharmacyId)}`) : null,
+          input.prescriptionThreadId
+            ? fsGet(`commerceRxThreads/${encodeURIComponent(input.prescriptionThreadId)}`) : null,
+        ]);
+      const orderId = randomId('DW');
+      const redemption = redemptionDoc ? decodeFields(redemptionDoc.fields) : null;
+      const { order } = planOrderCreate({
+        uid: claims.uid, input, now, orderId,
+        commercePharmacy: commerceDoc ? decodeFields(commerceDoc.fields) : null,
+        partner: partnerDoc ? decodeFields(partnerDoc.fields) : null,
+        config: configDoc ? decodeFields(configDoc.fields) : null,
+        catalogue: loaded.entries,
+        promo: promoDoc ? decodeFields(promoDoc.fields) : null,
+        promoRedemptionCount: Number(redemption?.count) || 0,
+        paymentPrivate: paymentDoc ? decodeFields(paymentDoc.fields) : null,
+        prescriptionThread: threadDoc ? decodeFields(threadDoc.fields) : null,
+      });
+      const writes = [{
+        update: { name: docName(`commerceOrders/${orderId}`), fields: encodeFields(order) },
+        currentDocument: { exists: false },
+      }];
+      if (input.promoCode) {
+        const promo = decodeFields(promoDoc.fields);
+        writes.push({
+          update: {
+            name: promoDoc.name,
+            fields: encodeFields({ usedCount: (Number(promo.usedCount) || 0) + 1, updatedAt: now }),
+          },
+          updateMask: { fieldPaths: ['usedCount', 'updatedAt'] },
+          currentDocument: { updateTime: promoDoc.updateTime },
+        }, {
+          update: {
+            name: docName(`commercePromoRedemptions/${redemptionId}`),
+            fields: encodeFields({
+              code: input.promoCode, patientUid: claims.uid,
+              count: (Number(redemption?.count) || 0) + 1, updatedAt: now,
+            }),
+          },
+          ...(redemptionDoc
+            ? { updateMask: { fieldPaths: ['code', 'patientUid', 'count', 'updatedAt'] },
+                currentDocument: { updateTime: redemptionDoc.updateTime } }
+            : { currentDocument: { exists: false } }),
+        });
+      }
+      const commit = await fetchFn(`${base}:commit`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ writes }),
+      });
+      if (commit.ok)
+        return reply({ ok: true, order, message: 'تم إرسال الطلب للصيدلية.' }, 200, headers);
+      if (commit.status !== 409 && commit.status !== 400)
+        throw err('ORDER_CREATE_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي، والطلب ما اتبعتش.');
+    }
+    throw err('CONFLICT', 409, 'حصل تعارض أثناء إرسال الطلب، جرّب تاني. مفيش طلب مكرر اتبعت.');
+  } catch (e) {
+    if (e instanceof OrderFlowError || (e?.code && e?.status && e?.message)) {
+      const h = e.retryAfterSec ? { ...headers, 'Retry-After': String(e.retryAfterSec) } : headers;
+      return reply({ ok: false, error: e.code, message: e.message }, e.status, h);
+    }
+    return reply({ ok: false, error: 'ORDER_CREATE_UNAVAILABLE', message: 'خدمة الطلبات مش متاحة دلوقتي، ومفيش حاجة اتبعتت.' }, 503, headers);
+  }
+}
+
+export const makeCreateHandlers = (kind) => ({
+  onRequestOptions: orderCreateOptions,
+  onRequestPost: (context) => handleCreate(kind, context),
+});

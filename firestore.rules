@@ -1364,61 +1364,12 @@ service cloud.firestore {
         canAccessPharmacyTenantStrict(resource.data) ||
         (userHasRoleIn(['courier']) && (resource.data.get('courierUid', '') == request.auth.uid || resource.data.get('courierId', '') == request.auth.uid))
       );
-      // A new order is checked against the platform's own sales settings, so turning
-      // orders off, a minimum order value or a delivery fee is enforced by the server
-      // and not only by the checkout screen.
-      allow create: if isSignedIn()
-        && request.resource.data.patientUid == request.auth.uid
-        && (!('uid' in request.resource.data)
-            || request.resource.data.uid == request.auth.uid)
-        && request.resource.data.pharmacyId is string
-        && request.resource.data.pharmacyId.size() > 0
-        && request.resource.data.status == 'pending'
-        && request.resource.data.items is list
-        && request.resource.data.items.size() > 0
-        && request.resource.data.items.size() <= 60
-        && orderMoneyIsConsistent(request.resource.data)
-        && request.resource.data.get('collectedCash', request.resource.data.total) == request.resource.data.total
-        && request.resource.data.subtotal - request.resource.data.discount >= minimumOrderEgp()
-        && (
-          (expectedDeliveryFee(request.resource.data.pharmacyId) is number
-            && request.resource.data.deliveryFee == expectedDeliveryFee(request.resource.data.pharmacyId))
-          || (expectedDeliveryFee(request.resource.data.pharmacyId) == null
-            && request.resource.data.deliveryFee <= 200)
-        )
-        && salesFlagEnabled('acceptingOrders')
-        && validOrderPaymentCreate(request.resource.data)
-        // The customer's phone, address and GPS belong in commerceOrderContacts, never here.
-        && !('savedPhone' in request.resource.data)
-        && !('savedAddress' in request.resource.data)
-        && !('savedGps' in request.resource.data)
-        // Order-flow fields are server-written after creation, never born
-        // on a client-created order.
-        && !('returnRequest' in request.resource.data)
-        && !('rejectionReason' in request.resource.data)
-        && !('cancelReason' in request.resource.data)
-        && request.resource.data.get('returnNote', '') == ''
-        // No server field is ever born on a client-created order: stock
-        // stamps, acceptance/approval stamps, provisional totals, courier
-        // assignment, rating, chat and lifecycle stamps are written only
-        // by the trusted endpoints or the bounded update paths above.
-        && !request.resource.data.keys().hasAny([
-             'deducted', 'stockDeductedAt', 'stockDeductionSkipped',
-             'stockRestoreAppliedAt', 'stockReturnAppliedAt',
-             'returnRestockedAt', 'returnedAt', 'returnReason',
-             'locationRevealed', 'customerApproval', 'customerDecidedAt',
-             'acceptedVia', 'totalsProvisional', 'provisionalTotal',
-             'availableSubtotal', 'alternativeSubtotal',
-             'courierId', 'courierUid', 'courierName', 'courierPhone',
-             'courierAssignedAt', 'rating', 'archivedAt', 'seenAt',
-             'pickedUpAt', 'deliveredAt', 'deliveredBy', 'cancelledAt',
-             'cancelledBy', 'chatExpiresAt', 'chatClearedAt'])
-        && (!('chat' in request.resource.data)
-            || (request.resource.data.chat is list
-                && request.resource.data.chat.size() == 0))
-        // A client cannot grant itself a discount: promo value is applied
-        // by the trusted endpoint when commerce opens, never at create.
-        && request.resource.data.discount == 0;
+      // Creation is server-only (POST /api/orders): the rules cannot check
+      // that medicines exist in the catalogue, quantities are sane, the
+      // pharmacy is approved, a promo discount is real, or a line needs a
+      // prescription. The trusted endpoint validates all of that and
+      // writes with the service account; no client creates an order.
+      allow create: if false;
       allow update: if adminOrderUpdate()
         || (isPatientOfOrder() && patientOrderUpdate())
         || pharmacyOrderUpdate()
@@ -1484,13 +1435,9 @@ service cloud.firestore {
         resource.data.uid == request.auth.uid ||
         canAccessPharmacyTenantStrict(resource.data)
       );
-      allow create: if isSignedIn()
-        && request.resource.data.patientUid == request.auth.uid
-        && (!('uid' in request.resource.data)
-            || request.resource.data.uid == request.auth.uid)
-        && request.resource.data.pharmacyId is string
-        && request.resource.data.pharmacyId.size() > 0
-        && !('quotedTotalEgp' in request.resource.data);
+      // Creation is server-only (POST /api/rx-threads): approved pharmacy
+      // and bounded first message/image are validated there.
+      allow create: if false;
       // The patient may reply and accept a quote, but never re-price it; the pharmacy
       // may quote, but never re-point the thread at another patient or pharmacy.
       allow update: if isSignedIn() && (
@@ -1509,6 +1456,12 @@ service cloud.firestore {
         )
       );
       allow delete: if false; // server-side cleanup only (Admin SDK)
+    }
+
+    // Per-user promo redemption counters, written only by the trusted
+    // order-creation endpoint in the same commit as the order.
+    match /commercePromoRedemptions/{redemptionId} {
+      allow read, write: if false;
     }
 
     match /commercePromos/{code} {

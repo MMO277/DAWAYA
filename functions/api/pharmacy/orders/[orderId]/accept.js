@@ -48,9 +48,10 @@
  *
  * Alternatives: a decision may mark a line 'alternative' ONLY with an
  * alternativeMedId from the catalogue (free-text alternativeName alone is
- * rejected). The server validates the alternative exists, requires the
- * same active ingredient as the original when ingredient data is known
- * for both, prices it from the catalogue server-side, and snapshots
+ * rejected). The server validates the alternative exists and requires
+ * the same active ingredient, dosage form, route AND strength/
+ * concentration as the original, all known in the catalogue (unknown
+ * data fails closed), prices it from the catalogue server-side, and snapshots
  * alternative:{medId,name,unitPrice,qty,unit,deducted:false} plus
  * alternativeName for back-compat. Alternative lines are NOT deducted or
  * charged at accept time: the order goes awaiting_customer with
@@ -64,7 +65,7 @@
  * deterministic per order+medicine, and an already-accepted order is a
  * no-op, so retries/replays cannot deduct twice.
  */
-import { ingredientsMatch } from '../../../../_orderFlowCore.js';
+import { alternativeMatch } from '../../../../_orderFlowCore.js';
 
 const ALLOWED_PROJECTS = new Set(['dawaya-staging-962ea', 'dawaya-343f8']);
 const ALLOWED_ORIGINS = new Set([
@@ -293,7 +294,7 @@ export function resolvePricingConfig(configData) {
  * falls back to the stored quote (then 50, the client's own fallback)
  * instead of the client's max(1, ...) 1-EGP price.
  */
-function serverUnitPrice(rule, unit, quoted, pricing, allowLooseMarkup, cataloguePrice) {
+export function serverUnitPrice(rule, unit, quoted, pricing, allowLooseMarkup, cataloguePrice) {
   if (pricing?.unified) {
     // Catalogue box price only; markup is inactive under unified (client parity).
     const box = Number(cataloguePrice);
@@ -337,6 +338,13 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
     return { noop: true, remoteStatus: status, orderPatch: {}, inventoryEntries: {}, stockLedger: null, unitRulesMirror: null, message: 'الطلب ده اتقبل قبل كده، ومفيش خصم تاني حصل.' };
   if (!['pending', 'seen'].includes(status))
     throw err('INVALID_TRANSITION', 409, `ما ينفعش تقبل طلب حالته «${status}».`);
+  // Rx/controlled lines are flagged by the trusted creation endpoint.
+  // Acceptance (dispensing) is refused until the assigned pharmacy has
+  // stamped a prescription review through the trusted endpoint.
+  if ((order.prescriptionReviewRequired === true
+      || (Array.isArray(order.items) && order.items.some((it) => it?.rxRequired === true)))
+      && !order.prescriptionVerifiedAt)
+    throw err('RX_REVIEW_REQUIRED', 409, 'الطلب فيه أصناف محتاجة روشتة. راجع الروشتة وسجّل مراجعتها الأول، فالطلب ما اتقبلش ومفيش حاجة اتخصمت.');
   const items = Array.isArray(order.items) ? order.items : null;
   if (!items || !items.length) throw err('EMPTY_ORDER', 422, 'الطلب ده مفيهوش أصناف.');
   if (items.length > MAX_LINES) throw err('TOO_MANY_LINES', 422, `الطلب فيه أكتر من ${MAX_LINES} بند، ما ينفعش يتقبل.`);
@@ -379,8 +387,17 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
       if (!isMap(entry))
         throw err('ALTERNATIVE_NOT_FOUND', 422, 'البديل المختار مش موجود في الموسوعة، فالطلب ما اتقبلش.');
       const original = catalogue[medId];
-      if (ingredientsMatch(original?.ingredient, entry.ingredient) === false)
-        throw err('ALTERNATIVE_INGREDIENT_MISMATCH', 422, `البديل «${String(entry.name || alternativeMedId)}» مادته الفعالة مختلفة عن «${String(it?.medName || medId)}»، فالطلب ما اتقبلش. اختار بديل بنفس المادة الفعالة.`);
+      if (!isMap(original))
+        throw err('ALTERNATIVE_ORIGINAL_UNKNOWN', 422, `الصنف الأصلي «${String(it?.medName || medId)}» مش موجود في الموسوعة، فمش قادرين نتحقق إن البديل مطابق. علّم الصنف غير متوفر بدل البديل.`);
+      if (alternativeMedId === medId)
+        throw err('ALTERNATIVE_SAME_MEDICINE', 422, 'البديل هو نفس الصنف الأصلي، فالطلب ما اتقبلش.');
+      const match = alternativeMatch(original, entry);
+      if (!match.ok) {
+        const failed = [!match.checks.ingredient && 'المادة الفعالة', !match.checks.form && 'الشكل الدوائي',
+          !match.checks.route && 'طريقة الاستعمال', !match.checks.strength && 'التركيز']
+          .filter(Boolean).join(' و');
+        throw err('ALTERNATIVE_MISMATCH', 422, `البديل «${String(entry.name || alternativeMedId)}» مش مطابق للأصلي في ${failed} (أو البيانات دي مش مسجلة في الموسوعة)، فالطلب ما اتقبلش. اختار بديل مطابق تمامًا أو علّم الصنف غير متوفر.`);
+      }
       if (!(Number(entry.price) > 0) && !(Number(unitRules[alternativeMedId]?.boxPrice) > 0))
         throw err('PRICE_UNAVAILABLE', 422, `سعر البديل «${String(entry.name || alternativeMedId)}» غير متاح في الموسوعة، فالطلب ما اتقبلش.`);
       const altUnitPrice = serverUnitPrice(unitRules[alternativeMedId], unit, entry.price, pricing,
@@ -391,6 +408,8 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
         medId: alternativeMedId,
         name: String(entry.name || alternativeMedId).slice(0, 200),
         unitPrice: altUnitPrice, qty, unit, deducted: false,
+        ingredient: String(entry.ingredient || ''), form: String(entry.form || ''),
+        route: String(entry.route || ''), strength: String(entry.strength || ''),
       };
       next.alternativeName = next.alternative.name;
     } else {
@@ -576,7 +595,7 @@ export function parseCatalogueIndex(items) {
   }
   return out;
 }
-/** Full catalogue entries for alternative validation: name/ingredient/price. */
+/** Full catalogue entries for alternative/order validation: name/ingredient/price/form/route/strength/category. */
 export function parseCatalogueEntries(items) {
   const out = {};
   if (!Array.isArray(items)) return out;
@@ -588,6 +607,10 @@ export function parseCatalogueEntries(items) {
       name: String(m?.a || m?.n || id),
       ingredient: String(m?.g || ''),
       price: price > 0 ? price : null,
+      form: String(m?.f || ''),
+      route: String(m?.r || ''),
+      strength: String(m?.s || ''),
+      category: String(m?.k || ''),
     };
   }
   return out;
@@ -601,7 +624,7 @@ export function applyPriceOverrides(prices, overrides) {
     }
   return out;
 }
-async function loadCatalogue(context, fetchFn, fsGet) {
+export async function loadCatalogue(context, fetchFn, fsGet) {
   const origin = new URL(context.request.url).origin;
   const now = Date.now();
   if (!catalogueCache.prices || catalogueCache.origin !== origin || now - catalogueCache.at >= 3600e3) {

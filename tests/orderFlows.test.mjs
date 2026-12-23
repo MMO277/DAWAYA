@@ -13,10 +13,10 @@ const shelf = (tabs) => ({ shelfUnits: tabs, warehouseBoxes: 0, outOfStock: fals
 const priv = (inventories) => ({ inventories, stockLedger: [] });
 
 const catalogue = {
-  a: { name: 'أصلي أ', ingredient: 'Paracetamol', price: 50 },
-  b: { name: 'بديل ب', ingredient: 'paracetamol', price: 65 },
-  c: { name: 'مختلف ج', ingredient: 'Ibuprofen', price: 40 },
-  d: { name: 'من غير مادة', ingredient: '', price: 30 },
+  a: { name: 'أصلي أ', ingredient: 'Paracetamol', price: 50, form: 'tablet', route: 'oral', strength: '500mg' },
+  b: { name: 'بديل ب', ingredient: 'paracetamol', price: 65, form: 'tablet', route: 'oral', strength: '0.5 g' },
+  c: { name: 'مختلف ج', ingredient: 'Ibuprofen', price: 40, form: 'tablet', route: 'oral', strength: '500mg' },
+  d: { name: 'من غير مادة', ingredient: '', price: 30, form: 'tablet', route: 'oral', strength: '500mg' },
 };
 
 /* ---------- accept: alternative validation / pricing / no deduction ---------- */
@@ -45,7 +45,7 @@ test('accept alternative: catalogue snapshot, price diff, NOT deducted/charged, 
   assert.deepEqual(r.inventoryEntries, {});
   assert.equal(r.orderPatch.deducted, false);
   const line = r.orderPatch.items[0];
-  assert.deepEqual(line.alternative, { medId: 'b', name: 'بديل ب', unitPrice: 65, qty: 2, unit: 'box', deducted: false });
+  assert.deepEqual(line.alternative, { medId: 'b', name: 'بديل ب', unitPrice: 65, qty: 2, unit: 'box', deducted: false, ingredient: 'paracetamol', form: 'tablet', route: 'oral', strength: '0.5 g' });
   assert.equal(line.alternativeName, 'بديل ب');
   assert.equal(line.unitPrice, 50); // original price kept for the diff
   assert.equal(line.deducted, false);
@@ -84,7 +84,7 @@ test('accept alternative: ingredient mismatch / unknown alt / free-text / tamper
   const items = [{ medId: 'a', medName: 'أصلي أ', qty: 1, unit: 'box', unitPrice: 50 }];
   const base = { order: acceptOrder(items), privateData: priv({ a: shelf(100) }), publicPharmacy: null, mode: 'partial', now, catalogue };
   assert.throws(() => planTrustedAcceptance({ ...base, decisions: [{ availability: 'alternative', alternativeMedId: 'c' }] }),
-    (e) => e.code === 'ALTERNATIVE_INGREDIENT_MISMATCH');
+    (e) => e.code === 'ALTERNATIVE_MISMATCH');
   assert.throws(() => planTrustedAcceptance({ ...base, decisions: [{ availability: 'alternative', alternativeMedId: 'zzz' }] }),
     (e) => e.code === 'ALTERNATIVE_NOT_FOUND');
   assert.throws(() => planTrustedAcceptance({ ...base, decisions: [{ availability: 'alternative', alternativeName: 'بديل ب' }] }),
@@ -95,9 +95,10 @@ test('accept alternative: ingredient mismatch / unknown alt / free-text / tamper
     (e) => e.code === 'INVALID_INPUT');
   assert.throws(() => validateAcceptBody({ decisions: [{ availability: 'alternative', alternativeMedId: 'b', unitPrice: 1 }] }),
     (e) => e.code === 'INVALID_INPUT');
-  // Unknown ingredient on one side: allowed (known-data rule only).
-  const ok = planTrustedAcceptance({ ...base, decisions: [{ availability: 'alternative', alternativeMedId: 'd' }] });
-  assert.equal(ok.orderPatch.items[0].alternative.medId, 'd');
+  // Unknown ingredient/form/route/strength on either side: rejected
+  // (fail closed — equivalence must be proven, not assumed).
+  assert.throws(() => planTrustedAcceptance({ ...base, decisions: [{ availability: 'alternative', alternativeMedId: 'd' }] }),
+    (e) => e.code === 'ALTERNATIVE_MISMATCH');
   assert.equal(ingredientsMatch('Paracetamol+Caffeine', 'caffeine + paracetamol'), true);
   assert.equal(ingredientsMatch('', 'paracetamol'), null);
 });

@@ -11,30 +11,23 @@
  *   • Cloudflare Workers AI (context.env.AI) — last resort, needs no key.
  * A provider that fails, is rate limited or runs out of its daily allowance is parked with a
  * cooldown, so the next question starts on a provider that works. Two upstream attempts per request
- * is the ceiling. Answers to context-free questions are cached for an hour.
+ * is the ceiling. Answers are cached for an hour under a hash of the FULL
+ * prompt only (never a client-declared question key: that let one caller
+ * poison the answer another caller would receive for their question).
+ *
+ * Signed-in only: anonymous limits keyed on Origin/Referer/X-Forwarded-For
+ * are spoofable by any script, and isolate-local IP counters reset across
+ * isolates, so they were not a real budget. A valid Firebase ID token is
+ * required and the budget is enforced per uid as well as per IP.
  */
 const ipWindowMap = new Map();
-const MAX_REQ_PER_IP_PER_MIN = 35; // signed-in caller
-const MAX_ANON_REQ_PER_IP_PER_MIN = 8; // signed-out visitor
-const MAX_ANON_REQ_PER_IP_PER_DAY = 60;
+const MAX_REQ_PER_IP_PER_MIN = 35;
+const MAX_REQ_PER_UID_PER_MIN = 20;
 const FIREBASE_PROJECT_ID = 'dawaya-343f8';
 const JWK_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
 const ALLOWED_APP_HOSTS = new Set(['dawaya.online', 'www.dawaya.online', 'dawaya.pages.dev', 'mmo277.github.io', 'localhost', '127.0.0.1']);
 let jwksCache = { at: 0, keys: null };
 
-// Signed-out visitors get a small daily budget per IP, so a script cannot farm the key.
-const anonDayMap = new Map();
-function checkAnonDailyBudget(ip) {
-  const today = new Date().toISOString().slice(0, 10);
-  const rec = anonDayMap.get(ip);
-  if (!rec || rec.day !== today) {
-    anonDayMap.set(ip, { day: today, count: 1 });
-    return true;
-  }
-  if (rec.count >= MAX_ANON_REQ_PER_IP_PER_DAY) return false;
-  rec.count += 1;
-  return true;
-}
 
 
 // A visitor with an empty profile still gets a patient block, written with placeholders. Those lines
@@ -75,6 +68,19 @@ function patientBlockIsPlaceholderOnly(prompt) {
   return lines.every((line) => PLACEHOLDER_PATIENT_LINES.has(line));
 }
 
+/** Cache key source: the full sanitized prompt, and nothing the client declares. */
+export function aiCacheKeySource(cleanPrompt, _body) {
+  return String(cleanPrompt || '').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+export function aiPromptCacheable(cleanPrompt, body) {
+  return !body?.inlineImageBase64 && !body?.inlineAudioBase64
+    && patientBlockIsPlaceholderOnly(String(cleanPrompt || ''));
+}
+/** Only Cloudflare's own connecting-IP header is trustworthy; XFF is client-spoofable. */
+export function clientIpOf(request) {
+  return request?.headers?.get('CF-Connecting-IP') || 'unknown';
+}
+
 function hostAllowed(value) {
   try {
     const u = new URL(String(value));
@@ -86,13 +92,6 @@ function hostAllowed(value) {
   }
 }
 
-function isAppRequest(request) {
-  const origin = request.headers.get('Origin');
-  if (origin && hostAllowed(origin)) return true;
-  const referer = request.headers.get('Referer');
-  if (referer && hostAllowed(referer)) return true;
-  return false;
-}
 
 function base64UrlToBytes(b64u) {
   const b64 = String(b64u).replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((String(b64u).length + 3) % 4);
@@ -121,15 +120,16 @@ async function verifyFirebaseIdToken(idToken) {
     const [headerB64, payloadB64, sigB64] = parts;
     const header = JSON.parse(new TextDecoder().decode(base64UrlToBytes(headerB64)));
     const payload = JSON.parse(new TextDecoder().decode(base64UrlToBytes(payloadB64)));
-    if (header?.alg !== 'RS256') return null;
+    if (header?.alg !== 'RS256' || !header.kid) return null;
     const nowSec = Math.floor(Date.now() / 1000);
-    if (!payload?.sub || typeof payload.sub !== 'string') return null;
+    if (!payload?.sub || typeof payload.sub !== 'string' || payload.sub.length > 128) return null;
     if (payload.aud !== FIREBASE_PROJECT_ID) return null;
     if (payload.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`) return null;
-    if (!payload.exp || Number(payload.exp) < nowSec) return null;
-    if (payload.iat && Number(payload.iat) > nowSec + 120) return null;
+    if (!payload.exp || Number(payload.exp) <= nowSec) return null;
+    if (!payload.iat || Number(payload.iat) > nowSec + 120) return null;
+    if (payload.auth_time && Number(payload.auth_time) > nowSec + 120) return null;
     const keys = await loadJwks();
-    const candidates = keys.filter((k) => !header.kid || k.kid === header.kid);
+    const candidates = keys.filter((k) => k.kid === header.kid);
     for (const jwk of candidates) {
       try {
         const key = await crypto.subtle.importKey(
@@ -160,6 +160,10 @@ let cachedModelsTimestamp = 0;
 
 function checkEdgeRateLimit(ip, maxPerMinute = MAX_REQ_PER_IP_PER_MIN) {
   const now = Date.now();
+  if (!ipWindowMap.has(ip) && ipWindowMap.size >= 5000) {
+    for (const [k, v] of ipWindowMap) if (!v.length || now - v[v.length - 1] >= 60000) ipWindowMap.delete(k);
+    while (ipWindowMap.size >= 5000) ipWindowMap.delete(ipWindowMap.keys().next().value);
+  }
   const prev = ipWindowMap.get(ip) || [];
   const recent = prev.filter((t) => now - t < 60000);
   if (recent.length >= maxPerMinute) return false;
@@ -770,34 +774,27 @@ export async function onRequestPost(context) {
     });
   }
 
-  const clientIp =
-    context.request.headers.get('CF-Connecting-IP') ||
-    context.request.headers.get('x-forwarded-for') ||
-    'unknown';
+  const clientIp = clientIpOf(context.request);
+  if (!checkEdgeRateLimit(`ip:${clientIp}`, MAX_REQ_PER_IP_PER_MIN)) {
+    return new Response(JSON.stringify({ error: 'RATE_LIMIT_EXCEEDED' }), {
+      status: 429,
+      headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': 'https://dawaya.online' },
+    });
+  }
 
-  // A signed-in caller (valid Firebase ID token) keeps the normal budget. Anyone else
-  // must at least be the app itself calling from a browser, and gets a small daily
-  // budget, so a bare script cannot spend the model key.
+  // Signed-in only (see header): Origin/Referer/XFF are spoofable, so
+  // there is no anonymous budget to bypass. An invalid/expired token is
+  // a 401, never a silent downgrade to anonymous.
   const authHeader = context.request.headers.get('Authorization') || '';
   const idToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
   const signedInUid = idToken ? await verifyFirebaseIdToken(idToken) : null;
-
   if (!signedInUid) {
-    if (!isAppRequest(context.request)) {
-      return new Response(JSON.stringify({ error: 'BROWSER_ONLY' }), {
-        status: 403,
-        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': 'https://dawaya.online' },
-      });
-    }
-    if (!checkAnonDailyBudget(clientIp)) {
-      return new Response(JSON.stringify({ error: 'ANONYMOUS_DAILY_LIMIT' }), {
-        status: 429,
-        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': 'https://dawaya.online' },
-      });
-    }
+    return new Response(JSON.stringify({ error: 'UNAUTHORIZED' }), {
+      status: 401,
+      headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': 'https://dawaya.online' },
+    });
   }
-
-  if (!checkEdgeRateLimit(clientIp, signedInUid ? MAX_REQ_PER_IP_PER_MIN : MAX_ANON_REQ_PER_IP_PER_MIN)) {
+  if (!checkEdgeRateLimit(`uid:${signedInUid}`, MAX_REQ_PER_UID_PER_MIN)) {
     return new Response(JSON.stringify({ error: 'RATE_LIMIT_EXCEEDED' }), {
       status: 429,
       headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': 'https://dawaya.online' },
@@ -825,29 +822,23 @@ export async function onRequestPost(context) {
     const cleanPrompt = sanitizeEdgePromptPii(rawPrompt);
 
     // ── Answer cache ───────────────────────────────────────────────────────────
-    // The same question asked twice should cost one model call, not two. Only a text-only,
-    // context-free prompt is cached: anything carrying a patient file, a medication list, an
-    // allergy list, a saved prescription, an image or a recording goes straight through, uncached.
-    // The app sends the visitor's own question separately, plus whether the prompt it built carries
-    // nothing of theirs. Only then is the answer the same for everyone and worth keeping.
-    const questionKey = String(body?.questionKey || '').slice(0, 600);
-    const declaredContextFree = body?.contextFree === true;
-    const carriesPersonalData = !patientBlockIsPlaceholderOnly(cleanPrompt);
-    const keySource = declaredContextFree && questionKey ? questionKey : cleanPrompt;
-    const cacheable =
-      !hasAudio &&
-      !body?.inlineImageBase64 &&
-      !carriesPersonalData &&
-      (declaredContextFree ? Boolean(questionKey) : true);
+    // The same prompt asked twice should cost one model call, not two.
+    // Only a text-only prompt with no personal data is cached, and the
+    // key is a hash of the FULL prompt. Client-declared questionKey /
+    // contextFree fields are ignored entirely: trusting them let a
+    // caller store an answer to their own poisoned prompt under another
+    // caller's question. A crafted prompt now only ever caches under
+    // itself, which no other caller's prompt will match.
+    const cacheable = aiPromptCacheable(cleanPrompt, body);
     let answerCache = null;
     let answerCacheKey = null;
     if (cacheable && typeof caches !== 'undefined' && caches.default) {
-      const normalized = keySource.replace(/\s+/g, ' ').trim().toLowerCase();
+      const normalized = aiCacheKeySource(cleanPrompt, body);
       if (normalized.length >= 12) {
         answerCache = caches.default;
-        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('dawaya-ai-answer-v1|' + normalized));
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('dawaya-ai-answer-v2|' + normalized));
         const hex = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
-        answerCacheKey = new Request(`https://dawaya-ai-answer-cache.internal/v1/${hex}`);
+        answerCacheKey = new Request(`https://dawaya-ai-answer-cache.internal/v2/${hex}`);
         try {
           const hit = await answerCache.match(answerCacheKey);
           if (hit) {

@@ -56,6 +56,9 @@ import {
   paymentInstructionsViaTrustedWorker,
   paymentSentViaTrustedWorker,
   paymentConfirmViaTrustedWorker,
+  courierReturnViaTrustedWorker,
+  prescriptionVerifyViaTrustedWorker,
+  trustedAcceptBaseUrl,
   PaymentInstructionsResult,
   TrustedOrderFlowResult,
 } from './trustedOrderAcceptClient';
@@ -259,6 +262,8 @@ export interface OrderLineItem {
   alternative?: OrderLineAlternative;
   /** True when this line's original medicine was deducted from stock. */
   deducted?: boolean;
+  /** Server flag at creation: Rx/controlled line, prescription review required. */
+  rxRequired?: boolean;
 }
 
 export interface OrderReturnRequest {
@@ -414,6 +419,11 @@ export interface DawayaCommerceOrder {
   alternativeSubtotal?: number;
   chatExpiresAt?: number;
   chatClearedAt?: number;
+  /** Server-set at creation when any line is Rx/controlled. */
+  prescriptionReviewRequired?: boolean;
+  prescriptionVerifiedAt?: number;
+  prescriptionThreadId?: string;
+  promoCode?: string;
   time: string;
   createdAt?: number;
   updatedAt?: number;
@@ -796,13 +806,67 @@ export function orderDocPayload(
   return cleanDoc(payload);
 }
 
+export interface SubmitOrderInput {
+  pharmacyId: string;
+  items: Array<{ medId: string; unit: RetailUnit; qty: number }>;
+  paymentMethod: string;
+  promoCode?: string;
+  patientName?: string;
+  prescriptionThreadId?: string;
+}
+
+async function postTrustedCreate<T>(path: string, body: Record<string, unknown>, pick: (data: any) => T | null): Promise<T> {
+  const user = auth?.currentUser;
+  if (!user) throw new Error('لازم تسجل دخولك الأول، ومفيش حاجة اتبعتت.');
+  const idToken = await user.getIdToken();
+  const base = trustedAcceptBaseUrl().replace(/\/+$/, '');
+  let resp: Response;
+  try {
+    resp = await fetch(`${base}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new Error('مفيش اتصال بخدمة الطلبات، ومفيش حاجة اتبعتت. جرّب تاني.');
+  }
+  const data = await resp.json().catch(() => ({}));
+  const picked = resp.ok && data?.ok === true ? pick(data) : null;
+  if (!picked) throw new Error(String(data?.message || 'الإرسال ما كملش، ومفيش حاجة اتبعتت.'));
+  return picked;
+}
+
 /**
- * Writes one order to Firestore and resolves only when the write is acknowledged.
- * Throws on any failure so the caller can tell the patient instead of showing a false success.
+ * Creates one order ONLY through the trusted endpoint, which validates
+ * the medicines, quantities, approved pharmacy, promo discount and
+ * payment method server-side and returns the order as stored (server
+ * prices/totals). Direct Firestore creation is denied in the rules.
+ * Throws on any failure so the caller never shows a false success.
  */
-export async function submitCommerceOrder(order: DawayaCommerceOrder): Promise<void> {
-  if (!configured || !db) throw new Error('commerce store is not configured');
-  await setDoc(doc(db, COL_ORDERS, order.id), orderDocPayload(order, Date.now(), { forCreate: true }), { merge: true });
+export async function submitCommerceOrder(input: SubmitOrderInput): Promise<DawayaCommerceOrder> {
+  return postTrustedCreate('/api/orders', {
+    pharmacyId: input.pharmacyId,
+    items: input.items.map((it) => ({ medId: it.medId, unit: it.unit, qty: it.qty })),
+    paymentMethod: input.paymentMethod,
+    ...(input.promoCode ? { promoCode: input.promoCode } : {}),
+    ...(input.patientName ? { patientName: input.patientName } : {}),
+    ...(input.prescriptionThreadId ? { prescriptionThreadId: input.prescriptionThreadId } : {}),
+  }, (data) => (data?.order?.id ? (data.order as DawayaCommerceOrder) : null));
+}
+
+/** Creates one prescription thread ONLY through the trusted endpoint. */
+export async function submitRxThread(input: {
+  pharmacyId: string;
+  patientName?: string;
+  text?: string;
+  imageDataUrl?: string;
+}): Promise<RxQuoteThread> {
+  return postTrustedCreate('/api/rx-threads', {
+    pharmacyId: input.pharmacyId,
+    ...(input.patientName ? { patientName: input.patientName } : {}),
+    ...(input.text ? { text: input.text } : {}),
+    ...(input.imageDataUrl ? { imageDataUrl: input.imageDataUrl } : {}),
+  }, (data) => (data?.thread?.id ? (data.thread as RxQuoteThread) : null));
 }
 
 /**
@@ -1165,7 +1229,10 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
   if (prev.orders !== next.orders) {
     next.orders.forEach((ord) => {
       const prevOrd = prev.orders.find((x) => x.id === ord.id);
-      if (!prevOrd || docSignature(cleanDoc(prevOrd)) !== docSignature(cleanDoc(ord))) {
+      // A brand-new local order was just created by the trusted endpoint
+      // and inserted for display; writing it back directly is denied by
+      // the rules and must never be attempted.
+      if (prevOrd && docSignature(cleanDoc(prevOrd)) !== docSignature(cleanDoc(ord))) {
         void setDoc(doc(db, COL_ORDERS, ord.id), orderDocPayload(ord, now), { merge: true }).catch(
           (e: unknown) => reportCommerceWriteFailure('order', ord.id, e)
         );
@@ -1177,7 +1244,8 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
   if (prev.rxThreads !== next.rxThreads) {
     next.rxThreads.forEach((rx) => {
       const prevRx = prev.rxThreads.find((x) => x.id === rx.id);
-      if (!prevRx || docSignature(cleanDoc(prevRx)) !== docSignature(cleanDoc(rx))) {
+      // Same as orders: new threads are server-created, never client-written.
+      if (prevRx && docSignature(cleanDoc(prevRx)) !== docSignature(cleanDoc(rx))) {
         void setDoc(doc(db, COL_RX, rx.id), cleanDoc({ ...rx, updatedAt: now }), { merge: true }).catch((e: unknown) => reportCommerceWriteFailure('rx', rx.id, e));
       }
     });
@@ -1946,59 +2014,10 @@ export function subscribePharmacyPrivate(pharmacyId: string): Unsubscribe {
   );
 }
 
-export interface ServerStockReturnResult {
-  /** The endpoint answered 2xx. */
-  ok: boolean;
-  /** Units actually went back on the shelf in this call. */
-  applied: boolean;
-  /** Another caller had already applied this order's restore. */
-  already: boolean;
-  /** Why nothing was applied: NOT_CANCELLED, NOT_DEDUCTED, NO_LINES, NO_PHARMACY. */
-  reason?: string;
-}
-
-/**
- * Same call as requestServerStockReturn, but keeps the endpoint's answer so the caller can
- * tell "the shelf was restored"from "the order was not cancelled yet when the server looked".
- */
-export async function requestServerStockReturnDetailed(
-  orderId: string,
-  kind: 'return'| 'cancel'
-): Promise<ServerStockReturnResult> {
-  const failed: ServerStockReturnResult = { ok: false, applied: false, already: false };
-  try {
-    const user = auth?.currentUser;
-    if (!user) return failed;
-    const token = await user.getIdToken();
-    const resp = await fetch('/api/stock-return', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`},
-      body: JSON.stringify({ orderId, kind }),
-    });
-    let body: { applied?: unknown; already?: unknown; reason?: unknown } | null = null;
-    try {
-      body = (await resp.json()) as { applied?: unknown; already?: unknown; reason?: unknown };
-    } catch {
-      body = null;
-    }
-    return {
-      ok: resp.ok,
-      applied: body?.applied === true,
-      already: body?.already === true,
-      reason: typeof body?.reason === 'string'? body.reason : undefined,
-    };
-  } catch {
-    return failed;
-  }
-}
-
-export async function requestServerStockReturn(
-  orderId: string,
-  kind: 'return'| 'cancel'
-): Promise<boolean> {
-  const result = await requestServerStockReturnDetailed(orderId, kind);
-  return result.ok;
-}
+// The legacy /api/stock-return endpoint is retired (410): courier returns
+// go through courierReturnOrder below, pharmacy returns/cancels and
+// customer decline through their trusted endpoints. No client code may
+// call the legacy path again.
 
 /**
  * Trusted order-flow actions. Each one goes ONLY through its server
@@ -2064,6 +2083,23 @@ export function pharmacyCancelAwaitingOrder(
   reason: string
 ): Promise<TrustedOrderFlowResult> {
   return withIdToken((idToken) => pharmacyCancelViaTrustedWorker({ orderId, idToken, reason }));
+}
+
+/** Assigned courier records a partial/full return; server restocks exactly once. */
+export function courierReturnOrder(
+  orderId: string,
+  reason: string,
+  lines: Array<{ index: number; returnedQty: number }>
+): Promise<TrustedOrderFlowResult> {
+  return withIdToken((idToken) => courierReturnViaTrustedWorker({ orderId, idToken, reason, lines }));
+}
+
+/** Assigned pharmacy stamps prescription review for an Rx/controlled order. */
+export function pharmacyVerifyPrescriptionOrder(
+  orderId: string,
+  reason: string
+): Promise<TrustedOrderFlowResult> {
+  return withIdToken((idToken) => prescriptionVerifyViaTrustedWorker({ orderId, idToken, reason }));
 }
 
 /**

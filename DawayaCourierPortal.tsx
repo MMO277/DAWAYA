@@ -8,7 +8,7 @@ import {
  ensureOrderContacts,
  useDawayaCommerce,
  isOrderArchived,
- requestServerStockReturn,
+ courierReturnOrder,
  confirmPaymentReceipt,
 } from './dawayaCommerceStore';
 import { PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, orderPaymentOf } from './paymentMethods';
@@ -22,6 +22,7 @@ export default function DawayaCourierPortal() {
  const [returnReason, setReturnReason] = useState('');
  const [toast, setToast] = useState('');
  const [paymentBusyOrderIds, setPaymentBusyOrderIds] = useState<Set<string>>(new Set());
+ const [returnBusy, setReturnBusy] = useState(false);
 
  const notify = (msg: string) => {
  setToast(msg);
@@ -55,13 +56,20 @@ export default function DawayaCourierPortal() {
  const routePlan = useMemo(() => solveCourierOptimalRoute(rawDeliveries), [rawDeliveries]);
  const courierName = (order: DawayaCommerceOrder) =>
  (state.couriers || []).find((c) => c.id === order.courierId)?.name || '';
+ // The medicine actually handed over: an alternative line dispensed the
+ // alternative, so returns show/restock/refund that, never the original.
+ const actualLine = (it: DawayaCommerceOrder['items'][number]) =>
+ it.availability === 'alternative' && it.alternative
+ ? { name: it.alternative.name, unit: it.alternative.unit, unitPrice: it.alternative.unitPrice }
+ : { name: it.medName, unit: it.unit, unitPrice: it.unitPrice };
  const returnPreview = returnOrder
  ? returnOrder.items.reduce(
  (acc, it, idx) => {
+ if (it.availability === 'unavailable') return acc;
  const rq = Math.min(it.qty, Math.max(0, Number(returnQtys[String(idx)]) || 0));
  return {
  qty: acc.qty + rq,
- value: Math.round((acc.value + rq * Number(it.unitPrice || 0)) * 100) / 100,
+ value: Math.round((acc.value + rq * Number(actualLine(it).unitPrice || 0)) * 100) / 100,
  };
  },
  { qty: 0, value: 0 }
@@ -73,55 +81,36 @@ export default function DawayaCourierPortal() {
  return [...rawDeliveries].sort((a, b) => (rankMap.get(a.id) ?? 999) - (rankMap.get(b.id) ?? 999));
  }, [rawDeliveries, useOptimalRoute, routePlan]);
 
- const confirmReturn = () => {
- if (!returnOrder) return;
- let totalRet = 0;
- let totalOrd = 0;
- let retVal = 0;
- const labels: string[] = [];
-
- // The courier records the return on the order only. Shelf stock belongs to the
- // pharmacy's own document, which the courier account cannot write, so the
- // pharmacy portal applies these returned quantities to its stock once.
- updateState((prev) => {
- const updatedItems = returnOrder.items.map((it, lineIdx) => {
- totalOrd += it.qty;
- const rq = Math.min(it.qty, Math.max(0, Number(returnQtys[String(lineIdx)]) || 0));
- if (rq > 0) {
- totalRet += rq;
- retVal += it.unitPrice * rq;
- labels.push(`${it.medName} (${rq} ${COMMERCE_UNIT_LABELS[it.unit]})`);
- }
- return { ...it, returnedQty: rq };
- });
-
- if (totalRet === 0) return prev;
- const netCash = Math.max(0, Math.round(((returnOrder.collectedCash || returnOrder.total) - retVal) * 100) / 100);
- const nextStatus = totalRet >= totalOrd ? 'returned': 'partial_return';
-
- return {
- ...prev,
- orders: prev.orders.map((o) =>
- o.id === returnOrder.id
- ? {
- ...o,
- items: updatedItems,
- collectedCash: netCash,
- status: nextStatus,
- returnNote: `${labels.join('+ ')} — ${returnReason}`,
- // 0 rather than undefined: a merge write would otherwise keep an older
- // stamp and the return would never be applied again.
- stockReturnAppliedAt: 0,
- updatedAt: Date.now(),
- }
- : o
- ),
- };
- });
-
- void requestServerStockReturn(returnOrder.id, 'return');
+ const confirmReturn = async () => {
+ if (!returnOrder || returnBusy) return;
+ const lines = returnOrder.items
+ .map((it, idx) => ({
+ index: idx,
+ returnedQty: it.availability === 'unavailable'
+ ? 0
+ : Math.min(it.qty, Math.max(0, Number(returnQtys[String(idx)]) || 0)),
+ }))
+ .filter((l) => l.returnedQty > 0);
+ if (!lines.length) { notify('اكتب كمية مرتجع أكبر من صفر الأول'); return; }
+ // Server-only: the trusted endpoint records the return and restocks
+ // the actually-dispensed medicine atomically. A direct client write
+ // of returned/partial_return is denied by the rules, and showing
+ // success before the server answers would be a false success.
+ setReturnBusy(true);
+ try {
+ const result = await courierReturnOrder(
+ returnOrder.id,
+ returnReason.trim() || 'مرتجع عند الاستلام',
+ lines
+ );
+ if (result.ok) {
  setReturnOrder(null);
- notify('تم تسجيل المرتجع على الطلب — الكمية بترجع لرصيد رف الصيدلية تلقائيًا');
+ setReturnReason('');
+ }
+ notify(result.message);
+ } finally {
+ setReturnBusy(false);
+ }
  };
 
  return (
@@ -322,7 +311,7 @@ export default function DawayaCourierPortal() {
  onClick={() => {
  setReturnOrder(o);
  const init: Record<string, number> = {};
- o.items.forEach((it, idx) => { init[String(idx)] = idx === 0 ? 1 : 0; });
+ o.items.forEach((it, idx) => { init[String(idx)] = it.availability === 'unavailable' ? 0 : Math.max(Number(it.returnedQty) || 0, idx === 0 ? 1 : 0); });
  setReturnQtys(init);
  }}
  style={{ flex: 1, background: '#FFF1F2', color: '#BE123C', border: '1.5px solid #FDA4AF', borderRadius: '12px', padding: '11px', fontWeight: 800, fontSize: '0.84rem', cursor: 'pointer'}}
@@ -363,13 +352,14 @@ export default function DawayaCourierPortal() {
  </div>
  {returnOrder.items.map((it, lineIdx) => {
  const key = String(lineIdx);
- const maxQty = Number(it.qty) || 0;
+ const maxQty = it.availability === 'unavailable' ? 0 : Number(it.qty) || 0;
+ const actual = actualLine(it);
  return (
  <div key={key} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', padding: '10px', background: '#F8FAFC', borderRadius: '10px', border: '1px solid #E2E8F0'}}>
  <div>
- <div style={{ fontWeight: 800, fontSize: '0.84rem'}}>{it.medName}</div>
+ <div style={{ fontWeight: 800, fontSize: '0.84rem'}}>{actual.name}{it.availability === 'unavailable' ? ' (ما اتسلمش)' : ''}</div>
  <div style={{ fontSize: '0.74rem', color: '#64748B'}}>
- المطلوب: {it.qty} {COMMERCE_UNIT_LABELS[it.unit]} · {Number(it.unitPrice || 0)} ج.م للوحدة
+ المطلوب: {it.qty} {COMMERCE_UNIT_LABELS[actual.unit]} · {Number(actual.unitPrice || 0)} ج.م للوحدة
  </div>
  </div>
  <input
@@ -404,10 +394,11 @@ export default function DawayaCourierPortal() {
  </div>
  <button
  type="button"
- onClick={confirmReturn}
- style={{ background: '#BE123C', color: '#FFFFFF', border: 'none', borderRadius: '12px', padding: '11px', fontWeight: 800, cursor: 'pointer'}}
+ disabled={returnBusy}
+ onClick={() => void confirmReturn()}
+ style={{ background: '#BE123C', color: '#FFFFFF', border: 'none', borderRadius: '12px', padding: '11px', fontWeight: 800, cursor: returnBusy ? 'not-allowed' : 'pointer', opacity: returnBusy ? 0.65 : 1 }}
  >
- تأكيد المرتجع وردّ الكمية للمخزون تلقائيًا
+ {returnBusy ? 'بيتسجل المرتجع…' : 'تأكيد المرتجع وردّ الكمية للمخزون تلقائيًا'}
  </button>
  </div>
  </div>

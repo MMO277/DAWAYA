@@ -162,12 +162,15 @@ test('client posts payment actions to trusted paths with empty/whitelisted bodie
 
 /* ---------- rules source guards (emulator suite covers behaviour) ---------- */
 
-test('firestore.rules: identifiers private, payment server-owned, create validated', () => {
+test('firestore.rules: identifiers private, payment server-owned, create server-only', () => {
   const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
   assert.match(rules, /match \/commercePharmacyPaymentPrivate\/\{pharmacyId\}/);
   assert.match(rules, /allow get: if isPharmacyManagerOrOwnerStrict\(pharmacyId\);/);
   assert.match(rules, /match \/commerceOrderPayments\/\{orderId\} \{\s*allow read, write: if false;/);
-  assert.match(rules, /validOrderPaymentCreate\(request\.resource\.data\)/);
+  // Order creation (incl. payment-method validation) is server-only now.
+  assert.match(rules, /match \/commerceOrders\/\{orderId\} \{[\s\S]*?allow create: if false;/);
+  const createCore = readFileSync(new URL('../functions/_orderCreateCore.js', import.meta.url), 'utf8');
+  assert.match(createCore, /PAYMENT_METHOD_DISABLED/);
   assert.match(rules, /noPaymentIdentifiers\(request\.resource\.data\)/);
   assert.match(rules, /'availableSubtotal', 'alternativeSubtotal', 'payment'/);
 });

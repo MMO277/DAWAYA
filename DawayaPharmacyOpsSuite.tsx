@@ -27,6 +27,7 @@ import {
  getVisibleOrderChat,
  pharmacyReturnOrder,
  pharmacyCancelAwaitingOrder,
+ pharmacyVerifyPrescriptionOrder,
  unitsToBaseTablets,
  useDawayaCommerce,
  splitOrdersByArchive,
@@ -87,7 +88,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const [itemAvailDrafts, setItemAvailDrafts] = useState<Record<string, Record<string, OrderItemAvailability>>>({});
  const [itemAltDrafts, setItemAltDrafts] = useState<Record<string, Record<string, string>>>({});
  // Catalogue-picked alternative per line (free-text alone is not accepted).
- const [itemAltPicks, setItemAltPicks] = useState<Record<string, Record<string, { medId: string; name: string; boxPrice: number; ingredient: string }>>>({});
+ const [itemAltPicks, setItemAltPicks] = useState<Record<string, Record<string, { medId: string; name: string; boxPrice: number; ingredient: string; form: string; route: string; strength: string }>>>({});
  const [cancelReasonDrafts, setCancelReasonDrafts] = useState<Record<string, string>>({});
  const [returningOrderId, setReturningOrderId] = useState<string | null>(null);
  const [returnReasonDrafts, setReturnReasonDrafts] = useState<Record<string, string>>({});
@@ -377,7 +378,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  medId: it.medId,
  availability,
  ...(availability === 'alternative' && pick
- ? { alternativeMedId: pick.medId, alternativeName: pick.name, alternative: { medId: pick.medId, name: pick.name, unitPrice: altUnitPrice } }
+ ? { alternativeMedId: pick.medId, alternativeName: pick.name, alternative: { medId: pick.medId, name: pick.name, unitPrice: altUnitPrice, ingredient: pick.ingredient, form: pick.form, route: pick.route, strength: pick.strength } }
  : {}),
  };
  });
@@ -569,6 +570,19 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  } else {
  notifyError(result.message);
  }
+ } finally {
+ setFlowBusyOrderIds((prev) => { const next = new Set(prev); next.delete(orderId); return next; });
+ }
+ };
+
+ const verifyPrescription = async (orderId: string) => {
+ if (flowBusyOrderIds.has(orderId)) return;
+ if (!window.confirm('راجعت روشتة صالحة للطلب ده بنفسك؟ التسجيل ده بيفتح قبول الطلب.')) return;
+ setFlowBusyOrderIds((prev) => new Set(prev).add(orderId));
+ try {
+ const result = await pharmacyVerifyPrescriptionOrder(orderId, 'تمت مراجعة روشتة صالحة من الصيدلية');
+ if (result.ok) notify(result.message);
+ else notifyError(result.message);
  } finally {
  setFlowBusyOrderIds((prev) => { const next = new Set(prev); next.delete(orderId); return next; });
  }
@@ -1561,8 +1575,16 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  {o.status === 'pending'&& curAvail === 'alternative'&& (() => {
  const pick = itemAltPicks[o.id]?.[itemKey];
  const original = (allDbMeds || []).find((m) => m.i === it.medId);
- const suggestions = !pick && curAlt.trim().length >= 2
- ? getDawayaSearchSuggestions(allDbMeds || [], curAlt, 6).items.filter((m) => m.i !== it.medId)
+ // Only exact equivalents are offered: same ingredient, dosage form,
+ // route and strength/concentration as the original, all recorded.
+ // The server re-checks this at accept time and fails closed.
+ const normField = (v: unknown) => String(v || '').trim().toLowerCase();
+ const suggestions = !pick && curAlt.trim().length >= 2 && original
+ ? getDawayaSearchSuggestions(allDbMeds || [], curAlt, 24).items.filter((m) =>
+ m.i !== it.medId && normField(original.g) && normField(m.g) === normField(original.g)
+ && normField(original.f) && normField(m.f) === normField(original.f)
+ && normField(original.r) && normField(m.r) === normField(original.r)
+ && normField(original.s) && normField(m.s) === normField(original.s)).slice(0, 6)
  : [];
  const altUnitPriceOf = (medId: string, boxPrice: number) => {
  const calc = computeUnitPricing(state, ph.id, medId, boxPrice || 50);
@@ -1611,7 +1633,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  onClick={() => {
  setItemAltPicks((prev) => ({
  ...prev,
- [o.id]: { ...(prev[o.id] || {}), [itemKey]: { medId: m.i, name: m.a || m.n, boxPrice: Number(m.p) || 50, ingredient: m.g || '' } },
+ [o.id]: { ...(prev[o.id] || {}), [itemKey]: { medId: m.i, name: m.a || m.n, boxPrice: Number(m.p) || 50, ingredient: m.g || '', form: m.f || '', route: m.r || '', strength: m.s || '' } },
  }));
  setItemAlt(o.id, itemKey, m.a || m.n);
  }}
@@ -1619,7 +1641,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  >
  <strong style={{ color: '#0D1F38' }}>{m.a || m.n}</strong>
  <span style={{ color: '#92400E', fontWeight: 700 }}>
- {m.g ? `المادة الفعالة: ${m.g}${sameIngredient ? ' — نفس مادة الأصلي' : ''} • ` : ''}
+ {m.g ? `المادة الفعالة: ${m.g}${sameIngredient ? ' — نفس مادة الأصلي' : ''} • التركيز: ${m.s} • الشكل: ${m.f} • الطريقة: ${m.r} • ` : ''}
  {altUnitPrice} ج.م/{COMMERCE_UNIT_LABELS[it.unit]} بدل {it.unitPrice} ج.م — {diffLabel(altUnitPrice)}
  </span>
  </button>
@@ -1627,7 +1649,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  })}
  {curAlt.trim().length >= 2 && suggestions.length === 0 && (
  <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#92400E' }}>
- مفيش نتائج في الموسوعة للبحث ده — جرّب الاسم أو المادة الفعالة.
+ مفيش بديل مطابق تمامًا (نفس المادة والتركيز والشكل وطريقة الاستعمال) في نتائج البحث — جرّب اسم تاني أو علّم الصنف غير متوفر.
  </div>
  )}
  </div>
@@ -1669,6 +1691,22 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  </div>
  );
  })()}
+
+ {(o.prescriptionReviewRequired || o.items.some((it) => it.rxRequired)) && !o.prescriptionVerifiedAt && ['pending', 'seen'].includes(o.status) && (
+ <div style={{ border: '1px solid #FCA5A5', background: '#FFF7F7', borderRadius: '10px', padding: '10px', display: 'grid', gap: '8px'}}>
+ <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#991B1B'}}>
+ الطلب فيه أصناف محتاجة روشتة — القبول مقفول لحد ما تراجع روشتة صالحة وتسجل المراجعة
+ </div>
+ <button
+ type="button"
+ disabled={flowBusyOrderIds.has(o.id)}
+ onClick={() => void verifyPrescription(o.id)}
+ style={{ justifySelf: 'start', background: '#B91C1C', color: '#FFFFFF', border: 'none', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer'}}
+ >
+ راجعت الروشتة — تسجيل المراجعة
+ </button>
+ </div>
+ )}
 
  {o.status === 'awaiting_customer'&& (
  <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#FFFBEB', color: '#92400E', border: '1px solid #FDE68A'}}>

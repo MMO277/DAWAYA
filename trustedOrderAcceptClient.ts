@@ -288,3 +288,32 @@ export function paymentConfirmViaTrustedWorker(args: {
     idToken: args.idToken, body: {}, baseUrl: args.baseUrl, fetchFn: args.fetchFn,
   });
 }
+
+/** Assigned courier records a partial/full return at the door (restocks server-side). */
+export function courierReturnViaTrustedWorker(args: {
+  orderId: string; idToken: string; reason: string;
+  lines: Array<{ index: number; returnedQty: number }>;
+  baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<TrustedOrderFlowResult> {
+  return postOrderFlow({
+    path: `/api/orders/${encodeURIComponent(args.orderId)}/courier-return`,
+    idToken: args.idToken,
+    body: {
+      reason: String(args.reason || '').trim().slice(0, 300),
+      lines: (args.lines || []).map((l) => ({ index: l.index, returnedQty: l.returnedQty })),
+    },
+    baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}
+
+/** Assigned pharmacy stamps that it reviewed a valid prescription. */
+export function prescriptionVerifyViaTrustedWorker(args: {
+  orderId: string; idToken: string; reason: string;
+  baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<TrustedOrderFlowResult> {
+  return postOrderFlow({
+    path: `/api/pharmacy/orders/${encodeURIComponent(args.orderId)}/prescription-verify`,
+    idToken: args.idToken, body: { reason: String(args.reason || '').trim().slice(0, 300) },
+    baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}

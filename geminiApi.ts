@@ -341,8 +341,8 @@ export async function callServerAiProxy(params: {
  inlineAudioBase64: params.inlineAudioBase64,
  audioMimeType: params.audioMimeType,
  model: params.model === 'gemini-2.0-flash'? 'gemini-2.0-flash': 'gemini-2.5-flash',
- questionKey: params.cacheKeyQuestion,
- contextFree: params.contextFree === true,
+ // No cache key is declared: the server keys its answer cache on the
+ // full prompt only (a declared key was poisonable).
  }),
  });
  clearTimeout(timer);

@@ -75,6 +75,66 @@ export function ingredientsMatch(a, b) {
   return na === nb;
 }
 
+const normalizeCatalogueField = (v) => String(v || '').trim().toLowerCase().replace(/[\s_-]+/g, '_');
+const MASS_TO_MG = { mcg: 0.001, ug: 0.001, mg: 1, g: 1000, gm: 1000, kg: 1000000 };
+const VOLUME_TO_ML = { ml: 1, l: 1000, litre: 1000, liter: 1000 };
+/**
+ * Canonical strength/concentration for alternative comparison.
+ * "1 g" == "1000mg", "250mg/5ml" == "50 mg/ml", Arabic units fold to
+ * Latin. Anything unparseable is returned as a normalized literal, so
+ * two different pack descriptions never silently compare equal, and an
+ * empty strength stays empty (unknown => alternative rejected).
+ */
+export function normalizeStrength(raw) {
+  let s = String(raw || '').trim().toLowerCase()
+    .replace(/مكجم|ميكروجرام/g, 'mcg').replace(/مجم|ملليجرام|ملجم/g, 'mg')
+    .replace(/جرام|جم/g, 'g').replace(/ملليلتر|مللي|مل/g, 'ml')
+    .replace(/لتر/g, 'l').replace(/٪/g, '%')
+    .replace(/,/g, '.').replace(/\s+/g, '');
+  if (!s) return '';
+  const amount = (value, unit) => {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return null;
+    if (unit in MASS_TO_MG) return { kind: 'mass', value: n * MASS_TO_MG[unit] };
+    if (unit in VOLUME_TO_ML) return { kind: 'volume', value: n * VOLUME_TO_ML[unit] };
+    if (unit === '%') return { kind: 'percent', value: n };
+    if (unit === 'iu' || unit === 'unit' || unit === 'units') return { kind: 'iu', value: n };
+    return null;
+  };
+  const ratio = s.match(/^(\d+(?:\.\d+)?)(mcg|ug|mg|g|gm|kg|ml|l|%|iu)\/(\d+(?:\.\d+)?)?(mcg|ug|mg|g|gm|kg|ml|l|%)?$/);
+  if (ratio) {
+    const top = amount(ratio[1], ratio[2]);
+    const bottom = amount(ratio[3] || '1', ratio[4] || (top?.kind === 'mass' ? 'ml' : ''));
+    if (top && bottom && bottom.value > 0)
+      return `${top.kind}/${bottom.kind}:${Math.round((top.value / bottom.value) * 1e6) / 1e6}`;
+  }
+  const parts = s.split('+').map((part) => {
+    const m = part.match(/^(\d+(?:\.\d+)?)(mcg|ug|mg|g|gm|kg|ml|l|%|iu)$/);
+    if (!m) return part;
+    const a = amount(m[1], m[2]);
+    return a ? `${a.kind}:${Math.round(a.value * 1e6) / 1e6}` : part;
+  });
+  return parts.sort().join('+');
+}
+/**
+ * An alternative is interchangeable only when ingredient, dosage form,
+ * route AND strength/concentration are all known and equal. Unknown
+ * data on either side is a mismatch (fail closed): a pharmacist may
+ * mark the line unavailable instead of guessing equivalence.
+ */
+export function alternativeMatch(original, alternative) {
+  const checks = {
+    ingredient: ingredientsMatch(original?.ingredient, alternative?.ingredient) === true,
+    form: Boolean(normalizeCatalogueField(original?.form))
+      && normalizeCatalogueField(original?.form) === normalizeCatalogueField(alternative?.form),
+    route: Boolean(normalizeCatalogueField(original?.route))
+      && normalizeCatalogueField(original?.route) === normalizeCatalogueField(alternative?.route),
+    strength: Boolean(normalizeStrength(original?.strength))
+      && normalizeStrength(original?.strength) === normalizeStrength(alternative?.strength),
+  };
+  return { ok: Object.values(checks).every(Boolean), checks };
+}
+
 /* ---------- Firestore REST value codec ---------- */
 export function decodeValue(v) {
   if (!v || typeof v !== 'object') return null;
@@ -135,6 +195,30 @@ export function validateReasonBody(body) {
   const reason = String(body.reason ?? '').trim().slice(0, 300);
   if (!reason) throw err('REASON_REQUIRED', 400, 'لازم تكتب السبب الأول.');
   return { reason };
+}
+/** Courier return: cumulative returnedQty per line index, nothing else. */
+export function validateCourierReturnBody(body) {
+  strictBody(body, ['reason', 'lines']);
+  const reason = String(body.reason ?? '').trim().slice(0, 300);
+  if (!reason) throw err('REASON_REQUIRED', 400, 'لازم تكتب سبب المرتجع الأول.');
+  if (!Array.isArray(body.lines) || !body.lines.length || body.lines.length > 60)
+    throw err('INVALID_INPUT', 400, 'بنود المرتجع مش سليمة.');
+  const seen = new Set();
+  const lines = body.lines.map((line) => {
+    if (!isMap(line)) throw err('INVALID_INPUT', 400, 'بند مرتجع مش سليم.');
+    for (const k of Object.keys(line))
+      if (!['index', 'returnedQty'].includes(k)) throw err('INVALID_INPUT', 400, `حقل غير مسموح في الطلب: ${k}`);
+    const index = Number(line.index);
+    const returnedQty = Number(line.returnedQty);
+    if (!Number.isInteger(index) || index < 0 || index > 59 || seen.has(index)
+        || !Number.isFinite(returnedQty) || returnedQty < 0 || returnedQty > 100000)
+      throw err('INVALID_INPUT', 400, 'بند مرتجع مش سليم.');
+    seen.add(index);
+    return { index, returnedQty };
+  });
+  if (!lines.some((l) => l.returnedQty > 0))
+    throw err('INVALID_INPUT', 400, 'اكتب كمية مرتجع أكبر من صفر الأول.');
+  return { reason, lines };
 }
 
 /* ---------- stock helpers (mirror the accept endpoint's two models) ---------- */
@@ -492,6 +576,112 @@ export function planPharmacyCancel({ order, privateData, publicPharmacy, reason,
 }
 
 
+/**
+ * Courier-recorded return at the door (partial or full). The courier
+ * sends only cumulative returned quantities per line index; identity,
+ * prices and stock come from the order snapshot, so an alternative
+ * line restocks and refunds the ALTERNATIVE medicine that was actually
+ * dispensed, never the original. Restock is the cumulative delta over
+ * what was already restocked, in the same atomic commit as the status,
+ * so a duplicate tap is a no-op and a second partial return can only
+ * add the newly returned units.
+ */
+export function planCourierReturn({ order, privateData, publicPharmacy, reason, lines, now }) {
+  if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
+  const status = String(order.status || '');
+  if (!['picked_up', 'partial_return', 'returned'].includes(status))
+    throw err('INVALID_TRANSITION', 409, `ما ينفعش المندوب يسجل مرتجع لطلب حالته «${status}».`);
+  const unitRules = resolveRules(publicPharmacy?.unitRules, privateData?.unitRules);
+  const items = orderItems(order);
+  if (!items.length) throw err('EMPTY_ORDER', 422, 'الطلب ده مفيهوش أصناف.');
+  const targetByIndex = new Map((lines || []).map((l) => [l.index, l.returnedQty]));
+  for (const index of targetByIndex.keys())
+    if (index >= items.length) throw err('INVALID_LINE', 422, 'بند المرتجع مش موجود في الطلب.');
+  const entries = [];
+  let returnedValue = 0;
+  let fulfilledQty = 0;
+  let returnedQtyTotal = 0;
+  let changed = false;
+  const nextItems = items.map((it, idx) => {
+    const qty = Number(it.qty) || 0;
+    const fulfilled = it.availability !== 'unavailable' && qty > 0;
+    const previous = Math.min(Math.max(0, Number(it.returnedQty) || 0), qty);
+    const target = targetByIndex.has(idx) ? Number(targetByIndex.get(idx)) : previous;
+    if (!fulfilled) {
+      if (target > 0) throw err('INVALID_LINE', 422, `الصنف «${String(it.medName || it.medId || '')}» ما اتسلمش أصلًا، فما ينفعش يرجع.`);
+      return it;
+    }
+    if (!Number.isFinite(target) || target < previous || target > qty)
+      throw err('INVALID_LINE', 422, `كمية مرتجع «${String(it.medName || it.medId || '')}» لازم تكون بين اللي رجع قبل كده والكمية المسلمة.`);
+    fulfilledQty += qty;
+    returnedQtyTotal += target;
+    if (target !== previous) changed = true;
+    const alt = isMap(it.alternative) && String(it.alternative.medId || '') ? it.alternative : null;
+    const actualPrice = it.availability === 'alternative' && alt
+      ? Number(alt.unitPrice) || 0 : Number(it.unitPrice) || 0;
+    returnedValue += actualPrice * target;
+    const alreadyRestocked = Number.isFinite(Number(it.restockedQty))
+      ? Math.min(Math.max(0, Number(it.restockedQty)), qty)
+      : order.stockReturnAppliedAt ? previous : 0;
+    const deltaQty = round3(target - alreadyRestocked);
+    if (deltaQty > 0)
+      for (const e of deductedEntriesForLine(it, order))
+        entries.push({ ...e, qty: round3(e.qty * (deltaQty / qty)) });
+    return { ...it, returnedQty: target, restockedQty: Math.max(alreadyRestocked, target) };
+  });
+  if (!changed) {
+    if (status === 'returned' || status === 'partial_return')
+      return noopPlan(order, 'المرتجع ده متسجل قبل كده بنفس الكميات، ومفيش رجوع تاني للمخزون.');
+    throw err('INVALID_LINE', 422, 'اكتب كمية مرتجع أكبر من صفر الأول.');
+  }
+  const full = fulfilledQty > 0 && returnedQtyTotal >= fulfilledQty;
+  const r = planRestore({ order, privateData, unitRules, entries, now, kind: 'return', note: `مرتجع مندوب طلب ${order.id}: ${reason}` });
+  const { has, discount } = moneyShape(order);
+  const subtotal = has ? Number(order.subtotal) || 0 : 0;
+  const discountRatio = has && subtotal > 0 ? Math.max(0, (subtotal - Math.min(discount, subtotal)) / subtotal) : 1;
+  const baseCash = Number(order.total ?? order.collectedCash ?? 0) || 0;
+  const collectedCash = round2(Math.max(0, baseCash - returnedValue * discountRatio));
+  return {
+    noop: false, remoteStatus: full ? 'returned' : 'partial_return',
+    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+    orderPatch: {
+      items: nextItems, status: full ? 'returned' : 'partial_return',
+      collectedCash, returnNote: reason, returnReason: reason, returnedAt: now,
+      returnRestockedAt: now, stockReturnAppliedAt: order.stockReturnAppliedAt || now,
+      ...(full ? { archivedAt: now } : {}),
+      updatedAt: now,
+    },
+    message: full
+      ? 'تم تسجيل المرتجع الكامل ورجع المخزون للرف مرة واحدة.'
+      : 'تم تسجيل المرتجع الجزئي ورجع المخزون للرف مرة واحدة.',
+  };
+}
+
+/**
+ * Assigned pharmacy confirms it reviewed a valid prescription for an
+ * order the server flagged at creation (Rx/controlled lines). Until
+ * this stamp exists the trusted accept endpoint refuses the order, so
+ * a direct cart order can never be dispensed on trust alone.
+ */
+export function planPrescriptionVerify({ order, reason, now }) {
+  if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
+  const required = order.prescriptionReviewRequired === true
+    || orderItems(order).some((it) => it?.rxRequired === true);
+  if (!required) return noopPlan(order, 'الطلب ده مش محتاج مراجعة روشتة.');
+  if (order.prescriptionVerifiedAt)
+    return noopPlan(order, 'الروشتة اتراجعت قبل كده للطلب ده.');
+  const status = String(order.status || '');
+  if (!['pending', 'seen'].includes(status))
+    throw err('INVALID_TRANSITION', 409, `ما ينفعش تراجع روشتة طلب حالته «${status}».`);
+  return {
+    noop: false, remoteStatus: status, inventoryEntries: {}, stockLedger: null,
+    orderPatch: {
+      prescriptionVerifiedAt: now, prescriptionVerifyNote: reason, updatedAt: now,
+    },
+    message: 'تم تسجيل مراجعة الروشتة، وتقدر تقبل الطلب دلوقتي.',
+  };
+}
+
 /* ---------- manual payments (cash / Vodafone Cash / InstaPay) ----------
  * No gateway and Dawaya never charges anyone: the patient transfers
  * directly to the pharmacy's own account, then the assigned pharmacy
@@ -677,7 +867,7 @@ export async function verifyIdToken(idToken, projectId, fetchFn = fetch, nowSec 
     return ok ? { uid: payload.sub, authTime: Number(payload.auth_time || 0) } : null;
   } catch { return null; }
 }
-async function checkNotRevoked(idToken, claims, env, fetchFn) {
+export async function checkNotRevoked(idToken, claims, env, fetchFn) {
   const apiKey = String(env.FIREBASE_WEB_API_KEY || '').trim();
   if (!apiKey) return;
   const resp = await fetchFn(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`, {
@@ -699,7 +889,7 @@ function pemBytes(pem) {
   for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
   return buf.buffer;
 }
-async function googleAccessToken(sa, fetchFn) {
+export async function googleAccessToken(sa, fetchFn) {
   const nowSec = Math.floor(Date.now() / 1000);
   if (tokenCache.token && tokenCache.project === sa.project_id && tokenCache.email === sa.client_email && tokenCache.expiresAt - 60 > nowSec)
     return tokenCache.token;
@@ -739,7 +929,7 @@ function cors(request, env) {
 const reply = (body, status, headers) => new Response(JSON.stringify(body), { status, headers });
 export const orderFlowOptions = ({ request, env }) => new Response(null, { status: 204, headers: cors(request, env) });
 export const resetRateLimitsForTests = () => rateBuckets.clear();
-function enforceRateLimit(key, limit) {
+export function enforceRateLimit(key, limit) {
   try {
     const nowMs = Date.now();
     let b = rateBuckets.get(key);
@@ -770,6 +960,8 @@ const KINDS = {
   'payment-instructions': { actor: 'patient', validate: validateEmptyBody, plan: (a) => planPaymentInstructions(a) },
   'payment-sent': { actor: 'patient', validate: validatePaymentSentBody, plan: (a) => planPaymentSent(a) },
   'payment-confirm': { actor: 'pharmacy-or-courier', validate: validateEmptyBody, plan: (a) => planPaymentConfirm(a) },
+  'courier-return': { actor: 'courier', validate: validateCourierReturnBody, plan: (a) => planCourierReturn(a) },
+  'prescription-verify': { actor: 'pharmacy', validate: validateReasonBody, plan: (a) => planPrescriptionVerify(a) },
 };
 
 export async function handleOrderFlow(kind, context, fetchFn = fetch) {
@@ -826,7 +1018,15 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         // Assigned courier may confirm receipt (cash at the door); the
         // assignment on the order plus the courier role, nothing else.
         // A courier never gets the pharmacy's account identifier.
-        if (spec.actor === 'pharmacy-or-courier'
+        if (spec.actor === 'courier') {
+          // Assigned courier only, with the courier role: assignment on
+          // the order alone (or a pharmacy/admin login) is not enough.
+          if (String(role.role || '') !== 'courier'
+              || (String(order.courierUid || '') !== claims.uid
+                  && String(order.courierId || '') !== claims.uid))
+            throw err('FORBIDDEN', 403, 'مش مسموح تسجل مرتجع لطلب مش متعين ليك.');
+          input.actorRole = 'courier';
+        } else if (spec.actor === 'pharmacy-or-courier'
             && String(role.role || '') === 'courier'
             && (String(order.courierUid || '') === claims.uid
                 || String(order.courierId || '') === claims.uid)) {
@@ -844,7 +1044,7 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         input.actorRole = 'pharmacy';
         }
       }
-      const needsStock = !['not-received', 'payment-instructions', 'payment-sent', 'payment-confirm'].includes(kind);
+      const needsStock = !['not-received', 'payment-instructions', 'payment-sent', 'payment-confirm', 'prescription-verify'].includes(kind);
       const [privateDoc, publicDoc] = needsStock && pharmacyId
         ? await Promise.all([
             fsGet(`commercePharmacyPrivate/${encodeURIComponent(pharmacyId)}`),
