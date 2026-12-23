@@ -24,7 +24,7 @@
  *    limiter error never blocks acceptance). Isolate-local only — it blunts
  *    abuse from one source hitting one isolate; it is NOT a global quota.
  *    Production should ALSO carry a Cloudflare WAF/rate-limiting rule on
- *    this route. Limits: env.ACCEPT_RATE_LIMIT_IP_PER_MIN (default 120),
+ *    this route. Limits: env.ACCEPT_RATE_LIMIT_IP_PER_MIN (default 600, staging only),
  *    env.ACCEPT_RATE_LIMIT_UID_PER_MIN (default 30), clamped 1..10000.
  *  - Pricing mirrors the client's computeUnitPricing from trusted sources:
  *    feature flags + markup cap from commerceConfig/global (admin-written,
@@ -140,9 +140,14 @@ export function createRateLimiter({ windowMs = 60000, maxEntries = 5000 } = {}) 
 const rateLimiter = createRateLimiter();
 // Test-only: module state would otherwise leak counts between handler tests.
 export const resetRateLimitsForTests = () => rateLimiter.reset();
-function rateLimitFromEnv(env, name, fallback) {
-  const n = Math.floor(Number(env?.[name]));
-  return Number.isFinite(n) && n >= 1 ? Math.min(n, 10000) : fallback;
+function rateLimitFromEnv(env, name, fallback, projectId) {
+  // Overrides exist for staging load tests only; production always uses the
+  // defaults even if the vars are set there by mistake.
+  if (projectId !== 'dawaya-staging-962ea') return fallback;
+  const raw = String(env?.[name] ?? '').trim();
+  if (!/^\d+$/.test(raw)) return fallback;
+  const n = Number(raw);
+  return n >= 1 ? Math.min(n, 10000) : fallback;
 }
 function enforceRateLimit(key, limit) {
   let verdict;
@@ -791,7 +796,7 @@ export async function handleAccept(context, fetchFn = fetch) {
     // for non-Cloudflare test rigs and is never trusted for authorization.
     const clientIp = request.headers.get('CF-Connecting-IP')
       || (request.headers.get('X-Forwarded-For') || '').split(',')[0].trim() || 'unknown';
-    enforceRateLimit(`ip:${clientIp}`, rateLimitFromEnv(env, 'ACCEPT_RATE_LIMIT_IP_PER_MIN', 600));
+    enforceRateLimit(`ip:${clientIp}`, rateLimitFromEnv(env, 'ACCEPT_RATE_LIMIT_IP_PER_MIN', 600, projectId));
     const orderId = String(params.orderId || '').trim();
     if (!orderId || orderId.length > 200 || orderId.includes('/'))
       throw err('INVALID_INPUT', 400, 'رقم طلب غير صالح.');
@@ -805,7 +810,7 @@ export async function handleAccept(context, fetchFn = fetch) {
     const claims = await verifyIdToken(idToken, projectId, fetchFn);
     if (!claims) throw err('UNAUTHORIZED', 401, 'جلسة الدخول مش صالحة، سجل دخول تاني.');
     await checkNotRevoked(idToken, claims, env, fetchFn);
-    enforceRateLimit(`uid:${claims.uid}`, rateLimitFromEnv(env, 'ACCEPT_RATE_LIMIT_UID_PER_MIN', 30));
+    enforceRateLimit(`uid:${claims.uid}`, rateLimitFromEnv(env, 'ACCEPT_RATE_LIMIT_UID_PER_MIN', 30, projectId));
     const accessToken = await googleAccessToken(sa, fetchFn);
     const base = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
     const fsGet = async (path) => {
