@@ -31,6 +31,18 @@ const err = (code, status, msg) => new OrderFlowError(code, status, msg);
 const isMap = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
 const round2 = (n) => Math.round(n * 100) / 100;
 
+// Staging-only load-test override for the create IP limit. Production ignores
+// the env var entirely; malformed values fail closed to the default. The
+// projectId gate is trustworthy: handleCreate already verified the env
+// project is allow-listed AND equals the service account's project_id.
+export function createIpRateLimitFromEnv(env, projectId, fallback = 300) {
+  if (projectId !== 'dawaya-staging-962ea') return fallback;
+  const raw = String(env?.CREATE_RATE_LIMIT_IP_PER_MIN ?? '').trim();
+  if (!/^\d+$/.test(raw)) return fallback;
+  const n = Number(raw);
+  return n >= 1 ? Math.min(n, 10000) : fallback;
+}
+
 /* ---------- Rx / controlled classification ---------- */
 // Categories the client already treats as prescription-required
 // (dawayaDrugDatabaseService), plus controlled ingredients that must
@@ -313,7 +325,7 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
     if (!sa?.client_email || !sa?.private_key || sa.project_id !== projectId)
       throw err('ORDER_CREATE_NOT_CONFIGURED', 503, 'خدمة الطلبات لسه مش مهيأة.');
     const clientIp = request.headers.get('CF-Connecting-IP') || 'unknown';
-    enforceRateLimit(`create-ip:${clientIp}`, 300);
+    enforceRateLimit(`create-ip:${clientIp}`, createIpRateLimitFromEnv(env, projectId));
     const auth = request.headers.get('Authorization') || '';
     const idToken = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
     if (!idToken) throw err('UNAUTHORIZED', 401, 'سجل دخول الأول.');
