@@ -207,6 +207,11 @@ test('handler: assigned pharmacist accepts, one atomic commit with preconditions
   assert.equal(calls.commits.length, 1);
   assert.equal(calls.commits[0].writes.length, 2);
   assert.ok(calls.commits[0].writes.every((w) => w.currentDocument?.updateTime));
+  // Capacity: inventory write touches only the deducted entry via a
+  // nested field path, never the whole inventories map.
+  const invWrite = calls.commits[0].writes[1];
+  assert.ok(invWrite.updateMask.fieldPaths.some((f) => f.startsWith('inventories.`')));
+  assert.ok(!invWrite.updateMask.fieldPaths.includes('inventories'));
 });
 test('handler: cross-pharmacy and admin/owner-only callers denied, no commit', async () => {
   for (const role of [{ role: 'pharmacist', pharmacyId: 'other' }, { role: 'owner' }, { role: 'admin' }, { role: 'patient' }]) {

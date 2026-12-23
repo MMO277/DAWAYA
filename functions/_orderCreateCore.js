@@ -333,13 +333,31 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
       if (!resp.ok) throw err('ORDER_CREATE_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي، ومفيش حاجة اتبعتت.');
       return resp.json();
     };
+    const fsBatchGet = async (paths) => {
+      const wanted = paths.map((path, i) => [path, i]).filter(([path]) => path);
+      const out = new Array(paths.length).fill(null);
+      if (!wanted.length) return out;
+      try {
+        const documents = wanted.map(([path]) => `projects/${projectId}/databases/(default)/documents/${path}`);
+        const resp = await fetchFn(`${base}:batchGet`, { method: 'POST', headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ documents }) });
+        if (resp.ok) {
+          const rows = await resp.json();
+          const byName = new Map((Array.isArray(rows) ? rows : []).map((r) => [r.found?.name || r.missing, r.found || null]));
+          wanted.forEach(([, i], j) => { out[i] = byName.get(documents[j]) || null; });
+          return out;
+        }
+      } catch {}
+      const docs = await Promise.all(wanted.map(([path]) => fsGet(path)));
+      wanted.forEach(([, i], j) => { out[i] = docs[j]; });
+      return out;
+    };
     const docName = (path) => `projects/${projectId}/databases/(default)/documents/${path}`;
     const now = Date.now();
 
     if (kind === 'rx') {
-      const [commerceDoc, partnerDoc] = await Promise.all([
-        fsGet(`commercePharmacies/${encodeURIComponent(input.pharmacyId)}`),
-        fsGet(`partners/${encodeURIComponent(input.pharmacyId)}`),
+      const [commerceDoc, partnerDoc] = await fsBatchGet([
+        `commercePharmacies/${encodeURIComponent(input.pharmacyId)}`,
+        `partners/${encodeURIComponent(input.pharmacyId)}`,
       ]);
       const threadId = randomId('RX');
       const { thread } = planRxCreate({
@@ -367,16 +385,16 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
       const redemptionId = input.promoCode
         ? `${input.promoCode}_${claims.uid}`.replace(/[^A-Za-z0-9_-]/g, '_') : '';
       const [configDoc, commerceDoc, partnerDoc, promoDoc, redemptionDoc, paymentDoc, threadDoc] =
-        await Promise.all([
-          fsGet('commerceConfig/global'),
-          fsGet(`commercePharmacies/${encodeURIComponent(input.pharmacyId)}`),
-          fsGet(`partners/${encodeURIComponent(input.pharmacyId)}`),
-          input.promoCode ? fsGet(`commercePromos/${encodeURIComponent(input.promoCode)}`) : null,
-          input.promoCode ? fsGet(`commercePromoRedemptions/${encodeURIComponent(redemptionId)}`) : null,
+        await fsBatchGet([
+          'commerceConfig/global',
+          `commercePharmacies/${encodeURIComponent(input.pharmacyId)}`,
+          `partners/${encodeURIComponent(input.pharmacyId)}`,
+          input.promoCode ? `commercePromos/${encodeURIComponent(input.promoCode)}` : null,
+          input.promoCode ? `commercePromoRedemptions/${encodeURIComponent(redemptionId)}` : null,
           input.paymentMethod !== 'cash'
-            ? fsGet(`commercePharmacyPaymentPrivate/${encodeURIComponent(input.pharmacyId)}`) : null,
+            ? `commercePharmacyPaymentPrivate/${encodeURIComponent(input.pharmacyId)}` : null,
           input.prescriptionThreadId
-            ? fsGet(`commerceRxThreads/${encodeURIComponent(input.prescriptionThreadId)}`) : null,
+            ? `commerceRxThreads/${encodeURIComponent(input.prescriptionThreadId)}` : null,
         ]);
       const orderId = randomId('DW');
       const redemption = redemptionDoc ? decodeFields(redemptionDoc.fields) : null;

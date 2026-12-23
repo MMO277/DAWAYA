@@ -1013,6 +1013,24 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
       if (!resp.ok) throw err('ORDER_FLOW_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي.');
       return resp.json();
     };
+    const fsBatchGet = async (paths) => {
+      const wanted = paths.map((path, i) => [path, i]).filter(([path]) => path);
+      const out = new Array(paths.length).fill(null);
+      if (!wanted.length) return out;
+      try {
+        const documents = wanted.map(([path]) => `projects/${projectId}/databases/(default)/documents/${path}`);
+        const resp = await fetchFn(`${base}:batchGet`, { method: 'POST', headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ documents }) });
+        if (resp.ok) {
+          const rows = await resp.json();
+          const byName = new Map((Array.isArray(rows) ? rows : []).map((r) => [r.found?.name || r.missing, r.found || null]));
+          wanted.forEach(([, i], j) => { out[i] = byName.get(documents[j]) || null; });
+          return out;
+        }
+      } catch {}
+      const docs = await Promise.all(wanted.map(([path]) => fsGet(path)));
+      wanted.forEach(([, i], j) => { out[i] = docs[j]; });
+      return out;
+    };
     for (let attempt = 0; attempt < 3; attempt++) {
       const orderDoc = await fsGet(`commerceOrders/${encodeURIComponent(orderId)}`);
       if (!orderDoc) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على الطلب ده.');
@@ -1080,16 +1098,16 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
       }
       const needsStock = !['not-received', 'payment-instructions', 'payment-sent', 'payment-confirm', 'prescription-verify'].includes(kind);
       const [privateDoc, publicDoc] = needsStock && pharmacyId
-        ? await Promise.all([
-            fsGet(`commercePharmacyPrivate/${encodeURIComponent(pharmacyId)}`),
-            fsGet(`commercePharmacies/${encodeURIComponent(pharmacyId)}`),
+        ? await fsBatchGet([
+            `commercePharmacyPrivate/${encodeURIComponent(pharmacyId)}`,
+            `commercePharmacies/${encodeURIComponent(pharmacyId)}`,
           ])
         : [null, null];
       let privatePayment = null, orderPaymentSnapshot = null;
       if (kind === 'payment-instructions' && pharmacyId) {
-        const [ppDoc, snapDoc] = await Promise.all([
-          fsGet(`commercePharmacyPaymentPrivate/${encodeURIComponent(pharmacyId)}`),
-          fsGet(`commerceOrderPayments/${encodeURIComponent(orderId)}`),
+        const [ppDoc, snapDoc] = await fsBatchGet([
+          `commercePharmacyPaymentPrivate/${encodeURIComponent(pharmacyId)}`,
+          `commerceOrderPayments/${encodeURIComponent(orderId)}`,
         ]);
         privatePayment = ppDoc ? decodeFields(ppDoc.fields) : null;
         orderPaymentSnapshot = snapDoc ? decodeFields(snapDoc.fields) : null;
@@ -1127,13 +1145,18 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
       if (Object.keys(plan.inventoryEntries).length || plan.stockLedger) {
         if (!privateDoc)
           throw err('ORDER_FLOW_UNAVAILABLE', 503, 'بيانات مخزون الصيدلية مش متاحة، فالإجراء ما اتنفذش ومفيش حاجة اتغيرت.');
-        const privateData = decodeFields(privateDoc.fields);
-        const inventories = { ...(isMap(privateData.inventories) ? privateData.inventories : {}), ...plan.inventoryEntries };
-        const patch = { inventories, updatedAt: now };
+        const patch = { updatedAt: now };
         if (plan.stockLedger) patch.stockLedger = plan.stockLedger;
+        const fields = encodeFields(patch);
+        const fieldPaths = Object.keys(patch);
+        for (const [medId, entry] of Object.entries(plan.inventoryEntries)) {
+          fields.inventories = fields.inventories || { mapValue: { fields: {} } };
+          fields.inventories.mapValue.fields[medId] = encodeFields({ v: entry }).v;
+          fieldPaths.push(`inventories.\`${medId.replace(/`/g, '')}\``);
+        }
         writes.push({
-          update: { name: privateDoc.name, fields: encodeFields(patch) },
-          updateMask: { fieldPaths: Object.keys(patch) },
+          update: { name: privateDoc.name, fields },
+          updateMask: { fieldPaths },
           currentDocument: { updateTime: privateDoc.updateTime },
         });
       }

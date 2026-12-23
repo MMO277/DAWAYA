@@ -79,7 +79,10 @@ export async function findMedicine(env, origin, id) {
   const key = shardKey(id);
   if (!key) return null;
   const shard = await readShard(env, origin, key);
-  if (!shard) return null;
+  // Shard asset missing (partial deploy) is not "medicine does not
+  // exist": signal it so the route can serve the app shell (200,
+  // noindex) instead of a false 404 for every medicine page.
+  if (!shard) return { __shardUnavailable: true };
   const record = shard.get(id) || null;
   if (!record || !Array.isArray(record.alt)) return record;
   // Classify alternatives at read time from the alternatives' own

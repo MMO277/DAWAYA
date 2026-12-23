@@ -672,9 +672,19 @@ async function loadCatalogueShards(context, fetchFn, origin, neededIds) {
   for (const [id, entry] of Object.entries(entries)) if (entry.price > 0) prices[id] = entry.price;
   return { prices, entries };
 }
+let overrideCache = { at: 0, doc: null, project: '' };
 export async function loadCatalogue(context, fetchFn, fsGet, neededIds = null) {
   const origin = new URL(context.request.url).origin;
-  const overrideDoc = await fsGet('medicines/dawaya-live-price-overrides').catch(() => null);
+  // Price overrides change rarely; a 30s isolate cache saves one
+  // Firestore read on every order create/accept under burst load.
+  const project = String(context.env?.FIREBASE_PROJECT_ID || '');
+  let overrideDoc;
+  if (overrideCache.project === project && Date.now() - overrideCache.at < 30000) {
+    overrideDoc = overrideCache.doc;
+  } else {
+    overrideDoc = await fsGet('medicines/dawaya-live-price-overrides').catch(() => null);
+    overrideCache = { at: Date.now(), doc: overrideDoc, project };
+  }
   const overrides = overrideDoc ? decodeFields(overrideDoc.fields).priceOverrides : null;
   if (Array.isArray(neededIds) && neededIds.length) {
     const sharded = await loadCatalogueShards(context, fetchFn, origin, neededIds);
@@ -708,7 +718,7 @@ export async function loadCatalogue(context, fetchFn, fsGet, neededIds = null) {
   catalogueCache = { ...catalogueCache, overlayKey, finalPrices, finalEntries };
   return { prices: finalPrices, entries: finalEntries };
 }
-export const resetCatalogueCacheForTests = () => { catalogueCache = { at: 0, prices: null, entries: null, origin: '', overlayKey: '', finalPrices: null, finalEntries: null }; catalogueInFlight = null; catalogueShardCache.clear(); catalogueShardInFlight.clear(); };
+export const resetCatalogueCacheForTests = () => { overrideCache = { at: 0, doc: null, project: '' }; configCache = { at: 0, doc: null, project: '' }; catalogueCache = { at: 0, prices: null, entries: null, origin: '', overlayKey: '', finalPrices: null, finalEntries: null }; catalogueInFlight = null; catalogueShardCache.clear(); catalogueShardInFlight.clear(); };
 
 /* ---------- service account / Firestore REST ---------- */
 function pemBytes(pem) {
@@ -764,6 +774,7 @@ function cors(request, env) {
 const reply = (body, status, headers) => new Response(JSON.stringify(body), { status, headers });
 export const onRequestOptions = ({ request, env }) => new Response(null, { status: 204, headers: cors(request, env) });
 
+let configCache = { at: 0, doc: null, project: '' };
 export async function handleAccept(context, fetchFn = fetch) {
   const { request, env = {}, params = {} } = context;
   const headers = cors(request, env);
@@ -829,7 +840,11 @@ export async function handleAccept(context, fetchFn = fetch) {
     // Trusted pricing flags, read once per request with the service
     // account. Missing doc -> client code defaults (see header). A read
     // failure throws 503 via fsGet: fail closed, never guess pricing.
-    const [configDoc, firstOrderDoc] = await fsBatchGet(['commerceConfig/global', `commerceOrders/${encodeURIComponent(orderId)}`]);
+    const configCached = configCache.project === projectId && Date.now() - configCache.at < 5000;
+    const [configDoc, firstOrderDoc] = configCached
+      ? [configCache.doc, await fsGet(`commerceOrders/${encodeURIComponent(orderId)}`)]
+      : await fsBatchGet(['commerceConfig/global', `commerceOrders/${encodeURIComponent(orderId)}`]);
+    if (!configCached) configCache = { at: Date.now(), doc: configDoc, project: projectId };
     const pricing = resolvePricingConfig(configDoc ? decodeFields(configDoc.fields) : null);
     let catalogue = null;
     const needsCatalogue = pricing.unified
@@ -895,14 +910,22 @@ export async function handleAccept(context, fetchFn = fetch) {
       const medIds = Object.keys(plan.inventoryEntries);
       if (medIds.length || plan.stockLedger || plan.unitRulesMirror) {
         if (!privateDoc) throw err('ACCEPT_UNAVAILABLE', 503, 'بيانات مخزون الصيدلية مش متاحة، الطلب ما اتقبلش.');
-        const privateData = decodeFields(privateDoc.fields);
-        const inventories = { ...(isMap(privateData.inventories) ? privateData.inventories : {}), ...plan.inventoryEntries };
-        const patch = { inventories, updatedAt: now };
+        // Nested field paths: rewrite only the touched inventory
+        // entries, not the pharmacy's whole inventories map (write
+        // size grew with catalogue size and amplified contention).
+        const patch = { updatedAt: now };
         if (plan.stockLedger) patch.stockLedger = plan.stockLedger;
         if (plan.unitRulesMirror) patch.unitRules = plan.unitRulesMirror;
+        const fields = encodeFields(patch);
+        const fieldPaths = Object.keys(patch);
+        for (const [medId, entry] of Object.entries(plan.inventoryEntries)) {
+          fields.inventories = fields.inventories || { mapValue: { fields: {} } };
+          fields.inventories.mapValue.fields[medId] = encodeFields({ v: entry }).v;
+          fieldPaths.push(`inventories.\`${medId.replace(/`/g, '')}\``);
+        }
         writes.push({
-          update: { name: privateDoc.name, fields: encodeFields(patch) },
-          updateMask: { fieldPaths: Object.keys(patch) },
+          update: { name: privateDoc.name, fields },
+          updateMask: { fieldPaths },
           currentDocument: { updateTime: privateDoc.updateTime },
         });
       }
