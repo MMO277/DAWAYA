@@ -155,7 +155,7 @@ export function planOrderCreate({
 }) {
   const sales = isMap(config?.salesSettings) ? config.salesSettings : {};
   const flags = isMap(config?.featureFlags) ? config.featureFlags : {};
-  if (sales.acceptingOrders === false)
+  if (sales.acceptingOrders !== true) // fail closed: missing config must never open commerce
     throw err('ORDERS_CLOSED', 409, 'استقبال الطلبات متوقف مؤقتًا.');
   const pharmacy = approvedPharmacyOf(commercePharmacy, partner);
   if (!pharmacy.approved)

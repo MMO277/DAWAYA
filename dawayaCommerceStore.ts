@@ -504,7 +504,7 @@ export interface CommerceSalesSettings {
   checkoutNotice: string;
 }
 export const DEFAULT_SALES_SETTINGS: CommerceSalesSettings = {
-  acceptingOrders: true, cashOnDeliveryEnabled: true,
+  acceptingOrders: false, cashOnDeliveryEnabled: true, // fail closed until real config loads
   minimumOrderEgp: 0, deliveryFeeOverrideEgp: null, checkoutNotice: '',
 };
 /** The customer's phone/address for one order, as far as this device is allowed to see it. */
