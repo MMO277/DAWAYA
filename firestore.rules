@@ -31,25 +31,7 @@ service cloud.firestore {
           || (val is string && val.size() <= 450000 && val.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$'));
     }
 
-    function isValidBoundedPublicWrite(maxKeys) {
-      return request.resource.data.keys().size() >= 1
-          && request.resource.data.keys().size() <= maxKeys;
-    }
 
-    // Section 3: Share is valid ONLY when not revoked AND expiresAt is strictly in the future (> request.time)
-    function isPassportShareDocValid(shareData) {
-      return shareData.revoked != true
-          && (
-            (shareData.expiresAt is int && shareData.expiresAt > request.time.toMillis())
-            || (shareData.expiresAt is number && shareData.expiresAt > request.time.toMillis())
-            || (shareData.expiresAt is timestamp && shareData.expiresAt > request.time)
-          );
-    }
-
-    function isPassportActivelyShared(uid) {
-      return exists(/databases/$(database)/documents/passportShares/$(uid))
-          && isPassportShareDocValid(get(/databases/$(database)/documents/passportShares/$(uid)).data);
-    }
 
     function validUserDocWrite() {
       let d = request.resource.data;
@@ -262,6 +244,49 @@ service cloud.firestore {
                                'paymentIdentifier', 'paymentIdentifiers',
                                'vodafoneCash', 'instapay', 'accountName']);
     }
+    // Batch A (2026-12-23): chat/Rx history is append-only. A participant may
+    // add exactly one new message, authored as their own side; existing
+    // messages can never be edited, deleted or re-attributed. (Rules have no
+    // list slice, so prefix equality is proven by multiset containment:
+    // every old message still present, exactly one new element, and that
+    // element's sender is the actor's side.)
+    function validChatMessage(m, sender) {
+      return m is map
+          && m.keys().hasOnly(['id', 'sender', 'text', 'time', 'sentAt',
+                               'encrypted', 'imageDataUrl'])
+          && m.get('sender', '') == sender
+          && m.get('text', '') is string
+          && m.get('text', '').size() >= 1
+          && m.get('text', '').size() <= 8000
+          && (!('id' in m) || (m.id is string && m.id.size() <= 80))
+          && (!('time' in m) || (m.time is string && m.time.size() <= 40))
+          && (!('sentAt' in m) || m.sentAt is number)
+          && (!('encrypted' in m) || m.encrypted is bool)
+          && (!('imageDataUrl' in m)
+              || (m.imageDataUrl is string && m.imageDataUrl.size() <= 900000));
+    }
+    function appendOnlyMessages(oldList, newList, sender) {
+      let oldMsgs = oldList is list ? oldList : [];
+      return newList is list
+          && newList.size() == oldMsgs.size() + 1
+          && newList.size() <= 200
+          && newList.hasAll(oldMsgs)
+          && newList.removeAll(oldMsgs).size() == 1
+          && validChatMessage(newList.removeAll(oldMsgs)[0], sender);
+    }
+    // Chat expiry may only move forward, at most ~25h out, and only as part
+    // of appending a message — never shortened to hide history.
+    function chatExpiryOk() {
+      let affected = request.resource.data.diff(resource.data).affectedKeys();
+      return !('chatExpiresAt' in affected)
+          || ('chat' in affected
+              && request.resource.data.chatExpiresAt is number
+              && request.resource.data.chatExpiresAt >= resource.data.get('chatExpiresAt', 0)
+              && request.resource.data.chatExpiresAt <= request.time.toMillis() + 90000000);
+    }
+    // Batch A: an admin/regional manager can never mint themselves a pharmacy
+    // identity (roles doc, pharmacy/partner ownerUid, staff binding) — that
+    // was a path to reading chat/Rx/payment as a fake pharmacy owner.
     function orderAcceptanceStampsTouched() {
       return request.resource.data.diff(resource.data).affectedKeys()
                .hasAny(['deducted', 'stockDeductedAt', 'stockDeductionSkipped',
@@ -429,8 +454,37 @@ service cloud.firestore {
     }
 
     match /subscription_requests/{reqId} {
-      allow create: if isValidBoundedPublicWrite(12)
-        && request.resource.data.status == 'pending_verification';
+      // A payment claim is never anonymous: signed-in, bound to the caller's
+      // own uid, strict schema, server timestamp. Admin verifies manually.
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending_verification'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly([
+             'audience', 'planId', 'planName', 'billingCycle', 'originalEgp',
+             'finalEgp', 'promoCode', 'discountPercent', 'amountLabel',
+             'paymentMethod', 'senderPhoneOrAccount', 'transferRef',
+             'entityName', 'uid', 'status', 'createdAtIso', 'createdAt'])
+        && request.resource.data.audience in ['user', 'pharmacy']
+        && request.resource.data.billingCycle in ['monthly', 'annual']
+        && request.resource.data.planId is string
+        && request.resource.data.planId.size() <= 60
+        && request.resource.data.originalEgp is number
+        && request.resource.data.originalEgp >= 0
+        && request.resource.data.originalEgp <= 1000000
+        && request.resource.data.finalEgp is number
+        && request.resource.data.finalEgp >= 0
+        && request.resource.data.finalEgp <= request.resource.data.originalEgp
+        && request.resource.data.discountPercent is number
+        && request.resource.data.discountPercent >= 0
+        && request.resource.data.discountPercent <= 100
+        && request.resource.data.senderPhoneOrAccount is string
+        && request.resource.data.senderPhoneOrAccount.size() >= 3
+        && request.resource.data.senderPhoneOrAccount.size() <= 60
+        && request.resource.data.transferRef is string
+        && request.resource.data.transferRef.size() <= 60
+        && request.resource.data.entityName is string
+        && request.resource.data.entityName.size() <= 120;
       allow read, update, delete: if isAdmin();
     }
 
@@ -463,7 +517,23 @@ service cloud.firestore {
 
     match /roles/{uid} {
       allow read: if isOwner(uid) || isAdmin();
-      allow write: if isAdmin() || isPlatformOwner();
+      // Admins assign roles to OTHER people. Nobody may rewrite their own
+      // role/pharmacy binding (self-escalation to pharmacy_owner), create
+      // their own pharmacy-bound role, or delete their own role doc to
+      // re-create it. A second admin / server-side change is required.
+      allow create: if (isAdmin() || isPlatformOwner())
+        && (uid != request.auth.uid
+            || (!(request.resource.data.get('role', '') in
+                    ['pharmacy_owner', 'pharmacy_manager', 'pharmacist',
+                     'employee', 'chain_owner', 'courier'])
+                && request.resource.data.get('pharmacyId', '') == ''
+                && request.resource.data.get('chainId', '') == ''));
+      allow update: if (isAdmin() || isPlatformOwner())
+        && (uid != request.auth.uid
+            || (request.resource.data.get('role', '') == resource.data.get('role', '')
+                && request.resource.data.get('pharmacyId', '') == resource.data.get('pharmacyId', '')
+                && request.resource.data.get('chainId', '') == resource.data.get('chainId', '')));
+      allow delete: if (isAdmin() || isPlatformOwner()) && uid != request.auth.uid;
     }
 
     // Server-only distributed rate limiting store (Cloud Functions Admin SDK only)
@@ -508,6 +578,7 @@ service cloud.firestore {
       );
       allow update: if validApplicantApplicationUpdate()
         || ((isAdmin() || isRegionalManager())
+            && resource.data.applicantUid != request.auth.uid
             && request.resource.data.applicantUid == resource.data.applicantUid);
       allow delete: if isAdmin();
     }
@@ -518,6 +589,7 @@ service cloud.firestore {
         || isRegionalManager()
         || isAdmin();
       allow create: if noPaymentIdentifiers(request.resource.data)
+        && request.resource.data.get('ownerUid', '') != request.auth.uid
         && (isAdmin() || isRegionalManager());
       // Section 5 Fix: Pharmacy owner can only update operational contact/hours fields, never status, ownerUid, or licenseNumber
       allow update: if noPaymentIdentifiers(request.resource.data) && ((
@@ -537,8 +609,8 @@ service cloud.firestore {
             'updatedAtIso'
           ])
         )
-        || isAdmin()
-        || isRegionalManager());
+        || ((isAdmin() || isRegionalManager())
+            && request.resource.data.get('ownerUid', '') == resource.data.get('ownerUid', '')));
       allow delete: if isAdmin();
     }
 
@@ -550,11 +622,13 @@ service cloud.firestore {
       );
       allow create: if isSignedIn()
         && request.resource.data.pharmacyId is string
+        && request.resource.data.get('uid', '') != request.auth.uid
         && request.resource.data.role in ['pharmacy_manager', 'pharmacist', 'employee']
         && (isPharmacyManagerOrOwner(request.resource.data.pharmacyId) || isAdmin());
       // Section 5 Fix: pharmacyId is strictly immutable on update to prevent cross-pharmacy employee reassignment
       allow update: if isSignedIn()
         && request.resource.data.pharmacyId == resource.data.pharmacyId
+        && request.resource.data.get('uid', '') == resource.data.get('uid', '')
         && request.resource.data.role in ['pharmacy_manager', 'pharmacist', 'employee']
         && (isPharmacyManagerOrOwner(resource.data.pharmacyId) || isAdmin());
       allow delete: if isSignedIn() && (
@@ -676,11 +750,14 @@ service cloud.firestore {
           && resource.data.publicationStatus in ['published', 'scheduled']
           && resource.data.visibilityStatus in ['visible', 'scheduled_campaign']);
       allow create: if isAdmin()
+        && request.resource.data.get('ownerUid', '') != request.auth.uid
         && noPaymentIdentifiers(request.resource.data)
         && request.resource.data.nameAr is string
         && request.resource.data.nameEn is string;
       // Section 5 Fix: Pharmacy owner can only update operational contact/hours fields; cannot self-verify, self-publish, or change ownerUid
-      allow update: if noPaymentIdentifiers(request.resource.data) && (isAdmin()
+      allow update: if noPaymentIdentifiers(request.resource.data)
+        && request.resource.data.get('ownerUid', '') == resource.data.get('ownerUid', '')
+        && (isAdmin()
         || (
           isPharmacyManagerOrOwner(partnerId)
           && request.resource.data.ownerUid == resource.data.ownerUid
@@ -858,8 +935,29 @@ service cloud.firestore {
     }
 
     // ── 7. Surveys, Research & Analytics (Protected with Anti-Spam Quota & Schema Bounds) ──
+    // Public research/analytics writes stay anonymous ONLY where the flow is
+    // genuinely public, and then with a strict allowlist schema, bounded
+    // values and a server timestamp — no arbitrary fields, no backdating,
+    // no editing someone else's submission. (Volume spam still needs App
+    // Check / a rate-limited endpoint; rules cannot count anonymous writes.)
     match /surveyResponses/{id} {
-      allow create: if isValidBoundedPublicWrite(25);
+      allow create: if request.resource.data.keys().hasOnly([
+             'createdMs', 'name', 'age', 'phase', 'answers', 'lang', 'createdAt'])
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.createdMs is number
+        && request.resource.data.createdMs <= request.time.toMillis() + 300000
+        && request.resource.data.createdMs >= request.time.toMillis() - 86400000
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.age is int
+        && request.resource.data.age >= 1
+        && request.resource.data.age <= 120
+        && request.resource.data.phase is string
+        && request.resource.data.phase.size() <= 40
+        && request.resource.data.lang in ['ar', 'en']
+        && request.resource.data.answers is map
+        && request.resource.data.answers.size() <= 100;
       allow read, update, delete: if isAdmin();
     }
 
@@ -868,8 +966,10 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // No client writes researchResponses any more (legacy collection,
+    // admin-read only); new public research goes through surveyResponses.
     match /researchResponses/{id} {
-      allow create: if isValidBoundedPublicWrite(30);
+      allow create: if false;
       allow read, update, delete: if isAdmin();
     }
 
@@ -879,37 +979,121 @@ service cloud.firestore {
     }
 
     match /assessmentPairs/{id} {
-      allow create: if isValidBoundedPublicWrite(20);
-      allow update: if isValidBoundedPublicWrite(20)
-        && request.resource.data.diff(resource.data).affectedKeys().size() <= 12;
+      // The post-assessment update must present the per-pair secret issued
+      // at creation (kept in sessionStorage, never readable: read is
+      // admin-only), so nobody can falsify another learner's pair by id.
+      allow create: if request.resource.data.keys().hasOnly([
+             'topicId', 'createdMs', 'preScore', 'preTotal', 'status',
+             'timestamp', 'pairSecret'])
+        && request.resource.data.timestamp == request.time
+        && request.resource.data.status == 'started'
+        && request.resource.data.topicId is string
+        && request.resource.data.topicId.size() >= 1
+        && request.resource.data.topicId.size() <= 80
+        && request.resource.data.pairSecret is string
+        && request.resource.data.pairSecret.size() >= 32
+        && request.resource.data.pairSecret.size() <= 80
+        && request.resource.data.preTotal is number
+        && request.resource.data.preTotal >= 1
+        && request.resource.data.preTotal <= 1000
+        && request.resource.data.preScore is number
+        && request.resource.data.preScore >= 0
+        && request.resource.data.preScore <= request.resource.data.preTotal
+        && request.resource.data.createdMs is number
+        && request.resource.data.createdMs <= request.time.toMillis() + 300000
+        && request.resource.data.createdMs >= request.time.toMillis() - 86400000;
+      allow update: if resource.data.status == 'started'
+        && request.resource.data.status == 'completed'
+        && request.resource.data.pairSecret == resource.data.pairSecret
+        && request.resource.data.topicId == resource.data.topicId
+        && request.resource.data.preScore == resource.data.preScore
+        && request.resource.data.preTotal == resource.data.preTotal
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+             'postScore', 'postTotal', 'scoreDelta', 'improved',
+             'completedMs', 'status', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.postTotal is number
+        && request.resource.data.postTotal >= 1
+        && request.resource.data.postTotal <= 1000
+        && request.resource.data.postScore is number
+        && request.resource.data.postScore >= 0
+        && request.resource.data.postScore <= request.resource.data.postTotal
+        && request.resource.data.scoreDelta ==
+             request.resource.data.postScore - resource.data.preScore
+        && request.resource.data.improved ==
+             (request.resource.data.postScore > resource.data.preScore);
       allow read, delete: if isAdmin();
     }
 
     match /learningAnalytics/{id} {
-      allow create: if isValidBoundedPublicWrite(20);
+      allow create: if request.resource.data.keys().hasOnly([
+             'eventType', 'topicId', 'createdMs', 'timestamp'])
+        && request.resource.data.timestamp == request.time
+        && request.resource.data.eventType in
+             ['lesson_start', 'lesson_complete', 'quiz_start', 'quiz_complete']
+        && request.resource.data.topicId is string
+        && request.resource.data.topicId.size() >= 1
+        && request.resource.data.topicId.size() <= 80
+        && request.resource.data.createdMs is number
+        && request.resource.data.createdMs <= request.time.toMillis() + 300000
+        && request.resource.data.createdMs >= request.time.toMillis() - 86400000;
       allow read, delete: if isAdmin();
       allow update: if false;
     }
 
     match /quizResults/{resultId} {
-      allow create: if isValidBoundedPublicWrite(20);
+      // A certificate record is bound to a real signed-in account; guests
+      // keep their certificate locally only.
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly([
+             'uid', 'isAnonymous', 'displayName', 'recipientName',
+             'certNumber', 'level', 'score', 'total', 'percentage',
+             'passed', 'issuedAtIso', 'createdAt'])
+        && request.resource.data.total is number
+        && request.resource.data.total >= 1
+        && request.resource.data.total <= 1000
+        && request.resource.data.score is number
+        && request.resource.data.score >= 0
+        && request.resource.data.score <= request.resource.data.total
+        && request.resource.data.percentage is number
+        && request.resource.data.percentage >= 0
+        && request.resource.data.percentage <= 100
+        && request.resource.data.passed is bool
+        && request.resource.data.level is string
+        && request.resource.data.level.size() <= 60;
       // Own results only: a quiz score is not a public directory.
-      allow read: if isAdmin() || resource.data.uid == request.auth.uid;
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.uid == request.auth.uid);
       allow update: if false;
       allow delete: if isSignedIn() && resource.data.uid == request.auth.uid;
     }
 
     // ── 8. Smart Patient Passport ──
+    // Batch A: the shared health profile is NEVER publicly readable. The
+    // PIN is verified server-side (POST /api/passport/:uid/view) against a
+    // salted hash in passportPinSecrets (no client access at all); only
+    // that endpoint returns the profile, with persistent lockout. The
+    // client can neither read another patient's share nor write a PIN
+    // (a legacy plaintext pin may only survive unchanged until the
+    // endpoint migrates/deletes it on next set-pin/view).
     match /passportShares/{uid} {
-      allow read, write: if isOwner(uid);
-      allow get: if isOwner(uid) || isPassportShareDocValid(resource.data);
-      allow list: if isOwner(uid);
+      allow get, list: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && (!('pin' in request.resource.data)
+            || (resource != null
+                && 'pin' in resource.data
+                && request.resource.data.pin == resource.data.pin));
+      allow delete: if isOwner(uid);
+    }
+
+    match /passportPinSecrets/{uid} {
+      allow read, write: if false; // trusted passport endpoint only
     }
 
     match /passportShares/{uid}/accessLogs/{logId} {
-      allow create: if isPassportActivelyShared(uid)
-        && request.resource.data.accessedAt is number
-        && request.resource.data.note is string;
+      allow create: if false; // written by the trusted passport endpoint
       allow read: if isOwner(uid);
       allow update: if false;
       allow delete: if isOwner(uid);
@@ -1076,6 +1260,12 @@ service cloud.firestore {
       allow create, update: if isAdmin()
         && request.resource.data.email is string
         && request.resource.data.email.lower() == emailKey
+        && !(request.auth.token.email is string
+             && request.auth.token.email.lower() == emailKey
+             && (request.resource.data.get('role', '') in
+                   ['pharmacy_owner', 'pharmacy_manager', 'pharmacist',
+                    'employee', 'chain_owner', 'courier']
+                 || request.resource.data.get('pharmacyId', '') != ''))
         && (!('role' in request.resource.data)
             || request.resource.data.role in ['', 'chain_owner', 'pharmacy_owner',
                 'pharmacy_manager', 'pharmacist', 'employee', 'courier', 'customer'])
@@ -1270,10 +1460,11 @@ service cloud.firestore {
 
     function patientOrderUpdate() {
       return (request.resource.data.diff(resource.data).affectedKeys()
-               .hasOnly(['savedAddress', 'savedPhone', 'savedGps', 'chat', 'chatExpiresAt', 'chatClearedAt', 'patientNote', 'updatedAt'])
+               .hasOnly(['savedAddress', 'savedPhone', 'savedGps', 'chat', 'chatExpiresAt', 'patientNote', 'updatedAt'])
               && (!('chat' in request.resource.data.diff(resource.data).affectedKeys())
-                  || (request.resource.data.chat is list
-                      && request.resource.data.chat.size() <= 200)))
+                  || appendOnlyMessages(resource.data.get('chat', []),
+                                        request.resource.data.chat, 'patient'))
+              && chatExpiryOk())
           || (
             // Cancel is allowed only before the pharmacy confirms the order.
             resource.data.status == 'pending'
@@ -1313,11 +1504,12 @@ service cloud.firestore {
                                'pickedUpAt', 'deliveredAt', 'deliveredBy',
                                'courierId', 'courierUid', 'courierName',
                                'courierPhone', 'courierAssignedAt',
-                               'chat', 'chatExpiresAt', 'chatClearedAt',
+                               'chat', 'chatExpiresAt',
                                'archivedAt', 'updatedAt'])
           && (!('chat' in affected)
-              || (request.resource.data.chat is list
-                  && request.resource.data.chat.size() <= 200))
+              || appendOnlyMessages(resource.data.get('chat', []),
+                                    request.resource.data.chat, 'pharmacist'))
+          && chatExpiryOk()
           && !orderIdentityFieldsTouched()
           && !orderMoneyFieldsTouched()
           && !orderAcceptanceStampsTouched()
@@ -1438,21 +1630,38 @@ service cloud.firestore {
       // Creation is server-only (POST /api/rx-threads): approved pharmacy
       // and bounded first message/image are validated there.
       allow create: if false;
-      // The patient may reply and accept a quote, but never re-price it; the pharmacy
-      // may quote, but never re-point the thread at another patient or pharmacy.
+      // Append-only messages for both sides, sender-bound. The patient may
+      // reply and approve a quote (quoted -> approved) but never re-price,
+      // edit items/image, or touch history. The pharmacy may quote/reply
+      // but never approve its own quote, re-point the thread, or rewrite
+      // the patient's words or prescription image.
       allow update: if isSignedIn() && (
         (
           (resource.data.patientUid == request.auth.uid || resource.data.uid == request.auth.uid)
-          && request.resource.data.patientUid == resource.data.patientUid
-          && request.resource.data.get('uid', '') == resource.data.get('uid', '')
-          && request.resource.data.pharmacyId == resource.data.pharmacyId
-          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['quotedTotalEgp', 'items'])
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['messages', 'status', 'updatedAt'])
+          && (!('messages' in request.resource.data.diff(resource.data).affectedKeys())
+              || appendOnlyMessages(resource.data.get('messages', []),
+                                    request.resource.data.messages, 'patient'))
+          && (request.resource.data.status == resource.data.status
+              || (resource.data.status == 'quoted'
+                  && request.resource.data.status == 'approved'))
         )
         || (
           canAccessPharmacyTenantStrict(resource.data)
-          && request.resource.data.patientUid == resource.data.patientUid
-          && request.resource.data.get('uid', '') == resource.data.get('uid', '')
-          && request.resource.data.pharmacyId == resource.data.pharmacyId
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['messages', 'status', 'quotedTotalEgp', 'items', 'updatedAt'])
+          && (!('messages' in request.resource.data.diff(resource.data).affectedKeys())
+              || appendOnlyMessages(resource.data.get('messages', []),
+                                    request.resource.data.messages, 'pharmacist'))
+          && request.resource.data.status in ['waiting_pharmacist', 'quoted']
+          && (!('quotedTotalEgp' in request.resource.data.diff(resource.data).affectedKeys())
+              || (request.resource.data.quotedTotalEgp is number
+                  && request.resource.data.quotedTotalEgp >= 0
+                  && request.resource.data.quotedTotalEgp <= 1000000))
+          && (!('items' in request.resource.data.diff(resource.data).affectedKeys())
+              || (request.resource.data.items is list
+                  && request.resource.data.items.size() <= 60))
         )
       );
       allow delete: if false; // server-side cleanup only (Admin SDK)
@@ -1510,14 +1719,20 @@ service cloud.firestore {
         && request.resource.data.targetPatientUid is string
         && request.resource.data.targetPatientUid.size() > 0
         && request.resource.data.title is string
+        && request.resource.data.title.size() >= 1
+        && request.resource.data.title.size() <= 200
+        && request.resource.data.get('body', '') is string
+        && request.resource.data.get('body', '').size() <= 2000
+        && request.resource.data.get('read', false) == false
         && (isAdmin()
             || canAccessPharmacyTenantStrict(request.resource.data));
-      // Owner/admin may send an announcement but can never read or edit a
-      // pharmacy-patient inbox thread.
+      // A sent inbox message is immutable: neither pharmacy nor admin can
+      // rewrite/delete it. The addressed patient may only mark it read.
       allow update: if isSignedIn()
-        && canAccessPharmacyTenantStrict(resource.data)
-        && resource.data.pharmacyId == request.resource.data.pharmacyId
-        && resource.data.targetPatientUid == request.resource.data.targetPatientUid;
+        && resource.data.targetPatientUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['read', 'updatedAt'])
+        && request.resource.data.read == true;
       allow delete: if false; // server-side cleanup only (Admin SDK)
     }
 
@@ -1533,55 +1748,153 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // ── Family Care Link & Remote Medication Schedules (Hardened) ────────────
+    // ── Family Care Link & Remote Medication Schedules (Batch A) ─────────
+    // A link can ONLY be created by presenting a live patient invite:
+    // the invite document must exist, be unexpired, belong to the named
+    // patient, and grant exactly the allowRemoteEdit being claimed. The
+    // invite is consumed in the same batch (getAfter proves the link was
+    // created), so a leaked code cannot be replayed for 15 minutes.
+    function familyInvitePath(code) {
+      return /databases/$(database)/documents/family_link_invites/$(code);
+    }
+    function validFamilyInviteClaim(d) {
+      return d.inviteCode is string
+          && d.inviteCode.matches('^[0-9]{8}$')
+          && exists(familyInvitePath(d.inviteCode))
+          && get(familyInvitePath(d.inviteCode)).data.patientUid == d.patientUid
+          && get(familyInvitePath(d.inviteCode)).data.expiresAtMs is number
+          && get(familyInvitePath(d.inviteCode)).data.expiresAtMs > request.time.toMillis()
+          && get(familyInvitePath(d.inviteCode)).data.allowRemoteEdit == d.allowRemoteEdit
+          && get(familyInvitePath(d.inviteCode)).data.patientName == d.patientName;
+    }
+    function familyLinkData(linkId) {
+      return exists(/databases/$(database)/documents/family_links/$(linkId))
+        ? get(/databases/$(database)/documents/family_links/$(linkId)).data
+        : {};
+    }
+    function caregiverMayEdit(linkId, patientUid) {
+      let link = familyLinkData(linkId);
+      return link.get('caregiverUid', '') == request.auth.uid
+          && link.get('patientUid', '') == patientUid
+          && link.get('allowRemoteEdit', false) == true;
+    }
+
     match /family_link_invites/{inviteCode} {
-      // Allow exact-code lookup ONLY; forbid listing all active invite codes!
+      // Exact-code lookup only; listing all active codes is forbidden.
       allow get: if isSignedIn();
       allow list: if false;
-      allow create, update: if isSignedIn() && request.resource.data.patientUid == request.auth.uid;
+      allow create, update: if isSignedIn()
+        && inviteCode.matches('^[0-9]{8}$')
+        && request.resource.data.code == inviteCode
+        && request.resource.data.patientUid == request.auth.uid
+        && request.resource.data.allowRemoteEdit is bool
+        && request.resource.data.expiresAtMs is number
+        && request.resource.data.expiresAtMs > request.time.toMillis()
+        && request.resource.data.expiresAtMs <= request.time.toMillis() + 960000
+        && request.resource.data.patientName is string
+        && request.resource.data.patientName.size() >= 1
+        && request.resource.data.patientName.size() <= 120
+        && request.resource.data.get('patientEmail', '') is string
+        && request.resource.data.get('patientEmail', '').size() <= 160
+        && request.resource.data.keys().hasOnly([
+             'code', 'patientUid', 'patientName', 'patientEmail',
+             'allowRemoteEdit', 'expiresAtMs', 'createdAt'])
+        && (resource == null || resource.data.patientUid == request.auth.uid);
+      // The patient may withdraw their invite; the claiming caregiver may
+      // delete it only in the same batch that creates the matching link.
       allow delete: if isSignedIn() && (
-        resource.data.patientUid == request.auth.uid ||
-        exists(/databases/(default)/documents/family_links/$(request.auth.uid + '_' + resource.data.patientUid))
+        resource.data.patientUid == request.auth.uid
+        || (getAfter(/databases/$(database)/documents/family_links/$(request.auth.uid + '_' + resource.data.patientUid)).data.caregiverUid == request.auth.uid
+            && getAfter(/databases/$(database)/documents/family_links/$(request.auth.uid + '_' + resource.data.patientUid)).data.inviteCode == inviteCode)
       );
     }
 
     match /family_links/{linkId} {
       allow read: if isSignedIn() && (
         resource.data.caregiverUid == request.auth.uid ||
-        resource.data.patientUid == request.auth.uid ||
-        isAdmin()
+        resource.data.patientUid == request.auth.uid
       );
-      allow create: if isSignedIn() && (
-        (request.resource.data.caregiverUid == request.auth.uid && linkId == request.auth.uid + '_' + request.resource.data.patientUid) ||
-        request.resource.data.patientUid == request.auth.uid
-      );
-      allow update, delete: if isSignedIn() && (
+      allow create: if isSignedIn()
+        && request.resource.data.caregiverUid == request.auth.uid
+        && request.resource.data.patientUid is string
+        && request.resource.data.patientUid != request.auth.uid
+        && linkId == request.auth.uid + '_' + request.resource.data.patientUid
+        && request.resource.data.allowRemoteEdit is bool
+        && request.resource.data.caregiverName is string
+        && request.resource.data.caregiverName.size() <= 120
+        && request.resource.data.relation is string
+        && request.resource.data.relation.size() <= 60
+        && request.resource.data.keys().hasOnly([
+             'caregiverUid', 'caregiverName', 'patientUid', 'patientName',
+             'patientEmail', 'relation', 'allowRemoteEdit', 'inviteCode',
+             'createdAtIso', 'createdAt'])
+        && validFamilyInviteClaim(request.resource.data);
+      // Only the patient may change the remote-edit permission, and only
+      // that field. Identity/relation/invite provenance are immutable.
+      allow update: if isSignedIn()
+        && resource.data.patientUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['allowRemoteEdit', 'updatedAt'])
+        && request.resource.data.allowRemoteEdit is bool;
+      allow delete: if isSignedIn() && (
         resource.data.caregiverUid == request.auth.uid ||
-        resource.data.patientUid == request.auth.uid ||
-        isAdmin()
+        resource.data.patientUid == request.auth.uid
       );
     }
 
     match /family_med_schedules/{medId} {
       allow read: if isSignedIn() && (
         resource.data.caregiverUid == request.auth.uid ||
-        resource.data.patientUid == request.auth.uid ||
-        isAdmin()
+        resource.data.patientUid == request.auth.uid
       );
-      allow create: if isSignedIn() && (
-        request.resource.data.patientUid == request.auth.uid ||
-        (
-          request.resource.data.caregiverUid == request.auth.uid &&
-          exists(/databases/(default)/documents/family_links/$(request.resource.data.linkId)) &&
-          get(/databases/(default)/documents/family_links/$(request.resource.data.linkId)).data.caregiverUid == request.auth.uid &&
-          get(/databases/(default)/documents/family_links/$(request.resource.data.linkId)).data.patientUid == request.resource.data.patientUid &&
-          get(/databases/(default)/documents/family_links/$(request.resource.data.linkId)).data.allowRemoteEdit == true
-        )
-      );
-      allow update, delete: if isSignedIn() && (
-        resource.data.caregiverUid == request.auth.uid ||
-        resource.data.patientUid == request.auth.uid ||
-        isAdmin()
+      allow create: if isSignedIn()
+        && request.resource.data.linkId is string
+        && request.resource.data.drugName is string
+        && request.resource.data.drugName.size() >= 1
+        && request.resource.data.drugName.size() <= 160
+        && request.resource.data.get('dosage', '') is string
+        && request.resource.data.get('dosage', '').size() <= 120
+        && request.resource.data.get('timeSlot', '') is string
+        && request.resource.data.get('timeSlot', '').size() <= 20
+        && request.resource.data.get('mealNote', '') is string
+        && request.resource.data.get('mealNote', '').size() <= 120
+        && request.resource.data.keys().hasOnly([
+             'linkId', 'patientUid', 'caregiverUid', 'drugName', 'dosage',
+             'timeSlot', 'mealNote', 'takenTodayDate', 'addedByName',
+             'createdAt', 'updatedAt'])
+        && (
+          (request.resource.data.caregiverUid == request.auth.uid
+           && request.resource.data.linkId ==
+                request.auth.uid + '_' + request.resource.data.patientUid
+           && caregiverMayEdit(request.resource.data.linkId,
+                               request.resource.data.patientUid))
+          || (request.resource.data.patientUid == request.auth.uid
+              && familyLinkData(request.resource.data.linkId).get('patientUid', '') == request.auth.uid
+              && familyLinkData(request.resource.data.linkId).get('caregiverUid', '') == request.resource.data.caregiverUid)
+        );
+      allow update: if isSignedIn()
+        && request.resource.data.linkId == resource.data.linkId
+        && request.resource.data.patientUid == resource.data.patientUid
+        && request.resource.data.caregiverUid == resource.data.caregiverUid
+        && (
+          (resource.data.patientUid == request.auth.uid
+           && request.resource.data.diff(resource.data).affectedKeys()
+                .hasOnly(['takenTodayDate', 'updatedAt'])
+           && request.resource.data.takenTodayDate is string
+           && request.resource.data.takenTodayDate.size() <= 10)
+          || (resource.data.caregiverUid == request.auth.uid
+              && caregiverMayEdit(resource.data.linkId, resource.data.patientUid)
+              && request.resource.data.diff(resource.data).affectedKeys()
+                   .hasOnly(['drugName', 'dosage', 'timeSlot', 'mealNote',
+                             'takenTodayDate', 'updatedAt'])
+              && request.resource.data.drugName is string
+              && request.resource.data.drugName.size() >= 1
+              && request.resource.data.drugName.size() <= 160)
+        );
+      allow delete: if isSignedIn() && (
+        resource.data.patientUid == request.auth.uid
+        || (resource.data.caregiverUid == request.auth.uid
+            && caregiverMayEdit(resource.data.linkId, resource.data.patientUid))
       );
     }
 

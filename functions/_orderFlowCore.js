@@ -29,7 +29,7 @@
  * deducted or charged at accept time; approving deducts them here,
  * declining/cancelling restores only the available lines that were.
  */
-const ALLOWED_PROJECTS = new Set(['dawaya-staging-962ea', 'dawaya-343f8']);
+export const ALLOWED_PROJECTS = new Set(['dawaya-staging-962ea', 'dawaya-343f8']);
 const ALLOWED_ORIGINS = new Set([
   'https://dawaya.online', 'https://www.dawaya.online', 'https://dawaya.pages.dev',
   'https://dawaya-pharmacy.pages.dev', 'https://localhost', 'capacitor://localhost',

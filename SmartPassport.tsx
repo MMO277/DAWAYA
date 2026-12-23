@@ -365,7 +365,7 @@ export default function SmartPassport() {
 
  const fileRef = useRef<HTMLInputElement>(null);
 
- const passportUrl = buildPassportUrl(effectiveUid, profile, share?.pin || pin);
+ const passportUrl = buildPassportUrl(effectiveUid, profile, pin || (share && share.expiresAt > Date.now() ? 'protected' : ''));
 
  useEffect(() => {
  let active = true;

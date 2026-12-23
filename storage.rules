@@ -68,13 +68,6 @@ service firebase.storage {
         );
     }
 
-    // Section 3 Fix: Passport share is active ONLY when not revoked AND expiresAt > request.time.toMillis()
-    function isPassportActivelyShared(uid) {
-      return firestore.exists(/databases/(default)/documents/passportShares/$(uid))
-        && firestore.get(/databases/(default)/documents/passportShares/$(uid)).data.revoked != true
-        && firestore.get(/databases/(default)/documents/passportShares/$(uid)).data.expiresAt is number
-        && firestore.get(/databases/(default)/documents/passportShares/$(uid)).data.expiresAt > request.time.toMillis();
-    }
 
     // 1. Patient Medical Documents (Prescriptions, Lab Reports, Medical Reports)
     // Section 3 Fix: Strictly private to the patient owner ONLY (content editors, reviewers, and regional managers are DENIED)
@@ -89,9 +82,10 @@ service firebase.storage {
       allow delete: if isOwner(uid);
     }
 
-    // 2. Passport & Identity Photos — Readable ONLY by owner or when Smart Passport share is unrevoked & unexpired
+    // 2. Passport & Identity Photos — owner only. The shared profile (incl.
+    // photo) is returned solely by the trusted PIN-verifying endpoint.
     match /passport_photos/{uid}/{fileName} {
-      allow read: if isOwner(uid) || isPassportActivelyShared(uid);
+      allow read: if isOwner(uid);
       allow write: if isOwner(uid)
         && request.resource.size < 3 * 1024 * 1024
         && request.resource.contentType.matches('image/(jpeg|png|webp)');
@@ -110,13 +104,17 @@ service firebase.storage {
       allow delete: if isSystemAdmin();
     }
 
-    // 4. Partner & Pharmacy Assets & Order Prescriptions
-    // Section 3 & 5 Fix: Prescription uploads are private to the uploading patient and the target pharmacy's clinical staff ONLY
+    // 4. Partner & Pharmacy Assets & Order Prescriptions (Batch A)
+    // A prescription file can be created once by its patient and only ever
+    // overwritten/deleted by that same patient (existing metadata owner),
+    // never by another signed-in user reusing the file name, and never
+    // deleted by the pharmacy/admin. Public partner assets stay
+    // manager/owner-writable and world-readable.
     match /partner_assets/{partnerId}/{fileName} {
       allow read: if !(fileName.matches('prescription_.*'))
         || isPharmacyClinicalStaff(partnerId)
         || (isSignedIn() && resource.metadata != null && resource.metadata.ownerUid == request.auth.uid);
-      allow write: if isSignedIn() && (
+      allow create: if isSignedIn() && (
         (fileName.matches('prescription_.*')
           && request.resource.size < 8 * 1024 * 1024
           && request.resource.metadata != null
@@ -128,7 +126,31 @@ service firebase.storage {
           && request.resource.size < 5 * 1024 * 1024
           && request.resource.contentType.matches('image/(jpeg|png|webp)'))
       );
-      allow delete: if isPharmacyManagerOrOwner(partnerId);
+      allow update: if isSignedIn() && (
+        (fileName.matches('prescription_.*')
+          && resource.metadata != null
+          && resource.metadata.ownerUid == request.auth.uid
+          && request.resource.metadata != null
+          && request.resource.metadata.ownerUid == request.auth.uid
+          && request.resource.size < 8 * 1024 * 1024
+          && (request.resource.contentType.matches('image/(jpeg|png|webp)') || request.resource.contentType == 'application/pdf'))
+        ||
+        (isPharmacyManagerOrOwner(partnerId)
+          && !(fileName.matches('prescription_.*'))
+          && request.resource.size < 5 * 1024 * 1024
+          && request.resource.contentType.matches('image/(jpeg|png|webp)'))
+      );
+      allow delete: if (fileName.matches('prescription_.*')
+          && isSignedIn()
+          && resource.metadata != null
+          && resource.metadata.ownerUid == request.auth.uid)
+        || (!(fileName.matches('prescription_.*'))
+          && isPharmacyManagerOrOwner(partnerId));
+    }
+
+    // Default deny for every other path.
+    match /{allPaths=**} {
+      allow read, write: if false;
     }
   }
 }

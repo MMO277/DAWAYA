@@ -76,7 +76,7 @@ test('Section 3: Editor, Reviewer & Regional Manager denied access to private me
   const patientDocsMatch = storageRules.match(/match \/patient_documents\/\{uid\}\/\{fileName\}\s*\{[\s\S]*?allow read:\s*if\s*([^;]+);/);
   assert.ok(patientDocsMatch && patientDocsMatch[1].trim() === 'isOwner(uid)');
   const passportPhotosMatch = storageRules.match(/match \/passport_photos\/\{uid\}\/\{fileName\}\s*\{[\s\S]*?allow read:\s*if\s*([^;]+);/);
-  assert.ok(passportPhotosMatch && passportPhotosMatch[1].trim() === 'isOwner(uid) || isPassportActivelyShared(uid)');
+  assert.ok(passportPhotosMatch && passportPhotosMatch[1].trim() === 'isOwner(uid)');
   assert.ok(storageRules.includes('isPharmacyClinicalStaff(partnerId)'));
   assert.ok(!firestoreRules.includes('expiresAt > 0'));
   assert.ok(!storageRules.includes('expiresAt > 0'));
