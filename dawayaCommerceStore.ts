@@ -717,7 +717,9 @@ export function getCommerceState(): DawayaCommerceState {
           orders: [],
           rxThreads: [],
           orderContacts: {},
-          salesSettings: { ...DEFAULT_SALES_SETTINGS, ...(parsed.salesSettings || {}) },
+          // Sales settings likewise never come from this device's cache: a stale
+          // acceptingOrders:true must not reopen checkout UI after commerce closes.
+          salesSettings: { ...DEFAULT_SALES_SETTINGS },
         };
         // An empty or missing collection is a valid state: never leave a list as
         // undefined/null, or the screens that render it throw on .map/.length.
@@ -1733,7 +1735,7 @@ export function startCommerceRealtimeSync(): void {
         applyRemotePatch((prev) => ({
           ...prev,
           featureFlags: d.featureFlags ? { ...prev.featureFlags, ...d.featureFlags } : prev.featureFlags,
-          salesSettings: d.salesSettings ? { ...DEFAULT_SALES_SETTINGS, ...d.salesSettings } : prev.salesSettings,
+          salesSettings: d.salesSettings ? { ...DEFAULT_SALES_SETTINGS, ...d.salesSettings } : { ...DEFAULT_SALES_SETTINGS },
           maxMarkupCapPct: typeof d.maxMarkupCapPct === 'number'? d.maxMarkupCapPct : prev.maxMarkupCapPct,
         }));
       },
