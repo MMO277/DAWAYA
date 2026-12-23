@@ -236,6 +236,32 @@ service cloud.firestore {
     function canAccessPharmacyTenantStrict(data) {
       return data.pharmacyId is string && isPharmacyMemberStrict(data.pharmacyId);
     }
+    // Money destination settings are owner/manager only: a pharmacist or
+    // employee must never re-point patient transfers to another account.
+    function isPharmacyManagerOrOwnerStrict(pharmacyId) {
+      return isSignedIn()
+          && pharmacyId is string
+          && pharmacyId.size() > 0
+          && (
+            (exists(roleDocPath())
+              && get(roleDocPath()).data.pharmacyId == pharmacyId
+              && get(roleDocPath()).data.role in ['pharmacy_owner', 'pharmacy_manager'])
+            || (exists(/databases/$(database)/documents/pharmacies/$(pharmacyId))
+              && get(/databases/$(database)/documents/pharmacies/$(pharmacyId)).data.ownerUid == request.auth.uid)
+            || (exists(/databases/$(database)/documents/partners/$(pharmacyId))
+              && get(/databases/$(database)/documents/partners/$(pharmacyId)).data.ownerUid == request.auth.uid)
+          );
+    }
+    // An account identifier must never land on a readable document
+    // (public partner/pharmacy/branch docs, signed-in commerce docs,
+    // courier-readable private docs). Identifiers live only in
+    // commercePharmacyPaymentPrivate + the server-only order snapshot.
+    function noPaymentIdentifiers(d) {
+      return !d.keys().hasAny(['vodafoneCashNumber', 'instapayId',
+                               'paymentAccountName', 'paymentAccounts',
+                               'paymentIdentifier', 'paymentIdentifiers',
+                               'vodafoneCash', 'instapay', 'accountName']);
+    }
     function orderAcceptanceStampsTouched() {
       return request.resource.data.diff(resource.data).affectedKeys()
                .hasAny(['deducted', 'stockDeductedAt', 'stockDeductionSkipped',
@@ -491,9 +517,10 @@ service cloud.firestore {
         || isPharmacyMember(pharmacyId)
         || isRegionalManager()
         || isAdmin();
-      allow create: if isAdmin() || isRegionalManager();
+      allow create: if noPaymentIdentifiers(request.resource.data)
+        && (isAdmin() || isRegionalManager());
       // Section 5 Fix: Pharmacy owner can only update operational contact/hours fields, never status, ownerUid, or licenseNumber
-      allow update: if (
+      allow update: if noPaymentIdentifiers(request.resource.data) && ((
           isPharmacyManagerOrOwner(pharmacyId)
           && request.resource.data.status == resource.data.status
           && request.resource.data.ownerUid == resource.data.ownerUid
@@ -511,7 +538,7 @@ service cloud.firestore {
           ])
         )
         || isAdmin()
-        || isRegionalManager();
+        || isRegionalManager());
       allow delete: if isAdmin();
     }
 
@@ -649,10 +676,11 @@ service cloud.firestore {
           && resource.data.publicationStatus in ['published', 'scheduled']
           && resource.data.visibilityStatus in ['visible', 'scheduled_campaign']);
       allow create: if isAdmin()
+        && noPaymentIdentifiers(request.resource.data)
         && request.resource.data.nameAr is string
         && request.resource.data.nameEn is string;
       // Section 5 Fix: Pharmacy owner can only update operational contact/hours fields; cannot self-verify, self-publish, or change ownerUid
-      allow update: if isAdmin()
+      allow update: if noPaymentIdentifiers(request.resource.data) && (isAdmin()
         || (
           isPharmacyManagerOrOwner(partnerId)
           && request.resource.data.ownerUid == resource.data.ownerUid
@@ -676,7 +704,7 @@ service cloud.firestore {
             'servicesOfferedEn',
             'updatedAtIso'
           ])
-        );
+        ));
       allow delete: if isAdmin();
     }
 
@@ -692,18 +720,18 @@ service cloud.firestore {
 
     match /partnerBranches/{branchId} {
       allow read: if true;
-      allow create: if isAdmin()
+      allow create: if noPaymentIdentifiers(request.resource.data) && (isAdmin()
         || (isSignedIn()
             && request.resource.data.partnerId is string
             && isPharmacyManagerOrOwner(request.resource.data.partnerId)
-            && request.resource.data.published == false);
+            && request.resource.data.published == false));
       // Section 5 Fix: partnerId is immutable; non-admin pharmacy owner cannot alter published status directly
-      allow update: if isAdmin()
+      allow update: if noPaymentIdentifiers(request.resource.data) && (isAdmin()
         || (isSignedIn()
             && resource.data.partnerId is string
             && request.resource.data.partnerId == resource.data.partnerId
             && request.resource.data.published == resource.data.published
-            && isPharmacyManagerOrOwner(resource.data.partnerId));
+            && isPharmacyManagerOrOwner(resource.data.partnerId)));
       allow delete: if isAdmin();
     }
 
@@ -928,6 +956,63 @@ service cloud.firestore {
       return salesSettings().get(name, true) == true;
     }
 
+    // ── Manual payment methods (cash / Vodafone Cash / InstaPay) ──
+    // Flags only on the signed-in-readable pharmacy document; account
+    // identifiers live in commercePharmacyPaymentPrivate (strict
+    // members only) and are revealed to a patient solely by the trusted
+    // payment-instructions endpoint for their own accepted order.
+    function pharmacyPaymentMethods(pharmacyId) {
+      let pm = pharmacyCommerceDoc(pharmacyId).get('paymentMethods', {});
+      return pm is map ? pm : {};
+    }
+
+    function pharmacyPaymentPrivateDoc(pharmacyId) {
+      return exists(/databases/$(database)/documents/commercePharmacyPaymentPrivate/$(pharmacyId))
+        ? get(/databases/$(database)/documents/commercePharmacyPaymentPrivate/$(pharmacyId)).data
+        : {};
+    }
+
+    function validPaymentMethodsShape(d) {
+      return !('paymentMethods' in d)
+        || (d.paymentMethods is map
+            && d.paymentMethods.keys().hasOnly(['cash', 'vodafone_cash', 'instapay'])
+            && (!('cash' in d.paymentMethods) || d.paymentMethods.cash is bool)
+            && (!('vodafone_cash' in d.paymentMethods) || d.paymentMethods.vodafone_cash is bool)
+            && (!('instapay' in d.paymentMethods) || d.paymentMethods.instapay is bool));
+    }
+
+
+    // The payment choice a client may be born with: method + initial
+    // status only, the method actually enabled by that pharmacy (cash
+    // also needs the platform cash switch; legacy orders without a
+    // payment field are cash), and a transfer method additionally
+    // needs a real identifier on file — a patient can never be sent
+    // to pay an account that does not exist.
+    function validOrderPaymentCreate(d) {
+      let pm = pharmacyPaymentMethods(d.pharmacyId);
+      let priv = pharmacyPaymentPrivateDoc(d.pharmacyId);
+      return (!('payment' in d)
+              && pm.get('cash', true) == true
+              && salesFlagEnabled('cashOnDeliveryEnabled'))
+        || (d.payment is map
+            && d.payment.keys().hasOnly(['method', 'status'])
+            && ((d.payment.method == 'cash'
+                  && d.payment.status == 'due_on_delivery'
+                  && pm.get('cash', true) == true
+                  && salesFlagEnabled('cashOnDeliveryEnabled'))
+                || (d.payment.method == 'vodafone_cash'
+                    && d.payment.status == 'awaiting_transfer'
+                    && pm.get('vodafone_cash', false) == true
+                    && priv.get('vodafoneCashNumber', '') is string
+                    && priv.get('vodafoneCashNumber', '').matches('^01[0125][0-9]{8}$'))
+                || (d.payment.method == 'instapay'
+                    && d.payment.status == 'awaiting_transfer'
+                    && pm.get('instapay', false) == true
+                    && priv.get('instapayId', '') is string
+                    && priv.get('instapayId', '').size() >= 3
+                    && priv.get('instapayId', '').size() <= 64)));
+    }
+
     // total = subtotal - discount + deliveryFee, to the piaster.
     function orderMoneyIsConsistent(d) {
       return d.subtotal is number && d.subtotal >= 0
@@ -959,16 +1044,22 @@ service cloud.firestore {
       // never on the commerce document itself. Staging-proven P1: identity/
       // verification fields are admin-owned; a member can never verify,
       // activate or re-canonicalize itself through this document.
-      allow create: if isAdmin()
+      allow create: if noPaymentIdentifiers(request.resource.data)
+        && validPaymentMethodsShape(request.resource.data)
+        && (isAdmin()
         || (isPharmacyMember(pharmacyId)
             && request.resource.data.get('verificationStatus', '') != 'verified'
-            && request.resource.data.get('partnershipStatus', '') != 'active');
-      allow update: if isAdmin()
+            && request.resource.data.get('partnershipStatus', '') != 'active'));
+      allow update: if noPaymentIdentifiers(request.resource.data)
+        && validPaymentMethodsShape(request.resource.data)
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['paymentMethods'])
+            || isAdmin() || isPharmacyManagerOrOwnerStrict(pharmacyId))
+        && (isAdmin()
         || (isPharmacyMember(pharmacyId)
             && request.resource.data.get('verificationStatus', '') == resource.data.get('verificationStatus', '')
             && request.resource.data.get('partnershipStatus', '') == resource.data.get('partnershipStatus', '')
             && request.resource.data.get('canonicalPharmacyId', pharmacyId) == resource.data.get('canonicalPharmacyId', pharmacyId)
-            && request.resource.data.get('sourceApplicationId', '') == resource.data.get('sourceApplicationId', ''));
+            && request.resource.data.get('sourceApplicationId', '') == resource.data.get('sourceApplicationId', '')));
       allow delete: if isAdmin();
     }
 
@@ -1007,7 +1098,45 @@ service cloud.firestore {
         || request.auth.uid in resource.data.get('courierUids', [])
       );
       allow list: if isAdmin();
-      allow write: if isAdmin() || isPharmacyMember(pharmacyId);
+      // Payment account identifiers never live here: this document is
+      // readable by admins and the pharmacy's couriers.
+      allow create, update: if noPaymentIdentifiers(request.resource.data)
+        && (isAdmin() || isPharmacyMember(pharmacyId));
+      allow delete: if isAdmin() || isPharmacyMember(pharmacyId);
+    }
+
+    // ── Payment account identifiers: pharmacy owner/manager only ──
+    // Not public, not admin-alone, not couriers, not patients. The only
+    // reveal path is the trusted payment-instructions endpoint, to the
+    // order's own patient after acceptance.
+    match /commercePharmacyPaymentPrivate/{pharmacyId} {
+      allow get: if isPharmacyManagerOrOwnerStrict(pharmacyId);
+      allow list: if false;
+      allow create, update: if isPharmacyManagerOrOwnerStrict(pharmacyId)
+        && request.resource.data.keys().hasOnly(
+             ['pharmacyId', 'vodafoneCashNumber', 'instapayId', 'accountName', 'updatedAt'])
+        && request.resource.data.get('pharmacyId', pharmacyId) == pharmacyId
+        && (!('vodafoneCashNumber' in request.resource.data)
+            || request.resource.data.vodafoneCashNumber == ''
+            || (request.resource.data.vodafoneCashNumber is string
+                && request.resource.data.vodafoneCashNumber.matches('^01[0125][0-9]{8}$')))
+        && (!('instapayId' in request.resource.data)
+            || request.resource.data.instapayId == ''
+            || (request.resource.data.instapayId is string
+                && request.resource.data.instapayId.size() >= 3
+                && request.resource.data.instapayId.size() <= 64
+                && request.resource.data.instapayId.matches('^[A-Za-z0-9][A-Za-z0-9._@+\\-]*$')))
+        && (!('accountName' in request.resource.data)
+            || (request.resource.data.accountName is string
+                && request.resource.data.accountName.size() <= 80));
+      allow delete: if false; // clear the fields instead
+    }
+
+    // Per-order identifier snapshot, written only by the trusted
+    // endpoint (Admin SDK). No client — patient, pharmacy, courier or
+    // admin — reads or writes it directly.
+    match /commerceOrderPayments/{orderId} {
+      allow read, write: if false;
     }
 
     function isWarehouseRole() {
@@ -1085,7 +1214,7 @@ service cloud.firestore {
                         'returnReason', 'cancelReason', 'locationRevealed',
                         'customerApproval', 'customerDecidedAt', 'acceptedVia',
                         'totalsProvisional', 'provisionalTotal',
-                        'availableSubtotal', 'alternativeSubtotal']);
+                        'availableSubtotal', 'alternativeSubtotal', 'payment']);
     }
 
     // The customer's «لم يصلني الطلب» report: patient-only, bounded shape,
@@ -1258,7 +1387,7 @@ service cloud.firestore {
             && request.resource.data.deliveryFee <= 200)
         )
         && salesFlagEnabled('acceptingOrders')
-        && salesFlagEnabled('cashOnDeliveryEnabled')
+        && validOrderPaymentCreate(request.resource.data)
         // The customer's phone, address and GPS belong in commerceOrderContacts, never here.
         && !('savedPhone' in request.resource.data)
         && !('savedAddress' in request.resource.data)

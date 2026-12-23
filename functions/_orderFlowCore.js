@@ -5,6 +5,9 @@
  *   POST /api/orders/:orderId/not-received        { reason }
  *   POST /api/pharmacy/orders/:orderId/return     { reason }
  *   POST /api/pharmacy/orders/:orderId/cancel     { reason }
+ *   POST /api/orders/:orderId/payment-instructions {} (patient; identifier reveal)
+ *   POST /api/orders/:orderId/payment-sent         { reference? } (patient)
+ *   POST /api/orders/:orderId/payment-confirm      {} (assigned pharmacy/courier)
  *
  * Same trust model as the trusted accept endpoint: fail-closed env
  * allow-list (FIREBASE_PROJECT_ID must be a known Dawaya project AND match
@@ -117,6 +120,15 @@ export function validateCustomerDecisionBody(body) {
   strictBody(body, ['decision']);
   if (!['approve', 'decline'].includes(body.decision)) throw err('INVALID_INPUT', 400, 'قرار غير صالح.');
   return { decision: body.decision };
+}
+export function validateEmptyBody(body) {
+  strictBody(body, []);
+  return {};
+}
+export function validatePaymentSentBody(body) {
+  strictBody(body, ['reference']);
+  const reference = String(body.reference ?? '').replace(/[^A-Za-z0-9]/g, '').slice(-6);
+  return { reference };
 }
 export function validateReasonBody(body) {
   strictBody(body, ['reason']);
@@ -479,6 +491,145 @@ export function planPharmacyCancel({ order, privateData, publicPharmacy, reason,
   };
 }
 
+
+/* ---------- manual payments (cash / Vodafone Cash / InstaPay) ----------
+ * No gateway and Dawaya never charges anyone: the patient transfers
+ * directly to the pharmacy's own account, then the assigned pharmacy
+ * confirms receipt (the assigned courier may confirm cash only, never
+ * a transfer, and never sees transfer details). Identifiers
+ * live in commercePharmacyPaymentPrivate/{pharmacyId} (strict pharmacy
+ * members only in the rules); this endpoint is the ONLY path that ever
+ * reveals one, to the order's own patient, after acceptance (final
+ * total known), and it snapshots the identifier per order in
+ * commerceOrderPayments/{orderId} (client access denied in rules) so
+ * a later settings change cannot re-point a payment in flight. */
+export const PAYMENT_METHODS = ['cash', 'vodafone_cash', 'instapay'];
+const PAYMENT_ACCEPTED_STATUSES = ['ready', 'partial_ready', 'picked_up', 'delivered'];
+// Accepted AND final price fixed: provisional totals (awaiting the
+// customer's alternative decision) must never trigger a transfer.
+const paymentPriceIsFinal = (order) =>
+  PAYMENT_ACCEPTED_STATUSES.includes(String(order.status || ''))
+  && order.totalsProvisional !== true;
+
+export function orderPaymentOf(order) {
+  const p = isMap(order?.payment) ? order.payment : {};
+  const method = PAYMENT_METHODS.includes(p.method) ? p.method : 'cash';
+  const status = ['due_on_delivery', 'awaiting_transfer', 'transfer_reported', 'receipt_confirmed'].includes(p.status)
+    ? p.status
+    : method === 'cash' ? 'due_on_delivery' : 'awaiting_transfer';
+  return { ...p, method, status };
+}
+
+export function paymentIdentifierFor(method, privatePayment) {
+  if (!isMap(privatePayment)) return '';
+  const raw = method === 'vodafone_cash'
+    ? String(privatePayment.vodafoneCashNumber || '').trim()
+    : method === 'instapay'
+      ? String(privatePayment.instapayId || '').trim()
+      : '';
+  return raw;
+}
+
+export function planPaymentInstructions({ order, privatePayment, orderPaymentSnapshot, now }) {
+  const payment = orderPaymentOf(order);
+  if (payment.method === 'cash')
+    throw err('PAYMENT_CASH', 409, 'الطلب ده دفع كاش عند الاستلام، مفيش بيانات تحويل.');
+  if (payment.status === 'receipt_confirmed')
+    return { ...noopPlan(order, 'الصيدلية أكدت استلام مبلغ الطلب ده خلاص.'),
+      response: { method: payment.method, paymentStatus: payment.status } };
+  if (!paymentPriceIsFinal(order))
+    throw err('PAYMENT_NOT_READY', 409,
+      'بيانات التحويل هتظهر بعد ما الصيدلية تقبل الطلب وتأكد الإجمالي النهائي، عشان ما تحوّلش مبلغ غلط أو لطلب ممكن يعتذروا عنه.');
+  const snap = isMap(orderPaymentSnapshot) ? orderPaymentSnapshot : null;
+  const identifier = snap && String(snap.identifier || '')
+    ? String(snap.identifier)
+    : paymentIdentifierFor(payment.method, privatePayment);
+  if (!identifier)
+    throw err('PAYMENT_NOT_CONFIGURED', 409,
+      'الصيدلية لسه ما حطتش بيانات حساب التحويل، كلّمها في شات الطلب أو اختار الدفع كاش في طلب جديد.');
+  const accountName = String((snap && snap.accountName) || privatePayment?.accountName || '').slice(0, 80);
+  const amountDue = round2(Number(order.total ?? order.collectedCash ?? 0));
+  return {
+    noop: !snap ? false : true,
+    already: Boolean(snap),
+    remoteStatus: String(order.status || ''),
+    orderPatch: {},
+    inventoryEntries: {}, stockLedger: null,
+    // First reveal snapshots the identifier for this order only.
+    ...(snap ? {} : {
+      paymentSnapshot: {
+        orderId: String(order.id || ''), pharmacyId: String(order.pharmacyId || ''),
+        patientUid: String(order.patientUid || order.uid || ''),
+        method: payment.method, identifier, accountName,
+        amountDueAtReveal: amountDue, revealedAt: now,
+      },
+    }),
+    response: {
+      method: payment.method, identifier, accountName, amountDue,
+      paymentStatus: payment.status,
+    },
+    message: 'حوّل الإجمالي النهائي لحساب الصيدلية ده، وبعدين بلّغنا من هنا عشان الصيدلية تأكد الاستلام.',
+  };
+}
+
+export function planPaymentSent({ order, reference, now }) {
+  const payment = orderPaymentOf(order);
+  if (payment.method === 'cash')
+    throw err('PAYMENT_CASH', 409, 'الطلب ده دفع كاش عند الاستلام، مفيش تحويل تبلّغ عنه.');
+  if (payment.status === 'receipt_confirmed')
+    return { ...noopPlan(order, 'الصيدلية أكدت استلام المبلغ خلاص.'),
+      response: { method: payment.method, paymentStatus: payment.status } };
+  if (!paymentPriceIsFinal(order))
+    throw err('PAYMENT_NOT_READY', 409, 'استنى قبول الصيدلية وتأكيد الإجمالي النهائي قبل التحويل والتبليغ.');
+  if (payment.status === 'transfer_reported')
+    return { ...noopPlan(order, 'بلاغ التحويل متسجل قبل كده والصيدلية بتراجعه.'),
+      response: { method: payment.method, paymentStatus: payment.status } };
+  return {
+    noop: false, remoteStatus: String(order.status || ''),
+    inventoryEntries: {}, stockLedger: null,
+    orderPatch: {
+      payment: {
+        method: payment.method, status: 'transfer_reported', reportedAt: now,
+        ...(reference ? { referenceLast: reference } : {}),
+      },
+      updatedAt: now,
+    },
+    response: { method: payment.method, paymentStatus: 'transfer_reported' },
+    message: 'اتسجل بلاغ التحويل، والصيدلية هتأكد الاستلام من حسابها.',
+  };
+}
+
+export function planPaymentConfirm({ order, actorRole, now }) {
+  const payment = orderPaymentOf(order);
+  if (actorRole === 'courier' && payment.method !== 'cash')
+    throw err('FORBIDDEN', 403,
+      'المندوب بيأكد استلام الكاش بس. التحويل لحساب الصيدلية الصيدلية نفسها هي اللي بتأكد وصوله.');
+  if (payment.status === 'receipt_confirmed')
+    return { ...noopPlan(order, 'استلام مبلغ الطلب ده متأكد قبل كده، ومفيش تأكيد تاني.'),
+      response: { method: payment.method, paymentStatus: payment.status } };
+  if (!paymentPriceIsFinal(order))
+    throw err('PAYMENT_NOT_READY', 409,
+      'تأكيد الاستلام بيتم بعد قبول الطلب وتجهيزه، مش قبل ما الإجمالي النهائي يثبت.');
+  const amountConfirmed = round2(Number(order.total ?? order.collectedCash ?? 0));
+  return {
+    noop: false, remoteStatus: String(order.status || ''),
+    inventoryEntries: {}, stockLedger: null,
+    orderPatch: {
+      payment: {
+        method: payment.method, status: 'receipt_confirmed',
+        ...(payment.reportedAt ? { reportedAt: payment.reportedAt } : {}),
+        ...(payment.referenceLast ? { referenceLast: payment.referenceLast } : {}),
+        confirmedAt: now, confirmedByRole: actorRole, amountConfirmed,
+      },
+      updatedAt: now,
+    },
+    response: { method: payment.method, paymentStatus: 'receipt_confirmed', amountDue: amountConfirmed },
+    message: payment.method === 'cash'
+      ? 'تم تأكيد استلام الكاش.'
+      : 'تم تأكيد استلام التحويل.',
+  };
+}
+
 /* ---------- auth ---------- */
 const b64uBytes = (s) => {
   const b64 = String(s).replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((String(s).length + 3) % 4);
@@ -616,6 +767,9 @@ const KINDS = {
   'not-received': { actor: 'patient', validate: validateReasonBody, plan: (a) => planNotReceived(a) },
   'pharmacy-return': { actor: 'pharmacy', validate: validateReasonBody, plan: (a) => planPharmacyReturn(a) },
   'pharmacy-cancel': { actor: 'pharmacy', validate: validateReasonBody, plan: (a) => planPharmacyCancel(a) },
+  'payment-instructions': { actor: 'patient', validate: validateEmptyBody, plan: (a) => planPaymentInstructions(a) },
+  'payment-sent': { actor: 'patient', validate: validatePaymentSentBody, plan: (a) => planPaymentSent(a) },
+  'payment-confirm': { actor: 'pharmacy-or-courier', validate: validateEmptyBody, plan: (a) => planPaymentConfirm(a) },
 };
 
 export async function handleOrderFlow(kind, context, fetchFn = fetch) {
@@ -669,6 +823,15 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         if (!pharmacyId) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على الطلب ده.');
         const roleDoc = await fsGet(`roles/${encodeURIComponent(claims.uid)}`);
         const role = decodeFields(roleDoc?.fields);
+        // Assigned courier may confirm receipt (cash at the door); the
+        // assignment on the order plus the courier role, nothing else.
+        // A courier never gets the pharmacy's account identifier.
+        if (spec.actor === 'pharmacy-or-courier'
+            && String(role.role || '') === 'courier'
+            && (String(order.courierUid || '') === claims.uid
+                || String(order.courierId || '') === claims.uid)) {
+          input.actorRole = 'courier';
+        } else {
         let authorized = PHARMACY_ROLES.has(String(role.role || '')) && String(role.pharmacyId || '') === pharmacyId;
         if (!authorized) {
           for (const coll of ['pharmacies', 'partners']) {
@@ -678,28 +841,55 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         }
         // Admin/owner role alone: denied, exactly like trusted accept.
         if (!authorized) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على طلبات الصيدلية دي.');
+        input.actorRole = 'pharmacy';
+        }
       }
-      const needsStock = kind !== 'not-received';
+      const needsStock = !['not-received', 'payment-instructions', 'payment-sent', 'payment-confirm'].includes(kind);
       const [privateDoc, publicDoc] = needsStock && pharmacyId
         ? await Promise.all([
             fsGet(`commercePharmacyPrivate/${encodeURIComponent(pharmacyId)}`),
             fsGet(`commercePharmacies/${encodeURIComponent(pharmacyId)}`),
           ])
         : [null, null];
+      let privatePayment = null, orderPaymentSnapshot = null;
+      if (kind === 'payment-instructions' && pharmacyId) {
+        const [ppDoc, snapDoc] = await Promise.all([
+          fsGet(`commercePharmacyPaymentPrivate/${encodeURIComponent(pharmacyId)}`),
+          fsGet(`commerceOrderPayments/${encodeURIComponent(orderId)}`),
+        ]);
+        privatePayment = ppDoc ? decodeFields(ppDoc.fields) : null;
+        orderPaymentSnapshot = snapDoc ? decodeFields(snapDoc.fields) : null;
+        // A snapshot belongs to exactly this order/patient/pharmacy;
+        // anything else is ignored and re-derived, never revealed.
+        if (orderPaymentSnapshot
+            && (String(orderPaymentSnapshot.orderId || '') !== orderId
+                || String(orderPaymentSnapshot.patientUid || '') !== claims.uid
+                || String(orderPaymentSnapshot.pharmacyId || '') !== pharmacyId))
+          orderPaymentSnapshot = null;
+      }
       const now = Date.now();
       const plan = spec.plan({
         order,
         privateData: privateDoc ? decodeFields(privateDoc.fields) : null,
         publicPharmacy: publicDoc ? decodeFields(publicDoc.fields) : null,
+        privatePayment, orderPaymentSnapshot,
         ...input, now,
       });
       if (plan.noop)
-        return reply({ ok: true, already: true, status: plan.remoteStatus, message: plan.message }, 200, headers);
-      const writes = [{
+        return reply({ ok: true, already: true, status: plan.remoteStatus, message: plan.message, ...(plan.response || {}) }, 200, headers);
+      const writes = [];
+      if (Object.keys(plan.orderPatch || {}).length) writes.push({
         update: { name: orderDoc.name, fields: encodeFields(plan.orderPatch) },
         updateMask: { fieldPaths: Object.keys(plan.orderPatch) },
         currentDocument: { updateTime: orderDoc.updateTime },
-      }];
+      });
+      if (plan.paymentSnapshot) writes.push({
+        update: {
+          name: `${base}/commerceOrderPayments/${encodeURIComponent(orderId)}`,
+          fields: encodeFields(plan.paymentSnapshot),
+        },
+        currentDocument: { exists: false },
+      });
       if (Object.keys(plan.inventoryEntries).length || plan.stockLedger) {
         if (!privateDoc)
           throw err('ORDER_FLOW_UNAVAILABLE', 503, 'بيانات مخزون الصيدلية مش متاحة، فالإجراء ما اتنفذش ومفيش حاجة اتغيرت.');
@@ -719,7 +909,7 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         body: JSON.stringify({ writes }),
       });
       if (commit.ok)
-        return reply({ ok: true, already: Boolean(plan.already), status: plan.remoteStatus, message: plan.message }, 200, headers);
+        return reply({ ok: true, already: Boolean(plan.already), status: plan.remoteStatus, message: plan.message, ...(plan.response || {}) }, 200, headers);
       if (commit.status !== 409 && commit.status !== 400)
         throw err('ORDER_FLOW_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي، ومفيش حاجة اتغيرت.');
     }

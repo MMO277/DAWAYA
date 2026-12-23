@@ -31,7 +31,18 @@ import {
  summarizeOrderLines,
  customerDecisionOrder,
  reportOrderNotReceived,
+ fetchPaymentInstructions,
+ reportPaymentSent,
+ PaymentInstructionsResult,
 } from './dawayaCommerceStore';
+import {
+ PAYMENT_METHOD_LABELS,
+ PAYMENT_STATUS_LABELS,
+ PaymentMethod,
+ enabledPaymentMethods,
+ initialOrderPayment,
+ orderPaymentOf,
+} from './paymentMethods';
 import { requestNotificationPermission } from './dawayaNotifications';
 import DawayaCommerceAlerts from './DawayaCommerceAlerts';
 
@@ -74,6 +85,7 @@ interface SelectablePharmacyItem {
  lng: number | null;
  distanceKm: number | null;
  inUserArea: boolean;
+ paymentMethods?: unknown;
 }
 
 export default function DawayaUnifiedCommerceHub() {
@@ -120,6 +132,12 @@ export default function DawayaUnifiedCommerceHub() {
  const [flowBusyOrderIds, setFlowBusyOrderIds] = useState<Set<string>>(new Set());
  const [notReceivedOrderId, setNotReceivedOrderId] = useState<string | null>(null);
  const [notReceivedReasonDrafts, setNotReceivedReasonDrafts] = useState<Record<string, string>>({});
+ const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('cash');
+ // Transfer identifiers live only in memory for the order being paid —
+ // never localStorage, never on the order document.
+ const [paymentInstructions, setPaymentInstructions] = useState<Record<string, PaymentInstructionsResult>>({});
+ const [paymentRefDrafts, setPaymentRefDrafts] = useState<Record<string, string>>({});
+ const [paymentBusyOrderIds, setPaymentBusyOrderIds] = useState<Set<string>>(new Set());
 
  // Trusted order-flow actions: server endpoint only, no direct status
  // write and no silent fallback; listeners bring the committed state back.
@@ -144,6 +162,30 @@ export default function DawayaUnifiedCommerceHub() {
  notify(result.message);
  } finally {
  setFlowBusyOrderIds((prev) => { const next = new Set(prev); next.delete(orderId); return next; });
+ }
+ };
+ const runPaymentInstructions = async (orderId: string) => {
+ if (paymentBusyOrderIds.has(orderId)) return;
+ setPaymentBusyOrderIds((prev) => new Set(prev).add(orderId));
+ try {
+ const result = await fetchPaymentInstructions(orderId);
+ if (result.ok && result.identifier) {
+ setPaymentInstructions((prev) => ({ ...prev, [orderId]: result }));
+ } else {
+ notify(result.message);
+ }
+ } finally {
+ setPaymentBusyOrderIds((prev) => { const next = new Set(prev); next.delete(orderId); return next; });
+ }
+ };
+ const runPaymentSent = async (orderId: string) => {
+ if (paymentBusyOrderIds.has(orderId)) return;
+ setPaymentBusyOrderIds((prev) => new Set(prev).add(orderId));
+ try {
+ const result = await reportPaymentSent(orderId, paymentRefDrafts[orderId] || '');
+ notify(result.message);
+ } finally {
+ setPaymentBusyOrderIds((prev) => { const next = new Set(prev); next.delete(orderId); return next; });
  }
  };
  const { active: activeOrders, archived: archivedOrders } = splitOrdersByArchive(state.orders || []);
@@ -244,6 +286,7 @@ export default function DawayaUnifiedCommerceHub() {
  lng: null,
  distanceKm: null,
  inUserArea,
+ paymentMethods: p.paymentMethods,
  });
  }
 
@@ -352,8 +395,14 @@ export default function DawayaUnifiedCommerceHub() {
  }, [state, selectedPh, appliedCode, flags.promoCodesEnabled, budgetDbMeds]);
 
  const sales = state.salesSettings;
+ const availablePaymentMethods = selectedPh
+ ? enabledPaymentMethods(selectedPh.paymentMethods, sales.cashOnDeliveryEnabled)
+ : [];
+ const chosenPaymentMethod: PaymentMethod = availablePaymentMethods.includes(paymentMethod)
+ ? paymentMethod
+ : availablePaymentMethods[0] || 'cash';
  const checkoutBlock = !sales.acceptingOrders ? 'استقبال الطلبات متوقف مؤقتًا'
- : !sales.cashOnDeliveryEnabled ? 'الدفع كاش متوقف حاليًا، لا توجد وسيلة دفع أخرى مفعّلة'
+ : selectedPh && availablePaymentMethods.length === 0 ? 'الصيدلية دي مش مفعّلة أي وسيلة دفع حاليًا — اختار صيدلية تانية'
  : cartSummary.subtotal - cartSummary.discount < sales.minimumOrderEgp ? `الحد الأدنى للأدوية بعد الخصم ${sales.minimumOrderEgp} ج.م`
  : '';
 
@@ -420,6 +469,7 @@ export default function DawayaUnifiedCommerceHub() {
  deliveryFee: cartSummary.deliveryFee,
  total: cartSummary.grandTotal,
  collectedCash: cartSummary.grandTotal,
+ payment: initialOrderPayment(chosenPaymentMethod),
  status: 'pending',
  deducted: false,
  locationRevealed: false,
@@ -430,7 +480,7 @@ export default function DawayaUnifiedCommerceHub() {
  chat: [
  {
  sender: 'patient',
- text: `تم إرسال الطلب من العربة بإجمالي ${cartSummary.grandTotal} ج.م كاش. سيظهر العنوان ورقم الموبايل تلقائيًا عند موافقة الصيدلية.`,
+ text: `تم إرسال الطلب من العربة بإجمالي ${cartSummary.grandTotal} ج.م — الدفع: ${PAYMENT_METHOD_LABELS[chosenPaymentMethod]}. سيظهر العنوان ورقم الموبايل تلقائيًا عند موافقة الصيدلية.`,
  time: 'الآن',
  },
  ],
@@ -439,8 +489,23 @@ export default function DawayaUnifiedCommerceHub() {
  setOrderError('');
  setSubmittingOrder(true);
 
- // The phone and address go into their own document: the order document the pharmacy
- // can read never carries them, so the server can keep them hidden until acceptance.
+ const localOrder: DawayaCommerceOrder = {
+ ...newOrder,
+ savedPhone: contact.phone,
+ savedAddress: contact.address,
+ };
+
+ // Order first, contact second: the rules bind the contact document to
+ // a real order owned by this patient, so saving contact first is
+ // refused and the phone/address would be lost. The order document
+ // itself never carries them (stripped at the write choke point).
+ try {
+ await submitCommerceOrder(newOrder);
+ } catch {
+ setSubmittingOrder(false);
+ setOrderError('تعذر إرسال الطلب، حاول تاني');
+ return;
+ }
  let contactSaved = false;
  try {
  await saveOrderContact(newOrderId, contact);
@@ -448,28 +513,8 @@ export default function DawayaUnifiedCommerceHub() {
  } catch {
  contactSaved = false;
  }
- // The number and address also go onto the account itself, so the next order fills
- // them in by itself even after signing out and back in on another device.
  if (user?.uid) {
  void saveCustomerDeliveryToAccount(user.uid, contact.phone, contact.address);
- }
- // Until the contact collection is allowed by the published rules, fall back to the old
- // fields on the order so the pharmacy can still deliver, and say so on screen.
- const orderForServer: DawayaCommerceOrder = contactSaved
- ? newOrder
- : { ...newOrder, savedPhone: contact.phone, savedAddress: contact.address };
- const localOrder: DawayaCommerceOrder = {
- ...newOrder,
- savedPhone: contact.phone,
- savedAddress: contact.address,
- };
-
- try {
- await submitCommerceOrder(orderForServer);
- } catch {
- setSubmittingOrder(false);
- setOrderError('تعذر إرسال الطلب، حاول تاني');
- return;
  }
 
  updateState((prev) => {
@@ -496,7 +541,7 @@ export default function DawayaUnifiedCommerceHub() {
  // order and wants to hear when the pharmacy answers. Never on first load.
  void requestNotificationPermission();
  if (!contactSaved) {
- notify('الطلب اتحفظ، لكن بيانات التواصل لسه على مستند الطلب — نشر قواعد Firebase الجديدة هو اللي يخفيها عن الصيدلية لحد الموافقة.');
+ notify('الطلب وصل للصيدلية، لكن رقمك وعنوانك لسه ما اتحفظوش في مستند التواصل — ابعتهم في شات الطلب عشان التوصيل ما يتعطلش.');
  }
  };
 
@@ -560,7 +605,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
 <h2>${esc(ord.pharmacyName)} • رقم الطلب ${esc(ord.id)} • ${esc(new Date(delivered || Date.now()).toLocaleString('ar-EG'))}</h2>
 <table><thead><tr><th>الصنف</th><th>الكمية</th><th>سعر الوحدة (ج.م)</th><th>الإجمالي (ج.م)</th></tr></thead>
 <tbody>${rows}</tbody></table>
-<div class="total">الإجمالي المدفوع كاش: ${esc(ord.collectedCash)} ج.م</div>
+<div class="total">الإجمالي: ${esc(ord.collectedCash)} ج.م</div>
 <div class="muted">الدفع عند الاستلام. الفاتورة دي صادرة من حسابك على دوايا بعد استلام الطلب، وبتخصم أي مرتجع اتسجل على الطلب.</div>
 </body></html>`;
  const blob = new Blob([html], { type: 'text/html;charset=utf-8'});
@@ -1197,6 +1242,46 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  </div>
  )}
 
+ {/* Payment method: only what this pharmacy enabled. Transfer
+ identifiers are never shown here — they appear inside the order
+ after the pharmacy accepts and the final total is fixed. */}
+ {selectedPh && cartSummary.rows.length > 0 && (
+ <div style={{ display: 'grid', gap: '8px' }}>
+ <div style={{ fontWeight: 900, fontSize: '0.86rem', color: '#0D1F38' }}>وسيلة الدفع</div>
+ {availablePaymentMethods.length === 0 ? (
+ <div style={{ padding: '10px 12px', borderRadius: '10px', background: '#FFFBEB', color: '#92400E', fontWeight: 800, fontSize: '0.8rem' }}>
+ الصيدلية دي مش مفعّلة أي وسيلة دفع حاليًا — اختار صيدلية تانية.
+ </div>
+ ) : (
+ <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }} role="radiogroup" aria-label="وسيلة الدفع">
+ {availablePaymentMethods.map((m) => (
+ <button
+ key={m}
+ type="button"
+ role="radio"
+ aria-checked={chosenPaymentMethod === m}
+ onClick={() => setPaymentMethod(m)}
+ style={{
+ flex: '1 1 140px', padding: '11px', borderRadius: '12px', cursor: 'pointer',
+ fontWeight: 800, fontSize: '0.84rem',
+ border: chosenPaymentMethod === m ? '2px solid #0a6b4e' : '1px solid #CBD5E1',
+ background: chosenPaymentMethod === m ? '#ECFDF5' : '#FFFFFF',
+ color: '#0D1F38',
+ }}
+ >
+ {PAYMENT_METHOD_LABELS[m]}
+ </button>
+ ))}
+ </div>
+ )}
+ <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', lineHeight: 1.7 }}>
+ {chosenPaymentMethod === 'cash'
+ ? 'هتدفع كاش للمندوب أو الصيدلية عند الاستلام.'
+ : 'بعد ما الصيدلية تقبل الطلب وتأكد الإجمالي النهائي، هتظهر لك بيانات حساب الصيدلية جوه الطلب عشان تحوّل بنفسك — دوايا ما بتخصمش من حسابك.'}
+ </div>
+ </div>
+ )}
+
  {/* Totals & Confirm Button */}
  {cartSummary.rows.length > 0 && (
  <div style={{ borderTop: '1px solid #E2E8F0', paddingTop: '12px', display: 'grid', gap: '6px', fontSize: '0.86rem'}}>
@@ -1215,7 +1300,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <span>{cartSummary.deliveryFee === 0 ? 'مجاني': `${cartSummary.deliveryFee} ج.م`}</span>
  </div>
  <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800, fontSize: '1.05rem', color: '#0D1F38', paddingTop: '4px'}}>
- <span>الصافي كاش</span>
+ <span>الصافي</span>
  <span style={{ color: '#0097A7'}}>{cartSummary.grandTotal} ج.م</span>
  </div>
  {sales.checkoutNotice && <div style={{ padding: '12px', background: '#EFF6FF', color: '#1E40AF', borderRadius: '10px'}}>{sales.checkoutNotice}</div>}
@@ -1268,7 +1353,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  ? 'اختر الصيدلية الأول'
  : !canCheckout
  ? 'أكمل العنوان ورقم الموبايل لتأكيد الشراء'
- : `تأكيد الشراء وإرسال الطلب (${cartSummary.grandTotal} ج.م كاش)`}
+ : `تأكيد الشراء وإرسال الطلب (${cartSummary.grandTotal} ج.م — ${PAYMENT_METHOD_LABELS[chosenPaymentMethod]})`}
  </button>
  {checkoutHint && (
  <div
@@ -1538,6 +1623,79 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  );
  })}
  </div>
+
+ {(() => {
+ const pay = orderPaymentOf(ord);
+ const accepted = ['ready', 'partial_ready', 'picked_up', 'delivered'].includes(ord.status);
+ const instr = paymentInstructions[ord.id];
+ const busy = paymentBusyOrderIds.has(ord.id);
+ return (
+ <div style={{ border: '1px solid #A7F3D0', background: '#F0FDF9', borderRadius: '12px', padding: '12px', display: 'grid', gap: '8px' }}>
+ <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', fontSize: '0.84rem', fontWeight: 900, color: '#065F46' }}>
+ <span>الدفع: {PAYMENT_METHOD_LABELS[pay.method]}</span>
+ <span>{PAYMENT_STATUS_LABELS[pay.status]}{pay.amountConfirmed != null ? ` (${pay.amountConfirmed} ج.م)` : ''}</span>
+ </div>
+ {pay.method !== 'cash' && pay.status !== 'receipt_confirmed' && !accepted && (
+ <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569', lineHeight: 1.7 }}>
+ بيانات حساب الصيدلية هتظهر هنا بعد قبول الطلب وتأكيد الإجمالي النهائي، عشان ما تحوّلش مبلغ غلط.
+ </div>
+ )}
+ {pay.method !== 'cash' && pay.status !== 'receipt_confirmed' && accepted && !instr && (
+ <button
+ type="button"
+ disabled={busy}
+ onClick={() => void runPaymentInstructions(ord.id)}
+ style={{ justifySelf: 'start', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 800, fontSize: '0.82rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
+ >
+ {busy ? 'بنجهز بيانات التحويل…' : 'إظهار بيانات التحويل للصيدلية'}
+ </button>
+ )}
+ {instr?.identifier && pay.status !== 'receipt_confirmed' && (
+ <div style={{ display: 'grid', gap: '8px', fontSize: '0.84rem', fontWeight: 700, color: '#0D1F38' }}>
+ <div>
+ حوّل <strong>{instr.amountDue ?? ord.total ?? ord.collectedCash} ج.م</strong> إلى {PAYMENT_METHOD_LABELS[pay.method]}:
+ {' '}<strong dir="ltr" style={{ userSelect: 'all' }}>{instr.identifier}</strong>
+ {instr.accountName ? <> — باسم: {instr.accountName}</> : null}
+ </div>
+ <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+ <button
+ type="button"
+ onClick={() => { void navigator.clipboard?.writeText(instr.identifier || ''); notify('اتنسخت بيانات الحساب.'); }}
+ style={{ background: '#FFFFFF', color: '#0F6E52', border: '1.5px solid #0a6b4e', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
+ >
+ نسخ رقم الحساب
+ </button>
+ <input
+ type="text"
+ inputMode="numeric"
+ value={paymentRefDrafts[ord.id] || ''}
+ onChange={(e) => setPaymentRefDrafts((prev) => ({ ...prev, [ord.id]: e.target.value }))}
+ placeholder="آخر أرقام مرجع التحويل (اختياري)"
+ aria-label="آخر أرقام مرجع التحويل"
+ style={{ flex: '1 1 180px', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 12px', fontSize: '0.8rem', fontWeight: 700, background: '#FFFFFF' }}
+ />
+ <button
+ type="button"
+ disabled={busy || pay.status === 'transfer_reported'}
+ onClick={() => void runPaymentSent(ord.id)}
+ style={{ background: pay.status === 'transfer_reported' ? '#E2E8F0' : '#0a6b4e', color: pay.status === 'transfer_reported' ? '#64748B' : '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 800, fontSize: '0.82rem', cursor: busy || pay.status === 'transfer_reported' ? 'not-allowed' : 'pointer' }}
+ >
+ {pay.status === 'transfer_reported' ? 'بلّغت بالتحويل — الصيدلية بتراجع' : busy ? 'بيتسجل…' : 'حوّلت — بلّغ الصيدلية'}
+ </button>
+ </div>
+ <div style={{ fontSize: '0.74rem', color: '#475569', lineHeight: 1.7 }}>
+ اتأكد من اسم صاحب الحساب قبل التحويل. دوايا ما بتستلمش الفلوس ولا بتخصم من حسابك؛ التحويل مباشرة لحساب الصيدلية.
+ </div>
+ </div>
+ )}
+ {pay.method === 'cash' && pay.status !== 'receipt_confirmed' && accepted && (
+ <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569' }}>
+ جهّز {ord.total ?? ord.collectedCash} ج.م كاش عند الاستلام.
+ </div>
+ )}
+ </div>
+ );
+ })()}
 
  {ord.status === 'pending'&& (
  <div style={{ border: '1.5px solid #CBD5E1', background: '#F8FAFC', borderRadius: '12px', padding: '12px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px'}}>
