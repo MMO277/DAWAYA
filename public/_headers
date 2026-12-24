@@ -13,10 +13,10 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /data/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800
 
 /data/dawaya_live_price_deltas.json
-  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+  Cache-Control: public, max-age=300, s-maxage=300, stale-while-revalidate=3600, stale-if-error=3600
 
 /fonts/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
@@ -28,13 +28,28 @@
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
 /
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400
 
 /index.html
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+
+/seo/*
+  Cache-Control: public, max-age=0, must-revalidate, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400
+
+/sitemap*.xml
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800
+
+/robots.txt
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800
+
+/llms.txt
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800
 
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate

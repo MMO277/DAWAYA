@@ -307,6 +307,57 @@ const reply = (body, status, headers) => new Response(JSON.stringify(body), { st
 export const orderCreateOptions = ({ request, env }) =>
   new Response(null, { status: 204, headers: cors(request, env) });
 
+/* Capacity: commerceConfig (10s) and the pharmacy approval pair (30s)
+ * are isolate-cached and single-flight — concurrent creates for the
+ * same pharmacy share one load instead of one batchGet each. Only the
+ * "open" states are cached (acceptingOrders === true / pharmacy
+ * approved), so reopening or newly approving takes effect immediately;
+ * closing/suspending takes effect within the TTL. Promo, redemption,
+ * payment-private and Rx-thread docs are per-request and always read
+ * fresh. Cached values are decoded docs treated as read-only. */
+const sharedCache = new Map(); // key -> { at, value }
+const sharedInFlight = new Map(); // key -> promise
+export const resetCreateCapacityCachesForTests = () => {
+  sharedCache.clear(); sharedInFlight.clear();
+};
+async function coalescedShared(key, ttlMs, loader, cacheable) {
+  const hit = sharedCache.get(key);
+  if (hit && Date.now() - hit.at < ttlMs) return hit.value;
+  let p = sharedInFlight.get(key);
+  if (!p) {
+    p = (async () => {
+      const value = await loader();
+      if (cacheable(value)) {
+        if (sharedCache.size >= 512) sharedCache.clear();
+        sharedCache.set(key, { at: Date.now(), value });
+      }
+      return value;
+    })();
+    if (sharedInFlight.size < 256) sharedInFlight.set(key, p);
+  }
+  try { return await p; } finally { if (sharedInFlight.get(key) === p) sharedInFlight.delete(key); }
+}
+const loadSharedConfig = (projectId, fsGet) => coalescedShared(
+  `config:${projectId}`, 10000,
+  async () => {
+    const doc = await fsGet('commerceConfig/global');
+    return doc ? decodeFields(doc.fields) : null;
+  },
+  (config) => config?.salesSettings?.acceptingOrders === true);
+const loadSharedPharmacy = (projectId, pharmacyId, fsBatchGet) => coalescedShared(
+  `pharmacy:${projectId}:${pharmacyId}`, 30000,
+  async () => {
+    const [commerceDoc, partnerDoc] = await fsBatchGet([
+      `commercePharmacies/${encodeURIComponent(pharmacyId)}`,
+      `partners/${encodeURIComponent(pharmacyId)}`,
+    ]);
+    return {
+      commerce: commerceDoc ? decodeFields(commerceDoc.fields) : null,
+      partner: partnerDoc ? decodeFields(partnerDoc.fields) : null,
+    };
+  },
+  (v) => approvedPharmacyOf(v.commerce, v.partner).approved);
+
 const randomId = (prefix) => {
   const bytes = new Uint8Array(9);
   crypto.getRandomValues(bytes);
@@ -316,6 +367,7 @@ const randomId = (prefix) => {
 export async function handleCreate(kind, context, fetchFn = fetch) {
   const { request, env = {} } = context;
   const headers = cors(request, env);
+  let revokedP = null;
   try {
     const projectId = String(env.FIREBASE_PROJECT_ID || '').trim();
     if (!ALLOWED_PROJECTS.has(projectId))
@@ -335,11 +387,18 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
     const input = kind === 'order' ? validateOrderCreateBody(body) : validateRxCreateBody(body);
     const claims = await verifyIdToken(idToken, projectId, fetchFn);
     if (!claims) throw err('UNAUTHORIZED', 401, 'جلسة الدخول مش صالحة، سجل دخول تاني.');
-    await checkNotRevoked(idToken, claims, env, fetchFn);
     enforceRateLimit(`create-uid:${claims.uid}`, 20);
-    const accessToken = await googleAccessToken(sa, fetchFn);
+    // Revocation runs in parallel with the Google token, catalogue,
+    // config/pharmacy and per-request batchGet loads; it is awaited
+    // before any commit, and the catch gives its 401 precedence over
+    // any other error — same security, one less serial round-trip.
+    revokedP = checkNotRevoked(idToken, claims, env, fetchFn);
+    revokedP.catch(() => {});
+    const accessTokenP = googleAccessToken(sa, fetchFn);
+    accessTokenP.catch(() => {});
     const base = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
     const fsGet = async (path) => {
+      const accessToken = await accessTokenP;
       const resp = await fetchFn(`${base}/${path}`, { headers: { Authorization: `Bearer ${accessToken}` } });
       if (resp.status === 404) return null;
       if (!resp.ok) throw err('ORDER_CREATE_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي، ومفيش حاجة اتبعتت.');
@@ -349,6 +408,7 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
       const wanted = paths.map((path, i) => [path, i]).filter(([path]) => path);
       const out = new Array(paths.length).fill(null);
       if (!wanted.length) return out;
+      const accessToken = await accessTokenP;
       try {
         const documents = wanted.map(([path]) => `projects/${projectId}/databases/(default)/documents/${path}`);
         const resp = await fetchFn(`${base}:batchGet`, { method: 'POST', headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ documents }) });
@@ -367,16 +427,15 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
     const now = Date.now();
 
     if (kind === 'rx') {
-      const [commerceDoc, partnerDoc] = await fsBatchGet([
-        `commercePharmacies/${encodeURIComponent(input.pharmacyId)}`,
-        `partners/${encodeURIComponent(input.pharmacyId)}`,
-      ]);
+      const pharmacy = await loadSharedPharmacy(projectId, input.pharmacyId, fsBatchGet);
       const threadId = randomId('RX');
       const { thread } = planRxCreate({
         uid: claims.uid, input, now, threadId,
-        commercePharmacy: commerceDoc ? decodeFields(commerceDoc.fields) : null,
-        partner: partnerDoc ? decodeFields(partnerDoc.fields) : null,
+        commercePharmacy: pharmacy.commerce,
+        partner: pharmacy.partner,
       });
+      await revokedP; // revocation gate: nothing commits for a revoked session
+      const accessToken = await accessTokenP;
       const commit = await fetchFn(`${base}:commit`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
@@ -389,32 +448,39 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
       return reply({ ok: true, thread, message: 'تم إرسال الروشتة للصيدلية.' }, 200, headers);
     }
 
-    const loaded = await loadCatalogue(context, fetchFn, fsGet, input.items.map((it) => it.medId));
+    // Catalogue, shared config/pharmacy and the per-request docs all
+    // load in parallel (revocation and the Google token already in
+    // flight above). Per-request docs are never cached or coalesced.
+    const redemptionId = input.promoCode
+      ? `${input.promoCode}_${claims.uid}`.replace(/[^A-Za-z0-9_-]/g, '_') : '';
+    const loadPerRequestDocs = () => fsBatchGet([
+      input.promoCode ? `commercePromos/${encodeURIComponent(input.promoCode)}` : null,
+      input.promoCode ? `commercePromoRedemptions/${encodeURIComponent(redemptionId)}` : null,
+      input.paymentMethod !== 'cash'
+        ? `commercePharmacyPaymentPrivate/${encodeURIComponent(input.pharmacyId)}` : null,
+      input.prescriptionThreadId
+        ? `commerceRxThreads/${encodeURIComponent(input.prescriptionThreadId)}` : null,
+    ]);
+    const [loaded, config, pharmacy, firstPerRequestDocs] = await Promise.all([
+      loadCatalogue(context, fetchFn, fsGet, input.items.map((it) => it.medId)),
+      loadSharedConfig(projectId, fsGet),
+      loadSharedPharmacy(projectId, input.pharmacyId, fsBatchGet),
+      loadPerRequestDocs(),
+    ]);
     // Bounded replan on commit conflict: promo counters carry updateTime
     // preconditions, so two simultaneous redemptions cannot both pass
-    // the per-user limit; the loser replans and is rejected cleanly.
+    // the per-user limit; the loser replans from fresh per-request docs
+    // and is rejected cleanly.
     for (let attempt = 0; attempt < 3; attempt++) {
-      const redemptionId = input.promoCode
-        ? `${input.promoCode}_${claims.uid}`.replace(/[^A-Za-z0-9_-]/g, '_') : '';
-      const [configDoc, commerceDoc, partnerDoc, promoDoc, redemptionDoc, paymentDoc, threadDoc] =
-        await fsBatchGet([
-          'commerceConfig/global',
-          `commercePharmacies/${encodeURIComponent(input.pharmacyId)}`,
-          `partners/${encodeURIComponent(input.pharmacyId)}`,
-          input.promoCode ? `commercePromos/${encodeURIComponent(input.promoCode)}` : null,
-          input.promoCode ? `commercePromoRedemptions/${encodeURIComponent(redemptionId)}` : null,
-          input.paymentMethod !== 'cash'
-            ? `commercePharmacyPaymentPrivate/${encodeURIComponent(input.pharmacyId)}` : null,
-          input.prescriptionThreadId
-            ? `commerceRxThreads/${encodeURIComponent(input.prescriptionThreadId)}` : null,
-        ]);
+      const [promoDoc, redemptionDoc, paymentDoc, threadDoc] =
+        attempt === 0 ? firstPerRequestDocs : await loadPerRequestDocs();
       const orderId = randomId('DW');
       const redemption = redemptionDoc ? decodeFields(redemptionDoc.fields) : null;
       const { order } = planOrderCreate({
         uid: claims.uid, input, now, orderId,
-        commercePharmacy: commerceDoc ? decodeFields(commerceDoc.fields) : null,
-        partner: partnerDoc ? decodeFields(partnerDoc.fields) : null,
-        config: configDoc ? decodeFields(configDoc.fields) : null,
+        commercePharmacy: pharmacy.commerce,
+        partner: pharmacy.partner,
+        config,
         catalogue: loaded.entries,
         promo: promoDoc ? decodeFields(promoDoc.fields) : null,
         promoRedemptionCount: Number(redemption?.count) || 0,
@@ -448,6 +514,8 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
             : { currentDocument: { exists: false } }),
         });
       }
+      await revokedP; // revocation gate: nothing commits for a revoked session
+      const accessToken = await accessTokenP;
       const commit = await fetchFn(`${base}:commit`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
@@ -460,6 +528,9 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
     }
     throw err('CONFLICT', 409, 'حصل تعارض أثناء إرسال الطلب، جرّب تاني. مفيش طلب مكرر اتبعت.');
   } catch (e) {
+    // A revoked/disabled session gets its 401 even when another check
+    // failed first while the revocation lookup was still in flight.
+    if (revokedP) { try { await revokedP; } catch (revErr) { e = revErr; } }
     if (e instanceof OrderFlowError || (e?.code && e?.status && e?.message)) {
       const h = e.retryAfterSec ? { ...headers, 'Retry-After': String(e.retryAfterSec) } : headers;
       return reply({ ok: false, error: e.code, message: e.message }, e.status, h);

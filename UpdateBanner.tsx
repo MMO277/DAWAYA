@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLang } from './i18n';
 import { isNativePlatform } from './nativePlatform';
 import { BUILD_MARKER, REQUIRED_NATIVE_LEVEL } from './buildMarker';
+import { coalesceRequest } from './requestCoalescing';
 
 /**
  * In-app update banner for the installed Android app.
@@ -50,9 +51,13 @@ export default function UpdateBanner() {
  /* ignore and fall through to the marker check */
  }
  try {
+ // Foreground returns can re-enter check() while a fetch is still running;
+ // concurrent checks share the one app-version GET.
+ const data = await coalesceRequest('config:app-version', 'app-version.json', async () => {
  const res = await fetch(MANIFEST_URL);
- if (!res.ok) return;
- const data = (await res.json()) as { marker?: string };
+ return res.ok ? ((await res.json()) as { marker?: string }) : null;
+ });
+ if (!data) return;
  const marker = typeof data?.marker === 'string'? data.marker : '';
  if (!marker || marker === BUILD_MARKER) return;
  try {

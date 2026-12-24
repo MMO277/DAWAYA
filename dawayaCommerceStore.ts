@@ -27,6 +27,7 @@ import {
 } from './firestoreLazy';
 import { auth, db, configured } from './firestoreLazy';
 import { DeltaDoc, pullCommerceDeltas } from './commerceDeltaSync';
+import { coalesceRequest, coalescedRequestIfInFlight } from './requestCoalescing';
 import {
   ACTIVE_RX_STATUSES,
   ORDER_ACTIVE_LISTENER_LIMIT,
@@ -1396,7 +1397,6 @@ export async function saveCustomerDeliveryToAccount(
 const DELTA_LAST_SYNC_KEY = 'dawaya_commerce_delta_v1';
 const DELTA_INTERVAL_MS = 90 * 1000;
 let deltaTimer: ReturnType<typeof setInterval> | null = null;
-let deltaInFlight = false;
 let deltaSyncWanted = false;
 
 function tabIsVisible(): boolean {
@@ -1584,24 +1584,32 @@ async function fetchDeltaSince(collectionName: string, sinceMs: number): Promise
 }
 
 /** Pulls everything that changed since this device last synced. */
-export async function pullCommerceDeltaNow(): Promise<void> {
+const DELTA_PULL_SCOPE = 'pharmacy-list:commerce-delta';
+const DELTA_PULL_KEY = 'pharmacies+promos+warehouses';
+
+export function pullCommerceDeltaNow(): Promise<void> {
+  if (!configured || !db) return Promise.resolve();
+  // Timer, focus and visibility triggers can fire together: they all share
+  // the one in-flight pharmacy-list pull instead of each starting a read,
+  // and a caller that arrives mid-pull awaits that same pull.
+  const inFlightPull = coalescedRequestIfInFlight<void>(DELTA_PULL_SCOPE, DELTA_PULL_KEY);
+  if (inFlightPull) return inFlightPull;
   // A hidden tab must not spend Firestore reads; the visibilitychange
   // handler pulls once when the user actually returns to the tab.
-  if (!configured || !db || deltaInFlight || !tabIsVisible()) return;
-  deltaInFlight = true;
-  try {
-    await pullCommerceDeltas([COL_PHARMACIES, COL_PROMOS, COL_WAREHOUSES, COL_WAREHOUSE_ORDERS], {
-      fetchSince: fetchDeltaSince,
-      apply: applyCommerceDelta,
-      getLastSync: readDeltaLastSync,
-      setLastSync: writeDeltaLastSync,
-      now: () => Date.now(),
-    });
-  } catch {
-    /* offline: the cached state stays on screen and the next pull retries */
-  } finally {
-    deltaInFlight = false;
-  }
+  if (!tabIsVisible()) return Promise.resolve();
+  return coalesceRequest(DELTA_PULL_SCOPE, DELTA_PULL_KEY, async () => {
+    try {
+      await pullCommerceDeltas([COL_PHARMACIES, COL_PROMOS, COL_WAREHOUSES, COL_WAREHOUSE_ORDERS], {
+        fetchSince: fetchDeltaSince,
+        apply: applyCommerceDelta,
+        getLastSync: readDeltaLastSync,
+        setLastSync: writeDeltaLastSync,
+        now: () => Date.now(),
+      });
+    } catch {
+      /* offline: the cached state stays on screen and the next pull retries */
+    }
+  });
 }
 
 function scheduleCommerceDeltaPull(delayMs: number): void {

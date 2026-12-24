@@ -120,6 +120,71 @@ async function fetchWithTimeout(request, timeoutMs, init) {
   }
 }
 
+// ── Medicine dataset (/data/*.json) daily snapshot ─────────────────────────
+// Each cached dataset carries the moment it was stored. A fresh entry
+// (under DATA_TTL_MS) is served with no network at all; a stale entry is
+// served immediately and refreshed once in the background, so the catalogue
+// updates at most once a day per file per device instead of either never
+// (the old first-request-only check) or on every visit. Concurrent requests
+// for the same dataset — several tabs, or several components on one page —
+// share the one in-flight fetch.
+const DATA_CACHED_AT_HEADER = 'x-dawaya-cached-at';
+const dataFetchInFlight = new Map();
+
+function dataFetchKey(req, url) {
+  // Cache matching below ignores the query string, so coalescing does too;
+  // the request cache mode stays in the key so an explicit reload/no-store
+  // never joins an ordinary load.
+  return `${url.origin}${url.pathname}\n${req.cache || 'default'}`;
+}
+
+function fetchDataOnce(req, url) {
+  const key = dataFetchKey(req, url);
+  const existing = dataFetchInFlight.get(key);
+  if (existing) return existing.then((res) => res.clone());
+  const shared = (async () => fetch(req))();
+  dataFetchInFlight.set(key, shared);
+  const forget = () => {
+    if (dataFetchInFlight.get(key) === shared) dataFetchInFlight.delete(key);
+  };
+  shared.then(forget, forget);
+  return shared.then((res) => res.clone());
+}
+
+function stampedDataResponse(res) {
+  const headers = new Headers(res.headers);
+  headers.set(DATA_CACHED_AT_HEADER, String(Date.now()));
+  headers.delete('content-length');
+  headers.delete('content-encoding');
+  return new Response(res.clone().body, { status: res.status, headers });
+}
+
+function dataEntrySavedAt(cached) {
+  const stamped = Number(cached.headers.get(DATA_CACHED_AT_HEADER) || 0);
+  if (stamped > 0) return stamped;
+  // Entries stored before stamping existed: fall back to the origin Date
+  // header when present; with neither, the entry counts as stale and the
+  // background refresh below stamps it.
+  const date = Date.parse(cached.headers.get('date') || '');
+  return Number.isFinite(date) && date > 0 ? date : null;
+}
+
+function isFreshDataEntry(cached) {
+  const savedAt = dataEntrySavedAt(cached);
+  if (!savedAt) return false;
+  const age = Date.now() - savedAt;
+  return age >= 0 && age < DATA_TTL_MS;
+}
+
+async function refreshDataEntry(cache, req, url) {
+  try {
+    const res = await fetchDataOnce(req, url);
+    if (res && res.status === 200 && res.type === 'basic') {
+      await cache.put(req, stampedDataResponse(res));
+    }
+  } catch { /* offline: the stale snapshot keeps serving */ }
+}
+
 const PRECACHE_META_URL = './precache-meta.json';
 const PRECACHE_CONCURRENCY = 4;
 
@@ -434,22 +499,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 5. Medicine datasets: cache-first. Offline DB is compressed in IndexedDB;
-  // this cache is only a short-lived online copy, refreshed in background.
+  // 5. Medicine datasets: cache-first daily snapshot. Offline DB is
+  // compressed in IndexedDB; this cache is the online copy, refreshed in
+  // the background at most once a day per dataset (see helpers above).
   if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
     event.respondWith(
       caches.open(DATA_CACHE).then(async (cache) => {
         const cached = await cache.match(req, { ignoreSearch: true });
         if (cached) {
-          if (!self.__dawayaDataChecked) {
-            self.__dawayaDataChecked = true;
-            event.waitUntil(fetch(req).then((res) => { if (res && res.status === 200) return cache.put(req, res.clone()); }).catch(() => {}));
+          if (!isFreshDataEntry(cached)) {
+            event.waitUntil(refreshDataEntry(cache, req, url));
           }
           return cached;
         }
         try {
-          const fresh = await fetch(req);
-          if (fresh && fresh.status === 200 && fresh.type === 'basic') cache.put(req, fresh.clone());
+          const fresh = await fetchDataOnce(req, url);
+          if (fresh && fresh.status === 200 && fresh.type === 'basic') {
+            event.waitUntil(cache.put(req, stampedDataResponse(fresh)).catch(() => {}));
+          }
           return fresh;
         } catch (err) {
           const offline = await caches.match(req, { ignoreSearch: true });

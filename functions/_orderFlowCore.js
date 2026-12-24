@@ -47,9 +47,26 @@ const DECIDE_ROLES = new Set(['pharmacy_owner', 'pharmacy_manager', 'pharmacist'
 const PAYMENT_CONFIRM_ROLES = new Set(['pharmacy_owner', 'pharmacy_manager']);
 const RX_VERIFY_ROLES = new Set(['pharmacy_owner', 'pharmacist']);
 const MAX_BODY = 4096, LEDGER_CAP = 60;
+/* Capacity caches (isolate-local, all bounded): JWKS + imported CryptoKey
+ * per kid, Google access token per service account, and the public
+ * pharmacy doc (unitRules only — never authorization data: roles, owner
+ * and staff bindings are always read fresh, and the private inventory
+ * doc is always read fresh under its updateTime precondition). Loads
+ * are single-flight: concurrent identical loads share one promise. */
 let jwksCache = { at: 0, keys: null };
-let tokenCache = { token: '', expiresAt: 0, project: '', email: '' };
+let jwksInFlight = null;
+const cryptoKeyCache = new Map(); // kid -> { n, e, promise }
+const tokenCache = new Map(); // `${project}:${email}` -> { token, expiresAt }
+const tokenInFlight = new Map();
+const pharmacyCache = new Map(); // `${project}:${pharmacyId}` -> { at, doc }
+const pharmacyInFlight = new Map();
+const PHARMACY_CACHE_TTL_MS = 30000;
 const rateBuckets = new Map();
+export function resetCapacityCachesForTests() {
+  jwksCache = { at: 0, keys: null }; jwksInFlight = null;
+  cryptoKeyCache.clear(); tokenCache.clear(); tokenInFlight.clear();
+  pharmacyCache.clear(); pharmacyInFlight.clear();
+}
 
 export class OrderFlowError extends Error {
   constructor(code, status, message) { super(message); this.code = code; this.status = status; }
@@ -843,11 +860,30 @@ const b64u = (bytes) => {
 async function loadJwks(fetchFn, force = false) {
   const now = Date.now();
   if (!force && jwksCache.keys && now - jwksCache.at < 3600e3) return jwksCache.keys;
-  const resp = await fetchFn(JWK_URL);
-  if (!resp.ok) throw err('AUTH_UNAVAILABLE', 503, 'خدمة التحقق مش متاحة دلوقتي.');
-  const keys = (await resp.json())?.keys || [];
-  jwksCache = { at: now, keys };
-  return keys;
+  // Single-flight: a load already in flight is fresher than the cache,
+  // so force-refresh callers (unknown kid) join it too.
+  if (jwksInFlight) return jwksInFlight;
+  const p = (async () => {
+    const resp = await fetchFn(JWK_URL);
+    if (!resp.ok) throw err('AUTH_UNAVAILABLE', 503, 'خدمة التحقق مش متاحة دلوقتي.');
+    const keys = (await resp.json())?.keys || [];
+    jwksCache = { at: Date.now(), keys };
+    return keys;
+  })();
+  jwksInFlight = p;
+  try { return await p; } finally { if (jwksInFlight === p) jwksInFlight = null; }
+}
+/** Imported verify key cached by kid; key material must match exactly. */
+function importVerifyKey(jwk) {
+  const kid = String(jwk.kid || '');
+  const hit = cryptoKeyCache.get(kid);
+  if (hit && hit.n === jwk.n && hit.e === jwk.e) return hit.promise;
+  const promise = crypto.subtle.importKey('jwk', { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: 'RS256', ext: true },
+    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  if (cryptoKeyCache.size >= 8) cryptoKeyCache.clear(); // Google publishes a few kids
+  cryptoKeyCache.set(kid, { n: jwk.n, e: jwk.e, promise });
+  promise.catch(() => { if (cryptoKeyCache.get(kid)?.promise === promise) cryptoKeyCache.delete(kid); });
+  return promise;
 }
 export async function verifyIdToken(idToken, projectId, fetchFn = fetch, nowSec = Math.floor(Date.now() / 1000)) {
   const parts = String(idToken || '').split('.');
@@ -869,8 +905,7 @@ export async function verifyIdToken(idToken, projectId, fetchFn = fetch, nowSec 
   if (!jwk) { keys = await loadJwks(fetchFn, true); jwk = keys.find((k) => k.kid === header.kid); }
   if (!jwk) return null;
   try {
-    const key = await crypto.subtle.importKey('jwk', { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: 'RS256', ext: true },
-      { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    const key = await importVerifyKey(jwk);
     const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64uBytes(parts[2]),
       new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
     return ok ? { uid: payload.sub, authTime: Number(payload.auth_time || 0),
@@ -902,8 +937,19 @@ function pemBytes(pem) {
 }
 export async function googleAccessToken(sa, fetchFn) {
   const nowSec = Math.floor(Date.now() / 1000);
-  if (tokenCache.token && tokenCache.project === sa.project_id && tokenCache.email === sa.client_email && tokenCache.expiresAt - 60 > nowSec)
-    return tokenCache.token;
+  const cacheKey = `${sa.project_id}:${sa.client_email}`;
+  const hit = tokenCache.get(cacheKey);
+  if (hit && hit.expiresAt - 60 > nowSec) return hit.token;
+  // Single-flight per service account: a cold isolate under burst load
+  // mints one token, not one per concurrent request.
+  let p = tokenInFlight.get(cacheKey);
+  if (!p) {
+    p = mintGoogleAccessToken(sa, fetchFn, nowSec, cacheKey);
+    tokenInFlight.set(cacheKey, p);
+  }
+  try { return await p; } finally { if (tokenInFlight.get(cacheKey) === p) tokenInFlight.delete(cacheKey); }
+}
+async function mintGoogleAccessToken(sa, fetchFn, nowSec, cacheKey) {
   const head = b64u(new TextEncoder().encode(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
   const claim = b64u(new TextEncoder().encode(JSON.stringify({
     iss: sa.client_email, scope: 'https://www.googleapis.com/auth/datastore',
@@ -919,8 +965,34 @@ export async function googleAccessToken(sa, fetchFn) {
   if (!resp.ok) throw err('ORDER_FLOW_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي.');
   const data = await resp.json();
   if (!data?.access_token) throw err('ORDER_FLOW_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي.');
-  tokenCache = { token: data.access_token, expiresAt: nowSec + Number(data.expires_in || 3600), project: sa.project_id, email: sa.client_email };
+  if (tokenCache.size >= 4) tokenCache.clear(); // two allow-listed projects at most
+  tokenCache.set(cacheKey, { token: data.access_token, expiresAt: nowSec + Number(data.expires_in || 3600) });
   return data.access_token;
+}
+
+/**
+ * Public pharmacy doc, cached 30s and single-flight per pharmacy. Only
+ * unitRules are consumed from it here (stock conversion); authorization
+ * and the private inventory doc are never cached. A missing doc is not
+ * cached, so a newly created pharmacy is seen immediately.
+ */
+async function loadPublicPharmacy(projectId, pharmacyId, fsGet) {
+  const key = `${projectId}:${pharmacyId}`;
+  const hit = pharmacyCache.get(key);
+  if (hit && Date.now() - hit.at < PHARMACY_CACHE_TTL_MS) return hit.doc;
+  let p = pharmacyInFlight.get(key);
+  if (!p) {
+    p = (async () => {
+      const doc = await fsGet(`commercePharmacies/${encodeURIComponent(pharmacyId)}`);
+      if (doc) {
+        if (pharmacyCache.size >= 512) pharmacyCache.clear();
+        pharmacyCache.set(key, { at: Date.now(), doc });
+      }
+      return doc;
+    })();
+    if (pharmacyInFlight.size < 256) pharmacyInFlight.set(key, p);
+  }
+  try { return await p; } finally { if (pharmacyInFlight.get(key) === p) pharmacyInFlight.delete(key); }
 }
 
 /* ---------- HTTP handler factory ---------- */
@@ -939,7 +1011,10 @@ function cors(request, env) {
 }
 const reply = (body, status, headers) => new Response(JSON.stringify(body), { status, headers });
 export const orderFlowOptions = ({ request, env }) => new Response(null, { status: 204, headers: cors(request, env) });
-export const resetRateLimitsForTests = () => rateBuckets.clear();
+export const resetRateLimitsForTests = () => {
+  rateBuckets.clear();
+  pharmacyCache.clear(); pharmacyInFlight.clear(); // test isolation for the 30s doc cache
+};
 export function enforceRateLimit(key, limit) {
   try {
     const nowMs = Date.now();
@@ -979,6 +1054,7 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
   const spec = KINDS[kind];
   const { request, env = {}, params = {} } = context;
   const headers = cors(request, env);
+  let revokedP = null;
   try {
     if (!spec) throw err('INVALID_INPUT', 400, 'طلب غير صالح.');
     const projectId = String(env.FIREBASE_PROJECT_ID || '').trim();
@@ -1003,11 +1079,18 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
     const input = spec.validate(body);
     const claims = await verifyIdToken(idToken, projectId, fetchFn);
     if (!claims) throw err('UNAUTHORIZED', 401, 'جلسة الدخول مش صالحة، سجل دخول تاني.');
-    await checkNotRevoked(idToken, claims, env, fetchFn);
     enforceRateLimit(`uid:${claims.uid}`, 30);
-    const accessToken = await googleAccessToken(sa, fetchFn);
+    // Revocation runs in parallel with the Google token and every
+    // Firestore read below; it is awaited before any noop response or
+    // commit, and the catch below gives its 401 precedence over any
+    // other error — same security, one less serial round-trip.
+    revokedP = checkNotRevoked(idToken, claims, env, fetchFn);
+    revokedP.catch(() => {});
+    const accessTokenP = googleAccessToken(sa, fetchFn);
+    accessTokenP.catch(() => {});
     const base = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
     const fsGet = async (path) => {
+      const accessToken = await accessTokenP;
       const resp = await fetchFn(`${base}/${path}`, { headers: { Authorization: `Bearer ${accessToken}` } });
       if (resp.status === 404) return null;
       if (!resp.ok) throw err('ORDER_FLOW_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي.');
@@ -1017,6 +1100,7 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
       const wanted = paths.map((path, i) => [path, i]).filter(([path]) => path);
       const out = new Array(paths.length).fill(null);
       if (!wanted.length) return out;
+      const accessToken = await accessTokenP;
       try {
         const documents = wanted.map(([path]) => `projects/${projectId}/databases/(default)/documents/${path}`);
         const resp = await fetchFn(`${base}:batchGet`, { method: 'POST', headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ documents }) });
@@ -1031,18 +1115,42 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
       wanted.forEach(([, i], j) => { out[i] = docs[j]; });
       return out;
     };
+    // Role doc (pharmacy/courier kinds) loads in parallel with the order;
+    // it is read fresh per request, never cached, and reused across the
+    // bounded conflict retries of this one request.
+    const roleP = spec.actor === 'patient' ? null
+      : fsGet(`roles/${encodeURIComponent(claims.uid)}`);
+    if (roleP) roleP.catch(() => {});
+    const needsStock = !['not-received', 'payment-instructions', 'payment-sent', 'payment-confirm', 'prescription-verify'].includes(kind);
     for (let attempt = 0; attempt < 3; attempt++) {
       const orderDoc = await fsGet(`commerceOrders/${encodeURIComponent(orderId)}`);
       if (!orderDoc) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على الطلب ده.');
       const order = { id: orderId, ...decodeFields(orderDoc.fields) };
       const pharmacyId = String(order.pharmacyId || '');
-      if (spec.actor === 'patient') {
+      if (spec.actor === 'patient'
+          && String(order.patientUid || '') !== claims.uid && String(order.uid || '') !== claims.uid)
         // The order's own patient only — owner/admin/pharmacy are denied.
-        if (String(order.patientUid || '') !== claims.uid && String(order.uid || '') !== claims.uid)
-          throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على طلب مش بتاعك.');
-      } else {
+        throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على طلب مش بتاعك.');
+      // Stock/payment docs start loading while authorization runs. These
+      // are internal service-account reads only: nothing is returned or
+      // committed until authorization AND revocation have both passed.
+      const stockP = needsStock && pharmacyId
+        ? Promise.all([
+            fsGet(`commercePharmacyPrivate/${encodeURIComponent(pharmacyId)}`),
+            loadPublicPharmacy(projectId, pharmacyId, fsGet),
+          ])
+        : null;
+      if (stockP) stockP.catch(() => {});
+      const paymentP = kind === 'payment-instructions' && pharmacyId
+        ? fsBatchGet([
+            `commercePharmacyPaymentPrivate/${encodeURIComponent(pharmacyId)}`,
+            `commerceOrderPayments/${encodeURIComponent(orderId)}`,
+          ])
+        : null;
+      if (paymentP) paymentP.catch(() => {});
+      if (spec.actor !== 'patient') {
         if (!pharmacyId) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على الطلب ده.');
-        const roleDoc = await fsGet(`roles/${encodeURIComponent(claims.uid)}`);
+        const roleDoc = await roleP;
         const role = decodeFields(roleDoc?.fields);
         const revoked = role.active === false;
         // Assigned courier may confirm receipt (cash at the door); the
@@ -1070,10 +1178,11 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         // ownerUid counts as pharmacy_owner: only where the matrix
         // grants the owner this action (all kinds above do).
         if (!authorized && !revoked && allowedRoles.has('pharmacy_owner')) {
-          for (const coll of ['pharmacies', 'partners']) {
-            const ownerDoc = await fsGet(`${coll}/${encodeURIComponent(pharmacyId)}`);
-            if (String(decodeFields(ownerDoc?.fields).ownerUid || '') === claims.uid) { authorized = true; break; }
-          }
+          const ownerDocs = await fsBatchGet([
+            `pharmacies/${encodeURIComponent(pharmacyId)}`,
+            `partners/${encodeURIComponent(pharmacyId)}`,
+          ]);
+          authorized = ownerDocs.some((d) => String(decodeFields(d?.fields).ownerUid || '') === claims.uid);
         }
         // Verified-email staff binding (commerceStaffRoles/{email}),
         // explicit role only — same contract as firestore.rules
@@ -1096,19 +1205,10 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         input.actorRole = 'pharmacy';
         }
       }
-      const needsStock = !['not-received', 'payment-instructions', 'payment-sent', 'payment-confirm', 'prescription-verify'].includes(kind);
-      const [privateDoc, publicDoc] = needsStock && pharmacyId
-        ? await fsBatchGet([
-            `commercePharmacyPrivate/${encodeURIComponent(pharmacyId)}`,
-            `commercePharmacies/${encodeURIComponent(pharmacyId)}`,
-          ])
-        : [null, null];
+      const [privateDoc, publicDoc] = stockP ? await stockP : [null, null];
       let privatePayment = null, orderPaymentSnapshot = null;
-      if (kind === 'payment-instructions' && pharmacyId) {
-        const [ppDoc, snapDoc] = await fsBatchGet([
-          `commercePharmacyPaymentPrivate/${encodeURIComponent(pharmacyId)}`,
-          `commerceOrderPayments/${encodeURIComponent(orderId)}`,
-        ]);
+      if (paymentP) {
+        const [ppDoc, snapDoc] = await paymentP;
         privatePayment = ppDoc ? decodeFields(ppDoc.fields) : null;
         orderPaymentSnapshot = snapDoc ? decodeFields(snapDoc.fields) : null;
         // A snapshot belongs to exactly this order/patient/pharmacy;
@@ -1127,8 +1227,10 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         privatePayment, orderPaymentSnapshot,
         ...input, now,
       });
-      if (plan.noop)
+      if (plan.noop) {
+        await revokedP; // a revoked session learns nothing, not even a noop
         return reply({ ok: true, already: true, status: plan.remoteStatus, message: plan.message, ...(plan.response || {}) }, 200, headers);
+      }
       const writes = [];
       if (Object.keys(plan.orderPatch || {}).length) writes.push({
         update: { name: orderDoc.name, fields: encodeFields(plan.orderPatch) },
@@ -1160,6 +1262,8 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
           currentDocument: { updateTime: privateDoc.updateTime },
         });
       }
+      await revokedP; // revocation gate: nothing commits for a revoked session
+      const accessToken = await accessTokenP;
       const commit = await fetchFn(`${base}:commit`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
@@ -1172,6 +1276,9 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
     }
     throw err('CONFLICT', 409, 'الطلب أو المخزون اتغير أثناء التنفيذ، حدّث الصفحة وجرب تاني. مفيش حركة مخزون مكررة حصلت.');
   } catch (e) {
+    // A revoked/disabled session gets its 401 even when another check
+    // failed first while the revocation lookup was still in flight.
+    if (revokedP) { try { await revokedP; } catch (revErr) { e = revErr; } }
     if (e instanceof OrderFlowError) {
       const h = e.retryAfterSec ? { ...headers, 'Retry-After': String(e.retryAfterSec) } : headers;
       return reply({ ok: false, error: e.code, message: e.message }, e.status, h);

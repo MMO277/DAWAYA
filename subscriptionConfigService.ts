@@ -1,5 +1,6 @@
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db, configured } from './firebase';
+import { coalesceRequest } from './requestCoalescing';
 
 export interface DynamicPlanPricing {
   id: string;
@@ -142,7 +143,17 @@ export const DEFAULT_SUBSCRIPTION_CATALOG: SubscriptionCatalogConfig = {
 const LOCAL_TS_KEY = 'dawaya_subscription_catalog_ts_v2';
 const CATALOG_TTL_MS = 15 * 60 * 1000; // 15-min Smart Firestore Read Cache
 
-export async function loadSubscriptionCatalog(forceRefresh = false): Promise<SubscriptionCatalogConfig> {
+export function loadSubscriptionCatalog(forceRefresh = false): Promise<SubscriptionCatalogConfig> {
+  // One in-flight config read per mode: a forced refresh never joins an
+  // ordinary (possibly cache-served) load, and vice versa.
+  return coalesceRequest(
+    'config:subscription-catalog',
+    forceRefresh ? 'force-refresh' : 'cached',
+    () => loadSubscriptionCatalogOnce(forceRefresh),
+  );
+}
+
+async function loadSubscriptionCatalogOnce(forceRefresh = false): Promise<SubscriptionCatalogConfig> {
   if (!forceRefresh) {
     try {
       const ts = Number(localStorage.getItem(LOCAL_TS_KEY) || '0');
