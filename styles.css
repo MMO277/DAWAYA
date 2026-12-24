@@ -280,7 +280,7 @@ legend { font-weight: 600; padding-inline: 6px; }
   color: #f8fafc !important;
 }
 
-[data-theme="dark"] .card a:not(.btn):not(.chip):not(.badge) {
+[data-theme="dark"] .card a:not(.btn):not(.chip):not(.badge):not([style*="background"]) {
   color: #38bdf8 !important;
 }
 
