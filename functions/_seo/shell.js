@@ -52,7 +52,7 @@ export function siteGraph(origin = SITE_ORIGIN) {
   const SITE_ID = `${origin}/#website`;
   return [
     {
-      '@type': 'MedicalOrganization',
+      '@type': 'Organization',
       '@id': ORG_ID,
       name: 'دوايا',
       alternateName: ['DAWAYA', 'دوايا | DAWAYA'],
@@ -75,14 +75,6 @@ export function siteGraph(origin = SITE_ORIGIN) {
         'Drug alternatives and therapeutic substitution',
         'Prescription reading',
         'Chronic disease nutrition',
-      ],
-      medicalSpecialty: [
-        'PharmacySpecialty',
-        'CommunityHealth',
-        'Emergency',
-        'Pediatric',
-        'Obstetric',
-        'Cardiovascular',
       ],
     },
     {

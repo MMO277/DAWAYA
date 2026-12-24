@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+const read=(p)=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const index=read('public/sitemap-index.xml');
+assert.ok(index.includes('https://dawaya.online/sitemap.xml'));
+assert.ok(index.includes('https://dawaya.online/sitemap-medicines.xml'));
+assert.ok(read('public/robots.txt').includes('Sitemap: https://dawaya.online/sitemap-index.xml'));
+const build=read('scripts/build_sitemaps.mjs');
+assert.ok(!build.includes("const refresh = new Map"));
+assert.ok(!build.includes("date = today"));
+assert.ok(!read('functions/_seo/shell.js').includes('MedicalOrganization'));
+assert.ok(!read('public/data/brand-pages/telfast.json').includes('داويا'));
+assert.ok(!read('functions/_seo/routes.js').includes('الأسعار المحدثة يومياً'));
+assert.ok(read('functions/_seo/routes.js').includes('الطلبات غير مفعلة حاليًا'));
+console.log('seoVisibility20261224 ok');
