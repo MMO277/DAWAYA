@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BrandPageConfig } from './brandPages';
+import { coalesceGetJson } from './requestCoalescing';
 
 type FamilyRow = {
   i: string;
@@ -110,8 +111,8 @@ export default function BrandFamilyPanel({ config }: { config: BrandPageConfig }
   useEffect(() => {
     let cancelled = false;
     Promise.all([
-      fetch(config.editorialUrl).then((r) => (r.ok ? r.json() : null)),
-      fetch(config.familyUrl).then((r) => (r.ok ? r.json() : null)),
+      coalesceGetJson<Editorial>('catalogue-json:brand-family', config.editorialUrl),
+      coalesceGetJson<Family>('catalogue-json:brand-family', config.familyUrl),
     ])
       .then(([nextEditorial, nextFamily]) => {
         if (cancelled) return;

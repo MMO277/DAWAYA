@@ -167,18 +167,20 @@ check('self-hosted font, no google fonts', () => {
   }
 });
 
-// 11. Cache headers: data keeps SWR; HTML/boot must revalidate (stale HTML
-// can name deleted hashed chunks). Only the SSR Function keeps s-maxage=60.
-check('cache headers: data SWR, HTML revalidates', () => {
+// 11. Cache headers: /data is a 1d snapshot with 7d SWR; HTML/boot must
+// revalidate in the browser (stale HTML can name deleted hashed chunks),
+// while public SSR/home get only a shared-edge s-maxage + SWR window.
+check('cache headers: data 1d+SWR7d, HTML revalidates, public SSR s-maxage/SWR', () => {
   const headers = read('public/_headers');
-  assert(!headers.includes('s-maxage'));
-  assert(headers.includes('/data/*\n  Cache-Control: public, max-age=3600, stale-while-revalidate=86400'));
-  assert(headers.includes('/data/dawaya_live_price_deltas.json\n  Cache-Control: public, max-age=300, stale-while-revalidate=3600'));
+  assert(headers.includes('/data/*\n  Cache-Control: public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800'));
+  assert(headers.includes('/data/dawaya_live_price_deltas.json\n  Cache-Control: public, max-age=300, s-maxage=300, stale-while-revalidate=3600, stale-if-error=3600'));
   assert(headers.includes('/app-version.json\n  Cache-Control: public, max-age=0, must-revalidate'));
-  assert(headers.includes('/index.html\n  Cache-Control: public, max-age=0, must-revalidate'));
+  assert(headers.includes('/\n  Cache-Control: public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'));
+  assert(headers.includes('/index.html\n  Cache-Control: public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'));
   assert(headers.includes('/boot.js\n  Cache-Control: public, max-age=0, must-revalidate'));
   const fn = read('functions/[[path]].js');
-  assert(fn.includes("'cache-control': 'public, max-age=0, must-revalidate, s-maxage=60'"));
+  assert(fn.includes("'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'"));
+  assert(fn.includes("'public, max-age=0, must-revalidate, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400'"));
   assert(fn.includes("'private, no-store'"), 'private routes stay no-store');
 });
 

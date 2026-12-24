@@ -94,10 +94,20 @@ const JWK_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@
 // active === false on roles/{uid} is revocation (ownerUid included).
 const DECIDE_ROLES = new Set(['pharmacy_owner', 'pharmacy_manager', 'pharmacist']);
 const MAX_LINES = 60, MAX_BODY = 16384, LEDGER_CAP = 60;
+/* Capacity caches (isolate-local, all bounded, single-flight loads):
+ * JWKS + imported CryptoKey per kid, Google token per service account,
+ * catalogue/overrides, commerceConfig (10s) and the public pharmacy doc
+ * (30s, unitRules/allowLooseMarkup only — authorization and the private
+ * inventory doc are always read fresh). */
 let jwksCache = { at: 0, keys: null };
 let jwksInFlight = null;
-let tokenCache = { token: '', expiresAt: 0, project: '' };
-let tokenInFlight = null;
+const cryptoKeyCache = new Map(); // kid -> { n, e, promise }
+const tokenCache = new Map(); // `${project}:${email}` -> { token, expiresAt }
+const tokenInFlight = new Map();
+const pharmacyCache = new Map(); // `${project}:${pharmacyId}` -> { at, doc }
+const pharmacyInFlight = new Map();
+const configInFlight = new Map(); // project -> promise
+const overrideInFlight = new Map(); // project -> promise
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const retryDelayMs = (attempt, random = Math.random) => Math.min(800, 40 * 2 ** attempt) + Math.floor(random() * 60);
 
@@ -539,14 +549,27 @@ async function loadJwks(fetchFn, force = false) {
   const now = Date.now();
   if (!force && jwksCache.keys && now - jwksCache.at < 3600e3) return jwksCache.keys;
   if (jwksInFlight) return jwksInFlight;
-  jwksInFlight = (async () => {
+  const p = (async () => {
     const resp = await fetchFn(JWK_URL);
     if (!resp.ok) throw err('AUTH_UNAVAILABLE', 503, 'خدمة التحقق مش متاحة دلوقتي.');
     const keys = (await resp.json())?.keys || [];
     jwksCache = { at: Date.now(), keys };
     return keys;
   })();
-  try { return await jwksInFlight; } finally { jwksInFlight = null; }
+  jwksInFlight = p;
+  try { return await p; } finally { if (jwksInFlight === p) jwksInFlight = null; }
+}
+/** Imported verify key cached by kid; key material must match exactly. */
+function importVerifyKey(jwk) {
+  const kid = String(jwk.kid || '');
+  const hit = cryptoKeyCache.get(kid);
+  if (hit && hit.n === jwk.n && hit.e === jwk.e) return hit.promise;
+  const promise = crypto.subtle.importKey('jwk', { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: 'RS256', ext: true },
+    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  if (cryptoKeyCache.size >= 8) cryptoKeyCache.clear(); // Google publishes a few kids
+  cryptoKeyCache.set(kid, { n: jwk.n, e: jwk.e, promise });
+  promise.catch(() => { if (cryptoKeyCache.get(kid)?.promise === promise) cryptoKeyCache.delete(kid); });
+  return promise;
 }
 export async function verifyIdToken(idToken, projectId, fetchFn = fetch, nowSec = Math.floor(Date.now() / 1000)) {
   const parts = String(idToken || '').split('.');
@@ -568,8 +591,7 @@ export async function verifyIdToken(idToken, projectId, fetchFn = fetch, nowSec 
   if (!jwk) { keys = await loadJwks(fetchFn, true); jwk = keys.find((k) => k.kid === header.kid); }
   if (!jwk) return null;
   try {
-    const key = await crypto.subtle.importKey('jwk', { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: 'RS256', ext: true },
-      { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    const key = await importVerifyKey(jwk);
     const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64uBytes(parts[2]),
       new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
     return ok ? { uid: payload.sub, authTime: Number(payload.auth_time || 0),
@@ -595,7 +617,7 @@ async function checkNotRevoked(idToken, claims, env, fetchFn) {
 
 /* ---------- unified catalogue prices (trusted server sources) ---------- */
 let catalogueCache = { at: 0, prices: null, entries: null, origin: '', overlayKey: '', finalPrices: null, finalEntries: null };
-let catalogueInFlight = null;
+const catalogueInFlight = new Map(); // origin -> promise
 const catalogueShardCache = new Map();
 const catalogueShardInFlight = new Map();
 export function parseCatalogueIndex(items) {
@@ -648,27 +670,32 @@ async function loadCatalogueShards(context, fetchFn, origin, neededIds) {
     const key = `${origin}:${bucket}`;
     const cached = catalogueShardCache.get(key);
     if (cached && Date.now() - cached.at < 3600e3) return cached.entries;
-    if (!catalogueShardInFlight.has(key)) catalogueShardInFlight.set(key, (async () => {
-      const assetUrl = `${origin}/data/server-catalogue/id-${bucket}.json`;
-      let resp = null;
-      try { resp = context.env?.ASSETS?.fetch ? await context.env.ASSETS.fetch(assetUrl) : await fetchFn(assetUrl); } catch { resp = null; }
-      if (!resp?.ok) return null;
-      const data = await resp.json().catch(() => null);
-      if (!isMap(data)) return null;
-      const entries = {};
-      for (const [id, row] of Object.entries(data)) {
-        if (!Array.isArray(row)) continue;
-        const price = Number(row[2]);
-        entries[id] = { name: String(row[0] || id), ingredient: String(row[1] || ''),
-          price: price > 0 ? price : null, form: String(row[3] || ''),
-          route: String(row[4] || ''), strength: String(row[5] || ''),
-          category: String(row[6] || '') };
-      }
-      catalogueShardCache.set(key, { at: Date.now(), entries });
-      return entries;
-    })());
-    try { return await catalogueShardInFlight.get(key); }
-    finally { catalogueShardInFlight.delete(key); }
+    let p = catalogueShardInFlight.get(key);
+    if (!p) {
+      p = (async () => {
+        const assetUrl = `${origin}/data/server-catalogue/id-${bucket}.json`;
+        let resp = null;
+        try { resp = context.env?.ASSETS?.fetch ? await context.env.ASSETS.fetch(assetUrl) : await fetchFn(assetUrl); } catch { resp = null; }
+        if (!resp?.ok) return null;
+        const data = await resp.json().catch(() => null);
+        if (!isMap(data)) return null;
+        const entries = {};
+        for (const [id, row] of Object.entries(data)) {
+          if (!Array.isArray(row)) continue;
+          const price = Number(row[2]);
+          entries[id] = { name: String(row[0] || id), ingredient: String(row[1] || ''),
+            price: price > 0 ? price : null, form: String(row[3] || ''),
+            route: String(row[4] || ''), strength: String(row[5] || ''),
+            category: String(row[6] || '') };
+        }
+        if (catalogueShardCache.size >= 512) catalogueShardCache.clear();
+        catalogueShardCache.set(key, { at: Date.now(), entries });
+        return entries;
+      })();
+      if (catalogueShardInFlight.size < 256) catalogueShardInFlight.set(key, p);
+    }
+    try { return await p; }
+    finally { if (catalogueShardInFlight.get(key) === p) catalogueShardInFlight.delete(key); }
   }));
   if (shardMaps.some((m) => !m)) return null;
   const entries = {};
@@ -678,31 +705,28 @@ async function loadCatalogueShards(context, fetchFn, origin, neededIds) {
   return { prices, entries };
 }
 let overrideCache = { at: 0, doc: null, project: '' };
-export async function loadCatalogue(context, fetchFn, fsGet, neededIds = null) {
-  const origin = new URL(context.request.url).origin;
-  // Price overrides change rarely; a 30s isolate cache saves one
-  // Firestore read on every order create/accept under burst load.
-  const project = String(context.env?.FIREBASE_PROJECT_ID || '');
-  let overrideDoc;
-  if (overrideCache.project === project && Date.now() - overrideCache.at < 30000) {
-    overrideDoc = overrideCache.doc;
-  } else {
-    overrideDoc = await fsGet('medicines/dawaya-live-price-overrides').catch(() => null);
-    overrideCache = { at: Date.now(), doc: overrideDoc, project };
+/** Price overrides: 30s isolate cache, single-flight per project. */
+async function loadPriceOverrides(project, fsGet) {
+  if (overrideCache.project === project && Date.now() - overrideCache.at < 30000)
+    return overrideCache.doc;
+  let p = overrideInFlight.get(project);
+  if (!p) {
+    p = (async () => {
+      const doc = await fsGet('medicines/dawaya-live-price-overrides').catch(() => null);
+      overrideCache = { at: Date.now(), doc, project };
+      return doc;
+    })();
+    overrideInFlight.set(project, p);
   }
-  const overrides = overrideDoc ? decodeFields(overrideDoc.fields).priceOverrides : null;
-  if (Array.isArray(neededIds) && neededIds.length) {
-    const sharded = await loadCatalogueShards(context, fetchFn, origin, neededIds);
-    if (sharded) {
-      const prices = applyPriceOverrides(sharded.prices, overrides);
-      const entries = { ...sharded.entries };
-      for (const [id, price] of Object.entries(prices)) if (entries[id]) entries[id] = { ...entries[id], price };
-      return { prices, entries };
-    }
-  }
-  const now = Date.now();
-  if (!catalogueCache.prices || catalogueCache.origin !== origin || now - catalogueCache.at >= 3600e3) {
-    if (!catalogueInFlight) catalogueInFlight = (async () => {
+  try { return await p; } finally { if (overrideInFlight.get(project) === p) overrideInFlight.delete(project); }
+}
+/** Full catalogue index: 1h cache, single-flight per origin. */
+async function loadFullCatalogue(context, fetchFn, origin) {
+  if (catalogueCache.prices && catalogueCache.origin === origin && Date.now() - catalogueCache.at < 3600e3)
+    return { prices: catalogueCache.prices, entries: catalogueCache.entries };
+  let p = catalogueInFlight.get(origin);
+  if (!p) {
+    p = (async () => {
       const assetUrl = `${origin}/data/dawaya_medicines_search_index.json`;
       let resp = null;
       try { resp = context.env?.ASSETS?.fetch ? await context.env.ASSETS.fetch(assetUrl) : await fetchFn(assetUrl); } catch { resp = null; }
@@ -711,19 +735,58 @@ export async function loadCatalogue(context, fetchFn, fsGet, neededIds = null) {
       const prices = parseCatalogueIndex(index); const entries = parseCatalogueEntries(index);
       if (!Object.keys(prices).length) throw err('PRICING_CATALOGUE_UNAVAILABLE', 503, 'السعر الموحّد مفعّل، وأسعار الموسوعة مش متاحة على الخادم دلوقتي. الطلب ما اتقبلش ومفيش حاجة اتخصمت.');
       catalogueCache = { at: Date.now(), prices, entries, origin, overlayKey: '', finalPrices: null, finalEntries: null };
+      return { prices, entries };
     })();
-    try { await catalogueInFlight; } finally { catalogueInFlight = null; }
+    catalogueInFlight.set(origin, p);
   }
+  try { return await p; } finally { if (catalogueInFlight.get(origin) === p) catalogueInFlight.delete(origin); }
+}
+export async function loadCatalogue(context, fetchFn, fsGet, neededIds = null) {
+  const origin = new URL(context.request.url).origin;
+  const project = String(context.env?.FIREBASE_PROJECT_ID || '');
+  // Overrides and catalogue shards/index load in parallel; neither
+  // depends on the other until the overlay is applied.
+  const overrideP = loadPriceOverrides(project, fsGet);
+  overrideP.catch(() => {});
+  if (Array.isArray(neededIds) && neededIds.length) {
+    const [overrideDoc, sharded] = await Promise.all([
+      overrideP, loadCatalogueShards(context, fetchFn, origin, neededIds),
+    ]);
+    const overrides = overrideDoc ? decodeFields(overrideDoc.fields).priceOverrides : null;
+    if (sharded) {
+      const prices = applyPriceOverrides(sharded.prices, overrides);
+      const entries = { ...sharded.entries };
+      for (const [id, price] of Object.entries(prices)) if (entries[id]) entries[id] = { ...entries[id], price };
+      return { prices, entries };
+    }
+    const base = await loadFullCatalogue(context, fetchFn, origin);
+    return overlayCatalogue(origin, base, overrideDoc, overrides);
+  }
+  const [overrideDoc, base] = await Promise.all([
+    overrideP, loadFullCatalogue(context, fetchFn, origin),
+  ]);
+  const overrides = overrideDoc ? decodeFields(overrideDoc.fields).priceOverrides : null;
+  return overlayCatalogue(origin, base, overrideDoc, overrides);
+}
+function overlayCatalogue(origin, base, overrideDoc, overrides) {
   const overlayKey = overrideDoc ? String(overrideDoc.updateTime || JSON.stringify(overrideDoc.fields || {})) : '';
-  if (catalogueCache.finalPrices && catalogueCache.overlayKey === overlayKey)
+  if (catalogueCache.origin === origin && catalogueCache.finalPrices
+      && catalogueCache.overlayKey === overlayKey)
     return { prices: catalogueCache.finalPrices, entries: catalogueCache.finalEntries };
-  const finalPrices = applyPriceOverrides(catalogueCache.prices, overrides);
-  const finalEntries = { ...(catalogueCache.entries || {}) };
+  const finalPrices = applyPriceOverrides(base.prices, overrides);
+  const finalEntries = { ...(base.entries || {}) };
   for (const [id, price] of Object.entries(finalPrices)) if (finalEntries[id]) finalEntries[id] = { ...finalEntries[id], price };
-  catalogueCache = { ...catalogueCache, overlayKey, finalPrices, finalEntries };
+  if (catalogueCache.origin === origin)
+    catalogueCache = { ...catalogueCache, overlayKey, finalPrices, finalEntries };
   return { prices: finalPrices, entries: finalEntries };
 }
-export const resetCatalogueCacheForTests = () => { overrideCache = { at: 0, doc: null, project: '' }; configCache = { at: 0, doc: null, project: '' }; catalogueCache = { at: 0, prices: null, entries: null, origin: '', overlayKey: '', finalPrices: null, finalEntries: null }; catalogueInFlight = null; catalogueShardCache.clear(); catalogueShardInFlight.clear(); };
+export const resetCatalogueCacheForTests = () => {
+  overrideCache = { at: 0, doc: null, project: '' }; overrideInFlight.clear();
+  configCache = { at: 0, doc: null, project: '' }; configInFlight.clear();
+  pharmacyCache.clear(); pharmacyInFlight.clear();
+  catalogueCache = { at: 0, prices: null, entries: null, origin: '', overlayKey: '', finalPrices: null, finalEntries: null };
+  catalogueInFlight.clear(); catalogueShardCache.clear(); catalogueShardInFlight.clear();
+};
 
 /* ---------- service account / Firestore REST ---------- */
 function pemBytes(pem) {
@@ -734,13 +797,18 @@ function pemBytes(pem) {
 }
 async function googleAccessToken(sa, fetchFn) {
   const nowSec = Math.floor(Date.now() / 1000);
-  if (tokenCache.token && tokenCache.project === sa.project_id && tokenCache.email === sa.client_email && tokenCache.expiresAt - 60 > nowSec)
-    return tokenCache.token;
-  if (tokenInFlight) return tokenInFlight;
-  tokenInFlight = mintGoogleAccessToken(sa, fetchFn, nowSec);
-  try { return await tokenInFlight; } finally { tokenInFlight = null; }
+  const cacheKey = `${sa.project_id}:${sa.client_email}`;
+  const hit = tokenCache.get(cacheKey);
+  if (hit && hit.expiresAt - 60 > nowSec) return hit.token;
+  // Single-flight per service account (never shared across accounts).
+  let p = tokenInFlight.get(cacheKey);
+  if (!p) {
+    p = mintGoogleAccessToken(sa, fetchFn, nowSec, cacheKey);
+    tokenInFlight.set(cacheKey, p);
+  }
+  try { return await p; } finally { if (tokenInFlight.get(cacheKey) === p) tokenInFlight.delete(cacheKey); }
 }
-async function mintGoogleAccessToken(sa, fetchFn, nowSec) {
+async function mintGoogleAccessToken(sa, fetchFn, nowSec, cacheKey) {
   const head = b64u(new TextEncoder().encode(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
   const claim = b64u(new TextEncoder().encode(JSON.stringify({
     iss: sa.client_email, scope: 'https://www.googleapis.com/auth/datastore',
@@ -756,7 +824,8 @@ async function mintGoogleAccessToken(sa, fetchFn, nowSec) {
   if (!resp.ok) throw err('ACCEPT_UNAVAILABLE', 503, 'خدمة قبول الطلبات مش متاحة دلوقتي.');
   const data = await resp.json();
   if (!data?.access_token) throw err('ACCEPT_UNAVAILABLE', 503, 'خدمة قبول الطلبات مش متاحة دلوقتي.');
-  tokenCache = { token: data.access_token, expiresAt: nowSec + Number(data.expires_in || 3600), project: sa.project_id, email: sa.client_email };
+  if (tokenCache.size >= 4) tokenCache.clear(); // two allow-listed projects at most
+  tokenCache.set(cacheKey, { token: data.access_token, expiresAt: nowSec + Number(data.expires_in || 3600) });
   return data.access_token;
 }
 
@@ -780,9 +849,48 @@ const reply = (body, status, headers) => new Response(JSON.stringify(body), { st
 export const onRequestOptions = ({ request, env }) => new Response(null, { status: 204, headers: cors(request, env) });
 
 let configCache = { at: 0, doc: null, project: '' };
+/** commerceConfig/global: 10s isolate cache, single-flight per project.
+ * Pricing flags only here; a read failure throws 503 (fail closed) and
+ * is never cached. */
+async function loadConfig(projectId, fsGet) {
+  if (configCache.project === projectId && Date.now() - configCache.at < 10000)
+    return configCache.doc;
+  let p = configInFlight.get(projectId);
+  if (!p) {
+    p = (async () => {
+      const doc = await fsGet('commerceConfig/global');
+      configCache = { at: Date.now(), doc, project: projectId };
+      return doc;
+    })();
+    configInFlight.set(projectId, p);
+  }
+  try { return await p; } finally { if (configInFlight.get(projectId) === p) configInFlight.delete(projectId); }
+}
+/** Public pharmacy doc: 30s cache, single-flight. unitRules /
+ * allowLooseMarkup only — authorization and private inventory are
+ * always read fresh. A missing doc is not cached. */
+async function loadPublicPharmacy(projectId, pharmacyId, fsGet) {
+  const key = `${projectId}:${pharmacyId}`;
+  const hit = pharmacyCache.get(key);
+  if (hit && Date.now() - hit.at < 30000) return hit.doc;
+  let p = pharmacyInFlight.get(key);
+  if (!p) {
+    p = (async () => {
+      const doc = await fsGet(`commercePharmacies/${encodeURIComponent(pharmacyId)}`);
+      if (doc) {
+        if (pharmacyCache.size >= 512) pharmacyCache.clear();
+        pharmacyCache.set(key, { at: Date.now(), doc });
+      }
+      return doc;
+    })();
+    if (pharmacyInFlight.size < 256) pharmacyInFlight.set(key, p);
+  }
+  try { return await p; } finally { if (pharmacyInFlight.get(key) === p) pharmacyInFlight.delete(key); }
+}
 export async function handleAccept(context, fetchFn = fetch) {
   const { request, env = {}, params = {} } = context;
   const headers = cors(request, env);
+  let revokedP = null;
   try {
     const projectId = String(env.FIREBASE_PROJECT_ID || '').trim();
     if (!ALLOWED_PROJECTS.has(projectId))
@@ -809,11 +917,18 @@ export async function handleAccept(context, fetchFn = fetch) {
     const input = validateAcceptBody(body);
     const claims = await verifyIdToken(idToken, projectId, fetchFn);
     if (!claims) throw err('UNAUTHORIZED', 401, 'جلسة الدخول مش صالحة، سجل دخول تاني.');
-    await checkNotRevoked(idToken, claims, env, fetchFn);
     enforceRateLimit(`uid:${claims.uid}`, rateLimitFromEnv(env, 'ACCEPT_RATE_LIMIT_UID_PER_MIN', 30, projectId));
-    const accessToken = await googleAccessToken(sa, fetchFn);
+    // Revocation runs in parallel with the Google token, config, order,
+    // catalogue and authorization reads; it is awaited before any noop
+    // response or commit, and the catch gives its 401 precedence over
+    // any other error — same security, one less serial round-trip.
+    revokedP = checkNotRevoked(idToken, claims, env, fetchFn);
+    revokedP.catch(() => {});
+    const accessTokenP = googleAccessToken(sa, fetchFn);
+    accessTokenP.catch(() => {});
     const base = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
     const fsGet = async (path) => {
+      const accessToken = await accessTokenP; // token errors never enter the retry loop
       for (let attempt = 0; attempt < 4; attempt++) {
         let resp;
         try { resp = await fetchFn(`${base}/${path}`, { headers: { Authorization: `Bearer ${accessToken}` } }); }
@@ -827,6 +942,7 @@ export async function handleAccept(context, fetchFn = fetch) {
     };
     const fsBatchGet = async (paths) => {
       // One HTTP round-trip for independent docs; falls back to parallel gets.
+      const accessToken = await accessTokenP;
       try {
         const documents = paths.map((path) => `${base.replace('https://firestore.googleapis.com/v1/', '')}/${path}`);
         for (let attempt = 0; attempt < 4; attempt++) {
@@ -842,25 +958,31 @@ export async function handleAccept(context, fetchFn = fetch) {
       } catch {}
       return Promise.all(paths.map((path) => fsGet(path)));
     };
-    // Trusted pricing flags, read once per request with the service
-    // account. Missing doc -> client code defaults (see header). A read
-    // failure throws 503 via fsGet: fail closed, never guess pricing.
-    const configCached = configCache.project === projectId && Date.now() - configCache.at < 5000;
-    const [configDoc, firstOrderDoc] = configCached
-      ? [configCache.doc, await fsGet(`commerceOrders/${encodeURIComponent(orderId)}`)]
-      : await fsBatchGet(['commerceConfig/global', `commerceOrders/${encodeURIComponent(orderId)}`]);
-    if (!configCached) configCache = { at: Date.now(), doc: configDoc, project: projectId };
+    // Trusted pricing flags (10s single-flight cache), the order and the
+    // caller's role doc all load in parallel. Missing config doc ->
+    // client code defaults (see header). A config read failure throws
+    // 503 via fsGet: fail closed, never guess pricing. The role doc is
+    // read fresh per request, never cached.
+    const roleP = fsGet(`roles/${encodeURIComponent(claims.uid)}`);
+    roleP.catch(() => {});
+    const [configDoc, firstOrderDoc] = await Promise.all([
+      loadConfig(projectId, fsGet),
+      fsGet(`commerceOrders/${encodeURIComponent(orderId)}`),
+    ]);
     const pricing = resolvePricingConfig(configDoc ? decodeFields(configDoc.fields) : null);
     let catalogue = null;
     const needsCatalogue = pricing.unified
       || (input.decisions || []).some((d) => d.availability === 'alternative');
+    // Catalogue loads while authorization/stock reads run below; awaited
+    // before the authorization verdict is returned (error precedence
+    // unchanged) and before planning.
+    let catalogueP = null;
     if (needsCatalogue) {
       const firstOrder = firstOrderDoc ? decodeFields(firstOrderDoc.fields) : {};
       const neededIds = [...(Array.isArray(firstOrder.items) ? firstOrder.items.map((it) => it?.medId) : []),
         ...(input.decisions || []).map((d) => d?.alternativeMedId)];
-      const loaded = await loadCatalogue(context, fetchFn, fsGet, neededIds);
-      pricing.cataloguePrices = loaded.prices;
-      catalogue = loaded.entries;
+      catalogueP = loadCatalogue(context, fetchFn, fsGet, neededIds);
+      catalogueP.catch(() => {});
     }
     for (let attempt = 0; attempt < 6; attempt++) {
       const orderDoc = attempt === 0 ? firstOrderDoc : await fsGet(`commerceOrders/${encodeURIComponent(orderId)}`);
@@ -868,12 +990,16 @@ export async function handleAccept(context, fetchFn = fetch) {
       const order = { id: orderId, ...decodeFields(orderDoc.fields) };
       const pharmacyId = String(order.pharmacyId || '');
       if (!pharmacyId) throw err('FORBIDDEN', 403, 'مش مسموح تقبل الطلب ده.');
-      // Authorization from trusted data only. Admin/owner role alone: denied.
-      const [roleDoc, privateDoc, publicDoc] = await fsBatchGet([
-        `roles/${encodeURIComponent(claims.uid)}`,
-        `commercePharmacyPrivate/${encodeURIComponent(pharmacyId)}`,
-        `commercePharmacies/${encodeURIComponent(pharmacyId)}`,
+      // Private inventory (fresh, updateTime-preconditioned) and the
+      // cached public doc load while authorization runs; nothing is
+      // returned or committed until authorization + revocation pass.
+      const stockP = Promise.all([
+        fsGet(`commercePharmacyPrivate/${encodeURIComponent(pharmacyId)}`),
+        loadPublicPharmacy(projectId, pharmacyId, fsGet),
       ]);
+      stockP.catch(() => {});
+      // Authorization from trusted data only. Admin/owner role alone: denied.
+      const roleDoc = await roleP;
       const role = decodeFields(roleDoc?.fields);
       const revoked = role.active === false;
       let authorized = !revoked
@@ -899,14 +1025,23 @@ export async function handleAccept(context, fetchFn = fetch) {
             && String(staff.pharmacyId || '') === pharmacyId
             && (!staff.uid || String(staff.uid) === claims.uid);
         }
+      if (catalogueP && !catalogue) {
+        const loaded = await catalogueP;
+        pricing.cataloguePrices = loaded.prices;
+        catalogue = loaded.entries;
+      }
       if (!authorized) throw err('FORBIDDEN', 403, 'مش مسموح تقبل طلبات الصيدلية دي.');
+      const [privateDoc, publicDoc] = await stockP;
       const now = Date.now();
       const plan = planTrustedAcceptance({
         order, privateData: privateDoc ? decodeFields(privateDoc.fields) : null,
         publicPharmacy: publicDoc ? decodeFields(publicDoc.fields) : null,
         ...input, now, pricing, catalogue,
       });
-      if (plan.noop) return reply({ ok: true, already: true, status: plan.remoteStatus, message: plan.message }, 200, headers);
+      if (plan.noop) {
+        await revokedP; // a revoked session learns nothing, not even a noop
+        return reply({ ok: true, already: true, status: plan.remoteStatus, message: plan.message }, 200, headers);
+      }
       const writes = [{
         update: { name: orderDoc.name, fields: encodeFields(plan.orderPatch) },
         updateMask: { fieldPaths: Object.keys(plan.orderPatch) },
@@ -934,6 +1069,8 @@ export async function handleAccept(context, fetchFn = fetch) {
           currentDocument: { updateTime: privateDoc.updateTime },
         });
       }
+      await revokedP; // revocation gate: nothing commits for a revoked session
+      const accessToken = await accessTokenP;
       const commit = await fetchFn(`${base}:commit`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
@@ -948,6 +1085,9 @@ export async function handleAccept(context, fetchFn = fetch) {
     }
     throw err('CONFLICT', 409, 'الطلب أو المخزون اتغير أثناء القبول، حدّث الصفحة وجرب تاني. مفيش خصم مكرر حصل.');
   } catch (e) {
+    // A revoked/disabled session gets its 401 even when another check
+    // failed first while the revocation lookup was still in flight.
+    if (revokedP) { try { await revokedP; } catch (revErr) { e = revErr; } }
     if (e instanceof AcceptError) {
       const h = e.retryAfterSec ? { ...headers, 'Retry-After': String(e.retryAfterSec) } : headers;
       return reply({ ok: false, error: e.code, message: e.message }, e.status, h);

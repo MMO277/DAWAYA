@@ -1,4 +1,5 @@
 import { glyphName } from './medicalGlyph';
+import { coalesceGetJson } from './requestCoalescing';
 import Icon from './Icon';
 import { Realistic3DMedicineThumb } from './MedicineThumb';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
@@ -400,9 +401,10 @@ export default function MedicinePage() {
  setSafetyEvidenceLoading(true);
  Promise.all(
  keys.map((k) =>
- fetch(`${baseUrl}data/safety-evidence/${k}.json`)
- .then((r) => (r.ok ? r.json() : {}))
- .catch(() => ({}))
+ coalesceGetJson<Record<string, Record<string, [string, string, string]>>>(
+ 'catalogue-json:safety-evidence',
+ `${baseUrl}data/safety-evidence/${k}.json`,
+ ).then((part) => part || {})
  )
  )
  .then((parts) => setSafetyEvidence(Object.assign({}, ...parts)))

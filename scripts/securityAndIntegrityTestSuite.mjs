@@ -314,7 +314,23 @@ test('Section 21: Service Worker keeps medicine images online-only, uses 24h TTL
   assert.ok(swTxt.includes('DATA_TTL_MS') && swTxt.includes('NAV_TIMEOUT_MS'), 'sw.js must use 24h TTL for /data/*.json and fast navigation timeout');
   assert.ok(headersTxt.includes('/sw.js') && headersTxt.includes('no-cache, no-store, must-revalidate'), '_headers must prevent stale sw.js/app-version.json');
   assert.ok(!/https?:\/\/fonts\.googleapis\.com(?:[/:?#]|$)/.test(indexTxt) && indexTxt.includes('/fonts/ibm-plex-sans-arabic-400-arabic.woff2'), 'index.html must self-host the font, no Google Fonts');
-  assert.ok(!headersTxt.includes('s-maxage'), '_headers must not use s-maxage (disables stale-while-revalidate)');
+  // Intended cache policy: /data 1d + SWR 7d; public home/SSR browser
+  // max-age=0/must-revalidate with shared-edge s-maxage + SWR only.
+  assert.ok(headersTxt.includes('/data/*\n  Cache-Control: public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800'), '_headers /data must be 1d + SWR 7d');
+  assert.ok(headersTxt.includes('/\n  Cache-Control: public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'), '_headers / must keep browser revalidation with edge s-maxage/SWR');
+  assert.ok(headersTxt.includes('/index.html\n  Cache-Control: public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'), '_headers /index.html must keep browser revalidation with edge s-maxage/SWR');
+  // Security headers on /* stay intact alongside the cache policy.
+  for (const sec of [
+    'X-Frame-Options: DENY',
+    'X-Content-Type-Options: nosniff',
+    "Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; manifest-src 'self';",
+    'Referrer-Policy: strict-origin-when-cross-origin',
+    'Permissions-Policy: camera=(self), microphone=(self), geolocation=(self), payment=(), usb=(), serial=(), bluetooth=(), accelerometer=(), gyroscope=(), magnetometer=(), midi=(), display-capture=()',
+    'Cross-Origin-Opener-Policy: same-origin-allow-popups',
+    'Strict-Transport-Security: max-age=31536000; includeSubDomains; preload',
+  ]) {
+    assert.ok(headersTxt.includes(sec), `_headers security header intact: ${sec.split(':')[0]}`);
+  }
 });
 
 console.log('================================================================');

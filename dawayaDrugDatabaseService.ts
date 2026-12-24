@@ -31,6 +31,7 @@ import { emptyMedicine, Medicine, Source } from './types';
 import { norm } from './search';
 import { byUnitPrice, formatUnitPrice, unitPriceOf } from './alternativePricing';
 import { matchOfflineDatabase } from './offlineDatabase';
+import { coalesceGetJson, isDailySnapshotFresh } from './requestCoalescing';
 import { DAWAYA_CATEGORY_LABELS, DawayaTherapeuticCategory } from './categoryLabels';
 export { DAWAYA_CATEGORY_LABELS } from './categoryLabels';
 export type { DawayaTherapeuticCategory } from './categoryLabels';
@@ -269,7 +270,12 @@ const IDB_NAME = 'dawaya_fast_idb_v1';
 const IDB_STORE = 'med_index_store';
 const IDB_KEY = 'full_26597_index_v4_20261220';
 
-function readIndexFromIndexedDB(): Promise<DawayaCompactIndexItem[] | null> {
+interface DawayaIndexSnapshot {
+ items: DawayaCompactIndexItem[];
+ savedAt: number | null;
+}
+
+function readIndexSnapshotFromIndexedDB(): Promise<DawayaIndexSnapshot | null> {
  if (typeof window === 'undefined'|| !('indexedDB'in window)) return Promise.resolve(null);
  return new Promise((resolve) => {
  try {
@@ -287,7 +293,19 @@ function readIndexFromIndexedDB(): Promise<DawayaCompactIndexItem[] | null> {
  const getReq = tx.objectStore(IDB_STORE).get(IDB_KEY);
  getReq.onsuccess = () => {
  const val = getReq.result;
- resolve(Array.isArray(val) && val.length > 1000 ? val : null);
+ if (Array.isArray(val) && val.length > 1000) {
+ // Snapshot written by an older build: no timestamp, treated as stale.
+ resolve({ items: val, savedAt: null });
+ } else if (
+ val && Array.isArray(val.items) && val.items.length > 1000
+ ) {
+ resolve({
+ items: val.items,
+ savedAt: typeof val.savedAt === 'number' ? val.savedAt : null,
+ });
+ } else {
+ resolve(null);
+ }
  };
  getReq.onerror = () => resolve(null);
  } catch {
@@ -299,6 +317,10 @@ function readIndexFromIndexedDB(): Promise<DawayaCompactIndexItem[] | null> {
  resolve(null);
  }
  });
+}
+
+function readIndexFromIndexedDB(): Promise<DawayaCompactIndexItem[] | null> {
+ return readIndexSnapshotFromIndexedDB().then((snap) => snap?.items ?? null);
 }
 
 function writeIndexToIndexedDB(items: DawayaCompactIndexItem[]): void {
@@ -315,7 +337,7 @@ function writeIndexToIndexedDB(items: DawayaCompactIndexItem[]): void {
  try {
  const db = req.result;
  const tx = db.transaction(IDB_STORE, 'readwrite');
- tx.objectStore(IDB_STORE).put(items, IDB_KEY);
+ tx.objectStore(IDB_STORE).put({ items, savedAt: Date.now() }, IDB_KEY);
  } catch {
  /* ignore */
  }
@@ -670,11 +692,19 @@ export async function ensureDawayaDatabaseLoaded(): Promise<DawayaCompactIndexIt
  return globalIndexItems;
  };
 
+ let staleSnapshotItems: DawayaCompactIndexItem[] | null = null;
  try {
- // 1) Try ultra-fast IndexedDB cache first (<30ms on mobile!)
- const idbCached = await readIndexFromIndexedDB();
- if (idbCached && idbCached.length > 1000) {
- return applyLoadedData(idbCached);
+ // 1) Daily IndexedDB snapshot first (<30ms on mobile!): a snapshot saved
+ // within the last day serves with zero catalogue requests. An older (or
+ // legacy unstamped) snapshot refreshes once below; offline it still
+ // serves, and if the refresh fails it is the fallback instead of the
+ // seed/partial list.
+ const idbSnapshot = await readIndexSnapshotFromIndexedDB();
+ if (idbSnapshot && idbSnapshot.items.length > 1000) {
+ if (isDailySnapshotFresh(idbSnapshot.savedAt) || !navigator.onLine) {
+ return applyLoadedData(idbSnapshot.items);
+ }
+ staleSnapshotItems = idbSnapshot.items;
  }
 
  // 2) Otherwise stream the search index in 8 verified-first shards:
@@ -694,9 +724,12 @@ export async function ensureDawayaDatabaseLoaded(): Promise<DawayaCompactIndexIt
  try {
  const shardCount = 8;
  const fetchShard = async (i: number): Promise<DawayaCompactIndexItem[]> => {
- const res = await fetch(`${baseUrl}data/search-shards/index-${i}.json`);
- if (!res.ok) throw new Error(`shard ${i} HTTP ${res.status}`);
- return (await res.json()) as DawayaCompactIndexItem[];
+ const shard = await coalesceGetJson<DawayaCompactIndexItem[]>(
+ 'catalogue-json:search-shards',
+ `${baseUrl}data/search-shards/index-${i}.json`,
+ );
+ if (!shard) throw new Error(`shard ${i} load failed`);
+ return shard;
  };
  const first = await fetchShard(0);
  if (Array.isArray(first) && first.length > 100) {
@@ -730,6 +763,13 @@ export async function ensureDawayaDatabaseLoaded(): Promise<DawayaCompactIndexIt
  } catch (err) {
  console.warn('Could not load full 26,572 index JSON, falling back to core catalog:', err);
  globalIndexLoadingPromise = null;
+ if (staleSnapshotItems) {
+ // Refresh failed: serve the stale daily snapshot, but leave the loader
+ // unlatched so a later navigation retries the refresh.
+ const items = applyLoadedData(staleSnapshotItems);
+ globalIndexLoaded = false;
+ return items;
+ }
  return globalIndexItems;
  }
  })();
@@ -884,11 +924,19 @@ function applyPriceDeltasToItems(items: DawayaCompactIndexItem[]): void {
 }
 
 export async function loadDawayaSearchCandidates(
- query: string
+ query: string,
+ signal?: AbortSignal
 ): Promise<{ items: DawayaCompactIndexItem[]; meta: DawayaSearchKeyMeta } | null> {
  const rawQ = norm(query || '');
  if (rawQ.length < 2 || typeof window === 'undefined'|| !navigator.onLine) return null;
+ // Superseded search: stop launching further shard stages for a query the
+ // user has already typed past. Shard downloads already in flight are
+ // shared through the caches above and are deliberately not aborted — the
+ // newer query may need the same shard, and aborting would only make it
+ // download that shard again.
+ const superseded = () => Boolean(signal?.aborted);
  try {
+ if (superseded()) return null;
  const meta = await loadSearchKeyMeta();
  const tokens = expandSearchTokens(rawQ);
  let candidates: Set<number> | null = null;
@@ -898,6 +946,7 @@ export async function loadDawayaSearchCandidates(
  const tokenCandidates = new Set<number>();
  let keyable = false;
  for (const alternative of alternatives) {
+ if (superseded()) return null;
  const positions = await searchKeyPositionsForText(alternative, meta.postBuckets);
  if (positions === null) continue;
  keyable = true;
@@ -920,7 +969,9 @@ export async function loadDawayaSearchCandidates(
  // manufacturer) would download most item shards anyway; the progressive
  // 8-shard full load is the better path there.
  if (shardNumbers.length > 192) return null;
+ if (superseded()) return null;
  const shardItems = await Promise.all(shardNumbers.map((shard) => loadSearchKeyItemShard(shard)));
+ if (superseded()) return null;
  const itemsByShard = new Map<number, DawayaCompactIndexItem[]>();
  shardNumbers.forEach((shard, i) => itemsByShard.set(shard, shardItems[i]));
  const overrides = loadAdminCustomOverrides();
@@ -951,17 +1002,18 @@ export async function loadDawayaSearchCandidates(
  }
 }
 
-export async function fetchDawayaImportReport(): Promise<DawayaImportReport | null> {
- if (globalImportReport) return globalImportReport;
- try {
+export function fetchDawayaImportReport(): Promise<DawayaImportReport | null> {
+ if (globalImportReport) return Promise.resolve(globalImportReport);
+ // Every mounted database hook asks for this report; concurrent asks share
+ // the one GET instead of each fetching the same file.
  const baseUrl = import.meta.env?.BASE_URL || './';
- const res = await fetch(`${baseUrl}data/dawaya_import_report.json`);
- if (!res.ok) return null;
- globalImportReport = (await res.json()) as DawayaImportReport;
- return globalImportReport;
- } catch {
- return null;
- }
+ return coalesceGetJson<DawayaImportReport>(
+ 'catalogue-json:import-report',
+ `${baseUrl}data/dawaya_import_report.json`,
+ ).then((report) => {
+ if (report) globalImportReport = report;
+ return report;
+ });
 }
 
 /**
@@ -2657,6 +2709,7 @@ export function useDawayaDrugDatabase(eagerLoad = true, searchQuery?: string) {
  if (!eagerLoad) return;
  let active = true;
  let timer: number | undefined;
+ const searchAbort = new AbortController();
  const loadFull = () => {
  ensureDawayaDatabaseLoaded().then((items) => {
  if (!active) return;
@@ -2682,7 +2735,7 @@ export function useDawayaDrugDatabase(eagerLoad = true, searchQuery?: string) {
  loadFull();
  return;
  }
- const result = await loadDawayaSearchCandidates(queryKey);
+ const result = await loadDawayaSearchCandidates(queryKey, searchAbort.signal);
  if (!active) return;
  if (!result) {
  loadFull();
@@ -2703,6 +2756,7 @@ export function useDawayaDrugDatabase(eagerLoad = true, searchQuery?: string) {
  }
  return () => {
  active = false;
+ searchAbort.abort();
  if (timer !== undefined) window.clearTimeout(timer);
  };
  // eslint-disable-next-line react-hooks/exhaustive-deps

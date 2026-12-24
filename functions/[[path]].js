@@ -64,12 +64,27 @@ const NON_MEDICAL = new Set([
   '/safe-disposal',
 ]);
 
+// HTML names hashed JS/CSS chunks, so a stale copy can point at deleted
+// assets after a deploy. Browsers therefore keep max-age=0 + must-revalidate
+// on every navigation; only the shared (edge) cache gets a freshness window.
+// Home/generic public routes stay short (5m fresh, 1h stale-while-revalidate)
+// so a deploy or copy fix reaches the edge quickly. Medicine and
+// medicines-index pages are public, deterministic and identical for every
+// visitor (no auth, no personalisation), so they get 1h fresh at the edge
+// with a 1d stale-while-revalidate window: crawlers and repeat browsing are
+// absorbed by the edge while the first stale hit revalidates in the
+// background. stale-if-error is capped at 1d so a medicine correction is
+// never masked for longer than that even if the origin is failing.
+// Private routes, partner profiles, 404s and shard-unavailable fallbacks
+// keep their explicit private/no-store overrides below and are never stored.
+const PUBLIC_HTML_CACHE_CONTROL =
+  'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400';
+const MEDICINE_HTML_CACHE_CONTROL =
+  'public, max-age=0, must-revalidate, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400';
+
 const HTML_HEADERS = {
   'content-type': 'text/html; charset=utf-8',
-  // HTML names hashed JS/CSS chunks, so a stale copy can point at deleted
-  // assets after a deploy. Browsers must revalidate every navigation; only
-  // a 60s shared-cache window remains to soften crawler bursts.
-  'cache-control': 'public, max-age=0, must-revalidate, s-maxage=60',
+  'cache-control': PUBLIC_HTML_CACHE_CONTROL,
 };
 
 /**
@@ -147,7 +162,7 @@ function notFoundMedicine(request, env, origin, path, message, headers) {
   return notFoundPage(request, env, origin, path, 'لم نجد هذا الدواء', message, headers);
 }
 
-export async function onRequest(context) {
+async function handleRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
   const path = cleanPath(url.pathname);
@@ -199,6 +214,9 @@ export async function onRequest(context) {
     headers['x-robots-tag'] = 'noindex, nofollow';
     headers['cache-control'] = 'private, no-store';
   }
+  const medicineHeaders = privateRoute
+    ? headers
+    : { ...headers, 'cache-control': MEDICINE_HTML_CACHE_CONTROL };
   const isHead = request.method === 'HEAD';
 
   const loadShell = () => env.ASSETS.fetch(new URL('/index.html', url.origin));
@@ -216,7 +234,7 @@ export async function onRequest(context) {
       const page = await env.ASSETS.fetch(new URL(assetPath, origin));
       const pageText = page.ok ? await page.text() : '';
       if (page.ok && pageText.includes('فهرس')) {
-        return new Response(isHead ? null : pageText, { status: 200, headers });
+        return new Response(isHead ? null : pageText, { status: 200, headers: medicineHeaders });
       }
     }
   }
@@ -282,7 +300,7 @@ export async function onRequest(context) {
         body: isHead ? '' : brandArticle(brand.editorial, brand.family, id),
         inlineData: isHead ? null : record,
       });
-      return new Response(isHead ? null : html, { status: 200, headers });
+      return new Response(isHead ? null : html, { status: 200, headers: medicineHeaders });
     }
     const shell = await (await loadShell()).text();
     const html = renderPage(shell, {
@@ -298,7 +316,7 @@ export async function onRequest(context) {
       body: isHead ? '' : medicineArticle(record, canonical),
       inlineData: isHead ? null : record,
     });
-    return new Response(isHead ? null : html, { status: 200, headers });
+    return new Response(isHead ? null : html, { status: 200, headers: medicineHeaders });
   }
 
 
@@ -407,4 +425,169 @@ export async function onRequest(context) {
     body: isHead ? '' : `<div class="dw-ssr" lang="ar" dir="rtl"><h1>${escapeHtml(label)}</h1><p>افتح هذه الصفحة داخل منصة دوايا. المعلومات للتوعية ولا تغني عن الطبيب أو الصيدلي.</p><p><a href="/medicines">دليل الأدوية</a> · <a href="/">الرئيسية</a></p></div>`,
   });
   return new Response(isHead ? null : html, { status: 200, headers });
+}
+
+/**
+ * Edge cache for the public browse pages only: home, the medicines list,
+ * medicine pages and the medicines index.
+ *
+ * s-maxage alone does not make Cloudflare store a Pages Function response,
+ * so the shared-cache window above is enforced here with the Cache API.
+ * Safety bounds, all deliberate:
+ *  - GET only. A cached HEAD (empty body) must never answer a GET.
+ *  - No Authorization / Range / no-cache requests, no private or partner
+ *    routes, and only 200 text/html responses whose own Cache-Control is
+ *    public with an s-maxage and no Set-Cookie / noindex are ever stored.
+ *    404s, private shells and shard-unavailable fallbacks are no-store in
+ *    handleRequest, so they can never enter or be served from this cache.
+ *  - Freshness is checked against an internal stored-at timestamp, not
+ *    left to Cache API expiry semantics: fresh for s-maxage, then
+ *    stale-while-revalidate (serve stale, refresh in the background), then
+ *    a synchronous origin fetch with stale-if-error as the only fallback.
+ *    A deploy or medicine correction therefore reaches the edge within
+ *    s-maxage (5m home/list, 1h medicine), never a day later.
+ *  - The cache key is the full URL minus tracking parameters, so preview
+ *    and production hosts never share an entry and a query that could
+ *    change the page still gets its own entry.
+ *  - Any Cache API failure fails open to the origin.
+ * The x-dawaya-edge-cache / Age response headers make hit behaviour
+ * measurable from outside (before/after capacity checks).
+ */
+const EDGE_CACHED_AT = 'x-dawaya-cached-at';
+const TRACKING_PARAMS = ['fbclid', 'gclid', 'msclkid'];
+
+function isEdgeCacheablePath(path) {
+  return (
+    path === '/' ||
+    path === '/medicines' ||
+    /^\/medicine\/[^/]+$/.test(path) ||
+    /^\/medicines-index(?:-\d+)?$/.test(path)
+  );
+}
+
+function cacheDirectiveSeconds(cacheControl, name) {
+  const match = new RegExp(`(?:^|,)\\s*${name}=(\\d+)`).exec(cacheControl || '');
+  return match ? Number(match[1]) : 0;
+}
+
+function isStorableResponse(response) {
+  if (response.status !== 200) return false;
+  const cacheControl = response.headers.get('cache-control') || '';
+  if (!/(?:^|,)\s*public(?:\s|,|$)/.test(cacheControl)) return false;
+  if (/\b(?:private|no-store|no-cache)\b/.test(cacheControl)) return false;
+  if (!cacheDirectiveSeconds(cacheControl, 's-maxage')) return false;
+  if (response.headers.has('set-cookie')) return false;
+  if ((response.headers.get('x-robots-tag') || '').includes('noindex')) return false;
+  return (response.headers.get('content-type') || '').includes('text/html');
+}
+
+function edgeCacheKey(url) {
+  const key = new URL(url.href);
+  key.hash = '';
+  for (const name of [...key.searchParams.keys()]) {
+    if (name.startsWith('utm_') || TRACKING_PARAMS.includes(name)) {
+      key.searchParams.delete(name);
+    }
+  }
+  key.searchParams.sort();
+  return key.href;
+}
+
+function withEdgeCacheHeader(response, value, ageSeconds) {
+  const out = new Response(response.body, response);
+  out.headers.delete(EDGE_CACHED_AT);
+  out.headers.set('x-dawaya-edge-cache', value);
+  if (ageSeconds != null) out.headers.set('age', String(Math.max(0, Math.floor(ageSeconds))));
+  return out;
+}
+
+export async function onRequest(context) {
+  const { request } = context;
+  const url = new URL(request.url);
+  const path = cleanPath(url.pathname);
+  const requestCacheControl = request.headers.get('cache-control') || '';
+  const bypass =
+    request.method !== 'GET' ||
+    request.headers.has('authorization') ||
+    request.headers.has('range') ||
+    /\b(?:no-cache|no-store)\b/.test(requestCacheControl) ||
+    isPrivateRoute(url.pathname);
+
+  if (!isEdgeCacheablePath(path) || typeof caches === 'undefined' || !caches.default) {
+    return handleRequest(context);
+  }
+  if (bypass) {
+    return withEdgeCacheHeader(await handleRequest(context), 'BYPASS');
+  }
+
+  const cache = caches.default;
+  const key = edgeCacheKey(url);
+  const waitUntil = (promise) => {
+    const guarded = Promise.resolve(promise).catch(() => {});
+    if (typeof context.waitUntil === 'function') context.waitUntil(guarded);
+    return guarded;
+  };
+  const store = async (response) => {
+    const stored = new Response(response.clone().body, response);
+    stored.headers.delete('x-dawaya-edge-cache');
+    stored.headers.delete('age');
+    stored.headers.set(EDGE_CACHED_AT, String(Date.now()));
+    await cache.put(key, stored);
+  };
+  const revalidate = async () => {
+    const fresh = await handleRequest({ ...context, request: new Request(key) });
+    if (isStorableResponse(fresh)) await store(fresh);
+    else await cache.delete(key);
+  };
+
+  let cached = null;
+  try {
+    cached = await cache.match(key);
+  } catch {
+    cached = null;
+  }
+
+  let cachedAgeSeconds = null;
+  let staleIfErrorSeconds = 0;
+  if (cached) {
+    const storedAt = Number(cached.headers.get(EDGE_CACHED_AT));
+    const cacheControl = cached.headers.get('cache-control') || '';
+    const freshSeconds = cacheDirectiveSeconds(cacheControl, 's-maxage');
+    const swrSeconds = cacheDirectiveSeconds(cacheControl, 'stale-while-revalidate');
+    staleIfErrorSeconds = cacheDirectiveSeconds(cacheControl, 'stale-if-error');
+    if (Number.isFinite(storedAt) && storedAt > 0 && freshSeconds > 0) {
+      cachedAgeSeconds = (Date.now() - storedAt) / 1000;
+      if (cachedAgeSeconds <= freshSeconds) {
+        return withEdgeCacheHeader(cached, 'HIT', cachedAgeSeconds);
+      }
+      if (cachedAgeSeconds <= freshSeconds + swrSeconds) {
+        waitUntil(revalidate());
+        return withEdgeCacheHeader(cached, 'STALE', cachedAgeSeconds);
+      }
+    } else {
+      // Unknown age or freshness: never serve it, replace it below.
+      cached = null;
+    }
+  }
+
+  let response;
+  try {
+    response = await handleRequest(context);
+  } catch (error) {
+    if (cached && cachedAgeSeconds <= staleIfErrorSeconds) {
+      return withEdgeCacheHeader(cached, 'STALE-ERROR', cachedAgeSeconds);
+    }
+    throw error;
+  }
+  if (response.status >= 500 && cached && cachedAgeSeconds <= staleIfErrorSeconds) {
+    return withEdgeCacheHeader(cached, 'STALE-ERROR', cachedAgeSeconds);
+  }
+  if (isStorableResponse(response)) {
+    waitUntil(store(response));
+  } else if (cached) {
+    // The page stopped being a public 200 (deleted medicine, shard down):
+    // drop the stored copy so it cannot be served stale later.
+    waitUntil(cache.delete(key));
+  }
+  return withEdgeCacheHeader(response, 'MISS');
 }

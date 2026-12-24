@@ -5,15 +5,23 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
-test('HTML that names hashed chunks must revalidate, never stale-serve', () => {
+test('HTML that names hashed chunks revalidates in browser; only shared edge stale-serves', () => {
   const fn = read('functions/[[path]].js');
-  assert.ok(fn.includes("'cache-control': 'public, max-age=0, must-revalidate, s-maxage=60'"));
-  assert.ok(!fn.includes('stale-while-revalidate=86400'));
+  // Browsers keep max-age=0 + must-revalidate; public SSR gets an edge
+  // (s-maxage) freshness window with SWR, medicine pages a longer one.
+  assert.ok(fn.includes("'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'"));
+  assert.ok(fn.includes("'public, max-age=0, must-revalidate, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400'"));
+  assert.ok(fn.includes("'private, no-store'"), 'private routes stay no-store');
   const headers = read('public/_headers');
-  for (const route of ['/', '/index.html', '/*.html', '/boot.js', '/route-preload.js', '/stale-asset-recovery.js']) {
+  for (const route of ['/', '/index.html']) {
+    const block = headers.split('\n\n').find((b) => b.startsWith(`${route}\n`));
+    assert.ok(block && block.includes('Cache-Control: public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'), route);
+  }
+  for (const route of ['/*.html', '/boot.js', '/route-preload.js', '/stale-asset-recovery.js']) {
     const block = headers.split('\n\n').find((b) => b.startsWith(`${route}\n`));
     assert.ok(block && block.includes('max-age=0, must-revalidate'), route);
     assert.ok(!block.includes('stale-while-revalidate'), route);
+    assert.ok(!block.includes('s-maxage'), route);
   }
 });
 

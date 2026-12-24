@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { configured, hasAuthSessionHint } from './firebaseConfig';
 import { loadFirebaseFirestore } from './firebaseClient';
+import { coalesceRequest } from './requestCoalescing';
 
 /**
  * Site visibility config only — split out of whoHealthCampaigns.ts so the
@@ -76,6 +77,44 @@ export async function saveVisibilityConfig(next: DawayaSiteVisibilityConfig): Pr
   }
 }
 
+const VIS_TTL_MS = 20 * 60 * 1000; // 20-min Smart Firestore Read Cache
+const VIS_TS_KEY = 'dawaya_visibility_cached_at_v1';
+
+/**
+ * One coalesced cloud refresh of settings/public, however many hooks mount
+ * in the same tick. The TTL stamp is written only after a successful read,
+ * so a failed refresh is retried on the next mount instead of being
+ * suppressed for the whole TTL window.
+ */
+function refreshVisibilityConfigFromCloud(): Promise<DawayaSiteVisibilityConfig | null> {
+  return coalesceRequest('config:site-visibility', 'settings/public', async () => {
+    const client = await loadFirebaseFirestore();
+    if (!client) return null;
+    const snap = await client.firestoreMod.getDoc(
+      client.firestoreMod.doc(client.db, 'settings', 'public'),
+    );
+    try { localStorage.setItem(VIS_TS_KEY, String(Date.now())); } catch { /* ignore */ }
+    if (!snap.exists()) return null;
+    const data = snap.data();
+    const merged: DawayaSiteVisibilityConfig = {
+      campaignMode: typeof data.campaignMode === 'string' ? data.campaignMode : 'auto',
+      showAntibioticLegacySections: Boolean(data.showAntibioticLegacySections),
+      showSurveySection: Boolean(data.showSurveySection),
+      showVillagePharmaciesShortcut: Boolean(data.showVillagePharmaciesShortcut),
+      showPharmacySubscriptions: Boolean(data.showPharmacySubscriptions),
+      showUserSubscriptions: Boolean(data.showUserSubscriptions),
+      vodafoneCashNumber:
+        typeof data.vodafoneCashNumber === 'string' ? data.vodafoneCashNumber.trim() : '',
+      instaPayHandle: typeof data.instaPayHandle === 'string' ? data.instaPayHandle.trim() : '',
+    };
+    try {
+      localStorage.setItem(LOCAL_VISIBILITY_KEY, JSON.stringify(merged));
+    } catch { /* ignore */ }
+    window.dispatchEvent(new CustomEvent(VISIBILITY_EVENT, { detail: merged }));
+    return merged;
+  });
+}
+
 export function useSiteVisibility(): DawayaSiteVisibilityConfig {
   const [config, setConfig] = useState<DawayaSiteVisibilityConfig>(() => getLocalVisibilityConfig());
 
@@ -88,8 +127,6 @@ export function useSiteVisibility(): DawayaSiteVisibilityConfig {
     window.addEventListener(VISIBILITY_EVENT, onLocalChange);
 
     let cancelled = false;
-    const VIS_TTL_MS = 20 * 60 * 1000; // 20-min Smart Firestore Read Cache
-    const VIS_TS_KEY = 'dawaya_visibility_cached_at_v1';
     const lastFetched = (() => {
       try { return Number(localStorage.getItem(VIS_TS_KEY) || '0'); } catch { return 0; }
     })();
@@ -98,33 +135,9 @@ export function useSiteVisibility(): DawayaSiteVisibilityConfig {
     // immediately, and the cloud copy refreshes only for a returning session
     // (or after sign-in, when the hint exists and this hook remounts).
     if (configured && hasAuthSessionHint() && Date.now() - lastFetched > VIS_TTL_MS) {
-      try { localStorage.setItem(VIS_TS_KEY, String(Date.now())); } catch {}
-      void loadFirebaseFirestore()
-        .then((client) =>
-          client
-            ? client.firestoreMod.getDoc(client.firestoreMod.doc(client.db, 'settings', 'public'))
-            : null,
-        )
-        .then((snap) => {
-          if (cancelled || !snap || !snap.exists()) return;
-          const data = snap.data();
-          const merged: DawayaSiteVisibilityConfig = {
-            campaignMode: typeof data.campaignMode === 'string' ? data.campaignMode : 'auto',
-            showAntibioticLegacySections: Boolean(data.showAntibioticLegacySections),
-            showSurveySection: Boolean(data.showSurveySection),
-            showVillagePharmaciesShortcut: Boolean(data.showVillagePharmaciesShortcut),
-            showPharmacySubscriptions: Boolean(data.showPharmacySubscriptions),
-            showUserSubscriptions: Boolean(data.showUserSubscriptions),
-            vodafoneCashNumber:
-              typeof data.vodafoneCashNumber === 'string' ? data.vodafoneCashNumber.trim() : '',
-            instaPayHandle:
-              typeof data.instaPayHandle === 'string' ? data.instaPayHandle.trim() : '',
-          };
-          setConfig(merged);
-          try {
-            localStorage.setItem(LOCAL_VISIBILITY_KEY, JSON.stringify(merged));
-          } catch { /* ignore */ }
-          window.dispatchEvent(new CustomEvent(VISIBILITY_EVENT, { detail: merged }));
+      void refreshVisibilityConfigFromCloud()
+        .then((merged) => {
+          if (!cancelled && merged) setConfig(merged);
         })
         .catch(() => {});
     }

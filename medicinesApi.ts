@@ -16,6 +16,7 @@ import { Brand, emptyMedicine, FIELD_LABELS, Medicine, Status, TEXT_FIELDS } fro
 import { SEED } from './seedData';
 import { EGYPTIAN_COMMERCIAL_PRODUCTS } from './egyptianDrugDatabase';
 import { CATALOG_DOC_ID, startLiveCatalogSync } from './liveCatalogSync';
+import { coalesceRequest } from './requestCoalescing';
 import {
   compactItemToFullRecord,
   dawayaRecordToMedicineMonograph,
@@ -268,7 +269,12 @@ export function findLocalMedicine(id: string): Medicine | null {
   return byName || null;
 }
 
-export async function fetchApproved(): Promise<Medicine[]> {
+export function fetchApproved(): Promise<Medicine[]> {
+  // Concurrent screens share one Firestore read of the approved catalogue.
+  return coalesceRequest('catalogue:medicines', 'approved', fetchApprovedOnce);
+}
+
+async function fetchApprovedOnce(): Promise<Medicine[]> {
   const out = new Map<string, Medicine>();
   ALL_LOCAL_MEDICINES.forEach((m) => out.set(m.id, m));
 
@@ -299,7 +305,11 @@ export async function fetchApproved(): Promise<Medicine[]> {
 const isPreviewable = (status: Status, nSources: number) =>
   (status === 'draft'|| status === 'pending_review') && nSources > 0;
 
-export async function fetchAll(): Promise<Medicine[]> {
+export function fetchAll(): Promise<Medicine[]> {
+  return coalesceRequest('catalogue:medicines', 'all', fetchAllOnce);
+}
+
+async function fetchAllOnce(): Promise<Medicine[]> {
   const out = new Map<string, Medicine>();
   ALL_LOCAL_MEDICINES.forEach((m) => out.set(m.id, m));
   if (!configured || !db) {
@@ -319,7 +329,13 @@ export async function fetchAll(): Promise<Medicine[]> {
   return Array.from(out.values()).sort((a, b) => a.id.localeCompare(b.id));
 }
 
-export async function fetchOne(id: string): Promise<Medicine | null> {
+export function fetchOne(id: string): Promise<Medicine | null> {
+  let key = String(id || '').toLowerCase().trim();
+  try { key = decodeURIComponent(key); } catch { /* malformed escape: key on the raw id */ }
+  return coalesceRequest('catalogue:medicine', key, () => fetchOneOnce(id));
+}
+
+async function fetchOneOnce(id: string): Promise<Medicine | null> {
   const clean = decodeURIComponent(id || '').toLowerCase().trim();
   if (!clean || clean === CATALOG_DOC_ID) return null;
 

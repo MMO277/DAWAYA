@@ -13,6 +13,7 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { db, configured } from './firebase';
+import { coalesceRequest } from './requestCoalescing';
 import {
   AdminAuditLogRecord,
   AuditActionType,
@@ -560,7 +561,13 @@ export async function fetchAdminAuditLogs(): Promise<AdminAuditLogRecord[]> {
 // ============================================================================
 // ADMIN CRUD OPERATIONS FOR PARTNERS (PUBLIC + PRIVATE SEPARATION)
 // ============================================================================
-export async function fetchAllPartnersForAdmin(): Promise<PartnerFullAdminRecord[]> {
+export function fetchAllPartnersForAdmin(): Promise<PartnerFullAdminRecord[]> {
+  // Admin scope only: this load also reads private partner records, so it
+  // must never share a promise with any public pharmacy-list load.
+  return coalesceRequest('pharmacy-list:admin-partners', 'all', fetchAllPartnersForAdminOnce);
+}
+
+async function fetchAllPartnersForAdminOnce(): Promise<PartnerFullAdminRecord[]> {
   if (configured && db) {
     try {
       const [pubSnap, privSnap, ordSnap] = await Promise.all([
@@ -1522,6 +1529,14 @@ function stripUndefinedDeep<T>(value: T): T {
 }
 
 export async function fetchAllPharmacyApplicationsForAdmin(): Promise<PharmacyRegistrationApplication[]> {
+  return coalesceRequest(
+    'pharmacy-list:admin-applications',
+    'all',
+    fetchAllPharmacyApplicationsForAdminOnce,
+  );
+}
+
+async function fetchAllPharmacyApplicationsForAdminOnce(): Promise<PharmacyRegistrationApplication[]> {
   if (configured && db) {
     try {
       const snap = await getDocs(collection(db, COL_PHARMACY_APPLICATIONS));

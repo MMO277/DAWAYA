@@ -5,6 +5,7 @@ import { loadFirebaseFirestore } from './firebaseClient';
 import { useLang } from './i18n';
 import { useAuth } from './authContext';
 import { APK_DIRECT_DOWNLOAD_URL } from './InstallPrompt';
+import { coalesceRequest } from './requestCoalescing';
 
 export interface AppVersionManifest {
  buildId: string;
@@ -90,9 +91,11 @@ export default function AppUpdateManager() {
 
  const checkServerManifest = async () => {
  try {
+ const data = await coalesceRequest('config:app-version', 'app-version.json', async () => {
  const res = await fetch('./app-version.json');
- if (!res.ok) return;
- const data: AppVersionManifest = await res.json();
+ return res.ok ? ((await res.json()) as AppVersionManifest) : null;
+ });
+ if (!data) return;
  if (!data || !data.buildId) return;
 
  const installedBuildId = localStorage.getItem(INSTALLED_BUILD_KEY);
