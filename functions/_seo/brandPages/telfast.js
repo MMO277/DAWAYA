@@ -120,36 +120,22 @@ export function brandGraph(editorial, family, canonical) {
   const origin = new URL(canonical).origin;
   const ORG_ID = `${origin}/#organization`;
   const SITE_ID = `${origin}/#website`;
-  const drugId = `${canonical}#drug`;
+  const medicineId = `${canonical}#medicine`;
   const webPageId = `${canonical}#webpage`;
 
-  const variants = family.own.map((item) => {
-    const props = [];
-    if (item.st) props.push({ '@type': 'PropertyValue', name: 'التركيز', value: item.st });
-    // No structured price (see medicine.js): visible text only, so Google
-    // does not read these Drug nodes as product listings.
-    const node = {
-      // Drug, not Product/Offer: information only, commerce closed.
-      '@type': 'Drug',
-      name: item.n,
-      additionalProperty: props.length ? props : undefined,
-    };
-    if (item.en) node.alternateName = item.en;
-    return node;
-  });
-
-  const drug = {
-    '@type': 'Drug',
-    '@id': drugId,
+  const medicine = {
+    // MedicalEntity, not Drug: Drug is a Product subtype in schema.org,
+    // so Google demands offers/review/aggregateRating for it. This page
+    // is information-only; prices stay visible text, never structured.
+    '@type': 'MedicalEntity',
+    '@id': medicineId,
     name: 'تلفاست',
     alternateName: 'Telfast',
-    nonProprietaryName: family.ingredient,
-    activeIngredient: family.ingredient,
-    manufacturer: { '@type': 'Organization', name: 'sanofi' },
     url: canonical,
-    description: editorial.intro && editorial.intro[0],
-    isPartOf: { '@id': SITE_ID },
-    hasVariant: variants,
+    description: [
+      family.ingredient ? `المادة الفعالة ${family.ingredient}` : '',
+      editorial.intro && editorial.intro[0],
+    ].filter(Boolean).join('. '),
   };
 
   const medicalPage = {
@@ -157,10 +143,10 @@ export function brandGraph(editorial, family, canonical) {
     '@id': webPageId,
     url: canonical,
     name: editorial.title,
-    description: editorial.description,
+    description: medicine.description,
     inLanguage: 'ar-EG',
     isPartOf: { '@id': SITE_ID },
-    about: { '@id': drugId },
+    about: { '@id': medicineId },
     publisher: { '@id': ORG_ID },
     specialty: 'PharmacySpecialty',
     audience: {
@@ -175,7 +161,7 @@ export function brandGraph(editorial, family, canonical) {
     { name: 'تلفاست', url: canonical },
   ]);
 
-  const nodes = [drug, medicalPage, crumbs];
+  const nodes = [medicine, medicalPage, crumbs];
 
   if (editorial.faq && editorial.faq.items && editorial.faq.items.length >= 2) {
     nodes.push({

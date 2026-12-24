@@ -174,14 +174,14 @@ export function medicineDescription(record) {
   return `${text} دواعي الاستعمال والتحذيرات.`;
 }
 
-function faqEntries(record) {
+function faqEntries(record, includePrice = true) {
   const name = displayName(record);
   const price = formatPrice(record.pr);
   const date = formatDate(record.upd);
   const ingredient = record.ing || (record.act || []).join(' + ');
   const entries = [];
 
-  if (price) {
+  if (price && includePrice) {
     entries.push({
       question: `كم سعر ${name} في مصر؟`,
       answer: `سعر ${name}${strengthLabel(record)} في السوق المصري ${price} جنيهًا مصريًا${
@@ -204,7 +204,7 @@ function faqEntries(record) {
   if (record.alt && record.alt.length) {
     const list = record.alt
       .slice(0, 4)
-      .map((alt) => `${alt.n}${alt.p ? ` (${formatPrice(alt.p)} ج.م)` : ''}`)
+      .map((alt) => `${alt.n}${includePrice && alt.p ? ` (${formatPrice(alt.p)} ج.م)` : ''}`)
       .join('، ');
     entries.push({
       question: `هل يوجد بديل لـ ${name} بنفس المادة الفعالة؟`,
@@ -222,58 +222,53 @@ function faqEntries(record) {
   return entries.slice(0, 4);
 }
 
+function structuredDescription(record) {
+  const name = displayName(record);
+  const ingredient = record.ing || (record.act || []).join(' + ');
+  const parts = [`معلومات دوائية عن ${name}`];
+  if (ingredient) parts.push(`المادة الفعالة ${ingredient}`);
+  if (record.st) parts.push(`التركيز ${record.st}`);
+  if (record.fmAr || record.fm) parts.push(`الشكل الدوائي ${record.fmAr || record.fm}`);
+  if (record.rtAr || record.rt) parts.push(`طريقة الاستخدام ${record.rtAr || record.rt}`);
+  if (record.ind) parts.push(record.ind);
+  if (record.warn) parts.push(`تحذير: ${record.warn}`);
+  return parts.join('. ');
+}
+
 export function medicineGraph(record, canonical) {
   const origin = new URL(canonical).origin;
   const ORG_ID = `${origin}/#organization`;
   const SITE_ID = `${origin}/#website`;
   const name = displayName(record);
-  const drugId = `${canonical}#drug`;
+  const medicineId = `${canonical}#medicine`;
   const webPageId = `${canonical}#webpage`;
-  const drug = {
-    // Drug only, never Product: Dawaya is an information platform, commerce
-    // is closed, and there is no verified availability/shipping/returns/
-    // rating data. Product+Offer markup made Google treat every medicine
-    // page as a merchant listing (Search Console 2026-12-20).
-    '@type': 'Drug',
-    '@id': drugId,
+  const medicine = {
+    // MedicalEntity, deliberately not Drug: in schema.org, Drug is a
+    // subtype of Product, so Google validates every Drug node as a product
+    // snippet and demands offers/review/aggregateRating even when the page
+    // is information-only and commerce is closed (Search Console
+    // 2026-12-24, all medicine pages). Dawaya does not sell the medicine
+    // and has no verified availability or ratings, so no Product-subtype
+    // node and no product properties (gtin/manufacturer/image/offers) or
+    // structured price may appear here. The recorded indicative price
+    // stays as visible page text and in the meta description only.
+    '@type': 'MedicalEntity',
+    '@id': medicineId,
     name,
     alternateName: record.en && record.en !== name ? record.en : undefined,
-    nonProprietaryName: record.ing || undefined,
-    activeIngredient: record.act && record.act.length ? record.act : undefined,
-    dosageForm: record.fmAr || record.fm || undefined,
-    administrationRoute: record.rtAr || record.rt || undefined,
     url: canonical,
-    image: `${origin}/og-image.png`,
-    description: record.ind || medicineDescription(record),
-    isPartOf: { '@id': SITE_ID },
-    isProprietary: true,
+    description: structuredDescription(record),
   };
-  if (record.mf) drug.manufacturer = { '@type': 'Organization', name: record.mf };
-  // GTIN only when the barcode itself is verified; an unverified or
-  // duplicated barcode must not be published as a global identifier.
-  if (record.bcVerified && record.bc && /^\d{8,14}$/.test(record.bc)) drug.gtin13 = record.bc;
-  if (record.st) {
-    drug.availableStrength = {
-      '@type': 'DrugStrength',
-      strengthUnit: record.st,
-      activeIngredient: record.ing || undefined,
-    };
-  }
-  if (record.warn) drug.warning = record.warn;
-  // No structured price at all: Dawaya does not sell this medicine, and a
-  // price PropertyValue was still being read as product data (Search
-  // Console product-snippet warnings on eg-4218/eg-9046, 2026-12-24).
-  // The indicative recorded price stays as visible page text only.
 
   const medicalPage = {
     '@type': 'MedicalWebPage',
     '@id': webPageId,
     url: canonical,
     name: medicineTitle(record),
-    description: medicineDescription(record),
+    description: structuredDescription(record),
     inLanguage: 'ar-EG',
     isPartOf: { '@id': SITE_ID },
-    about: { '@id': drugId },
+    about: { '@id': medicineId },
     publisher: { '@id': ORG_ID },
     specialty: 'PharmacySpecialty',
     audience: {
@@ -288,7 +283,7 @@ export function medicineGraph(record, canonical) {
   const modified = [record.upd, record.cupd].filter(Boolean).sort().pop();
   if (modified) medicalPage.dateModified = modified;
 
-  const nodes = [drug, medicalPage];
+  const nodes = [medicine, medicalPage];
   const crumbs = breadcrumb([
     { name: 'الرئيسية', url: `${origin}/` },
     { name: 'دليل الأدوية والأسعار', url: `${origin}/medicines` },
@@ -296,7 +291,8 @@ export function medicineGraph(record, canonical) {
   ]);
   nodes.push(crumbs);
 
-  const faq = faqEntries(record);
+  // Structured FAQ excludes price Q&A/prices: visible FAQ keeps them.
+  const faq = faqEntries(record, false);
   if (faq.length >= 2) {
     nodes.push({
       '@type': 'FAQPage',
