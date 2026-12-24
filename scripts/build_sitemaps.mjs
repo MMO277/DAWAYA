@@ -124,6 +124,17 @@ async function main() {
   if (!staticXml.includes(`<loc>${INDEX_URL}</loc>`)) {
     staticXml = staticXml.replace('</urlset>', `  <url>\n    <loc>${INDEX_URL}</loc>\n  </url>\n</urlset>`);
   }
+  // Index chunks (1,000 medicines each, see build_medicines_index.mjs) go in
+  // the sitemap too: Search Console did not know /medicines-index at all
+  // (2026-12-24), so advertise every chunk directly instead of relying on
+  // Google following hub links.
+  const chunkCount = Math.ceil(urls.length / 1000);
+  for (let page = 1; page <= chunkCount; page += 1) {
+    const chunkUrl = `${INDEX_URL}-${page}`;
+    if (!staticXml.includes(`<loc>${chunkUrl}</loc>`)) {
+      staticXml = staticXml.replace('</urlset>', `  <url>\n    <loc>${chunkUrl}</loc>\n  </url>\n</urlset>`);
+    }
+  }
   const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${ORIGIN}/sitemap.xml</loc></sitemap>\n  <sitemap><loc>${ORIGIN}/sitemap-medicines.xml</loc></sitemap>\n</sitemapindex>\n`;
   if (check) console.log('static sitemap and sitemap index checked');
   else {

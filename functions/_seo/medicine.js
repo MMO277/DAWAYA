@@ -229,9 +229,6 @@ export function medicineGraph(record, canonical) {
   const name = displayName(record);
   const drugId = `${canonical}#drug`;
   const webPageId = `${canonical}#webpage`;
-  const price = formatPrice(record.pr);
-  const date = formatDate(record.upd);
-
   const drug = {
     // Drug only, never Product: Dawaya is an information platform, commerce
     // is closed, and there is no verified availability/shipping/returns/
@@ -263,17 +260,10 @@ export function medicineGraph(record, canonical) {
     };
   }
   if (record.warn) drug.warning = record.warn;
-  if (price) {
-    // Indicative recorded price as a property, not an Offer: Dawaya does
-    // not sell this medicine and cannot truthfully state availability,
-    // shipping or returns.
-    drug.additionalProperty = [{
-      '@type': 'PropertyValue',
-      name: 'السعر الاسترشادي المسجل (جنيه مصري)',
-      value: price,
-      description: date ? `سعر السوق المصري كما سجلته دوايا في ${date}، وليس عرض بيع` : 'سعر استرشادي، وليس عرض بيع',
-    }];
-  }
+  // No structured price at all: Dawaya does not sell this medicine, and a
+  // price PropertyValue was still being read as product data (Search
+  // Console product-snippet warnings on eg-4218/eg-9046, 2026-12-24).
+  // The indicative recorded price stays as visible page text only.
 
   const medicalPage = {
     '@type': 'MedicalWebPage',
