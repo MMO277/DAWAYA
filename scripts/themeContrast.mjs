@@ -7,7 +7,7 @@
  * `color: rgb(13, 31, 56)`, so a stylesheet can only reach them through an
  * attribute substring selector. This script collects every literal the source
  * uses, works out whether it survives in each theme, and writes the mapping
- * block into styles.css. Every mapping points at a theme token, so the value
+ * block into design-system.css. Every mapping points at a theme token, so the value
  * that actually gets painted comes from the token layer in design-system.css,
  * not from here.
  *
@@ -32,7 +32,7 @@ const MIN = 4.5;          // WCAG AA, normal text
 const MID_BAND = [0.12, 0.50];  // literals this dark are meant as text on a light surface
 /* Literals that sit on the navy panels in light mode by design: darkening them
  * would hurt the panel. Verified against the rendered pages. */
-const SKIP_LIGHT = new Set(['#38bdf8']);
+const SKIP_LIGHT = new Set(['#38bdf8', '#a78bfa', '#94a3b8']);
 
 const toRGB = (hex) => {
   let h = hex.replace('#', '');
@@ -69,6 +69,26 @@ function family(rgb) {
   if (h < 290) return 'violet';
   return 'pink';
 }
+
+function saturation(rgb) {
+  const [r, g, b] = rgb.map((v) => v / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  const l = (max + min) / 2;
+  return d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+}
+
+/* A translucent black inset shadow darkens only the painted fill (solid or
+ * gradient) and leaves the text above it untouched. The alpha is chosen so
+ * the brightest saturated stop lands near 0.082 relative luminance: white,
+ * pale badge text and 0.85–0.94 opacity copy all clear WCAG AA on it. */
+function fillOverlayAlpha(rgb) {
+  const l = lum(rgb);
+  if (saturation(rgb) < 0.22 || l <= 0.082 || l > 0.48) return 0;
+  if (ratio([255, 255, 255], rgb) >= 7) return 0;
+  return Math.min(0.55, Math.max(0.22, 1 - (0.082 / l) ** (1 / 2.2)));
+}
+const overlayRule = (selector, alpha) =>
+  `${selector} { box-shadow: inset 0 0 0 999px rgba(0, 0, 0, ${alpha.toFixed(2)}) !important; }`;
 
 /* one token per (theme role, family). Both themes define the same names, so a
  * mapping never has to know which theme is active. */
@@ -107,7 +127,7 @@ function sourceFiles(dir, acc = []) {
 
 const textLiterals = new Map();     // hex -> count
 const surfaceLiterals = new Map();  // hex -> count
-const gradientLiterals = new Map(); // normalised gradient head -> {hexes, count}
+const gradientLiterals = new Map(); // exact gradient -> {head, stops, count}
 
 for (const file of sourceFiles(ROOT)) {
   const src = readFileSync(file, 'utf8');
@@ -119,14 +139,20 @@ for (const file of sourceFiles(ROOT)) {
     const hex = m[1].toLowerCase();
     surfaceLiterals.set(hex, (surfaceLiterals.get(hex) || 0) + 1);
   }
-  for (const m of src.matchAll(/linear-gradient\(([^'"]*#[0-9a-fA-F]{3,8}[^'"]*)/g)) {
-    const body = m[1].trim();
-    if (body.includes('var(')) continue; // runtime-resolved gradient: no stable attribute to match
-    const hexes = [...body.matchAll(/#[0-9a-fA-F]{3,8}/g)].map((x) => x[0].toLowerCase());
-    const head = body.slice(0, body.search(/#[0-9a-fA-F]{3,8}/)).trim();
-    const key = head;
-    const prev = gradientLiterals.get(key) || { hexes: new Set(), count: 0 };
-    hexes.forEach((h) => prev.hexes.add(h));
+  for (const m of src.matchAll(/linear-gradient\(([^'"]*(?:#[0-9a-fA-F]{3,8}|rgba?\()[^'"]*)/g)) {
+    const body = m[1].trim().replace(/\)$/, '');
+    if (body.includes('var(') || body.includes('${')) continue; // runtime-resolved gradient
+    const stops = [];
+    for (const stop of body.matchAll(/(#[0-9a-fA-F]{3,8}|rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+(?:\s*,\s*[\d.]+)?\s*\))(\s+\d+(?:\.\d+)?%)?/g)) {
+      const raw = stop[1].toLowerCase();
+      const rgb = raw.startsWith('#') ? toRGB(raw) : raw.match(/\d+/g).slice(0, 3).map(Number);
+      const alpha = raw.startsWith('rgba') ? Number(raw.match(/[\d.]+(?=\s*\))/)?.[0] ?? 1) : 1;
+      stops.push({ rgb, alpha, pct: (stop[2] || '').trim() });
+    }
+    if (!stops.length) continue;
+    const head = body.slice(0, body.search(/#[0-9a-fA-F]{3,8}|rgba?\(/)).trim().replace(/,$/, '');
+    const key = `${head}|${stops.map((x) => `${x.rgb.join(',')}:${x.alpha}:${x.pct}`).join('|')}`;
+    const prev = gradientLiterals.get(key) || { head, stops, count: 0 };
     prev.count++;
     gradientLiterals.set(key, prev);
   }
@@ -134,6 +160,7 @@ for (const file of sourceFiles(ROOT)) {
 
 const darkLines = [];
 const lightLines = [];
+const fillLines = [];
 
 // ---- text literals -------------------------------------------------------
 for (const [hex, count] of [...textLiterals].sort()) {
@@ -142,7 +169,7 @@ for (const [hex, count] of [...textLiterals].sort()) {
   const fam = family(rgb);
   const darkFails = DARK_SURFACES.some((s) => ratio(rgb, toRGB(s)) < MIN);
   const lightFails = LIGHT_SURFACES.some((s) => ratio(rgb, toRGB(s)) < MIN);
-  const sel = `[style*="color: ${css(rgb)}"]`;
+  const sel = `:is([style^="color: ${css(rgb)}"], [style*="; color: ${css(rgb)}"])`;
   const darkToken = fam === 'neutral' && l < 0.10 ? 'var(--ds-ink)' : TEXT_TOKEN[fam];
   if (darkFails && l < 0.60) {
     // a colour that is too dark (or too dull) on a dark surface: repaint it in dark mode
@@ -158,6 +185,11 @@ for (const [hex, count] of [...textLiterals].sort()) {
 for (const [hex] of [...surfaceLiterals].sort()) {
   const rgb = toRGB(hex);
   const l = lum(rgb);
+  const alpha = fillOverlayAlpha(rgb);
+  if (alpha) {
+    fillLines.push(overlayRule(`[style*="background: ${css(rgb)}"]`, alpha));
+    fillLines.push(overlayRule(`[style*="background-color: ${css(rgb)}"]`, alpha));
+  }
   if (l < 0.35) continue; // already a dark surface
   const fam = family(rgb);
   const neutralLight = fam === 'neutral' && l > 0.85;
@@ -165,15 +197,22 @@ for (const [hex] of [...surfaceLiterals].sort()) {
   darkLines.push(`[data-theme="dark"] [style*="background: ${css(rgb)}"],\n[data-theme="dark"] [style*="background-color: ${css(rgb)}"] { background-color: ${token} !important; }`);
 }
 
-// ---- light gradients -----------------------------------------------------
-for (const [head, { hexes }] of [...gradientLiterals].sort()) {
-  const stops = [...hexes].map(toRGB);
-  const avg = stops.reduce((a, s) => [a[0] + s[0] / stops.length, a[1] + s[1] / stops.length, a[2] + s[2] / stops.length], [0, 0, 0]);
-  if (lum(avg) < 0.45) continue; // a dark gradient already
-  const fam = family(avg);
-  const first = [...hexes][0];
-  const token = SURFACE_TOKEN[fam];
-  darkLines.push(`[data-theme="dark"] [style*="${head.replace(/"/g, '')} ${css(toRGB(first))}"] { background-image: none !important; background-color: ${token} !important; }`);
+// ---- gradients -----------------------------------------------------------
+for (const { head, stops } of [...gradientLiterals.values()].sort((a, b) =>
+  `${a.head}${a.stops.map((x) => x.rgb.join(','))}`.localeCompare(`${b.head}${b.stops.map((x) => x.rgb.join(','))}`))) {
+  const serialised = stops.map(({ rgb, alpha, pct }) =>
+    `${alpha < 1 ? `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})` : css(rgb)}${pct ? ` ${pct}` : ''}`).join(', ');
+  const selector = `[style*="linear-gradient(${head ? `${head}, ` : ''}${serialised})"]`;
+  if (stops.every(({ rgb }) => lum(rgb) > 0.32)) {
+    // A light panel written for dark text: in dark mode the text flips light,
+    // so the panel must become a dark tint of the same family.
+    const avg = stops.reduce((a, { rgb }) => [a[0] + rgb[0] / stops.length, a[1] + rgb[1] / stops.length, a[2] + rgb[2] / stops.length], [0, 0, 0]);
+    darkLines.push(`[data-theme="dark"] ${selector} { background-image: none !important; background-color: ${SURFACE_TOKEN[family(avg)]} !important; }`);
+    continue;
+  }
+  const alpha = Math.max(...stops.map(({ rgb, alpha: stopAlpha }) =>
+    stopAlpha >= 0.85 ? fillOverlayAlpha(rgb) : 0));
+  if (alpha) fillLines.push(overlayRule(selector, alpha));
 }
 
 const block = [
@@ -187,6 +226,10 @@ const block = [
   ``,
   `/* Dark mode: light surfaces (and light gradients) become dark surfaces. */`,
   ...darkLines.filter((l) => !l.includes('"color:')),
+  ``,
+  `/* Both themes: saturated fills carrying white/pale text are darkened in
+     place (inset shadow over the fill, under the text) until AA passes. */`,
+  ...fillLines,
   END,
 ].join('\n');
 
@@ -209,4 +252,4 @@ if (existing === null) {
   process.exit(1);
 }
 writeFileSync(stylesPath, styles.replace(existing, block));
-console.log(`themeContrast: wrote ${lightLines.length} light and ${darkLines.length} dark mappings`);
+console.log(`themeContrast: wrote ${lightLines.length} light, ${darkLines.length} dark and ${fillLines.length} fill mappings`);

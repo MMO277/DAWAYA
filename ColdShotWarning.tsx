@@ -210,7 +210,7 @@ export default function ColdShotWarning() {
  type="button"
  role="tab"
  aria-selected={active}
- className={`cold-shot-tab-btn${active ? 'active': ''}`}
+ className={`cold-shot-tab-btn${active ? ' active': ''}`}
  onClick={() => setActiveCompId(comp.id)}
  >
  <span className="cold-tab-num">{idx + 1}</span>
