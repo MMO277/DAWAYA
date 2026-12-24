@@ -70,17 +70,20 @@ const NON_MEDICAL = new Set([
 // Home/generic public routes stay short (5m fresh, 1h stale-while-revalidate)
 // so a deploy or copy fix reaches the edge quickly. Medicine and
 // medicines-index pages are public, deterministic and identical for every
-// visitor (no auth, no personalisation), so they get 1h fresh at the edge
-// with a 1d stale-while-revalidate window: crawlers and repeat browsing are
-// absorbed by the edge while the first stale hit revalidates in the
-// background. stale-if-error is capped at 1d so a medicine correction is
-// never masked for longer than that even if the origin is failing.
+// visitor (no auth, no personalisation), but they use the same short fresh
+// window: a 1h fresh + 1d stale window let some Cloudflare data centres keep
+// serving the pre-deploy Drug JSON-LD after the MedicalEntity publish
+// (2026-12-24), so Google's live test still saw #drug. Crawlers and repeat
+// browsing are still absorbed by the edge, and the first stale hit
+// revalidates in the background. stale-if-error is capped at 1d so a
+// medicine correction is never masked for longer than that even if the
+// origin is failing.
 // Private routes, partner profiles, 404s and shard-unavailable fallbacks
 // keep their explicit private/no-store overrides below and are never stored.
 const PUBLIC_HTML_CACHE_CONTROL =
   'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400';
 const MEDICINE_HTML_CACHE_CONTROL =
-  'public, max-age=0, must-revalidate, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400';
+  'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400';
 
 const HTML_HEADERS = {
   'content-type': 'text/html; charset=utf-8',
@@ -445,15 +448,24 @@ async function handleRequest(context) {
  *    stale-while-revalidate (serve stale, refresh in the background), then
  *    a synchronous origin fetch with stale-if-error as the only fallback.
  *    A deploy or medicine correction therefore reaches the edge within
- *    s-maxage (5m home/list, 1h medicine), never a day later.
- *  - The cache key is the full URL minus tracking parameters, so preview
- *    and production hosts never share an entry and a query that could
- *    change the page still gets its own entry.
+ *    s-maxage (5m), never a day later.
+ *  - The cache key is versioned and carries the full URL minus tracking
+ *    parameters, so preview and production hosts never share an entry, a
+ *    query that could change the page still gets its own entry, and bumping
+ *    EDGE_CACHE_VERSION orphans every pre-deploy Cache API entry in every
+ *    data centre at once. The CDN copy in front of the Function is not
+ *    keyed by this version, so a schema/copy deploy still needs a zone
+ *    purge (by prefix/tag) or the short s-maxage above to expire.
+ *  - Responses carry Cache-Tag so a future deploy can purge just the HTML
+ *    (dawaya-html) or just medicine pages (dawaya-medicine) by tag.
  *  - Any Cache API failure fails open to the origin.
  * The x-dawaya-edge-cache / Age response headers make hit behaviour
  * measurable from outside (before/after capacity checks).
  */
 const EDGE_CACHED_AT = 'x-dawaya-cached-at';
+// Bump on any deploy that changes SSR HTML/schema for edge-cached routes:
+// entries stored under the old version are never matched again.
+const EDGE_CACHE_VERSION = '2026-12-24-medicalentity-v2';
 const TRACKING_PARAMS = ['fbclid', 'gclid', 'msclkid'];
 
 function isEdgeCacheablePath(path) {
@@ -481,22 +493,33 @@ function isStorableResponse(response) {
   return (response.headers.get('content-type') || '').includes('text/html');
 }
 
-function edgeCacheKey(url) {
-  const key = new URL(url.href);
-  key.hash = '';
-  for (const name of [...key.searchParams.keys()]) {
+function canonicalFetchUrl(url) {
+  const fetchUrl = new URL(url.href);
+  fetchUrl.hash = '';
+  for (const name of [...fetchUrl.searchParams.keys()]) {
     if (name.startsWith('utm_') || TRACKING_PARAMS.includes(name)) {
-      key.searchParams.delete(name);
+      fetchUrl.searchParams.delete(name);
     }
   }
-  key.searchParams.sort();
+  fetchUrl.searchParams.sort();
+  return fetchUrl;
+}
+
+function edgeCacheKey(url) {
+  const key = canonicalFetchUrl(url);
+  key.pathname = `/__dawaya-edge-cache/${EDGE_CACHE_VERSION}${key.pathname}`;
   return key.href;
 }
 
-function withEdgeCacheHeader(response, value, ageSeconds) {
+function withEdgeCacheHeader(response, value, ageSeconds, path) {
   const out = new Response(response.body, response);
   out.headers.delete(EDGE_CACHED_AT);
   out.headers.set('x-dawaya-edge-cache', value);
+  const tags = ['dawaya-html'];
+  if (/^\/medicine\/[^/]+$/.test(path || '') || /^\/medicines-index(?:-\d+)?$/.test(path || '')) {
+    tags.push('dawaya-medicine');
+  }
+  out.headers.set('cache-tag', tags.join(','));
   if (ageSeconds != null) out.headers.set('age', String(Math.max(0, Math.floor(ageSeconds))));
   return out;
 }
@@ -517,7 +540,7 @@ export async function onRequest(context) {
     return handleRequest(context);
   }
   if (bypass) {
-    return withEdgeCacheHeader(await handleRequest(context), 'BYPASS');
+    return withEdgeCacheHeader(await handleRequest(context), 'BYPASS', null, path);
   }
 
   const cache = caches.default;
@@ -535,7 +558,7 @@ export async function onRequest(context) {
     await cache.put(key, stored);
   };
   const revalidate = async () => {
-    const fresh = await handleRequest({ ...context, request: new Request(key) });
+    const fresh = await handleRequest({ ...context, request: new Request(canonicalFetchUrl(url).href) });
     if (isStorableResponse(fresh)) await store(fresh);
     else await cache.delete(key);
   };
@@ -558,11 +581,11 @@ export async function onRequest(context) {
     if (Number.isFinite(storedAt) && storedAt > 0 && freshSeconds > 0) {
       cachedAgeSeconds = (Date.now() - storedAt) / 1000;
       if (cachedAgeSeconds <= freshSeconds) {
-        return withEdgeCacheHeader(cached, 'HIT', cachedAgeSeconds);
+        return withEdgeCacheHeader(cached, 'HIT', cachedAgeSeconds, path);
       }
       if (cachedAgeSeconds <= freshSeconds + swrSeconds) {
         waitUntil(revalidate());
-        return withEdgeCacheHeader(cached, 'STALE', cachedAgeSeconds);
+        return withEdgeCacheHeader(cached, 'STALE', cachedAgeSeconds, path);
       }
     } else {
       // Unknown age or freshness: never serve it, replace it below.
@@ -575,12 +598,12 @@ export async function onRequest(context) {
     response = await handleRequest(context);
   } catch (error) {
     if (cached && cachedAgeSeconds <= staleIfErrorSeconds) {
-      return withEdgeCacheHeader(cached, 'STALE-ERROR', cachedAgeSeconds);
+      return withEdgeCacheHeader(cached, 'STALE-ERROR', cachedAgeSeconds, path);
     }
     throw error;
   }
   if (response.status >= 500 && cached && cachedAgeSeconds <= staleIfErrorSeconds) {
-    return withEdgeCacheHeader(cached, 'STALE-ERROR', cachedAgeSeconds);
+    return withEdgeCacheHeader(cached, 'STALE-ERROR', cachedAgeSeconds, path);
   }
   if (isStorableResponse(response)) {
     waitUntil(store(response));
@@ -589,5 +612,5 @@ export async function onRequest(context) {
     // drop the stored copy so it cannot be served stale later.
     waitUntil(cache.delete(key));
   }
-  return withEdgeCacheHeader(response, 'MISS');
+  return withEdgeCacheHeader(response, 'MISS', null, path);
 }

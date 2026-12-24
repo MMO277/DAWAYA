@@ -180,7 +180,7 @@ check('cache headers: data 1d+SWR7d, HTML revalidates, public SSR s-maxage/SWR',
   assert(headers.includes('/boot.js\n  Cache-Control: public, max-age=0, must-revalidate'));
   const fn = read('functions/[[path]].js');
   assert(fn.includes("'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'"));
-  assert(fn.includes("'public, max-age=0, must-revalidate, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400'"));
+  assert(fn.includes("'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'"));
   assert(fn.includes("'private, no-store'"), 'private routes stay no-store');
 });
 

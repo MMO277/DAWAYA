@@ -10,7 +10,7 @@ test('HTML that names hashed chunks revalidates in browser; only shared edge sta
   // Browsers keep max-age=0 + must-revalidate; public SSR gets an edge
   // (s-maxage) freshness window with SWR, medicine pages a longer one.
   assert.ok(fn.includes("'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'"));
-  assert.ok(fn.includes("'public, max-age=0, must-revalidate, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400'"));
+  assert.ok(fn.includes("'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'"));
   assert.ok(fn.includes("'private, no-store'"), 'private routes stay no-store');
   const headers = read('public/_headers');
   for (const route of ['/', '/index.html']) {
