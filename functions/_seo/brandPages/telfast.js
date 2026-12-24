@@ -124,17 +124,10 @@ export function brandGraph(editorial, family, canonical) {
   const webPageId = `${canonical}#webpage`;
 
   const variants = family.own.map((item) => {
-    const price = formatPrice(item.p);
     const props = [];
     if (item.st) props.push({ '@type': 'PropertyValue', name: 'التركيز', value: item.st });
-    if (price) props.push({
-      '@type': 'PropertyValue',
-      name: 'السعر الاسترشادي المسجل (جنيه مصري)',
-      value: price,
-      description: item.upd
-        ? `سعر السوق المصري كما سجلته دوايا في ${formatDate(item.upd)}، وليس عرض بيع`
-        : 'سعر استرشادي، وليس عرض بيع',
-    });
+    // No structured price (see medicine.js): visible text only, so Google
+    // does not read these Drug nodes as product listings.
     const node = {
       // Drug, not Product/Offer: information only, commerce closed.
       '@type': 'Drug',
