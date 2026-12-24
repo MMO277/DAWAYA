@@ -16,19 +16,16 @@
  * Usage: node scripts/build_sitemaps.mjs [--check]
  */
 import { readFile, writeFile, readdir } from 'node:fs/promises';
-import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SSR_DIR = path.join(ROOT, 'public', 'data', 'ssr');
 const MEDICINES_SITEMAP = path.join(ROOT, 'public', 'sitemap-medicines.xml');
 const STATIC_SITEMAP = path.join(ROOT, 'public', 'sitemap.xml');
+const SITEMAP_INDEX = path.join(ROOT, 'public', 'sitemap-index.xml');
 const ORIGIN = 'https://dawaya.online';
 const INDEX_URL = `${ORIGIN}/medicines-index`;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-
-/** The one URL this change adds to the static sitemap. */
-const INDEX_LAST_MOD = new Date().toISOString().slice(0, 10);
 
 /**
  * URLs that answer 301 and must not be advertised in a sitemap. Right now these
@@ -113,34 +110,27 @@ async function main() {
     console.log('wrote public/sitemap-medicines.xml');
   }
 
-  // Static sitemap: add real lastmod for /seo/* pages from git history of
-  // their files (download page changed in this batch, so today), and refresh
-  // routes whose content changed in this batch. No blanket fake dates.
+  // Static sitemap: preserve recorded lastmod values. A build/deploy is not
+  // a content change; bumping every date on each publish teaches Google to
+  // ignore lastmod. New routes are added without a date until a real content
+  // change is recorded for them.
   let staticXml = await readFile(STATIC_SITEMAP, 'utf8');
   staticXml = staticXml.replace(/\/partners and \/specialty-clinics are absent because they are duplicates of \/pharmacies and \/clinics and carry a canonical pointing there\./, '/partners and /specialty-clinics are absent because they 301 to /pharmacies and /clinics.');
-  const today = new Date().toISOString().slice(0, 10);
-  const refresh = new Map([['/', today], ['/medicines', today], ['/diabetes-clinic', today], ['/clinics', today]]);
-  staticXml = staticXml.replace(/<url>\s*<loc>https:\/\/dawaya\.online([^<]*)<\/loc>(?:\s*<lastmod>[^<]*<\/lastmod>)?\s*<\/url>/g, (whole, route) => {
-    let date = refresh.get(route);
-    if (!date && route.startsWith('/seo/')) {
-      if (route === '/seo/download-apk/') date = today;
-      else {
-        try { date = execFileSync('git', ['log', '-1', '--format=%cs', '--', `public${route}index.html`], { cwd: ROOT, encoding: 'utf8' }).trim(); } catch { date = ''; }
-      }
-    }
-    if (!date) return whole;
-    return `  <url>\n    <loc>${ORIGIN}${route}</loc>\n    <lastmod>${date}</lastmod>\n  </url>`;
-  });
   for (const route of ['/about', '/contact', '/privacy', '/terms', '/sources', '/report-error']) {
     if (!staticXml.includes(`<loc>${ORIGIN}${route}</loc>`)) {
-      staticXml = staticXml.replace('</urlset>', `  <url>\n    <loc>${ORIGIN}${route}</loc>\n    <lastmod>${today}</lastmod>\n  </url>\n</urlset>`);
+      staticXml = staticXml.replace('</urlset>', `  <url>\n    <loc>${ORIGIN}${route}</loc>\n  </url>\n</urlset>`);
     }
   }
   if (!staticXml.includes(`<loc>${INDEX_URL}</loc>`)) {
-    staticXml = staticXml.replace('</urlset>', `  <url>\n    <loc>${INDEX_URL}</loc>\n    <lastmod>${INDEX_LAST_MOD}</lastmod>\n  </url>\n</urlset>`);
+    staticXml = staticXml.replace('</urlset>', `  <url>\n    <loc>${INDEX_URL}</loc>\n  </url>\n</urlset>`);
   }
-  if (check) console.log('static sitemap checked');
-  else { await writeFile(STATIC_SITEMAP, staticXml, 'utf8'); console.log('wrote public/sitemap.xml'); }
+  const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${ORIGIN}/sitemap.xml</loc></sitemap>\n  <sitemap><loc>${ORIGIN}/sitemap-medicines.xml</loc></sitemap>\n</sitemapindex>\n`;
+  if (check) console.log('static sitemap and sitemap index checked');
+  else {
+    await writeFile(STATIC_SITEMAP, staticXml, 'utf8');
+    await writeFile(SITEMAP_INDEX, sitemapIndex, 'utf8');
+    console.log('wrote public/sitemap.xml and public/sitemap-index.xml');
+  }
 }
 
 main().catch((error) => {
