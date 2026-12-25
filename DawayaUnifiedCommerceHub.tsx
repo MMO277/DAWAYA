@@ -1,6 +1,6 @@
 import { glyphName } from './medicalGlyph';
 import Icon from './Icon';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from './authContext';
 import SmartChoiceSelect from './SmartChoiceSelect';
@@ -31,6 +31,7 @@ import {
  splitOrdersByArchive,
  summarizeOrderLines,
  customerDecisionOrder,
+ patientCancelOrder,
  reportOrderNotReceived,
  fetchPaymentInstructions,
  reportPaymentSent,
@@ -61,6 +62,8 @@ const STATUS_BADGE: Record<string, { label: string; bg: string; color: string }>
  partial_return: { label: 'تم التسليم مع مرتجع للرف', bg: '#F3E8FF', color: '#6B21A8'},
  returned: { label: 'مرتجع بالكامل للرف', bg: '#FFE4E6', color: '#9F1239'},
  cancelled: { label: 'ملغي', bg: '#E2E8F0', color: '#334155'},
+ seen: { label: 'الصيدلية شافت الطلب — بانتظار التأكيد', bg: '#FEF3C7', color: '#92400E'},
+ expired: { label: 'انتهى — الصيدلية ما ردتش في المعاد', bg: '#E2E8F0', color: '#334155'},
 };
 
 function calcDistanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -114,6 +117,9 @@ export default function DawayaUnifiedCommerceHub() {
  }
  });
  const [submittingOrder, setSubmittingOrder] = useState(false);
+ // One idempotency key per checkout signature: a retry after a lost
+ // response returns the same server order instead of a duplicate.
+ const checkoutKeyRef = useRef<{ signature: string; key: string } | null>(null);
  const [checkoutHint, setCheckoutHint] = useState('');
  const [orderError, setOrderError] = useState('');
  const [rxBudgetEgp, setRxBudgetEgp] = useState('250');
@@ -520,7 +526,20 @@ export default function DawayaUnifiedCommerceHub() {
  // any discount) is exactly what the server returns. A rejected promo
  // or unapproved pharmacy fails here with the server's reason and no
  // order is shown as sent.
- let serverOrder: DawayaCommerceOrder;
+ let serverOrder: DawayaCommerceOrder & { contactSaved?: boolean };
+ const checkoutSignature = JSON.stringify({
+ pharmacyId: selectedPh.id,
+ items: cartSummary.rows.map((r) => [r.medId, r.unit, r.qty]),
+ custom: customCart.map((c) => [c.name, c.qty]),
+ paymentMethod: chosenPaymentMethod,
+ phone: contact.phone, address: contact.address,
+ });
+ if (!checkoutKeyRef.current || checkoutKeyRef.current.signature !== checkoutSignature) {
+ checkoutKeyRef.current = {
+ signature: checkoutSignature,
+ key: `checkout-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`,
+ };
+ }
  try {
  serverOrder = await submitCommerceOrder({
  pharmacyId: selectedPh.id,
@@ -529,6 +548,8 @@ export default function DawayaUnifiedCommerceHub() {
  paymentMethod: chosenPaymentMethod,
  promoCode: cartSummary.promo?.code || appliedCode || undefined,
  patientName,
+ contact: { phone: contact.phone, address: contact.address },
+ idempotencyKey: checkoutKeyRef.current.key,
  });
  } catch (e) {
  setSubmittingOrder(false);
@@ -546,13 +567,16 @@ export default function DawayaUnifiedCommerceHub() {
  };
  // Order first, contact second: the rules bind the contact document to
  // a real order owned by this patient.
- let contactSaved = false;
+ let contactSaved = serverOrder.contactSaved === true;
+ if (!contactSaved) {
  try {
  await saveOrderContact(newOrderId, contact);
  contactSaved = true;
  } catch {
  contactSaved = false;
  }
+ }
+ checkoutKeyRef.current = null;
  if (user?.uid) {
  void saveCustomerDeliveryToAccount(user.uid, contact.phone, contact.address);
  }
@@ -1820,16 +1844,24 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  type="button"
  onClick={() => {
  if (!window.confirm('متأكد إنك عايز تلغي الطلب؟')) return;
+ if (flowBusyOrderIds.has(ord.id)) return;
+ setFlowBusyOrderIds((prev) => new Set(prev).add(ord.id));
+ void patientCancelOrder(ord.id)
+ .then((result) => {
+ if (result.ok && result.status === 'cancelled') {
  const now = Date.now();
  updateState((prev) => ({
  ...prev,
  orders: prev.orders.map((o) =>
- o.id === ord.id && o.status === 'pending'
- ? { ...o, status: 'cancelled', cancelledAt: now, cancelledBy: 'patient', updatedAt: now }
+ o.id === ord.id
+ ? { ...o, status: 'cancelled' as const, cancelledAt: now, cancelledBy: 'patient', updatedAt: now }
  : o
  ),
  }));
- notify('تم إلغاء الطلب');
+ }
+ notify(result.message);
+ })
+ .finally(() => setFlowBusyOrderIds((prev) => { const next = new Set(prev); next.delete(ord.id); return next; }));
  }}
  style={{ background: '#FFFFFF', color: '#B91C1C', border: '1.5px solid #FCA5A5', borderRadius: '10px', padding: '9px 16px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer'}}
  >

@@ -334,3 +334,104 @@ export function prescriptionVerifyViaTrustedWorker(args: {
     baseUrl: args.baseUrl, fetchFn: args.fetchFn,
   });
 }
+
+/* ---------- fake-order policy endpoints ---------- */
+
+/** Patient cancel by stage (free pre-preparation; request after). */
+export function patientCancelViaTrustedWorker(args: {
+  orderId: string; idToken: string; reason?: string;
+  baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<TrustedOrderFlowResult> {
+  return postOrderFlow({
+    path: `/api/orders/${encodeURIComponent(args.orderId)}/cancel`,
+    idToken: args.idToken,
+    body: args.reason ? { reason: String(args.reason).slice(0, 300) } : {},
+    baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}
+
+/** Pharmacy decides a post-preparation cancellation request. */
+export function cancellationDecisionViaTrustedWorker(args: {
+  orderId: string; idToken: string; decision: 'approve' | 'decline'; reason?: string;
+  baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<TrustedOrderFlowResult> {
+  return postOrderFlow({
+    path: `/api/pharmacy/orders/${encodeURIComponent(args.orderId)}/cancellation-decision`,
+    idToken: args.idToken,
+    body: { decision: args.decision, ...(args.reason ? { reason: String(args.reason).slice(0, 300) } : {}) },
+    baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}
+
+/** Patient edits phone/address before dispatch (frozen after). */
+export function addressEditViaTrustedWorker(args: {
+  orderId: string; idToken: string;
+  contact: { phone: string; address: string; gps?: string };
+  baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<TrustedOrderFlowResult> {
+  return postOrderFlow({
+    path: `/api/orders/${encodeURIComponent(args.orderId)}/address`,
+    idToken: args.idToken,
+    body: {
+      phone: args.contact.phone, address: args.contact.address,
+      ...(args.contact.gps ? { gps: args.contact.gps } : {}),
+    },
+    baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}
+
+/** Assigned pharmacy/courier records structured failed delivery. */
+export function failedDeliveryViaTrustedWorker(args: {
+  orderId: string; idToken: string; reasonCode: string;
+  action: 'retry' | 'return'; note?: string;
+  callAttempts?: number; waitedMinutes?: number;
+  baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<TrustedOrderFlowResult> {
+  return postOrderFlow({
+    path: `/api/pharmacy/orders/${encodeURIComponent(args.orderId)}/failed-delivery`,
+    idToken: args.idToken,
+    body: {
+      reasonCode: args.reasonCode, action: args.action,
+      ...(args.note ? { note: String(args.note).slice(0, 300) } : {}),
+      ...(args.callAttempts !== undefined ? { callAttempts: args.callAttempts } : {}),
+      ...(args.waitedMinutes !== undefined ? { waitedMinutes: args.waitedMinutes } : {}),
+    },
+    baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}
+
+/** Patient disputes a failed delivery (points held pending review). */
+export function disputeDeliveryViaTrustedWorker(args: {
+  orderId: string; idToken: string; note: string;
+  baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<TrustedOrderFlowResult> {
+  return postOrderFlow({
+    path: `/api/orders/${encodeURIComponent(args.orderId)}/dispute-delivery`,
+    idToken: args.idToken, body: { note: String(args.note || '').slice(0, 500) },
+    baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}
+
+/** Lazy expiry of an unanswered pending order. */
+export function expirePendingViaTrustedWorker(args: {
+  orderId: string; idToken: string;
+  baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<TrustedOrderFlowResult> {
+  return postOrderFlow({
+    path: `/api/orders/${encodeURIComponent(args.orderId)}/expire-pending`,
+    idToken: args.idToken, body: {},
+    baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}
+
+/** Pharmacy confirms it manually refunded a prepaid transfer. */
+export function refundConfirmViaTrustedWorker(args: {
+  orderId: string; idToken: string;
+  baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<TrustedOrderFlowResult> {
+  return postOrderFlow({
+    path: `/api/pharmacy/orders/${encodeURIComponent(args.orderId)}/refund-confirm`,
+    idToken: args.idToken, body: {},
+    baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}

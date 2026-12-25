@@ -8,6 +8,23 @@
  *   POST /api/orders/:orderId/payment-instructions {} (patient; identifier reveal)
  *   POST /api/orders/:orderId/payment-sent         { reference? } (patient)
  *   POST /api/orders/:orderId/payment-confirm      {} (assigned pharmacy/courier)
+ *   POST /api/orders/:orderId/cancel               { reason? } (patient, by stage)
+ *   POST /api/pharmacy/orders/:orderId/cancellation-decision { decision, reason? }
+ *   POST /api/orders/:orderId/address              { phone, address, gps? } (patient, pre-dispatch)
+ *   POST /api/pharmacy/orders/:orderId/failed-delivery { reasonCode, action, evidence… }
+ *   POST /api/orders/:orderId/dispute-delivery     { note } (patient; holds points)
+ *   POST /api/orders/:orderId/expire-pending       {} (patient/pharmacy; lazy expiry)
+ *   POST /api/pharmacy/orders/:orderId/refund-confirm {} (pharmacy confirms manual refund)
+ *
+ * Fake-order policy lives in _fakeOrderPolicy.js (pure): cancel/address
+ * rules by stage, structured failed-delivery reasons with fault +
+ * evidence, trust points/levels (warning → restricted → prepay →
+ * manual review; suspension is manual-only), delivery-fee
+ * responsibility and refund states. Trust records
+ * (commercePatientTrust/{uid}) and review tasks
+ * (commerceTrustReviews/{orderId}) are server-only and are written in
+ * the same atomic commit as the order patch; they never contain
+ * chat or prescription content.
  *
  * Same trust model as the trusted accept endpoint: fail-closed env
  * allow-list (FIREBASE_PROJECT_ID must be a known Dawaya project AND match
@@ -29,6 +46,13 @@
  * deducted or charged at accept time; approving deducts them here,
  * declining/cancelling restores only the available lines that were.
  */
+import {
+  cancelPolicyForStatus, addressEditPolicyForStatus, isPendingExpired,
+  validateDeliveryContact, validateFailedDeliveryInput,
+  deliveryFeeResponsibility, refundStateFor, emptyTrust, applyTrustEvent,
+  effectiveTrust, DISPUTE_WINDOW_MS,
+} from './_fakeOrderPolicy.js';
+
 export const ALLOWED_PROJECTS = new Set(['dawaya-staging-962ea', 'dawaya-343f8']);
 const ALLOWED_ORIGINS = new Set([
   'https://dawaya.online', 'https://www.dawaya.online', 'https://dawaya.pages.dev',
@@ -247,6 +271,29 @@ export function validateCourierReturnBody(body) {
   return { reason, lines };
 }
 
+/* ---------- fake-order policy bodies ---------- */
+const optionalReason = (body, field = 'reason') => {
+  strictBody(body, [field]);
+  return { [field]: String(body[field] ?? '').trim().slice(0, 300) };
+};
+export const validatePatientCancelBody = (body) => optionalReason(body);
+export function validateCancellationDecisionBody(body) {
+  strictBody(body, ['decision', 'reason']);
+  if (!['approve', 'decline'].includes(body.decision)) throw err('INVALID_INPUT', 400, 'قرار غير صالح.');
+  return { decision: body.decision, reason: String(body.reason ?? '').trim().slice(0, 300) };
+}
+export function validateAddressEditBody(body) {
+  strictBody(body, ['phone', 'address', 'gps']);
+  return { newContact: validateDeliveryContact(body) };
+}
+export const validateFailedDeliveryBody = (body) => ({ input: validateFailedDeliveryInput(body) });
+export function validateDisputeDeliveryBody(body) {
+  strictBody(body, ['note']);
+  const note = String(body.note ?? '').trim().slice(0, 500);
+  if (note.length < 5) throw err('REASON_REQUIRED', 400, 'اكتب سبب اعتراضك على فشل التوصيل الأول.');
+  return { note };
+}
+
 /* ---------- stock helpers (mirror the accept endpoint's two models) ---------- */
 export function resolveRules(publicRules, privateRules) {
   const pub = isMap(publicRules) ? publicRules : {};
@@ -419,7 +466,7 @@ const noopPlan = (order, message) => ({
 });
 
 /* ---------- planners ---------- */
-export function planCustomerDecision({ order, privateData, publicPharmacy, decision, now }) {
+export function planCustomerDecision({ order, privateData, publicPharmacy, decision, trust, now }) {
   if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
   const status = String(order.status || '');
   const unitRules = resolveRules(publicPharmacy?.unitRules, privateData?.unitRules);
@@ -454,6 +501,7 @@ export function planCustomerDecision({ order, privateData, publicPharmacy, decis
     return {
       noop: false, remoteStatus: 'customer_declined',
       inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+      trustDoc: trustAfterTerminal(trust, order, now),
       orderPatch: {
         status: 'customer_declined', customerApproval: 'declined', customerDecidedAt: now,
         stockRestoreAppliedAt: order.stockRestoreAppliedAt || now,
@@ -532,7 +580,7 @@ export function planNotReceived({ order, reason, now }) {
   };
 }
 
-export function planPharmacyReturn({ order, privateData, publicPharmacy, reason, now }) {
+export function planPharmacyReturn({ order, privateData, publicPharmacy, reason, trust, now }) {
   if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
   const status = String(order.status || '');
   if (status === 'returned' && (order.returnRestockedAt || order.stockReturnAppliedAt))
@@ -571,6 +619,7 @@ export function planPharmacyReturn({ order, privateData, publicPharmacy, reason,
   return {
     noop: false, remoteStatus: partial ? 'partial_return' : 'returned',
     inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+    ...(partial ? {} : { trustDoc: trustAfterTerminal(trust, order, now) }),
     orderPatch: {
       items: nextItems, status: partial ? 'partial_return' : 'returned',
       returnNote: reason, returnReason: reason, returnedAt: now,
@@ -586,7 +635,7 @@ export function planPharmacyReturn({ order, privateData, publicPharmacy, reason,
   };
 }
 
-export function planPharmacyCancel({ order, privateData, publicPharmacy, reason, now }) {
+export function planPharmacyCancel({ order, privateData, publicPharmacy, reason, trust, now }) {
   if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
   const status = String(order.status || '');
   const unitRules = resolveRules(publicPharmacy?.unitRules, privateData?.unitRules);
@@ -612,6 +661,7 @@ export function planPharmacyCancel({ order, privateData, publicPharmacy, reason,
   return {
     noop: false, remoteStatus: 'cancelled',
     inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+    trustDoc: trustAfterTerminal(trust, order, now),
     orderPatch: {
       status: 'cancelled', rejectionReason: reason, cancelReason: reason,
       cancelledAt: now, cancelledBy: 'pharmacy',
@@ -634,7 +684,7 @@ export function planPharmacyCancel({ order, privateData, publicPharmacy, reason,
  * so a duplicate tap is a no-op and a second partial return can only
  * add the newly returned units.
  */
-export function planCourierReturn({ order, privateData, publicPharmacy, reason, lines, now }) {
+export function planCourierReturn({ order, privateData, publicPharmacy, reason, lines, trust, now }) {
   if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
   const status = String(order.status || '');
   if (!['picked_up', 'partial_return', 'returned'].includes(status))
@@ -693,6 +743,7 @@ export function planCourierReturn({ order, privateData, publicPharmacy, reason, 
   return {
     noop: false, remoteStatus: full ? 'returned' : 'partial_return',
     inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+    ...(full ? { trustDoc: trustAfterTerminal(trust, order, now) } : {}),
     orderPatch: {
       items: nextItems, status: full ? 'returned' : 'partial_return',
       collectedCash, returnNote: reason, returnReason: reason, returnedAt: now,
@@ -705,6 +756,380 @@ export function planCourierReturn({ order, privateData, publicPharmacy, reason, 
       : 'تم تسجيل المرتجع الجزئي ورجع المخزون للرف مرة واحدة.',
   };
 }
+
+/* ---------- fake-order policy planners ---------- */
+/**
+ * Trust doc after an order leaves the active set (and optionally after
+ * a points event). Returns null when there is no trust record and no
+ * event to record, so terminal transitions never create empty docs.
+ */
+function trustAfterTerminal(trust, order, now, event = null) {
+  const uid = String(order.patientUid || order.uid || '');
+  if (!uid || (!trust && !event)) return null;
+  let doc = trust ? { ...trust } : emptyTrust(uid, now);
+  doc.activeOrderIds = (Array.isArray(doc.activeOrderIds) ? doc.activeOrderIds : [])
+    .filter((id) => String(id) !== String(order.id || ''));
+  if (event) doc = applyTrustEvent(doc, { patientUid: uid, orderId: String(order.id || ''), ...event }, now);
+  else {
+    const eff = effectiveTrust(doc, now);
+    doc = { ...doc, points: eff.points, level: eff.level, updatedAt: now };
+  }
+  return doc;
+}
+const withRefundAt = (order, fault, stage, outcome, now) => {
+  const payment = orderPaymentOf(order);
+  return {
+    ...payment,
+    refund: {
+      ...refundStateFor({
+        payment, total: order.total ?? order.collectedCash,
+        deliveryFee: order.deliveryFee, fault, stage, outcome,
+      }),
+      at: now,
+    },
+  };
+};
+
+/**
+ * Patient cancel, by stage (see _fakeOrderPolicy). Free before the
+ * order is prepared — cancelledBy is stamped 'patient' with the uid in
+ * cancelledByUid (the old direct client write sent 'patient' where the
+ * rules demanded the uid, so it was silently denied). After
+ * preparation/dispatch this only records a cancellation request; the
+ * pharmacy decides, and stock/fees/points settle on that decision or
+ * on the courier's failed-delivery return.
+ */
+export function planPatientCancel({ order, privateData, publicPharmacy, reason, trust, actorUid, now }) {
+  if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
+  const status = String(order.status || '');
+  if (status === 'cancelled')
+    return noopPlan(order, 'الطلب ده ملغي قبل كده، ومفيش إلغاء تاني.');
+  const policy = cancelPolicyForStatus(status);
+  if (policy.action === 'not_allowed')
+    throw err('INVALID_TRANSITION', 409,
+      status === 'delivered'
+        ? 'الطلب اتسلم خلاص، فما ينفعش يتلغي. لو فيه مشكلة في اللي وصلك بلّغ الصيدلية من شات الطلب.'
+        : `ما ينفعش تلغي طلب حالته «${status}».`);
+  if (policy.action === 'cancellation_request') {
+    const existing = isMap(order.cancellationRequest) ? order.cancellationRequest : null;
+    if (existing?.state === 'pending')
+      return noopPlan(order, 'طلب الإلغاء متسجل قبل كده والصيدلية بتراجعه.');
+    if (existing?.state === 'approved_returning')
+      return noopPlan(order, 'الصيدلية وافقت على الإلغاء والمندوب راجع بالطلب.');
+    return {
+      noop: false, remoteStatus: status, inventoryEntries: {}, stockLedger: null,
+      orderPatch: {
+        cancellationRequest: {
+          state: 'pending', stage: policy.stage, by: 'patient',
+          reason: reason || '', at: now,
+        },
+        updatedAt: now,
+      },
+      message: policy.stage === 'dispatched'
+        ? 'الطلب خرج مع المندوب خلاص، فاتسجل طلب إلغاء للصيدلية. لو وافقت، رسوم التوصيل هتكون عليك لأن المندوب اتحرك فعلًا.'
+        : 'الصيدلية جهّزت الطلب خلاص، فاتسجل طلب إلغاء وهي اللي هتقرر. لو وافقت، المخزون هيرجع للرف وأي مبلغ محوّل هيرجعلك.',
+    };
+  }
+  const unitRules = resolveRules(publicPharmacy?.unitRules, privateData?.unitRules);
+  const entries = orderItems(order).flatMap((it) => deductedEntriesForLine(it, order));
+  const r = order.stockRestoreAppliedAt
+    ? { inventoryEntries: {}, stockLedger: null }
+    : planRestore({ order, privateData, unitRules, entries, now, kind: 'patient-cancel', note: `العميل لغى الطلب ${order.id} — رجع للمخزون` });
+  return {
+    noop: false, remoteStatus: 'cancelled',
+    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+    trustDoc: trustAfterTerminal(trust, order, now),
+    orderPatch: {
+      status: 'cancelled', cancelledAt: now, cancelledBy: 'patient',
+      cancelledByUid: String(actorUid || order.patientUid || ''),
+      cancelStage: policy.stage, cancelReason: reason || '',
+      ...(status === 'awaiting_customer' ? { customerApproval: 'declined', customerDecidedAt: now } : {}),
+      stockRestoreAppliedAt: order.stockRestoreAppliedAt || now,
+      payment: withRefundAt(order, 'none', policy.stage, 'patient_cancel', now),
+      archivedAt: now, updatedAt: now, ...zeroTotals(order),
+    },
+    message: 'تم إلغاء الطلب من غير أي التزام، لأن الصيدلية لسه ما جهّزتهوش.',
+  };
+}
+
+/** Pharmacy decides a post-preparation cancellation request. */
+export function planCancellationDecision({ order, privateData, publicPharmacy, decision, reason, trust, now }) {
+  if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
+  const status = String(order.status || '');
+  const req = isMap(order.cancellationRequest) ? order.cancellationRequest : null;
+  if (!req || req.state !== 'pending')
+    throw err('NO_CANCELLATION_REQUEST', 409, 'مفيش طلب إلغاء مستني قرار على الطلب ده.');
+  if (decision === 'decline') {
+    return {
+      noop: false, remoteStatus: status, inventoryEntries: {}, stockLedger: null,
+      orderPatch: {
+        cancellationRequest: { ...req, state: 'declined', decidedAt: now, decisionReason: reason || '' },
+        updatedAt: now,
+      },
+      message: 'تم رفض طلب الإلغاء، والطلب هيكمل عادي. السبب هيظهر للعميل.',
+    };
+  }
+  if (status === 'picked_up' || req.stage === 'dispatched') {
+    // Goods are with the courier: approve the return, but stock only
+    // restocks when the courier actually brings them back (the
+    // failed-delivery return), and the delivery fee is the patient's.
+    return {
+      noop: false, remoteStatus: status, inventoryEntries: {}, stockLedger: null,
+      orderPatch: {
+        cancellationRequest: { ...req, state: 'approved_returning', decidedAt: now, decisionReason: reason || '' },
+        deliveryFeeOwed: round2(Math.max(0, Number(order.deliveryFee) || 0)),
+        deliveryFeeResponsibility: 'patient',
+        updatedAt: now,
+      },
+      message: 'تمت الموافقة على الإلغاء بعد خروج المندوب. سجّل فشل التوصيل/المرتجع لما الطلب يرجع عشان المخزون يرجع للرف مرة واحدة، ورسوم التوصيل على العميل.',
+    };
+  }
+  if (!['ready', 'partial_ready'].includes(status))
+    throw err('INVALID_TRANSITION', 409, `ما ينفعش توافق على إلغاء طلب حالته «${status}» من هنا.`);
+  const unitRules = resolveRules(publicPharmacy?.unitRules, privateData?.unitRules);
+  const entries = orderItems(order).flatMap((it) => deductedEntriesForLine(it, order));
+  const r = order.stockRestoreAppliedAt
+    ? { inventoryEntries: {}, stockLedger: null }
+    : planRestore({ order, privateData, unitRules, entries, now, kind: 'late-cancel', note: `إلغاء بعد التجهيز بموافقة الصيدلية — طلب ${order.id}` });
+  return {
+    noop: false, remoteStatus: 'cancelled',
+    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+    trustDoc: trustAfterTerminal(trust, order, now, {
+      code: 'late_cancel_prepared', points: 1, reasonCode: 'late_cancel_prepared',
+    }),
+    orderPatch: {
+      status: 'cancelled', cancelledAt: now, cancelledBy: 'patient',
+      cancelledByUid: String(order.patientUid || ''),
+      cancelStage: 'prepared', cancelReason: req.reason || '',
+      cancellationRequest: { ...req, state: 'approved', decidedAt: now, decisionReason: reason || '' },
+      stockRestoreAppliedAt: order.stockRestoreAppliedAt || now,
+      payment: withRefundAt(order, 'none', 'prepared', 'late_cancel_approved', now),
+      archivedAt: now, updatedAt: now, ...zeroTotals(order),
+    },
+    message: 'تمت الموافقة على الإلغاء بعد التجهيز، والمخزون رجع للرف وأي مبلغ محوّل يرجع للعميل.',
+  };
+}
+
+/**
+ * Patient edits phone/address before dispatch. After dispatch the
+ * contact document is frozen (it is the snapshot the courier is
+ * working from); the rules enforce the same freeze for direct writes.
+ */
+export function planAddressEdit({ order, contact, newContact, now }) {
+  if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
+  const policy = addressEditPolicyForStatus(order.status);
+  if (!policy.allowed)
+    throw err('ADDRESS_FROZEN', 409,
+      policy.reason === 'dispatched'
+        ? 'الطلب خرج مع المندوب خلاص، فالعنوان ورقم الموبايل اتجمدوا على اللي المندوب ماشي بيه. كلّم الصيدلية في شات الطلب لو فيه تصحيح عاجل.'
+        : 'الطلب ده اتقفل، فما ينفعش تعدّل عنوانه.');
+  const next = newContact;
+  const version = (Number(order.addressVersion) || 0) + 1;
+  return {
+    noop: false, remoteStatus: String(order.status || ''),
+    inventoryEntries: {}, stockLedger: null,
+    contactDoc: {
+      ...(isMap(contact) ? contact : {}),
+      orderId: String(order.id || ''),
+      patientUid: String(order.patientUid || ''),
+      pharmacyId: String(order.pharmacyId || ''),
+      phone: next.phone, address: next.address, gps: next.gps || '',
+      addressVersion: version,
+      createdAt: Number(contact?.createdAt) || now,
+      updatedAt: now,
+    },
+    orderPatch: {
+      addressVersion: version, addressUpdatedAt: now,
+      contactStatus: 'saved', updatedAt: now,
+    },
+    message: 'تم تعديل رقم الموبايل/العنوان، والصيدلية هتشوف الجديد قبل التوصيل.',
+  };
+}
+
+/**
+ * Structured failed delivery (assigned pharmacy or assigned courier).
+ * action 'retry' sends the order back to ready for another attempt —
+ * no points, no restock. action 'return' finalizes: restock exactly
+ * once (cumulative delta), fee responsibility + refund state stamped,
+ * and patient-fault points recorded on the trust record (disputable).
+ * Unknown fault goes to manual review with no points.
+ */
+export function planFailedDelivery({ order, privateData, publicPharmacy, contact, trust, input, actorRole, now }) {
+  if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
+  const status = String(order.status || '');
+  const prevFailure = isMap(order.deliveryFailure) ? order.deliveryFailure : null;
+  if (status === 'returned' && prevFailure?.finalizedAt)
+    return noopPlan(order, 'فشل التوصيل والمرتجع متسجلين قبل كده، والمخزون رجع للرف ومفيش رجوع تاني.');
+  if (status !== 'picked_up')
+    throw err('INVALID_TRANSITION', 409,
+      `فشل التوصيل بيتسجل بعد خروج المندوب بالطلب بس، وحالة الطلب دلوقتي «${status}».`);
+  const { reasonCode, reason, action, note, callAttempts, waitedMinutes } = input;
+  const attempt = (Number(order.deliveryAttempts) || 0) + 1;
+  const failure = {
+    reasonCode, labelAr: reason.labelAr, fault: reason.fault, action,
+    note: note || '', callAttempts, waitedMinutes, attempt,
+    at: now, byRole: actorRole || 'pharmacy', disputed: false,
+    // Frozen dispatch snapshot reference (never the raw address on the
+    // order document): which contact version / phone tail was used.
+    contactAddressVersion: Number(contact?.addressVersion ?? order.addressVersion) || 0,
+    contactPhoneLast4: String(contact?.phone || '').slice(-4),
+  };
+  if (action === 'retry') {
+    return {
+      noop: false, remoteStatus: 'ready', inventoryEntries: {}, stockLedger: null,
+      orderPatch: {
+        status: 'ready', deliveryAttempts: attempt,
+        deliveryFailure: { ...failure, state: 'retry' },
+        updatedAt: now,
+      },
+      message: 'اتسجلت محاولة توصيل فاشلة، والطلب رجع «جاهز» لمحاولة تانية. مفيش نقاط ولا مرتجع اتسجلوا.',
+    };
+  }
+  const unitRules = resolveRules(publicPharmacy?.unitRules, privateData?.unitRules);
+  const items = orderItems(order);
+  const entries = [];
+  const nextItems = items.map((it) => {
+    const deducted = deductedEntriesForLine(it, order);
+    if (!deducted.length) return it;
+    const qty = Number(it.qty) || 0;
+    const alreadyRestocked = Number.isFinite(Number(it.restockedQty))
+      ? Math.min(Math.max(0, Number(it.restockedQty)), qty)
+      : order.stockReturnAppliedAt ? Math.min(Number(it.returnedQty) || 0, qty) : 0;
+    const deltaQty = round3(qty - alreadyRestocked);
+    if (deltaQty > 0 && qty > 0)
+      for (const e of deducted) entries.push({ ...e, qty: round3(e.qty * (deltaQty / qty)) });
+    return { ...it, returnedQty: qty, restockedQty: qty };
+  });
+  const r = planRestore({
+    order, privateData, unitRules, entries, now, kind: 'failed-delivery',
+    note: `فشل توصيل طلب ${order.id}: ${reason.labelAr}`,
+  });
+  const feeResponsibility = deliveryFeeResponsibility({ fault: reason.fault, stage: 'dispatched' });
+  const points = reason.fault === 'patient' ? reason.points : 0;
+  const trustDoc = trustAfterTerminal(trust, order, now,
+    points > 0 ? { code: 'failed_delivery', points, reasonCode } : null);
+  return {
+    noop: false, remoteStatus: 'returned',
+    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+    trustDoc,
+    ...(reason.fault === 'unknown' ? {
+      reviewDoc: {
+        orderId: String(order.id || ''), patientUid: String(order.patientUid || ''),
+        pharmacyId: String(order.pharmacyId || ''), reasonCode,
+        state: 'pending_review', kind: 'failed_delivery_unknown',
+        createdAt: now, updatedAt: now,
+      },
+    } : {}),
+    orderPatch: {
+      items: nextItems, status: 'returned',
+      deliveryAttempts: attempt,
+      deliveryFailure: { ...failure, state: 'returned', finalizedAt: now, pointsApplied: points },
+      returnNote: note || reason.labelAr, returnReason: reason.labelAr,
+      returnedAt: now, returnRestockedAt: now,
+      stockReturnAppliedAt: order.stockReturnAppliedAt || now,
+      deliveryFeeResponsibility: feeResponsibility,
+      deliveryFeeOwed: feeResponsibility === 'patient'
+        ? round2(Math.max(0, Number(order.deliveryFee) || 0)) : 0,
+      payment: withRefundAt(order, reason.fault, 'dispatched', 'failed_delivery', now),
+      collectedCash: 0, archivedAt: now, updatedAt: now,
+    },
+    message: reason.fault === 'patient'
+      ? 'تم تسجيل فشل التوصيل والمرتجع، والمخزون رجع للرف مرة واحدة. رسوم التوصيل على العميل، والعميل يقدر يعترض لو شايف إن السبب غلط.'
+      : 'تم تسجيل فشل التوصيل والمرتجع، والمخزون رجع للرف مرة واحدة. العميل مش عليه رسوم توصيل، وأي مبلغ محوّل يرجعله كامل.',
+  };
+}
+
+/**
+ * Patient disputes a finalized failed delivery. Points for the order
+ * are held (excluded from the level) and a manual-review task opens;
+ * nothing is decided automatically. The refund deduction is held too.
+ */
+export function planDisputeDelivery({ order, trust, note, now }) {
+  if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
+  const failure = isMap(order.deliveryFailure) ? order.deliveryFailure : null;
+  if (!failure?.finalizedAt)
+    throw err('NO_FAILED_DELIVERY', 409, 'مفيش فشل توصيل متسجل على الطلب ده تعترض عليه.');
+  if (failure.disputed === true)
+    return noopPlan(order, 'اعتراضك متسجل قبل كده وبيتراجع، والنقاط موقوفة لحد القرار.');
+  if (now - Number(failure.finalizedAt) > DISPUTE_WINDOW_MS)
+    throw err('DISPUTE_WINDOW_CLOSED', 409, 'مدة الاعتراض على فشل التوصيل (7 أيام) خلصت. كلّم دعم دوايا لو فيه ظرف خاص.');
+  let trustDoc = null;
+  if (trust && Array.isArray(trust.events)) {
+    const events = trust.events.map((e) => (
+      isMap(e) && String(e.orderId || '') === String(order.id || '')
+        && e.code === 'failed_delivery' && e.state === 'counted'
+        ? { ...e, state: 'disputed' } : e));
+    trustDoc = { ...trust, events, updatedAt: now };
+    const eff = effectiveTrust(trustDoc, now);
+    trustDoc.points = eff.points; trustDoc.level = eff.level;
+  }
+  const payment = orderPaymentOf(order);
+  return {
+    noop: false, remoteStatus: String(order.status || ''),
+    inventoryEntries: {}, stockLedger: null,
+    trustDoc,
+    reviewDoc: {
+      orderId: String(order.id || ''), patientUid: String(order.patientUid || ''),
+      pharmacyId: String(order.pharmacyId || ''),
+      reasonCode: String(failure.reasonCode || ''),
+      state: 'pending_review', kind: 'delivery_dispute',
+      disputeNote: note, createdAt: now, updatedAt: now,
+    },
+    orderPatch: {
+      deliveryFailure: { ...failure, disputed: true, disputedAt: now, disputeNote: note },
+      ...(isMap(payment.refund) && payment.refund.state !== 'none'
+        ? { payment: { ...payment, refund: { ...payment.refund, heldPendingReview: true } } } : {}),
+      updatedAt: now,
+    },
+    message: 'اتسجل اعتراضك، ونقاط فشل التوصيل موقوفة لحد ما المراجعة تقرر. مفيش حظر تلقائي.',
+  };
+}
+
+/** Lazy expiry of a pending order the pharmacy never answered. */
+export function planExpirePending({ order, trust, now }) {
+  if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
+  const status = String(order.status || '');
+  if (status === 'expired')
+    return noopPlan(order, 'الطلب ده منتهي قبل كده عشان الصيدلية ما ردتش في المعاد.');
+  if (!['pending', 'seen'].includes(status))
+    throw err('INVALID_TRANSITION', 409, `ما ينفعش تنهي طلب حالته «${status}» بالانتهاء.`);
+  if (!isPendingExpired(order, now))
+    throw err('NOT_EXPIRED', 409, 'لسه معاد رد الصيدلية ما خلصش، فالطلب لسه شغال.');
+  return {
+    noop: false, remoteStatus: 'expired', inventoryEntries: {}, stockLedger: null,
+    trustDoc: trustAfterTerminal(trust, order, now),
+    orderPatch: {
+      status: 'expired', expiredAt: now, cancelledBy: 'system',
+      cancelStage: 'pending_expired',
+      payment: withRefundAt(order, 'pharmacy', 'before_acceptance', 'pending_expired', now),
+      archivedAt: now, updatedAt: now, ...zeroTotals(order),
+    },
+    message: 'الطلب انتهى عشان الصيدلية ما ردتش في المعاد. مفيش نقاط ولا رسوم عليك، وأي مبلغ محوّل يرجعلك.',
+  };
+}
+
+/** Pharmacy confirms it manually refunded a prepaid transfer. */
+export function planRefundConfirm({ order, now }) {
+  if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
+  const payment = orderPaymentOf(order);
+  const refund = isMap(payment.refund) ? payment.refund : null;
+  if (!refund || refund.state === 'none')
+    throw err('NO_REFUND_DUE', 409, 'مفيش مبلغ مستحق الرد للعميل على الطلب ده.');
+  if (refund.state === 'refunded')
+    return noopPlan(order, 'رد المبلغ للعميل متأكد قبل كده.');
+  if (refund.heldPendingReview === true)
+    throw err('REFUND_HELD', 409, 'رد المبلغ موقوف لحد ما مراجعة الاعتراض تخلص.');
+  return {
+    noop: false, remoteStatus: String(order.status || ''),
+    inventoryEntries: {}, stockLedger: null,
+    orderPatch: {
+      payment: { ...payment, refund: { ...refund, state: 'refunded', refundedAt: now } },
+      updatedAt: now,
+    },
+    message: 'تم تأكيد رد المبلغ للعميل.',
+  };
+}
+
 
 /**
  * Assigned pharmacy confirms it reviewed a valid prescription for an
@@ -933,7 +1358,8 @@ export async function verifyIdToken(idToken, projectId, fetchFn = fetch, nowSec 
       new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
     return ok ? { uid: payload.sub, authTime: Number(payload.auth_time || 0),
       email: typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '',
-      emailVerified: payload.email_verified === true } : null;
+      emailVerified: payload.email_verified === true,
+      phoneNumber: typeof payload.phone_number === 'string' ? payload.phone_number : '' } : null;
   } catch { return null; }
 }
 export async function checkNotRevoked(idToken, claims, env, fetchFn) {
@@ -1062,15 +1488,23 @@ export function enforceRateLimit(key, limit) {
 }
 
 const KINDS = {
-  'customer-decision': { actor: 'patient', validate: validateCustomerDecisionBody, plan: (a) => planCustomerDecision(a) },
+  'customer-decision': { actor: 'patient', trust: true, validate: validateCustomerDecisionBody, plan: (a) => planCustomerDecision(a) },
   'not-received': { actor: 'patient', validate: validateReasonBody, plan: (a) => planNotReceived(a) },
-  'pharmacy-return': { actor: 'pharmacy', roles: DECIDE_ROLES, validate: validateReasonBody, plan: (a) => planPharmacyReturn(a) },
-  'pharmacy-cancel': { actor: 'pharmacy', roles: DECIDE_ROLES, validate: validateReasonBody, plan: (a) => planPharmacyCancel(a) },
+  'pharmacy-return': { actor: 'pharmacy', roles: DECIDE_ROLES, trust: true, validate: validateReasonBody, plan: (a) => planPharmacyReturn(a) },
+  'pharmacy-cancel': { actor: 'pharmacy', roles: DECIDE_ROLES, trust: true, validate: validateReasonBody, plan: (a) => planPharmacyCancel(a) },
   'payment-instructions': { actor: 'patient', validate: validateEmptyBody, plan: (a) => planPaymentInstructions(a) },
   'payment-sent': { actor: 'patient', validate: validatePaymentSentBody, plan: (a) => planPaymentSent(a) },
   'payment-confirm': { actor: 'pharmacy-or-courier', roles: PAYMENT_CONFIRM_ROLES, validate: validateEmptyBody, plan: (a) => planPaymentConfirm(a) },
-  'courier-return': { actor: 'courier', validate: validateCourierReturnBody, plan: (a) => planCourierReturn(a) },
+  'courier-return': { actor: 'courier', trust: true, validate: validateCourierReturnBody, plan: (a) => planCourierReturn(a) },
   'prescription-verify': { actor: 'pharmacy', roles: RX_VERIFY_ROLES, validate: validateReasonBody, plan: (a) => planPrescriptionVerify(a) },
+  // Fake-order policy endpoints.
+  'patient-cancel': { actor: 'patient', trust: true, validate: validatePatientCancelBody, plan: (a) => planPatientCancel(a) },
+  'cancellation-decision': { actor: 'pharmacy', roles: DECIDE_ROLES, trust: true, validate: validateCancellationDecisionBody, plan: (a) => planCancellationDecision(a) },
+  'address-edit': { actor: 'patient', contact: true, validate: validateAddressEditBody, plan: (a) => planAddressEdit(a) },
+  'failed-delivery': { actor: 'pharmacy-or-courier', roles: DECIDE_ROLES, trust: true, contact: true, validate: validateFailedDeliveryBody, plan: (a) => planFailedDelivery(a) },
+  'dispute-delivery': { actor: 'patient', trust: true, validate: validateDisputeDeliveryBody, plan: (a) => planDisputeDelivery(a) },
+  'expire-pending': { actor: 'patient-or-pharmacy', roles: DECIDE_ROLES, trust: true, validate: validateEmptyBody, plan: (a) => planExpirePending(a) },
+  'refund-confirm': { actor: 'pharmacy', roles: PAYMENT_CONFIRM_ROLES, validate: validateEmptyBody, plan: (a) => planRefundConfirm(a) },
 };
 
 export async function handleOrderFlow(kind, context, fetchFn = fetch) {
@@ -1144,16 +1578,27 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
     const roleP = spec.actor === 'patient' ? null
       : fsGet(`roles/${encodeURIComponent(claims.uid)}`);
     if (roleP) roleP.catch(() => {});
-    const needsStock = !['not-received', 'payment-instructions', 'payment-sent', 'payment-confirm', 'prescription-verify'].includes(kind);
+    const needsStock = !['not-received', 'payment-instructions', 'payment-sent', 'payment-confirm', 'prescription-verify', 'address-edit', 'dispute-delivery', 'expire-pending', 'refund-confirm'].includes(kind);
     for (let attempt = 0; attempt < 3; attempt++) {
       const orderDoc = await fsGet(`commerceOrders/${encodeURIComponent(orderId)}`);
       if (!orderDoc) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على الطلب ده.');
       const order = { id: orderId, ...decodeFields(orderDoc.fields) };
       const pharmacyId = String(order.pharmacyId || '');
-      if (spec.actor === 'patient'
-          && String(order.patientUid || '') !== claims.uid && String(order.uid || '') !== claims.uid)
+      const isOwnPatient = String(order.patientUid || '') === claims.uid
+        || String(order.uid || '') === claims.uid;
+      if (spec.actor === 'patient' && !isOwnPatient)
         // The order's own patient only — owner/admin/pharmacy are denied.
         throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على طلب مش بتاعك.');
+      const patientUid = String(order.patientUid || order.uid || '');
+      // Trust/contact docs load in parallel with authorization; they are
+      // internal service-account reads, returned/committed only after
+      // authorization AND revocation pass. Trust never holds chat/Rx.
+      const trustP = spec.trust && patientUid
+        ? fsGet(`commercePatientTrust/${encodeURIComponent(patientUid)}`) : null;
+      if (trustP) trustP.catch(() => {});
+      const contactP = spec.contact
+        ? fsGet(`commerceOrderContacts/${encodeURIComponent(orderId)}`) : null;
+      if (contactP) contactP.catch(() => {});
       // Stock/payment docs start loading while authorization runs. These
       // are internal service-account reads only: nothing is returned or
       // committed until authorization AND revocation have both passed.
@@ -1171,7 +1616,7 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
           ])
         : null;
       if (paymentP) paymentP.catch(() => {});
-      if (spec.actor !== 'patient') {
+      if (spec.actor !== 'patient' && !(spec.actor === 'patient-or-pharmacy' && isOwnPatient)) {
         if (!pharmacyId) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على الطلب ده.');
         const roleDoc = await roleP;
         const role = decodeFields(roleDoc?.fields);
@@ -1228,7 +1673,10 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         input.actorRole = 'pharmacy';
         }
       }
+      if (!input.actorRole) input.actorRole = 'patient';
       const [privateDoc, publicDoc] = stockP ? await stockP : [null, null];
+      const trustDocRaw = trustP ? await trustP : null;
+      const contactDocRaw = contactP ? await contactP : null;
       let privatePayment = null, orderPaymentSnapshot = null;
       if (paymentP) {
         const [ppDoc, snapDoc] = await paymentP;
@@ -1248,6 +1696,9 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         privateData: privateDoc ? decodeFields(privateDoc.fields) : null,
         publicPharmacy: publicDoc ? decodeFields(publicDoc.fields) : null,
         privatePayment, orderPaymentSnapshot,
+        trust: trustDocRaw ? decodeFields(trustDocRaw.fields) : null,
+        contact: contactDocRaw ? decodeFields(contactDocRaw.fields) : null,
+        actorUid: claims.uid,
         ...input, now,
       });
       if (plan.noop) {
@@ -1267,6 +1718,30 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         },
         currentDocument: { exists: false },
       });
+      // Fake-order policy side documents commit atomically with the
+      // order patch, each under its updateTime/exists precondition, so
+      // points/restock/active-list can never double-apply on a retry.
+      const sideWrite = (path, doc, existing) => {
+        if (!doc) return;
+        writes.push({
+          update: {
+            name: `projects/${projectId}/databases/(default)/documents/${path}`,
+            fields: encodeFields(doc),
+          },
+          updateMask: { fieldPaths: Object.keys(doc) },
+          ...(existing
+            ? { currentDocument: { updateTime: existing.updateTime } }
+            : { currentDocument: { exists: false } }),
+        });
+      };
+      if (plan.trustDoc) sideWrite(
+        `commercePatientTrust/${encodeURIComponent(patientUid)}`, plan.trustDoc, trustDocRaw);
+      if (plan.contactDoc) sideWrite(
+        `commerceOrderContacts/${encodeURIComponent(orderId)}`, plan.contactDoc, contactDocRaw);
+      if (plan.reviewDoc) {
+        const reviewExisting = await fsGet(`commerceTrustReviews/${encodeURIComponent(orderId)}`);
+        sideWrite(`commerceTrustReviews/${encodeURIComponent(orderId)}`, plan.reviewDoc, reviewExisting);
+      }
       if (Object.keys(plan.inventoryEntries).length || plan.stockLedger) {
         if (!privateDoc)
           throw err('ORDER_FLOW_UNAVAILABLE', 503, 'بيانات مخزون الصيدلية مش متاحة، فالإجراء ما اتنفذش ومفيش حاجة اتغيرت.');
@@ -1302,7 +1777,7 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
     // A revoked/disabled session gets its 401 even when another check
     // failed first while the revocation lookup was still in flight.
     if (revokedP) { try { await revokedP; } catch (revErr) { e = revErr; } }
-    if (e instanceof OrderFlowError) {
+    if (e instanceof OrderFlowError || (e?.code && e?.status && e?.message)) {
       const h = e.retryAfterSec ? { ...headers, 'Retry-After': String(e.retryAfterSec) } : headers;
       return reply({ ok: false, error: e.code, message: e.message }, e.status, h);
     }

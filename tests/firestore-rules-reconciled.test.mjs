@@ -681,5 +681,58 @@ await no(setDoc(doc(managerNew, 'commercePharmacies/pharm-new'),
 await ok(setDoc(doc(managerNew, 'commercePharmacies/pharm-new'),
   { operatingStatus: 'open', updatedAt: 4 }, { merge: true }));
 
+
+// Fake-order policy (2026-12-25): server-only cancel/trust, frozen
+// contact after dispatch, prepay dispatch gate.
+await testEnv.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  await setDoc(doc(db, 'commerceOrders/o-cancel'), order());
+  await setDoc(doc(db, 'commerceOrders/o-prepay'), order({
+    status: 'ready', deducted: true, courierUid: 'courier-x',
+    payment: { method: 'instapay', status: 'awaiting_transfer', prepayRequired: true },
+  }));
+  await setDoc(doc(db, 'commerceOrders/o-prepay-paid'), order({
+    status: 'ready', deducted: true, courierUid: 'courier-x',
+    payment: { method: 'instapay', status: 'receipt_confirmed', prepayRequired: true },
+  }));
+  await setDoc(doc(db, 'commerceOrders/o-dispatched'), order({ status: 'picked_up', courierUid: 'courier-x' }));
+  await setDoc(doc(db, 'commerceOrderContacts/o-dispatched'),
+    { patientUid: 'patient-a', orderId: 'o-dispatched', pharmacyId: 'pharm-a', phone: '01012345678', address: 'addr' });
+  await setDoc(doc(db, 'commerceOrderContacts/o-cancel'),
+    { patientUid: 'patient-a', orderId: 'o-cancel', pharmacyId: 'pharm-a', phone: '01012345678', address: 'addr' });
+  await setDoc(doc(db, 'commercePatientTrust/patient-a'), { patientUid: 'patient-a', points: 3, level: 'warning' });
+  await setDoc(doc(db, 'commerceTrustReviews/o-cancel'), { orderId: 'o-cancel', patientUid: 'patient-a', state: 'pending_review' });
+});
+// Patient cancel is server-only now (both cancelledBy spellings denied).
+await no(updateDoc(doc(patientA, 'commerceOrders/o-cancel'),
+  { status: 'cancelled', cancelledAt: 2, cancelledBy: 'patient', updatedAt: 2 }));
+await no(updateDoc(doc(patientA, 'commerceOrders/o-cancel'),
+  { status: 'cancelled', cancelledAt: 2, cancelledBy: 'patient-a', updatedAt: 2 }));
+// Policy stamps are server-only for pharmacy/patient/admin alike.
+for (const db of [staffA, patientA, admin]) {
+  await no(updateDoc(doc(db, 'commerceOrders/o-cancel'), { deliveryFailure: { reasonCode: 'x' } }));
+  await no(updateDoc(doc(db, 'commerceOrders/o-cancel'), { cancellationRequest: { state: 'approved' } }));
+  await no(updateDoc(doc(db, 'commerceOrders/o-cancel'), { expiresAt: 9999999999999 }));
+}
+// Trust record + review tasks: no direct client access for anyone.
+for (const db of [patientA, staffA, admin, owner, courier, anon]) {
+  await no(getDoc(doc(db, 'commercePatientTrust/patient-a')));
+  await no(setDoc(doc(db, 'commercePatientTrust/patient-a'), { points: 0 }, { merge: true }));
+  await no(getDoc(doc(db, 'commerceTrustReviews/o-cancel')));
+}
+// Contact edits: allowed pre-dispatch, frozen after picked_up.
+await ok(updateDoc(doc(patientA, 'commerceOrderContacts/o-cancel'),
+  { address: 'new address', updatedAt: 2 }));
+await no(updateDoc(doc(patientA, 'commerceOrderContacts/o-dispatched'),
+  { address: 'moved address', updatedAt: 2 }));
+await no(updateDoc(doc(patientA, 'commerceOrderContacts/o-dispatched'),
+  { phone: '01112345678', updatedAt: 2 }));
+// Prepay gate: no dispatch/direct-deliver until receipt confirmed.
+await no(updateDoc(doc(staffA, 'commerceOrders/o-prepay'), { status: 'picked_up' }));
+await no(updateDoc(doc(staffA, 'commerceOrders/o-prepay'), { status: 'delivered' }));
+await no(updateDoc(doc(courier, 'commerceOrders/o-prepay'), { status: 'picked_up' }));
+await no(updateDoc(doc(admin, 'commerceOrders/o-prepay'), { status: 'picked_up' }));
+await ok(updateDoc(doc(staffA, 'commerceOrders/o-prepay-paid'), { status: 'picked_up' }));
+
 console.log(`All ${n} adversarial rules assertions passed.`);
 await testEnv.cleanup();

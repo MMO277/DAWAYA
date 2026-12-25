@@ -27,6 +27,18 @@
  * the order), and Rx/controlled lines are flagged so the trusted accept
  * endpoint refuses dispensing until the pharmacy stamps a prescription
  * review. Fail-closed env allow-list, same as the other trusted endpoints.
+ *
+ * Fake-order policy (see _fakeOrderPolicy.js): the body may carry
+ * contact {phone,address,gps?} (validated server-side, stored in
+ * commerceOrderContacts in the SAME commit as the order — production
+ * requires it; staging still allows omission for the E2E harness),
+ * idempotencyKey (deterministic order id; a retry returns the same
+ * order, never a duplicate or a double promo redemption), and
+ * rxConfirmed (patient confirmation for Rx/controlled lines). The
+ * server-only trust record gates suspended/review/prepay patients,
+ * active-order limits and exact duplicates, and is updated in the
+ * same commit under its updateTime precondition, which also
+ * serializes concurrent creates for one patient.
  */
 import {
   OrderFlowError, verifyIdToken, checkNotRevoked, googleAccessToken,
@@ -34,6 +46,11 @@ import {
 } from './_orderFlowCore.js';
 import { loadCatalogue, resolvePricingConfig, serverUnitPrice } from './api/pharmacy/orders/[orderId]/accept.js';
 import { retentionExpiryFrom } from './_retentionCore.js';
+import {
+  validateDeliveryContact, normalizeEgyptianMobile, trustGateForOrder,
+  emptyTrust, effectiveTrust, orderFingerprint, findDuplicateOrder,
+  PENDING_TTL_MS, ACTIVE_STATUSES, isPendingExpired,
+} from './_fakeOrderPolicy.js';
 
 const ALLOWED_PROJECTS = new Set(['dawaya-staging-962ea', 'dawaya-343f8']);
 const MAX_BODY = 900000; // Rx image data URL rides in the body
@@ -167,7 +184,7 @@ const boundedId = (v, label) => {
 const cleanCustomText = (v, max) => String(v || '')
   .replace(/[\u0000-\u001F\u007F<>]/g, ' ').trim().replace(/\s+/g, ' ').slice(0, max);
 export function validateOrderCreateBody(body) {
-  strictBody(body, ['pharmacyId', 'items', 'customItems', 'paymentMethod', 'promoCode', 'patientName', 'prescriptionThreadId']);
+  strictBody(body, ['pharmacyId', 'items', 'customItems', 'paymentMethod', 'promoCode', 'patientName', 'prescriptionThreadId', 'contact', 'idempotencyKey', 'rxConfirmed']);
   const pharmacyId = boundedId(body.pharmacyId, 'كود الصيدلية');
   const rawCustom = body.customItems === undefined ? [] : body.customItems;
   if (!Array.isArray(rawCustom) || rawCustom.length > 10)
@@ -215,11 +232,19 @@ export function validateOrderCreateBody(body) {
   const promoCode = String(body.promoCode || '').trim().toUpperCase();
   if (promoCode && (promoCode.length > 40 || !/^[A-Z0-9][A-Z0-9_-]*$/.test(promoCode)))
     throw err('INVALID_INPUT', 400, 'كود الخصم مش سليم.');
+  const idempotencyKey = String(body.idempotencyKey || '').trim();
+  if (idempotencyKey && !/^[A-Za-z0-9_-]{8,80}$/.test(idempotencyKey))
+    throw err('INVALID_INPUT', 400, 'مفتاح منع التكرار مش سليم.');
+  if (body.rxConfirmed !== undefined && typeof body.rxConfirmed !== 'boolean')
+    throw err('INVALID_INPUT', 400, 'تأكيد الروشتة مش سليم.');
   return {
     pharmacyId, items, customItems, paymentMethod, promoCode,
     patientName: String(body.patientName || '').trim().slice(0, 80),
     prescriptionThreadId: body.prescriptionThreadId
       ? boundedId(body.prescriptionThreadId, 'كود الروشتة') : '',
+    contact: body.contact === undefined ? null : validateDeliveryContact(body.contact),
+    idempotencyKey,
+    rxConfirmed: body.rxConfirmed === true,
   };
 }
 export function validateRxCreateBody(body) {
@@ -242,7 +267,8 @@ export function validateRxCreateBody(body) {
 export function planOrderCreate({
   uid, input, commercePharmacy, partner, config, catalogue, promo,
   promoRedemptionCount = 0, paymentPrivate, prescriptionThread, now, orderId,
-  assistantEnabled = false,
+  assistantEnabled = false, contact = null, phoneVerified = false,
+  trustGate = null, fingerprint = '',
 }) {
   const sales = isMap(config?.salesSettings) ? config.salesSettings : {};
   const flags = isMap(config?.featureFlags) ? config.featureFlags : {};
@@ -368,9 +394,28 @@ export function planOrderCreate({
       totalsProvisional: true, provisionalTotal: total,
       orderSource: 'order_assistant',
     } : {}),
-    payment: { method, status: method === 'cash' ? 'due_on_delivery' : 'awaiting_transfer' },
+    payment: {
+      method, status: method === 'cash' ? 'due_on_delivery' : 'awaiting_transfer',
+      // Prepay gate: dispatch (picked_up) is blocked in the rules
+      // until the pharmacy confirms receipt of the transfer.
+      ...(trustGate?.prepayRequired ? { prepayRequired: true } : {}),
+    },
     status: 'pending', returnNote: '', time: 'الآن',
+    // Fake-order policy stamps. Contact itself never rides on the
+    // order document; it is committed atomically to
+    // commerceOrderContacts and revealed only after acceptance.
+    contactStatus: contact ? 'saved' : 'missing',
+    contactPhoneVerified: contact ? phoneVerified === true : false,
+    addressVersion: contact ? 1 : 0,
+    expiresAt: now + PENDING_TTL_MS,
+    ...(fingerprint ? { fingerprint } : {}),
     prescriptionReviewRequired,
+    ...(prescriptionReviewRequired ? {
+      prescriptionConfirmation: {
+        required: true,
+        patientConfirmedAt: input.rxConfirmed === true ? now : null,
+      },
+    } : {}),
     ...(input.prescriptionThreadId ? { prescriptionThreadId: input.prescriptionThreadId } : {}),
     ...(input.promoCode ? { promoCode: input.promoCode } : {}),
     createdAt: now, updatedAt: now,
@@ -575,6 +620,83 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
     // Catalogue, shared config/pharmacy and the per-request docs all
     // load in parallel (revocation and the Google token already in
     // flight above). Per-request docs are never cached or coalesced.
+    // Fake-order policy inputs. Production requires a validated
+    // contact with the order; staging keeps omission working for the
+    // E2E/load harness (the order is stamped contactStatus:'missing').
+    if (!input.contact && projectId === 'dawaya-343f8')
+      throw err('CONTACT_REQUIRED', 422, 'لازم رقم موبايل مصري وعنوان توصيل عشان الطلب يتبعت للصيدلية.');
+    const fingerprint = orderFingerprint({
+      pharmacyId: input.pharmacyId, items: input.items, customItems: input.customItems,
+    });
+    const sha256Hex = async (text) => {
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    };
+    // Idempotency: a client key maps to one deterministic order id, so
+    // a retry after a lost response returns the same order instead of
+    // creating a duplicate (or redeeming a promo twice — the commit
+    // is atomic and simply fails on the existing document).
+    const idempotentOrderId = input.idempotencyKey
+      ? `DW-${(await sha256Hex(`${claims.uid}:${input.idempotencyKey}`)).slice(0, 20).toUpperCase()}`
+      : '';
+    const phoneHash = input.contact ? await sha256Hex(input.contact.phone) : '';
+    const claimedPhone = normalizeEgyptianMobile(claims.phoneNumber || '');
+    const phoneVerified = Boolean(input.contact && claimedPhone
+      && claimedPhone.national === input.contact.phone);
+    // Active-order reconciliation query, used only when the trust
+    // record is absent or near a limit (capacity: the common path
+    // trusts the server-maintained active list in the trust record).
+    const queryActiveOrders = async () => {
+      const accessToken = await accessTokenP;
+      const structuredQuery = (ordered) => ({
+        from: [{ collectionId: 'commerceOrders' }],
+        where: { fieldFilter: {
+          field: { fieldPath: 'patientUid' }, op: 'EQUAL',
+          value: { stringValue: claims.uid },
+        } },
+        ...(ordered ? { orderBy: [{ field: { fieldPath: 'updatedAt' }, direction: 'DESCENDING' }] } : {}),
+        limit: ordered ? 60 : 100,
+      });
+      for (const ordered of [true, false]) {
+        const resp = await fetchFn(`${base}:runQuery`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ structuredQuery: structuredQuery(ordered) }),
+        });
+        if (!resp.ok) continue; // e.g. composite index not deployed yet
+        const rows = await resp.json();
+        return (Array.isArray(rows) ? rows : [])
+          .filter((r) => r.document)
+          .map((r) => ({
+            id: String(r.document.name || '').split('/').pop(),
+            ...decodeFields(r.document.fields),
+          }))
+          .filter((o) => ACTIVE_STATUSES.includes(String(o.status || ''))
+            && !isPendingExpired(o, now));
+      }
+      throw err('ORDER_CREATE_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي، والطلب ما اتبعتش.');
+    };
+    const queryTrustByPhoneHash = async () => {
+      const accessToken = await accessTokenP;
+      const resp = await fetchFn(`${base}:runQuery`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ structuredQuery: {
+          from: [{ collectionId: 'commercePatientTrust' }],
+          where: { fieldFilter: {
+            field: { fieldPath: 'phoneHash' }, op: 'EQUAL',
+            value: { stringValue: phoneHash },
+          } },
+          limit: 5,
+        } }),
+      });
+      if (!resp.ok) return [];
+      const rows = await resp.json();
+      return (Array.isArray(rows) ? rows : [])
+        .filter((r) => r.document)
+        .map((r) => decodeFields(r.document.fields));
+    };
+
     const redemptionId = input.promoCode
       ? `${input.promoCode}_${claims.uid}`.replace(/[^A-Za-z0-9_-]/g, '_') : '';
     const loadPerRequestDocs = () => fsBatchGet([
@@ -584,6 +706,7 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
         ? `commercePharmacyPaymentPrivate/${encodeURIComponent(input.pharmacyId)}` : null,
       input.prescriptionThreadId
         ? `commerceRxThreads/${encodeURIComponent(input.prescriptionThreadId)}` : null,
+      `commercePatientTrust/${encodeURIComponent(claims.uid)}`,
     ]);
     const [loaded, config, pharmacy, firstPerRequestDocs] = await Promise.all([
       // Custom lines need the full catalogue for the medicine-name scan;
@@ -594,14 +717,69 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
       loadSharedPharmacy(projectId, input.pharmacyId, fsBatchGet),
       loadPerRequestDocs(),
     ]);
-    // Bounded replan on commit conflict: promo counters carry updateTime
-    // preconditions, so two simultaneous redemptions cannot both pass
-    // the per-user limit; the loser replans from fresh per-request docs
-    // and is rejected cleanly.
+    const hasRx = input.items.some((it) => isRxRequiredEntry(loaded.entries?.[it.medId]));
+    // Bounded replan on commit conflict: promo counters and the trust
+    // record carry updateTime preconditions, so two simultaneous
+    // creates cannot both pass the promo/active-order limits; the
+    // loser replans from fresh per-request docs and is rejected (or,
+    // with an idempotency key, returns the order that already landed).
     for (let attempt = 0; attempt < 3; attempt++) {
-      const [promoDoc, redemptionDoc, paymentDoc, threadDoc] =
+      const [promoDoc, redemptionDoc, paymentDoc, threadDoc, trustDocRaw] =
         attempt === 0 ? firstPerRequestDocs : await loadPerRequestDocs();
-      const orderId = randomId('DW');
+      const trust = trustDocRaw ? decodeFields(trustDocRaw.fields) : null;
+      const orderId = idempotentOrderId || randomId('DW');
+      // Idempotent replay: the deterministic order already exists.
+      if (idempotentOrderId
+          && (Array.isArray(trust?.activeOrderIds)
+            && trust.activeOrderIds.map(String).includes(orderId))) {
+        const existingDoc = await fsGet(`commerceOrders/${encodeURIComponent(orderId)}`);
+        if (existingDoc) {
+          const existing = { id: orderId, ...decodeFields(existingDoc.fields) };
+          if (String(existing.patientUid || '') !== claims.uid
+              || String(existing.fingerprint || '') !== fingerprint)
+            throw err('IDEMPOTENCY_KEY_REUSED', 409, 'مفتاح منع التكرار ده اتستخدم لطلب مختلف، حدّث الصفحة وجرّب تاني.');
+          await revokedP;
+          return reply({
+            ok: true, already: true, order: existing,
+            contactSaved: existing.contactStatus === 'saved',
+            message: 'الطلب ده اتبعت قبل كده بنفس المفتاح، ومفيش طلب مكرر اتعمل.',
+          }, 200, headers);
+        }
+      }
+      let activeOrderIds = (Array.isArray(trust?.activeOrderIds) ? trust.activeOrderIds : [])
+        .map(String).filter((id) => id !== orderId);
+      let activeOrders = null;
+      if (!trust || activeOrderIds.length >= 2) {
+        activeOrders = await queryActiveOrders();
+        activeOrderIds = activeOrders.map((o) => String(o.id)).filter((id) => id !== orderId);
+      }
+      const duplicate = findDuplicateOrder(
+        trust?.recentFingerprints, fingerprint, activeOrderIds, now)
+        || (activeOrders || []).find((o) => String(o.fingerprint || '') === fingerprint
+          && now - Number(o.createdAt || 0) < 15 * 60 * 1000
+          && String(o.id) !== orderId);
+      if (duplicate) {
+        const e = err('DUPLICATE_ORDER', 409,
+          'عندك طلب شبه ده بالظبط لسه شغال عند نفس الصيدلية، فما عملناش طلب مكرر. تابع الطلب الأول أو الغيه قبل ما تطلب تاني.');
+        e.existingOrderId = String(duplicate.orderId || duplicate.id || '');
+        throw e;
+      }
+      const gate = trustGateForOrder(trust, {
+        paymentMethod: input.paymentMethod, phoneVerified,
+        activeCount: activeOrderIds.length, hasRx, now,
+      });
+      // Same phone on another account with a bad record: cap to one
+      // active order (families share phones, so never a hard ban).
+      let sharedPhoneRisk = trust?.sharedPhoneRisk === true;
+      if (input.contact && trust?.phoneHash !== phoneHash) {
+        const others = await queryTrustByPhoneHash();
+        sharedPhoneRisk = others.some((t) => String(t.patientUid || '') !== claims.uid
+          && ['restricted', 'prepay', 'manual_review', 'suspended']
+            .includes(effectiveTrust(t, now).level));
+        if (sharedPhoneRisk && activeOrderIds.length >= 1)
+          throw err('ACTIVE_ORDER_LIMIT', 409,
+            'رقم الموبايل ده مرتبط بطلبات سابقة ما اتسلمتش، فالمسموح طلب واحد شغال في المرة لحد ما يخلص.');
+      }
       const redemption = redemptionDoc ? decodeFields(redemptionDoc.fields) : null;
       const { order } = planOrderCreate({
         uid: claims.uid, input, now, orderId,
@@ -614,11 +792,52 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
         paymentPrivate: paymentDoc ? decodeFields(paymentDoc.fields) : null,
         prescriptionThread: threadDoc ? decodeFields(threadDoc.fields) : null,
         assistantEnabled: orderAssistantEnabledFromEnv(env),
+        contact: input.contact, phoneVerified,
+        trustGate: gate, fingerprint,
       });
       const writes = [{
         update: { name: docName(`commerceOrders/${orderId}`), fields: encodeFields(order) },
         currentDocument: { exists: false },
       }];
+      if (input.contact) writes.push({
+        update: {
+          name: docName(`commerceOrderContacts/${orderId}`),
+          fields: encodeFields({
+            orderId, patientUid: claims.uid, pharmacyId: input.pharmacyId,
+            phone: input.contact.phone, address: input.contact.address,
+            gps: input.contact.gps || '', addressVersion: 1,
+            phoneVerified, createdAt: now, updatedAt: now,
+          }),
+        },
+        currentDocument: { exists: false },
+      });
+      // Trust record in the same commit: active list + fingerprint +
+      // phone binding, serialized by its updateTime precondition.
+      const nextTrust = {
+        ...(trust || emptyTrust(claims.uid, now)),
+        patientUid: claims.uid,
+        activeOrderIds: [...activeOrderIds, orderId],
+        recentFingerprints: [
+          ...(Array.isArray(trust?.recentFingerprints) ? trust.recentFingerprints : []),
+          { fingerprint, orderId, at: now },
+        ].slice(-20),
+        ...(input.contact ? { phoneHash, sharedPhoneRisk } : {}),
+        phoneVerified: phoneVerified || trust?.phoneVerified === true,
+        lastOrderAt: now, updatedAt: now,
+      };
+      const eff = effectiveTrust(nextTrust, now);
+      nextTrust.points = eff.points;
+      nextTrust.level = eff.level;
+      writes.push({
+        update: {
+          name: docName(`commercePatientTrust/${encodeURIComponent(claims.uid)}`),
+          fields: encodeFields(nextTrust),
+        },
+        updateMask: { fieldPaths: Object.keys(nextTrust) },
+        ...(trustDocRaw
+          ? { currentDocument: { updateTime: trustDocRaw.updateTime } }
+          : { currentDocument: { exists: false } }),
+      });
       if (input.promoCode) {
         const promo = decodeFields(promoDoc.fields);
         writes.push({
@@ -650,9 +869,32 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
         body: JSON.stringify({ writes }),
       });
       if (commit.ok)
-        return reply({ ok: true, order, message: 'تم إرسال الطلب للصيدلية.' }, 200, headers);
+        return reply({
+          ok: true, order, contactSaved: Boolean(input.contact),
+          ...(gate.notice ? { trustNotice: gate.notice } : {}),
+          ...(gate.prepayRequired ? { prepayRequired: true } : {}),
+          message: gate.prepayRequired
+            ? 'تم إرسال الطلب للصيدلية. الدفع مقدم بالتحويل: بيانات التحويل هتظهر بعد قبول الصيدلية وتأكيد الإجمالي، والتوصيل بيخرج بعد تأكيد الاستلام.'
+            : 'تم إرسال الطلب للصيدلية.',
+        }, 200, headers);
       if (commit.status !== 409 && commit.status !== 400)
         throw err('ORDER_CREATE_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي، والطلب ما اتبعتش.');
+      // Conflict: with an idempotency key the order may have landed
+      // from a parallel retry — return it instead of duplicating.
+      if (idempotentOrderId) {
+        const existingDoc = await fsGet(`commerceOrders/${encodeURIComponent(orderId)}`);
+        if (existingDoc) {
+          const existing = { id: orderId, ...decodeFields(existingDoc.fields) };
+          if (String(existing.patientUid || '') === claims.uid
+              && String(existing.fingerprint || '') === fingerprint)
+            return reply({
+              ok: true, already: true, order: existing,
+              contactSaved: existing.contactStatus === 'saved',
+              message: 'الطلب ده اتبعت قبل كده بنفس المفتاح، ومفيش طلب مكرر اتعمل.',
+            }, 200, headers);
+          throw err('IDEMPOTENCY_KEY_REUSED', 409, 'مفتاح منع التكرار ده اتستخدم لطلب مختلف، حدّث الصفحة وجرّب تاني.');
+        }
+      }
     }
     throw err('CONFLICT', 409, 'حصل تعارض أثناء إرسال الطلب، جرّب تاني. مفيش طلب مكرر اتبعت.');
   } catch (e) {
@@ -661,7 +903,8 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
     if (revokedP) { try { await revokedP; } catch (revErr) { e = revErr; } }
     if (e instanceof OrderFlowError || (e?.code && e?.status && e?.message)) {
       const h = e.retryAfterSec ? { ...headers, 'Retry-After': String(e.retryAfterSec) } : headers;
-      return reply({ ok: false, error: e.code, message: e.message }, e.status, h);
+      return reply({ ok: false, error: e.code, message: e.message,
+        ...(e.existingOrderId ? { existingOrderId: e.existingOrderId } : {}) }, e.status, h);
     }
     return reply({ ok: false, error: 'ORDER_CREATE_UNAVAILABLE', message: 'خدمة الطلبات مش متاحة دلوقتي، ومفيش حاجة اتبعتت.' }, 503, headers);
   }
