@@ -44,6 +44,9 @@ import {
  orderPaymentOf,
 } from './paymentMethods';
 import { requestNotificationPermission } from './dawayaNotifications';
+import {
+ ORDER_ASSISTANT_ENABLED, parseOrderAssistantText, AssistantLine,
+} from './orderAssistant';
 import DawayaCommerceAlerts from './DawayaCommerceAlerts';
 
 const STATUS_BADGE: Record<string, { label: string; bg: string; color: string }> = {
@@ -126,6 +129,9 @@ export default function DawayaUnifiedCommerceHub() {
  () => solvePrescriptionBudget(rxBudgetLines, Math.max(0, Number(rxBudgetEgp) || 0)),
  [rxBudgetLines, rxBudgetEgp]
  );
+ const [assistantText, setAssistantText] = useState('');
+ const [assistantPreview, setAssistantPreview] = useState<AssistantLine[] | null>(null);
+ const [customCart, setCustomCart] = useState<Array<{ name: string; qty: number }>>([]);
  const [promoInput, setPromoInput] = useState('');
  const [appliedCode, setAppliedCode] = useState('');
  const [orderChatDrafts, setOrderChatDrafts] = useState<Record<string, string>>({});
@@ -392,10 +398,10 @@ export default function DawayaUnifiedCommerceHub() {
  )
  : null;
  const discount = promo ? Math.round(((subtotal * promo.discountPct) / 100) * 100) / 100 : 0;
- const deliveryFee = rows.length > 0 && selectedPh ? (state.salesSettings.deliveryFeeOverrideEgp ?? selectedPh.deliveryFee) : 0;
+ const deliveryFee = (rows.length > 0 || customCart.length > 0) && selectedPh ? (state.salesSettings.deliveryFeeOverrideEgp ?? selectedPh.deliveryFee) : 0;
  const grandTotal = Math.max(0, Math.round((subtotal - discount + deliveryFee) * 100) / 100);
  return { rows, subtotal, discount, deliveryFee, grandTotal, promo };
- }, [state, selectedPh, appliedCode, flags.promoCodesEnabled, budgetDbMeds]);
+ }, [state, selectedPh, appliedCode, flags.promoCodesEnabled, budgetDbMeds, customCart.length]);
 
  const sales = state.salesSettings;
  const availablePaymentMethods = selectedPh
@@ -406,7 +412,7 @@ export default function DawayaUnifiedCommerceHub() {
  : availablePaymentMethods[0] || 'cash';
  const checkoutBlock = !sales.acceptingOrders ? 'استقبال الطلبات متوقف مؤقتًا'
  : selectedPh && availablePaymentMethods.length === 0 ? 'الصيدلية دي مش مفعّلة أي وسيلة دفع حاليًا — اختار صيدلية تانية'
- : cartSummary.subtotal - cartSummary.discount < sales.minimumOrderEgp ? `الحد الأدنى للأدوية بعد الخصم ${sales.minimumOrderEgp} ج.م`
+ : customCart.length === 0 && cartSummary.subtotal - cartSummary.discount < sales.minimumOrderEgp ? `الحد الأدنى للأدوية بعد الخصم ${sales.minimumOrderEgp} ج.م`
  : '';
 
  const addrValid = state.customerAddress.trim().length >= 6;
@@ -414,7 +420,7 @@ export default function DawayaUnifiedCommerceHub() {
  const canCheckout =
  !checkoutBlock &&
  Boolean(selectedPh) &&
- cartSummary.rows.length > 0 &&
+ (cartSummary.rows.length > 0 || customCart.length > 0) &&
  !cartSummary.rows.some((r) => r.calc.priceUnavailable) &&
  (!flags.mandatoryContactAutoReveal || (addrValid && phoneValid));
 
@@ -430,6 +436,56 @@ export default function DawayaUnifiedCommerceHub() {
  })
  .filter((c) => c.qty > 0),
  }));
+ };
+
+ const reviewAssistantText = () => {
+ const catalogue = (budgetDbMeds || []).map((m) => ({
+ id: m.i, nameAr: m.a || '', nameEn: m.n || '', price: m.p, category: m.k, ingredient: m.g,
+ }));
+ const result = parseOrderAssistantText(assistantText, catalogue);
+ if (!result.lines.length) {
+ setOrderError('اكتب اللي محتاجه الأول، مثال: عايز 2 فرشة أسنان ومعجون أسنان وبانادول');
+ setAssistantPreview(null);
+ return;
+ }
+ setOrderError('');
+ setAssistantPreview(result.lines);
+ };
+ const confirmAssistantPreview = () => {
+ if (!assistantPreview) return;
+ const usable = assistantPreview.filter((l) => l.kind !== 'needsPharmacist');
+ if (!usable.length) {
+ setOrderError('البنود دي محتاجة كتالوج أو روشتة، فما اتضافتش. عدّل كلامك أو اختارها من الموسوعة.');
+ return;
+ }
+ updateState((prev) => {
+ const nextCart = [...(prev.cart || [])];
+ for (const line of usable) {
+ if (line.kind !== 'catalogue') continue;
+ const key = `${line.medId}__box`;
+ const existing = nextCart.find((c) => c.cartKey === key);
+ if (existing) existing.qty += line.qty;
+ else nextCart.push({
+ cartKey: key, medId: line.medId, medName: line.name,
+ unit: 'box' as RetailUnit, qty: line.qty,
+ customBoxPrice: line.unitPrice || undefined,
+ });
+ }
+ return { ...prev, cart: nextCart };
+ });
+ setCustomCart((prev) => {
+ const next = [...prev];
+ for (const line of usable) {
+ if (line.kind !== 'custom') continue;
+ const existing = next.find((c) => c.name === line.name);
+ if (existing) existing.qty = Math.min(20, existing.qty + line.qty);
+ else next.push({ name: line.name, qty: line.qty });
+ }
+ return next.slice(0, 10);
+ });
+ setAssistantPreview(null);
+ setAssistantText('');
+ notify('اتضافت البنود لطلبك — راجعها تحت واختار الصيدلية قبل الإرسال');
  };
 
  const handleConfirmPurchase = async () => {
@@ -462,6 +518,7 @@ export default function DawayaUnifiedCommerceHub() {
  serverOrder = await submitCommerceOrder({
  pharmacyId: selectedPh.id,
  items: cartSummary.rows.map((r) => ({ medId: r.medId, unit: r.unit, qty: r.qty })),
+ customItems: customCart.map((c) => ({ name: c.name, qty: c.qty })),
  paymentMethod: chosenPaymentMethod,
  promoCode: cartSummary.promo?.code || appliedCode || undefined,
  patientName,
@@ -492,6 +549,7 @@ export default function DawayaUnifiedCommerceHub() {
  if (user?.uid) {
  void saveCustomerDeliveryToAccount(user.uid, contact.phone, contact.address);
  }
+ setCustomCart([]);
  updateState((prev) => ({
  ...prev,
  cart: [],
@@ -1015,8 +1073,72 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  )}
  </div>
 
+ {ORDER_ASSISTANT_ENABLED && (
+ <div style={{ display: 'grid', gap: '10px', padding: '14px', borderRadius: '16px', background: '#F8FAFC', border: '1.5px solid #0a6b4e' }}>
+ <div style={{ fontWeight: 900, fontSize: '0.95rem', color: '#0D1F38' }}>مساعد الطلب</div>
+ <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569', lineHeight: 1.7 }}>
+ اكتب اللي محتاجه بكلامك، وراجع قبل ما تبعت. المساعد ما بيقراش شاتك مع الصيدلية.
+ اللي في الكتالوج هيتضاف بسعره، واللي مش في الكتالوج (فرشة، معجون...) هيبقى طلب خاص:
+ الصيدلية تسعّره أو تعتذر عنه، وانت توافق على الإجمالي النهائي قبل الدفع.
+ </div>
+ <textarea
+ value={assistantText}
+ onChange={(e) => { setAssistantText(e.target.value); setAssistantPreview(null); }}
+ placeholder="مثال: عايز 2 فرشة أسنان ومعجون أسنان وبانادول"
+ rows={2}
+ style={{ width: '100%', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '10px 12px', fontSize: '0.88rem', fontWeight: 700, background: '#FFFFFF', resize: 'vertical' }}
+ />
+ <button
+ type="button"
+ onClick={reviewAssistantText}
+ style={{ justifySelf: 'start', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 18px', fontWeight: 800, fontSize: '0.84rem', cursor: 'pointer' }}
+ >
+ راجع الطلب
+ </button>
+ {assistantPreview && (
+ <div style={{ display: 'grid', gap: '8px' }}>
+ {assistantPreview.map((line, idx) => (
+ <div key={idx} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', padding: '9px 11px', borderRadius: '10px', background: line.kind === 'needsPharmacist' ? '#FFFBEB' : '#FFFFFF', border: `1px solid ${line.kind === 'needsPharmacist' ? '#FDE68A' : '#E2E8F0'}`, fontSize: '0.82rem', fontWeight: 700, color: '#0D1F38' }}>
+ <span>{line.name} × {line.qty}</span>
+ <span style={{ color: line.kind === 'custom' ? '#92400E' : line.kind === 'needsPharmacist' ? '#B45309' : '#065F46' }}>
+ {line.kind === 'catalogue'
+ ? `من الكتالوج${line.unitPrice != null ? ` — ${line.unitPrice} ج.م` : ''}`
+ : line.kind === 'custom'
+ ? 'طلب خاص — السعر عند الصيدلية'
+ : line.reason}
+ </span>
+ </div>
+ ))}
+ <button
+ type="button"
+ onClick={confirmAssistantPreview}
+ style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '11px 18px', fontWeight: 800, fontSize: '0.86rem', cursor: 'pointer' }}
+ >
+ أكّد وضيف لطلبي
+ </button>
+ </div>
+ )}
+ {customCart.length > 0 && (
+ <div style={{ display: 'grid', gap: '8px' }}>
+ <div style={{ fontWeight: 900, fontSize: '0.84rem', color: '#0D1F38' }}>طلبات خاصة في طلبك</div>
+ {customCart.map((c) => (
+ <div key={c.name} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px', padding: '9px 11px', borderRadius: '10px', background: '#FFFBEB', border: '1px solid #FDE68A', fontSize: '0.82rem', fontWeight: 700, color: '#0D1F38' }}>
+ <span>{c.name} — السعر عند الصيدلية</span>
+ <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+ <button type="button" aria-label={`قلل ${c.name}`} onClick={() => setCustomCart((prev) => prev.map((x) => x.name === c.name ? { ...x, qty: x.qty - 1 } : x).filter((x) => x.qty > 0))} style={{ border: '1px solid #CBD5E1', background: '#FFFFFF', borderRadius: '8px', width: '28px', height: '28px', fontWeight: 900, cursor: 'pointer' }}>-</button>
+ <strong>{c.qty}</strong>
+ <button type="button" aria-label={`زود ${c.name}`} onClick={() => setCustomCart((prev) => prev.map((x) => x.name === c.name ? { ...x, qty: Math.min(20, x.qty + 1) } : x))} style={{ border: '1px solid #CBD5E1', background: '#FFFFFF', borderRadius: '8px', width: '28px', height: '28px', fontWeight: 900, cursor: 'pointer' }}>+</button>
+ <button type="button" onClick={() => setCustomCart((prev) => prev.filter((x) => x.name !== c.name))} style={{ border: 'none', background: 'transparent', color: '#B91C1C', fontWeight: 800, cursor: 'pointer' }}>شيل</button>
+ </span>
+ </div>
+ ))}
+ </div>
+ )}
+ </div>
+ )}
+
  {/* Cart Items */}
- {cartSummary.rows.length === 0 ? (
+ {cartSummary.rows.length === 0 && customCart.length === 0 ? (
  <div style={{ textAlign: 'center', padding: '32px 16px', background: '#F8FAFC', borderRadius: '16px', border: '1.5px dashed #CBD5E1', display: 'grid', gap: '12px', justifyItems: 'center'}}>
  <UnslopIcon name="cart"size={32} color="#94A3B8"/>
  <div style={{ fontWeight: 800, fontSize: '0.96rem', color: '#0D1F38'}}>عربة التسوق فارغة حاليًا</div>
@@ -1161,7 +1283,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  )}
 
  {/* Mandatory Address & Mobile Phone */}
- {cartSummary.rows.length > 0 && (
+ {(cartSummary.rows.length > 0 || customCart.length > 0) && (
  <div
  style={{
  padding: '14px',
@@ -1205,7 +1327,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  {/* Payment method: only what this pharmacy enabled. Transfer
  identifiers are never shown here — they appear inside the order
  after the pharmacy accepts and the final total is fixed. */}
- {selectedPh && cartSummary.rows.length > 0 && (
+ {selectedPh && (cartSummary.rows.length > 0 || customCart.length > 0) && (
  <div style={{ display: 'grid', gap: '8px' }}>
  <div style={{ fontWeight: 900, fontSize: '0.86rem', color: '#0D1F38' }}>وسيلة الدفع</div>
  {availablePaymentMethods.length === 0 ? (
@@ -1243,7 +1365,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  )}
 
  {/* Totals & Confirm Button */}
- {cartSummary.rows.length > 0 && (
+ {(cartSummary.rows.length > 0 || customCart.length > 0) && (
  <div style={{ borderTop: '1px solid #E2E8F0', paddingTop: '12px', display: 'grid', gap: '6px', fontSize: '0.86rem'}}>
  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#475569', fontWeight: 700 }}>
  <span>إجمالي الأدوية</span>
@@ -1260,9 +1382,14 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <span>{cartSummary.deliveryFee === 0 ? 'مجاني': `${cartSummary.deliveryFee} ج.م`}</span>
  </div>
  <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800, fontSize: '1.05rem', color: '#0D1F38', paddingTop: '4px'}}>
- <span>الصافي</span>
+ <span>{customCart.length > 0 ? 'الصافي المؤقت (من غير الطلبات الخاصة)' : 'الصافي'}</span>
  <span style={{ color: '#0097A7'}}>{cartSummary.grandTotal} ج.م</span>
  </div>
+ {customCart.length > 0 && (
+ <div style={{ padding: '10px 12px', borderRadius: '10px', background: '#FFFBEB', color: '#92400E', fontWeight: 800, fontSize: '0.8rem', lineHeight: 1.7 }}>
+ الصيدلية هتسعّر الطلبات الخاصة أو تعتذر عنها، وانت توافق على الإجمالي النهائي قبل الدفع.
+ </div>
+ )}
  {sales.checkoutNotice && <div style={{ padding: '12px', background: '#EFF6FF', color: '#1E40AF', borderRadius: '10px'}}>{sales.checkoutNotice}</div>}
  {checkoutBlock && <div style={{ padding: '12px', background: '#FFFBEB', color: '#92400E', borderRadius: '10px', fontWeight: 800 }}>{checkoutBlock}</div>}
  {orderError && (
@@ -1279,7 +1406,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  setCheckoutHint('اختر الصيدلية اللي عايز تطلب منها الأول.');
  return;
  }
- if (cartSummary.rows.length === 0) {
+ if (cartSummary.rows.length === 0 && customCart.length === 0) {
  setCheckoutHint('العربة فاضية — أضف دواء من موسوعة الأدوية الأول.');
  return;
  }
@@ -1582,6 +1709,26 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  </div>
  );
  })}
+ {(ord.customItems || []).map((c) => (
+ <div
+ key={c.customId}
+ style={{
+ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px',
+ padding: '8px 10px', borderRadius: '10px', fontSize: '0.8rem',
+ background: c.availability === 'unavailable' ? '#FEF2F2' : '#FFFBEB',
+ border: `1px solid ${c.availability === 'unavailable' ? '#FECACA' : '#FDE68A'}`,
+ }}
+ >
+ <strong style={{ color: '#0D1F38' }}>{c.name} ({c.qty}) — طلب خاص</strong>
+ <span style={{ fontSize: '0.72rem', fontWeight: 800, color: c.availability === 'unavailable' ? '#991B1B' : '#92400E' }}>
+ {c.availability === 'unavailable'
+ ? 'الصيدلية اعتذرت عن البند ده'
+ : c.availability === 'available' && c.unitPrice != null
+ ? `الصيدلية سعّرته ${c.unitPrice} ج.م للوحدة`
+ : 'السعر عند الصيدلية — لسه ما اتسعّرش'}
+ </span>
+ </div>
+ ))}
  </div>
 
  {(() => {
@@ -1692,7 +1839,8 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  الصيدلية جهّزت المتوفر — محتاجين موافقتك
  </div>
  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#92400E'}}>
- الإجمالي المؤقت لو وافقت: {ord.totalsProvisional ? (ord.provisionalTotal ?? ord.collectedCash) : ord.collectedCash} ج.م
+ الإجمالي النهائي لو وافقت: {ord.totalsProvisional ? (ord.provisionalTotal ?? ord.collectedCash) : ord.collectedCash} ج.م
+ {(ord.customItems || []).some((c) => c.availability === 'available') ? `— شامل الطلبات الخاصة اللي الصيدلية سعّرتها (${ord.customSubtotal ?? 0} ج.م)` : ''}
  {sum.alternativeCount > 0 ? `— منه بدائل بـ${sum.alternativeSubtotal} ج.م لسه ما اتحاسبتش ولا اتخصمت من مخزون الصيدلية، وخصمها وحسابها بيحصل بس لو وافقت` : ''}
  {sum.deduction > 0 ? `— اتخصم ${sum.deduction} ج.م من ${sum.gross} ج.م عشان النواقص` : ''}
  </div>
