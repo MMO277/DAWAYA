@@ -65,9 +65,7 @@ export default function PharmacySheetImportReview({
  {fileName} — لسه مفيش أي حاجة اتكتبت. راجع المطابقات وبعدين أكّد.
  </div>
  </div>
- <button type="button"onClick={onCancel} style={{ border: 'none', background: 'transparent', fontWeight: 900, fontSize: '1rem', cursor: 'pointer', color: '#475569'}}>
- 
- </button>
+ <button type="button"onClick={onCancel} style={{ border: 'none', background: 'transparent', fontWeight: 900, fontSize: '1rem', cursor: 'pointer', color: '#475569'}} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>

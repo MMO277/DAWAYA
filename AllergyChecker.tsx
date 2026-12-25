@@ -207,10 +207,7 @@ export default function AllergyChecker() {
  <button
  type="button"
  className="btn-secondary small"
- onClick={() => setCustomDrugQuery('')}
- >
- 
- </button>
+ onClick={() => setCustomDrugQuery('')} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  )}
  </div>
  <datalist id="allergy-brand-suggestions">

@@ -1725,9 +1725,7 @@ export default function Home() {
  padding: '4px 6px',
  }}
  aria-label={tr(lang, 'مسح البحث', 'Clear search')}
- >
- 
- </button>
+ ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  )}
 
  {/* Voice Search Button */}
@@ -2482,8 +2480,10 @@ export default function Home() {
  onClick={dismissWelcomeModal}
  aria-label={isAr ? 'إغلاق': 'Close'}
  style={{
- width: '34px',
- height: '34px',
+ width: '44px',
+ height: '44px',
+ minWidth: '44px',
+ minHeight: '44px',
  borderRadius: '50%',
  border: '1.5px solid #cbd5e1',
  background: '#f8fafc',

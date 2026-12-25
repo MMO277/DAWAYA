@@ -369,7 +369,7 @@ export function HealthProfilePrivacyGate({
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
  <b>{isAr ? 'إعداد قفل الخصوصية لملفك الصحي (4 أرقام + بصمة الهاتف)': 'Configure Health Profile Privacy PIN & Biometrics'}</b>
- <button type="button"className="btn small ghost"onClick={() => setSetupModalOpen(false)}></button>
+ <button type="button"className="btn small ghost"onClick={() => setSetupModalOpen(false)} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
  <form onSubmit={handleSaveNewPin} style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center'}}>
  <input

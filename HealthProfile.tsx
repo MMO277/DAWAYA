@@ -1332,9 +1332,7 @@ export default function HealthProfile() {
  </div>
  <div className="allergy-badges">
  {renderSeverityBadge(all.severity)}
- <button type="button"className="btn-secondary danger"onClick={() => deleteAllergy(all.id)}>
- 
- </button>
+ <button type="button"className="btn-secondary danger"onClick={() => deleteAllergy(all.id)}>{isAr ? 'حذف' : 'Delete'}</button>
  </div>
  </div>
 
@@ -1425,7 +1423,7 @@ export default function HealthProfile() {
  ? "مكتمل"
  : "Past"}
  </span>
- <button type="button"className="undo-btn"onClick={() => deleteMedication(m.id, m.drugName)}></button>
+ <button type="button"className="undo-btn"onClick={() => deleteMedication(m.id, m.drugName)}>{isAr ? 'حذف' : 'Delete'}</button>
  </div>
  </div>
  </div>
@@ -1484,7 +1482,7 @@ export default function HealthProfile() {
  </small>
  </div>
  </div>
- <button type="button"className="undo-btn"onClick={() => deleteMedicalDocument(docItem.id)}></button>
+ <button type="button"className="undo-btn"onClick={() => deleteMedicalDocument(docItem.id)}>{isAr ? 'حذف' : 'Delete'}</button>
  </div>
  </div>
  ))}
@@ -1511,7 +1509,7 @@ export default function HealthProfile() {
  <div className="modal-card"onClick={(e) => e.stopPropagation()}>
  <div className="modal-head">
  <h3>{isAr ? 'تسجيل دواء يسبب حساسية للمريض': 'Record Drug Allergy'}</h3>
- <button type="button"className="close-btn"onClick={() => setShowAllergyModal(false)}></button>
+ <button type="button"className="close-btn"onClick={() => setShowAllergyModal(false)} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  <form onSubmit={addAllergy} className="stack modal-form">
@@ -1626,7 +1624,7 @@ export default function HealthProfile() {
  <div className="modal-card"onClick={(e) => e.stopPropagation()}>
  <div className="modal-head">
  <h3>{isAr ? 'إضافة دواء إلى السجل': 'Add Medication'}</h3>
- <button type="button"className="close-btn"onClick={() => setShowMedModal(false)}></button>
+ <button type="button"className="close-btn"onClick={() => setShowMedModal(false)} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  <form onSubmit={addMedication} className="stack modal-form">

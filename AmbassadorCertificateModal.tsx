@@ -502,10 +502,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  padding: '6px 12px',
  cursor: 'pointer',
  fontWeight: 700,
- }}
- >
- 
- </button>
+ }} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  {/* Name Customization Input */}

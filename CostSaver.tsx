@@ -673,9 +673,7 @@ export default function CostSaver() {
  className="btn small ghost"
  onClick={() => handleRemoveFromBasket(r.item.productId)}
  title={tr(lang, 'حذف من الروشتة', 'Remove')}
- >
- 
- </button>
+ >{isAr ? 'حذف' : 'Delete'}</button>
  </td>
  </tr>
  ))}

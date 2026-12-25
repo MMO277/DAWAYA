@@ -594,9 +594,7 @@ export default function SmartLabAndRxPhotoScanner() {
  className="chip"
  onClick={() => speakText(`${m.nameAr}: الرقم ${m.val} ${m.unit}. ${m.meaningAr}`, lang)}
  style={{ fontSize: '0.75rem', padding: '3px 8px'}}
- >
- 
- </button>
+ >{isAr ? 'استمع' : 'Listen'}</button>
  </div>
  </div>
  );

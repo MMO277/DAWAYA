@@ -112,17 +112,17 @@ export function SmartWelcomeOnboardingBanner() {
               color: '#ffffff',
               cursor: 'pointer',
               fontSize: '1rem',
-              width: '28px',
-              height: '28px',
+              width: '44px',
+              height: '44px',
+              minWidth: '44px',
+              minHeight: '44px',
               borderRadius: '50%',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
             }}
             title={isAr ? 'إغلاق': 'Dismiss'}
-          >
-            
-          </button>
+          ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
         </div>
       </div>
     </div>

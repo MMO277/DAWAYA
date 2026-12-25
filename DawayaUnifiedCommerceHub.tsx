@@ -2058,9 +2058,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  onClick={() => rateDeliveredOrder(ord, n)}
  aria-label={`${n} نجوم`}
  style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.5rem', lineHeight: 1, color: '#F59E0B'}}
- >
- 
- </button>
+ ><span aria-hidden="true">★</span></button>
  ))}
  </div>
  </>

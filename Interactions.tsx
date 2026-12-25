@@ -215,9 +215,7 @@ export default function Interactions() {
  fontWeight: 900,
  }}
  aria-label="Remove"
- >
- 
- </button>
+ ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </span>
  ))}
  </div>

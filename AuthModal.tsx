@@ -1032,9 +1032,7 @@ export default function AuthModal() {
  className="auth-close"
  onClick={closeAuthModal}
  aria-label={isAr ? 'إغلاق': 'Close'}
- >
- 
- </button>
+ ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  )}
 
  {/* Stage B — glass login panel */}
@@ -1046,9 +1044,7 @@ export default function AuthModal() {
  className="auth-close"
  onClick={closeAuthModal}
  aria-label={isAr ? 'إغلاق': 'Close'}
- >
- 
- </button>
+ ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
 
  {/* Modal Header */}
  <div className="auth-head">

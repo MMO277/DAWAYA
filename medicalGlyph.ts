@@ -15,11 +15,11 @@ const MAP: Record<string, IconName> = {
   '✓': 'check', '🍼': 'baby', '👶': 'baby', '✈': 'activity', '🧳': 'package',
 };
 const VALID = new Set(['heart','lungs','bone','brain','tooth','ear',
-'skin','bacteria','virus','cell','eye','pill','syringe','stethoscope','thermometer','activity','baby',
+'skin','stomach','kidney','droplet','bacteria','virus','cell','eye','pill','syringe','stethoscope','thermometer','activity','baby',
 'hospital','shieldCheck','flaskConical','ban','search','fileText','messageCircle','clipboardList',
-'triangleAlert','circleCheck','check','package','clock','calendar','users','star','sparkles']);
+'triangleAlert','circleCheck','check','package','clock','calendar','users','star','sparkles','scanLine']);
 
-const DROPPED = new Set(['kidney', 'stomach', 'liver', 'intestine']);
+const DROPPED = new Set(['liver', 'intestine']);
 export function glyphName(value?: string | null): IconName {
   if (!value) return 'sparkles';
   const v = value.trim();

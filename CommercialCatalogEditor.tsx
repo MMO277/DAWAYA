@@ -220,7 +220,7 @@ export function QuickProductEditorModal({
  : tr(lang, `تعديل بيانات وسعر وباركود: ${draft.tradeNameAr || draft.tradeNameEn}`, `Edit Price, Barcode & Details: ${draft.tradeNameEn}`)}
  </h2>
  </div>
- <button type="button"className="btn ghost small"onClick={onClose}></button>
+ <button type="button"className="btn ghost small"onClick={onClose} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  <p className="small muted"style={{ margin: 0 }}>

@@ -734,9 +734,7 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
               className="close-popup-btn"
               onClick={() => setSosOpen(false)}
               aria-label="Close SOS"
-            >
-              
-            </button>
+            ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
           </div>
 
           <div className="popup-body stack"style={{ padding: '16px'}}>
@@ -997,9 +995,7 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
                           type="button"
                           className="chip"
                           onClick={() => speakText(plainText, lang)}
-                        >
-                          
-                        </button>
+                        >{isAr ? 'استمع' : 'Listen'}</button>
                       )}
                     </div>
                     {m.text && (
@@ -1128,9 +1124,7 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
                       type="button"
                       className="chip"
                       onClick={() => speakText(plainText, lang)}
-                    >
-                      
-                    </button>
+                    >{isAr ? 'استمع' : 'Listen'}</button>
                   </div>
                 </div>
               );

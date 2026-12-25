@@ -767,9 +767,7 @@ export default function DailyScheduleGenerator() {
                   className="btn ghost small schedule-del-btn"
                   onClick={() => removeRow(row.id)}
                   title={tr(lang, 'حذف هذا الدواء', 'Remove medication')}
-                >
-                  
-                </button>
+                >{isAr ? 'حذف' : 'Delete'}</button>
               )}
             </div>
           ))}

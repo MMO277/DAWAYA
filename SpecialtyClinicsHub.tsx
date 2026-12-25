@@ -10,6 +10,10 @@ export interface SpecialtyClinicCard {
  id: string;
  to: string;
  icon: string;
+ specialtyAr: string;
+ specialtyEn: string;
+ keywordsAr: string[];
+ keywordsEn: string[];
  titleAr: string;
  titleEn: string;
  consultantBadgeAr: string;
@@ -27,7 +31,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'missed-dose-rescue',
  to: '/missed-dose-rescue',
- icon: '',
+ icon: 'pill',
+ specialtyAr: 'الجرعة المنسية',
+ specialtyEn: 'Missed Dose',
+ keywordsAr: ['حبة منع الحمل', 'أنسولين', 'نسيت الجرعة'],
+ keywordsEn: ['birth control pill', 'insulin', 'missed dose'],
  titleAr: 'دليل وموجه إنقاذ الجرعة المنسية السريري (حبة منع الحمل، أنسولين، ضغط، مضاد)',
  titleEn: 'Clinical Missed Dose Emergency Protocol & Action Guide',
  consultantBadgeAr: 'استشاري الصيدلة السريرية وسلامة الدواء',
@@ -50,7 +58,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'doctor-visit-prep',
  to: '/doctor-visit-prep',
- icon: '',
+ icon: 'stethoscope',
+ specialtyAr: 'تحضير الكشف',
+ specialtyEn: 'Doctor Visit',
+ keywordsAr: ['شكوى', 'أسئلة للدكتور', 'كشف'],
+ keywordsEn: ['complaint', 'questions', 'appointment'],
  titleAr: 'مُحضّر كشف العيادة وزيارة الطبيب الذكي (تجهيز الشكوى وأهم 5 أسئلة)',
  titleEn: 'Smart Doctor Visit & Clinical Brief Prep (11 Specialties)',
  consultantBadgeAr: 'استشاري التواصل الطبي وجودة الرعاية',
@@ -73,7 +85,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'vaccine-tracker',
  to: '/vaccine-tracker',
- icon: '',
+ icon: 'syringe',
+ specialtyAr: 'التطعيمات',
+ specialtyEn: 'Vaccines',
+ keywordsAr: ['تطعيمات الأطفال', 'مكتب الصحة', 'سخونية بعد التطعيم'],
+ keywordsEn: ['child vaccines', 'health office', 'fever'],
  titleAr: 'رادار وحاسبة مواعيد تطعيمات وزارة الصحة المصرية للأطفال والكبار',
  titleEn: 'Egyptian Mandatory & Recommended Vaccine Tracker by Birthdate',
  consultantBadgeAr: 'استشاري طب الأطفال والوقاية والمناعة',
@@ -96,7 +112,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'chronic-meal-planner',
  to: '/meal-planner',
- icon: '',
+ icon: 'heartPulse',
+ specialtyAr: 'وجبات الأمراض المزمنة',
+ specialtyEn: 'Chronic Meals',
+ keywordsAr: ['سكر', 'ضغط', 'كلى', 'نقرس'],
+ keywordsEn: ['diabetes', 'blood pressure', 'kidney', 'gout'],
  titleAr: 'مُولّد وجبات الأمراض المزمنة المصري (السكر، الضغط، الكلى، الدهون، النقرس)',
  titleEn: 'Egyptian Chronic Disease Smart Meal Planner & Carb Tracker',
  consultantBadgeAr: 'استشاري التغذية العلاجية والأمراض المزمنة',
@@ -121,7 +141,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'interactive-body-map',
  to: '/#body-map-section',
- icon: '',
+ icon: 'activity',
+ specialtyAr: 'خريطة الجسم',
+ specialtyEn: 'Body Map',
+ keywordsAr: ['مكان الوجع', 'ألم', 'جسم الإنسان'],
+ keywordsEn: ['pain location', 'body', 'symptoms'],
  titleAr: 'خريطة جسم الإنسان التفاعلية (اضغط بإيدك على مكان الوجع في الجسم!)',
  titleEn: 'Interactive Front/Back Human Body Symptom Map',
  consultantBadgeAr: 'التشخيص البصري التفاعلي باللمس',
@@ -144,7 +168,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'food-drug-interaction-checker',
  to: '/food-drug-checker',
- icon: '',
+ icon: 'pill',
+ specialtyAr: 'الأكل مع الدواء',
+ specialtyEn: 'Food & Drugs',
+ keywordsAr: ['شاي وقهوة', 'لبن', 'عرقسوس'],
+ keywordsEn: ['tea and coffee', 'dairy', 'licorice'],
  titleAr: 'فاحص «الأكل والشرب مع دوائك» (الشاي، القهوة، اللبن، العرقسوس، الملوخية)',
  titleEn: 'Egyptian Food, Drink & Timing vs. Medication Checker',
  consultantBadgeAr: 'استشاري الصيدلة الإكلينيكية والتغذية العلاجية',
@@ -167,7 +195,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'smart-lab-photo-scanner',
  to: '/lab-photo-scanner',
- icon: '',
+ icon: 'scanLine',
+ specialtyAr: 'ماسح التحاليل',
+ specialtyEn: 'Lab Scanner',
+ keywordsAr: ['صورة تحليل', 'روشتة', 'كاميرا'],
+ keywordsEn: ['lab photo', 'prescription', 'camera'],
  titleAr: 'الماسح الذكي لورق التحاليل والروشتات بالكاميرا والمؤشرات الملونة',
  titleEn: 'AI Lab Report & Prescription Photo Scanner with Visual Gauges',
  consultantBadgeAr: 'محرك الذكاء الاصطناعي لقراءة التحاليل والروشتات',
@@ -190,7 +222,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'visual-organ-drug-simulator',
  to: '/organ-simulator',
- icon: '',
+ icon: 'cell',
+ specialtyAr: 'محاكي الأعضاء',
+ specialtyEn: 'Organ Simulator',
+ keywordsAr: ['كلى', 'معدة', 'بخاخ'],
+ keywordsEn: ['kidney', 'stomach', 'inhaler'],
  titleAr: 'محاكي الأثر البصري للدواء والتفاعلات داخل أعضاء الجسم',
  titleEn: 'Interactive Visual Organ & Drug Reaction Simulator',
  consultantBadgeAr: 'محاكاة الفسيولوجيا وعلم الأدوية المرئي',
@@ -213,7 +249,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'smart-symptom-triage',
  to: '/symptom-triage',
- icon: '',
+ icon: 'search',
+ specialtyAr: 'تشخيص الأعراض',
+ specialtyEn: 'Symptom Triage',
+ keywordsAr: ['أكشف عند مين؟', 'طوارئ؟', 'وجع'],
+ keywordsEn: ['which doctor?', 'emergency?', 'pain'],
  titleAr: 'مشخص الأعراض الذكي: اكشف عند أنهي دكتور؟ وهل الحالة طوارئ؟',
  titleEn: 'Smart Symptom Triage & Medical Specialty Finder',
  consultantBadgeAr: 'استشاري الفرز الإكلينيكي والطوارئ',
@@ -228,7 +268,7 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
       '٣. فرز آلام البطن (الزائدة الدودية مقابل المرارة والقولون)',
  '٤. فرز آلام الجنب، المغص الكلوي، وتغير لون البول',
  '٥. فرز آلام أسفل الظهر، عرق النسا، والنقرس والمفاصل',
-      '٦. تحويل ذكي ومباشر للعيادة المختصة من الـ 20 عيادة بالموقع',
+      '٦. تحويل ذكي ومباشر للعيادة المختصة بالموقع',
     ],
  modulesEn: [
       '1. Head, Vertigo, Stroke FAST & Migraine Triage',
@@ -242,7 +282,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'obgyn-pregnancy',
  to: '/pregnancy-guide',
- icon: '',
+ icon: 'baby',
+ specialtyAr: 'النساء والحمل',
+ specialtyEn: 'Pregnancy',
+ keywordsAr: ['حمل', 'ولادة', 'رضاعة'],
+ keywordsEn: ['pregnancy', 'delivery', 'breastfeeding'],
  titleAr: 'عيادة النساء والتوليد ومتابعة الحمل والرضاعة',
  titleEn: 'Obstetrics, Pregnancy & Lactation Clinic',
  consultantBadgeAr: 'استشاري نساء وتوليد (40 سنة خبرة)',
@@ -271,7 +315,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'pediatrics-newborn',
  to: '/baby-first-year',
- icon: '',
+ icon: 'baby',
+ specialtyAr: 'الأطفال والرضع',
+ specialtyEn: 'Pediatrics',
+ keywordsAr: ['حديثي الولادة', 'تطعيمات', 'سخونية'],
+ keywordsEn: ['newborn', 'vaccines', 'fever'],
  titleAr: 'عيادة طب الأطفال وحديثي الولادة وأول سنة',
  titleEn: 'Pediatrics, Neonatology & First-Year Clinic',
  consultantBadgeAr: 'استشاري طب الأطفال وحديثي الولادة',
@@ -297,14 +345,18 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
       '6. Jaundice, Fever, Umbilical Cord & Choking Rescue',
     ],
  subTools: [
- { to: '/pediatric-helper', labelAr: 'حاسبة جرعات أشربة الأطفال بالوزن والسرنجة', labelEn: 'Weight-Based Syrup Calculator', icon: ''},
- { to: '/baby-milk', labelAr: 'دليل وبدائل حليب الأطفال والألبان العلاجية', labelEn: 'Baby Milk Formula Navigator', icon: ''},
+ { to: '/pediatric-helper', labelAr: 'حاسبة جرعات أشربة الأطفال بالوزن والسرنجة', labelEn: 'Weight-Based Syrup Calculator', icon: 'pill'},
+ { to: '/baby-milk', labelAr: 'دليل وبدائل حليب الأطفال والألبان العلاجية', labelEn: 'Baby Milk Formula Navigator', icon: 'baby'},
     ],
   },
   {
  id: 'orthopedics-gout',
  to: '/ortho-clinic',
- icon: '',
+ icon: 'bone',
+ specialtyAr: 'العظام والمفاصل',
+ specialtyEn: 'Orthopedics',
+ keywordsAr: ['ظهر وغضروف', 'ركبة', 'نقرس'],
+ keywordsEn: ['back pain', 'knee', 'gout'],
  titleAr: 'عيادة العظام والمفاصل والعمود الفقري والنقرس',
  titleEn: 'Orthopedics, Spine, Sciatica & Gout Clinic',
  consultantBadgeAr: 'استشاري جراحة العظام والعمود الفقري والروماتيزم',
@@ -333,7 +385,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'gastro-ibs-hpylori',
  to: '/gastro-clinic',
- icon: '',
+ icon: 'stomach',
+ specialtyAr: 'الجهاز الهضمي',
+ specialtyEn: 'Gastroenterology',
+ keywordsAr: ['حموضة', 'قولون عصبي', 'جرثومة المعدة', 'ارتجاع'],
+ keywordsEn: ['heartburn', 'IBS', 'H. pylori', 'reflux'],
  titleAr: 'عيادة الجهاز الهضمي والقولون وجرثومة المعدة',
  titleEn: 'Gastroenterology, H. Pylori, IBS & Reflux Clinic',
  consultantBadgeAr: 'استشاري الجهاز الهضمي والكبد والمناظير',
@@ -362,7 +418,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'derma-burns-wounds',
  to: '/derma-clinic',
- icon: '',
+ icon: 'skin',
+ specialtyAr: 'الجلدية والحروق',
+ specialtyEn: 'Dermatology',
+ keywordsAr: ['حروق', 'إكزيما', 'جروح'],
+ keywordsEn: ['burns', 'eczema', 'wounds'],
  titleAr: 'عيادة الجلدية والحروق والعناية بالجروح',
  titleEn: 'Dermatology, Burns & Wound Care Clinic',
  consultantBadgeAr: 'استشاري الأمراض الجلدية والتجميل والحروق',
@@ -391,7 +451,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'dental-emergency',
  to: '/dental-clinic',
- icon: '',
+ icon: 'tooth',
+ specialtyAr: 'الأسنان',
+ specialtyEn: 'Dental',
+ keywordsAr: ['ألم ضرس', 'خراج', 'خلع'],
+ keywordsEn: ['tooth pain', 'abscess', 'extraction'],
  titleAr: 'عيادة طوارئ الأسنان واللثة وجراحة الفم',
  titleEn: 'Dental Emergency, Endodontics & Oral Surgery Clinic',
  consultantBadgeAr: 'استشاري طب وجراحة الفم والأسنان',
@@ -420,7 +484,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'g6pd-favism',
  to: '/g6pd-clinic',
- icon: '',
+ icon: 'droplet',
+ specialtyAr: 'أنيميا الفول',
+ specialtyEn: 'G6PD',
+ keywordsAr: ['فول', 'تكسير دم', 'أدوية ممنوعة'],
+ keywordsEn: ['fava beans', 'hemolysis', 'forbidden drugs'],
  titleAr: 'عيادة أمراض الدم وأنيميا الفول الشاملة (G6PD)',
  titleEn: 'Hematology & G6PD Deficiency (Favism) Clinic',
  consultantBadgeAr: 'استشاري أمراض الدم والمناعة للأطفال والكبار',
@@ -449,7 +517,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'chronic-cardio-endo',
  to: '/chronic-clinic',
- icon: '',
+ icon: 'heartPulse',
+ specialtyAr: 'الباطنة والقلب',
+ specialtyEn: 'Internal Medicine',
+ keywordsAr: ['سكر', 'ضغط', 'قلب', 'غدة'],
+ keywordsEn: ['diabetes', 'blood pressure', 'heart', 'thyroid'],
  titleAr: 'عيادة الباطنة والغدد (السكر، الضغط، القلب، والسيولة)',
  titleEn: 'Internal Medicine, Diabetes, Hypertension & Anticoagulation Clinic',
  consultantBadgeAr: 'استشاري الباطنة والغدد الصماء والقلب',
@@ -475,15 +547,19 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
       '6. Levothyroxine (Eltroxin/Euthyrox) Strict Fasting Absorption Rules',
     ],
  subTools: [
- { to: '/hypo-rescue', labelAr: 'خطة إنقاذ هبوط السكر الحاد (قاعدة 15)', labelEn: 'Hypoglycemia Rescue (Rule of 15)', icon: ''},
- { to: '/steroid-taper', labelAr: 'حاسبة سحب الكورتيزون التدريجي الآمن', labelEn: 'Safe Steroid Tapering Calculator', icon: ''},
- { to: '/inhaler-counter', labelAr: 'عداد رصيد بخاخات الصدر والربو', labelEn: 'Inhaler Dose Counter', icon: ''},
+ { to: '/hypo-rescue', labelAr: 'خطة إنقاذ هبوط السكر الحاد (قاعدة 15)', labelEn: 'Hypoglycemia Rescue (Rule of 15)', icon: 'activity'},
+ { to: '/steroid-taper', labelAr: 'حاسبة سحب الكورتيزون التدريجي الآمن', labelEn: 'Safe Steroid Tapering Calculator', icon: 'calendar'},
+ { to: '/inhaler-counter', labelAr: 'عداد رصيد بخاخات الصدر والربو', labelEn: 'Inhaler Dose Counter', icon: 'lungs'},
     ],
   },
   {
  id: 'ophthalmology-eye',
  to: '/eye-clinic',
- icon: '',
+ icon: 'eye',
+ specialtyAr: 'العيون',
+ specialtyEn: 'Ophthalmology',
+ keywordsAr: ['قطرات', 'عدسات', 'جفاف العين'],
+ keywordsEn: ['eye drops', 'contact lenses', 'dry eye'],
  titleAr: 'عيادة طب وجراحة العيون والبصريات وطوارئ القرنية',
  titleEn: 'Ophthalmology, Cornea & Eye Emergency Clinic',
  consultantBadgeAr: 'استشاري طب وجراحة العيون والقرنية',
@@ -512,7 +588,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'ent-sinus-vertigo',
  to: '/ent-clinic',
- icon: '',
+ icon: 'ear',
+ specialtyAr: 'الأنف والأذن',
+ specialtyEn: 'ENT',
+ keywordsAr: ['جيوب أنفية', 'دوخة', 'نزيف أنف'],
+ keywordsEn: ['sinusitis', 'vertigo', 'nosebleed'],
  titleAr: 'عيادة الأنف والأذن والحنجرة، الجيوب الأنفية، والدوار',
  titleEn: 'ENT, Sinusitis, Epistaxis & Vertigo Clinic',
  consultantBadgeAr: 'استشاري الأنف والأذن والحنجرة والاتزان',
@@ -541,7 +621,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'lab-test-decoder',
  to: '/lab-clinic',
- icon: '',
+ icon: 'flaskConical',
+ specialtyAr: 'التحاليل الطبية',
+ specialtyEn: 'Lab Tests',
+ keywordsAr: ['صيام التحليل', 'فيريتين', 'غدة'],
+ keywordsEn: ['fasting', 'ferritin', 'thyroid'],
  titleAr: 'عيادة ترجمة وقراءة التحاليل الطبية وشروط السحب',
  titleEn: 'Smart Lab Test Decoder & Pre-Test Preparation Clinic',
  consultantBadgeAr: 'استشاري الباثولوجيا الإكلينيكية والتحاليل الطبية',
@@ -570,7 +654,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'urology-renal-stones',
  to: '/urology-clinic',
- icon: '',
+ icon: 'kidney',
+ specialtyAr: 'الكلى والمسالك',
+ specialtyEn: 'Urology & Kidney',
+ keywordsAr: ['حصوات', 'مغص كلوي', 'بروستاتا'],
+ keywordsEn: ['stones', 'renal colic', 'prostate'],
  titleAr: 'عيادة الكلى، المسالك البولية، الحصوات، والبروستاتا',
  titleEn: 'Nephrology, Kidney Stones, UTI & Prostate Clinic',
  consultantBadgeAr: 'استشاري الكلى والمسالك البولية',
@@ -599,7 +687,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'neurology-migraine-stroke',
  to: '/neuro-clinic',
- icon: '',
+ icon: 'brain',
+ specialtyAr: 'المخ والأعصاب',
+ specialtyEn: 'Neurology',
+ keywordsAr: ['صداع نصفي', 'جلطة', 'أرق'],
+ keywordsEn: ['migraine', 'stroke', 'insomnia'],
  titleAr: 'عيادة المخ والأعصاب، الصداع النصفي، الجلطات، والأرق',
  titleEn: 'Neurology, Migraine, Stroke Rescue & Sleep Clinic',
  consultantBadgeAr: 'استشاري المخ والأعصاب والطب النفسي',
@@ -628,7 +720,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'poison-first-aid-er',
  to: '/poison-clinic',
- icon: '',
+ icon: 'triangleAlert',
+ specialtyAr: 'السموم والطوارئ',
+ specialtyEn: 'Poison & ER',
+ keywordsAr: ['كلور', 'عضة كلب', 'إسعافات'],
+ keywordsEn: ['bleach', 'dog bite', 'first aid'],
  titleAr: 'عيادة طوارئ السموم، الكاويات، العقر، والإسعافات الأولية',
  titleEn: 'Poison Control, Animal Bites & Emergency First-Aid Clinic',
  consultantBadgeAr: 'استشاري السموم الإكلينيكية وطب الطوارئ',
@@ -657,7 +753,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'clinical-nutrition-glp1',
  to: '/nutrition-clinic',
- icon: '',
+ icon: 'activity',
+ specialtyAr: 'التغذية والتخسيس',
+ specialtyEn: 'Nutrition',
+ keywordsAr: ['حقن تخسيس', 'سعرات', 'صيام متقطع'],
+ keywordsEn: ['GLP-1', 'calories', 'fasting'],
  titleAr: 'عيادة التغذية العلاجية، حقن التخسيس (GLP-1)، والصيام المتقطع',
  titleEn: 'Clinical Nutrition, GLP-1 Weight Loss & Metabolic Clinic',
  consultantBadgeAr: 'استشاري التغذية العلاجية والسمنة',
@@ -686,7 +786,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'womens-health-pcos',
  to: '/women-clinic',
- icon: '',
+ icon: 'heart',
+ specialtyAr: 'صحة المرأة',
+ specialtyEn: 'Women’s Health',
+ keywordsAr: ['تكيس مبايض', 'دورة', 'منع الحمل'],
+ keywordsEn: ['PCOS', 'period', 'contraception'],
  titleAr: 'عيادة صحة المرأة، تكيس المبايض (PCOS)، الدورة، ومنع الحمل',
  titleEn: 'Women’s Health, PCOS, Menstrual Care & Contraception Clinic',
  consultantBadgeAr: 'استشاري صحة المرأة والغدد التناسلية',
@@ -715,7 +819,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'geriatric-care-bedsores',
  to: '/geriatric-clinic',
- icon: '',
+ icon: 'users',
+ specialtyAr: 'رعاية المسنين',
+ specialtyEn: 'Geriatric Care',
+ keywordsAr: ['قرح فراش', 'زهايمر', 'كسور'],
+ keywordsEn: ['bedsores', 'Alzheimer’s', 'falls'],
  titleAr: 'عيادة رعاية المسنين، قرح الفراش، الزهايمر، ومنع الكسور',
  titleEn: 'Geriatric Care, Bedsore Prevention, Alzheimer’s & Fall Safety Clinic',
  consultantBadgeAr: 'استشاري طب المسنين والرعاية المنزلية',
@@ -741,13 +849,17 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  '6. Beers Criteria: High-Risk Medications to Avoid in Seniors',
     ],
  subTools: [
- { to: '/senior-pills', labelAr: 'مساعد كبار السن بالصوت وفاحص شكل ولون الحبة', labelEn: 'Senior Pill Visual ID & Voice', icon: ''},
+ { to: '/senior-pills', labelAr: 'مساعد كبار السن بالصوت وفاحص شكل ولون الحبة', labelEn: 'Senior Pill Visual ID & Voice', icon: 'users'},
     ],
   },
   {
  id: 'hair-skincare-trichology',
  to: '/hair-clinic',
- icon: '',
+ icon: 'sparkles',
+ specialtyAr: 'الشعر والبشرة',
+ specialtyEn: 'Hair & Skin',
+ keywordsAr: ['تساقط شعر', 'مينوكسيديل', 'قشرة'],
+ keywordsEn: ['hair loss', 'minoxidil', 'dandruff'],
  titleAr: 'عيادة سقوط الشعر، الصلع الوراثي، المينوكسيديل، وروتين البشرة',
  titleEn: 'Hair Loss, Minoxidil Protocol & Clinical Skincare Clinic',
  consultantBadgeAr: 'استشاري علاج الشعر والصلع الوراثي والبشرة',
@@ -776,7 +888,11 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
   {
  id: 'chest-asthma-nebulizer',
  to: '/chest-clinic',
- icon: '',
+ icon: 'lungs',
+ specialtyAr: 'الصدر والربو',
+ specialtyEn: 'Chest & Asthma',
+ keywordsAr: ['كحة', 'جلسات بخار', 'بخاخ'],
+ keywordsEn: ['cough', 'nebulizer', 'inhaler'],
  titleAr: 'عيادة الصدر، حساسية الربو، جلسات البخار، والكحة المزمنة',
  titleEn: 'Pulmonology, Nebulizer Masterclass, Asthma & Smoking Cessation Clinic',
  consultantBadgeAr: 'استشاري الأمراض الصدرية والحساسية والتنفس',
@@ -802,7 +918,7 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
       '6. Pneumonia & Hypoxia Red Flags (Oximeter <92% & Chest Retractions)',
     ],
  subTools: [
- { to: '/inhaler-counter', labelAr: 'عداد الرصيد المتبقي لبخاخات الصدر والربو', labelEn: 'Inhaler Dose Counter', icon: ''},
+ { to: '/inhaler-counter', labelAr: 'عداد الرصيد المتبقي لبخاخات الصدر والربو', labelEn: 'Inhaler Dose Counter', icon: 'lungs'},
     ],
   },
 ];
@@ -817,6 +933,10 @@ export default function SpecialtyClinicsHub() {
     const q = searchTerm.toLowerCase().trim();
     return SPECIALTY_CLINICS_LIST.filter(
       (c) =>
+        c.specialtyAr.toLowerCase().includes(q) ||
+        c.specialtyEn.toLowerCase().includes(q) ||
+        c.keywordsAr.some((k) => k.toLowerCase().includes(q)) ||
+        c.keywordsEn.some((k) => k.toLowerCase().includes(q)) ||
         c.titleAr.toLowerCase().includes(q) ||
         c.titleEn.toLowerCase().includes(q) ||
         c.descriptionAr.toLowerCase().includes(q) ||
@@ -850,7 +970,7 @@ export default function SpecialtyClinicsHub() {
  fontSize: '0.86rem',
             }}
           >
-             {tr(lang, 'مجمع عيادات دوايا التخصصية المتكاملة (20 عيادة وأداة استشارية شاملة)', 'DAWAYA Integrated Specialty Clinics Hub (20 Full Clinics)')}
+             {tr(lang, `مجمع عيادات دوايا التخصصية المتكاملة (${SPECIALTY_CLINICS_LIST.length} عيادة وأداة استشارية شاملة)`, `DAWAYA Integrated Specialty Clinics Hub (${SPECIALTY_CLINICS_LIST.length} Full Clinics)`)}
           </span>
           <span
             style={{
@@ -904,7 +1024,7 @@ export default function SpecialtyClinicsHub() {
       </section>
 
       {/* Clinics Grid */}
- <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px', marginBottom: '32px'}}>
+ <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))', gap: '20px', marginBottom: '32px'}}>
         {filteredClinics.map((clinic) => (
           <article
             key={clinic.id}
@@ -931,8 +1051,65 @@ export default function SpecialtyClinicsHub() {
  padding: '16px 18px 0',
                 }}
               >
- <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px'}}>
- <span style={{ width: '10px', height: '10px', borderRadius: '999px', background: clinic.color, display: 'inline-block'}} aria-hidden="true"/>
+ {/* Specialty visual banner: icon + short specialty name so patients spot it fast */}
+              <div
+                style={{
+ background: clinic.gradient,
+ borderRadius: '12px',
+ padding: '16px',
+ display: 'flex',
+ alignItems: 'center',
+ justifyContent: 'space-between',
+ gap: '12px',
+ marginBottom: '12px',
+ color: '#ffffff',
+                }}
+              >
+                <div style={{ minWidth: 0 }}>
+ <div style={{ fontSize: '1.25rem', fontWeight: 900, lineHeight: 1.3 }}>
+ {isAr ? clinic.specialtyAr : clinic.specialtyEn}
+                  </div>
+ <div style={{ fontSize: '0.82rem', fontWeight: 700, opacity: 0.92, marginTop: '4px', lineHeight: 1.5 }}>
+ {(isAr ? clinic.keywordsAr : clinic.keywordsEn).join(' • ')}
+                  </div>
+                </div>
+                <span
+                  aria-hidden="true"
+                  style={{
+ width: '76px',
+ height: '76px',
+ borderRadius: '50%',
+ background: 'rgba(255,255,255,0.94)',
+ color: clinic.color,
+ display: 'inline-flex',
+ alignItems: 'center',
+ justifyContent: 'center',
+ flexShrink: 0,
+ boxShadow: '0 8px 22px rgba(0,0,0,0.18)',
+                  }}
+                >
+ <Icon name={glyphName(clinic.icon)} size={42} strokeWidth={1.6} />
+                </span>
+              </div>
+ <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '10px'}}>
+ {(isAr ? clinic.keywordsAr : clinic.keywordsEn).map((kw) => (
+                  <span
+                    key={kw}
+                    style={{
+ border: '1px solid #b9d8cc',
+ background: '#f0fdf7',
+ color: '#075e45',
+ borderRadius: '999px',
+ padding: '4px 10px',
+ fontWeight: 800,
+ fontSize: '0.76rem',
+                    }}
+                  >
+                    {kw}
+                  </span>
+                ))}
+              </div>
+ <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginBottom: '8px'}}>
                   <span
                     style={{
  background: '#f1f4f8',

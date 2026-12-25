@@ -598,9 +598,7 @@ export function PartnerBranchManagerModal({
                     <button type="button"className="btn small ghost"onClick={() => startEdit(b)}>
                        {isAr ?'تعديل':'Edit'}
                     </button>
-                    <button type="button"className="btn small danger"onClick={() => handleDelete(b)}>
-                      
-                    </button>
+                    <button type="button"className="btn small danger"onClick={() => handleDelete(b)}>{isAr ? 'حذف' : 'Delete'}</button>
                   </div>
                 </div>
               );
@@ -1211,9 +1209,7 @@ export function PartnerMedicationMappingModal({
                             adminRole
                           )
                         }
-                      >
-                        
-                      </button>
+                      >{isAr ? 'حذف' : 'Delete'}</button>
                     </td>
                   </tr>
                 ))}

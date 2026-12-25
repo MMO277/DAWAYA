@@ -890,9 +890,7 @@ export default function Quiz() {
  type="button"
  className="btn small"
  onClick={() => setAddingNewQ(true)}
- >
- 
- </button>
+ >{isAr ? '+ سؤال جديد' : '+ New question'}</button>
  </div>
  )}
  </div>

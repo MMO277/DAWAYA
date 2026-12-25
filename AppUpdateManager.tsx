@@ -326,10 +326,7 @@ export default function AppUpdateManager() {
  border: 'none',
  fontSize: '1.1rem',
  cursor: 'pointer',
- }}
- >
- 
- </button>
+ }} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
  )}
 

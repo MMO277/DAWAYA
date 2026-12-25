@@ -328,8 +328,10 @@ export default function SituationCompassModal({
  onClick={onClose}
  aria-label={tr(lang, 'إغلاق', 'Close')}
  style={{
- width: '34px',
- height: '34px',
+ width: '44px',
+ height: '44px',
+ minWidth: '44px',
+ minHeight: '44px',
  borderRadius: '50%',
  border: '1px solid rgba(255,255,255,0.22)',
  background: 'rgba(255,255,255,0.08)',
@@ -338,9 +340,7 @@ export default function SituationCompassModal({
  fontSize: '1rem',
  flexShrink: 0,
  }}
- >
- 
- </button>
+ ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  {/* Situation Pills */}
