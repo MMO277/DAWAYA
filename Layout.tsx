@@ -1742,9 +1742,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                     className="ribbon-dropdown-close"
                     onClick={() => setOpenRibbonCatId(null)}
                     aria-label={tr(lang, 'إغلاق القسم', 'Close category', 'Fermer', 'Cerrar')}
-                  >
-                    
-                  </button>
+                  ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
                 </div>
 
                 <div className="ribbon-dropdown-grid">
@@ -1808,9 +1806,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 onClick={() => closeDrawer(true)}
                 aria-label={tr(lang, 'إغلاق القائمة', 'Close menu', 'Fermer le menu', 'Cerrar menú')}
                 title={tr(lang, 'إغلاق (Esc)', 'Close (Esc)', 'Fermer (Esc)', 'Cerrar (Esc)')}
-              >
-                
-              </button>
+              ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
             </div>
 
             {/* Quick Language Selector inside Drawer */}
@@ -2132,14 +2128,13 @@ export default function Layout({ children }: { children: ReactNode }) {
               border: 'none',
               color: '#ffffff',
               borderRadius: '50%',
-              width: '28px',
-              height: '28px',
+              width: '44px',
+              height: '44px',
+              minWidth: '44px',
+              minHeight: '44px',
               cursor: 'pointer',
               flexShrink: 0,
-            }}
-          >
-            
-          </button>
+            }} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
         </div>
       )}
 

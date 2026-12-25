@@ -565,10 +565,7 @@ export function SmartPharmacyBillOptimizerCard({ isAr }: { isAr: boolean }) {
               <button
                 type="button"
                 className="btn-secondary small"
-                onClick={() => setRows((prev) => prev.filter((x) => x.id !== r.id))}
-              >
-                
-              </button>
+                onClick={() => setRows((prev) => prev.filter((x) => x.id !== r.id))} aria-label="إزالة"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
             </div>
           </div>
         ))}
@@ -871,10 +868,7 @@ export function PostOpeningExpiryTrackerCard({ isAr }: { isAr: boolean }) {
                   <button
                     type="button"
                     className="btn-secondary small"
-                    onClick={() => setTracked((prev) => prev.filter((x) => x.id !== item.id))}
-                  >
-                    
-                  </button>
+                    onClick={() => setTracked((prev) => prev.filter((x) => x.id !== item.id))} aria-label="إزالة"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
                 </div>
               </div>
             );

@@ -121,9 +121,7 @@ export function QuestionEditorModal({
  ? tr(lang, 'إضافة سؤال جديد للاختبار والاستبيان', 'Add New Quiz / Survey Question')
  : tr(lang, `تعديل السؤال رقم ${(questionIndex ?? 0) + 1}`, `Edit Question #${(questionIndex ?? 0) + 1}`)}
  </h3>
- <button type="button"className="btn ghost small"onClick={onClose}>
- 
- </button>
+ <button type="button"className="btn ghost small"onClick={onClose} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  <div>

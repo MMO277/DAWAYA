@@ -1471,9 +1471,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
  className="ms-dialogue-close"
  onClick={() => setActivePropModalId(null)}
  aria-label={isAr ? 'إغلاق نافذة الدليل': 'Close clue modal'}
- >
- 
- </button>
+ ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  {(() => {
@@ -1563,9 +1561,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
  className="ms-dialogue-close"
  onClick={() => setDialogueOpen(false)}
  aria-label={isAr ? 'إغلاق الحوار': 'Close dialogue'}
- >
- 
- </button>
+ ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  {/* If this step requires solving the 3D interactive prop clues first, prompt the player */}

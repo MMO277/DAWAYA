@@ -144,17 +144,16 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
  className="dawaya-smart-select-close"
  onClick={() => setOpenModal(false)}
  style={{
- width: '32px',
- height: '32px',
+ width: '44px',
+ height: '44px',
+ minWidth: '44px',
+ minHeight: '44px',
  borderRadius: '50%',
  border: '1px solid var(--line)',
  background: 'var(--bg)',
  cursor: 'pointer',
  fontWeight: 800,
- }}
- >
- 
- </button>
+ }} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  {/* Primary Interface Mode Cards */}

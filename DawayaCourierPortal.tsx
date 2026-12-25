@@ -348,7 +348,7 @@ export default function DawayaCourierPortal() {
  <div className="card"style={{ width: '100%', maxWidth: '480px', padding: '20px', borderRadius: '20px', display: 'grid', gap: '12px', background: '#FFFFFF'}}>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
  <strong style={{ color: '#BE123C'}}>تسجيل مرتجع للطلب {returnOrder.id}</strong>
- <button type="button"onClick={() => setReturnOrder(null)} style={{ border: 'none', background: 'transparent', fontWeight: 800, cursor: 'pointer'}}></button>
+ <button type="button"onClick={() => setReturnOrder(null)} style={{ border: 'none', background: 'transparent', fontWeight: 800, cursor: 'pointer'}} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
  {returnOrder.items.map((it, lineIdx) => {
  const key = String(lineIdx);

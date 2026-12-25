@@ -2004,9 +2004,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
  className="ms-dialogue-close"
  onClick={() => setShowEvidenceJournal(false)}
  aria-label={isAr ? 'إغلاق سجل الأدلة': 'Close Evidence Journal'}
- >
- 
- </button>
+ ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  <div className="ms-dialogue-body">
@@ -2082,9 +2080,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
  className="ms-dialogue-close"
  onClick={() => setActivePropModalId(null)}
  aria-label={isAr ? 'إغلاق النافذة': 'Close station modal'}
- >
- 
- </button>
+ ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  {(() => {
@@ -2233,9 +2229,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
  className="ms-dialogue-close"
  onClick={() => setDialogueOpen(false)}
  aria-label={isAr ? 'إغلاق الحوار': 'Close dialogue'}
- >
- 
- </button>
+ ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  {currentNode &&

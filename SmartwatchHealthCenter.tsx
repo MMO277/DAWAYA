@@ -247,9 +247,7 @@ export default function SmartwatchHealthCenter({
  }}
  >
  <span className="small"><strong>{watchToast}</strong></span>
- <button type="button"className="btn-secondary small"onClick={() => setWatchToast(null)}>
- 
- </button>
+ <button type="button"className="btn-secondary small"onClick={() => setWatchToast(null)} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
  )}
 

@@ -786,9 +786,7 @@ export default function Medicines() {
  padding: '2px 6px',
  }}
  aria-label={isAr ? 'إغلاق المقترحات': 'Close suggestions'}
- >
- 
- </button>
+ ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
  {medSearchSuggestions.items.map((item, idx) => (
  <div
@@ -977,10 +975,7 @@ export default function Medicines() {
  type="button"
  className="btn small ghost"
  onClick={() => setAiBoxScanResult(null)}
- style={{ padding: '4px 10px'}}
- >
- 
- </button>
+ style={{ padding: '4px 10px'}} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  {aiBoxScanResult.alternatives.length > 0 && (
@@ -2221,7 +2216,7 @@ export default function Medicines() {
  {isAr ? selectedProduct.tradeNameEn : selectedProduct.tradeNameAr} — {selectedProduct.scientificComposition}
  </p>
  </div>
- <button className="btn ghost"onClick={() => setSelectedProduct(null)}></button>
+ <button className="btn ghost"onClick={() => setSelectedProduct(null)} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  <div className="row wrapRow"style={{ gap: '10px', justifyContent: 'flex-end', marginTop: '8px'}}>

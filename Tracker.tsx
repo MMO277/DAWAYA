@@ -1680,9 +1680,7 @@ export default function Tracker() {
                       ? 'التقاط وتوثيق روشتة وجدول علاج جديد'
                       : 'Capture & Verify New Treatment Schedule'}
                 </h3>
-                <button type="button"className="close-btn"onClick={() => setShowAddModal(false)}>
-                  
-                </button>
+                <button type="button"className="close-btn"onClick={() => setShowAddModal(false)} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
               </div>
 
               {/* Prescription Capture Controls */}
@@ -1989,9 +1987,7 @@ export default function Tracker() {
                     ? `توثيق تفاصيل الجرعة — ${docModalTarget.medicineName}`
                     : `Document Dose Details — ${docModalTarget.medicineName}`}
                 </h3>
-                <button type="button"className="close-btn"onClick={() => setDocModalTarget(null)}>
-                  
-                </button>
+                <button type="button"className="close-btn"onClick={() => setDocModalTarget(null)} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
               </div>
               <form onSubmit={handleSaveDocumentedDose} className="stack modal-form">
                 <p className="small muted"style={{ margin: 0 }}>

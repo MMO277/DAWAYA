@@ -190,9 +190,7 @@ export default function UpdateBanner() {
  fontSize: '.82rem',
  cursor: 'pointer',
  }}
- >
- 
- </button>
+ ><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
  </div>
  );

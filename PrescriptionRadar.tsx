@@ -2521,9 +2521,7 @@ export default function PrescriptionRadar() {
  ? 'التقاط وتوثيق الروشتة لمتابعة رحلة العلاج عبر أجهزتك'
  : 'Capture & Verify Prescription for Cross-Device Journey'}
  </h3>
- <button type="button"className="close-btn"onClick={() => setShowSaveModal(false)}>
- 
- </button>
+ <button type="button"className="close-btn"onClick={() => setShowSaveModal(false)} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  {/* Prescription Capture Controls: Upload Image, Camera Capture, or Manual Fallback */}
@@ -2909,9 +2907,7 @@ export default function PrescriptionRadar() {
  ? `توثيق تفاصيل الجرعة — ${docModalTarget.medicineName}`
  : `Document Dose Details — ${docModalTarget.medicineName}`}
  </h3>
- <button type="button"className="close-btn"onClick={() => setDocModalTarget(null)}>
- 
- </button>
+ <button type="button"className="close-btn"onClick={() => setDocModalTarget(null)} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
  <form onSubmit={handleSaveDocumentedDose} className="stack modal-form">
  <p className="small muted"style={{ margin: 0 }}>

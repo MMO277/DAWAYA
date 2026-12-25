@@ -975,17 +975,16 @@ export default function OwnerVisionHub({
  className="dawaya-smart-select-close"
  onClick={() => setAssignModalUser(null)}
  style={{
- width: '30px',
- height: '30px',
+ width: '44px',
+ height: '44px',
+ minWidth: '44px',
+ minHeight: '44px',
  borderRadius: '50%',
  border: '1px solid var(--line)',
  background: 'var(--bg)',
  cursor: 'pointer',
  fontWeight: 800,
- }}
- >
- 
- </button>
+ }} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  {!assignModalUser.uid ? (

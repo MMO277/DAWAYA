@@ -1025,9 +1025,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  boxShadow: '0 8px 24px rgba(220, 38, 38, 0.55)',
  }}
  title={isAr ? 'إنهاء المكالمة': 'End Call'}
- >
- 
- </button>
+ ><span aria-hidden="true" style={{ fontSize: '1.6rem', lineHeight: 1 }}>☎</span></button>
  </div>
  </div>
  </div>

@@ -374,9 +374,7 @@ export default function Research() {
  disabled={qIdx === 0}
  onClick={() => handleMoveQuestionInline(qIdx, -1)}
  title={isAr ? 'تحريك لأعلى': 'Move Up'}
- >
- 
- </button>
+ ><span aria-hidden="true">↑</span></button>
  <button
  type="button"
  className="btn ghost small"
@@ -384,9 +382,7 @@ export default function Research() {
  disabled={qIdx === questions.length - 1}
  onClick={() => handleMoveQuestionInline(qIdx, 1)}
  title={isAr ? 'تحريك لأسفل': 'Move Down'}
- >
- 
- </button>
+ ><span aria-hidden="true">↓</span></button>
  <button
  type="button"
  className="btn ghost small"

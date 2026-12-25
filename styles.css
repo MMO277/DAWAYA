@@ -927,8 +927,10 @@ body {
   background: rgba(255, 255, 255, 0.12);
   border: none;
   color: #fff;
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 8px;
   cursor: pointer;
   display: flex;
@@ -3244,8 +3246,8 @@ label,
 }
 
 .drawer-close-btn {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(23, 184, 196, 0.28);
@@ -3257,6 +3259,7 @@ label,
   cursor: pointer;
   flex-shrink: 0;
   transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  min-width: 44px; min-height: 44px;
 }
 
 .drawer-close-btn:hover {
@@ -5237,8 +5240,8 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
 }
 
 .ribbon-dropdown-close {
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -5250,6 +5253,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
   cursor: pointer;
   flex-shrink: 0;
   transition: all 0.15s ease;
+  min-width: 44px; min-height: 44px;
 }
 
 .ribbon-dropdown-close:hover {
@@ -7643,6 +7647,7 @@ select option {
   background: rgba(255, 255, 255, 0.1) !important;
   border-color: rgba(255, 255, 255, 0.2) !important;
   color: #f8fafc !important;
+  min-width: 44px; min-height: 44px;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -8319,3 +8324,21 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; flex: n
 }
 .skip-link:focus-visible { top: 0; outline: 3px solid #ffffff; outline-offset: -3px; }
 #main-content:focus { outline: none; }
+
+/* Modal close buttons: always visible ×, 44px touch target (2026-12-25) */
+.close-btn {
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+  border-radius: 50%; border: 1px solid var(--line, #cbd5e1);
+  background: var(--card, #ffffff); color: var(--text, #16233a);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0; line-height: 1;
+}
+.close-btn:hover { border-color: #94a3b8; }
+.close-btn:focus-visible, .close-popup-btn:focus-visible,
+.ribbon-dropdown-close:focus-visible, .dawaya-smart-select-close:focus-visible {
+  outline: 3px solid #2ec4b6; outline-offset: 2px;
+}
+[data-theme="dark"] .close-btn { background: #132742; color: #f8fafc; border-color: rgba(255,255,255,0.25); }
+button[aria-label^="إغلاق"], button[aria-label^="Close"] {
+  min-width: 44px; min-height: 44px;
+}

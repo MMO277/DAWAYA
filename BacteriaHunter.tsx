@@ -1197,8 +1197,7 @@ export default function BacteriaHunter() {
  onTouchStart={(e) => { e.preventDefault(); shootBtnRef.current = true; }}
  onTouchEnd={(e) => { e.preventDefault(); shootBtnRef.current = false; }}
  onMouseDown={() => shootBtnRef.current = true}
- onMouseUp={() => shootBtnRef.current = false}
- ></button>
+ onMouseUp={() => shootBtnRef.current = false} aria-label="إطلاق"><span aria-hidden="true">◎</span></button>
  <button
  className="bh-pause-btn"
  onClick={() => {
