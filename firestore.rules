@@ -1571,6 +1571,19 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Fake-order policy trust record + manual-review tasks: written
+    // only by the trusted endpoints (Admin SDK). No client — patient,
+    // pharmacy, courier or admin — reads or writes them directly; the
+    // patient sees their own level via POST /api/orders/trust-status
+    // and admin review goes through POST /api/admin/trust-review.
+    // They never contain chat or prescription content.
+    match /commercePatientTrust/{uid} {
+      allow read, write: if false;
+    }
+    match /commerceTrustReviews/{orderId} {
+      allow read, write: if false;
+    }
+
     function isWarehouseRole() {
       return isSignedIn() && !isRevoked() && (
         isAdmin() ||
@@ -1649,7 +1662,16 @@ service cloud.firestore {
                         'returnReason', 'cancelReason', 'locationRevealed',
                         'customerApproval', 'customerDecidedAt', 'acceptedVia',
                         'totalsProvisional', 'provisionalTotal',
-                        'availableSubtotal', 'alternativeSubtotal', 'payment']);
+                        'availableSubtotal', 'alternativeSubtotal', 'payment',
+                        // Fake-order policy stamps (server-only):
+                        'cancelledBy', 'cancelledByUid', 'cancelledAt',
+                        'cancelStage', 'cancellationRequest',
+                        'deliveryFailure', 'deliveryAttempts',
+                        'deliveryFeeOwed', 'deliveryFeeResponsibility',
+                        'addressVersion', 'addressUpdatedAt',
+                        'contactStatus', 'contactPhoneVerified',
+                        'expiresAt', 'expiredAt', 'fingerprint',
+                        'prescriptionConfirmation']);
     }
 
     // The customer's «لم يصلني الطلب» report: patient-only, bounded shape,
@@ -1687,8 +1709,20 @@ service cloud.firestore {
     // stamps, no customerApproval, no return fields, no chat, and no
     // transition out of awaiting_customer or into rejected/cancelled/
     // customer_declined/returned/partial_return/ready/partial_ready.
+    // Fake-order policy prepay gate: an order stamped
+    // payment.prepayRequired may not leave the pharmacy (picked_up,
+    // or delivered directly from ready) until the pharmacy confirms
+    // receipt of the transfer. picked_up -> delivered stays allowed
+    // (already dispatched, e.g. rules deployed mid-delivery).
+    function prepayDispatchOk() {
+      return !(resource.data.get('payment', {}).get('prepayRequired', false) == true
+               && resource.data.get('payment', {}).get('status', '') != 'receipt_confirmed'
+               && resource.data.status in ['ready', 'partial_ready']
+               && request.resource.data.status in ['picked_up', 'delivered']);
+    }
+
     function adminOrderUpdate() {
-      return isAdmin()
+      return isAdmin() && prepayDispatchOk()
           && request.resource.data.diff(resource.data).affectedKeys()
                .hasOnly(['status', 'courierId', 'courierUid', 'courierName',
                          'courierPhone', 'courierAssignedAt', 'seenAt',
@@ -1710,14 +1744,11 @@ service cloud.firestore {
                   || appendOnlyMessages(resource.data.get('chat', []),
                                         request.resource.data.chat, 'patient'))
               && chatExpiryOk())
-          || (
-            // Cancel is allowed only before the pharmacy confirms the order.
-            resource.data.status == 'pending'
-            && request.resource.data.status == 'cancelled'
-            && request.resource.data.diff(resource.data).affectedKeys()
-                 .hasOnly(['status', 'cancelledAt', 'cancelledBy', 'updatedAt'])
-            && request.resource.data.get('cancelledBy', '') == request.auth.uid
-          )
+          // Patient cancel is server-only (POST /api/orders/:id/cancel):
+          // stage rules, stock restore, refund state and trust record
+          // settle atomically there. The old direct write also stamped
+          // cancelledBy='patient' where these rules demanded the uid,
+          // so it was silently denied; no working path is removed.
           // Answering the pharmacy's partial offer (approve/decline) is
           // server-only now: POST /api/orders/:id/customer-decision
           // deducts alternatives / restores stock exactly once. A direct
@@ -1747,7 +1778,8 @@ service cloud.firestore {
       // move an accepted order forward. Employee (progress only) may
       // ONLY move an accepted order picked_up/delivered — no seen, no
       // reject, no courier assignment, no chat send (Batch D matrix).
-      return !orderIdentityFieldsTouched()
+      return prepayDispatchOk()
+          && !orderIdentityFieldsTouched()
           && !orderMoneyFieldsTouched()
           && !orderAcceptanceStampsTouched()
           && !orderFlowServerFieldsTouched()
@@ -1786,7 +1818,8 @@ service cloud.firestore {
       // Progress only. Direct courier returned/partial_return and the
       // stockReturnAppliedAt stamp are denied: returns go through the
       // pharmacy server endpoint so restocking happens exactly once.
-      return userHasRoleIn(['courier'])
+      return prepayDispatchOk()
+          && userHasRoleIn(['courier'])
           && (resource.data.get('courierUid', '') == request.auth.uid
               || resource.data.get('courierId', '') == request.auth.uid)
           && !orderIdentityFieldsTouched()
@@ -1869,10 +1902,15 @@ service cloud.firestore {
         // Bound to a real order owned by this patient for this pharmacy.
         && orderDocForContact(orderId).get('patientUid', '') == request.auth.uid
         && orderDocForContact(orderId).get('pharmacyId', '') == request.resource.data.pharmacyId;
+      // Address/phone edits freeze at dispatch: once picked_up this
+      // document is the snapshot the courier is working from, and
+      // neither a direct write nor the address endpoint may move it.
       allow update: if isSignedIn()
         && resource.data.patientUid == request.auth.uid
         && request.resource.data.patientUid == resource.data.patientUid
         && request.resource.data.pharmacyId == resource.data.pharmacyId
+        && orderDocForContact(orderId).get('status', 'pending') in [
+             'pending', 'seen', 'awaiting_customer', 'ready', 'partial_ready']
         && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['phone', 'address', 'gps', 'updatedAt']);
       allow delete: if false; // server-side cleanup only (Admin SDK)

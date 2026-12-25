@@ -392,6 +392,10 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
     return { noop: true, remoteStatus: status, orderPatch: {}, inventoryEntries: {}, stockLedger: null, unitRulesMirror: null, message: 'الطلب ده اتقبل قبل كده، ومفيش خصم تاني حصل.' };
   if (!['pending', 'seen'].includes(status))
     throw err('INVALID_TRANSITION', 409, `ما ينفعش تقبل طلب حالته «${status}».`);
+  // Fake-order policy: a pending order past its response window has
+  // expired (lazy expiry; legacy orders without expiresAt are exempt).
+  if (Number(order.expiresAt) > 0 && Number(now) > Number(order.expiresAt))
+    throw err('ORDER_EXPIRED', 409, 'الطلب ده انتهى عشان ما اتردش عليه في معاد الرد، فما ينفعش يتقبل. العميل يقدر يعمل طلب جديد.');
   // Rx/controlled lines are flagged by the trusted creation endpoint.
   // Acceptance (dispensing) is refused until the assigned pharmacy has
   // stamped a prescription review through the trusted endpoint.
