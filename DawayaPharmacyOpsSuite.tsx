@@ -2130,10 +2130,10 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px', borderBottom: '1px solid #1E293B', paddingBottom: '8px'}}>
  <div>
  <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#34D399'}}>
- محادثة خاصة ومشفّرة مع {o.patientName}
+ محادثة خاصة مع {o.patientName}
  </div>
  <div style={{ fontSize: '0.7rem', color: '#94A3B8'}}>
- تُحذف تلقائياً بعد 24 ساعة (متبقي ~{hoursLeft} ساعة)
+ يُحذف محتواها من الخادم بعد 24 ساعة من آخر رسالة (متبقي ~{hoursLeft} ساعة)
  </div>
  </div>
  <button
@@ -2818,7 +2818,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  status: qNum > 0 ? 'quoted': item.status,
  quotedTotalEgp: qNum > 0 ? qNum : item.quotedTotalEgp,
  updatedAt: Date.now(),
- messages: [...item.messages, { sender: 'pharmacist', text: finalMsg, time: 'الآن'}],
+ messages: [...item.messages, { sender: 'pharmacist', text: finalMsg, time: 'الآن', sentAt: Date.now()}],
  }
  : item
  ),

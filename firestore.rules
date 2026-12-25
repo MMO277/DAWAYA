@@ -243,7 +243,9 @@ service cloud.firestore {
           && m.get('text', '').size() <= 8000
           && (!('id' in m) || (m.id is string && m.id.size() <= 80))
           && (!('time' in m) || (m.time is string && m.time.size() <= 40))
-          && (!('sentAt' in m) || m.sentAt is number)
+          && (!('sentAt' in m)
+              || (m.sentAt is number && m.sentAt >= 0
+                  && m.sentAt <= request.time.toMillis() + 300000))
           && (!('encrypted' in m) || m.encrypted is bool)
           && (!('imageDataUrl' in m)
               || (m.imageDataUrl is string && m.imageDataUrl.size() <= 900000));
@@ -266,6 +268,19 @@ service cloud.firestore {
               && request.resource.data.chatExpiresAt is number
               && request.resource.data.chatExpiresAt >= resource.data.get('chatExpiresAt', 0)
               && request.resource.data.chatExpiresAt <= request.time.toMillis() + 90000000);
+    }
+    // Rx retention expiry may only move forward, at most ~25h out, and
+    // only as part of appending a message — never shortened to hide a
+    // thread early or stretched to keep its content past 24h. (The
+    // server cleanup also re-stamps from last activity, so clients
+    // that do not send this field still age out correctly.)
+    function retentionExpiryOk() {
+      let affected = request.resource.data.diff(resource.data).affectedKeys();
+      return !('retentionExpiresAt' in affected)
+          || ('messages' in affected
+              && request.resource.data.retentionExpiresAt is number
+              && request.resource.data.retentionExpiresAt >= resource.data.get('retentionExpiresAt', 0)
+              && request.resource.data.retentionExpiresAt <= request.time.toMillis() + 90000000);
     }
     // Batch A: an admin/regional manager can never mint themselves a pharmacy
     // identity (roles doc, pharmacy/partner ownerUid, staff binding) — that
@@ -1887,7 +1902,8 @@ service cloud.firestore {
         (
           (resource.data.patientUid == request.auth.uid || resource.data.uid == request.auth.uid)
           && request.resource.data.diff(resource.data).affectedKeys()
-               .hasOnly(['messages', 'status', 'updatedAt'])
+               .hasOnly(['messages', 'status', 'updatedAt', 'retentionExpiresAt'])
+          && retentionExpiryOk()
           && (!('messages' in request.resource.data.diff(resource.data).affectedKeys())
               || appendOnlyMessages(resource.data.get('messages', []),
                                     request.resource.data.messages, 'patient'))
@@ -1901,7 +1917,8 @@ service cloud.firestore {
           && request.resource.data.diff(resource.data).affectedKeys()
                .hasOnly(['messages', 'status', 'quotedTotalEgp', 'items',
                          'updatedAt', 'pharmacistLastReplyAt',
-                         'pharmacistReadAt'])
+                         'pharmacistReadAt', 'retentionExpiresAt'])
+          && retentionExpiryOk()
           && (!('messages' in request.resource.data.diff(resource.data).affectedKeys())
               || appendOnlyMessages(resource.data.get('messages', []),
                                     request.resource.data.messages, 'pharmacist'))

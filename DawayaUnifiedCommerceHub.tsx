@@ -224,16 +224,23 @@ export default function DawayaUnifiedCommerceHub() {
  reader.onload = () => {
  const img = new Image();
  img.onload = () => {
- const maxDim = 960;
+ // Step size/quality down until the data URL fits the server cap
+ // (400k chars): the image is stored once in Firestore, so a smaller
+ // upload is cheaper storage and cheaper reads for both sides.
+ const attempts: Array<[number, number]> = [[960, 0.72], [880, 0.64], [800, 0.56], [720, 0.5]];
+ let best = '';
+ for (const [maxDim, quality] of attempts) {
  const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
  const canvas = document.createElement('canvas');
  canvas.width = Math.round(img.width * scale);
  canvas.height = Math.round(img.height * scale);
  const ctx = canvas.getContext('2d');
- if (ctx) {
+ if (!ctx) break;
  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
- setRxUploadPreview(canvas.toDataURL('image/jpeg', 0.72));
+ best = canvas.toDataURL('image/jpeg', quality);
+ if (best.length <= 350000) break;
  }
+ if (best) setRxUploadPreview(best);
  };
  img.src = String(reader.result || '');
  };
@@ -2032,10 +2039,10 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px', borderBottom: '1px solid #1E293B', paddingBottom: '6px'}}>
  <div>
  <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#34D399'}}>
- محادثة خاصة ومشفّرة مع {ord.pharmacyName}
+ محادثة خاصة مع {ord.pharmacyName}
  </div>
  <div style={{ fontSize: '0.7rem', color: '#94A3B8'}}>
- تُحذف تلقائياً بعد 24 ساعة (متبقي ~{hoursLeft} ساعة)
+ يُحذف محتواها من الخادم بعد 24 ساعة من آخر رسالة (متبقي ~{hoursLeft} ساعة)
  </div>
  </div>
  {visibleChat.length > 0 && (
@@ -2060,7 +2067,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <div style={{ display: 'grid', gap: '6px', maxHeight: '200px', overflowY: 'auto'}}>
  {visibleChat.length === 0 ? (
  <div style={{ fontSize: '0.76rem', color: '#94A3B8', textAlign: 'center', padding: '6px'}}>
- تواصل مباشرة مع الصيدلية بخصوص هذا الطلب — الرسائل مشفّرة وتُحذف بعد 24 ساعة.
+ تواصل مباشرة مع الصيدلية بخصوص هذا الطلب — محتوى المحادثة يُحذف من الخادم بعد 24 ساعة من آخر رسالة.
  </div>
  ) : (
  visibleChat.map((m, idx) => (
@@ -2446,7 +2453,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  )}
  {selectedConv.kind === 'order' && selectedConv.order && (
  <div style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 700 }}>
- محادثة خاصة مع الصيدلية دي بخصوص الطلب ده — تُحذف تلقائيًا بعد ٢٤ ساعة (متبقي ~{getRemainingChatHours(selectedConv.order)} ساعة).
+ محادثة خاصة مع الصيدلية دي بخصوص الطلب ده — محتواها يُحذف من الخادم بعد ٢٤ ساعة من آخر رسالة (متبقي ~{getRemainingChatHours(selectedConv.order)} ساعة).
  </div>
  )}
  <div style={{ display: 'grid', gap: '8px', maxHeight: '360px', overflowY: 'auto', padding: '4px' }}>
