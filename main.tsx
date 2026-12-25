@@ -82,9 +82,9 @@ function DeferredPrompts() {
     let idleId: number | undefined;
     const arm = () => {
       if ('requestIdleCallback' in window) {
-        idleId = (window as any).requestIdleCallback(() => setReady(true), { timeout: 5000 });
+        idleId = (window as any).requestIdleCallback(() => setReady(true), { timeout: 15000 });
       } else {
-        idleId = window.setTimeout(() => setReady(true), 2000);
+        idleId = window.setTimeout(() => setReady(true), 8000);
       }
     };
     if (document.readyState === 'complete') arm();
@@ -200,7 +200,7 @@ if (!ssrMedicineArticle && typeof document !== 'undefined') {
     const splashObserver = new MutationObserver(() => {
       if (splashReady()) releaseSplash();
     });
-    const splashCap = window.setTimeout(releaseSplash, 8000);
+    const splashCap = window.setTimeout(releaseSplash, 3000);
     splashObserver.observe(rootEl, { childList: true, subtree: true });
     if (splashReady()) releaseSplash();
   }
@@ -215,16 +215,23 @@ if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protoco
     const basePrefix = firstSeg ? `/${firstSeg}`: '';
     const swUrl = `${basePrefix}/sw.js`;
     const swScope = `${basePrefix}/`;
-    const hadController = Boolean(navigator.serviceWorker.controller);
-    let reloadingForNewWorker = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!hadController || reloadingForNewWorker) return;
-      reloadingForNewWorker = true;
-      window.location.reload();
-    });
+    // No forced reload when a new worker takes control: with frequent
+    // publishes that made the first open after every update open twice
+    // (and flash the account as logged out). The new shell applies on the
+    // next natural navigation; hashed chunks stay valid meanwhile.
     navigator.serviceWorker.register(swUrl, { scope: swScope, updateViaCache: 'none' })
       .then((reg) => {
-        const update = () => { void reg.update().catch(() => {}); };
+        // Update checks download sw.js; hourly is plenty. Checking on every
+        // load/visibility/online event competed with first navigation.
+        const UPDATE_KEY = 'dw_sw_update_checked_at';
+        const update = () => {
+          try {
+            const last = Number(localStorage.getItem(UPDATE_KEY) || 0);
+            if (Date.now() - last < 60 * 60 * 1000) return;
+            localStorage.setItem(UPDATE_KEY, String(Date.now()));
+          } catch { /* private mode: still check */ }
+          void reg.update().catch(() => {});
+        };
         update();
         // Installed and web visits stay light: shell/core precache only,
         // route chunks runtime-cached on first use.
@@ -251,9 +258,12 @@ if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protoco
             .filter((name) => name.includes('/assets/') && /\.(js|css)(\?|$)/i.test(name));
           if (urls.length) target.postMessage({ type: 'CACHE_RUNTIME_ASSETS', urls });
         };
-        if (document.readyState === 'complete') cacheRuntimeAssets();
-        else window.addEventListener('load', cacheRuntimeAssets, { once: true });
-        globalThis.setTimeout(cacheRuntimeAssets, 4000);
+        const cacheWhenIdle = () => {
+          if ('requestIdleCallback' in window) (window as any).requestIdleCallback(cacheRuntimeAssets, { timeout: 20000 });
+          else globalThis.setTimeout(cacheRuntimeAssets, 10000);
+        };
+        if (document.readyState === 'complete') cacheWhenIdle();
+        else window.addEventListener('load', cacheWhenIdle, { once: true });
         window.addEventListener('online', update);
         document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
       })
@@ -261,16 +271,15 @@ if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protoco
         /* PWA is optional; ignore failures */
       });
   };
-  if (document.readyState === 'complete'|| document.readyState === 'interactive') {
-    registerSw();
-  } else {
-    window.addEventListener('DOMContentLoaded', registerSw);
-  }
+  // Registration after load: the worker is for repeat visits/offline, it
+  // must not compete with the first page's own downloads.
+  if (document.readyState === 'complete') registerSw();
+  else window.addEventListener('load', registerSw, { once: true });
   // Keep the running page on the current build (quiet moments only, never mid-scan).
   // Deferred to idle like the prompts: it must not compete with first paint.
   const startUpdater = () => {
     void import('./webBuildUpdater').then((m) => m.startWebBuildUpdater()).catch(() => {});
   };
-  if ('requestIdleCallback' in window) (window as any).requestIdleCallback(startUpdater, { timeout: 10000 });
-  else globalThis.setTimeout(startUpdater, 4000);
+  if ('requestIdleCallback' in window) (window as any).requestIdleCallback(startUpdater, { timeout: 30000 });
+  else globalThis.setTimeout(startUpdater, 15000);
 }

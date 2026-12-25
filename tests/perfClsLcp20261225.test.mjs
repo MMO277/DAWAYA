@@ -50,7 +50,7 @@ test('splash hides when the route is ready, with a hard cap, look unchanged', ()
   assert.ok(main.includes('document.body.appendChild(splash)'), 'lifted out of #root unchanged');
   assert.ok(main.includes("rootEl.querySelector('.app')") && main.includes("!rootEl.querySelector('.dw-page-skel')"),
     'ready = layout present, skeleton gone');
-  assert.ok(main.includes('setTimeout(releaseSplash, 8000)'), 'hard cap reveals skeleton/error');
+  assert.ok(main.includes('setTimeout(releaseSplash, 3000)'), 'hard cap reveals skeleton/error');
   assert.ok(main.includes('if (!ssrMedicineArticle'), 'SSR medicine keeps its article hold');
   const html = read('index.html');
   assert.ok(html.includes('.dw-init-splash{position:fixed;inset:0;z-index:99999;background:#101E36'),
@@ -64,6 +64,6 @@ test('scrollbar space is reserved before and after CSS loads', () => {
 
 test('SW shell bumped so unhashed boot scripts refresh; data cache kept', () => {
   const sw = read('public/sw.js');
-  assert.ok(sw.includes("static-v72") && sw.includes("shell-v72"));
+  assert.ok(sw.includes("static-v73") && sw.includes("shell-v73"));
   assert.ok(sw.includes("data-v71"), 'offline medicine DB cache name preserved');
 });

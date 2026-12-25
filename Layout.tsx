@@ -27,7 +27,6 @@ import { useCommerceShell } from './commerceShell';
 import { hasAuthSessionHint } from './firebaseConfig';
 import { UnslopIcon } from './UnslopIcons';
 import Disclaimer from './Disclaimer';
-import OfflineDatabaseControl from './OfflineDatabaseControl';
 import { useEmergencyLocation } from './emergencyLocation';
 
 const GlobalSpotlightModal = lazy(() =>
@@ -38,6 +37,7 @@ const AppUpdateManager = lazy(() => import("./AppUpdateManager"));
 const OnboardingTour = lazy(() => import("./OnboardingTour"));
 const GlobalPhoneAlarmOverlay = lazy(() => import('./SmartDoseAlarmCard').then((m) => ({ default: m.GlobalPhoneAlarmOverlay })));
 const LogoutModal = lazy(() => import('./LogoutModal'));
+const OfflineDatabaseControl = lazy(() => import('./OfflineDatabaseControl'));
 const LayoutProfileBanners = lazy(() =>
   import('./LayoutProfileBanners').then((m) => ({
     default: function ProfileBanners() {
@@ -370,13 +370,20 @@ export default function Layout({ children }: { children: ReactNode }) {
   });
   const [chatReady, setChatReady] = useState(false);
   const [chatOpenIntent, setChatOpenIntent] = useState<'assistant' | 'sos' | null>(null);
+  const location = useLocation();
+  const initialPathRef = useRef<string | null>(null);
   useEffect(() => {
-    // requestIdleCallback alone fires almost immediately on a fast device, so
-    // gate overlays behind a real delay first: first paint/search stay light,
-    // onboarding/alarm/update UI still arrive a few seconds in.
-    const t = window.setTimeout(() => setIdleOverlaysReady(true), 3500);
+    // Background overlays (alarm/onboarding/update + offline sync) must not
+    // compete with the first page or the first navigation: they load after
+    // the user has successfully navigated once, or after 12s on one page.
+    if (initialPathRef.current === null) initialPathRef.current = location.pathname;
+    if (location.pathname !== initialPathRef.current) {
+      setIdleOverlaysReady(true);
+      return;
+    }
+    const t = window.setTimeout(() => setIdleOverlaysReady(true), 12000);
     return () => window.clearTimeout(t);
-  }, []);
+  }, [location.pathname]);
   useEffect(() => {
     // ChatWidget pulls the AI/safety/interaction chunks. It loads ONLY when
     // the user taps the assistant/SOS dock button (which dispatches these
@@ -395,7 +402,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const { emergency, countryName } = useEmergencyLocation();
   const isAr = lang === 'ar';
   const pageDir: 'rtl'| 'ltr'= isAr ? 'rtl': 'ltr';
-  const { pathname, search } = useLocation();
+  const { pathname, search } = location;
   const navigate = useNavigate();
   const lastExitAttemptRef = useRef<number>(0);
   const [backExitToast, setBackExitToast] = useState<boolean>(false);
@@ -2087,7 +2094,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       )}
       <SmartOfflineStatusBanner lang={lang} />
-      <OfflineDatabaseControl lang={lang} />
+      {idleOverlaysReady && (<Suspense fallback={null}><OfflineDatabaseControl lang={lang} /></Suspense>)}
       {idleOverlaysReady && profileBannersWanted && (
         <Suspense fallback={null}>
           <LayoutProfileBanners />

@@ -46,7 +46,7 @@ export default function OfflineDatabaseControl(_props:{lang:string}){
     }else{
      timer=window.setTimeout(()=>void sync(),10000);
     }
-   },5000);
+   },20000);
   };
   schedule();
   window.addEventListener('online',schedule);

@@ -9,7 +9,9 @@
  */
 
 const RECHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
-const IDLE_BEFORE_RELOAD_MS = 0; // launch/online checks update immediately; scan/hidden still block
+const IDLE_BEFORE_RELOAD_MS = 20000; // never reload while the user is interacting
+const MIN_PAGE_AGE_MS = 60000; // a page just opened is never reloaded under the user
+const pageOpenedAt = Date.now();
 const RELOAD_GUARD_KEY = 'dawaya-build-reload-for';
 
 let scanBusy = 0;
@@ -57,11 +59,12 @@ export type BuildCheckResult = 'current' | 'updated' | 'blocked' | 'unknown';
  * Checks once whether a newer build is deployed and, if the page is idle and
  * visible, moves onto it with a single reload.
  */
-export async function checkForNewBuild(): Promise<BuildCheckResult> {
+export async function checkForNewBuild(force = false): Promise<BuildCheckResult> {
   if (checkInFlight) return 'blocked';
   if (typeof navigator === 'undefined') return 'unknown';
   if (scanBusy > 0) return 'blocked';
-  if (Date.now() - lastInteractionAt < IDLE_BEFORE_RELOAD_MS) return 'blocked';
+  if (!force && Date.now() - pageOpenedAt < MIN_PAGE_AGE_MS) return 'blocked';
+  if (!force && Date.now() - lastInteractionAt < IDLE_BEFORE_RELOAD_MS) return 'blocked';
   if (typeof document !== 'undefined' && document.hidden) return 'blocked';
 
   const running = runningEntryChunk();
@@ -121,9 +124,12 @@ export function startWebBuildUpdater(): void {
   const schedule = () => {
     void checkForNewBuild();
   };
+  const scheduleManual = () => {
+    void checkForNewBuild(true);
+  };
 
   for (const ev of ['pointerdown','keydown','touchstart','scroll']) window.addEventListener(ev, () => { lastInteractionAt = Date.now(); }, { passive: true });
-  window.addEventListener('load', () => setTimeout(schedule, 800));
+  window.addEventListener('load', () => setTimeout(schedule, MIN_PAGE_AGE_MS));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
   window.addEventListener('online', schedule);
   // The scanner reports its own busy state; a scan is never interrupted.
@@ -132,7 +138,7 @@ export function startWebBuildUpdater(): void {
     setScanBusy(Boolean(detail?.busy));
   });
   // Manual trigger, used by the update banner and by tests.
-  window.addEventListener('dawaya:check-updates', schedule);
+  window.addEventListener('dawaya:check-updates', scheduleManual);
 
   setInterval(schedule, RECHECK_INTERVAL_MS);
 }

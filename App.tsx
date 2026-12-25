@@ -376,7 +376,7 @@ export default function App() {
       // loads on first search focus (Home) or on the medicines page itself,
       // so a plain visit does not pay for it.
       // Commerce Firestore sync is lazy-loaded only on Cart/Orders/Pharmacy/Admin screens to preserve Spark quota.
-    }, 1500);
+    }, 8000);
     return () => window.clearTimeout(timer);
   }, [pathname]);
 
