@@ -173,6 +173,39 @@ if (ssrMedicineArticle) {
   observer.observe(document.getElementById('root')!, { childList: true, subtree: true });
 }
 
+/**
+ * Splash hide-when-ready: the splash lives inside #root, so React's first
+ * commit replaced it with Layout + the page skeleton, and the real page
+ * then replaced the skeleton — two visible swaps (CLS, and the hero only
+ * painted after the second). Lift the splash out of #root unchanged (same
+ * fixed overlay, same look) and remove it the moment the route itself is
+ * rendered: Layout present (.app) and the skeleton gone. The hero paints
+ * at exactly the time it would have anyway, so LCP is not delayed; the
+ * skeleton swap simply happens underneath. A hard cap reveals whatever is
+ * there (skeleton or error page) if the route chunk never arrives, and
+ * SSR medicine documents keep their own article hold above instead.
+ */
+if (!ssrMedicineArticle && typeof document !== 'undefined') {
+  const splash = document.querySelector<HTMLElement>('#root .dw-init-splash');
+  if (splash) {
+    document.body.appendChild(splash);
+    const rootEl = document.getElementById('root')!;
+    const releaseSplash = () => {
+      splashObserver.disconnect();
+      window.clearTimeout(splashCap);
+      splash.remove();
+    };
+    const splashReady = () =>
+      Boolean(rootEl.querySelector('.app')) && !rootEl.querySelector('.dw-page-skel');
+    const splashObserver = new MutationObserver(() => {
+      if (splashReady()) releaseSplash();
+    });
+    const splashCap = window.setTimeout(releaseSplash, 8000);
+    splashObserver.observe(rootEl, { childList: true, subtree: true });
+    if (splashReady()) releaseSplash();
+  }
+}
+
 mountApp();
 
 // Register Service Worker at the right scope (supports both Cloudflare root & GitHub Pages subpath)

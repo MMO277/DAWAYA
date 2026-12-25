@@ -26,10 +26,11 @@ html {
   font-size: clamp(13.5px, 0.85vw + 10.5px, 16px);
   overflow-x: clip;
   max-width: 100%;
+  scrollbar-gutter: stable;
 }
 body {
   margin: 0;
-  font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans Arabic Fallback', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
   color: var(--ink);
   background: var(--white);
   line-height: 1.65;
