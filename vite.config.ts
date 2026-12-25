@@ -85,15 +85,26 @@ function offlineAndInAppUpdatePlugin(): Plugin {
  for (const [route, fileName] of Object.entries(routeChunkFiles)) {
  routeChunks[route] = staticClosure(fileName);
  }
+ // Returning signed-in devices only: modulepreload Firebase App/Auth beside
+ // the entry chunk so session restore does not wait for React to mount and
+ // then discover the Auth SDK serially. Anonymous visitors get no preload:
+ // the generated script checks the same session hint as firebaseConfig.ts.
+ const authChunks = Object.keys(bundle)
+ .filter((fileName) => /vendor-firebase-(app|auth)-[^/]+\.js$/.test(fileName))
+ .sort();
  this.emitFile({
  type: 'asset',
  fileName: 'route-preload.js',
  source:
  '(function(){try{var p=location.pathname;var c=' +
  JSON.stringify(routeChunks) +
+ ';var a=' +
+ JSON.stringify(authChunks) +
  ';var f=(p==="/"||p==="/index.html")?c.home:/^\\/medicine\\//.test(p)?c.medicine:/^\\/medicines\\/?$/.test(p)?c.medicines:null;' +
- 'if(!f)return;var base=document.currentScript&&document.currentScript.src?document.currentScript.src.replace(/route-preload\\.js.*$/,""):"/";' +
- 'for(var i=0;i<f.length;i++){var l=document.createElement("link");l.rel="modulepreload";l.href=base+f[i];document.head.appendChild(l);}}catch(e){}})();' +
+ 'var base=document.currentScript&&document.currentScript.src?document.currentScript.src.replace(/route-preload\\.js.*$/,""):"/";' +
+ 'var add=function(list){if(!list)return;for(var i=0;i<list.length;i++){var l=document.createElement("link");l.rel="modulepreload";l.href=base+list[i];document.head.appendChild(l);}};' +
+ 'add(f);var hint=false;try{hint=localStorage.getItem("dawaya_auth_hint_v1")==="1";if(!hint){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||"";if(k.indexOf("firebase:authUser:")===0||k.indexOf("aa_cached_role_")===0){hint=true;break;}}}if(!hint){for(var j=0;j<sessionStorage.length;j++){var sk=sessionStorage.key(j)||"";if(sk.indexOf("firebase:authUser:")===0){hint=true;break;}}}}catch(e){}' +
+ 'if(hint)add(a);}catch(e){}})();' +
  // Async-CSS promotion: SSR medicine documents preload the app stylesheet
  // instead of blocking first paint on it (see functions/_seo/shell.js);
  // promote it to a real stylesheet as soon as it arrives.

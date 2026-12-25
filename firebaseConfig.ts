@@ -5,7 +5,7 @@
  * from here, so this module must never pull firebase/app, firebase/auth or
  * firebase/firestore into the boot graph. The SDK itself is loaded lazily
  * by firebaseClient.ts on login/account/cart/chat/admin intent, on the
- * AuthModal opening, or at idle when a previous session hint exists.
+ * AuthModal opening, or immediately when a previous session hint exists.
  */
 
 export interface DawayaFirebaseConfig {

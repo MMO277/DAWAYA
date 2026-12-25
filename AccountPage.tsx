@@ -34,7 +34,7 @@ const ROLE_LABELS_AR: Record<string, string> = {
 };
 
 export default function AccountPage() {
- const { user, role, openLogoutModal, openAuthModal } = useAuth();
+ const { user, role, loading: authLoading, openLogoutModal, openAuthModal } = useAuth();
  const { lang, setLang } = useLang();
  const { dark, toggle } = useTheme();
  const { state, updateState } = useDawayaCommerce();
@@ -316,6 +316,16 @@ export default function AccountPage() {
  >
  {isAr ? `${ROLE_LABELS_AR[role || 'user'] || 'مستخدم موثّق'} `: `Verified (${role || 'user'}) `}
  </span>
+ </>
+ ) : authLoading ? (
+ <>
+ <UnslopIcon name="lock"size={32} color="#6EE7B7"/>
+ <h1 style={{ margin: '4px 0 0', fontSize: '1.2rem', color: '#FFFFFF'}}>
+ {isAr ? 'بنجهّز حسابك': 'Preparing your account'}
+ </h1>
+ <p style={{ margin: 0, fontSize: '0.82rem', color: '#CBD5E1'}} role="status" aria-live="polite">
+ {isAr ? 'لحظة واحدة وبنرجع جلستك المحفوظة.': 'One moment while we restore your saved session.'}
+ </p>
  </>
  ) : (
  <>

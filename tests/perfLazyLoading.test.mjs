@@ -121,7 +121,14 @@ check('anonymous shell has no static firebase SDK', () => {
   }
   const auth = read('authContext.tsx');
   assert(auth.includes('hasAuthSessionHint'), 'session-hint restore');
-  assert(auth.includes('requestIdleCallback'), 'idle restore');
+  assert(!auth.includes('requestIdleCallback(restore'), 'no idle-delayed session restore');
+  assert(auth.includes('routeNeedsAuth(window.location.pathname) || hasAuthSessionHint()'), 'immediate hint restore');
+  assert(read('Layout.tsx').includes('بنجهّز حسابك'), 'header honest auth loading state');
+  assert(read('AccountPage.tsx').includes('authLoading'), 'account waits for auth answer');
+  assert(read('App.tsx').includes('if (!loading && !user) openAuthModal'), 'login route waits for auth answer');
+  const viteCfg = read('vite.config.ts');
+  assert(viteCfg.includes('vendor-firebase-(app|auth)'), 'hint-only auth chunk preload list');
+  assert(viteCfg.includes('dawaya_auth_hint_v1'), 'auth preload gated by session hint');
   assert(auth.includes('dawaya:need-auth'), 'intent activation event');
   assert(read('Layout.tsx').includes('requestAuthClient()'), 'chat intent loads auth');
   const app = read('App.tsx');
