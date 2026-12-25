@@ -374,8 +374,9 @@ test('handler: patient cancel own only; failed delivery pharmacy/courier only; t
   const commits = [];
   const fetchFn = async (url, opts = {}) => {
     const u = String(url);
-    if (u.includes('securetoken@system')) return { ok: true, json: async () => ({ keys: [{ kid: 'test-kid', kty: jwk.kty, n: jwk.n, e: jwk.e }] }) };
-    if (u.includes('oauth2.googleapis.com')) return { ok: true, json: async () => ({ access_token: 'at', expires_in: 3600 }) };
+    const host = new URL(u).hostname;
+    if (host === 'www.googleapis.com') return { ok: true, json: async () => ({ keys: [{ kid: 'test-kid', kty: jwk.kty, n: jwk.n, e: jwk.e }] }) };
+    if (host === 'oauth2.googleapis.com') return { ok: true, json: async () => ({ access_token: 'at', expires_in: 3600 }) };
     if (u.endsWith(':commit')) { commits.push(JSON.parse(opts.body)); return { ok: true, status: 200, json: async () => ({}) }; }
     const path = decodeURIComponent(u.split('/documents/')[1] || '');
     if (docs[path]) return { ok: true, status: 200, json: async () => ({ name: `projects/x/documents/${path}`, updateTime: 't1', fields: encodeFields(docs[path]) }) };
