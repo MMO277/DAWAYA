@@ -1991,7 +1991,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  {(ord.courierName || ord.deliveredBy === 'pharmacy'|| ord.status === 'picked_up'|| ord.status === 'delivered'|| ord.status === 'partial_return') && (
  <div style={{ border: '1px solid #CFFAFE', background: '#ECFEFF', borderRadius: '12px', padding: '12px', display: 'grid', gap: '6px'}}>
  <div style={{ fontSize: '0.8rem', fontWeight: 900, color: '#155E75'}}>
- {ord.status === 'picked_up'
+ {ord.status === 'picked_up' && (ord as any).deliveryStage === 'arrived'
+ ? 'المندوب وصل'
+ : ord.status === 'picked_up'
  ? 'طلبك خرج من الصيدلية'
  : ord.status === 'delivered'|| ord.status === 'partial_return'
  ? 'تم تسليم طلبك'
