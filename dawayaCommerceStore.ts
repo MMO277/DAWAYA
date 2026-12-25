@@ -439,6 +439,7 @@ export interface DawayaCommerceOrder {
   alternativeSubtotal?: number;
   chatExpiresAt?: number;
   chatClearedAt?: number;
+  chatContentPurgedAt?: number;
   /** Server-set at creation when any line is Rx/controlled. */
   prescriptionReviewRequired?: boolean;
   prescriptionVerifiedAt?: number;
@@ -467,6 +468,9 @@ export interface RxQuoteThread {
   pharmacyName: string;
   chainId?: string;
   prescriptionImageUrl?: string;
+  /** Server-stamped: content (messages + image) is purged 24h after last activity. */
+  retentionExpiresAt?: number;
+  contentPurgedAt?: number;
   quotedTotalEgp?: number;
   status: 'waiting_pharmacist'| 'quoted'| 'approved';
   createdAt?: number;

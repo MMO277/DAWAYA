@@ -33,6 +33,7 @@ import {
   decodeFields, encodeFields, enforceRateLimit, isAllowedOrigin,
 } from './_orderFlowCore.js';
 import { loadCatalogue, resolvePricingConfig, serverUnitPrice } from './api/pharmacy/orders/[orderId]/accept.js';
+import { retentionExpiryFrom } from './_retentionCore.js';
 
 const ALLOWED_PROJECTS = new Set(['dawaya-staging-962ea', 'dawaya-343f8']);
 const MAX_BODY = 900000; // Rx image data URL rides in the body
@@ -226,7 +227,7 @@ export function validateRxCreateBody(body) {
   const pharmacyId = boundedId(body.pharmacyId, 'كود الصيدلية');
   const text = String(body.text || '').trim().slice(0, 2000);
   const imageDataUrl = String(body.imageDataUrl || '');
-  if (imageDataUrl && (imageDataUrl.length > 800000
+  if (imageDataUrl && (imageDataUrl.length > 400000
       || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(imageDataUrl)))
     throw err('INVALID_INPUT', 400, 'صورة الروشتة مش سليمة أو كبيرة زيادة عن اللزوم.');
   if (!text && !imageDataUrl)
@@ -373,6 +374,7 @@ export function planOrderCreate({
     ...(input.prescriptionThreadId ? { prescriptionThreadId: input.prescriptionThreadId } : {}),
     ...(input.promoCode ? { promoCode: input.promoCode } : {}),
     createdAt: now, updatedAt: now,
+    chatExpiresAt: retentionExpiryFrom(now),
     chat: [{
       sender: 'patient',
       text: hasCustomItems
@@ -399,12 +401,15 @@ export function planRxCreate({ uid, input, commercePharmacy, partner, now, threa
       ...(input.imageDataUrl ? { prescriptionImageUrl: input.imageDataUrl } : {}),
       status: 'waiting_pharmacist',
       createdAt: now, updatedAt: now,
+      retentionExpiresAt: retentionExpiryFrom(now),
       items: [],
       messages: [{
         sender: 'patient',
         text: input.text || 'تم إرسال صورة الروشتة للتسعير والتأكد من التوفر.',
         time: 'الآن', sentAt: now,
-        ...(input.imageDataUrl ? { imageDataUrl: input.imageDataUrl } : {}),
+        // The image lives once, in prescriptionImageUrl above. It used
+        // to be duplicated here too, doubling the document size and
+        // every listener read (and risking the 1MiB doc cap).
       }],
     },
   };
