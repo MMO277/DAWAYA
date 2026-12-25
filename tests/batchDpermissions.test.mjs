@@ -55,13 +55,19 @@ test('rules: commercePharmacies field categories + promos owner/manager + revoca
   const staff = block('match /commerceStaffRoles/{emailKey}',
     '// ── The pharmacy\'s own business data');
   assert.doesNotMatch(staff, /role in \['',/); // no empty-role binding
-  // Rx pharmacy-app transaction shapes are rule-legal; employee stamp-only.
+  // Rx pharmacy-app transaction shapes are rule-legal; employee may
+  // not stamp pharmacistReadAt at all (view-only, 2026-12-25).
   const rx = block('match /commerceRxThreads/{rxId}',
     '// Per-user promo redemption');
   assert.match(rx, /'pharmacistLastReplyAt'/);
   assert.match(rx, /'pharmacistReadAt'/);
   assert.match(rx, /appendOnlyMessages\(resource\.data\.get\('messages', \[\]\),\s*\n?\s*request\.resource\.data\.messages, 'pharmacist'\)/);
-  assert.match(rx, /\['employee', 'pharmacy_employee'\]\)\s*\n?\s*&& request\.resource\.data\.diff\(resource\.data\)\.affectedKeys\(\)\s*\n?\s*\.hasOnly\(\['pharmacistReadAt'\]\)/);
+  assert.doesNotMatch(rx, /\['employee', 'pharmacy_employee'\]/);
+  // Atomic payment save: getAfter consistency both directions.
+  assert.match(rules, /function paymentFlagsConsistentAfter/);
+  assert.match(rules, /function paymentPrivateConsistentAfter/);
+  assert.match(rules, /existsAfter\(\/databases\/\$\(database\)\/documents\/commercePharmacyPaymentPrivate/);
+  assert.match(rules, /existsAfter\(\/databases\/\$\(database\)\/documents\/commercePharmacies/);
   // Employee order progress only.
   const upd = block('function pharmacyOrderUpdate()', 'function courierOrderUpdate()');
   assert.match(upd, /\['employee', 'pharmacy_employee'\]\)/);

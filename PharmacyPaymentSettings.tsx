@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { db, doc, getDoc, setDoc } from './firestoreLazy';
+import { db, doc, getDoc, writeBatch } from './firestoreLazy';
 import {
   PAYMENT_METHOD_LABELS,
   PaymentMethod,
@@ -15,9 +15,11 @@ import {
  * members only in firestore.rules; never public/admin/courier/patient).
  * Identifiers are kept in component state only — never localStorage and
  * never in the commerce store (which persists to the device cache).
- * Save order matters: private identifiers first, flags second, so a
- * method can never appear enabled to patients before its account exists
- * (the order-create rule also re-checks the identifier server-side).
+ * Both documents are saved in ONE writeBatch and firestore.rules
+ * proves with getAfter that flags and identifiers agree after the
+ * commit, so a method can never appear enabled to patients before its
+ * account exists and a partial publish is impossible (the order-create
+ * rule also re-checks the identifier server-side).
  */
 export default function PharmacyPaymentSettings({
   pharmacyId,
@@ -90,8 +92,9 @@ export default function PharmacyPaymentSettings({
     }
     setSaving(true);
     try {
-      // 1) Identifiers into the strict-private document.
-      await setDoc(
+      // Atomic: identifiers + flags in one batch (rules getAfter check).
+      const batch = writeBatch(db);
+      batch.set(
         doc(db, 'commercePharmacyPaymentPrivate', pharmacyId),
         {
           pharmacyId,
@@ -102,18 +105,18 @@ export default function PharmacyPaymentSettings({
         },
         { merge: true }
       );
-      // 2) Only then publish the on/off flags patients choose from.
-      await setDoc(
+      batch.set(
         doc(db, 'commercePharmacies', pharmacyId),
         { paymentMethods: methods, updatedAt: Date.now() },
         { mergeFields: ['paymentMethods', 'updatedAt'] }
       );
+      await batch.commit();
       setVodafone(vodafoneNorm);
       setInstapay(instapayNorm);
       notify('اتحفظت وسائل الدفع. العميل هيشوف المفعّل منها بس، وبيانات الحساب مش هتظهر غير لعميل عنده طلب مقبول عندك.');
     } catch (e: any) {
       notify(
-        'تعذر حفظ وسائل الدفع، ومفيش حاجة اتنشرت للعميل. ' + String(e?.code || e?.message || ''),
+        'تعذر حفظ وسائل الدفع، والحفظ كله اتلغى ومفيش حاجة اتنشرت للعميل. ' + String(e?.code || e?.message || ''),
         true
       );
     } finally {

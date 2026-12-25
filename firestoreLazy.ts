@@ -163,6 +163,28 @@ export function onSnapshot(ref: Ref | QuerySpec, onNext: any, onError?: any): ()
   };
 }
 
+export function writeBatch(_db: any): any {
+  const ops: { ref: Ref; data: any; options?: any }[] = [];
+  const batch: any = {
+    set(ref: Ref, data: any, options?: any): any {
+      ops.push({ ref, data, options });
+      return batch;
+    },
+    async commit(): Promise<void> {
+      const c = await client();
+      const real = c.firestoreMod.writeBatch(c.db);
+      for (const op of ops) {
+        const ref = await realRef(c, op.ref);
+        const data = resolveSentinels(op.data, c.firestoreMod);
+        if (op.options === undefined) real.set(ref, data);
+        else real.set(ref, data, op.options);
+      }
+      return real.commit();
+    },
+  };
+  return batch;
+}
+
 export async function runTransaction(_db: any, updateFunction: any): Promise<any> {
   const c = await client();
   return c.firestoreMod.runTransaction(c.db, updateFunction);

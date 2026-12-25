@@ -587,7 +587,8 @@ await no(updateDoc(doc(employeeA, 'commerceOrders/o-emp'),
   { chat: [{ id: 'e1', sender: 'pharmacist', text: 'hi', time: 'now', sentAt: 10 }] }));
 
 // Rx: pharmacy-app send/read-stamp shapes work for pharmacist+;
-// employee view-only (read stamp); approved thread stays approved.
+// employee view-only and may NOT stamp pharmacistReadAt (2026-12-25);
+// approved thread stays approved.
 const rx2Msgs = [{ id: 'p1', sender: 'patient', text: 'rx', time: 'now', sentAt: 1 }];
 await ok(runTransaction(staffA, async (tx) => {
   const ref = doc(staffA, 'commerceRxThreads/rx-2');
@@ -603,7 +604,9 @@ await no(updateDoc(doc(employeeA, 'commerceRxThreads/rx-2'), {
     { id: 'm-3', sender: 'pharmacist', text: 'x', time: 'now', sentAt: 3 },
     { id: 'm-4', sender: 'pharmacist', text: 'y', time: 'now', sentAt: 4 }],
   updatedAt: 4, pharmacistLastReplyAt: 4 }));
-await ok(updateDoc(doc(employeeA, 'commerceRxThreads/rx-2'), { pharmacistReadAt: 5 }));
+await no(updateDoc(doc(employeeA, 'commerceRxThreads/rx-2'), { pharmacistReadAt: 5 }));
+await no(updateDoc(doc(employee2A, 'commerceRxThreads/rx-2'), { pharmacistReadAt: 5 }));
+await ok(updateDoc(doc(staffA, 'commerceRxThreads/rx-2'), { pharmacistReadAt: 5 }));
 await no(updateDoc(doc(employeeA, 'commerceRxThreads/rx-2'),
   { quotedTotalEgp: 1, pharmacistReadAt: 6 }));
 await ok(updateDoc(doc(staffA, 'commerceRxThreads/rx-approved'), {
@@ -623,6 +626,60 @@ await ok(setDoc(doc(admin, 'commerceStaffRoles/newpharm@test.local'),
 await no(setDoc(doc(admin, 'roles/no-role-user'), { pharmacyId: 'pharm-a' }));
 await no(setDoc(doc(admin, 'roles/no-pharmacy-user'), { role: 'pharmacist' }));
 
+
+// Atomic payment save (2026-12-25, getAfter): flags and identifiers
+// must agree after the commit, first save included.
+await testEnv.withSecurityRulesDisabled(async (ctx) => {
+  await setDoc(doc(ctx.firestore(), 'roles/manager-new'),
+    { role: 'pharmacy_manager', pharmacyId: 'pharm-new' });
+});
+const managerNew = as('manager-new');
+// First save enabling a transfer method with no identifier doc: denied.
+await no(setDoc(doc(managerNew, 'commercePharmacies/pharm-new'),
+  { paymentMethods: { cash: true, vodafone_cash: true, instapay: false },
+    updatedAt: 1 }, { mergeFields: ['paymentMethods', 'updatedAt'] }));
+// First save as one batch (identifiers + flags): allowed.
+await ok((async () => {
+  const batch = writeBatch(managerNew);
+  batch.set(doc(managerNew, 'commercePharmacyPaymentPrivate/pharm-new'),
+    { pharmacyId: 'pharm-new', vodafoneCashNumber: '01012345678',
+      instapayId: '', accountName: 'New', updatedAt: 1 }, { merge: true });
+  batch.set(doc(managerNew, 'commercePharmacies/pharm-new'),
+    { paymentMethods: { cash: true, vodafone_cash: true, instapay: false },
+      updatedAt: 1 }, { mergeFields: ['paymentMethods', 'updatedAt'] });
+  await batch.commit();
+})());
+// Clearing the identifier while the method stays enabled: denied,
+// alone and inside a batch that keeps it enabled.
+await no(updateDoc(doc(managerNew, 'commercePharmacyPaymentPrivate/pharm-new'),
+  { vodafoneCashNumber: '', updatedAt: 2 }));
+await no((async () => {
+  const batch = writeBatch(managerNew);
+  batch.set(doc(managerNew, 'commercePharmacyPaymentPrivate/pharm-new'),
+    { pharmacyId: 'pharm-new', vodafoneCashNumber: '', instapayId: '',
+      accountName: 'New', updatedAt: 2 }, { merge: true });
+  batch.set(doc(managerNew, 'commercePharmacies/pharm-new'),
+    { paymentMethods: { cash: true, vodafone_cash: true, instapay: false },
+      updatedAt: 2 }, { mergeFields: ['paymentMethods', 'updatedAt'] });
+  await batch.commit();
+})());
+// Disabling + clearing in one batch: allowed. Re-enabling alone after
+// the identifier is gone: denied. Operating-only update still works.
+await ok((async () => {
+  const batch = writeBatch(managerNew);
+  batch.set(doc(managerNew, 'commercePharmacyPaymentPrivate/pharm-new'),
+    { pharmacyId: 'pharm-new', vodafoneCashNumber: '', instapayId: '',
+      accountName: 'New', updatedAt: 3 }, { merge: true });
+  batch.set(doc(managerNew, 'commercePharmacies/pharm-new'),
+    { paymentMethods: { cash: true, vodafone_cash: false, instapay: false },
+      updatedAt: 3 }, { mergeFields: ['paymentMethods', 'updatedAt'] });
+  await batch.commit();
+})());
+await no(setDoc(doc(managerNew, 'commercePharmacies/pharm-new'),
+  { paymentMethods: { cash: true, vodafone_cash: true, instapay: false },
+    updatedAt: 4 }, { mergeFields: ['paymentMethods', 'updatedAt'] }));
+await ok(setDoc(doc(managerNew, 'commercePharmacies/pharm-new'),
+  { operatingStatus: 'open', updatedAt: 4 }, { merge: true }));
 
 console.log(`All ${n} adversarial rules assertions passed.`);
 await testEnv.cleanup();
