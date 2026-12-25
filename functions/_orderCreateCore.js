@@ -2,8 +2,17 @@
  * Trusted order / prescription-thread creation (Cloudflare Pages Functions).
  *
  *   POST /api/orders       { pharmacyId, items:[{medId,unit,qty}],
+ *                            customItems?:[{name,qty,note?}],
  *                            paymentMethod, promoCode?, patientName?,
  *                            prescriptionThreadId? }
+ * Order-assistant custom (non-catalogue) lines ride in customItems,
+ * unpriced (unitPrice:null, pricingStatus:'pending_pharmacy'), ONLY
+ * when env.ORDER_ASSISTANT_ENABLED === 'true' (staging Pages project;
+ * production env leaves it unset, so custom lines are rejected there).
+ * The pharmacy prices or rejects each custom line at accept time and
+ * the patient then approves the final total before any payment. The
+ * assistant never reads patient-pharmacy chat: only the item lines
+ * the patient confirmed are sent, never the raw typed text.
  *   POST /api/rx-threads   { pharmacyId, patientName?, text?, imageDataUrl? }
  *
  * Direct client creation of commerceOrders / commerceRxThreads is denied
@@ -35,6 +44,9 @@ const round2 = (n) => Math.round(n * 100) / 100;
 // the env var entirely; malformed values fail closed to the default. The
 // projectId gate is trustworthy: handleCreate already verified the env
 // project is allow-listed AND equals the service account's project_id.
+export const orderAssistantEnabledFromEnv = (env) =>
+  String(env?.ORDER_ASSISTANT_ENABLED || '') === 'true';
+
 export function createIpRateLimitFromEnv(env, projectId, fallback = 300) {
   if (projectId !== 'dawaya-staging-962ea') return fallback;
   const raw = String(env?.CREATE_RATE_LIMIT_IP_PER_MIN ?? '').trim();
@@ -66,6 +78,47 @@ export function isRxRequiredEntry(entry) {
   const tokens = String(entry.ingredient || '').toLowerCase()
     .split(/[^a-z]+/).filter(Boolean);
   return tokens.some((t) => CONTROLLED_INGREDIENTS.has(t));
+}
+
+/* ---------- custom (non-catalogue) item safety ---------- */
+// A custom line is for non-medicine pharmacy goods (toothbrush, shampoo).
+// Anything that names a controlled/Rx medicine, a dosage form, or a
+// strength must go through the catalogue (where Rx review is enforced)
+// or a prescription thread — never as free text. The catalogue scan in
+// planOrderCreate is the second layer; this blocklist also catches
+// English/transliterated names the Arabic catalogue name would miss.
+export function normalizeCustomName(raw) {
+  return String(raw || '')
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    .replace(/[إأآا]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+    .toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g, ' ')
+    .trim().replace(/\s+/g, ' ');
+}
+const BLOCKED_CUSTOM_PHRASES = [
+  // controlled ingredients + common brands (EN + Arabic transliteration)
+  'pregabalin', 'gabapentin', 'tramadol', 'codeine', 'morphine', 'pethidine',
+  'meperidine', 'fentanyl', 'oxycodone', 'hydrocodone', 'alprazolam',
+  'clonazepam', 'diazepam', 'lorazepam', 'bromazepam', 'chlordiazepoxide',
+  'zolpidem', 'zopiclone', 'phenobarbital', 'methylphenidate', 'amphetamine',
+  'ketamine', 'clobazam', 'midazolam', 'triazolam', 'buprenorphine',
+  'lyrica', 'xanax', 'valium', 'rivotril', 'concerta', 'ritalin',
+  'بريجابالين', 'ليريكا', 'جابابنتين', 'ترامادول', 'كودايين', 'مورفين',
+  'فنتانيل', 'اوكسيكودون', 'البرازولام', 'زاناكس', 'كلونازيبام', 'ريفوتريل',
+  'ديازيبام', 'فاليوم', 'لورازيبام', 'زولبيديم', 'امفيتامين', 'كيتامين',
+  'ميدازولام', 'بيثيدين',
+  // medicine-like requests belong in the catalogue / Rx thread
+  'مضاد حيوي', 'antibiotic', 'روشته', 'prescription', 'اقراص', 'كبسولات',
+  'حقن', 'حقنه', 'شراب دواء', 'نقط للعين', 'قطره عين', 'مرهم', 'تحاميل',
+  'لبوس', 'فيال', 'امبول',
+];
+export function isBlockedCustomItemName(name) {
+  const n = ` ${normalizeCustomName(name)} `;
+  if (/\d+\s*(mg|mcg|ml|iu|مجم|ملجم|ميكروجرام)\b/.test(String(name || '').toLowerCase()))
+    return true; // a strength means a medicine, not a toothbrush
+  return BLOCKED_CUSTOM_PHRASES.some((phrase) =>
+    n.includes(` ${normalizeCustomName(phrase)} `)
+    || n.includes(` ${normalizeCustomName(phrase)}`));
 }
 
 /* ---------- approved pharmacy ---------- */
@@ -110,11 +163,35 @@ const boundedId = (v, label) => {
   if (!s || s.length > 200 || s.includes('/')) throw err('INVALID_INPUT', 400, `${label} غير صالح.`);
   return s;
 };
+const cleanCustomText = (v, max) => String(v || '')
+  .replace(/[\u0000-\u001F\u007F<>]/g, ' ').trim().replace(/\s+/g, ' ').slice(0, max);
 export function validateOrderCreateBody(body) {
-  strictBody(body, ['pharmacyId', 'items', 'paymentMethod', 'promoCode', 'patientName', 'prescriptionThreadId']);
+  strictBody(body, ['pharmacyId', 'items', 'customItems', 'paymentMethod', 'promoCode', 'patientName', 'prescriptionThreadId']);
   const pharmacyId = boundedId(body.pharmacyId, 'كود الصيدلية');
-  if (!Array.isArray(body.items) || !body.items.length || body.items.length > 60)
+  const rawCustom = body.customItems === undefined ? [] : body.customItems;
+  if (!Array.isArray(rawCustom) || rawCustom.length > 10)
+    throw err('INVALID_INPUT', 400, 'الطلبات الخاصة لازم تكون 10 بنود بالكتير.');
+  if (!Array.isArray(body.items) || body.items.length > 60
+      || body.items.length + rawCustom.length < 1
+      || body.items.length + rawCustom.length > 60)
     throw err('INVALID_INPUT', 400, 'أصناف الطلب لازم تكون من 1 لـ60 صنف.');
+  const seenCustom = new Set();
+  const customItems = rawCustom.map((line, idx) => {
+    if (!isMap(line)) throw err('INVALID_INPUT', 400, 'بند خاص مش سليم.');
+    for (const k of Object.keys(line))
+      if (!['name', 'qty', 'note'].includes(k)) throw err('INVALID_INPUT', 400, `حقل غير مسموح في البند الخاص: ${k}`);
+    const name = cleanCustomText(line.name, 80);
+    const qty = Number(line.qty);
+    if (name.length < 2 || !Number.isInteger(qty) || qty < 1 || qty > 20)
+      throw err('INVALID_LINE', 422, 'اسم أو كمية بند خاص مش سليمة (الكمية من 1 لـ20).');
+    if (isBlockedCustomItemName(name))
+      throw err('CUSTOM_ITEM_NOT_ALLOWED', 422, `«${name}» ده دواء أو صنف محتاج روشتة/كتالوج، فما ينفعش يتبعت كطلب خاص. اختاره من موسوعة دوايا أو ابعت الروشتة للصيدلي.`);
+    const key = normalizeCustomName(name);
+    if (seenCustom.has(key)) throw err('INVALID_LINE', 422, 'نفس البند الخاص مكرر في الطلب، اجمع كميته في بند واحد.');
+    seenCustom.add(key);
+    const note = cleanCustomText(line.note, 120);
+    return { customId: `custom-${idx + 1}`, name, qty, ...(note ? { note } : {}) };
+  });
   const seen = new Set();
   const items = body.items.map((line) => {
     if (!isMap(line)) throw err('INVALID_INPUT', 400, 'بند طلب مش سليم.');
@@ -138,7 +215,7 @@ export function validateOrderCreateBody(body) {
   if (promoCode && (promoCode.length > 40 || !/^[A-Z0-9][A-Z0-9_-]*$/.test(promoCode)))
     throw err('INVALID_INPUT', 400, 'كود الخصم مش سليم.');
   return {
-    pharmacyId, items, paymentMethod, promoCode,
+    pharmacyId, items, customItems, paymentMethod, promoCode,
     patientName: String(body.patientName || '').trim().slice(0, 80),
     prescriptionThreadId: body.prescriptionThreadId
       ? boundedId(body.prescriptionThreadId, 'كود الروشتة') : '',
@@ -164,6 +241,7 @@ export function validateRxCreateBody(body) {
 export function planOrderCreate({
   uid, input, commercePharmacy, partner, config, catalogue, promo,
   promoRedemptionCount = 0, paymentPrivate, prescriptionThread, now, orderId,
+  assistantEnabled = false,
 }) {
   const sales = isMap(config?.salesSettings) ? config.salesSettings : {};
   const flags = isMap(config?.featureFlags) ? config.featureFlags : {};
@@ -194,6 +272,35 @@ export function planOrderCreate({
       rxRequired: isRxRequiredEntry(entry),
     };
   });
+  const customInput = Array.isArray(input.customItems) ? input.customItems : [];
+  if (customInput.length && assistantEnabled !== true)
+    throw err('ORDER_ASSISTANT_DISABLED', 403, 'مساعد الطلب لسه مش مفعّل، فالطلبات الخاصة ما اتبعتتش.');
+  // Second layer: a custom name that is (or contains) a catalogue
+  // medicine — above all an Rx/controlled one — must be ordered from
+  // the catalogue so pricing and prescription review apply. The handler
+  // loads the full catalogue whenever custom lines are present.
+  const catalogueScan = customInput.length
+    ? Object.values(catalogue).filter(isMap).map((entry) => ({
+      entry, entryName: normalizeCustomName(entry.name),
+      ingredientTokens: String(entry.ingredient || '').toLowerCase()
+        .split(/[^a-z]+/).filter((t) => t.length >= 5),
+    })) : [];
+  const customItems = customInput.map((line) => {
+    const wanted = normalizeCustomName(line.name);
+    for (const { entry, entryName, ingredientTokens } of catalogueScan) {
+      const nameHit = entryName && (entryName === wanted
+        || ` ${wanted} `.includes(` ${entryName} `));
+      const ingredientHit = ingredientTokens.some((t) => ` ${wanted} `.includes(` ${t} `));
+      if (nameHit || (ingredientHit && isRxRequiredEntry(entry)))
+        throw err('CUSTOM_ITEM_IS_CATALOGUE', 422, `«${line.name}» موجود في موسوعة دوايا، فاطلبه من الكتالوج عشان سعره ومراجعة الروشتة (لو محتاجها) يتطبقوا. ما ينفعش يتبعت كطلب خاص.`);
+    }
+    return {
+      customId: String(line.customId || ''), name: line.name, qty: line.qty,
+      ...(line.note ? { note: line.note } : {}),
+      unitPrice: null, pricingStatus: 'pending_pharmacy', availability: 'pending',
+    };
+  });
+  const hasCustomItems = customItems.length > 0;
   const prescriptionReviewRequired = items.some((it) => it.rxRequired);
   if (input.prescriptionThreadId) {
     const t = prescriptionThread;
@@ -216,6 +323,8 @@ export function planOrderCreate({
       throw err('PROMO_INVALID', 422, 'كود الخصم غير صالح للصيدلية دي، فالطلب ما اتبعتش.');
     if (promoRedemptionCount >= maxPerUser)
       throw err('PROMO_EXHAUSTED', 422, 'استخدمت كود الخصم ده قبل كده ووصلت للحد المسموح، فالطلب ما اتبعتش.');
+    if (!(subtotal > 0))
+      throw err('PROMO_INVALID', 422, 'كود الخصم بيتحسب على أصناف الكتالوج بس، والطلب ده مفيهوش أصناف كتالوج.');
     discount = Math.min(subtotal, round2((subtotal * pct) / 100));
   }
   const override = sales.deliveryFeeOverrideEgp;
@@ -224,7 +333,10 @@ export function planOrderCreate({
   if (!(deliveryFee >= 0) || deliveryFee > 1000)
     throw err('DELIVERY_FEE_INVALID', 422, 'رسوم توصيل الصيدلية دي مش سليمة، فالطلب ما اتبعتش.');
   const minimum = Number(sales.minimumOrderEgp) || 0;
-  if (subtotal - discount < minimum)
+  // Custom lines are unpriced until the pharmacy prices them and the
+  // patient approves the final total, so the catalogue minimum cannot
+  // be judged yet on an assistant order.
+  if (!hasCustomItems && subtotal - discount < minimum)
     throw err('MINIMUM_ORDER', 422, `الحد الأدنى للأدوية بعد الخصم ${minimum} ج.م.`);
   const method = input.paymentMethod;
   const pm = pharmacy.paymentMethods;
@@ -250,6 +362,11 @@ export function planOrderCreate({
     pharmacyName: pharmacy.name || input.pharmacyId,
     ...(pharmacy.chainId ? { chainId: pharmacy.chainId } : {}),
     items, subtotal, discount, deliveryFee, total, collectedCash: total,
+    ...(hasCustomItems ? {
+      customItems, hasCustomItems: true, customSubtotal: 0,
+      totalsProvisional: true, provisionalTotal: total,
+      orderSource: 'order_assistant',
+    } : {}),
     payment: { method, status: method === 'cash' ? 'due_on_delivery' : 'awaiting_transfer' },
     status: 'pending', returnNote: '', time: 'الآن',
     prescriptionReviewRequired,
@@ -258,7 +375,9 @@ export function planOrderCreate({
     createdAt: now, updatedAt: now,
     chat: [{
       sender: 'patient',
-      text: `تم إرسال الطلب من العربة بإجمالي ${total} ج.م. سيظهر العنوان ورقم الموبايل تلقائيًا عند موافقة الصيدلية.`,
+      text: hasCustomItems
+        ? `تم إرسال الطلب وفيه ${customItems.length} طلب خاص لسه من غير سعر. الصيدلية هتسعّرهم أو تعتذر عنهم، والإجمالي النهائي هيظهر للعميل يوافق عليه قبل الدفع. الإجمالي المؤقت لأصناف الكتالوج والتوصيل ${total} ج.م.`
+        : `تم إرسال الطلب من العربة بإجمالي ${total} ج.م. سيظهر العنوان ورقم الموبايل تلقائيًا عند موافقة الصيدلية.`,
       time: 'الآن', sentAt: now,
     }],
   };
@@ -462,7 +581,10 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
         ? `commerceRxThreads/${encodeURIComponent(input.prescriptionThreadId)}` : null,
     ]);
     const [loaded, config, pharmacy, firstPerRequestDocs] = await Promise.all([
-      loadCatalogue(context, fetchFn, fsGet, input.items.map((it) => it.medId)),
+      // Custom lines need the full catalogue for the medicine-name scan;
+      // catalogue-only orders keep the fast shard path.
+      loadCatalogue(context, fetchFn, fsGet,
+        input.customItems?.length ? null : input.items.map((it) => it.medId)),
       loadSharedConfig(projectId, fsGet),
       loadSharedPharmacy(projectId, input.pharmacyId, fsBatchGet),
       loadPerRequestDocs(),
@@ -486,6 +608,7 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
         promoRedemptionCount: Number(redemption?.count) || 0,
         paymentPrivate: paymentDoc ? decodeFields(paymentDoc.fields) : null,
         prescriptionThread: threadDoc ? decodeFields(threadDoc.fields) : null,
+        assistantEnabled: orderAssistantEnabledFromEnv(env),
       });
       const writes = [{
         update: { name: docName(`commerceOrders/${orderId}`), fields: encodeFields(order) },

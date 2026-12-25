@@ -267,6 +267,20 @@ export interface OrderLineItem {
   rxRequired?: boolean;
 }
 
+/** Special (non-catalogue) line from the order assistant: unpriced
+ * until the assigned pharmacy prices or rejects it at accept time;
+ * the patient then approves the final total before payment. */
+export interface OrderCustomItem {
+  customId: string;
+  name: string;
+  qty: number;
+  note?: string;
+  unitPrice: number | null;
+  pricingStatus: 'pending_pharmacy' | 'priced' | 'rejected';
+  availability: 'pending' | 'available' | 'unavailable';
+  pricedAt?: number;
+}
+
 export interface OrderReturnRequest {
   by: 'customer';
   reason: string;
@@ -382,6 +396,11 @@ export interface DawayaCommerceOrder {
   /** The customer's one-tap rating after delivery, shown in the pharmacy's report. */
   rating?: { stars: number; note?: string; at: number };
   items: OrderLineItem[];
+  /** Order-assistant special lines (server-written; absent on normal orders). */
+  customItems?: OrderCustomItem[];
+  hasCustomItems?: boolean;
+  customSubtotal?: number;
+  orderSource?: string;
   /** Sum of the lines before discount. New orders always carry it; older ones may not. */
   subtotal?: number;
   /** Promo discount applied at checkout. */
@@ -775,7 +794,8 @@ const ORDER_SERVER_BORN_FIELDS = [
   'returnRestockedAt', 'returnedAt', 'returnReason', 'cancelReason',
   'locationRevealed', 'customerApproval', 'customerDecidedAt',
   'acceptedVia', 'totalsProvisional', 'provisionalTotal',
-  'availableSubtotal', 'alternativeSubtotal', 'courierId', 'courierUid',
+  'availableSubtotal', 'alternativeSubtotal', 'customItems', 'hasCustomItems',
+  'customSubtotal', 'orderSource', 'courierId', 'courierUid',
   'courierName', 'courierPhone', 'courierAssignedAt', 'rating',
   'archivedAt', 'seenAt', 'pickedUpAt', 'deliveredAt', 'deliveredBy',
   'cancelledAt', 'cancelledBy', 'chatExpiresAt', 'chatClearedAt',
@@ -815,6 +835,8 @@ export function orderDocPayload(
 export interface SubmitOrderInput {
   pharmacyId: string;
   items: Array<{ medId: string; unit: RetailUnit; qty: number }>;
+  /** Confirmed special lines from the order assistant (unpriced). */
+  customItems?: Array<{ name: string; qty: number; note?: string }>;
   paymentMethod: string;
   promoCode?: string;
   patientName?: string;
@@ -853,6 +875,9 @@ export async function submitCommerceOrder(input: SubmitOrderInput): Promise<Dawa
   return postTrustedCreate('/api/orders', {
     pharmacyId: input.pharmacyId,
     items: input.items.map((it) => ({ medId: it.medId, unit: it.unit, qty: it.qty })),
+    ...(input.customItems?.length
+      ? { customItems: input.customItems.map((it) => ({ name: it.name, qty: it.qty, ...(it.note ? { note: it.note } : {}) })) }
+      : {}),
     paymentMethod: input.paymentMethod,
     ...(input.promoCode ? { promoCode: input.promoCode } : {}),
     ...(input.patientName ? { patientName: input.patientName } : {}),
@@ -2152,6 +2177,7 @@ export async function acceptPharmacyOrderTransactionally(args: {
   mode: AcceptanceMode;
   decisions: AcceptanceLineDecision[];
   expectedItems: ExpectedOrderLine[];
+  customDecisions?: Array<{ customId: string; availability: 'available' | 'unavailable'; unitPrice?: number }>;
 }): Promise<OrderAcceptancePlan> {
   // Phase 3.6 flag: VITE_TRUSTED_ACCEPT_BASE_URL set => acceptance goes
   // ONLY through the trusted Worker with the current user's ID token.
@@ -2181,6 +2207,7 @@ export async function acceptPharmacyOrderTransactionally(args: {
       mode: args.mode,
       decisions: args.decisions,
       expectedItems: args.expectedItems,
+      customDecisions: args.customDecisions,
     });
     if (!result.ok || !result.status) {
       throw new OrderAcceptanceError(
@@ -2203,6 +2230,14 @@ export async function acceptPharmacyOrderTransactionally(args: {
       lostDemandEntries: [],
       message: result.message,
     };
+  }
+  if (args.customDecisions?.length) {
+    // Special lines are priced only by the trusted endpoint (flag-gated
+    // server-side); the direct transaction must never price them.
+    throw new OrderAcceptanceError(
+      'trusted-required',
+      'تسعير البنود الخاصة بيتم من خدمة القبول الموثوقة بس، وهي مش مهيأة على الجهاز ده، فالطلب ما اتقبلش ومفيش حاجة اتغيرت.'
+    );
   }
   if (!configured || !db) {
     throw new OrderAcceptanceError(

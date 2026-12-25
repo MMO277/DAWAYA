@@ -87,6 +87,8 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const [rxQuoteDrafts, setRxQuoteDrafts] = useState<Record<string, string>>({});
  const [itemAvailDrafts, setItemAvailDrafts] = useState<Record<string, Record<string, OrderItemAvailability>>>({});
  const [itemAltDrafts, setItemAltDrafts] = useState<Record<string, Record<string, string>>>({});
+ const [customPriceDrafts, setCustomPriceDrafts] = useState<Record<string, Record<string, string>>>({});
+ const [customAvailDrafts, setCustomAvailDrafts] = useState<Record<string, Record<string, 'available' | 'unavailable'>>>({});
  // Catalogue-picked alternative per line (free-text alone is not accepted).
  const [itemAltPicks, setItemAltPicks] = useState<Record<string, Record<string, { medId: string; name: string; boxPrice: number; ingredient: string; form: string; route: string; strength: string }>>>({});
  const [cancelReasonDrafts, setCancelReasonDrafts] = useState<Record<string, string>>({});
@@ -382,6 +384,20 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  : {}),
  };
  });
+ const customDecisions = (target.customItems || []).map((line) => {
+ const availability = customAvailDrafts[orderId]?.[line.customId] || 'available';
+ return availability === 'unavailable'
+ ? { customId: line.customId, availability: 'unavailable' as const }
+ : { customId: line.customId, availability: 'available' as const, unitPrice: Number(customPriceDrafts[orderId]?.[line.customId]) };
+ });
+ const unpricedCustom = customDecisions.findIndex(
+ (d) => d.availability === 'available' && !(Number(d.unitPrice) > 0));
+ if (unpricedCustom >= 0) {
+ const message = `حط سعر البند الخاص «${target.customItems?.[unpricedCustom]?.name || ''}» أو اعتذر عنه الأول — الطلب ما اتقبلش.`;
+ setAcceptErrors((prev) => ({ ...prev, [orderId]: message }));
+ notifyError(message);
+ return;
+ }
  const missingAlt = decisions.findIndex((d) => d.availability === 'alternative' && !d.alternativeMedId);
  if (mode === 'partial' && missingAlt >= 0) {
  const message = `اختار البديل من الموسوعة لصنف «${target.items[missingAlt]?.medName || ''}» الأول — الاسم الحر لوحده ما ينفعش، والطلب ما اتقبلش.`;
@@ -403,12 +419,13 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  mode,
  decisions,
  expectedItems,
+ customDecisions: customDecisions.length ? customDecisions : undefined,
  });
  notify(
  plan.noop
  ? plan.message
- : mode === 'partial' && plan.remoteStatus === 'awaiting_customer'
- ? `تم تجهيز الأصناف المتوفرة وإرسال الطلب ${orderId} لموافقة العميل`
+ : plan.remoteStatus === 'awaiting_customer'
+ ? `تم تجهيز المتوفر وتسعير البنود الخاصة وإرسال الطلب ${orderId} لموافقة العميل على الإجمالي النهائي`
  : plan.message
  );
  } catch (e) {
@@ -1658,6 +1675,55 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  );
  })}
  </div>
+
+ {(o.customItems || []).length > 0 && (
+ <div style={{ display: 'grid', gap: '6px' }}>
+ {(o.customItems || []).map((line) => {
+ const curAvail = customAvailDrafts[o.id]?.[line.customId]
+ || (line.availability === 'unavailable' ? 'unavailable' : 'available');
+ const editable = ['pending', 'seen'].includes(o.status) && line.pricingStatus === 'pending_pharmacy';
+ return (
+ <div key={line.customId} style={{ display: 'grid', gap: '6px', padding: '8px 10px', borderRadius: '10px', background: curAvail === 'unavailable' && !editable ? '#FEF2F2' : '#FFFBEB', border: '1px solid #FDE68A' }}>
+ <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px', fontSize: '0.82rem', fontWeight: 800, color: '#0D1F38' }}>
+ <span>{line.name} ({line.qty}) — طلب خاص{line.note ? ` — ${line.note}` : ''}</span>
+ <span style={{ color: '#92400E' }}>
+ {line.pricingStatus === 'priced' && line.unitPrice != null
+ ? `اتسعّر ${line.unitPrice} ج.م للوحدة`
+ : line.pricingStatus === 'rejected'
+ ? 'اعتذرت عن البند ده'
+ : 'لسه من غير سعر'}
+ </span>
+ </div>
+ {editable && (
+ <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+ <label style={{ fontSize: '0.78rem', fontWeight: 800, color: '#92400E' }}>
+ سعر الوحدة (ج.م):
+ <input
+ type="number" min="0" step="0.5" inputMode="decimal"
+ value={customPriceDrafts[o.id]?.[line.customId] || ''}
+ disabled={curAvail === 'unavailable'}
+ onChange={(e) => setCustomPriceDrafts((prev) => ({ ...prev, [o.id]: { ...(prev[o.id] || {}), [line.customId]: e.target.value } }))}
+ placeholder="حط السعر"
+ style={{ marginInlineStart: '6px', width: '110px', border: '1px solid #F59E0B', borderRadius: '8px', padding: '6px 9px', fontSize: '0.82rem', fontWeight: 800, background: '#FFFFFF' }}
+ />
+ </label>
+ <button
+ type="button"
+ onClick={() => setCustomAvailDrafts((prev) => ({ ...prev, [o.id]: { ...(prev[o.id] || {}), [line.customId]: curAvail === 'unavailable' ? 'available' : 'unavailable' } }))}
+ style={{ border: '1.5px solid #FCA5A5', background: curAvail === 'unavailable' ? '#DC2626' : '#FFFFFF', color: curAvail === 'unavailable' ? '#FFFFFF' : '#B91C1C', borderRadius: '8px', padding: '6px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer' }}
+ >
+ {curAvail === 'unavailable' ? 'رجّع البند' : 'اعتذر عن البند ده'}
+ </button>
+ <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#92400E' }}>
+ العميل هيوافق على الإجمالي النهائي قبل الدفع، والبند ده ما بيخصمش مخزون كتالوج.
+ </span>
+ </div>
+ )}
+ </div>
+ );
+ })}
+ </div>
+ )}
 
  {/* Contact & Privacy Box */}
  <div style={{ fontSize: '0.78rem', fontWeight: 700, padding: '8px 12px', borderRadius: '10px', background: o.locationRevealed ? '#ECFDF5': '#F8FAFC', color: o.locationRevealed ? '#065F46': '#475569', border: '1px solid #E2E8F0'}}>

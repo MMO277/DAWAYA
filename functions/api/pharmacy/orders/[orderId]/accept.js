@@ -59,6 +59,15 @@
  * availableSubtotal, alternativeSubtotal) and only the customer's
  * approval (POST /api/orders/:id/customer-decision) deducts them.
  *
+ * Order-assistant custom lines (order.customItems, unpriced at
+ * creation) are priced or rejected here via customDecisions
+ * [{customId, availability, unitPrice?}] — the one place a pharmacy
+ * price is accepted from the body, bounded and only for its own
+ * assigned order, and only when env.ORDER_ASSISTANT_ENABLED==='true'
+ * (staging; production rejects). Custom lines never deduct catalogue
+ * stock, and any order carrying them goes awaiting_customer so the
+ * patient approves the final total before payment/dispensing.
+ *
  * Atomicity: one Firestore REST :commit with updateTime preconditions on
  * the order and the private pharmacy doc; on conflict the whole plan is
  * recomputed from fresh reads (bounded retries). Ledger ids are
@@ -208,7 +217,7 @@ export const encodeFields = (obj) => {
 export function validateAcceptBody(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw err('INVALID_INPUT', 400, 'طلب غير صالح.');
   for (const k of Object.keys(body)) {
-    if (!['mode', 'decisions', 'expectedItems'].includes(k))
+    if (!['mode', 'decisions', 'expectedItems', 'customDecisions'].includes(k))
       throw err('INVALID_INPUT', 400, `حقل غير مسموح في طلب القبول: ${k}`);
   }
   // Pharmacy-app payloads send per-line decisions without mode: decisions
@@ -248,6 +257,33 @@ export function validateAcceptBody(body) {
       };
     });
   }
+  let customDecisions;
+  if (body.customDecisions !== undefined) {
+    if (!Array.isArray(body.customDecisions) || body.customDecisions.length > 10)
+      throw err('INVALID_INPUT', 400, 'قرارات البنود الخاصة غير صالحة.');
+    const seenCustom = new Set();
+    customDecisions = body.customDecisions.map((d) => {
+      if (!d || typeof d !== 'object' || Array.isArray(d)) throw err('INVALID_INPUT', 400, 'قرار بند خاص غير صالح.');
+      for (const k of Object.keys(d))
+        if (!['customId', 'availability', 'unitPrice'].includes(k))
+          throw err('INVALID_INPUT', 400, `حقل غير مسموح في قرار البند الخاص: ${k}`);
+      const customId = String(d.customId || '').trim();
+      if (!customId || customId.length > 60 || seenCustom.has(customId))
+        throw err('INVALID_INPUT', 400, 'قرار بند خاص غير صالح.');
+      seenCustom.add(customId);
+      if (!['available', 'unavailable'].includes(d.availability))
+        throw err('INVALID_INPUT', 400, 'توفر بند خاص غير صالح.');
+      if (d.availability === 'unavailable') {
+        if (d.unitPrice !== undefined)
+          throw err('INVALID_INPUT', 400, 'البند الخاص المرفوض ما يتحطش له سعر.');
+        return { customId, availability: 'unavailable' };
+      }
+      const unitPrice = Number(d.unitPrice);
+      if (!Number.isFinite(unitPrice) || unitPrice <= 0 || unitPrice > 50000)
+        throw err('CUSTOM_PRICE_INVALID', 422, 'سعر البند الخاص لازم يكون أكبر من صفر ولحد 50000 ج.م.');
+      return { customId, availability: 'available', unitPrice: Math.round(unitPrice * 100) / 100 };
+    });
+  }
   let expectedItems;
   if (body.expectedItems !== undefined) {
     if (!Array.isArray(body.expectedItems) || body.expectedItems.length > MAX_LINES)
@@ -257,7 +293,7 @@ export function validateAcceptBody(body) {
       medId: String(e?.medId || ''), unit: String(e?.unit || 'box'), qty: Number(e?.qty),
     }));
   }
-  return { mode, decisions, expectedItems };
+  return { mode, decisions, expectedItems, ...(customDecisions ? { customDecisions } : {}) };
 }
 
 /* ---------- pure acceptance planner (1–60 lines) ---------- */
@@ -343,7 +379,7 @@ export function serverUnitPrice(rule, unit, quoted, pricing, allowLooseMarkup, c
   return pricing.autoRoundCashEnabled ? Math.ceil(raw * 2) / 2 : round2(raw);
 }
 
-export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode, decisions, expectedItems, now, pricing, catalogue }) {
+export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode, decisions, expectedItems, customDecisions, assistantEnabled = false, now, pricing, catalogue }) {
   if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
   // Unified pricing needs the server-loaded catalogue; without it fail
   // closed rather than silently repricing at the pharmacy's own price.
@@ -363,9 +399,32 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
       || (Array.isArray(order.items) && order.items.some((it) => it?.rxRequired === true)))
       && !order.prescriptionVerifiedAt)
     throw err('RX_REVIEW_REQUIRED', 409, 'الطلب فيه أصناف محتاجة روشتة. راجع الروشتة وسجّل مراجعتها الأول، فالطلب ما اتقبلش ومفيش حاجة اتخصمت.');
-  const items = Array.isArray(order.items) ? order.items : null;
-  if (!items || !items.length) throw err('EMPTY_ORDER', 422, 'الطلب ده مفيهوش أصناف.');
-  if (items.length > MAX_LINES) throw err('TOO_MANY_LINES', 422, `الطلب فيه أكتر من ${MAX_LINES} بند، ما ينفعش يتقبل.`);
+  const items = Array.isArray(order.items) ? order.items : [];
+  const customItems = Array.isArray(order.customItems) ? order.customItems : [];
+  if (!items.length && !customItems.length) throw err('EMPTY_ORDER', 422, 'الطلب ده مفيهوش أصناف.');
+  if (items.length + customItems.length > MAX_LINES) throw err('TOO_MANY_LINES', 422, `الطلب فيه أكتر من ${MAX_LINES} بند، ما ينفعش يتقبل.`);
+  // Custom lines: every one must be priced or rejected by the assigned
+  // pharmacy before acceptance; a missing decision never defaults to
+  // available/free, and the feature flag gates the whole path.
+  let decidedCustom = [];
+  if (customItems.length) {
+    if (assistantEnabled !== true)
+      throw err('ORDER_ASSISTANT_DISABLED', 403, 'مساعد الطلب لسه مش مفعّل، فالطلب ده ما اتقبلش ومفيش حاجة اتخصمت.');
+    const byId = new Map((customDecisions || []).map((d) => [String(d.customId || ''), d]));
+    if (byId.size !== customItems.length)
+      throw err('CUSTOM_PRICING_REQUIRED', 422, 'فيه بنود خاصة لسه من غير تسعير أو اعتذار. سعّر كل بند خاص أو اعتذر عنه الأول، فالطلب ما اتقبلش.');
+    decidedCustom = customItems.map((line) => {
+      const d = byId.get(String(line?.customId || ''));
+      const qty = Number(line?.qty);
+      if (!d || !Number.isInteger(qty) || qty < 1 || qty > 20 || !String(line?.name || '').trim())
+        throw err('CUSTOM_PRICING_REQUIRED', 422, 'فيه بند خاص بياناته مش سليمة أو لسه من غير تسعير، فالطلب ما اتقبلش.');
+      return d.availability === 'available'
+        ? { ...line, availability: 'available', unitPrice: d.unitPrice, pricingStatus: 'priced', pricedAt: now }
+        : { ...line, availability: 'unavailable', unitPrice: null, pricingStatus: 'rejected', pricedAt: now };
+    });
+  } else if (customDecisions?.length) {
+    throw err('INVALID_INPUT', 400, 'الطلب ده مفيهوش بنود خاصة، فقرارات البنود الخاصة مش صالحة.');
+  }
   if (decisions && decisions.length !== items.length)
     throw err('ORDER_CHANGED', 409, 'قرارات الأصناف مش مطابقة لعدد بنود الطلب، حدّث وراجع الطلب.');
   if (expectedItems) {
@@ -436,17 +495,23 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
     return next;
   });
   const unavailable = decided.filter((i) => i.availability === 'unavailable');
+  const customUnavailable = decidedCustom.filter((i) => i.availability === 'unavailable');
   const alternatives = decided.filter((i) => i.availability === 'alternative');
   // Only available lines deduct/charge now. Alternatives wait for the
   // customer's approval; their price rides in the provisional totals.
   const chargeable = decided.filter((i) => i.availability === 'available');
-  const isPartial = mode === 'partial' && (unavailable.length > 0 || alternatives.length > 0);
-  let availableCharge = 0, alternativeCharge = 0;
+  // Any custom line forces patient approval of the final total, even a
+  // full accept: the patient confirmed unpriced lines, not this price.
+  const isPartial = decidedCustom.length > 0
+    || (mode === 'partial' && (unavailable.length > 0 || alternatives.length > 0));
+  let availableCharge = 0, alternativeCharge = 0, customCharge = 0;
   for (const it of decided) {
     if (it.availability === 'available') availableCharge += it.unitPrice * it.qty;
     else if (it.availability === 'alternative') alternativeCharge += it.alternative.unitPrice * it.alternative.qty;
   }
-  const charge = availableCharge + alternativeCharge;
+  for (const line of decidedCustom)
+    if (line.availability === 'available') customCharge += line.unitPrice * line.qty;
+  const charge = availableCharge + alternativeCharge + customCharge;
   const hasPriceShape = ['subtotal', 'discount', 'deliveryFee'].every((f) => typeof order[f] === 'number');
   const subtotal = round2(charge);
   const discount = hasPriceShape ? Math.min(Math.max(0, order.discount || 0), subtotal) : 0;
@@ -515,6 +580,10 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
     provisionalTotal: isPartial ? total : null,
     availableSubtotal: round2(availableCharge),
     alternativeSubtotal: round2(alternativeCharge),
+    ...(decidedCustom.length ? {
+      customItems: decidedCustom, hasCustomItems: true,
+      customSubtotal: round2(customCharge),
+    } : {}),
     ...(hasPriceShape ? { subtotal, discount, deliveryFee, total } : {}),
     collectedCash: hasPriceShape ? total : isPartial ? Math.max(0, round2(charge)) : (order.collectedCash ?? null),
     status: remoteStatus,
@@ -528,7 +597,9 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
   };
   return {
     noop: false, remoteStatus, orderPatch, inventoryEntries, stockLedger, unitRulesMirror,
-    message: skipped === 'no-inventory' ? 'اتقبل الطلب. لسه ما رفعتش جرد، فمفيش خصم مخزون حصل — أكّد التوفر بنفسك.'
+    message: decidedCustom.length
+      ? `تم تسعير البنود الخاصة${customUnavailable.length ? ' والاعتذار عن غير المتوفر منها' : ''} وتجهيز المتوفر من الكتالوج، والطلب مستني موافقة العميل على الإجمالي النهائي قبل الدفع. البنود الخاصة ما اتخصمتش من مخزون الكتالوج.`
+      : skipped === 'no-inventory' ? 'اتقبل الطلب. لسه ما رفعتش جرد، فمفيش خصم مخزون حصل — أكّد التوفر بنفسك.'
       : isPartial ? 'تم تجهيز الأصناف المتوفرة وخصمها من المخزون، والطلب مستني موافقة العميل. البدائل المقترحة لسه ما اتخصمتش ولا اتحاسبت، وخصمها بيحصل بس لو العميل وافق.'
       : 'تمت الموافقة على الطلب وخصم المخزون.',
   };
@@ -1037,6 +1108,7 @@ export async function handleAccept(context, fetchFn = fetch) {
         order, privateData: privateDoc ? decodeFields(privateDoc.fields) : null,
         publicPharmacy: publicDoc ? decodeFields(publicDoc.fields) : null,
         ...input, now, pricing, catalogue,
+        assistantEnabled: String(env.ORDER_ASSISTANT_ENABLED || '') === 'true',
       });
       if (plan.noop) {
         await revokedP; // a revoked session learns nothing, not even a noop

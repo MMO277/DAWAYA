@@ -382,6 +382,20 @@ function planRestore({ order, privateData, unitRules, entries, now, kind, note }
 }
 
 const orderItems = (order) => (Array.isArray(order?.items) ? order.items : []);
+/** Priced custom (non-catalogue) lines the pharmacy made available. */
+const orderCustomItems = (order) => (Array.isArray(order?.customItems) ? order.customItems : []);
+function customChargeOf(order) {
+  let charge = 0, hasUnavailable = false;
+  for (const line of orderCustomItems(order)) {
+    if (line?.availability === 'unavailable') { hasUnavailable = true; continue; }
+    if (line?.availability !== 'available') continue;
+    const price = Number(line.unitPrice), qty = Number(line.qty);
+    if (!Number.isFinite(price) || price <= 0 || !Number.isInteger(qty) || qty < 1)
+      throw err('INVALID_LINE', 422, `سعر البند الخاص «${String(line?.name || '')}» مش سليم، فالموافقة ما اتسجلتش.`);
+    charge += price * qty;
+  }
+  return { charge: round2(charge), hasUnavailable };
+}
 function moneyShape(order) {
   const has = ['subtotal', 'discount', 'deliveryFee'].every((f) => typeof order[f] === 'number');
   return { has, discount: has ? Math.max(0, order.discount || 0) : 0, deliveryFee: has ? Math.max(0, order.deliveryFee || 0) : 0 };
@@ -449,9 +463,13 @@ export function planCustomerDecision({ order, privateData, publicPharmacy, decis
     };
   }
 
-  // Approve: deduct the alternative lines now, exactly once.
+  // Approve: deduct the alternative lines now, exactly once. Priced
+  // custom lines join the final total here — this approval is the
+  // patient's consent to the pharmacy's custom prices; they never
+  // deduct catalogue stock.
   const altEntries = [];
-  let subtotal = 0, hasUnavailable = false;
+  const custom = customChargeOf(order);
+  let subtotal = custom.charge, hasUnavailable = custom.hasUnavailable;
   const nextItems = items.map((it) => {
     if (it.availability === 'unavailable') { hasUnavailable = true; return it; }
     const qty = Number(it.qty) || 0;
@@ -482,12 +500,15 @@ export function planCustomerDecision({ order, privateData, publicPharmacy, decis
       items: itemsPatch, status: remoteStatus,
       customerApproval: 'approved', customerDecidedAt: now, updatedAt: now,
       totalsProvisional: false,
+      ...(orderCustomItems(order).length ? { customSubtotal: custom.charge } : {}),
       deducted: order.deducted === true || d.deductedNow,
       ...(d.deductedNow ? { stockDeductedAt: now } : {}),
       ...(d.skipped ? { stockDeductionSkipped: d.skipped } : {}),
       ...finalTotals(order, subtotal),
     },
-    message: d.skipped === 'no-inventory'
+    message: orderCustomItems(order).length
+      ? 'وافقت على الإجمالي النهائي شامل البنود الخاصة، وتم تجهيز الطلب.'
+      : d.skipped === 'no-inventory'
       ? 'وافقت على الطلب. الصيدلية لسه ما رفعتش جرد، فمفيش خصم مخزون حصل.'
       : 'وافقت على الطلب، وتم خصم البدائل من مخزون الصيدلية وتجهيز الطلب.',
   };
@@ -541,7 +562,8 @@ export function planPharmacyReturn({ order, privateData, publicPharmacy, reason,
       for (const e of deducted) entries.push({ ...e, qty: round3(e.qty * (deltaQty / qty)) });
     return { ...it, returnedQty: target, restockedQty: Math.max(alreadyRestocked, target) };
   });
-  if (!anyDeducted)
+  const hasPricedCustom = orderCustomItems(order).some((l) => l?.availability === 'available');
+  if (!anyDeducted && !hasPricedCustom)
     throw err('NOT_DEDUCTED', 409, 'الطلب ده ما اتخصمش من المخزون أصلًا، فمفيش مرتجع يرجع للرف وما اتغيرتش حالته.');
   if (partial && !entries.length && order.stockReturnAppliedAt)
     return noopPlan(order, 'المرتجع الجزئي ده متسجل والمخزون رجع للرف قبل كده، ومفيش رجوع تاني.');
@@ -619,7 +641,7 @@ export function planCourierReturn({ order, privateData, publicPharmacy, reason, 
     throw err('INVALID_TRANSITION', 409, `ما ينفعش المندوب يسجل مرتجع لطلب حالته «${status}».`);
   const unitRules = resolveRules(publicPharmacy?.unitRules, privateData?.unitRules);
   const items = orderItems(order);
-  if (!items.length) throw err('EMPTY_ORDER', 422, 'الطلب ده مفيهوش أصناف.');
+  if (!items.length) throw err('EMPTY_ORDER', 422, 'الطلب ده مفيهوش أصناف كتالوج ترجع من المندوب — مرتجع البنود الخاصة بيتم من الصيدلية.');
   const targetByIndex = new Map((lines || []).map((l) => [l.index, l.returnedQty]));
   for (const index of targetByIndex.keys())
     if (index >= items.length) throw err('INVALID_LINE', 422, 'بند المرتجع مش موجود في الطلب.');
@@ -660,7 +682,8 @@ export function planCourierReturn({ order, privateData, publicPharmacy, reason, 
       return noopPlan(order, 'المرتجع ده متسجل قبل كده بنفس الكميات، ومفيش رجوع تاني للمخزون.');
     throw err('INVALID_LINE', 422, 'اكتب كمية مرتجع أكبر من صفر الأول.');
   }
-  const full = fulfilledQty > 0 && returnedQtyTotal >= fulfilledQty;
+  const hasPricedCustom = orderCustomItems(order).some((l) => l?.availability === 'available');
+  const full = fulfilledQty > 0 && returnedQtyTotal >= fulfilledQty && !hasPricedCustom;
   const r = planRestore({ order, privateData, unitRules, entries, now, kind: 'return', note: `مرتجع مندوب طلب ${order.id}: ${reason}` });
   const { has, discount } = moneyShape(order);
   const subtotal = has ? Number(order.subtotal) || 0 : 0;

@@ -1616,7 +1616,8 @@ service cloud.firestore {
     // that is when its own prices replace the patient's quote.
     function orderMoneyFieldsTouched() {
       return request.resource.data.diff(resource.data).affectedKeys()
-               .hasAny(['items', 'subtotal', 'discount', 'deliveryFee', 'total', 'collectedCash']);
+               .hasAny(['items', 'customItems', 'hasCustomItems', 'customSubtotal',
+                        'subtotal', 'discount', 'deliveryFee', 'total', 'collectedCash']);
     }
 
     // ── Order flows (2026-12-18): customer decision / not-received /

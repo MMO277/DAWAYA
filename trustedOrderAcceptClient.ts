@@ -19,6 +19,20 @@ export interface TrustedAcceptDecision {
   alternativeName?: string;
 }
 export interface TrustedAcceptExpectedItem { medId: string; unit: string; qty: number }
+/** Pharmacy pricing decision for one special (non-catalogue) line. */
+export interface TrustedCustomDecision {
+  customId: string;
+  availability: 'available' | 'unavailable';
+  unitPrice?: number;
+}
+export function mapTrustedCustomDecisions(
+  decisions?: Array<{ customId?: unknown; availability?: string; unitPrice?: unknown }> | null,
+): TrustedCustomDecision[] | undefined {
+  if (!decisions?.length) return undefined;
+  return decisions.map((d) => d?.availability === 'unavailable'
+    ? { customId: String(d.customId || ''), availability: 'unavailable' as const }
+    : { customId: String(d?.customId || ''), availability: 'available' as const, unitPrice: Number(d?.unitPrice) });
+}
 
 export function trustedAcceptBaseUrl(): string {
   // No optional chain on import.meta itself: Vite only inlines
@@ -78,6 +92,7 @@ export async function acceptOrderViaTrustedWorker(args: {
   mode: 'full' | 'partial';
   decisions?: TrustedAcceptDecision[];
   expectedItems?: TrustedAcceptExpectedItem[];
+  customDecisions?: TrustedCustomDecision[];
   /** Test seams only; production callers omit both. */
   baseUrl?: string;
   fetchFn?: typeof fetch;
@@ -94,6 +109,8 @@ export async function acceptOrderViaTrustedWorker(args: {
         mode: args.mode,
         decisions: mapTrustedAcceptDecisions(args.mode, args.decisions),
         expectedItems: mapTrustedAcceptExpectedItems(args.expectedItems),
+        ...(args.customDecisions?.length
+          ? { customDecisions: mapTrustedCustomDecisions(args.customDecisions) } : {}),
       }),
     });
   } catch {
