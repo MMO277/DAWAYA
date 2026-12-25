@@ -379,7 +379,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   /**
    * Loads the Auth SDK and starts the session subscription exactly once.
    * Anonymous shell visits never call this; login/account/cart/chat/admin
-   * intent, the AuthModal, an auth route, or an idle session-hint restore do.
+   * intent, the AuthModal, an auth route, or an immediate session-hint restore do.
    */
   async function ensureAuthClient(): Promise<FirebaseAuthClient | null> {
     if (authClientRef.current) return authClientRef.current;
@@ -646,21 +646,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const onNeedAuth = () => { void ensureAuthClient(); };
     window.addEventListener('dawaya:need-auth', onNeedAuth);
 
-    let idleId: number | undefined;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    if (routeNeedsAuth(window.location.pathname)) {
-      // Login/account/cart/admin arrival: session answer is the page's job.
+    if (routeNeedsAuth(window.location.pathname) || hasAuthSessionHint()) {
+      // Returning signed-in visitor: start Auth restore immediately (the
+      // route-preload script already fetches its chunks in parallel when a
+      // session hint exists). Waiting for idle made the header look signed
+      // out for seconds even though the persisted session was intact.
       void ensureAuthClient();
-    } else if (hasAuthSessionHint()) {
-      // Returning signed-in visitor on a public page: restore at idle so
-      // first paint/search never wait on the Auth SDK, but the session
-      // (and role/cart/chat identity) still comes back on its own.
-      const restore = () => { void ensureAuthClient(); };
-      if ('requestIdleCallback' in window) {
-        idleId = (window as any).requestIdleCallback(restore, { timeout: 4000 });
-      } else {
-        timer = (window as any).setTimeout(restore, 1500);
-      }
     } else {
       // Anonymous shell: no SDK download at all.
       setLoading(false);
@@ -669,10 +660,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     return () => {
       window.removeEventListener('dawaya:need-auth', onNeedAuth);
-      if (idleId !== undefined && (window as any).cancelIdleCallback) {
-        (window as any).cancelIdleCallback(idleId);
-      }
-      if (timer) window.clearTimeout(timer);
       // AuthProvider is the root provider: keep the single session
       // subscription for the app lifetime (a StrictMode remount must not
       // leave a started client with no listener).
@@ -930,6 +917,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       credentialManagerToken = stash.idToken;
       try {
         const cred = await signInWithCredential(auth, GoogleAuthProvider.credential(credentialManagerToken));
+        setAuthSessionHint(true);
         await syncGoogleBridgeToFirestore(cred.user, credentialManagerToken, undefined);
         setGuestModeActive(false);
         setIsGuest(false);
@@ -957,6 +945,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           nativeAccessToken || undefined
         );
         const cred = await signInWithCredential(auth, credential);
+        setAuthSessionHint(true);
         await syncGoogleBridgeToFirestore(cred.user, profile.idToken, nativeAccessToken);
         setGuestModeActive(false);
         setIsGuest(false);
@@ -990,6 +979,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ login_hint: cleanEmail });
       const popCred = await signInWithPopup(auth, provider, browserPopupRedirectResolver);
+      setAuthSessionHint(true);
       const oauthCred = GoogleAuthProvider.credentialFromResult(popCred);
       await syncGoogleBridgeToFirestore(
         popCred.user,
@@ -1028,6 +1018,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
       const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+      setAuthSessionHint(true);
       if (cred.user.email) {
         saveDeviceGoogleAccount({
           email: cred.user.email.toLowerCase(),
@@ -1068,6 +1059,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
       const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+      setAuthSessionHint(true);
       if (displayName.trim()) {
         await updateProfile(cred.user, { displayName: displayName.trim() });
         setUser({ ...cred.user, displayName: displayName.trim() } as User);
@@ -1130,6 +1122,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
 
       const cred = await signInWithPopup(auth, provider, browserPopupRedirectResolver);
+      setAuthSessionHint(true);
       const oauthCred = GoogleAuthProvider.credentialFromResult(cred);
 
       if (cred.user) {

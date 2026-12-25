@@ -292,8 +292,11 @@ function SimulatorLoadingFallback() {
  * like /partners?tab=nearby still land on the right tab.
  */
 function LoginRoute() {
-  const { user, openAuthModal } = useAuth();
-  useEffect(() => { if (!user) openAuthModal('login'); }, [user, openAuthModal]);
+  const { user, loading, openAuthModal } = useAuth();
+  useEffect(() => {
+    if (!loading && !user) openAuthModal('login');
+  }, [loading, user, openAuthModal]);
+  if (loading && !user) return null;
   return <Navigate to={user ? '/account' : '/'} replace />;
 }
 

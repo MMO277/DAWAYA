@@ -418,6 +418,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const authCtx = useAuth();
   const commerceShell = useCommerceShell();
   const user = authCtx.user;
+  const authLoading = authCtx.loading && !user;
   const role = authCtx.role;
   const openAuthModal = authCtx.openAuthModal;
 
@@ -1561,7 +1562,24 @@ export default function Layout({ children }: { children: ReactNode }) {
           {/* Unified Glassmorphic Capsule (Design 2) */}
                     <div className="header-actions dawaya-glass-capsule">
             {/* 1. User Avatar Circle (Logged In) or Sage-Gold Guest User Circle (Logged Out) */}
-            {!user ? (
+            {authLoading ? (
+              <div className="header-auth-group"data-tour="header-account">
+                <button
+                  type="button"
+                  className="capsule-signin-btn"
+                  disabled
+                  aria-busy="true"
+                  aria-label={tr(lang, 'بنجهّز حسابك', 'Preparing your account', 'Préparation du compte', 'Preparando tu cuenta')}
+                >
+                  <span className="signin-icon"aria-hidden="true">
+                    <CapsuleUserGuestIcon size={18} />
+                  </span>
+                  <span className="signin-label">
+                    {isAr ? 'بنجهّز حسابك': 'Preparing account'}
+                  </span>
+                </button>
+              </div>
+            ) : !user ? (
               <div className="header-auth-group"data-tour="header-account">
                 <button
                   type="button"
@@ -1974,7 +1992,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 <span className="item-arrow"aria-hidden="true">{pageDir === 'rtl'? '←': '→'}</span>
               </NavLink>
 
-              {!user && (
+              {!user && !authLoading && (
                 <>
                   <div className="drawer-divider"></div>
                   <button
