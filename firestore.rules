@@ -861,16 +861,13 @@ service cloud.firestore {
 
     // Section 4 & 5 Fix: Partner Orders & Customer Orders enforce state machine + tenant isolation + immutable fields
     match /partnerOrders/{orderId} {
-      allow create: if isSignedIn()
-        && request.resource.data.userId == request.auth.uid
-        && request.resource.data.patientName is string
-        && request.resource.data.patientName.size() >= 2
-        && request.resource.data.patientPhone is string
-        && request.resource.data.patientPhone.size() >= 8
-        && request.resource.data.partnerId is string
-        && request.resource.data.quantity is number
-        && request.resource.data.quantity > 0
-        && request.resource.data.status in ['new_order', 'pending_review', 'pending_pharmacy_review'];
+      // Creation is server-only, like commerceOrders: the rules cannot
+      // check acceptingOrders, pharmacy approval, catalogue/Rx validity
+      // or sane quantities, so no client creates a legacy order directly
+      // (that bypassed commerce-closed). Existing docs keep the scoped
+      // read/update transitions below; new orders go through the trusted
+      // server endpoint into commerceOrders.
+      allow create: if false;
       // Legacy orders carry patient phone: patient + assigned pharmacy only.
       allow read: if isSignedIn() && (
         resource.data.userId == request.auth.uid
@@ -909,10 +906,8 @@ service cloud.firestore {
     }
 
     match /orders/{orderId} {
-      allow create: if isSignedIn()
-        && request.resource.data.customerUid == request.auth.uid
-        && request.resource.data.pharmacyId is string
-        && request.resource.data.status == 'new_order';
+      // Creation is server-only, like commerceOrders (see partnerOrders).
+      allow create: if false;
       allow read: if isSignedIn() && (
         resource.data.customerUid == request.auth.uid
         || isPharmacyMemberStrict(resource.data.pharmacyId)

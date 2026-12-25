@@ -1507,6 +1507,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="app"dir={pageDir}>
+      <a href="#main-content" className="skip-link">{tr(lang, 'تخطي إلى المحتوى الرئيسي', 'Skip to main content')}</a>
       <header className="top dawaya-v2-header">
         <div className="wrap bar dawaya-v2-bar">
           <div className="brand-group dawaya-v2-brand-group">
@@ -2170,7 +2171,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      <div ref={pageRef} className="page-enter">
+      <div ref={pageRef} id="main-content" tabIndex={-1} className="page-enter">
         {children}
       </div>
 
