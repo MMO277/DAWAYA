@@ -1,8 +1,8 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v72). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v73). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v72';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v72';
+const STATIC_CACHE = CACHE_PREFIX + 'static-v73';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v73';
 const DATA_CACHE = CACHE_PREFIX + 'data-v71'; // name kept across shell bumps: holds the offline medicine DB
 const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v72';
 const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE]; // medicine images + old offline cache are deleted on activate
