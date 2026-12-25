@@ -167,7 +167,7 @@ test('endpoint: fail-closed secret, purges due docs via one commit, counts only'
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url, opts = {}) => {
     const u = String(url);
-    if (u.includes('oauth2.googleapis.com')) return Response.json({ access_token: 'tok', expires_in: 3600 });
+    if (u.startsWith('https://oauth2.googleapis.com/')) return Response.json({ access_token: 'tok', expires_in: 3600 });
     if (u.endsWith(':runQuery')) {
       const body = JSON.parse(opts.body);
       const col = body.structuredQuery.from[0].collectionId;
