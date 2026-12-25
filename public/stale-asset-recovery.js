@@ -1,7 +1,9 @@
-/* Stale-shell recovery: loaded in <head> before any hashed chunk so a
-   deleted-asset error is caught even when the entry module never runs.
-   Bounded to 2 attempts per 10 minutes; forces fresh HTML, drops caches
-   and unregisters the service worker before reloading once. */
+/* Stale-shell recovery: async in <head> so it never blocks first paint,
+   yet still races the hashed chunks. An asset that already failed before
+   this ran is caught by the resource-timing scan below, so deferring the
+   script does not lose the deleted-asset case even when the entry module
+   never runs. Bounded to 2 attempts per 10 minutes; forces fresh HTML,
+   drops caches and unregisters the service worker before reloading once. */
 (function () {
         var recovering = false;
         function recover() {
@@ -41,4 +43,20 @@
           var msg = String((e && e.reason && (e.reason.message || e.reason)) || '');
           if (/dynamically imported module|ChunkLoadError|Loading chunk/i.test(msg)) recover();
         });
+        // This script is async: a hashed asset named by stale HTML may have
+        // 404'd before the listeners above existed. Resource timing keeps
+        // that failure (responseStatus where exposed; otherwise a finished
+        // entry that transferred and decoded zero bytes — a cache hit still
+        // decodes bytes, so it is not mistaken for a failure).
+        try {
+          var entries = performance.getEntriesByType('resource');
+          for (var i = 0; i < entries.length; i++) {
+            var en = entries[i];
+            if (en.name.indexOf('/assets/') === -1) continue;
+            var failed = en.responseStatus >= 400 ||
+              ((en.responseStatus === undefined || en.responseStatus === 0) &&
+               en.duration > 0 && en.transferSize === 0 && en.decodedBodySize === 0);
+            if (failed) { recover(); break; }
+          }
+        } catch (e) { /* listeners above still guard everything after us */ }
       })();
