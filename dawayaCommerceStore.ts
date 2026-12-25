@@ -59,6 +59,13 @@ import {
   paymentConfirmViaTrustedWorker,
   courierReturnViaTrustedWorker,
   prescriptionVerifyViaTrustedWorker,
+  patientCancelViaTrustedWorker,
+  cancellationDecisionViaTrustedWorker,
+  addressEditViaTrustedWorker,
+  failedDeliveryViaTrustedWorker,
+  disputeDeliveryViaTrustedWorker,
+  expirePendingViaTrustedWorker,
+  refundConfirmViaTrustedWorker,
   trustedAcceptBaseUrl,
   PaymentInstructionsResult,
   TrustedOrderFlowResult,
@@ -73,6 +80,8 @@ import {
 export type RetailUnit = 'box'| 'strip'| 'tablet';
 export type OrderStatus =
   | 'pending'
+  | 'seen'
+  | 'expired'
   | 'awaiting_customer'
   | 'ready'
   | 'partial_ready'
@@ -91,6 +100,7 @@ export type OrderStatus =
  */
 export const ACTIVE_ORDER_STATUSES: OrderStatus[] = [
   'pending',
+  'seen',
   'awaiting_customer',
   'ready',
   'partial_ready',
@@ -392,7 +402,27 @@ export interface DawayaCommerceOrder {
   deliveredAt?: number;
   deliveredBy?: 'pharmacy'| 'courier'| string;
   cancelledAt?: number;
-  cancelledBy?: 'patient'| 'pharmacy'| string;
+  cancelledBy?: 'patient'| 'pharmacy'| 'system'| string;
+  cancelledByUid?: string;
+  cancelStage?: string;
+  cancellationRequest?: {
+    state: 'pending' | 'approved' | 'declined' | 'approved_returning';
+    stage?: string; reason?: string; at?: number; decidedAt?: number;
+    decisionReason?: string;
+  };
+  deliveryFailure?: {
+    reasonCode: string; labelAr?: string; fault?: string;
+    action?: string; state?: string; at?: number; finalizedAt?: number;
+    disputed?: boolean; pointsApplied?: number;
+  };
+  deliveryAttempts?: number;
+  deliveryFeeOwed?: number;
+  deliveryFeeResponsibility?: string;
+  contactStatus?: 'saved' | 'missing';
+  contactPhoneVerified?: boolean;
+  addressVersion?: number;
+  expiresAt?: number;
+  expiredAt?: number;
   /** The customer's one-tap rating after delivery, shown in the pharmacy's report. */
   rating?: { stars: number; note?: string; at: number };
   items: OrderLineItem[];
@@ -845,6 +875,12 @@ export interface SubmitOrderInput {
   promoCode?: string;
   patientName?: string;
   prescriptionThreadId?: string;
+  /** Validated server-side and stored atomically with the order. */
+  contact?: { phone: string; address: string; gps?: string };
+  /** Same key on retry = same order, never a duplicate. */
+  idempotencyKey?: string;
+  /** Patient confirmation that Rx/controlled lines are intended. */
+  rxConfirmed?: boolean;
 }
 
 async function postTrustedCreate<T>(path: string, body: Record<string, unknown>, pick: (data: any) => T | null): Promise<T> {
@@ -886,7 +922,12 @@ export async function submitCommerceOrder(input: SubmitOrderInput): Promise<Dawa
     ...(input.promoCode ? { promoCode: input.promoCode } : {}),
     ...(input.patientName ? { patientName: input.patientName } : {}),
     ...(input.prescriptionThreadId ? { prescriptionThreadId: input.prescriptionThreadId } : {}),
-  }, (data) => (data?.order?.id ? (data.order as DawayaCommerceOrder) : null));
+    ...(input.contact ? { contact: input.contact } : {}),
+    ...(input.idempotencyKey ? { idempotencyKey: input.idempotencyKey } : {}),
+    ...(input.rxConfirmed !== undefined ? { rxConfirmed: input.rxConfirmed } : {}),
+  }, (data) => (data?.order?.id
+    ? ({ ...data.order, contactSaved: data.contactSaved === true } as DawayaCommerceOrder & { contactSaved?: boolean })
+    : null));
 }
 
 /** Creates one prescription thread ONLY through the trusted endpoint. */
@@ -2107,6 +2148,50 @@ export function reportOrderNotReceived(
   reason: string
 ): Promise<TrustedOrderFlowResult> {
   return withIdToken((idToken) => notReceivedViaTrustedWorker({ orderId, idToken, reason }));
+}
+
+export function patientCancelOrder(
+  orderId: string,
+  reason?: string
+): Promise<TrustedOrderFlowResult> {
+  return withIdToken((idToken) => patientCancelViaTrustedWorker({ orderId, idToken, reason }));
+}
+
+export function cancellationDecisionOrder(
+  orderId: string,
+  decision: 'approve' | 'decline',
+  reason?: string
+): Promise<TrustedOrderFlowResult> {
+  return withIdToken((idToken) => cancellationDecisionViaTrustedWorker({ orderId, idToken, decision, reason }));
+}
+
+export function editOrderAddress(
+  orderId: string,
+  contact: { phone: string; address: string; gps?: string }
+): Promise<TrustedOrderFlowResult> {
+  return withIdToken((idToken) => addressEditViaTrustedWorker({ orderId, idToken, contact }));
+}
+
+export function failedDeliveryOrder(
+  orderId: string,
+  input: { reasonCode: string; action: 'retry' | 'return'; note?: string; callAttempts?: number; waitedMinutes?: number }
+): Promise<TrustedOrderFlowResult> {
+  return withIdToken((idToken) => failedDeliveryViaTrustedWorker({ orderId, idToken, ...input }));
+}
+
+export function disputeDeliveryOrder(
+  orderId: string,
+  note: string
+): Promise<TrustedOrderFlowResult> {
+  return withIdToken((idToken) => disputeDeliveryViaTrustedWorker({ orderId, idToken, note }));
+}
+
+export function expirePendingOrder(orderId: string): Promise<TrustedOrderFlowResult> {
+  return withIdToken((idToken) => expirePendingViaTrustedWorker({ orderId, idToken }));
+}
+
+export function refundConfirmOrder(orderId: string): Promise<TrustedOrderFlowResult> {
+  return withIdToken((idToken) => refundConfirmViaTrustedWorker({ orderId, idToken }));
 }
 
 export function pharmacyReturnOrder(
