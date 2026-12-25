@@ -1,0 +1,29 @@
+# Hourly trigger for the server-side chat/Rx 24h deletion endpoint.
+# Inert until repo variable RETENTION_CLEANUP_ENABLED=true and repo
+# secret RETENTION_CLEANUP_SECRET matches the Pages env secret.
+name: Retention cleanup
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: retention-cleanup
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: vars.RETENTION_CLEANUP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Purge expired chat/Rx content (production)
+        shell: bash
+        env:
+          RETENTION_CLEANUP_SECRET: ${{ secrets.RETENTION_CLEANUP_SECRET }}
+        run: |
+          set -eu
+          code="$(curl -sS -o /tmp/out.json -w '%{http_code}' --max-time 60 \
+            -X POST -H "x-retention-secret: ${RETENTION_CLEANUP_SECRET}" \
+            https://dawaya.online/api/maintenance/retention-cleanup)"
+          cat /tmp/out.json; echo
+          test "$code" = "200"
