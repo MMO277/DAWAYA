@@ -76,7 +76,7 @@ check('service worker precache gate + SSR-safe navigation', () => {
   assert(sw.includes('PRECACHE_CONCURRENCY = 4'));
   assert(sw.includes("cache: isBoot ? 'no-cache' : 'force-cache'"));
   assert(!sw.includes("staticCache.add(new Request(u, { cache: 'reload' }))"), 'hashed assets must not reload');
-  assert(sw.includes('v71') && !sw.includes('v70'));
+  assert(sw.includes('static-v72') && !sw.includes('static-v71'));
   assert(sw.includes('exactCached'), 'exact-URL SSR HTML cache');
   assert(sw.includes('isCacheablePublicHtml'), 'private/no-store HTML never stored');
   assert(sw.includes("url.pathname.startsWith('/fonts/')"), 'local fonts cache-first');
@@ -201,12 +201,13 @@ check('weak-mobile lazy graph + small list images', () => {
   assert(thumb.includes('decoding="async"'), 'thumb async decode');
 });
 
-// 13. Medicine-route LCP: bold Arabic font preloads with the SSR document,
-// while the shared shell keeps only the 400 preload.
-check('medicine route preloads bold arabic font only', () => {
+// 13. Bold Arabic font preloads globally at low priority (2026-12-25 CLS/LCP:
+// bold headings are the LCP text on home/medicine; low priority keeps it
+// behind entry/CSS on weak networks) and at full priority on SSR documents.
+check('bold arabic font preloads low-priority globally, full on SSR', () => {
   const html = read('index.html');
   assert(html.includes('rel="preload" href="/fonts/ibm-plex-sans-arabic-400-arabic.woff2"'));
-  assert(!html.includes('rel="preload" href="/fonts/ibm-plex-sans-arabic-700-arabic.woff2"'), '700 preload is route-level, not global');
+  assert(html.includes('rel="preload" href="/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low"'), '700 preload global but low priority');
   const fn = read('functions/[[path]].js');
   assert((fn.match(/preloadFonts: \['\/fonts\/ibm-plex-sans-arabic-700-arabic\.woff2'\]/g) || []).length >= 2, 'medicine + brand SSR preload 700');
   const shell = read('functions/_seo/shell.js');

@@ -239,7 +239,7 @@ export function renderPage(html, page) {
 /** Shared inline styling so the server-rendered block is readable before any CSS loads. */
 export const SSR_STYLE = `
 <style>
-  .dw-ssr{max-width:820px;margin:0 auto;padding:20px 18px 40px;font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#0F172A;background:#F8FAFC;line-height:1.85;direction:rtl;text-align:right}
+  .dw-ssr{max-width:820px;margin:0 auto;padding:20px 18px 40px;font-family:'IBM Plex Sans Arabic','IBM Plex Sans Arabic Fallback',system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#0F172A;background:#F8FAFC;line-height:1.85;direction:rtl;text-align:right}
   .dw-ssr a{color:#0F7659;text-decoration:none}
   .dw-ssr a:hover{text-decoration:underline}
   .dw-ssr h1{font-size:1.6rem;line-height:1.4;margin:6px 0 12px;color:#0B2535}
