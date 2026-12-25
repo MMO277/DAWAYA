@@ -8301,3 +8301,20 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; flex: n
   .capsule-signin-btn .signin-label { display: none !important; }
   .capsule-signin-btn { padding-inline: 8px !important; min-width: 40px !important; min-height: 40px !important; justify-content: center !important; }
 }
+
+/* Accessibility: skip link, invisible until keyboard focus */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: -48px;
+  z-index: 100000;
+  padding: 10px 16px;
+  border-radius: 0 0 10px 10px;
+  background: #0A7C5A;
+  color: #ffffff;
+  font-weight: 800;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus-visible { top: 0; outline: 3px solid #ffffff; outline-offset: -3px; }
+#main-content:focus { outline: none; }

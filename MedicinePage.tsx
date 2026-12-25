@@ -1094,6 +1094,7 @@ export default function MedicinePage() {
  size={136}
  medId={medId}
  brandNameEn={dawayaRecord?.brandNameEn || idxItemSync?.n || m.genericName.en || name}
+ brandNameAr={dawayaRecord?.brandNameAr || idxItemSync?.a || ''}
  barcode={idxItemSync?.b || ''}
  genericName={dawayaRecord?.genericName || idxItemSync?.g || m.genericName.en || ''}
  />

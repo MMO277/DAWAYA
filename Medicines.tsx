@@ -806,6 +806,7 @@ export default function Medicines() {
  <Realistic3DMedicineThumb
  medId={item.i}
  brandNameEn={item.n}
+ brandNameAr={item.a}
  form={item.f}
  size={40}
  />
@@ -1611,7 +1612,7 @@ export default function Medicines() {
 
  {/* Main Body: Realistic 3D Packaging Thumb + Title + Active Ingredient + Price Pill */}
  <div className="dawaya-med-card-v3-body">
- <Realistic3DMedicineThumb form={item.f} size={68} medId={item.i} brandNameEn={item.n} barcode={item.b} genericName={item.g} />
+ <Realistic3DMedicineThumb form={item.f} size={68} medId={item.i} brandNameEn={item.n} brandNameAr={item.a} barcode={item.b} genericName={item.g} />
 
  <div className="dawaya-med-card-v3-info">
  <h3 className="dawaya-med-card-v3-title">

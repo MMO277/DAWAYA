@@ -698,7 +698,7 @@ function AdminDrugImagesPanel() {
  className="subcard"
  style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap'}}
  >
- <Realistic3DMedicineThumb form={item.f} size={56} medId={item.i} brandNameEn={item.n} barcode={item.b} />
+ <Realistic3DMedicineThumb form={item.f} size={56} medId={item.i} brandNameEn={item.n} brandNameAr={item.a} barcode={item.b} />
  <div style={{ flex: '1 1 200px', minWidth: 0 }}>
  <div style={{ fontWeight: 800, fontSize: '0.95rem'}}>{item.a || item.n}</div>
  <div className="small muted"dir="ltr"style={{ textAlign: isAr ? 'right': 'left'}}>{item.n}</div>

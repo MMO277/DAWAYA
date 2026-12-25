@@ -140,6 +140,7 @@ export function Realistic3DMedicineThumb({
   size = 64,
   medId,
   brandNameEn,
+  brandNameAr,
   barcode,
   genericName,
 }: {
@@ -147,6 +148,7 @@ export function Realistic3DMedicineThumb({
   size?: number;
   medId?: string;
   brandNameEn?: string;
+  brandNameAr?: string;
   barcode?: string;
   genericName?: string;
 }) {
@@ -265,7 +267,7 @@ export function Realistic3DMedicineThumb({
           src={displaySrc}
           width={size}
           height={size}
-          alt={brandNameEn || 'Medicine package'}
+          alt={brandNameAr ? `عبوة ${brandNameAr}` : brandNameEn ? `عبوة ${brandNameEn}` : 'عبوة دواء'}
           loading={size >= 100 ? "eager" : "lazy"}
           {...({ fetchPriority: size >= 100 ? "high" : "auto" } as any)}
           decoding="async"

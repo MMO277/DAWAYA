@@ -9,3 +9,13 @@ public/data/search-shards/
 public/data/search-keys/
 
 public/data/server-catalogue/
+
+# Secrets / local credentials — never commit
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.keystore
+*.jks
+key.properties

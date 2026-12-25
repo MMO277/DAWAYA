@@ -1827,6 +1827,7 @@ export default function Home() {
  <Realistic3DMedicineThumb
  medId={pkg.id}
  brandNameEn={pkg.titleEn}
+ brandNameAr={pkg.titleAr}
  form={pkg.form}
  size={38}
  />
