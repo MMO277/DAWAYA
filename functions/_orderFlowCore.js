@@ -15,6 +15,7 @@
  *   POST /api/orders/:orderId/dispute-delivery     { note } (patient; holds points)
  *   POST /api/orders/:orderId/expire-pending       {} (patient/pharmacy; lazy expiry)
  *   POST /api/pharmacy/orders/:orderId/refund-confirm {} (pharmacy confirms manual refund)
+ *   POST /api/orders/:orderId/delivery-progress { stage } (assigned courier/pharmacy)
  *
  * Fake-order policy lives in _fakeOrderPolicy.js (pure): cancel/address
  * rules by stage, structured failed-delivery reasons with fault +
@@ -269,6 +270,13 @@ export function validateCourierReturnBody(body) {
   if (!lines.some((l) => l.returnedQty > 0))
     throw err('INVALID_INPUT', 400, 'اكتب كمية مرتجع أكبر من صفر الأول.');
   return { reason, lines };
+}
+
+export function validateDeliveryProgressBody(body) {
+  strictBody(body, ['stage']);
+  if (!['picked_up', 'arrived', 'delivered'].includes(body.stage))
+    throw err('INVALID_INPUT', 400, 'مرحلة توصيل غير صالحة.');
+  return { stage: body.stage };
 }
 
 /* ---------- fake-order policy bodies ---------- */
@@ -740,14 +748,23 @@ export function planCourierReturn({ order, privateData, publicPharmacy, reason, 
   const discountRatio = has && subtotal > 0 ? Math.max(0, (subtotal - Math.min(discount, subtotal)) / subtotal) : 1;
   const baseCash = Number(order.total ?? order.collectedCash ?? 0) || 0;
   const collectedCash = round2(Math.max(0, baseCash - returnedValue * discountRatio));
+  const payment = orderPaymentOf(order);
+  const refundAmount = round2(returnedValue * discountRatio);
+  const prepaid = payment.method !== 'cash'
+    && ['receipt_confirmed', 'transfer_reported'].includes(payment.status);
   return {
     noop: false, remoteStatus: full ? 'returned' : 'partial_return',
     inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
     ...(full ? { trustDoc: trustAfterTerminal(trust, order, now) } : {}),
     orderPatch: {
       items: nextItems, status: full ? 'returned' : 'partial_return',
-      collectedCash, returnNote: reason, returnReason: reason, returnedAt: now,
+      collectedCash, cashDue: collectedCash,
+      returnNote: reason, returnReason: reason, returnedAt: now,
       returnRestockedAt: now, stockReturnAppliedAt: order.stockReturnAppliedAt || now,
+      deliveryStage: 'delivered', deliveredAt: order.deliveredAt || now,
+      timeline: appendTimeline(order, full ? 'returned' : 'partial_delivered', now),
+      ...(prepaid && refundAmount > 0 ? { payment: { ...payment,
+        refund: { state: 'refund_due', amount: refundAmount, outcome: full ? 'courier_return_full' : 'courier_return_partial', at: now } } } : {}),
       ...(full ? { archivedAt: now } : {}),
       updatedAt: now,
     },
@@ -755,6 +772,79 @@ export function planCourierReturn({ order, privateData, publicPharmacy, reason, 
       ? 'تم تسجيل المرتجع الكامل ورجع المخزون للرف مرة واحدة.'
       : 'تم تسجيل المرتجع الجزئي ورجع المخزون للرف مرة واحدة.',
   };
+}
+
+/* ---------- delivery sync (picked_up -> arrived -> delivered) ---------- */
+const DELIVERY_STAGE_ORDER = { picked_up: 1, arrived: 2, delivered: 3 };
+function appendTimeline(order, stage, now) {
+  const prev = Array.isArray(order.timeline) ? order.timeline.filter((e) => isMap(e) && e.stage) : [];
+  if (prev.some((e) => e.stage === stage)) return prev.slice(-12);
+  return [...prev, { stage, at: now }].slice(-12);
+}
+function currentDeliveryStage(order) {
+  const ds = String(order.deliveryStage || '');
+  if (DELIVERY_STAGE_ORDER[ds]) return ds;
+  const st = String(order.status || '');
+  if (st === 'picked_up') return order.arrivedAt ? 'arrived' : 'picked_up';
+  if (['delivered', 'partial_return'].includes(st)) return 'delivered';
+  return null;
+}
+/**
+ * Trusted delivery-progress: assigned courier or pharmacy progress
+ * roles only (enforced by the handler). One order doc is the source
+ * of truth, so patient/pharmacy/courier all read the same stage,
+ * timestamps and timeline. Repeating a reached stage is a noop;
+ * skipping backwards or out of a closed order fails closed.
+ * delivered may follow picked_up directly (pharmacy self-delivery);
+ * arrived requires picked_up first.
+ */
+export function planDeliveryProgress({ order, stage, actorRole, actorUid, trust, now }) {
+  if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
+  const status = String(order.status || '');
+  const current = currentDeliveryStage(order);
+  if (current && DELIVERY_STAGE_ORDER[current] >= DELIVERY_STAGE_ORDER[stage])
+    return { ...noopPlan(order, 'مرحلة التوصيل دي متسجلة قبل كده، ومفيش تغيير تاني.'),
+      response: { deliveryStage: current } };
+  if (['rejected', 'cancelled', 'customer_declined', 'returned', 'partial_return', 'expired'].includes(status))
+    throw err('INVALID_TRANSITION', 409, `ما ينفعش تسجل مرحلة توصيل لطلب حالته «${status}».`);
+  const payment = orderPaymentOf(order);
+  const prepayBlocked = payment.prepayRequired === true && payment.status !== 'receipt_confirmed';
+  if (stage === 'picked_up') {
+    if (!['ready', 'partial_ready'].includes(status))
+      throw err('INVALID_TRANSITION', 409, `ما ينفعش الطلب يخرج للتوصيل وحالته «${status}».`);
+    if (prepayBlocked)
+      throw err('PREPAY_REQUIRED', 409, 'الطلب ده لازم يتدفع مقدمًا الأول، والصيدلية تأكد استلام التحويل قبل ما يخرج.');
+    return { noop: false, remoteStatus: 'picked_up', inventoryEntries: {}, stockLedger: null,
+      orderPatch: { status: 'picked_up', deliveryStage: 'picked_up',
+        pickedUpAt: order.pickedUpAt || now,
+        timeline: appendTimeline(order, 'picked_up', now), updatedAt: now },
+      response: { deliveryStage: 'picked_up' },
+      message: 'خرج الطلب مع المندوب، وظهر عند العميل والصيدلية والمندوب.' };
+  }
+  if (stage === 'arrived') {
+    if (status !== 'picked_up' || current !== 'picked_up')
+      throw err('INVALID_TRANSITION', 409, 'لازم الطلب يخرج مع المندوب الأول قبل تسجيل وصوله.');
+    return { noop: false, remoteStatus: status, inventoryEntries: {}, stockLedger: null,
+      orderPatch: { deliveryStage: 'arrived', arrivedAt: order.arrivedAt || now,
+        timeline: appendTimeline(order, 'arrived', now), updatedAt: now },
+      response: { deliveryStage: 'arrived' },
+      message: 'المندوب وصل، وظهر عند العميل والصيدلية والمندوب.' };
+  }
+  // delivered
+  if (!['picked_up', 'ready', 'partial_ready'].includes(status))
+    throw err('INVALID_TRANSITION', 409, `ما ينفعش تسجل تسليم لطلب حالته «${status}».`);
+  if (prepayBlocked && status !== 'picked_up')
+    throw err('PREPAY_REQUIRED', 409, 'الطلب ده لازم يتدفع مقدمًا الأول، والصيدلية تأكد استلام التحويل قبل التسليم.');
+  return { noop: false, remoteStatus: 'delivered', inventoryEntries: {}, stockLedger: null,
+    trustDoc: trustAfterTerminal(trust, order, now),
+    orderPatch: { status: 'delivered', deliveryStage: 'delivered',
+      ...(status !== 'picked_up' ? { pickedUpAt: order.pickedUpAt || now } : {}),
+      deliveredAt: order.deliveredAt || now,
+      deliveredBy: actorRole === 'courier' ? String(actorUid || 'courier') : 'pharmacy',
+      timeline: appendTimeline(order, 'delivered', now),
+      archivedAt: now, updatedAt: now },
+    response: { deliveryStage: 'delivered' },
+    message: 'تم التسليم بالكامل، وظهر عند العميل والصيدلية والمندوب.' };
 }
 
 /* ---------- fake-order policy planners ---------- */
@@ -1505,6 +1595,7 @@ const KINDS = {
   'dispute-delivery': { actor: 'patient', trust: true, validate: validateDisputeDeliveryBody, plan: (a) => planDisputeDelivery(a) },
   'expire-pending': { actor: 'patient-or-pharmacy', roles: DECIDE_ROLES, trust: true, validate: validateEmptyBody, plan: (a) => planExpirePending(a) },
   'refund-confirm': { actor: 'pharmacy', roles: PAYMENT_CONFIRM_ROLES, validate: validateEmptyBody, plan: (a) => planRefundConfirm(a) },
+  'delivery-progress': { actor: 'pharmacy-or-courier', roles: new Set([...DECIDE_ROLES, 'employee', 'pharmacy_employee']), trust: true, validate: validateDeliveryProgressBody, plan: (a) => planDeliveryProgress(a) },
 };
 
 export async function handleOrderFlow(kind, context, fetchFn = fetch) {
@@ -1578,7 +1669,7 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
     const roleP = spec.actor === 'patient' ? null
       : fsGet(`roles/${encodeURIComponent(claims.uid)}`);
     if (roleP) roleP.catch(() => {});
-    const needsStock = !['not-received', 'payment-instructions', 'payment-sent', 'payment-confirm', 'prescription-verify', 'address-edit', 'dispute-delivery', 'expire-pending', 'refund-confirm'].includes(kind);
+    const needsStock = !['not-received', 'payment-instructions', 'payment-sent', 'payment-confirm', 'prescription-verify', 'address-edit', 'dispute-delivery', 'expire-pending', 'refund-confirm', 'delivery-progress'].includes(kind);
     for (let attempt = 0; attempt < 3; attempt++) {
       const orderDoc = await fsGet(`commerceOrders/${encodeURIComponent(orderId)}`);
       if (!orderDoc) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على الطلب ده.');
