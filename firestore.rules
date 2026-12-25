@@ -1189,6 +1189,45 @@ service cloud.firestore {
             && (!('instapay' in d.paymentMethods) || d.paymentMethods.instapay is bool));
     }
 
+    // Atomic payment save (2026-12-25): the flags document and the
+    // private identifiers document must agree AFTER the commit, proven
+    // with getAfter/existsAfter. A transfer method can never be
+    // published enabled without a valid identifier in the same commit
+    // (first save included: enabling Vodafone/InstaPay in a lone
+    // commercePharmacies write with no private doc is denied), and an
+    // identifier can never be cleared/invalidated while its method
+    // stays enabled. Clients save both documents in one writeBatch;
+    // a partial publish is impossible even from a modified client.
+    function validVodafoneCashId(v) {
+      return v is string && v.matches('^01[0125][0-9]{8}$');
+    }
+    function validInstapayId(v) {
+      return v is string && v.size() >= 3 && v.size() <= 64
+          && v.matches('^[A-Za-z0-9][A-Za-z0-9._@+\\-]*$');
+    }
+    function paymentFlagsConsistentAfter(pharmacyId, d) {
+      let pm = d.get('paymentMethods', {});
+      let priv = existsAfter(/databases/$(database)/documents/commercePharmacyPaymentPrivate/$(pharmacyId))
+        ? getAfter(/databases/$(database)/documents/commercePharmacyPaymentPrivate/$(pharmacyId)).data
+        : {};
+      return pm is map
+          && (pm.get('vodafone_cash', false) != true
+              || validVodafoneCashId(priv.get('vodafoneCashNumber', '')))
+          && (pm.get('instapay', false) != true
+              || validInstapayId(priv.get('instapayId', '')));
+    }
+    function paymentPrivateConsistentAfter(pharmacyId, d) {
+      let pub = existsAfter(/databases/$(database)/documents/commercePharmacies/$(pharmacyId))
+        ? getAfter(/databases/$(database)/documents/commercePharmacies/$(pharmacyId)).data
+        : {};
+      let pm = pub.get('paymentMethods', {});
+      return !(pm is map)
+          || ((pm.get('vodafone_cash', false) != true
+               || validVodafoneCashId(d.get('vodafoneCashNumber', '')))
+              && (pm.get('instapay', false) != true
+                  || validInstapayId(d.get('instapayId', ''))));
+    }
+
 
     // The payment choice a client may be born with: method + initial
     // status only, the method actually enabled by that pharmacy (cash
@@ -1266,6 +1305,7 @@ service cloud.firestore {
       // stub (pharmacy app operating save on a missing registry doc).
       // Nobody self-verifies/activates through this document.
       allow create: if validCommercePharmacyFields(request.resource.data)
+        && paymentFlagsConsistentAfter(pharmacyId, request.resource.data)
         && (isAdmin()
         || (isPharmacyManagerOrOwnerStrict(pharmacyId)
             && request.resource.data.get('verificationStatus', '') != 'verified'
@@ -1292,6 +1332,8 @@ service cloud.firestore {
       //                                    blocks other writes until removed
       //   employee/courier                 no update at all
       allow update: if validCommercePharmacyFields(request.resource.data)
+        && (!('paymentMethods' in request.resource.data.diff(resource.data).affectedKeys())
+            || paymentFlagsConsistentAfter(pharmacyId, request.resource.data))
         && (
           isAdmin()
           || (isPharmacyManagerOrOwnerStrict(pharmacyId)
@@ -1487,6 +1529,7 @@ service cloud.firestore {
       allow get: if isPharmacyManagerOrOwnerStrict(pharmacyId);
       allow list: if false;
       allow create, update: if isPharmacyManagerOrOwnerStrict(pharmacyId)
+        && paymentPrivateConsistentAfter(pharmacyId, request.resource.data)
         && request.resource.data.keys().hasOnly(
              ['pharmacyId', 'vodafoneCashNumber', 'instapayId', 'accountName', 'updatedAt'])
         && request.resource.data.get('pharmacyId', pharmacyId) == pharmacyId
@@ -1836,7 +1879,9 @@ service cloud.firestore {
       // {messages, updatedAt, pharmacistLastReplyAt} and its read
       // stamp {pharmacistReadAt}; both shapes are allowed here, and a
       // reply keeps an approved thread approved (no un-approving by
-      // re-quote). Employee is view-only: read stamp, nothing else.
+      // re-quote). Employee is view-only and may NOT write at all —
+      // in particular an employee opening a thread must not stamp
+      // pharmacistReadAt and hide it from the pharmacist (2026-12-25).
       allow update: if isSignedIn() && (
         (
           (resource.data.patientUid == request.auth.uid || resource.data.uid == request.auth.uid)
@@ -1875,13 +1920,6 @@ service cloud.firestore {
               || request.resource.data.pharmacistLastReplyAt is number)
           && (!('pharmacistReadAt' in request.resource.data.diff(resource.data).affectedKeys())
               || request.resource.data.pharmacistReadAt is number)
-        )
-        || (
-          pharmacyRoleIn(resource.data.get('pharmacyId', ''),
-            ['employee', 'pharmacy_employee'])
-          && request.resource.data.diff(resource.data).affectedKeys()
-               .hasOnly(['pharmacistReadAt'])
-          && request.resource.data.pharmacistReadAt is number
         )
       );
       allow delete: if false; // server-side cleanup only (Admin SDK)
