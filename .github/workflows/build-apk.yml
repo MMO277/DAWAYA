@@ -56,7 +56,6 @@ jobs:
                 'dawaya.online',
                 'www.dawaya.online',
                 'dawaya.pages.dev',
-                'mmo277.github.io',
                 'dawaya-343f8.firebaseapp.com',
                 'accounts.google.com',
                 'apis.google.com'
@@ -490,7 +489,7 @@ jobs:
           import com.getcapacitor.BridgeActivity;
 
           public class MainActivity extends BridgeActivity {
-              private static final String LIVE_OTA_URL = "https://mmo277.github.io/DAWAYA/";
+              private static final String LIVE_OTA_URL = "https://dawaya.online/";
               private static final String LOCAL_OFFLINE_URL = "https://localhost";
               private static final String CLEAN_CHROME_UA =
                   "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36";
@@ -1112,7 +1111,11 @@ jobs:
                               try {
                                   if (request != null && request.isForMainFrame() && request.getUrl() != null) {
                                       String failedUrl = request.getUrl().toString();
-                                      if ((failedUrl.startsWith("http://") || failedUrl.startsWith("https://")) && !isDeviceOnline()) {
+                                      if (failedUrl.startsWith(LIVE_OTA_URL)
+                                              || failedUrl.startsWith("https://www.dawaya.online/")) {
+                                          // Live site unreachable (offline or server down):
+                                          // fall back to the bundled offline copy. Localhost
+                                          // failures are not retried, so this cannot loop.
                                           view.loadUrl(LOCAL_OFFLINE_URL);
                                           return;
                                       }
@@ -1331,8 +1334,8 @@ jobs:
               # IMPORTANT: Replace "release {" inside buildTypes FIRST before inserting signingConfigs!
               g = g.replace("release {", "release {\n            signingConfig signingConfigs.release", 1)
               g = g.replace("buildTypes {", signing_block + "\n    buildTypes {", 1)
-          g = re.sub(r"versionCode\s+\d+", "versionCode 30303", g)
-          g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.3.3"', g)
+          g = re.sub(r"versionCode\s+\d+", "versionCode 30304", g)
+          g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.3.4"', g)
           with open(p, "w", encoding="utf-8") as f:
               f.write(g)
           PYGRADLE
@@ -1355,14 +1358,14 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view v3.3.3 --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload v3.3.3 DAWAYA.apk Antibiotic-Awareness.apk --repo "${{ github.repository }}" --clobber
-            gh release edit v3.3.3 --repo "${{ github.repository }}" --latest
+          if gh release view v3.3.4 --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload v3.3.4 DAWAYA.apk Antibiotic-Awareness.apk --repo "${{ github.repository }}" --clobber
+            gh release edit v3.3.4 --repo "${{ github.repository }}" --latest
           else
-            gh release create v3.3.3 DAWAYA.apk Antibiotic-Awareness.apk \
+            gh release create v3.3.4 DAWAYA.apk Antibiotic-Awareness.apk \
               --repo "${{ github.repository }}" \
               --target "${{ github.sha }}" \
               --title "تطبيق دوايا | DAWAYA الرسمي للأندرويد (Official Android APK)" \
-              --notes "النسخة الرسمية الهجينة لتطبيق التوعية بالمضادات الحيوية (.APK): تسجيل جوجل بضغطة واحدة من حسابات الهاتف، وجولة تعريفية، وتشغيل أوفلاين من الصفر." \
+              --notes "النسخة الرسمية الهجينة لتطبيق التوعية بالمضادات الحيوية (.APK): تسجيل جوجل بضغطة واحدة من حسابات الهاتف، وجولة تعريفية، ويفتح موقع dawaya.online الحي عند توفر الإنترنت فتصل تحديثات الموقع تلقائيًا، مع نسخة أوفلاين احتياطية داخل التطبيق." \
               --latest
           fi
