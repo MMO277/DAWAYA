@@ -45,7 +45,7 @@ test('endpoint accepts POST reports with 204 and rejects other methods', async (
   assert.equal(get.status, 405);
 });
 
-test('report-only CSP copies stay identical, include Groq, and report here', () => {
+test('report-only CSP copies stay identical, include Groq, and send no reports', () => {
   const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
   const middleware = readFileSync(new URL('../functions/_middleware.js', import.meta.url), 'utf8');
   const fromHeaders = headers.match(/Content-Security-Policy-Report-Only: (.+)/)[1].trim();
@@ -54,5 +54,8 @@ test('report-only CSP copies stay identical, include Groq, and report here', () 
   // geminiApi.ts calls Groq directly from the browser; without this origin
   // enforcing the policy would silently break that path.
   assert.ok(fromHeaders.includes('https://api.groq.com'));
-  assert.ok(fromHeaders.includes('report-uri /api/csp-report'));
+  // Reporting directives stay off: crawler CSP reports exhausted the
+  // free Pages Functions quota on 2026-12-25 (see opsSecurityHeaders).
+  assert.ok(!fromHeaders.includes('report-uri'));
+  assert.ok(!fromHeaders.includes('report-to'));
 });
