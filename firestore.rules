@@ -1584,6 +1584,40 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // ── Accounting/inventory (staging feature) ──
+    // Permanent stock-movement ledger, stock-count sessions and daily
+    // sales buckets. Server-written only (trusted endpoints via Admin
+    // SDK): no client creates/updates/deletes, so the ledger cannot be
+    // forged or rewritten from a browser. Reads are the pharmacy's own
+    // owner/manager only (cost/profit data — pharmacist/employee and
+    // platform admin/owner get nothing, exactly like chat/Rx privacy).
+    // The per-order cost-snapshot doc is server-only for everyone: the
+    // patient reads their order, never the pharmacy's cost.
+    match /commerceStockMovements/{pharmacyId} {
+      allow read, write: if false;
+      match /entries/{movementId} {
+        allow get, list: if isPharmacyManagerOrOwnerStrict(pharmacyId);
+        allow create, update, delete: if false;
+      }
+    }
+    match /commerceStockCounts/{pharmacyId} {
+      allow read, write: if false;
+      match /sessions/{sessionId} {
+        allow get, list: if isPharmacyManagerOrOwnerStrict(pharmacyId);
+        allow create, update, delete: if false;
+      }
+    }
+    match /commerceSalesDaily/{pharmacyId} {
+      allow read, write: if false;
+      match /days/{day} {
+        allow get, list: if isPharmacyManagerOrOwnerStrict(pharmacyId);
+        allow create, update, delete: if false;
+      }
+    }
+    match /commerceOrderAccounting/{orderId} {
+      allow read, write: if false;
+    }
+
     function isWarehouseRole() {
       return isSignedIn() && !isRevoked() && (
         isAdmin() ||

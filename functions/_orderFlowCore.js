@@ -53,6 +53,10 @@ import {
   deliveryFeeResponsibility, refundStateFor, emptyTrust, applyTrustEvent,
   effectiveTrust, DISPUTE_WINDOW_MS,
 } from './_fakeOrderPolicy.js';
+import {
+  buildMovement, allocateBatches, normalizeAccountingFields,
+  mergeAccountingLines, planSalesBucketUpdate, applySalesDelta, movementWrite,
+} from './_accountingCore.js';
 
 export const ALLOWED_PROJECTS = new Set(['dawaya-staging-962ea', 'dawaya-343f8']);
 const ALLOWED_ORIGINS = new Set([
@@ -361,7 +365,7 @@ function aggregate(entries, unitRules) {
 function ledgerFor(order, byMed, kind, sign, note) {
   return [...byMed.entries()].map(([medId, line]) => ({
     id: `mv-srv-${kind}-${String(order.id || '')}-${medId}`,
-    type: kind === 'return' ? 'return' : 'online',
+    type: ['return', 'courier-return'].includes(kind) ? 'return' : 'online',
     medName: line.medName,
     delta: `${sign}${line.parts.join(' + ')}`,
     note, time: 'الآن',
@@ -374,54 +378,101 @@ function mergeLedger(privateData, fresh) {
 }
 
 /** Deduct entries or throw INSUFFICIENT_STOCK (never clamp). */
-function planDeduction({ order, privateData, unitRules, entries, now, kind, note }) {
+function planDeduction({ order, privateData, unitRules, entries, now, kind, note, actorUid, actorRole }) {
   const inventories = isMap(privateData?.inventories) ? privateData.inventories : {};
-  if (!entries.length) return { inventoryEntries: {}, stockLedger: null, deductedNow: false, skipped: null };
+  if (!entries.length) return { inventoryEntries: {}, stockLedger: null, stockMovements: [], accountingLines: [], deductedNow: false, skipped: null };
   if (!Object.keys(inventories).length)
-    return { inventoryEntries: {}, stockLedger: null, deductedNow: false, skipped: 'no-inventory' };
+    return { inventoryEntries: {}, stockLedger: null, stockMovements: [], accountingLines: [], deductedNow: false, skipped: 'no-inventory' };
   const byMed = aggregate(entries, unitRules);
   const inventoryEntries = {};
+  const stockMovements = [];
   for (const [medId, line] of byMed) {
     const existing = inventories[medId];
     const { totalTabs } = conversion(unitRules[medId]);
     const label = line.parts.join(' + ');
     if (!isMap(existing))
       throw err('INSUFFICIENT_STOCK', 409, `المخزون مش كافي: «${line.medName}» مش موجود في جرد الصيدلية، والمطلوب ${label}. مفيش حاجة اتغيرت.`);
+    const deltaBoxes = round3(line.tabs / totalTabs);
+    let beforeBoxes, fefo = null;
     if (isAppManaged(existing)) {
       const boxes = Number(existing.warehouseBoxes ?? existing.qty ?? 0);
       if (!Number.isFinite(boxes) || boxes * totalTabs < line.tabs)
         throw err('INSUFFICIENT_STOCK', 409, `المخزون مش كافي: «${line.medName}» المتاح ${round3(Math.max(0, boxes || 0))} علبة والمطلوب ${label}. مفيش حاجة اتغيرت.`);
-      const nextBoxes = round3(boxes - line.tabs / totalTabs);
+      beforeBoxes = round3(boxes);
+      const nextBoxes = round3(boxes - deltaBoxes);
       inventoryEntries[medId] = { ...existing, warehouseBoxes: nextBoxes, shelfUnits: nextBoxes, outOfStock: nextBoxes <= 0, lastSoldAt: now };
+      const acct0 = normalizeAccountingFields(existing);
+      if (acct0.batches.length) {
+        fefo = allocateBatches(acct0.batches, deltaBoxes, new Date(now).toISOString().slice(0, 10));
+        const tracked = acct0.batches.reduce((sum, b) => sum + b.qtyBoxes, 0);
+        if (fefo.shortfall > 0 && tracked >= beforeBoxes - 0.001)
+          throw err('INSUFFICIENT_STOCK', 409, `المخزون الصالح مش كافي: «${line.medName}» الباقي منتهي الصلاحية أو أقل من المطلوب ${label}. مفيش حاجة اتغيرت.`);
+        inventoryEntries[medId] = { ...inventoryEntries[medId], batches: fefo.batches };
+      }
     } else {
       const shelf = Number(existing.shelfUnits || 0);
       if (!Number.isFinite(shelf) || shelf < line.tabs)
         throw err('INSUFFICIENT_STOCK', 409, `المخزون مش كافي: «${line.medName}» المتاح على الرف ${round3(Math.max(0, shelf || 0) / totalTabs)} علبة والمطلوب ${label}. مفيش حاجة اتغيرت.`);
+      beforeBoxes = round3(shelf / totalTabs);
       const nextShelf = shelf - line.tabs;
       inventoryEntries[medId] = { ...existing, shelfUnits: nextShelf, outOfStock: nextShelf <= 0 && Number(existing.warehouseBoxes || 0) <= 0, lastSoldAt: now };
     }
+    const acct = normalizeAccountingFields(existing);
+    const allocCost = fefo?.allocations?.length
+      && fefo.allocations.every((a) => a.costPrice !== null)
+      ? round2(fefo.allocations.reduce((sum, a) => sum + a.qtyBoxes * a.costPrice, 0)
+          / Math.max(0.001, fefo.allocations.reduce((sum, a) => sum + a.qtyBoxes, 0)))
+      : acct.costPrice;
+    stockMovements.push({
+      ...buildMovement({
+        pharmacyId: String(order.pharmacyId || ''), medId, medName: line.medName,
+        type: 'sale', deltaBoxes: -deltaBoxes, beforeBoxes,
+        actorUid: actorUid || 'order-flow', actorRole: actorRole || '',
+        reason: note, source: `order_${kind}`, sourceId: String(order.id || ''),
+        batchNo: fefo?.allocations?.[0]?.batchNo || acct.batchNo,
+        expiryDate: fefo?.allocations?.[0]?.expiryDate || acct.expiryDate,
+        costPrice: allocCost, at: now,
+      }),
+      ...(fefo?.allocations?.length ? { batchAllocations: fefo.allocations } : {}),
+    });
+    line.costPerBox = allocCost;
+  }
+  const accountingLines = [];
+  for (const e of entries) {
+    if (!Number.isInteger(e.index)) continue;
+    const costPerBox = byMed.get(e.medId)?.costPerBox;
+    if (costPerBox === null || costPerBox === undefined) continue;
+    const { totalTabs, tabsPerStrip } = conversion(unitRules[e.medId]);
+    const tabsPerUnit = e.unit === 'box' ? totalTabs : e.unit === 'strip' ? tabsPerStrip : 1;
+    accountingLines.push({ index: e.index, medId: e.medId,
+      costPriceSnapshot: round2(costPerBox * tabsPerUnit / totalTabs) });
   }
   return {
-    inventoryEntries, deductedNow: true, skipped: null,
+    inventoryEntries, deductedNow: true, skipped: null, stockMovements, accountingLines,
     stockLedger: mergeLedger(privateData, ledgerFor(order, byMed, kind, '-', note)),
   };
 }
 
 /** Restore entries back to the shelf (creates the entry if it vanished). */
-function planRestore({ order, privateData, unitRules, entries, now, kind, note }) {
-  if (!entries.length) return { inventoryEntries: {}, stockLedger: null, restored: false };
+function planRestore({ order, privateData, unitRules, entries, now, kind, note, actorUid, actorRole, movementKey }) {
+  if (!entries.length) return { inventoryEntries: {}, stockLedger: null, stockMovements: [], restored: false };
   const inventories = isMap(privateData?.inventories) ? privateData.inventories : {};
   const byMed = aggregate(entries, unitRules);
   const inventoryEntries = {};
+  const stockMovements = [];
   for (const [medId, line] of byMed) {
     const existing = isMap(inventories[medId]) ? inventories[medId] : null;
     const { totalTabs } = conversion(unitRules[medId]);
+    const deltaBoxes = round3(line.tabs / totalTabs);
+    let beforeBoxes;
     if (existing && isAppManaged(existing)) {
       const boxes = Number(existing.warehouseBoxes ?? existing.qty ?? 0) || 0;
-      const nextBoxes = round3(boxes + line.tabs / totalTabs);
+      beforeBoxes = round3(boxes);
+      const nextBoxes = round3(boxes + deltaBoxes);
       inventoryEntries[medId] = { ...existing, warehouseBoxes: nextBoxes, shelfUnits: nextBoxes, outOfStock: nextBoxes <= 0 };
     } else {
       const shelf = Number(existing?.shelfUnits || 0) || 0;
+      beforeBoxes = round3(shelf / totalTabs);
       const nextShelf = shelf + line.tabs;
       inventoryEntries[medId] = {
         ...(existing || { warehouseBoxes: 0 }),
@@ -429,9 +480,20 @@ function planRestore({ order, privateData, unitRules, entries, now, kind, note }
         outOfStock: nextShelf <= 0 && Number(existing?.warehouseBoxes || 0) <= 0,
       };
     }
+    const acct = normalizeAccountingFields(existing || {});
+    stockMovements.push(buildMovement({
+      pharmacyId: String(order.pharmacyId || ''), medId, medName: line.medName,
+      type: ['return', 'courier-return', 'failed-delivery'].includes(kind) ? 'return' : 'cancel_restore',
+      deltaBoxes, beforeBoxes,
+      actorUid: actorUid || 'order-flow', actorRole: actorRole || '',
+      reason: note, source: `order_${kind}`,
+      sourceId: movementKey ? `${order.id}:${movementKey}` : String(order.id || ''),
+      batchNo: acct.batchNo, expiryDate: acct.expiryDate,
+      costPrice: acct.costPrice, at: now,
+    }));
   }
   return {
-    inventoryEntries, restored: true,
+    inventoryEntries, restored: true, stockMovements,
     stockLedger: mergeLedger(privateData, ledgerFor(order, byMed, kind, '+', note)),
   };
 }
@@ -470,11 +532,11 @@ const zeroTotals = (order) => ({
 });
 const noopPlan = (order, message) => ({
   noop: true, already: true, remoteStatus: String(order.status || ''),
-  orderPatch: {}, inventoryEntries: {}, stockLedger: null, message,
+  orderPatch: {}, inventoryEntries: {}, stockLedger: null, stockMovements: [], message,
 });
 
 /* ---------- planners ---------- */
-export function planCustomerDecision({ order, privateData, publicPharmacy, decision, trust, now }) {
+export function planCustomerDecision({ order, privateData, publicPharmacy, decision, trust, now , actorUid, actorStaffRole}) {
   if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
   const status = String(order.status || '');
   const unitRules = resolveRules(publicPharmacy?.unitRules, privateData?.unitRules);
@@ -489,8 +551,8 @@ export function planCustomerDecision({ order, privateData, publicPharmacy, decis
       if (!order.stockRestoreAppliedAt) {
         const entries = items.flatMap((it) => deductedEntriesForLine(it, order));
         if (entries.length) {
-          const r = planRestore({ order, privateData, unitRules, entries, now, kind: 'decline', note: `العميل رفض الطلب ${order.id} — رجع للمخزون` });
-          return { noop: false, already: true, remoteStatus: status, inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+          const r = planRestore({ order, privateData, unitRules, entries, now, kind: 'decline', note: `العميل رفض الطلب ${order.id} — رجع للمخزون`, actorUid, actorRole: actorStaffRole });
+          return { noop: false, already: true, remoteStatus: status, inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger, stockMovements: r.stockMovements || [],
             orderPatch: { stockRestoreAppliedAt: now, updatedAt: now }, message: 'الطلب كان مرفوض قبل كده، والمخزون رجع للرف دلوقتي مرة واحدة بس.' };
         }
       }
@@ -505,10 +567,10 @@ export function planCustomerDecision({ order, privateData, publicPharmacy, decis
     const entries = items.flatMap((it) => deductedEntriesForLine(it, order));
     const r = order.stockRestoreAppliedAt
       ? { inventoryEntries: {}, stockLedger: null }
-      : planRestore({ order, privateData, unitRules, entries, now, kind: 'decline', note: `العميل رفض الطلب ${order.id} — رجع للمخزون` });
+      : planRestore({ order, privateData, unitRules, entries, now, kind: 'decline', note: `العميل رفض الطلب ${order.id} — رجع للمخزون`, actorUid, actorRole: actorStaffRole });
     return {
       noop: false, remoteStatus: 'customer_declined',
-      inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+      inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger, stockMovements: r.stockMovements || [],
       trustDoc: trustAfterTerminal(trust, order, now),
       orderPatch: {
         status: 'customer_declined', customerApproval: 'declined', customerDecidedAt: now,
@@ -526,7 +588,7 @@ export function planCustomerDecision({ order, privateData, publicPharmacy, decis
   const altEntries = [];
   const custom = customChargeOf(order);
   let subtotal = custom.charge, hasUnavailable = custom.hasUnavailable;
-  const nextItems = items.map((it) => {
+  const nextItems = items.map((it, itemIndex) => {
     if (it.availability === 'unavailable') { hasUnavailable = true; return it; }
     const qty = Number(it.qty) || 0;
     const alt = isMap(it.alternative) && String(it.alternative.medId || '') ? it.alternative : null;
@@ -536,13 +598,13 @@ export function planCustomerDecision({ order, privateData, publicPharmacy, decis
         throw err('INVALID_LINE', 422, `سعر البديل المقترح لـ«${String(it.medName || it.medId)}» مش سليم، فالموافقة ما اتسجلتش.`);
       subtotal += altPrice * (Number(alt.qty) || qty);
       if (alt.deducted !== true)
-        altEntries.push({ medId: String(alt.medId), medName: String(alt.name || alt.medId), unit: String(alt.unit || it.unit || 'box'), qty: Number(alt.qty) || qty });
+        altEntries.push({ index: itemIndex, medId: String(alt.medId), medName: String(alt.name || alt.medId), unit: String(alt.unit || it.unit || 'box'), qty: Number(alt.qty) || qty });
       return it;
     }
     subtotal += (Number(it.unitPrice) || 0) * qty;
     return it;
   });
-  const d = planDeduction({ order, privateData, unitRules, entries: altEntries, now, kind: 'alt-approve', note: `خصم بديل بعد موافقة العميل — طلب ${order.id}` });
+  const d = planDeduction({ order, privateData, unitRules, entries: altEntries, now, kind: 'alt-approve', note: `خصم بديل بعد موافقة العميل — طلب ${order.id}`, actorUid, actorRole: actorStaffRole });
   const itemsPatch = d.skipped === 'no-inventory' ? nextItems : nextItems.map((it) => {
     const alt = isMap(it.alternative) && String(it.alternative.medId || '') ? it.alternative : null;
     return it.availability === 'alternative' && alt && alt.deducted !== true
@@ -551,7 +613,7 @@ export function planCustomerDecision({ order, privateData, publicPharmacy, decis
   const remoteStatus = hasUnavailable ? 'partial_ready' : 'ready';
   return {
     noop: false, remoteStatus,
-    inventoryEntries: d.inventoryEntries, stockLedger: d.stockLedger,
+    inventoryEntries: d.inventoryEntries, stockLedger: d.stockLedger, stockMovements: d.stockMovements || [], accountingLines: d.accountingLines || [],
     orderPatch: {
       items: itemsPatch, status: remoteStatus,
       customerApproval: 'approved', customerDecidedAt: now, updatedAt: now,
@@ -588,7 +650,7 @@ export function planNotReceived({ order, reason, now }) {
   };
 }
 
-export function planPharmacyReturn({ order, privateData, publicPharmacy, reason, trust, now }) {
+export function planPharmacyReturn({ order, privateData, publicPharmacy, reason, trust, now , actorUid, actorStaffRole}) {
   if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
   const status = String(order.status || '');
   if (status === 'returned' && (order.returnRestockedAt || order.stockReturnAppliedAt))
@@ -623,10 +685,10 @@ export function planPharmacyReturn({ order, privateData, publicPharmacy, reason,
     throw err('NOT_DEDUCTED', 409, 'الطلب ده ما اتخصمش من المخزون أصلًا، فمفيش مرتجع يرجع للرف وما اتغيرتش حالته.');
   if (partial && !entries.length && order.stockReturnAppliedAt)
     return noopPlan(order, 'المرتجع الجزئي ده متسجل والمخزون رجع للرف قبل كده، ومفيش رجوع تاني.');
-  const r = planRestore({ order, privateData, unitRules, entries, now, kind: 'return', note: `مرتجع طلب ${order.id}: ${reason}` });
+  const r = planRestore({ order, privateData, unitRules, entries, now, kind: 'return', note: `مرتجع طلب ${order.id}: ${reason}`, actorUid, actorRole: actorStaffRole, movementKey: nextItems.map((it) => Number(it.restockedQty) || 0).join('-') });
   return {
     noop: false, remoteStatus: partial ? 'partial_return' : 'returned',
-    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger, stockMovements: r.stockMovements || [],
     ...(partial ? {} : { trustDoc: trustAfterTerminal(trust, order, now) }),
     orderPatch: {
       items: nextItems, status: partial ? 'partial_return' : 'returned',
@@ -643,7 +705,7 @@ export function planPharmacyReturn({ order, privateData, publicPharmacy, reason,
   };
 }
 
-export function planPharmacyCancel({ order, privateData, publicPharmacy, reason, trust, now }) {
+export function planPharmacyCancel({ order, privateData, publicPharmacy, reason, trust, now , actorUid, actorStaffRole}) {
   if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
   const status = String(order.status || '');
   const unitRules = resolveRules(publicPharmacy?.unitRules, privateData?.unitRules);
@@ -651,8 +713,8 @@ export function planPharmacyCancel({ order, privateData, publicPharmacy, reason,
     if (!order.stockRestoreAppliedAt) {
       const entries = orderItems(order).flatMap((it) => deductedEntriesForLine(it, order));
       if (entries.length) {
-        const r = planRestore({ order, privateData, unitRules, entries, now, kind: 'cancel', note: `الطلب ${order.id} اتلغى — رجع للمخزون` });
-        return { noop: false, already: true, remoteStatus: status, inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+        const r = planRestore({ order, privateData, unitRules, entries, now, kind: 'cancel', note: `الطلب ${order.id} اتلغى — رجع للمخزون`, actorUid, actorRole: actorStaffRole });
+        return { noop: false, already: true, remoteStatus: status, inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger, stockMovements: r.stockMovements || [],
           orderPatch: { stockRestoreAppliedAt: now, updatedAt: now }, message: 'الطلب كان ملغي قبل كده، والمخزون رجع للرف دلوقتي مرة واحدة بس.' };
       }
     }
@@ -665,10 +727,10 @@ export function planPharmacyCancel({ order, privateData, publicPharmacy, reason,
   const entries = orderItems(order).flatMap((it) => deductedEntriesForLine(it, order));
   const r = order.stockRestoreAppliedAt
     ? { inventoryEntries: {}, stockLedger: null }
-    : planRestore({ order, privateData, unitRules, entries, now, kind: 'cancel', note: `الطلب ${order.id} اتلغى — رجع للمخزون` });
+    : planRestore({ order, privateData, unitRules, entries, now, kind: 'cancel', note: `الطلب ${order.id} اتلغى — رجع للمخزون`, actorUid, actorRole: actorStaffRole });
   return {
     noop: false, remoteStatus: 'cancelled',
-    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger, stockMovements: r.stockMovements || [],
     trustDoc: trustAfterTerminal(trust, order, now),
     orderPatch: {
       status: 'cancelled', rejectionReason: reason, cancelReason: reason,
@@ -692,7 +754,7 @@ export function planPharmacyCancel({ order, privateData, publicPharmacy, reason,
  * so a duplicate tap is a no-op and a second partial return can only
  * add the newly returned units.
  */
-export function planCourierReturn({ order, privateData, publicPharmacy, reason, lines, trust, now }) {
+export function planCourierReturn({ order, privateData, publicPharmacy, reason, lines, trust, now , actorUid, actorStaffRole}) {
   if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
   const status = String(order.status || '');
   if (!['picked_up', 'partial_return', 'returned'].includes(status))
@@ -742,7 +804,7 @@ export function planCourierReturn({ order, privateData, publicPharmacy, reason, 
   }
   const hasPricedCustom = orderCustomItems(order).some((l) => l?.availability === 'available');
   const full = fulfilledQty > 0 && returnedQtyTotal >= fulfilledQty && !hasPricedCustom;
-  const r = planRestore({ order, privateData, unitRules, entries, now, kind: 'return', note: `مرتجع مندوب طلب ${order.id}: ${reason}` });
+  const r = planRestore({ order, privateData, unitRules, entries, now, kind: 'courier-return', note: `مرتجع مندوب طلب ${order.id}: ${reason}`, actorUid, actorRole: actorStaffRole, movementKey: nextItems.map((it) => Number(it.restockedQty) || 0).join('-') });
   const { has, discount } = moneyShape(order);
   const subtotal = has ? Number(order.subtotal) || 0 : 0;
   const discountRatio = has && subtotal > 0 ? Math.max(0, (subtotal - Math.min(discount, subtotal)) / subtotal) : 1;
@@ -754,7 +816,7 @@ export function planCourierReturn({ order, privateData, publicPharmacy, reason, 
     && ['receipt_confirmed', 'transfer_reported'].includes(payment.status);
   return {
     noop: false, remoteStatus: full ? 'returned' : 'partial_return',
-    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger, stockMovements: r.stockMovements || [],
     ...(full ? { trustDoc: trustAfterTerminal(trust, order, now) } : {}),
     orderPatch: {
       items: nextItems, status: full ? 'returned' : 'partial_return',
@@ -889,7 +951,7 @@ const withRefundAt = (order, fault, stage, outcome, now) => {
  * pharmacy decides, and stock/fees/points settle on that decision or
  * on the courier's failed-delivery return.
  */
-export function planPatientCancel({ order, privateData, publicPharmacy, reason, trust, actorUid, now }) {
+export function planPatientCancel({ order, privateData, publicPharmacy, reason, trust, actorUid, now , actorStaffRole}) {
   if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
   const status = String(order.status || '');
   if (status === 'cancelled')
@@ -924,10 +986,10 @@ export function planPatientCancel({ order, privateData, publicPharmacy, reason, 
   const entries = orderItems(order).flatMap((it) => deductedEntriesForLine(it, order));
   const r = order.stockRestoreAppliedAt
     ? { inventoryEntries: {}, stockLedger: null }
-    : planRestore({ order, privateData, unitRules, entries, now, kind: 'patient-cancel', note: `العميل لغى الطلب ${order.id} — رجع للمخزون` });
+    : planRestore({ order, privateData, unitRules, entries, now, kind: 'patient-cancel', note: `العميل لغى الطلب ${order.id} — رجع للمخزون`, actorUid, actorRole: actorStaffRole });
   return {
     noop: false, remoteStatus: 'cancelled',
-    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger, stockMovements: r.stockMovements || [],
     trustDoc: trustAfterTerminal(trust, order, now),
     orderPatch: {
       status: 'cancelled', cancelledAt: now, cancelledBy: 'patient',
@@ -943,7 +1005,7 @@ export function planPatientCancel({ order, privateData, publicPharmacy, reason, 
 }
 
 /** Pharmacy decides a post-preparation cancellation request. */
-export function planCancellationDecision({ order, privateData, publicPharmacy, decision, reason, trust, now }) {
+export function planCancellationDecision({ order, privateData, publicPharmacy, decision, reason, trust, now , actorUid, actorStaffRole}) {
   if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
   const status = String(order.status || '');
   const req = isMap(order.cancellationRequest) ? order.cancellationRequest : null;
@@ -980,10 +1042,10 @@ export function planCancellationDecision({ order, privateData, publicPharmacy, d
   const entries = orderItems(order).flatMap((it) => deductedEntriesForLine(it, order));
   const r = order.stockRestoreAppliedAt
     ? { inventoryEntries: {}, stockLedger: null }
-    : planRestore({ order, privateData, unitRules, entries, now, kind: 'late-cancel', note: `إلغاء بعد التجهيز بموافقة الصيدلية — طلب ${order.id}` });
+    : planRestore({ order, privateData, unitRules, entries, now, kind: 'late-cancel', note: `إلغاء بعد التجهيز بموافقة الصيدلية — طلب ${order.id}`, actorUid, actorRole: actorStaffRole });
   return {
     noop: false, remoteStatus: 'cancelled',
-    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger, stockMovements: r.stockMovements || [],
     trustDoc: trustAfterTerminal(trust, order, now, {
       code: 'late_cancel_prepared', points: 1, reasonCode: 'late_cancel_prepared',
     }),
@@ -1044,7 +1106,7 @@ export function planAddressEdit({ order, contact, newContact, now }) {
  * and patient-fault points recorded on the trust record (disputable).
  * Unknown fault goes to manual review with no points.
  */
-export function planFailedDelivery({ order, privateData, publicPharmacy, contact, trust, input, actorRole, now }) {
+export function planFailedDelivery({ order, privateData, publicPharmacy, contact, trust, input, actorRole, now , actorUid, actorStaffRole}) {
   if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
   const status = String(order.status || '');
   const prevFailure = isMap(order.deliveryFailure) ? order.deliveryFailure : null;
@@ -1093,6 +1155,7 @@ export function planFailedDelivery({ order, privateData, publicPharmacy, contact
   const r = planRestore({
     order, privateData, unitRules, entries, now, kind: 'failed-delivery',
     note: `فشل توصيل طلب ${order.id}: ${reason.labelAr}`,
+    actorUid, actorRole: actorStaffRole || actorRole,
   });
   const feeResponsibility = deliveryFeeResponsibility({ fault: reason.fault, stage: 'dispatched' });
   const points = reason.fault === 'patient' ? reason.points : 0;
@@ -1100,7 +1163,7 @@ export function planFailedDelivery({ order, privateData, publicPharmacy, contact
     points > 0 ? { code: 'failed_delivery', points, reasonCode } : null);
   return {
     noop: false, remoteStatus: 'returned',
-    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger,
+    inventoryEntries: r.inventoryEntries, stockLedger: r.stockLedger, stockMovements: r.stockMovements || [],
     trustDoc,
     ...(reason.fault === 'unknown' ? {
       reviewDoc: {
@@ -1700,6 +1763,11 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
           ])
         : null;
       if (stockP) stockP.catch(() => {});
+      const accountingP = pharmacyId
+        && ['customer-decision', 'delivery-progress', 'courier-return',
+            'pharmacy-return', 'failed-delivery'].includes(kind)
+        ? fsGet(`commerceOrderAccounting/${encodeURIComponent(orderId)}`) : null;
+      if (accountingP) accountingP.catch(() => {});
       const paymentP = kind === 'payment-instructions' && pharmacyId
         ? fsBatchGet([
             `commercePharmacyPaymentPrivate/${encodeURIComponent(pharmacyId)}`,
@@ -1723,17 +1791,20 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
                   && String(order.courierId || '') !== claims.uid))
             throw err('FORBIDDEN', 403, 'مش مسموح تسجل مرتجع لطلب مش متعين ليك.');
           input.actorRole = 'courier';
+          input.actorStaffRole = 'courier';
         } else if (spec.actor === 'pharmacy-or-courier'
             && !revoked
             && String(role.role || '') === 'courier'
             && (String(order.courierUid || '') === claims.uid
                 || String(order.courierId || '') === claims.uid)) {
           input.actorRole = 'courier';
+          input.actorStaffRole = 'courier';
         } else {
         const allowedRoles = spec.roles || DECIDE_ROLES;
         let authorized = !revoked
           && allowedRoles.has(String(role.role || ''))
           && String(role.pharmacyId || '') === pharmacyId;
+        if (authorized) input.actorStaffRole = String(role.role || '');
         // ownerUid counts as pharmacy_owner: only where the matrix
         // grants the owner this action (all kinds above do).
         if (!authorized && !revoked && allowedRoles.has('pharmacy_owner')) {
@@ -1742,6 +1813,7 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
             `partners/${encodeURIComponent(pharmacyId)}`,
           ]);
           authorized = ownerDocs.some((d) => String(decodeFields(d?.fields).ownerUid || '') === claims.uid);
+          if (authorized) input.actorStaffRole = 'pharmacy_owner';
         }
         // Verified-email staff binding (commerceStaffRoles/{email}),
         // explicit role only — same contract as firestore.rules
@@ -1758,6 +1830,7 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
             && allowedRoles.has(String(staff.role || ''))
             && String(staff.pharmacyId || '') === pharmacyId
             && (!staff.uid || String(staff.uid) === claims.uid);
+          if (authorized) input.actorStaffRole = String(staff.role || '');
         }
         // Admin/owner role alone: denied, exactly like trusted accept.
         if (!authorized) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على طلبات الصيدلية دي.');
@@ -1765,6 +1838,7 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         }
       }
       if (!input.actorRole) input.actorRole = 'patient';
+      if (!input.actorStaffRole) input.actorStaffRole = input.actorRole;
       const [privateDoc, publicDoc] = stockP ? await stockP : [null, null];
       const trustDocRaw = trustP ? await trustP : null;
       const contactDocRaw = contactP ? await contactP : null;
@@ -1850,6 +1924,45 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
           updateMask: { fieldPaths },
           currentDocument: { updateTime: privateDoc.updateTime },
         });
+      }
+      // Permanent accounting ledger: one create-only movement doc per
+      // stock line, in the same atomic commit as the inventory patch.
+      for (const movement of plan.stockMovements || [])
+        writes.push(movementWrite(movement, projectId, encodeFields));
+      // Server-only cost snapshots + daily sales bucket. The bucket
+      // moves by delta against the previously applied contribution,
+      // so delivered -> partial -> full return adjusts exactly once
+      // per transition and never double-counts on retry.
+      const accountingDocRaw = accountingP ? await accountingP : null;
+      const accounting = accountingDocRaw ? decodeFields(accountingDocRaw.fields) : null;
+      const freshLines = plan.accountingLines || [];
+      const salesKind = ['delivery-progress', 'courier-return',
+        'pharmacy-return', 'failed-delivery'].includes(kind);
+      const salesUpdate = salesKind && pharmacyId
+        ? planSalesBucketUpdate({
+            order: { ...order, ...plan.orderPatch },
+            accounting: { lines: mergeAccountingLines(accounting?.lines, freshLines),
+              salesApplied: accounting?.salesApplied },
+            now,
+          })
+        : null;
+      if (pharmacyId && (freshLines.length || salesUpdate)) {
+        const acctDoc = {
+          pharmacyId, orderId,
+          lines: mergeAccountingLines(accounting?.lines, freshLines),
+          ...(salesUpdate ? { salesApplied: salesUpdate.salesApplied }
+            : accounting?.salesApplied ? { salesApplied: accounting.salesApplied } : {}),
+          updatedAt: now,
+        };
+        sideWrite(`commerceOrderAccounting/${encodeURIComponent(orderId)}`,
+          acctDoc, accountingDocRaw);
+      }
+      if (salesUpdate) {
+        const dayPath = `commerceSalesDaily/${encodeURIComponent(pharmacyId)}/days/${salesUpdate.day}`;
+        const dayDocRaw = await fsGet(dayPath);
+        sideWrite(dayPath, applySalesDelta(
+          dayDocRaw ? decodeFields(dayDocRaw.fields) : null,
+          salesUpdate.delta, { pharmacyId, day: salesUpdate.day, at: now }), dayDocRaw);
       }
       await revokedP; // revocation gate: nothing commits for a revoked session
       const accessToken = await accessTokenP;

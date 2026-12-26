@@ -75,6 +75,10 @@
  * no-op, so retries/replays cannot deduct twice.
  */
 import { alternativeMatch } from '../../../../_orderFlowCore.js';
+import {
+  buildMovement, allocateBatches, normalizeAccountingFields, inventoryGate,
+  mergeAccountingLines, movementWrite,
+} from '../../../../_accountingCore.js';
 
 const ALLOWED_PROJECTS = new Set(['dawaya-staging-962ea', 'dawaya-343f8']);
 const ALLOWED_ORIGINS = new Set([
@@ -379,7 +383,7 @@ export function serverUnitPrice(rule, unit, quoted, pricing, allowLooseMarkup, c
   return pricing.autoRoundCashEnabled ? Math.ceil(raw * 2) / 2 : round2(raw);
 }
 
-export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode, decisions, expectedItems, customDecisions, assistantEnabled = false, now, pricing, catalogue }) {
+export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode, decisions, expectedItems, customDecisions, assistantEnabled = false, now, pricing, catalogue, actorUid, actorRole, requireInventory = false }) {
   if (!order) throw err('ORDER_NOT_FOUND', 404, 'الطلب ده مش موجود.');
   // Unified pricing needs the server-loaded catalogue; without it fail
   // closed rather than silently repricing at the pharmacy's own price.
@@ -389,7 +393,7 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
   if (!pharmacyId) throw err('ORDER_NO_PHARMACY', 422, 'الطلب ده مش مربوط بصيدلية.');
   const status = String(order.status || 'pending');
   if (ACCEPTED.includes(status))
-    return { noop: true, remoteStatus: status, orderPatch: {}, inventoryEntries: {}, stockLedger: null, unitRulesMirror: null, message: 'الطلب ده اتقبل قبل كده، ومفيش خصم تاني حصل.' };
+    return { noop: true, remoteStatus: status, orderPatch: {}, inventoryEntries: {}, stockLedger: null, stockMovements: [], accountingLines: [], unitRulesMirror: null, message: 'الطلب ده اتقبل قبل كده، ومفيش خصم تاني حصل.' };
   if (!['pending', 'seen'].includes(status))
     throw err('INVALID_TRANSITION', 409, `ما ينفعش تقبل طلب حالته «${status}».`);
   // Fake-order policy: a pending order past its response window has
@@ -525,7 +529,17 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
   const inventories = isMap(privateData?.inventories) ? privateData.inventories : {};
   const hasInventory = Object.keys(inventories).length > 0;
   const alreadyDeducted = order.deducted === true;
+  // Staging-only inventory gate (ACCOUNTING_REQUIRE_INVENTORY=1 on the
+  // staging project; the handler never enables it on production, so
+  // production behaviour is unchanged): no uploaded inventory = the
+  // catalogue order cannot be accepted and nothing is deducted.
+  if (!alreadyDeducted) {
+    const gate = inventoryGate({ inventories, chargeableLines: chargeable, requireInventory });
+    if (gate) throw err(gate.code, gate.status, gate.message);
+  }
   const inventoryEntries = {};
+  const stockMovements = [];
+  const costPerBoxByMed = new Map();
   let stockLedger = null, deductedNow = false, skipped = null;
   if (alreadyDeducted) skipped = 'already-deducted';
   else if (!chargeable.length) skipped = 'no-available-lines';
@@ -547,19 +561,51 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
       if (!isMap(existing))
         throw err('INSUFFICIENT_STOCK', 409, `المخزون مش كافي: «${line.medName}» مش موجود في جرد صيدليتك أصلًا، والمطلوب ${label}. ما اتقبلش الطلب ومفيش حاجة اتخصمت.`);
       const appManaged = 'boxPrice' in existing || 'medName' in existing || 'barcode' in existing || 'rxOnly' in existing;
+      const deltaBoxes = round3(line.neededTabs / totalTabs);
+      let beforeBoxes, fefo = null;
       if (appManaged) {
         const boxes = Number(existing.warehouseBoxes ?? existing.qty ?? 0);
         if (!Number.isFinite(boxes) || boxes * totalTabs < line.neededTabs)
           throw err('INSUFFICIENT_STOCK', 409, `المخزون مش كافي: «${line.medName}» المتاح ${round3(Math.max(0, boxes || 0))} علبة والمطلوب ${label}. ما اتقبلش الطلب ومفيش حاجة اتخصمت.`);
-        const nextBoxes = round3(boxes - line.neededTabs / totalTabs);
+        beforeBoxes = round3(boxes);
+        const nextBoxes = round3(boxes - deltaBoxes);
         inventoryEntries[medId] = { ...existing, warehouseBoxes: nextBoxes, shelfUnits: nextBoxes, outOfStock: nextBoxes <= 0, lastSoldAt: now };
+        const acct0 = normalizeAccountingFields(existing);
+        if (acct0.batches.length) {
+          fefo = allocateBatches(acct0.batches, deltaBoxes, new Date(now).toISOString().slice(0, 10));
+          const tracked = acct0.batches.reduce((sum, b) => sum + b.qtyBoxes, 0);
+          if (fefo.shortfall > 0 && tracked >= beforeBoxes - 0.001)
+            throw err('INSUFFICIENT_STOCK', 409, `المخزون الصالح مش كافي: «${line.medName}» الباقي منتهي الصلاحية أو أقل من المطلوب ${label}. ما اتقبلش الطلب ومفيش حاجة اتخصمت.`);
+          inventoryEntries[medId] = { ...inventoryEntries[medId], batches: fefo.batches };
+        }
       } else {
         const shelf = Number(existing.shelfUnits || 0);
         if (!Number.isFinite(shelf) || shelf < line.neededTabs)
           throw err('INSUFFICIENT_STOCK', 409, `المخزون مش كافي: «${line.medName}» المتاح على الرف ${round3(Math.max(0, shelf || 0) / totalTabs)} علبة والمطلوب ${label}. ما اتقبلش الطلب ومفيش حاجة اتخصمت.`);
+        beforeBoxes = round3(shelf / totalTabs);
         const nextShelf = shelf - line.neededTabs;
         inventoryEntries[medId] = { ...existing, shelfUnits: nextShelf, outOfStock: nextShelf <= 0 && Number(existing.warehouseBoxes || 0) <= 0, lastSoldAt: now };
       }
+      const acct = normalizeAccountingFields(existing);
+      const allocCost = fefo?.allocations?.length
+        && fefo.allocations.every((a) => a.costPrice !== null)
+        ? round2(fefo.allocations.reduce((sum, a) => sum + a.qtyBoxes * a.costPrice, 0)
+            / Math.max(0.001, fefo.allocations.reduce((sum, a) => sum + a.qtyBoxes, 0)))
+        : acct.costPrice;
+      costPerBoxByMed.set(medId, allocCost);
+      stockMovements.push({
+        ...buildMovement({
+          pharmacyId, medId, medName: line.medName, type: 'sale',
+          deltaBoxes: -deltaBoxes, beforeBoxes,
+          actorUid: actorUid || 'accept', actorRole: actorRole || '',
+          reason: `خصم تلقائي — تجهيز طلب ${String(order.id || '')}`,
+          source: 'order_accept', sourceId: String(order.id || ''),
+          batchNo: fefo?.allocations?.[0]?.batchNo || acct.batchNo,
+          expiryDate: fefo?.allocations?.[0]?.expiryDate || acct.expiryDate,
+          costPrice: allocCost, at: now,
+        }),
+        ...(fefo?.allocations?.length ? { batchAllocations: fefo.allocations } : {}),
+      });
       ledger.push({ id: `mv-srv-accept-${String(order.id || '')}-${medId}`, type: 'online', medName: line.medName, delta: `-${label}`, note: `خصم تلقائي — تجهيز طلب ${String(order.id || '')}`, time: 'الآن' });
     }
     deductedNow = true;
@@ -599,8 +645,21 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
     locationRevealed: true,
     updatedAt: now,
   };
+  // Cost snapshots go to the server-only accounting doc, never on the
+  // order lines the patient reads.
+  const accountingLines = [];
+  decided.forEach((it, index) => {
+    if (it.availability !== 'available' || !deductedNow) return;
+    const costPerBox = costPerBoxByMed.get(it.medId);
+    if (costPerBox === null || costPerBox === undefined) return;
+    const { totalTabs, tabsPerStrip } = conversion(unitRules[it.medId]);
+    const tabsPerUnit = it.unit === 'box' ? totalTabs : it.unit === 'strip' ? tabsPerStrip : 1;
+    accountingLines.push({ index, medId: it.medId,
+      costPriceSnapshot: round2(costPerBox * tabsPerUnit / totalTabs) });
+  });
   return {
-    noop: false, remoteStatus, orderPatch, inventoryEntries, stockLedger, unitRulesMirror,
+    noop: false, remoteStatus, orderPatch, inventoryEntries, stockLedger,
+    stockMovements, accountingLines, unitRulesMirror,
     message: decidedCustom.length
       ? `تم تسعير البنود الخاصة${customUnavailable.length ? ' والاعتذار عن غير المتوفر منها' : ''} وتجهيز المتوفر من الكتالوج، والطلب مستني موافقة العميل على الإجمالي النهائي قبل الدفع. البنود الخاصة ما اتخصمتش من مخزون الكتالوج.`
       : skipped === 'no-inventory' ? 'اتقبل الطلب. لسه ما رفعتش جرد، فمفيش خصم مخزون حصل — أكّد التوفر بنفسك.'
@@ -1080,9 +1139,11 @@ export async function handleAccept(context, fetchFn = fetch) {
       let authorized = !revoked
         && DECIDE_ROLES.has(String(role.role || ''))
         && String(role.pharmacyId || '') === pharmacyId;
+      let actorRole = authorized ? String(role.role || '') : '';
       if (!authorized && !revoked) {
         const ownerDocs = await fsBatchGet([`pharmacies/${encodeURIComponent(pharmacyId)}`, `partners/${encodeURIComponent(pharmacyId)}`]);
         authorized = ownerDocs.some((d) => String(decodeFields(d?.fields).ownerUid || '') === claims.uid);
+        if (authorized) actorRole = 'pharmacy_owner';
       }
         // Verified-email staff binding (commerceStaffRoles/{email}),
         // explicit role only — same contract as firestore.rules
@@ -1099,6 +1160,7 @@ export async function handleAccept(context, fetchFn = fetch) {
             && DECIDE_ROLES.has(String(staff.role || ''))
             && String(staff.pharmacyId || '') === pharmacyId
             && (!staff.uid || String(staff.uid) === claims.uid);
+          if (authorized) actorRole = String(staff.role || '');
         }
       if (catalogueP && !catalogue) {
         const loaded = await catalogueP;
@@ -1113,6 +1175,11 @@ export async function handleAccept(context, fetchFn = fetch) {
         publicPharmacy: publicDoc ? decodeFields(publicDoc.fields) : null,
         ...input, now, pricing, catalogue,
         assistantEnabled: String(env.ORDER_ASSISTANT_ENABLED || '') === 'true',
+        actorUid: claims.uid, actorRole,
+        // Inventory gate is staging-only by construction: even if the
+        // flag were set on production by mistake it cannot activate.
+        requireInventory: projectId === 'dawaya-staging-962ea'
+          && String(env.ACCOUNTING_REQUIRE_INVENTORY || '') === '1',
       });
       if (plan.noop) {
         await revokedP; // a revoked session learns nothing, not even a noop
@@ -1143,6 +1210,28 @@ export async function handleAccept(context, fetchFn = fetch) {
           update: { name: privateDoc.name, fields },
           updateMask: { fieldPaths },
           currentDocument: { updateTime: privateDoc.updateTime },
+        });
+      }
+      for (const movement of plan.stockMovements || [])
+        writes.push(movementWrite(movement, projectId, encodeFields));
+      if ((plan.accountingLines || []).length) {
+        const acctPath = `commerceOrderAccounting/${encodeURIComponent(orderId)}`;
+        const acctRaw = await fsGet(acctPath);
+        const acct = acctRaw ? decodeFields(acctRaw.fields) : null;
+        const acctDoc = {
+          pharmacyId, orderId,
+          lines: mergeAccountingLines(acct?.lines, plan.accountingLines),
+          ...(acct?.salesApplied ? { salesApplied: acct.salesApplied } : {}),
+          updatedAt: now,
+        };
+        writes.push({
+          update: {
+            name: `projects/${projectId}/databases/(default)/documents/${acctPath}`,
+            fields: encodeFields(acctDoc),
+          },
+          updateMask: { fieldPaths: Object.keys(acctDoc) },
+          ...(acctRaw ? { currentDocument: { updateTime: acctRaw.updateTime } }
+            : { currentDocument: { exists: false } }),
         });
       }
       await revokedP; // revocation gate: nothing commits for a revoked session
