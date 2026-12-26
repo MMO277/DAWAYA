@@ -75,6 +75,7 @@
  * no-op, so retries/replays cannot deduct twice.
  */
 import { alternativeMatch } from '../../../../_orderFlowCore.js';
+import { orderStatusNotification, pushInBackground, statusDedupeKey } from '../../../../_pushCore.js';
 
 const ALLOWED_PROJECTS = new Set(['dawaya-staging-962ea', 'dawaya-343f8']);
 const ALLOWED_ORIGINS = new Set([
@@ -1160,7 +1161,16 @@ export async function handleAccept(context, fetchFn = fetch) {
         headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ writes }),
       });
-      if (commit.ok) return reply({ ok: true, status: plan.remoteStatus, message: plan.message }, 200, headers);
+      if (commit.ok) {
+        // Tell the patient their order was accepted / is ready, even with
+        // the phone locked. Best-effort + deduped; never blocks acceptance.
+        const patientUid = String(order.patientUid || order.uid || '');
+        const notification = orderStatusNotification(orderId, plan.remoteStatus);
+        if (patientUid && notification) pushInBackground(
+          context, env, patientUid, notification,
+          statusDedupeKey(orderId, plan.remoteStatus), fetchFn);
+        return reply({ ok: true, status: plan.remoteStatus, message: plan.message }, 200, headers);
+      }
       if (![400, 409, 429, 500, 502, 503, 504].includes(commit.status))
         throw err('ACCEPT_UNAVAILABLE', 503, 'خدمة قبول الطلبات مش متاحة دلوقتي، ومفيش حاجة اتغيرت.');
       if (attempt < 5) await sleep(retryDelayMs(attempt));
