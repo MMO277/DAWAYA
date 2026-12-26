@@ -8344,9 +8344,10 @@ button[aria-label^="إغلاق"], button[aria-label^="Close"] {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   DAWAYA — MEDICINE GRID: TWO SIDE BY SIDE + LONG-PRESS ANCHORED MENU
-   Approved 2026-12-26: two medicines per row on phones, and a small
-   menu stuck to the card itself on long-press (never a bottom sheet).
+   DAWAYA — MEDICINE GRID: TWO SIDE BY SIDE + LONG-PRESS CENTRE PREVIEW
+   Approved 2026-12-26: two medicines per row on phones; long-press shows
+   the medicine large in the centre of the screen, choices underneath it.
+   No share/info/save icons on the card itself — they live in that preview.
    ══════════════════════════════════════════════════════════════════════════ */
 .dawaya-longpress-hint { flex-basis: 100%; }
 .dawaya-med-card-v3 {
@@ -8365,58 +8366,87 @@ button[aria-label^="إغلاق"], button[aria-label^="Close"] {
   position: fixed;
   inset: 0;
   z-index: 10000;
-  background: rgba(6, 46, 33, 0.28);
+  background: rgba(6, 46, 33, 0.45);
+  backdrop-filter: blur(2px);
 }
-.dawaya-quick-menu {
+.dawaya-quick-menu.dawaya-quick-center {
   position: fixed;
   z-index: 10001;
-  width: 216px;
-  padding: 8px;
-  border-radius: 16px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 20px 18px 14px;
+  border-radius: 24px;
   background: #ffffff;
   color: #12352a;
-  box-shadow: 0 14px 40px rgba(6, 46, 33, 0.28);
+  box-shadow: 0 24px 60px rgba(6, 46, 33, 0.35);
   animation: dawaya-quick-pop 0.18s ease;
 }
 @keyframes dawaya-quick-pop {
-  from { transform: scale(0.92); opacity: 0; }
+  from { transform: translate(-50%, -50%) scale(0.94); opacity: 0; }
 }
-.dawaya-quick-menu::before {
-  content: "";
+.dawaya-quick-close {
   position: absolute;
-  left: var(--dawaya-quick-arrow-x, 50%);
-  width: 14px;
-  height: 14px;
-  background: inherit;
-  transform: translateX(-50%) rotate(45deg);
-  border-radius: 3px;
+  top: 10px;
+  inset-inline-end: 10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #e7f6ee;
+  color: #0b7a55;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
 }
-.dawaya-quick-menu-below::before { top: -7px; }
-.dawaya-quick-menu-above::before { bottom: -7px; }
-.dawaya-quick-menu button {
+.dawaya-quick-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 4px 8px 14px;
+}
+.dawaya-quick-preview-title {
+  margin: 6px 0 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.dawaya-quick-preview-title span { font-size: 0.92rem; opacity: 0.85; }
+.dawaya-quick-preview-ing { margin: 0; font-size: 0.88rem; opacity: 0.8; }
+.dawaya-quick-preview-price { margin-top: 4px; }
+.dawaya-quick-choices {
+  border-top: 1px solid #dcefe4;
+  padding-top: 8px;
+}
+.dawaya-quick-menu .dawaya-quick-choices button {
   display: flex;
   align-items: center;
   gap: 10px;
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   border: 0;
   background: transparent;
   color: inherit;
-  border-radius: 11px;
+  border-radius: 12px;
   padding: 10px;
   font: inherit;
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   cursor: pointer;
   text-align: start;
 }
-.dawaya-quick-menu button:hover,
-.dawaya-quick-menu button:active { background: #e7f6ee; }
+.dawaya-quick-menu .dawaya-quick-choices button:hover,
+.dawaya-quick-menu .dawaya-quick-choices button:active { background: #e7f6ee; }
 .dawaya-quick-menu button:focus-visible {
   outline: 3px solid #0b7a55;
   outline-offset: 1px;
 }
-.dawaya-quick-menu button svg {
+.dawaya-quick-menu .dawaya-quick-choices button svg {
   width: 20px;
   height: 20px;
   flex: none;
@@ -8426,14 +8456,16 @@ button[aria-label^="إغلاق"], button[aria-label^="Close"] {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-[data-theme="dark"] .dawaya-quick-menu {
+[data-theme="dark"] .dawaya-quick-menu.dawaya-quick-center {
   background: #0d1f38;
   color: #f8fafc;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
-[data-theme="dark"] .dawaya-quick-menu button:hover,
-[data-theme="dark"] .dawaya-quick-menu button:active { background: rgba(16, 185, 129, 0.18); }
-[data-theme="dark"] .dawaya-quick-menu button svg { stroke: #34d399; }
+[data-theme="dark"] .dawaya-quick-close { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+[data-theme="dark"] .dawaya-quick-choices { border-top-color: rgba(255, 255, 255, 0.14); }
+[data-theme="dark"] .dawaya-quick-menu .dawaya-quick-choices button:hover,
+[data-theme="dark"] .dawaya-quick-menu .dawaya-quick-choices button:active { background: rgba(16, 185, 129, 0.18); }
+[data-theme="dark"] .dawaya-quick-menu .dawaya-quick-choices button svg { stroke: #34d399; }
 
 @media (max-width: 640px) {
   .grid.dawaya-med-grid-two {
@@ -8445,11 +8477,6 @@ button[aria-label^="إغلاق"], button[aria-label^="Close"] {
     border-radius: 18px !important;
     gap: 8px !important;
     contain-intrinsic-size: auto 300px;
-  }
-  .dawaya-med-grid-two .dawaya-med-card-v3-top-actions { gap: 5px !important; }
-  .dawaya-med-grid-two .dawaya-med-icon-btn {
-    width: 28px !important;
-    height: 28px !important;
   }
   .dawaya-med-grid-two .dawaya-med-card-v3-body {
     flex-direction: column !important;
