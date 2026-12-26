@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   normalizeAccountCode,
+  generateAccountCode,
+  ACCOUNT_CODE_CAPACITY,
   validateAdminAccountRolesBody,
   handleOwnAccountCode,
   handleAdminAccountRoles,
@@ -15,6 +17,15 @@ test('short code normalization and assign validation fail closed', () => {
   assert.equal(normalizeAccountCode('482913'), 'DW-482913');
   assert.equal(normalizeAccountCode(' dw-٤٨٢٩١٣ '), 'DW-482913');
   assert.equal(normalizeAccountCode('DW-12345'), '');
+  assert.equal(normalizeAccountCode('dw abcde-fghjk'), 'DW-ABCDE-FGHJK');
+  assert.equal(normalizeAccountCode('ABCDE FGHJK'), 'DW-ABCDE-FGHJK');
+  assert.equal(normalizeAccountCode('DW-ABCDE-FGHJI'), 'DW-ABCDE-FGHJ1');
+  assert.equal(normalizeAccountCode('DW-ABCDE-FGHJU'), '');
+  assert.equal(ACCOUNT_CODE_CAPACITY, 1125899906842624);
+  assert.equal(
+    generateAccountCode((values) => values.set([0, 1, 2, 3, 4, 5, 6, 7, 8, 255])),
+    'DW-01234-5678Z',
+  );
   assert.equal(normalizeAccountCode('uid-looking-value'), '');
 
   const owner = validateAdminAccountRolesBody({
@@ -153,9 +164,26 @@ test('handler: own code, admin assign new pharmacy, list, suspend, remove; uid n
       return { ok: true, status: 200, json: async () => ({}) };
     }
 
+    if (u.endsWith(':batchGet')) {
+      const rows = JSON.parse(opts.body).documents.map((name) => {
+        const path = pathFromName(name);
+        return docs.has(path) ? { found: rawDoc(path) } : { missing: name };
+      });
+      return { ok: true, status: 200, json: async () => rows };
+    }
+
     if (u.endsWith(':runQuery')) {
       const query = JSON.parse(opts.body).structuredQuery;
       const collection = query.from[0].collectionId;
+      if (query.orderBy) {
+        const field = query.orderBy[0].field.fieldPath;
+        const rows = [...docs.entries()]
+          .filter(([path]) => path.startsWith(`${collection}/`))
+          .sort((a, b) => Number(b[1][field] || 0) - Number(a[1][field] || 0))
+          .slice(0, query.limit || 50)
+          .map(([path]) => ({ document: rawDoc(path) }));
+        return { ok: true, status: 200, json: async () => rows };
+      }
       const field = query.where.fieldFilter.field.fieldPath;
       const value = query.where.fieldFilter.value.stringValue;
       const rows = [...docs.entries()]
@@ -167,11 +195,15 @@ test('handler: own code, admin assign new pharmacy, list, suspend, remove; uid n
     const afterDocuments = u.split('/documents/')[1] || '';
     const path = decodeURIComponent(afterDocuments.split('?')[0]);
     if (parsed.searchParams.has('pageSize')) {
-      const documents = [...docs.keys()]
+      const pageSize = Number(parsed.searchParams.get('pageSize'));
+      const offset = Number(parsed.searchParams.get('pageToken') || 0);
+      const paths = [...docs.keys()]
         .filter((p) => p.startsWith(`${path}/`) && !p.slice(path.length + 1).includes('/'))
-        .slice(0, Number(parsed.searchParams.get('pageSize')))
-        .map((p) => rawDoc(p));
-      return { ok: true, status: 200, json: async () => ({ documents }) };
+        .sort();
+      const documents = paths.slice(offset, offset + pageSize).map((p) => rawDoc(p));
+      const nextPageToken = offset + pageSize < paths.length
+        ? String(offset + pageSize) : undefined;
+      return { ok: true, status: 200, json: async () => ({ documents, nextPageToken }) };
     }
     if (docs.has(path))
       return { ok: true, status: 200, json: async () => rawDoc(path) };
@@ -195,7 +227,7 @@ test('handler: own code, admin assign new pharmacy, list, suspend, remove; uid n
 
   const own = await call(handleOwnAccountCode, 'patient1', {});
   assert.equal(own.status, 200);
-  assert.match(own.data.account.code, /^DW-\d{6}$/);
+  assert.match(own.data.account.code, /^DW-[0-9A-HJKMNP-TV-Z]{5}-[0-9A-HJKMNP-TV-Z]{5}$/);
   assert.equal(own.data.account.role, 'customer');
   assert.equal(JSON.stringify(own.data).includes('"patient1"'), false);
   const patientCode = own.data.account.code;
@@ -238,11 +270,25 @@ test('handler: own code, admin assign new pharmacy, list, suspend, remove; uid n
   const list = await call(handleAdminAccountRoles, 'owner1', { action: 'list' });
   assert.equal(list.status, 200, JSON.stringify(list.data));
   assert.ok(list.data.accounts.some((a) => a.code === patientCode && a.role === 'pharmacy_owner'));
-  assert.ok(list.data.accounts.some((a) => a.legacyBinding && a.email === 'legacy@example.test'));
+  assert.equal(list.data.accounts.some((a) => a.email === 'legacy@example.test'), false);
   assert.ok(list.data.pharmacies.some((p) => p.id === pharmacyId));
   assert.ok(list.data.audit.length >= 2);
   assert.equal(JSON.stringify(list.data).includes('"patient1"'), false);
   assert.equal(JSON.stringify(list.data).includes('"courier1"'), false);
+
+  const page1 = await call(handleAdminAccountRoles, 'owner1', {
+    action: 'list', limit: 1,
+  });
+  assert.equal(page1.status, 200, JSON.stringify(page1.data));
+  assert.equal(page1.data.accounts.length, 1);
+  assert.equal(page1.data.hasMoreAccounts, true);
+  assert.ok(page1.data.accountsNextCursor);
+  const page2 = await call(handleAdminAccountRoles, 'owner1', {
+    action: 'list', limit: 1, cursor: page1.data.accountsNextCursor,
+  });
+  assert.equal(page2.status, 200, JSON.stringify(page2.data));
+  assert.equal(page2.data.accounts.length, 1);
+  assert.notEqual(page2.data.accounts[0].code, page1.data.accounts[0].code);
 
   const suspended = await call(handleAdminAccountRoles, 'owner1', {
     action: 'set-active', code: patientCode, active: false,
@@ -310,6 +356,6 @@ test('regression: route files pass only context, handler defaults to global fetc
     const resp = await handleOwnAccountCode({ request, env });
     const data = await resp.json();
     assert.equal(resp.status, 200, JSON.stringify(data));
-    assert.match(data.account.code, /^DW-\d{6}$/);
+    assert.match(data.account.code, /^DW-[0-9A-HJKMNP-TV-Z]{5}-[0-9A-HJKMNP-TV-Z]{5}$/);
   } finally { globalThis.fetch = realFetch; }
 });
