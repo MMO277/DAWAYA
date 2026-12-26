@@ -65,7 +65,7 @@ export function siteGraph(origin = SITE_ORIGIN) {
       },
       image: `${origin}/og-image.png`,
       description:
-        'منصة دوايا الرقمية للرعاية الصحية والأمان الدوائي في مصر: قاعدة بيانات 26,572 مستحضراً دوائياً بأسعارها، البدائل بنفس المادة الفعالة، فحص التداخلات الدوائية، وقراءة الروشتة بالذكاء الاصطناعي.',
+        'منصة دوايا الرقمية للرعاية الصحية والأمان الدوائي في مصر: قاعدة بيانات 26,572 مستحضراً دوائياً بأسعارها، البدائل بنفس المادة الفعالة، وفحص التداخلات الدوائية، مع حالة تحقق ظاهرة لكل مستحضر.',
       areaServed: { '@type': 'Country', name: 'Egypt', identifier: 'EG' },
       knowsLanguage: ['ar', 'en'],
       knowsAbout: [
@@ -76,6 +76,16 @@ export function siteGraph(origin = SITE_ORIGIN) {
         'Prescription reading',
         'Chronic disease nutrition',
       ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'support@dawaya.online',
+        url: `${origin}/contact`,
+        availableLanguage: ['ar', 'en'],
+      },
+      publishingPrinciples: `${origin}/methodology`,
+      correctionsPolicy: `${origin}/report-error`,
+      ethicsPolicy: `${origin}/about`,
     },
     {
       '@type': 'WebSite',
