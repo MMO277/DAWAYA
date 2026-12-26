@@ -34,6 +34,6 @@ test('background overlays wait for first navigation or 12s', () => {
 
 test('splash cap shortened; prompts deferred', () => {
   const main = read('main.tsx');
-  assert.ok(main.includes('setTimeout(releaseSplash, 3000)'));
+  assert.ok(main.includes('setTimeout(releaseSplash, isCapacitorNative ? 12000 : 3000)'));
   assert.ok(main.includes('timeout: 15000'), 'install/update prompts idle-deferred');
 });
