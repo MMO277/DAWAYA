@@ -118,7 +118,7 @@ test('endpoint: per-IP limit 429, hashed keys, assessment secret, fail-closed co
   let pairDoc = null;
   const fetchFn = async (url, opts = {}) => {
     const u = String(url);
-    if (u.includes('oauth2.googleapis.com'))
+    if (new URL(u).hostname === 'oauth2.googleapis.com')
       return Response.json({ access_token: 'tok', expires_in: 3600 });
     if (u.endsWith(':commit')) {
       const body = JSON.parse(opts.body);
