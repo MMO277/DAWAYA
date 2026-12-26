@@ -991,7 +991,7 @@ export default function Medicines() {
  {aiBoxScanResult.previewUrl && (
  <img
  src={aiBoxScanResult.previewUrl}
- alt="Uploaded Medicine"
+ alt="صورة علبة الدواء المرفوعة للفحص"
  style={{
  width: '74px',
  height: '74px',

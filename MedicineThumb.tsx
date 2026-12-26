@@ -267,7 +267,17 @@ export function Realistic3DMedicineThumb({
           src={displaySrc}
           width={size}
           height={size}
-          alt={brandNameAr ? `عبوة ${brandNameAr}` : brandNameEn ? `عبوة ${brandNameEn}` : 'عبوة دواء'}
+          alt={
+            usingPrimary
+              ? brandNameAr
+                ? `صورة عبوة ${brandNameAr}`
+                : brandNameEn
+                  ? `صورة عبوة ${brandNameEn}`
+                  : 'صورة عبوة دواء'
+              : // Generic dosage-form photo, not this medicine's own pack:
+                // say so instead of labelling another product as this brand.
+                'صورة توضيحية لشكل دوائي، وليست عبوة هذا الدواء'
+          }
           loading={size >= 100 ? "eager" : "lazy"}
           {...({ fetchPriority: size >= 100 ? "high" : "auto" } as any)}
           decoding="async"

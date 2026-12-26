@@ -1706,7 +1706,7 @@ export default function Scan() {
  {previewImg && (
  <img
  src={previewImg}
- alt="Scanned Medicine"
+ alt="صورة الدواء أو الروشتة الممسوحة"
  style={{
  width: '120px',
  height: '120px',

@@ -102,13 +102,18 @@ Sitemap: https://dawaya.online/sitemap-index.xml
 Sitemap: https://dawaya.online/sitemap.xml
 Sitemap: https://dawaya.online/sitemap-medicines.xml
 
-# Staff and account areas are NOT disallowed here on purpose.
-# /admin, /patient-dashboard, /pharmacy-portal, /courier, /warehouse-portal,
-# /account, /orders, /cart, /health-profile and /tracker are served with
+# Staff, account and thin/interactive areas are NOT disallowed here on
+# purpose. /admin, /patient-dashboard, /dashboard, /pharmacy-portal,
+# /pharmacy-dashboard, /courier, /warehouse-portal, /account, /orders,
+# /cart, /health-profile, /tracker, /login, /passport, /smart-passport
+# and /partner/<id> are served with
 # <meta name="robots" content="noindex, nofollow"> in the HTML the server
-# returns, plus an X-Robots-Tag header. A Disallow line would stop Google from
-# fetching them at all, which means it would never see that noindex and could
-# still index the URL from a link. Crawlable + noindex is the correct pair.
+# returns, plus an X-Robots-Tag header; games/simulators, hidden
+# survey/seasonal sections and /medical-report get noindex, follow the
+# same way (NOINDEX_ROUTES in functions/_seo/routes.js). A Disallow line
+# would stop Google from fetching them at all, which means it would
+# never see that noindex and could still index the URL from a link.
+# Crawlable + noindex is the correct pair.
 
 # Aggressive SEO crawlers: welcome, but slowly. On 2026-12-19 Applebot,
 # OAI-SearchBot and GPTBot together made ~83k requests in a day rendering
