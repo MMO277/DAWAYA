@@ -180,6 +180,69 @@ export default function Medicines() {
  const [sortBy, setSortBy] = useState<SortOption>('verified_first');
  const [page, setPage] = useState<number>(1);
  const [profileToast, setProfileToast] = useState<string>('');
+ // Long-press quick actions: a small menu anchored to the card itself
+ // (approved variant 4), never a bottom sheet. Normal tap still opens
+ // the medicine page with everything inside it.
+ const [quickMenu, setQuickMenu] = useState<{ item: DawayaCompactIndexItem; left: number; top: number; placement: 'below' | 'above'; arrowX: number } | null>(null);
+ const [pressingId, setPressingId] = useState<string | null>(null);
+ const longPressTimerRef = useRef<number | null>(null);
+ const longPressStartRef = useRef<{ x: number; y: number } | null>(null);
+ const suppressCardClickUntilRef = useRef(0);
+ const clearLongPress = () => {
+ if (longPressTimerRef.current) window.clearTimeout(longPressTimerRef.current);
+ longPressTimerRef.current = null;
+ longPressStartRef.current = null;
+ setPressingId(null);
+ };
+ const openQuickMenu = (item: DawayaCompactIndexItem, cardEl: HTMLElement) => {
+ const rect = cardEl.getBoundingClientRect();
+ const menuW = 216;
+ const menuH = commerceState.featureFlags.shoppingAndCartEnabled ? 292 : 244;
+ const left = Math.min(Math.max(8, rect.left + rect.width / 2 - menuW / 2), Math.max(8, window.innerWidth - menuW - 8));
+ const belowTop = rect.bottom + 10;
+ const placement = belowTop + menuH <= window.innerHeight - 8 || rect.top < menuH + 18 ? 'below' : 'above';
+ const top = placement === 'below' ? belowTop : Math.max(8, rect.top - menuH - 10);
+ const arrowX = Math.min(Math.max(24, rect.left + rect.width / 2 - left), menuW - 24);
+ suppressCardClickUntilRef.current = Date.now() + 700;
+ setPressingId(null);
+ setQuickMenu({ item, left, top, placement, arrowX });
+ try { navigator.vibrate?.(25); } catch { /* vibration is optional */ }
+ };
+ const startLongPress = (item: DawayaCompactIndexItem, e: React.PointerEvent<HTMLDivElement>) => {
+ if ((e.target as HTMLElement).closest('button, a')) return;
+ clearLongPress();
+ longPressStartRef.current = { x: e.clientX, y: e.clientY };
+ setPressingId(item.i);
+ const cardEl = e.currentTarget;
+ longPressTimerRef.current = window.setTimeout(() => openQuickMenu(item, cardEl), 480);
+ };
+ const moveLongPress = (e: React.PointerEvent<HTMLDivElement>) => {
+ const start = longPressStartRef.current;
+ if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 12) clearLongPress();
+ };
+ useEffect(() => {
+ if (!quickMenu) return;
+ const close = () => setQuickMenu(null);
+ const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+ window.addEventListener('resize', close);
+ window.addEventListener('scroll', close, true);
+ document.addEventListener('keydown', onKey);
+ return () => {
+ window.removeEventListener('resize', close);
+ window.removeEventListener('scroll', close, true);
+ document.removeEventListener('keydown', onKey);
+ };
+ }, [quickMenu]);
+ const shareMedicine = async (item: DawayaCompactIndexItem) => {
+ const url = `https://dawaya.online/medicine/${item.i}`;
+ const text = isAr
+ ? `دواء: ${item.a || item.n} (${item.n})\nالمادة الفعالة: ${item.g || 'راجع النشرة'}\nالتفاصيل والبدائل على منصة دوايا: ${url}`
+ : `Medicine: ${item.n} (${item.a})\nActive ingredient: ${item.g || 'See leaflet'}\nDetails and alternatives on DAWAYA: ${url}`;
+ try {
+ if (navigator.share) { await navigator.share({ title: item.a || item.n, text, url }); return; }
+ } catch { return; }
+ window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+ };
  const [aiBoxScanLoading, setAiBoxScanLoading] = useState<boolean>(false);
  const [aiBoxScanResult, setAiBoxScanResult] = useState<{
  previewUrl: string;
@@ -1437,6 +1500,9 @@ export default function Medicines() {
  ? 'جارٍ تحميل فهرس موسوعة دوايا الشامل (26,572 دواء)...'
  : 'Loading DAWAYA 26,572 medicine index...'}
  </p>
+ <p className="small muted dawaya-longpress-hint" style={{ margin: 0 }}>
+ {isAr ? 'اضغط مطولًا على أي دواء للاختصارات: البدائل والمعلومات والحفظ والمشاركة.' : 'Long-press any medicine for shortcuts: alternatives, info, save and share.'}
+ </p>
  {(selectedDawayaCat !== 'all'||
  selectedFormFilter !== 'all'||
  selectedRouteFilter !== 'all'||
@@ -1463,12 +1529,12 @@ export default function Medicines() {
  </div>
 
  {!fullDbLoaded && (
- <div className="grid">
+ <div className="grid dawaya-med-grid-two">
  <SkeletonCard count={8} />
  </div>
  )}
 
- <div className="grid">
+ <div className="grid dawaya-med-grid-two">
  {paginatedDawayaItems.map((item) => {
  const catMeta = DAWAYA_CATEGORY_LABELS[item.k] || DAWAYA_CATEGORY_LABELS.general_medicine;
  const flags = decodeWarningMask(item.w);
@@ -1546,9 +1612,17 @@ export default function Medicines() {
  return (
  <div
  key={item.i}
- className="dawaya-med-card-v3"
+ className={`dawaya-med-card-v3${pressingId === item.i ? ' dawaya-med-card-pressing' : ''}${quickMenu?.item.i === item.i ? ' dawaya-med-card-quick-open' : ''}`}
  style={{ cursor: 'pointer'}}
+ title={isAr ? 'اضغط لفتح الدواء، أو اضغط مطولًا للاختصارات' : 'Tap to open, long-press for shortcuts'}
+ onPointerDown={(e) => startLongPress(item, e)}
+ onPointerMove={moveLongPress}
+ onPointerUp={clearLongPress}
+ onPointerLeave={clearLongPress}
+ onPointerCancel={clearLongPress}
+ onContextMenu={(e) => { e.preventDefault(); openQuickMenu(item, e.currentTarget); }}
  onClick={(e) => {
+ if (Date.now() < suppressCardClickUntilRef.current) return;
  // A link inside the card already navigates; navigating here too
  // would put the same page in history twice, so one back looks dead.
  if ((e.target as HTMLElement).closest('a')) return;
@@ -1766,6 +1840,42 @@ export default function Medicines() {
  );
  })}
  </div>
+
+ {quickMenu && createPortal(
+ <>
+ <div className="dawaya-quick-menu-backdrop" onClick={() => setQuickMenu(null)} aria-hidden="true" />
+ <div
+ className={`dawaya-quick-menu dawaya-quick-menu-${quickMenu.placement}`}
+ role="menu"
+ aria-label={isAr ? `اختصارات ${quickMenu.item.a || quickMenu.item.n}` : `Shortcuts for ${quickMenu.item.n || quickMenu.item.a}`}
+ style={{ left: quickMenu.left, top: quickMenu.top, ['--dawaya-quick-arrow-x' as any]: `${quickMenu.arrowX}px` }}
+ >
+ <button type="button" role="menuitem" onClick={() => { const id = quickMenu.item.i; setQuickMenu(null); navigate(`/medicine/${id}?section=alternatives`); }}>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>
+ <span>{isAr ? 'البدائل المتاحة' : 'Available alternatives'}</span>
+ </button>
+ <button type="button" role="menuitem" onClick={() => { const id = quickMenu.item.i; setQuickMenu(null); navigate(`/medicine/${id}`); }}>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+ <span>{isAr ? 'معلومات الدواء' : 'Medicine info'}</span>
+ </button>
+ {commerceState.featureFlags.shoppingAndCartEnabled && (
+ <button type="button" role="menuitem" onClick={() => { const it = quickMenu.item; setQuickMenu(null); addMedToUnifiedCart(it.i, isAr ? (it.a || it.n) : (it.n || it.a), getApproximateBatchPriceInfo(it).price); }}>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.5 12h10L20 7H6"/></svg>
+ <span>{isAr ? 'إضافة للسلة' : 'Add to cart'}</span>
+ </button>
+ )}
+ <button type="button" role="menuitem" onClick={() => { const it = quickMenu.item; setQuickMenu(null); handleAddMedicineToProfile(it.i, it.a, it.n, it.s); }}>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+ <span>{isAr ? 'حفظ في ملفي الصحي' : 'Save to my health profile'}</span>
+ </button>
+ <button type="button" role="menuitem" onClick={() => { const it = quickMenu.item; setQuickMenu(null); void shareMedicine(it); }}>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/></svg>
+ <span>{isAr ? 'مشاركة' : 'Share'}</span>
+ </button>
+ </div>
+ </>,
+ document.body
+ )}
 
  {dawayaTotalPages > 1 && (
  <div className="row"style={{ justifyContent: 'center', gap: '10px', marginTop: '16px'}}>

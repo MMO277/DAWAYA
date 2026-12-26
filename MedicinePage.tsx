@@ -20,7 +20,7 @@ const MedicineDriverAndInjectionBanner = lazy(() =>
 const EdaCounterfeitRadarCard = lazy(() =>
  import('./edaCounterfeitRadar').then((m) => ({ default: m.EdaCounterfeitRadarCard }))
 );
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { BRAND_PAGES, BRAND_REDIRECTS } from './brandPages';
 import { useLang } from './i18n';
 import { FIELD_LABELS, Medicine, pick, TextField, tr } from './types';
@@ -363,6 +363,8 @@ function safetyShardKey(substance: string): string {
 
 export default function MedicinePage() {
  const { id = ''} = useParams();
+ const [searchParams] = useSearchParams();
+ const requestedSection = searchParams.get('section');
  const navigate = useNavigate();
  const medId = id;
  const brandConfig = BRAND_PAGES[medId] || null;
@@ -562,6 +564,24 @@ export default function MedicinePage() {
  viewedAt: new Date().toISOString(),
  });
  }, [id, m, dawayaRecord]);
+
+ // Long-press shortcut on the medicines grid deep-links straight to
+ // the alternatives box instead of landing at the top of the page.
+ useEffect(() => {
+ if (requestedSection !== 'alternatives' || !m) return;
+ let tries = 0;
+ const timer = window.setInterval(() => {
+ tries += 1;
+ const el = document.getElementById('dawaya-alternatives-box');
+ if (el) {
+ el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+ window.clearInterval(timer);
+ } else if (tries >= 20) {
+ window.clearInterval(timer);
+ }
+ }, 250);
+ return () => window.clearInterval(timer);
+ }, [requestedSection, m, id]);
 
  const ingMeta = useMemo(
  () => (m ? ACTIVE_INGREDIENTS.find((a) => a.id === m.id) : undefined),
