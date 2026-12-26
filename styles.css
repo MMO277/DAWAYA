@@ -8342,3 +8342,143 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; flex: n
 button[aria-label^="إغلاق"], button[aria-label^="Close"] {
   min-width: 44px; min-height: 44px;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   DAWAYA — MEDICINE GRID: TWO SIDE BY SIDE + LONG-PRESS ANCHORED MENU
+   Approved 2026-12-26: two medicines per row on phones, and a small
+   menu stuck to the card itself on long-press (never a bottom sheet).
+   ══════════════════════════════════════════════════════════════════════════ */
+.dawaya-longpress-hint { flex-basis: 100%; }
+.dawaya-med-card-v3 {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+.dawaya-med-card-pressing { transform: scale(0.97) !important; }
+.dawaya-med-card-quick-open {
+  outline: 3px solid #0b7a55;
+  outline-offset: 2px;
+  z-index: 2;
+}
+.dawaya-quick-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(6, 46, 33, 0.28);
+}
+.dawaya-quick-menu {
+  position: fixed;
+  z-index: 10001;
+  width: 216px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #12352a;
+  box-shadow: 0 14px 40px rgba(6, 46, 33, 0.28);
+  animation: dawaya-quick-pop 0.18s ease;
+}
+@keyframes dawaya-quick-pop {
+  from { transform: scale(0.92); opacity: 0; }
+}
+.dawaya-quick-menu::before {
+  content: "";
+  position: absolute;
+  left: var(--dawaya-quick-arrow-x, 50%);
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 3px;
+}
+.dawaya-quick-menu-below::before { top: -7px; }
+.dawaya-quick-menu-above::before { bottom: -7px; }
+.dawaya-quick-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: 11px;
+  padding: 10px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-align: start;
+}
+.dawaya-quick-menu button:hover,
+.dawaya-quick-menu button:active { background: #e7f6ee; }
+.dawaya-quick-menu button:focus-visible {
+  outline: 3px solid #0b7a55;
+  outline-offset: 1px;
+}
+.dawaya-quick-menu button svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: #0b7a55;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-theme="dark"] .dawaya-quick-menu {
+  background: #0d1f38;
+  color: #f8fafc;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+}
+[data-theme="dark"] .dawaya-quick-menu button:hover,
+[data-theme="dark"] .dawaya-quick-menu button:active { background: rgba(16, 185, 129, 0.18); }
+[data-theme="dark"] .dawaya-quick-menu button svg { stroke: #34d399; }
+
+@media (max-width: 640px) {
+  .grid.dawaya-med-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .dawaya-med-grid-two .dawaya-med-card-v3 {
+    padding: 12px !important;
+    border-radius: 18px !important;
+    gap: 8px !important;
+    contain-intrinsic-size: auto 300px;
+  }
+  .dawaya-med-grid-two .dawaya-med-card-v3-top-actions { gap: 5px !important; }
+  .dawaya-med-grid-two .dawaya-med-icon-btn {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .dawaya-med-grid-two .dawaya-med-card-v3-body {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+  .dawaya-med-grid-two .dawaya-med-card-v3-body > :first-child {
+    align-self: center;
+  }
+  .dawaya-med-grid-two .dawaya-med-card-v3-title {
+    font-size: 0.95rem !important;
+    line-height: 1.3 !important;
+  }
+  .dawaya-med-grid-two .dawaya-med-card-v3-ing {
+    font-size: 0.74rem !important;
+    line-height: 1.4 !important;
+  }
+  .dawaya-med-grid-two .dawaya-med-price-pill {
+    font-size: 0.82rem !important;
+    padding: 4px 10px !important;
+  }
+  .dawaya-med-grid-two .dawaya-med-safety-strip {
+    font-size: 0.7rem !important;
+    padding: 7px 8px !important;
+    border-radius: 11px !important;
+  }
+}
+@media (max-width: 380px) {
+  .grid.dawaya-med-grid-two { gap: 8px !important; }
+  .dawaya-med-grid-two .dawaya-med-card-v3 { padding: 10px !important; }
+  .dawaya-med-grid-two .dawaya-med-card-v3-title { font-size: 0.88rem !important; }
+}
