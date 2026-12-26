@@ -288,3 +288,14 @@ test('courier full return, duplicate noop, over-return and unavailable rejected'
     reason: 'x', lines: [{ index: 0, returnedQty: 1 }], now,
   }), (e) => e.code === 'INVALID_TRANSITION');
 });
+
+test('admin archive/trial-end on either registry blocks new orders', () => {
+  assert.equal(approvedPharmacyOf(approvedCommerce, { verificationStatus: 'verified', partnershipStatus: 'archived', publicationStatus: 'published' }).approved, false);
+  assert.equal(approvedPharmacyOf({ ...approvedCommerce, partnershipStatus: 'trial_ended' }, { verificationStatus: 'verified', partnershipStatus: 'active', publicationStatus: 'published' }).approved, false);
+  assert.equal(approvedPharmacyOf({ ...approvedCommerce, partnershipStatus: 'inactive' }, { verificationStatus: 'verified', partnershipStatus: 'active', publicationStatus: 'published' }).approved, false);
+});
+
+test('hidden/archived publication on either registry blocks new orders', () => {
+  assert.equal(approvedPharmacyOf(approvedCommerce, { verificationStatus: 'verified', partnershipStatus: 'active', publicationStatus: 'hidden' }).approved, false);
+  assert.equal(approvedPharmacyOf({ ...approvedCommerce, publicationStatus: 'archived' }, { verificationStatus: 'verified', partnershipStatus: 'active', publicationStatus: 'published' }).approved, false);
+});

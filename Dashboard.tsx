@@ -4,6 +4,7 @@ import { dawayaConfirm, dawayaAlert } from './DawayaDialogHost';
 import { SubscriptionAndPlansPanel } from './SubscriptionAndPlansPanel';
 import { saveVisibilityConfig, useWhoCampaignAndVisibility, WHO_HEALTH_CAMPAIGNS } from './whoHealthCampaigns';
 import PartnerManagementCenter from './PartnerManagementCenter';
+import AdminPharmacyFollowup from './AdminPharmacyFollowup';
 import DawayaAdminControlCenter from './DawayaAdminControlCenter';
 import { useMemo, FormEvent, useEffect, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
@@ -587,6 +588,7 @@ type AdminTab =
  | 'campaigns_themes'
  | 'subscriptions_plans'
  | 'partners'
+ | 'pharmacy_followup'
  | 'pharmacy_portal'
  | 'users'
  | 'content_articles'
@@ -833,6 +835,7 @@ export default function Dashboard() {
  label: tr(lang, 'الصيدليات والشركاء', 'Pharmacies & Partners'),
  icon: 'hospital',
  tabs: [
+ ...(isSuperOrAdmin ? [{ id: 'pharmacy_followup' as AdminTab, label: tr(lang, 'متابعة وتحكم الصيدليات', 'Pharmacy Follow-up & Control') }] : []),
  { id: 'partners', label: tr(lang, 'إدارة الشركاء والتوثيق', 'Partners & Verification') },
  ...(isSuperOrAdmin ? [{ id: 'commerce_control'as AdminTab, label: tr(lang, 'التحكم التجاري والميزات', 'Commerce & Features') }] : []),
  { id: 'pharmacy_portal', label: tr(lang, 'بوابة صاحب الصيدلية', 'Pharmacy Owner Portal') },
@@ -975,6 +978,7 @@ export default function Dashboard() {
  )}
 
  {/* Section 3: Pharmacies & Partners */}
+ {tab === 'pharmacy_followup'&& isSuperOrAdmin && <AdminPharmacyFollowup />}
  {tab === 'partners'&& <PartnerManagementCenter adminUid={user.uid} adminRole={role} />}
  {tab === 'commerce_control'&& isSuperOrAdmin && <DawayaAdminControlCenter />}
  {tab === 'pharmacy_portal'&& (

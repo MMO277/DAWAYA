@@ -147,8 +147,10 @@ export function approvedPharmacyOf(commerce, partner) {
   // on the other: a suspended pharmacy must not keep taking orders
   // through its stale partner listing.
   const suspended = [c, p].some((d) => d && (
-    ['suspended', 'rejected', 'temporarily_suspended', 'hidden'].includes(String(d.partnershipStatus || ''))
-    || ['temporarily_suspended', 'hidden'].includes(String(d.visibilityStatus || ''))
+    ['suspended', 'rejected', 'temporarily_suspended', 'hidden', 'inactive', 'archived', 'expired', 'trial_ended'].includes(String(d.partnershipStatus || ''))
+    || ['temporarily_suspended', 'hidden', 'archived'].includes(String(d.visibilityStatus || ''))
+    || ['hidden', 'archived'].includes(String(d.publicationStatus || ''))
+    || ['suspended', 'archived', 'trial_ended', 'rejected'].includes(String(d.status || ''))
     || String(d.operatingStatus || '') === 'closed'));
   const commerceApproved = Boolean(c)
     && String(c.verificationStatus || '') === 'verified'
