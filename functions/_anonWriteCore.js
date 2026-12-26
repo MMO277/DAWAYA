@@ -77,11 +77,12 @@ export function validateAnonWrite(body, now = Date.now()) {
     if (!['ar', 'en'].includes(body.lang)) throw invalid('اللغة غير صالحة.');
     if (!isMap(body.answers) || Object.keys(body.answers).length > 100)
       throw invalid('الإجابات غير صالحة.');
-    const answers = {};
-    for (const [k, v] of Object.entries(body.answers)) {
-      if (!/^[0-9]{1,3}$/.test(k)) throw invalid('الإجابات غير صالحة.');
-      answers[k] = boundedNumber(v, 0, 100, 'إجابة');
-    }
+    const answers = Object.fromEntries(
+      Object.entries(body.answers).map(([k, v]) => {
+        if (!/^[0-9]{1,3}$/.test(k)) throw invalid('الإجابات غير صالحة.');
+        return [k, boundedNumber(v, 0, 100, 'إجابة')];
+      }),
+    );
     return {
       bucket: 'survey', collection: 'surveyResponses',
       fields: { createdMs: now, name, age, phase, answers, lang: body.lang },
