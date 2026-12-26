@@ -41,7 +41,7 @@ jobs:
         with:
           node-version: 20
 
-      - name: Write Hybrid OTA + Offline Bundled Capacitor Config
+      - name: Write Single-Origin Live + Last-Saved-Offline Capacitor Config
         run: |
           cat << 'EOF' > capacitor.config.ts
           const config = {
@@ -50,6 +50,7 @@ jobs:
             webDir: 'dist',
             bundledWebRuntime: false,
             server: {
+              url: 'https://dawaya.online',
               androidScheme: 'https',
               cleartext: false,
               allowNavigation: [
@@ -168,7 +169,7 @@ jobs:
           VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
 
-      - name: Initialize Capacitor Android (Bundles Offline Copy + Enables Live OTA)
+      - name: Initialize Capacitor Android (Live Origin + Bundled First-Run Emergency Shell)
         run: |
           rm -rf android
           npx cap add android
@@ -1374,12 +1375,20 @@ jobs:
 
           public class MainActivity extends BridgeActivity {
               private static final String LIVE_OTA_URL = "https://dawaya.online/";
-              private static final String LOCAL_OFFLINE_URL = "https://localhost";
+              // Bundled copy: FIRST-INSTALL emergency only (device never
+              // opened the app online, so no saved shell exists yet). It is
+              // a different origin, so it must never be the offline home of
+              // a customer who has opened the app online — offline they stay
+              // on dawaya.online and the service worker serves the last
+              // version they opened, with the same login session.
+              private static final String FIRST_RUN_OFFLINE_URL = "https://localhost";
+              private static final String SAME_ORIGIN_OFFLINE_URL = "https://dawaya.online/offline";
               private static final String CLEAN_CHROME_UA =
                   "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36";
               private boolean isWebViewConfigured = false;
               private boolean liveFallbackDone = false;
               private boolean liveReloadDone = false;
+              private boolean networkCallbackRegistered = false;
               private TextToSpeech nativeTts = null;
               private DawayaBiometricLock biometricLock = null;
 
@@ -1393,6 +1402,82 @@ jobs:
                       return false;
                   }
               }
+
+              // True once the live origin has rendered the app on this
+              // device: from then on a saved shell exists there and offline
+              // must stay on that origin (same session), never localhost.
+              private boolean hasOpenedLiveOk() {
+                  try {
+                      return getSharedPreferences("dawaya_apk", Context.MODE_PRIVATE)
+                          .getBoolean("live_opened_ok", false);
+                  } catch (Throwable t) { return false; }
+              }
+
+              private void markLiveOpenedOk() {
+                  try {
+                      getSharedPreferences("dawaya_apk", Context.MODE_PRIVATE)
+                          .edit().putBoolean("live_opened_ok", true).apply();
+                  } catch (Throwable ignored) {}
+              }
+
+              // WebView navigation allowlist: only these exact hosts may
+              // load inside the app (where the native bridge lives). Every
+              // other http/https link opens in the external browser.
+              private boolean isAllowedInAppHost(String host) {
+                  if (host == null) return false;
+                  String h = host.toLowerCase(Locale.ROOT);
+                  return h.equals("dawaya.online")
+                      || h.equals("www.dawaya.online")
+                      || h.equals("dawaya.pages.dev")
+                      || h.equals("dawaya-343f8.firebaseapp.com")
+                      || h.equals("accounts.google.com")
+                      || h.equals("apis.google.com")
+                      || h.equals("localhost");
+              }
+
+              private boolean openExternalUrl(String url) {
+                  try {
+                      Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                      intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                      startActivity(intent);
+                      return true;
+                  } catch (Throwable ignored) { return true; }
+              }
+
+              // Returns true when the navigation was handled outside the
+              // WebView (external browser / other app) and must not load here.
+              private boolean handleOutsideNavigation(String url) {
+                  if (url == null) return false;
+                  try {
+                      Uri uri = Uri.parse(url);
+                      String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
+                      if (scheme.equals("http") || scheme.equals("https")) {
+                          if (isAllowedInAppHost(uri.getHost())) return false;
+                          return openExternalUrl(url);
+                      }
+                      if (scheme.equals("tel") || scheme.equals("mailto")
+                              || scheme.equals("sms") || scheme.equals("smsto")
+                              || scheme.equals("geo") || scheme.equals("whatsapp")) {
+                          return openExternalUrl(url);
+                      }
+                      if (scheme.equals("intent")) {
+                          // Only package-targeted browsable intents; never an
+                          // arbitrary component chosen by web content.
+                          Intent intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);
+                          if (intent.getPackage() == null) return true;
+                          intent.setComponent(null);
+                          intent.setSelector(null);
+                          intent.addCategory(Intent.CATEGORY_BROWSABLE);
+                          intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                          try { startActivity(intent); } catch (Throwable ignored) {}
+                          return true;
+                      }
+                      // about:/data:/blob:/javascript: and unknown schemes
+                      // never navigate the app WebView.
+                      return !(scheme.equals("about") || scheme.equals("data") || scheme.equals("blob"));
+                  } catch (Throwable ignored) { return true; }
+              }
+
 
               private static final String DAWAYA_WEB_CLIENT_ID = "587128607410-u13fth2scjgs4tbce5eh03ehm72g71n7.apps.googleusercontent.com";
 
@@ -1559,7 +1644,7 @@ jobs:
                   try {
                       setIntent(intent);
                       String path = pendingDeepLinkPath();
-                      if (path != null && isDeviceOnline()
+                      if (path != null
                           && this.bridge != null && this.bridge.getWebView() != null) {
                           // Hash routing inside the APK shell (see main.tsx).
                           this.bridge.getWebView().loadUrl(LIVE_OTA_URL + "#" + path);
@@ -1912,15 +1997,15 @@ jobs:
                       final WebView webView = this.bridge.getWebView();
                       // Never white: navy like the splash while loading/failing.
                       try { webView.setBackgroundColor(0xFF101E36); } catch (Throwable ignored) {}
-                      // One-time HTTP-cache purge on upgrade (keeps login/
-                      // localStorage): stale cache retained from the old
-                      // install is a known blank-page mode.
+                      // Record the upgrade WITHOUT clearing caches: the
+                      // saved last-opened shell, medicine DB and login
+                      // session on dawaya.online are exactly what offline
+                      // must keep. (The 3.3.5 one-time purge already ran
+                      // for the old blank-page mode.)
                       try {
                           android.content.SharedPreferences prefs =
                               getSharedPreferences("dawaya_apk", Context.MODE_PRIVATE);
-                          int seenVersion = prefs.getInt("version_code", 0);
-                          if (seenVersion != 30306) {
-                              webView.clearCache(true);
+                          if (prefs.getInt("version_code", 0) != 30306) {
                               prefs.edit().putInt("version_code", 30306).apply();
                           }
                       } catch (Throwable ignored) {}
@@ -1954,59 +2039,85 @@ jobs:
                       cookieManager.setAcceptCookie(true);
                       cookieManager.setAcceptThirdPartyCookies(webView, true);
 
-                      // White-page fix (3.3.6): subclass Capacitor's own
-                      // BridgeWebViewClient instead of replacing it (3.3.4
-                      // replaced it, losing bridge lifecycle/navigation
-                      // handling and allowNavigation enforcement), and never
-                      // leave the user on a blank page: main-frame network,
-                      // HTTP or SSL failure on the live site, or a live page
-                      // that finishes loading but never renders, falls back
-                      // to the bundled offline copy exactly once.
+                      // Single-origin offline (3.3.6): subclass Capacitor's
+                      // own BridgeWebViewClient (replacing it loses bridge
+                      // lifecycle + allowNavigation enforcement). The app
+                      // always lives on https://dawaya.online: online the
+                      // latest live version, offline the service worker
+                      // serves the last version opened online with the same
+                      // login. A main-frame failure therefore stays on that
+                      // origin (same-origin offline page) once the live app
+                      // has rendered here; the bundled localhost copy is
+                      // only for a first install that never opened online.
                       final java.util.concurrent.atomic.AtomicBoolean fallbackGuard =
                           new java.util.concurrent.atomic.AtomicBoolean(false);
-                      final Runnable fallbackToBundled = () -> {
+                      final Runnable fallbackOffline = () -> {
                           if (!fallbackGuard.compareAndSet(false, true)) return;
                           liveFallbackDone = true;
                           try {
+                              String cur = webView.getUrl();
+                              if (cur != null && cur.startsWith(SAME_ORIGIN_OFFLINE_URL)) return;
                               webView.stopLoading();
                               webView.getSettings().setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
-                              webView.loadUrl(LOCAL_OFFLINE_URL);
+                              webView.loadUrl(hasOpenedLiveOk()
+                                  ? SAME_ORIGIN_OFFLINE_URL : FIRST_RUN_OFFLINE_URL);
                           } catch (Throwable ignored) {}
                       };
+                      // Net returns while sitting on an offline fallback:
+                      // go straight back to the live origin, no restart and
+                      // no re-login. (On the saved shell itself the page's
+                      // own online handler refreshes worker + live data.)
+                      if (!networkCallbackRegistered) {
+                          networkCallbackRegistered = true;
+                          try {
+                              ConnectivityManager cm = (ConnectivityManager)
+                                  getSystemService(Context.CONNECTIVITY_SERVICE);
+                              if (cm != null && Build.VERSION.SDK_INT >= 24) {
+                                  cm.registerDefaultNetworkCallback(
+                                      new ConnectivityManager.NetworkCallback() {
+                                          @Override
+                                          public void onAvailable(android.net.Network network) {
+                                              runOnUiThread(() -> {
+                                                  try {
+                                                      String cur = webView.getUrl();
+                                                      boolean onFallback = cur != null
+                                                          && (cur.startsWith(FIRST_RUN_OFFLINE_URL)
+                                                              || cur.startsWith(SAME_ORIGIN_OFFLINE_URL));
+                                                      if (onFallback) {
+                                                          fallbackGuard.set(false);
+                                                          liveFallbackDone = false;
+                                                          liveReloadDone = false;
+                                                          webView.getSettings().setCacheMode(
+                                                              WebSettings.LOAD_DEFAULT);
+                                                          webView.loadUrl(LIVE_OTA_URL);
+                                                      }
+                                                  } catch (Throwable ignored) {}
+                                              });
+                                          }
+                                      });
+                              }
+                          } catch (Throwable ignored) {}
+                      }
                       webView.setWebViewClient(new BridgeWebViewClient(this.bridge) {
                           private boolean isLiveMainFrame(WebResourceRequest request) {
                               try {
                                   if (request == null || !request.isForMainFrame() || request.getUrl() == null) return false;
                                   String u = request.getUrl().toString();
-                                  return u.startsWith(LIVE_OTA_URL) || u.startsWith("https://www.dawaya.online/");
+                                  return (u.startsWith(LIVE_OTA_URL) || u.startsWith("https://www.dawaya.online/"))
+                                      && !u.startsWith(SAME_ORIGIN_OFFLINE_URL);
                               } catch (Throwable t) { return false; }
-                          }
-                          private boolean handleCustomSchemeUrl(String url) {
-                              if (url == null) return false;
-                              if (url.startsWith("http://") || url.startsWith("https://")) return false;
-                              try {
-                                  Intent intent;
-                                  if (url.startsWith("intent:")) {
-                                      intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);
-                                  } else {
-                                      intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                                  }
-                                  intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                  startActivity(intent);
-                                  return true;
-                              } catch (Throwable ignored) { return true; }
                           }
                           @Override
                           public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                               if (request != null && request.getUrl() != null
-                                      && handleCustomSchemeUrl(request.getUrl().toString())) {
+                                      && handleOutsideNavigation(request.getUrl().toString())) {
                                   return true;
                               }
                               return super.shouldOverrideUrlLoading(view, request);
                           }
                           @Override
                           public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                              if (handleCustomSchemeUrl(url)) return true;
+                              if (handleOutsideNavigation(url)) return true;
                               return super.shouldOverrideUrlLoading(view, url);
                           }
                           @Override
@@ -2017,29 +2128,38 @@ jobs:
                           public void onPageFinished(WebView view, String url) {
                               super.onPageFinished(view, url);
                               // Render watchdog: a finished live page with no
-                              // app root content is the white page the owner
-                              // saw. Give React a few seconds, reload once
-                              // bypassing cache, then fall back to bundled.
+                              // app root is a blank page. Reload once without
+                              // HTTP cache (never clearing the saved shell /
+                              // session caches), then same-origin offline.
                               try {
                                   if (url == null || !(url.startsWith(LIVE_OTA_URL)
-                                          || url.startsWith("https://www.dawaya.online/"))) return;
+                                          || url.startsWith("https://www.dawaya.online/"))
+                                          || url.startsWith(SAME_ORIGIN_OFFLINE_URL)) return;
                                   view.postDelayed(() -> {
                                       try {
                                           String cur = view.getUrl();
                                           if (cur == null || !(cur.startsWith(LIVE_OTA_URL)
-                                                  || cur.startsWith("https://www.dawaya.online/"))) return;
+                                                  || cur.startsWith("https://www.dawaya.online/"))
+                                                  || cur.startsWith(SAME_ORIGIN_OFFLINE_URL)) return;
                                           view.evaluateJavascript(
                                               "(function(){return document.querySelector('.app') ? 'ok' : 'blank';})()",
                                               value -> {
                                                   try {
-                                                      if (value != null && value.contains("ok")) return;
+                                                      if (value != null && value.contains("ok")) {
+                                                          markLiveOpenedOk();
+                                                          return;
+                                                      }
+                                                      // Offline on the saved shell is
+                                                      // not a failure: if there is no
+                                                      // network, stay on this origin
+                                                      // and let the worker/app render.
+                                                      if (!isDeviceOnline() && hasOpenedLiveOk()) return;
                                                       if (!liveReloadDone) {
                                                           liveReloadDone = true;
-                                                          view.clearCache(true);
                                                           view.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
                                                           view.loadUrl(LIVE_OTA_URL);
                                                       } else {
-                                                          fallbackToBundled.run();
+                                                          fallbackOffline.run();
                                                       }
                                                   } catch (Throwable ignored) {}
                                               });
@@ -2049,7 +2169,7 @@ jobs:
                           }
                           @Override
                           public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                              if (isLiveMainFrame(request)) { fallbackToBundled.run(); return; }
+                              if (isLiveMainFrame(request)) { fallbackOffline.run(); return; }
                               Log.e("DAWAYA-WebView", "error " + (request != null ? request.getUrl() : null));
                               super.onReceivedError(view, request, error);
                           }
@@ -2057,8 +2177,8 @@ jobs:
                           public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse errorResponse) {
                               try {
                                   int code = errorResponse != null ? errorResponse.getStatusCode() : 0;
-                                  if (isLiveMainFrame(request) && code >= 400) {
-                                      fallbackToBundled.run(); return;
+                                  if (isLiveMainFrame(request) && code >= 500) {
+                                      fallbackOffline.run(); return;
                                   }
                               } catch (Throwable ignored) {}
                               Log.e("DAWAYA-WebView", "http " + (errorResponse != null ? errorResponse.getStatusCode() : 0)
@@ -2067,47 +2187,59 @@ jobs:
                           }
                           @Override
                           public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
-                              // Never proceed past a bad certificate; show the
-                              // bundled copy instead of a blank page.
+                              // Never proceed past a bad certificate.
                               try { if (handler != null) handler.cancel(); } catch (Throwable ignored) {}
-                              fallbackToBundled.run();
+                              fallbackOffline.run();
                           }
                           @Override
                           public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
-                              fallbackToBundled.run();
+                              // Renderer died: reload the same live origin;
+                              // offline the worker serves the saved shell.
+                              try {
+                                  fallbackGuard.set(false);
+                                  view.loadUrl(LIVE_OTA_URL);
+                              } catch (Throwable ignored) { fallbackOffline.run(); }
                               return true;
                           }
                       });
 
                       DawayaMessagingService.ensureChannel(getApplicationContext());
-                      // Load live site; watchdog: if nothing commits visible
-                      // within 12s (stall / blank challenge), fall back to
-                      // the bundled copy instead of hanging white.
-                      if (isDeviceOnline()) {
-                          settings.setCacheMode(WebSettings.LOAD_DEFAULT);
-                          String deepLink = pendingDeepLinkPath();
-                          webView.loadUrl(deepLink != null ? LIVE_OTA_URL + "#" + deepLink : LIVE_OTA_URL);
-                          webView.postDelayed(() -> {
-                              try {
-                                  String cur = webView.getUrl();
-                                  if (!liveFallbackDone && cur != null
-                                          && (cur.startsWith(LIVE_OTA_URL)
-                                              || cur.startsWith("https://www.dawaya.online/"))) {
-                                      webView.evaluateJavascript(
-                                          "(function(){return document.querySelector('.app') ? 'ok' : 'blank';})()",
-                                          value -> {
-                                              if (value == null || !value.contains("ok")) {
-                                                  Log.e("DAWAYA-WebView", "watchdog blank live page");
-                                                  fallbackToBundled.run();
-                                              }
-                                          });
-                                  }
-                              } catch (Throwable ignored) {}
-                          }, 12000);
-                      } else {
-                          settings.setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
-                          webView.loadUrl(LOCAL_OFFLINE_URL);
-                      }
+                      // Always load the live origin, online or offline:
+                      // online it is the latest version, offline the
+                      // service worker serves the last version opened
+                      // online (same login + medicine DB). Watchdog: if
+                      // nothing renders within 12s and this device has
+                      // never opened live successfully, use the bundled
+                      // first-install shell instead of hanging blank.
+                      settings.setCacheMode(isDeviceOnline()
+                          ? WebSettings.LOAD_DEFAULT
+                          : WebSettings.LOAD_CACHE_ELSE_NETWORK);
+                      String deepLink = pendingDeepLinkPath();
+                      webView.loadUrl(deepLink != null ? LIVE_OTA_URL + "#" + deepLink : LIVE_OTA_URL);
+                      webView.postDelayed(() -> {
+                          try {
+                              String cur = webView.getUrl();
+                              if (!liveFallbackDone && cur != null
+                                      && (cur.startsWith(LIVE_OTA_URL)
+                                          || cur.startsWith("https://www.dawaya.online/"))
+                                      && !cur.startsWith(SAME_ORIGIN_OFFLINE_URL)) {
+                                  webView.evaluateJavascript(
+                                      "(function(){return document.querySelector('.app') ? 'ok' : 'blank';})()",
+                                      value -> {
+                                          if (value != null && value.contains("ok")) {
+                                              markLiveOpenedOk();
+                                          } else if (!hasOpenedLiveOk()) {
+                                              Log.e("DAWAYA-WebView", "watchdog blank live page");
+                                              fallbackOffline.run();
+                                          }
+                                          // Opened live before + blank now:
+                                          // stay on this origin; the saved
+                                          // shell / online handler recovers
+                                          // without losing the session.
+                                      });
+                              }
+                          } catch (Throwable ignored) {}
+                      }, 12000);
                       isWebViewConfigured = true;
                       final WebChromeClient defaultClient =
                           (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) ? webView.getWebChromeClient() : null;
@@ -2129,14 +2261,30 @@ jobs:
                           public void onPermissionRequest(final PermissionRequest request) {
                               runOnUiThread(() -> {
                                   try {
-                                      requestMicAndCameraPermissionsIfNeeded();
-                                      request.grant(request.getResources());
-                                  } catch (Throwable t) {
-                                      if (defaultClient != null) {
-                                          defaultClient.onPermissionRequest(request);
-                                      } else {
-                                          super.onPermissionRequest(request);
+                                      // Only our own origin, only camera/mic
+                                      // (Rx scan + voice). Never grant every
+                                      // resource to any origin that asks.
+                                      String host = request.getOrigin() != null
+                                          ? request.getOrigin().getHost() : null;
+                                      boolean ownOrigin = "dawaya.online".equals(host)
+                                          || "www.dawaya.online".equals(host)
+                                          || "localhost".equals(host);
+                                      java.util.ArrayList<String> allowed =
+                                          new java.util.ArrayList<>();
+                                      for (String res : request.getResources()) {
+                                          if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(res)
+                                                  || PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(res)) {
+                                              allowed.add(res);
+                                          }
                                       }
+                                      if (!ownOrigin || allowed.isEmpty()) {
+                                          request.deny();
+                                          return;
+                                      }
+                                      requestMicAndCameraPermissionsIfNeeded();
+                                      request.grant(allowed.toArray(new String[0]));
+                                  } catch (Throwable t) {
+                                      try { request.deny(); } catch (Throwable ignored) {}
                                   }
                               });
                           }
@@ -2145,10 +2293,30 @@ jobs:
                           public void onGeolocationPermissionsShowPrompt(final String origin, final GeolocationPermissions.Callback callback) {
                               runOnUiThread(() -> {
                                   try {
-                                      requestLocationPermissionsIfNeeded();
-                                      callback.invoke(origin, true, false);
+                                      // Own origin only, and only when the
+                                      // Android location permission is
+                                      // actually granted; otherwise ask the
+                                      // system and deny this prompt (the
+                                      // page can retry after the user decides).
+                                      String host = null;
+                                      try { host = Uri.parse(origin).getHost(); } catch (Throwable ignored) {}
+                                      boolean ownOrigin = "dawaya.online".equals(host)
+                                          || "www.dawaya.online".equals(host)
+                                          || "localhost".equals(host);
+                                      boolean granted =
+                                          checkSelfPermission("android.permission.ACCESS_FINE_LOCATION")
+                                              == PackageManager.PERMISSION_GRANTED
+                                          || checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION")
+                                              == PackageManager.PERMISSION_GRANTED;
+                                      if (ownOrigin && granted) {
+                                          callback.invoke(origin, true, false);
+                                      } else {
+                                          if (ownOrigin) requestLocationPermissionsIfNeeded();
+                                          callback.invoke(origin, false, false);
+                                      }
                                   } catch (Throwable t) {
-                                      super.onGeolocationPermissionsShowPrompt(origin, callback);
+                                      try { callback.invoke(origin, false, false); }
+                                      catch (Throwable ignored) {}
                                   }
                               });
                           }
@@ -2176,12 +2344,13 @@ jobs:
                                   popupWebView.setWebViewClient(new WebViewClient() {
                                       @Override
                                       public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {
-                                          return false;
+                                          return request != null && request.getUrl() != null
+                                              && handleOutsideNavigation(request.getUrl().toString());
                                       }
 
                                       @Override
                                       public boolean shouldOverrideUrlLoading(WebView v, String url) {
-                                          return false;
+                                          return handleOutsideNavigation(url);
                                       }
                                   });
 
@@ -2363,6 +2532,6 @@ jobs:
               --repo "${{ github.repository }}" \
               --target "${{ github.sha }}" \
               --title "تطبيق دوايا | DAWAYA الرسمي للأندرويد (Official Android APK)" \
-              --notes "النسخة الرسمية الهجينة لتطبيق التوعية بالمضادات الحيوية (.APK): تسجيل جوجل بضغطة واحدة من حسابات الهاتف، وجولة تعريفية، ويفتح موقع dawaya.online الحي عند توفر الإنترنت فتصل تحديثات الموقع تلقائيًا، مع نسخة أوفلاين احتياطية داخل التطبيق." \
+              --notes "النسخة الرسمية الهجينة لتطبيق التوعية بالمضادات الحيوية (.APK): تسجيل جوجل بضغطة واحدة من حسابات الهاتف، وجولة تعريفية، ويفتح موقع dawaya.online الحي عند توفر الإنترنت فتصل تحديثات الموقع تلقائيًا، ومن غير نت بيفتح آخر نسخة فتحتها أونلاين بنفس تسجيل الدخول وبيانات الأدوية المحفوظة." \
               --latest
           fi
