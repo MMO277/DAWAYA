@@ -180,10 +180,10 @@ export default function Medicines() {
  const [sortBy, setSortBy] = useState<SortOption>('verified_first');
  const [page, setPage] = useState<number>(1);
  const [profileToast, setProfileToast] = useState<string>('');
- // Long-press quick actions: a small menu anchored to the card itself
- // (approved variant 4), never a bottom sheet. Normal tap still opens
- // the medicine page with everything inside it.
- const [quickMenu, setQuickMenu] = useState<{ item: DawayaCompactIndexItem; left: number; top: number; placement: 'below' | 'above'; arrowX: number } | null>(null);
+ // Long-press quick actions: the medicine itself appears large in the
+ // centre of the screen with its choices directly underneath it
+ // (owner request 2026-12-26). Normal tap still opens the medicine page.
+ const [quickMenu, setQuickMenu] = useState<{ item: DawayaCompactIndexItem } | null>(null);
  const [pressingId, setPressingId] = useState<string | null>(null);
  const longPressTimerRef = useRef<number | null>(null);
  const longPressStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -194,18 +194,10 @@ export default function Medicines() {
  longPressStartRef.current = null;
  setPressingId(null);
  };
- const openQuickMenu = (item: DawayaCompactIndexItem, cardEl: HTMLElement) => {
- const rect = cardEl.getBoundingClientRect();
- const menuW = 216;
- const menuH = commerceState.featureFlags.shoppingAndCartEnabled ? 292 : 244;
- const left = Math.min(Math.max(8, rect.left + rect.width / 2 - menuW / 2), Math.max(8, window.innerWidth - menuW - 8));
- const belowTop = rect.bottom + 10;
- const placement = belowTop + menuH <= window.innerHeight - 8 || rect.top < menuH + 18 ? 'below' : 'above';
- const top = placement === 'below' ? belowTop : Math.max(8, rect.top - menuH - 10);
- const arrowX = Math.min(Math.max(24, rect.left + rect.width / 2 - left), menuW - 24);
+ const openQuickMenu = (item: DawayaCompactIndexItem) => {
  suppressCardClickUntilRef.current = Date.now() + 700;
  setPressingId(null);
- setQuickMenu({ item, left, top, placement, arrowX });
+ setQuickMenu({ item });
  try { navigator.vibrate?.(25); } catch { /* vibration is optional */ }
  };
  const startLongPress = (item: DawayaCompactIndexItem, e: React.PointerEvent<HTMLDivElement>) => {
@@ -213,8 +205,7 @@ export default function Medicines() {
  clearLongPress();
  longPressStartRef.current = { x: e.clientX, y: e.clientY };
  setPressingId(item.i);
- const cardEl = e.currentTarget;
- longPressTimerRef.current = window.setTimeout(() => openQuickMenu(item, cardEl), 480);
+ longPressTimerRef.current = window.setTimeout(() => openQuickMenu(item), 480);
  };
  const moveLongPress = (e: React.PointerEvent<HTMLDivElement>) => {
  const start = longPressStartRef.current;
@@ -224,12 +215,11 @@ export default function Medicines() {
  if (!quickMenu) return;
  const close = () => setQuickMenu(null);
  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
- window.addEventListener('resize', close);
- window.addEventListener('scroll', close, true);
+ const previousOverflow = document.body.style.overflow;
+ document.body.style.overflow = 'hidden';
  document.addEventListener('keydown', onKey);
  return () => {
- window.removeEventListener('resize', close);
- window.removeEventListener('scroll', close, true);
+ document.body.style.overflow = previousOverflow;
  document.removeEventListener('keydown', onKey);
  };
  }, [quickMenu]);
@@ -1620,7 +1610,7 @@ export default function Medicines() {
  onPointerUp={clearLongPress}
  onPointerLeave={clearLongPress}
  onPointerCancel={clearLongPress}
- onContextMenu={(e) => { e.preventDefault(); openQuickMenu(item, e.currentTarget); }}
+ onContextMenu={(e) => { e.preventDefault(); openQuickMenu(item); }}
  onClick={(e) => {
  if (Date.now() < suppressCardClickUntilRef.current) return;
  // A link inside the card already navigates; navigating here too
@@ -1630,55 +1620,6 @@ export default function Medicines() {
  }}
  >
  <div>
- {/* Top Action Icons Row: Save to Profile + WhatsApp Share + Info Page */}
- <div className="dawaya-med-card-v3-top-actions"onClick={(e) => e.stopPropagation()}>
- <button
- type="button"
- className="dawaya-med-icon-btn"
- aria-label={isAr ? `حفظ ${item.a || item.n} في ملفي الصحي` : `Save ${item.n || item.a} to my health profile`}
- title={isAr ? 'حفظ الدواء في ملفي الصحي': 'Save to my health profile'}
- onClick={() => handleAddMedicineToProfile(item.i, item.a, item.n, item.s)}
- >
- <svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">
- <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
- </svg>
- </button>
-
- <a
- href={`https://wa.me/?text=${encodeURIComponent(
- isAr
- ? `دواء: ${item.a || item.n} (${item.n})\n المادة الفعالة: ${item.g || 'راجع النشرة'}\n السعر الاسترشادي المسجل: ${item.p ? item.p.toFixed(2) + 'ج.م': 'غير محدد'}\n التفاصيل والبدائل على منصة دوايا: https://dawaya.online/#/medicine/${item.i}`
- : `Medicine: ${item.n} (${item.a})\n Active Ingredient: ${item.g || 'See leaflet'}\n Indicative Recorded Price: ${item.p ? item.p.toFixed(2) + 'EGP': 'N/A'}\n Details & Generics on DAWAYA: https://dawaya.online/#/medicine/${item.i}`
- )}`}
- target="_blank"
- rel="noopener noreferrer"
- className="dawaya-med-icon-btn"
- aria-label={isAr ? `مشاركة ${item.a || item.n} وسعره عبر واتساب` : `Share ${item.n || item.a} on WhatsApp`}
- title={isAr ? 'مشاركة الدواء وسعره عبر واتساب': 'Share on WhatsApp'}
- >
- <svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">
- <circle cx="18"cy="5"r="3"/>
- <circle cx="6"cy="12"r="3"/>
- <circle cx="18"cy="19"r="3"/>
- <line x1="8.59"y1="13.51"x2="15.42"y2="17.49"/>
- <line x1="15.41"y1="6.51"x2="8.59"y2="10.49"/>
- </svg>
- </a>
-
- <Link
- to={`/medicine/${item.i}`}
- className="dawaya-med-icon-btn"
- aria-label={isAr ? `تفاصيل ${item.a || item.n} الكاملة والبدائل` : `Full details and alternatives for ${item.n || item.a}`}
- title={isAr ? 'تفاصيل الدواء الكاملة والبدائل': 'Full Medicine Details'}
- >
- <svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">
- <circle cx="12"cy="12"r="10"/>
- <line x1="12"y1="16"x2="12"y2="12"/>
- <line x1="12"y1="8"x2="12.01"y2="8"/>
- </svg>
- </Link>
- </div>
-
  {/* Main Body: Realistic 3D Packaging Thumb + Title + Active Ingredient + Price Pill */}
  <div className="dawaya-med-card-v3-body">
  <Realistic3DMedicineThumb form={item.f} size={68} medId={item.i} brandNameEn={item.n} brandNameAr={item.a} barcode={item.b} genericName={item.g} />
@@ -1845,11 +1786,35 @@ export default function Medicines() {
  <>
  <div className="dawaya-quick-menu-backdrop" onClick={() => setQuickMenu(null)} aria-hidden="true" />
  <div
- className={`dawaya-quick-menu dawaya-quick-menu-${quickMenu.placement}`}
- role="menu"
+ className="dawaya-quick-menu dawaya-quick-center"
+ role="dialog"
+ aria-modal="true"
  aria-label={isAr ? `اختصارات ${quickMenu.item.a || quickMenu.item.n}` : `Shortcuts for ${quickMenu.item.n || quickMenu.item.a}`}
- style={{ left: quickMenu.left, top: quickMenu.top, ['--dawaya-quick-arrow-x' as any]: `${quickMenu.arrowX}px` }}
  >
+ <button type="button" className="dawaya-quick-close" aria-label={isAr ? 'إغلاق' : 'Close'} onClick={() => setQuickMenu(null)}>×</button>
+ <div className="dawaya-quick-preview">
+ <Realistic3DMedicineThumb form={quickMenu.item.f} size={112} medId={quickMenu.item.i} brandNameEn={quickMenu.item.n} brandNameAr={quickMenu.item.a} barcode={quickMenu.item.b} genericName={quickMenu.item.g} />
+ <h3 className="dawaya-quick-preview-title">
+ {isAr ? quickMenu.item.a || quickMenu.item.n : quickMenu.item.n}
+ {quickMenu.item.a && quickMenu.item.n && (
+ <span dir="ltr"> ({quickMenu.item.n})</span>
+ )}
+ </h3>
+ {(quickMenu.item.g || quickMenu.item.s) && (
+ <p className="dawaya-quick-preview-ing">{[quickMenu.item.g, quickMenu.item.s].filter(Boolean).join(' • ')}</p>
+ )}
+ {(() => {
+ const pInfo = getApproximateBatchPriceInfo(quickMenu.item);
+ if (!pInfo.price) return null;
+ return (
+ <span className="dawaya-med-price-pill dawaya-quick-preview-price">
+ ~ {Number.isInteger(pInfo.price) ? pInfo.price : pInfo.price.toFixed(1)} {isAr ? 'ج.م' : 'EGP'}
+ {pInfo.minBatch && pInfo.maxBatch && pInfo.minBatch < pInfo.maxBatch ? ` (${isAr ? 'تشغيلات' : 'batches'}: ${pInfo.minBatch}–${pInfo.maxBatch})` : ''}
+ </span>
+ );
+ })()}
+ </div>
+ <div className="dawaya-quick-choices" role="menu">
  <button type="button" role="menuitem" onClick={() => { const id = quickMenu.item.i; setQuickMenu(null); navigate(`/medicine/${id}?section=alternatives`); }}>
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>
  <span>{isAr ? 'البدائل المتاحة' : 'Available alternatives'}</span>
@@ -1872,6 +1837,7 @@ export default function Medicines() {
  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/></svg>
  <span>{isAr ? 'مشاركة' : 'Share'}</span>
  </button>
+ </div>
  </div>
  </>,
  document.body

@@ -11,14 +11,22 @@ test('medicine grid is two side by side on phones', () => {
   assert.match(styles, /@media \(max-width: 640px\)[\s\S]*?\.grid\.dawaya-med-grid-two \{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
 });
 
-test('long press opens a small menu anchored to the card, not a bottom sheet', () => {
-  assert.match(medicines, /setTimeout\(\(\) => openQuickMenu\(item, cardEl\), 480\)/);
-  assert.match(medicines, /dawaya-quick-menu dawaya-quick-menu-\$\{quickMenu\.placement\}/);
-  assert.match(medicines, /getBoundingClientRect\(\)/);
-  assert.doesNotMatch(medicines, /bottom-sheet|dawaya-quick-sheet/);
-  assert.match(styles, /\.dawaya-quick-menu \{[^}]*position: fixed/);
-  assert.match(styles, /\.dawaya-quick-menu-below::before/);
-  assert.match(styles, /\.dawaya-quick-menu-above::before/);
+test('long press shows the medicine centred with choices underneath', () => {
+  assert.match(medicines, /setTimeout\(\(\) => openQuickMenu\(item\), 480\)/);
+  assert.match(medicines, /dawaya-quick-menu dawaya-quick-center/);
+  assert.match(medicines, /dawaya-quick-preview/);
+  assert.match(medicines, /dawaya-quick-choices/);
+  // preview (medicine) comes before the choices in the markup
+  assert.ok(medicines.indexOf('dawaya-quick-preview') < medicines.indexOf('dawaya-quick-choices'));
+  assert.doesNotMatch(medicines, /bottom-sheet|dawaya-quick-sheet|quickMenu\.placement|quickMenu\.arrowX/);
+  assert.match(styles, /\.dawaya-quick-center \{[\s\S]*?left: 50%;[\s\S]*?top: 50%;[\s\S]*?transform: translate\(-50%, -50%\)/);
+  assert.doesNotMatch(styles, /dawaya-quick-menu-below|dawaya-quick-menu-above/);
+});
+
+test('main medicine card has no share/info/save top icons', () => {
+  // only the commercial-registry card keeps its (different) top actions
+  assert.equal((medicines.match(/dawaya-med-card-v3-top-actions/g) || []).length, 1);
+  assert.doesNotMatch(medicines, /Top Action Icons Row/);
 });
 
 test('quick actions are real and cart stays behind its feature flag', () => {
