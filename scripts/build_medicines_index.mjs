@@ -44,10 +44,17 @@ function pageShell({ title, description, canonical, body, prev, next }) {
 <meta name="description" content="${escapeHtml(description)}" />
 <link rel="canonical" href="${canonical}" />
 <meta name="robots" content="index, follow" />
-<meta property="og:site_name" content="DAWAYA | دوايا" />
+<meta property="og:site_name" content="دوايا | DAWAYA" />
 <meta property="og:title" content="${escapeHtml(title)}" />
 <meta property="og:description" content="${escapeHtml(description)}" />
 <meta property="og:type" content="website" />
+<meta property="og:url" content="${canonical}" />
+<meta property="og:image" content="https://dawaya.online/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="${escapeHtml(title)}" />
+<meta name="twitter:description" content="${escapeHtml(description)}" />
+<meta name="twitter:image" content="https://dawaya.online/og-image.png" />
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, url: canonical, inLanguage: 'ar-EG', isPartOf: { '@type': 'WebSite', name: 'دوايا | DAWAYA', url: 'https://dawaya.online/' } })}</script>
 <style>
   body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;margin:0;background:#f8fafc;color:#0f172a;line-height:1.7}
   .wrap{max-width:920px;margin:0 auto;padding:24px 18px 64px}

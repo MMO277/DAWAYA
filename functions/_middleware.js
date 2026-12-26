@@ -20,6 +20,17 @@ export async function onRequest(context) {
   const { request, next } = context;
   const url = new URL(request.url);
 
+  const method0 = request.method.toUpperCase();
+  if ((method0 === 'GET' || method0 === 'HEAD')
+      && url.pathname.length > 1
+      && url.pathname.endsWith('/')
+      && !url.pathname.startsWith('/seo/')
+      && !url.pathname.startsWith('/api/')
+      && !url.pathname.slice(0, -1).split('/').pop().includes('.')) {
+    const target = url.hostname === OLD_HOST ? NEW_ORIGIN : url.origin;
+    return withSecurityHeaders(Response.redirect(`${target}${url.pathname.slice(0, -1)}${url.search}`, 301));
+  }
+
   if (url.hostname !== OLD_HOST) return withSecurityHeaders(await next());
 
   const method = request.method.toUpperCase();
