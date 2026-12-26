@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { dawayaConfirm } from './DawayaDialogHost';
+import SmartChoiceSelect from './SmartChoiceSelect';
 import {
   AccountRoleSummary,
   AccountRolesError,
@@ -299,42 +300,41 @@ export default function AccountRolesAdmin({ dark = false }: { dark?: boolean }) 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(210px,1fr))', gap: 10 }}>
           <label style={{ display: 'grid', gap: 5, fontWeight: 800, fontSize: '0.82rem' }}>
             الدور
-            <select value={role} onChange={(e) => setRole(e.target.value as AssignableRole)} style={inputStyle}>
-              {ROLE_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>{option.label}</option>
-              ))}
-            </select>
+            <SmartChoiceSelect value={role} onChange={(v) => setRole(v as AssignableRole)}
+              modalTitle="اختر الدور" options={ROLE_OPTIONS} />
           </label>
 
           {['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'employee', 'courier'].includes(role) && (
             <label style={{ display: 'grid', gap: 5, fontWeight: 800, fontSize: '0.82rem' }}>
               الصيدلية
-              <select value={pharmacyId} onChange={(e) => setPharmacyId(e.target.value)} style={inputStyle}>
-                <option value="">— اختر الصيدلية —</option>
-                {(data?.pharmacies || []).map((pharmacy) => (
-                  <option key={pharmacy.id} value={pharmacy.id}>
-                    {pharmacy.name || 'صيدلية'}{pharmacy.city ? ` (${pharmacy.city})` : ''}
-                  </option>
-                ))}
-                {role === 'pharmacy_owner' && (
-                  <option value="__new__">+ إنشاء صيدلية جديدة وربط صاحبها</option>
-                )}
-              </select>
+              <SmartChoiceSelect value={pharmacyId} onChange={setPharmacyId}
+                modalTitle="اختر الصيدلية" placeholder="— اختر الصيدلية —"
+                options={[
+                  { value: '', label: '— اختر الصيدلية —' },
+                  ...(data?.pharmacies || []).map((pharmacy) => ({
+                    value: pharmacy.id,
+                    label: `${pharmacy.name || 'صيدلية'}${pharmacy.city ? ` (${pharmacy.city})` : ''}`,
+                  })),
+                  ...(role === 'pharmacy_owner'
+                    ? [{ value: '__new__', label: '+ إنشاء صيدلية جديدة وربط صاحبها' }]
+                    : []),
+                ]} />
             </label>
           )}
 
           {role === 'warehouse_owner' && (
             <label style={{ display: 'grid', gap: 5, fontWeight: 800, fontSize: '0.82rem' }}>
               المخزن
-              <select value={warehouseId} onChange={(e) => setWarehouseId(e.target.value)} style={inputStyle}>
-                <option value="">— اختر المخزن —</option>
-                {(data?.warehouses || []).map((warehouse) => (
-                  <option key={warehouse.id} value={warehouse.id}>
-                    {warehouse.name || 'مخزن'}{warehouse.city ? ` (${warehouse.city})` : ''}
-                  </option>
-                ))}
-                <option value="__new__">+ إنشاء مخزن جديد وربط صاحبه</option>
-              </select>
+              <SmartChoiceSelect value={warehouseId} onChange={setWarehouseId}
+                modalTitle="اختر المخزن" placeholder="— اختر المخزن —"
+                options={[
+                  { value: '', label: '— اختر المخزن —' },
+                  ...(data?.warehouses || []).map((warehouse) => ({
+                    value: warehouse.id,
+                    label: `${warehouse.name || 'مخزن'}${warehouse.city ? ` (${warehouse.city})` : ''}`,
+                  })),
+                  { value: '__new__', label: '+ إنشاء مخزن جديد وربط صاحبه' },
+                ]} />
             </label>
           )}
         </div>
@@ -407,18 +407,20 @@ export default function AccountRolesAdmin({ dark = false }: { dark?: boolean }) 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(190px,1fr))', gap: 10 }}>
           <input value={search} onChange={(e) => setSearch(e.target.value)}
             placeholder="بحث بالاسم أو الكود أو الإيميل أو المكان" style={inputStyle} />
-          <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} style={inputStyle}>
-            <option value="all">كل الأدوار</option>
-            {Object.entries(ROLE_LABELS).map(([value, label]) => (
-              <option key={value} value={value}>{label}</option>
-            ))}
-          </select>
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={inputStyle}>
-            <option value="all">كل الحالات</option>
-            <option value="active">مفعّل</option>
-            <option value="suspended">موقوف</option>
-            <option value="legacy">ربط قديم بالإيميل</option>
-          </select>
+          <SmartChoiceSelect value={roleFilter} onChange={setRoleFilter}
+            modalTitle="فلتر الأدوار"
+            options={[
+              { value: 'all', label: 'كل الأدوار' },
+              ...Object.entries(ROLE_LABELS).map(([value, label]) => ({ value, label })),
+            ]} />
+          <SmartChoiceSelect value={statusFilter} onChange={setStatusFilter}
+            modalTitle="فلتر الحالات"
+            options={[
+              { value: 'all', label: 'كل الحالات' },
+              { value: 'active', label: 'مفعّل' },
+              { value: 'suspended', label: 'موقوف' },
+              { value: 'legacy', label: 'ربط قديم بالإيميل' },
+            ]} />
         </div>
 
         {loading ? <p style={{ color: colors.muted }}>بنحمّل الحسابات والأدوار...</p> :

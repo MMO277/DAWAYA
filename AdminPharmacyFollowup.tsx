@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from './authContext';
 import { trustedAcceptBaseUrl } from './trustedOrderAcceptClient';
+import SmartChoiceSelect from './SmartChoiceSelect';
 
 type Decision = 'suspend' | 'reactivate' | 'archive' | 'remove_trial';
 
@@ -223,16 +224,20 @@ export default function AdminPharmacyFollowup() {
 
       <div className="card" style={{ padding: '14px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '10px' }}>
         <input className="input" type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="ابحث باسم الصيدلية أو المدينة" />
-        <select className="input" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} aria-label="حالة الصيدلية">
-          <option value="all">كل الحالات</option>
-          {Object.entries(STATUS_LABELS).filter(([key]) => key).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-        </select>
-        <select className="input" value={days} onChange={(e) => setDays(Number(e.target.value))} aria-label="فترة المتابعة">
-          <option value={1}>النهاردة</option>
-          <option value={7}>آخر 7 أيام</option>
-          <option value={30}>آخر 30 يوم</option>
-          <option value={90}>آخر 90 يوم</option>
-        </select>
+        <SmartChoiceSelect value={statusFilter} onChange={setStatusFilter}
+          modalTitle="حالة الصيدلية"
+          options={[
+            { value: 'all', label: 'كل الحالات' },
+            ...Object.entries(STATUS_LABELS).filter(([key]) => key).map(([key, label]) => ({ value: key, label })),
+          ]} />
+        <SmartChoiceSelect value={String(days)} onChange={(v) => setDays(Number(v))}
+          modalTitle="فترة المتابعة"
+          options={[
+            { value: '1', label: 'النهاردة' },
+            { value: '7', label: 'آخر 7 أيام' },
+            { value: '30', label: 'آخر 30 يوم' },
+            { value: '90', label: 'آخر 90 يوم' },
+          ]} />
       </div>
 
       {loading ? (

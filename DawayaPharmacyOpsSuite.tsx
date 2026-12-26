@@ -1996,17 +1996,12 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  <span style={{ fontSize: '0.76rem', color: '#64748B'}}>أضف مندوب من تاب «المناديب» الأول.</span>
  ) : (
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center'}}>
- <select
+ <SmartChoiceSelect
  value={courierPick[o.id] || assignedCourier?.id || myCouriers[0].id}
- onChange={(e) => setCourierPick((prev) => ({ ...prev, [o.id]: e.target.value }))}
- style={{ flex: '0 1 240px', maxWidth: '240px', border: '1.5px solid #CBD5E1', borderRadius: '9px', padding: '7px 10px', fontSize: '0.78rem', fontWeight: 700, background: '#FFFFFF'}}
- >
- {myCouriers.map((c) => (
- <option key={c.id} value={c.id}>
- {c.name} — {c.area}
- </option>
- ))}
- </select>
+ onChange={(v) => setCourierPick((prev) => ({ ...prev, [o.id]: v }))}
+ modalTitle="اختر المندوب"
+ options={myCouriers.map((c) => ({ value: c.id, label: `${c.name} — ${c.area}` }))}
+ />
  <button
  type="button"
  onClick={() => assignCourierToOrder(o.id, courierPick[o.id] || assignedCourier?.id || myCouriers[0].id)}
