@@ -232,7 +232,7 @@ export default function AppUpdateManager() {
 
  // If the update explicitly requires downloading a new native APK binary, trigger APK download too
  if (activeManifest.requiresNewApk) {
- window.open(APK_DIRECT_DOWNLOAD_URL, '_blank');
+ window.open(APK_DIRECT_DOWNLOAD_URL, '_blank', 'noopener,noreferrer');
  }
 
  setTimeout(() => {

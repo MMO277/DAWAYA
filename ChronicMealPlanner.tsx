@@ -558,7 +558,7 @@ export default function ChronicMealPlanner() {
         `القاعدة الذهبية: ${plan.goldenRuleAr}\n`+
         `تصفح التفاصيل عبر: https://dawaya.online/#/meal-planner`
     );
-    window.open(`https://wa.me/?text=${text}`, '_blank');
+    window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
   return (

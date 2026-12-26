@@ -717,7 +717,7 @@ function persistLocalCache(st: DawayaCommerceState) {
       // The bounded scoped listeners repopulate them after sign-in.
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ ...st, roleBindings: [], orders: [], rxThreads: [], orderContacts: {} })
+        JSON.stringify({ ...st, roleBindings: [], orders: [], rxThreads: [], orderContacts: {}, promoCodes: [] })
       );
       window.dispatchEvent(
         new CustomEvent('dawaya:commerce-shell-changed', {
@@ -771,6 +771,11 @@ export function getCommerceState(): DawayaCommerceState {
           orders: [],
           rxThreads: [],
           orderContacts: {},
+          // Promo codes are never resurrected from the device cache: an
+          // older build cached the full enumerated list. A customer
+          // re-fetches only the code they type; managers/admin re-pull
+          // their scoped list after sign-in.
+          promoCodes: [],
           // Sales settings likewise never come from this device's cache: a stale
           // acceptingOrders:true must not reopen checkout UI after commerce closes.
           salesSettings: { ...DEFAULT_SALES_SETTINGS },
@@ -1639,6 +1644,49 @@ function applyCommerceDelta(collectionName: string, docs: DeltaDoc[]): void {
         warehouseOrders: Array.from(byId.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)),
       };
     });
+  }
+}
+
+/**
+ * Fetch exactly one promo code by the code the customer typed (doc id =
+ * code). Rules allow this single get for any signed-in user but deny
+ * listing the collection, so codes can no longer be enumerated. Returns
+ * the rule (merged into state for the cart preview) or null. The server
+ * re-validates everything at order creation; this is preview only.
+ */
+export async function fetchPromoCodeRule(rawCode: string): Promise<PromoCodeRule | null> {
+  const code = String(rawCode || '').trim().toUpperCase();
+  if (!configured || !db || !code || code.length > 64 || code.includes('/')) return null;
+  try {
+    const snap = await getDoc(doc(db, COL_PROMOS, code));
+    if (!snap.exists()) return null;
+    const rule = snap.data() as PromoCodeRule;
+    if (!rule || typeof rule.discountPct !== 'number') return null;
+    const normalized: PromoCodeRule = { ...rule, code: String(rule.code || code) };
+    applyRemotePatch((prev) => ({
+      ...prev,
+      promoCodes: [...prev.promoCodes.filter((p) => p.code !== normalized.code), normalized],
+    }));
+    return normalized;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A pharmacy owner/manager re-pulls only their own pharmacy's codes
+ * (query constrained to their scope, which is what the rules allow to
+ * list). Admins keep receiving every code through the delta pull.
+ */
+export async function pullPromoCodesForPharmacy(pharmacyId: string): Promise<void> {
+  if (!configured || !db || !pharmacyId) return;
+  try {
+    const snap = await getDocs(query(collection(db, COL_PROMOS), where('scope', '==', pharmacyId)));
+    const rows: DeltaDoc[] = [];
+    snap.forEach((d) => rows.push({ id: d.id, data: d.data() as Record<string, unknown> }));
+    if (rows.length > 0) applyCommerceDelta(COL_PROMOS, rows);
+  } catch {
+    /* not owner/manager of this pharmacy, or offline: keep current state */
   }
 }
 

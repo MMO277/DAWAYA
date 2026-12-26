@@ -116,7 +116,8 @@ export default function UpdateBanner() {
  }
  try {
  const opened = window.open(APK_URL, '_blank');
- if (!opened) window.location.href = APK_URL;
+ if (opened) opened.opener = null; // sever opener, keep popup-block fallback
+ else window.location.href = APK_URL;
  } catch {
  /* ignore */
  }

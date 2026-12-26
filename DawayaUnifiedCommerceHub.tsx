@@ -34,6 +34,7 @@ import {
  patientCancelOrder,
  reportOrderNotReceived,
  fetchPaymentInstructions,
+ fetchPromoCodeRule,
  reportPaymentSent,
  PaymentInstructionsResult,
 } from './dawayaCommerceStore';
@@ -1294,11 +1295,12 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  />
  <button
  type="button"
- onClick={() => {
+ onClick={async () => {
  const code = promoInput.trim().toUpperCase();
- const match = state.promoCodes.find(
- (p) => p.code === code && p.active && (p.scope === 'all'|| p.scope === selectedPh?.id)
- );
+ const fetched = state.promoCodes.find((p) => p.code === code) || await fetchPromoCodeRule(code);
+ const match = fetched && fetched.active && (fetched.scope === 'all'|| fetched.scope === selectedPh?.id)
+ ? fetched
+ : null;
  if (!match) {
  notify('كود الخصم غير صالح');
  return;
