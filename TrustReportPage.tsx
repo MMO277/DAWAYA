@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from './authContext';
 import { useLang } from './i18n';
+import SmartChoiceSelect from './SmartChoiceSelect';
 import {
   listMedicineErrorReviewQueue,
   listMyMedicineErrorReports,
@@ -162,18 +163,16 @@ export default function TrustReportPage() {
       ) : null}
       {withDecision && report.status !== 'corrected' && report.status !== 'rejected' ? (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          <select
-            aria-label={L('قرار المراجعة', 'Review decision')}
+          <SmartChoiceSelect
             value={(decisions[report.id] || { status: 'in_review' }).status}
-            onChange={(e) =>
-              setDecisions((prev) => ({ ...prev, [report.id]: { status: e.target.value, note: prev[report.id]?.note || '' } }))
+            onChange={(v) =>
+              setDecisions((prev) => ({ ...prev, [report.id]: { status: v, note: prev[report.id]?.note || '' } }))
             }
-            style={{ ...input, width: 'auto' }}
-          >
-            {['in_review', 'corrected', 'rejected', 'needs_egyptian_label'].map((s) => (
-              <option key={s} value={s}>{statusText(s)}</option>
-            ))}
-          </select>
+            modalTitle={L('قرار المراجعة', 'Review decision')}
+            options={['in_review', 'corrected', 'rejected', 'needs_egyptian_label'].map((st) => ({
+              value: st, label: statusText(st),
+            }))}
+          />
           <input
             aria-label={L('سبب القرار', 'Decision reason')}
             value={decisions[report.id]?.note || ''}
@@ -219,11 +218,9 @@ export default function TrustReportPage() {
         </label>
         <label style={label}>
           <span>{L('نوع الخطأ', 'Error type')}</span>
-          <select style={input} value={category} onChange={(e) => setCategory(e.target.value)}>
-            {CATEGORIES.map(([value, ar, en]) => (
-              <option key={value} value={value}>{isAr ? ar : en}</option>
-            ))}
-          </select>
+          <SmartChoiceSelect value={category} onChange={setCategory}
+            modalTitle={L('نوع الخطأ', 'Error type')}
+            options={CATEGORIES.map(([value, ar, en]) => ({ value, label: isAr ? ar : en }))} />
         </label>
         <label style={label}>
           <span>{L('الخطأ الذي رأيته', 'What is wrong')}</span>
