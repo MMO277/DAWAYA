@@ -8355,7 +8355,7 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; flex: n
   text-decoration: none;
   transition: top 0.15s ease;
 }
-.skip-link:focus-visible { top: 0; outline: 3px solid #ffffff; outline-offset: -3px; }
+.skip-link:focus, .skip-link:focus-visible { top: 0; outline: 3px solid #ffffff; outline-offset: -3px; }
 #main-content:focus { outline: none; }
 
 /* Modal close buttons: always visible ×, 44px touch target (2026-12-25) */

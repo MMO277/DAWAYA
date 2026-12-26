@@ -28,6 +28,6 @@ test('skip link targets the main landmark', () => {
 test('medicine thumbnails use an Arabic alt text', () => {
   const thumb = read('MedicineThumb.tsx');
   assert.match(thumb, /brandNameAr\?: string/);
-  assert.match(thumb, /alt=\{brandNameAr \? `عبوة \$\{brandNameAr\}`/);
+  assert.match(thumb, /`صورة عبوة \$\{brandNameAr\}`/);
   assert.match(read('MedicinePage.tsx'), /brandNameAr=\{dawayaRecord\?\.brandNameAr/);
 });

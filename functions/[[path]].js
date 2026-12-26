@@ -24,7 +24,9 @@
  */
 import {
   CANONICAL_OVERRIDES,
+  NOINDEX_ROUTES,
   PRIVATE_PREFIXES,
+  ROUTE_LABELS_AR,
   ROUTE_REDIRECTS,
   ROUTE_SEO,
   isKnownAppRoute,
@@ -415,19 +417,28 @@ async function handleRequest(context) {
     return new Response(isHead ? null : html, { status: 200, headers });
   }
   // Known app route without dedicated copy still gets its own canonical/title/H1,
-  // never a duplicate of the home page.
-  const label = path === '/' ? 'دوايا' : path.slice(1).replace(/[-/]/g, ' ');
+  // never a duplicate of the home page. The remaining such routes are the
+  // NOINDEX_ROUTES set (games/simulators, hidden survey/seasonal sections,
+  // personal report builder): Arabic title from ROUTE_LABELS_AR instead of
+  // the English slug, and noindex in both the meta and the header so a
+  // crawler honours it from the first response.
+  const noindexRoute = NOINDEX_ROUTES.includes(path);
+  const label = ROUTE_LABELS_AR[path] || (path === '/' ? 'دوايا' : path.slice(1).replace(/[-/]/g, ' '));
   const html = renderPage(shellText, {
     title: `${label} | دوايا`,
     description: 'منصة دوايا لأسعار وبدائل الأدوية في مصر ومعلومات الاستخدام الآمن.',
     canonical: `${origin}${path}`,
     origin,
+    ...(noindexRoute ? { robots: 'noindex, follow' } : {}),
     graph: siteGraph(origin),
     ssr: 'route',
     ssrPath: path,
     body: isHead ? '' : `<div class="dw-ssr" lang="ar" dir="rtl"><h1>${escapeHtml(label)}</h1><p>افتح هذه الصفحة داخل منصة دوايا. المعلومات للتوعية ولا تغني عن الطبيب أو الصيدلي.</p><p><a href="/medicines">دليل الأدوية</a> · <a href="/">الرئيسية</a></p></div>`,
   });
-  return new Response(isHead ? null : html, { status: 200, headers });
+  return new Response(isHead ? null : html, {
+    status: 200,
+    headers: noindexRoute ? { ...headers, 'x-robots-tag': 'noindex, follow' } : headers,
+  });
 }
 
 /**

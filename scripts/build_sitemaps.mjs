@@ -17,6 +17,9 @@
  */
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import {
+  CANONICAL_OVERRIDES, NOINDEX_ROUTES, PRIVATE_PREFIXES, ROUTE_REDIRECTS, ROUTE_SEO,
+} from '../functions/_seo/routes.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SSR_DIR = path.join(ROOT, 'public', 'data', 'ssr');
@@ -116,7 +119,24 @@ async function main() {
   // change is recorded for them.
   let staticXml = await readFile(STATIC_SITEMAP, 'utf8');
   staticXml = staticXml.replace(/\/partners and \/specialty-clinics are absent because they are duplicates of \/pharmacies and \/clinics and carry a canonical pointing there\./, '/partners and /specialty-clinics are absent because they 301 to /pharmacies and /clinics.');
-  for (const route of ['/about', '/contact', '/privacy', '/terms', '/sources', '/report-error']) {
+  // Every route with its own Arabic copy (ROUTE_SEO) belongs in the
+  // static sitemap, derived from the same map the server and the app
+  // read, so a new tool page can never ship indexable-but-unlisted or
+  // listed-but-copy-less. Conversely, a private/noindex/redirect/alias
+  // URL must never be advertised: prune any such <url> block left by
+  // an older build instead of letting Search Console report it.
+  const bannedFromSitemap = new Set([
+    ...NOINDEX_ROUTES,
+    ...Object.keys(ROUTE_REDIRECTS),
+    ...Object.keys(CANONICAL_OVERRIDES),
+  ]);
+  const isPrivatePath = (route) =>
+    PRIVATE_PREFIXES.some((prefix) => route === prefix || route.startsWith(`${prefix}/`));
+  staticXml = staticXml.replace(
+    /\s*<url>\s*<loc>https:\/\/dawaya\.online([^<]*)<\/loc>[\s\S]*?<\/url>/g,
+    (block, route) => (bannedFromSitemap.has(route) || isPrivatePath(route) ? '' : block),
+  );
+  for (const route of Object.keys(ROUTE_SEO)) {
     if (!staticXml.includes(`<loc>${ORIGIN}${route}</loc>`)) {
       staticXml = staticXml.replace('</urlset>', `  <url>\n    <loc>${ORIGIN}${route}</loc>\n  </url>\n</urlset>`);
     }
