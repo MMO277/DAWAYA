@@ -19,9 +19,9 @@ test('bundled offline copy remains the fallback when live site is unreachable', 
 });
 
 test('live APK release version is bumped so phones accept the update', () => {
-  assert.match(workflow, /versionCode 30305/);
-  assert.match(workflow, /versionName "3\.3\.5"/);
-  assert.match(workflow, /gh release (?:view|upload|edit|create) v3\.3\.5/);
+  assert.match(workflow, /versionCode 30306/);
+  assert.match(workflow, /versionName "3\.3\.6"/);
+  assert.match(workflow, /gh release (?:view|upload|edit|create) v3\.3\.6/);
 });
 
 test('white page fix: subclass Bridge client, blank/error falls back, no server.url', () => {

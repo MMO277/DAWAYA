@@ -13,6 +13,11 @@ import {
   loadFirebaseFirestore,
   type FirebaseAuthClient,
 } from './firebaseClient';
+import {
+  clearBiometricLockBinding,
+  isAndroidAppShell,
+  registerBiometricFallbackHandler,
+} from './biometricLock';
 
 /**
  * Routes that need a real session answer on arrival. Everywhere else the
@@ -288,6 +293,11 @@ const AuthContext = createContext<AuthContextType>({
 export const useAuth = () => useContext(AuthContext);
 
 export function translateAuthError(errCode: string, isAr = true): string {
+  if (errCode === 'native/update-required') {
+    return isAr
+      ? 'نسخة التطبيق دي قديمة ومش بتدعم تسجيل الدخول بجوجل من جوه التطبيق. حدّث تطبيق دوايا لأحدث نسخة وجرب تاني.'
+      : 'This app version is too old for in-app Google sign-in. Update the Dawaya app and try again.';
+  }
   if (errCode.startsWith('native/google-')) {
     const reason = errCode.slice('native/google-'.length);
     const base = reason.startsWith('no-credential')
@@ -339,6 +349,56 @@ export function translateAuthError(errCode: string, isAr = true): string {
 }
 
 let nativeGoogleIdTokenStash: { email: string; idToken: string } | null = null;
+
+export type NativeGoogleCredentialResult =
+  | { ok: true; email: string; idToken: string }
+  | { ok: false; code: string; message: string };
+
+/**
+ * Official Credential Manager Google sheet (Android app). Shared by the
+ * provider below and by sensitive-action reauthentication (account
+ * deletion), so the app never needs a WebView popup for Google.
+ */
+export function requestAndroidGoogleCredential(): Promise<NativeGoogleCredentialResult> {
+  return new Promise((resolve) => {
+    if (typeof window === 'undefined') {
+      resolve({ ok: false, code: 'unavailable', message: 'No window.' });
+      return;
+    }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const bridge = (window as any).AndroidAlarmBridge;
+    if (!bridge || typeof bridge.signInWithGoogleCredential !== 'function') {
+      resolve({ ok: false, code: 'update-required', message: 'Shell has no Credential Manager.' });
+      return;
+    }
+    let settled = false;
+    const finish = (r: NativeGoogleCredentialResult) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      resolve(r);
+    };
+    const timer = window.setTimeout(
+      () => finish({ ok: false, code: 'timeout', message: 'No response from Credential Manager' }),
+      120000,
+    );
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (window as any).__onAndroidGoogleCredential = (raw: string) => {
+      try {
+        finish(JSON.parse(raw));
+      } catch {
+        finish({ ok: false, code: 'bad-response', message: String(raw).slice(0, 200) });
+      }
+    };
+    try {
+      if (!bridge.signInWithGoogleCredential()) {
+        finish({ ok: false, code: 'start-failed', message: 'bridge returned false' });
+      }
+    } catch (e: any) {
+      finish({ ok: false, code: 'start-failed', message: String(e?.message || e) });
+    }
+  });
+}
 // Once the player explicitly continues as a guest, a late auth answer must not replace their
 // session mid-shift. In memory only, so a reload retries the account normally.
 let guestSessionLocked = false;
@@ -542,12 +602,52 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setPersistence,
       browserLocalPersistence,
       signInWithPopup,
+      signInWithCredential,
+      reauthenticateWithCredential,
       reauthenticateWithPopup,
       GoogleAuthProvider,
       browserPopupRedirectResolver,
     } = authMod;
     try {
       await setPersistence(auth, browserLocalPersistence);
+
+      // Inside the Android app there is no popup path at all: the official
+      // Credential Manager sheet returns an ID token, and Firebase signs in
+      // (or reauthenticates) with that credential. Old shells without
+      // Credential Manager get a clear update message instead of a broken
+      // WebView popup.
+      if (isAndroidAppShell()) {
+        if (!hasNativeCredentialManager()) {
+          setError('native/update-required');
+          return false;
+        }
+        const r = await requestNativeGoogleCredential();
+        if (!r.ok) {
+          if (r.code !== 'cancelled') {
+            console.error('Google Credential Manager failed:', r.code, r.message);
+            setError('native/google-' + r.code);
+          }
+          return false;
+        }
+        const credential = GoogleAuthProvider.credential(r.idToken);
+        const sameAccount =
+          auth.currentUser &&
+          auth.currentUser.email?.trim().toLowerCase() === r.email.trim().toLowerCase() &&
+          (!hintEmail || auth.currentUser.email?.toLowerCase() === hintEmail.toLowerCase());
+        const cred = sameAccount
+          ? await reauthenticateWithCredential(auth.currentUser, credential)
+          : await signInWithCredential(auth, credential);
+        if (cred.user) {
+          setAuthSessionHint(true);
+          await syncGoogleBridgeToFirestore(cred.user, r.idToken, undefined);
+          setNeedsAppBridgeActivation(false);
+          setGuestModeActive(false);
+          setIsGuest(false);
+          return true;
+        }
+        return false;
+      }
+
       const provider = new GoogleAuthProvider();
       const targetEmail = hintEmail || auth.currentUser?.email || '';
       if (targetEmail) {
@@ -685,6 +785,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const clearError = () => setError(null);
 
+  // Native biometric lock screen -> "الدخول بحساب جوجل": sign the saved
+  // session out and open the normal Google sign-in. The native overlay
+  // stays up until this finishes, so the session is never shown first.
+  useEffect(() => {
+    registerBiometricFallbackHandler(async () => {
+      try {
+        await logout();
+      } catch {
+        /* logout already surfaced its error; still show sign-in */
+      }
+      openAuthModal('login');
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const openAuthModal = (mode: AuthMode = 'login') => {
     void ensureAuthClient();
     setModalMode(mode);
@@ -731,43 +846,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLogoutModalOpen(false);
   };
 
-  const hasNativeGoogleAccountPicker = (): boolean => {
-    if (typeof window === 'undefined') return false;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const bridge = (window as any).AndroidAlarmBridge;
-    return Boolean(bridge && typeof bridge.pickGoogleAccount === 'function');
-  };
+  // Kept under its old exported name for AuthModal: it now means the shell
+  // has the official Credential Manager Google sheet. The legacy
+  // picker/token path is gone.
+  const hasNativeGoogleAccountPicker = (): boolean => hasNativeCredentialManager();
 
   // Credential Manager sign-in (Android app, new shell). Resolves with an ID token or a visible failure.
-  const requestNativeGoogleCredential = (): Promise<
-    { ok: true; email: string; idToken: string } | { ok: false; code: string; message: string }
-  > => {
-    return new Promise((resolve) => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const bridge = (window as any).AndroidAlarmBridge;
-      let settled = false;
-      const finish = (r: any) => {
-        if (settled) return;
-        settled = true;
-        window.clearTimeout(timer);
-        resolve(r);
-      };
-      const timer = (window as any).setTimeout(() => finish({ ok: false, code: 'timeout', message: 'No response from Credential Manager'}), 120000);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (window as any).__onAndroidGoogleCredential = (raw: string) => {
-        try {
-          finish(JSON.parse(raw));
-        } catch {
-          finish({ ok: false, code: 'bad-response', message: String(raw).slice(0, 200) });
-        }
-      };
-      try {
-        if (!bridge.signInWithGoogleCredential()) finish({ ok: false, code: 'start-failed', message: 'bridge returned false'});
-      } catch (e: any) {
-        finish({ ok: false, code: 'start-failed', message: String(e?.message || e) });
-      }
-    });
-  };
+  const requestNativeGoogleCredential = (): Promise<NativeGoogleCredentialResult> =>
+    requestAndroidGoogleCredential();
 
   const hasNativeCredentialManager = (): boolean => {
     if (typeof window === 'undefined') return false;
@@ -789,94 +875,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       return null;
     }
-    return triggerLegacyNativeGoogleAccountPicker();
-  };
-
-  const triggerLegacyNativeGoogleAccountPicker = (): Promise<string | null> => {
-    return new Promise((resolve) => {
-      if (typeof window === 'undefined') {
-        resolve(null);
-        return;
-      }
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const bridge = (window as any).AndroidAlarmBridge;
-      if (!bridge || typeof bridge.pickGoogleAccount !== 'function') {
-        resolve(null);
-        return;
-      }
-      let settled = false;
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (window as any).__onAndroidGoogleAccountPicked = (payloadOrEmail: string) => {
-        if (settled) return;
-        settled = true;
-        if (!payloadOrEmail || payloadOrEmail === '__CANCELLED__') {
-          resolve(null);
-        } else {
-          resolve(payloadOrEmail.trim());
-        }
-      };
-      try {
-        const started = bridge.pickGoogleAccount();
-        if (!started) {
-          settled = true;
-          resolve(null);
-        }
-      } catch {
-        settled = true;
-        resolve(null);
-      }
-    });
-  };
-
-  const tryGetNativeTokenForEmail = (email: string): Promise<string | null> => {
-    return new Promise((resolve) => {
-      if (typeof window === 'undefined') {
-        resolve(null);
-        return;
-      }
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const bridge = (window as any).AndroidAlarmBridge;
-      if (!bridge || typeof bridge.getGoogleTokenForEmail !== 'function') {
-        resolve(null);
-        return;
-      }
-      let settled = false;
-      const timer = (window as any).setTimeout(() => {
-        if (!settled) {
-          settled = true;
-          resolve(null);
-        }
-      }, 6000);
-
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (window as any).__onAndroidGoogleAccountPicked = (resStr: string) => {
-        if (settled) return;
-        settled = true;
-        window.clearTimeout(timer);
-        if (resStr && resStr.includes('|')) {
-          resolve(resStr.split('|')[1] || null);
-        } else {
-          resolve(null);
-        }
-      };
-      try {
-        const ok = bridge.getGoogleTokenForEmail(email);
-        if (!ok) {
-          settled = true;
-          window.clearTimeout(timer);
-          resolve(null);
-        }
-      } catch {
-        settled = true;
-        window.clearTimeout(timer);
-        resolve(null);
-      }
-    });
+    setError('native/update-required');
+    return null;
   };
 
   const loginWithNativeGoogleAccount = async (profile: NativePickedGoogleProfile) => {
     setError(null);
-    const hasNativePicker = hasNativeGoogleAccountPicker();
     const client = await ensureAuthClient();
     if (!configured || !client) {
       const code = 'auth/unconfigured';
@@ -947,13 +951,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     }
 
-    if (!profile.idToken && !nativeAccessToken) {
-      const tokenFromBridge = await tryGetNativeTokenForEmail(cleanEmail);
-      if (tokenFromBridge) {
-        nativeAccessToken = tokenFromBridge;
-      }
-    }
-
     if (profile.idToken || nativeAccessToken) {
       try {
         const credential = GoogleAuthProvider.credential(
@@ -989,6 +986,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // Security Fix: Never fabricate an unverified client-side user session from email or Firestore index.
     // All sign-ins must authenticate through real Firebase OAuth tokens or Google Sign-In.
+
+    // Inside the Android app there is no popup fallback: Credential Manager
+    // above is the only Google path, and old shells must update.
+    if (isAndroidAppShell()) {
+      const code = hasNativeCredentialManager()
+        ? 'auth/requires-google-verification'
+        : 'native/update-required';
+      setError(code);
+      throw new Error(code);
+    }
 
     // On Web Browser: standard Firebase Google OAuth popup
     try {
@@ -1113,19 +1120,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const isAndroidApp =
-      hasNativeGoogleAccountPicker() ||
-      (typeof window !== 'undefined'&& Boolean((window as any).AndroidAlarmBridge));
-
-    if (isAndroidApp) {
-      if (hasNativeGoogleAccountPicker()) {
-        const pickedRaw = await triggerNativeGoogleAccountPicker();
-        if (pickedRaw) {
-          await loginWithNativeGoogleAccount({ email: pickedRaw });
-          return;
-        }
+    if (isAndroidAppShell()) {
+      // Credential Manager only inside the app. Cancel is a silent return,
+      // a real failure already set a visible native/google-* error, and an
+      // old shell gets the update message. Never a WebView popup, and never
+      // auto-sign-in from a cloud-synced account list.
+      if (!hasNativeCredentialManager()) {
+        setError('native/update-required');
+        throw new Error('native/update-required');
       }
-      // Security Fix: Never auto-sign-in using a cloud-synced account list; fall through to standard Google OAuth.
+      const pickedRaw = await triggerNativeGoogleAccountPicker();
+      if (pickedRaw) {
+        await loginWithNativeGoogleAccount({ email: pickedRaw });
+      }
+      return;
     }
 
     const { auth, authMod } = client;
@@ -1169,6 +1177,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = async () => {
     setError(null);
+    // The next account on this phone must not inherit this one's lock.
+    clearBiometricLockBinding();
     setGuestModeActive(false);
     setIsGuest(false);
     const client = authClientRef.current || (hasAuthSessionHint() ? await ensureAuthClient() : null);

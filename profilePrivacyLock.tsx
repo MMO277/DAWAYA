@@ -1,5 +1,12 @@
 import React, { ReactNode, useState } from 'react';
 import { Link } from 'react-router-dom';
+import {
+ authenticateBiometric,
+ biometricErrorMessageAr,
+ biometricStatus,
+ hasBiometricBridge,
+ isAndroidAppShell,
+} from './biometricLock';
 
 const PIN_HASH_STORAGE_KEY = 'dawaya_health_pin_hash_v1';
 const PIN_SESSION_UNLOCKED_KEY = 'dawaya_health_unlocked_v1';
@@ -49,6 +56,13 @@ export function HealthProfilePrivacyGate({
  const [setupModalOpen, setSetupModalOpen] = useState(false);
  const [newPinInput, setNewPinInput] = useState('');
  const [statusNotice, setStatusNotice] = useState('');
+ // Inside the Android app the native BiometricPrompt replaces WebAuthn
+ // (which cannot work in the WebView). Old shells / phones without an
+ // enrolled fingerprint hide the biometric buttons and keep the PIN.
+ const [nativeBiometricAvailable] = useState<boolean>(
+ () => hasBiometricBridge() && Boolean(biometricStatus()?.available),
+ );
+ const showBiometricButtons = !isAndroidAppShell() || nativeBiometricAvailable;
 
  const handleUnlockWithPin = (e: React.FormEvent) => {
  e.preventDefault();
@@ -68,6 +82,33 @@ export function HealthProfilePrivacyGate({
  };
 
  const handleBiometricUnlock = async () => {
+ if (hasBiometricBridge()) {
+ if (!nativeBiometricAvailable) {
+ setErrMsg(
+ isAr
+ ? 'مفيش بصمة متسجلة على الموبايل ده؛ ادخل رمز الـ PIN.'
+ : 'No fingerprint enrolled on this phone; enter your PIN.'
+ );
+ return;
+ }
+ const result = await authenticateBiometric('فتح ملفك الصحي', 'أكد ببصمتك أو قفل الموبايل');
+ if (result.ok) {
+ sessionStorage.setItem(PIN_SESSION_UNLOCKED_KEY, '1');
+ setUnlocked(true);
+ setErrMsg('');
+ } else if (result.code !== 'user-cancelled' && result.code !== 'negative-button') {
+ setErrMsg(isAr ? biometricErrorMessageAr(result.code) : 'Biometric check failed; use your PIN.');
+ }
+ return;
+ }
+ if (isAndroidAppShell()) {
+ setErrMsg(
+ isAr
+ ? 'قفل البصمة محتاج أحدث نسخة من تطبيق دوايا؛ ادخل رمز الـ PIN أو حدّث التطبيق.'
+ : 'Biometrics need the latest Dawaya app; enter your PIN or update the app.'
+ );
+ return;
+ }
  if (
  typeof window === 'undefined'||
  !window.PublicKeyCredential ||
@@ -135,6 +176,36 @@ export function HealthProfilePrivacyGate({
  };
 
  const handleRegisterBiometric = async () => {
+ if (hasBiometricBridge()) {
+ // Native prompt needs no registration ceremony: confirming once proves
+ // the enrolled fingerprint works, and unlock uses it directly.
+ if (!nativeBiometricAvailable) {
+ setStatusNotice(
+ isAr
+ ? 'مفيش بصمة متسجلة على الموبايل ده. سجّل بصمتك من إعدادات الجهاز الأول.'
+ : 'No fingerprint enrolled on this phone. Enrol one in device settings first.'
+ );
+ return;
+ }
+ const result = await authenticateBiometric('ربط بصمة الموبايل', 'أكد ببصمتك عشان تفتح ملفك الصحي بيها');
+ setStatusNotice(
+ result.ok
+ ? (isAr
+ ? 'تمام، بصمة الموبايل جاهزة لفتح ملفك الصحي.'
+ : 'Your phone fingerprint is ready to unlock your Health Profile.')
+ : (isAr ? biometricErrorMessageAr(result.code) : 'Biometric check failed.')
+ );
+ window.setTimeout(() => setStatusNotice(''), 4000);
+ return;
+ }
+ if (isAndroidAppShell()) {
+ setStatusNotice(
+ isAr
+ ? 'قفل البصمة محتاج أحدث نسخة من تطبيق دوايا. حدّث التطبيق وجرب تاني.'
+ : 'Biometrics need the latest Dawaya app. Update the app and try again.'
+ );
+ return;
+ }
  if (typeof window === 'undefined'|| !window.PublicKeyCredential || !navigator.credentials) {
  return;
  }
@@ -266,6 +337,7 @@ export function HealthProfilePrivacyGate({
  >
  {isAr ? 'فتح الملف الصحي ': 'Unlock Health Profile '}
  </button>
+ {showBiometricButtons && (
  <button
  type="button"
  className="btn small ghost"
@@ -274,6 +346,7 @@ export function HealthProfilePrivacyGate({
  >
  {isAr ? 'فتح ببصمة الموبايل (Fingerprint / FaceID)': 'Unlock with Biometrics'}
  </button>
+ )}
  </form>
 
  <div style={{ marginTop: '6px'}}>
@@ -387,9 +460,11 @@ export function HealthProfilePrivacyGate({
  </button>
  {pinEnabled && (
  <>
+ {showBiometricButtons && (
  <button type="button"className="btn small ghost"onClick={handleRegisterBiometric}>
  {isAr ? 'ربط بصمة الموبايل': 'Link Phone Biometrics'}
  </button>
+ )}
  <button type="button"className="btn small danger"onClick={handleDisablePin}>
  {isAr ? 'إلغاء القفل': 'Disable Lock'}
  </button>
