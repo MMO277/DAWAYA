@@ -278,14 +278,17 @@ jobs:
               "android.permission.USE_FULL_SCREEN_INTENT",
               "android.permission.VIBRATE",
               "android.permission.WAKE_LOCK",
-              "android.permission.RECEIVE_BOOT_COMPLETED"
+              "android.permission.RECEIVE_BOOT_COMPLETED",
+              "android.permission.USE_BIOMETRIC",
+              "android.permission.USE_FINGERPRINT"
           ]
           inject_perms = "\n".join([f"    <uses-permission android:name=\"{perm}\" />" for perm in perms if perm not in xml])
           features = [
               '    <uses-feature android:name="android.hardware.camera" android:required="false" />',
               '    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />',
               '    <uses-feature android:name="android.hardware.microphone" android:required="false" />',
-              '    <uses-feature android:name="android.hardware.location.gps" android:required="false" />'
+              '    <uses-feature android:name="android.hardware.location.gps" android:required="false" />',
+              '    <uses-feature android:name="android.hardware.fingerprint" android:required="false" />'
           ]
           inject_features = "\n".join([ft for ft in features if ft not in xml])
           if (inject_perms or inject_features) and "</manifest>" in xml:
@@ -725,10 +728,607 @@ jobs:
           }
           EOF
 
+          cat << 'EOF' > android/app/src/main/java/com/dawaya/health/DawayaBiometricLock.java
+          package com.dawaya.health;
+
+          import android.content.Context;
+          import android.content.SharedPreferences;
+          import android.graphics.Color;
+          import android.graphics.Typeface;
+          import android.graphics.drawable.GradientDrawable;
+          import android.os.Build;
+          import android.os.Handler;
+          import android.os.Looper;
+          import android.view.Gravity;
+          import android.view.View;
+          import android.view.ViewGroup;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.WebView;
+          import android.widget.Button;
+          import android.widget.FrameLayout;
+          import android.widget.LinearLayout;
+          import android.widget.TextView;
+          import androidx.annotation.NonNull;
+          import androidx.biometric.BiometricManager;
+          import androidx.biometric.BiometricPrompt;
+          import androidx.core.content.ContextCompat;
+          import androidx.fragment.app.FragmentActivity;
+          import java.util.concurrent.Executor;
+          import java.util.function.Supplier;
+          import org.json.JSONObject;
+
+          /**
+           * Biometric app lock: a native full-screen overlay over the saved Firebase
+           * session, unlocked with AndroidX BiometricPrompt (fingerprint/face, device
+           * PIN/pattern fallback on Android 11+). It never creates a session and never
+           * stores tokens; the only persisted state is "enabled" plus the uid the lock
+           * was enabled for, so sign-out can clear the binding. The Google fallback
+           * clears the lock and asks the web layer to sign out and show the normal
+           * Google sign-in, so nobody can be locked out permanently — including when
+           * the enrolled fingerprint is later removed from the phone.
+           */
+          public final class DawayaBiometricLock {
+              private static final String PREFS = "dawaya_biometric_lock";
+              private static final String KEY_ENABLED = "enabled";
+              private static final String KEY_UID = "uid";
+              private static final long RELOCK_AFTER_MS = 30000L;
+              private static final int NAVY = 0xFF101E36;
+              private static final int ACCENT = 0xFF0A6B4E;
+
+              // Process-wide: a cold start is always locked, a rotation or a brief
+              // trip to another app (<30s in background) is not.
+              private static boolean processUnlocked = false;
+              private static long backgroundedAt = 0L;
+
+              private final FragmentActivity activity;
+              private final Supplier<WebView> webViewSupplier;
+              private final String appNameAr;
+              private final Handler handler = new Handler(Looper.getMainLooper());
+
+              private FrameLayout overlay;
+              private TextView statusText;
+              private Button primaryButton;
+              private Button googleButton;
+              private boolean promptInFlight = false;
+              private boolean fallbackPending = false;
+              private int fallbackAttempts = 0;
+
+              public DawayaBiometricLock(FragmentActivity activity, Supplier<WebView> webViewSupplier, String appNameAr) {
+                  this.activity = activity;
+                  this.webViewSupplier = webViewSupplier;
+                  this.appNameAr = appNameAr;
+              }
+
+              private SharedPreferences prefs() {
+                  return activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+              }
+
+              public boolean isEnabled() {
+                  try {
+                      return prefs().getBoolean(KEY_ENABLED, false);
+                  } catch (Throwable t) {
+                      return false;
+                  }
+              }
+
+              private String boundUid() {
+                  try {
+                      String uid = prefs().getString(KEY_UID, "");
+                      return uid == null ? "" : uid;
+                  } catch (Throwable t) {
+                      return "";
+                  }
+              }
+
+              private int strongBiometricCode() {
+                  try {
+                      return BiometricManager.from(activity)
+                          .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG);
+                  } catch (Throwable t) {
+                      return BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE;
+                  }
+              }
+
+              private boolean deviceCredentialAvailable() {
+                  if (Build.VERSION.SDK_INT < 30) return false;
+                  try {
+                      return BiometricManager.from(activity)
+                          .canAuthenticate(BiometricManager.Authenticators.DEVICE_CREDENTIAL)
+                          == BiometricManager.BIOMETRIC_SUCCESS;
+                  } catch (Throwable t) {
+                      return false;
+                  }
+              }
+
+              // ---- lifecycle (called from MainActivity) ----
+
+              /** Cold start: cover the WebView before any saved-session content shows. */
+              public void onCreateLock() {
+                  if (isEnabled() && !processUnlocked) showOverlay(false);
+              }
+
+              public void onResumeLock() {
+                  if (!isEnabled()) return;
+                  if (fallbackPending) {
+                      showOverlay(false);
+                      return;
+                  }
+                  long now = System.currentTimeMillis();
+                  if (!processUnlocked || (backgroundedAt > 0 && now - backgroundedAt > RELOCK_AFTER_MS)) {
+                      processUnlocked = false;
+                      showOverlay(true);
+                  }
+                  backgroundedAt = 0L;
+              }
+
+              public void onPauseLock() {
+                  if (processUnlocked && !promptInFlight && !isOverlayVisible()) {
+                      backgroundedAt = System.currentTimeMillis();
+                  }
+              }
+
+              /** Returns true when the lock screen consumed the back press. */
+              public boolean onBackPressedLock() {
+                  if (isOverlayVisible()) {
+                      activity.moveTaskToBack(true);
+                      return true;
+                  }
+                  return false;
+              }
+
+              // ---- overlay ----
+
+              private boolean isOverlayVisible() {
+                  return overlay != null && overlay.getParent() != null;
+              }
+
+              private int dp(int value) {
+                  return Math.round(value * activity.getResources().getDisplayMetrics().density);
+              }
+
+              private GradientDrawable rounded(int fillColor, int strokeColor) {
+                  GradientDrawable drawable = new GradientDrawable();
+                  drawable.setShape(GradientDrawable.RECTANGLE);
+                  drawable.setCornerRadius(dp(14));
+                  drawable.setColor(fillColor);
+                  if (strokeColor != 0) drawable.setStroke(dp(1), strokeColor);
+                  return drawable;
+              }
+
+              private void buildOverlay() {
+                  overlay = new FrameLayout(activity);
+                  overlay.setBackgroundColor(NAVY);
+                  overlay.setClickable(true);
+                  overlay.setFocusable(true);
+                  overlay.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+
+                  LinearLayout column = new LinearLayout(activity);
+                  column.setOrientation(LinearLayout.VERTICAL);
+                  column.setGravity(Gravity.CENTER);
+                  column.setPadding(dp(32), dp(32), dp(32), dp(32));
+                  column.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+
+                  TextView title = new TextView(activity);
+                  title.setText(appNameAr + " مقفول");
+                  title.setTextColor(Color.WHITE);
+                  title.setTextSize(26f);
+                  title.setTypeface(Typeface.DEFAULT_BOLD);
+                  title.setGravity(Gravity.CENTER);
+                  column.addView(title, new LinearLayout.LayoutParams(
+                      ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+                  TextView subtitle = new TextView(activity);
+                  subtitle.setText("افتح ببصمتك أو قفل الموبايل عشان تكمل. جلستك محفوظة ومش هتحتاج تسجل دخول من أول وجديد.");
+                  subtitle.setTextColor(0xFFCBD5E1);
+                  subtitle.setTextSize(15f);
+                  subtitle.setGravity(Gravity.CENTER);
+                  LinearLayout.LayoutParams subtitleParams = new LinearLayout.LayoutParams(
+                      ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  subtitleParams.topMargin = dp(12);
+                  column.addView(subtitle, subtitleParams);
+
+                  statusText = new TextView(activity);
+                  statusText.setTextColor(0xFFFCA5A5);
+                  statusText.setTextSize(14f);
+                  statusText.setGravity(Gravity.CENTER);
+                  statusText.setVisibility(View.GONE);
+                  LinearLayout.LayoutParams statusParams = new LinearLayout.LayoutParams(
+                      ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  statusParams.topMargin = dp(16);
+                  column.addView(statusText, statusParams);
+
+                  primaryButton = new Button(activity);
+                  primaryButton.setText("فتح بالبصمة");
+                  primaryButton.setTextColor(Color.WHITE);
+                  primaryButton.setTextSize(16f);
+                  primaryButton.setTypeface(Typeface.DEFAULT_BOLD);
+                  primaryButton.setAllCaps(false);
+                  primaryButton.setBackground(rounded(ACCENT, 0));
+                  primaryButton.setMinHeight(dp(56));
+                  primaryButton.setContentDescription("فتح التطبيق بالبصمة");
+                  primaryButton.setOnClickListener(v -> promptForLock());
+                  LinearLayout.LayoutParams primaryParams = new LinearLayout.LayoutParams(
+                      ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  primaryParams.topMargin = dp(28);
+                  column.addView(primaryButton, primaryParams);
+
+                  googleButton = new Button(activity);
+                  googleButton.setText("الدخول بحساب جوجل");
+                  googleButton.setTextColor(Color.WHITE);
+                  googleButton.setTextSize(15f);
+                  googleButton.setAllCaps(false);
+                  googleButton.setBackground(rounded(Color.TRANSPARENT, 0xFF94A3B8));
+                  googleButton.setMinHeight(dp(52));
+                  googleButton.setContentDescription("تسجيل الخروج والدخول بحساب جوجل");
+                  googleButton.setOnClickListener(v -> startGoogleFallback());
+                  LinearLayout.LayoutParams googleParams = new LinearLayout.LayoutParams(
+                      ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  googleParams.topMargin = dp(12);
+                  column.addView(googleButton, googleParams);
+
+                  overlay.addView(column, new FrameLayout.LayoutParams(
+                      ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+              }
+
+              private void setStatus(String message) {
+                  if (statusText == null) return;
+                  if (message == null || message.isEmpty()) {
+                      statusText.setVisibility(View.GONE);
+                      statusText.setText("");
+                  } else {
+                      statusText.setText(message);
+                      statusText.setVisibility(View.VISIBLE);
+                  }
+              }
+
+              private void refreshOverlayButtons() {
+                  if (overlay == null) return;
+                  boolean strongOk = strongBiometricCode() == BiometricManager.BIOMETRIC_SUCCESS;
+                  boolean deviceOk = deviceCredentialAvailable();
+                  if (strongOk) {
+                      primaryButton.setVisibility(View.VISIBLE);
+                      primaryButton.setText("فتح بالبصمة");
+                      primaryButton.setEnabled(!fallbackPending);
+                  } else if (deviceOk) {
+                      // Fingerprint removed after enabling: the phone lock still works.
+                      primaryButton.setVisibility(View.VISIBLE);
+                      primaryButton.setText("فتح بقفل الموبايل");
+                      primaryButton.setEnabled(!fallbackPending);
+                      setStatus("البصمة مش متاحة على الموبايل دلوقتي. افتح بقفل الموبايل أو ادخل بحساب جوجل.");
+                  } else {
+                      primaryButton.setVisibility(View.GONE);
+                      setStatus("البصمة مش متاحة على الموبايل دلوقتي. ادخل بحساب جوجل عشان تكمل.");
+                  }
+                  googleButton.setEnabled(true);
+              }
+
+              private void showOverlay(boolean autoPrompt) {
+                  activity.runOnUiThread(() -> {
+                      try {
+                          if (!isEnabled()) return;
+                          if (overlay == null) buildOverlay();
+                          if (!isOverlayVisible()) {
+                              ViewGroup decor = (ViewGroup) activity.getWindow().getDecorView();
+                              decor.addView(overlay, new ViewGroup.LayoutParams(
+                                  ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                          }
+                          overlay.bringToFront();
+                          refreshOverlayButtons();
+                          if (autoPrompt && !fallbackPending
+                                  && (strongBiometricCode() == BiometricManager.BIOMETRIC_SUCCESS
+                                      || deviceCredentialAvailable())) {
+                              promptForLock();
+                          }
+                      } catch (Throwable ignored) {}
+                  });
+              }
+
+              private void hideOverlay() {
+                  activity.runOnUiThread(() -> {
+                      try {
+                          if (overlay != null && overlay.getParent() instanceof ViewGroup) {
+                              ((ViewGroup) overlay.getParent()).removeView(overlay);
+                          }
+                      } catch (Throwable ignored) {}
+                  });
+              }
+
+              // ---- BiometricPrompt ----
+
+              private static String errorCodeName(int errorCode) {
+                  switch (errorCode) {
+                      case BiometricPrompt.ERROR_USER_CANCELED:
+                      case BiometricPrompt.ERROR_CANCELED:
+                          return "user-cancelled";
+                      case BiometricPrompt.ERROR_NEGATIVE_BUTTON:
+                          return "negative-button";
+                      case BiometricPrompt.ERROR_LOCKOUT:
+                          return "lockout";
+                      case BiometricPrompt.ERROR_LOCKOUT_PERMANENT:
+                          return "lockout-permanent";
+                      case BiometricPrompt.ERROR_NO_BIOMETRICS:
+                          return "no-biometric";
+                      case BiometricPrompt.ERROR_HW_NOT_PRESENT:
+                          return "no-hardware";
+                      case BiometricPrompt.ERROR_HW_UNAVAILABLE:
+                          return "hw-unavailable";
+                      case BiometricPrompt.ERROR_TIMEOUT:
+                          return "timeout";
+                      case BiometricPrompt.ERROR_NO_DEVICE_CREDENTIAL:
+                          return "no-device-credential";
+                      case BiometricPrompt.ERROR_NO_SPACE:
+                          return "no-space";
+                      case BiometricPrompt.ERROR_UNABLE_TO_PROCESS:
+                          return "unable-to-process";
+                      default:
+                          return "error-" + errorCode;
+                  }
+              }
+
+              private static String arabicError(String code) {
+                  switch (code) {
+                      case "user-cancelled":
+                          return "اتلغت محاولة البصمة. تقدر تجرب تاني أو تدخل بحساب جوجل.";
+                      case "lockout":
+                          return "محاولات بصمة غلط كتير، فالبصمة وقفت شوية. استنى لحظات وجرب تاني، أو افتح بقفل الموبايل أو حساب جوجل.";
+                      case "lockout-permanent":
+                          return "البصمة اتقفلت بعد محاولات غلط كتير. افتح بقفل الموبايل أو ادخل بحساب جوجل.";
+                      case "no-biometric":
+                          return "مفيش بصمة متسجلة على الموبايل ده دلوقتي. افتح بقفل الموبايل أو ادخل بحساب جوجل.";
+                      case "no-hardware":
+                      case "hw-unavailable":
+                          return "حساس البصمة مش متاح دلوقتي. ادخل بحساب جوجل عشان تكمل.";
+                      case "timeout":
+                          return "محاولة البصمة خدت وقت طويل. جرب تاني.";
+                      default:
+                          return "تعذر تأكيد البصمة. جرب تاني أو ادخل بحساب جوجل.";
+                  }
+              }
+
+              private BiometricPrompt.PromptInfo buildPromptInfo(String title, String subtitle) {
+                  BiometricPrompt.PromptInfo.Builder builder = new BiometricPrompt.PromptInfo.Builder()
+                      .setTitle(title)
+                      .setSubtitle(subtitle)
+                      .setConfirmationRequired(false);
+                  boolean strongOk = strongBiometricCode() == BiometricManager.BIOMETRIC_SUCCESS;
+                  if (Build.VERSION.SDK_INT >= 30) {
+                      int authenticators = strongOk
+                          ? BiometricManager.Authenticators.BIOMETRIC_STRONG
+                              | BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                          : BiometricManager.Authenticators.DEVICE_CREDENTIAL;
+                      builder.setAllowedAuthenticators(authenticators);
+                  } else {
+                      builder.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG);
+                      builder.setNegativeButtonText("الدخول بجوجل");
+                  }
+                  return builder.build();
+              }
+
+              private void promptForLock() {
+                  runPrompt("فتح " + appNameAr, "استخدم بصمتك أو قفل الموبايل", true);
+              }
+
+              private void runPrompt(String title, String subtitle, boolean forLock) {
+                  activity.runOnUiThread(() -> {
+                      if (promptInFlight) {
+                          if (!forLock) notifyJsResult(false, "busy", "A biometric prompt is already open.");
+                          return;
+                      }
+                      try {
+                          Executor executor = ContextCompat.getMainExecutor(activity);
+                          BiometricPrompt prompt = new BiometricPrompt(activity, executor,
+                              new BiometricPrompt.AuthenticationCallback() {
+                                  @Override
+                                  public void onAuthenticationSucceeded(
+                                          @NonNull BiometricPrompt.AuthenticationResult result) {
+                                      promptInFlight = false;
+                                      if (forLock) {
+                                          processUnlocked = true;
+                                          backgroundedAt = 0L;
+                                          setStatus("");
+                                          hideOverlay();
+                                      } else {
+                                          notifyJsResult(true, "ok", "");
+                                      }
+                                  }
+
+                                  @Override
+                                  public void onAuthenticationError(int errorCode, @NonNull CharSequence errString) {
+                                      promptInFlight = false;
+                                      String code = errorCodeName(errorCode);
+                                      if (forLock) {
+                                          if ("negative-button".equals(code)) {
+                                              startGoogleFallback();
+                                          } else {
+                                              refreshOverlayButtons();
+                                              setStatus(arabicError(code));
+                                          }
+                                      } else {
+                                          notifyJsResult(false, code, errString == null ? "" : errString.toString());
+                                      }
+                                  }
+
+                                  @Override
+                                  public void onAuthenticationFailed() {
+                                      if (forLock) setStatus("البصمة مش متعرف عليها، جرّب تاني.");
+                                  }
+                              });
+                          promptInFlight = true;
+                          prompt.authenticate(buildPromptInfo(title, subtitle));
+                      } catch (Throwable t) {
+                          promptInFlight = false;
+                          if (forLock) {
+                              refreshOverlayButtons();
+                              setStatus(arabicError("hw-unavailable"));
+                          } else {
+                              notifyJsResult(false, "start-failed", String.valueOf(t.getMessage()));
+                          }
+                      }
+                  });
+              }
+
+              // ---- Google fallback ----
+
+              private void startGoogleFallback() {
+                  // The lock is cleared first: after sign-out the next account on this
+                  // phone must not inherit it. The overlay stays up until the web layer
+                  // acknowledges (sign-out done, Google sign-in shown), so the saved
+                  // session is never visible in between.
+                  try {
+                      prefs().edit().putBoolean(KEY_ENABLED, false).remove(KEY_UID).apply();
+                  } catch (Throwable ignored) {}
+                  processUnlocked = true;
+                  backgroundedAt = 0L;
+                  fallbackPending = true;
+                  fallbackAttempts = 0;
+                  if (overlay == null) buildOverlay();
+                  showOverlay(false);
+                  setStatus("بنجهز تسجيل الدخول بحساب جوجل...");
+                  if (primaryButton != null) primaryButton.setVisibility(View.GONE);
+                  tryCallFallbackJs();
+              }
+
+              private void tryCallFallbackJs() {
+                  if (!fallbackPending) return;
+                  WebView webView = null;
+                  try {
+                      webView = webViewSupplier.get();
+                  } catch (Throwable ignored) {}
+                  if (webView == null) {
+                      scheduleFallbackRetry();
+                      return;
+                  }
+                  final WebView target = webView;
+                  activity.runOnUiThread(() -> {
+                      try {
+                          target.evaluateJavascript(
+                              "(function(){if(window.__dawayaBiometricFallbackGoogle){"
+                                  + "window.__dawayaBiometricFallbackGoogle();return 'called';}return 'missing';})()",
+                              value -> {
+                                  if (value != null && value.contains("called")) {
+                                      // Web handler is running; it acknowledges when the
+                                      // sign-out finished. If it never does, offer a retry
+                                      // instead of dropping the overlay over a live session.
+                                      handler.postDelayed(() -> {
+                                          if (fallbackPending) {
+                                              setStatus("لسه بنجهز تسجيل الدخول. اضغط «الدخول بحساب جوجل» تاني لو الشاشة ما اتغيرتش.");
+                                              if (googleButton != null) googleButton.setEnabled(true);
+                                          }
+                                      }, 20000L);
+                                  } else {
+                                      scheduleFallbackRetry();
+                                  }
+                              });
+                      } catch (Throwable t) {
+                          scheduleFallbackRetry();
+                      }
+                  });
+              }
+
+              private void scheduleFallbackRetry() {
+                  if (!fallbackPending) return;
+                  fallbackAttempts++;
+                  if (fallbackAttempts > 30) {
+                      setStatus("التطبيق لسه بيجهز. اضغط «الدخول بحساب جوجل» تاني.");
+                      if (googleButton != null) googleButton.setEnabled(true);
+                      fallbackPending = false;
+                      return;
+                  }
+                  handler.postDelayed(this::tryCallFallbackJs, 1000L);
+              }
+
+              // ---- JS bridge (window.DawayaBiometricBridge) ----
+
+              private void notifyJsResult(boolean ok, String code, String message) {
+                  try {
+                      JSONObject result = new JSONObject();
+                      result.put("ok", ok);
+                      result.put("code", code);
+                      result.put("message", message == null ? "" : message);
+                      final String js = "if(window.__onAndroidBiometricResult){window.__onAndroidBiometricResult("
+                          + JSONObject.quote(result.toString()) + ");}";
+                      activity.runOnUiThread(() -> {
+                          try {
+                              WebView webView = webViewSupplier.get();
+                              if (webView != null) webView.evaluateJavascript(js, null);
+                          } catch (Throwable ignored) {}
+                      });
+                  } catch (Throwable ignored) {}
+              }
+
+              public final class Bridge {
+                  @JavascriptInterface
+                  public String biometricStatus() {
+                      try {
+                          int code = strongBiometricCode();
+                          JSONObject status = new JSONObject();
+                          status.put("available", code == BiometricManager.BIOMETRIC_SUCCESS);
+                          status.put("enrolled", code == BiometricManager.BIOMETRIC_SUCCESS);
+                          status.put("code", code);
+                          status.put("enabled", isEnabled());
+                          status.put("uid", boundUid());
+                          return status.toString();
+                      } catch (Throwable t) {
+                          return "{\"available\":false,\"enrolled\":false,\"code\":-1,\"enabled\":false,\"uid\":\"\"}";
+                      }
+                  }
+
+                  @JavascriptInterface
+                  public boolean isBiometricLockEnabled() {
+                      return isEnabled();
+                  }
+
+                  @JavascriptInterface
+                  public boolean setBiometricLockEnabled(boolean enabled, String uid) {
+                      try {
+                          SharedPreferences.Editor editor = prefs().edit().putBoolean(KEY_ENABLED, enabled);
+                          if (enabled && uid != null && !uid.isEmpty()) {
+                              editor.putString(KEY_UID, uid);
+                          } else {
+                              editor.remove(KEY_UID);
+                          }
+                          boolean saved = editor.commit();
+                          // The user just confirmed with the prompt (enable) or turned
+                          // the lock off: never re-lock immediately on the next resume.
+                          processUnlocked = true;
+                          backgroundedAt = 0L;
+                          if (!enabled) hideOverlay();
+                          return saved;
+                      } catch (Throwable t) {
+                          return false;
+                      }
+                  }
+
+                  @JavascriptInterface
+                  public boolean authenticateBiometric(String title, String subtitle) {
+                      runPrompt(
+                          title == null || title.isEmpty() ? "تأكيد الهوية" : title,
+                          subtitle == null || subtitle.isEmpty() ? "استخدم بصمتك أو قفل الموبايل" : subtitle,
+                          false);
+                      return true;
+                  }
+
+                  @JavascriptInterface
+                  public void biometricFallbackAcknowledged() {
+                      fallbackPending = false;
+                      hideOverlay();
+                  }
+
+                  @JavascriptInterface
+                  public void clearBiometricLock() {
+                      setBiometricLockEnabled(false, "");
+                  }
+              }
+
+              public Bridge bridge() {
+                  return new Bridge();
+              }
+          }
+          EOF
+
           cat << 'EOF' > android/app/src/main/java/com/dawaya/health/MainActivity.java
           package com.dawaya.health;
 
-          import android.accounts.AccountManager;
           import android.annotation.SuppressLint;
           import android.app.Activity;
           import android.app.AlarmManager;
@@ -781,6 +1381,7 @@ jobs:
               private boolean liveFallbackDone = false;
               private boolean liveReloadDone = false;
               private TextToSpeech nativeTts = null;
+              private DawayaBiometricLock biometricLock = null;
 
               private boolean isDeviceOnline() {
                   try {
@@ -791,22 +1392,6 @@ jobs:
                   } catch (Throwable t) {
                       return false;
                   }
-              }
-
-              private void notifyJsGoogleAccountResult(final String email) {
-                  try {
-                      runOnUiThread(() -> {
-                          try {
-                              if (this.bridge != null && this.bridge.getWebView() != null) {
-                                  String safe = email == null ? "" : email.replace("'", "").replace("\"", "");
-                                  this.bridge.getWebView().evaluateJavascript(
-                                      "if(window.__onAndroidGoogleAccountPicked){window.__onAndroidGoogleAccountPicked('" + safe + "');}",
-                                      null
-                                  );
-                              }
-                          } catch (Throwable ignored) {}
-                      });
-                  } catch (Throwable ignored) {}
               }
 
               private static final String DAWAYA_WEB_CLIENT_ID = "587128607410-u13fth2scjgs4tbce5eh03ehm72g71n7.apps.googleusercontent.com";
@@ -892,57 +1477,9 @@ jobs:
               }
 
 
-              private void requestGoogleOAuthTokenForAccount(final String email) {
-                  try {
-                      final AccountManager am = AccountManager.get(MainActivity.this);
-                      final android.accounts.Account account = new android.accounts.Account(email, "com.google");
-                      final String scope = "oauth2:https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile";
-                      am.getAuthToken(
-                          account,
-                          scope,
-                          null,
-                          MainActivity.this,
-                          future -> {
-                              new Thread(() -> {
-                                  try {
-                                      android.os.Bundle bundle = future.getResult();
-                                      String token = bundle.getString(AccountManager.KEY_AUTHTOKEN);
-                                      if (token != null && !token.isEmpty()) {
-                                          am.invalidateAuthToken("com.google", token);
-                                          android.os.Bundle freshBundle = am.getAuthToken(
-                                              account, scope, null, MainActivity.this, null, null
-                                          ).getResult();
-                                          String freshToken = freshBundle.getString(AccountManager.KEY_AUTHTOKEN);
-                                          if (freshToken != null && !freshToken.isEmpty()) {
-                                              token = freshToken;
-                                          }
-                                          notifyJsGoogleAccountResult(email + "|" + token);
-                                          return;
-                                      }
-                                  } catch (Throwable ignored) {}
-                                  notifyJsGoogleAccountResult(email);
-                              }).start();
-                          },
-                          null
-                      );
-                  } catch (Throwable t) {
-                      notifyJsGoogleAccountResult(email);
-                  }
-              }
-
               @Override
               protected void onActivityResult(int requestCode, int resultCode, Intent data) {
                   super.onActivityResult(requestCode, resultCode, data);
-                  if (requestCode == 9001) {
-                      if (resultCode == Activity.RESULT_OK && data != null) {
-                          String accountName = data.getStringExtra(AccountManager.KEY_ACCOUNT_NAME);
-                          if (accountName != null && !accountName.isEmpty()) {
-                              requestGoogleOAuthTokenForAccount(accountName);
-                              return;
-                          }
-                      }
-                      notifyJsGoogleAccountResult("__CANCELLED__");
-                  }
                   if (requestCode == 9002) {
                       if (resultCode == Activity.RESULT_OK && data != null) {
                           ArrayList<String> matches = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
@@ -975,11 +1512,36 @@ jobs:
               }
 
               @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  // Biometric app lock: cover the WebView before any
+                  // saved-session content can show on a cold start.
+                  biometricLock = new DawayaBiometricLock(
+                      this,
+                      () -> (this.bridge != null ? this.bridge.getWebView() : null),
+                      "دوايا");
+                  biometricLock.onCreateLock();
+              }
+
+              @Override
               public void onResume() {
                   super.onResume();
                   if (!isWebViewConfigured) {
                       configureWebViewSafely();
                   }
+                  if (biometricLock != null) biometricLock.onResumeLock();
+              }
+
+              @Override
+              public void onPause() {
+                  if (biometricLock != null) biometricLock.onPauseLock();
+                  super.onPause();
+              }
+
+              @Override
+              public void onBackPressed() {
+                  if (biometricLock != null && biometricLock.onBackPressedLock()) return;
+                  super.onBackPressed();
               }
 
               private String pendingDeepLinkPath() {
@@ -1069,7 +1631,7 @@ jobs:
                   // whenever native code changes in a way the web code depends on.
                   @JavascriptInterface
                   public int nativeLevel() {
-                      return 2;
+                      return 3;
                   }
 
                   @JavascriptInterface
@@ -1219,42 +1781,6 @@ jobs:
                   }
 
                   @JavascriptInterface
-                  public boolean pickGoogleAccount() {
-                      try {
-                          runOnUiThread(() -> {
-                              try {
-                                  Intent intent = AccountManager.newChooseAccountIntent(
-                                      null,
-                                      null,
-                                      new String[]{"com.google"},
-                                      null,
-                                      null,
-                                      null,
-                                      null
-                                  );
-                                  startActivityForResult(intent, 9001);
-                              } catch (Throwable t) {
-                                  notifyJsGoogleAccountResult("__CANCELLED__");
-                              }
-                          });
-                          return true;
-                      } catch (Throwable t) {
-                          return false;
-                      }
-                  }
-
-                  @JavascriptInterface
-                  public boolean getGoogleTokenForEmail(final String email) {
-                      if (email == null || email.trim().isEmpty()) return false;
-                      try {
-                          runOnUiThread(() -> requestGoogleOAuthTokenForAccount(email.trim()));
-                          return true;
-                      } catch (Throwable t) {
-                          return false;
-                      }
-                  }
-
-                  @JavascriptInterface
                   public boolean scheduleExactAlarm(int id, double triggerAtMillisDouble, String title, String body) {
                       try {
                           runOnUiThread(() -> requestNotificationPermissionIfNeeded());
@@ -1393,9 +1919,9 @@ jobs:
                           android.content.SharedPreferences prefs =
                               getSharedPreferences("dawaya_apk", Context.MODE_PRIVATE);
                           int seenVersion = prefs.getInt("version_code", 0);
-                          if (seenVersion != 30305) {
+                          if (seenVersion != 30306) {
                               webView.clearCache(true);
-                              prefs.edit().putInt("version_code", 30305).apply();
+                              prefs.edit().putInt("version_code", 30306).apply();
                           }
                       } catch (Throwable ignored) {}
                       WebSettings settings = webView.getSettings();
@@ -1409,19 +1935,26 @@ jobs:
                       try {
                           String realUa = settings.getUserAgentString();
                           if (realUa != null && !realUa.contains("DawayaAndroid")) {
-                              settings.setUserAgentString(realUa + " DawayaAndroid/3.3.5");
+                              settings.setUserAgentString(realUa + " DawayaAndroid/3.3.6");
                           }
                       } catch (Throwable ignored) {}
                       settings.setGeolocationEnabled(true);
                       settings.setMediaPlaybackRequiresUserGesture(false);
 
                       webView.addJavascriptInterface(new AndroidAlarmBridge(), "AndroidAlarmBridge");
+                      if (biometricLock == null) {
+                          biometricLock = new DawayaBiometricLock(
+                              MainActivity.this,
+                              () -> (MainActivity.this.bridge != null ? MainActivity.this.bridge.getWebView() : null),
+                              "دوايا");
+                      }
+                      webView.addJavascriptInterface(biometricLock.bridge(), "DawayaBiometricBridge");
 
                       CookieManager cookieManager = CookieManager.getInstance();
                       cookieManager.setAcceptCookie(true);
                       cookieManager.setAcceptThirdPartyCookies(webView, true);
 
-                      // White-page fix (3.3.5): subclass Capacitor's own
+                      // White-page fix (3.3.6): subclass Capacitor's own
                       // BridgeWebViewClient instead of replacing it (3.3.4
                       // replaced it, losing bridge lifecycle/navigation
                       // handling and allowNavigation enforcement), and never
@@ -1774,6 +2307,8 @@ jobs:
           if "firebase-messaging" not in g:
               g = g.replace("dependencies {",
                   "dependencies {\n    implementation 'com.google.firebase:firebase-messaging:23.4.1'", 1)
+          if "androidx.biometric:biometric" not in g:
+              g = g.replace("dependencies {", "dependencies {\n    implementation 'androidx.biometric:biometric:1.1.0'", 1)
           if "androidx.credentials:credentials" not in g:
               g = g.replace("dependencies {", "dependencies {\n    implementation 'androidx.credentials:credentials:1.2.2'\n    implementation 'androidx.credentials:credentials-play-services-auth:1.2.2'\n    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.0'", 1)
           signing_block = '''
@@ -1796,8 +2331,8 @@ jobs:
               # IMPORTANT: Replace "release {" inside buildTypes FIRST before inserting signingConfigs!
               g = g.replace("release {", "release {\n            signingConfig signingConfigs.release", 1)
               g = g.replace("buildTypes {", signing_block + "\n    buildTypes {", 1)
-          g = re.sub(r"versionCode\s+\d+", "versionCode 30305", g)
-          g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.3.5"', g)
+          g = re.sub(r"versionCode\s+\d+", "versionCode 30306", g)
+          g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.3.6"', g)
           with open(p, "w", encoding="utf-8") as f:
               f.write(g)
           PYGRADLE
@@ -1820,11 +2355,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view v3.3.5 --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload v3.3.5 DAWAYA.apk Antibiotic-Awareness.apk --repo "${{ github.repository }}" --clobber
-            gh release edit v3.3.5 --repo "${{ github.repository }}" --latest
+          if gh release view v3.3.6 --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload v3.3.6 DAWAYA.apk Antibiotic-Awareness.apk --repo "${{ github.repository }}" --clobber
+            gh release edit v3.3.6 --repo "${{ github.repository }}" --latest
           else
-            gh release create v3.3.5 DAWAYA.apk Antibiotic-Awareness.apk \
+            gh release create v3.3.6 DAWAYA.apk Antibiotic-Awareness.apk \
               --repo "${{ github.repository }}" \
               --target "${{ github.sha }}" \
               --title "تطبيق دوايا | DAWAYA الرسمي للأندرويد (Official Android APK)" \

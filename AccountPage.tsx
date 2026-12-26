@@ -11,7 +11,15 @@ import {
  updateProfile,
 } from 'firebase/auth';
 import { auth } from './firebase';
-import { useAuth } from './authContext';
+import { requestAndroidGoogleCredential, useAuth } from './authContext';
+import {
+ biometricErrorMessageAr,
+ biometricStatus,
+ disableBiometricLock,
+ enableBiometricLock,
+ hasBiometricBridge,
+ isAndroidAppShell,
+} from './biometricLock';
 import { Lang, SUPPORTED_LANGS, useLang } from './i18n';
 import { useTheme } from './theme';
 import {
@@ -68,6 +76,10 @@ export default function AccountPage() {
  const [accountCodeLoading, setAccountCodeLoading] = useState(false);
  const [accountCodeError, setAccountCodeError] = useState('');
  const [accountCodeCopied, setAccountCodeCopied] = useState(false);
+ const [biometricAvailable, setBiometricAvailable] = useState(false);
+ const [biometricEnabled, setBiometricEnabled] = useState(false);
+ const [biometricBusy, setBiometricBusy] = useState(false);
+ const [biometricMessage, setBiometricMessage] = useState('');
 
  const notify = (msg: string, isErr = false, target: 'profile' | 'password' = 'profile') => {
  setNoticeTarget(target);
@@ -132,6 +144,18 @@ export default function AccountPage() {
  }, [user?.uid]);
 
  useEffect(() => {
+ // Biometric app lock: only inside the Android app, only when the phone
+ // actually has an enrolled fingerprint/face. Otherwise the card is hidden.
+ if (!user?.uid || !hasBiometricBridge()) {
+ setBiometricAvailable(false);
+ return;
+ }
+ const status = biometricStatus();
+ setBiometricAvailable(Boolean(status?.available));
+ setBiometricEnabled(Boolean(status?.enabled && status?.uid === user.uid));
+ }, [user?.uid]);
+
+ useEffect(() => {
  if (!phone && state.customerPhone) setPhone(state.customerPhone);
  if (!address && state.customerAddress) setAddress(state.customerAddress);
  }, [state.customerPhone, state.customerAddress]);
@@ -168,6 +192,29 @@ export default function AccountPage() {
  notify(isAr ? 'تعذر حفظ التعديلات حالياً. جرّب تاني.': 'Failed to save changes. Try again.', true);
  } finally {
  setSavingProfile(false);
+ }
+ };
+
+ const handleToggleBiometricLock = async () => {
+ if (!user?.uid || biometricBusy) return;
+ setBiometricBusy(true);
+ setBiometricMessage('');
+ try {
+ const result = biometricEnabled
+ ? await disableBiometricLock()
+ : await enableBiometricLock(user.uid);
+ if (result.ok) {
+ setBiometricEnabled(!biometricEnabled);
+ setBiometricMessage(
+ biometricEnabled
+ ? (isAr ? 'اتوقف قفل البصمة. التطبيق هيفتح على طول من غير بصمة.' : 'Biometric lock is off. The app will open without a fingerprint.')
+ : (isAr ? 'اتفعّل قفل البصمة. كل مرة تفتح التطبيق أو ترجعله بعد شوية هيطلب بصمتك أو قفل الموبايل، وتقدر دايمًا تدخل بحساب جوجل.' : 'Biometric lock is on. Opening the app will ask for your fingerprint or phone lock, and Google sign-in always remains available.')
+ );
+ } else if (result.code !== 'user-cancelled' && result.code !== 'negative-button') {
+ setBiometricMessage(isAr ? biometricErrorMessageAr(result.code) : 'Could not confirm your fingerprint. Try again.');
+ }
+ } finally {
+ setBiometricBusy(false);
  }
  };
 
@@ -258,6 +305,11 @@ export default function AccountPage() {
  if (isPasswordProvider) {
  if (!current.email || !deletePassword) throw new Error('password-required');
  await reauthenticateWithCredential(current, EmailAuthProvider.credential(current.email, deletePassword));
+ } else if (isAndroidAppShell()) {
+ // No WebView popup inside the app: official Google sheet + credential.
+ const native = await requestAndroidGoogleCredential();
+ if (!native.ok) throw new Error('native/google-' + native.code);
+ await reauthenticateWithCredential(current, GoogleAuthProvider.credential(native.idToken));
  } else {
  await reauthenticateWithPopup(current, new GoogleAuthProvider());
  }
@@ -484,6 +536,40 @@ export default function AccountPage() {
  <strong style={{ fontSize: '0.96rem', color: '#0D1F38'}}>
  {isAr ? 'الأمان وكلمة المرور': 'Security & Password'}
  </strong>
+ {biometricAvailable && (
+ <div style={{ display: 'grid', gap: '8px', background: '#F8FAFC', padding: '12px', borderRadius: '12px', border: '1px solid #E2E8F0'}}>
+ <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
+ <strong style={{ fontSize: '0.86rem', color: '#0D1F38'}}>
+ {isAr ? 'قفل التطبيق بالبصمة': 'Biometric app lock'}
+ </strong>
+ <button
+ type="button"
+ role="switch"
+ aria-checked={biometricEnabled}
+ aria-label={isAr ? 'قفل التطبيق بالبصمة' : 'Biometric app lock'}
+ disabled={biometricBusy}
+ onClick={() => void handleToggleBiometricLock()}
+ style={{ background: biometricEnabled ? '#0a6b4e' : '#FFFFFF', color: biometricEnabled ? '#FFFFFF' : '#0D1F38', border: '1.5px solid #0a6b4e', borderRadius: '999px', padding: '7px 16px', fontWeight: 900, fontSize: '0.8rem', cursor: 'pointer'}}
+ >
+ {biometricBusy
+ ? (isAr ? 'استنى لحظة...' : 'One moment...')
+ : biometricEnabled
+ ? (isAr ? 'مفعّل' : 'On')
+ : (isAr ? 'تفعيل' : 'Turn on')}
+ </button>
+ </div>
+ <p style={{ margin: 0, fontSize: '0.78rem', color: '#334155', lineHeight: 1.7}}>
+ {isAr
+ ? 'لما تفعّله، التطبيق هيطلب بصمتك أو قفل الموبايل كل مرة تفتحه أو ترجعله بعد ما تبعد عنه شوية. جلستك بتفضل محفوظة، ولو البصمة ما اشتغلتش تقدر دايمًا تدخل بحساب جوجل.'
+ : 'When on, the app asks for your fingerprint or phone lock whenever you open it or return after a while. Your session stays saved, and Google sign-in always remains available.'}
+ </p>
+ {biometricMessage && (
+ <p role="status" aria-live="polite" style={{ margin: 0, fontSize: '0.8rem', fontWeight: 800, color: '#334155', lineHeight: 1.7}}>
+ {biometricMessage}
+ </p>
+ )}
+ </div>
+ )}
  {isPasswordProvider ? (
  <>
  <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155'}}>
