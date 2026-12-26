@@ -200,13 +200,25 @@ if (!ssrMedicineArticle && typeof document !== 'undefined') {
     const splashObserver = new MutationObserver(() => {
       if (splashReady()) releaseSplash();
     });
-    const splashCap = window.setTimeout(releaseSplash, 3000);
+    const splashCap = window.setTimeout(releaseSplash, isCapacitorNative ? 12000 : 3000);
     splashObserver.observe(rootEl, { childList: true, subtree: true });
     if (splashReady()) releaseSplash();
   }
 }
 
 mountApp();
+
+// Inside the Android app a stale service worker from an earlier in-app
+// visit to this origin can serve a dead shell (white page). Registration
+// is skipped natively, but an existing registration must be removed too.
+if ('serviceWorker'in navigator && isCapacitorNative) {
+  navigator.serviceWorker.getRegistrations()
+    .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+    .catch(() => {});
+  if ('caches'in window) {
+    caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))).catch(() => {});
+  }
+}
 
 // Register Service Worker at the right scope (supports both Cloudflare root & GitHub Pages subpath)
 if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protocol !== 'file:') {

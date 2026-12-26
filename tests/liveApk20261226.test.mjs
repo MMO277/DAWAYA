@@ -13,13 +13,26 @@ test('Android app opens the live dawaya.online site when online', () => {
 
 test('bundled offline copy remains the fallback when live site is unreachable', () => {
   assert.match(workflow, /LOCAL_OFFLINE_URL = "https:\/\/localhost"/);
-  assert.match(workflow, /failedUrl\.startsWith\(LIVE_OTA_URL\)/);
-  assert.match(workflow, /view\.loadUrl\(LOCAL_OFFLINE_URL\)/);
+  assert.match(workflow, /isLiveMainFrame/);
+  assert.match(workflow, /webView\.loadUrl\(LOCAL_OFFLINE_URL\)/);
   assert.match(workflow, /webDir: 'dist'/);
 });
 
 test('live APK release version is bumped so phones accept the update', () => {
-  assert.match(workflow, /versionCode 30304/);
-  assert.match(workflow, /versionName "3\.3\.4"/);
-  assert.match(workflow, /gh release (?:view|upload|edit|create) v3\.3\.4/);
+  assert.match(workflow, /versionCode 30305/);
+  assert.match(workflow, /versionName "3\.3\.5"/);
+  assert.match(workflow, /gh release (?:view|upload|edit|create) v3\.3\.5/);
+});
+
+test('white page fix: subclass Bridge client, blank/error falls back, no server.url', () => {
+  assert.doesNotMatch(workflow, /url: 'https:\/\/dawaya\.online'/);
+  assert.match(workflow, /new BridgeWebViewClient\(this\.bridge\)/);
+  assert.match(workflow, /setBackgroundColor\(0xFF101E36\)/);
+  assert.match(workflow, /clearCache\(true\)/);
+  assert.match(workflow, /watchdog blank live page/);
+  assert.match(workflow, /onReceivedHttpError/);
+  assert.match(workflow, /onReceivedSslError/);
+  assert.match(workflow, /onRenderProcessGone/);
+  assert.match(workflow, /querySelector\('\.app'\)/);
+  assert.match(workflow, /fallbackToBundled\.run\(\)/);
 });

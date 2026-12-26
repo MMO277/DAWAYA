@@ -50,7 +50,7 @@ test('splash hides when the route is ready, with a hard cap, look unchanged', ()
   assert.ok(main.includes('document.body.appendChild(splash)'), 'lifted out of #root unchanged');
   assert.ok(main.includes("rootEl.querySelector('.app')") && main.includes("!rootEl.querySelector('.dw-page-skel')"),
     'ready = layout present, skeleton gone');
-  assert.ok(main.includes('setTimeout(releaseSplash, 3000)'), 'hard cap reveals skeleton/error');
+  assert.ok(main.includes('setTimeout(releaseSplash, isCapacitorNative ? 12000 : 3000)'), 'hard cap reveals skeleton/error');
   assert.ok(main.includes('if (!ssrMedicineArticle'), 'SSR medicine keeps its article hold');
   const html = read('index.html');
   assert.ok(html.includes('.dw-init-splash{position:fixed;inset:0;z-index:99999;background:#101E36'),

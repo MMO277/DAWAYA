@@ -34,7 +34,7 @@
         }
         window.addEventListener('error', function (e) {
           var t = e && e.target;
-          if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) {
+          if (t && (t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && t.rel !== 'modulepreload'))) {
             var src = t.src || t.href || '';
             if (src.indexOf('/assets/') !== -1) recover();
           }
