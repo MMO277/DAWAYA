@@ -1,0 +1,35 @@
+# Backstop for push notifications: every 5 minutes, ask the server to
+# send any order-status/chat push that an immediate hook missed (e.g. a
+# pharmacy chat message sent from the pharmacy app). Sends are deduped
+# server-side per event, so overlap with immediate hooks is harmless.
+# Uses the same maintenance secret as retention cleanup (already set in
+# Pages env + GitHub secrets). Commerce stays closed; this only notifies.
+name: Push sweep
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: push-sweep
+  cancel-in-progress: false
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send any missed order/chat pushes (production)
+        shell: bash
+        env:
+          MAINTENANCE_SECRET: ${{ secrets.RETENTION_CLEANUP_SECRET }}
+        run: |
+          set -eu
+          if [ -z "${MAINTENANCE_SECRET:-}" ]; then
+            echo "maintenance secret not configured; skipping"
+            exit 0
+          fi
+          code="$(curl -sS -o /tmp/out.json -w '%{http_code}' --max-time 60 \
+            -X POST -H "x-maintenance-secret: ${MAINTENANCE_SECRET}" \
+            https://dawaya.online/api/maintenance/push-sweep)"
+          cat /tmp/out.json; echo
+          test "$code" = "200"

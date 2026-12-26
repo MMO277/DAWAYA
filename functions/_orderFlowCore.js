@@ -1869,8 +1869,22 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ writes }),
       });
-      if (commit.ok)
+      if (commit.ok) {
+        // Push the patient when someone else moved their order (pharmacy
+        // cancel, courier picked_up/delivered, …). Dynamic import avoids
+        // a module cycle (_pushCore imports this file); best-effort and
+        // deduped, so it can never delay or fail the order action.
+        if (patientUid && claims.uid !== patientUid
+            && plan.remoteStatus && plan.remoteStatus !== order.status) {
+          import('./_pushCore.js').then((push) => {
+            const notification = push.orderStatusNotification(orderId, plan.remoteStatus);
+            if (notification) push.pushInBackground(
+              context, env, patientUid, notification,
+              push.statusDedupeKey(orderId, plan.remoteStatus), fetchFn);
+          }).catch(() => {});
+        }
         return reply({ ok: true, already: Boolean(plan.already), status: plan.remoteStatus, message: plan.message, ...(plan.response || {}) }, 200, headers);
+      }
       if (commit.status !== 409 && commit.status !== 400)
         throw err('ORDER_FLOW_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي، ومفيش حاجة اتغيرت.');
     }

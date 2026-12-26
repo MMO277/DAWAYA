@@ -173,6 +173,10 @@ jobs:
           rm -rf android
           npx cap add android
           npx cap sync android
+          # FCM identity for com.dawaya.health (public client identifiers,
+          # same Firebase project as the website; no billing involved).
+          cp resources/google-services.json android/app/google-services.json
+          grep -q 'com.dawaya.health' android/app/google-services.json
 
       - name: Apply Website Icon & Website Name to Android APK Launcher
         run: |
@@ -273,7 +277,8 @@ jobs:
               "com.android.alarm.permission.SET_ALARM",
               "android.permission.USE_FULL_SCREEN_INTENT",
               "android.permission.VIBRATE",
-              "android.permission.WAKE_LOCK"
+              "android.permission.WAKE_LOCK",
+              "android.permission.RECEIVE_BOOT_COMPLETED"
           ]
           inject_perms = "\n".join([f"    <uses-permission android:name=\"{perm}\" />" for perm in perms if perm not in xml])
           features = [
@@ -288,7 +293,24 @@ jobs:
           receiver_tag = "        <receiver android:name=\".DoseAlarmReceiver\" android:enabled=\"true\" android:exported=\"false\" />\n    </application>"
           if ".DoseAlarmReceiver" not in xml and "</application>" in xml:
               xml = xml.replace("</application>", receiver_tag)
-          removed_perms = ["android.permission.MODIFY_AUDIO_SETTINGS","android.permission.READ_MEDIA_IMAGES","android.permission.READ_EXTERNAL_STORAGE","android.permission.WRITE_EXTERNAL_STORAGE","android.permission.SCHEDULE_EXACT_ALARM","android.permission.RECEIVE_BOOT_COMPLETED","android.permission.REQUEST_INSTALL_PACKAGES"]
+          # Push (FCM) service + boot receiver that re-arms dose alarms
+          # after a restart, so medicine reminders survive a reboot.
+          push_tags = (
+              '        <service android:name=".DawayaMessagingService" android:exported="false">\n'
+              '            <intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT" /></intent-filter>\n'
+              '        </service>\n'
+              '        <receiver android:name=".DawayaBootReceiver" android:enabled="true" android:exported="true">\n'
+              '            <intent-filter>\n'
+              '                <action android:name="android.intent.action.BOOT_COMPLETED" />\n'
+              '                <action android:name="android.intent.action.QUICKBOOT_POWERON" />\n'
+              '            </intent-filter>\n'
+              '        </receiver>\n'
+              '        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="dawaya_orders" />\n'
+              '    </application>'
+          )
+          if ".DawayaMessagingService" not in xml and "</application>" in xml:
+              xml = xml.replace("</application>", push_tags, 1)
+          removed_perms = ["android.permission.MODIFY_AUDIO_SETTINGS","android.permission.READ_MEDIA_IMAGES","android.permission.READ_EXTERNAL_STORAGE","android.permission.WRITE_EXTERNAL_STORAGE","android.permission.SCHEDULE_EXACT_ALARM","android.permission.REQUEST_INSTALL_PACKAGES"]
           for perm in removed_perms:
               xml = re.sub(r'\s*<uses-permission[^>]*android:name="' + re.escape(perm) + r'"[^>]*/>', '', xml)
               if perm not in xml:
@@ -346,6 +368,7 @@ jobs:
                       }
                   } catch (Throwable ignored) {}
 
+                  try { DawayaAlarmStore.forget(context, intent != null ? intent.getIntExtra("id", 99999) : 99999); } catch (Throwable ignored) {}
                   String title = intent != null ? intent.getStringExtra("title") : null;
                   String body = intent != null ? intent.getStringExtra("body") : null;
                   int id = intent != null ? intent.getIntExtra("id", 99999) : 99999;
@@ -443,6 +466,260 @@ jobs:
                               }, 10000L);
                           }
                       }
+                  } catch (Throwable ignored) {}
+              }
+          }
+          EOF
+
+          cat << 'EOF' > android/app/src/main/java/com/dawaya/health/DawayaAlarmStore.java
+          package com.dawaya.health;
+
+          import android.app.AlarmManager;
+          import android.app.PendingIntent;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.os.Build;
+          import org.json.JSONArray;
+          import org.json.JSONObject;
+
+          /** Persists scheduled dose alarms so they can be re-armed after a
+           * reboot (AlarmManager registrations do not survive one). */
+          public final class DawayaAlarmStore {
+              private static final String PREFS = "dawaya_dose_alarms";
+              private static final String KEY = "alarms_json";
+
+              private DawayaAlarmStore() {}
+
+              private static JSONArray load(Context ctx) {
+                  try {
+                      String raw = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                          .getString(KEY, "[]");
+                      return new JSONArray(raw == null ? "[]" : raw);
+                  } catch (Throwable t) {
+                      return new JSONArray();
+                  }
+              }
+
+              private static void save(Context ctx, JSONArray arr) {
+                  try {
+                      ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                          .edit().putString(KEY, arr.toString()).apply();
+                  } catch (Throwable ignored) {}
+              }
+
+              public static void remember(Context ctx, int id, long triggerAtMillis, String title, String body) {
+                  try {
+                      JSONArray arr = load(ctx);
+                      JSONArray next = new JSONArray();
+                      for (int i = 0; i < arr.length(); i++) {
+                          JSONObject o = arr.optJSONObject(i);
+                          if (o != null && o.optInt("id", -1) != id) next.put(o);
+                      }
+                      JSONObject entry = new JSONObject();
+                      entry.put("id", id);
+                      entry.put("at", triggerAtMillis);
+                      entry.put("title", title == null ? "" : title);
+                      entry.put("body", body == null ? "" : body);
+                      next.put(entry);
+                      save(ctx, next);
+                  } catch (Throwable ignored) {}
+              }
+
+              public static void forget(Context ctx, int id) {
+                  try {
+                      JSONArray arr = load(ctx);
+                      JSONArray next = new JSONArray();
+                      for (int i = 0; i < arr.length(); i++) {
+                          JSONObject o = arr.optJSONObject(i);
+                          if (o != null && o.optInt("id", -1) != id) next.put(o);
+                      }
+                      save(ctx, next);
+                  } catch (Throwable ignored) {}
+              }
+
+              /** Re-arm every future alarm; drop (and report) ones that
+               * passed while the phone was off, within the last 2 hours. */
+              public static void rearmAll(Context ctx) {
+                  try {
+                      long now = System.currentTimeMillis();
+                      JSONArray arr = load(ctx);
+                      JSONArray keep = new JSONArray();
+                      AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+                      for (int i = 0; i < arr.length(); i++) {
+                          JSONObject o = arr.optJSONObject(i);
+                          if (o == null) continue;
+                          int id = o.optInt("id", 99999);
+                          long at = o.optLong("at", 0L);
+                          String title = o.optString("title", "");
+                          String body = o.optString("body", "");
+                          if (at > now && am != null) {
+                              Intent intent = new Intent(ctx, DoseAlarmReceiver.class);
+                              intent.setAction("com.dawaya.health.DOSE_ALARM_" + id);
+                              intent.putExtra("id", id);
+                              intent.putExtra("title", title);
+                              intent.putExtra("body", body);
+                              int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+                              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                                  flags |= PendingIntent.FLAG_IMMUTABLE;
+                              }
+                              PendingIntent pi = PendingIntent.getBroadcast(ctx, id, intent, flags);
+                              Intent showIntent = new Intent(ctx, MainActivity.class);
+                              PendingIntent showPi = PendingIntent.getActivity(ctx, id, showIntent, flags);
+                              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                                  am.setAlarmClock(new AlarmManager.AlarmClockInfo(at, showPi), pi);
+                              } else {
+                                  am.setExact(AlarmManager.RTC_WAKEUP, at, pi);
+                              }
+                              keep.put(o);
+                          } else if (at > 0 && now - at <= 2L * 60L * 60L * 1000L) {
+                              // Dose time passed while off: tell the user now
+                              // instead of silently dropping the reminder.
+                              Intent intent = new Intent(ctx, DoseAlarmReceiver.class);
+                              intent.putExtra("id", id);
+                              intent.putExtra("title", title);
+                              intent.putExtra("body", body);
+                              ctx.sendBroadcast(intent);
+                          }
+                      }
+                      save(ctx, keep);
+                  } catch (Throwable ignored) {}
+              }
+          }
+          EOF
+
+          cat << 'EOF' > android/app/src/main/java/com/dawaya/health/DawayaBootReceiver.java
+          package com.dawaya.health;
+
+          import android.content.BroadcastReceiver;
+          import android.content.Context;
+          import android.content.Intent;
+
+          /** Re-arms medicine dose alarms after the phone restarts. */
+          public class DawayaBootReceiver extends BroadcastReceiver {
+              @Override
+              public void onReceive(Context context, Intent intent) {
+                  try { DawayaAlarmStore.rearmAll(context.getApplicationContext()); }
+                  catch (Throwable ignored) {}
+              }
+          }
+          EOF
+
+          cat << 'EOF' > android/app/src/main/java/com/dawaya/health/DawayaMessagingService.java
+          package com.dawaya.health;
+
+          import android.app.Notification;
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.os.Build;
+          import com.google.firebase.messaging.FirebaseMessagingService;
+          import com.google.firebase.messaging.RemoteMessage;
+          import java.util.Map;
+
+          /** FCM push: order accepted/ready, delivery, chat. Works with the
+           * app closed and the phone locked; tapping opens the live site at
+           * the relevant screen. Notification text is server-chosen and
+           * never contains chat content. */
+          public class DawayaMessagingService extends FirebaseMessagingService {
+              public static final String CHANNEL_ID = "dawaya_orders";
+              public static final String PREFS = "dawaya_push";
+              public static final String KEY_TOKEN = "fcm_token";
+
+              public static void ensureChannel(Context ctx) {
+                  try {
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                          NotificationManager nm = (NotificationManager)
+                              ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+                          if (nm == null) return;
+                          NotificationChannel channel = new NotificationChannel(
+                              CHANNEL_ID, "طلبات ورسائل دوايا",
+                              NotificationManager.IMPORTANCE_HIGH);
+                          channel.setDescription("قبول الطلب وتجهيزه والتوصيل ورسائل الصيدلية");
+                          channel.enableVibration(true);
+                          channel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+                          nm.createNotificationChannel(channel);
+                      }
+                  } catch (Throwable ignored) {}
+              }
+
+              public static String storedToken(Context ctx) {
+                  try {
+                      SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+                      String token = sp.getString(KEY_TOKEN, "");
+                      return token == null ? "" : token;
+                  } catch (Throwable t) {
+                      return "";
+                  }
+              }
+
+              public static void storeToken(Context ctx, String token) {
+                  try {
+                      ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                          .edit().putString(KEY_TOKEN, token == null ? "" : token).apply();
+                  } catch (Throwable ignored) {}
+              }
+
+              @Override
+              public void onNewToken(String token) {
+                  super.onNewToken(token);
+                  storeToken(getApplicationContext(), token);
+              }
+
+              @Override
+              public void onMessageReceived(RemoteMessage message) {
+                  super.onMessageReceived(message);
+                  try {
+                      ensureChannel(getApplicationContext());
+                      String title = "دوايا";
+                      String body = "";
+                      if (message.getNotification() != null) {
+                          if (message.getNotification().getTitle() != null) {
+                              title = message.getNotification().getTitle();
+                          }
+                          if (message.getNotification().getBody() != null) {
+                              body = message.getNotification().getBody();
+                          }
+                      }
+                      Map<String, String> data = message.getData();
+                      String path = data != null ? data.get("path") : null;
+                      if (path == null || !path.startsWith("/") || path.startsWith("//")) {
+                          path = "/orders";
+                      }
+                      String tag = message.getNotification() != null
+                          ? message.getNotification().getTag() : null;
+                      int notifId = tag != null ? Math.abs(tag.hashCode()) : 777001;
+
+                      Intent launch = new Intent(this, MainActivity.class);
+                      launch.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                          | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                      launch.putExtra("dawaya_path", path);
+                      int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                          flags |= PendingIntent.FLAG_IMMUTABLE;
+                      }
+                      PendingIntent contentIntent =
+                          PendingIntent.getActivity(this, notifId, launch, flags);
+
+                      Notification.Builder builder = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+                          ? new Notification.Builder(this, CHANNEL_ID)
+                          : new Notification.Builder(this);
+                      builder.setSmallIcon(android.R.drawable.ic_dialog_email)
+                          .setContentTitle(title)
+                          .setContentText(body)
+                          .setStyle(new Notification.BigTextStyle().bigText(body))
+                          .setPriority(Notification.PRIORITY_HIGH)
+                          .setCategory(Notification.CATEGORY_MESSAGE)
+                          .setVisibility(Notification.VISIBILITY_PUBLIC)
+                          .setAutoCancel(true)
+                          .setContentIntent(contentIntent);
+
+                      NotificationManager nm = (NotificationManager)
+                          getSystemService(Context.NOTIFICATION_SERVICE);
+                      if (nm != null) nm.notify(tag, notifId, builder.build());
                   } catch (Throwable ignored) {}
               }
           }
@@ -696,6 +973,29 @@ jobs:
                       isWebViewConfigured = true;
                       configureWebViewSafely();
                   }
+              }
+
+              private String pendingDeepLinkPath() {
+                  try {
+                      Intent intent = getIntent();
+                      String path = intent != null ? intent.getStringExtra("dawaya_path") : null;
+                      if (path != null && path.startsWith("/") && !path.startsWith("//")) return path;
+                  } catch (Throwable ignored) {}
+                  return null;
+              }
+
+              @Override
+              protected void onNewIntent(Intent intent) {
+                  super.onNewIntent(intent);
+                  try {
+                      setIntent(intent);
+                      String path = pendingDeepLinkPath();
+                      if (path != null && isDeviceOnline()
+                          && this.bridge != null && this.bridge.getWebView() != null) {
+                          // Hash routing inside the APK shell (see main.tsx).
+                          this.bridge.getWebView().loadUrl(LIVE_OTA_URL + "#" + path);
+                      }
+                  } catch (Throwable ignored) {}
               }
 
               private void requestNotificationPermissionIfNeeded() {
@@ -980,6 +1280,7 @@ jobs:
                           } else {
                               am.setExact(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
                           }
+                          DawayaAlarmStore.remember(ctx, id, triggerAtMillis, title, body);
                           return true;
                       } catch (Throwable t) {
                           return false;
@@ -1013,6 +1314,40 @@ jobs:
                   }
 
                   @JavascriptInterface
+                  public String getPushToken() {
+                      return DawayaMessagingService.storedToken(getApplicationContext());
+                  }
+
+                  @JavascriptInterface
+                  public boolean requestPushToken() {
+                      try {
+                          runOnUiThread(() -> requestNotificationPermissionIfNeeded());
+                          com.google.firebase.messaging.FirebaseMessaging.getInstance().getToken()
+                              .addOnCompleteListener(task -> {
+                                  try {
+                                      if (task.isSuccessful() && task.getResult() != null) {
+                                          String token = task.getResult();
+                                          DawayaMessagingService.storeToken(getApplicationContext(), token);
+                                          runOnUiThread(() -> {
+                                              try {
+                                                  if (bridge != null && bridge.getWebView() != null) {
+                                                      bridge.getWebView().evaluateJavascript(
+                                                          "if(window.__onAndroidPushToken){window.__onAndroidPushToken("
+                                                              + org.json.JSONObject.quote(token) + ");}",
+                                                          null);
+                                                  }
+                                              } catch (Throwable ignored) {}
+                                          });
+                                      }
+                                  } catch (Throwable ignored) {}
+                              });
+                          return true;
+                      } catch (Throwable t) {
+                          return false;
+                      }
+                  }
+
+                  @JavascriptInterface
                   public boolean cancelAlarm(int id) {
                       try {
                           Context ctx = getApplicationContext();
@@ -1026,6 +1361,7 @@ jobs:
                           }
                           PendingIntent pi = PendingIntent.getBroadcast(ctx, id, intent, flags);
                           am.cancel(pi);
+                          DawayaAlarmStore.forget(ctx, id);
                           return true;
                       } catch (Throwable t) {
                           return false;
@@ -1126,9 +1462,11 @@ jobs:
                           }
                       });
 
+                      DawayaMessagingService.ensureChannel(getApplicationContext());
                       if (isDeviceOnline()) {
                           settings.setCacheMode(WebSettings.LOAD_DEFAULT);
-                          webView.loadUrl(LIVE_OTA_URL);
+                          String deepLink = pendingDeepLinkPath();
+                          webView.loadUrl(deepLink != null ? LIVE_OTA_URL + "#" + deepLink : LIVE_OTA_URL);
                       } else {
                           settings.setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
                       }
@@ -1313,6 +1651,24 @@ jobs:
           p = "app/build.gradle"
           with open(p, "r", encoding="utf-8") as f:
               g = f.read()
+          # FCM push: google-services plugin reads android/app/google-services.json
+          root_gradle = "../android/build.gradle" if False else "build.gradle"
+          try:
+              with open(root_gradle, "r", encoding="utf-8") as f:
+                  rg = f.read()
+              if "com.google.gms:google-services" not in rg:
+                  rg = rg.replace("dependencies {",
+                      "dependencies {\n        classpath 'com.google.gms:google-services:4.4.2'", 1)
+                  with open(root_gradle, "w", encoding="utf-8") as f:
+                      f.write(rg)
+          except Exception:
+              pass
+          if "com.google.gms.google-services" not in g:
+              g = g.replace("apply plugin: 'com.android.application'",
+                  "apply plugin: 'com.android.application'\napply plugin: 'com.google.gms.google-services'", 1)
+          if "firebase-messaging" not in g:
+              g = g.replace("dependencies {",
+                  "dependencies {\n    implementation 'com.google.firebase:firebase-messaging:23.4.1'", 1)
           if "androidx.credentials:credentials" not in g:
               g = g.replace("dependencies {", "dependencies {\n    implementation 'androidx.credentials:credentials:1.2.2'\n    implementation 'androidx.credentials:credentials-play-services-auth:1.2.2'\n    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.0'", 1)
           signing_block = '''
