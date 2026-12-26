@@ -7100,6 +7100,11 @@ h1, h2, h3, h4, h5, h6, p, span, strong, a, button, li, td, th {
   color: #ffffff !important;
 }
 
+/* Short sign-in word shown only on phones (see <=480px header rule below):
+   the full label is too wide there, but an icon alone did not read as a
+   sign-in button (Mostafa, 2026-12-26), so phones get «دخول» instead. */
+.capsule-signin-btn .signin-label-short { display: none !important; }
+
 @media (max-width: 480px) {
   .capsule-signin-btn {
     padding: 3px 8px 3px 6px !important;
@@ -8291,10 +8296,14 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; flex: n
   min-width: 40px !important; min-height: 40px !important;
 }
 
-/* Header fit on small phones (2026-12-23): at <=480px the brand title +
-   sign-in label + capsule icons overflowed and clipped the menu button
-   off-screen (partially at 360px, fully at 320px). Icon-only sign-in
-   (aria-label/title kept), Arabic wordmark only, tighter capsule. */
+/* Header fit on small phones (2026-12-23, revised 2026-12-26): at <=480px
+   the brand title + full sign-in label + capsule icons overflowed and
+   clipped the menu button off-screen (partially at 360px, fully at 320px).
+   Icon-only sign-in fixed the fit but did not read as a sign-in button, so
+   phones now show the short word «دخول» on a solid brand-green pill (full
+   label + aria-label/title kept for larger screens and screen readers),
+   Arabic wordmark only, tighter capsule, and <=360px shrinks the logo and
+   capsule icons so the menu button stays on-screen at 320px. */
 @media (max-width: 480px) {
   .dawaya-v2-bar { padding-inline: 10px !important; gap: 6px !important; }
   .dawaya-v2-brand-group, .dawaya-v2-brand { min-width: 0 !important; }
@@ -8305,7 +8314,31 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; flex: n
     flex: 0 1 auto !important; min-width: 0 !important;
   }
   .capsule-signin-btn .signin-label { display: none !important; }
-  .capsule-signin-btn { padding-inline: 8px !important; min-width: 40px !important; min-height: 40px !important; justify-content: center !important; }
+  .capsule-signin-btn .signin-label-short {
+    display: inline !important;
+    font-size: 0.82rem !important; font-weight: 800 !important;
+    color: #ffffff !important; white-space: nowrap !important;
+  }
+  .capsule-signin-btn {
+    padding-inline: 10px !important; min-width: 40px !important; min-height: 40px !important;
+    justify-content: center !important; gap: 5px !important;
+    background: #0A7C5A !important; border-color: #0A7C5A !important;
+    color: #ffffff !important;
+  }
+}
+@media (max-width: 360px) {
+  .dawaya-v2-bar { padding-inline: 8px !important; gap: 4px !important; }
+  .dawaya-v2-brand { gap: 6px !important; }
+  .dawaya-v2-logo-circle { width: 32px !important; height: 32px !important; }
+  .dawaya-v2-title-text { font-size: 0.9rem !important; }
+  .header-actions.dawaya-glass-capsule { padding: 4px 5px !important; }
+  .capsule-icon-btn, .capsule-avatar-btn,
+  .dawaya-glass-capsule .dark-toggle, .dawaya-glass-capsule .header-logout-btn,
+  .dawaya-glass-capsule .hamburger-btn, .dawaya-glass-capsule .lang-trigger-btn {
+    width: 36px !important; height: 36px !important;
+    min-width: 36px !important; min-height: 36px !important;
+  }
+  .capsule-signin-btn { padding-inline: 8px !important; }
 }
 
 /* Accessibility: skip link, invisible until keyboard focus */

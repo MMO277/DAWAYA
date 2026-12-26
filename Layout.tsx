@@ -1577,6 +1577,9 @@ export default function Layout({ children }: { children: ReactNode }) {
                   <span className="signin-label">
                     {isAr ? 'بنجهّز حسابك': 'Preparing account'}
                   </span>
+                  <span className="signin-label-short"aria-hidden="true">
+                    {isAr ? 'حسابك…': 'Account…'}
+                  </span>
                 </button>
               </div>
             ) : !user ? (
@@ -1599,6 +1602,9 @@ export default function Layout({ children }: { children: ReactNode }) {
                   </span>
                   <span className="signin-label">
                     {isAr ? 'تسجيل الدخول': 'Sign In'}
+                  </span>
+                  <span className="signin-label-short"aria-hidden="true">
+                    {isAr ? 'دخول': 'Sign in'}
                   </span>
                 </button>
               </div>
