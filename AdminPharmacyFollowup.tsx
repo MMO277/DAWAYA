@@ -13,6 +13,7 @@ interface PharmacyMetrics {
   rejectedOrders: number;
   returnedOrders: number;
   failedDeliveryOrders: number;
+  activeRxThreads: number;
   revenueEgp: number;
   averageDeliveredEgp: number;
   lastOrderAt: number;
@@ -48,6 +49,8 @@ interface Summary {
     revenueEgp: number;
   };
   privacy: string;
+  revenueBasis?: string;
+  orphanOrderPharmacyCount?: number;
   truncated: boolean;
 }
 
@@ -116,11 +119,11 @@ export default function AdminPharmacyFollowup() {
     return data;
   }, [user]);
 
-  const load = useCallback(async (windowDays = days) => {
+  const load = useCallback(async (windowDays = days, refresh = false) => {
     setLoading(true);
     setError('');
     try {
-      const data = await callControl({ action: 'summary', days: windowDays }) as Summary;
+      const data = await callControl({ action: 'summary', days: windowDays, ...(refresh ? { refresh: true } : {}) }) as Summary;
       setSummary(data);
       setSelectedId((current) => current && data.pharmacies.some((p) => p.pharmacyId === current)
         ? current
@@ -145,7 +148,7 @@ export default function AdminPharmacyFollowup() {
 
   const selected = summary?.pharmacies.find((p) => p.pharmacyId === selectedId) || filtered[0] || null;
   const needsConfirmName = decision === 'archive' || decision === 'remove_trial';
-  const removalBlocked = Boolean(selected && needsConfirmName && selected.metrics.activeOrders > 0);
+  const removalBlocked = Boolean(selected && needsConfirmName && (selected.metrics.activeOrders > 0 || selected.metrics.activeRxThreads > 0));
 
   const runDecision = async () => {
     if (!selected || !decision) return;
@@ -172,7 +175,7 @@ export default function AdminPharmacyFollowup() {
       setDecision('');
       setReason('');
       setConfirmName('');
-      await load(days);
+      await load(days, true);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'الإجراء ما كملش، ومفيش حاجة اتغيرت.');
     } finally {
@@ -190,7 +193,7 @@ export default function AdminPharmacyFollowup() {
               صاحب المنصة بس · أرقام تشغيل مجمعة · من غير شات أو روشتات أو بيانات مرضى.
             </p>
           </div>
-          <button type="button" className="btn small ghost" onClick={() => void load(days)} disabled={loading || busy}>
+          <button type="button" className="btn small ghost" onClick={() => void load(days, true)} disabled={loading || busy}>
             تحديث الأرقام
           </button>
         </div>
@@ -200,7 +203,7 @@ export default function AdminPharmacyFollowup() {
       {error && <div className="notice" style={{ background: '#fee2e2', color: '#991b1b', border: '1px solid #dc2626', fontWeight: 800 }}>{error}</div>}
       {summary?.truncated && (
         <div className="notice" style={{ background: '#fff7db', color: '#6b4e00', border: '1px solid #ecd27a', fontWeight: 700 }}>
-          الأرقام وصلت لحد المسح الآمن في الفترة دي؛ قلّل الفترة عشان تشوف رقمًا أدق.
+          الأرقام وصلت لحد المسح الآمن؛ قلّل الفترة أو راجع السجل، لأن جزءًا من الصيدليات أو الطلبات أو الروشتات المفتوحة قد لا يكون داخل الرقم.
         </div>
       )}
 
@@ -209,7 +212,7 @@ export default function AdminPharmacyFollowup() {
           ['صيدلية مسجلة', summary?.totals.pharmacies ?? '—'],
           ['نشطة', summary?.totals.activePharmacies ?? '—'],
           ['طلبات شغالة دلوقتي', summary?.totals.activeOrders ?? '—'],
-          [`إيراد مُسلّم آخر ${days} يوم`, summary ? money(summary.totals.revenueEgp) : '—'],
+          [`إيراد مؤكد لطلبات آخر ${days} يوم واتسلمت`, summary ? money(summary.totals.revenueEgp) : '—'],
         ].map(([label, value]) => (
           <div key={label} className="card" style={{ padding: '16px' }}>
             <strong style={{ display: 'block', fontSize: '1.45rem', color: '#07583f' }}>{value}</strong>
@@ -285,6 +288,7 @@ export default function AdminPharmacyFollowup() {
                   ['طلب مُسلّم', selected.metrics.deliveredOrders + selected.metrics.partialReturnOrders],
                   ['متوسط الطلب', money(selected.metrics.averageDeliveredEgp)],
                   ['طلبات شغالة', selected.metrics.activeOrders],
+                  ['روشتات مفتوحة', selected.metrics.activeRxThreads],
                   ['ملغي / مرفوض', selected.metrics.cancelledOrders + selected.metrics.rejectedOrders],
                   ['مرتجع / فشل توصيل', selected.metrics.returnedOrders + selected.metrics.failedDeliveryOrders],
                 ].map(([label, value]) => (
@@ -299,13 +303,13 @@ export default function AdminPharmacyFollowup() {
               <div style={{ borderTop: '1px solid var(--line)', paddingTop: '14px' }} className="stack">
                 <h4 style={{ margin: 0 }}>تحكم صاحب المنصة</h4>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                  <button type="button" className="btn small ghost" onClick={() => setDecision('suspend')}>إيقاف مؤقت</button>
+                  <button type="button" className="btn small ghost" onClick={() => setDecision('suspend')} disabled={['suspended', 'archived', 'trial_ended'].includes(selected.partnershipStatus)}>إيقاف مؤقت</button>
                   <button type="button" className="btn small" onClick={() => setDecision('reactivate')} disabled={selected.verificationStatus !== 'verified' || !['suspended', 'inactive'].includes(selected.partnershipStatus)}>إعادة تفعيل</button>
-                  <button type="button" className="btn small ghost" onClick={() => setDecision('archive')} disabled={selected.partnershipStatus === 'active'}>أرشفة</button>
-                  <button type="button" className="btn small" style={{ background: '#b3261e', color: '#fff' }} onClick={() => setDecision('remove_trial')} disabled={selected.partnershipStatus === 'active'}>إنهاء التجربة وإزالة</button>
+                  <button type="button" className="btn small ghost" onClick={() => setDecision('archive')} disabled={!['suspended', 'inactive'].includes(selected.partnershipStatus)}>أرشفة</button>
+                  <button type="button" className="btn small" style={{ background: '#b3261e', color: '#fff' }} onClick={() => setDecision('remove_trial')} disabled={!['suspended', 'inactive'].includes(selected.partnershipStatus)}>إنهاء التجربة وإزالة</button>
                 </div>
                 {selected.verificationStatus !== 'verified' && <p className="small muted" style={{ margin: 0 }}>إعادة التفعيل مقفولة لحد ما الصيدلية تبقى موثقة.</p>}
-                {selected.partnershipStatus === 'active' && <p className="small muted" style={{ margin: 0 }}>الأرشفة وإنهاء التجربة بيفتحوا بعد الإيقاف المؤقت وخلاص الطلبات الشغالة، عشان ما يدخلش طلب جديد أثناء الإزالة.</p>}
+                {!['suspended', 'inactive'].includes(selected.partnershipStatus) && <p className="small muted" style={{ margin: 0 }}>الأرشفة وإنهاء التجربة بيفتحوا بعد الإيقاف المؤقت وخلاص الطلبات والروشتات المفتوحة، عشان ما يدخلش شغل جديد أثناء الإزالة.</p>}
 
                 {decision && (
                   <div className="stack" style={{ gap: '10px', background: 'var(--tint)', borderRadius: '14px', padding: '14px' }}>
@@ -316,13 +320,13 @@ export default function AdminPharmacyFollowup() {
                       {decision === 'remove_trial' && 'تأكيد إنهاء التجربة وإزالة الصيدلية'}
                     </strong>
                     <p className="small muted" style={{ margin: 0 }}>
-                      {decision === 'suspend' && 'هيمنع طلبات جديدة ويخفي الصيدلية، والطلبات الشغالة تكمل للنهاية.'}
-                      {decision === 'reactivate' && 'هترجع الصيدلية الموثقة للعرض، وحالة التشغيل هتفضل مغلقة لحد ما صاحب الصيدلية يفتحها بنفسه. صلاحيات الموظفين الملغية ما بترجعش لوحدها.'}
+                      {decision === 'suspend' && 'هيخفي الصيدلية وفروعها ويوقف الشغل الجديد، والطلبات والروشتات الشغالة تكمل للنهاية. طلب بدأ قبل الإيقاف قد يصل خلال ثوانٍ قليلة (حتى 30 ثانية)، فاستنى وراجع الشغل المفتوح قبل الأرشفة.'}
+                      {decision === 'reactivate' && 'هترجع الصيدلية الموثقة من الإيقاف من غير ما نغيّر توثيقها أو ننشر مسودة. حالة التشغيل والفروع هتفضل مغلقة لحد ما صاحب الصيدلية يراجعها ويفتحها بنفسه، وصلاحيات الموظفين الملغية ما بترجعش لوحدها.'}
                       {needsConfirmName && 'هتختفي الصيدلية وتتلغي صلاحيات فريقها، مع حفظ الطلبات والإيرادات وسجل الإدارة. مفيش حذف نهائي للتاريخ.'}
                     </p>
                     {removalBlocked && (
                       <p style={{ margin: 0, color: '#991b1b', fontWeight: 800 }}>
-                        لسه فيه {selected.metrics.activeOrders} طلب شغال. الإزالة والأرشفة مقفولين لحد ما يخلصوا أو يتلغوا ويتسوا؛ تقدر تعمل إيقاف مؤقت دلوقتي.
+                        لسه فيه {selected.metrics.activeOrders} طلب شغال و{selected.metrics.activeRxThreads} روشتة مفتوحة. الإزالة والأرشفة مقفولين لحد ما الشغل ده يخلص أو يتلغي ويتسوى.
                       </p>
                     )}
                     <label className="small" style={{ fontWeight: 800 }}>
@@ -356,7 +360,7 @@ export default function AdminPharmacyFollowup() {
       )}
 
       <p className="small" style={{ background: '#eaf4ef', borderRight: '5px solid #0a7a55', padding: '14px', borderRadius: '12px', margin: 0 }}>
-        <strong>حد الخصوصية:</strong> {summary?.privacy || 'هنا تشوف عدد الطلبات وحالتها والإيراد المجمع بس. الشات والروشتة واسم المريض ورقمه وعنوانه وأصناف الطلب مش ظاهرة للإدارة.'}
+        <strong>حد الخصوصية:</strong> {summary?.revenueBasis ? `${summary.revenueBasis} ` : ''}{summary?.privacy || 'هنا تشوف عدد الطلبات وحالتها والإيراد المجمع بس. الشات والروشتة واسم المريض ورقمه وعنوانه وأصناف الطلب مش ظاهرة للإدارة.'}
       </p>
     </section>
   );
