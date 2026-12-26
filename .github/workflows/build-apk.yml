@@ -759,12 +759,18 @@ jobs:
           import android.webkit.WebChromeClient;
           import android.webkit.WebResourceError;
           import android.webkit.WebResourceRequest;
+          import android.webkit.WebResourceResponse;
+          import android.net.http.SslError;
+          import android.webkit.SslErrorHandler;
+          import android.graphics.Bitmap;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
           import android.widget.FrameLayout;
           import android.widget.TextView;
           import com.getcapacitor.BridgeActivity;
+          import com.getcapacitor.BridgeWebViewClient;
+          import android.util.Log;
 
           public class MainActivity extends BridgeActivity {
               private static final String LIVE_OTA_URL = "https://dawaya.online/";
@@ -772,6 +778,8 @@ jobs:
               private static final String CLEAN_CHROME_UA =
                   "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36";
               private boolean isWebViewConfigured = false;
+              private boolean liveFallbackDone = false;
+              private boolean liveReloadDone = false;
               private TextToSpeech nativeTts = null;
 
               private boolean isDeviceOnline() {
@@ -970,7 +978,6 @@ jobs:
               public void onResume() {
                   super.onResume();
                   if (!isWebViewConfigured) {
-                      isWebViewConfigured = true;
                       configureWebViewSafely();
                   }
               }
@@ -1377,13 +1384,34 @@ jobs:
                           return;
                       }
                       final WebView webView = this.bridge.getWebView();
+                      // Never white: navy like the splash while loading/failing.
+                      try { webView.setBackgroundColor(0xFF101E36); } catch (Throwable ignored) {}
+                      // One-time HTTP-cache purge on upgrade (keeps login/
+                      // localStorage): stale cache retained from the old
+                      // install is a known blank-page mode.
+                      try {
+                          android.content.SharedPreferences prefs =
+                              getSharedPreferences("dawaya_apk", Context.MODE_PRIVATE);
+                          int seenVersion = prefs.getInt("version_code", 0);
+                          if (seenVersion != 30305) {
+                              webView.clearCache(true);
+                              prefs.edit().putInt("version_code", 30305).apply();
+                          }
+                      } catch (Throwable ignored) {}
                       WebSettings settings = webView.getSettings();
                       settings.setJavaScriptEnabled(true);
                       settings.setDomStorageEnabled(true);
                       settings.setDatabaseEnabled(true);
                       settings.setJavaScriptCanOpenWindowsAutomatically(true);
                       settings.setSupportMultipleWindows(true);
-                      settings.setUserAgentString(CLEAN_CHROME_UA);
+                      // Real WebView UA + marker: a spoofed Chrome/Pixel UA can trip
+                      // Cloudflare bot checks (blank challenge page).
+                      try {
+                          String realUa = settings.getUserAgentString();
+                          if (realUa != null && !realUa.contains("DawayaAndroid")) {
+                              settings.setUserAgentString(realUa + " DawayaAndroid/3.3.5");
+                          }
+                      } catch (Throwable ignored) {}
                       settings.setGeolocationEnabled(true);
                       settings.setMediaPlaybackRequiresUserGesture(false);
 
@@ -1393,23 +1421,36 @@ jobs:
                       cookieManager.setAcceptCookie(true);
                       cookieManager.setAcceptThirdPartyCookies(webView, true);
 
-                      final WebViewClient capacitorWebViewClient =
-                          (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) ? webView.getWebViewClient() : null;
-
-                      webView.setWebViewClient(new WebViewClient() {
-                          @Override
-                          public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                              if (capacitorWebViewClient != null) {
-                                  return capacitorWebViewClient.shouldInterceptRequest(view, request);
-                              }
-                              return super.shouldInterceptRequest(view, request);
+                      // White-page fix (3.3.5): subclass Capacitor's own
+                      // BridgeWebViewClient instead of replacing it (3.3.4
+                      // replaced it, losing bridge lifecycle/navigation
+                      // handling and allowNavigation enforcement), and never
+                      // leave the user on a blank page: main-frame network,
+                      // HTTP or SSL failure on the live site, or a live page
+                      // that finishes loading but never renders, falls back
+                      // to the bundled offline copy exactly once.
+                      final java.util.concurrent.atomic.AtomicBoolean fallbackGuard =
+                          new java.util.concurrent.atomic.AtomicBoolean(false);
+                      final Runnable fallbackToBundled = () -> {
+                          if (!fallbackGuard.compareAndSet(false, true)) return;
+                          liveFallbackDone = true;
+                          try {
+                              webView.stopLoading();
+                              webView.getSettings().setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
+                              webView.loadUrl(LOCAL_OFFLINE_URL);
+                          } catch (Throwable ignored) {}
+                      };
+                      webView.setWebViewClient(new BridgeWebViewClient(this.bridge) {
+                          private boolean isLiveMainFrame(WebResourceRequest request) {
+                              try {
+                                  if (request == null || !request.isForMainFrame() || request.getUrl() == null) return false;
+                                  String u = request.getUrl().toString();
+                                  return u.startsWith(LIVE_OTA_URL) || u.startsWith("https://www.dawaya.online/");
+                              } catch (Throwable t) { return false; }
                           }
-
                           private boolean handleCustomSchemeUrl(String url) {
                               if (url == null) return false;
-                              if (url.startsWith("http://") || url.startsWith("https://")) {
-                                  return false;
-                              }
+                              if (url.startsWith("http://") || url.startsWith("https://")) return false;
                               try {
                                   Intent intent;
                                   if (url.startsWith("intent:")) {
@@ -1420,57 +1461,121 @@ jobs:
                                   intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                                   startActivity(intent);
                                   return true;
-                              } catch (Throwable ignored) {
-                                  return true; // Consume custom scheme so WebView never triggers onReceivedError
-                              }
+                              } catch (Throwable ignored) { return true; }
                           }
-
                           @Override
                           public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                              if (request != null && request.getUrl() != null) {
-                                  if (handleCustomSchemeUrl(request.getUrl().toString())) {
-                                      return true;
-                                  }
-                              }
-                              return false;
-                          }
-
-                          @Override
-                          public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                              if (handleCustomSchemeUrl(url)) {
+                              if (request != null && request.getUrl() != null
+                                      && handleCustomSchemeUrl(request.getUrl().toString())) {
                                   return true;
                               }
-                              return false;
+return super.shouldOverrideUrlLoading(view, request);
                           }
-
+                          @Override
+                          public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                              if (handleCustomSchemeUrl(url)) return true;
+return super.shouldOverrideUrlLoading(view, url);
+                          }
+                          @Override
+                          public void onPageStarted(WebView view, String url, Bitmap favicon) {
+super.onPageStarted(view, url, favicon);
+                          }
+                          @Override
+                          public void onPageFinished(WebView view, String url) {
+super.onPageFinished(view, url);
+                              // Render watchdog: a finished live page with no
+                              // app root content is the white page the owner
+                              // saw. Give React a few seconds, reload once
+                              // bypassing cache, then fall back to bundled.
+                              try {
+                                  if (url == null || !(url.startsWith(LIVE_OTA_URL)
+                                          || url.startsWith("https://www.dawaya.online/"))) return;
+                                  view.postDelayed(() -> {
+                                      try {
+                                          String cur = view.getUrl();
+                                          if (cur == null || !(cur.startsWith(LIVE_OTA_URL)
+                                                  || cur.startsWith("https://www.dawaya.online/"))) return;
+                                          view.evaluateJavascript(
+                                              "(function(){return document.querySelector('.app') ? 'ok' : 'blank';})()",
+                                              value -> {
+                                                  try {
+                                                      if (value != null && value.contains("ok")) return;
+                                                      if (!liveReloadDone) {
+                                                          liveReloadDone = true;
+                                                          view.clearCache(true);
+                                                          view.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
+                                                          view.loadUrl(LIVE_OTA_URL);
+                                                      } else {
+                                                          fallbackToBundled.run();
+                                                      }
+                                                  } catch (Throwable ignored) {}
+                                              });
+                                      } catch (Throwable ignored) {}
+                                  }, 6000);
+                              } catch (Throwable ignored) {}
+                          }
                           @Override
                           public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                              if (isLiveMainFrame(request)) { fallbackToBundled.run(); return; }
+Log.e("DAWAYA-WebView", "error " + (request != null ? request.getUrl() : null));
+                              super.onReceivedError(view, request, error);
+                          }
+                          @Override
+                          public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse errorResponse) {
                               try {
-                                  if (request != null && request.isForMainFrame() && request.getUrl() != null) {
-                                      String failedUrl = request.getUrl().toString();
-                                      if (failedUrl.startsWith(LIVE_OTA_URL)
-                                              || failedUrl.startsWith("https://www.dawaya.online/")) {
-                                          // Live site unreachable (offline or server down):
-                                          // fall back to the bundled offline copy. Localhost
-                                          // failures are not retried, so this cannot loop.
-                                          view.loadUrl(LOCAL_OFFLINE_URL);
-                                          return;
-                                      }
+                                  int code = errorResponse != null ? errorResponse.getStatusCode() : 0;
+                                  if (isLiveMainFrame(request) && code >= 400) {
+                                      fallbackToBundled.run(); return;
                                   }
                               } catch (Throwable ignored) {}
-                              super.onReceivedError(view, request, error);
+Log.e("DAWAYA-WebView", "http " + (errorResponse != null ? errorResponse.getStatusCode() : 0)
+                                      + " " + (request != null ? request.getUrl() : null));
+                              super.onReceivedHttpError(view, request, errorResponse);
+                          }
+                          @Override
+                          public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
+                              // Never proceed past a bad certificate; show the
+                              // bundled copy instead of a blank page.
+                              try { if (handler != null) handler.cancel(); } catch (Throwable ignored) {}
+                              fallbackToBundled.run();
+                          }
+                          @Override
+                          public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                              fallbackToBundled.run();
+                              return true;
                           }
                       });
 
                       DawayaMessagingService.ensureChannel(getApplicationContext());
+                      // Load live site; watchdog: if nothing commits visible
+                      // within 12s (stall / blank challenge), fall back to
+                      // the bundled copy instead of hanging white.
                       if (isDeviceOnline()) {
                           settings.setCacheMode(WebSettings.LOAD_DEFAULT);
                           String deepLink = pendingDeepLinkPath();
                           webView.loadUrl(deepLink != null ? LIVE_OTA_URL + "#" + deepLink : LIVE_OTA_URL);
+                          webView.postDelayed(() -> {
+                              try {
+                                  String cur = webView.getUrl();
+                                  if (!liveFallbackDone && cur != null
+                                          && (cur.startsWith(LIVE_OTA_URL)
+                                              || cur.startsWith("https://www.dawaya.online/"))) {
+                                      webView.evaluateJavascript(
+                                          "(function(){return document.querySelector('.app') ? 'ok' : 'blank';})()",
+                                          value -> {
+                                              if (value == null || !value.contains("ok")) {
+                                                  Log.e("DAWAYA-WebView", "watchdog blank live page");
+                                                  fallbackToBundled.run();
+                                              }
+                                          });
+                                  }
+                              } catch (Throwable ignored) {}
+                          }, 12000);
                       } else {
                           settings.setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
+                          webView.loadUrl(LOCAL_OFFLINE_URL);
                       }
-
+                      isWebViewConfigured = true;
                       final WebChromeClient defaultClient =
                           (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) ? webView.getWebChromeClient() : null;
 
@@ -1691,8 +1796,8 @@ jobs:
               # IMPORTANT: Replace "release {" inside buildTypes FIRST before inserting signingConfigs!
               g = g.replace("release {", "release {\n            signingConfig signingConfigs.release", 1)
               g = g.replace("buildTypes {", signing_block + "\n    buildTypes {", 1)
-          g = re.sub(r"versionCode\s+\d+", "versionCode 30304", g)
-          g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.3.4"', g)
+          g = re.sub(r"versionCode\s+\d+", "versionCode 30305", g)
+          g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.3.5"', g)
           with open(p, "w", encoding="utf-8") as f:
               f.write(g)
           PYGRADLE
@@ -1715,11 +1820,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view v3.3.4 --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload v3.3.4 DAWAYA.apk Antibiotic-Awareness.apk --repo "${{ github.repository }}" --clobber
-            gh release edit v3.3.4 --repo "${{ github.repository }}" --latest
+          if gh release view v3.3.5 --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload v3.3.5 DAWAYA.apk Antibiotic-Awareness.apk --repo "${{ github.repository }}" --clobber
+            gh release edit v3.3.5 --repo "${{ github.repository }}" --latest
           else
-            gh release create v3.3.4 DAWAYA.apk Antibiotic-Awareness.apk \
+            gh release create v3.3.5 DAWAYA.apk Antibiotic-Awareness.apk \
               --repo "${{ github.repository }}" \
               --target "${{ github.sha }}" \
               --title "تطبيق دوايا | DAWAYA الرسمي للأندرويد (Official Android APK)" \
