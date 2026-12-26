@@ -1469,20 +1469,20 @@ jobs:
                                       && handleCustomSchemeUrl(request.getUrl().toString())) {
                                   return true;
                               }
-return super.shouldOverrideUrlLoading(view, request);
+                              return super.shouldOverrideUrlLoading(view, request);
                           }
                           @Override
                           public boolean shouldOverrideUrlLoading(WebView view, String url) {
                               if (handleCustomSchemeUrl(url)) return true;
-return super.shouldOverrideUrlLoading(view, url);
+                              return super.shouldOverrideUrlLoading(view, url);
                           }
                           @Override
                           public void onPageStarted(WebView view, String url, Bitmap favicon) {
-super.onPageStarted(view, url, favicon);
+                              super.onPageStarted(view, url, favicon);
                           }
                           @Override
                           public void onPageFinished(WebView view, String url) {
-super.onPageFinished(view, url);
+                              super.onPageFinished(view, url);
                               // Render watchdog: a finished live page with no
                               // app root content is the white page the owner
                               // saw. Give React a few seconds, reload once
@@ -1517,7 +1517,7 @@ super.onPageFinished(view, url);
                           @Override
                           public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                               if (isLiveMainFrame(request)) { fallbackToBundled.run(); return; }
-Log.e("DAWAYA-WebView", "error " + (request != null ? request.getUrl() : null));
+                              Log.e("DAWAYA-WebView", "error " + (request != null ? request.getUrl() : null));
                               super.onReceivedError(view, request, error);
                           }
                           @Override
@@ -1528,7 +1528,7 @@ Log.e("DAWAYA-WebView", "error " + (request != null ? request.getUrl() : null));
                                       fallbackToBundled.run(); return;
                                   }
                               } catch (Throwable ignored) {}
-Log.e("DAWAYA-WebView", "http " + (errorResponse != null ? errorResponse.getStatusCode() : 0)
+                              Log.e("DAWAYA-WebView", "http " + (errorResponse != null ? errorResponse.getStatusCode() : 0)
                                       + " " + (request != null ? request.getUrl() : null));
                               super.onReceivedHttpError(view, request, errorResponse);
                           }
