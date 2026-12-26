@@ -15,6 +15,7 @@ import {
   splitInventoriesCost,
 } from './pharmacyCostPrivate';
 import { detectOrderStatusAlerts } from './dawayaNotifications';
+import { buildRxQuoteApprovalPatch } from './rxChatPatient';
 import { useEffect, useState } from 'react';
 import {
   collection,
@@ -30,6 +31,7 @@ import {
   query,
   runTransaction,
   setDoc,
+  updateDoc,
   writeBatch,
   Unsubscribe,
   where,
@@ -984,6 +986,28 @@ export async function submitRxThread(input: {
     ...(input.text ? { text: input.text } : {}),
     ...(input.imageDataUrl ? { imageDataUrl: input.imageDataUrl } : {}),
   }, (data) => (data?.thread?.id ? (data.thread as RxQuoteThread) : null));
+}
+
+/**
+ * Patient approves a pharmacy Rx quote (quoted -> approved) WITHOUT an
+ * order or payment. Writes only the fields firestore.rules allows the
+ * patient (messages/status/updatedAt/retentionExpiresAt) and only after
+ * Firestore accepts does the local thread flip — no fake success.
+ */
+export async function approveRxQuote(
+  thread: RxQuoteThread,
+  patientUid: string,
+): Promise<boolean> {
+  if (!configured || !db) throw new Error('commerce store is not configured');
+  const patch = buildRxQuoteApprovalPatch(thread, patientUid, Date.now());
+  if (!patch) return false;
+  await updateDoc(doc(db, COL_RX, thread.id), patch);
+  applyRemotePatch((prev) => ({
+    ...prev,
+    rxThreads: prev.rxThreads.map((t) =>
+      t.id === thread.id ? { ...t, ...patch } : t),
+  }));
+  return true;
 }
 
 /**

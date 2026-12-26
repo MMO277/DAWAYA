@@ -2036,8 +2036,11 @@ export default function Layout({ children }: { children: ReactNode }) {
       )}
 
       {/* Page Content */}
-      {/* Unslop Responsive Role & Cart Strip (Visible on Mobile & Desktop; hidden from regular customers when shopping is OFF) */}
-      {(commerceShell.shoppingAndCartEnabled || Boolean(user && role && role !== 'customer'&& role !== 'user')) && (
+      {/* Unslop Responsive Role & Cart Strip. Cart stays hidden from
+          customers while shopping is OFF, but a signed-in patient always
+          keeps the «الرسائل والروشتات» entry: chat/Rx pricing works
+          without an order while commerce is closed. */}
+      {(commerceShell.shoppingAndCartEnabled || Boolean(user)) && (
         <div
           className="dawaya-mobile-role-strip"
           dir={isAr ? 'rtl': 'ltr'}
@@ -2074,6 +2077,27 @@ export default function Layout({ children }: { children: ReactNode }) {
               <span style={{ background: '#F1F4F8', color: '#16233A', borderRadius: '6px', padding: '1px 7px', fontSize: '0.72rem'}}>
                 {commerceShell.cartCount}
               </span>
+            </Link>
+          )}
+          {Boolean(user && (!role || role === 'customer' || role === 'user')) && (
+            <Link
+              to="/shop?tab=messages"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '5px 11px',
+                borderRadius: '8px',
+                background: '#FFFFFF',
+                border: '1px solid #E3E8EF',
+                color: '#16233A',
+                fontWeight: 700,
+                fontSize: '0.78rem',
+                textDecoration: 'none',
+              }}
+            >
+              <UnslopIcon name="pill"size={14} color="#16233A"/>
+              <span>{isAr ? 'الرسائل والروشتات' : 'Messages & Prescriptions'}</span>
             </Link>
           )}
           {Boolean(user && role && role !== 'customer'&& role !== 'user') && (

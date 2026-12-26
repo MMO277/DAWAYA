@@ -18,6 +18,7 @@ import {
  RetailUnit,
  submitCommerceOrder,
  submitRxThread,
+ approveRxQuote,
  saveOrderContact,
  saveCustomerDeliveryToAccount,
  getOrderContact,
@@ -50,6 +51,15 @@ import {
  ORDER_ASSISTANT_ENABLED, parseOrderAssistantText, AssistantLine,
 } from './orderAssistant';
 import DawayaCommerceAlerts from './DawayaCommerceAlerts';
+import {
+ NO_APPROVED_PHARMACY_MESSAGE,
+ QUOTE_APPROVAL_NOT_ORDER_MESSAGE,
+ canApproveRxQuote,
+ effectivePatientCommerceTab,
+ isPatientCommerceClosed,
+ rxQuoteNote,
+ visiblePatientCommerceTabs,
+} from './rxChatPatient';
 
 const STATUS_BADGE: Record<string, { label: string; bg: string; color: string }> = {
  pending: { label: 'طلب جديد — بانتظار رد الصيدلية', bg: '#FEF3C7', color: '#92400E'},
@@ -102,7 +112,15 @@ export default function DawayaUnifiedCommerceHub() {
  const { profile: userHealthProfile } = useSyncedHealthProfile();
  const flags = state.featureFlags;
 
- const [activeTab, setActiveTab] = useState<'cart'| 'budget'| 'orders'| 'rx'| 'inbox'| 'messages'>('cart');
+ const [activeTab, setActiveTab] = useState<'cart'| 'budget'| 'orders'| 'rx'| 'inbox'| 'messages'>(() => {
+ const requested = typeof window !== 'undefined'
+ ? new URLSearchParams(window.location.search).get('tab')
+ : null;
+ return requested === 'messages' || requested === 'rx' || requested === 'orders'
+ || requested === 'budget' || requested === 'inbox'
+ ? requested
+ : 'cart';
+ });
  const [msgFilter, setMsgFilter] = useState<'all'| 'unread'| 'rx'| 'orders'>('all');
  const [selectedConvKey, setSelectedConvKey] = useState<string>('');
  const [convDraft, setConvDraft] = useState('');
@@ -206,6 +224,7 @@ export default function DawayaUnifiedCommerceHub() {
  const [rxUploadPreview, setRxUploadPreview] = useState<string>('');
  const [rxTargetPharmacyId, setRxTargetPharmacyId] = useState<string>('');
  const [rxSelectedThreadId, setRxSelectedThreadId] = useState<string>('');
+ const [quoteApprovingIds, setQuoteApprovingIds] = useState<Set<string>>(new Set());
  const [pharmacyGovFilter, setPharmacyGovFilter] = useState<string>(() => userHealthProfile.governorateId || 'all');
  const [pharmacySearchQ, setPharmacySearchQ] = useState<string>('');
  const [userGps, setUserGps] = useState<{ lat: number; lng: number } | null>(null);
@@ -686,49 +705,19 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  notify('شكرًا — تقييمك ظهر في تقارير الصيدلية');
  };
 
- if (!flags.shoppingAndCartEnabled) {
- return (
- <main className="wrap narrow"dir="rtl"style={{ paddingBlock: '24px'}}>
- <div
- className="card"
- style={{
- background: '#0D1F38',
- color: '#FFFFFF',
- borderRadius: '20px',
- padding: '28px',
- borderBottom: '4px solid #0a6b4e',
- }}
- >
- <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px'}}>
- <UnslopIcon name="lock"size={20} color="#CFD29D"/>
- {/* Explicit colour: the global h1 rule is dark ink, unreadable on this dark card. */}
- <h1 style={{ margin: 0, fontSize: '1.2rem', color: '#FFFFFF' }}>الطلب والشراء أونلاين غير مفعّل حاليًا</h1>
- </div>
- <p style={{ margin: '0 0 14px', color: '#CBD5E1', fontSize: '0.88rem'}}>
- يمكنك تصفح موسوعة الأدوية والبدائل والأسعار الرسمية بحرية.
- </p>
- <Link
- to="/medicines"
- style={{
- display: 'inline-flex',
- alignItems: 'center',
- gap: '6px',
- background: '#0a6b4e',
- color: '#FFFFFF',
- padding: '9px 16px',
- borderRadius: '12px',
- textDecoration: 'none',
- fontWeight: 800,
- fontSize: '0.84rem',
- }}
- >
- <UnslopIcon name="pill"size={15} />
- <span>الانتقال إلى موسوعة الأدوية</span>
- </Link>
- </div>
- </main>
- );
- }
+ // Commerce closed (shopping switch off and/or acceptingOrders=false)
+ // closes cart/checkout/orders only. «الرسائل والروشتات» stays open so a
+ // signed-in patient can contact an approved pharmacy, send an Rx and
+ // get it priced without placing an order (approved 2026-12-26).
+ const commerceGate = {
+ shoppingAndCartEnabled: flags.shoppingAndCartEnabled,
+ acceptingOrders: sales.acceptingOrders,
+ rxChatEnabled: flags.rxChatEnabled,
+ promoCodesEnabled: flags.promoCodesEnabled,
+ };
+ const commerceClosed = isPatientCommerceClosed(commerceGate);
+ const visibleTabs = visiblePatientCommerceTabs(commerceGate);
+ const effectiveTab = effectivePatientCommerceTab(activeTab, commerceGate);
 
  // ── Unified «الرسائل والروشتات» inbox ──────────────────────────────────────
  // Privacy: only this signed-in customer's own orders/threads are listed.
@@ -829,6 +818,69 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
    .then((m) => m.notifyChatPush(user as never, 'rx-chat', thread.id))
    .catch(() => {});
  return true;
+ };
+
+ // Approve a pharmacy quote: price approval only — creates no order
+ // and no payment, and works while commerce is closed.
+ const handleApproveQuote = async (thread: (typeof state.rxThreads)[number]) => {
+ if (!myUid || quoteApprovingIds.has(thread.id)) return;
+ if (!canApproveRxQuote(thread, myUid)) {
+ notify('التسعيرة دي مش جاهزة للموافقة دلوقتي.');
+ return;
+ }
+ setQuoteApprovingIds((prev) => new Set(prev).add(thread.id));
+ try {
+ const ok = await approveRxQuote(thread, myUid);
+ if (ok) {
+ notify('وافقت على التسعيرة — دي موافقة على السعر بس، مش طلب ومفيش دفع.');
+ void import('./pushRegistration')
+ .then((m) => m.notifyChatPush(user as never, 'rx-chat', thread.id))
+ .catch(() => {});
+ } else {
+ notify('تعذرت الموافقة على التسعيرة، حاول تاني.');
+ }
+ } catch {
+ notify('تعذرت الموافقة على التسعيرة، حاول تاني.');
+ } finally {
+ setQuoteApprovingIds((prev) => { const next = new Set(prev); next.delete(thread.id); return next; });
+ }
+ };
+
+ const renderQuoteCard = (thread: (typeof state.rxThreads)[number]) => {
+ const total = typeof thread.quotedTotalEgp === 'number' ? thread.quotedTotalEgp : null;
+ if (total === null || total <= 0) return null;
+ const note = rxQuoteNote(thread);
+ const approving = quoteApprovingIds.has(thread.id);
+ return (
+ <div style={{ display: 'grid', gap: '6px', padding: '12px', borderRadius: '12px', background: '#F0FDF4', border: '1px solid #A7F3D0'}}>
+ <div style={{ fontSize: '0.9rem', fontWeight: 900, color: '#065F46'}}>
+ تسعيرة الصيدلية: {total.toLocaleString('ar-EG')} ج.م
+ </div>
+ {note && (
+ <div style={{ fontSize: '0.82rem', color: '#334155', fontWeight: 700 }}>
+ ملاحظة الصيدلية: {note}
+ </div>
+ )}
+ {thread.status === 'quoted' && canApproveRxQuote(thread, myUid) && (
+ <>
+ <button
+ type="button"
+ disabled={approving}
+ onClick={() => void handleApproveQuote(thread)}
+ style={{ justifySelf: 'start', background: approving ? '#94A3B8' : '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontSize: '0.84rem', fontWeight: 900, cursor: approving ? 'not-allowed' : 'pointer'}}
+ >
+ {approving ? 'جارٍ إرسال الموافقة...' : 'موافق على التسعيرة'}
+ </button>
+ <div style={{ fontSize: '0.76rem', color: '#475569', fontWeight: 700 }}>{QUOTE_APPROVAL_NOT_ORDER_MESSAGE}</div>
+ </>
+ )}
+ {thread.status === 'approved' && (
+ <div style={{ fontSize: '0.82rem', color: '#065F46', fontWeight: 900 }}>
+ وافقت على التسعيرة دي — موافقة على السعر بس، مش طلب ومفيش دفع.
+ </div>
+ )}
+ </div>
+ );
  };
 
  type UnifiedConv = {
@@ -947,9 +999,11 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  >
  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px'}}>
  <div>
- <h1 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 600, color: '#ffffff'}}>عربة التسوق وطلباتي</h1>
+ <h1 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 600, color: '#ffffff'}}>{commerceClosed ? 'الرسائل والروشتات' : 'عربة التسوق وطلباتي'}</h1>
  <p style={{ margin: '4px 0 0', color: '#CBD5E1', fontSize: '0.82rem'}}>
- تظهر هنا فقط الأدوية التي أضفتها من موسوعة الأدوية — الدفع كاش عند الاستلام.
+ {commerceClosed
+ ? 'الطلب والشراء أونلاين غير مفعّل حاليًا، لكن تقدر تتواصل مع الصيدلية وتبعت روشتتك وتتسعر من غير ما تعمل طلب.'
+ : 'تظهر هنا فقط الأدوية التي أضفتها من موسوعة الأدوية — الدفع كاش عند الاستلام.'}
  </p>
  </div>
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px'}}>
@@ -962,7 +1016,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  ...(flags.rxChatEnabled ? [{ id: 'rx', label: 'الروشتات', icon: 'camera'}] : []),
  ...(flags.promoCodesEnabled ? [{ id: 'inbox', label: `رسائلي (${state.customerInbox.length})`, icon: 'bell'}] : []),
  ] as Array<{ id: 'cart'| 'budget'| 'orders'| 'rx'| 'inbox'| 'messages'; label: string; icon: string }>
- ).map((tab) => (
+ ).filter((tab) => visibleTabs.includes(tab.id)).map((tab) => (
  <button
  key={tab.id}
  type="button"
@@ -973,8 +1027,8 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  gap: '6px',
  padding: '8px 13px',
  borderRadius: '12px',
- border: activeTab === tab.id ? '1.5px solid #CFD29D': '1px solid rgba(255,255,255,0.18)',
- background: activeTab === tab.id ? '#0a6b4e': 'rgba(255,255,255,0.08)',
+ border: effectiveTab === tab.id ? '1.5px solid #CFD29D': '1px solid rgba(255,255,255,0.18)',
+ background: effectiveTab === tab.id ? '#0a6b4e': 'rgba(255,255,255,0.08)',
  color: '#FFFFFF',
  fontWeight: 700,
  fontSize: '0.8rem',
@@ -990,7 +1044,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  </section>
 
  {/* TAB 1: PURE CART ONLY (ZERO SAMPLE MEDICINES) */}
- {activeTab === 'cart'&& (
+ {effectiveTab === 'cart'&& (
  <section className="card"style={{ padding: '20px', borderRadius: '20px', display: 'grid', gap: '16px'}}>
  {/* Interactive Nearby & Manual Pharmacy Selector (Never auto-sends to a random pharmacy) */}
  <div style={{ display: 'grid', gap: '10px', padding: '14px', borderRadius: '16px', background: '#F8FAFC', border: selectedPh ? '1.5px solid #0a6b4e': '1.5px solid #F59E0B'}}>
@@ -1496,7 +1550,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  )}
 
  {/* TAB 1B: DAWAYA CORE — PRESCRIPTION BUDGET OPTIMIZER (0 FIRESTORE, 0 AI) */}
- {activeTab === 'budget'&& (
+ {effectiveTab === 'budget'&& (
  <section className="card"style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '14px'}}>
  <div style={{ background: 'linear-gradient(135deg, #071E2E 0%, #0F5E56 100%)', color: '#FFFFFF', borderRadius: '14px', padding: '14px', display: 'grid', gap: '6px'}}>
  <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#6EE7B7'}}>
@@ -1674,7 +1728,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  )}
 
  {/* TAB 2: REAL ORDERS ONLY */}
- {activeTab === 'orders'&& (
+ {effectiveTab === 'orders'&& (
  <div style={{ display: 'grid', gap: '14px'}}>
  {activeOrders.length === 0 ? (
  <div className="card"style={{ padding: '28px', textAlign: 'center', color: '#64748B', fontWeight: 700, borderRadius: '18px'}}>
@@ -2193,7 +2247,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  )}
 
  {/* TAB 3: DIRECT PHOTO RX CHAT WITH PHARMACY (NO WHATSAPP NEEDED) */}
- {activeTab === 'rx'&& flags.rxChatEnabled && (() => {
+ {effectiveTab === 'rx'&& flags.rxChatEnabled && (() => {
  const myRxThreads = state.rxThreads.filter((t) => !user?.uid || !t.patientUid || t.patientUid === user.uid);
  const activeThread = myRxThreads.find((t) => t.id === rxSelectedThreadId) || myRxThreads[0] || null;
  const chosenPharmacy =
@@ -2252,6 +2306,11 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <span style={{ fontSize: '0.78rem', color: '#0F7659', fontWeight: 700 }}>محادثة مباشرة بدون واتساب</span>
  </div>
 
+ {availablePharmacies.length === 0 && (
+ <div role="status" style={{ padding: '12px', borderRadius: '12px', background: '#FFFBEB', border: '1px solid #FDE68A', color: '#92400E', fontSize: '0.84rem', fontWeight: 800 }}>
+ {NO_APPROVED_PHARMACY_MESSAGE}
+ </div>
+ )}
  {availablePharmacies.length > 0 && (
  <div style={{ display: 'grid', gap: '6px'}}>
  <div style={{ fontSize: '0.78rem', fontWeight: 800, color: chosenPharmacy ? '#065F46': '#B45309'}}>
@@ -2331,8 +2390,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  />
  <button
  type="button"
+ disabled={availablePharmacies.length === 0}
  onClick={() => void handleStartNewRxThread()}
- style={{ background: '#0F7659', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontSize: '0.84rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: availablePharmacies.length === 0 ? '#94A3B8' : '#0F7659', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontSize: '0.84rem', fontWeight: 800, cursor: availablePharmacies.length === 0 ? 'not-allowed' : 'pointer'}}
  >
  إرسال للصيدلية
  </button>
@@ -2355,6 +2415,8 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  {activeThread.status === 'quoted'? 'تم التسعير من الصيدلي': activeThread.status === 'approved'? 'تم التأكيد': 'بانتظار رد الصيدلي'}
  </span>
  </div>
+
+ {renderQuoteCard(activeThread)}
 
  {myRxThreads.length > 1 && (
  <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap'}}>
@@ -2433,13 +2495,18 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  })()}
 
  {/* TAB: UNIFIED MESSAGES & PRESCRIPTIONS INBOX */}
- {activeTab === 'messages' && (
+ {effectiveTab === 'messages' && (
  <div style={{ display: 'grid', gap: '12px' }}>
  <div className="card" style={{ padding: '16px', borderRadius: '16px', display: 'grid', gap: '10px' }}>
  <strong style={{ color: '#0D1F38', fontSize: '0.98rem' }}>الرسائل والروشتات</strong>
  <div style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 700 }}>
- كل محادثة خاصة بينك وبين الصيدلية المعنية بس — محدش تاني يقدر يشوفها.
+ كل محادثة خاصة بينك وبين الصيدلية المعنية بس — محدش تاني يقدر يشوفها، ومحتواها بيتمسح بعد ٢٤ ساعة من آخر رسالة.
  </div>
+ {myUid && flags.rxChatEnabled && (
+ <button type="button" onClick={() => setActiveTab('rx')} style={{ justifySelf: 'start', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 900, cursor: 'pointer' }}>
+ ابعت روشتة أو رسالة لصيدلية
+ </button>
+ )}
  {!myUid ? (
  <div style={{ textAlign: 'center', padding: '18px', color: '#64748B', fontWeight: 800 }}>
  سجّل دخولك عشان تشوف رسائلك وروشتاتك الخاصة.
@@ -2489,6 +2556,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <div className="card" style={{ padding: '16px', borderRadius: '16px', display: 'grid', gap: '10px' }}>
  <strong style={{ color: '#0D1F38' }}>{selectedConv.title}</strong>
  <div style={{ fontSize: '0.78rem', color: '#0097A7', fontWeight: 800 }}>{selectedConv.subtitle}</div>
+ {selectedConv.kind === 'rx' && selectedConv.thread && renderQuoteCard(selectedConv.thread)}
  {selectedConv.kind === 'rx' && selectedConv.thread?.prescriptionImageUrl && (
  <img src={selectedConv.thread.prescriptionImageUrl} alt="صورة الروشتة" style={{ maxWidth: '320px', width: '100%', borderRadius: '12px', border: '1px solid #E2E8F0' }} />
  )}
@@ -2546,7 +2614,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  )}
 
  {/* TAB 4: REAL VIP INBOX ONLY */}
- {activeTab === 'inbox'&& flags.promoCodesEnabled && (
+ {effectiveTab === 'inbox'&& flags.promoCodesEnabled && (
  state.customerInbox.filter((m) => !m.targetPatientUid || !user?.uid || m.targetPatientUid === user.uid).length === 0 ? (
  <div className="card"style={{ padding: '28px', textAlign: 'center', color: '#64748B', fontWeight: 700, borderRadius: '18px'}}>
  لا توجد رسائل أو أكواد خصم جديدة حاليًا.
