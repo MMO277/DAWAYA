@@ -17,7 +17,13 @@
  *   re-reads the order/thread with the service account, verifies the
  *   caller is a participant, and derives copy from the stored state.
  * - Chat notifications carry NO message content (generic "new message"),
- *   so nothing private rides FCM or the lock screen.
+ *   so nothing private rides FCM or the lock screen. Pharmacy new-order
+ *   copy is equally generic (no patient/items/totals) and PRIVATE on the
+ *   lock screen.
+ * - Tokens are bound to an app: patient devices and Dawaya Pharmacies
+ *   devices are separate audiences even for the same account, and a
+ *   pharmacy binding is verified against pharmacy membership server-side
+ *   (owner/admin alone is not a member and receives no pharmacy alerts).
  * - Every send is deduped create-only per (recipient, event), so the
  *   immediate hooks, the client chat hook and the 5-minute sweep can all
  *   fire for the same event and the phone still gets exactly one push.
@@ -76,6 +82,18 @@ export const ORDER_PUSH_COPY = {
   },
 };
 
+/**
+ * Pharmacy-facing copy (Dawaya Pharmacies app). Generic by design: no
+ * patient name, items, totals, chat or prescription content — a locked
+ * phone shows only that something new arrived.
+ */
+export const PHARMACY_PUSH_COPY = {
+  newOrder: { title: 'طلب جديد وصل الصيدلية', body: 'افتح دوايا صيدليات عشان تراجع الطلب وترد عليه.' },
+  newRx: { title: 'طلب روشتة جديد وصل الصيدلية', body: 'افتح دوايا صيدليات عشان تراجع الروشتة وتسعّرها.' },
+};
+export const PHARMACY_PUSH_CHANNEL_ID = 'dawaya_pharmacy_orders';
+export const PATIENT_PUSH_CHANNEL_ID = 'dawaya_orders';
+
 export const CHAT_PUSH_COPY = {
   toPatient: { title: 'رسالة جديدة من الصيدلية', body: 'افتح المحادثة عشان تقرا الرسالة.' },
   toPharmacy: { title: 'رسالة جديدة من عميل', body: 'افتح محادثة الطلب عشان تقرا الرسالة.' },
@@ -88,13 +106,34 @@ const cleanId = (v) => (typeof v === 'string' && /^[A-Za-z0-9._-]{1,128}$/.test(
 export function validateRegisterBody(body) {
   if (!isMap(body)) return null;
   const keys = Object.keys(body);
-  if (keys.some((k) => !['token', 'platform'].includes(k))) return null;
+  if (keys.some((k) => !['token', 'platform', 'app', 'pharmacyId'].includes(k))) return null;
   const token = typeof body.token === 'string' ? body.token.trim() : '';
   // FCM registration tokens are long opaque strings; bound them hard.
   if (token.length < 20 || token.length > 4096 || /[\s"'<>]/.test(token)) return null;
   const platform = body.platform === 'web' ? 'web' : body.platform === 'android' ? 'android' : '';
   if (!platform) return null;
-  return { token, platform };
+  // Which app this device token belongs to. Legacy clients omit `app`
+  // and are patient devices. A pharmacy token MUST name its pharmacy;
+  // the handler verifies membership server-side before storing, so a
+  // client cannot bind a device to a pharmacy it does not belong to.
+  const app = body.app === undefined ? 'patient'
+    : body.app === 'patient' || body.app === 'pharmacy' ? body.app : '';
+  if (!app) return null;
+  const pharmacyId = cleanId(body.pharmacyId || '');
+  if (app === 'pharmacy' && !pharmacyId) return null;
+  if (app === 'patient' && body.pharmacyId !== undefined) return null;
+  return { token, platform, app, pharmacyId: app === 'pharmacy' ? pharmacyId : '' };
+}
+
+/** Does a stored token entry belong to this app (+ pharmacy) audience? */
+export function tokenMatchesAudience(entry, app = 'patient', pharmacyId = '') {
+  if (!isMap(entry)) return false;
+  // Legacy entries predate the app field and are patient devices.
+  const entryApp = entry.app === 'pharmacy' ? 'pharmacy' : 'patient';
+  if (entryApp !== app) return false;
+  if (app === 'pharmacy' && pharmacyId)
+    return String(entry.pharmacyId || '') === String(pharmacyId);
+  return true;
 }
 
 export function validateNotifyBody(body) {
@@ -116,19 +155,25 @@ export const chatDedupeKey = (orderId, msg) =>
 export const rxChatDedupeKey = (threadId, msg) =>
   `rxchat:${threadId}:${msg?.id || `${msg?.sender || ''}:${msg?.sentAt || 0}`}`;
 export const rxQuotedDedupeKey = (threadId, updatedAt) => `rxquoted:${threadId}:${updatedAt || 0}`;
+export const newOrderDedupeKey = (orderId) => `new-order:${orderId}`;
+export const newRxDedupeKey = (threadId) => `new-rx:${threadId}`;
 
-export function buildFcmMessage({ token, title, body, path = '/orders', tag = '', kind = '', orderId = '' }) {
+export function buildFcmMessage({ token, title, body, path = '/orders', tag = '', kind = '', orderId = '', app = 'patient' }) {
+  const pharmacy = app === 'pharmacy';
   return {
     message: {
       token,
       notification: { title, body },
-      data: { path, kind, orderId: String(orderId || '') },
+      data: { path, kind, orderId: String(orderId || ''), app: pharmacy ? 'pharmacy' : 'patient' },
       android: {
         priority: 'high',
         notification: {
-          channel_id: 'dawaya_orders',
+          channel_id: pharmacy ? PHARMACY_PUSH_CHANNEL_ID : PATIENT_PUSH_CHANNEL_ID,
           tag: tag || undefined,
-          visibility: 'PUBLIC',
+          // Pharmacy alerts stay private on the lock screen (generic
+          // copy, redacted by Android until unlock); patient copy is
+          // already generic status text.
+          visibility: pharmacy ? 'PRIVATE' : 'PUBLIC',
           default_sound: true,
           default_vibrate_timings: true,
         },
@@ -136,7 +181,9 @@ export function buildFcmMessage({ token, title, body, path = '/orders', tag = ''
       webpush: {
         headers: { Urgency: 'high' },
         notification: { title, body, tag: tag || undefined, dir: 'rtl', lang: 'ar' },
-        fcm_options: { link: `https://dawaya.online${path}` },
+        fcm_options: {
+          link: pharmacy ? 'https://dawaya-pharmacy.pages.dev/' : `https://dawaya.online${path}`,
+        },
       },
     },
   };
@@ -161,6 +208,19 @@ export function planOrderSweep(order, now = Date.now(), windowMs = SWEEP_WINDOW_
   if (!isMap(order) || !order.id) return out;
   const updatedAt = Number(order.updatedAt || order.createdAt || 0);
   if (!updatedAt || now - updatedAt > windowMs) return out;
+  // New order: a fresh pending order alerts the pharmacy (locked phone
+  // included). Keyed on createdAt + a create-only dedupe stamp, so the
+  // immediate create hook and this sweep never double-push, and a later
+  // status change never re-announces it as new.
+  const createdAt = Number(order.createdAt || 0);
+  if (order.status === 'pending' && createdAt && now - createdAt <= windowMs) {
+    out.push({
+      audience: 'pharmacy', kind: 'new-order', orderId: String(order.id),
+      dedupeKey: newOrderDedupeKey(order.id),
+      title: PHARMACY_PUSH_COPY.newOrder.title, body: PHARMACY_PUSH_COPY.newOrder.body,
+      path: '/orders', tag: `dawaya-new-order-${order.id}`,
+    });
+  }
   const copy = ORDER_PUSH_COPY[order.status];
   if (copy) {
     out.push({
@@ -190,6 +250,15 @@ export function planRxSweep(thread, now = Date.now(), windowMs = SWEEP_WINDOW_MS
   if (!isMap(thread) || !thread.id) return out;
   const updatedAt = Number(thread.updatedAt || thread.createdAt || 0);
   if (!updatedAt || now - updatedAt > windowMs) return out;
+  const createdAt = Number(thread.createdAt || 0);
+  if (thread.status === 'waiting_pharmacist' && createdAt && now - createdAt <= windowMs) {
+    out.push({
+      audience: 'pharmacy', kind: 'new-rx', orderId: String(thread.id),
+      dedupeKey: newRxDedupeKey(thread.id),
+      title: PHARMACY_PUSH_COPY.newRx.title, body: PHARMACY_PUSH_COPY.newRx.body,
+      path: '/orders', tag: `dawaya-new-rx-${thread.id}`,
+    });
+  }
   if (thread.status === 'quoted') {
     out.push({
       audience: 'patient', kind: 'rx-quoted', orderId: String(thread.id),
@@ -331,9 +400,17 @@ export async function sendPushToUser({ env, uid, notification, dedupeKey, fetchF
   const fs = await makeFs(env, projectId, sa, fetchFn);
   const devices = await fs.get(`pushDevices/${encodeURIComponent(uid)}`);
   const tokensMap = isMap(devices?.data?.tokens) ? devices.data.tokens : {};
+  // Audience separation: patient alerts only reach patient-app devices,
+  // pharmacy alerts only pharmacy-app devices bound to that pharmacy.
+  // The same account may hold both apps on one phone; neither app ever
+  // hears the other app's alerts.
+  const audienceApp = notification?.app === 'pharmacy' ? 'pharmacy' : 'patient';
+  const audiencePharmacyId = audienceApp === 'pharmacy'
+    ? String(notification?.pharmacyId || '') : '';
   const entries = Object.entries(tokensMap)
     .filter(([, v]) => isMap(v) && typeof v.token === 'string'
-      && now - Number(v.updatedAt || 0) <= PUSH_TOKEN_MAX_AGE_MS);
+      && now - Number(v.updatedAt || 0) <= PUSH_TOKEN_MAX_AGE_MS
+      && tokenMatchesAudience(v, audienceApp, audiencePharmacyId));
   if (entries.length === 0) return { sent: 0, skipped: 'no-devices' };
   if (dedupeKey && !(await claimDedupe(fs, projectId, uid, dedupeKey, now)))
     return { sent: 0, skipped: 'duplicate' };
@@ -386,6 +463,61 @@ export function orderStatusNotification(orderId, status) {
   };
 }
 
+export function pharmacyNewOrderNotification(order) {
+  if (!order?.id) return null;
+  return {
+    title: PHARMACY_PUSH_COPY.newOrder.title, body: PHARMACY_PUSH_COPY.newOrder.body,
+    path: '/orders', tag: `dawaya-new-order-${order.id}`,
+    kind: 'new-order', orderId: String(order.id),
+    app: 'pharmacy', pharmacyId: String(order.pharmacyId || ''),
+  };
+}
+
+export function pharmacyNewRxNotification(thread) {
+  if (!thread?.id) return null;
+  return {
+    title: PHARMACY_PUSH_COPY.newRx.title, body: PHARMACY_PUSH_COPY.newRx.body,
+    path: '/orders', tag: `dawaya-new-rx-${thread.id}`,
+    kind: 'new-rx', orderId: String(thread.id),
+    app: 'pharmacy', pharmacyId: String(thread.pharmacyId || ''),
+  };
+}
+
+/**
+ * Immediate new-order/new-Rx alert to every pharmacy member device.
+ * Called by the trusted create endpoint right after the atomic commit;
+ * the 5-minute sweep plans the identical dedupe key as a backstop, so
+ * the phone still gets exactly one push. Best-effort, generic copy.
+ */
+export async function notifyPharmacyNewArrival({ env, kind, doc, fetchFn = fetch, now = Date.now() }) {
+  const projectId = String(env?.FIREBASE_PROJECT_ID || '').trim();
+  if (!ALLOWED_PROJECTS.has(projectId) || !doc?.id || !doc?.pharmacyId)
+    return { sent: 0, skipped: 'not-configured' };
+  const sa = parseServiceAccount(env, projectId);
+  if (!sa) return { sent: 0, skipped: 'not-configured' };
+  const notification = kind === 'new-rx'
+    ? pharmacyNewRxNotification(doc) : pharmacyNewOrderNotification(doc);
+  const dedupeKey = kind === 'new-rx' ? newRxDedupeKey(doc.id) : newOrderDedupeKey(doc.id);
+  const fs = await makeFs(env, projectId, sa, fetchFn);
+  const members = await pharmacyMemberUids(fs, String(doc.pharmacyId));
+  let sent = 0;
+  for (const uid of members) {
+    const r = await sendPushToUser({ env, uid, notification, dedupeKey, fetchFn, now })
+      .catch(() => ({ sent: 0 }));
+    sent += r.sent || 0;
+  }
+  return { sent, members: members.length };
+}
+
+/** Fire-and-forget wrapper: never delays or fails order creation. */
+export function notifyPharmacyInBackground(context, env, kind, doc, fetchFn = fetch) {
+  const job = notifyPharmacyNewArrival({ env, kind, doc, fetchFn }).catch(() => null);
+  try {
+    if (context && typeof context.waitUntil === 'function') { context.waitUntil(job); return; }
+  } catch { /* fall through */ }
+  void job;
+}
+
 /* ---------------- HTTP handlers ---------------- */
 
 function corsHeaders(request, env) {
@@ -432,15 +564,35 @@ export async function handlePushRegister(context, fetchFn = fetch) {
     if (!input) return reply({ ok: false, error: 'INVALID_INPUT' }, 400, headers);
     const now = Date.now();
     const fs = await makeFs(context.env, ctx.projectId, ctx.sa, fetchFn);
+    // Pharmacy binding is verified, never trusted from the client: only
+    // a real member (owner/manager/pharmacist/employee) of that pharmacy
+    // may bind a device to it. Owner/admin alone is not a member and
+    // gets no pharmacy alerts (and no chat/Rx access through push).
+    if (input.app === 'pharmacy') {
+      const members = await pharmacyMemberUids(fs, input.pharmacyId);
+      if (!members.includes(ctx.uid))
+        return reply({ ok: false, error: 'FORBIDDEN' }, 403, headers);
+    }
     const existing = await fs.get(`pushDevices/${encodeURIComponent(ctx.uid)}`);
     const tokens = isMap(existing?.data?.tokens) ? { ...existing.data.tokens } : {};
     const hash = (await sha256Hex(input.token)).slice(0, 32);
-    tokens[hash] = { token: input.token, platform: input.platform, updatedAt: now };
-    // Cap + age-prune so a shared/reinstalled device cannot grow forever.
+    tokens[hash] = {
+      token: input.token, platform: input.platform, updatedAt: now,
+      app: input.app,
+      ...(input.app === 'pharmacy' ? { pharmacyId: input.pharmacyId } : {}),
+    };
+    // Cap per app + age-prune so a shared/reinstalled device cannot grow
+    // forever, and registering the pharmacy app never evicts the same
+    // account's patient devices (or vice versa).
+    const perApp = { patient: 0, pharmacy: 0 };
     const kept = Object.entries(tokens)
       .filter(([, v]) => isMap(v) && now - Number(v.updatedAt || 0) <= PUSH_TOKEN_MAX_AGE_MS)
       .sort((a, b) => Number(b[1].updatedAt || 0) - Number(a[1].updatedAt || 0))
-      .slice(0, PUSH_TOKEN_CAP);
+      .filter(([, v]) => {
+        const app = v.app === 'pharmacy' ? 'pharmacy' : 'patient';
+        perApp[app] += 1;
+        return perApp[app] <= PUSH_TOKEN_CAP;
+      });
     await fs.patch(`pushDevices/${encodeURIComponent(ctx.uid)}`,
       { tokens: Object.fromEntries(kept), updatedAt: now }, ['tokens', 'updatedAt']);
     return reply({ ok: true, devices: kept.length }, 200, headers);
@@ -516,6 +668,8 @@ async function sendPlanned(env, fs, doc, planned, fetchFn, now) {
         notification: {
           title: item.title, body: item.body, path: item.path,
           tag: item.tag, kind: item.kind, orderId: item.orderId,
+          app: item.audience === 'pharmacy' ? 'pharmacy' : 'patient',
+          pharmacyId: item.audience === 'pharmacy' ? String(doc.pharmacyId || '') : '',
         },
       }).catch(() => ({ sent: 0 }));
       sent += r.sent || 0;

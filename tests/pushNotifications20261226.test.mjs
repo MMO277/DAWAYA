@@ -5,9 +5,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  ORDER_PUSH_COPY, validateRegisterBody, validateNotifyBody,
+  ORDER_PUSH_COPY, PHARMACY_PUSH_COPY, validateRegisterBody, validateNotifyBody,
   buildFcmMessage, isDeadTokenError, planOrderSweep, planRxSweep,
   statusDedupeKey, chatDedupeKey, orderStatusNotification,
+  newOrderDedupeKey, newRxDedupeKey, tokenMatchesAudience,
+  pharmacyNewOrderNotification,
 } from '../functions/_pushCore.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -15,7 +17,17 @@ const NOW = 1_800_000_000_000;
 
 test('register body: strict shape, bounded token, known platform only', () => {
   const token = 'x'.repeat(120);
-  assert.deepEqual(validateRegisterBody({ token, platform: 'android' }), { token, platform: 'android' });
+  // Legacy patient clients omit app/pharmacyId and stay patient devices.
+  assert.deepEqual(validateRegisterBody({ token, platform: 'android' }),
+    { token, platform: 'android', app: 'patient', pharmacyId: '' });
+  assert.deepEqual(
+    validateRegisterBody({ token, platform: 'android', app: 'pharmacy', pharmacyId: 'ph1' }),
+    { token, platform: 'android', app: 'pharmacy', pharmacyId: 'ph1' });
+  // Pharmacy binding must name a pharmacy; patient devices never carry one.
+  assert.equal(validateRegisterBody({ token, platform: 'android', app: 'pharmacy' }), null);
+  assert.equal(validateRegisterBody({ token, platform: 'android', app: 'pharmacy', pharmacyId: '../x' }), null);
+  assert.equal(validateRegisterBody({ token, platform: 'android', app: 'patient', pharmacyId: 'ph1' }), null);
+  assert.equal(validateRegisterBody({ token, platform: 'android', app: 'admin', pharmacyId: 'ph1' }), null);
   assert.equal(validateRegisterBody({ token, platform: 'ios' }), null);
   assert.equal(validateRegisterBody({ token: 'short', platform: 'android' }), null);
   assert.equal(validateRegisterBody({ token, platform: 'android', uid: 'someone-else' }), null);
@@ -32,7 +44,7 @@ test('notify body: caller picks only kind + id, never recipient or copy', () => 
   assert.equal(validateNotifyBody({ kind: 'order-status', orderId: '../etc' }), null);
 });
 
-test('accepted/ready statuses have patient copy; pending/seen never push', () => {
+test('accepted/ready statuses have patient copy; pending never pushes the patient', () => {
   for (const s of ['awaiting_customer', 'ready', 'partial_ready', 'picked_up', 'delivered']) {
     assert.ok(ORDER_PUSH_COPY[s]?.title, s);
     assert.ok(orderStatusNotification('o9', s));
@@ -75,15 +87,66 @@ test('sweep: ready order + pharmacist chat plan one patient push each, deduped',
   assert.ok(!JSON.stringify(planned).includes('secret'), 'chat content never rides push');
 });
 
-test('sweep: patient chat goes to pharmacy; stale orders plan nothing', () => {
+test('sweep: fresh pending order + patient chat both go to the pharmacy, generic copy', () => {
   const order = {
-    id: 'o2', status: 'pending', updatedAt: NOW - 1000,
-    chat: [{ id: 'm2', sender: 'patient', text: 'hi', sentAt: NOW - 1000 }],
+    id: 'o2', status: 'pending', pharmacyId: 'ph1', patientName: 'Secret Name',
+    items: [{ medName: 'Secret Med' }],
+    createdAt: NOW - 1000, updatedAt: NOW - 1000,
+    chat: [{ id: 'm2', sender: 'patient', text: 'hi secret', sentAt: NOW - 1000 }],
   };
   const planned = planOrderSweep(order, NOW);
+  assert.deepEqual(planned.map((x) => [x.audience, x.kind]),
+    [['pharmacy', 'new-order'], ['pharmacy', 'chat']]);
+  assert.equal(planned[0].dedupeKey, newOrderDedupeKey('o2'));
+  assert.equal(planned[0].title, PHARMACY_PUSH_COPY.newOrder.title);
+  const blob = JSON.stringify(planned);
+  assert.ok(!blob.includes('Secret'), 'no patient/item/chat content rides pharmacy push');
+  // Stale orders plan nothing; an old pending order is not re-announced.
+  assert.equal(planOrderSweep({ ...order, updatedAt: NOW - 60 * 60 * 1000 }, NOW).length, 0);
+  assert.equal(planOrderSweep(
+    { ...order, createdAt: NOW - 60 * 60 * 1000, chat: [] }, NOW).length, 0);
+});
+
+test('rx sweep: fresh waiting thread alerts pharmacy generically', () => {
+  const thread = {
+    id: 'rx2', status: 'waiting_pharmacist', pharmacyId: 'ph1',
+    patientName: 'Secret', createdAt: NOW - 2000, updatedAt: NOW - 2000, messages: [],
+  };
+  const planned = planRxSweep(thread, NOW);
   assert.equal(planned.length, 1);
   assert.equal(planned[0].audience, 'pharmacy');
-  assert.equal(planOrderSweep({ ...order, updatedAt: NOW - 60 * 60 * 1000 }, NOW).length, 0);
+  assert.equal(planned[0].kind, 'new-rx');
+  assert.equal(planned[0].dedupeKey, newRxDedupeKey('rx2'));
+  assert.ok(!JSON.stringify(planned).includes('Secret'));
+});
+
+test('audience separation: patient and pharmacy devices never cross', () => {
+  const patient = { token: 't', platform: 'android', updatedAt: NOW };
+  const pharmacy = { token: 't', platform: 'android', app: 'pharmacy', pharmacyId: 'ph1', updatedAt: NOW };
+  assert.equal(tokenMatchesAudience(patient, 'patient', ''), true);
+  assert.equal(tokenMatchesAudience(patient, 'pharmacy', 'ph1'), false);
+  assert.equal(tokenMatchesAudience(pharmacy, 'patient', ''), false);
+  assert.equal(tokenMatchesAudience(pharmacy, 'pharmacy', 'ph1'), true);
+  assert.equal(tokenMatchesAudience(pharmacy, 'pharmacy', 'ph2'), false);
+});
+
+test('pharmacy FCM payload: own channel, private lock screen, pharmacy link', () => {
+  const n = pharmacyNewOrderNotification({ id: 'o7', pharmacyId: 'ph1' });
+  const msg = buildFcmMessage({ token: 'tok', ...n }).message;
+  assert.equal(msg.android.priority, 'high');
+  assert.equal(msg.android.notification.channel_id, 'dawaya_pharmacy_orders');
+  assert.equal(msg.android.notification.visibility, 'PRIVATE');
+  assert.equal(msg.data.app, 'pharmacy');
+  assert.equal(msg.webpush.fcm_options.link, 'https://dawaya-pharmacy.pages.dev/');
+});
+
+test('pharmacy binding is membership-verified; create hooks fire after commit', () => {
+  const core = read('functions/_pushCore.js');
+  assert.ok(core.includes('pharmacyMemberUids(fs, input.pharmacyId)'));
+  assert.ok(core.includes("error: 'FORBIDDEN'"));
+  const create = read('functions/_orderCreateCore.js');
+  assert.ok(create.includes("notifyPharmacyInBackground(context, env, 'new-order'"));
+  assert.ok(create.includes("notifyPharmacyInBackground(context, env, 'new-rx'"));
 });
 
 test('rx sweep: quoted thread pushes patient once per quote update', () => {
