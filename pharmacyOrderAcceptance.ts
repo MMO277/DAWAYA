@@ -47,6 +47,14 @@
 
 import { resolveUnitRules } from './unitRules.ts';
 
+// Cost prices live in commercePharmacyCostPrivate (owner/manager
+// only); a replacement inventory entry written to the shared private
+// document must never carry them back in.
+const stripCostKeys = (entry: AnyDoc): AnyDoc => {
+  const { costPrice: _c1, cost: _c2, netUnitCostEgp: _c3, ...rest } = entry || {};
+  return rest;
+};
+
 export type AcceptanceMode = 'full' | 'partial';
 export type AcceptanceAvailability = 'available' | 'unavailable' | 'alternative';
 
@@ -355,7 +363,7 @@ export function planPharmacyOrderAcceptance(args: {
         }
         const nextBoxes = round3(boxes - line.neededTabs / totalTabs);
         inventoryEntries[medId] = {
-          ...existing,
+          ...stripCostKeys(existing),
           warehouseBoxes: nextBoxes,
           shelfUnits: nextBoxes,
           outOfStock: nextBoxes <= 0,
@@ -372,7 +380,7 @@ export function planPharmacyOrderAcceptance(args: {
         }
         const nextShelf = shelfUnits - line.neededTabs;
         inventoryEntries[medId] = {
-          ...existing,
+          ...stripCostKeys(existing),
           shelfUnits: nextShelf,
           outOfStock: nextShelf <= 0 && warehouseBoxes <= 0,
           lastSoldAt: now,

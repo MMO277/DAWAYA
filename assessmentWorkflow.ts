@@ -1,5 +1,5 @@
-import { collection, addDoc, doc, updateDoc, serverTimestamp } from 'firebase/firestore';
-import { db, configured } from './firebase';
+import { configured } from './firebase';
+import { postPublicWrite } from './publicWriteClient';
 
 const SESSION_KEY = 'amr_anonymous_learning_session_id';
 // Pair secrets live in memory only, never in web storage.
@@ -51,24 +51,22 @@ export async function recordPreAssessment(
   preScore: number,
   preTotal: number
 ): Promise<string | null> {
-  if (!configured || !db) return null;
+  if (!configured) return null;
   try {
     // Per-pair secret: the post-assessment update must present it, so
     // nobody can falsify another learner's pair by guessing its id.
     const pairSecret = Array.from(crypto.getRandomValues(new Uint8Array(24)))
       .map((b) => b.toString(16).padStart(2, '0')).join('');
-    const docRef = await addDoc(collection(db, 'assessmentPairs'), {
-      topicId,
-      createdMs: Date.now(),
-      preScore,
-      preTotal,
-      status: 'started',
-      timestamp: serverTimestamp(),
-      pairSecret
+    // Server endpoint only (rate-limited); direct anonymous creates
+    // are denied in firestore.rules. 429/failure keeps the existing
+    // safe-offline behaviour: no pair is recorded, learning continues.
+    const result = await postPublicWrite({
+      kind: 'assessment-start', topicId, preScore, preTotal, pairSecret,
     });
-    sessionStorage.setItem(`amr_pair_doc_${topicId}`, docRef.id);
+    if (!result.ok || !result.id) return null;
+    sessionStorage.setItem(`amr_pair_doc_${topicId}`, result.id);
     pairSecrets.set(topicId, pairSecret);
-    return docRef.id;
+    return result.id;
   } catch (err) {
     console.warn('Learning analytics write skipped (safe offline mode):', err);
     return null;
@@ -81,25 +79,20 @@ export async function recordPostAssessment(
   postTotal: number,
   preScore: number
 ): Promise<boolean> {
-  if (!configured || !db) return false;
+  if (!configured) return false;
   const docId = sessionStorage.getItem(`amr_pair_doc_${topicId}`);
   if (!docId) return false;
 
-  const scoreDelta = postScore - preScore;
-  const improved = postScore > preScore;
-
+  void preScore; // server recomputes delta/improved from the stored pair
   try {
-    await updateDoc(doc(db, 'assessmentPairs', docId), {
+    const result = await postPublicWrite({
+      kind: 'assessment-complete',
+      id: docId,
       pairSecret: pairSecrets.get(topicId) || '',
       postScore,
       postTotal,
-      scoreDelta,
-      improved,
-      completedMs: Date.now(),
-      status: 'completed',
-      updatedAt: serverTimestamp()
     });
-    return true;
+    return result.ok;
   } catch (err) {
     console.warn('Learning analytics update skipped:', err);
     return false;
@@ -110,14 +103,9 @@ export async function logLearningEvent(
   eventType: 'lesson_start'| 'lesson_complete'| 'quiz_start'| 'quiz_complete',
   topicId: string
 ) {
-  if (!configured || !db) return;
+  if (!configured) return;
   try {
-    await addDoc(collection(db, 'learningAnalytics'), {
-      eventType,
-      topicId,
-      createdMs: Date.now(),
-      timestamp: serverTimestamp()
-    });
+    await postPublicWrite({ kind: 'analytics', eventType, topicId });
   } catch (e) {
     console.warn('Analytics event skipped:', e);
   }
