@@ -132,10 +132,21 @@ async function main() {
   ]);
   const isPrivatePath = (route) =>
     PRIVATE_PREFIXES.some((prefix) => route === prefix || route.startsWith(`${prefix}/`));
-  staticXml = staticXml.replace(
+  // Rebuild from the allowed blocks instead of regex-deleting banned
+  // ones: deletion-by-replace is exactly the incomplete-sanitization
+  // shape CodeQL flags, and rebuilding cannot leave a half-removed
+  // block behind.
+  const urlBlocks = [...staticXml.matchAll(
     /\s*<url>\s*<loc>https:\/\/dawaya\.online([^<]*)<\/loc>[\s\S]*?<\/url>/g,
-    (block, route) => (bannedFromSitemap.has(route) || isPrivatePath(route) ? '' : block),
-  );
+  )];
+  if (urlBlocks.length > 0) {
+    const head = staticXml.slice(0, urlBlocks[0].index);
+    const tail = staticXml.slice(staticXml.indexOf('</urlset>'));
+    const kept = urlBlocks
+      .filter((match) => !bannedFromSitemap.has(match[1]) && !isPrivatePath(match[1]))
+      .map((match) => match[0]);
+    staticXml = `${head}${kept.join('')}\n${tail}`;
+  }
   for (const route of Object.keys(ROUTE_SEO)) {
     if (!staticXml.includes(`<loc>${ORIGIN}${route}</loc>`)) {
       staticXml = staticXml.replace('</urlset>', `  <url>\n    <loc>${ORIGIN}${route}</loc>\n  </url>\n</urlset>`);
