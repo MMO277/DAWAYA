@@ -148,6 +148,41 @@ service firebase.storage {
           && isPharmacyManagerOrOwner(partnerId));
     }
 
+    // 5. Private prescription images (staging track 2026-12-26).
+    // Path: rx_private/{pharmacyId}/{patientUid}/{fileName}
+    // Readable ONLY by that patient and the assigned pharmacy's
+    // clinical staff (owner/manager/pharmacist of that pharmacyId).
+    // Platform owner/admin is deliberately NOT granted here — admin
+    // must never read Rx content, same as chat/Rx threads in
+    // Firestore. Files are immutable (create once, no update),
+    // image-only, size-capped, and must carry an expiresAt custom
+    // metadata stamp within 24h; reads after expiry are denied and
+    // the retention cleanup deletes the object server-side.
+    // NOTE: these rules only take effect once a Storage bucket
+    // exists and the rules are deployed to it; until then the
+    // staging client fails closed (see rxStorageStaging.ts).
+    function rxExpiryMs(meta) {
+      return meta != null && 'expiresAt' in meta
+        && meta.expiresAt.matches('^[0-9]{10,16}$')
+        ? int(meta.expiresAt) : 0;
+    }
+    match /rx_private/{pharmacyId}/{patientUid}/{fileName} {
+      allow read: if (isOwner(patientUid) || isPharmacyClinicalStaff(pharmacyId))
+        && rxExpiryMs(resource.metadata) > request.time.toMillis();
+      allow create: if isOwner(patientUid)
+        && request.resource.size < 4 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)')
+        && request.resource.metadata != null
+        && request.resource.metadata.keys().hasOnly(['ownerUid', 'pharmacyId', 'expiresAt'])
+        && request.resource.metadata.ownerUid == patientUid
+        && request.resource.metadata.pharmacyId == pharmacyId
+        && rxExpiryMs(request.resource.metadata) > request.time.toMillis()
+        && rxExpiryMs(request.resource.metadata)
+             <= request.time.toMillis() + 24 * 60 * 60 * 1000 + 60000;
+      allow update: if false; // immutable: a new image is a new file
+      allow delete: if isOwner(patientUid);
+    }
+
     // Default deny for every other path.
     match /{allPaths=**} {
       allow read, write: if false;

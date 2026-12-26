@@ -1988,6 +1988,17 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Push device registrations (staging track 2026-12-26): FCM
+    // tokens / Web Push subscription keys are credentials. Written
+    // and read ONLY by the trusted staging endpoints via the
+    // service account (POST/DELETE /api/push/subscribe,
+    // POST /api/push/send-test, both staging-gated in code). No
+    // client — not the device owner, not platform admin — may read
+    // or write them directly.
+    match /pushSubscriptions/{subscriptionId} {
+      allow read, write: if false;
+    }
+
     match /commercePromos/{code} {
       // No enumeration (2026-12-26): a signed-in customer may fetch only
       // the single code they typed (doc id = code); listing every code is
