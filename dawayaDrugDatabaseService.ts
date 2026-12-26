@@ -3760,7 +3760,7 @@ interface DawayaImageMapData {
 }
 
 const CLOUD_DRUG_IMAGES_DOC = 'drug_images_overrides';
-const IDB_IMG_KEY = 'drug_images_v22523';
+const IDB_IMG_KEY = 'drug_images_v20261226variants';
 let globalImageMap: DawayaImageMapData | null = null;
 let globalSortedKeywords: Array<[string, string]> = [];
 let globalCloudDrugImages: Record<string, string> = {};
@@ -3889,7 +3889,7 @@ export async function loadDawayaImageMap(): Promise<DawayaImageMapData> {
  // Images are online-only on patient devices: no IndexedDB/offline copy.
  if (!navigator.onLine) throw new Error('offline-images');
  const baseUrl = import.meta.env?.BASE_URL || './';
- const imgUrl=`${baseUrl}data/dawaya_drug_images.json`; const res = await fetch(`${imgUrl}?v=22523`);
+ const imgUrl=`${baseUrl}data/dawaya_drug_images.json`; const res = await fetch(`${imgUrl}?v=20261226variants`);
  if (res.ok) {
  const json = (await res.json()) as Partial<DawayaImageMapData>;
  const normalized: DawayaImageMapData = {

@@ -55,21 +55,51 @@ def fetch_barcode_image(barcode: str) -> str:
     return ""
 
 
+STOP_TOKENS = {
+    "mg", "ml", "gm", "g", "mcg", "iu", "tabs", "tab", "tablets", "tablet",
+    "caps", "cap", "capsules", "capsule", "f", "c", "film", "coated", "oral",
+    "solution", "suspension", "syrup", "cream", "ointment", "gel", "drops",
+    "drop", "spray", "powder", "sachets", "sachet", "amp", "ampoule", "vial",
+    "inj", "injection", "inf", "infusion", "iv", "i", "v", "units", "unit",
+    "pack", "box", "bottle", "tube", "jar", "pcs", "pieces", "x", "with",
+    "and", "for", "the", "of", "per",
+}
+
+
+def distinguishing_tokens(name: str):
+    return [t for t in re.split(r"[^a-z0-9]+", (name or "").lower())
+            if t and not t.isdigit() and t not in STOP_TOKENS and len(t) > 1]
+
+
+def strength_tokens(name: str):
+    return re.findall(r"(\d+(?:\.\d+)?)\s*(?:mg|mcg|ml|g|%|iu)(?![a-z])", (name or "").lower())
+
+
+def context_matches_variant(context: str, trade_name_en: str) -> bool:
+    """Variant safety: the text around a candidate photo must name every
+    distinguishing token (and strength) of THIS variant. Searching by the
+    first brand tokens and taking the first photo is what put one box on
+    every variant of a brand (2026-12-26 audit); never do that again."""
+    ctx = re.sub(r"<[^>]+>", " ", context.lower())
+    ctx_toks = set(re.split(r"[^a-z0-9.]+", ctx))
+    if not all(t in ctx_toks for t in distinguishing_tokens(trade_name_en)):
+        return False
+    return all(n in ctx_toks for n in strength_tokens(trade_name_en))
+
+
 def fetch_dwaprices_image(trade_name_en: str) -> str:
     clean = re.sub(r"\s+", " ", (trade_name_en or "").strip())
     if len(clean) < 3:
         return ""
     try:
-        # Search using the first 2-3 meaningful brand tokens
-        tokens = [t for t in clean.split(" ") if len(t) >= 2][:3]
-        q = urllib.parse.quote(" ".join(tokens))
+        q = urllib.parse.quote(clean)  # full variant name, not brand tokens
         html = http_get_text(f"https://dwaprices.com/search.php?search={q}", timeout=7.0)
-        # Extract uploaded package photo path (upload/<digits>.(png|jpg|jpeg|webp))
-        m = re.search(r"(https?://(?:www\.)?dwaprices\.com/)?(upload/\d+\.(?:png|jpg|jpeg|webp))", html, re.I)
-        if m:
-            img_path = m.group(2)
-            # Ignore generic site logo / placeholder
-            if "1776442041" not in img_path:
+        for m in re.finditer(r"(?:https?://(?:www\.)?dwaprices\.com/)?(upload/\d+\.(?:png|jpg|jpeg|webp))", html, re.I):
+            img_path = m.group(1)
+            if "1776442041" in img_path:
+                continue
+            context = html[max(0, m.start() - 600):m.end() + 600]
+            if context_matches_variant(context, clean):
                 return f"https://dwaprices.com/{img_path}"
     except (urllib.error.URLError, TimeoutError, ValueError):
         pass
@@ -81,14 +111,12 @@ def fetch_egyptiandrugstore_image(trade_name_en: str) -> str:
     if len(clean) < 4:
         return ""
     try:
-        tokens = [t for t in clean.split(" ") if len(t) >= 3][:2]
-        if not tokens:
-            return ""
-        q = urllib.parse.quote(" ".join(tokens))
+        q = urllib.parse.quote(clean)  # full variant name, not brand tokens
         html = http_get_text(f"https://egyptiandrugstore.com/index.php?route=product/search&search={q}", timeout=7.0)
-        m = re.search(r"https://egyptiandrugstore\.com/image/cache/[^\"'\s>]+\.(?:png|jpg|jpeg|webp)", html, re.I)
-        if m:
-            return m.group(0)
+        for m in re.finditer(r"https://egyptiandrugstore\.com/image/cache/[^\"'\s>]+\.(?:png|jpg|jpeg|webp)", html, re.I):
+            context = html[max(0, m.start() - 600):m.end() + 600]
+            if context_matches_variant(context, clean):
+                return m.group(0)
     except (urllib.error.URLError, TimeoutError, ValueError):
         pass
     return ""
@@ -135,8 +163,11 @@ def main():
         for idx_num, (iid, url) in enumerate(pool.map(worker, batch), 1):
             if url:
                 with LOCK:
-                    by_id[iid] = url
-                    added += 1
+                    if url in set(by_id.values()):
+                        pass  # same box on another variant: skip, stay honest
+                    else:
+                        by_id[iid] = url
+                        added += 1
             if idx_num % 200 == 0:
                 with LOCK:
                     save_store(img_store)
