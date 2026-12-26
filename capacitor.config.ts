@@ -25,14 +25,13 @@ const config: CapacitorConfig = {
   server: {
     androidScheme: 'https',
     cleartext: false,
-    // Exact hosts only: canonical site, the legacy Pages redirect host, the
-    // GitHub Pages OTA host still used by installed APKs, Firebase Auth and
-    // Google sign-in. No wildcard navigation inside the WebView.
+    // Exact hosts only: canonical live site (opened by the Android app when
+    // online), its Pages host, Firebase Auth and Google sign-in. The bundled
+    // webDir remains the offline fallback. No wildcard navigation.
     allowNavigation: [
       'dawaya.online',
       'www.dawaya.online',
       'dawaya.pages.dev',
-      'mmo277.github.io',
       'dawaya-343f8.firebaseapp.com',
       'accounts.google.com',
       'apis.google.com',
