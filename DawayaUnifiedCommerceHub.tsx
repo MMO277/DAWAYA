@@ -168,6 +168,9 @@ export default function DawayaUnifiedCommerceHub() {
  // never localStorage, never on the order document.
  const [paymentInstructions, setPaymentInstructions] = useState<Record<string, PaymentInstructionsResult>>({});
  const [paymentRefDrafts, setPaymentRefDrafts] = useState<Record<string, string>>({});
+ // Proof screenshots live in memory only until sent — never
+ // localStorage, never the offline cache.
+ const [paymentProofDrafts, setPaymentProofDrafts] = useState<Record<string, string>>({});
  const [paymentBusyOrderIds, setPaymentBusyOrderIds] = useState<Set<string>>(new Set());
 
  // Trusted order-flow actions: server endpoint only, no direct status
@@ -211,13 +214,49 @@ export default function DawayaUnifiedCommerceHub() {
  };
  const runPaymentSent = async (orderId: string) => {
  if (paymentBusyOrderIds.has(orderId)) return;
+ const imageDataUrl = paymentProofDrafts[orderId] || '';
+ if (!imageDataUrl) { notify('ارفع سكرين شوت إثبات التحويل الأول.'); return; }
  setPaymentBusyOrderIds((prev) => new Set(prev).add(orderId));
  try {
- const result = await reportPaymentSent(orderId, paymentRefDrafts[orderId] || '');
+ const result = await reportPaymentSent(orderId, paymentRefDrafts[orderId] || '', imageDataUrl);
+ if (result.ok) {
+ setPaymentProofDrafts((prev) => { const next = { ...prev }; delete next[orderId]; return next; });
+ }
  notify(result.message);
  } finally {
  setPaymentBusyOrderIds((prev) => { const next = new Set(prev); next.delete(orderId); return next; });
  }
+ };
+ // Same compression ladder as the Rx photo, one step smaller, so the
+ // proof screenshot fits the client cap (350k chars) before sending.
+ const handleCompressProofPhoto = (orderId: string, file: File) => {
+ const reader = new FileReader();
+ reader.onload = () => {
+ const img = new Image();
+ img.onload = () => {
+ const attempts: Array<[number, number]> = [[960, 0.72], [880, 0.64], [800, 0.56], [720, 0.5], [640, 0.44], [560, 0.38]];
+ let best = '';
+ for (const [maxDim, quality] of attempts) {
+ const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+ const canvas = document.createElement('canvas');
+ canvas.width = Math.round(img.width * scale);
+ canvas.height = Math.round(img.height * scale);
+ const ctx = canvas.getContext('2d');
+ if (!ctx) break;
+ ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+ best = canvas.toDataURL('image/jpeg', quality);
+ if (best.length <= 350000) break;
+ }
+ if (best && best.length <= 350000) {
+ setPaymentProofDrafts((prev) => ({ ...prev, [orderId]: best }));
+ } else {
+ notify('الصورة كبيرة زيادة ومش عارفين نصغّرها كفاية. جرّب سكرين شوت تانية أو قصّ الصورة على جزء التحويل بس.');
+ }
+ };
+ img.onerror = () => notify('مش عارفين نقرا الصورة دي. جرّب سكرين شوت تانية.');
+ img.src = String(reader.result || '');
+ };
+ reader.readAsDataURL(file);
  };
  const { active: activeOrders, archived: archivedOrders } = splitOrdersByArchive(state.orders || []);
  const [rxChatDraft, setRxChatDraft] = useState('');
@@ -1830,42 +1869,50 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  const accepted = ['ready', 'partial_ready', 'picked_up', 'delivered'].includes(ord.status);
  const instr = paymentInstructions[ord.id];
  const busy = paymentBusyOrderIds.has(ord.id);
- return (
- <div style={{ border: '1px solid #A7F3D0', background: '#F0FDF9', borderRadius: '12px', padding: '12px', display: 'grid', gap: '8px' }}>
- <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', fontSize: '0.84rem', fontWeight: 900, color: '#065F46' }}>
- <span>الدفع: {PAYMENT_METHOD_LABELS[pay.method]}</span>
- <span>{PAYMENT_STATUS_LABELS[pay.status]}{pay.amountConfirmed != null ? ` (${pay.amountConfirmed} ج.م)` : ''}</span>
+ const proofDraft = paymentProofDrafts[ord.id] || '';
+ const needsReupload = pay.status === 'proof_rejected' || pay.status === 'proof_needs_clearer';
+ const proofInputId = `payment-proof-${ord.id}`;
+ const uploadBlock = (
+ <div style={{ display: 'grid', gap: '8px' }}>
+ <div style={{ fontSize: '0.82rem', fontWeight: 900, color: '#0D1F38' }}>
+ سكرين شوت إثبات التحويل <span style={{ color: '#B91C1C' }}>(إلزامي)</span>
  </div>
- {pay.method !== 'cash' && pay.status !== 'receipt_confirmed' && !accepted && (
- <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569', lineHeight: 1.7 }}>
- بيانات حساب الصيدلية هتظهر هنا بعد قبول الطلب وتأكيد الإجمالي النهائي، عشان ما تحوّلش مبلغ غلط.
+ <div style={{ fontSize: '0.74rem', color: '#475569', lineHeight: 1.7 }}>
+ بعد ما تحوّل، ارفع صورة شاشة التحويل هنا. الصورة بتشوفها الصيدلية المسؤولة عن طلبك بس، وبتتمسح بعد تأكيد الاستلام بـ24 ساعة — ولو اترفضت بتتمسح على طول. الطلب مش هيخرج للتوصيل غير بعد ما الصيدلية تأكد استلام المبلغ.
  </div>
- )}
- {pay.method !== 'cash' && pay.status !== 'receipt_confirmed' && accepted && !instr && (
- <button
- type="button"
- disabled={busy}
- onClick={() => void runPaymentInstructions(ord.id)}
- style={{ justifySelf: 'start', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 800, fontSize: '0.82rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
- >
- {busy ? 'بنجهز بيانات التحويل…' : 'إظهار بيانات التحويل للصيدلية'}
- </button>
- )}
- {instr?.identifier && pay.status !== 'receipt_confirmed' && (
- <div style={{ display: 'grid', gap: '8px', fontSize: '0.84rem', fontWeight: 700, color: '#0D1F38' }}>
- <div>
- حوّل <strong>{instr.amountDue ?? ord.total ?? ord.collectedCash} ج.م</strong> إلى {PAYMENT_METHOD_LABELS[pay.method]}:
- {' '}<strong dir="ltr" style={{ userSelect: 'all' }}>{instr.identifier}</strong>
- {instr.accountName ? <> — باسم: {instr.accountName}</> : null}
- </div>
+ <input
+ id={proofInputId}
+ type="file"
+ accept="image/*"
+ style={{ display: 'none' }}
+ onChange={(e) => {
+ const file = e.target.files?.[0];
+ e.target.value = '';
+ if (file) handleCompressProofPhoto(ord.id, file);
+ }}
+ />
+ {proofDraft ? (
+ <div style={{ display: 'grid', gap: '8px', justifyItems: 'start' }}>
+ <img src={proofDraft} alt="معاينة صورة إثبات التحويل" style={{ maxWidth: '220px', width: '100%', maxHeight: '220px', objectFit: 'contain', borderRadius: '10px', border: '1px solid #CBD5E1', background: '#FFFFFF' }} />
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+ <label htmlFor={proofInputId} style={{ background: '#FFFFFF', color: '#0F6E52', border: '1.5px solid #0a6b4e', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}>
+ تغيير الصورة
+ </label>
  <button
  type="button"
- onClick={() => { void navigator.clipboard?.writeText(instr.identifier || ''); notify('اتنسخت بيانات الحساب.'); }}
- style={{ background: '#FFFFFF', color: '#0F6E52', border: '1.5px solid #0a6b4e', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
+ onClick={() => setPaymentProofDrafts((prev) => { const next = { ...prev }; delete next[ord.id]; return next; })}
+ style={{ background: '#FFFFFF', color: '#B91C1C', border: '1.5px solid #FECACA', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
  >
- نسخ رقم الحساب
+ حذف الصورة
  </button>
+ </div>
+ </div>
+ ) : (
+ <label htmlFor={proofInputId} style={{ justifySelf: 'start', background: '#FFFFFF', color: '#0F6E52', border: '1.5px dashed #0a6b4e', borderRadius: '10px', padding: '10px 16px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}>
+ ارفع صورة إثبات التحويل
+ </label>
+ )}
+ <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
  <input
  type="text"
  inputMode="numeric"
@@ -1877,11 +1924,75 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  />
  <button
  type="button"
- disabled={busy || pay.status === 'transfer_reported'}
+ disabled={busy || !proofDraft}
  onClick={() => void runPaymentSent(ord.id)}
- style={{ background: pay.status === 'transfer_reported' ? '#E2E8F0' : '#0a6b4e', color: pay.status === 'transfer_reported' ? '#64748B' : '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 800, fontSize: '0.82rem', cursor: busy || pay.status === 'transfer_reported' ? 'not-allowed' : 'pointer' }}
+ style={{ background: busy || !proofDraft ? '#E2E8F0' : '#0a6b4e', color: busy || !proofDraft ? '#64748B' : '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 800, fontSize: '0.82rem', cursor: busy || !proofDraft ? 'not-allowed' : 'pointer' }}
  >
- {pay.status === 'transfer_reported' ? 'بلّغت بالتحويل — الصيدلية بتراجع' : busy ? 'بيتسجل…' : 'حوّلت — بلّغ الصيدلية'}
+ {busy ? 'بيتبعت…' : 'حوّلت — ابعت إثبات التحويل'}
+ </button>
+ </div>
+ </div>
+ );
+ return (
+ <div style={{ border: '1px solid #A7F3D0', background: '#F0FDF9', borderRadius: '12px', padding: '12px', display: 'grid', gap: '8px' }}>
+ <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', fontSize: '0.84rem', fontWeight: 900, color: '#065F46' }}>
+ <span>الدفع: {PAYMENT_METHOD_LABELS[pay.method]}</span>
+ <span>{PAYMENT_STATUS_LABELS[pay.status]}{pay.amountConfirmed != null ? ` (${pay.amountConfirmed} ج.م)` : ''}</span>
+ </div>
+ {pay.method !== 'cash' && pay.status === 'receipt_confirmed' && (
+ <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#065F46', lineHeight: 1.7 }}>
+ الصيدلية أكدت استلام مبلغ التحويل. صورة الإثبات هتتمسح تلقائيًا بعد 24 ساعة من التأكيد.
+ </div>
+ )}
+ {pay.method !== 'cash' && pay.status === 'transfer_reported' && (
+ <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#475569', lineHeight: 1.7 }}>
+ صورة إثبات التحويل وصلت والصيدلية بتراجعها. هنبلّغك أول ما تأكد الاستلام، والطلب مش هيخرج للتوصيل قبل التأكيد.
+ </div>
+ )}
+ {pay.method !== 'cash' && needsReupload && accepted && (
+ <div style={{ border: '1px solid #FDE68A', background: '#FFFBEB', borderRadius: '10px', padding: '10px 12px', display: 'grid', gap: '4px' }}>
+ <div style={{ fontSize: '0.82rem', fontWeight: 900, color: '#92400E' }}>
+ {pay.status === 'proof_needs_clearer' ? 'الصيدلية محتاجة صورة أوضح' : 'الصيدلية رفضت إثبات التحويل'}
+ </div>
+ {pay.proofDecisionReason && (
+ <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#78350F', lineHeight: 1.7 }}>
+ سبب الصيدلية: {pay.proofDecisionReason}
+ </div>
+ )}
+ <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#92400E', lineHeight: 1.7 }}>
+ الصورة القديمة اتمسحت. ارفع صورة جديدة تحت — ولو لسه ما حوّلتش أو محتاج بيانات الحساب تاني، دوس «إظهار بيانات التحويل».
+ </div>
+ </div>
+ )}
+ {pay.method !== 'cash' && pay.status !== 'receipt_confirmed' && pay.status !== 'transfer_reported' && !accepted && (
+ <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569', lineHeight: 1.7 }}>
+ بيانات حساب الصيدلية هتظهر هنا بعد قبول الطلب وتأكيد الإجمالي النهائي، عشان ما تحوّلش مبلغ غلط.
+ </div>
+ )}
+ {pay.method !== 'cash' && pay.status !== 'receipt_confirmed' && pay.status !== 'transfer_reported' && accepted && !instr && (
+ <button
+ type="button"
+ disabled={busy}
+ onClick={() => void runPaymentInstructions(ord.id)}
+ style={{ justifySelf: 'start', background: needsReupload ? '#FFFFFF' : '#0a6b4e', color: needsReupload ? '#0F6E52' : '#FFFFFF', border: needsReupload ? '1.5px solid #0a6b4e' : 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 800, fontSize: '0.82rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
+ >
+ {busy ? 'بنجهز بيانات التحويل…' : 'إظهار بيانات التحويل للصيدلية'}
+ </button>
+ )}
+ {instr?.identifier && pay.status !== 'receipt_confirmed' && pay.status !== 'transfer_reported' && (
+ <div style={{ display: 'grid', gap: '8px', fontSize: '0.84rem', fontWeight: 700, color: '#0D1F38' }}>
+ <div>
+ حوّل <strong>{instr.amountDue ?? ord.total ?? ord.collectedCash} ج.م</strong> إلى {PAYMENT_METHOD_LABELS[pay.method]}:
+ {' '}<strong dir="ltr" style={{ userSelect: 'all' }}>{instr.identifier}</strong>
+ {instr.accountName ? <> — باسم: {instr.accountName}</> : null}
+ </div>
+ <div>
+ <button
+ type="button"
+ onClick={() => { void navigator.clipboard?.writeText(instr.identifier || ''); notify('اتنسخت بيانات الحساب.'); }}
+ style={{ background: '#FFFFFF', color: '#0F6E52', border: '1.5px solid #0a6b4e', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
+ >
+ نسخ رقم الحساب
  </button>
  </div>
  <div style={{ fontSize: '0.74rem', color: '#475569', lineHeight: 1.7 }}>
@@ -1889,6 +2000,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  </div>
  </div>
  )}
+ {pay.method !== 'cash' && accepted && (needsReupload || (pay.status === 'awaiting_transfer' && Boolean(instr?.identifier))) && uploadBlock}
  {pay.method === 'cash' && pay.status !== 'receipt_confirmed' && accepted && (
  <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569' }}>
  جهّز {ord.total ?? ord.collectedCash} ج.م كاش عند الاستلام.

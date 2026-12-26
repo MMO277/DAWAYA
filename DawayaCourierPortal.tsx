@@ -275,9 +275,19 @@ export default function DawayaCourierPortal() {
  )}
 
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px'}}>
- {(o.status === 'ready'|| o.status === 'partial_ready') && (
+ {(o.status === 'ready'|| o.status === 'partial_ready') && (() => {
+ const pay = orderPaymentOf(o);
+ const dispatchBlocked = pay.method !== 'cash' && pay.status !== 'receipt_confirmed';
+ return (
+ <>
+ {dispatchBlocked && (
+ <div style={{ flex: '1 1 100%', fontSize: '0.78rem', fontWeight: 800, color: '#92400E', lineHeight: 1.7 }}>
+ الطلب ده دفع تحويل، ومش هيخرج معاك غير بعد ما الصيدلية تأكد استلام المبلغ من صورة إثبات التحويل.
+ </div>
+ )}
  <button
  type="button"
+ disabled={dispatchBlocked}
  onClick={() => {
  updateState((prev) => ({
  ...prev,
@@ -285,11 +295,13 @@ export default function DawayaCourierPortal() {
  }));
  notify(`تم تسجيل استلام الطلب ${o.id} من الصيدلية`);
  }}
- style={{ flex: 1, background: '#0097A7', color: '#FFFFFF', border: 'none', borderRadius: '12px', padding: '11px', fontWeight: 800, fontSize: '0.84rem', cursor: 'pointer'}}
+ style={{ flex: 1, background: dispatchBlocked ? '#E2E8F0' : '#0097A7', color: dispatchBlocked ? '#64748B' : '#FFFFFF', border: 'none', borderRadius: '12px', padding: '11px', fontWeight: 800, fontSize: '0.84rem', cursor: dispatchBlocked ? 'not-allowed' : 'pointer'}}
  >
  تم استلام الطلب من الصيدلية
  </button>
- )}
+ </>
+ );
+ })()}
 
  {o.status === 'picked_up'&& (
  <>

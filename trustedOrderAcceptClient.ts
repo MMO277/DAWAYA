@@ -236,6 +236,7 @@ export interface PaymentInstructionsResult extends TrustedOrderFlowResult {
   accountName?: string;
   amountDue?: number;
   paymentStatus?: string;
+  proofStatus?: string;
 }
 
 async function postPayment(args: {
@@ -270,6 +271,7 @@ async function postPayment(args: {
     accountName: typeof data?.accountName === 'string' ? data.accountName : undefined,
     amountDue: typeof data?.amountDue === 'number' ? data.amountDue : undefined,
     paymentStatus: typeof data?.paymentStatus === 'string' ? data.paymentStatus : undefined,
+    proofStatus: typeof data?.proofStatus === 'string' ? data.proofStatus : undefined,
   };
 }
 
@@ -283,15 +285,39 @@ export function paymentInstructionsViaTrustedWorker(args: {
   });
 }
 
-/** Patient reports the transfer (optional reference tail only). */
+/**
+ * Patient reports the transfer with the mandatory proof screenshot
+ * (JPEG data URL, client-compressed). Optional reference tail only.
+ */
 export function paymentSentViaTrustedWorker(args: {
-  orderId: string; idToken: string; reference?: string;
+  orderId: string; idToken: string; reference?: string; imageDataUrl: string;
   baseUrl?: string; fetchFn?: typeof fetch;
 }): Promise<PaymentInstructionsResult> {
   return postPayment({
     path: `/api/orders/${encodeURIComponent(args.orderId)}/payment-sent`,
     idToken: args.idToken,
-    body: args.reference ? { reference: String(args.reference).slice(0, 40) } : {},
+    body: {
+      ...(args.reference ? { reference: String(args.reference).slice(0, 40) } : {}),
+      imageDataUrl: String(args.imageDataUrl || ''),
+    },
+    baseUrl: args.baseUrl, fetchFn: args.fetchFn,
+  });
+}
+
+/**
+ * Assigned pharmacy owner/manager rejects the proof screenshot or asks
+ * for a clearer one, with a reason the patient sees. The server
+ * deletes the image in the same commit.
+ */
+export function paymentProofDecisionViaTrustedWorker(args: {
+  orderId: string; idToken: string;
+  decision: 'reject' | 'needs_clearer'; reason: string;
+  baseUrl?: string; fetchFn?: typeof fetch;
+}): Promise<PaymentInstructionsResult> {
+  return postPayment({
+    path: `/api/orders/${encodeURIComponent(args.orderId)}/payment-proof-decision`,
+    idToken: args.idToken,
+    body: { decision: args.decision, reason: String(args.reason || '').trim().slice(0, 300) },
     baseUrl: args.baseUrl, fetchFn: args.fetchFn,
   });
 }

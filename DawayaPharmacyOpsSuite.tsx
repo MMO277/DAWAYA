@@ -34,6 +34,9 @@ import {
  summarizeOrderLines,
  subscribePharmacyPrivate,
  confirmPaymentReceipt,
+ decidePaymentProof,
+ fetchPaymentProof,
+ PaymentProof,
  pullPromoCodesForPharmacy,
 } from './dawayaCommerceStore';
 import PharmacyPaymentSettings from './PharmacyPaymentSettings';
@@ -98,6 +101,11 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const [returnReasonDrafts, setReturnReasonDrafts] = useState<Record<string, string>>({});
  const [flowBusyOrderIds, setFlowBusyOrderIds] = useState<Set<string>>(new Set());
  const [paymentBusyOrderIds, setPaymentBusyOrderIds] = useState<Set<string>>(new Set());
+ // Proof screenshots are fetched by order id only when a reviewer taps
+ // to review (owner/manager only in rules), kept in memory, never in
+ // the commerce store or offline cache.
+ const [paymentProofs, setPaymentProofs] = useState<Record<string, PaymentProof | null>>({});
+ const [paymentProofReasonDrafts, setPaymentProofReasonDrafts] = useState<Record<string, string>>({});
  const [openChatOrderId, setOpenChatOrderId] = useState<string | null>(null);
  const [orderChatInputs, setOrderChatInputs] = useState<Record<string, string>>({});
  const [rejectingOrderId, setRejectingOrderId] = useState<string | null>(null);
@@ -1489,30 +1497,138 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const pay = orderPaymentOf(o);
  const accepted = ['ready', 'partial_ready', 'picked_up', 'delivered'].includes(o.status);
  const busy = paymentBusyOrderIds.has(o.id);
+ const proof = paymentProofs[o.id];
+ const proofLoaded = o.id in paymentProofs;
+ const isTransfer = pay.method !== 'cash';
+ const awaitingProofReview = isTransfer && pay.status === 'transfer_reported';
+ const runConfirm = async () => {
+ if (busy) return;
+ if (!window.confirm(pay.method === 'cash'
+ ? `تأكيد استلام ${o.total ?? o.collectedCash} ج.م كاش من العميل؟`
+ : `اتأكدت من وصول تحويل ${o.total ?? o.collectedCash} ج.م لحساب الصيدلية من صورة الإثبات وحسابك؟ التأكيد ده هيظهر للعميل والطلب هيقدر يخرج.`)) return;
+ setPaymentBusyOrderIds((prev) => new Set(prev).add(o.id));
+ try {
+ const result = await confirmPaymentReceipt(o.id);
+ if (result.ok) {
+ setPaymentProofs((prev) => { const next = { ...prev }; delete next[o.id]; return next; });
+ notify(result.message);
+ } else notifyError(result.message);
+ } finally {
+ setPaymentBusyOrderIds((prev) => { const next = new Set(prev); next.delete(o.id); return next; });
+ }
+ };
+ const runDecision = async (decision: 'reject' | 'needs_clearer') => {
+ if (busy) return;
+ const reason = (paymentProofReasonDrafts[o.id] || '').trim();
+ if (!reason) { notifyError('اكتب سبب الرفض أو طلب صورة أوضح الأول، عشان العميل يعرف يصلّح إيه.'); return; }
+ if (!window.confirm(decision === 'needs_clearer'
+ ? 'طلب صورة أوضح من العميل؟ الصورة الحالية هتتمسح على طول.'
+ : 'رفض إثبات التحويل؟ الصورة هتتمسح على طول والعميل هيقدر يرفع صورة جديدة.')) return;
+ setPaymentBusyOrderIds((prev) => new Set(prev).add(o.id));
+ try {
+ const result = await decidePaymentProof(o.id, decision, reason);
+ if (result.ok) {
+ setPaymentProofs((prev) => { const next = { ...prev }; delete next[o.id]; return next; });
+ setPaymentProofReasonDrafts((prev) => { const next = { ...prev }; delete next[o.id]; return next; });
+ notify(result.message);
+ } else notifyError(result.message);
+ } finally {
+ setPaymentBusyOrderIds((prev) => { const next = new Set(prev); next.delete(o.id); return next; });
+ }
+ };
  return (
- <div style={{ border: '1px solid #A7F3D0', background: '#F0FDF9', borderRadius: '12px', padding: '10px 12px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', fontSize: '0.82rem', fontWeight: 800, color: '#065F46' }}>
+ <div style={{ border: '1px solid #A7F3D0', background: '#F0FDF9', borderRadius: '12px', padding: '10px 12px', display: 'grid', gap: '8px', fontSize: '0.82rem', fontWeight: 800, color: '#065F46' }}>
+ <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
  <span>الدفع: {PAYMENT_METHOD_LABELS[pay.method]} — {PAYMENT_STATUS_LABELS[pay.status]}{pay.referenceLast ? ` (مرجع ينتهي بـ ${pay.referenceLast})` : ''}{pay.amountConfirmed != null ? ` — ${pay.amountConfirmed} ج.م` : ''}</span>
- {accepted && pay.status !== 'receipt_confirmed' && (
+ {accepted && pay.status !== 'receipt_confirmed' && !isTransfer && (
+ <button
+ type="button"
+ disabled={busy}
+ onClick={() => void runConfirm()}
+ style={{ marginInlineStart: 'auto', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
+ >
+ {busy ? 'بيتسجل…' : 'تأكيد استلام الكاش'}
+ </button>
+ )}
+ {accepted && awaitingProofReview && !proofLoaded && (
  <button
  type="button"
  disabled={busy}
  onClick={async () => {
  if (busy) return;
- if (!window.confirm(pay.method === 'cash'
- ? `تأكيد استلام ${o.total ?? o.collectedCash} ج.م كاش من العميل؟`
- : `اتأكدت من وصول تحويل ${o.total ?? o.collectedCash} ج.م لحساب الصيدلية؟ التأكيد ده هيظهر للعميل.`)) return;
  setPaymentBusyOrderIds((prev) => new Set(prev).add(o.id));
  try {
- const result = await confirmPaymentReceipt(o.id);
- if (result.ok) notify(result.message); else notifyError(result.message);
+ setPaymentProofs((prev) => ({ ...prev, [o.id]: null }));
+ const loaded = await fetchPaymentProof(o.id);
+ setPaymentProofs((prev) => ({ ...prev, [o.id]: loaded }));
  } finally {
  setPaymentBusyOrderIds((prev) => { const next = new Set(prev); next.delete(o.id); return next; });
  }
  }}
  style={{ marginInlineStart: 'auto', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
  >
- {busy ? 'بيتسجل…' : pay.method === 'cash' ? 'تأكيد استلام الكاش' : 'تأكيد استلام التحويل'}
+ {busy ? 'بنفتح الصورة…' : 'مراجعة إثبات التحويل'}
  </button>
+ )}
+ </div>
+ {isTransfer && accepted && pay.status !== 'receipt_confirmed' && !awaitingProofReview && (
+ <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', lineHeight: 1.7 }}>
+ {pay.status === 'proof_rejected' || pay.status === 'proof_needs_clearer'
+ ? 'مستنيين العميل يرفع صورة إثبات جديدة. الطلب مش هيخرج للتوصيل قبل تأكيد الاستلام.'
+ : 'مستنيين العميل يحوّل ويرفع صورة إثبات التحويل. الطلب مش هيخرج للتوصيل قبل تأكيد الاستلام.'}
+ </div>
+ )}
+ {awaitingProofReview && proofLoaded && !proof?.imageDataUrl && (
+ <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#92400E', lineHeight: 1.7 }}>
+ مش قادرين نعرض صورة الإثبات هنا. الصورة بتتشاف من مالك أو مدير الصيدلية المسؤولة عن الطلب بس — لو حسابك كده ولسه مش ظاهرة، حدّث الصفحة وجرب تاني.
+ </div>
+ )}
+ {awaitingProofReview && proof?.imageDataUrl && (
+ <div style={{ display: 'grid', gap: '8px' }}>
+ <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0D1F38', lineHeight: 1.8 }}>
+ إثبات تحويل {PAYMENT_METHOD_LABELS[pay.method]} — المبلغ المطلوب: {proof.amountDue ?? o.total ?? o.collectedCash} ج.م
+ {proof.referenceLast ? ` — مرجع ينتهي بـ ${proof.referenceLast}` : ''}
+ {proof.submittedAt ? ` — اتبعت ${new Date(proof.submittedAt).toLocaleString('ar-EG')}` : ''}
+ </div>
+ <img src={proof.imageDataUrl} alt="صورة إثبات التحويل من العميل" style={{ maxWidth: '320px', width: '100%', maxHeight: '420px', objectFit: 'contain', borderRadius: '10px', border: '1px solid #CBD5E1', background: '#FFFFFF' }} />
+ <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#475569', lineHeight: 1.7 }}>
+ راجع الصورة مع حساب الصيدلية قبل التأكيد. لو أكدت، الصورة هتتمسح بعد 24 ساعة؛ ولو رفضت أو طلبت صورة أوضح، هتتمسح على طول.
+ </div>
+ <input
+ type="text"
+ value={paymentProofReasonDrafts[o.id] || ''}
+ onChange={(e) => setPaymentProofReasonDrafts((prev) => ({ ...prev, [o.id]: e.target.value }))}
+ placeholder="سبب الرفض أو طلب صورة أوضح (هيظهر للعميل)"
+ aria-label="سبب قرار إثبات التحويل"
+ style={{ border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 12px', fontSize: '0.8rem', fontWeight: 700, background: '#FFFFFF' }}
+ />
+ <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+ <button
+ type="button"
+ disabled={busy}
+ onClick={() => void runConfirm()}
+ style={{ background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
+ >
+ {busy ? 'بيتسجل…' : 'تأكيد استلام التحويل'}
+ </button>
+ <button
+ type="button"
+ disabled={busy}
+ onClick={() => void runDecision('needs_clearer')}
+ style={{ background: '#FFFFFF', color: '#92400E', border: '1.5px solid #FDE68A', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: busy ? 'not-allowed' : 'pointer' }}
+ >
+ طلب صورة أوضح
+ </button>
+ <button
+ type="button"
+ disabled={busy}
+ onClick={() => void runDecision('reject')}
+ style={{ background: '#FFFFFF', color: '#B91C1C', border: '1.5px solid #FECACA', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: busy ? 'not-allowed' : 'pointer' }}
+ >
+ رفض الإثبات
+ </button>
+ </div>
+ </div>
  )}
  </div>
  );
@@ -1894,10 +2010,24 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#065F46'}}>
  تسليم من الصيدلية نفسها — مش لازم مندوب
  </div>
+ {(() => {
+ const pay = orderPaymentOf(o);
+ const dispatchBlocked = o.status !== 'picked_up'
+ && pay.method !== 'cash' && pay.status !== 'receipt_confirmed';
+ return dispatchBlocked ? (
+ <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#92400E', lineHeight: 1.7 }}>
+ الطلب ده دفع تحويل، ومش هيخرج للتوصيل غير بعد تأكيد استلام المبلغ من صورة إثبات التحويل فوق.
+ </div>
+ ) : null;
+ })()}
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
- {o.status !== 'picked_up'&& (
+ {o.status !== 'picked_up'&& (() => {
+ const pay = orderPaymentOf(o);
+ const dispatchBlocked = pay.method !== 'cash' && pay.status !== 'receipt_confirmed';
+ return (
  <button
  type="button"
+ disabled={dispatchBlocked}
  onClick={() => {
  const now = Date.now();
  updateState((prev) => ({
@@ -1908,13 +2038,20 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  }));
  notify('الطلب اتسجل «مع موظف الصيدلية» — في الطريق للعميل');
  }}
- style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 14px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: dispatchBlocked ? '#E2E8F0' : '#0D1F38', color: dispatchBlocked ? '#64748B' : '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 14px', fontSize: '0.76rem', fontWeight: 800, cursor: dispatchBlocked ? 'not-allowed' : 'pointer'}}
  >
  استلمه موظف الصيدلية
  </button>
- )}
+ );
+ })()}
+ {(() => {
+ const pay = orderPaymentOf(o);
+ const dispatchBlocked = o.status !== 'picked_up'
+ && pay.method !== 'cash' && pay.status !== 'receipt_confirmed';
+ return (
  <button
  type="button"
+ disabled={dispatchBlocked}
  onClick={() => {
  const now = Date.now();
  updateState((prev) => ({
@@ -1927,10 +2064,12 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  }));
  notify('تم تسجيل التسليم للعميل — الطلب راح للأرشيف');
  }}
- style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 14px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: dispatchBlocked ? '#E2E8F0' : '#138866', color: dispatchBlocked ? '#64748B' : '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 14px', fontSize: '0.76rem', fontWeight: 800, cursor: dispatchBlocked ? 'not-allowed' : 'pointer'}}
  >
  تم التسليم للعميل
  </button>
+ );
+ })()}
  </div>
  <div style={{ fontSize: '0.72rem', color: '#475569', fontWeight: 700 }}>
  التسليم بيتسجل باسم الصيدلية، ومش بيحتاج حساب مندوب ولا ربط uid.

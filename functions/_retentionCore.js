@@ -137,6 +137,28 @@ export function planRxThreadPurge(thread, now) {
   };
 }
 
+/**
+ * Payment-proof screenshot purge plan, or null when nothing is due.
+ * Only a CONFIRMED proof whose expiresAt (confirmation + 24h) has
+ * passed loses its image; the metadata and the order's payment record
+ * stay. Submitted proofs are never purged here (the pharmacy still has
+ * to review them), and rejected / needs-clearer proofs already had
+ * their image deleted atomically at decision time.
+ */
+export function planPaymentProofPurge(proof, now) {
+  if (!isMap(proof) || proof.status !== 'confirmed') return null;
+  const hasImage = typeof proof.imageDataUrl === 'string' && proof.imageDataUrl.length > 0;
+  if (!hasImage) return null;
+  const expiresAt = num(proof.expiresAt);
+  if (expiresAt === null || expiresAt > now) return null;
+  return {
+    patch: { imagePurgedAt: now, updatedAt: now },
+    deleteFields: ['imageDataUrl', 'expiresAt'],
+    purgedImage: true,
+    restamped: false,
+  };
+}
+
 /** Constant-time secret check (hash both sides, compare digests). */
 export async function retentionSecretOk(provided, expected) {
   const exp = String(expected || '');

@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { generateKeyPairSync } from 'node:crypto';
 import {
   RETENTION_MS, retentionExpiryFrom, planOrderChatPurge,
-  planRxThreadPurge, retentionSecretOk, dueQuery,
+  planRxThreadPurge, planPaymentProofPurge, retentionSecretOk, dueQuery,
 } from '../functions/_retentionCore.js';
 import { planRxCreate, validateRxCreateBody } from '../functions/_orderCreateCore.js';
 import { onRequestPost } from '../functions/api/maintenance/retention-cleanup.js';
@@ -94,6 +94,26 @@ test('rx legacy (no stamp): due 24h after last activity; no timestamps = keep', 
   assert.equal(planRxThreadPurge({ messages: [], contentPurgedAt: NOW }, NOW), null);
 });
 
+test('payment proof: image purged only after 24h post-settlement expiry; metadata kept', () => {
+  const confirmed = {
+    orderId: 'o1', pharmacyId: 'ph1', patientUid: 'pat1', method: 'instapay',
+    amountDue: 135, imageDataUrl: 'data:image/jpeg;base64,AAAA', status: 'confirmed',
+    submittedAt: NOW - 25 * H, confirmedAt: NOW - 24 * H, expiresAt: NOW, updatedAt: NOW - 24 * H,
+  };
+  const plan = planPaymentProofPurge(confirmed, NOW);
+  assert.equal(plan.purgedImage, true);
+  assert.deepEqual(plan.deleteFields, ['imageDataUrl', 'expiresAt']);
+  assert.equal(plan.patch.imagePurgedAt, NOW);
+  assert.equal('status' in plan.patch, false, 'metadata/status kept');
+  assert.equal('amountDue' in plan.patch, false);
+  // Not before expiry, never for submitted, rejected already has no image.
+  assert.equal(planPaymentProofPurge({ ...confirmed, expiresAt: NOW + 1 }, NOW), null);
+  assert.equal(planPaymentProofPurge({ ...confirmed, status: 'submitted', expiresAt: NOW - H }, NOW), null);
+  assert.equal(planPaymentProofPurge({ ...confirmed, status: 'rejected', imageDataUrl: undefined, expiresAt: NOW - H }, NOW), null);
+  assert.equal(planPaymentProofPurge({ ...confirmed, status: 'needs_clearer', expiresAt: NOW - H }, NOW), null);
+  assert.equal(planPaymentProofPurge(null, NOW), null);
+});
+
 test('secret: fail closed when unset/short, exact match only', async () => {
   const secret = 'x'.repeat(40);
   assert.equal(await retentionSecretOk(secret, ''), false);
@@ -163,6 +183,16 @@ test('endpoint: fail-closed secret, purges due docs via one commit, counts only'
       } } }] } },
     },
   };
+  const proofDoc = {
+    name: 'projects/dawaya-staging-962ea/databases/(default)/documents/commerceOrderPaymentProofs/o1',
+    updateTime: '2026-12-25T00:00:00Z',
+    fields: {
+      orderId: { stringValue: 'o1' }, status: { stringValue: 'confirmed' },
+      imageDataUrl: { stringValue: 'data:image/jpeg;base64,PROOFSECRET' },
+      expiresAt: enc(realNow - H), confirmedAt: enc(realNow - 25 * H),
+      amountDue: enc(135), updatedAt: enc(realNow - 25 * H),
+    },
+  };
   let commitBody = null;
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url, opts = {}) => {
@@ -173,7 +203,8 @@ test('endpoint: fail-closed secret, purges due docs via one commit, counts only'
       const col = body.structuredQuery.from[0].collectionId;
       const field = body.structuredQuery.where.fieldFilter.field.fieldPath;
       const doc = col === 'commerceOrders' && field === 'chatExpiresAt' ? orderDoc
-        : col === 'commerceRxThreads' && field === 'retentionExpiresAt' ? rxDoc : null;
+        : col === 'commerceRxThreads' && field === 'retentionExpiresAt' ? rxDoc
+        : col === 'commerceOrderPaymentProofs' && field === 'expiresAt' ? proofDoc : null;
       return Response.json(doc ? [{ document: doc }] : []);
     }
     if (u.endsWith(':commit')) { commitBody = JSON.parse(opts.body); return Response.json({}); }
@@ -190,11 +221,14 @@ test('endpoint: fail-closed secret, purges due docs via one commit, counts only'
       { o: out.purgedOrderChats, r: out.purgedRxThreads, m: out.purgedMessages, i: out.purgedImages },
       { o: 1, r: 1, m: 2, i: 1 },
     );
+    assert.equal(out.purgedPaymentProofImages, 1);
     assert.equal(JSON.stringify(out).includes('secret-text'), false);
-    assert.equal(commitBody.writes.length, 2);
+    assert.equal(JSON.stringify(out).includes('PROOFSECRET'), false);
+    assert.equal(commitBody.writes.length, 3);
     const masks = commitBody.writes.map((w) => w.updateMask.fieldPaths.join(','));
     assert.ok(masks.some((m) => m.includes('chat') && m.includes('chatExpiresAt')));
     assert.ok(masks.some((m) => m.includes('messages') && m.includes('prescriptionImageUrl')));
+    assert.ok(masks.some((m) => m.includes('imageDataUrl') && m.includes('expiresAt') && m.includes('imagePurgedAt')));
     assert.ok(commitBody.writes.every((w) => w.currentDocument.updateTime));
   } finally {
     globalThis.fetch = realFetch;

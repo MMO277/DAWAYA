@@ -132,6 +132,11 @@ test('endpoints: employee cannot cancel/return/confirm/verify; role matrix per k
   resetRateLimitsForTests();
   const { docs, commits, call } = await harness();
   docs['commercePharmacyPrivate/ph1'] = { inventories: { a: { shelfUnits: 80, warehouseBoxes: 0, outOfStock: false } }, stockLedger: [] };
+  docs['commerceOrderPaymentProofs/o2'] = {
+    orderId: 'o2', pharmacyId: 'ph1', patientUid: 'pat1', method: 'vodafone_cash',
+    amountDue: 60, imageDataUrl: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==/9k=',
+    status: 'submitted', submittedAt: 1, updatedAt: 1,
+  };
   docs['commercePharmacies/ph1'] = { unitRules: {} };
   docs['roles/emp1'] = { role: 'employee', pharmacyId: 'ph1' };
   docs['roles/emp2'] = { role: 'pharmacy_employee', pharmacyId: 'ph1' };
@@ -181,6 +186,12 @@ test('endpoints: employee cannot cancel/return/confirm/verify; role matrix per k
   docs['commerceOrders/o2'] = readyOrder();
   assert.equal(await call('payment-confirm', 'norole-uid', {},
     { email: 'norole@test.local', email_verified: true }), 403);
+  // Proof decision is owner/manager only, like payment confirmation.
+  docs['commerceOrders/o2'] = readyOrder();
+  assert.equal(await call('payment-proof-decision', 'emp1', { decision: 'reject', reason: 'x' }), 403);
+  assert.equal(await call('payment-proof-decision', 'pharm1', { decision: 'reject', reason: 'x' }), 403);
+  docs['commerceOrders/o2'] = readyOrder();
+  assert.equal(await call('payment-proof-decision', 'mgr1', { decision: 'needs_clearer', reason: 'أوضح' }), 200);
   // Deactivated courier cannot record a return even when assigned.
   docs['commerceOrders/o2'] = readyOrder({ status: 'picked_up', courierUid: 'cour1' });
   assert.equal(await call('courier-return', 'cour1', { reason: 'x', lines: [{ index: 0, returnedQty: 1 }] }), 403);

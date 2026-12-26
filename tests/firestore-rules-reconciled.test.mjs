@@ -774,6 +774,48 @@ await no(updateDoc(doc(courier, 'commerceOrders/o-prepay'), { status: 'picked_up
 await no(updateDoc(doc(admin, 'commerceOrders/o-prepay'), { status: 'picked_up' }));
 await ok(updateDoc(doc(staffA, 'commerceOrders/o-prepay-paid'), { status: 'picked_up' }));
 
+// Payment proof (2026-12-26): screenshot readable only by the own
+// patient and the assigned pharmacy owner/manager; server-written
+// only; every transfer order dispatch-blocked until receipt confirmed.
+await testEnv.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  await setDoc(doc(db, 'commerceOrders/o-transfer'), order({
+    status: 'ready', deducted: true, courierUid: 'courier-x',
+    payment: { method: 'vodafone_cash', status: 'transfer_reported' },
+  }));
+  await setDoc(doc(db, 'commerceOrders/o-transfer-paid'), order({
+    status: 'ready', deducted: true, courierUid: 'courier-x',
+    payment: { method: 'vodafone_cash', status: 'receipt_confirmed' },
+  }));
+  await setDoc(doc(db, 'commerceOrders/o-cash-ready'), order({
+    status: 'ready', deducted: true, courierUid: 'courier-x',
+    payment: { method: 'cash', status: 'due_on_delivery' },
+  }));
+  await setDoc(doc(db, 'commerceOrderPaymentProofs/o-transfer'), {
+    orderId: 'o-transfer', pharmacyId: 'pharm-a', patientUid: 'patient-a',
+    method: 'vodafone_cash', amountDue: 120, status: 'submitted',
+    imageDataUrl: 'data:image/jpeg;base64,AAAA', submittedAt: 1, updatedAt: 1,
+  });
+});
+await ok(getDoc(doc(patientA, 'commerceOrderPaymentProofs/o-transfer')));
+await ok(getDoc(doc(managerA, 'commerceOrderPaymentProofs/o-transfer')));
+for (const db of [patientB, staffA, staffB, employeeA, admin, owner, courier, anon]) {
+  await no(getDoc(doc(db, 'commerceOrderPaymentProofs/o-transfer')));
+}
+await no(getDocs(collection(managerA, 'commerceOrderPaymentProofs')));
+await no(getDocs(collection(patientA, 'commerceOrderPaymentProofs')));
+for (const db of [patientA, managerA, admin]) {
+  await no(setDoc(doc(db, 'commerceOrderPaymentProofs/o-transfer'), { status: 'confirmed' }, { merge: true }));
+  await no(deleteDoc(doc(db, 'commerceOrderPaymentProofs/o-transfer')));
+}
+// Transfer dispatch gate (no prepayRequired needed any more).
+await no(updateDoc(doc(staffA, 'commerceOrders/o-transfer'), { status: 'picked_up' }));
+await no(updateDoc(doc(staffA, 'commerceOrders/o-transfer'), { status: 'delivered' }));
+await no(updateDoc(doc(courier, 'commerceOrders/o-transfer'), { status: 'picked_up' }));
+await no(updateDoc(doc(admin, 'commerceOrders/o-transfer'), { status: 'picked_up' }));
+await ok(updateDoc(doc(staffA, 'commerceOrders/o-transfer-paid'), { status: 'picked_up' }));
+await ok(updateDoc(doc(courier, 'commerceOrders/o-cash-ready'), { status: 'picked_up' }));
+
 // Promo codes (2026-12-26): no enumeration. A customer may get only the
 // single code they typed; listing is admin or own-scope owner/manager.
 await testEnv.withSecurityRulesDisabled(async (ctx) => {
