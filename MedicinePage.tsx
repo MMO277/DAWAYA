@@ -2419,7 +2419,7 @@ export default function MedicinePage() {
  )}
  
         <p className="report-medicine-error" style={{ marginTop: '14px', fontSize: '0.9rem' }}>
-          <Link to={`/report-error?medicine=${encodeURIComponent(id)}&name=${encodeURIComponent(dawayaRecord?.brandNameAr || name || '')}`}>
+          <Link rel="nofollow" to={`/report-error?medicine=${encodeURIComponent(id)}&name=${encodeURIComponent(dawayaRecord?.brandNameAr || name || '')}`}>
             {lang === 'ar' ? 'وجدت خطأ في بيانات هذا الدواء؟ بلّغ عنه للمراجعة' : 'Found an error in this medicine data? Report it for review'}
           </Link>
           {' · '}

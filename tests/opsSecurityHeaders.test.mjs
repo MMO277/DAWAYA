@@ -19,24 +19,28 @@ test('enforced CSP keeps proven directives incl. manifest-src self', () => {
     assert.ok(text.includes("manifest-src 'self'"));
     // Never enforce default-src alone: it would restrict unspecified
     // fetch directives to same-origin and break Firebase/fonts/CDN.
-    const enforced = cspValues(text).filter((v) => !v.includes('report-uri'));
+    const enforced = cspValues(text).filter((v) => !v.includes('Report-Only'));
     for (const v of enforced) assert.ok(!v.includes('default-src'), v);
   }
 });
 
-test('report-only CSP reports to the redacted collector both ways', () => {
+test('report-only CSP sends no network reports (crawler quota, 2026-12-26)', () => {
+  // meta-webindexer POSTed ~31k CSP reports in a day and exhausted the
+  // free Pages Functions allowance. The report-only policy stays for
+  // console visibility, but nothing may advertise a reporting endpoint.
   for (const text of [headers, middleware]) {
-    assert.ok(text.includes('report-uri /api/csp-report'));
-    assert.ok(text.includes('report-to csp-endpoint'));
-    assert.ok(text.includes('Reporting-Endpoints'));
-    assert.ok(text.includes('csp-endpoint="/api/csp-report"') || text.includes('csp-endpoint=\\"/api/csp-report\\"'));
+    assert.ok(text.includes('Content-Security-Policy-Report-Only'));
+    assert.ok(!text.includes('report-uri'), 'report-uri must stay off');
+    assert.ok(!text.includes('report-to'), 'report-to must stay off');
+    assert.ok(!text.includes('Reporting-Endpoints'));
+    assert.ok(!text.includes('/api/csp-report'));
   }
 });
 
 test('_headers and middleware report-only policies are identical', () => {
-  const a = cspValues(headers).find((v) => v.includes('report-uri'))
+  const a = cspValues(headers).find((v) => v.includes('Report-Only'))
     .replace('Content-Security-Policy-Report-Only: ', '');
-  const bLine = cspValues(middleware).find((v) => v.includes('report-uri'));
+  const bLine = cspValues(middleware).find((v) => v.includes('Report-Only'));
   const b = bLine.slice(bLine.indexOf('"') + 1, bLine.lastIndexOf('"'));
   assert.equal(a, b);
 });

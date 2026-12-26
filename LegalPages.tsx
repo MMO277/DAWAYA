@@ -356,7 +356,7 @@ export function SourcesPage() {
           </p>
           <p style={para}>
             {L('وجدت خطأ في دواء أو سعر أو باركود؟ ', 'Found an error in a medicine, price or barcode? ')}
-            <Link to="/report-error" style={link}>
+            <Link rel="nofollow" to="/report-error" style={link}>
               {L('بلّغ عنه هنا', 'Report it here')}
             </Link>
             {L(' واذكر اسم الدواء ورابط صفحته.', ' and include the medicine name and page link.')}
@@ -397,7 +397,7 @@ export function AboutPage() {
       <section className="card" style={{ padding: '16px 18px', borderRadius: 'var(--ds-r-md)', lineHeight: 1.8 }}>
         <p>{L('دوايا منصة معلومات دوائية للسوق المصري: أسعار استرشادية مسجلة بتاريخها، بدائل بنفس المادة الفعالة، فحص تداخلات وحساسية، جرعات أطفال، وقراءة روشتات. دوايا ليست عيادة ولا صيدلية ولا تصرف الدواء، ولا تقدم تشخيصًا أو وصفة.', 'DAWAYA is a medicine-information platform for the Egyptian market: indicative recorded prices with dates, alternatives with the same active ingredient, interaction and allergy checks, children doses, and prescription reading. DAWAYA is not a clinic or pharmacy, does not dispense medicine, and does not diagnose or prescribe.')}</p>
         <p>{L('الأسعار ليست رسمية ولا عروض بيع، وقاعدة البيانات ليست موثقة بالكامل؛ تظهر حالة التحقق لكل مستحضر. راجع منهجية البيانات والمصادر، وبلّغ عن أي خطأ لتصحيحه.', 'Prices are not official prices or offers for sale, and the database is not verified as a whole; verification status is shown per product. See our methodology and sources, and report any error so it can be corrected.')}</p>
-        <p><Link to="/medicines">{L('دليل الأدوية والأسعار', 'Medicine and price directory')}</Link>{' · '}<Link to="/interactions">{L('فحص التداخلات', 'Interaction checker')}</Link>{' · '}<Link to="/methodology">{L('منهجية البيانات', 'Data methodology')}</Link>{' · '}<Link to="/sources">{L('المصادر وحالة التحقق', 'Sources and verification status')}</Link>{' · '}<Link to="/report-error">{L('بلّغ عن خطأ', 'Report an error')}</Link>{' · '}<Link to="/privacy">{L('سياسة الخصوصية', 'Privacy policy')}</Link>{' · '}<Link to="/terms">{L('شروط الاستخدام', 'Terms of use')}</Link>{' · '}<Link to="/contact">{L('تواصل معنا', 'Contact us')}</Link></p>
+        <p><Link to="/medicines">{L('دليل الأدوية والأسعار', 'Medicine and price directory')}</Link>{' · '}<Link to="/interactions">{L('فحص التداخلات', 'Interaction checker')}</Link>{' · '}<Link to="/methodology">{L('منهجية البيانات', 'Data methodology')}</Link>{' · '}<Link to="/sources">{L('المصادر وحالة التحقق', 'Sources and verification status')}</Link>{' · '}<Link rel="nofollow" to="/report-error">{L('بلّغ عن خطأ', 'Report an error')}</Link>{' · '}<Link to="/privacy">{L('سياسة الخصوصية', 'Privacy policy')}</Link>{' · '}<Link to="/terms">{L('شروط الاستخدام', 'Terms of use')}</Link>{' · '}<Link to="/contact">{L('تواصل معنا', 'Contact us')}</Link></p>
         <p>{L('كيف تتم المراجعة: بلاغات الأخطاء تدخل قائمة مراجعة ولا تغيّر صفحة الدواء تلقائيًا. التصحيح يُنشر بعد التحقق من مصدر رسمي أو نشرة مصرية، ولا يرفع حالة تحقق المستحضر وحده؛ الاعتماد الصيدلي خطوة منفصلة تظهر نتيجتها في حالة التحقق. لا ننشر تقييمات أو آراء مستخدمين أو أسماء مراجعين غير موثقة.', 'How review works: error reports enter a review queue and never change a medicine page automatically. A correction is published after checking an official source or Egyptian leaflet and does not by itself raise a product verification status; pharmacist approval is a separate step reflected in that status. We do not publish ratings, user reviews, or unverified reviewer names.')}</p>
       </section>
     </main>
@@ -415,7 +415,7 @@ export function ContactPage() {
       <h1 style={{ fontSize: '1.35rem', fontWeight: 600, color: 'var(--ds-ink)' }}>{L('تواصل مع دوايا', 'Contact DAWAYA')}</h1>
       <section className="card" style={{ padding: '16px 18px', borderRadius: 'var(--ds-r-md)', lineHeight: 1.8 }}>
         <p>{L('للإبلاغ عن خطأ في دواء أو سعر أو باركود، أو لطلبات الخصوصية والاستفسارات العامة، راسلنا واذكر اسم الدواء ورابط صفحته. لا ترسل بيانات طبية حساسة غير لازمة لوصف المشكلة.', 'To report an error in a medicine, price or barcode, or for privacy requests and general questions, email us with the medicine name and page link. Do not send sensitive medical details that are not needed to describe the issue.')}</p>
-        <p><Link to="/report-error">{L('بلّغ عن خطأ في دواء', 'Report a medicine error')}</Link>{' · '}<a href={`mailto:${SUPPORT}?subject=${subject}&body=${body}`}>{L('أو بالبريد', 'or by email')}</a>{' · '}<a href={'mailto:' + SUPPORT}>{SUPPORT}</a></p>
+        <p><Link rel="nofollow" to="/report-error">{L('بلّغ عن خطأ في دواء', 'Report a medicine error')}</Link>{' · '}<a href={`mailto:${SUPPORT}?subject=${subject}&body=${body}`}>{L('أو بالبريد', 'or by email')}</a>{' · '}<a href={'mailto:' + SUPPORT}>{SUPPORT}</a></p>
         <p>{L('في الطوارئ اتصل بالإسعاف 123 أو توجه لأقرب طوارئ. دوايا لا تقدم تشخيصًا أو وصفة عبر البريد.', 'In an emergency call 123 or go to the nearest emergency department. DAWAYA does not diagnose or prescribe by email.')}</p>
       </section>
     </main>

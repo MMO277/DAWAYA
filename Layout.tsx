@@ -2411,7 +2411,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 {tr(lang, 'المصادر', 'Sources', 'Sources', 'Fuentes')}
               </Link>
               <Link to="/methodology" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{tr(lang, 'المنهجية', 'Methodology', 'Méthodologie', 'Metodología')}</Link>
-              <Link to="/report-error" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{tr(lang, 'بلّغ عن خطأ', 'Report an error', 'Signaler une erreur', 'Reportar un error')}</Link>
+              <Link rel="nofollow" to="/report-error" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{tr(lang, 'بلّغ عن خطأ', 'Report an error', 'Signaler une erreur', 'Reportar un error')}</Link>
             </div>
             © {new Date().getFullYear()} {t('appName')}
           </div>

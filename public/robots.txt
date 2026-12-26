@@ -16,6 +16,7 @@ Allow: /
 # API endpoints are for the app, not for crawling; each crawl hit burns a
 # Pages Function request from the free daily allowance.
 Disallow: /api/
+Disallow: /report-error?*
 Disallow: /app-version.json
 
 # AI / LLM crawlers. `User-agent: *` already allows these; the blocks below are
@@ -23,49 +24,77 @@ Disallow: /app-version.json
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
+Disallow: /report-error?*
 Disallow: /app-version.json
 Crawl-delay: 10
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
+Disallow: /report-error?*
 Disallow: /app-version.json
 Crawl-delay: 10
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
+Disallow: /report-error?*
 Disallow: /app-version.json
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /api/
+Disallow: /report-error?*
 Disallow: /app-version.json
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
+Disallow: /report-error?*
 Disallow: /app-version.json
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /api/
+Disallow: /report-error?*
 Disallow: /app-version.json
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
+Disallow: /report-error?*
 Disallow: /app-version.json
 
 User-agent: CCBot
 Allow: /
 Disallow: /api/
+Disallow: /report-error?*
 Disallow: /app-version.json
 Crawl-delay: 10
 
 User-agent: meta-externalagent
 Allow: /
 Disallow: /api/
+Disallow: /report-error?*
+Disallow: /app-version.json
+Crawl-delay: 10
+
+# Quota bots (2026-12-26): meta-webindexer alone POSTed ~31k CSP reports
+# and SERankingBacklinksBot crawled report links; together with
+# meta-externalagent they exhausted the free Pages Functions allowance.
+# They may still crawl public pages, never the API or per-medicine
+# report-error URLs (26k unique query variants).
+User-agent: meta-webindexer
+Allow: /
+Disallow: /api/
+Disallow: /report-error?*
+Disallow: /app-version.json
+Crawl-delay: 10
+
+User-agent: SERankingBacklinksBot
+Allow: /
+Disallow: /api/
+Disallow: /report-error?*
 Disallow: /app-version.json
 Crawl-delay: 10
 
@@ -87,17 +116,20 @@ Sitemap: https://dawaya.online/sitemap-medicines.xml
 User-agent: Applebot
 Allow: /
 Disallow: /api/
+Disallow: /report-error?*
 Disallow: /app-version.json
 Crawl-delay: 10
 
 User-agent: AhrefsBot
 Allow: /
 Disallow: /api/
+Disallow: /report-error?*
 Disallow: /app-version.json
 Crawl-delay: 10
 
 User-agent: SemrushBot
 Allow: /
 Disallow: /api/
+Disallow: /report-error?*
 Disallow: /app-version.json
 Crawl-delay: 10

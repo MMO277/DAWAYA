@@ -57,3 +57,17 @@ Firebase/fonts/CDN — never do that as a shortcut.
   service worker (self), Tesseract (blob/jsdelivr) and PDF.js (cdnjs, which
   the report-only policy was missing and now includes). Everything else
   stays report-only under the evidence rule above.
+
+## Update 2026-12-26 — reporting directives removed (quota)
+
+Meta crawlers exhausted the free 100k/day Pages Functions allowance on
+2026-12-25: ~31k POSTs to `/api/csp-report` from meta-webindexer alone,
+plus ~33k hits on per-medicine `/report-error?medicine=<id>` URLs.
+`report-uri`, `report-to` and `Reporting-Endpoints` were therefore
+removed from `public/_headers` and `functions/_middleware.js`; the
+report-only policy itself stays (console visibility, no network).
+The collector endpoint remains deployed but unadvertised. Re-enable
+reporting only with a sampled/rate-limited collector or a paid plan.
+robots.txt also disallows `/report-error?*` for every agent block and
+report links carry `rel="nofollow"`. Guards:
+`tests/crawlerQuota20261226.test.mjs`.
