@@ -3,7 +3,8 @@ import { dawayaConfirm, dawayaAlert } from './DawayaDialogHost';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import { FormEvent, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, getDoc } from 'firebase/firestore';
+import { postPublicWrite } from './publicWriteClient';
 import { db, configured } from './firebase';
 import { useLang } from './i18n';
 import { pick, tr } from './types';
@@ -135,7 +136,7 @@ export default function Research() {
  setMsg(t('resBadInfo'));
  return;
  }
- if (!db || busy) return;
+ if (busy) return;
  setBusy(true);
  setMsg('');
  try {
@@ -144,15 +145,18 @@ export default function Research() {
  if (a !== null) answersMap[String(idx)] = a;
  });
 
- await addDoc(collection(db, 'surveyResponses'), {
- createdMs: Date.now(),
+ // Rate-limited server endpoint; direct anonymous creates are denied
+ // in firestore.rules. On 429/failure the existing retry wording
+ // (resFail) is shown — no design or copy change.
+ const result = await postPublicWrite({
+ kind: 'survey',
  name: name.trim(),
  age: ageNum,
  phase,
  answers: answersMap,
- lang,
- createdAt: serverTimestamp(),
+ lang: lang === 'en' ? 'en' : 'ar',
  });
+ if (!result.ok) throw new Error(result.error || 'PUBLIC_WRITE_FAILED');
  setDone(true);
  } catch {
  setMsg(t('resFail'));

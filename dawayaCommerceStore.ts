@@ -6,6 +6,14 @@ import {
 } from './paymentMethods';
 export type { OrderPayment, PaymentMethod, PaymentStatus, PharmacyPaymentMethods } from './paymentMethods';
 import { resolveUnitRules, sanitizeConversionRules, unitRulesMirrorPatch } from './unitRules.ts';
+import {
+  COL_PHARMACY_COST_PRIVATE,
+  PharmacyCosts,
+  canSeePharmacyCost,
+  mergeCostsIntoInventories,
+  sanitizeCosts,
+  splitInventoriesCost,
+} from './pharmacyCostPrivate';
 import { detectOrderStatusAlerts } from './dawayaNotifications';
 import { useEffect, useState } from 'react';
 import {
@@ -22,6 +30,7 @@ import {
   query,
   runTransaction,
   setDoc,
+  writeBatch,
   Unsubscribe,
   where,
 } from './firestoreLazy';
@@ -611,6 +620,9 @@ const COL_PHARMACIES = 'commercePharmacies';
 // readable only by that pharmacy's own people. The public pharmacy document keeps the
 // profile and the retail price rules a customer needs to buy.
 const COL_PHARMACY_PRIVATE = 'commercePharmacyPrivate';
+// Purchase costs: owner/manager of that pharmacy only (see
+// pharmacyCostPrivate.ts). Never merged into staff state or cache.
+const COL_PHARMACY_COST = COL_PHARMACY_COST_PRIVATE;
 // One staff binding per person, readable only by that person and an admin.
 const COL_STAFF_ROLES = 'commerceStaffRoles';
 const COL_ORDERS = 'commerceOrders';
@@ -715,9 +727,22 @@ function persistLocalCache(st: DawayaCommerceState) {
       // Orders, Rx threads and order contacts are private conversations
       // (chat, prescription, phone/address): same rule, never persisted.
       // The bounded scoped listeners repopulate them after sign-in.
+      // Costs never persist on the device: an owner/manager reloads
+      // them from the cost document, staff must never hold them at all
+      // (shared-device cache included).
+      const cacheInventories: Record<string, Record<string, PharmacyMedStock>> = {};
+      for (const [phId, inv] of Object.entries(st.inventories || {})) {
+        cacheInventories[phId] = splitInventoriesCost(
+          inv as unknown as Record<string, Record<string, unknown>>,
+        ).inventories as unknown as Record<string, PharmacyMedStock>;
+      }
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ ...st, roleBindings: [], orders: [], rxThreads: [], orderContacts: {}, promoCodes: [] })
+        JSON.stringify({
+          ...st,
+          roleBindings: [], orders: [], rxThreads: [], orderContacts: {}, promoCodes: [],
+          inventories: cacheInventories,
+        })
       );
       window.dispatchEvent(
         new CustomEvent('dawaya:commerce-shell-changed', {
@@ -788,6 +813,17 @@ export function getCommerceState(): DawayaCommerceState {
         ] as const;
         for (const key of listKeys) {
           if (!Array.isArray((memoryState as any)[key])) (memoryState as any)[key] = [];
+        }
+        // Legacy device caches may still carry cost prices inside
+        // inventories: strip them on load, always.
+        if (memoryState.inventories && typeof memoryState.inventories === 'object') {
+          const cleaned: Record<string, Record<string, PharmacyMedStock>> = {};
+          for (const [phId, inv] of Object.entries(memoryState.inventories)) {
+            cleaned[phId] = splitInventoriesCost(
+              (inv || {}) as unknown as Record<string, Record<string, unknown>>,
+            ).inventories as unknown as Record<string, PharmacyMedStock>;
+          }
+          memoryState.inventories = cleaned;
         }
         const objectKeys = ['unitRules', 'inventories', 'stockLedger', 'sheetMappings', 'orderContacts'] as const;
         for (const key of objectKeys) {
@@ -1157,6 +1193,190 @@ async function writeUnitRulesMirror(pharmacyId: string, mirror: Record<string, u
   );
 }
 
+
+/* ── Cost-price separation ──────────────────────────────────────────
+ * Costs live in commercePharmacyCostPrivate/{pharmacyId} (owner/
+ * manager strict only). This browser only ever requests that document
+ * after proving, from the same sources the rules trust (roles/{uid},
+ * verified-email staff binding, pharmacy ownerUid), that the signed-in
+ * user is that pharmacy's owner/manager. Pharmacist, employee,
+ * courier, patient and platform-admin sessions never request it, and
+ * any cost values already in local state for that pharmacy are purged
+ * as soon as a non-manager resolution lands. */
+const pharmacyCostsCache = new Map<string, PharmacyCosts>();
+const pharmacyCostLoaded = new Set<string>();
+const costAccessCache = new Map<string, { uid: string; promise: Promise<boolean> }>();
+
+async function currentAuthUser(): Promise<any | null> {
+  if (auth?.currentUser) return auth.currentUser;
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (u: any) => { if (!done) { done = true; resolve(u || null); } };
+    try {
+      const unsub = auth?.onAuthStateChanged?.((u: any) => { try { unsub?.(); } catch {} finish(u); });
+      setTimeout(() => finish(auth?.currentUser || null), 5000);
+    } catch { finish(null); }
+  });
+}
+
+export function resolvePharmacyCostAccess(pharmacyId: string): Promise<boolean> {
+  if (!configured || !db || !pharmacyId) return Promise.resolve(false);
+  const uidNow = String(auth?.currentUser?.uid || '');
+  const hit = costAccessCache.get(pharmacyId);
+  if (hit && uidNow && hit.uid === uidNow) return hit.promise;
+  const promise = (async (): Promise<boolean> => {
+    const user = await currentAuthUser();
+    if (!user?.uid) throw new Error('no-user');
+    const email = String(user.email || '').trim().toLowerCase();
+    const reads = await Promise.allSettled([
+      getDoc(doc(db, 'roles', user.uid)),
+      email && user.emailVerified ? getDoc(doc(db, COL_STAFF_ROLES, email)) : Promise.resolve(null),
+      getDoc(doc(db, 'pharmacies', pharmacyId)),
+      getDoc(doc(db, 'partners', pharmacyId)),
+    ]);
+    const [roleR, staffR, pharmR, partnerR] = reads;
+    const dataOf = (r: PromiseSettledResult<any>) =>
+      r.status === 'fulfilled' && r.value?.exists?.() ? r.value.data() : null;
+    const roleDoc = dataOf(roleR);
+    const staffDoc = dataOf(staffR);
+    const ownerUidHit = [dataOf(pharmR), dataOf(partnerR)]
+      .some((d) => d && String(d.ownerUid || '') === String(user.uid));
+    let allowed = ownerUidHit;
+    if (!allowed && roleDoc && roleDoc.active !== false
+        && String(roleDoc.pharmacyId || '') === pharmacyId
+        && canSeePharmacyCost(roleDoc.role)) allowed = true;
+    if (!allowed && staffDoc && staffDoc.active !== false
+        && String(staffDoc.pharmacyId || '') === pharmacyId
+        && canSeePharmacyCost(staffDoc.role)
+        && (!staffDoc.uid || String(staffDoc.uid) === String(user.uid))
+        && !(roleDoc && ['pharmacy_owner', 'pharmacy_manager', 'pharmacist',
+              'employee', 'pharmacy_employee'].includes(String(roleDoc.role || ''))
+             && String(roleDoc.pharmacyId || '') !== pharmacyId)) allowed = true;
+    if (!allowed) {
+      // A read failure is not proof of staff status: do not purge or
+      // cache a negative we cannot stand behind (offline manager).
+      if (reads.some((r) => r.status === 'rejected')) throw new Error('cost-access-unresolved');
+      // Definitive non-manager: purge any cost this device still holds
+      // for the pharmacy (legacy cache/state, warehouse net costs).
+      pharmacyCostsCache.delete(pharmacyId);
+      pharmacyCostLoaded.delete(pharmacyId);
+      applyRemotePatch((prev) => ({
+        ...prev,
+        inventories: prev.inventories[pharmacyId]
+          ? { ...prev.inventories, [pharmacyId]: splitInventoriesCost(
+              prev.inventories[pharmacyId] as unknown as Record<string, Record<string, unknown>>,
+            ).inventories as unknown as Record<string, PharmacyMedStock> }
+          : prev.inventories,
+        warehouseOrders: (prev.warehouseOrders || []).filter((po) => po.pharmacyId !== pharmacyId),
+      }));
+    }
+    return allowed;
+  })();
+  // Only cache once we know whose answer it is; failures retry.
+  void promise.then(
+    () => {
+      const uid = String(auth?.currentUser?.uid || uidNow);
+      if (uid) costAccessCache.set(pharmacyId, { uid, promise });
+    },
+    () => { if (costAccessCache.get(pharmacyId)?.promise === promise) costAccessCache.delete(pharmacyId); },
+  );
+  if (uidNow) costAccessCache.set(pharmacyId, { uid: uidNow, promise });
+  return promise;
+}
+
+/** Load (once) the cost document for a proven owner/manager. */
+async function ensurePharmacyCostsLoaded(pharmacyId: string): Promise<PharmacyCosts> {
+  if (pharmacyCostLoaded.has(pharmacyId)) return pharmacyCostsCache.get(pharmacyId) || {};
+  const snap = await getDoc(doc(db, COL_PHARMACY_COST, pharmacyId));
+  const costs = sanitizeCosts(snap?.exists?.() ? snap.data()?.costs : null);
+  pharmacyCostsCache.set(pharmacyId, costs);
+  pharmacyCostLoaded.add(pharmacyId);
+  return costs;
+}
+
+/**
+ * Write the private document with costs split out. Owner/manager:
+ * stripped inventories + costs commit in ONE batch, so the two can
+ * never diverge. Anyone else: stripped inventories only — a staff
+ * write can never (re)introduce a cost key into the shared document.
+ * mergeFields replaces the inventories map whole; a deep merge would
+ * keep legacy cost keys alive inside merged entries.
+ */
+async function writePharmacyPrivateSplit(
+  pharmacyId: string,
+  payload: Record<string, unknown>,
+  now: number,
+): Promise<void> {
+  const { inventories, costs: extracted } = splitInventoriesCost(
+    (payload.inventories || {}) as Record<string, Record<string, unknown>>,
+  );
+  const privatePayload: Record<string, unknown> = { ...payload, inventories, updatedAt: now };
+  const mergeFields = Object.keys(privatePayload);
+  let canCost = false;
+  try { canCost = await resolvePharmacyCostAccess(pharmacyId); } catch { canCost = false; }
+  if (!canCost) {
+    await setDoc(doc(db, COL_PHARMACY_PRIVATE, pharmacyId), privatePayload, { mergeFields });
+    return;
+  }
+  // Never overwrite the cost document from a state that has not seen
+  // it yet: merge the loaded costs under the extracted ones, keeping
+  // only medicines still in inventory. A failed load aborts the whole
+  // write rather than risk wiping costs.
+  const loaded = await ensurePharmacyCostsLoaded(pharmacyId);
+  const finalCosts: PharmacyCosts = {};
+  for (const medId of Object.keys(inventories)) {
+    if (extracted[medId]) finalCosts[medId] = extracted[medId];
+    else if (loaded[medId]) finalCosts[medId] = loaded[medId];
+  }
+  const batch = writeBatch(db);
+  batch.set(doc(db, COL_PHARMACY_PRIVATE, pharmacyId), privatePayload, { mergeFields });
+  batch.set(
+    doc(db, COL_PHARMACY_COST, pharmacyId),
+    { pharmacyId, costs: finalCosts, updatedAt: now },
+    { mergeFields: ['pharmacyId', 'costs', 'updatedAt'] },
+  );
+  await batch.commit();
+  pharmacyCostsCache.set(pharmacyId, finalCosts);
+  pharmacyCostLoaded.add(pharmacyId);
+}
+
+/**
+ * One-time legacy migration, run by the pharmacy's own owner/manager
+ * when the shared private document still carries cost keys: move them
+ * to the cost document (existing cost-doc values win) and scrub the
+ * shared document, in one transaction over fresh reads.
+ */
+const legacyCostMigrationInFlight = new Set<string>();
+async function migrateLegacyCosts(pharmacyId: string): Promise<void> {
+  if (legacyCostMigrationInFlight.has(pharmacyId)) return;
+  legacyCostMigrationInFlight.add(pharmacyId);
+  try {
+    await runTransaction(db, async (tx: any) => {
+      const privateRef = doc(db, COL_PHARMACY_PRIVATE, pharmacyId);
+      const costRef = doc(db, COL_PHARMACY_COST, pharmacyId);
+      const [privateSnap, costSnap] = await Promise.all([tx.get(privateRef), tx.get(costRef)]);
+      if (!privateSnap.exists()) return;
+      const split = splitInventoriesCost(privateSnap.data()?.inventories || {});
+      if (!split.hadLegacyCost) return;
+      const existing = sanitizeCosts(costSnap.exists() ? costSnap.data()?.costs : null);
+      const merged: PharmacyCosts = { ...split.costs, ...existing };
+      const now = Date.now();
+      tx.set(privateRef,
+        { pharmacyId, inventories: split.inventories, updatedAt: now },
+        { mergeFields: ['pharmacyId', 'inventories', 'updatedAt'] });
+      tx.set(costRef,
+        { pharmacyId, costs: merged, updatedAt: now },
+        { mergeFields: ['pharmacyId', 'costs', 'updatedAt'] });
+      pharmacyCostsCache.set(pharmacyId, merged);
+      pharmacyCostLoaded.add(pharmacyId);
+    });
+  } catch {
+    /* rules/offline: legacy stays until a manager session can move it */
+  } finally {
+    legacyCostMigrationInFlight.delete(pharmacyId);
+  }
+}
+
 function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceState) {
   if (!configured || !db) return;
   const now = Date.now();
@@ -1284,8 +1504,10 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
         // Only a browser that actually loaded this pharmacy's private document may write
         // it back, so a customer's empty maps can never wipe a pharmacy's stock.
         if (privateLoadedPharmacyIds.has(ph.id)) {
-          void setDoc(
-            doc(db, COL_PHARMACY_PRIVATE, ph.id),
+          // Costs split into the owner/manager-only cost document in
+          // the same batch; staff writes carry stripped inventories.
+          void writePharmacyPrivateSplit(
+            ph.id,
             stripUndef({
               pharmacyId: ph.id,
               inventories: nextPayload.inventories,
@@ -1295,8 +1517,8 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
               courierEmails: nextCouriers.map((c) => String(c.email || '').trim().toLowerCase()).filter(Boolean),
               courierUids: nextCouriers.map((c) => String(c.uid || '')).filter(Boolean),
               updatedAt: now,
-            }),
-            { merge: true }
+            }) as Record<string, unknown>,
+            now,
           ).catch((e: unknown) => reportCommerceWriteFailure('pharmacy-private', ph.id, e));
           // Dual-write the conversion mirror whenever this pharmacy's rules
           // changed, so the pharmacy app + firestore.rules (which read the
@@ -1575,7 +1797,10 @@ function mergePharmacyRows(rows: DeltaDoc[]): void {
         paymentMethods: normalizePaymentMethods(d.paymentMethods),
       });
       if (d.unitRules) nextRules[id] = d.unitRules;
-      if (d.inventories) nextInv[id] = d.inventories;
+      // Public rows must never carry costs into state (legacy docs).
+      if (d.inventories) nextInv[id] = splitInventoriesCost(
+        d.inventories as unknown as Record<string, Record<string, unknown>>,
+      ).inventories as unknown as Record<string, PharmacyMedStock>;
       if (Array.isArray(d.stockLedger)) nextLedger[id] = d.stockLedger;
       if (d.sheetMappings && typeof d.sheetMappings === 'object') nextMappings[id] = d.sheetMappings;
       if (Array.isArray(d.couriers)) {
@@ -2125,7 +2350,16 @@ async function repairUnitRulesMirror(pharmacyId: string, privateRules: unknown):
 export function subscribePharmacyPrivate(pharmacyId: string): Unsubscribe {
   if (!pharmacyId || !configured || !db) return () => {};
   privateLoadedPharmacyIds.add(pharmacyId);
-  return onSnapshot(
+  let disposed = false;
+  const unsubs: Unsubscribe[] = [];
+  let canCost = false;
+  let legacyCostSeen = false;
+  const maybeMigrate = () => {
+    if (canCost && legacyCostSeen && pharmacyCostLoaded.has(pharmacyId)) {
+      void migrateLegacyCosts(pharmacyId);
+    }
+  };
+  unsubs.push(onSnapshot(
     doc(db, COL_PHARMACY_PRIVATE, pharmacyId),
     (snap) => {
       if (!snap.exists()) return;
@@ -2141,11 +2375,23 @@ export function subscribePharmacyPrivate(pharmacyId: string): Unsubscribe {
       // public document (never local cache, which may be stale) once per
       // distinct public/private pair and backfill the private mirror.
       void repairUnitRulesMirror(pharmacyId, d.unitRules);
+      // Costs never enter state from the shared document. A proven
+      // owner/manager gets them merged back from the cost document;
+      // staff state is stripped even while a legacy doc still has them.
+      const split = d.inventories
+        ? splitInventoriesCost(d.inventories as unknown as Record<string, Record<string, unknown>>)
+        : null;
+      if (split?.hadLegacyCost) { legacyCostSeen = true; maybeMigrate(); }
+      const mergedInventories = split
+        ? (canCost
+            ? mergeCostsIntoInventories(split.inventories, pharmacyCostsCache.get(pharmacyId))
+            : split.inventories) as unknown as Record<string, PharmacyMedStock>
+        : null;
       applyRemotePatch((prev) => {
         const nextCouriers = Array.isArray(d.couriers) ? d.couriers : null;
         return {
           ...prev,
-          inventories: d.inventories ? { ...prev.inventories, [pharmacyId]: d.inventories } : prev.inventories,
+          inventories: mergedInventories ? { ...prev.inventories, [pharmacyId]: mergedInventories } : prev.inventories,
           stockLedger: Array.isArray(d.stockLedger) ? { ...prev.stockLedger, [pharmacyId]: d.stockLedger } : prev.stockLedger,
           sheetMappings: d.sheetMappings ? { ...prev.sheetMappings, [pharmacyId]: d.sheetMappings } : prev.sheetMappings,
           couriers: nextCouriers
@@ -2155,7 +2401,43 @@ export function subscribePharmacyPrivate(pharmacyId: string): Unsubscribe {
       });
     },
     () => {}
-  );
+  ));
+  // The cost document is requested ONLY after owner/manager access is
+  // proven from role sources. Staff/admin sessions never request it.
+  void resolvePharmacyCostAccess(pharmacyId)
+    .then((allowed) => {
+      if (disposed || !allowed) return;
+      canCost = true;
+      unsubs.push(onSnapshot(
+        doc(db, COL_PHARMACY_COST, pharmacyId),
+        (snap) => {
+          const costs = sanitizeCosts(snap.exists() ? snap.data()?.costs : null);
+          pharmacyCostsCache.set(pharmacyId, costs);
+          pharmacyCostLoaded.add(pharmacyId);
+          applyRemotePatch((prev) => prev.inventories[pharmacyId]
+            ? {
+                ...prev,
+                inventories: {
+                  ...prev.inventories,
+                  [pharmacyId]: mergeCostsIntoInventories(
+                    splitInventoriesCost(
+                      prev.inventories[pharmacyId] as unknown as Record<string, Record<string, unknown>>,
+                    ).inventories,
+                    costs,
+                  ) as unknown as Record<string, PharmacyMedStock>,
+                },
+              }
+            : prev);
+          maybeMigrate();
+        },
+        () => {}
+      ));
+    })
+    .catch(() => { /* unresolved (offline/no user): staff-safe default */ });
+  return () => {
+    disposed = true;
+    unsubs.forEach((u) => { try { u(); } catch { /* ignore */ } });
+  };
 }
 
 // The legacy /api/stock-return endpoint is retired (410): courier returns
@@ -2519,10 +2801,15 @@ export async function acceptPharmacyOrderTransactionally(args: {
         Object.keys(plan.inventoryEntries).length && pharmacyId
           ? {
               ...prev.inventories,
-              [pharmacyId]: {
-                ...(prev.inventories[pharmacyId] || {}),
-                ...(plan.inventoryEntries as unknown as Record<string, PharmacyMedStock>),
-              },
+              [pharmacyId]: mergeCostsIntoInventories(
+                {
+                  ...(splitInventoriesCost(
+                    (prev.inventories[pharmacyId] || {}) as unknown as Record<string, Record<string, unknown>>,
+                  ).inventories as unknown as Record<string, PharmacyMedStock>),
+                  ...(plan.inventoryEntries as unknown as Record<string, PharmacyMedStock>),
+                } as unknown as Record<string, Record<string, unknown>>,
+                pharmacyCostsCache.get(pharmacyId),
+              ) as unknown as Record<string, PharmacyMedStock>,
             }
           : prev.inventories,
       stockLedger:

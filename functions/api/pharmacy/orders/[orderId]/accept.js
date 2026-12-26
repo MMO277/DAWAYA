@@ -315,6 +315,14 @@ export function resolveRules(publicRules, privateRules) {
   }
   return out;
 }
+// Cost prices live in commercePharmacyCostPrivate (owner/manager
+// only); entries written back to the shared private document must
+// never carry cost keys.
+const stripCostKeys = (entry) => {
+  if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return entry;
+  const { costPrice: _c1, cost: _c2, netUnitCostEgp: _c3, ...rest } = entry;
+  return rest;
+};
 function conversion(rule) {
   const strips = Math.max(1, Number(rule?.stripsPerBox) || 2);
   const tabsPerStrip = Math.max(1, Number(rule?.tabsPerStrip) || 10);
@@ -552,13 +560,13 @@ export function planTrustedAcceptance({ order, privateData, publicPharmacy, mode
         if (!Number.isFinite(boxes) || boxes * totalTabs < line.neededTabs)
           throw err('INSUFFICIENT_STOCK', 409, `المخزون مش كافي: «${line.medName}» المتاح ${round3(Math.max(0, boxes || 0))} علبة والمطلوب ${label}. ما اتقبلش الطلب ومفيش حاجة اتخصمت.`);
         const nextBoxes = round3(boxes - line.neededTabs / totalTabs);
-        inventoryEntries[medId] = { ...existing, warehouseBoxes: nextBoxes, shelfUnits: nextBoxes, outOfStock: nextBoxes <= 0, lastSoldAt: now };
+        inventoryEntries[medId] = { ...stripCostKeys(existing), warehouseBoxes: nextBoxes, shelfUnits: nextBoxes, outOfStock: nextBoxes <= 0, lastSoldAt: now };
       } else {
         const shelf = Number(existing.shelfUnits || 0);
         if (!Number.isFinite(shelf) || shelf < line.neededTabs)
           throw err('INSUFFICIENT_STOCK', 409, `المخزون مش كافي: «${line.medName}» المتاح على الرف ${round3(Math.max(0, shelf || 0) / totalTabs)} علبة والمطلوب ${label}. ما اتقبلش الطلب ومفيش حاجة اتخصمت.`);
         const nextShelf = shelf - line.neededTabs;
-        inventoryEntries[medId] = { ...existing, shelfUnits: nextShelf, outOfStock: nextShelf <= 0 && Number(existing.warehouseBoxes || 0) <= 0, lastSoldAt: now };
+        inventoryEntries[medId] = { ...stripCostKeys(existing), shelfUnits: nextShelf, outOfStock: nextShelf <= 0 && Number(existing.warehouseBoxes || 0) <= 0, lastSoldAt: now };
       }
       ledger.push({ id: `mv-srv-accept-${String(order.id || '')}-${medId}`, type: 'online', medName: line.medName, delta: `-${label}`, note: `خصم تلقائي — تجهيز طلب ${String(order.id || '')}`, time: 'الآن' });
     }

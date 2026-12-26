@@ -348,6 +348,15 @@ export function deductedEntriesForLine(line, order) {
   return [{ medId: String(line.medId), medName: String(line.medName || line.medId), unit, qty }];
 }
 
+// Cost prices live in commercePharmacyCostPrivate (owner/manager
+// only); entries the server writes back to the shared private
+// document must never carry cost keys (legacy values are moved by
+// the owner/manager migration before commerce opens).
+const stripCostKeys = (entry) => {
+  if (!isMap(entry)) return entry;
+  const { costPrice: _c1, cost: _c2, netUnitCostEgp: _c3, ...rest } = entry;
+  return rest;
+};
 function aggregate(entries, unitRules) {
   const byMed = new Map();
   for (const e of entries) {
@@ -392,13 +401,13 @@ function planDeduction({ order, privateData, unitRules, entries, now, kind, note
       if (!Number.isFinite(boxes) || boxes * totalTabs < line.tabs)
         throw err('INSUFFICIENT_STOCK', 409, `المخزون مش كافي: «${line.medName}» المتاح ${round3(Math.max(0, boxes || 0))} علبة والمطلوب ${label}. مفيش حاجة اتغيرت.`);
       const nextBoxes = round3(boxes - line.tabs / totalTabs);
-      inventoryEntries[medId] = { ...existing, warehouseBoxes: nextBoxes, shelfUnits: nextBoxes, outOfStock: nextBoxes <= 0, lastSoldAt: now };
+      inventoryEntries[medId] = { ...stripCostKeys(existing), warehouseBoxes: nextBoxes, shelfUnits: nextBoxes, outOfStock: nextBoxes <= 0, lastSoldAt: now };
     } else {
       const shelf = Number(existing.shelfUnits || 0);
       if (!Number.isFinite(shelf) || shelf < line.tabs)
         throw err('INSUFFICIENT_STOCK', 409, `المخزون مش كافي: «${line.medName}» المتاح على الرف ${round3(Math.max(0, shelf || 0) / totalTabs)} علبة والمطلوب ${label}. مفيش حاجة اتغيرت.`);
       const nextShelf = shelf - line.tabs;
-      inventoryEntries[medId] = { ...existing, shelfUnits: nextShelf, outOfStock: nextShelf <= 0 && Number(existing.warehouseBoxes || 0) <= 0, lastSoldAt: now };
+      inventoryEntries[medId] = { ...stripCostKeys(existing), shelfUnits: nextShelf, outOfStock: nextShelf <= 0 && Number(existing.warehouseBoxes || 0) <= 0, lastSoldAt: now };
     }
   }
   return {
@@ -419,12 +428,12 @@ function planRestore({ order, privateData, unitRules, entries, now, kind, note }
     if (existing && isAppManaged(existing)) {
       const boxes = Number(existing.warehouseBoxes ?? existing.qty ?? 0) || 0;
       const nextBoxes = round3(boxes + line.tabs / totalTabs);
-      inventoryEntries[medId] = { ...existing, warehouseBoxes: nextBoxes, shelfUnits: nextBoxes, outOfStock: nextBoxes <= 0 };
+      inventoryEntries[medId] = { ...stripCostKeys(existing), warehouseBoxes: nextBoxes, shelfUnits: nextBoxes, outOfStock: nextBoxes <= 0 };
     } else {
       const shelf = Number(existing?.shelfUnits || 0) || 0;
       const nextShelf = shelf + line.tabs;
       inventoryEntries[medId] = {
-        ...(existing || { warehouseBoxes: 0 }),
+        ...(existing ? stripCostKeys(existing) : { warehouseBoxes: 0 }),
         shelfUnits: nextShelf,
         outOfStock: nextShelf <= 0 && Number(existing?.warehouseBoxes || 0) <= 0,
       };

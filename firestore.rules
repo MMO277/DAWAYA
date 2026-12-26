@@ -974,30 +974,17 @@ service cloud.firestore {
     }
 
     // ── 7. Surveys, Research & Analytics (Protected with Anti-Spam Quota & Schema Bounds) ──
-    // Public research/analytics writes stay anonymous ONLY where the flow is
-    // genuinely public, and then with a strict allowlist schema, bounded
-    // values and a server timestamp — no arbitrary fields, no backdating,
-    // no editing someone else's submission. (Volume spam still needs App
-    // Check / a rate-limited endpoint; rules cannot count anonymous writes.)
+    // Public research/analytics writes go through the rate-limited
+    // server endpoint (POST /api/public-write: per-IP hashed limits,
+    // global daily caps, strict schema, server timestamps). Direct
+    // client creates are denied below; reads stay admin-only. App
+    // Check remains a phase-2 console setup, not yet enforced.
     match /surveyResponses/{id} {
-      allow create: if request.resource.data.keys().hasOnly([
-             'createdMs', 'name', 'age', 'phase', 'answers', 'lang', 'createdAt'])
-        && request.resource.data.createdAt == request.time
-        && request.resource.data.createdMs is number
-        && request.resource.data.createdMs <= request.time.toMillis() + 300000
-        && request.resource.data.createdMs >= request.time.toMillis() - 86400000
-        && request.resource.data.name is string
-        && request.resource.data.name.size() >= 2
-        && request.resource.data.name.size() <= 80
-        && request.resource.data.age is int
-        && request.resource.data.age >= 1
-        && request.resource.data.age <= 120
-        && request.resource.data.phase is string
-        && request.resource.data.phase.size() <= 40
-        && request.resource.data.lang in ['ar', 'en']
-        && request.resource.data.answers is map
-        && request.resource.data.answers.size() <= 100;
-      allow read, update, delete: if isAdmin();
+      // Server-only write (POST /api/public-write, per-IP hashed rate
+      // limit + global daily cap). Direct anonymous creates are denied:
+      // rules cannot count volume and spam exhausts the free quota.
+      allow create, update: if false;
+      allow read, delete: if isAdmin();
     }
 
     match /surveyConfig/{docId} {
@@ -1018,66 +1005,17 @@ service cloud.firestore {
     }
 
     match /assessmentPairs/{id} {
-      // The post-assessment update must present the per-pair secret issued
-      // at creation (kept in sessionStorage, never readable: read is
-      // admin-only), so nobody can falsify another learner's pair by id.
-      allow create: if request.resource.data.keys().hasOnly([
-             'topicId', 'createdMs', 'preScore', 'preTotal', 'status',
-             'timestamp', 'pairSecret'])
-        && request.resource.data.timestamp == request.time
-        && request.resource.data.status == 'started'
-        && request.resource.data.topicId is string
-        && request.resource.data.topicId.size() >= 1
-        && request.resource.data.topicId.size() <= 80
-        && request.resource.data.pairSecret is string
-        && request.resource.data.pairSecret.size() >= 32
-        && request.resource.data.pairSecret.size() <= 80
-        && request.resource.data.preTotal is number
-        && request.resource.data.preTotal >= 1
-        && request.resource.data.preTotal <= 1000
-        && request.resource.data.preScore is number
-        && request.resource.data.preScore >= 0
-        && request.resource.data.preScore <= request.resource.data.preTotal
-        && request.resource.data.createdMs is number
-        && request.resource.data.createdMs <= request.time.toMillis() + 300000
-        && request.resource.data.createdMs >= request.time.toMillis() - 86400000;
-      allow update: if resource.data.status == 'started'
-        && request.resource.data.status == 'completed'
-        && request.resource.data.pairSecret == resource.data.pairSecret
-        && request.resource.data.topicId == resource.data.topicId
-        && request.resource.data.preScore == resource.data.preScore
-        && request.resource.data.preTotal == resource.data.preTotal
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-             'postScore', 'postTotal', 'scoreDelta', 'improved',
-             'completedMs', 'status', 'updatedAt'])
-        && request.resource.data.updatedAt == request.time
-        && request.resource.data.postTotal is number
-        && request.resource.data.postTotal >= 1
-        && request.resource.data.postTotal <= 1000
-        && request.resource.data.postScore is number
-        && request.resource.data.postScore >= 0
-        && request.resource.data.postScore <= request.resource.data.postTotal
-        && request.resource.data.scoreDelta ==
-             request.resource.data.postScore - resource.data.preScore
-        && request.resource.data.improved ==
-             (request.resource.data.postScore > resource.data.preScore);
+      // Server-only write (POST /api/public-write). The completion
+      // update still must present the per-pair secret, now checked by
+      // the endpoint against the stored pair before patching it.
+      allow create, update: if false;
       allow read, delete: if isAdmin();
     }
 
     match /learningAnalytics/{id} {
-      allow create: if request.resource.data.keys().hasOnly([
-             'eventType', 'topicId', 'createdMs', 'timestamp'])
-        && request.resource.data.timestamp == request.time
-        && request.resource.data.eventType in
-             ['lesson_start', 'lesson_complete', 'quiz_start', 'quiz_complete']
-        && request.resource.data.topicId is string
-        && request.resource.data.topicId.size() >= 1
-        && request.resource.data.topicId.size() <= 80
-        && request.resource.data.createdMs is number
-        && request.resource.data.createdMs <= request.time.toMillis() + 300000
-        && request.resource.data.createdMs >= request.time.toMillis() - 86400000;
+      // Server-only write (POST /api/public-write, rate-limited).
+      allow create, update: if false;
       allow read, delete: if isAdmin();
-      allow update: if false;
     }
 
     match /quizResults/{resultId} {
@@ -1493,6 +1431,25 @@ service cloud.firestore {
       allow delete: if false; // server-side cleanup only (Admin SDK)
     }
 
+    // ── Purchase costs: pharmacy owner/manager ONLY ──
+    // Split out of commercePharmacyPrivate.inventories (readable by
+    // pharmacist/employee) because rules cannot redact one field in a
+    // map. No admin, pharmacist, employee, courier or patient access.
+    // Clients strip costPrice/cost/netUnitCostEgp from the shared
+    // document and write them here in the same batch.
+    match /commercePharmacyCostPrivate/{pharmacyId} {
+      allow get: if isPharmacyManagerOrOwnerStrict(pharmacyId);
+      allow list: if false;
+      allow create, update: if isPharmacyManagerOrOwnerStrict(pharmacyId)
+        && request.resource.data.keys().hasOnly(['pharmacyId', 'costs', 'updatedAt'])
+        && request.resource.data.get('pharmacyId', pharmacyId) == pharmacyId
+        && request.resource.data.costs is map
+        && request.resource.data.costs.size() <= 10000
+        && (!('updatedAt' in request.resource.data)
+            || request.resource.data.updatedAt is number);
+      allow delete: if false; // clear the costs map instead
+    }
+
     // ── Pharmacy-system linking: owner only (Batch D split) ──
     // API key HASH + system URLs. Not manager, not pharmacist, not
     // employee, not courier, not platform admin. Same document shape
@@ -1607,21 +1564,27 @@ service cloud.firestore {
       allow write: if isWarehouseRole();
     }
 
-    // A purchase order belongs to one pharmacy: never to every pharmacy on the platform.
+    // A purchase order belongs to one pharmacy and carries its net
+    // purchase cost (netUnitCostEgp/totalNetEgp): readable only by
+    // that pharmacy's owner/manager and by warehouse roles fulfilling
+    // it — never pharmacist/employee/courier/patient or platform admin.
     match /commerceWarehouseOrders/{poId} {
       allow read: if isSignedIn() && (
-        isAdmin()
-        || (resource.data.pharmacyId is string && isPharmacyMember(resource.data.pharmacyId))
+        (resource.data.pharmacyId is string
+          && isPharmacyManagerOrOwnerStrict(resource.data.pharmacyId))
         || isWarehouseRole()
       );
-      allow create: if isSignedIn() && (
-        isAdmin()
-        || (request.resource.data.pharmacyId is string && isPharmacyMember(request.resource.data.pharmacyId))
-      );
+      allow create: if isSignedIn()
+        && request.resource.data.pharmacyId is string
+        && isPharmacyManagerOrOwnerStrict(request.resource.data.pharmacyId);
       allow update: if isSignedIn() && (
-        isAdmin()
-        || (resource.data.pharmacyId is string && isPharmacyMember(resource.data.pharmacyId))
-        || isWarehouseRole()
+        (resource.data.pharmacyId is string
+          && isPharmacyManagerOrOwnerStrict(resource.data.pharmacyId)
+          && request.resource.data.get('pharmacyId', resource.data.pharmacyId)
+               == resource.data.pharmacyId)
+        || (isWarehouseRole()
+          && request.resource.data.get('pharmacyId', resource.data.pharmacyId)
+               == resource.data.pharmacyId)
       );
       allow delete: if isAdmin();
     }

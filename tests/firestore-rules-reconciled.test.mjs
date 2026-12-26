@@ -373,30 +373,70 @@ await no(updateDoc(doc(staffA, 'commerceRxThreads/rx-chat'),
 await no(updateDoc(doc(admin, 'commerceInbox/m-1'), { title: 'rewritten' }));
 await ok(updateDoc(doc(patientA, 'commerceInbox/m-1'), { read: true }));
 
-// 6. Unauthenticated writes: strict schema or signed-in only.
+// 6. Unauthenticated writes: server endpoint only for public research.
+// surveyResponses / assessmentPairs / learningAnalytics direct client
+// creates (and assessment updates) are denied for everyone; the
+// rate-limited POST /api/public-write endpoint is the only write path.
 await no(setDoc(doc(anon, 'subscription_requests/r1'),
   { uid: 'guest', status: 'pending_verification' }));
 await no(setDoc(doc(anon, 'quizResults/q1'), { uid: 'patient-a', score: 10, total: 10 }));
 await no(setDoc(doc(anon, 'researchResponses/r1'), { anything: true }));
 await no(setDoc(doc(anon, 'surveyResponses/s1'), { name: 'X', admin: true }));
-await ok(setDoc(doc(anon, 'surveyResponses/s2'), {
+await no(setDoc(doc(anon, 'surveyResponses/s2'), {
+  createdMs: Date.now(), name: 'Test User', age: 30, phase: 'p1',
+  answers: { 0: 1 }, lang: 'ar', createdAt: serverTimestamp() }));
+await no(setDoc(doc(patientA, 'surveyResponses/s3'), {
   createdMs: Date.now(), name: 'Test User', age: 30, phase: 'p1',
   answers: { 0: 1 }, lang: 'ar', createdAt: serverTimestamp() }));
 await no(setDoc(doc(anon, 'learningAnalytics/l1'),
-  { eventType: 'hack', topicId: 't', createdMs: Date.now(), timestamp: serverTimestamp() }));
-await ok(setDoc(doc(anon, 'assessmentPairs/a1'), {
+  { eventType: 'lesson_start', topicId: 't', createdMs: Date.now(), timestamp: serverTimestamp() }));
+await no(setDoc(doc(anon, 'assessmentPairs/a1'), {
   topicId: 't1', createdMs: Date.now(), preScore: 2, preTotal: 10,
   status: 'started', timestamp: serverTimestamp(),
   pairSecret: 'a'.repeat(48) }));
-await no(updateDoc(doc(anon, 'assessmentPairs/a1'), {
-  pairSecret: 'b'.repeat(48), postScore: 10, postTotal: 10, scoreDelta: 8,
-  improved: true, completedMs: Date.now(), status: 'completed',
-  updatedAt: serverTimestamp() }));
-await ok(updateDoc(doc(anon, 'assessmentPairs/a1'), {
+await testEnv.withSecurityRulesDisabled(async (ctx) => {
+  await setDoc(doc(ctx.firestore(), 'assessmentPairs/a-seeded'), {
+    topicId: 't1', createdMs: Date.now(), preScore: 2, preTotal: 10,
+    status: 'started', pairSecret: 'a'.repeat(48) });
+  await setDoc(doc(ctx.firestore(), 'commercePharmacyCostPrivate/pharm-a'), {
+    pharmacyId: 'pharm-a', costs: { med1: { costPrice: 40 } }, updatedAt: 1 });
+  await setDoc(doc(ctx.firestore(), 'commerceWarehouseOrders/po-a'), {
+    pharmacyId: 'pharm-a', warehouseId: 'wh-1', status: 'sent',
+    items: [{ medId: 'med1', boxes: 2, netUnitCostEgp: 39 }], totalNetEgp: 78 });
+  await setDoc(doc(ctx.firestore(), 'roles/pharm-owner-a'),
+    { role: 'pharmacy_owner', pharmacyId: 'pharm-a' });
+  await setDoc(doc(ctx.firestore(), 'roles/employee-a'),
+    { role: 'employee', pharmacyId: 'pharm-a' });
+});
+await no(updateDoc(doc(anon, 'assessmentPairs/a-seeded'), {
   pairSecret: 'a'.repeat(48), postScore: 9, postTotal: 10, scoreDelta: 7,
   improved: true, completedMs: Date.now(), status: 'completed',
   updatedAt: serverTimestamp() }));
+await no(getDoc(doc(anon, 'surveyResponses/s2')));
+await ok(getDoc(doc(admin, 'assessmentPairs/a-seeded')));
 
+// Cost-price separation: owner/manager of pharm-a only. Pharmacist,
+// employee, courier, patient, platform owner/admin and anon denied.
+const costOwnerA = as('pharm-owner-a'), costEmployeeA = as('employee-a');
+await ok(getDoc(doc(costOwnerA, 'commercePharmacyCostPrivate/pharm-a')));
+await ok(getDoc(doc(managerA, 'commercePharmacyCostPrivate/pharm-a')));
+for (const db of [staffA, costEmployeeA, courier, patientA, owner, admin, anon])
+  await no(getDoc(doc(db, 'commercePharmacyCostPrivate/pharm-a')));
+await no(getDocs(collection(managerA, 'commercePharmacyCostPrivate')));
+await ok(setDoc(doc(managerA, 'commercePharmacyCostPrivate/pharm-a'),
+  { pharmacyId: 'pharm-a', costs: { med1: { costPrice: 41 } }, updatedAt: 2 }));
+await no(setDoc(doc(staffA, 'commercePharmacyCostPrivate/pharm-a'),
+  { pharmacyId: 'pharm-a', costs: { med1: { costPrice: 1 } }, updatedAt: 3 }));
+await no(setDoc(doc(managerA, 'commercePharmacyCostPrivate/pharm-a'),
+  { pharmacyId: 'pharm-a', costs: {}, updatedAt: 4, extra: true }));
+await no(deleteDoc(doc(managerA, 'commercePharmacyCostPrivate/pharm-a')));
+// Warehouse PO net cost: manager/owner only (warehouse role aside).
+await ok(getDoc(doc(managerA, 'commerceWarehouseOrders/po-a')));
+await ok(getDoc(doc(costOwnerA, 'commerceWarehouseOrders/po-a')));
+for (const db of [staffA, costEmployeeA, courier, patientA, owner, admin, anon])
+  await no(getDoc(doc(db, 'commerceWarehouseOrders/po-a')));
+await no(setDoc(doc(staffA, 'commerceWarehouseOrders/po-b'),
+  { pharmacyId: 'pharm-a', warehouseId: 'wh-1', status: 'sent', items: [], totalNetEgp: 0 }));
 
 // ── Batch D (2026-12-23): pharmacy permission matrix server-side ──
 await testEnv.withSecurityRulesDisabled(async (ctx) => {
