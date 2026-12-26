@@ -591,7 +591,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!firestoreClient) return;
     const { db, firestoreMod } = firestoreClient;
     try {
-      if (currentUser && typeof currentUser.getIdTokenResult === 'function') {
+      const snap = await firestoreMod.getDoc(firestoreMod.doc(db, 'roles', uid));
+      const roleDocEarly = snap.exists() ? snap.data() : null;
+      // A suspended role document revokes stale custom claims too.
+      if (roleDocEarly?.active === false) {
+        setRole(null);
+        setPharmacyId(null);
+        setWarehouseId(null);
+        setRoleStatus('suspended');
+        try { localStorage.removeItem(ROLE_CACHE_PREFIX + uid); } catch {}
+        return;
+      }
+      if (!snap.exists() && currentUser && typeof currentUser.getIdTokenResult === 'function') {
         const tokenResult = await currentUser.getIdTokenResult().catch(() => null);
         const claimRole = tokenResult?.claims?.role;
         if (typeof claimRole === 'string') {
@@ -605,7 +616,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       }
 
-      const snap = await firestoreMod.getDoc(firestoreMod.doc(db, 'roles', uid));
       if (!snap.exists()) {
         setRole(null);
         setPharmacyId(null);

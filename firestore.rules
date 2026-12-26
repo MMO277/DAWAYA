@@ -55,7 +55,8 @@ service cloud.firestore {
           && (!('savedAddresses' in d) || d.savedAddresses is list)
           && (!('notificationPrefs' in d) || d.notificationPrefs is map)
           && (!('role' in d) || (resource != null && 'role' in resource.data && d.role == resource.data.role))
-          && (!('isAdmin' in d) || (resource != null && 'isAdmin' in resource.data && d.isAdmin == resource.data.isAdmin));
+          && (!('isAdmin' in d) || (resource != null && 'isAdmin' in resource.data && d.isAdmin == resource.data.isAdmin))
+          && (!('shortCode' in d) || (resource != null && 'shortCode' in resource.data && d.shortCode == resource.data.shortCode));
     }
 
     function roleDocPath() {
@@ -425,7 +426,8 @@ service cloud.firestore {
       allow read: if isOwner(uid) || isAdmin();
       allow create, update: if isOwner(uid)
         && !('role' in request.resource.data)
-        && !('isAdmin' in request.resource.data);
+        && !('isAdmin' in request.resource.data)
+        && !('shortCode' in request.resource.data);
       allow delete: if isOwner(uid) || isAdmin();
     }
 
@@ -524,13 +526,17 @@ service cloud.firestore {
                'regional_manager', 'admin', 'super_admin', 'owner',
                'chain_owner', 'pharmacy_owner', 'pharmacy_manager',
                'pharmacist', 'employee', 'pharmacy_employee',
-               'courier', 'customer']
+               'courier', 'warehouse_owner', 'customer']
           && (!(d.get('role', '') in ['pharmacy_owner', 'pharmacy_manager',
-               'pharmacist', 'employee', 'pharmacy_employee'])
+               'pharmacist', 'employee', 'pharmacy_employee', 'courier'])
               || (d.get('pharmacyId', '') is string
                   && d.get('pharmacyId', '').size() > 0))
+          && (!(d.get('role', '') == 'warehouse_owner')
+              || (d.get('warehouseId', '') is string
+                  && d.get('warehouseId', '').size() > 0))
           && (!('active' in d) || d.active is bool)
           && (!('pharmacyId' in d) || d.pharmacyId is string)
+          && (!('warehouseId' in d) || d.warehouseId is string)
           && (!('chainId' in d) || d.chainId is string);
     }
 
@@ -545,16 +551,38 @@ service cloud.firestore {
         && (uid != request.auth.uid
             || (!(request.resource.data.get('role', '') in
                     ['pharmacy_owner', 'pharmacy_manager', 'pharmacist',
-                     'employee', 'pharmacy_employee', 'chain_owner', 'courier'])
+                     'employee', 'pharmacy_employee', 'chain_owner', 'courier',
+                     'warehouse_owner'])
                 && request.resource.data.get('pharmacyId', '') == ''
+                && request.resource.data.get('warehouseId', '') == ''
                 && request.resource.data.get('chainId', '') == ''));
       allow update: if (isAdmin() || isPlatformOwner())
         && validExplicitRoleDoc(request.resource.data)
         && (uid != request.auth.uid
             || (request.resource.data.get('role', '') == resource.data.get('role', '')
                 && request.resource.data.get('pharmacyId', '') == resource.data.get('pharmacyId', '')
+                && request.resource.data.get('warehouseId', '') == resource.data.get('warehouseId', '')
                 && request.resource.data.get('chainId', '') == resource.data.get('chainId', '')));
       allow delete: if (isAdmin() || isPlatformOwner()) && uid != request.auth.uid;
+    }
+
+    // Short account code index + role audit: trusted endpoint only.
+    // The code is a lookup identifier, never a credential; no client,
+    // including admin, reads the code-to-uid mapping directly.
+    match /accountCodes/{code} {
+      allow read, write: if false;
+    }
+    match /accountCodeByUid/{uid} {
+      allow read, write: if false;
+    }
+    match /accountRoleAuditLogs/{logId} {
+      allow read, write: if false;
+    }
+    // Mirror of roles/{uid} for warehouse-scoped rules. Server-written;
+    // the account and admin may read it, nobody writes it from a client.
+    match /userRoles/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
     }
 
     // Server-only distributed rate limiting store (Cloud Functions Admin SDK only)
@@ -1325,22 +1353,30 @@ service cloud.firestore {
         && request.resource.data.email.lower() == emailKey
         && request.resource.data.get('role', '') in ['chain_owner',
              'pharmacy_owner', 'pharmacy_manager', 'pharmacist',
-             'employee', 'pharmacy_employee', 'courier', 'customer']
+             'employee', 'pharmacy_employee', 'courier',
+             'warehouse_owner', 'customer']
         && (!(request.resource.data.get('role', '') in
                ['pharmacy_owner', 'pharmacy_manager', 'pharmacist',
-                'employee', 'pharmacy_employee'])
+                'employee', 'pharmacy_employee', 'courier'])
             || (request.resource.data.get('pharmacyId', '') is string
                 && request.resource.data.get('pharmacyId', '').size() > 0))
+        && (!(request.resource.data.get('role', '') == 'warehouse_owner')
+            || (request.resource.data.get('warehouseId', '') is string
+                && request.resource.data.get('warehouseId', '').size() > 0))
         && (!('active' in request.resource.data)
             || request.resource.data.active is bool)
         && (!('pharmacyId' in request.resource.data)
             || request.resource.data.pharmacyId is string)
+        && (!('warehouseId' in request.resource.data)
+            || request.resource.data.warehouseId is string)
         && !(request.auth.token.email is string
              && request.auth.token.email.lower() == emailKey
              && (request.resource.data.get('role', '') in
                    ['pharmacy_owner', 'pharmacy_manager', 'pharmacist',
-                    'employee', 'pharmacy_employee', 'chain_owner', 'courier']
-                 || request.resource.data.get('pharmacyId', '') != ''));
+                    'employee', 'pharmacy_employee', 'chain_owner', 'courier',
+                    'warehouse_owner']
+                 || request.resource.data.get('pharmacyId', '') != ''
+                 || request.resource.data.get('warehouseId', '') != ''));
       allow delete: if isAdmin();
     }
 
@@ -1541,51 +1577,82 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    function warehouseRoleFor(warehouseId) {
+      return isSignedIn() && !isRevoked() && warehouseId is string
+        && warehouseId.size() > 0 && (
+          (exists(roleDocPath())
+            && get(roleDocPath()).data.get('role', '') == 'warehouse_owner'
+            && get(roleDocPath()).data.get('warehouseId', '') == warehouseId
+            && get(roleDocPath()).data.get('active', true) != false)
+          || (exists(/databases/$(database)/documents/userRoles/$(request.auth.uid))
+            && get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.get('role', '') == 'warehouse_owner'
+            && get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.get('warehouseId', '') == warehouseId
+            && get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.get('active', true) != false)
+        );
+    }
+
     function isWarehouseRole() {
       return isSignedIn() && !isRevoked() && (
-        isAdmin() ||
-        (exists(/databases/$(database)/documents/userRoles/$(request.auth.uid)) &&
-         get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.get('role', '') == 'warehouse_owner'
-         && get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.get('active', true) != false)
+        (exists(roleDocPath())
+          && get(roleDocPath()).data.get('role', '') == 'warehouse_owner'
+          && get(roleDocPath()).data.get('active', true) != false)
+        || (exists(/databases/$(database)/documents/userRoles/$(request.auth.uid))
+          && get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.get('role', '') == 'warehouse_owner'
+          && get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.get('active', true) != false)
       );
     }
 
-    function isPharmacyOrWarehouseRole() {
+    function isPharmacyCatalogueRole() {
       return isSignedIn() && !isRevoked() && (
-        isAdmin() ||
-        (exists(/databases/$(database)/documents/userRoles/$(request.auth.uid)) &&
-         get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.get('role', '') in ['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'warehouse_owner', 'chain_owner']
-         && get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.get('active', true) != false)
+        isAdmin()
+        || (exists(roleDocPath())
+          && get(roleDocPath()).data.get('role', '') in
+             ['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'chain_owner']
+          && get(roleDocPath()).data.get('active', true) != false)
+        || (exists(/databases/$(database)/documents/userRoles/$(request.auth.uid))
+          && get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.get('role', '') in
+             ['pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'chain_owner']
+          && get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.get('active', true) != false)
       );
     }
 
     match /commerceWarehouses/{warehouseId} {
-      allow read: if isPharmacyOrWarehouseRole();
-      allow write: if isWarehouseRole();
+      // Pharmacies may read warehouse catalogues to order shortages;
+      // a warehouse owner reads and updates only their own warehouse.
+      allow read: if isPharmacyCatalogueRole() || warehouseRoleFor(warehouseId);
+      allow create: if isAdmin();
+      allow update: if isAdmin() || warehouseRoleFor(warehouseId);
+      allow delete: if isAdmin();
     }
 
-    // A purchase order belongs to one pharmacy and carries its net
-    // purchase cost (netUnitCostEgp/totalNetEgp): readable only by
-    // that pharmacy's owner/manager and by warehouse roles fulfilling
-    // it — never pharmacist/employee/courier/patient or platform admin.
+    // A purchase order belongs to one pharmacy and one warehouse and
+    // carries its net purchase cost (netUnitCostEgp/totalNetEgp):
+    // readable only by that pharmacy's owner/manager and by that
+    // warehouse's owner — never pharmacist/employee/courier/patient,
+    // platform admin, another pharmacy, or another warehouse.
     match /commerceWarehouseOrders/{poId} {
       allow read: if isSignedIn() && (
         (resource.data.pharmacyId is string
           && isPharmacyManagerOrOwnerStrict(resource.data.pharmacyId))
-        || isWarehouseRole()
+        || (resource.data.warehouseId is string
+            && warehouseRoleFor(resource.data.warehouseId))
       );
       allow create: if isSignedIn()
         && request.resource.data.pharmacyId is string
+        && request.resource.data.warehouseId is string
+        && request.resource.data.warehouseId.size() > 0
         && isPharmacyManagerOrOwnerStrict(request.resource.data.pharmacyId);
-      allow update: if isSignedIn() && (
-        (resource.data.pharmacyId is string
-          && isPharmacyManagerOrOwnerStrict(resource.data.pharmacyId)
-          && request.resource.data.get('pharmacyId', resource.data.pharmacyId)
-               == resource.data.pharmacyId)
-        || (isWarehouseRole()
-          && request.resource.data.get('pharmacyId', resource.data.pharmacyId)
-               == resource.data.pharmacyId)
-      );
+      allow update: if isSignedIn()
+        && request.resource.data.get('pharmacyId', resource.data.pharmacyId)
+             == resource.data.pharmacyId
+        && request.resource.data.get('warehouseId', resource.data.warehouseId)
+             == resource.data.warehouseId
+        && (
+          (resource.data.pharmacyId is string
+            && isPharmacyManagerOrOwnerStrict(resource.data.pharmacyId))
+          || (resource.data.warehouseId is string
+              && warehouseRoleFor(resource.data.warehouseId))
+        );
       allow delete: if isAdmin();
     }
 
