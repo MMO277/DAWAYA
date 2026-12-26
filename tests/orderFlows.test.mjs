@@ -409,12 +409,15 @@ test('handler: wrong patient/pharmacy/owner/admin denied; own patient and assign
   const tampered = await call('customer-decision', 'pat1', { decision: 'approve', total: 1 });
   assert.equal(tampered.status, 400);
   assert.equal(commits.length, 0);
-  // Own patient approves: commits order + private doc atomically.
+  // Own patient approves: commits order + private doc + permanent
+  // stock-movement ledger entry atomically.
   const ok = await call('customer-decision', 'pat1', { decision: 'approve' });
   assert.equal(ok.status, 200);
   assert.equal(ok.data.status, 'partial_ready');
   assert.equal(commits.length, 1);
-  assert.equal(commits[0].writes.length, 2);
+  assert.equal(commits[0].writes.length, 3);
+  assert.match(commits[0].writes[2].update.name, /commerceStockMovements\/ph1\/entries\//);
+  assert.deepEqual(commits[0].writes[2].currentDocument, { exists: false });
 
   // Pharmacy cancel: wrong pharmacy / admin / owner / patient denied.
   for (const uid of ['pharm2', 'admin1', 'owner1', 'pat1']) {

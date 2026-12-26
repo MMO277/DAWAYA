@@ -751,5 +751,42 @@ await no(getDocs(query(collection(managerA, 'commercePromos'), where('scope', '=
 await ok(getDocs(query(collection(managerA, 'commercePromos'), where('scope', '==', 'pharm-a'))));
 await ok(getDocs(collection(admin, 'commercePromos')));
 
+
+// Accounting/inventory collections: owner/manager of the pharmacy may
+// read; pharmacist, other pharmacy, patient, courier, platform
+// admin/owner and anon may not; no client writes anywhere.
+await testEnv.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  await setDoc(doc(db, 'commerceStockMovements/pharm-a/entries/m1'),
+    { pharmacyId: 'pharm-a', medId: 'eg-2', deltaBoxes: -1, costPrice: 40 });
+  await setDoc(doc(db, 'commerceStockCounts/pharm-a/sessions/s1'),
+    { pharmacyId: 'pharm-a', status: 'pending_approval', lines: [] });
+  await setDoc(doc(db, 'commerceSalesDaily/pharm-a/days/2026-12-26'),
+    { pharmacyId: 'pharm-a', day: '2026-12-26', netEgp: 100, profitEgp: 30 });
+  await setDoc(doc(db, 'commerceOrderAccounting/o-ready'),
+    { pharmacyId: 'pharm-a', orderId: 'o-ready', lines: [] });
+});
+await ok(getDoc(doc(managerA, 'commerceStockMovements/pharm-a/entries/m1')));
+await ok(getDocs(collection(managerA, 'commerceStockMovements/pharm-a/entries')));
+await ok(getDoc(doc(managerA, 'commerceStockCounts/pharm-a/sessions/s1')));
+await ok(getDoc(doc(managerA, 'commerceSalesDaily/pharm-a/days/2026-12-26')));
+for (const db of [staffA, staffB, patientA, courier, admin, owner, anon]) {
+  await no(getDoc(doc(db, 'commerceStockMovements/pharm-a/entries/m1')));
+  await no(getDoc(doc(db, 'commerceStockCounts/pharm-a/sessions/s1')));
+  await no(getDoc(doc(db, 'commerceSalesDaily/pharm-a/days/2026-12-26')));
+  await no(getDoc(doc(db, 'commerceOrderAccounting/o-ready')));
+}
+for (const db of [managerA, staffA, admin, owner]) {
+  await no(setDoc(doc(db, 'commerceStockMovements/pharm-a/entries/forged'),
+    { pharmacyId: 'pharm-a', medId: 'eg-2', deltaBoxes: 999 }));
+  await no(updateDoc(doc(db, 'commerceStockMovements/pharm-a/entries/m1'),
+    { deltaBoxes: 999 }));
+  await no(deleteDoc(doc(db, 'commerceStockMovements/pharm-a/entries/m1')));
+  await no(setDoc(doc(db, 'commerceSalesDaily/pharm-a/days/2026-12-27'),
+    { pharmacyId: 'pharm-a', day: '2026-12-27', netEgp: 999999 }));
+  await no(updateDoc(doc(db, 'commerceStockCounts/pharm-a/sessions/s1'),
+    { status: 'approved' }));
+}
+
 console.log(`All ${n} adversarial rules assertions passed.`);
 await testEnv.cleanup();

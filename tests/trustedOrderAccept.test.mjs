@@ -205,8 +205,11 @@ test('handler: assigned pharmacist accepts, one atomic commit with preconditions
   const resp = await handleAccept(context, fetchFn);
   assert.equal(resp.status, 200);
   assert.equal(calls.commits.length, 1);
-  assert.equal(calls.commits[0].writes.length, 2);
-  assert.ok(calls.commits[0].writes.every((w) => w.currentDocument?.updateTime));
+  // order + private inventory + permanent stock-movement entry
+  assert.equal(calls.commits[0].writes.length, 3);
+  assert.ok(calls.commits[0].writes.slice(0, 2).every((w) => w.currentDocument?.updateTime));
+  assert.match(calls.commits[0].writes[2].update.name, /commerceStockMovements\/ph1\/entries\//);
+  assert.deepEqual(calls.commits[0].writes[2].currentDocument, { exists: false });
   // Capacity: inventory write touches only the deducted entry via a
   // nested field path, never the whole inventories map.
   const invWrite = calls.commits[0].writes[1];
