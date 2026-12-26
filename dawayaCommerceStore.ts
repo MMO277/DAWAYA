@@ -1,10 +1,11 @@
 import { getCataloguePrice } from './commerceCataloguePrices';
 import {
   OrderPayment,
+  PaymentProof,
   PharmacyPaymentMethods,
   normalizePaymentMethods,
 } from './paymentMethods';
-export type { OrderPayment, PaymentMethod, PaymentStatus, PharmacyPaymentMethods } from './paymentMethods';
+export type { OrderPayment, PaymentMethod, PaymentStatus, PharmacyPaymentMethods, PaymentProof, PaymentProofStatus } from './paymentMethods';
 import { resolveUnitRules, sanitizeConversionRules, unitRulesMirrorPatch } from './unitRules.ts';
 import {
   COL_PHARMACY_COST_PRIVATE,
@@ -67,6 +68,7 @@ import {
   pharmacyCancelViaTrustedWorker,
   paymentInstructionsViaTrustedWorker,
   paymentSentViaTrustedWorker,
+  paymentProofDecisionViaTrustedWorker,
   paymentConfirmViaTrustedWorker,
   courierReturnViaTrustedWorker,
   prescriptionVerifyViaTrustedWorker,
@@ -2563,9 +2565,37 @@ export function fetchPaymentInstructions(orderId: string): Promise<PaymentInstru
 
 export function reportPaymentSent(
   orderId: string,
-  reference?: string
+  reference: string | undefined,
+  imageDataUrl: string
 ): Promise<PaymentInstructionsResult> {
-  return withIdToken((idToken) => paymentSentViaTrustedWorker({ orderId, idToken, reference }));
+  return withIdToken((idToken) => paymentSentViaTrustedWorker({ orderId, idToken, reference, imageDataUrl }));
+}
+
+export function decidePaymentProof(
+  orderId: string,
+  decision: 'reject' | 'needs_clearer',
+  reason: string
+): Promise<PaymentInstructionsResult> {
+  return withIdToken((idToken) => paymentProofDecisionViaTrustedWorker({ orderId, idToken, decision, reason }));
+}
+
+/**
+ * Read the proof doc by id (rules: own patient or assigned pharmacy
+ * owner/manager only; no list). The image lives only in memory on the
+ * reviewing screen — never in the commerce store, localStorage or the
+ * offline cache.
+ */
+export async function fetchPaymentProof(orderId: string): Promise<PaymentProof | null> {
+  if (!configured || !orderId) return null;
+  try {
+    const snap = await getDoc(doc(db, 'commerceOrderPaymentProofs', orderId));
+    if (!snap.exists()) return null;
+    const d = snap.data() as Record<string, unknown>;
+    if (String(d.orderId || '') !== orderId) return null;
+    return d as unknown as PaymentProof;
+  } catch {
+    return null;
+  }
 }
 
 export function confirmPaymentReceipt(orderId: string): Promise<PaymentInstructionsResult> {

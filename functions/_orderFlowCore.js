@@ -6,7 +6,8 @@
  *   POST /api/pharmacy/orders/:orderId/return     { reason }
  *   POST /api/pharmacy/orders/:orderId/cancel     { reason }
  *   POST /api/orders/:orderId/payment-instructions {} (patient; identifier reveal)
- *   POST /api/orders/:orderId/payment-sent         { reference? } (patient)
+ *   POST /api/orders/:orderId/payment-sent         { reference?, imageDataUrl } (patient; proof screenshot mandatory)
+ *   POST /api/orders/:orderId/payment-proof-decision { decision, reason } (assigned pharmacy owner/manager)
  *   POST /api/orders/:orderId/payment-confirm      {} (assigned pharmacy/courier)
  *   POST /api/orders/:orderId/cancel               { reason? } (patient, by stage)
  *   POST /api/pharmacy/orders/:orderId/cancellation-decision { decision, reason? }
@@ -72,6 +73,11 @@ const DECIDE_ROLES = new Set(['pharmacy_owner', 'pharmacy_manager', 'pharmacist'
 const PAYMENT_CONFIRM_ROLES = new Set(['pharmacy_owner', 'pharmacy_manager']);
 const RX_VERIFY_ROLES = new Set(['pharmacy_owner', 'pharmacist']);
 const MAX_BODY = 4096, LEDGER_CAP = 60;
+// Only payment-sent carries a proof screenshot (<=400k chars); every
+// other order-flow body stays at the small decision/reason cap.
+const MAX_BODY_PAYMENT_SENT = 450000;
+export const PAYMENT_PROOF_IMAGE_MAX_CHARS = 400000;
+export const PAYMENT_PROOF_RETENTION_MS = 24 * 60 * 60 * 1000;
 /* Capacity caches (isolate-local, all bounded): JWKS + imported CryptoKey
  * per kid, Google access token per service account, and the public
  * pharmacy doc (unitRules only — never authorization data: roles, owner
@@ -236,10 +242,47 @@ export function validateEmptyBody(body) {
   strictBody(body, []);
   return {};
 }
+/**
+ * Proof screenshot validation: a JPEG data URL only, hard-capped, with
+ * real JPEG SOI/EOI markers after base64 decoding — a renamed PNG or
+ * arbitrary blob never reaches Firestore. Returns the data URL or
+ * throws; presence itself is enforced by the planner, so an idempotent
+ * duplicate tap (already submitted / already confirmed) can noop
+ * without re-uploading the image.
+ */
+export function validatePaymentProofImage(imageDataUrl) {
+  const fail = () => { throw err('INVALID_INPUT', 400,
+    'صورة إثبات التحويل مش سليمة. ارفع سكرين شوت واضحة من تطبيق التحويل وجرب تاني.'); };
+  if (typeof imageDataUrl !== 'string' || !imageDataUrl) fail();
+  if (imageDataUrl.length > PAYMENT_PROOF_IMAGE_MAX_CHARS)
+    throw err('INVALID_INPUT', 400, 'صورة إثبات التحويل كبيرة زيادة. ارفع صورة أصغر أو سكرين شوت تانية.');
+  const prefix = 'data:image/jpeg;base64,';
+  if (!imageDataUrl.startsWith(prefix)) fail();
+  const b64 = imageDataUrl.slice(prefix.length);
+  if (!b64 || b64.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(b64)) fail();
+  let bin;
+  try { bin = atob(b64); } catch { fail(); }
+  if (!bin || bin.length < 4
+      || bin.charCodeAt(0) !== 0xff || bin.charCodeAt(1) !== 0xd8
+      || bin.charCodeAt(2) !== 0xff
+      || bin.charCodeAt(bin.length - 2) !== 0xff
+      || bin.charCodeAt(bin.length - 1) !== 0xd9) fail();
+  return imageDataUrl;
+}
 export function validatePaymentSentBody(body) {
-  strictBody(body, ['reference']);
+  strictBody(body, ['reference', 'imageDataUrl']);
   const reference = String(body.reference ?? '').replace(/[^A-Za-z0-9]/g, '').slice(-6);
-  return { reference };
+  const imageDataUrl = body.imageDataUrl === undefined || body.imageDataUrl === ''
+    ? '' : validatePaymentProofImage(body.imageDataUrl);
+  return { reference, imageDataUrl };
+}
+export function validatePaymentProofDecisionBody(body) {
+  strictBody(body, ['decision', 'reason']);
+  if (!['reject', 'needs_clearer'].includes(body.decision))
+    throw err('INVALID_INPUT', 400, 'قرار إثبات التحويل غير صالح.');
+  const reason = String(body.reason ?? '').trim().slice(0, 300);
+  if (!reason) throw err('REASON_REQUIRED', 400, 'لازم تكتب سبب الرفض أو طلب صورة أوضح الأول، عشان العميل يعرف يصلّح إيه.');
+  return { decision: body.decision, reason };
 }
 export function validateReasonBody(body) {
   strictBody(body, ['reason']);
@@ -817,12 +860,20 @@ export function planDeliveryProgress({ order, stage, actorRole, actorUid, trust,
   if (['rejected', 'cancelled', 'customer_declined', 'returned', 'partial_return', 'expired'].includes(status))
     throw err('INVALID_TRANSITION', 409, `ما ينفعش تسجل مرحلة توصيل لطلب حالته «${status}».`);
   const payment = orderPaymentOf(order);
-  const prepayBlocked = payment.prepayRequired === true && payment.status !== 'receipt_confirmed';
+  // Dispatch gate: NO transfer order (Vodafone Cash / InstaPay) leaves
+  // the pharmacy until the assigned pharmacy confirmed receipt of the
+  // proof screenshot — prepayRequired orders keep their stricter
+  // meaning on top. Cash is unaffected, and picked_up -> delivered
+  // stays allowed (already dispatched).
+  const prepayBlocked = payment.status !== 'receipt_confirmed'
+    && (payment.method !== 'cash' || payment.prepayRequired === true);
+  const dispatchBlockedError = () => payment.prepayRequired === true
+    ? err('PREPAY_REQUIRED', 409, 'الطلب ده لازم يتدفع مقدمًا الأول، والصيدلية تأكد استلام التحويل قبل ما يخرج.')
+    : err('PAYMENT_NOT_CONFIRMED', 409, 'الطلب ده دفع تحويل، ولازم الصيدلية تأكد استلام المبلغ من صورة الإثبات قبل ما يخرج للتوصيل.');
   if (stage === 'picked_up') {
     if (!['ready', 'partial_ready'].includes(status))
       throw err('INVALID_TRANSITION', 409, `ما ينفعش الطلب يخرج للتوصيل وحالته «${status}».`);
-    if (prepayBlocked)
-      throw err('PREPAY_REQUIRED', 409, 'الطلب ده لازم يتدفع مقدمًا الأول، والصيدلية تأكد استلام التحويل قبل ما يخرج.');
+    if (prepayBlocked) throw dispatchBlockedError();
     return { noop: false, remoteStatus: 'picked_up', inventoryEntries: {}, stockLedger: null,
       orderPatch: { status: 'picked_up', deliveryStage: 'picked_up',
         pickedUpAt: order.pickedUpAt || now,
@@ -842,8 +893,7 @@ export function planDeliveryProgress({ order, stage, actorRole, actorUid, trust,
   // delivered
   if (!['picked_up', 'ready', 'partial_ready'].includes(status))
     throw err('INVALID_TRANSITION', 409, `ما ينفعش تسجل تسليم لطلب حالته «${status}».`);
-  if (prepayBlocked && status !== 'picked_up')
-    throw err('PREPAY_REQUIRED', 409, 'الطلب ده لازم يتدفع مقدمًا الأول، والصيدلية تأكد استلام التحويل قبل التسليم.');
+  if (prepayBlocked && status !== 'picked_up') throw dispatchBlockedError();
   return { noop: false, remoteStatus: 'delivered', inventoryEntries: {}, stockLedger: null,
     trustDoc: trustAfterTerminal(trust, order, now),
     orderPatch: { status: 'delivered', deliveryStage: 'delivered',
@@ -1274,14 +1324,42 @@ const paymentPriceIsFinal = (order) =>
   PAYMENT_ACCEPTED_STATUSES.includes(String(order.status || ''))
   && order.totalsProvisional !== true;
 
+export const PAYMENT_STATUSES = [
+  'due_on_delivery', 'awaiting_transfer', 'transfer_reported',
+  'proof_rejected', 'proof_needs_clearer', 'receipt_confirmed',
+];
 export function orderPaymentOf(order) {
   const p = isMap(order?.payment) ? order.payment : {};
   const method = PAYMENT_METHODS.includes(p.method) ? p.method : 'cash';
-  const status = ['due_on_delivery', 'awaiting_transfer', 'transfer_reported', 'receipt_confirmed'].includes(p.status)
+  const status = PAYMENT_STATUSES.includes(p.status)
     ? p.status
     : method === 'cash' ? 'due_on_delivery' : 'awaiting_transfer';
-  return { ...p, method, status };
+  // Preserve every existing payment field (prepayRequired, refund, …)
+  // when patching, but never let an image or an account identifier
+  // ride on the order document.
+  const { imageDataUrl: _img, identifier: _id, ...rest } = p;
+  return { ...rest, method, status };
 }
+
+/**
+ * The proof doc for exactly this order/patient/pharmacy/method, or
+ * null. A doc that does not belong to the order is treated as absent
+ * (never trusted, never revealed).
+ */
+export function paymentProofOf(order, proof) {
+  if (!isMap(proof)) return null;
+  const payment = orderPaymentOf(order);
+  if (String(proof.orderId || '') !== String(order?.id || '')
+      || String(proof.pharmacyId || '') !== String(order?.pharmacyId || '')
+      || String(proof.patientUid || '') !== String(order?.patientUid || order?.uid || '')
+      || String(proof.method || '') !== payment.method) return null;
+  return proof;
+}
+const submittedProofOf = (order, proof) => {
+  const p = paymentProofOf(order, proof);
+  return p && p.status === 'submitted'
+    && typeof p.imageDataUrl === 'string' && p.imageDataUrl ? p : null;
+};
 
 export function paymentIdentifierFor(method, privatePayment) {
   if (!isMap(privatePayment)) return '';
@@ -1335,7 +1413,7 @@ export function planPaymentInstructions({ order, privatePayment, orderPaymentSna
   };
 }
 
-export function planPaymentSent({ order, reference, now }) {
+export function planPaymentSent({ order, reference, imageDataUrl, paymentProof, now }) {
   const payment = orderPaymentOf(order);
   if (payment.method === 'cash')
     throw err('PAYMENT_CASH', 409, 'الطلب ده دفع كاش عند الاستلام، مفيش تحويل تبلّغ عنه.');
@@ -1344,25 +1422,93 @@ export function planPaymentSent({ order, reference, now }) {
       response: { method: payment.method, paymentStatus: payment.status } };
   if (!paymentPriceIsFinal(order))
     throw err('PAYMENT_NOT_READY', 409, 'استنى قبول الصيدلية وتأكيد الإجمالي النهائي قبل التحويل والتبليغ.');
-  if (payment.status === 'transfer_reported')
-    return { ...noopPlan(order, 'بلاغ التحويل متسجل قبل كده والصيدلية بتراجعه.'),
-      response: { method: payment.method, paymentStatus: payment.status } };
+  // Already submitted and awaiting review: never silently replace the
+  // screenshot the pharmacy is looking at. A legacy transfer_reported
+  // order with no proof doc may still upload one (that is how it can
+  // ever be confirmed under the proof rule).
+  if (payment.status === 'transfer_reported' && submittedProofOf(order, paymentProof))
+    return { ...noopPlan(order, 'صورة إثبات التحويل وصلت قبل كده والصيدلية بتراجعها.'),
+      response: { method: payment.method, paymentStatus: payment.status, proofStatus: 'submitted' } };
+  if (!['awaiting_transfer', 'proof_rejected', 'proof_needs_clearer', 'transfer_reported'].includes(payment.status))
+    throw err('INVALID_TRANSITION', 409, 'ما ينفعش تبعت إثبات تحويل للطلب ده دلوقتي.');
+  if (!imageDataUrl)
+    throw err('PAYMENT_PROOF_REQUIRED', 400,
+      'لازم ترفع سكرين شوت إثبات التحويل الأول، عشان الصيدلية تقدر تأكد الاستلام.');
+  validatePaymentProofImage(imageDataUrl);
+  const amountDue = round2(Number(order.total ?? order.collectedCash ?? 0));
+  const { proofDecisionReason: _r, proofDecidedAt: _d, referenceLast: _oldRef, ...kept } = payment;
   return {
     noop: false, remoteStatus: String(order.status || ''),
     inventoryEntries: {}, stockLedger: null,
     orderPatch: {
       payment: {
-        method: payment.method, status: 'transfer_reported', reportedAt: now,
+        ...kept, method: payment.method, status: 'transfer_reported',
+        reportedAt: now, proofStatus: 'submitted', proofSubmittedAt: now,
         ...(reference ? { referenceLast: reference } : {}),
       },
       updatedAt: now,
     },
-    response: { method: payment.method, paymentStatus: 'transfer_reported' },
-    message: 'اتسجل بلاغ التحويل، والصيدلية هتأكد الاستلام من حسابها.',
+    // Server-written only; commits atomically with the order patch
+    // under the proof doc's updateTime/exists precondition. Stale
+    // decision/confirm stamps from a previous round are deleted in
+    // the same commit, so a re-upload starts clean.
+    paymentProofDoc: {
+      orderId: String(order.id || ''), pharmacyId: String(order.pharmacyId || ''),
+      patientUid: String(order.patientUid || order.uid || ''),
+      method: payment.method, amountDue,
+      ...(reference ? { referenceLast: reference } : {}),
+      imageDataUrl, status: 'submitted', submittedAt: now, updatedAt: now,
+    },
+    paymentProofDeleteFields: [
+      'decisionReason', 'decidedAt', 'decidedByRole',
+      'confirmedAt', 'expiresAt', 'imagePurgedAt',
+      ...(reference ? [] : ['referenceLast']),
+    ],
+    pushEvent: { kind: 'payment-proof-submitted', at: now },
+    response: { method: payment.method, paymentStatus: 'transfer_reported', proofStatus: 'submitted' },
+    message: 'وصلت صورة إثبات التحويل للصيدلية، وهي بتراجعها دلوقتي. الطلب مش هيخرج غير بعد تأكيد الاستلام.',
   };
 }
 
-export function planPaymentConfirm({ order, actorRole, now }) {
+/**
+ * Assigned pharmacy owner/manager rejects the proof or asks for a
+ * clearer screenshot, with a reason the patient sees. The image is
+ * deleted in the same atomic commit — a rejected screenshot is never
+ * kept — and the patient can re-upload.
+ */
+export function planPaymentProofDecision({ order, paymentProof, decision, reason, now }) {
+  const payment = orderPaymentOf(order);
+  if (payment.method === 'cash')
+    throw err('PAYMENT_CASH', 409, 'الطلب ده دفع كاش عند الاستلام، مفيش إثبات تحويل يتراجع.');
+  if (payment.status !== 'transfer_reported' || !submittedProofOf(order, paymentProof))
+    throw err('PAYMENT_PROOF_NOT_SUBMITTED', 409,
+      'مفيش صورة إثبات تحويل مستنية مراجعة على الطلب ده دلوقتي.');
+  const proofStatus = decision === 'needs_clearer' ? 'needs_clearer' : 'rejected';
+  const paymentStatus = decision === 'needs_clearer' ? 'proof_needs_clearer' : 'proof_rejected';
+  return {
+    noop: false, remoteStatus: String(order.status || ''),
+    inventoryEntries: {}, stockLedger: null,
+    orderPatch: {
+      payment: {
+        ...payment, method: payment.method, status: paymentStatus,
+        proofStatus, proofDecisionReason: reason, proofDecidedAt: now,
+      },
+      updatedAt: now,
+    },
+    paymentProofDoc: {
+      status: proofStatus, decisionReason: reason,
+      decidedAt: now, decidedByRole: 'pharmacy', updatedAt: now,
+    },
+    paymentProofDeleteFields: ['imageDataUrl', 'expiresAt', 'confirmedAt'],
+    pushEvent: { kind: `payment-proof-${proofStatus}`, at: now },
+    response: { method: payment.method, paymentStatus, proofStatus },
+    message: decision === 'needs_clearer'
+      ? 'اتطلبت صورة أوضح من العميل، والصورة القديمة اتمسحت.'
+      : 'اترفض إثبات التحويل واتمسحت صورته، والعميل يقدر يرفع صورة جديدة.',
+  };
+}
+
+export function planPaymentConfirm({ order, actorRole, paymentProof, now }) {
   const payment = orderPaymentOf(order);
   if (actorRole === 'courier' && payment.method !== 'cash')
     throw err('FORBIDDEN', 403,
@@ -1373,23 +1519,38 @@ export function planPaymentConfirm({ order, actorRole, now }) {
   if (!paymentPriceIsFinal(order))
     throw err('PAYMENT_NOT_READY', 409,
       'تأكيد الاستلام بيتم بعد قبول الطلب وتجهيزه، مش قبل ما الإجمالي النهائي يثبت.');
+  // A transfer can only be confirmed against a submitted proof
+  // screenshot the pharmacy actually reviewed.
+  if (payment.method !== 'cash'
+      && (payment.status !== 'transfer_reported' || !submittedProofOf(order, paymentProof)))
+    throw err('PAYMENT_PROOF_REQUIRED', 409,
+      'لسه مفيش صورة إثبات تحويل من العميل مستنية تأكيد. العميل لازم يرفع سكرين شوت التحويل الأول، وبعدين تأكد الاستلام.');
   const amountConfirmed = round2(Number(order.total ?? order.collectedCash ?? 0));
   return {
     noop: false, remoteStatus: String(order.status || ''),
     inventoryEntries: {}, stockLedger: null,
     orderPatch: {
       payment: {
-        method: payment.method, status: 'receipt_confirmed',
-        ...(payment.reportedAt ? { reportedAt: payment.reportedAt } : {}),
-        ...(payment.referenceLast ? { referenceLast: payment.referenceLast } : {}),
+        ...payment, method: payment.method, status: 'receipt_confirmed',
+        ...(payment.method !== 'cash' ? { proofStatus: 'confirmed' } : {}),
         confirmedAt: now, confirmedByRole: actorRole, amountConfirmed,
       },
       updatedAt: now,
     },
+    // The screenshot is kept for 24h after settlement, then the
+    // retention cleanup deletes the image (metadata stays).
+    ...(payment.method !== 'cash' ? {
+      paymentProofDoc: {
+        status: 'confirmed', confirmedAt: now,
+        expiresAt: now + PAYMENT_PROOF_RETENTION_MS, updatedAt: now,
+      },
+      paymentProofDeleteFields: ['decisionReason', 'decidedAt', 'decidedByRole', 'imagePurgedAt'],
+      pushEvent: { kind: 'payment-proof-confirmed', at: now },
+    } : {}),
     response: { method: payment.method, paymentStatus: 'receipt_confirmed', amountDue: amountConfirmed },
     message: payment.method === 'cash'
       ? 'تم تأكيد استلام الكاش.'
-      : 'تم تأكيد استلام التحويل.',
+      : 'تم تأكيد استلام التحويل، والطلب يقدر يخرج للتوصيل دلوقتي.',
   };
 }
 
@@ -1595,6 +1756,7 @@ const KINDS = {
   'pharmacy-cancel': { actor: 'pharmacy', roles: DECIDE_ROLES, trust: true, validate: validateReasonBody, plan: (a) => planPharmacyCancel(a) },
   'payment-instructions': { actor: 'patient', validate: validateEmptyBody, plan: (a) => planPaymentInstructions(a) },
   'payment-sent': { actor: 'patient', validate: validatePaymentSentBody, plan: (a) => planPaymentSent(a) },
+  'payment-proof-decision': { actor: 'pharmacy', roles: PAYMENT_CONFIRM_ROLES, validate: validatePaymentProofDecisionBody, plan: (a) => planPaymentProofDecision(a) },
   'payment-confirm': { actor: 'pharmacy-or-courier', roles: PAYMENT_CONFIRM_ROLES, validate: validateEmptyBody, plan: (a) => planPaymentConfirm(a) },
   'courier-return': { actor: 'courier', trust: true, validate: validateCourierReturnBody, plan: (a) => planCourierReturn(a) },
   'prescription-verify': { actor: 'pharmacy', roles: RX_VERIFY_ROLES, validate: validateReasonBody, plan: (a) => planPrescriptionVerify(a) },
@@ -1633,7 +1795,8 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
     const idToken = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
     if (!idToken) throw err('UNAUTHORIZED', 401, 'سجل دخول الأول.');
     const raw = await request.text();
-    if (raw.length > MAX_BODY) throw err('INVALID_INPUT', 400, 'طلب كبير زيادة عن اللزوم.');
+    const maxBody = kind === 'payment-sent' ? MAX_BODY_PAYMENT_SENT : MAX_BODY;
+    if (raw.length > maxBody) throw err('INVALID_INPUT', 400, 'طلب كبير زيادة عن اللزوم.');
     let body; try { body = JSON.parse(raw || '{}'); } catch { throw err('INVALID_INPUT', 400, 'طلب غير صالح.'); }
     const input = spec.validate(body);
     const claims = await verifyIdToken(idToken, projectId, fetchFn);
@@ -1680,7 +1843,7 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
     const roleP = spec.actor === 'patient' ? null
       : fsGet(`roles/${encodeURIComponent(claims.uid)}`);
     if (roleP) roleP.catch(() => {});
-    const needsStock = !['not-received', 'payment-instructions', 'payment-sent', 'payment-confirm', 'prescription-verify', 'address-edit', 'dispute-delivery', 'expire-pending', 'refund-confirm', 'delivery-progress'].includes(kind);
+    const needsStock = !['not-received', 'payment-instructions', 'payment-sent', 'payment-proof-decision', 'payment-confirm', 'prescription-verify', 'address-edit', 'dispute-delivery', 'expire-pending', 'refund-confirm', 'delivery-progress'].includes(kind);
     for (let attempt = 0; attempt < 3; attempt++) {
       const orderDoc = await fsGet(`commerceOrders/${encodeURIComponent(orderId)}`);
       if (!orderDoc) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على الطلب ده.');
@@ -1718,6 +1881,11 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
           ])
         : null;
       if (paymentP) paymentP.catch(() => {});
+      // Proof doc loads alongside authorization; it is only used after
+      // the actor check passes and its image is never returned.
+      const paymentProofP = ['payment-sent', 'payment-proof-decision', 'payment-confirm'].includes(kind)
+        ? fsGet(`commerceOrderPaymentProofs/${encodeURIComponent(orderId)}`) : null;
+      if (paymentProofP) paymentProofP.catch(() => {});
       if (spec.actor !== 'patient' && !(spec.actor === 'patient-or-pharmacy' && isOwnPatient)) {
         if (!pharmacyId) throw err('FORBIDDEN', 403, 'مش مسموح تعمل الإجراء ده على الطلب ده.');
         const roleDoc = await roleP;
@@ -1792,12 +1960,14 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
                 || String(orderPaymentSnapshot.pharmacyId || '') !== pharmacyId))
           orderPaymentSnapshot = null;
       }
+      const paymentProofDocRaw = paymentProofP ? await paymentProofP : null;
       const now = Date.now();
       const plan = spec.plan({
         order,
         privateData: privateDoc ? decodeFields(privateDoc.fields) : null,
         publicPharmacy: publicDoc ? decodeFields(publicDoc.fields) : null,
         privatePayment, orderPaymentSnapshot,
+        paymentProof: paymentProofDocRaw ? decodeFields(paymentProofDocRaw.fields) : null,
         trust: trustDocRaw ? decodeFields(trustDocRaw.fields) : null,
         contact: contactDocRaw ? decodeFields(contactDocRaw.fields) : null,
         actorUid: claims.uid,
@@ -1823,14 +1993,14 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
       // Fake-order policy side documents commit atomically with the
       // order patch, each under its updateTime/exists precondition, so
       // points/restock/active-list can never double-apply on a retry.
-      const sideWrite = (path, doc, existing) => {
+      const sideWrite = (path, doc, existing, deleteFields = []) => {
         if (!doc) return;
         writes.push({
           update: {
             name: `projects/${projectId}/databases/(default)/documents/${path}`,
             fields: encodeFields(doc),
           },
-          updateMask: { fieldPaths: Object.keys(doc) },
+          updateMask: { fieldPaths: [...Object.keys(doc), ...deleteFields] },
           ...(existing
             ? { currentDocument: { updateTime: existing.updateTime } }
             : { currentDocument: { exists: false } }),
@@ -1840,6 +2010,9 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         `commercePatientTrust/${encodeURIComponent(patientUid)}`, plan.trustDoc, trustDocRaw);
       if (plan.contactDoc) sideWrite(
         `commerceOrderContacts/${encodeURIComponent(orderId)}`, plan.contactDoc, contactDocRaw);
+      if (plan.paymentProofDoc) sideWrite(
+        `commerceOrderPaymentProofs/${encodeURIComponent(orderId)}`,
+        plan.paymentProofDoc, paymentProofDocRaw, plan.paymentProofDeleteFields || []);
       if (plan.reviewDoc) {
         const reviewExisting = await fsGet(`commerceTrustReviews/${encodeURIComponent(orderId)}`);
         sideWrite(`commerceTrustReviews/${encodeURIComponent(orderId)}`, plan.reviewDoc, reviewExisting);
@@ -1874,6 +2047,23 @@ export async function handleOrderFlow(kind, context, fetchFn = fetch) {
         // cancel, courier picked_up/delivered, …). Dynamic import avoids
         // a module cycle (_pushCore imports this file); best-effort and
         // deduped, so it can never delay or fail the order action.
+        // Payment-proof push: generic copy only (no patient, amount,
+        // reason or image on a lock screen), deduped per event time so
+        // a re-upload after rejection can notify again. Best-effort.
+        if (plan.pushEvent) {
+          import('./_pushCore.js').then((push) => {
+            if (plan.pushEvent.kind === 'payment-proof-submitted') {
+              push.notifyPharmacyPaymentProofInBackground(
+                context, env, { id: orderId, pharmacyId }, plan.pushEvent.at, fetchFn);
+            } else if (patientUid) {
+              const event = plan.pushEvent.kind.replace('payment-proof-', '');
+              const notification = push.patientPaymentProofNotification(orderId, event);
+              if (notification) push.pushInBackground(
+                context, env, patientUid, notification,
+                push.paymentProofDedupeKey(orderId, event, plan.pushEvent.at), fetchFn);
+            }
+          }).catch(() => {});
+        }
         if (patientUid && claims.uid !== patientUid
             && plan.remoteStatus && plan.remoteStatus !== order.status) {
           import('./_pushCore.js').then((push) => {

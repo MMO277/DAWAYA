@@ -14,6 +14,12 @@
  *    never re-point a payment already in flight.
  *  - The order document carries only { method, status, stamps } — the
  *    identifier itself never rides on the order.
+ *  - commerceOrderPaymentProofs/{orderId} holds the patient's transfer
+ *    screenshot (mandatory for Vodafone Cash / InstaPay). Server-written
+ *    only; readable by the order's own patient and the assigned
+ *    pharmacy's owner/manager, nobody else. A rejected / unclear image
+ *    is deleted in the same commit as the decision; a confirmed image
+ *    is deleted 24h after settlement. The order never carries the image.
  */
 
 export type PaymentMethod = 'cash' | 'vodafone_cash' | 'instapay';
@@ -22,7 +28,36 @@ export type PaymentStatus =
   | 'due_on_delivery'
   | 'awaiting_transfer'
   | 'transfer_reported'
+  | 'proof_rejected'
+  | 'proof_needs_clearer'
   | 'receipt_confirmed';
+
+export type PaymentProofStatus = 'submitted' | 'rejected' | 'needs_clearer' | 'confirmed';
+
+/** Client compresses to this; the server hard-caps at 400k chars. */
+export const PAYMENT_PROOF_IMAGE_CLIENT_MAX_CHARS = 350000;
+export const PAYMENT_PROOF_IMAGE_MAX_CHARS = 400000;
+
+/** commerceOrderPaymentProofs/{orderId} — server-written only. */
+export interface PaymentProof {
+  orderId: string;
+  pharmacyId: string;
+  patientUid: string;
+  method: 'vodafone_cash' | 'instapay';
+  amountDue: number;
+  referenceLast?: string;
+  /** JPEG data URL; absent after rejection / 24h post-settlement purge. */
+  imageDataUrl?: string;
+  status: PaymentProofStatus;
+  submittedAt: number;
+  updatedAt: number;
+  decisionReason?: string;
+  decidedAt?: number;
+  decidedByRole?: 'pharmacy';
+  confirmedAt?: number;
+  expiresAt?: number;
+  imagePurgedAt?: number;
+}
 
 export interface PharmacyPaymentMethods {
   cash: boolean;
@@ -42,6 +77,13 @@ export interface OrderPayment {
   confirmedByRole?: 'pharmacy' | 'courier';
   /** Order total at confirmation time (server snapshot). */
   amountConfirmed?: number;
+  /** Trust-policy prepay stamp (server-owned, preserved by payment patches). */
+  prepayRequired?: boolean;
+  /** Proof metadata only — never the image or an identifier. */
+  proofStatus?: PaymentProofStatus;
+  proofSubmittedAt?: number;
+  proofDecisionReason?: string;
+  proofDecidedAt?: number;
 }
 
 export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
@@ -53,7 +95,9 @@ export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
 export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
   due_on_delivery: 'الدفع عند الاستلام',
   awaiting_transfer: 'بانتظار التحويل',
-  transfer_reported: 'العميل بلّغ بالتحويل — بانتظار تأكيد الصيدلية',
+  transfer_reported: 'إثبات التحويل وصل — بانتظار مراجعة الصيدلية',
+  proof_rejected: 'الصيدلية رفضت إثبات التحويل — ارفع صورة جديدة',
+  proof_needs_clearer: 'الصيدلية محتاجة صورة أوضح لإثبات التحويل',
   receipt_confirmed: 'تم تأكيد استلام المبلغ',
 };
 
@@ -101,7 +145,9 @@ export function orderPaymentOf(order: { payment?: unknown } | null | undefined):
   const method: PaymentMethod =
     p.method === 'vodafone_cash' || p.method === 'instapay' ? p.method : 'cash';
   const status: PaymentStatus =
-    p.status === 'awaiting_transfer' || p.status === 'transfer_reported' || p.status === 'receipt_confirmed'
+    p.status === 'awaiting_transfer' || p.status === 'transfer_reported'
+      || p.status === 'proof_rejected' || p.status === 'proof_needs_clearer'
+      || p.status === 'receipt_confirmed'
       ? p.status
       : method === 'cash'
         ? 'due_on_delivery'
@@ -114,6 +160,16 @@ export function orderPaymentOf(order: { payment?: unknown } | null | undefined):
     out.confirmedByRole = p.confirmedByRole;
   }
   if (typeof p.amountConfirmed === 'number') out.amountConfirmed = p.amountConfirmed;
+  if (p.prepayRequired === true) out.prepayRequired = true;
+  if (p.proofStatus === 'submitted' || p.proofStatus === 'rejected'
+      || p.proofStatus === 'needs_clearer' || p.proofStatus === 'confirmed') {
+    out.proofStatus = p.proofStatus;
+  }
+  if (typeof p.proofSubmittedAt === 'number') out.proofSubmittedAt = p.proofSubmittedAt;
+  if (typeof p.proofDecisionReason === 'string' && p.proofDecisionReason) {
+    out.proofDecisionReason = p.proofDecisionReason;
+  }
+  if (typeof p.proofDecidedAt === 'number') out.proofDecidedAt = p.proofDecidedAt;
   return out;
 }
 

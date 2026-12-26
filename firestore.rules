@@ -1564,6 +1564,23 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Transfer proof screenshot (Vodafone Cash / InstaPay), written
+    // only by the trusted endpoints. Readable by exactly two parties:
+    // the order's own patient, and the assigned pharmacy's
+    // owner/manager (strict — a pharmacist, employee, courier,
+    // platform admin/owner, another patient or another pharmacy is
+    // denied). No list, no client write: upload, reject/needs-clearer
+    // (image deleted in the same commit), confirm and the 24h
+    // post-settlement image purge are all server-side.
+    match /commerceOrderPaymentProofs/{orderId} {
+      allow get: if isSignedIn()
+        && resource.data.get('orderId', '') == orderId
+        && (resource.data.get('patientUid', '') == request.auth.uid
+            || isPharmacyManagerOrOwnerStrict(resource.data.get('pharmacyId', '')));
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
     // Fake-order policy trust record + manual-review tasks: written
     // only by the trusted endpoints (Admin SDK). No client — patient,
     // pharmacy, courier or admin — reads or writes them directly; the
@@ -1740,20 +1757,27 @@ service cloud.firestore {
     // stamps, no customerApproval, no return fields, no chat, and no
     // transition out of awaiting_customer or into rejected/cancelled/
     // customer_declined/returned/partial_return/ready/partial_ready.
-    // Fake-order policy prepay gate: an order stamped
-    // payment.prepayRequired may not leave the pharmacy (picked_up,
-    // or delivered directly from ready) until the pharmacy confirms
-    // receipt of the transfer. picked_up -> delivered stays allowed
-    // (already dispatched, e.g. rules deployed mid-delivery).
-    function prepayDispatchOk() {
-      return !(resource.data.get('payment', {}).get('prepayRequired', false) == true
-               && resource.data.get('payment', {}).get('status', '') != 'receipt_confirmed'
+    // Dispatch gate: NO transfer order (Vodafone Cash / InstaPay) may
+    // leave the pharmacy (picked_up, or delivered directly from
+    // ready) until the assigned pharmacy confirms receipt against
+    // the patient's proof screenshot; prepayRequired orders keep
+    // their stricter meaning on top. Cash is unaffected.
+    // picked_up -> delivered stays allowed (already dispatched, e.g.
+    // rules deployed mid-delivery).
+    function transferDispatchOk() {
+      let p = resource.data.get('payment', {});
+      return !((p.get('method', 'cash') in ['vodafone_cash', 'instapay']
+                || p.get('prepayRequired', false) == true)
+               && p.get('status', '') != 'receipt_confirmed'
                && resource.data.status in ['ready', 'partial_ready']
                && request.resource.data.status in ['picked_up', 'delivered']);
     }
+    function prepayDispatchOk() {
+      return transferDispatchOk();
+    }
 
     function adminOrderUpdate() {
-      return isAdmin() && prepayDispatchOk()
+      return isAdmin() && transferDispatchOk()
           && request.resource.data.diff(resource.data).affectedKeys()
                .hasOnly(['status', 'courierId', 'courierUid', 'courierName',
                          'courierPhone', 'courierAssignedAt', 'seenAt',
@@ -1809,7 +1833,7 @@ service cloud.firestore {
       // move an accepted order forward. Employee (progress only) may
       // ONLY move an accepted order picked_up/delivered — no seen, no
       // reject, no courier assignment, no chat send (Batch D matrix).
-      return prepayDispatchOk()
+      return transferDispatchOk()
           && !orderIdentityFieldsTouched()
           && !orderMoneyFieldsTouched()
           && !orderAcceptanceStampsTouched()
@@ -1849,7 +1873,7 @@ service cloud.firestore {
       // Progress only. Direct courier returned/partial_return and the
       // stockReturnAppliedAt stamp are denied: returns go through the
       // pharmacy server endpoint so restocking happens exactly once.
-      return prepayDispatchOk()
+      return transferDispatchOk()
           && userHasRoleIn(['courier'])
           && (resource.data.get('courierUid', '') == request.auth.uid
               || resource.data.get('courierId', '') == request.auth.uid)

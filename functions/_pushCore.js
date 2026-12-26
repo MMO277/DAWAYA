@@ -90,6 +90,18 @@ export const ORDER_PUSH_COPY = {
 export const PHARMACY_PUSH_COPY = {
   newOrder: { title: 'طلب جديد وصل الصيدلية', body: 'افتح دوايا صيدليات عشان تراجع الطلب وترد عليه.' },
   newRx: { title: 'طلب روشتة جديد وصل الصيدلية', body: 'افتح دوايا صيدليات عشان تراجع الروشتة وتسعّرها.' },
+  // Generic: no patient, amount or image ever rides this push.
+  paymentProof: { title: 'وصل إثبات تحويل جديد', body: 'افتح الطلب عشان تراجع صورة إثبات التحويل وتأكد الاستلام.' },
+};
+
+/**
+ * Patient-facing payment-proof copy. Generic by design: the rejection
+ * reason itself never appears on a lock screen, only inside the order.
+ */
+export const PAYMENT_PROOF_PUSH_COPY = {
+  rejected: { title: 'إثبات التحويل محتاج مراجعة', body: 'افتح طلبك عشان تشوف ملاحظة الصيدلية وترفع صورة جديدة.' },
+  needs_clearer: { title: 'الصيدلية محتاجة صورة أوضح', body: 'افتح طلبك وارفع سكرين شوت أوضح لإثبات التحويل.' },
+  confirmed: { title: 'الصيدلية أكدت استلام التحويل', body: 'تم تأكيد دفع طلبك، وهيخرج للتوصيل.' },
 };
 export const PHARMACY_PUSH_CHANNEL_ID = 'dawaya_pharmacy_orders';
 export const PATIENT_PUSH_CHANNEL_ID = 'dawaya_orders';
@@ -157,6 +169,10 @@ export const rxChatDedupeKey = (threadId, msg) =>
 export const rxQuotedDedupeKey = (threadId, updatedAt) => `rxquoted:${threadId}:${updatedAt || 0}`;
 export const newOrderDedupeKey = (orderId) => `new-order:${orderId}`;
 export const newRxDedupeKey = (threadId) => `new-rx:${threadId}`;
+// Keyed by event time so a re-upload after rejection notifies again,
+// while a duplicate hook for the same submission still dedupes.
+export const paymentProofDedupeKey = (orderId, event, at) =>
+  `payment-proof:${orderId}:${event}:${at || 0}`;
 
 export function buildFcmMessage({ token, title, body, path = '/orders', tag = '', kind = '', orderId = '', app = 'patient' }) {
   const pharmacy = app === 'pharmacy';
@@ -509,6 +525,60 @@ export async function notifyPharmacyNewArrival({ env, kind, doc, fetchFn = fetch
   return { sent, members: members.length };
 }
 
+export function pharmacyPaymentProofNotification(order) {
+  if (!order?.id) return null;
+  return {
+    title: PHARMACY_PUSH_COPY.paymentProof.title, body: PHARMACY_PUSH_COPY.paymentProof.body,
+    path: '/orders', tag: `dawaya-payment-proof-${order.id}`,
+    kind: 'payment-proof', orderId: String(order.id),
+    app: 'pharmacy', pharmacyId: String(order.pharmacyId || ''),
+  };
+}
+
+export function patientPaymentProofNotification(orderId, event) {
+  const copy = PAYMENT_PROOF_PUSH_COPY[event];
+  if (!copy || !orderId) return null;
+  return {
+    title: copy.title, body: copy.body, path: '/orders',
+    tag: `dawaya-payment-proof-${orderId}`, kind: 'payment-proof',
+    orderId: String(orderId),
+  };
+}
+
+/**
+ * Proof-submitted alert to the assigned pharmacy's owner/manager
+ * devices only — the same people allowed to see the screenshot. A
+ * pharmacist/employee/courier/admin device never gets it.
+ */
+export async function notifyPharmacyPaymentProof({ env, doc, eventAt, fetchFn = fetch, now = Date.now() }) {
+  const projectId = String(env?.FIREBASE_PROJECT_ID || '').trim();
+  if (!ALLOWED_PROJECTS.has(projectId) || !doc?.id || !doc?.pharmacyId)
+    return { sent: 0, skipped: 'not-configured' };
+  const sa = parseServiceAccount(env, projectId);
+  if (!sa) return { sent: 0, skipped: 'not-configured' };
+  const notification = pharmacyPaymentProofNotification(doc);
+  const dedupeKey = paymentProofDedupeKey(doc.id, 'submitted', eventAt);
+  const fs = await makeFs(env, projectId, sa, fetchFn);
+  const members = await pharmacyMemberUids(
+    fs, String(doc.pharmacyId), new Set(['pharmacy_owner', 'pharmacy_manager']));
+  let sent = 0;
+  for (const uid of members) {
+    const r = await sendPushToUser({ env, uid, notification, dedupeKey, fetchFn, now })
+      .catch(() => ({ sent: 0 }));
+    sent += r.sent || 0;
+  }
+  return { sent, members: members.length };
+}
+
+/** Fire-and-forget wrapper: never delays or fails the payment action. */
+export function notifyPharmacyPaymentProofInBackground(context, env, doc, eventAt, fetchFn = fetch) {
+  const job = notifyPharmacyPaymentProof({ env, doc, eventAt, fetchFn }).catch(() => null);
+  try {
+    if (context && typeof context.waitUntil === 'function') { context.waitUntil(job); return; }
+  } catch { /* fall through */ }
+  void job;
+}
+
 /** Fire-and-forget wrapper: never delays or fails order creation. */
 export function notifyPharmacyInBackground(context, env, kind, doc, fetchFn = fetch) {
   const job = notifyPharmacyNewArrival({ env, kind, doc, fetchFn }).catch(() => null);
@@ -622,12 +692,14 @@ export async function handlePushUnregister(context, fetchFn = fetch) {
   }
 }
 
-async function pharmacyMemberUids(fs, pharmacyId) {
+async function pharmacyMemberUids(fs, pharmacyId, roles = PHARMACY_MEMBER_ROLES) {
   const uids = new Set();
   if (!pharmacyId) return [];
   try {
     const pharmacy = await fs.get(`commercePharmacies/${encodeURIComponent(pharmacyId)}`);
-    if (pharmacy?.data?.ownerUid) uids.add(String(pharmacy.data.ownerUid));
+    // ownerUid counts as pharmacy_owner only.
+    if (pharmacy?.data?.ownerUid && roles.has('pharmacy_owner'))
+      uids.add(String(pharmacy.data.ownerUid));
   } catch { /* members query below may still find people */ }
   try {
     const rows = await fs.runQuery({
@@ -641,7 +713,7 @@ async function pharmacyMemberUids(fs, pharmacyId) {
       limit: 50,
     });
     for (const row of rows) {
-      if (PHARMACY_MEMBER_ROLES.has(String(row.data?.role || '')) && row.data?.active !== false)
+      if (roles.has(String(row.data?.role || '')) && row.data?.active !== false)
         uids.add(row.id);
     }
   } catch { /* owner-only fallback */ }

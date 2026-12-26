@@ -230,7 +230,10 @@ export function deliveryFeeResponsibility({ fault, stage }) {
  */
 export function refundStateFor({ payment, total, deliveryFee, fault, stage, outcome }) {
   const p = isMap(payment) ? payment : {};
-  const paid = p.status === 'receipt_confirmed' || p.status === 'transfer_reported';
+  // proof_needs_clearer still counts as money reported sent (only the
+  // screenshot was unclear); proof_rejected is the pharmacy saying the
+  // transfer was not accepted, so no refund is auto-asserted.
+  const paid = ['receipt_confirmed', 'transfer_reported', 'proof_needs_clearer'].includes(p.status);
   const amount = round2(Math.max(0, Number(total) || 0));
   const fee = round2(Math.max(0, Number(deliveryFee) || 0));
   if (!paid || p.method === 'cash' || amount <= 0)

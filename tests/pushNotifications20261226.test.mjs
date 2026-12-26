@@ -211,3 +211,29 @@ test('client registration is lazy, token-only, and adds no UI', () => {
   assert.ok(reg.includes('/api/push/register'));
   assert.ok(reg.includes('VITE_FIREBASE_VAPID_KEY'));
 });
+
+test('payment proof push: generic copy, event-time dedupe, owner/manager audience', async () => {
+  const push = await import('../functions/_pushCore.js');
+  const pharm = push.pharmacyPaymentProofNotification({ id: 'o9', pharmacyId: 'ph1' });
+  assert.equal(pharm.app, 'pharmacy');
+  assert.equal(pharm.pharmacyId, 'ph1');
+  assert.equal(JSON.stringify(pharm).includes('135'), false, 'no amount');
+  for (const event of ['rejected', 'needs_clearer', 'confirmed']) {
+    const n = push.patientPaymentProofNotification('o9', event);
+    assert.ok(n.title && n.body, event);
+    assert.equal(n.app, undefined, 'patient audience');
+  }
+  assert.equal(push.patientPaymentProofNotification('o9', 'bogus'), null);
+  // Re-upload at a later time is a new event; same submission dedupes.
+  assert.notEqual(
+    push.paymentProofDedupeKey('o9', 'submitted', NOW),
+    push.paymentProofDedupeKey('o9', 'submitted', NOW + 60000));
+  assert.equal(
+    push.paymentProofDedupeKey('o9', 'submitted', NOW),
+    push.paymentProofDedupeKey('o9', 'submitted', NOW));
+  const core = read('functions/_pushCore.js');
+  assert.match(core, /new Set\(\['pharmacy_owner', 'pharmacy_manager'\]\)/);
+  const flow = read('functions/_orderFlowCore.js');
+  assert.match(flow, /notifyPharmacyPaymentProofInBackground/);
+  assert.match(flow, /patientPaymentProofNotification/);
+});

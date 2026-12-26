@@ -15,7 +15,7 @@ import {
 } from '../../_orderFlowCore.js';
 import {
   RETENTION_MS, RETENTION_BATCH_LIMIT, planOrderChatPurge,
-  planRxThreadPurge, retentionSecretOk, dueQuery,
+  planRxThreadPurge, planPaymentProofPurge, retentionSecretOk, dueQuery,
 } from '../../_retentionCore.js';
 
 const reply = (body, status) => new Response(JSON.stringify(body), {
@@ -50,11 +50,13 @@ export async function onRequestPost({ request, env }) {
     // Due sets: stamped docs by expiry; legacy docs (no stamp, or a
     // stamp a reply did not slide) by last activity. Planners decide
     // purge vs re-stamp; already-purged docs plan to null.
-    const [ordersStamped, ordersLegacy, rxStamped, rxLegacy] = await Promise.all([
+    const [ordersStamped, ordersLegacy, rxStamped, rxLegacy, proofDue] = await Promise.all([
       runQuery(dueQuery('commerceOrders', 'chatExpiresAt', now)),
       runQuery(dueQuery('commerceOrders', 'updatedAt', now - RETENTION_MS)),
       runQuery(dueQuery('commerceRxThreads', 'retentionExpiresAt', now)),
       runQuery(dueQuery('commerceRxThreads', 'updatedAt', now - RETENTION_MS)),
+      // Confirmed payment-proof screenshots expire 24h after settlement.
+      runQuery(dueQuery('commerceOrderPaymentProofs', 'expiresAt', now)),
     ]);
 
     const writes = [];
@@ -62,12 +64,13 @@ export async function onRequestPost({ request, env }) {
     let purgedRxThreads = 0;
     let purgedMessages = 0;
     let purgedImages = 0;
+    let purgedPaymentProofImages = 0;
     let restamped = 0;
 
     const collect = (docs, planFn, onPurge) => {
       const seen = new Set();
       for (const doc of docs) {
-        if (writes.length >= RETENTION_BATCH_LIMIT * 4) break;
+        if (writes.length >= RETENTION_BATCH_LIMIT * 5) break;
         if (seen.has(doc.name)) continue;
         seen.add(doc.name);
         const plan = planFn(decodeFields(doc.fields), now);
@@ -91,6 +94,9 @@ export async function onRequestPost({ request, env }) {
       purgedMessages += plan.purgedMessages;
       if (plan.purgedImage) purgedImages += 1;
     });
+    collect(proofDue, planPaymentProofPurge, (plan) => {
+      if (plan.purgedImage) purgedPaymentProofImages += 1;
+    });
 
     if (writes.length) {
       const commit = await fetch(`${base}:commit`, {
@@ -103,7 +109,8 @@ export async function onRequestPost({ request, env }) {
         return reply({ ok: false, error: 'CLEANUP_CONFLICT_RETRY' }, 409);
     }
     return reply({
-      ok: true, purgedOrderChats, purgedRxThreads, purgedMessages, purgedImages, restamped,
+      ok: true, purgedOrderChats, purgedRxThreads, purgedMessages, purgedImages,
+      purgedPaymentProofImages, restamped,
     }, 200);
   } catch {
     return reply({ ok: false, error: 'CLEANUP_UNAVAILABLE' }, 503);
