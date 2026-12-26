@@ -76,7 +76,7 @@ check('service worker precache gate + SSR-safe navigation', () => {
   assert(sw.includes('PRECACHE_CONCURRENCY = 4'));
   assert(sw.includes("cache: isBoot ? 'no-cache' : 'force-cache'"));
   assert(!sw.includes("staticCache.add(new Request(u, { cache: 'reload' }))"), 'hashed assets must not reload');
-  assert(sw.includes('static-v73') && !sw.includes('static-v72'));
+  assert(sw.includes('static-v74') && !sw.includes('static-v72'));
   assert(sw.includes('exactCached'), 'exact-URL SSR HTML cache');
   assert(sw.includes('isCacheablePublicHtml'), 'private/no-store HTML never stored');
   assert(sw.includes("url.pathname.startsWith('/fonts/')"), 'local fonts cache-first');

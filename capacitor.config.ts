@@ -23,11 +23,18 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   bundledWebRuntime: false,
   server: {
+    // Single origin, online AND offline: the app always opens
+    // https://dawaya.online. Online that is the latest live version; offline
+    // the service worker on that same origin serves the last version the
+    // customer opened online, with the same login session and medicine DB.
+    // The bundled webDir is only a first-install emergency shell for a
+    // device that has never opened the app online.
+    url: 'https://dawaya.online',
     androidScheme: 'https',
     cleartext: false,
-    // Exact hosts only: canonical live site (opened by the Android app when
-    // online), its Pages host, Firebase Auth and Google sign-in. The bundled
-    // webDir remains the offline fallback. No wildcard navigation.
+    // Exact hosts only: canonical live site, its Pages host, Firebase Auth
+    // and Google sign-in. No wildcard navigation; every other link opens
+    // outside the app (see MainActivity allowlist in build-apk.yml).
     allowNavigation: [
       'dawaya.online',
       'www.dawaya.online',

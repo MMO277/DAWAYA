@@ -208,20 +208,21 @@ if (!ssrMedicineArticle && typeof document !== 'undefined') {
 
 mountApp();
 
-// Inside the Android app a stale service worker from an earlier in-app
-// visit to this origin can serve a dead shell (white page). Registration
-// is skipped natively, but an existing registration must be removed too.
-if ('serviceWorker'in navigator && isCapacitorNative) {
-  navigator.serviceWorker.getRegistrations()
-    .then((regs) => Promise.all(regs.map((r) => r.unregister())))
-    .catch(() => {});
-  if ('caches'in window) {
-    caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))).catch(() => {});
-  }
-}
+// Offline = last version opened online, same login: the Android app opens
+// https://dawaya.online as its single origin (capacitor server.url), so the
+// service worker MUST run inside the app too — it is what serves the last
+// saved shell + medicine data offline, on the same origin as the Firebase
+// session. Never unregister it or purge its caches in native. The only
+// native case without a worker is the bundled first-install emergency
+// shell on https://localhost (device never opened online yet); that origin
+// must not build its own cache/session split.
+const swAllowedHere =
+  !isCapacitorNative ||
+  window.location.hostname === 'dawaya.online' ||
+  window.location.hostname === 'www.dawaya.online';
 
 // Register Service Worker at the right scope (supports both Cloudflare root & GitHub Pages subpath)
-if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protocol !== 'file:') {
+if ('serviceWorker'in navigator && swAllowedHere && window.location.protocol !== 'file:') {
   const registerSw = () => {
     const firstSeg = isGitHubPages ? window.location.pathname.split('/').filter(Boolean)[0] : '';
     const basePrefix = firstSeg ? `/${firstSeg}`: '';
@@ -248,6 +249,7 @@ if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protoco
         // Installed and web visits stay light: shell/core precache only,
         // route chunks runtime-cached on first use.
         const isInstalled =
+          isCapacitorNative ||
           window.matchMedia?.('(display-mode: standalone)').matches ||
           Boolean((navigator as any).standalone);
         if (isInstalled) {
@@ -276,7 +278,18 @@ if ('serviceWorker'in navigator && !isCapacitorNative && window.location.protoco
         };
         if (document.readyState === 'complete') cacheWhenIdle();
         else window.addEventListener('load', cacheWhenIdle, { once: true });
-        window.addEventListener('online', update);
+        // Net returned (e.g. airplane mode off while the app stayed open on
+        // the saved shell): switch back to live immediately — force a worker
+        // update check (not the hourly gate), refresh the saved shell/core
+        // assets and runtime-cache the chunks now in use. No forced reload
+        // and no re-login: same origin, live data listeners reconnect alone.
+        window.addEventListener('online', () => {
+          try { localStorage.removeItem(UPDATE_KEY); } catch { /* ignore */ }
+          update();
+          const target = reg.active || reg.waiting || reg.installing || navigator.serviceWorker.controller;
+          target?.postMessage({ type: 'PRECACHE_SHELL_ASSETS' });
+          cacheWhenIdle();
+        });
         document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
       })
       .catch(() => {

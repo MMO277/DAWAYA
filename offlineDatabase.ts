@@ -7,7 +7,7 @@ interface Shard{url:string;encoding:'gzip'|'identity';blob:Blob;etag:string;last
 const base=()=>{try{return new URL(import.meta.env?.BASE_URL||'./',window.location.href).href}catch{return window.location.origin+'/'}};
 // Images/image map: online only on patient devices, never stored offline.
 export const offlineDbUrls=()=>{const b=base();return [`${b}data/dawaya_medicines_search_index.json`,...Array.from({length:27},(_,i)=>`${b}data/chunks/meds_chunk_${i}.json`)]};
-export const isInstalledApp=()=>typeof window!=='undefined'&&(Boolean((window as any).Capacitor?.isNativePlatform?.())||window.matchMedia?.('(display-mode: standalone)').matches||Boolean((navigator as any).standalone));
+export const isInstalledApp=()=>typeof window!=='undefined'&&(Boolean((window as any).Capacitor?.isNativePlatform?.())||Boolean((window as any).AndroidAlarmBridge)||/DawayaAndroid\//.test(navigator.userAgent||'')||window.matchMedia?.('(display-mode: standalone)').matches||Boolean((navigator as any).standalone));
 function meta():OfflineDbMeta|null{try{return JSON.parse(localStorage.getItem(META_KEY)||'null')}catch{return null}}
 function openDb():Promise<IDBDatabase>{return new Promise((res,rej)=>{const r=indexedDB.open(IDB_NAME,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(IDB_STORE))r.result.createObjectStore(IDB_STORE,{keyPath:'url'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function getShard(url:string):Promise<Shard|null>{const db=await openDb();return new Promise(res=>{const r=db.transaction(IDB_STORE,'readonly').objectStore(IDB_STORE).get(url);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
