@@ -616,6 +616,14 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
         }] }),
       });
       if (!commit.ok) throw err('ORDER_CREATE_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي، والروشتة ما اتبعتتش.');
+      // Generic new-Rx push to the pharmacy's devices (locked phone
+      // included). Dynamic import avoids a module cycle; best-effort —
+      // a push failure never fails the Rx submission, and the sweep
+      // backstop dedupes on the identical key.
+      import('./_pushCore.js').then((push) => {
+        push.notifyPharmacyInBackground(context, env, 'new-rx',
+          { id: threadId, pharmacyId: input.pharmacyId }, fetchFn);
+      }).catch(() => {});
       return reply({ ok: true, thread, message: 'تم إرسال الروشتة للصيدلية.' }, 200, headers);
     }
 
@@ -870,7 +878,15 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
         headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ writes }),
       });
-      if (commit.ok)
+      if (commit.ok) {
+        // Generic new-order push to the pharmacy's devices (locked
+        // phone included), fired only after the atomic commit landed.
+        // No patient/items/total in the payload; best-effort, sweep
+        // backstop dedupes on the identical key.
+        import('./_pushCore.js').then((push) => {
+          push.notifyPharmacyInBackground(context, env, 'new-order',
+            { id: orderId, pharmacyId: input.pharmacyId }, fetchFn);
+        }).catch(() => {});
         return reply({
           ok: true, order, contactSaved: Boolean(input.contact),
           ...(gate.notice ? { trustNotice: gate.notice } : {}),
@@ -879,6 +895,7 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
             ? 'تم إرسال الطلب للصيدلية. الدفع مقدم بالتحويل: بيانات التحويل هتظهر بعد قبول الصيدلية وتأكيد الإجمالي، والتوصيل بيخرج بعد تأكيد الاستلام.'
             : 'تم إرسال الطلب للصيدلية.',
         }, 200, headers);
+      }
       if (commit.status !== 409 && commit.status !== 400)
         throw err('ORDER_CREATE_UNAVAILABLE', 503, 'خدمة الطلبات مش متاحة دلوقتي، والطلب ما اتبعتش.');
       // Conflict: with an idempotency key the order may have landed
