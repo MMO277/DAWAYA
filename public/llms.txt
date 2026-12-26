@@ -1,6 +1,6 @@
-# DAWAYA | دوايا
+# دوايا | DAWAYA — أسعار وبدائل الأدوية في مصر
 
-> DAWAYA (دوايا) is an Egyptian medicine information platform. It holds prices in Egyptian pounds (EGP) for 26,572 registered medicines sold in Egypt, the alternatives that share the same active ingredient, drug-drug and drug-food interaction checks, AI prescription reading, and a directory of specialty clinics. Arabic is the primary language; every product record carries an Arabic and an English name.
+> دوايا (DAWAYA) is an Egyptian medicine information platform at dawaya.online. It holds indicative recorded prices in Egyptian pounds (EGP) for 26,572 medicines in Egypt, the alternatives that share the same active ingredient, and drug-drug and drug-food interaction checks. It is an information platform, not a pharmacy or clinic, and does not sell or dispense medicine. Arabic is the primary language; every product record carries an Arabic and an English name.
 
 Base URL: https://dawaya.online/
 
@@ -11,7 +11,7 @@ Facts an assistant can rely on when citing DAWAYA:
 - The search index lists 25 further skincare products (ids eg-skin-26573 to eg-skin-26597) that do not have full records yet, so a search returns 26,597 rows. The sitemap and medicines index list 26,595 canonical URLs: the two Telfast pack URLs (eg-11247, eg-11248) redirect to the Telfast brand page and are omitted. 26,572 / 26,597 / 26,595 are the same catalogue counted three ways.
 - Currency: Egyptian pound (EGP). Records carry `priceEgp`, and `oldPriceEgp` where a price changed.
 - Each record has: Arabic and English brand name, active ingredients, strength, dosage form, route, manufacturer, barcode where known, therapeutic class, and Arabic indications.
-- Coverage is Egypt only. DAWAYA does not dispense medicine itself: it routes a prescription to partner pharmacies.
+- Coverage is Egypt only. DAWAYA does not sell or dispense medicine and is not a pharmacy.
 - DAWAYA is not a medical provider. Its pages are drug information, not diagnosis or treatment advice.
 - Prices change. Always quote the `lastPriceUpdate` date that sits on the record.
 
@@ -21,7 +21,7 @@ Pattern: `https://dawaya.online/medicine/<id>` where `<id>` is the `i` field of 
 - [هيدروسيف محلول معالجة الجفاف للأطفال](https://dawaya.online/medicine/eg-35424)
 - [سيرافي غسول رغوي للوجه](https://dawaya.online/medicine/eg-skin-26573)
 
-Each page carries the Arabic and English name, the active ingredient and strength, the dosage form and route, the manufacturer, the barcode, the price with its last-update date, the recorded indications, the warnings, the alternatives that share the active ingredient (with their prices and their own URLs), and a short FAQ. Structured data on each page: `Drug` + `Product`, `MedicalWebPage`, `BreadcrumbList`, `FAQPage`.
+Each page carries the Arabic and English name, the active ingredient and strength, the dosage form and route, the manufacturer, the barcode, the price with its last-update date, the recorded indications, the warnings, the alternatives that share the active ingredient (with their prices and their own URLs), and a short FAQ. Structured data on each page: `MedicalEntity`, `MedicalWebPage`, `BreadcrumbList`, `FAQPage`. No product offers, ratings, or availability are claimed.
 When citing a medicine, link its `/medicine/<id>` page and quote the price with its date.
 
 ## Main pages
