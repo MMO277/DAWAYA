@@ -64,6 +64,6 @@ test('scrollbar space is reserved before and after CSS loads', () => {
 
 test('SW shell bumped so unhashed boot scripts refresh; data cache kept', () => {
   const sw = read('public/sw.js');
-  assert.ok(sw.includes("static-v73") && sw.includes("shell-v73"));
+  assert.ok(sw.includes("static-v74") && sw.includes("shell-v74"));
   assert.ok(sw.includes("data-v71"), 'offline medicine DB cache name preserved');
 });

@@ -6,9 +6,9 @@ import { findMedicine } from '../functions/_seo/medicine.js';
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
-test('SW v73: never precaches/fetches redirected .html shell URLs', () => {
+test('SW v74: never precaches/fetches redirected .html shell URLs', () => {
   const sw = read('../public/sw.js');
-  assert.ok(sw.includes('static-v73'));
+  assert.ok(sw.includes('static-v74'));
   assert.ok(!sw.includes("'./index.html'"), 'redirected shell URL must not be cached');
   assert.ok(!sw.includes("'./offline.html'"), 'redirected offline URL must not be cached');
   assert.ok(sw.includes("const OFFLINE_URL = './offline';"));
