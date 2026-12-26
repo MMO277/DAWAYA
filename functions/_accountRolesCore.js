@@ -9,7 +9,7 @@
  *   POST /api/admin/account-roles { action: 'remove', code }
  *   POST /api/admin/account-roles { action: 'legacy-set-active'|'legacy-remove', email, active? }
  *
- * The short code (DW-123456) is a lookup identifier only. It is not a
+ * The short code (DW-ABCDE-FGHJK; legacy DW-123456 still accepted) is a lookup identifier only. It is not a
  * password and grants nothing by itself. The real uid never leaves the
  * server in these responses: accountCodes/{code} and
  * accountCodeByUid/{uid} are server-only collections, role changes are
@@ -34,15 +34,32 @@ export const ASSIGNABLE_ROLES = [
 const PHARMACY_ROLES = new Set([
   'pharmacy_owner', 'pharmacy_manager', 'pharmacist', 'employee', 'courier',
 ]);
-const CODE_RE = /^DW-\d{6}$/;
+const LEGACY_CODE_RE = /^DW-\d{6}$/;
+// Crockford-style alphabet: 32 unambiguous symbols, 10 symbols =
+// 32^10 = 1,125,899,906,842,624 possible codes. That keeps random
+// allocation collision-free in practice far beyond millions of users,
+// while the grouped form stays copyable. Legacy six-digit codes remain
+// valid lookup keys; only newly allocated codes use the expanded form.
+export const ACCOUNT_CODE_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+export const ACCOUNT_CODE_CAPACITY = 32 ** 10;
+const EXPANDED_CODE_RE = new RegExp(`^DW-[${ACCOUNT_CODE_ALPHABET}]{5}-[${ACCOUNT_CODE_ALPHABET}]{5}$`);
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,119}$/;
 
 export function normalizeAccountCode(raw) {
   const text = String(raw || '')
     .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
-    .trim().toUpperCase().replace(/\s+/g, '');
-  const code = /^\d{6}$/.test(text) ? `DW-${text}` : text;
-  return CODE_RE.test(code) ? code : '';
+    .trim().toUpperCase().replace(/[\s_-]+/g, '');
+  if (/^\d{6}$/.test(text)) return `DW-${text}`;
+  if (/^DW\d{6}$/.test(text)) return `DW-${text.slice(2)}`;
+  const body = (text.startsWith('DW') ? text.slice(2) : text)
+    .replace(/O/g, '0').replace(/[IL]/g, '1');
+  if (!new RegExp(`^[${ACCOUNT_CODE_ALPHABET}]{10}$`).test(body)) return '';
+  const code = `DW-${body.slice(0, 5)}-${body.slice(5)}`;
+  return EXPANDED_CODE_RE.test(code) ? code : '';
+}
+
+export function isLegacyAccountCode(code) {
+  return LEGACY_CODE_RE.test(String(code || ''));
 }
 
 function strictBody(body, allowed) {
@@ -94,19 +111,25 @@ export function validateAdminAccountRolesBody(body) {
   if (!isMap(body)) throw err('INVALID_INPUT', 400, 'طلب غير صالح.');
   const action = String(body.action || '');
   if (action === 'list') {
-    strictBody(body, ['action']);
-    return { action };
+    strictBody(body, ['action', 'limit', 'cursor']);
+    const limit = body.limit === undefined ? 100 : Number(body.limit);
+    if (!Number.isInteger(limit) || limit < 1 || limit > 200)
+      throw err('INVALID_INPUT', 400, 'عدد الحسابات في الصفحة من 1 إلى 200.');
+    const cursor = String(body.cursor || '').trim();
+    if (cursor.length > 512)
+      throw err('INVALID_INPUT', 400, 'مؤشر الصفحة غير صالح.');
+    return { action, limit, cursor };
   }
   if (action === 'lookup' || action === 'remove') {
     strictBody(body, ['action', 'code']);
     const code = normalizeAccountCode(body.code);
-    if (!code) throw err('CODE_INVALID', 400, 'اكتب كود دوايا بصيغة DW-123456.');
+    if (!code) throw err('CODE_INVALID', 400, 'اكتب كود دوايا بصيغة DW-ABCDE-FGHJK.');
     return { action, code };
   }
   if (action === 'set-active') {
     strictBody(body, ['action', 'code', 'active']);
     const code = normalizeAccountCode(body.code);
-    if (!code) throw err('CODE_INVALID', 400, 'اكتب كود دوايا بصيغة DW-123456.');
+    if (!code) throw err('CODE_INVALID', 400, 'اكتب كود دوايا بصيغة DW-ABCDE-FGHJK.');
     if (typeof body.active !== 'boolean')
       throw err('INVALID_INPUT', 400, 'حدد تفعيل الدور أو إيقافه.');
     return { action, code, active: body.active };
@@ -128,7 +151,7 @@ export function validateAdminAccountRolesBody(body) {
     'confirm', 'confirmTransfer',
   ]);
   const code = normalizeAccountCode(body.code);
-  if (!code) throw err('CODE_INVALID', 400, 'اكتب كود دوايا بصيغة DW-123456.');
+  if (!code) throw err('CODE_INVALID', 400, 'اكتب كود دوايا بصيغة DW-ABCDE-FGHJK.');
   const role = String(body.role || '').trim();
   if (!ASSIGNABLE_ROLES.includes(role))
     throw err('ROLE_INVALID', 400, 'الدور المختار غير متاح للتعيين من هنا.');
@@ -189,10 +212,15 @@ export function validateAdminAccountRolesBody(body) {
 }
 
 export function generateAccountCode(randomValues = null) {
-  const values = new Uint32Array(1);
+  // One random byte per symbol. 256 is divisible by 32, so masking the
+  // low five bits is exactly uniform (no modulo bias).
+  const values = new Uint8Array(10);
   if (randomValues) randomValues(values);
   else crypto.getRandomValues(values);
-  return `DW-${String(values[0] % 1000000).padStart(6, '0')}`;
+  const body = [...values]
+    .map((value) => ACCOUNT_CODE_ALPHABET[value & 31])
+    .join('');
+  return `DW-${body.slice(0, 5)}-${body.slice(5)}`;
 }
 
 function randomId(prefix) {
@@ -277,6 +305,75 @@ async function authedContext(context, fetchFn = fetch, rateKey, rateLimit) {
     const data = await resp.json();
     return Array.isArray(data.documents) ? data.documents : [];
   };
+  const fsListPage = async (collection, pageSize = 100, pageToken = '') => {
+    const accessToken = await accessTokenP;
+    const params = new URLSearchParams({
+      pageSize: String(Math.min(Math.max(pageSize, 1), 1000)),
+    });
+    if (pageToken) params.set('pageToken', pageToken);
+    const resp = await fetchFn(`${base}/${collection}?${params}`, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+    if (!resp.ok) {
+      console.error('account-roles fsListPage upstream', resp.status);
+      throw err(`ACCOUNT_ROLES_UNAVAILABLE_${resp.status}`, 503, 'خدمة الحسابات والأدوار مش متاحة دلوقتي.');
+    }
+    const data = await resp.json();
+    return {
+      documents: Array.isArray(data.documents) ? data.documents : [],
+      nextPageToken: String(data.nextPageToken || ''),
+    };
+  };
+  const fsBatchGet = async (paths) => {
+    const unique = [...new Set(paths.filter(Boolean))];
+    if (!unique.length) return new Map();
+    const accessToken = await accessTokenP;
+    const resp = await fetchFn(`${base}:batchGet`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ documents: unique.map((path) => docName(path)) }),
+    });
+    if (!resp.ok) {
+      console.error('account-roles fsBatchGet upstream', resp.status);
+      throw err(`ACCOUNT_ROLES_UNAVAILABLE_${resp.status}`, 503, 'خدمة الحسابات والأدوار مش متاحة دلوقتي.');
+    }
+    const rows = await resp.json();
+    const found = new Map();
+    for (const row of Array.isArray(rows) ? rows : []) {
+      if (!row?.found?.name) continue;
+      const path = decodeURIComponent(row.found.name.split('/documents/')[1] || '');
+      if (path) found.set(path, row.found);
+    }
+    return found;
+  };
+  const fsQueryLatest = async (collection, field, limit = 50) => {
+    const accessToken = await accessTokenP;
+    const resp = await fetchFn(`${base}:runQuery`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: collection }],
+          orderBy: [{ field: { fieldPath: field }, direction: 'DESCENDING' }],
+          limit: Math.min(Math.max(limit, 1), 200),
+        },
+      }),
+    });
+    if (!resp.ok) {
+      console.error('account-roles fsQueryLatest upstream', resp.status);
+      throw err(`ACCOUNT_ROLES_UNAVAILABLE_${resp.status}`, 503, 'خدمة الحسابات والأدوار مش متاحة دلوقتي.');
+    }
+    const rows = await resp.json();
+    return (Array.isArray(rows) ? rows : [])
+      .map((row) => row.document)
+      .filter(Boolean);
+  };
   const fsQueryEquals = async (collection, field, value, limit = 20) => {
     const accessToken = await accessTokenP;
     const resp = await fetchFn(`${base}:runQuery`, {
@@ -321,7 +418,8 @@ async function authedContext(context, fetchFn = fetch, rateKey, rateLimit) {
     });
   };
   return {
-    projectId, body, claims, revokedP, fsGet, fsList, fsQueryEquals,
+    projectId, body, claims, revokedP, fsGet, fsList, fsListPage, fsBatchGet,
+    fsQueryEquals, fsQueryLatest,
     commit, docName,
   };
 }
@@ -537,23 +635,47 @@ async function handleOwnCode(context, fetchFn = fetch) {
   }
 }
 
-async function listAccounts(ctx) {
-  const [
-    profileDocs, roleDocs, staffDocs, codeDocs,
-    pharmacyDocs, warehouseDocs, partnerDocs, auditDocs,
-  ] = await Promise.all([
-    ctx.fsList('customerProfiles', 500),
-    ctx.fsList('roles', 500),
-    ctx.fsList('commerceStaffRoles', 500),
-    ctx.fsList('accountCodeByUid', 1000),
-    ctx.fsList('commercePharmacies', 500),
-    ctx.fsList('commerceWarehouses', 200),
-    ctx.fsList('partners', 500),
-    ctx.fsList('accountRoleAuditLogs', 200),
+async function listAccounts(ctx, input = {}) {
+  const limit = Math.min(Math.max(Number(input.limit) || 100, 1), 200);
+  const cursor = String(input.cursor || '');
+  const firstPage = !cursor;
+
+  // Scale contract: one bounded page of the code index, then batch reads
+  // for exactly that page. Never scan profiles/roles/staff collections,
+  // and never backfill/write from a list request. Accounts receive codes
+  // on their own first authenticated open; exact-code lookup remains O(1).
+  const [codePage, pharmacyPage, warehousePage, partnerPage, auditDocs] =
+    await Promise.all([
+      ctx.fsListPage('accountCodeByUid', limit, cursor),
+      firstPage ? ctx.fsListPage('commercePharmacies', 200) : null,
+      firstPage ? ctx.fsListPage('commerceWarehouses', 200) : null,
+      firstPage ? ctx.fsListPage('partners', 200) : null,
+      firstPage ? ctx.fsQueryLatest('accountRoleAuditLogs', 'createdAt', 50) : [],
+    ]);
+
+  const rows = [];
+  for (const raw of codePage.documents) {
+    const uid = docId(raw);
+    const code = normalizeAccountCode(docData(raw)?.code);
+    if (uid && code) rows.push({ uid, code });
+  }
+  const [profileByPath, roleByPath] = await Promise.all([
+    ctx.fsBatchGet(rows.map(({ uid }) => `customerProfiles/${encodeURIComponent(uid)}`)),
+    ctx.fsBatchGet(rows.map(({ uid }) => `roles/${encodeURIComponent(uid)}`)),
   ]);
+  for (const row of rows) {
+    row.profile = docData(profileByPath.get(
+      `customerProfiles/${encodeURIComponent(row.uid)}`)) || {};
+    row.roleDoc = docData(roleByPath.get(
+      `roles/${encodeURIComponent(row.uid)}`)) || null;
+    row.email = cleanEmail(row.profile.email || row.roleDoc?.email);
+  }
+  const staffByPath = await ctx.fsBatchGet(rows
+    .filter((row) => row.email)
+    .map((row) => `commerceStaffRoles/${encodeURIComponent(row.email)}`));
 
   const pharmacies = new Map();
-  for (const raw of pharmacyDocs) {
+  for (const raw of pharmacyPage?.documents || []) {
     const d = docData(raw) || {};
     const id = String(d.id || docId(raw));
     if (id) pharmacies.set(id, {
@@ -565,7 +687,7 @@ async function listAccounts(ctx) {
       operatingStatus: String(d.operatingStatus || ''),
     });
   }
-  for (const raw of partnerDocs) {
+  for (const raw of partnerPage?.documents || []) {
     const d = docData(raw) || {};
     const id = docId(raw);
     if (!id || pharmacies.has(id)) continue;
@@ -579,7 +701,7 @@ async function listAccounts(ctx) {
     });
   }
   const warehouses = new Map();
-  for (const raw of warehouseDocs) {
+  for (const raw of warehousePage?.documents || []) {
     const d = docData(raw) || {};
     const id = String(d.id || docId(raw));
     if (id) warehouses.set(id, {
@@ -590,91 +712,24 @@ async function listAccounts(ctx) {
     });
   }
 
-  const codesByUid = new Map();
-  for (const raw of codeDocs) {
-    const uid = docId(raw);
-    const code = normalizeAccountCode(docData(raw)?.code);
-    if (uid && code) codesByUid.set(uid, code);
-  }
-
-  const accounts = new Map();
-  const ensureRow = (uid) => {
-    if (!accounts.has(uid)) accounts.set(uid, { uid, profile: {}, roleDoc: null });
-    return accounts.get(uid);
-  };
-  for (const raw of profileDocs) {
-    const uid = docId(raw);
-    if (uid) ensureRow(uid).profile = docData(raw) || {};
-  }
-  for (const raw of roleDocs) {
-    const uid = docId(raw);
-    if (uid) ensureRow(uid).roleDoc = docData(raw) || {};
-  }
-
-  // Backfill short codes for known accounts in bounded batches. The
-  // code index is the authority; a forged profile/role field is ignored.
-  let pendingBackfill = 0;
-  let backfilled = 0;
-  for (const row of accounts.values()) {
-    if (codesByUid.has(row.uid)) continue;
-    if (backfilled >= 200) { pendingBackfill += 1; continue; }
-    try {
-      const code = await ensureAccountCode(ctx, row.uid, {
-        email: row.profile.email || row.roleDoc?.email,
-        displayName: row.profile.displayName || row.roleDoc?.displayName,
-        photoURL: row.profile.photoURL,
-      });
-      codesByUid.set(row.uid, code);
-      backfilled += 1;
-    } catch {
-      pendingBackfill += 1;
-    }
-  }
-
-  const staffByEmail = new Map();
-  for (const raw of staffDocs) {
-    const email = cleanEmail(docId(raw));
-    if (email) staffByEmail.set(email, docData(raw) || {});
-  }
-  const matchedStaffEmails = new Set();
-  const summaries = [];
-  for (const row of accounts.values()) {
-    const email = cleanEmail(row.profile.email || row.roleDoc?.email);
-    const staffDoc = email ? staffByEmail.get(email) : null;
-    if (email && staffDoc) matchedStaffEmails.add(email);
+  const summaries = rows.map((row) => {
+    const staffDoc = row.email
+      ? docData(staffByPath.get(
+        `commerceStaffRoles/${encodeURIComponent(row.email)}`)) || null
+      : null;
     const eff = effectiveRole(row.roleDoc, staffDoc);
-    summaries.push(accountSummary({
-      code: codesByUid.get(row.uid) || '',
+    return accountSummary({
+      code: row.code,
       profile: row.profile,
       roleDoc: row.roleDoc,
       staffDoc,
       pharmacyName: pharmacies.get(eff.pharmacyId)?.name || '',
       warehouseName: warehouses.get(eff.warehouseId)?.name || '',
-    }));
-  }
-  for (const [email, staffDoc] of staffByEmail.entries()) {
-    if (matchedStaffEmails.has(email)) continue;
-    const eff = effectiveRole(null, staffDoc);
-    summaries.push({
-      ...accountSummary({
-        code: '',
-        profile: {},
-        roleDoc: null,
-        staffDoc,
-        pharmacyName: pharmacies.get(eff.pharmacyId)?.name || '',
-        warehouseName: warehouses.get(eff.warehouseId)?.name || '',
-      }),
-      email,
-      legacyBinding: true,
     });
-  }
+  });
 
-  summaries.sort((a, b) =>
-    String(a.name || a.email || a.code).localeCompare(String(b.name || b.email || b.code), 'ar'));
   const audit = auditDocs
     .map((raw) => docData(raw) || {})
-    .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
-    .slice(0, 50)
     .map((d) => ({
       action: String(d.action || ''),
       actorCode: String(d.actorCode || ''),
@@ -689,10 +744,16 @@ async function listAccounts(ctx) {
 
   return {
     accounts: summaries,
+    accountsNextCursor: codePage.nextPageToken || '',
+    hasMoreAccounts: Boolean(codePage.nextPageToken),
     pharmacies: [...pharmacies.values()].sort((a, b) => a.name.localeCompare(b.name, 'ar')),
+    pharmaciesTruncated: Boolean(
+      pharmacyPage?.nextPageToken || partnerPage?.nextPageToken),
     warehouses: [...warehouses.values()].sort((a, b) => a.name.localeCompare(b.name, 'ar')),
+    warehousesTruncated: Boolean(warehousePage?.nextPageToken),
     audit,
-    pendingBackfill,
+    // Compatibility: list no longer performs sequential backfill writes.
+    pendingBackfill: 0,
   };
 }
 
@@ -1156,7 +1217,7 @@ async function handleAdmin(context, fetchFn = fetch) {
     if (input.action === 'lookup') enforceRateLimit(`account-code-lookup:${ctx.claims.uid}`, 20);
     const actor = await requireAdmin(ctx);
     let result;
-    if (input.action === 'list') result = await listAccounts(ctx);
+    if (input.action === 'list') result = await listAccounts(ctx, input);
     else if (input.action === 'lookup') {
       result = { account: (await loadAccountByCode(ctx, input.code)).summary };
     } else if (input.action === 'assign') result = await assignRole(ctx, actor, input);

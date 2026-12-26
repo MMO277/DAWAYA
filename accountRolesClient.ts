@@ -64,8 +64,12 @@ export interface RoleAuditEntry {
 
 export interface AccountRolesList {
   accounts: AccountRoleSummary[];
+  accountsNextCursor: string;
+  hasMoreAccounts: boolean;
   pharmacies: PharmacyOption[];
+  pharmaciesTruncated: boolean;
   warehouses: WarehouseOption[];
+  warehousesTruncated: boolean;
   audit: RoleAuditEntry[];
   pendingBackfill: number;
 }

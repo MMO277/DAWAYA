@@ -49,6 +49,7 @@ function scopeLabel(account: AccountRoleSummary): string {
 export default function AccountRolesAdmin({ dark = false }: { dark?: boolean }) {
   const [data, setData] = useState<AccountRolesList | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -112,6 +113,36 @@ export default function AccountRolesAdmin({ dark = false }: { dark?: boolean }) 
   }, []);
 
   useEffect(() => { void load(); }, [load]);
+
+  // Accounts arrive in bounded server pages (millions-safe); append the
+  // next page in place, keeping the same list and filters.
+  const loadMore = async () => {
+    if (!data?.hasMoreAccounts || !data.accountsNextCursor || loadingMore) return;
+    setLoadingMore(true);
+    setError('');
+    try {
+      const page = await adminAccountRoles<AccountRolesList>({
+        action: 'list', limit: 100, cursor: data.accountsNextCursor,
+      });
+      setData((current) => {
+        if (!current) return page;
+        const seen = new Set(current.accounts.map((a) => a.code || a.email));
+        return {
+          ...current,
+          accounts: [
+            ...current.accounts,
+            ...page.accounts.filter((a) => !seen.has(a.code || a.email)),
+          ],
+          accountsNextCursor: page.accountsNextCursor,
+          hasMoreAccounts: page.hasMoreAccounts,
+        };
+      });
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'تعذر تحميل المزيد من الحسابات.');
+    } finally {
+      setLoadingMore(false);
+    }
+  };
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -277,7 +308,7 @@ export default function AccountRolesAdmin({ dark = false }: { dark?: boolean }) 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(210px,1fr))', gap: 10 }}>
           <input
             dir="ltr" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())}
-            placeholder="DW-123456" style={{ ...inputStyle, textAlign: 'center', letterSpacing: 1 }}
+            placeholder="DW-ABCDE-FGHJK" style={{ ...inputStyle, textAlign: 'center', letterSpacing: 1 }}
           />
           <button type="button" disabled={busy || !code.trim()} onClick={() => void lookup()} style={buttonStyle}>
             بحث عن صاحب الكود
@@ -483,6 +514,13 @@ export default function AccountRolesAdmin({ dark = false }: { dark?: boolean }) 
               ))}
             </div>
           )}
+
+        {Boolean(data?.hasMoreAccounts) && (
+          <button type="button" disabled={loadingMore} onClick={() => void loadMore()}
+            style={{ ...ghostStyle, width: '100%' }}>
+            {loadingMore ? 'بنحمّل...' : 'تحميل المزيد من الحسابات'}
+          </button>
+        )}
       </section>
 
       {Boolean(data?.audit?.length) && (
