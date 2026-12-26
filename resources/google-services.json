@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "587128607410",
+    "project_id": "dawaya-343f8",
+    "storage_bucket": "dawaya-343f8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:587128607410:android:b8efbfe887737c43c9efab",
+        "android_client_info": {
+          "package_name": "com.dawaya.health"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "587128607410-0hkhsnojcibsicvnpi79mk66251s39aj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dawaya.health",
+            "certificate_hash": "058fca483cff28a9b6286b95ccd1328f7dcc825f"
+          }
+        },
+        {
+          "client_id": "587128607410-fptabf0r8k5q0acu0lfgu4un595i1fjs.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dawaya.health",
+            "certificate_hash": "594a84af00e97d6da8a9d1fa990ea7d195c8ba18"
+          }
+        },
+        {
+          "client_id": "587128607410-u13fth2scjgs4tbce5eh03ehm72g71n7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDA2ZkwLktH-b93P6UVSC3jQtOeVq3mF6Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "587128607410-u13fth2scjgs4tbce5eh03ehm72g71n7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
