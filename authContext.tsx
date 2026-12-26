@@ -432,6 +432,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 } catch {}
               }
               setUser(currentUser);
+              // Push: register this device's FCM token for order/chat
+              // alerts (locked-phone notifications). Lazy + fire-and-forget;
+              // never blocks sign-in and adds no UI.
+              void import('./pushRegistration')
+                .then((m) => m.registerPushForUser(currentUser as never))
+                .catch(() => {});
               setGuestModeActive(false);
               setIsGuest(false);
               setModalOpen(false);

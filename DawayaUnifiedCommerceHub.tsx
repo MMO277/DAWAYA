@@ -789,6 +789,10 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  : o
  ),
  }));
+ // Push the pharmacy side (server derives recipient/copy; no content).
+ void import('./pushRegistration')
+   .then((m) => m.notifyChatPush(user as never, 'chat', ord.id))
+   .catch(() => {});
  return true;
  };
  const sendRxThreadMessage = (
@@ -821,6 +825,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  : t
  ),
  }));
+ void import('./pushRegistration')
+   .then((m) => m.notifyChatPush(user as never, 'rx-chat', thread.id))
+   .catch(() => {});
  return true;
  };
 
