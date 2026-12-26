@@ -17,9 +17,17 @@ on:
       - '*.png'
       - '*.svg'
       - 'package.json'
+      - '**/*.tsx'
+      - '**/*.ts'
+      - '**/*.css'
+      - 'scripts/**'
 
 permissions:
   contents: write
+
+concurrency:
+  group: build-android-apk
+  cancel-in-progress: true
 
 jobs:
   build-android-apk:
@@ -1323,8 +1331,8 @@ jobs:
               # IMPORTANT: Replace "release {" inside buildTypes FIRST before inserting signingConfigs!
               g = g.replace("release {", "release {\n            signingConfig signingConfigs.release", 1)
               g = g.replace("buildTypes {", signing_block + "\n    buildTypes {", 1)
-          g = re.sub(r"versionCode\s+\d+", "versionCode 30302", g)
-          g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.3.2"', g)
+          g = re.sub(r"versionCode\s+\d+", "versionCode 30303", g)
+          g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.3.3"', g)
           with open(p, "w", encoding="utf-8") as f:
               f.write(g)
           PYGRADLE
@@ -1347,10 +1355,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view v3.3.2 --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload v3.3.2 DAWAYA.apk Antibiotic-Awareness.apk --repo "${{ github.repository }}" --clobber
+          if gh release view v3.3.3 --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload v3.3.3 DAWAYA.apk Antibiotic-Awareness.apk --repo "${{ github.repository }}" --clobber
+            gh release edit v3.3.3 --repo "${{ github.repository }}" --latest
           else
-            gh release create v3.3.2 DAWAYA.apk Antibiotic-Awareness.apk \
+            gh release create v3.3.3 DAWAYA.apk Antibiotic-Awareness.apk \
               --repo "${{ github.repository }}" \
               --target "${{ github.sha }}" \
               --title "تطبيق دوايا | DAWAYA الرسمي للأندرويد (Official Android APK)" \
