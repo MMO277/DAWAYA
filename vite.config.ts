@@ -7,7 +7,7 @@ import { BUILD_MARKER } from './buildMarker';
 
 // Set to true whenever you want the next deployed update to be MANDATORY (إجباري) for all users
 const IS_MANDATORY_UPDATE = false;
-const APP_VERSION = '3.3.2';
+const APP_VERSION = '3.3.3';
 
 /**
  * Generates both:
