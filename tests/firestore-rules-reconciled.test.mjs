@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertFails, assertSucceeds }
   from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, writeBatch, serverTimestamp, deleteField, runTransaction }
+import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where, writeBatch, serverTimestamp, deleteField, runTransaction }
   from 'firebase/firestore';
 
 const testEnv = await initializeTestEnvironment({
@@ -733,6 +733,23 @@ await no(updateDoc(doc(staffA, 'commerceOrders/o-prepay'), { status: 'delivered'
 await no(updateDoc(doc(courier, 'commerceOrders/o-prepay'), { status: 'picked_up' }));
 await no(updateDoc(doc(admin, 'commerceOrders/o-prepay'), { status: 'picked_up' }));
 await ok(updateDoc(doc(staffA, 'commerceOrders/o-prepay-paid'), { status: 'picked_up' }));
+
+// Promo codes (2026-12-26): no enumeration. A customer may get only the
+// single code they typed; listing is admin or own-scope owner/manager.
+await testEnv.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  await setDoc(doc(db, 'commercePromos/SAVE10'),
+    { code: 'SAVE10', scope: 'pharm-a', ownerLabel: 'A', discountPct: 10, maxUsesPerUser: 1, usedCount: 0, active: true });
+  await setDoc(doc(db, 'commercePromos/ALL5'),
+    { code: 'ALL5', scope: 'all', ownerLabel: 'admin', discountPct: 5, maxUsesPerUser: 1, usedCount: 0, active: true });
+});
+await ok(getDoc(doc(patientA, 'commercePromos/SAVE10'))); // typed code preview
+await no(getDoc(doc(anon, 'commercePromos/SAVE10')));
+await no(getDocs(collection(patientA, 'commercePromos'))); // no enumeration
+await no(getDocs(collection(staffA, 'commercePromos')));
+await no(getDocs(query(collection(managerA, 'commercePromos'), where('scope', '==', 'pharm-b'))));
+await ok(getDocs(query(collection(managerA, 'commercePromos'), where('scope', '==', 'pharm-a'))));
+await ok(getDocs(collection(admin, 'commercePromos')));
 
 console.log(`All ${n} adversarial rules assertions passed.`);
 await testEnv.cleanup();

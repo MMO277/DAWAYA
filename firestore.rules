@@ -1989,7 +1989,16 @@ service cloud.firestore {
     }
 
     match /commercePromos/{code} {
-      allow read: if isSignedIn();
+      // No enumeration (2026-12-26): a signed-in customer may fetch only
+      // the single code they typed (doc id = code); listing every code is
+      // admin-only, or the owning pharmacy's owner/manager with a query
+      // constrained to their own scope. The trusted order endpoint still
+      // re-validates scope/active/discount server-side at order time.
+      allow get: if isSignedIn();
+      allow list: if isAdmin()
+        || (resource.data.scope is string
+            && resource.data.scope != 'all'
+            && isPharmacyManagerOrOwnerStrict(resource.data.scope));
       // Batch D: a pharmacy's codes are owner/manager only
       // (manageDiscounts); pharmacist/employee/courier/platform-admin
       // cannot create, edit or delete them. Platform-wide scope 'all'

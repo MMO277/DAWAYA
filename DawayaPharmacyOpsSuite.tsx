@@ -34,6 +34,7 @@ import {
  summarizeOrderLines,
  subscribePharmacyPrivate,
  confirmPaymentReceipt,
+ pullPromoCodesForPharmacy,
 } from './dawayaCommerceStore';
 import PharmacyPaymentSettings from './PharmacyPaymentSettings';
 import { PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, orderPaymentOf } from './paymentMethods';
@@ -55,6 +56,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  usePharmacyStockCatchUp(activePhId);
  // Cost prices, courier phones and the ledger live in the pharmacy's private document.
  useEffect(() => subscribePharmacyPrivate(activePhId), [activePhId]);
+ useEffect(() => { if (activePhId) void pullPromoCodesForPharmacy(activePhId); }, [activePhId]);
  const ph = useMemo(() => {
  const direct = state.pharmacies.find((p) => p.id === activePhId);
  if (direct) return direct;
