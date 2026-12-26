@@ -15,11 +15,16 @@ test('existing image coverage is never blanked or reduced', () => {
 
 test('verified exact-variant replacements are applied', () => {
   const entries = Object.entries(verified.replacements);
-  assert.equal(entries.length, 40);
+  assert.equal(entries.length, 150);
   for (const [id, url] of entries) assert.equal(store.byId[id], url, id);
   // Panadol variants no longer all share the Extra box.
   const panadol = ['eg-5671','eg-9562','eg-9564','eg-9566','eg-24478','eg-24479','eg-24481','eg-24482','eg-24483'];
   assert.equal(new Set(panadol.map((id) => store.byId[id])).size, panadol.length);
+  // Batch 2 (2026-12-26): Beesline/Avène/Limitless verified variants each
+  // carry their own box; unverified variants keep their existing image.
+  const batch2 = ["eg-10787", "eg-1153", "eg-1154", "eg-13174", "eg-13318", "eg-13604", "eg-13722", "eg-14672", "eg-14673", "eg-14675", "eg-14677", "eg-14678", "eg-14679", "eg-14681", "eg-14682", "eg-14683", "eg-14686", "eg-14688", "eg-14689", "eg-14692", "eg-14695", "eg-14698", "eg-14699", "eg-14700", "eg-14701", "eg-14702", "eg-14703", "eg-14704", "eg-14706", "eg-14707", "eg-14708", "eg-14709", "eg-14710", "eg-14711", "eg-14714", "eg-14715", "eg-14716", "eg-14717", "eg-14718", "eg-14719", "eg-14721", "eg-14722", "eg-14725", "eg-14726", "eg-14728", "eg-14985", "eg-14986", "eg-14987", "eg-14988", "eg-14989", "eg-14992", "eg-14993", "eg-14994", "eg-14995", "eg-14996", "eg-14998", "eg-14999", "eg-15000", "eg-15001", "eg-15002", "eg-15003", "eg-15004", "eg-15005", "eg-15006", "eg-15007", "eg-15008", "eg-15009", "eg-15011", "eg-15012", "eg-15018", "eg-15019", "eg-15020", "eg-15021", "eg-15022", "eg-15023", "eg-15024", "eg-15026", "eg-15027", "eg-15028", "eg-15029", "eg-15030", "eg-15032", "eg-15033", "eg-15034", "eg-15036", "eg-15037", "eg-15038", "eg-15039", "eg-15631", "eg-1735", "eg-20226", "eg-21834", "eg-21835", "eg-25613", "eg-32464", "eg-32516", "eg-3700", "eg-38", "eg-4203", "eg-5312", "eg-5325", "eg-5329", "eg-5331", "eg-5333", "eg-6773", "eg-7339", "eg-8", "eg-8650", "eg-9587", "eg-skin-26595"];
+  assert.equal(batch2.length, 110);
+  assert.equal(new Set(batch2.map((id) => store.byId[id])).size, batch2.length);
 });
 
 test('collector searches the full variant and rejects shared boxes', () => {
