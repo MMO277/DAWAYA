@@ -1458,7 +1458,9 @@ export async function verifyIdToken(idToken, projectId, fetchFn = fetch, nowSec 
     return ok ? { uid: payload.sub, authTime: Number(payload.auth_time || 0),
       email: typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '',
       emailVerified: payload.email_verified === true,
-      phoneNumber: typeof payload.phone_number === 'string' ? payload.phone_number : '' } : null;
+      phoneNumber: typeof payload.phone_number === 'string' ? payload.phone_number : '',
+      name: typeof payload.name === 'string' ? payload.name.slice(0, 120) : '',
+      picture: typeof payload.picture === 'string' ? payload.picture.slice(0, 500) : '' } : null;
   } catch { return null; }
 }
 export async function checkNotRevoked(idToken, claims, env, fetchFn) {

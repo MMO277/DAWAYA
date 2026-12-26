@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 import SmartChoiceSelect from './SmartChoiceSelect';
 import { UnslopIcon } from './UnslopIcons';
 import { DawayaFeatureFlags, splitOrdersByArchive, useDawayaCommerce } from './dawayaCommerceStore';
+import AccountRolesAdmin from './AccountRolesAdmin';
+import { SHORT_ID_ROLES_ENABLED } from './accountRolesClient';
 
 const MASTER_SWITCHES: Array<{ key: keyof DawayaFeatureFlags; title: string; desc: string }> = [
   { key: 'unifiedPharmacyPrices', title: 'سعر موحّد لكل الصيدليات', desc: 'سعر الموسوعة لكل العملاء. تعديل الأسعار من الصيدلية مقفول وسعر البيع في الشيت بيتجاهل. أسعار كل صيدلية محفوظة وترجع لما تقفل السويتش.'},
@@ -71,7 +73,7 @@ export default function DawayaAdminControlCenter() {
             [
               { id: 'switches', label: 'مفاتيح الميزات (9)'},
               { id: 'sales', label: 'البيع والشراء'},
-              { id: 'roles', label: 'ربط صلاحيات الصيدليات'},
+              { id: 'roles', label: SHORT_ID_ROLES_ENABLED ? 'الحسابات والأدوار بالكود' : 'ربط صلاحيات الصيدليات'},
               { id: 'promos', label: 'أكواد الأدمن العامة'},
             ] as Array<{ id: typeof subTab; label: string }>
           ).map((t) => (
@@ -187,7 +189,9 @@ export default function DawayaAdminControlCenter() {
         </div>
       )}
 
-      {subTab === 'roles'&& (
+      {subTab === 'roles'&& SHORT_ID_ROLES_ENABLED && <AccountRolesAdmin dark />}
+
+      {subTab === 'roles'&& !SHORT_ID_ROLES_ENABLED && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px'}}>
           <div style={{ background: '#0F172A', border: '1px solid #1E293B', borderRadius: '16px', padding: '16px', display: 'grid', gap: '10px'}}>
             <strong style={{ color: '#CFD29D', fontSize: '0.88rem'}}>إعطاء رول «صاحب صيدلية» معزول بصيدليته فقط</strong>

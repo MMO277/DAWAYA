@@ -21,6 +21,11 @@ import {
  useDawayaCommerce,
 } from './dawayaCommerceStore';
 import { UnslopIcon } from './UnslopIcons';
+import {
+ AccountRoleSummary,
+ SHORT_ID_ROLES_ENABLED,
+ fetchOwnAccountCode,
+} from './accountRolesClient';
 
 const ROLE_LABELS_AR: Record<string, string> = {
  owner: 'مالك المنصة',
@@ -29,6 +34,9 @@ const ROLE_LABELS_AR: Record<string, string> = {
  pharmacy_owner: 'صاحب صيدلية معتمد',
  pharmacist: 'صيدلي معتمد',
  warehouse_owner: 'صاحب مخزن أدوية',
+ pharmacy_manager: 'مدير صيدلية',
+ employee: 'موظف صيدلية',
+ customer: 'مريض / عميل',
  courier: 'مندوب توصيل',
  user: 'مستخدم موثّق',
 };
@@ -56,6 +64,10 @@ export default function AccountPage() {
  const [deleteConfirm, setDeleteConfirm] = useState('');
  const [deletePassword, setDeletePassword] = useState('');
  const [dataMessage, setDataMessage] = useState('');
+ const [accountCode, setAccountCode] = useState<AccountRoleSummary | null>(null);
+ const [accountCodeLoading, setAccountCodeLoading] = useState(false);
+ const [accountCodeError, setAccountCodeError] = useState('');
+ const [accountCodeCopied, setAccountCodeCopied] = useState(false);
 
  const notify = (msg: string, isErr = false, target: 'profile' | 'password' = 'profile') => {
  setNoticeTarget(target);
@@ -103,6 +115,20 @@ export default function AccountPage() {
  useEffect(() => {
  startCustomerDeliveryProfileSync();
  if (user?.uid) void hydrateCustomerDeliveryProfile(user.uid);
+ }, [user?.uid]);
+
+ useEffect(() => {
+ if (!SHORT_ID_ROLES_ENABLED || !user?.uid) return;
+ let cancelled = false;
+ setAccountCodeLoading(true);
+ setAccountCodeError('');
+ void fetchOwnAccountCode()
+ .then((account) => { if (!cancelled) setAccountCode(account); })
+ .catch((err) => {
+ if (!cancelled) setAccountCodeError(err instanceof Error ? err.message : 'تعذر تحميل كود الحساب.');
+ })
+ .finally(() => { if (!cancelled) setAccountCodeLoading(false); });
+ return () => { cancelled = true; };
  }, [user?.uid]);
 
  useEffect(() => {
@@ -346,6 +372,57 @@ export default function AccountPage() {
  </>
  )}
  </section>
+
+
+ {/* Card: Dawaya short account code (staging until design approval) */}
+ {SHORT_ID_ROLES_ENABLED && user && (
+ <section className="card" style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '12px' }}>
+ <strong style={{ fontSize: '0.96rem', color: '#0D1F38' }}>
+ {isAr ? 'كود حسابك في دوايا' : 'Your Dawaya account code'}
+ </strong>
+ <p style={{ margin: 0, fontSize: '0.82rem', color: '#334155', lineHeight: 1.7 }}>
+ {isAr
+ ? 'ابعت الكود ده للإدارة أو صاحب الصيدلية لو هتشتغل معاهم، وهم يربطوا حسابك بالدور والمكان. الكود للبحث بس ومش كلمة سر ومش بيدي صلاحية لوحده.'
+ : 'Send this code to Dawaya admin or the pharmacy owner so they can link your account to a role and place. It is a lookup code only, not a password or permission.'}
+ </p>
+ {accountCodeLoading ? (
+ <p style={{ margin: 0, color: '#5b6b80', fontWeight: 800 }}>
+ {isAr ? 'بنجهز كود حسابك...' : 'Preparing your account code...'}
+ </p>
+ ) : accountCode ? (
+ <>
+ <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
+ <code dir="ltr" style={{ fontSize: '1.35rem', fontWeight: 900, letterSpacing: '1px', color: '#0a6b4e', background: '#ECFDF5', border: '1.5px solid #6EE7B7', borderRadius: '12px', padding: '9px 16px' }}>
+ {accountCode.code}
+ </code>
+ <button
+ type="button"
+ onClick={() => {
+ void navigator.clipboard?.writeText(accountCode.code).then(() => {
+ setAccountCodeCopied(true);
+ window.setTimeout(() => setAccountCodeCopied(false), 2500);
+ }).catch(() => setAccountCodeError(isAr ? 'تعذر النسخ، اكتب الكود يدويًا.' : 'Copy failed; type the code manually.'));
+ }}
+ style={{ background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 16px', fontWeight: 900, cursor: 'pointer' }}
+ >
+ {accountCodeCopied ? (isAr ? 'اتنسخ' : 'Copied') : (isAr ? 'نسخ الكود' : 'Copy code')}
+ </button>
+ </div>
+ <p style={{ margin: 0, fontSize: '0.82rem', color: '#334155' }}>
+ {isAr ? 'دورك الحالي: ' : 'Current role: '}
+ <strong>{isAr ? (ROLE_LABELS_AR[accountCode.role] || accountCode.role) : accountCode.role}</strong>
+ {accountCode.pharmacyName ? ` — ${accountCode.pharmacyName}` : ''}
+ {accountCode.warehouseName ? ` — ${accountCode.warehouseName}` : ''}
+ {!accountCode.active ? (isAr ? ' — موقوف مؤقتًا' : ' — suspended') : ''}
+ </p>
+ </>
+ ) : (
+ <p role="status" style={{ margin: 0, color: '#991B1B', fontWeight: 800 }}>
+ {accountCodeError || (isAr ? 'تعذر تحميل كود الحساب.' : 'Could not load your account code.')}
+ </p>
+ )}
+ </section>
+ )}
 
  {/* Card 1: Personal Info & Delivery Address */}
  {user && (

@@ -16,6 +16,8 @@ import SmartChoiceSelect, { SmartChoiceOption } from './SmartChoiceSelect';
 import { UnslopIcon } from './UnslopIcons';
 import { useDawayaCommerce } from './dawayaCommerceStore';
 import { usePartnerEcosystem } from './partnerService';
+import AccountRolesAdmin from './AccountRolesAdmin';
+import { SHORT_ID_ROLES_ENABLED } from './accountRolesClient';
 
 const PHARMACY_SCOPED_ROLES: Role[] = [
  'pharmacy_owner',
@@ -207,6 +209,7 @@ const ROLE_LABELS: Record<Role, RoleMetaInfo> = {
 };
 
 export default function UsersTab({ myUid }: { myUid: string }) {
+ if (SHORT_ID_ROLES_ENABLED) return <AccountRolesAdmin />;
  const { t, lang } = useLang();
  const isAr = lang === 'ar';
  const { user: currentUser, role: myCurrentRole } = useAuth();
