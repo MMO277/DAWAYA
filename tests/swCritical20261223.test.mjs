@@ -8,7 +8,7 @@ const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
 test('SW v78: never precaches/fetches redirected .html shell URLs', () => {
   const sw = read('../public/sw.js');
-  assert.ok(sw.includes('static-v78'));
+  assert.ok(sw.includes('static-v79'));
   assert.ok(!sw.includes("'./index.html'"), 'redirected shell URL must not be cached');
   assert.ok(!sw.includes("'./offline.html'"), 'redirected offline URL must not be cached');
   assert.ok(sw.includes("const OFFLINE_URL = './offline';"));

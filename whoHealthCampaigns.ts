@@ -81,7 +81,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  ctaAr: 'افتح ساعة الصيام وجدول أدويتك ←',
  ctaEn: 'Open Ramadan Clock →',
  accentColor: '#b45309',
- heroGradient: 'linear-gradient(145deg, #101E36 0%, #311042 48%, #b45309 100%)',
+ heroGradient: 'linear-gradient(145deg, #3A2113 0%, #3A2113 48%, #b45309 100%)',
  },
  {
  id: 'eid_al_fitr',
@@ -114,8 +114,8 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  targetRoute: '/gastro-clinic',
  ctaAr: 'افتح عيادة الجهاز الهضمي والقولون ←',
  ctaEn: 'Open Gastro Clinic →',
- accentColor: '#059669',
- heroGradient: 'linear-gradient(145deg, #064e3b 0%, #047857 52%, #10b981 100%)',
+ accentColor: '#84301A',
+ heroGradient: 'linear-gradient(145deg, #3A2113 0%, #5C3420 52%, #84301A 100%)',
  },
  {
  id: 'eid_al_adha',
@@ -148,8 +148,8 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  targetRoute: '/ortho-clinic',
  ctaAr: 'افتح عيادة النقرس والأملاح ←',
  ctaEn: 'Open Gout & Ortho Clinic →',
- accentColor: '#0d9488',
- heroGradient: 'linear-gradient(145deg, #0f172a 0%, #0f766e 52%, #14b8a6 100%)',
+ accentColor: '#84301A',
+ heroGradient: 'linear-gradient(145deg, #241610 0%, #5C3420 52%, #A63D21 100%)',
  },
 
  // ── 2. Full WHO Global Health Calendar (Visible ONLY on their exact official days!) ──
@@ -175,7 +175,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  tipsEn: ['1. Annual screening saves lives.', '2. Quit smoking & limit processed meats.', '3. Walk 30 min daily.'],
  icon: '', targetRoute: '/clinics', ctaAr: 'تصفح العيادات التخصصية ←', ctaEn: 'Browse Clinics →',
  iconName: 'heartPulse',
- accentColor: '#7c3aed', heroGradient: 'linear-gradient(145deg, #2e1065 0%, #5b21b6 52%, #7c3aed 100%)',
+ accentColor: '#B84A26', heroGradient: 'linear-gradient(145deg, #5C3420 0%, #A63D21 52%, #B84A26 100%)',
  },
  {
  id: 'world_hearing_day',
@@ -199,7 +199,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  tipsEn: ['1. Keep headphone volume under 60%.', '2. Avoid cotton swabs inside ear canal.', '3. Visit ENT Clinic for pain/vertigo.'],
  icon: 'ear', targetRoute: '/ent-clinic', ctaAr: 'افتح عيادة الأنف والأذن ←', ctaEn: 'Open ENT Clinic →',
  iconName: 'userRound',
- accentColor: '#0284c7', heroGradient: 'linear-gradient(145deg, #0c4a6e 0%, #0369a1 52%, #0284c7 100%)',
+ accentColor: '#84301A', heroGradient: 'linear-gradient(145deg, #5C3420 0%, #84301A 52%, #84301A 100%)',
  },
  {
  id: 'world_kidney_day',
@@ -223,7 +223,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  tipsEn: ['1. Drink 2.5-3L water daily.', '2. Avoid chronic NSAID painkillers.', '3. Check creatinine & eGFR regularly.'],
  icon: 'kidney', targetRoute: '/urology-clinic', ctaAr: 'افتح عيادة الكلى والمسالك ←', ctaEn: 'Open Kidney Clinic →',
  iconName: 'flaskConical',
- accentColor: '#0d9488', heroGradient: 'linear-gradient(145deg, #0f172a 0%, #115e59 52%, #0d9488 100%)',
+ accentColor: '#84301A', heroGradient: 'linear-gradient(145deg, #241610 0%, #5C3420 52%, #84301A 100%)',
  },
  {
  id: 'world_oral_health_day',
@@ -247,7 +247,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  tipsEn: ['1. Brush twice daily with fluoride.', '2. Never place aspirin directly on gums.', '3. Visit Dental ER for swelling/abscess.'],
  icon: 'tooth', targetRoute: '/dental-clinic', ctaAr: 'افتح عيادة الأسنان ←', ctaEn: 'Open Dental Clinic →',
  iconName: 'stethoscope',
- accentColor: '#0284c7', heroGradient: 'linear-gradient(145deg, #0c4a6e 0%, #0284c7 52%, #0ea5e9 100%)',
+ accentColor: '#84301A', heroGradient: 'linear-gradient(145deg, #5C3420 0%, #84301A 52%, #A63D21 100%)',
  },
  {
  id: 'world_health_day',
@@ -271,7 +271,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  tipsEn: ['1. Check food & drink drug interactions.', '2. Keep your QR Medical ID updated.', '3. Never take someone else’s prescription.'],
  icon: '', targetRoute: '/clinics', ctaAr: 'تصفح العيادات الـ 20 ←', ctaEn: 'Browse 20 Clinics →',
  iconName: 'hospital',
- accentColor: '#059669', heroGradient: 'linear-gradient(145deg, #064e3b 0%, #047857 52%, #10b981 100%)',
+ accentColor: '#84301A', heroGradient: 'linear-gradient(145deg, #3A2113 0%, #5C3420 52%, #84301A 100%)',
  },
  {
  id: 'world_immunization_week',
@@ -295,7 +295,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  tipsEn: ['1. Follow 2, 4, 6, 9, 12, 18-month schedules.', '2. Use lukewarm compresses post-shot.', '3. Track every dose in Vaccine Tracker.'],
  icon: 'syringe', targetRoute: '/vaccine-tracker', ctaAr: 'افتح رادار التطعيمات ←', ctaEn: 'Open Vaccine Tracker →',
  iconName: 'syringe',
- accentColor: '#0284c7', heroGradient: 'linear-gradient(145deg, #0c4a6e 0%, #0369a1 52%, #38bdf8 100%)',
+ accentColor: '#84301A', heroGradient: 'linear-gradient(145deg, #5C3420 0%, #84301A 52%, #B84A26 100%)',
  },
  {
  id: 'world_asthma_day',
@@ -319,7 +319,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  tipsEn: ['1. Rinse mouth after steroid inhalers.', '2. Track remaining puffs in rescue inhalers.', '3. Avoid smoke and dust triggers.'],
  icon: 'lungs', targetRoute: '/chest-clinic', ctaAr: 'افتح عيادة الصدر والربو ←', ctaEn: 'Open Chest Clinic →',
  iconName: 'activity',
- accentColor: '#0f766e', heroGradient: 'linear-gradient(145deg, #134e4a 0%, #0f766e 52%, #14b8a6 100%)',
+ accentColor: '#5C3420', heroGradient: 'linear-gradient(145deg, #3A2113 0%, #5C3420 52%, #A63D21 100%)',
  },
  {
  id: 'world_hypertension_day',
@@ -343,7 +343,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  tipsEn: ['1. Never stop BP pills abruptly.', '2. Avoid licorice, excess salt & decongestants.', '3. Set a daily alarm for your BP dose.'],
  icon: 'stethoscope', targetRoute: '/chronic-clinic', ctaAr: 'افتح عيادة الضغط والقلب ←', ctaEn: 'Open BP Clinic →',
  iconName: 'stethoscope',
- accentColor: '#7c3aed', heroGradient: 'linear-gradient(145deg, #2e1065 0%, #5b21b6 52%, #7c3aed 100%)',
+ accentColor: '#B84A26', heroGradient: 'linear-gradient(145deg, #5C3420 0%, #A63D21 52%, #B84A26 100%)',
  },
  {
  id: 'world_no_tobacco_day',
@@ -367,7 +367,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  tipsEn: ['1. Hydrate well in the first 72h.', '2. Smoking increases clot risks.', '3. Check Chest Clinic for lung recovery.'],
  icon: '', targetRoute: '/chest-clinic', ctaAr: 'افتح عيادة الصدر ←', ctaEn: 'Open Chest Clinic →',
  iconName: 'ban',
- accentColor: '#0f766e', heroGradient: 'linear-gradient(145deg, #134e4a 0%, #0f766e 52%, #2dd4bf 100%)',
+ accentColor: '#5C3420', heroGradient: 'linear-gradient(145deg, #3A2113 0%, #5C3420 52%, #B84A26 100%)',
  },
  {
  id: 'world_blood_donor_day',
@@ -415,7 +415,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  tipsEn: ['1. Cap paracetamol under 2g/day if liver impaired.', '2. Avoid unverified weight-loss herbs.', '3. Check ALT/AST via Lab Decoder.'],
  icon: 'shieldCheck', targetRoute: '/lab-clinic', ctaAr: 'افتح عيادة قراءة التحاليل ←', ctaEn: 'Open Lab Decoder →',
  iconName: 'shieldCheck',
- accentColor: '#0d9488', heroGradient: 'linear-gradient(145deg, #0f172a 0%, #0f766e 52%, #14b8a6 100%)',
+ accentColor: '#84301A', heroGradient: 'linear-gradient(145deg, #241610 0%, #5C3420 52%, #A63D21 100%)',
  },
  {
  id: 'world_breastfeeding_week',
@@ -439,7 +439,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  tipsEn: ['1. Exclusive breastfeeding for 6 months boosts immunity.', '2. Verify meds safety while nursing.', '3. No honey before 1 year old.'],
  icon: '', targetRoute: '/baby-first-year', ctaAr: 'افتحي عيادة الرضيع والأم ←', ctaEn: 'Open Baby Clinic →',
  iconName: 'baby',
- accentColor: '#0284c7', heroGradient: 'linear-gradient(145deg, #0c4a6e 0%, #0284c7 52%, #38bdf8 100%)',
+ accentColor: '#84301A', heroGradient: 'linear-gradient(145deg, #5C3420 0%, #84301A 52%, #B84A26 100%)',
  },
  {
  id: 'world_patient_safety_day',
@@ -463,7 +463,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  tipsEn: ['1. Check for duplicate active ingredients.', '2. Track post-opening expiry dates.', '3. Review 7 clinical warnings per drug.'],
  icon: 'pill', targetRoute: '/interactions', ctaAr: 'افتح فاحص التداخلات ←', ctaEn: 'Open Interaction Checker →',
  iconName: 'pill',
- accentColor: '#059669', heroGradient: 'linear-gradient(145deg, #064e3b 0%, #047857 52%, #10b981 100%)',
+ accentColor: '#84301A', heroGradient: 'linear-gradient(145deg, #3A2113 0%, #5C3420 52%, #84301A 100%)',
  },
  {
  id: 'world_alzheimers_day',
@@ -487,7 +487,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  tipsEn: ['1. Use pill organizers & voice alarms.', '2. Use Senior Pill Visual Identifier.', '3. Prevent falls by avoiding unneeded sedatives.'],
  icon: '', targetRoute: '/geriatric-clinic', ctaAr: 'افتح عيادة كبار السن ←', ctaEn: 'Open Geriatric Clinic →',
  iconName: 'userRound',
- accentColor: '#4f46e5', heroGradient: 'linear-gradient(145deg, #1e1b4b 0%, #3730a3 52%, #6366f1 100%)',
+ accentColor: '#B84A26', heroGradient: 'linear-gradient(145deg, #3A2113 0%, #A63D21 52%, #D97B4F 100%)',
  },
  {
  id: 'world_heart_day',
@@ -559,7 +559,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  tipsEn: ['1. Target HbA1c < 7%.', '2. Rule of 15 for low blood sugar.', '3. Avoid nephrotoxic NSAIDs.'],
  icon: 'activity', targetRoute: '/chronic-clinic', ctaAr: 'افتح عيادة السكر والباطنة ←', ctaEn: 'Open Diabetes Clinic →',
  iconName: 'heartPulse',
- accentColor: '#0284c7', heroGradient: 'linear-gradient(145deg, #0c4a6e 0%, #0369a1 52%, #0284c7 100%)',
+ accentColor: '#84301A', heroGradient: 'linear-gradient(145deg, #5C3420 0%, #84301A 52%, #84301A 100%)',
  },
  {
  id: 'waaw_antibiotic_week',
@@ -583,7 +583,7 @@ export const WHO_HEALTH_CAMPAIGNS: WhoHealthCampaign[] = [
  tipsEn: ['1. Colds/flu are viral.', '2. Complete the full prescribed course.', '3. Separate quinolones from dairy by 2h.'],
  icon: 'shieldCheck', targetRoute: '/awareness-week', ctaAr: 'افتح صفحة الحملة ←', ctaEn: 'Open Campaign →',
  iconName: 'shieldCheck',
- accentColor: '#0d9488', heroGradient: 'linear-gradient(145deg, #0f172a 0%, #115e59 52%, #0d9488 100%)',
+ accentColor: '#84301A', heroGradient: 'linear-gradient(145deg, #241610 0%, #5C3420 52%, #84301A 100%)',
  },
 ];
 

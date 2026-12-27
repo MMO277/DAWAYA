@@ -32,7 +32,7 @@ test('net returning switches back to live without restart or re-login', () => {
 });
 
 test('SW v78: private routes offline serve the saved shell, private data never cached', () => {
-  assert.ok(sw.includes('static-v78') && sw.includes('shell-v78'));
+  assert.ok(sw.includes('static-v79') && sw.includes('shell-v79'));
   // No uncompressed data cache since v78 (single compressed IndexedDB
   // copy); activate deletes the old ~100MB data cache.
   assert.ok(!sw.includes('DATA_CACHE ='));

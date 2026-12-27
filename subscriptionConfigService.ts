@@ -43,7 +43,7 @@ export const DEFAULT_SUBSCRIPTION_CATALOG: SubscriptionCatalogConfig = {
       audience: 'user',
       monthlyEgp: 0,
       annualEgp: 0,
-      accent: '#0f766e',
+      accent: '#5C3420',
       isPaid: false,
       featuresAr: [
         'البحث الفوري في 26,572 دواء مصري والبدائل الأرخص',
@@ -67,7 +67,7 @@ export const DEFAULT_SUBSCRIPTION_CATALOG: SubscriptionCatalogConfig = {
       annualEgp: 279,
       badgeAr: 'الأكثر توفيراً للأسرة',
       badgeEn: 'Best for Families',
-      accent: '#0284c7',
+      accent: '#84301A',
       isPaid: true,
       featuresAr: [
         'ربط ومتابعة حتى 6 أفراد من الأسرة عن بُعد (الأب، الأم، الأطفال)',
@@ -89,7 +89,7 @@ export const DEFAULT_SUBSCRIPTION_CATALOG: SubscriptionCatalogConfig = {
       audience: 'pharmacy',
       monthlyEgp: 0,
       annualEgp: 0,
-      accent: '#138866',
+      accent: '#84301A',
       isPaid: false,
       featuresAr: [
         'إدراج الصيدلية في دليل القرية والمركز والمحافظة',
@@ -111,7 +111,7 @@ export const DEFAULT_SUBSCRIPTION_CATALOG: SubscriptionCatalogConfig = {
       annualEgp: 1490,
       badgeAr: 'أولوية الظهور',
       badgeEn: 'Priority Listing',
-      accent: '#0f766e',
+      accent: '#5C3420',
       isPaid: true,
       featuresAr: [
         'شارة صيدلية موثقة + أولوية الظهور في نتائج البحث',
