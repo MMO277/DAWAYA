@@ -1,4 +1,10 @@
 import Icon from './Icon';
+import {
+  buildMedicineNameIndex,
+  medicineCandidatesFromLinks,
+  medicineLinkParts,
+  MedicineNameCandidate,
+} from './assistantReplyRender';
 import { SmartNativeSelect } from './SmartChoiceSelect';
 import VoiceDoctorCallModal from './VoiceDoctorCallModal';
 import { pick, tr } from './types';
@@ -99,12 +105,40 @@ const WIDGET_CHIPS: Record<string, string[]> = {
   ],
 };
 
+/** Reply text with catalogue medicine names as tappable links to their pages. */
+function LinkedMedicineText({
+  text,
+  index,
+  priority,
+  onNavigate,
+}: {
+  text: string;
+  index: Map<string, string>;
+  priority: MedicineNameCandidate[];
+  onNavigate: () => void;
+}) {
+  return (
+    <>
+      {medicineLinkParts(text, index, priority).map((part, i) =>
+        part.to ? (
+          <Link key={i} to={part.to} className="ds-medlink" onClick={onNavigate}>
+            {part.text}
+          </Link>
+        ) : (
+          <span key={i}>{part.text}</span>
+        )
+      )}
+    </>
+  );
+}
+
 export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assistant' | 'sos' | null } = {}) {
   const [isOpen, setIsOpen] = useState(initialOpen === 'assistant');
   const { lang, setLang } = useLang();
   const { dark, toggle: toggleTheme } = useTheme();
   const navigate = useNavigate();
   const { indexItems: localDbMeds } = useDawayaDrugDatabase(isOpen);
+  const medicineNameIndex = useMemo(() => buildMedicineNameIndex(localDbMeds), [localDbMeds]);
   const chatMemoryRef = useRef(createEmptyChatMemory());
   const location = useLocation();
   const isAr = lang === 'ar';
@@ -1024,7 +1058,12 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
                     </div>
                     {m.text && (
                       <div className="ai-text"style={{ whiteSpace: 'pre-line', lineHeight: 1.7 }}>
-                        {cleanAssistantMarkdown(m.text)}
+                        <LinkedMedicineText
+                          text={cleanAssistantMarkdown(m.text)}
+                          index={medicineNameIndex}
+                          priority={medicineCandidatesFromLinks(m.links)}
+                          onNavigate={() => setIsOpen(false)}
+                        />
                       </div>
                     )}
                     {m.actionProposal && (
@@ -1142,7 +1181,12 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
                     }}
                   >
                     <p style={{ margin: 0, whiteSpace: 'pre-line', lineHeight: 1.7 }}>
-                      {cleanAssistantMarkdown(plainText)}
+                      <LinkedMedicineText
+                        text={cleanAssistantMarkdown(plainText)}
+                        index={medicineNameIndex}
+                        priority={medicineCandidatesFromLinks(r.kind === 'text' ? r.links : undefined)}
+                        onNavigate={() => setIsOpen(false)}
+                      />
                     </p>
                     <button
                       type="button"

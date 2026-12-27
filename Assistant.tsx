@@ -1,4 +1,10 @@
-import { inlineParts } from './assistantReplyRender';
+import {
+  buildMedicineNameIndex,
+  inlineParts,
+  medicineCandidatesFromLinks,
+  medicineLinkParts,
+  MedicineNameCandidate,
+} from './assistantReplyRender';
 import { loadSharedCloudAiKey, hasApiKey } from './geminiApi';
 import { ensureDawayaDatabaseLoaded, findDawayaIndexItemSync, getDawayaClassifiedAlternatives } from './dawayaDrugDatabaseService';
 import VoiceDoctorCallModal from './VoiceDoctorCallModal';
@@ -201,22 +207,47 @@ function splitProse(raw: string): ProseBlock[] {
   return out;
 }
 
-function Inline({ text }: { text: string }) {
-  const parts = inlineParts(text);
+type MedicineLinking = {
+  index: Map<string, string>;
+  priority: MedicineNameCandidate[];
+};
+
+/** Reply text with catalogue medicine names as tappable links to their pages. */
+function LinkedText({ text, linking }: { text: string; linking?: MedicineLinking }) {
+  if (!linking) return <>{text}</>;
   return (
     <>
-      {parts.map((part, i) =>
-        part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
-          <strong key={i}>{part.slice(2, -2)}</strong>
+      {medicineLinkParts(text, linking.index, linking.priority).map((part, i) =>
+        part.to ? (
+          <Link key={i} to={part.to} className="ds-medlink">
+            {part.text}
+          </Link>
         ) : (
-          <span key={i}>{part}</span>
+          <span key={i}>{part.text}</span>
         )
       )}
     </>
   );
 }
 
-function FormattedClinicalText({ text }: { text: string }) {
+function Inline({ text, linking }: { text: string; linking?: MedicineLinking }) {
+  const parts = inlineParts(text);
+  return (
+    <>
+      {parts.map((part, i) =>
+        part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
+          <strong key={i}>
+            <LinkedText text={part.slice(2, -2)} linking={linking} />
+          </strong>
+        ) : (
+          <LinkedText key={i} text={part} linking={linking} />
+        )
+      )}
+    </>
+  );
+}
+
+function FormattedClinicalText({ text, linking }: { text: string; linking?: MedicineLinking }) {
   return (
     <div className="ds-prose">
       {splitProse(text).map((b, i, blocks) => {
@@ -231,7 +262,7 @@ function FormattedClinicalText({ text }: { text: string }) {
               <ul className="ds-ul">
                 {(next?.lines || []).map((l, j) => (
                   <li key={j}>
-                    <Inline text={l} />
+                    <Inline text={l} linking={linking} />
                   </li>
                 ))}
               </ul>
@@ -246,7 +277,7 @@ function FormattedClinicalText({ text }: { text: string }) {
             <div className="ds-note ds-note--warn"key={i}>
               <Icon name="triangleAlert"size={16} />
               <p>
-                <Inline text={b.lines.join(' ')} />
+                <Inline text={b.lines.join(' ')} linking={linking} />
               </p>
             </div>
           );
@@ -254,14 +285,14 @@ function FormattedClinicalText({ text }: { text: string }) {
         if (b.kind === 'h') {
           return (
             <h3 className="ds-prose-h"key={i}>
-              <Inline text={b.lines[0]} />
+              <Inline text={b.lines[0]} linking={linking} />
             </h3>
           );
         }
         if (b.kind === 'lead') {
           return (
             <p className="ds-prose-p"key={i}>
-              <strong>{b.lines[0]}{/[\u061F?:!]$/.test(b.lines[0].trim()) ? '' : ':'}</strong> <Inline text={b.lines[1]} />
+              <strong>{b.lines[0]}{/[\u061F?:!]$/.test(b.lines[0].trim()) ? '' : ':'}</strong> <Inline text={b.lines[1]} linking={linking} />
             </p>
           );
         }
@@ -270,7 +301,7 @@ function FormattedClinicalText({ text }: { text: string }) {
             <ol className="ds-ol"key={i}>
               {b.lines.map((l, j) => (
                 <li key={j}>
-                  <Inline text={l} />
+                  <Inline text={l} linking={linking} />
                 </li>
               ))}
             </ol>
@@ -281,7 +312,7 @@ function FormattedClinicalText({ text }: { text: string }) {
             <ul className="ds-ul"key={i}>
               {b.lines.map((l, j) => (
                 <li key={j}>
-                  <Inline text={l} />
+                  <Inline text={l} linking={linking} />
                 </li>
               ))}
             </ul>
@@ -289,7 +320,7 @@ function FormattedClinicalText({ text }: { text: string }) {
         }
         return (
           <p className="ds-prose-p"key={i}>
-            <Inline text={b.lines.join(' ')} />
+            <Inline text={b.lines.join(' ')} linking={linking} />
           </p>
         );
       })}
@@ -349,6 +380,7 @@ export default function Assistant() {
   const { dark, toggle: toggleTheme } = useTheme();
   const navigate = useNavigate();
   const { indexItems: localDbMeds } = useDawayaDrugDatabase();
+  const medicineNameIndex = useMemo(() => buildMedicineNameIndex(localDbMeds), [localDbMeds]);
   const chatMemoryRef = useRef(createEmptyChatMemory());
   const isAr = lang === 'ar';
   const { user } = useAuth();
@@ -1189,7 +1221,12 @@ export default function Assistant() {
                     )}
                   </header>
 
-                  {m.text && <FormattedClinicalText text={m.text} />}
+                  {m.text && (
+                    <FormattedClinicalText
+                      text={m.text}
+                      linking={{ index: medicineNameIndex, priority: medicineCandidatesFromLinks(m.links) }}
+                    />
+                  )}
 
                   {m.actionProposal && (
                     <AiActionConfirmationCard
@@ -1262,7 +1299,13 @@ export default function Assistant() {
                     {isAr ? 'اسمع الإجابة': 'Listen'}
                   </button>
                 </header>
-                <FormattedClinicalText text={plainForSpeech} />
+                <FormattedClinicalText
+                  text={plainForSpeech}
+                  linking={{
+                    index: medicineNameIndex,
+                    priority: medicineCandidatesFromLinks(r.kind === 'text' ? r.links : undefined),
+                  }}
+                />
               </article>
             );
           })}
