@@ -26,7 +26,7 @@ test('phone header sign-in shows «دخول», never icon-only', () => {
     /\.capsule-signin-btn \.signin-label-short \{\s*display: inline !important;/.test(phone),
     'short «دخول» label visible on phones',
   );
-  assert.ok(phone.includes('background: #0A7C5A'), 'solid brand-green pill on phones');
+  assert.ok(phone.includes('background: #A63D21'), 'solid brand terracotta pill on phones');
   // 320px fit: smaller logo + capsule icons so the menu stays on-screen.
   const small = css.slice(css.indexOf('@media (max-width: 360px)'));
   assert.ok(small.includes('.dawaya-v2-logo-circle { width: 32px'));

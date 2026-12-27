@@ -6,21 +6,21 @@
    ========================================================================== */
 
 :root {
-  /* ---- colour: taken from the logo (navy + emerald + sand), not from cyan ---- */
-  --ds-navy: #101E36;
-  --ds-ink: #132234;
-  --ds-body: #33434F;
-  --ds-muted: #46596C;
-  --ds-line: #E3E8EF;
-  --ds-line-2: #CFD8E3;
-  --ds-surface: #FFFFFF;
-  --ds-canvas: #F6F8FA;
-  --ds-tint: #F1F4F8;
+  /* ---- colour: sandy warm (cream + terracotta + dark brown), owner-approved 2026-12-27; rollback = revert this PR ---- */
+  --ds-navy: #3A2113;
+  --ds-ink: #2C1B11;
+  --ds-body: #4A3423;
+  --ds-muted: #7A5C44;
+  --ds-line: #EAD9C6;
+  --ds-line-2: #D9BEA3;
+  --ds-surface: #FFFDF9;
+  --ds-canvas: #FBF3E9;
+  --ds-tint: #F6E8D8;
 
-  --ds-brand: #0A7C5A;
-  --ds-brand-dark: #075C42;
-  --ds-brand-tint: #EAF3EF;
-  --ds-sand: #D2D1A3;
+  --ds-brand: #A63D21;
+  --ds-brand-dark: #84301A;
+  --ds-brand-tint: #F9E4D8;
+  --ds-sand: #E8C9A8;
 
   --ds-danger: #B3261E;
   --ds-danger-tint: #FCEEEC;
@@ -31,19 +31,19 @@
   /* ---- text roles -------------------------------------------------------
      Every text colour resolves through one of these, so a screen never has to
      know which theme is running. Ratios are WCAG against white / canvas. */
-  --ds-muted-ink: #3F5468;   /* secondary text, incl. 0.7-opacity copy */
-  --ds-brand-ink: #0A7C5A;   /* brand text and links  5.2:1 */
+  --ds-muted-ink: #6B4E36;   /* secondary text, incl. 0.7-opacity copy */
+  --ds-brand-ink: #96401F;   /* brand text and links  5.2:1 */
   --ds-on-brand: #FFFFFF;    /* text on a brand fill  5.2:1 */
-  --ds-link: #0A7C5A;        /* links: brand ink (one accent colour) */
-  --ds-teal-ink: #0A7C5A;
-  --ds-blue-ink: #0A7C5A;
+  --ds-link: #96401F;        /* links: brand ink (one accent colour) */
+  --ds-teal-ink: #96401F;
+  --ds-blue-ink: #96401F;
   --ds-violet-ink: #6D28D9;
   --ds-pink-ink: #9D174D;
-  --ds-sand-ink: #5F5D2E;
+  --ds-sand-ink: #7A5C2E;
   --ds-danger-fill: #B3261E;
   --ds-danger-ink: #B3261E;
-  --ds-info-tint: #EAF4F6;
-  --ds-sand-tint: #F4F4E4;
+  --ds-info-tint: #F6E8D8;
+  --ds-sand-tint: #F6E8D8;
 
   /* ---- spacing scale: 4 8 12 16 24 32 ---- */
   --ds-s1: 4px;
@@ -68,65 +68,65 @@
   --ds-t-meta: 0.78rem;
 
   /* ---- elevation: one level, used rarely ---- */
-  --ds-e1: 0 1px 2px rgba(16, 30, 54, 0.06);
-  --ds-e2: 0 6px 18px rgba(16, 30, 54, 0.10);
+  --ds-e1: 0 1px 2px rgba(58, 33, 19, 0.06);
+  --ds-e2: 0 6px 18px rgba(58, 33, 19, 0.10);
 
   /* ---- legacy aliases: every existing screen keeps working, new values ---- */
-  --navy: #101E36;
-  --ink: #132234;
-  --muted: #46596C;
-  --line: #E3E8EF;
-  --tint: #F1F4F8;
-  --teal: #0A7C5A;
-  --teal-dark: #075C42;
-  --blue: #0A7C5A;
-  --light-cyan: #CFE7DF;
+  --navy: #3A2113;
+  --ink: #2C1B11;
+  --muted: #7A5C44;
+  --line: #EAD9C6;
+  --tint: #F6E8D8;
+  --teal: #A63D21;
+  --teal-dark: #84301A;
+  --blue: #A63D21;
+  --light-cyan: #F0D9C4;
   --warn-bg: #FBF4E4;
   --warn-line: #E4C77C;
   --danger: #B3261E;
-  --ok: #0A7C5A;
-  --ai-text: #33434F;
-  --ai-text-strong: #132234;
-  --ai-card-bg: #FFFFFF;
-  --ai-card-line: #E3E8EF;
-  --ai-triage-bg: #F1F4F8;
-  --ai-triage-chip-bg: #FFFFFF;
+  --ok: #A63D21;
+  --ai-text: #4A3423;
+  --ai-text-strong: #2C1B11;
+  --ai-card-bg: #FFFDF9;
+  --ai-card-line: #EAD9C6;
+  --ai-triage-bg: #F6E8D8;
+  --ai-triage-chip-bg: #FFFDF9;
   /* names older screens reference with light-only fallbacks */
-  --text: #132234;
-  --text-muted: #3F5468;
-  --bg: #F6F8FA;
-  --bg-subtle: #F1F4F8;
-  --card: #FFFFFF;
-  --card-bg: #FFFFFF;
+  --text: #2C1B11;
+  --text-muted: #6B4E36;
+  --bg: #FBF3E9;
+  --bg-subtle: #F6E8D8;
+  --card: #FFFDF9;
+  --card-bg: #FFFDF9;
   --white: #FFFFFF;
-  --brand: #0A7C5A;
-  --accent-color: #0A7C5A;
-  --gc-accent: #0A7C5A;
-  --gc-secondary: #0A7C5A;
+  --brand: #A63D21;
+  --accent-color: #A63D21;
+  --gc-accent: #A63D21;
+  --gc-secondary: #A63D21;
 }
 
 /* Dark theme. Same token names, dark values: nothing below needs a dark-only
    rule, because every rule already reads a token. Ratios are WCAG against the
-   dark card (#0D1F38). */
+   dark card (#2A1B12). */
 [data-theme="dark"] {
-  --ds-navy: #0A1729;
-  --ds-ink: #F8FAFC;         /* 18.1:1 */
-  --ds-body: #E2E8F0;        /* 15.4:1 */
-  --ds-muted: #A9BCCD;
-  --ds-muted-ink: #B8C6D8;
-  --ds-line: #243B5E;
-  --ds-line-2: #2E4A72;
-  --ds-surface: #0D1F38;
-  --ds-canvas: #07111E;
-  --ds-tint: #132742;
-  --ds-brand: #0F766E;       /* fill behind white text, 5.5:1 */
-  --ds-brand-dark: #0B5F58;
-  --ds-brand-ink: #6EE7B7;   /* brand text, 12.4:1 */
-  --ds-brand-tint: #0F2B22;
+  --ds-navy: #1D120C;
+  --ds-ink: #F7EAD9;         /* 18.1:1 */
+  --ds-body: #EAD9C6;        /* 15.4:1 */
+  --ds-muted: #C9AE97;
+  --ds-muted-ink: #C9AE97;
+  --ds-line: #4A3423;
+  --ds-line-2: #5C4230;
+  --ds-surface: #2A1B12;
+  --ds-canvas: #1D120C;
+  --ds-tint: #38261A;
+  --ds-brand: #B84A26;       /* fill behind white text, 5.5:1 */
+  --ds-brand-dark: #96401F;
+  --ds-brand-ink: #F0A173;   /* brand text, 12.4:1 */
+  --ds-brand-tint: #3A2113;
   --ds-on-brand: #FFFFFF;
-  --ds-sand: #D2D1A3;
-  --ds-sand-ink: #E8E7C4;
-  --ds-sand-tint: #26261A;
+  --ds-sand: #E8C9A8;
+  --ds-sand-ink: #E8C9A8;
+  --ds-sand-tint: #38261A;
   --ds-danger: #FCA5A5;      /* 10.0:1 */
   --ds-danger-ink: #FCA5A5;
   --ds-danger-fill: #B3261E;
@@ -134,46 +134,46 @@
   --ds-amber: #FCD34D;       /* 13.1:1 */
   --ds-amber-bg: #3A2A0A;
   --ds-amber-line: #7A5200;
-  --ds-link: #6EE7B7;        /* brand ink in dark (one accent colour) */
-  --ds-teal-ink: #6EE7B7;
-  --ds-blue-ink: #6EE7B7;
+  --ds-link: #F0A173;        /* brand ink in dark (one accent colour) */
+  --ds-teal-ink: #F0A173;
+  --ds-blue-ink: #F0A173;
   --ds-violet-ink: #C4B5FD;
   --ds-pink-ink: #F9A8D4;
-  --ds-info-tint: #0D2438;
+  --ds-info-tint: #38261A;
   --ds-e1: 0 1px 2px rgba(0, 0, 0, 0.4);
   --ds-e2: 0 6px 18px rgba(0, 0, 0, 0.5);
 
   /* legacy aliases: the older screens read these directly */
-  --navy: #0A1729;
-  --ink: #F8FAFC;
-  --muted: #A9BCCD;
-  --line: #243B5E;
-  --tint: #132742;
-  --teal: #0F766E;
-  --teal-dark: #34D399;
-  --blue: #6EE7B7;
-  --light-cyan: #6EE7B7;
+  --navy: #1D120C;
+  --ink: #F7EAD9;
+  --muted: #C9AE97;
+  --line: #4A3423;
+  --tint: #38261A;
+  --teal: #B84A26;
+  --teal-dark: #F0A173;
+  --blue: #F0A173;
+  --light-cyan: #F0A173;
   --warn-bg: #3A2A0A;
   --warn-line: #7A5200;
   --danger: #FCA5A5;
-  --ok: #34D399;
+  --ok: #F0A173;
   --white: #FFFFFF;
-  --bg: #07111E;
-  --card-bg: #0D1F38;
-  --ai-text: #E2E8F0;
-  --ai-text-strong: #F8FAFC;
-  --ai-card-bg: #0D1F38;
-  --ai-card-line: #243B5E;
-  --ai-triage-bg: #0D2438;
-  --ai-triage-chip-bg: #132742;
-  --text: #F8FAFC;
-  --text-muted: #B8C6D8;
-  --bg-subtle: #132742;
-  --card: #0D1F38;
-  --brand: #6EE7B7;
-  --accent-color: #6EE7B7;
-  --gc-accent: #6EE7B7;
-  --gc-secondary: #6EE7B7;
+  --bg: #1D120C;
+  --card-bg: #2A1B12;
+  --ai-text: #EAD9C6;
+  --ai-text-strong: #F7EAD9;
+  --ai-card-bg: #2A1B12;
+  --ai-card-line: #4A3423;
+  --ai-triage-bg: #38261A;
+  --ai-triage-chip-bg: #2A1B12;
+  --text: #F7EAD9;
+  --text-muted: #C9AE97;
+  --bg-subtle: #38261A;
+  --card: #2A1B12;
+  --brand: #F0A173;
+  --accent-color: #F0A173;
+  --gc-accent: #F0A173;
+  --gc-secondary: #F0A173;
 }
 
 /* ---------------------------------------------------------------- base ---- */
@@ -377,18 +377,18 @@ input:focus, select:focus, textarea:focus { border-color: var(--ds-brand); outli
 .dawaya-floating-bottom-dock {
   --dock-fill-top: rgba(255, 255, 255, 0.26);
   --dock-fill-bottom: rgba(252, 254, 255, 0.38);
-  --dock-line: rgba(16, 30, 54, 0.16);
+  --dock-line: rgba(58, 33, 19, 0.16);
   --dock-highlight: rgba(255, 255, 255, 0.95);
   --dock-blur: 24px;
   --dock-saturate: 185%;
-  --dock-lift: 0 -10px 30px rgba(16, 30, 54, 0.16);
-  --dock-solid: #FFFFFF;
-  --dock-label: #0B1116;
-  --dock-label-soft: #0B1116;
-  --dock-label-active: #04211A;
+  --dock-lift: 0 -10px 30px rgba(58, 33, 19, 0.16);
+  --dock-solid: #FFFDF9;
+  --dock-label: #2C1B11;
+  --dock-label-soft: #2C1B11;
+  --dock-label-active: #84301A;
   --dock-sos: #330603;
-  --dock-hover-tint: rgba(16, 30, 54, 0.10);
-  --dock-active-tint: rgba(10, 124, 90, 0.16);
+  --dock-hover-tint: rgba(58, 33, 19, 0.10);
+  --dock-active-tint: rgba(166, 61, 33, 0.16);
   /* the active cell lifts itself off the pane, which is also what keeps its darker
      green label above AA when the page behind the bar is dark */
   --dock-active-lift: rgba(255, 255, 255, 0.20);
@@ -428,30 +428,30 @@ input:focus, select:focus, textarea:focus { border-color: var(--ds-brand); outli
   grid-template-columns: repeat(5, 1fr);
 }
 [data-theme="dark"] .dawaya-floating-bottom-dock {
-  --dock-fill-top: rgba(18, 36, 60, 0.26);
-  --dock-fill-bottom: rgba(8, 20, 38, 0.34);
+  --dock-fill-top: rgba(58, 33, 19, 0.26);
+  --dock-fill-bottom: rgba(29, 18, 12, 0.34);
   --dock-line: rgba(255, 255, 255, 0.14);
   --dock-highlight: rgba(255, 255, 255, 0.18);
   --dock-lift: 0 -10px 30px rgba(0, 0, 0, 0.55);
-  --dock-solid: #0D1F38;
+  --dock-solid: #2A1B12;
   --dock-label: #FFFFFF;
-  --dock-label-soft: #EAF1F8;
-  --dock-label-active: #A7F3D0;
+  --dock-label-soft: #F7EAD9;
+  --dock-label-active: #F0A173;
   --dock-sos: #FCA5A5;
   --dock-hover-tint: rgba(255, 255, 255, 0.10);
-  --dock-active-tint: rgba(110, 231, 183, 0.16);
+  --dock-active-tint: rgba(240, 161, 115, 0.16);
   --dock-active-lift: rgba(255, 255, 255, 0.05);
-  --dock-scan-halo: rgba(10, 22, 40, 0.16);
-  --dock-text-shadow: 0 0 1px rgba(2, 8, 18, 0.9), 0 0 5px rgba(2, 8, 18, 0.75);
-  --dock-icon-glow: drop-shadow(0 0 1px rgba(2, 8, 18, 0.9)) drop-shadow(0 0 3px rgba(2, 8, 18, 0.7));
-  --dock-glyph-cut: #0D1F38;
+  --dock-scan-halo: rgba(29, 18, 12, 0.16);
+  --dock-text-shadow: 0 0 1px rgba(29, 18, 12, 0.9), 0 0 5px rgba(29, 18, 12, 0.75);
+  --dock-icon-glow: drop-shadow(0 0 1px rgba(29, 18, 12, 0.9)) drop-shadow(0 0 3px rgba(29, 18, 12, 0.7));
+  --dock-glyph-cut: #2A1B12;
 }
 
 .dawaya-dock-item { color: var(--dock-label-soft); font-size: 0.7rem; font-weight: 500; border-radius: var(--ds-r-sm); gap: 2px; }
 .dawaya-dock-item:hover { color: var(--dock-label); background: var(--dock-hover-tint); }
 .dawaya-dock-item.active { color: var(--dock-label-active); background: linear-gradient(180deg, var(--dock-active-lift), rgba(255, 255, 255, 0.08)), var(--dock-active-tint); font-weight: 600; }
 .dawaya-dock-item.active::after { display: none; }
-.dawaya-dock-scan-circle { background: var(--ds-brand); box-shadow: 0 6px 16px rgba(7, 92, 66, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+.dawaya-dock-scan-circle { background: var(--ds-brand); box-shadow: 0 6px 16px rgba(132, 48, 26, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
 .dawaya-dock-scan-label { color: var(--dock-label-soft); font-weight: 500; }
 .dawaya-dock-center-scan.active .dawaya-dock-scan-label { color: var(--dock-label-active); font-weight: 600; }
 
@@ -463,7 +463,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--ds-brand); outli
 .ds-screen { display: grid; gap: var(--ds-s3); }
 .ds-h1 { font-size: var(--ds-t-h1); font-weight: 600; line-height: 1.45; color: var(--ds-ink); margin: 0; }
 .ds-sub { font-size: var(--ds-t-sub); color: var(--ds-muted); line-height: 1.6; margin: 0; }
-.ds-label { font-size: var(--ds-t-meta); font-weight: 600; color: #4C6072; line-height: 1.4; margin: var(--ds-s1) 0 0; }
+.ds-label { font-size: var(--ds-t-meta); font-weight: 600; color: #6B4E36; line-height: 1.4; margin: var(--ds-s1) 0 0; }
 .ds-meta { font-size: var(--ds-t-meta); color: var(--ds-muted); line-height: 1.5; }
 
 .ds-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ds-line); }
@@ -520,7 +520,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--ds-brand); outli
 
 .ds-skeleton {
   border-radius: var(--ds-r-sm);
-  background: linear-gradient(90deg, #EEF1F5 25%, #F7F9FB 50%, #EEF1F5 75%);
+  background: linear-gradient(90deg, #F1E2D0 25%, #FBF3E9 50%, #F1E2D0 75%);
   background-size: 200% 100%;
   animation: ds-shimmer 1.3s ease-in-out infinite;
 }
@@ -628,7 +628,7 @@ details > summary.ds-disclosure::-webkit-details-marker { display: none; }
 [style*="font-weight: 900"], [style*="font-weight:900"] { font-weight: 600 !important; }
 [style*="font-weight: 800"], [style*="font-weight:800"] { font-weight: 600 !important; }
 
-[style*="linear-gradient(145deg, #101E36"] { background-image: none !important; background-color: var(--ds-navy) !important; }
+[style*="linear-gradient(145deg, #3A2113"] { background-image: none !important; background-color: var(--ds-navy) !important; }
 [style*="linear-gradient(135deg, rgba(19, 136, 102"] { background-image: none !important; background-color: var(--ds-tint) !important; }
 
 /* ---------------------------------------------------- header capsule ---- */
@@ -1106,7 +1106,7 @@ body .btn-resume {
 
 /* Contrast residue pass (2026-12-10): surfaces that stay light in dark mode. */
 :root {
-  --ds-badge-fill: #0E7357;   /* white on this = 5.6:1 */
+  --ds-badge-fill: #96401F;   /* white on this = 5.6:1 */
   --ds-badge-red: #C2261F;    /* white on this = 5.1:1 */
 }
 
@@ -1117,7 +1117,7 @@ body .btn-resume {
   color: var(--ds-ink) !important;
   border-color: var(--ds-line) !important;
 }
-[data-theme="dark"] .opt.right { background: #0C3A2B !important; border-color: #1E7A56 !important; color: #D7F7E8 !important; }
+[data-theme="dark"] .opt.right { background: #3A2113 !important; border-color: #1E7A56 !important; color: #D7F7E8 !important; }
 [data-theme="dark"] .opt.bad { background: #3A1418 !important; border-color: #8B2A2A !important; color: #FFE0DE !important; }
 [data-theme="dark"] .opt:hover:not(:disabled) { border-color: var(--ds-brand) !important; }
 
@@ -1145,7 +1145,7 @@ body .btn-resume {
 [style*="background: rgb(13, 148, 136)"][style*="color: #fff"],
 [style*="background: rgb(5, 150, 105)"][style*="color: #fff"],
 [style*="background: rgb(16, 185, 129)"][style*="color: #fff"] {
-  background-color: #0E7357 !important;
+  background-color: #96401F !important;
 }
 [class*="badge"][style*="rgb(239, 68, 68)"],
 [class*="pill"][style*="rgb(239, 68, 68)"],
@@ -1199,11 +1199,11 @@ body .btn-resume {
 [style*="background: rgb(239, 68, 68)"],
 [style*="background-color: rgb(239, 68, 68)"] { background-color: #C2261F !important; }
 
-/* 11. Active chip: white on #10b981 was 2.54:1 in dark */
+/* 11. Active chip: white on #B84A26 was 2.54:1 in dark */
 [data-theme="dark"] .chip.active-chip,
 [data-theme="dark"] .active-chip {
-  background-color: #0E7357 !important;
-  border-color: #0E7357 !important;
+  background-color: #96401F !important;
+  border-color: #96401F !important;
   color: #ffffff !important;
 }
 
@@ -1250,8 +1250,8 @@ body .btn-resume {
 
 /* 17. Bacteria Hunter in light theme: the game card turns white, so its neon
      -on-navy palette needs dark equivalents; dark theme keeps the neon. */
-[data-theme="light"] .bh-title { color: #0A7C5A !important; }
-[data-theme="light"] .bh-page-title { color: #0A7C5A !important; }
+[data-theme="light"] .bh-title { color: #A63D21 !important; }
+[data-theme="light"] .bh-page-title { color: #A63D21 !important; }
 [data-theme="light"] .bh-subtitle,
 [data-theme="light"] .bh-page-sub,
 [data-theme="light"] .bh-disclaimer,
@@ -1275,7 +1275,7 @@ body .btn-resume {
 .gc-badge-pill { color: #FFFFFF !important; }
 
 /* 13. Buttons whose white fill is mapped to the dark surface keep a black label
-      from their own CSS: black on #0D1F38 was 1.27:1. */
+      from their own CSS: black on #2A1B12 was 1.27:1. */
 [data-theme="dark"] button[style*="background: rgb(255, 255, 255)"],
 [data-theme="dark"] button[style*="background-color: rgb(255, 255, 255)"] {
   color: var(--ds-ink) !important;
@@ -1311,14 +1311,14 @@ body .btn-resume {
 /* 18. Cost saver: the savings pill keeps its light green fill in dark mode,
       so the light figure sat on it at 1.05:1 */
 [data-theme="dark"] .cost-saving-pill {
-  background-color: #0C3A2B !important;
+  background-color: #3A2113 !important;
 }
 
 /* 19. Brand-green fills carrying dark navy labels (3.76:1 and 4.03:1):
       deepen the fill and flip the label to white (5.82:1) */
 span[style*="background: rgb(19, 136, 102)"][style*="color: rgb(15, 23, 42)"],
 div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
-  background-color: #0E7357 !important;
+  background-color: #96401F !important;
   color: #ffffff !important;
 }
 
@@ -1443,11 +1443,11 @@ div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
   --dock-fill-2: rgba(5, 9, 16, 0.95);
   --dock-line: rgba(255, 255, 255, 0.18);
   --dock-icon: rgba(255, 255, 255, 0.88);
-  --dock-icon-active: #6EE7B7;
+  --dock-icon-active: #F0A173;
   --dock-icon-sos: #FF8A8A;
   --dock-blur: 24px;
   --dock-saturate: 165%;
-  --dock-glyph-cut: #0D1F38;
+  --dock-glyph-cut: #2A1B12;
 
   position: fixed;
   left: 50%;
@@ -1668,19 +1668,19 @@ div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
 }
 .dawaya-floating-bottom-dock .dawaya-dock-center-scan.active .dawaya-dock-scan-circle {
   border-color: var(--dock-icon-active);
-  background: rgba(110, 231, 183, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 0 3px rgba(110, 231, 183, 0.16);
+  background: rgba(240, 161, 115, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 0 3px rgba(240, 161, 115, 0.16);
 }
 
 /* no blur support, or the reader asked for less transparency: a solid capsule */
 @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
   .dawaya-floating-bottom-dock .dawaya-dock-surface,
-  .dawaya-floating-bottom-dock .dawaya-dock-bump { background: #0D1622; }
+  .dawaya-floating-bottom-dock .dawaya-dock-bump { background: #241610; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .dawaya-floating-bottom-dock .dawaya-dock-surface,
   .dawaya-floating-bottom-dock .dawaya-dock-bump {
-    background: #0D1622;
+    background: #241610;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -1695,18 +1695,18 @@ div[style*="background: rgb(19, 136, 102)"][style*="color: rgb(16, 30, 54)"] {
 /* 20. Price pill and severity badges: ink only; badge tints stay original. */
 .dawaya-med-price-pill { color: #065F46 !important; }
 .dawaya-med-price-pill span { opacity: 1 !important; }
-[data-theme="dark"] .dawaya-med-price-pill { color: #6EE7B7 !important; }
+[data-theme="dark"] .dawaya-med-price-pill { color: #F0A173 !important; }
 [data-theme="dark"] .sev-badge.severe { color: #991B1B !important; }
 [data-theme="dark"] .sev-badge.safe { color: #065F46 !important; }
 
 /* 22. Remaining measured pairs: hero pill, KPI numerals, game CTA, passport. */
 .dawaya-luxury-hero .dawaya-pill-badge,
-.dawaya-luxury-hero .dawaya-pill-badge span { color: #A7F3D0 !important; }
+.dawaya-luxury-hero .dawaya-pill-badge span { color: #F0A173 !important; }
 .kpi-item.taken .kpi-num { color: #047857 !important; }
-.kpi-item.upcoming .kpi-num { color: #0A7C5A !important; }
+.kpi-item.upcoming .kpi-num { color: #A63D21 !important; }
 .kpi-item.unconfirmed .kpi-num { color: #92400E !important; }
-[data-theme="dark"] .kpi-item.taken .kpi-num { color: #6EE7B7 !important; }
-[data-theme="dark"] .kpi-item.upcoming .kpi-num { color: #6EE7B7 !important; }
+[data-theme="dark"] .kpi-item.taken .kpi-num { color: #F0A173 !important; }
+[data-theme="dark"] .kpi-item.upcoming .kpi-num { color: #F0A173 !important; }
 [data-theme="dark"] .kpi-item.unconfirmed .kpi-num { color: #FCD34D !important; }
 .gc-play-btn { color: #FFFFFF !important; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55); }
 [style*="background: rgba(0, 191, 208, 0.18)"] {

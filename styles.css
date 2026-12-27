@@ -1,18 +1,18 @@
 :root {
-  --navy: #101E36;
-  --blue: #008B99;
-  --teal: #00BFD0;
-  --teal-dark: #24C8B8;
-  --light-cyan: #9AE8E8;
+  --navy: #3A2113;
+  --blue: #A63D21;
+  --teal: #C65A35;
+  --teal-dark: #C65A35;
+  --light-cyan: #F0D9C4;
   --tint: #F3F7FC;
   --line: #D3E4EA;
-  --ink: #101E36;
+  --ink: #3A2113;
   --muted: #526B82;
   --white: #FFFFFF;
   --warn-bg: #fff7e0;
   --warn-line: #e2b33c;
   --danger: #b3261e;
-  --ok: #0a7c5a;
+  --ok: #A63D21;
   --ai-text: #12303f;
   --ai-text-strong: #0b3c5d;
   --ai-card-bg: #ffffff;
@@ -213,63 +213,63 @@ legend { font-weight: 600; padding-inline: 6px; }
    UPDATE 9 — Dark mode
    ══════════════════════════════════════════ */
 :root {
-  --navy: #101E36;
-  --blue: #008B99;
-  --teal: #00BFD0;
-  --teal-dark: #24C8B8;
-  --light-cyan: #9AE8E8;
+  --navy: #3A2113;
+  --blue: #A63D21;
+  --teal: #C65A35;
+  --teal-dark: #C65A35;
+  --light-cyan: #F0D9C4;
   --tint: #F3F7FC;
   --line: #D3E4EA;
-  --ink: #101E36;
+  --ink: #3A2113;
   --muted: #526B82;
   --white: #FFFFFF;
   --warn-bg: #fff7e0;
   --warn-line: #e2b33c;
   --danger: #b3261e;
-  --ok: #0a7c5a;
+  --ok: #A63D21;
   --bg: #F3F7FC;
   --card-bg: #FFFFFF;
-  --hero-bg: #101E36;
+  --hero-bg: #3A2113;
 }
 
 [data-theme="dark"] {
-  --navy: #7dd3fc;
-  --blue: #38bdf8;
-  --teal: #10b981;
-  --teal-dark: #059669;
-  --light-cyan: #bae6fd;
-  --tint: #132742;
-  --line: #243b5e;
-  --ink: #f8fafc;
-  --muted: #94a3b8;
+  --navy: #F0A173;
+  --blue: #F0A173;
+  --teal: #B84A26;
+  --teal-dark: #96401F;
+  --light-cyan: #F6E8D8;
+  --tint: #38261A;
+  --line: #4A3423;
+  --ink: #F7EAD9;
+  --muted: #C9AE97;
   --white: #ffffff;
   --warn-bg: #422006;
   --warn-line: #d97706;
   --danger: #f87171;
-  --ok: #34d399;
-  --bg: #07111e;
-  --card-bg: #0d1f38;
-  --hero-bg: #07101c;
+  --ok: #F0A173;
+  --bg: #1D120C;
+  --card-bg: #2A1B12;
+  --hero-bg: #1D120C;
   --ai-text: #e6edf3;
   --ai-text-strong: #bfe3d6;
-  --ai-card-bg: #0f2438;
-  --ai-card-line: #243b5e;
+  --ai-card-bg: #2A1B12;
+  --ai-card-line: #4A3423;
   --ai-triage-bg: linear-gradient(135deg, #0f2b22 0%, #0d2438 100%);
-  --ai-triage-chip-bg: #12283f;
+  --ai-triage-chip-bg: #38261A;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
    DAWAYA — Dark Mode Typography & High Contrast Legibility Engine
    ══════════════════════════════════════════════════════════════════════════ */
 [data-theme="dark"] body {
-  background: #07111e !important;
-  color: #f8fafc !important;
+  background: #1D120C !important;
+  color: #F7EAD9 !important;
 }
 
 [data-theme="dark"] .card {
-  background: #0d1f38 !important;
+  background: #2A1B12 !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
-  color: #f8fafc !important;
+  color: #F7EAD9 !important;
 }
 
 [data-theme="dark"] .card b,
@@ -278,11 +278,11 @@ legend { font-weight: 600; padding-inline: 6px; }
 [data-theme="dark"] .card h2,
 [data-theme="dark"] .card h3,
 [data-theme="dark"] .card h4 {
-  color: #f8fafc !important;
+  color: #F7EAD9 !important;
 }
 
 [data-theme="dark"] .card a:not(.btn):not(.chip):not(.badge):not([style*="background"]) {
-  color: #6EE7B7 !important;
+  color: #F0A173 !important;
 }
 
 [data-theme="dark"] h1,
@@ -291,17 +291,17 @@ legend { font-weight: 600; padding-inline: 6px; }
 [data-theme="dark"] h4,
 [data-theme="dark"] h5,
 [data-theme="dark"] h6 {
-  color: #f8fafc !important;
+  color: #F7EAD9 !important;
 }
 
 [data-theme="dark"] p,
 [data-theme="dark"] li,
 [data-theme="dark"] td {
-  color: #e2e8f0;
+  color: #EAD9C6;
 }
 
 [data-theme="dark"] label {
-  color: #cbd5e1 !important;
+  color: #EAD9C6 !important;
 }
 
 
@@ -315,19 +315,19 @@ legend { font-weight: 600; padding-inline: 6px; }
 [data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
 [data-theme="dark"] select,
 [data-theme="dark"] textarea {
-  background: #132742 !important;
-  color: #f8fafc !important;
+  background: #38261A !important;
+  color: #F7EAD9 !important;
   border-color: rgba(255, 255, 255, 0.22) !important;
 }
 
 [data-theme="dark"] select option {
-  background: #0d1f38 !important;
-  color: #f8fafc !important;
+  background: #2A1B12 !important;
+  color: #F7EAD9 !important;
 }
 
 [data-theme="dark"] input::placeholder,
 [data-theme="dark"] textarea::placeholder {
-  color: #94a3b8 !important;
+  color: #C9AE97 !important;
 }
 
 /* Buttons in dark mode */
@@ -335,14 +335,14 @@ legend { font-weight: 600; padding-inline: 6px; }
   color: #ffffff !important;
 }
 [data-theme="dark"] .btn.ghost {
-  color: #6EE7B7 !important;
-  border-color: #6EE7B7 !important;
+  color: #F0A173 !important;
+  border-color: #F0A173 !important;
 }
 
 /* Tables in dark mode */
 [data-theme="dark"] th {
-  background: #132742 !important;
-  color: #7dd3fc !important;
+  background: #38261A !important;
+  color: #F0A173 !important;
   border-bottom-color: rgba(255, 255, 255, 0.18) !important;
 }
 
@@ -365,13 +365,13 @@ legend { font-weight: 600; padding-inline: 6px; }
   border-color: rgba(16, 185, 129, 0.45) !important;
 }
 
-[data-theme="dark"] [style*="background: #f8fafc"],
+[data-theme="dark"] [style*="background: #F7EAD9"],
 [data-theme="dark"] [style*="background: #ffffff"],
 [data-theme="dark"] [style*="background:#ffffff"],
 [data-theme="dark"] [style*="background: white"],
 [data-theme="dark"] [style*="background: #f1f5f9"] {
-  background: #132742 !important;
-  color: #f8fafc !important;
+  background: #38261A !important;
+  color: #F7EAD9 !important;
 }
 
 [data-theme="dark"] [style*="background: #eff6ff"] {
@@ -587,7 +587,7 @@ body {
   background: rgba(245, 158, 11, 0.12);
 }
 .result-card.safe {
-  border-color: #10b981;
+  border-color: #B84A26;
   background: #ecfdf5;
 }
 [data-theme="dark"] .result-card.safe {
@@ -614,7 +614,7 @@ body {
 .sev-badge.safe {
   background: #d1fae5;
   color: #047857;
-  border: 1px solid #6ee7b7;
+  border: 1px solid #F0A173;
 }
 .nursing-box {
   background: rgba(13, 148, 136, 0.1);
@@ -839,7 +839,7 @@ body {
 .fab-badge {
   width: 9px;
   height: 9px;
-  background: #10b981;
+  background: #B84A26;
   border-radius: 50%;
   border: 1.5px solid #fff;
   display: inline-block;
@@ -911,7 +911,7 @@ body {
 .status-dot {
   width: 7px;
   height: 7px;
-  background: #10b981;
+  background: #B84A26;
   border-radius: 50%;
 }
 .online-status small {
@@ -1003,7 +1003,7 @@ body {
   border-radius: 999px;
   background: #e6f9f0;
   color: #065f46;
-  border: 1px solid #10b981;
+  border: 1px solid #B84A26;
 }
 .empty-tracker {
   text-align: center;
@@ -1075,7 +1075,7 @@ body {
   color: var(--teal-dark);
   line-height: 1;
 }
-.kpi-item.taken .kpi-num { color: #10b981; }
+.kpi-item.taken .kpi-num { color: #B84A26; }
 .kpi-item.upcoming .kpi-num { color: #0284c7; }
 .kpi-item.unconfirmed .kpi-num { color: #f59e0b; }
 .kpi-label {
@@ -1105,7 +1105,7 @@ body {
 }
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #17b8c4, #10b981);
+  background: linear-gradient(90deg, #17b8c4, #B84A26);
   border-radius: 999px;
   transition: width 0.4s ease;
 }
@@ -1390,7 +1390,7 @@ body {
   gap: 8px;
 }
 .cat-card.mild-card {
-  border-color: #10b981;
+  border-color: #B84A26;
   background: #f0fdf4;
 }
 [data-theme="dark"] .cat-card.mild-card {
@@ -1457,7 +1457,7 @@ body {
   background: rgba(245, 158, 11, 0.12);
 }
 .symptom-detail-card.mild {
-  border-color: #10b981;
+  border-color: #B84A26;
   background: #f0fdf4;
 }
 [data-theme="dark"] .symptom-detail-card.mild {
@@ -1639,7 +1639,7 @@ body {
   box-shadow: 0 6px 20px rgba(23, 184, 196, 0.4);
 }
 .btn-resume {
-  background: #10b981;
+  background: #B84A26;
   color: #fff;
   border-radius: 999px;
   padding: 10px 20px;
@@ -2005,7 +2005,7 @@ body {
   top: 0;
   left: 0;
   height: 100%;
-  background: linear-gradient(90deg, #17b8c4, #10b981);
+  background: linear-gradient(90deg, #17b8c4, #B84A26);
   border-radius: 6px 0 0 6px;
   transition: width 0.4s ease;
   display: flex;
@@ -2066,7 +2066,7 @@ body {
 .storage-badge.fridge {
   background: #e0f2fe;
   color: #0369a1;
-  border: 1.5px solid #7dd3fc;
+  border: 1.5px solid #F0A173;
 }
 .storage-badge.room {
   background: #fef3c7;
@@ -2079,7 +2079,7 @@ body {
   border: 2px solid var(--line);
 }
 .countdown-box.active-box {
-  border-color: #10b981;
+  border-color: #B84A26;
   background: #f0fdf4;
 }
 [data-theme="dark"] .countdown-box.active-box {
@@ -2188,7 +2188,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #cbd5e1;
+  color: #EAD9C6;
   text-decoration: none;
   font-size: 0.84rem;
   font-weight: 600;
@@ -2245,7 +2245,7 @@ body {
   letter-spacing: -0.01em;
 }
 .pro-hero-sub {
-  color: #cbd5e1;
+  color: #EAD9C6;
   max-width: 68ch;
   font-size: 1.03rem;
   line-height: 1.75;
@@ -2373,12 +2373,12 @@ body {
 .pro-metric-item strong {
   font-size: 1.55rem;
   font-weight: 800;
-  color: #38bdf8;
+  color: #F0A173;
   line-height: 1.2;
 }
 .pro-metric-item span {
   font-size: 0.8rem;
-  color: #e2e8f0;
+  color: #EAD9C6;
 }
 @media (max-width: 680px) {
   .pro-metrics-strip {
@@ -2449,7 +2449,7 @@ body {
 /* Professional Academic Footer */
 .pro-footer {
   background: #082336;
-  color: #e2e8f0;
+  color: #EAD9C6;
   padding: 36px 0 24px;
   margin-top: 44px;
   border-top: 4px solid #0e9aa7;
@@ -2468,17 +2468,17 @@ body {
   font-size: 0.9rem;
 }
 .pro-footer-links a {
-  color: #cbd5e1;
+  color: #EAD9C6;
   text-decoration: none;
   transition: color 0.15s;
 }
 .pro-footer-links a:hover {
-  color: #38bdf8;
+  color: #F0A173;
 }
 .pro-footer .notice {
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(255, 255, 255, 0.15);
-  color: #cbd5e1;
+  color: #EAD9C6;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -3251,7 +3251,7 @@ label,
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(23, 184, 196, 0.28);
-  color: #e2e8f0;
+  color: #EAD9C6;
   font-size: 1.05rem;
   display: inline-flex;
   align-items: center;
@@ -3293,7 +3293,7 @@ label,
   border-radius: 12px;
   border: 1px solid transparent;
   background: rgba(255, 255, 255, 0.025);
-  color: #e2e8f0;
+  color: #EAD9C6;
   text-decoration: none;
   text-align: start;
   font: inherit;
@@ -3367,7 +3367,7 @@ label,
 }
 
 .drawer-item .item-arrow {
-  color: #94a3b8;
+  color: #C9AE97;
   font-size: 0.88rem;
   opacity: 0.65;
   flex-shrink: 0;
@@ -3402,7 +3402,7 @@ label,
 
 /* Admin, Auth & Logout Action Items in Sidebar */
 .drawer-item.admin {
-  color: #cbd5e1;
+  color: #EAD9C6;
   font-size: 0.9rem;
 }
 
@@ -3558,7 +3558,7 @@ label,
   border-radius: 50%;
   background: #D2D1A3;
   border: 1.5px solid rgba(210, 209, 163, 0.9);
-  box-shadow: 0 2px 12px rgba(16, 30, 54, 0.28);
+  box-shadow: 0 2px 12px rgba(58, 33, 19, 0.28);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -4316,7 +4316,7 @@ html.bh-gaming, html.bh-gaming body { overflow: hidden; overscroll-behavior: non
 [data-theme="dark"] .radar-sync-bar.synced {
   background: rgba(16, 185, 129, 0.14);
   border-color: rgba(16, 185, 129, 0.4);
-  color: #6ee7b7;
+  color: #F0A173;
 }
 
 .radar-sync-bar.loading,
@@ -4920,11 +4920,11 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
 .verification-badge.verified {
   background: #ecfdf5;
   color: #065f46;
-  border: 1px solid #6ee7b7;
+  border: 1px solid #F0A173;
 }
 [data-theme="dark"] .verification-badge.verified {
   background: rgba(16, 185, 129, 0.18);
-  color: #6ee7b7;
+  color: #F0A173;
   border-color: rgba(16, 185, 129, 0.45);
 }
 .verification-badge.unverified {
@@ -5026,7 +5026,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: #e2e8f0;
+  color: #EAD9C6;
   font: inherit;
   font-size: 0.86rem;
   font-weight: 600;
@@ -5087,7 +5087,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.05);
-  color: #cbd5e1;
+  color: #EAD9C6;
   font: inherit;
   font-size: 0.75rem;
   font-weight: 600;
@@ -5143,7 +5143,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
   padding: 0 5px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
-  color: #e2e8f0;
+  color: #EAD9C6;
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1;
@@ -5234,7 +5234,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
 
 .ribbon-dropdown-sub {
   display: block;
-  color: #94a3b8;
+  color: #C9AE97;
   font-size: 0.76rem;
   line-height: 1.35;
 }
@@ -5245,7 +5245,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #cbd5e1;
+  color: #EAD9C6;
   font-size: 0.9rem;
   display: inline-flex;
   align-items: center;
@@ -5276,7 +5276,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #e2e8f0;
+  color: #EAD9C6;
   text-decoration: none;
   font-size: 0.86rem;
   font-weight: 600;
@@ -5333,7 +5333,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
 }
 
 .drawer-groups-hint {
-  color: #94a3b8;
+  color: #C9AE97;
   font-size: 0.76rem;
   font-weight: 600;
 }
@@ -5384,7 +5384,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
   padding: 10px 12px;
   background: transparent;
   border: none;
-  color: #e2e8f0;
+  color: #EAD9C6;
   font: inherit;
   text-align: start;
   cursor: pointer;
@@ -5438,7 +5438,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
 
 .drawer-group-sub {
   font-size: 0.73rem;
-  color: #94a3b8;
+  color: #C9AE97;
   line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 1;
@@ -5453,7 +5453,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #cbd5e1;
+  color: #EAD9C6;
   font-size: 0.74rem;
   font-weight: 700;
   display: inline-flex;
@@ -5471,7 +5471,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
 
 .drawer-group-chevron {
   font-size: 0.9rem;
-  color: #94a3b8;
+  color: #C9AE97;
   transition: transform 0.22s ease, color 0.18s ease;
   flex-shrink: 0;
 }
@@ -5652,13 +5652,13 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
 }
 
 .pro-mode-switch-btn.active-doctor {
-  background: linear-gradient(135deg, #0b3c5d, #0f766e);
+  background: linear-gradient(135deg, #0b3c5d, #B84A26);
   color: #ffffff;
   box-shadow: 0 3px 12px rgba(11, 60, 93, 0.4);
 }
 
 .clinical-pro-panel {
-  border-top: 4px solid #0f766e;
+  border-top: 4px solid #B84A26;
   background: linear-gradient(180deg, rgba(15, 118, 110, 0.05) 0%, var(--card-bg, #ffffff) 100%);
 }
 
@@ -5675,7 +5675,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
   display: inline-block;
   font-size: 0.78rem;
   font-weight: 800;
-  color: #0f766e;
+  color: #B84A26;
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -5684,7 +5684,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
   padding: 5px 10px;
   border-radius: 8px;
   background: rgba(15, 118, 110, 0.14);
-  color: #0f766e;
+  color: #B84A26;
   font-weight: 800;
   font-size: 0.85rem;
 }
@@ -5714,7 +5714,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
 
 .pkpd-val {
   font-size: 0.96rem;
-  color: #0f766e;
+  color: #B84A26;
   font-weight: 800;
 }
 
@@ -6387,23 +6387,23 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
 
 /* ══════════════════════════════════════════════════════════════════════════
    DAWAYA | دوايا — Luxury Healthcare SaaS Design System Additions
-   Palette: Deep Navy (#101E36), Primary Cyan (#00BFD0), Teal (#24C8B8),
-   Light Cyan (#9AE8E8), Soft Background (#F3F7FC), White (#FFFFFF)
+   Palette: Deep Navy (#3A2113), Primary Cyan (#C65A35), Teal (#C65A35),
+   Light Cyan (#F0D9C4), Soft Background (#F3F7FC), White (#FFFFFF)
    ══════════════════════════════════════════════════════════════════════════ */
 .top {
-  background: linear-gradient(135deg, #101E36 0%, #152746 100%) !important;
+  background: linear-gradient(135deg, #3A2113 0%, #4A2C1A 100%) !important;
   border-bottom: 1px solid rgba(0, 191, 208, 0.25);
 }
 
 .dawaya-luxury-hero {
   background: radial-gradient(circle at 85% 20%, rgba(0, 191, 208, 0.18), transparent 45%),
               radial-gradient(circle at 15% 80%, rgba(36, 200, 184, 0.15), transparent 50%),
-              linear-gradient(135deg, #101E36 0%, #162A4A 60%, #0E1B31 100%);
+              linear-gradient(135deg, #3A2113 0%, #4A2C1A 60%, #2A1B12 100%);
   color: #FFFFFF;
   border-radius: 24px;
   padding: 32px 28px;
   border: 1px solid rgba(0, 191, 208, 0.28);
-  box-shadow: 0 20px 50px rgba(16, 30, 54, 0.22);
+  box-shadow: 0 20px 50px rgba(58, 33, 19, 0.22);
   position: relative;
   overflow: hidden;
 }
@@ -6416,7 +6416,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
   border-radius: 999px;
   background: rgba(0, 191, 208, 0.16);
   border: 1px solid rgba(154, 232, 232, 0.4);
-  color: #9AE8E8;
+  color: #F0D9C4;
   font-size: 0.84rem;
   font-weight: 700;
 }
@@ -6432,12 +6432,12 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 18px 16px;
-  box-shadow: 0 4px 16px rgba(16, 30, 54, 0.04);
+  box-shadow: 0 4px 16px rgba(58, 33, 19, 0.04);
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 .dawaya-kpi-card:hover {
   transform: translateY(-2px);
-  border-color: #00BFD0;
+  border-color: #C65A35;
 }
 
 .dawaya-section-card {
@@ -6445,7 +6445,7 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: 24px;
-  box-shadow: 0 8px 24px rgba(16, 30, 54, 0.04);
+  box-shadow: 0 8px 24px rgba(58, 33, 19, 0.04);
 }
 
 .dawaya-warn-chip {
@@ -6538,21 +6538,21 @@ html.bh-gaming .ms-wrapper.ms-immersive .ms-action-zone { position: absolute !im
 /* ══════════════════════════════════════════════════════════════════════════
    DAWAYA | دوايا — Design 2 Executive Unified Glass Capsule & Vector Tabs
    Matches Reference Design 1794117195504.jpg:
-   - Deep Navy (#0D1F38), Warm Sage-Gold (#CFD29D), Emerald (#138866)
+   - Deep Navy (#2A1B12), Warm Sage-Gold (#CFD29D), Emerald (#A63D21)
    - Full untruncated "دوايا | DAWAYA" title next to circular sage-gold logo
    - Unified frosted glass capsule on the opposite side (Avatar + Globe + Moon + Exit/Menu)
    - Borderless vector navigation tabs with glowing #CFD29D bottom indicator bar
    ══════════════════════════════════════════════════════════════════════════ */
 :root {
-  --navy: #0D1F38;
-  --blue: #138866;
-  --teal: #138866;
+  --navy: #2A1B12;
+  --blue: #A63D21;
+  --teal: #A63D21;
   --teal-dark: #0F6E52;
   --light-cyan: #CFD29D;
 }
 
 header.top.dawaya-v2-header {
-  background: linear-gradient(180deg, #0D1F38 0%, #0A192E 100%) !important;
+  background: linear-gradient(180deg, #2A1B12 0%, #241610 100%) !important;
   border-bottom: 1px solid rgba(207, 210, 157, 0.18) !important;
   box-shadow: 0 10px 30px rgba(6, 15, 29, 0.45) !important;
 }
@@ -6702,7 +6702,7 @@ header.top.dawaya-v2-header {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  color: #E2E8F0 !important;
+  color: #EAD9C6 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -6721,7 +6721,7 @@ header.top.dawaya-v2-header {
 
 /* Row 2: Borderless Vector Navigation Tabs with Sage-Gold Indicator Line */
 .quick-ribbon-wrap.dawaya-v2-ribbon-wrap {
-  background: #0D1F38 !important;
+  background: #2A1B12 !important;
   border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
   border-bottom: 1px solid rgba(207, 210, 157, 0.16) !important;
   padding-top: 2px !important;
@@ -6767,7 +6767,7 @@ header.top.dawaya-v2-header {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  color: #E2E8F0 !important;
+  color: #EAD9C6 !important;
   text-decoration: none !important;
   cursor: pointer !important;
   white-space: nowrap !important;
@@ -6786,7 +6786,7 @@ header.top.dawaya-v2-header {
   align-items: center !important;
   justify-content: center !important;
   height: 26px !important;
-  color: #E2E8F0 !important;
+  color: #EAD9C6 !important;
   transition: color 0.2s ease, filter 0.2s ease, transform 0.2s ease !important;
 }
 
@@ -6921,7 +6921,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  color: #CBD5E1;
+  color: #EAD9C6;
   background: transparent;
   border: none;
   border-radius: 14px;
@@ -6967,7 +6967,7 @@ body {
   width: 48px;
   height: 48px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #138866 0%, #0F6E52 100%);
+  background: linear-gradient(135deg, #A63D21 0%, #0F6E52 100%);
   border: 2px solid #CFD29D;
   box-shadow: 0 8px 20px rgba(19, 136, 102, 0.52);
   display: inline-flex;
@@ -7069,7 +7069,7 @@ h1, h2, h3, h4, h5, h6, p, span, strong, a, button, li, td, th {
   align-items: center !important;
   gap: 6px !important;
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.3) 0%, rgba(5, 150, 105, 0.5) 100%) !important;
-  border: 1.5px solid #10b981 !important;
+  border: 1.5px solid #B84A26 !important;
   border-radius: 999px !important;
   padding: 4px 12px 4px 8px !important;
   color: #ffffff !important;
@@ -7119,21 +7119,21 @@ h1, h2, h3, h4, h5, h6, p, span, strong, a, button, li, td, th {
 :root[data-theme="dark"],
 html[data-theme="dark"],
 [data-theme="dark"] {
-  --navy: #7dd3fc !important;
-  --blue: #38bdf8 !important;
-  --teal: #10b981 !important;
-  --teal-dark: #34d399 !important;
-  --light-cyan: #bae6fd !important;
-  --tint: #132742 !important;
-  --line: #243b5e !important;
-  --ink: #f8fafc !important;
-  --muted: #94a3b8 !important;
+  --navy: #F0A173 !important;
+  --blue: #F0A173 !important;
+  --teal: #B84A26 !important;
+  --teal-dark: #F0A173 !important;
+  --light-cyan: #F6E8D8 !important;
+  --tint: #38261A !important;
+  --line: #4A3423 !important;
+  --ink: #F7EAD9 !important;
+  --muted: #C9AE97 !important;
   --white: #ffffff !important;
-  --text: #f8fafc !important;
+  --text: #F7EAD9 !important;
   --border: rgba(255, 255, 255, 0.22) !important;
-  --card-bg: #0d1f38 !important;
-  --bg: #07111e !important;
-  --hero-bg: #07101c !important;
+  --card-bg: #2A1B12 !important;
+  --bg: #1D120C !important;
+  --hero-bg: #1D120C !important;
 }
 
 /* quick-symptom chips: light keeps the white pill, dark gets the dark card
@@ -7171,8 +7171,8 @@ select {
   appearance: none !important;
   -webkit-appearance: none !important;
   -moz-appearance: none !important;
-  background-color: var(--card-bg, #0d1f38) !important;
-  color: var(--ink, #f8fafc) !important;
+  background-color: var(--card-bg, #2A1B12) !important;
+  color: var(--ink, #F7EAD9) !important;
   border: 1.5px solid rgba(16, 185, 129, 0.4) !important;
   border-radius: 12px !important;
   padding: 10px 14px !important;
@@ -7196,14 +7196,14 @@ select {
 }
 
 select:focus {
-  border-color: #10b981 !important;
+  border-color: #B84A26 !important;
   box-shadow: 0 0 14px rgba(16, 185, 129, 0.45) !important;
   outline: none !important;
 }
 
 select option {
-  background: #0d1f38 !important;
-  color: #f8fafc !important;
+  background: #2A1B12 !important;
+  color: #F7EAD9 !important;
   padding: 12px 14px !important;
   font-size: 0.92rem !important;
   font-weight: 700 !important;
@@ -7211,13 +7211,13 @@ select option {
 
 :root:not([data-theme="dark"]) select {
   background-color: #ffffff !important;
-  color: #0D1F38 !important;
-  border-color: #cbd5e1 !important;
+  color: #2A1B12 !important;
+  border-color: #EAD9C6 !important;
 }
 
 :root:not([data-theme="dark"]) select option {
   background: #ffffff !important;
-  color: #0D1F38 !important;
+  color: #2A1B12 !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -7227,28 +7227,28 @@ select option {
   text-align: start !important;
   padding: 14px 16px !important;
   border-radius: 16px !important;
-  border: 1.5px solid #cbd5e1 !important;
+  border: 1.5px solid #EAD9C6 !important;
   background: #ffffff !important;
-  color: #0D1F38 !important;
+  color: #2A1B12 !important;
   cursor: pointer !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
   gap: 8px !important;
   transition: all 0.18s ease !important;
-  box-shadow: 0 4px 12px rgba(16, 30, 54, 0.05) !important;
+  box-shadow: 0 4px 12px rgba(58, 33, 19, 0.05) !important;
   text-decoration: none !important;
   box-sizing: border-box !important;
 }
 
 .dawaya-choice-card:hover {
-  border-color: #10b981 !important;
+  border-color: #B84A26 !important;
   transform: translateY(-2px) !important;
   box-shadow: 0 8px 20px rgba(16, 185, 129, 0.18) !important;
 }
 
 .dawaya-choice-card.selected {
-  border: 2.5px solid #059669 !important;
+  border: 2.5px solid #96401F !important;
   background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%) !important;
   box-shadow: 0 0 16px rgba(16, 185, 129, 0.35) !important;
   transform: scale(1.02) !important;
@@ -7258,7 +7258,7 @@ select option {
   font-size: 0.96rem !important;
   font-weight: 900 !important;
   display: block !important;
-  color: #0D1F38 !important;
+  color: #2A1B12 !important;
   margin-bottom: 3px !important;
 }
 
@@ -7287,7 +7287,7 @@ select option {
   color: #334155 !important;
   align-self: flex-start !important;
   margin-top: 4px !important;
-  border: 1px solid #cbd5e1 !important;
+  border: 1px solid #EAD9C6 !important;
 }
 
 .dawaya-choice-card.selected .choice-badge {
@@ -7301,7 +7301,7 @@ select option {
   width: 22px !important;
   height: 22px !important;
   border-radius: 50% !important;
-  background: #10b981 !important;
+  background: #B84A26 !important;
   color: #ffffff !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -7314,7 +7314,7 @@ select option {
   width: 18px !important;
   height: 18px !important;
   border-radius: 50% !important;
-  border: 1.5px solid #94a3b8 !important;
+  border: 1.5px solid #C9AE97 !important;
   display: inline-block !important;
 }
 
@@ -7322,9 +7322,9 @@ select option {
 .dawaya-choice-pill {
   padding: 12px 14px !important;
   border-radius: 14px !important;
-  border: 1.5px solid #cbd5e1 !important;
+  border: 1.5px solid #EAD9C6 !important;
   background: #ffffff !important;
-  color: #0D1F38 !important;
+  color: #2A1B12 !important;
   cursor: pointer !important;
   display: flex !important;
   align-items: center !important;
@@ -7333,15 +7333,15 @@ select option {
   font-weight: 800 !important;
   font-size: 0.94rem !important;
   transition: all 0.18s ease !important;
-  box-shadow: 0 3px 10px rgba(16, 30, 54, 0.04) !important;
+  box-shadow: 0 3px 10px rgba(58, 33, 19, 0.04) !important;
 }
 
 .dawaya-choice-pill:hover {
-  border-color: #10b981 !important;
+  border-color: #B84A26 !important;
 }
 
 .dawaya-choice-pill.selected {
-  border: 2px solid #059669 !important;
+  border: 2px solid #96401F !important;
   background: #ecfdf5 !important;
   color: #065f46 !important;
   box-shadow: 0 0 12px rgba(16, 185, 129, 0.3) !important;
@@ -7351,21 +7351,21 @@ select option {
 .dawaya-organ-pill {
   padding: 10px 12px !important;
   border-radius: 14px !important;
-  border: 1.5px solid #cbd5e1 !important;
+  border: 1.5px solid #EAD9C6 !important;
   background: #ffffff !important;
-  color: #0D1F38 !important;
+  color: #2A1B12 !important;
   cursor: pointer !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   gap: 3px !important;
   transition: all 0.18s ease !important;
-  box-shadow: 0 3px 10px rgba(16, 30, 54, 0.04) !important;
+  box-shadow: 0 3px 10px rgba(58, 33, 19, 0.04) !important;
 }
 
 .dawaya-organ-pill b {
   font-size: 0.88rem !important;
-  color: #0D1F38 !important;
+  color: #2A1B12 !important;
 }
 
 .dawaya-organ-pill span.sub {
@@ -7388,83 +7388,83 @@ select option {
    ══════════════════════════════════════════════════════════════════════════ */
 [data-theme="dark"] .dawaya-choice-card {
   border-color: rgba(255, 255, 255, 0.22) !important;
-  background: #0d1f38 !important;
-  color: #f8fafc !important;
+  background: #2A1B12 !important;
+  color: #F7EAD9 !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
 }
 
 [data-theme="dark"] .dawaya-choice-card:hover {
-  border-color: #10b981 !important;
+  border-color: #B84A26 !important;
   box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3) !important;
 }
 
 [data-theme="dark"] .dawaya-choice-card.selected {
-  border-color: #10b981 !important;
+  border-color: #B84A26 !important;
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.28) 0%, rgba(6, 95, 70, 0.45) 100%) !important;
   box-shadow: 0 0 20px rgba(16, 185, 129, 0.5) !important;
 }
 
 [data-theme="dark"] .dawaya-choice-card .choice-title {
-  color: #f8fafc !important;
+  color: #F7EAD9 !important;
 }
 
 [data-theme="dark"] .dawaya-choice-card.selected .choice-title {
-  color: #34d399 !important;
+  color: #F0A173 !important;
 }
 
 [data-theme="dark"] .dawaya-choice-card .choice-desc {
-  color: #cbd5e1 !important;
+  color: #EAD9C6 !important;
 }
 
 [data-theme="dark"] .dawaya-choice-card.selected .choice-desc {
-  color: #e2e8f0 !important;
+  color: #EAD9C6 !important;
 }
 
 [data-theme="dark"] .dawaya-choice-card .choice-badge {
   background: rgba(255, 255, 255, 0.1) !important;
-  color: #cbd5e1 !important;
+  color: #EAD9C6 !important;
   border-color: rgba(255, 255, 255, 0.2) !important;
 }
 
 [data-theme="dark"] .dawaya-choice-card.selected .choice-badge {
   background: rgba(16, 185, 129, 0.3) !important;
-  color: #34d399 !important;
-  border-color: #10b981 !important;
+  color: #F0A173 !important;
+  border-color: #B84A26 !important;
 }
 
 [data-theme="dark"] .dawaya-choice-pill {
   border-color: rgba(255, 255, 255, 0.22) !important;
-  background: #0d1f38 !important;
-  color: #f8fafc !important;
+  background: #2A1B12 !important;
+  color: #F7EAD9 !important;
 }
 
 [data-theme="dark"] .dawaya-choice-pill.selected {
-  border-color: #10b981 !important;
+  border-color: #B84A26 !important;
   background: rgba(16, 185, 129, 0.28) !important;
-  color: #34d399 !important;
+  color: #F0A173 !important;
 }
 
 [data-theme="dark"] .dawaya-organ-pill {
   border-color: rgba(255, 255, 255, 0.2) !important;
-  background: #0d1f38 !important;
-  color: #f8fafc !important;
+  background: #2A1B12 !important;
+  color: #F7EAD9 !important;
 }
 
 [data-theme="dark"] .dawaya-organ-pill b {
-  color: #f8fafc !important;
+  color: #F7EAD9 !important;
 }
 
 [data-theme="dark"] .dawaya-organ-pill span.sub {
-  color: #94a3b8 !important;
+  color: #C9AE97 !important;
 }
 
 [data-theme="dark"] .dawaya-organ-pill.selected {
-  border-color: #6EE7B7 !important;
+  border-color: #F0A173 !important;
   background: rgba(16, 185, 129, 0.28) !important;
 }
 
 [data-theme="dark"] .dawaya-organ-pill.selected b {
-  color: #6EE7B7 !important;
+  color: #F0A173 !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -7475,9 +7475,9 @@ select option {
   min-height: 44px !important;
   padding: 10px 16px !important;
   border-radius: 999px !important;
-  border: 1.5px solid #cbd5e1 !important;
+  border: 1.5px solid #EAD9C6 !important;
   background: #ffffff !important;
-  color: #0D1F38 !important;
+  color: #2A1B12 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -7487,14 +7487,14 @@ select option {
   font-size: 0.94rem !important;
   font-weight: 800 !important;
   text-align: start !important;
-  box-shadow: 0 2px 6px rgba(16, 30, 54, 0.04) !important;
+  box-shadow: 0 2px 6px rgba(58, 33, 19, 0.04) !important;
   transition: all 0.18s ease !important;
   box-sizing: border-box !important;
 }
 
 .dawaya-smart-select-trigger:hover,
 .dawaya-smart-select-trigger:focus {
-  border-color: #10b981 !important;
+  border-color: #B84A26 !important;
   box-shadow: 0 0 12px rgba(16, 185, 129, 0.25) !important;
   outline: none !important;
 }
@@ -7515,7 +7515,7 @@ select option {
 }
 
 .dawaya-smart-select-text {
-  color: #0D1F38 !important;
+  color: #2A1B12 !important;
   font-weight: 800 !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
@@ -7528,7 +7528,7 @@ select option {
 }
 
 .dawaya-smart-select-arrow {
-  color: #10b981 !important;
+  color: #B84A26 !important;
   font-size: 1.1rem !important;
   font-weight: 900 !important;
   flex-shrink: 0 !important;
@@ -7556,17 +7556,17 @@ select option {
   overflow-y: auto !important;
   background: #ffffff !important;
   border-radius: 24px !important;
-  border: 2px solid #10b981 !important;
+  border: 2px solid #B84A26 !important;
   padding: 18px 20px 22px !important;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
-  color: #0D1F38 !important;
+  color: #2A1B12 !important;
 }
 
 .dawaya-smart-select-handle {
   width: 44px !important;
   height: 5px !important;
   border-radius: 999px !important;
-  background: #cbd5e1 !important;
+  background: #EAD9C6 !important;
   margin: 0 auto 12px !important;
 }
 
@@ -7577,14 +7577,14 @@ select option {
   gap: 12px !important;
   margin-bottom: 16px !important;
   padding-bottom: 12px !important;
-  border-bottom: 1px solid #e2e8f0 !important;
+  border-bottom: 1px solid #EAD9C6 !important;
 }
 
 .dawaya-smart-select-title {
   margin: 0 !important;
   font-size: 1.15rem !important;
   font-weight: 900 !important;
-  color: #0D1F38 !important;
+  color: #2A1B12 !important;
 }
 
 .dawaya-smart-select-sub {
@@ -7597,9 +7597,9 @@ select option {
   width: 34px !important;
   height: 34px !important;
   border-radius: 50% !important;
-  border: 1px solid #cbd5e1 !important;
+  border: 1px solid #EAD9C6 !important;
   background: #f1f5f9 !important;
-  color: #0D1F38 !important;
+  color: #2A1B12 !important;
   font-size: 1rem !important;
   font-weight: 900 !important;
   cursor: pointer !important;
@@ -7617,23 +7617,23 @@ select option {
 
 /* Dark Theme Overrides for SmartChoiceSelect */
 [data-theme="dark"] .dawaya-smart-select-trigger {
-  background: #132742 !important;
+  background: #38261A !important;
   border-color: rgba(255, 255, 255, 0.25) !important;
-  color: #f8fafc !important;
+  color: #F7EAD9 !important;
 }
 
 [data-theme="dark"] .dawaya-smart-select-text {
-  color: #f8fafc !important;
+  color: #F7EAD9 !important;
 }
 
 [data-theme="dark"] .dawaya-smart-select-placeholder {
-  color: #94a3b8 !important;
+  color: #C9AE97 !important;
 }
 
 [data-theme="dark"] .dawaya-smart-select-sheet {
-  background: #0d1f38 !important;
-  border-color: #10b981 !important;
-  color: #f8fafc !important;
+  background: #2A1B12 !important;
+  border-color: #B84A26 !important;
+  color: #F7EAD9 !important;
 }
 
 [data-theme="dark"] .dawaya-smart-select-header {
@@ -7641,17 +7641,17 @@ select option {
 }
 
 [data-theme="dark"] .dawaya-smart-select-title {
-  color: #f8fafc !important;
+  color: #F7EAD9 !important;
 }
 
 [data-theme="dark"] .dawaya-smart-select-sub {
-  color: #94a3b8 !important;
+  color: #C9AE97 !important;
 }
 
 [data-theme="dark"] .dawaya-smart-select-close {
   background: rgba(255, 255, 255, 0.1) !important;
   border-color: rgba(255, 255, 255, 0.2) !important;
-  color: #f8fafc !important;
+  color: #F7EAD9 !important;
   min-width: 44px; min-height: 44px;
 }
 
@@ -7661,7 +7661,7 @@ select option {
 .dawaya-med-card-v3 {
   background: #ffffff !important;
   border-radius: 22px !important;
-  border: 1.5px solid #e2e8f0 !important;
+  border: 1.5px solid #EAD9C6 !important;
   padding: 16px 18px !important;
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06) !important;
   display: flex !important;
@@ -7676,7 +7676,7 @@ select option {
 .dawaya-med-card-v3:hover {
   transform: translateY(-3px) !important;
   box-shadow: 0 16px 36px rgba(16, 185, 129, 0.14) !important;
-  border-color: #10b981 !important;
+  border-color: #B84A26 !important;
 }
 
 /* Top Action Icons Row (Bookmark, Share, Info) */
@@ -7692,8 +7692,8 @@ select option {
   width: 32px !important;
   height: 32px !important;
   border-radius: 50% !important;
-  border: 1px solid #e2e8f0 !important;
-  background: #f8fafc !important;
+  border: 1px solid #EAD9C6 !important;
+  background: #F7EAD9 !important;
   color: #64748b !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -7706,8 +7706,8 @@ select option {
 
 .dawaya-med-icon-btn:hover {
   background: #ecfdf5 !important;
-  color: #059669 !important;
-  border-color: #10b981 !important;
+  color: #96401F !important;
+  border-color: #B84A26 !important;
   transform: scale(1.06) !important;
 }
 
@@ -7738,7 +7738,7 @@ select option {
 }
 
 .dawaya-med-card-v3-title-link:hover {
-  color: #059669 !important;
+  color: #96401F !important;
 }
 
 .dawaya-med-card-v3-ing {
@@ -7768,7 +7768,7 @@ select option {
   font-size: 0.92rem !important;
   padding: 5px 14px !important;
   border-radius: 10px !important;
-  border: 1px solid #a7f3d0 !important;
+  border: 1px solid #F0A173 !important;
   white-space: nowrap !important;
 }
 
@@ -7783,7 +7783,7 @@ select option {
   font-size: 0.75rem !important;
   padding: 4px 10px !important;
   border-radius: 999px !important;
-  border: 1px solid #bae6fd !important;
+  border: 1px solid #F6E8D8 !important;
 }
 
 /* Full-Width Bottom Safety Status Bar (Green Safe / Red Warning) */
@@ -7822,51 +7822,51 @@ select option {
 .dawaya-med-safety-strip.unknown {
   background: #f1f5f9 !important;
   color: #475569 !important;
-  border: 1px solid #cbd5e1 !important;
+  border: 1px solid #EAD9C6 !important;
 }
 
 /* Dark Mode Adaptations for Medicine Card V3 */
 [data-theme="dark"] .dawaya-med-card-v3 {
-  background: #0d1f38 !important;
+  background: #2A1B12 !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35) !important;
 }
 
 [data-theme="dark"] .dawaya-med-card-v3-title {
-  color: #f8fafc !important;
+  color: #F7EAD9 !important;
 }
 
 [data-theme="dark"] .dawaya-med-card-v3-ing {
-  color: #cbd5e1 !important;
+  color: #EAD9C6 !important;
 }
 
 [data-theme="dark"] .dawaya-med-icon-btn {
   background: rgba(255, 255, 255, 0.08) !important;
   border-color: rgba(255, 255, 255, 0.16) !important;
-  color: #cbd5e1 !important;
+  color: #EAD9C6 !important;
 }
 
 [data-theme="dark"] .dawaya-med-icon-btn:hover {
   background: rgba(16, 185, 129, 0.25) !important;
-  color: #34d399 !important;
-  border-color: #10b981 !important;
+  color: #F0A173 !important;
+  border-color: #B84A26 !important;
 }
 
 [data-theme="dark"] .dawaya-med-price-pill {
   background: rgba(16, 185, 129, 0.22) !important;
-  color: #34d399 !important;
+  color: #F0A173 !important;
   border-color: rgba(16, 185, 129, 0.45) !important;
 }
 
 [data-theme="dark"] .dawaya-med-hydration-chip {
   background: rgba(2, 132, 199, 0.25) !important;
-  color: #7dd3fc !important;
+  color: #F0A173 !important;
   border-color: rgba(56, 189, 248, 0.4) !important;
 }
 
 [data-theme="dark"] .dawaya-med-safety-strip.safe {
   background: rgba(16, 185, 129, 0.18) !important;
-  color: #6ee7b7 !important;
+  color: #F0A173 !important;
   border-color: rgba(16, 185, 129, 0.4) !important;
 }
 
@@ -7878,7 +7878,7 @@ select option {
 
 [data-theme="dark"] .dawaya-med-safety-strip.unknown {
   background: rgba(100, 116, 139, 0.22) !important;
-  color: #cbd5e1 !important;
+  color: #EAD9C6 !important;
   border-color: rgba(148, 163, 184, 0.45) !important;
 }
 
@@ -7939,7 +7939,7 @@ button:active:not(:disabled), .btn:active:not(:disabled) {
   inset-inline: 0;
   z-index: 60;
   background: #ffffff;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid #EAD9C6;
   border-radius: 16px;
   box-shadow: 0 18px 42px rgba(13, 31, 56, 0.18);
   max-height: 420px;
@@ -7956,7 +7956,7 @@ button:active:not(:disabled), .btn:active:not(:disabled) {
   font-size: 0.78rem;
   font-weight: 800;
   color: #065f46;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #EAD9C6;
   margin-bottom: 4px;
 }
 
@@ -8010,14 +8010,14 @@ button:active:not(:disabled), .btn:active:not(:disabled) {
 .dawaya-suggestion-price {
   font-size: 0.78rem;
   font-weight: 800;
-  color: #008B99;
+  color: #A63D21;
   white-space: nowrap;
 }
 
 .dawaya-suggestion-filter-btn {
   background: #f1f5f9;
-  color: #0D1F38;
-  border: 1px solid #cbd5e1;
+  color: #2A1B12;
+  border: 1px solid #EAD9C6;
   border-radius: 999px;
   padding: 3px 9px;
   font-size: 0.72rem;
@@ -8026,9 +8026,9 @@ button:active:not(:disabled), .btn:active:not(:disabled) {
 }
 
 .dawaya-suggestion-filter-btn:hover {
-  background: #138866;
+  background: #A63D21;
   color: #ffffff;
-  border-color: #138866;
+  border-color: #A63D21;
 }
 
 .dawaya-suggestions-footer-btn {
@@ -8036,9 +8036,9 @@ button:active:not(:disabled), .btn:active:not(:disabled) {
   margin-top: 4px;
   padding: 9px 12px;
   border: none;
-  border-top: 1px solid #e2e8f0;
-  background: #f8fafc;
-  color: #008B99;
+  border-top: 1px solid #EAD9C6;
+  background: #F7EAD9;
+  color: #A63D21;
   font-weight: 900;
   font-size: 0.82rem;
   border-radius: 0 0 10px 10px;
@@ -8098,7 +8098,7 @@ button:active:not(:disabled), .btn:active:not(:disabled) {
   font-size: 0.76rem;
   font-weight: 800;
   text-decoration: none;
-  color: #E2E8F0;
+  color: #EAD9C6;
   background: rgba(7, 20, 30, 0.88);
   border: 1px solid rgba(207, 210, 157, 0.32);
   backdrop-filter: blur(12px);
@@ -8109,7 +8109,7 @@ button:active:not(:disabled), .btn:active:not(:disabled) {
 }
 .dawaya-qa-pill:hover {
   color: #FFFFFF;
-  border-color: #24C8B8;
+  border-color: #C65A35;
   transform: translateY(-1px);
 }
 .dawaya-qa-pill.is-on {
@@ -8322,7 +8322,7 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; flex: n
   .capsule-signin-btn {
     padding-inline: 10px !important; min-width: 40px !important; min-height: 40px !important;
     justify-content: center !important; gap: 5px !important;
-    background: #0A7C5A !important; border-color: #0A7C5A !important;
+    background: #A63D21 !important; border-color: #A63D21 !important;
     color: #ffffff !important;
   }
 }
@@ -8349,7 +8349,7 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; flex: n
   z-index: 100000;
   padding: 10px 16px;
   border-radius: 0 0 10px 10px;
-  background: #0A7C5A;
+  background: #A63D21;
   color: #ffffff;
   font-weight: 800;
   text-decoration: none;
@@ -8361,17 +8361,17 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; flex: n
 /* Modal close buttons: always visible ×, 44px touch target (2026-12-25) */
 .close-btn {
   width: 44px; height: 44px; min-width: 44px; min-height: 44px;
-  border-radius: 50%; border: 1px solid var(--line, #cbd5e1);
+  border-radius: 50%; border: 1px solid var(--line, #EAD9C6);
   background: var(--card, #ffffff); color: var(--text, #16233a);
   display: inline-flex; align-items: center; justify-content: center;
   cursor: pointer; flex-shrink: 0; line-height: 1;
 }
-.close-btn:hover { border-color: #94a3b8; }
+.close-btn:hover { border-color: #C9AE97; }
 .close-btn:focus-visible, .close-popup-btn:focus-visible,
 .ribbon-dropdown-close:focus-visible, .dawaya-smart-select-close:focus-visible {
   outline: 3px solid #2ec4b6; outline-offset: 2px;
 }
-[data-theme="dark"] .close-btn { background: #132742; color: #f8fafc; border-color: rgba(255,255,255,0.25); }
+[data-theme="dark"] .close-btn { background: #38261A; color: #F7EAD9; border-color: rgba(255,255,255,0.25); }
 button[aria-label^="إغلاق"], button[aria-label^="Close"] {
   min-width: 44px; min-height: 44px;
 }
@@ -8490,15 +8490,15 @@ button[aria-label^="إغلاق"], button[aria-label^="Close"] {
   stroke-linejoin: round;
 }
 [data-theme="dark"] .dawaya-quick-menu.dawaya-quick-center {
-  background: #0d1f38;
-  color: #f8fafc;
+  background: #2A1B12;
+  color: #F7EAD9;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
-[data-theme="dark"] .dawaya-quick-close { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+[data-theme="dark"] .dawaya-quick-close { background: rgba(16, 185, 129, 0.18); color: #F0A173; }
 [data-theme="dark"] .dawaya-quick-choices { border-top-color: rgba(255, 255, 255, 0.14); }
 [data-theme="dark"] .dawaya-quick-menu .dawaya-quick-choices button:hover,
 [data-theme="dark"] .dawaya-quick-menu .dawaya-quick-choices button:active { background: rgba(16, 185, 129, 0.18); }
-[data-theme="dark"] .dawaya-quick-menu .dawaya-quick-choices button svg { stroke: #34d399; }
+[data-theme="dark"] .dawaya-quick-menu .dawaya-quick-choices button svg { stroke: #F0A173; }
 
 @media (max-width: 640px) {
   .grid.dawaya-med-grid-two {
