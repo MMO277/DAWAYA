@@ -261,11 +261,13 @@ service cloud.firestore {
           && validChatMessage(newList.removeAll(oldMsgs)[0], sender);
     }
     // Chat expiry may only move forward, at most ~25h out, and only as part
-    // of appending a message — never shortened to hide history.
+    // of appending a message — never shortened to hide history. The order
+    // chat lives in commerceOrderChats/{orderId} (field `messages`), never
+    // on the courier-readable order document (2026-12-27 separation).
     function chatExpiryOk() {
       let affected = request.resource.data.diff(resource.data).affectedKeys();
       return !('chatExpiresAt' in affected)
-          || ('chat' in affected
+          || ('messages' in affected
               && request.resource.data.chatExpiresAt is number
               && request.resource.data.chatExpiresAt >= resource.data.get('chatExpiresAt', 0)
               && request.resource.data.chatExpiresAt <= request.time.toMillis() + 90000000);
@@ -1673,7 +1675,10 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // ── Order field ownership: a patient owns contact details and chat, never status ──
+    // ── Order field ownership: a patient owns contact details, never status.
+    // Chat is NOT an order field any more: it lives in
+    // commerceOrderChats/{orderId} so the assigned courier, who reads the
+    // whole order document, can never read patient–pharmacy messages. ──
     function isPatientOfOrder() {
       return isSignedIn()
           && (resource.data.patientUid == request.auth.uid || resource.data.uid == request.auth.uid);
@@ -1793,12 +1798,10 @@ service cloud.firestore {
     }
 
     function patientOrderUpdate() {
+      // No 'chat'/'chatExpiresAt' here: order-chat writes go to
+      // commerceOrderChats/{orderId} only (courier-blind separation).
       return (request.resource.data.diff(resource.data).affectedKeys()
-               .hasOnly(['savedAddress', 'savedPhone', 'savedGps', 'chat', 'chatExpiresAt', 'patientNote', 'updatedAt'])
-              && (!('chat' in request.resource.data.diff(resource.data).affectedKeys())
-                  || appendOnlyMessages(resource.data.get('chat', []),
-                                        request.resource.data.chat, 'patient'))
-              && chatExpiryOk())
+               .hasOnly(['savedAddress', 'savedPhone', 'savedGps', 'patientNote', 'updatedAt']))
           // Patient cancel is server-only (POST /api/orders/:id/cancel):
           // stage rules, stock restore, refund state and trust record
           // settle atomically there. The old direct write also stamped
@@ -1847,12 +1850,9 @@ service cloud.firestore {
                                    'pickedUpAt', 'deliveredAt', 'deliveredBy',
                                    'courierId', 'courierUid', 'courierName',
                                    'courierPhone', 'courierAssignedAt',
-                                   'chat', 'chatExpiresAt',
                                    'archivedAt', 'updatedAt'])
-              && (!('chat' in affected)
-                  || appendOnlyMessages(resource.data.get('chat', []),
-                                        request.resource.data.chat, 'pharmacist'))
-              && chatExpiryOk()
+              // No 'chat'/'chatExpiresAt': pharmacy chat sends append to
+              // commerceOrderChats/{orderId} only.
               && (!('rejectionReason' in affected)
                   || request.resource.data.status == 'rejected')
               && (request.resource.data.status == resource.data.status ? true
@@ -1969,6 +1969,72 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['phone', 'address', 'gps', 'updatedAt']);
       allow delete: if false; // server-side cleanup only (Admin SDK)
+    }
+
+    // ── Order chat: its own document, courier-blind (2026-12-27) ──
+    // Patient–pharmacy messages used to live inside commerceOrders, so
+    // the assigned courier (who reads the whole order document for
+    // delivery) could read the conversation. They now live here, one
+    // document per order, readable only by the patient and the assigned
+    // pharmacy's strict tenant members. Owner/admin and courier get
+    // nothing — there is deliberately no admin/courier branch below.
+    // The server creates this document atomically with the order; a
+    // client create exists only for legacy orders that predate the
+    // split, is bound to the real order document, and may carry exactly
+    // one message authored by the creator's own side (no forged history).
+    match /commerceOrderChats/{orderId} {
+      allow read: if isSignedIn() && (
+        resource.data.patientUid == request.auth.uid ||
+        canAccessPharmacyTenantStrict(resource.data)
+      );
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly([
+             'orderId', 'patientUid', 'pharmacyId', 'messages',
+             'chatExpiresAt', 'createdAt', 'updatedAt'])
+        && request.resource.data.orderId == orderId
+        && request.resource.data.patientUid is string
+        && request.resource.data.pharmacyId is string
+        // Bound to a real order owned by this patient for this pharmacy.
+        && orderDocForContact(orderId).get('patientUid', '') == request.resource.data.patientUid
+        && orderDocForContact(orderId).get('pharmacyId', '') == request.resource.data.pharmacyId
+        && request.resource.data.messages is list
+        && request.resource.data.messages.size() == 1
+        && request.resource.data.chatExpiresAt is number
+        && request.resource.data.chatExpiresAt >= request.time.toMillis() - 300000
+        && request.resource.data.chatExpiresAt <= request.time.toMillis() + 90000000
+        && request.resource.data.createdAt is number
+        && request.resource.data.updatedAt is number
+        && (
+          (request.resource.data.patientUid == request.auth.uid
+            && validChatMessage(request.resource.data.messages[0], 'patient'))
+          || (isPharmacyDeciderStrict(request.resource.data.pharmacyId)
+            && validChatMessage(request.resource.data.messages[0], 'pharmacist'))
+        );
+      // Append-only, sender-bound, exactly one message at a time (same
+      // Batch A/D matrix as before the split): patient replies as
+      // 'patient'; pharmacy owner/manager/pharmacist replies as
+      // 'pharmacist'; employee is view-only and may not write at all.
+      // Identity fields (orderId/patientUid/pharmacyId) are immutable
+      // because they are outside the affected-keys allowlist.
+      allow update: if isSignedIn() && (
+        (
+          resource.data.patientUid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['messages', 'chatExpiresAt', 'updatedAt'])
+          && appendOnlyMessages(resource.data.get('messages', []),
+                                request.resource.data.messages, 'patient')
+          && chatExpiryOk()
+        )
+        || (
+          isPharmacyDeciderStrict(resource.data.get('pharmacyId', ''))
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['messages', 'chatExpiresAt', 'updatedAt'])
+          && appendOnlyMessages(resource.data.get('messages', []),
+                                request.resource.data.messages, 'pharmacist')
+          && chatExpiryOk()
+        )
+      );
+      allow delete: if false; // server-side retention cleanup only (Admin SDK)
     }
 
     match /commerceRxThreads/{rxId} {

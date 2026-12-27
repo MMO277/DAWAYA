@@ -7,9 +7,13 @@
  * This module is pure: planners decide, the endpoint performs I/O.
  * It never returns or logs message content — counts only.
  *
- * Expiry stamps: the server stamps chatExpiresAt (orders) and
- * retentionExpiresAt (Rx threads) at creation. Order-chat sends slide
- * chatExpiresAt from the client (already allowed in firestore.rules).
+ * Expiry stamps: the server stamps chatExpiresAt (commerceOrderChats)
+ * and retentionExpiresAt (Rx threads) at creation. Order-chat sends
+ * slide chatExpiresAt from the client (allowed in firestore.rules).
+ * Legacy orders still carrying chat on the order document are migrated
+ * by planLegacyOrderChatMigration: fresh messages move to the chat
+ * document, the order document is stripped, expired content is deleted
+ * rather than migrated (the courier must never keep reading it).
  * Rx replies do NOT slide retentionExpiresAt from the client yet (the
  * deployed rules do not allowlist that field), so the cleanup planner
  * treats a thread as due only when its last activity (updatedAt / last
@@ -34,7 +38,10 @@ const lastSentAt = (messages) => messages.reduce((max, m) => {
 }, 0);
 
 /**
- * Order chat purge plan, or null when nothing is due.
+ * Order chat purge plan, or null when nothing is due. Works on the
+ * chat document ({messages, chatExpiresAt}) and, for legacy orders not
+ * yet migrated, on the order document ({chat, chatExpiresAt}) — the
+ * patch field follows whichever shape the document carries.
  * Due when chatExpiresAt has passed AND no message is younger than
  * 24h (a fresh message with a stale stamp re-stamps instead), or
  * individual messages are older than 24h (legacy docs). Messages
@@ -43,10 +50,14 @@ const lastSentAt = (messages) => messages.reduce((max, m) => {
  * deletes chatExpiresAt so the doc leaves the due query for good.
  */
 export function planOrderChatPurge(order, now) {
-  if (!isMap(order) || !Array.isArray(order.chat) || order.chat.length === 0) return null;
+  if (!isMap(order)) return null;
+  const field = Array.isArray(order.messages) ? 'messages'
+    : Array.isArray(order.chat) ? 'chat' : null;
+  if (!field || order[field].length === 0) return null;
+  const messages = order[field];
   const expiresAt = num(order.chatExpiresAt);
   const cutoff = now - RETENTION_MS;
-  const freshest = lastSentAt(order.chat);
+  const freshest = lastSentAt(messages);
   const wholeChatDue = expiresAt !== null && expiresAt <= now && freshest <= cutoff;
   if (expiresAt !== null && expiresAt <= now && freshest > cutoff) {
     // Active chat, stale stamp (e.g. a send path that did not slide
@@ -55,18 +66,19 @@ export function planOrderChatPurge(order, now) {
       patch: { chatExpiresAt: freshest + RETENTION_MS },
       deleteFields: [],
       purgedMessages: 0,
-      keptMessages: order.chat.length,
+      keptMessages: messages.length,
       restamped: true,
     };
   }
   const kept = wholeChatDue
     ? []
-    : order.chat.filter((m) => {
+    : messages.filter((m) => {
         const sentAt = num(m?.sentAt);
         return sentAt === null || sentAt > cutoff;
       });
-  if (kept.length === order.chat.length) return null;
-  const patch = { chat: kept, chatClearedAt: now, chatContentPurgedAt: now };
+  if (kept.length === messages.length) return null;
+  const patch = { [field]: kept, chatContentPurgedAt: now };
+  if (field === 'chat') patch.chatClearedAt = now;
   const deleteFields = [];
   if (kept.length === 0) {
     if (expiresAt !== null) deleteFields.push('chatExpiresAt');
@@ -78,9 +90,59 @@ export function planOrderChatPurge(order, now) {
   return {
     patch,
     deleteFields,
-    purgedMessages: order.chat.length - kept.length,
+    purgedMessages: messages.length - kept.length,
     keptMessages: kept.length,
     restamped: false,
+  };
+}
+
+const chatMessageKey = (m) => (m?.id
+  ? `id:${m.id}`
+  : `s:${m?.sender || ''}|${m?.sentAt || 0}|${m?.text || ''}`);
+
+/**
+ * Legacy migration plan for an order still carrying `chat` on the
+ * courier-readable order document, or null when there is nothing to
+ * move/strip. Fresh messages (younger than 24h, or unstamped) move to
+ * commerceOrderChats/{orderId} merged with whatever the chat document
+ * already holds; expired messages are deleted, never migrated. The
+ * order document is always stripped of chat/chatExpiresAt/
+ * chatClearedAt in the same commit the endpoint performs.
+ */
+export function planLegacyOrderChatMigration(order, existingChatDoc, now) {
+  if (!isMap(order) || !Array.isArray(order.chat) || order.chat.length === 0)
+    return null;
+  const orderId = String(order.id || '');
+  const patientUid = String(order.patientUid || order.uid || '');
+  const pharmacyId = String(order.pharmacyId || '');
+  if (!orderId || !patientUid || !pharmacyId) return null;
+  const cutoff = now - RETENTION_MS;
+  const fresh = order.chat.filter((m) => {
+    const sentAt = num(m?.sentAt);
+    return sentAt === null || sentAt > cutoff;
+  });
+  const existing = isMap(existingChatDoc) && Array.isArray(existingChatDoc.messages)
+    ? existingChatDoc.messages : [];
+  const seen = new Set(existing.map(chatMessageKey));
+  const moved = fresh.filter((m) => !seen.has(chatMessageKey(m)));
+  const messages = [...existing, ...moved]
+    .sort((a, b) => (num(a?.sentAt) ?? 0) - (num(b?.sentAt) ?? 0));
+  const freshest = lastSentAt(messages);
+  return {
+    chatDoc: {
+      orderId,
+      patientUid,
+      pharmacyId,
+      messages,
+      ...(freshest > 0 ? { chatExpiresAt: freshest + RETENTION_MS } : {}),
+      createdAt: num(existingChatDoc?.createdAt) ?? now,
+      updatedAt: now,
+    },
+    chatDocExists: isMap(existingChatDoc),
+    orderPatch: { chatMigratedAt: now },
+    orderDeleteFields: ['chat', 'chatExpiresAt', 'chatClearedAt'],
+    migratedMessages: moved.length,
+    purgedMessages: order.chat.length - fresh.length,
   };
 }
 

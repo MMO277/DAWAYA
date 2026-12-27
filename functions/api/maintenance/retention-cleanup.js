@@ -15,6 +15,7 @@ import {
 } from '../../_orderFlowCore.js';
 import {
   RETENTION_MS, RETENTION_BATCH_LIMIT, planOrderChatPurge,
+  planLegacyOrderChatMigration,
   planRxThreadPurge, planPaymentProofPurge, retentionSecretOk, dueQuery,
 } from '../../_retentionCore.js';
 
@@ -50,9 +51,30 @@ export async function onRequestPost({ request, env }) {
     // Due sets: stamped docs by expiry; legacy docs (no stamp, or a
     // stamp a reply did not slide) by last activity. Planners decide
     // purge vs re-stamp; already-purged docs plan to null.
-    const [ordersStamped, ordersLegacy, rxStamped, rxLegacy, proofDue] = await Promise.all([
+    // Recent orders are scanned for legacy chat still sitting on the
+    // courier-readable order document (pre-split orders, or an old
+    // pharmacy-app build writing there): fresh messages migrate to
+    // commerceOrderChats, the order document is stripped either way.
+    const recentOrdersQuery = {
+      structuredQuery: {
+        from: [{ collectionId: 'commerceOrders' }],
+        where: {
+          fieldFilter: {
+            field: { fieldPath: 'updatedAt' }, op: 'GREATER_THAN_OR_EQUAL',
+            value: { integerValue: String(now - RETENTION_MS) },
+          },
+        },
+        orderBy: [{ field: { fieldPath: 'updatedAt' }, direction: 'DESCENDING' }],
+        limit: RETENTION_BATCH_LIMIT,
+      },
+    };
+    const [chatsStamped, chatsLegacy, ordersStamped, ordersLegacy, ordersRecent,
+      rxStamped, rxLegacy, proofDue] = await Promise.all([
+      runQuery(dueQuery('commerceOrderChats', 'chatExpiresAt', now)),
+      runQuery(dueQuery('commerceOrderChats', 'updatedAt', now - RETENTION_MS)),
       runQuery(dueQuery('commerceOrders', 'chatExpiresAt', now)),
       runQuery(dueQuery('commerceOrders', 'updatedAt', now - RETENTION_MS)),
+      runQuery(recentOrdersQuery),
       runQuery(dueQuery('commerceRxThreads', 'retentionExpiresAt', now)),
       runQuery(dueQuery('commerceRxThreads', 'updatedAt', now - RETENTION_MS)),
       // Confirmed payment-proof screenshots expire 24h after settlement.
@@ -61,6 +83,8 @@ export async function onRequestPost({ request, env }) {
 
     const writes = [];
     let purgedOrderChats = 0;
+    let migratedOrderChats = 0;
+    let migratedMessages = 0;
     let purgedRxThreads = 0;
     let purgedMessages = 0;
     let purgedImages = 0;
@@ -85,10 +109,58 @@ export async function onRequestPost({ request, env }) {
       }
     };
 
-    collect([...ordersStamped, ...ordersLegacy], planOrderChatPurge, (plan) => {
+    collect([...chatsStamped, ...chatsLegacy], planOrderChatPurge, (plan) => {
       purgedOrderChats += 1;
       purgedMessages += plan.purgedMessages;
     });
+    // Legacy order documents: migrate fresh chat to its own document
+    // and strip the order, in the same commit. Expired legacy chat is
+    // purged by the planner path below when migration finds nothing
+    // fresh to move; either way the courier-readable copy goes.
+    const legacyOrderDocs = [...ordersRecent, ...ordersStamped, ...ordersLegacy];
+    const seenLegacy = new Set();
+    for (const doc of legacyOrderDocs) {
+      if (writes.length >= RETENTION_BATCH_LIMIT * 5) break;
+      if (seenLegacy.has(doc.name)) continue;
+      seenLegacy.add(doc.name);
+      const order = { id: String(doc.name || '').split('/').pop(), ...decodeFields(doc.fields) };
+      if (!Array.isArray(order.chat) || order.chat.length === 0) continue;
+      const chatName = `${base}/commerceOrderChats/${encodeURIComponent(order.id)}`;
+      const chatResp = await fetch(chatName, { headers });
+      if (!chatResp.ok && chatResp.status !== 404)
+        return reply({ ok: false, error: 'CLEANUP_UNAVAILABLE' }, 503);
+      const existingChatRaw = chatResp.ok ? await chatResp.json() : null;
+      const existingChat = existingChatRaw
+        ? { ...decodeFields(existingChatRaw.fields) }
+        : null;
+      const plan = planLegacyOrderChatMigration(order, existingChat, now);
+      if (!plan) continue;
+      if (plan.chatDoc.messages.length > 0 || plan.chatDocExists) {
+        writes.push({
+          update: {
+            name: `projects/${projectId}/databases/(default)/documents/commerceOrderChats/${order.id}`,
+            fields: encodeFields(plan.chatDoc),
+          },
+          updateMask: { fieldPaths: Object.keys(plan.chatDoc) },
+          // Preconditioned both ways: a chat append landing mid-run
+          // conflicts the whole commit and retries next hour instead
+          // of being overwritten by the migration merge.
+          currentDocument: plan.chatDocExists
+            ? { updateTime: existingChatRaw.updateTime }
+            : { exists: false },
+        });
+      }
+      writes.push({
+        update: { name: doc.name, fields: encodeFields(plan.orderPatch) },
+        updateMask: {
+          fieldPaths: [...Object.keys(plan.orderPatch), ...plan.orderDeleteFields],
+        },
+        currentDocument: { updateTime: doc.updateTime },
+      });
+      migratedOrderChats += 1;
+      migratedMessages += plan.migratedMessages;
+      purgedMessages += plan.purgedMessages;
+    }
     collect([...rxStamped, ...rxLegacy], planRxThreadPurge, (plan) => {
       purgedRxThreads += 1;
       purgedMessages += plan.purgedMessages;
@@ -109,7 +181,8 @@ export async function onRequestPost({ request, env }) {
         return reply({ ok: false, error: 'CLEANUP_CONFLICT_RETRY' }, 409);
     }
     return reply({
-      ok: true, purgedOrderChats, purgedRxThreads, purgedMessages, purgedImages,
+      ok: true, purgedOrderChats, migratedOrderChats, migratedMessages,
+      purgedRxThreads, purgedMessages, purgedImages,
       purgedPaymentProofImages, restamped,
     }, 200);
   } catch {

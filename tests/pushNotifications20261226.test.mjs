@@ -101,8 +101,12 @@ test('sweep: fresh pending order + patient chat both go to the pharmacy, generic
   assert.equal(planned[0].title, PHARMACY_PUSH_COPY.newOrder.title);
   const blob = JSON.stringify(planned);
   assert.ok(!blob.includes('Secret'), 'no patient/item/chat content rides pharmacy push');
-  // Stale orders plan nothing; an old pending order is not re-announced.
-  assert.equal(planOrderSweep({ ...order, updatedAt: NOW - 60 * 60 * 1000 }, NOW).length, 0);
+  // A stale order plans no status/new-order push, but a fresh chat
+  // message still plans its chat push (chat sends no longer bump the
+  // order document — separation 2026-12-27).
+  assert.deepEqual(
+    planOrderSweep({ ...order, updatedAt: NOW - 60 * 60 * 1000 }, NOW).map((x) => x.kind),
+    ['chat']);
   assert.equal(planOrderSweep(
     { ...order, createdAt: NOW - 60 * 60 * 1000, chat: [] }, NOW).length, 0);
 });

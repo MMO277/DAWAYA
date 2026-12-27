@@ -82,6 +82,7 @@ export async function buildAccountExport(user: {
     ['orders', readQuerySection(byField('commerceOrders', 'patientUid', uid))],
     ['prescriptionThreads', readQuerySection(byField('commerceRxThreads', 'patientUid', uid))],
     ['orderContacts', readQuerySection(byField('commerceOrderContacts', 'patientUid', uid))],
+    ['orderChats', readQuerySection(byField('commerceOrderChats', 'patientUid', uid))],
     ['pharmacyInbox', readQuerySection(byField('commerceInbox', 'targetPatientUid', uid))],
   ];
   for (const [name, job] of jobs) sections[name] = await job;
@@ -116,6 +117,7 @@ async function countSharedRecords(uid: string): Promise<Record<string, number>> 
     commerceOrders: 'patientUid',
     commerceRxThreads: 'patientUid',
     commerceOrderContacts: 'patientUid',
+    commerceOrderChats: 'patientUid',
     commerceInbox: 'targetPatientUid',
   };
   const counts: Record<string, number> = {};
