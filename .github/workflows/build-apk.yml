@@ -291,9 +291,12 @@ jobs:
           for t in targets:
               os.makedirs(os.path.dirname(t), exist_ok=True)
               light.save(t, format="PNG")
-              night_dir = os.path.dirname(t).replace("/drawable", "/drawable-night", 1)
-              os.makedirs(night_dir, exist_ok=True)
-              dark.save(os.path.join(night_dir, "splash.png"), format="PNG")
+          # Single drawable-night splash: night qualifier beats the
+          # density variants, and avoids invalid qualifier ordering
+          # (drawable-night-port-* is not a legal resource directory).
+          night_dir = "android/app/src/main/res/drawable-night"
+          os.makedirs(night_dir, exist_ok=True)
+          dark.save(os.path.join(night_dir, "splash.png"), format="PNG")
           print("Sandy splash written for", len(targets), "densities + night variants")
           PYEOF
 
