@@ -14,7 +14,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useLang } from './i18n';
 import { useTheme } from './theme';
 import { tryExecuteAssistantCommand } from './assistantCommandRouter';
-import { createEmptyChatMemory, tryAnswerLocallyWithMemory } from './localClinicalChatEngine';
+import { createEmptyChatMemory, recordSuggestedMedsInMemory, tryAnswerLocallyWithMemory } from './localClinicalChatEngine';
 import { useDawayaDrugDatabase } from './dawayaDrugDatabaseService';
 import { useAuth } from './authContext';
 import { useApproved } from './medicinesApi';
@@ -357,7 +357,7 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
     const inChatLocalReply = tryAnswerLocallyWithMemory(text, localMeds, chatMemoryRef.current);
     if (inChatLocalReply.handled) {
       chatMemoryRef.current = inChatLocalReply.updatedMemory;
-      setMsgs((m) => [...m, { id: `msg-${Date.now()}-local`, who: 'bot', text: inChatLocalReply.replyText, date, isAi: true }]);
+      setMsgs((m) => [...m, { id: `msg-${Date.now()}-local`, who: 'bot', text: inChatLocalReply.replyText, date, isAi: true, ...(inChatLocalReply.links?.length ? { links: inChatLocalReply.links } : {}) }]);
       setLoading(false);
       return;
     }
@@ -483,6 +483,7 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
       }
 
       const finalText = cleanReplyText || rawAiResponse;
+      chatMemoryRef.current = recordSuggestedMedsInMemory(chatMemoryRef.current, finalText, localDbMeds);
       const botMsg: EnhancedChatUiMessage = {
         id: `msg-${Date.now()}-ai`,
         who: 'bot',
@@ -504,6 +505,7 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
     const colloquialFallback = contextualResult.handledFast
       ? contextualResult.replyText
       : buildOpenEgyptianOfflineFallback(text, lang);
+    chatMemoryRef.current = recordSuggestedMedsInMemory(chatMemoryRef.current, colloquialFallback, localDbMeds);
     const botMsg: EnhancedChatUiMessage = {
       id: `msg-${Date.now()}-fallback`,
       who: 'bot',
