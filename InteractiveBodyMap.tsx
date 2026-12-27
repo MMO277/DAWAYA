@@ -423,7 +423,7 @@ function detectRegionAndChoices(
 function getScoreColor(score: number): string {
   if (score >= 7) return '#EF4444';
   if (score >= 4) return '#F59E0B';
-  return '#10B981';
+  return '#84301A';
 }
 
 export default function InteractiveBodyMap({ embedded = false }: { embedded?: boolean }) {
@@ -646,15 +646,15 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
         .dawaya-bm-card {
           background: #FFFFFF;
           border-radius: 22px;
-          border: 1px solid #E2E8F0;
-          box-shadow: 0 18px 44px rgba(13, 31, 56, 0.08);
+          border: 1px solid #F9E4D8;
+          box-shadow: 0 18px 44px rgba(58, 33, 19, 0.08);
           overflow: hidden;
         }
         .dawaya-bm-topbar {
-          background: #0D1F38;
+          background: #3A2113;
           color: #FFFFFF;
           padding: 16px 20px;
-          border-bottom: 3px solid #138866;
+          border-bottom: 3px solid #84301A;
           display: flex;
           flex-wrap: wrap;
           align-items: center;
@@ -677,20 +677,20 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
           font-weight: 800;
           cursor: pointer;
           background: transparent;
-          color: #CBD5E1;
+          color: #F3C6A5;
           transition: all 0.16s ease;
         }
         .dawaya-bm-seg button.active {
-          background: #138866;
+          background: #84301A;
           color: #FFFFFF;
-          box-shadow: 0 4px 12px rgba(19, 136, 102, 0.4);
+          box-shadow: 0 4px 12px rgba(132, 48, 26, 0.4);
         }
         .dawaya-bm-grid {
           display: grid;
           grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
           gap: 18px;
           padding: 18px;
-          background: #F8FAFC;
+          background: #FBF3E9;
           align-items: start;
         }
         @media (max-width: 960px) {
@@ -705,7 +705,7 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
           height: 600px;
           border-radius: 18px;
           overflow: hidden;
-          background: radial-gradient(ellipse at 50% 42%, #132A46 0%, #071222 68%, #040A14 100%);
+          background: radial-gradient(ellipse at 50% 42%, #3A2113 0%, #241610 68%, #1D120C 100%);
           border: 1px solid rgba(207, 210, 157, 0.28);
           touch-action: none;
           user-select: none;
@@ -741,8 +741,8 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
         }
         .dawaya-bm-ctrl {
           border: 1px solid rgba(255,255,255,0.18);
-          background: rgba(13, 31, 56, 0.88);
-          color: #E2E8F0;
+          background: rgba(58, 33, 19, 0.88);
+          color: #F9E4D8;
           border-radius: 11px;
           padding: 7px 13px;
           font-size: 0.76rem;
@@ -751,22 +751,22 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
           transition: all 0.15s ease;
         }
         .dawaya-bm-ctrl.active {
-          background: #138866;
+          background: #84301A;
           color: #FFFFFF;
-          border-color: #24C8B8;
+          border-color: #A63D21;
         }
         .dawaya-bm-zoombtn {
           width: 34px;
           height: 34px;
           border-radius: 10px;
           border: 1px solid rgba(255,255,255,0.18);
-          background: rgba(13, 31, 56, 0.9);
+          background: rgba(58, 33, 19, 0.9);
           color: #FFFFFF;
           font-weight: 800;
           font-size: 0.95rem;
           cursor: pointer;
         }
-        .dawaya-bm-zoombtn:hover { background: #138866; }
+        .dawaya-bm-zoombtn:hover { background: #84301A; }
         .dawaya-bm-aura {
           position: absolute;
           transform: translate(-50%, -50%);
@@ -812,9 +812,9 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
           100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
         }
         .dawaya-bm-chip {
-          border: 1px solid #CBD5E1;
-          background: #F8FAFC;
-          color: #1E293B;
+          border: 1px solid #F3C6A5;
+          background: #FBF3E9;
+          color: #3A2113;
           border-radius: 10px;
           padding: 7px 11px;
           font-size: 0.74rem;
@@ -823,9 +823,9 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
           transition: all 0.14s ease;
           text-align: right;
         }
-        .dawaya-bm-chip:hover { background: #F1F5F9; }
-        .dawaya-bm-chip.sel-navy { background: #0D1F38; color: #FFFFFF; border-color: #0D1F38; }
-        .dawaya-bm-chip.sel-teal { background: #138866; color: #FFFFFF; border-color: #138866; }
+        .dawaya-bm-chip:hover { background: #FBF3E9; }
+        .dawaya-bm-chip.sel-navy { background: #3A2113; color: #FFFFFF; border-color: #3A2113; }
+        .dawaya-bm-chip.sel-teal { background: #84301A; color: #FFFFFF; border-color: #84301A; }
         .dawaya-bm-chip.sel-danger { background: #BE123C; color: #FFFFFF; border-color: #FB7185; }
       `}</style>
 
@@ -904,7 +904,7 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
             {/* Patient Zoom Controls */}
             <div style={{ position: 'absolute', top: '12px', left: '12px', display: 'flex', flexDirection: 'column', gap: '6px', zIndex: 20 }}>
               <button type="button"className="dawaya-bm-zoombtn"title="تكبير"onClick={() => updateZoom(zoom + 0.35)}>+</button>
-              <div style={{ textAlign: 'center', fontSize: '0.65rem', fontWeight: 800, color: '#CFD29D', background: 'rgba(13,31,56,0.85)', borderRadius: '7px', padding: '3px 0'}}>
+              <div style={{ textAlign: 'center', fontSize: '0.65rem', fontWeight: 800, color: '#CFD29D', background: 'rgba(58, 33, 19, 0.85)', borderRadius: '7px', padding: '3px 0'}}>
                 {Math.round(zoom * 100)}%
               </div>
               <button type="button"className="dawaya-bm-zoombtn"title="تصغير"onClick={() => updateZoom(zoom - 0.35)}>-</button>
@@ -982,7 +982,7 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: '10px',
-                background: 'rgba(13, 31, 56, 0.92)',
+                background: 'rgba(58, 33, 19, 0.92)',
                 border: '1px solid rgba(255,255,255,0.16)',
                 borderRadius: '14px',
                 padding: '9px 14px',
@@ -1007,11 +1007,11 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
                   value={organReveal}
                   disabled={activeSide !== 'front'}
                   onChange={(e) => setOrganReveal(Number(e.target.value))}
-                  style={{ width: '115px', accentColor: '#24C8B8'}}
+                  style={{ width: '115px', accentColor: '#A63D21'}}
                 />
-                <span style={{ color: '#6EE7B7', fontWeight: 800, minWidth: '32px'}}>{organReveal}%</span>
+                <span style={{ color: '#D97B4F', fontWeight: 800, minWidth: '32px'}}>{organReveal}%</span>
               </label>
-              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#E2E8F0'}}>
+              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#F9E4D8'}}>
                 {stageNotice ||
                   (activePin
                     ? `تم رصد: ${displayTitle} (${activePin.sideLabel})`
@@ -1021,7 +1021,7 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
           </div>
 
           {/* Right/Left Clinical Interview Card */}
-          <div style={{ background: '#FFFFFF', borderRadius: '18px', border: '1px solid #E2E8F0', overflow: 'hidden'}}>
+          <div style={{ background: '#FFFFFF', borderRadius: '18px', border: '1px solid #F9E4D8', overflow: 'hidden'}}>
             {!activePin || !activeZone ? (
               <div style={{ padding: '28px 20px', textAlign: 'center'}}>
                 <div
@@ -1030,7 +1030,7 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
                     height: '56px',
                     margin: '0 auto 14px',
                     borderRadius: '16px',
-                    background: '#0D1F38',
+                    background: '#3A2113',
                     color: '#CFD29D',
                     display: 'flex',
                     alignItems: 'center',
@@ -1046,23 +1046,23 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
                     <line x1="19"y1="12"x2="22"y2="12"/>
                   </svg>
                 </div>
-                <h3 style={{ margin: '0 0 8px', fontSize: '1.05rem', fontWeight: 800, color: '#0D1F38'}}>
+                <h3 style={{ margin: '0 0 8px', fontSize: '1.05rem', fontWeight: 800, color: '#3A2113'}}>
                   حدّد مكان الألم بنفسك على المجسم
                 </h3>
-                <p style={{ margin: '0 0 16px', fontSize: '0.82rem', color: '#475569', lineHeight: 1.7 }}>
+                <p style={{ margin: '0 0 16px', fontSize: '0.82rem', color: '#6B4E36', lineHeight: 1.7 }}>
                   اختر <strong>ذكر</strong> أو <strong>أنثى</strong> من الأعلى، كبّر الجسم براحتك واضغط مباشرة على مكان الوجع. سيقوم <strong>دوايا</strong> باكتشاف المنطقة وسؤالك فورًا إذا كانت المشكلة في العضو الداخلي أم في الثدي أو الجلد من الخارج.
                 </p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', fontSize: '0.72rem', fontWeight: 700, color: '#0D1F38'}}>
-                  <div style={{ padding: '10px 6px', borderRadius: '12px', background: '#F8FAFC', border: '1px solid #E2E8F0'}}>1. شاور على المكان</div>
-                  <div style={{ padding: '10px 6px', borderRadius: '12px', background: '#F8FAFC', border: '1px solid #E2E8F0'}}>2. داخلي أم جلدي/ثدي؟</div>
-                  <div style={{ padding: '10px 6px', borderRadius: '12px', background: '#F8FAFC', border: '1px solid #E2E8F0'}}>3. توجيه طبي فوري</div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', fontSize: '0.72rem', fontWeight: 700, color: '#3A2113'}}>
+                  <div style={{ padding: '10px 6px', borderRadius: '12px', background: '#FBF3E9', border: '1px solid #F9E4D8'}}>1. شاور على المكان</div>
+                  <div style={{ padding: '10px 6px', borderRadius: '12px', background: '#FBF3E9', border: '1px solid #F9E4D8'}}>2. داخلي أم جلدي/ثدي؟</div>
+                  <div style={{ padding: '10px 6px', borderRadius: '12px', background: '#FBF3E9', border: '1px solid #F9E4D8'}}>3. توجيه طبي فوري</div>
                 </div>
               </div>
             ) : (
               <div>
-                <div style={{ background: '#0D1F38', color: '#FFFFFF', padding: '14px 16px', borderBottom: '3px solid #138866'}}>
+                <div style={{ background: '#3A2113', color: '#FFFFFF', padding: '14px 16px', borderBottom: '3px solid #84301A'}}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap'}}>
-                    <span style={{ fontSize: '0.68rem', fontWeight: 800, padding: '3px 9px', borderRadius: '999px', background: 'rgba(19,136,102,0.3)', border: '1px solid rgba(36,200,184,0.45)', color: '#99F6E4'}}>
+                    <span style={{ fontSize: '0.68rem', fontWeight: 800, padding: '3px 9px', borderRadius: '999px', background: 'rgba(132, 48, 26, 0.3)', border: '1px solid rgba(166, 61, 33, 0.45)', color: '#F0A173'}}>
                       تقييم سريري مخصص — {activeSex === 'female'? 'أنثى': 'ذكر'}
                     </span>
                     <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#CFD29D'}}>
@@ -1070,13 +1070,13 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
                     </span>
                   </div>
                   <h3 style={{ margin: '8px 0 3px', fontSize: '1.02rem', fontWeight: 800, color: '#FFFFFF'}}>{displayTitle}</h3>
-                  <div style={{ fontSize: '0.74rem', color: '#CBD5E1'}}>الأنسجة/الأعضاء المستهدفة: {activeZone.organs}</div>
+                  <div style={{ fontSize: '0.74rem', color: '#F3C6A5'}}>الأنسجة/الأعضاء المستهدفة: {activeZone.organs}</div>
                 </div>
 
                 <div style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '14px'}}>
                   {/* Contextual Organ vs Breast vs Skin Selector */}
-                  <div style={{ padding: '11px 12px', borderRadius: '13px', background: '#F0FDF9', border: '1px solid rgba(19,136,102,0.32)'}}>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0D1F38', marginBottom: '8px'}}>
+                  <div style={{ padding: '11px 12px', borderRadius: '13px', background: '#FBF3E9', border: '1px solid rgba(132, 48, 26, 0.32)'}}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#3A2113', marginBottom: '8px'}}>
                       المشكلة في المكان ده تخص إيه بالظبط؟
                     </div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
@@ -1106,7 +1106,7 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
 
                   {/* Step 1: Quality */}
                   <div>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0D1F38', marginBottom: '7px'}}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#3A2113', marginBottom: '7px'}}>
                       1. اوصف لنا طبيعة الألم أو الشكوى:
                     </div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
@@ -1127,8 +1127,8 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
                   </div>
 
                   {/* Step 2: Duration & Severity */}
-                  <div style={{ borderTop: '1px solid #F1F5F9', paddingTop: '10px'}}>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0D1F38', marginBottom: '7px'}}>
+                  <div style={{ borderTop: '1px solid #FBF3E9', paddingTop: '10px'}}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#3A2113', marginBottom: '7px'}}>
                       2. بدأت إمتى، وشدتها كام من 10؟
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginBottom: '9px'}}>
@@ -1151,8 +1151,8 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
                         </button>
                       ))}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '11px', padding: '8px 12px'}}>
-                      <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#475569', whiteSpace: 'nowrap'}}>شدة الألم:</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#FBF3E9', border: '1px solid #F9E4D8', borderRadius: '11px', padding: '8px 12px'}}>
+                      <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#6B4E36', whiteSpace: 'nowrap'}}>شدة الألم:</span>
                       <input
                         type="range"
                         min={1}
@@ -1162,7 +1162,7 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
                           setPainScore(Number(e.target.value));
                           setShowReport(false);
                         }}
-                        style={{ flex: 1, accentColor: '#138866'}}
+                        style={{ flex: 1, accentColor: '#84301A'}}
                       />
                       <span style={{ padding: '2px 9px', borderRadius: '8px', background: auraColor, color: '#FFFFFF', fontSize: '0.76rem', fontWeight: 800 }}>
                         {painScore} / 10
@@ -1171,8 +1171,8 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
                   </div>
 
                   {/* Step 3: Associated Symptoms */}
-                  <div style={{ borderTop: '1px solid #F1F5F9', paddingTop: '10px'}}>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0D1F38', marginBottom: '7px'}}>
+                  <div style={{ borderTop: '1px solid #FBF3E9', paddingTop: '10px'}}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#3A2113', marginBottom: '7px'}}>
                       3. هل فيه أي أعراض مصاحبة؟ (اختر كل ما ينطبق)
                     </div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
@@ -1202,8 +1202,8 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
                     style={{
                       padding: '13px',
                       borderRadius: '14px',
-                      border: isEmergency ? '2px solid #E11D48': isUrgent ? '1px solid #F59E0B': '1px solid rgba(19,136,102,0.35)',
-                      background: isEmergency ? '#FFF1F2': isUrgent ? '#FFFBEB': '#F0FDF9',
+                      border: isEmergency ? '2px solid #E11D48': isUrgent ? '1px solid #F59E0B': '1px solid rgba(132, 48, 26, 0.35)',
+                      background: isEmergency ? '#FFF1F2': isUrgent ? '#FFFBEB': '#FBF3E9',
                     }}
                   >
                     <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px', marginBottom: '7px'}}>
@@ -1214,7 +1214,7 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
                           fontSize: '0.72rem',
                           fontWeight: 800,
                           color: '#FFFFFF',
-                          background: isEmergency ? '#E11D48': isUrgent ? '#D97706': '#138866',
+                          background: isEmergency ? '#E11D48': isUrgent ? '#D97706': '#84301A',
                         }}
                       >
                         {isEmergency
@@ -1223,12 +1223,12 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
                           ? 'يُنصح بفحص طبي عاجل خلال 24 ساعة'
                           : 'حجز متابعة في العيادة المختصة'}
                       </span>
-                      <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#0D1F38'}}>{activeZone.clinic}</span>
+                      <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#3A2113'}}>{activeZone.clinic}</span>
                     </div>
-                    <div style={{ fontSize: '0.78rem', color: '#1E293B', lineHeight: 1.65, marginBottom: '6px'}}>
+                    <div style={{ fontSize: '0.78rem', color: '#3A2113', lineHeight: 1.65, marginBottom: '6px'}}>
                       <strong>التوجيه السريري:</strong> {activeZone.advice}
                     </div>
-                    <div style={{ fontSize: '0.73rem', color: '#475569', lineHeight: 1.55 }}>
+                    <div style={{ fontSize: '0.73rem', color: '#6B4E36', lineHeight: 1.55 }}>
                       <strong>الاحتمالات المبدئية:</strong> {activeZone.causes.join('• ')}
                     </div>
                   </div>
@@ -1242,7 +1242,7 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
                         textDecoration: 'none',
                         padding: '10px 10px',
                         borderRadius: '11px',
-                        background: '#138866',
+                        background: '#84301A',
                         color: '#FFFFFF',
                         fontSize: '0.76rem',
                         fontWeight: 800,
@@ -1257,7 +1257,7 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
                         border: 'none',
                         padding: '10px 10px',
                         borderRadius: '11px',
-                        background: '#0D1F38',
+                        background: '#3A2113',
                         color: '#FFFFFF',
                         fontSize: '0.76rem',
                         fontWeight: 800,
@@ -1269,7 +1269,7 @@ export default function InteractiveBodyMap({ embedded = false }: { embedded?: bo
                   </div>
 
                   {showReport && (
-                    <div style={{ padding: '12px 14px', borderRadius: '12px', background: '#0D1F38', color: '#F1F5F9', fontSize: '0.76rem', lineHeight: 1.7, border: '1px solid rgba(36,200,184,0.45)'}}>
+                    <div style={{ padding: '12px 14px', borderRadius: '12px', background: '#3A2113', color: '#FBF3E9', fontSize: '0.76rem', lineHeight: 1.7, border: '1px solid rgba(166, 61, 33, 0.45)'}}>
                       <div style={{ fontWeight: 800, color: '#CFD29D', marginBottom: '4px'}}>تقرير دوايا المبدئي الجاهز للعرض على الطبيب:</div>
                       <div>• <strong>الجنس:</strong> {activeSex === 'female'? 'أنثى': 'ذكر'}</div>
                       <div>• <strong>المنطقة المرصودة:</strong> {displayTitle} ({activePin.sideLabel})</div>

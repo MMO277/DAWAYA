@@ -331,22 +331,22 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
  <defs>
  {/* Deep Abyss Vortex Gradient */}
  <radialGradient id="abyssGrad"cx="50%"cy="55%"r="60%">
- <stop offset="0%"stopColor="#010508"/>
- <stop offset="55%"stopColor="#041c28"/>
- <stop offset="85%"stopColor="#0a4f63"/>
- <stop offset="100%"stopColor="#17b8c4"stopOpacity="0.65"/>
+ <stop offset="0%"stopColor="#1D120C"/>
+ <stop offset="55%"stopColor="#241610"/>
+ <stop offset="85%"stopColor="#5C3420"/>
+ <stop offset="100%"stopColor="#A63D21"stopOpacity="0.65"/>
  </radialGradient>
 
  {/* Door Leaf Gradient */}
  <linearGradient id="doorLeafGrad"x1="0"y1="0"x2="1"y2="1">
- <stop offset="0%"stopColor="#0f4c64"/>
- <stop offset="100%"stopColor="#082838"/>
+ <stop offset="0%"stopColor="#5C3420"/>
+ <stop offset="100%"stopColor="#241610"/>
  </linearGradient>
 
  {/* Light spilling from the open doorway onto the floor */}
  <linearGradient id="spillGrad"x1="0"y1="0"x2="0"y2="1">
- <stop offset="0%"stopColor="#22d3ee"stopOpacity="0.32"/>
- <stop offset="100%"stopColor="#22d3ee"stopOpacity="0"/>
+ <stop offset="0%"stopColor="#B84A26"stopOpacity="0.32"/>
+ <stop offset="100%"stopColor="#B84A26"stopOpacity="0"/>
  </linearGradient>
 
  {/* Clip path for inside the open doorway (x=216..298, y=36..188) */}
@@ -356,15 +356,15 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
  </defs>
 
  {/* Background Corridor Wall & Floor Perspective */}
- <rect x="0"y="0"width="380"height="188"fill="rgba(6, 26, 38, 0.55)"/>
- <path d="M0 188 H380 V225 H0 Z"fill="rgba(4, 17, 26, 0.85)"/>
- <line x1="0"y1="188"x2="380"y2="188"stroke="#17b8c4"strokeWidth="2"strokeOpacity="0.45"/>
+ <rect x="0"y="0"width="380"height="188"fill="rgba(36, 22, 16, 0.55)"/>
+ <path d="M0 188 H380 V225 H0 Z"fill="rgba(29, 18, 12, 0.85)"/>
+ <line x1="0"y1="188"x2="380"y2="188"stroke="#A63D21"strokeWidth="2"strokeOpacity="0.45"/>
 
  {/* Subtle perspective floor tiles */}
- <line x1="45"y1="188"x2="15"y2="225"stroke="#17b8c4"strokeWidth="1"strokeOpacity="0.18"/>
- <line x1="125"y1="188"x2="110"y2="225"stroke="#17b8c4"strokeWidth="1"strokeOpacity="0.18"/>
- <line x1="210"y1="188"x2="210"y2="225"stroke="#17b8c4"strokeWidth="1"strokeOpacity="0.22"/>
- <line x1="305"y1="188"x2="325"y2="225"stroke="#17b8c4"strokeWidth="1"strokeOpacity="0.18"/>
+ <line x1="45"y1="188"x2="15"y2="225"stroke="#A63D21"strokeWidth="1"strokeOpacity="0.18"/>
+ <line x1="125"y1="188"x2="110"y2="225"stroke="#A63D21"strokeWidth="1"strokeOpacity="0.18"/>
+ <line x1="210"y1="188"x2="210"y2="225"stroke="#A63D21"strokeWidth="1"strokeOpacity="0.22"/>
+ <line x1="305"y1="188"x2="325"y2="225"stroke="#A63D21"strokeWidth="1"strokeOpacity="0.18"/>
 
  <path className="doorway-light-spill"d="M216 188 H298 L336 225 H182 Z"fill="url(#spillGrad)"/>
 
@@ -376,8 +376,8 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
  width="92"
  height="158"
  rx="6"
- fill="#051620"
- stroke="#22d3ee"
+ fill="#241610"
+ stroke="#B84A26"
  strokeWidth="3"
  strokeOpacity="0.65"
  />
@@ -394,7 +394,7 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
  cy="126"
  rx="36"
  ry="58"
- stroke="#22d3ee"
+ stroke="#B84A26"
  strokeWidth="1.5"
  strokeDasharray="6 5"
  fill="none"
@@ -405,7 +405,7 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
  cy="128"
  rx="26"
  ry="42"
- stroke="#17b8c4"
+ stroke="#A63D21"
  strokeWidth="1.5"
  fill="none"
  />
@@ -415,31 +415,31 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
  cy="132"
  rx="14"
  ry="22"
- stroke="#5eead4"
+ stroke="#D97B4F"
  strokeWidth="1.2"
  fill="none"
  />
  {/* Deep dark abyss core */}
- <ellipse cx="257"cy="136"rx="18"ry="26"fill="#010407"/>
+ <ellipse cx="257"cy="136"rx="18"ry="26"fill="#1D120C"/>
  </g>
 
  {/* Falling Cyan Particles & Speed Lines inside the Abyss */}
  <g className="abyss-particles">
- <circle cx="232"cy="72"r="2.2"fill="#5eead4"/>
- <circle cx="278"cy="86"r="1.8"fill="#22d3ee"/>
- <circle cx="246"cy="112"r="2.5"fill="#99f6e4"/>
- <circle cx="268"cy="138"r="2"fill="#22d3ee"/>
- <circle cx="238"cy="154"r="1.6"fill="#5eead4"/>
- <line x1="236"y1="54"x2="236"y2="82"stroke="#22d3ee"strokeWidth="1.4"strokeLinecap="round"strokeOpacity="0.65"/>
- <line x1="274"y1="66"x2="274"y2="98"stroke="#5eead4"strokeWidth="1.4"strokeLinecap="round"strokeOpacity="0.65"/>
- <line x1="254"y1="48"x2="254"y2="76"stroke="#99f6e4"strokeWidth="1.2"strokeLinecap="round"strokeOpacity="0.5"/>
+ <circle cx="232"cy="72"r="2.2"fill="#D97B4F"/>
+ <circle cx="278"cy="86"r="1.8"fill="#B84A26"/>
+ <circle cx="246"cy="112"r="2.5"fill="#F0A173"/>
+ <circle cx="268"cy="138"r="2"fill="#B84A26"/>
+ <circle cx="238"cy="154"r="1.6"fill="#D97B4F"/>
+ <line x1="236"y1="54"x2="236"y2="82"stroke="#B84A26"strokeWidth="1.4"strokeLinecap="round"strokeOpacity="0.65"/>
+ <line x1="274"y1="66"x2="274"y2="98"stroke="#D97B4F"strokeWidth="1.4"strokeLinecap="round"strokeOpacity="0.65"/>
+ <line x1="254"y1="48"x2="254"y2="76"stroke="#F0A173"strokeWidth="1.2"strokeLinecap="round"strokeOpacity="0.5"/>
  </g>
 
  {/* Distant Twinkle Star when Character 1 disappears into the abyss */}
  <g className="abyss-vanish-sparkle">
  <path
  d="M258 134 L261 143 L270 146 L261 149 L258 158 L255 149 L246 146 L255 143 Z"
- fill="#5eead4"
+ fill="#D97B4F"
  />
  <circle cx="258"cy="146"r="3"fill="#ffffff"/>
  </g>
@@ -455,27 +455,27 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
  {/* Left Arm (back arm) */}
  <path
  d="M145 140 C134 142 128 150 131 156"
- stroke="#e2e8f0"
+ stroke="#F9E4D8"
  strokeWidth="4"
  strokeLinecap="round"
  fill="none"
  />
- <circle cx="131"cy="156"r="5"fill="#ffffff"stroke="#94a3b8"strokeWidth="1.5"/>
+ <circle cx="131"cy="156"r="5"fill="#ffffff"stroke="#A98A6D"strokeWidth="1.5"/>
 
  {/* Capsule Body: White lower half + Cyan upper half */}
  <path
  d="M143 142 H187 V164 C187 175 177 184 165 184 C153 184 143 175 143 164 V142 Z"
  fill="#ffffff"
- stroke="#cbd5e1"
+ stroke="#F3C6A5"
  strokeWidth="2.2"
  />
  <path
  d="M143 142 H187 V118 C187 107 177 98 165 98 C153 98 143 107 143 118 V142 Z"
- fill="#17b8c4"
- stroke="#0e7490"
+ fill="#A63D21"
+ stroke="#84301A"
  strokeWidth="2.2"
  />
- <line x1="143"y1="142"x2="187"y2="142"stroke="#0e7490"strokeWidth="2"opacity="0.45"/>
+ <line x1="143"y1="142"x2="187"y2="142"stroke="#84301A"strokeWidth="2"opacity="0.45"/>
  {/* Gloss highlight */}
  <path
  d="M150 108 C150 108 154 103 164 103"
@@ -487,24 +487,24 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
 
  {/* Calm Face (Scene 1) */}
  <g className="char1-face-calm">
- <ellipse cx="158"cy="124"rx="3.8"ry="5"fill="#0f172a"/>
- <ellipse cx="173"cy="124"rx="3.8"ry="5"fill="#0f172a"/>
+ <ellipse cx="158"cy="124"rx="3.8"ry="5"fill="#241610"/>
+ <ellipse cx="173"cy="124"rx="3.8"ry="5"fill="#241610"/>
  <circle cx="159.2"cy="122.2"r="1.5"fill="#ffffff"/>
  <circle cx="174.2"cy="122.2"r="1.5"fill="#ffffff"/>
- <path d="M159 133 C162 137 169 137 172 133"stroke="#0f172a"strokeWidth="2"strokeLinecap="round"/>
+ <path d="M159 133 C162 137 169 137 172 133"stroke="#241610"strokeWidth="2"strokeLinecap="round"/>
  </g>
 
  {/* Exaggerated Surprised Face (Scene 2 & 3) */}
  <g className="char1-face-shock">
- <ellipse cx="157"cy="122"rx="6"ry="7.5"fill="#ffffff"stroke="#0f172a"strokeWidth="1.8"/>
- <ellipse cx="174"cy="122"rx="6"ry="7.5"fill="#ffffff"stroke="#0f172a"strokeWidth="1.8"/>
- <circle cx="158"cy="122"r="2.2"fill="#0f172a"/>
- <circle cx="175"cy="122"r="2.2"fill="#0f172a"/>
+ <ellipse cx="157"cy="122"rx="6"ry="7.5"fill="#ffffff"stroke="#241610"strokeWidth="1.8"/>
+ <ellipse cx="174"cy="122"rx="6"ry="7.5"fill="#ffffff"stroke="#241610"strokeWidth="1.8"/>
+ <circle cx="158"cy="122"r="2.2"fill="#241610"/>
+ <circle cx="175"cy="122"r="2.2"fill="#241610"/>
  {/* Raised shocked eyebrows */}
- <path d="M150 111 Q157 106 163 111"stroke="#0f172a"strokeWidth="2.2"strokeLinecap="round"fill="none"/>
- <path d="M168 111 Q174 106 181 111"stroke="#0f172a"strokeWidth="2.2"strokeLinecap="round"fill="none"/>
+ <path d="M150 111 Q157 106 163 111"stroke="#241610"strokeWidth="2.2"strokeLinecap="round"fill="none"/>
+ <path d="M168 111 Q174 106 181 111"stroke="#241610"strokeWidth="2.2"strokeLinecap="round"fill="none"/>
  {/* Big surprised O mouth */}
- <ellipse cx="166"cy="135"rx="4.8"ry="6.2"fill="#0f172a"stroke="#ffffff"strokeWidth="1"/>
+ <ellipse cx="166"cy="135"rx="4.8"ry="6.2"fill="#241610"stroke="#ffffff"strokeWidth="1"/>
  </g>
 
  {/* Exclamation Shock Badge Above Character 1 */}
@@ -519,12 +519,12 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
  <g className="char1-right-arm">
  <path
  d="M185 142 C196 142 206 136 212 130"
- stroke="#e2e8f0"
+ stroke="#F9E4D8"
  strokeWidth="4.2"
  strokeLinecap="round"
  fill="none"
  />
- <circle cx="212"cy="130"r="5.2"fill="#ffffff"stroke="#94a3b8"strokeWidth="1.5"/>
+ <circle cx="212"cy="130"r="5.2"fill="#ffffff"stroke="#A98A6D"strokeWidth="1.5"/>
  </g>
 
  {/* Cartoon Red Sneakers */}
@@ -555,15 +555,15 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
  {/* Cute Teal Pharmacist/Doctor Cap on Character 2 */}
  <path
  d="M75 131 C75 120 115 120 115 131 Z"
- fill="#17b8c4"
- stroke="#0e7490"
+ fill="#A63D21"
+ stroke="#84301A"
  strokeWidth="2"
  />
- <rect x="82"y="127"width="32"height="5"rx="2.5"fill="#22d3ee"/>
+ <rect x="82"y="127"width="32"height="5"rx="2.5"fill="#B84A26"/>
 
  {/* Mischievous Expressive Eyes & Playful Grin */}
- <ellipse cx="88"cy="147"rx="3.6"ry="4.8"fill="#0f172a"/>
- <ellipse cx="104"cy="147"rx="3.6"ry="4.8"fill="#0f172a"/>
+ <ellipse cx="88"cy="147"rx="3.6"ry="4.8"fill="#241610"/>
+ <ellipse cx="104"cy="147"rx="3.6"ry="4.8"fill="#241610"/>
  <circle cx="89.2"cy="145.5"r="1.4"fill="#ffffff"/>
  <circle cx="105.2"cy="145.5"r="1.4"fill="#ffffff"/>
  {/* Cheeky angled eyebrows */}
@@ -572,7 +572,7 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
  {/* Playful cat-like grin */}
  <path
  d="M87 157 Q96 165 105 157"
- stroke="#0f172a"
+ stroke="#241610"
  strokeWidth="2.2"
  strokeLinecap="round"
  fill="none"
@@ -587,12 +587,12 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
  strokeLinecap="round"
  fill="none"
  />
- <circle cx="139"cy="144"r="5.5"fill="#ffffff"stroke="#cbd5e1"strokeWidth="1.5"/>
+ <circle cx="139"cy="144"r="5.5"fill="#ffffff"stroke="#F3C6A5"strokeWidth="1.5"/>
  </g>
 
  {/* Character 2 Navy Sneakers */}
- <ellipse cx="86"cy="184"rx="7.5"ry="4.5"fill="#0ea5e9"/>
- <ellipse cx="104"cy="184"rx="7.5"ry="4.5"fill="#0ea5e9"/>
+ <ellipse cx="86"cy="184"rx="7.5"ry="4.5"fill="#A63D21"/>
+ <ellipse cx="104"cy="184"rx="7.5"ry="4.5"fill="#A63D21"/>
  </g>
 
  {/* ── ANIMATED DOOR LEAF (Swings open in Scene 1, swings closed in Scene 4) ── */}
@@ -604,7 +604,7 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
  height="152"
  rx="3"
  fill="url(#doorLeafGrad)"
- stroke="#22d3ee"
+ stroke="#B84A26"
  strokeWidth="2"
  />
  {/* Door Inset Panels */}
@@ -614,8 +614,8 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
  width="62"
  height="54"
  rx="4"
- fill="rgba(23, 184, 196, 0.08)"
- stroke="#17b8c4"
+ fill="rgba(166, 61, 33, 0.08)"
+ stroke="#A63D21"
  strokeWidth="1.4"
  strokeOpacity="0.55"
  />
@@ -625,8 +625,8 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps = {}) 
  width="62"
  height="60"
  rx="4"
- fill="rgba(23, 184, 196, 0.08)"
- stroke="#17b8c4"
+ fill="rgba(166, 61, 33, 0.08)"
+ stroke="#A63D21"
  strokeWidth="1.4"
  strokeOpacity="0.55"
  />

@@ -618,23 +618,23 @@ export function OpenWorldWorkstationModal({
  {workflowFlags.xrayStudyReady && (
  <div className="ow-xray-viewer">
  <svg viewBox="0 0 360 220"className="ow-xray-svg"role="img"aria-label="Educational Mock Chest X-Ray">
- <rect width="360"height="220"rx="12"fill="#090d16"/>
- <text x="14"y="22"fill="#38bdf8"fontSize="10"fontWeight="bold">
+ <rect width="360"height="220"rx="12"fill="#1D120C"/>
+ <text x="14"y="22"fill="#B84A26"fontSize="10"fontWeight="bold">
  EDUCATIONAL SIMULATION ONLY • NOT FOR CLINICAL DIAGNOSIS • PT-204 (#XR-204)
  </text>
  {/* Simulated Thoracic Cage & Lungs */}
- <ellipse cx="140"cy="115"rx="46"ry="68"fill="#1e293b"stroke="#64748b"strokeWidth="2"/>
- <ellipse cx="220"cy="115"rx="46"ry="68"fill="#1e293b"stroke="#64748b"strokeWidth="2"/>
- <rect x="175"y="45"width="10"height="145"rx="4"fill="#94a3b8"opacity="0.65"/>
+ <ellipse cx="140"cy="115"rx="46"ry="68"fill="#3A2113"stroke="#7A5C44"strokeWidth="2"/>
+ <ellipse cx="220"cy="115"rx="46"ry="68"fill="#3A2113"stroke="#7A5C44"strokeWidth="2"/>
+ <rect x="175"y="45"width="10"height="145"rx="4"fill="#A98A6D"opacity="0.65"/>
  {/* Rib arcs */}
  {[68, 88, 108, 128, 148].map((ry, idx) => (
- <g key={idx} stroke="#94a3b8"strokeWidth="2"opacity="0.45"fill="none">
+ <g key={idx} stroke="#A98A6D"strokeWidth="2"opacity="0.45"fill="none">
  <path d={`M 98 ${ry} Q 140 ${ry - 10} 175 ${ry}`} />
  <path d={`M 185 ${ry} Q 220 ${ry - 10} 262 ${ry}`} />
  </g>
  ))}
  {/* Simulated Right Lower Lobe Consolidation */}
- <ellipse cx="132"cy="148"rx="32"ry="24"fill="#f8fafc"opacity="0.58"/>
+ <ellipse cx="132"cy="148"rx="32"ry="24"fill="#FBF3E9"opacity="0.58"/>
  <circle cx="132"cy="148"r="28"fill="none"stroke="#f59e0b"strokeWidth="2"strokeDasharray="4 3"/>
  <text x="18"y="204"fill="#fbbf24"fontSize="11"fontWeight="bold">
  {isAr

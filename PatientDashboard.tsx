@@ -525,7 +525,7 @@ export default function PatientDashboard() {
  <div
  style={{
  background: 'rgba(255, 255, 255, 0.07)',
- border: '1px solid rgba(154, 232, 232, 0.3)',
+ border: '1px solid rgba(240, 161, 115, 0.3)',
  borderRadius: '16px',
  padding: '16px 18px',
  minWidth: '240px',
@@ -543,14 +543,14 @@ export default function PatientDashboard() {
  ? 'محفوظ محلياً (سجل دخولك للمزامنة)': 'Saved Locally (Sign in to sync)'}
  </div>
  {lastSyncedAt && (
- <div style={{ fontSize: '0.76rem', color: '#cbd5e1', marginTop: '4px'}}>
+ <div style={{ fontSize: '0.76rem', color: '#F3C6A5', marginTop: '4px'}}>
  {isAr ? 'آخر تحديث: ': 'Last synced: '}
  {formatTimestampReadable(lastSyncedAt, isAr)}
  </div>
  )}
  <div className="row wrapRow"style={{ gap: '8px', marginTop: '12px'}}>
  <Link
- to="/passport"className="btn small"style={{ background: '#138866', borderColor: '#138866', color: '#101E36', fontWeight: 800 }}
+ to="/passport"className="btn small"style={{ background: '#84301A', borderColor: '#84301A', color: '#3A2113', fontWeight: 800 }}
  >
  {isAr ? 'الكارت الطبي الذكي و QR': 'Smart Medical ID & QR'}
  </Link>
@@ -572,8 +572,8 @@ export default function PatientDashboard() {
  <div
  style={{
  marginTop: '22px',
- background: 'rgba(16, 30, 54, 0.72)',
- border: '1px solid rgba(0, 191, 208, 0.4)',
+ background: 'rgba(58, 33, 19, 0.72)',
+ border: '1px solid rgba(166, 61, 33, 0.4)',
  borderRadius: '16px',
  padding: '16px',
  }}
@@ -589,18 +589,18 @@ export default function PatientDashboard() {
  flex: 1,
  minWidth: '240px',
  background: '#FFFFFF',
- color: '#101E36',
+ color: '#3A2113',
  borderRadius: '12px',
  padding: '12px 16px',
- border: '2px solid #138866',
+ border: '2px solid #84301A',
  fontWeight: 600,
  }}
  />
  <button
  type="submit"className="btn"style={{
- background: '#0a6b4e',
- borderColor: '#138866',
- color: '#101E36',
+ background: '#5C3420',
+ borderColor: '#84301A',
+ color: '#3A2113',
  fontWeight: 800,
  padding: '12px 22px',
  }}
@@ -627,7 +627,7 @@ export default function PatientDashboard() {
  to={`/medicine/${item.i}`}
  style={{
  background: 'rgba(255,255,255,0.96)',
- color: '#101E36',
+ color: '#3A2113',
  padding: '10px 12px',
  borderRadius: '10px',
  textDecoration: 'none',
@@ -641,13 +641,13 @@ export default function PatientDashboard() {
  <div style={{ fontWeight: 800, fontSize: '0.9rem'}}>
  {isAr ? item.a : item.n}
  </div>
- <div style={{ fontSize: '0.76rem', color: '#526B82'}}>
+ <div style={{ fontSize: '0.76rem', color: '#A63D21'}}>
  {item.g || (isAr ? 'يتطلب مراجعة المادة الفعالة': 'Verify ingredient')} •{''}
  {DAWAYA_CATEGORY_LABELS[item.k]?.[isAr ? 'ar': 'en']}
  </div>
  </div>
  <span
- className="badge"style={{ background: '#E0F7FA', color: '#008B99', fontWeight: 800 }}
+ className="badge"style={{ background: '#F9E4D8', color: '#84301A', fontWeight: 800 }}
  >
  {item.p ? `${item.p} EGP`: isAr ? 'تفاصيل': 'View'}
  </span>
@@ -662,16 +662,16 @@ export default function PatientDashboard() {
  <section
  className="card stack"style={{
  borderRadius: '20px',
- border: '2px solid #138866',
+ border: '2px solid #84301A',
  padding: '20px',
- background: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
+ background: 'linear-gradient(180deg, #ffffff 0%, #FBF3E9 100%)',
  }}
  >
  <div
  className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}
  >
  <div>
- <h2 style={{ margin: 0, color: '#0D1F38', fontSize: '1.3rem'}}>
+ <h2 style={{ margin: 0, color: '#3A2113', fontSize: '1.3rem'}}>
  {''}
  {isAr
  ? 'مركز إدارة الأدوية وقارئ الروشتات والنشرات الذكي': 'Personal Medication Management & Smart Prescription/Leaflet Hub'}
@@ -747,10 +747,10 @@ export default function PatientDashboard() {
  style={{
  padding: '10px 12px',
  borderRadius: '12px',
- border: active ? '2px solid #0D1F38': '1px solid #cbd5e1',
+ border: active ? '2px solid #3A2113': '1px solid #F3C6A5',
  background: active
- ? '#0d1f38': '#ffffff',
- color: active ? '#ffffff': '#0D1F38',
+ ? '#3A2113': '#ffffff',
+ color: active ? '#ffffff': '#3A2113',
  fontWeight: 800,
  fontSize: '0.86rem',
  cursor: 'pointer',
@@ -786,23 +786,23 @@ export default function PatientDashboard() {
  {uploadProgressPct !== null && (
  <div
  style={{
- background: '#eff6ff',
- border: '1.5px solid #3b82f6',
+ background: '#FBF3E9',
+ border: '1.5px solid #B84A26',
  borderRadius: '12px',
  padding: '12px 16px',
  }}
  >
- <div style={{ fontWeight: 800, color: '#1e40af', marginBottom: '6px'}}>
+ <div style={{ fontWeight: 800, color: '#A63D21', marginBottom: '6px'}}>
  {''}
  {isAr
  ? `جارٍ قراءة وتحليل المستند (PDF.js / Gemini Vision / Tesseract OCR) — ${uploadProgressPct}%...`: `Processing document (PDF.js / Gemini Vision / Tesseract OCR) — ${uploadProgressPct}%...`}
  </div>
- <div style={{ height: '8px', background: '#dbeafe', borderRadius: '999px', overflow: 'hidden'}}>
+ <div style={{ height: '8px', background: '#F9E4D8', borderRadius: '999px', overflow: 'hidden'}}>
  <div
  style={{
  width: `${uploadProgressPct}%`,
  height: '100%',
- background: '#2563eb',
+ background: '#B84A26',
  transition: 'width 0.25s ease',
  }}
  />
@@ -828,9 +828,9 @@ export default function PatientDashboard() {
  {uploadSuccessMsg && (
  <div
  style={{
- background: '#ecfdf5',
- border: '1.5px solid #10b981',
- color: '#065f46',
+ background: '#FBF3E9',
+ border: '1.5px solid #84301A',
+ color: '#3A2113',
  borderRadius: '12px',
  padding: '12px 16px',
  fontWeight: 800,
@@ -845,7 +845,7 @@ export default function PatientDashboard() {
  <div className="stack"style={{ gap: '14px'}}>
  <div
  style={{
- border: '2px dashed #138866',
+ border: '2px dashed #84301A',
  borderRadius: '16px',
  padding: '22px',
  textAlign: 'center',
@@ -855,7 +855,7 @@ export default function PatientDashboard() {
  <div style={{ fontSize: '2.4rem', marginBottom: '6px'}}>
  {activeHubTab === 'upload_rx'? '': ''}
  </div>
- <h3 style={{ margin: '0 0 6px', color: '#0D1F38'}}>
+ <h3 style={{ margin: '0 0 6px', color: '#3A2113'}}>
  {activeHubTab === 'upload_rx'? isAr
  ? 'ارفع صورة الروشتة أو ملف PDF (يدعم الروشتات متعددة الصفحات بالعربي والإنجليزي)': 'Upload Prescription Photo or Multi-Page PDF (Arabic & English)': isAr
  ? 'ارفع النشرة الدوائية (PDF أو صورة) لاستخراج وشرح الـ 12 قسماً رسمياً': 'Upload Medication Package Leaflet (PDF or Image) for 12-Section Analysis'}
@@ -873,7 +873,7 @@ export default function PatientDashboard() {
  : leafletFileInputRef.current?.click()
  }
  style={{
- background: '#0d1f38',
+ background: '#3A2113',
  color: '#ffffff',
  fontWeight: 900,
  padding: '12px 24px',
@@ -895,7 +895,7 @@ export default function PatientDashboard() {
  <form
  onSubmit={handleConfirmAndSaveExtractedData}
  className="card stack"style={{
- border: '2px solid #0284c7',
+ border: '2px solid #84301A',
  borderRadius: '16px',
  padding: '18px',
  background: '#ffffff',
@@ -904,7 +904,7 @@ export default function PatientDashboard() {
  <div
  className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}
  >
- <h3 style={{ margin: 0, color: '#0369a1'}}>
+ <h3 style={{ margin: 0, color: '#84301A'}}>
  {''}
  {isAr
  ? `مراجعة وتأكيد البيانات المستخرجة (${pendingAnalysis.fileName})`: `Review & Confirm Extracted Information (${pendingAnalysis.fileName})`}
@@ -928,7 +928,7 @@ export default function PatientDashboard() {
  height: '96px',
  objectFit: 'cover',
  borderRadius: '10px',
- border: '1px solid #cbd5e1',
+ border: '1px solid #F3C6A5',
  }}
  />
  <div style={{ flex: 1, minWidth: '220px'}}>
@@ -942,8 +942,8 @@ export default function PatientDashboard() {
  {showRawJsonPreview && pendingAnalysis.structuredJson && (
  <pre
  dir="ltr"style={{
- background: '#0f172a',
- color: '#e2e8f0',
+ background: '#241610',
+ color: '#F9E4D8',
  padding: '12px',
  borderRadius: '10px',
  fontSize: '0.78rem',
@@ -959,15 +959,15 @@ export default function PatientDashboard() {
  {pendingAnalysis.leafletDetails && (
  <div
  style={{
- background: '#f8fafc',
- border: '1px solid #cbd5e1',
+ background: '#FBF3E9',
+ border: '1px solid #F3C6A5',
  borderRadius: '12px',
  padding: '14px',
  display: 'grid',
  gap: '8px',
  }}
  >
- <strong style={{ color: '#0D1F38'}}>
+ <strong style={{ color: '#3A2113'}}>
  {''}
  {isAr
  ? 'تفاصيل النشرة الدوائية المستخرجة (مع الفصل بين نص النشرة والشرح العام):': 'Extracted Leaflet Details (Official Leaflet vs. General Education):'}
@@ -1180,17 +1180,17 @@ export default function PatientDashboard() {
  alignItems: 'center',
  gap: '8px',
  cursor: 'pointer',
- background: '#eff6ff',
+ background: '#FBF3E9',
  padding: '10px 12px',
  borderRadius: '10px',
- border: '1px solid #93c5fd',
+ border: '1px solid #F0A173',
  }}
  >
  <input
  type="checkbox"checked={reviewConfirmedByPatient}
  onChange={(e) => setReviewConfirmedByPatient(e.target.checked)}
  />
- <span className="small"style={{ fontWeight: 800, color: '#1e3a8a'}}>
+ <span className="small"style={{ fontWeight: 800, color: '#84301A'}}>
  {isAr
  ? 'أؤكد أنني راجعت اسم الدواء والتركيز والجرعة المذكورة أعلاه ومطابقتها للروشتة الورقية / النشرة الأصلية.': 'I confirm that I have reviewed the extracted medication name, strength, and dosage instructions against my original document.'}
  </span>
@@ -1200,7 +1200,7 @@ export default function PatientDashboard() {
  <div className="row wrapRow"style={{ gap: '10px'}}>
  <button
  type="submit"className="btn"disabled={uploadingDoc}
- style={{ background: '#138866', borderColor: '#138866', color: '#101E36', fontWeight: 900 }}
+ style={{ background: '#84301A', borderColor: '#84301A', color: '#3A2113', fontWeight: 900 }}
  >
  {isAr ? 'تأكيد وحفظ في حسابي': 'Confirm & Save to My Account'}
  </button>
@@ -1298,7 +1298,7 @@ export default function PatientDashboard() {
 
  {previousProfileMeds.length > 0 && (
  <div className="stack"style={{ gap: '8px', marginTop: '8px'}}>
- <h4 style={{ margin: 0, color: '#475569'}}>
+ <h4 style={{ margin: 0, color: '#6B4E36'}}>
  {isAr ? 'الأدوية السابقة (مكتملة أو متوقفة):': 'Previous Medications (Completed / Discontinued):'}
  </h4>
  {previousProfileMeds.map((med) => (
@@ -1382,8 +1382,8 @@ export default function PatientDashboard() {
  <div className="row wrapRow"style={{ gap: '6px'}}>
  <button
  type="button"className="btn small"style={{
- background: calibratingScheduleId === sch.id ? '#0D1F38': '#138866',
- borderColor: '#138866',
+ background: calibratingScheduleId === sch.id ? '#3A2113': '#84301A',
+ borderColor: '#84301A',
  color: '#ffffff',
  fontWeight: 800,
  }}
@@ -1431,18 +1431,18 @@ export default function PatientDashboard() {
  gap: '6px',
  padding: '6px 10px',
  borderRadius: '10px',
- background: '#f8fafc',
- border: '1px solid #e2e8f0',
+ background: '#FBF3E9',
+ border: '1px solid #F9E4D8',
  }}
  >
- <span className="small"style={{ fontWeight: 800, color: '#0D1F38'}}>
+ <span className="small"style={{ fontWeight: 800, color: '#3A2113'}}>
  {isAr ? 'مواعيد الجرعات في اليوم:': 'Daily Dose Times:'}
  </span>
  {sch.doseTimes.map((tStr, tIdx) => (
  <span
  key={tIdx}
  style={{
- background: '#0d1f38',
+ background: '#3A2113',
  color: '#ffffff',
  padding: '3px 10px',
  borderRadius: '999px',
@@ -1637,8 +1637,8 @@ export default function PatientDashboard() {
  {/* 2.5 Daily Medication Hydration Guard Strip */}
  <section
  className="card"style={{
- background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.08) 0%, rgba(14, 165, 233, 0.14) 100%)',
- border: '1.5px solid #0284c7',
+ background: 'linear-gradient(135deg, rgba(132, 48, 26, 0.08) 0%, rgba(166, 61, 33, 0.14) 100%)',
+ border: '1.5px solid #84301A',
  borderRadius: '18px',
  padding: '14px 18px',
  }}
@@ -1647,7 +1647,7 @@ export default function PatientDashboard() {
  <div style={{ display: 'flex', alignItems: 'center', gap: '10px'}}>
  <span style={{ fontSize: '1.5rem'}}></span>
  <div>
- <strong style={{ fontSize: '0.96rem', display: 'block', color: '#0369a1'}}>
+ <strong style={{ fontSize: '0.96rem', display: 'block', color: '#84301A'}}>
  {isAr ? 'متابعة شرب الماء اليومي (8 أكواب / 2 لتر)': 'Daily Medication Hydration Guard (8 Glasses)'}
  </strong>
  <span className="small muted">
@@ -1657,13 +1657,13 @@ export default function PatientDashboard() {
  </div>
  <span
  style={{
- background: waterCups >= 8 ? '#dcfce7': '#e0f2fe',
- color: waterCups >= 8 ? '#15803d': '#0369a1',
+ background: waterCups >= 8 ? '#dcfce7': '#F9E4D8',
+ color: waterCups >= 8 ? '#15803d': '#84301A',
  padding: '4px 12px',
  borderRadius: '999px',
  fontWeight: 900,
  fontSize: '0.84rem',
- border: '1px solid #7dd3fc',
+ border: '1px solid #F0A173',
  }}
  >
  {waterCups} / 8 {isAr ? 'أكواب اليوم': 'Cups'}
@@ -1680,9 +1680,9 @@ export default function PatientDashboard() {
  style={{
  padding: '8px 4px',
  borderRadius: '12px',
- border: active ? '2px solid #0284c7': '1px dashed #94a3b8',
- background: active ? 'linear-gradient(180deg, #38bdf8 0%, #0284c7 100%)': 'var(--card-bg, #ffffff)',
- color: active ? '#ffffff': 'var(--ink, #0D1F38)',
+ border: active ? '2px solid #84301A': '1px dashed #A98A6D',
+ background: active ? 'linear-gradient(180deg, #B84A26 0%, #84301A 100%)': 'var(--card-bg, #ffffff)',
+ color: active ? '#ffffff': 'var(--ink, #3A2113)',
  cursor: 'pointer',
  display: 'flex',
  flexDirection: 'column',
@@ -1703,9 +1703,9 @@ export default function PatientDashboard() {
 
  {/* 3. KPI Summary Strip */}
  <section className="dawaya-kpi-grid">
- <div className="dawaya-kpi-card"style={{ borderTop: '4px solid #138866'}}>
+ <div className="dawaya-kpi-card"style={{ borderTop: '4px solid #84301A'}}>
  <div className="small muted">{isAr ? 'الأدوية الحالية النشطة': 'Current Active Medications'}</div>
- <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#138866'}}>
+ <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#84301A'}}>
  {(profile.activeMedications?.length || 0) + activeProfileMeds.length + schedules.length}
  </div>
  <Link to="/health-profile"className="small"style={{ fontWeight: 700 }}>
@@ -1713,9 +1713,9 @@ export default function PatientDashboard() {
  </Link>
  </div>
 
- <div className="dawaya-kpi-card"style={{ borderTop: '4px solid #24C8B8'}}>
+ <div className="dawaya-kpi-card"style={{ borderTop: '4px solid #A63D21'}}>
  <div className="small muted">{isAr ? 'منبهات الجرعات القادمة': 'Upcoming Dose Reminders'}</div>
- <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#24C8B8'}}>
+ <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#A63D21'}}>
  {upcomingDoses.length}
  </div>
  <Link to="/tracker"className="small"style={{ fontWeight: 700 }}>
@@ -1723,9 +1723,9 @@ export default function PatientDashboard() {
  </Link>
  </div>
 
- <div className="dawaya-kpi-card"style={{ borderTop: '4px solid #7C3AED'}}>
+ <div className="dawaya-kpi-card"style={{ borderTop: '4px solid #B84A26'}}>
  <div className="small muted">{isAr ? 'الحساسية الدوائية المسجلة': 'Documented Allergies'}</div>
- <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#7C3AED'}}>
+ <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#B84A26'}}>
  {profile.allergies?.length || 0}
  </div>
  <Link to="/allergy-checker"className="small"style={{ fontWeight: 700 }}>
@@ -1733,9 +1733,9 @@ export default function PatientDashboard() {
  </Link>
  </div>
 
- <div className="dawaya-kpi-card"style={{ borderTop: '4px solid #0284C7'}}>
+ <div className="dawaya-kpi-card"style={{ borderTop: '4px solid #84301A'}}>
  <div className="small muted">{isAr ? 'الروشتات المحفوظة': 'Saved Prescriptions'}</div>
- <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#0284C7'}}>
+ <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#84301A'}}>
  {prescriptions.length}
  </div>
  <Link to="/prescription-radar"className="small"style={{ fontWeight: 700 }}>
@@ -1746,7 +1746,7 @@ export default function PatientDashboard() {
  <div
  className="dawaya-kpi-card"style={{
  borderTop: `4px solid ${
- safetyReport.findings.length > 0 ? '#DC2626': '#059669'}`,
+ safetyReport.findings.length > 0 ? '#DC2626': '#84301A'}`,
  }}
  >
  <div className="small muted">{isAr ? 'إشعارات محرك الأمان الدوائي': 'Safety Engine Alerts'}</div>
@@ -1754,7 +1754,7 @@ export default function PatientDashboard() {
  style={{
  fontSize: '1.8rem',
  fontWeight: 900,
- color: safetyReport.findings.length > 0 ? '#DC2626': '#059669',
+ color: safetyReport.findings.length > 0 ? '#DC2626': '#84301A',
  }}
  >
  {safetyReport.findings.length}
@@ -1827,7 +1827,7 @@ export default function PatientDashboard() {
  key={f.id}
  className="card"style={{
  borderInlineStart: `5px solid ${
- f.severity === 'urgent'? '#DC2626': f.severity === 'warning'? '#D97706': '#0284C7'}`,
+ f.severity === 'urgent'? '#DC2626': f.severity === 'warning'? '#D97706': '#84301A'}`,
  padding: '12px 16px',
  }}
  >
@@ -1978,7 +1978,7 @@ export default function PatientDashboard() {
  className="card rowcard"style={{
  padding: '10px 14px',
  borderInlineStart:
- d.status === 'unconfirmed'? '4px solid #D97706': '4px solid #24C8B8',
+ d.status === 'unconfirmed'? '4px solid #D97706': '4px solid #A63D21',
  }}
  >
  <div>
@@ -2113,7 +2113,7 @@ export default function PatientDashboard() {
  {/* AI Assistant Quick Access Card */}
  <section
  className="dawaya-section-card stack"style={{
- background: 'linear-gradient(135deg, #101E36 0%, #162A4A 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 100%)',
  color: '#FFFFFF',
  }}
  >
@@ -2127,9 +2127,9 @@ export default function PatientDashboard() {
  <div className="stack"style={{ gap: '6px'}}>
  <Link
  to="/assistant"className="btn"style={{
- background: '#0a6b4e',
- borderColor: '#138866',
- color: '#101E36',
+ background: '#5C3420',
+ borderColor: '#84301A',
+ color: '#3A2113',
  fontWeight: 800,
  }}
  >

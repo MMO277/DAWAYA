@@ -42,7 +42,7 @@ export default function QRBlock({ id, name }: { id: string; name: string }) {
         QRCode.toDataURL(fullUrl, {
       width: 150,
       margin: 1,
-          color: { dark: '#101E36', light: '#FFFFFF'},
+          color: { dark: '#3A2113', light: '#FFFFFF'},
         }),
       )
       .then((url) => {
@@ -63,14 +63,14 @@ export default function QRBlock({ id, name }: { id: string; name: string }) {
       ref={rootRef}
       className="card stack center"
       style={{
-        background: '#f8fafc',
-        border: '1px solid #e2e8f0',
+        background: '#FBF3E9',
+        border: '1px solid #F9E4D8',
         borderRadius: '12px',
         padding: '14px',
         maxWidth: '240px',
       }}
     >
-      <h4 style={{ margin: '0 0 8px', fontSize: '0.9rem', color: '#101E36'}}>
+      <h4 style={{ margin: '0 0 8px', fontSize: '0.9rem', color: '#3A2113'}}>
  {isAr ? 'امسح لفتح النشرة على الموبايل': 'Scan to open on mobile'}
       </h4>
       {qrDataUrl && (
@@ -81,7 +81,7 @@ export default function QRBlock({ id, name }: { id: string; name: string }) {
             width: '130px',
             height: '130px',
             borderRadius: '8px',
-            border: '1px solid #cbd5e1',
+            border: '1px solid #F3C6A5',
             background: '#fff',
             margin: '0 auto',
           }}

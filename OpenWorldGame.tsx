@@ -2301,21 +2301,21 @@ export default function OpenWorldGame() {
  {fixtureHint && (
  <div
  style={{
- background: 'rgba(15, 23, 42, 0.86)',
- color: '#e2e8f0',
+ background: 'rgba(36, 22, 16, 0.86)',
+ color: '#F9E4D8',
  borderRadius: 12,
  padding: '8px 12px',
  fontSize: 13,
  display: 'flex',
  alignItems: 'center',
  gap: 8,
- border: '1px solid rgba(148, 163, 184, 0.45)',
+ border: '1px solid rgba(169, 138, 109, 0.45)',
  }}
  >
  <span
  style={{
- background: '#0ea5e9',
- color: '#04121f',
+ background: '#A63D21',
+ color: '#1D120C',
  fontWeight: 700,
  borderRadius: 6,
  padding: '1px 7px',

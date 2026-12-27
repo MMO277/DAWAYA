@@ -404,7 +404,7 @@ export default function PharmacyOwnerDashboard() {
  setActiveTab('register_pharmacy');
  setShowAdvancedPortal((v) => (activeTab === 'register_pharmacy'? !v : true));
  }}
- style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: '#3A2113', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer'}}
  >
  {showAdvancedPortal && activeTab === 'register_pharmacy'? 'إخفاء نموذج تسجيل صيدلية ▲': '+ تسجيل صيدلية جديدة / رفع التراخيص'}
  </button>
@@ -414,7 +414,7 @@ export default function PharmacyOwnerDashboard() {
  setActiveTab('employees');
  setShowAdvancedPortal((v) => (activeTab === 'employees'? !v : true));
  }}
- style={{ background: '#F1F5F9', color: '#0D1F38', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '9px 14px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: '#FBF3E9', color: '#3A2113', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '9px 14px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer'}}
  >
  {showAdvancedPortal && activeTab !== 'register_pharmacy'? 'إخفاء إدارة الفريق ▲': 'إدارة فريق الصيدلية'}
  </button>
@@ -425,7 +425,7 @@ export default function PharmacyOwnerDashboard() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #132742 55%, #0f5132 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 55%, #3A2113 100%)',
  color: '#ffffff',
  padding: '22px 24px',
  borderRadius: '22px',
@@ -439,9 +439,9 @@ export default function PharmacyOwnerDashboard() {
  display: 'inline-block',
  padding: '4px 12px',
  borderRadius: '999px',
- background: 'rgba(16, 185, 129, 0.22)',
- border: '1px solid #10b981',
- color: '#6ee7b7',
+ background: 'rgba(132, 48, 26, 0.22)',
+ border: '1px solid #84301A',
+ color: '#D97B4F',
  fontSize: '0.78rem',
  fontWeight: 800,
  marginBottom: '8px',
@@ -452,7 +452,7 @@ export default function PharmacyOwnerDashboard() {
  <h1 style={{ margin: '0 0 6px', color: '#ffffff', fontSize: '1.55rem'}}>
  {activePharmacyName}
  </h1>
- <p className="small"style={{ margin: 0, color: '#cbd5e1'}}>
+ <p className="small"style={{ margin: 0, color: '#F3C6A5'}}>
  {isAr
  ? 'إدارة المخزون الفعلي، الأسعار، تواريخ الصلاحية، تأكيد طلبات العملاء، وفريق الصيادلة بصلاحيات معزولة.'
  : 'Manage verified stock, prices, batch expiry dates, customer order confirmations, and authorized pharmacy staff.'}
@@ -462,7 +462,7 @@ export default function PharmacyOwnerDashboard() {
  <button
  type="button"
  className="btn small"
- style={{ background: '#10b981', borderColor: '#10b981', color: '#ffffff', fontWeight: 800 }}
+ style={{ background: '#84301A', borderColor: '#84301A', color: '#ffffff', fontWeight: 800 }}
  onClick={() => setActiveTab('register_pharmacy')}
  >
  {isAr ? 'تسجيل صيدلية جديدة بالشبكة': 'Register New Pharmacy'}
@@ -491,7 +491,7 @@ export default function PharmacyOwnerDashboard() {
  padding: '8px 16px',
  borderRadius: '999px',
  border: activeTab === t.id ? '1.5px solid #CFD29D': '1px solid rgba(255,255,255,0.2)',
- background: activeTab === t.id ? '#10b981': 'rgba(255,255,255,0.08)',
+ background: activeTab === t.id ? '#84301A': 'rgba(255,255,255,0.08)',
  color: '#ffffff',
  fontWeight: 800,
  fontSize: '0.84rem',
@@ -510,7 +510,7 @@ export default function PharmacyOwnerDashboard() {
  style={{
  background: '#dcfce7',
  color: '#166534',
- borderColor: '#10b981',
+ borderColor: '#84301A',
  fontWeight: 800,
  }}
  >
@@ -528,9 +528,9 @@ export default function PharmacyOwnerDashboard() {
  gap: '12px',
  }}
  >
- <div className="card"style={{ borderTop: '4px solid #10b981'}}>
+ <div className="card"style={{ borderTop: '4px solid #84301A'}}>
  <span className="small muted">{isAr ? 'أصناف المخزون الموثقة': 'Verified Inventory Items'}</span>
- <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#059669', marginTop: '4px'}}>
+ <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#84301A', marginTop: '4px'}}>
  {myInventory.length}
  </div>
  <span className="small muted">{isAr ? 'محدثة بتوقيت الصيدلية الفعلي': 'Real-time synced'}</span>
@@ -552,9 +552,9 @@ export default function PharmacyOwnerDashboard() {
  <span className="small muted">{isAr ? 'فحص التشغيلات وتواريخ الانتهاء': 'Batch expiry tracking'}</span>
  </div>
 
- <div className="card"style={{ borderTop: '4px solid #0284c7'}}>
+ <div className="card"style={{ borderTop: '4px solid #84301A'}}>
  <span className="small muted">{isAr ? 'طلبات العملاء الواردة': 'Incoming Customer Orders'}</span>
- <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#0284c7', marginTop: '4px'}}>
+ <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#84301A', marginTop: '4px'}}>
  {myOrders.length}
  </div>
  <span className="small muted">{isAr ? 'لا يُؤكد الطلب إلا بموافقة الصيدلي': 'Requires pharmacist confirmation'}</span>
@@ -587,7 +587,7 @@ export default function PharmacyOwnerDashboard() {
  {app.cityCenter}، {app.districtVillage} • نموذج التعاقد: {app.requestedModel === 'dawaya_franchise'? 'فرنشايز علامة دوايا': 'صيدلية شريكة مستقلة'}
  </div>
  {app.adminDecisionReasonAr && (
- <div className="small"style={{ marginTop: '4px', fontWeight: 700, color: '#0369a1'}}>
+ <div className="small"style={{ marginTop: '4px', fontWeight: 700, color: '#84301A'}}>
  قرار الإدارة المركزية: {app.adminDecisionReasonAr}
  </div>
  )}
@@ -905,12 +905,12 @@ export default function PharmacyOwnerDashboard() {
  style={{
  padding: '10px 14px',
  borderRadius: '12px',
- background: 'rgba(16, 185, 129, 0.08)',
- border: '1px solid rgba(16, 185, 129, 0.3)',
+ background: 'rgba(132, 48, 26, 0.08)',
+ border: '1px solid rgba(132, 48, 26, 0.3)',
  fontSize: '0.84rem',
  }}
  >
- <b style={{ color: '#047857', display: 'block', marginBottom: '4px'}}>
+ <b style={{ color: '#5C3420', display: 'block', marginBottom: '4px'}}>
  {isAr
  ? 'اقتراح ذكي للصيدلي — متوفر بمخزونك بديل بنفس المادة الفعالة:'
  : 'Smart Pharmacist Match — Bioequivalent in your stock:'}
@@ -1232,13 +1232,13 @@ export default function PharmacyOwnerDashboard() {
  <div
  className="subcard stack"
  style={{
- background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.06) 0%, rgba(14, 165, 233, 0.06) 100%)',
- border: '1.5px solid #10b981',
+ background: 'linear-gradient(135deg, rgba(132, 48, 26, 0.06) 0%, rgba(166, 61, 33, 0.06) 100%)',
+ border: '1.5px solid #84301A',
  padding: '12px 14px',
  gap: '8px',
  }}
  >
- <label style={{ color: '#047857', fontWeight: 800 }}>
+ <label style={{ color: '#5C3420', fontWeight: 800 }}>
  {isAr
  ? 'نطاق الصيدلية — القرى والأحياء الإضافية التي تغطيها بالتوصيل (حتى تظهر لمرضى هذه القرى أيضاً):'
  : 'Pharmacy Delivery Coverage — Additional Villages & Districts Served:'}
@@ -1259,9 +1259,9 @@ export default function PharmacyOwnerDashboard() {
  style={{
  padding: '5px 11px',
  borderRadius: '999px',
- border: active ? '1.5px solid #059669': '1px solid #cbd5e1',
- background: active ? '#059669': '#ffffff',
- color: active ? '#ffffff': '#1e293b',
+ border: active ? '1.5px solid #84301A': '1px solid #F3C6A5',
+ background: active ? '#84301A': '#ffffff',
+ color: active ? '#ffffff': '#3A2113',
  fontSize: '0.78rem',
  fontWeight: 700,
  cursor: 'pointer',

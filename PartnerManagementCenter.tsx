@@ -378,7 +378,7 @@ export default function PartnerManagementCenter({
  <div
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0f172a 0%, #134e4a 100%)',
+ background: 'linear-gradient(135deg, #241610 0%, #3A2113 100%)',
  color: '#ffffff',
  padding: '20px',
  borderRadius: '16px',
@@ -392,9 +392,9 @@ export default function PartnerManagementCenter({
  <span
  className="badge"
  style={{
- background: 'rgba(20, 184, 166, 0.25)',
- color: '#5eead4',
- border: '1px solid rgba(94, 234, 212, 0.4)',
+ background: 'rgba(166, 61, 33, 0.25)',
+ color: '#D97B4F',
+ border: '1px solid rgba(217, 123, 79, 0.4)',
  fontWeight: 700,
  }}
  >
@@ -403,7 +403,7 @@ export default function PartnerManagementCenter({
  <h2 style={{ margin: '6px 0 4px', color: '#ffffff', fontSize: '1.4rem'}}>
  {tr(lang, 'إدارة الشركاء (Partner Management)', 'Partner Management')}
  </h2>
- <p className="small"style={{ margin: 0, color: '#cbd5e1', maxWidth: '68ch'}}>
+ <p className="small"style={{ margin: 0, color: '#F3C6A5', maxWidth: '68ch'}}>
  {isAr
  ? 'أضف وعدّل وانشر أو أخفِ أي صيدلية أو شريك صحي مباشرة من هاتفك الأندرويد أو المتصفح مع تحديث لحظي في Firebase Firestore دون الحاجة لتعديل الكود أو إعادة النشر.'
  : 'Dynamically add, edit, publish, hide, or configure partners, branches, and medication mappings in real time via Firestore—no code changes or redeployment required.'}
@@ -415,7 +415,7 @@ export default function PartnerManagementCenter({
  <button
  type="button"
  className="btn"
- style={{ background: '#14b8a6', color: '#042f2e', fontWeight: 800 }}
+ style={{ background: '#A63D21', color: '#241610', fontWeight: 800 }}
  onClick={() => {
  setEditingPartner(null);
  setIsCreatingNew(true);
@@ -439,7 +439,7 @@ export default function PartnerManagementCenter({
  <Link
  to="/pharmacies"
  className="btn ghost"
- style={{ color: '#5eead4', borderColor: 'rgba(94, 234, 212, 0.4)'}}
+ style={{ color: '#D97B4F', borderColor: 'rgba(217, 123, 79, 0.4)'}}
  >
  {isAr ?'فتح دليل الشركاء العام ↗':'Public Directory ↗'}
  </Link>
@@ -474,7 +474,7 @@ export default function PartnerManagementCenter({
  labelAr: 'إجمالي الشركاء',
  labelEn: 'Total Partners',
  val: kpis.total,
- color: '#0284c7',
+ color: '#84301A',
  icon: '',
  },
  {
@@ -488,7 +488,7 @@ export default function PartnerManagementCenter({
  labelAr: 'غير النشطين',
  labelEn: 'Inactive Partners',
  val: kpis.inactive,
- color: '#64748b',
+ color: '#7A5C44',
  icon: '',
  },
  {
@@ -502,7 +502,7 @@ export default function PartnerManagementCenter({
  labelAr:'شركاء موثقون',
  labelEn: 'Verified Partners',
  val: kpis.verified,
- color: '#0d9488',
+ color: '#84301A',
  icon: 'shieldCheck',
  },
  {
@@ -516,14 +516,14 @@ export default function PartnerManagementCenter({
  labelAr: 'تكامل / روابط طلب نشطة',
  labelEn: 'Active Integrations',
  val: kpis.activeIntegrations,
- color: '#4f46e5',
+ color: '#B84A26',
  icon: '',
  },
  {
  labelAr: 'أضيفوا مؤخراً (7 أيام)',
  labelEn: 'Recently Added',
  val: kpis.recentlyAdded,
- color: '#7c3aed',
+ color: '#B84A26',
  icon: '🆕',
  },
  ].map((item, idx) => (
@@ -751,7 +751,7 @@ export default function PartnerManagementCenter({
  <button
  type="button"
  className="btn"
- style={{ marginTop: '8px', background: '#0d9488'}}
+ style={{ marginTop: '8px', background: '#84301A'}}
  onClick={() => {
  setEditingPartner(null);
  setIsCreatingNew(true);
@@ -787,7 +787,7 @@ export default function PartnerManagementCenter({
  padding: '16px',
  borderInlineStart: isLiveVisible
  ? '5px solid #16a34a'
- : '5px solid #94a3b8',
+ : '5px solid #A98A6D',
  gap: '12px',
  }}
  >
@@ -802,7 +802,7 @@ export default function PartnerManagementCenter({
  width: '48px',
  height: '48px',
  borderRadius: '10px',
- background: '#f8fafc',
+ background: '#FBF3E9',
  border: '1px solid var(--line)',
  display: 'flex',
  alignItems: 'center',
@@ -830,8 +830,8 @@ export default function PartnerManagementCenter({
  <span
  className="badge"
  style={{
- background: isLiveVisible ? '#dcfce7': '#f1f5f9',
- color: isLiveVisible ? '#166534': '#475569',
+ background: isLiveVisible ? '#dcfce7': '#FBF3E9',
+ color: isLiveVisible ? '#166534': '#6B4E36',
  fontWeight: 800,
  fontSize: '0.75rem',
  }}
@@ -1023,7 +1023,7 @@ export default function PartnerManagementCenter({
  <button
  type="button"
  className="btn small"
- style={{ background: '#0284c7'}}
+ style={{ background: '#84301A'}}
  onClick={() => {
  setEditingPartner(p);
  setIsCreatingNew(false);
@@ -1126,7 +1126,7 @@ export default function PartnerManagementCenter({
  {ord.governorateId} - {ord.city}
  </div>
  {ord.prescriptionReferenceNumber && (
- <div className="small"style={{ color: '#0369a1'}}>
+ <div className="small"style={{ color: '#84301A'}}>
  Rx: {ord.prescriptionReferenceNumber}
  </div>
  )}
@@ -1299,7 +1299,7 @@ export default function PartnerManagementCenter({
  <div
  className="subcard"
  style={{
- background: 'rgba(15, 23, 42, 0.03)',
+ background: 'rgba(36, 22, 16, 0.03)',
  borderStyle: 'solid',
  gap: '6px',
  }}
@@ -1420,11 +1420,11 @@ export default function PartnerManagementCenter({
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '12px'}}>
  <div className="subcard">
  <span className="small muted">{isAr ? 'العقود النشطة': 'Active Franchise Contracts'}</span>
- <b style={{ fontSize: '1.5rem', color: '#059669'}}>{franchiseContracts.length}</b>
+ <b style={{ fontSize: '1.5rem', color: '#84301A'}}>{franchiseContracts.length}</b>
  </div>
  <div className="subcard">
  <span className="small muted">{isAr ? 'إجمالي الاشتراكات الشهرية': 'Monthly Subscription Revenue'}</span>
- <b style={{ fontSize: '1.5rem', color: '#0284c7'}}>
+ <b style={{ fontSize: '1.5rem', color: '#84301A'}}>
  {franchiseContracts.reduce((a, c) => a + c.subscriptionFeeEgp, 0).toLocaleString()} ج.م
  </b>
  </div>

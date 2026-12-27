@@ -173,15 +173,15 @@ export function LearningImpactDashboard() {
       <div
         className="card"
         style={{
-          borderLeft: isAr ? 'none': '4px solid var(--brand, #00897b)',
-          borderRight: isAr ? '4px solid var(--brand, #00897b)': 'none',
+          borderLeft: isAr ? 'none': '4px solid var(--brand, #5C3420)',
+          borderRight: isAr ? '4px solid var(--brand, #5C3420)': 'none',
           marginBottom: '1.5rem',
           padding: '1.25rem'
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem'}}>
           <div>
-            <h2 style={{ margin: 0, color: 'var(--brand, #00897b)'}}>
+            <h2 style={{ margin: 0, color: 'var(--brand, #5C3420)'}}>
  {isAr ? 'لوحة قياس الأثر والتحصيل المعرفي': 'Awareness & Learning Impact Dashboard'}
             </h2>
             <p style={{ margin: '0.5rem 0 0', fontSize: '0.9rem', color: 'var(--text-muted, #666)'}}>
@@ -204,8 +204,8 @@ export function LearningImpactDashboard() {
             marginTop: '1rem',
             padding: '0.75rem',
             borderRadius: '6px',
-            backgroundColor: 'rgba(25, 118, 210, 0.08)',
-            border: '1px solid rgba(25, 118, 210, 0.2)',
+            backgroundColor: 'rgba(166, 61, 33, 0.08)',
+            border: '1px solid rgba(166, 61, 33, 0.2)',
             fontSize: '0.85rem',
             lineHeight: 1.5
           }}
@@ -296,7 +296,7 @@ export function LearningImpactDashboard() {
               <div style={{ fontSize: '0.85rem', color: 'var(--text-muted, #666)'}}>
                 {isAr ? 'معدل إتمام الدروس': 'Lesson Completion Rate'}
               </div>
-              <div style={{ fontSize: '2rem', fontWeight: 'bold', color: 'var(--brand, #00897b)', margin: '0.3rem 0'}}>
+              <div style={{ fontSize: '2rem', fontWeight: 'bold', color: 'var(--brand, #5C3420)', margin: '0.3rem 0'}}>
                 {analytics.lessonCompletionRate}%
               </div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-muted, #888)'}}>
@@ -315,7 +315,7 @@ export function LearningImpactDashboard() {
               ) : (
                 <div style={{ fontSize: '1.6rem', fontWeight: 'bold', margin: '0.3rem 0'}}>
                   <span style={{ color: '#757575'}}>{analytics.avgPre}%</span>
-                  <span style={{ margin: '0 0.5rem', color: 'var(--brand, #00897b)'}}>→</span>
+                  <span style={{ margin: '0 0.5rem', color: 'var(--brand, #5C3420)'}}>→</span>
                   <span style={{ color: '#2e7d32'}}>{analytics.avgPost}%</span>
                 </div>
               )}

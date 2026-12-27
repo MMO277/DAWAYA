@@ -248,7 +248,7 @@ export default function Interactions() {
  ? '#DC2626'
  : f.severity === 'warning'
  ? '#D97706'
- : '#138866'
+ : '#84301A'
  }`,
  }}
  >
@@ -438,7 +438,7 @@ export default function Interactions() {
  )}
 
  {/* Egyptian Table Food & Beverage Drug Interaction Guide */}
- <section className="card stack"style={{ borderInlineStart: '4px solid #138866', marginTop: '16px'}}>
+ <section className="card stack"style={{ borderInlineStart: '4px solid #84301A', marginTop: '16px'}}>
  <div className="head"style={{ flexWrap: 'wrap', gap: '8px'}}>
  <div>
  <h2 style={{ margin: 0 }}>
@@ -454,7 +454,7 @@ export default function Interactions() {
 
  <div className="grid">
  <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
+ <b style={{ color: '#3A2113', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
  {isAr ? 'الشاي بالنعناع والقهوة vs الحديد والكالسيوم': 'Black Tea & Coffee vs. Iron & Calcium'}
  </b>
  <p className="small"style={{ margin: '6px 0 0'}}>
@@ -465,7 +465,7 @@ export default function Interactions() {
  </div>
 
  <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
+ <b style={{ color: '#3A2113', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
  {isAr ? 'الحليب ومنتجات الألبان vs السيبروفلوكساسين والدوكسيسيكلين': 'Milk & Dairy vs. Ciprofloxacin & Doxycycline'}
  </b>
  <p className="small"style={{ margin: '6px 0 0'}}>
@@ -476,7 +476,7 @@ export default function Interactions() {
  </div>
 
  <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
+ <b style={{ color: '#3A2113', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
  {isAr ? 'عصير الجريب فروت والبرتقال المر vs أدوية الضغط والدهون': 'Grapefruit vs. Statins & Blood Pressure Drugs'}
  </b>
  <p className="small"style={{ margin: '6px 0 0'}}>
@@ -487,7 +487,7 @@ export default function Interactions() {
  </div>
 
  <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
+ <b style={{ color: '#3A2113', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
  {isAr ? 'عرقسوس رمضان vs أدوية الضغط ومدرات البول': 'Licorice vs. Antihypertensives & Diuretics'}
  </b>
  <p className="small"style={{ margin: '6px 0 0'}}>
@@ -498,7 +498,7 @@ export default function Interactions() {
  </div>
 
  <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
+ <b style={{ color: '#3A2113', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
  {isAr ? 'الموز والتمر vs سبيرونولاكتون وأدوية الضغط (ACEI/ARBs)': 'Bananas & Dates vs. Potassium-Sparing Drugs'}
  </b>
  <p className="small"style={{ margin: '6px 0 0'}}>
@@ -509,7 +509,7 @@ export default function Interactions() {
  </div>
 
  <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0D1F38', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
+ <b style={{ color: '#3A2113', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
  {isAr ? 'الثوم والزنجبيل المركز vs مسيلات الدم (وارفارين، بلافيكس، أسبرين)': 'Concentrated Garlic & Ginger vs. Anticoagulants'}
  </b>
  <p className="small"style={{ margin: '6px 0 0'}}>

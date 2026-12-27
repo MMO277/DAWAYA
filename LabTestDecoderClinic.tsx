@@ -59,7 +59,7 @@ export default function LabTestDecoderClinic() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #1e40af 55%, #3b82f6 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #A63D21 55%, #B84A26 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '28px 24px',
@@ -67,10 +67,10 @@ export default function LabTestDecoderClinic() {
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
- <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#dbeafe'}}>
+ <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#F9E4D8'}}>
  {tr(lang, 'عيادة واستشاري الباثولوجيا الإكلينيكية والتحاليل الطبية (خبرة 40 عاماً)', 'Senior Clinical Pathology & Lab Medicine Clinic')}
  </span>
- <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات (14 عيادة)', 'Back to Clinics Hub')}
  </Link>
  </div>
@@ -107,9 +107,9 @@ export default function LabTestDecoderClinic() {
  textAlign: isAr ? 'right': 'left',
  padding: '14px',
  borderRadius: '14px',
- border: sel ? '2px solid #2563eb': '1px solid var(--line)',
- background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #2563eb 100%)': '#ffffff',
- color: sel ? '#ffffff': '#0f172a',
+ border: sel ? '2px solid #B84A26': '1px solid var(--line)',
+ background: sel ? 'linear-gradient(135deg, #3A2113 0%, #B84A26 100%)': '#ffffff',
+ color: sel ? '#ffffff': '#241610',
  cursor: 'pointer',
  }}
  >
@@ -123,32 +123,32 @@ export default function LabTestDecoderClinic() {
 
  {activeTab === 'interactive_decoder'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 14px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 14px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  مترجم أرقام التحاليل التفاعلي الفوري
  </h2>
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px'}}>
  <div style={{ background: 'var(--tint)', padding: '16px', borderRadius: '12px', border: '1px solid var(--line)'}}>
  <label className="small"style={{ fontWeight: 800, display: 'block', marginBottom: '6px'}}>١. الهيموجلوبين (Hemoglobin - g/dL):</label>
  <input type="number"step="0.1"value={hbVal} onChange={(e) => setHbVal(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', fontWeight: 800, marginBottom: '8px'}} />
- <div className="small"style={{ fontWeight: 700, color: '#0f172a'}}>{labResults.hbNote}</div>
+ <div className="small"style={{ fontWeight: 700, color: '#241610'}}>{labResults.hbNote}</div>
  </div>
 
  <div style={{ background: 'var(--tint)', padding: '16px', borderRadius: '12px', border: '1px solid var(--line)'}}>
  <label className="small"style={{ fontWeight: 800, display: 'block', marginBottom: '6px'}}>٢. مخزون الحديد (Serum Ferritin - ng/mL):</label>
  <input type="number"step="1"value={ferritinVal} onChange={(e) => setFerritinVal(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', fontWeight: 800, marginBottom: '8px'}} />
- <div className="small"style={{ fontWeight: 700, color: '#0f172a'}}>{labResults.ferNote}</div>
+ <div className="small"style={{ fontWeight: 700, color: '#241610'}}>{labResults.ferNote}</div>
  </div>
 
  <div style={{ background: 'var(--tint)', padding: '16px', borderRadius: '12px', border: '1px solid var(--line)'}}>
  <label className="small"style={{ fontWeight: 800, display: 'block', marginBottom: '6px'}}>٣. هرمون الغدة الدرقية (TSH - mIU/L):</label>
  <input type="number"step="0.1"value={tshVal} onChange={(e) => setTshVal(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', fontWeight: 800, marginBottom: '8px'}} />
- <div className="small"style={{ fontWeight: 700, color: '#0f172a'}}>{labResults.tshNote}</div>
+ <div className="small"style={{ fontWeight: 700, color: '#241610'}}>{labResults.tshNote}</div>
  </div>
 
  <div style={{ background: 'var(--tint)', padding: '16px', borderRadius: '12px', border: '1px solid var(--line)'}}>
  <label className="small"style={{ fontWeight: 800, display: 'block', marginBottom: '6px'}}>٤. فيتامين د (25-OH Vitamin D - ng/mL):</label>
  <input type="number"step="1"value={vitdVal} onChange={(e) => setVitdVal(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', fontWeight: 800, marginBottom: '8px'}} />
- <div className="small"style={{ fontWeight: 700, color: '#0f172a'}}>{labResults.vdNote}</div>
+ <div className="small"style={{ fontWeight: 700, color: '#241610'}}>{labResults.vdNote}</div>
  </div>
  </div>
  </section>
@@ -156,7 +156,7 @@ export default function LabTestDecoderClinic() {
 
  {activeTab === 'fasting_rules'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  دستور الصيام الصحيح قبل التحاليل الطبية (هل شرب الماء يفطر في التحليل؟)
  </h2>
  <div style={{ background: '#f0fdf4', padding: '14px', borderRadius: '12px', border: '1px solid #bbf7d0', marginBottom: '12px'}}>
@@ -195,7 +195,7 @@ export default function LabTestDecoderClinic() {
 
  {activeTab === 'urine_stool'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  شروط عينة «مزرعة البول» الصحيحة لمنع تلوث العينة ببكتيريا الجلد
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -207,7 +207,7 @@ export default function LabTestDecoderClinic() {
 
  {activeTab === 'female_hormones'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  جدول الأيام المحددة لتحاليل هرمونات الخصوبة وتكيس المبايض للسيدات
  </h2>
  <ul className="small"style={{ margin: 0, paddingRight: '20px', lineHeight: 1.8, fontWeight: 700 }}>

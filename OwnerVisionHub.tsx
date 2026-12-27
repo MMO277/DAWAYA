@@ -385,7 +385,7 @@ export default function OwnerVisionHub({
  margin: 0,
  fontSize: '1.65rem',
  fontWeight: 900,
- color: 'var(--text, #0D1F38)',
+ color: 'var(--text, #3A2113)',
  letterSpacing: '-0.02em',
  }}
  >
@@ -404,7 +404,7 @@ export default function OwnerVisionHub({
  <div
  style={{
  display: 'inline-flex',
- background: '#0D1F38',
+ background: '#3A2113',
  padding: '4px',
  borderRadius: '999px',
  border: '1.5px solid #CFD29D',
@@ -423,7 +423,7 @@ export default function OwnerVisionHub({
  borderRadius: '999px',
  border: 'none',
  background: activeMode === 'admin'? '#CFD29D': 'transparent',
- color: activeMode === 'admin'? '#0D1F38': '#ffffff',
+ color: activeMode === 'admin'? '#3A2113': '#ffffff',
  fontWeight: 800,
  fontSize: '0.8rem',
  cursor: 'pointer',
@@ -441,7 +441,7 @@ export default function OwnerVisionHub({
  padding: '6px 14px',
  borderRadius: '999px',
  border: 'none',
- background: activeMode === 'pharmacy'? '#10b981': 'transparent',
+ background: activeMode === 'pharmacy'? '#84301A': 'transparent',
  color: '#ffffff',
  fontWeight: 800,
  fontSize: '0.8rem',
@@ -460,8 +460,8 @@ export default function OwnerVisionHub({
  padding: '6px 14px',
  borderRadius: '999px',
  border: 'none',
- background: activeMode === 'patient'? '#10b981': 'transparent',
- color: '#cbd5e1',
+ background: activeMode === 'patient'? '#84301A': 'transparent',
+ color: '#F3C6A5',
  fontWeight: 700,
  fontSize: '0.8rem',
  cursor: 'pointer',
@@ -477,8 +477,8 @@ export default function OwnerVisionHub({
  style={{
  padding: '12px 16px',
  borderRadius: '14px',
- background: 'rgba(16, 185, 129, 0.12)',
- border: '1.5px solid #10b981',
+ background: 'rgba(132, 48, 26, 0.12)',
+ border: '1.5px solid #84301A',
  color: 'var(--text)',
  fontWeight: 800,
  fontSize: '0.88rem',
@@ -488,13 +488,13 @@ export default function OwnerVisionHub({
  </div>
  )}
 
- {/* 1. EXACT DESIGN 1: 2x2 Dark Navy (#0D1F38) & Gold-Bordered (#CFD29D) KPI Grid */}
+ {/* 1. EXACT DESIGN 1: 2x2 Dark Navy (#3A2113) & Gold-Bordered (#CFD29D) KPI Grid */}
  <div
  style={{
- background: 'linear-gradient(145deg, #091526 0%, #0D1F38 100%)',
+ background: 'linear-gradient(145deg, #241610 0%, #3A2113 100%)',
  padding: '16px',
  borderRadius: '24px',
- boxShadow: '0 16px 38px rgba(13, 31, 56, 0.28)',
+ boxShadow: '0 16px 38px rgba(58, 33, 19, 0.28)',
  border: '1px solid rgba(207, 210, 157, 0.25)',
  }}
  >
@@ -508,11 +508,11 @@ export default function OwnerVisionHub({
  {/* Card 1: المستخدمون المسجلون */}
  <div
  style={{
- background: 'linear-gradient(135deg, #102442 0%, #0D1F38 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 100%)',
  border: '1.5px solid #CFD29D',
  borderRadius: '18px',
  padding: '16px 18px',
- boxShadow: '0 0 18px rgba(16, 185, 129, 0.15)',
+ boxShadow: '0 0 18px rgba(132, 48, 26, 0.15)',
  display: 'flex',
  flexDirection: 'column',
  justifyContent: 'space-between',
@@ -520,7 +520,7 @@ export default function OwnerVisionHub({
  }}
  >
  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px'}}>
- <span style={{ color: '#f8fafc', fontSize: '0.92rem', fontWeight: 700 }}>
+ <span style={{ color: '#FBF3E9', fontSize: '0.92rem', fontWeight: 700 }}>
  {isAr ? 'المستخدمون المسجلون:': 'Registered Users:'}
  </span>
  <svg width="22"height="22"viewBox="0 0 24 24"fill="none"stroke="#CFD29D"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">
@@ -537,11 +537,11 @@ export default function OwnerVisionHub({
  {/* Card 2: إجمالي المبيعات */}
  <div
  style={{
- background: 'linear-gradient(135deg, #102442 0%, #0D1F38 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 100%)',
  border: '1.5px solid #CFD29D',
  borderRadius: '18px',
  padding: '16px 18px',
- boxShadow: '0 0 18px rgba(16, 185, 129, 0.15)',
+ boxShadow: '0 0 18px rgba(132, 48, 26, 0.15)',
  display: 'flex',
  flexDirection: 'column',
  justifyContent: 'space-between',
@@ -549,16 +549,16 @@ export default function OwnerVisionHub({
  }}
  >
  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px'}}>
- <span style={{ color: '#f8fafc', fontSize: '0.92rem', fontWeight: 700 }}>
+ <span style={{ color: '#FBF3E9', fontSize: '0.92rem', fontWeight: 700 }}>
  {isAr ? 'إجمالي المبيعات:': 'Total Sales:'}
  </span>
- <svg width="22"height="22"viewBox="0 0 24 24"fill="none"stroke="#10b981"strokeWidth="2.4"strokeLinecap="round"strokeLinejoin="round">
+ <svg width="22"height="22"viewBox="0 0 24 24"fill="none"stroke="#84301A"strokeWidth="2.4"strokeLinecap="round"strokeLinejoin="round">
  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
  <polyline points="17 6 23 6 23 12"/>
  </svg>
  </div>
  <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
- <span style={{ color: '#10b981', fontSize: '1rem'}}>▲</span>
+ <span style={{ color: '#84301A', fontSize: '1rem'}}>▲</span>
  <span style={{ fontSize: '1.75rem', fontWeight: 900, color: '#CFD29D'}}>
  {kpiStats.totalSalesEgp.toLocaleString()} <small style={{ fontSize: '0.95rem'}}>{isAr ? 'ج.م': 'EGP'}</small>
  </span>
@@ -569,7 +569,7 @@ export default function OwnerVisionHub({
  <div
  onClick={() => onOpenFullAdminTab?.('pharmacy_portal')}
  style={{
- background: 'linear-gradient(135deg, #102442 0%, #0D1F38 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 100%)',
  border: '1.5px solid #CFD29D',
  borderRadius: '18px',
  padding: '16px 18px',
@@ -581,7 +581,7 @@ export default function OwnerVisionHub({
  }}
  >
  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px'}}>
- <span style={{ color: '#f8fafc', fontSize: '0.92rem', fontWeight: 700 }}>
+ <span style={{ color: '#FBF3E9', fontSize: '0.92rem', fontWeight: 700 }}>
  {isAr ? 'نواقص السوق:': 'Market Shortages:'}
  </span>
  <svg width="22"height="22"viewBox="0 0 24 24"fill="none"stroke="#CFD29D"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">
@@ -599,7 +599,7 @@ export default function OwnerVisionHub({
  <div
  onClick={() => onOpenFullAdminTab?.('partners')}
  style={{
- background: 'linear-gradient(135deg, #102442 0%, #0D1F38 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 100%)',
  border: '1.5px solid #CFD29D',
  borderRadius: '18px',
  padding: '16px 18px',
@@ -611,7 +611,7 @@ export default function OwnerVisionHub({
  }}
  >
  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px'}}>
- <span style={{ color: '#f8fafc', fontSize: '0.92rem', fontWeight: 700 }}>
+ <span style={{ color: '#FBF3E9', fontSize: '0.92rem', fontWeight: 700 }}>
  {isAr ? 'الطلبات النشطة:': 'Active Orders:'}
  </span>
  <svg width="22"height="22"viewBox="0 0 24 24"fill="none"stroke="#CFD29D"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round">
@@ -639,7 +639,7 @@ export default function OwnerVisionHub({
  gap: '10px',
  }}
  >
- <h2 style={{ margin: 0, fontSize: '1.22rem', fontWeight: 900, color: 'var(--text, #0D1F38)'}}>
+ <h2 style={{ margin: 0, fontSize: '1.22rem', fontWeight: 900, color: 'var(--text, #3A2113)'}}>
  {isAr ? 'الناس اللي سجلت دخول مؤخراً (Live Users)': 'Recently Signed-In Users (Live Users)'}
  </h2>
 
@@ -663,8 +663,8 @@ export default function OwnerVisionHub({
  style={{
  padding: '7px 14px',
  borderRadius: '999px',
- border: '1px solid #0D1F38',
- background: '#0D1F38',
+ border: '1px solid #3A2113',
+ background: '#3A2113',
  color: '#CFD29D',
  fontWeight: 800,
  fontSize: '0.8rem',
@@ -691,8 +691,8 @@ export default function OwnerVisionHub({
  background: 'var(--card-bg, #ffffff)',
  borderRadius: '18px',
  padding: '12px 16px',
- border: '1px solid var(--line, #e2e8f0)',
- boxShadow: '0 4px 14px rgba(15, 23, 42, 0.06)',
+ border: '1px solid var(--line, #F9E4D8)',
+ boxShadow: '0 4px 14px rgba(36, 22, 16, 0.06)',
  display: 'flex',
  alignItems: 'center',
  justifyContent: 'space-between',
@@ -707,13 +707,13 @@ export default function OwnerVisionHub({
  width: '48px',
  height: '48px',
  borderRadius: '50%',
- border: '2.5px solid #10b981',
+ border: '2.5px solid #84301A',
  padding: '2px',
  flexShrink: 0,
  display: 'flex',
  alignItems: 'center',
  justifyContent: 'center',
- background: '#0D1F38',
+ background: '#3A2113',
  color: '#CFD29D',
  fontWeight: 900,
  fontSize: '1.1rem',
@@ -740,21 +740,21 @@ export default function OwnerVisionHub({
  </div>
 
  <div>
- <div style={{ fontWeight: 900, fontSize: '0.98rem', color: 'var(--text, #0f172a)'}}>
+ <div style={{ fontWeight: 900, fontSize: '0.98rem', color: 'var(--text, #241610)'}}>
  {u.displayName}
  </div>
  <div
  dir="ltr"
  style={{
  fontSize: '0.8rem',
- color: 'var(--muted, #64748b)',
+ color: 'var(--muted, #7A5C44)',
  fontFamily: 'system-ui, sans-serif',
  }}
  >
  {u.email || `UID: ${u.uid.slice(0, 12)}...`}
  </div>
  {u.pharmacyNameAr && (
- <div style={{ fontSize: '0.75rem', color: '#059669', fontWeight: 700, marginTop: '2px'}}>
+ <div style={{ fontSize: '0.75rem', color: '#84301A', fontWeight: 700, marginTop: '2px'}}>
  {u.pharmacyNameAr}
  </div>
  )}
@@ -767,11 +767,11 @@ export default function OwnerVisionHub({
  style={{
  padding: '5px 12px',
  borderRadius: '999px',
- background: 'rgba(16, 185, 129, 0.16)',
- color: '#047857',
+ background: 'rgba(132, 48, 26, 0.16)',
+ color: '#5C3420',
  fontWeight: 800,
  fontSize: '0.78rem',
- boxShadow: '0 0 12px rgba(16, 185, 129, 0.2)',
+ boxShadow: '0 0 12px rgba(132, 48, 26, 0.2)',
  }}
  >
  {u.role === 'patient'
@@ -789,11 +789,11 @@ export default function OwnerVisionHub({
  borderRadius: '12px',
  border: '1px solid #b5b37c',
  background: 'linear-gradient(135deg, #d4d6a1 0%, #c2c086 100%)',
- color: '#0D1F38',
+ color: '#3A2113',
  fontWeight: 900,
  fontSize: '0.82rem',
  cursor: 'pointer',
- boxShadow: '0 3px 8px rgba(13, 31, 56, 0.12)',
+ boxShadow: '0 3px 8px rgba(58, 33, 19, 0.12)',
  }}
  >
  {isAr ? 'تعيين صيدلية / صلاحية': 'Assign Pharmacy / Role'}
@@ -812,14 +812,14 @@ export default function OwnerVisionHub({
  background: 'var(--card-bg, #ffffff)',
  borderRadius: '22px',
  padding: '20px',
- border: '1px solid var(--line, #e2e8f0)',
- boxShadow: '0 8px 24px rgba(15, 23, 42, 0.06)',
+ border: '1px solid var(--line, #F9E4D8)',
+ boxShadow: '0 8px 24px rgba(36, 22, 16, 0.06)',
  display: 'grid',
  gap: '16px',
  }}
  >
  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px'}}>
- <h2 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 900, color: 'var(--text, #0D1F38)'}}>
+ <h2 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 900, color: 'var(--text, #3A2113)'}}>
  {isAr ? 'أداء ومبيعات الصيدليات المعتمدة': 'Verified Pharmacies Sales & Performance'}
  </h2>
  {applications.filter((a) => a.status === 'pending_review').length > 0 && (
@@ -844,8 +844,8 @@ export default function OwnerVisionHub({
  {pharmacyPerformanceRows.map((row) => (
  <div key={row.id} style={{ display: 'grid', gap: '6px'}}>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.9rem'}}>
- <b style={{ color: 'var(--text, #0f172a)'}}>{row.nameAr}</b>
- <strong style={{ color: '#0D1F38', fontWeight: 900 }}>
+ <b style={{ color: 'var(--text, #241610)'}}>{row.nameAr}</b>
+ <strong style={{ color: '#3A2113', fontWeight: 900 }}>
  {row.salesEgp.toLocaleString()} {isAr ? 'ج.م': 'EGP'}
  </strong>
  </div>
@@ -854,7 +854,7 @@ export default function OwnerVisionHub({
  width: '100%',
  height: '8px',
  borderRadius: '999px',
- background: 'rgba(16, 185, 129, 0.14)',
+ background: 'rgba(132, 48, 26, 0.14)',
  overflow: 'hidden',
  }}
  >
@@ -863,7 +863,7 @@ export default function OwnerVisionHub({
  width: `${row.pct}%`,
  height: '100%',
  borderRadius: '999px',
- background: 'linear-gradient(90deg, #059669 0%, #10b981 100%)',
+ background: 'linear-gradient(90deg, #84301A 0%, #84301A 100%)',
  }}
  />
  </div>
@@ -881,8 +881,8 @@ export default function OwnerVisionHub({
  gap: '10px',
  padding: '14px 18px 8px',
  borderRadius: '16px',
- background: 'rgba(16, 185, 129, 0.04)',
- border: '1px solid rgba(16, 185, 129, 0.16)',
+ background: 'rgba(132, 48, 26, 0.04)',
+ border: '1px solid rgba(132, 48, 26, 0.16)',
  }}
  >
  {[62, 42, 85, 54, 72, 95].map((barH, idx) => (
@@ -893,8 +893,8 @@ export default function OwnerVisionHub({
  maxWidth: '24px',
  height: `${barH}%`,
  borderRadius: '8px 8px 4px 4px',
- background: 'linear-gradient(180deg, #10b981 0%, #059669 100%)',
- boxShadow: '0 4px 10px rgba(16, 185, 129, 0.25)',
+ background: 'linear-gradient(180deg, #84301A 0%, #84301A 100%)',
+ boxShadow: '0 4px 10px rgba(132, 48, 26, 0.25)',
  }}
  />
  ))}
@@ -942,7 +942,7 @@ export default function OwnerVisionHub({
  position: 'fixed',
  inset: 0,
  zIndex: 999995,
- background: 'rgba(13, 31, 56, 0.75)',
+ background: 'rgba(58, 33, 19, 0.75)',
  backdropFilter: 'blur(6px)',
  display: 'flex',
  alignItems: 'center',
@@ -957,7 +957,7 @@ export default function OwnerVisionHub({
  width: '100%',
  maxWidth: '460px',
  background: 'var(--card-bg, #ffffff)',
- color: 'var(--text, #0f172a)',
+ color: 'var(--text, #241610)',
  borderRadius: '22px',
  border: '2px solid #CFD29D',
  boxShadow: '0 24px 60px rgba(0,0,0,0.45)',
@@ -1113,7 +1113,7 @@ export default function OwnerVisionHub({
  disabled={savingRole || !(manualUidInput.trim() || assignModalUser.uid)}
  onClick={handleConfirmRoleAssignment}
  style={{
- background: '#0D1F38',
+ background: '#3A2113',
  borderColor: '#CFD29D',
  color: '#CFD29D',
  fontWeight: 900,

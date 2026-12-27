@@ -85,8 +85,8 @@ export function PrePostAssessmentModal({ mode, topicTitle, questions, onComplete
               borderRadius: '20px',
               fontSize: '0.8rem',
               fontWeight: 600,
-              backgroundColor: mode === 'pre'? 'rgba(0,137,123,0.12)': 'rgba(46,125,50,0.12)',
-              color: mode === 'pre'? 'var(--brand, #00897b)': '#2e7d32'
+              backgroundColor: mode === 'pre'? 'rgba(92, 52, 32, 0.12)': 'rgba(46,125,50,0.12)',
+              color: mode === 'pre'? 'var(--brand, #5C3420)': '#2e7d32'
             }}
           >
             {mode === 'pre'

@@ -90,7 +90,7 @@ export default function Mechanism3DViewer({
  titleEn: 'Cell Wall Lysis (Beta-Lactams)',
  subAr: 'البنسلينات • السيفالوسبورينات • الكاربابينيم • الفانكومايسين',
  subEn: 'Penicillins • Cephalosporins • Carbapenems • Glycopeptides',
- color: '#14b8a6',
+ color: '#A63D21',
  efficacy: '96%',
  effectTypeAr: 'قاتل للبكتيريا (Bactericidal - Time > MIC)',
  effectTypeEn: 'Bactericidal (Time-Dependent %T > MIC)',
@@ -107,7 +107,7 @@ export default function Mechanism3DViewer({
  titleEn: 'DNA Gyrase Block (Quinolones & Nitroimidazoles)',
  subAr: 'الفلوروكينولونات (سيبرو/تافانيك) • الميترونيدازول • النيتروفورانتوين',
  subEn: 'Fluoroquinolones (Cipro/Levo) • Metronidazole • Nitrofurantoin',
- color: '#38bdf8',
+ color: '#B84A26',
  efficacy: '94%',
  effectTypeAr: 'قاتل سريع للبكتيريا (Bactericidal - AUC24/MIC)',
  effectTypeEn: 'Rapidly Bactericidal (Concentration AUC24/MIC)',
@@ -124,7 +124,7 @@ export default function Mechanism3DViewer({
  titleEn: 'Ribosome 50S/30S Stop (Macrolides & Tetracyclines)',
  subAr: 'الماكروليد (زيثروماكس) • التتراسيكلين • الكليندامايسين • الأمينوجليكوزيد',
  subEn: 'Macrolides (Azithro) • Tetracyclines • Clindamycin • Linezolid',
- color: '#a855f7',
+ color: '#D97B4F',
  efficacy: '91%',
  effectTypeAr: 'مثبط لتكاثر البكتيريا (Bacteriostatic / AUC-Driven)',
  effectTypeEn: 'Bacteriostatic / Protein Synthesis Arrest',
@@ -161,12 +161,12 @@ export default function Mechanism3DViewer({
  className="card"
  dir={isAr ? 'rtl': 'ltr'}
  style={{
- background: 'linear-gradient(145deg, #09111f 0%, #0f172a 60%, #111c33 100%)',
- color: '#f8fafc',
+ background: 'linear-gradient(145deg, #241610 0%, #241610 60%, #3A2113 100%)',
+ color: '#FBF3E9',
  border: `1.5px solid ${current.color}55`,
  borderRadius: '20px',
  padding: '22px',
- boxShadow: '0 20px 45px rgba(15, 23, 42, 0.35)',
+ boxShadow: '0 20px 45px rgba(36, 22, 16, 0.35)',
  overflow: 'hidden',
  }}
  >
@@ -179,7 +179,7 @@ export default function Mechanism3DViewer({
  alignItems: 'center',
  gap: '12px',
  paddingBottom: '16px',
- borderBottom: '1px solid rgba(148, 163, 184, 0.18)',
+ borderBottom: '1px solid rgba(169, 138, 109, 0.18)',
  }}
  >
  <div>
@@ -202,7 +202,7 @@ export default function Mechanism3DViewer({
  <span
  style={{
  background: 'rgba(255,255,255,0.08)',
- color: '#e2e8f0',
+ color: '#F9E4D8',
  padding: '4px 10px',
  borderRadius: '8px',
  fontSize: '0.8rem',
@@ -216,7 +216,7 @@ export default function Mechanism3DViewer({
  <h2 style={{ margin: '8px 0 2px', color: '#fff', fontSize: '1.35rem'}}>
  {isAr ? current.titleAr : current.titleEn}
  </h2>
- <p className="small"style={{ margin: 0, color: '#94a3b8'}}>
+ <p className="small"style={{ margin: 0, color: '#A98A6D'}}>
  {isAr ? current.subAr : current.subEn}
  </p>
  </div>
@@ -227,8 +227,8 @@ export default function Mechanism3DViewer({
  type="button"
  onClick={() => setIsPlaying((p) => !p)}
  style={{
- background: isPlaying ? current.color : '#1e293b',
- color: isPlaying ? '#09111f': '#e2e8f0',
+ background: isPlaying ? current.color : '#3A2113',
+ color: isPlaying ? '#241610': '#F9E4D8',
  border: `1px solid ${current.color}`,
  borderRadius: '10px',
  padding: '7px 14px',
@@ -245,9 +245,9 @@ export default function Mechanism3DViewer({
  type="button"
  onClick={() => setZoomLevel((z) => (z === 1 ? 1.25 : 1))}
  style={{
- background: '#1e293b',
- color: '#e2e8f0',
- border: '1px solid #334155',
+ background: '#3A2113',
+ color: '#F9E4D8',
+ border: '1px solid #5C3420',
  borderRadius: '10px',
  padding: '7px 12px',
  fontWeight: 700,
@@ -261,9 +261,9 @@ export default function Mechanism3DViewer({
  type="button"
  onClick={() => setShowSlice((s) => !s)}
  style={{
- background: showSlice ? 'rgba(56, 189, 248, 0.18)': '#1e293b',
- color: showSlice ? '#38bdf8': '#cbd5e1',
- border: '1px solid #334155',
+ background: showSlice ? 'rgba(184, 74, 38, 0.18)': '#3A2113',
+ color: showSlice ? '#B84A26': '#F3C6A5',
+ border: '1px solid #5C3420',
  borderRadius: '10px',
  padding: '7px 12px',
  fontWeight: 700,
@@ -290,7 +290,7 @@ export default function Mechanism3DViewer({
  <div
  style={{
  gridColumn: 'span 2',
- background: 'radial-gradient(circle at 50% 50%, #0f293a 0%, #070d19 100%)',
+ background: 'radial-gradient(circle at 50% 50%, #3A2113 0%, #1D120C 100%)',
  borderRadius: '16px',
  border: `1px solid ${current.color}44`,
  position: 'relative',
@@ -317,17 +317,17 @@ export default function Mechanism3DViewer({
  <radialGradient id="cellGlow"cx="50%"cy="50%"r="55%">
  <stop offset="0%"stopColor={current.color} stopOpacity="0.35"/>
  <stop offset="70%"stopColor={current.color} stopOpacity="0.08"/>
- <stop offset="100%"stopColor="#070d19"stopOpacity="0"/>
+ <stop offset="100%"stopColor="#1D120C"stopOpacity="0"/>
  </radialGradient>
  <linearGradient id="capsuleShell"x1="0%"y1="0%"x2="100%"y2="100%">
  <stop offset="0%"stopColor={current.color} stopOpacity="0.65"/>
- <stop offset="50%"stopColor="#0ea5e9"stopOpacity="0.25"/>
- <stop offset="100%"stopColor="#0f172a"stopOpacity="0.85"/>
+ <stop offset="50%"stopColor="#A63D21"stopOpacity="0.25"/>
+ <stop offset="100%"stopColor="#241610"stopOpacity="0.85"/>
  </linearGradient>
  </defs>
 
  {/* Subtle HUD Grid */}
- <g stroke="rgba(148,163,184,0.08)"strokeWidth="1">
+ <g stroke="rgba(169, 138, 109, 0.08)"strokeWidth="1">
  {[60, 120, 180, 240, 300, 360, 420, 480, 540, 600].map((x) => (
  <line key={`vx-${x}`} x1={x} y1={0} x2={x} y2={320} />
  ))}
@@ -364,8 +364,8 @@ export default function Mechanism3DViewer({
  height="130"
  rx="65"
  ry="65"
- fill="rgba(7, 13, 25, 0.78)"
- stroke="#38bdf8"
+ fill="rgba(29, 18, 12, 0.78)"
+ stroke="#B84A26"
  strokeWidth="1.5"
  strokeDasharray="6 4"
  />
@@ -373,7 +373,7 @@ export default function Mechanism3DViewer({
 
  {/* Peptidoglycan Mesh Grid (Highlighted in Cell-Wall Mode) */}
  {activeTab === 'cell-wall'&& (
- <g stroke="#5eead4"strokeWidth="1.2"opacity="0.65">
+ <g stroke="#D97B4F"strokeWidth="1.2"opacity="0.65">
  {[190, 230, 270, 310, 350, 390, 430].map((x) => (
  <line key={`m-${x}`} x1={x} y1="82"x2={x - 18} y2="238"/>
  ))}
@@ -386,7 +386,7 @@ export default function Mechanism3DViewer({
  cx={495 + i * 12 + shift}
  cy={105 + i * 22 + (i % 2 === 0 ? -shift * 0.3 : shift * 0.3)}
  r={5 + (i % 3) * 2}
- fill="#2dd4bf"
+ fill="#B84A26"
  opacity={Math.max(0.2, 1 - shift / 45)}
  />
  );
@@ -398,14 +398,14 @@ export default function Mechanism3DViewer({
  <path
  d="M 215 160 Q 245 115, 275 160 T 335 160 T 395 160 T 445 160"
  fill="none"
- stroke={activeTab === 'dna-gyrase'? '#38bdf8': 'rgba(148,163,184,0.35)'}
+ stroke={activeTab === 'dna-gyrase'? '#B84A26': 'rgba(169, 138, 109, 0.35)'}
  strokeWidth={activeTab === 'dna-gyrase'? '4': '2'}
  strokeDasharray={activeTab === 'dna-gyrase'? '10 6': 'none'}
  />
  <path
  d="M 215 160 Q 245 205, 275 160 T 335 160 T 395 160 T 445 160"
  fill="none"
- stroke={activeTab === 'dna-gyrase'? '#f43f5e': 'rgba(148,163,184,0.25)'}
+ stroke={activeTab === 'dna-gyrase'? '#f43f5e': 'rgba(169, 138, 109, 0.25)'}
  strokeWidth={activeTab === 'dna-gyrase'? '3.5': '1.5'}
  />
 
@@ -420,11 +420,11 @@ export default function Mechanism3DViewer({
  <g key={`ribo-${idx}`} transform={`translate(${pos.x}, ${pos.y})`}>
  <circle
  r={activeTab === 'ribosome'? 12 : 6}
- fill={activeTab === 'ribosome'? '#a855f7': '#475569'}
+ fill={activeTab === 'ribosome'? '#D97B4F': '#6B4E36'}
  opacity={activeTab === 'ribosome'? 0.9 : 0.45}
  />
  {activeTab === 'ribosome'&& (
- <circle r="17"fill="none"stroke="#e9d5ff"strokeWidth="1.5"strokeDasharray="4 3"/>
+ <circle r="17"fill="none"stroke="#F9E4D8"strokeWidth="1.5"strokeDasharray="4 3"/>
  )}
  </g>
  ))}
@@ -458,16 +458,16 @@ export default function Mechanism3DViewer({
  })}
 
  {/* Callout Annotations inside SVG */}
- <g fontFamily="sans-serif"fontSize="11.5"fontWeight="bold"fill="#e2e8f0">
+ <g fontFamily="sans-serif"fontSize="11.5"fontWeight="bold"fill="#F9E4D8">
  <line x1="250"y1="82"x2="195"y2="42"stroke={current.color} strokeWidth="1.5"/>
- <rect x="45"y="22"width="165"height="26"rx="6"fill="rgba(15,23,42,0.88)"stroke={current.color} />
- <text x="127"y="39"textAnchor="middle"fill="#5eead4">
+ <rect x="45"y="22"width="165"height="26"rx="6"fill="rgba(36, 22, 16, 0.88)"stroke={current.color} />
+ <text x="127"y="39"textAnchor="middle"fill="#D97B4F">
  {isAr ? 'جزيئات المضاد الحيوي': 'Antibiotic Molecules'}
  </text>
 
- <line x1="485"y1="155"x2="545"y2="55"stroke="#38bdf8"strokeWidth="1.5"/>
- <rect x="465"y="25"width="190"height="26"rx="6"fill="rgba(15,23,42,0.88)"stroke="#38bdf8"/>
- <text x="560"y="42"textAnchor="middle"fill="#bae6fd">
+ <line x1="485"y1="155"x2="545"y2="55"stroke="#B84A26"strokeWidth="1.5"/>
+ <rect x="465"y="25"width="190"height="26"rx="6"fill="rgba(36, 22, 16, 0.88)"stroke="#B84A26"/>
+ <text x="560"y="42"textAnchor="middle"fill="#F3C6A5">
  {activeTab === 'cell-wall'
  ? isAr
  ? 'تحلل وانفجار الجدار الخلوي'
@@ -514,8 +514,8 @@ export default function Mechanism3DViewer({
  strokeWidth="3.5"
  />
  {/* Antibiotic molecules bouncing off */}
- <path d="M 120 110 L 225 130 L 145 195"fill="none"stroke="#14b8a6"strokeWidth="2"strokeDasharray="5 4"/>
- <circle cx="145"cy="195"r="8"fill="#14b8a6"stroke="#fff"strokeWidth="2"/>
+ <path d="M 120 110 L 225 130 L 145 195"fill="none"stroke="#A63D21"strokeWidth="2"strokeDasharray="5 4"/>
+ <circle cx="145"cy="195"r="8"fill="#A63D21"stroke="#fff"strokeWidth="2"/>
  <rect x="175"y="272"width="330"height="30"rx="8"fill="rgba(127,29,29,0.9)"stroke="#f87171"/>
  <text x="340"y="292"textAnchor="middle"fill="#fef2f2"fontSize="12.5"fontWeight="bold">
  {isAr
@@ -530,8 +530,8 @@ export default function Mechanism3DViewer({
  {/* Right Telemetry Panel */}
  <div
  style={{
- background: 'rgba(15, 23, 42, 0.85)',
- border: '1px solid rgba(148, 163, 184, 0.2)',
+ background: 'rgba(36, 22, 16, 0.85)',
+ border: '1px solid rgba(169, 138, 109, 0.2)',
  borderRadius: '16px',
  padding: '16px',
  display: 'flex',
@@ -542,7 +542,7 @@ export default function Mechanism3DViewer({
  >
  <div>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
- <span className="small"style={{ color: '#94a3b8', fontWeight: 700 }}>
+ <span className="small"style={{ color: '#A98A6D', fontWeight: 700 }}>
  {tr(lang, 'الفاعلية ضد الهدف الجزيئي', 'Target Binding Efficacy')}
  </span>
  <span style={{ fontSize: '1.6rem', fontWeight: 900, color: current.color }}>{current.efficacy}</span>
@@ -550,7 +550,7 @@ export default function Mechanism3DViewer({
  <div
  style={{
  height: '10px',
- background: '#1e293b',
+ background: '#3A2113',
  borderRadius: '99px',
  overflow: 'hidden',
  marginTop: '6px',
@@ -569,14 +569,14 @@ export default function Mechanism3DViewer({
 
  <div
  style={{
- background: 'rgba(30, 41, 59, 0.7)',
+ background: 'rgba(58, 33, 19, 0.7)',
  borderRadius: '12px',
  padding: '12px',
  borderRight: isAr ? `4px solid ${current.color}`: 'none',
  borderLeft: !isAr ? `4px solid ${current.color}`: 'none',
  }}
  >
- <div className="small"style={{ color: '#94a3b8', fontWeight: 700 }}>
+ <div className="small"style={{ color: '#A98A6D', fontWeight: 700 }}>
  {tr(lang, 'الهدف الجزيئي الدقيق:', 'Molecular Target:')}
  </div>
  <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#fff', marginTop: '4px'}}>
@@ -586,12 +586,12 @@ export default function Mechanism3DViewer({
 
  <div
  style={{
- background: 'rgba(30, 41, 59, 0.7)',
+ background: 'rgba(58, 33, 19, 0.7)',
  borderRadius: '12px',
  padding: '12px',
  }}
  >
- <div className="small"style={{ color: '#94a3b8', fontWeight: 700 }}>
+ <div className="small"style={{ color: '#A98A6D', fontWeight: 700 }}>
  {tr(lang, 'طبيعة التأثير الفارماكولوجي:', 'Pharmacodynamic Driver:')}
  </div>
  <div style={{ fontSize: '0.88rem', fontWeight: 800, color: current.color, marginTop: '4px'}}>
@@ -599,7 +599,7 @@ export default function Mechanism3DViewer({
  </div>
  </div>
 
- <p className="small"style={{ margin: 0, color: '#cbd5e1', lineHeight: 1.6 }}>
+ <p className="small"style={{ margin: 0, color: '#F3C6A5', lineHeight: 1.6 }}>
  {isAr ? current.descAr : current.descEn}
  </p>
  </div>
@@ -628,8 +628,8 @@ export default function Mechanism3DViewer({
  textAlign: isAr ? 'right': 'left',
  padding: '12px 14px',
  borderRadius: '14px',
- background: active ? `${tab.color}22`: 'rgba(30, 41, 59, 0.65)',
- border: active ? `2px solid ${tab.color}`: '1px solid rgba(148, 163, 184, 0.2)',
+ background: active ? `${tab.color}22`: 'rgba(58, 33, 19, 0.65)',
+ border: active ? `2px solid ${tab.color}`: '1px solid rgba(169, 138, 109, 0.2)',
  color: '#fff',
  cursor: 'pointer',
  transition: 'all 0.2s ease',
@@ -646,10 +646,10 @@ export default function Mechanism3DViewer({
  }}
  />
  <div>
- <div style={{ fontWeight: 800, fontSize: '0.86rem', color: active ? '#fff': '#cbd5e1'}}>
+ <div style={{ fontWeight: 800, fontSize: '0.86rem', color: active ? '#fff': '#F3C6A5'}}>
  {isAr ? tab.titleAr : tab.titleEn}
  </div>
- <div style={{ fontSize: '0.73rem', color: '#94a3b8', marginTop: '2px'}}>
+ <div style={{ fontSize: '0.73rem', color: '#A98A6D', marginTop: '2px'}}>
  {tab.efficacy} {tr(lang, 'فاعلية مستهدفة', 'Target Efficacy')}
  </div>
  </div>

@@ -15,13 +15,13 @@ export interface PharmacySheetImportReviewProps {
 }
 
 const KIND_META: Record<string, { label: string; bg: string; color: string }> = {
- barcode: { label: 'بالباركود', bg: '#D1FAE5', color: '#065F46'},
- exact: { label: 'بالاسم بالظبط', bg: '#D1FAE5', color: '#065F46'},
- fuzzy: { label: 'تشابه عالي', bg: '#E0F2FE', color: '#075985'},
- mapped: { label: 'اختيارك', bg: '#EDE9FE', color: '#5B21B6'},
+ barcode: { label: 'بالباركود', bg: '#D1FAE5', color: '#3A2113'},
+ exact: { label: 'بالاسم بالظبط', bg: '#D1FAE5', color: '#3A2113'},
+ fuzzy: { label: 'تشابه عالي', bg: '#F9E4D8', color: '#5C3420'},
+ mapped: { label: 'اختيارك', bg: '#FBF3E9', color: '#A63D21'},
  review: { label: 'يحتاج قرارك', bg: '#FEF3C7', color: '#92400E'},
  unmatched: { label: 'مفيش مطابقة', bg: '#FEE2E2', color: '#991B1B'},
- ignored: { label: 'متجاهَل', bg: '#F1F5F9', color: '#475569'},
+ ignored: { label: 'متجاهَل', bg: '#FBF3E9', color: '#6B4E36'},
 };
 
 export default function PharmacySheetImportReview({
@@ -56,27 +56,27 @@ export default function PharmacySheetImportReview({
  );
 
  return (
- <div style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.72)', zIndex: 120, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: '18px', overflowY: 'auto'}}>
+ <div style={{ position: 'fixed', inset: 0, background: 'rgba(36, 22, 16, 0.72)', zIndex: 120, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: '18px', overflowY: 'auto'}}>
  <div className="card"style={{ width: '100%', maxWidth: '1060px', padding: '18px', borderRadius: '18px', background: '#FFFFFF', display: 'grid', gap: '12px'}}>
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
  <div>
- <div style={{ fontWeight: 900, fontSize: '1rem', color: '#0D1F38'}}>مراجعة استيراد المخزون قبل الحفظ</div>
- <div style={{ fontSize: '0.78rem', color: '#475569', fontWeight: 700 }}>
+ <div style={{ fontWeight: 900, fontSize: '1rem', color: '#3A2113'}}>مراجعة استيراد المخزون قبل الحفظ</div>
+ <div style={{ fontSize: '0.78rem', color: '#6B4E36', fontWeight: 700 }}>
  {fileName} — لسه مفيش أي حاجة اتكتبت. راجع المطابقات وبعدين أكّد.
  </div>
  </div>
- <button type="button"onClick={onCancel} style={{ border: 'none', background: 'transparent', fontWeight: 900, fontSize: '1rem', cursor: 'pointer', color: '#475569'}} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
+ <button type="button"onClick={onCancel} style={{ border: 'none', background: 'transparent', fontWeight: 900, fontSize: '1rem', cursor: 'pointer', color: '#6B4E36'}} aria-label="إغلاق"><span aria-hidden="true" style={{ fontSize: '1.25rem', lineHeight: 1, fontWeight: 900 }}>×</span></button>
  </div>
 
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
- {chip('بالباركود', counts.barcode, '#D1FAE5', '#065F46')}
- {chip('بالاسم بالظبط', counts.exact, '#D1FAE5', '#065F46')}
- {chip('تشابه عالي', counts.fuzzy, '#E0F2FE', '#075985')}
- {counts.mapped > 0 && chip('اختيارك', counts.mapped, '#EDE9FE', '#5B21B6')}
+ {chip('بالباركود', counts.barcode, '#D1FAE5', '#3A2113')}
+ {chip('بالاسم بالظبط', counts.exact, '#D1FAE5', '#3A2113')}
+ {chip('تشابه عالي', counts.fuzzy, '#F9E4D8', '#5C3420')}
+ {counts.mapped > 0 && chip('اختيارك', counts.mapped, '#FBF3E9', '#A63D21')}
  {chip('يحتاج قرارك', counts.review, '#FEF3C7', '#92400E')}
  {chip('مفيش مطابقة', counts.unmatched, '#FEE2E2', '#991B1B')}
- {chip('متجاهَل', counts.ignored, '#F1F5F9', '#475569')}
- {chip('هيتكتب', counts.willWrite, '#ECFDF5', '#065F46')}
+ {chip('متجاهَل', counts.ignored, '#FBF3E9', '#6B4E36')}
+ {chip('هيتكتب', counts.willWrite, '#FBF3E9', '#3A2113')}
  </div>
 
  {notice && (
@@ -109,7 +109,7 @@ export default function PharmacySheetImportReview({
  <button
  type="button"
  onClick={() => onResolve(p.line, { i: p.suggestionId as string, a: p.suggestionName })}
- style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '6px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '6px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
  >
  <Icon name="check"size={15} style={{ verticalAlign: "-0.15em"}} /> اعتمد الاقتراح
  </button>
@@ -120,29 +120,29 @@ export default function PharmacySheetImportReview({
  setPickerLine(pickerLine === p.line ? null : p.line);
  setPickerQuery(p.row.medName || '');
  }}
- style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '6px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: '#3A2113', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '6px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
  >
  <Icon name="search"size={15} style={{ verticalAlign: "-0.15em"}} /> اختار الصنف من الموسوعة
  </button>
  <button
  type="button"
  onClick={() => onSkip(p.line)}
- style={{ background: '#F1F5F9', color: '#334155', border: '1px solid #CBD5E1', borderRadius: '8px', padding: '6px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: '#FBF3E9', color: '#5C3420', border: '1px solid #F3C6A5', borderRadius: '8px', padding: '6px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
  >
  تجاهل السطر
  </button>
  </div>
  {pickerLine === p.line && (
- <div style={{ display: 'grid', gap: '6px', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '9px'}}>
+ <div style={{ display: 'grid', gap: '6px', background: '#FBF3E9', border: '1px solid #F9E4D8', borderRadius: '10px', padding: '9px'}}>
  <input
  type="text"
  value={pickerQuery}
  onChange={(e) => setPickerQuery(e.target.value)}
  placeholder="اكتب اسم الدواء..."
- style={{ border: '1.5px solid #CBD5E1', borderRadius: '9px', padding: '8px 10px', fontSize: '0.8rem', fontWeight: 700 }}
+ style={{ border: '1.5px solid #F3C6A5', borderRadius: '9px', padding: '8px 10px', fontSize: '0.8rem', fontWeight: 700 }}
  />
  {pickerResults.length === 0 ? (
- <div style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 700 }}>اكتب حرفين على الأقل من اسم الدواء.</div>
+ <div style={{ fontSize: '0.76rem', color: '#7A5C44', fontWeight: 700 }}>اكتب حرفين على الأقل من اسم الدواء.</div>
  ) : (
  pickerResults.map((m) => (
  <button
@@ -152,9 +152,9 @@ export default function PharmacySheetImportReview({
  onResolve(p.line, m);
  setPickerLine(null);
  }}
- style={{ textAlign: 'right', background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '7px 10px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer'}}
+ style={{ textAlign: 'right', background: '#FFFFFF', border: '1px solid #F9E4D8', borderRadius: '8px', padding: '7px 10px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer'}}
  >
- {m.a || m.n} {m.b ? <span style={{ color: '#94A3B8'}} dir="ltr"> · {m.b}</span> : null}
+ {m.a || m.n} {m.b ? <span style={{ color: '#A98A6D'}} dir="ltr"> · {m.b}</span> : null}
  </button>
  ))
  )}
@@ -165,10 +165,10 @@ export default function PharmacySheetImportReview({
  </div>
  )}
 
- <div style={{ maxHeight: '430px', overflowY: 'auto', border: '1px solid #E2E8F0', borderRadius: '12px'}}>
+ <div style={{ maxHeight: '430px', overflowY: 'auto', border: '1px solid #F9E4D8', borderRadius: '12px'}}>
  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'right'}}>
  <thead>
- <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0', position: 'sticky', top: 0 }}>
+ <tr style={{ background: '#FBF3E9', borderBottom: '1px solid #F9E4D8', position: 'sticky', top: 0 }}>
  <th style={{ padding: '8px'}}>السطر</th>
  <th style={{ padding: '8px'}}>الصنف في الشيت</th>
  <th style={{ padding: '8px'}}>هيتسجل على</th>
@@ -182,25 +182,25 @@ export default function PharmacySheetImportReview({
  const meta = KIND_META[p.kind];
  const bound = Boolean(p.medId) && p.kind !== 'ignored';
  return (
- <tr key={p.line} style={{ borderBottom: '1px solid #F1F5F9', background: p.kind === 'ignored'? '#F8FAFC': 'transparent'}}>
- <td style={{ padding: '7px 8px', color: '#64748B', fontWeight: 800 }}>{p.line}</td>
- <td style={{ padding: '7px 8px', fontWeight: 800, color: '#0D1F38'}}>
+ <tr key={p.line} style={{ borderBottom: '1px solid #FBF3E9', background: p.kind === 'ignored'? '#FBF3E9': 'transparent'}}>
+ <td style={{ padding: '7px 8px', color: '#7A5C44', fontWeight: 800 }}>{p.line}</td>
+ <td style={{ padding: '7px 8px', fontWeight: 800, color: '#3A2113'}}>
  {p.row.medName || '—'}
- {p.row.barcode ? <span style={{ color: '#94A3B8', fontWeight: 600 }} dir="ltr"> · {p.row.barcode}</span> : null}
+ {p.row.barcode ? <span style={{ color: '#A98A6D', fontWeight: 600 }} dir="ltr"> · {p.row.barcode}</span> : null}
  </td>
- <td style={{ padding: '7px 8px', fontWeight: 800, color: bound ? '#138866': '#94A3B8'}}>{bound ? p.medName : '—'}</td>
+ <td style={{ padding: '7px 8px', fontWeight: 800, color: bound ? '#84301A': '#A98A6D'}}>{bound ? p.medName : '—'}</td>
  <td style={{ padding: '7px 8px'}}>
  <span style={{ background: meta.bg, color: meta.color, borderRadius: '7px', padding: '3px 8px', fontWeight: 900, fontSize: '0.72rem'}}>{meta.label}</span>
- {p.note ? <span style={{ display: 'block', color: '#94A3B8', fontSize: '0.7rem', marginTop: '2px'}}>{p.note}</span> : null}
+ {p.note ? <span style={{ display: 'block', color: '#A98A6D', fontSize: '0.7rem', marginTop: '2px'}}>{p.note}</span> : null}
  </td>
  <td style={{ padding: '7px 8px', fontWeight: 800 }}>
  {bound ? (
  <>
- <span style={{ color: '#94A3B8', fontWeight: 700 }}>قبل </span>
+ <span style={{ color: '#A98A6D', fontWeight: 700 }}>قبل </span>
  {p.oldBoxes}
  <span style={{ display: 'block'}}>
- <span style={{ color: '#94A3B8', fontWeight: 700 }}>بعد </span>
- <span style={{ color: '#065F46'}}>{p.newBoxes}</span>
+ <span style={{ color: '#A98A6D', fontWeight: 700 }}>بعد </span>
+ <span style={{ color: '#3A2113'}}>{p.newBoxes}</span>
  </span>
  </>
  ) : (
@@ -210,11 +210,11 @@ export default function PharmacySheetImportReview({
  <td style={{ padding: '7px 8px', fontWeight: 800 }}>
  {bound ? (
  <>
- <span style={{ color: '#94A3B8', fontWeight: 700 }}>قبل </span>
+ <span style={{ color: '#A98A6D', fontWeight: 700 }}>قبل </span>
  {p.oldPrice || 0}
  <span style={{ display: 'block'}}>
- <span style={{ color: '#94A3B8', fontWeight: 700 }}>بعد </span>
- <span style={{ color: '#065F46'}}>{p.newPrice > 0 ? p.newPrice : p.oldPrice || 0}</span>
+ <span style={{ color: '#A98A6D', fontWeight: 700 }}>بعد </span>
+ <span style={{ color: '#3A2113'}}>{p.newPrice > 0 ? p.newPrice : p.oldPrice || 0}</span>
  </span>
  </>
  ) : (
@@ -229,13 +229,13 @@ export default function PharmacySheetImportReview({
  </div>
 
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'space-between'}}>
- <div style={{ fontSize: '0.76rem', color: blocked ? '#B45309': '#065F46', fontWeight: 800 }}>
+ <div style={{ fontSize: '0.76rem', color: blocked ? '#B45309': '#3A2113', fontWeight: 800 }}>
  {blocked
  ? `لسه ${unresolved.length} سطر محتاج قرار (اعتمد الاقتراح أو اختار صنف أو تجاهله) قبل الحفظ.`
  : `${counts.willWrite} صنف جاهز للحفظ — ${counts.changed} منهم رصيده أو سعره هيتغير.`}
  </div>
  <div style={{ display: 'flex', gap: '8px'}}>
- <button type="button"onClick={onCancel} style={{ background: '#F1F5F9', color: '#334155', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '10px 16px', fontSize: '0.82rem', fontWeight: 800, cursor: 'pointer'}}>
+ <button type="button"onClick={onCancel} style={{ background: '#FBF3E9', color: '#5C3420', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '10px 16px', fontSize: '0.82rem', fontWeight: 800, cursor: 'pointer'}}>
  إلغاء — مفيش كتابة
  </button>
  <button
@@ -243,8 +243,8 @@ export default function PharmacySheetImportReview({
  onClick={onConfirm}
  disabled={blocked || counts.willWrite === 0}
  style={{
- background: blocked || counts.willWrite === 0 ? '#CBD5E1': '#138866',
- color: blocked || counts.willWrite === 0 ? '#64748B': '#FFFFFF',
+ background: blocked || counts.willWrite === 0 ? '#F3C6A5': '#84301A',
+ color: blocked || counts.willWrite === 0 ? '#7A5C44': '#FFFFFF',
  border: 'none',
  borderRadius: '10px',
  padding: '10px 18px',

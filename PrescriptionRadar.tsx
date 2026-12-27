@@ -1321,13 +1321,13 @@ export default function PrescriptionRadar() {
  <section
  className="card no-print"
  style={{
- background: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%)',
+ background: 'linear-gradient(135deg, #241610 0%, #84301A 100%)',
  color: '#fff',
  padding: '24px',
  borderRadius: '18px',
  }}
  >
- <span className="badge"style={{ background: '#38bdf825', color: '#7dd3fc', borderColor: '#38bdf850'}}>
+ <span className="badge"style={{ background: '#B84A2625', color: '#F0A173', borderColor: '#B84A2650'}}>
  {isAr ? 'أداة الصيدلة الإكلينيكية الذكية + رحلة علاج المريض المتكاملة': 'Smart Clinical Pharmacy Tool + Complete Patient Treatment Journey'}
  </span>
  <h1 style={{ color: '#fff', margin: '8px 0'}}>
@@ -1335,7 +1335,7 @@ export default function PrescriptionRadar() {
  ? 'رادار فحص «الروشتة الكاملة» ومتابع رحلة العلاج المحفوظة بحسابك'
  : 'Full Prescription Radar & Saved Patient Treatment Journey'}
  </h1>
- <p style={{ color: '#cbd5e1', margin: 0, maxWidth: '820px', lineHeight: 1.65 }}>
+ <p style={{ color: '#F3C6A5', margin: 0, maxWidth: '820px', lineHeight: 1.65 }}>
  {isAr
  ? 'التقط صورة الروشتة أو ارفعها أو أدخلها يدوياً، وتحقق من اكتمال التعليمات وعدم تعارضها، ثم فعّل جدول جرعاتك اليومي مع حفظ ومزامنة كامل رحلتك العلاجية وتقاريرك عبر أجهزتك.'
  : 'Capture or upload your prescription (or enter it manually), verify instructions for completeness and safety, and track your scheduled doses with full cross-device account synchronization.'}
@@ -1361,7 +1361,7 @@ export default function PrescriptionRadar() {
 
  {/* Active Due Dose Alert Banner (if triggered while open) */}
  {activeDueBanner && (
- <section className="card no-print"style={{ background: '#ecfdf5', border: '2px solid #10b981', color: '#065f46'}}>
+ <section className="card no-print"style={{ background: '#FBF3E9', border: '2px solid #84301A', color: '#3A2113'}}>
  <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}>
  <strong> {activeDueBanner}</strong>
  <button type="button"className="btn-secondary small"onClick={() => setActiveDueBanner(null)}>
@@ -1376,9 +1376,9 @@ export default function PrescriptionRadar() {
  <section
  className="card no-print"
  style={{
- background: doseFeedbackBanner.type === 'warning'? '#fffbeb': '#ecfdf5',
- border: `2px solid ${doseFeedbackBanner.type === 'warning'? '#f59e0b': '#10b981'}`,
- color: doseFeedbackBanner.type === 'warning'? '#92400e': '#065f46',
+ background: doseFeedbackBanner.type === 'warning'? '#fffbeb': '#FBF3E9',
+ border: `2px solid ${doseFeedbackBanner.type === 'warning'? '#f59e0b': '#84301A'}`,
+ color: doseFeedbackBanner.type === 'warning'? '#92400e': '#3A2113',
  }}
  >
  <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}>
@@ -1501,7 +1501,7 @@ export default function PrescriptionRadar() {
  key={i}
  className="badge"
  style={{
- background: '#0369a1',
+ background: '#84301A',
  color: '#fff',
  padding: '6px 12px',
  fontSize: '0.88rem',
@@ -1575,8 +1575,8 @@ export default function PrescriptionRadar() {
  className="card"
  style={{
  cursor: 'pointer',
- border: active ? '2px solid #0369a1': '1px solid var(--line)',
- background: active ? 'rgba(2, 132, 199, 0.06)': undefined,
+ border: active ? '2px solid #84301A': '1px solid var(--line)',
+ background: active ? 'rgba(132, 48, 26, 0.06)': undefined,
  transition: 'all 0.15s ease',
  }}
  >
@@ -1614,7 +1614,7 @@ export default function PrescriptionRadar() {
  const border =
  f.level === 'danger'? '#f87171': f.level === 'separate'? '#fbbf24': '#86efac';
  const color =
- f.level === 'danger'? '#991b1b': f.level === 'separate'? '#92400e': '#065f46';
+ f.level === 'danger'? '#991b1b': f.level === 'separate'? '#92400e': '#3A2113';
 
  return (
  <div
@@ -1640,7 +1640,7 @@ export default function PrescriptionRadar() {
  </section>
 
  {/* Step 4: 24-Hour Smart Daily Timeline */}
- <section className="card stack no-print"style={{ borderTop: '4px solid #10b981'}}>
+ <section className="card stack no-print"style={{ borderTop: '4px solid #84301A'}}>
  <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px'}}>
  <div>
  <h2 style={{ margin: 0 }}>
@@ -1672,15 +1672,15 @@ export default function PrescriptionRadar() {
  flexWrap: 'wrap',
  gap: '14px',
  alignItems: 'flex-start',
- borderInlineStart: '4px solid #0369a1',
- background: 'var(--bg-subtle, #f8fafc)',
+ borderInlineStart: '4px solid #84301A',
+ background: 'var(--bg-subtle, #FBF3E9)',
  }}
  >
  <div
  style={{
  minWidth: '115px',
  padding: '8px 10px',
- background: '#0369a1',
+ background: '#84301A',
  color: '#fff',
  borderRadius: '10px',
  textAlign: 'center',
@@ -1715,7 +1715,7 @@ export default function PrescriptionRadar() {
  </section>
 
  {/* Step 5: Integrated Cross-Device Saved Prescriptions & Treatment Journey */}
- <section className="card stack no-print"style={{ borderTop: '4px solid #0369a1'}}>
+ <section className="card stack no-print"style={{ borderTop: '4px solid #84301A'}}>
  <div className="row"style={{ justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px'}}>
  <div>
  <h2 style={{ margin: 0 }}>

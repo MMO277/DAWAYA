@@ -58,7 +58,7 @@ export default function QuizResultsTab() {
  const uniqueUsers = new Set(filtered.map((r) => r.uid)).size;
 
  if (loading) return (
- <div style={{ padding: '32px', textAlign: 'center', color: '#64748b'}}>
+ <div style={{ padding: '32px', textAlign: 'center', color: '#7A5C44'}}>
  {tr(lang, 'جارٍ التحميل...', 'Loading...', 'Chargement...', 'Cargando...')}
  </div>
  );
@@ -73,15 +73,15 @@ export default function QuizResultsTab() {
  {/* Stats cards */}
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '12px'}}>
  {[
- { label: tr(lang, 'إجمالي المحاولات', 'Total Attempts', 'Total tentatives', 'Total intentos'), value: total, color: '#0284c7', emoji: ''},
- { label: tr(lang, 'مستخدمون مختلفون', 'Unique Users', 'Utilisateurs uniques', 'Usuarios únicos'), value: uniqueUsers, color: '#7c3aed', emoji: ''},
+ { label: tr(lang, 'إجمالي المحاولات', 'Total Attempts', 'Total tentatives', 'Total intentos'), value: total, color: '#84301A', emoji: ''},
+ { label: tr(lang, 'مستخدمون مختلفون', 'Unique Users', 'Utilisateurs uniques', 'Usuarios únicos'), value: uniqueUsers, color: '#B84A26', emoji: ''},
  { label: tr(lang, 'نجحوا', 'Passed', 'Réussis', 'Aprobaron'), value: passed, color: '#16a34a', emoji: ''},
  { label: tr(lang, 'متوسط النتيجة', 'Avg Score', 'Score moyen', 'Puntuación media'), value: `${avgPct}%`, color: '#d97706', emoji: ''},
  ].map((s, i) => (
- <div key={i} style={{ padding: '16px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', textAlign: 'center'}}>
+ <div key={i} style={{ padding: '16px', background: '#FBF3E9', border: '1px solid #F9E4D8', borderRadius: '12px', textAlign: 'center'}}>
  <div style={{ fontSize: '1.6rem'}}>{s.emoji}</div>
  <div style={{ fontSize: '1.5rem', fontWeight: 800, color: s.color }}>{s.value}</div>
- <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '2px'}}>{s.label}</div>
+ <div style={{ fontSize: '0.78rem', color: '#7A5C44', marginTop: '2px'}}>{s.label}</div>
  </div>
  ))}
  </div>
@@ -100,9 +100,9 @@ export default function QuizResultsTab() {
  cursor: 'pointer',
  fontSize: '0.85rem',
  fontWeight: filterLevel === lvl ? 700 : 400,
- background: filterLevel === lvl ? (lvl === 'all'? '#0284c7': LEVEL_LABELS[lvl]?.color) : '#f1f5f9',
- color: filterLevel === lvl ? '#fff': '#475569',
- borderColor: filterLevel === lvl ? 'transparent': '#cbd5e1',
+ background: filterLevel === lvl ? (lvl === 'all'? '#84301A': LEVEL_LABELS[lvl]?.color) : '#FBF3E9',
+ color: filterLevel === lvl ? '#fff': '#6B4E36',
+ borderColor: filterLevel === lvl ? 'transparent': '#F3C6A5',
  }}
  >
  {lvl === 'all'
@@ -114,14 +114,14 @@ export default function QuizResultsTab() {
 
  {/* Results table */}
  {filtered.length === 0 ? (
- <div style={{ padding: '32px', textAlign: 'center', color: '#94a3b8'}}>
+ <div style={{ padding: '32px', textAlign: 'center', color: '#A98A6D'}}>
  {tr(lang, 'لا توجد نتائج بعد', 'No results yet', 'Aucun résultat', 'Sin resultados aún')}
  </div>
  ) : (
  <div style={{ overflowX: 'auto'}}>
  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem'}}>
  <thead>
- <tr style={{ background: '#f1f5f9', color: '#475569'}}>
+ <tr style={{ background: '#FBF3E9', color: '#6B4E36'}}>
  {[
  tr(lang, 'المستخدم', 'User', 'Utilisateur', 'Usuario'),
  tr(lang, 'المستوى', 'Level', 'Niveau', 'Nivel'),
@@ -148,10 +148,10 @@ export default function QuizResultsTab() {
  ? tr(lang, 'زائر', 'Guest', 'Visiteur', 'Invitado')
  : r.uid.slice(0, 8) + '…';
  return (
- <tr key={r.id} style={{ borderBottom: '1px solid #f1f5f9'}}
- onMouseEnter={(e) => (e.currentTarget.style.background = '#f8fafc')}
+ <tr key={r.id} style={{ borderBottom: '1px solid #FBF3E9'}}
+ onMouseEnter={(e) => (e.currentTarget.style.background = '#FBF3E9')}
  onMouseLeave={(e) => (e.currentTarget.style.background = '')}>
- <td style={{ padding: '10px 12px', color: '#334155'}}>
+ <td style={{ padding: '10px 12px', color: '#5C3420'}}>
  {r.isAnonymous ? '': ''}{userName}
  </td>
  <td style={{ padding: '10px 12px'}}>
@@ -167,15 +167,15 @@ export default function QuizResultsTab() {
  {lvlInfo?.emoji} {isAr ? lvlInfo?.ar : lvlInfo?.en}
  </span>
  </td>
- <td style={{ padding: '10px 12px', fontWeight: 700, color: '#1e293b'}}>
+ <td style={{ padding: '10px 12px', fontWeight: 700, color: '#3A2113'}}>
  {r.score}/{r.total}
  </td>
  <td style={{ padding: '10px 12px'}}>
  <div style={{ display: 'flex', alignItems: 'center', gap: '6px'}}>
- <div style={{ width: '50px', height: '6px', background: '#e2e8f0', borderRadius: '99px', overflow: 'hidden'}}>
+ <div style={{ width: '50px', height: '6px', background: '#F9E4D8', borderRadius: '99px', overflow: 'hidden'}}>
  <div style={{ height: '100%', width: `${r.percentage}%`, background: r.passed ? '#22c55e': '#f59e0b', borderRadius: '99px'}} />
  </div>
- <span style={{ fontSize: '0.82rem', color: '#64748b'}}>{r.percentage}%</span>
+ <span style={{ fontSize: '0.82rem', color: '#7A5C44'}}>{r.percentage}%</span>
  </div>
  </td>
  <td style={{ padding: '10px 12px'}}>
@@ -192,7 +192,7 @@ export default function QuizResultsTab() {
  : tr(lang, 'راسب ', 'Failed ', 'Échoué ', 'Reprobado ')}
  </span>
  </td>
- <td style={{ padding: '10px 12px', color: '#94a3b8', fontSize: '0.82rem', whiteSpace: 'nowrap'}}>
+ <td style={{ padding: '10px 12px', color: '#A98A6D', fontSize: '0.82rem', whiteSpace: 'nowrap'}}>
  {dateStr}
  </td>
  </tr>

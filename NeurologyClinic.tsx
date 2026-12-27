@@ -19,7 +19,7 @@ export default function NeurologyClinic() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #4c1d95 55%, #8b5cf6 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #84301A 55%, #D97B4F 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '28px 24px',
@@ -27,10 +27,10 @@ export default function NeurologyClinic() {
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
- <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#ede9fe'}}>
+ <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#FBF3E9'}}>
  {tr(lang, 'عيادة واستشاري المخ والأعصاب والصداع النصفي والنوم (خبرة 40 عاماً)', 'Senior Neurology, Migraine & Stroke Clinic')}
  </span>
- <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات (14 عيادة)', 'Back to Clinics Hub')}
  </Link>
  </div>
@@ -67,9 +67,9 @@ export default function NeurologyClinic() {
  textAlign: isAr ? 'right': 'left',
  padding: '14px',
  borderRadius: '14px',
- border: sel ? '2px solid #7c3aed': '1px solid var(--line)',
- background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #6d28d9 100%)': '#ffffff',
- color: sel ? '#ffffff': '#0f172a',
+ border: sel ? '2px solid #B84A26': '1px solid var(--line)',
+ background: sel ? 'linear-gradient(135deg, #3A2113 0%, #B84A26 100%)': '#ffffff',
+ color: sel ? '#ffffff': '#241610',
  cursor: 'pointer',
  }}
  >
@@ -83,16 +83,16 @@ export default function NeurologyClinic() {
 
  {activeTab === 'headache_diff'&& (
  <section style={{ display: 'grid', gap: '14px', marginBottom: '28px'}}>
- <div className="card"style={{ borderRadius: '16px', padding: '18px', borderLeft: '5px solid #7c3aed'}}>
- <h3 style={{ margin: '0 0 6px', color: '#0D1F38'}}>١. الصداع النصفي / الشقيقة (Migraine)</h3>
+ <div className="card"style={{ borderRadius: '16px', padding: '18px', borderLeft: '5px solid #B84A26'}}>
+ <h3 style={{ margin: '0 0 6px', color: '#3A2113'}}>١. الصداع النصفي / الشقيقة (Migraine)</h3>
  <p className="small"style={{ margin: 0, fontWeight: 600, lineHeight: 1.6 }}>
  • الوصف: ألم نابض (يدق كالنبض) في نصف الرأس وحول العين، يصاحبه غثيان وميل للقيء وانزعاج شديد من الضوء والصوت، وقد تسبقه زغللة بصرية (Aura).<br />
  • الأكلات المهيجة للشقيقة: الجبن الرومي والركفورد المعتق، الشوكولاتة، الموز، المخللات، واللانشون.<br />
  • العلاج: أخذ قرص من عائلة التريبتان (إميجران Imigran / ألموتريبتان / ريلباكس) في أول 15 دقيقة من بداية النوبة والجلوس في غرفة مظلمة هادئة.
  </p>
  </div>
- <div className="card"style={{ borderRadius: '16px', padding: '18px', borderLeft: '5px solid #0284c7'}}>
- <h3 style={{ margin: '0 0 6px', color: '#0D1F38'}}>٢. الصداع التوتري والعنقي (Tension & Cervicogenic Headache)</h3>
+ <div className="card"style={{ borderRadius: '16px', padding: '18px', borderLeft: '5px solid #84301A'}}>
+ <h3 style={{ margin: '0 0 6px', color: '#3A2113'}}>٢. الصداع التوتري والعنقي (Tension & Cervicogenic Headache)</h3>
  <p className="small"style={{ margin: 0, fontWeight: 600, lineHeight: 1.6 }}>
  • الوصف: حزام ضاغط يحيط بالرأس والجبهة أو يبدأ من قفا الرقبة ويمتد لأعلى الرأس بسبب التوتر والجلوس الخاطئ أمام الموبايل.<br />
  • العلاج: كمادات ماء دافئ على عضلات الرقبة، فرد الرقبة، وباراسيتامول.
@@ -125,7 +125,7 @@ export default function NeurologyClinic() {
 
  {activeTab === 'seizure_aid'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  إسعاف نوبة التشنج أو الصرع (تصحيح كارثة فتح الفم بالملعقة!)
  </h2>
  <div style={{ background: '#fef2f2', padding: '14px', borderRadius: '12px', border: '1px solid #fecaca', marginBottom: '12px'}}>
@@ -149,7 +149,7 @@ export default function NeurologyClinic() {
 
  {activeTab === 'bell_palsy'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  التهاب العصب السابع (Bell’s Palsy): خطة أول 72 ساعة وحماية قرنية العين
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -161,7 +161,7 @@ export default function NeurologyClinic() {
 
  {activeTab === 'panic_vs_heart'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  التفرقة بين «نوبة الهلع Panic Attack» و«الذبحة الصدرية» وتمرين التنفس (4-7-8)
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -174,7 +174,7 @@ export default function NeurologyClinic() {
 
  {activeTab === 'insomnia_sleep'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  علاج الأرق واضطراب الساعة البيولوجية بدون منومات إدمانية
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>

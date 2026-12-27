@@ -174,7 +174,7 @@ export function PartnerBranchManagerModal({
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(15, 23, 42, 0.76)',
+        background: 'rgba(36, 22, 16, 0.76)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -198,7 +198,7 @@ export function PartnerBranchManagerModal({
       >
         <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
           <div>
-            <span className="badge"style={{ background: '#ccfbf1', color: '#0f766e', fontWeight: 700 }}>
+            <span className="badge"style={{ background: '#F9E4D8', color: '#5C3420', fontWeight: 700 }}>
                {isAr ?'إدارة الفروع والتغطية الجغرافية':'Branch & Geographic Coverage Manager'}
             </span>
             <h2 style={{ margin: '4px 0 0'}}>
@@ -218,7 +218,7 @@ export function PartnerBranchManagerModal({
 
         {/* Add/Edit Branch Form */}
         {editingBranch && (
-          <form className="subcard stack"onSubmit={handleSaveBranch} style={{ border: '2px solid #0d9488'}}>
+          <form className="subcard stack"onSubmit={handleSaveBranch} style={{ border: '2px solid #84301A'}}>
             <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
               <b>
                 {isNewBranch
@@ -461,9 +461,9 @@ export function PartnerBranchManagerModal({
                           type="button"
                           className="chip"
                           style={{
-                            background: isSel ? '#059669': undefined,
+                            background: isSel ? '#84301A': undefined,
                             color: isSel ? '#ffffff': undefined,
-                            borderColor: isSel ? '#059669': undefined,
+                            borderColor: isSel ? '#84301A': undefined,
                             fontSize: '0.74rem',
                           }}
                           onClick={() => {
@@ -545,7 +545,7 @@ export function PartnerBranchManagerModal({
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     gap: '10px',
-                    borderInlineStart: b.published ? '4px solid #16a34a': '4px solid #94a3b8',
+                    borderInlineStart: b.published ? '4px solid #16a34a': '4px solid #A98A6D',
                   }}
                 >
                   <div>
@@ -554,8 +554,8 @@ export function PartnerBranchManagerModal({
                       <span
                         className="badge"
                         style={{
-                          background: b.published ? '#dcfce7': '#f1f5f9',
-                          color: b.published ? '#166534': '#475569',
+                          background: b.published ? '#dcfce7': '#FBF3E9',
+                          color: b.published ? '#166534': '#6B4E36',
                           fontSize: '0.72rem',
                         }}
                       >
@@ -566,7 +566,7 @@ export function PartnerBranchManagerModal({
                           : 'Unpublished'}
                       </span>
                       {b.is24Hours && (
-                        <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontSize: '0.72rem'}}>
+                        <span className="badge"style={{ background: '#F9E4D8', color: '#84301A', fontSize: '0.72rem'}}>
                           24/7
                         </span>
                       )}
@@ -636,7 +636,7 @@ export function PartnerCategoryManagerModal({
     descriptionAr: '',
     descriptionEn: '',
     icon: 'hospital',
-    color: '#0d9488',
+    color: '#84301A',
     displayOrder: categories.length + 1,
     active: true,
     isPharmacyType: false,
@@ -706,7 +706,7 @@ export function PartnerCategoryManagerModal({
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(15, 23, 42, 0.76)',
+        background: 'rgba(36, 22, 16, 0.76)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -755,7 +755,7 @@ export function PartnerCategoryManagerModal({
         </div>
 
         {editingCat && (
-          <form className="subcard stack"onSubmit={handleSave} style={{ border: '2px solid #0d9488'}}>
+          <form className="subcard stack"onSubmit={handleSave} style={{ border: '2px solid #84301A'}}>
             <div
               style={{
                 display: 'grid',
@@ -872,8 +872,8 @@ export function PartnerCategoryManagerModal({
                   <span
                     className="badge"
                     style={{
-                      background: cat.active ? '#dcfce7': '#f1f5f9',
-                      color: cat.active ? '#166534': '#64748b',
+                      background: cat.active ? '#dcfce7': '#FBF3E9',
+                      color: cat.active ? '#166534': '#7A5C44',
                       fontSize: '0.72rem',
                     }}
                   >
@@ -1017,7 +1017,7 @@ export function PartnerMedicationMappingModal({
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(15, 23, 42, 0.76)',
+        background: 'rgba(36, 22, 16, 0.76)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -1041,7 +1041,7 @@ export function PartnerMedicationMappingModal({
       >
         <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
           <div>
-            <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
+            <span className="badge"style={{ background: '#F9E4D8', color: '#84301A', fontWeight: 700 }}>
                {isAr ?'ربط الأدوية بالشريك («اعثر على دوائك»)':'Medication-to-Partner Mapping'}
             </span>
             <h2 style={{ margin: '4px 0 0'}}>

@@ -41,7 +41,7 @@ export function SmartWelcomeOnboardingBanner() {
     >
       <div
         style={{
-          background: 'linear-gradient(135deg, #064e3b 0%, #065f46 50%, #0f766e 100%)',
+          background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 50%, #5C3420 100%)',
           color: '#ffffff',
           padding: '12px 18px',
           borderRadius: '16px',
@@ -50,8 +50,8 @@ export function SmartWelcomeOnboardingBanner() {
           justifyContent: 'space-between',
           flexWrap: 'wrap',
           gap: '12px',
-          boxShadow: '0 8px 24px rgba(6, 78, 59, 0.35)',
-          border: '1.5px solid #34d399',
+          boxShadow: '0 8px 24px rgba(58, 33, 19, 0.35)',
+          border: '1.5px solid #B84A26',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px'}}>
@@ -67,7 +67,7 @@ export function SmartWelcomeOnboardingBanner() {
               flexShrink: 0,
             }}
           >
-            <svg width="20"height="20"viewBox="0 0 24 24"fill="none"stroke="#34d399"strokeWidth="2.2"strokeLinecap="round"strokeLinejoin="round">
+            <svg width="20"height="20"viewBox="0 0 24 24"fill="none"stroke="#B84A26"strokeWidth="2.2"strokeLinecap="round"strokeLinejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             </svg>
           </span>
@@ -88,7 +88,7 @@ export function SmartWelcomeOnboardingBanner() {
           <Link
             to="/health-profile"
             style={{
-              background: '#10b981',
+              background: '#84301A',
               color: '#ffffff',
               border: '1px solid rgba(255, 255, 255, 0.4)',
               fontWeight: 800,

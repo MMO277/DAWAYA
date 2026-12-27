@@ -136,7 +136,7 @@ function useDarkMode() {
       localStorage.setItem('theme', dark ? 'dark': 'light');
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
-        meta.setAttribute('content', dark ? '#0D1F38': '#f8fafc');
+        meta.setAttribute('content', dark ? '#3A2113': '#FBF3E9');
       }
     } catch {
       /* ignore */
@@ -232,10 +232,10 @@ function SmartOfflineStatusBanner({ lang }: { lang: string }) {
       dir={isAr ? 'rtl': 'ltr'}
       style={{
         background: isOnline
-          ? 'linear-gradient(90deg, #059669 0%, #0d9488 100%)'
-          : 'linear-gradient(90deg, #0f172a 0%, #1e293b 100%)',
+          ? 'linear-gradient(90deg, #84301A 0%, #84301A 100%)'
+          : 'linear-gradient(90deg, #241610 0%, #3A2113 100%)',
         color: '#fff',
-        borderBottom: isOnline ? '1px solid #34d399': '1px solid #14b8a6',
+        borderBottom: isOnline ? '1px solid #B84A26': '1px solid #A63D21',
         padding: '8px 14px',
         fontSize: '0.84rem',
         fontWeight: 700,
@@ -1703,7 +1703,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               className={({ isActive }) => `quick-ribbon-link dawaya-v2-tab ${isActive ? 'active': ''}`}
             >
               <span className="dawaya-v2-tab-icon">
-                <NavRadarVectorIcon size={23} accentColor="#138866"/>
+                <NavRadarVectorIcon size={23} accentColor="#84301A"/>
               </span>
               <span className="dawaya-v2-tab-label">{tr(lang, 'رادار الروشتة', 'Rx Radar', 'Radar Rx', 'Radar Rx')}</span>
               <span className="dawaya-v2-tab-bar"aria-hidden="true"/>
@@ -2020,8 +2020,8 @@ export default function Layout({ children }: { children: ReactNode }) {
           className="dawaya-mobile-role-strip"
           dir={isAr ? 'rtl': 'ltr'}
           style={{
-            background: '#0D1F38',
-            borderBottom: '2px solid #138866',
+            background: '#3A2113',
+            borderBottom: '2px solid #84301A',
             padding: '7px 14px',
             display: 'flex',
             flexWrap: 'wrap',
@@ -2040,16 +2040,16 @@ export default function Layout({ children }: { children: ReactNode }) {
                 padding: '5px 11px',
                 borderRadius: '8px',
                 background: '#FFFFFF',
-                border: '1px solid #E3E8EF',
-                color: '#16233A',
+                border: '1px solid #F9E4D8',
+                color: '#3A2113',
                 fontWeight: 500,
                 fontSize: '0.78rem',
                 textDecoration: 'none',
               }}
             >
-              <UnslopIcon name="cart"size={14} color="#16233A"/>
+              <UnslopIcon name="cart"size={14} color="#3A2113"/>
               <span>{isAr ? 'العربة والطلبات': 'Cart & Orders'}</span>
-              <span style={{ background: '#F1F4F8', color: '#16233A', borderRadius: '6px', padding: '1px 7px', fontSize: '0.72rem'}}>
+              <span style={{ background: '#FBF3E9', color: '#3A2113', borderRadius: '6px', padding: '1px 7px', fontSize: '0.72rem'}}>
                 {commerceShell.cartCount}
               </span>
             </Link>
@@ -2064,14 +2064,14 @@ export default function Layout({ children }: { children: ReactNode }) {
                 padding: '5px 11px',
                 borderRadius: '8px',
                 background: '#FFFFFF',
-                border: '1px solid #E3E8EF',
-                color: '#16233A',
+                border: '1px solid #F9E4D8',
+                color: '#3A2113',
                 fontWeight: 700,
                 fontSize: '0.78rem',
                 textDecoration: 'none',
               }}
             >
-              <UnslopIcon name="pill"size={14} color="#16233A"/>
+              <UnslopIcon name="pill"size={14} color="#3A2113"/>
               <span>{isAr ? 'الرسائل والروشتات' : 'Messages & Prescriptions'}</span>
             </Link>
           )}
@@ -2084,24 +2084,24 @@ export default function Layout({ children }: { children: ReactNode }) {
                 </Link>
               )}
               {commerceShell.deliveryAndCourierEnabled && (role === 'owner'|| role === 'super_admin'|| role === 'admin'|| role === 'courier') && (
-                <Link to="/courier"style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: '#00707D', color: '#FFFFFF', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none'}}>
+                <Link to="/courier"style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: '#5C3420', color: '#FFFFFF', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none'}}>
                   <UnslopIcon name="truck"size={13} color="#FFFFFF"/>
                   <span>{isAr ? 'وضع المندوب': 'Courier'}</span>
                 </Link>
               )}
               {(role === 'owner'|| role === 'super_admin'|| role === 'admin'|| role === 'pharmacy_owner'|| role === 'pharmacist'|| role === 'chain_owner'|| role === 'warehouse_owner') && (
-                <Link to="/warehouse-portal"style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(15, 118, 110, 0.16)', border: '1px solid #0F766E', color: '#0B3B33', fontSize: '0.74rem', fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap'}}>
+                <Link to="/warehouse-portal"style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(92, 52, 32, 0.16)', border: '1px solid #5C3420', color: '#3A2113', fontSize: '0.74rem', fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap'}}>
                   <span>{isAr ? 'مخازن الأدوية': 'Warehouses'}</span>
                 </Link>
               )}
               {isPlatformAdminRole(role) && (
-                <Link to="/admin"style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(255,255,255,0.72)', border: '1px solid #B9C2CF', color: '#16233A', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none'}}>
-                  <UnslopIcon name="shield"size={13} color="#16233A"/>
+                <Link to="/admin"style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: 'rgba(255,255,255,0.72)', border: '1px solid #C9AE97', color: '#3A2113', fontWeight: 800, fontSize: '0.76rem', textDecoration: 'none'}}>
+                  <UnslopIcon name="shield"size={13} color="#3A2113"/>
                   <span>{isAr ? 'لوحة الأدمن': 'Admin'}</span>
                 </Link>
               )}
               {isPlatformAdminRole(role) && (
-                <Link to="/admin?tab=commerce_control"style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: '#0E6E55', border: '1px solid #6EE7B7', color: '#FFFFFF', fontWeight: 900, fontSize: '0.76rem', textDecoration: 'none'}}>
+                <Link to="/admin?tab=commerce_control"style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 11px', borderRadius: '999px', background: '#5C3420', border: '1px solid #D97B4F', color: '#FFFFFF', fontWeight: 900, fontSize: '0.76rem', textDecoration: 'none'}}>
                   <UnslopIcon name="settings"size={13} color="#FFFFFF"/>
                   <span>{isAr ? 'التحكم في البيع والشراء': 'Commerce control'}</span>
                 </Link>
@@ -2129,9 +2129,9 @@ export default function Layout({ children }: { children: ReactNode }) {
             zIndex: 999999,
             maxWidth: '92vw',
             width: '440px',
-            background: '#0D1F38',
+            background: '#3A2113',
             color: '#ffffff',
-            border: '1.5px solid #10b981',
+            border: '1.5px solid #84301A',
             padding: '12px 18px',
             borderRadius: '16px',
             fontWeight: 700,
@@ -2171,9 +2171,9 @@ export default function Layout({ children }: { children: ReactNode }) {
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 99999,
-            background: '#0D1F38',
+            background: '#3A2113',
             color: '#ffffff',
-            border: '1.5px solid #10b981',
+            border: '1.5px solid #84301A',
             padding: '10px 20px',
             borderRadius: '999px',
             fontWeight: 800,
@@ -2326,7 +2326,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 <b style={{ fontSize: '1.05rem', color: '#fff'}}>{t('appName')}</b>
               </div>
             </div>
-            <p className="small"style={{ color: '#cbd5e1', lineHeight: 1.6 }}>
+            <p className="small"style={{ color: '#F3C6A5', lineHeight: 1.6 }}>
               {tr(
                 lang,
                 'دوايا | DAWAYA — صحتك.. بذكاء أكتر: منصة رقمية شاملة للرعاية الصحية والأمان الدوائي، وقاعدة بيانات للأدوية المصرية (26,572+ مستحضر دوائي)، وتوعية بالاستخدام الرشيد للمضادات الحيوية.',

@@ -240,7 +240,7 @@ export function PartnerFormModal({
  style={{
  position: 'fixed',
  inset: 0,
- background: 'rgba(15, 23, 42, 0.76)',
+ background: 'rgba(36, 22, 16, 0.76)',
  display: 'flex',
  alignItems: 'center',
  justifyContent: 'center',
@@ -270,12 +270,12 @@ export function PartnerFormModal({
  style={{
  justifyContent: 'space-between',
  alignItems: 'center',
- borderBottom: '1px solid var(--line, #e2e8f0)',
+ borderBottom: '1px solid var(--line, #F9E4D8)',
  paddingBottom: '12px',
  }}
  >
  <div>
- <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
+ <span className="badge"style={{ background: '#F9E4D8', color: '#84301A', fontWeight: 700 }}>
  {isNew
  ? isAr
  ?'إضافة شريك جديد (يُحفظ افتراضياً كمسودة مخفية)':'Add New Partner (Defaults to Hidden Draft)':`${draft.id}`}
@@ -300,7 +300,7 @@ export function PartnerFormModal({
  gap: '6px',
  overflowX: 'auto',
  paddingBottom: '8px',
- borderBottom: '1px solid var(--line, #e2e8f0)',
+ borderBottom: '1px solid var(--line, #F9E4D8)',
  }}
  >
  {tabs.map((tb) => (
@@ -314,9 +314,9 @@ export function PartnerFormModal({
  borderRadius: '10px',
  fontWeight: activeTab === tb.id ? 700 : 500,
  fontSize: '0.85rem',
- border: activeTab === tb.id ? '2px solid #0d9488': '1px solid var(--line, #cbd5e1)',
- background: activeTab === tb.id ? 'rgba(13, 148, 136, 0.12)': 'var(--card-bg, #fff)',
- color: activeTab === tb.id ? '#0f766e': 'inherit',
+ border: activeTab === tb.id ? '2px solid #84301A': '1px solid var(--line, #F3C6A5)',
+ background: activeTab === tb.id ? 'rgba(132, 48, 26, 0.12)': 'var(--card-bg, #fff)',
+ color: activeTab === tb.id ? '#5C3420': 'inherit',
  cursor: 'pointer',
  }}
  >
@@ -783,8 +783,8 @@ export function PartnerFormModal({
  gap: '6px',
  padding: '6px 8px',
  borderRadius: '8px',
- border: checked ? '1.5px solid #0d9488': '1px solid var(--line, #cbd5e1)',
- background: checked ? 'rgba(13, 148, 136, 0.08)': 'transparent',
+ border: checked ? '1.5px solid #84301A': '1px solid var(--line, #F3C6A5)',
+ background: checked ? 'rgba(132, 48, 26, 0.08)': 'transparent',
  fontSize: '0.82rem',
  cursor: 'pointer',
  }}
@@ -1026,7 +1026,7 @@ export function PartnerFormModal({
  {/* ================================================================ */}
  {activeTab === 'visibility'&& (
  <div className="stack"style={{ gap: '14px'}}>
- <div className="subcard"style={{ background: 'rgba(13, 148, 136, 0.06)', borderColor: '#0d9488'}}>
+ <div className="subcard"style={{ background: 'rgba(132, 48, 26, 0.06)', borderColor: '#84301A'}}>
  <b> {isAr ?'لوحة التحكم الكاملة للمالك في النشر والظهور (Owner Visibility Control)':'Owner-Controlled Publication & Visibility Panel'}</b>
  <p className="small muted"style={{ margin: '4px 0 0'}}>
  {isAr
@@ -1151,7 +1151,7 @@ export function PartnerFormModal({
  borderRadius: '8px',
  border: draft.visibility[item.key]
  ? '1.5px solid #16a34a'
- : '1px solid var(--line, #cbd5e1)',
+ : '1px solid var(--line, #F3C6A5)',
  background: draft.visibility[item.key]
  ? 'rgba(22, 163, 74, 0.08)'
  : 'transparent',
@@ -1264,7 +1264,7 @@ export function PartnerFormModal({
  fontSize: '0.8rem',
  padding: '4px 8px',
  borderRadius: '6px',
- border: '1px solid var(--line, #cbd5e1)',
+ border: '1px solid var(--line, #F3C6A5)',
  }}
  >
  <input
@@ -1821,7 +1821,7 @@ export function PartnerFormModal({
  style={{
  justifyContent: 'space-between',
  alignItems: 'center',
- borderTop: '1px solid var(--line, #e2e8f0)',
+ borderTop: '1px solid var(--line, #F9E4D8)',
  paddingTop: '14px',
  marginTop: '8px',
  gap: '10px',
@@ -1841,7 +1841,7 @@ export function PartnerFormModal({
  {isAr ?'حفظ كمسودة مخفية (Save as Draft)':'Save as Hidden Draft'}
  </button>
 
- <button type="submit"className="btn"disabled={saving} style={{ background: '#0d9488'}}>
+ <button type="submit"className="btn"disabled={saving} style={{ background: '#84301A'}}>
  {saving
  ? isAr
  ? 'جارٍ الحفظ في Firestore...'
