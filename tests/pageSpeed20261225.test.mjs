@@ -13,7 +13,7 @@ test('new service worker never force-reloads the open page', () => {
   const main = read('main.tsx');
   assert.ok(!main.includes("addEventListener('controllerchange'"), 'no controllerchange reload');
   assert.ok(main.includes('dw_sw_update_checked_at'), 'update check throttled');
-  assert.ok(main.includes('60 * 60 * 1000'), 'hourly update check');
+  assert.ok(main.includes('5 * 60 * 1000'), '5-minute SW update check (2026-12-27)');
   assert.ok(main.includes("window.addEventListener('load', registerSw"), 'register after load');
 });
 

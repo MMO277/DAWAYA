@@ -5,23 +5,25 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
-test('HTML that names hashed chunks revalidates in browser; only shared edge stale-serves', () => {
+test('HTML that names hashed chunks is never served stale from the edge', () => {
   const fn = read('functions/[[path]].js');
-  // Browsers keep max-age=0 + must-revalidate; public SSR gets an edge
-  // (s-maxage) freshness window with SWR, medicine pages a longer one.
-  assert.ok(fn.includes("'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'"));
-  assert.ok(fn.includes("'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'"));
+  // 2026-12-27 permanent fix: home/generic HTML s-maxage=0 (no edge copy),
+  // medicine HTML 60s fresh with no stale-while-revalidate.
+  assert.ok(fn.includes("'public, max-age=0, must-revalidate, s-maxage=0'"));
+  assert.ok(fn.includes("'public, max-age=0, must-revalidate, s-maxage=60, stale-if-error=300'"));
+  assert.ok(!fn.includes('stale-while-revalidate=3600'), 'no HTML SWR window again');
   assert.ok(fn.includes("'private, no-store'"), 'private routes stay no-store');
   const headers = read('public/_headers');
   for (const route of ['/', '/index.html']) {
     const block = headers.split('\n\n').find((b) => b.startsWith(`${route}\n`));
-    assert.ok(block && block.includes('Cache-Control: public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'), route);
+    assert.ok(block && block.includes('Cache-Control: public, max-age=0, must-revalidate, s-maxage=0'), route);
+    assert.ok(!block.includes('stale-while-revalidate'), route);
   }
   for (const route of ['/*.html', '/boot.js', '/route-preload.js', '/stale-asset-recovery.js']) {
     const block = headers.split('\n\n').find((b) => b.startsWith(`${route}\n`));
     assert.ok(block && block.includes('max-age=0, must-revalidate'), route);
     assert.ok(!block.includes('stale-while-revalidate'), route);
-    assert.ok(!block.includes('s-maxage'), route);
+    assert.ok(block.includes('s-maxage=0'), route);
   }
 });
 
@@ -31,7 +33,9 @@ test('stale-asset recovery loads in head, is bounded, and SW drops stale HTML on
   const recovery = read('public/stale-asset-recovery.js');
   assert.ok(recovery.includes("cache: 'reload'"));
   assert.ok(recovery.includes('attempts.length >= 2'));
-  assert.ok(recovery.includes('unregister'));
+  // Recovery preserves the offline copy: no cache wipe, no SW unregister.
+  assert.ok(!/\.unregister\(/.test(recovery));
+  assert.ok(recovery.includes('__dwRecoverStaleShell'));
   const sw = read('public/sw.js');
   assert.ok(sw.includes('invalidateCachedHtml'));
   assert.ok(sw.includes("res.status === 404 && url.pathname.includes('/assets/')"));

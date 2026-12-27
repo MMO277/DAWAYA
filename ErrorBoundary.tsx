@@ -58,6 +58,19 @@ export class DawayaErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
     console.error('[DAWAYA ErrorBoundary Auto-Recover]:', error, errorInfo);
     if (typeof window === 'undefined') return;
 
+    // A deleted-chunk failure (stale shell after a deploy) self-heals via
+    // the bounded stale-shell recovery instead of showing the error card;
+    // it reloads once with fresh HTML and never loops (2 per 10 minutes).
+    const msg = `${error?.name || ''} ${error?.message || ''}`;
+    if (
+      navigator.onLine !== false &&
+      /dynamically imported module|ChunkLoadError|Loading chunk|Failed to fetch/i.test(msg) &&
+      typeof (window as any).__dwRecoverStaleShell === 'function'
+    ) {
+      (window as any).__dwRecoverStaleShell();
+      return;
+    }
+
     if (this.state.retryCount < 1) {
       this.recoverTimer = window.setTimeout(() => {
         this.setState((prev) => ({ hasError: false, retryCount: prev.retryCount + 1 }));

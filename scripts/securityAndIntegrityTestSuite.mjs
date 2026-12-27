@@ -315,10 +315,11 @@ test('Section 21: Service Worker keeps medicine images online-only, no persisted
   assert.ok(headersTxt.includes('/sw.js') && headersTxt.includes('no-cache, no-store, must-revalidate'), '_headers must prevent stale sw.js/app-version.json');
   assert.ok(!/https?:\/\/fonts\.googleapis\.com(?:[/:?#]|$)/.test(indexTxt) && indexTxt.includes('/fonts/ibm-plex-sans-arabic-400-arabic.woff2'), 'index.html must self-host the font, no Google Fonts');
   // Intended cache policy: /data browser revalidation (no day-long device
-  // copy) with shared-edge s-maxage + SWR; home/SSR same browser policy.
+  // copy) with shared-edge s-maxage + SWR; HTML revalidates everywhere and
+  // is never served stale from the edge (2026-12-27 stale-shell incident).
   assert.ok(headersTxt.includes('/data/*\n  Cache-Control: public, max-age=0, must-revalidate, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800'), '_headers /data must revalidate on device with edge s-maxage/SWR');
-  assert.ok(headersTxt.includes('/\n  Cache-Control: public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'), '_headers / must keep browser revalidation with edge s-maxage/SWR');
-  assert.ok(headersTxt.includes('/index.html\n  Cache-Control: public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'), '_headers /index.html must keep browser revalidation with edge s-maxage/SWR');
+  assert.ok(headersTxt.includes('/\n  Cache-Control: public, max-age=0, must-revalidate, s-maxage=0'), '_headers / must revalidate with no edge copy');
+  assert.ok(headersTxt.includes('/index.html\n  Cache-Control: public, max-age=0, must-revalidate, s-maxage=0'), '_headers /index.html must revalidate with no edge copy');
   // Security headers on /* stay intact alongside the cache policy.
   for (const sec of [
     'X-Frame-Options: DENY',
