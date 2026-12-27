@@ -1,9 +1,9 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v77). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v78). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v77';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v77';
-// No DATA_CACHE since v77: /data/*.json was stored uncompressed here
+const STATIC_CACHE = CACHE_PREFIX + 'static-v78';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v78';
+// No DATA_CACHE since v77 (kept in v78): /data/*.json was stored uncompressed here
 // (~100MB) on top of the compressed IndexedDB offline copy and the HTTP
 // cache, pushing the app past 200MB. The single medicine copy is the
 // IndexedDB one; online data is fetched (coalesced, edge-cached) and
@@ -53,6 +53,12 @@ async function unredirect(res) {
   return new Response(await res.clone().text(), { status: 200, headers });
 }
 
+// Navigation/shell fetches carry an explicit no-cache request header: the
+// fetch cache mode alone only bypasses the browser HTTP cache, while the
+// header also makes the Cloudflare Function edge cache (and CDN) revalidate
+// synchronously, so a just-deployed shell is never masked by an edge copy.
+const FRESH_HTML_HEADERS = { 'cache-control': 'no-cache' };
+
 function isCacheablePublicHtml(res) {
   if (!res || res.status !== 200 || res.type !== 'basic' || res.redirected) return false;
   const cc = (res.headers.get('cache-control') || '').toLowerCase();
@@ -83,7 +89,7 @@ async function trimCache(cacheName, maxEntries) {
 async function revalidateShell() {
   try {
     const res = await fetchWithTimeout(
-      new Request('./', { cache: 'no-store' }),
+      new Request('./', { cache: 'no-store', headers: FRESH_HTML_HEADERS }),
       NAV_TIMEOUT_MS
     );
     if (!isCacheablePublicHtml(res)) return;
@@ -203,7 +209,7 @@ async function precacheLatestShellAndAssets() {
   await runPool(PRECACHE_SHELL_URLS, async (u) => {
     const isIndex = u === './';
     if (!isIndex && (await shellCache.match(u))) return;
-    const shellRes = await fetch(new Request(u, { cache: isIndex ? 'reload' : 'force-cache' }));
+    const shellRes = await fetch(new Request(u, isIndex ? { cache: 'reload', headers: FRESH_HTML_HEADERS } : { cache: 'force-cache' }));
     if (shellRes && shellRes.status === 200 && shellRes.type === 'basic' && !shellRes.redirected) {
       await shellCache.put(u, shellRes.clone());
     }
@@ -266,10 +272,18 @@ self.addEventListener('activate', (event) => {
     (async () => {
       const verified = await shellIsVerified();
       const keys = await caches.keys();
+      // Keep the newest previous static (hashed-chunk) cache for one
+      // generation: a tab still running the old shell can lazy-load its
+      // chunks from there after a deploy deleted them from the origin,
+      // instead of dying on a chunk 404. It is dropped on the next bump.
+      const previousStatic = keys
+        .filter((k) => k.startsWith(CACHE_PREFIX + 'static-v') && k !== STATIC_CACHE)
+        .sort((a, b) => Number(b.split('-v').pop()) - Number(a.split('-v').pop()))[0];
       await Promise.all(
         keys
           .filter((k) => {
             if (ACTIVE_CACHES.includes(k)) return false;
+            if (verified && k === previousStatic) return false;
             // The ~100MB uncompressed data cache always goes (IndexedDB
             // holds the single compressed copy).
             if (k.includes('-data-')) return true;
@@ -354,14 +368,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Navigation: never cover an SSR page with the cached splash shell.
-  // - Exact-URL cached public HTML (a previously fetched SSR page) may be
-  //   served instantly and revalidated in the background.
-  // - On a cache miss, try the network first (short timeout) so the SSR
-  //   medicine/route page is what paints; cache successful public HTML by
-  //   exact URL for the next visit. Private/no-store HTML is never stored.
-  // - The cached shell is only the offline/slow fallback, and only the
-  //   home route may paint straight from it.
+  // 3. Navigation: network-first while online, so a new deploy reaches the
+  // user/app on the very next open instead of painting the previous shell
+  // and only updating in the background (2026-12-27 stale-shell incident).
+  // - The fetch bypasses browser + edge caches (no-store + no-cache header).
+  // - Short timeout: on a slow network, or offline, or a 5xx, the last
+  //   opened saved shell / exact-URL SSR page answers instead — offline
+  //   behaviour is unchanged (last saved version, search from IndexedDB).
+  // - Successful public HTML is stored (home as './', SSR by exact URL);
+  //   private/no-store HTML is never stored.
   if (req.mode === 'navigate') {
     const isAppRoute = !/\.(html|xml|txt|json|webmanifest)$/i.test(url.pathname) ||
       url.pathname.endsWith('/index.html');
@@ -377,39 +392,10 @@ self.addEventListener('fetch', (event) => {
           ? (await cache.match(req.url, { ignoreSearch: true })) ||
             (await caches.match(req.url, { ignoreSearch: true }))
           : null;
-        if (exactCached || (isHome && cachedShell)) {
-          event.waitUntil(
-            (async () => {
-              try {
-                const fresh = await fetchWithTimeout(
-                  new Request(req.url, { cache: 'no-store', credentials: 'same-origin' }),
-                  NAV_TIMEOUT_MS
-                );
-                if (fresh && fresh.status === 404 && exactCached) {
-                  // Route/medicine deleted since it was cached: evict the stale
-                  // exact-URL entry so the next visit gets the real 404.
-                  await cache.delete(req.url);
-                } else if (isCacheablePublicHtml(fresh) && !privateRoute) {
-                  if (isHome) {
-                    const freshText = await fresh.clone().text();
-                    const cachedText = cachedShell ? await cachedShell.clone().text() : '';
-                    if (freshText !== cachedText) {
-                      await cache.put('./', fresh.clone());
-                      await precacheLatestShellAndAssets();
-                    }
-                  } else {
-                    await cache.put(req.url, fresh.clone());
-                    await trimCache(SHELL_CACHE, 30);
-                  }
-                }
-              } catch { /* offline/slow: cached page already served */ }
-            })()
-          );
-          return unredirect(exactCached || cachedShell);
-        }
+        const fallback = exactCached || cachedShell;
         try {
           const fresh = await fetchWithTimeout(
-            new Request(req.url, { cache: 'no-store', credentials: 'same-origin' }),
+            new Request(req.url, { cache: 'no-store', credentials: 'same-origin', headers: FRESH_HTML_HEADERS }),
             NAV_TIMEOUT_MS
           );
           if (fresh && fresh.status === 200 && fresh.type === 'basic') {
@@ -419,8 +405,8 @@ self.addEventListener('fetch', (event) => {
               await cache.put('./', fresh.clone());
               if (changed) event.waitUntil(precacheLatestShellAndAssets());
             } else if (isAppRoute && !privateRoute && isCacheablePublicHtml(fresh)) {
-              // SSR deep link: store by exact URL (never as the shell) so a
-              // repeat visit paints the real page, not the splash.
+              // SSR deep link: store by exact URL (never as the shell) so an
+              // offline repeat visit paints the real page, not the splash.
               await cache.put(req.url, fresh.clone());
               await trimCache(SHELL_CACHE, 30);
               event.waitUntil(precacheLatestShellAndAssets());
@@ -428,7 +414,15 @@ self.addEventListener('fetch', (event) => {
             // A redirected response cannot be returned for a navigation request.
             return fresh.redirected ? new Response(await fresh.clone().text(), { status: 200, headers: fresh.headers }) : fresh;
           }
-          if (fresh) return fresh;
+          if (fresh && fresh.status === 404 && exactCached) {
+            // Route/medicine deleted since it was cached: evict the stale
+            // exact-URL entry and show the real 404, never the deleted page.
+            await cache.delete(req.url);
+            return fresh;
+          }
+          if (fresh && fresh.status < 500) return fresh;
+          // 5xx: fall through to the last-opened saved copy if there is one.
+          if (!fallback && fresh) return fresh;
         } catch { /* offline/slow: fall through to latest cached shell */ }
         return unredirect(exactCached || cachedShell || (await caches.match(OFFLINE_URL))) || Response.error();
       })()
@@ -445,7 +439,7 @@ self.addEventListener('fetch', (event) => {
         const cache = await caches.open(SHELL_CACHE);
         try {
           const fresh = await fetchWithTimeout(
-            new Request(req, { cache: 'no-store' }),
+            new Request(req.url, { cache: 'no-store', headers: FRESH_HTML_HEADERS }),
             NAV_TIMEOUT_MS
           );
           if (fresh && fresh.status === 200 && fresh.type === 'basic' && !fresh.redirected) {
@@ -481,6 +475,12 @@ self.addEventListener('fetch', (event) => {
             await cache.put(req, res.clone());
             await trimCache(STATIC_CACHE, 120);
           } else if (res && res.status === 404 && url.pathname.includes('/assets/')) {
+            // Chunk deleted by a newer deploy: an already-open old shell
+            // may still have it in the previous static cache — serve that
+            // copy so the open page keeps working; only when no copy exists
+            // anywhere is the HTML that named it proven stale.
+            const previousHit = await caches.match(req, { ignoreSearch: true });
+            if (previousHit) return previousHit;
             event.waitUntil(invalidateCachedHtml());
           }
           return res;

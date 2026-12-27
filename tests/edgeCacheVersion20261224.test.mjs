@@ -8,12 +8,16 @@ import { readFileSync } from 'node:fs';
 
 const fn = readFileSync(new URL('../functions/[[path]].js', import.meta.url), 'utf8');
 
-// Medicine HTML must not go back to the long fresh/stale window.
-assert.ok(!fn.includes('s-maxage=3600, stale-while-revalidate=86400'),
-  'medicine HTML must not use 1h fresh + 1d stale again');
+// Medicine HTML must not go back to any stale-serving window
+// (2026-12-27: 60s fresh, no stale-while-revalidate, 5m stale-if-error).
+assert.ok(!fn.includes('stale-while-revalidate='),
+  'HTML must not use stale-while-revalidate again');
 assert.ok(fn.includes(
-  "const MEDICINE_HTML_CACHE_CONTROL =\n  'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400';",
-), 'medicine HTML keeps the short 5m fresh + 1h stale window');
+  "const MEDICINE_HTML_CACHE_CONTROL =\n  'public, max-age=0, must-revalidate, s-maxage=60, stale-if-error=300';",
+), 'medicine HTML keeps the 60s fresh, never-stale window');
+assert.ok(fn.includes(
+  "const PUBLIC_HTML_CACHE_CONTROL =\n  'public, max-age=0, must-revalidate, s-maxage=0';",
+), 'home/generic HTML has no edge copy');
 
 // Cache API entries are versioned so a bump orphans pre-deploy copies.
 assert.ok(/const EDGE_CACHE_VERSION = '[^']+';/.test(fn), 'edge cache version constant exists');

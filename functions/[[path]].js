@@ -67,25 +67,24 @@ const NON_MEDICAL = new Set([
 ]);
 
 // HTML names hashed JS/CSS chunks, so a stale copy can point at deleted
-// assets after a deploy. Browsers therefore keep max-age=0 + must-revalidate
-// on every navigation; only the shared (edge) cache gets a freshness window.
-// Home/generic public routes stay short (5m fresh, 1h stale-while-revalidate)
-// so a deploy or copy fix reaches the edge quickly. Medicine and
-// medicines-index pages are public, deterministic and identical for every
-// visitor (no auth, no personalisation), but they use the same short fresh
-// window: a 1h fresh + 1d stale window let some Cloudflare data centres keep
-// serving the pre-deploy Drug JSON-LD after the MedicalEntity publish
-// (2026-12-24), so Google's live test still saw #drug. Crawlers and repeat
-// browsing are still absorbed by the edge, and the first stale hit
-// revalidates in the background. stale-if-error is capped at 1d so a
-// medicine correction is never masked for longer than that even if the
-// origin is failing.
+// assets after a deploy (2026-12-27: the sandy-colours deploy was live, but
+// the edge kept serving the old navy shell whose chunks no longer existed,
+// so sections failed with a chunk-load error until a manual purge).
+// Permanent rule: HTML is never served stale from the shared edge cache.
+// Home/generic public routes get s-maxage=0 (no edge copy at all; the
+// Function just returns the current shell asset). Medicine and
+// medicines-index pages are public and deterministic and absorb crawler
+// load, so they keep a 60s fresh edge window only — with NO
+// stale-while-revalidate, the first hit after that minute revalidates
+// synchronously, and stale-if-error is capped at 5m. A deploy therefore
+// reaches every visitor within a minute at worst, and the SW/recovery
+// bypass below (request Cache-Control: no-cache) skips even that.
 // Private routes, partner profiles, 404s and shard-unavailable fallbacks
 // keep their explicit private/no-store overrides below and are never stored.
 const PUBLIC_HTML_CACHE_CONTROL =
-  'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400';
+  'public, max-age=0, must-revalidate, s-maxage=0';
 const MEDICINE_HTML_CACHE_CONTROL =
-  'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400';
+  'public, max-age=0, must-revalidate, s-maxage=60, stale-if-error=300';
 
 const HTML_HEADERS = {
   'content-type': 'text/html; charset=utf-8',
@@ -455,11 +454,11 @@ async function handleRequest(context) {
  *    404s, private shells and shard-unavailable fallbacks are no-store in
  *    handleRequest, so they can never enter or be served from this cache.
  *  - Freshness is checked against an internal stored-at timestamp, not
- *    left to Cache API expiry semantics: fresh for s-maxage, then
- *    stale-while-revalidate (serve stale, refresh in the background), then
- *    a synchronous origin fetch with stale-if-error as the only fallback.
- *    A deploy or medicine correction therefore reaches the edge within
- *    s-maxage (5m), never a day later.
+ *    left to Cache API expiry semantics: fresh for s-maxage (60s medicine
+ *    pages; home/generic HTML has s-maxage=0 and is never stored), then a
+ *    synchronous origin fetch with stale-if-error as the only fallback.
+ *    HTML is never served stale-while-revalidate: a deploy reaches the
+ *    edge within a minute, and no-cache requests bypass instantly.
  *  - The cache key is versioned and carries the full URL minus tracking
  *    parameters, so preview and production hosts never share an entry, a
  *    query that could change the page still gets its own entry, and bumping
@@ -476,7 +475,7 @@ async function handleRequest(context) {
 const EDGE_CACHED_AT = 'x-dawaya-cached-at';
 // Bump on any deploy that changes SSR HTML/schema for edge-cached routes:
 // entries stored under the old version are never matched again.
-const EDGE_CACHE_VERSION = '2026-12-24-medicalentity-v2';
+const EDGE_CACHE_VERSION = '2026-12-27-update-delivery-v78';
 const TRACKING_PARAMS = ['fbclid', 'gclid', 'msclkid'];
 
 function isEdgeCacheablePath(path) {

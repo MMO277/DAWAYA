@@ -93,7 +93,12 @@ function lazyWithRetry<T extends ComponentType<any>>(
         const hasReloaded = sessionStorage.getItem(key) === '1';
         if (!hasReloaded) {
           sessionStorage.setItem(key, '1');
-          window.location.reload();
+          // Bounded stale-shell recovery (fresh HTML bypassing browser +
+          // edge caches, saved offline copy preserved) instead of a plain
+          // reload, which could be served the same stale shell again.
+          const recover = (window as any).__dwRecoverStaleShell;
+          if (typeof recover === 'function') recover();
+          else window.location.reload();
           return new Promise<{ default: T }>(() => {});
         }
         sessionStorage.removeItem(key);

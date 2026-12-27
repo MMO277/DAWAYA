@@ -234,13 +234,14 @@ if ('serviceWorker'in navigator && swAllowedHere && window.location.protocol !==
     // next natural navigation; hashed chunks stay valid meanwhile.
     navigator.serviceWorker.register(swUrl, { scope: swScope, updateViaCache: 'none' })
       .then((reg) => {
-        // Update checks download sw.js; hourly is plenty. Checking on every
-        // load/visibility/online event competed with first navigation.
+        // Update checks download the small no-store sw.js. A 5-minute gate
+        // (was hourly) means a published worker reaches an open app quickly
+        // without checking on every load/visibility/online event.
         const UPDATE_KEY = 'dw_sw_update_checked_at';
         const update = () => {
           try {
             const last = Number(localStorage.getItem(UPDATE_KEY) || 0);
-            if (Date.now() - last < 60 * 60 * 1000) return;
+            if (Date.now() - last < 5 * 60 * 1000) return;
             localStorage.setItem(UPDATE_KEY, String(Date.now()));
           } catch { /* private mode: still check */ }
           void reg.update().catch(() => {});
