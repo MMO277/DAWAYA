@@ -18,6 +18,16 @@ let scanBusy = 0;
 let started = false;
 let checkInFlight = false;
 let lastInteractionAt = Date.now();
+let retryTimer: ReturnType<typeof setTimeout> | null = null;
+
+/** A blocked check retries itself once the quiet window opens. */
+function scheduleRetry(delayMs: number): void {
+  if (typeof window === 'undefined' || retryTimer) return;
+  retryTimer = setTimeout(() => {
+    retryTimer = null;
+    void checkForNewBuild();
+  }, Math.max(1000, delayMs));
+}
 
 /** The entry chunk this page is actually running. Its hash is the build id. */
 export function runningEntryChunk(): string {
@@ -40,8 +50,8 @@ export function runningEntryChunk(): string {
 /** The entry chunk the server would give a visitor right now. */
 async function servedEntryChunk(): Promise<string> {
   try {
-    const res = await fetch('./index.html', {
-      cache: 'no-cache',
+    const res = await fetch(`./index.html?dawaya-build-check=${Date.now()}`, {
+      cache: 'no-store',
       credentials: 'same-origin',
     });
     if (!res.ok) return '';
@@ -62,9 +72,15 @@ export type BuildCheckResult = 'current' | 'updated' | 'blocked' | 'unknown';
 export async function checkForNewBuild(force = false): Promise<BuildCheckResult> {
   if (checkInFlight) return 'blocked';
   if (typeof navigator === 'undefined') return 'unknown';
-  if (scanBusy > 0) return 'blocked';
-  if (!force && Date.now() - pageOpenedAt < MIN_PAGE_AGE_MS) return 'blocked';
-  if (!force && Date.now() - lastInteractionAt < IDLE_BEFORE_RELOAD_MS) return 'blocked';
+  if (scanBusy > 0) { scheduleRetry(IDLE_BEFORE_RELOAD_MS); return 'blocked'; }
+  if (!force && Date.now() - pageOpenedAt < MIN_PAGE_AGE_MS) {
+    scheduleRetry(MIN_PAGE_AGE_MS - (Date.now() - pageOpenedAt) + 500);
+    return 'blocked';
+  }
+  if (!force && Date.now() - lastInteractionAt < IDLE_BEFORE_RELOAD_MS) {
+    scheduleRetry(IDLE_BEFORE_RELOAD_MS - (Date.now() - lastInteractionAt) + 500);
+    return 'blocked';
+  }
   if (typeof document !== 'undefined' && document.hidden) return 'blocked';
 
   const running = runningEntryChunk();
@@ -130,7 +146,7 @@ export function startWebBuildUpdater(): void {
 
   for (const ev of ['pointerdown','keydown','touchstart','scroll']) window.addEventListener(ev, () => { lastInteractionAt = Date.now(); }, { passive: true });
   window.addEventListener('load', () => setTimeout(schedule, MIN_PAGE_AGE_MS));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { schedule(); scheduleRetry(3000); } });
   window.addEventListener('online', schedule);
   // The scanner reports its own busy state; a scan is never interrupted.
   window.addEventListener('dawaya:scan-busy', (event) => {
