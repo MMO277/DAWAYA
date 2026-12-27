@@ -969,12 +969,6 @@ export default function Layout({ children }: { children: ReactNode }) {
           icon: '',
           shortLabel: tr(lang, 'استبيان البحث', 'Research Survey', 'Recherche', 'Investigación'),
         }] : []),
-        {
-          to: '/methodology',
-          key: 'navMethod',
-          icon: '',
-          shortLabel: tr(lang, 'المنهجية والمصادر', 'Methodology', 'Méthodologie', 'Metodología'),
-        },
       ],
     },
   ];
@@ -1743,17 +1737,6 @@ export default function Layout({ children }: { children: ReactNode }) {
               );
             })}
 
-            <NavLink
-              to="/methodology"
-              onClick={() => setOpenRibbonCatId(null)}
-              className={({ isActive }) => `quick-ribbon-link dawaya-v2-tab ${isActive ? 'active': ''}`}
-            >
-              <span className="dawaya-v2-tab-icon">
-                <NavBookSourcesVectorIcon size={22} />
-              </span>
-              <span className="dawaya-v2-tab-label">{tr(lang, 'المراجع', 'References', 'Sources', 'Fuentes')}</span>
-              <span className="dawaya-v2-tab-bar"aria-hidden="true"/>
-            </NavLink>
           </div>
 
           {/* Expandable Sub-Items Panel for Selected Ribbon Category */}
@@ -1865,20 +1848,6 @@ export default function Layout({ children }: { children: ReactNode }) {
               >
                 <span className="item-icon"aria-hidden="true"><Icon name="house"size={18} /></span>
                 <span className="item-title">{t('navHome')}</span>
-                <span className="item-arrow"aria-hidden="true">{pageDir === 'rtl'? '←': '→'}</span>
-              </NavLink>
-
-              {/* Direct Top-Level Scientific References & Sources Item in Drawer */}
-              <NavLink
-                to="/methodology"
-                onClick={() => closeDrawer(false)}
-                className={({ isActive }) => `drawer-item ${isActive ? 'active': ''}`}
-                style={{ border: '1px solid rgba(20, 184, 166, 0.4)', background: 'rgba(20, 184, 166, 0.12)'}}
-              >
-                <span className="item-icon"aria-hidden="true"><Icon name="bookOpen"size={18} /></span>
-                <span className="item-title">
-                  {tr(lang, 'موسوعة المصادر والمراجع العلمية للموقع', 'Complete Website Scientific References', 'Sources & Références Scientifiques', 'Fuentes y Referencias Científicas')}
-                </span>
                 <span className="item-arrow"aria-hidden="true">{pageDir === 'rtl'? '←': '→'}</span>
               </NavLink>
 
@@ -2440,7 +2409,6 @@ export default function Layout({ children }: { children: ReactNode }) {
               <Link to="/sources"style={{ color: 'rgba(255,255,255,0.55)', textDecoration: 'none', fontSize: '0.78rem'}}>
                 {tr(lang, 'المصادر', 'Sources', 'Sources', 'Fuentes')}
               </Link>
-              <Link to="/methodology" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{tr(lang, 'المنهجية', 'Methodology', 'Méthodologie', 'Metodología')}</Link>
               <Link rel="nofollow" to="/report-error" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{tr(lang, 'بلّغ عن خطأ', 'Report an error', 'Signaler une erreur', 'Reportar un error')}</Link>
             </div>
             © {new Date().getFullYear()} {t('appName')}
