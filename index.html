@@ -225,9 +225,11 @@ html{scrollbar-gutter:stable}
         /* Approved 2026-12-17: navy official + percentage (navy-plus-2).
            Professional, quiet: solid navy, original logo, thin beige
            progress ring + bar + percentage, rotating status, services line. */
+        @keyframes dwSplashTimeout { to { opacity: 0; visibility: hidden; pointer-events: none; } }
         @keyframes dwFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         @keyframes dwStatusIn { from { opacity: 0; } to { opacity: 1; } }
         .dw-init-splash{position:fixed;inset:0;z-index:99999;background:#101E36;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px 96px;font-family:'IBM Plex Sans Arabic','IBM Plex Sans Arabic Fallback',system-ui,-apple-system,sans-serif;color:#fff;text-align:center;overflow:hidden}
+        .dw-init-splash{animation:dwSplashTimeout .6s ease 12s forwards}
         .dw-init-splash::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(36,160,150,.14),transparent 70%);top:16%;left:50%;transform:translateX(-50%)}
         .dw-init-logo-wrap{position:relative;width:124px;height:124px;display:flex;align-items:center;justify-content:center;animation:dwFadeUp .55s ease-out both}
         .dw-init-ring{position:absolute;inset:0;transform:rotate(-90deg)}
@@ -240,7 +242,9 @@ html{scrollbar-gutter:stable}
         .dw-init-track{direction:ltr;width:176px;height:3px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
         .dw-init-fill{height:100%;width:0;background:#D2D1A3;border-radius:99px}
         .dw-init-status{margin-top:18px;font-size:.82rem;font-weight:300;color:#BECAD8;min-height:1.4em;animation:dwStatusIn .3s ease-out}
-        .dw-init-services{margin-top:64px;padding-top:18px;border-top:1px solid rgba(255,255,255,.13);width:min(86vw,340px);display:flex;justify-content:space-between;font-size:.76rem;color:#B2C0D0;animation:dwFadeUp .4s .15s ease-out both}
+        .dw-init-links{margin-top:22px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.8rem}
+        .dw-init-links a{color:#D2D1A3;text-decoration:underline;text-underline-offset:3px}
+        .dw-init-services{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.13);width:min(86vw,340px);display:flex;justify-content:space-between;font-size:.76rem;color:#B2C0D0;animation:dwFadeUp .4s .15s ease-out both}
         .dw-init-services i{width:4px;height:4px;border-radius:50%;background:#D2D1A3;align-self:center}
         .dw-init-footer{position:absolute;bottom:34px;left:0;right:0;animation:dwFadeUp .4s .2s ease-out both}
         .dw-init-dua{font-size:.85rem;color:#B2C0D0;margin-bottom:8px}
@@ -273,13 +277,16 @@ html{scrollbar-gutter:stable}
         <div class="dw-init-pct" id="dw-init-pct">0%</div>
         <div class="dw-init-track"><div class="dw-init-fill" id="dw-init-fill"></div></div>
         <div class="dw-init-status" id="dw-init-status">بنجهّز منصتك</div>
-        <div class="dw-init-services"><span>أسعار محدثة</span><i></i><span>بدائل موثوقة</span><i></i><span>فحص تداخلات</span></div>
+        <div class="dw-init-services"><span>أسعار استرشادية بتاريخها</span><i></i><span>بدائل بنفس المادة</span><i></i><span>فحص تداخلات</span></div>
+        <nav class="dw-init-links" aria-label="أقسام دوايا"><a href="/medicines">دليل الأدوية</a><a href="/medicines-index">فهرس الأدوية</a><a href="/clinics">العيادات</a><a href="/about">عن دوايا</a></nav>
         <div class="dw-init-footer"><div class="dw-init-dua">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد ﷺ</div><div class="dw-init-url">dawaya.online</div></div>
       </div>
     </div>
     <noscript>
+      <style>.dw-init-splash{display:none!important}</style>
       <div dir="rtl" style="max-width:640px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;line-height:1.8">
-        <p><strong>DAWAYA | دوايا — صحتك.. بذكاء أكتر.</strong> المنصة الرقمية الشاملة للرعاية الصحية والأمان الدوائي وقاعدة بيانات الأدوية المصرية. يحتاج الموقع إلى تفعيل JavaScript للتجربة التفاعلية الكاملة.</p>
+        <p><strong>DAWAYA | دوايا — صحتك.. بذكاء أكتر.</strong> المنصة الرقمية الشاملة للرعاية الصحية والأمان الدوائي وقاعدة بيانات الأدوية المصرية. يحتاج الموقع إلى تفعيل JavaScript للتجربة التفاعلية الكاملة. الأسعار استرشادية بتاريخ تحديثها وليست عروض بيع، والطلبات غير مفعلة حاليًا.</p>
+        <p><a href="/medicines">دليل الأدوية</a> · <a href="/medicines-index">فهرس الأدوية</a> · <a href="/clinics">العيادات</a> · <a href="/about">عن دوايا</a></p>
         <p dir="ltr" style="text-align:left"><strong>DAWAYA | Your Health. Smarter.</strong> Comprehensive healthcare and medication safety platform. JavaScript is required for the full interactive experience.</p>
       </div>
     </noscript>

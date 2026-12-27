@@ -962,25 +962,6 @@ export default function MedicinePage() {
  ...occAlerts.map((oa) => (isAr ? oa.warningAr : oa.warningAr)),
  ];
 
- const whatsappOrderUrl = `https://wa.me/?text=${encodeURIComponent(
- (() => {
- const arTitle = dawayaRecord?.brandNameAr || idxItemSync?.a || name;
- const enTitle = dawayaRecord?.brandNameEn || idxItemSync?.n || '';
- const str = dawayaRecord?.strength || idxItemSync?.s || '';
- const formRaw = (dawayaRecord?.dosageForm || idxItemSync?.f || '').toLowerCase();
- const formAr =
- formRaw.includes('tab') ? 'أقراص':
- formRaw.includes('cap') ? 'كبسولات':
- formRaw.includes('susp') || formRaw.includes('syr') ? 'شراب':
- formRaw.includes('inj') || formRaw.includes('vial') || formRaw.includes('amp') ? 'حقن / أمبول':
- formRaw.includes('cream') || formRaw.includes('oint') || formRaw.includes('topical') ? 'دهان موضعي / كريم':
- formRaw.includes('drop') ? 'نقط / قطرة': 'عبوة دوائية';
- const area = [profile.districtVillage, profile.cityCenter].filter(Boolean).join('- ');
- return isAr
- ? `السلام عليكم، أستفسر عن توفر هذا الدواء عبر منصة دوايا:\n الدواء: ${arTitle}${enTitle ? `(${enTitle})`: ''}\n الشكل والتركيز: ${formAr}${str ? `(${str})`: ''}${area ? `\n المنطقة / القرية: ${area}`: ''}\nبرجاء إفادتي بتوفره، شكراً لحضرتك.`
- : `Hello, inquiring about availability via DAWAYA:\n Medication: ${enTitle || arTitle}\n Form & Strength: ${str || formRaw}${area ? `\n Area: ${area}`: ''}`;
- })()
- )}`;
 
  return (
  <main className="wrap stack"style={{ gap: '18px'}}>
@@ -1419,15 +1400,15 @@ export default function MedicinePage() {
  </button>
  )}
 
- <a
- href={whatsappOrderUrl}
- target="_blank"
- rel="noopener noreferrer"
- className="btn small"
- style={{ background: '#16a34a', borderColor: '#16a34a', color: '#ffffff', fontWeight: 900 }}
+ {/* Commerce is closed (acceptingOrders=false): no WhatsApp order promise.
+     Restore an order button only when ordering is officially activated. */}
+ <span
+ className="btn small ghost"
+ aria-disabled="true"
+ style={{ background: '#eef2f7', borderColor: '#cbd5e1', color: '#475569', fontWeight: 900, cursor: 'default' }}
  >
- {isAr ? 'اطلب عبر واتساب': 'Order via WhatsApp'}
- </a>
+ {isAr ? 'الطلبات غير مفعلة حاليًا': 'Ordering is not active yet'}
+ </span>
 
  <button
  type="button"
@@ -1756,26 +1737,6 @@ export default function MedicinePage() {
  >
  {isAr ? 'عرض البديل ': 'View Generic '}
  </Link>
- <a
- href={`https://wa.me/?text=${encodeURIComponent(
- isAr
- ? `السلام عليكم، أستفسر عن توفر الدواء البديل: ${eq.a || eq.n} (${eq.n}) تركيز ${eq.s || ''}`
- : `Inquiring about generic alternative: ${eq.n} (${eq.s || ''})`
- )}`}
- target="_blank"
- rel="noopener noreferrer"
- className="btn small ghost"
- style={{
- borderRadius: '10px',
- padding: '6px 10px',
- borderColor: '#16a34a',
- color: '#15803d',
- fontWeight: 800,
- }}
- title={isAr ? 'اطلب هذا البديل عبر واتساب': 'Order via WhatsApp'}
- >
- 
- </a>
  </div>
  </div>
  );
