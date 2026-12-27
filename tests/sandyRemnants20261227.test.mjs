@@ -57,7 +57,7 @@ test('side menu drawer reads sandy tokens, both themes', () => {
 });
 test('SW v79 so the colour fix reaches installed phones', () => {
   const sw = fs.readFileSync(path.join(root, 'public/sw.js'), 'utf8');
-  assert.ok(sw.includes('static-v79') && sw.includes('shell-v79'));
+  assert.ok(sw.includes('static-v80') && sw.includes('shell-v80'));
 });
 test('commerce stays closed', () => {
   const store = fs.readFileSync(path.join(root, 'dawayaCommerceStore.ts'), 'utf8');

@@ -1,9 +1,9 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v79). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v80). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v79';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v79';
-// No DATA_CACHE since v77 (kept in v79): /data/*.json was stored uncompressed here
+const STATIC_CACHE = CACHE_PREFIX + 'static-v80';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v80';
+// No DATA_CACHE since v77 (kept in v80): /data/*.json was stored uncompressed here
 // (~100MB) on top of the compressed IndexedDB offline copy and the HTTP
 // cache, pushing the app past 200MB. The single medicine copy is the
 // IndexedDB one; online data is fetched (coalesced, edge-cached) and
@@ -65,7 +65,7 @@ function isCacheablePublicHtml(res) {
   return !cc.includes('no-store') && !cc.includes('private');
 }
 
-const PROTECTED_CACHE_URLS = ['/', '/offline', '/precache-meta.json'];
+const PROTECTED_CACHE_URLS = ['/', '/offline', '/precache-meta.json', '/__dawaya-reloaded-for-v80'];
 async function trimCache(cacheName, maxEntries) {
   try {
     const cache = await caches.open(cacheName);
@@ -294,6 +294,27 @@ self.addEventListener('activate', (event) => {
       );
       await trimCache(MEDIA_FONT_CACHE, 40);
       await self.clients.claim();
+      // One guarded reload so an already-open app/page (resumed from
+      // recents, never re-navigated) moves onto this build instead of
+      // running the previous shell indefinitely. The guard lives in the
+      // shell cache, so it fires once per worker version, never in a loop;
+      // offline clients are left on their last-opened copy.
+      try {
+        const shellCache = await caches.open(SHELL_CACHE);
+        const guardUrl = './__dawaya-reloaded-for-v80';
+        if (verified && !(await shellCache.match(guardUrl))) {
+          await shellCache.put(guardUrl, new Response('1'));
+          const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+          await Promise.all(clients.map((client) => {
+            try {
+              const clientUrl = new URL(client.url);
+              if (clientUrl.origin !== self.location.origin) return null;
+              if (clientUrl.pathname === '/offline') return null;
+              return client.navigate(client.url).catch(() => null);
+            } catch { return null; }
+          }));
+        }
+      } catch { /* reload is best-effort; next navigation is network-first */ }
     })()
   );
 });
@@ -365,6 +386,17 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('precache-manifest.json') ||
     url.pathname.endsWith('/sw.js')
   ) {
+    return;
+  }
+
+  // Build-check probe from webBuildUpdater: network-only, never answered
+  // from the cached shell (that made the updater think an old build was
+  // current on slow networks). Failure is a 504, not the stale shell.
+  if (url.searchParams.has('dawaya-build-check')) {
+    event.respondWith(
+      fetch(new Request(url.pathname, { cache: 'no-store', credentials: 'same-origin', headers: FRESH_HTML_HEADERS }))
+        .catch(() => new Response('', { status: 504 }))
+    );
     return;
   }
 
