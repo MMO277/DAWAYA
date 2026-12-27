@@ -1666,8 +1666,8 @@ export default function Home() {
  <p className="modern-hero-sub">
  {tr(
  lang,
- `قاعدة بيانات ${totalCount.toLocaleString()}+ دواء مصري بالأسعار الرسمية والباركود، حاسبة جرعات الأطفال، وفاحص التداخلات والحساسية.`,
- `${totalCount.toLocaleString()}+ Egyptian medicines with official EGP prices, barcodes, pediatric dosing, and allergy checker.`
+ `قاعدة بيانات ${totalCount.toLocaleString()}+ دواء مصري بأسعار استرشادية بتاريخ تحديثها والباركود، حاسبة جرعات الأطفال، وفاحص التداخلات والحساسية.`,
+ `${totalCount.toLocaleString()}+ Egyptian medicines with indicative EGP prices and their update dates, barcodes, pediatric dosing, and allergy checker.`
  )}
  </p>
 
@@ -2515,7 +2515,7 @@ export default function Home() {
  to: '/cost-saver',
  icon: 'receiptText',
  title: isAr ? 'أعرف سعر دواء أو بديله الأرخص': 'Check Drug Price & Cheaper Generic',
- sub: isAr ? 'مقارنة 26,572+ دواء بالسعر الاسترشادي المسجل': 'Compare 26,572+ official EGP prices',
+ sub: isAr ? 'مقارنة 26,572+ دواء بالسعر الاسترشادي المسجل': 'Compare 26,572+ indicative EGP prices',
  bg: '#eff6ff',
  border: '#93c5fd',
  },
