@@ -8542,3 +8542,24 @@ button[aria-label^="إغلاق"], button[aria-label^="Close"] {
   .dawaya-med-grid-two .dawaya-med-card-v3 { padding: 10px !important; }
   .dawaya-med-grid-two .dawaya-med-card-v3-title { font-size: 0.88rem !important; }
 }
+
+/* Stats strip: centred medium width on tablet/desktop, full width on mobile */
+.pro-metrics-strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  justify-self: center;
+  text-align: center;
+}
+.pro-metric-item { min-width: 0; }
+.pro-metric-item strong, .pro-metric-item span { overflow-wrap: break-word; }
+@media (min-width: 681px) and (max-width: 1024px) {
+  .pro-metrics-strip { max-width: 680px; }
+}
+@media (max-width: 680px) {
+  .pro-metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 100%;
+  }
+}
