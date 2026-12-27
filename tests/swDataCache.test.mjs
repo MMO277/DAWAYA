@@ -214,10 +214,10 @@ test('SW asset 404: SSR entries dropped, shell kept', async () => {
     mode: 'cors',
     cache: 'default',
   });
-  const keys = [...shell._store.keys()];
-  assert.ok(keys.includes('https://dawaya.online/'), 'shell survives asset 404');
-  assert.ok(keys.includes('https://dawaya.online/offline'), 'offline page survives');
-  assert.ok(!keys.includes('https://dawaya.online/medicine/eg-1'), 'stale SSR dropped');
+  const keys = new Set(shell._store.keys());
+  assert.ok(keys.has('https://dawaya.online/'), 'shell survives asset 404');
+  assert.ok(keys.has('https://dawaya.online/offline'), 'offline page survives');
+  assert.ok(!keys.has('https://dawaya.online/medicine/eg-1'), 'stale SSR dropped');
 });
 
 test('SW medicine images: fetched no-store, never persisted', async () => {
