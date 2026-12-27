@@ -12,6 +12,11 @@
  *    the body and break the AI assistant, OTP login and order updates.
  *  - every other hostname, including preview deployments
  *    (<hash>.dawaya.pages.dev), so previews keep working.
+ *
+ * Every response served on a pages.dev hostname (the old host and any
+ * preview deployment) also carries X-Robots-Tag: noindex, nofollow, so a
+ * duplicate copy of the site can never compete with dawaya.online in
+ * search results. dawaya.online itself is untouched.
  */
 const OLD_HOST = 'dawaya.pages.dev';
 const NEW_ORIGIN = 'https://dawaya.online';
@@ -28,21 +33,24 @@ export async function onRequest(context) {
       && !url.pathname.startsWith('/api/')
       && !url.pathname.slice(0, -1).split('/').pop().includes('.')) {
     const target = url.hostname === OLD_HOST ? NEW_ORIGIN : url.origin;
-    return withSecurityHeaders(Response.redirect(`${target}${url.pathname.slice(0, -1)}${url.search}`, 301));
+    return withSecurityHeaders(Response.redirect(`${target}${url.pathname.slice(0, -1)}${url.search}`, 301), url);
   }
 
-  if (url.hostname !== OLD_HOST) return withSecurityHeaders(await next());
+  if (url.hostname !== OLD_HOST) return withSecurityHeaders(await next(), url);
 
   const method = request.method.toUpperCase();
-  if (method !== 'GET' && method !== 'HEAD') return withSecurityHeaders(await next());
-  if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return withSecurityHeaders(await next());
+  if (method !== 'GET' && method !== 'HEAD') return withSecurityHeaders(await next(), url);
+  if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return withSecurityHeaders(await next(), url);
 
-  return withSecurityHeaders(Response.redirect(`${NEW_ORIGIN}${url.pathname}${url.search}`, 301));
+  return withSecurityHeaders(Response.redirect(`${NEW_ORIGIN}${url.pathname}${url.search}`, 301), url);
 }
 
 
-function withSecurityHeaders(response) {
+function withSecurityHeaders(response, url) {
   const headers = new Headers(response.headers);
+  if (url && (url.hostname === OLD_HOST || url.hostname.endsWith(`.${OLD_HOST}`))) {
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
   headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
   headers.set('X-Frame-Options', 'DENY');
   headers.set('X-Content-Type-Options', 'nosniff');

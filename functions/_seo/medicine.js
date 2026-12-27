@@ -34,6 +34,92 @@ const AR_MONTHS = [
   'ديسمبر',
 ];
 
+/**
+ * Arabic label for the raw category key stored in the SSR shards
+ * (e.g. "antibiotic.macrolide"). The static medicine page is Arabic, so a
+ * raw English internal key must never print there. Known top-level keys
+ * (and common sub-keys) translate; an unknown raw key returns '' and the
+ * row is omitted rather than guessed. A category that already contains
+ * Arabic is shown as stored.
+ */
+const CATEGORY_AR = {
+  antibiotic: 'مضاد حيوي', antibiotics: 'مضاد حيوي', penicillins: 'مضاد حيوي — بنسلينات',
+  antifungals: 'مضاد للفطريات', antifungal: 'مضاد للفطريات', antiviral: 'مضاد للفيروسات',
+  antiparasitic: 'مضاد للطفيليات', antiseptic: 'مطهر', antineoplastic: 'علاج أورام',
+  'skin care': 'عناية بالبشرة', 'hair care': 'عناية بالشعر', 'oral care': 'عناية بالفم والأسنان',
+  'sun block': 'واقي شمس', 'whitening topical': 'تفتيح البشرة', 'moisturizing topicals': 'مرطب للبشرة',
+  'anti-acne': 'علاج حب الشباب', 'soothing topical': 'ملطف للجلد', 'healing topical': 'مساعد على التئام الجلد',
+  massage: 'منتج تدليك', 'massage cream': 'كريم تدليك', 'massage gel': 'جل تدليك',
+  'vaginal wash': 'غسول نسائي', 'vaginal care': 'عناية نسائية',
+  multivitamin: 'فيتامينات متعددة', multivitamins: 'فيتامينات متعددة',
+  'dietary supplement': 'مكمل غذائي', 'iron supplement': 'مكمل حديد',
+  'calcium supplement': 'مكمل كالسيوم', 'vitamin d': 'فيتامين د', 'vitamin b': 'فيتامين ب',
+  'omega 3': 'أوميجا 3', antioxidant: 'مضاد أكسدة', anemia: 'علاج أنيميا',
+  'milk products': 'منتجات ألبان أطفال', 'tonic for men': 'مقوٍّ عام للرجال',
+  'weight loss': 'إنقاص الوزن', osteoporosis: 'هشاشة العظام',
+  antihypertensive: 'خافض لضغط الدم', 'anti-hypertensive': 'خافض لضغط الدم',
+  'anti-diabetic': 'علاج سكري', antihyperlipidemic: 'خافض للدهون والكوليسترول',
+  'anti-ischemic': 'علاج قصور الشرايين التاجية', anticoagulant: 'مضاد للتجلط',
+  antiplatelet: 'مضاد لتجمع الصفائح', diuretic: 'مدر للبول',
+  nsaid: 'مضاد التهاب غير ستيرويدي', analgesic: 'مسكن', antipyretic: 'خافض للحرارة',
+  'anti-inflammatory': 'مضاد للالتهاب', 'anti-rheumatic': 'علاج روماتيزم',
+  psychiatric: 'طب نفسي', 'anti-epileptic': 'مضاد للصرع والتشنجات',
+  'peptic ulcer': 'قرحة المعدة والاثني عشر', antihistamine: 'مضاد هيستامين للحساسية',
+  bronchodilator: 'موسع للشعب الهوائية', glucocorticoid: 'كورتيكوستيرويد',
+  antiemetic: 'مضاد للقيء والغثيان', 'cold drugs': 'أدوية برد', 'cough drugs': 'أدوية كحة',
+  mucolytic: 'مذيب للبلغم', antiglaucoma: 'علاج جلوكوما (مياه زرقاء)',
+  'sterile solution': 'محلول معقم',
+  'aminoglycoside antibiotic': 'مضاد حيوي — أمينوجليكوزيد', 'liver support supplements': 'مكمل لدعم الكبد',
+  'scar therapy': 'علاج الندبات', supplement: 'مكمل غذائي', sweetener: 'مُحلٍّ', antiprotozoal: 'مضاد للأوليات',
+  antidiarrheal: 'مضاد للإسهال', soap: 'صابون', analgesics: 'مسكن', 'eye contour': 'عناية بمحيط العين',
+  'cough products': 'منتج للكحة', antacid: 'مضاد للحموضة', antispasmodic: 'مضاد للتقلصات',
+  'urinary incontinence': 'سلس البول', 'antibiotic with glucocorticoid': 'مضاد حيوي مع كورتيكوستيرويد',
+  vaccine: 'لقاح', immunosuppressants: 'مثبط للمناعة', immunosuppressant: 'مثبط للمناعة',
+  'vitamin c': 'فيتامين ج', antimuscarinic: 'مضاد مسكاريني', antirheumatic: 'علاج روماتيزم',
+  'anti-cough': 'مضاد للكحة', 'anti cough': 'مضاد للكحة', drinks: 'مشروبات', vitamins: 'فيتامينات',
+  antigout: 'علاج النقرس', 'git disturbances': 'اضطرابات الجهاز الهضمي',
+  'nasal decongestant': 'مزيل لاحتقان الأنف', anthelmintic: 'طارد للديدان', antihelminthic: 'طارد للديدان',
+  'firming topical': 'شد البشرة', asthma: 'ربو', 'eye lubricant': 'مرطب للعين',
+  'antibiotic topical': 'مضاد حيوي موضعي', 'diaper rash': 'التهاب الحفاض',
+  'immunity booster': 'داعم للمناعة', haemorrhoids: 'بواسير', 'infertility drugs': 'علاج العقم',
+  psoriasis: 'صدفية', 'mouth wash': 'غسول فم', 'anti-histamine': 'مضاد هيستامين للحساسية',
+  antiflatulent: 'مضاد للانتفاخ', 'general anaesthesia': 'تخدير عام',
+  'parkinson s disease': 'مرض باركنسون', contraceptives: 'وسائل منع الحمل',
+  antimigraine: 'علاج الصداع النصفي', 'sleep aid': 'مساعد على النوم', lubricant: 'مزلق',
+  'normal saline': 'محلول ملحي', 'digestive enzymes': 'إنزيمات هاضمة', antiplatlet: 'مضاد لتجمع الصفائح',
+  ringer: 'محلول رينجر', 'massage spray': 'بخاخ تدليك', 'multi-vitamins': 'فيتامينات متعددة',
+  'multi vitamin': 'فيتامينات متعددة', 'cold products': 'منتج للبرد',
+  'analgesic anti-inflammatory': 'مسكن ومضاد للالتهاب', 'zinc supplement': 'مكمل زنك',
+  'food supplement': 'مكمل غذائي', 'vitamin k': 'فيتامين ك', 'osmotic diuretic': 'مدر بول أسموزي',
+  'immune enhancer': 'داعم للمناعة', 'sore throat': 'التهاب الحلق', 'moisturizing cream': 'كريم مرطب',
+  'moisturizing topical': 'مرطب للبشرة', antiarrhythmias: 'علاج اضطراب ضربات القلب',
+  'vitamin d3': 'فيتامين د3', 'whitening cream': 'كريم تفتيح', antihypoglycemic: 'خافض لسكر الدم',
+  jaundice: 'صفراء', antihypertensives: 'خافض لضغط الدم', 'folic acid supplement': 'مكمل حمض الفوليك',
+  calcium: 'كالسيوم', 'baby care': 'عناية بالطفل', 'prostate support': 'داعم للبروستاتا',
+  sunblock: 'واقي شمس', 'uti infections': 'التهاب المسالك البولية', androgen: 'أندروجين',
+  scabicide: 'علاج الجرب', 'muscle relaxant': 'باسط للعضلات', 'skeletal muscle relaxant': 'باسط للعضلات الهيكلية',
+  'ulcerative colitis': 'التهاب القولون التقرحي', 'mouth spray': 'بخاخ فم',
+  'dietary supplements': 'مكمل غذائي', 'anti-inflammatory enzymes': 'إنزيمات مضادة للالتهاب',
+  antitubercular: 'علاج الدرن', 'contact lenses solution': 'محلول عدسات لاصقة',
+  'neuropathic pain': 'ألم الأعصاب', 'cough syrup': 'شراب كحة',
+  'antifungal with glucocorticoid': 'مضاد فطريات مع كورتيكوستيرويد',
+};
+const CATEGORY_SUB_AR = {
+  macrolide: 'ماكروليد', quinolone: 'كينولون', cephalosporin: 'سيفالوسبورين',
+  'third-generation': 'الجيل الثالث', 'proton pump inhibitor': 'مثبط مضخة البروتون',
+  antipsychotics: 'مضاد ذهان', antidepressants: 'مضاد اكتئاب', antiallergy: 'مضاد حساسية',
+};
+export function categoryLabelAr(cat) {
+  const raw = String(cat || '').trim();
+  if (!raw) return '';
+  if (/[\u0600-\u06FF]/.test(raw)) return raw;
+  const parts = raw.toLowerCase().split('.').map((part) => part.trim()).filter(Boolean);
+  const top = CATEGORY_AR[parts[0]];
+  if (!top) return '';
+  const sub = parts.slice(1).map((part) => CATEGORY_SUB_AR[part]).filter(Boolean);
+  return sub.length ? `${top} — ${sub.join(' — ')}` : top;
+}
+
 function shardKey(id) {
   const numeric = /^eg-(\d+)$/.exec(id);
   if (numeric) return String(Math.floor(Number(numeric[1]) / SHARD_SIZE));
@@ -326,7 +412,7 @@ export function medicineArticle(record, canonical) {
     ['الشكل الدوائي', record.fmAr || record.fm],
     ['طريقة الاستخدام', record.rtAr || record.rt],
     ['الشركة المصنعة', record.mf],
-    ['الفئة الدوائية', record.cat],
+    ['الفئة الدوائية', categoryLabelAr(record.cat)],
     ['الباركود', record.bc],
     [
       'السعر في مصر',
