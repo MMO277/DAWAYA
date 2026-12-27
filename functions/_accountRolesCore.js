@@ -1238,5 +1238,490 @@ async function handleAdmin(context, fetchFn = fetch) {
   }
 }
 
+/* ---------- pharmacy team («فريق العمل») ----------
+ * POST /api/pharmacy/team { action: 'list'|'lookup'|'assign'|'suspend'|'remove', ... }
+ *
+ * Owner-only self-service for one pharmacy's team. The pharmacy is
+ * derived server-side from the caller's own owner record — a
+ * client-supplied pharmacyId is only verified, never trusted.
+ * Contract role names map to the internal enum:
+ *   manager -> pharmacy_manager, pharmacist, employee, courier.
+ * Owner/admin/warehouse can never be granted here, the caller cannot
+ * modify themself, an existing owner/admin cannot be overwritten,
+ * suspended or removed, and a person holding an active role in
+ * another pharmacy cannot be taken over (409; platform admin handles
+ * transfers through /api/admin/account-roles). Writes reuse the same
+ * collections and atomic commit as admin assignment (roles +
+ * userRoles + staff binding + courier private entry + audit log), so
+ * no firestore.rules change is needed: clients never write these
+ * collections directly. Chat/Rx content is never read here.
+ */
+const TEAM_ROLE_TO_INTERNAL = {
+  manager: 'pharmacy_manager',
+  pharmacist: 'pharmacist',
+  employee: 'employee',
+  courier: 'courier',
+};
+const INTERNAL_TO_TEAM_ROLE = {
+  pharmacy_owner: 'owner',
+  pharmacy_manager: 'manager',
+  pharmacist: 'pharmacist',
+  employee: 'employee',
+  pharmacy_employee: 'employee',
+  courier: 'courier',
+  warehouse_owner: 'warehouse',
+  admin: 'admin',
+  super_admin: 'admin',
+  owner: 'admin',
+  customer: 'customer',
+};
+const TEAM_INTERNAL_ROLES = new Set([
+  'pharmacy_manager', 'pharmacist', 'employee', 'pharmacy_employee', 'courier',
+]);
+const TEAM_PROTECTED_ROLES = new Set([
+  'pharmacy_owner', 'admin', 'super_admin', 'owner',
+]);
+
+export function validatePharmacyTeamBody(body) {
+  if (!isMap(body)) throw err('INVALID_INPUT', 400, 'طلب غير صالح.');
+  const action = String(body.action || '');
+  // pharmacyId may be echoed by the client; it is verified against
+  // the server-derived pharmacy, never used to choose one.
+  const pharmacyId = body.pharmacyId === undefined
+    ? '' : cleanId(body.pharmacyId, 'معرّف الصيدلية');
+  if (action === 'list') {
+    strictBody(body, ['action', 'pharmacyId']);
+    return { action, pharmacyId };
+  }
+  if (action === 'lookup') {
+    strictBody(body, ['action', 'code', 'pharmacyId']);
+    const code = normalizeAccountCode(body.code);
+    if (!code) throw err('CODE_INVALID', 400, 'اكتب كود دوايا بصيغة DW-ABCDE-FGHJK.');
+    return { action, code, pharmacyId };
+  }
+  if (action === 'assign') {
+    strictBody(body, ['action', 'code', 'role', 'pharmacyId']);
+    const code = normalizeAccountCode(body.code);
+    if (!code) throw err('CODE_INVALID', 400, 'اكتب كود دوايا بصيغة DW-ABCDE-FGHJK.');
+    const role = String(body.role || '').trim();
+    if (!Object.hasOwn(TEAM_ROLE_TO_INTERNAL, role))
+      throw err('ROLE_INVALID', 400, 'الدور ده مش متاح للتعيين من فريق العمل.');
+    return { action, code, role, pharmacyId };
+  }
+  if (action === 'suspend' || action === 'remove') {
+    strictBody(body, ['action', 'uid', 'pharmacyId']);
+    const uid = String(body.uid || '').trim();
+    if (!/^[A-Za-z0-9_-]{1,128}$/.test(uid))
+      throw err('INVALID_INPUT', 400, 'معرّف العضو غير صالح.');
+    return { action, uid, pharmacyId };
+  }
+  throw err('INVALID_INPUT', 400, 'إجراء غير صالح.');
+}
+
+async function requirePharmacyOwner(ctx) {
+  const denied = () => err('FORBIDDEN', 403,
+    'إدارة فريق العمل لصاحب الصيدلية بس.');
+  const roleRaw = await ctx.fsGet(`roles/${encodeURIComponent(ctx.claims.uid)}`);
+  const roleDoc = docData(roleRaw) || null;
+  // A suspended/revoked role document blocks every path, ownerUid
+  // fallback included (same contract as the order endpoints).
+  if (roleDoc?.active === false) throw denied();
+
+  let pharmacyId = '';
+  if (roleDoc?.role === 'pharmacy_owner' && roleDoc.pharmacyId)
+    pharmacyId = String(roleDoc.pharmacyId);
+
+  if (!pharmacyId && ctx.claims.emailVerified && ctx.claims.email) {
+    const staffRaw = await ctx.fsGet(
+      `commerceStaffRoles/${encodeURIComponent(ctx.claims.email)}`);
+    const staff = docData(staffRaw) || null;
+    const blockedByRoleDoc = roleDoc
+      && (PHARMACY_ROLES.has(String(roleDoc.role || ''))
+        || roleDoc.role === 'pharmacy_employee')
+      && roleDoc.pharmacyId
+      && String(roleDoc.pharmacyId) !== String(staff?.pharmacyId || '');
+    if (staff?.active !== false && staff?.role === 'pharmacy_owner'
+        && staff.pharmacyId && !blockedByRoleDoc
+        && (!staff.uid || String(staff.uid) === ctx.claims.uid))
+      pharmacyId = String(staff.pharmacyId);
+  }
+
+  if (!pharmacyId) {
+    // ownerUid on the pharmacy/partner record counts as ownership
+    // (same fallback as the order endpoints). Platform admin without
+    // an owned pharmacy is denied here; admin keeps its own path.
+    const [pharmacyDocs, partnerDocs] = await Promise.all([
+      ctx.fsQueryEquals('pharmacies', 'ownerUid', ctx.claims.uid, 20),
+      ctx.fsQueryEquals('partners', 'ownerUid', ctx.claims.uid, 20),
+    ]);
+    const ids = [...new Set(
+      [...pharmacyDocs, ...partnerDocs].map((d) => docId(d)).filter(Boolean))];
+    if (ids.length > 1)
+      throw err('MULTIPLE_PHARMACIES', 409,
+        'حسابك صاحب أكتر من صيدلية، وإدارة الفريق من هنا لصيدلية واحدة. كلم إدارة دوايا.');
+    if (ids.length === 1) pharmacyId = ids[0];
+  }
+
+  if (!pharmacyId) throw denied();
+  const found = await ctx.fsBatchGet([
+    `commercePharmacies/${encodeURIComponent(pharmacyId)}`,
+    `pharmacies/${encodeURIComponent(pharmacyId)}`,
+    `partners/${encodeURIComponent(pharmacyId)}`,
+  ]);
+  if (!found.size)
+    throw err('PHARMACY_NOT_FOUND', 404,
+      'الصيدلية المرتبطة بحسابك مش موجودة، كلم إدارة دوايا.');
+  const actorCode = await ensureAccountCode(ctx, ctx.claims.uid, {
+    email: ctx.claims.email,
+    displayName: ctx.claims.name,
+    photoURL: ctx.claims.picture,
+  });
+  return { pharmacyId, actorCode };
+}
+
+function bindingsOf(target) {
+  const bindings = [];
+  if (target.roleDoc?.role) bindings.push({
+    role: String(target.roleDoc.role),
+    pharmacyId: String(target.roleDoc.pharmacyId || ''),
+    warehouseId: String(target.roleDoc.warehouseId || ''),
+    active: target.roleDoc.active !== false,
+    source: 'roles',
+  });
+  if (target.staffDoc?.role) bindings.push({
+    role: String(target.staffDoc.role),
+    pharmacyId: String(target.staffDoc.pharmacyId || ''),
+    warehouseId: String(target.staffDoc.warehouseId || ''),
+    active: target.staffDoc.active !== false,
+    source: 'staff-binding',
+  });
+  return bindings;
+}
+
+// The binding that decides what this person currently is, for lookup
+// display and audit previousRole: protected first, then an active
+// pharmacy team role, then a suspended one, then anything else.
+function displayBinding(target) {
+  const bindings = bindingsOf(target);
+  const rank = (b) => {
+    if (TEAM_PROTECTED_ROLES.has(b.role) || b.role === 'warehouse_owner') return 0;
+    if (TEAM_INTERNAL_ROLES.has(b.role) && b.active) return 1;
+    if (TEAM_INTERNAL_ROLES.has(b.role)) return 2;
+    return 3;
+  };
+  const sorted = [...bindings].sort((a, b) => rank(a) - rank(b));
+  return sorted[0]
+    || { role: 'customer', pharmacyId: '', warehouseId: '', active: true };
+}
+
+async function loadAccountByUid(ctx, uid) {
+  const [profileRaw, roleRaw, code] = await Promise.all([
+    ctx.fsGet(`customerProfiles/${encodeURIComponent(uid)}`),
+    ctx.fsGet(`roles/${encodeURIComponent(uid)}`),
+    codeForUid(ctx, uid),
+  ]);
+  const profile = docData(profileRaw) || {};
+  const roleDoc = docData(roleRaw) || null;
+  const email = cleanEmail(profile.email || roleDoc?.email);
+  const staffRaw = email
+    ? await ctx.fsGet(`commerceStaffRoles/${encodeURIComponent(email)}`)
+    : null;
+  const staffDoc = docData(staffRaw) || null;
+  const name = cleanText(
+    profile.displayName || roleDoc?.displayName || staffDoc?.name, 120);
+  return {
+    uid, code, profile, profileRaw, roleDoc, roleRaw,
+    staffDoc, staffRaw, email, summary: { name },
+  };
+}
+
+async function teamList(ctx, owner) {
+  const [roleDocs, staffDocs] = await Promise.all([
+    ctx.fsQueryEquals('roles', 'pharmacyId', owner.pharmacyId, 500),
+    ctx.fsQueryEquals('commerceStaffRoles', 'pharmacyId', owner.pharmacyId, 500),
+  ]);
+  const byUid = new Map();
+  for (const raw of roleDocs) {
+    const uid = docId(raw);
+    const d = docData(raw) || {};
+    if (!uid || !(d.role === 'pharmacy_owner' || TEAM_INTERNAL_ROLES.has(String(d.role || ''))))
+      continue;
+    byUid.set(uid, { uid, roleDoc: d, staffDoc: null });
+  }
+  for (const raw of staffDocs) {
+    const d = docData(raw) || {};
+    const uid = String(d.uid || '');
+    // Legacy staff bindings without a uid cannot be acted on by uid;
+    // platform admin handles those through the legacy path.
+    if (!uid || !(d.role === 'pharmacy_owner' || TEAM_INTERNAL_ROLES.has(String(d.role || ''))))
+      continue;
+    const row = byUid.get(uid) || { uid, roleDoc: null, staffDoc: null };
+    row.staffDoc = d;
+    byUid.set(uid, row);
+  }
+  // A roles binding to a different pharmacy blocks the staff binding
+  // (same contract as firestore.rules / order endpoints): such a
+  // person is not a member of this team. Their roles doc was not in
+  // the pharmacyId query above, so check the staff-only rows.
+  const staffOnly = [...byUid.values()].filter((r) => !r.roleDoc);
+  if (staffOnly.length) {
+    const roleByPath = await ctx.fsBatchGet(
+      staffOnly.map((r) => `roles/${encodeURIComponent(r.uid)}`));
+    for (const row of staffOnly) {
+      const d = docData(roleByPath.get(`roles/${encodeURIComponent(row.uid)}`));
+      if (d) row.roleDoc = d;
+      if (d && (PHARMACY_ROLES.has(String(d.role || ''))
+          || d.role === 'pharmacy_employee')
+          && d.pharmacyId && String(d.pharmacyId) !== owner.pharmacyId)
+        byUid.delete(row.uid);
+    }
+  }
+
+  const rows = [...byUid.values()];
+  const [profileByPath, codeByPath] = await Promise.all([
+    ctx.fsBatchGet(rows.map((r) => `customerProfiles/${encodeURIComponent(r.uid)}`)),
+    ctx.fsBatchGet(rows.map((r) => `accountCodeByUid/${encodeURIComponent(r.uid)}`)),
+  ]);
+  const roleOrder = { owner: 0, manager: 1, pharmacist: 2, employee: 3, courier: 4 };
+  const members = rows.map((row) => {
+    const ownRole = row.roleDoc
+      && String(row.roleDoc.pharmacyId || '') === owner.pharmacyId
+      && (row.roleDoc.role === 'pharmacy_owner'
+        || TEAM_INTERNAL_ROLES.has(String(row.roleDoc.role || '')))
+      ? row.roleDoc : null;
+    const primary = ownRole || row.staffDoc;
+    const profile = docData(profileByPath.get(
+      `customerProfiles/${encodeURIComponent(row.uid)}`)) || {};
+    const code = normalizeAccountCode(docData(codeByPath.get(
+      `accountCodeByUid/${encodeURIComponent(row.uid)}`))?.code)
+      || normalizeAccountCode(row.roleDoc?.shortCode || row.staffDoc?.shortCode);
+    const suspended = primary.active === false || row.roleDoc?.active === false;
+    return {
+      uid: row.uid,
+      name: cleanText(
+        profile.displayName || row.roleDoc?.displayName || row.staffDoc?.name, 120),
+      code: code || '',
+      role: INTERNAL_TO_TEAM_ROLE[String(primary.role)] || 'employee',
+      status: suspended ? 'suspended' : 'active',
+    };
+  }).sort((a, b) =>
+    (roleOrder[a.role] ?? 9) - (roleOrder[b.role] ?? 9)
+    || a.name.localeCompare(b.name, 'ar'));
+  return { pharmacyId: owner.pharmacyId, members };
+}
+
+async function teamAssign(ctx, owner, input) {
+  const internalRole = TEAM_ROLE_TO_INTERNAL[input.role];
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const target = await loadAccountByCode(ctx, input.code);
+    if (target.uid === ctx.claims.uid)
+      throw err('SELF_ROLE_CHANGE', 403, 'ما تقدرش تغيّر دور حسابك بنفسك.');
+    const bindings = bindingsOf(target);
+    if (bindings.some((b) => TEAM_PROTECTED_ROLES.has(b.role)))
+      throw err('PROTECTED_ACCOUNT', 403,
+        'الحساب ده صاحب صيدلية أو إدارة، وما يتغيّرش من فريق العمل. كلم إدارة دوايا.');
+    if (bindings.some((b) => b.role === 'warehouse_owner'))
+      throw err('ROLE_CONFLICT', 409,
+        'الحساب ده مرتبط بمخزن، ونقله لفريق صيدليتك عن طريق إدارة دوايا.');
+    if (bindings.some((b) => TEAM_INTERNAL_ROLES.has(b.role) && b.active
+        && b.pharmacyId && b.pharmacyId !== owner.pharmacyId))
+      throw err('MEMBER_OF_OTHER_PHARMACY', 409,
+        'الشخص ده شغال بالفعل في صيدلية تانية، ونقله عن طريق إدارة دوايا.');
+
+    const now = Date.now();
+    const previous = displayBinding(target);
+    const roleFields = {
+      role: internalRole,
+      pharmacyId: owner.pharmacyId,
+      warehouseId: '',
+      email: target.email,
+      displayName: target.summary.name,
+      shortCode: target.code,
+      active: true,
+      assignmentSource: 'pharmacy-team-owner',
+      updatedAt: now,
+      updatedByCode: owner.actorCode,
+    };
+    const writes = [
+      writeUpdate(ctx, `roles/${encodeURIComponent(target.uid)}`,
+        roleFields, target.roleRaw),
+    ];
+    const userRoleRaw = await ctx.fsGet(`userRoles/${encodeURIComponent(target.uid)}`);
+    writes.push(writeUpdate(ctx, `userRoles/${encodeURIComponent(target.uid)}`,
+      roleFields, userRoleRaw));
+    if (target.email) {
+      writes.push(writeUpdate(ctx, `commerceStaffRoles/${target.email}`, {
+        id: `rb-${target.code.toLowerCase()}`,
+        name: target.summary.name,
+        email: target.email,
+        uid: target.uid,
+        shortCode: target.code,
+        role: internalRole,
+        pharmacyId: owner.pharmacyId,
+        warehouseId: '',
+        active: true,
+        updatedAt: now,
+        updatedByCode: owner.actorCode,
+      }, target.staffRaw));
+    }
+    const wasOwnCourier = bindings.some((b) => b.role === 'courier'
+      && b.pharmacyId === owner.pharmacyId);
+    if (internalRole === 'courier' || wasOwnCourier) {
+      const privateRaw = await ctx.fsGet(
+        `commercePharmacyPrivate/${encodeURIComponent(owner.pharmacyId)}`);
+      if (internalRole === 'courier' || privateRaw) {
+        writes.push(courierPrivateWrite(ctx, {
+          pharmacyId: owner.pharmacyId, privateRaw, target,
+          active: internalRole === 'courier', phone: '', area: '', now,
+        }));
+      }
+    }
+    writes.push(auditWrite(ctx, {
+      action: 'team-assign',
+      actorCode: owner.actorCode,
+      targetCode: target.code,
+      targetName: target.summary.name,
+      previousRole: previous.role,
+      newRole: internalRole,
+      pharmacyId: owner.pharmacyId,
+      warehouseId: '',
+    }));
+    if (await commitOrConflict(ctx, writes)) {
+      return {
+        member: {
+          uid: target.uid,
+          name: target.summary.name,
+          code: target.code,
+          role: input.role,
+          status: 'active',
+        },
+      };
+    }
+  }
+  throw err('CONFLICT', 409, 'الحساب اتغير أثناء التعيين، جرّب تاني.');
+}
+
+async function teamSuspendOrRemove(ctx, owner, input, remove) {
+  if (input.uid === ctx.claims.uid)
+    throw err('SELF_ROLE_CHANGE', 403, 'ما تقدرش تغيّر دور حسابك بنفسك.');
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const target = await loadAccountByUid(ctx, input.uid);
+    const bindings = bindingsOf(target);
+    const membership = bindings.filter((b) =>
+      b.pharmacyId === owner.pharmacyId
+      && (b.role === 'pharmacy_owner' || TEAM_INTERNAL_ROLES.has(b.role)));
+    // Not a member of the caller's pharmacy: same answer whether the
+    // person belongs to another pharmacy or to none.
+    if (!membership.length)
+      throw err('MEMBER_NOT_FOUND', 404, 'العضو ده مش في فريق صيدليتك.');
+    if (bindings.some((b) => TEAM_PROTECTED_ROLES.has(b.role)))
+      throw err('PROTECTED_ACCOUNT', 403,
+        'الحساب ده صاحب صيدلية أو إدارة، وما يتغيّرش من فريق العمل. كلم إدارة دوايا.');
+    const memberBinding = membership.find((b) => TEAM_INTERNAL_ROLES.has(b.role));
+    if (!memberBinding)
+      throw err('MEMBER_NOT_FOUND', 404, 'العضو ده مش في فريق صيدليتك.');
+    if (!remove && membership.every((b) => !b.active)
+        && target.roleDoc?.active === false)
+      return { ok: true }; // already suspended; idempotent
+
+    const now = Date.now();
+    const roleFields = remove
+      ? {
+          role: 'customer', pharmacyId: '', warehouseId: '',
+          email: target.email, displayName: target.summary.name,
+          shortCode: target.code, active: true,
+          assignmentSource: 'pharmacy-team-remove',
+          updatedAt: now, updatedByCode: owner.actorCode,
+        }
+      : {
+          role: memberBinding.role, pharmacyId: owner.pharmacyId,
+          warehouseId: '', email: target.email,
+          displayName: target.summary.name, shortCode: target.code,
+          active: false, assignmentSource: 'pharmacy-team-suspend',
+          updatedAt: now, updatedByCode: owner.actorCode,
+        };
+    const writes = [
+      writeUpdate(ctx, `roles/${encodeURIComponent(target.uid)}`,
+        roleFields, target.roleRaw),
+    ];
+    const userRoleRaw = await ctx.fsGet(`userRoles/${encodeURIComponent(target.uid)}`);
+    writes.push(writeUpdate(ctx, `userRoles/${encodeURIComponent(target.uid)}`,
+      roleFields, userRoleRaw));
+    if (target.email && target.staffRaw) {
+      writes.push(writeUpdate(ctx, `commerceStaffRoles/${target.email}`, {
+        ...roleFields,
+        id: `rb-${String(target.code || target.uid).toLowerCase()}`,
+        name: target.summary.name,
+        uid: target.uid,
+        active: false,
+      }, target.staffRaw));
+    }
+    if (membership.some((b) => b.role === 'courier')) {
+      const privateRaw = await ctx.fsGet(
+        `commercePharmacyPrivate/${encodeURIComponent(owner.pharmacyId)}`);
+      if (privateRaw) {
+        writes.push(courierPrivateWrite(ctx, {
+          pharmacyId: owner.pharmacyId, privateRaw, target,
+          active: false, phone: '', area: '', now,
+        }));
+      }
+    }
+    writes.push(auditWrite(ctx, {
+      action: remove ? 'team-remove' : 'team-suspend',
+      actorCode: owner.actorCode,
+      targetCode: target.code,
+      targetName: target.summary.name,
+      previousRole: memberBinding.role,
+      newRole: remove ? 'customer' : memberBinding.role,
+      pharmacyId: owner.pharmacyId,
+      warehouseId: '',
+    }));
+    if (await commitOrConflict(ctx, writes)) return { ok: true };
+  }
+  throw err('CONFLICT', 409, 'الحساب اتغير أثناء التعديل، جرّب تاني.');
+}
+
+async function handleTeam(context, fetchFn = fetch) {
+  const headers = cors(context.request, context.env || {});
+  let revokedP = null;
+  try {
+    const ctx = await authedContext(context, fetchFn, 'pharmacy-team', 60);
+    revokedP = ctx.revokedP;
+    const input = validatePharmacyTeamBody(ctx.body);
+    if (input.action === 'lookup')
+      enforceRateLimit(`pharmacy-team-lookup:${ctx.claims.uid}`, 20);
+    const owner = await requirePharmacyOwner(ctx);
+    if (input.pharmacyId && input.pharmacyId !== owner.pharmacyId)
+      throw err('FORBIDDEN', 403, 'إدارة فريق العمل لصيدليتك انت بس.');
+    let result;
+    if (input.action === 'list') result = await teamList(ctx, owner);
+    else if (input.action === 'lookup') {
+      const target = await loadAccountByCode(ctx, input.code);
+      const binding = displayBinding(target);
+      result = {
+        person: {
+          name: target.summary.name,
+          code: target.code,
+          currentRole: INTERNAL_TO_TEAM_ROLE[binding.role] || 'customer',
+          currentPharmacyId: binding.pharmacyId || '',
+        },
+      };
+    } else if (input.action === 'assign') result = await teamAssign(ctx, owner, input);
+    else result = await teamSuspendOrRemove(ctx, owner, input, input.action === 'remove');
+    await ctx.revokedP;
+    return reply({ ok: true, ...result }, 200, headers);
+  } catch (e) {
+    if (revokedP) { try { await revokedP; } catch (revErr) { e = revErr; } }
+    if (e instanceof OrderFlowError || (e?.code && e?.status && e?.message))
+      return reply({ ok: false, error: e.message, code: e.code }, e.status, headers);
+    return reply({
+      ok: false,
+      error: 'خدمة فريق العمل مش متاحة دلوقتي.',
+      code: 'TEAM_UNAVAILABLE',
+    }, 503, headers);
+  }
+}
+
 export const handleOwnAccountCode = handleOwnCode;
 export const handleAdminAccountRoles = handleAdmin;
+export const handlePharmacyTeam = handleTeam;
