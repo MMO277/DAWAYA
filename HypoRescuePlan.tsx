@@ -20,18 +20,18 @@ export default function HypoRescuePlan() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #1A2E4C 55%, #dc2626 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 55%, #dc2626 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  border: '1.5px solid #CFD29D',
- boxShadow: '0 12px 34px rgba(13, 31, 56, 0.4)',
+ boxShadow: '0 12px 34px rgba(58, 33, 19, 0.4)',
  }}
  >
  <div className="head"style={{ marginBottom: '8px'}}>
  <div>
  <span
  className="badge"
- style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px'}}
+ style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800, marginBottom: '6px'}}
  >
  {tr(lang, 'خطة طوارئ وإنقاذ لمرضى السكري في مصر', 'Emergency Hypoglycemia Rescue Protocol')}
  </span>
@@ -44,7 +44,7 @@ export default function HypoRescuePlan() {
  </a>
  </div>
 
- <p className="small"style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px'}}>
+ <p className="small"style={{ color: '#F9E4D8', maxWidth: '78ch', margin: '4px 0 14px'}}>
  {tr(
  lang,
  'إنقاذ حياة فوري لمنع غيبوبة السكر: هبوط السكر (أقل من 70 مجم/دل) أخطر من ارتفاعه وقد يودي بالحياة في دقائق؛ تعلم قاعدة الـ 15 الذهبية والتصرف الصحيح في حال فقدان الوعي.',
@@ -69,7 +69,7 @@ export default function HypoRescuePlan() {
  <button
  type="button"
  className={`btn small ${isConscious ? '': 'ghost'}`}
- style={isConscious ? { background: '#138866', color: '#fff'} : { color: '#fff', borderColor: '#fff'}}
+ style={isConscious ? { background: '#84301A', color: '#fff'} : { color: '#fff', borderColor: '#fff'}}
  onClick={() => setIsConscious(true)}
  >
  {isAr ? 'المريض واعي ويتحدث': 'Conscious'}
@@ -100,8 +100,8 @@ export default function HypoRescuePlan() {
  </p>
  </div>
 
- <div style={{ padding: '14px', borderRadius: '12px', background: 'rgba(2, 132, 199, 0.08)', border: '1px solid rgba(2, 132, 199, 0.25)'}}>
- <b style={{ color: '#0369a1', fontSize: '1rem'}}> الخطوة 2: انتظر 15 دقيقة وأعد القياس</b>
+ <div style={{ padding: '14px', borderRadius: '12px', background: 'rgba(132, 48, 26, 0.08)', border: '1px solid rgba(132, 48, 26, 0.25)'}}>
+ <b style={{ color: '#84301A', fontSize: '1rem'}}> الخطوة 2: انتظر 15 دقيقة وأعد القياس</b>
  <p className="small"style={{ margin: '4px 0 0'}}>
  {isAr
  ? 'استرح تماماً بدون أي حركة لمدة 15 دقيقة ثم قس السكر بالجهاز. إذا كان لا يزال أقل من 70 مجم/دل، كرر الخطوة 1 بتناول 15 جرام سكر أخرى.'

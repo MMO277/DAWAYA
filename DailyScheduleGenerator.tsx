@@ -34,7 +34,7 @@ export interface ScheduleMedRow {
   color: string;
 }
 
-const ROW_COLORS = ['#0a6b4e', '#15803d', '#4f46e5', '#d97706', '#be123c'];
+const ROW_COLORS = ['#5C3420', '#15803d', '#B84A26', '#d97706', '#be123c'];
 
 const MEAL_RULE_LABELS: Record<MealInstructionKey, Bi> = {
   after_meal: {
@@ -449,12 +449,12 @@ export default function DailyScheduleGenerator() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#FBF3E9';
     ctx.fillRect(0, 0, width, height);
 
     const grad = ctx.createLinearGradient(0, 0, width, headerHeight);
-    grad.addColorStop(0, '#101E36');
-    grad.addColorStop(1, '#0a6b4e');
+    grad.addColorStop(0, '#3A2113');
+    grad.addColorStop(1, '#5C3420');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, headerHeight);
 
@@ -468,7 +468,7 @@ export default function DailyScheduleGenerator() {
       : `Daily Medication Schedule (DAWAYA)${patientName.trim() ? `— ${patientName.trim()}`: ''}`;
     ctx.fillText(titleStr, width / 2, 68);
 
-    ctx.fillStyle = '#cffafe';
+    ctx.fillStyle = '#F9E4D8';
     ctx.font = '20px system-ui, -apple-system, sans-serif';
     const subStr = isAr
       ? 'التزم بالمواعيد المحددة بالساعة وإرشادات الطعام لضمان أقصى استفادة علاجية وأمان دوائي'
@@ -480,7 +480,7 @@ export default function DailyScheduleGenerator() {
       const cardH = rowHeight - 22;
 
       ctx.fillStyle = '#ffffff';
-      ctx.strokeStyle = '#cbd5e1';
+      ctx.strokeStyle = '#F3C6A5';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.roundRect(36, y, width - 72, cardH, 16);
@@ -499,7 +499,7 @@ export default function DailyScheduleGenerator() {
       ctx.textAlign = isAr ? 'right': 'left';
       const textX = isAr ? width - 70 : 68;
 
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = '#241610';
       ctx.font = 'bold 25px system-ui, -apple-system, sans-serif';
       const medHeading = isAr
         ? `${r.name}  (${r.doseText} — كل ${r.intervalHours} ساعة لمدة ${r.durationDays} أيام)`
@@ -513,13 +513,13 @@ export default function DailyScheduleGenerator() {
       ctx.font = 'bold 22px system-ui, -apple-system, sans-serif';
       ctx.fillText(`${isAr ? 'المواعيد:': 'Times:'}  ${hoursStr}`, textX, y + 80);
 
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = '#6B4E36';
       ctx.font = '19px system-ui, -apple-system, sans-serif';
       ctx.fillText(pick(MEAL_RULE_LABELS[r.mealRule], lang), textX, y + 112);
     });
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = '#241610';
     ctx.font = 'bold 19px system-ui, -apple-system, sans-serif';
     ctx.fillText(
       isAr
@@ -546,7 +546,7 @@ export default function DailyScheduleGenerator() {
       <section className="card no-print schedule-gen-hero">
         <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px'}}>
           <div>
-            <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700, marginBottom: '8px'}}>
+            <span className="badge"style={{ background: '#F9E4D8', color: '#84301A', fontWeight: 700, marginBottom: '8px'}}>
                {tr(lang, 'تنظيم مواعيد جميع الأدوية المزمنة واليومية (26,572+ دواء)', 'Printable & WhatsApp Daily Schedule Generator (26,572+ Drugs)')}
             </span>
             <h1 style={{ margin: '4px 0 8px'}}>
@@ -569,7 +569,7 @@ export default function DailyScheduleGenerator() {
               <button
                 type="button"
                 className="btn small"
-                style={{ background: '#0a6b4e', borderColor: '#0a6b4e', color: '#ffffff', fontWeight: 900 }}
+                style={{ background: '#5C3420', borderColor: '#5C3420', color: '#ffffff', fontWeight: 900 }}
                 onClick={handleImportProfileMedications}
               >
                  {isAr ? `استيراد أدويتي المسجلة (${savedMedsTotal})`: `Import My Meds (${savedMedsTotal})`}
@@ -658,7 +658,7 @@ export default function DailyScheduleGenerator() {
                     }}
                   >
                      {isAr ? it.a || it.n : it.n} {it.s ? `(${it.s})`: ''} —{' '}
-                    <span style={{ color: '#0f766e', fontWeight: 800 }}>
+                    <span style={{ color: '#5C3420', fontWeight: 800 }}>
                       {isAr ? `كل ${autoInterval} س`: `q${autoInterval}h`}
                     </span>
                   </button>
@@ -786,7 +786,7 @@ export default function DailyScheduleGenerator() {
             <button
               type="button"
               className="btn small"
-              style={{ background: '#0a6b4e', borderColor: '#0a6b4e', color: '#ffffff', fontWeight: 900 }}
+              style={{ background: '#5C3420', borderColor: '#5C3420', color: '#ffffff', fontWeight: 900 }}
               onClick={handleActivateRowsAsAlarms}
             >
                {tr(lang, 'حفظ وتفعيل في منبهات الموبايل', 'Activate as Phone Alarms')}
@@ -794,7 +794,7 @@ export default function DailyScheduleGenerator() {
             <button
               type="button"
               className="btn small"
-              style={{ background: '#0a6b4e'}}
+              style={{ background: '#5C3420'}}
               onClick={handleDownloadPngImage}
             >
                {tr(lang, 'تحميل الجدول كصورة (PNG)', 'Download Image (PNG)')}
@@ -802,7 +802,7 @@ export default function DailyScheduleGenerator() {
             <button
               type="button"
               className="btn small"
-              style={{ background: '#0a6b4e'}}
+              style={{ background: '#5C3420'}}
               onClick={handleShareWhatsApp}
             >
                {tr(lang, 'مشاركة عبر واتساب', 'Share on WhatsApp')}
@@ -817,7 +817,7 @@ export default function DailyScheduleGenerator() {
             <button
               type="button"
               className="btn small"
-              style={{ background: '#101E36'}}
+              style={{ background: '#3A2113'}}
               onClick={() => window.print()}
             >
                {tr(lang, 'طباعة الجدول (A4)', 'Print Schedule')}
@@ -912,7 +912,7 @@ export default function DailyScheduleGenerator() {
         <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '2px dashed var(--line)'}}>
           <div className="head"style={{ marginBottom: '10px'}}>
             <div>
-              <h3 style={{ margin: 0, color: '#0D1F38', fontSize: '1.15rem'}}>
+              <h3 style={{ margin: 0, color: '#3A2113', fontSize: '1.15rem'}}>
                  {tr(lang, 'ملصق الثلاجة المنزلي المقسم حسب فترات اليوم (لكبار السن والأسرة)', 'Family Fridge Daily Dose Poster (By Time of Day)')}
               </h3>
               <p className="small muted"style={{ margin: '2px 0 0'}}>
@@ -947,7 +947,7 @@ export default function DailyScheduleGenerator() {
                   }}
                 >
                   <div>
-                    <b style={{ color: '#0D1F38', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
+                    <b style={{ color: '#3A2113', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '6px'}}>
                       <Icon name={glyphName(period.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? period.labelAr : period.labelEn}
                     </b>
                     <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '6px'}}>

@@ -179,7 +179,7 @@ export function PartnerMedicationOrderModal({
  style={{
  position: 'fixed',
  inset: 0,
- background: 'rgba(15, 23, 42, 0.76)',
+ background: 'rgba(36, 22, 16, 0.76)',
  display: 'flex',
  alignItems: 'center',
  justifyContent: 'center',
@@ -236,7 +236,7 @@ export function PartnerMedicationOrderModal({
  target="_blank"
  rel="noopener noreferrer"
  className="btn"
- style={{ background: '#0d9488'}}
+ style={{ background: '#84301A'}}
  >
  {isAr ?'المتابعة لبوابة الصيدلية الخارجية المعتمدة ↗':'Proceed to Partner Checkout ↗'}
  </a>
@@ -381,7 +381,7 @@ export function PartnerMedicationOrderModal({
  </div>
 
  {/* Prescription Compliance Box */}
- <div className="subcard stack"style={{ borderColor: '#0284c7'}}>
+ <div className="subcard stack"style={{ borderColor: '#84301A'}}>
  <b> {isAr ?'بيانات الوصفة الطبية (الروشتة) — إجباري لجميع الأدوية والروشتات:':'Prescription Verification (Mandatory for Antibiotics):'}</b>
  <div
  style={{
@@ -399,7 +399,7 @@ export function PartnerMedicationOrderModal({
  className="input"
  value={prescriptionRef}
  onChange={(e) => setPrescriptionRef(e.target.value)}
- placeholder={isAr ? 'مثال: روشتة عيادة بتاريخ اليوم': 'e.g. Clinic Rx #104'}
+ placeholder={isAr ? 'مثال: روشتة عيادة بتاريخ اليوم': 'e.g. Clinic Rx #3A2113'}
  />
  </div>
  <div>
@@ -440,7 +440,7 @@ export function PartnerMedicationOrderModal({
  <button type="button"className="btn ghost"onClick={onClose}>
  {isAr ? 'إلغاء': 'Cancel'}
  </button>
- <button type="submit"className="btn"disabled={submitting} style={{ background: '#0d9488'}}>
+ <button type="submit"className="btn"disabled={submitting} style={{ background: '#84301A'}}>
  {submitting
  ? isAr
  ? 'جارٍ الإرسال...'
@@ -581,8 +581,8 @@ export default function FindMedicationPanel({
  <section
  className="card highlight-card stack"
  style={{
- borderTop: '4px solid #0d9488',
- background: 'linear-gradient(180deg, rgba(13, 148, 136, 0.05) 0%, var(--card-bg, #fff) 100%)',
+ borderTop: '4px solid #84301A',
+ background: 'linear-gradient(180deg, rgba(132, 48, 26, 0.05) 0%, var(--card-bg, #fff) 100%)',
  gap: '14px',
  }}
  >
@@ -591,7 +591,7 @@ export default function FindMedicationPanel({
  <div>
  <span
  className="badge"
- style={{ background: '#ccfbf1', color: '#0f766e', fontWeight: 800, marginBottom: '6px'}}
+ style={{ background: '#F9E4D8', color: '#5C3420', fontWeight: 800, marginBottom: '6px'}}
  >
  {tr(lang,'اعثر على دوائك في الصيدليات المعتمدة','Find This Medication at Participating Pharmacies')}
  </span>
@@ -651,7 +651,7 @@ export default function FindMedicationPanel({
  </div>
  <div>
  <b>3⃣ {isAr ?'التركيز الدقيق:':'Strength:'} </b>
- <span dir="ltr"style={{ fontWeight: 700, color: '#0369a1'}}>
+ <span dir="ltr"style={{ fontWeight: 700, color: '#84301A'}}>
  {selectedProduct.strength}
  </span>
  </div>
@@ -821,7 +821,7 @@ export default function FindMedicationPanel({
  borderTop:
  evalResult.stockStatus === 'in_stock_verified'
  ? '3px solid #16a34a'
- : '3px solid #0d9488',
+ : '3px solid #84301A',
  justifyContent: 'space-between',
  gap: '10px',
  }}
@@ -925,7 +925,7 @@ export default function FindMedicationPanel({
  <a
  href={`tel:${(partner.hotline || partner.phone).replace(/\s+/g, '')}`}
  className="btn small"
- style={{ flex: '1 1 135px', textAlign: 'center', background: '#0D1F38', borderColor: '#0D1F38', color: '#CFD29D', fontWeight: 900 }}
+ style={{ flex: '1 1 135px', textAlign: 'center', background: '#3A2113', borderColor: '#3A2113', color: '#CFD29D', fontWeight: 900 }}
  >
  {isAr ? `اتصل الآن (${partner.hotline || partner.phone})`: `Call (${partner.hotline || partner.phone})`}
  </a>
@@ -969,8 +969,8 @@ export default function FindMedicationPanel({
  <div
  className="subcard small"
  style={{
- background: 'rgba(2, 132, 199, 0.06)',
- borderColor: 'rgba(2, 132, 199, 0.3)',
+ background: 'rgba(132, 48, 26, 0.06)',
+ borderColor: 'rgba(132, 48, 26, 0.3)',
  display: 'flex',
  flexWrap: 'wrap',
  justifyContent: 'space-between',

@@ -406,7 +406,7 @@ export default function CorporatePartnerStatementPanel({
           </tr>`
             )
             .join('')
-        : '<tr><td colspan="6"style="text-align:center;color:#64748B;">لا توجد حركة مبيعات مسجلة خلال هذه الفترة</td></tr>';
+        : '<tr><td colspan="6"style="text-align:center;color:#7A5C44;">لا توجد حركة مبيعات مسجلة خلال هذه الفترة</td></tr>';
 
     const topCustRowsHtml =
       summary.topCustomers.length > 0
@@ -423,7 +423,7 @@ export default function CorporatePartnerStatementPanel({
           </tr>`
             )
             .join('')
-        : '<tr><td colspan="6"style="text-align:center;color:#64748B;">لا توجد فواتير عملاء مسجلة خلال هذه الفترة</td></tr>';
+        : '<tr><td colspan="6"style="text-align:center;color:#7A5C44;">لا توجد فواتير عملاء مسجلة خلال هذه الفترة</td></tr>';
 
     const printHtml = `<!DOCTYPE html>
 <html lang="ar"dir="rtl">
@@ -432,17 +432,17 @@ export default function CorporatePartnerStatementPanel({
   <title>كشف حساب ومبيعات شريك — ${escapeHtml(activeScopeTitle)}</title>
   <style>
     @page { size: A4 portrait; margin: 12mm 14mm; }
-    body { font-family: 'Cairo', 'Tajawal', 'Noto Sans Arabic', Arial, sans-serif; color: #111827; font-size: 10pt; line-height: 1.5; margin: 0; }
-    .top-bar { height: 5px; background: #0B2535; border-bottom: 2px solid #0F7659; margin-bottom: 12px; }
-    .head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px solid #0B2535; padding-bottom: 10px; margin-bottom: 12px; }
-    .meta { border: 1px solid #CBD5E1; background: #F8FAFC; padding: 7px 12px; font-size: 9pt; min-width: 220px; }
+    body { font-family: 'Cairo', 'Tajawal', 'Noto Sans Arabic', Arial, sans-serif; color: #241610; font-size: 10pt; line-height: 1.5; margin: 0; }
+    .top-bar { height: 5px; background: #241610; border-bottom: 2px solid #5C3420; margin-bottom: 12px; }
+    .head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px solid #241610; padding-bottom: 10px; margin-bottom: 12px; }
+    .meta { border: 1px solid #F3C6A5; background: #FBF3E9; padding: 7px 12px; font-size: 9pt; min-width: 220px; }
     table { width: 100%; border-collapse: collapse; margin: 8px 0 14px 0; font-size: 9.2pt; }
-    th { background: #0B2535; color: #FFF; padding: 6px 9px; text-align: right; border: 1px solid #0B2535; }
-    td { padding: 6px 9px; border: 1px solid #CBD5E1; }
-    .net-row td { background: #ECFDF5; font-weight: 800; border-top: 2px solid #0B2535; border-bottom: 3px double #0B2535; }
-    .sec { font-size: 11pt; font-weight: 800; color: #0B2535; border-bottom: 1.5px solid #0B2535; padding-bottom: 4px; margin-top: 14px; }
-    .stamp { margin-top: 14px; border: 1px solid #CBD5E1; background: #F8FAFC; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 8.8pt; }
-    .stamp-box { border: 1.5px solid #0F7659; background: #FFF; padding: 6px 14px; text-align: center; font-weight: 800; color: #0B2535; }
+    th { background: #241610; color: #FFF; padding: 6px 9px; text-align: right; border: 1px solid #241610; }
+    td { padding: 6px 9px; border: 1px solid #F3C6A5; }
+    .net-row td { background: #FBF3E9; font-weight: 800; border-top: 2px solid #241610; border-bottom: 3px double #241610; }
+    .sec { font-size: 11pt; font-weight: 800; color: #241610; border-bottom: 1.5px solid #241610; padding-bottom: 4px; margin-top: 14px; }
+    .stamp { margin-top: 14px; border: 1px solid #F3C6A5; background: #FBF3E9; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 8.8pt; }
+    .stamp-box { border: 1.5px solid #5C3420; background: #FFF; padding: 6px 14px; text-align: center; font-weight: 800; color: #241610; }
     .page-break { page-break-before: always; }
   </style>
 </head>
@@ -450,8 +450,8 @@ export default function CorporatePartnerStatementPanel({
   <div class="top-bar"></div>
   <div class="head">
     <div>
-      <div style="font-size:15pt;font-weight:800;color:#0B2535;">منصة دوايا للرعاية الصحية | DAWAYA</div>
-      <div style="font-size:9.2pt;color:#475569;">إدارة حسابات الشركاء والتسويات المالية</div>
+      <div style="font-size:15pt;font-weight:800;color:#241610;">منصة دوايا للرعاية الصحية | DAWAYA</div>
+      <div style="font-size:9.2pt;color:#6B4E36;">إدارة حسابات الشركاء والتسويات المالية</div>
       <div style="font-size:12pt;font-weight:800;margin-top:6px;">كشف حساب ومبيعات شريك — ${escapeHtml(activeScopeTitle)}</div>
     </div>
     <div class="meta">
@@ -469,7 +469,7 @@ export default function CorporatePartnerStatementPanel({
     <tbody>
       <tr><td>إجمالي قيمة الطلبات المسلمة خلال الفترة</td><td>${summary.totalOrderCount} طلب</td><td style="text-align:left;">${summary.grossTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td></tr>
       <tr><td>يُخصم: قيمة المرتجعات والاستردادات المعتمدة</td><td style="color:#B91C1C;font-weight:700;">(${summary.returnCount} مرتجع)</td><td style="text-align:left;color:#B91C1C;font-weight:700;">(${summary.returnedTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })})</td></tr>
-      <tr class="net-row"><td>صافي المبيعات الفعلية المحققة عبر منصة دوايا</td><td>${summary.netOrderCount} طلب صافي</td><td style="text-align:left;color:#0F7659;">${summary.netTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })} ج.م</td></tr>
+      <tr class="net-row"><td>صافي المبيعات الفعلية المحققة عبر منصة دوايا</td><td>${summary.netOrderCount} طلب صافي</td><td style="text-align:left;color:#5C3420;">${summary.netTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })} ج.م</td></tr>
     </tbody>
   </table>
 
@@ -493,7 +493,7 @@ export default function CorporatePartnerStatementPanel({
 
   <div class="stamp">
     <div><strong>ملاحظة محاسبية:</strong> يصدر هذا الكشف آلياً عن النظام المحاسبي لمنصة دوايا، وتُستبعد منه جميع الطلبات والأصناف المرتجعة تلقائياً.</div>
-    <div class="stamp-box">كشف إلكتروني معتمد<br/><span style="color:#0F7659;font-size:8.5pt;">منصة دوايا | DAWAYA</span></div>
+    <div class="stamp-box">كشف إلكتروني معتمد<br/><span style="color:#5C3420;font-size:8.5pt;">منصة دوايا | DAWAYA</span></div>
   </div>
 </body>
 </html>`;
@@ -511,9 +511,9 @@ export default function CorporatePartnerStatementPanel({
 
   if (!canViewFinancialStatement) {
     return (
-      <section className="card"style={{ padding: '24px', borderRadius: '14px', border: '1px solid #CBD5E1', background: '#F8FAFC'}}>
-        <h3 style={{ margin: '0 0 8px 0', color: '#0B2535'}}>كشف الحساب المالي مخصص لصاحب الصيدلية فقط</h3>
-        <p style={{ margin: 0, color: '#475569', fontSize: '0.92rem'}}>
+      <section className="card"style={{ padding: '24px', borderRadius: '14px', border: '1px solid #F3C6A5', background: '#FBF3E9'}}>
+        <h3 style={{ margin: '0 0 8px 0', color: '#241610'}}>كشف الحساب المالي مخصص لصاحب الصيدلية فقط</h3>
+        <p style={{ margin: 0, color: '#6B4E36', fontSize: '0.92rem'}}>
           حفاظاً على سرية البيانات المالية، يقتصر الاطلاع على كشوفات الحساب والمبيعات على صاحب الصيدلية أو المدير العام للسلسلة فقط.
         </p>
       </section>
@@ -526,23 +526,23 @@ export default function CorporatePartnerStatementPanel({
       style={{
         padding: '20px',
         borderRadius: '12px',
-        border: '1px solid #CBD5E1',
-        borderTop: '5px solid #0B2535',
+        border: '1px solid #F3C6A5',
+        borderTop: '5px solid #241610',
         background: '#FFFFFF',
         display: 'grid',
         gap: '16px',
       }}
     >
       {/* Top Corporate Header & Print Action */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', borderBottom: '1.5px solid #0B2535', paddingBottom: '12px'}}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', borderBottom: '1.5px solid #241610', paddingBottom: '12px'}}>
         <div>
-          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0F7659'}}>
+          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#5C3420'}}>
             منصة دوايا للرعاية الصحية • إدارة حسابات الشركاء والتسويات المالية
           </div>
-          <h2 style={{ margin: '2px 0 4px 0', fontSize: '1.3rem', fontWeight: 800, color: '#0B2535'}}>
+          <h2 style={{ margin: '2px 0 4px 0', fontSize: '1.3rem', fontWeight: 800, color: '#241610'}}>
             كشف حساب ومبيعات شريك
           </h2>
-          <div style={{ fontSize: '0.9rem', color: '#475569'}}>
+          <div style={{ fontSize: '0.9rem', color: '#6B4E36'}}>
             {activeScopeTitle} • {cityLabel} • رقم الكشف: <strong dir="ltr">{statementCode}</strong>
           </div>
         </div>
@@ -551,7 +551,7 @@ export default function CorporatePartnerStatementPanel({
           type="button"
           onClick={handlePrintCorporatePdf}
           style={{
-            background: '#0B2535',
+            background: '#241610',
             color: '#FFFFFF',
             border: 'none',
             borderRadius: '8px',
@@ -574,7 +574,7 @@ export default function CorporatePartnerStatementPanel({
       </div>
 
       {/* Period Cadence Selector + Multi-Branch Chain Filter */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'flex-end', background: '#F8FAFC', padding: '12px', borderRadius: '8px', border: '1px solid #E2E8F0'}}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'flex-end', background: '#FBF3E9', padding: '12px', borderRadius: '8px', border: '1px solid #F9E4D8'}}>
         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap'}}>
           {(
             [
@@ -594,9 +594,9 @@ export default function CorporatePartnerStatementPanel({
                 fontSize: '0.84rem',
                 fontWeight: 700,
                 cursor: 'pointer',
-                border: cadence === c.id ? '1.5px solid #0B2535': '1px solid #CBD5E1',
-                background: cadence === c.id ? '#0B2535': '#FFFFFF',
-                color: cadence === c.id ? '#FFFFFF': '#334155',
+                border: cadence === c.id ? '1.5px solid #241610': '1px solid #F3C6A5',
+                background: cadence === c.id ? '#241610': '#FFFFFF',
+                color: cadence === c.id ? '#FFFFFF': '#5C3420',
               }}
             >
               {c.label}
@@ -675,55 +675,55 @@ export default function CorporatePartnerStatementPanel({
       </div>
 
       {statusBanner && (
-        <div style={{ background: '#ECFDF5', border: '1px solid #10B981', color: '#065F46', padding: '10px 14px', borderRadius: '8px', fontSize: '0.88rem', fontWeight: 700, display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+        <div style={{ background: '#FBF3E9', border: '1px solid #84301A', color: '#3A2113', padding: '10px 14px', borderRadius: '8px', fontSize: '0.88rem', fontWeight: 700, display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
           <span>{statusBanner}</span>
-          <button type="button"onClick={() => setStatusBanner('')} style={{ background: 'transparent', border: 'none', color: '#065F46', fontWeight: 800, cursor: 'pointer'}}>إغلاق</button>
+          <button type="button"onClick={() => setStatusBanner('')} style={{ background: 'transparent', border: 'none', color: '#3A2113', fontWeight: 800, cursor: 'pointer'}}>إغلاق</button>
         </div>
       )}
 
       {/* 1. Financial Reconciliation Ledger (Gross - Returns = Net) */}
       <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: '1.5px solid #0B2535', paddingBottom: '4px', marginBottom: '8px'}}>
-          <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 800, color: '#0B2535'}}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: '1.5px solid #241610', paddingBottom: '4px', marginBottom: '8px'}}>
+          <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 800, color: '#241610'}}>
             أولاً: ملخص التسوية المالية وصافي المبيعات ({periodLabel})
           </h3>
-          <span style={{ fontSize: '0.8rem', color: '#64748B'}}>تُخصم المرتجعات تلقائياً قبل احتساب الصافي</span>
+          <span style={{ fontSize: '0.8rem', color: '#7A5C44'}}>تُخصم المرتجعات تلقائياً قبل احتساب الصافي</span>
         </div>
 
         <div style={{ overflowX: 'auto'}}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem'}}>
             <thead>
-              <tr style={{ background: '#0B2535', color: '#FFFFFF'}}>
-                <th style={{ padding: '8px 10px', textAlign: 'right', border: '1px solid #0B2535'}}>البيان</th>
-                <th style={{ padding: '8px 10px', textAlign: 'right', border: '1px solid #0B2535'}}>العدد</th>
-                <th style={{ padding: '8px 10px', textAlign: 'left', border: '1px solid #0B2535'}}>القيمة (ج.م)</th>
+              <tr style={{ background: '#241610', color: '#FFFFFF'}}>
+                <th style={{ padding: '8px 10px', textAlign: 'right', border: '1px solid #241610'}}>البيان</th>
+                <th style={{ padding: '8px 10px', textAlign: 'right', border: '1px solid #241610'}}>العدد</th>
+                <th style={{ padding: '8px 10px', textAlign: 'left', border: '1px solid #241610'}}>القيمة (ج.م)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td style={{ padding: '8px 10px', border: '1px solid #CBD5E1'}}>إجمالي قيمة الطلبات المسلمة خلال الفترة</td>
-                <td style={{ padding: '8px 10px', border: '1px solid #CBD5E1'}}>{summary.totalOrderCount} طلب</td>
-                <td style={{ padding: '8px 10px', border: '1px solid #CBD5E1', textAlign: 'left', fontWeight: 700 }}>
+                <td style={{ padding: '8px 10px', border: '1px solid #F3C6A5'}}>إجمالي قيمة الطلبات المسلمة خلال الفترة</td>
+                <td style={{ padding: '8px 10px', border: '1px solid #F3C6A5'}}>{summary.totalOrderCount} طلب</td>
+                <td style={{ padding: '8px 10px', border: '1px solid #F3C6A5', textAlign: 'left', fontWeight: 700 }}>
                   {summary.grossTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </td>
               </tr>
               <tr style={{ background: '#FFF5F5'}}>
-                <td style={{ padding: '8px 10px', border: '1px solid #CBD5E1'}}>يُخصم: قيمة المرتجعات والاستردادات المعتمدة</td>
-                <td style={{ padding: '8px 10px', border: '1px solid #CBD5E1', color: '#B91C1C', fontWeight: 700 }}>
+                <td style={{ padding: '8px 10px', border: '1px solid #F3C6A5'}}>يُخصم: قيمة المرتجعات والاستردادات المعتمدة</td>
+                <td style={{ padding: '8px 10px', border: '1px solid #F3C6A5', color: '#B91C1C', fontWeight: 700 }}>
                   ({summary.returnCount} مرتجع)
                 </td>
-                <td style={{ padding: '8px 10px', border: '1px solid #CBD5E1', textAlign: 'left', color: '#B91C1C', fontWeight: 700 }}>
+                <td style={{ padding: '8px 10px', border: '1px solid #F3C6A5', textAlign: 'left', color: '#B91C1C', fontWeight: 700 }}>
                   ({summary.returnedTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})
                 </td>
               </tr>
-              <tr style={{ background: '#ECFDF5', fontWeight: 800 }}>
-                <td style={{ padding: '9px 10px', border: '1px solid #0B2535', borderTop: '2px solid #0B2535', borderBottom: '3px double #0B2535', color: '#0B2535'}}>
+              <tr style={{ background: '#FBF3E9', fontWeight: 800 }}>
+                <td style={{ padding: '9px 10px', border: '1px solid #241610', borderTop: '2px solid #241610', borderBottom: '3px double #241610', color: '#241610'}}>
                   صافي المبيعات الفعلية المحققة عبر منصة دوايا
                 </td>
-                <td style={{ padding: '9px 10px', border: '1px solid #0B2535', borderTop: '2px solid #0B2535', borderBottom: '3px double #0B2535', color: '#0B2535'}}>
+                <td style={{ padding: '9px 10px', border: '1px solid #241610', borderTop: '2px solid #241610', borderBottom: '3px double #241610', color: '#241610'}}>
                   {summary.netOrderCount} طلب صافي
                 </td>
-                <td style={{ padding: '9px 10px', border: '1px solid #0B2535', borderTop: '2px solid #0B2535', borderBottom: '3px double #0B2535', textAlign: 'left', color: '#0F7659', fontSize: '1.05rem'}}>
+                <td style={{ padding: '9px 10px', border: '1px solid #241610', borderTop: '2px solid #241610', borderBottom: '3px double #241610', textAlign: 'left', color: '#5C3420', fontSize: '1.05rem'}}>
                   {summary.netTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م
                 </td>
               </tr>
@@ -731,20 +731,20 @@ export default function CorporatePartnerStatementPanel({
           </table>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', border: '1px solid #CBD5E1', background: '#F8FAFC', marginTop: '10px'}}>
-          <div style={{ padding: '8px 10px', textAlign: 'center', borderInlineEnd: '1px solid #CBD5E1'}}>
-            <div style={{ fontSize: '0.78rem', color: '#64748B'}}>متوسط قيمة الفاتورة</div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0B2535'}}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', border: '1px solid #F3C6A5', background: '#FBF3E9', marginTop: '10px'}}>
+          <div style={{ padding: '8px 10px', textAlign: 'center', borderInlineEnd: '1px solid #F3C6A5'}}>
+            <div style={{ fontSize: '0.78rem', color: '#7A5C44'}}>متوسط قيمة الفاتورة</div>
+            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#241610'}}>
               {summary.avgOrder.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م
             </div>
           </div>
-          <div style={{ padding: '8px 10px', textAlign: 'center', borderInlineEnd: '1px solid #CBD5E1'}}>
-            <div style={{ fontSize: '0.78rem', color: '#64748B'}}>إجمالي العملاء</div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0B2535'}}>{summary.uniqueCustomers} عميل</div>
+          <div style={{ padding: '8px 10px', textAlign: 'center', borderInlineEnd: '1px solid #F3C6A5'}}>
+            <div style={{ fontSize: '0.78rem', color: '#7A5C44'}}>إجمالي العملاء</div>
+            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#241610'}}>{summary.uniqueCustomers} عميل</div>
           </div>
           <div style={{ padding: '8px 10px', textAlign: 'center'}}>
-            <div style={{ fontSize: '0.78rem', color: '#64748B'}}>نسبة المرتجعات</div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: summary.returnRatePct > 10 ? '#B91C1C': '#0B2535'}}>
+            <div style={{ fontSize: '0.78rem', color: '#7A5C44'}}>نسبة المرتجعات</div>
+            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: summary.returnRatePct > 10 ? '#B91C1C': '#241610'}}>
               {summary.returnRatePct.toFixed(1)}%
             </div>
           </div>
@@ -753,41 +753,41 @@ export default function CorporatePartnerStatementPanel({
 
       {/* 2. Top Moving Items */}
       <div>
-        <div style={{ borderBottom: '1.5px solid #0B2535', paddingBottom: '4px', marginBottom: '8px'}}>
-          <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 800, color: '#0B2535'}}>
+        <div style={{ borderBottom: '1.5px solid #241610', paddingBottom: '4px', marginBottom: '8px'}}>
+          <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 800, color: '#241610'}}>
             ثانياً: بيان حركة الأصناف الأعلى مبيعاً (صافي بعد المرتجع)
           </h3>
         </div>
         <div style={{ overflowX: 'auto'}}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem'}}>
             <thead>
-              <tr style={{ background: '#0B2535', color: '#FFFFFF'}}>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>م</th>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>اسم الصنف</th>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>المباع</th>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>المرتجع</th>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>الصافي</th>
-                <th style={{ padding: '7px 8px', textAlign: 'left', border: '1px solid #0B2535'}}>صافي القيمة (ج.م)</th>
+              <tr style={{ background: '#241610', color: '#FFFFFF'}}>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #241610'}}>م</th>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #241610'}}>اسم الصنف</th>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #241610'}}>المباع</th>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #241610'}}>المرتجع</th>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #241610'}}>الصافي</th>
+                <th style={{ padding: '7px 8px', textAlign: 'left', border: '1px solid #241610'}}>صافي القيمة (ج.م)</th>
               </tr>
             </thead>
             <tbody>
               {summary.topItems.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ padding: '14px', textAlign: 'center', color: '#64748B', border: '1px solid #CBD5E1'}}>
+                  <td colSpan={6} style={{ padding: '14px', textAlign: 'center', color: '#7A5C44', border: '1px solid #F3C6A5'}}>
                     لا توجد مبيعات مسجلة خلال ({periodLabel}) حتى الآن.
                   </td>
                 </tr>
               ) : (
                 summary.topItems.map((it, idx) => (
-                  <tr key={`${escapeHtml(it.medName)}-${idx}`} style={{ background: idx % 2 === 1 ? '#F8FAFC': '#FFFFFF'}}>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1'}}>{idx + 1}</td>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', fontWeight: 700 }}>{it.medName}</td>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1'}}>{it.soldQty}</td>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', color: it.returnedQty > 0 ? '#B91C1C': '#64748B', fontWeight: 700 }}>
+                  <tr key={`${escapeHtml(it.medName)}-${idx}`} style={{ background: idx % 2 === 1 ? '#FBF3E9': '#FFFFFF'}}>
+                    <td style={{ padding: '7px 8px', border: '1px solid #F3C6A5'}}>{idx + 1}</td>
+                    <td style={{ padding: '7px 8px', border: '1px solid #F3C6A5', fontWeight: 700 }}>{it.medName}</td>
+                    <td style={{ padding: '7px 8px', border: '1px solid #F3C6A5'}}>{it.soldQty}</td>
+                    <td style={{ padding: '7px 8px', border: '1px solid #F3C6A5', color: it.returnedQty > 0 ? '#B91C1C': '#7A5C44', fontWeight: 700 }}>
                       {it.returnedQty > 0 ? `(${it.returnedQty})`: '0'}
                     </td>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', fontWeight: 800 }}>{it.netQty}</td>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', textAlign: 'left', fontWeight: 700 }}>
+                    <td style={{ padding: '7px 8px', border: '1px solid #F3C6A5', fontWeight: 800 }}>{it.netQty}</td>
+                    <td style={{ padding: '7px 8px', border: '1px solid #F3C6A5', textAlign: 'left', fontWeight: 700 }}>
                       {it.netValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </td>
                   </tr>
@@ -800,8 +800,8 @@ export default function CorporatePartnerStatementPanel({
 
       {/* 3. Top 10 Customers Statement + 1-Click Promo Code Dispatch */}
       <div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', borderBottom: '1.5px solid #0B2535', paddingBottom: '6px', marginBottom: '8px'}}>
-          <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 800, color: '#0B2535'}}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', borderBottom: '1.5px solid #241610', paddingBottom: '6px', marginBottom: '8px'}}>
+          <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 800, color: '#241610'}}>
             ثالثاً: كشف أكثر 10 عملاء شراءً (وإرسال أكواد الخصم)
           </h3>
           {summary.topCustomers.length > 0 && (
@@ -809,7 +809,7 @@ export default function CorporatePartnerStatementPanel({
               type="button"
               onClick={() => openPromoModal({ mode: 'all_top10', patientName: `أعلى ${summary.topCustomers.length} عملاء`})}
               style={{
-                background: '#0F7659',
+                background: '#5C3420',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: '6px',
@@ -827,35 +827,35 @@ export default function CorporatePartnerStatementPanel({
         <div style={{ overflowX: 'auto'}}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem'}}>
             <thead>
-              <tr style={{ background: '#0B2535', color: '#FFFFFF'}}>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>م</th>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>اسم العميل</th>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>الفواتير الصافية</th>
-                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #0B2535'}}>المرتجع</th>
-                <th style={{ padding: '7px 8px', textAlign: 'left', border: '1px solid #0B2535'}}>صافي المشتريات</th>
-                <th style={{ padding: '7px 8px', textAlign: 'center', border: '1px solid #0B2535'}}>كود خصم</th>
+              <tr style={{ background: '#241610', color: '#FFFFFF'}}>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #241610'}}>م</th>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #241610'}}>اسم العميل</th>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #241610'}}>الفواتير الصافية</th>
+                <th style={{ padding: '7px 8px', textAlign: 'right', border: '1px solid #241610'}}>المرتجع</th>
+                <th style={{ padding: '7px 8px', textAlign: 'left', border: '1px solid #241610'}}>صافي المشتريات</th>
+                <th style={{ padding: '7px 8px', textAlign: 'center', border: '1px solid #241610'}}>كود خصم</th>
               </tr>
             </thead>
             <tbody>
               {summary.topCustomers.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ padding: '14px', textAlign: 'center', color: '#64748B', border: '1px solid #CBD5E1'}}>
+                  <td colSpan={6} style={{ padding: '14px', textAlign: 'center', color: '#7A5C44', border: '1px solid #F3C6A5'}}>
                     ستظهر قائمة أكثر 10 عملاء شراءً تلقائياً بمجرد إتمام فواتير خلال هذه الفترة.
                   </td>
                 </tr>
               ) : (
                 summary.topCustomers.map((c, idx) => (
-                  <tr key={c.key} style={{ background: idx % 2 === 1 ? '#F8FAFC': '#FFFFFF'}}>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1'}}>{idx + 1}</td>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', fontWeight: 700 }}>{c.patientName}</td>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1'}}>{c.netOrders} فاتورة</td>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', color: c.returnCount > 0 ? '#B91C1C': '#64748B'}}>
+                  <tr key={c.key} style={{ background: idx % 2 === 1 ? '#FBF3E9': '#FFFFFF'}}>
+                    <td style={{ padding: '7px 8px', border: '1px solid #F3C6A5'}}>{idx + 1}</td>
+                    <td style={{ padding: '7px 8px', border: '1px solid #F3C6A5', fontWeight: 700 }}>{c.patientName}</td>
+                    <td style={{ padding: '7px 8px', border: '1px solid #F3C6A5'}}>{c.netOrders} فاتورة</td>
+                    <td style={{ padding: '7px 8px', border: '1px solid #F3C6A5', color: c.returnCount > 0 ? '#B91C1C': '#7A5C44'}}>
                       {c.returnCount > 0 ? `(${c.returnCount})`: '0'}
                     </td>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', textAlign: 'left', fontWeight: 800 }}>
+                    <td style={{ padding: '7px 8px', border: '1px solid #F3C6A5', textAlign: 'left', fontWeight: 800 }}>
                       {c.netSpend.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م
                     </td>
-                    <td style={{ padding: '7px 8px', border: '1px solid #CBD5E1', textAlign: 'center'}}>
+                    <td style={{ padding: '7px 8px', border: '1px solid #F3C6A5', textAlign: 'center'}}>
                       <button
                         type="button"
                         onClick={() =>
@@ -867,9 +867,9 @@ export default function CorporatePartnerStatementPanel({
                           })
                         }
                         style={{
-                          background: '#ECFDF5',
-                          color: '#065F46',
-                          border: '1px solid #10B981',
+                          background: '#FBF3E9',
+                          color: '#3A2113',
+                          border: '1px solid #84301A',
                           borderRadius: '6px',
                           padding: '4px 10px',
                           fontSize: '0.8rem',
@@ -889,10 +889,10 @@ export default function CorporatePartnerStatementPanel({
 
         {/* Inline Promo Dispatch Box */}
         {promoTarget && (
-          <div style={{ marginTop: '12px', padding: '14px', borderRadius: '10px', border: '1.5px solid #0F7659', background: '#F0FDF4', display: 'grid', gap: '10px'}}>
+          <div style={{ marginTop: '12px', padding: '14px', borderRadius: '10px', border: '1.5px solid #5C3420', background: '#F0FDF4', display: 'grid', gap: '10px'}}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-              <strong style={{ color: '#065F46'}}>إرسال كود خصم مباشر إلى: {promoTarget.patientName}</strong>
-              <button type="button"onClick={() => setPromoTarget(null)} style={{ background: 'transparent', border: 'none', color: '#475569', fontWeight: 700, cursor: 'pointer'}}>إلغاء</button>
+              <strong style={{ color: '#3A2113'}}>إرسال كود خصم مباشر إلى: {promoTarget.patientName}</strong>
+              <button type="button"onClick={() => setPromoTarget(null)} style={{ background: 'transparent', border: 'none', color: '#6B4E36', fontWeight: 700, cursor: 'pointer'}}>إلغاء</button>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '10px'}}>
               <div>
@@ -902,7 +902,7 @@ export default function CorporatePartnerStatementPanel({
                   dir="ltr"
                   value={promoCodeInput}
                   onChange={(e) => setPromoCodeInput(e.target.value)}
-                  style={{ width: '100%', padding: '7px 10px', borderRadius: '6px', border: '1px solid #CBD5E1', fontWeight: 700 }}
+                  style={{ width: '100%', padding: '7px 10px', borderRadius: '6px', border: '1px solid #F3C6A5', fontWeight: 700 }}
                 />
               </div>
               <div>
@@ -913,7 +913,7 @@ export default function CorporatePartnerStatementPanel({
                   max={50}
                   value={promoDiscountPct}
                   onChange={(e) => setPromoDiscountPct(Number(e.target.value))}
-                  style={{ width: '100%', padding: '7px 10px', borderRadius: '6px', border: '1px solid #CBD5E1', fontWeight: 700 }}
+                  style={{ width: '100%', padding: '7px 10px', borderRadius: '6px', border: '1px solid #F3C6A5', fontWeight: 700 }}
                 />
               </div>
             </div>
@@ -923,14 +923,14 @@ export default function CorporatePartnerStatementPanel({
                 type="text"
                 value={promoNote}
                 onChange={(e) => setPromoNote(e.target.value)}
-                style={{ width: '100%', padding: '7px 10px', borderRadius: '6px', border: '1px solid #CBD5E1'}}
+                style={{ width: '100%', padding: '7px 10px', borderRadius: '6px', border: '1px solid #F3C6A5'}}
               />
             </div>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
               <button
                 type="button"
                 onClick={handleDispatchPromoCode}
-                style={{ background: '#0F7659', color: '#FFFFFF', border: 'none', borderRadius: '7px', padding: '8px 16px', fontWeight: 800, cursor: 'pointer'}}
+                style={{ background: '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '7px', padding: '8px 16px', fontWeight: 800, cursor: 'pointer'}}
               >
                 تأكيد وإرسال داخل تطبيق دوايا
               </button>
@@ -941,7 +941,7 @@ export default function CorporatePartnerStatementPanel({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ background: '#FFFFFF', color: '#065F46', border: '1px solid #0F7659', borderRadius: '7px', padding: '8px 14px', fontWeight: 700, textDecoration: 'none', fontSize: '0.86rem'}}
+                  style={{ background: '#FFFFFF', color: '#3A2113', border: '1px solid #5C3420', borderRadius: '7px', padding: '8px 14px', fontWeight: 700, textDecoration: 'none', fontSize: '0.86rem'}}
                 >
                   فتح رسالة واتساب جاهزة
                 </a>

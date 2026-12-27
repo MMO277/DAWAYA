@@ -298,11 +298,11 @@ export default function AppUpdateManager() {
  maxWidth: '460px',
  marginInline: 'auto',
  zIndex: 10090,
- background: 'linear-gradient(90deg, #059669 0%, #0d9488 100%)',
+ background: 'linear-gradient(90deg, #84301A 0%, #84301A 100%)',
  color: '#fff',
  borderRadius: '16px',
  padding: '14px 18px',
- boxShadow: '0 16px 40px rgba(5, 150, 105, 0.45)',
+ boxShadow: '0 16px 40px rgba(132, 48, 26, 0.45)',
  display: 'flex',
  alignItems: 'center',
  justifyContent: 'space-between',
@@ -341,7 +341,7 @@ export default function AppUpdateManager() {
  position: 'fixed',
  inset: 0,
  zIndex: 1000010,
- background: 'rgba(6, 15, 28, 0.86)',
+ background: 'rgba(29, 18, 12, 0.86)',
  backdropFilter: 'blur(9px)',
  display: 'flex',
  alignItems: 'center',
@@ -358,15 +358,15 @@ export default function AppUpdateManager() {
  style={{
  width: '100%',
  maxWidth: '460px',
- background: 'linear-gradient(145deg, #0f172a 0%, #1e293b 100%)',
- color: '#f8fafc',
+ background: 'linear-gradient(145deg, #241610 0%, #3A2113 100%)',
+ color: '#FBF3E9',
  borderRadius: '24px',
  border: activeManifest.mandatory
  ? '2px solid #f59e0b'
- : '2px solid #14b8a6',
+ : '2px solid #A63D21',
  boxShadow: activeManifest.mandatory
  ? '0 24px 60px rgba(0,0,0,0.7), 0 0 35px rgba(245, 158, 11, 0.3)'
- : '0 24px 60px rgba(0,0,0,0.7), 0 0 35px rgba(20, 184, 166, 0.3)',
+ : '0 24px 60px rgba(0,0,0,0.7), 0 0 35px rgba(166, 61, 33, 0.3)',
  padding: '22px 20px',
  position: 'relative',
  }}
@@ -384,11 +384,11 @@ export default function AppUpdateManager() {
  style={{
  background: activeManifest.mandatory
  ? 'rgba(245, 158, 11, 0.2)'
- : 'rgba(20, 184, 166, 0.2)',
- color: activeManifest.mandatory ? '#fbbf24': '#5eead4',
+ : 'rgba(166, 61, 33, 0.2)',
+ color: activeManifest.mandatory ? '#fbbf24': '#D97B4F',
  border: activeManifest.mandatory
  ? '1px solid rgba(245, 158, 11, 0.5)'
- : '1px solid rgba(20, 184, 166, 0.5)',
+ : '1px solid rgba(166, 61, 33, 0.5)',
  borderRadius: '99px',
  padding: '4px 12px',
  fontSize: '0.78rem',
@@ -414,7 +414,7 @@ export default function AppUpdateManager() {
  onClick={handleDismissOptional}
  style={{
  background: 'rgba(255,255,255,0.08)',
- color: '#cbd5e1',
+ color: '#F3C6A5',
  border: '1px solid rgba(255,255,255,0.16)',
  borderRadius: '99px',
  padding: '4px 12px',
@@ -438,10 +438,10 @@ export default function AppUpdateManager() {
  margin: '0 auto 10px',
  background: activeManifest.mandatory
  ? 'rgba(245, 158, 11, 0.18)'
- : 'rgba(20, 184, 166, 0.18)',
+ : 'rgba(166, 61, 33, 0.18)',
  border: activeManifest.mandatory
  ? '2px solid #f59e0b'
- : '2px solid #14b8a6',
+ : '2px solid #A63D21',
  display: 'flex',
  alignItems: 'center',
  justifyContent: 'center',
@@ -453,7 +453,7 @@ export default function AppUpdateManager() {
  <h2 style={{ margin: '0 0 6px', fontSize: '1.22rem', fontWeight: 900, color: '#fff'}}>
  {isAr ? activeManifest.titleAr : activeManifest.titleEn}
  </h2>
- <p style={{ margin: 0, fontSize: '0.86rem', color: '#94a3b8', lineHeight: 1.5 }}>
+ <p style={{ margin: 0, fontSize: '0.86rem', color: '#A98A6D', lineHeight: 1.5 }}>
  {activeManifest.mandatory
  ? isAr
  ? 'هذا التحديث ضروري لضمان دقة الجرعات الدوائية وأمان استخدام التطبيق. يُرجى التحديث الآن للمتابعة.'
@@ -467,8 +467,8 @@ export default function AppUpdateManager() {
  {/* Release Notes List */}
  <div
  style={{
- background: 'rgba(15, 23, 42, 0.75)',
- border: '1px solid rgba(148, 163, 184, 0.2)',
+ background: 'rgba(36, 22, 16, 0.75)',
+ border: '1px solid rgba(169, 138, 109, 0.2)',
  borderRadius: '14px',
  padding: '12px 14px',
  marginBottom: '16px',
@@ -478,7 +478,7 @@ export default function AppUpdateManager() {
  style={{
  fontSize: '0.8rem',
  fontWeight: 800,
- color: '#38bdf8',
+ color: '#B84A26',
  marginBottom: '8px',
  }}
  >
@@ -489,7 +489,7 @@ export default function AppUpdateManager() {
  margin: 0,
  paddingInlineStart: '18px',
  fontSize: '0.84rem',
- color: '#e2e8f0',
+ color: '#F9E4D8',
  lineHeight: 1.65,
  }}
  >
@@ -510,7 +510,7 @@ export default function AppUpdateManager() {
  justifyContent: 'space-between',
  fontSize: '0.82rem',
  fontWeight: 800,
- color: '#5eead4',
+ color: '#D97B4F',
  marginBottom: '6px',
  }}
  >
@@ -520,17 +520,17 @@ export default function AppUpdateManager() {
  <div
  style={{
  height: '12px',
- background: '#0f172a',
+ background: '#241610',
  borderRadius: '99px',
  overflow: 'hidden',
- border: '1px solid #334155',
+ border: '1px solid #5C3420',
  }}
  >
  <div
  style={{
  width: `${updateProgress}%`,
  height: '100%',
- background: 'linear-gradient(90deg, #14b8a6 0%, #0284c7 100%)',
+ background: 'linear-gradient(90deg, #A63D21 0%, #84301A 100%)',
  transition: 'width 0.35s ease',
  }}
  />
@@ -546,7 +546,7 @@ export default function AppUpdateManager() {
  style={{
  flex: 1,
  background: 'rgba(255, 255, 255, 0.08)',
- color: '#cbd5e1',
+ color: '#F3C6A5',
  border: '1px solid rgba(255, 255, 255, 0.18)',
  borderRadius: '14px',
  padding: '12px',
@@ -566,7 +566,7 @@ export default function AppUpdateManager() {
  flex: 2,
  background: activeManifest.mandatory
  ? 'linear-gradient(90deg, #f59e0b 0%, #ea580c 100%)'
- : 'linear-gradient(90deg, #14b8a6 0%, #0284c7 100%)',
+ : 'linear-gradient(90deg, #A63D21 0%, #84301A 100%)',
  color: '#fff',
  border: 'none',
  borderRadius: '14px',
@@ -574,7 +574,7 @@ export default function AppUpdateManager() {
  fontSize: '0.95rem',
  fontWeight: 900,
  cursor: 'pointer',
- boxShadow: '0 8px 22px rgba(20, 184, 166, 0.35)',
+ boxShadow: '0 8px 22px rgba(166, 61, 33, 0.35)',
  }}
  >
  {isAr ? 'تحديث التطبيق الآن': 'Update App Now'}
@@ -588,7 +588,7 @@ export default function AppUpdateManager() {
  style={{
  marginTop: '14px',
  paddingTop: '10px',
- borderTop: '1px solid rgba(148, 163, 184, 0.15)',
+ borderTop: '1px solid rgba(169, 138, 109, 0.15)',
  textAlign: 'center',
  }}
  >
@@ -597,7 +597,7 @@ export default function AppUpdateManager() {
  onClick={() => setShowAdminSimControls((s) => !s)}
  style={{
  background: 'transparent',
- color: '#64748b',
+ color: '#7A5C44',
  border: 'none',
  fontSize: '0.75rem',
  cursor: 'pointer',
@@ -624,9 +624,9 @@ export default function AppUpdateManager() {
  type="button"
  onClick={() => simulateUpdateMode(false)}
  style={{
- background: 'rgba(20, 184, 166, 0.16)',
- color: '#5eead4',
- border: '1px solid rgba(20, 184, 166, 0.4)',
+ background: 'rgba(166, 61, 33, 0.16)',
+ color: '#D97B4F',
+ border: '1px solid rgba(166, 61, 33, 0.4)',
  borderRadius: '8px',
  padding: '6px 10px',
  fontSize: '0.76rem',

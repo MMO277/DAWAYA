@@ -171,7 +171,7 @@ export default function ComprehensiveMedicalReport() {
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: '12px',
-          background: 'linear-gradient(135deg, #0D1F38 0%, #1e3a5f 100%)',
+          background: 'linear-gradient(135deg, #3A2113 0%, #5C3420 100%)',
           padding: '16px 20px',
           borderRadius: '18px',
           color: '#ffffff',
@@ -182,7 +182,7 @@ export default function ComprehensiveMedicalReport() {
           <h2 style={{ margin: '0 0 4px', fontSize: '1.25rem', fontWeight: 900, color: '#ffffff'}}>
  {tr(lang, 'التقرير الطبي الشامل المعتمد للمريض', 'Comprehensive Medical & Medication Safety Report')}
           </h2>
-          <span style={{ fontSize: '0.85rem', color: '#cbd5e1'}}>
+          <span style={{ fontSize: '0.85rem', color: '#F3C6A5'}}>
             {isAr
               ? 'جاهز للطباعة المباشرة أو الإرسال عبر واتساب ليُقدم للطبيب في العيادة أو الطوارئ أو السفر'
               : 'Ready for direct printing, PDF export, or WhatsApp sharing for clinic visits and travel'}
@@ -195,7 +195,7 @@ export default function ComprehensiveMedicalReport() {
             onClick={handlePrint}
             className="btn"
             style={{
-              background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+              background: 'linear-gradient(135deg, #84301A 0%, #84301A 100%)',
               color: '#ffffff',
               fontWeight: 900,
               borderRadius: '12px',
@@ -242,19 +242,19 @@ export default function ComprehensiveMedicalReport() {
         className="card"
         style={{
           background: '#ffffff',
-          color: '#0f172a',
+          color: '#241610',
           borderRadius: '20px',
-          border: '2px solid #0D1F38',
+          border: '2px solid #3A2113',
           padding: '32px 28px',
           boxShadow: '0 10px 30px rgba(0,0,0,0.06)',
           fontFamily: 'inherit',
         }}
       >
         {/* Document Official Header */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', borderBottom: '2.5px solid #0D1F38', paddingBottom: '18px', marginBottom: '22px'}}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', borderBottom: '2.5px solid #3A2113', paddingBottom: '18px', marginBottom: '22px'}}>
           <div>
             <DawayaLogo variant="mono" />
-            <div style={{ fontSize: '0.78rem', color: '#475569', marginTop: '4px', fontWeight: 800 }}>
+            <div style={{ fontSize: '0.78rem', color: '#6B4E36', marginTop: '4px', fontWeight: 800 }}>
               {isAr
                 ? 'منصة الرعاية الصحية والأمان الدوائي الرقمية في مصر • DAWAYA Health'
                 : 'DAWAYA Digital Healthcare & Medication Safety Platform'}
@@ -262,45 +262,45 @@ export default function ComprehensiveMedicalReport() {
           </div>
 
           <div style={{ textAlign: isAr ? 'left': 'right'}}>
-            <span style={{ display: 'inline-block', background: '#0D1F38', color: '#CFD29D', padding: '4px 12px', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 900 }}>
+            <span style={{ display: 'inline-block', background: '#3A2113', color: '#CFD29D', padding: '4px 12px', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 900 }}>
               MEDICAL HEALTH SUMMARY
             </span>
-            <div style={{ fontSize: '0.82rem', color: '#475569', marginTop: '6px', fontWeight: 700 }}>
+            <div style={{ fontSize: '0.82rem', color: '#6B4E36', marginTop: '6px', fontWeight: 700 }}>
               {isAr ? 'تاريخ استخراج التقرير:': 'Report Date:'} <b>{currentDateFormatted}</b>
             </div>
-            <div style={{ fontSize: '0.76rem', color: '#64748b'}}>
+            <div style={{ fontSize: '0.76rem', color: '#7A5C44'}}>
               {isAr ? 'معرف السجل:': 'Record ID:'} {user?.uid ? user.uid.slice(0, 12).toUpperCase() : 'DAWAYA-PATIENT-FILE'}
             </div>
           </div>
         </div>
 
         {/* Section 1: Patient Primary Demographics */}
-        <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '16px', padding: '16px 20px', marginBottom: '20px'}}>
-          <h3 style={{ margin: '0 0 10px', color: '#0D1F38', fontSize: '1.05rem', fontWeight: 900 }}>
+        <div style={{ background: '#FBF3E9', border: '1.5px solid #F9E4D8', borderRadius: '16px', padding: '16px 20px', marginBottom: '20px'}}>
+          <h3 style={{ margin: '0 0 10px', color: '#3A2113', fontSize: '1.05rem', fontWeight: 900 }}>
  {isAr ? 'البيانات الأساسية للمريض (Patient Demographics):': 'Patient Demographics:'}
           </h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '12px'}}>
             <div>
-              <span style={{ fontSize: '0.78rem', color: '#64748b', display: 'block'}}>{isAr ? 'الاسم الكامل:': 'Full Name:'}</span>
-              <strong style={{ color: '#0D1F38', fontSize: '1rem'}}>{patientFullName}</strong>
+              <span style={{ fontSize: '0.78rem', color: '#7A5C44', display: 'block'}}>{isAr ? 'الاسم الكامل:': 'Full Name:'}</span>
+              <strong style={{ color: '#3A2113', fontSize: '1rem'}}>{patientFullName}</strong>
             </div>
             <div>
-              <span style={{ fontSize: '0.78rem', color: '#64748b', display: 'block'}}>{isAr ? 'العمر:': 'Age:'}</span>
-              <strong style={{ color: '#0D1F38', fontSize: '1rem'}}>
+              <span style={{ fontSize: '0.78rem', color: '#7A5C44', display: 'block'}}>{isAr ? 'العمر:': 'Age:'}</span>
+              <strong style={{ color: '#3A2113', fontSize: '1rem'}}>
                 {profile.age ? `${profile.age}`: profile.ageYears ? `${profile.ageYears} ${isAr ? 'سنة': 'yrs'}`: isAr ? 'غير مسجل': 'Not set'}
               </strong>
             </div>
             <div>
-              <span style={{ fontSize: '0.78rem', color: '#64748b', display: 'block'}}>{isAr ? 'فصيلة الدم (Blood Group):': 'Blood Group:'}</span>
+              <span style={{ fontSize: '0.78rem', color: '#7A5C44', display: 'block'}}>{isAr ? 'فصيلة الدم (Blood Group):': 'Blood Group:'}</span>
               <strong style={{ color: '#dc2626', fontSize: '1.1rem'}}>{profile.bloodType || (isAr ? 'غير محددة': 'Unspecified')}</strong>
             </div>
             <div>
-              <span style={{ fontSize: '0.78rem', color: '#64748b', display: 'block'}}>{isAr ? 'الوزن بالكيلوجرام:': 'Weight:'}</span>
-              <strong style={{ color: '#0D1F38', fontSize: '1rem'}}>{profile.weightKg ? `${profile.weightKg} ${isAr ? 'كجم': 'kg'}`: isAr ? 'غير مسجل': 'Not set'}</strong>
+              <span style={{ fontSize: '0.78rem', color: '#7A5C44', display: 'block'}}>{isAr ? 'الوزن بالكيلوجرام:': 'Weight:'}</span>
+              <strong style={{ color: '#3A2113', fontSize: '1rem'}}>{profile.weightKg ? `${profile.weightKg} ${isAr ? 'كجم': 'kg'}`: isAr ? 'غير مسجل': 'Not set'}</strong>
             </div>
             <div>
-              <span style={{ fontSize: '0.78rem', color: '#64748b', display: 'block'}}>{isAr ? 'هاتف طوارئ الأسرة:': 'Emergency Contact:'}</span>
-              <strong style={{ color: '#0f766e', fontSize: '0.95rem'}}>{profile.emergencyContact || (isAr ? 'لم يتم التسجيل': 'Not set')}</strong>
+              <span style={{ fontSize: '0.78rem', color: '#7A5C44', display: 'block'}}>{isAr ? 'هاتف طوارئ الأسرة:': 'Emergency Contact:'}</span>
+              <strong style={{ color: '#5C3420', fontSize: '0.95rem'}}>{profile.emergencyContact || (isAr ? 'لم يتم التسجيل': 'Not set')}</strong>
             </div>
           </div>
         </div>
@@ -356,7 +356,7 @@ export default function ComprehensiveMedicalReport() {
                     <strong style={{ color: '#991b1b', fontSize: '0.95rem'}}>
  {al.drugName || familyLabel} ({familyLabel})
                     </strong>
-                    <div style={{ fontSize: '0.84rem', color: '#475569', marginTop: '2px'}}>
+                    <div style={{ fontSize: '0.84rem', color: '#6B4E36', marginTop: '2px'}}>
                       {isAr ? 'الأعراض المسجلة:': 'Symptoms:'}{' '}
                       <b>{al.reportedSymptoms || al.notes || (isAr ? 'تفاعل تحسسي سابق': 'Prior allergic reaction')}</b> —{' '}
                       {isAr ? 'درجة الخطورة:': 'Severity:'} <b style={{ color: '#dc2626'}}>{sevLabel}</b>
@@ -373,8 +373,8 @@ export default function ComprehensiveMedicalReport() {
         </div>
 
         {/* Section 3: Chronic Medical Conditions */}
-        <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '16px', padding: '16px 20px', marginBottom: '20px'}}>
-          <h3 style={{ margin: '0 0 10px', color: '#0D1F38', fontSize: '1.05rem', fontWeight: 900 }}>
+        <div style={{ background: '#FBF3E9', border: '1.5px solid #F9E4D8', borderRadius: '16px', padding: '16px 20px', marginBottom: '20px'}}>
+          <h3 style={{ margin: '0 0 10px', color: '#3A2113', fontSize: '1.05rem', fontWeight: 900 }}>
  {isAr ? 'الأمراض المزمنة والحالات السريرية (Chronic Conditions):': 'Chronic Medical Conditions:'}
           </h3>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px'}}>
@@ -385,36 +385,36 @@ export default function ComprehensiveMedicalReport() {
                   style={{
                     padding: '6px 14px',
                     borderRadius: '20px',
-                    background: '#e0f2fe',
-                    color: '#0369a1',
+                    background: '#F9E4D8',
+                    color: '#84301A',
                     fontWeight: 800,
                     fontSize: '0.86rem',
-                    border: '1px solid #bae6fd',
+                    border: '1px solid #F3C6A5',
                   }}
                 >
  {condName}
                 </span>
               ))
             ) : (
-              <span style={{ color: '#64748b', fontSize: '0.9rem'}}>
+              <span style={{ color: '#7A5C44', fontSize: '0.9rem'}}>
                 {isAr ? 'لا توجد أمراض مزمنة مسجلة في الملف.': 'No chronic conditions recorded.'}
               </span>
             )}
           </div>
           {cleanNotesText && (
-            <div style={{ marginTop: '10px', fontSize: '0.86rem', color: '#334155', background: '#ffffff', padding: '8px 12px', borderRadius: '8px', border: '1px dashed #cbd5e1'}}>
+            <div style={{ marginTop: '10px', fontSize: '0.86rem', color: '#5C3420', background: '#ffffff', padding: '8px 12px', borderRadius: '8px', border: '1px dashed #F3C6A5'}}>
               <b>{isAr ? 'ملاحظات إضافية:': 'Additional Notes:'}</b> {cleanNotesText}
             </div>
           )}
         </div>
 
         {/* Section 4: Current Medications & Dosages List */}
-        <div style={{ border: '1.5px solid #cbd5e1', borderRadius: '16px', padding: '18px 20px', marginBottom: '20px'}}>
+        <div style={{ border: '1.5px solid #F3C6A5', borderRadius: '16px', padding: '18px 20px', marginBottom: '20px'}}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '10px'}}>
-            <h3 style={{ margin: 0, color: '#0D1F38', fontSize: '1.05rem', fontWeight: 900 }}>
+            <h3 style={{ margin: 0, color: '#3A2113', fontSize: '1.05rem', fontWeight: 900 }}>
  {isAr ? 'الأدوية الحالية ومواعيد الجرعات (Active Medications & Doses):': 'Active Medications & Doses:'}
             </h3>
-            <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#0f766e'}}>
+            <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#5C3420'}}>
               {isAr ? `إجمالي: ${unifiedMedications.length} مستحضرات`: `Total: ${unifiedMedications.length} medications`}
             </span>
           </div>
@@ -422,26 +422,26 @@ export default function ComprehensiveMedicalReport() {
           <div className="tablewrap">
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: isAr ? 'right': 'left', fontSize: '0.88rem'}}>
               <thead>
-                <tr style={{ background: '#f1f5f9', borderBottom: '2px solid #cbd5e1'}}>
-                  <th style={{ padding: '8px 10px', color: '#0D1F38'}}>{isAr ? 'اسم الدواء': 'Medication'}</th>
-                  <th style={{ padding: '8px 10px', color: '#0D1F38'}}>{isAr ? 'الجرعة والتركيز': 'Dose & Strength'}</th>
-                  <th style={{ padding: '8px 10px', color: '#0D1F38'}}>{isAr ? 'التكرار ومواعيد الساعات': 'Schedule & Times'}</th>
-                  <th style={{ padding: '8px 10px', color: '#0D1F38'}}>{isAr ? 'ملاحظات الاستخدام': 'Instructions'}</th>
+                <tr style={{ background: '#FBF3E9', borderBottom: '2px solid #F3C6A5'}}>
+                  <th style={{ padding: '8px 10px', color: '#3A2113'}}>{isAr ? 'اسم الدواء': 'Medication'}</th>
+                  <th style={{ padding: '8px 10px', color: '#3A2113'}}>{isAr ? 'الجرعة والتركيز': 'Dose & Strength'}</th>
+                  <th style={{ padding: '8px 10px', color: '#3A2113'}}>{isAr ? 'التكرار ومواعيد الساعات': 'Schedule & Times'}</th>
+                  <th style={{ padding: '8px 10px', color: '#3A2113'}}>{isAr ? 'ملاحظات الاستخدام': 'Instructions'}</th>
                 </tr>
               </thead>
               <tbody>
                 {unifiedMedications.map((med, i) => (
-                  <tr key={i} style={{ borderBottom: '1px solid #e2e8f0'}}>
-                    <td style={{ padding: '8px 10px', fontWeight: 800, color: '#0D1F38'}}>
+                  <tr key={i} style={{ borderBottom: '1px solid #F9E4D8'}}>
+                    <td style={{ padding: '8px 10px', fontWeight: 800, color: '#3A2113'}}>
  {med.name}
                     </td>
-                    <td style={{ padding: '8px 10px', color: '#0f766e', fontWeight: 700 }}>
+                    <td style={{ padding: '8px 10px', color: '#5C3420', fontWeight: 700 }}>
                       {med.dose}
                     </td>
-                    <td style={{ padding: '8px 10px', color: '#1e293b', fontWeight: 700 }}>
+                    <td style={{ padding: '8px 10px', color: '#3A2113', fontWeight: 700 }}>
                       {med.scheduleText}
                     </td>
-                    <td style={{ padding: '8px 10px', color: '#334155'}}>
+                    <td style={{ padding: '8px 10px', color: '#5C3420'}}>
                       {med.instructions}
                     </td>
                   </tr>
@@ -449,7 +449,7 @@ export default function ComprehensiveMedicalReport() {
 
                 {unifiedMedications.length === 0 && (
                   <tr>
-                    <td colSpan={4} style={{ padding: '14px', textAlign: 'center', color: '#64748b'}}>
+                    <td colSpan={4} style={{ padding: '14px', textAlign: 'center', color: '#7A5C44'}}>
                       {isAr ? 'لا توجد أدوية مسجلة حالياً في السجل.': 'No active medications recorded yet.'}
                     </td>
                   </tr>
@@ -460,9 +460,9 @@ export default function ComprehensiveMedicalReport() {
         </div>
 
         {/* Section 5: Clinical Safety Audit Sign-Off */}
-        <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '14px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px'}}>
+        <div style={{ background: '#FBF3E9', border: '1px solid #F9E4D8', borderRadius: '14px', padding: '14px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px'}}>
           <div>
-            <strong style={{ color: '#0D1F38', fontSize: '0.88rem', display: 'block'}}>
+            <strong style={{ color: '#3A2113', fontSize: '0.88rem', display: 'block'}}>
   {isAr ? 'فحص الأمان الدوائي التلقائي (DAWAYA Safety Engine):': 'Automated Medication Safety Screening:'}
             </strong>
             <span style={{ fontSize: '0.82rem', color: safetyReport.findings.length > 0 ? '#b91c1c': '#166534', fontWeight: 700 }}>
@@ -477,7 +477,7 @@ export default function ComprehensiveMedicalReport() {
           </div>
 
           <div style={{ textAlign: isAr ? 'left': 'right'}}>
-            <span style={{ fontSize: '0.78rem', color: '#64748b'}}>
+            <span style={{ fontSize: '0.78rem', color: '#7A5C44'}}>
               {isAr ? 'تقرير مستخرج عبر:': 'Generated via:'} <b>DAWAYA Health Platform</b>
             </span>
           </div>

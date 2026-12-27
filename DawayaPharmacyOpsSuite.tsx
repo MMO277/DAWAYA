@@ -276,7 +276,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  <section
  dir="rtl"
  className="card"
- style={{ padding: '20px', borderRadius: '18px', marginBottom: '16px', textAlign: 'center', color: '#64748B', fontWeight: 700 }}
+ style={{ padding: '20px', borderRadius: '18px', marginBottom: '16px', textAlign: 'center', color: '#7A5C44', fontWeight: 700 }}
  >
  لم يتم ربط صيدلية بهذا الحساب بعد — أضف الصيدلية أولاً من لوحة الأدمن.
  </section>
@@ -967,10 +967,10 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  value={medSearch}
  onChange={(e) => setMedSearch(e.target.value)}
  placeholder="ابحث في موسوعة دوايا (26,572 دواء) لاختيار الصنف..."
- style={{ width: '100%', border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 12px', fontSize: '0.8rem', fontWeight: 700 }}
+ style={{ width: '100%', border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '8px 12px', fontSize: '0.8rem', fontWeight: 700 }}
  />
  {searchMatches.length > 0 && (
- <div style={{ background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '4px', display: 'grid', gap: '4px'}}>
+ <div style={{ background: '#FFFFFF', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '4px', display: 'grid', gap: '4px'}}>
  {searchMatches.map((m) => (
  <button
  key={m.i}
@@ -984,25 +984,25 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  style={{
  textAlign: 'right',
  border: 'none',
- background: '#F8FAFC',
+ background: '#FBF3E9',
  borderRadius: '8px',
  padding: '7px 10px',
  fontSize: '0.78rem',
  fontWeight: 800,
- color: '#0D1F38',
+ color: '#3A2113',
  cursor: 'pointer',
  display: 'flex',
  justifyContent: 'space-between',
  }}
  >
  <span>{m.a || m.n}</span>
- <span style={{ color: '#0097A7'}}>{m.p ? `${m.p} ج.م`: ''}</span>
+ <span style={{ color: '#84301A'}}>{m.p ? `${m.p} ج.م`: ''}</span>
  </button>
  ))}
  </div>
  )}
  {selectedMedId && (
- <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#065F46', background: '#ECFDF5', border: '1px solid #A7F3D0', borderRadius: '10px', padding: '7px 10px'}}>
+ <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#3A2113', background: '#FBF3E9', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '7px 10px'}}>
  الصنف المختار: {selectedMedName}
  </div>
  )}
@@ -1016,8 +1016,8 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  style={{
  padding: '20px',
  borderRadius: '20px',
- border: '1.5px solid #0D1F38',
- background: '#F8FAFC',
+ border: '1.5px solid #3A2113',
+ background: '#FBF3E9',
  display: 'grid',
  gap: '16px',
  marginBottom: '20px',
@@ -1057,7 +1057,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  <button
  type="button"
  onClick={() => setTab('rx_chat')}
- style={{ background: '#0F7659', color: '#FFFFFF', border: 'none', borderRadius: '999px', padding: '5px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '999px', padding: '5px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
  >
  فتح الروشتات ({pendingRxCount})
  </button>
@@ -1070,9 +1070,9 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  <div
  role={toastIsError ? 'alert' : 'status'}
  style={{
- background: toastIsError ? '#7F1D1D' : '#0D1F38',
+ background: toastIsError ? '#7F1D1D' : '#3A2113',
  color: '#FFFFFF',
- borderRight: `4px solid ${toastIsError ? '#FCA5A5' : '#138866'}`,
+ borderRight: `4px solid ${toastIsError ? '#FCA5A5' : '#84301A'}`,
  padding: '10px 14px',
  borderRadius: '12px',
  fontSize: '0.82rem',
@@ -1106,23 +1106,23 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  />
  )}
 
- <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', borderBottom: '1px solid #E2E8F0', paddingBottom: '12px'}}>
+ <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', borderBottom: '1px solid #F9E4D8', paddingBottom: '12px'}}>
  <div>
- <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 800, fontSize: '1.08rem', color: '#0D1F38'}}>
- <UnslopIcon name="building"size={18} color="#138866"/>
+ <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 800, fontSize: '1.08rem', color: '#3A2113'}}>
+ <UnslopIcon name="building"size={18} color="#84301A"/>
  <span>جناح تشغيل الصيدلية الموحد — {ph.name}</span>
  </div>
  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginTop: '4px'}}>
- <span style={{ fontSize: '0.78rem', color: '#64748B'}}>
+ <span style={{ fontSize: '0.78rem', color: '#7A5C44'}}>
  معزول بالكامل على صيدليتك وإشعاراتها فقط.
  </span>
  <button
  type="button"
  onClick={toggleAlertSound}
  style={{
- border: soundEnabled ? '1px solid #138866': '1px solid #CBD5E1',
- background: soundEnabled ? '#ECFDF5': '#F1F5F9',
- color: soundEnabled ? '#065F46': '#475569',
+ border: soundEnabled ? '1px solid #84301A': '1px solid #F3C6A5',
+ background: soundEnabled ? '#FBF3E9': '#FBF3E9',
+ color: soundEnabled ? '#3A2113': '#6B4E36',
  borderRadius: '999px',
  padding: '3px 10px',
  fontSize: '0.74rem',
@@ -1159,9 +1159,9 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  gap: '6px',
  padding: '8px 12px',
  borderRadius: '10px',
- border: tab === t.id ? '1.5px solid #138866': '1px solid #CBD5E1',
- background: tab === t.id ? '#138866': '#FFFFFF',
- color: tab === t.id ? '#FFFFFF': '#0D1F38',
+ border: tab === t.id ? '1.5px solid #84301A': '1px solid #F3C6A5',
+ background: tab === t.id ? '#84301A': '#FFFFFF',
+ color: tab === t.id ? '#FFFFFF': '#3A2113',
  fontWeight: 800,
  fontSize: '0.78rem',
  cursor: 'pointer',
@@ -1179,7 +1179,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  {/* DAWAYA Core Header & Budget Constraint */}
  <div
  style={{
- background: 'linear-gradient(135deg, #071E2E 0%, #0E3746 60%, #0F5E56 100%)',
+ background: 'linear-gradient(135deg, #241610 0%, #3A2113 60%, #5C3420 100%)',
  color: '#FFFFFF',
  borderRadius: '16px',
  padding: '16px',
@@ -1189,7 +1189,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  >
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
  <div>
- <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#6EE7B7'}}>
+ <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#D97B4F'}}>
  DAWAYA CORE — محرك القرارات التشغيلية الحتمي (محسوب في {coreReport.computedInMs}ms • 0 قراءات Firebase)
  </div>
  <strong style={{ fontSize: '1.05rem'}}>
@@ -1217,7 +1217,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  )
  }
  style={{
- background: '#10B981',
+ background: '#84301A',
  color: '#052E16',
  border: 'none',
  borderRadius: '10px',
@@ -1233,8 +1233,8 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  to="/warehouse-portal"
  style={{
  background: 'rgba(255,255,255,0.14)',
- color: '#CCFBF1',
- border: '1px solid rgba(94,234,212,0.45)',
+ color: '#F9E4D8',
+ border: '1px solid rgba(217, 123, 79, 0.45)',
  borderRadius: '10px',
  padding: '6px 12px',
  fontSize: '0.76rem',
@@ -1248,9 +1248,9 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  </div>
 
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: '8px'}}>
- <div style={{ background: 'rgba(16,185,129,0.16)', border: '1px solid rgba(52,211,153,0.4)', borderRadius: '12px', padding: '10px'}}>
- <div style={{ fontSize: '0.72rem', color: '#A7F3D0'}}>سيولة تم إنقاذها</div>
- <div style={{ fontSize: '1.1rem', fontWeight: 900, color: '#34D399'}}>{coreReport.totalFreedCashEgp} ج.م</div>
+ <div style={{ background: 'rgba(132, 48, 26, 0.16)', border: '1px solid rgba(184, 74, 38, 0.4)', borderRadius: '12px', padding: '10px'}}>
+ <div style={{ fontSize: '0.72rem', color: '#F3C6A5'}}>سيولة تم إنقاذها</div>
+ <div style={{ fontSize: '1.1rem', fontWeight: 900, color: '#B84A26'}}>{coreReport.totalFreedCashEgp} ج.م</div>
  </div>
  <div style={{ background: 'rgba(245,158,11,0.16)', border: '1px solid rgba(251,191,36,0.4)', borderRadius: '12px', padding: '10px'}}>
  <div style={{ fontSize: '0.72rem', color: '#FDE68A'}}>نواقص وأولويات حرجة</div>
@@ -1261,13 +1261,13 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  <div style={{ fontSize: '1.1rem', fontWeight: 900, color: '#FCA5A5'}}>{coreReport.expiryRiskCount} أصناف</div>
  </div>
  <div style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '12px', padding: '10px'}}>
- <div style={{ fontSize: '0.72rem', color: '#CBD5E1'}}>المخصص من الميزانية</div>
+ <div style={{ fontSize: '0.72rem', color: '#F3C6A5'}}>المخصص من الميزانية</div>
  <div style={{ fontSize: '1.1rem', fontWeight: 900, color: '#FFFFFF'}}>{coreReport.allocatedBudgetEgp} ج.م</div>
  </div>
  </div>
 
  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px'}}>
- <label style={{ fontSize: '0.8rem', fontWeight: 800, color: '#E2E8F0'}}>
+ <label style={{ fontSize: '0.8rem', fontWeight: 800, color: '#F9E4D8'}}>
  سقف ميزانية الشراء اليوم (ج.م):
  </label>
  <input
@@ -1276,9 +1276,9 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  step={500}
  value={coreBudgetDraft}
  onChange={(e) => setCoreBudgetDraft(e.target.value)}
- style={{ width: '130px', borderRadius: '9px', border: '1px solid #34D399', background: '#0F172A', color: '#FFFFFF', padding: '6px 10px', fontWeight: 800, fontSize: '0.84rem'}}
+ style={{ width: '130px', borderRadius: '9px', border: '1px solid #B84A26', background: '#241610', color: '#FFFFFF', padding: '6px 10px', fontWeight: 800, fontSize: '0.84rem'}}
  />
- <span style={{ fontSize: '0.74rem', color: '#94A3B8'}}>
+ <span style={{ fontSize: '0.74rem', color: '#A98A6D'}}>
  المتبقي: {coreReport.remainingBudgetEgp} ج.م
  </span>
  </div>
@@ -1286,7 +1286,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
  {/* Ranked Priority Decisions */}
  {coreReport.decisions.length === 0 ? (
- <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E2E8F0', padding: '22px', textAlign: 'center', color: '#475569', fontWeight: 700, fontSize: '0.84rem'}}>
+ <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #F9E4D8', padding: '22px', textAlign: 'center', color: '#6B4E36', fontWeight: 700, fontSize: '0.84rem'}}>
  لا توجد عجز أو مخاطر مسجلة حالياً — أضف أصنافك (مع تاريخ الصلاحية والحد الأدنى) من تبويب «المخزون» أو عند تسجيل أي نقص في طلبات المرضى ليبدأ المحرك فوراً في ترتيب الأولويات.
  </div>
  ) : (
@@ -1300,8 +1300,8 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  : d.severity === 'expiry_risk'
  ? { bg: '#FFF1F2', border: '#FECDD3', badgeBg: '#E11D48', label: `#${d.rank} إنقاذ صلاحية FEFO`}
  : d.severity === 'dead_stock'
- ? { bg: '#F8FAFC', border: '#CBD5E1', badgeBg: '#475569', label: `#${d.rank} إيقاف راكد`}
- : { bg: '#F0FDF4', border: '#BBF7D0', badgeBg: '#138866', label: `#${d.rank} إعادة تعبئة`};
+ ? { bg: '#FBF3E9', border: '#F3C6A5', badgeBg: '#6B4E36', label: `#${d.rank} إيقاف راكد`}
+ : { bg: '#F0FDF4', border: '#BBF7D0', badgeBg: '#84301A', label: `#${d.rank} إعادة تعبئة`};
 
  return (
  <div
@@ -1316,17 +1316,17 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  }}
  >
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px'}}>
- <strong style={{ color: '#0D1F38', fontSize: '0.92rem'}}>{d.headlineAr}</strong>
+ <strong style={{ color: '#3A2113', fontSize: '0.92rem'}}>{d.headlineAr}</strong>
  <span style={{ background: sevStyle.badgeBg, color: '#FFFFFF', borderRadius: '999px', padding: '3px 10px', fontSize: '0.72rem', fontWeight: 900 }}>
  {sevStyle.label}
  </span>
  </div>
- <div style={{ fontSize: '0.76rem', color: '#475569', fontWeight: 700 }}>{d.reasonBreakdownAr}</div>
- <div style={{ background: '#FFFFFF', borderRadius: '10px', padding: '9px 12px', border: '1px solid #E2E8F0', fontSize: '0.8rem', color: '#0D1F38', display: 'grid', gap: '4px'}}>
+ <div style={{ fontSize: '0.76rem', color: '#6B4E36', fontWeight: 700 }}>{d.reasonBreakdownAr}</div>
+ <div style={{ background: '#FFFFFF', borderRadius: '10px', padding: '9px 12px', border: '1px solid #F9E4D8', fontSize: '0.8rem', color: '#3A2113', display: 'grid', gap: '4px'}}>
  <div>
- <strong style={{ color: '#065F46'}}> التصرف الأفضل رياضياً:</strong> {d.primaryActionAr}
+ <strong style={{ color: '#3A2113'}}> التصرف الأفضل رياضياً:</strong> {d.primaryActionAr}
  </div>
- <div style={{ fontSize: '0.76rem', color: '#475569'}}>
+ <div style={{ fontSize: '0.76rem', color: '#6B4E36'}}>
  <strong>⇄ خيار بديل فوري:</strong> {d.secondaryActionAr}
  </div>
  </div>
@@ -1336,7 +1336,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  type="button"
  onClick={() => sendWarehousePurchaseOrder(d)}
  style={{
- background: '#0D1F38',
+ background: '#3A2113',
  color: '#FFFFFF',
  border: 'none',
  borderRadius: '10px',
@@ -1360,16 +1360,16 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
  {/* Sent Purchase Orders Tracker */}
  {myWarehouseOrders.length > 0 && (
- <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E2E8F0', padding: '14px', display: 'grid', gap: '8px'}}>
- <strong style={{ fontSize: '0.88rem', color: '#0D1F38'}}> طلبياتك المرسلة لمخازن الأدوية ({myWarehouseOrders.length})</strong>
+ <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #F9E4D8', padding: '14px', display: 'grid', gap: '8px'}}>
+ <strong style={{ fontSize: '0.88rem', color: '#3A2113'}}> طلبياتك المرسلة لمخازن الأدوية ({myWarehouseOrders.length})</strong>
  {myWarehouseOrders.map((po) => (
- <div key={po.id} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', padding: '8px 10px', borderRadius: '10px', background: '#F8FAFC', border: '1px solid #E2E8F0', fontSize: '0.78rem'}}>
+ <div key={po.id} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', padding: '8px 10px', borderRadius: '10px', background: '#FBF3E9', border: '1px solid #F9E4D8', fontSize: '0.78rem'}}>
  <div>
  <strong>{po.warehouseName}</strong> ({po.id}) —{''}
  {(po.items || []).map((i) => `${i.medName} (${i.boxes} علبة)`).join('، ')} —{''}
- <strong style={{ color: '#0097A7'}}>{po.totalNetEgp} ج.م</strong>
+ <strong style={{ color: '#84301A'}}>{po.totalNetEgp} ج.م</strong>
  </div>
- <span style={{ fontWeight: 800, color: po.status === 'received'? '#065F46': '#075985'}}>
+ <span style={{ fontWeight: 800, color: po.status === 'received'? '#3A2113': '#5C3420'}}>
  {po.status === 'sent'? 'تم الإرسال للمخزن': po.status === 'confirmed'? 'تم التأكيد': po.status === 'dispatched'? 'في الطريق': po.status === 'received'? 'تم الاستلام ': 'مرفوضة'}
  </span>
  </div>
@@ -1382,7 +1382,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  {tab === 'orders'&& (
  <div style={{ display: 'grid', gap: '12px'}}>
  {activeOrders.length === 0 ? (
- <div style={{ padding: '24px', textAlign: 'center', color: '#64748B', fontWeight: 700, background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E2E8F0'}}>
+ <div style={{ padding: '24px', textAlign: 'center', color: '#7A5C44', fontWeight: 700, background: '#FFFFFF', borderRadius: '14px', border: '1px solid #F9E4D8'}}>
  لا توجد طلبات أونلاين واردة لصيدليتك حاليًا.{archivedOrders.length > 0 ? 'الطلبات المنتهية محفوظة في الأرشيف بالأسفل.': ''}
  </div>
  ) : (
@@ -1427,27 +1427,27 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const statusLabelMap: Record<string, { label: string; bg: string; color: string }> = {
  pending: { label: 'طلب جديد', bg: '#FEF3C7', color: '#92400E'},
  awaiting_customer: { label: 'بانتظار موافقة العميل', bg: '#FEF3C7', color: '#92400E'},
- cancelled: { label: 'ملغي — رجع للمخزون', bg: '#E2E8F0', color: '#334155'},
+ cancelled: { label: 'ملغي — رجع للمخزون', bg: '#F9E4D8', color: '#5C3420'},
  customer_declined: { label: 'العميل رفض — رجع للمخزون', bg: '#FEE2E2', color: '#991B1B'},
- ready: { label: 'تم التأكيد والتجهيز', bg: '#D1FAE5', color: '#065F46'},
+ ready: { label: 'تم التأكيد والتجهيز', bg: '#D1FAE5', color: '#3A2113'},
  partial_ready: { label: 'تجهيز المتوفر (نواقص)', bg: '#FEF3C7', color: '#92400E'},
  rejected: { label: 'تم الاعتذار / مرفوض', bg: '#FEE2E2', color: '#991B1B'},
- picked_up: { label: 'مع المندوب', bg: '#E0F2FE', color: '#075985'},
- delivered: { label: 'تم التوصيل', bg: '#D1FAE5', color: '#065F46'},
- partial_return: { label: 'مرتجع جزئي', bg: '#F3E8FF', color: '#6B21A8'},
+ picked_up: { label: 'مع المندوب', bg: '#F9E4D8', color: '#5C3420'},
+ delivered: { label: 'تم التوصيل', bg: '#D1FAE5', color: '#3A2113'},
+ partial_return: { label: 'مرتجع جزئي', bg: '#FBF3E9', color: '#84301A'},
  returned: { label: 'مرتجع', bg: '#FFE4E6', color: '#9F1239'},
  };
- const stBadge = statusLabelMap[o.status] || { label: o.status, bg: '#F1F5F9', color: '#0D1F38'};
+ const stBadge = statusLabelMap[o.status] || { label: o.status, bg: '#FBF3E9', color: '#3A2113'};
 
  return (
- <div key={o.id} style={{ background: '#FFFFFF', borderRadius: '14px', border: '1.5px solid #E2E8F0', padding: '14px', display: 'grid', gap: '10px'}}>
+ <div key={o.id} style={{ background: '#FFFFFF', borderRadius: '14px', border: '1.5px solid #F9E4D8', padding: '14px', display: 'grid', gap: '10px'}}>
  {/* Order Header + Private Chat Button next to Patient Name */}
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px'}}>
  <div>
- <strong style={{ color: '#0D1F38', fontSize: '0.92rem'}}>{o.patientName}</strong>
- <span style={{ fontSize: '0.74rem', color: '#64748B', marginInlineStart: '6px'}}>({o.id})</span>
- <div style={{ fontSize: '0.78rem', color: '#0097A7', fontWeight: 800 }}>
+ <strong style={{ color: '#3A2113', fontSize: '0.92rem'}}>{o.patientName}</strong>
+ <span style={{ fontSize: '0.74rem', color: '#7A5C44', marginInlineStart: '6px'}}>({o.id})</span>
+ <div style={{ fontSize: '0.78rem', color: '#84301A', fontWeight: 800 }}>
  {o.status === 'pending'
  ? `الإجمالي المتوقع بعد التأكيد: ${liveSummary.chargeable} ج.م`
  : `الإجمالي: ${o.collectedCash} ج.م`}
@@ -1470,9 +1470,9 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  display: 'inline-flex',
  alignItems: 'center',
  gap: '6px',
- background: isChatOpen ? '#0D1F38': '#ECFDF5',
- color: isChatOpen ? '#FFFFFF': '#065F46',
- border: '1.5px solid #10B981',
+ background: isChatOpen ? '#3A2113': '#FBF3E9',
+ color: isChatOpen ? '#FFFFFF': '#3A2113',
+ border: '1.5px solid #84301A',
  borderRadius: '999px',
  padding: '5px 12px',
  fontSize: '0.76rem',
@@ -1482,7 +1482,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  >
  <span> محادثة خاصة</span>
  {visibleChat.length > 0 && (
- <span style={{ background: patientMsgCount > 0 ? '#EF4444': '#10B981', color: '#FFFFFF', borderRadius: '999px', padding: '1px 6px', fontSize: '0.7rem', fontWeight: 900 }}>
+ <span style={{ background: patientMsgCount > 0 ? '#EF4444': '#84301A', color: '#FFFFFF', borderRadius: '999px', padding: '1px 6px', fontSize: '0.7rem', fontWeight: 900 }}>
  {visibleChat.length}
  </span>
  )}
@@ -1537,7 +1537,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  }
  };
  return (
- <div style={{ border: '1px solid #A7F3D0', background: '#F0FDF9', borderRadius: '12px', padding: '10px 12px', display: 'grid', gap: '8px', fontSize: '0.82rem', fontWeight: 800, color: '#065F46' }}>
+ <div style={{ border: '1px solid #F3C6A5', background: '#FBF3E9', borderRadius: '12px', padding: '10px 12px', display: 'grid', gap: '8px', fontSize: '0.82rem', fontWeight: 800, color: '#3A2113' }}>
  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
  <span>الدفع: {PAYMENT_METHOD_LABELS[pay.method]} — {PAYMENT_STATUS_LABELS[pay.status]}{pay.referenceLast ? ` (مرجع ينتهي بـ ${pay.referenceLast})` : ''}{pay.amountConfirmed != null ? ` — ${pay.amountConfirmed} ج.م` : ''}</span>
  {accepted && pay.status !== 'receipt_confirmed' && !isTransfer && (
@@ -1545,7 +1545,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  type="button"
  disabled={busy}
  onClick={() => void runConfirm()}
- style={{ marginInlineStart: 'auto', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
+ style={{ marginInlineStart: 'auto', background: '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
  >
  {busy ? 'بيتسجل…' : 'تأكيد استلام الكاش'}
  </button>
@@ -1565,14 +1565,14 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  setPaymentBusyOrderIds((prev) => { const next = new Set(prev); next.delete(o.id); return next; });
  }
  }}
- style={{ marginInlineStart: 'auto', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
+ style={{ marginInlineStart: 'auto', background: '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
  >
  {busy ? 'بنفتح الصورة…' : 'مراجعة إثبات التحويل'}
  </button>
  )}
  </div>
  {isTransfer && accepted && pay.status !== 'receipt_confirmed' && !awaitingProofReview && (
- <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', lineHeight: 1.7 }}>
+ <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#6B4E36', lineHeight: 1.7 }}>
  {pay.status === 'proof_rejected' || pay.status === 'proof_needs_clearer'
  ? 'مستنيين العميل يرفع صورة إثبات جديدة. الطلب مش هيخرج للتوصيل قبل تأكيد الاستلام.'
  : 'مستنيين العميل يحوّل ويرفع صورة إثبات التحويل. الطلب مش هيخرج للتوصيل قبل تأكيد الاستلام.'}
@@ -1585,13 +1585,13 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  )}
  {awaitingProofReview && proof?.imageDataUrl && (
  <div style={{ display: 'grid', gap: '8px' }}>
- <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0D1F38', lineHeight: 1.8 }}>
+ <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#3A2113', lineHeight: 1.8 }}>
  إثبات تحويل {PAYMENT_METHOD_LABELS[pay.method]} — المبلغ المطلوب: {proof.amountDue ?? o.total ?? o.collectedCash} ج.م
  {proof.referenceLast ? ` — مرجع ينتهي بـ ${proof.referenceLast}` : ''}
  {proof.submittedAt ? ` — اتبعت ${new Date(proof.submittedAt).toLocaleString('ar-EG')}` : ''}
  </div>
- <img src={proof.imageDataUrl} alt="صورة إثبات التحويل من العميل" style={{ maxWidth: '320px', width: '100%', maxHeight: '420px', objectFit: 'contain', borderRadius: '10px', border: '1px solid #CBD5E1', background: '#FFFFFF' }} />
- <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#475569', lineHeight: 1.7 }}>
+ <img src={proof.imageDataUrl} alt="صورة إثبات التحويل من العميل" style={{ maxWidth: '320px', width: '100%', maxHeight: '420px', objectFit: 'contain', borderRadius: '10px', border: '1px solid #F3C6A5', background: '#FFFFFF' }} />
+ <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#6B4E36', lineHeight: 1.7 }}>
  راجع الصورة مع حساب الصيدلية قبل التأكيد. لو أكدت، الصورة هتتمسح بعد 24 ساعة؛ ولو رفضت أو طلبت صورة أوضح، هتتمسح على طول.
  </div>
  <input
@@ -1600,14 +1600,14 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  onChange={(e) => setPaymentProofReasonDrafts((prev) => ({ ...prev, [o.id]: e.target.value }))}
  placeholder="سبب الرفض أو طلب صورة أوضح (هيظهر للعميل)"
  aria-label="سبب قرار إثبات التحويل"
- style={{ border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 12px', fontSize: '0.8rem', fontWeight: 700, background: '#FFFFFF' }}
+ style={{ border: '1px solid #F3C6A5', borderRadius: '10px', padding: '8px 12px', fontSize: '0.8rem', fontWeight: 700, background: '#FFFFFF' }}
  />
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
  <button
  type="button"
  disabled={busy}
  onClick={() => void runConfirm()}
- style={{ background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
+ style={{ background: '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
  >
  {busy ? 'بيتسجل…' : 'تأكيد استلام التحويل'}
  </button>
@@ -1648,14 +1648,14 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  gap: '6px',
  padding: '8px 10px',
  borderRadius: '10px',
- background: curAvail === 'unavailable'? '#FEF2F2': curAvail === 'alternative'? '#FFFBEB': '#F8FAFC',
- border: `1px solid ${curAvail === 'unavailable'? '#FECACA': curAvail === 'alternative'? '#FDE68A': '#E2E8F0'}`,
+ background: curAvail === 'unavailable'? '#FEF2F2': curAvail === 'alternative'? '#FFFBEB': '#FBF3E9',
+ border: `1px solid ${curAvail === 'unavailable'? '#FECACA': curAvail === 'alternative'? '#FDE68A': '#F9E4D8'}`,
  }}
  >
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px'}}>
- <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#0D1F38'}}>
+ <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#3A2113'}}>
  {it.medName}{''}
- <span style={{ color: '#475569', fontWeight: 700 }}>
+ <span style={{ color: '#6B4E36', fontWeight: 700 }}>
  ({it.qty} {COMMERCE_UNIT_LABELS[it.unit]}) — {Math.round(Number(it.unitPrice || 0) * Number(it.qty || 1))} ج.م
  </span>
  </div>
@@ -1663,7 +1663,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px'}}>
  {(
  [
- { id: 'available', label: 'متوفر', activeBg: '#138866', activeColor: '#FFFFFF'},
+ { id: 'available', label: 'متوفر', activeBg: '#84301A', activeColor: '#FFFFFF'},
  { id: 'unavailable', label: 'غير متوفر', activeBg: '#DC2626', activeColor: '#FFFFFF'},
  { id: 'alternative', label: '⇄ بديل', activeBg: '#D97706', activeColor: '#FFFFFF'},
  ] as const
@@ -1675,9 +1675,9 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  style={{
  padding: '4px 8px',
  borderRadius: '8px',
- border: curAvail === opt.id ? 'none': '1px solid #CBD5E1',
+ border: curAvail === opt.id ? 'none': '1px solid #F3C6A5',
  background: curAvail === opt.id ? opt.activeBg : '#FFFFFF',
- color: curAvail === opt.id ? opt.activeColor : '#475569',
+ color: curAvail === opt.id ? opt.activeColor : '#6B4E36',
  fontSize: '0.72rem',
  fontWeight: 800,
  cursor: 'pointer',
@@ -1695,7 +1695,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  padding: '3px 8px',
  borderRadius: '7px',
  background: curAvail === 'unavailable'? '#FEE2E2': curAvail === 'alternative'? '#FEF3C7': '#D1FAE5',
- color: curAvail === 'unavailable'? '#991B1B': curAvail === 'alternative'? '#92400E': '#065F46',
+ color: curAvail === 'unavailable'? '#991B1B': curAvail === 'alternative'? '#92400E': '#3A2113',
  }}
  >
  {curAvail === 'unavailable'
@@ -1773,7 +1773,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  }}
  style={{ textAlign: 'start', background: '#FFFFFF', border: '1px solid #FDE68A', borderRadius: '8px', padding: '7px 10px', fontSize: '0.78rem', cursor: 'pointer', display: 'grid', gap: '2px' }}
  >
- <strong style={{ color: '#0D1F38' }}>{m.a || m.n}</strong>
+ <strong style={{ color: '#3A2113' }}>{m.a || m.n}</strong>
  <span style={{ color: '#92400E', fontWeight: 700 }}>
  {m.g ? `المادة الفعالة: ${m.g}${sameIngredient ? ' — نفس مادة الأصلي' : ''} • التركيز: ${m.s} • الشكل: ${m.f} • الطريقة: ${m.r} • ` : ''}
  {altUnitPrice} ج.م/{COMMERCE_UNIT_LABELS[it.unit]} بدل {it.unitPrice} ج.م — {diffLabel(altUnitPrice)}
@@ -1802,7 +1802,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const editable = ['pending', 'seen'].includes(o.status) && line.pricingStatus === 'pending_pharmacy';
  return (
  <div key={line.customId} style={{ display: 'grid', gap: '6px', padding: '8px 10px', borderRadius: '10px', background: curAvail === 'unavailable' && !editable ? '#FEF2F2' : '#FFFBEB', border: '1px solid #FDE68A' }}>
- <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px', fontSize: '0.82rem', fontWeight: 800, color: '#0D1F38' }}>
+ <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px', fontSize: '0.82rem', fontWeight: 800, color: '#3A2113' }}>
  <span>{line.name} ({line.qty}) — طلب خاص{line.note ? ` — ${line.note}` : ''}</span>
  <span style={{ color: '#92400E' }}>
  {line.pricingStatus === 'priced' && line.unitPrice != null
@@ -1844,7 +1844,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  )}
 
  {/* Contact & Privacy Box */}
- <div style={{ fontSize: '0.78rem', fontWeight: 700, padding: '8px 12px', borderRadius: '10px', background: o.locationRevealed ? '#ECFDF5': '#F8FAFC', color: o.locationRevealed ? '#065F46': '#475569', border: '1px solid #E2E8F0'}}>
+ <div style={{ fontSize: '0.78rem', fontWeight: 700, padding: '8px 12px', borderRadius: '10px', background: o.locationRevealed ? '#FBF3E9': '#FBF3E9', color: o.locationRevealed ? '#3A2113': '#6B4E36', border: '1px solid #F9E4D8'}}>
  {(() => {
  const oc = state.orderContacts?.[o.id];
  const phone = oc?.phone || o.savedPhone || '';
@@ -1865,7 +1865,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const cPhone = o.courierPhone || c?.phone || '';
  if (!cName && o.status !== 'picked_up'&& o.status !== 'delivered'&& o.status !== 'partial_return') return null;
  return (
- <div style={{ fontSize: '0.78rem', fontWeight: 700, padding: '8px 12px', borderRadius: '10px', background: '#ECFEFF', color: '#155E75', border: '1px solid #CFFAFE'}}>
+ <div style={{ fontSize: '0.78rem', fontWeight: 700, padding: '8px 12px', borderRadius: '10px', background: '#FBF3E9', color: '#5C3420', border: '1px solid #F9E4D8'}}>
  {cName
  ? `المندوب: ${cName}${cPhone ? `— ${cPhone}`: ''}`
  : o.deliveredBy === 'pharmacy'
@@ -1927,7 +1927,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  <button
  type="button"
  onClick={() => setCancellingOrderId(null)}
- style={{ background: '#FFFFFF', color: '#334155', border: '1px solid #CBD5E1', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: '#FFFFFF', color: '#5C3420', border: '1px solid #F3C6A5', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}
  >
  رجوع
  </button>
@@ -1946,7 +1946,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  )}
 
  {o.customerApproval === 'approved'&& o.status !== 'awaiting_customer'&& (
- <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#ECFDF5', color: '#065F46', border: '1px solid #A7F3D0'}}>
+ <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#FBF3E9', color: '#3A2113', border: '1px solid #F3C6A5'}}>
  العميل وافق على المتوفر — جاهز للتسليم للمندوب.
  </div>
  )}
@@ -1958,11 +1958,11 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  )}
 
  {['ready', 'partial_ready', 'picked_up', 'delivered', 'partial_return'].includes(o.status) && (
- <div style={{ border: '1px solid #E9D5FF', background: '#FAF5FF', borderRadius: '10px', padding: '10px', display: 'grid', gap: '8px'}}>
- <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#6B21A8'}}>
+ <div style={{ border: '1px solid #F9E4D8', background: '#FBF3E9', borderRadius: '10px', padding: '10px', display: 'grid', gap: '8px'}}>
+ <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#84301A'}}>
  مرتجع / العميل لم يستلم
  </div>
- <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#581C87'}}>
+ <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#84301A'}}>
  تسجيل المرتجع بيرجّع الأصناف المخصومة للرف على السيرفر مرة واحدة، والسبب بيظهر للعميل.
  </div>
  {returningOrderId === o.id ? (
@@ -1972,21 +1972,21 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  value={returnReasonDrafts[o.id] || ''}
  onChange={(e) => setReturnReasonDrafts((prev) => ({ ...prev, [o.id]: e.target.value }))}
  placeholder="سبب المرتجع (بيظهر للعميل)..."
- style={{ border: '1px solid #D8B4FE', borderRadius: '8px', padding: '7px 10px', fontSize: '0.78rem', background: '#FFFFFF' }}
+ style={{ border: '1px solid #F3C6A5', borderRadius: '8px', padding: '7px 10px', fontSize: '0.78rem', background: '#FFFFFF' }}
  />
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
  <button
  type="button"
  disabled={flowBusyOrderIds.has(o.id)}
  onClick={() => void confirmPharmacyReturn(o.id)}
- style={{ background: '#7C3AED', color: '#FFFFFF', border: 'none', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer' }}
+ style={{ background: '#B84A26', color: '#FFFFFF', border: 'none', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer' }}
  >
  تأكيد المرتجع ورجوع المخزون
  </button>
  <button
  type="button"
  onClick={() => setReturningOrderId(null)}
- style={{ background: '#FFFFFF', color: '#334155', border: '1px solid #CBD5E1', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer' }}
+ style={{ background: '#FFFFFF', color: '#5C3420', border: '1px solid #F3C6A5', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer' }}
  >
  رجوع
  </button>
@@ -1996,7 +1996,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  <button
  type="button"
  onClick={() => setReturningOrderId(o.id)}
- style={{ justifySelf: 'start', background: '#F3E8FF', color: '#6B21A8', border: '1.5px solid #D8B4FE', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer' }}
+ style={{ justifySelf: 'start', background: '#FBF3E9', color: '#84301A', border: '1.5px solid #F3C6A5', borderRadius: '9px', padding: '8px 16px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer' }}
  >
  مرتجع / العميل لم يستلم
  </button>
@@ -2006,8 +2006,8 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
  {/* Delivery without a courier: any pharmacy member can hand the order over. */}
  {(o.status === 'ready'|| o.status === 'partial_ready'|| o.status === 'picked_up') && (
- <div style={{ border: '1px solid #A7F3D0', background: '#F0FDF9', borderRadius: '10px', padding: '10px', display: 'grid', gap: '8px'}}>
- <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#065F46'}}>
+ <div style={{ border: '1px solid #F3C6A5', background: '#FBF3E9', borderRadius: '10px', padding: '10px', display: 'grid', gap: '8px'}}>
+ <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#3A2113'}}>
  تسليم من الصيدلية نفسها — مش لازم مندوب
  </div>
  {(() => {
@@ -2038,7 +2038,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  }));
  notify('الطلب اتسجل «مع موظف الصيدلية» — في الطريق للعميل');
  }}
- style={{ background: dispatchBlocked ? '#E2E8F0' : '#0D1F38', color: dispatchBlocked ? '#64748B' : '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 14px', fontSize: '0.76rem', fontWeight: 800, cursor: dispatchBlocked ? 'not-allowed' : 'pointer'}}
+ style={{ background: dispatchBlocked ? '#F9E4D8' : '#3A2113', color: dispatchBlocked ? '#7A5C44' : '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 14px', fontSize: '0.76rem', fontWeight: 800, cursor: dispatchBlocked ? 'not-allowed' : 'pointer'}}
  >
  استلمه موظف الصيدلية
  </button>
@@ -2064,23 +2064,23 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  }));
  notify('تم تسجيل التسليم للعميل — الطلب راح للأرشيف');
  }}
- style={{ background: dispatchBlocked ? '#E2E8F0' : '#138866', color: dispatchBlocked ? '#64748B' : '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 14px', fontSize: '0.76rem', fontWeight: 800, cursor: dispatchBlocked ? 'not-allowed' : 'pointer'}}
+ style={{ background: dispatchBlocked ? '#F9E4D8' : '#84301A', color: dispatchBlocked ? '#7A5C44' : '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 14px', fontSize: '0.76rem', fontWeight: 800, cursor: dispatchBlocked ? 'not-allowed' : 'pointer'}}
  >
  تم التسليم للعميل
  </button>
  );
  })()}
  </div>
- <div style={{ fontSize: '0.72rem', color: '#475569', fontWeight: 700 }}>
+ <div style={{ fontSize: '0.72rem', color: '#6B4E36', fontWeight: 700 }}>
  التسليم بيتسجل باسم الصيدلية، ومش بيحتاج حساب مندوب ولا ربط uid.
  </div>
  </div>
  )}
 
  {/* Courier assignment + live delivery state */}
- <div style={{ border: '1px solid #E2E8F0', borderRadius: '10px', padding: '10px', display: 'grid', gap: '8px', background: '#F8FAFC'}}>
+ <div style={{ border: '1px solid #F9E4D8', borderRadius: '10px', padding: '10px', display: 'grid', gap: '8px', background: '#FBF3E9'}}>
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px'}}>
- <span style={{ fontSize: '0.78rem', fontWeight: 900, color: '#0D1F38'}}>المندوب المسؤول عن التوصيل</span>
+ <span style={{ fontSize: '0.78rem', fontWeight: 900, color: '#3A2113'}}>المندوب المسؤول عن التوصيل</span>
  <span
  style={{
  fontSize: '0.72rem',
@@ -2090,17 +2090,17 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  background: !assignedCourier
  ? '#FEF3C7'
  : o.status === 'picked_up'
- ? '#E0F2FE'
+ ? '#F9E4D8'
  : o.status === 'delivered'|| o.status === 'partial_return'|| o.status === 'returned'
  ? '#D1FAE5'
- : '#E6F4EF',
+ : '#F9E4D8',
  color: !assignedCourier
  ? '#92400E'
  : o.status === 'picked_up'
- ? '#075985'
+ ? '#5C3420'
  : o.status === 'delivered'|| o.status === 'partial_return'|| o.status === 'returned'
- ? '#065F46'
- : '#0F6E52',
+ ? '#3A2113'
+ : '#5C3420',
  }}
  >
  {courierStateLabel}
@@ -2110,16 +2110,16 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  {assignedCourier ? (
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
  <div>
- <div style={{ fontWeight: 800, fontSize: '0.84rem', color: '#0D1F38'}}>{assignedCourier.name}</div>
- <div style={{ fontSize: '0.76rem', color: '#0097A7', fontWeight: 700 }} dir="ltr">
+ <div style={{ fontWeight: 800, fontSize: '0.84rem', color: '#3A2113'}}>{assignedCourier.name}</div>
+ <div style={{ fontSize: '0.76rem', color: '#84301A', fontWeight: 700 }} dir="ltr">
  {assignedCourier.phone}
  </div>
- <div style={{ fontSize: '0.74rem', color: '#64748B'}}>{assignedCourier.area}</div>
+ <div style={{ fontSize: '0.74rem', color: '#7A5C44'}}>{assignedCourier.area}</div>
  </div>
  <button
  type="button"
  onClick={() => setCourierEditingId(courierEditingId === o.id ? null : o.id)}
- style={{ background: '#FFFFFF', color: '#0D1F38', border: '1px solid #CBD5E1', borderRadius: '9px', padding: '6px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: '#FFFFFF', color: '#3A2113', border: '1px solid #F3C6A5', borderRadius: '9px', padding: '6px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
  >
  {courierEditingId === o.id ? 'إلغاء': 'تغيير المندوب'}
  </button>
@@ -2132,7 +2132,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
  {(!assignedCourier || courierEditingId === o.id) &&
  (myCouriers.length === 0 ? (
- <span style={{ fontSize: '0.76rem', color: '#64748B'}}>أضف مندوب من تاب «المناديب» الأول.</span>
+ <span style={{ fontSize: '0.76rem', color: '#7A5C44'}}>أضف مندوب من تاب «المناديب» الأول.</span>
  ) : (
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center'}}>
  <SmartChoiceSelect
@@ -2144,7 +2144,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  <button
  type="button"
  onClick={() => assignCourierToOrder(o.id, courierPick[o.id] || assignedCourier?.id || myCouriers[0].id)}
- style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '9px', padding: '7px 16px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '9px', padding: '7px 16px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}
  >
  تعيين
  </button>
@@ -2153,7 +2153,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  </div>
 
  {o.returnNote && (
- <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#F3E8FF', color: '#6B21A8', border: '1px solid #E9D5FF'}}>
+ <div style={{ fontSize: '0.78rem', fontWeight: 800, padding: '8px 12px', borderRadius: '10px', background: '#FBF3E9', color: '#84301A', border: '1px solid #F9E4D8'}}>
  مرتجع ورجع للمخزون: {o.returnNote}
  </div>
  )}
@@ -2180,7 +2180,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  type="button"
  disabled={acceptingOrderIds.has(o.id)}
  onClick={() => void approveAndRevealOrder(o.id, 'full')}
- style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: acceptingOrderIds.has(o.id) ? 'wait' : 'pointer', opacity: acceptingOrderIds.has(o.id) ? 0.65 : 1 }}
+ style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: acceptingOrderIds.has(o.id) ? 'wait' : 'pointer', opacity: acceptingOrderIds.has(o.id) ? 0.65 : 1 }}
  >
  <Icon name="check"size={15} style={{ verticalAlign: "-0.15em"}} /> {acceptingOrderIds.has(o.id) ? 'جاري التأكيد وخصم المخزون…' : 'تأكيد وتجهيز الطلب بالكامل'}
  </button>
@@ -2262,13 +2262,13 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
  {/* Private Encrypted 24h Auto-Expiring Chat Drawer */}
  {isChatOpen && (
- <div style={{ background: '#0F172A', color: '#F8FAFC', borderRadius: '12px', padding: '12px', display: 'grid', gap: '8px', border: '1px solid #1E293B'}}>
- <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px', borderBottom: '1px solid #1E293B', paddingBottom: '8px'}}>
+ <div style={{ background: '#241610', color: '#FBF3E9', borderRadius: '12px', padding: '12px', display: 'grid', gap: '8px', border: '1px solid #3A2113'}}>
+ <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px', borderBottom: '1px solid #3A2113', paddingBottom: '8px'}}>
  <div>
- <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#34D399'}}>
+ <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#B84A26'}}>
  محادثة خاصة مع {o.patientName}
  </div>
- <div style={{ fontSize: '0.7rem', color: '#94A3B8'}}>
+ <div style={{ fontSize: '0.7rem', color: '#A98A6D'}}>
  يُحذف محتواها من الخادم بعد 24 ساعة من آخر رسالة (متبقي ~{hoursLeft} ساعة)
  </div>
  </div>
@@ -2283,7 +2283,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
  <div style={{ display: 'grid', gap: '6px', maxHeight: '220px', overflowY: 'auto', padding: '2px'}}>
  {visibleChat.length === 0 ? (
- <div style={{ fontSize: '0.76rem', color: '#94A3B8', textAlign: 'center', padding: '10px'}}>
+ <div style={{ fontSize: '0.76rem', color: '#A98A6D', textAlign: 'center', padding: '10px'}}>
  لا توجد رسائل نشطة حالياً — ابدأ محادثة خاصة مع المريض هنا.
  </div>
  ) : (
@@ -2296,7 +2296,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  padding: '7px 10px',
  borderRadius: '10px',
  fontSize: '0.78rem',
- background: m.sender === 'pharmacist'? '#138866': '#1E293B',
+ background: m.sender === 'pharmacist'? '#84301A': '#3A2113',
  color: '#FFFFFF',
  }}
  >
@@ -2318,12 +2318,12 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  if (e.key === 'Enter') sendPrivateOrderMessage(o.id);
  }}
  placeholder="اكتب رسالة خاصة للمريض..."
- style={{ flex: 1, border: '1px solid #334155', background: '#1E293B', color: '#FFFFFF', borderRadius: '9px', padding: '7px 10px', fontSize: '0.78rem'}}
+ style={{ flex: 1, border: '1px solid #5C3420', background: '#3A2113', color: '#FFFFFF', borderRadius: '9px', padding: '7px 10px', fontSize: '0.78rem'}}
  />
  <button
  type="button"
  onClick={() => sendPrivateOrderMessage(o.id)}
- style={{ background: '#10B981', color: '#052E16', border: 'none', borderRadius: '9px', padding: '7px 14px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer'}}
+ style={{ background: '#84301A', color: '#052E16', border: 'none', borderRadius: '9px', padding: '7px 14px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer'}}
  >
  إرسال
  </button>
@@ -2336,8 +2336,8 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  )}
 
  {archivedOrders.length > 0 && (
- <details style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '14px', padding: '10px 12px'}}>
- <summary style={{ cursor: 'pointer', fontWeight: 900, fontSize: '0.86rem', color: '#334155'}}> الأرشيف ({archivedOrders.length})</summary>
+ <details style={{ background: '#FBF3E9', border: '1px solid #F9E4D8', borderRadius: '14px', padding: '10px 12px'}}>
+ <summary style={{ cursor: 'pointer', fontWeight: 900, fontSize: '0.86rem', color: '#5C3420'}}> الأرشيف ({archivedOrders.length})</summary>
  <div style={{ display: 'grid', gap: '8px', marginTop: '10px'}}>
  {archivedOrders.map((o) => {
  const archiveLabel: Record<string, string> = {
@@ -2350,14 +2350,14 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  cancelled: 'ملغي — رجع للمخزون',
  };
  return (
- <div key={o.id} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '9px 12px', fontSize: '0.78rem', color: '#475569'}}>
- <span style={{ fontWeight: 800, color: '#0D1F38'}}>{o.patientName}</span>
+ <div key={o.id} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', background: '#FFFFFF', border: '1px solid #F9E4D8', borderRadius: '10px', padding: '9px 12px', fontSize: '0.78rem', color: '#6B4E36'}}>
+ <span style={{ fontWeight: 800, color: '#3A2113'}}>{o.patientName}</span>
  <span>({o.id})</span>
  <span>{o.collectedCash} ج.م</span>
  <span>{archiveLabel[o.status] || o.status}</span>
  <span>{o.archivedAt ? new Date(o.archivedAt).toLocaleDateString('ar-EG') : o.time}</span>
  {o.returnNote && (
- <span style={{ flexBasis: '100%', color: '#6B21A8', fontWeight: 700 }}>
+ <span style={{ flexBasis: '100%', color: '#84301A', fontWeight: 700 }}>
  مرتجع رجع للمخزون: {o.returnNote}
  </span>
  )}
@@ -2367,7 +2367,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  </span>
  )}
  {o.status === 'cancelled'&& (o.cancelReason || o.rejectionReason) && (
- <span style={{ flexBasis: '100%', color: '#334155', fontWeight: 700 }}>
+ <span style={{ flexBasis: '100%', color: '#5C3420', fontWeight: 700 }}>
  سبب الإلغاء: {o.cancelReason || o.rejectionReason}
  </span>
  )}
@@ -2382,20 +2382,20 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
  {tab === 'couriers'&& (
  <div style={{ display: 'grid', gap: '14px'}}>
- <div style={{ background: '#FFFFFF', padding: '14px', borderRadius: '14px', border: '1px solid #A7F3D0', display: 'grid', gap: '10px'}}>
- <strong style={{ fontSize: '0.88rem', color: '#0D1F38'}}>إضافة مندوب توصيل جديد لصيدليتك</strong>
+ <div style={{ background: '#FFFFFF', padding: '14px', borderRadius: '14px', border: '1px solid #F3C6A5', display: 'grid', gap: '10px'}}>
+ <strong style={{ fontSize: '0.88rem', color: '#3A2113'}}>إضافة مندوب توصيل جديد لصيدليتك</strong>
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px'}}>
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#5C3420'}}>
  <span>اسم المندوب</span>
- <input type="text"value={newCurName} onChange={(e) => setNewCurName(e.target.value)} placeholder="اكتب اسم المندوب"style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
+ <input type="text"value={newCurName} onChange={(e) => setNewCurName(e.target.value)} placeholder="اكتب اسم المندوب"style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
  </label>
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#5C3420'}}>
  <span>رقم موبايل المندوب</span>
- <input type="tel"dir="ltr"value={newCurPhone} onChange={(e) => setNewCurPhone(e.target.value)} placeholder="أدخل رقم الموبايل"style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
+ <input type="tel"dir="ltr"value={newCurPhone} onChange={(e) => setNewCurPhone(e.target.value)} placeholder="أدخل رقم الموبايل"style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
  </label>
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#5C3420'}}>
  <span>منطقة التوصيل</span>
- <input type="text"value={newCurArea} onChange={(e) => setNewCurArea(e.target.value)} placeholder="نطاق التغطية"style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
+ <input type="text"value={newCurArea} onChange={(e) => setNewCurArea(e.target.value)} placeholder="نطاق التغطية"style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
  </label>
  </div>
  <button
@@ -2414,23 +2414,23 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  setNewCurArea('');
  notify('تمت إضافة المندوب لقائمة الصيدلية بنجاح');
  }}
- style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer', width: 'fit-content'}}
+ style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer', width: 'fit-content'}}
  >
  إضافة المندوب
  </button>
  </div>
  {myCouriers.length === 0 ? (
- <div style={{ padding: '18px', textAlign: 'center', color: '#64748B', fontWeight: 700, background: '#FFFFFF', borderRadius: '12px', border: '1px solid #E2E8F0'}}>
+ <div style={{ padding: '18px', textAlign: 'center', color: '#7A5C44', fontWeight: 700, background: '#FFFFFF', borderRadius: '12px', border: '1px solid #F9E4D8'}}>
  لا يوجد مناديب مضافون بعد.
  </div>
  ) : (
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px'}}>
  {myCouriers.map((c) => (
- <div key={c.id} style={{ background: '#FFFFFF', padding: '12px', borderRadius: '12px', border: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
+ <div key={c.id} style={{ background: '#FFFFFF', padding: '12px', borderRadius: '12px', border: '1px solid #F9E4D8', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
  <div>
  <div style={{ fontWeight: 800, fontSize: '0.88rem'}}>{c.name}</div>
- <div style={{ fontSize: '0.8rem', color: '#0097A7', fontWeight: 700 }} dir="ltr">{c.phone}</div>
- <div style={{ fontSize: '0.76rem', color: '#64748B'}}>{c.area}</div>
+ <div style={{ fontSize: '0.8rem', color: '#84301A', fontWeight: 700 }} dir="ltr">{c.phone}</div>
+ <div style={{ fontSize: '0.76rem', color: '#7A5C44'}}>{c.area}</div>
  </div>
  <button
  type="button"
@@ -2471,11 +2471,11 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
  {tab === 'stock'&& (
  <div style={{ display: 'grid', gap: '14px'}}>
- <div style={{ background: 'linear-gradient(135deg, #071E2E 0%, #0F5E56 100%)', color: '#FFFFFF', padding: '14px', borderRadius: '14px', display: 'grid', gap: '8px'}}>
+ <div style={{ background: 'linear-gradient(135deg, #241610 0%, #5C3420 100%)', color: '#FFFFFF', padding: '14px', borderRadius: '14px', display: 'grid', gap: '8px'}}>
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
  <div>
- <strong style={{ fontSize: '0.9rem', color: '#6EE7B7'}}> استيراد مخزون الصيدلية بالكامل من شيت Excel أو CSV</strong>
- <div style={{ fontSize: '0.75rem', color: '#CBD5E1'}}>
+ <strong style={{ fontSize: '0.9rem', color: '#D97B4F'}}> استيراد مخزون الصيدلية بالكامل من شيت Excel أو CSV</strong>
+ <div style={{ fontSize: '0.75rem', color: '#F3C6A5'}}>
  السيستم بيفك ملف الـ .xlsx أو .csv تلقائياً على جهازك ويطابق الباركود والأسماء مع موسوعة دوايا ويغذّي «مركز القرارات الذكي» فوراً.
  </div>
  </div>
@@ -2508,7 +2508,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  exportPharmacyStockCsv(ph.name, exportRows);
  notify(`تم تصدير ${exportRows.length} صنف إلى ملف Excel/CSV بنجاح`);
  }}
- style={{ background: 'rgba(52,211,153,0.2)', color: '#A7F3D0', border: '1px solid rgba(52,211,153,0.45)', borderRadius: '9px', padding: '6px 12px', fontSize: '0.74rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: 'rgba(184, 74, 38, 0.2)', color: '#F3C6A5', border: '1px solid rgba(184, 74, 38, 0.45)', borderRadius: '9px', padding: '6px 12px', fontSize: '0.74rem', fontWeight: 800, cursor: 'pointer'}}
  >
  تصدير المخزون الحالي
  </button>
@@ -2519,7 +2519,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  display: 'inline-flex',
  alignItems: 'center',
  gap: '8px',
- background: '#10B981',
+ background: '#84301A',
  color: '#052E16',
  padding: '8px 14px',
  borderRadius: '10px',
@@ -2544,21 +2544,21 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  </div>
 
  {/* Quick Barcode Stock & POS Scanner (USB Scanner + Camera) */}
- <div style={{ background: '#FFFFFF', border: '1.5px solid #CBD5E1', borderRadius: '14px', padding: '12px', display: 'grid', gap: '8px'}}>
+ <div style={{ background: '#FFFFFF', border: '1.5px solid #F3C6A5', borderRadius: '14px', padding: '12px', display: 'grid', gap: '8px'}}>
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
- <strong style={{ fontSize: '0.86rem', color: '#0D1F38'}}> مسح الباركود السريع (سكانر USB أو كاميرا الموبايل)</strong>
+ <strong style={{ fontSize: '0.86rem', color: '#3A2113'}}> مسح الباركود السريع (سكانر USB أو كاميرا الموبايل)</strong>
  <div style={{ display: 'flex', gap: '6px'}}>
  <button
  type="button"
  onClick={() => setBarcodeMode('sell')}
- style={{ padding: '4px 10px', borderRadius: '8px', border: 'none', background: barcodeMode === 'sell'? '#DC2626': '#F1F5F9', color: barcodeMode === 'sell'? '#FFFFFF': '#475569', fontSize: '0.74rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ padding: '4px 10px', borderRadius: '8px', border: 'none', background: barcodeMode === 'sell'? '#DC2626': '#FBF3E9', color: barcodeMode === 'sell'? '#FFFFFF': '#6B4E36', fontSize: '0.74rem', fontWeight: 800, cursor: 'pointer'}}
  >
  − بيع سريع (كاشير)
  </button>
  <button
  type="button"
  onClick={() => setBarcodeMode('receive')}
- style={{ padding: '4px 10px', borderRadius: '8px', border: 'none', background: barcodeMode === 'receive'? '#138866': '#F1F5F9', color: barcodeMode === 'receive'? '#FFFFFF': '#475569', fontSize: '0.74rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ padding: '4px 10px', borderRadius: '8px', border: 'none', background: barcodeMode === 'receive'? '#84301A': '#FBF3E9', color: barcodeMode === 'receive'? '#FFFFFF': '#6B4E36', fontSize: '0.74rem', fontWeight: 800, cursor: 'pointer'}}
  >
  + إضافة للمخزون
  </button>
@@ -2574,19 +2574,19 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  if (e.key === 'Enter') applyBarcodeAction(barcodeInput);
  }}
  placeholder="امسح الباركود بسكانر الكمبيوتر أو اكتبه واضغط Enter..."
- style={{ flex: 1, minWidth: '180px', border: '1.5px solid #CBD5E1', borderRadius: '9px', padding: '8px 10px', fontSize: '0.82rem', fontWeight: 700 }}
+ style={{ flex: 1, minWidth: '180px', border: '1.5px solid #F3C6A5', borderRadius: '9px', padding: '8px 10px', fontSize: '0.82rem', fontWeight: 700 }}
  />
  <button
  type="button"
  onClick={() => applyBarcodeAction(barcodeInput)}
- style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '9px', padding: '8px 14px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: '#3A2113', color: '#FFFFFF', border: 'none', borderRadius: '9px', padding: '8px 14px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}
  >
  تنفيذ
  </button>
  <button
  type="button"
  onClick={() => void toggleCameraBarcodeScanner()}
- style={{ background: cameraScanActive ? '#DC2626': '#ECFDF5', color: cameraScanActive ? '#FFFFFF': '#065F46', border: '1px solid #10B981', borderRadius: '9px', padding: '8px 12px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: cameraScanActive ? '#DC2626': '#FBF3E9', color: cameraScanActive ? '#FFFFFF': '#3A2113', border: '1px solid #84301A', borderRadius: '9px', padding: '8px 12px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}
  >
  {cameraScanActive ? 'إغلاق الكاميرا ': 'فتح الكاميرا'}
  </button>
@@ -2595,12 +2595,12 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  <div id="dawaya-stock-barcode-reader"style={{ width: '100%', maxWidth: '340px', marginInline: 'auto', borderRadius: '10px', overflow: 'hidden'}} />
  )}
  </div>
- <div style={{ background: '#FFFFFF', padding: '14px', borderRadius: '14px', border: '1px solid #A7F3D0', display: 'grid', gap: '10px'}}>
+ <div style={{ background: '#FFFFFF', padding: '14px', borderRadius: '14px', border: '1px solid #F3C6A5', display: 'grid', gap: '10px'}}>
  <strong style={{ fontSize: '0.86rem'}}>اختيار الدواء للتوريد أو الخصم الأوفلاين</strong>
  {renderRealMedPicker()}
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px'}}>
  <div style={{ display: 'flex', gap: '8px', alignItems: 'center'}}>
- <input type="number"min={1} value={receiveQty} onChange={(e) => setReceiveQty(e.target.value)} style={{ width: '76px', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px', fontWeight: 800 }} />
+ <input type="number"min={1} value={receiveQty} onChange={(e) => setReceiveQty(e.target.value)} style={{ width: '76px', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '8px', fontWeight: 800 }} />
  <SmartChoiceSelect value={receiveDest} onChange={(v) => setReceiveDest(v as 'shelf'| 'warehouse')} options={[{ value: 'shelf', label: 'للرف'}, { value: 'warehouse', label: 'للمخزن'}]} />
  <button
  type="button"
@@ -2632,14 +2632,14 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  });
  notify(`تم تسجيل توريد +${qty} علبة`);
  }}
- style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 14px', fontWeight: 800, fontSize: '0.78rem', cursor: selectedMedId ? 'pointer': 'not-allowed', opacity: selectedMedId ? 1 : 0.5 }}
+ style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 14px', fontWeight: 800, fontSize: '0.78rem', cursor: selectedMedId ? 'pointer': 'not-allowed', opacity: selectedMedId ? 1 : 0.5 }}
  >
  توريد
  </button>
  </div>
 
  <div style={{ display: 'flex', gap: '8px', alignItems: 'center'}}>
- <input type="number"min={1} value={offlineQty} onChange={(e) => setOfflineQty(e.target.value)} style={{ width: '76px', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px', fontWeight: 800 }} />
+ <input type="number"min={1} value={offlineQty} onChange={(e) => setOfflineQty(e.target.value)} style={{ width: '76px', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '8px', fontWeight: 800 }} />
  <button
  type="button"
  disabled={!selectedMedId}
@@ -2669,7 +2669,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  if (!applied) { notifyError(`المخزون مش كافي لبيع ${qty} شريط من ${selectedMedName} — ما اتخصمش حاجة.`); return; }
  notify(`تم خصم ${qty} شريط (بيع أوفلاين)`);
  }}
- style={{ flex: 1, background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px', fontWeight: 800, fontSize: '0.78rem', cursor: selectedMedId ? 'pointer': 'not-allowed', opacity: selectedMedId ? 1 : 0.5 }}
+ style={{ flex: 1, background: '#3A2113', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px', fontWeight: 800, fontSize: '0.78rem', cursor: selectedMedId ? 'pointer': 'not-allowed', opacity: selectedMedId ? 1 : 0.5 }}
  >
  خصم بيع أوفلاين (شريط)
  </button>
@@ -2678,14 +2678,14 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  </div>
 
  {myInventoryEntries.length === 0 ? (
- <div style={{ padding: '20px', textAlign: 'center', color: '#64748B', fontWeight: 700, background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E2E8F0'}}>
+ <div style={{ padding: '20px', textAlign: 'center', color: '#7A5C44', fontWeight: 700, background: '#FFFFFF', borderRadius: '14px', border: '1px solid #F9E4D8'}}>
  لا توجد أصناف مسجلة في جرد صيدليتك بعد — ابحث عن أي دواء بالأعلى وسجّل كميته الواردة.
  </div>
  ) : (
- <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E2E8F0', overflowX: 'auto'}}>
+ <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #F9E4D8', overflowX: 'auto'}}>
  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem', textAlign: 'right'}}>
  <thead>
- <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0'}}>
+ <tr style={{ background: '#FBF3E9', borderBottom: '1px solid #F9E4D8'}}>
  <th style={{ padding: '10px'}}>الدواء</th>
  <th style={{ padding: '10px'}}>رصيد الرف الدقيق</th>
  <th style={{ padding: '10px'}}>سعر العلبة للعميل</th>
@@ -2694,10 +2694,10 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  </thead>
  <tbody>
  {myInventoryEntries.map(([medId, inv]) => (
- <tr key={medId} style={{ borderBottom: '1px solid #F1F5F9'}}>
+ <tr key={medId} style={{ borderBottom: '1px solid #FBF3E9'}}>
  <td style={{ padding: '10px', fontWeight: 800 }}>{medNameById[medId]?.name || medId}</td>
- <td style={{ padding: '10px', fontWeight: 700, color: '#138866'}}>{formatShelfBreakdown(state, ph.id, medId)}</td>
- <td style={{ padding: '10px', fontWeight: 800 }}>{computeUnitPricing(state, ph.id, medId, medNameById[medId]?.price).boxPrice || 'غير متاح'} ج.م{unifiedPrices && <small style={{ display: 'block', color: '#047857'}}>موحّد من الموسوعة</small>}</td>
+ <td style={{ padding: '10px', fontWeight: 700, color: '#84301A'}}>{formatShelfBreakdown(state, ph.id, medId)}</td>
+ <td style={{ padding: '10px', fontWeight: 800 }}>{computeUnitPricing(state, ph.id, medId, medNameById[medId]?.price).boxPrice || 'غير متاح'} ج.م{unifiedPrices && <small style={{ display: 'block', color: '#5C3420'}}>موحّد من الموسوعة</small>}</td>
  <td style={{ padding: '10px'}}>
  <button
  type="button"
@@ -2713,7 +2713,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  };
  })
  }
- style={{ border: 'none', borderRadius: '8px', padding: '5px 10px', fontWeight: 800, fontSize: '0.74rem', cursor: 'pointer', background: inv.outOfStock ? '#FFE4E6': '#ECFDF5', color: inv.outOfStock ? '#9F1239': '#065F46'}}
+ style={{ border: 'none', borderRadius: '8px', padding: '5px 10px', fontWeight: 800, fontSize: '0.74rem', cursor: 'pointer', background: inv.outOfStock ? '#FFE4E6': '#FBF3E9', color: inv.outOfStock ? '#9F1239': '#3A2113'}}
  >
  {inv.outOfStock ? 'غير متوفر (نقص)': 'متوفر للطلب'}
  </button>
@@ -2726,12 +2726,12 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  )}
 
  {myLedger.length > 0 && (
- <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E2E8F0', padding: '12px', display: 'grid', gap: '6px'}}>
+ <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #F9E4D8', padding: '12px', display: 'grid', gap: '6px'}}>
  <strong style={{ fontSize: '0.82rem'}}>آخر حركات المخزون</strong>
  {myLedger.slice(0, 8).map((mv) => (
- <div key={mv.id} style={{ fontSize: '0.78rem', display: 'flex', justifyContent: 'space-between', padding: '6px 10px', borderRadius: '8px', background: '#F8FAFC'}}>
+ <div key={mv.id} style={{ fontSize: '0.78rem', display: 'flex', justifyContent: 'space-between', padding: '6px 10px', borderRadius: '8px', background: '#FBF3E9'}}>
  <span><strong>{mv.medName}</strong> — {mv.note}</span>
- <strong style={{ color: mv.type === 'receive'|| mv.type === 'return'? '#138866': '#0D1F38'}}>{mv.delta}</strong>
+ <strong style={{ color: mv.type === 'receive'|| mv.type === 'return'? '#84301A': '#3A2113'}}>{mv.delta}</strong>
  </div>
  ))}
  </div>
@@ -2740,8 +2740,8 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  )}
 
  {tab === 'formula'&& (
- <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #A7F3D0', padding: '16px', display: 'grid', gap: '12px'}}>
- {unifiedPrices && <div style={{ padding: '12px', background: '#ECFDF5', color: '#065F46', borderRadius: '10px', fontWeight: 800 }}>السعر الموحّد شغال: الأسعار من الموسوعة ومقفولة هنا. أسعار صيدليتك القديمة محفوظة.</div>}
+ <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #F3C6A5', padding: '16px', display: 'grid', gap: '12px'}}>
+ {unifiedPrices && <div style={{ padding: '12px', background: '#FBF3E9', color: '#3A2113', borderRadius: '10px', fontWeight: 800 }}>السعر الموحّد شغال: الأسعار من الموسوعة ومقفولة هنا. أسعار صيدليتك القديمة محفوظة.</div>}
  <strong style={{ fontSize: '0.9rem'}}>معادلة التجزئة وزيادة الفرط (الحد الأقصى من الأدمن +{state.maxMarkupCapPct}%)</strong>
  {renderRealMedPicker()}
  {calc && (
@@ -2761,11 +2761,11 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  unitRules: { ...prev.unitRules, [ph.id]: { ...(prev.unitRules[ph.id] || {}), [selectedMedId]: { ...calc, boxPrice: val } } },
  }));
  }}
- style={{ width: '100%', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px', fontWeight: 800 }}
+ style={{ width: '100%', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '8px', fontWeight: 800 }}
  />
  </div>
  <div>
- <label style={{ fontSize: '0.74rem', fontWeight: 700, color: calc.markupActive ? '#B45309': '#94A3B8'}}>
+ <label style={{ fontSize: '0.74rem', fontWeight: 700, color: calc.markupActive ? '#B45309': '#A98A6D'}}>
  أساس سعر الفرط (حد أقصى {calc.maxAllowedBase})
  </label>
  <input
@@ -2779,7 +2779,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  unitRules: { ...prev.unitRules, [ph.id]: { ...(prev.unitRules[ph.id] || {}), [selectedMedId]: { ...calc, looseBoxBase: val } } },
  }));
  }}
- style={{ width: '100%', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px', fontWeight: 800, background: calc.markupActive ? '#FFFBEB': '#F1F5F9'}}
+ style={{ width: '100%', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '8px', fontWeight: 800, background: calc.markupActive ? '#FFFBEB': '#FBF3E9'}}
  />
  </div>
  <div>
@@ -2794,7 +2794,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  unitRules: { ...prev.unitRules, [ph.id]: { ...(prev.unitRules[ph.id] || {}), [selectedMedId]: { ...calc, stripsPerBox: val } } },
  }));
  }}
- style={{ width: '100%', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px', fontWeight: 800 }}
+ style={{ width: '100%', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '8px', fontWeight: 800 }}
  />
  </div>
  <div>
@@ -2809,14 +2809,14 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  unitRules: { ...prev.unitRules, [ph.id]: { ...(prev.unitRules[ph.id] || {}), [selectedMedId]: { ...calc, tabsPerStrip: val } } },
  }));
  }}
- style={{ width: '100%', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px', fontWeight: 800 }}
+ style={{ width: '100%', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '8px', fontWeight: 800 }}
  />
  </div>
  </div>
- <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', background: '#0D1F38', color: '#FFFFFF', padding: '14px', borderRadius: '14px', textAlign: 'center'}}>
- <div><div style={{ fontSize: '0.72rem', color: '#CBD5E1'}}>العلبة</div><strong>{calc.boxPrice} ج.م</strong></div>
- <div><div style={{ fontSize: '0.72rem', color: '#CBD5E1'}}>الشريط</div><strong style={{ color: '#6EE7B7'}}>{calc.stripPrice} ج.م</strong></div>
- <div><div style={{ fontSize: '0.72rem', color: '#CBD5E1'}}>الحباية</div><strong style={{ color: '#67E8F9'}}>{calc.tabletPrice} ج.م</strong></div>
+ <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', background: '#3A2113', color: '#FFFFFF', padding: '14px', borderRadius: '14px', textAlign: 'center'}}>
+ <div><div style={{ fontSize: '0.72rem', color: '#F3C6A5'}}>العلبة</div><strong>{calc.boxPrice} ج.م</strong></div>
+ <div><div style={{ fontSize: '0.72rem', color: '#F3C6A5'}}>الشريط</div><strong style={{ color: '#D97B4F'}}>{calc.stripPrice} ج.م</strong></div>
+ <div><div style={{ fontSize: '0.72rem', color: '#F3C6A5'}}>الحباية</div><strong style={{ color: '#D97B4F'}}>{calc.tabletPrice} ج.م</strong></div>
  </div>
  </>
  )}
@@ -2825,12 +2825,12 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
 
  {tab === 'coupons'&& (
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px'}}>
- <div style={{ background: '#FFFFFF', padding: '14px', borderRadius: '14px', border: '1px solid #E2E8F0', display: 'grid', gap: '8px'}}>
+ <div style={{ background: '#FFFFFF', padding: '14px', borderRadius: '14px', border: '1px solid #F9E4D8', display: 'grid', gap: '8px'}}>
  <strong style={{ fontSize: '0.86rem'}}>إنشاء كود خصم خاص بصيدليتك</strong>
  <div style={{ display: 'grid', gridTemplateColumns: '1fr 70px 70px', gap: '6px'}}>
- <input type="text"value={promoCode} onChange={(e) => setPromoCode(e.target.value.toUpperCase())} placeholder="الكود"style={{ border: '1px solid #CBD5E1', borderRadius: '8px', padding: '7px', fontWeight: 800 }} />
- <input type="number"value={promoPct} onChange={(e) => setPromoPct(e.target.value)} placeholder="%"style={{ border: '1px solid #CBD5E1', borderRadius: '8px', padding: '7px', fontWeight: 800 }} />
- <input type="number"value={promoMax} onChange={(e) => setPromoMax(e.target.value)} placeholder="حد"style={{ border: '1px solid #CBD5E1', borderRadius: '8px', padding: '7px', fontWeight: 800 }} />
+ <input type="text"value={promoCode} onChange={(e) => setPromoCode(e.target.value.toUpperCase())} placeholder="الكود"style={{ border: '1px solid #F3C6A5', borderRadius: '8px', padding: '7px', fontWeight: 800 }} />
+ <input type="number"value={promoPct} onChange={(e) => setPromoPct(e.target.value)} placeholder="%"style={{ border: '1px solid #F3C6A5', borderRadius: '8px', padding: '7px', fontWeight: 800 }} />
+ <input type="number"value={promoMax} onChange={(e) => setPromoMax(e.target.value)} placeholder="حد"style={{ border: '1px solid #F3C6A5', borderRadius: '8px', padding: '7px', fontWeight: 800 }} />
  </div>
  <button
  type="button"
@@ -2843,19 +2843,19 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  setPromoCode('');
  notify('تم إنشاء كود الخصم الخاص بصيدليتك');
  }}
- style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer'}}
+ style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer'}}
  >
  إنشاء الكود
  </button>
  {myPromos.map((p) => (
- <div key={p.code} style={{ fontSize: '0.78rem', display: 'flex', justifyContent: 'space-between', padding: '6px 10px', background: '#F8FAFC', borderRadius: '8px'}}>
+ <div key={p.code} style={{ fontSize: '0.78rem', display: 'flex', justifyContent: 'space-between', padding: '6px 10px', background: '#FBF3E9', borderRadius: '8px'}}>
  <strong>{p.code} ({p.discountPct}%)</strong>
  <span>حد {p.maxUsesPerUser} مرة/عميل</span>
  </div>
  ))}
  </div>
 
- <div style={{ background: '#FFFFFF', padding: '14px', borderRadius: '14px', border: '1px solid #E2E8F0', display: 'grid', gap: '8px', alignContent: 'start'}}>
+ <div style={{ background: '#FFFFFF', padding: '14px', borderRadius: '14px', border: '1px solid #F9E4D8', display: 'grid', gap: '8px', alignContent: 'start'}}>
  <strong style={{ fontSize: '0.86rem'}}>إرسال رسالة كود خصم للعملاء الدائمين (VIP)</strong>
  <button
  type="button"
@@ -2869,7 +2869,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  }));
  notify(`تم إرسال رسالة الكود ${code} إلى صندوق رسائل العملاء`);
  }}
- style={{ background: myPromos.length > 0 ? '#0D1F38': '#CBD5E1', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.8rem', cursor: myPromos.length > 0 ? 'pointer': 'not-allowed'}}
+ style={{ background: myPromos.length > 0 ? '#3A2113': '#F3C6A5', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.8rem', cursor: myPromos.length > 0 ? 'pointer': 'not-allowed'}}
  >
  {myPromos.length > 0 ? `إرسال الكود (${myPromos[0].code}) للعميل الدائم`: 'أنشئ كود خصم أولاً للإرسال'}
  </button>
@@ -2880,7 +2880,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  {tab === 'rx_chat'&& (
  <div style={{ display: 'grid', gap: '12px'}}>
  {myRxThreads.length === 0 ? (
- <div style={{ padding: '24px', textAlign: 'center', color: '#64748B', fontWeight: 700, background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E2E8F0'}}>
+ <div style={{ padding: '24px', textAlign: 'center', color: '#7A5C44', fontWeight: 700, background: '#FFFFFF', borderRadius: '14px', border: '1px solid #F9E4D8'}}>
  لا توجد روشتات أو رسائل واردة من العملاء لصيدليتك حالياً.
  </div>
  ) : (
@@ -2888,31 +2888,31 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  const replyVal = rxReplyDrafts[th.id] || '';
  const quoteVal = rxQuoteDrafts[th.id] || (th.quotedTotalEgp ? String(th.quotedTotalEgp) : '');
  return (
- <div key={th.id} style={{ background: '#FFFFFF', padding: '16px', borderRadius: '14px', border: '1px solid #CBD5E1', display: 'grid', gap: '10px'}}>
- <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', borderBottom: '1px solid #E2E8F0', paddingBottom: '8px'}}>
+ <div key={th.id} style={{ background: '#FFFFFF', padding: '16px', borderRadius: '14px', border: '1px solid #F3C6A5', display: 'grid', gap: '10px'}}>
+ <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', borderBottom: '1px solid #F9E4D8', paddingBottom: '8px'}}>
  <div>
- <strong style={{ color: '#0D1F38'}}>{th.patientName} — محادثة ({th.id})</strong>
+ <strong style={{ color: '#3A2113'}}>{th.patientName} — محادثة ({th.id})</strong>
  {typeof th.quotedTotalEgp === 'number'&& th.quotedTotalEgp > 0 && (
- <div style={{ fontSize: '0.82rem', color: '#0F7659', fontWeight: 800 }}>التسعيرة المرسلة: {th.quotedTotalEgp.toLocaleString()} ج.م</div>
+ <div style={{ fontSize: '0.82rem', color: '#5C3420', fontWeight: 800 }}>التسعيرة المرسلة: {th.quotedTotalEgp.toLocaleString()} ج.م</div>
  )}
  </div>
- <span style={{ padding: '4px 10px', borderRadius: '999px', fontSize: '0.76rem', fontWeight: 800, background: th.status === 'quoted'? '#ECFDF5': '#FEF3C7', color: th.status === 'quoted'? '#065F46': '#92400E'}}>
+ <span style={{ padding: '4px 10px', borderRadius: '999px', fontSize: '0.76rem', fontWeight: 800, background: th.status === 'quoted'? '#FBF3E9': '#FEF3C7', color: th.status === 'quoted'? '#3A2113': '#92400E'}}>
  {th.status === 'quoted'? 'تم إرسال التسعيرة': th.status === 'approved'? 'مؤكد': 'بانتظار رد الصيدلي'}
  </span>
  </div>
 
  {th.prescriptionImageUrl && (
  <div>
- <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569', marginBottom: '4px'}}>صورة الروشتة المرفقة:</div>
+ <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B4E36', marginBottom: '4px'}}>صورة الروشتة المرفقة:</div>
  <a href={th.prescriptionImageUrl} target="_blank"rel="noopener noreferrer">
- <img src={th.prescriptionImageUrl} alt="روشتة العميل"style={{ maxWidth: '280px', width: '100%', borderRadius: '10px', border: '1px solid #CBD5E1', display: 'block'}} />
+ <img src={th.prescriptionImageUrl} alt="روشتة العميل"style={{ maxWidth: '280px', width: '100%', borderRadius: '10px', border: '1px solid #F3C6A5', display: 'block'}} />
  </a>
  </div>
  )}
 
- <div style={{ display: 'grid', gap: '6px', background: '#F8FAFC', padding: '10px', borderRadius: '10px', border: '1px solid #E2E8F0'}}>
+ <div style={{ display: 'grid', gap: '6px', background: '#FBF3E9', padding: '10px', borderRadius: '10px', border: '1px solid #F9E4D8'}}>
  {th.messages.map((m, idx) => (
- <div key={idx} style={{ fontSize: '0.82rem', color: '#0D1F38'}}>
+ <div key={idx} style={{ fontSize: '0.82rem', color: '#3A2113'}}>
  <strong>{m.sender === 'patient'? `${th.patientName}:`: 'الصيدلية:'}</strong> {m.text}
  {m.imageDataUrl && m.imageDataUrl !== th.prescriptionImageUrl && (
  <img src={m.imageDataUrl} alt="مرفق"style={{ maxWidth: '200px', borderRadius: '8px', display: 'block', marginTop: '4px'}} />
@@ -2927,7 +2927,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  value={replyVal}
  onChange={(e) => setRxReplyDrafts((prev) => ({ ...prev, [th.id]: e.target.value }))}
  placeholder="اكتب رد الصيدلي للعميل (التوفر / البديل / التعليمات)..."
- style={{ flex: 2, minWidth: '200px', border: '1px solid #CBD5E1', borderRadius: '8px', padding: '8px 10px', fontSize: '0.82rem'}}
+ style={{ flex: 2, minWidth: '200px', border: '1px solid #F3C6A5', borderRadius: '8px', padding: '8px 10px', fontSize: '0.82rem'}}
  />
  <input
  type="number"
@@ -2935,7 +2935,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  value={quoteVal}
  onChange={(e) => setRxQuoteDrafts((prev) => ({ ...prev, [th.id]: e.target.value }))}
  placeholder="التسعيرة (ج.م)"
- style={{ width: '120px', border: '1px solid #CBD5E1', borderRadius: '8px', padding: '8px 10px', fontSize: '0.82rem', fontWeight: 700 }}
+ style={{ width: '120px', border: '1px solid #F3C6A5', borderRadius: '8px', padding: '8px 10px', fontSize: '0.82rem', fontWeight: 700 }}
  />
  <button
  type="button"
@@ -2962,7 +2962,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  setRxReplyDrafts((prev) => ({ ...prev, [th.id]: ''}));
  notify(`تم إرسال الرد${qNum > 0 ? `والتسعيرة (${qNum} ج.م)`: ''} إلى ${th.patientName}`);
  }}
- style={{ background: '#0F7659', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '8px 14px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer'}}
+ style={{ background: '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '8px 14px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer'}}
  >
  إرسال الرد / التسعيرة
  </button>
@@ -2980,9 +2980,9 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  pharmacyId={ph.id}
  notify={(msg, isError) => { if (isError) notifyError(msg); else notify(msg); }}
  />
- <div style={{ background: '#FFFFFF', padding: '16px', borderRadius: '14px', border: '1px solid #E2E8F0', maxWidth: '420px', display: 'grid', gap: '10px'}}>
+ <div style={{ background: '#FFFFFF', padding: '16px', borderRadius: '14px', border: '1px solid #F9E4D8', maxWidth: '420px', display: 'grid', gap: '10px'}}>
  <strong style={{ fontSize: '0.88rem'}}>سعر التوصيل الخاص بـ {ph.name}</strong>
- <input type="number"min={0} value={deliveryDraft} onChange={(e) => setDeliveryDraft(e.target.value)} style={{ border: '1px solid #CBD5E1', borderRadius: '10px', padding: '9px', fontWeight: 800 }} />
+ <input type="number"min={0} value={deliveryDraft} onChange={(e) => setDeliveryDraft(e.target.value)} style={{ border: '1px solid #F3C6A5', borderRadius: '10px', padding: '9px', fontWeight: 800 }} />
  <button
  type="button"
  onClick={() => {
@@ -2993,7 +2993,7 @@ export default function DawayaPharmacyOpsSuite({ pharmacyId }: DawayaPharmacyOps
  }));
  notify(`تم تحديث سعر التوصيل إلى ${fee === 0 ? 'مجاني': `${fee} ج.م`}`);
  }}
- style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer'}}
+ style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer'}}
  >
  حفظ سعر التوصيل
  </button>

@@ -78,7 +78,7 @@ export default function G6pdFavismClinic() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #991b1b 55%, #dc2626 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #991b1b 55%, #dc2626 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '28px 24px',
@@ -89,7 +89,7 @@ export default function G6pdFavismClinic() {
  <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#fecaca'}}>
  {tr(lang, 'عيادة واستشاري أمراض الدم وأنيميا الفول G6PD (خبرة 40 عاماً)', 'Senior Hematology & G6PD Deficiency Clinic')}
  </span>
- <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات', 'Back to Clinics Hub')}
  </Link>
  </div>
@@ -127,8 +127,8 @@ export default function G6pdFavismClinic() {
  padding: '14px',
  borderRadius: '14px',
  border: sel ? '2px solid #dc2626': '1px solid var(--line)',
- background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #dc2626 100%)': '#ffffff',
- color: sel ? '#ffffff': '#0f172a',
+ background: sel ? 'linear-gradient(135deg, #3A2113 0%, #dc2626 100%)': '#ffffff',
+ color: sel ? '#ffffff': '#241610',
  cursor: 'pointer',
  }}
  >
@@ -164,7 +164,7 @@ export default function G6pdFavismClinic() {
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px'}}>
- <b style={{ fontSize: '1.1rem', color: '#0D1F38'}}>{m.nameAr}</b>
+ <b style={{ fontSize: '1.1rem', color: '#3A2113'}}>{m.nameAr}</b>
  <span style={{ background: '#ffffff', padding: '4px 10px', borderRadius: '12px', fontSize: '0.78rem', fontWeight: 800 }}>
  {m.categoryAr}
  </span>
@@ -243,7 +243,7 @@ export default function G6pdFavismClinic() {
 
  {activeTab === 'emergency_card'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px', border: '2px dashed #dc2626'}}>
- <h2 style={{ margin: '0 0 10px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 10px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  كارت تحذير أنيميا الفول للمدرسة والحضانة والصيدلي
  </h2>
  <div style={{ marginBottom: '12px'}}>
@@ -270,7 +270,7 @@ export default function G6pdFavismClinic() {
  target="_blank"
  rel="noopener noreferrer"
  className="btn"
- style={{ background: '#138866', color: '#ffffff', fontWeight: 800, textDecoration: 'none'}}
+ style={{ background: '#84301A', color: '#ffffff', fontWeight: 800, textDecoration: 'none'}}
  >
  إرسال كارت التحذير لمشرفة المدرسة أو العائلة عبر واتساب
  </a>

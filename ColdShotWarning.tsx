@@ -281,7 +281,7 @@ export default function ColdShotWarning() {
  <button
  type="button"
  className="btn"
- style={{ background: syringeMixed ? '#475569': '#dc2626'}}
+ style={{ background: syringeMixed ? '#6B4E36': '#dc2626'}}
  onClick={() => setSyringeMixed((v) => !v)}
  >
  {syringeMixed

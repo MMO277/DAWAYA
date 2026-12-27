@@ -50,14 +50,14 @@ function WhoCampaignAndVisibilityAdminCard({ isAr }: { isAr: boolean }) {
  <section
  className="card stack"
  style={{
- border: `2px solid ${activeCampaign ? activeCampaign.accentColor : '#0284c7'}`,
- background: 'linear-gradient(135deg, rgba(248, 250, 252, 1) 0%, rgba(240, 249, 255, 1) 100%)',
+ border: `2px solid ${activeCampaign ? activeCampaign.accentColor : '#84301A'}`,
+ background: 'linear-gradient(135deg, rgba(251, 243, 233, 1) 0%, rgba(251, 243, 233, 1) 100%)',
  marginBottom: '16px',
  }}
  >
  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}>
  <div>
- <h2 style={{ margin: 0, fontSize: '1.08rem', color: '#0f172a'}}>
+ <h2 style={{ margin: 0, fontSize: '1.08rem', color: '#241610'}}>
  {isAr ? 'حملات منظمة الصحة العالمية التلقائية + إظهار وإخفاء الأقسام القديمة': 'WHO Global Campaigns Theme & Legacy Section Controls'}
  </h2>
  <p className="small muted"style={{ margin: '2px 0 0'}}>
@@ -82,8 +82,8 @@ function WhoCampaignAndVisibilityAdminCard({ isAr }: { isAr: boolean }) {
  flex: '1 1 180px',
  padding: '10px 12px',
  borderRadius: '12px',
- border: config.campaignMode === 'auto'? '2px solid #0d9488': '1px solid rgba(148,163,184,0.35)',
- background: config.campaignMode === 'auto'? 'rgba(13, 148, 136, 0.14)': 'rgba(255,255,255,0.04)',
+ border: config.campaignMode === 'auto'? '2px solid #84301A': '1px solid rgba(169, 138, 109, 0.35)',
+ background: config.campaignMode === 'auto'? 'rgba(132, 48, 26, 0.14)': 'rgba(255,255,255,0.04)',
  color: 'inherit',
  fontWeight: 800,
  fontSize: '0.85rem',
@@ -101,8 +101,8 @@ function WhoCampaignAndVisibilityAdminCard({ isAr }: { isAr: boolean }) {
  flex: '1 1 160px',
  padding: '10px 12px',
  borderRadius: '12px',
- border: config.campaignMode === 'none'? '2px solid #64748b': '1px solid rgba(148,163,184,0.35)',
- background: config.campaignMode === 'none'? 'rgba(100, 116, 139, 0.16)': 'rgba(255,255,255,0.04)',
+ border: config.campaignMode === 'none'? '2px solid #7A5C44': '1px solid rgba(169, 138, 109, 0.35)',
+ background: config.campaignMode === 'none'? 'rgba(122, 92, 68, 0.16)': 'rgba(255,255,255,0.04)',
  color: 'inherit',
  fontWeight: 800,
  fontSize: '0.85rem',
@@ -138,8 +138,8 @@ function WhoCampaignAndVisibilityAdminCard({ isAr }: { isAr: boolean }) {
  gap: '8px',
  padding: '9px 10px',
  borderRadius: '12px',
- border: active ? `2px solid ${c.accentColor}`: '1px solid rgba(148,163,184,0.28)',
- background: active ? `${c.accentColor}22`: 'rgba(15, 23, 42, 0.04)',
+ border: active ? `2px solid ${c.accentColor}`: '1px solid rgba(169, 138, 109, 0.28)',
+ background: active ? `${c.accentColor}22`: 'rgba(36, 22, 16, 0.04)',
  color: 'inherit',
  cursor: 'pointer',
  textAlign: 'start',
@@ -284,14 +284,14 @@ function PreLaunchStressAndHostingPanel({ isAr }: { isAr: boolean }) {
  <section
  className="card stack"
  style={{
- border: '2px solid #10b981',
- background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.07) 0%, rgba(14, 165, 233, 0.07) 100%)',
+ border: '2px solid #84301A',
+ background: 'linear-gradient(135deg, rgba(132, 48, 26, 0.07) 0%, rgba(166, 61, 33, 0.07) 100%)',
  marginBottom: '16px',
  }}
  >
  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}>
  <div>
- <h2 style={{ margin: 0, color: '#065f46'}}>
+ <h2 style={{ margin: 0, color: '#3A2113'}}>
  {isAr ? 'مركز اختبار الضغط والسرعة وجاهزية الإطلاق والدومين (Pre-Launch Stress Benchmark)': 'Pre-Launch Stress Test & Hosting Readiness'}
  </h2>
  <p className="small muted"style={{ margin: '4px 0 0'}}>
@@ -305,7 +305,7 @@ function PreLaunchStressAndHostingPanel({ isAr }: { isAr: boolean }) {
  className="btn"
  onClick={runLiveStressBenchmark}
  disabled={running}
- style={{ background: '#059669', borderColor: '#059669', color: '#fff', fontWeight: 800 }}
+ style={{ background: '#84301A', borderColor: '#84301A', color: '#fff', fontWeight: 800 }}
  >
  {running
  ? isAr
@@ -328,17 +328,17 @@ function PreLaunchStressAndHostingPanel({ isAr }: { isAr: boolean }) {
  >
  <div className="subcard">
  <div className="small muted">{isAr ? 'زمن استجابة البحث بالدواء:': 'Avg Search Latency:'}</div>
- <div style={{ fontSize: '1.3rem', fontWeight: 900, color: '#059669'}}>{results.avgSearchLatencyMs} ms</div>
+ <div style={{ fontSize: '1.3rem', fontWeight: 900, color: '#84301A'}}>{results.avgSearchLatencyMs} ms</div>
  <div className="small">{results.searchOpsPerSec.toLocaleString()} {isAr ? 'بحث/ثانية': 'ops/sec'}</div>
  </div>
  <div className="subcard">
  <div className="small muted">{isAr ? 'قدرة تشخيص الأعراض والعيادات:': 'Symptom Triage Throughput:'}</div>
- <div style={{ fontSize: '1.3rem', fontWeight: 900, color: '#0284c7'}}>{results.triageOpsPerSec.toLocaleString()}</div>
+ <div style={{ fontSize: '1.3rem', fontWeight: 900, color: '#84301A'}}>{results.triageOpsPerSec.toLocaleString()}</div>
  <div className="small">{isAr ? 'استشارة طبية/ثانية': 'triage/sec'}</div>
  </div>
  <div className="subcard">
  <div className="small muted">{isAr ? 'تغطية محافظات ومراكز وقرى مصر:': 'Egypt Administrative Coverage:'}</div>
- <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#7c3aed'}}>
+ <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#B84A26'}}>
  {results.totalGovs} محافظة • {results.totalMarakiz} مركز • {results.totalVillages} قرية/حي
  </div>
  </div>
@@ -519,10 +519,10 @@ function BillingSettingsAdminCard({ isAr }: { isAr: boolean }) {
  };
 
  return (
- <div className="card stack"style={{ border: '1.5px solid #0F7659', gap: '12px'}}>
+ <div className="card stack"style={{ border: '1.5px solid #5C3420', gap: '12px'}}>
  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
  <div>
- <strong style={{ fontSize: '1.02rem', color: '#081B26'}}>
+ <strong style={{ fontSize: '1.02rem', color: '#241610'}}>
  {isAr ? 'إعدادات التحصيل وظهور باقات الاشتراك': 'Payment Collection & Plan Visibility'}
  </strong>
  <div className="small muted">
@@ -651,20 +651,20 @@ function AdminDrugImagesPanel() {
  </p>
  </div>
  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
- <span className="badge"style={{ background: '#ecfdf5', color: '#065f46', fontWeight: 800 }}>
+ <span className="badge"style={{ background: '#FBF3E9', color: '#3A2113', fontWeight: 800 }}>
  {isAr ? `متوفر: ${stats.withImage.toLocaleString()}`: `Covered: ${stats.withImage.toLocaleString()}`}
  </span>
  <span className="badge"style={{ background: '#fef3c7', color: '#92400e', fontWeight: 800 }}>
  {isAr ? `ناقص: ${stats.missing.toLocaleString()}`: `Missing: ${stats.missing.toLocaleString()}`}
  </span>
- <span className="badge"style={{ background: '#eff6ff', color: '#1e40af', fontWeight: 800 }}>
+ <span className="badge"style={{ background: '#FBF3E9', color: '#A63D21', fontWeight: 800 }}>
  {isAr ? `مرفوع سحابياً: ${stats.cloudOverrides}`: `Cloud: ${stats.cloudOverrides}`}
  </span>
  </div>
  </div>
 
  {toast && (
- <div style={{ padding: '10px 14px', borderRadius: '10px', background: '#ecfdf5', color: '#065f46', fontWeight: 800 }}>
+ <div style={{ padding: '10px 14px', borderRadius: '10px', background: '#FBF3E9', color: '#3A2113', fontWeight: 800 }}>
  {toast}
  </div>
  )}
@@ -682,9 +682,9 @@ function AdminDrugImagesPanel() {
  className="btn outline"
  onClick={() => setOnlyMissing((v) => !v)}
  style={{
- background: onlyMissing ? '#0d9488': 'transparent',
+ background: onlyMissing ? '#84301A': 'transparent',
  color: onlyMissing ? '#fff': 'var(--ink)',
- borderColor: '#0d9488',
+ borderColor: '#84301A',
  }}
  >
  {onlyMissing
@@ -908,13 +908,13 @@ export default function Dashboard() {
  fontWeight: 800,
  fontSize: '0.86rem',
  cursor: 'pointer',
- border: isCatActive ? '2px solid #0F7659': '1px solid var(--line)',
- background: isCatActive ? '#071923': 'var(--card-bg)',
+ border: isCatActive ? '2px solid #5C3420': '1px solid var(--line)',
+ background: isCatActive ? '#241610': 'var(--card-bg)',
  color: isCatActive ? '#CFD29D': 'var(--ink)',
  transition: 'all 0.2s ease',
  }}
  >
- <Icon name={glyphName(cat.icon)} size={17} color={isCatActive ? '#24C8B8': '#0F7659'} />
+ <Icon name={glyphName(cat.icon)} size={17} color={isCatActive ? '#A63D21': '#5C3420'} />
  <span>{cat.label}</span>
  </button>
  );
@@ -947,8 +947,8 @@ export default function Dashboard() {
  fontSize: '0.82rem',
  fontWeight: isSubActive ? 800 : 600,
  cursor: 'pointer',
- border: isSubActive ? '1.5px solid #0F7659': '1px solid transparent',
- background: isSubActive ? '#0F7659': 'transparent',
+ border: isSubActive ? '1.5px solid #5C3420': '1px solid transparent',
+ background: isSubActive ? '#5C3420': 'transparent',
  color: isSubActive ? '#FFFFFF': 'var(--ink)',
  }}
  >
@@ -982,12 +982,12 @@ export default function Dashboard() {
  {tab === 'partners'&& <PartnerManagementCenter adminUid={user.uid} adminRole={role} />}
  {tab === 'commerce_control'&& isSuperOrAdmin && <DawayaAdminControlCenter />}
  {tab === 'pharmacy_portal'&& (
- <div className="card"style={{ padding: '20px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px', borderTop: '3px solid #138866'}}>
+ <div className="card"style={{ padding: '20px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px', borderTop: '3px solid #84301A'}}>
  <div>
- <h3 style={{ margin: '0 0 4px', color: '#0D1F38'}}>{tr(lang, 'بوابة صاحب الصيدلية المستقلة', 'Dedicated Pharmacy Owner Portal')}</h3>
- <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569'}}>{tr(lang, 'لإدارة المخزون والطلبات والروشتات الخاصة بكل صيدلية افتح البوابة من صفحتها الرسمية.', 'Open the dedicated pharmacy portal to manage inventory, orders, and prescriptions.')}</p>
+ <h3 style={{ margin: '0 0 4px', color: '#3A2113'}}>{tr(lang, 'بوابة صاحب الصيدلية المستقلة', 'Dedicated Pharmacy Owner Portal')}</h3>
+ <p style={{ margin: 0, fontSize: '0.85rem', color: '#6B4E36'}}>{tr(lang, 'لإدارة المخزون والطلبات والروشتات الخاصة بكل صيدلية افتح البوابة من صفحتها الرسمية.', 'Open the dedicated pharmacy portal to manage inventory, orders, and prescriptions.')}</p>
  </div>
- <Link to="/pharmacy-portal"className="btn"style={{ background: '#138866', color: '#FFFFFF', textDecoration: 'none', fontWeight: 800 }}>
+ <Link to="/pharmacy-portal"className="btn"style={{ background: '#84301A', color: '#FFFFFF', textDecoration: 'none', fontWeight: 800 }}>
  {tr(lang, 'فتح بوابة الصيدلية الآن', 'Open Pharmacy Portal')}
  </Link>
  </div>

@@ -215,12 +215,12 @@ export default function FoodDrugInteractionChecker() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #92400e 55%, #d97706 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #92400e 55%, #d97706 100%)',
  color: '#ffffff',
  borderRadius: '22px',
  padding: '28px 24px',
  marginBottom: '20px',
- boxShadow: '0 14px 32px rgba(13, 31, 56, 0.2)',
+ boxShadow: '0 14px 32px rgba(58, 33, 19, 0.2)',
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
@@ -231,7 +231,7 @@ export default function FoodDrugInteractionChecker() {
  <Link to="/interactions"className="btn small"style={{ background: 'rgba(255,255,255,0.18)', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'فاحص تداخل دواء مع دواء', 'Drug-Drug Interaction Checker')}
  </Link>
- <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 900, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 900, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'مجمع العيادات', 'Clinics Hub')}
  </Link>
  </div>
@@ -250,10 +250,10 @@ export default function FoodDrugInteractionChecker() {
  </section>
 
  {/* Search & Quick Food Category Filter */}
- <section className="card"style={{ borderRadius: '18px', padding: '18px', marginBottom: '20px', border: '1.5px solid #cbd5e1'}}>
+ <section className="card"style={{ borderRadius: '18px', padding: '18px', marginBottom: '20px', border: '1.5px solid #F3C6A5'}}>
  {personalMatchedMedNames.length > 0 && (
  <div style={{ marginBottom: '12px', padding: '10px 14px', borderRadius: '14px', background: '#f0fdf4', border: '1.5px solid #86efac'}}>
- <div style={{ fontSize: '0.84rem', fontWeight: 900, color: '#065f46', marginBottom: '6px'}}>
+ <div style={{ fontSize: '0.84rem', fontWeight: 900, color: '#3A2113', marginBottom: '6px'}}>
  {isAr ? 'أدويتك المسجلة حالياً — اضغط على أي دواء لفحص الأكل والشرب معه:': 'Your Registered Medications — Tap to filter food interactions:'}
  </div>
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
@@ -283,7 +283,7 @@ export default function FoodDrugInteractionChecker() {
  width: '100%',
  padding: '13px 16px',
  borderRadius: '14px',
- border: '2px solid #cbd5e1',
+ border: '2px solid #F3C6A5',
  fontSize: '0.96rem',
  marginBottom: '14px',
  }}
@@ -310,9 +310,9 @@ export default function FoodDrugInteractionChecker() {
  style={{
  padding: '8px 14px',
  borderRadius: '20px',
- border: sel ? '2px solid #d97706': '1px solid #cbd5e1',
- background: sel ? '#0D1F38': '#f8fafc',
- color: sel ? '#ffffff': '#0D1F38',
+ border: sel ? '2px solid #d97706': '1px solid #F3C6A5',
+ background: sel ? '#3A2113': '#FBF3E9',
+ color: sel ? '#ffffff': '#3A2113',
  fontWeight: 800,
  fontSize: '0.84rem',
  cursor: 'pointer',
@@ -338,7 +338,7 @@ export default function FoodDrugInteractionChecker() {
  border: isDanger ? '2px solid #fca5a5': '2px solid #fcd34d',
  background: '#ffffff',
  padding: '20px',
- boxShadow: '0 8px 20px rgba(13, 31, 56, 0.05)',
+ boxShadow: '0 8px 20px rgba(58, 33, 19, 0.05)',
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '12px'}}>
@@ -348,11 +348,11 @@ export default function FoodDrugInteractionChecker() {
  <div style={{ fontSize: '0.8rem', fontWeight: 900, color: isDanger ? '#dc2626': '#b45309'}}>
  {isDanger ? 'تعارض غذائي دوائي خطير': 'يقلل أو يبطل امتصاص الدواء'}
  </div>
- <h2 style={{ margin: '2px 0 4px', fontSize: '1.22rem', color: '#0D1F38', fontWeight: 900 }}>
+ <h2 style={{ margin: '2px 0 4px', fontSize: '1.22rem', color: '#3A2113', fontWeight: 900 }}>
  {rule.foodNameAr} {rule.drugClassAr}
  </h2>
- <div style={{ fontSize: '0.85rem', color: '#475569', fontWeight: 700 }}>
- أشهر الأدوية في مصر: <span style={{ color: '#0f766e'}}>{rule.popularEgyptianBrandsAr}</span>
+ <div style={{ fontSize: '0.85rem', color: '#6B4E36', fontWeight: 700 }}>
+ أشهر الأدوية في مصر: <span style={{ color: '#5C3420'}}>{rule.popularEgyptianBrandsAr}</span>
  </div>
  </div>
  </div>
@@ -388,7 +388,7 @@ export default function FoodDrugInteractionChecker() {
  <strong style={{ color: '#9f1239', display: 'block', marginBottom: '4px', fontSize: '0.9rem'}}>
  ماذا يحدث كيميائياً داخل جسمك؟
  </strong>
- <p style={{ margin: 0, color: '#1e293b', fontSize: '0.9rem', lineHeight: 1.65 }}>
+ <p style={{ margin: 0, color: '#3A2113', fontSize: '0.9rem', lineHeight: 1.65 }}>
  {rule.whatHappensInBodyAr}
  </p>
  </div>
@@ -397,7 +397,7 @@ export default function FoodDrugInteractionChecker() {
  <strong style={{ color: '#166534', display: 'block', marginBottom: '4px', fontSize: '0.9rem'}}>
  القاعدة الذهبية للتصرف الآمن:
  </strong>
- <p style={{ margin: 0, color: '#1e293b', fontSize: '0.9rem', lineHeight: 1.65 }}>
+ <p style={{ margin: 0, color: '#3A2113', fontSize: '0.9rem', lineHeight: 1.65 }}>
  {rule.safeActionPlanAr}
  </p>
  </div>
@@ -406,13 +406,13 @@ export default function FoodDrugInteractionChecker() {
  <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}>
  <Link
  to={rule.relatedClinicRoute}
- style={{ color: '#138866', fontWeight: 900, fontSize: '0.88rem', textDecoration: 'none'}}
+ style={{ color: '#84301A', fontWeight: 900, fontSize: '0.88rem', textDecoration: 'none'}}
  >
  {rule.relatedClinicNameAr} ←
  </Link>
  <Link
  to="/daily-schedule"
- style={{ color: '#0D1F38', fontWeight: 800, fontSize: '0.84rem', textDecoration: 'none'}}
+ style={{ color: '#3A2113', fontWeight: 800, fontSize: '0.84rem', textDecoration: 'none'}}
  >
  اضبط مواعيد أدويتك تلقائياً بعيداً عن الأكل ←
  </Link>

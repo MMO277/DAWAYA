@@ -588,7 +588,7 @@ export default function HealthProfile() {
  <DriverDrugTestShieldCard isAr={isAr} />
 
  {/* Live Central Medication Safety Engine Assessment inside Health Profile */}
- <section className="card stack"style={{ borderInlineStart: '5px solid #138866'}}>
+ <section className="card stack"style={{ borderInlineStart: '5px solid #84301A'}}>
  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
  <h2 style={{ margin: 0 }}>
  {isAr ? 'تقييم محرك الأمان الدوائي المركزي لملفك الصحي': 'Central Medication Safety Engine Profile Assessment'}
@@ -643,7 +643,7 @@ export default function HealthProfile() {
  <button type="button"className="btn-secondary"onClick={() => window.print()}>
  {isAr ? 'طباعة الكارت الطبي': 'Print Medical ID'}
  </button>
- <button type="button"className="btn small"style={{ background: '#138866', borderColor: '#138866', color: '#101E36', fontWeight: 800 }} onClick={handleShareImage}>
+ <button type="button"className="btn small"style={{ background: '#84301A', borderColor: '#84301A', color: '#3A2113', fontWeight: 800 }} onClick={handleShareImage}>
  {isAr ? 'تنزيل الكارت PNG': 'Download ID PNG'}
  </button>
  <Link to="/passport"className="btn small ghost">
@@ -734,14 +734,14 @@ export default function HealthProfile() {
  <div
  className="form-group form-group-full"
  style={{
- background: 'linear-gradient(135deg, rgba(14, 165, 233, 0.08) 0%, rgba(16, 185, 129, 0.08) 100%)',
+ background: 'linear-gradient(135deg, rgba(166, 61, 33, 0.08) 0%, rgba(132, 48, 26, 0.08) 100%)',
  padding: '14px 16px',
  borderRadius: '16px',
- border: '1.5px solid #0284c7',
+ border: '1.5px solid #84301A',
  marginTop: '6px',
  }}
  >
- <label style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px', color: '#0369a1'}}>
+ <label style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px', color: '#84301A'}}>
  <span style={{ fontSize: '1.25rem'}}></span>
  <strong style={{ fontSize: '0.96rem'}}>
  {isAr
@@ -868,14 +868,14 @@ export default function HealthProfile() {
  <div
  className="form-group form-group-full"
  style={{
- background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(6, 95, 70, 0.12) 100%)',
+ background: 'linear-gradient(135deg, rgba(132, 48, 26, 0.08) 0%, rgba(58, 33, 19, 0.12) 100%)',
  padding: '14px 16px',
  borderRadius: '16px',
- border: '2px solid #10b981',
+ border: '2px solid #84301A',
  marginTop: '6px',
  }}
  >
- <label style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', color: '#059669'}}>
+ <label style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', color: '#84301A'}}>
  <span style={{ fontSize: '1.3rem'}}></span>
  <strong style={{ fontSize: '0.98rem'}}>
  {isAr
@@ -946,14 +946,14 @@ export default function HealthProfile() {
  {occupationInput === 'machinery_factory'&& (
  <div
  style={{
- background: 'rgba(2, 132, 199, 0.12)',
+ background: 'rgba(132, 48, 26, 0.12)',
  borderRadius: '14px',
- border: '1.5px solid #0284c7',
+ border: '1.5px solid #84301A',
  padding: '12px 14px',
  marginTop: '10px',
  }}
  >
- <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#0284c7', fontWeight: 800, fontSize: '0.9rem', marginBottom: '6px'}}>
+ <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#84301A', fontWeight: 800, fontSize: '0.9rem', marginBottom: '6px'}}>
  <span style={{ fontSize: '1.2rem'}}></span>
  <span>
  {isAr
@@ -984,9 +984,9 @@ export default function HealthProfile() {
  style={{
  padding: '6px 12px',
  borderRadius: '20px',
- border: isChecked ? '1.5px solid #0284c7': '1px solid #94a3b8',
- background: isChecked ? '#0284c7': 'var(--card-bg, #ffffff)',
- color: isChecked ? '#ffffff': 'var(--ink, #0D1F38)',
+ border: isChecked ? '1.5px solid #84301A': '1px solid #A98A6D',
+ background: isChecked ? '#84301A': 'var(--card-bg, #ffffff)',
+ color: isChecked ? '#ffffff': 'var(--ink, #3A2113)',
  fontSize: '0.78rem',
  fontWeight: 800,
  cursor: 'pointer',
@@ -1025,14 +1025,14 @@ export default function HealthProfile() {
  {occupationInput === 'other'&& (
  <div
  style={{
- background: 'rgba(139, 92, 246, 0.12)',
+ background: 'rgba(217, 123, 79, 0.12)',
  borderRadius: '14px',
- border: '1.5px solid #8b5cf6',
+ border: '1.5px solid #D97B4F',
  padding: '12px 14px',
  marginTop: '10px',
  }}
  >
- <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#7c3aed', fontWeight: 800, fontSize: '0.9rem', marginBottom: '6px'}}>
+ <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#B84A26', fontWeight: 800, fontSize: '0.9rem', marginBottom: '6px'}}>
  <span style={{ fontSize: '1.2rem'}}></span>
  <span>
  {isAr ? 'اكتب اسم وظيفتك وطبيعة عملك بالتفصيل:': 'Type Your Custom Occupation Title:'}
@@ -1051,7 +1051,7 @@ export default function HealthProfile() {
  </div>
  )}
 
- <div style={{ fontSize: '0.8rem', color: '#047857', marginTop: '8px', fontWeight: 700 }}>
+ <div style={{ fontSize: '0.8rem', color: '#5C3420', marginTop: '8px', fontWeight: 700 }}>
  {isAr
  ? 'يتم فحص الأدوية تلقائياً وفقاً لمتطلبات اليقظة والسلامة المهنية الخاصة بعملك.'
  : 'Tap the field above to open the interactive occupation choice cards!'}
@@ -1078,17 +1078,17 @@ export default function HealthProfile() {
  }
  }}
  style={{
- background: '#f0f9ff',
+ background: '#FBF3E9',
  padding: '12px 14px',
  borderRadius: '12px',
- border: '1.5px solid #bae6fd',
+ border: '1.5px solid #F3C6A5',
  cursor: !profile.governorateId && !profile.cityCenter && !profile.districtVillage ? 'pointer': 'default',
  }}
  >
  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
  <div>
- <b style={{ color: '#0369a1'}}> {isAr ? 'المحافظة والمركز والقرية:': 'Location (Governorate / Markaz / Village):'}</b>{''}
- <strong style={{ color: '#0f172a'}}>
+ <b style={{ color: '#84301A'}}> {isAr ? 'المحافظة والمركز والقرية:': 'Location (Governorate / Markaz / Village):'}</b>{''}
+ <strong style={{ color: '#241610'}}>
  {(() => {
  let gId = profile.governorateId || '';
  let cName = profile.cityCenter || '';
@@ -1117,7 +1117,7 @@ export default function HealthProfile() {
  <button
  type="button"
  className="btn small ghost"
- style={{ borderColor: '#0284c7', color: '#0369a1', fontWeight: 800, padding: '4px 10px'}}
+ style={{ borderColor: '#84301A', color: '#84301A', fontWeight: 800, padding: '4px 10px'}}
  onClick={(e) => {
  e.stopPropagation();
  setEditingPersonal(true);
@@ -1130,8 +1130,8 @@ export default function HealthProfile() {
  <div className="profile-detail-full"style={{ background: '#f0fdf4', padding: '10px 14px', borderRadius: '12px', border: '1.5px solid #86efac'}}>
  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px'}}>
  <div>
- <b style={{ color: '#065f46'}}>{isAr ? 'المهنة وطبيعة العمل:': 'Occupation:'}</b>{''}
- <strong style={{ color: '#0D1F38'}}>
+ <b style={{ color: '#3A2113'}}>{isAr ? 'المهنة وطبيعة العمل:': 'Occupation:'}</b>{''}
+ <strong style={{ color: '#3A2113'}}>
  {profile.occupation === 'driver_transport'
  ? (isAr ? 'سائق (فحص أمان السواقة والنعاس مفعل)': 'Driver (Driving & Drowsiness Guard Active)')
  : profile.occupation === 'machinery_factory'
@@ -1149,8 +1149,8 @@ export default function HealthProfile() {
  </div>
  </div>
  {profile.occupation === 'machinery_factory'&& ((profile.factoryEnvironmentHazards && profile.factoryEnvironmentHazards.length > 0) || profile.workEnvironmentNotes) && (
- <div style={{ marginTop: '8px', paddingTop: '8px', borderTop: '1px dashed rgba(16, 185, 129, 0.4)', fontSize: '0.84rem'}}>
- <span style={{ fontWeight: 800, color: '#047857'}}>
+ <div style={{ marginTop: '8px', paddingTop: '8px', borderTop: '1px dashed rgba(132, 48, 26, 0.4)', fontSize: '0.84rem'}}>
+ <span style={{ fontWeight: 800, color: '#5C3420'}}>
  {isAr ? 'بيئة المصنع المحذورة للصدر والرئتين:': 'Factory Hazards:'}
  </span>{''}
  {profile.factoryEnvironmentHazards && profile.factoryEnvironmentHazards.map((h) => (
@@ -1164,7 +1164,7 @@ export default function HealthProfile() {
  </span>
  ))}
  {profile.workEnvironmentNotes && (
- <div style={{ color: '#065f46', marginTop: '4px', fontStyle: 'italic'}}>
+ <div style={{ color: '#3A2113', marginTop: '4px', fontStyle: 'italic'}}>
  {profile.workEnvironmentNotes}
  </div>
  )}
@@ -1176,7 +1176,7 @@ export default function HealthProfile() {
  </section>
 
  {/* Integrated Complete Patient Treatment Journey Card */}
- <section className="card stack"style={{ borderTop: '4px solid #0284c7'}}>
+ <section className="card stack"style={{ borderTop: '4px solid #84301A'}}>
  <div className="card-head-row"style={{ flexWrap: 'wrap', gap: '10px'}}>
  <div>
  <h2>
@@ -1468,7 +1468,7 @@ export default function HealthProfile() {
  <img
  src={docItem.previewDataUrl}
  alt={docItem.title}
- style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 8, border: '1px solid #cbd5e1'}}
+ style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 8, border: '1px solid #F3C6A5'}}
  />
  )}
  <div>
@@ -1580,8 +1580,8 @@ export default function HealthProfile() {
  >
  <span style={{ fontSize: '1rem'}}><Icon name={glyphName(s.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
  <div>
- <b style={{ fontSize: '0.8rem', display: 'block', color: active ? '#fca5a5': '#f8fafc'}}>{s.labelAr}</b>
- <span style={{ fontSize: '0.68rem', color: '#94a3b8'}}>{s.descAr}</span>
+ <b style={{ fontSize: '0.8rem', display: 'block', color: active ? '#fca5a5': '#FBF3E9'}}>{s.labelAr}</b>
+ <span style={{ fontSize: '0.68rem', color: '#A98A6D'}}>{s.descAr}</span>
  </div>
  </button>
  );
@@ -1689,7 +1689,7 @@ export default function HealthProfile() {
  )}
 
  {/* ══════════════ الكارت الطبي الذكي وبطاقة الطوارئ (متاح للزوار والمسجلين) ══════════════ */}
- <section className="card stack"style={{ borderTop: '4px solid #138866', marginTop: 8 }}>
+ <section className="card stack"style={{ borderTop: '4px solid #84301A', marginTop: 8 }}>
  <div className="card-head-row no-print"style={{ flexWrap: 'wrap', gap: '8px'}}>
  <h2 className="section-title">
  {isAr ? 'الكارت الطبي الذكي — دوايا | DAWAYA (QR الطوارئ للمستشفى والطبيب)': 'DAWAYA Smart Medical ID & Emergency Passport'}
@@ -1724,11 +1724,11 @@ export default function HealthProfile() {
  </Link>
  </div>
  </div>
- <div style={{ padding: '14px 16px', borderRadius: '14px', background: '#F0FDF9', border: '1px solid rgba(19,136,102,0.32)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px'}}>
- <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#0D1F38'}}>
+ <div style={{ padding: '14px 16px', borderRadius: '14px', background: '#FBF3E9', border: '1px solid rgba(132, 48, 26, 0.32)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px'}}>
+ <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#3A2113'}}>
  {isAr ? 'الكارت الطبي الذكي QR متاح في صفحته المخصصة للعرض والطباعة والمشاركة السريعة.': 'Your Smart Medical ID QR Card lives on its dedicated page for viewing and printing.'}
  </div>
- <Link to="/passport"className="btn"style={{ background: '#138866', color: '#FFFFFF', textDecoration: 'none', fontWeight: 800 }}>
+ <Link to="/passport"className="btn"style={{ background: '#84301A', color: '#FFFFFF', textDecoration: 'none', fontWeight: 800 }}>
  {isAr ? 'فتح الكارت الطبي الذكي (QR)': 'Open Smart Medical ID'}
  </Link>
  </div>
@@ -1745,7 +1745,7 @@ export default function HealthProfile() {
  <button
  type="button"
  className="btn small"
- style={{ background: '#138866', borderColor: '#138866', color: '#101E36', fontWeight: 800 }}
+ style={{ background: '#84301A', borderColor: '#84301A', color: '#3A2113', fontWeight: 800 }}
  onClick={handleShareImage}
  >
  {isAr ? 'تنزيل الكارت كصورة (HD PNG)': 'Download ID Card (PNG)'}
@@ -1777,9 +1777,9 @@ export default function HealthProfile() {
  <p className="small muted no-print">{isAr ? 'جارٍ التحميل…': 'Loading…'}</p>
  ) : (
  <div className="no-print"style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
- <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--tint, #f8fafc)', borderRadius: 10, padding: '10px 14px', border: '1px solid var(--line, #e2e8f0)'}}>
+ <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--tint, #FBF3E9)', borderRadius: 10, padding: '10px 14px', border: '1px solid var(--line, #F9E4D8)'}}>
  <div>
- <div style={{ fontWeight: 800, color: 'var(--text, #101E36)', fontSize: '0.88rem'}}>
+ <div style={{ fontWeight: 800, color: 'var(--text, #3A2113)', fontSize: '0.88rem'}}>
  {isAr ? 'كود حماية البطاقة (PIN للطوارئ والعيادات)': 'Medical ID PIN Code'}
  </div>
  <div className="small muted"style={{ marginTop: 2 }}>
@@ -1801,8 +1801,8 @@ export default function HealthProfile() {
  </div>
 
  {showPinSetup && (
- <div style={{ background: '#eff6ff', borderRadius: 10, padding: '12px 14px', border: '1px solid #bfdbfe'}}>
- <div style={{ fontWeight: 700, color: '#1e40af', marginBottom: 8, fontSize: '0.85rem'}}>
+ <div style={{ background: '#FBF3E9', borderRadius: 10, padding: '12px 14px', border: '1px solid #F3C6A5'}}>
+ <div style={{ fontWeight: 700, color: '#A63D21', marginBottom: 8, fontSize: '0.85rem'}}>
  {savedPin ? (isAr ? 'تغيير الـ PIN': 'Change PIN') : (isAr ? 'تعيين PIN جديد (4 أرقام على الأقل)': 'Set New PIN (min 4 digits)')}
  </div>
  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap'}}>
@@ -1821,7 +1821,7 @@ export default function HealthProfile() {
  className="btn"
  disabled={pinInput.length < 4 || pinSaving}
  onClick={handleSavePin}
- style={{ background: '#101E36', color: '#fff'}}
+ style={{ background: '#3A2113', color: '#fff'}}
  >
  {pinSaving ? '': (isAr ? 'حفظ وتفعيل': 'Save')}
  </button>
@@ -1837,11 +1837,11 @@ export default function HealthProfile() {
  )}
 
  {passportIsActive ? (
- <div style={{ background: '#d1fae5', borderRadius: 10, padding: '12px 14px', border: '1.5px solid #6ee7b7'}}>
- <div style={{ fontWeight: 800, color: '#065f46', marginBottom: 4 }}>
+ <div style={{ background: '#d1fae5', borderRadius: 10, padding: '12px 14px', border: '1.5px solid #D97B4F'}}>
+ <div style={{ fontWeight: 800, color: '#3A2113', marginBottom: 4 }}>
  {isAr ? 'المشاركة السحابية للبطاقة مفعّلة الآن': 'Cloud Passport Sharing is Active'}
  </div>
- <div className="small"style={{ color: '#047857', marginBottom: 10 }}>
+ <div className="small"style={{ color: '#5C3420', marginBottom: 10 }}>
  {isAr ? `تنتهي بعد ${passportRemaining} دقيقة`: `Expires in ${passportRemaining} min`}
  </div>
  <button
@@ -1871,7 +1871,7 @@ export default function HealthProfile() {
  )}
 
  {shareSuccess && (
- <div style={{ background: '#d1fae5', borderRadius: 8, padding: '8px 12px', textAlign: 'center', fontWeight: 700, color: '#065f46', fontSize: '0.85rem'}}>
+ <div style={{ background: '#d1fae5', borderRadius: 8, padding: '8px 12px', textAlign: 'center', fontWeight: 700, color: '#3A2113', fontSize: '0.85rem'}}>
  {shareSuccess}
  </div>
  )}
@@ -1881,7 +1881,7 @@ export default function HealthProfile() {
  <button
  type="button"
  className="btn"
- style={{ flex: '1 1 100%', background: '#059669', color: '#fff', fontSize: '0.86rem'}}
+ style={{ flex: '1 1 100%', background: '#84301A', color: '#fff', fontSize: '0.86rem'}}
  disabled={passportSharing}
  onClick={async () => {
  await handlePassportShare();
@@ -1905,8 +1905,8 @@ export default function HealthProfile() {
  )}
 
  {/* الأمراض المزمنة */}
- <div className="no-print"style={{ borderTop: '1px solid var(--line, #e2e8f0)', paddingTop: 14 }}>
- <div style={{ fontWeight: 800, color: 'var(--text, #101E36)', marginBottom: 8 }}>
+ <div className="no-print"style={{ borderTop: '1px solid var(--line, #F9E4D8)', paddingTop: 14 }}>
+ <div style={{ fontWeight: 800, color: 'var(--text, #3A2113)', marginBottom: 8 }}>
  {isAr ? 'الأمراض المزمنة والحالات الصحية (تظهر على الكارت وتُفحص مع 26,572 دواء)': 'Chronic Conditions (Displayed on ID & Screened Across 26,572 Drugs)'}
  </div>
  <p className="small muted"style={{ marginBottom: 10 }}>

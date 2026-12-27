@@ -43,7 +43,7 @@ export default function ClinicalNutritionClinic() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #15803d 55%, #16a34a 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #15803d 55%, #16a34a 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '28px 24px',
@@ -54,7 +54,7 @@ export default function ClinicalNutritionClinic() {
  <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#dcfce7'}}>
  {tr(lang, 'عيادة واستشاري التغذية العلاجية والسمنة (خبرة 40 عاماً)', 'Senior Clinical Nutrition & Bariatric Medicine Clinic')}
  </span>
- <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات (20 عيادة)', 'Back to Clinics Hub')}
  </Link>
  </div>
@@ -80,7 +80,7 @@ export default function ClinicalNutritionClinic() {
  افتح مُولّد وجبات الأمراض المزمنة لتوليد جدول وجبات يومي كامل بأكلات مصرية في بيتك!
  </span>
  </div>
- <Link to="/meal-planner"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 900, textDecoration: 'none', borderRadius: '12px'}}>
+ <Link to="/meal-planner"className="btn small"style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 900, textDecoration: 'none', borderRadius: '12px'}}>
  افتح مُولّد الوجبات الآن ←
  </Link>
  </div>
@@ -107,8 +107,8 @@ export default function ClinicalNutritionClinic() {
  padding: '14px',
  borderRadius: '14px',
  border: sel ? '2px solid #16a34a': '1px solid var(--line)',
- background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #15803d 100%)': '#ffffff',
- color: sel ? '#ffffff': '#0f172a',
+ background: sel ? 'linear-gradient(135deg, #3A2113 0%, #15803d 100%)': '#ffffff',
+ color: sel ? '#ffffff': '#241610',
  cursor: 'pointer',
  }}
  >
@@ -122,7 +122,7 @@ export default function ClinicalNutritionClinic() {
 
  {activeTab === 'tdee_calc'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 14px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 14px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  حاسبة السعرات الحرارية والاحتياج اليومي من البروتين والمياه
  </h2>
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '12px', marginBottom: '18px'}}>
@@ -167,7 +167,7 @@ export default function ClinicalNutritionClinic() {
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px'}}>
  <div style={{ background: 'var(--tint)', padding: '16px', borderRadius: '12px', border: '1px solid var(--line)'}}>
  <span className="small muted">سعرات ثبات الوزن (TDEE):</span>
- <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0D1F38'}}>{nutritionMetrics.tdee} سعر/يوم</div>
+ <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#3A2113'}}>{nutritionMetrics.tdee} سعر/يوم</div>
  </div>
  <div style={{ background: '#f0fdf4', padding: '16px', borderRadius: '12px', border: '2px solid #22c55e'}}>
  <span className="small"style={{ color: '#166534', fontWeight: 700 }}>سعرات نزول الدهون الآمن:</span>
@@ -175,11 +175,11 @@ export default function ClinicalNutritionClinic() {
  </div>
  <div style={{ background: 'var(--tint)', padding: '16px', borderRadius: '12px', border: '1px solid var(--line)'}}>
  <span className="small muted">البروتين اليومي لمنع الترهل وسقوط الشعر:</span>
- <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0284c7'}}>{nutritionMetrics.proteinGrams} جرام بروتين</div>
+ <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#84301A'}}>{nutritionMetrics.proteinGrams} جرام بروتين</div>
  </div>
  <div style={{ background: 'var(--tint)', padding: '16px', borderRadius: '12px', border: '1px solid var(--line)'}}>
  <span className="small muted">احتياج الماء اليومي لحرق الدهون:</span>
- <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0891b2'}}>{nutritionMetrics.waterLiters} لتر ماء</div>
+ <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#84301A'}}>{nutritionMetrics.waterLiters} لتر ماء</div>
  </div>
  </div>
  </section>
@@ -216,7 +216,7 @@ export default function ClinicalNutritionClinic() {
 
  {activeTab === 'orlistat_pills'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  قواعد كبسولات عزل الدهون (أورليستات Orlistat / زينيكال / أورلي / ريجيماكس)
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -228,7 +228,7 @@ export default function ClinicalNutritionClinic() {
 
  {activeTab === 'intermittent_fasting'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  بروتوكول الصيام المتقطع (16/8 للمبتدئين و 14/10 للسيدات)
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -241,7 +241,7 @@ export default function ClinicalNutritionClinic() {
 
  {activeTab === 'insulin_resistance'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  علاج مقاومة الإنسولين (HOMA-IR) واسمرار الرقبة ودهون البطن
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>

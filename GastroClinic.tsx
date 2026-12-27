@@ -20,13 +20,13 @@ export const H_PYLORI_RULES = [
  stepAr: '٢. لماذا يفشل كورس علاج الجرثومة وترجع أقوى من الأول؟',
  descAr: 'بسبب عدم الالتزام بمواعيد الكورس (14 يوماً متواصلة بالدقيقة)، أو تناول أكلات تغذي الجرثومة وتلتهم بطانة المعدة أثناء العلاج (المقليات، الشطة، القهوة على الريق، المسكنات، والتدخين)، أو تكرار نفس المضاد الحيوي القديم الذي اكتسبت الجرثومة مناعة ضده (مثل الكلاريثروميسين).',
  badge: 'سر نجاح الكورس الثلاثي والرباعي',
- color: '#059669',
+ color: '#84301A',
  },
  {
  stepAr: '٣. التوقيت الذهبي لقرص المعدة (قبل الأكل بـ 30 إلى 60 دقيقة)',
  descAr: 'كبسولات ومثبطات مضخة البروتون (PPIs) لا تعمل إذا أُخذت بعد الأكل أو قبل النوم مباشرة! يجب بلعها على معدة فارغة قبل الإفطار والعشاء بنصف ساعة إلى ساعة، ثم تناول وجبة لتنشيط مضخات الحمض فيقوم الدواء بإغلاقها.',
  badge: 'توقيت الدواء',
- color: '#0284c7',
+ color: '#84301A',
  },
  {
  stepAr: '٤. الأكلات المساندة لالتئام جدار المعدة أثناء وبعد الكورس',
@@ -65,7 +65,7 @@ export default function GastroClinic() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #065f46 55%, #059669 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 55%, #84301A 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '28px 24px',
@@ -76,7 +76,7 @@ export default function GastroClinic() {
  <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#dcfce7'}}>
  {tr(lang, 'عيادة واستشاري الجهاز الهضمي والكبد والمناظير (خبرة 40 عاماً)', 'Senior Gastroenterology & Hepatology Clinic')}
  </span>
- <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات', 'Back to Clinics Hub')}
  </Link>
  </div>
@@ -113,9 +113,9 @@ export default function GastroClinic() {
  textAlign: isAr ? 'right': 'left',
  padding: '14px',
  borderRadius: '14px',
- border: sel ? '2px solid #059669': '1px solid var(--line)',
- background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #059669 100%)': '#ffffff',
- color: sel ? '#ffffff': '#0f172a',
+ border: sel ? '2px solid #84301A': '1px solid var(--line)',
+ background: sel ? 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)': '#ffffff',
+ color: sel ? '#ffffff': '#241610',
  cursor: 'pointer',
  }}
  >
@@ -134,8 +134,8 @@ export default function GastroClinic() {
  <span style={{ background: 'var(--tint)', color: r.color, fontWeight: 800, fontSize: '0.8rem', padding: '4px 10px', borderRadius: '12px', display: 'inline-block', marginBottom: '6px'}}>
  {r.badge}
  </span>
- <h3 style={{ margin: '0 0 8px', fontSize: '1.2rem', fontWeight: 900, color: '#0D1F38'}}>{r.stepAr}</h3>
- <p className="small"style={{ margin: 0, color: '#1e293b', lineHeight: 1.6, fontWeight: 600 }}>{r.descAr}</p>
+ <h3 style={{ margin: '0 0 8px', fontSize: '1.2rem', fontWeight: 900, color: '#3A2113'}}>{r.stepAr}</h3>
+ <p className="small"style={{ margin: 0, color: '#3A2113', lineHeight: 1.6, fontWeight: 600 }}>{r.descAr}</p>
  </div>
  ))}
  </section>
@@ -143,8 +143,8 @@ export default function GastroClinic() {
 
  {activeTab === 'ibs_fodmap'&& (
  <section style={{ display: 'grid', gap: '16px', marginBottom: '28px'}}>
- <div className="card"style={{ background: '#f8fafc'}}>
- <h2 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <div className="card"style={{ background: '#FBF3E9'}}>
+ <h2 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  خريطة الأكل المصري لمريض القولون العصبي والغازات (Egyptian Low-FODMAP)
  </h2>
  <p className="small muted"style={{ margin: 0 }}>
@@ -153,7 +153,7 @@ export default function GastroClinic() {
  </div>
  {IBS_FOOD_MAP.map((f, idx) => (
  <div key={idx} className="card"style={{ borderRadius: '16px', padding: '20px'}}>
- <h3 style={{ margin: '0 0 10px', fontSize: '1.2rem', fontWeight: 900, color: '#0D1F38'}}>{f.categoryAr}</h3>
+ <h3 style={{ margin: '0 0 10px', fontSize: '1.2rem', fontWeight: 900, color: '#3A2113'}}>{f.categoryAr}</h3>
  <div style={{ background: '#fef2f2', padding: '12px', borderRadius: '10px', border: '1px solid #fecaca', marginBottom: '10px', color: '#991b1b', fontWeight: 700, fontSize: '0.88rem'}}>
  {f.triggersAr}
  </div>
@@ -167,12 +167,12 @@ export default function GastroClinic() {
 
  {activeTab === 'gerd_reflux'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  دستور علاج ارتجاع المريء وشرقة الحلق الليلية (GERD)
  </h2>
  <div style={{ display: 'grid', gap: '12px'}}>
  <div style={{ background: 'var(--tint)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0D1F38'}}>١. قاعدة الـ 3 ساعات قبل النوم (أهم من الدواء نفسه!):</b>
+ <b style={{ color: '#3A2113'}}>١. قاعدة الـ 3 ساعات قبل النوم (أهم من الدواء نفسه!):</b>
  <p className="small"style={{ margin: '4px 0 0', fontWeight: 600 }}>
  توقف عن تناول أي طعام قبل النوم بـ 3 ساعات كاملة، وارفع رأس السرير أو ضع مخدة مائلة لترتفع رأسك وكتفاك بزاوية 30 درجة، ونم على جانبك الأيسر (النوم على الجانب الأيمن يجعل المعدة فوق المريء فيزيد الارتجاع!).
  </p>
@@ -209,7 +209,7 @@ export default function GastroClinic() {
 
  {activeTab === 'constipation_piles'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  علاج الإمساك المزمن والشرخ الشرجي والبواسير بدون إدمان الملينات
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.6 }}>

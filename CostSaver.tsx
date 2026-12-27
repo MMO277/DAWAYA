@@ -300,7 +300,7 @@ export default function CostSaver() {
  <main className="wrap stack cost-saver-main">
  <SmartPharmacyBillOptimizerCard isAr={isAr} />
  {/* Hero Banner with Mode Switcher */}
- <section className="card cost-saver-hero"style={{ borderTop: '4px solid #0a6b4e'}}>
+ <section className="card cost-saver-hero"style={{ borderTop: '4px solid #5C3420'}}>
  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '14px'}}>
  <div>
  <span className="badge"style={{ background: '#dcfce7', color: '#166534', fontWeight: 700, marginBottom: '8px'}}>
@@ -334,14 +334,14 @@ export default function CostSaver() {
  type="button"
  className={`btn small ${viewMode === 'basket'? '': 'ghost'}`}
  onClick={() => setViewMode('basket')}
- style={viewMode === 'basket'? { background: '#0a6b4e', color: '#fff'} : { borderColor: '#0a6b4e', color: '#0a6b4e'}}
+ style={viewMode === 'basket'? { background: '#5C3420', color: '#fff'} : { borderColor: '#5C3420', color: '#5C3420'}}
  >
  {tr(lang, `حاسبة وفر روشتة كاملة (${basket.length})`, `Rx Basket Optimizer (${basket.length})`)}
  </button>
  <label
  className="btn small"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #0a6b4e 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #5C3420 100%)',
  color: '#fff',
  fontWeight: 800,
  cursor: rxUploadBusy ? 'wait': 'pointer',
@@ -367,9 +367,9 @@ export default function CostSaver() {
  marginTop: '10px',
  padding: '8px 12px',
  borderRadius: '10px',
- background: (rxUploadMsg.startsWith('تم التعرف') || rxUploadMsg.startsWith('Identified')) ? '#ecfdf5': '#eff6ff',
- border: '1px solid #0a6b4e',
- color: '#0D1F38',
+ background: (rxUploadMsg.startsWith('تم التعرف') || rxUploadMsg.startsWith('Identified')) ? '#FBF3E9': '#FBF3E9',
+ border: '1px solid #5C3420',
+ color: '#3A2113',
  fontSize: '0.84rem',
  fontWeight: 800,
  }}
@@ -520,19 +520,19 @@ export default function CostSaver() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, rgba(13, 31, 56, 0.96) 0%, rgba(19, 136, 102, 0.88) 100%)',
+ background: 'linear-gradient(135deg, rgba(58, 33, 19, 0.96) 0%, rgba(132, 48, 26, 0.88) 100%)',
  color: '#fff',
  borderRadius: '20px',
  padding: '24px 20px',
  border: '1.5px solid #CFD29D',
- boxShadow: '0 12px 32px rgba(13, 31, 56, 0.35)',
+ boxShadow: '0 12px 32px rgba(58, 33, 19, 0.35)',
  }}
  >
  <div className="head"style={{ marginBottom: '14px', flexWrap: 'wrap', gap: '10px'}}>
  <div>
  <span
  className="badge"
- style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px'}}
+ style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800, marginBottom: '6px'}}
  >
  {tr(lang, 'حاسبة وفر الروشتة الذكية من دوايا (DAWAYA)', 'DAWAYA Smart Prescription Basket Optimizer')}
  </span>
@@ -576,7 +576,7 @@ export default function CostSaver() {
  target="_blank"
  rel="noopener noreferrer"
  className="btn"
- style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, whiteSpace: 'nowrap'}}
+ style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800, whiteSpace: 'nowrap'}}
  >
  {tr(lang, 'إرسال روشتة التوفير للصيدلي على واتساب', 'Send Savings Rx to WhatsApp')}
  </a>
@@ -600,7 +600,7 @@ export default function CostSaver() {
  <div className="small"style={{ opacity: 0.85 }}>{tr(lang, 'سعر الروشتة بالمثائل بنفس المادة والتركيز:', 'With same-ingredient generics:')}</div>
  <b style={{ fontSize: '1.4rem', color: '#CFD29D'}}>{basketTotalGeneric.toFixed(2)} {isAr ? 'ج.م': 'EGP'}</b>
  </div>
- <div style={{ padding: '12px', borderRadius: '14px', background: 'rgba(19, 136, 102, 0.55)', border: '1px solid #CFD29D'}}>
+ <div style={{ padding: '12px', borderRadius: '14px', background: 'rgba(132, 48, 26, 0.55)', border: '1px solid #CFD29D'}}>
  <div className="small"style={{ color: '#CFD29D'}}>{tr(lang, 'صافي التوفير في الروشتة:', 'Net Prescription Savings:')}</div>
  <b style={{ fontSize: '1.5rem', color: '#fff'}}>
  وفّر {basketTotalSaved.toFixed(2)} {isAr ? 'ج.م': 'EGP'} ({basketSavedPercent}%)
@@ -641,7 +641,7 @@ export default function CostSaver() {
  <td>
  {r.cheapest ? (
  <div>
- <b style={{ color: '#0a6b4e'}}>{isAr ? r.cheapest.tradeNameAr : r.cheapest.tradeNameEn}</b>
+ <b style={{ color: '#5C3420'}}>{isAr ? r.cheapest.tradeNameAr : r.cheapest.tradeNameEn}</b>
  <div className="small muted">{r.cheapest.manufacturer}</div>
  {r.comparison && (
  <div className="small muted">
@@ -656,7 +656,7 @@ export default function CostSaver() {
  )}
  </td>
  <td>
- <b style={{ color: '#0a6b4e'}}>{r.genericPrice > 0 ? `${r.genericPrice.toFixed(2)} ج.م`: '—'}</b>
+ <b style={{ color: '#5C3420'}}>{r.genericPrice > 0 ? `${r.genericPrice.toFixed(2)} ج.م`: '—'}</b>
  </td>
  <td>
  {r.saved > 0 ? (
@@ -692,7 +692,7 @@ export default function CostSaver() {
  {/* Card A: Selected Prescribed Product */}
  <section className="card cost-card-prescribed">
  <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
- <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
+ <span className="badge"style={{ background: '#F9E4D8', color: '#84301A', fontWeight: 700 }}>
  {tr(lang, 'الدواء المختار / الموصوف', 'Selected / Prescribed Brand')}
  </span>
  <span className="small muted">{selectedProduct.manufacturer} ({selectedProduct.countryOfOrigin})</span>
@@ -827,7 +827,7 @@ export default function CostSaver() {
  const diffTotal = rowComparison ? rowComparison.savedForTargetPack * packCount : 0;
  const isSelected = pkg.productId === selectedProduct.productId;
  return (
- <tr key={pkg.productId} style={isSelected ? { background: 'rgba(19, 136, 102, 0.08)'} : undefined}>
+ <tr key={pkg.productId} style={isSelected ? { background: 'rgba(132, 48, 26, 0.08)'} : undefined}>
  <td>
  <div style={{ display: 'flex', alignItems: 'center', gap: '6px'}}>
  <DosageFormVectorBadge form={pkg.dosageForm} size={18} />
@@ -874,7 +874,7 @@ export default function CostSaver() {
  target="_blank"
  rel="noopener noreferrer"
  className="badge"
- style={{ background: 'rgba(19, 136, 102, 0.14)', color: '#0a6b4e', textDecoration: 'none', fontWeight: 700 }}
+ style={{ background: 'rgba(132, 48, 26, 0.14)', color: '#5C3420', textDecoration: 'none', fontWeight: 700 }}
  title={isAr ? 'إرسال هذا البديل عبر واتساب': 'Share this generic on WhatsApp'}
  >
  {isAr ? 'واتساب': 'Share'}
@@ -969,7 +969,7 @@ export default function CostSaver() {
  )}
 
  {/* Educational Card: Difference between Exact Generic vs Therapeutic Alternative */}
- <section className="card"style={{ borderInlineStart: '4px solid #0a6b4e'}}>
+ <section className="card"style={{ borderInlineStart: '4px solid #5C3420'}}>
  <h3 style={{ margin: '0 0 8px'}}>
  {tr(lang, 'كيف تفرق بين «المثيل بنفس المادة» و«البديل العلاجي» في الصيدلية المصرية؟', 'Understanding Same-Ingredient Generics vs. Therapeutic Alternatives')}
  </h3>
@@ -998,7 +998,7 @@ export default function CostSaver() {
  </section>
 
  {canEditLive && (
- <div className="card"style={{ border: '2px dashed #0284c7', background: 'var(--tint)'}}>
+ <div className="card"style={{ border: '2px dashed #84301A', background: 'var(--tint)'}}>
  <div className="head"style={{ flexWrap: 'wrap', gap: '8px'}}>
  <b> {tr(lang, 'وضع المحرر/الأدمن: تعديل بيانات وسعر الدواء المختار حالياً', 'Editor Mode: Edit Selected Commercial Product')}</b>
  <button type="button"className="btn small"onClick={() => setEditingProd(selectedProduct)}>

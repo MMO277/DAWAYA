@@ -19,7 +19,7 @@ export default function GeriatricCareClinic() {
       <section
         className="card"
         style={{
-          background: 'linear-gradient(135deg, #0D1F38 0%, #92400e 55%, #d97706 100%)',
+          background: 'linear-gradient(135deg, #3A2113 0%, #92400e 55%, #d97706 100%)',
           color: '#ffffff',
           borderRadius: '20px',
           padding: '28px 24px',
@@ -30,7 +30,7 @@ export default function GeriatricCareClinic() {
           <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#fef3c7'}}>
  {tr(lang, 'عيادة واستشاري طب المسنين والرعاية المنزلية (خبرة 40 عاماً)', 'Senior Geriatric Medicine & Home Care Clinic')}
           </span>
-          <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+          <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات (20 عيادة)', 'Back to Clinics Hub')}
           </Link>
         </div>
@@ -47,7 +47,7 @@ export default function GeriatricCareClinic() {
         </p>
 
         <div style={{ marginTop: '14px'}}>
-          <Link to="/senior-pills"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '10px'}}>
+          <Link to="/senior-pills"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '10px'}}>
  فتح مساعد كبار السن بالصوت وفاحص شكل ولون الحبة
           </Link>
         </div>
@@ -74,8 +74,8 @@ export default function GeriatricCareClinic() {
                 padding: '14px',
                 borderRadius: '14px',
                 border: sel ? '2px solid #d97706': '1px solid var(--line)',
-                background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #b45309 100%)': '#ffffff',
-                color: sel ? '#ffffff': '#0f172a',
+                background: sel ? 'linear-gradient(135deg, #3A2113 0%, #b45309 100%)': '#ffffff',
+                color: sel ? '#ffffff': '#241610',
                 cursor: 'pointer',
               }}
             >
@@ -89,7 +89,7 @@ export default function GeriatricCareClinic() {
 
       {activeTab === 'bedsores_care'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px', border: '2px solid #d97706'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
   بروتوكول الوقاية والعلاج من «قرح الفراش (Bedsores)» للمريض الملازم للسرير
           </h2>
           <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -103,7 +103,7 @@ export default function GeriatricCareClinic() {
 
       {activeTab === 'fall_hip_prev'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  حماية الجد والجدة من «كسر عنق عظمة الفخذ (الحوض)» أثناء الذهاب للحمام ليلاً
           </h2>
           <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -116,7 +116,7 @@ export default function GeriatricCareClinic() {
 
       {activeTab === 'dysphagia_choking'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  التعامل مع «شرقة الماء وصعوبة البلع (Dysphagia)» بعد الجلطات وكبار السن
           </h2>
           <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -142,7 +142,7 @@ export default function GeriatricCareClinic() {
 
       {activeTab === 'incontinence_care'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  العناية بالحفاضات للكبار وقواعد القسطرة البولية لمنع تسمم الدم
           </h2>
           <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -154,7 +154,7 @@ export default function GeriatricCareClinic() {
 
       {activeTab === 'polypharmacy_beers'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  قائمة الأدوية المحظورة على كبار السن فوق 65 عاماً (Beers Criteria)
           </h2>
           <ul className="small"style={{ margin: 0, paddingRight: '20px', lineHeight: 1.8, fontWeight: 700 }}>

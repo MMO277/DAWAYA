@@ -41,28 +41,28 @@ export default function DawayaAdminControlCenter() {
       dir="rtl"
       className="card"
       style={{
-        background: '#0B172A',
-        color: '#F1F5F9',
+        background: '#241610',
+        color: '#FBF3E9',
         borderRadius: '22px',
         padding: '20px',
-        border: '1.5px solid #1E293B',
+        border: '1.5px solid #3A2113',
         marginBottom: '20px',
         display: 'grid',
         gap: '16px',
       }}
     >
       {toast && (
-        <div style={{ background: '#138866', color: '#FFFFFF', padding: '10px 14px', borderRadius: '10px', fontSize: '0.82rem', fontWeight: 800 }}>
+        <div style={{ background: '#84301A', color: '#FFFFFF', padding: '10px 14px', borderRadius: '10px', fontSize: '0.82rem', fontWeight: 800 }}>
           {toast}
         </div>
       )}
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', borderBottom: '1px solid #1E293B', paddingBottom: '12px'}}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', borderBottom: '1px solid #3A2113', paddingBottom: '12px'}}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px'}}>
           <UnslopIcon name="shield"size={20} color="#CFD29D"/>
           <div>
             <h2 style={{ margin: 0, fontSize: '1.08rem', color: '#CFD29D'}}>التحكم المركزي للمالك — مفاتيح الميزات وربط الصيدليات</h2>
-            <p style={{ margin: '2px 0 0', fontSize: '0.78rem', color: '#94A3B8'}}>
+            <p style={{ margin: '2px 0 0', fontSize: '0.78rem', color: '#A98A6D'}}>
               أظهر أو اركن أي ميزة قبل الإطلاق، وعيّن صلاحية كل صاحب صيدلية على صيدليته وإشعاراتها فقط.
             </p>
           </div>
@@ -88,7 +88,7 @@ export default function DawayaAdminControlCenter() {
                 fontWeight: 800,
                 fontSize: '0.78rem',
                 cursor: 'pointer',
-                background: subTab === t.id ? '#138866': '#1E293B',
+                background: subTab === t.id ? '#84301A': '#3A2113',
                 color: '#FFFFFF',
               }}
             >
@@ -109,8 +109,8 @@ export default function DawayaAdminControlCenter() {
                 <div
                   key={sw.key}
                   style={{
-                    background: '#0F172A',
-                    border: on ? '1.5px solid #138866': '1px solid #334155',
+                    background: '#241610',
+                    border: on ? '1.5px solid #84301A': '1px solid #5C3420',
                     borderRadius: '14px',
                     padding: '12px 14px',
                     display: 'flex',
@@ -121,7 +121,7 @@ export default function DawayaAdminControlCenter() {
                 >
                   <div>
                     <div style={{ fontWeight: 800, fontSize: '0.84rem', color: '#FFFFFF'}}>{sw.title}</div>
-                    <div style={{ fontSize: '0.74rem', color: '#94A3B8', marginTop: '2px'}}>{sw.desc}</div>
+                    <div style={{ fontSize: '0.74rem', color: '#A98A6D', marginTop: '2px'}}>{sw.desc}</div>
                   </div>
                   <button
                     type="button"
@@ -140,7 +140,7 @@ export default function DawayaAdminControlCenter() {
                       fontWeight: 800,
                       fontSize: '0.76rem',
                       cursor: 'pointer',
-                      background: on ? '#138866': '#334155',
+                      background: on ? '#84301A': '#5C3420',
                       color: '#FFFFFF',
                     }}
                   >
@@ -151,9 +151,9 @@ export default function DawayaAdminControlCenter() {
             })}
           </div>
 
-          <div style={{ background: '#0F172A', border: '1px solid #1E293B', borderRadius: '16px', padding: '16px', display: 'grid', gap: '12px', alignContent: 'start'}}>
+          <div style={{ background: '#241610', border: '1px solid #3A2113', borderRadius: '16px', padding: '16px', display: 'grid', gap: '12px', alignContent: 'start'}}>
             <strong style={{ color: '#CFD29D', fontSize: '0.9rem'}}>تخصيص زيادة الفرط لكل صيدلية</strong>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#1E293B', padding: '10px 12px', borderRadius: '10px', fontSize: '0.8rem'}}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#3A2113', padding: '10px 12px', borderRadius: '10px', fontSize: '0.8rem'}}>
               <span>سقف زيادة الفرط الأقصى (%):</span>
               <input
                 type="number"
@@ -161,15 +161,15 @@ export default function DawayaAdminControlCenter() {
                 max={50}
                 value={state.maxMarkupCapPct}
                 onChange={(e) => updateState((prev) => ({ ...prev, maxMarkupCapPct: Math.max(0, Number(e.target.value) || 0) }), true)}
-                style={{ width: '64px', textAlign: 'center', borderRadius: '8px', border: '1px solid #475569', background: '#0B172A', color: '#FFFFFF', fontWeight: 800, padding: '4px'}}
+                style={{ width: '64px', textAlign: 'center', borderRadius: '8px', border: '1px solid #6B4E36', background: '#241610', color: '#FFFFFF', fontWeight: 800, padding: '4px'}}
               />
             </div>
 
-            {state.pharmacies.length === 0 ? (<div style={{ fontSize: '0.78rem', color: '#94A3B8'}}>لا توجد صيدليات مضافة بعد — أضف أول صيدلية من تبويب «ربط صلاحيات الصيدليات».</div>) : state.pharmacies.map((p) => (
-              <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', background: '#1E293B', padding: '10px 12px', borderRadius: '12px'}}>
+            {state.pharmacies.length === 0 ? (<div style={{ fontSize: '0.78rem', color: '#A98A6D'}}>لا توجد صيدليات مضافة بعد — أضف أول صيدلية من تبويب «ربط صلاحيات الصيدليات».</div>) : state.pharmacies.map((p) => (
+              <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', background: '#3A2113', padding: '10px 12px', borderRadius: '12px'}}>
                 <div>
                   <div style={{ fontWeight: 800, fontSize: '0.82rem'}}>{p.name}</div>
-                  <div style={{ fontSize: '0.72rem', color: '#94A3B8'}}>{p.allowLooseMarkup ? 'مسموح بزيادة الفرط': 'قسمة العلبة فقط'}</div>
+                  <div style={{ fontSize: '0.72rem', color: '#A98A6D'}}>{p.allowLooseMarkup ? 'مسموح بزيادة الفرط': 'قسمة العلبة فقط'}</div>
                 </div>
                 <button
                   type="button"
@@ -179,7 +179,7 @@ export default function DawayaAdminControlCenter() {
                       pharmacies: prev.pharmacies.map((x) => (x.id === p.id ? { ...x, allowLooseMarkup: !x.allowLooseMarkup } : x)),
                     }))
                   }
-                  style={{ border: 'none', borderRadius: '8px', padding: '6px 12px', fontWeight: 800, fontSize: '0.74rem', cursor: 'pointer', background: p.allowLooseMarkup ? '#138866': '#334155', color: '#FFFFFF'}}
+                  style={{ border: 'none', borderRadius: '8px', padding: '6px 12px', fontWeight: 800, fontSize: '0.74rem', cursor: 'pointer', background: p.allowLooseMarkup ? '#84301A': '#5C3420', color: '#FFFFFF'}}
                 >
                   {p.allowLooseMarkup ? 'مفعّل': 'مقفول'}
                 </button>
@@ -193,11 +193,11 @@ export default function DawayaAdminControlCenter() {
 
       {subTab === 'roles'&& !SHORT_ID_ROLES_ENABLED && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px'}}>
-          <div style={{ background: '#0F172A', border: '1px solid #1E293B', borderRadius: '16px', padding: '16px', display: 'grid', gap: '10px'}}>
+          <div style={{ background: '#241610', border: '1px solid #3A2113', borderRadius: '16px', padding: '16px', display: 'grid', gap: '10px'}}>
             <strong style={{ color: '#CFD29D', fontSize: '0.88rem'}}>إعطاء رول «صاحب صيدلية» معزول بصيدليته فقط</strong>
-            <input type="text"value={bindName} onChange={(e) => setBindName(e.target.value)} placeholder="اسم صاحب الصيدلية"style={{ background: '#1E293B', color: '#FFFFFF', border: '1px solid #334155', borderRadius: '10px', padding: '8px 10px', fontSize: '0.8rem'}} />
-            <input type="email"dir="ltr"value={bindEmail} onChange={(e) => setBindEmail(e.target.value)} placeholder="email@pharmacy.eg"style={{ background: '#1E293B', color: '#FFFFFF', border: '1px solid #334155', borderRadius: '10px', padding: '8px 10px', fontSize: '0.8rem'}} />
-            <div style={{ color: '#0D1F38'}}>
+            <input type="text"value={bindName} onChange={(e) => setBindName(e.target.value)} placeholder="اسم صاحب الصيدلية"style={{ background: '#3A2113', color: '#FFFFFF', border: '1px solid #5C3420', borderRadius: '10px', padding: '8px 10px', fontSize: '0.8rem'}} />
+            <input type="email"dir="ltr"value={bindEmail} onChange={(e) => setBindEmail(e.target.value)} placeholder="email@pharmacy.eg"style={{ background: '#3A2113', color: '#FFFFFF', border: '1px solid #5C3420', borderRadius: '10px', padding: '8px 10px', fontSize: '0.8rem'}} />
+            <div style={{ color: '#3A2113'}}>
               <SmartChoiceSelect
                 value={bindPhId}
                 onChange={setBindPhId}
@@ -210,8 +210,8 @@ export default function DawayaAdminControlCenter() {
             </div>
             {bindPhId === '__new__'&& (
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 120px', gap: '8px'}}>
-                <input type="text"value={newPhName} onChange={(e) => setNewPhName(e.target.value)} placeholder="اسم الصيدلية الجديدة"style={{ background: '#1E293B', color: '#FFFFFF', border: '1px solid #138866', borderRadius: '10px', padding: '8px', fontSize: '0.8rem'}} />
-                <input type="text"value={newPhCity} onChange={(e) => setNewPhCity(e.target.value)} placeholder="المدينة"style={{ background: '#1E293B', color: '#FFFFFF', border: '1px solid #138866', borderRadius: '10px', padding: '8px', fontSize: '0.8rem'}} />
+                <input type="text"value={newPhName} onChange={(e) => setNewPhName(e.target.value)} placeholder="اسم الصيدلية الجديدة"style={{ background: '#3A2113', color: '#FFFFFF', border: '1px solid #84301A', borderRadius: '10px', padding: '8px', fontSize: '0.8rem'}} />
+                <input type="text"value={newPhCity} onChange={(e) => setNewPhCity(e.target.value)} placeholder="المدينة"style={{ background: '#3A2113', color: '#FFFFFF', border: '1px solid #84301A', borderRadius: '10px', padding: '8px', fontSize: '0.8rem'}} />
               </div>
             )}
             <button
@@ -245,20 +245,20 @@ export default function DawayaAdminControlCenter() {
                 setNewPhName('');
                 notify('تم ربط الحساب بصيدليته فقط بعزل كامل للإشعارات والبيانات');
               }}
-              style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer'}}
+              style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer'}}
             >
               حفظ الصلاحية وربط الحساب بالصيدلية
             </button>
           </div>
 
-          <div style={{ background: '#0F172A', border: '1px solid #1E293B', borderRadius: '16px', padding: '16px', display: 'grid', gap: '8px', alignContent: 'start'}}>
+          <div style={{ background: '#241610', border: '1px solid #3A2113', borderRadius: '16px', padding: '16px', display: 'grid', gap: '8px', alignContent: 'start'}}>
             <strong style={{ fontSize: '0.88rem'}}>سجل الحسابات المرتبطة بالصيدليات</strong>
-            {state.roleBindings.length === 0 ? (<div style={{ fontSize: '0.8rem', color: '#94A3B8', padding: '10px 0'}}>لا توجد حسابات صيدليات مرتبطة بعد — أنشئ أول صيدلية شريكة من النموذج.</div>) : state.roleBindings.map((rb) => {
+            {state.roleBindings.length === 0 ? (<div style={{ fontSize: '0.8rem', color: '#A98A6D', padding: '10px 0'}}>لا توجد حسابات صيدليات مرتبطة بعد — أنشئ أول صيدلية شريكة من النموذج.</div>) : state.roleBindings.map((rb) => {
               const p = state.pharmacies.find((x) => x.id === rb.pharmacyId);
               return (
-                <div key={rb.id} style={{ background: '#1E293B', borderRadius: '10px', padding: '10px 12px', fontSize: '0.8rem'}}>
-                  <div style={{ fontWeight: 800 }}>{rb.name} <span style={{ color: '#94A3B8', fontWeight: 500 }}>({rb.email})</span></div>
-                  <div style={{ fontSize: '0.74rem', color: '#6EE7B7'}}>معزول على: {p ? p.name : rb.pharmacyId} فقط</div>
+                <div key={rb.id} style={{ background: '#3A2113', borderRadius: '10px', padding: '10px 12px', fontSize: '0.8rem'}}>
+                  <div style={{ fontWeight: 800 }}>{rb.name} <span style={{ color: '#A98A6D', fontWeight: 500 }}>({rb.email})</span></div>
+                  <div style={{ fontSize: '0.74rem', color: '#D97B4F'}}>معزول على: {p ? p.name : rb.pharmacyId} فقط</div>
                 </div>
               );
             })}
@@ -268,12 +268,12 @@ export default function DawayaAdminControlCenter() {
 
       {subTab === 'promos'&& (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px'}}>
-          <div style={{ background: '#0F172A', border: '1px solid #1E293B', borderRadius: '16px', padding: '16px', display: 'grid', gap: '10px'}}>
+          <div style={{ background: '#241610', border: '1px solid #3A2113', borderRadius: '16px', padding: '16px', display: 'grid', gap: '10px'}}>
             <strong style={{ color: '#CFD29D', fontSize: '0.88rem'}}>إنشاء كود خصم عام لكل الصيدليات</strong>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 70px 70px', gap: '6px'}}>
-              <input type="text"value={admCode} onChange={(e) => setAdmCode(e.target.value.toUpperCase())} placeholder="الكود"style={{ background: '#1E293B', color: '#FFFFFF', border: '1px solid #334155', borderRadius: '8px', padding: '8px', fontWeight: 800 }} />
-              <input type="number"value={admPct} onChange={(e) => setAdmPct(e.target.value)} placeholder="%"style={{ background: '#1E293B', color: '#FFFFFF', border: '1px solid #334155', borderRadius: '8px', padding: '8px', fontWeight: 800 }} />
-              <input type="number"value={admMax} onChange={(e) => setAdmMax(e.target.value)} placeholder="حد"style={{ background: '#1E293B', color: '#FFFFFF', border: '1px solid #334155', borderRadius: '8px', padding: '8px', fontWeight: 800 }} />
+              <input type="text"value={admCode} onChange={(e) => setAdmCode(e.target.value.toUpperCase())} placeholder="الكود"style={{ background: '#3A2113', color: '#FFFFFF', border: '1px solid #5C3420', borderRadius: '8px', padding: '8px', fontWeight: 800 }} />
+              <input type="number"value={admPct} onChange={(e) => setAdmPct(e.target.value)} placeholder="%"style={{ background: '#3A2113', color: '#FFFFFF', border: '1px solid #5C3420', borderRadius: '8px', padding: '8px', fontWeight: 800 }} />
+              <input type="number"value={admMax} onChange={(e) => setAdmMax(e.target.value)} placeholder="حد"style={{ background: '#3A2113', color: '#FFFFFF', border: '1px solid #5C3420', borderRadius: '8px', padding: '8px', fontWeight: 800 }} />
             </div>
             <button
               type="button"
@@ -286,18 +286,18 @@ export default function DawayaAdminControlCenter() {
                 setAdmCode('');
                 notify('تم تفعيل كود الخصم العام على كل الصيدليات');
               }}
-              style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer'}}
+              style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer'}}
             >
               تفعيل الكود على الكل
             </button>
           </div>
-          <div style={{ background: '#0F172A', border: '1px solid #1E293B', borderRadius: '16px', padding: '16px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', alignContent: 'center', textAlign: 'center'}}>
-            <div style={{ background: '#1E293B', padding: '14px', borderRadius: '12px'}}>
-              <div style={{ fontSize: '0.74rem', color: '#94A3B8'}}>الطلبات (نشط / مؤرشف)</div>
-              <strong style={{ fontSize: '1.3rem', color: '#6EE7B7'}}>{splitOrdersByArchive(state.orders || []).active.length} / {splitOrdersByArchive(state.orders || []).archived.length}</strong>
+          <div style={{ background: '#241610', border: '1px solid #3A2113', borderRadius: '16px', padding: '16px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', alignContent: 'center', textAlign: 'center'}}>
+            <div style={{ background: '#3A2113', padding: '14px', borderRadius: '12px'}}>
+              <div style={{ fontSize: '0.74rem', color: '#A98A6D'}}>الطلبات (نشط / مؤرشف)</div>
+              <strong style={{ fontSize: '1.3rem', color: '#D97B4F'}}>{splitOrdersByArchive(state.orders || []).active.length} / {splitOrdersByArchive(state.orders || []).archived.length}</strong>
             </div>
-            <div style={{ background: '#1E293B', padding: '14px', borderRadius: '12px'}}>
-              <div style={{ fontSize: '0.74rem', color: '#94A3B8'}}>إجمالي المبيعات</div>
+            <div style={{ background: '#3A2113', padding: '14px', borderRadius: '12px'}}>
+              <div style={{ fontSize: '0.74rem', color: '#A98A6D'}}>إجمالي المبيعات</div>
               <strong style={{ fontSize: '1.3rem', color: '#CFD29D'}}>{state.orders.reduce((s, o) => s + o.collectedCash, 0)} ج.م</strong>
             </div>
           </div>

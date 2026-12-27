@@ -109,18 +109,18 @@ export default function InhalerDoseCounter() {
       <section
         className="card"
         style={{
-          background: 'linear-gradient(135deg, #0D1F38 0%, #152E52 55%, #0284c7 100%)',
+          background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 55%, #84301A 100%)',
           color: '#ffffff',
           borderRadius: '20px',
           border: '1.5px solid #CFD29D',
-          boxShadow: '0 12px 34px rgba(13, 31, 56, 0.35)',
+          boxShadow: '0 12px 34px rgba(58, 33, 19, 0.35)',
         }}
       >
         <div className="head"style={{ marginBottom: '8px'}}>
           <div>
             <span
               className="badge"
-              style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px'}}
+              style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800, marginBottom: '6px'}}
             >
  {tr(lang, 'رادار أمان مرضى الحساسية والربو', 'Asthma & COPD Inhaler Dose Counter')}
             </span>
@@ -128,12 +128,12 @@ export default function InhalerDoseCounter() {
  {tr(lang, 'حاسبة الرصيد المتبقي لبخاخات الصدر والجيوب الأنفية', 'Inhaler Dose Counter & Depletion Tracker')}
             </h1>
           </div>
-          <Link to="/green-prescription"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800 }}>
+          <Link to="/green-prescription"className="btn small"style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800 }}>
  {isAr ? 'تمارين التنفس والرعاية': 'Breathing Care'}
           </Link>
         </div>
 
-        <p className="small"style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px'}}>
+        <p className="small"style={{ color: '#F9E4D8', maxWidth: '78ch', margin: '4px 0 14px'}}>
           {tr(
             lang,
             'لا تتفاجأ ببخاخ فارغ أثناء أزمة الربو: معظم البخاخات في مصر بدون عداد رقمي، ورجّ العلبة خادع لأن غاز الدفع يستمر بعد نفاد الدواء! احسب رصيد البخات المتبقي وتاريخ شراء العبوة الجديدة بدقة.',
@@ -195,13 +195,13 @@ export default function InhalerDoseCounter() {
       <section
         className="card"
         style={{
-          borderInlineStart: stats.isEmpty ? '6px solid #dc2626': stats.isCriticalLow ? '6px solid #d97706': '6px solid #138866',
+          borderInlineStart: stats.isEmpty ? '6px solid #dc2626': stats.isCriticalLow ? '6px solid #d97706': '6px solid #84301A',
           background: stats.isEmpty ? '#fef2f2': stats.isCriticalLow ? '#fffbeb': 'var(--card-bg)',
         }}
       >
         <div className="head"style={{ marginBottom: '10px'}}>
           <div>
-            <h2 style={{ margin: 0, fontSize: '1.25rem', color: stats.isEmpty ? '#991b1b': stats.isCriticalLow ? '#92400e': '#138866'}}>
+            <h2 style={{ margin: 0, fontSize: '1.25rem', color: stats.isEmpty ? '#991b1b': stats.isCriticalLow ? '#92400e': '#84301A'}}>
               {stats.isEmpty
  ? (isAr ? 'البخاخة فارغة من المادة الفعالة تماماً!': 'Canister is completely empty!')
                 : stats.isCriticalLow
@@ -216,7 +216,7 @@ export default function InhalerDoseCounter() {
           <span
             className="badge"
             style={{
-              background: stats.isEmpty ? '#dc2626': stats.isCriticalLow ? '#d97706': '#138866',
+              background: stats.isEmpty ? '#dc2626': stats.isCriticalLow ? '#d97706': '#84301A',
               color: '#fff',
               fontSize: '1rem',
               fontWeight: 800,
@@ -242,7 +242,7 @@ export default function InhalerDoseCounter() {
           </div>
           <div style={{ padding: '10px', borderRadius: '10px', background: 'var(--tint)'}}>
             <span className="small muted">{isAr ? 'الأيام المتبقية حتى النفاد:': 'Days Remaining:'}</span>
-            <div style={{ fontSize: '1.2rem', fontWeight: 800, color: stats.daysLeft <= 5 ? '#dc2626': '#0D1F38'}}>
+            <div style={{ fontSize: '1.2rem', fontWeight: 800, color: stats.daysLeft <= 5 ? '#dc2626': '#3A2113'}}>
               {stats.daysLeft} {isAr ? 'يوماً تقريباً': 'days approx'}
             </div>
           </div>

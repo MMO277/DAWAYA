@@ -143,18 +143,18 @@ export default function AirportBannedMedsScanner() {
       <section
         className="card"
         style={{
-          background: 'linear-gradient(135deg, #0D1F38 0%, #1A2E4C 55%, #b91c1c 100%)',
+          background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 55%, #b91c1c 100%)',
           color: '#ffffff',
           borderRadius: '20px',
           border: '1.5px solid #CFD29D',
-          boxShadow: '0 12px 34px rgba(13, 31, 56, 0.4)',
+          boxShadow: '0 12px 34px rgba(58, 33, 19, 0.4)',
         }}
       >
         <div className="head"style={{ marginBottom: '8px'}}>
           <div>
             <span
               className="badge"
-              style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px'}}
+              style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800, marginBottom: '6px'}}
             >
   {tr(lang, 'دليل الجمارك والمطارات للمسافرين من مصر', 'Egypt Airport & Customs Travel Medication Guide')}
             </span>
@@ -162,12 +162,12 @@ export default function AirportBannedMedsScanner() {
  {tr(lang, 'كاشف الأدوية الممنوعة والمحظورة في المطارات والجمارك', 'Airport & Customs Banned Medication Scanner')}
             </h1>
           </div>
-          <Link to="/travel-kit"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800 }}>
+          <Link to="/travel-kit"className="btn small"style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800 }}>
  {isAr ? 'حقيبة أدوية السفر': 'Travel Med Kit'}
           </Link>
         </div>
 
-        <p className="small"style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px'}}>
+        <p className="small"style={{ color: '#F9E4D8', maxWidth: '78ch', margin: '4px 0 14px'}}>
           {tr(
             lang,
             'افحص أدويتك قبل وضعها في شنطة السفر: أدوية شائعة تباع في مصر بدون روشتة (كأدوية البرد، مسكنات الأعصاب، والمهدئات) قد تؤدي للتوقيف أو المساءلة الجمركية المشددة في مطارات الخليج والدول الأجنبية.',
@@ -180,7 +180,7 @@ export default function AirportBannedMedsScanner() {
           <button
             type="button"
             className={`btn small ${selectedDestination === 'saudi'? '': 'ghost'}`}
-            style={selectedDestination === 'saudi'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
+            style={selectedDestination === 'saudi'? { background: '#CFD29D', color: '#3A2113', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setSelectedDestination('saudi')}
           >
             🇸🇦 {isAr ? 'السعودية (عمرة / حج / عمل)': 'Saudi Arabia'}
@@ -188,7 +188,7 @@ export default function AirportBannedMedsScanner() {
           <button
             type="button"
             className={`btn small ${selectedDestination === 'uae'? '': 'ghost'}`}
-            style={selectedDestination === 'uae'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
+            style={selectedDestination === 'uae'? { background: '#CFD29D', color: '#3A2113', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setSelectedDestination('uae')}
           >
             🇦🇪 {isAr ? 'الإمارات (دبي / أبوظبي)': 'UAE'}
@@ -196,7 +196,7 @@ export default function AirportBannedMedsScanner() {
           <button
             type="button"
             className={`btn small ${selectedDestination === 'kuwait'? '': 'ghost'}`}
-            style={selectedDestination === 'kuwait'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
+            style={selectedDestination === 'kuwait'? { background: '#CFD29D', color: '#3A2113', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setSelectedDestination('kuwait')}
           >
             🇰🇼 {isAr ? 'الكويت وقطر': 'Kuwait & Qatar'}
@@ -204,7 +204,7 @@ export default function AirportBannedMedsScanner() {
           <button
             type="button"
             className={`btn small ${selectedDestination === 'all'? '': 'ghost'}`}
-            style={selectedDestination === 'all'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
+            style={selectedDestination === 'all'? { background: '#CFD29D', color: '#3A2113', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setSelectedDestination('all')}
           >
  {isAr ? 'جميع الدول والمطارات': 'All International'}
@@ -241,7 +241,7 @@ export default function AirportBannedMedsScanner() {
                   ? '6px solid #dc2626'
                   : isCaution
                   ? '6px solid #d97706'
-                  : '6px solid #138866',
+                  : '6px solid #84301A',
                 background: isBanned ? 'rgba(239, 68, 68, 0.04)': 'var(--card-bg)',
                 justifyContent: 'space-between',
               }}
@@ -272,10 +272,10 @@ export default function AirportBannedMedsScanner() {
                 </div>
 
                 <div style={{ marginTop: '8px', padding: '10px', borderRadius: '10px', background: 'var(--tint)'}}>
-                  <b style={{ color: '#0D1F38', fontSize: '0.84rem'}}>
+                  <b style={{ color: '#3A2113', fontSize: '0.84rem'}}>
  {isAr ? 'أشهر الأسماء التجارية في الصيدليات المصرية:': 'Common Brands in Egypt:'}
                   </b>
-                  <div className="small"style={{ color: '#0f172a', fontWeight: 600, marginTop: '2px'}}>
+                  <div className="small"style={{ color: '#241610', fontWeight: 600, marginTop: '2px'}}>
                     {isAr ? r.commonBrandsAr : r.commonBrandsEn}
                   </div>
                 </div>
@@ -305,7 +305,7 @@ export default function AirportBannedMedsScanner() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn small ghost"
-                  style={{ width: '100%', textAlign: 'center', color: '#138866', borderColor: 'rgba(19, 136, 102, 0.4)'}}
+                  style={{ width: '100%', textAlign: 'center', color: '#84301A', borderColor: 'rgba(132, 48, 26, 0.4)'}}
                 >
  {isAr ? 'تحذير مسافر على واتساب': 'Share Travel Warning'}
                 </a>

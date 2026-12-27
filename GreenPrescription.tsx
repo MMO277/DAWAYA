@@ -136,7 +136,7 @@ export default function GreenPrescription() {
           <button
             type="button"
             className={`btn small ${section === 'nursing_care'? '': 'ghost'}`}
-            style={section === 'nursing_care'? { background: '#059669', borderColor: '#059669', color: '#fff'} : {}}
+            style={section === 'nursing_care'? { background: '#84301A', borderColor: '#84301A', color: '#fff'} : {}}
             onClick={() => setSection('nursing_care')}
           >
             {isAr ? 'نظام الرعاية غير الدوائية والإجراءات التمريضية': 'Symptom-Based Nursing Care'}
@@ -172,7 +172,7 @@ export default function GreenPrescription() {
       <header
         className="card no-print"
         style={{
-          background: 'linear-gradient(135deg, #064e3b 0%, #047857 60%, #059669 100%)',
+          background: 'linear-gradient(135deg, #3A2113 0%, #5C3420 60%, #84301A 100%)',
           color: '#fff',
           padding: '24px',
           border: 'none',
@@ -374,7 +374,7 @@ export default function GreenPrescription() {
 
               {/* Question Block B: High-Risk / Special Groups */}
               <fieldset className="card"style={{ border: '1px solid var(--line)'}}>
-                <legend style={{ fontWeight: 700, color: '#0f172a'}}>
+                <legend style={{ fontWeight: 700, color: '#241610'}}>
                   {isAr ? 'ثانياً: هل ينتمي المريض لأي من الفئات التي تتطلب حذراً طبياً خاصاً؟': 'B. Does the patient belong to any high-risk or special care group?'}
                 </legend>
                 <div className="stack"style={{ gap: '10px', marginTop: '8px'}}>
@@ -721,7 +721,7 @@ export default function GreenPrescription() {
                   {/* Grid for Do's and Avoid's */}
                   <div className="grid"style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '16px'}}>
                     {/* 1. What you can do now */}
-                    <div className="card"style={{ borderTop: '4px solid #16a34a', background: '#f8fafc'}}>
+                    <div className="card"style={{ borderTop: '4px solid #16a34a', background: '#FBF3E9'}}>
                       <h3 style={{ color: '#15803d', margin: '0 0 10px'}}>
                         {isAr ? 'ما الذي يمكنك فعله الآن؟ (رعاية ذاتية آمنة)': 'What You Can Do Now (Safe Self-Care)'}
                       </h3>
@@ -733,7 +733,7 @@ export default function GreenPrescription() {
                     </div>
 
                     {/* 2. What to avoid */}
-                    <div className="card"style={{ borderTop: '4px solid #dc2626', background: '#f8fafc'}}>
+                    <div className="card"style={{ borderTop: '4px solid #dc2626', background: '#FBF3E9'}}>
                       <h3 style={{ color: '#b91c1c', margin: '0 0 10px'}}>
                         {isAr ? 'ما الذي ينبغي تجنبه؟': 'What You Should Avoid'}
                       </h3>
@@ -758,7 +758,7 @@ export default function GreenPrescription() {
                   </div>
 
                   {/* 4. If symptoms worsen */}
-                  <div className="card"style={{ background: '#f1f5f9'}}>
+                  <div className="card"style={{ background: '#FBF3E9'}}>
                     <h4 style={{ margin: '0 0 4px'}}>
                       {isAr ? 'إذا ساءت الأعراض أو لم تتحسن:': 'If Symptoms Worsen or Do Not Improve:'}
                     </h4>
@@ -822,7 +822,7 @@ export default function GreenPrescription() {
                 background: '#fff',
                 padding: '14px',
                 borderRadius: '12px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid #F3C6A5',
                 marginBottom: '12px',
               }}
             >
@@ -844,7 +844,7 @@ export default function GreenPrescription() {
                 marginTop: '8px',
                 padding: '6px 12px',
                 background: '#fff',
-                border: '1px solid #cbd5e1',
+                border: '1px solid #F3C6A5',
                 borderRadius: '6px',
                 wordBreak: 'break-all',
               }}
@@ -898,7 +898,7 @@ export default function GreenPrescription() {
             </p>
           </div>
 
-          <div className="card"style={{ borderLeft: '4px solid #0284c7'}}>
+          <div className="card"style={{ borderLeft: '4px solid #84301A'}}>
             <h3 style={{ margin: '0 0 6px'}}>
               2. {isAr ? 'المصادر المرجعية وحالة الاعتماد الطبي:': '2. Evidence Sources & Clinical Governance:'}
             </h3>

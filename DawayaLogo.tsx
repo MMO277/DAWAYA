@@ -19,10 +19,10 @@ export function DawayaIconMark({
   style?: CSSProperties;
 }) {
   const badgeFill = monochrome ? '#FFFFFF': '#D2D1A3';
-  const inkColor = '#101E36';
-  const heartLeft = monochrome ? '#101E36': '#128765';
-  const heartRight = monochrome ? '#101E36': '#0A7C5A';
-  const heartCenter = monochrome ? '#101E36': '#055A40';
+  const inkColor = '#3A2113';
+  const heartLeft = monochrome ? '#3A2113': '#84301A';
+  const heartRight = monochrome ? '#3A2113': '#5C3420';
+  const heartCenter = monochrome ? '#3A2113': '#3A2113';
 
   return (
     <svg
@@ -122,11 +122,11 @@ export function DawayaFullWordmark({
   const height = Math.round((width * 200) / 640);
 
   const isDark = theme === 'dark'|| theme === 'transparent-dark';
-  const bgFill = theme === 'sage'? '#D2D1A3': theme === 'dark'? '#101E36': 'transparent';
-  const stethoscopeColor = isDark ? '#D2D1A3': '#101E36';
-  const lettersColor = isDark ? '#FFFFFF': '#101E36';
-  const chestFill = isDark ? '#101E36': '#D2D1A3';
-  const subColor = isDark ? '#D2D1A3': '#101E36';
+  const bgFill = theme === 'sage'? '#D2D1A3': theme === 'dark'? '#3A2113': 'transparent';
+  const stethoscopeColor = isDark ? '#D2D1A3': '#3A2113';
+  const lettersColor = isDark ? '#FFFFFF': '#3A2113';
+  const chestFill = isDark ? '#3A2113': '#D2D1A3';
+  const subColor = isDark ? '#D2D1A3': '#3A2113';
 
   return (
     <svg
@@ -145,7 +145,7 @@ export function DawayaFullWordmark({
         borderRadius: theme === 'transparent-dark'? undefined : '18px',
         boxShadow:
           theme === 'sage'
-            ? '0 8px 24px rgba(16, 30, 54, 0.22)'
+            ? '0 8px 24px rgba(58, 33, 19, 0.22)'
             : undefined,
         ...style,
       }}
@@ -184,15 +184,15 @@ export function DawayaFullWordmark({
       <g transform="translate(75, 87)">
         <path
           d="M 0 -7 C -5.5 -14.5, -16.5 -14.5, -20.5 -7.5 C -24.5 -0.5, -19.5 8.5, 0 22 L 8 6 Z"
-          fill="#128765"
+          fill="#84301A"
         />
         <path
           d="M 0 -7 C 5.5 -14.5, 16.5 -14.5, 20.5 -7.5 C 24.5 -0.5, 19.5 8.5, 0 22 Z"
-          fill="#0A7C5A"
+          fill="#5C3420"
         />
         <path
           d="M 0 -7 L 9 3 L 0 22 L -9 3 Z"
-          fill="#055A40"
+          fill="#3A2113"
           opacity="0.75"
         />
       </g>
@@ -278,9 +278,9 @@ export default function DawayaLogo({
 
   const isLight = variant === 'light';
   const isMono = variant === 'mono';
-  const primaryTextColor = isLight || isMono ? '#101E36': '#FFFFFF';
-  const arTextColor = isMono ? '#101E36': isLight ? '#0A7C5A': '#D2D1A3';
-  const taglineColor = isMono ? '#101E36': isLight ? '#0A7C5A': '#D2D1A3';
+  const primaryTextColor = isLight || isMono ? '#3A2113': '#FFFFFF';
+  const arTextColor = isMono ? '#3A2113': isLight ? '#5C3420': '#D2D1A3';
+  const taglineColor = isMono ? '#3A2113': isLight ? '#5C3420': '#D2D1A3';
 
   return (
     <div
@@ -292,13 +292,13 @@ export default function DawayaLogo({
         borderRadius: variant === 'dark'|| variant === 'light'? '14px': undefined,
         background:
           variant === 'dark'
-            ? '#101E36'
+            ? '#3A2113'
             : variant === 'light'
-            ? '#F3F7FC'
+            ? '#FBF3E9'
             : 'transparent',
         border:
           variant === 'light'
-            ? '1px solid #D3E4EA'
+            ? '1px solid #F3C6A5'
             : variant === 'dark'
             ? '1px solid rgba(210, 209, 163, 0.35)'
             : undefined,

@@ -161,18 +161,18 @@ export default function BabyMilkFormulaNavigator() {
       <section
         className="card"
         style={{
-          background: 'linear-gradient(135deg, #0D1F38 0%, #152E52 55%, #0284c7 100%)',
+          background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 55%, #84301A 100%)',
           color: '#ffffff',
           borderRadius: '20px',
           border: '1.5px solid #CFD29D',
-          boxShadow: '0 12px 34px rgba(13, 31, 56, 0.35)',
+          boxShadow: '0 12px 34px rgba(58, 33, 19, 0.35)',
         }}
       >
         <div className="head"style={{ marginBottom: '8px'}}>
           <div>
             <span
               className="badge"
-              style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px'}}
+              style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800, marginBottom: '6px'}}
             >
  {tr(lang, 'دليل الأمهات وأطباء الأطفال في مصر', 'Egyptian Infant Milk Formula & Allergy Navigator')}
             </span>
@@ -180,12 +180,12 @@ export default function BabyMilkFormulaNavigator() {
  {tr(lang, 'دليل وحاسبة بدائل حليب وألبان الأطفال العلاجية', 'Baby Milk Formula & Allergy Generics Navigator')}
             </h1>
           </div>
-          <Link to="/pediatric-helper"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800 }}>
+          <Link to="/pediatric-helper"className="btn small"style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800 }}>
  {isAr ? 'حاسبة جرعات الأطفال': 'Pediatric Dosing'}
           </Link>
         </div>
 
-        <p className="small"style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px'}}>
+        <p className="small"style={{ color: '#F9E4D8', maxWidth: '78ch', margin: '4px 0 14px'}}>
           {tr(
             lang,
             'حل أزمة نقص حليب الرضع في الصيدليات المصرية: اكتشفي المثائل المتطابقة تماماً في التركيبة الغذائية ونسب الفيتامينات، ودليل الألبان العلاجية (لحالات حساسية بروتين اللبن HA، والارتجاع AR، والإسهال الخالي من اللاكتوز LF).',
@@ -198,7 +198,7 @@ export default function BabyMilkFormulaNavigator() {
           <button
             type="button"
             className={`btn small ${selectedType === 'all'? '': 'ghost'}`}
-            style={selectedType === 'all'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
+            style={selectedType === 'all'? { background: '#CFD29D', color: '#3A2113', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setSelectedType('all')}
           >
             {isAr ? 'الكل (نمو وعلاجي)': 'All Formulas'}
@@ -206,7 +206,7 @@ export default function BabyMilkFormulaNavigator() {
           <button
             type="button"
             className={`btn small ${selectedType === 'standard'? '': 'ghost'}`}
-            style={selectedType === 'standard'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
+            style={selectedType === 'standard'? { background: '#CFD29D', color: '#3A2113', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setSelectedType('standard')}
           >
  {isAr ? 'حليب النمو العادي (1 و 2)': 'Standard Growth'}
@@ -214,7 +214,7 @@ export default function BabyMilkFormulaNavigator() {
           <button
             type="button"
             className={`btn small ${selectedType === 'ar_reflux'? '': 'ghost'}`}
-            style={selectedType === 'ar_reflux'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
+            style={selectedType === 'ar_reflux'? { background: '#CFD29D', color: '#3A2113', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setSelectedType('ar_reflux')}
           >
  {isAr ? 'مضاد للارتجاع والقشط (AR)': 'Anti-Reflux (AR)'}
@@ -222,7 +222,7 @@ export default function BabyMilkFormulaNavigator() {
           <button
             type="button"
             className={`btn small ${selectedType === 'lf_lactose_free'? '': 'ghost'}`}
-            style={selectedType === 'lf_lactose_free'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
+            style={selectedType === 'lf_lactose_free'? { background: '#CFD29D', color: '#3A2113', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setSelectedType('lf_lactose_free')}
           >
  {isAr ? 'خالي من اللاكتوز للإسهال (LF)': 'Lactose-Free (LF)'}
@@ -230,7 +230,7 @@ export default function BabyMilkFormulaNavigator() {
           <button
             type="button"
             className={`btn small ${selectedType === 'ha_hypoallergenic'|| selectedType === 'amino_acid'? '': 'ghost'}`}
-            style={selectedType === 'ha_hypoallergenic'|| selectedType === 'amino_acid'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
+            style={selectedType === 'ha_hypoallergenic'|| selectedType === 'amino_acid'? { background: '#CFD29D', color: '#3A2113', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setSelectedType('ha_hypoallergenic')}
           >
   {isAr ? 'حساسية ألبان الأبقار (HA / أحماض)': 'Milk Allergy (HA)'}
@@ -261,10 +261,10 @@ export default function BabyMilkFormulaNavigator() {
               className="card stack"
               style={{
                 borderInlineStart: f.formulaType === 'amino_acid'|| f.formulaType === 'ha_hypoallergenic'
-                  ? '6px solid #7c3aed'
+                  ? '6px solid #B84A26'
                   : f.formulaType === 'ar_reflux'
-                  ? '6px solid #0284c7'
-                  : '6px solid #138866',
+                  ? '6px solid #84301A'
+                  : '6px solid #84301A',
                 justifyContent: 'space-between',
               }}
             >
@@ -282,7 +282,7 @@ export default function BabyMilkFormulaNavigator() {
                 </div>
 
                 <div style={{ marginTop: '8px', display: 'flex', gap: '6px', flexWrap: 'wrap'}}>
-                  <span className="badge"style={{ background: 'rgba(2, 132, 199, 0.12)', color: '#0369a1', fontWeight: 700 }}>
+                  <span className="badge"style={{ background: 'rgba(132, 48, 26, 0.12)', color: '#84301A', fontWeight: 700 }}>
                     {isAr ? f.typeLabelAr : f.typeLabelEn}
                   </span>
                   <span className="badge"style={{ background: 'var(--tint)', color: 'var(--muted)'}}>
@@ -290,18 +290,18 @@ export default function BabyMilkFormulaNavigator() {
                   </span>
                 </div>
 
-                <p className="small"style={{ margin: '8px 0 0', color: '#475569'}}>
+                <p className="small"style={{ margin: '8px 0 0', color: '#6B4E36'}}>
                   {isAr ? f.featuresAr : f.featuresEn}
                 </p>
 
                 {/* Exact Equivalents Section */}
                 <div style={{ marginTop: '10px', padding: '10px', borderRadius: '10px', background: 'var(--tint)'}}>
-                  <b style={{ color: '#0D1F38', fontSize: '0.84rem'}}>
+                  <b style={{ color: '#3A2113', fontSize: '0.84rem'}}>
  {isAr ? 'البدائل المتطابقة تماماً في حال نقص هذا الصنف:': 'Exact Equivalent Generics If Out of Stock:'}
                   </b>
                   <div className="row wrapRow"style={{ gap: '6px', marginTop: '6px'}}>
                     {f.exactEquivalents.map((eq) => (
-                      <span key={eq} className="badge"style={{ background: '#FFFFFF', border: '1px solid var(--line)', color: '#138866', fontWeight: 700 }}>
+                      <span key={eq} className="badge"style={{ background: '#FFFFFF', border: '1px solid var(--line)', color: '#84301A', fontWeight: 700 }}>
  <Icon name="check" size={15} style={{ verticalAlign: "-0.15em" }} /> {eq}
                       </span>
                     ))}
@@ -319,7 +319,7 @@ export default function BabyMilkFormulaNavigator() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn small ghost"
-                  style={{ width: '100%', textAlign: 'center', color: '#138866', borderColor: 'rgba(19, 136, 102, 0.4)'}}
+                  style={{ width: '100%', textAlign: 'center', color: '#84301A', borderColor: 'rgba(132, 48, 26, 0.4)'}}
                 >
  {isAr ? 'إرسال البدائل للأم على واتساب': 'Share Formula Generics'}
                 </a>

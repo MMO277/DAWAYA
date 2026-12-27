@@ -52,8 +52,8 @@ export default function ChronicCareClinic() {
     if (s < 90 || d < 60) {
       return {
  labelAr: 'هبوط في ضغط الدم (Hypotension)',
-        color: '#0284c7',
-        bg: '#e0f2fe',
+        color: '#84301A',
+        bg: '#F9E4D8',
         adviceAr: 'اشرب سوائل وعصائر، ارفع قدميك قليلاً عند الشعور بالدوخة، وراجع الطبيب لو كنت تأخذ جرعة عالية من أدوية الضغط أو مدرات البول.',
       };
     }
@@ -77,7 +77,7 @@ export default function ChronicCareClinic() {
       <section
         className="card"
         style={{
-          background: 'linear-gradient(135deg, #0D1F38 0%, #3730a3 55%, #4f46e5 100%)',
+          background: 'linear-gradient(135deg, #3A2113 0%, #A63D21 55%, #B84A26 100%)',
           color: '#ffffff',
           borderRadius: '20px',
           padding: '28px 24px',
@@ -85,10 +85,10 @@ export default function ChronicCareClinic() {
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
-          <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#e0e7ff'}}>
+          <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#F9E4D8'}}>
  {tr(lang, 'عيادة واستشاري الباطنة والغدد الصماء والقلب (خبرة 40 عاماً)', 'Senior Internal Medicine, Diabetes & Cardiology Clinic')}
           </span>
-          <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+          <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات', 'Back to Clinics Hub')}
           </Link>
         </div>
@@ -109,10 +109,10 @@ export default function ChronicCareClinic() {
           <Link to="/hypo-rescue"className="btn small"style={{ background: '#dc2626', color: '#fff', fontWeight: 800, textDecoration: 'none', borderRadius: '10px'}}>
  خطة إنقاذ هبوط السكر الحاد (قاعدة 15)
           </Link>
-          <Link to="/steroid-taper"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '10px'}}>
+          <Link to="/steroid-taper"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '10px'}}>
  حاسبة سحب الكورتيزون الآمن
           </Link>
-          <Link to="/inhaler-counter"className="btn small"style={{ background: '#138866', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '10px'}}>
+          <Link to="/inhaler-counter"className="btn small"style={{ background: '#84301A', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '10px'}}>
  عداد رصيد بخاخات الصدر
           </Link>
         </div>
@@ -138,9 +138,9 @@ export default function ChronicCareClinic() {
                 textAlign: isAr ? 'right': 'left',
                 padding: '14px',
                 borderRadius: '14px',
-                border: sel ? '2px solid #4f46e5': '1px solid var(--line)',
-                background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #4f46e5 100%)': '#ffffff',
-                color: sel ? '#ffffff': '#0f172a',
+                border: sel ? '2px solid #B84A26': '1px solid var(--line)',
+                background: sel ? 'linear-gradient(135deg, #3A2113 0%, #B84A26 100%)': '#ffffff',
+                color: sel ? '#ffffff': '#241610',
                 cursor: 'pointer',
               }}
             >
@@ -154,7 +154,7 @@ export default function ChronicCareClinic() {
 
       {activeTab === 'diabetes_food'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  حاسبة تحويل السكر التراكمي (HbA1c) وخدعة ترتيب الأكل لمنع قفزة السكر
           </h2>
 
@@ -173,7 +173,7 @@ export default function ChronicCareClinic() {
             </div>
             <div>
               <span className="small muted"style={{ display: 'block'}}>متوسط سكرك اليومي التقريبي آخر 3 أشهر:</span>
-              <strong style={{ fontSize: '1.6rem', color: '#4f46e5', fontWeight: 900 }}>{eAgValue} مجم/ديسيلتر (mg/dL)</strong>
+              <strong style={{ fontSize: '1.6rem', color: '#B84A26', fontWeight: 900 }}>{eAgValue} مجم/ديسيلتر (mg/dL)</strong>
             </div>
           </div>
 
@@ -188,12 +188,12 @@ export default function ChronicCareClinic() {
 
       {activeTab === 'insulin_foot'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  قواعد حفظ قلم الإنسولين ودستور حماية «القدم السكري»
           </h2>
           <div style={{ display: 'grid', gap: '12px'}}>
             <div style={{ background: 'var(--tint)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)'}}>
-              <b style={{ color: '#0D1F38'}}>١. قاعدة الـ 28 يوماً لقلم الإنسولين المفتوح:</b>
+              <b style={{ color: '#3A2113'}}>١. قاعدة الـ 28 يوماً لقلم الإنسولين المفتوح:</b>
               <p className="small"style={{ margin: '4px 0 0', fontWeight: 600 }}>
                 الأقلام الاحتياطية غير المفتوحة تُحفظ في رف الثلاجة الأوسط (وليس باب الثلاجة ولا الفريزر!). أما القلم الذي تستخدمه حالياً فيُحفظ في درجة حرارة الغرفة المعتدلة (أقل من 25°) لأن حقن الإنسولين وهو بارد يسبب ألماً وتليفاً دهنياً تحت الجلد، وتنتهي صلاحيته بعد 28 يوماً من فتحه حتى لو تبقى فيه إنسولين!
               </p>
@@ -213,7 +213,7 @@ export default function ChronicCareClinic() {
 
       {activeTab === 'bp_decoder'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  مترجم قراءات جهاز الضغط وتصحيح خطأ «قرص تحت اللسان»
           </h2>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '16px'}}>
@@ -228,7 +228,7 @@ export default function ChronicCareClinic() {
           </div>
           <div style={{ background: bpEvaluation.bg, border: `2px solid ${bpEvaluation.color}`, padding: '16px', borderRadius: '14px'}}>
             <b style={{ color: bpEvaluation.color, fontSize: '1.1rem', display: 'block', marginBottom: '6px'}}>{bpEvaluation.labelAr}</b>
-            <p className="small"style={{ margin: 0, fontWeight: 700, color: '#1e293b', lineHeight: 1.6 }}>{bpEvaluation.adviceAr}</p>
+            <p className="small"style={{ margin: 0, fontWeight: 700, color: '#3A2113', lineHeight: 1.6 }}>{bpEvaluation.adviceAr}</p>
           </div>
         </section>
       )}
@@ -249,7 +249,7 @@ export default function ChronicCareClinic() {
 
       {activeTab === 'anticoagulants'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
   دستور مرضى السيولة (الماريفان Warfarin مقابل إليكويس وزاريلتو)
           </h2>
           <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -261,7 +261,7 @@ export default function ChronicCareClinic() {
 
       {activeTab === 'thyroid_rules'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  الشروط الذهبية لقرص الغدة الدرقية (التروكسين Eltroxin / إيوثيروكس Euthyrox)
           </h2>
           <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>

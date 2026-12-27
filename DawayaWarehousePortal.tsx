@@ -15,9 +15,9 @@ import {
 
 const PO_STATUS_LABELS: Record<WarehousePurchaseOrder['status'], { label: string; bg: string; color: string }> = {
  sent: { label: 'طلبية جديدة من صيدلية', bg: '#FEF3C7', color: '#92400E'},
- confirmed: { label: 'تم التأكيد وجاري التحضير', bg: '#E0F2FE', color: '#075985'},
- dispatched: { label: 'خرجت سيارة التوزيع', bg: '#CFFAFE', color: '#155E75'},
- received: { label: 'تم الاستلام في الصيدلية ', bg: '#D1FAE5', color: '#065F46'},
+ confirmed: { label: 'تم التأكيد وجاري التحضير', bg: '#F9E4D8', color: '#5C3420'},
+ dispatched: { label: 'خرجت سيارة التوزيع', bg: '#F9E4D8', color: '#5C3420'},
+ received: { label: 'تم الاستلام في الصيدلية ', bg: '#D1FAE5', color: '#3A2113'},
  rejected: { label: 'مرفوضة / غير متوفرة', bg: '#FEE2E2', color: '#991B1B'},
 };
 
@@ -210,8 +210,8 @@ export default function DawayaWarehousePortal() {
  return (
  <main className="wrap narrow"dir="rtl"style={{ paddingBlock: '36px'}}>
  <div className="card"style={{ padding: '26px', borderRadius: '18px', textAlign: 'center', display: 'grid', gap: '10px'}}>
- <div style={{ marginInline: 'auto'}}><UnslopIcon name="lock"size={28} color="#0F766E"/></div>
- <h2 style={{ margin: 0, color: '#0D1F38'}}>بوابة مخازن الأدوية مخصصة لأصحاب الصيدليات والمخازن المتعاقدة فقط</h2>
+ <div style={{ marginInline: 'auto'}}><UnslopIcon name="lock"size={28} color="#5C3420"/></div>
+ <h2 style={{ margin: 0, color: '#3A2113'}}>بوابة مخازن الأدوية مخصصة لأصحاب الصيدليات والمخازن المتعاقدة فقط</h2>
  <p className="small muted"style={{ margin: 0 }}>
  يرجى تسجيل الدخول بحساب «صاحب مخزن أدوية» معتمد من لوحة الأدمن لإدارة العروض واستقبال طلبيات الصيدليات.
  </p>
@@ -230,7 +230,7 @@ export default function DawayaWarehousePortal() {
  left: '50%',
  transform: 'translateX(-50%)',
  zIndex: 9999,
- background: '#0D1F38',
+ background: '#3A2113',
  color: '#FFFFFF',
  padding: '10px 18px',
  borderRadius: '12px',
@@ -246,7 +246,7 @@ export default function DawayaWarehousePortal() {
  {/* Header */}
  <section
  style={{
- background: 'linear-gradient(135deg, #071E2E 0%, #0D3B4C 55%, #0F5E56 100%)',
+ background: 'linear-gradient(135deg, #241610 0%, #3A2113 55%, #5C3420 100%)',
  color: '#FFFFFF',
  borderRadius: '20px',
  padding: '20px',
@@ -257,24 +257,24 @@ export default function DawayaWarehousePortal() {
  >
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}>
  <div>
- <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#6EE7B7'}}>
+ <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#D97B4F'}}>
  DAWAYA CORE • بوابة مخازن الأدوية والموردين (B2B)
  </div>
  <h1 style={{ margin: '4px 0', fontSize: '1.35rem', fontWeight: 900 }}>
  ربط مخازن الأدوية مباشرة مع الصيدليات ومحرك النواقص
  </h1>
- <p style={{ margin: 0, fontSize: '0.82rem', color: '#CBD5E1'}}>
+ <p style={{ margin: 0, fontSize: '0.82rem', color: '#F3C6A5'}}>
  سجّل مخزنك وعروض الخصم؛ وعند أي عجز في أي صيدلية قريبة، يرشّح محرك دوايا مخزنك تلقائياً ويستقبل طلبيات التوريد لحظياً.
  </p>
  </div>
  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
  <div style={{ background: 'rgba(255,255,255,0.12)', borderRadius: '12px', padding: '10px 14px', textAlign: 'center'}}>
- <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#34D399'}}>{warehouses.length}</div>
- <div style={{ fontSize: '0.72rem', color: '#E2E8F0'}}>مخازن متعاقدة</div>
+ <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#B84A26'}}>{warehouses.length}</div>
+ <div style={{ fontSize: '0.72rem', color: '#F9E4D8'}}>مخازن متعاقدة</div>
  </div>
  <div style={{ background: 'rgba(255,255,255,0.12)', borderRadius: '12px', padding: '10px 14px', textAlign: 'center'}}>
  <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#FCD34D'}}>{warehouseOrders.length}</div>
- <div style={{ fontSize: '0.72rem', color: '#E2E8F0'}}>طلبيات صيدليات</div>
+ <div style={{ fontSize: '0.72rem', color: '#F9E4D8'}}>طلبيات صيدليات</div>
  </div>
  </div>
  </div>
@@ -282,44 +282,44 @@ export default function DawayaWarehousePortal() {
 
  {/* Register New Contracted Drug Warehouse */}
  {canManageWarehouses && <section className="card"style={{ padding: '16px', borderRadius: '16px', marginBottom: '16px', display: 'grid', gap: '10px'}}>
- <strong style={{ fontSize: '0.95rem', color: '#0D1F38'}}> تسجيل مخزن أدوية متعاقد جديد</strong>
+ <strong style={{ fontSize: '0.95rem', color: '#3A2113'}}> تسجيل مخزن أدوية متعاقد جديد</strong>
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '10px'}}>
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#5C3420'}}>
  <span>اسم مخزن الأدوية</span>
- <input type="text"value={whName} onChange={(e) => setWhName(e.target.value)} placeholder="أدخل اسم مخزن الأدوية"style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
+ <input type="text"value={whName} onChange={(e) => setWhName(e.target.value)} placeholder="أدخل اسم مخزن الأدوية"style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
  </label>
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#5C3420'}}>
  <span>المحافظة / المدينة</span>
- <input type="text"value={whCity} onChange={(e) => setWhCity(e.target.value)} placeholder="أدخل المحافظة أو المدينة"style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
+ <input type="text"value={whCity} onChange={(e) => setWhCity(e.target.value)} placeholder="أدخل المحافظة أو المدينة"style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
  </label>
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#5C3420'}}>
  <span>رقم تواصل المخزن</span>
- <input type="tel"dir="ltr"value={whPhone} onChange={(e) => setWhPhone(e.target.value)} placeholder="أدخل رقم التواصل"style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
+ <input type="tel"dir="ltr"value={whPhone} onChange={(e) => setWhPhone(e.target.value)} placeholder="أدخل رقم التواصل"style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
  </label>
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#5C3420'}}>
  <span>نسبة الخصم الافتراضية (%)</span>
- <input type="number"min={0} max={60} value={whDiscount} onChange={(e) => setWhDiscount(e.target.value)} style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
+ <input type="number"min={0} max={60} value={whDiscount} onChange={(e) => setWhDiscount(e.target.value)} style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
  </label>
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#5C3420'}}>
  <span>سرعة التوصيل (بالساعات)</span>
- <input type="number"min={1} value={whHours} onChange={(e) => setWhHours(e.target.value)} style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
+ <input type="number"min={1} value={whHours} onChange={(e) => setWhHours(e.target.value)} style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
  </label>
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.76rem', fontWeight: 800, color: '#5C3420'}}>
  <span>الحد الأدنى للطلبية (ج.م)</span>
- <input type="number"min={0} value={whMinOrder} onChange={(e) => setWhMinOrder(e.target.value)} style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
+ <input type="number"min={0} value={whMinOrder} onChange={(e) => setWhMinOrder(e.target.value)} style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem', width: '100%'}} />
  </label>
  </div>
  <button
  type="button"
  onClick={registerWarehouse}
- style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 18px', fontWeight: 800, fontSize: '0.84rem', cursor: 'pointer', width: 'fit-content'}}
+ style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 18px', fontWeight: 800, fontSize: '0.84rem', cursor: 'pointer', width: 'fit-content'}}
  >
  تفعيل المخزن وربطه بمحرك دوايا 
  </button>
  </section>}
 
  {warehouses.length === 0 ? (
- <div className="card"style={{ padding: '26px', borderRadius: '16px', textAlign: 'center', color: '#64748B', fontWeight: 700 }}>
+ <div className="card"style={{ padding: '26px', borderRadius: '16px', textAlign: 'center', color: '#7A5C44', fontWeight: 700 }}>
  لا توجد مخازن أدوية مسجلة بعد — سجّل أول مخزن متعاقد من النموذج أعلاه ليبدأ محرك قرارات الصيدليات في مطابقة العروض والخصومات تلقائياً.
  </div>
  ) : (
@@ -334,9 +334,9 @@ export default function DawayaWarehousePortal() {
  style={{
  padding: '8px 14px',
  borderRadius: '12px',
- border: activeWh?.id === w.id ? '2px solid #138866': '1px solid #CBD5E1',
- background: activeWh?.id === w.id ? '#ECFDF5': '#FFFFFF',
- color: '#0D1F38',
+ border: activeWh?.id === w.id ? '2px solid #84301A': '1px solid #F3C6A5',
+ background: activeWh?.id === w.id ? '#FBF3E9': '#FFFFFF',
+ color: '#3A2113',
  fontWeight: 800,
  fontSize: '0.82rem',
  cursor: 'pointer',
@@ -368,11 +368,11 @@ export default function DawayaWarehousePortal() {
  <>
  {/* Warehouse Catalog Editor */}
  <section className="card"style={{ padding: '16px', borderRadius: '16px', display: 'grid', gap: '10px'}}>
- <strong style={{ fontSize: '0.92rem', color: '#0D1F38'}}>
+ <strong style={{ fontSize: '0.92rem', color: '#3A2113'}}>
  كتالوج أصناف وعروض خصم: {activeWh.name}
  </strong>
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center'}}>
- <label style={{ background: '#138866', color: '#FFFFFF', borderRadius: '9px', padding: '7px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}>
+ <label style={{ background: '#84301A', color: '#FFFFFF', borderRadius: '9px', padding: '7px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}>
  <span> استيراد كتالوج المخزن (Excel / CSV)</span>
  <input
  type="file"
@@ -388,7 +388,7 @@ export default function DawayaWarehousePortal() {
  <button
  type="button"
  onClick={() => downloadPharmacyStockTemplateCsv('warehouse')}
- style={{ background: '#F1F5F9', color: '#0D1F38', border: '1px solid #CBD5E1', borderRadius: '9px', padding: '7px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: '#FBF3E9', color: '#3A2113', border: '1px solid #F3C6A5', borderRadius: '9px', padding: '7px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer'}}
  >
  تحميل نموذج كتالوج المخزن
  </button>
@@ -400,10 +400,10 @@ export default function DawayaWarehousePortal() {
  value={medSearch}
  onChange={(e) => setMedSearch(e.target.value)}
  placeholder="ابحث في موسوعة دوايا (26,572 دواء) لإضافة عرض خصم خاص..."
- style={{ width: '100%', border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 12px', fontSize: '0.82rem'}}
+ style={{ width: '100%', border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '8px 12px', fontSize: '0.82rem'}}
  />
  {searchMatches.length > 0 && (
- <div style={{ background: '#F8FAFC', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '4px', display: 'grid', gap: '4px'}}>
+ <div style={{ background: '#FBF3E9', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '4px', display: 'grid', gap: '4px'}}>
  {searchMatches.map((m) => (
  <button
  key={m.i}
@@ -416,18 +416,18 @@ export default function DawayaWarehousePortal() {
  }}
  style={{ textAlign: 'right', border: 'none', background: '#FFFFFF', padding: '6px 10px', borderRadius: '8px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 700 }}
  >
- {m.a || m.n} — <span style={{ color: '#0097A7'}}>{m.p || '—'} ج.م</span>
+ {m.a || m.n} — <span style={{ color: '#84301A'}}>{m.p || '—'} ج.م</span>
  </button>
  ))}
  </div>
  )}
  {selMedId && (
- <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '8px', alignItems: 'center', background: '#ECFDF5', padding: '10px', borderRadius: '10px'}}>
- <strong style={{ fontSize: '0.82rem', color: '#065F46'}}>{selMedName}</strong>
- <input type="number"value={selMedPrice} onChange={(e) => setSelMedPrice(e.target.value)} placeholder="سعر الجمهور"style={{ border: '1px solid #A7F3D0', borderRadius: '8px', padding: '6px 8px', fontSize: '0.8rem'}} />
- <input type="number"value={selItemDiscount} onChange={(e) => setSelItemDiscount(e.target.value)} placeholder="الخصم %"style={{ border: '1px solid #A7F3D0', borderRadius: '8px', padding: '6px 8px', fontSize: '0.8rem'}} />
- <input type="number"value={selAvailBoxes} onChange={(e) => setSelAvailBoxes(e.target.value)} placeholder="الكمية المتاحة"style={{ border: '1px solid #A7F3D0', borderRadius: '8px', padding: '6px 8px', fontSize: '0.8rem'}} />
- <button type="button"onClick={addCatalogItem} style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 12px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer'}}>
+ <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '8px', alignItems: 'center', background: '#FBF3E9', padding: '10px', borderRadius: '10px'}}>
+ <strong style={{ fontSize: '0.82rem', color: '#3A2113'}}>{selMedName}</strong>
+ <input type="number"value={selMedPrice} onChange={(e) => setSelMedPrice(e.target.value)} placeholder="سعر الجمهور"style={{ border: '1px solid #F3C6A5', borderRadius: '8px', padding: '6px 8px', fontSize: '0.8rem'}} />
+ <input type="number"value={selItemDiscount} onChange={(e) => setSelItemDiscount(e.target.value)} placeholder="الخصم %"style={{ border: '1px solid #F3C6A5', borderRadius: '8px', padding: '6px 8px', fontSize: '0.8rem'}} />
+ <input type="number"value={selAvailBoxes} onChange={(e) => setSelAvailBoxes(e.target.value)} placeholder="الكمية المتاحة"style={{ border: '1px solid #F3C6A5', borderRadius: '8px', padding: '6px 8px', fontSize: '0.8rem'}} />
+ <button type="button"onClick={addCatalogItem} style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 12px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer'}}>
  حفظ الصنف
  </button>
  </div>
@@ -436,9 +436,9 @@ export default function DawayaWarehousePortal() {
  {(activeWh.catalog || []).length > 0 && (
  <div style={{ display: 'grid', gap: '6px'}}>
  {activeWh.catalog.map((c) => (
- <div key={c.medId} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', padding: '8px 10px', background: '#F8FAFC', borderRadius: '10px', border: '1px solid #E2E8F0', fontSize: '0.8rem'}}>
+ <div key={c.medId} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', padding: '8px 10px', background: '#FBF3E9', borderRadius: '10px', border: '1px solid #F9E4D8', fontSize: '0.8rem'}}>
  <strong>{c.medName}</strong>
- <span style={{ color: '#065F46', fontWeight: 800 }}>
+ <span style={{ color: '#3A2113', fontWeight: 800 }}>
  جمهور: {c.publicPriceEgp} ج.م • خصم {c.discountPct}% • متاح {c.availableBoxes} علبة
  </span>
  </div>
@@ -449,23 +449,23 @@ export default function DawayaWarehousePortal() {
 
  {/* Incoming Pharmacy Purchase Orders */}
  <section className="card"style={{ padding: '16px', borderRadius: '16px', display: 'grid', gap: '10px'}}>
- <strong style={{ fontSize: '0.94rem', color: '#0D1F38'}}>
+ <strong style={{ fontSize: '0.94rem', color: '#3A2113'}}>
  طلبيات النواقص الواردة من الصيدليات ({myOrders.length})
  </strong>
  {myOrders.length === 0 ? (
- <div style={{ padding: '16px', textAlign: 'center', color: '#64748B', fontSize: '0.82rem', fontWeight: 700 }}>
+ <div style={{ padding: '16px', textAlign: 'center', color: '#7A5C44', fontSize: '0.82rem', fontWeight: 700 }}>
  لا توجد طلبيات توريد واردة لهذا المخزن بعد.
  </div>
  ) : (
  myOrders.map((po) => {
  const st = PO_STATUS_LABELS[po.status] || PO_STATUS_LABELS.sent;
  return (
- <div key={po.id} style={{ border: '1px solid #E2E8F0', borderRadius: '12px', padding: '12px', display: 'grid', gap: '8px', background: '#FFFFFF'}}>
+ <div key={po.id} style={{ border: '1px solid #F9E4D8', borderRadius: '12px', padding: '12px', display: 'grid', gap: '8px', background: '#FFFFFF'}}>
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px'}}>
  <div>
- <strong style={{ color: '#0D1F38'}}>{po.pharmacyName}</strong>
- <span style={{ fontSize: '0.75rem', color: '#64748B', marginInlineStart: '6px'}}>({po.id})</span>
- <div style={{ fontSize: '0.8rem', color: '#0097A7', fontWeight: 800 }}>الصافي: {po.totalNetEgp} ج.م</div>
+ <strong style={{ color: '#3A2113'}}>{po.pharmacyName}</strong>
+ <span style={{ fontSize: '0.75rem', color: '#7A5C44', marginInlineStart: '6px'}}>({po.id})</span>
+ <div style={{ fontSize: '0.8rem', color: '#84301A', fontWeight: 800 }}>الصافي: {po.totalNetEgp} ج.م</div>
  </div>
  <span style={{ padding: '4px 10px', borderRadius: '8px', fontSize: '0.74rem', fontWeight: 800, background: st.bg, color: st.color }}>
  {st.label}
@@ -473,7 +473,7 @@ export default function DawayaWarehousePortal() {
  </div>
  <div style={{ display: 'grid', gap: '4px'}}>
  {(po.items || []).map((it, idx) => (
- <div key={idx} style={{ fontSize: '0.78rem', background: '#F8FAFC', padding: '6px 10px', borderRadius: '8px'}}>
+ <div key={idx} style={{ fontSize: '0.78rem', background: '#FBF3E9', padding: '6px 10px', borderRadius: '8px'}}>
  {it.medName} — <strong>{it.boxes} علبة</strong> (خصم {it.discountPct}% • صافي {it.netUnitCostEgp} ج.م/علبة)
  </div>
  ))}
@@ -481,7 +481,7 @@ export default function DawayaWarehousePortal() {
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
  {po.status === 'sent'&& (
  <>
- <button type="button"onClick={() => updatePoStatus(po, 'confirmed')} style={{ background: '#0284C7', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 12px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}>
+ <button type="button"onClick={() => updatePoStatus(po, 'confirmed')} style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 12px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}>
  تأكيد الطلبية
  </button>
  <button type="button"onClick={() => updatePoStatus(po, 'rejected')} style={{ background: '#FEF2F2', color: '#B91C1C', border: '1px solid #FCA5A5', borderRadius: '8px', padding: '7px 12px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}>
@@ -490,12 +490,12 @@ export default function DawayaWarehousePortal() {
  </>
  )}
  {po.status === 'confirmed'&& (
- <button type="button"onClick={() => updatePoStatus(po, 'dispatched')} style={{ background: '#0E7490', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 12px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}>
+ <button type="button"onClick={() => updatePoStatus(po, 'dispatched')} style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 12px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}>
  خرجت سيارة التوزيع 
  </button>
  )}
  {(po.status === 'confirmed'|| po.status === 'dispatched') && (
- <button type="button"onClick={() => updatePoStatus(po, 'received')} style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 12px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}>
+ <button type="button"onClick={() => updatePoStatus(po, 'received')} style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '7px 12px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}>
  تأكيد التسليم وإضافة لمخزون الصيدلية 
  </button>
  )}

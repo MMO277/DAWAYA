@@ -40,7 +40,7 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
     featuresAr: ['8 مهام تمريضية متكاملة مع التقاط وحمل المعدات الطبية (حقيبة العلامات، عبوات العينات، طلبات الأشعة، والأدوية)', '6 مرضى تفاعليين بملفات سريرية وشاشات علامات حيوية حية (الحرارة، النبض، التنفس، الضغط، SpO2)', 'مسارات عملية للأشعة السينية (X-Ray) والمزارع المعملية (AST) وفحص الحقوق الخمسة وحساسية البنسلين وتسليم SBAR'],
     featuresEn: ['8 playable nursing missions with real equipment pickup, carrying, and workstation placement', '6 interactive patients with simulated clinical charts and 5-parameter vital signs monitors', 'Functional Chest X-Ray viewer, Lab AST specimen workflow, 5-Rights penicillin allergy safety block, and SBAR handover'],
     controlsAr: 'الكمبيوتر: WASD أو الأسهم + E للتفاعل + G لترك المعدة | الهاتف: جويستك يسار + تفاعل يمين', controlsEn: 'Desktop: WASD / arrows + E Interact + G Drop | Mobile: Left joystick + Right actions',
-    ctaAr: 'ابدأ مناوبة المستشفى المفتوح 3D ', ctaEn: 'Start Open-World Nursing Shift 3D ', accentColor: '#0a6b4e', secondaryColor: '#0a6b4e', visualType: 'simulator3d', category: '3d-simulation',
+    ctaAr: 'ابدأ مناوبة المستشفى المفتوح 3D ', ctaEn: 'Start Open-World Nursing Shift 3D ', accentColor: '#5C3420', secondaryColor: '#5C3420', visualType: 'simulator3d', category: '3d-simulation',
   },
   {
     id: 'nurse-academy',
@@ -73,8 +73,8 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
     controlsEn: 'Mobile: 3D Touch Joystick + Inspect/Interact Button | Desktop: WASD / Arrows + E Key',
     ctaAr: 'ادخل أكاديمية التمريض 3D (10 سيناريوهات) ',
     ctaEn: 'Launch Nurse Academy 3D (10 Scenarios) ',
-    accentColor: '#0a6b4e',
-    secondaryColor: '#0a6b4e',
+    accentColor: '#5C3420',
+    secondaryColor: '#5C3420',
     visualType: 'nurse3d',
     category: '3d-simulation',
   },
@@ -109,8 +109,8 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
     controlsEn: 'Mobile: 3D Touch Joystick + Inspect Clue + Evidence Journal  | Desktop: WASD + E',
     ctaAr: 'ابدأ التحقيق في القضايا العشر 3D ',
     ctaEn: 'Play Medical Mystery 3D (10 Cases) ',
-    accentColor: '#7c3aed',
-    secondaryColor: '#0891b2',
+    accentColor: '#B84A26',
+    secondaryColor: '#84301A',
     visualType: 'mystery3d',
     category: '3d-simulation',
   },
@@ -145,8 +145,8 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
     controlsEn: 'Mobile: Virtual Joystick + Interact/Inspect Button | Desktop: WASD / Arrows + E Key',
     ctaAr: 'ابدأ المحاكاة والمستويات العشرة ',
     ctaEn: 'Launch 3D Simulator (10 Levels + 5 Scenarios) ',
-    accentColor: '#0a6b4e',
-    secondaryColor: '#0a6b4e',
+    accentColor: '#5C3420',
+    secondaryColor: '#5C3420',
     visualType: 'simulator3d',
     category: '3d-simulation',
   },
@@ -181,8 +181,8 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
     controlsEn: 'Mobile: 3D Touch Joystick + Inspect/Interact Button | Desktop: WASD / Arrows + E Key',
     ctaAr: 'ادخل مختبر البكتيريا 3D ',
     ctaEn: 'Launch Bacteria Lab 3D ',
-    accentColor: '#0a6b4e',
-    secondaryColor: '#4f46e5',
+    accentColor: '#5C3420',
+    secondaryColor: '#B84A26',
     visualType: 'lab3d',
     category: '3d-simulation',
   },
@@ -253,8 +253,8 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
     controlsEn: 'Mobile: 3D Touch Joystick + Inspect Lock Button | Desktop: WASD / Arrows + E Key',
     ctaAr: 'ابدأ تحدي الهروب من المختبر 3D ',
     ctaEn: 'Play Escape the Lab 3D ',
-    accentColor: '#0a6b4e',
-    secondaryColor: '#0a6b4e',
+    accentColor: '#5C3420',
+    secondaryColor: '#5C3420',
     visualType: 'escape3d',
     category: '3d-simulation',
   },
@@ -289,8 +289,8 @@ export const GAME_CENTER_REGISTRY: GameRegistryItem[] = [
     controlsEn: 'Mobile: Touch Joystick + Fire Button  | Desktop: WASD / Arrows + Spacebar',
     ctaAr: 'العب صائد البكتيريا ',
     ctaEn: 'Play Bacteria Hunter ',
-    accentColor: '#0a6b4e',
-    secondaryColor: '#0a6b4e',
+    accentColor: '#5C3420',
+    secondaryColor: '#5C3420',
     visualType: 'arcade2d',
     category: '2d-arcade',
   },
@@ -391,23 +391,23 @@ export default function GameCenter() {
               {game.visualType === 'nurse3d'&& (
                 <div className="gc-art-3d"aria-hidden="true">
                   <svg viewBox="0 0 360 150"className="gc-svg-illustration">
-                    <polygon points="180,15 330,75 180,138 30,75"fill="#0c2d48"stroke="#38bdf8"strokeWidth="1.5"strokeOpacity="0.55"/>
+                    <polygon points="180,15 330,75 180,138 30,75"fill="#3A2113"stroke="#B84A26"strokeWidth="1.5"strokeOpacity="0.55"/>
                     {/* 3D Nursing Station, ID Scanner, Checklist & Avatar */}
                     <g transform="translate(80, 44)">
-                      <rect x="0"y="10"width="46"height="34"rx="6"fill="#e0f2fe"stroke="#0a6b4e"strokeWidth="1.5"/>
-                      <line x1="8"y1="20"x2="36"y2="20"stroke="#0a6b4e"strokeWidth="2.2"/>
-                      <line x1="8"y1="28"x2="30"y2="28"stroke="#0a6b4e"strokeWidth="2.2"/>
+                      <rect x="0"y="10"width="46"height="34"rx="6"fill="#F9E4D8"stroke="#5C3420"strokeWidth="1.5"/>
+                      <line x1="8"y1="20"x2="36"y2="20"stroke="#5C3420"strokeWidth="2.2"/>
+                      <line x1="8"y1="28"x2="30"y2="28"stroke="#5C3420"strokeWidth="2.2"/>
                       <circle cx="38"cy="34"r="5"fill="#22c55e"/>
                     </g>
                     <g transform="translate(162, 34)">
-                      <ellipse cx="18"cy="58"rx="16"ry="6"fill="rgba(56,189,248,0.35)"/>
-                      <rect x="10"y="28"width="16"height="24"rx="5"fill="#0a6b4e"stroke="#ffffff"strokeWidth="1.2"/>
+                      <ellipse cx="18"cy="58"rx="16"ry="6"fill="rgba(184, 74, 38, 0.35)"/>
+                      <rect x="10"y="28"width="16"height="24"rx="5"fill="#5C3420"stroke="#ffffff"strokeWidth="1.2"/>
                       <circle cx="18"cy="16"r="10"fill="#fde68a"stroke="#ffffff"strokeWidth="1.2"/>
-                      <path d="M 9 10 L 27 10 L 24 3 L 12 3 Z"fill="#ffffff"stroke="#0a6b4e"strokeWidth="1"/>
+                      <path d="M 9 10 L 27 10 L 24 3 L 12 3 Z"fill="#ffffff"stroke="#5C3420"strokeWidth="1"/>
                     </g>
                     <g transform="translate(228, 44)">
-                      <rect x="0"y="8"width="52"height="36"rx="6"fill="#0f172a"stroke="#0a6b4e"strokeWidth="1.6"/>
-                      <text x="26"y="30"textAnchor="middle"fill="#5eead4"fontSize="11"fontWeight="bold">SBAR </text>
+                      <rect x="0"y="8"width="52"height="36"rx="6"fill="#241610"stroke="#5C3420"strokeWidth="1.6"/>
+                      <text x="26"y="30"textAnchor="middle"fill="#D97B4F"fontSize="11"fontWeight="bold">SBAR </text>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
@@ -422,23 +422,23 @@ export default function GameCenter() {
               {game.visualType === 'mystery3d'&& (
                 <div className="gc-art-3d"aria-hidden="true">
                   <svg viewBox="0 0 360 150"className="gc-svg-illustration">
-                    <polygon points="180,15 330,75 180,138 30,75"fill="#1e1338"stroke="#c084fc"strokeWidth="1.5"strokeOpacity="0.55"/>
+                    <polygon points="180,15 330,75 180,138 30,75"fill="#3A2113"stroke="#F0A173"strokeWidth="1.5"strokeOpacity="0.55"/>
                     {/* 3D Evidence Board, Red String Clue Chain & Magnifier */}
                     <g transform="translate(82, 36)">
-                      <rect x="0"y="6"width="64"height="44"rx="6"fill="#2e1065"stroke="#a855f7"strokeWidth="1.8"/>
+                      <rect x="0"y="6"width="64"height="44"rx="6"fill="#5C3420"stroke="#D97B4F"strokeWidth="1.8"/>
                       <rect x="8"y="14"width="16"height="12"rx="2"fill="#fef08a"/>
-                      <rect x="38"y="16"width="16"height="12"rx="2"fill="#bae6fd"/>
+                      <rect x="38"y="16"width="16"height="12"rx="2"fill="#F3C6A5"/>
                       <rect x="22"y="32"width="18"height="12"rx="2"fill="#fecdd3"/>
                       <line x1="16"y1="20"x2="46"y2="22"stroke="#f43f5e"strokeWidth="1.8"/>
                       <line x1="46"y1="22"x2="31"y2="38"stroke="#f43f5e"strokeWidth="1.8"/>
                     </g>
                     <g transform="translate(172, 38)">
-                      <circle cx="20"cy="20"r="14"fill="rgba(56,189,248,0.2)"stroke="#38bdf8"strokeWidth="3"/>
+                      <circle cx="20"cy="20"r="14"fill="rgba(184, 74, 38, 0.2)"stroke="#B84A26"strokeWidth="3"/>
                       <line x1="30"y1="30"x2="44"y2="44"stroke="#facc15"strokeWidth="4.5"strokeLinecap="round"/>
                     </g>
                     <g transform="translate(236, 44)">
-                      <rect x="0"y="6"width="48"height="36"rx="6"fill="#0f172a"stroke="#c084fc"strokeWidth="1.6"/>
-                      <text x="24"y="28"textAnchor="middle"fill="#e9d5ff"fontSize="11"fontWeight="bold">10 CASES</text>
+                      <rect x="0"y="6"width="48"height="36"rx="6"fill="#241610"stroke="#F0A173"strokeWidth="1.6"/>
+                      <text x="24"y="28"textAnchor="middle"fill="#F9E4D8"fontSize="11"fontWeight="bold">10 CASES</text>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
@@ -455,33 +455,33 @@ export default function GameCenter() {
                   <svg viewBox="0 0 360 150"className="gc-svg-illustration">
                     <defs>
                       <linearGradient id="gcFloorGrad"x1="0"y1="0"x2="1"y2="1">
-                        <stop offset="0%"stopColor="#0f2942"/>
-                        <stop offset="100%"stopColor="#091929"/>
+                        <stop offset="0%"stopColor="#3A2113"/>
+                        <stop offset="100%"stopColor="#241610"/>
                       </linearGradient>
                       <linearGradient id="gcCrossGrad"x1="0"y1="0"x2="0"y2="1">
-                        <stop offset="0%"stopColor="#22d3ee"/>
-                        <stop offset="100%"stopColor="#0a6b4e"/>
+                        <stop offset="0%"stopColor="#B84A26"/>
+                        <stop offset="100%"stopColor="#5C3420"/>
                       </linearGradient>
                     </defs>
-                    <polygon points="180,15 330,75 180,138 30,75"fill="url(#gcFloorGrad)"stroke="#38bdf8"strokeWidth="1.5"strokeOpacity="0.45"/>
-                    <line x1="105"y1="45"x2="255"y2="106"stroke="#38bdf8"strokeOpacity="0.2"strokeWidth="1"/>
-                    <line x1="255"y1="45"x2="105"y2="106"stroke="#38bdf8"strokeOpacity="0.2"strokeWidth="1"/>
+                    <polygon points="180,15 330,75 180,138 30,75"fill="url(#gcFloorGrad)"stroke="#B84A26"strokeWidth="1.5"strokeOpacity="0.45"/>
+                    <line x1="105"y1="45"x2="255"y2="106"stroke="#B84A26"strokeOpacity="0.2"strokeWidth="1"/>
+                    <line x1="255"y1="45"x2="105"y2="106"stroke="#B84A26"strokeOpacity="0.2"strokeWidth="1"/>
                     <g transform="translate(88, 46)">
-                      <polygon points="0,24 38,8 62,18 24,34"fill="#e0f2fe"stroke="#0a6b4e"strokeWidth="1.2"/>
-                      <polygon points="0,24 24,34 24,46 0,36"fill="#0369a1"/>
-                      <polygon points="24,34 62,18 62,30 24,46"fill="#0a6b4e"/>
-                      <rect x="6"y="10"width="14"height="14"rx="3"fill="#ffffff"stroke="#0a6b4e"strokeWidth="1"/>
+                      <polygon points="0,24 38,8 62,18 24,34"fill="#F9E4D8"stroke="#5C3420"strokeWidth="1.2"/>
+                      <polygon points="0,24 24,34 24,46 0,36"fill="#84301A"/>
+                      <polygon points="24,34 62,18 62,30 24,46"fill="#5C3420"/>
+                      <rect x="6"y="10"width="14"height="14"rx="3"fill="#ffffff"stroke="#5C3420"strokeWidth="1"/>
                     </g>
                     <g transform="translate(208, 52)">
-                      <polygon points="0,18 34,4 58,14 24,28"fill="#5eead4"stroke="#0f766e"strokeWidth="1.2"/>
-                      <polygon points="0,18 24,28 24,44 0,34"fill="#0f766e"/>
-                      <polygon points="24,28 58,14 58,30 24,44"fill="#14b8a6"/>
+                      <polygon points="0,18 34,4 58,14 24,28"fill="#D97B4F"stroke="#5C3420"strokeWidth="1.2"/>
+                      <polygon points="0,18 24,28 24,44 0,34"fill="#5C3420"/>
+                      <polygon points="24,28 58,14 58,30 24,44"fill="#A63D21"/>
                     </g>
                     <g transform="translate(166, 48)">
-                      <ellipse cx="14"cy="52"rx="14"ry="6"fill="rgba(14,165,233,0.35)"/>
-                      <rect x="7"y="24"width="14"height="22"rx="5"fill="#38bdf8"stroke="#fff"strokeWidth="1.2"/>
+                      <ellipse cx="14"cy="52"rx="14"ry="6"fill="rgba(166, 61, 33, 0.35)"/>
+                      <rect x="7"y="24"width="14"height="22"rx="5"fill="#B84A26"stroke="#fff"strokeWidth="1.2"/>
                       <circle cx="14"cy="14"r="9"fill="#fde68a"stroke="#fff"strokeWidth="1.2"/>
-                      <rect x="8"y="3"width="12"height="5"rx="2"fill="#0a6b4e"/>
+                      <rect x="8"y="3"width="12"height="5"rx="2"fill="#5C3420"/>
                     </g>
                     <g transform="translate(165, 8)">
                       <rect x="11"y="0"width="8"height="22"rx="2"fill="url(#gcCrossGrad)"/>
@@ -500,22 +500,22 @@ export default function GameCenter() {
               {game.visualType === 'lab3d'&& (
                 <div className="gc-art-3d"aria-hidden="true">
                   <svg viewBox="0 0 360 150"className="gc-svg-illustration">
-                    <polygon points="180,15 330,75 180,138 30,75"fill="#0b1f38"stroke="#60a5fa"strokeWidth="1.5"strokeOpacity="0.5"/>
+                    <polygon points="180,15 330,75 180,138 30,75"fill="#3A2113"stroke="#D97B4F"strokeWidth="1.5"strokeOpacity="0.5"/>
                     <g transform="translate(96, 44)">
-                      <ellipse cx="26"cy="52"rx="24"ry="10"fill="#1e3a8a"stroke="#38bdf8"strokeWidth="1.5"/>
+                      <ellipse cx="26"cy="52"rx="24"ry="10"fill="#84301A"stroke="#B84A26"strokeWidth="1.5"/>
                       <circle cx="18"cy="50"r="4"fill="#f43f5e"/>
                       <circle cx="32"cy="53"r="4"fill="#22c55e"/>
                       <circle cx="26"cy="46"r="4"fill="#facc15"/>
                     </g>
                     <g transform="translate(162, 30)">
-                      <rect x="4"y="54"width="28"height="8"rx="3"fill="#e0f2fe"/>
-                      <path d="M 24 54 L 24 24 L 12 24"stroke="#38bdf8"strokeWidth="5"fill="none"strokeLinecap="round"/>
-                      <rect x="6"y="14"width="10"height="18"rx="3"fill="#818cf8"transform="rotate(-20 11 23)"/>
+                      <rect x="4"y="54"width="28"height="8"rx="3"fill="#F9E4D8"/>
+                      <path d="M 24 54 L 24 24 L 12 24"stroke="#B84A26"strokeWidth="5"fill="none"strokeLinecap="round"/>
+                      <rect x="6"y="14"width="10"height="18"rx="3"fill="#F0A173"transform="rotate(-20 11 23)"/>
                       <rect x="6"y="38"width="18"height="4"rx="2"fill="#facc15"/>
                     </g>
                     <g transform="translate(226, 46)">
-                      <rect x="0"y="6"width="48"height="34"rx="6"fill="#0f172a"stroke="#0a6b4e"strokeWidth="1.5"/>
-                      <text x="24"y="27"textAnchor="middle"fill="#9fd8c6"fontSize="12"fontWeight="bold">S / I / R</text>
+                      <rect x="0"y="6"width="48"height="34"rx="6"fill="#241610"stroke="#5C3420"strokeWidth="1.5"/>
+                      <text x="24"y="27"textAnchor="middle"fill="#F0A173"fontSize="12"fontWeight="bold">S / I / R</text>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
@@ -536,7 +536,7 @@ export default function GameCenter() {
                       <polygon points="26,34 68,18 68,30 26,46"fill="#c2410c"/>
                     </g>
                     <g transform="translate(162, 34)">
-                      <rect x="0"y="10"width="44"height="32"rx="6"fill="#0f172a"stroke="#f87171"strokeWidth="1.8"/>
+                      <rect x="0"y="10"width="44"height="32"rx="6"fill="#241610"stroke="#f87171"strokeWidth="1.8"/>
                       <polyline points="6,28 14,28 18,18 23,35 28,24 38,24"fill="none"stroke="#4ade80"strokeWidth="2.2"/>
                     </g>
                     <g transform="translate(228, 44)">
@@ -556,22 +556,22 @@ export default function GameCenter() {
               {game.visualType === 'escape3d'&& (
                 <div className="gc-art-3d"aria-hidden="true">
                   <svg viewBox="0 0 360 150"className="gc-svg-illustration">
-                    <polygon points="180,15 330,75 180,138 30,75"fill="#082220"stroke="#0a6b4e"strokeWidth="1.5"strokeOpacity="0.5"/>
+                    <polygon points="180,15 330,75 180,138 30,75"fill="#241610"stroke="#5C3420"strokeWidth="1.5"strokeOpacity="0.5"/>
                     <line x1="115"y1="35"x2="245"y2="95"stroke="#22c55e"strokeWidth="2.5"strokeDasharray="6 4"/>
                     <g transform="translate(88, 46)">
-                      <rect x="0"y="8"width="42"height="28"rx="5"fill="#065f46"stroke="#0a6b4e"strokeWidth="1.6"/>
+                      <rect x="0"y="8"width="42"height="28"rx="5"fill="#3A2113"stroke="#5C3420"strokeWidth="1.6"/>
                       <circle cx="14"cy="22"r="5"fill="#facc15"/>
-                      <rect x="23"y="19"width="12"height="6"rx="2"fill="#a7f3d0"/>
+                      <rect x="23"y="19"width="12"height="6"rx="2"fill="#F3C6A5"/>
                     </g>
                     <g transform="translate(164, 34)">
-                      <rect x="2"y="6"width="34"height="44"rx="6"fill="#0f172a"stroke="#facc15"strokeWidth="1.8"/>
-                      <circle cx="19"cy="26"r="9"fill="none"stroke="#0a6b4e"strokeWidth="2.2"/>
+                      <rect x="2"y="6"width="34"height="44"rx="6"fill="#241610"stroke="#facc15"strokeWidth="1.8"/>
+                      <circle cx="19"cy="26"r="9"fill="none"stroke="#5C3420"strokeWidth="2.2"/>
                       <circle cx="19"cy="26"r="3"fill="#facc15"/>
                     </g>
                     <g transform="translate(228, 48)">
                       <rect x="0"y="6"width="16"height="28"rx="3"fill="#eab308"/>
                       <rect x="20"y="6"width="16"height="28"rx="3"fill="#ef4444"/>
-                      <rect x="40"y="6"width="16"height="28"rx="3"fill="#38bdf8"/>
+                      <rect x="40"y="6"width="16"height="28"rx="3"fill="#B84A26"/>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">
@@ -590,12 +590,12 @@ export default function GameCenter() {
                     <circle cx="98"cy="63"r="4"fill="#fca5a5"/>
                     <path d="M 80 77 Q 90 70 100 77"stroke="#fca5a5"strokeWidth="2.5"fill="none"/>
                     <g transform="translate(155, 58)">
-                      <rect x="0"y="0"width="38"height="16"rx="8"fill="#ffffff"stroke="#22d3ee"strokeWidth="2"/>
-                      <rect x="19"y="0"width="19"height="16"rx="8"fill="#06b6d4"/>
-                      <line x1="-22"y1="8"x2="-6"y2="8"stroke="#22d3ee"strokeWidth="2.5"strokeDasharray="4 3"/>
+                      <rect x="0"y="0"width="38"height="16"rx="8"fill="#ffffff"stroke="#B84A26"strokeWidth="2"/>
+                      <rect x="19"y="0"width="19"height="16"rx="8"fill="#A63D21"/>
+                      <line x1="-22"y1="8"x2="-6"y2="8"stroke="#B84A26"strokeWidth="2.5"strokeDasharray="4 3"/>
                     </g>
                     <g transform="translate(248, 45)">
-                      <polygon points="0,22 36,6 28,22 36,38"fill="#0a6b4e"stroke="#a7f3d0"strokeWidth="1.8"/>
+                      <polygon points="0,22 36,6 28,22 36,38"fill="#5C3420"stroke="#F3C6A5"strokeWidth="1.8"/>
                     </g>
                   </svg>
                   <div className="gc-visual-floating-chips">

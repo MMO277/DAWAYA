@@ -50,7 +50,7 @@ export default function DawayaWriteFailureBanner() {
         border: '1px solid #FCA5A5',
         borderRadius: '14px',
         padding: '12px 14px',
-        boxShadow: '0 12px 34px rgba(15, 23, 42, 0.35)',
+        boxShadow: '0 12px 34px rgba(36, 22, 16, 0.35)',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px'}}>

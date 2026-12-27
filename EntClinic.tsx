@@ -19,7 +19,7 @@ export default function EntClinic() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #0f766e 55%, #14b8a6 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #5C3420 55%, #A63D21 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '28px 24px',
@@ -27,10 +27,10 @@ export default function EntClinic() {
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
- <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#ccfbf1'}}>
+ <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#F9E4D8'}}>
  {tr(lang, 'عيادة واستشاري الأنف والأذن والحنجرة والاتزان (خبرة 40 عاماً)', 'Senior ENT, Sinus & Vertigo Clinic')}
  </span>
- <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات (14 عيادة)', 'Back to Clinics Hub')}
  </Link>
  </div>
@@ -67,9 +67,9 @@ export default function EntClinic() {
  textAlign: isAr ? 'right': 'left',
  padding: '14px',
  borderRadius: '14px',
- border: sel ? '2px solid #0f766e': '1px solid var(--line)',
- background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #0f766e 100%)': '#ffffff',
- color: sel ? '#ffffff': '#0f172a',
+ border: sel ? '2px solid #5C3420': '1px solid var(--line)',
+ background: sel ? 'linear-gradient(135deg, #3A2113 0%, #5C3420 100%)': '#ffffff',
+ color: sel ? '#ffffff': '#241610',
  cursor: 'pointer',
  }}
  >
@@ -105,7 +105,7 @@ export default function EntClinic() {
 
  {activeTab === 'otrivin_trap'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  مصيدة إدمان نقط الأنف (أوتريفين / أوكسيميتازولين) وخطة الفطام منها
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -119,7 +119,7 @@ export default function EntClinic() {
 
  {activeTab === 'vertigo_bppv'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  عيادة الدوار والدوخة: كيف تفرق بين «دوار الأذن الوسطى الحميد» و«جلطة الاتزان»؟
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -131,7 +131,7 @@ export default function EntClinic() {
 
  {activeTab === 'tonsils_diff'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  التهاب الحلق واللوزتين: متى يكون فيروسياً ومتى يكون بكتيرياً صديدياً (مقياس Centor)؟
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -143,7 +143,7 @@ export default function EntClinic() {
 
  {activeTab === 'earwax_swabs'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  شمع الأذن وكارثة أعواد القطن (الودانات)
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>

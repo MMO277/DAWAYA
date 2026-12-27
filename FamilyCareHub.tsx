@@ -306,7 +306,7 @@ export default function FamilyCareHub() {
  <header
  className="card"
  style={{
- background: 'linear-gradient(135deg, #071923 0%, #0F5E49 100%)',
+ background: 'linear-gradient(135deg, #241610 0%, #5C3420 100%)',
  color: '#FFFFFF',
  border: '1px solid rgba(207, 210, 157, 0.35)',
  padding: '22px 24px',
@@ -323,7 +323,7 @@ export default function FamilyCareHub() {
  <h1 style={{ margin: '8px 0 4px', fontSize: '1.45rem', color: '#FFFFFF'}}>
  {isAr ? 'الرعاية العائلية والمتابعة عن بُعد': 'Family Care & Remote Monitoring'}
  </h1>
- <p style={{ margin: 0, fontSize: '0.9rem', color: '#CBE4DC'}}>
+ <p style={{ margin: 0, fontSize: '0.9rem', color: '#F3C6A5'}}>
  {isAr
  ? 'تابع أدوية أهلك لحظياً وأضف لهم مواعيد الجرعات من موبايلك بدون الدخول لحسابهم.'
  : 'Track family medications live and manage their dose schedules from your device.'}
@@ -332,7 +332,7 @@ export default function FamilyCareHub() {
  <button
  type="button"
  className="btn small"
- style={{ background: '#CFD29D', color: '#071923', borderColor: '#CFD29D', fontWeight: 800 }}
+ style={{ background: '#CFD29D', color: '#241610', borderColor: '#CFD29D', fontWeight: 800 }}
  onClick={() => setShowUpgradePrompt((v) => !v)}
  >
  {isAr ? 'باقة العائلة (DAWAYA Plus)': 'DAWAYA Plus Plan'}
@@ -349,9 +349,9 @@ export default function FamilyCareHub() {
  className="btn"
  style={{
  flex: 1,
- background: activeTab === 'caregiver'? '#0F7659': 'var(--card-bg)',
+ background: activeTab === 'caregiver'? '#5C3420': 'var(--card-bg)',
  color: activeTab === 'caregiver'? '#FFFFFF': 'var(--ink)',
- borderColor: activeTab === 'caregiver'? '#0F7659': 'var(--line)',
+ borderColor: activeTab === 'caregiver'? '#5C3420': 'var(--line)',
  }}
  onClick={() => setActiveTab('caregiver')}
  >
@@ -362,9 +362,9 @@ export default function FamilyCareHub() {
  className="btn"
  style={{
  flex: 1,
- background: activeTab === 'my_code'? '#0F7659': 'var(--card-bg)',
+ background: activeTab === 'my_code'? '#5C3420': 'var(--card-bg)',
  color: activeTab === 'my_code'? '#FFFFFF': 'var(--ink)',
- borderColor: activeTab === 'my_code'? '#0F7659': 'var(--line)',
+ borderColor: activeTab === 'my_code'? '#5C3420': 'var(--line)',
  }}
  onClick={() => setActiveTab('my_code')}
  >
@@ -373,7 +373,7 @@ export default function FamilyCareHub() {
  </div>
 
  {statusMsg && (
- <div className="card"style={{ background: '#ECFDF5', border: '1px solid #10B981', color: '#065F46', fontWeight: 700 }}>
+ <div className="card"style={{ background: '#FBF3E9', border: '1px solid #84301A', color: '#3A2113', fontWeight: 700 }}>
  {statusMsg}
  </div>
  )}
@@ -439,9 +439,9 @@ export default function FamilyCareHub() {
  type="button"
  className="btn small"
  style={{
- background: selectedLinkId === link.id ? '#081B26': 'var(--card-bg)',
+ background: selectedLinkId === link.id ? '#241610': 'var(--card-bg)',
  color: selectedLinkId === link.id ? '#CFD29D': 'var(--ink)',
- borderColor: selectedLinkId === link.id ? '#081B26': 'var(--line)',
+ borderColor: selectedLinkId === link.id ? '#241610': 'var(--line)',
  }}
  onClick={() => setSelectedLinkId(link.id)}
  >
@@ -453,7 +453,7 @@ export default function FamilyCareHub() {
 
  {/* Selected Family Member Live Board */}
  {selectedLink && (
- <div className="card stack"style={{ gap: '14px', borderTop: '4px solid #0F7659'}}>
+ <div className="card stack"style={{ gap: '14px', borderTop: '4px solid #5C3420'}}>
  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
  <div>
  <h3 style={{ margin: 0 }}>{selectedLink.relation} ({selectedLink.patientName})</h3>
@@ -491,8 +491,8 @@ export default function FamilyCareHub() {
  alignItems: 'center',
  padding: '12px 14px',
  borderRadius: '12px',
- background: taken ? '#ECFDF5': 'var(--tint)',
- border: `1px solid ${taken ? '#10B981': 'var(--line)'}`,
+ background: taken ? '#FBF3E9': 'var(--tint)',
+ border: `1px solid ${taken ? '#84301A': 'var(--line)'}`,
  gap: '8px',
  }}
  >
@@ -506,7 +506,7 @@ export default function FamilyCareHub() {
  <span
  className="badge"
  style={{
- background: taken ? '#0F7659': '#FEF3C7',
+ background: taken ? '#5C3420': '#FEF3C7',
  color: taken ? '#FFFFFF': '#92400E',
  fontWeight: 800,
  }}
@@ -598,15 +598,15 @@ export default function FamilyCareHub() {
  {generatedCode && (
  <div
  style={{
- background: '#071923',
+ background: '#241610',
  color: '#CFD29D',
  borderRadius: '16px',
  padding: '18px',
  textAlign: 'center',
- border: '1.5px solid #24C8B8',
+ border: '1.5px solid #A63D21',
  }}
  >
- <div style={{ fontSize: '0.82rem', color: '#8FDAC3', marginBottom: '6px'}}>
+ <div style={{ fontSize: '0.82rem', color: '#F0A173', marginBottom: '6px'}}>
  {isAr ? 'أعطِ هذا الكود للمتابِع لربط الحساب (صالح 15 دقيقة):': 'Share this code with your caregiver (valid 15 min):'}
  </div>
  <div style={{ fontSize: '2.1rem', fontWeight: 900, letterSpacing: '10px', direction: 'ltr', fontFamily: 'monospace'}}>
@@ -637,8 +637,8 @@ export default function FamilyCareHub() {
  alignItems: 'center',
  padding: '12px 14px',
  borderRadius: '12px',
- background: taken ? '#ECFDF5': 'var(--tint)',
- border: `1px solid ${taken ? '#10B981': 'var(--line)'}`,
+ background: taken ? '#FBF3E9': 'var(--tint)',
+ border: `1px solid ${taken ? '#84301A': 'var(--line)'}`,
  gap: '10px',
  }}
  >
@@ -652,8 +652,8 @@ export default function FamilyCareHub() {
  type="button"
  className="btn small"
  style={{
- background: taken ? '#0F7659': '#081B26',
- borderColor: taken ? '#0F7659': '#081B26',
+ background: taken ? '#5C3420': '#241610',
+ borderColor: taken ? '#5C3420': '#241610',
  color: '#FFFFFF',
  fontWeight: 800,
  }}

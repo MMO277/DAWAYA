@@ -20,7 +20,7 @@ export default function ChestRespiratoryClinic() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #065f46 55%, #10b981 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 55%, #84301A 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '28px 24px',
@@ -31,7 +31,7 @@ export default function ChestRespiratoryClinic() {
  <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#d1fae5'}}>
  {tr(lang, 'عيادة واستشاري الأمراض الصدرية والحساسية والتنفس (خبرة 40 عاماً)', 'Senior Pulmonology, Asthma & Respiratory Clinic')}
  </span>
- <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات (20 عيادة)', 'Back to Clinics Hub')}
  </Link>
  </div>
@@ -48,7 +48,7 @@ export default function ChestRespiratoryClinic() {
  </p>
 
  <div style={{ marginTop: '14px'}}>
- <Link to="/inhaler-counter"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '10px'}}>
+ <Link to="/inhaler-counter"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '10px'}}>
  فتح عداد الرصيد المتبقي لبخاخات الصدر والربو
  </Link>
  </div>
@@ -74,9 +74,9 @@ export default function ChestRespiratoryClinic() {
  textAlign: isAr ? 'right': 'left',
  padding: '14px',
  borderRadius: '14px',
- border: sel ? '2px solid #059669': '1px solid var(--line)',
- background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #059669 100%)': '#ffffff',
- color: sel ? '#ffffff': '#0f172a',
+ border: sel ? '2px solid #84301A': '1px solid var(--line)',
+ background: sel ? 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)': '#ffffff',
+ color: sel ? '#ffffff': '#241610',
  cursor: 'pointer',
  }}
  >
@@ -89,8 +89,8 @@ export default function ChestRespiratoryClinic() {
  </section>
 
  {activeTab === 'nebulizer_guide'&& (
- <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px', border: '2px solid #059669'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px', border: '2px solid #84301A'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  الدستور الطبي لتحضير جلسات البخار المنزلية (النيبولايزر Nebulizer)
  </h2>
  <div style={{ background: '#fef2f2', padding: '14px', borderRadius: '12px', border: '1px solid #fecaca', marginBottom: '12px'}}>
@@ -112,7 +112,7 @@ export default function ChestRespiratoryClinic() {
 
  {activeTab === 'cough_decoder'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  الكحة المستمرة لأكثر من 3 أسابيع: كيف تعرف سببها الحقيقي؟
  </h2>
  <div style={{ display: 'grid', gap: '10px'}}>
@@ -131,7 +131,7 @@ export default function ChestRespiratoryClinic() {
 
  {activeTab === 'inhaler_technique'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  خطوات استخدام بخاخ الصدر الصحيحة (ولماذا تفشل البخاخة مع 70% من المرضى؟)
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
