@@ -38,8 +38,8 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  categoryLabelAr: 'المراجع التمريضية والروشتة الخضراء',
  categoryLabelEn: 'Nursing Procedures & Green Rx',
  color: '#059669',
- usedInPagesAr: 'الروشتة الخضراء (/green-prescription) • أكاديمية التمريض (/nurse-academy)',
- usedInPagesEn: 'Green Prescription (/green-prescription) • Nurse Academy (/nurse-academy)',
+ usedInPagesAr: 'الروشتة الخضراء (/green-prescription)',
+ usedInPagesEn: 'Green Prescription (/green-prescription)',
  pageRoute: '/green-prescription',
  title: 'Perry & Potter: Clinical Nursing Skills & Techniques (10th Edition)',
  apaCitation:
@@ -119,9 +119,9 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  apaCitation:
  'World Health Organization. (2022). The WHO AWaRe (Access, Watch, Reserve) antibiotic book. World Health Organization. https://www.who.int/publications/i/item/9789240062382',
  summaryAr:
- 'المرجع العالمي لتصنيف الـ 74 مادة فعالة في المنصة إلى فئات الإتاحة الأساسية (Access - 16 مادة)، فئة المراقبة والحذر (Watch - 16 مادة)، وفئة الملاذ الأخير (Reserve)، وبروتوكولات خط العلاج الأول.',
+ 'المرجع العالمي لتصنيف المضادات الحيوية إلى فئات الإتاحة الأساسية (Access)، وفئة المراقبة والحذر (Watch)، وفئة الملاذ الأخير (Reserve)، وبروتوكولات خط العلاج الأول.',
  summaryEn:
- 'Global authority classifying our 32 active ingredients into Access, Watch, and Reserve stewardship tiers and empirical therapy guidance.',
+ 'Global reference classifying antibiotics into Access, Watch, and Reserve stewardship tiers and empirical therapy guidance.',
  url: 'https://www.who.int/publications/i/item/9789240062382',
  },
  {
@@ -130,16 +130,16 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  categoryLabelAr: 'منظمة الصحة العالمية وهيئة الدواء المصرية',
  categoryLabelEn: 'WHO AWaRe & Egyptian Drug Authority',
  color: '#0d9488',
- usedInPagesAr: 'السجل الدوائي (267 عبوة) • موفر التكلفة (/cost-saver) • تحذير حقنة البرد (/cold-shot-warning)',
- usedInPagesEn: 'Egyptian Registry (26,572+ Drugs) • Cost Saver (/cost-saver) • Cold Shot Warning',
+ usedInPagesAr: 'السجل الدوائي (/medicines) • تحذير حقنة البرد (/cold-shot-warning)',
+ usedInPagesEn: 'Drug Registry (/medicines) • Cold Shot Warning',
  pageRoute: '/cost-saver',
  title: 'هيئة الدواء المصرية (Egyptian Drug Authority — EDA) والدليل القومي للمستحضرات',
  apaCitation:
  'Egyptian Drug Authority (EDA). (2024). Egyptian national drug database, bioequivalence guidelines, and official public safety warnings on the 3-in-1 cold injection. Cairo, Egypt.',
  summaryAr:
- 'مصدر توثيق الـ 26,572+ مستحضراً تجارية مصرية، التركيزات، الأشكال الصيدلانية، الشركات المصنعة، قوائم المثائل المصرية المتكافئة حيوياً (Bioequivalent Generics)، والتحذيرات الرسمية من خطورة «حقنة البرد الثلاثية 3×1».',
+ 'المرجع الرسمي لتسجيل الأدوية في مصر والتحذيرات الرسمية، ومنها خطورة «حقنة البرد الثلاثية 3×1». هيئة الدواء ليست مصدر أسعار دوايا ولا اعتمدت المنصة؛ بيانات الأدوية الأساسية والأسعار الاسترشادية مصدرها قاعدة eg-drugs برخصة CC BY 4.0 كما هو موضح في صفحة المصادر وحقوق البيانات.',
  summaryEn:
- 'Official source for the 206 licensed Egyptian commercial preparations, bioequivalent local generics, EGP pricing, and national safety alerts against the 3-in-1 Cold Shot cocktail.',
+ 'Official reference for medicine registration in Egypt and official safety warnings, including the 3-in-1 cold shot. The Authority is not the source of DAWAYA prices and has not endorsed this platform; core medicine data and indicative prices come from the eg-drugs database under CC BY 4.0, as explained on the Sources and data licences page.',
  url: 'https://edaegypt.gov.eg/',
  },
  {
@@ -343,7 +343,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  summaryAr:
  'المرجع التربوي لتصميم السيناريوهات السريرية التفاعلية داخل محاكي المستشفى ثلاثي الأبعاد (تضييق الطيف De-escalation، التحويل من وريدي لفموي، وحساب تنقيط الفانكومايسين) ومختبر الطفرات البكتيرية.',
  summaryEn:
- 'Pedagogical standard for clinical scenario design in the 3D Hospital Simulator, Virtual Bacteria Lab, and Nurse Academy.',
+ 'Pedagogical standard for clinical scenario design in the 3D Hospital Simulator and Virtual Bacteria Lab.',
  url: 'https://www.inacsl.org/',
  },
 ];
@@ -374,7 +374,7 @@ export default function Methodology() {
  };
 
  const categories: { id: SourceCategoryId; icon: string; ar: string; en: string }[] = [
- { id: 'all', icon: '', ar: 'كل مصادر الموقع (17 مرجعاً قياسياً)', en: 'All Website References (17)'},
+ { id: 'all', icon: '', ar: `كل مصادر الموقع (${ALL_WEBSITE_SOURCES.length} مرجعاً)`, en: `All Website References (${ALL_WEBSITE_SOURCES.length})`},
  { id: 'nursing', icon: '', ar: 'مراجع التمريض والروشتة الخضراء', en: 'Nursing & Green Prescription'},
  { id: 'egypt_who', icon: '🇪🇬', ar: 'هيئة الدواء المصرية و WHO AWaRe', en: 'EDA Egypt & WHO AWaRe'},
  { id: 'pharmacology', icon: '', ar: 'الفارماكولوجي والكلى والتداخلات', en: 'Pharmacology, Renal & Interactions'},
@@ -407,21 +407,24 @@ export default function Methodology() {
  fontWeight: 900,
  }}
  >
- {tr(lang, 'موسوعة المصادر والمراجع العلمية للموقع بالكامل (APA 7th Edition)', 'COMPLETE WEBSITE SCIENTIFIC REFERENCES & APA BIBLIOGRAPHY')}
+ {tr(lang, 'المصادر والمراجع العلمية للموقع (APA 7th Edition)', 'WEBSITE SCIENTIFIC REFERENCES & APA BIBLIOGRAPHY')}
  </span>
  <h1 style={{ margin: '10px 0 6px', color: '#fff', fontSize: '1.75rem'}}>
  {tr(
  lang,
- 'المصادر والمراجع العلمية والتمريضية المعتمدة لجميع أقسام المنصة',
- 'Official Nursing, Clinical & Regulatory References for All Platform Modules'
+ 'المصادر والمراجع العلمية والتمريضية لأقسام المنصة',
+ 'Scientific and Nursing References for Platform Modules'
  )}
  </h1>
  <p className="small"style={{ margin: 0, color: '#cbd5e1', lineHeight: 1.65 }}>
  {tr(
  lang,
- 'توثيق أكاديمي شامل يربط كل أداة، حاسبة، إجراء تمريضي، وبطاقة دواء داخل الموقع بمصدره العلمي المعتمد من الكتب التمريضية القياسية (Perry & Potter و Brunner & Suddarth) ومنظمة الصحة العالمية (WHO AWaRe) وهيئة الدواء المصرية (EDA).',
- 'Comprehensive academic bibliography mapping every clinical calculator, nursing procedure, and drug monograph on this website to its authoritative textbook or regulatory source.'
+ 'قائمة بالمراجع التي استند إليها محتوى أقسام الموقع، ومنها كتب تمريضية ومنظمة الصحة العالمية (WHO AWaRe) وهيئة الدواء المصرية (EDA). ذكر أي مرجع أو جهة هنا لا يعني أنها اعتمدت دوايا أو راجعت محتواها. بيانات الأدوية الأساسية والأسعار الاسترشادية مصدرها قاعدة eg-drugs برخصة CC BY 4.0، والتفاصيل في صفحة المصادر وحقوق البيانات.',
+ 'References behind the content of this website, including nursing textbooks, WHO AWaRe, and the Egyptian Drug Authority (EDA). Listing a reference or body here does not mean it endorsed DAWAYA or reviewed its content. Core medicine data and indicative prices come from the eg-drugs database under CC BY 4.0; see the Sources and data licences page.'
  )}
+ </p>
+ <p className="small"style={{ margin: '8px 0 0' }}>
+ <Link to="/sources"style={{ color: '#5eead4', fontWeight: 800 }}>{tr(lang, 'المصادر وحقوق البيانات', 'Sources and data licences')}</Link>
  </p>
  </div>
 
@@ -457,15 +460,15 @@ export default function Methodology() {
  >
  <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
  <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#5eead4'}}>{ALL_WEBSITE_SOURCES.length}</div>
- <div className="small"style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'مرجعاً علمياً وتمريضياً قياسياً', 'Core Textbooks & Official Guidelines')}</div>
+ <div className="small"style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'مرجعاً مذكوراً في هذه الصفحة', 'References Listed on This Page')}</div>
  </div>
  <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
  <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#38bdf8'}}>100%</div>
  <div className="small"style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'توثيق بصيغة APA 7th القياسية', 'Standardized APA 7th Citations')}</div>
  </div>
  <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
- <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#fbbf24'}}>74 / 267 / 26,572</div>
- <div className="small"style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'مادة فعالة وعبوة موثقة بالمصادر', 'Verified Ingredients & EDA Packs')}</div>
+ <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#fbbf24'}}>CC BY 4.0</div>
+ <div className="small"style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'رخصة قاعدة eg-drugs لبيانات الأدوية والأسعار', 'eg-drugs Licence for Medicine & Price Data')}</div>
  </div>
  <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
  <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#a78bfa'}}>18+</div>
@@ -577,7 +580,7 @@ export default function Methodology() {
  className="btn small ghost"
  style={{ fontWeight: 800, flexShrink: 0 }}
  >
- {tr(lang, 'المصدر الرسمي ↗', 'Official Link ↗')}
+ {tr(lang, 'رابط المصدر ↗', 'Source Link ↗')}
  </a>
  </div>
 
@@ -615,7 +618,7 @@ export default function Methodology() {
  <thead>
  <tr>
  <th>{tr(lang, 'القسم أو الأداة داخل الموقع', 'Website Module / Tool')}</th>
- <th>{tr(lang, 'المصادر العلمية والتمريضية المعتمدة', 'Authoritative Scientific & Nursing Sources')}</th>
+ <th>{tr(lang, 'المصادر العلمية والتمريضية', 'Scientific & Nursing Sources')}</th>
  <th>{tr(lang, 'الرابط المباشر', 'Open Page')}</th>
  </tr>
  </thead>
@@ -626,8 +629,8 @@ export default function Methodology() {
  <td><Link to="/green-prescription"className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
  </tr>
  <tr>
- <td><b> {tr(lang, 'السجل الدوائي المصري (74 مادة / 267 عبوة)', 'Egyptian Drug Registry (74 / 267 / 26,572 Packs)')}</b></td>
- <td>WHO AWaRe Antibiotic Book (2023) • Egyptian Drug Authority (EDA) • WHOCC ATC Index</td>
+ <td><b> {tr(lang, 'السجل الدوائي المصري', 'Egyptian Drug Registry')}</b></td>
+ <td>eg-drugs (CC BY 4.0) • WHO AWaRe Antibiotic Book • Egyptian Drug Authority (EDA) • WHOCC ATC Index</td>
  <td><Link to="/medicines"className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
  </tr>
  <tr>
@@ -656,9 +659,9 @@ export default function Methodology() {
  <td><Link to="/cold-shot-warning"className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
  </tr>
  <tr>
- <td><b> {tr(lang, 'أكاديمية التمريض ومحاكي المستشفى 3D', 'Nurse Academy & 3D Hospital Simulator')}</b></td>
+ <td><b> {tr(lang, 'محاكي المستشفى 3D', '3D Hospital Simulator')}</b></td>
  <td>Perry &amp; Potter Clinical Nursing Skills • Surviving Sepsis Campaign • INACSL Simulation Standards</td>
- <td><Link to="/nurse-academy"className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
+ <td><Link to="/games"className="btn small ghost">{tr(lang, 'فتح القسم', 'Open')}</Link></td>
  </tr>
  </tbody>
  </table>
