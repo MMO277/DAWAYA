@@ -37,7 +37,7 @@ export default function UrologyRenalClinic() {
     if (rounded >= 60 && rounded < 90) {
  stageAr = 'المرحلة الثانية (انخفاض طفيف 60 - 89 mL/min)';
       doseAdviceAr = 'كفاءة جيدة؛ تجنب مسكنات العظام (NSAIDs) وصبغات الأشعة بدون تحضير.';
-      color = '#0284c7';
+      color = '#84301A';
     } else if (rounded >= 30 && rounded < 60) {
  stageAr = 'المرحلة الثالثة (قصور كلوي متوسط 30 - 59 mL/min)';
  doseAdviceAr = 'يجب تخفيض جرعات المضادات الحيوية التي تخرج عن طريق الكلى (مثل أوجمنتين، سيبروفلوكساسين، ليفوفلوكساسين) وضبط جرعة الميتفورمين (سيدوفاج) وممنوع الفولتارين والكتافلام نهائياً!';
@@ -57,7 +57,7 @@ export default function UrologyRenalClinic() {
       <section
         className="card"
         style={{
-          background: 'linear-gradient(135deg, #0D1F38 0%, #b45309 55%, #f59e0b 100%)',
+          background: 'linear-gradient(135deg, #3A2113 0%, #b45309 55%, #f59e0b 100%)',
           color: '#ffffff',
           borderRadius: '20px',
           padding: '28px 24px',
@@ -68,7 +68,7 @@ export default function UrologyRenalClinic() {
           <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#fef3c7'}}>
  {tr(lang, 'عيادة واستشاري الكلى والمسالك البولية والبروستاتا (خبرة 40 عاماً)', 'Senior Nephrology & Urology Clinic')}
           </span>
-          <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+          <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات (14 عيادة)', 'Back to Clinics Hub')}
           </Link>
         </div>
@@ -106,8 +106,8 @@ export default function UrologyRenalClinic() {
                 padding: '14px',
                 borderRadius: '14px',
                 border: sel ? '2px solid #d97706': '1px solid var(--line)',
-                background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #d97706 100%)': '#ffffff',
-                color: sel ? '#ffffff': '#0f172a',
+                background: sel ? 'linear-gradient(135deg, #3A2113 0%, #d97706 100%)': '#ffffff',
+                color: sel ? '#ffffff': '#241610',
                 cursor: 'pointer',
               }}
             >
@@ -121,7 +121,7 @@ export default function UrologyRenalClinic() {
 
       {activeTab === 'egfr_calc'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  حاسبة تصفية الكرياتينين وكفاءة الكلى (Cockcroft-Gault CrCl) لتعديل جرعات الأدوية
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px', marginBottom: '18px'}}>
@@ -154,15 +154,15 @@ export default function UrologyRenalClinic() {
             <div style={{ fontSize: '1.5rem', fontWeight: 900, color: renalResult.color, marginBottom: '6px'}}>
               معدل تصفية الكلى التقريبي: {renalResult.rounded} مل/دقيقة (mL/min)
             </div>
-            <b style={{ display: 'block', marginBottom: '6px', color: '#0D1F38'}}>{renalResult.stageAr}</b>
-            <p className="small"style={{ margin: 0, fontWeight: 700, color: '#334155', lineHeight: 1.6 }}>{renalResult.doseAdviceAr}</p>
+            <b style={{ display: 'block', marginBottom: '6px', color: '#3A2113'}}>{renalResult.stageAr}</b>
+            <p className="small"style={{ margin: 0, fontWeight: 700, color: '#5C3420', lineHeight: 1.6 }}>{renalResult.doseAdviceAr}</p>
           </div>
         </section>
       )}
 
       {activeTab === 'renal_colic'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  بروتوكول المغص الكلوي الحاد وطرد حصوات الحالب
           </h2>
           <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -174,7 +174,7 @@ export default function UrologyRenalClinic() {
 
       {activeTab === 'urine_color'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  مترجم ألوان ورغوة البول الطبي
           </h2>
           <ul className="small"style={{ margin: 0, paddingRight: '20px', lineHeight: 1.8, fontWeight: 700 }}>
@@ -200,7 +200,7 @@ export default function UrologyRenalClinic() {
 
       {activeTab === 'uti_women'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  بروتوكول الوقاية والعلاج من التهابات مجرى البول المتكررة للسيدات
           </h2>
           <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>

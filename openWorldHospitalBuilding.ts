@@ -31,7 +31,7 @@ function makeSignTexture(titleAr: string, titleEn: string, accentHex: string): T
   canvas.height = 144;
   const ctx = canvas.getContext('2d');
   if (ctx) {
-    ctx.fillStyle = '#0b1a2b';
+    ctx.fillStyle = '#241610';
     ctx.fillRect(0, 0, 512, 144);
     ctx.strokeStyle = accentHex;
     ctx.lineWidth = 7;
@@ -40,7 +40,7 @@ function makeSignTexture(titleAr: string, titleEn: string, accentHex: string): T
     ctx.fillRect(5, 5, 14, 134);
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#FBF3E9';
     ctx.font = 'bold 42px sans-serif';
     ctx.fillText(titleAr.slice(0, 30), 486, 54);
     ctx.fillStyle = accentHex;
@@ -234,7 +234,7 @@ export function buildHospitalBuilding(
   doorPaneR.position.set(3.1, (BUILDING.doorHeight - 0.15) / 2, BUILDING.maxZ + 0.1);
   entrance.add(doorPaneL, doorPaneR);
 
-  const mainSignTex = makeSignTexture('مستشفى دوايا التخصصي', 'DAWAYA General Hospital', '#38bdf8');
+  const mainSignTex = makeSignTexture('مستشفى دوايا التخصصي', 'DAWAYA General Hospital', '#B84A26');
   texturesToDispose.push(mainSignTex);
   makeSignBoard(entrance, mainSignTex, 11, 2.1, 0, 5.5, BUILDING.maxZ + 0.25);
 
@@ -245,13 +245,13 @@ export function buildHospitalBuilding(
   // ---------- Room signboards beside each doorway (upper floor wards + ground rooms)
   const signSpecs: Array<{ floor: FloorId; x: number; y: number; z: number; rotY: number; ar: string; en: string; accent: string }> = [
     { floor: 0, x: -7.6, y: 2.95, z: 12.5, rotY: -Math.PI / 2, ar: 'قسم الطوارئ والفرز', en: 'Emergency & Triage', accent: '#dc2626' },
-    { floor: 0, x: 7.6, y: 2.95, z: 12.5, rotY: Math.PI / 2, ar: 'صيدلية المستشفى', en: 'Hospital Pharmacy', accent: '#059669' },
-    { floor: 0, x: -3.0, y: 2.95, z: -6, rotY: -Math.PI / 2, ar: 'المعمل المركزي', en: 'Central Laboratory', accent: '#7c3aed' },
-    { floor: 0, x: 3.0, y: 2.95, z: -6, rotY: Math.PI / 2, ar: 'قسم الأشعة', en: 'Radiology', accent: '#2563eb' },
-    { floor: 1, x: -3.0, y: 2.95, z: -5, rotY: -Math.PI / 2, ar: 'غرفة 101', en: 'Room 101', accent: '#0284c7' },
-    { floor: 1, x: -3.0, y: 2.95, z: 7, rotY: -Math.PI / 2, ar: 'غرفة 102', en: 'Room 102', accent: '#0284c7' },
-    { floor: 1, x: 3.0, y: 2.95, z: -5, rotY: Math.PI / 2, ar: 'غرفة 103', en: 'Room 103', accent: '#0284c7' },
-    { floor: 1, x: 3.0, y: 2.95, z: 7, rotY: Math.PI / 2, ar: 'غرفة 104', en: 'Room 104', accent: '#0284c7' },
+    { floor: 0, x: 7.6, y: 2.95, z: 12.5, rotY: Math.PI / 2, ar: 'صيدلية المستشفى', en: 'Hospital Pharmacy', accent: '#84301A' },
+    { floor: 0, x: -3.0, y: 2.95, z: -6, rotY: -Math.PI / 2, ar: 'المعمل المركزي', en: 'Central Laboratory', accent: '#B84A26' },
+    { floor: 0, x: 3.0, y: 2.95, z: -6, rotY: Math.PI / 2, ar: 'قسم الأشعة', en: 'Radiology', accent: '#B84A26' },
+    { floor: 1, x: -3.0, y: 2.95, z: -5, rotY: -Math.PI / 2, ar: 'غرفة 101', en: 'Room 101', accent: '#84301A' },
+    { floor: 1, x: -3.0, y: 2.95, z: 7, rotY: -Math.PI / 2, ar: 'غرفة 102', en: 'Room 102', accent: '#84301A' },
+    { floor: 1, x: 3.0, y: 2.95, z: -5, rotY: Math.PI / 2, ar: 'غرفة 103', en: 'Room 103', accent: '#84301A' },
+    { floor: 1, x: 3.0, y: 2.95, z: 7, rotY: Math.PI / 2, ar: 'غرفة 104', en: 'Room 104', accent: '#84301A' },
   ];
   for (const spec of signSpecs) {
     const tex = makeSignTexture(spec.ar, spec.en, spec.accent);
@@ -283,7 +283,7 @@ export function buildHospitalBuilding(
     RECEPTION_DESK.z,
     receptionTopMat,
   );
-  const receptionSignTex = makeSignTexture('الاستقبال', 'RECEPTION', '#0ea5e9');
+  const receptionSignTex = makeSignTexture('الاستقبال', 'RECEPTION', '#A63D21');
   texturesToDispose.push(receptionSignTex);
   makeSignBoard(floorRoots[0], receptionSignTex, 2.8, 0.8, RECEPTION_DESK.x, 2.5, RECEPTION_DESK.z + 0.4);
 
@@ -314,11 +314,11 @@ export function buildHospitalBuilding(
   buildStairs(floorRoots[0]);
   buildStairs(floorRoots[1]);
 
-  const stairSignTex = makeSignTexture('السلالم — الدور الثاني', 'Stairs — Upper Floor', '#38bdf8');
+  const stairSignTex = makeSignTexture('السلالم — الدور الثاني', 'Stairs — Upper Floor', '#B84A26');
   texturesToDispose.push(stairSignTex);
   makeSignBoard(floorRoots[0], stairSignTex, 2.6, 0.75, 0, 2.9, STAIRS.bottomZ + 0.3);
 
-  const stairSignUpTex = makeSignTexture('السلالم — الدور الأرضي', 'Stairs — Ground Floor', '#38bdf8');
+  const stairSignUpTex = makeSignTexture('السلالم — الدور الأرضي', 'Stairs — Ground Floor', '#B84A26');
   texturesToDispose.push(stairSignUpTex);
   makeSignBoard(floorRoots[1], stairSignUpTex, 2.6, 0.75, 0, 2.9, STAIRS.well.maxZ + 0.35);
 

@@ -61,8 +61,8 @@ export const CAMPAIGN_POSTERS: CampaignPoster[] = [
       ar: 'البديل الآمن: استخدم الراحة، السوائل الدافئة، وبخاخ محلول الملح، وجرب «الروشتة الخضرا الذكية» على منصتنا.',
       en: 'Safe Alternative: Rest, warm fluids, saline spray, and follow our Green Prescription self-care plan.',
     },
-    gradient: 'linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%)',
-    accentColor: '#0284c7',
+    gradient: 'linear-gradient(135deg, #5C3420 0%, #84301A 100%)',
+    accentColor: '#84301A',
   },
   {
     id: 'poster-cold-shot',
@@ -107,8 +107,8 @@ export const CAMPAIGN_POSTERS: CampaignPoster[] = [
       ar: 'التوجيه الصحي: التزم بمواعيد الجرعات وأكمل المدة التي حددها الطبيب بالكامل.',
       en: 'Health Guidance: Complete the full prescribed duration on schedule.',
     },
-    gradient: 'linear-gradient(135deg, #064e3b 0%, #059669 100%)',
-    accentColor: '#059669',
+    gradient: 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)',
+    accentColor: '#84301A',
   },
   {
     id: 'poster-no-sharing',
@@ -130,8 +130,8 @@ export const CAMPAIGN_POSTERS: CampaignPoster[] = [
       ar: 'التوجيه الصحي: استخدم حاسبة جرعات الأطفال ومتتبع الصلاحية، وتخلص من البواقي بأمان.',
       en: 'Health Guidance: Track suspension expiry and dispose of leftovers safely.',
     },
-    gradient: 'linear-gradient(135deg, #312e81 0%, #4f46e5 100%)',
-    accentColor: '#4f46e5',
+    gradient: 'linear-gradient(135deg, #84301A 0%, #B84A26 100%)',
+    accentColor: '#B84A26',
   },
   {
     id: 'poster-water-environment',
@@ -153,8 +153,8 @@ export const CAMPAIGN_POSTERS: CampaignPoster[] = [
       ar: 'التوجيه الصحي: امزج البواقي بتفل القهوة أو الرمل في كيس محكم الغلق قبل رميها.',
       en: 'Health Guidance: Mix leftovers with coffee grounds in a sealed bag before disposal.',
     },
-    gradient: 'linear-gradient(135deg, #134e4a 0%, #0d9488 100%)',
-    accentColor: '#0d9488',
+    gradient: 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)',
+    accentColor: '#84301A',
   },
   {
     id: 'poster-go-blue',
@@ -176,8 +176,8 @@ export const CAMPAIGN_POSTERS: CampaignPoster[] = [
       ar: 'شارك في الحملة: انشر الوعي في عائلتك ومجتمعك تحت شعار «تعامل مع المضادات الحيوية بحرص».',
       en: 'Join the Campaign: Share awareness with family and friends — Antimicrobials: Handle With Care!',
     },
-    gradient: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)',
-    accentColor: '#2563eb',
+    gradient: 'linear-gradient(135deg, #84301A 0%, #B84A26 100%)',
+    accentColor: '#B84A26',
   },
 ];
 
@@ -207,7 +207,7 @@ export const SHORT_VIDEO_REELS: ShortVideoReel[] = [
     scenes: [
       {
         icon: 'info',
-        bg: 'linear-gradient(135deg, #0f172a, #1e3a8a)',
+        bg: 'linear-gradient(135deg, #241610, #84301A)',
         caption: {
           ar: 'المشهد 1: المضاد الحيوي سلاح دقيق مصمم للقضاء على البكتيريا فقط ولا يؤثر على الفيروسات.',
           en: 'Scene 1: Antibiotics are precision weapons against bacteria, not viruses.',
@@ -231,7 +231,7 @@ export const SHORT_VIDEO_REELS: ShortVideoReel[] = [
       },
       {
         icon: 'info',
-        bg: 'linear-gradient(135deg, #064e3b, #059669)',
+        bg: 'linear-gradient(135deg, #3A2113, #84301A)',
         caption: {
           ar: 'المشهد 4: الحل في يدك: لا مضاد بدون روشتة، وأكمل الكورس للنهاية!',
           en: 'Scene 4: The solution: No antibiotic without a prescription, and finish the full course!',
@@ -264,7 +264,7 @@ export const SHORT_VIDEO_REELS: ShortVideoReel[] = [
     scenes: [
       {
         icon: 'info',
-        bg: 'linear-gradient(135deg, #0c4a6e, #0284c7)',
+        bg: 'linear-gradient(135deg, #5C3420, #84301A)',
         caption: {
           ar: 'المشهد 1: تحذير عالمي ومصري من فقدان المضادات الحيوية لفعاليتها بسبب سوء الاستخدام.',
           en: 'Scene 1: Global and national alert on declining antibiotic effectiveness.',
@@ -280,7 +280,7 @@ export const SHORT_VIDEO_REELS: ShortVideoReel[] = [
       },
       {
         icon: 'info',
-        bg: 'linear-gradient(135deg, #064e3b, #0d9488)',
+        bg: 'linear-gradient(135deg, #3A2113, #84301A)',
         caption: {
           ar: 'المشهد 3: نزلات البرد الفيروسية تُعالج بالرعاية الذاتية الآمنة والراحة والسوائل الدافئة.',
           en: 'Scene 3: Viral colds are safely managed with rest, fluids, and self-care.',
@@ -288,7 +288,7 @@ export const SHORT_VIDEO_REELS: ShortVideoReel[] = [
       },
       {
         icon: 'info',
-        bg: 'linear-gradient(135deg, #1e3a8a, #2563eb)',
+        bg: 'linear-gradient(135deg, #84301A, #B84A26)',
         caption: {
           ar: 'المشهد 4: معاً في الأسبوع العالمي للوعي بالمضادات الحيوية لحماية صحة أطفالنا.',
           en: 'Scene 4: Together during World AMR Awareness Week to protect our future.',
@@ -321,7 +321,7 @@ export const SHORT_VIDEO_REELS: ShortVideoReel[] = [
     scenes: [
       {
         icon: 'info',
-        bg: 'linear-gradient(135deg, #312e81, #4f46e5)',
+        bg: 'linear-gradient(135deg, #84301A, #B84A26)',
         caption: {
           ar: 'المشهد 1: البكتيريا تطور إنزيمات ومضخات دفاعية لتكسير وطرد المضاد الحيوي.',
           en: 'Scene 1: Bacteria evolve enzymes and efflux pumps to neutralize antibiotics.',
@@ -337,7 +337,7 @@ export const SHORT_VIDEO_REELS: ShortVideoReel[] = [
       },
       {
         icon: 'info',
-        bg: 'linear-gradient(135deg, #065f46, #10b981)',
+        bg: 'linear-gradient(135deg, #3A2113, #84301A)',
         caption: {
           ar: 'المشهد 3: ضبط الجرعة بالسرنجة المدرجة وإتمام المدة المقررة يقضي على البكتيريا تماماً.',
           en: 'Scene 3: Accurate dosing and full course completion eradicate the infection.',

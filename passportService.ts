@@ -186,7 +186,7 @@ export async function generateOfflineQrDataUrl(
  width: size,
  margin: 1,
  color: {
- dark: '#101E36',
+ dark: '#3A2113',
  light: '#FFFFFF',
  },
  });
@@ -725,16 +725,16 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
 
  // 1. Luxury Navy & Cyan Gradient Background
  const grad = ctx.createLinearGradient(0, 0, W, H);
- grad.addColorStop(0, '#101E36');
- grad.addColorStop(0.55, '#162B4D');
- grad.addColorStop(1, '#008B99');
+ grad.addColorStop(0, '#3A2113');
+ grad.addColorStop(0.55, '#3A2113');
+ grad.addColorStop(1, '#84301A');
  ctx.fillStyle = grad;
  ctx.beginPath();
  ctx.roundRect(0, 0, W, H, 32);
  ctx.fill();
 
  // Subtle decorative circles
- ctx.fillStyle = 'rgba(0, 191, 208, 0.08)';
+ ctx.fillStyle = 'rgba(166, 61, 33, 0.08)';
  ctx.beginPath();
  ctx.arc(W - 60, -40, 220, 0, Math.PI * 2);
  ctx.fill();
@@ -743,7 +743,7 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
  ctx.fill();
 
  // Outer glowing border
- ctx.strokeStyle = 'rgba(0, 191, 208, 0.55)';
+ ctx.strokeStyle = 'rgba(166, 61, 33, 0.55)';
  ctx.lineWidth = 3;
  ctx.beginPath();
  ctx.roundRect(12, 12, W - 24, H - 24, 24);
@@ -755,12 +755,12 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
  ctx.roundRect(32, 28, W - 64, 68, 16);
  ctx.fill();
 
- ctx.fillStyle = '#00BFD0';
+ ctx.fillStyle = '#A63D21';
  ctx.font = 'bold 26px "IBM Plex Sans Arabic", system-ui, sans-serif';
  ctx.textAlign = 'left';
  ctx.fillText('DAWAYA | دوايا — SMART MEDICAL ID & PASSPORT', 52, 62);
 
- ctx.fillStyle = '#9AE8E8';
+ ctx.fillStyle = '#F0A173';
  ctx.font = '600 15px "IBM Plex Sans Arabic", system-ui, sans-serif';
  ctx.fillText(
  isAr
@@ -786,7 +786,7 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
  ctx.clip();
  ctx.drawImage(img, 36, 118, 155, 190);
  ctx.restore();
- ctx.strokeStyle = '#00BFD0';
+ ctx.strokeStyle = '#A63D21';
  ctx.lineWidth = 3;
  ctx.beginPath();
  ctx.roundRect(36, 118, 155, 190, 16);
@@ -807,7 +807,7 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
  ctx.font = 'bold 32px "IBM Plex Sans Arabic", system-ui, sans-serif';
  ctx.fillText(displayName.slice(0, 32), 215, 154);
 
- ctx.fillStyle = '#E2E8F0';
+ ctx.fillStyle = '#F9E4D8';
  ctx.font = '600 19px "IBM Plex Sans Arabic", system-ui, sans-serif';
  const ageVal = profile.age || (profile.ageYears ? `${profile.ageYears}`: '—');
  const weightVal = profile.weightKg ? `${profile.weightKg} kg`: '—';
@@ -829,7 +829,7 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
  );
 
  const emergPhone = profile.emergencyContact?.trim() || (isAr ? 'غير مسجل': 'Not set');
- ctx.fillStyle = '#9AE8E8';
+ ctx.fillStyle = '#F0A173';
  ctx.font = 'bold 19px "IBM Plex Sans Arabic", system-ui, sans-serif';
  ctx.fillText(`${isAr ? 'طوارئ المريض': 'Emergency Contact'}: ${emergPhone}`, 215, 222);
 
@@ -849,7 +849,7 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
 
  // Allergies Badge
  const allergiesCount = (profile.allergies || []).length;
- ctx.fillStyle = allergiesCount > 0 ? '#F59E0B': '#10B981';
+ ctx.fillStyle = allergiesCount > 0 ? '#F59E0B': '#84301A';
  ctx.beginPath();
  ctx.roundRect(badgeX, badgeY, 185, 40, 10);
  ctx.fill();
@@ -868,8 +868,8 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
  const activeMedsCount =
  (profile.medications || []).filter((m) => m.status === 'active').length +
  (profile.activeMedications || []).length;
- ctx.fillStyle = 'rgba(0, 191, 208, 0.25)';
- ctx.strokeStyle = '#00BFD0';
+ ctx.fillStyle = 'rgba(166, 61, 33, 0.25)';
+ ctx.strokeStyle = '#A63D21';
  ctx.lineWidth = 1.5;
  ctx.beginPath();
  ctx.roundRect(badgeX, badgeY, 165, 40, 10);
@@ -884,8 +884,8 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
  );
 
  // 5. Clinical Summary Box (Allergies & Chronic Conditions)
- ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
- ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
+ ctx.fillStyle = 'rgba(36, 22, 16, 0.55)';
+ ctx.strokeStyle = 'rgba(169, 138, 109, 0.3)';
  ctx.lineWidth = 1.5;
  ctx.beginPath();
  ctx.roundRect(36, 326, W - 260, 126, 14);
@@ -915,7 +915,7 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
  392
  );
 
- ctx.fillStyle = '#67E8F9';
+ ctx.fillStyle = '#D97B4F';
  ctx.font = 'bold 17px "IBM Plex Sans Arabic", system-ui, sans-serif';
  ctx.fillText(
  `${isAr ? 'الأدوية الحالية:': 'Current Medications:'} ${(activeMedNames || (isAr ? 'لا يوجد مسجل': 'None recorded')).slice(0, 58)}`,
@@ -938,7 +938,7 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
  ctx.fill();
  ctx.drawImage(qrImg, W - 196, 126, 152, 152);
 
- ctx.fillStyle = '#9AE8E8';
+ ctx.fillStyle = '#F0A173';
  ctx.font = 'bold 13px "IBM Plex Sans Arabic", system-ui, sans-serif';
  ctx.textAlign = 'center';
  ctx.fillText(
@@ -957,13 +957,13 @@ export async function renderDawayaMedicalIdCardPngBlob(params: {
  ctx.roundRect(36, H - 64, W - 72, 40, 10);
  ctx.fill();
 
- ctx.fillStyle = '#CBD5E1';
+ ctx.fillStyle = '#F3C6A5';
  ctx.font = 'bold 15px monospace';
  const formattedId = uid.slice(0, 16).toUpperCase();
  ctx.fillText(`ID: ${formattedId}`, 52, H - 38);
 
  ctx.textAlign = 'right';
- ctx.fillStyle = '#9AE8E8';
+ ctx.fillStyle = '#F0A173';
  ctx.font = '600 15px "IBM Plex Sans Arabic", system-ui, sans-serif';
  ctx.fillText(
  isAr
@@ -988,7 +988,7 @@ function drawPlaceholderAvatar(
  ctx.beginPath();
  ctx.roundRect(x, y, w, h, 16);
  ctx.fill();
- ctx.strokeStyle = 'rgba(0, 191, 208, 0.5)';
+ ctx.strokeStyle = 'rgba(166, 61, 33, 0.5)';
  ctx.lineWidth = 2;
  ctx.stroke();
  ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';

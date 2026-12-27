@@ -94,7 +94,7 @@ export function QuestionEditorModal({
  position: 'fixed',
  inset: 0,
  zIndex: 9999,
- background: 'rgba(15, 23, 42, 0.75)',
+ background: 'rgba(36, 22, 16, 0.75)',
  backdropFilter: 'blur(6px)',
  display: 'flex',
  alignItems: 'center',
@@ -111,7 +111,7 @@ export function QuestionEditorModal({
  width: '100%',
  maxHeight: '92dvh',
  overflowY: 'auto',
- border: '2px solid #0284c7',
+ border: '2px solid #84301A',
  }}
  >
  <div className="head">

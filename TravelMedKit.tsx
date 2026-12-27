@@ -166,18 +166,18 @@ export default function TravelMedKit() {
       <section
         className="card"
         style={{
-          background: 'linear-gradient(135deg, #0D1F38 0%, #152E52 55%, #138866 100%)',
+          background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 55%, #84301A 100%)',
           color: '#ffffff',
           borderRadius: '20px',
           border: '1.5px solid #CFD29D',
-          boxShadow: '0 12px 34px rgba(13, 31, 56, 0.35)',
+          boxShadow: '0 12px 34px rgba(58, 33, 19, 0.35)',
         }}
       >
         <div className="head"style={{ marginBottom: '8px'}}>
           <div>
             <span
               className="badge"
-              style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px'}}
+              style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800, marginBottom: '6px'}}
             >
                {tr(lang, 'حقيبة الطوارئ الدوائية للمسافرين', 'Travel Medication Kit Planner')}
             </span>
@@ -189,7 +189,7 @@ export default function TravelMedKit() {
             <button
               type="button"
               className="btn small"
-              style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800 }}
+              style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800 }}
               onClick={() => window.print()}
             >
                {isAr ? 'طباعة القائمة (Checklist)': 'Print Checklist'}
@@ -197,7 +197,7 @@ export default function TravelMedKit() {
           </div>
         </div>
 
-        <p className="small"style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px'}}>
+        <p className="small"style={{ color: '#F9E4D8', maxWidth: '78ch', margin: '4px 0 14px'}}>
           {tr(
             lang,
             'جهز حقيبة أدوية طوارئ السفر بذكاء حتى لا تعلق في مصيف أو عمرة أو رحلة طيران بدون دواء؛ قائمة مفصلة بحالات المغص، دوار البحر والطريق، النزلات المعوية، وحروق الشمس.',
@@ -210,7 +210,7 @@ export default function TravelMedKit() {
           <button
             type="button"
             className={`btn small ${destinationType === 'beach'? '': 'ghost'}`}
-            style={destinationType === 'beach'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
+            style={destinationType === 'beach'? { background: '#CFD29D', color: '#3A2113', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setDestinationType('beach')}
           >
              {isAr ? 'مصيف وشاطئ (الساحل / مطروح / شرم)': 'Beach / Vacation'}
@@ -218,7 +218,7 @@ export default function TravelMedKit() {
           <button
             type="button"
             className={`btn small ${destinationType === 'hajj_umrah'? '': 'ghost'}`}
-            style={destinationType === 'hajj_umrah'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
+            style={destinationType === 'hajj_umrah'? { background: '#CFD29D', color: '#3A2113', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setDestinationType('hajj_umrah')}
           >
              {isAr ? 'رحلة عمرة أو حج': 'Umrah / Hajj'}
@@ -226,7 +226,7 @@ export default function TravelMedKit() {
           <button
             type="button"
             className={`btn small ${destinationType === 'work_flight'? '': 'ghost'}`}
-            style={destinationType === 'work_flight'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
+            style={destinationType === 'work_flight'? { background: '#CFD29D', color: '#3A2113', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
             onClick={() => setDestinationType('work_flight')}
           >
              {isAr ? 'سفر عمل أو طيران خارجي': 'Flight / Business'}
@@ -252,7 +252,7 @@ export default function TravelMedKit() {
           target="_blank"
           rel="noopener noreferrer"
           className="btn small ghost"
-          style={{ color: '#138866', borderColor: 'rgba(19, 136, 102, 0.4)'}}
+          style={{ color: '#84301A', borderColor: 'rgba(132, 48, 26, 0.4)'}}
         >
            {isAr ? 'إرسال القائمة على واتساب': 'WhatsApp Checklist'}
         </a>
@@ -276,8 +276,8 @@ export default function TravelMedKit() {
                     style={{
                       padding: '12px 14px',
                       borderRadius: '12px',
-                      background: checked ? 'rgba(19, 136, 102, 0.08)': 'var(--tint)',
-                      border: checked ? '1.5px solid #138866': '1px solid var(--line)',
+                      background: checked ? 'rgba(132, 48, 26, 0.08)': 'var(--tint)',
+                      border: checked ? '1.5px solid #84301A': '1px solid var(--line)',
                       display: 'flex',
                       flexDirection: 'column',
                       justifyContent: 'space-between',
@@ -287,7 +287,7 @@ export default function TravelMedKit() {
                   >
                     <div>
                       <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '6px'}}>
-                        <b style={{ color: checked ? '#138866': 'var(--navy)', fontSize: '0.96rem'}}>
+                        <b style={{ color: checked ? '#84301A': 'var(--navy)', fontSize: '0.96rem'}}>
                           {checked ? ' ': ' '}
                           {isAr ? item.nameAr : item.nameEn}
                         </b>
@@ -304,7 +304,7 @@ export default function TravelMedKit() {
                     </div>
 
                     <div style={{ marginTop: '8px', paddingTop: '8px', borderTop: '1px solid var(--line)'}}>
-                      <span className="small"style={{ color: '#0D1F38', fontWeight: 700 }}>
+                      <span className="small"style={{ color: '#3A2113', fontWeight: 700 }}>
                         {isAr ? 'أمثلة شهيرة بمصر:': 'Examples in Egypt:'}{' '}
                       </span>
                       <span className="small muted">{item.exampleDrugs}</span>

@@ -23,9 +23,9 @@ export default function StatusBadge({ status }: { status: Status }) {
     draft: {
       labelAr: 'مسودة',
       labelEn: 'Draft',
-      bg: '#f1f5f9',
-      color: '#475569',
-      border: '#cbd5e1',
+      bg: '#FBF3E9',
+      color: '#6B4E36',
+      border: '#F3C6A5',
     },
     archived: {
       labelAr: 'مؤرشف',

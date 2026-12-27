@@ -81,14 +81,14 @@ export function DawayaPassportCardUI({
  id="passport-card"
  className="printable-medical-id-card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #152E52 55%, #138866 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 55%, #84301A 100%)',
  borderRadius: 22,
  padding: '22px 20px 18px',
  color: '#fff',
  maxWidth: 460,
  width: '100%',
  margin: '0 auto',
- boxShadow: '0 14px 42px rgba(16, 30, 54, 0.38)',
+ boxShadow: '0 14px 42px rgba(58, 33, 19, 0.38)',
  border: '2px solid #CFD29D',
  position: 'relative',
  overflow: 'hidden',
@@ -105,7 +105,7 @@ export function DawayaPassportCardUI({
  width: 180,
  height: 180,
  borderRadius: '50%',
- background: 'rgba(0, 191, 208, 0.08)',
+ background: 'rgba(166, 61, 33, 0.08)',
  pointerEvents: 'none',
  }}
  />
@@ -130,7 +130,7 @@ export function DawayaPassportCardUI({
  gap: 10,
  marginBottom: 16,
  paddingBottom: 10,
- borderBottom: '1px solid rgba(154, 232, 232, 0.22)',
+ borderBottom: '1px solid rgba(240, 161, 115, 0.22)',
  }}
  >
  <div
@@ -138,8 +138,8 @@ export function DawayaPassportCardUI({
  width: 38,
  height: 38,
  borderRadius: 10,
- background: 'rgba(0, 191, 208, 0.2)',
- border: '1.5px solid #138866',
+ background: 'rgba(166, 61, 33, 0.2)',
+ border: '1.5px solid #84301A',
  display: 'flex',
  alignItems: 'center',
  justifyContent: 'center',
@@ -153,20 +153,20 @@ export function DawayaPassportCardUI({
  <div style={{ fontWeight: 900, fontSize: '0.98rem', color: '#FFFFFF', letterSpacing: 0.3 }}>
  DAWAYA | دوايا
  </div>
- <div style={{ fontSize: '0.64rem', color: '#9AE8E8', fontWeight: 700, letterSpacing: 0.8 }}>
+ <div style={{ fontSize: '0.64rem', color: '#F0A173', fontWeight: 700, letterSpacing: 0.8 }}>
  SMART MEDICAL ID & EMERGENCY PASSPORT
  </div>
  </div>
  <div style={{ marginInlineStart: 'auto', textAlign: 'right'}}>
  <span
  style={{
- background: 'rgba(0, 191, 208, 0.18)',
- border: '1px solid rgba(154, 232, 232, 0.35)',
+ background: 'rgba(166, 61, 33, 0.18)',
+ border: '1px solid rgba(240, 161, 115, 0.35)',
  borderRadius: 999,
  padding: '3px 9px',
  fontSize: '0.65rem',
  fontWeight: 800,
- color: '#9AE8E8',
+ color: '#F0A173',
  }}
  >
  🇪🇬 EGYPT
@@ -185,7 +185,7 @@ export function DawayaPassportCardUI({
  height: 98,
  borderRadius: 12,
  background: 'rgba(255,255,255,0.12)',
- border: '2px solid #138866',
+ border: '2px solid #84301A',
  overflow: 'hidden',
  flexShrink: 0,
  display: 'flex',
@@ -207,7 +207,7 @@ export function DawayaPassportCardUI({
  <div style={{ textAlign: 'center', padding: 4 }}>
  <div style={{ fontSize: '2.1rem', lineHeight: 1 }}></div>
  {onPhotoClick && (
- <div style={{ fontSize: '0.52rem', color: '#9AE8E8', marginTop: 4 }}>
+ <div style={{ fontSize: '0.52rem', color: '#F0A173', marginTop: 4 }}>
  {isAr ? 'إضافة صورة': 'Add Photo'}
  </div>
  )}
@@ -229,7 +229,7 @@ export function DawayaPassportCardUI({
  >
  {name || (isAr ? 'مريض دوايا (اضغط لتسجيل الاسم)': 'Patient Name')}
  </div>
- <div style={{ fontSize: '0.76rem', color: '#E2E8F0', marginBottom: 3 }}>
+ <div style={{ fontSize: '0.76rem', color: '#F9E4D8', marginBottom: 3 }}>
  {isAr ? 'العمر:': 'Age:'} <strong>{age || '—'}</strong>
  {weightKg ? (
  <>
@@ -238,11 +238,11 @@ export function DawayaPassportCardUI({
  </>
  ) : null}
  </div>
- <div style={{ fontSize: '0.76rem', color: '#E2E8F0', marginBottom: 4 }}>
+ <div style={{ fontSize: '0.76rem', color: '#F9E4D8', marginBottom: 4 }}>
  {isAr ? 'النوع:': 'Gender:'} <strong>{genderLabel}</strong>
  </div>
  {emergencyContact && (
- <div style={{ fontSize: '0.74rem', color: '#9AE8E8', marginBottom: 7, fontWeight: 700 }}>
+ <div style={{ fontSize: '0.74rem', color: '#F0A173', marginBottom: 7, fontWeight: 700 }}>
  {isAr ? 'طوارئ:': 'SOS:'} <strong>{emergencyContact}</strong>
  </div>
  )}
@@ -261,7 +261,7 @@ export function DawayaPassportCardUI({
  </span>
  <span
  style={{
- background: allergiesCount > 0 ? '#F59E0B': '#10B981',
+ background: allergiesCount > 0 ? '#F59E0B': '#84301A',
  color: allergiesCount > 0 ? '#1C1917': '#FFFFFF',
  borderRadius: 7,
  padding: '3px 9px',
@@ -312,7 +312,7 @@ export function DawayaPassportCardUI({
  style={{ width: 72, height: 72, display: 'block'}}
  />
  ) : (
- <span style={{ color: '#101E36', fontSize: '0.7rem', fontWeight: 700 }}>QR</span>
+ <span style={{ color: '#3A2113', fontSize: '0.7rem', fontWeight: 700 }}>QR</span>
  )}
  </div>
  </div>
@@ -328,7 +328,7 @@ export function DawayaPassportCardUI({
  fontSize: '0.68rem',
  }}
  >
- <div style={{ opacity: 0.8, fontFamily: 'monospace', letterSpacing: 1.2, color: '#9AE8E8'}}>
+ <div style={{ opacity: 0.8, fontFamily: 'monospace', letterSpacing: 1.2, color: '#F0A173'}}>
  ID: {uid.slice(0, 16).toUpperCase()}
  </div>
  <div style={{ fontWeight: 800, color: '#FFFFFF'}}>
@@ -566,9 +566,9 @@ export default function SmartPassport() {
  style={{
  flex: 1,
  padding: '10px 6px',
- background: tab === t ? '#101E36': 'transparent',
- color: tab === t ? '#fff': 'var(--text, #101E36)',
- border: '1.5px solid #138866',
+ background: tab === t ? '#3A2113': 'transparent',
+ color: tab === t ? '#fff': 'var(--text, #3A2113)',
+ border: '1.5px solid #84301A',
  borderRadius: 12,
  fontWeight: 800,
  fontSize: '0.86rem',
@@ -591,7 +591,7 @@ export default function SmartPassport() {
  : 'DAWAYA Comprehensive Platform • Smart Medical ID'}
  </span>
  </span>
- <h1 style={{ margin: '4px 0', color: 'var(--text, #101E36)'}}>
+ <h1 style={{ margin: '4px 0', color: 'var(--text, #3A2113)'}}>
  {isAr ? 'الكارت الطبي الذكي وبطاقة الطوارئ (ID Card)': 'DAWAYA Smart Medical ID & Passport'}
  </h1>
  <p className="muted small"style={{ margin: '4px auto 12px', maxWidth: 520 }}>
@@ -604,8 +604,8 @@ export default function SmartPassport() {
  <div
  className="card"
  style={{
- background: 'rgba(0, 191, 208, 0.1)',
- border: '1.5px solid #138866',
+ background: 'rgba(166, 61, 33, 0.1)',
+ border: '1.5px solid #84301A',
  padding: '10px 14px',
  marginBottom: 14,
  display: 'flex',
@@ -625,7 +625,7 @@ export default function SmartPassport() {
  <button
  type="button"
  className="btn small"
- style={{ background: '#138866', color: '#101E36', borderColor: '#138866', fontWeight: 800 }}
+ style={{ background: '#84301A', color: '#3A2113', borderColor: '#84301A', fontWeight: 800 }}
  onClick={() => openAuthModal('login')}
  >
  <Icon name="userRound"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'تسجيل الدخول للمزامنة السحابية': 'Sign In for Cloud Sync'}
@@ -641,7 +641,7 @@ export default function SmartPassport() {
  marginBottom: 14,
  textAlign: 'center',
  fontWeight: 800,
- borderColor: '#138866',
+ borderColor: '#84301A',
  }}
  >
  {statusToast}
@@ -708,7 +708,7 @@ export default function SmartPassport() {
  className="btn small"
  onClick={handleDownload}
  disabled={downloading}
- style={{ background: '#138866', borderColor: '#138866', color: '#101E36', fontWeight: 800 }}
+ style={{ background: '#84301A', borderColor: '#84301A', color: '#3A2113', fontWeight: 800 }}
  >
  {downloading
  ? isAr
@@ -742,7 +742,7 @@ export default function SmartPassport() {
 
  {/* QR كبير منفرد للمسح السريع في الطوارئ */}
  <div className="card center no-print"style={{ textAlign: 'center', padding: '20px'}}>
- <div style={{ fontWeight: 900, color: 'var(--text, #101E36)', marginBottom: 6, fontSize: '1.05rem'}}>
+ <div style={{ fontWeight: 900, color: 'var(--text, #3A2113)', marginBottom: 6, fontSize: '1.05rem'}}>
  {isAr ? 'رمز الـ QR الطبي للطوارئ والعيادات': 'Emergency & Clinic Medical QR Code'}
  </div>
  <p className="small muted"style={{ margin: '0 auto 12px', maxWidth: 420 }}>
@@ -758,7 +758,7 @@ export default function SmartPassport() {
  width: 200,
  height: 200,
  borderRadius: 16,
- border: '3px solid #138866',
+ border: '3px solid #84301A',
  background: '#fff',
  padding: 6,
  margin: '0 auto',
@@ -770,8 +770,8 @@ export default function SmartPassport() {
  style={{
  padding: '6px 14px',
  borderRadius: 999,
- background: isActive ? '#d1fae5': '#e0f2fe',
- color: isActive ? '#065f46': '#0369a1',
+ background: isActive ? '#d1fae5': '#F9E4D8',
+ color: isActive ? '#3A2113': '#84301A',
  fontSize: '0.78rem',
  fontWeight: 800,
  }}
@@ -930,7 +930,7 @@ export default function SmartPassport() {
  padding: '8px 12px',
  marginBottom: 6,
  borderInlineStart: `4px solid ${a.severity === 'life_threatening'? '#ef4444': '#f97316'}`,
- color: '#1e293b',
+ color: '#3A2113',
  }}
  >
  <strong>{a.drugName}</strong>
@@ -998,11 +998,11 @@ export default function SmartPassport() {
  <div
  key={s.id}
  style={{
- background: '#f0fdfa',
- color: '#0f766e',
+ background: '#FBF3E9',
+ color: '#5C3420',
  borderRadius: 8,
  padding: '8px 12px',
- border: '1px solid #5eead4',
+ border: '1px solid #D97B4F',
  }}
  >
  <strong> {s.medicineName}</strong>
@@ -1028,13 +1028,13 @@ export default function SmartPassport() {
  background: '#d1fae5',
  borderRadius: 12,
  padding: '16px',
- border: '1.5px solid #6ee7b7',
+ border: '1.5px solid #D97B4F',
  }}
  >
- <div style={{ fontWeight: 800, color: '#065f46', marginBottom: 6 }}>
+ <div style={{ fontWeight: 800, color: '#3A2113', marginBottom: 6 }}>
  <Icon name="circleCheck"size={15} style={{ verticalAlign: "-0.15em"}} /> {isAr ? 'المشاركة المحمية بـ PIN مفعّلة الآن': 'PIN-Protected Sharing is Active'}
  </div>
- <div className="small"style={{ color: '#047857', marginBottom: 12 }}>
+ <div className="small"style={{ color: '#5C3420', marginBottom: 12 }}>
  {isAr ? `تنتهي الصلاحية بعد: ${remaining} دقيقة`: `Expires in: ${remaining} minutes`}
  </div>
  <button
@@ -1108,7 +1108,7 @@ export default function SmartPassport() {
  className="btn"
  disabled={pin.length < 4 || sharing}
  onClick={handleShare}
- style={{ background: '#138866', borderColor: '#138866', color: '#101E36', fontWeight: 900, width: '100%'}}
+ style={{ background: '#84301A', borderColor: '#84301A', color: '#3A2113', fontWeight: 900, width: '100%'}}
  >
  {sharing
  ? isAr
@@ -1130,12 +1130,12 @@ export default function SmartPassport() {
  <div
  key={i}
  style={{
- background: '#f8fafc',
+ background: '#FBF3E9',
  borderRadius: 8,
  padding: '8px 12px',
  marginBottom: 6,
  fontSize: '0.82rem',
- color: '#475569',
+ color: '#6B4E36',
  }}
  >
  {new Date(log.accessedAt).toLocaleString(isAr ? 'ar-EG': 'en-US')}

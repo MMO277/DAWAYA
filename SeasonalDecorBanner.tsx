@@ -23,22 +23,22 @@ function CuteSheepSvg({
         filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))',
       }}
     >
-      <rect x="26"y="64"width="7"height="22"rx="3"fill="#1e293b"/>
-      <rect x="42"y="64"width="7"height="22"rx="3"fill="#1e293b"/>
-      <rect x="64"y="64"width="7"height="22"rx="3"fill="#1e293b"/>
-      <rect x="78"y="64"width="7"height="22"rx="3"fill="#1e293b"/>
+      <rect x="26"y="64"width="7"height="22"rx="3"fill="#3A2113"/>
+      <rect x="42"y="64"width="7"height="22"rx="3"fill="#3A2113"/>
+      <rect x="64"y="64"width="7"height="22"rx="3"fill="#3A2113"/>
+      <rect x="78"y="64"width="7"height="22"rx="3"fill="#3A2113"/>
       <circle cx="38"cy="42"r="22"fill="#ffffff"/>
       <circle cx="58"cy="34"r="24"fill="#ffffff"/>
       <circle cx="78"cy="44"r="21"fill="#ffffff"/>
-      <circle cx="58"cy="54"r="22"fill="#f8fafc"/>
-      <ellipse cx="92"cy="42"rx="16"ry="18"fill="#1e293b"/>
-      <ellipse cx="77"cy="36"rx="7"ry="4"fill="#334155"transform="rotate(-25 77 36)"/>
-      <ellipse cx="107"cy="36"rx="7"ry="4"fill="#334155"transform="rotate(25 107 36)"/>
+      <circle cx="58"cy="54"r="22"fill="#FBF3E9"/>
+      <ellipse cx="92"cy="42"rx="16"ry="18"fill="#3A2113"/>
+      <ellipse cx="77"cy="36"rx="7"ry="4"fill="#5C3420"transform="rotate(-25 77 36)"/>
+      <ellipse cx="107"cy="36"rx="7"ry="4"fill="#5C3420"transform="rotate(25 107 36)"/>
       <circle cx="92"cy="24"r="9"fill="#ffffff"/>
       <circle cx="87"cy="40"r="3"fill="#ffffff"/>
       <circle cx="97"cy="40"r="3"fill="#ffffff"/>
-      <circle cx="88"cy="40"r="1.5"fill="#0f172a"/>
-      <circle cx="98"cy="40"r="1.5"fill="#0f172a"/>
+      <circle cx="88"cy="40"r="1.5"fill="#241610"/>
+      <circle cx="98"cy="40"r="1.5"fill="#241610"/>
       <path d="M88,49 Q92,53 96,49"fill="none"stroke="#f472b6"strokeWidth="2"strokeLinecap="round"/>
       <circle cx="76"cy="57"r="4.5"fill={ribbonColor} />
     </svg>
@@ -146,11 +146,11 @@ function DiabetesRingDecorSvg({ flip = false, className = ''}: { flip?: boolean;
       style={{
         transform: flip ? 'scaleX(-1)': undefined,
         display: 'block',
-        filter: 'drop-shadow(0 6px 14px rgba(56, 189, 248, 0.5))',
+        filter: 'drop-shadow(0 6px 14px rgba(184, 74, 38, 0.5))',
       }}
     >
-      <circle cx="48"cy="48"r="32"fill="rgba(14, 165, 233, 0.15)"stroke="#38bdf8"strokeWidth="9"/>
-      <circle cx="48"cy="48"r="24"fill="none"stroke="#bae6fd"strokeWidth="1.5"strokeDasharray="4 4"/>
+      <circle cx="48"cy="48"r="32"fill="rgba(166, 61, 33, 0.15)"stroke="#B84A26"strokeWidth="9"/>
+      <circle cx="48"cy="48"r="24"fill="none"stroke="#F3C6A5"strokeWidth="1.5"strokeDasharray="4 4"/>
       {/* Protective Drop Inside the Blue Ring */}
       <path
         d="M48,26 C48,26 34,43 34,54 C34,62 40.3,68 48,68 C55.7,68 62,62 62,54 C62,43 48,26 48,26 Z"
@@ -171,7 +171,7 @@ function KidneyCareDecorSvg({ flip = false, className = ''}: { flip?: boolean; c
       style={{
         transform: flip ? 'scaleX(-1)': undefined,
         display: 'block',
-        filter: 'drop-shadow(0 6px 12px rgba(20, 184, 166, 0.45))',
+        filter: 'drop-shadow(0 6px 12px rgba(166, 61, 33, 0.45))',
       }}
     >
       {/* Left Kidney Shape + Water Drop */}
@@ -184,8 +184,8 @@ function KidneyCareDecorSvg({ flip = false, className = ''}: { flip?: boolean; c
       {/* Right Water Droplet Shield */}
       <path
         d="M72,18 C72,18 56,38 56,52 C56,61 63,68 72,68 C81,68 88,61 88,52 C88,38 72,18 72,18 Z"
-        fill="#38bdf8"
-        stroke="#e0f2fe"
+        fill="#B84A26"
+        stroke="#F9E4D8"
         strokeWidth="2.2"
       />
       <ellipse cx="67"cy="48"rx="3.5"ry="6"fill="#ffffff"opacity="0.6"/>
@@ -202,23 +202,23 @@ function LungsBreathDecorSvg({ flip = false, className = ''}: { flip?: boolean; 
       style={{
         transform: flip ? 'scaleX(-1)': undefined,
         display: 'block',
-        filter: 'drop-shadow(0 6px 12px rgba(45, 212, 191, 0.45))',
+        filter: 'drop-shadow(0 6px 12px rgba(184, 74, 38, 0.45))',
       }}
     >
       {/* Trachea */}
-      <path d="M52,12 V36 M52,28 L40,38 M52,28 L64,38"stroke="#e0f2fe"strokeWidth="4.5"strokeLinecap="round"/>
+      <path d="M52,12 V36 M52,28 L40,38 M52,28 L64,38"stroke="#F9E4D8"strokeWidth="4.5"strokeLinecap="round"/>
       {/* Left Lung */}
       <path
         d="M44,24 C28,24 16,40 16,60 C16,74 26,80 38,76 C45,74 47,66 47,54 V30 C47,26 46,24 44,24 Z"
-        fill="#38bdf8"
-        stroke="#bae6fd"
+        fill="#B84A26"
+        stroke="#F3C6A5"
         strokeWidth="2.2"
       />
       {/* Right Lung */}
       <path
         d="M60,24 C76,24 88,40 88,60 C88,74 78,80 66,76 C59,74 57,66 57,54 V30 C57,26 58,24 60,24 Z"
-        fill="#38bdf8"
-        stroke="#bae6fd"
+        fill="#B84A26"
+        stroke="#F3C6A5"
         strokeWidth="2.2"
       />
       {/* Bronchial Tree Highlights */}
@@ -235,22 +235,22 @@ function BabyMomDecorSvg({ flip = false, className = ''}: { flip?: boolean; clas
       style={{
         transform: flip ? 'scaleX(-1)': undefined,
         display: 'block',
-        filter: 'drop-shadow(0 6px 12px rgba(56, 189, 248, 0.42))',
+        filter: 'drop-shadow(0 6px 12px rgba(184, 74, 38, 0.42))',
       }}
     >
       {/* Pastel Balloons + Baby Feeding Bottle & Star */}
       <ellipse cx="28"cy="34"rx="15"ry="19"fill="#f472b6"/>
       <ellipse cx="23"cy="28"rx="3"ry="5"fill="#ffffff"opacity="0.5"/>
-      <path d="M28,53 Q32,74 40,92"fill="none"stroke="#e2e8f0"strokeWidth="1.6"/>
+      <path d="M28,53 Q32,74 40,92"fill="none"stroke="#F9E4D8"strokeWidth="1.6"/>
       {/* Baby Bottle */}
       <g transform="rotate(12 64 54)">
         <path d="M58,18 C58,12 68,12 68,18 L70,26 H56 L58,18 Z"fill="#fbbf24"/>
-        <rect x="52"y="26"width="22"height="7"rx="3"fill="#38bdf8"/>
-        <rect x="50"y="33"width="26"height="46"rx="8"fill="#ffffff"stroke="#bae6fd"strokeWidth="2"/>
-        <rect x="53"y="46"width="20"height="28"rx="5"fill="#e0f2fe"/>
-        <line x1="66"y1="44"x2="72"y2="44"stroke="#0284c7"strokeWidth="2"/>
-        <line x1="66"y1="54"x2="72"y2="54"stroke="#0284c7"strokeWidth="2"/>
-        <line x1="66"y1="64"x2="72"y2="64"stroke="#0284c7"strokeWidth="2"/>
+        <rect x="52"y="26"width="22"height="7"rx="3"fill="#B84A26"/>
+        <rect x="50"y="33"width="26"height="46"rx="8"fill="#ffffff"stroke="#F3C6A5"strokeWidth="2"/>
+        <rect x="53"y="46"width="20"height="28"rx="5"fill="#F9E4D8"/>
+        <line x1="66"y1="44"x2="72"y2="44"stroke="#84301A"strokeWidth="2"/>
+        <line x1="66"y1="54"x2="72"y2="54"stroke="#84301A"strokeWidth="2"/>
+        <line x1="66"y1="64"x2="72"y2="64"stroke="#84301A"strokeWidth="2"/>
       </g>
     </svg>
   );
@@ -264,21 +264,21 @@ function BrainCareDecorSvg({ flip = false, className = ''}: { flip?: boolean; cl
       style={{
         transform: flip ? 'scaleX(-1)': undefined,
         display: 'block',
-        filter: 'drop-shadow(0 6px 14px rgba(168, 85, 247, 0.48))',
+        filter: 'drop-shadow(0 6px 14px rgba(217, 123, 79, 0.48))',
       }}
     >
-      <circle cx="50"cy="48"r="36"fill="rgba(192, 132, 252, 0.16)"stroke="#c084fc"strokeWidth="1.5"strokeDasharray="4 3"/>
+      <circle cx="50"cy="48"r="36"fill="rgba(240, 161, 115, 0.16)"stroke="#F0A173"strokeWidth="1.5"strokeDasharray="4 3"/>
       {/* Stylized Neural Brain & Heart */}
       <path
         d="M48,24 C34,22 24,32 26,44 C20,48 22,62 32,66 C34,74 46,76 48,68 Z"
-        fill="#c084fc"
-        stroke="#f3e8ff"
+        fill="#F0A173"
+        stroke="#FBF3E9"
         strokeWidth="2.2"
       />
       <path
         d="M52,24 C66,22 76,32 74,44 C80,48 78,62 68,66 C66,74 54,76 52,68 Z"
-        fill="#a855f7"
-        stroke="#f3e8ff"
+        fill="#D97B4F"
+        stroke="#FBF3E9"
         strokeWidth="2.2"
       />
       <circle cx="38"cy="42"r="3"fill="#fde047"/>
@@ -296,18 +296,18 @@ function ShieldHealthDecorSvg({ flip = false, className = ''}: { flip?: boolean;
       style={{
         transform: flip ? 'scaleX(-1)': undefined,
         display: 'block',
-        filter: 'drop-shadow(0 6px 14px rgba(16, 185, 129, 0.45))',
+        filter: 'drop-shadow(0 6px 14px rgba(132, 48, 26, 0.45))',
       }}
     >
       <path
         d="M48,10 L16,23 V48 C16,70 30,86 48,93 C66,86 80,70 80,48 V23 L48,10 Z"
-        fill="#10b981"
+        fill="#84301A"
         stroke="#fde68a"
         strokeWidth="3"
       />
       <path
         d="M48,18 L23,28 V48 C23,65 34,78 48,84 C62,78 73,65 73,48 V28 L48,18 Z"
-        fill="#059669"
+        fill="#84301A"
       />
       {/* Medical Cross + Capsule Star */}
       <rect x="43"y="33"width="10"height="32"rx="3"fill="#ffffff"/>
@@ -324,10 +324,10 @@ function TopSeasonalGarlandSvg({ visualKind }: { visualKind: CampaignVisualKind 
       : visualKind === 'heart_ecg'
         ? ['#ef4444', '#fca5a5', '#f59e0b', '#fecaca', '#fb7185']
         : visualKind === 'diabetes_ring'|| visualKind === 'baby_mom'
-          ? ['#38bdf8', '#bae6fd', '#fbbf24', '#7dd3fc', '#f472b6']
+          ? ['#B84A26', '#F3C6A5', '#fbbf24', '#F0A173', '#f472b6']
           : visualKind === 'brain_mental'
-            ? ['#a855f7', '#d8b4fe', '#fbbf24', '#818cf8', '#c084fc']
-            : ['#ef4444', '#10b981', '#f59e0b', '#38bdf8', '#ec4899'];
+            ? ['#D97B4F', '#F3C6A5', '#fbbf24', '#F0A173', '#F0A173']
+            : ['#ef4444', '#84301A', '#f59e0b', '#B84A26', '#ec4899'];
 
   return (
     <svg viewBox="0 0 400 28"preserveAspectRatio="none"className="dawaya-bunting">
@@ -423,7 +423,7 @@ export function SeasonalHeroDecorLayer({ visualKind }: { visualKind: CampaignVis
             <CuteSheepSvg flip={false} ribbonColor="#ef4444"className="dawaya-sheep-svg"/>
           </div>
           <div className="dawaya-hop dawaya-pos-right dawaya-sheep-wrap"style={{ animationDelay: '0.6s'}}>
-            <CuteSheepSvg flip={true} ribbonColor="#10b981"className="dawaya-sheep-svg"/>
+            <CuteSheepSvg flip={true} ribbonColor="#84301A"className="dawaya-sheep-svg"/>
           </div>
           <div className="dawaya-swing dawaya-pos-left dawaya-desktop-only"style={{ top: '4px'}}>
             <HangingFanousSvg className="dawaya-fanous-svg"/>
@@ -438,10 +438,10 @@ export function SeasonalHeroDecorLayer({ visualKind }: { visualKind: CampaignVis
       {visualKind === 'eid_fitr'&& (
         <>
           <div className="dawaya-float dawaya-pos-left"style={{ top: '20px'}}>
-            <BalloonClusterSvg colors={['#f43f5e', '#fbbf24', '#38bdf8']} className="dawaya-balloon-svg"/>
+            <BalloonClusterSvg colors={['#f43f5e', '#fbbf24', '#B84A26']} className="dawaya-balloon-svg"/>
           </div>
           <div className="dawaya-float-slow dawaya-pos-right"style={{ top: '20px'}}>
-            <BalloonClusterSvg colors={['#a855f7', '#38bdf8', '#10b981']} className="dawaya-balloon-svg"/>
+            <BalloonClusterSvg colors={['#D97B4F', '#B84A26', '#84301A']} className="dawaya-balloon-svg"/>
           </div>
           <div className="dawaya-twinkle dawaya-pos-left-secondary"style={{ top: '125px', fontSize: '1.4rem'}}></div>
           <div className="dawaya-twinkle dawaya-pos-right-secondary"style={{ top: '125px', fontSize: '1.4rem'}}></div>
@@ -579,7 +579,7 @@ export function SeasonalAwarenessBasketCard({
         borderRadius: '20px',
         padding: '16px 18px',
         background: '#ffffff',
-        boxShadow: '0 10px 26px rgba(15, 23, 42, 0.08)',
+        boxShadow: '0 10px 26px rgba(36, 22, 16, 0.08)',
       }}
     >
       <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
@@ -604,12 +604,12 @@ export function SeasonalAwarenessBasketCard({
           <div
             key={idx}
             style={{
-              background: '#f8fafc',
+              background: '#FBF3E9',
               borderRadius: '12px',
               padding: '10px 12px',
               fontSize: '0.88rem',
               fontWeight: 700,
-              color: '#1e293b',
+              color: '#3A2113',
               borderInlineStart: `4px solid ${campaign.accentColor}`,
             }}
           >

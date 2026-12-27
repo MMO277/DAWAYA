@@ -21,7 +21,7 @@ function buildOtpEmailHtml(otp) {
     .map(
       (d) =>
         `<td style="padding:0 4px;">
-          <div style="width:44px; height:58px; line-height:58px; background:linear-gradient(180deg,#0E2832 0%,#06131A 100%); border:2px solid #24C8B8; border-radius:14px; font-size:27px; font-weight:800; color:#FFFFFF; font-family:'Segoe UI',Tahoma,Arial,sans-serif; text-align:center; box-shadow:0 0 14px rgba(36,200,184,0.22), inset 0 1px 0 rgba(207,210,157,0.4);">${d}</div>
+          <div style="width:44px; height:58px; line-height:58px; background:linear-gradient(180deg,#241610 0%,#1D120C 100%); border:2px solid #A63D21; border-radius:14px; font-size:27px; font-weight:800; color:#FFFFFF; font-family:'Segoe UI',Tahoma,Arial,sans-serif; text-align:center; box-shadow:0 0 14px rgba(166, 61, 33, 0.22), inset 0 1px 0 rgba(207,210,157,0.4);">${d}</div>
         </td>`
     )
     .join('');
@@ -29,29 +29,29 @@ function buildOtpEmailHtml(otp) {
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
-<body style="margin:0; padding:0; background-color:#030A0F; font-family:'Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#030A0F; padding:24px 12px;">
+<body style="margin:0; padding:0; background-color:#1D120C; font-family:'Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#1D120C; padding:24px 12px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px; background:#06121A; border-radius:24px; overflow:hidden; border:1.5px solid #1E3E44; box-shadow:0 24px 64px rgba(0,0,0,0.72);">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px; background:#1D120C; border-radius:24px; overflow:hidden; border:1.5px solid #3A2113; box-shadow:0 24px 64px rgba(0,0,0,0.72);">
           <!-- 3D Smart Medical Capsule Hero -->
           <tr>
-            <td style="padding:0; background:#040B10;">
+            <td style="padding:0; background:#1D120C;">
               <img src="https://dawaya.online/otp-capsule-hero.jpg" alt="DAWAYA Smart Capsule Security" width="560" style="display:block; width:100%; height:auto; border:0;" />
             </td>
           </tr>
 
           <!-- Luminous Brand Ribbon -->
           <tr>
-            <td style="background:linear-gradient(90deg,#071C24 0%,#0E3F39 50%,#071C24 100%); border-top:2px solid #24C8B8; border-bottom:1px solid rgba(207,210,157,0.2); padding:15px 26px;">
+            <td style="background:linear-gradient(90deg,#241610 0%,#3A2113 50%,#241610 100%); border-top:2px solid #A63D21; border-bottom:1px solid rgba(207,210,157,0.2); padding:15px 26px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td style="text-align:right; vertical-align:middle;">
                     <div style="font-size:20px; font-weight:800; color:#FFFFFF;">دوايا <span style="color:#CFD29D;">| DAWAYA</span></div>
-                    <div style="font-size:11.5px; color:#8FDAC3; margin-top:2px;">كبسولة الأمان الطبي المشفّرة</div>
+                    <div style="font-size:11.5px; color:#F0A173; margin-top:2px;">كبسولة الأمان الطبي المشفّرة</div>
                   </td>
                   <td style="text-align:left; vertical-align:middle;">
-                    <span style="display:inline-block; background:rgba(36,200,184,0.14); border:1px solid #24C8B8; color:#5EEAD4; font-size:11px; font-weight:800; padding:5px 13px; border-radius:999px;">CAPSULE KEY</span>
+                    <span style="display:inline-block; background:rgba(166, 61, 33, 0.14); border:1px solid #A63D21; color:#D97B4F; font-size:11px; font-weight:800; padding:5px 13px; border-radius:999px;">CAPSULE KEY</span>
                   </td>
                 </tr>
               </table>
@@ -60,25 +60,25 @@ function buildOtpEmailHtml(otp) {
 
           <!-- Main Body -->
           <tr>
-            <td style="padding:28px 26px 24px 26px; text-align:right; color:#E2E8F0;">
+            <td style="padding:28px 26px 24px 26px; text-align:right; color:#F9E4D8;">
               <h1 style="margin:0 0 10px 0; font-size:21px; font-weight:800; color:#FFFFFF;">تم فتح كبسولة التحقق الخاصة بك</h1>
-              <p style="margin:0 0 22px 0; font-size:14px; line-height:1.8; color:#9FB4C4;">
+              <p style="margin:0 0 22px 0; font-size:14px; line-height:1.8; color:#D97B4F;">
                 أدخل الشفرة المكوّنة من 6 أرقام داخل تطبيق <strong style="color:#CFD29D;">دوايا</strong> لتفعيل الكبسولة وإعادة تعيين كلمة المرور بأمان فوري:
               </p>
 
               <!-- 6 Luminous Crystal Tiles -->
-              <div style="background:linear-gradient(160deg,#0A1F2A 0%,#051017 100%); border:1.5px solid rgba(36,200,184,0.38); border-radius:18px; padding:22px 10px; text-align:center; margin-bottom:22px;">
+              <div style="background:linear-gradient(160deg,#241610 0%,#1D120C 100%); border:1.5px solid rgba(166, 61, 33, 0.38); border-radius:18px; padding:22px 10px; text-align:center; margin-bottom:22px;">
                 <div style="font-size:11.5px; font-weight:700; color:#CFD29D; letter-spacing:0.6px; margin-bottom:14px;">شفرة كبسولة الأمان (صالحة لمدة 10 دقائق)</div>
                 <table role="presentation" cellpadding="0" cellspacing="0" align="center" dir="ltr" style="margin:0 auto;">
                   <tr>${digitCells}</tr>
                 </table>
-                <div style="font-size:11.5px; color:#5EEAD4; margin-top:14px;">
+                <div style="font-size:11.5px; color:#D97B4F; margin-top:14px;">
                   تشفير HMAC-SHA256 • للاستخدام مرة واحدة فقط
                 </div>
               </div>
 
               <!-- Security Notice -->
-              <div style="background:rgba(207,210,157,0.07); border-right:3.5px solid #CFD29D; border-radius:10px; padding:12px 15px; font-size:12.5px; line-height:1.7; color:#CBD5E1;">
+              <div style="background:rgba(207,210,157,0.07); border-right:3.5px solid #CFD29D; border-radius:10px; padding:12px 15px; font-size:12.5px; line-height:1.7; color:#F3C6A5;">
                 <strong style="color:#CFD29D;">تنبيه أمان:</strong> لا تشارك هذه الشفرة مع أي شخص. إذا لم تطلب تغيير كلمة المرور، تجاهل هذه الرسالة وسيبقى حسابك محمياً بالكامل.
               </div>
             </td>
@@ -86,9 +86,9 @@ function buildOtpEmailHtml(otp) {
 
           <!-- Footer -->
           <tr>
-            <td style="background:#040C12; border-top:1px solid rgba(255,255,255,0.08); padding:15px 26px; text-align:center;">
-              <div style="font-size:11.5px; color:#64748B;">
-                منظومة الرعاية الصحية الذكية • <strong style="color:#24C8B8;">دوايا (DAWAYA)</strong> • <span dir="ltr">dawaya.online</span>
+            <td style="background:#1D120C; border-top:1px solid rgba(255,255,255,0.08); padding:15px 26px; text-align:center;">
+              <div style="font-size:11.5px; color:#7A5C44;">
+                منظومة الرعاية الصحية الذكية • <strong style="color:#A63D21;">دوايا (DAWAYA)</strong> • <span dir="ltr">dawaya.online</span>
               </div>
             </td>
           </tr>

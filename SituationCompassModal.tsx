@@ -293,7 +293,7 @@ export default function SituationCompassModal({
  position: 'fixed',
  inset: 0,
  zIndex: 99995,
- background: 'rgba(9, 21, 38, 0.72)',
+ background: 'rgba(36, 22, 16, 0.72)',
  backdropFilter: 'blur(6px)',
  WebkitBackdropFilter: 'blur(6px)',
  display: 'flex',
@@ -310,8 +310,8 @@ export default function SituationCompassModal({
  maxHeight: '86vh',
  overflowY: 'auto',
  borderRadius: '26px',
- background: 'linear-gradient(165deg, #102440 0%, #0D1F38 65%, #091526 100%)',
- border: '1.8px solid rgba(36, 200, 184, 0.45)',
+ background: 'linear-gradient(165deg, #3A2113 0%, #3A2113 65%, #241610 100%)',
+ border: '1.8px solid rgba(166, 61, 33, 0.45)',
  boxShadow: '0 -12px 48px rgba(0, 0, 0, 0.55)',
  padding: '18px 18px 22px',
  color: '#ffffff',
@@ -367,13 +367,13 @@ export default function SituationCompassModal({
  whiteSpace: 'nowrap',
  padding: '8px 14px',
  borderRadius: '999px',
- border: active ? '1.5px solid #24C8B8': '1px solid rgba(255,255,255,0.2)',
- background: active ? 'linear-gradient(135deg, #138866, #0d9488)': 'rgba(255,255,255,0.07)',
+ border: active ? '1.5px solid #A63D21': '1px solid rgba(255,255,255,0.2)',
+ background: active ? 'linear-gradient(135deg, #84301A, #84301A)': 'rgba(255,255,255,0.07)',
  color: '#ffffff',
  fontWeight: 800,
  fontSize: '0.84rem',
  cursor: 'pointer',
- boxShadow: active ? '0 0 18px rgba(36, 200, 184, 0.4)': 'none',
+ boxShadow: active ? '0 0 18px rgba(166, 61, 33, 0.4)': 'none',
  }}
  >
  <span><Icon name={glyphName(s.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
@@ -398,7 +398,7 @@ export default function SituationCompassModal({
  padding: '12px 14px',
  borderRadius: '16px',
  background: 'rgba(255, 255, 255, 0.06)',
- border: '1px solid rgba(36, 200, 184, 0.28)',
+ border: '1px solid rgba(166, 61, 33, 0.28)',
  textDecoration: 'none',
  color: '#ffffff',
  }}
@@ -409,8 +409,8 @@ export default function SituationCompassModal({
  width: '42px',
  height: '42px',
  borderRadius: '12px',
- background: 'rgba(19, 136, 102, 0.24)',
- border: '1px solid rgba(36, 200, 184, 0.45)',
+ background: 'rgba(132, 48, 26, 0.24)',
+ border: '1px solid rgba(166, 61, 33, 0.45)',
  display: 'inline-flex',
  alignItems: 'center',
  justifyContent: 'center',
@@ -424,12 +424,12 @@ export default function SituationCompassModal({
  <div style={{ fontWeight: 800, fontSize: '0.94rem', color: '#ffffff'}}>
  {isAr ? item.titleAr : item.titleEn}
  </div>
- <div style={{ fontSize: '0.78rem', color: '#CBD5E1', marginTop: '2px'}}>
+ <div style={{ fontSize: '0.78rem', color: '#F3C6A5', marginTop: '2px'}}>
  {isAr ? item.subAr : item.subEn}
  </div>
  </div>
  </div>
- <span style={{ color: '#24C8B8', fontWeight: 900, fontSize: '1.1rem', flexShrink: 0 }}>
+ <span style={{ color: '#A63D21', fontWeight: 900, fontSize: '1.1rem', flexShrink: 0 }}>
  {isAr ? '←': '→'}
  </span>
  </Link>

@@ -150,7 +150,7 @@ if (ssrMedicineArticle) {
   const overlay = ssrMedicineArticle;
   overlay.id = 'dw-ssr-hold';
   overlay.style.cssText +=
-    ';position:fixed;inset:0;z-index:99998;overflow-y:auto;background:#F8FAFC;margin:0;max-width:none';
+    ';position:fixed;inset:0;z-index:99998;overflow-y:auto;background:#FBF3E9;margin:0;max-width:none';
   document.body.appendChild(overlay);
   const release = () => {
     observer.disconnect();

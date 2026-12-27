@@ -75,10 +75,10 @@ export function SmartPersonaSwitcher({
  dir={isAr ? 'rtl': 'ltr'}
  style={{
  background: '#ffffff',
- border: '1.5px solid #cbd5e1',
+ border: '1.5px solid #F3C6A5',
  borderRadius: '18px',
  padding: '12px 14px',
- boxShadow: '0 6px 18px rgba(15, 23, 42, 0.04)',
+ boxShadow: '0 6px 18px rgba(36, 22, 16, 0.04)',
  }}
  >
  <div
@@ -104,11 +104,11 @@ export function SmartPersonaSwitcher({
  borderRadius: '12px',
  background: active
  ? tab.id === 'doctor'
- ? '#0f172a'
- : '#0d9488'
- : '#f1f5f9',
- color: active ? '#ffffff': '#0f172a',
- border: active ? '1.5px solid #0d9488': '1px solid #e2e8f0',
+ ? '#241610'
+ : '#84301A'
+ : '#FBF3E9',
+ color: active ? '#ffffff': '#241610',
+ border: active ? '1.5px solid #84301A': '1px solid #F9E4D8',
  fontWeight: 800,
  fontSize: '0.86rem',
  cursor: 'pointer',
@@ -126,7 +126,7 @@ export function SmartPersonaSwitcher({
  style={{
  marginTop: '8px',
  textAlign: 'center',
- color: selectedPersona === 'doctor'? '#0f766e': '#475569',
+ color: selectedPersona === 'doctor'? '#5C3420': '#6B4E36',
  fontWeight: 700,
  }}
  >
@@ -244,7 +244,7 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
  position: 'fixed',
  inset: 0,
  zIndex: 9999,
- background: 'rgba(15, 23, 42, 0.72)',
+ background: 'rgba(36, 22, 16, 0.72)',
  backdropFilter: 'blur(6px)',
  display: 'flex',
  alignItems: 'flex-start',
@@ -260,8 +260,8 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
  maxWidth: '680px',
  background: '#ffffff',
  borderRadius: '22px',
- border: '2px solid #0d9488',
- boxShadow: '0 25px 60px rgba(15, 23, 42, 0.35)',
+ border: '2px solid #84301A',
+ boxShadow: '0 25px 60px rgba(36, 22, 16, 0.35)',
  overflow: 'hidden',
  }}
  >
@@ -271,8 +271,8 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
  alignItems: 'center',
  gap: '12px',
  padding: '16px 20px',
- borderBottom: '1px solid #e2e8f0',
- background: '#f8fafc',
+ borderBottom: '1px solid #F9E4D8',
+ background: '#FBF3E9',
  }}
  >
  <span style={{ fontSize: '1.35rem'}}></span>
@@ -293,15 +293,15 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
  background: 'transparent',
  fontSize: '1.05rem',
  fontWeight: 700,
- color: '#0f172a',
+ color: '#241610',
  }}
  />
  <button
  type="button"
  onClick={onClose}
  style={{
- background: '#e2e8f0',
- color: '#334155',
+ background: '#F9E4D8',
+ color: '#5C3420',
  border: 'none',
  borderRadius: '8px',
  padding: '5px 10px',
@@ -334,16 +334,16 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
  justifyContent: 'space-between',
  padding: '10px 14px',
  borderRadius: '12px',
- background: '#f8fafc',
- border: '1px solid #e2e8f0',
+ background: '#FBF3E9',
+ border: '1px solid #F9E4D8',
  cursor: 'pointer',
  textAlign: isAr ? 'right': 'left',
  }}
  >
- <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.92rem'}}>
+ <span style={{ fontWeight: 800, color: '#241610', fontSize: '0.92rem'}}>
  <Icon name={glyphName(tool.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? tool.titleAr : tool.titleEn}
  </span>
- <span style={{ color: '#0d9488', fontWeight: 800 }}>{isAr ? 'فتح ←': 'Open →'}</span>
+ <span style={{ color: '#84301A', fontWeight: 800 }}>{isAr ? 'فتح ←': 'Open →'}</span>
  </button>
  ))}
  </div>
@@ -365,13 +365,13 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
  padding: '10px 14px',
  borderRadius: '12px',
  background: '#ffffff',
- border: '1px solid #cbd5e1',
+ border: '1px solid #F3C6A5',
  gap: '10px',
  flexWrap: 'wrap',
  }}
  >
  <div>
- <b style={{ color: '#0f172a', fontSize: '0.95rem'}}>
+ <b style={{ color: '#241610', fontSize: '0.95rem'}}>
  {isAr ? pkg.tradeNameAr : pkg.tradeNameEn} ({pkg.strength})
  </b>
  <div className="small muted">
@@ -386,7 +386,7 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
  nav(`/complete-checkup?med=${encodeURIComponent(pkg.activeIngredientId)}`);
  }}
  style={{
- background: '#0d9488',
+ background: '#84301A',
  color: '#fff',
  border: 'none',
  borderRadius: '8px',
@@ -405,9 +405,9 @@ export function GlobalSpotlightModal({ isOpen, onClose }: SpotlightModalProps) {
  nav(`/medicine/${pkg.activeIngredientId}`);
  }}
  style={{
- background: '#eff6ff',
- color: '#1d4ed8',
- border: '1px solid #bfdbfe',
+ background: '#FBF3E9',
+ color: '#A63D21',
+ border: '1px solid #F3C6A5',
  borderRadius: '8px',
  padding: '6px 10px',
  fontSize: '0.78rem',

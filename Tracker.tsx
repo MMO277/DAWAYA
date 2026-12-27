@@ -93,12 +93,12 @@ function SmartHydrationGuardTrackerWidget({
     <section
       className="card no-print"
       style={{
-        background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.08) 0%, rgba(14, 165, 233, 0.14) 100%)',
-        border: '2px solid #0a6b4e',
+        background: 'linear-gradient(135deg, rgba(132, 48, 26, 0.08) 0%, rgba(166, 61, 33, 0.14) 100%)',
+        border: '2px solid #5C3420',
         borderRadius: '20px',
         padding: '18px 20px',
         marginBottom: '16px',
-        boxShadow: '0 8px 24px rgba(2, 132, 199, 0.1)',
+        boxShadow: '0 8px 24px rgba(132, 48, 26, 0.1)',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '14px'}}>
@@ -108,19 +108,19 @@ function SmartHydrationGuardTrackerWidget({
               width: '48px',
               height: '48px',
               borderRadius: '14px',
-              background: '#0a6b4e',
+              background: '#5C3420',
               color: '#ffffff',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: '1.65rem',
-              boxShadow: '0 4px 12px rgba(2, 132, 199, 0.35)',
+              boxShadow: '0 4px 12px rgba(132, 48, 26, 0.35)',
             }}
           >
             
           </div>
           <div>
-            <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 900, color: '#0369a1'}}>
+            <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 900, color: '#84301A'}}>
               {isAr ? 'متابعة شرب الماء اليومي مع الأدوية': 'Smart Medication Hydration Guard'}
             </h3>
             <p className="small"style={{ margin: '2px 0 0', opacity: 0.85, fontWeight: 600 }}>
@@ -136,8 +136,8 @@ function SmartHydrationGuardTrackerWidget({
             type="button"
             className="btn small"
             style={{
-              background: '#0a6b4e',
-              borderColor: '#0a6b4e',
+              background: '#5C3420',
+              borderColor: '#5C3420',
               color: '#ffffff',
               borderRadius: '999px',
               fontWeight: 800,
@@ -158,9 +158,9 @@ function SmartHydrationGuardTrackerWidget({
           </button>
           <span
             style={{
-              background: cupsDrank >= 8 ? '#dcfce7': '#e0f2fe',
-              color: cupsDrank >= 8 ? '#15803d': '#0369a1',
-              border: `1.5px solid ${cupsDrank >= 8 ? '#86efac': '#7dd3fc'}`,
+              background: cupsDrank >= 8 ? '#dcfce7': '#F9E4D8',
+              color: cupsDrank >= 8 ? '#15803d': '#84301A',
+              border: `1.5px solid ${cupsDrank >= 8 ? '#86efac': '#F0A173'}`,
               padding: '6px 14px',
               borderRadius: '999px',
               fontWeight: 900,
@@ -191,11 +191,11 @@ function SmartHydrationGuardTrackerWidget({
               style={{
                 padding: '10px 6px',
                 borderRadius: '14px',
-                border: filled ? '2px solid #0a6b4e': '1.5px dashed #94a3b8',
+                border: filled ? '2px solid #5C3420': '1.5px dashed #A98A6D',
                 background: filled
-                  ? 'linear-gradient(180deg, #38bdf8 0%, #0a6b4e 100%)'
+                  ? 'linear-gradient(180deg, #B84A26 0%, #5C3420 100%)'
                   : 'var(--card-bg, #ffffff)',
-                color: filled ? '#ffffff': 'var(--ink, #0D1F38)',
+                color: filled ? '#ffffff': 'var(--ink, #3A2113)',
                 cursor: 'pointer',
                 display: 'flex',
                 flexDirection: 'column',
@@ -204,7 +204,7 @@ function SmartHydrationGuardTrackerWidget({
                 fontWeight: 800,
                 fontSize: '0.78rem',
                 transition: 'all 0.18s ease',
-                boxShadow: filled ? '0 4px 12px rgba(2, 132, 199, 0.35)': 'none',
+                boxShadow: filled ? '0 4px 12px rgba(132, 48, 26, 0.35)': 'none',
                 transform: filled ? 'scale(1.03)': 'scale(1)',
               }}
             >
@@ -240,17 +240,17 @@ function SmartHydrationGuardTrackerWidget({
             padding: '12px 14px',
             borderRadius: '14px',
             background: 'rgba(255, 255, 255, 0.75)',
-            border: '1.5px solid #38bdf8',
+            border: '1.5px solid #B84A26',
           }}
         >
-          <strong style={{ fontSize: '0.88rem', color: '#0369a1', display: 'block', marginBottom: '6px'}}>
+          <strong style={{ fontSize: '0.88rem', color: '#84301A', display: 'block', marginBottom: '6px'}}>
             {isAr ? 'أدوية مسجلة في جدولك تشترط شرب كوبين ماء كاملين مع كل جرعة:': 'Your Active Medications Requiring 2 Full Glasses of Water:'}
           </strong>
           <div style={{ display: 'grid', gap: '6px'}}>
             {hydrationAlerts.map((item, idx) => (
-              <div key={idx} style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0f172a'}}>
+              <div key={idx} style={{ fontSize: '0.82rem', fontWeight: 700, color: '#241610'}}>
                 • <b>{item.name}:</b> {isAr ? item.req.titleAr : item.req.titleEn} —{' '}
-                <span style={{ color: '#475569', fontWeight: 600 }}>
+                <span style={{ color: '#6B4E36', fontWeight: 600 }}>
                   {isAr ? item.req.reasonAr : item.req.reasonEn}
                 </span>
               </div>
@@ -857,7 +857,7 @@ export default function Tracker() {
 
       {/* Active Due Dose Alert Banner (if triggered while open) */}
       {activeDueBanner && (
-        <section className="card no-print"style={{ background: '#ecfdf5', border: '2px solid #0a6b4e', color: '#065f46'}}>
+        <section className="card no-print"style={{ background: '#FBF3E9', border: '2px solid #5C3420', color: '#3A2113'}}>
           <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}>
             <strong> {activeDueBanner}</strong>
             <button type="button"className="btn-secondary small"onClick={() => setActiveDueBanner(null)}>
@@ -872,9 +872,9 @@ export default function Tracker() {
         <section
           className="card no-print"
           style={{
-            background: doseFeedbackBanner.type === 'warning'? '#fffbeb': '#ecfdf5',
-            border: `2px solid ${doseFeedbackBanner.type === 'warning'? '#f59e0b': '#0a6b4e'}`,
-            color: doseFeedbackBanner.type === 'warning'? '#92400e': '#065f46',
+            background: doseFeedbackBanner.type === 'warning'? '#fffbeb': '#FBF3E9',
+            border: `2px solid ${doseFeedbackBanner.type === 'warning'? '#f59e0b': '#5C3420'}`,
+            color: doseFeedbackBanner.type === 'warning'? '#92400e': '#3A2113',
           }}
         >
           <div className="row"style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}>
@@ -1213,9 +1213,9 @@ export default function Tracker() {
                             fontWeight: 800,
                             padding: '3px 10px',
                             borderRadius: '999px',
-                            background: '#e0f2fe',
-                            color: '#0369a1',
-                            border: '1px solid #bae6fd',
+                            background: '#F9E4D8',
+                            color: '#84301A',
+                            border: '1px solid #F3C6A5',
                           }}
                         >
                           {splitMeal.mealBadgeAr}
@@ -1269,7 +1269,7 @@ export default function Tracker() {
                   <button
                     type="button"
                     className="btn-secondary small"
-                    style={{ background: '#eff6ff', borderColor: '#0a6b4e', color: '#0369a1', fontWeight: 700 }}
+                    style={{ background: '#FBF3E9', borderColor: '#5C3420', color: '#84301A', fontWeight: 700 }}
                     onClick={() => {
                       const firstTime = sch.doseTimes?.[0] || sch.firstDoseTime || '08:00';
                       const res = openNativeSystemClockAlarm(
@@ -1287,7 +1287,7 @@ export default function Tracker() {
                   <button
                     type="button"
                     className="btn-secondary small"
-                    style={{ background: '#f0fdf4', borderColor: '#0a6b4e', color: '#15803d', fontWeight: 700 }}
+                    style={{ background: '#f0fdf4', borderColor: '#5C3420', color: '#15803d', fontWeight: 700 }}
                     onClick={async () => {
                       const firstTime = sch.doseTimes?.[0] || sch.firstDoseTime || '08:00';
                       const res = await triggerTestAlarm(isAr, {
@@ -1306,7 +1306,7 @@ export default function Tracker() {
                     <button
                       type="button"
                       className="btn-secondary small"
-                      style={{ background: '#dcfce7', borderColor: '#0a6b4e', color: '#166534', fontWeight: 700 }}
+                      style={{ background: '#dcfce7', borderColor: '#5C3420', color: '#166534', fontWeight: 700 }}
                       onClick={() => setScheduleTrackingStatus(sch.id, 'active')}
                     >
                        {isAr ? 'استئناف المتابعة': 'Resume Tracking'}

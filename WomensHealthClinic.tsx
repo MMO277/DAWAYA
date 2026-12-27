@@ -60,7 +60,7 @@ export default function WomensHealthClinic() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #9d174d 55%, #db2777 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #9d174d 55%, #db2777 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '28px 24px',
@@ -71,7 +71,7 @@ export default function WomensHealthClinic() {
  <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#fce7f3'}}>
  {tr(lang, 'عيادة واستشاري صحة المرأة والغدد التناسلية (خبرة 40 عاماً)', 'Senior Women’s Health, PCOS & Contraception Clinic')}
  </span>
- <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات (20 عيادة)', 'Back to Clinics Hub')}
  </Link>
  </div>
@@ -109,8 +109,8 @@ export default function WomensHealthClinic() {
  padding: '14px',
  borderRadius: '14px',
  border: sel ? '2px solid #db2777': '1px solid var(--line)',
- background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #be185d 100%)': '#ffffff',
- color: sel ? '#ffffff': '#0f172a',
+ background: sel ? 'linear-gradient(135deg, #3A2113 0%, #be185d 100%)': '#ffffff',
+ color: sel ? '#ffffff': '#241610',
  cursor: 'pointer',
  }}
  >
@@ -124,7 +124,7 @@ export default function WomensHealthClinic() {
 
  {activeTab === 'missed_pill'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  المساعد التفاعلي الفوري: «نسيت آخذ حبة منع الحمل، أتصرف إزاي؟»
  </h2>
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px', marginBottom: '18px'}}>
@@ -159,26 +159,26 @@ export default function WomensHealthClinic() {
  </div>
  <div style={{ background: missedPillAction.bg, border: `2px solid ${missedPillAction.color}`, padding: '18px', borderRadius: '14px'}}>
  <b style={{ color: missedPillAction.color, fontSize: '1.08rem', display: 'block', marginBottom: '6px'}}>{missedPillAction.titleAr}</b>
- <p className="small"style={{ margin: 0, fontWeight: 700, color: '#1e293b', lineHeight: 1.65 }}>{missedPillAction.actionAr}</p>
+ <p className="small"style={{ margin: 0, fontWeight: 700, color: '#3A2113', lineHeight: 1.65 }}>{missedPillAction.actionAr}</p>
  </div>
  </section>
  )}
 
  {activeTab === 'contraception_map'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  مقارنة وسائل منع الحمل في مصر: أيهما الأنسب لجسمكِ؟
  </h2>
  <div style={{ display: 'grid', gap: '12px'}}>
  <div style={{ background: 'var(--tint)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0D1F38'}}>١. اللولب النحاسي (Copper IUD) مقابل اللولب الهرموني (ميرينا Mirena):</b>
+ <b style={{ color: '#3A2113'}}>١. اللولب النحاسي (Copper IUD) مقابل اللولب الهرموني (ميرينا Mirena):</b>
  <p className="small"style={{ margin: '4px 0 0', fontWeight: 600 }}>
  • اللولب النحاسي: خالٍ تماماً من الهرمونات ولا يزيد الوزن ويستمر 5-10 سنوات، لكنه قد يزيد أيام وغزارة الدورة الشهرية في أول 3-6 أشهر (لا يناسب من تعاني من أنيميا شديدة أو دورة غزيرة أصلاً).<br />
  • اللولب الهرموني (Mirena): يفرز هرموناً موضعياً يقلل نزيف ومغص الدورة بنسبة 80%، وهو الخيار الأفضل لمن تعاني من غزارة الدورة والأنيميا.
  </p>
  </div>
  <div style={{ background: 'var(--tint)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0D1F38'}}>٢. كبسولة الذراع تحت الجلد (إمبلانون Implanon - 3 سنوات):</b>
+ <b style={{ color: '#3A2113'}}>٢. كبسولة الذراع تحت الجلد (إمبلانون Implanon - 3 سنوات):</b>
  <p className="small"style={{ margin: '4px 0 0', fontWeight: 600 }}>
  أعلى وسيلة فاعلية (99.9%)، تركب تحت جلد الذراع ببنج موضعي في دقيقتين، وتناسب المرضعات ومن تنسى الحبوب اليومية.
  </p>
@@ -189,7 +189,7 @@ export default function WomensHealthClinic() {
 
  {activeTab === 'pcos_protocol'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  بروتوكول علاج متلازمة تكيس المبايض (PCOS) وتأخر الدورة والشعر الزائد
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -204,7 +204,7 @@ export default function WomensHealthClinic() {
 
  {activeTab === 'dysmenorrhea'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  التغلب على آلام ومغص الدورة الشهرية الشديد (Dysmenorrhea)
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -230,7 +230,7 @@ export default function WomensHealthClinic() {
 
  {activeTab === 'iron_menorrhagia'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  غزارة الطمث ونزيف الدورة: السبب الخفي لأنيميا السيدات في مصر
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>

@@ -122,10 +122,10 @@ export default function SmartMedDoseReminderBadge({
  padding: compact ? '12px 14px': '16px 18px',
  background: isScheduled
  ? 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)'
- : 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
- border: isScheduled ? '2px solid #16a34a': '1.5px solid #cbd5e1',
+ : 'linear-gradient(135deg, #FBF3E9 0%, #FBF3E9 100%)',
+ border: isScheduled ? '2px solid #16a34a': '1.5px solid #F3C6A5',
  margin: '12px 0',
- boxShadow: '0 4px 14px rgba(13, 31, 56, 0.05)',
+ boxShadow: '0 4px 14px rgba(58, 33, 19, 0.05)',
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}>
@@ -134,10 +134,10 @@ export default function SmartMedDoseReminderBadge({
  {pillCategory === 'contraceptive'? '': ''}
  </span>
  <div>
- <div style={{ fontSize: '0.74rem', fontWeight: 800, color: isScheduled ? '#166534': '#0f766e'}}>
+ <div style={{ fontSize: '0.74rem', fontWeight: 800, color: isScheduled ? '#166534': '#5C3420'}}>
  {isAr ? categoryBadgeLabelAr : 'Smart Dose Reminder'}
  </div>
- <strong style={{ color: '#0D1F38', fontSize: compact ? '0.92rem': '1rem'}}>
+ <strong style={{ color: '#3A2113', fontSize: compact ? '0.92rem': '1rem'}}>
  {isAr
  ? `بتاخد «${medicineName}» بانتظام؟ نفكرك بميعاده كل يوم؟`
  : `Taking "${medicineName}"? Want a daily reminder?`}
@@ -149,7 +149,7 @@ export default function SmartMedDoseReminderBadge({
  {!isScheduled ? (
  <>
  <div style={{ display: 'flex', alignItems: 'center', gap: '4px'}}>
- <span style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 700 }}>
+ <span style={{ fontSize: '0.78rem', color: '#7A5C44', fontWeight: 700 }}>
  {isAr ? 'الميعاد:': 'Time:'}
  </span>
  <input
@@ -160,10 +160,10 @@ export default function SmartMedDoseReminderBadge({
  style={{
  padding: '6px 8px',
  borderRadius: '8px',
- border: '1.5px solid #0f766e',
+ border: '1.5px solid #5C3420',
  fontSize: '0.86rem',
  fontWeight: 800,
- color: '#0D1F38',
+ color: '#3A2113',
  background: '#ffffff',
  }}
  />
@@ -176,13 +176,13 @@ export default function SmartMedDoseReminderBadge({
  style={{
  padding: '7px 14px',
  borderRadius: '12px',
- background: 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)',
  color: '#ffffff',
  fontWeight: 900,
  fontSize: '0.84rem',
  border: 'none',
  cursor: isSetting ? 'not-allowed': 'pointer',
- boxShadow: '0 2px 6px rgba(19, 136, 102, 0.25)',
+ boxShadow: '0 2px 6px rgba(132, 48, 26, 0.25)',
  }}
  >
  {isSetting ? 'جارٍ التفعيل...': isAr ? 'فكرني كل يوم بإشعار': 'Remind Me Daily'}

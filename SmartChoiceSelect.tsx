@@ -135,8 +135,8 @@ function renderSmartOptionIcon(iconProp?: string, val?: string, size = 20) {
     ? 'rgba(239, 68, 68, 0.1)'
     : isWarn
       ? 'rgba(245, 158, 11, 0.12)'
-      : 'rgba(16, 185, 129, 0.1)';
-  const fg = isDanger ? '#dc2626': isWarn ? '#d97706': '#059669';
+      : 'rgba(132, 48, 26, 0.1)';
+  const fg = isDanger ? '#dc2626': isWarn ? '#d97706': '#84301A';
 
   return (
     <span
@@ -308,7 +308,7 @@ export default function SmartChoiceSelect({
         <div className="dawaya-smart-select-value">
           {selectedOption ? (
             <>
-              <CleanUiIcon name={resolvedTriggerIcon} size={17} color="#059669"/>
+              <CleanUiIcon name={resolvedTriggerIcon} size={17} color="#84301A"/>
               <span className="dawaya-smart-select-text">{cleanText(selectedOption.label)}</span>
               {selectedOption.badge && (
                 <span
@@ -317,8 +317,8 @@ export default function SmartChoiceSelect({
                     fontWeight: 800,
                     padding: '2px 7px',
                     borderRadius: '999px',
-                    background: 'rgba(16, 185, 129, 0.12)',
-                    color: '#047857',
+                    background: 'rgba(132, 48, 26, 0.12)',
+                    color: '#5C3420',
                     marginInlineStart: '4px',
                     flexShrink: 0,
                   }}
@@ -389,7 +389,7 @@ export default function SmartChoiceSelect({
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '12px',
-                    border: '1.5px solid #cbd5e1',
+                    border: '1.5px solid #F3C6A5',
                     fontSize: '0.9rem',
                     fontWeight: 600,
                     outline: 'none',
@@ -405,7 +405,7 @@ export default function SmartChoiceSelect({
                   style={{
                     padding: '24px 16px',
                     textAlign: 'center',
-                    color: '#64748b',
+                    color: '#7A5C44',
                     fontSize: '0.9rem',
                   }}
                 >
@@ -467,9 +467,9 @@ export default function SmartChoiceSelect({
                                     padding: '2px 8px',
                                     borderRadius: '999px',
                                     background: isSelected
-                                      ? 'rgba(16, 185, 129, 0.2)'
-                                      : 'rgba(15, 23, 42, 0.07)',
-                                    color: isSelected ? '#047857': '#334155',
+                                      ? 'rgba(132, 48, 26, 0.2)'
+                                      : 'rgba(36, 22, 16, 0.07)',
+                                    color: isSelected ? '#5C3420': '#5C3420',
                                   }}
                                 >
                                   {cleanText(opt.badge)}
@@ -483,7 +483,7 @@ export default function SmartChoiceSelect({
                                   display: 'block',
                                   marginTop: '3px',
                                   fontSize: '0.8rem',
-                                  color: '#64748b',
+                                  color: '#7A5C44',
                                   lineHeight: 1.4,
                                 }}
                               >
