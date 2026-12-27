@@ -29,7 +29,17 @@
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
 
-    <meta name="theme-color" content="#3A2113" />
+    <meta name="theme-color" content="#FBF3E9" />
+    <script>
+      // Paint the splash in the theme the user actually chose (default
+      // light) before first paint, so opening never flashes the other mode.
+      try {
+        var dwDark = !!localStorage.getItem('theme_user_set') && localStorage.getItem('theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', dwDark ? 'dark' : 'light');
+        var dwMeta = document.querySelector('meta[name="theme-color"]');
+        if (dwMeta) dwMeta.setAttribute('content', dwDark ? '#1D120C' : '#FBF3E9');
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="دوايا | DAWAYA" />
@@ -222,33 +232,34 @@ html{scrollbar-gutter:stable}
         </nav>
       </main>
       <style>
-        /* Approved 2026-12-17: navy official + percentage (navy-plus-2).
-           Professional, quiet: solid navy, original logo, thin beige
-           progress ring + bar + percentage, rotating status, services line. */
+        /* Sandy warm splash, same layout/logo: cream in light mode,
+           warm dark brown in dark mode (owner-approved 2026-12-27). */
         @keyframes dwSplashTimeout { to { opacity: 0; visibility: hidden; pointer-events: none; } }
         @keyframes dwFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         @keyframes dwStatusIn { from { opacity: 0; } to { opacity: 1; } }
-        .dw-init-splash{position:fixed;inset:0;z-index:99999;background:#3A2113;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px 96px;font-family:'IBM Plex Sans Arabic','IBM Plex Sans Arabic Fallback',system-ui,-apple-system,sans-serif;color:#fff;text-align:center;overflow:hidden}
+        :root{--dw-splash-bg:#FBF3E9;--dw-splash-ink:#2C1B11;--dw-splash-muted:#6B4E36;--dw-splash-accent:#A63D21;--dw-splash-track:rgba(58,33,19,.14);--dw-splash-line:rgba(58,33,19,.16)}
+        [data-theme="dark"]{--dw-splash-bg:#1D120C;--dw-splash-ink:#F7EAD9;--dw-splash-muted:#C9AE97;--dw-splash-accent:#F0A173;--dw-splash-track:rgba(247,234,217,.16);--dw-splash-line:rgba(247,234,217,.16)}
+        .dw-init-splash{position:fixed;inset:0;z-index:99999;background:var(--dw-splash-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px 96px;font-family:'IBM Plex Sans Arabic','IBM Plex Sans Arabic Fallback',system-ui,-apple-system,sans-serif;color:var(--dw-splash-ink);text-align:center;overflow:hidden}
         .dw-init-splash{animation:dwSplashTimeout .6s ease 12s forwards}
-        .dw-init-splash::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(166,61,33,.18),transparent 70%);top:16%;left:50%;transform:translateX(-50%)}
+        .dw-init-splash::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(166,61,33,.16),transparent 70%);top:16%;left:50%;transform:translateX(-50%)}
         .dw-init-logo-wrap{position:relative;width:124px;height:124px;display:flex;align-items:center;justify-content:center;animation:dwFadeUp .55s ease-out both}
         .dw-init-ring{position:absolute;inset:0;transform:rotate(-90deg)}
         .dw-init-ring circle{fill:none;stroke-width:1.6}
-        .dw-init-ring .track{stroke:rgba(255,255,255,.11)}
-        .dw-init-ring .fill{stroke:#E8C9A8;stroke-linecap:round;stroke-dasharray:377;stroke-dashoffset:377}
+        .dw-init-ring .track{stroke:var(--dw-splash-track)}
+        .dw-init-ring .fill{stroke:var(--dw-splash-accent);stroke-linecap:round;stroke-dasharray:377;stroke-dashoffset:377}
         .dw-init-title{font-size:2.05rem;font-weight:600;margin:18px 0 4px;animation:dwFadeUp .55s .05s ease-out both}
-        .dw-init-tagline{font-size:.95rem;color:#E8C9A8;margin:0 0 26px;animation:dwFadeUp .55s .12s ease-out both}
-        .dw-init-pct{font-size:.78rem;color:#D9BEA3;direction:ltr;margin-bottom:8px;font-variant-numeric:tabular-nums}
-        .dw-init-track{direction:ltr;width:176px;height:3px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
-        .dw-init-fill{height:100%;width:0;background:#E8C9A8;border-radius:99px}
-        .dw-init-status{margin-top:18px;font-size:.82rem;font-weight:300;color:#D9BEA3;min-height:1.4em;animation:dwStatusIn .3s ease-out}
+        .dw-init-tagline{font-size:.95rem;color:var(--dw-splash-accent);margin:0 0 26px;animation:dwFadeUp .55s .12s ease-out both}
+        .dw-init-pct{font-size:.78rem;color:var(--dw-splash-muted);direction:ltr;margin-bottom:8px;font-variant-numeric:tabular-nums}
+        .dw-init-track{direction:ltr;width:176px;height:3px;border-radius:99px;background:var(--dw-splash-track);overflow:hidden}
+        .dw-init-fill{height:100%;width:0;background:var(--dw-splash-accent);border-radius:99px}
+        .dw-init-status{margin-top:18px;font-size:.82rem;font-weight:300;color:var(--dw-splash-muted);min-height:1.4em;animation:dwStatusIn .3s ease-out}
         .dw-init-links{margin-top:22px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.8rem}
-        .dw-init-links a{color:#E8C9A8;text-decoration:underline;text-underline-offset:3px}
-        .dw-init-services{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.13);width:min(86vw,340px);display:flex;justify-content:space-between;font-size:.76rem;color:#C9AE97;animation:dwFadeUp .4s .15s ease-out both}
-        .dw-init-services i{width:4px;height:4px;border-radius:50%;background:#E8C9A8;align-self:center}
+        .dw-init-links a{color:var(--dw-splash-accent);text-decoration:underline;text-underline-offset:3px}
+        .dw-init-services{margin-top:36px;padding-top:18px;border-top:1px solid var(--dw-splash-line);width:min(86vw,340px);display:flex;justify-content:space-between;font-size:.76rem;color:var(--dw-splash-muted);animation:dwFadeUp .4s .15s ease-out both}
+        .dw-init-services i{width:4px;height:4px;border-radius:50%;background:var(--dw-splash-accent);align-self:center}
         .dw-init-footer{position:absolute;bottom:34px;left:0;right:0;animation:dwFadeUp .4s .2s ease-out both}
-        .dw-init-dua{font-size:.85rem;color:#C9AE97;margin-bottom:8px}
-        .dw-init-url{font-size:.68rem;letter-spacing:.28em;color:#C9AE97;direction:ltr}
+        .dw-init-dua{font-size:.85rem;color:var(--dw-splash-muted);margin-bottom:8px}
+        .dw-init-url{font-size:.68rem;letter-spacing:.28em;color:var(--dw-splash-muted);direction:ltr}
         @media (prefers-reduced-motion: reduce){.dw-init-splash *{animation:none!important}}
       </style>
       <div class="dw-init-splash" dir="rtl" role="status" aria-label="جارٍ تحميل دوايا">
