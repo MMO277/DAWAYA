@@ -31,9 +31,9 @@ test('net returning switches back to live without restart or re-login', () => {
   assert.match(workflow, /webView\.loadUrl\(LIVE_OTA_URL\)/);
 });
 
-test('SW v76: private routes offline serve the saved shell, private data never cached', () => {
-  assert.ok(sw.includes('static-v76') && sw.includes('shell-v76'));
-  // No uncompressed data cache since v76 (single compressed IndexedDB
+test('SW v77: private routes offline serve the saved shell, private data never cached', () => {
+  assert.ok(sw.includes('static-v77') && sw.includes('shell-v77'));
+  // No uncompressed data cache since v77 (single compressed IndexedDB
   // copy); activate deletes the old ~100MB data cache.
   assert.ok(!sw.includes('DATA_CACHE ='));
   assert.ok(sw.includes("k.includes('-data-')"));
