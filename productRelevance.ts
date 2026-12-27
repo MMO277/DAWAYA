@@ -65,7 +65,7 @@ export const PROFILE_RELEVANCE: Record<string, ProfileRelevance> = {
   },
   colic: {
     categories: ['gastrointestinal'],
-    ingredients: ['hyoscine', 'drotaverine', 'mebeverine', 'simethicone', 'papaverine', 'charcoal', 'trimebutine'],
+    ingredients: ['hyoscine', 'drotaverine', 'mebeverine', 'tiemonium', 'alverine', 'simethicone', 'dimethicone', 'silicon dioxide', 'papaverine', 'charcoal', 'trimebutine'],
   },
   cough: {
     categories: ['respiratory_cold_allergy'],

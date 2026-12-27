@@ -114,9 +114,9 @@ const SYMPTOM_PROFILES: SymptomProfile[] = [
  titleAr: 'مغص وتقلصات البطن',
  explanationAr: 'تقلصات البطن والمغص قد تنتج عن القولون العصبي أو غازات أو تقلص عضلات الأمعاء.',
  redFlagAr: 'راجع الطوارئ فوراً إذا كان الألم شديداً في أسفل يمين البطن أو مصحوباً بقيء مستمر أو حرارة.',
- pattern: /(مغص|تقلصات|بطني بتوجع|قولون|انتفاخ|غازات|colic|stomach pain|cramp)/i,
- preferredKeywords: ['Visceralgine', 'Buscopan', 'Spasmofree', 'Colona'],
- firstLineHintAr: 'فيسيرالجين وسبازموفري من الأشهر لتهدئة التقلصات بسرعة، وكولونا شائع لحالات القولون العصبي.',
+ pattern: /(مغص|تقلصات|بطني بتوجع|بطني وجعاني|وجع[^.؟?]{0,20}بطن|ألم[^.؟?]{0,20}بطن|الم[^.؟?]{0,20}بطن|قولون|انتفاخ|غازات|colic|stomach pain|abdominal pain|bloating|cramp)/i,
+ preferredKeywords: ['Spasmofree', 'Flatidyl', 'Duspatalin', 'Disflatyl'],
+ firstLineHintAr: 'سبازموفري ودوسباتالين لتهدئة التقلصات، وفلاتيديل أو ديسفلاتيل للانتفاخ والغازات. أدوية البرد والحساسية والجيوب الأنفية مش علاج لوجع البطن أو الانتفاخ.',
  },
  {
  id: 'cough',
@@ -499,17 +499,19 @@ export function tryAnswerLocallyWithMemory(
  gateBlocks.push('متديلهوش أي دوا دلوقتي قبل ما حد يشوفه.');
  gateBlocks.push('ولو التشنج وقف، لسه لازم طبيب يشوفه النهاردة.');
  }
- if (meds.length > 0) {
+ // A matched symptom is always answered here, even when no medicine survives the
+ // safety/relevance filters: falling through would let the general model name a
+ // medicine of its own (the الليرست-for-bloating failure). Memory likewise holds
+ // only the medicines actually offered, never the pre-filter keyword picks.
  return {
  handled: true,
  updatedMemory: {
  lastSymptomTitleAr: prof.titleAr,
- lastRecommendedMeds: meds,
- lastSingleMed: meds[0],
+ lastRecommendedMeds: safeMeds,
+ lastSingleMed: safeMeds[0] || null,
  },
  replyText: gateBlocks.join('\n\n'),
  };
- }
  }
  }
 

@@ -523,7 +523,15 @@ export default function Assistant() {
     }
 
     // 0b) 100% Free Local Clinical Symptom Triage, Drug DB & In-Chat Memory (0 AI cost, 0 Firestore)
-    const inChatLocalReply = tryAnswerLocallyWithMemory(text, localDbMeds, chatMemoryRef.current);
+    // The catalogue must be loaded before the local engine runs: with an empty index it
+    // cannot answer, and a symptom question then reaches the general model, which once
+    // suggested a cold/sinus medicine (الليرست) for stomach pain and bloating.
+    const localMeds = localDbMeds.length > 0
+      ? localDbMeds
+      : /(وجع|ألم|الم|مغص|انتفاخ|غازات|صداع|كح|برد|رشح|حساسي|حموض|سخوني|حرار|دواء|دوا|pain|fever|cold|cough)/i.test(text)
+        ? await ensureDawayaDatabaseLoaded().catch(() => localDbMeds)
+        : localDbMeds;
+    const inChatLocalReply = tryAnswerLocallyWithMemory(text, localMeds, chatMemoryRef.current);
     if (inChatLocalReply.handled) {
       chatMemoryRef.current = inChatLocalReply.updatedMemory;
       setMsgs((m) => [...m, { id: `msg-${Date.now()}-local`, who: 'bot', text: inChatLocalReply.replyText, date, isAi: true }]);
@@ -594,11 +602,27 @@ export default function Assistant() {
       let dbDrugContext = '';
       const words = text.split(/[\s،,.؟?+\-/]+/).filter((w) => w.length >= 3);
       const matchedDbItems = [];
+      // Only a medicine the user actually named may enter the prompt context. A fuzzy
+      // per-word hit used to inject an unrelated product, which the model then echoed
+      // back as a suggestion for the symptom.
+      const namedInQuestion = (h: { a?: string; n?: string } | null) => {
+        if (!h) return false;
+        const ar = String(h.a || '').trim();
+        const en = String(h.n || '').trim();
+        const arFirst = ar.split(/\s+/)[0] || '';
+        const enFirst = (en.split(/[\s-]+/)[0] || '').toLowerCase();
+        return Boolean(
+          (ar && text.includes(ar)) ||
+          (arFirst.length >= 4 && text.includes(arFirst)) ||
+          (en && text.toLowerCase().includes(en.toLowerCase())) ||
+          (enFirst.length >= 4 && text.toLowerCase().includes(enFirst))
+        );
+      };
       const fullHit = findDawayaIndexItemSync(text);
-      if (fullHit) matchedDbItems.push(fullHit);
+      if (namedInQuestion(fullHit)) matchedDbItems.push(fullHit);
       for (const w of words) {
         const h = findDawayaIndexItemSync(w);
-        if (h && !matchedDbItems.some((x) => x.i === h.i)) {
+        if (h && namedInQuestion(h) && !matchedDbItems.some((x) => x.i === h.i)) {
           matchedDbItems.push(h);
           if (matchedDbItems.length >= 4) break;
         }
