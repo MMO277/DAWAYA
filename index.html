@@ -31,10 +31,16 @@
 
     <meta name="theme-color" content="#FBF3E9" />
     <script>
-      // Paint the splash in the theme the user actually chose (default
-      // light) before first paint, so opening never flashes the other mode.
+      // Paint in the chosen theme before first paint. New users follow
+      // the device (system), like the big apps; saved choices win.
       try {
-        var dwDark = !!localStorage.getItem('theme_user_set') && localStorage.getItem('theme') === 'dark';
+        var dwPref = localStorage.getItem('theme_preference');
+        if (dwPref !== 'light' && dwPref !== 'dark' && dwPref !== 'system') {
+          dwPref = localStorage.getItem('theme_user_set')
+            ? (localStorage.getItem('theme') === 'dark' ? 'dark' : 'light')
+            : 'system';
+        }
+        var dwDark = dwPref === 'dark' || (dwPref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.setAttribute('data-theme', dwDark ? 'dark' : 'light');
         var dwMeta = document.querySelector('meta[name="theme-color"]');
         if (dwMeta) dwMeta.setAttribute('content', dwDark ? '#1D120C' : '#FBF3E9');
