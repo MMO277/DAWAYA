@@ -163,6 +163,7 @@ test('endpoint: fail-closed secret, purges due docs via one commit, counts only'
     name: 'projects/dawaya-staging-962ea/databases/(default)/documents/commerceOrders/o1',
     updateTime: '2026-12-25T00:00:00Z',
     fields: {
+      patientUid: { stringValue: 'pat1' }, pharmacyId: { stringValue: 'ph1' },
       chatExpiresAt: enc(realNow - H), updatedAt: enc(realNow - 25 * H),
       chat: { arrayValue: { values: [{ mapValue: { fields: {
         sender: { stringValue: 'patient' }, text: { stringValue: 'secret-text' },
@@ -207,6 +208,7 @@ test('endpoint: fail-closed secret, purges due docs via one commit, counts only'
         : col === 'commerceOrderPaymentProofs' && field === 'expiresAt' ? proofDoc : null;
       return Response.json(doc ? [{ document: doc }] : []);
     }
+    if (u.includes('/documents/commerceOrderChats/')) return new Response('{}', { status: 404 });
     if (u.endsWith(':commit')) { commitBody = JSON.parse(opts.body); return Response.json({}); }
     throw new Error(`unexpected fetch ${u}`);
   };
@@ -219,9 +221,10 @@ test('endpoint: fail-closed secret, purges due docs via one commit, counts only'
     const out = await resp.json();
     assert.deepEqual(
       { o: out.purgedOrderChats, r: out.purgedRxThreads, m: out.purgedMessages, i: out.purgedImages },
-      { o: 1, r: 1, m: 2, i: 1 },
+      { o: 0, r: 1, m: 2, i: 1 },
     );
     assert.equal(out.purgedPaymentProofImages, 1);
+    assert.equal(out.migratedOrderChats, 1);
     assert.equal(JSON.stringify(out).includes('secret-text'), false);
     assert.equal(JSON.stringify(out).includes('PROOFSECRET'), false);
     assert.equal(commitBody.writes.length, 3);

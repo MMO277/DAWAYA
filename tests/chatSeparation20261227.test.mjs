@@ -176,7 +176,7 @@ test('rules: chat doc is patient + assigned pharmacy only; order doc rejects cha
   const patientUpdate = rules.slice(
     rules.indexOf('function patientOrderUpdate()'),
     rules.indexOf('function pharmacyOrderUpdate()'));
-  assert.equal(patientUpdate.includes("'chat'"), false);
+  assert.equal(patientUpdate.replace(/\/\/[^\n]*/g, '').includes("'chat'"), false);
   const pharmacyUpdate = rules.slice(
     rules.indexOf('function pharmacyOrderUpdate()'),
     rules.indexOf('function courierOrderUpdate()'));
