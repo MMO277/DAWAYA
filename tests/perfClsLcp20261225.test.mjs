@@ -53,8 +53,8 @@ test('splash hides when the route is ready, with a hard cap, look unchanged', ()
   assert.ok(main.includes('setTimeout(releaseSplash, isCapacitorNative ? 12000 : 3000)'), 'hard cap reveals skeleton/error');
   assert.ok(main.includes('if (!ssrMedicineArticle'), 'SSR medicine keeps its article hold');
   const html = read('index.html');
-  assert.ok(html.includes('.dw-init-splash{position:fixed;inset:0;z-index:99999;background:#3A2113'),
-    'splash visual untouched');
+  assert.ok(html.includes('.dw-init-splash{position:fixed;inset:0;z-index:99999;background:var(--dw-splash-bg)'),
+    'splash sandy light/dark, layout untouched');
 });
 
 test('scrollbar space is reserved before and after CSS loads', () => {
@@ -64,6 +64,6 @@ test('scrollbar space is reserved before and after CSS loads', () => {
 
 test('SW shell bumped so unhashed boot scripts refresh; data cache kept', () => {
   const sw = read('public/sw.js');
-  assert.ok(sw.includes("static-v80") && sw.includes("shell-v80"));
+  assert.ok(sw.includes("static-v81") && sw.includes("shell-v81"));
   assert.ok(!sw.includes('DATA_CACHE ='), 'no uncompressed data cache since v78');
 });
