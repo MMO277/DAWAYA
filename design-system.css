@@ -554,6 +554,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--ds-brand); outli
 .ds-prose-h { margin: var(--ds-s1) 0 0; font-size: var(--ds-t-h2); font-weight: 600; color: var(--ds-ink); line-height: 1.5; }
 .ds-prose-p { margin: 0; }
 .ds-prose strong { color: var(--ds-ink); font-weight: 600; }
+/* A catalogue medicine named in an assistant reply: tap opens its page. */
+.ds-medlink { color: var(--ds-link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .ds-ol { margin: 0; padding-inline-start: 1.15rem; display: grid; gap: 6px; }
 .ds-ol li { line-height: 1.75; }
 
