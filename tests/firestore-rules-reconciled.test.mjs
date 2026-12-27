@@ -271,9 +271,13 @@ await testEnv.withSecurityRulesDisabled(async (ctx) => {
     ['family_link_invites/87654321', { code: '87654321', patientUid: 'patient-a',
       patientName: 'Patient A', patientEmail: '', allowRemoteEdit: false,
       expiresAtMs: Date.now() - 1000 }],
-    ['commerceOrders/o-chat', order({ status: 'ready', deducted: true, chat: [
+    ['commerceOrders/o-chat', order({ status: 'ready', deducted: true, courierUid: 'courier-x' })],
+    ['commerceOrders/o-legacy-chat', order({ status: 'pending' })],
+    ['commerceOrderChats/o-chat', { orderId: 'o-chat', patientUid: 'patient-a',
+      pharmacyId: 'pharm-a', createdAt: 1, updatedAt: 2,
+      chatExpiresAt: Date.now() + 3600e3, messages: [
       { id: 'm1', sender: 'patient', text: 'hi', time: 'now', sentAt: 1 },
-      { id: 'm2', sender: 'pharmacist', text: 'hello', time: 'now', sentAt: 2 }] })],
+      { id: 'm2', sender: 'pharmacist', text: 'hello', time: 'now', sentAt: 2 }] }],
     ['commerceRxThreads/rx-chat', { patientUid: 'patient-a', pharmacyId: 'pharm-a',
       status: 'quoted', quotedTotalEgp: 100, items: [], messages: [
       { sender: 'patient', text: 'rx please', time: 'now', sentAt: 1 }] }],
@@ -346,24 +350,57 @@ await no(setDoc(doc(as('admin-x', 'admin@example.com'), 'commerceStaffRoles/admi
   { email: 'admin@example.com', role: 'pharmacy_owner', pharmacyId: 'pharm-a' }));
 await ok(updateDoc(doc(admin, 'roles/patient-b'), { role: 'customer' })); // others still fine
 
-// 4. Chat/Rx append-only, sender-bound, no rewrite/delete/forge.
+// 4. Order chat separation (2026-12-27): messages live in
+// commerceOrderChats/{orderId}. The assigned courier reads the order
+// document but never the chat; owner/admin neither. Append-only,
+// sender-bound, no rewrite/delete/forge; no chat writes on the order.
 const chat = [
   { id: 'm1', sender: 'patient', text: 'hi', time: 'now', sentAt: 1 },
   { id: 'm2', sender: 'pharmacist', text: 'hello', time: 'now', sentAt: 2 }];
-await ok(updateDoc(doc(patientA, 'commerceOrders/o-chat'),
-  { chat: [...chat, { id: 'm3', sender: 'patient', text: 'thanks', time: 'now', sentAt: 3 }] }));
-await no(updateDoc(doc(patientA, 'commerceOrders/o-chat'), { chat: [] })); // delete
-await no(updateDoc(doc(patientA, 'commerceOrders/o-chat'),
-  { chat: [chat[0], { ...chat[1], text: 'forged' },
+await ok(getDoc(doc(patientA, 'commerceOrderChats/o-chat')));
+await ok(getDoc(doc(staffA, 'commerceOrderChats/o-chat')));
+await ok(getDoc(doc(courier, 'commerceOrders/o-chat'))); // delivery doc only
+await no(getDoc(doc(courier, 'commerceOrderChats/o-chat')));
+await no(getDocs(collection(courier, 'commerceOrderChats')));
+for (const db of [owner, admin, patientB, staffB, anon])
+  await no(getDoc(doc(db, 'commerceOrderChats/o-chat')));
+await no(updateDoc(doc(courier, 'commerceOrderChats/o-chat'),
+  { messages: [...chat, { id: 'm9', sender: 'patient', text: 'x', time: 'now', sentAt: 9 }] }));
+await no(deleteDoc(doc(patientA, 'commerceOrderChats/o-chat')));
+await ok(updateDoc(doc(patientA, 'commerceOrderChats/o-chat'),
+  { messages: [...chat, { id: 'm3', sender: 'patient', text: 'thanks', time: 'now', sentAt: 3 }] }));
+await no(updateDoc(doc(patientA, 'commerceOrderChats/o-chat'), { messages: [] })); // delete
+await no(updateDoc(doc(patientA, 'commerceOrderChats/o-chat'),
+  { messages: [chat[0], { ...chat[1], text: 'forged' },
            { id: 'm4', sender: 'patient', text: 'x', time: 'now', sentAt: 4 },
            { id: 'm5', sender: 'patient', text: 'y', time: 'now', sentAt: 5 }] })); // rewrite
-await no(updateDoc(doc(patientA, 'commerceOrders/o-chat'),
-  { chat: [...chat, { id: 'm3', sender: 'patient', text: 'thanks', time: 'now', sentAt: 3 },
+await no(updateDoc(doc(patientA, 'commerceOrderChats/o-chat'),
+  { messages: [...chat, { id: 'm3', sender: 'patient', text: 'thanks', time: 'now', sentAt: 3 },
            { id: 'm6', sender: 'pharmacist', text: 'fake pharmacist', time: 'now', sentAt: 6 }] }));
-await no(updateDoc(doc(staffA, 'commerceOrders/o-chat'),
-  { chat: [...chat, { id: 'm3', sender: 'patient', text: 'thanks', time: 'now', sentAt: 3 },
+await no(updateDoc(doc(staffA, 'commerceOrderChats/o-chat'),
+  { messages: [...chat, { id: 'm3', sender: 'patient', text: 'thanks', time: 'now', sentAt: 3 },
            { id: 'm7', sender: 'patient', text: 'fake patient', time: 'now', sentAt: 7 }] }));
+await no(updateDoc(doc(patientA, 'commerceOrderChats/o-chat'), { patientUid: 'patient-b' }));
+// Chat can never be written back onto the courier-readable order doc.
+await no(updateDoc(doc(patientA, 'commerceOrders/o-chat'),
+  { chat: [...chat, { id: 'm3', sender: 'patient', text: 'thanks', time: 'now', sentAt: 3 }] }));
+await no(updateDoc(doc(staffA, 'commerceOrders/o-chat'),
+  { chat: [...chat, { id: 'm8', sender: 'pharmacist', text: 'x', time: 'now', sentAt: 8 }] }));
 await no(updateDoc(doc(patientA, 'commerceOrders/o-chat'), { chatClearedAt: Date.now() }));
+// Legacy order without a chat doc: bound create with exactly one own
+// message works; forged history / wrong binding / courier create fail.
+const legacyChatDoc = (over = {}) => ({
+  orderId: 'o-legacy-chat', patientUid: 'patient-a', pharmacyId: 'pharm-a',
+  messages: [{ id: 'm1', sender: 'patient', text: 'hi', time: 'now', sentAt: Date.now() }],
+  chatExpiresAt: Date.now() + 3600e3, createdAt: Date.now(), updatedAt: Date.now(), ...over });
+await no(setDoc(doc(courier, 'commerceOrderChats/o-legacy-chat'), legacyChatDoc()));
+await no(setDoc(doc(patientB, 'commerceOrderChats/o-legacy-chat'), legacyChatDoc()));
+await no(setDoc(doc(patientA, 'commerceOrderChats/o-legacy-chat'),
+  legacyChatDoc({ pharmacyId: 'pharm-b' })));
+await no(setDoc(doc(patientA, 'commerceOrderChats/o-legacy-chat'),
+  legacyChatDoc({ messages: [
+    { id: 'm1', sender: 'pharmacist', text: 'forged', time: 'now', sentAt: Date.now() }] })));
+await ok(setDoc(doc(patientA, 'commerceOrderChats/o-legacy-chat'), legacyChatDoc()));
 const rxMsgs = [{ sender: 'patient', text: 'rx please', time: 'now', sentAt: 1 }];
 await ok(updateDoc(doc(patientA, 'commerceRxThreads/rx-chat'), { status: 'approved' }));
 await no(updateDoc(doc(patientA, 'commerceRxThreads/rx-chat'), { quotedTotalEgp: 1 }));

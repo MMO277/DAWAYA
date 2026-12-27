@@ -28,6 +28,10 @@
  * endpoint refuses dispensing until the pharmacy stamps a prescription
  * review. Fail-closed env allow-list, same as the other trusted endpoints.
  *
+ * The opening chat message is committed to commerceOrderChats/{orderId}
+ * in the SAME commit — never onto the order document, which the assigned
+ * courier reads whole (chat separation, 2026-12-27).
+ *
  * Fake-order policy (see _fakeOrderPolicy.js): the body may carry
  * contact {phone,address,gps?} (validated server-side, stored in
  * commerceOrderContacts in the SAME commit as the order — production
@@ -421,16 +425,24 @@ export function planOrderCreate({
     ...(input.prescriptionThreadId ? { prescriptionThreadId: input.prescriptionThreadId } : {}),
     ...(input.promoCode ? { promoCode: input.promoCode } : {}),
     createdAt: now, updatedAt: now,
-    chatExpiresAt: retentionExpiryFrom(now),
-    chat: [{
+  };
+  // Opening message in its own courier-blind document, committed
+  // atomically with the order (same pattern as commerceOrderContacts).
+  const chat = {
+    orderId,
+    patientUid: uid,
+    pharmacyId: input.pharmacyId,
+    messages: [{
       sender: 'patient',
       text: hasCustomItems
         ? `تم إرسال الطلب وفيه ${customItems.length} طلب خاص لسه من غير سعر. الصيدلية هتسعّرهم أو تعتذر عنهم، والإجمالي النهائي هيظهر للعميل يوافق عليه قبل الدفع. الإجمالي المؤقت لأصناف الكتالوج والتوصيل ${total} ج.م.`
         : `تم إرسال الطلب من العربة بإجمالي ${total} ج.م. سيظهر العنوان ورقم الموبايل تلقائيًا عند موافقة الصيدلية.`,
       time: 'الآن', sentAt: now,
     }],
+    chatExpiresAt: retentionExpiryFrom(now),
+    createdAt: now, updatedAt: now,
   };
-  return { order, discount, prescriptionReviewRequired };
+  return { order, chat, discount, prescriptionReviewRequired };
 }
 
 export function planRxCreate({ uid, input, commercePharmacy, partner, now, threadId }) {
@@ -791,7 +803,7 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
             'رقم الموبايل ده مرتبط بطلبات سابقة ما اتسلمتش، فالمسموح طلب واحد شغال في المرة لحد ما يخلص.');
       }
       const redemption = redemptionDoc ? decodeFields(redemptionDoc.fields) : null;
-      const { order } = planOrderCreate({
+      const { order, chat } = planOrderCreate({
         uid: claims.uid, input, now, orderId,
         commercePharmacy: pharmacy.commerce,
         partner: pharmacy.partner,
@@ -807,6 +819,15 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
       });
       const writes = [{
         update: { name: docName(`commerceOrders/${orderId}`), fields: encodeFields(order) },
+        currentDocument: { exists: false },
+      }, {
+        // Chat document in the same atomic commit: an order can never
+        // exist with its conversation on the courier-readable document,
+        // and a retry/conflict can never create a second chat.
+        update: {
+          name: docName(`commerceOrderChats/${orderId}`),
+          fields: encodeFields(chat),
+        },
         currentDocument: { exists: false },
       }];
       if (input.contact) writes.push({
@@ -888,7 +909,12 @@ export async function handleCreate(kind, context, fetchFn = fetch) {
             { id: orderId, pharmacyId: input.pharmacyId }, fetchFn);
         }).catch(() => {});
         return reply({
-          ok: true, order, contactSaved: Boolean(input.contact),
+          ok: true,
+          // Display shape only: stored order has no chat; the messages
+          // ride back so the patient's screen shows the opening line
+          // before the chat listener echoes it.
+          order: { ...order, chat: chat.messages, chatExpiresAt: chat.chatExpiresAt },
+          contactSaved: Boolean(input.contact),
           ...(gate.notice ? { trustNotice: gate.notice } : {}),
           ...(gate.prepayRequired ? { prepayRequired: true } : {}),
           message: gate.prepayRequired

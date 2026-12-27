@@ -48,6 +48,7 @@ export const SHARED_WITH_PHARMACY_COLLECTIONS = [
   'commerceOrders',
   'commerceRxThreads',
   'commerceOrderContacts',
+  'commerceOrderChats',
   'commerceInbox',
 ];
 

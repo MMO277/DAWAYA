@@ -16,6 +16,14 @@ import {
   splitInventoriesCost,
 } from './pharmacyCostPrivate';
 import { detectOrderStatusAlerts } from './dawayaNotifications';
+import {
+  ORDER_CHAT_COLLECTION,
+  ORDER_CHAT_FIELDS,
+  OrderChatDoc,
+  mergeOrderChatMessages,
+  newOrderChatMessages,
+  orderChatMessageKey,
+} from './orderChatDoc';
 import { buildRxQuoteApprovalPatch } from './rxChatPatient';
 import { useEffect, useState } from 'react';
 import {
@@ -480,7 +488,9 @@ export interface DawayaCommerceOrder {
   provisionalTotal?: number | null;
   availableSubtotal?: number;
   alternativeSubtotal?: number;
+  /** Mirrored in memory from commerceOrderChats/{id}; never stored on the order doc. */
   chatExpiresAt?: number;
+  /** Local view filter only; never synced. */
   chatClearedAt?: number;
   chatContentPurgedAt?: number;
   /** Server-set at creation when any line is Rx/controlled. */
@@ -493,6 +503,11 @@ export interface DawayaCommerceOrder {
   updatedAt?: number;
   /** Set when the order reaches a terminal status and leaves the working list. */
   archivedAt?: number;
+  /**
+   * In-memory only: overlaid by the store from commerceOrderChats/{id}
+   * (legacy order.chat is a read fallback until retention migrates it).
+   * orderDocPayload strips it, so it is never written to commerceOrders.
+   */
   chat: OrderChatMessage[];
 }
 
@@ -631,6 +646,12 @@ const COL_PHARMACY_COST = COL_PHARMACY_COST_PRIVATE;
 const COL_STAFF_ROLES = 'commerceStaffRoles';
 const COL_ORDERS = 'commerceOrders';
 const COL_ORDER_CONTACTS = 'commerceOrderContacts';
+// Patient–pharmacy order chat: its own document per order, readable only
+// by the patient + assigned pharmacy. Never on the order document, which
+// the assigned courier reads whole (2026-12-27 separation).
+const COL_ORDER_CHATS = ORDER_CHAT_COLLECTION;
+/** Order-chat content is deleted server-side 24h after the last message. */
+export const ORDER_CHAT_TTL_MS = 24 * 60 * 60 * 1000;
 const COL_RX = 'commerceRxThreads';
 const COL_PROMOS = 'commercePromos';
 const COL_INBOX = 'commerceInbox';
@@ -890,22 +911,23 @@ export function orderDocPayload(
   delete payload.savedAddress;
   delete payload.savedPhone;
   delete payload.savedGps;
+  // Chat never rides on the order document (the assigned courier reads
+  // it whole): messages live in commerceOrderChats/{orderId}, written by
+  // appendOrderChatMessages. Stripping at this single choke point means
+  // no screen can leak them back onto commerceOrders by accident, and
+  // the rules deny any client write that tries.
+  for (const f of ORDER_CHAT_FIELDS) delete payload[f];
   if (opts.forCreate) {
     // A client-created order is born pending with only the patient's own
     // choices (lines, money quote, payment method). Every server-owned
     // stamp is stripped here — the rules reject an order born with any
-    // of them, even a false/empty one — and chat starts empty (the first
-    // message rides the patient's bounded chat update right after).
+    // of them, even a false/empty one.
     for (const f of ORDER_SERVER_BORN_FIELDS) delete payload[f];
-    payload.chat = [];
     payload.returnNote = '';
   } else {
     // Payment state is server-owned after creation: a stale client must
     // never revert a confirmed receipt by re-writing the whole order.
     delete payload.payment;
-    // Chat history is append-only in rules; "clear" is a local view
-    // filter (chatClearedAt) and is never synced as a deletion.
-    delete payload.chatClearedAt;
   }
   payload.updatedAt = now;
   return cleanDoc(payload);
@@ -1403,6 +1425,54 @@ async function migrateLegacyCosts(pharmacyId: string): Promise<void> {
   }
 }
 
+/**
+ * Persist locally authored order-chat messages to
+ * commerceOrderChats/{orderId} — never to the order document.
+ * One transaction per message because the rules allow exactly one
+ * sender-bound append at a time; the transaction re-reads the chat
+ * document so a message from the other side landing in between is
+ * preserved, and an already-present message (retry/echo) is a no-op.
+ * A missing chat document (legacy pre-split order) is created bound to
+ * the order with exactly that one message, as the rules require.
+ */
+async function appendOrderChatMessages(
+  order: DawayaCommerceOrder,
+  messages: OrderChatMessage[],
+  now: number,
+): Promise<void> {
+  for (const message of messages) {
+    await runTransaction(db, async (tx: any) => {
+      const chatRef = doc(db, COL_ORDER_CHATS, order.id);
+      const snap = await tx.get(chatRef);
+      const chatExpiresAt = Math.max(
+        Number(order.chatExpiresAt) || 0,
+        now + ORDER_CHAT_TTL_MS,
+      );
+      if (!snap.exists()) {
+        tx.set(chatRef, cleanDoc({
+          orderId: order.id,
+          patientUid: order.patientUid || '',
+          pharmacyId: order.pharmacyId,
+          messages: [message],
+          chatExpiresAt,
+          createdAt: now,
+          updatedAt: now,
+        }));
+        return;
+      }
+      const existing = (snap.data() || {}) as OrderChatDoc;
+      const existingMessages = Array.isArray(existing.messages) ? existing.messages : [];
+      if (existingMessages.some((m) => orderChatMessageKey(m) === orderChatMessageKey(message)))
+        return;
+      tx.update(chatRef, cleanDoc({
+        messages: [...existingMessages, message],
+        chatExpiresAt: Math.max(Number(existing.chatExpiresAt) || 0, chatExpiresAt),
+        updatedAt: now,
+      }));
+    });
+  }
+}
+
 function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceState) {
   if (!configured || !db) return;
   const now = Date.now();
@@ -1561,18 +1631,35 @@ function syncDiffToFirestore(prev: DawayaCommerceState, next: DawayaCommerceStat
     });
   }
 
-  // 3. Orders (New order, Pharmacy approval + auto-reveal address, Courier pickup/delivered/return, Chat)
+  // 3. Orders (status/progress) + order chat (separate document).
+  // The order write is judged on the non-chat signature, so sending a
+  // message never rewrites commerceOrders; locally authored messages
+  // append to commerceOrderChats/{id} instead (courier-blind).
   if (prev.orders !== next.orders) {
+    const orderSyncSignature = (o: DawayaCommerceOrder) => {
+      const copy: Record<string, unknown> = { ...(o as unknown as Record<string, unknown>) };
+      for (const f of ORDER_CHAT_FIELDS) delete copy[f];
+      return docSignature(cleanDoc(copy));
+    };
     next.orders.forEach((ord) => {
       const prevOrd = prev.orders.find((x) => x.id === ord.id);
       // A brand-new local order was just created by the trusted endpoint
       // and inserted for display; writing it back directly is denied by
       // the rules and must never be attempted.
-      if (prevOrd && docSignature(cleanDoc(prevOrd)) !== docSignature(cleanDoc(ord))) {
-        void setDoc(doc(db, COL_ORDERS, ord.id), orderDocPayload(ord, now), { merge: true }).catch(
-          (e: unknown) => reportCommerceWriteFailure('order', ord.id, e)
-        );
-      }
+      if (!prevOrd) return;
+      const authored = newOrderChatMessages(prevOrd.chat, ord.chat) as OrderChatMessage[];
+      const orderChanged = orderSyncSignature(prevOrd) !== orderSyncSignature(ord);
+      if (!orderChanged && !authored.length) return;
+      void (async () => {
+        // Order first, chat second: a system message riding a status
+        // change (e.g. rejection reason) must never reach the patient
+        // if the status write itself was denied.
+        if (orderChanged)
+          await setDoc(doc(db, COL_ORDERS, ord.id), orderDocPayload(ord, now), { merge: true });
+        if (authored.length)
+          await appendOrderChatMessages(ord, authored, now);
+      })().catch((e: unknown) =>
+        reportCommerceWriteFailure(orderChanged ? 'order' : 'order-chat', ord.id, e));
     });
   }
 
@@ -2148,7 +2235,6 @@ export async function hydrateCommerceFlagsFromCloud(): Promise<void> {
   startCommerceRealtimeSync();
 }
 
-export const ORDER_CHAT_TTL_MS = 24 * 60 * 60 * 1000;
 const E2E_PREFIX = 'dw_e2e:v1:';
 
 function utf8ToBytes(str: string): Uint8Array {
@@ -2698,6 +2784,8 @@ export async function acceptPharmacyOrderTransactionally(args: {
       noop: Boolean(result.already),
       remoteStatus: result.status,
       orderPatch: {},
+      chatMessage: null,
+      chatExpiresAt: null,
       inventoryEntries: {},
       stockLedger: null,
       lostDemandEntries: [],
@@ -2747,6 +2835,8 @@ export async function acceptPharmacyOrderTransactionally(args: {
       const orderSnap = await tx.get(orderRef);
       const order = orderSnap.exists() ? { id: orderSnap.id, ...orderSnap.data() } : null;
       const pharmacyId = String((order as { pharmacyId?: unknown } | null)?.pharmacyId || args.pharmacyId || '');
+      const chatRef = doc(db, COL_ORDER_CHATS, args.orderId);
+      const chatSnap = await tx.get(chatRef);
       let privateData: Record<string, unknown> | null = null;
       let publicPharmacy: Record<string, unknown> | null = null;
       let privateRef: ReturnType<typeof doc> | null = null;
@@ -2801,6 +2891,33 @@ export async function acceptPharmacyOrderTransactionally(args: {
       if (nextPlan.noop) return nextPlan;
 
       (tx.update as any)(orderRef, cleanDoc(nextPlan.orderPatch));
+      // Acceptance message -> commerceOrderChats/{id} in the SAME
+      // transaction; the order document never carries chat (courier).
+      if (nextPlan.chatMessage) {
+        if (!chatSnap.exists()) {
+          tx.set(chatRef, cleanDoc({
+            orderId: args.orderId,
+            patientUid: String((order as { patientUid?: unknown } | null)?.patientUid || ''),
+            pharmacyId,
+            messages: [nextPlan.chatMessage],
+            chatExpiresAt: nextPlan.chatExpiresAt,
+            createdAt: now,
+            updatedAt: now,
+          }));
+        } else {
+          const existing = (chatSnap.data() || {}) as OrderChatDoc;
+          const existingMessages = Array.isArray(existing.messages) ? existing.messages : [];
+          if (!existingMessages.some(
+            (m) => orderChatMessageKey(m) === orderChatMessageKey(nextPlan.chatMessage as never))) {
+            tx.update(chatRef, cleanDoc({
+              messages: [...existingMessages, nextPlan.chatMessage],
+              chatExpiresAt: Math.max(
+                Number(existing.chatExpiresAt) || 0, Number(nextPlan.chatExpiresAt) || 0),
+              updatedAt: now,
+            }));
+          }
+        }
+      }
       const medIds = Object.keys(nextPlan.inventoryEntries);
       if (medIds.length || nextPlan.stockLedger) {
         if (!privateRef) {
@@ -2849,7 +2966,18 @@ export async function acceptPharmacyOrderTransactionally(args: {
     applyRemotePatch((prev) => ({
       ...prev,
       orders: prev.orders.map((o) =>
-        o.id === args.orderId ? ({ ...o, ...plan.orderPatch } as DawayaCommerceOrder) : o
+        o.id === args.orderId
+          ? ({
+              ...o,
+              ...plan.orderPatch,
+              chat: plan.chatMessage
+                ? mergeOrderChatMessages({
+                    local: [...(o.chat || []), plan.chatMessage as unknown as OrderChatMessage],
+                  }) as OrderChatMessage[]
+                : o.chat,
+              chatExpiresAt: plan.chatExpiresAt || o.chatExpiresAt,
+            } as DawayaCommerceOrder)
+          : o
       ),
       inventories:
         Object.keys(plan.inventoryEntries).length && pharmacyId
@@ -2932,11 +3060,13 @@ export function isValidEgyptianMobile(phone: string): boolean {
  * never go blank, and the window bound applies once the index exists.
  *
  * Privacy: owner/admin deliberately get NO whole-collection listener. The
- * order document carries the private chat and the Rx thread carries the
- * messages + prescription image; rules deny admin reads of both, and the
- * client must not even ask. An admin who is also a patient or is bound to
- * a pharmacy receives exactly those scoped listeners, nothing wider. A
- * platform-wide admin view needs a server-side redacted summary, not this.
+ * order chat (commerceOrderChats) and the Rx thread carry the private
+ * messages; rules deny admin reads of both, and the client must not even
+ * ask. A courier gets NO chat listener at all and any legacy chat still
+ * sitting on an order document is stripped before it reaches state. An
+ * admin who is also a patient or is bound to a pharmacy receives exactly
+ * those scoped listeners, nothing wider. A platform-wide admin view
+ * needs a server-side redacted summary, not this.
  */
 export function subscribeScopedCommerceOrdersAndRx(opts: {
   uid?: string | null;
@@ -2954,9 +3084,13 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
   type Scope = { field: 'patientUid' | 'pharmacyId' | 'courierUid'; value: string };
   const orderScopes: Scope[] = [{ field: 'patientUid', value: uid }];
   const rxScopes: Scope[] = [{ field: 'patientUid', value: uid }];
+  // Order chat scopes mirror Rx (patient + assigned pharmacy). A courier
+  // scope is deliberately absent: couriers never read the conversation.
+  const chatScopes: Scope[] = [{ field: 'patientUid', value: uid }];
   if (pharmacyId) {
     orderScopes.push({ field: 'pharmacyId', value: pharmacyId });
     rxScopes.push({ field: 'pharmacyId', value: pharmacyId });
+    chatScopes.push({ field: 'pharmacyId', value: pharmacyId });
   }
   // Courier: rules scope a courier to `courierUid` (the courier's own login),
   // while `courierId` is the pharmacy's internal record id.
@@ -2967,6 +3101,38 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
   // removal is decided by the union, never by one query's docChanges.
   const orderSets = new Map<string, Map<string, DawayaCommerceOrder>>();
   const rxSets = new Map<string, Map<string, RxQuoteThread>>();
+  const chatSets = new Map<string, Map<string, OrderChatDoc & { id: string }>>();
+
+  const chatDocByOrderId = () => {
+    const byOrderId = new Map<string, OrderChatDoc>();
+    for (const chatDoc of unionListenerDocs(chatSets.values()))
+      byOrderId.set(String(chatDoc.orderId || chatDoc.id), chatDoc);
+    return byOrderId;
+  };
+
+  // Overlay the chat document onto the in-memory order (screens keep
+  // reading order.chat). Legacy order.chat is a read fallback until the
+  // retention migration strips it; a courier session never sees either.
+  const withOrderChat = (
+    ord: DawayaCommerceOrder,
+    chatByOrderId: Map<string, OrderChatDoc>,
+    local?: DawayaCommerceOrder,
+  ): DawayaCommerceOrder => {
+    if (role === 'courier' && ord.patientUid !== uid)
+      return { ...ord, chat: [], chatExpiresAt: undefined };
+    const chatDoc = chatByOrderId.get(ord.id);
+    return {
+      ...ord,
+      chat: mergeOrderChatMessages({
+        chatDoc,
+        legacy: Array.isArray(ord.chat) ? ord.chat : [],
+        local: local?.chat,
+      }) as OrderChatMessage[],
+      chatExpiresAt: chatDoc?.chatExpiresAt ?? ord.chatExpiresAt,
+      chatContentPurgedAt: chatDoc?.chatContentPurgedAt ?? ord.chatContentPurgedAt,
+      chatClearedAt: local?.chatClearedAt ?? ord.chatClearedAt,
+    };
+  };
   let prevOrderIds = new Set<string>();
   let prevRxIds = new Set<string>();
 
@@ -2975,10 +3141,11 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
     const unionIds = new Set(union.map((o) => o.id));
     const departed = [...prevOrderIds].filter((id) => !unionIds.has(id));
     prevOrderIds = unionIds;
+    const chatByOrderId = chatDocByOrderId();
     applyRemotePatch((prev) => {
       const byId = new Map(prev.orders.map((o) => [o.id, o]));
       for (const id of departed) byId.delete(id);
-      for (const ord of union) byId.set(ord.id, ord);
+      for (const ord of union) byId.set(ord.id, withOrderChat(ord, chatByOrderId, byId.get(ord.id)));
       const merged = Array.from(byId.values()).sort(
         (a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0)
       );
@@ -3001,6 +3168,16 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
       );
       return { ...prev, rxThreads: merged };
     });
+  };
+
+  const publishChats = () => {
+    const chatByOrderId = chatDocByOrderId();
+    if (!chatByOrderId.size) return;
+    applyRemotePatch((prev) => ({
+      ...prev,
+      orders: prev.orders.map((ord) =>
+        chatByOrderId.has(ord.id) ? withOrderChat(ord, chatByOrderId, ord) : ord),
+    }));
   };
 
   const attach = <T extends { id: string }>(
@@ -3103,6 +3280,30 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
     );
   }
 
+  for (const scope of chatScopes) {
+    // Recent-window only: chat content is purged 24h after the last
+    // message, so an active-status listener would only re-read empty
+    // documents. Same bound + missing-index fallback as orders/Rx.
+    attach<OrderChatDoc & { id: string }>(
+      `order-chats:recent:${scope.field}:${scope.value}`,
+      query(
+        collection(db, COL_ORDER_CHATS),
+        where(scope.field, '==', scope.value),
+        where('updatedAt', '>=', cutoff),
+        orderBy('updatedAt', 'desc'),
+        limit(ORDER_RECENT_LISTENER_LIMIT)
+      ),
+      chatSets,
+      publishChats,
+      () =>
+        query(
+          collection(db, COL_ORDER_CHATS),
+          where(scope.field, '==', scope.value),
+          limit(ORDER_RECENT_LISTENER_LIMIT)
+        )
+    );
+  }
+
   return () => {
     disposed = true;
     unsubs.forEach((u) => {
@@ -3111,5 +3312,6 @@ export function subscribeScopedCommerceOrdersAndRx(opts: {
     unsubs.length = 0;
     orderSets.clear();
     rxSets.clear();
+    chatSets.clear();
   };
 }

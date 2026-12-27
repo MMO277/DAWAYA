@@ -219,17 +219,42 @@ export function isDeadTokenError(httpStatus, payload) {
  * Pure sweep planner: given one order doc, which pushes are due?
  * Audience is resolved by the caller (patient uid / pharmacy members).
  */
-export function planOrderSweep(order, now = Date.now(), windowMs = SWEEP_WINDOW_MS) {
+/**
+ * Chat push for one order, planned from the commerceOrderChats document
+ * (messages never live on the courier-readable order document any more;
+ * legacy order.chat is only a fallback for pre-migration orders).
+ * Copy is generic — message content never rides the push.
+ */
+export function planOrderChatSweep(chatDoc, now = Date.now(), windowMs = SWEEP_WINDOW_MS) {
+  const orderId = String(chatDoc?.orderId || chatDoc?.id || '');
+  const messages = Array.isArray(chatDoc?.messages) ? chatDoc.messages
+    : Array.isArray(chatDoc?.chat) ? chatDoc.chat : [];
+  const last = messages[messages.length - 1];
+  if (!orderId || !last || !Number(last.sentAt || 0)
+      || now - Number(last.sentAt) > windowMs) return [];
+  const toPatient = last.sender === 'pharmacist';
+  const c = toPatient ? CHAT_PUSH_COPY.toPatient : CHAT_PUSH_COPY.toPharmacy;
+  return [{
+    audience: toPatient ? 'patient' : 'pharmacy', kind: 'chat', orderId,
+    dedupeKey: chatDedupeKey(orderId, last),
+    title: c.title, body: c.body, path: '/orders',
+    tag: `dawaya-chat-${orderId}`,
+  }];
+}
+
+export function planOrderSweep(order, now = Date.now(), windowMs = SWEEP_WINDOW_MS, chatMessages = null) {
   const out = [];
   if (!isMap(order) || !order.id) return out;
   const updatedAt = Number(order.updatedAt || order.createdAt || 0);
-  if (!updatedAt || now - updatedAt > windowMs) return out;
+  // Status/new-order pushes need a fresh order; a chat push needs only a
+  // fresh message — sending chat no longer bumps the order document.
+  const orderFresh = Boolean(updatedAt) && now - updatedAt <= windowMs;
   // New order: a fresh pending order alerts the pharmacy (locked phone
   // included). Keyed on createdAt + a create-only dedupe stamp, so the
   // immediate create hook and this sweep never double-push, and a later
   // status change never re-announces it as new.
   const createdAt = Number(order.createdAt || 0);
-  if (order.status === 'pending' && createdAt && now - createdAt <= windowMs) {
+  if (orderFresh && order.status === 'pending' && createdAt && now - createdAt <= windowMs) {
     out.push({
       audience: 'pharmacy', kind: 'new-order', orderId: String(order.id),
       dedupeKey: newOrderDedupeKey(order.id),
@@ -238,7 +263,7 @@ export function planOrderSweep(order, now = Date.now(), windowMs = SWEEP_WINDOW_
     });
   }
   const copy = ORDER_PUSH_COPY[order.status];
-  if (copy) {
+  if (orderFresh && copy) {
     out.push({
       audience: 'patient', kind: 'order-status', orderId: String(order.id),
       dedupeKey: statusDedupeKey(order.id, order.status),
@@ -246,18 +271,8 @@ export function planOrderSweep(order, now = Date.now(), windowMs = SWEEP_WINDOW_
       tag: `dawaya-order-${order.id}`,
     });
   }
-  const chat = Array.isArray(order.chat) ? order.chat : [];
-  const last = chat[chat.length - 1];
-  if (last && Number(last.sentAt || 0) && now - Number(last.sentAt) <= windowMs) {
-    const toPatient = last.sender === 'pharmacist';
-    const c = toPatient ? CHAT_PUSH_COPY.toPatient : CHAT_PUSH_COPY.toPharmacy;
-    out.push({
-      audience: toPatient ? 'patient' : 'pharmacy', kind: 'chat', orderId: String(order.id),
-      dedupeKey: chatDedupeKey(order.id, last),
-      title: c.title, body: c.body, path: '/orders',
-      tag: `dawaya-chat-${order.id}`,
-    });
-  }
+  out.push(...planOrderChatSweep(
+    { orderId: String(order.id), messages: chatMessages ?? order.chat }, now, windowMs));
   return out;
 }
 
@@ -780,7 +795,12 @@ export async function handlePushNotify(context, fetchFn = fetch) {
     const order = { ...orderDoc.data, id: input.orderId };
     const side = await callerSide(fs, ctx.uid, order);
     if (!side) return reply({ ok: false, error: 'FORBIDDEN' }, 403, headers);
-    const plannedAll = planOrderSweep(order, now, CHAT_NOTIFY_WINDOW_MS);
+    // Chat lives in commerceOrderChats; legacy order.chat is fallback only.
+    const chatDoc = input.kind === 'chat'
+      ? await fs.get(`commerceOrderChats/${encodeURIComponent(input.orderId)}`).catch(() => null)
+      : null;
+    const plannedAll = planOrderSweep(order, now, CHAT_NOTIFY_WINDOW_MS,
+      chatDoc ? (Array.isArray(chatDoc.data?.messages) ? chatDoc.data.messages : []) : null);
     const planned = input.kind === 'order-status'
       // Only the pharmacy side can announce a status; copy comes from the
       // stored status, so a client cannot invent an "accepted" push.
@@ -831,9 +851,10 @@ export async function handlePushSweep(context, fetchFn = fetch) {
       orderBy: [{ field: { fieldPath: 'updatedAt' }, direction: 'DESCENDING' }],
       limit: 100,
     });
-    const [orders, threads] = await Promise.all([
+    const [orders, threads, chats] = await Promise.all([
       fs.runQuery(recentQuery('commerceOrders')),
       fs.runQuery(recentQuery('commerceRxThreads')),
+      fs.runQuery(recentQuery('commerceOrderChats')),
     ]);
     let sent = 0; let plannedCount = 0;
     for (const row of orders) {
@@ -842,13 +863,19 @@ export async function handlePushSweep(context, fetchFn = fetch) {
       plannedCount += planned.length;
       sent += await sendPlanned(env, fs, order, planned, fetchFn, now);
     }
+    for (const row of chats) {
+      const chatDoc = { ...row.data, orderId: String(row.data?.orderId || row.id) };
+      const planned = planOrderChatSweep(chatDoc, now);
+      plannedCount += planned.length;
+      sent += await sendPlanned(env, fs, chatDoc, planned, fetchFn, now);
+    }
     for (const row of threads) {
       const thread = { ...row.data, id: row.id };
       const planned = planRxSweep(thread, now);
       plannedCount += planned.length;
       sent += await sendPlanned(env, fs, thread, planned, fetchFn, now);
     }
-    return json({ ok: true, orders: orders.length, threads: threads.length, planned: plannedCount, sent }, 200);
+    return json({ ok: true, orders: orders.length, threads: threads.length, chats: chats.length, planned: plannedCount, sent }, 200);
   } catch (e) {
     const status = e?.status === 429 ? 429 : 503;
     return json({ ok: false, error: status === 429 ? 'RATE_LIMITED' : 'PUSH_UNAVAILABLE' }, status);

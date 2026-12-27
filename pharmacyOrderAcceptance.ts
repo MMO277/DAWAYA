@@ -86,8 +86,16 @@ export interface OrderAcceptancePlan {
   /** True when the cloud state already reflects acceptance: write nothing. */
   noop: boolean;
   remoteStatus: string;
-  /** Fields to write on commerceOrders/{id} (empty when noop). */
+  /** Fields to write on commerceOrders/{id} (empty when noop). Never chat. */
   orderPatch: Record<string, unknown>;
+  /**
+   * Patient-facing acceptance message to append to
+   * commerceOrderChats/{id} in the same transaction (null when noop).
+   * Chat never rides on the courier-readable order document.
+   */
+  chatMessage: Record<string, unknown> | null;
+  /** Retention stamp for the chat document (last message + TTL). */
+  chatExpiresAt: number | null;
   /** medId -> complete replacement entry (existing fields preserved). */
   inventoryEntries: Record<string, Record<string, unknown>>;
   /** Full replacement stockLedger for the private doc, or null if untouched. */
@@ -156,6 +164,8 @@ export function planPharmacyOrderAcceptance(args: {
       noop: true,
       remoteStatus: status,
       orderPatch: {},
+      chatMessage: null,
+      chatExpiresAt: null,
       inventoryEntries: {},
       stockLedger: null,
       lostDemandEntries: [],
@@ -445,19 +455,17 @@ export function planPharmacyOrderAcceptance(args: {
       ? { stockDeductionSkipped: deductionSkipped }
       : {}),
     locationRevealed: true,
-    chatExpiresAt: now + args.chatTtlMs,
-    chat: [
-      ...(Array.isArray(order.chat) ? order.chat : []),
-      {
-        id: `m-${now}`,
-        sender: 'pharmacist',
-        text: encodedReply,
-        encrypted: true,
-        sentAt: now,
-        time: 'الآن',
-      },
-    ],
     updatedAt: now,
+  };
+  // The acceptance message appends to commerceOrderChats/{id}, never to
+  // the order document the assigned courier reads whole.
+  const chatMessage = {
+    id: `m-${now}`,
+    sender: 'pharmacist',
+    text: encodedReply,
+    encrypted: true,
+    sentAt: now,
+    time: 'الآن',
   };
 
   const lostDemandEntries = unavailableItems.map((u, idx) => ({
@@ -482,6 +490,8 @@ export function planPharmacyOrderAcceptance(args: {
     noop: false,
     remoteStatus,
     orderPatch,
+    chatMessage,
+    chatExpiresAt: now + args.chatTtlMs,
     inventoryEntries,
     stockLedger,
     lostDemandEntries,
