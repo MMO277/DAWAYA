@@ -1,9 +1,9 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v82). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v83). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v82';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v82';
-// No DATA_CACHE since v77 (kept in v82): /data/*.json was stored uncompressed here
+const STATIC_CACHE = CACHE_PREFIX + 'static-v83';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v83';
+// No DATA_CACHE since v77 (kept in v83): /data/*.json was stored uncompressed here
 // (~100MB) on top of the compressed IndexedDB offline copy and the HTTP
 // cache, pushing the app past 200MB. The single medicine copy is the
 // IndexedDB one; online data is fetched (coalesced, edge-cached) and
@@ -65,7 +65,7 @@ function isCacheablePublicHtml(res) {
   return !cc.includes('no-store') && !cc.includes('private');
 }
 
-const PROTECTED_CACHE_URLS = ['/', '/offline', '/precache-meta.json', '/__dawaya-reloaded-for-v82'];
+const PROTECTED_CACHE_URLS = ['/', '/offline', '/precache-meta.json', '/__dawaya-reloaded-for-v83'];
 async function trimCache(cacheName, maxEntries) {
   try {
     const cache = await caches.open(cacheName);
@@ -301,7 +301,7 @@ self.addEventListener('activate', (event) => {
       // offline clients are left on their last-opened copy.
       try {
         const shellCache = await caches.open(SHELL_CACHE);
-        const guardUrl = './__dawaya-reloaded-for-v82';
+        const guardUrl = './__dawaya-reloaded-for-v83';
         if (verified && !(await shellCache.match(guardUrl))) {
           await shellCache.put(guardUrl, new Response('1'));
           const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
