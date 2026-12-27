@@ -31,11 +31,12 @@ test('net returning switches back to live without restart or re-login', () => {
   assert.match(workflow, /webView\.loadUrl\(LIVE_OTA_URL\)/);
 });
 
-test('SW v75: private routes offline serve the saved shell, private data never cached', () => {
-  assert.ok(sw.includes('static-v75') && sw.includes('shell-v75'));
-  // Medicine DB cache name is kept across the bump so the downloaded
-  // offline database survives the update.
-  assert.ok(sw.includes("DATA_CACHE = CACHE_PREFIX + 'data-v71'"));
+test('SW v76: private routes offline serve the saved shell, private data never cached', () => {
+  assert.ok(sw.includes('static-v76') && sw.includes('shell-v76'));
+  // No uncompressed data cache since v76 (single compressed IndexedDB
+  // copy); activate deletes the old ~100MB data cache.
+  assert.ok(!sw.includes('DATA_CACHE ='));
+  assert.ok(sw.includes("k.includes('-data-')"));
   assert.match(sw, /isPrivatePath\(url\.pathname\)/);
   // Navigation fallback chain ends at the cached shell (app renders with
   // the local session; live data waits), not a dead offline page first.

@@ -176,7 +176,7 @@ test('APK shell: FCM service, token bridge, boot re-arm, version bump', () => {
     'resources/google-services.json', 'getPushToken', 'requestPushToken',
     '__onAndroidPushToken', 'DawayaBootReceiver', 'BOOT_COMPLETED',
     'DawayaAlarmStore.remember', 'dawaya_orders', 'dawaya_path',
-    'versionCode 30306', 'v3.3.6',
+    'versionCode 30307', 'v3.3.7',
   ]) assert.ok(wf.includes(needle), needle);
   // Boot permission must be granted, not stripped.
   assert.ok(wf.includes('"android.permission.RECEIVE_BOOT_COMPLETED"'));

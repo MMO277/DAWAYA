@@ -1997,16 +1997,18 @@ jobs:
                       final WebView webView = this.bridge.getWebView();
                       // Never white: navy like the splash while loading/failing.
                       try { webView.setBackgroundColor(0xFF101E36); } catch (Throwable ignored) {}
-                      // Record the upgrade WITHOUT clearing caches: the
-                      // saved last-opened shell, medicine DB and login
-                      // session on dawaya.online are exactly what offline
-                      // must keep. (The 3.3.5 one-time purge already ran
-                      // for the old blank-page mode.)
+                      // One-time upgrade purge of the WebView HTTP cache
+                      // only: it held duplicated uncompressed medicine
+                      // data + images (app past 200MB). Cookies/login,
+                      // localStorage, IndexedDB (compressed medicine DB)
+                      // and service-worker caches (saved shell) are NOT
+                      // touched, so offline + session survive.
                       try {
                           android.content.SharedPreferences prefs =
                               getSharedPreferences("dawaya_apk", Context.MODE_PRIVATE);
-                          if (prefs.getInt("version_code", 0) != 30306) {
-                              prefs.edit().putInt("version_code", 30306).apply();
+                          if (prefs.getInt("version_code", 0) != 30307) {
+                              try { webView.clearCache(true); } catch (Throwable ignored) {}
+                              prefs.edit().putInt("version_code", 30307).apply();
                           }
                       } catch (Throwable ignored) {}
                       WebSettings settings = webView.getSettings();
@@ -2020,7 +2022,7 @@ jobs:
                       try {
                           String realUa = settings.getUserAgentString();
                           if (realUa != null && !realUa.contains("DawayaAndroid")) {
-                              settings.setUserAgentString(realUa + " DawayaAndroid/3.3.6");
+                              settings.setUserAgentString(realUa + " DawayaAndroid/3.3.7");
                           }
                       } catch (Throwable ignored) {}
                       settings.setGeolocationEnabled(true);
@@ -2039,7 +2041,7 @@ jobs:
                       cookieManager.setAcceptCookie(true);
                       cookieManager.setAcceptThirdPartyCookies(webView, true);
 
-                      // Single-origin offline (3.3.6): subclass Capacitor's
+                      // Single-origin offline (3.3.7): subclass Capacitor's
                       // own BridgeWebViewClient (replacing it loses bridge
                       // lifecycle + allowNavigation enforcement). The app
                       // always lives on https://dawaya.online: online the
@@ -2051,16 +2053,24 @@ jobs:
                       // only for a first install that never opened online.
                       final java.util.concurrent.atomic.AtomicBoolean fallbackGuard =
                           new java.util.concurrent.atomic.AtomicBoolean(false);
+                      // Once the live app has opened on this device, the
+                      // offline wall is NEVER shown again: a main-frame
+                      // failure reloads the live origin once with the
+                      // default cache mode so the service worker can
+                      // serve the last-opened saved shell + medicine
+                      // search. The bundled wall is only for a first
+                      // install that has never opened online.
                       final Runnable fallbackOffline = () -> {
                           if (!fallbackGuard.compareAndSet(false, true)) return;
                           liveFallbackDone = true;
                           try {
                               String cur = webView.getUrl();
-                              if (cur != null && cur.startsWith(SAME_ORIGIN_OFFLINE_URL)) return;
+                              if (cur != null && cur.startsWith(SAME_ORIGIN_OFFLINE_URL)
+                                      && !hasOpenedLiveOk()) return;
                               webView.stopLoading();
-                              webView.getSettings().setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
+                              webView.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT);
                               webView.loadUrl(hasOpenedLiveOk()
-                                  ? SAME_ORIGIN_OFFLINE_URL : FIRST_RUN_OFFLINE_URL);
+                                  ? LIVE_OTA_URL : FIRST_RUN_OFFLINE_URL);
                           } catch (Throwable ignored) {}
                       };
                       // Net returns while sitting on an offline fallback:
@@ -2082,7 +2092,8 @@ jobs:
                                                       String cur = webView.getUrl();
                                                       boolean onFallback = cur != null
                                                           && (cur.startsWith(FIRST_RUN_OFFLINE_URL)
-                                                              || cur.startsWith(SAME_ORIGIN_OFFLINE_URL));
+                                                              || cur.startsWith(SAME_ORIGIN_OFFLINE_URL)
+                                                              || liveFallbackDone);
                                                       if (onFallback) {
                                                           fallbackGuard.set(false);
                                                           liveFallbackDone = false;
@@ -2153,10 +2164,10 @@ jobs:
                                                       // not a failure: if there is no
                                                       // network, stay on this origin
                                                       // and let the worker/app render.
-                                                      if (!isDeviceOnline() && hasOpenedLiveOk()) return;
+                                                      if (!isDeviceOnline() && hasOpenedLiveOk() && liveReloadDone) return;
                                                       if (!liveReloadDone) {
                                                           liveReloadDone = true;
-                                                          view.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
+                                                          view.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT);
                                                           view.loadUrl(LIVE_OTA_URL);
                                                       } else {
                                                           fallbackOffline.run();
@@ -2211,9 +2222,7 @@ jobs:
                       // nothing renders within 12s and this device has
                       // never opened live successfully, use the bundled
                       // first-install shell instead of hanging blank.
-                      settings.setCacheMode(isDeviceOnline()
-                          ? WebSettings.LOAD_DEFAULT
-                          : WebSettings.LOAD_CACHE_ELSE_NETWORK);
+                      settings.setCacheMode(WebSettings.LOAD_DEFAULT);
                       String deepLink = pendingDeepLinkPath();
                       webView.loadUrl(deepLink != null ? LIVE_OTA_URL + "#" + deepLink : LIVE_OTA_URL);
                       webView.postDelayed(() -> {
@@ -2500,8 +2509,8 @@ jobs:
               # IMPORTANT: Replace "release {" inside buildTypes FIRST before inserting signingConfigs!
               g = g.replace("release {", "release {\n            signingConfig signingConfigs.release", 1)
               g = g.replace("buildTypes {", signing_block + "\n    buildTypes {", 1)
-          g = re.sub(r"versionCode\s+\d+", "versionCode 30306", g)
-          g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.3.6"', g)
+          g = re.sub(r"versionCode\s+\d+", "versionCode 30307", g)
+          g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.3.7"', g)
           with open(p, "w", encoding="utf-8") as f:
               f.write(g)
           PYGRADLE
@@ -2524,11 +2533,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view v3.3.6 --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload v3.3.6 DAWAYA.apk Antibiotic-Awareness.apk --repo "${{ github.repository }}" --clobber
-            gh release edit v3.3.6 --repo "${{ github.repository }}" --latest
+          if gh release view v3.3.7 --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload v3.3.7 DAWAYA.apk Antibiotic-Awareness.apk --repo "${{ github.repository }}" --clobber
+            gh release edit v3.3.7 --repo "${{ github.repository }}" --latest
           else
-            gh release create v3.3.6 DAWAYA.apk Antibiotic-Awareness.apk \
+            gh release create v3.3.7 DAWAYA.apk Antibiotic-Awareness.apk \
               --repo "${{ github.repository }}" \
               --target "${{ github.sha }}" \
               --title "تطبيق دوايا | DAWAYA الرسمي للأندرويد (Official Android APK)" \

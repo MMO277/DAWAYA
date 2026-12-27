@@ -37,10 +37,10 @@ test('native shell ships a real BiometricPrompt app lock', () => {
 });
 
 test('APK version and native level bumped for the biometric shell', () => {
-  assert.match(workflow, /versionCode 30306/);
-  assert.match(workflow, /versionName "3\.3\.6"/);
-  assert.match(workflow, /gh release (?:view|upload|edit|create) v3\.3\.6/);
-  assert.match(workflow, /DawayaAndroid\/3\.3\.6/);
+  assert.match(workflow, /versionCode 30307/);
+  assert.match(workflow, /versionName "3\.3\.7"/);
+  assert.match(workflow, /gh release (?:view|upload|edit|create) v3\.3\.7/);
+  assert.match(workflow, /DawayaAndroid\/3\.3\.7/);
   assert.match(workflow, /public int nativeLevel\(\) \{\s*return 3;/);
   assert.match(buildMarker, /REQUIRED_NATIVE_LEVEL = 3/);
 });

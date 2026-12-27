@@ -1,13 +1,15 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v75). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v76). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v75';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v75';
-const DATA_CACHE = CACHE_PREFIX + 'data-v71'; // name kept across shell bumps: holds the offline medicine DB
+const STATIC_CACHE = CACHE_PREFIX + 'static-v76';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v76';
+// No DATA_CACHE since v76: /data/*.json was stored uncompressed here
+// (~100MB) on top of the compressed IndexedDB offline copy and the HTTP
+// cache, pushing the app past 200MB. The single medicine copy is the
+// IndexedDB one; online data is fetched (coalesced, edge-cached) and
+// never persisted by this worker. Activate deletes the old data cache.
 const MEDIA_FONT_CACHE = CACHE_PREFIX + 'media-fonts-v72';
-const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, DATA_CACHE, MEDIA_FONT_CACHE]; // medicine images + old offline cache are deleted on activate
-
-const DATA_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours before background refresh of large /data/*.json
+const ACTIVE_CACHES = [STATIC_CACHE, SHELL_CACHE, MEDIA_FONT_CACHE];
 const NAV_TIMEOUT_MS = 2500; // Fast fallback to cached shell on slow 3G/4G networks
 const OFFLINE_URL = './offline';
 
@@ -57,13 +59,17 @@ function isCacheablePublicHtml(res) {
   return !cc.includes('no-store') && !cc.includes('private');
 }
 
+const PROTECTED_CACHE_URLS = ['/', '/offline', '/precache-meta.json'];
 async function trimCache(cacheName, maxEntries) {
   try {
     const cache = await caches.open(cacheName);
     const keys = await cache.keys();
+    const removable = keys.filter(
+      (k) => !PROTECTED_CACHE_URLS.some((u) => k.url.endsWith(u))
+    );
     if (keys.length > maxEntries) {
-      const excess = keys.length - maxEntries;
-      await Promise.all(keys.slice(0, excess).map((k) => cache.delete(k)));
+      const excess = Math.min(keys.length - maxEntries, removable.length);
+      await Promise.all(removable.slice(0, excess).map((k) => cache.delete(k)));
     }
   } catch {
     /* ignore quota errors */
@@ -94,18 +100,17 @@ async function revalidateShell() {
 }
 
 /**
- * A 404 for a hashed /assets/* chunk proves some cached HTML predates the
- * current deployment. Drop every cached HTML document (keeping the offline page)
- * so the next navigation must fetch the current shell instead of repeating
- * the dead reference. The 404 itself still reaches the page, where boot.js
- * performs the one-shot recovery reload.
+ * A 404 for a hashed /assets/* chunk proves some cached SSR HTML predates
+ * the current deployment. Drop the exact-URL SSR entries only — never the
+ * './' shell itself: deleting it left offline opens with nothing but the
+ * offline wall. The shell revalidates on the next online navigation.
  */
 async function invalidateCachedHtml() {
   try {
     const cache = await caches.open(SHELL_CACHE);
     const keys = await cache.keys();
     await Promise.all(keys
-      .filter((k) => !k.url.endsWith('/offline') && !k.url.endsWith('precache-meta.json'))
+      .filter((k) => !PROTECTED_CACHE_URLS.some((u) => k.url.endsWith(u)))
       .map((k) => cache.delete(k)));
   } catch { /* best effort */ }
 }
@@ -120,21 +125,15 @@ async function fetchWithTimeout(request, timeoutMs, init) {
   }
 }
 
-// ── Medicine dataset (/data/*.json) daily snapshot ─────────────────────────
-// Each cached dataset carries the moment it was stored. A fresh entry
-// (under DATA_TTL_MS) is served with no network at all; a stale entry is
-// served immediately and refreshed once in the background, so the catalogue
-// updates at most once a day per file per device instead of either never
-// (the old first-request-only check) or on every visit. Concurrent requests
-// for the same dataset — several tabs, or several components on one page —
-// share the one in-flight fetch.
-const DATA_CACHED_AT_HEADER = 'x-dawaya-cached-at';
+// ── Medicine dataset (/data/*.json): coalesced fetch, never persisted ────
+// Concurrent requests for the same dataset — several tabs, or several
+// components on one page — share the one in-flight fetch. Nothing is
+// stored here: the compressed IndexedDB copy is the single offline
+// medicine database (see offlineDatabase.ts), and online responses are
+// edge-cached + revalidated instead of duplicated on the device.
 const dataFetchInFlight = new Map();
 
 function dataFetchKey(req, url) {
-  // Cache matching below ignores the query string, so coalescing does too;
-  // the request cache mode stays in the key so an explicit reload/no-store
-  // never joins an ordinary load.
   return `${url.origin}${url.pathname}\n${req.cache || 'default'}`;
 }
 
@@ -149,40 +148,6 @@ function fetchDataOnce(req, url) {
   };
   shared.then(forget, forget);
   return shared.then((res) => res.clone());
-}
-
-function stampedDataResponse(res) {
-  const headers = new Headers(res.headers);
-  headers.set(DATA_CACHED_AT_HEADER, String(Date.now()));
-  headers.delete('content-length');
-  headers.delete('content-encoding');
-  return new Response(res.clone().body, { status: res.status, headers });
-}
-
-function dataEntrySavedAt(cached) {
-  const stamped = Number(cached.headers.get(DATA_CACHED_AT_HEADER) || 0);
-  if (stamped > 0) return stamped;
-  // Entries stored before stamping existed: fall back to the origin Date
-  // header when present; with neither, the entry counts as stale and the
-  // background refresh below stamps it.
-  const date = Date.parse(cached.headers.get('date') || '');
-  return Number.isFinite(date) && date > 0 ? date : null;
-}
-
-function isFreshDataEntry(cached) {
-  const savedAt = dataEntrySavedAt(cached);
-  if (!savedAt) return false;
-  const age = Date.now() - savedAt;
-  return age >= 0 && age < DATA_TTL_MS;
-}
-
-async function refreshDataEntry(cache, req, url) {
-  try {
-    const res = await fetchDataOnce(req, url);
-    if (res && res.status === 200 && res.type === 'basic') {
-      await cache.put(req, stampedDataResponse(res));
-    }
-  } catch { /* offline: the stale snapshot keeps serving */ }
 }
 
 const PRECACHE_META_URL = './precache-meta.json';
@@ -275,26 +240,47 @@ async function precacheLatestShellAndAssets() {
   } catch { /* shell precache above is the minimum offline guarantee */ }
 }
 
+async function shellIsVerified() {
+  try {
+    const cache = await caches.open(SHELL_CACHE);
+    return Boolean((await cache.match('./')) && (await cache.match(OFFLINE_URL)));
+  } catch {
+    return false;
+  }
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(precacheLatestShellAndAssets().then(() => self.skipWaiting()));
+  // Verify before taking over: if the new shell did not precache (closed
+  // quickly, redirect, network drop), install fails and the previous
+  // worker + its caches keep serving instead of being deleted on activate.
+  event.waitUntil(
+    precacheLatestShellAndAssets().then(async () => {
+      if (!(await shellIsVerified())) throw new Error('shell precache incomplete');
+      await self.skipWaiting();
+    })
+  );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter(
-              (k) =>
-                (k.startsWith(CACHE_PREFIX) || k.startsWith('aa-') || k.startsWith('dawaya-')) &&
-                !ACTIVE_CACHES.includes(k)
-            )
-            .map((k) => caches.delete(k))
-        )
-      )
-      .then(() => self.clients.claim())
+    (async () => {
+      const verified = await shellIsVerified();
+      const keys = await caches.keys();
+      await Promise.all(
+        keys
+          .filter((k) => {
+            if (ACTIVE_CACHES.includes(k)) return false;
+            // The ~100MB uncompressed data cache always goes (IndexedDB
+            // holds the single compressed copy).
+            if (k.includes('-data-')) return true;
+            if (!verified) return false; // keep old shell/static as fallback
+            return k.startsWith(CACHE_PREFIX) || k.startsWith('aa-') || k.startsWith('dawaya-');
+          })
+          .map((k) => caches.delete(k))
+      );
+      await trimCache(MEDIA_FONT_CACHE, 40);
+      await self.clients.claim();
+    })()
   );
 });
 
@@ -345,15 +331,19 @@ self.addEventListener('fetch', (event) => {
         const cached = await cache.match(req);
         if (cached) return cached;
         const res = await fetch(req);
-        if (res && res.status === 200 && res.type === 'basic') cache.put(req, res.clone());
+        if (res && res.status === 200 && res.type === 'basic') { await cache.put(req, res.clone()); await trimCache(MEDIA_FONT_CACHE, 40); }
         return res;
       })
     );
     return;
   }
 
-  // Medicine images are online-only: no persistent app cache on patient devices.
-  if (/\.(png|jpe?g|webp|gif|avif)$/i.test(url.pathname) && !url.pathname.includes('/brand/') && !url.pathname.includes('favicon') && !url.pathname.includes('apple-touch')) return;
+  // Medicine images are online-only: fetched no-store so neither this
+  // worker nor the HTTP cache persists them on patient devices.
+  if (/\.(png|jpe?g|webp|gif|avif)$/i.test(url.pathname) && !url.pathname.includes('/brand/') && !url.pathname.includes('favicon') && !url.pathname.includes('apple-touch') && !url.pathname.includes('pwa-')) {
+    event.respondWith(fetch(new Request(req, { cache: 'no-store' })));
+    return;
+  }
 
   if (url.origin !== self.location.origin) return;
   if (
@@ -380,9 +370,12 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       (async () => {
         const cache = await caches.open(SHELL_CACHE);
-        const cachedShell = await cache.match('./');
+        // Any cache, not just the current shell cache: after an update the
+        // last-opened shell may still live in the previous version's cache.
+        const cachedShell = (await cache.match('./')) || (await caches.match('./'));
         const exactCached = !privateRoute && isAppRoute && !isHome
-          ? await cache.match(req.url, { ignoreSearch: true })
+          ? (await cache.match(req.url, { ignoreSearch: true })) ||
+            (await caches.match(req.url, { ignoreSearch: true }))
           : null;
         if (exactCached || (isHome && cachedShell)) {
           event.waitUntil(
@@ -406,7 +399,7 @@ self.addEventListener('fetch', (event) => {
                     }
                   } else {
                     await cache.put(req.url, fresh.clone());
-                    await trimCache(SHELL_CACHE, 60);
+                    await trimCache(SHELL_CACHE, 30);
                   }
                 }
               } catch { /* offline/slow: cached page already served */ }
@@ -429,7 +422,7 @@ self.addEventListener('fetch', (event) => {
               // SSR deep link: store by exact URL (never as the shell) so a
               // repeat visit paints the real page, not the splash.
               await cache.put(req.url, fresh.clone());
-              await trimCache(SHELL_CACHE, 60);
+              await trimCache(SHELL_CACHE, 30);
               event.waitUntil(precacheLatestShellAndAssets());
             }
             // A redirected response cannot be returned for a navigation request.
@@ -465,6 +458,7 @@ self.addEventListener('fetch', (event) => {
         }
         return (
           (await cache.match('./')) ||
+          (await caches.match('./')) ||
           (await caches.match(OFFLINE_URL)) ||
           Response.error()
         );
@@ -484,7 +478,8 @@ self.addEventListener('fetch', (event) => {
         try {
           const res = await fetch(req);
           if (res && res.status === 200 && res.type === 'basic') {
-            cache.put(req, res.clone());
+            await cache.put(req, res.clone());
+            await trimCache(STATIC_CACHE, 120);
           } else if (res && res.status === 404 && url.pathname.includes('/assets/')) {
             event.waitUntil(invalidateCachedHtml());
           }
@@ -499,31 +494,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 5. Medicine datasets: cache-first daily snapshot. Offline DB is
-  // compressed in IndexedDB; this cache is the online copy, refreshed in
-  // the background at most once a day per dataset (see helpers above).
+  // 5. Medicine datasets: coalesced network fetch, never persisted by
+  // this worker (single compressed copy lives in IndexedDB; offline the
+  // app reads it via matchOfflineDatabase). A legacy entry from the old
+  // data cache may still answer offline until activate deletes that cache.
   if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
     event.respondWith(
-      caches.open(DATA_CACHE).then(async (cache) => {
-        const cached = await cache.match(req, { ignoreSearch: true });
-        if (cached) {
-          if (!isFreshDataEntry(cached)) {
-            event.waitUntil(refreshDataEntry(cache, req, url));
-          }
-          return cached;
-        }
+      (async () => {
         try {
-          const fresh = await fetchDataOnce(req, url);
-          if (fresh && fresh.status === 200 && fresh.type === 'basic') {
-            event.waitUntil(cache.put(req, stampedDataResponse(fresh)).catch(() => {}));
-          }
-          return fresh;
+          return await fetchDataOnce(req, url);
         } catch (err) {
-          const offline = await caches.match(req, { ignoreSearch: true });
-          if (offline) return offline;
+          const legacy = await caches.match(req, { ignoreSearch: true });
+          if (legacy) return legacy;
           throw err;
         }
-      })
+      })()
     );
     return;
   }
@@ -535,7 +520,7 @@ self.addEventListener('fetch', (event) => {
         const cached = await cache.match(req);
         if (cached) return cached;
         const res = await fetch(req);
-        if (res && res.status === 200 && res.type === 'basic') cache.put(req, res.clone());
+        if (res && res.status === 200 && res.type === 'basic') { await cache.put(req, res.clone()); await trimCache(MEDIA_FONT_CACHE, 40); }
         return res;
       })
     );
