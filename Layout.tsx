@@ -28,6 +28,7 @@ import { hasAuthSessionHint } from './firebaseConfig';
 import { UnslopIcon } from './UnslopIcons';
 import Disclaimer from './Disclaimer';
 import { useEmergencyLocation } from './emergencyLocation';
+import { useTheme } from './theme';
 
 const GlobalSpotlightModal = lazy(() =>
   import('./SmartPersonaAndSpotlight').then((m) => ({ default: m.GlobalSpotlightModal }))
@@ -114,46 +115,6 @@ function shouldTranslateString(s: string): boolean {
   // Skip pure URLs or codes
   if (/^(https?:\/\/|www\.|[0-9.\-/:+%]+$)/i.test(trimmed)) return false;
   return true;
-}
-
-function useDarkMode() {
-  const [dark, setDark] = useState<boolean>(() => {
-    try {
-      // Primary default is Light (الوضع النهاري)
-      const explicitChoice = localStorage.getItem('theme_user_set');
-      if (explicitChoice) {
-        return localStorage.getItem('theme') === 'dark';
-      }
-      return false;
-    } catch {
-      return false;
-    }
-  });
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', dark ? 'dark': 'light');
-    try {
-      localStorage.setItem('theme', dark ? 'dark': 'light');
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) {
-        meta.setAttribute('content', dark ? '#3A2113': '#FBF3E9');
-      }
-    } catch {
-      /* ignore */
-    }
-  }, [dark]);
-
-  return {
-    dark,
-    toggle: () => {
-      try {
-        localStorage.setItem('theme_user_set', 'true');
-      } catch {
-        /* ignore */
-      }
-      setDark((d) => !d);
-    },
-  };
 }
 
 interface NavItem {
@@ -407,7 +368,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const lastExitAttemptRef = useRef<number>(0);
   const [backExitToast, setBackExitToast] = useState<boolean>(false);
   const [globalAppToast, setGlobalAppToast] = useState<string>('');
-  const { dark, toggle } = useDarkMode();
+  const { dark, toggle } = useTheme();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerClosing, setDrawerClosing] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);

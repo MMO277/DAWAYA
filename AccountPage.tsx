@@ -52,7 +52,7 @@ const ROLE_LABELS_AR: Record<string, string> = {
 export default function AccountPage() {
  const { user, role, loading: authLoading, openLogoutModal, openAuthModal } = useAuth();
  const { lang, setLang } = useLang();
- const { dark, toggle } = useTheme();
+ const { preference, setPreference } = useTheme();
  const { state, updateState } = useDawayaCommerce();
  const isAr = lang === 'ar';
 
@@ -727,43 +727,31 @@ export default function AccountPage() {
  <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#5C3420'}}>
  {isAr ? 'المظهر': 'Appearance'}
  </span>
- <div style={{ display: 'flex', gap: '6px'}}>
+ <div style={{ display: 'flex', gap: '6px'}} role="group" aria-label={isAr ? 'المظهر' : 'Appearance'}>
+ {([
+ { value: 'light', ar: 'فاتح', en: 'Light' },
+ { value: 'dark', ar: 'داكن', en: 'Dark' },
+ { value: 'system', ar: 'حسب الجهاز', en: 'System' },
+ ] as const).map((option) => (
  <button
+ key={option.value}
  type="button"
- onClick={() => {
- if (!dark) toggle();
- }}
+ aria-pressed={preference === option.value}
+ onClick={() => setPreference(option.value)}
  style={{
- padding: '6px 14px',
+ padding: '6px 12px',
  borderRadius: '10px',
- border: dark ? 'none': '1px solid #F3C6A5',
- background: dark ? '#5C3420': '#FBF3E9',
- color: dark ? '#FFFFFF': '#5C3420',
+ border: preference === option.value ? 'none': '1px solid #F3C6A5',
+ background: preference === option.value ? '#5C3420': '#FBF3E9',
+ color: preference === option.value ? '#FFFFFF': '#5C3420',
  fontSize: '0.78rem',
  fontWeight: 800,
  cursor: 'pointer',
  }}
  >
- {isAr ? 'داكن': 'Dark'}
+ {isAr ? option.ar : option.en}
  </button>
- <button
- type="button"
- onClick={() => {
- if (dark) toggle();
- }}
- style={{
- padding: '6px 14px',
- borderRadius: '10px',
- border: !dark ? 'none': '1px solid #F3C6A5',
- background: !dark ? '#5C3420': '#FBF3E9',
- color: !dark ? '#FFFFFF': '#5C3420',
- fontSize: '0.78rem',
- fontWeight: 800,
- cursor: 'pointer',
- }}
- >
- {isAr ? 'فاتح': 'Light'}
- </button>
+ ))}
  </div>
  </div>
 
