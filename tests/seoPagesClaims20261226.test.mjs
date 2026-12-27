@@ -36,11 +36,11 @@ test('trailing slash 301s except /seo/*/, api and files', async () => {
   assert.equal(r.headers.get('location'), 'https://dawaya.online/about');
 });
 
-test('medicines-index og/twitter/JSON-LD aligned and app version matches APK 3.3.6', () => {
+test('medicines-index og/twitter/JSON-LD aligned and app version matches APK 3.3.7', () => {
   const html = fs.readFileSync(path.join(root, 'public/medicines-index.html'), 'utf8');
   for (const needle of ['og:url', 'og:image', 'twitter:card', 'twitter:title', 'twitter:image', '"@type":"CollectionPage"', 'دوايا | DAWAYA']) {
     assert.ok(html.includes(needle), needle);
   }
   const vite = fs.readFileSync(path.join(root, 'vite.config.ts'), 'utf8');
-  assert.ok(vite.includes("APP_VERSION = '3.3.6'"));
+  assert.ok(vite.includes("APP_VERSION = '3.3.7'"));
 });

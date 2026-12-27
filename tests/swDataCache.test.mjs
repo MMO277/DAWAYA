@@ -3,9 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-// Loads public/sw.js with mocked SW globals and drives its fetch handler,
-// so the /data/*.json daily-snapshot + coalescing behaviour is tested as
-// behaviour, not as source text.
+// Loads public/sw.js with mocked SW globals and drives its handlers, so
+// the v76 behaviour is tested as behaviour, not as source text:
+// - /data/*.json is coalesced but never persisted (single compressed
+//   IndexedDB copy; the old ~100MB data cache is deleted on activate),
+// - offline navigation serves the last-opened shell from ANY cache,
+// - an asset 404 never deletes the shell,
+// - medicine images are fetched no-store (online-only).
 function loadServiceWorker(fetchImpl) {
   const handlers = {};
   const stores = new Map();
@@ -41,6 +45,7 @@ function loadServiceWorker(fetchImpl) {
     Headers,
     Response,
     Request,
+    AbortController,
     setTimeout,
     clearTimeout,
     fetch: fetchImpl,
@@ -66,37 +71,40 @@ function loadServiceWorker(fetchImpl) {
   vm.createContext(sandbox);
   vm.runInContext(readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8'), sandbox);
 
-  const dataCache = () => cacheFor('dawaya-speed-cache-data-v71');
-
-  async function fetchData(path) {
+  async function dispatchFetch(request) {
     const waits = [];
     let responded;
     handlers.fetch({
-      request: {
-        method: 'GET',
-        url: `https://dawaya.online${path}`,
-        mode: 'cors',
-        cache: 'default',
-      },
+      request,
       respondWith: (p) => { responded = Promise.resolve(p); },
       waitUntil: (p) => { waits.push(Promise.resolve(p)); },
     });
-    const res = await responded;
-    await Promise.all(waits);
+    const res = responded ? await responded : undefined;
+    await Promise.allSettled(waits);
     return res;
   }
 
-  return { fetchData, dataCache };
+  const fetchData = (path) => dispatchFetch({
+    method: 'GET',
+    url: `https://dawaya.online${path}`,
+    mode: 'cors',
+    cache: 'default',
+  });
+
+  async function dispatchLifecycle(type) {
+    const waits = [];
+    handlers[type]({ waitUntil: (p) => { waits.push(Promise.resolve(p)); } });
+    await Promise.all(waits);
+  }
+
+  return { fetchData, dispatchFetch, dispatchLifecycle, cacheFor, stores };
 }
 
-function jsonResponse(body, headers = {}) {
-  const res = new Response(JSON.stringify(body), {
+function basicResponse(body, headers = {}) {
+  const res = new Response(typeof body === 'string' ? body : JSON.stringify(body), {
     status: 200,
     headers: { 'content-type': 'application/json', ...headers },
   });
-  // A same-origin browser response (and its clones) has type 'basic';
-  // Node's Response defaults to 'default' and clone() drops the override,
-  // so re-apply it on every clone.
   const markBasic = (r) => {
     Object.defineProperty(r, 'type', { value: 'basic' });
     const clone = r.clone.bind(r);
@@ -106,12 +114,12 @@ function jsonResponse(body, headers = {}) {
   return markBasic(res);
 }
 
-test('SW data: concurrent cache-miss GETs for one dataset share one fetch', async () => {
+test('SW data: concurrent GETs for one dataset share one fetch', async () => {
   let fetches = 0;
   const { fetchData } = loadServiceWorker(async () => {
     fetches += 1;
     await new Promise((r) => setTimeout(r, 10));
-    return jsonResponse({ n: fetches });
+    return basicResponse({ n: fetches });
   });
 
   const [a, b] = await Promise.all([
@@ -123,70 +131,103 @@ test('SW data: concurrent cache-miss GETs for one dataset share one fetch', asyn
   assert.deepEqual(await b.json(), { n: 1 });
 });
 
-test('SW data: fresh daily snapshot serves with no network', async () => {
+test('SW data: datasets are never persisted by the worker', async () => {
   let fetches = 0;
-  const { fetchData, dataCache } = loadServiceWorker(async () => {
+  const { fetchData, stores } = loadServiceWorker(async () => {
     fetches += 1;
-    return jsonResponse({ n: fetches });
+    return basicResponse({ n: fetches });
   });
 
-  const first = await fetchData('/data/dawaya_import_report.json');
-  assert.deepEqual(await first.json(), { n: 1 });
-  assert.equal(fetches, 1);
-
-  // The stored entry is stamped, so the next visit is cache-only.
-  const stored = [...dataCache()._store.values()][0];
-  assert.ok(Number(stored.headers.get('x-dawaya-cached-at')) > 0, 'entry stamped on store');
-
-  const second = await fetchData('/data/dawaya_import_report.json');
-  assert.deepEqual(await second.json(), { n: 1 });
-  assert.equal(fetches, 1, 'no refetch within the day');
+  await fetchData('/data/chunks/meds_chunk_1.json');
+  const second = await fetchData('/data/chunks/meds_chunk_1.json');
+  assert.equal(fetches, 2, 'no SW snapshot: online data refetches (edge/revalidate)');
+  assert.deepEqual(await second.json(), { n: 2 });
+  for (const [name, store] of stores) {
+    assert.equal(store.size, 0, `nothing stored in ${name}`);
+  }
 });
 
-test('SW data: stale snapshot serves immediately, refreshes once in background', async () => {
-  let fetches = 0;
-  const { fetchData, dataCache } = loadServiceWorker(async () => {
-    fetches += 1;
-    await new Promise((r) => setTimeout(r, 10));
-    return jsonResponse({ n: 'fresh' });
+test('SW data: legacy cached entry still answers offline until activate', async () => {
+  const { fetchData, cacheFor } = loadServiceWorker(async () => {
+    throw new Error('offline');
   });
-
-  const dayAgo = Date.now() - 25 * 60 * 60 * 1000;
-  await dataCache().put(
+  await cacheFor('dawaya-speed-cache-data-v71').put(
     { url: 'https://dawaya.online/data/chunks/meds_chunk_1.json' },
-    jsonResponse({ n: 'stale' }, { 'x-dawaya-cached-at': String(dayAgo) }),
+    basicResponse({ n: 'legacy' }),
   );
-
-  const [a, b] = await Promise.all([
-    fetchData('/data/chunks/meds_chunk_1.json'),
-    fetchData('/data/chunks/meds_chunk_1.json'),
-  ]);
-  assert.deepEqual(await a.json(), { n: 'stale' }, 'stale snapshot paints first');
-  assert.deepEqual(await b.json(), { n: 'stale' });
-  assert.equal(fetches, 1, 'concurrent stale hits share one background refresh');
-
-  const after = await fetchData('/data/chunks/meds_chunk_1.json');
-  assert.deepEqual(await after.json(), { n: 'fresh' }, 'refreshed snapshot now serves');
-  assert.equal(fetches, 1, 'and is fresh for the rest of the day');
+  const res = await fetchData('/data/chunks/meds_chunk_1.json');
+  assert.deepEqual(await res.json(), { n: 'legacy' });
 });
 
-test('SW data: legacy unstamped entry refreshes once and gets stamped', async () => {
-  let fetches = 0;
-  const { fetchData, dataCache } = loadServiceWorker(async () => {
-    fetches += 1;
-    return jsonResponse({ n: 'fresh' });
+test('SW activate: old data cache deleted, old shell kept until new verified', async () => {
+  const { dispatchLifecycle, cacheFor, stores } = loadServiceWorker(async () => {
+    throw new Error('offline');
   });
-
-  await dataCache().put(
-    { url: 'https://dawaya.online/data/dawaya_live_price_deltas.json' },
-    jsonResponse({ n: 'legacy' }),
+  await cacheFor('dawaya-speed-cache-data-v71').put(
+    { url: 'https://dawaya.online/data/chunks/meds_chunk_1.json' },
+    basicResponse({ n: 1 }),
   );
+  await cacheFor('dawaya-speed-cache-shell-v75').put(
+    { url: 'https://dawaya.online/' },
+    basicResponse('<html>shell</html>'),
+  );
+  // New shell cache exists but unverified (no './' + offline yet).
+  await cacheFor('dawaya-speed-cache-shell-v76').put(
+    { url: 'https://dawaya.online/manifest.webmanifest' },
+    basicResponse({}),
+  );
+  await dispatchLifecycle('activate');
+  assert.ok(!stores.has('dawaya-speed-cache-data-v71'), '~100MB data cache freed');
+  assert.ok(stores.has('dawaya-speed-cache-shell-v75'), 'old shell kept as fallback');
+});
 
-  const res = await fetchData('/data/dawaya_live_price_deltas.json');
-  assert.deepEqual(await res.json(), { n: 'legacy' });
-  assert.equal(fetches, 1, 'unstamped entry is treated as stale');
+test('SW navigation offline: shell from a previous cache version serves', async () => {
+  const { dispatchFetch, cacheFor } = loadServiceWorker(async () => {
+    throw new Error('offline');
+  });
+  await cacheFor('dawaya-speed-cache-shell-v75').put(
+    { url: 'https://dawaya.online/' },
+    basicResponse('<html>last-opened shell</html>', { 'content-type': 'text/html' }),
+  );
+  const res = await dispatchFetch({
+    method: 'GET',
+    url: 'https://dawaya.online/',
+    mode: 'navigate',
+    cache: 'default',
+  });
+  assert.equal(await res.text(), '<html>last-opened shell</html>');
+});
 
-  const after = await fetchData('/data/dawaya_live_price_deltas.json');
-  assert.deepEqual(await after.json(), { n: 'fresh' });
-  assert.equal(fetches, 1);
+test('SW asset 404: SSR entries dropped, shell kept', async () => {
+  const { dispatchFetch, cacheFor } = loadServiceWorker(async () => {
+    const res = new Response('not found', { status: 404 });
+    Object.defineProperty(res, 'type', { value: 'basic' });
+    return res;
+  });
+  const shell = cacheFor('dawaya-speed-cache-shell-v76');
+  await shell.put({ url: 'https://dawaya.online/' }, basicResponse('<html>shell</html>'));
+  await shell.put({ url: 'https://dawaya.online/offline' }, basicResponse('<html>offline</html>'));
+  await shell.put({ url: 'https://dawaya.online/medicine/eg-1' }, basicResponse('<html>ssr</html>'));
+  await dispatchFetch({
+    method: 'GET',
+    url: 'https://dawaya.online/assets/dead-chunk.js',
+    mode: 'cors',
+    cache: 'default',
+  });
+  const keys = new Set(shell._store.keys());
+  assert.ok(keys.has('https://dawaya.online/'), 'shell survives asset 404');
+  assert.ok(keys.has('https://dawaya.online/offline'), 'offline page survives');
+  assert.ok(!keys.has('https://dawaya.online/medicine/eg-1'), 'stale SSR dropped');
+});
+
+test('SW medicine images: fetched no-store, never persisted', async () => {
+  const seen = [];
+  const { dispatchFetch, stores } = loadServiceWorker(async (req) => {
+    seen.push(req.cache);
+    return basicResponse('img', { 'content-type': 'image/png' });
+  });
+  const res = await dispatchFetch(new Request('https://dawaya.online/medicines/eg-1.png'));
+  assert.equal(res.status, 200);
+  assert.deepEqual(seen, ['no-store']);
+  for (const store of stores.values()) assert.equal(store.size, 0);
 });

@@ -305,18 +305,18 @@ test('Section 20: Pharmacy ops suite plays live chime with pending alert banner 
 
 
 // Test 19 (Section 21): High-Performance Caching & Service Worker Optimization
-test('Section 21: Service Worker keeps medicine images online-only, uses 24h TTL for datasets, fast nav timeout, and clean _headers', () => {
+test('Section 21: Service Worker keeps medicine images online-only, no persisted datasets, fast nav timeout, and clean _headers', () => {
   const swTxt = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
   const headersTxt = fs.readFileSync(path.join(ROOT, 'public/_headers'), 'utf8');
   const indexTxt = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
-  assert.ok(!swTxt.includes('drug-imgs') && swTxt.includes('medicine images'), 'sw.js must keep medicine images online-only on the patient device');
-  assert.ok(swTxt.includes('DATA_TTL_MS') && swTxt.includes('NAV_TIMEOUT_MS'), 'sw.js must use 24h TTL for /data/*.json and fast navigation timeout');
+  assert.ok(!swTxt.includes('drug-imgs') && swTxt.includes('Medicine images are online-only') && swTxt.includes("cache: 'no-store'"), 'sw.js must keep medicine images online-only on the patient device');
+  assert.ok(!swTxt.includes('DATA_CACHE =') && swTxt.includes('NAV_TIMEOUT_MS'), 'sw.js must not persist /data/*.json (single IndexedDB copy) and keep fast navigation timeout');
   assert.ok(headersTxt.includes('/sw.js') && headersTxt.includes('no-cache, no-store, must-revalidate'), '_headers must prevent stale sw.js/app-version.json');
   assert.ok(!/https?:\/\/fonts\.googleapis\.com(?:[/:?#]|$)/.test(indexTxt) && indexTxt.includes('/fonts/ibm-plex-sans-arabic-400-arabic.woff2'), 'index.html must self-host the font, no Google Fonts');
-  // Intended cache policy: /data 1d + SWR 7d; public home/SSR browser
-  // max-age=0/must-revalidate with shared-edge s-maxage + SWR only.
-  assert.ok(headersTxt.includes('/data/*\n  Cache-Control: public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800'), '_headers /data must be 1d + SWR 7d');
+  // Intended cache policy: /data browser revalidation (no day-long device
+  // copy) with shared-edge s-maxage + SWR; home/SSR same browser policy.
+  assert.ok(headersTxt.includes('/data/*\n  Cache-Control: public, max-age=0, must-revalidate, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800'), '_headers /data must revalidate on device with edge s-maxage/SWR');
   assert.ok(headersTxt.includes('/\n  Cache-Control: public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'), '_headers / must keep browser revalidation with edge s-maxage/SWR');
   assert.ok(headersTxt.includes('/index.html\n  Cache-Control: public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400'), '_headers /index.html must keep browser revalidation with edge s-maxage/SWR');
   // Security headers on /* stay intact alongside the cache policy.

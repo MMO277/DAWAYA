@@ -22,22 +22,26 @@ test('single origin online and offline: server.url is dawaya.online everywhere',
 test('bundled copy is first-install emergency only, never the offline home', () => {
   assert.match(workflow, /FIRST_RUN_OFFLINE_URL = "https:\/\/localhost"/);
   assert.match(workflow, /SAME_ORIGIN_OFFLINE_URL = "https:\/\/dawaya\.online\/offline"/);
-  assert.match(workflow, /hasOpenedLiveOk\(\)\s*\n?\s*\? SAME_ORIGIN_OFFLINE_URL : FIRST_RUN_OFFLINE_URL/);
+  // Since 3.3.7 the same-origin offline wall is never shown after the
+  // live app opened once: failure reloads live for the SW saved shell.
+  assert.match(workflow, /hasOpenedLiveOk\(\)\s*\n?\s*\? LIVE_OTA_URL : FIRST_RUN_OFFLINE_URL/);
   assert.doesNotMatch(workflow, /LOCAL_OFFLINE_URL/);
   assert.doesNotMatch(workflow, /fallbackToBundled/);
 });
 
 test('live APK release version is bumped so phones accept the update', () => {
-  assert.match(workflow, /versionCode 30306/);
-  assert.match(workflow, /versionName "3\.3\.6"/);
-  assert.match(workflow, /gh release (?:view|upload|edit|create) v3\.3\.6/);
+  assert.match(workflow, /versionCode 30307/);
+  assert.match(workflow, /versionName "3\.3\.7"/);
+  assert.match(workflow, /gh release (?:view|upload|edit|create) v3\.3\.7/);
 });
 
-test('white page fix kept: subclass Bridge client, navy, no cache purge on upgrade', () => {
+test('white page fix kept: subclass Bridge client, navy, HTTP-cache-only purge', () => {
   assert.match(workflow, /new BridgeWebViewClient\(this\.bridge\)/);
   assert.match(workflow, /setBackgroundColor\(0xFF101E36\)/);
-  // Clearing caches on upgrade would destroy the saved last-opened shell.
-  assert.doesNotMatch(workflow, /clearCache\(true\)/);
+  // 3.3.7 purges only the WebView HTTP cache (duplicated data/images);
+  // SW caches, IndexedDB and login must never be cleared on upgrade.
+  assert.match(workflow, /webView\.clearCache\(true\)/);
+  assert.doesNotMatch(workflow, /deleteAllData|removeAllCookies/);
   assert.match(workflow, /watchdog blank live page/);
   assert.match(workflow, /onReceivedHttpError/);
   assert.match(workflow, /onReceivedSslError/);
