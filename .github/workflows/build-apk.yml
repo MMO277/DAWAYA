@@ -65,7 +65,19 @@ jobs:
             plugins: {
               LocalNotifications: {
                 smallIcon: 'ic_launcher',
-                iconColor: '#0B3C5D',
+                iconColor: '#A63D21',
+              },
+              SplashScreen: {
+                launchShowDuration: 1800,
+                launchAutoHide: true,
+                backgroundColor: '#FBF3E9',
+                androidSplashResourceName: 'splash',
+                androidScaleType: 'CENTER_CROP',
+                showSpinner: false,
+              },
+              StatusBar: {
+                style: 'LIGHT',
+                backgroundColor: '#FBF3E9',
               },
             },
           };
@@ -209,7 +221,7 @@ jobs:
               w, h = base_im.size
               sample_px = base_im.getpixel((w // 2, max(2, int(h * 0.04))))
               if sample_px[3] < 128:
-                  bg_rgb = (11, 60, 93)
+                  bg_rgb = (251, 243, 233)  # sandy cream, never navy
               else:
                   bg_rgb = (sample_px[0], sample_px[1], sample_px[2])
               bg_hex = "#{:02X}{:02X}{:02X}".format(*bg_rgb)
@@ -257,6 +269,32 @@ jobs:
                   fg_canvas.save(os.path.join(out_dir, "ic_launcher_foreground.png"), format="PNG")
 
               print("Successfully generated all Android mipmap launcher icons from website icon!")
+          PYEOF
+
+      - name: Sandy Splash Images (Cream Light / Warm Brown Night)
+        run: |
+          python3 - << 'PYEOF'
+          import os, glob
+          from PIL import Image
+          icon_src = "public/pwa-512.png" if os.path.exists("public/pwa-512.png") else "favicon-192.png"
+          logo = Image.open(icon_src).convert("RGBA")
+          def splash(bg):
+              canvas = Image.new("RGBA", (1080, 1920), (*bg, 255))
+              inner = logo.resize((420, 420), Image.Resampling.LANCZOS)
+              canvas.paste(inner, ((1080-420)//2, (1920-420)//2), inner)
+              return canvas
+          light = splash((251, 243, 233))   # #FBF3E9 cream
+          dark = splash((29, 18, 12))       # #1D120C warm dark brown
+          targets = glob.glob("android/app/src/main/res/drawable*/splash.png")
+          if not targets:
+              targets = ["android/app/src/main/res/drawable/splash.png"]
+          for t in targets:
+              os.makedirs(os.path.dirname(t), exist_ok=True)
+              light.save(t, format="PNG")
+              night_dir = os.path.dirname(t).replace("/drawable", "/drawable-night", 1)
+              os.makedirs(night_dir, exist_ok=True)
+              dark.save(os.path.join(night_dir, "splash.png"), format="PNG")
+          print("Sandy splash written for", len(targets), "densities + night variants")
           PYEOF
 
       - name: Configure Hybrid Smart Boot, Native Google Account Picker & Alarm Receiver
@@ -773,8 +811,8 @@ jobs:
               private static final String KEY_ENABLED = "enabled";
               private static final String KEY_UID = "uid";
               private static final long RELOCK_AFTER_MS = 30000L;
-              private static final int NAVY = 0xFF101E36;
-              private static final int ACCENT = 0xFF0A6B4E;
+              private static final int NAVY = 0xFF1D120C; // sandy warm dark
+              private static final int ACCENT = 0xFFA63D21; // terracotta
 
               // Process-wide: a cold start is always locked, a rotation or a brief
               // trip to another app (<30s in background) is not.
@@ -1995,8 +2033,15 @@ jobs:
                           return;
                       }
                       final WebView webView = this.bridge.getWebView();
-                      // Never white: navy like the splash while loading/failing.
-                      try { webView.setBackgroundColor(0xFF101E36); } catch (Throwable ignored) {}
+                      // Sandy splash colours while loading/failing: cream
+                      // in light mode, warm dark brown in night mode.
+                      try {
+                          int uiMode = getResources().getConfiguration().uiMode
+                              & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
+                          webView.setBackgroundColor(uiMode
+                              == android.content.res.Configuration.UI_MODE_NIGHT_YES
+                              ? 0xFF1D120C : 0xFFFBF3E9);
+                      } catch (Throwable ignored) {}
                       // One-time upgrade purge of the WebView HTTP cache
                       // only: it held duplicated uncompressed medicine
                       // data + images (app past 200MB). Cookies/login,
@@ -2006,9 +2051,9 @@ jobs:
                       try {
                           android.content.SharedPreferences prefs =
                               getSharedPreferences("dawaya_apk", Context.MODE_PRIVATE);
-                          if (prefs.getInt("version_code", 0) != 30307) {
+                          if (prefs.getInt("version_code", 0) != 30308) {
                               try { webView.clearCache(true); } catch (Throwable ignored) {}
-                              prefs.edit().putInt("version_code", 30307).apply();
+                              prefs.edit().putInt("version_code", 30308).apply();
                           }
                       } catch (Throwable ignored) {}
                       WebSettings settings = webView.getSettings();
@@ -2022,7 +2067,7 @@ jobs:
                       try {
                           String realUa = settings.getUserAgentString();
                           if (realUa != null && !realUa.contains("DawayaAndroid")) {
-                              settings.setUserAgentString(realUa + " DawayaAndroid/3.3.7");
+                              settings.setUserAgentString(realUa + " DawayaAndroid/3.3.8");
                           }
                       } catch (Throwable ignored) {}
                       settings.setGeolocationEnabled(true);
@@ -2041,7 +2086,7 @@ jobs:
                       cookieManager.setAcceptCookie(true);
                       cookieManager.setAcceptThirdPartyCookies(webView, true);
 
-                      // Single-origin offline (3.3.7): subclass Capacitor's
+                      // Single-origin offline (3.3.8): subclass Capacitor's
                       // own BridgeWebViewClient (replacing it loses bridge
                       // lifecycle + allowNavigation enforcement). The app
                       // always lives on https://dawaya.online: online the
@@ -2384,7 +2429,7 @@ jobs:
                                   TextView closeBtn = new TextView(MainActivity.this);
                                   closeBtn.setText("✕ إغلاق");
                                   closeBtn.setTextColor(Color.WHITE);
-                                  closeBtn.setBackgroundColor(Color.parseColor("#0B3C5D"));
+                                  closeBtn.setBackgroundColor(Color.parseColor("#A63D21"));
                                   closeBtn.setPadding(32, 16, 32, 16);
                                   closeBtn.setTextSize(14f);
                                   FrameLayout.LayoutParams closeParams = new FrameLayout.LayoutParams(
@@ -2509,8 +2554,8 @@ jobs:
               # IMPORTANT: Replace "release {" inside buildTypes FIRST before inserting signingConfigs!
               g = g.replace("release {", "release {\n            signingConfig signingConfigs.release", 1)
               g = g.replace("buildTypes {", signing_block + "\n    buildTypes {", 1)
-          g = re.sub(r"versionCode\s+\d+", "versionCode 30307", g)
-          g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.3.7"', g)
+          g = re.sub(r"versionCode\s+\d+", "versionCode 30308", g)
+          g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.3.8"', g)
           with open(p, "w", encoding="utf-8") as f:
               f.write(g)
           PYGRADLE
@@ -2528,16 +2573,18 @@ jobs:
           path: DAWAYA.apk
 
       - name: Publish APK to GitHub Releases
-        if: github.ref == 'refs/heads/main'
+        # Release only by manual dispatch after a real-phone open test;
+        # merging prepares the artifact but never sends a new APK untested.
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view v3.3.7 --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload v3.3.7 DAWAYA.apk Antibiotic-Awareness.apk --repo "${{ github.repository }}" --clobber
-            gh release edit v3.3.7 --repo "${{ github.repository }}" --latest
+          if gh release view v3.3.8 --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload v3.3.8 DAWAYA.apk Antibiotic-Awareness.apk --repo "${{ github.repository }}" --clobber
+            gh release edit v3.3.8 --repo "${{ github.repository }}" --latest
           else
-            gh release create v3.3.7 DAWAYA.apk Antibiotic-Awareness.apk \
+            gh release create v3.3.8 DAWAYA.apk Antibiotic-Awareness.apk \
               --repo "${{ github.repository }}" \
               --target "${{ github.sha }}" \
               --title "تطبيق دوايا | DAWAYA الرسمي للأندرويد (Official Android APK)" \
