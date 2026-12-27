@@ -9,7 +9,7 @@ import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { useLang } from './i18n';
 import { useTheme } from './theme';
 import { tryExecuteAssistantCommand } from './assistantCommandRouter';
-import { createEmptyChatMemory, tryAnswerLocallyWithMemory } from './localClinicalChatEngine';
+import { createEmptyChatMemory, recordSuggestedMedsInMemory, tryAnswerLocallyWithMemory } from './localClinicalChatEngine';
 import { scrubInternalLeak } from './internalDisclosure';
 import { useDawayaDrugDatabase } from './dawayaDrugDatabaseService';
 import { useAuth } from './authContext';
@@ -534,7 +534,7 @@ export default function Assistant() {
     const inChatLocalReply = tryAnswerLocallyWithMemory(text, localMeds, chatMemoryRef.current);
     if (inChatLocalReply.handled) {
       chatMemoryRef.current = inChatLocalReply.updatedMemory;
-      setMsgs((m) => [...m, { id: `msg-${Date.now()}-local`, who: 'bot', text: inChatLocalReply.replyText, date, isAi: true }]);
+      setMsgs((m) => [...m, { id: `msg-${Date.now()}-local`, who: 'bot', text: inChatLocalReply.replyText, date, isAi: true, ...(inChatLocalReply.links?.length ? { links: inChatLocalReply.links } : {}) }]);
       setLoading(false);
       return;
     }
@@ -699,6 +699,7 @@ export default function Assistant() {
       // Last check: a reply that still carries internal material (a prompt header, a field name,
       // a provider) becomes the same fixed line instead of reaching the bubble.
       const finalText = scrubInternalLeak(cleanReplyText || rawAiResponse);
+      chatMemoryRef.current = recordSuggestedMedsInMemory(chatMemoryRef.current, finalText, localDbMeds);
       const botMsg: EnhancedChatUiMessage = {
         id: `msg-${Date.now()}-ai`,
         who: 'bot',
@@ -726,6 +727,7 @@ export default function Assistant() {
     const colloquialFallback = contextualResult.handledFast
       ? contextualResult.replyText
       : dbFallbackText || buildOpenEgyptianOfflineFallback(text, lang);
+    chatMemoryRef.current = recordSuggestedMedsInMemory(chatMemoryRef.current, colloquialFallback, localDbMeds);
     const botMsg: EnhancedChatUiMessage = {
       id: `msg-${Date.now()}-fallback`,
       who: 'bot',

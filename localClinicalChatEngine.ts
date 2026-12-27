@@ -238,7 +238,78 @@ export interface LocalClinicalReply {
  handled: boolean;
  replyText: string;
  updatedMemory: InChatMemory;
+ links?: Array<{ to: string; label: { ar: string; en: string } }>;
 }
+
+function medicineLinks(meds: DawayaCompactIndexItem[]): LocalClinicalReply['links'] {
+ return meds.map((m) => ({
+ to: `/medicine/${m.i}`,
+ label: { ar: `صفحة ${m.a || m.n}`, en: `${m.n || m.a} page` },
+ }));
+}
+
+function normalizeForMatch(s: string): string {
+ return String(s || '')
+ .toLowerCase()
+ .replace(/[ً-ٰٟ]/g, '')
+ .replace(/[إأآ]/g, 'ا')
+ .replace(/ى/g, 'ي')
+ .replace(/ة/g, 'ه')
+ .replace(/\s+/g, ' ')
+ .trim();
+}
+
+const GENERIC_NAME_WORDS = new Set(['دواء', 'الدوا', 'medicine', 'tablet', 'capsule', 'syrup', 'cream']);
+
+/**
+ * Record medicines a reply actually suggested (local or general AI) into chat memory, matching
+ * only real catalogue names verbatim (Arabic or English brand), so a later «وديني صفحة الدوا
+ * اللي قلت عليه» resolves to those exact medicines instead of a fresh unrelated search.
+ * A reply with no recommendation language never overwrites memory (a warning mention is not
+ * a suggestion).
+ */
+export function recordSuggestedMedsInMemory(
+ memory: InChatMemory,
+ replyText: string,
+ allMeds: DawayaCompactIndexItem[]
+): InChatMemory {
+ const text = normalizeForMatch(replyText);
+ if (!text || !Array.isArray(allMeds) || allMeds.length === 0) return memory;
+ if (!/(اقترح|أنصح|انصح|ممكن تاخد|ممكن تاخدي|خيارات|يناسب|ينفع تاخد|جرّب|جرب|لو احتجت دوا|الأدوية دي|الادوية دي|دي الأدوية|دي الادوية|recommended|options)/.test(text)) {
+ return memory;
+ }
+ const hits: Array<{ med: DawayaCompactIndexItem; at: number; len: number }> = [];
+ for (const med of allMeds) {
+ for (const rawName of [med.a, med.n]) {
+ const name = normalizeForMatch(rawName || '');
+ if (name.length < 4 || GENERIC_NAME_WORDS.has(name)) continue;
+ let at = text.indexOf(name);
+ while (at >= 0) {
+ const before = at === 0 ? '' : text[at - 1];
+ const after = text[at + name.length] || '';
+ // Arabic conjunction و/ف attaches to the name («ودنتينوكس»): that still counts.
+ const conjunctionPrefix = /[وف]/.test(before) && !/[a-z0-9ء-ي]/.test(at < 2 ? '' : text[at - 2]);
+ if ((conjunctionPrefix || !/[a-z0-9ء-ي]/.test(before)) && !/[a-z0-9ء-ي]/.test(after)) break;
+ at = text.indexOf(name, at + 1);
+ }
+ if (at >= 0) hits.push({ med, at, len: name.length });
+ }
+ }
+ if (!hits.length) return memory;
+ hits.sort((x, y) => x.at - y.at || y.len - x.len);
+ const picked: DawayaCompactIndexItem[] = [];
+ const seen = new Set<string>();
+ for (const h of hits) {
+ if (seen.has(h.med.i)) continue;
+ seen.add(h.med.i);
+ picked.push(h.med);
+ if (picked.length >= 4) break;
+ }
+ return { ...memory, lastRecommendedMeds: picked, lastSingleMed: picked[0] };
+}
+
+const NAVIGATION_FOLLOW_UP =
+ /((وديني|ودينى|خدني|افتح|افتحلي|افتحي|هات|هاتلي|وريني|عايز اشوف|عايز أشوف|اشوف|أشوف|open|show me|take me).{0,30}(صفحة (الدوا|الدواء|ده|دي|الأول|الاول|التاني|الثاني|التالت|الثالث)|الدوا|الدواء|اللي قلت|اللي ذكرت|medicine page|that page))|(صفحة (الدوا|الدواء))|((الدوا|الدواء) اللي (قلت|ذكرت|اقترحت) عليه)/i;
 
 export function tryAnswerLocallyWithMemory(
  rawText: string,
@@ -246,6 +317,47 @@ export function tryAnswerLocallyWithMemory(
  memory: InChatMemory
 ): LocalClinicalReply {
  const q = String(rawText || '').trim();
+ const activeListEarly =
+ memory.lastRecommendedMeds.length > 0
+ ? memory.lastRecommendedMeds
+ : memory.lastSingleMed
+ ? [memory.lastSingleMed]
+ : [];
+ // =========================================================================
+ // 1N. NAVIGATION FOLLOW-UP: «وديني صفحة الدوا اللي قلت عليه» returns the exact
+ // medicines suggested earlier in this conversation — never a fresh search that
+ // can swap in an unrelated medicine. With no memory it asks for the name.
+ // =========================================================================
+ if (NAVIGATION_FOLLOW_UP.test(q) && !/(الأدوية|الادوية|كل الأدوية|تصفح)/.test(q)) {
+ const named = findNamedProducts(q, allMeds, 3).filter((m) => {
+ const ar = String((m as unknown as DawayaCompactIndexItem).a || '');
+ const en = String((m as unknown as DawayaCompactIndexItem).n || '');
+ return (ar && q.includes(ar)) || (en && q.toLowerCase().includes(en.toLowerCase()));
+ }) as unknown as DawayaCompactIndexItem[];
+ const ordinal = /(الأول|الاول|أول واحد)/.test(q) ? 0 : /(التاني|الثاني|تاني واحد)/.test(q) ? 1 : /(التالت|الثالث|تالت واحد)/.test(q) ? 2 : -1;
+ const targets = named.length
+ ? named
+ : ordinal >= 0 && activeListEarly[ordinal]
+ ? [activeListEarly[ordinal]]
+ : activeListEarly;
+ if (targets.length > 0) {
+ return {
+ handled: true,
+ updatedMemory: { ...memory, lastRecommendedMeds: targets, lastSingleMed: targets[0] },
+ replyText:
+ targets.length === 1
+ ? `دي صفحة **${targets[0].a || targets[0].n}** اللي اتكلمنا عنه، اضغط عليها:`
+ : `دي نفس الأدوية اللي اقترحتها عليك، اضغط على اللي عايز تشوف صفحته:\n\n${targets.map((m, i) => formatMedLine(m, i)).join('\n')}`,
+ links: medicineLinks(targets),
+ };
+ }
+ return {
+ handled: true,
+ updatedMemory: memory,
+ replyText: 'قولي اسم الدوا اللي عايز صفحته وأنا أفتحهولك على طول.',
+ };
+ }
+
  // 0A) A question about the app itself is answered here, briefly. It can never take a medical
  // question: one medical cue anywhere in the input and this returns null.
  {
@@ -294,6 +406,57 @@ export function tryAnswerLocallyWithMemory(
  : memory.lastSingleMed
  ? [memory.lastSingleMed]
  : [];
+
+ // =========================================================================
+ // 1P. PRONOUN FOLLOW-UPS about the medicine/topic already being discussed:
+ // «بياناته؟ سعره؟ افتحه، ينفع آخده؟» resolve to that exact medicine and never
+ // bring a new name or fresh suggestions. A clear new symptom/medicine below
+ // is the only thing that switches the topic.
+ // =========================================================================
+ if (activeList.length > 0 && !SYMPTOM_PROFILES.some((p) => p.pattern.test(q))) {
+ const target =
+ /(التاني|الثاني)/.test(q) && activeList[1] ? activeList[1]
+ : /(التالت|الثالث)/.test(q) && activeList[2] ? activeList[2]
+ : memory.lastSingleMed || activeList[0];
+ const namedElsewhere = findNamedProducts(q, allMeds, 3).some((m) => {
+ const item = m as unknown as DawayaCompactIndexItem;
+ return item.i !== target.i && ((item.a && q.includes(item.a)) || (item.n && q.toLowerCase().includes(item.n.toLowerCase())));
+ });
+ if (!namedElsewhere) {
+ if (/^(افتحه|افتحها|افتح ده|هاته|وريني ده)[؟?!. ]*$/.test(q.trim())) {
+ return {
+ handled: true,
+ updatedMemory: memory,
+ replyText: `دي صفحة **${target.a || target.n}** اللي بنتكلم عنه، اضغط عليها:`,
+ links: medicineLinks([target]),
+ };
+ }
+ if (/(بياناته|بياناتها|معلوماته|معلومات عنه|تفاصيله|تفاصيل عنه|قولي عنه|كلمني عنه|عنه إيه|عنه ايه)/.test(q)) {
+ return {
+ handled: true,
+ updatedMemory: { ...memory, lastSingleMed: target },
+ replyText: buildProductAnswer(target, q, [], { concise: false }),
+ links: medicineLinks([target]),
+ };
+ }
+ if (/(سعره|سعرها|بكام ده|بكام دي|بكام الدوا|تمنه)/.test(q)) {
+ return {
+ handled: true,
+ updatedMemory: { ...memory, lastSingleMed: target },
+ replyText: `**${target.a || target.n}** سعره المسجّل ${Number(target.p) > 0 ? `**${target.p} ج.م**` : 'غير مسجل حالياً'}${memory.lastSymptomTitleAr ? `، وهو من الأدوية اللي اتكلمنا عنها لـ (${memory.lastSymptomTitleAr})` : ''}.`,
+ links: medicineLinks([target]),
+ };
+ }
+ if (/(ينفع آخده|ينفع اخده|آخده ولا|اخده ولا|أستخدمه|استخدمه|الدوا ده كويس|ده كويس)/.test(q)) {
+ return {
+ handled: true,
+ updatedMemory: { ...memory, lastSingleMed: target },
+ replyText: `بالنسبة لـ **${target.a || target.n}**${memory.lastSymptomTitleAr ? ` اللي اتكلمنا عنه لـ (${memory.lastSymptomTitleAr})` : ''}:\n• ${describeWarningsAr(target.w)}.\n• المادة الفعالة: ${target.g ? formatIngredients(target.g) : 'راجع العبوة'}.\nراجع الصيدلي قبل الاستخدام لو عندك ضغط أو سكر أو حساسية دوائية، ومتجمعش بينه وبين دوا تاني بنفس المادة الفعالة.`,
+ links: medicineLinks([target]),
+ };
+ }
+ }
+ }
 
  // =========================================================================
  // 1. IN-CHAT MEMORY FOLLOW-UPS ("إيه الأفضل؟", "إيه الأرخص؟", "ينفع للحامل؟", "بديله؟")
@@ -507,6 +670,8 @@ export function tryAnswerLocallyWithMemory(
  handled: true,
  updatedMemory: {
  lastSymptomTitleAr: prof.titleAr,
+ // Memory holds exactly what was shown after the safety/relevance gate, so a
+ // navigation follow-up can never resurrect a medicine that was held back.
  lastRecommendedMeds: safeMeds,
  lastSingleMed: safeMeds[0] || null,
  },
