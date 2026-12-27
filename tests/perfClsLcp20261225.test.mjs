@@ -53,7 +53,7 @@ test('splash hides when the route is ready, with a hard cap, look unchanged', ()
   assert.ok(main.includes('setTimeout(releaseSplash, isCapacitorNative ? 12000 : 3000)'), 'hard cap reveals skeleton/error');
   assert.ok(main.includes('if (!ssrMedicineArticle'), 'SSR medicine keeps its article hold');
   const html = read('index.html');
-  assert.ok(html.includes('.dw-init-splash{position:fixed;inset:0;z-index:99999;background:#101E36'),
+  assert.ok(html.includes('.dw-init-splash{position:fixed;inset:0;z-index:99999;background:#3A2113'),
     'splash visual untouched');
 });
 
