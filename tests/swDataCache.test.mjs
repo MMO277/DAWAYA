@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 // Loads public/sw.js with mocked SW globals and drives its handlers, so
-// the v76 behaviour is tested as behaviour, not as source text:
+// the v77 behaviour is tested as behaviour, not as source text:
 // - /data/*.json is coalesced but never persisted (single compressed
 //   IndexedDB copy; the old ~100MB data cache is deleted on activate),
 // - offline navigation serves the last-opened shell from ANY cache,
@@ -172,7 +172,7 @@ test('SW activate: old data cache deleted, old shell kept until new verified', a
     basicResponse('<html>shell</html>'),
   );
   // New shell cache exists but unverified (no './' + offline yet).
-  await cacheFor('dawaya-speed-cache-shell-v76').put(
+  await cacheFor('dawaya-speed-cache-shell-v77').put(
     { url: 'https://dawaya.online/manifest.webmanifest' },
     basicResponse({}),
   );
@@ -204,7 +204,7 @@ test('SW asset 404: SSR entries dropped, shell kept', async () => {
     Object.defineProperty(res, 'type', { value: 'basic' });
     return res;
   });
-  const shell = cacheFor('dawaya-speed-cache-shell-v76');
+  const shell = cacheFor('dawaya-speed-cache-shell-v77');
   await shell.put({ url: 'https://dawaya.online/' }, basicResponse('<html>shell</html>'));
   await shell.put({ url: 'https://dawaya.online/offline' }, basicResponse('<html>offline</html>'));
   await shell.put({ url: 'https://dawaya.online/medicine/eg-1' }, basicResponse('<html>ssr</html>'));

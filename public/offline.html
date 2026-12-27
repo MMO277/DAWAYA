@@ -14,6 +14,28 @@
   button{margin-top:18px;padding:12px 28px;border:0;border-radius:12px;background:linear-gradient(135deg,#00BFD0,#24C8B8);color:#101E36;font-size:1rem;font-weight:800;cursor:pointer}
   p{line-height:1.75;color:#cbd5e1;font-size:0.95rem}
 </style>
+<script>
+(function () {
+  // Installed app shells (3.3.6) force this page on any load error before
+  // the service worker can serve the last-opened shell. If a saved shell
+  // exists, go straight back to it so offline search works; the session
+  // guard stops a redirect loop if that navigation fails and the native
+  // shell lands here again. No saved shell (true first install) keeps
+  // this wall. Retry clears the guard and tries the shell, not a reload
+  // of this page.
+  try {
+    if (sessionStorage.getItem('dawaya-offline-redirect-tried')) return;
+    if (!('caches' in window)) return;
+    caches.match('/').then(function (shell) {
+      return shell || caches.match('/index.html');
+    }).then(function (shell) {
+      if (!shell) return;
+      sessionStorage.setItem('dawaya-offline-redirect-tried', '1');
+      location.replace('/');
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 <main>
@@ -22,7 +44,7 @@
   <div class="tag">صحتك.. بذكاء أكتر • Your Health. Smarter.</div>
   <p>أنت الآن في وضع عدم الاتصال. تعمل قاعدة بيانات دوايا المخزنة محلياً وأدوات الأمان الدوائي فور استعادة التطبيق، أو اضغط لإعادة المحاولة.</p>
   <p dir="ltr">You're currently offline. Connect to the internet to synchronize cloud health records, or tap retry to reload DAWAYA.</p>
-  <button onclick="location.reload()">إعادة المحاولة / Retry</button>
+  <button onclick="try{sessionStorage.removeItem('dawaya-offline-redirect-tried')}catch(e){}location.href='/'">إعادة المحاولة / Retry</button>
 </main>
 </body>
 </html>

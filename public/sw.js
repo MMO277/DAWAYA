@@ -1,9 +1,9 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v76). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v77). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v76';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v76';
-// No DATA_CACHE since v76: /data/*.json was stored uncompressed here
+const STATIC_CACHE = CACHE_PREFIX + 'static-v77';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v77';
+// No DATA_CACHE since v77: /data/*.json was stored uncompressed here
 // (~100MB) on top of the compressed IndexedDB offline copy and the HTTP
 // cache, pushing the app past 200MB. The single medicine copy is the
 // IndexedDB one; online data is fetched (coalesced, edge-cached) and
