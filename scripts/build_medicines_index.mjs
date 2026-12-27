@@ -56,18 +56,18 @@ function pageShell({ title, description, canonical, body, prev, next }) {
 <meta name="twitter:image" content="https://dawaya.online/og-image.png" />
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, url: canonical, inLanguage: 'ar-EG', isPartOf: { '@type': 'WebSite', name: 'دوايا | DAWAYA', url: 'https://dawaya.online/' } })}</script>
 <style>
-  body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;margin:0;background:#f8fafc;color:#0f172a;line-height:1.7}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;margin:0;background:#FBF3E9;color:#241610;line-height:1.7}
   .wrap{max-width:920px;margin:0 auto;padding:24px 18px 64px}
   h1{font-size:1.5rem;margin:18px 0 6px}
-  p.lede{color:#475569;margin:0 0 18px}
+  p.lede{color:#6B4E36;margin:0 0 18px}
   ul{list-style:none;padding:0;margin:0}
-  li{padding:7px 0;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  a{color:#0f766e;text-decoration:none}
+  li{padding:7px 0;border-bottom:1px solid #F9E4D8;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  a{color:#5C3420;text-decoration:none}
   a:hover{text-decoration:underline}
-  .price{color:#64748b;font-size:.9rem;white-space:nowrap}
+  .price{color:#7A5C44;font-size:.9rem;white-space:nowrap}
   .nav{display:flex;justify-content:space-between;gap:12px;margin:20px 0;flex-wrap:wrap}
   .top{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
-  .count{color:#64748b;font-size:.9rem}
+  .count{color:#7A5C44;font-size:.9rem}
 </style>
 </head>
 <body>

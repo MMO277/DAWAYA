@@ -2,9 +2,9 @@
 /**
  * themeContrast.mjs — keeps DAWAYA readable in both themes.
  *
- * Screens still write colours as inline literals (color: '#0D1F38',
+ * Screens still write colours as inline literals (color: '#3A2113',
  * background: '#ffffff', linear-gradient(...)). React serialises those as
- * `color: rgb(13, 31, 56)`, so a stylesheet can only reach them through an
+ * `color: rgb(58, 33, 19)`, so a stylesheet can only reach them through an
  * attribute substring selector. This script collects every literal the source
  * uses, works out whether it survives in each theme, and writes the mapping
  * block into design-system.css. Every mapping points at a theme token, so the value
@@ -26,13 +26,13 @@ const END = '/* <<< theme-contrast <<< */';
 
 /* Surfaces the app paints text on, per theme. A literal only needs a mapping
  * if it fails on one of them. */
-const LIGHT_SURFACES = ['#ffffff', '#F6F8FA', '#F1F4F8'];
-const DARK_SURFACES = ['#0d1f38', '#07111e', '#132742'];
+const LIGHT_SURFACES = ['#ffffff', '#FBF3E9', '#FBF3E9'];
+const DARK_SURFACES = ['#3A2113', '#241610', '#3A2113'];
 const MIN = 4.5;          // WCAG AA, normal text
 const MID_BAND = [0.12, 0.50];  // literals this dark are meant as text on a light surface
 /* Literals that sit on the navy panels in light mode by design: darkening them
  * would hurt the panel. Verified against the rendered pages. */
-const SKIP_LIGHT = new Set(['#38bdf8', '#a78bfa', '#94a3b8']);
+const SKIP_LIGHT = new Set(['#B84A26', '#F0A173', '#A98A6D']);
 
 const toRGB = (hex) => {
   let h = hex.replace('#', '');

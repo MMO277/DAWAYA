@@ -312,12 +312,12 @@ export function EgyptGovernorateRamadanCountdown({
  return (
  <div
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #152E52 55%, #115e59 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 55%, #5C3420 100%)',
  color: '#ffffff',
  borderRadius: '16px',
  padding: compact ? '12px 14px': '16px 18px',
  border: '1.5px solid rgba(251, 191, 36, 0.55)',
- boxShadow: '0 8px 22px rgba(15, 23, 42, 0.16)',
+ boxShadow: '0 8px 22px rgba(36, 22, 16, 0.16)',
  }}
  >
  <div
@@ -337,7 +337,7 @@ export function EgyptGovernorateRamadanCountdown({
  >
  {isAr ? `توقيت محافظة ${govName} (فروق خطوط الطول)`: `${govName} Local Prayer Timing`}
  </span>
- <div style={{ fontSize: '0.92rem', fontWeight: 800, marginTop: '4px', color: '#f8fafc'}}>
+ <div style={{ fontSize: '0.92rem', fontWeight: 800, marginTop: '4px', color: '#FBF3E9'}}>
  {status.targetLabel}
  </div>
  </div>
@@ -346,7 +346,7 @@ export function EgyptGovernorateRamadanCountdown({
  <div
  dir="ltr"
  style={{
- background: 'rgba(15, 23, 42, 0.55)',
+ background: 'rgba(36, 22, 16, 0.55)',
  border: '1.5px solid #fbbf24',
  borderRadius: '12px',
  padding: '6px 14px',
@@ -375,17 +375,17 @@ export function EgyptGovernorateRamadanCountdown({
  >
  <div className="row wrapRow"style={{ gap: '8px', justifyContent: 'space-around'}}>
  <div style={{ textAlign: 'center'}}>
- <div className="small"style={{ color: '#cbd5e1', fontSize: '0.74rem'}}>
+ <div className="small"style={{ color: '#F3C6A5', fontSize: '0.74rem'}}>
  {isAr ? 'أذان المغرب (الإفطار)': 'Maghrib (Iftar)'}
  </div>
  <strong style={{ color: '#fde047', fontSize: '0.95rem'}}>{status.maghribStr}</strong>
  </div>
  <div style={{ width: '1px', height: '28px', background: 'rgba(255,255,255,0.2)'}} />
  <div style={{ textAlign: 'center'}}>
- <div className="small"style={{ color: '#cbd5e1', fontSize: '0.74rem'}}>
+ <div className="small"style={{ color: '#F3C6A5', fontSize: '0.74rem'}}>
  {isAr ? 'أذان الفجر (الإمساك)': 'Fajr (Suhur)'}
  </div>
- <strong style={{ color: '#7dd3fc', fontSize: '0.95rem'}}>{status.fajrStr}</strong>
+ <strong style={{ color: '#F0A173', fontSize: '0.95rem'}}>{status.fajrStr}</strong>
  </div>
  </div>
 
@@ -404,7 +404,7 @@ export function EgyptGovernorateRamadanCountdown({
  </div>
 
  <div className="row"style={{ gap: '6px', justifyContent: 'center', alignItems: 'center'}}>
- <span className="small"style={{ fontSize: '0.75rem', color: '#e2e8f0'}}>
+ <span className="small"style={{ fontSize: '0.75rem', color: '#F9E4D8'}}>
  {isAr ? 'ضبط دقيق للقرية:': 'Fine-tune:'}
  </span>
  <button
@@ -449,9 +449,9 @@ export function EgyptGovernorateRamadanCountdown({
  marginTop: '8px',
  padding: '8px 10px',
  borderRadius: '10px',
- background: 'rgba(16, 185, 129, 0.16)',
- border: '1px solid rgba(52, 211, 153, 0.35)',
- color: '#ecfdf5',
+ background: 'rgba(132, 48, 26, 0.16)',
+ border: '1px solid rgba(184, 74, 38, 0.35)',
+ color: '#FBF3E9',
  fontWeight: 700,
  display: 'flex',
  flexWrap: 'wrap',
@@ -466,7 +466,7 @@ export function EgyptGovernorateRamadanCountdown({
  onClick={() => void toggleRamadanAlarm()}
  style={{
  background: alarmEnabled ? '#fbbf24': 'rgba(255,255,255,0.16)',
- color: alarmEnabled ? '#0f172a': '#ffffff',
+ color: alarmEnabled ? '#241610': '#ffffff',
  border: '1px solid rgba(251, 191, 36, 0.7)',
  borderRadius: '999px',
  padding: '5px 12px',
@@ -487,7 +487,7 @@ export function EgyptGovernorateRamadanCountdown({
  marginTop: '8px',
  padding: '8px 10px',
  borderRadius: '10px',
- background: 'rgba(15, 23, 42, 0.35)',
+ background: 'rgba(36, 22, 16, 0.35)',
  border: '1px solid rgba(251, 191, 36, 0.25)',
  justifyContent: 'space-between',
  alignItems: 'center',
@@ -505,7 +505,7 @@ export function EgyptGovernorateRamadanCountdown({
  onClick={() => handleSuhurLeadChange(m)}
  style={{
  background: suhurLeadMin === m ? '#fbbf24': 'rgba(255,255,255,0.1)',
- color: suhurLeadMin === m ? '#0f172a': '#f8fafc',
+ color: suhurLeadMin === m ? '#241610': '#FBF3E9',
  border: '1px solid rgba(251,191,36,0.4)',
  borderRadius: '999px',
  padding: '3px 9px',
@@ -534,9 +534,9 @@ export function EgyptGovernorateRamadanCountdown({
  type="button"
  onClick={() => playRamadanAdhanOrSuhurSound('maghrib', isAr, govName, reciterId)}
  style={{
- background: 'rgba(16, 185, 129, 0.25)',
- color: '#ecfdf5',
- border: '1px solid rgba(52, 211, 153, 0.55)',
+ background: 'rgba(132, 48, 26, 0.25)',
+ color: '#FBF3E9',
+ border: '1px solid rgba(184, 74, 38, 0.55)',
  borderRadius: '999px',
  padding: '4px 10px',
  fontSize: '0.75rem',
@@ -550,9 +550,9 @@ export function EgyptGovernorateRamadanCountdown({
  type="button"
  onClick={() => playRamadanAdhanOrSuhurSound('suhur', isAr, govName)}
  style={{
- background: 'rgba(56, 189, 248, 0.22)',
- color: '#e0f2fe',
- border: '1px solid rgba(125, 211, 252, 0.55)',
+ background: 'rgba(184, 74, 38, 0.22)',
+ color: '#F9E4D8',
+ border: '1px solid rgba(240, 161, 115, 0.55)',
  borderRadius: '999px',
  padding: '4px 10px',
  fontSize: '0.75rem',
